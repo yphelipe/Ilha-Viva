@@ -1,0 +1,19 @@
+{
+  "base": "Campo 10 local",
+  "artifact": "Ilha_Viva_Campo_Continental_11.html",
+  "bytes": 2185376,
+  "sha256": "c11db6d9b89920a653d1c315cee2efd514d0d44546a19281d78d781b6fa8fadc",
+  "browser": "144.0.7559.96",
+  "passed": 48,
+  "annualDays": 365,
+  "annualMaxResidual": 1.3812950783176348e-11,
+  "deterministicScenarioDays": 90,
+  "animals": 5,
+  "sites": 53,
+  "annualWoodTransferredC": 3.9574499184954903,
+  "annualLeafTransferredC": 623.2073246347265,
+  "errors": [],
+  "requests": [],
+  "physicalAndroid": false,
+  "binariesInRepo": false
+}
