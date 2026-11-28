@@ -37,3 +37,6 @@ Base Campo 09 local CP-17. HTML Ilha_Viva_Campo_Continental_10.html, 2161234 byt
 
 ## Aprendizado CP-19
 Separar madeira grossa e serapilheira em estoques C/N; reclassificação inicial sem criar massa. Transferências internas não são mineralização ou respiração. Vincular senescência aos detritos e estágio visual à massa restante. Cogumelo visível é proxy de frutificação até haver estoque fúngico explícito. Testar migração, frio/seca, balanços e ciclos anuais. Coeficientes experimentais.
+
+## Aprendizado CP-20
+Banco de sementes e frutos imaturos são estoques físicos C/N, com transferências explícitas, balanço independente e integração ao balanço do mundo. Testar parcela vazia, clima impeditivo, dispersão sem cascata, migração e cenário com/sem polinizadores. Não confundir visita entre células com genética, polinizador funcional com organismo individual ou retenção de sementes com fisiologia de dormência. Preservar reprodução vegetativa como mecanismo separado. Coeficientes experimentais, consultar CP-20.

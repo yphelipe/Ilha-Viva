@@ -1,0 +1,22 @@
+{
+  "base": "Campo 11 local",
+  "artifact": "Ilha_Viva_Campo_Continental_12.html",
+  "bytes": 2194534,
+  "sha256": "74f8d364b149b3fb1d9af2b43348596723597b6ba6bcd7495a6fe587adcc2a41",
+  "browser": "144.0.7559.96",
+  "passed": 58,
+  "annualComparisonDays": 365,
+  "maxResidual": 1.6257217794191092e-11,
+  "visits": 319,
+  "crossVisits": 111,
+  "seedCells": 47,
+  "peakPollinators": 8,
+  "producedC": 0.8880000000000007,
+  "germinatedC": 0.5611520879825023,
+  "remainingSeedC": 0.2665770059401179,
+  "withoutPollinatorsProducedC": 0,
+  "errors": [],
+  "requests": [],
+  "physicalAndroid": false,
+  "binariesInRepo": false
+}
