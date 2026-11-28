@@ -1,0 +1,17 @@
+{
+  "base": "Campo 08 local",
+  "artifact": "Ilha_Viva_Campo_Continental_09.html",
+  "bytes": 2154093,
+  "sha256": "8943b64b7e8423a6d62adc69c3d598e0c592eabcdbaeb90ade535bbf78c7ddd3",
+  "browser": "144.0.7559.96",
+  "passed": 32,
+  "simulationDays": 21,
+  "deterministicScenarioDays": 90,
+  "animals": 5,
+  "grazedC": 48.67,
+  "grazedN": 0.024997353236534972,
+  "errors": [],
+  "requests": [],
+  "physicalAndroid": false,
+  "binariesInRepo": false
+}
