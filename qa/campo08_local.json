@@ -1,0 +1,17 @@
+{
+  "artifact": "Ilha_Viva_Campo_Continental_08.html",
+  "bytes": 2140239,
+  "sha256": "2c9ad6580d848eaa7b1f4a45542dded8a4442d3d85d9767abfaed596ca796158",
+  "browser": "144.0.7559.96",
+  "passed": 23,
+  "errors": [],
+  "externalRequests": [],
+  "physicalAndroid": false,
+  "fullRegression": false,
+  "binariesInRepo": false,
+  "animals": [
+    "hen",
+    "rooster",
+    "cow"
+  ]
+}

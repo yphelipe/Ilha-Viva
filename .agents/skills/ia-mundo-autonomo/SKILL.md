@@ -27,3 +27,6 @@ Separar decisão de experiência observada; memória por local com decaimento, c
 
 ## Aprendizado CP-07
 Ligar utilidade de busca de alimento à reserva individual; planejar sobre snapshot, resolver competição por recursos e aplicar consequências reais. Não permitir agentes mortos executarem ações. Testar privação de recursos, retorno de matéria, limites de reserva e save. Evidência: food_world.test.mjs (732b085c). Agentes ainda abstratos, sem espécie ou reprodução.
+
+## Aprendizado CP-16
+Animais domésticos devem consumir estoques finitos, contabilizar retorno e perdas e revelar privação sem gerar recursos. Diferenciar rotina diária interpolada de navegação física livre e distinguir modelo de manutenção sintético de reprodução, produção e saúde calibradas. Validar transferências de água e C/N, esgotamento, save/migração e render. Ver checkpoint CP-16; código e assets locais ainda não publicados.
