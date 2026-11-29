@@ -1,0 +1,22 @@
+{
+  "base": "Campo 12 local",
+  "artifact": "Ilha_Viva_Campo_Continental_13.html",
+  "bytes": 2218997,
+  "sha256": "816542eea72139f377c4880b410db2d4fa28e6c952f0b0560499c1e85bb7221c",
+  "browser": "144.0.7559.96",
+  "passed": 25,
+  "annualDays": 365,
+  "deterministicDays": 90,
+  "maxResidual": 1.2960299500264227e-11,
+  "vertebrates": 9,
+  "pollinators": 8,
+  "producedC": 1.5322665960040611,
+  "cachedC": 0.2975897618622063,
+  "recoveredC": 0.2812102259103985,
+  "mastEatenC": 1.4985232743784966,
+  "herbEatenC": 0.6625934893322553,
+  "errors": [],
+  "requests": [],
+  "physicalAndroid": false,
+  "binariesInRepo": false
+}
