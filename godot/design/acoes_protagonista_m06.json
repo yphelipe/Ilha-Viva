@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "decisao": "Registro das ações do protagonista (M06 rodada 4). 'clip_novo' = clipe das bases PixelLab aprovadas; 'clip_antigo' = clipe da arte antiga (só usado quando a arte antiga está ativa). Nunca se mistura estilos: sem clipe na arte ativa a ação funciona sem animação (contador de pendências no Diário). Custos de geração são estimativas (1 geração por direção por corpo; oeste espelhado) e dependem de nova autorização.",
+ "acoes": {
+  "plantar":   {"nome":"Plantar","ferramenta":"mãos / enxada","habilidade":"agricultura","duracao_s":0.8,"clip_novo":"pickup","clip_antigo":"hoe","status_arte":"parcial","pendente":"clipe de enxada (preparar o canteiro)","geracao":{"metodo":"texto (pixminimax)","direcoes":3,"custo_por_corpo":3}},
+  "colher":    {"nome":"Colher","ferramenta":"foice","habilidade":"agricultura","duracao_s":0.8,"clip_novo":"pickup","clip_antigo":"sickle","status_arte":"parcial","pendente":"clipe de foice","geracao":{"metodo":"texto (pixminimax)","direcoes":3,"custo_por_corpo":3}},
+  "madeira":   {"nome":"Recolher madeira","ferramenta":"mãos (madeira solta)","habilidade":"coleta","duracao_s":0.7,"clip_novo":"pickup","clip_antigo":"axe","status_arte":"disponivel","pendente":"machado só quando houver derrubada de árvores","geracao":{"metodo":"texto (pixminimax)","direcoes":3,"custo_por_corpo":3}},
+  "regar":     {"nome":"Regar","ferramenta":"regador","habilidade":"agricultura","duracao_s":0.9,"clip_novo":"","clip_antigo":"water","status_arte":"pendente","pendente":"clipe de regador (template 'drinking' não serve: usar texto)","geracao":{"metodo":"texto (pixminimax)","direcoes":3,"custo_por_corpo":3}},
+  "ovos":      {"nome":"Coletar ovos","ferramenta":"cesto","habilidade":"pecuaria","duracao_s":0.7,"clip_novo":"pickup","clip_antigo":"","status_arte":"disponivel","pendente":"","geracao":{}},
+  "racao":     {"nome":"Pôr ração","ferramenta":"balde","habilidade":"pecuaria","duracao_s":0.7,"clip_novo":"pickup","clip_antigo":"","status_arte":"disponivel","pendente":"","geracao":{}},
+  "dormir":    {"nome":"Dormir","ferramenta":"cama","habilidade":"","duracao_s":0.0,"clip_novo":"","clip_antigo":"","status_arte":"pendente","pendente":"personagem deitado (o herói fica oculto sob a coberta); template de sono só existe para quadrúpedes: usar texto","geracao":{"metodo":"texto (pixminimax)","direcoes":1,"custo_por_corpo":1}},
+  "pescar":    {"nome":"Pescar","ferramenta":"vara","habilidade":"pesca","duracao_s":1.2,"clip_novo":"","clip_antigo":"","status_arte":"pendente","ativo":false,"pendente":"mecânica ligada ao modelo aquático (peixe é massa conservada) e clipe de pesca","geracao":{"metodo":"texto (pixminimax)","direcoes":3,"custo_por_corpo":3}},
+  "nadar":     {"nome":"Nadar","ferramenta":"","habilidade":"","duracao_s":0.0,"clip_novo":"","clip_antigo":"swimPants","status_arte":"pendente","ativo":false,"pendente":"água com profundidade (hoje o rio bloqueia) e clipe de nado; template 'swimming' só existe para quadrúpedes","geracao":{"metodo":"texto (pixminimax)","direcoes":3,"custo_por_corpo":3}}
+ },
+ "mapa_acao_cena": {"plant":"plantar","harvest":"colher","wood":"madeira","water":"regar","eggs":"ovos","trough":"racao","sleep":"dormir"}
+}

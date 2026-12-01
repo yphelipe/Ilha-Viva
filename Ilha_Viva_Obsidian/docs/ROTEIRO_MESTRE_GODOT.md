@@ -56,3 +56,7 @@ Ordem mantida (P0→P4). Antes de abrir o lote 1: o usuário aprova visualmente 
 
 ## M06 rodada 3
 Aprovação visual das bases m/f → animação (≈7 gerações por corpo) → corpos extras → galinheiro/depósito/celeiro e mobília restante → animais P0 restantes → exteriores/terreno/vegetação. Nada disso abre o lote de 400 sem decisão do usuário.
+
+
+## M06 rodada 4
+Próximos: (1) decidir novas gerações para os clipes de ferramenta/sono/nado/pesca e para os quatro corpos extras; (2) exteriores e construções em PixelLab; (3) terreno e vegetação; (4) mecânicas de pesca, enxada e derrubada; (5) outros animais de criação. Lote de 400 segue fechado.

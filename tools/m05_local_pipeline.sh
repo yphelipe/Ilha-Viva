@@ -24,6 +24,10 @@ timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/campaign_tes
 grep -q M06_CAMPAIGN_OK "$OUT/logs/campaign.log"
 timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/appearance_tests.gd > "$OUT/logs/appearance.log" 2>&1
 grep -q M06_APPEARANCE_OK "$OUT/logs/appearance.log"
+timeout 400 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tests/hero_tests.gd > "$OUT/logs/hero.log" 2>&1
+grep -q M06_HERO_OK "$OUT/logs/hero.log"
+timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/progress_tests.gd > "$OUT/logs/progress.log" 2>&1
+grep -q M06_PROGRESS_OK "$OUT/logs/progress.log"
 timeout 180 "$GODOT" --headless --path godot -- --smoke --campaign > "$OUT/logs/smoke_m06.log" 2>&1
 grep -q M06_SMOKE_OK "$OUT/logs/smoke_m06.log"
 rm -f "$OUT"/capturas/*.png

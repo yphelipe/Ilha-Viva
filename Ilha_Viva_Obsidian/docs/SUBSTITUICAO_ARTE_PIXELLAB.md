@@ -7,7 +7,7 @@ Créditos: `RELATORIO_PIXELLAB_M06.md` (saldo real, tetos, reserva de 300). **Lo
 ## P0 — personagens e animais
 | Item | Em uso agora | Observação |
 |---|---|---|
-| Protagonista | **arte antiga (padrão)** | v2 PixelLab **reprovado** (auditoria 6485d09) e fora de uso; **duas bases estáticas novas** (masculina e feminina, 4 direções, 38 px) aguardam aprovação visual; sem animação antes dela; ações de ferramenta, nado, pesca e sono seguem arte antiga |
+| Protagonista | **PixelLab: bases masculina e feminina animadas (aprovadas pelo usuário para animação e integração)** | caminhada, corrida, parada e pegar em 4 direções (oeste espelhado); corpo escolhido pelo perfil de aparência; v2 reprovado fora de uso; enxada/machado/foice/regador/pesca/sono/nado: arte pendente (ver `ACOES_PROTAGONISTA_M06.md`); arte antiga só via F8 |
 | Raposa | **PixelLab (candidata ativa)** | ruiva; escala corrigida (25×18); direções: leste/oeste (espelho), **sul e norte próprios** (norte deixou de usar o perfil); deitar/alerta/bote/comer ainda temporários |
 | Vaca | **PixelLab (candidata ativa)** | escala corrigida (44×30); leste/oeste (espelho), **sul e norte próprios**; pastar/ruminar/dormir temporários |
 | Galinha | arte antiga | candidata PixelLab existe, não promovida (escala 2x e deslizamento acima da tolerância) |

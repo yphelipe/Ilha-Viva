@@ -8,7 +8,18 @@ var sprite: Sprite2D
 var shadow: Sprite2D
 var tint_frames: Dictionary={}   # recolored PixelLab frames (appearance profile) that override the base textures
 var dir: String = "down"
-var gait: float = 0.0
+var gait: float = 0.0            # legacy cumulative index (kept for compatibility with reload_art)
+var phase: float = 0.0           # gait phase in cycles [0,1): continuous across walk<->run and direction changes
+var anim: String = "idle"        # idle | walk | run
+var run_state: bool = false      # run/walk after hysteresis
+var run_timer: float = 0.0
+var stop_timer: float = 0.0
+var acting: bool = false         # a timed action clip (pick up, hoe...) is playing
+var action_name: String = ""
+var action_t: float = 0.0
+var action_dur: float = 0.0
+const RUN_HOLD := 0.10           # s before the gait switches (no flicker on edge input)
+const STOP_HOLD := 0.09          # s without travel before dropping to the idle pose
 var assets_ok: bool = true
 var running: bool = false
 var frozen: bool = false
@@ -66,7 +77,10 @@ func reload_art(new_atlas: Dictionary,new_images: Dictionary) -> void:
 			frames[id]=t
 	for id in tint_frames:
 		frames[id]=tint_frames[id]
-	_set_frame("idle" if velocity.length()<0.5 else ("run" if running else "walk"),int(gait))
+	if anim=="idle" or not atlas.has(anim) or not atlas[anim].has(dir):
+		_set_frame("idle",0)
+	else:
+		_set_frame(anim,int(phase*atlas[anim][dir].size()))
 
 func _physics_process(delta: float) -> void:
 	var input = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
@@ -76,29 +90,84 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(touch_control):
 		input = (input+touch_control.get("axis")).limit_length(1.0)
 		run = run or touch_control.get("running")
-	if input.length()>0.08:
+	if input.length()>0.08 and not acting:
 		if absf(input.x)>absf(input.y)*1.15:
 			dir = "right" if input.x>0 else "left"
 		elif absf(input.y)>absf(input.x)*1.15:
 			dir = "down" if input.y>0 else "up"
 	running=run and input.length()>0.08
-	if frozen:
+	if frozen or acting:
 		input=Vector2.ZERO
 	velocity=input*(135.0 if run else 82.0)*speed_scale
 	var before = position
 	move_and_slide()
 	var travel = before.distance_to(position)
-	if travel>0.02:
-		var act: String="run" if run else "walk"
-		var seq: Array=atlas[act][dir]
-		# distance-driven phase: a full cycle covers `cyc` px (measured from the art's foot contact; legacy art: 13/12 px per frame)
-		var cyc: float=float(seq[0].get("cyc",(12.0 if run else 13.0)*seq.size()))
-		gait+=travel/(cyc/float(seq.size()))
-		_set_frame(act,int(gait))
+	if acting:
+		_action_step(delta)
 	else:
+		visual_step(travel,running,delta)
+
+## Visual state machine (public so tests can drive it): idle/walk/run with a continuous distance-driven phase.
+## Walk<->run keeps the phase (no pose pop), run/walk changes need RUN_HOLD seconds, stopping needs STOP_HOLD.
+func visual_step(travel: float,want_run: bool,delta: float) -> void:
+	if travel>0.02:
+		stop_timer=0.0
+		if want_run!=run_state:
+			run_timer+=delta
+			if run_timer>=RUN_HOLD:
+				run_state=want_run
+				run_timer=0.0
+		else:
+			run_timer=0.0
+		var act: String="run" if run_state else "walk"
+		var seq: Array=atlas[act][dir]
+		# a full cycle covers `cyc` px (measured from the art's foot contact; legacy art: 13/12 px per frame)
+		var cyc: float=float(seq[0].get("cyc",(12.0 if run_state else 13.0)*seq.size()))
+		if anim=="idle":
+			phase=0.0
+		phase=fposmod(phase+travel/cyc,1.0)
+		anim=act
+		_set_frame(act,int(phase*seq.size()))
+	else:
+		stop_timer+=delta
+		if anim!="idle" and stop_timer>=STOP_HOLD:
+			anim="idle"
+			phase=0.0
+			run_timer=0.0
+		if anim=="idle":
+			_set_frame("idle",0)
+
+## Plays a timed action clip if the active art has it. Returns false when the clip is missing
+## (caller shows feedback instead): never mixes another art style in.
+func play_action(name: String,dur: float) -> bool:
+	if not atlas.has(name) or not atlas[name].has(dir) or atlas[name][dir].is_empty():
+		return false
+	acting=true
+	action_name=name
+	action_t=0.0
+	action_dur=maxf(dur,0.2)
+	velocity=Vector2.ZERO
+	_set_frame(name,0)
+	return true
+
+func has_action(name: String) -> bool:
+	return atlas.has(name) and atlas[name].has(dir) and not atlas[name][dir].is_empty()
+
+func _action_step(delta: float) -> void:
+	action_t+=delta
+	var seq: Array=atlas[action_name][dir]
+	var idx: int=mini(int(action_t/action_dur*seq.size()),seq.size()-1)
+	_set_frame(action_name,idx)
+	if action_t>=action_dur:
+		acting=false
+		anim="idle"
+		phase=0.0
+		stop_timer=0.0
 		_set_frame("idle",0)
 
 func _set_frame(action: String,index: int) -> void:
+	if not atlas.has(action) or not atlas[action].has(dir):
+		action="idle"
 	var sequence: Array = atlas[action][dir]
 	var f: Dictionary = sequence[posmod(index,sequence.size())]
 	if not frames.has(f.id):

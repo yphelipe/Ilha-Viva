@@ -205,5 +205,7 @@ if __name__ == "__main__":
     hero_sets.build()
     import bases_sets
     bases_sets.build()
+    import bases_anim_sets
+    bases_anim_sets.build()
     import interiores_sets
     interiores_sets.build()

@@ -46,8 +46,15 @@ STATUS = {  # grupo -> (pasta, ids do ledger, decisão, nota)
  "fox/v3a_walk_north": ("fox/v3a_walk_north", ["fox_north_pm_v1"], "candidata ativa", "marcha de costas (texto), substitui o perfil usado no norte"),
  "cow/v3_walk_south": ("cow/v3_walk_south", ["cow_south_pm_v1"], "candidata ativa", "marcha de frente (texto)"),
  "cow/v3_walk_north": ("cow/v3_walk_north", ["cow_north_pm_v1"], "candidata ativa", "marcha de costas (texto)"),
- "hero/base_masc_a": ("hero/base_masc_a", ["base_masc_a"], "base estática candidata", "base masculina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação"),
- "hero/base_fem_a": ("hero/base_fem_a", ["base_fem_a"], "base estática candidata", "base feminina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação"),
+ "hero/base_masc_a": ("hero/base_masc_a", ["base_masc_a"], "APROVADA pelo usuário (animação e integração)", "base masculina (v3 do zero + mannequin, 48 px, vista alta)"),
+ "hero/base_fem_a": ("hero/base_fem_a", ["base_fem_a"], "APROVADA pelo usuário (animação e integração)", "base feminina (v3 do zero + mannequin, 48 px, vista alta)"),
+ "hero/masc_walk8": ("hero/masc_walk8", ["anim_masc_walk8"], "em uso (candidata ativa)", "caminhada masculina leste (template walking-8-frames)"),
+ "hero/masc_walk8b": ("hero/masc_walk8b", ["anim_masc_walk8b"], "em uso (candidata ativa)", "caminhada masculina sul e norte"),
+ "hero/masc_run8": ("hero/masc_run8", ["anim_masc_run8"], "em uso (candidata ativa)", "corrida masculina leste/sul/norte"),
+ "hero/masc_pickup": ("hero/masc_pickup", ["anim_masc_pickup"], "em uso (candidata ativa)", "pegar/agachar (plantar, colher, recolher): leste"),
+ "hero/fem_walk8": ("hero/fem_walk8", ["anim_fem_walk8"], "em uso (candidata ativa)", "caminhada feminina leste/sul/norte"),
+ "hero/fem_run8": ("hero/fem_run8", ["anim_fem_run8"], "em uso (candidata ativa)", "corrida feminina leste/sul/norte (algumas poses de perna escura no sul)"),
+ "hero/fem_pickup": ("hero/fem_pickup", ["anim_fem_pickup"], "em uso (candidata ativa)", "pegar/agachar feminino: leste"),
  "hen/char_v1": ("hen/char_v1", ["hen_char_v1"], "candidata", "galinha 8 direções sem esqueleto (a refazer com o pipeline da raposa quando o lote 1 for liberado)"),
  "hen/walk_pm": ("hen/walk_pm", ["hen_walk_pm_v1"], "candidata", "marcha E/O; deslizamento 2,18 px > 2,00 (dispensa declarada no teste); não promovida"),
  "hen/walk_pm2": ("hen/walk_pm2", ["hen_walk_pm_v2"], "rejeitada", "2ª tentativa paga: deslizamento 3,2 px"),
@@ -81,9 +88,9 @@ man = {"schema": 1, "balance_generations": gens, "plan_total": total, "pilot_spe
 (ART / "MANIFESTO.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
 md = ["# Relatório de consumo PixelLab — M06 (piloto)", "", "> Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).", "",
       f"Saldo real consultado em `GET /v2/balance`: **{gens:.0f}** gerações restantes de {total:.0f} (ciclo Tier 1).",
-      f"Gasto do piloto: **{spent:.0f}** de 100 gerações. Tetos do piloto (total 100): fauna 70 (congelada: sem mais créditos em raposa/vaca) / protagonista 21 / construções 3 / móveis e objetos 6 (protagonista incluído por diretriz do usuário em 2026-12-01; teto reequilibrado com construções e móveis, já gastos). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).", "",
+      f"Gasto do piloto: **{spent:.0f}** de 106 gerações. Tetos do piloto (total 106): fauna 62 (congelada) / protagonistas 35 / construções 3 / móveis e objetos 6 (protagonistas: +14 gerações autorizadas pelo usuário em 2026-12-01, exclusivamente para os dois corpos; lote de 400 fechado). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).", "",
       "| Categoria | Gasto | Teto piloto |", "|---|---|---|"]
-caps = {"fauna": 70, "characters": 21, "buildings": 3, "furniture_objects": 6}
+caps = {"fauna": 62, "characters": 35, "buildings": 3, "furniture_objects": 6}
 for k, v in by_cat.items():
     md.append(f"| {k} | {v:.0f} | {caps.get(k, '-')} |")
 md += ["", "## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)", "",

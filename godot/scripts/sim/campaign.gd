@@ -12,6 +12,7 @@ extends RefCounted
 const Farm=preload("res://scripts/sim/farm.gd")
 const Land=preload("res://scripts/sim/land.gd")
 const Climate=preload("res://scripts/sim/climate.gd")
+const Progress=preload("res://scripts/sim/progress.gd")
 const AREA=100.0
 const C_FRAC=0.45
 const START_MONEY=500
@@ -29,16 +30,22 @@ const DELIVERY_DAYS=1
 const ITEMS={
 	"muda_alface":{"name":"Mudas de alface","unit":"bandeja","kind":"seed","price":24,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"lettuce","fresh_kg":0.5,"stock":6},
 	"muda_feijao":{"name":"Mudas de feijão","unit":"bandeja","kind":"seed","price":30,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"bean","fresh_kg":0.5,"stock":5},
+	"muda_cenoura":{"name":"Mudas de cenoura","unit":"bandeja","kind":"seed","price":26,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"carrot","fresh_kg":0.5,"stock":4,"skill":["agricultura",1]},
+	"muda_tomate":{"name":"Mudas de tomate","unit":"bandeja","kind":"seed","price":40,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"tomato","fresh_kg":0.5,"stock":3,"skill":["agricultura",2]},
 	"racao":{"name":"Ração de postura","unit":"kg","kind":"feed","price":2,"C":FEED_C_PER_KG,"N":FEED_N_PER_KG,"shelf":9999.0,"fresh_kg":1.0,"stock":120},
 	"galinha":{"name":"Galinha poedeira adulta","unit":"animal","kind":"animal","price":38,"stock":3},
 	"ovo":{"name":"Ovo","unit":"un","kind":"egg","price":1,"C":EGG_C,"N":EGG_N,"shelf":21.0,"fresh_kg":0.058,"sell_cap":60},
 	"alface":{"name":"Alface","unit":"kg","kind":"produce","price":1,"shelf":5.0,"dm":0.05,"sell_cap":40},
 	"feijao":{"name":"Feijão-vagem","unit":"kg","kind":"produce","price":2,"shelf":7.0,"dm":0.10,"sell_cap":25},
+	"cenoura":{"name":"Cenoura","unit":"kg","kind":"produce","price":2,"shelf":18.0,"dm":0.12,"sell_cap":30},
+	"tomate":{"name":"Tomate","unit":"kg","kind":"produce","price":3,"shelf":6.0,"dm":0.06,"sell_cap":25},
 	"madeira":{"name":"Madeira recolhida","unit":"kg C","kind":"material","price":0,"shelf":9999.0,"fresh_kg":2.2},
 }
 const CROPS={
 	"lettuce":{"name":"Alface","item":"alface","seed":"muda_alface","months":[1,2,3,4,8,9],"tmin":3.0,"days":26,"frost_kill":-4.0,"dm":0.05,"regrow":14},
 	"bean":{"name":"Feijão-vagem","item":"feijao","seed":"muda_feijao","months":[3,4,5,6],"tmin":11.0,"days":52,"frost_kill":-0.5,"dm":0.10,"regrow":10},
+	"carrot":{"name":"Cenoura","item":"cenoura","seed":"muda_cenoura","months":[3,4,5,8,9,10],"tmin":5.0,"days":60,"frost_kill":-6.0,"dm":0.12,"regrow":45},
+	"tomato":{"name":"Tomate","item":"tomate","seed":"muda_tomate","months":[4,5,6,7],"tmin":15.0,"days":75,"frost_kill":1.0,"dm":0.06,"regrow":14},
 }
 ## Structures. from -> to state; wood in kg C, work in game minutes. `celeiro` is condemned in M06.
 const STRUCTS={
@@ -75,6 +82,23 @@ static func create(garden_cells: Array) -> Dictionary:
 	c.counters.boughtN+=ITEMS.muda_alface.N+ITEMS.muda_feijao.N
 	c.tools=["enxada","balde","machado","foice"]
 	return c
+
+## Saves from before a catalog addition have no market entry for the new items: create them lazily (no loss, no reset).
+static func ensure_market(c: Dictionary) -> void:
+	for k in ITEMS:
+		if c.market.has(k):
+			continue
+		var it: Dictionary=ITEMS[k]
+		if it.has("stock"):
+			c.market[k]={"stock":float(it.stock),"cap":float(it.stock),"sat":0.0}
+		elif it.has("sell_cap"):
+			c.market[k]={"stock":0.0,"cap":float(it.sell_cap),"sat":0.0}
+
+static func skill_gate(c: Dictionary,item: String) -> String:
+	var it: Dictionary=ITEMS.get(item,{})
+	if it.has("skill") and Progress.level(c,str(it.skill[0]))<int(it.skill[1]):
+		return "%s exige %s nível %d (você está no nível %d)." % [it.name,Progress.SKILLS[it.skill[0]].name,int(it.skill[1]),Progress.level(c,str(it.skill[0]))]
+	return ""
 
 static func _r(ok: bool,msg: String,extra: Dictionary={}) -> Dictionary:
 	var out={"ok":ok,"message":msg}
@@ -190,7 +214,7 @@ static func collect_wood(state: Dictionary,cell: int) -> Dictionary:
 	var avail: float=s.woodC*AREA
 	if avail<0.4:
 		return _r(false,"Não há madeira solta suficiente neste trecho.")
-	var take: float=minf(WOOD_PER_COLLECT,avail*0.8)
+	var take: float=minf(WOOD_PER_COLLECT*Progress.wood_gather_mult(c),avail*0.8)
 	if weight_kg(c)+take*ITEMS.madeira.fresh_kg>capacity_kg(c):
 		return _r(false,"Você não consegue carregar mais.")
 	var n: float=s.woodN*take/avail
@@ -200,14 +224,14 @@ static func collect_wood(state: Dictionary,cell: int) -> Dictionary:
 	g.woodTakenC=float(g.get("woodTakenC",0.0))+take
 	g.woodTakenN=float(g.get("woodTakenN",0.0))+n
 	_add_lot(c,"madeira",take,take,n,"land")
-	return _r(true,"Madeira recolhida: %.1f kg C." % take,{"minutes":20})
+	return _r(true,"Madeira recolhida: %.1f kg C." % take,{"minutes":maxi(1,roundi(20.0*Progress.minutes_mult(c,"coleta")))})
 
 static func repair_info(c: Dictionary,id: String) -> Dictionary:
 	var d=STRUCTS.get(id)
 	if d==null or not d.has("to"):
 		return {}
 	var s: Dictionary=c.structures[id]
-	return {"id":id,"name":d.name,"state":s.state,"done":s.state==d.to,"wood":d.wood,"minutes":d.minutes,"have":qty(c,"madeira")}
+	return {"id":id,"name":d.name,"state":s.state,"done":s.state==d.to,"wood":snappedf(d.wood*Progress.repair_wood_mult(c),0.01),"minutes":maxi(1,roundi(d.minutes*Progress.minutes_mult(c,"construcao"))),"have":qty(c,"madeira")}
 
 static func start_repair(state: Dictionary,id: String) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
@@ -220,11 +244,13 @@ static func start_repair(state: Dictionary,id: String) -> Dictionary:
 		return _r(false,"%s já está reformado." % d.name)
 	if c.work!=null:
 		return _r(false,"Termine ou cancele a obra atual.")
-	if qty(c,"madeira")<d.wood-1e-9:
-		return _r(false,"Falta madeira: %.1f de %.1f kg C." % [qty(c,"madeira"),d.wood])
-	var lot=_take(c,"madeira",d.wood)
-	c.work={"id":id,"remaining":float(d.minutes),"total":float(d.minutes),"C":lot.C,"N":lot.N,"wood":d.wood}
-	return _r(true,"Obra iniciada: %s (%d min)." % [d.name,d.minutes])
+	var wood: float=snappedf(d.wood*Progress.repair_wood_mult(c),0.01)
+	var minutes: int=maxi(1,roundi(d.minutes*Progress.minutes_mult(c,"construcao")))
+	if qty(c,"madeira")<wood-1e-9:
+		return _r(false,"Falta madeira: %.1f de %.1f kg C." % [qty(c,"madeira"),wood])
+	var lot=_take(c,"madeira",wood)
+	c.work={"id":id,"remaining":float(minutes),"total":float(minutes),"C":lot.C,"N":lot.N,"wood":wood}
+	return _r(true,"Obra iniciada: %s (%d min)." % [d.name,minutes])
 
 ## Advances the construction by game minutes; completes it exactly once.
 static func progress_work(state: Dictionary,minutes: float) -> Array:
@@ -240,6 +266,7 @@ static func progress_work(state: Dictionary,minutes: float) -> Array:
 		state.farm.garden.structN=float(state.farm.garden.get("structN",0.0))+c.work.N
 		ev.append("%s reformado." % STRUCTS[id].name)
 		c.work=null
+		ev.append_array(Progress.award(state,"construcao",25,"repairs"))
 	return ev
 
 static func cancel_work(state: Dictionary) -> Dictionary:
@@ -351,11 +378,13 @@ static func harvest(state: Dictionary,index: int) -> Dictionary:
 
 # ------------------------------------------------------------------ market
 static func price_buy(c: Dictionary,item: String) -> int:
+	ensure_market(c)
 	var m: Dictionary=c.market[item]
 	var scarcity: float=1.0-clampf(m.stock/maxf(m.cap,1.0),0.0,1.0)
 	return maxi(1,roundi(ITEMS[item].price*(1.0+0.35*scarcity)))
 
 static func price_sell(c: Dictionary,item: String,month: int) -> int:
+	ensure_market(c)
 	var it: Dictionary=ITEMS[item]
 	var m: Dictionary=c.market[item]
 	var season: float=1.0
@@ -370,6 +399,7 @@ static func _tx(c: Dictionary,tx_id: String) -> bool:
 
 static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_alive: int=0) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
+	ensure_market(c)
 	if _tx(c,tx_id):
 		return _r(true,"Pedido já registrado.",{"duplicate":true})
 	var it=ITEMS.get(item)
@@ -377,6 +407,9 @@ static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_
 		return _r(false,"Item não está à venda.")
 	if amount<=0:
 		return _r(false,"Quantidade inválida.")
+	var gate: String=skill_gate(c,item)
+	if gate!="":
+		return _r(false,gate)
 	var m: Dictionary=c.market[item]
 	if m.stock<amount-1e-9:
 		return _r(false,"O vendedor só tem %d." % int(m.stock))
@@ -426,6 +459,7 @@ static func cancel_order(state: Dictionary,order_id: String) -> Dictionary:
 
 static func sell(state: Dictionary,item: String,amount: float,tx_id: String,month: int) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
+	ensure_market(c)
 	if _tx(c,tx_id):
 		return _r(true,"Venda já registrada.",{"duplicate":true})
 	var it=ITEMS.get(item)
@@ -435,7 +469,7 @@ static func sell(state: Dictionary,item: String,amount: float,tx_id: String,mont
 		return _r(false,"Você não tem essa quantidade.")
 	var m: Dictionary=c.market[item]
 	var unit: int=price_sell(c,item,month)
-	var total: int=roundi(unit*amount)
+	var total: int=roundi(unit*amount*(1.0+Progress.sell_bonus(c,item)))
 	var lot=_take(c,item,amount)
 	c.money+=total
 	c.fin.income+=total
@@ -508,6 +542,30 @@ static func collect_eggs(state: Dictionary) -> Dictionary:
 static func coop_secure(c: Dictionary) -> bool:
 	return c.structures.galinheiro.state=="reparado" and not c.doors.galinheiro
 
+## Derived hen welfare (0..1, no mass): fed share of the day's target, coop repaired, door closed at night. Used for
+## warnings and the status screen; it never creates or removes matter.
+static func welfare(state: Dictionary) -> Dictionary:
+	var Fauna=load("res://scripts/sim/fauna_eco.gd")
+	var c: Dictionary=state.farm.campaign
+	var hens: Array=[]
+	for a in Fauna.alive_of(state.fauna,"hen"):
+		if str(a.get("owner",""))!="":
+			hens.append(a)
+	if hens.is_empty():
+		return {"n":0,"score":1.0,"fed":1.0,"label":"sem galinhas","tips":[]}
+	var fed=0.0
+	for a in hens:
+		fed+=clampf(float(a.fedToday)/maxf(Fauna.intake_target(a),1e-9),0.0,1.0)
+	fed/=float(hens.size())
+	var secure: bool=coop_secure(c)
+	var score: float=0.6*fed+0.25*(1.0 if c.structures.galinheiro.state=="reparado" else 0.0)+0.15*(1.0 if secure else 0.4)
+	var tips: Array=[]
+	if fed<0.5 and c.trough.C<0.02:
+		tips.append("O cocho está vazio: ponha ração.")
+	if not secure:
+		tips.append("Feche a porta do galinheiro à noite: a raposa ronda.")
+	return {"n":hens.size(),"score":score,"fed":fed,"label":"bem" if score>=0.75 else ("regular" if score>=0.5 else "mal"),"tips":tips}
+
 # ------------------------------------------------------------------ daily
 ## Called once per simulated day by WorldSim (before the land tick). Returns events and a list of
 ## deliveries that need the scene/fauna (hens).
@@ -516,6 +574,7 @@ static func daily(state: Dictionary,month: int,temp: float) -> Dictionary:
 	var day: int=int(state.farm.world.day)
 	var events: Array=[]
 	var spawn: Array=[]
+	ensure_market(c)
 	# market: restock vendor, relax saturation
 	for k in c.market:
 		var m: Dictionary=c.market[k]
@@ -606,6 +665,9 @@ static func daily(state: Dictionary,month: int,temp: float) -> Dictionary:
 
 # ------------------------------------------------------------------ validation / report
 static func validate(state: Dictionary) -> String:
+	var pv: String=Progress.validate(state.farm.campaign) if state.farm.has("campaign") else ""
+	if pv!="":
+		return pv
 	var farm: Dictionary=state.farm
 	var c=farm.get("campaign")
 	if not c is Dictionary:

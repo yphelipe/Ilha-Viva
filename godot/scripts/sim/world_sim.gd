@@ -7,6 +7,7 @@ const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Aquatic=preload("res://scripts/aquatic.gd")
 const Ecology=preload("res://scripts/sim/ecology.gd")
 const Campaign=preload("res://scripts/sim/campaign.gd")
+const Progress=preload("res://scripts/sim/progress.gd")
 const SCHEMA=3
 const SEED=4801
 const START_MINUTE=6*60+30
@@ -213,29 +214,47 @@ func _tx() -> String:
 	c.next_id+=1
 	return id
 
+func _with(r: Dictionary,notes: Array) -> Dictionary:
+	if not notes.is_empty():
+		r.message=str(r.message)+" "+" ".join(notes)
+		r["notes"]=notes
+	return r
+
 func buy(item: String,amount: float,tx: String="") -> Dictionary:
-	return Campaign.buy(state,item,amount,tx if tx!="" else _tx(),owned_hens())
+	var r=Campaign.buy(state,item,amount,tx if tx!="" else _tx(),owned_hens())
+	if r.ok and not r.get("duplicate",false) and item=="galinha":
+		_with(r,Progress.award(state,"pecuaria",3,"hens_bought",int(amount)))
+	return r
 
 func sell(item: String,amount: float,tx: String="") -> Dictionary:
-	return Campaign.sell(state,item,amount,tx if tx!="" else _tx(),int(calendar().month))
+	var r=Campaign.sell(state,item,amount,tx if tx!="" else _tx(),int(calendar().month))
+	if r.ok and not r.get("duplicate",false):
+		var total: int=int(r.get("total",0))
+		_with(r,Progress.award(state,"comercio",1+total/8,"sold_value",total))
+	return r
 
 func plant_crop(index: int,crop: String) -> Dictionary:
 	var cl=climate()
 	var cell: Dictionary=state.farm.world.cells[index]
 	var temp: float=air_temp()-(cell.z-650.0)*0.0065
-	return Campaign.plant(state,index,crop,int(calendar().month),temp)
+	var r=Campaign.plant(state,index,crop,int(calendar().month),temp)
+	if r.ok:
+		_with(r,Progress.award(state,"agricultura",5,"planted"))
+	return r
 
 func harvest_crop(index: int) -> Dictionary:
 	var r=Campaign.harvest(state,index)
 	if r.ok:
-		advance(float(r.get("minutes",0)))
+		advance(float(r.get("minutes",0))*Progress.minutes_mult(camp(),"agricultura"))
+		_with(r,Progress.award(state,"agricultura",8,"harvested"))
 	return r
 
 func water_crop(index: int) -> Dictionary:
 	var r=Farm.water(state.farm,index)
 	if r.ok:
 		state.farm=r.farm
-		advance(10.0)
+		advance(10.0*Progress.minutes_mult(camp(),"agricultura"))
+		_with(r,Progress.award(state,"agricultura",1,"watered"))
 	return r
 
 func repair(id: String) -> Dictionary:
@@ -245,6 +264,7 @@ func collect_wood(cell: int) -> Dictionary:
 	var r=Campaign.collect_wood(state,cell)
 	if r.ok:
 		advance(float(r.get("minutes",0)))
+		_with(r,Progress.award(state,"coleta",3,"wood_actions"))
 	return r
 
 func eat(item: String,amount: float=1.0) -> Dictionary:
@@ -254,13 +274,20 @@ func drink() -> Dictionary:
 	return Campaign.drink(state)
 
 func fill_trough(kg: float) -> Dictionary:
-	return Campaign.fill_trough(state,kg)
+	var r=Campaign.fill_trough(state,kg)
+	if r.ok:
+		_with(r,Progress.award(state,"pecuaria",1,"fed"))
+	return r
 
 func toggle_door() -> Dictionary:
 	return Campaign.toggle_door(state,"galinheiro")
 
 func collect_eggs() -> Dictionary:
-	return Campaign.collect_eggs(state)
+	var n: int=int(camp().nest.eggs)
+	var r=Campaign.collect_eggs(state)
+	if r.ok:
+		_with(r,Progress.award(state,"pecuaria",2*n,"eggs",n))
+	return r
 
 func collect_delivered() -> Dictionary:
 	return Campaign.collect_delivered(state)
@@ -276,4 +303,6 @@ func sleep_until_morning() -> Array:
 	sleeping=false
 	if is_campaign():
 		camp().flags.first_night_done=true
+		for m in Progress.award(state,"",0,"nights"):
+			ev.append(m)
 	return ev

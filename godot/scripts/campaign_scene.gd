@@ -4,6 +4,8 @@ extends RefCounted
 ## state: everything it shows or changes goes through WorldSim/Campaign.
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+const Progress=preload("res://scripts/sim/progress.gd")
+const ACOES_PATH="res://design/acoes_protagonista_m06.json"
 const WorldArt="res://data/world_art.json"
 const TINT={"ruina":Color(0.62,0.57,0.52),"parcial":Color(0.8,0.75,0.7),"interditado":Color(0.7,0.65,0.6),"quebrada":Color(1,1,1)}
 const BROKEN_FENCES=[Vector2(865,482),Vector2(1015,482),Vector2(865,652),Vector2(965,652)]
@@ -23,9 +25,15 @@ var work_label: Label
 var last_structs: Dictionary={}
 var last_door: bool=true
 var door_marker: Node2D
+var acoes: Dictionary={}
+var missing_clips: Dictionary={}   ## action id -> times performed without a clip in the active art (shown in the Diário)
+var played_clips: Dictionary={}
 
 func setup(v) -> void:
 	vale=v
+	var reg=JSON.parse_string(FileAccess.get_file_as_string(ACOES_PATH))
+	if reg is Dictionary:
+		acoes=reg
 	if vale.interior.has("casa"):
 		for it in vale.interior.casa.items:
 			if it.tipo=="cama":
@@ -229,9 +237,26 @@ func perform(a: Dictionary) -> void:
 			r=sim.eat(a.item,1.0)
 		"drink":
 			r=sim.drink()
+	if r.ok and a.kind in ["plant","harvest","wood","water","eggs","trough"]:
+		_play_action(str(a.kind))
 	vale._say(r.message)
 	vale._refresh_world_visuals(false)
 	refresh()
+
+## Plays the action clip of the ACTIVE art (new bodies: clip_novo; old art: clip_antigo). Without a clip the action
+## still works; the pending count feeds the Diário. Skill level shortens the clip like it shortens the game minutes.
+func _play_action(kind: String) -> void:
+	var id: String=str(acoes.get("mapa_acao_cena",{}).get(kind,""))
+	if id=="" or not acoes.get("acoes",{}).has(id):
+		return
+	var reg: Dictionary=acoes.acoes[id]
+	var using_new: bool=vale.hero_mode()=="bases"
+	var clip: String=str(reg.clip_novo) if using_new else str(reg.clip_antigo)
+	var dur: float=float(reg.duracao_s)*Progress.minutes_mult(camp(),str(reg.habilidade)) if str(reg.habilidade)!="" else float(reg.duracao_s)
+	if clip!="" and vale.hero.call("play_action",clip,dur):
+		played_clips[id]=int(played_clips.get(id,0))+1
+	else:
+		missing_clips[id]=int(missing_clips.get(id,0))+1
 
 ## Called every frame while the game runs: advances the crew's work in accelerated time.
 func process_work(delta: float) -> void:

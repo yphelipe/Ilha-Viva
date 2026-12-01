@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "balance_generations": 1908.0,
+ "balance_generations": 1894.0,
  "plan_total": 2000.0,
- "pilot_spent": 92.0,
+ "pilot_spent": 106.0,
  "by_category": {
   "fauna": 62.0,
   "buildings": 3.0,
   "furniture_objects": 6.0,
-  "characters": 21.0
+  "characters": 35.0
  },
  "failed_requests": [
   "fox_char_v1",
@@ -15,7 +15,9 @@
   "fox_char_v3",
   "fox_walk8_v1",
   "fox_walk8_v2",
-  "cow_idle_v1"
+  "cow_idle_v1",
+  "anim_masc_sleep",
+  "anim_fem_sleep"
  ],
  "pilot_approved": false,
  "assets": [
@@ -2613,8 +2615,8 @@
   },
   {
    "asset": "hero/base_masc_a",
-   "decision": "base estática candidata",
-   "note": "base masculina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação",
+   "decision": "APROVADA pelo usuário (animação e integração)",
+   "note": "base masculina (v3 do zero + mannequin, 48 px, vista alta)",
    "ledger": [
     {
      "id": "base_masc_a",
@@ -2660,8 +2662,8 @@
   },
   {
    "asset": "hero/base_fem_a",
-   "decision": "base estática candidata",
-   "note": "base feminina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação",
+   "decision": "APROVADA pelo usuário (animação e integração)",
+   "note": "base feminina (v3 do zero + mannequin, 48 px, vista alta)",
    "ledger": [
     {
      "id": "base_fem_a",
@@ -2702,6 +2704,535 @@
     {
      "path": "hero/base_fem_a/west.png",
      "sha256": "d7c6e2dcb364918873d22e75c1c3eb9df501d78c0242972c4ee41572993ce6e8"
+    }
+   ]
+  },
+  {
+   "asset": "hero/masc_walk8",
+   "decision": "em uso (candidata ativa)",
+   "note": "caminhada masculina leste (template walking-8-frames)",
+   "ledger": [
+    {
+     "id": "anim_masc_walk8",
+     "job_id": "2a92f3fa-d2f3-4a59-9f1b-b2aa11580373",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/masc_walk8/east_00.png",
+     "sha256": "a9fa9c9bd5d952dfea0e23d26b129a10a30e3b5210c6f46118cb41b6fb07f9cf"
+    },
+    {
+     "path": "hero/masc_walk8/east_01.png",
+     "sha256": "8e2e273987347b97935527ff4191b6e18537095f5ca688b711f51cedba2a3f0d"
+    },
+    {
+     "path": "hero/masc_walk8/east_02.png",
+     "sha256": "e28781d596f9c97ac423c747665668498dbb07294314d4a47325816eab180082"
+    },
+    {
+     "path": "hero/masc_walk8/east_03.png",
+     "sha256": "104386d512e2122ff976170f37a972636e903c346618f96e507f482481feb2ba"
+    },
+    {
+     "path": "hero/masc_walk8/east_04.png",
+     "sha256": "72ec4ff4d17ae5555cdb1cf67fbafbbdeae06261bbafbad5d9a815810b0ed94b"
+    },
+    {
+     "path": "hero/masc_walk8/east_05.png",
+     "sha256": "08e61086bb3e52ef6f21af5959b0cd70743ec146d6c9e535f8e6952d20ef83b2"
+    },
+    {
+     "path": "hero/masc_walk8/east_06.png",
+     "sha256": "6469e2c4b6139e3824a0c014e4c57ee73ff19d2247e9d6a8af6e42d23c4540cc"
+    },
+    {
+     "path": "hero/masc_walk8/east_07.png",
+     "sha256": "e8b13df1630739b68e9726323cc1f2b208d2bf8e352483a443d027e8bb5c309e"
+    }
+   ]
+  },
+  {
+   "asset": "hero/masc_walk8b",
+   "decision": "em uso (candidata ativa)",
+   "note": "caminhada masculina sul e norte",
+   "ledger": [
+    {
+     "id": "anim_masc_walk8b",
+     "job_id": "5ca27107-cf16-47ff-90e2-0da989e63a39+cafa432d-fbab-40b6-8fb1-63f8a6c7a81b",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/masc_walk8b/north_00.png",
+     "sha256": "07f8058cd508330960cc871f94460056cbfc602193b986aabc01485ad7055754"
+    },
+    {
+     "path": "hero/masc_walk8b/north_01.png",
+     "sha256": "f1d28675584ddaf4b2d53062fb2b67449486a191a596b764b593095922ef8953"
+    },
+    {
+     "path": "hero/masc_walk8b/north_02.png",
+     "sha256": "1aaccb881de928a155ab8b7a28cbf846de23df4f5d3075d593c3772873552b61"
+    },
+    {
+     "path": "hero/masc_walk8b/north_03.png",
+     "sha256": "3ac6b284da06449293323abb60112de04e0bfdcd6fbc0e0e84403a7d00db4322"
+    },
+    {
+     "path": "hero/masc_walk8b/north_04.png",
+     "sha256": "751787b438b9f9c3cb9945438f00e6106872db6ec3bfa9ccb074477735bfcfa7"
+    },
+    {
+     "path": "hero/masc_walk8b/north_05.png",
+     "sha256": "e9d90a0e8ad87c752604c59b8d8ca9628e7836c7b8611de522e79c97336a2111"
+    },
+    {
+     "path": "hero/masc_walk8b/north_06.png",
+     "sha256": "2739dfdea86ccc34e044142aedd6874567536c2a306436a68ccbec097ba58b39"
+    },
+    {
+     "path": "hero/masc_walk8b/north_07.png",
+     "sha256": "6c1f4d7524423ab0eb68db9eedb66d10e7d520810d2ec3907f551f50f2fb07fc"
+    },
+    {
+     "path": "hero/masc_walk8b/south_00.png",
+     "sha256": "be9d68b4825df0d1925ec1f94986a499173960ba6b223121a316ffc58893e2db"
+    },
+    {
+     "path": "hero/masc_walk8b/south_01.png",
+     "sha256": "61ce4e026eec228e32d8a116e8181c84972b2a74bb003bb47c9f0e744550baea"
+    },
+    {
+     "path": "hero/masc_walk8b/south_02.png",
+     "sha256": "cce458be84302c4bfbd6cf80fd7f0c281599332c52ff80e8685576125a65fab3"
+    },
+    {
+     "path": "hero/masc_walk8b/south_03.png",
+     "sha256": "d45c7e3bbdb4be9866030bd64411af41dae653fee366cf63c80ab2b58cc9c387"
+    },
+    {
+     "path": "hero/masc_walk8b/south_04.png",
+     "sha256": "1f2bca6610080de1051098c186ed08551c6a3e5a35037f3d96ce43849c954227"
+    },
+    {
+     "path": "hero/masc_walk8b/south_05.png",
+     "sha256": "3242cd557791f8d7b2460dc7ed70e4ec25aa726b10b1ef60cd29d7e2efd111ee"
+    },
+    {
+     "path": "hero/masc_walk8b/south_06.png",
+     "sha256": "bbd747c93d7a8c5d671312586e308dfda114760b72ef625e303929491a85057f"
+    },
+    {
+     "path": "hero/masc_walk8b/south_07.png",
+     "sha256": "31b3860143b15cdecf287cf02193b7208f58e307b4e01f4f52a82905a0e3d23a"
+    }
+   ]
+  },
+  {
+   "asset": "hero/masc_run8",
+   "decision": "em uso (candidata ativa)",
+   "note": "corrida masculina leste/sul/norte",
+   "ledger": [
+    {
+     "id": "anim_masc_run8",
+     "job_id": "78c838bb-c959-4e02-bb92-e9515e5be5ea+ac516955-ca12-4f03-9536-35d0d1a3976d+1d3ba7a1-1b62-44b9-8891-41b9c948e5ea",
+     "cost": 3.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/masc_run8/east_00.png",
+     "sha256": "ab9e11e05bc0e64161269dd862ddf1288f605d85edd4007fe5ab7e3d8385ea07"
+    },
+    {
+     "path": "hero/masc_run8/east_01.png",
+     "sha256": "5babce4141306c63931f0f6236495ccb5fa29a178f6a16c1ba0d4ecc06e9c83d"
+    },
+    {
+     "path": "hero/masc_run8/east_02.png",
+     "sha256": "db5d9c01dc1de0dcfa6deedfce90513eb07e0327efad5853dbf87404f7d47133"
+    },
+    {
+     "path": "hero/masc_run8/east_03.png",
+     "sha256": "2d4599841c52e886172a32a7c7eb3b2b928d3b6bf6195c2cac4ffbf4d58493ae"
+    },
+    {
+     "path": "hero/masc_run8/east_04.png",
+     "sha256": "7ebb46c8ec1b94a5cd686ae0f3888aec810af7839be2ca858e33aa3eb2ddbaec"
+    },
+    {
+     "path": "hero/masc_run8/east_05.png",
+     "sha256": "099fae17295bd833ba506cb6fc75c2b150e90d441c203b4537f1d748af56db41"
+    },
+    {
+     "path": "hero/masc_run8/east_06.png",
+     "sha256": "520217016a225a7f42475fa68725486e9a012c7bd0898c13b4f89ab360ca964f"
+    },
+    {
+     "path": "hero/masc_run8/east_07.png",
+     "sha256": "c243e7529230de342295dd96cafe4252fe3ba6a9fa6d3517e9de4cfa6bf327bc"
+    },
+    {
+     "path": "hero/masc_run8/north_00.png",
+     "sha256": "1a4903854d9ecf824a60e56473d3668d0e30addfb3491746d0cf1a1f483b0c1f"
+    },
+    {
+     "path": "hero/masc_run8/north_01.png",
+     "sha256": "4c489272a5d8c52a56907e7ca631ba95c1d5855f408a84c848e443c7f3b7097b"
+    },
+    {
+     "path": "hero/masc_run8/north_02.png",
+     "sha256": "dbaa0420d5d70115d2f5d5d2e016df775d001a656c055df9216fe4df260c62a4"
+    },
+    {
+     "path": "hero/masc_run8/north_03.png",
+     "sha256": "f63c4d95cb76082aa8666d4963f024c6f20e238e107b639781233d77a5f3fd67"
+    },
+    {
+     "path": "hero/masc_run8/north_04.png",
+     "sha256": "daf18cacec2f77383f032d1abf64c12a2dbf99ace94550b7695e757907fbeb76"
+    },
+    {
+     "path": "hero/masc_run8/north_05.png",
+     "sha256": "428c1d74812bc492dd6c1243a5319dc49e8aed7414a162764ea3ffb004078794"
+    },
+    {
+     "path": "hero/masc_run8/north_06.png",
+     "sha256": "8bcc0aab0895d649203bad3a6de87a7f1d7271ba63d03d67b0359f8508330490"
+    },
+    {
+     "path": "hero/masc_run8/north_07.png",
+     "sha256": "a2e64f3e8680d96564d97f689c6e48569640c0617f0380bd1addefb713c83061"
+    },
+    {
+     "path": "hero/masc_run8/south_00.png",
+     "sha256": "c2bfeb523294967804ab02e1f4cc99d736f2ac70ad3e998ce9484ee3d90f7656"
+    },
+    {
+     "path": "hero/masc_run8/south_01.png",
+     "sha256": "dbd6fdd1f9f084ceca5ba3f7368a21ba8b675f084b75e57f92a62426f6a6e363"
+    },
+    {
+     "path": "hero/masc_run8/south_02.png",
+     "sha256": "6f7a2954f3f84edc682e5fc9657fbcbac470791e66cc9a3c07841439dfab2cc7"
+    },
+    {
+     "path": "hero/masc_run8/south_03.png",
+     "sha256": "21d3e28f34ece38f9a61ec0e0a3673ac756118974a75be3b87b1864e77a7ca35"
+    },
+    {
+     "path": "hero/masc_run8/south_04.png",
+     "sha256": "5e9264a70b95230a14e2f18396379b1bd243f846f9ecdb46c76d9679d86ec866"
+    },
+    {
+     "path": "hero/masc_run8/south_05.png",
+     "sha256": "7907b3c76e6373a2c1063a6723c53cd7b94190852527aa9ab9e2ad08ea44e892"
+    },
+    {
+     "path": "hero/masc_run8/south_06.png",
+     "sha256": "f023f530aff184483e38b40f08f1f16712cb7251d6b29335997f0b64290ae9c9"
+    },
+    {
+     "path": "hero/masc_run8/south_07.png",
+     "sha256": "64acb3ec728636096e606871660f1a3994a77ce9a67a1beb7baa966cb95d2a00"
+    }
+   ]
+  },
+  {
+   "asset": "hero/masc_pickup",
+   "decision": "em uso (candidata ativa)",
+   "note": "pegar/agachar (plantar, colher, recolher): leste",
+   "ledger": [
+    {
+     "id": "anim_masc_pickup",
+     "job_id": "75703e2a-0599-4334-8ead-dfd83f28b348",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/masc_pickup/east_00.png",
+     "sha256": "bbdeb983084b52cc7df3841d0dc389b4d8642d732f2d28d8a6ed8627b7f56bce"
+    },
+    {
+     "path": "hero/masc_pickup/east_01.png",
+     "sha256": "b42a88e047f5957222b847bddae4bc74a1f32ea5d40c287b35e504eb12dfe548"
+    },
+    {
+     "path": "hero/masc_pickup/east_02.png",
+     "sha256": "c254cba50685df29e5018b216daf4f98e0f6da3c27fd8069a55cb74a2adf1e35"
+    },
+    {
+     "path": "hero/masc_pickup/east_03.png",
+     "sha256": "06c919c3e7fe0ba5294fc411a2f66ed168b7668e38c0dc5d5a80ae42af739f57"
+    },
+    {
+     "path": "hero/masc_pickup/east_04.png",
+     "sha256": "536dc5bb63986142495bc98506e0d05530fda756155a58ae1a095b4538bfed46"
+    }
+   ]
+  },
+  {
+   "asset": "hero/fem_walk8",
+   "decision": "em uso (candidata ativa)",
+   "note": "caminhada feminina leste/sul/norte",
+   "ledger": [
+    {
+     "id": "anim_fem_walk8",
+     "job_id": "f7312ade-5b6a-4f88-ba40-00b092496245+1deb7c64-1dd1-4a94-b83c-41d8c68eaba4+d3af7f1a-b5a2-476c-9e81-533c9460d4f1",
+     "cost": 3.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/fem_walk8/east_00.png",
+     "sha256": "7ee70aabf463f96b1c64197c6dcc0ec0de8624a235fdcab067dbfd00ce0725fa"
+    },
+    {
+     "path": "hero/fem_walk8/east_01.png",
+     "sha256": "0869bbfa00b6a1027615e8fb28da9f814f468ff3ee340fa1a98c8c24896f94b1"
+    },
+    {
+     "path": "hero/fem_walk8/east_02.png",
+     "sha256": "4f736c784139de9b877583b3d16f70869e3410f4c271d0074474a509b7006d28"
+    },
+    {
+     "path": "hero/fem_walk8/east_03.png",
+     "sha256": "9a6d6b8890ea8558f2873ba523aafa8c1fe02ebfd09658119d102fc38017cb32"
+    },
+    {
+     "path": "hero/fem_walk8/east_04.png",
+     "sha256": "229c4add281daa7e0375e37a8b37b48f379472422185834728f93faaf4c20ed3"
+    },
+    {
+     "path": "hero/fem_walk8/east_05.png",
+     "sha256": "a32c724aac5a351bbcb7addb681c2514875af9d3bfb59a0fcb2941d52362ac0a"
+    },
+    {
+     "path": "hero/fem_walk8/east_06.png",
+     "sha256": "53781ff0269819c613a26be85707e7fd7c6971d07fd7e02f9fd3d96499779c15"
+    },
+    {
+     "path": "hero/fem_walk8/east_07.png",
+     "sha256": "a403d48bf7b8371b924e2b9dfe4c4e8c8376d86131ed03f54078085baf49be1c"
+    },
+    {
+     "path": "hero/fem_walk8/north_00.png",
+     "sha256": "d47696042138e81247f860311d5e2713c61dab9d30ddbc76f3193433259ae370"
+    },
+    {
+     "path": "hero/fem_walk8/north_01.png",
+     "sha256": "65b00be430155feb0dc536ea26a7dbef9949fb2becdb8b0a1ae122fd72e36498"
+    },
+    {
+     "path": "hero/fem_walk8/north_02.png",
+     "sha256": "d1be7e0d3561fb6f0a97fc4e914647c3c498872034561fa8e85cec05122f32e4"
+    },
+    {
+     "path": "hero/fem_walk8/north_03.png",
+     "sha256": "e5c1cda1ae65b1de77f53482873c7b9b1e2ca73554ec260775a334a61ccfd50f"
+    },
+    {
+     "path": "hero/fem_walk8/north_04.png",
+     "sha256": "f77c9b2a274c5b22968ce7be0313778a85910bf74a969804eab2d6cbc3d068e7"
+    },
+    {
+     "path": "hero/fem_walk8/north_05.png",
+     "sha256": "e8e97dbb7d2325aea5e884b0a88bf967dd2b9a29bc5ca71c33de00697e5037b6"
+    },
+    {
+     "path": "hero/fem_walk8/north_06.png",
+     "sha256": "ccdf0c97a93100c45e33e64bf53a330297179eae70e585e421fe3cb3cd33ab5b"
+    },
+    {
+     "path": "hero/fem_walk8/north_07.png",
+     "sha256": "32c9fa86153e35ac336ff5da4ce4b246e6aca8fa9bc3ed0810872d41819bf5ba"
+    },
+    {
+     "path": "hero/fem_walk8/south_00.png",
+     "sha256": "135477ce5e5c8880f8df7823cfacc566ca375447242d4dd5e3c1553c3ff8004d"
+    },
+    {
+     "path": "hero/fem_walk8/south_01.png",
+     "sha256": "71ff21d59f6bcfedb4eb5b137d68ddb8051310c9d8507206a08e618457f642aa"
+    },
+    {
+     "path": "hero/fem_walk8/south_02.png",
+     "sha256": "edb0c28b4eb3a03df36c08c98fc2b60e2c9574af4434172535546c5b4f8f98bf"
+    },
+    {
+     "path": "hero/fem_walk8/south_03.png",
+     "sha256": "10542048399e1d716e1167e60357fa002d4ff677705752a55e7f4f1b614de863"
+    },
+    {
+     "path": "hero/fem_walk8/south_04.png",
+     "sha256": "951a15d794237d69846790cb169602c93c61a1d4074942be5533b7bc13c5ae02"
+    },
+    {
+     "path": "hero/fem_walk8/south_05.png",
+     "sha256": "f754ab71b20f7fbfa18c0bf8c1ad251dd06314c17aa6f602638e90a95de7e5e5"
+    },
+    {
+     "path": "hero/fem_walk8/south_06.png",
+     "sha256": "cdfc1e8d350047d1a94ba07259e42c59824f3d1ee3354a3e19bd03ad8f398863"
+    },
+    {
+     "path": "hero/fem_walk8/south_07.png",
+     "sha256": "7b091a5f4ac47f6ec503b2fc46584341922464292fe24f872d3ebde09c314e67"
+    }
+   ]
+  },
+  {
+   "asset": "hero/fem_run8",
+   "decision": "em uso (candidata ativa)",
+   "note": "corrida feminina leste/sul/norte (algumas poses de perna escura no sul)",
+   "ledger": [
+    {
+     "id": "anim_fem_run8",
+     "job_id": "aec97eb0-1a39-4df6-982d-415efc2ad202+b65b0cea-ee5f-4597-bb1f-996e387e6a63+fb911810-83d1-4666-8612-a3b9e802485d",
+     "cost": 3.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/fem_run8/east_00.png",
+     "sha256": "60b2374db1825b85e15fcfda81646dfabeb5a1e2db0a39918ee6ded8605f4976"
+    },
+    {
+     "path": "hero/fem_run8/east_01.png",
+     "sha256": "718dd0e074dddb4f91ada62933d3b650f3db16e20a57600fe34f7bba5e9e3a97"
+    },
+    {
+     "path": "hero/fem_run8/east_02.png",
+     "sha256": "a91d3509704b29afa55106b56f7ba2b493e3b3fbf4b612c1e02f7afe06789b76"
+    },
+    {
+     "path": "hero/fem_run8/east_03.png",
+     "sha256": "d45cd67f9594a5508434c0244f09de2cb558d8a25de4b41883026c00aff9b246"
+    },
+    {
+     "path": "hero/fem_run8/east_04.png",
+     "sha256": "de2fa9df3f29cc7bb4eedef60016060cf966f9c91db424d49e1515ee1692d871"
+    },
+    {
+     "path": "hero/fem_run8/east_05.png",
+     "sha256": "bd6e0f914dc4298dfba000790c286bb8909f63991f67e33e6ebe1bb47fa407b7"
+    },
+    {
+     "path": "hero/fem_run8/east_06.png",
+     "sha256": "6691c58650c5085b678fe7030994948d527318e83b07d4b00272e67096a2bf26"
+    },
+    {
+     "path": "hero/fem_run8/east_07.png",
+     "sha256": "f62872ca93142b4a139e228e091b51532b477c013c37a1ebc059de42149c4fa2"
+    },
+    {
+     "path": "hero/fem_run8/north_00.png",
+     "sha256": "ca0d0b9c53d6fe8210323e3698152050d1c75e2ce9fe4aeccb2034b0d4186578"
+    },
+    {
+     "path": "hero/fem_run8/north_01.png",
+     "sha256": "083743c8a5db5ec2bda4b6add737a5029d0575c858d644b32d3251b12e6db86e"
+    },
+    {
+     "path": "hero/fem_run8/north_02.png",
+     "sha256": "4cd73566a105b6af72315614779fc84f23ee70aa60c9eaa60a41e61ad8f79fc3"
+    },
+    {
+     "path": "hero/fem_run8/north_03.png",
+     "sha256": "d4de67f430e7672ed35f082c4e3193744ee274f550a1785f7d08c3cd1eae97fb"
+    },
+    {
+     "path": "hero/fem_run8/north_04.png",
+     "sha256": "cba59f6aaa762c5a1268ecee94fbeafdaa28398ecc05a3ab9bccb9cb66a2f994"
+    },
+    {
+     "path": "hero/fem_run8/north_05.png",
+     "sha256": "3090b17a8e26912627ac78d5e743a888de1190aef969b46137910fd7b3bc5de4"
+    },
+    {
+     "path": "hero/fem_run8/north_06.png",
+     "sha256": "549f2850235d45e08ba4a2420057a3b64939eaba4b9533af49271869276e3e4c"
+    },
+    {
+     "path": "hero/fem_run8/north_07.png",
+     "sha256": "4d1b290a4f5cd1383b7ea165a87d757cced7e32e300fd630da6e350e56c3a429"
+    },
+    {
+     "path": "hero/fem_run8/south_00.png",
+     "sha256": "92357ebd1ae8cb1356104058d8cfb72d1e5c746a6271fa97e03b65167e02b24b"
+    },
+    {
+     "path": "hero/fem_run8/south_01.png",
+     "sha256": "374cb6ac12489d3ff850ac89a12431b9e031a1ef9a79f5a43182f97e7d81b584"
+    },
+    {
+     "path": "hero/fem_run8/south_02.png",
+     "sha256": "be124c2784c262515bd7ed26388352dfe5e0accebab96eedac412f1b5985932f"
+    },
+    {
+     "path": "hero/fem_run8/south_03.png",
+     "sha256": "cff92db3924ffc776665192fb1c72dcd4872481c97910d3b2f1c8ac85f68691e"
+    },
+    {
+     "path": "hero/fem_run8/south_04.png",
+     "sha256": "cd622ea1fca9a37347334e37a7918db3e52f5bf5aed4e2006167e4d7a729c089"
+    },
+    {
+     "path": "hero/fem_run8/south_05.png",
+     "sha256": "7748ff55a93a053dc74677f44c0a5908086e6123af31f1da444f91508945d494"
+    },
+    {
+     "path": "hero/fem_run8/south_06.png",
+     "sha256": "21c156a774d22970befbf189c7813ca287980847024df5360c182ad4ac595b42"
+    },
+    {
+     "path": "hero/fem_run8/south_07.png",
+     "sha256": "4026de6d35f4514e57dc00d002753869d1346f7af8cc96fd1f534bcac9830be4"
+    }
+   ]
+  },
+  {
+   "asset": "hero/fem_pickup",
+   "decision": "em uso (candidata ativa)",
+   "note": "pegar/agachar feminino: leste",
+   "ledger": [
+    {
+     "id": "anim_fem_pickup",
+     "job_id": "a2e2d116-9b72-40d7-9244-9433041833e2",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/fem_pickup/east_00.png",
+     "sha256": "cdb452d54409a76673759bd4dfb323afd271334ad2637ece42e885c883281585"
+    },
+    {
+     "path": "hero/fem_pickup/east_01.png",
+     "sha256": "e6c133083d419201255c8d9035f7392bb7e9cc7ba4623f4099cb804e224470d7"
+    },
+    {
+     "path": "hero/fem_pickup/east_02.png",
+     "sha256": "057dd7dae060edcbe393bdda128c2bed243d712719d0826ff003682935130e0f"
+    },
+    {
+     "path": "hero/fem_pickup/east_03.png",
+     "sha256": "a5a41696589c798e0b525e4aacbbcec60b6b7a60a170685e9d16cdbd308be640"
+    },
+    {
+     "path": "hero/fem_pickup/east_04.png",
+     "sha256": "e66f584db47701fbdde2a3abb44623b38e115b2f19d6f868baad01d88b54a3ed"
     }
    ]
   },

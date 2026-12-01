@@ -327,3 +327,7 @@ Correção de direção: o usuário reprovou a escala e o protagonista estreito.
 
 ## 2026-12-01 | M06 (rodada 3)
 Auditoria 6485d09 reprovou o protagonista v2. Receita nova (v3 do zero + mannequin, vista alta) deu bases m/f com identidade; interior da casa refeito na escala com validação real. Crédito 92/100; saldo 1.908.
+
+
+## 2026-12-01 | M06 (rodada 4)
+Bases aprovadas e animadas (106/106 gerações). Receita: v3+mannequin → template walking/running/picking-up por direção, oeste espelhado, redução 48→38 px. Sistema de progressão e ações integrados; achados: sleep-cycle/swimming não existem para humanos; telas do menu sem `match` não apareciam.

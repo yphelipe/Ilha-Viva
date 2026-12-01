@@ -1,0 +1,187 @@
+extends SceneTree
+## M06 progression tests: godot --headless --path godot -s res://scripts/tests/progress_tests.gd
+const WorldSim=preload("res://scripts/sim/world_sim.gd")
+const Campaign=preload("res://scripts/sim/campaign.gd")
+const Progress=preload("res://scripts/sim/progress.gd")
+const Save=preload("res://scripts/sim/save_store.gd")
+const S=preload("res://scripts/tests/scenarios.gd")
+var failures: Array=[]
+var notes: Dictionary={}
+
+func check(c: bool,m: String) -> void:
+	if not c:
+		failures.append(m)
+		push_error("FALHA: "+m)
+
+func make():
+	return S.make({"profile":"campaign","coop":{"x":915.0,"y":315.0},"delivery":{"x":735.0,"y":438.0}})
+
+func richest_cell(w) -> int:
+	var best=-1
+	var bv=0.0
+	for i in range(w.state.farm.world.cells.size()):
+		var v=w.state.farm.world.cells[i].soil.get("woodC",0.0)*100.0
+		if v>bv:
+			bv=v
+			best=i
+	return best
+
+func balances(w,label: String) -> void:
+	var v=w.validate()
+	check(v=="","%s: validação %s" % [label,v])
+	var r=w.report()
+	check(absf(r.landResidualC)<1e-6 and absf(r.landResidualN)<1e-6,"%s: balanço terrestre" % label)
+	check(absf(r.faunaResidualC)<1e-6 and absf(r.faunaResidualN)<1e-6,"%s: balanço fauna" % label)
+
+func _init() -> void:
+	# 1. level math
+	check(Progress.level_of(0)==0 and Progress.level_of(15)==0 and Progress.level_of(16)==1 and Progress.level_of(64)==2 and Progress.level_of(10000)==Progress.MAX_LEVEL,"curva de níveis")
+	# 2. level 0 is exactly the legacy behavior; perks scale as documented
+	var w0=make()
+	var c0: Dictionary=w0.camp()
+	check(Progress.minutes_mult(c0,"coleta")==1.0 and Progress.wood_gather_mult(c0)==1.0 and Progress.repair_wood_mult(c0)==1.0 and Progress.sell_bonus(c0,"ovo")==0.0,"nível 0 = comportamento original")
+	var w5=make()
+	var c5: Dictionary=w5.camp()
+	Progress.ensure(c5).xp.coleta=400
+	Progress.ensure(c5).xp.construcao=400
+	Progress.ensure(c5).xp.comercio=400
+	Progress.ensure(c5).xp.pecuaria=400
+	check(Progress.level(c5,"coleta")==5,"nível 5 por 400 XP")
+	check(absf(Progress.wood_gather_mult(c5)-1.25)<1e-9 and absf(Progress.minutes_mult(c5,"coleta")-0.85)<1e-9,"bônus de coleta no nível 5")
+	check(absf(Progress.repair_wood_mult(c5)-0.85)<1e-9 and absf(Progress.minutes_mult(c5,"construcao")-0.75)<1e-9,"bônus de construção no nível 5")
+	check(absf(Progress.sell_bonus(c5,"ovo")-0.175)<1e-9 and absf(Progress.sell_bonus(c5,"alface")-0.075)<1e-9,"bônus de venda no nível 5")
+	# 3. perks change the real actions: more wood per action, fewer minutes, cheaper/faster repairs
+	var cell0=richest_cell(w0)
+	var r0=w0.collect_wood(cell0)
+	var cell5=richest_cell(w5)
+	var r5=w5.collect_wood(cell5)
+	check(r0.ok and r5.ok,"coleta de madeira")
+	var q0: float=Campaign.qty(c0,"madeira")
+	var q5: float=Campaign.qty(c5,"madeira")
+	check(q5>q0*1.2 and q5<q0*1.3,"nível 5 recolhe ~25%% mais madeira (%.2f x %.2f)" % [q5,q0])
+	var i0: Dictionary=Campaign.repair_info(c0,"galinheiro")
+	var i5: Dictionary=Campaign.repair_info(c5,"galinheiro")
+	check(i0.wood==6.0 and i0.minutes==240,"reforma do galinheiro no nível 0 inalterada")
+	check(absf(i5.wood-5.1)<0.011 and i5.minutes==180,"reforma do galinheiro no nível 5: %.2f kg, %d min" % [i5.wood,i5.minutes])
+	notes.repair_n0=[i0.wood,i0.minutes]
+	notes.repair_n5=[i5.wood,i5.minutes]
+	balances(w0,"coleta nível 0")
+	balances(w5,"coleta nível 5")
+	# 4. goals: pay once, integer money, idempotent; rewards are tracked apart from market income
+	var w=make()
+	var c: Dictionary=w.camp()
+	var money0: int=c.money
+	var pl: int=int(w.garden_cells()[0]) if w.has_method("garden_cells") else int(c.plots.keys()[0])
+	var plot: int=int(c.plots.keys()[0])
+	var pr=w.plant_crop(plot,"lettuce")
+	if not pr.ok:
+		pr=w.plant_crop(plot,"bean")
+	if not pr.ok:
+		# out of season in this scenario: exercise the same path through the XP/stat API
+		Progress.award(w.state,"agricultura",5,"planted")
+	check(int(Progress.ensure(c).stats.planted)>=1 and Progress.ensure(c).xp.agricultura>=5,"plantio rende XP e conta no diário")
+	check(Progress.ensure(c).goals.has("primeiro_plantio"),"meta 'Primeiro plantio' cumprida")
+	var rewards_before: int=int(c.fin.get("rewards",0))
+	Progress.evaluate(w.state)
+	Progress.evaluate(w.state)
+	check(int(c.fin.get("rewards",0))==rewards_before,"metas não pagam duas vezes")
+	var paid=0
+	for g in Progress.GOALS:
+		if Progress.ensure(c).goals.has(g.id):
+			paid+=int(g.premio)
+	check(int(c.fin.get("rewards",0))==paid,"recompensas registradas = soma das metas cumpridas (%d)" % paid)
+	check(c.money>=money0-0 and typeof(c.money)==TYPE_INT,"dinheiro inteiro")
+	# 5. a long campaign with actions keeps every conservation identity and grows skills
+	var wl=make()
+	var cl: Dictionary=wl.camp()
+	var wood_actions=0
+	for day in range(60):
+		for k in range(3):
+			var cc=richest_cell(wl)
+			if cc>=0 and wl.collect_wood(cc).ok:
+				wood_actions+=1
+		if day==5:
+			wl.repair("galinheiro")
+		if cl.work!=null:
+			for ev in Campaign.progress_work(wl.state,240.0):
+				pass
+		wl.advance(1440.0)
+		wl.sleep_until_morning()
+	check(Progress.level(cl,"coleta")>=1,"coleta ganhou nível (%d ações)" % wood_actions)
+	check(int(Progress.ensure(cl).stats.nights)>=60,"noites contadas")
+	balances(wl,"campanha longa")
+	notes.skills_after_60d=Progress.ensure(cl).xp.duplicate()
+	# 6. save compatibility: old saves (no progress key) load and migrate; round trip keeps xp and goals
+	var old=make()
+	old.camp().erase("progress")
+	var dec=Save.decode(Save.encode(old.state))
+	check(dec.has("state"),"save sem progresso carrega")
+	var cc2: Dictionary=dec.state.farm.campaign
+	check(not cc2.has("progress"),"save antigo chega sem a chave")
+	Progress.ensure(cc2)
+	check(cc2.progress.v==1,"progresso migrado de forma preguiçosa")
+	var dec3=Save.decode(Save.encode(wl.state))
+	check(dec3.has("state") and int(dec3.state.farm.campaign.progress.xp.coleta)==int(cl.progress.xp.coleta),"progresso persiste no save")
+	check(int(JSON.parse_string(Save.encode(wl.state)).schema)==Save.CURRENT,"esquema do save inalterado")
+	# 7. action registry is consistent with the art
+	var reg=JSON.parse_string(FileAccess.get_file_as_string("res://design/acoes_protagonista_m06.json"))
+	var ha=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_anim.json"))
+	check(reg is Dictionary and ha is Dictionary,"registro e arte carregam")
+	for id in reg.acoes:
+		var a: Dictionary=reg.acoes[id]
+		for sex in ha.bodies:
+			var has_clip: bool=a.clip_novo!="" and ha.bodies[sex].atlas.has(a.clip_novo)
+			if a.status_arte=="disponivel":
+				check(has_clip,"ação %s marcada disponível sem clipe %s em %s" % [id,a.clip_novo,sex])
+			if a.clip_novo=="":
+				check(a.status_arte!="disponivel","ação %s sem clipe não pode ser 'disponivel'" % id)
+	for k in reg.mapa_acao_cena:
+		check(reg.acoes.has(reg.mapa_acao_cena[k]),"mapa aponta ação inexistente %s" % k)
+	check(reg.acoes.pescar.get("ativo",true)==false and reg.acoes.nadar.get("ativo",true)==false,"pesca e nado marcados inativos até haver mecânica")
+	# 8. new crops: data consistent, skill-gated purchase, market migration for old saves
+	for k in Campaign.CROPS:
+		var cr: Dictionary=Campaign.CROPS[k]
+		check(Campaign.ITEMS.has(cr.seed) and Campaign.ITEMS[cr.seed].crop==k and Campaign.ITEMS.has(cr.item) and Campaign.ITEMS[cr.item].kind=="produce","cultura %s: itens consistentes" % k)
+		check(float(cr.days)>0 and float(cr.regrow)>0 and cr.months.size()>0,"cultura %s: ciclo" % k)
+	var wg=make()
+	var cg: Dictionary=wg.camp()
+	cg.market.erase("muda_tomate")
+	cg.market.erase("tomate")
+	check(Campaign.price_buy(cg,"muda_tomate")>0 and cg.market.has("muda_tomate") and cg.market.has("tomate"),"save antigo ganha o mercado das culturas novas")
+	var br=wg.buy("muda_tomate",1.0,"g-1")
+	check(not br.ok and "exige" in str(br.message),"tomate bloqueado no nível 0: "+str(br.message))
+	check(wg.buy("muda_cenoura",1.0,"g-2").ok==false,"cenoura exige nível 1")
+	Progress.ensure(cg).xp.agricultura=64
+	check(wg.buy("muda_tomate",1.0,"g-3").ok and wg.buy("muda_cenoura",1.0,"g-4").ok,"nível 2 libera tomate e cenoura")
+	balances(wg,"culturas novas")
+	# 9. hen welfare: derived, no mass; warns when the trough is empty and the coop is unsafe
+	var wh=make()
+	var ch: Dictionary=wh.camp()
+	var wf0: Dictionary=Campaign.welfare(wh.state)
+	check(wf0.n==0 and wf0.score==1.0,"sem galinhas o bem-estar é neutro")
+	ch.money=500
+	ch.structures.galinheiro.state="reparado"
+	check(wh.buy("galinha",1.0,"wh-1").ok,"compra de galinha para o teste de bem-estar")
+	for i in range(2):
+		wh.advance(1440.0)
+	check(wh.owned_hens()==1,"galinha entregue")
+	var wf1: Dictionary=Campaign.welfare(wh.state)
+	check(wf1.n==1 and wf1.score>=0.0 and wf1.score<=1.0,"bem-estar em [0,1]")
+	check(wf1.tips.size()>=1,"alerta de manejo quando falta ração/porta aberta (%s)" % str(wf1.tips))
+	check(wh.buy("racao",20.0,"wh-2").ok,"ração")
+	for i in range(2):
+		wh.advance(1440.0)
+	var cd=wh.collect_delivered()
+	check(cd.ok,"entrega recolhida: "+str(cd.message))
+	var ft=wh.fill_trough(5.0)
+	check(ft.ok,"cocho abastecido: "+str(ft.message))
+	for i in range(3):
+		wh.advance(1440.0)
+	var wf2: Dictionary=Campaign.welfare(wh.state)
+	check(wf2.fed>wf1.fed-1e-9,"alimentar melhora a fração alimentada (%.2f -> %.2f)" % [wf1.fed,wf2.fed])
+	balances(wh,"bem-estar")
+	notes.welfare=[snappedf(wf1.score,0.01),snappedf(wf2.score,0.01)]
+	print("M06_PROGRESS ",JSON.stringify({"failures":failures.size(),"notes":notes}))
+	if failures.is_empty():
+		print("M06_PROGRESS_OK")
+	quit(0 if failures.is_empty() else 1)

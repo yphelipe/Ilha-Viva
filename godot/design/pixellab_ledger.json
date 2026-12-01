@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1909.0,
- "balance_verified_at": "2026-12-01T19:29:21.890298+00:00",
+ "balance_verified": 1895.0,
+ "balance_verified_at": "2026-12-01T20:01:59.291626+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -1315,6 +1315,197 @@
    ],
    "actual": 1.0,
    "balance_after": 1908.0
+  },
+  {
+   "id": "anim_masc_walk8",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc walking-8-frames ['east']",
+   "balance_before": 1908.0,
+   "created": "2026-12-01T19:56:51.012576+00:00",
+   "job_id": "2a92f3fa-d2f3-4a59-9f1b-b2aa11580373",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1907.0
+  },
+  {
+   "id": "anim_masc_walk8b",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc walking-8-frames ['south', 'north']",
+   "balance_before": 1907.0,
+   "created": "2026-12-01T19:57:49.589810+00:00",
+   "job_id": "5ca27107-cf16-47ff-90e2-0da989e63a39+cafa432d-fbab-40b6-8fb1-63f8a6c7a81b",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 2.0,
+   "balance_after": 1905.0
+  },
+  {
+   "id": "anim_masc_run8",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc running-8-frames ['east', 'south', 'north']",
+   "balance_before": 1905.0,
+   "created": "2026-12-01T19:58:24.932388+00:00",
+   "job_id": "78c838bb-c959-4e02-bb92-e9515e5be5ea+ac516955-ca12-4f03-9536-35d0d1a3976d+1d3ba7a1-1b62-44b9-8891-41b9c948e5ea",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1902.0
+  },
+  {
+   "id": "anim_masc_sleep",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/characters/animations",
+   "note": "masc sleep-cycle ['east']",
+   "balance_before": 1902.0,
+   "created": "2026-12-01T19:59:08.003432+00:00",
+   "job_id": "anim_masc_sleep:http422",
+   "actual": 0.0,
+   "balance_after": 1902.0,
+   "error": "{\"detail\": \"Invalid template_animation_id 'sleep-cycle' for template 'mannequin'. Available: backflip, breathing-idle, cross-punch, crouched-walking, crouching, drinking, falling-back-death, fight-stance-idle-8-frames, fireball, flying-kick, front-flip, getting-up, high-kick, hurricane-kick, jumping-1, jumping-2, lead-jab, leg-sweep, picking-up, pull-heavy-object, pushing, roundhouse-kick, running"
+  },
+  {
+   "id": "anim_fem_sleep",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/characters/animations",
+   "note": "fem sleep-cycle ['east']",
+   "balance_before": 1902.0,
+   "created": "2026-12-01T19:59:09.388249+00:00",
+   "job_id": "anim_fem_sleep:http422",
+   "actual": 0.0,
+   "balance_after": 1902.0,
+   "error": "{\"detail\": \"Invalid template_animation_id 'sleep-cycle' for template 'mannequin'. Available: backflip, breathing-idle, cross-punch, crouched-walking, crouching, drinking, falling-back-death, fight-stance-idle-8-frames, fireball, flying-kick, front-flip, getting-up, high-kick, hurricane-kick, jumping-1, jumping-2, lead-jab, leg-sweep, picking-up, pull-heavy-object, pushing, roundhouse-kick, running"
+  },
+  {
+   "id": "anim_fem_walk8",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem walking-8-frames ['east', 'south', 'north']",
+   "balance_before": 1902.0,
+   "created": "2026-12-01T19:59:34.525165+00:00",
+   "job_id": "f7312ade-5b6a-4f88-ba40-00b092496245+1deb7c64-1dd1-4a94-b83c-41d8c68eaba4+d3af7f1a-b5a2-476c-9e81-533c9460d4f1",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1899.0
+  },
+  {
+   "id": "anim_fem_run8",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem running-8-frames ['east', 'south', 'north']",
+   "balance_before": 1899.0,
+   "created": "2026-12-01T20:00:17.811030+00:00",
+   "job_id": "aec97eb0-1a39-4df6-982d-415efc2ad202+b65b0cea-ee5f-4597-bb1f-996e387e6a63+fb911810-83d1-4666-8612-a3b9e802485d",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1896.0
+  },
+  {
+   "id": "anim_masc_pickup",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc picking-up ['east']",
+   "balance_before": 1896.0,
+   "created": "2026-12-01T20:01:08.792401+00:00",
+   "job_id": "75703e2a-0599-4334-8ead-dfd83f28b348",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1895.0
+  },
+  {
+   "id": "anim_fem_pickup",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem picking-up ['east']",
+   "balance_before": 1895.0,
+   "created": "2026-12-01T20:01:59.291626+00:00",
+   "job_id": "a2e2d116-9b72-40d7-9244-9433041833e2",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1894.0
   }
  ]
 }

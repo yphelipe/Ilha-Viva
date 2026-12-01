@@ -119,9 +119,9 @@
     "id": "pele_2",
     "nome": "Média clara",
     "rgb": [
-     211,
-     165,
-     151
+     218,
+     138,
+     100
     ]
    },
    {
@@ -159,6 +159,15 @@
      70,
      52
     ]
+   },
+   {
+    "id": "pele_f",
+    "nome": "Original da base feminina",
+    "rgb": [
+     228,
+     149,
+     112
+    ]
    }
   ],
   "cabelo": [
@@ -166,9 +175,9 @@
     "id": "cabelo_1",
     "nome": "Castanho",
     "rgb": [
-     88,
-     64,
-     56
+     122,
+     54,
+     50
     ]
    },
    {
@@ -233,6 +242,15 @@
      220,
      222
     ]
+   },
+   {
+    "id": "cabelo_f",
+    "nome": "Original da base feminina",
+    "rgb": [
+     144,
+     50,
+     43
+    ]
    }
   ],
   "jaqueta": [
@@ -240,9 +258,9 @@
     "id": "jaq_1",
     "nome": "Azul",
     "rgb": [
-     78,
-     97,
-     130
+     63,
+     99,
+     148
     ]
    },
    {
@@ -289,6 +307,15 @@
      62,
      96
     ]
+   },
+   {
+    "id": "jaq_f",
+    "nome": "Original da base feminina",
+    "rgb": [
+     83,
+     128,
+     75
+    ]
    }
   ],
   "camisa": [
@@ -296,9 +323,9 @@
     "id": "cam_1",
     "nome": "Creme",
     "rgb": [
-     206,
-     195,
-     189
+     237,
+     210,
+     172
     ]
    },
    {
@@ -336,6 +363,15 @@
      196,
      110
     ]
+   },
+   {
+    "id": "cam_f",
+    "nome": "Original da base feminina",
+    "rgb": [
+     250,
+     248,
+     239
+    ]
    }
   ],
   "calca": [
@@ -343,9 +379,9 @@
     "id": "cal_1",
     "nome": "Marrom",
     "rgb": [
-     115,
-     87,
-     78
+     101,
+     38,
+     58
     ]
    },
    {
@@ -383,6 +419,15 @@
      100,
      66
     ]
+   },
+   {
+    "id": "cal_f",
+    "nome": "Original da base feminina",
+    "rgb": [
+     125,
+     60,
+     56
+    ]
    }
   ],
   "botas": [
@@ -390,9 +435,9 @@
     "id": "bot_1",
     "nome": "Marrom",
     "rgb": [
-     96,
-     70,
-     61
+     116,
+     47,
+     54
     ]
    },
    {
@@ -420,6 +465,15 @@
      150,
      124,
      92
+    ]
+   },
+   {
+    "id": "bot_f",
+    "nome": "Original da base feminina",
+    "rgb": [
+     134,
+     90,
+     94
     ]
    }
   ]
@@ -602,14 +656,14 @@
    "id": "F2",
    "rotulo": "Modelo F2 — média",
    "corpo": "fem_media",
-   "pele": "pele_3",
+   "pele": "pele_f",
    "cabelo_estilo": "cabelo_base",
-   "cabelo": "cabelo_3",
+   "cabelo": "cabelo_f",
    "barba": "sem_barba",
-   "jaqueta": "jaq_4",
-   "camisa": "cam_3",
-   "calca": "cal_1",
-   "botas": "bot_1",
+   "jaqueta": "jaq_f",
+   "camisa": "cam_f",
+   "calca": "cal_f",
+   "botas": "bot_f",
    "acessorios": [
     "nenhum"
    ]

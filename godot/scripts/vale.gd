@@ -223,10 +223,42 @@ func _ready() -> void:
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
+func hero_body_key() -> String:
+	var prof: Dictionary=Appearance.default_profile()
+	if sim!=null:
+		prof=Appearance.ensure(sim.state)
+	return "fem" if str(prof.presentation_id)=="fem" else "masc"
+
+var hero_anim_data: Dictionary={}
+
+func _hero_anim() -> Dictionary:
+	if hero_anim_data.is_empty() and FileAccess.file_exists("res://data/hero_anim.json"):
+		var ha=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_anim.json"))
+		if ha is Dictionary:
+			hero_anim_data=ha
+	return hero_anim_data
+
+func hero_mode() -> String:
+	var ex: String=RigDb.explicit_set()
+	if ex=="approved":
+		return "approved"
+	if ex=="pixellab" or RigDb.promoted_set("hero")=="pixellab":
+		return "v2"
+	if ex=="bases" or RigDb.promoted_set("hero")=="bases":
+		return "bases" if not _hero_anim().is_empty() else "approved"
+	return "approved"
+
+## Hero atlas/images. Approved bases (M06 round 4): masculine/feminine PixelLab bodies from the appearance profile;
+## actions without art stay missing on purpose (the player shows feedback instead of mixing the old style in).
+## The old atlas is the fallback (--art=approved or toggle_art()).
 func _hero_art() -> Array:
 	var hero_atlas: Dictionary=data["hero_atlas"]
 	var hero_images: Dictionary=data["hero_images"]
-	if (RigDb.promoted_set("hero")=="pixellab" or RigDb.explicit_set()=="pixellab") and RigDb.explicit_set()!="approved" and FileAccess.file_exists("res://data/hero_pixellab.json"):
+	var mode: String=hero_mode()
+	if mode=="bases":
+		var body: Dictionary=_hero_anim().bodies[hero_body_key()]
+		return [body.atlas.duplicate(true),body.images.duplicate(true)]
+	if mode=="v2" and FileAccess.file_exists("res://data/hero_pixellab.json"):
 		var hp=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_pixellab.json"))
 		if hp is Dictionary:
 			hero_atlas=hero_atlas.duplicate(true)
@@ -248,32 +280,37 @@ func _hero_pl() -> Dictionary:
 ## Recolored hero frames for a profile ({} when the art needs no recoloring or the old art is active).
 func tint_frames_for(profile: Dictionary,only: Array=[],preview: bool=false) -> Dictionary:
 	var out: Dictionary={}
-	var hp: Dictionary=_hero_pl()
-	if hp.is_empty() or RigDb.explicit_set()=="approved":
-		return out
-	if not preview and not (RigDb.promoted_set("hero")=="pixellab" or RigDb.explicit_set()=="pixellab"):
+	var mode: String=hero_mode()
+	var pack: Dictionary={}
+	if mode=="bases":
+		pack=_hero_anim().bodies[hero_body_key()]
+	elif mode=="v2":
+		pack=_hero_pl()
+	if pack.is_empty():
 		return out
 	var table: Dictionary=Appearance.recolor_table(profile)
-	if Appearance.is_identity(table,hp.materials):
+	if Appearance.is_identity(table,pack.materials):
 		return out
-	for fid in hp.images:
+	for fid in pack.images:
 		if not only.is_empty() and not only.has(fid):
 			continue
-		var t=load("res://data/"+hp.images[fid])
-		var m=load("res://data/"+hp.masks[fid])
+		var t=load("res://data/"+pack.images[fid])
+		var m=load("res://data/"+pack.masks[fid])
 		if t is Texture2D and m is Texture2D:
-			out[fid]=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),hp.materials,table))
+			out[fid]=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),pack.materials,table))
 	return out
 
 func apply_appearance() -> void:
 	var prof: Dictionary=Appearance.ensure(sim.state)
+	var art=_hero_art()
+	hero.tint_frames={}
+	hero.call("reload_art",art[0],art[1])
 	hero.call("set_tint",tint_frames_for(prof))
 
 ## Reversible A/B of the art (candidates x old art) without restarting: hero + animals are rebuilt.
 func toggle_art() -> String:
 	RigDb.override_set="" if RigDb.override_set=="approved" else "approved"
 	var art=_hero_art()
-	hero.call("reload_art",art[0],art[1])
 	apply_appearance()
 	_rebuild_fauna()
 	var label: String="arte antiga" if RigDb.override_set=="approved" else "candidatas PixelLab"
@@ -865,7 +902,9 @@ func _smoke() -> void:
 
 func _capture(folder: String) -> void:
 	var ok: bool
-	if "--interior" in OS.get_cmdline_user_args():
+	if "--protagonistas" in OS.get_cmdline_user_args():
+		ok=await Capture.run_protagonistas(self,folder)
+	elif "--interior" in OS.get_cmdline_user_args():
 		ok=await Capture.run_interior(self,folder)
 	elif "--bases" in OS.get_cmdline_user_args():
 		ok=await Capture.run_bases(self,folder)

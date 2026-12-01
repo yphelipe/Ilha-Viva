@@ -14,6 +14,8 @@ on:
       - 'tools/appearance_masks.py'
       - 'tools/bases_sets.py'
       - 'tools/interiores_sets.py'
+      - 'tools/bases_anim_sets.py'
+      - 'tools/calibra_heroi.py'
       - 'tools/world_art.py'
       - '.github/workflows/godot-native.yml'
   workflow_dispatch:
@@ -66,6 +68,12 @@ jobs:
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/appearance_tests.gd 2>&1 | tee "$RUNNER_TEMP/appearance.log"
           grep -q M06_APPEARANCE_OK "$RUNNER_TEMP/appearance.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/appearance.log"
+          timeout 400 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tests/hero_tests.gd 2>&1 | tee "$RUNNER_TEMP/hero.log"
+          grep -q M06_HERO_OK "$RUNNER_TEMP/hero.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/hero.log"
+          timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/progress_tests.gd 2>&1 | tee "$RUNNER_TEMP/progress.log"
+          grep -q M06_PROGRESS_OK "$RUNNER_TEMP/progress.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/progress.log"
           timeout 180 "$GODOT" --headless --path godot -- --smoke --campaign 2>&1 | tee "$RUNNER_TEMP/smoke_m06.log"
           grep -q M06_SMOKE_OK "$RUNNER_TEMP/smoke_m06.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/smoke_m06.log"
@@ -100,7 +108,7 @@ jobs:
         run: |
           mkdir -p dist
           zip -qr dist/Ilha_Viva_Godot_M05.zip godot -x 'godot/.godot/*' 'godot/build/*' 'godot/data/*'
-          cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" "$RUNNER_TEMP/campaign.log" "$RUNNER_TEMP/appearance.log" "$RUNNER_TEMP/smoke_m06.log" dist/
+          cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" "$RUNNER_TEMP/campaign.log" "$RUNNER_TEMP/appearance.log" "$RUNNER_TEMP/hero.log" "$RUNNER_TEMP/progress.log" "$RUNNER_TEMP/smoke_m06.log" dist/
       - uses: actions/upload-artifact@v4
         with:
           name: Ilha-Viva-Godot-M05-projeto

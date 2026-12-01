@@ -161,6 +161,33 @@ static func run_campaign(world: Node2D,folder: String) -> bool:
 		if not await save_view(world,folder+"/"+t[1]+".png"):
 			return false
 		world.menu.toggle(false)
+	# progression screen and an animated action (plant) with the active body
+	_place(world,spawn)
+	world.menu.toggle(true)
+	world.menu._tab("diary")
+	await tree.process_frame
+	await tree.process_frame
+	if not await save_view(world,folder+"/c07b_menu_diario.png"):
+		return false
+	world.menu.toggle(false)
+	var plot_key=str(world.garden_cells()[0])
+	var gp: Array=world.data.garden[plot_key]
+	world.hero.position=Vector2(gp[0],gp[1]+6)
+	world.hero.dir="down"
+	world.camps.perform({"kind":"plant","crop":"lettuce","index":int(plot_key),"label":"Plantar alface"})
+	for i in range(14):
+		await tree.physics_frame
+	var cam0: Camera2D=world.get_viewport().get_camera_2d()
+	var zz: Vector2=cam0.zoom
+	_place(world,world.hero.position+Vector2(0,-10))
+	cam0.zoom=Vector2(3.4,3.4)
+	cam0.force_update_scroll()
+	cam0.reset_smoothing()
+	if not await save_view(world,folder+"/c07c_acao_plantar.png"):
+		return false
+	cam0.zoom=zz
+	for i in range(60):
+		await tree.physics_frame
 	# real flow: gather wood, repair the coop through the timed work mode
 	var guard=0
 	while Campaign.qty(c,"madeira")<6.0 and guard<60:
@@ -413,6 +440,38 @@ static func run_bases(world: Node2D,folder: String) -> bool:
 		return false
 	cam.zoom=z0
 	world.hero.visible=true
+	return true
+
+## The two animated protagonists in the real scene (profile -> body), game zoom and 3.4x. Run: -- --protagonistas --capture-dir=<dir>
+static func run_protagonistas(world: Node2D,folder: String) -> bool:
+	const Appearance=preload("res://scripts/sim/appearance.gd")
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	for pid in ["M2","F2"]:
+		world.sim.state.appearance=Appearance.from_preset(pid)
+		world.apply_appearance()
+		world.hero.position=Vector2(748,392)
+		world.hero.dir="down"
+		world.hero.call("visual_step",0.0,false,0.2)
+		_place(world,world.hero.position+Vector2(0,-4))
+		for i in range(6):
+			await tree.process_frame
+		if not await save_view(world,folder+"/protagonista_%s_jogo.png" % pid):
+			return false
+		cam.zoom=Vector2(3.4,3.4)
+		cam.force_update_scroll()
+		cam.reset_smoothing()
+		for i in range(6):
+			await tree.process_frame
+		if not await save_view(world,folder+"/protagonista_%s_zoom.png" % pid):
+			return false
+		cam.zoom=z0
+	world.sim.state.appearance=Appearance.from_preset("M2")
+	world.apply_appearance()
 	return true
 
 ## Interior of the house on the real scale: door, table, bed, stove and an overview. Run: -- --interior --capture-dir=<dir>

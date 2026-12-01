@@ -585,3 +585,7 @@ Régua única de 20,6 px por metro (`ESCALA_REFERENCIA_M06.md`). Protagonista pe
 
 ## Interiores e protagonista (rodada 3)
 Interiores medem footprint no chão projetado (não bbox do sprite); circulação, porta, cama e ponto de acordar são validados com colisores reais. O protagonista final só será animado após aprovação visual das bases masculina e feminina; seis modelos futuros terão corpos próprios, não só recoloração.
+
+
+## Progressão e referências (rodada 4)
+Habilidades por uso (Agricultura, Pecuária, Coleta, Construção, Comércio, Pesca) com bônus de tempo, madeira e preço — nunca de matéria —, metas com prêmio único e culturas liberadas por nível, inspiradas em Stardew Valley e Harvest Moon; a sobrevivência e a economia seguem a disciplina de conservação de Vintage Story/Eco. Protagonistas masculino e feminino animados; ações com arte pendente nunca misturam estilos.

@@ -1,0 +1,161 @@
+extends RefCounted
+## M06 player progression (Stardew/Harvest Moon style, additive and save-compatible): six skills with XP and
+## level 0..10 whose perks only change TIME, WOOD per action, WOOD needed for repairs and SALE PRICE (integer money).
+## Mass accounting is untouched: no perk creates or destroys carbon/nitrogen. Goals ("metas") pay one-time integer money,
+## idempotent (flag per goal). State lives in campaign.progress and is created lazily (old saves migrate untouched).
+const MAX_LEVEL=10
+const SKILLS={
+	"agricultura":{"name":"Agricultura","perk":"ações da horta 4% mais rápidas por nível"},
+	"pecuaria":{"name":"Pecuária","perk":"ovos vendidos por +2% por nível"},
+	"coleta":{"name":"Coleta","perk":"+5% de madeira e 3% menos tempo por nível"},
+	"construcao":{"name":"Construção","perk":"obras 5% mais rápidas e 3% menos madeira por nível"},
+	"comercio":{"name":"Comércio","perk":"preços de venda +1,5% por nível"},
+	"pesca":{"name":"Pesca","perk":"sem bônus ainda (atividade em preparação)"},
+}
+## type: stat (progress.stats[stat]>=min) | struct (structure state) | money_income | skill_level | days | structs_all | plots
+const GOALS=[
+	{"id":"primeiro_plantio","titulo":"Primeiro plantio","desc":"Plante qualquer cultura na horta.","tipo":"stat","stat":"planted","min":1,"premio":10},
+	{"id":"primeira_colheita","titulo":"Primeira colheita","desc":"Colha uma cultura madura.","tipo":"stat","stat":"harvested","min":1,"premio":15},
+	{"id":"primeira_galinha","titulo":"Primeira galinha","desc":"Compre uma galinha poedeira.","tipo":"stat","stat":"hens_bought","min":1,"premio":10},
+	{"id":"galinheiro_reformado","titulo":"Galinheiro reformado","desc":"Reforme o galinheiro com a madeira que recolheu.","tipo":"struct","id_struct":"galinheiro","estado":"reparado","premio":25},
+	{"id":"primeiros_ovos","titulo":"Cesta de ovos","desc":"Colete 6 ovos.","tipo":"stat","stat":"eggs","min":6,"premio":12},
+	{"id":"cerca_reformada","titulo":"Horta cercada","desc":"Reforme a cerca da horta.","tipo":"struct","id_struct":"cerca_horta","estado":"reparada","premio":20},
+	{"id":"deposito_reformado","titulo":"Depósito em ordem","desc":"Reforme o depósito (guarda mais e estraga menos).","tipo":"struct","id_struct":"deposito","estado":"reparado","premio":30},
+	{"id":"primeira_venda","titulo":"Primeira venda","desc":"Venda algo no mercado regional.","tipo":"stat","stat":"sold_value","min":1,"premio":5},
+	{"id":"caixa_150","titulo":"Caixa em dia","desc":"Acumule 150 moedas em vendas.","tipo":"income","min":150,"premio":20},
+	{"id":"horta_cheia","titulo":"Horta cheia","desc":"Mantenha os 3 canteiros plantados ao mesmo tempo.","tipo":"plots","min":3,"premio":15},
+	{"id":"sete_noites","titulo":"Uma semana na propriedade","desc":"Durma 7 noites.","tipo":"stat","stat":"nights","min":7,"premio":10},
+	{"id":"trinta_noites","titulo":"Um mês de vida nova","desc":"Durma 30 noites.","tipo":"stat","stat":"nights","min":30,"premio":30},
+	{"id":"mao_boa","titulo":"Mão boa","desc":"Chegue ao nível 3 em qualquer habilidade.","tipo":"skill_level","min":3,"premio":25},
+	{"id":"dono_da_propriedade","titulo":"Dono da propriedade","desc":"Reforme o galinheiro, o depósito e a cerca.","tipo":"structs_all","premio":50},
+	{"id":"ciclo_completo","titulo":"Ciclo completo","desc":"Colha 10 vezes.","tipo":"stat","stat":"harvested","min":10,"premio":25},
+]
+
+static func fresh() -> Dictionary:
+	var xp={}
+	for k in SKILLS:
+		xp[k]=0
+	return {"v":1,"xp":xp,"goals":{},"stats":{"planted":0,"watered":0,"harvested":0,"eggs":0,"wood_actions":0,"repairs":0,"sold_value":0,"nights":0,"hens_bought":0,"fed":0}}
+
+## Lazy creation: saves from M05/M06 (no key) migrate by receiving a fresh progress block.
+static func ensure(c: Dictionary) -> Dictionary:
+	if not c.has("progress") or not c.progress is Dictionary or int(c.progress.get("v",0))<1:
+		c["progress"]=fresh()
+	var p: Dictionary=c.progress
+	for k in SKILLS:
+		if not p.xp.has(k):
+			p.xp[k]=0
+	for k in fresh().stats:
+		if not p.stats.has(k):
+			p.stats[k]=0
+	return p
+
+static func level_of(xp: int) -> int:
+	return mini(MAX_LEVEL,int(floor(sqrt(float(maxi(xp,0))/16.0))))
+
+static func xp_for_level(l: int) -> int:
+	return 16*l*l
+
+static func level(c: Dictionary,skill: String) -> int:
+	return level_of(int(ensure(c).xp.get(skill,0)))
+
+## Multipliers (all clamped; level 0 => exactly 1.0 so legacy behavior is unchanged).
+static func minutes_mult(c: Dictionary,skill: String) -> float:
+	var per: float={"agricultura":0.04,"coleta":0.03,"construcao":0.05}.get(skill,0.0)
+	return maxf(0.5,1.0-per*float(level(c,skill)))
+
+static func wood_gather_mult(c: Dictionary) -> float:
+	return 1.0+0.05*float(level(c,"coleta"))
+
+static func repair_wood_mult(c: Dictionary) -> float:
+	return maxf(0.7,1.0-0.03*float(level(c,"construcao")))
+
+static func sell_bonus(c: Dictionary,item: String) -> float:
+	var b: float=0.015*float(level(c,"comercio"))
+	if item=="ovo":
+		b+=0.02*float(level(c,"pecuaria"))
+	return b
+
+## Adds XP and bumps a stat; returns player-facing messages (level-ups, completed goals).
+static func award(state: Dictionary,skill: String,xp: int,stat: String="",stat_amount: int=1) -> Array:
+	var c: Dictionary=state.farm.campaign
+	var p: Dictionary=ensure(c)
+	var out: Array=[]
+	if stat!="":
+		p.stats[stat]=int(p.stats.get(stat,0))+stat_amount
+	if skill!="" and xp>0:
+		var before: int=level_of(int(p.xp[skill]))
+		p.xp[skill]=int(p.xp[skill])+xp
+		var after: int=level_of(int(p.xp[skill]))
+		if after>before:
+			out.append("%s subiu para o nível %d (%s)." % [SKILLS[skill].name,after,SKILLS[skill].perk])
+	out.append_array(evaluate(state))
+	return out
+
+static func _done(state: Dictionary,g: Dictionary) -> bool:
+	var c: Dictionary=state.farm.campaign
+	var p: Dictionary=c.progress
+	match g.tipo:
+		"stat":
+			return int(p.stats.get(g.stat,0))>=int(g.min)
+		"struct":
+			return c.structures[g.id_struct].state==g.estado
+		"income":
+			return int(c.fin.income)>=int(g.min)
+		"plots":
+			var n=0
+			for k in c.plots:
+				if c.plots[k].crop!=null:
+					n+=1
+			return n>=int(g.min)
+		"skill_level":
+			for k in SKILLS:
+				if level_of(int(p.xp[k]))>=int(g.min):
+					return true
+			return false
+		"structs_all":
+			return c.structures.galinheiro.state=="reparado" and c.structures.deposito.state=="reparado" and c.structures.cerca_horta.state=="reparada"
+	return false
+
+## Idempotent: each goal pays once (flag), money is integer; rewards are not market income.
+static func evaluate(state: Dictionary) -> Array:
+	var c: Dictionary=state.farm.campaign
+	var p: Dictionary=ensure(c)
+	var out: Array=[]
+	for g in GOALS:
+		if p.goals.has(g.id):
+			continue
+		if _done(state,g):
+			p.goals[g.id]=int(state.farm.world.day)
+			c.money+=int(g.premio)
+			c.fin["rewards"]=int(c.fin.get("rewards",0))+int(g.premio)
+			out.append("Meta cumprida: %s (+%d moedas)." % [g.titulo,int(g.premio)])
+	return out
+
+static func goals_done(c: Dictionary) -> int:
+	return ensure(c).goals.size()
+
+static func summary_lines(c: Dictionary) -> Array:
+	var p: Dictionary=ensure(c)
+	var out: Array=[]
+	for k in SKILLS:
+		var xp: int=int(p.xp[k])
+		var l: int=level_of(xp)
+		var nxt: String="nível máximo" if l>=MAX_LEVEL else "próximo nível em %d XP" % (xp_for_level(l+1)-xp)
+		out.append("%s — nível %d (%d XP, %s). Bônus: %s." % [SKILLS[k].name,l,xp,nxt,SKILLS[k].perk])
+	return out
+
+static func validate(c: Dictionary) -> String:
+	if not c.has("progress"):
+		return ""
+	var p: Dictionary=c.progress
+	for k in p.xp:
+		if not SKILLS.has(k) or int(p.xp[k])<0:
+			return "progresso: XP inválido %s" % k
+	var ids={}
+	for g in GOALS:
+		ids[g.id]=true
+	for k in p.goals:
+		if not ids.has(k):
+			return "progresso: meta desconhecida %s" % k
+	return ""

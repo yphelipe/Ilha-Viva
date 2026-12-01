@@ -108,9 +108,11 @@ func _init() -> void:
 	balances(w2,"colheita")
 	# sell idempotent
 	var m0: int=c2.money
+	var rw0: int=int(c2.fin.get("rewards",0))
 	var sr=w2.sell("alface",5.0,"venda-1")
 	var sr2=w2.sell("alface",5.0,"venda-1")
-	check(sr.ok and sr2.get("duplicate",false) and c2.money==m0+sr.total,"venda idempotente")
+	var rw1: int=int(c2.fin.get("rewards",0))-rw0      # metas pagam uma única vez (progressão): não são renda de mercado
+	check(sr.ok and sr2.get("duplicate",false) and c2.money==m0+sr.total+rw1,"venda idempotente")
 	var sold_before: float=c2.counters.soldC
 	check(sold_before>0,"matéria vendida registrada como saída")
 	check(not w2.sell("alface",9999.0).ok,"venda acima do estoque recusada")

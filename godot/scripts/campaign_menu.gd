@@ -4,6 +4,7 @@ extends Control
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Appearance=preload("res://scripts/sim/appearance.gd")
+const Progress=preload("res://scripts/sim/progress.gd")
 var vale
 var camps
 var tab: String="status"
@@ -26,11 +27,11 @@ func setup(v,cs) -> void:
 	tabs=HBoxContainer.new()
 	tabs.position=Vector2(20,14)
 	add_child(tabs)
-	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"]]:
+	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["diary","Diário"]]:
 		var b=Button.new()
 		b.text=t[1]
-		b.custom_minimum_size=Vector2(80,30)
-		b.add_theme_font_size_override("font_size",12)
+		b.custom_minimum_size=Vector2(70,30)
+		b.add_theme_font_size_override("font_size",11)
 		b.focus_mode=Control.FOCUS_NONE
 		b.pressed.connect(func(): _tab(t[0]))
 		tabs.add_child(b)
@@ -75,6 +76,10 @@ func _tab(t: String) -> void:
 			_works()
 		"acts":
 			_acts()
+		"look":
+			_look()
+		"diary":
+			_diary()
 
 func _label(text: String) -> void:
 	var l=Label.new()
@@ -111,6 +116,9 @@ func _status() -> void:
 		lines.append("%s: %.1f %s" % [Campaign.ITEMS[k].name,c.inv[k].qty,Campaign.ITEMS[k].unit])
 	_label("Inventário: " + (", ".join(lines) if not lines.is_empty() else "vazio") + ". Ferramentas: " + ", ".join(c.tools))
 	_label("Cocho: %.1f kg de ração  |  Ninho: %d ovos  |  Galinhas: %d" % [c.trough.C/Campaign.FEED_C_PER_KG,int(c.nest.eggs),vale.sim.owned_hens()])
+	var wf: Dictionary=Campaign.welfare(vale.sim.state)
+	if wf.n>0:
+		_label("Bem-estar das galinhas: %s (alimentadas %d%%). %s" % [wf.label,roundi(wf.fed*100.0)," ".join(wf.tips)])
 	var st: Array=[]
 	for k in c.structures:
 		st.append("%s: %s" % [Campaign.STRUCTS[k].name,c.structures[k].state])
@@ -127,14 +135,16 @@ func _status() -> void:
 func _shop() -> void:
 	var c: Dictionary=camps.camp()
 	_label("Loja do vale — entrega amanhã na caixa do portão. Moedas: %d" % c.money)
-	for k in ["muda_alface","muda_feijao","racao","galinha"]:
+	Campaign.ensure_market(c)
+	for k in ["muda_alface","muda_feijao","muda_cenoura","muda_tomate","racao","galinha"]:
 		var it: Dictionary=Campaign.ITEMS[k]
 		var n: float=10.0 if k=="racao" else 1.0
 		var price: int=Campaign.price_buy(c,k)*int(n)
 		var stock: int=int(c.market[k].stock)
 		var kk=k
 		var nn=n
-		_button("Comprar %s %s%s — %d moedas (estoque %d)" % [it.name,str(int(n)) if n>1 else "1 ",it.unit if n>1 else it.unit,price,stock],func(): _report(vale.sim.buy(kk,nn)))
+		var gate: String=Campaign.skill_gate(c,k)
+		_button(("Comprar %s %s%s — %d moedas (estoque %d)" % [it.name,str(int(n)) if n>1 else "1 ",it.unit if n>1 else it.unit,price,stock])+("  [BLOQUEADO: %s]" % gate if gate!="" else ""),func(): _report(vale.sim.buy(kk,nn)))
 	for o in c.orders:
 		if o.status=="in_transit":
 			var oid: String=o.id
@@ -145,7 +155,7 @@ func _sell() -> void:
 	var month: int=int(vale.sim.calendar().month)
 	_label("Ponto de venda do mercado regional. Preço cai com a saturação e se recupera com os dias.")
 	var any=false
-	for k in ["ovo","alface","feijao"]:
+	for k in ["ovo","alface","feijao","cenoura","tomate"]:
 		var q: float=Campaign.qty(c,k)
 		if q<=0.0001:
 			continue
@@ -158,7 +168,7 @@ func _sell() -> void:
 		if qq>=1.0:
 			_button("Vender tudo (%d) de %s por ~%d moedas" % [int(qq),Campaign.ITEMS[k].name,roundi(unit*qq)],func(): _report(vale.sim.sell(kk,qq)))
 	if not any:
-		_label("Você não tem nada que o mercado compre: ovos, alface ou feijão-vagem.")
+		_label("Você não tem nada que o mercado compre: ovos, alface, feijão-vagem, cenoura ou tomate.")
 
 func _works() -> void:
 	var c: Dictionary=camps.camp()
@@ -177,7 +187,7 @@ func _works() -> void:
 func _acts() -> void:
 	var c: Dictionary=camps.camp()
 	_label("Ações pessoais")
-	for k in ["ovo","alface","feijao"]:
+	for k in ["ovo","alface","feijao","cenoura","tomate"]:
 		if Campaign.qty(c,k)>=1.0:
 			var kk=k
 			_button("Comer %s" % Campaign.ITEMS[k].name,func(): _report(vale.sim.eat(kk,1.0)))
@@ -249,3 +259,25 @@ func _look() -> void:
 		draft={}
 		_tab("look"))
 	_button("Voltar (descartar mudanças)",func(): draft={}; _tab("status"))
+
+# ------------------------------------------------------------------ diary: skills, goals, pending animations
+func _diary() -> void:
+	var c: Dictionary=camps.camp()
+	_label("Diário da propriedade — metas cumpridas: %d/%d" % [Progress.goals_done(c),Progress.GOALS.size()])
+	for line in Progress.summary_lines(c):
+		_label("• "+line)
+	var p: Dictionary=Progress.ensure(c)
+	for g in Progress.GOALS:
+		var done: bool=p.goals.has(g.id)
+		_label("%s %s — %s (prêmio %d moedas)" % ["✔" if done else "○",g.titulo,g.desc,int(g.premio)])
+	var miss: Array=[]
+	for id in camps.missing_clips:
+		miss.append("%s (%d vezes)" % [camps.acoes.acoes[id].nome,int(camps.missing_clips[id])])
+	var pend: Array=[]
+	for id in camps.acoes.acoes:
+		var r: Dictionary=camps.acoes.acoes[id]
+		if str(r.status_arte)!="disponivel":
+			pend.append("%s: %s" % [r.nome,r.pendente])
+	_label("Animações ainda em preparação: "+"; ".join(pend))
+	if not miss.is_empty():
+		_label("Feitas sem animação nesta sessão: "+", ".join(miss))

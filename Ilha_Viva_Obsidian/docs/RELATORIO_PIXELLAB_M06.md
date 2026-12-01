@@ -2,15 +2,15 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1908** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **92** de 100 gerações. Tetos do piloto (total 100): fauna 70 (congelada: sem mais créditos em raposa/vaca) / protagonista 21 / construções 3 / móveis e objetos 6 (protagonista incluído por diretriz do usuário em 2026-12-01; teto reequilibrado com construções e móveis, já gastos). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
+Saldo real consultado em `GET /v2/balance`: **1894** gerações restantes de 2000 (ciclo Tier 1).
+Gasto do piloto: **106** de 106 gerações. Tetos do piloto (total 106): fauna 62 (congelada) / protagonistas 35 / construções 3 / móveis e objetos 6 (protagonistas: +14 gerações autorizadas pelo usuário em 2026-12-01, exclusivamente para os dois corpos; lote de 400 fechado). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
-| fauna | 62 | 70 |
+| fauna | 62 | 62 |
 | buildings | 3 | 3 |
 | furniture_objects | 6 | 6 |
-| characters | 21 | 21 |
+| characters | 35 | 35 |
 
 ## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
 
@@ -26,7 +26,7 @@ Gasto do piloto: **92** de 100 gerações. Tetos do piloto (total 100): fauna 70
 
 Regra de reaproveitamento: um personagem ou animal custa de 6 a 10 gerações (base + esqueleto com referências + marcha + corrida/parada + vista frontal); o oeste é espelhado do leste (grátis), vistas ruins viram perfil, e a escala de cena é resolvida no pós-processo, não regenerando.
 
-Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1.
+Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1, anim_masc_sleep, anim_fem_sleep.
 
 ## Ativos, decisão e custo
 
@@ -70,8 +70,15 @@ Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_
 | fox/v3a_walk_north | candidata ativa | 1 | marcha de costas (texto), substitui o perfil usado no norte |
 | cow/v3_walk_south | candidata ativa | 1 | marcha de frente (texto) |
 | cow/v3_walk_north | candidata ativa | 1 | marcha de costas (texto) |
-| hero/base_masc_a | base estática candidata | 2 | base masculina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação |
-| hero/base_fem_a | base estática candidata | 2 | base feminina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação |
+| hero/base_masc_a | APROVADA pelo usuário (animação e integração) | 2 | base masculina (v3 do zero + mannequin, 48 px, vista alta) |
+| hero/base_fem_a | APROVADA pelo usuário (animação e integração) | 2 | base feminina (v3 do zero + mannequin, 48 px, vista alta) |
+| hero/masc_walk8 | em uso (candidata ativa) | 1 | caminhada masculina leste (template walking-8-frames) |
+| hero/masc_walk8b | em uso (candidata ativa) | 2 | caminhada masculina sul e norte |
+| hero/masc_run8 | em uso (candidata ativa) | 3 | corrida masculina leste/sul/norte |
+| hero/masc_pickup | em uso (candidata ativa) | 1 | pegar/agachar (plantar, colher, recolher): leste |
+| hero/fem_walk8 | em uso (candidata ativa) | 3 | caminhada feminina leste/sul/norte |
+| hero/fem_run8 | em uso (candidata ativa) | 3 | corrida feminina leste/sul/norte (algumas poses de perna escura no sul) |
+| hero/fem_pickup | em uso (candidata ativa) | 1 | pegar/agachar feminino: leste |
 | hen/char_v1 | candidata | 2 | galinha 8 direções sem esqueleto (a refazer com o pipeline da raposa quando o lote 1 for liberado) |
 | hen/walk_pm | candidata | 2 | marcha E/O; deslizamento 2,18 px > 2,00 (dispensa declarada no teste); não promovida |
 | hen/walk_pm2 | rejeitada | 2 | 2ª tentativa paga: deslizamento 3,2 px |

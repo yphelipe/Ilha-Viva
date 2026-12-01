@@ -57,3 +57,10 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 - **Mobília:** `/map-objects` 1 geração por peça funciona bem sem `init_image`; escala uniforme 0,8 e footprint em metros pelos eixos reais do piso; espelhar a cama alinha o eixo longo à parede oposta.
 - **Interior:** validar com colisores reais (busca em grade + `test_move`), nunca só visualmente; ordenar profundidade pela ponta mais próxima do footprint.
 - **Guarda de orçamento:** a estimativa reservada conta contra o teto; usar a estimativa igual ao custo conhecido.
+
+## Lições comprovadas no M06 rodada 4 (PixelLab)
+- **Animar humano aprovado:** com o personagem criado por `create-character-v3` + `template_id: mannequin`, os templates (`walking-8-frames`, `running-8-frames`, `picking-up`) mantêm o quadro de 48 px e a figura do tamanho da base (sem ampliar), 1 geração por direção; oeste espelha o leste. Custo por corpo: caminhada 3 + corrida 3 + pegar 1 = 7.
+- **Sonda gratuita de templates:** `POST /characters/animations` com `character_id` falso devolve 422 para id inválido e 404 para id válido, mas a lista é por esqueleto: validar também com o personagem real (o erro 422 do personagem real lista os ids do esqueleto). `sleep-cycle` e `swimming` só existem para quadrúpedes.
+- **Marcha e cadência:** o ciclo medido pelo contato dos pés só fica natural se a velocidade do jogo for compatível; calibrar com o rastreador do teste (`tools/calibra_heroi.py`) limitando a cadência; declarar o deslizamento residual em vez de esconder.
+- **Máquina de estados do jogador:** fase contínua (em ciclos) em vez de índice acumulado; histerese de corrida (0,10 s); parada só após 0,09 s sem deslocamento; não reiniciar a fase na troca de direção; a ação sem clipe nunca troca de estilo.
+- **Menus por `match`:** adicionar a aba na lista não basta; sem o caso no `match` a tela fica vazia sem erro. Sempre capturar a tela nova.

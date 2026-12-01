@@ -72,43 +72,45 @@ func _init() -> void:
 	check(dec2.has("state"),"save sem aparência carrega")
 	var prof: Dictionary=Appearance.ensure(dec2.state)
 	check(prof.preset_id=="M2","aparência padrão atribuída ao carregar")
-	# 6. recoloring on the real PixelLab hero frames
-	var hp=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_pixellab.json"))
-	if hp is Dictionary:
-		var mats: Dictionary=hp.materials
-		check(Appearance.is_identity(Appearance.recolor_table(Appearance.from_preset("M2")),mats),"M2 é a arte original (sem recolorir)")
-		var table3: Dictionary=Appearance.recolor_table(Appearance.from_preset("M3"))
-		check(not Appearance.is_identity(table3,mats),"M3 recolore")
-		var changed_by_mat={}
-		for fid in ["hp_walk_south_00","hp_walk_east_03","hp_walk_north_02","hp_run_west_05"]:
-			var t=load("res://data/"+hp.images[fid])
-			var m=load("res://data/"+hp.masks[fid])
-			if not (t is Texture2D and m is Texture2D):
-				check(false,"quadro/máscara ausente "+fid)
-				continue
-			var a: Image=t.get_image()
-			a.convert(Image.FORMAT_RGBA8)
-			var mk: Image=m.get_image()
-			var b: Image=Appearance.recolor_image(a,mk,mats,table3)
-			var alpha_ok=true
-			var outline_ok=true
-			for y in range(a.get_height()):
-				for x in range(a.get_width()):
-					var pa: Color=a.get_pixel(x,y)
-					var pb: Color=b.get_pixel(x,y)
-					if absf(pa.a-pb.a)>0.001:
-						alpha_ok=false
-					var id: int=int(round(mk.get_pixel(x,y).r*255.0/40.0))
-					if id==0 and pa.a>0.5 and (absf(pa.r-pb.r)>0.002 or absf(pa.g-pb.g)>0.002):
-						outline_ok=false
-					if id>0 and pa.a>0.5:
-						changed_by_mat[id]=changed_by_mat.get(id,0)+1
-			check(alpha_ok,"alfa preservado em "+fid)
-			check(outline_ok,"contorno intocado em "+fid)
-		for id in range(1,7):
-			check(changed_by_mat.get(id,0)>0,"material %d sem pixels nos quadros testados" % id)
+	# 6. recoloring on the animated PixelLab bodies: M2/F2 are the original art; other presets only change material pixels
+	var ha=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_anim.json"))
+	if ha is Dictionary:
+		for pair in [["masc","M2","M3"],["fem","F2","F3"]]:
+			var pack: Dictionary=ha.bodies[pair[0]]
+			var mats: Dictionary=pack.materials
+			check(Appearance.is_identity(Appearance.recolor_table(Appearance.from_preset(pair[1])),mats),"%s é a arte original do corpo %s (sem recolorir)" % [pair[1],pair[0]])
+			var table3: Dictionary=Appearance.recolor_table(Appearance.from_preset(pair[2]))
+			check(not Appearance.is_identity(table3,mats),"%s recolore" % pair[2])
+			var changed_by_mat={}
+			for fid in ["ha_%s_walk_south_00" % pair[0],"ha_%s_run_east_03" % pair[0],"ha_%s_walk_north_02" % pair[0],"ha_%s_run_west_05" % pair[0]]:
+				var t=load("res://data/"+pack.images[fid])
+				var m=load("res://data/"+pack.masks[fid])
+				if not (t is Texture2D and m is Texture2D):
+					check(false,"quadro/máscara ausente "+fid)
+					continue
+				var a: Image=t.get_image()
+				a.convert(Image.FORMAT_RGBA8)
+				var mk: Image=m.get_image()
+				var b: Image=Appearance.recolor_image(a,mk,mats,table3)
+				var alpha_ok=true
+				var outline_ok=true
+				for y in range(a.get_height()):
+					for x in range(a.get_width()):
+						var pa: Color=a.get_pixel(x,y)
+						var pb: Color=b.get_pixel(x,y)
+						if absf(pa.a-pb.a)>0.001:
+							alpha_ok=false
+						var id: int=int(round(mk.get_pixel(x,y).r*255.0/40.0))
+						if id==0 and pa.a>0.5 and (absf(pa.r-pb.r)>0.002 or absf(pa.g-pb.g)>0.002):
+							outline_ok=false
+						if id>0 and pa.a>0.5:
+							changed_by_mat[id]=changed_by_mat.get(id,0)+1
+				check(alpha_ok,"alfa preservado em "+fid)
+				check(outline_ok,"contorno intocado em "+fid)
+			for id in range(1,7):
+				check(changed_by_mat.get(id,0)>0,"%s: material %d sem pixels nos quadros testados" % [pair[0],id])
 	else:
-		check(false,"hero_pixellab.json ausente")
+		check(false,"hero_anim.json ausente")
 	# 7. new static bases (male/female): masks by colour => recoloring touches only material pixels, never alpha/outline
 	var hb=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_bases.json"))
 	if hb is Dictionary:
