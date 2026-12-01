@@ -553,3 +553,7 @@ Ilha Viva é sandbox permanente. História opcional, sem bloqueio de funções e
 
 ## CP-43 | Ciclo rural integrado
 [[PRODUCAO_RURAL_M06]] define agricultura, pecuária, genética candidata, economia e proteção baseadas no motor M05. Primeira fatia duas culturas e galinha, compra/estoque/produção/venda reais; ração gratuita proibida na campanha, perfil QA legado preservado. Contratos candidatos `godot/design/rural_contract_m06.json`. Espécies, preços e coeficientes a calibrar. Nenhum código alterado.
+
+
+## CP-44 | Execução M06 consolidada
+[[MISSAO_CLAUDE_M06]] é a especificação de execução vigente, consolidando CP-38 a CP-43. Primeira fatia rural funcional, preservando M05, sandbox permanente, economia real, arte aprovada, piloto PixelLab com gates e testes. Esta revisão não altera runtime nem confirma execução do Claude.
