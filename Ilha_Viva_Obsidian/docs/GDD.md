@@ -577,3 +577,7 @@ Decisão do usuário: proteger propriedade e afastar fauna por prevenção, barr
 
 ## CP-52 | Aparência e criação do personagem
 Usuário propôs três modelos masculinos e três femininos diferenciados e personalização. [[PERSONALIZACAO_PROTAGONISTA]] detalha proposta híbrida, narrativa compartilhada, persistência, compatibilidade de ações e gates de orçamento. Arte final 100% PixelLab inclusive protagonista; antigas apenas fallback temporário. Configuração final ainda a confirmar.
+
+
+## CP-53 | Referências externas de design
+[[REFERENCIAS_FARMING_SOBREVIVENCIA]] registra pesquisa de farming sims e sobrevivência, com Stardew Valley como referência principal de jogabilidade rural e legibilidade; Vintage Story/Eco para profundidade ecológica, The Long Dark/Project Zomboid para ambiente e sobrevivência. Adaptar princípios, não copiar arte, código, mapas ou balanceamento. Preservar sandbox, ausência de combate tradicional, escala global e orçamento PixelLab. Backlog candidato, sem alterar escopo M06 vigente.
