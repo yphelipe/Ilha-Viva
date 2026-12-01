@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Preparar arte e mapa original
         run: |
-          python -m pip install pillow playwright
+          python -m pip install pillow numpy playwright
           python -m playwright install --with-deps chromium
           python tools/import_campo20_godot.py
           python tools/export_m04_fixtures.py
