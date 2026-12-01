@@ -1,12 +1,13 @@
 {
  "schema": 1,
- "balance_generations": 1960.0,
+ "balance_generations": 1926.0,
  "plan_total": 2000.0,
- "pilot_spent": 40.0,
+ "pilot_spent": 74.0,
  "by_category": {
-  "fauna": 34.0,
+  "fauna": 59.0,
   "buildings": 3.0,
-  "furniture_objects": 3.0
+  "furniture_objects": 3.0,
+  "characters": 9.0
  },
  "failed_requests": [
   "fox_char_v1",
@@ -20,8 +21,8 @@
  "assets": [
   {
    "asset": "fox/char_v5",
-   "decision": "candidata",
-   "note": "personagem base 4 direções (quadrúpede/gato)",
+   "decision": "rejeitada",
+   "note": "primeira raposa: cinza escura com proporções de cão",
    "ledger": [
     {
      "id": "fox_char_v5",
@@ -51,8 +52,8 @@
   },
   {
    "asset": "fox/walk8",
-   "decision": "candidata",
-   "note": "marcha 8 quadros E/W/N; sul rejeitado (animal sentado)",
+   "decision": "rejeitada",
+   "note": "marcha da raposa cinza (substituída)",
    "ledger": [
     {
      "id": "fox_walk8_v3",
@@ -194,8 +195,8 @@
   },
   {
    "asset": "fox/run8",
-   "decision": "candidata",
-   "note": "corrida 8 quadros E/W/N",
+   "decision": "rejeitada",
+   "note": "corrida da raposa cinza (substituída)",
    "ledger": [
     {
      "id": "fox_run8_v1",
@@ -337,8 +338,8 @@
   },
   {
    "asset": "fox/idle",
-   "decision": "candidata",
-   "note": "idle 4 direções",
+   "decision": "rejeitada",
+   "note": "idle da raposa cinza (substituída)",
    "ledger": [
     {
      "id": "fox_idle_v1",
@@ -480,8 +481,8 @@
   },
   {
    "asset": "fox/walk_south_pm",
-   "decision": "candidata",
-   "note": "marcha frontal por texto (pixminimax); passos sutis",
+   "decision": "rejeitada",
+   "note": "vista frontal da raposa cinza (substituída)",
    "ledger": [
     {
      "id": "fox_south_walk_pm_v1",
@@ -530,13 +531,778 @@
    ]
   },
   {
+   "asset": "fox/fox_v3a",
+   "decision": "PROMOVIDA",
+   "note": "raposa ruiva 48 px (create-character-v3, 8 direções): base aprovada na direção de arte",
+   "ledger": [
+    {
+     "id": "fox_v3a",
+     "job_id": "05444a7d-a477-4cb3-bf7f-f6f76abde180",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/fox_v3a/east.png",
+     "sha256": "f00cb099fc04212d7c7dce7de5041231e7ba84b12aa315efd39746d000a3171c"
+    },
+    {
+     "path": "fox/fox_v3a/north-east.png",
+     "sha256": "1e1b42a47d136bd279be6be06cdc48a45468325b60dc111bf6713b125b385cd9"
+    },
+    {
+     "path": "fox/fox_v3a/north-west.png",
+     "sha256": "6c021c147f39c10b3bf26862a0be79c92c1553ad5691039590fbfafb04e38da7"
+    },
+    {
+     "path": "fox/fox_v3a/north.png",
+     "sha256": "a973bc3f6ce927adb9e3da0804de86b9075397f17bad2f674e4875b148d66086"
+    },
+    {
+     "path": "fox/fox_v3a/south-east.png",
+     "sha256": "e1ecadede589b2448f6d8b3b7dcc4c669ada8dab80db55ef3d1484c187b1eaf3"
+    },
+    {
+     "path": "fox/fox_v3a/south-west.png",
+     "sha256": "074b7b29847e5e75f02ed852bf2a8461dc961bff0371500fba228bdd8f067140"
+    },
+    {
+     "path": "fox/fox_v3a/south.png",
+     "sha256": "19f467dc183007d3967601302633f5401730f2c9f35ef5a5c644a001925ae77a"
+    },
+    {
+     "path": "fox/fox_v3a/west.png",
+     "sha256": "12fdc15066c146cb55f643e3c539d3e85ea04d75eb4b371bbd7110eb42fdefc8"
+    }
+   ]
+  },
+  {
+   "asset": "fox/fox_v3b",
+   "decision": "alternativa",
+   "note": "variante cinza e ferrugem; guardada para eventual segunda espécie",
+   "ledger": [
+    {
+     "id": "fox_v3b",
+     "job_id": "1e240585-c52d-44d1-b692-1d2e94513bbb",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/fox_v3b/east.png",
+     "sha256": "cf9442299d908d932437e02104d4d8af4335c0b29aa977066260927d89e60e9d"
+    },
+    {
+     "path": "fox/fox_v3b/north-east.png",
+     "sha256": "a54bc090331ca991808ef2f3e51e5f775819207443b1369622ae689d04b483e4"
+    },
+    {
+     "path": "fox/fox_v3b/north-west.png",
+     "sha256": "ee389fd864250426119d7f373a8351e424f4a0bccd4350581df41d39d34fa182"
+    },
+    {
+     "path": "fox/fox_v3b/north.png",
+     "sha256": "7ac09bd60367031d2f80bf0ce32196883b4a0185deee2257cacfaad4200c713e"
+    },
+    {
+     "path": "fox/fox_v3b/south-east.png",
+     "sha256": "58f05cba10970d25e5da64b85a0d8ab7346849e5483ab06b1b9b67eb8e53ac17"
+    },
+    {
+     "path": "fox/fox_v3b/south-west.png",
+     "sha256": "84f4e04cfb7c9d0a893269849955c4ae1569d88951319940724bb4d8e8cab11d"
+    },
+    {
+     "path": "fox/fox_v3b/south.png",
+     "sha256": "2039811483d2ab09446bb11c91f56c05633cdfbba0fd5f4ec09e0f3372105c7a"
+    },
+    {
+     "path": "fox/fox_v3b/west.png",
+     "sha256": "ce7a217ae6af7f6f13ab685caaf395a60f93bc30f316f0159222bac25ebd8174"
+    }
+   ]
+  },
+  {
+   "asset": "fox/fox_cat4",
+   "decision": "rejeitada",
+   "note": "esqueleto de gato sem referência: perdeu a identidade",
+   "ledger": [
+    {
+     "id": "fox_cat4",
+     "job_id": "758c93b9-b836-4a38-9a31-b10a18abdfaf",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/fox_cat4/east.png",
+     "sha256": "5ac3bbd9819e1154ffa0b98a79a2b26a31a4bdbae68b985c4ff86f40e6d96200"
+    },
+    {
+     "path": "fox/fox_cat4/north.png",
+     "sha256": "3a58020204ef25e2787df5c27a5bcbca091b2ec98b5e3e9974a1353c25f1f501"
+    },
+    {
+     "path": "fox/fox_cat4/south.png",
+     "sha256": "40e8c574961374fa599b31b4055ba485fb86737f33fc06327e600bb749b270d3"
+    },
+    {
+     "path": "fox/fox_cat4/west.png",
+     "sha256": "43bd13477b564275eaab9c77dd2d32ac8fabcf5bd8709a57a45372e075073253"
+    }
+   ]
+  },
+  {
+   "asset": "fox/v3a_walk",
+   "decision": "rejeitada",
+   "note": "marcha por texto: cauda instável e corpo 3/4",
+   "ledger": [
+    {
+     "id": "foxv3_walk_ew_v1",
+     "job_id": "3bdb7403-b568-4467-a45b-cc7f9009c743+f358ecaf-a045-46f6-a595-84073fb56d20",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/v3a_walk/east_00.png",
+     "sha256": "cdc1694db6988b246b5ed1cb2d83a63e0bcba7d5a1517b9fade36e4a5f4996e6"
+    },
+    {
+     "path": "fox/v3a_walk/east_01.png",
+     "sha256": "6a69a42b6e0636048a27df11a891259ace78362dcc8d39ab06f5390ad53b800b"
+    },
+    {
+     "path": "fox/v3a_walk/east_02.png",
+     "sha256": "70340d0c12fa5b9d230228259ffa5da098b7fdb8b2409a3b5cc6295b4b26621b"
+    },
+    {
+     "path": "fox/v3a_walk/east_03.png",
+     "sha256": "de1f29ae1f9352daed3730e35580a9dab7f68b20c01913bed1aaab13b8fee311"
+    },
+    {
+     "path": "fox/v3a_walk/east_04.png",
+     "sha256": "680ad01ac8c06ffd9d77f1c54c9f35f922130e99613c051b85598af26bc2d3ba"
+    },
+    {
+     "path": "fox/v3a_walk/east_05.png",
+     "sha256": "c30cc830cb331bfb2866d030b61e73c83ad3442932505657042060abb09c91c9"
+    },
+    {
+     "path": "fox/v3a_walk/east_06.png",
+     "sha256": "aa87b37d4584ae59f327aa8d220a56aa78b3765149cfba83ffed06189ffd7f93"
+    },
+    {
+     "path": "fox/v3a_walk/east_07.png",
+     "sha256": "a76a4e2f2ba3c53c10f85fcc662beb2a6a30d568bd766baae69d10826311e4a9"
+    },
+    {
+     "path": "fox/v3a_walk/east_08.png",
+     "sha256": "d7ad16438d9f76a72e833e109aaf63fc948d8e9903bad4e97b6dd3145fce914d"
+    },
+    {
+     "path": "fox/v3a_walk/west_00.png",
+     "sha256": "c7705e9b5fb5e401e3bef4cdd28a2d8a2d7d8af2d9f36139d452a5601969c7af"
+    },
+    {
+     "path": "fox/v3a_walk/west_01.png",
+     "sha256": "1869bd16b070a979b1daa44a6442398297e22453ab5b4a8c2e00ef66103e9cf4"
+    },
+    {
+     "path": "fox/v3a_walk/west_02.png",
+     "sha256": "9a237d40a0daddd9c867dc310df70f58000d46e8f8e893948146d8fdfb9f6481"
+    },
+    {
+     "path": "fox/v3a_walk/west_03.png",
+     "sha256": "34d4ac8b835f6c9b5ab3d8b4a82af25c70c4d089c64107ab752d9b0131f89224"
+    },
+    {
+     "path": "fox/v3a_walk/west_04.png",
+     "sha256": "6d8e0fc70e2ed574ba2f381ec4d32342b963b233301cff5c5343b576146edb71"
+    },
+    {
+     "path": "fox/v3a_walk/west_05.png",
+     "sha256": "5a7e1b6ba84ea67031b8cd6fe0336d0839baeb80e84ae6f567bd44c1aa8d3b20"
+    },
+    {
+     "path": "fox/v3a_walk/west_06.png",
+     "sha256": "00bd4809abc204d45fc9aedc186bd4e5cf5f668e48bc22506569b012976fb92d"
+    },
+    {
+     "path": "fox/v3a_walk/west_07.png",
+     "sha256": "6d0273b26fc919019c26a9734a40d430e103847ffc94d16cba22d7115682968d"
+    },
+    {
+     "path": "fox/v3a_walk/west_08.png",
+     "sha256": "3eac481f822dc0321584e42ccb70604b2105d3e62c02d0d33f9fb8cc907ed43a"
+    }
+   ]
+  },
+  {
+   "asset": "fox/v3a_cat",
+   "decision": "PROMOVIDA",
+   "note": "esqueleto de gato com as vistas leste/sul da v3a como referência",
+   "ledger": [
+    {
+     "id": "foxv3_cat_ref_v1",
+     "job_id": "24ce456d-f389-415f-a113-2cb288a75457",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/v3a_cat/east.png",
+     "sha256": "045a80ccebb039710110b044bb9001bd354c61d88778be9f98c63e00572d2e69"
+    },
+    {
+     "path": "fox/v3a_cat/north.png",
+     "sha256": "2f185a67780c69914ea92192f2ad9692ada0f3af2ad4502f663d27c63dcf9f3f"
+    },
+    {
+     "path": "fox/v3a_cat/south.png",
+     "sha256": "02c6ada6d7e4fd3c8146750e9a4732051ae7c85c50a9809ed57e5e059eeeb19d"
+    },
+    {
+     "path": "fox/v3a_cat/west.png",
+     "sha256": "994ab554f863bd618971c67d89b4c096b7334e3d4b8bbe2232adce557d840cd0"
+    }
+   ]
+  },
+  {
+   "asset": "fox/v3a_cat_walk8",
+   "decision": "PROMOVIDA",
+   "note": "marcha: leste usada; oeste espelhado (oeste gerado foi rejeitado)",
+   "ledger": [
+    {
+     "id": "foxv3_walk8_tpl_v1",
+     "job_id": "0120e3d6-7d90-421e-a316-112a7d442c0a+adba3822-3d35-40e5-a5ab-59735b461f61",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/v3a_cat_walk8/east_00.png",
+     "sha256": "b76a6f5c2031c697ba22de339074338f0d0314992fb2cd0766dd4822027d7878"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/east_01.png",
+     "sha256": "8667009c560883937b12f394f6c1511e8a25ca9abd3ee8fbc50ff928be2ca7ee"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/east_02.png",
+     "sha256": "5aa924c90a797a3f5e5e54ee4f7990ac87022a85df4dbdd3f6bf1a49f6957181"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/east_03.png",
+     "sha256": "3b34f155041005aec5e2f8d8f51ea93116cdb89e44c8a1690e7b9dede6de87d7"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/east_04.png",
+     "sha256": "d17c2d6f2196f033888173253d513299d17ca679ee747821526e3a003fe4c93e"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/east_05.png",
+     "sha256": "f8428f9b5f5512f9752fe2dab9a898ca3e2fa38e6a4d874deb2da135a80637a2"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/east_06.png",
+     "sha256": "546c4fd0714f69b77ab501797440cd45f54f04596f8993f06306d64ff9527d42"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/east_07.png",
+     "sha256": "9e2b1b097507dc315a244c82af03b5d43f15919231ae185cfd7cb710d554cb68"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_00.png",
+     "sha256": "b99d0c569a942da53d70aa80b61dfe136e4316daf5b5fba2f77a198d73130a2f"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_01.png",
+     "sha256": "39ce917006ed63fd886719892e386a02bcde17eeb0d5ee19368959202ba0f412"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_02.png",
+     "sha256": "acefa119322c8a949e13322a51efc929f88fd2f7c1c7a168f49abaab2480abf7"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_03.png",
+     "sha256": "46025d9d49ee7f57f89e7a5d88b306355dba4f5a957f7cec38b62d66817a93ad"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_04.png",
+     "sha256": "94c74e49df10d4d8b31361d5223815bff5d6ef48707ff0612b7e12d8bafb41eb"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_05.png",
+     "sha256": "655247d67fd9506ce53550550d65c1d38dfaf42bc041cff2425cfeacec31d9f0"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_06.png",
+     "sha256": "71bbef7ed8671966902f1261a68f3157f9da6a5868a919f40f5c52ac6375336a"
+    },
+    {
+     "path": "fox/v3a_cat_walk8/west_07.png",
+     "sha256": "69dc895ed8e2e6c5c5310606e45c028f4223b11e8bb6827d4508078a7692b95b"
+    }
+   ]
+  },
+  {
+   "asset": "fox/v3a_cat_run8",
+   "decision": "PROMOVIDA",
+   "note": "corrida/galope leste (oeste espelhado)",
+   "ledger": [
+    {
+     "id": "foxv3_run8_tpl_v1",
+     "job_id": "37b7e221-f5e3-4e84-a9f8-04b0ffdb579d",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/v3a_cat_run8/east_00.png",
+     "sha256": "3d91121fa0d79add39299c3006afc1ac9103deba97990d75ced72c24c9794b79"
+    },
+    {
+     "path": "fox/v3a_cat_run8/east_01.png",
+     "sha256": "1f676d2ba4a6506c5c7ba254d90e4206cba9fa29e8c191f90156fa2cc24afbfc"
+    },
+    {
+     "path": "fox/v3a_cat_run8/east_02.png",
+     "sha256": "06559246fb1da0e0511a71241ba3ac3faea4e7b483bfc5244c60c4446ea05bf2"
+    },
+    {
+     "path": "fox/v3a_cat_run8/east_03.png",
+     "sha256": "94038d4c3c5f366a5747fec1f9247761464371ac670c401c90bf58331e1a8f73"
+    },
+    {
+     "path": "fox/v3a_cat_run8/east_04.png",
+     "sha256": "f341121a48776ae48faaa635b4be8e730f7603dbc0ea54856d0f3cc9c8efcd1b"
+    },
+    {
+     "path": "fox/v3a_cat_run8/east_05.png",
+     "sha256": "52d0c4d67e09d1508510aa572cfa42db6ba1f21b8686e5932df0fb8bdfbb5465"
+    },
+    {
+     "path": "fox/v3a_cat_run8/east_06.png",
+     "sha256": "bfe20e957f50d4482d3fb6a401070b84b7707aef3a4675186eb7d090243cb96d"
+    },
+    {
+     "path": "fox/v3a_cat_run8/east_07.png",
+     "sha256": "ba14cc54aaf58d4eaaf189eb4be99e032ec2fd200222167d86779273053e06e0"
+    }
+   ]
+  },
+  {
+   "asset": "fox/v3a_cat_idle",
+   "decision": "PROMOVIDA",
+   "note": "parada leste (oeste espelhado)",
+   "ledger": [
+    {
+     "id": "foxv3_idle_tpl_v1",
+     "job_id": "dba19199-03b6-4316-84bb-78facceb67d4",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/v3a_cat_idle/east_00.png",
+     "sha256": "2851df3a0d516a185cfc9ab2b9202291b85675c5369e16a8bbb81e9c4b992968"
+    },
+    {
+     "path": "fox/v3a_cat_idle/east_01.png",
+     "sha256": "cc17cab812419e4263367dce9ef05ff02824cbd4049e8024ede1bb62d1fe698a"
+    },
+    {
+     "path": "fox/v3a_cat_idle/east_02.png",
+     "sha256": "c0c9df6f0a9b8af46af749cf2bdc67be1ccce14d2fcb71f2947214530f0d5843"
+    },
+    {
+     "path": "fox/v3a_cat_idle/east_03.png",
+     "sha256": "38f8ec183c08585a91bc6d8cab15b88461afa73c5057184ac16c2f63dcee0a59"
+    },
+    {
+     "path": "fox/v3a_cat_idle/east_04.png",
+     "sha256": "8399e6e7d52d7a11e43997d062e2611b60a95cd20bf3ba3c931d778906a692a8"
+    },
+    {
+     "path": "fox/v3a_cat_idle/east_05.png",
+     "sha256": "690b75fd1b28d332ad492be5c39c7a7b4dca56d98173c28c75f0e587361516ac"
+    },
+    {
+     "path": "fox/v3a_cat_idle/east_06.png",
+     "sha256": "739d3d639c9ecb5a24f0a849f6c1de0d5ed173d5f58d4e33b5e1ad81bdeaebef"
+    },
+    {
+     "path": "fox/v3a_cat_idle/east_07.png",
+     "sha256": "24c9847829be6166e3a158897f1180ed9d3f29d33871247441ba2ad79e57892d"
+    }
+   ]
+  },
+  {
+   "asset": "fox/v3a_cat_walk_south",
+   "decision": "PROMOVIDA",
+   "note": "marcha frontal por texto",
+   "ledger": [
+    {
+     "id": "foxv3_walk_south_pm_v1",
+     "job_id": "845b3fcb-a780-4937-9e88-1e856fcdabb0",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/v3a_cat_walk_south/south_00.png",
+     "sha256": "e0fb027de351d3150392ce31064453dbc9f7bdfd44292bea419d2ebedfa46e7e"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_01.png",
+     "sha256": "6119d3106f2c32e69ea4700aefeb97b44efb85f5a01dbfa8bac0283b1e0d47be"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_02.png",
+     "sha256": "80cebce2293b2d477247a1f699194454e8b29a7870c6fc8457ec27498985c9dd"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_03.png",
+     "sha256": "b116b79ed363073e4408975264ada84b3c8c60251d95062e86d4a909b67e45c8"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_04.png",
+     "sha256": "3ab5db6a228d9f68955ccd00d49c23a1d41f0f91117a64bab34d4aad0bda1029"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_05.png",
+     "sha256": "9080068294cde2dff9e9f7d1358e9d6fca6ed3c1a7a4cd3e592780083644cba1"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_06.png",
+     "sha256": "94f647c708226188c260a0e736170edd010b75e31609c16ddff666d7d65b1944"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_07.png",
+     "sha256": "4987440f66c7be22680c95fbe86cbc817b572514ad8d519df9eeb5f536623bf8"
+    },
+    {
+     "path": "fox/v3a_cat_walk_south/south_08.png",
+     "sha256": "0bc5dd5dfe057562e285da9569718d773fd227c7acf6c1e60c2565596ae1e256"
+    }
+   ]
+  },
+  {
+   "asset": "fox/v3a_cat_walk8n",
+   "decision": "rejeitada",
+   "note": "vista de costas fica ereta (suricato); norte usa o perfil",
+   "ledger": [
+    {
+     "id": "foxv3_walk8_north_v1",
+     "job_id": "b2a14519-270f-4e34-ab2f-2475a89b2e2e",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/v3a_cat_walk8n/north_00.png",
+     "sha256": "135b26126e78bb1ff1a7aca86c0aa5e19e8d92f44259211ed4194463915d5ab0"
+    },
+    {
+     "path": "fox/v3a_cat_walk8n/north_01.png",
+     "sha256": "50b115592fd54c15e3e7979e836ad2076fa13f1823194d3f14b05da608fa05dc"
+    },
+    {
+     "path": "fox/v3a_cat_walk8n/north_02.png",
+     "sha256": "58970684d0de34db6bed9a40768f2c0b765623dcc60a2bd7b68da2568d6530ba"
+    },
+    {
+     "path": "fox/v3a_cat_walk8n/north_03.png",
+     "sha256": "e9335fe32ca4b8990b221c778a691bfb26d0acdc3e46bcf9520876fbf57538a2"
+    },
+    {
+     "path": "fox/v3a_cat_walk8n/north_04.png",
+     "sha256": "07acea3de730e8e208dfe3f5f7c7e8abdb95e01e2a7fcf8effdd21a04ccd30e2"
+    },
+    {
+     "path": "fox/v3a_cat_walk8n/north_05.png",
+     "sha256": "b0bbf03c73c7991d8d898dbcd1685cb60eab572f33765810122416f9861e5dfd"
+    },
+    {
+     "path": "fox/v3a_cat_walk8n/north_06.png",
+     "sha256": "7c61cc794534a9dfa0364ac969c6a04e4b871ec4b95b369620ef82c475c4f659"
+    },
+    {
+     "path": "fox/v3a_cat_walk8n/north_07.png",
+     "sha256": "4c1b13b7de03cbc718edb0a015b010358e171236b8e085847aca0f524428840e"
+    }
+   ]
+  },
+  {
+   "asset": "fox/s32_v3",
+   "decision": "rejeitada",
+   "note": "tentativa em 32 px: pose ereta; escala é resolvida no pós-processo",
+   "ledger": [
+    {
+     "id": "foxs_v3_char_v1",
+     "job_id": "a25b4db7-7686-4c54-b786-2eab8557bc2a",
+     "cost": 2.0,
+     "status": "settled"
+    },
+    {
+     "id": "foxs_cat_ref_v1",
+     "job_id": "ecbee3f6-b7c8-457f-9237-6abd793ad260",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/s32_v3/east.png",
+     "sha256": "1874f7ec871092c4ac2e429523135253ab2b5a3429733aa284086c511152a4a3"
+    },
+    {
+     "path": "fox/s32_v3/north-east.png",
+     "sha256": "2e0d53332b411692c86b501b39424cacc960eea47924da9ebec8042c47ede794"
+    },
+    {
+     "path": "fox/s32_v3/north-west.png",
+     "sha256": "6f2bb010f7af8affdf85f6ccd88f220313f16467996be5e60474ca80f7a4c13d"
+    },
+    {
+     "path": "fox/s32_v3/north.png",
+     "sha256": "9d89a58a322c1e481373c6642fc4d8b74accd58da1c53643d609f15bd480f691"
+    },
+    {
+     "path": "fox/s32_v3/south-east.png",
+     "sha256": "369cb251eacc4b7b90bff817d4e92c624d226ae017d0fc0332442fc4bee45253"
+    },
+    {
+     "path": "fox/s32_v3/south-west.png",
+     "sha256": "e5e9fae9870c4e71dddcf3d37a0110af82567647d54175a63c49e111624848a5"
+    },
+    {
+     "path": "fox/s32_v3/south.png",
+     "sha256": "00488c1daabcc3da11cdec6ea89829d9f3e5245d9412d3fbfe9bc3ebef0654cc"
+    },
+    {
+     "path": "fox/s32_v3/west.png",
+     "sha256": "e4fa004fe293819e110044c6a8196b5f504d87ef655c10e9c604357bbeb2e931"
+    }
+   ]
+  },
+  {
+   "asset": "fox/s32_walk8",
+   "decision": "rejeitada",
+   "note": "derivada da tentativa 32 px",
+   "ledger": [
+    {
+     "id": "foxs_walk8_v1",
+     "job_id": "af4f8c30-277f-4ca4-8b97-8dcb08111685",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/s32_walk8/east_00.png",
+     "sha256": "0732444343db4854d3b9bbb0efc97a44a07cf513e37b2d2a231b110996d184f7"
+    },
+    {
+     "path": "fox/s32_walk8/east_01.png",
+     "sha256": "b0d269ebe3f73d8622338d6c3c0efbae605f50efd8f09c0a8c95b03d20cc8e9d"
+    },
+    {
+     "path": "fox/s32_walk8/east_02.png",
+     "sha256": "30e115b9ec2ca291183d8109253c3935b6853af6d770ca3eb51f055864fdefde"
+    },
+    {
+     "path": "fox/s32_walk8/east_03.png",
+     "sha256": "ae4aba91a60b56f9a7c0a59dc1af5a12c4012460e07d8c6fc82ea1906180c365"
+    },
+    {
+     "path": "fox/s32_walk8/east_04.png",
+     "sha256": "13410340c0210dd351f6e9b93e287121fdd9dd1e6bc777af75e72ea983a4a66a"
+    },
+    {
+     "path": "fox/s32_walk8/east_05.png",
+     "sha256": "087c2ec45196e45ea97e0d45ac34ace53e464fa082e2468d1a9a8878e2d52d36"
+    },
+    {
+     "path": "fox/s32_walk8/east_06.png",
+     "sha256": "69d3b5805302a099161c4714d8d301c983b4bb197175158f9183d4d48b8879b5"
+    },
+    {
+     "path": "fox/s32_walk8/east_07.png",
+     "sha256": "6288325dac42a0684d2c7c0bd0ae36a324250fa2ae072b61ba16efffdcd9e8a8"
+    }
+   ]
+  },
+  {
+   "asset": "fox/s32_run8",
+   "decision": "rejeitada",
+   "note": "derivada da tentativa 32 px",
+   "ledger": [
+    {
+     "id": "foxs_run8_v1",
+     "job_id": "c072efe1-08df-489a-8322-fb249d5521f7",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/s32_run8/east_00.png",
+     "sha256": "65224bd2c1870521343aea00743dcda2d1c4f74acf82be64332f236623eb7ffd"
+    },
+    {
+     "path": "fox/s32_run8/east_01.png",
+     "sha256": "f829c2ae5dff981c9ac4f4aa5d8062da3e5550ffc72e0229b49d9da159661a26"
+    },
+    {
+     "path": "fox/s32_run8/east_02.png",
+     "sha256": "88f5fc69d5b1ca776b54ceba1745c959978ad189f043809ee47bf8063811d621"
+    },
+    {
+     "path": "fox/s32_run8/east_03.png",
+     "sha256": "fb787ffc6498be0d7dae22bbb49ab839f1170751f66a284bbb9582b0fe24178c"
+    },
+    {
+     "path": "fox/s32_run8/east_04.png",
+     "sha256": "90f00308218cee3f041371042f2347303e2c35937cb7bd1a0fffde68d1cfdc1b"
+    },
+    {
+     "path": "fox/s32_run8/east_05.png",
+     "sha256": "d8feaef36fdc1320d9b3e95cbb648a70a90c62cd3f1df84f1ce7fce814fc39bb"
+    },
+    {
+     "path": "fox/s32_run8/east_06.png",
+     "sha256": "13ebe893d386a96818379446a6ea387d1f023457ae2df91757865a158b0337e9"
+    },
+    {
+     "path": "fox/s32_run8/east_07.png",
+     "sha256": "b3a440bc7828e300fea8d55614b1b8d5bfd81f7e879bc0926c1a5db960a56a28"
+    }
+   ]
+  },
+  {
+   "asset": "fox/s32_idle",
+   "decision": "rejeitada",
+   "note": "derivada da tentativa 32 px",
+   "ledger": [
+    {
+     "id": "foxs_idle_v1",
+     "job_id": "fbdc0d4e-25be-42e6-9486-9a10dfe6e243",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/s32_idle/east_00.png",
+     "sha256": "b16d134a28557d6085ce7f757451cac252fae7dfcdb75f53a6c8527b2cdf788e"
+    },
+    {
+     "path": "fox/s32_idle/east_01.png",
+     "sha256": "5e0fe9fc0e9263b687a773b3e094ea8b3f23d425d9fbd339f0d887bf16ed532c"
+    },
+    {
+     "path": "fox/s32_idle/east_02.png",
+     "sha256": "b9abbcc1fb52a4f60db4156a4bf194153a230614d13672dbf36e51164d378633"
+    },
+    {
+     "path": "fox/s32_idle/east_03.png",
+     "sha256": "0456d997626078ec08360fcc1133f5b734eaee47c8dcc58657201d39ca1f5e99"
+    },
+    {
+     "path": "fox/s32_idle/east_04.png",
+     "sha256": "5ccef8a054dad25c6d6bd4bf82690dad8e9067e6e172e28a65e9e3c84dc68586"
+    },
+    {
+     "path": "fox/s32_idle/east_05.png",
+     "sha256": "2e31787234b7a85b54e973b8e1874a87396256d16fbbda7bc1f036e3e6ae5c91"
+    },
+    {
+     "path": "fox/s32_idle/east_06.png",
+     "sha256": "2935bebfa50663d41e65309df75634d191a0e6cebdf9998cc102b4ddba81cfeb"
+    },
+    {
+     "path": "fox/s32_idle/east_07.png",
+     "sha256": "d5dfbae39ac89d59adb43fcc289eef3c14a31cd96d321495d1d32ee53aed32dc"
+    }
+   ]
+  },
+  {
+   "asset": "fox/s32_walk_south",
+   "decision": "rejeitada",
+   "note": "derivada da tentativa 32 px",
+   "ledger": [
+    {
+     "id": "foxs_walk_south_v1",
+     "job_id": "3273562e-1f67-4c23-90cf-6e9d40f3a450",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "fox/s32_walk_south/south_00.png",
+     "sha256": "32f19f19bc7ff0adefa9d074b11988e25217aebe3d5bb6f058673d5cb6477f51"
+    },
+    {
+     "path": "fox/s32_walk_south/south_01.png",
+     "sha256": "ae3d22a561695d84ca0a9abb8575ae01f2aab53665bfacdd1921c3c4ac7d5e46"
+    },
+    {
+     "path": "fox/s32_walk_south/south_02.png",
+     "sha256": "432490d988602d703ff781c389c060d29b8c4bb7a293e53ebf72b5564d21100c"
+    },
+    {
+     "path": "fox/s32_walk_south/south_03.png",
+     "sha256": "46340edc4d922061d5ca6ac915dbf760d022c6e9d2bb5d56e4520eb56388fedd"
+    },
+    {
+     "path": "fox/s32_walk_south/south_04.png",
+     "sha256": "5957393f1d9a89537281c80f82709613569cec5c682ef770a66e91220fae70de"
+    },
+    {
+     "path": "fox/s32_walk_south/south_05.png",
+     "sha256": "69d749ffa00666383fc6b8a31667c788afb5ebe985b0cc3e63d004a892c0c8e9"
+    },
+    {
+     "path": "fox/s32_walk_south/south_06.png",
+     "sha256": "10f3448d6133c6202b55324d3a7c1675079e81416ce328d6dfcd32dff6a9c9ce"
+    },
+    {
+     "path": "fox/s32_walk_south/south_07.png",
+     "sha256": "ad6de8ac12ba3f281a00c500ed43ad895caf1680a9e9da0f6712d8decc7c11b4"
+    },
+    {
+     "path": "fox/s32_walk_south/south_08.png",
+     "sha256": "e8d75bd05a6bd7738b82de58c98052f618f280897712057c90f6f4ae0e478d79"
+    }
+   ]
+  },
+  {
    "asset": "cow/char_v2",
-   "decision": "candidata",
-   "note": "personagem base",
+   "decision": "rejeitada",
+   "note": "vaca da primeira rodada: cartunesca, pior que a arte antiga",
    "ledger": [
     {
      "id": "cow_char_v2",
      "job_id": "7e518c56-21e5-49a0-9b89-1166e4281e67",
+     "cost": 1.0,
+     "status": "settled"
+    },
+    {
+     "id": "cow_char_v1",
+     "job_id": "961b39dd-ba14-4b48-be2b-9d50c552563d",
      "cost": 1.0,
      "status": "settled"
     }
@@ -562,13 +1328,19 @@
   },
   {
    "asset": "cow/walk8",
-   "decision": "candidata",
-   "note": "marcha E/W/N; sul rejeitado (cabeça duplicada)",
+   "decision": "rejeitada",
+   "note": "marcha da vaca da primeira rodada",
    "ledger": [
     {
      "id": "cow_walk8_v1",
      "job_id": "0f81ccc1-8846-468a-9a3a-6079acc48619+19d9ce1c-f202-4018-93bb-0fd005841510+a0194070-63ff-4497-bb27-ad8ad68cff7b",
      "cost": 3.0,
+     "status": "settled"
+    },
+    {
+     "id": "cow_walk8_south_v1",
+     "job_id": "35d0e70c-40f7-4fb7-bfa1-9876d4b2a267",
+     "cost": 1.0,
      "status": "settled"
     }
    ],
@@ -705,8 +1477,8 @@
   },
   {
    "asset": "cow/rest_idle",
-   "decision": "candidata",
-   "note": "idle em pé E/W/N",
+   "decision": "rejeitada",
+   "note": "idle da primeira vaca",
    "ledger": [
     {
      "id": "cow_restidle_v1",
@@ -961,9 +1733,451 @@
    ]
   },
   {
+   "asset": "cow/v3_64",
+   "decision": "PROMOVIDA",
+   "note": "vaca Jersey 64 px (create-character-v3, 8 direções)",
+   "ledger": [
+    {
+     "id": "cow3_v3_char_v1",
+     "job_id": "47a7dc38-3f00-4655-b8fe-317c02514de7",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "cow/v3_64/east.png",
+     "sha256": "f0dffd2ae477875d738f0b0efa76dcad5c1fcdb342c6057a3ac30a94d855b840"
+    },
+    {
+     "path": "cow/v3_64/north-east.png",
+     "sha256": "366a67eccbce5da719202b17cc1a2fa8487df99e9f5df04d3b8bc60b60980338"
+    },
+    {
+     "path": "cow/v3_64/north-west.png",
+     "sha256": "ec4f80de394b7c2585f390be2be555eb0dff3cfbffeea9540599658df441573c"
+    },
+    {
+     "path": "cow/v3_64/north.png",
+     "sha256": "46cfb107c1386a6e354caac39302f0bc00778808415d45beb411fb70e0d52123"
+    },
+    {
+     "path": "cow/v3_64/south-east.png",
+     "sha256": "4ee313735e6c076cab06509b2575f0a66013912dae471dc36342cf85bf005c66"
+    },
+    {
+     "path": "cow/v3_64/south-west.png",
+     "sha256": "70b9d6a946a0e27a4454d09a60c25167dca071029245e30a73f3945d910c67eb"
+    },
+    {
+     "path": "cow/v3_64/south.png",
+     "sha256": "d531096d1f686a16dc5fc8976b39cce48796ec1caeb68a6060709a71c923de2f"
+    },
+    {
+     "path": "cow/v3_64/west.png",
+     "sha256": "503117ffd783feab7fc53970fbcee222786340a5a2f533ff31a7582f83f7934d"
+    }
+   ]
+  },
+  {
+   "asset": "cow/v3_horse",
+   "decision": "PROMOVIDA",
+   "note": "esqueleto de cavalo com referências da v3",
+   "ledger": [
+    {
+     "id": "cow3_horse_ref_v1",
+     "job_id": "2f9afec9-efec-4626-aa80-925657b0e149",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "cow/v3_horse/east.png",
+     "sha256": "ba021c2b4094825738015c902b4d6d0fe10c2a491e7b814b081fb41922ea4d16"
+    },
+    {
+     "path": "cow/v3_horse/north.png",
+     "sha256": "9b42b9ff74dd48382f53c62373d9abcbf3227b2570b6af124027c5378439f4fa"
+    },
+    {
+     "path": "cow/v3_horse/south.png",
+     "sha256": "51f32fa09a3d4d837432da560278d075093ec1078efec093b28157b35bf83fb6"
+    },
+    {
+     "path": "cow/v3_horse/west.png",
+     "sha256": "ebd55165e803d4e1f7eb79f1002595bb1e1235c19e5b7534c946bcc84abfe2e3"
+    }
+   ]
+  },
+  {
+   "asset": "cow/v3_walk8",
+   "decision": "PROMOVIDA",
+   "note": "marcha leste (oeste espelhado); passa no teste de deslizamento",
+   "ledger": [
+    {
+     "id": "cow3_walk8_v1",
+     "job_id": "7c57d265-2c70-4a75-9b99-90c0e35626b2",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "cow/v3_walk8/east_00.png",
+     "sha256": "5482f36a96b746d1d1955f9af37555f04afdccf2abb85243e7a59d3a41ac0167"
+    },
+    {
+     "path": "cow/v3_walk8/east_01.png",
+     "sha256": "119ebec41fe74a01e50f17eab2ee3eff35fb5d6323c7dd21960aa88d11edabb7"
+    },
+    {
+     "path": "cow/v3_walk8/east_02.png",
+     "sha256": "c76ea5351f00d0e1629b01f86a7e194825e2c51b9993aa024d1d0eb05280aacc"
+    },
+    {
+     "path": "cow/v3_walk8/east_03.png",
+     "sha256": "695f58b191d22243dce9f315f3b31ebf8465240a7f693a1829a3d290a0e51ef7"
+    },
+    {
+     "path": "cow/v3_walk8/east_04.png",
+     "sha256": "8c7f55ac62704abfc4338b6795a194d83e5e4ac39b2ebc457121ea532c0e04e1"
+    },
+    {
+     "path": "cow/v3_walk8/east_05.png",
+     "sha256": "8bcb7e3e3d8ee4610323bf20e54aef0e8e83ed743c0db97b4716ffca08b48c0c"
+    },
+    {
+     "path": "cow/v3_walk8/east_06.png",
+     "sha256": "51711dcc8a2471bae8c58255dd715a98af5b2ecbf3e3f44335526de272512b40"
+    },
+    {
+     "path": "cow/v3_walk8/east_07.png",
+     "sha256": "ce8579dd318cae937a19ad79e547e98ac13a1cfb4c4a3ed642f47b06a7cffcb9"
+    }
+   ]
+  },
+  {
+   "asset": "hero/char_v1",
+   "decision": "PROMOVIDA",
+   "note": "protagonista (manequim 4 direções)",
+   "ledger": [
+    {
+     "id": "hero_char_v1",
+     "job_id": "84676b12-ed2d-45fb-884d-3e77caedc91d",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/char_v1/east.png",
+     "sha256": "9778d51c20fa58d11472e85461b6eedd4601b9c4f3af971c0e4687dd48022d3a"
+    },
+    {
+     "path": "hero/char_v1/north.png",
+     "sha256": "99658cdf7ff6917e894ca31dbf598a8571d86e493ba6c6dfae2d695cfe1c06b1"
+    },
+    {
+     "path": "hero/char_v1/south.png",
+     "sha256": "2d97ad50ad4215dc681f4dce0eebf7e2560ab9e9a585f0f14f1b00882fe20ab1"
+    },
+    {
+     "path": "hero/char_v1/west.png",
+     "sha256": "8c23bc1ac7f25fef824115a499c3dd8f740742feda87f7291d25169e2fd546ec"
+    }
+   ]
+  },
+  {
+   "asset": "hero/walk8",
+   "decision": "PROMOVIDA",
+   "note": "caminhada 4 direções, 8 quadros",
+   "ledger": [
+    {
+     "id": "hero_walk8_v1",
+     "job_id": "e3621f7b-38c6-4a07-a059-1e698f6dd64e+3be996f1-37c0-4bdf-9213-ffce390d7c63+4dfb98be-561d-4d22-bd45-7255460ac60c+308438fe-1f91-4543-a696-c0964562a4bc",
+     "cost": 4.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/walk8/east_00.png",
+     "sha256": "55d7d1e9b44e0cbd2aef6fd13ae16161c653fea8dc74e2208ca230a4e7011334"
+    },
+    {
+     "path": "hero/walk8/east_01.png",
+     "sha256": "5b8cfe641cfcaebf782e80f3b76650f2d4bab2653728d231b0e024772a508833"
+    },
+    {
+     "path": "hero/walk8/east_02.png",
+     "sha256": "aeb37d76d152cd8788d1f5d604b2fd30dbc3616c3f363dd3c712b3a84eff65b5"
+    },
+    {
+     "path": "hero/walk8/east_03.png",
+     "sha256": "37ead2d6708babdc2fb50cb22909b2096d2fbbc37fe01c394c00325ca8f4b364"
+    },
+    {
+     "path": "hero/walk8/east_04.png",
+     "sha256": "dac633559b99c657eb06c979750425b1cf83e71565bdc5961f09055d02174e8a"
+    },
+    {
+     "path": "hero/walk8/east_05.png",
+     "sha256": "b3daab1be1da0e8754bd9638986592aac69f463f0122d57b8c7f76c6cd43306c"
+    },
+    {
+     "path": "hero/walk8/east_06.png",
+     "sha256": "bc8725000e5a794f1f6efa746d749823fb85b87d1fe2f7a1fe90b58b70420a91"
+    },
+    {
+     "path": "hero/walk8/east_07.png",
+     "sha256": "61eca8c64896ae34b1f54e423079e1210a7d16c74f8a36b233ef6d96bce69e89"
+    },
+    {
+     "path": "hero/walk8/north_00.png",
+     "sha256": "32e9ff8a42b46afa042dd81ae87539443fa6e00ab545d37c5c794f438bd0fca8"
+    },
+    {
+     "path": "hero/walk8/north_01.png",
+     "sha256": "f509f80351ef6a189971ade99fa716f658ca5e839955600a435153346065170f"
+    },
+    {
+     "path": "hero/walk8/north_02.png",
+     "sha256": "535a6795257fdc2a39f796da560fa047dd8902e07f76ea53986c15a7e89dd0e4"
+    },
+    {
+     "path": "hero/walk8/north_03.png",
+     "sha256": "37656121db1e041c3748b1eb8a32e99beb2656dd0a325faa19483339c45d65af"
+    },
+    {
+     "path": "hero/walk8/north_04.png",
+     "sha256": "677af0d6d98417c92e17abf9a242256b61f473a5ad4761ca991484bca029701a"
+    },
+    {
+     "path": "hero/walk8/north_05.png",
+     "sha256": "b3fbc5d5996b26e09ccc00109b03649935af743f141b7f3bfcf964e9a96193ea"
+    },
+    {
+     "path": "hero/walk8/north_06.png",
+     "sha256": "c4c9d304327cb7d092971d18e4c7154b97e554919fd35a801d70696b0abb4a06"
+    },
+    {
+     "path": "hero/walk8/north_07.png",
+     "sha256": "2697528eb491190c30e959d24d6d8788db6e7d84bd058307530e86f6199c7c2a"
+    },
+    {
+     "path": "hero/walk8/south_00.png",
+     "sha256": "d4044ef8262cd33915dcfda72407fb23f3411e473871a615a5e18aece15345e9"
+    },
+    {
+     "path": "hero/walk8/south_01.png",
+     "sha256": "232d56b6a8be73c329a739d021b94aa1328e08cd3624710755d498f8b74896c9"
+    },
+    {
+     "path": "hero/walk8/south_02.png",
+     "sha256": "98e4ac8c044605563ff7f1a94922144c3248bc4ae5266c1dc2d1f7baaa1b6326"
+    },
+    {
+     "path": "hero/walk8/south_03.png",
+     "sha256": "6e68dc79ec8b2da70ffb96206eabcc2749a9e6b116f31b2ea684e038bc13ddea"
+    },
+    {
+     "path": "hero/walk8/south_04.png",
+     "sha256": "50345cbbfd0a0509cc9f50e629ff234d9a884c3583a54831e578bdd2ff5b586d"
+    },
+    {
+     "path": "hero/walk8/south_05.png",
+     "sha256": "e43b3f1212897f5dd09f397c01f77dd088cd20349e02bf20fe88ae17931501fb"
+    },
+    {
+     "path": "hero/walk8/south_06.png",
+     "sha256": "91c66866760a607fecfd0454d537c34b31ba33dc0ed140b72c95134c6a8a3b1f"
+    },
+    {
+     "path": "hero/walk8/south_07.png",
+     "sha256": "7348666939ed3ce4a34e58ab523db6636f3604ac71adce9241275405e9b30616"
+    },
+    {
+     "path": "hero/walk8/west_00.png",
+     "sha256": "fb9bdf4c2c6e7fb57f0b40a6214fb0093ff0b57fb549cd8218fe3157cd6bc877"
+    },
+    {
+     "path": "hero/walk8/west_01.png",
+     "sha256": "923db184e7673b687e2961069ff5dd626dd329df5d6f903f5047f7ec7e464af6"
+    },
+    {
+     "path": "hero/walk8/west_02.png",
+     "sha256": "08b5e5850f20200d4642e577ba96f980b9b211c3b2fac6e821c951d469c069b5"
+    },
+    {
+     "path": "hero/walk8/west_03.png",
+     "sha256": "b94610e40f3bc8d0e65b1929d13959ffb90e04a39a3f61b9b7c8e9ced39c85fc"
+    },
+    {
+     "path": "hero/walk8/west_04.png",
+     "sha256": "92cd5b634bbcec1fc66c0a9ea17bd59f807ef2b99c5070e853358b42def9ebf9"
+    },
+    {
+     "path": "hero/walk8/west_05.png",
+     "sha256": "3fe68a19074356876db582be9b4d54ed3c65f2661e67d5c061993149f9c56061"
+    },
+    {
+     "path": "hero/walk8/west_06.png",
+     "sha256": "020c8cb785ab9ee10b5e1937fb51e6746c459fb2eb91f41ad7c3c584baa57959"
+    },
+    {
+     "path": "hero/walk8/west_07.png",
+     "sha256": "40078293ee365e0ddf329aed07ad03330e5cc5b1b9ba9491594cb651f52cc0bf"
+    }
+   ]
+  },
+  {
+   "asset": "hero/run8",
+   "decision": "PROMOVIDA",
+   "note": "corrida 4 direções, 8 quadros",
+   "ledger": [
+    {
+     "id": "hero_run8_v1",
+     "job_id": "41d22e3b-ffa9-439e-bb05-acaacf5cdef0+77c0d833-4c7f-4e44-a98d-278a234f9574+822e4e7f-87ac-4f85-8ea1-b9024983507e+612f642c-e628-4490-b898-af89e25ca046",
+     "cost": 4.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/run8/east_00.png",
+     "sha256": "225b31099e7d9634ac646d32baa3354d8de06c05595f4d78cf7f6fbb6b492b5b"
+    },
+    {
+     "path": "hero/run8/east_01.png",
+     "sha256": "159e96ae69217bccea2e9129c04cf6b3e5026ad79606534cce397145cba90bdb"
+    },
+    {
+     "path": "hero/run8/east_02.png",
+     "sha256": "c6b1c605a0d02fbdd199592e62cd25b239e058da21807b55b2917d5ea9a8d119"
+    },
+    {
+     "path": "hero/run8/east_03.png",
+     "sha256": "6234dab361513467cc09251fdeaaccef4d884b5feb6fbbda728550c5477aa31d"
+    },
+    {
+     "path": "hero/run8/east_04.png",
+     "sha256": "e229af99c53a18d87c23c4ca2aad4ff26b0becaad10794728d00bcbeaf54f6c2"
+    },
+    {
+     "path": "hero/run8/east_05.png",
+     "sha256": "a43105856dd77f471517128a7a6ba229cfc2a27fe60806256787f03bec482b77"
+    },
+    {
+     "path": "hero/run8/east_06.png",
+     "sha256": "7dae848083f10870c273cbe047f7bb8088204600e5d0e99a8d6219c97663215c"
+    },
+    {
+     "path": "hero/run8/east_07.png",
+     "sha256": "b8b06773c95df279eec5b41fff80abc7adb9705e417fc09480002521f8a40a2a"
+    },
+    {
+     "path": "hero/run8/north_00.png",
+     "sha256": "e0a41b69def649b0861cb01a66edc3fc52d69ecf3868c037fa59ca2b6f813fc8"
+    },
+    {
+     "path": "hero/run8/north_01.png",
+     "sha256": "03329dbb6db2a860f34bc6b8b8ad4b477b111edfd6a2d6ffdcdf1b07807b679b"
+    },
+    {
+     "path": "hero/run8/north_02.png",
+     "sha256": "e43ae76430ec22c4f02d7e9ee55cc30f15d09bb3f26efb5a64b7bed021e39e73"
+    },
+    {
+     "path": "hero/run8/north_03.png",
+     "sha256": "060187ab286fc8240da1d00ddcf4616d7a6ca4e60b1408815472de0c80795428"
+    },
+    {
+     "path": "hero/run8/north_04.png",
+     "sha256": "d1eb2829d956b2257c32c14ef76f837944a164952517cf679080d629a777ea9b"
+    },
+    {
+     "path": "hero/run8/north_05.png",
+     "sha256": "ce8d5b63d10003e9ec2dffc3a8afbf58795f9fb2dc3a04d56fb7b21ddbc80bcc"
+    },
+    {
+     "path": "hero/run8/north_06.png",
+     "sha256": "a30606d9583cd1a98a0526a56cd769a2863a870ad57b8734e6c7b7901e6bde7c"
+    },
+    {
+     "path": "hero/run8/north_07.png",
+     "sha256": "a34bf94ecbcfdb96745aebab711cd53d4ca3d9d0aabff24647b0aa490882d213"
+    },
+    {
+     "path": "hero/run8/south_00.png",
+     "sha256": "82597c2800b1534c010b533b4204dc0dce86b75695a862955dfe486e368f318d"
+    },
+    {
+     "path": "hero/run8/south_01.png",
+     "sha256": "067f3779b859d1796d996f8203df32a8f7ba5600c99a95e32ccdb0cd17bc8833"
+    },
+    {
+     "path": "hero/run8/south_02.png",
+     "sha256": "f276354c8718e42ea06bb83d3dc36cca519c978c9a614ae71424debb96541898"
+    },
+    {
+     "path": "hero/run8/south_03.png",
+     "sha256": "9d8f3facffb411de876fc0d1c5ffd37cd633788415f53cb3071aa1b05a4c322f"
+    },
+    {
+     "path": "hero/run8/south_04.png",
+     "sha256": "23cb1bdd2e2a3f9a3721396bbe67a23d67c2ba382f4be229584ea0ef8d713730"
+    },
+    {
+     "path": "hero/run8/south_05.png",
+     "sha256": "dbcc47b52cd17a6e0d899d0f68e2809d4f821285b773e97861bda2dc888c23c2"
+    },
+    {
+     "path": "hero/run8/south_06.png",
+     "sha256": "2cc47951e53e08e2be05ced540724299c9e3e2f8aaae4529628067f09ba3878a"
+    },
+    {
+     "path": "hero/run8/south_07.png",
+     "sha256": "9f10bb11c691cf87f26e5ffd3a290eab17e4cf17c73eff5cc187c277ceba6dd7"
+    },
+    {
+     "path": "hero/run8/west_00.png",
+     "sha256": "9c8dcc634acc64c5c6154437916528e59991e7c4bad372eda65604f4f09c753d"
+    },
+    {
+     "path": "hero/run8/west_01.png",
+     "sha256": "6554a72c6528b5434577188e5b2f4a6f6ff1f1521435fcb4bcbefcd416b9ecfb"
+    },
+    {
+     "path": "hero/run8/west_02.png",
+     "sha256": "a076622c07d7add6130213f2cd539fa3184ba1839d3e95b0b0295dd1fecd93b4"
+    },
+    {
+     "path": "hero/run8/west_03.png",
+     "sha256": "5d5b3af8a1e3fe7725cc87d95df70df230b2c5c40cc2982bc4d35cd7bdef01a4"
+    },
+    {
+     "path": "hero/run8/west_04.png",
+     "sha256": "4fd4896a889a1cf0c9fbbcbd7027502055671abfd25fba63af1f1d709fec574f"
+    },
+    {
+     "path": "hero/run8/west_05.png",
+     "sha256": "1752daf85b303af7590795140238d167b32af92bb68b3712e3034cf31e6c9b20"
+    },
+    {
+     "path": "hero/run8/west_06.png",
+     "sha256": "6ec1b81616563faae029dd6e80013384d9cbea2962dfd711bf4f96fe435567ac"
+    },
+    {
+     "path": "hero/run8/west_07.png",
+     "sha256": "a5ee8abdc10d510a3ab9526108c8dd6ecb6c19edae993b36657cce9428d9641e"
+    }
+   ]
+  },
+  {
    "asset": "hen/char_v1",
    "decision": "candidata",
-   "note": "galinha 8 direções sem esqueleto (create-character-v3 custom)",
+   "note": "galinha 8 direções sem esqueleto (a refazer com o pipeline da raposa quando o lote 1 for liberado)",
    "ledger": [
     {
      "id": "hen_char_v1",
@@ -1010,7 +2224,7 @@
   {
    "asset": "hen/walk_pm",
    "decision": "candidata",
-   "note": "marcha E/W; deslizamento 2.18 px > 2.00 (waiver declarado no teste)",
+   "note": "marcha E/O; deslizamento 2,18 px > 2,00 (dispensa declarada no teste); não promovida",
    "ledger": [
     {
      "id": "hen_walk_pm_v1",
@@ -1097,7 +2311,7 @@
   {
    "asset": "hen/walk_pm2",
    "decision": "rejeitada",
-   "note": "2ª tentativa: ciclo mais regular visualmente, mas deslizamento 3.2 px",
+   "note": "2ª tentativa paga: deslizamento 3,2 px",
    "ledger": [
     {
      "id": "hen_walk_pm_v2",
@@ -1184,7 +2398,7 @@
   {
    "asset": "coop/repaired_v1",
    "decision": "rejeitada",
-   "note": "init_image forte: cópia da arte aprovada (sem ganho)",
+   "note": "cópia da arte antiga",
    "ledger": [
     {
      "id": "coop_repaired_v1",
@@ -1203,7 +2417,7 @@
   {
    "asset": "coop/repaired_v2",
    "decision": "rejeitada",
-   "note": "ruído de pixels; sem ganho sobre a arte aprovada",
+   "note": "ruído, sem ganho",
    "ledger": [
     {
      "id": "coop_repaired_v2",
@@ -1222,7 +2436,7 @@
   {
    "asset": "coop/degraded_v1",
    "decision": "rejeitada",
-   "note": "não preserva footprint; telhado desaparece",
+   "note": "não preserva a área ocupada",
    "ledger": [
     {
      "id": "coop_degraded_v1",
@@ -1241,7 +2455,7 @@
   {
    "asset": "furniture/bed",
    "decision": "candidata",
-   "note": "cama rústica; pivô/área de interação a definir na integração",
+   "note": "cama rústica; boa, mas precisa de tamanho de cena e integração (P2)",
    "ledger": [
     {
      "id": "bed_v1",
@@ -1260,7 +2474,7 @@
   {
    "asset": "furniture/nest",
    "decision": "candidata",
-   "note": "ninho com ovos",
+   "note": "ninho com ovos (P2)",
    "ledger": [
     {
      "id": "nest_v1",
@@ -1279,7 +2493,7 @@
   {
    "asset": "furniture/trough",
    "decision": "candidata",
-   "note": "cocho",
+   "note": "cocho (P2)",
    "ledger": [
     {
      "id": "trough_v1",

@@ -155,3 +155,6 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 ## CP-36 | Godot M04
 **Vigência CP-36 | Godot M04 implementado e validado localmente.** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável de regressão. M04: relógio global, calendário, estações, dia/noite, clima determinístico, solo/flora/horta/inventário com paridade exata ao Campo 20, água no tick diário, fauna ligada aos estoques, saves versionados, correção medida da piscada. Relatório [[GODOT_M04_RELATORIO]]. CI/push bloqueados nesta sessão (403); testes, capturas, vídeo e APK gerados localmente com `tools/m04_local_pipeline.sh`. Android físico e avaliação visual pendentes. Vale do Amieiro, Apalaches fictícios. Não reiniciar o projeto.
 Testes locais: `M04_TESTS_OK` (clima 3650 d erro 3,6e-15; solo/horta 730 d 9670 comparações erro 2e-16; mundo 5 anos sem extinção, balanços < 5e-10 kg; save/load bit a bit), `M04_SMOKE_OK`, comparação de piscada M03×M04, 14 capturas reais, vídeo Movie Maker e APK debug arm64 assinado (sem aparelho físico).
+
+
+**M06 (2026-12-01):** campanha ligada à cena; protagonista, raposa e vaca em PixelLab; ver `Ilha_Viva_Obsidian/docs/SUBSTITUICAO_ARTE_PIXELLAB.md` e `RELATORIO_PIXELLAB_M06.md`.

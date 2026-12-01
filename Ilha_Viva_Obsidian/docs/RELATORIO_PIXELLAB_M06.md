@@ -1,13 +1,30 @@
 # Relatório de consumo PixelLab — M06 (piloto)
 
-Saldo real consultado em `GET /v2/balance`: **1960** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **40** de 100 gerações (teto por categoria: fauna 75 / construções 15 / móveis 10). Lote 1 **não iniciado**: exige aprovação visual explícita do usuário (`pilot_approved: false`).
+> Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
+
+Saldo real consultado em `GET /v2/balance`: **1926** gerações restantes de 2000 (ciclo Tier 1).
+Gasto do piloto: **74** de 100 gerações. Tetos do piloto: fauna 70 / protagonista 12 / construções 8 / móveis e objetos 10 (o protagonista foi incluído por diretriz do usuário em 2026-12-01, sem aumentar o total de 100). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
-| fauna | 34 | 75 |
-| buildings | 3 | 15 |
+| fauna | 59 | 70 |
+| buildings | 3 | 8 |
 | furniture_objects | 3 | 10 |
+| characters | 9 | 12 |
+
+## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
+
+| Frente | Teto no mês |
+|---|---|
+| Fauna (7 espécies atuais + novas) | 650 |
+| Vegetação e terreno | 350 |
+| Construções e interiores | 250 |
+| Protagonista, moradores e futuros personagens | 250 |
+| Móveis, objetos e ferramentas | 150 |
+| Interface | 50 |
+| **Reserva para correções e imprevistos** | **300** (mínimo exigido: 250; intocável sem autorização) |
+
+Regra de reaproveitamento: um personagem ou animal custa de 6 a 10 gerações (base + esqueleto com referências + marcha + corrida/parada + vista frontal); o oeste é espelhado do leste (grátis), vistas ruins viram perfil, e a escala de cena é resolvida no pós-processo, não regenerando.
 
 Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1.
 
@@ -15,25 +32,46 @@ Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_
 
 | Ativo | Decisão | Custo (gerações) | Observação |
 |---|---|---|---|
-| fox/char_v5 | candidata | 1 | personagem base 4 direções (quadrúpede/gato) |
-| fox/walk8 | candidata | 4 | marcha 8 quadros E/W/N; sul rejeitado (animal sentado) |
-| fox/run8 | candidata | 4 | corrida 8 quadros E/W/N |
-| fox/idle | candidata | 4 | idle 4 direções |
-| fox/walk_south_pm | candidata | 1 | marcha frontal por texto (pixminimax); passos sutis |
-| cow/char_v2 | candidata | 1 | personagem base |
-| cow/walk8 | candidata | 3 | marcha E/W/N; sul rejeitado (cabeça duplicada) |
-| cow/rest_idle | candidata | 3 | idle em pé E/W/N |
+| fox/char_v5 | rejeitada | 1 | primeira raposa: cinza escura com proporções de cão |
+| fox/walk8 | rejeitada | 4 | marcha da raposa cinza (substituída) |
+| fox/run8 | rejeitada | 4 | corrida da raposa cinza (substituída) |
+| fox/idle | rejeitada | 4 | idle da raposa cinza (substituída) |
+| fox/walk_south_pm | rejeitada | 1 | vista frontal da raposa cinza (substituída) |
+| fox/fox_v3a | PROMOVIDA | 2 | raposa ruiva 48 px (create-character-v3, 8 direções): base aprovada na direção de arte |
+| fox/fox_v3b | alternativa | 2 | variante cinza e ferrugem; guardada para eventual segunda espécie |
+| fox/fox_cat4 | rejeitada | 1 | esqueleto de gato sem referência: perdeu a identidade |
+| fox/v3a_walk | rejeitada | 2 | marcha por texto: cauda instável e corpo 3/4 |
+| fox/v3a_cat | PROMOVIDA | 1 | esqueleto de gato com as vistas leste/sul da v3a como referência |
+| fox/v3a_cat_walk8 | PROMOVIDA | 2 | marcha: leste usada; oeste espelhado (oeste gerado foi rejeitado) |
+| fox/v3a_cat_run8 | PROMOVIDA | 1 | corrida/galope leste (oeste espelhado) |
+| fox/v3a_cat_idle | PROMOVIDA | 1 | parada leste (oeste espelhado) |
+| fox/v3a_cat_walk_south | PROMOVIDA | 1 | marcha frontal por texto |
+| fox/v3a_cat_walk8n | rejeitada | 1 | vista de costas fica ereta (suricato); norte usa o perfil |
+| fox/s32_v3 | rejeitada | 3 | tentativa em 32 px: pose ereta; escala é resolvida no pós-processo |
+| fox/s32_walk8 | rejeitada | 1 | derivada da tentativa 32 px |
+| fox/s32_run8 | rejeitada | 1 | derivada da tentativa 32 px |
+| fox/s32_idle | rejeitada | 1 | derivada da tentativa 32 px |
+| fox/s32_walk_south | rejeitada | 1 | derivada da tentativa 32 px |
+| cow/char_v2 | rejeitada | 2 | vaca da primeira rodada: cartunesca, pior que a arte antiga |
+| cow/walk8 | rejeitada | 4 | marcha da vaca da primeira rodada |
+| cow/rest_idle | rejeitada | 3 | idle da primeira vaca |
 | cow/eating | rejeitada | 2 | pose incorreta |
 | cow/sleep_cycle | rejeitada | 2 | não lê como vaca deitada |
-| hen/char_v1 | candidata | 2 | galinha 8 direções sem esqueleto (create-character-v3 custom) |
-| hen/walk_pm | candidata | 2 | marcha E/W; deslizamento 2.18 px > 2.00 (waiver declarado no teste) |
-| hen/walk_pm2 | rejeitada | 2 | 2ª tentativa: ciclo mais regular visualmente, mas deslizamento 3.2 px |
-| coop/repaired_v1 | rejeitada | 1 | init_image forte: cópia da arte aprovada (sem ganho) |
-| coop/repaired_v2 | rejeitada | 1 | ruído de pixels; sem ganho sobre a arte aprovada |
-| coop/degraded_v1 | rejeitada | 1 | não preserva footprint; telhado desaparece |
-| furniture/bed | candidata | 1 | cama rústica; pivô/área de interação a definir na integração |
-| furniture/nest | candidata | 1 | ninho com ovos |
-| furniture/trough | candidata | 1 | cocho |
+| cow/v3_64 | PROMOVIDA | 2 | vaca Jersey 64 px (create-character-v3, 8 direções) |
+| cow/v3_horse | PROMOVIDA | 1 | esqueleto de cavalo com referências da v3 |
+| cow/v3_walk8 | PROMOVIDA | 1 | marcha leste (oeste espelhado); passa no teste de deslizamento |
+| hero/char_v1 | PROMOVIDA | 1 | protagonista (manequim 4 direções) |
+| hero/walk8 | PROMOVIDA | 4 | caminhada 4 direções, 8 quadros |
+| hero/run8 | PROMOVIDA | 4 | corrida 4 direções, 8 quadros |
+| hen/char_v1 | candidata | 2 | galinha 8 direções sem esqueleto (a refazer com o pipeline da raposa quando o lote 1 for liberado) |
+| hen/walk_pm | candidata | 2 | marcha E/O; deslizamento 2,18 px > 2,00 (dispensa declarada no teste); não promovida |
+| hen/walk_pm2 | rejeitada | 2 | 2ª tentativa paga: deslizamento 3,2 px |
+| coop/repaired_v1 | rejeitada | 1 | cópia da arte antiga |
+| coop/repaired_v2 | rejeitada | 1 | ruído, sem ganho |
+| coop/degraded_v1 | rejeitada | 1 | não preserva a área ocupada |
+| furniture/bed | candidata | 1 | cama rústica; boa, mas precisa de tamanho de cena e integração (P2) |
+| furniture/nest | candidata | 1 | ninho com ovos (P2) |
+| furniture/trough | candidata | 1 | cocho (P2) |
 
 Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/MANIFESTO.json` e `godot/design/pixellab_ledger.json`. Nenhuma URL efêmera, token ou credencial é gravada.
 
@@ -43,4 +81,6 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 - Esqueletos de quadrúpede existem só para urso, gato, cão, cavalo e leão; aves usam `create-character-v3` + animação por texto.
 - `GET /characters/{id}/zip` entrega as rotações; o host de armazenamento (backblaze) é bloqueado pelo proxy do ambiente.
 - `/map-objects` com `init_image` forte apenas copia a arte aprovada; com força baixa produz ruído; degradação de construção por texto não preserva o footprint — melhor usar `/objects/{id}/states` ou manter a arte aprovada com tintura/estado em motor.
+- **Receita que funcionou (raposa, vaca):** `create-character-v3` sem esqueleto produz a arte-base profissional (8 direções); depois `create-character-with-4-directions` com o esqueleto mais próximo (gato/cavalo) e as vistas leste/sul da base como `directions` dá marcha/corrida/parada coerentes. Gerar direto pelo esqueleto com paleta forçada produziu 'cão acinzentado'.
+- Tamanhos pequenos (32 px) pioram a pose: gerar em 48–64 px e reduzir no pós-processo (`tools/pixellab_post.py`: redução por caixa + ajuste à paleta própria + troca de azuis fora do modelo).
 - Vista frontal/dorsal de quadrúpedes por template é frágil (raposa sentada, vaca com cabeça duplicada): usar `pixminimax` por texto e validar visualmente antes de gastar.

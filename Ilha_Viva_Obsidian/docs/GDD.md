@@ -573,3 +573,7 @@ Decisão do usuário: proteger propriedade e afastar fauna por prevenção, barr
 
 ## CP-51 | Fechamento de pré-produção M06
 [[FECHAMENTO_PRE_PRODUCAO_M06]] consolida ordem de produção de sprites, integração e entrega jogável. [[MISSAO_CLAUDE_M06]] com complementos vigentes é a missão de execução. Não bloquear M06 por decisões sociais, mapa continental completo ou catálogo futuro; preservar autonomia ecológica, arte aprovada, sandbox e ausência de combate. Nenhum runtime alterado nesta etapa.
+
+
+## Direção de arte final (M06)
+Identidade única PixelLab: base em `create-character-v3` (8 direções), animação por esqueleto com referências, escala de cena no pós-processo, oeste espelhado do leste, vistas ruins substituídas por perfil. Arte antiga somente como fallback temporário durante a transição.

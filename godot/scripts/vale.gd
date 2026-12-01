@@ -787,7 +787,12 @@ func _smoke() -> void:
 		await load("res://scripts/smoke_m04.gd").run(self)
 
 func _capture(folder: String) -> void:
-	if await Capture.run(self,folder):
+	var ok: bool
+	if camps!=null:
+		ok=await Capture.run_campaign(self,folder)
+	else:
+		ok=await Capture.run(self,folder)
+	if ok:
 		print("M04_CAPTURE_OK")
 		get_tree().quit()
 	else:

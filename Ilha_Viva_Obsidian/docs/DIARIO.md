@@ -315,3 +315,7 @@ Porte com paridade exata de clima e solo/horta. WorldSim global com fauna ligada
 
 ## 01/12/2026 | CP-37 Godot M05
 CI do M04 verde antes de mexer no código. A biomassa zero em 701 dias foi reproduzida: a vaca pastava o vale inteiro sem resíduo e a ração injetada escondia o colapso. A ecologia foi refeita com sementes, fenologia, mastro e capacidade de suporte; a matriz de 11 cenários fechou sem colapso. O rig de marcha foi gerado com IK e testado contra deslizamento nos 13 modos de marcha. Um erro de escala (D em unidades locais) foi achado e corrigido antes dos testes. Minha hipótese de que os quadros aprovados "quase não variavam" foi desmentida pela medição; o defeito era passada e cadência desacopladas do apoio.
+
+
+## 2026-12-01 | M06
+Campanha integrada à cena; piloto PixelLab: raposa ruiva (receita v3 sem esqueleto + esqueleto de gato com referências), vaca Jersey (esqueleto de cavalo com referências) e protagonista promovidos; galinha e construções ainda não aprovadas. Crédito: 74/100 do piloto, 1.926 de saldo. Lição: pipeline barato (6–10 gerações por animal) e escala resolvida no pós-processo.

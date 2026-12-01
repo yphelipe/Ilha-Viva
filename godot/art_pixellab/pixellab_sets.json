@@ -79,7 +79,12 @@
     "dirs": [
      "east"
     ],
-    "mirror_west": true
+    "mirror_west": true,
+    "blue_to": [
+     58,
+     36,
+     28
+    ]
    }
   },
   "gaits": {

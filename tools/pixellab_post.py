@@ -38,7 +38,7 @@ def _shrink(im, f, pal):
 
 def _remap_blue(im, to):
     a = np.array(im)
-    m = (a[..., 3] > 0) & (a[..., 2].astype(int) > a[..., 0].astype(int) + 18) & (a[..., 2].astype(int) > a[..., 1].astype(int) + 8)
+    m = (a[..., 3] > 0) & (a[..., 2].astype(int) > a[..., 1].astype(int) + 8)   # navy / violet cast (blue above green); warm animal coats never trigger it
     a[m, :3] = to
     return Image.fromarray(a, "RGBA")
 
@@ -52,7 +52,7 @@ def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, d
     pal_files = sorted((ART / kind / (palette_from or src_sub)).glob("east_*.png")) or sorted(src.glob("*_*.png"))
     pal = _palette(pal_files)
     if blue_to:
-        pal = [c for c in pal if not (c[2] > c[0] + 18 and c[2] > c[1] + 8)]
+        pal = [c for c in pal if not (c[2] > c[1] + 8)]
         pal.append(tuple(blue_to))
     man = {"source": f"{kind}/{src_sub}", "scale": scale, "mirror_west": mirror_west, "files": {}}
     for d in dirs:

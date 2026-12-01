@@ -44,3 +44,7 @@ Sequência de integração é proposta técnica, ajustável mediante decisão re
 - Registrar commit, escopo, arquivos, decisões, fontes, limitações, testes reais e falhas. Distinguir nativo, legado e planejado. VERSION histórico Campo 20 preservado; GODOT_VERSION registra versão nativa validada.
 - Executar regressão direcionada e CI integrada; publicar ZIP, APK de teste se aprovado e capturas do jogo real. Não afirmar teste físico sem evidência. Guardar links e hash quando disponível.
 - Não usar WebView como migração. Offline, Android prioritário, pixel art autoral top-down oblíqua, continuidade de escala, vida autônoma e história concluível com pós-jogo.
+
+
+## M06 | Substituição total por PixelLab (ordem P0→P4)
+P0 protagonista/raposa/vaca concluídos e promovidos; galinha, galo, coelho, esquilo, cardeal aguardam lote 1. P1 casa/galinheiro/depósito/celeiro/interiores; P2 móveis, cercas, portões, ferramentas, cochos, ninhos; P3 terreno, vegetação, água, árvores, flores, caminhos; P4 novos biomas e animais. Estado detalhado: `SUBSTITUICAO_ARTE_PIXELLAB.md`. Aprovação do usuário necessária antes do lote 1 (≤400).

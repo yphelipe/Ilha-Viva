@@ -130,6 +130,80 @@ static func run(world: Node2D,folder: String) -> bool:
 	world.hero.position=spawn
 	return true
 
+## Campaign captures: the real flow (wood, timed repair, delivery, hen in the coop, garden) photographed step by step.
+## Run: godot --path godot -- --campaign --capture-dir=<dir>
+static func run_campaign(world: Node2D,folder: String) -> bool:
+	const Campaign=preload("res://scripts/sim/campaign.gd")
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	var c: Dictionary=world.camps.camp()
+	_pause(world,true)
+	_set_time(world,9.0*60.0)
+	var spawn: Vector2=world.hero.position
+	_place(world,spawn)
+	if not await save_view(world,folder+"/c01_propriedade_abandonada.png"):
+		return false
+	_place(world,Vector2(915,500))
+	if not await save_view(world,folder+"/c02_cerca_quebrada_horta.png"):
+		return false
+	_place(world,world.camps.coop_center+Vector2(0,36))
+	if not await save_view(world,folder+"/c03_galinheiro_em_ruina.png"):
+		return false
+	var dep=world.camps._struct_pos("deposito")
+	_place(world,dep+Vector2(0,40))
+	if not await save_view(world,folder+"/c04_deposito_parcial.png"):
+		return false
+	for t in [["status","c05_menu_status"],["shop","c06_menu_loja"],["works","c07_menu_obras"]]:
+		_place(world,spawn)
+		world.menu.toggle(true)
+		world.menu._tab(t[0])
+		await tree.process_frame
+		if not await save_view(world,folder+"/"+t[1]+".png"):
+			return false
+		world.menu.toggle(false)
+	# real flow: gather wood, repair the coop through the timed work mode
+	var guard=0
+	while Campaign.qty(c,"madeira")<6.0 and guard<60:
+		guard+=1
+		var best=-1
+		var bv=0.0
+		for i in range(world.sim.state.farm.world.cells.size()):
+			var v=world.sim.state.farm.world.cells[i].soil.get("woodC",0.0)*100.0
+			if v>bv:
+				bv=v
+				best=i
+		if best<0 or not world.sim.collect_wood(best).ok:
+			break
+	_place(world,world.camps.coop_center+Vector2(0,40))
+	for a in world.camps.actions_here():
+		if a.kind=="repair" and a.id=="galinheiro":
+			world.camps.perform(a)
+	var frames=0
+	while c.work!=null and frames<900:
+		frames+=1
+		world.camps.process_work(1.0/30.0)
+		await tree.physics_frame
+	if not await save_view(world,folder+"/c08_galinheiro_reformado.png"):
+		return false
+	c.money=500
+	world.sim.buy("galinha",1.0,"cap-h")
+	world.sim.observed=true
+	world.sim.advance(2.0*1440.0)
+	world._sync_fauna()
+	_pause(world,true)
+	var cx: Vector2=world.camps.coop_center
+	_set_time(world,13.0*60.0)
+	_place(world,cx)
+	if not await save_view(world,folder+"/c09_interior_galinheiro_com_galinha.png"):
+		return false
+	var bed: Vector2=world.camps.bed_pos
+	if bed!=Vector2.INF:
+		_place(world,bed+Vector2(-24,16))
+		if not await save_view(world,folder+"/c10_interior_casa_cama.png"):
+			return false
+	world.hero.position=spawn
+	return true
+
 ## ~24 s scripted demo for Movie Maker (--write-movie): walk, garden, dusk,
 ## night hunt. Input is injected through the real action map.
 static func video(world: Node2D) -> void:
