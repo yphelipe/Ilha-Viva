@@ -283,3 +283,7 @@ Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689
 
 ## CP-47 | Referência de mercado animal
 [[docs/checkpoints/CP-2026-12-01-47]]: `tools/reference_animal_market_m06.mjs`, reserva/entrega/cancelamento com 35 verificações V8 aprovadas. Modelo isolado, sem integração Godot, sem gasto. Missão M06 CP-44 vigente.
+
+
+## CP-48 | Planejamento M07: mundo vivo
+[[docs/EXPANSAO_ECOLOGICA_M07]] reúne referências científicas, habitats, fauna/flora candidata, IA, LOD e exploração. Divisão aprovada: ChatGPT pesquisa, planeja e audita; Claude implementa Godot, gera artes via MCP e testa. CP-44 permanece missão vigente M06; M07 não autoriza execução ou gastos. Nenhum runtime alterado.
