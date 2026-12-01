@@ -255,3 +255,7 @@ Retomar por [[docs/ABERTURA_PROPRIEDADE_M06]] e [[docs/checkpoints/CP-2026-12-01
 
 ## CP-40 | PixelLab contratada
 Retomar por [[docs/PIXELLAB_PIPELINE_M06]] e `godot/design/pixellab_catalog_m06.json`. Usuário informou 2000 gerações/mês e MCP no Claude; saldo não verificado. Piloto máximo 100, lote 1 condicional máximo 400 adicionais, 1500 retidas. Nenhuma geração nesta etapa. CP-38/39 seguem vigentes exceto status de contratação.
+
+
+## CP-41 | Construção, interiores e sobrevivência
+Retomar por [[docs/CONSTRUCAO_INTERIORES_M06]] e `godot/design/construction_catalog_m06.json`. Reformas por componentes, instalações funcionais, sobrevivência calibrável e construção modular. Catálogo complementar de 20 grupos; não gerar antes dos gates CP-40. Comunidade e família em aberto. Nenhum runtime alterado.
