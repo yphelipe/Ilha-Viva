@@ -28,6 +28,7 @@ const GOALS=[
 	{"id":"trinta_noites","titulo":"Um mês de vida nova","desc":"Durma 30 noites.","tipo":"stat","stat":"nights","min":30,"premio":30},
 	{"id":"mao_boa","titulo":"Mão boa","desc":"Chegue ao nível 3 em qualquer habilidade.","tipo":"skill_level","min":3,"premio":25},
 	{"id":"dono_da_propriedade","titulo":"Dono da propriedade","desc":"Reforme o galinheiro, o depósito e a cerca.","tipo":"structs_all","premio":50},
+	{"id":"despensa_cheia","titulo":"Despensa cheia","desc":"Conserve alimentos 3 vezes (a comida dura mais e rende mais).","tipo":"stat","stat":"processed","min":3,"premio":20},
 	{"id":"ciclo_completo","titulo":"Ciclo completo","desc":"Colha 10 vezes.","tipo":"stat","stat":"harvested","min":10,"premio":25},
 ]
 
@@ -35,7 +36,7 @@ static func fresh() -> Dictionary:
 	var xp={}
 	for k in SKILLS:
 		xp[k]=0
-	return {"v":1,"xp":xp,"goals":{},"stats":{"planted":0,"watered":0,"harvested":0,"eggs":0,"wood_actions":0,"repairs":0,"sold_value":0,"nights":0,"hens_bought":0,"fed":0}}
+	return {"v":1,"xp":xp,"goals":{},"stats":{"planted":0,"watered":0,"harvested":0,"eggs":0,"wood_actions":0,"repairs":0,"sold_value":0,"nights":0,"hens_bought":0,"fed":0,"processed":0}}
 
 ## Lazy creation: saves from M05/M06 (no key) migrate by receiving a fresh progress block.
 static func ensure(c: Dictionary) -> Dictionary:

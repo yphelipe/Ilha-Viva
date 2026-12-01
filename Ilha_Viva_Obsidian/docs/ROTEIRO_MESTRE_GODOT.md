@@ -63,3 +63,6 @@ Próximos: (1) decidir novas gerações para os clipes de ferramenta/sono/nado/p
 
 ## M07 (CP-56)
 Concluído nesta janela: personalização rural (conjuntos, tecidos, chapéus, 2 penteados), cutscenes + piloto, estados visuais de construção (provisórios), CI/pipeline com as novas etapas. Ordem seguinte: (1) autorização do lote A/B/C (`PROPOSTA_PROXIMO_LOTE_M07.md`), (2) moradores e comércio (`ARQUITETURA_COMUNIDADE_FAUNA_M07.md`), (3) processamento/conservação de alimentos e múltiplos canteiros sem arte nova, (4) gate de lançamento (S23, ZIP limpo, revisão visual). Painel: `PAINEL_PRODUCAO_E_CONCLUSAO.md` (49,45%).
+
+## M08 (CP-57)
+Concluído: ferramentas, paisagem, estados de construção, IA/moradores/diálogos, menu/áudio, conservação de alimentos, CI. Próxima ordem: (1) aprovação visual do usuário; (2) restante do lote 2 (cercas/portões/pastagem com nova técnica, margens, interiores); (3) arte e profissões dos moradores (lote E), eventos sazonais; (4) sono/pesca/nado/transporte, penteados femininos/barba, cinco animais; (5) trilha final, inventário e acessibilidade; (6) gate de lançamento (S23, revisão humana). Painel: 59,64%.

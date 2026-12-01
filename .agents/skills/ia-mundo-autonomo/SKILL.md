@@ -69,3 +69,9 @@ Guarde o ponto observado durante a perseguição. Investigação pode voltar ao 
 - Percepção de alimento por célula da dieta (`food_site_near`); a raposa onívora busca frutos quando não há presa. Memória de comida (8 h de jogo) e de ameaça.
 - Toda fronteira do domínio é classificada (ecológica, manejada, artificial) e testada; compensação por fome e "efeito resgate" por falta de sexo foram removidos.
 - Antes de aceitar um modelo populacional, rodar matriz plurianual com sementes e ambientes distintos (`world_tests.gd`).
+
+## Lições comprovadas no M08 (IA de moradores e fauna)
+- Separe **modelo puro** (posição, necessidades, conhecimento, falas: testável sem cena) de **nó visual** (só desenha e anima). Posição autoritativa no modelo + grafo de caminhos elimina teleporte; teste "deslocamento ≤ velocidade × passo".
+- **Conhecimento situado** = fatos com fonte (observação a ≤95 px da âncora, boato de outro morador, jogador). Diálogo só sorteia falas cujos fatos o morador conhece; a fala cita a fonte real. Teste: nenhum fato desconhecido em N conversas.
+- **Utility AI** com personalidade multiplicando pesos, veto e desempate por semente; todo agente guarda um **rastro de decisões** com motivo; inspetor em jogo (F9). Habituação (aprendizagem limitada) é função pura testável.
+- **LOD**: passo grosso longe do jogador; compare resultado em período estável, não em trânsito.

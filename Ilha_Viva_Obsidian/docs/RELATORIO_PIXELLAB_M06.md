@@ -2,8 +2,8 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1829** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **171** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
+Saldo real consultado em `GET /v2/balance`: **1827** gerações restantes de 2000 (ciclo Tier 1).
+Gasto do piloto: **173** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
@@ -12,7 +12,7 @@ Gasto do piloto: **171** de 122 gerações. Tetos do piloto (total 122): fauna 6
 | furniture_objects | 6 | 6 |
 | characters | 51 | 51 |
 | tool_animations | 24 | - |
-| terrain_flora | 17 | - |
+| terrain_flora | 19 | - |
 
 ## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
 
@@ -114,13 +114,13 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **49 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1829**.
+Gasto do lote 2: **51 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1827**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
 | buildings | 8 | 16 |
 | tool_animations | 24 | 24 |
-| terrain_flora | 17 | 40 |
+| terrain_flora | 19 | 40 |
 
 | Pedido | Custo | Status | Observação |
 |---|---|---|---|
@@ -163,6 +163,8 @@ Gasto do lote 2: **49 de 80**. Lote de 400 fechado; reserva de 300 intocada; sal
 | constr_casa_melhorada_a | 1 | settled | casa melhorada (pixen) |
 | constr_celeiro_interditado_a | 1 | settled | celeiro interditado (pixen) |
 | constr_celeiro_reformado_a | 1 | settled | celeiro reformado (pixen) |
+| paisagem_grama_pasto16 | 1 | settled | tileset lush green meadow grass with tiny clover and a few small wildflowers, muted natural olive greens, top- |
+| paisagem_pasto16b | 1 | settled | tileset lush green meadow grass with tiny clover, muted natural olive greens, soft top-down / slightly taller  |
 
 Técnicas validadas no lote 2: animação v3 por texto (ferramentas, 1 geração/direção a 48 px, 9 quadros); `create-tileset` standard 16 px (1 geração; terreno Wang composto offline); `create-image-pixen` sem fundo para vegetação (1 geração; árvores muito boas, arbustos/pedras exigem prompt e vista 'low top-down' com contorno preto, flores vêm com base de terra e são recortadas); `edit-image-pixen` do exterior original preserva forma e pegada com prompt detalhado (1 geração por estado, 8 estados).
 Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; custo 0); tileset de neve gerado ficou liso e foi substituído por gradação de inverno sobre a composição (1 geração sem uso final); 1ª tentativa de flores/arbusto/pedra rejeitada por estilo (3 gerações).

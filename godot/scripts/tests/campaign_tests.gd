@@ -4,6 +4,7 @@ const WorldSim=preload("res://scripts/sim/world_sim.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
+const Progress=preload("res://scripts/sim/progress.gd")
 const S=preload("res://scripts/tests/scenarios.gd")
 var failures: Array=[]
 var notes: Dictionary={}
@@ -280,6 +281,37 @@ func _init() -> void:
 		wc.advance(1440.0)
 	var dd=preload("res://scripts/tests/world_tests.gd").deep_diff(wr.state,wc.state,"")
 	check(dd=="","campanha: evolução idêntica após carregar em "+dd)
+	# M08 food processing: gated by the repaired depot, skill and energy; carbon/nitrogen conserved; preserved food keeps longer; balances intact
+	var wp=make()
+	var cp: Dictionary=wp.camp()
+	var bc: float=3.0*0.10*Campaign.C_FRAC
+	var bn: float=3.0*0.002
+	Campaign._add_lot(cp,"feijao",3.0,bc,bn,"market")
+	cp.counters.boughtC+=bc     # the beans entered through the market boundary (keeps the material report valid)
+	cp.counters.boughtN+=bn
+	var blocked_p=wp.process_food("conserva_feijao",1.0)
+	check(not blocked_p.ok and blocked_p.message.contains("depósito"),"conservar exige depósito reformado: "+blocked_p.message)
+	cp.structures.deposito.state="reparado"
+	var before=Campaign.inventory_totals(cp)
+	var w0: float=Campaign.weight_kg(cp)
+	var okp=wp.process_food("conserva_feijao",2.0)
+	check(okp.ok,"conservar feijão: "+okp.message)
+	var after=Campaign.inventory_totals(cp)
+	check(absf(after.C-before.C)<1e-9 and absf(after.N-before.N)<1e-9,"processar conserva C e N exatamente")
+	check(Campaign.qty(cp,"feijao")>0.99 and Campaign.qty(cp,"feijao")<1.01 and Campaign.qty(cp,"conserva_feijao")>1.4,"entrada consumida e saída com massa pela matéria seca (%.2f kg)" % Campaign.qty(cp,"conserva_feijao"))
+	check(Campaign.weight_kg(cp)<w0,"o produto conservado pesa menos (matéria seca maior)")
+	check(not wp.process_food("tomate_seco",1.0).ok,"sem tomate/nível a receita é recusada")
+	cp.needs.energy=0.1
+	check(not wp.process_food("conserva_feijao",1.0).ok,"cansado demais para processar")
+	cp.needs.energy=1.0
+	var fresh_f: float=Campaign.ITEMS.feijao.shelf
+	check(float(Campaign.ITEMS.conserva_feijao.shelf)>=10.0*fresh_f,"conserva dura pelo menos 10× o produto fresco")
+	for i in range(14):
+		wp.advance(1440.0)
+	check(Campaign.qty(cp,"conserva_feijao")>1.2,"a conserva sobreviveu 14 dias (%.2f kg) enquanto o feijão fresco estragou (%.2f kg)" % [Campaign.qty(cp,"conserva_feijao"),Campaign.qty(cp,"feijao")])
+	check(Campaign.price_sell(cp,"conserva_feijao",5)>Campaign.price_sell(cp,"feijao",5),"conserva vale mais por kg que o fresco")
+	balances(wp,"processamento de alimentos")
+	check(Progress.ensure(cp).stats.processed>=1,"estatística de processamento registrada")
 	print("M06_CAMPAIGN ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M06_CAMPAIGN_OK")

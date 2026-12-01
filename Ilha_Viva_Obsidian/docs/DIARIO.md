@@ -335,3 +335,7 @@ Bases aprovadas e animadas (106/106 gerações). Receita: v3+mannequin → templ
 
 ## 2026-12-01 | M07
 Sessão retomada sem repetir trabalho. Fazendeiro como padrão (tecidos PixelLab por máscara), chapéus equipáveis e dois penteados masculinos por substituição de cabeça; cutscenes in-engine com piloto de chegada; estados visuais de construção com vestimenta de cena. Achados: o leitor de textura síncrona perdeu uma geração (agora grava a resposta crua primeiro), a vista norte do degradê saiu de frente (corrigida com "visto por trás"), e o CI não rodava `aparencia_camadas.py` (agora encadeado). Créditos 122/122, saldo 1.878.
+
+
+## 2026-12-01 | M08
+Lote 2 usado com validação de técnica antes da produção: ferramentas por animação v3 (24), terreno por tileset + composição Wang offline, vegetação por pixen, estados de construção por edição do exterior original (1 geração cada, forma preservada). A cena ficou irreconhecível para melhor: chão orgânico, árvores por estação, casa e celeiro envelhecidos, anexos reformados. Moradores com IA de utilidade, conhecimento situado e diálogos que só falam do que sabem; menu principal sobre o vale; áudio provisório procedural. Aprendizados: o saldo da API atualiza com atraso (conciliar depois do job); lado menor que 32 exige imagem quadrada; pasto por tileset não serviu; casa/celeiro são fatias de 3 px (compor antes de editar).

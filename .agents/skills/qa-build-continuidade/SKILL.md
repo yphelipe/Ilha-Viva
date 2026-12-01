@@ -54,3 +54,8 @@ Publicar projeto editável após importação/smoke, independentemente do SDK An
 ## Aprendizado CP-37 (Godot M05)
 - `tools/m05_local_pipeline.sh` reproduz o CI localmente (testes, marcha, smoke, capturas, vídeos por espécie, APK, ZIP).
 - Confirmar o CI da etapa anterior antes de alterar o código. Hipótese sem medida não entra no relatório (a de "quadros quase iguais" foi refutada por contagem de pixels).
+
+## Lições comprovadas no M08 (CI e entrega)
+- Tudo que gera `godot/data` precisa estar no pipeline do CI (`animal_sets.py` encadeia as etapas; `world_art.py` → `paisagem_props.py` → `paisagem_ground.py`). Reconstrua `godot/data` do zero antes de confiar no CI (use `CHROMIUM_PATH` para o import do Campo 20).
+- O passo de **release** do GitHub falhou de forma intermitente com HTTP 403 mesmo com `contents: write`, depois de todos os testes passarem: o passo agora repete (`retry`) e o ZIP não bloqueia o APK; leia o passo que falhou antes de culpar o código.
+- Teste headless que carrega textura nova precisa de `--import` antes (senão "No loader found").

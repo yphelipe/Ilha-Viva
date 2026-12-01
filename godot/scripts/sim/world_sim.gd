@@ -271,6 +271,13 @@ func collect_wood(cell: int) -> Dictionary:
 		_with(r,Progress.award(state,"coleta",3,"wood_actions"))
 	return r
 
+func process_food(id: String,kg: float) -> Dictionary:
+	var r=Campaign.process(state,id,kg)
+	if r.ok:
+		advance(25.0*kg*Progress.minutes_mult(camp(),"agricultura"))
+		_with(r,Progress.award(state,"agricultura",3,"processed"))
+	return r
+
 func eat(item: String,amount: float=1.0) -> Dictionary:
 	return Campaign.eat(state,item,amount)
 

@@ -592,3 +592,6 @@ Habilidades por uso (Agricultura, Pecuária, Coleta, Construção, Comércio, Pe
 
 ## Cutscenes, personalização e estados de construção (M07)
 Cutscenes são curtas, in-engine, puláveis e persistidas; a história é opcional e o jogo é sandbox (ver `CUTSCENES_M07`). O protagonista é personalizável (corpo, conjunto rural, chapéu, penteado, cores) com perfil versionado e o fazendeiro tradicional como padrão. Construções têm estados visuais distintos (abandono, deterioração, reforma, melhoria) por dados; a arte final por estado depende do próximo lote autorizado.
+
+## Mundo, comunidade e áudio (M08)
+Estados visuais de construção são arte própria por estado (abandono, remendo, reforma, melhoria). O vale muda por estação em terreno, árvores, flores e vento. Moradores vivem rotinas, só sabem o que viram ou ouviram, conversam entre si e com o jogador sem repetir falas; a história é opcional (cenas emocionais puláveis). O ciclo rural inclui conservar alimentos na despensa. A experiência abre num menu sobre o vale real, com música contextual e áudio ambiente por barramentos independentes. Detalhes: `PRODUCAO_MUNDO_M08`, `COMUNIDADE_IA_M08`, `AUDIO_E_MENU_M08`.

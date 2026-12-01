@@ -209,6 +209,7 @@ func _ready() -> void:
 	fixture=JSON.parse_string(source.get_as_text())
 	decor=Decor.new()
 	decor.setup(self)
+	_setup_wind.call_deferred()
 	_build_ui()
 	_start_world()
 	if not smoke and not _capture_mode():
@@ -226,6 +227,8 @@ func _ready() -> void:
 				_video.call_deferred()
 			elif arg=="--video-cutscene":
 				_video_cutscene.call_deferred()
+			elif arg=="--video-m08":
+				_video_m08.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -637,7 +640,7 @@ func _open_title() -> void:
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08":
 			return true
 	return false
 
@@ -824,6 +827,10 @@ func _process(delta: float) -> void:
 			check_auto_cutscene()
 	_update_inspector()
 	_update_audio_ctx(delta)
+	wind_t-=delta
+	if wind_t<=0.0:
+		wind_t=0.5
+		_update_wind()
 	if message_time>0:
 		message_time-=delta
 		if message_time<=0:
@@ -1013,6 +1020,7 @@ const CutRunner=preload("res://scripts/cutscene_runner.gd")
 const AudioManager=preload("res://scripts/audio_manager.gd")
 var audio: Node=null
 var audio_ctx_t: float=0.0
+var wind_t: float=0.0
 var last_animal_sfx: float=-10.0
 const Moradores=preload("res://scripts/sim/moradores.gd")
 const NpcScript=preload("res://scripts/npc.gd")
@@ -1035,6 +1043,41 @@ func cutscene_ctx() -> Dictionary:
 	ctx.hour=float(cal.hour)+float(cal.min)/60.0
 	ctx.season=int(cal.season)
 	return ctx
+
+## ---------------------------------------------------------------- wind (M08): one shared material per amplitude, driven by a slow gust model and the rain
+var wind_mats: Array=[]
+
+func _setup_wind() -> void:
+	var sh=load("res://shaders/vento.gdshader")
+	if not sh is Shader:
+		return
+	var tree_mat: ShaderMaterial=ShaderMaterial.new()
+	tree_mat.shader=sh
+	tree_mat.set_shader_parameter("amp",1.4)
+	tree_mat.set_shader_parameter("speed",1.1)
+	var low_mat: ShaderMaterial=ShaderMaterial.new()
+	low_mat.shader=sh
+	low_mat.set_shader_parameter("amp",1.8)
+	low_mat.set_shader_parameter("speed",1.9)
+	wind_mats=[tree_mat,low_mat]
+	for t in trees:
+		(t.node.get_child(0) as Sprite2D).material=tree_mat
+	if decor!=null:
+		for it in decor.items:
+			if it.kind in ["tuft","flower","fern","reed","bush"] and it.node is Node2D and it.node.get_child_count()>0:
+				var sp=it.node.get_child(0)
+				if sp is Sprite2D:
+					sp.material=low_mat
+
+func _update_wind() -> void:
+	if wind_mats.is_empty() or sim==null:
+		return
+	var t: float=Time.get_ticks_msec()/1000.0
+	var s: float=0.45+0.25*sin(t*0.07)+0.12*sin(t*0.31)
+	if _precip_now(sim.calendar()):
+		s+=0.3
+	for m in wind_mats:
+		m.set_shader_parameter("strength",clampf(s,0.15,1.0))
 
 ## ---------------------------------------------------------------- audio hooks (M08)
 func _setup_audio() -> void:
@@ -1418,6 +1461,52 @@ func _video_cutscene() -> void:
 		info={"passos":r.log.size(),"pulada":r.ended_skipped}
 	await get_tree().create_timer(1.5).timeout
 	print("M07_CUTSCENE_VIDEO_OK ",JSON.stringify(info))
+	get_tree().quit()
+
+## M08 demo for Movie Maker: title screen -> tools at the garden (hoe, watering can, sickle, axe) -> residents and a contextual conversation.
+## godot --write-movie out.avi --fixed-fps 30 -- --campaign --video-m08
+func _video_m08() -> void:
+	Capture._set_time(self,9.5*60.0)
+	Capture._pause(self,true)
+	title_pending=true
+	_open_title()
+	await get_tree().create_timer(5.5).timeout
+	await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	cam.zoom=Vector2(2.6,2.6)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.planted=1
+	pst.stats.harvested=1
+	pst.stats.nights=1
+	hero.position=Vector2(748,392)
+	hero.dir="right"
+	hero.call("visual_step",0.0,false,0.2)
+	Capture._place(self,hero.position+Vector2(0,-6))
+	await get_tree().create_timer(1.0).timeout
+	for tool in ["enxada","regador","foice","machado"]:
+		hero.call("play_action",tool,1.4)
+		await get_tree().create_timer(1.9).timeout
+	# residents: simulate the morning then talk to Helena
+	var w: Dictionary=resident_world()
+	w.erase("player")
+	for i in range(0,70):
+		w.hour=fposmod(5.0+float(i)*5.0/60.0,24.0)
+		Moradores.step(sim.state,5.0,w)
+	for id in npcs:
+		npcs[id].call("snap")
+	var hl: Dictionary=Moradores.ensure(sim.state).res.helena
+	hl.know["horta_plantada"]={"dia":1,"fonte":"obs"}
+	hero.position=hl.pos+Vector2(-34,14)
+	hero.dir="right"
+	Capture._place(self,hero.position+Vector2(26,-12))
+	cam.zoom=Vector2(2.4,2.4)
+	await get_tree().create_timer(1.5).timeout
+	talk_to("helena")
+	await get_tree().create_timer(5.0).timeout
+	if cutscene!=null and is_instance_valid(cutscene):
+		cutscene.skip=true
+	await get_tree().create_timer(1.0).timeout
+	print("M08_VIDEO_OK")
 	get_tree().quit()
 
 func _video() -> void:

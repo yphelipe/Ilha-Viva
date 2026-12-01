@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1830.0,
- "balance_verified_at": "2026-12-01T23:41:50.626642+00:00",
+ "balance_verified": 1828.0,
+ "balance_verified_at": "2026-12-01T23:53:34.166012+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -2611,6 +2611,46 @@
    ],
    "actual": 1.0,
    "balance_after": 1829.0
+  },
+  {
+   "id": "paisagem_grama_pasto16",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset lush green meadow grass with tiny clover and a few small wildflowers, muted natural olive greens, top-down / tall lush pasture grass in deeper green with white clover flowers and a few dandelions, grazing meadow",
+   "balance_before": 1829.0,
+   "created": "2026-12-01T23:52:31.756060+00:00",
+   "job_id": "3bffce1f-b9e6-4d0c-9762-a7b1e69bd2db",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1828.0
+  },
+  {
+   "id": "paisagem_pasto16b",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset lush green meadow grass with tiny clover, muted natural olive greens, soft top-down / slightly taller deeper-green pasture grass with white clover flowers, soft natural patch edges, no outlines",
+   "balance_before": 1828.0,
+   "created": "2026-12-01T23:53:34.166012+00:00",
+   "job_id": "0dca4bde-58b3-46cb-ab5b-f68f1e620cec",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1827.0
   }
  ],
  "lot2_authorized": true,

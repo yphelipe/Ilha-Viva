@@ -131,12 +131,14 @@ jobs:
           name: Ilha-Viva-Godot-M05-projeto
           path: dist/
       - name: Publicar projeto editavel validado
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          retry() { for i in 1 2 3 4; do "$@" && return 0; echo "tentativa $i falhou; aguardando"; sleep $((i*25)); done; return 1; }
           tag="godot-m05-${GITHUB_SHA:0:8}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M05 - marcha sem deslizamento, ecologia sustentável, arte procedural" --notes "Build de desenvolvimento. APK debug sem teste em aparelho físico."
-          gh release upload "$tag" dist/Ilha_Viva_Godot_M05.zip dist/capturas/*.png dist/video/*.mp4 --clobber
+          gh release view "$tag" >/dev/null 2>&1 || retry gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M08 - ferramentas, paisagem, construções por estado, moradores" --notes "Build de desenvolvimento. APK debug sem teste em aparelho físico."
+          retry gh release upload "$tag" dist/Ilha_Viva_Godot_M05.zip dist/capturas/*.png dist/video/*.mp4 --clobber
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -173,6 +175,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          retry() { for i in 1 2 3 4; do "$@" && return 0; echo "tentativa $i falhou; aguardando"; sleep $((i*25)); done; return 1; }
           tag="godot-m05-${GITHUB_SHA:0:8}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M05 - marcha sem deslizamento, ecologia sustentável, arte procedural" --notes "APK debug, sem validação em aparelho físico."
-          gh release upload "$tag" dist/Ilha_Viva_M05.apk --clobber
+          gh release view "$tag" >/dev/null 2>&1 || retry gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M08 - ferramentas, paisagem, construções por estado, moradores" --notes "APK debug, sem validação em aparelho físico."
+          retry gh release upload "$tag" dist/Ilha_Viva_M05.apk --clobber

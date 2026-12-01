@@ -11,3 +11,6 @@
 | **F. Paisagem modular** | 30 objetos (árvores, arbustos, cercas, portões) + 8 texturas de chão | ≈ 40 | identidade visual do Vale do Amieiro 100% PixelLab | primeira variante estática aprovada antes da produção em massa |
 
 **Recomendação** (ordem e orçamento): **A (≤ 16)** → **B (21)** → **C (24)**, total ≈ 61 gerações; depois D/E/F em lote próprio conforme aprovação visual. Autorização mínima sugerida para A+B: **até 37 gerações novas** (saldo utilizável fora da reserva continuaria ≥ 1.541). Regra: parar e mudar de técnica após duas falhas com a mesma abordagem; registrar por ativo custo previsto/real, candidato integrado, pendência, evidência, teste e aceite humano.
+
+## Atualização M08 (CP-57)
+Autorizado e executado no lote 2: A (estados de construção) 8 de 16 gerações — **concluído para casa, galinheiro, depósito e celeiro**; C (ferramentas) 24/24 **concluído**; F (paisagem) 19 de 40 — terreno, árvores, arbustos, pedras, flores, tufos, juncos, toco, samambaia. Sobram 29 gerações no lote 2 (construções 8, paisagem 21), sem obrigação. **Ainda sem autorização/execução**: B (penteados femininos, barba, cacheado, comprido: 21), D (fauna: ≈ 40), E (arte dos moradores: ≈ 24), cercas/portões e **pastagem** (nova técnica; o tileset de pasto foi reprovado 2×), sono/pesca/nado/transporte (≈ 3 por clipe/corpo/direção), trilha final.

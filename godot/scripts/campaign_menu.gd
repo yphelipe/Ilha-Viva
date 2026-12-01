@@ -194,6 +194,27 @@ func _acts() -> void:
 		if Campaign.qty(c,k)>=1.0:
 			var kk=k
 			_button("Comer %s" % Campaign.ITEMS[k].name,func(): _report(vale.sim.eat(kk,1.0)))
+	_label("Despensa (conservar alimentos: precisa do depósito reformado)")
+	for rid in Campaign.RECIPES:
+		var rr: Dictionary=Campaign.RECIPES[rid]
+		var avail: float=Campaign.qty(c,str(rr.entrada))
+		var kg: float=minf(2.0,floorf(avail*2.0)/2.0)
+		var why: String=Campaign.recipe_block(c,rid,maxf(kg,0.5))
+		var rid2: String=rid
+		var b: Button=Button.new()
+		b.text="%s (%.1f kg)%s" % [str(rr.nome),maxf(kg,0.5),"" if why=="" else "  — "+why]
+		b.custom_minimum_size=Vector2(580,30)
+		b.add_theme_font_size_override("font_size",12)
+		b.focus_mode=Control.FOCUS_NONE
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.disabled=why!=""
+		var kg2: float=maxf(kg,0.5)
+		b.pressed.connect(func():
+			if vale.audio!=null:
+				vale.audio.click()
+			_report(vale.sim.process_food(rid2,kg2))
+			_tab("acts"))
+		body.add_child(b)
 	_button("Beber água da cisterna",func(): _report(vale.sim.drink()))
 	_button("Arte: alternar candidatas PixelLab ↔ arte antiga (reversível, tecla F8)",func(): note.text="Arte ativa: "+vale.toggle_art(); _tab("acts"))
 	for a in camps.actions_here():

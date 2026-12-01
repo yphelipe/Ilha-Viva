@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "godot/art_pixellab/paisagem"
 DATA = ROOT / "godot/data"
 TS = 32
+USE_PASTO = False
 
 def load_tileset(tid):
     p = ART / tid / "tileset.json"
@@ -84,11 +85,32 @@ def smooth(mask, r=5):
     im = Image.fromarray((mask * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(r))
     return np.array(im) > 127
 
+def pasture_vertices(shape, vp, vw, h, w):
+    """Manchas de pasto (ruído de valor de baixa frequência, semente fixa), longe de caminho, rio e do pátio das construções."""
+    ny, nx = shape
+    rng = np.random.default_rng(23)
+    gy, gx = ny // 6 + 2, nx // 6 + 2
+    g = rng.random((gy, gx))
+    v = np.zeros(shape, dtype=bool)
+    for j in range(ny):
+        for i in range(nx):
+            fy, fx = j / 6.0, i / 6.0
+            y0, x0 = int(fy), int(fx); ty, tx = fy - y0, fx - x0
+            ty, tx = ty * ty * (3 - 2 * ty), tx * tx * (3 - 2 * tx)
+            n = (g[y0, x0] * (1 - tx) + g[y0, x0 + 1] * tx) * (1 - ty) + (g[y0 + 1, x0] * (1 - tx) + g[y0 + 1, x0 + 1] * tx) * ty
+            px, py = i * TS, j * TS
+            yard = 600 <= px <= 1260 and 170 <= py <= 500
+            v[j, i] = n > 0.56 and not yard
+    from PIL import ImageFilter
+    near = np.array(Image.fromarray(((vp | vw) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(5))) > 0
+    return v & ~near
+
 def build(seasons=(0, 1, 2, 3)):
     global TS
     t_path = load_tileset("grama_caminho16") or load_tileset("grama_caminho")
     t_water = load_tileset("grama_rio16") or load_tileset("grama_rio")
     t_snow = load_tileset("neve_caminho16") or load_tileset("neve_caminho")
+    t_pasto = load_tileset("grama_pasto16") if USE_PASTO else None   # técnica reprovada no M08 (2 tentativas): desligada
     if t_path:
         TS = t_path["size"]
     if not t_path:
@@ -102,12 +124,15 @@ def build(seasons=(0, 1, 2, 3)):
         path_m, water_m = classify(base)
         vp, vw = vertices(path_m, 0.40), vertices(smooth(water_m), 0.45)
         tp = t_path           # inverno: gradação sobre a composição normal (o tileset de neve gerado ficou liso demais; mantido só como registro)
+        vpa = pasture_vertices(vp.shape, vp, vw, h, w) if t_pasto else None
         out = Image.new("RGBA", (w, h))
         for cy in range(-(-h // TS)):
             for cx in range(-(-w // TS)):
                 tile = None
                 if t_water and any(vw[cy + dy, cx + dx] for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1))):
                     tile = pick(t_water, vw, cx, cy)
+                if tile is None and vpa is not None and any(vpa[cy + dy, cx + dx] for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1))) and not any(vp[cy + dy, cx + dx] for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1))):
+                    tile = pick(t_pasto, vpa, cx, cy)
                 if tile is None:
                     tile = pick(tp, vp, cx, cy)
                 if tile is not None:

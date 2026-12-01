@@ -27,6 +27,10 @@ if mode == "tileset":
     ts = int(sys.argv[-1]) if sys.argv[-1].isdigit() else 32
     body = {"lower_description": low, "upper_description": up, "tile_size": {"width": ts, "height": ts}, "mode": "standard", "view": "high top-down", "transition_size": 0.0}
     if trans: body["transition_description"] = trans; body["transition_size"] = 0.25
+    import os
+    if os.environ.get("PL_OUTLINE"): body["outline"] = os.environ["PL_OUTLINE"]
+    if os.environ.get("PL_SHADING"): body["shading"] = os.environ["PL_SHADING"]
+    if os.environ.get("PL_RAGGED"): body["raggedness"] = float(os.environ["PL_RAGGED"])
     ok, r, e = P.paid(f"paisagem_{rid}", "terrain_flora", "lot2", 1, "/create-tileset", body, note=f"tileset {low} / {up}")
     dump(rid, ok, r)
     tid = (r.get("last_response") or {}).get("tileset_id") if isinstance(r, dict) else None

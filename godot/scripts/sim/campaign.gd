@@ -39,7 +39,17 @@ const ITEMS={
 	"feijao":{"name":"Feijão-vagem","unit":"kg","kind":"produce","price":2,"shelf":7.0,"dm":0.10,"sell_cap":25},
 	"cenoura":{"name":"Cenoura","unit":"kg","kind":"produce","price":2,"shelf":18.0,"dm":0.12,"sell_cap":30},
 	"tomate":{"name":"Tomate","unit":"kg","kind":"produce","price":3,"shelf":6.0,"dm":0.06,"sell_cap":25},
+	"conserva_feijao":{"name":"Feijão em conserva","unit":"kg","kind":"produce","price":6,"shelf":120.0,"dm":0.12,"sell_cap":14},
+	"tomate_seco":{"name":"Tomate seco","unit":"kg","kind":"produce","price":16,"shelf":180.0,"dm":0.55,"sell_cap":8},
+	"conserva_cenoura":{"name":"Cenoura em conserva","unit":"kg","kind":"produce","price":5,"shelf":90.0,"dm":0.14,"sell_cap":14},
 	"madeira":{"name":"Madeira recolhida","unit":"kg C","kind":"material","price":0,"shelf":9999.0,"fresh_kg":2.2},
+}
+## Food processing (M08): a recipe turns fresh produce into a long-keeping item. Carbon and nitrogen are conserved exactly (same lot C/N moves to the new
+## item; the output mass follows its dry-matter fraction), so material accounting and tests stay valid. Needs the repaired depot (pantry) and some energy.
+const RECIPES={
+	"conserva_feijao":{"nome":"Conservar feijão-vagem","entrada":"feijao","saida":"conserva_feijao","energia":0.05,"skill":["agricultura",0]},
+	"conserva_cenoura":{"nome":"Conservar cenoura","entrada":"cenoura","saida":"conserva_cenoura","energia":0.05,"skill":["agricultura",1]},
+	"tomate_seco":{"nome":"Secar tomate","entrada":"tomate","saida":"tomate_seco","energia":0.06,"skill":["agricultura",2]},
 }
 const CROPS={
 	"lettuce":{"name":"Alface","item":"alface","seed":"muda_alface","months":[1,2,3,4,8,9],"tmin":3.0,"days":26,"frost_kill":-4.0,"dm":0.05,"regrow":14},
@@ -180,6 +190,36 @@ static func condition(c: Dictionary) -> Dictionary:
 	elif worst>0.7:
 		label="cansado"
 	return {"label":label,"worst":worst,"speed":1.0 if worst<0.7 else (0.8 if worst<0.9 else 0.55)}
+
+## Why a recipe cannot be done now ("" when it can): pantry, skill, energy, stock.
+static func recipe_block(c: Dictionary,id: String,kg: float) -> String:
+	var r=RECIPES.get(id)
+	if r==null:
+		return "Receita desconhecida."
+	if c.structures.deposito.state!="reparado":
+		return "Precisa do depósito reformado (despensa)."
+	var lvl: int=Progress.level(c,str(r.skill[0]))
+	if lvl<int(r.skill[1]):
+		return "Exige %s nível %d (você está no %d)." % [Progress.SKILLS[r.skill[0]].name,int(r.skill[1]),lvl]
+	if c.needs.energy<0.2:
+		return "Você está cansado demais."
+	if qty(c,str(r.entrada))<kg-1e-9 or kg<=0.0:
+		return "Faltam %s (%.1f kg)." % [ITEMS[r.entrada].name,kg]
+	return ""
+
+static func process(state: Dictionary,id: String,kg: float) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var why: String=recipe_block(c,id,kg)
+	if why!="":
+		return _r(false,why)
+	var r: Dictionary=RECIPES[id]
+	var lot: Dictionary=_take(c,str(r.entrada),kg)
+	var out_item: String=str(r.saida)
+	var out_q: float=lot.C/(C_FRAC*float(ITEMS[out_item].dm))     # fresh mass of the preserved item from the same carbon
+	_add_lot(c,out_item,out_q,lot.C,lot.N,"processed")
+	c.needs.energy=maxf(0.0,c.needs.energy-float(r.energia)*kg)
+	_log(c,"processou %s %.1f kg -> %s %.2f kg" % [str(r.entrada),kg,out_item,out_q])
+	return _r(true,"%s: %.1f kg viraram %.2f kg de %s (dura bem mais)." % [str(r.nome),kg,out_q,ITEMS[out_item].name],{"saida":out_item,"qty":out_q})
 
 static func eat(state: Dictionary,item: String,amount: float) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
