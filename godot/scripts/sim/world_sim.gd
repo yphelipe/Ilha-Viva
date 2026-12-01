@@ -5,7 +5,8 @@ const Climate=preload("res://scripts/sim/climate.gd")
 const Farm=preload("res://scripts/sim/farm.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Aquatic=preload("res://scripts/aquatic.gd")
-const SCHEMA=1
+const Ecology=preload("res://scripts/sim/ecology.gd")
+const SCHEMA=2
 const SEED=4801
 const START_MINUTE=6*60+30
 
@@ -13,13 +14,35 @@ var state: Dictionary={}
 var events: Array=[]
 var observed: bool=false
 
-static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[]) -> Dictionary:
-	var farm=Farm.create(8,7,SEED,beds)
-	farm=Farm.step(farm)
+## opts: seed, rain (precipitation multiplier), temp (offset C), cows, rabbits_extra,
+## drop (species list to omit), trees (array of [x,y] canopy positions).
+static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[],opts: Dictionary={}) -> Dictionary:
+	var seed: int=int(opts.get("seed",SEED))
+	var farm=Farm.create(8,7,seed,beds)
+	var trees: Array=opts.get("trees",[])
+	if not trees.is_empty():
+		Ecology.init(farm,trees)
+	farm=Farm.step(farm,_climate(farm.world,seed,opts.get("rain",1.0),opts.get("temp",0.0)))
 	var aq: Dictionary=aquatic_initial.duplicate(true)
 	aq.day=int(farm.world.day)
-	return {"schema":SCHEMA,"game":"ilha-viva","milestone":"M04","seed":SEED,"minute":float(START_MINUTE),
-		"farm":farm,"aquatic":aq,"fauna":Fauna.create(animals),"journal":[]}
+	var fo: Dictionary=opts.duplicate()
+	fo.seed=seed
+	return {"schema":SCHEMA,"game":"ilha-viva","milestone":"M05","seed":seed,"minute":float(START_MINUTE),
+		"env":{"rain":float(opts.get("rain",1.0)),"temp":float(opts.get("temp",0.0))},
+		"farm":farm,"aquatic":aq,"fauna":Fauna.create(animals,fo),"journal":[]}
+
+static func tree_positions(sprites: Array) -> Array:
+	var out: Array=[]
+	for e in sprites:
+		if e.has("tree"):
+			out.append([float(e.x),float(e.y)])
+	return out
+
+static func _climate(world: Dictionary,seed: int,rain: float,temp: float) -> Dictionary:
+	var c=Climate.weather(int(world.day),seed)
+	c.rainMm*=rain
+	c.tempC+=temp
+	return c
 
 func setup(s: Dictionary) -> void:
 	state=s
@@ -28,7 +51,8 @@ func day() -> int:
 	return int(state.farm.world.day)
 
 func climate() -> Dictionary:
-	return Climate.weather(day(),int(state.seed))
+	var env: Dictionary=state.get("env",{"rain":1.0,"temp":0.0})
+	return _climate(state.farm.world,int(state.seed),env.rain,env.temp)
 
 ## Calendar: day 0 = 1 Jan of year 1 (365-day years, as the oracle).
 func calendar() -> Dictionary:
@@ -58,10 +82,15 @@ func advance(minutes: float) -> Array:
 func end_day() -> Array:
 	var cl=climate()
 	var r=Fauna.daily(state.fauna,state.farm,day(),cl,observed)
+	var has_eco: bool=state.farm.has("eco")
+	if has_eco:
+		Ecology.pre(state.farm,cl)
 	var next=Farm.step(state.farm,cl)
 	if next.is_empty():
 		push_error("Tick de solo rejeitado")
 		return []
+	if has_eco:
+		Ecology.post(next,cl,int(state.seed))
 	state.farm=next
 	var aq=Aquatic.step(state.aquatic,next.world.last.climate,int(next.world.day))
 	if aq.is_empty() or not Aquatic.validate(aq):
@@ -89,6 +118,7 @@ func report() -> Dictionary:
 	var aq=Aquatic.report(state.aquatic)
 	return {"landResidualC":land.residualC-ex.C,"landResidualN":land.residualN-ex.N,"faunaResidualC":fauna.residualC,
 		"faunaResidualN":fauna.residualN,"counts":fauna.counts,"minDO":aq.minDO,"stored":land.storedCarbonKg,
+		"boundaries":fauna.boundaries,"plantC":Ecology.plant_total(state.farm),"npp":float(state.farm.get("eco",{}).get("npp",0.0)),
 		"tankMm":state.farm.world.steward.tankMm if state.farm.world.get("steward") is Dictionary else 0.0}
 
 func validate() -> String:

@@ -6,6 +6,9 @@ const Aquatic=preload("res://scripts/aquatic.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
 
+static func _eaten(l: Dictionary) -> float:
+	return l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC
+
 static func fail(w,code: int,msg: String) -> void:
 	push_error("M04 smoke: "+msg)
 	w.get_tree().quit(code)
@@ -76,7 +79,7 @@ static func run(w) -> void:
 		a.clip_changes=0
 		a.short_clips=0
 		a.flips=0
-	var grazed0: float=w.sim.state.fauna.ledger.grazedC+w.sim.state.fauna.ledger.litterEatenC
+	var grazed0: float=_eaten(w.sim.state.fauna.ledger)
 	var kills0: int=int(w.sim.state.fauna.kills)
 	var attempts0: int=int(w.sim.state.fauna.attempts)
 	for i in range(600):
@@ -120,7 +123,7 @@ static func run(w) -> void:
 	for i in range(240):
 		await tree.physics_frame
 		w.sim.advance(10.0/60.0)
-	var grazed1: float=w.sim.state.fauna.ledger.grazedC+w.sim.state.fauna.ledger.litterEatenC
+	var grazed1: float=_eaten(w.sim.state.fauna.ledger)
 	if grazed1<=grazed0:
 		fail(w,16,"nenhum consumo real de biomassa pelos animais")
 		return

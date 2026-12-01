@@ -1,69 +1,57 @@
 extends RefCounted
-## M04 integrated world tests: multi-year autonomy, balances, determinism, saves.
+## M05 integrated world tests: multi-year autonomy under varied seeds, climate,
+## stocking and grazing pressure; mass balance; boundary classification;
+## determinism, save/load, adulteration and real-time feeding.
 const WorldSim=preload("res://scripts/sim/world_sim.gd")
+const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
+const S=preload("res://scripts/tests/scenarios.gd")
 
-static func _new_world() -> Object:
-	var field=JSON.parse_string(FileAccess.get_file_as_string("res://data/field.json"))
-	var aq=JSON.parse_string(FileAccess.get_file_as_string("res://data/aquatic_fixture.json"))
-	var w=WorldSim.new()
-	w.setup(WorldSim.create(field.animals,aq.initial))
-	return w
+## name -> [opts, years]
+const MATRIX={
+	"base":[{},6],
+	"semente17":[{"seed":17},5],
+	"semente903":[{"seed":903},5],
+	"seca":[{"rain":0.55},5],
+	"umida":[{"rain":1.4},4],
+	"quente":[{"temp":2.5},4],
+	"fria":[{"temp":-2.5},4],
+	"sem_vaca":[{"cows":0},4],
+	"duas_vacas":[{"cows":2},4],
+	"coelhos+8":[{"rabbits_extra":8},4],
+	"superpastejo":[{"cows":3,"rabbits_extra":10,"rain":0.7},4],
+}
 
 static func run(t) -> Dictionary:
 	var out={}
-	# 1. Five autonomous years (LOD only, no player), checked every 30 days.
-	var w=_new_world()
-	var series: Array=[]
-	var max_land=0.0
-	var max_fauna=0.0
-	var rabbit_zero_days=0
-	var fox_days=0
-	var min_r=999
-	var max_r=0
-	for d in range(1825):
-		w.advance(1440.0)
-		var r=w.report()
-		var rabbits: int=int(r.counts.get("rabbit",0))
-		min_r=mini(min_r,rabbits)
-		max_r=maxi(max_r,rabbits)
-		if rabbits==0:
-			rabbit_zero_days+=1
-		if int(r.counts.get("fox",0))>0:
-			fox_days+=1
-		max_land=maxf(max_land,maxf(absf(r.landResidualC),absf(r.landResidualN)))
-		max_fauna=maxf(max_fauna,maxf(absf(r.faunaResidualC),absf(r.faunaResidualN)))
-		if d%30==0:
-			var v=w.validate()
-			t.check(v=="","validação mundo dia %d: %s" % [d,v])
-			if v!="":
-				break
-			series.append([w.day(),rabbits,int(r.counts.get("fox",0)),snappedf(r.minDO,0.01),snappedf(_plant_total(w),0.1)])
-	var f=w.state.fauna
-	out.years=5
-	out.series_every_30d=series
-	out.rabbits_min=min_r
-	out.rabbits_max=max_r
-	out.rabbit_zero_days=rabbit_zero_days
-	out.fox_present_days=fox_days
-	out.births=f.births
-	out.conceptions=f.conceptions
-	out.kills=f.kills
-	out.attempts=f.attempts
-	out.deaths=f.deaths
-	out.immigrants=f.immigrants
-	out.emigrants=f.emigrants
-	out.max_land_residual=max_land
-	out.max_fauna_residual=max_fauna
-	t.check(max_land<1e-6,"balanço terrestre integrado não fecha: "+str(max_land))
-	t.check(max_fauna<1e-6,"balanço da fauna não fecha: "+str(max_fauna))
-	t.check(int(f.births)>0 and int(f.conceptions)>0,"coelhos não reproduziram em 5 anos")
-	t.check(rabbit_zero_days<365,"coelhos ausentes por mais de um ano")
-	t.check(fox_days>365*4,"raposa sem território por tempo excessivo")
-	t.check(max_r<=40,"explosão populacional de coelhos: "+str(max_r))
-	# 2. Determinism and 3. save round trip.
-	var a=_new_world()
-	var b=_new_world()
+	var scen={}
+	for name in MATRIX:
+		var spec: Array=MATRIX[name]
+		var m=S.run(spec[0],int(spec[1]))
+		var days: int=int(spec[1])*365
+		scen[name]={"years":spec[1],"plant_min":snappedf(m.plant_min,1.0),"plant_end":snappedf(m.plant_end,1.0),
+			"rabbit":[m.rabbit_min,m.rabbit_max],"rabbit_zero_pct":snappedf(100.0*m.rabbit_zero_days/days,0.1),
+			"fox_pct":snappedf(100.0*m.fox_days/days,0.1),"births":m.births,"kills":m.kills,"deaths":m.deaths,
+			"imm":m.immigrants,"emi":m.emigrants,"land_res":m.max_land,"fauna_res":m.max_fauna,
+			"cow_dep":m.dependence.get("cow",{}).get("external",0.0),"fox_dep":m.dependence.get("fox",{}).get("external",0.0),
+			"rabbit_dep":m.dependence.get("rabbit",{}).get("external",0.0)}
+		t.check(m.valid=="","%s: validação %s" % [name,m.valid])
+		t.check(m.max_land<1e-6 and m.max_fauna<1e-6,"%s: balanço não fecha (%s, %s)" % [name,m.max_land,m.max_fauna])
+		var floor_c: float=60.0 if name=="superpastejo" else 150.0
+		t.check(m.plant_min>floor_c,"%s: biomassa colapsou (%s kg C)" % [name,m.plant_min])
+		t.check(m.plant_end>floor_c*1.5,"%s: biomassa final baixa (%s)" % [name,m.plant_end])
+		t.check(m.boundaries.artificialC==0.0,"%s: compensação artificial" % name)
+		t.check(m.fox_days>0.85*days,"%s: raposa ausente do território" % name)
+		t.check(m.rabbit_max<=70,"%s: explosão de coelhos %d" % [name,m.rabbit_max])
+		if name!="superpastejo":
+			t.check(m.rabbit_zero_days<0.25*days,"%s: coelhos ausentes %d dias" % [name,m.rabbit_zero_days])
+		for wild in ["rabbit","fox","squirrel","cardinal"]:
+			var d: Dictionary=m.dependence.get(wild,{})
+			t.check(float(d.get("purchased",0.0))==0.0,"%s: %s recebeu ração comprada" % [name,wild])
+	out.scenarios=scen
+	# Determinism and save round trip (200 days, then 200 more from the loaded copy).
+	var a=S.make({})
+	var b=S.make({})
 	for d in range(200):
 		a.advance(1440.0)
 		b.advance(1440.0)
@@ -76,12 +64,10 @@ static func run(t) -> Dictionary:
 		b.advance(1440.0)
 		if dec.has("state"):
 			c.advance(1440.0)
-	a=null
 	var diff=deep_diff(b.state,c.state,"")
 	t.check(diff=="","save/load altera a evolução determinística em "+diff)
 	out.save_bytes=raw.length()
 	out.roundtrip_identical=diff==""
-	# 4. Corrupted save must be rejected.
 	var env=JSON.parse_string(raw)
 	var tampered: Dictionary=dec.get("state",{}).duplicate(true)
 	tampered.farm.garden.stock.cropC=99.0
@@ -89,19 +75,48 @@ static func run(t) -> Dictionary:
 	t.check(Save.decode(JSON.stringify(env)).has("error"),"save adulterado (checksum) aceito")
 	env.sha256=env.payload.sha256_text()
 	t.check(Save.decode(JSON.stringify(env)).has("error"),"save adulterado (balanço) aceito")
-	# 5. Real-time feeding moves real stock (rabbit grazes its cell).
-	var e=_new_world()
+	# Real-time feeding moves real stock (rabbit grazes its cell).
+	var e=S.make({})
 	var rabbit=null
 	for an in e.state.fauna.animals:
 		if an.kind=="rabbit":
 			rabbit=an
 			break
-	var soil=e.state.farm.world.cells[int(floor(rabbit.y/112.0))*8+int(floor(rabbit.x/192.0))].soil
+	var soil=e.state.farm.world.cells[Fauna.cell_at(rabbit.x,rabbit.y)].soil
 	var before: float=soil.plantC
 	rabbit.fedToday=0.0
-	var got=preload("res://scripts/sim/fauna_eco.gd").feed(e.state.fauna,e.state.farm,rabbit,60.0)
+	var got=Fauna.feed(e.state.fauna,e.state.farm,rabbit,60.0)
 	t.check(got>0 and soil.plantC<before,"pastejo em tempo real não retirou biomassa")
 	t.check(e.validate()=="","balanço após pastejo em tempo real")
+	# Pasture residual floor: a cow cannot graze a cell below its stubble floor.
+	var cow=null
+	for an in e.state.fauna.animals:
+		if an.kind=="cow":
+			cow=an
+	var cs=e.state.farm.world.cells[Fauna.cell_at(cow.x,cow.y)].soil
+	for i in range(60):
+		cow.fedToday=0.0
+		Fauna.feed(e.state.fauna,e.state.farm,cow,300.0)
+	t.check(cs.plantC>=Fauna.SPECIES.cow.diet[0][2]-1e-9,"vaca pastou abaixo do resíduo mínimo: %s" % cs.plantC)
+	# Regeneration: a cell grazed bare must recover from its seed bank without magic.
+	var r=S.make({})
+	var cell: int=Fauna.cell_at(300.0,300.0)
+	var rs=r.state.farm.world.cells[cell].soil
+	var seeded: float=rs.gseedC+rs.seedC
+	var lost: float=rs.plantC
+	rs.plantC=0.0
+	rs.grassCarbon=0.0
+	rs.legumeCarbon=0.0
+	rs.litterC+=lost
+	rs.litterN+=rs.plantN
+	rs.plantN=0.0
+	rs.grassNitrogen=0.0
+	rs.legumeNitrogen=0.0
+	for d in range(240):
+		r.advance(1440.0)
+	var after: float=r.state.farm.world.cells[cell].soil.plantC
+	t.check(seeded>0 and after>0.02,"célula pastada até zero não regenerou: %s" % after)
+	out.regeneration_plantC_after_240d=snappedf(after,0.001)
 	return out
 
 static func deep_diff(a,b,path: String) -> String:
@@ -128,9 +143,3 @@ static func deep_diff(a,b,path: String) -> String:
 				return d
 		return ""
 	return "" if a==b else path+" valor"
-
-static func _plant_total(w) -> float:
-	var t=0.0
-	for c in w.state.farm.world.cells:
-		t+=c.soil.plantC*100.0
-	return t

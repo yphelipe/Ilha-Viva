@@ -201,7 +201,7 @@ func _start_world() -> void:
 		else:
 			_say(r.error)
 	if not loaded:
-		sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells()))
+		sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),{"trees":WorldSim.tree_positions(data.sprites)}))
 	_rebuild_fauna()
 	_refresh_world_visuals(true)
 

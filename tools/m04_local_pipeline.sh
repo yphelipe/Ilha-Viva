@@ -8,9 +8,10 @@ OUT="${OUT:-$ROOT/dist}"; mkdir -p "$OUT/capturas" "$OUT/video" "$OUT/logs"
 export GODOT_SILENCE_ROOT_WARNING=1
 python tools/import_campo20_godot.py
 python tools/export_m04_fixtures.py
+python tools/animal_rig.py
 "$GODOT" --headless --editor --path godot --import --quit > "$OUT/logs/import.log" 2>&1 || true
 ! grep -E 'SCRIPT ERROR|Parse Error' "$OUT/logs/import.log"
-timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/run_tests.gd > "$OUT/logs/tests.log" 2>&1
+timeout 900 "$GODOT" --headless --path godot -s res://scripts/tests/run_tests.gd > "$OUT/logs/tests.log" 2>&1
 grep -q M04_TESTS_OK "$OUT/logs/tests.log"
 timeout 120 "$GODOT" --headless --path godot -- --smoke > "$OUT/logs/smoke.log" 2>&1
 grep -q M04_SMOKE_OK "$OUT/logs/smoke.log"

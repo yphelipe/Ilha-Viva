@@ -3,7 +3,10 @@ extends CharacterBody2D
 ## goes through WorldSim/fauna_eco stocks (no visual-only consumption).
 ## Perception: sight radius with line-of-sight ray, hearing of a running player.
 ## Memory: food spots and last threat position, both decaying in game minutes.
+const RigDb = preload("res://scripts/sim/rig_db.gd")
+## Legacy speeds (px/s) only for species without a rig (cardinal).
 const SPEEDS = {"fox":38.0,"rabbit":58.0,"hen":30.0,"rooster":30.0,"cow":15.0,"squirrel":46.0,"cardinal":52.0}
+const LEGACY_TURN = 8.0
 const SIGHT = {"fox":165.0,"rabbit":80.0,"hen":70.0,"rooster":75.0,"cow":48.0,"squirrel":95.0,"cardinal":85.0}
 const HOLD = 0.22            ## minimum seconds a pose (clip) stays on screen
 const FLIP_HOLD = 0.18       ## horizontal velocity must persist this long to turn
@@ -51,6 +54,21 @@ var clip_changes: int = 0
 var short_clips: int = 0
 var flips: int = 0
 var age_scale: float = 1.0
+# --- M05 gait model (rig species)
+var rig_ok: bool = false
+var rig_sp: Dictionary = {}
+var heading: Vector2 = Vector2.RIGHT
+var speed: float = 0.0
+var face: String = "e"
+var rig_gait: String = ""
+var rig_phase: float = 0.0
+var rig_feet: Array = []
+var rig_clip_name: String = "idle"
+var rig_path: String = ""
+var shadow: Sprite2D
+var dir_timer: float = 0.0
+var distance_total: float = 0.0
+var gait_changes: int = 0
 
 func _ready() -> void:
 	home=position
@@ -68,6 +86,12 @@ func _ready() -> void:
 	sprite=Sprite2D.new()
 	sprite.centered=false
 	add_child(sprite)
+	rig_ok = RigDb.has(kind)
+	if rig_ok:
+		rig_sp = RigDb.species(kind)
+		heading = Vector2.RIGHT if direction>=0 else Vector2.LEFT
+		face = "e" if direction>=0 else "w"
+		_make_shadow()
 	for action in clips:
 		var frames: Array = []
 		for filename in clips[action]["frames"]:
@@ -77,7 +101,32 @@ func _ready() -> void:
 			else:
 				frames.append(tex)
 		cache[action]=frames
-	_show("idle",0)
+	if rig_ok:
+		_show_rig("idle",0)
+	else:
+		_show("idle",0)
+
+func _make_shadow() -> void:
+	var rx: float=float(rig_sp.shadow[0])
+	var ry: float=float(rig_sp.shadow[1])
+	var w: int=int(ceil(rx*2.0))+4
+	var h: int=int(ceil(ry*2.0))+4
+	var img=Image.create(w,h,false,Image.FORMAT_RGBA8)
+	for y in range(h):
+		for x in range(w):
+			var dx: float=(x+0.5-w/2.0)/rx
+			var dy: float=(y+0.5-h/2.0)/ry
+			var d: float=dx*dx+dy*dy
+			if d<=0.55:
+				img.set_pixel(x,y,Color(0.07,0.09,0.06,0.34))
+			elif d<=1.0:
+				img.set_pixel(x,y,Color(0.07,0.09,0.06,0.17))
+	shadow=Sprite2D.new()
+	shadow.texture=ImageTexture.create_from_image(img)
+	shadow.centered=true
+	shadow.position=Vector2(0,0.5)
+	add_child(shadow)
+	move_child(shadow,0)
 
 func eco() -> Variant:
 	if world==null or eco_id<0:
@@ -277,6 +326,37 @@ func _decide_fox(me,hunger: float) -> void:
 		target=home+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(20.0,120.0)
 		_set_state("wander",rng.randf_range(1.6,3.5))
 
+## Target ground speed for a behaviour state, from the species' gait table
+## (nominal speed of a gait = stride length x natural cadence).
+func _target_speed() -> float:
+	if not rig_ok:
+		var legacy: float=SPEEDS[kind]
+		if state in ["wander","investigate","forage","home"]:
+			legacy*=0.42
+		elif state=="stalk":
+			legacy*=0.52
+		return legacy
+	var slow=""
+	var fast=""
+	var mid=""
+	var names: Array=rig_sp.gaits.keys()
+	names.sort_custom(func(p,q): return float(rig_sp.gaits[p].vmin)<float(rig_sp.gaits[q].vmin))
+	slow=names[0]
+	fast=names[names.size()-1]
+	mid=names[names.size()/2]
+	match state:
+		"wander","investigate","forage","home":
+			return RigDb.nominal(rig_sp,slow)*0.9
+		"stalk":
+			return RigDb.nominal(rig_sp,slow)*0.62
+		"leave":
+			return RigDb.nominal(rig_sp,mid)
+		"chase":
+			return RigDb.nominal(rig_sp,fast)*0.95
+		"flee":
+			return RigDb.nominal(rig_sp,fast)*0.92
+	return 0.0
+
 func _physics_process(delta: float) -> void:
 	if paused:
 		return
@@ -287,27 +367,180 @@ func _physics_process(delta: float) -> void:
 		_decide()
 		decision_time=0.12
 	var moving=state in ["wander","flee","stalk","chase","investigate","forage","home","leave"]
-	var desired=Vector2.ZERO
+	var want_heading=Vector2.ZERO
+	var want_speed: float=0.0
 	if moving and position.distance_to(target)>3:
-		var speed: float=SPEEDS[kind]
-		if state in ["wander","investigate","forage","home"]:
-			speed*=0.42
-		elif state=="stalk":
-			speed*=0.52
-		var heading=position.direction_to(target)
+		want_speed=_target_speed()
+		var h0=position.direction_to(target)
 		for angle in [0.0,0.65,-0.65,1.3,-1.3]:
-			var v=heading.rotated(angle)
-			if not test_move(global_transform,v*maxf(5.0,speed*delta)):
-				desired=v*speed
+			var v=h0.rotated(angle)
+			if not test_move(global_transform,v*maxf(5.0,maxf(speed,8.0)*delta)):
+				want_heading=v
 				break
-	velocity=velocity.move_toward(desired,180.0*delta)
+		if want_heading==Vector2.ZERO:
+			want_speed=0.0
+	# Turning: limited angular rate, speed drops while the body is misaligned.
+	var turn: float=float(rig_sp.get("turn",LEGACY_TURN)) if rig_ok else LEGACY_TURN
+	if want_heading!=Vector2.ZERO:
+		var ang=heading.angle_to(want_heading)
+		heading=heading.rotated(clampf(ang,-turn*delta,turn*delta)).normalized()
+		var align=maxf(0.0,cos(heading.angle_to(want_heading)))
+		want_speed*=lerpf(0.3,1.0,align*align)
+	# A hop that has left the ground is completed before the animal can stop.
+	if rig_ok and rig_gait!="" and _airborne():
+		want_speed=maxf(want_speed,RigDb.nominal(rig_sp,rig_gait)*0.55)
+	var accel: float=float(rig_sp.get("accel",180.0)) if rig_ok else 180.0
+	var brake: float=float(rig_sp.get("brake",360.0)) if rig_ok else 360.0
+	if want_speed>speed:
+		speed=minf(want_speed,speed+accel*delta)
+	else:
+		speed=maxf(want_speed,speed-brake*delta)
+	velocity=heading*speed
 	var before=position
 	move_and_slide()
 	var displacement=position-before
 	if world!=null and displacement.length()>0.01:
 		world.animal_moved(eco_id,position)
-	_animate(delta,displacement)
+	if rig_ok:
+		_animate_rig(delta,displacement)
+	else:
+		_animate(delta,displacement)
 
+func _airborne() -> bool:
+	if rig_gait=="" or not rig_ok:
+		return false
+	var g: Dictionary=rig_sp.gaits[rig_gait]
+	if not (rig_gait in ["hop","sprint"]):
+		return false
+	return rig_phase>0.3 and rig_phase<0.92
+
+## Rig animation: the gait phase advances with the distance actually travelled
+## (stride-locked), so planted feet cannot slide. Direction uses the heading with
+## hysteresis; non-locomotion poses come from the species clip table.
+func _animate_rig(delta: float,displacement: Vector2) -> void:
+	var dist: float=displacement.length()
+	var inst: float=dist/maxf(delta,1e-4)
+	speed_ema=lerpf(speed_ema,inst,clampf(delta*12.0,0.0,1.0))
+	if moving_visual:
+		moving_visual=speed_ema>2.0
+	else:
+		moving_visual=speed_ema>4.0
+	distance_total+=dist
+	# facing: horizontal dominance -> e/w, vertical -> s/n, with a hold time
+	if inst>3.0:
+		var vel=displacement/maxf(delta,1e-4)
+		var want: String
+		var ax=absf(vel.x)
+		var ay=absf(vel.y)
+		var horizontal: bool=face in ["e","w"]
+		if horizontal:
+			want=face if ax>=ay*0.8 else ("s" if vel.y>0 else "n")
+		else:
+			want=face if ay>=ax*0.8 else ("e" if vel.x>0 else "w")
+		if horizontal and want==face:
+			want="e" if vel.x>0.5 else ("w" if vel.x<-0.5 else face)
+		if want!=face:
+			dir_timer+=delta
+			if dir_timer>=FLIP_HOLD:
+				face=want
+				dir_timer=0.0
+				flips+=1
+		else:
+			dir_timer=0.0
+	var wanted_clip="idle"
+	var gn=""
+	if moving_visual and speed_ema>2.0:
+		gn=RigDb.pick_gait(rig_sp,speed_ema,rig_gait)
+		if gn!=rig_gait:
+			gait_changes+=1
+			rig_gait=gn
+		var g: Dictionary=rig_sp.gaits[gn]
+		rig_phase=fposmod(rig_phase+dist/float(g.D),1.0)
+		wanted_clip="gait"
+	else:
+		if rig_gait!="":
+			rig_gait=""
+		rig_phase=0.0
+		match state:
+			"eat","eat_meat":
+				wanted_clip="peck" if rig_sp.clips.has("peck") else "eat"
+			"alert":
+				wanted_clip="alert"
+			"pounce":
+				wanted_clip="pounce"
+			"sleep":
+				wanted_clip="sleep" if rig_sp.clips.has("sleep") else ("rest" if rig_sp.clips.has("rest") else "idle")
+	clip_time+=delta
+	if wanted_clip!="gait" and wanted_clip!=clip:
+		if clip_time>=HOLD or clip=="gait":
+			if clip_time<HOLD:
+				short_clips+=1
+			clip=wanted_clip
+			clip_time=0.0
+			clip_changes+=1
+	elif wanted_clip=="gait" and clip!="gait":
+		if clip_time<HOLD:
+			pass
+		clip="gait"
+		clip_time=0.0
+		clip_changes+=1
+	if clip=="gait" and wanted_clip!="gait":
+		clip=wanted_clip
+		clip_time=0.0
+	if clip=="gait":
+		var g2: Dictionary=rig_sp.gaits[rig_gait if rig_gait!="" else gn]
+		var n: int=int(g2.N)
+		_show_rig_gait(rig_gait if rig_gait!="" else gn,int(roundf(rig_phase*n))%n)
+	else:
+		var ms: float=LOOP_MS.get(clip,0.0)
+		var idx=0
+		if ms>0:
+			idx=int(clip_time*1000.0/ms)
+		_show_rig(clip,idx)
+
+func _dir_key() -> String:
+	return "e" if face=="w" else face
+
+func _set_rig_sprite(entry: Dictionary) -> void:
+	var tex: Texture2D=RigDb.texture(entry.file)
+	if tex==null:
+		missing_frames+=1
+		return
+	rig_feet=entry.feet
+	rig_path=entry.file
+	sprite.texture=tex
+	sprite.flip_h=face=="w"
+	sprite.scale=Vector2(age_scale,age_scale)
+	var a: Array=rig_sp.anchor
+	var offset=Vector2(-float(a[0]),-float(a[1]))*age_scale
+	sprite.position=(offset+position).round()-position
+	var planted=false
+	for f in entry.feet:
+		if f[3]:
+			planted=true
+	if shadow!=null:
+		shadow.modulate.a=1.0 if planted else 0.6
+		shadow.scale=Vector2(age_scale,age_scale)*(1.0 if planted else 0.85)
+	frame_count+=1
+
+func _show_rig_gait(gait: String,index: int) -> void:
+	var frames: Array=rig_sp.gaits[gait].get(_dir_key(),rig_sp.gaits[gait].e)
+	_set_rig_sprite(frames[posmod(index,frames.size())])
+
+func _show_rig(action: String,index: int) -> void:
+	var key=action+"_"+_dir_key()
+	var frames: Array
+	if _dir_key()!="e" and rig_sp.clips.has(key):
+		frames=rig_sp.clips[key]
+	elif rig_sp.clips.has(action) and (_dir_key()=="e" or action!="idle"):
+		frames=rig_sp.clips[action]
+	elif rig_sp.clips.has("idle_"+_dir_key()):
+		frames=rig_sp.clips["idle_"+_dir_key()]
+	else:
+		frames=rig_sp.clips["idle"]
+	_set_rig_sprite(frames[posmod(index,frames.size())])
+
+## Legacy (approved Campo 20 frames, used when a species has no rig).
 ## Anti-flicker controller: smoothed speed with hysteresis decides walking,
 ## clips hold at least HOLD seconds, facing needs persistent motion to flip,
 ## and the sprite is snapped to whole pixels.

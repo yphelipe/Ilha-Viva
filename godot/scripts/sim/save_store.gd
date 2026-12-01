@@ -2,8 +2,9 @@ extends RefCounted
 ## Versioned offline saves: envelope + SHA-256, atomic write, rotating backup,
 ## schema migration hook and full validation before a save is accepted.
 const WorldSim=preload("res://scripts/sim/world_sim.gd")
+const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const FORMAT="ilha-viva-save"
-const CURRENT=1
+const CURRENT=2
 
 ## Payload is the exact binary Variant (Godot's JSON parser is not correctly
 ## rounded, so a text payload would change doubles and break deterministic
@@ -17,8 +18,32 @@ static func encode(state: Dictionary) -> String:
 		"sha256":payload.sha256_text(),"summary":summary,"payload":payload},"\t")
 
 static func migrate(state: Dictionary,from: int) -> Dictionary:
-	# Schema 1 is the first native save. Future migrations chain here.
 	if from==CURRENT:
+		return state
+	if from==1:
+		# M04 save: no ecology layers and the M04 fauna ledger. The run continues
+		# under M04 rules (farm.eco absent) with a migrated, closed ledger.
+		var f: Dictionary=state.fauna
+		var l: Dictionary=f.ledger
+		var n: Dictionary={}
+		for k in Fauna.LEDGER:
+			n[k]=0.0
+		n.eatenPlantC=l.get("grazedC",0.0)
+		n.eatenPlantN=l.get("grazedN",0.0)
+		n.eatenLitterC=l.get("litterEatenC",0.0)
+		n.eatenLitterN=l.get("litterEatenN",0.0)
+		for k in ["returnedC","returnedN","respiredC","carcassDecayC","carcassDecayN","exportC","exportN"]:
+			n[k]=l.get(k,0.0)
+		n.migrantInC=l.get("importC",0.0)
+		n.migrantInN=l.get("importN",0.0)
+		n.purchasedC=l.get("rationC",0.0)
+		n.purchasedN=l.get("rationN",0.0)
+		f.ledger=n
+		f.schema=Fauna.SCHEMA
+		f.sources={}
+		f.seed=int(state.get("seed",4801))
+		state.env={"rain":1.0,"temp":0.0}
+		state.schema=CURRENT
 		return state
 	return {}
 

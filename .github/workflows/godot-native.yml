@@ -6,6 +6,7 @@ on:
       - 'godot/**'
       - 'tools/import_campo20_godot.py'
       - 'tools/export_m04_fixtures.py'
+      - 'tools/animal_rig.py'
       - '.github/workflows/godot-native.yml'
   workflow_dispatch:
 permissions:
@@ -28,6 +29,7 @@ jobs:
           python -m playwright install --with-deps chromium
           python tools/import_campo20_godot.py
           python tools/export_m04_fixtures.py
+          python tools/animal_rig.py
       - name: Godot oficial com SHA256 fixado
         run: |
           curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
@@ -39,7 +41,7 @@ jobs:
         run: |
           "$GODOT" --headless --editor --path godot --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/import.log"
-          timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/run_tests.gd 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          timeout 900 "$GODOT" --headless --path godot -s res://scripts/tests/run_tests.gd 2>&1 | tee "$RUNNER_TEMP/tests.log"
           grep -q M04_TESTS_OK "$RUNNER_TEMP/tests.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/tests.log"
           timeout 120 "$GODOT" --headless --path godot -- --smoke 2>&1 | tee "$RUNNER_TEMP/smoke.log"

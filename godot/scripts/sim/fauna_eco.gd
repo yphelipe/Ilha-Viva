@@ -1,40 +1,58 @@
 extends RefCounted
-## M04 native fauna ecology. Every intake, excretion, death and birth moves
-## kg of elemental C and N between explicit stocks: plant/litter pools of the
-## 10 m land cells, animal bodies and reserves, carcasses, and declared
-## boundaries (respiration to atmosphere, landscape outside the 0.56 ha map,
-## purchased livestock ration). Parameters are illustrative gameplay
-## hypotheses scaled by Kleiber (M^0.75), not calibrated field values.
+## M05 native fauna ecology. Every intake, excretion, death and birth moves kg
+## of elemental C and N between explicit stocks. Boundaries are classified:
+##   ecological : landscape intake of species whose home range exceeds the 0.56 ha
+##                map (fraction of need, random and independent of hunger),
+##                immigration/emigration (rate independent of local state),
+##                feces exported with landscape intake
+##   managed    : purchased hay/grain for fenced livestock (future economy cost)
+##   internal   : garden forage stock fed to livestock
+## There is NO state-triggered compensation: no refill when an animal is hungry
+## and no rescue immigrant when a sex is missing. Parameters are illustrative
+## gameplay hypotheses scaled by Kleiber (M^0.75), not calibrated field values.
+const Ecology=preload("res://scripts/sim/ecology.gd")
 const AREA=100.0
 const CELL_W=192.0
 const CELL_H=112.0
 const COLS=8
 const ROWS=7
-const SCHEMA=1
-## need: maintenance kg C/day; bite: max intake kg C/day; body: adult C;
-## reserve: reserve C cap; diet: plant|litter|meat; life: max age days.
+const SCHEMA=2
+## diet: ordered [pool, assimilation, floor kg C m-2 that must stay in the cell].
+## landscape: share of daily intake obtained outside the map (home range > map).
+## paddock: Chebyshev cell radius of the fenced range (-1 = free).
 const SPECIES={
-	"rabbit":{"body":0.18,"need":0.014,"bite":0.05,"reserve":0.16,"diet":"plant","life":620,"cn":4.0,"assim":0.75},
-	"fox":{"body":0.65,"need":0.035,"bite":0.095,"reserve":0.55,"diet":"meat","life":2600,"cn":4.0,"assim":0.85},
-	"cow":{"body":60.0,"need":1.09,"bite":3.0,"reserve":8.0,"diet":"plant","life":99999,"cn":4.0,"assim":0.6,"ration":true},
-	"hen":{"body":0.25,"need":0.018,"bite":0.05,"reserve":0.12,"diet":"litter","life":99999,"cn":4.0,"assim":0.7,"ration":true},
-	"rooster":{"body":0.3,"need":0.021,"bite":0.055,"reserve":0.14,"diet":"litter","life":99999,"cn":4.0,"assim":0.7,"ration":true},
-	"squirrel":{"body":0.07,"need":0.0069,"bite":0.02,"reserve":0.06,"diet":"litter","life":99999,"cn":4.0,"assim":0.75},
-	"cardinal":{"body":0.006,"need":0.001,"bite":0.003,"reserve":0.004,"diet":"litter","life":99999,"cn":4.0,"assim":0.75}
+	"rabbit":{"body":0.18,"need":0.014,"bite":0.06,"reserve":0.16,"life":620,"cn":4.0,"assim":0.75,
+		"diet":[["plant",0.75,0.02],["seed",0.6,0.0],["litter",0.3,0.05]],"landscape":0.12,"paddock":-1,"managed":false},
+	"fox":{"body":0.65,"need":0.035,"bite":0.12,"reserve":0.55,"life":2600,"cn":4.0,"assim":0.85,
+		"diet":[["berry",0.7,0.0]],"landscape":0.82,"paddock":-1,"managed":false},
+	"cow":{"body":60.0,"need":1.09,"bite":2.6,"reserve":8.0,"life":99999,"cn":4.0,"assim":0.6,
+		"diet":[["plant",0.6,0.06]],"landscape":0.0,"paddock":1,"managed":true},
+	"hen":{"body":0.25,"need":0.018,"bite":0.06,"reserve":0.12,"life":99999,"cn":4.0,"assim":0.7,
+		"diet":[["seed",0.7,0.0],["litter",0.35,0.08]],"landscape":0.0,"paddock":2,"managed":true},
+	"rooster":{"body":0.3,"need":0.021,"bite":0.07,"reserve":0.14,"life":99999,"cn":4.0,"assim":0.7,
+		"diet":[["seed",0.7,0.0],["litter",0.35,0.08]],"landscape":0.0,"paddock":2,"managed":true},
+	"squirrel":{"body":0.07,"need":0.0069,"bite":0.025,"reserve":0.06,"life":99999,"cn":4.0,"assim":0.75,
+		"diet":[["cache",0.8,0.0],["mast",0.8,0.0],["berry",0.7,0.0],["seed",0.7,0.0]],"landscape":0.4,"paddock":-1,"managed":false},
+	"cardinal":{"body":0.006,"need":0.001,"bite":0.004,"reserve":0.004,"life":99999,"cn":4.0,"assim":0.75,
+		"diet":[["seed",0.75,0.0],["berry",0.75,0.0]],"landscape":0.5,"paddock":-1,"managed":false}
 }
-## Eastern cottontail reproduction (illustrative; literature reports 3–8 kits,
+## Eastern cottontail reproduction (illustrative; literature reports 3-8 kits,
 ## ~28-day gestation, several litters from late winter to early autumn).
-const RABBIT={"maturity":100,"weaning":18,"gestation":28,"kits":4,"kitC":0.012,"postpartum":7,"capacityAdults":6,"capacityTotal":14,"breedFrom":1,"breedTo":8,"browseAssim":0.35}
+const RABBIT={"maturity":100,"weaning":18,"gestation":28,"kits":4,"kitC":0.012,"postpartum":7,"breedFrom":1,"breedTo":8,"browseAssim":0.35}
 const SNOW_BLOCK=25.0
+const MILK_CN=6.5
 const FEED_MINUTES=300.0
-const LEDGER=["grazedC","grazedN","litterEatenC","litterEatenN","returnedC","returnedN","respiredC","meatC","meatN",
-	"carcassDecayC","carcassDecayN","importC","importN","exportC","exportN","rationC","rationN"]
+const HAY_CN=22.0
+const LEDGER=["eatenPlantC","eatenPlantN","eatenLitterC","eatenLitterN","eatenSeedC","eatenSeedN","eatenMastC","eatenMastN",
+	"eatenBerryC","eatenBerryN","returnedC","returnedN","respiredC","carcassDecayC","carcassDecayN",
+	"landscapeC","landscapeN","migrantInC","migrantInN","exportC","exportN","stockFeedC","stockFeedN","purchasedC","purchasedN"]
+static var seed_offset: int=0
 
 static func cell_at(x: float,y: float) -> int:
 	return clampi(int(floor(y/CELL_H)),0,ROWS-1)*COLS+clampi(int(floor(x/CELL_W)),0,COLS-1)
 
 static func noise(day: int,id: int) -> float:
-	var x: int=((day+1)*0x9e3779b1)&0xFFFFFFFF
+	var x: int=(((day+seed_offset*7919)+1)*0x9e3779b1)&0xFFFFFFFF
 	x=x^(((id+9)*0x85ebca6b)&0xFFFFFFFF)
 	x=((x^(x>>16))*0x7feb352d)&0xFFFFFFFF
 	x=((x^(x>>15))*0x846ca68b)&0xFFFFFFFF
@@ -49,16 +67,26 @@ static func individual(id: int,kind: String,x: float,y: float,sex: String,age: i
 	return {"id":id,"kind":kind,"x":x,"y":y,"home":[x,y],"sex":sex,"age":age,"alive":true,"cause":null,
 		"C":c,"N":c/sp.cn,"reserve":_stock(sp.reserve*0.5*body_scale,sp.reserve*0.5*body_scale/sp.cn),
 		"pregnancy":null,"cooldown":0,"hungryDays":0,"deficitToday":0.0,"fedToday":0.0,"motherId":-1,
-		"away":false,"seekMate":null,"memory":{"food":[],"threat":null},"lastMeal":"none","hunger":0.0}
+		"away":false,"seekMate":null,"memory":{"food":[],"threat":null},"lastMeal":"none","hunger":0.0,"lactating":0,"peakC":c}
 
-static func create(animals: Array) -> Dictionary:
+static func create(animals: Array,opts: Dictionary={}) -> Dictionary:
 	var st={"schema":SCHEMA,"nextId":100,"animals":[],"carcasses":[],"births":0,"conceptions":0,"immigrants":0,"emigrants":0,
-		"kills":0,"attempts":0,"escapes":0,"deaths":{"hunger":0,"age":0,"predation":0},"ledger":{},"opening":_stock()}
+		"kills":0,"attempts":0,"escapes":0,"deaths":{"hunger":0,"age":0,"predation":0},"ledger":{},"opening":_stock(),
+		"sources":{},"seed":int(opts.get("seed",4801))}
 	for k in LEDGER:
 		st.ledger[k]=0.0
 	var rabbit_sites: Array=[]
+	var cows: int=int(opts.get("cows",1))
+	var drop: Array=opts.get("drop",[])
+	var cow_done: int=0
 	for a in animals:
 		var kind: String=a.kind
+		if drop.has(kind):
+			continue
+		if kind=="cow":
+			if cow_done>=maxi(cows,0):
+				continue
+			cow_done+=1
 		var sex="F" if kind=="hen" else "M" if kind=="rooster" else ("F" if int(a.id)%2==0 else "M")
 		var id: int=st.nextId
 		st.nextId+=1
@@ -67,19 +95,33 @@ static func create(animals: Array) -> Dictionary:
 		st.animals.append(ind)
 		if kind=="rabbit":
 			rabbit_sites.append(Vector2(a.x,a.y))
-	# Six founders (3 F, 3 M) instead of the unviable Campo 20 pair. Same art anchors.
+	# Extra cows (stocking experiments) share the paddock of the first.
+	while cow_done<cows and cow_done>0:
+		var first=null
+		for x in st.animals:
+			if x.kind=="cow":
+				first=x
+				break
+		var ind=individual(st.nextId,"cow",first.x+14.0*cow_done,first.y+6.0,"F",365)
+		st.nextId+=1
+		st.animals.append(ind)
+		cow_done+=1
+	# Six rabbit founders (3 F, 3 M) instead of the unviable Campo 20 pair.
 	var extra=[["F",Vector2(-26,14)],["M",Vector2(22,-12)],["F",Vector2(30,18)],["M",Vector2(-18,-16)]]
 	var sexes_present={"F":0,"M":0}
 	for a in st.animals:
 		if a.kind=="rabbit":
 			a.sex="F" if sexes_present.F<=sexes_present.M else "M"
 			sexes_present[a.sex]+=1
-	for i in range(extra.size()):
-		var base: Vector2=rabbit_sites[i%rabbit_sites.size()] if not rabbit_sites.is_empty() else Vector2(700,560)
-		var p: Vector2=base+extra[i][1]
-		var ind=individual(st.nextId,"rabbit",p.x,p.y,extra[i][0],130+i*9)
-		st.nextId+=1
-		st.animals.append(ind)
+	var more: int=int(opts.get("rabbits_extra",0))
+	if not rabbit_sites.is_empty():
+		for i in range(extra.size()+more):
+			var e=extra[i%extra.size()]
+			var base: Vector2=rabbit_sites[i%rabbit_sites.size()]
+			var p: Vector2=base+e[1]*(1.0+0.3*(i/extra.size()))
+			var ind=individual(st.nextId,"rabbit",p.x,p.y,e[0] if i<extra.size() else ("F" if i%2==0 else "M"),130+i*9)
+			st.nextId+=1
+			st.animals.append(ind)
 	st.opening=totals(st)
 	return st
 
@@ -127,88 +169,137 @@ static func _take_tissue(a: Dictionary,amount: float) -> Dictionary:
 	a.N=maxf(0.0,a.N-n)
 	return _stock(c,n)
 
-static func food_available(farm: Dictionary,kind: String,x: float,y: float) -> float:
-	var s: Dictionary=_soil(farm,x,y)
+static func _scale(a: Dictionary) -> float:
+	if a.kind=="rabbit":
+		return minf(1.0,0.16+float(a.age)/RABBIT.maturity)
+	return 1.0
+
+static func _lact(a: Dictionary) -> float:
+	return 2.2 if int(a.get("lactating",0))>0 else 1.0
+
+## Daily ingestion that maintains condition: maintenance / assimilation + margin.
+static func intake_target(a: Dictionary) -> float:
+	var sp: Dictionary=SPECIES[a.kind]
+	var base: float=sp.need*1.15/sp.assim*_scale(a)*_lact(a)
+	# Rebuild a two-day safety reserve (metabolism runs before the daily meal).
+	var refill: float=maxf(0.0,sp.need*_scale(a)*2.0-a.reserve.C)/sp.assim
+	return minf(base+refill,maxf(sp.bite*_scale(a)*_lact(a),base))
+
+# ---- food pools --------------------------------------------------------
+static func pool_available(s: Dictionary,pool: String,floor_m2: float,kind: String) -> float:
 	if s.snow>SNOW_BLOCK:
 		return 0.0
-	var diet: String=SPECIES[kind].diet
-	if diet=="plant":
-		return s.plantC*AREA+(s.litterC*AREA*0.2 if kind=="rabbit" else 0.0)
-	if diet=="litter":
-		return s.litterC*AREA
+	match pool:
+		"plant":
+			return maxf(0.0,(s.plantC-floor_m2)*AREA)
+		"litter":
+			return maxf(0.0,(s.litterC-floor_m2)*AREA*0.2)
+		"seed":
+			return (s.get("seedC",0.0)+s.get("gseedC",0.0))*AREA
+		"mast","cache","berry":
+			return s.get(pool+"C",0.0)*AREA
 	return 0.0
 
-## Real-time feeding: called by the behaviour layer while an animal is in an
-## eat pose. Transfers actual C/N from the cell it stands on. Returns kg C.
+static func food_available(farm: Dictionary,kind: String,x: float,y: float) -> float:
+	var s: Dictionary=_soil(farm,x,y)
+	var total=0.0
+	for d in SPECIES[kind].diet:
+		total+=pool_available(s,d[0],d[2],kind)
+	return total
+
+## Removes up to `want` kg C of one pool from a cell. Returns {C,N,pool}.
+static func _take(s: Dictionary,pool: String,floor_m2: float,want: float,kind: String) -> Dictionary:
+	var avail=pool_available(s,pool,floor_m2,kind)
+	var c=minf(want,avail*0.6)
+	if c<=1e-12:
+		return {"C":0.0,"N":0.0}
+	var n=0.0
+	match pool:
+		"plant":
+			var wg: float=s.grassCarbon
+			var wl: float=s.legumeCarbon*(1.5 if kind=="rabbit" else 1.0)
+			var tw: float=wg+wl
+			for g in ["grass","legume"]:
+				var share: float=((wg if g=="grass" else wl)/tw) if tw>0 else 0.5
+				var gc: float=minf(s[g+"Carbon"],c*share/AREA)
+				var gn: float=s[g+"Nitrogen"]*gc/s[g+"Carbon"] if s[g+"Carbon"]>0 else 0.0
+				s[g+"Carbon"]-=gc
+				s[g+"Nitrogen"]-=gn
+				n+=gn*AREA
+			s.plantC=s.grassCarbon+s.legumeCarbon
+			s.plantN=s.grassNitrogen+s.legumeNitrogen
+			c=minf(c,c)
+		"litter":
+			var ln: float=s.litterN*c/(s.litterC*AREA)
+			s.litterC-=c/AREA
+			s.litterN-=ln
+			n=ln*AREA
+		"seed":
+			var total: float=s.get("seedC",0.0)+s.get("gseedC",0.0)
+			for k in ["seed","gseed"]:
+				var part: float=s.get(k+"C",0.0)
+				var cc: float=c*(part/total) if total>0 else 0.0
+				var nn: float=s[k+"N"]*cc/AREA/part if part>0 else 0.0
+				s[k+"C"]-=cc/AREA
+				s[k+"N"]-=nn
+				n+=nn*AREA
+		_:
+			var pc: float=s[pool+"C"]
+			var pn: float=s[pool+"N"]*c/AREA/pc if pc>0 else 0.0
+			s[pool+"C"]-=c/AREA
+			s[pool+"N"]-=pn
+			n=pn*AREA
+	return {"C":c,"N":n}
+
+static func _account(st: Dictionary,kind: String,pool: String,got: Dictionary) -> void:
+	var key: String="eaten"+pool.capitalize()
+	if pool in ["cache","mast"]:
+		key="eatenMast"
+	st.ledger[key+"C"]+=got.C
+	st.ledger[key+"N"]+=got.N
+	var src: Dictionary=st.sources.get(kind,{})
+	src[pool]=float(src.get(pool,0.0))+got.C
+	st.sources[kind]=src
+
+static func _tally(st: Dictionary,kind: String,source: String,c: float) -> void:
+	var src: Dictionary=st.sources.get(kind,{})
+	src[source]=float(src.get(source,0.0))+c
+	st.sources[kind]=src
+
+## Real-time feeding while an animal is in an eating pose: only the cell where it
+## stands is eaten. Returns kg C ingested.
 static func feed(st: Dictionary,farm: Dictionary,a: Dictionary,minutes: float) -> float:
 	if not a.alive or a.away:
 		return 0.0
 	var sp: Dictionary=SPECIES[a.kind]
-	var scale: float=_scale(a)
-	var bite: float=sp.bite*scale*(2.2 if a.get("lactating",0)>0 else 1.0)
-	var room: float=maxf(0.0,bite-a.fedToday)
-	var want: float=minf(room,bite*minutes/FEED_MINUTES)
+	var day_cap: float=maxf(sp.bite*_scale(a)*_lact(a),intake_target(a))
+	var room: float=maxf(0.0,day_cap-a.fedToday)
+	var want: float=minf(room,day_cap*minutes/FEED_MINUTES)
 	if want<=1e-12:
 		return 0.0
 	var s: Dictionary=_soil(farm,a.x,a.y)
-	if s.snow>SNOW_BLOCK:
-		return 0.0
-	var got=_stock()
-	if sp.diet=="plant":
-		var pool=s.plantC*AREA
-		var c=minf(want,pool*0.5)
-		if c<want*0.25 and a.kind=="rabbit":
-			# Winter/overgrazed fallback: dry stems, bark and twigs (litter proxy),
-			# poorly digested. Still a real transfer from the cell's litter pool.
-			var lc=minf(want-c,s.litterC*AREA*0.2)
-			if lc>1e-12:
-				var ln: float=s.litterN*lc/(s.litterC*AREA)
-				s.litterC-=lc/AREA
-				s.litterN-=ln
-				st.ledger.litterEatenC+=lc
-				st.ledger.litterEatenN+=ln*AREA
-				var browse=_stock(lc*RABBIT.browseAssim/sp.assim,ln*AREA*RABBIT.browseAssim/sp.assim)
-				var waste=_stock(lc-browse.C,ln*AREA-browse.N)
-				_return(st,s,waste.C,waste.N)
-				_assimilate(st,a,browse,s)
-				a.fedToday+=lc
-		if c<=1e-12:
-			return 0.0
-		var ratio: float=s.plantN/s.plantC if s.plantC>0 else 0.0
-		var total: float=s.grassCarbon+s.legumeCarbon
-		for g in ["grass","legume"]:
-			var share: float=s[g+"Carbon"]/total if total>0 else 0.5
-			var gc: float=minf(s[g+"Carbon"],c*share/AREA)
-			var gn: float=s[g+"Nitrogen"]*gc/s[g+"Carbon"] if s[g+"Carbon"]>0 else 0.0
-			s[g+"Carbon"]-=gc
-			s[g+"Nitrogen"]-=gn
-			got.C+=gc*AREA
-			got.N+=gn*AREA
-		s.plantC=s.grassCarbon+s.legumeCarbon
-		s.plantN=s.grassNitrogen+s.legumeNitrogen
-		st.ledger.grazedC+=got.C
-		st.ledger.grazedN+=got.N
-	elif sp.diet=="litter":
-		var c2=minf(want,s.litterC*AREA*0.2)
-		if c2<=1e-12:
-			return 0.0
-		var n2: float=s.litterN*c2/(s.litterC*AREA)
-		s.litterC-=c2/AREA
-		s.litterN-=n2
-		got=_stock(c2,n2*AREA)
-		st.ledger.litterEatenC+=got.C
-		st.ledger.litterEatenN+=got.N
-	else:
-		return 0.0
-	_assimilate(st,a,got,s)
-	a.fedToday+=got.C
-	return got.C
+	var eaten=0.0
+	for d in sp.diet:
+		if want-eaten<=1e-12:
+			break
+		var pool: String=d[0]
+		var got=_take(s,pool,d[2],want-eaten,a.kind)
+		if got.C<=0:
+			continue
+		var assim: float=d[1]
+		if a.kind=="rabbit" and pool=="litter":
+			assim=RABBIT.browseAssim
+		_account(st,a.kind,pool,got)
+		_assimilate(st,a,got,assim,s)
+		eaten+=got.C
+	a.fedToday+=eaten
+	return eaten
 
-static func _assimilate(st: Dictionary,a: Dictionary,got: Dictionary,soil) -> void:
+static func _assimilate(st: Dictionary,a: Dictionary,got: Dictionary,assim: float,soil) -> void:
 	var sp: Dictionary=SPECIES[a.kind]
-	var cap: float=sp.reserve*_scale(a)*(1.5 if a.get("lactating",0)>0 else 1.0)
-	var keep_c=minf(got.C*sp.assim,maxf(0.0,cap-a.reserve.C))
-	var keep_n=minf(got.N*sp.assim,maxf(0.0,cap/sp.cn-a.reserve.N))
+	var cap: float=sp.reserve*_scale(a)*(1.5 if int(a.get("lactating",0))>0 else 1.0)
+	var keep_c=minf(got.C*assim,maxf(0.0,cap-a.reserve.C))
+	var keep_n=minf(got.N*assim,maxf(0.0,cap/sp.cn-a.reserve.N))
 	a.reserve.C+=keep_c
 	a.reserve.N+=keep_n
 	var rc: float=got.C-keep_c
@@ -219,10 +310,49 @@ static func _assimilate(st: Dictionary,a: Dictionary,got: Dictionary,soil) -> vo
 	else:
 		_return(st,soil,rc,rn)
 
-static func _scale(a: Dictionary) -> float:
-	if a.kind=="rabbit":
-		return minf(1.0,0.16+float(a.age)/RABBIT.maturity)
-	return 1.0
+## Managed feeding of fenced livestock: garden forage stock first, then purchased.
+static func _managed_feed(st: Dictionary,farm: Dictionary,a: Dictionary,c: float) -> float:
+	var sp: Dictionary=SPECIES[a.kind]
+	var soil=_soil(farm,a.x,a.y)
+	var g: Dictionary=farm.garden
+	var stock: Dictionary=g.stock
+	var from_stock: float=minf(c,stock.cropC)
+	var fed=0.0
+	if from_stock>1e-9:
+		var n: float=stock.cropN*from_stock/stock.cropC
+		stock.cropC-=from_stock
+		stock.cropN=maxf(0.0,stock.cropN-n)
+		g.fedC=float(g.get("fedC",0.0))+from_stock
+		g.fedN=float(g.get("fedN",0.0))+n
+		st.ledger.stockFeedC+=from_stock
+		st.ledger.stockFeedN+=n
+		_tally(st,a.kind,"stock",from_stock)
+		_assimilate(st,a,_stock(from_stock,n),0.6,soil)
+		fed+=from_stock
+	var rest: float=c-from_stock
+	if rest>1e-9:
+		var n2: float=rest/HAY_CN
+		st.ledger.purchasedC+=rest
+		st.ledger.purchasedN+=n2
+		_tally(st,a.kind,"purchased",rest)
+		_assimilate(st,a,_stock(rest,n2),0.6,soil)
+		fed+=rest
+	a.fedToday+=fed
+	return fed
+
+## Landscape intake: the home range extends beyond the map. Independent of hunger.
+static func _landscape(st: Dictionary,a: Dictionary,day: int,month: int) -> void:
+	var sp: Dictionary=SPECIES[a.kind]
+	if sp.landscape<=0:
+		return
+	var winter: float=0.72 if (month<2 or month==11) else 1.0
+	var c: float=intake_target(a)*sp.landscape*(0.55+0.9*noise(day*13+int(a.id),3))*winter
+	var n: float=c/5.0
+	st.ledger.landscapeC+=c
+	st.ledger.landscapeN+=n
+	_tally(st,a.kind,"landscape",c)
+	_assimilate(st,a,_stock(c,n),sp.assim,null)
+	a.fedToday+=c
 
 ## Continuous maintenance (minutes of game time). Reserve first, then tissue.
 static func metabolize(st: Dictionary,farm: Dictionary,minutes: float,temp: float) -> void:
@@ -262,11 +392,10 @@ static func die(st: Dictionary,a: Dictionary,cause: String) -> void:
 	a.cause=cause
 	st.deaths[cause]=int(st.deaths.get(cause,0))+1
 
-## Capture attempt resolved by the behaviour layer on real contact. Vegetation
-## cover and prey condition lower success; deterministic per day/prey.
 static func attempt_kill(st: Dictionary,farm: Dictionary,fox: Dictionary,prey: Dictionary,day: int) -> bool:
 	if not fox.alive or not prey.alive:
 		return false
+	seed_offset=int(st.get("seed",0))
 	st.attempts+=1
 	var cover: float=clampf(_soil(farm,prey.x,prey.y).plantC/0.25,0.0,1.0)
 	var weak: float=0.15*prey.hunger
@@ -278,7 +407,6 @@ static func attempt_kill(st: Dictionary,farm: Dictionary,fox: Dictionary,prey: D
 	st.escapes+=1
 	return false
 
-## Real-time scavenging/eating from a carcass near the predator.
 static func eat_carcass(st: Dictionary,farm: Dictionary,a: Dictionary,carcass: Dictionary,minutes: float) -> float:
 	var sp: Dictionary=SPECIES[a.kind]
 	var room: float=maxf(0.0,sp.bite-a.fedToday)
@@ -288,18 +416,45 @@ static func eat_carcass(st: Dictionary,farm: Dictionary,a: Dictionary,carcass: D
 	var n: float=carcass.N*c/carcass.C if carcass.C>0 else 0.0
 	carcass.C-=c
 	carcass.N-=n
-	st.ledger.meatC+=c
-	st.ledger.meatN+=n
-	_assimilate(st,a,_stock(c,n),_soil(farm,a.x,a.y))
+	_tally(st,a.kind,"meat",c)
+	_assimilate(st,a,_stock(c,n),sp.assim,_soil(farm,a.x,a.y))
 	a.fedToday+=c
 	a.lastMeal="meat"
 	return c
 
+## Moves one Chebyshev step toward the best neighbouring cell of the animal's diet,
+## respecting the paddock. Off-screen walk only; observed animals walk for real.
+static func _lod_move(farm: Dictionary,a: Dictionary) -> bool:
+	var sp: Dictionary=SPECIES[a.kind]
+	var here: int=cell_at(a.x,a.y)
+	var home: int=cell_at(a.home[0],a.home[1])
+	var best: int=here
+	var best_food: float=food_available(farm,a.kind,a.x,a.y)
+	var hx: int=here%COLS
+	var hy: int=here/COLS
+	for dy in [-1,0,1]:
+		for dx in [-1,0,1]:
+			var nx: int=hx+dx
+			var ny: int=hy+dy
+			if nx<0 or ny<0 or nx>=COLS or ny>=ROWS or (dx==0 and dy==0):
+				continue
+			if sp.paddock>=0 and maxi(absi(nx-home%COLS),absi(ny-home/COLS))>int(sp.paddock):
+				continue
+			var food: float=food_available(farm,a.kind,(nx+0.5)*CELL_W,(ny+0.5)*CELL_H)
+			if food>best_food*1.15+1e-9:
+				best_food=food
+				best=ny*COLS+nx
+	if best!=here:
+		a.x=(best%COLS+0.5)*CELL_W
+		a.y=(best/COLS+0.5)*CELL_H
+		return true
+	return false
+
 ## Daily demography and LOD foraging for animals not observed in real time.
 static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observed: bool=false) -> Dictionary:
+	seed_offset=int(st.get("seed",0))
 	var events: Array=[]
 	var month: int=int(cl.month)
-	# Carcass decomposition to litter (scavengers/decomposers), temperature driven.
 	for d in st.carcasses:
 		var soil=_soil(farm,d.x,d.y)
 		var k: float=0.03+0.08*clampf((cl.tempC+2.0)/22.0,0.0,1.0)
@@ -315,31 +470,28 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 		st.ledger.carcassDecayC+=c
 		st.ledger.carcassDecayN+=n
 	st.carcasses=st.carcasses.filter(func(d): return d.C+d.N>1e-12)
-	# LOD foraging: complete the daily ration of animals that ate little live.
 	for a in st.animals:
 		if not a.alive or a.kind=="fox":
 			continue
 		var sp: Dictionary=SPECIES[a.kind]
 		if a.kind=="rabbit" and int(a.age)<RABBIT.weaning:
 			continue
-		var lact: float=2.2 if a.get("lactating",0)>0 else 1.0
-		var target: float=minf(sp.bite,sp.need*4.0)*_scale(a)*lact
-		if a.reserve.C<sp.reserve*_scale(a)*0.8*lact and a.fedToday<target:
+		var cap: float=sp.reserve*_scale(a)*_lact(a)
+		_landscape(st,a,day,month)
+		var target: float=intake_target(a)
+		if a.reserve.C<cap*0.9:
 			var guard=0
-			while a.fedToday<target and guard<6:
+			while a.fedToday<target*0.98 and guard<8:
 				var got=feed(st,farm,a,FEED_MINUTES/3.0)
 				guard+=1
 				if got<=1e-9:
 					if observed:
 						break
-					_lod_move_to_food(farm,a)
-		if sp.get("ration",false) and a.reserve.C<sp.reserve*0.35:
-			var rc: float=sp.reserve*0.6-a.reserve.C
-			st.ledger.rationC+=rc
-			st.ledger.rationN+=rc/20.0
-			_assimilate(st,a,_stock(rc,rc/20.0),_soil(farm,a.x,a.y))
+					if not _lod_move(farm,a):
+						break
+			if sp.managed and a.fedToday<target*0.98:
+				_managed_feed(st,farm,a,target-a.fedToday)
 	_fox_daily(st,farm,day,cl,events,observed)
-	# Ageing, starvation, growth, reproduction.
 	var males_ok: Array=[]
 	for a in alive_of(st,"rabbit"):
 		if a.sex=="M" and int(a.age)>=RABBIT.maturity and a.hunger<0.75:
@@ -348,17 +500,18 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 	for a in st.animals:
 		if a.alive:
 			a.lactating=0
-	# Nursing first: the mother's reserve feeds each kit; no new matter.
 	for a in st.animals:
 		if a.alive and a.kind=="rabbit" and int(a.age)<RABBIT.weaning:
 			var mother=find(st,int(a.motherId))
 			if mother!=null and mother.alive:
 				mother.lactating=int(mother.get("lactating",0))+1
-				var mc=minf(minf(0.0075,mother.reserve.C),mother.reserve.N*4.0)
+				# Milk C:N ~6.5 (fat+protein+lactose), supply sized to the kit's need.
+				var kit_need: float=SPECIES.rabbit.need*_scale(a)*1.4
+				var mc=minf(minf(kit_need,mother.reserve.C),mother.reserve.N*MILK_CN)
 				mother.reserve.C-=mc
-				mother.reserve.N-=mc/4.0
+				mother.reserve.N-=mc/MILK_CN
 				a.reserve.C+=mc
-				a.reserve.N+=mc/4.0
+				a.reserve.N+=mc/MILK_CN
 				a.x=mother.x
 				a.y=mother.y
 				a.deficitToday=0.0 if a.reserve.C>0 else a.deficitToday
@@ -380,7 +533,6 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 			die(st,a,"age")
 			events.append("%s %d morreu de velhice" % [a.kind,a.id])
 			continue
-		# Structural growth of juveniles from reserves (C:N 4).
 		var target: float=sp.body*_scale(a)
 		var g=minf(minf(minf(0.006 if a.kind=="rabbit" else 0.014,maxf(0.0,target-a.C)),a.reserve.C),a.reserve.N*sp.cn)
 		a.reserve.C-=g
@@ -402,6 +554,7 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 					kit.C=a.pregnancy.C/kits*0.8
 					kit.N=a.pregnancy.N/kits*0.8
 					kit.reserve=_stock(a.pregnancy.C/kits*0.2,a.pregnancy.N/kits*0.2)
+					kit.peakC=kit.C
 					kit.motherId=a.id
 					kit.home=[a.x,a.y]
 					st.nextId+=1
@@ -426,7 +579,6 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 					a.pregnancy={"C":cost,"N":cost/4.0,"due":day+RABBIT.gestation,"kits":kits2}
 					st.conceptions+=1
 				else:
-					# Mate seeking: move toward the nearest adult male.
 					var best=null
 					for m in alive_of(st,"rabbit"):
 						if m.sex=="M" and int(m.age)>=RABBIT.maturity and (best==null or Vector2(m.x,m.y).distance_to(Vector2(a.x,a.y))<Vector2(best.x,best.y).distance_to(Vector2(a.x,a.y))):
@@ -434,81 +586,54 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 					if best!=null and observed:
 						a.seekMate=[best.x,best.y]
 					elif best!=null:
-						# Mate search: she travels toward him (≤120 px/day off-screen).
 						var to=Vector2(best.x,best.y)-Vector2(a.x,a.y)
 						var stepv=to.limit_length(120.0)
 						a.x+=stepv.x
 						a.y+=stepv.y
 						a.home=[a.x,a.y]
 	st.animals.append_array(newborn)
-	_boundaries(st,day,month,events)
+	_boundaries(st,farm,day,month,events)
 	_fox_vacancy(st,day,events)
 	st.animals=st.animals.filter(func(a): return a.alive)
 	return {"events":events}
 
-static func _lod_move_to_food(farm: Dictionary,a: Dictionary) -> void:
-	# Move one cell toward the best neighbouring food (abstracted off-screen walk).
-	var here: int=cell_at(a.x,a.y)
-	var best: int=here
-	var best_food: float=-1.0
-	var hx: int=here%COLS
-	var hy: int=here/COLS
-	for dy in [-1,0,1]:
-		for dx in [-1,0,1]:
-			var nx: int=hx+dx
-			var ny: int=hy+dy
-			if nx<0 or ny<0 or nx>=COLS or ny>=ROWS:
-				continue
-			var j: int=ny*COLS+nx
-			var food: float=food_available(farm,a.kind,(nx+0.5)*CELL_W,(ny+0.5)*CELL_H)
-			if food>best_food+1e-9:
-				best_food=food
-				best=j
-	if best!=here:
-		a.x=(best%COLS+0.5)*CELL_W
-		a.y=(best/COLS+0.5)*CELL_H
-
-## Gray fox: the 0.56 ha farm is a small part of its home range. Days away are
-## modelled as an explicit landscape boundary (import of prey, export of excreta).
-static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array,observed: bool=false) -> void:
+static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array,observed: bool) -> void:
+	var month: int=int(cl.month)
 	for a in alive_of(st,"fox"):
 		var sp: Dictionary=SPECIES.fox
-		# On-map LOD scavenging of carcasses not consumed in real time.
+		_landscape(st,a,day,month)
+		var target: float=intake_target(a)
 		if not a.away:
 			for d in st.carcasses:
-				if a.fedToday>=sp.need*1.5:
+				if a.fedToday>=target*1.4:
 					break
 				eat_carcass(st,farm,a,d,60.0)
+		# Wild fruit on the map (omnivore): walk to the richest berry cell.
+		if not a.away and a.fedToday<target*0.98:
+			var guard=0
+			while a.fedToday<target*0.98 and guard<6:
+				var got=feed(st,farm,a,FEED_MINUTES/3.0)
+				guard+=1
+				if got<=1e-9:
+					if observed or not _lod_move(farm,a):
+						break
 		var prey: Array=alive_of(st,"rabbit")
-		var shortfall: float=maxf(0.0,sp.need*1.6-a.fedToday)
+		var shortfall: float=maxf(0.0,target*1.2-a.fedToday)
 		if shortfall>1e-9 and a.reserve.C<sp.reserve*0.7:
 			if not observed and not a.away and not prey.is_empty() and noise(day,7)<0.3:
-				# Unobserved night hunt on the farm.
 				var victim=prey[int(noise(day,11)*prey.size())%prey.size()]
 				if attempt_kill(st,farm,a,victim,day):
 					events.append("raposa capturou coelho %d" % victim.id)
 					eat_carcass(st,farm,a,st.carcasses[-1],90.0)
-					shortfall=maxf(0.0,sp.need*1.6-a.fedToday)
-			if shortfall>1e-9:
-				# Landscape foraging off the map: rodents, insects, fruit.
-				var success: float=0.55+0.4*noise(day,3)
-				var c: float=minf(shortfall,sp.bite)*success
-				st.ledger.importC+=c
-				st.ledger.importN+=c/5.0
-				_assimilate(st,a,_stock(c,c/5.0),null)
-				a.fedToday+=c
-		# Presence on the farm tomorrow: rabbits attract it; otherwise roams away.
 		# The farm is ~0.5% of a gray fox home range: visits are episodic.
 		var lure: float=0.15+0.04*prey.size()
 		a.away=noise(day,5)>clampf(lure,0.15,0.5)
 
-static func _boundaries(st: Dictionary,day: int,month: int,events: Array) -> void:
+static func _boundaries(st: Dictionary,farm: Dictionary,day: int,month: int,events: Array) -> void:
 	var rabbits: Array=alive_of(st,"rabbit")
-	var adults: Array=rabbits.filter(func(a): return int(a.age)>=RABBIT.maturity)
-	var f: int=adults.filter(func(a): return a.sex=="F").size()
-	var m: int=adults.size()-f
-	# Dispersal: juveniles leave when the farm holds its social capacity.
-	if adults.size()>=RABBIT.capacityAdults or rabbits.size()>RABBIT.capacityTotal:
+	# Carrying capacity from measured primary production (take-twice-less-than-half).
+	var cap: float=capacity(st,farm,"rabbit")
+	if float(rabbits.size())>cap:
 		for a in rabbits:
 			if int(a.age)>=RABBIT.weaning+10 and int(a.age)<RABBIT.maturity+60 and noise(day,int(a.id))<0.12:
 				st.ledger.exportC+=a.C+a.reserve.C+(a.pregnancy.C if a.pregnancy!=null else 0.0)
@@ -521,47 +646,74 @@ static func _boundaries(st: Dictionary,day: int,month: int,events: Array) -> voi
 				a.cause="emigration"
 				st.emigrants+=1
 				events.append("coelho jovem dispersou para fora do vale")
-	# Rescue effect: rare dispersers arrive when a sex is missing (explicit import).
-	if (f==0 or m==0) and month>=1 and month<=8 and noise(day,99)<1.0/40.0:
-		var sex: String="F" if f==0 else "M"
+	# Immigration: constant propagule rain (~7/yr in the breeding season), independent of local state (no rescue effect).
+	if month>=1 and month<=8 and noise(day,99)<1.0/35.0:
+		var sex: String="F" if noise(day,97)<0.5 else "M"
 		var ind=individual(st.nextId,"rabbit",8.0,560.0+noise(day,98)*160.0,sex,120)
 		st.nextId+=1
-		st.ledger.importC+=ind.C+ind.reserve.C
-		st.ledger.importN+=ind.N+ind.reserve.N
+		st.ledger.migrantInC+=ind.C+ind.reserve.C
+		st.ledger.migrantInN+=ind.N+ind.reserve.N
 		st.animals.append(ind)
 		st.immigrants+=1
 		events.append("coelho disperso chegou pela borda oeste")
 
-## Vacant fox territory is recolonised by a disperser after some weeks (import).
 static func _fox_vacancy(st: Dictionary,day: int,events: Array) -> void:
 	if alive_of(st,"fox").is_empty() and noise(day,77)<1.0/60.0:
 		var ind=individual(st.nextId,"fox",1500.0,300.0+noise(day,76)*300.0,"M" if noise(day,75)<0.5 else "F",400)
 		st.nextId+=1
 		ind.away=true
-		st.ledger.importC+=ind.C+ind.reserve.C
-		st.ledger.importN+=ind.N+ind.reserve.N
+		st.ledger.migrantInC+=ind.C+ind.reserve.C
+		st.ledger.migrantInN+=ind.N+ind.reserve.N
 		st.animals.append(ind)
 		st.immigrants+=1
 		events.append("nova raposa ocupou o território")
+
+## Sustainable animal count from primary production (annualised EMA).
+## offtake share: rabbit 0.12, cow 0.45 of net primary production.
+static func capacity(st: Dictionary,farm: Dictionary,kind: String) -> float:
+	var npp_year: float=float(farm.get("eco",{}).get("npp",0.0))*365.0
+	if npp_year<=0:
+		npp_year=1000.0
+	var sp: Dictionary=SPECIES[kind]
+	var share: float=0.12 if kind=="rabbit" else 0.45 if kind=="cow" else 0.05
+	var per_animal: float=sp.need*1.15/sp.assim*365.0
+	return maxf(2.0 if kind=="rabbit" else 0.0,share*npp_year/per_animal)
 
 static func report(st: Dictionary) -> Dictionary:
 	var t=totals(st)
 	var l: Dictionary=st.ledger
 	var o: Dictionary=st.opening
-	var in_c: float=l.grazedC+l.litterEatenC+l.importC+l.rationC
-	var in_n: float=l.grazedN+l.litterEatenN+l.importN+l.rationN
+	var in_c: float=l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC+l.landscapeC+l.migrantInC+l.stockFeedC+l.purchasedC
+	var in_n: float=l.eatenPlantN+l.eatenLitterN+l.eatenSeedN+l.eatenMastN+l.eatenBerryN+l.landscapeN+l.migrantInN+l.stockFeedN+l.purchasedN
 	var out_c: float=l.respiredC+l.returnedC+l.carcassDecayC+l.exportC
 	var out_n: float=l.returnedN+l.carcassDecayN+l.exportN
 	var counts={}
 	for a in st.animals:
 		if a.alive:
 			counts[a.kind]=int(counts.get(a.kind,0))+1
-	return {"stock":t,"residualC":o.C+in_c-out_c-t.C,"residualN":o.N+in_n-out_n-t.N,"counts":counts}
+	return {"stock":t,"residualC":o.C+in_c-out_c-t.C,"residualN":o.N+in_n-out_n-t.N,"counts":counts,
+		"boundaries":{"ecologicalInC":l.landscapeC+l.migrantInC,"managedInC":l.purchasedC,"internalFeedC":l.stockFeedC,
+			"artificialC":0.0,"onMapIntakeC":l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC}}
 
-## Soil-side boundary for the land balance: what fauna removed minus returned.
+## Fraction of each species' ingested carbon by source (diagnostic).
+static func dependence(st: Dictionary) -> Dictionary:
+	var out={}
+	for kind in st.sources:
+		var src: Dictionary=st.sources[kind]
+		var total=0.0
+		for k in src:
+			total+=src[k]
+		var ext=0.0
+		for k in ["landscape","purchased"]:
+			ext+=src.get(k,0.0)
+		out[kind]={"total":total,"external":ext/total if total>0 else 0.0,"landscape":src.get("landscape",0.0)/maxf(total,1e-12),
+			"purchased":src.get("purchased",0.0)/maxf(total,1e-12),"onMap":1.0-ext/maxf(total,1e-12)}
+	return out
+
 static func soil_exchange(st: Dictionary) -> Dictionary:
 	var l: Dictionary=st.ledger
-	return {"C":l.grazedC+l.litterEatenC-l.returnedC-l.carcassDecayC,"N":l.grazedN+l.litterEatenN-l.returnedN-l.carcassDecayN}
+	return {"C":l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC-l.returnedC-l.carcassDecayC,
+		"N":l.eatenPlantN+l.eatenLitterN+l.eatenSeedN+l.eatenMastN+l.eatenBerryN-l.returnedN-l.carcassDecayN}
 
 static func validate(st: Dictionary) -> String:
 	if int(st.get("schema",0))!=SCHEMA:
