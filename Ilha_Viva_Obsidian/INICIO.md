@@ -279,3 +279,7 @@ Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689
 
 ## CP-46 | QA de sprites
 [[docs/checkpoints/CP-2026-12-01-46]]: validadores de PNG/manifesto, 29 verificações JS e 9 Python com dados sintéticos aprovadas. Risco de ZIP editável sem godot/data registrado. Nenhuma geração ou alteração do runtime. Missão CP-44 permanece vigente.
+
+
+## CP-47 | Referência de mercado animal
+[[docs/checkpoints/CP-2026-12-01-47]]: `tools/reference_animal_market_m06.mjs`, reserva/entrega/cancelamento com 35 verificações V8 aprovadas. Modelo isolado, sem integração Godot, sem gasto. Missão M06 CP-44 vigente.
