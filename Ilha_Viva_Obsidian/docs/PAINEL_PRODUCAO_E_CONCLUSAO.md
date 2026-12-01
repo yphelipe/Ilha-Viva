@@ -1,0 +1,32 @@
+# Painel de produção e conclusão | revisão CP-55 (12ddd8b)
+Data: 2026-12-01. Auditoria de planejamento ChatGPT; não confundir com numeração de checkpoints do Claude. Fonte: branch claude/ilha-viva-m04-continuidade-jfymjf, commit 12ddd8b885faef1dfecd4a42aeb175e72dd172cd. Nenhum commit novo desde essa revisão; sessão interrompida por limite segundo usuário, trabalho local desconhecido. 
+## Fontes verificadas no commit
+CHECKPOINT_CONTINUIDADE.md (CP-55), RELATORIO_PIXELLAB_M06.md, SUBSTITUICAO_ARTE_PIXELLAB.md, ACOES_PROTAGONISTA_M06.md, PROGRESSAO_M06.md, INTERIOR_CASA_M06.md, ROTEIRO_MESTRE_GODOT.md; godot/design/appearance_catalog.json; godot/scripts/sim/campaign.gd; .github/workflows/godot-native.yml. Roteiro mestre conserva estados M05 e afirmações antigas de promoção; CP-55 e relatórios específicos prevalecem. Testes existentes e resultados descritos não equivalem a execução nova nesta auditoria.
+## Estimativa ponderada de uma primeira versão de lançamento
+Proposta de escopo: região inicial Vale do Amieiro com ciclo rural, sobrevivência e exploração, ambiente visual coerente 100% PixelLab, personagens personalizáveis e ações naturais, fauna e ecologia autônomas, casa/instalações funcionais, comunidade inicial e comércio, interface/áudio, APK estável. Preservar visão continental, seis corpos, expansões e vida social aprofundada; não declarar concluídos nem retirar do backlog. Não estimar percentual do mundo ilimitado. Não é data prevista, horas restantes, contagem de arquivos, nem medição de CI. Pesos de importância propostos; escala 0 = não demonstrado; 25 = fundação/parte; 50 = núcleo integrado, lacunas relevantes; 75 = núcleo substancial e testado no escopo, falta validação/expansão; 100 = escopo fechado e aceito, inclusive teste físico quando aplicável. Pontuação ponderada peso × estado / 100.
+| Frente | Peso | Estado (%) | Pontos | Evidência / lacuna |
+|---|---:|---:|---:|---|
+| Engine e persistência | 10 | 75 | 7.50 | Godot nativo, saves versionados; aparelho físico e slots |
+| Ecologia, clima, água, solo | 12 | 75 | 9.00 | M04/M05, conservação e fenologia; calibração e IA mais profunda |
+| Agricultura, pecuária, sobrevivência | 12 | 50 | 6.00 | campanha, quatro culturas, galinha e necessidades; canteiros, criação diversificada, conservação/processamento |
+| Economia e progressão | 8 | 50 | 4.00 | compra/venda, seis habilidades cadastradas (pesca inativa), 15 metas; balancear, mercado regional |
+| Construções e interiores | 8 | 50 | 4.00 | reparos, casa e quatro móveis; demais interiores e estados visuais |
+| Protagonistas e ações | 10 | 50 | 5.00 | dois corpos animados, pegar; cabelos/chapéus/roupas pendentes, ferramentas e sono/nado |
+| Fauna e animação | 10 | 50 | 5.00 | sete espécies no núcleo, raposa/vaca PixelLab candidatas, outras cinco antigas; comportamentos e arte |
+| Mapa e arte ambiental | 10 | 25 | 2.50 | mapa inicial existente, arte ambiental antiga, chunks/biomas pendentes |
+| Moradores e comunidade | 7 | 0 | 0.00 | sem implementação demonstrada de NPCs sociais |
+| Interface e áudio | 5 | 25 | 1.25 | menus/HUD touch; polimento, som e acessibilidade pendentes |
+| Exploração, pesca e água jogável | 4 | 25 | 1.00 | exploração local e água modelada; pesca/nado inativos |
+| QA e distribuição | 4 | 25 | 1.00 | pipeline e APK de teste; revisão visual, S23, ZIP limpo, release |
+| TOTAL | 100 | | 46.25 | aproximadamente 45–50% do escopo inicial proposto, julgamento qualitativo |
+Estágio: alfa em produção, não beta, não lançamento. Nenhuma frente recebeu 100 por falta de gate de entrega. Atualizar apenas com evidência verificável e manter pesos fixos até alteração explícita de escopo; não inflar estimativa por imagens geradas ou commits. 
+## Orçamento
+Publicado: 106/2000 gastos, saldo 1894, reserva 300, piloto 106/106, lote 400 bloqueado. Último prompt enviado pelo usuário prevê até 16 adicionais exclusivamente para personalização, teto 122 (confirmar registro e execução local, não duplicar); saldo mínimo projetado 1878 se consumidos, dos quais 1578 utilizáveis fora da reserva. Saldo real deve ser consultado pelo Claude. Não inferir gasto local. Fauna permanece congelada neste piloto. 
+## Próximas entregas em ordem
+A. Retomar sessão interrompida: reconciliar jobs, HEAD/working tree, ledger, saldo real, autorização anterior. Não duplicar. Fechar roupa rural masculina/feminina, chapéu de palha equipável, cabelo curto/raspado/cacheado ou outra alternativa de silhueta distinta; manter visual atual opcional. Mostrar em cena e movimento; cabelo e chapéu sincronizados, teste de save, não prometer quantidade que exceda 16. Corrigir passada masculina (residual 1,66× tolerância) e pose norte feminina por pós-processo se viável.
+B. Fechar ciclo rural jogável e integração existente sem gastar: ninho/cocho já gerados, canteiro/enxada, coleta/derrubada com efeitos no ecossistema, validar dormir/colher/comprar/alimentar/vender/reinvestir/salvar; preparar eventos sincronizados e ações reais, sem misturar arte antiga. Relatório de lacunas e custo de clipes. Pesca/nado mecânicos em preparação, não chamar completos. 
+C. Próxima autorização artística separada após evidências: paisagem, casa/galinheiro e estados visuais de reforma, ferramentas, cinco animais antigos, interiores; estimar custos por ativo aprovado e integrado, comparar técnicas, sem abrir 400 automaticamente. Não ficar refinando protagonista indefinidamente. 
+D. Conteúdo e polimento: comunidade inicial/loja/rotinas, processamento, produção diversificada, exploração, interface, áudio; expansão regional e sistemas sociais aprofundados conforme dependência e orçamento. Preservar sandbox sem final obrigatório.
+E. Gate lançamento: teste físico Android S23 (controle touch, sessão prolongada, FPS/memória, saves, ciclo rural), pacote reproduzível em pasta limpa, arte consistente e 100% PixelLab, regressão, release. Workflow ainda usa nomes M05 e exclui godot/data/*; confirmar reconstrução do ZIP ou corrigir. 
+## Regras de eficiência
+Registre para cada lote: ativo necessário, custo previsto/real, candidato integrado, pendência, evidência, teste, aceite humano. Não gerar só por consumir saldo. Se falhar duas vezes com mesma abordagem, interromper e mudar método; validar primeira variante estática e arquitetura modular antes de produção em massa. Trabalhar em outras frentes quando arte bloqueada. Sem autorização extra nesta auditoria. 
