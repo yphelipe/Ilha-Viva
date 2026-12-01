@@ -48,3 +48,7 @@ Sequência de integração é proposta técnica, ajustável mediante decisão re
 
 ## M06 | Substituição total por PixelLab (ordem P0→P4)
 P0 protagonista/raposa/vaca concluídos e promovidos; galinha, galo, coelho, esquilo, cardeal aguardam lote 1. P1 casa/galinheiro/depósito/celeiro/interiores; P2 móveis, cercas, portões, ferramentas, cochos, ninhos; P3 terreno, vegetação, água, árvores, flores, caminhos; P4 novos biomas e animais. Estado detalhado: `SUBSTITUICAO_ARTE_PIXELLAB.md`. Aprovação do usuário necessária antes do lote 1 (≤400).
+
+
+## M06 rodada 2
+Ordem mantida (P0→P4). Antes de abrir o lote 1: o usuário aprova visualmente (ou rejeita) protagonista v2, raposa e vaca na cena real (`qa/m06/evidencias/`). Em seguida: galinha/galo/coelho/esquilo/cardeal com a receita validada, construções/interiores, mobiliário na régua, vegetação e terreno.

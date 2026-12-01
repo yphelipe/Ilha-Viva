@@ -1,15 +1,15 @@
 {
  "source": "fox/v3a_cat_walk_south",
- "scale": 0.6,
+ "scale": 0.4717,
  "mirror_west": false,
  "files": {
-  "south_00.png": "0e244f38bf99e38ad760a29577bf51b39a199021637a837af0fa1089891adf20",
-  "south_01.png": "ecb4185a6a602e5d34cd037cbd21769d87d4b71d0ac6fb7446cc196bacd69ad7",
-  "south_02.png": "ba9328d63cdadb300647f92776b7e89ba975b7aa480e53287a2f126579149b93",
-  "south_03.png": "d764e2c049b416615ab798998ffddd32fb0cec6508db6d3644a3f89163e4ccae",
-  "south_04.png": "43f8ba3f69f3d4da440a8e6ec6896376bc399c504f512a88e2bcc987094d6eac",
-  "south_05.png": "0e66bb8c7e1e718993037c8e033e801602bb94ced462b15ae7d7ec403fd6fc55",
-  "south_06.png": "6f4a20a282bcaafe2d27dc4c945cc4a8abfa56a0a6665d448db7d6b1d12f120a",
-  "south_07.png": "61a463621f919ed82f650982d4accfb2c60b39478869a6ce4d1f38cfa3fdd0de"
+  "south_00.png": "8f4edecf74ffad594a80e63f24e59219064aed67d3b2f4dd41b6d2d695f8a9ab",
+  "south_01.png": "d359c224a4ff18146b2fc278416b4f138607547573623b9acfef990fc740e751",
+  "south_02.png": "e3e6b62240e433dd108e1dc2ad2ddab5b952e6e27b535a3bc2d32825e1665eac",
+  "south_03.png": "653abb93f5d8f143348250e099be14b61cba7745c900579a5538df602d192bc9",
+  "south_04.png": "99c12c069204d0e0881b0bfa347b6814c771efdc848a036deaf16cfad0a59aa0",
+  "south_05.png": "f12e4bda380552e606d45687ad2321665ab615b47b481f59e23ef9e82d39edda",
+  "south_06.png": "1c0e1cd6f087a05aa446b53480929a0d6f087b0b63b61eaebf00384c3eafa62d",
+  "south_07.png": "a6104d58469805ceb61bd1242e57a875db4f7c053e15b7bac0a2ef4b8c2a5453"
  }
 }

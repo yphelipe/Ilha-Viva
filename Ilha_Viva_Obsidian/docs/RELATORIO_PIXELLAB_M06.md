@@ -2,15 +2,15 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1926** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **74** de 100 gerações. Tetos do piloto: fauna 70 / protagonista 12 / construções 8 / móveis e objetos 10 (o protagonista foi incluído por diretriz do usuário em 2026-12-01, sem aumentar o total de 100). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
+Saldo real consultado em `GET /v2/balance`: **1915** gerações restantes de 2000 (ciclo Tier 1).
+Gasto do piloto: **85** de 100 gerações. Tetos do piloto (total 100): fauna 70 / protagonista 21 / construções 3 / móveis e objetos 6 (protagonista incluído por diretriz do usuário em 2026-12-01; teto reequilibrado com construções e móveis, já gastos). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
-| fauna | 59 | 70 |
-| buildings | 3 | 8 |
-| furniture_objects | 3 | 10 |
-| characters | 9 | 12 |
+| fauna | 62 | 70 |
+| buildings | 3 | 3 |
+| furniture_objects | 3 | 6 |
+| characters | 17 | 21 |
 
 ## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
 
@@ -37,15 +37,15 @@ Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_
 | fox/run8 | rejeitada | 4 | corrida da raposa cinza (substituída) |
 | fox/idle | rejeitada | 4 | idle da raposa cinza (substituída) |
 | fox/walk_south_pm | rejeitada | 1 | vista frontal da raposa cinza (substituída) |
-| fox/fox_v3a | PROMOVIDA | 2 | raposa ruiva 48 px (create-character-v3, 8 direções): base aprovada na direção de arte |
+| fox/fox_v3a | candidata ativa | 2 | raposa ruiva 48 px (create-character-v3, 8 direções): base aprovada na direção de arte |
 | fox/fox_v3b | alternativa | 2 | variante cinza e ferrugem; guardada para eventual segunda espécie |
 | fox/fox_cat4 | rejeitada | 1 | esqueleto de gato sem referência: perdeu a identidade |
 | fox/v3a_walk | rejeitada | 2 | marcha por texto: cauda instável e corpo 3/4 |
-| fox/v3a_cat | PROMOVIDA | 1 | esqueleto de gato com as vistas leste/sul da v3a como referência |
-| fox/v3a_cat_walk8 | PROMOVIDA | 2 | marcha: leste usada; oeste espelhado (oeste gerado foi rejeitado) |
-| fox/v3a_cat_run8 | PROMOVIDA | 1 | corrida/galope leste (oeste espelhado) |
-| fox/v3a_cat_idle | PROMOVIDA | 1 | parada leste (oeste espelhado) |
-| fox/v3a_cat_walk_south | PROMOVIDA | 1 | marcha frontal por texto |
+| fox/v3a_cat | candidata ativa | 1 | esqueleto de gato com as vistas leste/sul da v3a como referência |
+| fox/v3a_cat_walk8 | candidata ativa | 2 | marcha: leste usada; oeste espelhado (oeste gerado foi rejeitado) |
+| fox/v3a_cat_run8 | candidata ativa | 1 | corrida/galope leste (oeste espelhado) |
+| fox/v3a_cat_idle | candidata ativa | 1 | parada leste (oeste espelhado) |
+| fox/v3a_cat_walk_south | candidata ativa | 1 | marcha frontal por texto |
 | fox/v3a_cat_walk8n | rejeitada | 1 | vista de costas fica ereta (suricato); norte usa o perfil |
 | fox/s32_v3 | rejeitada | 3 | tentativa em 32 px: pose ereta; escala é resolvida no pós-processo |
 | fox/s32_walk8 | rejeitada | 1 | derivada da tentativa 32 px |
@@ -57,12 +57,19 @@ Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_
 | cow/rest_idle | rejeitada | 3 | idle da primeira vaca |
 | cow/eating | rejeitada | 2 | pose incorreta |
 | cow/sleep_cycle | rejeitada | 2 | não lê como vaca deitada |
-| cow/v3_64 | PROMOVIDA | 2 | vaca Jersey 64 px (create-character-v3, 8 direções) |
-| cow/v3_horse | PROMOVIDA | 1 | esqueleto de cavalo com referências da v3 |
-| cow/v3_walk8 | PROMOVIDA | 1 | marcha leste (oeste espelhado); passa no teste de deslizamento |
-| hero/char_v1 | PROMOVIDA | 1 | protagonista (manequim 4 direções) |
-| hero/walk8 | PROMOVIDA | 4 | caminhada 4 direções, 8 quadros |
-| hero/run8 | PROMOVIDA | 4 | corrida 4 direções, 8 quadros |
+| cow/v3_64 | candidata ativa | 2 | vaca Jersey 64 px (create-character-v3, 8 direções) |
+| cow/v3_horse | candidata ativa | 1 | esqueleto de cavalo com referências da v3 |
+| cow/v3_walk8 | candidata ativa | 1 | marcha leste (oeste espelhado); passa no teste de deslizamento |
+| hero/char_v1 | rejeitada | 1 | protagonista v1: estreito (11-14 px de largura), proporção incompatível com o cenário |
+| hero/walk8 | rejeitada | 4 | caminhada do protagonista v1 |
+| hero/run8 | rejeitada | 4 | corrida do protagonista v1 |
+| hero/herov2_a | candidata ativa | 1 | protagonista v2: proporções largas pela API (cabeça 1,25 / ombros 1,45 / quadril 1,3); base do corpo masculino médio |
+| hero/herov2_b | alternativa | 1 | variante 'heroic' com barba; guardada para futuro modelo |
+| hero/v2_walk8 | candidata ativa | 3 | caminhada leste/sul/norte (oeste espelhado) |
+| hero/v2_run8 | candidata ativa | 3 | corrida leste/sul/norte (oeste espelhado) |
+| fox/v3a_walk_north | candidata ativa | 1 | marcha de costas (texto), substitui o perfil usado no norte |
+| cow/v3_walk_south | candidata ativa | 1 | marcha de frente (texto) |
+| cow/v3_walk_north | candidata ativa | 1 | marcha de costas (texto) |
 | hen/char_v1 | candidata | 2 | galinha 8 direções sem esqueleto (a refazer com o pipeline da raposa quando o lote 1 for liberado) |
 | hen/walk_pm | candidata | 2 | marcha E/O; deslizamento 2,18 px > 2,00 (dispensa declarada no teste); não promovida |
 | hen/walk_pm2 | rejeitada | 2 | 2ª tentativa paga: deslizamento 3,2 px |

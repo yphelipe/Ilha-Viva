@@ -1,0 +1,9 @@
+{
+ "character_id": "016344c3-524b-41f9-ad6a-07f00eda36f4",
+ "sha256": {
+  "south.png": "e90af0b41fb91dc5e2cef6e4baed3b6647ce323b7b7b60b48de90ee52cd19ec9",
+  "west.png": "8746d0ffefd8eaf9cb8ce987fe90135b0f735416fbda01c175294f5ddd5bbc7e",
+  "east.png": "72d31bcb72a3cf2b45db0ae3b09ee7346a6f023754729b6c9a7937ee4a759d11",
+  "north.png": "f2bb32458bd203219323940a1fac5645421c8736e1f5083f1835041844aa00d8"
+ }
+}

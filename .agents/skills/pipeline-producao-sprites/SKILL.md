@@ -38,3 +38,14 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 ## Aprendizado CP-37 (Godot M05)
 - Sem gerador externo gratuito, usar pipeline procedural reproduzível (`tools/animal_rig.py`, `tools/world_art.py`) e registrar manifesto; PixelLab (1 geração) e Higgsfield (0,55 crédito) ficaram sem uso.
 - O manifesto do rig guarda pés por quadro para testes automáticos de deslizamento.
+
+
+## Lições comprovadas no M06 (PixelLab, 2026-12-01)
+- **Receita de animal que funcionou (raposa, vaca):** `create-character-v3` sem esqueleto (48–64 px, 8 direções) dá a arte-base profissional; depois `create-character-with-4-directions` com o esqueleto mais próximo (gato para raposa, cavalo para vaca) passando as vistas leste/sul da base em `directions`; animações por template (leste) e vistas frontal/dorsal por `pixminimax` (texto, 1 geração/direção). Custo medido: 6–10 gerações por animal. Gerar direto pelo esqueleto com paleta forçada produziu "cão acinzentado".
+- **Oeste = espelho do leste** (grátis); vistas ruins (template norte = animal ereto/sentado) viram geração por texto, nunca perfil lateral.
+- **Escala não se resolve regerando:** definir alvo em px na referência única (`godot/design/escala_referencia_m06.json`) e reduzir no pós-processo (`tools/pixellab_post.py`: redução por caixa pré-multiplicada, ajuste à paleta própria, troca de matiz azul/violeta fora do modelo). 32 px nativo piora a pose; gerar maior e reduzir.
+- **Humanoide estreito:** usar `proportions` custom da API (cabeça 1,25 / ombros 1,45 / quadril 1,3), não esticar sprite.
+- **Marcha:** medir D no quadro escalado é ruidoso (±50%); calibrar D replicando o rastreador do teste (`tools/calibra_passada.py`) e limitar cadência (6 ciclos/s). Vistas frontal/dorsal não têm rastreador de pés: deslizamento só reportado.
+- **Recolorização:** máscara de material por quadro (classe de cor + posição + filtro de vizinhança) preserva o sombreamento; pixels isolados viram manchas sem o filtro.
+- **API:** `GET /characters/{id}/zip` entrega as rotações (o host de armazenamento é bloqueado pelo proxy); `/map-objects` com `init_image` forte copia a arte aprovada.
+- **Armadilha de padrão:** conferir sempre o conjunto de arte padrão do projeto (`ilhaviva/animal_art`); estava em `rig` (procedural rejeitado).

@@ -201,7 +201,78 @@ static func run_campaign(world: Node2D,folder: String) -> bool:
 		_place(world,bed+Vector2(-24,16))
 		if not await save_view(world,folder+"/c10_interior_casa_cama.png"):
 			return false
+	# appearance editor + the six presets on the real hero (zoomed)
+	const Appearance=preload("res://scripts/sim/appearance.gd")
+	_place(world,spawn)
+	world.menu.draft=Appearance.from_preset("M3")
+	world.menu.toggle(true)
+	world.menu._tab("look")
+	await tree.process_frame
+	await tree.process_frame
+	if not await save_view(world,folder+"/c11_menu_aparencia.png"):
+		return false
+	world.menu.draft={}
+	world.menu.toggle(false)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	for pid in Appearance.preset_ids():
+		world.sim.state.appearance=Appearance.from_preset(pid)
+		world.apply_appearance()
+		_place(world,spawn)
+		cam.zoom=Vector2(4.0,4.0)
+		cam.force_update_scroll()
+		cam.reset_smoothing()
+		for i in range(4):
+			await tree.process_frame
+		if not await save_view(world,folder+"/preset_%s.png" % pid):
+			return false
+	cam.zoom=z0
+	world.sim.state.appearance=Appearance.from_preset("M2")
+	world.apply_appearance()
 	world.hero.position=spawn
+	return true
+
+## Scale comparison in the real scene: hero + animals in one row at the same point, candidates vs old art
+## (toggle_art), at game zoom and at 3x. Run: godot --path godot -- --escala --capture-dir=<dir>
+static func run_escala(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var base: Vector2=Vector2(790,440)
+	var order: Array=["cow","fox","hen","rooster","rabbit","squirrel"]
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	for pass_i in range(2):
+		var tag: String="pixellab" if pass_i==0 else "antiga"
+		world.hero.position=base
+		var x: float=base.x+26.0
+		for kind in order:
+			for a in world.fauna:
+				if is_instance_valid(a) and a.kind==kind:
+					a.paused=true
+					a.visible=true
+					a.position=Vector2(x,base.y+2.0)
+					a.face="e"
+					break
+			x+=34.0 if kind=="cow" else 24.0
+		_place(world,base+Vector2(70,-6))
+		for i in range(6):
+			await tree.process_frame
+		if not await save_view(world,folder+"/esc_%s_jogo.png" % tag):
+			return false
+		var z0: Vector2=cam.zoom
+		cam.zoom=Vector2(3.4,3.4)
+		cam.force_update_scroll()
+		cam.reset_smoothing()
+		for i in range(6):
+			await tree.process_frame
+		if not await save_view(world,folder+"/esc_%s_zoom.png" % tag):
+			return false
+		cam.zoom=z0
+		if pass_i==0:
+			world.toggle_art()
+			_pause(world,true)
+	world.toggle_art()
 	return true
 
 ## ~24 s scripted demo for Movie Maker (--write-movie): walk, garden, dusk,

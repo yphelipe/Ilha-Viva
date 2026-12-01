@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 
 export function auditBudget(ledger, request=null){
   const caps={fauna:650,terrain_flora:350,buildings:250,characters:250,furniture_objects:150,ui:50,reserve:300};
-  const pilot={fauna:70,buildings:8,furniture_objects:10,characters:12}; // diretriz do usuario 2026-12-01: protagonista entra no P0; teto total do piloto continua 100
+  const pilot={fauna:70,buildings:3,furniture_objects:6,characters:21}; // diretriz do usuario 2026-12-01: protagonista no P0; reequilibrio M06 (construcoes/moveis ja gastos 3+3): teto total do piloto continua 100
   const lot1={fauna:225,terrain_flora:75,buildings:60,furniture_objects:40};
   const errors=[],blocks=[],ids=new Set(),jobs=new Set();
   const used={pilot:0,lot1:0},byCategory={},byPhase={pilot:{},lot1:{}};

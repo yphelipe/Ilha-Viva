@@ -577,3 +577,7 @@ Decisão do usuário: proteger propriedade e afastar fauna por prevenção, barr
 
 ## Direção de arte final (M06)
 Identidade única PixelLab: base em `create-character-v3` (8 direções), animação por esqueleto com referências, escala de cena no pós-processo, oeste espelhado do leste, vistas ruins substituídas por perfil. Arte antiga somente como fallback temporário durante a transição.
+
+
+## Escala e personalização (M06)
+Régua única de 20,6 px por metro (`ESCALA_REFERENCIA_M06.md`). Protagonista personalizável (3 corpos masculinos + 3 femininos, cabelo, pele, roupas, acessórios) por perfil versionado e catálogo data-driven; aparência é só visual e nunca altera mecânicas. Corpos e peças sem arte usam substituto reversível até serem gerados e aprovados.

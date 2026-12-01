@@ -25,6 +25,7 @@ F = {"fox": {"walk": 3.2, "run": 4.6}, "cow": {"walk": 2.0}, "rabbit": {"walk": 
      "rooster": {"walk": 3.0}, "squirrel": {"walk": 3.8}, "cardinal": {"walk": 4.2}}
 
 
+CAD_MAX = 6.0
 CFG_OVERRIDE = {}
 
 
@@ -61,6 +62,12 @@ def bands(kind, gaits):
         lo = 0.0 if i == 0 else (nominal[names[i - 1]] + nominal[g]) / 2
         hi = (nominal[g] + nominal[names[i + 1]]) / 2 if i + 1 < len(names) else nominal[g] * (2.0 if len(names) == 1 else 1.7)
         gaits[g]["vmin"], gaits[g]["vmax"] = round(lo, 1), round(hi, 1)
+    # limite de cadência: a marcha não pode passar de CAD_MAX ciclos/s; o excedente passa para a marcha seguinte
+    for i, g in enumerate(names[:-1]):
+        cap = CAD_MAX * gaits[g]["D"]
+        if gaits[g]["vmax"] > cap:
+            gaits[g]["vmax"] = round(cap, 1)
+            gaits[names[i + 1]]["vmin"] = round(cap, 1)
 
 
 def build_set(name, species):
@@ -74,13 +81,13 @@ def build_set(name, species):
         sample = Image.open(spec["gaits"][next(iter(spec["gaits"]))]["e"][0]).convert("RGBA")
         w, h = sample.size
         entry = {"cell": [w, h], "anchor": [w / 2.0, h - 2], "anchors": {}, "gaits": {}, "clips": {}, "dirs": spec["dirs"], **PHYS[kind]}
-        all_floor = 0
+        floors = {}      # linha de chão por direção (as vistas podem ter tamanhos de quadro diferentes)
         for g, gs in spec["gaits"].items():
             for d, files in gs.items():
                 for f in files:
                     im = Image.open(f).convert("RGBA")
-                    all_floor = max(all_floor, feet_clusters(im, 3)[1])
-        floor = all_floor
+                    floors[d] = max(floors.get(d, 0), feet_clusters(im, 3)[1])
+        floor = floors.get("e", max(floors.values()))
         entry["anchor"] = [w / 2.0, float(floor + 1)]
         for g, gs in spec["gaits"].items():
             gm = measure(gs["e"])
@@ -94,7 +101,7 @@ def build_set(name, species):
                 frames = []
                 m_d = measure(files)
                 delta = (m_d["delta_px_per_frame"] if m_d else 1.5)
-                feet = gait_feet(files, floor, delta)
+                feet = gait_feet(files, floors[d], delta)
                 for i, f in enumerate(files):
                     p = dest / f"{g}_{d}_{i:02}.png"
                     shutil.copy2(f, p)
@@ -107,7 +114,7 @@ def build_set(name, species):
             for i, f in enumerate(cd):
                 p = dest / f"{cname}_{i:02}.png"
                 shutil.copy2(f, p)
-                frames.append({"file": f"animal_{name}/{kind}/{p.name}", "feet": feet_info(f, floor)})
+                frames.append({"file": f"animal_{name}/{kind}/{p.name}", "feet": feet_info(f, floors.get({"w": "w", "s": "s", "n": "n"}.get(cname.rsplit("_", 1)[-1] if "_" in cname else "e", "e"), floor))})
             entry["clips"][cname] = frames
         # per-direction horizontal centre: mean alpha centroid over the first gait cycle
         for d in spec["dirs"]:
@@ -119,7 +126,7 @@ def build_set(name, species):
                 tot = sum(a[x, y] for y in range(im.height) for x in range(im.width))
                 if tot:
                     xs.append(sum(x * a[x, y] for y in range(im.height) for x in range(im.width)) / tot)
-            entry["anchors"][d] = [round(sum(xs) / len(xs), 2) if xs else w / 2.0, float(floor + 1)]
+            entry["anchors"][d] = [round(sum(xs) / len(xs), 2) if xs else w / 2.0, float(floors.get(d, floor) + 1)]
         out["species"][kind] = entry
     (DATA / f"animal_{name}.json").write_text(json.dumps(out, indent=1))
     return out
@@ -148,7 +155,7 @@ def pixellab(cfg):
         # derived sets: {"post": {name: {src, scale, dirs, mirror_west, drop_first, blue_to}}}; resolved before globbing
         for name, o in c.get("post", {}).items():
             post.process(kind, o["src"], name, o.get("scale", 1.0), tuple(o.get("dirs", ["east"])), o.get("mirror_west", False),
-                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"))
+                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"))
         gaits, clips = {}, {}
         for g, adir in c["gaits"].items():
             gaits[g] = {}

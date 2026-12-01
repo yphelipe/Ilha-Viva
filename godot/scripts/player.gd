@@ -5,6 +5,8 @@ var images: Dictionary
 var touch_control: Control
 var frames: Dictionary = {}
 var sprite: Sprite2D
+var shadow: Sprite2D
+var tint_frames: Dictionary={}   # recolored PixelLab frames (appearance profile) that override the base textures
 var dir: String = "down"
 var gait: float = 0.0
 var assets_ok: bool = true
@@ -19,6 +21,19 @@ func _ready() -> void:
 	circle.radius = 2.5
 	collision.shape = circle
 	add_child(collision)
+	# contact shadow under the feet (soft ellipse, scales with the figure; sits below the sprite)
+	var sh_img := Image.create(24,10,false,Image.FORMAT_RGBA8)
+	for y in range(10):
+		for x in range(24):
+			var d: float = pow((x-11.5)/12.0,2)+pow((y-4.5)/5.0,2)
+			sh_img.set_pixel(x,y,Color(0.05,0.07,0.04,clampf(0.34*(1.0-d),0.0,0.34)))
+	shadow = Sprite2D.new()
+	shadow.texture = ImageTexture.create_from_image(sh_img)
+	shadow.centered = true
+	shadow.position = Vector2(0,0)
+	shadow.z_index = -1
+	shadow.scale = Vector2(0.85,0.7)
+	add_child(shadow)
 	sprite = Sprite2D.new()
 	sprite.centered = false
 	add_child(sprite)
@@ -28,12 +43,30 @@ func _ready() -> void:
 			frames[id]=t
 		else:
 			assets_ok=false
+	for id in tint_frames:
+		frames[id]=tint_frames[id]
 	for action in atlas:
 		for direction in atlas[action]:
 			for f in atlas[action][direction]:
 				if not frames.has(f.id):
 					assets_ok=false
 	_set_frame("idle",0)
+
+func set_tint(new_tint: Dictionary) -> void:
+	tint_frames=new_tint
+	reload_art(atlas,images)       # restores the base textures first, then applies the recolored ones (identity -> original art)
+
+func reload_art(new_atlas: Dictionary,new_images: Dictionary) -> void:
+	atlas=new_atlas
+	images=new_images
+	frames.clear()
+	for id in images:
+		var t = load("res://data/"+images[id])
+		if t is Texture2D:
+			frames[id]=t
+	for id in tint_frames:
+		frames[id]=tint_frames[id]
+	_set_frame("idle" if velocity.length()<0.5 else ("run" if running else "walk"),int(gait))
 
 func _physics_process(delta: float) -> void:
 	var input = Input.get_vector("ui_left","ui_right","ui_up","ui_down")

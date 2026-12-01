@@ -15,6 +15,7 @@ const Climate = preload("res://scripts/sim/climate.gd")
 const Save = preload("res://scripts/sim/save_store.gd")
 const Decor = preload("res://scripts/world_decor.gd")
 const RigDb = preload("res://scripts/sim/rig_db.gd")
+const Appearance = preload("res://scripts/sim/appearance.gd")
 const CampScene = preload("res://scripts/campaign_scene.gd")
 const CampMenu = preload("res://scripts/campaign_menu.gd")
 const SPEEDS = [1.0,10.0,60.0]
@@ -163,18 +164,9 @@ func _ready() -> void:
 	hero = CharacterBody2D.new()
 	hero.name = "Player"
 	hero.set_script(PlayerScript)
-	var hero_atlas: Dictionary=data["hero_atlas"]
-	var hero_images: Dictionary=data["hero_images"]
-	if RigDb.promoted_set("hero")=="pixellab" and RigDb.explicit_set()!="approved" and FileAccess.file_exists("res://data/hero_pixellab.json"):
-		var hp=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_pixellab.json"))
-		if hp is Dictionary:
-			hero_atlas=hero_atlas.duplicate(true)
-			hero_images=hero_images.duplicate(true)
-			for action in hp.atlas:
-				hero_atlas[action]=hp.atlas[action]
-			hero_images.merge(hp.images,true)
-	hero.set("atlas",hero_atlas)
-	hero.set("images",hero_images)
+	var art=_hero_art()
+	hero.set("atlas",art[0])
+	hero.set("images",art[1])
 	hero.position = Vector2(data.player.x,data.player.y)
 	actors.add_child(hero)
 	shade = CanvasModulate.new()
@@ -197,6 +189,7 @@ func _ready() -> void:
 	decor.setup(self)
 	_build_ui()
 	_start_world()
+	apply_appearance()
 	_update_room()
 	if smoke:
 		_smoke.call_deferred()
@@ -206,6 +199,67 @@ func _ready() -> void:
 				_capture.call_deferred(arg.trim_prefix("--capture-dir="))
 			elif arg=="--video":
 				_video.call_deferred()
+
+## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
+## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
+func _hero_art() -> Array:
+	var hero_atlas: Dictionary=data["hero_atlas"]
+	var hero_images: Dictionary=data["hero_images"]
+	if RigDb.promoted_set("hero")=="pixellab" and RigDb.explicit_set()!="approved" and FileAccess.file_exists("res://data/hero_pixellab.json"):
+		var hp=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_pixellab.json"))
+		if hp is Dictionary:
+			hero_atlas=hero_atlas.duplicate(true)
+			hero_images=hero_images.duplicate(true)
+			for action in hp.atlas:
+				hero_atlas[action]=hp.atlas[action]
+			hero_images.merge(hp.images,true)
+	return [hero_atlas,hero_images]
+
+var hero_pl: Dictionary={}
+
+func _hero_pl() -> Dictionary:
+	if hero_pl.is_empty() and FileAccess.file_exists("res://data/hero_pixellab.json"):
+		var hp=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_pixellab.json"))
+		if hp is Dictionary:
+			hero_pl=hp
+	return hero_pl
+
+## Recolored hero frames for a profile ({} when the art needs no recoloring or the old art is active).
+func tint_frames_for(profile: Dictionary,only: Array=[]) -> Dictionary:
+	var out: Dictionary={}
+	var hp: Dictionary=_hero_pl()
+	if hp.is_empty() or RigDb.explicit_set()=="approved" or RigDb.promoted_set("hero")!="pixellab":
+		return out
+	var table: Dictionary=Appearance.recolor_table(profile)
+	if Appearance.is_identity(table,hp.materials):
+		return out
+	for fid in hp.images:
+		if not only.is_empty() and not only.has(fid):
+			continue
+		var t=load("res://data/"+hp.images[fid])
+		var m=load("res://data/"+hp.masks[fid])
+		if t is Texture2D and m is Texture2D:
+			out[fid]=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),hp.materials,table))
+	return out
+
+func apply_appearance() -> void:
+	var prof: Dictionary=Appearance.ensure(sim.state)
+	hero.call("set_tint",tint_frames_for(prof))
+
+## Reversible A/B of the art (candidates x old art) without restarting: hero + animals are rebuilt.
+func toggle_art() -> String:
+	RigDb.override_set="" if RigDb.override_set=="approved" else "approved"
+	var art=_hero_art()
+	hero.call("reload_art",art[0],art[1])
+	apply_appearance()
+	_rebuild_fauna()
+	var label: String="arte antiga" if RigDb.override_set=="approved" else "candidatas PixelLab"
+	_say("Arte ativa: "+label+".")
+	return label
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F8:
+		toggle_art()
 
 func garden_cells() -> Array:
 	var out: Array=[]
@@ -788,7 +842,9 @@ func _smoke() -> void:
 
 func _capture(folder: String) -> void:
 	var ok: bool
-	if camps!=null:
+	if "--escala" in OS.get_cmdline_user_args():
+		ok=await Capture.run_escala(self,folder)
+	elif camps!=null:
 		ok=await Capture.run_campaign(self,folder)
 	else:
 		ok=await Capture.run(self,folder)

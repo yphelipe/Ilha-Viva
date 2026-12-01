@@ -43,8 +43,27 @@ def _remap_blue(im, to):
     return Image.fromarray(a, "RGBA")
 
 
-def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None):
+def native_len(kind, src_sub, d="east"):
+    ws = []
+    for f in sorted((ART / kind / src_sub).glob(f"{d}_*.png")):
+        b = Image.open(f).convert("RGBA").getchannel("A").point(lambda a: 255 if a > 127 else 0).getbbox()
+        ws.append(b[2] - b[0])
+    ws.sort()
+    return ws[len(ws) // 2]
+
+
+def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None, target_len=None, target_h=None):
     src = ART / kind / src_sub
+    if target_len:
+        scale = round(target_len / native_len(kind, src_sub), 4)
+    if target_h:
+        hs = []
+        for d0 in dirs:
+            for f in sorted(src.glob(f"{d0}_*.png")):
+                b = Image.open(f).convert("RGBA").getchannel("A").point(lambda a: 255 if a > 127 else 0).getbbox()
+                hs.append(b[3] - b[1])
+        hs.sort()
+        scale = round(target_h / hs[len(hs) // 2], 4)
     dst = ART / kind / "_post" / name
     if dst.exists():
         shutil.rmtree(dst)

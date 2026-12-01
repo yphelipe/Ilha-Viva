@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1927.0,
- "balance_verified_at": "2026-12-01T18:11:25.765481+00:00",
+ "balance_verified": 1916.0,
+ "balance_verified_at": "2026-12-01T18:53:32.815736+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -1056,6 +1056,161 @@
    ],
    "actual": 1.0,
    "balance_after": 1926.0
+  },
+  {
+   "id": "herov2_a",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-with-4-directions",
+   "note": "protagonista v2 herov2_a",
+   "balance_before": 1926.0,
+   "created": "2026-12-01T18:47:36.122638+00:00",
+   "job_id": "97a6f0ab-d88d-48e6-a462-e2053b316837",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1925.0
+  },
+  {
+   "id": "herov2_b",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-with-4-directions",
+   "note": "protagonista v2 herov2_b",
+   "balance_before": 1925.0,
+   "created": "2026-12-01T18:48:02.104779+00:00",
+   "job_id": "4079765c-5780-464f-a185-06417f690df5",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1924.0
+  },
+  {
+   "id": "herov2_walk8_v1",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 4,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "protagonista v2 walking-8-frames e/s/n",
+   "balance_before": 1924.0,
+   "created": "2026-12-01T18:48:42.136182+00:00",
+   "job_id": "99d4579d-415d-4834-89e8-d27048c2a00d+977de53b-4a6d-4723-8863-3940e56abc00+e2e6767e-90e3-48c5-a0b4-2c523ab990f3",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1921.0
+  },
+  {
+   "id": "herov2_run8_v1",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 4,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "protagonista v2 running-8-frames e/s/n",
+   "balance_before": 1921.0,
+   "created": "2026-12-01T18:49:59.367686+00:00",
+   "job_id": "d8fabe9d-a94b-4eea-9fde-16177b5e7613+aefc7b30-7e44-4a78-986f-564b5b66d209+d4fbdb3d-27a0-4216-b26f-cf414d895b78",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1918.0
+  },
+  {
+   "id": "fox_north_pm_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fox_north_pm_v1 direção ausente",
+   "balance_before": 1918.0,
+   "created": "2026-12-01T18:52:12.803860+00:00",
+   "job_id": "68de8467-d981-494a-9ed0-0b7ebe55e35f",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1917.0
+  },
+  {
+   "id": "cow_south_pm_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "cow_south_pm_v1 direção ausente",
+   "balance_before": 1917.0,
+   "created": "2026-12-01T18:52:57.079387+00:00",
+   "job_id": "7d0b8118-b824-4cb5-901f-3375590e0e55",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1916.0
+  },
+  {
+   "id": "cow_north_pm_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "cow_north_pm_v1 direção ausente (custo conciliado pelo saldo: 1)",
+   "balance_before": 1916.0,
+   "created": "2026-12-01T18:53:32.815736+00:00",
+   "job_id": "15ef6f8e-34e4-4b7d-85f4-4f69b54950b5",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1916.0
   }
  ]
 }

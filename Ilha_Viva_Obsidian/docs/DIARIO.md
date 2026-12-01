@@ -319,3 +319,7 @@ CI do M04 verde antes de mexer no código. A biomassa zero em 701 dias foi repro
 
 ## 2026-12-01 | M06
 Campanha integrada à cena; piloto PixelLab: raposa ruiva (receita v3 sem esqueleto + esqueleto de gato com referências), vaca Jersey (esqueleto de cavalo com referências) e protagonista promovidos; galinha e construções ainda não aprovadas. Crédito: 74/100 do piloto, 1.926 de saldo. Lição: pipeline barato (6–10 gerações por animal) e escala resolvida no pós-processo.
+
+
+## 2026-12-01 | M06 (rodada 2)
+Correção de direção: o usuário reprovou a escala e o protagonista estreito. Prancha de escala antes de qualquer crédito; raposa/vaca corrigidas por tamanho de renderização; protagonista v2 largo; direções N/S próprias; personalização implementada (sistema), arte dos demais corpos pendente. Achado: o padrão do projeto ainda era o rig procedural rejeitado; voltou a `approved`. Crédito: 85/100 do piloto; saldo 1.915.

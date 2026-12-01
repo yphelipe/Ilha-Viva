@@ -3,12 +3,14 @@ extends Control
 ## Every button calls WorldSim/Campaign through CampaignScene; the menu stores no state.
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+const Appearance=preload("res://scripts/sim/appearance.gd")
 var vale
 var camps
 var tab: String="status"
 var body: VBoxContainer
 var tabs: HBoxContainer
 var note: Label
+var draft: Dictionary={}
 
 func setup(v,cs) -> void:
 	vale=v
@@ -24,7 +26,7 @@ func setup(v,cs) -> void:
 	tabs=HBoxContainer.new()
 	tabs.position=Vector2(20,14)
 	add_child(tabs)
-	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"]]:
+	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"]]:
 		var b=Button.new()
 		b.text=t[1]
 		b.custom_minimum_size=Vector2(80,30)
@@ -180,6 +182,65 @@ func _acts() -> void:
 			var kk=k
 			_button("Comer %s" % Campaign.ITEMS[k].name,func(): _report(vale.sim.eat(kk,1.0)))
 	_button("Beber água da cisterna",func(): _report(vale.sim.drink()))
+	_button("Arte: alternar candidatas PixelLab ↔ arte antiga (reversível, tecla F8)",func(): note.text="Arte ativa: "+vale.toggle_art(); _tab("acts"))
 	for a in camps.actions_here():
 		var aa=a
 		_button("Aqui: " + a.label,func(): camps.perform(aa); _tab("acts"))
+
+# ------------------------------------------------------------------ appearance (editor with live preview)
+func _look() -> void:
+	if draft.is_empty():
+		draft=Appearance.ensure(vale.sim.state).duplicate(true)
+	var cat: Dictionary=Appearance.catalog()
+	var ab: Dictionary=Appearance.art_body(draft)
+	_label("Aparência (só visual: não muda habilidades, atributos nem preços). "+Appearance.describe(draft))
+	if ab.fallback:
+		_label("Arte deste corpo ainda não foi gerada (%s): o jogo usa o corpo-base como substituto reversível." % ab.pending)
+	var prev=HBoxContainer.new()
+	var hp: Dictionary=vale._hero_pl()
+	if not hp.is_empty():
+		var ids=["hp_walk_south_00","hp_walk_east_00","hp_walk_north_00","hp_walk_west_00"]
+		var tint: Dictionary=vale.tint_frames_for(draft,ids)
+		for fid in ids:
+			var tr=TextureRect.new()
+			tr.texture=tint[fid] if tint.has(fid) else load("res://data/"+hp.images[fid])
+			tr.custom_minimum_size=Vector2(96,96)
+			tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+			prev.add_child(tr)
+	body.add_child(prev)
+	var row=HFlowContainer.new()
+	row.custom_minimum_size=Vector2(580,0)
+	for pid in Appearance.preset_ids():
+		var b=Button.new()
+		b.text=str(pid)
+		b.custom_minimum_size=Vector2(60,30)
+		b.focus_mode=Control.FOCUS_NONE
+		var pp: String=pid
+		b.pressed.connect(func(): draft=Appearance.from_preset(pp); _tab("look"))
+		row.add_child(b)
+	body.add_child(row)
+	var o: Dictionary=draft.outfit
+	for spec in [["Pele","pele","skin_palette_id",""],["Cabelo","cabelo","hair_palette_id",""],["Jaqueta","jaqueta","upper_color_id","outfit"],["Camisa","camisa","shirt_color_id","outfit"],["Calça","calca","lower_color_id","outfit"],["Botas","botas","shoes_color_id","outfit"]]:
+		var cur: String=str(o[spec[2]]) if spec[3]=="outfit" else str(draft[spec[2]])
+		var nome: String=""
+		for e in cat.paletas[spec[1]]:
+			if e.id==cur:
+				nome=e.nome
+		var sp=spec
+		_button("%s: %s  (toque para trocar)" % [spec[0],nome],func():
+			var nx: String=Appearance.cycle(sp[1],cur,1)
+			if sp[3]=="outfit":
+				draft.outfit[sp[2]]=nx
+			else:
+				draft[sp[2]]=nx
+			_tab("look"))
+	_button("Confirmar aparência",func():
+		draft.confirmed=true
+		vale.sim.state.appearance=Appearance.validate(draft).profile
+		vale.apply_appearance()
+		note.text="Aparência salva."
+		draft={}
+		_tab("look"))
+	_button("Voltar (descartar mudanças)",func(): draft={}; _tab("status"))

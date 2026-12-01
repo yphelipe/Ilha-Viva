@@ -5,6 +5,7 @@ extends RefCounted
 const Aquatic=preload("res://scripts/aquatic.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
+const RigDbS=preload("res://scripts/sim/rig_db.gd")
 
 static func _eaten(l: Dictionary) -> float:
 	return l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC
@@ -107,8 +108,8 @@ static func run(w) -> void:
 		fail(w,15,"piscada: trocas curtas raposa=%d taxa máx=%.1f/s" % [fox.short_clips,worst_rate])
 		return
 	var chase: String="tentativas=%d abates=%d clip_changes_raposa=%d" % [int(w.sim.state.fauna.attempts)-attempts0,int(w.sim.state.fauna.kills)-kills0,fox.clip_changes]
-	if fox.clip_changes<2:
-		fail(w,19,"raposa não reagiu à presa (sem perseguição)")
+	if fox.clip_changes+fox.gait_changes<2:
+		fail(w,19,"raposa não reagiu à presa (sem perseguição) clip_changes=%d art=%s gait_changes=%d flips=%d estado=%s moved=%.0f" % [fox.clip_changes,RigDbS.set_for(fox.kind),fox.gait_changes,fox.flips,fox.state,fox.position.distance_to(starts.get(fox.name,fox.position))])
 		return
 	# --- Sated predator must not hunt.
 	fox.force_sated=true

@@ -1,0 +1,633 @@
+{
+ "schema": 1,
+ "nota": "Catálogo data-driven da personalização do protagonista (M06). IDs estáveis. Aparência é só visual: não altera habilidade, atributos, resistência nem preço. Corpos sem arte gerada usam o corpo-base como substituto reversível (status 'pendente_arte').",
+ "corpos": [
+  {
+   "id": "masc_medio",
+   "apresentacao": "masc",
+   "rotulo": "Masculino médio",
+   "arte": "hero_v2",
+   "status": "gerado",
+   "proporcoes_api": {
+    "type": "custom",
+    "head_size": 1.25,
+    "shoulder_width": 1.45,
+    "hip_width": 1.3,
+    "arms_length": 1.0,
+    "legs_length": 0.95
+   }
+  },
+  {
+   "id": "masc_esguio",
+   "apresentacao": "masc",
+   "rotulo": "Masculino esguio",
+   "arte": null,
+   "substituto": "masc_medio",
+   "status": "pendente_arte",
+   "proporcoes_api": {
+    "type": "custom",
+    "head_size": 1.2,
+    "shoulder_width": 1.2,
+    "hip_width": 1.05,
+    "arms_length": 1.05,
+    "legs_length": 1.05
+   }
+  },
+  {
+   "id": "masc_robusto",
+   "apresentacao": "masc",
+   "rotulo": "Masculino robusto",
+   "arte": null,
+   "substituto": "masc_medio",
+   "status": "pendente_arte",
+   "proporcoes_api": {
+    "type": "custom",
+    "head_size": 1.2,
+    "shoulder_width": 1.7,
+    "hip_width": 1.5,
+    "arms_length": 1.0,
+    "legs_length": 0.9
+   }
+  },
+  {
+   "id": "fem_media",
+   "apresentacao": "fem",
+   "rotulo": "Feminino médio",
+   "arte": null,
+   "substituto": "masc_medio",
+   "status": "pendente_arte",
+   "proporcoes_api": {
+    "type": "preset",
+    "name": "realistic_female"
+   }
+  },
+  {
+   "id": "fem_esguia",
+   "apresentacao": "fem",
+   "rotulo": "Feminino esguio",
+   "arte": null,
+   "substituto": "masc_medio",
+   "status": "pendente_arte",
+   "proporcoes_api": {
+    "type": "custom",
+    "head_size": 1.25,
+    "shoulder_width": 1.0,
+    "hip_width": 1.1,
+    "arms_length": 1.0,
+    "legs_length": 1.1
+   }
+  },
+  {
+   "id": "fem_robusta",
+   "apresentacao": "fem",
+   "rotulo": "Feminino robusta",
+   "arte": null,
+   "substituto": "masc_medio",
+   "status": "pendente_arte",
+   "proporcoes_api": {
+    "type": "custom",
+    "head_size": 1.2,
+    "shoulder_width": 1.35,
+    "hip_width": 1.55,
+    "arms_length": 1.0,
+    "legs_length": 0.95
+   }
+  }
+ ],
+ "materiais": [
+  "pele",
+  "cabelo",
+  "jaqueta",
+  "camisa",
+  "calca",
+  "botas"
+ ],
+ "paletas": {
+  "pele": [
+   {
+    "id": "pele_1",
+    "nome": "Clara",
+    "rgb": [
+     236,
+     196,
+     178
+    ]
+   },
+   {
+    "id": "pele_2",
+    "nome": "Média clara",
+    "rgb": [
+     211,
+     165,
+     151
+    ]
+   },
+   {
+    "id": "pele_3",
+    "nome": "Média",
+    "rgb": [
+     200,
+     150,
+     118
+    ]
+   },
+   {
+    "id": "pele_4",
+    "nome": "Oliva",
+    "rgb": [
+     184,
+     138,
+     98
+    ]
+   },
+   {
+    "id": "pele_5",
+    "nome": "Morena",
+    "rgb": [
+     148,
+     102,
+     74
+    ]
+   },
+   {
+    "id": "pele_6",
+    "nome": "Escura",
+    "rgb": [
+     104,
+     70,
+     52
+    ]
+   }
+  ],
+  "cabelo": [
+   {
+    "id": "cabelo_1",
+    "nome": "Castanho",
+    "rgb": [
+     88,
+     64,
+     56
+    ]
+   },
+   {
+    "id": "cabelo_2",
+    "nome": "Preto",
+    "rgb": [
+     34,
+     28,
+     30
+    ]
+   },
+   {
+    "id": "cabelo_3",
+    "nome": "Castanho claro",
+    "rgb": [
+     128,
+     92,
+     60
+    ]
+   },
+   {
+    "id": "cabelo_4",
+    "nome": "Ruivo",
+    "rgb": [
+     158,
+     76,
+     40
+    ]
+   },
+   {
+    "id": "cabelo_5",
+    "nome": "Loiro",
+    "rgb": [
+     196,
+     160,
+     92
+    ]
+   },
+   {
+    "id": "cabelo_6",
+    "nome": "Grisalho",
+    "rgb": [
+     150,
+     150,
+     152
+    ]
+   },
+   {
+    "id": "cabelo_7",
+    "nome": "Castanho avermelhado",
+    "rgb": [
+     110,
+     56,
+     40
+    ]
+   },
+   {
+    "id": "cabelo_8",
+    "nome": "Branco",
+    "rgb": [
+     220,
+     220,
+     222
+    ]
+   }
+  ],
+  "jaqueta": [
+   {
+    "id": "jaq_1",
+    "nome": "Azul",
+    "rgb": [
+     78,
+     97,
+     130
+    ]
+   },
+   {
+    "id": "jaq_2",
+    "nome": "Verde musgo",
+    "rgb": [
+     74,
+     104,
+     70
+    ]
+   },
+   {
+    "id": "jaq_3",
+    "nome": "Tijolo",
+    "rgb": [
+     150,
+     72,
+     58
+    ]
+   },
+   {
+    "id": "jaq_4",
+    "nome": "Mostarda",
+    "rgb": [
+     176,
+     138,
+     52
+    ]
+   },
+   {
+    "id": "jaq_5",
+    "nome": "Cinza",
+    "rgb": [
+     104,
+     108,
+     114
+    ]
+   },
+   {
+    "id": "jaq_6",
+    "nome": "Ameixa",
+    "rgb": [
+     104,
+     62,
+     96
+    ]
+   }
+  ],
+  "camisa": [
+   {
+    "id": "cam_1",
+    "nome": "Creme",
+    "rgb": [
+     206,
+     195,
+     189
+    ]
+   },
+   {
+    "id": "cam_2",
+    "nome": "Branca",
+    "rgb": [
+     236,
+     234,
+     230
+    ]
+   },
+   {
+    "id": "cam_3",
+    "nome": "Azul clara",
+    "rgb": [
+     150,
+     176,
+     206
+    ]
+   },
+   {
+    "id": "cam_4",
+    "nome": "Rosa",
+    "rgb": [
+     214,
+     150,
+     160
+    ]
+   },
+   {
+    "id": "cam_5",
+    "nome": "Amarela",
+    "rgb": [
+     220,
+     196,
+     110
+    ]
+   }
+  ],
+  "calca": [
+   {
+    "id": "cal_1",
+    "nome": "Marrom",
+    "rgb": [
+     115,
+     87,
+     78
+    ]
+   },
+   {
+    "id": "cal_2",
+    "nome": "Cáqui",
+    "rgb": [
+     150,
+     128,
+     92
+    ]
+   },
+   {
+    "id": "cal_3",
+    "nome": "Azul jeans",
+    "rgb": [
+     70,
+     92,
+     128
+    ]
+   },
+   {
+    "id": "cal_4",
+    "nome": "Cinza escuro",
+    "rgb": [
+     74,
+     76,
+     80
+    ]
+   },
+   {
+    "id": "cal_5",
+    "nome": "Verde oliva",
+    "rgb": [
+     92,
+     100,
+     66
+    ]
+   }
+  ],
+  "botas": [
+   {
+    "id": "bot_1",
+    "nome": "Marrom",
+    "rgb": [
+     96,
+     70,
+     61
+    ]
+   },
+   {
+    "id": "bot_2",
+    "nome": "Preta",
+    "rgb": [
+     40,
+     36,
+     38
+    ]
+   },
+   {
+    "id": "bot_3",
+    "nome": "Cinza",
+    "rgb": [
+     100,
+     100,
+     104
+    ]
+   },
+   {
+    "id": "bot_4",
+    "nome": "Cor de areia",
+    "rgb": [
+     150,
+     124,
+     92
+    ]
+   }
+  ]
+ },
+ "estilos_cabelo": [
+  {
+   "id": "cabelo_base",
+   "rotulo": "Curto (arte atual)",
+   "status": "gerado"
+  },
+  {
+   "id": "cabelo_longo",
+   "rotulo": "Longo",
+   "status": "pendente_arte"
+  },
+  {
+   "id": "cabelo_trancas",
+   "rotulo": "Tranças",
+   "status": "pendente_arte"
+  },
+  {
+   "id": "cabelo_raspado",
+   "rotulo": "Raspado",
+   "status": "pendente_arte"
+  },
+  {
+   "id": "cabelo_crespo",
+   "rotulo": "Cacheado/crespo",
+   "status": "pendente_arte"
+  }
+ ],
+ "barba": [
+  {
+   "id": "sem_barba",
+   "rotulo": "Sem barba",
+   "status": "gerado"
+  },
+  {
+   "id": "barba_curta",
+   "rotulo": "Barba curta",
+   "status": "pendente_arte"
+  }
+ ],
+ "roupas": {
+  "superior": [
+   {
+    "id": "jaqueta_trabalho",
+    "rotulo": "Jaqueta de trabalho",
+    "status": "gerado"
+   },
+   {
+    "id": "camisa_manga",
+    "rotulo": "Camisa de manga",
+    "status": "pendente_arte"
+   },
+   {
+    "id": "colete",
+    "rotulo": "Colete",
+    "status": "pendente_arte"
+   }
+  ],
+  "inferior": [
+   {
+    "id": "calca_reta",
+    "rotulo": "Calça reta",
+    "status": "gerado"
+   },
+   {
+    "id": "saia_longa",
+    "rotulo": "Saia longa",
+    "status": "pendente_arte"
+   }
+  ],
+  "calcado": [
+   {
+    "id": "botas_couro",
+    "rotulo": "Botas de couro",
+    "status": "gerado"
+   },
+   {
+    "id": "galochas",
+    "rotulo": "Galochas",
+    "status": "pendente_arte"
+   }
+  ]
+ },
+ "acessorios": [
+  {
+   "id": "nenhum",
+   "rotulo": "Nenhum",
+   "status": "gerado"
+  },
+  {
+   "id": "chapeu_palha",
+   "rotulo": "Chapéu de palha",
+   "status": "pendente_arte"
+  },
+  {
+   "id": "bone",
+   "rotulo": "Boné",
+   "status": "pendente_arte"
+  },
+  {
+   "id": "oculos",
+   "rotulo": "Óculos",
+   "status": "pendente_arte"
+  },
+  {
+   "id": "lenco",
+   "rotulo": "Lenço no pescoço",
+   "status": "pendente_arte"
+  }
+ ],
+ "presets": [
+  {
+   "id": "M1",
+   "rotulo": "Modelo M1 — esguio",
+   "corpo": "masc_esguio",
+   "pele": "pele_2",
+   "cabelo_estilo": "cabelo_base",
+   "cabelo": "cabelo_2",
+   "barba": "sem_barba",
+   "jaqueta": "jaq_2",
+   "camisa": "cam_1",
+   "calca": "cal_2",
+   "botas": "bot_1",
+   "acessorios": [
+    "nenhum"
+   ]
+  },
+  {
+   "id": "M2",
+   "rotulo": "Modelo M2 — médio (arte atual)",
+   "corpo": "masc_medio",
+   "pele": "pele_2",
+   "cabelo_estilo": "cabelo_base",
+   "cabelo": "cabelo_1",
+   "barba": "sem_barba",
+   "jaqueta": "jaq_1",
+   "camisa": "cam_1",
+   "calca": "cal_1",
+   "botas": "bot_1",
+   "acessorios": [
+    "nenhum"
+   ]
+  },
+  {
+   "id": "M3",
+   "rotulo": "Modelo M3 — robusto",
+   "corpo": "masc_robusto",
+   "pele": "pele_5",
+   "cabelo_estilo": "cabelo_base",
+   "cabelo": "cabelo_7",
+   "barba": "sem_barba",
+   "jaqueta": "jaq_3",
+   "camisa": "cam_5",
+   "calca": "cal_5",
+   "botas": "bot_2",
+   "acessorios": [
+    "nenhum"
+   ]
+  },
+  {
+   "id": "F1",
+   "rotulo": "Modelo F1 — esguia",
+   "corpo": "fem_esguia",
+   "pele": "pele_1",
+   "cabelo_estilo": "cabelo_base",
+   "cabelo": "cabelo_5",
+   "barba": "sem_barba",
+   "jaqueta": "jaq_6",
+   "camisa": "cam_2",
+   "calca": "cal_3",
+   "botas": "bot_4",
+   "acessorios": [
+    "nenhum"
+   ]
+  },
+  {
+   "id": "F2",
+   "rotulo": "Modelo F2 — média",
+   "corpo": "fem_media",
+   "pele": "pele_3",
+   "cabelo_estilo": "cabelo_base",
+   "cabelo": "cabelo_3",
+   "barba": "sem_barba",
+   "jaqueta": "jaq_4",
+   "camisa": "cam_3",
+   "calca": "cal_1",
+   "botas": "bot_1",
+   "acessorios": [
+    "nenhum"
+   ]
+  },
+  {
+   "id": "F3",
+   "rotulo": "Modelo F3 — robusta",
+   "corpo": "fem_robusta",
+   "pele": "pele_6",
+   "cabelo_estilo": "cabelo_base",
+   "cabelo": "cabelo_2",
+   "barba": "sem_barba",
+   "jaqueta": "jaq_5",
+   "camisa": "cam_4",
+   "calca": "cal_4",
+   "botas": "bot_3",
+   "acessorios": [
+    "nenhum"
+   ]
+  }
+ ],
+ "padrao": "M2"
+}

@@ -3,7 +3,6 @@
   "post": {
    "walk_e": {
     "src": "v3a_cat_walk8",
-    "scale": 0.6,
     "dirs": [
      "east"
     ],
@@ -12,11 +11,11 @@
      43,
      27,
      22
-    ]
+    ],
+    "target_len": 25
    },
    "run_e": {
     "src": "v3a_cat_run8",
-    "scale": 0.6,
     "dirs": [
      "east"
     ],
@@ -26,11 +25,11 @@
      27,
      22
     ],
-    "palette_from": "v3a_cat_walk8"
+    "palette_from": "v3a_cat_walk8",
+    "scale": 0.4717
    },
    "idle_e": {
     "src": "v3a_cat_idle",
-    "scale": 0.6,
     "dirs": [
      "east"
     ],
@@ -40,15 +39,25 @@
      27,
      22
     ],
-    "palette_from": "v3a_cat_walk8"
+    "palette_from": "v3a_cat_walk8",
+    "scale": 0.4717
    },
    "walk_s": {
     "src": "v3a_cat_walk_south",
-    "scale": 0.6,
     "dirs": [
      "south"
     ],
     "drop_first": true,
+    "palette_from": "v3a_cat_walk8",
+    "scale": 0.4717
+   },
+   "walk_n": {
+    "src": "v3a_walk_north",
+    "dirs": [
+     "north"
+    ],
+    "drop_first": true,
+    "target_h": 18,
     "palette_from": "v3a_cat_walk8"
    }
   },
@@ -56,7 +65,8 @@
    "walk": {
     "east": "_post/walk_e",
     "west": "_post/walk_e",
-    "south": "_post/walk_s"
+    "south": "_post/walk_s",
+    "north": "_post/walk_n"
    },
    "run": {
     "east": "_post/run_e",
@@ -67,19 +77,52 @@
   "dirs_ok": [
    "east",
    "west",
-   "south"
+   "south",
+   "north"
   ],
-  "clips_map": {}
+  "clips_map": {},
+  "D_override": {
+   "walk": 7.0,
+   "run": 22.0
+  }
  },
  "cow": {
   "post": {
    "walk_e": {
     "src": "v3_walk8",
-    "scale": 0.55,
     "dirs": [
      "east"
     ],
     "mirror_west": true,
+    "blue_to": [
+     58,
+     36,
+     28
+    ],
+    "target_len": 44
+   },
+   "walk_s": {
+    "src": "v3_walk_south",
+    "dirs": [
+     "south"
+    ],
+    "drop_first": true,
+    "target_h": 29,
+    "palette_from": "v3_walk8",
+    "blue_to": [
+     58,
+     36,
+     28
+    ]
+   },
+   "walk_n": {
+    "src": "v3_walk_north",
+    "dirs": [
+     "north"
+    ],
+    "drop_first": true,
+    "target_h": 29,
+    "palette_from": "v3_walk8",
     "blue_to": [
      58,
      36,
@@ -90,7 +133,9 @@
   "gaits": {
    "walk": {
     "east": "_post/walk_e",
-    "west": "_post/walk_e"
+    "west": "_post/walk_e",
+    "south": "_post/walk_s",
+    "north": "_post/walk_n"
    }
   },
   "idle_frame": [
@@ -99,9 +144,14 @@
   ],
   "dirs_ok": [
    "east",
-   "west"
+   "west",
+   "south",
+   "north"
   ],
-  "clips_map": {}
+  "clips_map": {},
+  "D_override": {
+   "walk": 20.0
+  }
  },
  "hen": {
   "gaits": {

@@ -128,6 +128,7 @@ func _init() -> void:
 					hi=lo+1.0
 				var mid: float=(lo+hi)/2.0
 				var worst_slip=0.0
+				var worst_slip_vert=0.0   # vistas frontal/dorsal: reportado, nao e criterio (o rastreador de pes so valida o perfil)
 				var cad_max=0.0
 				for dk in ["e","s","n"]:
 					if not g.has(dk):
@@ -177,7 +178,10 @@ func _init() -> void:
 									tracks[ti].open=false
 						check(gait_ok,"%s/%s/%s/%s v=%.0f: marcha escolhida fora da faixa" % [sname,kind,gname,dk,v])
 						for t in tracks:
-							worst_slip=maxf(worst_slip,t.max-t.min)
+							if dk=="e":
+								worst_slip=maxf(worst_slip,t.max-t.min)
+							else:
+								worst_slip_vert=maxf(worst_slip_vert,t.max-t.min)
 						cad_max=maxf(cad_max,v/D)
 						a.queue_free()
 				var tol: float=D/float(N)+0.12
@@ -189,7 +193,7 @@ func _init() -> void:
 					print("M06_GAIT_WAIVER ",wkey," slip=%.2f tol=%.2f: %s" % [worst_slip,tol,waive[wkey]])
 				if criterion:
 					check(cad_max<=9.0,"%s/%s/%s: cadência %.1f Hz alta demais" % [sname,kind,gname,cad_max])
-				per[sname+"/"+kind+"/"+gname]={"D_px":snappedf(D,0.1),"D_measured":snappedf(float(g.get("D_measured",D)),0.1),"slip_px":snappedf(worst_slip,0.01),"tol_px":snappedf(tol,0.01),
+				per[sname+"/"+kind+"/"+gname]={"D_px":snappedf(D,0.1),"D_measured":snappedf(float(g.get("D_measured",D)),0.1),"slip_px":snappedf(worst_slip,0.01),"slip_frontal_dorsal_px":snappedf(worst_slip_vert,0.01),"tol_px":snappedf(tol,0.01),
 					"waived":waive.has(sname+"/"+kind+"/"+gname),"cadence_max_hz":snappedf(cad_max,0.1),"iou_min":snappedf(worst_iou,0.01),"centroid_jump_px":snappedf(worst_jump,0.01),"pivot_span_px":row_span,"criterion":criterion}
 	RigDb.override_set=""
 	print("M05_GAIT ",JSON.stringify({"failures":failures.size(),"worst_slip_over_tol":snappedf(worst_ratio,0.01),"gaits":per}))

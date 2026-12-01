@@ -1,0 +1,15 @@
+{
+ "source": "cow/v3_walk_north",
+ "scale": 0.5088,
+ "mirror_west": false,
+ "files": {
+  "north_00.png": "31a84479ea6cea242076cbd347a076eec6049c060eeaacf4170c7f284d12f390",
+  "north_01.png": "4799772dc66cc6930a4ecbbbcea2346a4669d83fe8cb1334ae6b927de5f10a2c",
+  "north_02.png": "29058f69dcfee8ba7d989c3f8ef231ae21d533276069dbf06fee8201f1efd767",
+  "north_03.png": "6a2b9cd0d7c313149cd3d3f957c268cdf6e894bae6eb15cfa81e2292e59d8b3d",
+  "north_04.png": "6fb7283372abf922174f74fe8a111c03c382c7f88973a42ab7c52945f51c22bc",
+  "north_05.png": "bfb139838b8c4221adf171682e2a318be260247d434aa936a21cbdf5b4d7984c",
+  "north_06.png": "9e6f71eb3f480e3b79ba3c4df13cd925ea5c2dab27480df18ef497ccdac26321",
+  "north_07.png": "7157569ccd0766c33bbf4972dafc0a46011aa55c5f7edb1d307bf066b0a5d478"
+ }
+}
