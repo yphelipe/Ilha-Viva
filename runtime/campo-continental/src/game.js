@@ -929,20 +929,21 @@ const grasses=[
 ];
 const groundLayer=document.createElement('canvas');groundLayer.width=MAP_W;groundLayer.height=MAP_H;
 const groundBrush=groundLayer.getContext('2d',{alpha:false});
-function paintGround(world,season) {
+function paintGround(world,season,aquatic=null) {
     const g=groundBrush, grass=grasses[season];
     g.fillStyle=grass[0];g.fillRect(0,0,MAP_W,MAP_H);
     // Barrancos, cascalho e sulcos de roda têm bordas independentes em cada scanline.
     for(let y=0;y<MAP_H;y++){
         const x=riverX(y), half=riverWidth(y), jitter=noiseField(y,3)*4;
         const surface=world.cells[cellAt(x,y)].surface;
-        const wet=Math.min(1,surface/4);
+        const reach=aquatic?.reaches[Math.min(ROWS-1,Math.floor(y/CELL_H))];
+        const wet=reach?Math.min(1,reach.water/20000):Math.min(1,surface/4);
         g.fillStyle='#8b8869';g.fillRect(Math.round(x-half-5-jitter),y,Math.round(2*half+11),1);
         g.fillStyle='#b2a68b';g.fillRect(Math.round(x-half-2),y,Math.round(2*half+5),1);
         g.fillStyle='#858c80';g.fillRect(Math.round(x-half+2+jitter),y,Math.round(2*half-7),1);
         if(wet>.02){
             const span=Math.max(2,Math.round(half*Math.sqrt(wet)));
-            g.fillStyle=wet>.3?'#567d79':'#718a81';
+            g.fillStyle=wet>.3?'#537f83':'#718e88';
             g.fillRect(Math.round(x-span),y,span*2,1);
             if(y%5===0){
                 g.fillStyle='#a0b1a0';g.fillRect(Math.round(x-span*.7+jitter),y,Math.min(span,8),1);
@@ -958,12 +959,13 @@ function paintGround(world,season) {
         g.fillStyle='#b49d70';g.fillRect(x,Math.floor(y-half*.6),1,3);g.fillRect(x,Math.floor(y+half*.53),1,3);
     }
     // Textura estável entre dias. O estado local altera geada, relva e solo exposto.
-    for(let i=0;i<39000;i++){
+    for(let i=0;i<22000;i++){
         const x=Math.floor(noiseField(i,11)*MAP_W), y=Math.floor(noiseField(i,12)*MAP_H);
         const c=world.cells[cellAt(x,y)], variation=noiseField(i,13), channel=Math.abs(x-riverX(y));
         const trail=Math.abs(y-pathY(x));let color;
         if(channel<riverWidth(y)+3) {
-            if(c.surface>1 && channel<riverWidth(y)*.55)continue;
+            const reach=aquatic?.reaches[Math.min(ROWS-1,Math.floor(y/CELL_H))];
+            if(reach?channel<riverWidth(y)*Math.sqrt(Math.min(1,reach.water/20000)):c.surface>1&&channel<riverWidth(y)*.55)continue;
             color=variation>.5?'#aeb09a':'#737e72';
         } else if(trail<17)color=variation>.65?'#cfbc8e':'#a9966c';
         else if(c.soil.snow>1 && noiseField(i,14)<Math.min(.9,c.soil.snow/14))color='#e1e4d6';
@@ -976,22 +978,7 @@ function paintGround(world,season) {
             g.fillRect(x+1,y-2,1,3);g.fillRect(x+3,y-1,1,2);
         }
     }
-    const fieldPlots=world.steward?.plots || [];
-    for(const plot of fieldPlots){
-        const index=plot.index,c=world.cells[index],cx=(index%COLS+.5)*CELL_W,cy=(Math.floor(index/COLS)+.72)*CELL_H;
-        // Canteiros ilustram parte da área científica. Os estoques pertencem à célula inteira.
-        for(let row=0;row<5;row++){
-            const yy=Math.round(cy+row*4),xx=Math.round(cx-28+row*1.5);
-            g.fillStyle='#856e4f';g.fillRect(xx,yy,55,3);
-            g.fillStyle='#ab936c';g.fillRect(xx,yy,54,1);
-            if(c.soil.plantC>.08 && season!==3){
-                for(let j=0;j<9;j++){
-                    g.fillStyle=grass[4];g.fillRect(xx+2+j*6,yy-2,3,3);
-                    g.fillStyle=grass[2];g.fillRect(xx+3+j*6,yy-3,2,1);
-                }
-            }
-        }
-    }
+    // Cultivated beds are drawn once by drawBeds.
     // Pools are visual proxies for actual cell surface storage, not additional water.
     for(let i=0;i<world.cells.length;i++){
       const c=world.cells[i];if(c.surface<2||c.soil.snow>1)continue;
@@ -1431,7 +1418,7 @@ function schedule() {
 }
 function follow() {
     camera.x=Math.round(clampField(player.x-fieldCanvas.width*.46,0,MAP_W-fieldCanvas.width));
-    camera.y=Math.round(clampField(player.y-fieldCanvas.height*.80,0,MAP_H-fieldCanvas.height));
+    camera.y=Math.round(clampField(player.y-fieldCanvas.height*.60,0,MAP_H-fieldCanvas.height));
 }
 function resizeField() {
     const rect=fieldCanvas.getBoundingClientRect();
@@ -1440,14 +1427,42 @@ function resizeField() {
     fieldCanvas.height=Math.min(MAP_H,Math.max(1,Math.round(rect.height/zoom)));
     follow();schedule();
 }
+function zoneAt(x,y){
+ if(onBridge(x,y))return 'Ponte do Amieiro';
+ if(Math.abs(x-riverX(y))<riverWidth(y)+45)return 'Margem do riacho';
+ if(farm.garden.plots.some(p=>{const b=bedPoint(p.index);return Math.hypot(x-b.x,y-b.y)<75}))return 'Horta';
+ if(x>910&&x<1200&&y>305&&y<630)return 'Pátio dos animais';
+ if(Math.hypot(x-798,y-372)<145)return 'Sede da fazenda';
+ if(Math.abs(y-pathY(x))<30)return 'Caminho rural';
+ return 'Mata e prados';
+}
+function updateLocation(){const z=zoneAt(player.x,player.y);element('location').textContent=z;
+ element('zone-hint').textContent={'Ponte do Amieiro':'Atravesse para explorar a outra margem.','Margem do riacho':'Aproxime-se da água para coletar.','Horta':'Abra Fazenda para plantar, regar ou colher.','Pátio dos animais':'Abra Animais para cuidar dos estoques.','Sede da fazenda':'Explore a horta, o pátio e o riacho.','Caminho rural':'Siga a trilha para encontrar outras áreas.','Mata e prados':'Explore a vegetação e observe a fauna.'}[z];
+}
+function updateOverview(){
+ const canvas=element('overview');if(!canvas||element('panel-map').hidden)return;
+ const g=canvas.getContext('2d'),sx=canvas.width/MAP_W,sy=canvas.height/MAP_H;
+ g.imageSmoothingEnabled=false;g.drawImage(groundLayer,0,0,canvas.width,canvas.height);
+ g.save();g.scale(sx,sy);
+ for(const o of SCENES){g.fillStyle=o.name==='tree'?'#40583b':o.name==='pedra'?'#a19b83':'#6d5139';g.fillRect(o.x-o.hw,o.y-o.depth,Math.max(4,o.hw*2),Math.max(6,o.depth));}
+ for(const p of farm.garden.plots){const b=bedPoint(p.index);g.fillStyle='#f0d597';g.fillRect(b.x-22,b.y,44,15)}
+ g.strokeStyle='#fff0bf';g.lineWidth=5;g.strokeRect(camera.x,camera.y,fieldCanvas.width,fieldCanvas.height);
+ g.fillStyle='#e8b95d';g.beginPath();g.arc(player.x,player.y,13,0,Math.PI*2);g.fill();g.strokeStyle='#273829';g.stroke();g.restore();
+}
+function setFieldTab(name){
+ for(const key of ['farm','animals','map','journal']){const active=key===name;element('tab-'+key).setAttribute('aria-selected',String(active));element('panel-'+key).hidden=!active}
+ if(name==='map')updateOverview();
+}
+
 function updateGround() {
     season=seasonIndex(environment().month);
-    paintGround(farm.world,season);
-    updatePanel(); schedule();
+    paintGround(farm.world,season,farm.aquatic);
+    updatePanel(); updateOverview(); schedule();
 }
 function updatePanel() {
     const w=farm.world, cl=environment(), index=selectedCell(), c=w.cells[index];
     const row=Math.floor(index/COLS)+1,col=index%COLS+1;
+    updateLocation();
     let d=w.day%365,m=0;while(d>=profile.days[m]){d-=profile.days[m];m++}element('date').textContent=seasonNames[season]+' · '+(d+1)+' '+seasonCalendar[m]+' · Ano '+(Math.floor(w.day/365)+1);
     element('climate').textContent=formatted(cl.tempC)+' °C · '+(cl.rainMm>0?formatted(cl.rainMm)+' mm de chuva':'sem chuva');
     element('place').textContent=(inspected===null?'Parcela aos seus pés':'Parcela observada')+' · '+row+' / '+col;
@@ -1481,6 +1496,7 @@ function move(dx,dy,seconds,run=false) {
     gait+=traveled/(run?12:13);
     inspected=null;
     if(previousCell!==selectedCell())updatePanel();
+    updateLocation(); if(!element('panel-map').hidden)updateOverview();
     follow();schedule();
     return traveled>0;
 }
@@ -1506,11 +1522,12 @@ function drawHero() {
 }
 function drawNaturalDetail(g){
  if(scenery.naturalHeight!==356||season===3)return;
- for(let i=0;i<850;i++){
+ for(let i=0;i<560;i++){
  const x=Math.floor(noiseField(i,71)*MAP_W),y=Math.floor(noiseField(i,72)*MAP_H);
  if(x<camera.x-20||x>camera.x+fieldCanvas.width+20||y<camera.y-20||y>camera.y+fieldCanvas.height+20)continue;
  if(Math.abs(x-riverX(y))<riverWidth(y)+10||Math.abs(y-pathY(x))<23||blocked(x,y))continue;
- if(farm.garden.plots.some(p=>{const b=bedPoint(p.index);return Math.abs(x-b.x)<42&&Math.abs(y-b.y)<25}))continue;
+ if(farm.garden.plots.some(p=>{const b=bedPoint(p.index);return Math.abs(x-b.x)<53&&Math.abs(y-b.y)<32}))continue;
+ if(x>650&&x<1160&&y>270&&y<540&&noiseField(i,74)<.72)continue;
  const soil=farm.world.cells[cellAt(x,y)].soil;if(soil.snow>1||soil.plantC<.035||noiseField(i,73)>Math.min(1,soil.plantC/.22))continue;
  const r=NEW_REGIONS['ground_'+(1+i%13)];g.drawImage(scenery,...r,Math.round(x-camera.x-r[2]/2),Math.round(y-camera.y-r[3]),r[2],r[3]);
  }
@@ -1710,5 +1727,6 @@ window.Continental={
 scenery.onload=schedule;scenery.src=NEW_SCENE;
 element('visual').onclick=()=>{if(work)return;const previous=newArt;newArt=!newArt;if(blocked(player.x,player.y)||faunaVisible(farm).some(a=>a.alive!==false&&blocked(a.x,a.y))||farm.forest.animals.some(a=>blocked(a.x,a.y))||(farm.predation.fox.alive&&blocked(farm.predation.fox.x,farm.predation.fox.y))){newArt=previous;notice('Afaste-se da construção antes de trocar a arte.');return}lvMotion=null;scenery.src=newArt?NEW_SCENE:SCENE_IMAGE;element('visual').textContent=newArt?'Arte nova':'Arte anterior';element('visual').setAttribute('aria-pressed',String(newArt));schedule()};
 new ResizeObserver(resizeField).observe(fieldCanvas);
+for(const name of ['farm','animals','map','journal'])element('tab-'+name).onclick=()=>setFieldTab(name);
 resizeField();updateGround();
 
