@@ -533,3 +533,7 @@ Detalhes em [[GODOT_M04_RELATORIO]].
 - **Ecologia:** biomassa vegetal sustentada (mín. 228 kg C na seca em 5 anos). Pasto com resíduo mínimo e cercado; banco de sementes e regeneração; fenologia; mastro com safras variáveis; frutos silvestres; decomposição de madeira e folhas. A vaca depende de feno comprado e a raposa da paisagem (fronteiras explícitas, sem compensação por fome).
 - **Cenário vivo:** gramado em camadas por estação, flores, samambaias, arbustos, juncos, rochas, objetos de trabalho, lanternas que acendem à noite e sombras das árvores seguindo o sol.
 Detalhes em [[GODOT_M05_RELATORIO]].
+
+
+## CP-38 | Abertura: propriedade comprada e degradada
+Decisão aprovada em 01/12/2026: protagonista compra lote barato e parcialmente abandonado no Vale do Amieiro, cercado pela floresta fictícia dos EUA; recuperação, personalização e expansão são o eixo do gameplay. Não é herança nem propriedade pronta. Especificação e propostas de balanceamento: [[ABERTURA_PROPRIEDADE_M06]]. Preservar M05 ecológico, protagonista e arte anterior; rig procedural rejeitado como arte definitiva. M06 ainda documental nesta branch; não declarar implementação.
