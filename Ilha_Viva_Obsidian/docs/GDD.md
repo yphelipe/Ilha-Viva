@@ -557,3 +557,7 @@ Ilha Viva é sandbox permanente. História opcional, sem bloqueio de funções e
 
 ## CP-44 | Execução M06 consolidada
 [[MISSAO_CLAUDE_M06]] é a especificação de execução vigente, consolidando CP-38 a CP-43. Primeira fatia rural funcional, preservando M05, sandbox permanente, economia real, arte aprovada, piloto PixelLab com gates e testes. Esta revisão não altera runtime nem confirma execução do Claude.
+
+
+## CP-48 | Expansão ecológica M07
+[[EXPANSAO_ECOLOGICA_M07]] especifica habitats, corredores, fauna/flora candidata, comportamento offline e exploração. Espécies grandes exigem escala territorial e fluxos plausíveis. ChatGPT facilita com pesquisa/design/auditoria; Claude executa arte e código Godot. M07 condicionado à validação M06, sem gastos novos ou elenco social definido.
