@@ -4,6 +4,9 @@
 **Vigência CP-36 | Godot M04 implementado e validado localmente.** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável de regressão. M04: relógio global, calendário, estações, dia/noite, clima determinístico, solo/flora/horta/inventário com paridade exata ao Campo 20, água no tick diário, fauna ligada aos estoques, saves versionados, correção medida da piscada. Relatório [[GODOT_M04_RELATORIO]]. CI/push bloqueados nesta sessão (403); testes, capturas, vídeo e APK gerados localmente com `tools/m04_local_pipeline.sh`. Android físico e avaliação visual pendentes. Vale do Amieiro, Apalaches fictícios. Não reiniciar o projeto.
 Retomar pela branch `claude/ilha-viva-m04-continuidade-jfymjf` (ou sua integração em `missao/campo-continental`). Próximo marco: M05 do [[ROTEIRO_MESTRE_GODOT]].
 
+## Pipeline de arte (incorporado de planejamento/pipeline-arte-skills)
+Skill canônica `.agents/skills/pipeline-producao-sprites/SKILL.md`, missão [[MISSAO_CLAUDE_ARTE_SKILLS]] e padrão de desenho em [[ARTE]]: pixel art limpa e reconhecível, sem gastar créditos pagos sem autorização, aprovação visual humana obrigatória.
+
 ## Instruções CP-32
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 Antes de implementar, ler `Ilha_Viva_Obsidian/docs/ROTEIRO_MESTRE_GODOT.md`, GDD, checkpoint e ROADMAP. Executar próximo marco do roteiro; testar, publicar e atualizar documentação; capturas reais obrigatórias. Não retornar a M48A nem HTML como plataforma principal. O HTML Campo 20 fica como oráculo. Não sobrescrever trabalho concorrente. Não inventar testes.

@@ -1,0 +1,35 @@
+---
+name: pipeline-producao-sprites
+description: Auditar, recuperar, produzir, validar e integrar lotes de sprites no Ilha Viva em Godot sem desperdiçar créditos ou substituir arte aprovada.
+---
+# Pipeline de produção artística Godot
+
+## Gatilho
+Usar quando houver uma frente de arte, animação, tiles, interiores, fauna, NPCs ou correção visual. Consultar ARTE, QA_SPRITES, ROTEIRO_MESTRE_GODOT, pixel-art-rural e animacao-biomecanica conforme necessidade. Não carregar todo o histórico.
+
+## Procedimento
+1. Inventariar por função do jogo e espécie/entidade, não por quantidade de PNGs. Distinguir aprovado, integrado, candidato, ausente, bloqueado e fonte não sincronizada. Conferir caminhos, hashes, dimensões, alfa e duplicatas. No M03 foram importados 135 PNGs, 127 texturas do protagonista e 67 quadros de 7 espécies; não somar categorias sobrepostas como assets únicos. O acervo histórico maior do Gemini consta em relatórios; recuperar somente arquivos realmente acessíveis, sem presumir que os ZIPs locais estão no GitHub.
+2. Definir lote útil e critérios de aceite: mapa/caminhos/interiores/objetos; protagonista/ferramentas; fauna; agricultura/estágios; NPCs. Trabalhar em frentes independentes, com prioridade para gargalos jogáveis. Preservar protagonistas aprovados e fontes originais; uma folha por personagem/espécie, poses coerentes, transparência real, direção de luz e top-down oblíquo. Usar referência anatômica e escala relativa.
+3. Escolher ferramenta por função: reaproveitamento primeiro; Pillow e pixel-art-mcp local para inspeção/recorte, ferramentas de desenho ou Gemini quando realmente acessíveis, rigging/poses manuais para ciclos. Claude pode produzir código e arte procedural útil, mas não presumir capacidade de gerar imagem por serviço externo. Verificar licenças, permissões e custo. Não contratar PixelLab ou gastar créditos sem autorização; avaliar piloto apenas se houver gargalo demonstrado, comparar qualidade/tempo/custo por sprite aceito.
+4. Gerar poucos candidatos úteis por lote, preferir pranchas menores e alta resolução útil, sem fundo decorativo, letras, grades ou objetos fundidos ao corpo. Não ampliar artificialmente. Se só alguns quadros falharem, corrigir apenas esses. Registrar prompt, fonte, ferramenta, versão, licença, resultado e falha em manifesto curto.
+5. Normalizar em células transparentes de tamanho constante e pivô coerente por ação; preservar RGBA sem alterar originais. Em Godot, usar textura nearest, cache, nós persistentes, SpriteFrames/AnimationPlayer ou módulo equivalente, ordenação Y pelo apoio. Movimento baseado em distância efetiva e histerese de direção; descanso estável, não alternar poses anatômicas incompatíveis. Não disfarçar piscada removendo movimento.
+6. QA automático: alfa não vazio, retângulos válidos, pivô, dimensões, atlas, identidade, quadros faltantes e regressão. QA visual: capturas em viewport real, sequências de movimento e comparação em tamanho de jogo; inspeção de contato, cadência, oclusão, silhouette, iluminação, perspectiva. Captura estática e contador de quadros não provam ausência de flicker.
+7. Integrar lote candidato em área/teste isolado sem quebrar save ou gameplay; registrar aprovação humana antes de substituir arte aprovada. Publicar screenshots e build validado; atualizar manifesto, QA_SPRITES, GDD/roteiro/Obsidian só com mudanças relevantes, não duplicar grandes relatórios.
+
+## Aprendizado verificado
+- CP-06: MCP Davidkim9 e Pillow detectaram 2442 pixels semitransparentes em quadro do protagonista. Não converter indiscriminadamente para paleta indexada.
+- Campo 19/20: porta, colisão e planta devem compartilhar geometria; fachada oblíqua requer profundidade por coluna, não só centro do prédio.
+- M02: 67 quadros de fauna em células estáveis, 10 animais móveis, 1870 desenhos sem faltantes no smoke. Não prova aprovação artística nem correção física no Android.
+- M03: CI renderizou oito PNGs reais via Xvfb, exportou APK ARM64 assinado. Referência: Actions 46563471519, commit 06f76e59cfb76450aa6a3dd5a28c272e3a5486da. Teste físico pendente.
+
+## Saída e economia
+Inventário incremental, lote funcional, manifesto, evidência e próximos faltantes. Atualizar skill existente quando um procedimento novo for repetível e validado; nova skill apenas se o assunto for realmente distinto. Evitar reconsultar páginas, regenerar pranchas inteiras ou refazer builds completos a cada recorte. Medir custo/tempo se houver dados reais; não inventar economia de tokens.
+
+
+## Padrão obrigatório de desenho, detalhe e contorno
+Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em detalhes úteis e com contornos limpos. Usar as melhores artes já aprovadas como referência de linguagem visual; não migrar para pintura realista, vetor ou chibi genérico. Realismo de anatomia, proporção, materiais, volume e movimento dentro da pixel art top-down oblíqua do Ilha Viva.
+- Distinguir degraus intencionais do pixel de serrilhado irregular, ruído e recorte contaminado. Construir curvas e diagonais com agrupamentos de pixels consistentes, sem dentes isolados, halos brancos/magenta, franjas ou pixels soltos indevidos. Não eliminar detalhes legítimos do alfa, especialmente asas e vegetação.
+- Priorizar resolução nativa útil suficiente para representar a espécie/objeto; gerar menos poses por prancha quando a densidade reduzir qualidade. Preservar escala relativa em mundo e escolher densidade de pixels em conjunto com a câmera. Não confundir ampliação de arquivo com detalhe real nem aumentar o tamanho físico do animal para obter nitidez. Evitar blur, suavização global e redução destrutiva; nearest-neighbor para apresentação pixel art, com teste de zoom/câmera e tamanho real. Antialias seletivo por pixels desenhados ou alfa apenas quando coerente com a arte aprovada; não aplicar filtro automático indiscriminado.
+- Identidade visual: espécie, anatomia, olhos, focinho, patas, cauda, penas/pelagem, material de objetos, textura e forma devem ser reconhecíveis em jogo, sem microdetalhes que virem ruído. Construções legíveis, móveis identificáveis e plantações distinguíveis por estágio. Paleta, luz, sombra de contato, volume e perspectiva consistentes entre lotes. Não sacrificar legibilidade por excesso de cores ou contorno preto grosso.
+- Gate artístico por lote: comparar original, recorte ampliado com nearest, escala nativa, escala real em Godot e cena móvel com elementos aprovados. Animar sequências para conferir silhueta, pivô e estabilidade temporal. Rejeitar identidade ambígua, membro deformado, halo, borda quebrada, blur, detalhes irreconhecíveis ou mudança de proporção entre quadros; corrigir apenas quadros defeituosos. QA automático verifica dimensões/alfa/recortes, mas reconhecimento e acabamento exigem inspeção visual. Não declarar arte aprovada sem revisão humana.
+- Capturar antes/depois em Godot, manter fonte em resolução original e manifesto de candidatos. Nenhum DPI, resolução universal ou número de cores fixado sem piloto visual: decidir por categoria de sprite e validar no Android.
