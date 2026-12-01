@@ -60,3 +60,6 @@ Aprovação visual das bases m/f → animação (≈7 gerações por corpo) → 
 
 ## M06 rodada 4
 Próximos: (1) decidir novas gerações para os clipes de ferramenta/sono/nado/pesca e para os quatro corpos extras; (2) exteriores e construções em PixelLab; (3) terreno e vegetação; (4) mecânicas de pesca, enxada e derrubada; (5) outros animais de criação. Lote de 400 segue fechado.
+
+## M07 (CP-56)
+Concluído nesta janela: personalização rural (conjuntos, tecidos, chapéus, 2 penteados), cutscenes + piloto, estados visuais de construção (provisórios), CI/pipeline com as novas etapas. Ordem seguinte: (1) autorização do lote A/B/C (`PROPOSTA_PROXIMO_LOTE_M07.md`), (2) moradores e comércio (`ARQUITETURA_COMUNIDADE_FAUNA_M07.md`), (3) processamento/conservação de alimentos e múltiplos canteiros sem arte nova, (4) gate de lançamento (S23, ZIP limpo, revisão visual). Painel: `PAINEL_PRODUCAO_E_CONCLUSAO.md` (49,45%).

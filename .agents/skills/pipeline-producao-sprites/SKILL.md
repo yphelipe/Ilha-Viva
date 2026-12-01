@@ -64,3 +64,11 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 - **Marcha e cadência:** o ciclo medido pelo contato dos pés só fica natural se a velocidade do jogo for compatível; calibrar com o rastreador do teste (`tools/calibra_heroi.py`) limitando a cadência; declarar o deslizamento residual em vez de esconder.
 - **Máquina de estados do jogador:** fase contínua (em ciclos) em vez de índice acumulado; histerese de corrida (0,10 s); parada só após 0,09 s sem deslocamento; não reiniciar a fase na troca de direção; a ação sem clipe nunca troca de estilo.
 - **Menus por `match`:** adicionar a aba na lista não basta; sem o caso no `match` a tela fica vazia sem erro. Sempre capturar a tela nova.
+
+## Lições comprovadas no M07 (PixelLab, 2026-12-01)
+- **Variantes de personagem por edição** (`/edit-image-pixen`, 1 geração por vista, oeste espelha leste): chapéu e penteado saem como camada por **diferença com a base** (chapéu) ou **substituição de cabeça** (penteado); evidência: 528 quadros de chapéu e 176 de cabelo testados. Peça a vista de costas explicitamente ("visto por trás, rosto não visível"): a vista norte do degradê saiu de frente na 1ª tentativa (1 geração perdida).
+- **Texturas** (`/create-image-pixen`) respondem de forma **síncrona**: grave a resposta crua **antes** de decodificar (uma geração foi cobrada e perdida por falha do leitor). Aplique por **máscara de material** preservando a razão de luminância; reduza o contraste de tecidos ruidosos (jeans 0,4).
+- **Sombra do template** vira rosa/azul depois de recolorir: remova pixels cinza/azulados dessaturados nas últimas linhas do quadro.
+- **Passada**: cronometrar pelo contato do pé (`cum` por quadro) elimina deslizamento sem regenerar; critério absoluto ≤ 3 px.
+- **Pipeline**: tudo que gera `godot/data` precisa estar encadeado em `tools/animal_sets.py` (o CI só roda ele); verifique reconstruindo `godot/data` do zero antes de confiar no CI.
+- **Orçamento**: antes de gastar, concilie ledger × `GET /v2/balance`; atingido o teto, proponha o próximo lote com custo por ativo (`PROPOSTA_PROXIMO_LOTE_M07.md`) em vez de continuar gerando.

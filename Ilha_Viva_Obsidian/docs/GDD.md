@@ -589,3 +589,6 @@ Interiores medem footprint no chão projetado (não bbox do sprite); circulaçã
 
 ## Progressão e referências (rodada 4)
 Habilidades por uso (Agricultura, Pecuária, Coleta, Construção, Comércio, Pesca) com bônus de tempo, madeira e preço — nunca de matéria —, metas com prêmio único e culturas liberadas por nível, inspiradas em Stardew Valley e Harvest Moon; a sobrevivência e a economia seguem a disciplina de conservação de Vintage Story/Eco. Protagonistas masculino e feminino animados; ações com arte pendente nunca misturam estilos.
+
+## Cutscenes, personalização e estados de construção (M07)
+Cutscenes são curtas, in-engine, puláveis e persistidas; a história é opcional e o jogo é sandbox (ver `CUTSCENES_M07`). O protagonista é personalizável (corpo, conjunto rural, chapéu, penteado, cores) com perfil versionado e o fazendeiro tradicional como padrão. Construções têm estados visuais distintos (abandono, deterioração, reforma, melhoria) por dados; a arte final por estado depende do próximo lote autorizado.

@@ -331,3 +331,7 @@ Auditoria 6485d09 reprovou o protagonista v2. Receita nova (v3 do zero + mannequ
 
 ## 2026-12-01 | M06 (rodada 4)
 Bases aprovadas e animadas (106/106 gerações). Receita: v3+mannequin → template walking/running/picking-up por direção, oeste espelhado, redução 48→38 px. Sistema de progressão e ações integrados; achados: sleep-cycle/swimming não existem para humanos; telas do menu sem `match` não apareciam.
+
+
+## 2026-12-01 | M07
+Sessão retomada sem repetir trabalho. Fazendeiro como padrão (tecidos PixelLab por máscara), chapéus equipáveis e dois penteados masculinos por substituição de cabeça; cutscenes in-engine com piloto de chegada; estados visuais de construção com vestimenta de cena. Achados: o leitor de textura síncrona perdeu uma geração (agora grava a resposta crua primeiro), a vista norte do degradê saiu de frente (corrigida com "visto por trás"), e o CI não rodava `aparencia_camadas.py` (agora encadeado). Créditos 122/122, saldo 1.878.

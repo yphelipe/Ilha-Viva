@@ -299,3 +299,7 @@ Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689
 
 ## CP-51 | Pré-produção encerrada, Claude liberado
 Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila P0-P5, integração dos sprites, critérios de entrega e escopo não bloqueante consolidados. CP-45/46/47 são ferramentas de apoio, CP-48/49/50 diretrizes de expansão e convivência. Não acumular documentação como requisito para iniciar execução. Nenhum runtime ou gasto nesta revisão.
+
+
+## Painel e M07 | CP-56
+[[docs/PAINEL_PRODUCAO_E_CONCLUSAO]] (revisão CP-56, 49,45% por evidência), [[docs/CUTSCENES_M07]], [[docs/PROPOSTA_PROXIMO_LOTE_M07]] (aguarda autorização), [[docs/ARQUITETURA_COMUNIDADE_FAUNA_M07]]. Orçamento: piloto 122/122, saldo real 1.878, reserva 300 intocada, lote de 400 fechado.
