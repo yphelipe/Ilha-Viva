@@ -1,0 +1,25 @@
+initial validity
+hero 127
+initial living prey and body stock
+save roundtrip
+migration from Campo13
+reject tampered prey stock
+finite take
+touch day advances
+day 1 balances
+{"max": 1.1463781313114652e-11, "actions": {"walk": 35, "escape": 3, "hunt": 2, "meat": 4, "rest": 26, "search": 235, "berry": 60}, "live": {"C": 0, "N": 0}, "dead": {"C": 0, "N": 0}, "berry": {"C": 2.0192153410116017e-18, "N": 3.5793454957748865e-20}, "alive": 0, "fox": {"x": 1071.4996720785723, "y": 609.9424986440359, "face": -1, "hunger": 1, "action": "search", "route": [{"x": 1071.4996720785723, "y": 609.9424986440359}], "lastMeal": "none", "intakeC": 0, "failedDays": 182}, "ledger": {"kills": 2, "attempts": 5, "escapes": 3, "berryProducedC": 4.926306152230876, "berryProducedN": 0.08956920276783427, "berryEatenC": 3.6184932506481493, "berryEatenN": 0.06579078637542088, "berryDecayC": 1.307812901582728, "berryDecayN": 0.023778416392413244, "meatEatenC": 0.34214236561379674, "meatEatenN": 0.08553559140344918, "meatRespC": 0.2223925376489679, "meatReturnedC": 0.11974982796482886, "meatReturnedN": 0.08553559140344918, "carcassDecayC": 0.01785763438620324, "carcassDecayN": 0.00446440859655081, "berryRespC": 2.3520206129212964}, "residualC": -2.0816681711721685e-17, "residualN": 1.734723475976807e-18, "berryResidualC": -1.1122422399661682e-15, "berryResidualN": 1.4568097852709404e-16}
+365 day conservation
+90 day deterministic and route valid
+kills and escapes
+finite kills
+meat consumed
+carcass decays
+berry production and food
+no active dead prey
+hunt sprite and actors
+save after kill
+fruit actors
+mobile width
+zero js errors
+zero external requests
+PASS 23

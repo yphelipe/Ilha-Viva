@@ -1,0 +1,97 @@
+{
+  "passed": 23,
+  "checks": [
+    "initial validity",
+    "hero 127",
+    "initial living prey and body stock",
+    "save roundtrip",
+    "migration from Campo13",
+    "reject tampered prey stock",
+    "finite take",
+    "touch day advances",
+    "day 1 balances",
+    "365 day conservation",
+    "90 day deterministic and route valid",
+    "kills and escapes",
+    "finite kills",
+    "meat consumed",
+    "carcass decays",
+    "berry production and food",
+    "no active dead prey",
+    "hunt sprite and actors",
+    "save after kill",
+    "fruit actors",
+    "mobile width",
+    "zero js errors",
+    "zero external requests"
+  ],
+  "annual": {
+    "max": 1.1463781313114652e-11,
+    "actions": {
+      "walk": 35,
+      "escape": 3,
+      "hunt": 2,
+      "meat": 4,
+      "rest": 26,
+      "search": 235,
+      "berry": 60
+    },
+    "live": {
+      "C": 0,
+      "N": 0
+    },
+    "dead": {
+      "C": 0,
+      "N": 0
+    },
+    "berry": {
+      "C": 1.9882381121491265e-18,
+      "N": 3.5230232614794785e-20
+    },
+    "alive": 0,
+    "fox": {
+      "x": 1071.4996720785723,
+      "y": 609.9424986440359,
+      "face": -1,
+      "hunger": 1,
+      "action": "search",
+      "route": [
+        {
+          "x": 1071.4996720785723,
+          "y": 609.9424986440359
+        }
+      ],
+      "lastMeal": "none",
+      "intakeC": 0,
+      "failedDays": 182
+    },
+    "ledger": {
+      "kills": 2,
+      "attempts": 5,
+      "escapes": 3,
+      "berryProducedC": 4.926306152230876,
+      "berryProducedN": 0.08956920276783427,
+      "berryEatenC": 3.6184932506481493,
+      "berryEatenN": 0.06579078637542088,
+      "berryDecayC": 1.307812901582728,
+      "berryDecayN": 0.023778416392413237,
+      "meatEatenC": 0.34214236561379674,
+      "meatEatenN": 0.08553559140344918,
+      "meatRespC": 0.2223925376489679,
+      "meatReturnedC": 0.11974982796482886,
+      "meatReturnedN": 0.08553559140344918,
+      "carcassDecayC": 0.01785763438620324,
+      "carcassDecayN": 0.00446440859655081,
+      "berryRespC": 2.352020612921296
+    },
+    "residualC": -2.0816681711721685e-17,
+    "residualN": 1.734723475976807e-18,
+    "berryResidualC": -1.1122112627373057e-15,
+    "berryResidualN": 1.5262043565334424e-16
+  },
+  "errors": [],
+  "requests": [],
+  "browser": "156.0.8078.79",
+  "bytes": 2251580,
+  "sha256": "1f28430d301b323ae4c04c71f726f359636abb1af67b8d777dcde8b160e3f37d"
+}
