@@ -561,3 +561,7 @@ Ilha Viva é sandbox permanente. História opcional, sem bloqueio de funções e
 
 ## CP-48 | Expansão ecológica M07
 [[EXPANSAO_ECOLOGICA_M07]] especifica habitats, corredores, fauna/flora candidata, comportamento offline e exploração. Espécies grandes exigem escala territorial e fluxos plausíveis. ChatGPT facilita com pesquisa/design/auditoria; Claude executa arte e código Godot. M07 condicionado à validação M06, sem gastos novos ou elenco social definido.
+
+
+## CP-49 | Mundo continental expansível
+Aprovado mundo gigante, fauna diversificada, inclusive espécies de outras origens quando ecologicamente compatíveis. [[MUNDO_CONTINENTAL_E_BIODIVERSIDADE]] estabelece ecorregiões, fichas, fluxos, streaming e LOD. Escala e espécies finais ainda não congeladas; preservar M06 e saves.
