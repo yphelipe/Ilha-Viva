@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "example_candidate",
+      "status": "candidate",
+      "source": "PixelLab",
+      "license": "REPLACE_WITH_VERIFIED_LICENSE",
+      "canvas": [
+        64,
+        64
+      ],
+      "ground_pivot": [
+        32,
+        54
+      ],
+      "world_scale": 1,
+      "required_states": [
+        "walk"
+      ],
+      "required_directions": [
+        "E"
+      ],
+      "frames": [
+        {
+          "file": "candidate/example.png",
+          "sha256": "REPLACE_WITH_REAL_SHA256",
+          "pivot": [
+            32,
+            54
+          ],
+          "state": "walk",
+          "direction": "E",
+          "index": 0,
+          "duration_ms": 100,
+          "contacts": [
+            {
+              "limb": "front",
+              "point": [
+                25,
+                54
+              ],
+              "planted": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
