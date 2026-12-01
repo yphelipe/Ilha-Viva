@@ -15,3 +15,7 @@ Fauna 650; terrenos/flora/ambiente 350; construções/reformas 250; personagens/
 Antes de lote grande, usar raposa, vaca, galinha, um módulo de casa e um móvel como piloto com referência aprovada. Medir consumo real, taxa de aprovação, número de direções e quadros, contatos, estabilidade de identidade, integração em cena. Teto piloto sugerido 100 gerações dentro das categorias, não adicional. Parar e recalcular se limite atingido ou estilo rejeitado. Exportar PNG RGBA e fontes disponíveis, guardar metadados/licença/hash, referências, custos, resultados rejeitados e aprovados em catálogo. MCP não aprova arte automaticamente. Reutilizar objetos modulares, paletas controladas, camadas de roupa/cabelo quando anatomia permitir, tiles, estruturas danificadas/reparadas, atlas e estados; não criar cada fazenda como imagem única. Não alterar sprites aprovados. Resolução 320x320 é limite informado do plano, não resolução obrigatória de cada sprite. Sem geração durante gameplay, sem dependência paga em runtime.
 ## Próximo
 Fechar opções sociais com jogador; detalhar casa, instalações, catálogo e orçamento por operação após piloto. Nenhum runtime, teste, build ou asset criado; nenhuma assinatura/gasto. Planejamento permanece isolado da branch Claude.
+
+
+## Atualização CP-40
+O usuário informou contratação da PixelLab (2000 gerações/mês) e MCP conectado no Claude. As menções anteriores à assinatura pendente são históricas. O orçamento continua sujeito ao saldo/custo efetivos, e nenhuma geração foi disparada nesta sessão. Ver [[PIXELLAB_PIPELINE_M06]].
