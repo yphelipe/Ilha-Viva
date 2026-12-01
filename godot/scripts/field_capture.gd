@@ -476,6 +476,37 @@ static func run_protagonistas(world: Node2D,folder: String) -> bool:
 	world.apply_appearance()
 	return true
 
+## Visual states of the buildings (abandoned -> reformed -> improved) in the real scene. Run: -- --campaign --estados --capture-dir=<dir>
+static func run_estados(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	var c: Dictionary=world.camps.camp()
+	var steps=[
+		["1_abandonado",{"galinheiro":"ruina","deposito":"parcial","cerca_horta":"quebrada"}],
+		["2_galinheiro_e_deposito_reformados",{"galinheiro":"reparado","deposito":"reparado","cerca_horta":"quebrada"}],
+		["3_tudo_reformado_casa_melhorada",{"galinheiro":"reparado","deposito":"reparado","cerca_horta":"reparada"}]]
+	for s in steps:
+		for id in s[1]:
+			c.structures[id].state=s[1][id]
+		world.camps.refresh()
+		for spot in [["galinheiro_deposito",Vector2(950,262),2.3],["casa",Vector2(798,330),2.0],["horta",Vector2(900,470),1.6]]:
+			world.hero.position=spot[1]+Vector2(0,52)
+			world.hero.velocity=Vector2.ZERO
+			_place(world,world.hero.position)
+			cam.zoom=Vector2(spot[2],spot[2])
+			cam.force_update_scroll()
+			cam.reset_smoothing()
+			for i in range(8):
+				await tree.process_frame
+			if not await save_view(world,folder+"/estado_%s_%s.png" % [s[0],spot[0]]):
+				return false
+	cam.zoom=z0
+	return true
+
 ## Interior of the house on the real scale: door, table, bed, stove and an overview. Run: -- --interior --capture-dir=<dir>
 static func run_interior(world: Node2D,folder: String) -> bool:
 	DirAccess.make_dir_recursive_absolute(folder)

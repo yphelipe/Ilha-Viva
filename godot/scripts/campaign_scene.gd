@@ -7,7 +7,7 @@ const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Progress=preload("res://scripts/sim/progress.gd")
 const ACOES_PATH="res://design/acoes_protagonista_m06.json"
 const WorldArt="res://data/world_art.json"
-const TINT={"ruina":Color(0.62,0.57,0.52),"parcial":Color(0.8,0.75,0.7),"interditado":Color(0.7,0.65,0.6),"quebrada":Color(1,1,1)}
+const Visuais=preload("res://scripts/sim/estados_visuais.gd")
 const BROKEN_FENCES=[Vector2(865,482),Vector2(1015,482),Vector2(865,652),Vector2(965,652)]
 var vale
 var fences: Array=[]            ## {node, body, pos, garden}
@@ -23,6 +23,7 @@ var delivery_node: Node2D
 var working: bool=false
 var work_label: Label
 var last_structs: Dictionary={}
+var dressing: Dictionary={}        ## structure id -> {state, nodes} scene dressing currently shown (props appear/disappear per visual state)
 var last_door: bool=true
 var door_marker: Node2D
 var acoes: Dictionary={}
@@ -104,17 +105,54 @@ func refresh() -> void:
 	for id in ["galinheiro","deposito","celeiro"]:
 		if not vale.rooms.has(id):
 			continue
-		var st: String=c.structures[id].state
-		var col=Color(1,1,1)
-		if st in ["ruina","parcial","interditado"]:
-			col=TINT[st]
+		var col: Color=Visuais.tint(id,Visuais.look_state(c,id))
 		for n in vale.rooms[id].closed:
 			n.modulate=col
+	_refresh_dressing(c)
 	var closed: bool=not c.doors.galinheiro and c.structures.galinheiro.state=="reparado"
 	door_body.get_child(0).set_deferred("disabled",not closed)
 	door_marker.visible=closed
 	if vale.decor!=null and delivery_node!=null:
 		delivery_node.modulate=Color(1,1,1) if c.delivered.is_empty() else Color(1.0,0.9,0.5)
+
+## Visual states: each state of a building shows its own scene dressing (weeds, fallen beams, rocks, crates, lanterns, flowers),
+## not only a tint. Nodes are rebuilt only when the effective state changes.
+func _refresh_dressing(c: Dictionary) -> void:
+	if vale.decor==null:
+		return
+	for b in vale.data.buildings:
+		var id: String=str(b.id)
+		if not c.structures.has(id):
+			continue
+		var st: String=Visuais.look_state(c,id)
+		if dressing.has(id) and dressing[id].state==st:
+			continue
+		_clear_dressing(id)
+		var e: Dictionary=Visuais.entry(id,st)
+		var nodes: Array=[]
+		for it in e.get("vestimenta",[]):
+			nodes.append(_dress(str(it.tex),Vector2(float(b.x)+float(it.dx),float(b.y)+float(it.dy))))
+		dressing[id]={"state":st,"nodes":nodes}
+	# fence gaps: fallen rails lie in the gaps while the fence is broken
+	var fs: String=Visuais.look_state(c,"cerca_horta")
+	if not dressing.has("cerca_horta") or dressing.cerca_horta.state!=fs:
+		_clear_dressing("cerca_horta")
+		var nodes2: Array=[]
+		for it in Visuais.entry("cerca_horta",fs).get("vestimenta_nos_vaos",[]):
+			for gap in BROKEN_FENCES:
+				nodes2.append(_dress(str(it.tex),gap+Vector2(float(it.dx),float(it.dy))))
+		dressing["cerca_horta"]={"state":fs,"nodes":nodes2}
+
+func _clear_dressing(id: String) -> void:
+	if dressing.has(id):
+		for n in dressing[id].nodes:
+			if is_instance_valid(n):
+				n.queue_free()
+		dressing.erase(id)
+
+func _dress(tex_name: String,pos: Vector2) -> Node2D:
+	var n: Node2D=vale.decor._sprite(vale.actors,tex_name,pos.round())
+	return n
 
 # ------------------------------------------------------------------ contextual actions
 func _near_plot() -> int:

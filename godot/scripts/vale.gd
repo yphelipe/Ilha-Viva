@@ -1143,6 +1143,8 @@ func _capture(folder: String) -> void:
 	var ok: bool
 	if "--protagonistas" in OS.get_cmdline_user_args():
 		ok=await Capture.run_protagonistas(self,folder)
+	elif "--estados" in OS.get_cmdline_user_args():
+		ok=await Capture.run_estados(self,folder)
 	elif "--interior" in OS.get_cmdline_user_args():
 		ok=await Capture.run_interior(self,folder)
 	elif "--bases" in OS.get_cmdline_user_args():
