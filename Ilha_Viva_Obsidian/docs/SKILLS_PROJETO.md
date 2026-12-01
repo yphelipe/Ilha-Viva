@@ -28,3 +28,7 @@ Missão vigente: [[MISSAO_CODEX_M48A]], arquivo `Ilha_Viva_Obsidian/docs/MISSAO_
 ## CP-23
 
 Atualizadas as skills de IA de mundo, motor científico e QA com os procedimentos exercitados em `qa/test15.py`. Ver [[CAMPO_15_RELATORIO]].
+
+
+## Diretriz complementar | pipeline de arte e aprendizagem
+Produzir sprites em paralelo ao roteiro Godot, por lotes ligados a gameplay. Auditar, recuperar Gemini acessível, preservar aprovados, usar ferramentas gratuitas disponíveis, controlar custos e não comprar PixelLab sem autorização. Integrar e validar em Godot; revisão humana e Android físico continuam obrigatórios. Skill canônica `.agents/skills/pipeline-producao-sprites/SKILL.md` e missão [[MISSAO_CLAUDE_ARTE_SKILLS]]. Cada agente mantém skills pertinentes com aprendizados comprovados, evidência, procedimento e limites, sem duplicar longos históricos. Esta proposta é documental, sem novos sprites, build ou testes; integrar após a missão Claude corrente.

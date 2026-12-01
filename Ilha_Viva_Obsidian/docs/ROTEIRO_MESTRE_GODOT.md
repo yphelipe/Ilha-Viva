@@ -42,3 +42,7 @@ Sequência de integração é proposta técnica, ajustável mediante decisão re
 - Registrar commit, escopo, arquivos, decisões, fontes, limitações, testes reais e falhas. Distinguir nativo, legado e planejado. VERSION histórico Campo 20 preservado; GODOT_VERSION registra versão nativa validada.
 - Executar regressão direcionada e CI integrada; publicar ZIP, APK de teste se aprovado e capturas do jogo real. Não afirmar teste físico sem evidência. Guardar links e hash quando disponível.
 - Não usar WebView como migração. Offline, Android prioritário, pixel art autoral top-down oblíqua, continuidade de escala, vida autônoma e história concluível com pós-jogo.
+
+
+## Diretriz complementar | pipeline de arte e aprendizagem
+Produzir sprites em paralelo ao roteiro Godot, por lotes ligados a gameplay. Auditar, recuperar Gemini acessível, preservar aprovados, usar ferramentas gratuitas disponíveis, controlar custos e não comprar PixelLab sem autorização. Integrar e validar em Godot; revisão humana e Android físico continuam obrigatórios. Skill canônica `.agents/skills/pipeline-producao-sprites/SKILL.md` e missão [[MISSAO_CLAUDE_ARTE_SKILLS]]. Cada agente mantém skills pertinentes com aprendizados comprovados, evidência, procedimento e limites, sem duplicar longos históricos. Esta proposta é documental, sem novos sprites, build ou testes; integrar após a missão Claude corrente.

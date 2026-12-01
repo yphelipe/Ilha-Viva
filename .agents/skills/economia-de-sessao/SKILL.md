@@ -19,3 +19,7 @@ Aprendizado inicial do CP-03: atlas grande não retornou pelo conector textual; 
 
 ## Continuidade de execução | CP-2026-11-27-06
 Publicar commits incrementais coerentes após testes direcionados, sem esperar o fim de uma missão longa. Registrar checkpoint curto antes de trocar de frente e snapshot no marco integrado; evitar duplicar relatórios. Se o push não estiver disponível, informar e preservar estado local. Antes de continuar, conferir HEAD e comparar alterações ainda não publicadas do Codex com main; não sobrescrever. Laboratório 02 e IA adaptativa diagnóstica disponíveis; consultar checkpoint mestre.
+
+
+## Godot | leitura seletiva e aprendizagem entre agentes
+Substituir a antiga exigência de HTML em entregas nativas por ZIP, APK validado e capturas reais. Ler primeiro CLAUDE.md/AGENTS, roteiro mestre e checkpoint; carregar apenas skills pertinentes. Ao final, registrar evidência e procedimento mínimo na skill canônica, não duplicar conhecimento entre agentes nem confundir hipótese com solução. Comparar recursos existentes antes de gerar novos. Não medir economia sem dados.
