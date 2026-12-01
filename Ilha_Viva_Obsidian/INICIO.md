@@ -267,3 +267,7 @@ Decisão explícita: jogo sem final obrigatório, história opcional e expansõe
 
 ## CP-43 | Produção rural integrada
 Retomar [[docs/PRODUCAO_RURAL_M06]] e `godot/design/rural_contract_m06.json`. Auditoria M05 identificou ração externa sem economia; separar campanha e QA legado. Agricultura, pecuária, genética, mercado e proteção planejados; próxima etapa consolidar missão M06. Nenhum runtime/arte/teste executado.
+
+
+## CP-44 | Missão M06 pronta para execução
+Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689ec2, branch de planejamento descendente direto verificada. Integrar após conferir HEAD. A missão consolida CP-38 a CP-43, com programação em paralelo ao piloto PixelLab (até 100 gerações, lote posterior até 400 somente após aprovação visual). Não alterar main, não reiniciar, não declarar build/teste/gasto antes de execução. Próximo: usuário enviar comando ao Claude e avaliar entregas.
