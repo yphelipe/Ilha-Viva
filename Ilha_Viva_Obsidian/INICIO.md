@@ -275,3 +275,7 @@ Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689
 
 ## CP-45 | Guarda de orçamento PixelLab
 [[docs/checkpoints/CP-2026-12-01-45]]: ferramenta offline `tools/pixellab_budget_m06.mjs`, modelo `godot/design/pixellab_ledger_template.json`, 33 verificações V8 aprovadas. CLI/MCP/CI pendentes. Missão M06 CP-44 permanece vigente; sem gasto ou alteração de runtime.
+
+
+## CP-46 | QA de sprites
+[[docs/checkpoints/CP-2026-12-01-46]]: validadores de PNG/manifesto, 29 verificações JS e 9 Python com dados sintéticos aprovadas. Risco de ZIP editável sem godot/data registrado. Nenhuma geração ou alteração do runtime. Missão CP-44 permanece vigente.
