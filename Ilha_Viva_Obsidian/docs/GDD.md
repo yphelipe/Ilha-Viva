@@ -549,3 +549,7 @@ Direção confirmada: sobrevivência, progressão rural inspirada em Harvest Moo
 
 ## CP-42 | Regra central: jogo sem fim obrigatório
 Ilha Viva é sandbox permanente. História opcional, sem bloqueio de funções essenciais por campanha, continuidade no mesmo save após qualquer desfecho. Atualizações futuras expandem sistemas, ambientes e moradores. Especificação [[SANDBOX_PERMANENTE_EXPANSOES]]; IDs estáveis, conteúdo orientado a dados, migrações versionadas e regressões de longa duração. Escopo social inicial e família continuam em aberto. Esta etapa é documental.
+
+
+## CP-43 | Ciclo rural integrado
+[[PRODUCAO_RURAL_M06]] define agricultura, pecuária, genética candidata, economia e proteção baseadas no motor M05. Primeira fatia duas culturas e galinha, compra/estoque/produção/venda reais; ração gratuita proibida na campanha, perfil QA legado preservado. Contratos candidatos `godot/design/rural_contract_m06.json`. Espécies, preços e coeficientes a calibrar. Nenhum código alterado.
