@@ -34,13 +34,46 @@ with sync_playwright() as p:
     page.goto("http://ilha-viva.test/20")
     page.wait_for_function("window.Continental && scenery.naturalWidth && phenoImage.naturalWidth && Object.values(shoreArt).every(i=>i.naturalWidth)")
     result=page.evaluate("""()=>{
+        // M04 layout (in memory only): kitchen garden south of the main road in
+        // scientific cells 36/37/44, fenced, with its own path. Beds no longer sit on the road.
+        const GARDEN={36:[850,505],37:[1010,505],44:[850,598]};
+        bedPoint=i=>({x:GARDEN[i][0],y:GARDEN[i][1]});
+        farm.garden.plots=Object.keys(GARDEN).map(k=>({index:+k,plantedDay:null,cutDay:null}));
+        FIELD_PATHS.splice(4,1,[[905,440],[908,482],[912,520],[915,566]]);
+        // Clear trees and rocks from the fenced garden and its gate path.
+        for(let i=SCENES.length-1;i>=0;i--){const o=SCENES[i];if(!o.building&&o.name!=='cerca'&&o.x>770&&o.x<1110&&o.y>470&&o.y<700)SCENES.splice(i,1)}
+        for(const x of [815,865,965,1015,1065])SCENES.push({name:'cerca',x,y:482,hw:25,depth:4});
+        for(const x of [815,865,915,965,1015,1065])SCENES.push({name:'cerca',x,y:652,hw:25,depth:4});
+        // Footpaths share the road palette and irregular per-pixel edges so they
+        // merge into the road instead of looking like rounded tubes.
+        fieldPaintPaths=function(g){
+            const layers=[['#928356',0],['#b49d70',2],['#c0ac78',3]];
+            for(const [color,inset] of layers){g.fillStyle=color;
+                for(const path of FIELD_PATHS)for(let i=0;i<path.length-1;i++){
+                    const a=path[i],b=path[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+                    for(let t=0;t<=L;t+=1){const x=a[0]+(b[0]-a[0])*t/L,y=a[1]+(b[1]-a[1])*t/L;
+                        const hw=7+noiseField(Math.round(x),Math.round(y),31)*2.5-inset;if(hw<1||(inset===0&&Math.abs(y-pathY(x))<15))continue;
+                        g.fillRect(Math.round(x-hw),Math.round(y-1),Math.round(2*hw),2);}}}
+            for(const path of FIELD_PATHS)for(let i=0;i<path.length-1;i++){
+                const a=path[i],b=path[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+                for(let t=0;t<=L;t+=3){const x=a[0]+(b[0]-a[0])*t/L,y=a[1]+(b[1]-a[1])*t/L,v=noiseField(Math.round(x),Math.round(y),33);
+                    g.fillStyle=v>.6?'#cfbc8e':'#a9966c';g.fillRect(Math.round(x-5+v*9),Math.round(y),1+Math.floor(v*3),1);}}
+        };
+        groundObjects.splice(0,groundObjects.length,...[...SCENES].sort((a,b)=>a.y-b.y));
         camera.x=0;camera.y=0;fieldCanvas.width=MAP_W;fieldCanvas.height=MAP_H;
         const sprites=[],rendered=[];
         function canvas(){const c=document.createElement('canvas');c.width=MAP_W;c.height=MAP_H;return c}
         function snap(id,draw,meta){const c=canvas(),g=c.getContext('2d');g.imageSmoothingEnabled=false;draw(g);rendered.push({id,png:c.toDataURL(),...meta})}
-        const ground=canvas(),g=ground.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(groundLayer,0,0);
-        drawNaturalDetail(g);drawPhenology(g);drawBeds(g);
-        for(const d of fieldGroundDetails())d.draw(g);
+        const grounds=[];
+        for(let s=0;s<4;s++){
+            season=s;paintGround(farm.world,s,farm.aquatic);
+            const c=canvas(),q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(groundLayer,0,0);
+            drawNaturalDetail(q);if(s<2)drawPhenology(q);
+            for(const d of fieldGroundDetails())d.draw(q);
+            grounds.push(c.toDataURL());
+        }
+        season=0;
+        const ground={toDataURL:()=>grounds[0]};
         for(const o of SCENES){
             if(o.building){
                 const b=o.building;
@@ -53,7 +86,9 @@ with sync_playwright() as p:
                 for(let i=0;i<r[2];i+=3){const w=Math.min(3,r[2]-i),x=left+i+w/2;sprites.push({file:'assets/img_128.png',region:[r[0]+i,r[1],w,r[3]],x,y:fieldFacadeDepth(b,x),left:left+i,top,room:b.id,open:false})}
             }else{
                 const r=NEW_REGIONS[o.name==='tree'?'copa'+season+'_'+o.variant:o.name];
-                sprites.push({file:'assets/img_128.png',region:r,x:o.x,y:o.y,left:o.x-r[2]/2,top:o.y-r[3]+3})
+                const e={file:'assets/img_128.png',region:r,x:o.x,y:o.y,left:o.x-r[2]/2,top:o.y-r[3]+3};
+                if(o.name==='tree')e.tree=o.variant;
+                sprites.push(e)
             }
         }
         const animals=[];
@@ -65,7 +100,9 @@ with sync_playwright() as p:
             if(r)animals.push({kind:a.kind,id:a.id,file,region:r,x:a.x,y:a.y,left:a.x-r[2]/2,top:a.y-r[3],flip:a.face<0})
         }
         function bank(lo,hi){const l=[],r=[];for(let y=lo;y<=hi;y+=2){l.push([riverX(y)-riverWidth(y)+2,y]);r.push([riverX(y)+riverWidth(y)-2,y])}return l.concat(r.reverse())}
-        return {ground:ground.toDataURL(),rendered,hero_atlas:HERO.atlas,hero_images:HERO.images,
+        const canopies={};for(const k in NEW_REGIONS)if(k.startsWith('copa'))canopies[k]=NEW_REGIONS[k];
+        const props=[{kind:'comedouro',x:942,y:336},{kind:'bebedouro',x:1104,y:378},{kind:'feno',x:1150,y:352,frame:2}];
+        return {ground:ground.toDataURL(),grounds,canopies,props,garden:GARDEN,paths:FIELD_PATHS,livestock_atlas:LV_ATLAS,rendered,hero_atlas:HERO.atlas,hero_images:HERO.images,
             size:[MAP_W,MAP_H],player,buildings:FIELD_BUILDINGS,sprites,animals,
             animal_atlases:{livestock:LV_ATLAS,forest:FW_ATLAS,fox:PX_ATLAS},
             solid:SCENES.filter(o=>!o.building).map(({x,y,hw,depth})=>({x,y,hw,depth})),
@@ -78,6 +115,18 @@ with sync_playwright() as p:
 def decode(s):
     return base64.b64decode(s.split(",",1)[1])
 (OUT/"ground.png").write_bytes(decode(result.pop("ground")))
+for i,uri in enumerate(result.pop("grounds")):
+    (OUT/f"ground_s{i}.png").write_bytes(decode(uri))
+lv_atlas=result.pop("livestock_atlas")
+(OUT/"props").mkdir(exist_ok=True)
+with Image.open(assets/"img_130.png") as im:
+    im=im.convert("RGBA")
+    for prop in result["props"]:
+        frames=[]
+        for i in range(3):
+            x,y,w,h=lv_atlas[f"{prop['kind']}_{i}"]
+            cell=im.crop((x,y,x+w,y+h));name=f"props/{prop['kind']}_{i}.png";cell.save(OUT/name);frames.append([name,w,h])
+        prop["frames"]=frames
 for e in result.pop("rendered"):
     with Image.open(io.BytesIO(decode(e.pop("png")))) as im:
         bbox=im.getbbox()
@@ -95,10 +144,14 @@ for kind in sorted({a["kind"] for a in result["animals"]}):
     if kind=="fox":
         source="img_134.png"
         # rest[1] is a distinct tall pose, not a breathing loop. Keep rest stable.
-        groups={"idle":[atlas["fox"]["rest"][0]],"walk":atlas["fox"]["walk"],"alert":atlas["fox"]["alert"],"stalk":atlas["fox"]["stalk"]}
+        # Standing idle = first walk frame (four legs on the ground). The lying
+        # rest[0] is reserved for deliberate sleep; the curled rest[1] is drawn at a
+        # larger scale than the body and stays excluded (scale continuity).
+        groups={"idle":[atlas["fox"]["walk"][0]],"walk":atlas["fox"]["walk"],"alert":atlas["fox"]["alert"],"stalk":atlas["fox"]["stalk"],
+                "sleep":[atlas["fox"]["rest"][0]],"eat":atlas["fox"]["meat"],"pounce":atlas["fox"]["jump"]}
     elif kind in ("squirrel","cardinal"):
         source="img_133.png"
-        groups={"idle":atlas["forest"][kind+"_rest"][:1],"walk":atlas["forest"][kind+"_walk"],"eat":atlas["forest"][kind+"_eat"]}
+        groups={"idle":atlas["forest"][kind+"_rest"][:1],"walk":atlas["forest"][kind+"_walk"],"eat":atlas["forest"][kind+"_eat"],"rest":atlas["forest"][kind+"_rest"]}
     else:
         source="img_130.png"
         def group(action):
@@ -106,6 +159,7 @@ for kind in sorted({a["kind"] for a in result["animals"]}):
             return [atlas["livestock"][k] for k in sorted(atlas["livestock"]) if k.startswith(prefix)]
         groups={"idle":(group("rest") or group("walk"))[:1],"walk":group("walk")}
         if group("eat"):groups["eat"]=group("eat")
+        if group("rest"):groups["rest"]=group("rest")
     clips[kind]={}
     width=max(r[2] for rs in groups.values() for r in rs)+4
     height=max(r[3] for rs in groups.values() for r in rs)+4

@@ -1,8 +1,8 @@
-; Ilha Viva | Native migration M03
+; Ilha Viva | Native M04
 config_version=5
 
 [application]
-config/name="Ilha Viva - M01"
+config/name="Ilha Viva - M04"
 run/main_scene="res://scenes/vale.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
@@ -20,6 +20,7 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
 textures/vram_compression/import_etc2_astc=true
 textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
 
 [input_devices]
-pointing/emulate_mouse_from_touch=false
+pointing/emulate_mouse_from_touch=true

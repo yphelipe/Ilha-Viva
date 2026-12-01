@@ -49,7 +49,7 @@ static func individual(id: int,kind: String,x: float,y: float,sex: String,age: i
 	return {"id":id,"kind":kind,"x":x,"y":y,"home":[x,y],"sex":sex,"age":age,"alive":true,"cause":null,
 		"C":c,"N":c/sp.cn,"reserve":_stock(sp.reserve*0.5*body_scale,sp.reserve*0.5*body_scale/sp.cn),
 		"pregnancy":null,"cooldown":0,"hungryDays":0,"deficitToday":0.0,"fedToday":0.0,"motherId":-1,
-		"away":false,"memory":{"food":[],"threat":null},"lastMeal":"none","hunger":0.0}
+		"away":false,"seekMate":null,"memory":{"food":[],"threat":null},"lastMeal":"none","hunger":0.0}
 
 static func create(animals: Array) -> Dictionary:
 	var st={"schema":SCHEMA,"nextId":100,"animals":[],"carcasses":[],"births":0,"conceptions":0,"immigrants":0,"emigrants":0,
@@ -296,7 +296,7 @@ static func eat_carcass(st: Dictionary,farm: Dictionary,a: Dictionary,carcass: D
 	return c
 
 ## Daily demography and LOD foraging for animals not observed in real time.
-static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary) -> Dictionary:
+static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observed: bool=false) -> Dictionary:
 	var events: Array=[]
 	var month: int=int(cl.month)
 	# Carcass decomposition to litter (scavengers/decomposers), temperature driven.
@@ -330,13 +330,15 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary) -> Di
 				var got=feed(st,farm,a,FEED_MINUTES/3.0)
 				guard+=1
 				if got<=1e-9:
+					if observed:
+						break
 					_lod_move_to_food(farm,a)
 		if sp.get("ration",false) and a.reserve.C<sp.reserve*0.35:
 			var rc: float=sp.reserve*0.6-a.reserve.C
 			st.ledger.rationC+=rc
 			st.ledger.rationN+=rc/20.0
 			_assimilate(st,a,_stock(rc,rc/20.0),_soil(farm,a.x,a.y))
-	_fox_daily(st,farm,day,cl,events)
+	_fox_daily(st,farm,day,cl,events,observed)
 	# Ageing, starvation, growth, reproduction.
 	var males_ok: Array=[]
 	for a in alive_of(st,"rabbit"):
@@ -418,6 +420,7 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary) -> Di
 						mate=m
 						break
 				if mate!=null:
+					a.seekMate=null
 					a.reserve.C-=cost
 					a.reserve.N-=cost/4.0
 					a.pregnancy={"C":cost,"N":cost/4.0,"due":day+RABBIT.gestation,"kits":kits2}
@@ -428,7 +431,9 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary) -> Di
 					for m in alive_of(st,"rabbit"):
 						if m.sex=="M" and int(m.age)>=RABBIT.maturity and (best==null or Vector2(m.x,m.y).distance_to(Vector2(a.x,a.y))<Vector2(best.x,best.y).distance_to(Vector2(a.x,a.y))):
 							best=m
-					if best!=null:
+					if best!=null and observed:
+						a.seekMate=[best.x,best.y]
+					elif best!=null:
 						# Mate search: she travels toward him (≤120 px/day off-screen).
 						var to=Vector2(best.x,best.y)-Vector2(a.x,a.y)
 						var stepv=to.limit_length(120.0)
@@ -465,7 +470,7 @@ static func _lod_move_to_food(farm: Dictionary,a: Dictionary) -> void:
 
 ## Gray fox: the 0.56 ha farm is a small part of its home range. Days away are
 ## modelled as an explicit landscape boundary (import of prey, export of excreta).
-static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array) -> void:
+static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array,observed: bool=false) -> void:
 	for a in alive_of(st,"fox"):
 		var sp: Dictionary=SPECIES.fox
 		# On-map LOD scavenging of carcasses not consumed in real time.
@@ -477,7 +482,7 @@ static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,e
 		var prey: Array=alive_of(st,"rabbit")
 		var shortfall: float=maxf(0.0,sp.need*1.6-a.fedToday)
 		if shortfall>1e-9 and a.reserve.C<sp.reserve*0.7:
-			if not a.away and not prey.is_empty() and noise(day,7)<0.3:
+			if not observed and not a.away and not prey.is_empty() and noise(day,7)<0.3:
 				# Unobserved night hunt on the farm.
 				var victim=prey[int(noise(day,11)*prey.size())%prey.size()]
 				if attempt_kill(st,farm,a,victim,day):

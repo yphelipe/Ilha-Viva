@@ -1,26 +1,86 @@
 extends Node2D
-## Native visual and collision slice imported from Campo 20. Not an ecology port.
+## M04 Vale do Amieiro: one global clock (WorldSim) drives climate, soil,
+## garden, freshwater and fauna; this scene only presents and forwards input.
 const DATA = "res://data/field.json"
+const SAVE_PATH = "user://ilha_viva.save"
 const PlayerScript = preload("res://scripts/player.gd")
 const TouchScript = preload("res://scripts/touch.gd")
 const AnimalScript = preload("res://scripts/animal.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
 const Capture = preload("res://scripts/field_capture.gd")
-var aquatic: Dictionary = {}
+const WorldSim = preload("res://scripts/sim/world_sim.gd")
+const Fauna = preload("res://scripts/sim/fauna_eco.gd")
+const Farm = preload("res://scripts/sim/farm.gd")
+const Climate = preload("res://scripts/sim/climate.gd")
+const Save = preload("res://scripts/sim/save_store.gd")
+const SPEEDS = [1.0,10.0,60.0]
+const CROP = ["#41583b","#66854e","#abb572"]
+
 var fixture: Dictionary = {}
-var sample_index: int = 0
-var water_label: Label
 var fauna: Array = []
 var data: Dictionary = {}
 var textures: Dictionary = {}
 var actors: Node2D
 var ground: Node2D
+var ground_sprite: Sprite2D
 var hero: CharacterBody2D
 var rooms: Dictionary = {}
 var active_room: String = ""
 var status: Label
+var info: Label
+var stock_label: Label
+var message: Label
+var speed_button: Button
 var smoke: bool = false
 var failed: bool = false
+var sim = null
+var speed_index: int = 0
+var season_shown: int = -1
+var trees: Array = []
+var props: Dictionary = {}
+var beds: Node2D
+var shade: CanvasModulate
+var rain: CPUParticles2D
+var nodes_by_eco: Dictionary = {}
+var message_time: float = 0.0
+var selected_plot: int = -1
+var autosave_day: int = -1
+var touch: Control
+var sync_timer: float = 0.0
+
+class CropBeds extends Node2D:
+	## Native port of Campo 20 drawBeds: rows, soil moisture and plant height
+	## read directly from the legume pool of each scientific cell.
+	var vale
+	func _draw() -> void:
+		if vale==null or vale.sim==null:
+			return
+		var farm: Dictionary=vale.sim.state.farm
+		for p in farm.garden.plots:
+			var index: int=int(p.index)
+			var pt: Array=vale.data.garden[str(index)]
+			var x: float=pt[0]
+			var y: float=pt[1]
+			var soil: Dictionary=farm.world.cells[index].soil
+			var height: int=clampi(roundi(2.0+soil.legumeCarbon*75.0),2,10)
+			for row in range(4):
+				var start: float=roundf(x-23+row*2)
+				var yy: float=roundf(y+row*4)
+				draw_rect(Rect2(start,yy,43,4),Color("#71614a") if soil.water>65 else Color("#8c7150"))
+				draw_rect(Rect2(start+2,yy,39,1),Color("#ae9165"))
+				if soil.snow>1.0:
+					draw_rect(Rect2(start+1,yy,41,2),Color("#e1e4d6"))
+				if p.plantedDay==null:
+					continue
+				for j in range(6):
+					var xx: float=start+3+j*7
+					draw_rect(Rect2(xx,yy-height+2,1,height),Color("#41583b"))
+					draw_rect(Rect2(xx-2,yy-height+2,2,2),Color("#66854e"))
+					draw_rect(Rect2(xx+1,yy-height+1,2,2),Color("#66854e"))
+					draw_rect(Rect2(xx,yy-height,2,1),Color("#abb572"))
+			if index==vale.selected_plot:
+				var st=Farm.crop_status(farm,index)
+				draw_rect(Rect2(roundf(x-28),roundf(y-12),56,30),Color("#e4ce78") if st.kind=="ready" else Color("#faf1c3"),false,1.0)
 
 func _ready() -> void:
 	smoke = "--smoke" in OS.get_cmdline_user_args()
@@ -42,7 +102,11 @@ func _ready() -> void:
 	actors.name = "YSortedWorld"
 	actors.y_sort_enabled = true
 	add_child(actors)
-	_make_sprite(ground, {"file":"ground.png","x":0,"y":0,"left":0,"top":0})
+	ground_sprite = _make_sprite(ground, {"file":"ground_s0.png","x":0,"y":0,"left":0,"top":0}).get_child(0)
+	beds = CropBeds.new()
+	beds.vale = self
+	beds.z_index = -1
+	add_child(beds)
 	for room in data["buildings"]:
 		var polygon = PackedVector2Array()
 		for p in room["corners"]:
@@ -59,8 +123,15 @@ func _ready() -> void:
 			var group: String = "open" if e.get("open",false) else "closed"
 			rooms[e.room][group].append(node)
 			node.visible = group == "closed"
+		if e.has("tree"):
+			trees.append({"node":node,"e":e})
 	for e in data["solid"]:
 		_box(Vector2(e.x,e.y-e.depth/2.0),Vector2(2*e.hw+6,e.depth+6))
+	for prop in data["props"]:
+		var f: Array=prop.frames[int(prop.get("frame",0))]
+		var node=_make_sprite(actors,{"file":f[0],"x":prop.x,"y":prop.y,"left":prop.x-f[1]/2.0,"top":prop.y-f[2]+2})
+		props[prop.kind]={"node":node,"prop":prop}
+		_box(Vector2(prop.x,prop.y-3),Vector2(f[1]-2,6))
 	for poly in data["river_polys"]:
 		var points = PackedVector2Array()
 		for p in poly:
@@ -82,20 +153,8 @@ func _ready() -> void:
 	hero.set("images",data["hero_images"])
 	hero.position = Vector2(data.player.x,data.player.y)
 	actors.add_child(hero)
-	for a in data["animals"]:
-		var animal=CharacterBody2D.new()
-		animal.name="%s_%s" % [a.kind,a.id]
-		animal.set_script(AnimalScript)
-		animal.set("kind",a.kind)
-		animal.set("animal_id",int(a.id))
-		animal.set("clips",data["animal_clips"][a.kind])
-		animal.set("direction",-1 if a.get("flip",false) else 1)
-		animal.set("player",hero)
-		animal.position=Vector2(a.x,a.y)
-		actors.add_child(animal)
-		fauna.append(animal)
-	for animal in fauna:
-		animal.set("peers",fauna)
+	shade = CanvasModulate.new()
+	add_child(shade)
 	var cam = Camera2D.new()
 	cam.limit_left = 0
 	cam.limit_top = 0
@@ -104,38 +163,14 @@ func _ready() -> void:
 	cam.zoom = Vector2(1.35,1.35)
 	hero.add_child(cam)
 	cam.make_current()
-	var ui = CanvasLayer.new()
-	add_child(ui)
-	var touch = Control.new()
-	touch.set_script(TouchScript)
-	ui.add_child(touch)
-	hero.set("touch_control",touch)
-	status = Label.new()
-	status.position = Vector2(12,10)
-	status.add_theme_color_override("font_color",Color("#fff1ce"))
-	status.add_theme_color_override("font_outline_color",Color("#243629"))
-	status.add_theme_constant_override("outline_size",6)
-	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(status)
 	var source=FileAccess.open("res://data/aquatic_fixture.json",FileAccess.READ)
 	if source==null:
 		push_error("Fixture aquática ausente")
 		get_tree().quit(20)
 		return
 	fixture=JSON.parse_string(source.get_as_text())
-	aquatic=fixture.initial.duplicate(true)
-	var box=VBoxContainer.new()
-	box.position=Vector2(410,10)
-	ui.add_child(box)
-	water_label=Label.new()
-	water_label.add_theme_color_override("font_outline_color",Color("#243629"))
-	water_label.add_theme_constant_override("outline_size",6)
-	box.add_child(water_label)
-	var next=Button.new()
-	next.text="Dia +1 • água"
-	next.pressed.connect(_advance_water)
-	box.add_child(next)
-	_refresh_water()
+	_build_ui()
+	_start_world()
 	_update_room()
 	if smoke:
 		_smoke.call_deferred()
@@ -143,12 +178,423 @@ func _ready() -> void:
 		for arg in OS.get_cmdline_user_args():
 			if arg.begins_with("--capture-dir="):
 				_capture.call_deferred(arg.trim_prefix("--capture-dir="))
+			elif arg=="--video":
+				_video.call_deferred()
 
+func garden_cells() -> Array:
+	var out: Array=[]
+	for k in data.garden:
+		out.append(int(k))
+	out.sort()
+	return out
 
-func _process(_delta: float) -> void:
-	if is_instance_valid(hero):
-		_update_room()
+func _start_world() -> void:
+	sim=WorldSim.new()
+	sim.observed=true
+	var loaded=false
+	if not smoke and not _capture_mode() and FileAccess.file_exists(SAVE_PATH):
+		var r=Save.read(SAVE_PATH)
+		if r.has("state"):
+			sim.setup(r.state)
+			loaded=true
+			_say("Partida carregada (%s)." % r.source.get_file())
+		else:
+			_say(r.error)
+	if not loaded:
+		sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells()))
+	_rebuild_fauna()
+	_refresh_world_visuals(true)
 
+func _capture_mode() -> bool:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--capture-dir=") or arg=="--video":
+			return true
+	return false
+
+func _rebuild_fauna() -> void:
+	for n in fauna:
+		if is_instance_valid(n):
+			n.queue_free()
+	fauna.clear()
+	nodes_by_eco.clear()
+	for a in sim.state.fauna.animals:
+		if a.alive:
+			_spawn_animal(a)
+	for animal in fauna:
+		animal.set("peers",fauna)
+
+func _spawn_animal(a: Dictionary) -> Node:
+	var animal=CharacterBody2D.new()
+	animal.name="%s_%d" % [a.kind,int(a.id)]
+	animal.set_script(AnimalScript)
+	animal.set("kind",a.kind)
+	animal.set("animal_id",int(a.id))
+	animal.set("eco_id",int(a.id))
+	animal.set("clips",data["animal_clips"][a.kind])
+	animal.set("player",hero)
+	animal.set("world",self)
+	animal.position=Vector2(a.x,a.y)
+	actors.add_child(animal)
+	animal.home=Vector2(a.home[0],a.home[1])
+	if a.kind in ["hen","rooster"]:
+		animal.home=Vector2(902,326)+Vector2((int(a.id)%3)*7-7,(int(a.id)%2)*5)
+	fauna.append(animal)
+	nodes_by_eco[int(a.id)]=animal
+	_sync_animal(animal,a)
+	return animal
+
+func _sync_animal(node: Node,a: Dictionary) -> void:
+	if a.kind=="rabbit":
+		var age: int=int(a.age)
+		node.age_scale=0.6 if age<30 else 0.8 if age<70 else 1.0
+		if age<18:
+			var mother=nodes_by_eco.get(int(a.motherId))
+			if mother!=null and is_instance_valid(mother):
+				node.home=mother.home
+	if a.kind=="fox":
+		var away: bool=a.away
+		if away and node.visible and node.position.x<1490:
+			pass
+		elif away:
+			node.visible=false
+		elif not node.visible:
+			node.visible=true
+			node.position=Vector2(1500,clampf(node.position.y,120,700))
+			node.home=Vector2(1180,node.position.y)
+	if a.get("seekMate")!=null:
+		node.home=Vector2(a.seekMate[0],a.seekMate[1])
+
+func _sync_fauna() -> void:
+	var alive_ids={}
+	for a in sim.state.fauna.animals:
+		if not a.alive:
+			continue
+		alive_ids[int(a.id)]=true
+		var node=nodes_by_eco.get(int(a.id))
+		if node==null or not is_instance_valid(node):
+			node=_spawn_animal(a)
+			for n in fauna:
+				n.set("peers",fauna)
+		else:
+			_sync_animal(node,a)
+	for id in nodes_by_eco.keys():
+		if not alive_ids.has(id):
+			var n=nodes_by_eco[id]
+			nodes_by_eco.erase(id)
+			fauna.erase(n)
+			if is_instance_valid(n):
+				n.queue_free()
+
+# ---- API used by animals (all consumption goes through the stocks) ----
+func fauna_individual(id: int):
+	for a in sim.state.fauna.animals:
+		if int(a.id)==id:
+			return a
+	return null
+
+func time_scale() -> float:
+	return SPEEDS[speed_index]
+
+func game_hour() -> float:
+	return sim.state.minute/60.0 if sim!=null else 12.0
+
+func animal_moved(id: int,pos: Vector2) -> void:
+	var a=fauna_individual(id)
+	if a!=null:
+		a.x=pos.x
+		a.y=pos.y
+
+func food_here(id: int) -> float:
+	var a=fauna_individual(id)
+	if a==null:
+		return 0.0
+	return Fauna.food_available(sim.state.farm,a.kind,a.x,a.y)
+
+func animal_feed(id: int,minutes: float) -> float:
+	var a=fauna_individual(id)
+	if a==null:
+		return 0.0
+	return Fauna.feed(sim.state.fauna,sim.state.farm,a,minutes)
+
+func fox_attempt(id: int,prey: Node) -> bool:
+	var fox=fauna_individual(id)
+	var victim=fauna_individual(int(prey.eco_id))
+	if fox==null or victim==null:
+		return false
+	var ok=Fauna.attempt_kill(sim.state.fauna,sim.state.farm,fox,victim,sim.day())
+	if ok:
+		_say("A raposa capturou um coelho.")
+		_sync_fauna()
+	return ok
+
+func carcass_near(pos: Vector2,radius: float) -> Vector2:
+	var best=Vector2.INF
+	for d in sim.state.fauna.carcasses:
+		var p=Vector2(d.x,d.y)
+		if d.C>0.005 and p.distance_to(pos)<radius and (best==Vector2.INF or p.distance_to(pos)<best.distance_to(pos)):
+			best=p
+	return best
+
+func fox_eat(id: int,minutes: float) -> float:
+	var fox=fauna_individual(id)
+	if fox==null:
+		return 0.0
+	for d in sim.state.fauna.carcasses:
+		if Vector2(d.x,d.y).distance_to(Vector2(fox.x,fox.y))<12 and d.C>1e-6:
+			return Fauna.eat_carcass(sim.state.fauna,sim.state.farm,fox,d,minutes)
+	return 0.0
+
+# ---- clock, presentation ----
+func _process(delta: float) -> void:
+	if sim==null:
+		return
+	if not smoke and not _capture_mode():
+		var events: Array=sim.advance(delta*time_scale())
+		if not events.is_empty() or int(sim.day())!=autosave_day:
+			_on_new_day(events)
+	sync_timer-=delta
+	if sync_timer<=0:
+		sync_timer=1.0
+		_sync_fauna()
+	_update_room()
+	_update_light()
+	_update_hud()
+	if message_time>0:
+		message_time-=delta
+		if message_time<=0:
+			message.text=""
+
+func _on_new_day(events: Array) -> void:
+	_refresh_world_visuals(false)
+	_sync_fauna()
+	for e in events:
+		_say(e)
+	if autosave_day!=-1 and not smoke:
+		var err=Save.write(SAVE_PATH,sim.state)
+		if err!="":
+			_say(err)
+	autosave_day=sim.day()
+
+func _refresh_world_visuals(force: bool) -> void:
+	var cal=sim.calendar()
+	if force or cal.season!=season_shown:
+		season_shown=cal.season
+		var tex=_texture("ground_s%d.png" % season_shown)
+		if tex!=null:
+			ground_sprite.texture=tex
+		for t in trees:
+			var key="copa%d_%d" % [season_shown,int(t.e.tree)]
+			var r: Array=data.canopies[key]
+			var sp: Sprite2D=t.node.get_child(0)
+			var atlas: AtlasTexture=sp.texture
+			atlas.region=Rect2(r[0],r[1],r[2],r[3])
+			sp.position=Vector2(roundf(-r[2]/2.0),-r[3]+3)
+	var farm: Dictionary=sim.state.farm
+	_set_prop("comedouro",0 if farm.garden.stock.cropC<=1e-6 else 1 if farm.garden.stock.cropC<1.0 else 2)
+	var tank: float=farm.world.steward.tankMm if farm.world.get("steward") is Dictionary else 0.0
+	_set_prop("bebedouro",0 if tank<0.3 else 1 if tank<2.0 else 2)
+	beds.queue_redraw()
+
+func _set_prop(kind: String,frame: int) -> void:
+	if not props.has(kind):
+		return
+	var f: Array=props[kind].prop.frames[frame]
+	var sp: Sprite2D=props[kind].node.get_child(0)
+	sp.texture=_texture(f[0])
+
+func _update_light() -> void:
+	var cal=sim.calendar()
+	var sun: float=cal.sun
+	var day_c=Color(1,1,1)
+	var dusk_c=Color(1.0,0.80,0.66)
+	var night_c=Color(0.30,0.35,0.55)
+	var c: Color
+	if sun>0.25:
+		c=day_c
+	elif sun>0.0:
+		c=dusk_c.lerp(day_c,sun/0.25)
+	elif sun>-0.25:
+		c=night_c.lerp(dusk_c,(sun+0.25)/0.25)
+	else:
+		c=night_c
+	var raining: bool=_precip_now(cal)
+	if raining:
+		c=c*Color(0.82,0.84,0.9)
+	if active_room!="" and sun<0.25:
+		c=c.lerp(Color(0.92,0.80,0.62),0.75)
+	shade.color=c
+	rain.emitting=raining and active_room==""
+	if raining:
+		var snow: bool=cal.weather.tempC<=0.5
+		rain.direction=Vector2(0.15,1) if not snow else Vector2(0.3,1)
+		rain.initial_velocity_min=420.0 if not snow else 40.0
+		rain.initial_velocity_max=520.0 if not snow else 70.0
+		rain.color=Color(0.75,0.82,0.95,0.55) if not snow else Color(1,1,1,0.9)
+		rain.scale_amount_min=1.0 if not snow else 1.5
+		rain.scale_amount_max=1.0 if not snow else 2.5
+
+## Rain falls on a deterministic subset of hours of wet days.
+func _precip_now(cal: Dictionary) -> bool:
+	var mm: float=cal.weather.rainMm
+	if mm<=0:
+		return false
+	var h: int=int(cal.minute/60.0)
+	return Climate.hash01(4801,sim.day(),40+h)<minf(1.0,0.25+mm/25.0)
+
+func _build_ui() -> void:
+	var ui = CanvasLayer.new()
+	add_child(ui)
+	rain=CPUParticles2D.new()
+	rain.amount=240
+	rain.lifetime=1.2
+	rain.emission_shape=CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	rain.emission_rect_extents=Vector2(520,10)
+	rain.position=Vector2(320,-20)
+	rain.gravity=Vector2.ZERO
+	rain.spread=4.0
+	rain.emitting=false
+	ui.add_child(rain)
+	touch = Control.new()
+	touch.set_script(TouchScript)
+	ui.add_child(touch)
+	touch.connect("action_pressed",_on_action)
+	hero.set("touch_control",touch)
+	status = _label(ui,Vector2(10,6),13)
+	info = _label(ui,Vector2(10,60),11)
+	stock_label = _label(ui,Vector2(436,58),11)
+	message = _label(ui,Vector2(120,300),12)
+	message.size=Vector2(400,40)
+	message.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var bar=HBoxContainer.new()
+	bar.position=Vector2(436,6)
+	ui.add_child(bar)
+	speed_button=_button(bar,"1×",_toggle_speed)
+	_button(bar,"Salvar",_save)
+	_button(bar,"Carregar",_load)
+
+func _label(parent: Node,pos: Vector2,size: int) -> Label:
+	var l=Label.new()
+	l.position=pos
+	l.add_theme_color_override("font_color",Color("#fff1ce"))
+	l.add_theme_color_override("font_outline_color",Color("#243629"))
+	l.add_theme_constant_override("outline_size",5)
+	l.add_theme_font_size_override("font_size",size)
+	l.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	parent.add_child(l)
+	return l
+
+func _button(parent: Node,text: String,cb: Callable) -> Button:
+	var b=Button.new()
+	b.text=text
+	b.add_theme_font_size_override("font_size",11)
+	b.focus_mode=Control.FOCUS_NONE
+	b.pressed.connect(cb)
+	parent.add_child(b)
+	return b
+
+func _toggle_speed() -> void:
+	speed_index=(speed_index+1)%SPEEDS.size()
+	speed_button.text="%d×" % int(SPEEDS[speed_index])
+
+func _save() -> void:
+	var err=Save.write(SAVE_PATH,sim.state)
+	_say("Partida salva no dia %d." % sim.day() if err=="" else err)
+
+func _load() -> void:
+	var r=Save.read(SAVE_PATH)
+	if r.has("state"):
+		sim.setup(r.state)
+		_rebuild_fauna()
+		_refresh_world_visuals(true)
+		_say("Partida carregada.")
+	else:
+		_say(r.error)
+
+func _say(text: String) -> void:
+	if message==null:
+		return
+	message.text=text
+	message_time=4.0
+
+func _update_hud() -> void:
+	var cal=sim.calendar()
+	var w: Dictionary=cal.weather
+	var place: String=rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro"
+	status.text="Ilha Viva | M04 • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
+	var sky: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
+	var rep=sim.report()
+	var fox_txt: String="no vale"
+	for a in Fauna.alive_of(sim.state.fauna,"fox"):
+		fox_txt="fora do mapa" if a.away else "no vale"
+	if Fauna.alive_of(sim.state.fauna,"fox").is_empty():
+		fox_txt="território vago"
+	info.text="%.0f °C • %s • O₂ córrego %.1f mg/L\nCoelhos %d • Raposa %s" % [sim.air_temp(),sky,rep.minDO,int(rep.counts.get("rabbit",0)),fox_txt]
+	var s: Dictionary=sim.state.farm.garden.stock
+	stock_label.text="Mudas %d • Forragem %.2f kg C\nCisterna %d L" % [int(s.starts),s.cropC,roundi(rep.tankMm*100.0)]
+	var prompt: String=_context_action().label
+	touch.set("action_label",prompt)
+	touch.queue_redraw()
+
+## The best action for where the player stands (garden bed, stream, bed).
+func _context_action() -> Dictionary:
+	selected_plot=-1
+	var p: Vector2=hero.position
+	if active_room=="casa":
+		return {"kind":"sleep","label":"Dormir"}
+	for k in data.garden:
+		var pt: Array=data.garden[k]
+		if p.distance_to(Vector2(pt[0],pt[1]+6))<34:
+			var index=int(k)
+			selected_plot=index
+			var farm: Dictionary=sim.state.farm
+			var st=Farm.crop_status(farm,index)
+			beds.queue_redraw()
+			if st.kind=="empty":
+				return {"kind":"plant","index":index,"label":"Plantar"}
+			if st.kind=="ready":
+				return {"kind":"harvest","index":index,"label":"Colher"}
+			if farm.garden.stock.cropC>1e-6 and farm.world.cells[index].soil.litterC<0.6:
+				if farm.world.cells[index].soil.water>=60:
+					return {"kind":"mulch","index":index,"label":"Cobrir"}
+			return {"kind":"water","index":index,"label":"Regar"}
+	if _near_stream(p):
+		return {"kind":"stream","label":"Água"}
+	return {"kind":"","label":""}
+
+func _near_stream(p: Vector2) -> bool:
+	for poly in data.river_polys:
+		var pts=PackedVector2Array()
+		for q in poly:
+			pts.append(_v(q))
+		for i in range(pts.size()):
+			if Geometry2D.get_closest_point_to_segment(p,pts[i],pts[(i+1)%pts.size()]).distance_to(p)<16:
+				return true
+	return false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_E:
+		_on_action()
+
+func _on_action() -> void:
+	var a=_context_action()
+	match a.kind:
+		"":
+			_say("Aproxime-se de um canteiro, do córrego ou da cama.")
+		"sleep":
+			var cal=sim.calendar()
+			var until: float=6.0*60.0+(1440.0 if cal.minute>=6.0*60.0 else 0.0)
+			var ev=sim.advance(until-cal.minute)
+			_on_new_day(ev)
+			_say("Você dormiu até as 06:00.")
+		"stream":
+			_say(sim.collect_stream(hero.position.y).message)
+			_refresh_world_visuals(false)
+		_:
+			var r=sim.act(a.kind,int(a.index))
+			_say(r.message)
+			_refresh_world_visuals(false)
+
+# ---- geometry helpers ----
 func _v(a: Array) -> Vector2:
 	return Vector2(a[0],a[1])
 
@@ -218,141 +664,20 @@ func _update_room() -> void:
 			for n in rooms[id].open:
 				n.visible = id == next
 		active_room = next
-	status.text = "Ilha Viva | M03\n"+(rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro")+"\nFauna em movimento • protótipo"
 
+# ---- automated QA ----
 func _smoke() -> void:
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	if failed or rooms.size()!=4 or textures.size()<6 or not hero.get("assets_ok"):
-		push_error("M01: falha ao importar sprites/geometria")
-		get_tree().quit(3)
-		return
-	var original: Vector2 = hero.position
-	for id in rooms:
-		var center = Vector2.ZERO
-		var points: PackedVector2Array = rooms[id].polygon
-		for p in points:
-			center += p
-		center /= points.size()
-		hero.position = center
-		_update_room()
-		if active_room!=id or rooms[id].open.is_empty() or rooms[id].closed.is_empty():
-			get_tree().quit(4)
-			return
-		for n in rooms[id].closed:
-			if n.visible:
-				get_tree().quit(5)
-				return
-		for n in rooms[id].open:
-			if not n.visible:
-				get_tree().quit(6)
-				return
-	hero.position = original
-	_update_room()
-	if active_room!="":
-		get_tree().quit(7)
-		return
-	# Actual collision query through the entrance of each room, not just visibility.
-	for b in data["buildings"]:
-		var a: Vector2=_v(b.corners[0])
-		var f: Vector2=_v(b.corners[1])
-		var door: Vector2=a.lerp(f,(float(b.door[0])+float(b.door[1]))*0.5)
-		var normal: Vector2=Vector2(f.y-a.y,a.x-f.x).normalized()
-		var outside: Vector2=door-normal*8
-		var inside: Vector2=door+normal*8
-		hero.position=outside
-		await get_tree().physics_frame
-		if hero.test_move(hero.global_transform,inside-outside):
-			push_error("Porta bloqueada: "+b.id)
-			get_tree().quit(8)
-			return
-		hero.position=inside
-		_update_room()
-		if active_room!=b.id:
-			push_error("Gatilho interior: "+b.id)
-			get_tree().quit(9)
-			return
-		hero.position=outside
-		_update_room()
-		if active_room==b.id:
-			get_tree().quit(10)
-			return
-	hero.position=original
-	_update_room()
-	var starts: Dictionary={}
-	var fox: Node2D=null
-	for a in fauna:
-		starts[a.name]=a.position
-		if a.kind=="fox":
-			fox=a
-	# Observe native physics and animation for 180 frames.
-	for i in range(180):
-		await get_tree().physics_frame
-	var moved: int=0
-	var frames: int=0
-	for a in fauna:
-		if a.missing_frames!=0 or a.sprite.texture==null or not a.sprite.visible or a.frame_count<2:
-			push_error("Animal com falha de quadro: "+str(a.name))
-			get_tree().quit(11)
-			return
-		frames+=a.frame_count
-		if a.position.distance_to(starts[a.name])>1:
-			moved+=1
-	if moved==0 or fox==null:
-		get_tree().quit(12)
-		return
-	# Sated predator must not pursue prey, independent from UI rendering.
-	fox.force_sated=true
-	fox._decide()
-	if fox.state!="idle":
-		get_tree().quit(13)
-		return
-	var check: Dictionary=fixture.initial.duplicate(true)
-	var count=0
-	var max_error=0.0
-	for i in range(fixture.inputs.size()):
-		check=Aquatic.step(check,fixture.inputs[i],int(check.day)+1)
-		if not Aquatic.validate(check):
-			push_error("Balanço água "+str(i))
-			get_tree().quit(21)
-			return
-		for expected in fixture.checkpoints:
-			if int(expected.index)==i+1:
-				var target: Dictionary=expected.state
-				for r in range(check.reaches.size()):
-					for key in Aquatic.KEYS+["temp","shade"]:
-						var diff=absf(check.reaches[r][key]-target.reaches[r][key])
-						max_error=maxf(max_error,diff)
-						count+=1
-				for key in check.ledger:
-					max_error=maxf(max_error,absf(check.ledger[key]-target.ledger[key]))
-					count+=1
-	if max_error>0.00001:
-		push_error("Divergência JS/GDScript "+str(max_error))
-		get_tree().quit(22)
-		return
-	print("M03_SMOKE_OK rooms=",rooms.size()," fauna=",fauna.size()," moved=",moved," frames=",frames," missing=0 aquatic_days=",fixture.inputs.size()," comparisons=",count," max_error=",max_error)
-	get_tree().quit()
-
-func _advance_water() -> void:
-	if sample_index>=fixture.inputs.size():
-		return
-	var next: Dictionary=Aquatic.step(aquatic,fixture.inputs[sample_index],int(aquatic.day)+1)
-	if next.is_empty() or not Aquatic.validate(next):
-		push_error("Tick aquático rejeitado")
-		return
-	aquatic=next
-	sample_index+=1
-	_refresh_water()
-
-func _refresh_water() -> void:
-	var r: Dictionary=Aquatic.report(aquatic)
-	water_label.text="Água • cenário de teste\nDia %d | O₂ %.1f mg/L" % [sample_index,r.minDO]
+	await load("res://scripts/smoke_m04.gd").run(self)
 
 func _capture(folder: String) -> void:
 	if await Capture.run(self,folder):
-		print("M03_CAPTURE_OK")
+		print("M04_CAPTURE_OK")
 		get_tree().quit()
 	else:
 		push_error("Capturas falharam")
 		get_tree().quit(23)
+
+func _video() -> void:
+	await Capture.video(self)
+	print("M04_VIDEO_OK")
+	get_tree().quit()

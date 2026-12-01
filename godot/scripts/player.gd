@@ -8,6 +8,7 @@ var sprite: Sprite2D
 var dir: String = "down"
 var gait: float = 0.0
 var assets_ok: bool = true
+var running: bool = false
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -45,6 +46,7 @@ func _physics_process(delta: float) -> void:
 			dir = "right" if input.x>0 else "left"
 		elif absf(input.y)>absf(input.x)*1.15:
 			dir = "down" if input.y>0 else "up"
+	running=run and input.length()>0.08
 	velocity=input*(135.0 if run else 82.0)
 	var before = position
 	move_and_slide()
@@ -63,3 +65,5 @@ func _set_frame(action: String,index: int) -> void:
 	sprite.texture = frames[f.id]
 	sprite.scale = Vector2(-0.45 if f.mirror else 0.45,0.45)
 	sprite.offset = Vector2(-(f.w-f.ax if f.mirror else f.ax),-f.ay)
+	# Whole-pixel feet anchor on screen-space grid (prevents sub-pixel shimmer).
+	sprite.position = position.round()-position

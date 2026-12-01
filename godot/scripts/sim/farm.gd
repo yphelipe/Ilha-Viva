@@ -21,11 +21,11 @@ static func steward_indices(world: Dictionary) -> Array:
 	var home=home_index(world)
 	return [home-int(world.w),home-1,home+1,home+int(world.w)]
 
-static func create(w: int,h: int,seed: int) -> Dictionary:
+static func create(w: int,h: int,seed: int,beds: Array=[]) -> Dictionary:
 	var farm=Land.init_flora(w,h,seed)
 	farm.world.day=99
 	var plots: Array=[]
-	for index in bed_indices(farm.world):
+	for index in (beds if not beds.is_empty() else bed_indices(farm.world)):
 		var s: Dictionary=farm.world.cells[index].soil
 		s.litterC+=s.plantC
 		s.litterN+=s.plantN

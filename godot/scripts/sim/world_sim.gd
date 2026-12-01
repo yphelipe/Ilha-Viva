@@ -11,9 +11,10 @@ const START_MINUTE=6*60+30
 
 var state: Dictionary={}
 var events: Array=[]
+var observed: bool=false
 
-static func create(animals: Array,aquatic_initial: Dictionary) -> Dictionary:
-	var farm=Farm.create(8,7,SEED)
+static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[]) -> Dictionary:
+	var farm=Farm.create(8,7,SEED,beds)
 	farm=Farm.step(farm)
 	var aq: Dictionary=aquatic_initial.duplicate(true)
 	aq.day=int(farm.world.day)
@@ -56,7 +57,7 @@ func advance(minutes: float) -> Array:
 
 func end_day() -> Array:
 	var cl=climate()
-	var r=Fauna.daily(state.fauna,state.farm,day(),cl)
+	var r=Fauna.daily(state.fauna,state.farm,day(),cl,observed)
 	var next=Farm.step(state.farm,cl)
 	if next.is_empty():
 		push_error("Tick de solo rejeitado")
@@ -103,3 +104,30 @@ func validate() -> String:
 	if absf(r.landResidualC)>1e-6 or absf(r.landResidualN)>1e-6:
 		return "land balance %s %s" % [r.landResidualC,r.landResidualN]
 	return ""
+
+## Stream water to the cistern: a transfer between two explicit stocks.
+## The reach records it as outflow, so the freshwater ledger stays closed.
+func collect_stream(y: float) -> Dictionary:
+	var st=state.farm.world.get("steward")
+	if not st is Dictionary:
+		return {"ok":false,"message":"Cisterna indisponível."}
+	var cl=climate()
+	if cl.tempC<=0:
+		return {"ok":false,"message":"O córrego está congelado."}
+	var reaches: Array=state.aquatic.reaches
+	var r: Dictionary=reaches[mini(reaches.size()-1,int(floor(y/112.0)))]
+	var liters=minf(minf(40.0,(4.0-st.tankMm)*100.0),r.water*0.01)
+	if liters<=1e-6:
+		return {"ok":false,"message":"Cisterna cheia." if st.tankMm>=4.0-1e-9 else "Pouca água neste trecho."}
+	var frac: float=liters/r.water
+	var ox: float=r.oxygen*frac
+	var mn: float=r.minN*frac
+	r.water-=liters
+	r.oxygen-=ox
+	r.minN-=mn
+	state.aquatic.ledger.waterOut+=liters
+	state.aquatic.ledger.oxygenOut+=ox
+	state.aquatic.ledger.nitrogenOut+=mn
+	st.tankMm+=liters/100.0
+	state.farm.garden.collectedWaterL=float(state.farm.garden.get("collectedWaterL",0.0))+liters
+	return {"ok":true,"message":"Balde cheio: %d L levados à cisterna." % roundi(liters)}
