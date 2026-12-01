@@ -100,3 +100,10 @@ Pacote local Ilha_Viva_Claude_Transferencia_CP22.zip preparado e validado, códi
 A base leve CP-22 foi importada e recompilada com hash idêntico. O Campo 15 usa ciclo vital individual dos coelhos, reservas e mortalidade da raposa e forrageio local com memória curta. Gestação, nascimento, crescimento e carcaça transferem estoques explícitos de C e N. O jogo mantém o mapa, os controles, o manejo e os sprites da base.
 
 Build HTML offline e evidências em `runtime/campo-continental`. Ver [[CAMPO_15_RELATORIO]] e [[checkpoints/CP-2026-12-01-23]]. Próximo marco previsto é água doce com temperatura, oxigênio e recursos finitos. A sustentabilidade alimentar da raposa continua em aberto.
+
+
+## CP-24 | Campo 16 em implementação integrada
+
+Módulo `runtime/campo-continental/src/aquatic.js`: sete trechos do riacho, água em L, O₂ em g, C/N em kg, temperatura, entradas externas explícitas, advecção de água/O₂/N, algas, detritos, decomposição aeróbia, evaporação e troca gasosa. Tick diário integrado, painel por linha do mapa e migração de saves Campo 15. O modelo de lagoa é cenário unitário, não mapa jogável. Coleta continua no sistema terrestre anterior, sem conexão com a vazão aquática. Parâmetros sintéticos, sem calibração; sem peixes, pesca, lago visual ou gelo. Modelo executado em V8 nesta sessão: 4810 verificações, 730 dias determinísticos, resíduo máximo 3.3178366720676422e-9 (unidades por balanço); sintaxe do código integrado compilada. Node CLI, HTML 16 e Chromium 16 ainda não verificados nesta sessão; workflow atualizado para gerar e testar, mantendo HTML 14/15. VERSION e último build oficial permanecem Campo 15 até evidência do novo build. Próxima ação: verificar CI, publicar HTML 16, conectar hidrologia/coleta e desenvolver lago/peixes após validação. Preservar os 135 PNGs e investigar extinção no Campo 15.
+
+Referências: https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water e https://www.epa.gov/national-aquatic-resource-surveys/indicators-dissolved-oxygen .

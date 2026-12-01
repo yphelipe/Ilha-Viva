@@ -1,0 +1,12 @@
+{
+  "checks": 4810,
+  "max": 3.3178366720676422e-9,
+  "days": 730,
+  "coldDO": 11.248633296891738,
+  "hotDO": 6.465216819018161,
+  "loadedDO": 0.6092329653979233,
+  "dryWater": 0,
+  "runtime": "V8 isolated JavaScript",
+  "browser": "not run",
+  "nodeCLI": "not run"
+}

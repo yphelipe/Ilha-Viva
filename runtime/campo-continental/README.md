@@ -18,3 +18,10 @@ Use `CHROMIUM_PATH` para um Chromium já instalado. A suíte gera capturas e mé
 O [Campo 14](Ilha_Viva_Campo_Continental_14.html) mantém o SHA-256 original CP-22. Para reconstruí-lo, use o commit `a4c0e63` em outro checkout. O teste `qa/test14.py` continua validando o HTML 14 preservado. A base leve contém 135 PNGs de runtime. Os 560 recortes complementares e as fontes históricas seguem nos pacotes anteriores.
 
 O [relatório técnico](../../Ilha_Viva_Obsidian/docs/CAMPO_15_RELATORIO.md) descreve o modelo, os testes e as limitações.
+
+
+## CP-24 | Campo 16 em implementação integrada
+
+Módulo `runtime/campo-continental/src/aquatic.js`: sete trechos do riacho, água em L, O₂ em g, C/N em kg, temperatura, entradas externas explícitas, advecção de água/O₂/N, algas, detritos, decomposição aeróbia, evaporação e troca gasosa. Tick diário integrado, painel por linha do mapa e migração de saves Campo 15. O modelo de lagoa é cenário unitário, não mapa jogável. Coleta continua no sistema terrestre anterior, sem conexão com a vazão aquática. Parâmetros sintéticos, sem calibração; sem peixes, pesca, lago visual ou gelo. Modelo executado em V8 nesta sessão: 4810 verificações, 730 dias determinísticos, resíduo máximo 3.3178366720676422e-9 (unidades por balanço); sintaxe do código integrado compilada. Node CLI, HTML 16 e Chromium 16 ainda não verificados nesta sessão; workflow atualizado para gerar e testar, mantendo HTML 14/15. VERSION e último build oficial permanecem Campo 15 até evidência do novo build. Próxima ação: verificar CI, publicar HTML 16, conectar hidrologia/coleta e desenvolver lago/peixes após validação. Preservar os 135 PNGs e investigar extinção no Campo 15.
+
+Referências: https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water e https://www.epa.gov/national-aquatic-resource-surveys/indicators-dissolved-oxygen .

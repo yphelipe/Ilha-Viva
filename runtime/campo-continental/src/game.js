@@ -1022,7 +1022,7 @@ function validateFieldPlayer(farm, player) {
 
 function encodeFarmSave(farm, player) {
     validateFieldPlayer(farm, player);
-    validateFarm(farm);lvValidate(farm.livestock);phenologyValidate(farm);dcValidate(farm);pxValidate(farm);
+    validateFarm(farm);lvValidate(farm.livestock);phenologyValidate(farm);dcValidate(farm);pxValidate(farm);aqValidate(farm.aquatic,farm.world.day);
     return JSON.stringify({format:'ilha-viva/vale-do-amieiro', version:1, farm,
         player:{x:player.x, y:player.y, dir:player.dir}});
 }
@@ -1033,7 +1033,7 @@ function decodeFarmSave(text) {
         throw Error('Arquivo de outra região ou versão.');
     validateFieldPlayer(data.farm, data.player);
     validateFarm(data.farm);if(data.farm.livestock){data.farm.livestock=lvMigrate(data.farm.livestock);lvValidate(data.farm.livestock);if(data.farm.livestock.day!==data.farm.world.day)throw Error("Dia do manejo incompatível");}else data.farm.livestock=lvNew(data.farm.world.day);
-    data.farm.phenology??=phenologyInit(data.farm);phenologyValidate(data.farm);if(!data.farm.decomposition)data.farm=dcInit(data.farm);dcValidate(data.farm);if(!data.farm.reproduction)data.farm=rpInit(data.farm);if(!data.farm.forest)data.farm=fwInit(data.farm);fwValidate(data.farm);rpValidate(data.farm);if(!data.farm.predation)data.farm=pxInit(data.farm);data.farm=faunaMigrate(data.farm);pxValidate(data.farm);return {farm:data.farm, player:data.player};
+    data.farm.phenology??=phenologyInit(data.farm);phenologyValidate(data.farm);if(!data.farm.decomposition)data.farm=dcInit(data.farm);dcValidate(data.farm);if(!data.farm.reproduction)data.farm=rpInit(data.farm);if(!data.farm.forest)data.farm=fwInit(data.farm);fwValidate(data.farm);rpValidate(data.farm);if(!data.farm.predation)data.farm=pxInit(data.farm);data.farm=faunaMigrate(data.farm);pxValidate(data.farm);data.farm.aquatic??=aqInit(data.farm.world.day);aqValidate(data.farm.aquatic,data.farm.world.day);return {farm:data.farm, player:data.player};
 }
 
 const element = id => document.getElementById(id);
@@ -1407,9 +1407,9 @@ function pxStep(f,{allowHunt=true,allowForage=true}={}){const z=structuredClone(
 }
 function pxActors(){if(!pxImage.naturalWidth||!farm.predation)return [];const arr=[],a=farm.predation.fox,now=performance.now();let x=a.x,y=a.y,act=a.action,face=a.face;const elapsed=lvMotion?(now-lvMotion.start)/1000:20;if(elapsed<4&&a.route.length>1){const u=Math.min(1,elapsed/2.5),p=lvInterpolate(a.route,u);x=p.x;y=p.y;face=p.face??face;if(u<1)act='walk';else if(a.action==='hunt'&&elapsed<2.8)act='stalk';else if(a.action==='hunt'&&elapsed<3.1)act='jump'}const key=({rest:'rest',walk:'walk',search:'walk',stalk:'stalk',escape:'alert',hunt:'meat',meat:'meat',berry:'berry',jump:'jump'})[act],frames=PX_ATLAS[key],r=frames[Math.floor(now/180)%frames.length];if(a.alive)arr.push({y,draw:g=>{g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));g.scale(face,1);g.drawImage(pxImage,...r,Math.round(-r[2]/2),-r[3],r[2],r[3]);g.restore()}});for(const p of fwSites(farm)){if(farm.world.cells[p.i].soil.berryC*100<.015)continue;const b=PX_ATLAS.fruit[0];arr.push({y:p.y,draw:g=>g.drawImage(pxImage,...b,Math.round(p.x-camera.x-b[2]/2),Math.round(p.y-camera.y-b[3]),b[2],b[3])})}return arr}
 
-function liveStep(f){const prepared=dcPrepare(f);return pxStep(fwStep(rpStep(dcFinish(f,phenologyStep(f,lvStep(stepFarm(prepared)))))))}
+function liveStep(f){const prepared=dcPrepare(f);const next=pxStep(fwStep(rpStep(dcFinish(f,phenologyStep(f,lvStep(stepFarm(prepared)))))));return aqFarmStep(next)}
 
-let farm = createFarm(COLS, ROWS, 4801);farm.livestock=lvNew(farm.world.day);farm.phenology=phenologyInit(farm);farm=dcInit(farm);dcValidate(farm);farm=rpInit(farm);rpValidate(farm);farm=fwInit(farm);fwValidate(farm);farm=faunaMigrate(pxInit(farm));pxValidate(farm);
+let farm = createFarm(COLS, ROWS, 4801);farm.livestock=lvNew(farm.world.day);farm.phenology=phenologyInit(farm);farm=dcInit(farm);dcValidate(farm);farm=rpInit(farm);rpValidate(farm);farm=fwInit(farm);fwValidate(farm);farm=faunaMigrate(pxInit(farm));pxValidate(farm);farm.aquatic=aqInit(farm.world.day);
 let lvMotion=null;
 let player = {x:805,y:415,dir:'down'};
 const camera = {x:0,y:0};
@@ -1456,6 +1456,7 @@ function updatePanel() {
     const l=w.last?.ledger;const localTemp=cl.tempC-(c.z-profile.stationElevationM)*.0065;
     element('hydrology').textContent='Solo: '+(c.soil.water<40?'seco':c.soil.water>85?'muito úmido':'úmido')+' · '+(c.soil.snow>0?'Neve '+formatted(c.soil.snow)+' mm · ':'')+'Água superficial '+formatted(c.surface)+' mm · '+(localTemp<=0?'frio local':'')+' · Evaporação superficial no vale '+formatted((l?.surfaceEvap??0)*100)+' L/dia';
     updateStock();
+    const aq=farm.aquatic.reaches[row-1];element('aquatic-status').textContent='Riacho, trecho '+row+' / '+ROWS+' · '+formatted(aq.temp)+' °C · Oxigênio '+formatted(aqDO(aq))+' mg/L · Água '+formatted(aq.water)+' L · Algas '+formatted(aq.algaeC*1000)+' g C · Detritos '+formatted(aq.detC*1000)+' g C';
     const dc=dcReport(farm);element('decomposition-status').textContent='Detritos nesta parcela: madeira '+formatted(c.soil.woodC*100)+' kg C · folhas '+formatted(c.soil.leafC*100)+' kg C. Transferido para matéria orgânica ativa no vale: '+formatted(dc.transferred.woodC+dc.transferred.leafC)+' kg C.';
     const rp=rpReport(farm);element('reproduction-status').textContent='Banco de sementes: '+rp.stocks.seedC.toFixed(3)+' kg C em '+rp.seedCells+' parcelas · Polinizadores ativos: '+rp.active+' · Visitas cruzadas: '+rp.ledger.crossVisits+' · Germinação acumulada: '+rp.ledger.germinatedC.toFixed(3)+' kg C.';
     const fr=fwReport(farm);element('forest-status').textContent='Floresta: '+fr.animals+' animais · Sementes arbóreas '+fr.stocks.mastC.toFixed(2)+' kg C · Reservas enterradas '+fr.stocks.cacheC.toFixed(2)+' kg C · Consumo de sementes herbáceas '+fr.ledger.herbEatenC.toFixed(3)+' kg C.';
@@ -1704,7 +1705,7 @@ element('collect').onclick=()=>{
 };
 window.Continental={
     snapshot:()=>structuredClone({world:farm.world,farm,player,camera,season:seasonNames[season],action:work?.kind??(isMoving?(isRunning?'run':'walk'):'idle')}),
-    step,move,predationReport:()=>pxReport(farm),forestReport:()=>fwReport(farm),reproductionReport:()=>rpReport(farm),decompositionReport:()=>dcReport(farm),livestockReport:()=>lvReport(farm.livestock),artMode:()=>newArt?'new':'original'
+    step,move,aquaticReport:()=>aqReport(farm.aquatic),predationReport:()=>pxReport(farm),forestReport:()=>fwReport(farm),reproductionReport:()=>rpReport(farm),decompositionReport:()=>dcReport(farm),livestockReport:()=>lvReport(farm.livestock),artMode:()=>newArt?'new':'original'
 };
 scenery.onload=schedule;scenery.src=NEW_SCENE;
 element('visual').onclick=()=>{if(work)return;const previous=newArt;newArt=!newArt;if(blocked(player.x,player.y)||faunaVisible(farm).some(a=>a.alive!==false&&blocked(a.x,a.y))||farm.forest.animals.some(a=>blocked(a.x,a.y))||(farm.predation.fox.alive&&blocked(farm.predation.fox.x,farm.predation.fox.y))){newArt=previous;notice('Afaste-se da construção antes de trocar a arte.');return}lvMotion=null;scenery.src=newArt?NEW_SCENE:SCENE_IMAGE;element('visual').textContent=newArt?'Arte nova':'Arte anterior';element('visual').setAttribute('aria-pressed',String(newArt));schedule()};
