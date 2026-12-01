@@ -271,3 +271,7 @@ Retomar [[docs/PRODUCAO_RURAL_M06]] e `godot/design/rural_contract_m06.json`. Au
 
 ## CP-44 | Missão M06 pronta para execução
 Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689ec2, branch de planejamento descendente direto verificada. Integrar após conferir HEAD. A missão consolida CP-38 a CP-43, com programação em paralelo ao piloto PixelLab (até 100 gerações, lote posterior até 400 somente após aprovação visual). Não alterar main, não reiniciar, não declarar build/teste/gasto antes de execução. Próximo: usuário enviar comando ao Claude e avaliar entregas.
+
+
+## CP-45 | Guarda de orçamento PixelLab
+[[docs/checkpoints/CP-2026-12-01-45]]: ferramenta offline `tools/pixellab_budget_m06.mjs`, modelo `godot/design/pixellab_ledger_template.json`, 33 verificações V8 aprovadas. CLI/MCP/CI pendentes. Missão M06 CP-44 permanece vigente; sem gasto ou alteração de runtime.
