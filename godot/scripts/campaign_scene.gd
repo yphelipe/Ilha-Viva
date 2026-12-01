@@ -1,0 +1,241 @@
+extends RefCounted
+## M06 scene layer of the campaign profile: structure states (visual + physical), the coop door
+## collider, delivery box, contextual actions and the timed-work mode. It owns no simulation
+## state: everything it shows or changes goes through WorldSim/Campaign.
+const Campaign=preload("res://scripts/sim/campaign.gd")
+const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+const WorldArt="res://data/world_art.json"
+const TINT={"ruina":Color(0.62,0.57,0.52),"parcial":Color(0.8,0.75,0.7),"interditado":Color(0.7,0.65,0.6),"quebrada":Color(1,1,1)}
+const BROKEN_FENCES=[Vector2(865,482),Vector2(1015,482),Vector2(865,652),Vector2(965,652)]
+var vale
+var fences: Array=[]            ## {node, body, pos, garden}
+var door_body: StaticBody2D
+var door_a: Vector2
+var door_b: Vector2
+var door_mid: Vector2
+var coop_center: Vector2
+var nest_pos: Vector2
+var bed_pos: Vector2=Vector2.INF
+var delivery_pos: Vector2
+var delivery_node: Node2D
+var working: bool=false
+var work_label: Label
+var last_structs: Dictionary={}
+var last_door: bool=true
+var door_marker: Node2D
+
+func setup(v) -> void:
+	vale=v
+	for b in vale.data.buildings:
+		if b.id=="galinheiro":
+			var poly: PackedVector2Array=vale.rooms.galinheiro.polygon
+			var c=Vector2.ZERO
+			for p in poly:
+				c+=p
+			coop_center=c/poly.size()
+			var l=vale._v(b.walls[0][1])
+			var r=vale._v(b.walls[1][0])
+			door_a=l
+			door_b=r
+			door_mid=(l+r)/2.0
+			for o in b.objects:
+				if o.kind=="ninho":
+					nest_pos=Vector2(o.x,o.y)
+		if b.id=="casa":
+			for o in b.objects:
+				if o.kind=="cama":
+					bed_pos=Vector2(o.x,o.y)
+	delivery_pos=vale.decor._spot(Vector2(735,438),6.0) if vale.decor!=null else Vector2(735,438)
+	if delivery_pos==Vector2.INF:
+		delivery_pos=Vector2(735,438)
+	# coop door: a physical segment across the doorway that exists while the door is closed
+	door_body=StaticBody2D.new()
+	var shape=CollisionShape2D.new()
+	var seg=SegmentShape2D.new()
+	seg.a=door_a
+	seg.b=door_b
+	shape.shape=seg
+	door_body.add_child(shape)
+	vale.add_child(door_body)
+	door_marker=Node2D.new()
+	vale.actors.add_child(door_marker)
+	door_marker.position=door_mid
+	var rect=ColorRect.new()
+	rect.size=Vector2(maxf(absf(door_b.x-door_a.x),6.0),3.0)
+	rect.position=Vector2(-rect.size.x/2.0,-2)
+	rect.color=Color("#6b4a2a")
+	door_marker.add_child(rect)
+	delivery_node=vale.decor._sprite(vale.actors,"crate",delivery_pos.round())
+	vale._box(delivery_pos+Vector2(0,-3),Vector2(12,6))
+	# the sprites of the garden fence segments get a deterministic gap while the fence is broken
+	for f in fences:
+		f.garden=f.pos.y>=478.0 and f.pos.y<=656.0 and f.pos.x>=800.0 and f.pos.x<=1080.0
+	refresh()
+
+func camp() -> Dictionary:
+	return vale.sim.state.farm.campaign
+
+func broken(pos: Vector2) -> bool:
+	for b in BROKEN_FENCES:
+		if b.distance_to(pos)<2.0:
+			return true
+	return false
+
+func refresh() -> void:
+	var c: Dictionary=camp()
+	var fixed: bool=c.structures.cerca_horta.state=="reparada"
+	for f in fences:
+		var off: bool=f.garden and not fixed and broken(f.pos)
+		f.node.visible=not off
+		f.body.get_child(0).set_deferred("disabled",off)
+	for id in ["galinheiro","deposito","celeiro"]:
+		if not vale.rooms.has(id):
+			continue
+		var st: String=c.structures[id].state
+		var col=Color(1,1,1)
+		if st in ["ruina","parcial","interditado"]:
+			col=TINT[st]
+		for n in vale.rooms[id].closed:
+			n.modulate=col
+	var closed: bool=not c.doors.galinheiro and c.structures.galinheiro.state=="reparado"
+	door_body.get_child(0).set_deferred("disabled",not closed)
+	door_marker.visible=closed
+	if vale.decor!=null and delivery_node!=null:
+		delivery_node.modulate=Color(1,1,1) if c.delivered.is_empty() else Color(1.0,0.9,0.5)
+
+# ------------------------------------------------------------------ contextual actions
+func _near_plot() -> int:
+	for k in vale.data.garden:
+		var pt: Array=vale.data.garden[k]
+		if vale.hero.position.distance_to(Vector2(pt[0],pt[1]+6))<34:
+			return int(k)
+	return -1
+
+func actions_here() -> Array:
+	var out: Array=[]
+	var sim=vale.sim
+	var c: Dictionary=camp()
+	var p: Vector2=vale.hero.position
+	if c.work!=null:
+		out.append({"label":"Cancelar obra","kind":"cancel_work"})
+		return out
+	if p.distance_to(delivery_pos)<42:
+		out.append({"label":"Receber entrega" if not c.delivered.is_empty() else "Caixa vazia","kind":"collect_delivered"})
+	if vale.active_room=="galinheiro" or p.distance_to(door_mid)<40:
+		if c.structures.galinheiro.state=="reparado":
+			out.append({"label":"Fechar porta" if not c.doors.galinheiro else "Abrir porta","kind":"door"})
+			if vale.active_room=="galinheiro":
+				out.append({"label":"Pôr ração (1 kg)","kind":"trough"})
+				out.append({"label":"Coletar ovos (%d)" % int(c.nest.eggs),"kind":"eggs"})
+	var plot=_near_plot()
+	if plot>=0:
+		vale.selected_plot=plot
+		var info=Campaign.crop_progress(sim.state,plot)
+		if info.kind=="empty":
+			out.append({"label":"Plantar alface","kind":"plant","crop":"lettuce","index":plot})
+			out.append({"label":"Plantar feijão","kind":"plant","crop":"bean","index":plot})
+		else:
+			if info.kind=="ready":
+				out.append({"label":"Colher","kind":"harvest","index":plot})
+			out.append({"label":"Regar","kind":"water","index":plot})
+	if vale._near_stream(p):
+		out.append({"label":"Água","kind":"stream"})
+	var cell: int=Fauna.cell_at(p.x,p.y)
+	if sim.state.farm.world.cells[cell].soil.get("woodC",0.0)*100.0>=0.4 and vale.active_room=="":
+		out.append({"label":"Madeira","kind":"wood","index":cell})
+	for id in ["galinheiro","deposito","cerca_horta"]:
+		var pos: Vector2=_struct_pos(id)
+		if p.distance_to(pos)<70 and c.structures[id].state!=Campaign.STRUCTS[id].get("to",""):
+			var info2=Campaign.repair_info(c,id)
+			out.append({"label":"Reformar %s (%.0f/%.0f)" % [info2.name,info2.have,info2.wood],"kind":"repair","id":id})
+	if vale.active_room=="casa":
+		out.append({"label":"Dormir","kind":"sleep"})
+	return out
+
+func _struct_pos(id: String) -> Vector2:
+	match id:
+		"galinheiro":
+			return coop_center
+		"deposito":
+			var poly: PackedVector2Array=vale.rooms.deposito.polygon
+			var c=Vector2.ZERO
+			for q in poly:
+				c+=q
+			return c/poly.size()
+		"cerca_horta":
+			return Vector2(915,482)
+	return Vector2.INF
+
+func primary_label() -> String:
+	var a=actions_here()
+	return a[0].label if not a.is_empty() else ""
+
+func perform(a: Dictionary) -> void:
+	var sim=vale.sim
+	var r: Dictionary={"ok":false,"message":""}
+	match a.kind:
+		"collect_delivered":
+			r=sim.collect_delivered()
+		"door":
+			r=sim.toggle_door()
+			if r.ok and not camp().doors.galinheiro:
+				var outside=0
+				for h in Fauna.alive_of(sim.state.fauna,"hen"):
+					if not Geometry2D.is_point_in_polygon(Vector2(h.x,h.y),vale.rooms.galinheiro.polygon):
+						outside+=1
+				if outside>0:
+					r.message+=" Há %d galinha(s) do lado de fora." % outside
+		"trough":
+			r=sim.fill_trough(1.0)
+		"eggs":
+			r=sim.collect_eggs()
+		"plant":
+			r=sim.plant_crop(int(a.index),a.crop)
+		"harvest":
+			r=sim.harvest_crop(int(a.index))
+		"water":
+			r=sim.water_crop(int(a.index))
+		"stream":
+			r=sim.collect_stream(vale.hero.position.y)
+		"wood":
+			r=sim.collect_wood(int(a.index))
+		"repair":
+			r=sim.repair(a.id)
+			if r.ok:
+				working=true
+				vale.hero.set("frozen",true)
+		"cancel_work":
+			r=Campaign.cancel_work(sim.state)
+			working=false
+			vale.hero.set("frozen",false)
+		"sleep":
+			var ev=sim.sleep_until_morning()
+			vale._on_new_day(ev)
+			r={"ok":true,"message":"Você dormiu até as 06:00."}
+		"eat":
+			r=sim.eat(a.item,1.0)
+		"drink":
+			r=sim.drink()
+	vale._say(r.message)
+	vale._refresh_world_visuals(false)
+	refresh()
+
+## Called every frame while the game runs: advances the crew's work in accelerated time.
+func process_work(delta: float) -> void:
+	var c: Dictionary=camp()
+	if c.work==null:
+		if working:
+			working=false
+			vale.hero.set("frozen",false)
+			refresh()
+			vale._refresh_world_visuals(false)
+		return
+	working=true
+	var ev: Array=vale.sim.advance(delta*40.0)
+	for e in ev:
+		vale._say(e)
+	if c.work==null:
+		working=false
+		vale.hero.set("frozen",false)
+		refresh()
+		vale._refresh_world_visuals(false)

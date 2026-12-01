@@ -362,6 +362,7 @@ func _target_speed() -> float:
 	slow=names[0]
 	fast=names[names.size()-1]
 	mid=names[names.size()/2]
+	var single: bool=names.size()==1
 	match state:
 		"wander","investigate","forage","home":
 			return RigDb.nominal(rig_sp,slow)*0.9
@@ -370,9 +371,9 @@ func _target_speed() -> float:
 		"leave":
 			return RigDb.nominal(rig_sp,mid)
 		"chase":
-			return RigDb.nominal(rig_sp,fast)*0.95
+			return RigDb.nominal(rig_sp,fast)*(1.7 if single else 0.95)
 		"flee":
-			return RigDb.nominal(rig_sp,fast)*0.92
+			return RigDb.nominal(rig_sp,fast)*(1.6 if single else 0.92)
 	return 0.0
 
 func _physics_process(delta: float) -> void:
@@ -451,12 +452,22 @@ func _animate_rig(delta: float,displacement: Vector2) -> void:
 		var ax=absf(vel.x)
 		var ay=absf(vel.y)
 		var horizontal: bool=face in ["e","w"]
+		var dirs: Array=rig_sp.get("dirs",["e","w","s","n"])
+		var has_s: bool=dirs.has("s")
+		var has_n: bool=dirs.has("n")
 		if horizontal:
-			want=face if ax>=ay*0.8 else ("s" if vel.y>0 else "n")
+			want=face
+			if ax<ay*0.8:
+				if vel.y>0 and has_s:
+					want="s"
+				elif vel.y<0 and has_n:
+					want="n"
 		else:
 			want=face if ay>=ax*0.8 else ("e" if vel.x>0 else "w")
 		if horizontal and want==face:
 			want="e" if vel.x>0.5 else ("w" if vel.x<-0.5 else face)
+		if not horizontal and not (want in ["s","n"]) and not dirs.has(want):
+			want="e" if vel.x>0 else "w"
 		if want!=face:
 			dir_timer+=delta
 			if dir_timer>=FLIP_HOLD:
@@ -488,6 +499,8 @@ func _animate_rig(delta: float,displacement: Vector2) -> void:
 				wanted_clip="pounce"
 			"sleep":
 				wanted_clip="sleep" if rig_sp.clips.has("sleep") else ("rest" if rig_sp.clips.has("rest") else "idle")
+			"rest":
+				wanted_clip="rest" if rig_sp.clips.has("rest") else "idle"
 	clip_time+=delta
 	if wanted_clip!="gait" and wanted_clip!=clip:
 		if clip_time>=HOLD or clip=="gait":
@@ -517,7 +530,10 @@ func _animate_rig(delta: float,displacement: Vector2) -> void:
 		_show_rig(clip,idx)
 
 func _dir_key() -> String:
-	return "e" if face=="w" else face
+	return face if face!="w" or rig_sp.get("dirs",["e"]).has("w") else "e"
+
+func _mirrored() -> bool:
+	return face=="w" and not rig_sp.get("dirs",["e"]).has("w")
 
 func _set_rig_sprite(entry: Dictionary) -> void:
 	var tex: Texture2D=RigDb.texture(entry.file)
@@ -527,14 +543,14 @@ func _set_rig_sprite(entry: Dictionary) -> void:
 	rig_feet=entry.feet
 	rig_path=entry.file
 	sprite.texture=tex
-	sprite.flip_h=face=="w"
+	sprite.flip_h=_mirrored()
 	sprite.scale=Vector2(age_scale,age_scale)
-	var a: Array=rig_sp.anchor
+	var a: Array=rig_sp.get("anchors",{}).get(_dir_key(),rig_sp.anchor)
 	var offset=Vector2(-float(a[0]),-float(a[1]))*age_scale
 	sprite.position=(offset+position).round()-position
 	var planted=false
 	for f in entry.feet:
-		if f[3]:
+		if f[f.size()-1]:
 			planted=true
 	if shadow!=null:
 		shadow.modulate.a=1.0 if planted else 0.6
@@ -546,14 +562,17 @@ func _show_rig_gait(gait: String,index: int) -> void:
 	_set_rig_sprite(frames[posmod(index,frames.size())])
 
 func _show_rig(action: String,index: int) -> void:
-	var key=action+"_"+_dir_key()
+	var dk: String=_dir_key()
 	var frames: Array
-	if _dir_key()!="e" and rig_sp.clips.has(key):
-		frames=rig_sp.clips[key]
-	elif rig_sp.clips.has(action) and (_dir_key()=="e" or action!="idle"):
+	var suffix: String="" if dk=="e" else "_"+dk
+	if rig_sp.clips.has(action+suffix):
+		frames=rig_sp.clips[action+suffix]
+	elif dk in ["s","n"] and rig_sp.clips.has("idle"+suffix):
+		frames=rig_sp.clips["idle"+suffix]
+	elif rig_sp.clips.has(action):
 		frames=rig_sp.clips[action]
-	elif rig_sp.clips.has("idle_"+_dir_key()):
-		frames=rig_sp.clips["idle_"+_dir_key()]
+	elif rig_sp.clips.has("idle"+suffix):
+		frames=rig_sp.clips["idle"+suffix]
 	else:
 		frames=rig_sp.clips["idle"]
 	_set_rig_sprite(frames[posmod(index,frames.size())])

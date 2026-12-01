@@ -88,6 +88,7 @@ with sync_playwright() as p:
                 const r=NEW_REGIONS[o.name==='tree'?'copa'+season+'_'+o.variant:o.name];
                 const e={file:'assets/img_128.png',region:r,x:o.x,y:o.y,left:o.x-r[2]/2,top:o.y-r[3]+3};
                 if(o.name==='tree')e.tree=o.variant;
+                if(o.name==='cerca')e.fence=[o.x,o.y];
                 sprites.push(e)
             }
         }
@@ -105,7 +106,7 @@ with sync_playwright() as p:
         return {ground:ground.toDataURL(),grounds,canopies,props,garden:GARDEN,paths:FIELD_PATHS,livestock_atlas:LV_ATLAS,rendered,hero_atlas:HERO.atlas,hero_images:HERO.images,
             size:[MAP_W,MAP_H],player,buildings:FIELD_BUILDINGS,sprites,animals,
             animal_atlases:{livestock:LV_ATLAS,forest:FW_ATLAS,fox:PX_ATLAS},
-            solid:SCENES.filter(o=>!o.building).map(({x,y,hw,depth})=>({x,y,hw,depth})),
+            solid:SCENES.filter(o=>!o.building).map(({x,y,hw,depth,name})=>({x,y,hw,depth,name})),
             river_polys:[bank(0,Math.floor(bridgeY-15)),bank(Math.ceil(bridgeY+15),MAP_H)],
             source_farm:farm,
             aquatic_fixture:(()=>{const initial=structuredClone(farm.aquatic);let a=initial;const inputs=[],checkpoints=[];for(let i=1;i<=730;i++){const cl={tempC:12+15*Math.sin(i*2*Math.PI/365),rainMm:i%7===0?28:0,light:.65+.2*Math.cos(i*2*Math.PI/365)};inputs.push(cl);a=aqStep(a,cl,initial.day+i);aqValidate(a);if([1,30,90,365,730].includes(i))checkpoints.push({index:i,state:a});}return {initial,inputs,checkpoints}})()}

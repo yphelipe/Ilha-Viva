@@ -1,0 +1,185 @@
+extends Control
+## M06 Android-friendly menu: tabs of large buttons (status, shop, sell, works, actions).
+## Every button calls WorldSim/Campaign through CampaignScene; the menu stores no state.
+const Campaign=preload("res://scripts/sim/campaign.gd")
+const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+var vale
+var camps
+var tab: String="status"
+var body: VBoxContainer
+var tabs: HBoxContainer
+var note: Label
+
+func setup(v,cs) -> void:
+	vale=v
+	camps=cs
+	visible=false
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter=Control.MOUSE_FILTER_STOP
+	var bg=ColorRect.new()
+	bg.color=Color(0.10,0.14,0.10,0.94)
+	bg.position=Vector2(14,10)
+	bg.size=Vector2(612,340)
+	add_child(bg)
+	tabs=HBoxContainer.new()
+	tabs.position=Vector2(20,14)
+	add_child(tabs)
+	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"]]:
+		var b=Button.new()
+		b.text=t[1]
+		b.custom_minimum_size=Vector2(80,30)
+		b.add_theme_font_size_override("font_size",12)
+		b.focus_mode=Control.FOCUS_NONE
+		b.pressed.connect(func(): _tab(t[0]))
+		tabs.add_child(b)
+	var close=Button.new()
+	close.text="Fechar"
+	close.custom_minimum_size=Vector2(80,30)
+	close.add_theme_font_size_override("font_size",12)
+	close.pressed.connect(func(): toggle(false))
+	tabs.add_child(close)
+	var scroll=ScrollContainer.new()
+	scroll.position=Vector2(20,50)
+	scroll.size=Vector2(600,270)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	body=VBoxContainer.new()
+	body.custom_minimum_size=Vector2(590,0)
+	scroll.add_child(body)
+	note=Label.new()
+	note.position=Vector2(22,324)
+	note.add_theme_font_size_override("font_size",11)
+	note.add_theme_color_override("font_color",Color("#fff1ce"))
+	add_child(note)
+
+func toggle(on: bool) -> void:
+	visible=on
+	if on:
+		_tab(tab)
+	vale.hero.set("frozen",on or camps.working)
+
+func _tab(t: String) -> void:
+	tab=t
+	for ch in body.get_children():
+		ch.queue_free()
+	match t:
+		"status":
+			_status()
+		"shop":
+			_shop()
+		"sell":
+			_sell()
+		"works":
+			_works()
+		"acts":
+			_acts()
+
+func _label(text: String) -> void:
+	var l=Label.new()
+	l.text=text
+	l.add_theme_font_size_override("font_size",11)
+	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size=Vector2(580,0)
+	body.add_child(l)
+
+func _button(text: String,cb: Callable) -> void:
+	var b=Button.new()
+	b.text=text
+	b.custom_minimum_size=Vector2(580,30)
+	b.add_theme_font_size_override("font_size",12)
+	b.focus_mode=Control.FOCUS_NONE
+	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	b.pressed.connect(cb)
+	body.add_child(b)
+
+func _report(r: Dictionary) -> void:
+	note.text=r.message
+	vale._say(r.message)
+	vale._refresh_world_visuals(false)
+	camps.refresh()
+	_tab(tab)
+
+func _status() -> void:
+	var c: Dictionary=camps.camp()
+	var cond=Campaign.condition(c)
+	_label("Moedas: %d   |   Condição: %s   |   Peso guardado: %.0f/%.0f kg" % [c.money,cond.label,Campaign.weight_kg(c),Campaign.capacity_kg(c)])
+	_label("Fome %d%%   Sede %d%%   Energia %d%%" % [roundi(c.needs.hunger*100),roundi(c.needs.thirst*100),roundi(c.needs.energy*100)])
+	var lines: Array=[]
+	for k in c.inv:
+		lines.append("%s: %.1f %s" % [Campaign.ITEMS[k].name,c.inv[k].qty,Campaign.ITEMS[k].unit])
+	_label("Inventário: " + (", ".join(lines) if not lines.is_empty() else "vazio") + ". Ferramentas: " + ", ".join(c.tools))
+	_label("Cocho: %.1f kg de ração  |  Ninho: %d ovos  |  Galinhas: %d" % [c.trough.C/Campaign.FEED_C_PER_KG,int(c.nest.eggs),vale.sim.owned_hens()])
+	var st: Array=[]
+	for k in c.structures:
+		st.append("%s: %s" % [Campaign.STRUCTS[k].name,c.structures[k].state])
+	_label("Propriedade — " + "; ".join(st))
+	if not c.orders.is_empty():
+		var os: Array=[]
+		for o in c.orders:
+			if o.status=="in_transit":
+				os.append("%s (%s x%s)" % [o.id,Campaign.ITEMS[o.item].name,str(o.qty)])
+		if not os.is_empty():
+			_label("Pedidos a caminho: " + ", ".join(os))
+	_label("Receitas %d / despesas %d moedas." % [c.fin.income,c.fin.expenses])
+
+func _shop() -> void:
+	var c: Dictionary=camps.camp()
+	_label("Loja do vale — entrega amanhã na caixa do portão. Moedas: %d" % c.money)
+	for k in ["muda_alface","muda_feijao","racao","galinha"]:
+		var it: Dictionary=Campaign.ITEMS[k]
+		var n: float=10.0 if k=="racao" else 1.0
+		var price: int=Campaign.price_buy(c,k)*int(n)
+		var stock: int=int(c.market[k].stock)
+		var kk=k
+		var nn=n
+		_button("Comprar %s %s%s — %d moedas (estoque %d)" % [it.name,str(int(n)) if n>1 else "1 ",it.unit if n>1 else it.unit,price,stock],func(): _report(vale.sim.buy(kk,nn)))
+	for o in c.orders:
+		if o.status=="in_transit":
+			var oid: String=o.id
+			_button("Cancelar pedido %s (%s) e receber %d moedas" % [o.id,Campaign.ITEMS[o.item].name,o.price],func(): _report(Campaign.cancel_order(vale.sim.state,oid)))
+
+func _sell() -> void:
+	var c: Dictionary=camps.camp()
+	var month: int=int(vale.sim.calendar().month)
+	_label("Ponto de venda do mercado regional. Preço cai com a saturação e se recupera com os dias.")
+	var any=false
+	for k in ["ovo","alface","feijao"]:
+		var q: float=Campaign.qty(c,k)
+		if q<=0.0001:
+			continue
+		any=true
+		var unit: int=Campaign.price_sell(c,k,month)
+		var kk=k
+		var half: float=maxf(1.0,floorf(q/2.0))
+		var qq: float=floorf(q)
+		_button("Vender metade (%d) de %s por ~%d moedas" % [int(half),Campaign.ITEMS[k].name,roundi(unit*half)],func(): _report(vale.sim.sell(kk,half)))
+		if qq>=1.0:
+			_button("Vender tudo (%d) de %s por ~%d moedas" % [int(qq),Campaign.ITEMS[k].name,roundi(unit*qq)],func(): _report(vale.sim.sell(kk,qq)))
+	if not any:
+		_label("Você não tem nada que o mercado compre: ovos, alface ou feijão-vagem.")
+
+func _works() -> void:
+	var c: Dictionary=camps.camp()
+	_label("Obras exigem madeira recolhida (kg C) e tempo. Vá até o local e use a ação 'Reformar'. Madeira: %.1f kg C." % Campaign.qty(c,"madeira"))
+	for id in ["galinheiro","deposito","cerca_horta","celeiro"]:
+		var info: Dictionary=Campaign.repair_info(c,id)
+		if info.is_empty():
+			_label("%s: %s (não reformável nesta fase)." % [Campaign.STRUCTS[id].name,c.structures[id].state])
+		elif info.done:
+			_label("%s: reformado." % info.name)
+		else:
+			_label("%s (%s): precisa de %.1f kg C de madeira e %d min." % [info.name,info.state,info.wood,info.minutes])
+	if c.work!=null:
+		_button("Cancelar obra atual",func(): camps.perform({"kind":"cancel_work"}); _tab("works"))
+
+func _acts() -> void:
+	var c: Dictionary=camps.camp()
+	_label("Ações pessoais")
+	for k in ["ovo","alface","feijao"]:
+		if Campaign.qty(c,k)>=1.0:
+			var kk=k
+			_button("Comer %s" % Campaign.ITEMS[k].name,func(): _report(vale.sim.eat(kk,1.0)))
+	_button("Beber água da cisterna",func(): _report(vale.sim.drink()))
+	for a in camps.actions_here():
+		var aa=a
+		_button("Aqui: " + a.label,func(): camps.perform(aa); _tab("acts"))

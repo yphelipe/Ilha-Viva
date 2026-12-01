@@ -1,4 +1,4 @@
-name: Ilha Viva - Godot nativo M05
+name: Ilha Viva - Godot nativo M06
 on:
   push:
     branches: ['missao/campo-continental','claude/**']
@@ -7,6 +7,8 @@ on:
       - 'tools/import_campo20_godot.py'
       - 'tools/export_m04_fixtures.py'
       - 'tools/animal_rig.py'
+      - 'tools/animal_sets.py'
+      - 'tools/pixellab_gait_measure.py'
       - 'tools/world_art.py'
       - '.github/workflows/godot-native.yml'
   workflow_dispatch:
@@ -31,6 +33,7 @@ jobs:
           python tools/import_campo20_godot.py
           python tools/export_m04_fixtures.py
           python tools/animal_rig.py
+          python tools/animal_sets.py
           python tools/world_art.py
       - name: Godot oficial com SHA256 fixado
         run: |
@@ -51,6 +54,13 @@ jobs:
           ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/smoke.log"
           timeout 400 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tests/gait_tests.gd 2>&1 | tee "$RUNNER_TEMP/gait.log"
           grep -q M05_GAIT_OK "$RUNNER_TEMP/gait.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/gait.log"
+          timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/campaign_tests.gd 2>&1 | tee "$RUNNER_TEMP/campaign.log"
+          grep -q M06_CAMPAIGN_OK "$RUNNER_TEMP/campaign.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/campaign.log"
+          timeout 180 "$GODOT" --headless --path godot -- --smoke --campaign 2>&1 | tee "$RUNNER_TEMP/smoke_m06.log"
+          grep -q M06_SMOKE_OK "$RUNNER_TEMP/smoke_m06.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/smoke_m06.log"
       - name: Capturas reais Godot via Xvfb
         run: |
           sudo apt-get update -qq
@@ -82,7 +92,7 @@ jobs:
         run: |
           mkdir -p dist
           zip -qr dist/Ilha_Viva_Godot_M05.zip godot -x 'godot/.godot/*' 'godot/build/*' 'godot/data/*'
-          cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" dist/
+          cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" "$RUNNER_TEMP/campaign.log" "$RUNNER_TEMP/smoke_m06.log" dist/
       - uses: actions/upload-artifact@v4
         with:
           name: Ilha-Viva-Godot-M05-projeto

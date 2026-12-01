@@ -9,6 +9,7 @@ export GODOT_SILENCE_ROOT_WARNING=1
 python tools/import_campo20_godot.py
 python tools/export_m04_fixtures.py
 python tools/animal_rig.py
+python tools/animal_sets.py
 python tools/world_art.py
 "$GODOT" --headless --editor --path godot --import --quit > "$OUT/logs/import.log" 2>&1 || true
 ! grep -E 'SCRIPT ERROR|Parse Error' "$OUT/logs/import.log"
@@ -19,6 +20,10 @@ grep -q M04_SMOKE_OK "$OUT/logs/smoke.log"
 ! grep -E 'SCRIPT ERROR|Parse Error' "$OUT/logs/smoke.log"
 timeout 400 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tests/gait_tests.gd > "$OUT/logs/gait.log" 2>&1
 grep -q M05_GAIT_OK "$OUT/logs/gait.log"
+timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/campaign_tests.gd > "$OUT/logs/campaign.log" 2>&1
+grep -q M06_CAMPAIGN_OK "$OUT/logs/campaign.log"
+timeout 180 "$GODOT" --headless --path godot -- --smoke --campaign > "$OUT/logs/smoke_m06.log" 2>&1
+grep -q M06_SMOKE_OK "$OUT/logs/smoke_m06.log"
 rm -f "$OUT"/capturas/*.png
 LIBGL_ALWAYS_SOFTWARE=1 timeout 400 xvfb-run -a "$GODOT" --path godot --rendering-method gl_compatibility -- --capture-dir="$OUT/capturas" > "$OUT/logs/capture.log" 2>&1
 grep -q M04_CAPTURE_OK "$OUT/logs/capture.log"

@@ -14,6 +14,8 @@ const Farm = preload("res://scripts/sim/farm.gd")
 const Climate = preload("res://scripts/sim/climate.gd")
 const Save = preload("res://scripts/sim/save_store.gd")
 const Decor = preload("res://scripts/world_decor.gd")
+const CampScene = preload("res://scripts/campaign_scene.gd")
+const CampMenu = preload("res://scripts/campaign_menu.gd")
 const SPEEDS = [1.0,10.0,60.0]
 const CROP = ["#41583b","#66854e","#abb572"]
 
@@ -49,6 +51,12 @@ var autosave_day: int = -1
 var touch: Control
 var sync_timer: float = 0.0
 var decor = null
+var camps = null
+var menu = null
+var fences: Array = []
+var ui_layer: CanvasLayer
+var money_label: Label
+var menu_button: Button
 
 class CropBeds extends Node2D:
 	## Tilled beds and crop plants from the world-art lot; stage follows the real
@@ -123,8 +131,15 @@ func _ready() -> void:
 			node.visible = group == "closed"
 		if e.has("tree"):
 			trees.append({"node":node,"e":e})
+		if e.has("fence"):
+			fences.append({"node":node,"body":null,"pos":Vector2(e.fence[0],e.fence[1]),"garden":false})
 	for e in data["solid"]:
-		_box(Vector2(e.x,e.y-e.depth/2.0),Vector2(2*e.hw+6,e.depth+6))
+		var sb=_box(Vector2(e.x,e.y-e.depth/2.0),Vector2(2*e.hw+6,e.depth+6))
+		if e.get("name","")=="cerca":
+			for f in fences:
+				if f.body==null and f.pos.distance_to(Vector2(e.x,e.y))<1.0:
+					f.body=sb
+					break
 	for prop in data["props"]:
 		var f: Array=prop.frames[int(prop.get("frame",0))]
 		var node=_make_sprite(actors,{"file":f[0],"x":prop.x,"y":prop.y,"left":prop.x-f[1]/2.0,"top":prop.y-f[2]+2})
@@ -201,9 +216,45 @@ func _start_world() -> void:
 		else:
 			_say(r.error)
 	if not loaded:
-		sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),{"trees":WorldSim.tree_positions(data.sprites)}))
+		sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),_world_opts()))
 	_rebuild_fauna()
 	_refresh_world_visuals(true)
+	if camps==null and sim.is_campaign():
+		_enter_campaign()
+
+func _wants_campaign() -> bool:
+	for arg in OS.get_cmdline_user_args():
+		if arg=="--campaign":
+			return true
+		if arg=="--qa":
+			return false
+	return not smoke and not _capture_mode()
+
+func _world_opts() -> Dictionary:
+	var o={"trees":WorldSim.tree_positions(data.sprites)}
+	if _wants_campaign():
+		o.profile="campaign"
+		var poly: PackedVector2Array=rooms.galinheiro.polygon
+		var c=Vector2.ZERO
+		for p in poly:
+			c+=p
+		c/=poly.size()
+		o.coop={"x":c.x,"y":c.y}
+		var d=decor._spot(Vector2(735,438),6.0) if decor!=null else Vector2(735,438)
+		if d==Vector2.INF:
+			d=Vector2(735,438)
+		o.delivery={"x":d.x,"y":d.y}
+	return o
+
+func _enter_campaign() -> void:
+	camps=CampScene.new()
+	camps.fences=fences
+	camps.setup(self)
+	menu=CampMenu.new()
+	ui_layer.add_child(menu)
+	menu.setup(self,camps)
+	menu_button.visible=true
+	money_label.visible=true
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
@@ -373,6 +424,8 @@ func fox_eat(id: int,minutes: float) -> float:
 func _process(delta: float) -> void:
 	if sim==null:
 		return
+	if camps!=null:
+		camps.process_work(delta)
 	if not smoke and not _capture_mode():
 		var events: Array=sim.advance(delta*time_scale())
 		if not events.is_empty() or int(sim.day())!=autosave_day:
@@ -473,6 +526,7 @@ func _precip_now(cal: Dictionary) -> bool:
 func _build_ui() -> void:
 	var ui = CanvasLayer.new()
 	add_child(ui)
+	ui_layer = ui
 	rain=CPUParticles2D.new()
 	rain.amount=240
 	rain.lifetime=1.2
@@ -500,6 +554,10 @@ func _build_ui() -> void:
 	speed_button=_button(bar,"1×",_toggle_speed)
 	_button(bar,"Salvar",_save)
 	_button(bar,"Carregar",_load)
+	menu_button=_button(bar,"Menu",func(): if menu!=null: menu.toggle(not menu.visible))
+	menu_button.visible=false
+	money_label=_label(ui,Vector2(436,76),12)
+	money_label.visible=false
 
 func _label(parent: Node,pos: Vector2,size: int) -> Label:
 	var l=Label.new()
@@ -549,7 +607,7 @@ func _update_hud() -> void:
 	var cal=sim.calendar()
 	var w: Dictionary=cal.weather
 	var place: String=rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro"
-	status.text="Ilha Viva | M05 • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
+	status.text="Ilha Viva | M06 • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
 	var sky: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
 	var rep=sim.report()
 	var fox_txt: String="no vale"
@@ -560,7 +618,15 @@ func _update_hud() -> void:
 	info.text="%.0f °C • %s • O₂ córrego %.1f mg/L\nCoelhos %d • Raposa %s" % [sim.air_temp(),sky,rep.minDO,int(rep.counts.get("rabbit",0)),fox_txt]
 	var s: Dictionary=sim.state.farm.garden.stock
 	stock_label.text="Mudas %d • Forragem %.2f kg C\nCisterna %d L" % [int(s.starts),s.cropC,roundi(rep.tankMm*100.0)]
-	var prompt: String=_context_action().label
+	var prompt: String=camps.primary_label() if camps!=null else _context_action().label
+	if camps!=null:
+		var c: Dictionary=camps.camp()
+		var cond=preload("res://scripts/sim/campaign.gd").condition(c)
+		money_label.text="%d moedas • %s\nFome %d%% Sede %d%% Energia %d%%" % [c.money,cond.label,roundi(c.needs.hunger*100),roundi(c.needs.thirst*100),roundi(c.needs.energy*100)]
+		stock_label.text="Cocho %.1f kg • Ovos %d • Galinhas %d\nCisterna %d L" % [c.trough.C/0.378,int(c.nest.eggs),sim.owned_hens(),roundi(rep.tankMm*100.0)]
+		if c.work!=null:
+			prompt="Obra %d%%" % roundi((1.0-c.work.remaining/c.work.total)*100.0)
+		hero.set("speed_scale",cond.speed)
 	touch.set("action_label",prompt)
 	touch.queue_redraw()
 
@@ -605,6 +671,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_action()
 
 func _on_action() -> void:
+	if camps!=null:
+		var acts: Array=camps.actions_here()
+		if acts.is_empty():
+			_say("Nada para fazer aqui. Abra o Menu para loja, obras e inventário.")
+		else:
+			camps.perform(acts[0])
+		return
 	var a=_context_action()
 	match a.kind:
 		"":
@@ -658,7 +731,7 @@ func _make_sprite(parent: Node2D,e: Dictionary) -> Node2D:
 	node.add_child(sp)
 	return node
 
-func _box(center: Vector2,size: Vector2) -> void:
+func _box(center: Vector2,size: Vector2) -> StaticBody2D:
 	var body = StaticBody2D.new()
 	body.position = center
 	var shape = CollisionShape2D.new()
@@ -667,6 +740,7 @@ func _box(center: Vector2,size: Vector2) -> void:
 	shape.shape = rect
 	body.add_child(shape)
 	add_child(body)
+	return body
 
 func _segment(a: Vector2,b: Vector2) -> void:
 	var body = StaticBody2D.new()
@@ -696,7 +770,10 @@ func _update_room() -> void:
 
 # ---- automated QA ----
 func _smoke() -> void:
-	await load("res://scripts/smoke_m04.gd").run(self)
+	if sim.is_campaign():
+		await load("res://scripts/smoke_m06.gd").run(self)
+	else:
+		await load("res://scripts/smoke_m04.gd").run(self)
 
 func _capture(folder: String) -> void:
 	if await Capture.run(self,folder):

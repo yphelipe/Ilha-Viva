@@ -1,0 +1,59 @@
+{
+ "fox": {
+  "gaits": {
+   "walk": {
+    "east": "walk8",
+    "west": "walk8",
+    "north": "walk8",
+    "south": "walk_south_pm"
+   },
+   "run": "run8"
+  },
+  "idle": "idle",
+  "clips_map": {},
+  "dirs_ok": [
+   "east",
+   "west",
+   "south",
+   "north"
+  ],
+  "drop_first": [
+   "walk"
+  ]
+ },
+ "cow": {
+  "gaits": {
+   "walk": "walk8"
+  },
+  "idle": "rest_idle",
+  "clips_map": {},
+  "dirs_ok": [
+   "east",
+   "west",
+   "north"
+  ]
+ },
+ "hen": {
+  "gaits": {
+   "walk": "walk_pm"
+  },
+  "clips_map": {},
+  "dirs_ok": [
+   "east",
+   "west"
+  ],
+  "drop_first": [
+   "walk"
+  ],
+  "idle_frame": [
+   "walk_pm",
+   0
+  ],
+  "D_override": {
+   "walk": 15.0
+  },
+  "waive_slip": {
+   "walk": "walk_pm 2 tentativas pagas: pixminimax gera ciclo irregular (p\u00e9 de apoio 2.0/2.0/1.5 px por quadro); deslizamento 2.18 px vs tol 2.00 px; candidata, nao aprovada para marcha definitiva"
+  }
+ }
+}

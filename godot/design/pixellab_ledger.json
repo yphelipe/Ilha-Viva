@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1990.0,
- "balance_verified_at": "2026-12-01T17:02:32.307407+00:00",
+ "balance_verified": 1962.0,
+ "balance_verified_at": "2026-12-01T17:39:09.263370+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -188,6 +188,387 @@
    ],
    "actual": 4.0,
    "balance_after": 1986.0
+  },
+  {
+   "id": "cow_char_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 5,
+   "status": "settled",
+   "endpoint": "/create-character-with-4-directions",
+   "note": "cow 4 dirs, horse template, palette ref approved",
+   "balance_before": 1986.0,
+   "created": "2026-12-01T17:09:30.427517+00:00",
+   "job_id": "961b39dd-ba14-4b48-be2b-9d50c552563d",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1985.0
+  },
+  {
+   "id": "cow_walk8_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 5,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "cow walk-8-frames E/W/N (char v1)",
+   "balance_before": 1985.0,
+   "created": "2026-12-01T17:10:33.971601+00:00",
+   "job_id": "0f81ccc1-8846-468a-9a3a-6079acc48619+19d9ce1c-f202-4018-93bb-0fd005841510+a0194070-63ff-4497-bb27-ad8ad68cff7b",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1982.0
+  },
+  {
+   "id": "cow_char_v2",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 5,
+   "status": "settled",
+   "endpoint": "/create-character-with-4-directions",
+   "note": "cow v2 retry for clean south view (2nd paid attempt of variant)",
+   "balance_before": 1982.0,
+   "created": "2026-12-01T17:11:38.763874+00:00",
+   "job_id": "7e518c56-21e5-49a0-9b89-1166e4281e67",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1981.0
+  },
+  {
+   "id": "cow_walk8_south_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "cow walk-8-frames ['south']",
+   "balance_before": 1981.0,
+   "created": "2026-12-01T17:13:42.491141+00:00",
+   "job_id": "35d0e70c-40f7-4fb7-bfa1-9876d4b2a267",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1980.0
+  },
+  {
+   "id": "cow_idle_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 4,
+   "status": "failed",
+   "endpoint": "/characters/animations",
+   "note": "cow idle ['east', 'west', 'north']",
+   "balance_before": 1980.0,
+   "created": "2026-12-01T17:14:25.029321+00:00",
+   "job_id": "cow_idle_v1:http422",
+   "actual": 0.0,
+   "balance_after": 1980.0,
+   "error": "{\"detail\": \"Invalid template_animation_id 'idle' for template 'horse'. Available: attack, attack-back, dying, eat-end, eat-start, eating, hit-left, hit-right, idle-shaking-head, lie-down, rest-cycle, rest-idle, running-4-frames, running-6-frames, running-8-frames, running-headbutt, running-turn-left, running-turn-right, sleep-cycle, stand-up, start-sleep, swimming, wake-up, walk-4-frames, walk-6-f"
+  },
+  {
+   "id": "cow_eating_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 4,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "cow_eating_v1 ['east', 'west']",
+   "balance_before": 1980.0,
+   "created": "2026-12-01T17:15:28.581466+00:00",
+   "job_id": "f85d9cd0-929e-4ca5-a8b8-be820a5e0691+8f338ee2-895e-4b7a-b934-5b2f20a302e8",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 2.0,
+   "balance_after": 1978.0
+  },
+  {
+   "id": "cow_restidle_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 5,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "cow_restidle_v1 ['east', 'west', 'north']",
+   "balance_before": 1978.0,
+   "created": "2026-12-01T17:16:20.389160+00:00",
+   "job_id": "97e963e0-5620-42a7-973a-5e75fd06bf69+6db36fe2-08ff-4555-bca4-93d6aca33c4a+7f533616-4675-407d-a6ef-cae8c4da6192",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1975.0
+  },
+  {
+   "id": "cow_sleep_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 4,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "cow_sleep_v1 ['east', 'west']",
+   "balance_before": 1975.0,
+   "created": "2026-12-01T17:17:45.661262+00:00",
+   "job_id": "91e45eda-04e5-4765-8792-113523b1aefa+d49d1472-a8c5-4e8a-a944-8da55af5a847",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 2.0,
+   "balance_after": 1973.0
+  },
+  {
+   "id": "fox_south_walk_pm_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 6,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fox_south_walk_pm_v1 ['south']",
+   "balance_before": 1973.0,
+   "created": "2026-12-01T17:18:45.838120+00:00",
+   "job_id": "acce1117-d295-4979-abf7-0faf5e4d6b18",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1972.0
+  },
+  {
+   "id": "hen_char_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 4,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "hen v3 custom skeleton-less",
+   "balance_before": 1972.0,
+   "created": "2026-12-01T17:20:22.005187+00:00",
+   "job_id": "68a9bea9-a251-4375-92f4-3de1f2760cac",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1970.0
+  },
+  {
+   "id": "hen_walk_pm_v1",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "hen walk pixminimax e/w",
+   "balance_before": 1970.0,
+   "created": "2026-12-01T17:23:37.872650+00:00",
+   "job_id": "824d40bb-bbba-4b76-b2a8-183772938cf1+a34897f0-e103-4b4f-b38c-a383ca958720",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 2.0,
+   "balance_after": 1968.0
+  },
+  {
+   "id": "coop_repaired_v1",
+   "phase": "pilot",
+   "category": "buildings",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/map-objects",
+   "note": "coop repaired, init from approved footprint",
+   "balance_before": 1968.0,
+   "created": "2026-12-01T17:35:06.647283+00:00",
+   "job_id": "02c97c64-335b-4044-9023-3288510e6648",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "object_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1967.0
+  },
+  {
+   "id": "coop_repaired_v2",
+   "phase": "pilot",
+   "category": "buildings",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/map-objects",
+   "note": "repaired_v2",
+   "balance_before": 1967.0,
+   "created": "2026-12-01T17:35:58.284117+00:00",
+   "job_id": "d12108bf-2478-4bc9-af71-86bfe885c59c",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "object_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1966.0
+  },
+  {
+   "id": "coop_degraded_v1",
+   "phase": "pilot",
+   "category": "buildings",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/map-objects",
+   "note": "degraded_v1",
+   "balance_before": 1966.0,
+   "created": "2026-12-01T17:36:32.002466+00:00",
+   "job_id": "7413f925-a091-4a7d-be76-27cb0c3d70ab",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "object_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1965.0
+  },
+  {
+   "id": "bed_v1",
+   "phase": "pilot",
+   "category": "furniture_objects",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/map-objects",
+   "note": "bed",
+   "balance_before": 1965.0,
+   "created": "2026-12-01T17:37:27.070607+00:00",
+   "job_id": "4e9569c7-34cf-4d95-afd5-6efd2ec44ddb",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "object_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1964.0
+  },
+  {
+   "id": "nest_v1",
+   "phase": "pilot",
+   "category": "furniture_objects",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/map-objects",
+   "note": "nest",
+   "balance_before": 1964.0,
+   "created": "2026-12-01T17:37:44.421994+00:00",
+   "job_id": "a9e7d4b3-906c-4077-b1d5-f9bb103cfc7a",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "object_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1963.0
+  },
+  {
+   "id": "trough_v1",
+   "phase": "pilot",
+   "category": "furniture_objects",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/map-objects",
+   "note": "trough",
+   "balance_before": 1963.0,
+   "created": "2026-12-01T17:38:01.729555+00:00",
+   "job_id": "6a9dec8a-1513-44d2-99d3-b8939d5d3a1b",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "object_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1962.0
+  },
+  {
+   "id": "hen_walk_pm_v2",
+   "phase": "pilot",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "hen walk pixminimax v2 (2nd attempt) e/w",
+   "balance_before": 1962.0,
+   "created": "2026-12-01T17:39:09.263370+00:00",
+   "job_id": "5643b3ee-1f9e-41cf-8b14-261b04a148af+4c1142b9-91f1-4b30-a1fd-fff5fde66b71",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 2.0,
+   "balance_after": 1960.0
   }
  ]
 }

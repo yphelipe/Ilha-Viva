@@ -9,6 +9,8 @@ var dir: String = "down"
 var gait: float = 0.0
 var assets_ok: bool = true
 var running: bool = false
+var frozen: bool = false
+var speed_scale: float = 1.0
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -47,7 +49,9 @@ func _physics_process(delta: float) -> void:
 		elif absf(input.y)>absf(input.x)*1.15:
 			dir = "down" if input.y>0 else "up"
 	running=run and input.length()>0.08
-	velocity=input*(135.0 if run else 82.0)
+	if frozen:
+		input=Vector2.ZERO
+	velocity=input*(135.0 if run else 82.0)*speed_scale
 	var before = position
 	move_and_slide()
 	var travel = before.distance_to(position)
