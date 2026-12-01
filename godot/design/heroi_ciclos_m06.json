@@ -1,36 +1,76 @@
 {
- "nota": "Ciclo (px por ciclo de 8 quadros) escolhido pelo contato dos pés nas velocidades reais (andar 82, correr 135 px/s; e 60% delas), com cadência limitada (andar <= 4,8 Hz, correr <= 4,5 Hz). Velocidades do jogo NAO foram alteradas.",
+ "nota": "Ciclo e tempos por quadro (fração do ciclo) escolhidos pelo contato dos pés; velocidades do jogo não alteradas; cadência limitada (andar <= 4,8 Hz, correr <= 4,5 Hz).",
  "corpos": {
   "masc": {
    "walk": {
-    "D": 17.0,
-    "deslizamento_px": 3.72,
-    "tolerancia_px": 2.25,
-    "razao": 1.66,
-    "cadencia_hz": 4.82
+    "D": 25.1,
+    "cum": [
+     0.09375,
+     0.1875,
+     0.4375,
+     0.5625,
+     0.8125,
+     0.875,
+     0.9375,
+     1.0
+    ],
+    "razao": 0.716,
+    "deslizamento_px": 2.33,
+    "tolerancia_px": 3.26,
+    "cadencia_hz": 3.27
    },
    "run": {
-    "D": 32.5,
-    "deslizamento_px": 2.7,
-    "tolerancia_px": 4.18,
-    "razao": 0.65,
-    "cadencia_hz": 4.15
+    "D": 36.0,
+    "cum": [
+     0.0625,
+     0.1875,
+     0.34375,
+     0.46875,
+     0.59375,
+     0.71875,
+     0.875,
+     1.0
+    ],
+    "razao": 0.292,
+    "deslizamento_px": 1.35,
+    "tolerancia_px": 4.62,
+    "cadencia_hz": 3.75
    }
   },
   "fem": {
    "walk": {
-    "D": 20.0,
-    "deslizamento_px": 2.1,
-    "tolerancia_px": 2.62,
-    "razao": 0.8,
-    "cadencia_hz": 4.1
+    "D": 39.1,
+    "cum": [
+     0.0625,
+     0.125,
+     0.3125,
+     0.46875,
+     0.6875,
+     0.875,
+     0.9375,
+     1.0
+    ],
+    "razao": 0.553,
+    "deslizamento_px": 2.77,
+    "tolerancia_px": 5.01,
+    "cadencia_hz": 2.1
    },
    "run": {
-    "D": 32.5,
+    "D": 46.0,
+    "cum": [
+     0.09375,
+     0.21875,
+     0.34375,
+     0.5,
+     0.65625,
+     0.8125,
+     0.875,
+     1.0
+    ],
+    "razao": 0.46,
     "deslizamento_px": 2.7,
-    "tolerancia_px": 4.18,
-    "razao": 0.65,
-    "cadencia_hz": 4.15
+    "tolerancia_px": 5.87,
+    "cadencia_hz": 2.93
    }
   }
  }

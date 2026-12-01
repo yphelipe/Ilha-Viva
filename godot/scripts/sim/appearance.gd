@@ -4,7 +4,7 @@ extends RefCounted
 ## abilities, attributes, resistance, price, position, inventory or progress: it is stored apart in
 ## state.appearance and read only by the renderer. Recoloring uses per-frame material masks of the
 ## PixelLab base art (hero_pixellab.json: masks + materials), preserving the art's own shading.
-const VERSION=1
+const VERSION=2
 const CATALOG_PATH="res://design/appearance_catalog.json"
 const MATERIAL_KEYS={"pele":"pele","cabelo":"cabelo","jaqueta":"jaqueta","camisa":"camisa","calca":"calca","botas":"botas"}
 static var _cat: Dictionary={}
@@ -27,24 +27,55 @@ static func preset_ids() -> Array:
 		out.append(p.id)
 	return out
 
-static func from_preset(id: String) -> Dictionary:
+static func conjunto(id: String) -> Dictionary:
+	var c: Dictionary=_find(catalog().get("conjuntos",[]),id)
+	return c
+
+## preset = body model + original colors; conjunto = outfit set + hat (default: the traditional farmer). The six presets
+## keep their body/skin/hair; the conjunto decides the clothes, so "original" reproduces the base art exactly.
+static func from_preset(id: String,conj: String="original") -> Dictionary:
 	var p: Dictionary=_find(catalog().presets,id)
 	if p.is_empty():
 		p=_find(catalog().presets,str(catalog().padrao))
-	return {"v":VERSION,"preset_id":p.id,"name":"","body_id":p.corpo,"presentation_id":str(_find(catalog().corpos,p.corpo).get("apresentacao","masc")),
+	var prof: Dictionary={"v":VERSION,"preset_id":p.id,"name":"","body_id":p.corpo,"presentation_id":str(_find(catalog().corpos,p.corpo).get("apresentacao","masc")),
 		"skin_palette_id":p.pele,"hair_id":p.cabelo_estilo,"hair_palette_id":p.cabelo,"facial_hair_id":p.barba,
 		"outfit":{"upper_id":"jaqueta_trabalho","upper_color_id":p.jaqueta,"shirt_color_id":p.camisa,"lower_id":"calca_reta","lower_color_id":p.calca,"shoes_id":"botas_couro","shoes_color_id":p.botas},
-		"accessory_ids":p.acessorios.duplicate(),"confirmed":false}
+		"accessory_ids":p.acessorios.duplicate(),"hat_id":"nenhum","conjunto_id":"original","confirmed":false}
+	apply_conjunto(prof,conj)
+	return prof
+
+static func apply_conjunto(prof: Dictionary,conj: String) -> void:
+	var c: Dictionary=conjunto(conj)
+	if c.is_empty():
+		return
+	prof.conjunto_id=conj
+	prof.outfit.upper_id=c.upper
+	prof.outfit.lower_id=c.lower
+	prof.hat_id=str(c.get("hat","nenhum"))
+	if c.has("upper_color"):
+		prof.outfit.upper_color_id=c.upper_color
+	if c.has("lower_color"):
+		prof.outfit.lower_color_id=c.lower_color
+	if c.has("shirt_color"):
+		prof.outfit.shirt_color_id=c.shirt_color
+	if c.has("shoes_color"):
+		prof.outfit.shoes_color_id=c.shoes_color
 
 static func default_profile() -> Dictionary:
-	return from_preset(str(catalog().padrao))
+	return from_preset(str(catalog().padrao),str(catalog().get("padrao_conjunto","fazendeiro")))
 
 ## Old saves (no key / version 0) receive the default look; unknown ids fall back to the preset's; never fails.
 static func migrate(p) -> Dictionary:
 	if not p is Dictionary or int(p.get("v",0))<1:
-		var d: Dictionary=default_profile()
-		d.confirmed=true      # an existing run keeps its look; the player may still change it optionally
+		var d: Dictionary=from_preset(str(catalog().padrao),"original")   # an existing run keeps the look it had
+		d.confirmed=true
 		return d
+	if int(p.get("v",0))<2:
+		var q: Dictionary=p.duplicate(true)
+		q["hat_id"]=str(q.get("hat_id","nenhum"))
+		q["conjunto_id"]=str(q.get("conjunto_id","original"))
+		q.v=VERSION
+		return validate(q).profile
 	return validate(p).profile
 
 ## Returns {ok, errors:[], profile:fixed}. Invalid ids are replaced by the preset's value (reversible fallback).
@@ -65,7 +96,21 @@ static func validate(p: Dictionary) -> Dictionary:
 			errors.append(pair[0])
 		else:
 			out[pair[0]]=p[pair[0]]
+	var hat: String=str(p.get("hat_id","nenhum"))
+	if _find(catalog().get("chapeus",[]),hat).is_empty():
+		errors.append("hat_id")
+	else:
+		out.hat_id=hat
+	var cj_id: String=str(p.get("conjunto_id","original"))
+	if cj_id=="personalizado" or not conjunto(cj_id).is_empty():
+		out.conjunto_id=cj_id
 	var o: Dictionary=p.get("outfit",{}) if p.get("outfit") is Dictionary else {}
+	for pair in [["upper_id","superior"],["lower_id","inferior"]]:
+		var rid: String=str(o.get(pair[0],""))
+		if _find(catalog().get("roupas",{}).get(pair[1],[]),rid).is_empty():
+			errors.append("outfit."+pair[0])
+		else:
+			out.outfit[pair[0]]=rid
 	for pair in [["upper_color_id","jaqueta"],["shirt_color_id","camisa"],["lower_color_id","calca"],["shoes_color_id","botas"]]:
 		if _find(pal[pair[1]],str(o.get(pair[0],""))).is_empty():
 			errors.append("outfit."+pair[0])
@@ -87,23 +132,61 @@ static func _color(list: Array,id: String) -> Color:
 		return Color.WHITE
 	return Color8(int(e.rgb[0]),int(e.rgb[1]),int(e.rgb[2]))
 
-## material name -> target Color
+static func _roupa(kind: String,id: String) -> Dictionary:
+	return _find(catalog().get("roupas",{}).get(kind,[]),id)
+
+## material name -> target Color, or {"fabric":id} when the garment uses a PixelLab fabric (plaid, denim).
 static func recolor_table(p: Dictionary) -> Dictionary:
 	var pal: Dictionary=catalog().paletas
 	var o: Dictionary=p.outfit
-	return {"pele":_color(pal.pele,str(p.skin_palette_id)),"cabelo":_color(pal.cabelo,str(p.hair_palette_id)),"jaqueta":_color(pal.jaqueta,str(o.upper_color_id)),
+	var up: Dictionary=_roupa("superior",str(o.get("upper_id","jaqueta_trabalho")))
+	var lo: Dictionary=_roupa("inferior",str(o.get("lower_id","calca_reta")))
+	var t: Dictionary={"pele":_color(pal.pele,str(p.skin_palette_id)),"cabelo":_color(pal.cabelo,str(p.hair_palette_id)),"jaqueta":_color(pal.jaqueta,str(o.upper_color_id)),
 		"camisa":_color(pal.camisa,str(o.shirt_color_id)),"calca":_color(pal.calca,str(o.lower_color_id)),"botas":_color(pal.botas,str(o.shoes_color_id))}
+	if up.has("tecido"):
+		t.jaqueta={"fabric":str(up.tecido)}
+	if lo.has("tecido"):
+		t.calca={"fabric":str(lo.tecido)}
+	if lo.has("peito"):
+		t.camisa={"fabric":str(lo.peito)}
+	return t
 
 ## True when every target equals the art's own base color (no recoloring needed).
 static func is_identity(table: Dictionary,materials: Dictionary) -> bool:
 	for m in table:
+		if table[m] is Dictionary:
+			return false
 		var b: Array=materials[m].base
 		var c: Color=table[m]
 		if absf(c.r8-b[0])>3 or absf(c.g8-b[1])>3 or absf(c.b8-b[2])>3:
 			return false
 	return true
 
-static func recolor_image(img: Image,mask: Image,materials: Dictionary,table: Dictionary) -> Image:
+const FAB_STEP=1.5   # texel step: a 32 px swatch repeats every ~21 px, a check reads at figure scale
+static var _fab_mean: Dictionary={}
+
+static func fabric_contrast(id: String) -> float:
+	for f in catalog().get("tecidos",[]):
+		if f.id==id:
+			return float(f.get("contraste",1.0))
+	return 1.0
+
+static func _fabric_mean(img: Image,id: String) -> Color:
+	if not _fab_mean.has(id):
+		var r=0.0
+		var g=0.0
+		var b=0.0
+		var n=img.get_width()*img.get_height()
+		for y in range(img.get_height()):
+			for x in range(img.get_width()):
+				var c: Color=img.get_pixel(x,y)
+				r+=c.r
+				g+=c.g
+				b+=c.b
+		_fab_mean[id]=Color(r/n,g/n,b/n)
+	return _fab_mean[id]
+
+static func recolor_image(img: Image,mask: Image,materials: Dictionary,table: Dictionary,fabrics: Dictionary={}) -> Image:
 	var out: Image=img.duplicate()
 	if out.get_format()!=Image.FORMAT_RGBA8:
 		out.convert(Image.FORMAT_RGBA8)
@@ -121,7 +204,17 @@ static func recolor_image(img: Image,mask: Image,materials: Dictionary,table: Di
 			var info: Dictionary=by_id[id]
 			var lum: float=0.299*px.r+0.587*px.g+0.114*px.b
 			var ratio: float=lum/info.lum
-			var t: Color=table[info.name]
+			var t=table[info.name]
+			if t is Dictionary:
+				var fab=fabrics.get(t.fabric)
+				if fab is Image:
+					var c: Color=fab.get_pixel(int(x*FAB_STEP)%fab.get_width(),int(y*FAB_STEP)%fab.get_height())
+					var k: float=float(fabric_contrast(str(t.fabric)))
+					var mean: Color=_fabric_mean(fab,str(t.fabric))
+					c=Color(mean.r+(c.r-mean.r)*k,mean.g+(c.g-mean.g)*k,mean.b+(c.b-mean.b)*k)
+					var r2: float=clampf(ratio,0.55,1.35)
+					out.set_pixel(x,y,Color(clampf(c.r*r2,0.0,1.0),clampf(c.g*r2,0.0,1.0),clampf(c.b*r2,0.0,1.0),px.a))
+				continue
 			out.set_pixel(x,y,Color(clampf(t.r*ratio,0.0,1.0),clampf(t.g*ratio,0.0,1.0),clampf(t.b*ratio,0.0,1.0),px.a))
 	return out
 
@@ -130,7 +223,9 @@ static func describe(p: Dictionary) -> String:
 	var body: Dictionary=_find(c.corpos,str(p.body_id))
 	var pal: Dictionary=c.paletas
 	var o: Dictionary=p.outfit
-	return "%s | pele %s | cabelo %s | jaqueta %s | camisa %s | calça %s | botas %s" % [str(body.get("rotulo","?")),str(_find(pal.pele,str(p.skin_palette_id)).get("nome","?")),
+	var cj: Dictionary=conjunto(str(p.get("conjunto_id","original")))
+	var hat: Dictionary=_find(c.get("chapeus",[]),str(p.get("hat_id","nenhum")))
+	return "%s | conjunto %s | chapéu %s | pele %s | cabelo %s | jaqueta %s | camisa %s | calça %s | botas %s" % [str(body.get("rotulo","?")),str(cj.get("rotulo","personalizado")),str(hat.get("rotulo","?")),str(_find(pal.pele,str(p.skin_palette_id)).get("nome","?")),
 		str(_find(pal.cabelo,str(p.hair_palette_id)).get("nome","?")),str(_find(pal.jaqueta,str(o.upper_color_id)).get("nome","?")),str(_find(pal.camisa,str(o.shirt_color_id)).get("nome","?")),
 		str(_find(pal.calca,str(o.lower_color_id)).get("nome","?")),str(_find(pal.botas,str(o.shoes_color_id)).get("nome","?"))]
 

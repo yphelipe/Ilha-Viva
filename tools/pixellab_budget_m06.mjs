@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 
 export function auditBudget(ledger, request=null){
   const caps={fauna:650,terrain_flora:350,buildings:250,characters:250,furniture_objects:150,ui:50,reserve:300};
-  const pilot={fauna:62,buildings:3,furniture_objects:6,characters:35}; // 2026-12-01: usuario autorizou +14 geracoes SO para os dois protagonistas (teto do piloto 106); fauna congelada em 62 // diretriz do usuario 2026-12-01: protagonista no P0; reequilibrio M06 (construcoes/moveis ja gastos 3+3): teto total do piloto continua 100
+  const pilot={fauna:62,buildings:3,furniture_objects:6,characters:51}; // 2026-12-01: usuario autorizou +14 geracoes SO para os dois protagonistas (teto do piloto 106); fauna congelada em 62 // diretriz do usuario 2026-12-01: protagonista no P0; reequilibrio M06 (construcoes/moveis ja gastos 3+3): teto total do piloto continua 100; 2026-12-01 (missao integrada): +16 geracoes SO para personalizacao visual dos protagonistas (categoria characters: 35 + 16 = 51), teto acumulado 122
   const lot1={fauna:225,terrain_flora:75,buildings:60,furniture_objects:40};
   const errors=[],blocks=[],ids=new Set(),jobs=new Set();
   const used={pilot:0,lot1:0},byCategory={},byPhase={pilot:{},lot1:{}};
@@ -46,7 +46,7 @@ export function auditBudget(ledger, request=null){
     record(request,"",true);
   }
   for(const phase of ["pilot","lot1"]){
-    const cap=phase==="pilot"?106:400;   // piloto 106 por autorizacao do usuario (2026-12-01); lote 1 segue 400 e fechado
+    const cap=phase==="pilot"?122:400;   // piloto 106 por autorizacao do usuario (2026-12-01); lote 1 segue 400 e fechado
     if(used[phase]>cap*1000)blocks.push("teto da fase "+phase+" excedido");
     const limits=phase==="pilot"?pilot:lot1;
     for(const [k,v] of Object.entries(byPhase[phase]))if(v>limits[k]*1000)blocks.push("teto "+phase+"/"+k+" excedido");

@@ -224,6 +224,8 @@ func _ready() -> void:
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
 func hero_body_key() -> String:
+	if hero_body_override!="":
+		return hero_body_override
 	var prof: Dictionary=Appearance.default_profile()
 	if sim!=null:
 		prof=Appearance.ensure(sim.state)
@@ -277,6 +279,25 @@ func _hero_pl() -> Dictionary:
 			hero_pl=hp
 	return hero_pl
 
+var fabric_imgs: Dictionary={}
+var hero_layers_data: Dictionary={}
+var hat_tex_cache: Dictionary={}
+
+func _fabrics() -> Dictionary:
+	if fabric_imgs.is_empty():
+		for f in Appearance.catalog().get("tecidos",[]):
+			var t=load("res://data/"+f.arquivo)
+			if t is Texture2D:
+				fabric_imgs[f.id]=t.get_image()
+	return fabric_imgs
+
+func _layers() -> Dictionary:
+	if hero_layers_data.is_empty() and FileAccess.file_exists("res://data/hero_layers.json"):
+		var hl=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_layers.json"))
+		if hl is Dictionary:
+			hero_layers_data=hl
+	return hero_layers_data
+
 ## Recolored hero frames for a profile ({} when the art needs no recoloring or the old art is active).
 func tint_frames_for(profile: Dictionary,only: Array=[],preview: bool=false) -> Dictionary:
 	var out: Dictionary={}
@@ -291,14 +312,84 @@ func tint_frames_for(profile: Dictionary,only: Array=[],preview: bool=false) -> 
 	var table: Dictionary=Appearance.recolor_table(profile)
 	if Appearance.is_identity(table,pack.materials):
 		return out
+	var fabs: Dictionary=_fabrics()
 	for fid in pack.images:
 		if not only.is_empty() and not only.has(fid):
 			continue
 		var t=load("res://data/"+pack.images[fid])
 		var m=load("res://data/"+pack.masks[fid])
 		if t is Texture2D and m is Texture2D:
-			out[fid]=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),pack.materials,table))
+			out[fid]=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),pack.materials,table,fabs))
 	return out
+
+## Equipped-hat pack for the current body: {tex:{view:Texture2D}, pos:{frame_id:Vector2}} or {} (no hat / old art).
+func hat_pack_for(profile: Dictionary) -> Dictionary:
+	if hero_mode()!="bases":
+		return {}
+	var hid: String=str(profile.get("hat_id","nenhum"))
+	var def: Dictionary={}
+	for h in Appearance.catalog().get("chapeus",[]):
+		if h.id==hid:
+			def=h
+	if def.is_empty() or not def.has("camada") or def.get("status","")!="gerado":
+		return {}
+	var layer: String=str(def.camada)
+	var hl: Dictionary=_layers()
+	if hl.is_empty() or not hl.hats.has(layer):
+		return {}
+	var key: String=hero_body_key()
+	var cache_key: String=layer+"/"+key
+	if hat_tex_cache.has(cache_key):
+		return hat_tex_cache[cache_key]
+	var h: Dictionary=hl.hats[layer]
+	var tex: Dictionary={}
+	for v in h.sprites:
+		var t=load("res://data/"+h.sprites[v].file)
+		if t is Texture2D:
+			tex[v]=t
+	var pos: Dictionary={}
+	for fid in h.pos[key]:
+		pos[fid]=Vector2(h.pos[key][fid][0],h.pos[key][fid][1])
+	var pack={"tex":tex,"pos":pos}
+	hat_tex_cache[cache_key]=pack
+	return pack
+
+## Four preview textures (south, east, north, west idle frames) with recolor and hat, for the editor.
+func preview_textures(profile: Dictionary) -> Array:
+	var out: Array=[]
+	var key: String="fem" if str(profile.presentation_id)=="fem" else "masc"
+	var ha: Dictionary=_hero_anim()
+	if ha.is_empty():
+		return out
+	var body: Dictionary=ha.bodies[key]
+	var table: Dictionary=Appearance.recolor_table(profile)
+	var fabs: Dictionary=_fabrics()
+	var hat: Dictionary=hat_pack_for_body(profile,key)
+	for d in ["down","right","up","left"]:
+		var f: Dictionary=body.atlas.idle[d][0]
+		var t=load("res://data/"+body.images[f.id])
+		var m=load("res://data/"+body.masks[f.id])
+		var img: Image=Appearance.recolor_image(t.get_image(),m.get_image(),body.materials,table,fabs) if (t is Texture2D and m is Texture2D) else t.get_image()
+		var canvas: Image=Image.create(img.get_width()+24,img.get_height()+24,false,Image.FORMAT_RGBA8)
+		canvas.blit_rect(img,Rect2i(0,0,img.get_width(),img.get_height()),Vector2i(12,12))
+		var vk: String={"down":"south","right":"east","up":"north","left":"west"}[d]
+		if not hat.is_empty() and hat.tex.has(vk) and hat.pos.has(f.id):
+			var hi: Image=hat.tex[vk].get_image()
+			var hp: Vector2=hat.pos[f.id]
+			var px: int=12+int(round(float(f.ax)+hp.x))
+			var py: int=12+int(round(float(f.ay)+hp.y))
+			canvas.blend_rect(hi,Rect2i(0,0,hi.get_width(),hi.get_height()),Vector2i(px,py))
+		out.append(ImageTexture.create_from_image(canvas))
+	return out
+
+func hat_pack_for_body(profile: Dictionary,key: String) -> Dictionary:
+	var saved: String=hero_body_override
+	hero_body_override=key
+	var r: Dictionary=hat_pack_for(profile)
+	hero_body_override=saved
+	return r
+
+var hero_body_override: String=""
 
 func apply_appearance() -> void:
 	var prof: Dictionary=Appearance.ensure(sim.state)
@@ -306,6 +397,7 @@ func apply_appearance() -> void:
 	hero.tint_frames={}
 	hero.call("reload_art",art[0],art[1])
 	hero.call("set_tint",tint_frames_for(prof))
+	hero.call("set_hat",hat_pack_for(prof))
 
 ## Reversible A/B of the art (candidates x old art) without restarting: hero + animals are rebuilt.
 func toggle_art() -> String:
@@ -380,6 +472,12 @@ func _enter_campaign() -> void:
 	menu.setup(self,camps)
 	menu_button.visible=true
 	money_label.visible=true
+	# character creation before a NEW game (never in tests/captures; loaded saves are already confirmed)
+	if not smoke and not _capture_mode() and not Appearance.ensure(sim.state).confirmed:
+		menu.draft={}
+		menu.toggle(true)
+		menu._tab("look")
+		_say("Crie seu personagem: escolha corpo, conjunto, chapéu e cores. O fazendeiro tradicional é o padrão.")
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():

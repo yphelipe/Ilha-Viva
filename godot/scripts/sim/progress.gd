@@ -76,6 +76,20 @@ static func sell_bonus(c: Dictionary,item: String) -> float:
 		b+=0.02*float(level(c,"pecuaria"))
 	return b
 
+## Anti-exploit: repeating the same skill's actions many times in one game day pays less (first 12 awards full,
+## next 12 half, the rest a fifth, never below 1 XP). Resets every day; stats and goals are unaffected.
+const DAILY_FULL=12
+const DAILY_HALF=24
+
+static func _diminished(state: Dictionary,p: Dictionary,skill: String,xp: int) -> int:
+	var day: int=int(state.farm.world.day)
+	if not p.has("day_xp") or int(p.day_xp.get("day",-1))!=day:
+		p["day_xp"]={"day":day,"n":{}}
+	var n: int=int(p.day_xp.n.get(skill,0))+1
+	p.day_xp.n[skill]=n
+	var mult: float=1.0 if n<=DAILY_FULL else (0.5 if n<=DAILY_HALF else 0.2)
+	return maxi(1,roundi(float(xp)*mult))
+
 ## Adds XP and bumps a stat; returns player-facing messages (level-ups, completed goals).
 static func award(state: Dictionary,skill: String,xp: int,stat: String="",stat_amount: int=1) -> Array:
 	var c: Dictionary=state.farm.campaign
@@ -84,6 +98,7 @@ static func award(state: Dictionary,skill: String,xp: int,stat: String="",stat_a
 	if stat!="":
 		p.stats[stat]=int(p.stats.get(stat,0))+stat_amount
 	if skill!="" and xp>0:
+		xp=_diminished(state,p,skill,xp)
 		var before: int=level_of(int(p.xp[skill]))
 		p.xp[skill]=int(p.xp[skill])+xp
 		var after: int=level_of(int(p.xp[skill]))

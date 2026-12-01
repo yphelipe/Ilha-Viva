@@ -203,55 +203,91 @@ func _look() -> void:
 		draft=Appearance.ensure(vale.sim.state).duplicate(true)
 	var cat: Dictionary=Appearance.catalog()
 	var ab: Dictionary=Appearance.art_body(draft)
-	_label("Aparência (só visual: não muda habilidades, atributos nem preços). "+Appearance.describe(draft))
+	_label("Criador de personagem (só visual: não muda habilidades, atributos nem preços). "+Appearance.describe(draft))
 	if ab.fallback:
-		_label("Arte deste corpo ainda não foi gerada (%s): o jogo usa o corpo-base como substituto reversível." % ab.pending)
-	_label("Prévia com as bases estáticas novas (aguardam aprovação visual). O personagem do jogo só muda quando a base for aprovada e animada.")
+		_label("Corpo %s ainda sem arte: o jogo usa o corpo-base do mesmo sexo como substituto reversível." % ab.pending)
 	var prev=HBoxContainer.new()
-	var hb=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_bases.json"))
-	var key: String="fem" if str(draft.presentation_id)=="fem" else "masc"
-	if hb is Dictionary and hb.bases.has(key):
-		var bs: Dictionary=hb.bases[key]
-		var table: Dictionary=Appearance.recolor_table(draft)
-		for d in ["south","east","north","west"]:
-			var t=load("res://data/"+bs.frames[d].file)
-			var m=load("res://data/"+bs.mascaras[d])
-			var tr=TextureRect.new()
-			if t is Texture2D and m is Texture2D:
-				tr.texture=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),bs.materiais,table))
-			tr.custom_minimum_size=Vector2(96,96)
-			tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			tr.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
-			prev.add_child(tr)
+	for tex in vale.preview_textures(draft):
+		var tr=TextureRect.new()
+		tr.texture=tex
+		tr.custom_minimum_size=Vector2(96,96)
+		tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+		prev.add_child(tr)
 	body.add_child(prev)
+	_label("Corpo e cores iniciais:")
 	var row=HFlowContainer.new()
 	row.custom_minimum_size=Vector2(580,0)
 	for pid in Appearance.preset_ids():
 		var b=Button.new()
 		b.text=str(pid)
-		b.custom_minimum_size=Vector2(60,30)
+		b.custom_minimum_size=Vector2(56,30)
 		b.focus_mode=Control.FOCUS_NONE
 		var pp: String=pid
-		b.pressed.connect(func(): draft=Appearance.from_preset(pp); _tab("look"))
+		b.pressed.connect(func():
+			var keep: String=str(draft.get("conjunto_id","fazendeiro"))
+			draft=Appearance.from_preset(pp,keep)
+			_tab("look"))
 		row.add_child(b)
 	body.add_child(row)
+	_label("Conjunto (o fazendeiro tradicional é o destaque inicial):")
+	var crow=HFlowContainer.new()
+	crow.custom_minimum_size=Vector2(580,0)
+	for cj in cat.conjuntos:
+		var b2=Button.new()
+		b2.text=("★ " if cj.get("destaque",false) else "")+str(cj.rotulo)+("" if cj.status=="gerado" else " (parcial)")
+		b2.custom_minimum_size=Vector2(140,30)
+		b2.focus_mode=Control.FOCUS_NONE
+		var cid: String=cj.id
+		b2.pressed.connect(func():
+			Appearance.apply_conjunto(draft,cid)
+			_tab("look"))
+		crow.add_child(b2)
+	body.add_child(crow)
+	_label("Chapéu (equipável: pode pôr e tirar):")
+	var hrow=HFlowContainer.new()
+	hrow.custom_minimum_size=Vector2(580,0)
+	for h in cat.chapeus:
+		var b3=Button.new()
+		var ok: bool=h.status=="gerado"
+		b3.text=str(h.rotulo)+("" if ok else " [pendente de arte]")
+		b3.custom_minimum_size=Vector2(150,30)
+		b3.focus_mode=Control.FOCUS_NONE
+		b3.disabled=not ok
+		var hid: String=h.id
+		b3.pressed.connect(func():
+			draft.hat_id=hid
+			draft.conjunto_id="personalizado"
+			_tab("look"))
+		hrow.add_child(b3)
+	body.add_child(hrow)
+	var pend: Array=[]
+	for e in cat.estilos_cabelo:
+		if e.status!="gerado":
+			pend.append(e.rotulo)
+	_label("Penteado: o atual é o único com arte; pendentes: "+", ".join(pend)+". Barba/bigode: pendente.")
 	var o: Dictionary=draft.outfit
-	for spec in [["Pele","pele","skin_palette_id",""],["Cabelo","cabelo","hair_palette_id",""],["Jaqueta","jaqueta","upper_color_id","outfit"],["Camisa","camisa","shirt_color_id","outfit"],["Calça","calca","lower_color_id","outfit"],["Botas","botas","shoes_color_id","outfit"]]:
+	for spec in [["Pele","pele","skin_palette_id",""],["Cabelo","cabelo","hair_palette_id",""],["Jaqueta/camisa","jaqueta","upper_color_id","outfit"],["Camisa interna","camisa","shirt_color_id","outfit"],["Calça/saia","calca","lower_color_id","outfit"],["Botas","botas","shoes_color_id","outfit"]]:
 		var cur: String=str(o[spec[2]]) if spec[3]=="outfit" else str(draft[spec[2]])
 		var nome: String=""
 		for e in cat.paletas[spec[1]]:
 			if e.id==cur:
 				nome=e.nome
+		var fabric_note: String=""
+		var tbl: Dictionary=Appearance.recolor_table(draft)
+		if tbl[spec[1]] is Dictionary:
+			fabric_note=" [tecido %s: cor não se aplica]" % tbl[spec[1]].fabric
 		var sp=spec
-		_button("%s: %s  (toque para trocar)" % [spec[0],nome],func():
+		_button("%s: %s%s  (toque para trocar)" % [spec[0],nome,fabric_note],func():
 			var nx: String=Appearance.cycle(sp[1],cur,1)
 			if sp[3]=="outfit":
 				draft.outfit[sp[2]]=nx
 			else:
 				draft[sp[2]]=nx
+			draft.conjunto_id="personalizado"
 			_tab("look"))
-	_button("Confirmar aparência",func():
+	_button("Confirmar aparência e começar",func():
 		draft.confirmed=true
 		vale.sim.state.appearance=Appearance.validate(draft).profile
 		vale.apply_appearance()

@@ -28,6 +28,7 @@ var door_marker: Node2D
 var acoes: Dictionary={}
 var missing_clips: Dictionary={}   ## action id -> times performed without a clip in the active art (shown in the Diário)
 var played_clips: Dictionary={}
+var pending: Dictionary={}         ## action waiting for its contact instant {a, t, impact, dur, fired}
 
 func setup(v) -> void:
 	vale=v
@@ -183,6 +184,30 @@ func primary_label() -> String:
 	return a[0].label if not a.is_empty() else ""
 
 func perform(a: Dictionary) -> void:
+	# Animated actions: the clip starts now and the effect is applied at the contact instant (hoe hits soil before it changes).
+	if not pending.is_empty():
+		return
+	if str(a.kind) in ["plant","harvest","wood","water","eggs","trough"]:
+		var info: Dictionary=_clip_info(str(a.kind))
+		if not info.is_empty() and vale.hero.call("play_action",info.clip,info.dur):
+			pending={"a":a,"t":0.0,"impact":float(info.impact)*float(info.dur),"dur":float(info.dur),"fired":false,"id":info.id}
+			played_clips[info.id]=int(played_clips.get(info.id,0))+1
+			return
+	_perform_now(a)
+
+func _clip_info(kind: String) -> Dictionary:
+	var id: String=str(acoes.get("mapa_acao_cena",{}).get(kind,""))
+	if id=="" or not acoes.get("acoes",{}).has(id):
+		return {}
+	var reg: Dictionary=acoes.acoes[id]
+	var clip: String=str(reg.clip_novo) if vale.hero_mode()=="bases" else str(reg.clip_antigo)
+	if clip=="" or not vale.hero.call("has_action",clip):
+		missing_clips[id]=int(missing_clips.get(id,0))+1
+		return {}
+	var dur: float=float(reg.duracao_s)*(Progress.minutes_mult(camp(),str(reg.habilidade)) if str(reg.habilidade)!="" else 1.0)
+	return {"id":id,"clip":clip,"dur":dur,"impact":float(reg.get("impacto",0.55))}
+
+func _perform_now(a: Dictionary) -> void:
 	var sim=vale.sim
 	var r: Dictionary={"ok":false,"message":""}
 	match a.kind:
@@ -237,8 +262,6 @@ func perform(a: Dictionary) -> void:
 			r=sim.eat(a.item,1.0)
 		"drink":
 			r=sim.drink()
-	if r.ok and a.kind in ["plant","harvest","wood","water","eggs","trough"]:
-		_play_action(str(a.kind))
 	vale._say(r.message)
 	vale._refresh_world_visuals(false)
 	refresh()
@@ -260,6 +283,13 @@ func _play_action(kind: String) -> void:
 
 ## Called every frame while the game runs: advances the crew's work in accelerated time.
 func process_work(delta: float) -> void:
+	if not pending.is_empty():
+		pending.t+=delta
+		if not pending.fired and pending.t>=pending.impact:
+			pending.fired=true
+			_perform_now(pending.a)
+		if pending.t>=pending.dur:
+			pending={}
 	var c: Dictionary=camp()
 	if c.work==null:
 		if working:

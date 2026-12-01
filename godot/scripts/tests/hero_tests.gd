@@ -26,15 +26,22 @@ func _bbox(tex: Texture2D) -> Rect2i:
 				maxy=maxi(maxy,y)
 	return Rect2i(minx,miny,maxx-minx+1,maxy-miny+1)
 
-func _slip(feet: Array,N: int,D: float,v: float) -> float:
+func _slip(feet: Array,N: int,D: float,v: float,cum: Array=[]) -> float:
 	var tracks: Array=[]
 	var body=0.0
 	var phase=0.0
 	var dt=1.0/60.0
 	for frame in range(300):
 		body+=v*dt
-		phase+=v*dt/D*float(N)
-		var i: int=int(phase)%N
+		phase+=v*dt/D
+		var fr: float=fposmod(phase,1.0)
+		var i: int=int(fr*float(N))%N
+		if not cum.is_empty():
+			i=N-1
+			for ci in range(cum.size()):
+				if fr<float(cum[ci]):
+					i=ci
+					break
 		if frame<40:
 			continue
 		var seen=[]
@@ -117,16 +124,12 @@ func _init() -> void:
 			var speeds=[82.0,49.0] if act=="walk" else [135.0,81.0]
 			var worst=0.0
 			for v in speeds:
-				worst=maxf(worst,_slip(feet,8,cyc,v))
-			var tol: float=cyc/8.0+0.12
+				worst=maxf(worst,_slip(feet,8,cyc,v,atlas[act].right[0].get("cum",[])))
+			var tol: float=3.0      # absolute: one stance foot may creep at most 3 px (does not reward long cycles)
 			var cad: float=speeds[0]/cyc
 			report["%s/%s" % [sex,act]]={"ciclo_px":cyc,"deslizamento_px":snappedf(worst,0.01),"tolerancia_px":snappedf(tol,0.01),"razao":snappedf(worst/tol,0.01),"cadencia_hz":snappedf(cad,0.01),"altura_px":med}
-			var waived: bool=(sex=="masc" and act=="walk")
-			if not waived:
-				check(worst<=tol,"%s/%s: deslizamento %.2f px > %.2f" % [sex,act,worst,tol])
-			else:
-				print("M06_HERO_WAIVER %s/%s deslizamento %.2f px (tol %.2f): residual declarado da caminhada masculina (template com passada curta)" % [sex,act,worst,tol])
-			check(cad<=(5.0 if act=="walk" else 4.6),"%s/%s: cadência %.2f Hz alta demais" % [sex,act,cad])
+			check(worst<=tol,"%s/%s: deslizamento %.2f px > %.2f" % [sex,act,worst,tol])
+			check(cad<=(4.0 if act=="walk" else 4.2),"%s/%s: cadência %.2f Hz alta demais" % [sex,act,cad])
 		# 4. transitions on the real state machine
 		var pl=CharacterBody2D.new()
 		pl.set_script(PlayerScript)

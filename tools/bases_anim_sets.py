@@ -25,9 +25,53 @@ CYC_FILE = ROOT / "godot/design/heroi_ciclos_m06.json"
 CYCLES = json.loads(CYC_FILE.read_text())["corpos"] if CYC_FILE.exists() else {}
 
 
+def _fill_dark_interior(a, passes=4):
+    """Blocos pretos sólidos DENTRO da figura (artefato do template na corrida feminina) são preenchidos com a média dos vizinhos
+    não escuros; pixels de borda (contorno) ficam intactos."""
+    h, w = a.shape[:2]
+    for _ in range(passes):
+        out = a.copy()
+        changed = 0
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                if a[y, x, 3] < 128:
+                    continue
+                lum = 0.299 * a[y, x, 0] + 0.587 * a[y, x, 1] + 0.114 * a[y, x, 2]
+                if lum > 32:
+                    continue
+                if any(a[y + dy, x + dx, 3] < 128 for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    continue                                    # contorno externo
+                nb = []
+                for dy in range(-2, 3):
+                    for dx in range(-2, 3):
+                        yy, xx = y + dy, x + dx
+                        if 0 <= yy < h and 0 <= xx < w and a[yy, xx, 3] >= 128:
+                            l2 = 0.299 * a[yy, xx, 0] + 0.587 * a[yy, xx, 1] + 0.114 * a[yy, xx, 2]
+                            if l2 > 48:
+                                nb.append(a[yy, xx, :3])
+                if len(nb) >= 6:
+                    out[y, x, :3] = np.mean(nb, axis=0).astype("uint8")
+                    changed += 1
+        a = out
+        if not changed:
+            break
+    return a
+
+
 def clean_anim(im):
     a = np.array(im.convert("RGBA"))
     a[a[..., 3] < 200, 3] = 0              # sombras/halos semitransparentes
+    # sombra de chão assada no template: cinza dessaturado nas últimas linhas da figura
+    ys, xs = np.nonzero(a[..., 3] > 127)
+    if len(ys):
+        bot = ys.max()
+        for y in range(max(0, bot - 5), bot + 1):
+            for x in range(a.shape[1]):
+                if a[y, x, 3] > 127:
+                    r, g, b = int(a[y, x, 0]), int(a[y, x, 1]), int(a[y, x, 2])
+                    if abs(r - g) < 14 and abs(g - b) < 16 and 70 < (r + g + b) / 3 < 215:
+                        a[y, x, 3] = 0
+    a = _fill_dark_interior(a)
     return bs.clean(Image.fromarray(a, "RGBA"))
 
 
@@ -81,6 +125,10 @@ def build():
                         if a[y, x, 3] > 127:
                             if yr > 0.86 and mk[y, x] in (2, 5):
                                 mk[y, x] = 6
+                            elif yr < 0.80 and mk[y, x] == 6:
+                                mk[y, x] = 5          # cor de bota igual à da calça: acima do tornozelo é calça
+                            elif mk[y, x] == 2 and yr > (0.32 if sex == "masc" else 0.52):
+                                mk[y, x] = 5          # marrom da calça/saia votado como cabelo: cabelo só existe na região da cabeça (e trança)
                             elif yr < 0.22 and mk[y, x] == 5:
                                 mk[y, x] = 2
                 mk = am._despeckle(mk, a[..., 3] > 127, passes=2)
@@ -89,7 +137,7 @@ def build():
                 masks[fid] = f"hero_anim_{sex}/mask_{fid}.png"
                 pairs.append((im, mk))
                 bb = im.getchannel("A").getbbox()
-                seq.append({"id": fid, "w": im.width, "h": im.height, "ax": (bb[0] + bb[2]) / 2.0 if act == "pickup" else im.width / 2.0, "ay": float(floor), "mirror": False, "s": 1.0, "cyc": float(CYCLES.get(sex, {}).get(act, {}).get("D", 24.0 if act == "walk" else 44.0)) if act in ("walk", "run") else 0.0})
+                seq.append({"id": fid, "w": im.width, "h": im.height, "ax": (bb[0] + bb[2]) / 2.0 if act == "pickup" else im.width / 2.0, "ay": float(floor), "mirror": False, "s": 1.0, "cyc": float(CYCLES.get(sex, {}).get(act, {}).get("D", 24.0 if act == "walk" else 44.0)) if act in ("walk", "run") else 0.0, **({"cum": CYCLES[sex][act]["cum"]} if act in ("walk", "run") and CYCLES.get(sex, {}).get(act, {}).get("cum") else {})})
             atlas[act][key] = seq
         # idle = primeiro quadro da caminhada em cada direção
         for key in ("down", "left", "right", "up"):

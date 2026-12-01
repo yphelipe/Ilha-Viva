@@ -6,6 +6,9 @@ var touch_control: Control
 var frames: Dictionary = {}
 var sprite: Sprite2D
 var shadow: Sprite2D
+var hat_sprite: Sprite2D          # equipped hat layer (follows the head anchor per frame; never baked into the body frames)
+var hat: Dictionary={}            # {tex:{dir:Texture2D}, pos:{frame_id:Vector2}}
+const HAT_DIR={"down":"south","up":"north","left":"west","right":"east"}
 var tint_frames: Dictionary={}   # recolored PixelLab frames (appearance profile) that override the base textures
 var dir: String = "down"
 var gait: float = 0.0            # legacy cumulative index (kept for compatibility with reload_art)
@@ -14,6 +17,7 @@ var anim: String = "idle"        # idle | walk | run
 var run_state: bool = false      # run/walk after hysteresis
 var run_timer: float = 0.0
 var stop_timer: float = 0.0
+var cur_frame_id: String = ""
 var acting: bool = false         # a timed action clip (pick up, hoe...) is playing
 var action_name: String = ""
 var action_t: float = 0.0
@@ -48,6 +52,10 @@ func _ready() -> void:
 	sprite = Sprite2D.new()
 	sprite.centered = false
 	add_child(sprite)
+	hat_sprite = Sprite2D.new()
+	hat_sprite.centered = false
+	hat_sprite.visible = false
+	add_child(hat_sprite)
 	for id in images:
 		var t = load("res://data/"+images[id])
 		if t is Texture2D:
@@ -62,6 +70,23 @@ func _ready() -> void:
 				if not frames.has(f.id):
 					assets_ok=false
 	_set_frame("idle",0)
+
+func set_hat(pack: Dictionary) -> void:
+	hat=pack
+	_refresh_hat()
+
+func _refresh_hat() -> void:
+	if hat_sprite==null:
+		return
+	hat_sprite.visible=false
+	if hat.is_empty() or sprite.texture==null:
+		return
+	var key: String=str(HAT_DIR.get(dir,"south"))
+	if not hat.tex.has(key) or not hat.pos.has(cur_frame_id):
+		return
+	hat_sprite.texture=hat.tex[key]
+	hat_sprite.position=hat.pos[cur_frame_id]+(position.round()-position)
+	hat_sprite.visible=true
 
 func set_tint(new_tint: Dictionary) -> void:
 	tint_frames=new_tint
@@ -80,7 +105,7 @@ func reload_art(new_atlas: Dictionary,new_images: Dictionary) -> void:
 	if anim=="idle" or not atlas.has(anim) or not atlas[anim].has(dir):
 		_set_frame("idle",0)
 	else:
-		_set_frame(anim,int(phase*atlas[anim][dir].size()))
+		_set_frame(anim,frame_at(atlas[anim][dir],phase))
 
 func _physics_process(delta: float) -> void:
 	var input = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
@@ -127,7 +152,7 @@ func visual_step(travel: float,want_run: bool,delta: float) -> void:
 			phase=0.0
 		phase=fposmod(phase+travel/cyc,1.0)
 		anim=act
-		_set_frame(act,int(phase*seq.size()))
+		_set_frame(act,frame_at(seq,phase))
 	else:
 		stop_timer+=delta
 		if anim!="idle" and stop_timer>=STOP_HOLD:
@@ -136,6 +161,17 @@ func visual_step(travel: float,want_run: bool,delta: float) -> void:
 			run_timer=0.0
 		if anim=="idle":
 			_set_frame("idle",0)
+
+## Frame shown at a phase: contact-driven art carries `cum` (cumulative cycle fractions, longer where the planted foot travels more);
+## legacy art is uniform.
+static func frame_at(seq: Array,ph: float) -> int:
+	var cum=seq[0].get("cum")
+	if cum is Array:
+		for i in range(cum.size()):
+			if ph<float(cum[i]):
+				return i
+		return seq.size()-1
+	return mini(int(ph*seq.size()),seq.size()-1)
 
 ## Plays a timed action clip if the active art has it. Returns false when the clip is missing
 ## (caller shows feedback instead): never mixes another art style in.
@@ -173,8 +209,10 @@ func _set_frame(action: String,index: int) -> void:
 	if not frames.has(f.id):
 		return
 	sprite.texture = frames[f.id]
+	cur_frame_id = str(f.id)
 	var sc: float=float(f.get("s",0.45))
 	sprite.scale = Vector2(-sc if f.mirror else sc,sc)
 	sprite.offset = Vector2(-(f.w-f.ax if f.mirror else f.ax),-f.ay)
 	# Whole-pixel feet anchor on screen-space grid (prevents sub-pixel shimmer).
 	sprite.position = position.round()-position
+	_refresh_hat()

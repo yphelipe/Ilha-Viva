@@ -451,26 +451,23 @@ static func run_protagonistas(world: Node2D,folder: String) -> bool:
 	_set_time(world,11.0*60.0)
 	var cam: Camera2D=world.get_viewport().get_camera_2d()
 	var z0: Vector2=cam.zoom
-	for pid in ["M2","F2"]:
-		world.sim.state.appearance=Appearance.from_preset(pid)
+	for combo in [["M2","fazendeiro"],["F2","fazendeiro"],["M2","trabalhador_rural"],["F2","rural_alternativo"],["M2","original"],["F2","original"]]:
+		world.sim.state.appearance=Appearance.from_preset(combo[0],combo[1])
 		world.apply_appearance()
-		world.hero.position=Vector2(748,392)
-		world.hero.dir="down"
-		world.hero.call("visual_step",0.0,false,0.2)
-		_place(world,world.hero.position+Vector2(0,-4))
-		for i in range(6):
-			await tree.process_frame
-		if not await save_view(world,folder+"/protagonista_%s_jogo.png" % pid):
-			return false
-		cam.zoom=Vector2(3.4,3.4)
-		cam.force_update_scroll()
-		cam.reset_smoothing()
-		for i in range(6):
-			await tree.process_frame
-		if not await save_view(world,folder+"/protagonista_%s_zoom.png" % pid):
-			return false
-		cam.zoom=z0
-	world.sim.state.appearance=Appearance.from_preset("M2")
+		for dname in ["down","right","up"]:
+			world.hero.position=Vector2(748,392)
+			world.hero.dir=dname
+			world.hero.call("visual_step",0.0,false,0.2)
+			_place(world,world.hero.position+Vector2(0,-4))
+			cam.zoom=Vector2(3.4,3.4)
+			cam.force_update_scroll()
+			cam.reset_smoothing()
+			for i in range(6):
+				await tree.process_frame
+			if not await save_view(world,folder+"/protagonista_%s_%s_%s.png" % [combo[0],combo[1],dname]):
+				return false
+	cam.zoom=z0
+	world.sim.state.appearance=Appearance.from_preset("M2","fazendeiro")
 	world.apply_appearance()
 	return true
 

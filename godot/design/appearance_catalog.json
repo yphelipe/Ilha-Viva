@@ -119,9 +119,9 @@
     "id": "pele_2",
     "nome": "Média clara",
     "rgb": [
-     218,
-     138,
-     100
+     216,
+     133,
+     96
     ]
    },
    {
@@ -164,9 +164,9 @@
     "id": "pele_f",
     "nome": "Original da base feminina",
     "rgb": [
-     228,
-     149,
-     112
+     224,
+     145,
+     109
     ]
    }
   ],
@@ -175,9 +175,9 @@
     "id": "cabelo_1",
     "nome": "Castanho",
     "rgb": [
-     122,
-     54,
-     50
+     126,
+     58,
+     51
     ]
    },
    {
@@ -247,8 +247,8 @@
     "id": "cabelo_f",
     "nome": "Original da base feminina",
     "rgb": [
-     144,
-     50,
+     158,
+     57,
      43
     ]
    }
@@ -258,9 +258,9 @@
     "id": "jaq_1",
     "nome": "Azul",
     "rgb": [
-     63,
-     99,
-     148
+     68,
+     106,
+     153
     ]
    },
    {
@@ -312,9 +312,9 @@
     "id": "jaq_f",
     "nome": "Original da base feminina",
     "rgb": [
-     83,
+     85,
      128,
-     75
+     76
     ]
    }
   ],
@@ -324,8 +324,8 @@
     "nome": "Creme",
     "rgb": [
      237,
-     210,
-     172
+     208,
+     170
     ]
    },
    {
@@ -370,7 +370,7 @@
     "rgb": [
      250,
      248,
-     239
+     240
     ]
    }
   ],
@@ -379,9 +379,9 @@
     "id": "cal_1",
     "nome": "Marrom",
     "rgb": [
-     101,
-     38,
-     58
+     118,
+     50,
+     53
     ]
    },
    {
@@ -424,9 +424,9 @@
     "id": "cal_f",
     "nome": "Original da base feminina",
     "rgb": [
-     125,
-     60,
-     56
+     128,
+     69,
+     67
     ]
    }
   ],
@@ -435,8 +435,8 @@
     "id": "bot_1",
     "nome": "Marrom",
     "rgb": [
-     116,
-     47,
+     117,
+     49,
      54
     ]
    },
@@ -471,9 +471,9 @@
     "id": "bot_f",
     "nome": "Original da base feminina",
     "rgb": [
-     134,
-     90,
-     94
+     124,
+     54,
+     61
     ]
    }
   ]
@@ -521,30 +521,45 @@
   "superior": [
    {
     "id": "jaqueta_trabalho",
-    "rotulo": "Jaqueta de trabalho",
+    "rotulo": "Jaqueta de trabalho (original)",
     "status": "gerado"
    },
    {
-    "id": "camisa_manga",
-    "rotulo": "Camisa de manga",
-    "status": "pendente_arte"
+    "id": "camisa_xadrez",
+    "rotulo": "Camisa xadrez de trabalho",
+    "tecido": "xadrez",
+    "status": "gerado"
+   },
+   {
+    "id": "camisa_trabalho",
+    "rotulo": "Camisa de manga comprida (cor lisa)",
+    "status": "gerado",
+    "nota": "mesma peça da jaqueta aberta recolorida; modelagem própria pendente"
    },
    {
     "id": "colete",
-    "rotulo": "Colete",
+    "rotulo": "Colete de trabalho",
     "status": "pendente_arte"
    }
   ],
   "inferior": [
    {
     "id": "calca_reta",
-    "rotulo": "Calça reta",
+    "rotulo": "Calça reta / saia (original)",
     "status": "gerado"
    },
    {
-    "id": "saia_longa",
-    "rotulo": "Saia longa",
-    "status": "pendente_arte"
+    "id": "jardineira_jeans",
+    "rotulo": "Jardineira jeans",
+    "tecido": "jeans",
+    "peito": "jeans",
+    "status": "gerado",
+    "nota": "peitilho = camisa interna em jeans; alças e modelagem própria pendentes"
+   },
+   {
+    "id": "calca_trabalho",
+    "rotulo": "Calça de trabalho (cor lisa)",
+    "status": "gerado"
    }
   ],
   "calcado": [
@@ -685,5 +700,102 @@
    ]
   }
  ],
- "padrao": "M2"
+ "padrao": "M2",
+ "tecidos": [
+  {
+   "id": "xadrez",
+   "nome": "Xadrez de flanela",
+   "arquivo": "tecidos/xadrez.png",
+   "origem": "PixelLab (create-image-pixen)",
+   "contraste": 1.0
+  },
+  {
+   "id": "jeans",
+   "nome": "Jeans",
+   "arquivo": "tecidos/jeans.png",
+   "origem": "PixelLab (create-image-pixen)",
+   "contraste": 0.4
+  }
+ ],
+ "chapeus": [
+  {
+   "id": "nenhum",
+   "rotulo": "Sem chapéu",
+   "status": "gerado"
+  },
+  {
+   "id": "palha",
+   "rotulo": "Chapéu de palha de aba larga",
+   "status": "gerado",
+   "camada": "straw",
+   "origem": "PixelLab (edição da base aprovada, 3 vistas; oeste espelha leste)"
+  },
+  {
+   "id": "feltro",
+   "rotulo": "Chapéu rural de feltro (aba larga)",
+   "status": "gerado",
+   "camada": "feltro",
+   "nota": "mesmo desenho do chapéu de palha em cor de feltro/couro; modelagem própria pendente"
+  },
+  {
+   "id": "bone",
+   "rotulo": "Boné de trabalho",
+   "status": "gerado",
+   "camada": "cap",
+   "origem": "PixelLab (edição da base aprovada, 3 vistas; oeste espelha leste)"
+  },
+  {
+   "id": "chapeu_couro",
+   "rotulo": "Chapéu de couro de copa alta",
+   "status": "pendente_arte"
+  }
+ ],
+ "conjuntos": [
+  {
+   "id": "fazendeiro",
+   "rotulo": "Fazendeiro tradicional",
+   "destaque": true,
+   "upper": "camisa_xadrez",
+   "lower": "jardineira_jeans",
+   "hat": "palha",
+   "shirt_color": "cam_1",
+   "shoes_color": "bot_1",
+   "status": "gerado",
+   "itens": "chapéu de palha + camisa xadrez + jardineira jeans + botas de couro"
+  },
+  {
+   "id": "trabalhador_rural",
+   "rotulo": "Trabalhador rural",
+   "upper": "camisa_trabalho",
+   "upper_color": "jaq_1",
+   "lower": "calca_trabalho",
+   "lower_color": "cal_2",
+   "hat": "bone",
+   "shoes_color": "bot_1",
+   "status": "gerado",
+   "itens": "boné de trabalho + camisa de manga comprida + calça de trabalho + botas"
+  },
+  {
+   "id": "rural_alternativo",
+   "rotulo": "Rural alternativo",
+   "upper": "camisa_trabalho",
+   "upper_color": "jaq_4",
+   "lower": "calca_trabalho",
+   "lower_color": "cal_1",
+   "hat": "feltro",
+   "shoes_color": "bot_1",
+   "status": "parcial",
+   "itens": "chapéu de feltro + camisa rústica + calça resistente + botas; colete pendente de arte"
+  },
+  {
+   "id": "original",
+   "rotulo": "Roupas originais (jaqueta)",
+   "upper": "jaqueta_trabalho",
+   "lower": "calca_reta",
+   "hat": "nenhum",
+   "status": "gerado",
+   "itens": "jaqueta aberta + calça/saia + botas"
+  }
+ ],
+ "padrao_conjunto": "fazendeiro"
 }

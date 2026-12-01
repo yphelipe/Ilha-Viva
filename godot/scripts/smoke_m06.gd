@@ -135,6 +135,31 @@ static func run(w) -> void:
 		w.menu._tab(t)
 		await tree.process_frame
 	w.menu.toggle(false)
+	# 3b. action timing: the effect happens at the clip's contact instant, exactly once (wood: loose wood on the ground)
+	var wcell=-1
+	var wbest=0.0
+	for i in range(w.sim.state.farm.world.cells.size()):
+		var wv=w.sim.state.farm.world.cells[i].soil.get("woodC",0.0)*100.0
+		if wv>wbest:
+			wbest=wv
+			wcell=i
+	if wcell>=0:
+		w.hero.position=Vector2(780,430)
+		var q0: float=Campaign.qty(c,"madeira")
+		w.camps.perform({"kind":"wood","index":wcell,"label":"Madeira"})
+		var animated: bool=w.hero.acting
+		if animated:
+			if absf(Campaign.qty(c,"madeira")-q0)>1e-9:
+				fail(w,45,"efeito aplicado antes do contato da ação")
+				return
+			var guardf=0
+			while w.hero.acting and guardf<120:
+				guardf+=1
+				w.camps.process_work(1.0/60.0)
+				w.hero.call("_action_step",1.0/60.0)
+			if Campaign.qty(c,"madeira")<=q0+1e-9:
+				fail(w,46,"efeito não foi aplicado no contato")
+				return
 	# 4. real repair through the scene work mode
 	var guard=0
 	while Campaign.qty(c,"madeira")<6.0 and guard<60:

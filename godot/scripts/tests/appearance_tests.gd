@@ -5,6 +5,7 @@ const Appearance=preload("res://scripts/sim/appearance.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
 const S=preload("res://scripts/tests/scenarios.gd")
 var failures: Array=[]
+var notes_hat: Dictionary={}
 
 func check(c: bool,m: String) -> void:
 	if not c:
@@ -67,7 +68,8 @@ func _init() -> void:
 	var dec=Save.decode(raw)
 	check(dec.has("state") and dec.state.get("appearance",{}).get("preset_id","")=="F3","aparência persiste no save")
 	check(int(JSON.parse_string(raw).schema)==Save.CURRENT,"esquema do save inalterado")
-	check(not w1.state.has("appearance"),"save sem chave de aparência")
+	check(w1.state.has("appearance") and not w1.state.appearance.confirmed and w1.state.appearance.conjunto_id=="fazendeiro" and w1.state.appearance.hat_id=="palha","partida nova nasce fazendeiro e ainda não confirmada")
+	w1.state.erase("appearance")
 	var dec2=Save.decode(Save.encode(w1.state))
 	check(dec2.has("state"),"save sem aparência carrega")
 	var prof: Dictionary=Appearance.ensure(dec2.state)
@@ -146,7 +148,66 @@ func _init() -> void:
 				check(changed>20,"recolor sem efeito em %s/%s" % [key,d])
 	else:
 		check(false,"hero_bases.json ausente")
-	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"presets":Appearance.preset_ids(),"corpos_com_arte":1,"corpos_pendentes":5}))
+	# 8. farmer conjuntos, fabrics, equippable hats (anchoring on every frame), v1 -> v2 migration
+	for cj in cat.conjuntos:
+		var pf: Dictionary=Appearance.from_preset("M2",cj.id)
+		check(Appearance.validate(pf).ok,"conjunto %s válido" % cj.id)
+		check(Appearance.conjunto(cj.id).status in ["gerado","parcial"],"conjunto %s com status" % cj.id)
+	var farm: Dictionary=Appearance.from_preset("F2","fazendeiro")
+	check(farm.hat_id=="palha" and farm.outfit.upper_id=="camisa_xadrez" and farm.outfit.lower_id=="jardineira_jeans" and farm.presentation_id=="fem","fazendeira: chapéu de palha + camisa xadrez + jardineira jeans")
+	var tfarm: Dictionary=Appearance.recolor_table(farm)
+	check(tfarm.jaqueta is Dictionary and tfarm.jaqueta.fabric=="xadrez" and tfarm.calca.fabric=="jeans" and tfarm.camisa.fabric=="jeans","tecidos aplicados por material")
+	check(Appearance.default_profile().conjunto_id=="fazendeiro","padrão de uma partida nova é o fazendeiro tradicional")
+	var v1: Dictionary=Appearance.from_preset("M3","original")
+	v1.v=1
+	v1.erase("hat_id")
+	v1.erase("conjunto_id")
+	var mig: Dictionary=Appearance.migrate(v1)
+	check(mig.v==Appearance.VERSION and mig.hat_id=="nenhum" and mig.conjunto_id=="original" and mig.outfit.upper_id=="jaqueta_trabalho","perfil v1 migra sem mudar o visual")
+	var hl=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_layers.json"))
+	var hha=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_anim.json"))
+	for h in cat.chapeus:
+		if h.status=="gerado" and h.has("camada"):
+			check(hl.hats.has(h.camada),"chapéu %s sem camada de arte" % h.id)
+	var hat_frames=0
+	var worst_off=0.0
+	for hid in ["straw","feltro","cap"]:
+		for sex in ["masc","fem"]:
+			var body: Dictionary=hha.bodies[sex]
+			var hdef: Dictionary=hl.hats[hid]
+			for act in body.atlas:
+				for d in body.atlas[act]:
+					var vk: String={"down":"south","right":"east","up":"north","left":"west"}[d]
+					check(hdef.sprites.has(vk),"chapéu %s sem vista %s" % [hid,vk])
+					for f in body.atlas[act][d]:
+						check(hdef.pos[sex].has(f.id),"chapéu %s sem posição em %s" % [hid,f.id])
+						if not hdef.pos[sex].has(f.id):
+							continue
+						hat_frames+=1
+						var mk=load("res://data/"+body.masks[f.id]).get_image()
+						var minx=999
+						var maxx=-1
+						var miny=999
+						var maxy=-1
+						for y in range(mk.get_height()):
+							for x in range(mk.get_width()):
+								if int(round(mk.get_pixel(x,y).r*255.0/40.0))==2:
+									minx=mini(minx,x)
+									maxx=maxi(maxx,x)
+									miny=mini(miny,y)
+									maxy=maxi(maxy,y)
+						if maxx<0:
+							continue
+						var sp: Dictionary=hdef.sprites[vk]
+						var hx: float=float(f.ax)+float(hdef.pos[sex][f.id][0])
+						var hy: float=float(f.ay)+float(hdef.pos[sex][f.id][1])
+						var cx: float=hx+float(sp.w)/2.0
+						var off: float=absf(cx-(minx+maxx)/2.0)
+						worst_off=maxf(worst_off,off)
+						check(off<=7.0,"chapéu %s/%s %s: desalinhado %.1f px da cabeça" % [hid,sex,f.id,off])
+						check(hy<=float(miny)+1.0 and hy+float(sp.h)>=float(miny)+3.0,"chapéu %s/%s %s: flutua (topo %.1f, cabelo %d..%d)" % [hid,sex,f.id,hy,miny,maxy])
+	notes_hat={"quadros_verificados":hat_frames,"pior_desalinho_px":snappedf(worst_off,0.1)}
+	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"chapeus":notes_hat,"presets":Appearance.preset_ids(),"corpos_com_arte":1,"corpos_pendentes":5}))
 	if failures.is_empty():
 		print("M06_APPEARANCE_OK")
 	quit(0 if failures.is_empty() else 1)

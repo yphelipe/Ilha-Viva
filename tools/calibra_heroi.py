@@ -1,19 +1,22 @@
-"""Calibra o ciclo (px por ciclo de 8 quadros) de caminhada e corrida de cada corpo do herói pelo contato dos pés,
-replicando o rastreador de gait_tests.gd nas velocidades reais (andar 82 px/s, correr 135 px/s, e 60% delas por condição).
-Escreve godot/design/heroi_ciclos_m06.json (lido por bases_anim_sets.py)."""
-import json
+"""Calibra ciclo (px/ciclo) E tempos por quadro (fase guiada por contato) de caminhada e corrida de cada corpo, replicando o
+rastreador de gait_tests.gd nas velocidades reais (andar 82, correr 135 px/s e 60% delas). Escreve godot/design/heroi_ciclos_m06.json
+(lido por bases_anim_sets.py). Os quadros NÃO são regerados: só muda quando cada quadro aparece."""
+import json, random
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "godot/data/hero_anim.json").read_text())
 SPEEDS = {"walk": (82.0, 49.0), "run": (135.0, 81.0)}
+CAD = {"walk": 4.8, "run": 4.5}
+random.seed(7)
 
 
-def slip(feet, N, D, v):
-    tracks = []; body = 0.0; dt = 1 / 60; phase = 0.0; worst = 0.0
+def slip(feet, cum, D, v):
+    N = len(feet); tracks = []; body = 0.0; dt = 1 / 60; dist = 0.0
     for frame in range(300):
         body += v * dt
-        phase += v * dt / D * N
-        i = int(phase) % N
+        dist += v * dt
+        frac = (dist % D) / D
+        i = next((k for k, c in enumerate(cum) if frac < c), N - 1)
         if frame < 40:
             continue
         seen = []
@@ -35,19 +38,44 @@ def slip(feet, N, D, v):
     return max([0.0] + [t["max"] - t["min"] for t in tracks])
 
 
-out = {}
+def cum_of(d):
+    s = sum(d); c = 0.0; out = []
+    for x in d:
+        c += x / s; out.append(round(c, 5))
+    out[-1] = 1.0
+    return out
+
+
+def cost(feet, d, D, speeds):
+    cum = cum_of(d); N = len(feet)
+    return max(slip(feet, cum, D, v) for v in speeds) / (D / N + 0.12)
+
+
+out = {"nota": "Ciclo e tempos por quadro (fração do ciclo) escolhidos pelo contato dos pés; velocidades do jogo não alteradas; cadência limitada (andar <= 4,8 Hz, correr <= 4,5 Hz).", "corpos": {}}
 for sex, body in data["bodies"].items():
-    out[sex] = {}
+    out["corpos"][sex] = {}
     for act, speeds in SPEEDS.items():
         feet = body["feet"][act]["feet"]; N = len(feet)
         best = None
-        for D in [x * 0.5 for x in range(16, 130)]:
-            if speeds[0] / D > 7.5:              # cadência máxima aceitável a velocidade cheia
-                continue
-            worst = max(slip(feet, N, D, v) / (D / N + 0.12) for v in speeds)
-            cand = (round(worst, 3), D)
-            if best is None or cand < best:
+        Dmin = speeds[0] / CAD[act]
+        for D in [round(Dmin + k * 2.0, 1) for k in range(0, 12)]:
+            d = [1.0] * N
+            cur = cost(feet, d, D, speeds)
+            for it in range(160):
+                i, j = random.sample(range(N), 2)
+                nd = d[:]
+                step = 0.25
+                nd[i] += step; nd[j] -= step
+                if nd[j] < 0.35:
+                    continue
+                c = cost(feet, nd, D, speeds)
+                if c < cur - 1e-9:
+                    d, cur = nd, c
+            cand = (round(cur, 3), D, d)
+            if best is None or cand[:2] < best[:2]:
                 best = cand
-        out[sex][act] = {"D": best[1], "razao_deslizamento": best[0], "cadencia_hz_velocidade_cheia": round(speeds[0] / best[1], 2)}
-        print(sex, act, out[sex][act])
-(ROOT / "godot/design/heroi_ciclos_m06.json").write_text(json.dumps(out, indent=1))
+        cum = cum_of(best[2])
+        worst = max(slip(feet, cum, best[1], v) for v in speeds)
+        out["corpos"][sex][act] = {"D": best[1], "cum": cum, "razao": best[0], "deslizamento_px": round(worst, 2), "tolerancia_px": round(best[1] / N + 0.12, 2), "cadencia_hz": round(speeds[0] / best[1], 2)}
+        print(sex, act, {k: v for k, v in out["corpos"][sex][act].items() if k != "cum"})
+(ROOT / "godot/design/heroi_ciclos_m06.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))

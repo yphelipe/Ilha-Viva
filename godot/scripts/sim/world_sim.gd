@@ -8,6 +8,7 @@ const Aquatic=preload("res://scripts/aquatic.gd")
 const Ecology=preload("res://scripts/sim/ecology.gd")
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const Progress=preload("res://scripts/sim/progress.gd")
+const Appearance=preload("res://scripts/sim/appearance.gd")
 const SCHEMA=3
 const SEED=4801
 const START_MINUTE=6*60+30
@@ -41,9 +42,12 @@ static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[],opt
 		camp.coop=opts.get("coop",{"x":915.0,"y":315.0})
 		camp.delivery=opts.get("delivery",{"x":735.0,"y":438.0})
 		farm.campaign=camp
-	return {"schema":SCHEMA,"game":"ilha-viva","milestone":"M06","profile":profile,"seed":seed,"minute":float(START_MINUTE),
+	var st: Dictionary={"schema":SCHEMA,"game":"ilha-viva","milestone":"M06","profile":profile,"seed":seed,"minute":float(START_MINUTE),
 		"env":{"rain":float(opts.get("rain",1.0)),"temp":float(opts.get("temp",0.0))},
 		"farm":farm,"aquatic":aq,"fauna":Fauna.create(animals,fo),"journal":[]}
+	if profile=="campaign":
+		st["appearance"]=Appearance.default_profile()     # NEW game: traditional farmer, not yet confirmed -> the creator opens first
+	return st
 
 static func tree_positions(sprites: Array) -> Array:
 	var out: Array=[]

@@ -181,6 +181,20 @@ func _init() -> void:
 	check(wf2.fed>wf1.fed-1e-9,"alimentar melhora a fração alimentada (%.2f -> %.2f)" % [wf1.fed,wf2.fed])
 	balances(wh,"bem-estar")
 	notes.welfare=[snappedf(wf1.score,0.01),snappedf(wf2.score,0.01)]
+	# 10. anti-exploit: spamming one skill's action in a day pays diminishing XP; it resets with the next day
+	var wx=make()
+	var cx: Dictionary=wx.camp()
+	for i in range(40):
+		Progress.award(wx.state,"agricultura",5,"watered")
+	var spam_xp: int=int(Progress.ensure(cx).xp.agricultura)
+	var expect: int=12*5+12*3+16*1
+	check(spam_xp==expect,"XP com retorno decrescente: %d (esperado %d, ingênuo 200)" % [spam_xp,expect])
+	check(int(Progress.ensure(cx).stats.watered)==40,"as estatísticas contam todas as ações")
+	wx.advance(1440.0)
+	var before_next: int=int(Progress.ensure(cx).xp.agricultura)
+	Progress.award(wx.state,"agricultura",5,"watered")
+	check(int(Progress.ensure(cx).xp.agricultura)==before_next+5,"o limite diário reinicia no dia seguinte")
+	notes.xp_spam_40=[spam_xp,200]
 	print("M06_PROGRESS ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M06_PROGRESS_OK")
