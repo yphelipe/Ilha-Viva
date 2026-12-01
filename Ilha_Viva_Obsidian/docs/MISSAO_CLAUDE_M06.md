@@ -35,3 +35,7 @@ Ilha_Viva_Obsidian/docs/PRODUCAO_RURAL_M06.md (CP-43)
 godot/design/layout_m06_reference.json; pixellab_catalog_m06.json; construction_catalog_m06.json; rural_contract_m06.json.
 ## Fora do escopo imediato
 Quantidade de moradores iniciais, propriedades vizinhas, família, romance, envelhecimento humano, sucessão continuam em aberto. Novos moradores e regiões são direção futura, sem congelar elenco. Não gastar créditos nesses grupos. Genética avançada, dezenas de espécies, grandes expansões, lago/estufa e economia regional complexa entram depois da fatia M06. Não exigir conclusão de história. Nenhum código, asset, teste ou build foi executado pelo planejamento CP-44; esta missão é a autorização de trabalho a ser enviada pelo usuário ao Claude.
+
+
+## Complemento vigente CP-50
+Leia [[CONVIVENCIA_FAUNA_SEM_COMBATE]]. Não implementar combate tradicional, armas ofensivas ou XP por matar. M06 mantém proteção física, armazenamento, alerta contextual e possibilidade de retirada; dissuasão avançada/habituação e dicas de moradores entram por expansão, sem gerar elenco não aprovado. Predação natural permanece. Sem créditos extras.
