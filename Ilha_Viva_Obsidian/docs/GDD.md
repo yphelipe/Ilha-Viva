@@ -545,3 +545,7 @@ PixelLab contratada conforme usuário, com 2000 gerações mensais informadas. P
 
 ## CP-41 | Construção e sobrevivência rural
 Direção confirmada: sobrevivência, progressão rural inspirada em Harvest Moon e mundo interativo autônomo. Especificação candidata [[CONSTRUCAO_INTERIORES_M06]] define reformas por componente, interiores, instalações, obras, necessidades e contratos de integração. `godot/design/construction_catalog_m06.json` complementa catálogo artístico CP-40. Manter decisões sociais abertas, sem gastos/implementação nesta revisão.
+
+
+## CP-42 | Regra central: jogo sem fim obrigatório
+Ilha Viva é sandbox permanente. História opcional, sem bloqueio de funções essenciais por campanha, continuidade no mesmo save após qualquer desfecho. Atualizações futuras expandem sistemas, ambientes e moradores. Especificação [[SANDBOX_PERMANENTE_EXPANSOES]]; IDs estáveis, conteúdo orientado a dados, migrações versionadas e regressões de longa duração. Escopo social inicial e família continuam em aberto. Esta etapa é documental.
