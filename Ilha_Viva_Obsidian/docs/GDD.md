@@ -569,3 +569,7 @@ Aprovado mundo gigante, fauna diversificada, inclusive espécies de outras orige
 
 ## CP-50 | Sem sistema de combate tradicional
 Decisão do usuário: proteger propriedade e afastar fauna por prevenção, barreiras, armazenamento, alerta, manejo e retirada segura. Predação natural permanece. Dicas contextuais de moradores quando incluídos; alternativa acessível sem NPC. [[CONVIVENCIA_FAUNA_SEM_COMBATE]] define comportamento e critérios. Não introduzir armas/XP de abate. 
+
+
+## CP-51 | Fechamento de pré-produção M06
+[[FECHAMENTO_PRE_PRODUCAO_M06]] consolida ordem de produção de sprites, integração e entrega jogável. [[MISSAO_CLAUDE_M06]] com complementos vigentes é a missão de execução. Não bloquear M06 por decisões sociais, mapa continental completo ou catálogo futuro; preservar autonomia ecológica, arte aprovada, sandbox e ausência de combate. Nenhum runtime alterado nesta etapa.
