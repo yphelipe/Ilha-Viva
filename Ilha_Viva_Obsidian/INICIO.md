@@ -291,3 +291,7 @@ Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689
 
 ## CP-49 | Mundo continental gigantesco
 [[docs/MUNDO_CONTINENTAL_E_BIODIVERSIDADE]]: decisão do usuário de mapa gigante, muitas espécies e inclusão de outras regiões mediante compatibilidade. Apalaches são ponto inicial, não limite. M06 vigente, M07 planejamento, sem gasto.
+
+
+## CP-50 | Convivência com fauna sem combate
+[[docs/CONVIVENCIA_FAUNA_SEM_COMBATE]] registra proteção não letal, atrativos, barreiras, dissuasão segura, memória e dicas dos moradores. M06: proteção básica; M07+ expansão. Nenhum gasto/implementação nesta revisão.
