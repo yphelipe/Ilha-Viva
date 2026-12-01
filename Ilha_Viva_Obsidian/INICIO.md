@@ -311,3 +311,7 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## CP-54 | Auditoria de fechamento M06
 [[docs/checkpoints/CP-2026-12-01-54]]: HEAD Claude 05a5fa6, campanha integrada à cena normal, CI anterior verde e APK físico pendente; gate visual de escala, 74/100 piloto e reserva 300. Fechar ciclo rural, arte integrada e release testável antes de ampliar escopo. Sem novos gastos ou alterações de runtime.
+
+
+## Painel de produção | auditoria CP-55
+[[docs/PAINEL_PRODUCAO_E_CONCLUSAO]]: estimativa qualitativa ponderada (46,25% de uma versão inicial proposta), evidências no commit 12ddd8b, prioridades e gates de entrega; não mede mundo completo nem autoriza gasto. Retomar sessão interrompida e reconciliar saldo antes de novas gerações.
