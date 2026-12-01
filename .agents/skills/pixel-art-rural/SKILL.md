@@ -38,3 +38,7 @@ Dez originais WebP 692768, 692767, 692766, 692763, 692764, 692765, 692762, 69276
 
 ## CP-25: lotes guiados pelo mapa
 Aprovar sprites por função, comparar com runtime no catálogo e no mapa; não multiplicar objetos sem papel ou coerência de escala. runtime/campo-continental/art/review.py gera três candidatos e audita PNGs existentes. O MCP Davidkim9 já foi testado no CP-06; seguir FERRAMENTAS_CONTINENTAIS e usar cópias, commits fixados, aprovação e regressão. Não declarar que Codex cloud instalou o MCP.
+
+## Campo 19 | CP-27
+
+Derivar os acessos da silhueta e da posição do chão no atlas aprovado. Manter a silhueta da construção em ambos os modos de arte quando uma porta já estiver alinhada à geometria. Conferir dimensões e alfa com o MCP local, preservar os originais, e separar candidatos da margem e objetos internos no manifesto.

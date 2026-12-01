@@ -1,0 +1,104 @@
+{
+  "img_128": {
+    "sha256": "dbea05318a33dbac408b646ed83811a93fb153f5c834f7a7f8cf87c9dfba6bb2",
+    "width": 1024,
+    "height": 356,
+    "partial_alpha_pixels_pillow": 0,
+    "server": {
+      "name": "pixel-art-mcp",
+      "version": "0.1.0"
+    },
+    "inspect_file": {
+      "format": "png",
+      "path": "frame.png",
+      "width": 1024,
+      "height": 356,
+      "colorMode": "truecolor + alpha (RGBA)",
+      "bitDepth": 8,
+      "interlaced": false,
+      "opaqueColors": 79019,
+      "transparentPixels": 235626,
+      "partialAlphaPixels": 0,
+      "detectedScale": 1,
+      "textChunks": [],
+      "mcpMetadata": null,
+      "autoSlicing": {
+        "confident": false,
+        "proposal": {
+          "frameWidth": 1024,
+          "frameHeight": 356
+        },
+        "alternatives": [],
+        "reason": "No transparent gutters separate frames; pass explicit frameWidth/frameHeight (or use \"none\")."
+      }
+    }
+  },
+  "taboa": {
+    "sha256": "9c9059646d10767d7ea99048eec04ed0fefc3df24b85f3c17a6b8cb5657e071c",
+    "width": 24,
+    "height": 28,
+    "partial_alpha_pixels_pillow": 0,
+    "server": {
+      "name": "pixel-art-mcp",
+      "version": "0.1.0"
+    },
+    "inspect_file": {
+      "format": "png",
+      "path": "frame.png",
+      "width": 24,
+      "height": 28,
+      "colorMode": "truecolor + alpha (RGBA)",
+      "bitDepth": 8,
+      "interlaced": false,
+      "opaqueColors": 5,
+      "transparentPixels": 380,
+      "partialAlphaPixels": 0,
+      "detectedScale": 1,
+      "textChunks": [],
+      "mcpMetadata": null,
+      "autoSlicing": {
+        "confident": false,
+        "proposal": {
+          "frameWidth": 24,
+          "frameHeight": 28
+        },
+        "alternatives": [],
+        "reason": "No transparent gutters separate frames; pass explicit frameWidth/frameHeight (or use \"none\")."
+      }
+    }
+  },
+  "junco": {
+    "sha256": "1e2fbe4827aea5031e976387ee04c93bb0979d2c8d802c6d4381ab625f621e31",
+    "width": 24,
+    "height": 28,
+    "partial_alpha_pixels_pillow": 0,
+    "server": {
+      "name": "pixel-art-mcp",
+      "version": "0.1.0"
+    },
+    "inspect_file": {
+      "format": "png",
+      "path": "frame.png",
+      "width": 24,
+      "height": 28,
+      "colorMode": "truecolor + alpha (RGBA)",
+      "bitDepth": 8,
+      "interlaced": false,
+      "opaqueColors": 4,
+      "transparentPixels": 393,
+      "partialAlphaPixels": 0,
+      "detectedScale": 1,
+      "textChunks": [],
+      "mcpMetadata": null,
+      "autoSlicing": {
+        "confident": false,
+        "proposal": {
+          "frameWidth": 24,
+          "frameHeight": 28
+        },
+        "alternatives": [],
+        "reason": "No transparent gutters separate frames; pass explicit frameWidth/frameHeight (or use \"none\")."
+      }
+    }
+  }
+}

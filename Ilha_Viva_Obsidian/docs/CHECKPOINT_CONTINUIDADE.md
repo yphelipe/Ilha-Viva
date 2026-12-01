@@ -1,9 +1,9 @@
 ---
 tags: [ilha-viva, continuidade, checkpoint]
-checkpoint: CP-2026-12-01-26
+checkpoint: CP-2026-12-01-27
 status: ativo
 ---
-# Checkpoint mestre de continuidade | CP-2026-12-01-26
+# Checkpoint mestre de continuidade | CP-2026-12-01-27
 
 ## Retomada obrigatória
 Repositório: https://github.com/yphelipe/Ilha-Viva ; branch missao/campo-continental. Leia o HEAD atual e este arquivo, [[GDD]], [[AMBIENTACAO_EUA]], [[DECISOES]], [[ROADMAP]], [[PROTAGONISTA]], [[QA_SPRITES]] e ESTADO_ATUAL.md na raiz. Este checkpoint referencia a base documental anterior 81b5e0eb022dae8b589717e983af1d76938e6e5e e preserva CP-2026-11-27-01. Não recriar o projeto, não pedir novamente decisões já registradas, não voltar a builds antigos como se fossem novos. Se houver checkpoint posterior confirmado, ele prevalece.
@@ -13,6 +13,12 @@ Repositório: https://github.com/yphelipe/Ilha-Viva ; branch missao/campo-contin
 A base leve CP-22 foi importada e recompilada com hash idêntico. O Campo 15 usa ciclo vital individual dos coelhos, reservas e mortalidade da raposa e forrageio local com memória curta. Gestação, nascimento, crescimento e carcaça transferem estoques explícitos de C e N. O jogo mantém o mapa, os controles, o manejo e os sprites da base.
 
 Build HTML offline e evidências em `runtime/campo-continental`. Ver [[CAMPO_15_RELATORIO]] e [[checkpoints/CP-2026-12-01-23]]. Próximo marco previsto é água doce com temperatura, oxigênio e recursos finitos. A sustentabilidade alimentar da raposa continua em aberto.
+
+## CP-2026-12-01-27 | Campo 19
+
+Quatro interiores no mesmo mapa, com entradas livres, geometria de paredes e móveis, e corte da cobertura apenas na construção ocupada. A fazenda ganhou acessos entre caminho principal, horta, quintal, pasto e abrigos. O riacho recebeu juncos e taboas da oficina. Atlases originais preservados.
+
+A interface aguarda o fim da rota visual antes de outro avanço de dia. Os atlas de cenário ficam em cache, a direção no analógico tem histerese e as mudanças de população são apresentadas durante a janela de movimento. A fauna reage a distância, visibilidade e fome, com perseguição em subpassos, fuga, voo, abrigo e recuperação do alerta. Ver [[CAMPO_19_RELATORIO]] e [[checkpoints/CP-2026-12-01-27]].
 
 ## Decisões vigentes
 - Ilha Viva é codinome; YNOVIQ Studios. Fazenda/RPG 2D, inspiração afetiva Harvest Moon Back to Nature, identidade original, simulação científica e sociedade autônoma.

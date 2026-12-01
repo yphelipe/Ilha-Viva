@@ -122,7 +122,7 @@ function faunaRabbits(f, z, cells, cl, allowForage) {
     for (let i = 0; i < living.length; i++) {
         const a = living[(i + day) % living.length];
         const scale = Math.min(1, .16 + a.age / FAUNA.maturity);
-        const threat = z.fox.alive && Math.hypot(a.x-z.fox.x,a.y-z.fox.y) < 65;
+        const threat = faunaAlert(a,z.fox,day);
         const shelter = lvShelter(a);
         const patch = a.memory && day - a.memory.day <= 5 ? a.memory : null;
         const remembered = patch && !threat && Math.hypot(a.x-patch.x,a.y-patch.y) < 160 &&

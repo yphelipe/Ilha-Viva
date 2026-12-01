@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24352d"><title>Ilha Viva · Campo 18 · Vale do Amieiro</title><style>@@SOURCE:style.css@@</style></head>
-<body><main><header><div><small>Ilha Viva · Campo 18</small><h1>Vale do Amieiro</h1></div><div class="sky"><strong id="date"></strong><span id="climate"></span></div></header>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24352d"><title>Ilha Viva · Campo 19 · Vale do Amieiro</title><style>@@SOURCE:style.css@@</style></head>
+<body><main><header><div><small>Ilha Viva · Campo 19</small><h1>Vale do Amieiro</h1></div><div class="sky"><strong id="date"></strong><span id="climate"></span></div></header>
 <section class="game-shell" aria-label="Jogo"><div id="scene"><canvas id="field" aria-label="Campo rural. Analógico, setas ou WASD para caminhar. Toque no terreno para examinar."></canvas>
 <div class="location-hud"><strong id="location"></strong><small id="zone-hint"></small></div>
 <div class="movement"><div id="stick" aria-label="Analógico de movimento"><span id="knob"></span></div><div id="arrows" class="pad" aria-label="Caminhar" hidden><button data-dir="up" aria-label="Norte">↑</button><button data-dir="left" aria-label="Oeste">←</button><button data-dir="down" aria-label="Sul">↓</button><button data-dir="right" aria-label="Leste">→</button></div></div>
@@ -13,4 +13,4 @@
 <section id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" class="panel" hidden><h2>Caderno de campo</h2><nav><button id="save">Salvar</button><button id="load">Carregar</button><button id="export">Exportar arquivo</button><label class="file">Importar arquivo<input id="import" type="file" accept=".json,application/json"></label></nav>
 <details><summary>Observações ecológicas</summary><p id="cell"></p><p id="hydrology"></p><p id="aquatic-status"></p><p id="phenology"></p><p id="decomposition-status"></p><p id="reproduction-status"></p><p id="forest-status"></p><p id="agent"></p></details>
 <details><summary>Configurações e controles</summary><div class="work"><button id="visual" aria-pressed="true">Arte nova</button><button id="weather-view" aria-pressed="true">Clima visual</button><button id="control-mode">Setas</button></div><p>Analógico ou WASD para caminhar. Correr alterna corrida. Toque no terreno para observar. O tempo automático avança um dia a cada seis segundos enquanto aberto.</p></details></section>
-<script>@@SOURCE:aquatic.js@@</script><script>@@SOURCE:fauna.js@@</script><script>@@SOURCE:game.js@@</script></main></body></html>
+<script>@@SOURCE:aquatic.js@@</script><script>@@SOURCE:layout.js@@</script><script>@@SOURCE:motion.js@@</script><script>@@SOURCE:fauna.js@@</script><script>@@SOURCE:game.js@@</script></main></body></html>

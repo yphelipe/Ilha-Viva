@@ -49,3 +49,7 @@ Base Campo 13 integral. HTML Ilha_Viva_Campo_Continental_14.html: 2251580 bytes,
 ## Aprendizado CP-23
 
 Salvar uma posição de consumo bem-sucedido com dia de registro. Expirar a observação e limitar seu uso por distância e estoque disponível. Testar captura e fuga, memória persistida, escassez, recuperação de sobreviventes e ausência de respawn. Ver Campo 15, qa/test15.py.
+
+## Campo 19 | CP-27
+
+Testar linha de visão e faixa de saída do alerta separadamente. Resolver perseguição em subpassos com contato alcançável antes de debitar biomassa no tick diário. Estados visuais interpolados permanecem fora da contabilidade. Registrar extinções observadas sem compensar automaticamente.

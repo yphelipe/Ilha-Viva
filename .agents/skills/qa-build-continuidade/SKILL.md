@@ -31,3 +31,7 @@ Cobertura orgânica é transferência interna, não fertilizante criado. Testar 
 ## Aprendizado CP-23
 
 Conservar o HTML anterior com hash conhecido e reexecutar sua própria suíte. Carregar o HTML anterior em Chromium para produzir saves reais, migrá-los na nova versão e avançar o relógio após a migração. Ver Campo 14 e Campo 15, qa/test14.py e qa/test15.py.
+
+## Campo 19 | CP-27
+
+Reproduzir a interrupção de rota pressionando Avançar dia duas vezes na mesma janela visual. Para testar sprites, medir solicitações, draws e perdas e checar alfa real dos quadros. Caminhar pela porta, tentar atravessar paredes, alternar arte, e recarregar dentro dos ambientes na mesma geometria. Ver qa/test19.py.

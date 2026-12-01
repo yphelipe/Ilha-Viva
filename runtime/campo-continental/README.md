@@ -1,5 +1,23 @@
 # Ilha Viva | Vale do Amieiro
 
+## Campo Continental 19
+
+Baixe [Ilha_Viva_Campo_Continental_19.html](Ilha_Viva_Campo_Continental_19.html) e abra em um navegador compatível com documentos locais. O HTML contém o mapa, o JavaScript e a arte. Use teclado ou analógico para caminhar. Entre pela porta da casa, do celeiro, do galinheiro ou do depósito para ver o interior no mesmo mapa.
+
+```sh
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python build.py
+python qa/test19.py
+```
+
+Se já houver Chromium instalado, use `CHROMIUM_PATH`. Os testes e screenshots ficam em `qa/evidence19`. O workflow reconstrói e executa as versões anteriores para regressão. Os Campos [14](Ilha_Viva_Campo_Continental_14.html) e [15](Ilha_Viva_Campo_Continental_15.html) permanecem disponíveis.
+
+Edite `src/layout.js` para geometria e interiores, `src/motion.js` para movimento e reações, e `src/game.js`/ `src/fauna.js` para integração e ecologia. Consulte o [relatório Campo 19](../../Ilha_Viva_Obsidian/docs/CAMPO_19_RELATORIO.md).
+
+## Histórico de continuidade
+# Ilha Viva | Vale do Amieiro
+
 ## Campo Continental 15
 
 Abra [Ilha_Viva_Campo_Continental_15.html](Ilha_Viva_Campo_Continental_15.html) no navegador. No celular, baixe o arquivo e abra em um navegador que aceite páginas HTML locais. Os sprites e o código estão incorporados. Use **Avançar dia** ou **Tempo automático** para acompanhar o vale. O caderno de campo permite exportar e importar partidas em JSON.

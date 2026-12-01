@@ -1,0 +1,44 @@
+[
+  {
+    "file": "taboa.png",
+    "name": "taboa",
+    "pivot": [
+      12,
+      26
+    ],
+    "sha256": "9c9059646d10767d7ea99048eec04ed0fefc3df24b85f3c17a6b8cb5657e071c",
+    "status": "candidate",
+    "size": [
+      24,
+      28
+    ]
+  },
+  {
+    "file": "junco.png",
+    "name": "junco",
+    "pivot": [
+      12,
+      26
+    ],
+    "sha256": "1e2fbe4827aea5031e976387ee04c93bb0979d2c8d802c6d4381ab625f621e31",
+    "status": "candidate",
+    "size": [
+      24,
+      28
+    ]
+  },
+  {
+    "file": "boia_pesca.png",
+    "name": "boia_pesca",
+    "pivot": [
+      12,
+      17
+    ],
+    "sha256": "4ae80e498f5007693fb1b0319d75e9bf439716b52cd057840512186c92a942a9",
+    "status": "candidate",
+    "size": [
+      24,
+      28
+    ]
+  }
+]
