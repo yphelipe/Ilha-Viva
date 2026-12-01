@@ -15,7 +15,7 @@ static func run(world: Node2D,folder: String) -> bool:
 	var original: Vector2=player.position
 	for a in world.fauna:
 		a.paused=true
-	player.get_node("Camera2D").reset_smoothing()
+	world.get_viewport().get_camera_2d().reset_smoothing()
 	if not await save_view(world,folder+"/01_fazenda.png"):
 		return false
 	for b in world.data.buildings:
@@ -24,14 +24,14 @@ static func run(world: Node2D,folder: String) -> bool:
 			center+=Vector2(p[0],p[1])
 		player.position=center/b.corners.size()
 		world._update_room()
-		player.get_node("Camera2D").force_update_scroll()
+		world.get_viewport().get_camera_2d().force_update_scroll()
 		if not await save_view(world,folder+"/interior_"+b.id+".png"):
 			return false
 	for a in world.fauna:
 		if a.kind=="fox":
 			player.position=a.position+Vector2(45,30)
 			world._update_room()
-			player.get_node("Camera2D").force_update_scroll()
+			world.get_viewport().get_camera_2d().force_update_scroll()
 			for other in world.fauna:
 				other.paused=false
 			for i in range(3):

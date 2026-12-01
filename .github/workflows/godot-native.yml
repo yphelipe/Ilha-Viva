@@ -85,7 +85,7 @@ jobs:
           curl -fL --retry 3 -o "$RUNNER_TEMP/templates.tpz" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_export_templates.tpz"
           echo "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8  $RUNNER_TEMP/templates.tpz" | sha256sum -c
           mkdir -p "$HOME/.local/share/godot/export_templates/4.6.3.stable"
-          unzip -jq "$RUNNER_TEMP/templates.tpz" 'templates/android_debug.apk' -d "$HOME/.local/share/godot/export_templates/4.6.3.stable"
+          unzip -jq "$RUNNER_TEMP/templates.tpz" 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/android_source.zip' -d "$HOME/.local/share/godot/export_templates/4.6.3.stable"
           test -d "$ANDROID_HOME"
           test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
           command -v sdkmanager
@@ -98,7 +98,7 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
-          "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Ilha_Viva_M03.apk"
+          "$GODOT" --headless --verbose --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Ilha_Viva_M03.apk"
           test -s dist/Ilha_Viva_M03.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Ilha_Viva_M03.apk
       - uses: actions/upload-artifact@v4
