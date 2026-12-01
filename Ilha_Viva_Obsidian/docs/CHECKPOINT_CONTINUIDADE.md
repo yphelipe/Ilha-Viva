@@ -1,9 +1,9 @@
 ---
 tags: [ilha-viva, continuidade, checkpoint]
-checkpoint: CP-2026-12-01-27
+checkpoint: CP-2026-12-01-28
 status: ativo
 ---
-# Checkpoint mestre de continuidade | CP-2026-12-01-27
+# Checkpoint mestre de continuidade | CP-2026-12-01-28
 
 ## Retomada obrigatória
 Repositório: https://github.com/yphelipe/Ilha-Viva ; branch missao/campo-continental. Leia o HEAD atual e este arquivo, [[GDD]], [[AMBIENTACAO_EUA]], [[DECISOES]], [[ROADMAP]], [[PROTAGONISTA]], [[QA_SPRITES]] e ESTADO_ATUAL.md na raiz. Este checkpoint referencia a base documental anterior 81b5e0eb022dae8b589717e983af1d76938e6e5e e preserva CP-2026-11-27-01. Não recriar o projeto, não pedir novamente decisões já registradas, não voltar a builds antigos como se fossem novos. Se houver checkpoint posterior confirmado, ele prevalece.
@@ -19,6 +19,10 @@ Build HTML offline e evidências em `runtime/campo-continental`. Ver [[CAMPO_15_
 Quatro interiores no mesmo mapa, com entradas livres, geometria de paredes e móveis, e corte da cobertura apenas na construção ocupada. A fazenda ganhou acessos entre caminho principal, horta, quintal, pasto e abrigos. O riacho recebeu juncos e taboas da oficina. Atlases originais preservados.
 
 A interface aguarda o fim da rota visual antes de outro avanço de dia. Os atlas de cenário ficam em cache, a direção no analógico tem histerese e as mudanças de população são apresentadas durante a janela de movimento. A fauna reage a distância, visibilidade e fome, com perseguição em subpassos, fuga, voo, abrigo e recuperação do alerta. Ver [[CAMPO_19_RELATORIO]] e [[checkpoints/CP-2026-12-01-27]].
+
+## CP-2026-12-01-28 | Campo 20
+
+Continuação da missão Campo 19 sobre `badbcab`. A fachada oblíqua da casa e do celeiro usa profundidade por coluna derivada da planta. O zoom mantém a mesma rota em exibição. A raposa pode investigar o último ponto observado por dois dias simulados. A versão mantém o mapa, os quatro interiores e os saves do Campo 19. Veja [[CAMPO_20_RELATORIO]] e [[checkpoints/CP-2026-12-01-28]].
 
 ## Decisões vigentes
 - Ilha Viva é codinome; YNOVIQ Studios. Fazenda/RPG 2D, inspiração afetiva Harvest Moon Back to Nature, identidade original, simulação científica e sociedade autônoma.

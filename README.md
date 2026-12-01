@@ -2,9 +2,9 @@
 
 **Retomada obrigatória entre conversas:** abra `Ilha_Viva_Obsidian/docs/CHECKPOINT_CONTINUIDADE.md` (no Obsidian, `docs/CHECKPOINT_CONTINUIDADE.md`) e confira o HEAD de main antes de executar qualquer missão. Atualize o checkpoint mestre e crie snapshot datado após cada missão.
 
-## Campo Continental 19
+## Campo Continental 20
 
-Abra ou baixe o [HTML offline do Vale do Amieiro](runtime/campo-continental/Ilha_Viva_Campo_Continental_19.html). Para reconstruir e executar o QA, siga as instruções em [runtime/campo-continental](runtime/campo-continental/README.md). O Campo 14 importado permanece disponível como referência reproduzível no commit de base.
+Abra ou baixe o [HTML offline do Vale do Amieiro](runtime/campo-continental/Ilha_Viva_Campo_Continental_20.html). Para reconstruir e executar o QA, siga as instruções em [runtime/campo-continental](runtime/campo-continental/README.md). O Campo 14 importado permanece disponível como referência reproduzível no commit de base.
 
 ## Base histórica v0.47
 

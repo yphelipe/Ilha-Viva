@@ -87,3 +87,11 @@ function faunaChase(fox,prey){
     }
     return {foxPath,preyPath,contact:false};
 }
+
+// An investigation returns to the last observed point. Its position is
+// independent of the prey's current location after line of sight is lost.
+function faunaSighting(fox,day){
+    const p=fox.sighting;
+    if(!p||day-p.day>2||Math.hypot(p.x-fox.x,p.y-fox.y)<12)return null;
+    return p;
+}

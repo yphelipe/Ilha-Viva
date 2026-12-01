@@ -1058,7 +1058,27 @@ function lvPath(a,b){
  const out=[{x:a.x,y:a.y}];let i=0;while(i<raw.length-1){let j=raw.length-1;while(j>i+1&&!lvClear(raw[i],raw[j]))j--;out.push({x:raw[j].x,y:raw[j].y});i=j}return out;
 }
 function lvTravel(a,target,budget){const p=lvPath(a,target);if(!p)return {path:[{x:a.x,y:a.y}],arrived:false};const path=[p[0]];let left=budget;for(let i=1;i<p.length;i++){const prev=path.at(-1),next=p[i],d=Math.hypot(next.x-prev.x,next.y-prev.y);if(d>left){const t=left/d;path.push({x:prev.x+(next.x-prev.x)*t,y:prev.y+(next.y-prev.y)*t});return {path,arrived:false}}path.push(next);left-=d}return {path,arrived:true}}
-function lvInterpolate(path,t){const lengths=path.slice(1).map((p,i)=>Math.hypot(p.x-path[i].x,p.y-path[i].y));let d=lengths.reduce((a,b)=>a+b,0)*Math.max(0,Math.min(1,t));for(let i=0;i<lengths.length;i++){if(d<=lengths[i]&&lengths[i]>0){const a=path[i],b=path[i+1],u=d/lengths[i];return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,face:b.x===a.x?null:b.x>a.x?1:-1}}d-=lengths[i]}return {...path.at(-1),face:null}}
+const pathLengths=new WeakMap();
+function lvInterpolate(path,t){
+    let stops=pathLengths.get(path);
+    if(!stops){
+        stops=[0];
+        for(let i=1;i<path.length;i++)
+            stops.push(stops.at(-1)+Math.hypot(path[i].x-path[i-1].x,path[i].y-path[i-1].y));
+        pathLengths.set(path,stops);
+    }
+    if(t>=1||!stops.at(-1))return {...path.at(-1),face:null};
+    const distance=stops.at(-1)*Math.max(0,t);
+    let left=1,right=stops.length-1;
+    while(left<right){
+        const mid=(left+right)>>1;
+        if(stops[mid]<=distance)left=mid+1;
+        else right=mid;
+    }
+    const a=path[left-1],b=path[left],u=(distance-stops[left-1])/(stops[left]-stops[left-1]);
+    return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,face:b.x===a.x?null:b.x>a.x?1:-1};
+}
+
 
 /* Experimental maintenance model; no body growth, reproduction, full diet or calibrated animal physiology. */
 const LV_SPEC={hen:{name:'Galinha',feed:'ration',food:.045,water:.25,budget:80},rooster:{name:'Galo',feed:'ration',food:.055,water:.30,budget:80},cow:{name:'Vaca Jersey',feed:'hay',food:3.2,water:42,budget:140},rabbit:{name:'Coelho selvagem',feed:null,food:.035,water:0,budget:130}};
@@ -1307,7 +1327,7 @@ function pxValidate(f) {
             stock(a.pregnancy.stock)&&a.pregnancy.stock.C===2*FAUNA.kit.C&&a.pregnancy.stock.N===2*FAUNA.kit.N&&
             count(a.pregnancy.due)&&a.pregnancy.due>=z.day&&a.pregnancy.due<=z.day+FAUNA.gestation));
     const fox=z?.fox;
-    if(!z||z.schema!==2||z.day!==f.world.day||!actor(fox)||fox.pregnancy!==null||
+    if(!z||z.schema!==2||z.day!==f.world.day||!actor(fox)||fox.pregnancy!==null||!memory(fox.sighting??null)||
         !['rest','walk','stalk','escape','hunt','meat','berry','search'].includes(fox.action)||
         !lvFinite(fox.intakeC)||!count(fox.failedDays)||!['none','meat','berry'].includes(fox.lastMeal)||
         !Array.isArray(fox.route)||fox.route.length>300||!fox.route.every(lvPoint)||
@@ -1379,6 +1399,7 @@ function pxStep(f,{allowHunt=true,allowForage=true}={}){const z=structuredClone(
     if(a.reserve.C>spec.need*5){a.action='rest'}
     else if(carcass){if(travel(carcass,135))eat(carcass,'meat')}
     else if(prey&&(!berry||a.reserve.N<.025||distance(prey)<distance(berry))){
+        a.sighting={x:prey.x,y:prey.y,day};
         const encounter=faunaChase(a,prey),end=encounter.foxPath.at(-1);
         if(Math.abs(end.x-a.x)>.5)a.face=end.x>a.x?1:-1;
         Object.assign(a,end,{route:encounter.foxPath,action:'stalk'});
@@ -1392,6 +1413,7 @@ function pxStep(f,{allowHunt=true,allowForage=true}={}){const z=structuredClone(
         l.attempts++;
         const cover=rpClamp(cells[cellAt(prey.x,prey.y)].soil.plantC/.25);
         if(encounter.contact&&pxNoise(day+w.seed,prey.id)<.29*(1-cover*.65)){
+            a.sighting=null;
             faunaDie(z,prey,'predation');
             eat(z.carcasses.at(-1),'meat');
             a.action='hunt';
@@ -1403,8 +1425,8 @@ function pxStep(f,{allowHunt=true,allowForage=true}={}){const z=structuredClone(
     else{
         const nearby=sites.filter(p=>distance(p)>25&&distance(p)<220);
         const remembered=a.memory&&day-a.memory.day<=4&&distance(a.memory)>12;
-        const target=remembered?a.memory:nearby.length?
-            nearby[Math.floor(pxNoise(day+w.seed,0)*nearby.length)]:null;
+        const target=faunaSighting(a,day)??(remembered?a.memory:nearby.length?
+            nearby[Math.floor(pxNoise(day+w.seed,0)*nearby.length)]:null);
         if(target)travel(target,100);
         a.action='search';
     }
@@ -1654,21 +1676,25 @@ function draw() {
     drawSelection(g);
     if(activeRoom)fieldPaintRoom(g,activeRoom);
     const furniture=activeRoom?.objects.map(o=>({y:o.y,draw:g=>fieldFurniture(g,o)}))??[];
-    const actors=[...furniture,...fieldGroundDetails(),...dcActors(),...lvActors(),...rpActors(),...fwActors(),...pxActors(),{y:player.y,draw:()=>drawHero()}].sort((a,b)=>a.y-b.y);let ai=0;
+    const layers=[...furniture,...fieldGroundDetails(),...dcActors(),...lvActors(),
+        ...rpActors(),...fwActors(),...pxActors(),{y:player.y,draw:()=>drawHero()}];
     for(const o of groundObjects){
-        while(ai<actors.length&&actors[ai].y<o.y)actors[ai++].draw(g);
         if(o.building===activeRoom)continue;
         if(o.building&&o.name!=='casa'&&o.name!=='celeiro'){
-            if(Math.abs(o.x-camera.x-w/2)<w/2+90&&Math.abs(o.y-camera.y-h/2)<h/2+90)fieldPaintOutbuilding(g,o.building);
+            if(Math.abs(o.x-camera.x-w/2)<w/2+90&&Math.abs(o.y-camera.y-h/2)<h/2+90)
+                layers.push({y:o.y,draw:g=>fieldPaintOutbuilding(g,o.building)});
             continue;
         }
         const image=o.building?sceneImages[0]:scenery;
         const r=(newArt||o.building?NEW_REGIONS:REGIONS)[o.name==='tree'?'copa'+season+'_'+o.variant:o.name];
-        const x=Math.round(o.x-camera.x-r[2]/2), y=Math.round(o.y-camera.y-r[3]+3);
+        const left=o.x-r[2]/2,top=o.y-r[3]+3;
+        const x=Math.round(left-camera.x),y=Math.round(top-camera.y);
         if(x+r[2]<=0||x>=w||y+r[3]<=0||y>=h||!image.naturalWidth)continue;
-        worldSprite(g,image,r,x,y,r[2],r[3]);
+        if(o.building)layers.push(...fieldBuildingLayers(o.building,image,r,left,top));
+        else layers.push({y:o.y,draw:g=>worldSprite(g,image,r,x,y,r[2],r[3])});
     }
-    while(ai<actors.length)actors[ai++].draw(g);
+    layers.sort((a,b)=>a.y-b.y);
+    for(const layer of layers)layer.draw(g);
     drawWeather(g);
 }
 function frame(time){

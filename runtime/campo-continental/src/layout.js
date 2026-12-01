@@ -23,6 +23,31 @@ function fieldLocal(building,u,v) {
     const [a,b,c,d]=building.corners;
     return fieldPoint(fieldPoint(a,b,u),fieldPoint(d,c,u),v);
 }
+// Ground contact of a facade column. Above it, the wall can occlude
+// an actor; below it, the actor's feet are in front of the facade.
+function fieldFacadeDepth(building,x){
+    const [left,front,right]=building.corners;
+    const [a,b]=x<=front[0]?[left,front]:[front,right];
+    const t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0])));
+    return a[1]+(b[1]-a[1])*t;
+}
+const buildingColumns=new WeakMap();
+function fieldBuildingLayers(building,image,rect,x,y){
+    const [sx,sy,w,h]=rect;
+    let columns=buildingColumns.get(building);
+    if(!columns){
+        columns=[];
+        for(let i=0;i<w;i+=3){
+            const width=Math.min(3,w-i);
+            columns.push({offset:i,rect:[sx+i,sy,width,h],
+                y:fieldFacadeDepth(building,x+i+width/2)});
+        }
+        buildingColumns.set(building,columns);
+    }
+    const left=Math.round(x-camera.x),top=Math.round(y-camera.y);
+    return columns.filter(c=>left+c.offset+3>0&&left+c.offset<fieldCanvas.width)
+        .map(c=>({y:c.y,draw:g=>worldSprite(g,image,c.rect,left+c.offset,top,c.rect[2],h)}));
+}
 function fieldSegmentDistance(x,y,a,b) {
     const dx=b[0]-a[0],dy=b[1]-a[1];
     const u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));
@@ -99,6 +124,11 @@ function fieldPaintRoom(g,b) {
     }
     fieldWall(g,d,c,18,'#775e47','#564737');
     fieldWall(g,a,d,15,'#937556','#654d38');
+    for(const u of [.16,.48,.81]){
+        const [x,y]=fieldLocal(b,u,1);
+        g.fillStyle='#b49971';g.fillRect(Math.round(x)-1,Math.round(y)-17,3,17);
+        g.fillStyle='#513e32';g.fillRect(Math.round(x)+1,Math.round(y)-17,1,17);
+    }
     fieldWall(g,f,c,5,'#75563c','#533e30');
     const l=fieldLocal(b,b.door[0],0),r=fieldLocal(b,b.door[1],0);
     fieldWall(g,a,l,4,'#92724c','#533e30');

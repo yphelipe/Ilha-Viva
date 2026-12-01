@@ -13,7 +13,7 @@ versao: "CP-2026-12-01-23"
 # Ilha Viva | Central do projeto
 YNOVIQ Studios • 26/11/2026
 
-**Fase atual:** Campo Continental 19. Retomar por [[docs/CHECKPOINT_CONTINUIDADE]] e [[docs/CAMPO_19_RELATORIO]].
+**Fase atual:** Campo Continental 20. Retomar por [[docs/CHECKPOINT_CONTINUIDADE]] e [[docs/CAMPO_20_RELATORIO]].
 
 ## Navegação
 - [[docs/SKILLS_PROJETO]] • biblioteca de procedimentos reutilizáveis
@@ -37,6 +37,7 @@ YNOVIQ Studios • 26/11/2026
 - [[CLAUDE]] • instruções futuras (envio bloqueado)
 
 ## Builds
+- [Campo Continental 20](../runtime/campo-continental/Ilha_Viva_Campo_Continental_20.html) (offline)
 - [Campo Continental 19](../runtime/campo-continental/Ilha_Viva_Campo_Continental_19.html) (offline, interiores contínuos)
 - [Campo Continental 15](../runtime/campo-continental/Ilha_Viva_Campo_Continental_15.html) (jogável offline)
 - [Laboratório 03](builds/Laboratorio_03.html) (base atual preservada)

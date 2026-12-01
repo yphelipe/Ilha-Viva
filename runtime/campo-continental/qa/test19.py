@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = os.environ.get("CAMPO_TEST_BUILD", "19")
 HTML = ROOT / f"Ilha_Viva_Campo_Continental_{VERSION}.html"
-OUT = ROOT / "qa" / "evidence19"
+OUT = Path(os.environ.get("CAMPO_TEST_EVIDENCE", ROOT / "qa" / "evidence19"))
 ORIGIN = "http://ilha-viva.test/"
 OUT.mkdir(parents=True, exist_ok=True)
 

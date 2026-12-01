@@ -42,3 +42,7 @@ Aprovar sprites por função, comparar com runtime no catálogo e no mapa; não 
 ## Campo 19 | CP-27
 
 Derivar os acessos da silhueta e da posição do chão no atlas aprovado. Manter a silhueta da construção em ambos os modos de arte quando uma porta já estiver alinhada à geometria. Conferir dimensões e alfa com o MCP local, preservar os originais, e separar candidatos da margem e objetos internos no manifesto.
+
+## Campo 20 | CP-28
+
+Derive a profundidade horizontal da fachada pelos segmentos frontais da planta. Faça o corte em colunas do atlas em runtime, preservando a imagem Gemini e seus pivôs.

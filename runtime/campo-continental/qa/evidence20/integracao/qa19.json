@@ -1,0 +1,65 @@
+{
+  "checks": [
+    "Limites, alfa e pivôs dos atlas",
+    "Quatro interiores atravessáveis, limiar, paredes e save",
+    "Acessos do caminho principal e ponte",
+    "Geometria invariável ao alternar arte",
+    "Migração de um save posicionado no novo depósito",
+    "Percepção local, barreira, perseguição e fuga",
+    "Raposa saciada descansa e galinhas reagem a risco alcançável",
+    "Trânsito contínuo entre fases e nascimento/morte visuais",
+    "Sem quadro perdido ao caminhar, animar, trocar direção e zoom",
+    "730 dias com 90 repetidos e balanço C/N"
+  ],
+  "frames": 296,
+  "annual": [
+    {
+      "days": 365,
+      "alive": 0,
+      "foxAlive": false,
+      "foxCause": "hunger",
+      "births": 0,
+      "kills": 1,
+      "escapes": 9
+    },
+    {
+      "days": 730,
+      "alive": 0,
+      "foxAlive": false,
+      "foxCause": "hunger",
+      "births": 0,
+      "kills": 1,
+      "escapes": 9
+    }
+  ],
+  "maxC": 1.2848166974777087e-11,
+  "maxN": 5.367650768306476e-13,
+  "averageMs": 9.858082191780056,
+  "sprites": {
+    "worldFrames": 85701,
+    "missing": 0
+  },
+  "hero": {
+    "requested": 370,
+    "fallbacks": 2,
+    "missing": 0,
+    "drawn": 370,
+    "ready": 127,
+    "total": 127
+  },
+  "jsHeapBytes": 9114956,
+  "browserChecks": [
+    "troca de atlas",
+    "proteção contra sobreposição de ticks",
+    "teclado",
+    "analógico por toque real emulado",
+    "zoom",
+    "retrato e paisagem",
+    "sem erros JS ou requisições externas"
+  ],
+  "browser": "156.0.8078.79",
+  "bytes": 2291877,
+  "sha256": "a32b1068b5677d76ef4966cf044ed346a569a0fca7aae6d3ba8f6356ae1aa86a",
+  "errors": [],
+  "requests": []
+}

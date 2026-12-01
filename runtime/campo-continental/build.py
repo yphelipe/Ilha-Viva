@@ -8,5 +8,5 @@ s=re.sub(r'@@ASSET:(img_[0-9]+\.png)@@',lambda m:base64.b64encode((A/m[1]).read_
 s=re.sub(r'@@CANDIDATE:([a-z_]+[.]png)@@',
          lambda m:base64.b64encode((P/'art/candidates'/m[1]).read_bytes()).decode('ascii'),s)
 assert not re.search(r'@@(?:SOURCE|ASSET|CANDIDATE):',s)
-out=P/'Ilha_Viva_Campo_Continental_19.html';out.write_text(s,encoding='utf-8')
+out=P/'Ilha_Viva_Campo_Continental_20.html';out.write_text(s,encoding='utf-8')
 print(out.name, out.stat().st_size, hashlib.sha256(out.read_bytes()).hexdigest())

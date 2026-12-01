@@ -35,3 +35,7 @@ Conservar o HTML anterior com hash conhecido e reexecutar sua própria suíte. C
 ## Campo 19 | CP-27
 
 Reproduzir a interrupção de rota pressionando Avançar dia duas vezes na mesma janela visual. Para testar sprites, medir solicitações, draws e perdas e checar alfa real dos quadros. Caminhar pela porta, tentar atravessar paredes, alternar arte, e recarregar dentro dos ambientes na mesma geometria. Ver qa/test19.py.
+
+## Campo 20 | CP-28
+
+Coloque o protagonista junto ao extremo dianteiro de uma fachada oblíqua e verifique a ordem de desenho na coluna dos pés. Reexecute a suíte integrada sobre o novo HTML com diretório de evidência próprio.

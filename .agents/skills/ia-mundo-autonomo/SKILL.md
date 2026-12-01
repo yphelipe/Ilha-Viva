@@ -53,3 +53,7 @@ Salvar uma posição de consumo bem-sucedido com dia de registro. Expirar a obse
 ## Campo 19 | CP-27
 
 Testar linha de visão e faixa de saída do alerta separadamente. Resolver perseguição em subpassos com contato alcançável antes de debitar biomassa no tick diário. Estados visuais interpolados permanecem fora da contabilidade. Registrar extinções observadas sem compensar automaticamente.
+
+## Campo 20 | CP-28
+
+Guarde o ponto observado durante a perseguição. Investigação pode voltar ao ponto com prazo curto, sem consultar a posição atual da presa escondida. Teste expiração e persistência.
