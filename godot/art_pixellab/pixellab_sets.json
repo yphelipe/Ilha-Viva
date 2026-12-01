@@ -72,16 +72,31 @@
   "clips_map": {}
  },
  "cow": {
-  "gaits": {
-   "walk": "walk8"
+  "post": {
+   "walk_e": {
+    "src": "v3_walk8",
+    "scale": 0.55,
+    "dirs": [
+     "east"
+    ],
+    "mirror_west": true
+   }
   },
-  "idle": "rest_idle",
-  "clips_map": {},
+  "gaits": {
+   "walk": {
+    "east": "_post/walk_e",
+    "west": "_post/walk_e"
+   }
+  },
+  "idle_frame": [
+   "_post/walk_e",
+   0
+  ],
   "dirs_ok": [
    "east",
-   "west",
-   "north"
-  ]
+   "west"
+  ],
+  "clips_map": {}
  },
  "hen": {
   "gaits": {

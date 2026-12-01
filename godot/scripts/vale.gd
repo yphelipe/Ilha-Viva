@@ -14,6 +14,7 @@ const Farm = preload("res://scripts/sim/farm.gd")
 const Climate = preload("res://scripts/sim/climate.gd")
 const Save = preload("res://scripts/sim/save_store.gd")
 const Decor = preload("res://scripts/world_decor.gd")
+const RigDb = preload("res://scripts/sim/rig_db.gd")
 const CampScene = preload("res://scripts/campaign_scene.gd")
 const CampMenu = preload("res://scripts/campaign_menu.gd")
 const SPEEDS = [1.0,10.0,60.0]
@@ -162,8 +163,18 @@ func _ready() -> void:
 	hero = CharacterBody2D.new()
 	hero.name = "Player"
 	hero.set_script(PlayerScript)
-	hero.set("atlas",data["hero_atlas"])
-	hero.set("images",data["hero_images"])
+	var hero_atlas: Dictionary=data["hero_atlas"]
+	var hero_images: Dictionary=data["hero_images"]
+	if RigDb.promoted_set("hero")=="pixellab" and RigDb.explicit_set()!="approved" and FileAccess.file_exists("res://data/hero_pixellab.json"):
+		var hp=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_pixellab.json"))
+		if hp is Dictionary:
+			hero_atlas=hero_atlas.duplicate(true)
+			hero_images=hero_images.duplicate(true)
+			for action in hp.atlas:
+				hero_atlas[action]=hp.atlas[action]
+			hero_images.merge(hp.images,true)
+	hero.set("atlas",hero_atlas)
+	hero.set("images",hero_images)
 	hero.position = Vector2(data.player.x,data.player.y)
 	actors.add_child(hero)
 	shade = CanvasModulate.new()

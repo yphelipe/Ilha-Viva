@@ -56,8 +56,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	var travel = before.distance_to(position)
 	if travel>0.02:
-		gait+=travel/(12.0 if run else 13.0)
-		_set_frame("run" if run else "walk",int(gait))
+		var act: String="run" if run else "walk"
+		var seq: Array=atlas[act][dir]
+		# distance-driven phase: a full cycle covers `cyc` px (measured from the art's foot contact; legacy art: 13/12 px per frame)
+		var cyc: float=float(seq[0].get("cyc",(12.0 if run else 13.0)*seq.size()))
+		gait+=travel/(cyc/float(seq.size()))
+		_set_frame(act,int(gait))
 	else:
 		_set_frame("idle",0)
 
@@ -67,7 +71,8 @@ func _set_frame(action: String,index: int) -> void:
 	if not frames.has(f.id):
 		return
 	sprite.texture = frames[f.id]
-	sprite.scale = Vector2(-0.45 if f.mirror else 0.45,0.45)
+	var sc: float=float(f.get("s",0.45))
+	sprite.scale = Vector2(-sc if f.mirror else sc,sc)
 	sprite.offset = Vector2(-(f.w-f.ax if f.mirror else f.ax),-f.ay)
 	# Whole-pixel feet anchor on screen-space grid (prevents sub-pixel shimmer).
 	sprite.position = position.round()-position

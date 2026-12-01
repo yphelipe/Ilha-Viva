@@ -194,3 +194,5 @@ if __name__ == "__main__":
         CFG_OVERRIDE.update(_cfg)
         p = build_set("pixellab", pixellab(_cfg))
         print("pixellab:", {k: {g: (x["D"], x["vmin"], x["vmax"]) for g, x in v["gaits"].items()} for k, v in p["species"].items()})
+    import hero_sets
+    hero_sets.build()
