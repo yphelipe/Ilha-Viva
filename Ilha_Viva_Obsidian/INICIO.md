@@ -247,3 +247,7 @@ Produzir sprites em paralelo ao roteiro Godot, por lotes ligados a gameplay. Aud
 
 ## CP-38 | Planejamento de abertura M06
 Retomar por [[docs/ABERTURA_PROPRIEDADE_M06]] e [[docs/checkpoints/CP-2026-12-01-38]]. Branch `planejamento/m06-propriedade-abandonada`, base M05 `badf4b3`. Decisão: compra de lote degradado na floresta, recuperação e evolução. Não enviar missão antes de fechar planejamento. A branch do Claude permanece intacta.
+
+
+## CP-39 | Autonomia e orçamento artístico
+[[docs/ESCOPO_SOCIAL_E_ORCAMENTO_ARTE]] registra orçamento hipotético de 2000 gerações, mundo autônomo e decisões sociais pendentes (moradores, sítios, família). Não assumir comunidade aprovada nem gastar créditos. Retomar CP-38 e CP-39 juntos.
