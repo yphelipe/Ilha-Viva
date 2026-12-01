@@ -565,3 +565,7 @@ Ilha Viva é sandbox permanente. História opcional, sem bloqueio de funções e
 
 ## CP-49 | Mundo continental expansível
 Aprovado mundo gigante, fauna diversificada, inclusive espécies de outras origens quando ecologicamente compatíveis. [[MUNDO_CONTINENTAL_E_BIODIVERSIDADE]] estabelece ecorregiões, fichas, fluxos, streaming e LOD. Escala e espécies finais ainda não congeladas; preservar M06 e saves.
+
+
+## CP-50 | Sem sistema de combate tradicional
+Decisão do usuário: proteger propriedade e afastar fauna por prevenção, barreiras, armazenamento, alerta, manejo e retirada segura. Predação natural permanece. Dicas contextuais de moradores quando incluídos; alternativa acessível sem NPC. [[CONVIVENCIA_FAUNA_SEM_COMBATE]] define comportamento e critérios. Não introduzir armas/XP de abate. 
