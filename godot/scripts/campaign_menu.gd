@@ -262,11 +262,25 @@ func _look() -> void:
 			_tab("look"))
 		hrow.add_child(b3)
 	body.add_child(hrow)
-	var pend: Array=[]
-	for e in cat.estilos_cabelo:
-		if e.status!="gerado":
-			pend.append(e.rotulo)
-	_label("Penteado: o atual é o único com arte; pendentes: "+", ".join(pend)+". Barba/bigode: pendente.")
+	_label("Penteado (a base original continua disponível; estilos pendentes dependem de arte nova):")
+	var prow=HFlowContainer.new()
+	prow.custom_minimum_size=Vector2(580,0)
+	for e in Appearance.hair_options(str(draft.presentation_id)):
+		var b4=Button.new()
+		var ok4: bool=e.status=="gerado"
+		b4.text=str(e.rotulo)+("" if ok4 else " [pendente de arte]")
+		b4.custom_minimum_size=Vector2(150,30)
+		b4.focus_mode=Control.FOCUS_NONE
+		b4.disabled=not ok4
+		b4.toggle_mode=false
+		var eid: String=e.id
+		b4.pressed.connect(func():
+			draft.hair_id=eid
+			draft.conjunto_id="personalizado"
+			_tab("look"))
+		prow.add_child(b4)
+	body.add_child(prow)
+	_label("Barba/bigode: pendentes de arte (ver catálogo).")
 	var o: Dictionary=draft.outfit
 	for spec in [["Pele","pele","skin_palette_id",""],["Cabelo","cabelo","hair_palette_id",""],["Jaqueta/camisa","jaqueta","upper_color_id","outfit"],["Camisa interna","camisa","shirt_color_id","outfit"],["Calça/saia","calca","lower_color_id","outfit"],["Botas","botas","shoes_color_id","outfit"]]:
 		var cur: String=str(o[spec[2]]) if spec[3]=="outfit" else str(draft[spec[2]])

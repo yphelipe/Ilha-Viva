@@ -207,6 +207,67 @@ func _init() -> void:
 						check(off<=7.0,"chapéu %s/%s %s: desalinhado %.1f px da cabeça" % [hid,sex,f.id,off])
 						check(hy<=float(miny)+1.0 and hy+float(sp.h)>=float(miny)+3.0,"chapéu %s/%s %s: flutua (topo %.1f, cabelo %d..%d)" % [hid,sex,f.id,hy,miny,maxy])
 	notes_hat={"quadros_verificados":hat_frames,"pior_desalinho_px":snappedf(worst_off,0.1)}
+	# 9. hairstyle layers (head replacement): coverage of the body's own hair on every frame, clearing, compatibility, save round trip
+	var hair_notes: Dictionary={"estilos":0,"quadros":0,"pior_cobertura":1.0}
+	var ValeScript=load("res://scripts/vale.gd")
+	for e in cat.estilos_cabelo:
+		if e.status!="gerado" or not e.has("camada"):
+			continue
+		hair_notes.estilos+=1
+		check(hl.has("hair") and hl.hair.has(e.camada),"estilo %s sem camada de arte" % e.id)
+		if not (hl.has("hair") and hl.hair.has(e.camada)):
+			continue
+		var hd: Dictionary=hl.hair[e.camada]
+		var pm: Dictionary=Appearance.from_preset("M1","original")
+		pm.hair_id=e.id
+		check(Appearance.validate(pm).ok and Appearance.validate(pm).profile.hair_id==e.id,"perfil masculino aceita %s e salva/carrega" % e.id)
+		check(not Appearance.hair_layer_def(pm).is_empty(),"definição de camada de %s" % e.id)
+		var pf2: Dictionary=Appearance.from_preset("F1","original")
+		pf2.hair_id=e.id
+		var vf: Dictionary=Appearance.validate(pf2)
+		check(not vf.ok and vf.profile.hair_id!=e.id and Appearance.hair_layer_def(pf2).is_empty(),"estilo %s é recusado no corpo feminino sem corromper o perfil" % e.id)
+		var bodym: Dictionary=hha.bodies["masc"]
+		for act in bodym.atlas:
+			for d in bodym.atlas[act]:
+				var vk2: String={"down":"south","right":"east","up":"north","left":"west"}[d]
+				check(hd.sprites.has(vk2),"estilo %s sem vista %s" % [e.id,vk2])
+				for f in bodym.atlas[act][d]:
+					check(hd.pos["masc"].has(f.id),"estilo %s sem posição em %s" % [e.id,f.id])
+					if not hd.pos["masc"].has(f.id) or not hd.sprites.has(vk2):
+						continue
+					var mimg: Image=load("res://data/"+bodym.masks[f.id]).get_image()
+					var bimg: Image=load("res://data/"+bodym.images[f.id]).get_image()
+					var total=0
+					for y in range(mimg.get_height()):
+						for x in range(mimg.get_width()):
+							if int(round(mimg.get_pixel(x,y).r*255.0/40.0))==2 and bimg.get_pixel(x,y).a>0.5:
+								total+=1
+					var sp2: Dictionary=hd.sprites[vk2]
+					var tex2: Texture2D=load("res://data/"+sp2.file)
+					var layer_pack: Dictionary={"tex":{vk2:tex2},"pos":{f.id:Vector2(hd.pos["masc"][f.id][0],hd.pos["masc"][f.id][1])}}
+					var fm: Dictionary={"id":f.id,"view":vk2,"ax":float(f.ax),"ay":float(f.ay),"w":int(f.w),"mirror":bool(f.mirror)}
+					var cleared: Image=bimg.duplicate()
+					ValeScript.clear_head(cleared,mimg,fm,layer_pack)
+					var left=0
+					for y in range(mimg.get_height()):
+						for x in range(mimg.get_width()):
+							if int(round(mimg.get_pixel(x,y).r*255.0/40.0))==2 and cleared.get_pixel(x,y).a>0.5:
+								left+=1
+					hair_notes.quadros+=1
+					var cov: float=1.0 if total==0 else 1.0-float(left)/float(total)
+					hair_notes.pior_cobertura=minf(hair_notes.pior_cobertura,cov)
+					check(cov>=0.9,"estilo %s %s: cabelo original ainda visível (%d de %d px)" % [e.id,f.id,left,total])
+					# the rest of the body must survive: only the head rectangle (plus stray hair pixels) may disappear
+					var opaque_b=0
+					var opaque_c=0
+					for y in range(bimg.get_height()):
+						for x in range(bimg.get_width()):
+							if bimg.get_pixel(x,y).a>0.5:
+								opaque_b+=1
+								if cleared.get_pixel(x,y).a>0.5:
+									opaque_c+=1
+					check(opaque_b-opaque_c<=tex2.get_width()*tex2.get_height()+40,"estilo %s %s: limpeza removeu corpo demais (%d -> %d)" % [e.id,f.id,opaque_b,opaque_c])
+	notes_hat["cabelos"]=hair_notes
 	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"chapeus":notes_hat,"presets":Appearance.preset_ids(),"corpos_com_arte":1,"corpos_pendentes":5}))
 	if failures.is_empty():
 		print("M06_APPEARANCE_OK")

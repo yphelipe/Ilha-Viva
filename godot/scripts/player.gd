@@ -6,6 +6,8 @@ var touch_control: Control
 var frames: Dictionary = {}
 var sprite: Sprite2D
 var shadow: Sprite2D
+var hair_sprite: Sprite2D         # hairstyle layer (replaces the body's head: the head pixels are cleared in the tint frames); below the hat
+var hair: Dictionary={}           # {tex:{view:Texture2D}, pos:{frame_id:Vector2}}
 var hat_sprite: Sprite2D          # equipped hat layer (follows the head anchor per frame; never baked into the body frames)
 var hat: Dictionary={}            # {tex:{dir:Texture2D}, pos:{frame_id:Vector2}}
 const HAT_DIR={"down":"south","up":"north","left":"west","right":"east"}
@@ -52,6 +54,10 @@ func _ready() -> void:
 	sprite = Sprite2D.new()
 	sprite.centered = false
 	add_child(sprite)
+	hair_sprite = Sprite2D.new()
+	hair_sprite.centered = false
+	hair_sprite.visible = false
+	add_child(hair_sprite)
 	hat_sprite = Sprite2D.new()
 	hat_sprite.centered = false
 	hat_sprite.visible = false
@@ -76,17 +82,25 @@ func set_hat(pack: Dictionary) -> void:
 	_refresh_hat()
 
 func _refresh_hat() -> void:
-	if hat_sprite==null:
+	_refresh_layer(hat_sprite,hat)
+	_refresh_layer(hair_sprite,hair)
+
+func set_hair(pack: Dictionary) -> void:
+	hair=pack
+	_refresh_layer(hair_sprite,hair)
+
+func _refresh_layer(spr: Sprite2D,pack: Dictionary) -> void:
+	if spr==null:
 		return
-	hat_sprite.visible=false
-	if hat.is_empty() or sprite.texture==null:
+	spr.visible=false
+	if pack.is_empty() or sprite.texture==null:
 		return
 	var key: String=str(HAT_DIR.get(dir,"south"))
-	if not hat.tex.has(key) or not hat.pos.has(cur_frame_id):
+	if not pack.tex.has(key) or not pack.pos.has(cur_frame_id):
 		return
-	hat_sprite.texture=hat.tex[key]
-	hat_sprite.position=hat.pos[cur_frame_id]+(position.round()-position)
-	hat_sprite.visible=true
+	spr.texture=pack.tex[key]
+	spr.position=pack.pos[cur_frame_id]+(position.round()-position)
+	spr.visible=true
 
 func set_tint(new_tint: Dictionary) -> void:
 	tint_frames=new_tint

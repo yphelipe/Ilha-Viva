@@ -96,6 +96,12 @@ static func validate(p: Dictionary) -> Dictionary:
 			errors.append(pair[0])
 		else:
 			out[pair[0]]=p[pair[0]]
+	var hs: Dictionary=_find(catalog().get("estilos_cabelo",[]),str(p.get("hair_id","cabelo_base")))
+	if hs.is_empty() or not hair_fits(hs,str(out.presentation_id)):
+		if p.has("hair_id") and str(p.hair_id)!=str(out.hair_id):
+			errors.append("hair_id")
+	else:
+		out.hair_id=hs.id
 	var hat: String=str(p.get("hat_id","nenhum"))
 	if _find(catalog().get("chapeus",[]),hat).is_empty():
 		errors.append("hat_id")
@@ -117,6 +123,26 @@ static func validate(p: Dictionary) -> Dictionary:
 		else:
 			out.outfit[pair[0]]=o[pair[0]]
 	return {"ok":errors.is_empty(),"errors":errors,"profile":out}
+
+## A hairstyle fits a presentation when its sex tag is "ambos" or equals it ("masc"/"fem").
+static func hair_fits(def: Dictionary,presentation: String) -> bool:
+	var s: String=str(def.get("sexo","ambos"))
+	return s=="ambos" or s==presentation
+
+## Catalog entry of the equipped hairstyle when it has generated layer art for this presentation; {} otherwise (base art's own hair).
+static func hair_layer_def(p: Dictionary) -> Dictionary:
+	var d: Dictionary=_find(catalog().get("estilos_cabelo",[]),str(p.get("hair_id","cabelo_base")))
+	if d.is_empty() or not d.has("camada") or str(d.get("status",""))!="gerado" or not hair_fits(d,str(p.get("presentation_id","masc"))):
+		return {}
+	return d
+
+## Styles that can be chosen in the editor for a presentation (id, rotulo, status).
+static func hair_options(presentation: String) -> Array:
+	var out: Array=[]
+	for d in catalog().get("estilos_cabelo",[]):
+		if hair_fits(d,presentation):
+			out.append(d)
+	return out
 
 ## The art body used to draw: bodies without generated art fall back to their declared substitute.
 static func art_body(p: Dictionary) -> Dictionary:

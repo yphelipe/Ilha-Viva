@@ -110,6 +110,52 @@ def build():
                             pos[f["id"]] = [round(sp["x0"] + (af[0] - ai[0]) - f["ax"], 2), round(sp["y0"] + (af[1] - ai[1]) - f["ay"], 2)]
                 entry["pos"][sex] = pos
             out["hats"][vid] = entry
+    # ---- penteados: a camada é a CABEÇA inteira da edição (linhas < HEAD_ROWS), que substitui a cabeça do corpo (só masculino:
+    # o rosto vem da edição da base masculina). Máscara da camada: pele (recolorível); contorno/olhos/sombras intactos.
+    out["hair"] = {}
+    HEAD_ROWS = 21
+    for hd in sorted((ART / "hair").iterdir()) if (ART / "hair").exists() else []:
+        if not (hd / "south.png").exists():
+            continue
+        views = {}
+        for v in ("south", "east", "north"):
+            if (hd / f"{v}.png").exists():
+                e = np.array(Image.open(hd / f"{v}.png").convert("RGBA"))
+                e[HEAD_ROWS:, :, 3] = 0
+                views[v] = Image.fromarray(e, "RGBA")
+        views["west"] = views["east"].transpose(Image.FLIP_LEFT_RIGHT)
+        entry = {"sexo": "masc", "sprites": {}, "pos": {}}
+        for v, im in views.items():
+            pal = post._palette([hd / f"{v if v != 'west' else 'east'}.png"], 40)
+            small = post._shrink(im, scale, pal)
+            bb = small.getchannel("A").getbbox()
+            crop = small.crop(bb)
+            crop.save(lay_dir / f"hair_{hd.name}_{v}.png")
+            a = np.array(crop)
+            mk = np.zeros(a.shape[:2], dtype="uint8")
+            for y in range(a.shape[0]):
+                for x in range(a.shape[1]):
+                    if a[y, x, 3] > 127:
+                        r, g, b = [c / 255.0 for c in a[y, x, :3]]
+                        import colorsys
+                        h, sat, val = colorsys.rgb_to_hsv(r, g, b)
+                        if 5 <= h * 360 <= 34 and val > 0.72 and 0.2 <= sat <= 0.72:
+                            mk[y, x] = 1
+            Image.fromarray((mk * 40).astype("uint8"), "L").save(lay_dir / f"hair_{hd.name}_{v}_m.png")
+            entry["sprites"][v] = {"file": f"hero_layers/hair_{hd.name}_{v}.png", "mask": f"hero_layers/hair_{hd.name}_{v}_m.png", "w": crop.width, "h": crop.height, "x0": bb[0], "y0": bb[1]}
+        body = ha["bodies"]["masc"]
+        pos = {}
+        for act, dirs in body["atlas"].items():
+            for d, seq in dirs.items():
+                v = VIEWS[d]
+                idle = body["atlas"]["idle"][d][0]
+                ai = hair_anchor(Image.open(DATA / body["masks"][idle["id"]]), Image.open(DATA / body["images"][idle["id"]]))
+                for f in seq:
+                    af = hair_anchor(Image.open(DATA / body["masks"][f["id"]]), Image.open(DATA / body["images"][f["id"]]))
+                    sp = entry["sprites"][v]
+                    pos[f["id"]] = [round(sp["x0"] + (af[0] - ai[0]) - f["ax"], 2), round(sp["y0"] + (af[1] - ai[1]) - f["ay"], 2)]
+        entry["pos"]["masc"] = pos
+        out["hair"][hd.name] = entry
     (DATA / "hero_layers.json").write_text(json.dumps(out))
     print("hero_layers:", {k: {s: len(v["pos"][s]) for s in v["pos"]} for k, v in out["hats"].items()}, out["fabrics"])
 

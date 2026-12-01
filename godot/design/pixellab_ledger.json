@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1887.0,
- "balance_verified_at": "2026-12-01T20:39:49.396553+00:00",
+ "balance_verified": 1883.0,
+ "balance_verified_at": "2026-12-01T22:17:19.924849+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -1680,6 +1680,63 @@
    ],
    "actual": 2.0,
    "balance_after": 1885.0
+  },
+  {
+   "id": "hat_buzz_south",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "chapeu buzz vista south (edição da base masculina)",
+   "balance_before": 1885.0,
+   "created": "2026-12-01T22:16:27.576811+00:00",
+   "job_id": "9a649266-7469-4e3f-8a46-2c1074df55d7",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1884.0
+  },
+  {
+   "id": "hat_buzz_east",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "chapeu buzz vista east (edição da base masculina)",
+   "balance_before": 1884.0,
+   "created": "2026-12-01T22:16:45.281623+00:00",
+   "job_id": "bbc9bf0a-e1c9-4f22-a2df-0c9c265f5295",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1883.0
+  },
+  {
+   "id": "hat_buzz_north",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "chapeu buzz vista north (edição da base masculina)",
+   "balance_before": 1883.0,
+   "created": "2026-12-01T22:17:19.924849+00:00",
+   "job_id": "c467c66f-9d9a-4d58-82f2-9480ce66567f",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1882.0
   }
  ]
 }

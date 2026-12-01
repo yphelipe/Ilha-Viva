@@ -310,17 +310,97 @@ func tint_frames_for(profile: Dictionary,only: Array=[],preview: bool=false) -> 
 	if pack.is_empty():
 		return out
 	var table: Dictionary=Appearance.recolor_table(profile)
-	if Appearance.is_identity(table,pack.materials):
+	var hair: Dictionary=hair_pack_for(profile) if mode=="bases" else {}
+	var identity: bool=Appearance.is_identity(table,pack.materials)
+	if identity and hair.is_empty():
 		return out
 	var fabs: Dictionary=_fabrics()
+	var meta: Dictionary=_frame_meta(pack) if not hair.is_empty() else {}
 	for fid in pack.images:
 		if not only.is_empty() and not only.has(fid):
 			continue
 		var t=load("res://data/"+pack.images[fid])
 		var m=load("res://data/"+pack.masks[fid])
 		if t is Texture2D and m is Texture2D:
-			out[fid]=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),pack.materials,table,fabs))
+			var img: Image=t.get_image() if identity else Appearance.recolor_image(t.get_image(),m.get_image(),pack.materials,table,fabs)
+			if not hair.is_empty() and hair.pos.has(fid) and meta.has(fid):
+				clear_head(img,m.get_image(),meta[fid],hair)
+			out[fid]=ImageTexture.create_from_image(img)
 	return out
+
+var _meta_cache: Dictionary={}
+
+func _frame_meta(pack: Dictionary,key: String="") -> Dictionary:
+	if key=="":
+		key=hero_body_key()
+	if _meta_cache.has(key):
+		return _meta_cache[key]
+	var out: Dictionary={}
+	for act in pack.atlas:
+		for d in pack.atlas[act]:
+			for f in pack.atlas[act][d]:
+				out[f.id]={"id":str(f.id),"view":str({"down":"south","up":"north","left":"west","right":"east"}.get(d,"south")),"ax":float(f.ax),"ay":float(f.ay),"w":int(f.w),"mirror":bool(f.mirror)}
+	_meta_cache[key]=out
+	return out
+
+## Head replacement: the hairstyle layer is the whole head, so the body's own head pixels (outline/skin/hair masks) under the layer
+## rectangle are cleared in the recolored frame. Pixels of other materials (clothes, hands wearing none of those ids) are kept.
+static func clear_head(img: Image,mask: Image,fm: Dictionary,hair: Dictionary) -> void:
+	var tex: Texture2D=hair.tex.get(fm.view)
+	if tex==null:
+		return
+	var lw: int=tex.get_width()
+	var lh: int=tex.get_height()
+	var pos: Vector2=hair.pos[fm.id]
+	var x0: int
+	if fm.mirror:
+		x0=int(round(float(fm.w)-float(fm.ax)-pos.x))-lw
+	else:
+		x0=int(round(float(fm.ax)+pos.x))
+	var y0: int=int(round(float(fm.ay)+pos.y))
+	for y in range(img.get_height()):
+		for x in range(img.get_width()):
+			var id: int=int(round(mask.get_pixel(x,y).r*255.0/40.0))
+			var inside: bool=x>=x0 and x<x0+lw and y>=y0 and y<y0+lh
+			# inside the layer rectangle: outline, skin and hair go; outside it: only stray hair pixels (the style replaces the hair wholesale)
+			if (inside and id<=2) or id==2:
+				var c: Color=img.get_pixel(x,y)
+				c.a=0.0
+				img.set_pixel(x,y,c)
+
+## Equipped hairstyle pack (recolored skin tone), or {} for the base art's own hair.
+func hair_pack_for(profile: Dictionary) -> Dictionary:
+	if hero_mode()!="bases":
+		return {}
+	var def: Dictionary=Appearance.hair_layer_def(profile)
+	if def.is_empty() or hero_body_key()!=str(profile.get("presentation_id","masc")):
+		return {}
+	var hl: Dictionary=_layers()
+	var layer: String=str(def.camada)
+	if hl.is_empty() or not hl.has("hair") or not hl.hair.has(layer):
+		return {}
+	var key: String=hero_body_key()
+	var cache_key: String="%s/%s/%s" % [layer,key,str(profile.skin_palette_id)]
+	if hat_tex_cache.has(cache_key):
+		return hat_tex_cache[cache_key]
+	var h: Dictionary=hl.hair[layer]
+	if not h.pos.has(key):
+		return {}
+	var body: Dictionary=_hero_anim().bodies[key]
+	var table: Dictionary=Appearance.recolor_table(profile)
+	var tex: Dictionary={}
+	for v in h.sprites:
+		var s: Dictionary=h.sprites[v]
+		var t=load("res://data/"+s.file)
+		var m=load("res://data/"+s.mask)
+		if t is Texture2D and m is Texture2D:
+			tex[v]=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),body.materials,table,_fabrics()))
+	var pos: Dictionary={}
+	for fid in h.pos[key]:
+		pos[fid]=Vector2(h.pos[key][fid][0],h.pos[key][fid][1])
+	var pack={"tex":tex,"pos":pos}
+	hat_tex_cache[cache_key]=pack
+	return pack
 
 ## Equipped-hat pack for the current body: {tex:{view:Texture2D}, pos:{frame_id:Vector2}} or {} (no hat / old art).
 func hat_pack_for(profile: Dictionary) -> Dictionary:
@@ -365,14 +445,24 @@ func preview_textures(profile: Dictionary) -> Array:
 	var table: Dictionary=Appearance.recolor_table(profile)
 	var fabs: Dictionary=_fabrics()
 	var hat: Dictionary=hat_pack_for_body(profile,key)
+	var hair: Dictionary=hair_pack_for_body(profile,key)
+	var meta: Dictionary=_frame_meta(body,key) if not hair.is_empty() else {}
 	for d in ["down","right","up","left"]:
 		var f: Dictionary=body.atlas.idle[d][0]
 		var t=load("res://data/"+body.images[f.id])
 		var m=load("res://data/"+body.masks[f.id])
 		var img: Image=Appearance.recolor_image(t.get_image(),m.get_image(),body.materials,table,fabs) if (t is Texture2D and m is Texture2D) else t.get_image()
+		var vk: String={"down":"south","right":"east","up":"north","left":"west"}[d]
+		if not hair.is_empty() and hair.pos.has(f.id) and meta.has(f.id) and t is Texture2D and m is Texture2D:
+			if Appearance.is_identity(table,body.materials):
+				img=t.get_image()
+			clear_head(img,m.get_image(),meta[f.id],hair)
 		var canvas: Image=Image.create(img.get_width()+24,img.get_height()+24,false,Image.FORMAT_RGBA8)
 		canvas.blit_rect(img,Rect2i(0,0,img.get_width(),img.get_height()),Vector2i(12,12))
-		var vk: String={"down":"south","right":"east","up":"north","left":"west"}[d]
+		if not hair.is_empty() and hair.tex.has(vk) and hair.pos.has(f.id):
+			var li: Image=hair.tex[vk].get_image()
+			var lp: Vector2=hair.pos[f.id]
+			canvas.blend_rect(li,Rect2i(0,0,li.get_width(),li.get_height()),Vector2i(12+int(round(float(f.ax)+lp.x)),12+int(round(float(f.ay)+lp.y))))
 		if not hat.is_empty() and hat.tex.has(vk) and hat.pos.has(f.id):
 			var hi: Image=hat.tex[vk].get_image()
 			var hp: Vector2=hat.pos[f.id]
@@ -381,6 +471,13 @@ func preview_textures(profile: Dictionary) -> Array:
 			canvas.blend_rect(hi,Rect2i(0,0,hi.get_width(),hi.get_height()),Vector2i(px,py))
 		out.append(ImageTexture.create_from_image(canvas))
 	return out
+
+func hair_pack_for_body(profile: Dictionary,key: String) -> Dictionary:
+	var saved: String=hero_body_override
+	hero_body_override=key
+	var r: Dictionary=hair_pack_for(profile)
+	hero_body_override=saved
+	return r
 
 func hat_pack_for_body(profile: Dictionary,key: String) -> Dictionary:
 	var saved: String=hero_body_override
@@ -397,6 +494,7 @@ func apply_appearance() -> void:
 	hero.tint_frames={}
 	hero.call("reload_art",art[0],art[1])
 	hero.call("set_tint",tint_frames_for(prof))
+	hero.call("set_hair",hair_pack_for(prof))
 	hero.call("set_hat",hat_pack_for(prof))
 
 ## Reversible A/B of the art (candidates x old art) without restarting: hero + animals are rebuilt.

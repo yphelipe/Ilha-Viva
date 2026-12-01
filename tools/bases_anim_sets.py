@@ -71,6 +71,8 @@ def clean_anim(im):
                     r, g, b = int(a[y, x, 0]), int(a[y, x, 1]), int(a[y, x, 2])
                     if abs(r - g) < 14 and abs(g - b) < 16 and 70 < (r + g + b) / 3 < 215:
                         a[y, x, 3] = 0
+                    elif y >= bot - 3 and b > r + 8 and 70 < (r + g + b) / 3 < 215:
+                        a[y, x, 3] = 0           # sombra azulada de chão (não há peça azul nos pés)
     a = _fill_dark_interior(a)
     return bs.clean(Image.fromarray(a, "RGBA"))
 

@@ -481,28 +481,74 @@
  "estilos_cabelo": [
   {
    "id": "cabelo_base",
-   "rotulo": "Curto (arte atual)",
-   "status": "gerado"
-  },
-  {
-   "id": "cabelo_longo",
-   "rotulo": "Longo",
-   "status": "pendente_arte"
-  },
-  {
-   "id": "cabelo_trancas",
-   "rotulo": "Tranças",
-   "status": "pendente_arte"
+   "rotulo": "Médio despojado (arte original)",
+   "status": "gerado",
+   "sexo": "ambos"
   },
   {
    "id": "cabelo_raspado",
    "rotulo": "Raspado",
-   "status": "pendente_arte"
+   "status": "gerado",
+   "sexo": "masc",
+   "camada": "raspado",
+   "origem": "PixelLab (edição da base masculina, 3 vistas; oeste espelha leste)"
   },
   {
-   "id": "cabelo_crespo",
-   "rotulo": "Cacheado/crespo",
-   "status": "pendente_arte"
+   "id": "cabelo_degrade",
+   "rotulo": "Curto degradê",
+   "status": "pendente_arte",
+   "sexo": "masc",
+   "custo_estimado": 3
+  },
+  {
+   "id": "cabelo_careca",
+   "rotulo": "Careca",
+   "status": "pendente_arte",
+   "sexo": "masc",
+   "custo_estimado": 0,
+   "nota": "derivável do raspado (sem geração) quando houver separação couro/cabelo"
+  },
+  {
+   "id": "cabelo_cacheado",
+   "rotulo": "Cacheado",
+   "status": "pendente_arte",
+   "sexo": "ambos",
+   "custo_estimado": 3
+  },
+  {
+   "id": "cabelo_longo",
+   "rotulo": "Comprido",
+   "status": "pendente_arte",
+   "sexo": "ambos",
+   "custo_estimado": 3
+  },
+  {
+   "id": "fem_curto",
+   "rotulo": "Curto (feminino)",
+   "status": "pendente_arte",
+   "sexo": "fem",
+   "custo_estimado": 3
+  },
+  {
+   "id": "fem_coque",
+   "rotulo": "Coque",
+   "status": "pendente_arte",
+   "sexo": "fem",
+   "custo_estimado": 3
+  },
+  {
+   "id": "fem_rabo",
+   "rotulo": "Rabo de cavalo",
+   "status": "pendente_arte",
+   "sexo": "fem",
+   "custo_estimado": 3
+  },
+  {
+   "id": "fem_tranca",
+   "rotulo": "Trança (arte original da base feminina)",
+   "status": "gerado",
+   "sexo": "fem",
+   "nota": "é o penteado da base feminina atual"
   }
  ],
  "barba": [
@@ -514,7 +560,14 @@
   {
    "id": "barba_curta",
    "rotulo": "Barba curta",
-   "status": "pendente_arte"
+   "status": "pendente_arte",
+   "custo_estimado": 3
+  },
+  {
+   "id": "bigode",
+   "rotulo": "Bigode",
+   "status": "pendente_arte",
+   "custo_estimado": 3
   }
  ],
  "roupas": {
