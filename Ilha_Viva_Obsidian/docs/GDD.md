@@ -573,3 +573,7 @@ Decisão do usuário: proteger propriedade e afastar fauna por prevenção, barr
 
 ## CP-51 | Fechamento de pré-produção M06
 [[FECHAMENTO_PRE_PRODUCAO_M06]] consolida ordem de produção de sprites, integração e entrega jogável. [[MISSAO_CLAUDE_M06]] com complementos vigentes é a missão de execução. Não bloquear M06 por decisões sociais, mapa continental completo ou catálogo futuro; preservar autonomia ecológica, arte aprovada, sandbox e ausência de combate. Nenhum runtime alterado nesta etapa.
+
+
+## CP-52 | Aparência e criação do personagem
+Usuário propôs três modelos masculinos e três femininos diferenciados e personalização. [[PERSONALIZACAO_PROTAGONISTA]] detalha proposta híbrida, narrativa compartilhada, persistência, compatibilidade de ações e gates de orçamento. Arte final 100% PixelLab inclusive protagonista; antigas apenas fallback temporário. Configuração final ainda a confirmar.
