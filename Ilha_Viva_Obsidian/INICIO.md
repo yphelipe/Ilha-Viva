@@ -259,3 +259,7 @@ Retomar por [[docs/PIXELLAB_PIPELINE_M06]] e `godot/design/pixellab_catalog_m06.
 
 ## CP-41 | Construção, interiores e sobrevivência
 Retomar por [[docs/CONSTRUCAO_INTERIORES_M06]] e `godot/design/construction_catalog_m06.json`. Reformas por componentes, instalações funcionais, sobrevivência calibrável e construção modular. Catálogo complementar de 20 grupos; não gerar antes dos gates CP-40. Comunidade e família em aberto. Nenhum runtime alterado.
+
+
+## CP-42 | Sandbox permanente
+Decisão explícita: jogo sem final obrigatório, história opcional e expansões futuras com novos moradores e conteúdos. Retomar [[docs/SANDBOX_PERMANENTE_EXPANSOES]]. Quantidade inicial de moradores, propriedades vizinhas e família ainda em aberto. Preservar saves e núcleo autônomo. Planejamento, sem implementação.
