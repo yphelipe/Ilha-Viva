@@ -40,3 +40,7 @@ Separar madeira grossa e serapilheira em estoques C/N; reclassificação inicial
 
 ## Aprendizado CP-20
 Banco de sementes e frutos imaturos são estoques físicos C/N, com transferências explícitas, balanço independente e integração ao balanço do mundo. Testar parcela vazia, clima impeditivo, dispersão sem cascata, migração e cenário com/sem polinizadores. Não confundir visita entre células com genética, polinizador funcional com organismo individual ou retenção de sementes com fisiologia de dormência. Preservar reprodução vegetativa como mecanismo separado. Coeficientes experimentais, consultar CP-20.
+
+## Aprendizado CP-23
+
+Separar tecido, reservas e estoque gestacional. Ao migrar uma espécie que ainda não tinha corpo material, registrar a biomassa inicial como entrada explícita. Ao morrer, transferir tecido, reservas e gestação à carcaça. Ver Campo 15, qa/test15.py para C/N e água no mesmo tick.

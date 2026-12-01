@@ -94,3 +94,9 @@ Base Campo 13 integral. HTML Ilha_Viva_Campo_Continental_14.html: 2251580 bytes,
 
 ## Preparação Claude Code | 30/11/2026
 Pacote local Ilha_Viva_Claude_Transferencia_CP22.zip preparado e validado, código separado e 135 PNG runtime. Reconstrução byte a byte, 23 testes reexecutados. Corrigido caminho de build histórico. Sem mudança de gameplay. Detalhes em TRANSFERENCIA_CLAUDE_CP22.md. Próxima sessão deve importar pacote antes de Campo15; código funcional Campo14 ainda não sincronizado na branch.
+
+## CP-2026-12-01-23 | Campo 15 integrado
+
+A base leve CP-22 foi importada e recompilada com hash idêntico. O Campo 15 usa ciclo vital individual dos coelhos, reservas e mortalidade da raposa e forrageio local com memória curta. Gestação, nascimento, crescimento e carcaça transferem estoques explícitos de C e N. O jogo mantém o mapa, os controles, o manejo e os sprites da base.
+
+Build HTML offline e evidências em `runtime/campo-continental`. Ver [[CAMPO_15_RELATORIO]] e [[checkpoints/CP-2026-12-01-23]]. Próximo marco previsto é água doce com temperatura, oxigênio e recursos finitos. A sustentabilidade alimentar da raposa continua em aberto.

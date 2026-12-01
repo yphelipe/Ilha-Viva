@@ -1,12 +1,18 @@
 ---
 tags: [ilha-viva, continuidade, checkpoint]
-checkpoint: CP-2026-11-30-22
+checkpoint: CP-2026-12-01-23
 status: ativo
 ---
-# Checkpoint mestre de continuidade | CP-2026-11-30-22
+# Checkpoint mestre de continuidade | CP-2026-12-01-23
 
 ## Retomada obrigatória
-Repositório: https://github.com/yphelipe/Ilha-Viva ; branch main. Leia o HEAD atual e este arquivo, [[GDD]], [[AMBIENTACAO_EUA]], [[DECISOES]], [[ROADMAP]], [[PROTAGONISTA]], [[QA_SPRITES]] e ESTADO_ATUAL.md na raiz. Este checkpoint referencia a base documental anterior 81b5e0eb022dae8b589717e983af1d76938e6e5e e preserva CP-2026-11-27-01. Não recriar o projeto, não pedir novamente decisões já registradas, não voltar a builds antigos como se fossem novos. Se houver checkpoint posterior confirmado, ele prevalece.
+Repositório: https://github.com/yphelipe/Ilha-Viva ; branch missao/campo-continental. Leia o HEAD atual e este arquivo, [[GDD]], [[AMBIENTACAO_EUA]], [[DECISOES]], [[ROADMAP]], [[PROTAGONISTA]], [[QA_SPRITES]] e ESTADO_ATUAL.md na raiz. Este checkpoint referencia a base documental anterior 81b5e0eb022dae8b589717e983af1d76938e6e5e e preserva CP-2026-11-27-01. Não recriar o projeto, não pedir novamente decisões já registradas, não voltar a builds antigos como se fossem novos. Se houver checkpoint posterior confirmado, ele prevalece.
+
+## CP-2026-12-01-23 | Campo 15 integrado
+
+A base leve CP-22 foi importada e recompilada com hash idêntico. O Campo 15 usa ciclo vital individual dos coelhos, reservas e mortalidade da raposa e forrageio local com memória curta. Gestação, nascimento, crescimento e carcaça transferem estoques explícitos de C e N. O jogo mantém o mapa, os controles, o manejo e os sprites da base.
+
+Build HTML offline e evidências em `runtime/campo-continental`. Ver [[CAMPO_15_RELATORIO]] e [[checkpoints/CP-2026-12-01-23]]. Próximo marco previsto é água doce com temperatura, oxigênio e recursos finitos. A sustentabilidade alimentar da raposa continua em aberto.
 
 ## Decisões vigentes
 - Ilha Viva é codinome; YNOVIQ Studios. Fazenda/RPG 2D, inspiração afetiva Harvest Moon Back to Nature, identidade original, simulação científica e sociedade autônoma.

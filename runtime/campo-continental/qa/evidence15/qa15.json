@@ -1,0 +1,260 @@
+{
+  "checks": [
+    "save inicial",
+    "127 sprites do protagonista",
+    "rejeita estoque adulterado",
+    "730 dias de balanço, rotas e 90 dias determinísticos",
+    "morte da raposa e persistência",
+    "caça, fuga, consumo de carne, decomposição e save",
+    "produção sazonal de frutos preservada",
+    "dieta de frutos em verão controlado",
+    "contrafactual sem caça",
+    "gestação com reserva materna e save",
+    "nascimento, crescimento e save",
+    "estoques de nascimento exatos",
+    "memória de forrageio adquirida e persistida",
+    "morte natural interrompe gestação e transfere estoques",
+    "sobreviventes recuperam reservas após escassez breve",
+    "escassez interrompe gestação",
+    "extinção por fome com save",
+    "sem respawn após retorno de alimento"
+  ],
+  "max": 2.2888357875672227e-11,
+  "maxPeace": 1.4314327501097068e-11,
+  "scarceMax": 1.1397993660011707e-11,
+  "maxWater": 6.220943760126829e-10,
+  "huntSave": true,
+  "escape": true,
+  "natural": {
+    "live": {
+      "C": 0,
+      "N": 0
+    },
+    "dead": {
+      "C": 1.8270486198267343e-06,
+      "N": 5.609141535154913e-07
+    },
+    "berry": {
+      "C": 0.003917267327870753,
+      "N": 7.122304232492273e-05
+    },
+    "alive": 0,
+    "fox": {
+      "x": 720,
+      "y": 700,
+      "face": 1,
+      "hunger": 1,
+      "action": "rest",
+      "route": [],
+      "lastMeal": "none",
+      "intakeC": 0,
+      "failedDays": 3,
+      "C": 0,
+      "N": 0,
+      "age": 387,
+      "sex": "M",
+      "reserve": {
+        "C": 0,
+        "N": 0
+      },
+      "alive": false,
+      "pregnancy": null,
+      "memory": {
+        "x": 628,
+        "y": 569,
+        "day": 119
+      },
+      "cooldown": 0,
+      "hungryDays": 3,
+      "cause": "hunger"
+    },
+    "ledger": {
+      "kills": 1,
+      "attempts": 17,
+      "escapes": 16,
+      "berryProducedC": 7.561563605660913,
+      "berryProducedN": 0.13748297464838025,
+      "berryEatenC": 0,
+      "berryEatenN": 0,
+      "berryDecayC": 7.557646338333036,
+      "berryDecayN": 0.13741175160605537,
+      "meatEatenC": 0,
+      "meatEatenN": 0,
+      "meatRespC": 0,
+      "meatReturnedC": 0,
+      "meatReturnedN": 0,
+      "carcassDecayC": 0.4847443781712887,
+      "carcassDecayN": 0.18475210506417192,
+      "berryRespC": 0
+    },
+    "births": 0,
+    "conceptions": 0,
+    "interruptions": 0,
+    "deaths": {
+      "hunger": 1,
+      "age": 1
+    },
+    "residualC": -1.1213252548714081e-14,
+    "residualN": -1.942890293094024e-16,
+    "berryResidualC": 5.919743861770854e-15,
+    "berryResidualN": -4.775910569798647e-17
+  },
+  "peaceful": {
+    "live": {
+      "C": 1.9253904790032181,
+      "N": 0.6786036675259605
+    },
+    "dead": {
+      "C": 0.031156816523002825,
+      "N": 0.01213955750164871
+    },
+    "berry": {
+      "C": 0.004297221484289206,
+      "N": 7.813129971434919e-05
+    },
+    "alive": 10,
+    "fox": {
+      "x": 605.1753944773116,
+      "y": 590.4267094016833,
+      "face": 1,
+      "hunger": 1,
+      "action": "rest",
+      "route": [],
+      "lastMeal": "none",
+      "intakeC": 0,
+      "failedDays": 21,
+      "C": 0,
+      "N": 0,
+      "age": 386,
+      "sex": "M",
+      "reserve": {
+        "C": 0,
+        "N": 0
+      },
+      "alive": false,
+      "pregnancy": null,
+      "memory": null,
+      "cooldown": 0,
+      "hungryDays": 13,
+      "cause": "hunger"
+    },
+    "ledger": {
+      "kills": 0,
+      "attempts": 0,
+      "escapes": 0,
+      "berryProducedC": 3.5947893418806114,
+      "berryProducedN": 0.06535980621601117,
+      "berryEatenC": 0,
+      "berryEatenN": 0,
+      "berryDecayC": 3.590492120396318,
+      "berryDecayN": 0.06528167491629673,
+      "meatEatenC": 0,
+      "meatEatenN": 0,
+      "meatRespC": 0,
+      "meatReturnedC": 0,
+      "meatReturnedN": 0,
+      "carcassDecayC": 0.20144318347699675,
+      "carcassDecayN": 0.08551044249835124,
+      "berryRespC": 0
+    },
+    "births": 10,
+    "conceptions": 5,
+    "interruptions": 0,
+    "deaths": {
+      "hunger": 3,
+      "age": 0
+    },
+    "residualC": 3.2307490016592055e-13,
+    "residualN": -4.6351811278100286e-15,
+    "berryResidualC": 4.139050213680662e-15,
+    "berryResidualN": 9.368862022990365e-17
+  },
+  "scarce": {
+    "live": {
+      "C": 0,
+      "N": 0
+    },
+    "dead": {
+      "C": 0.0022963085700285473,
+      "N": 0.002033251635244083
+    },
+    "berry": {
+      "C": 0.6258543777860831,
+      "N": 0.0113791705052015
+    },
+    "alive": 0,
+    "fox": {
+      "x": 605.1753944773116,
+      "y": 590.4267094016833,
+      "face": 1,
+      "hunger": 1,
+      "action": "rest",
+      "route": [],
+      "lastMeal": "none",
+      "intakeC": 0,
+      "failedDays": 21,
+      "C": 0,
+      "N": 0,
+      "age": 386,
+      "sex": "M",
+      "reserve": {
+        "C": 0,
+        "N": 0
+      },
+      "alive": false,
+      "pregnancy": null,
+      "memory": null,
+      "cooldown": 0,
+      "hungryDays": 13,
+      "cause": "hunger"
+    },
+    "ledger": {
+      "kills": 0,
+      "attempts": 0,
+      "escapes": 0,
+      "berryProducedC": 2.0175849201770535,
+      "berryProducedN": 0.03668336218503733,
+      "berryEatenC": 0,
+      "berryEatenN": 0,
+      "berryDecayC": 1.3917305423909732,
+      "berryDecayN": 0.025304191679835896,
+      "meatEatenC": 0,
+      "meatEatenN": 0,
+      "meatRespC": 0,
+      "meatReturnedC": 0,
+      "meatReturnedN": 0,
+      "carcassDecayC": 0.2973791296039117,
+      "carcassDecayN": 0.17741034687720278,
+      "berryRespC": 0
+    },
+    "births": 0,
+    "conceptions": 1,
+    "interruptions": 1,
+    "deaths": {
+      "hunger": 3,
+      "age": 0
+    },
+    "residualC": 7.93809462606987e-15,
+    "residualN": -5.551115123125783e-17,
+    "berryResidualC": -2.7755575615628914e-15,
+    "berryResidualN": -6.591949208711867e-17
+  },
+  "simulation_seconds": 17.838555240000062,
+  "browser_checks": [
+    "avanço, save e load por toque",
+    "migração Campo 14 antes e após caça",
+    "movimento por teclado e zoom por toque",
+    "largura em retrato",
+    "sem JS errors ou solicitações externas"
+  ],
+  "mobile_emulation": {
+    "mean_tick_ms_30": 3.5233333333317813,
+    "task_seconds_delta": 0.107766,
+    "js_heap_used_bytes_at_end": 9159836
+  },
+  "browser": "156.0.8078.79",
+  "bytes": 2262606,
+  "sha256": "d988dc069020987502366b15d15aeacac384b9bb5a3537635797bd577bbdf88d",
+  "errors": [],
+  "requests": []
+}

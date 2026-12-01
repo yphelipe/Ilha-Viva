@@ -44,3 +44,40 @@ jobs:
             qa/campo04/
           if-no-files-found: warn
           retention-days: 14
+  campo-atual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: runtime/campo-continental
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependências
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          python - <<'PY' >> "$GITHUB_ENV"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(f"CHROMIUM_PATH={p.chromium.executable_path}")
+          PY
+      - name: Baseline Campo 14 e build offline Campo 15
+        run: |
+          echo '1f28430d301b323ae4c04c71f726f359636abb1af67b8d777dcde8b160e3f37d  Ilha_Viva_Campo_Continental_14.html' | sha256sum -c
+          python qa/test14.py
+          python build.py
+          git diff --exit-code -- Ilha_Viva_Campo_Continental_15.html
+      - name: Campo 15 em Chromium
+        run: python qa/test15.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Ilha-Viva-Campo-Continental-15
+          path: |
+            runtime/campo-continental/Ilha_Viva_Campo_Continental_15.html
+            runtime/campo-continental/qa/evidence15/
+            runtime/campo-continental/qa/qa14.json
+          if-no-files-found: error

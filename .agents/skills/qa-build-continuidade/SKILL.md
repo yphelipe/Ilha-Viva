@@ -27,3 +27,7 @@ CP-11 confirmado: Campo 03 compilado e entregue como HTML/artefato CI; run 46151
 
 ## Aprendizado CP-12
 Cobertura orgânica é transferência interna, não fertilizante criado. Testar estoques agregados (solo + inventário), limites da fonte e cisterna, reimportação de saves com campos opcionais. Validar interação tátil real, proximidade, release/cancel, orientação e zoom no browser. Parâmetros de gameplay não são calibração científica.
+
+## Aprendizado CP-23
+
+Conservar o HTML anterior com hash conhecido e reexecutar sua própria suíte. Carregar o HTML anterior em Chromium para produzir saves reais, migrá-los na nova versão e avançar o relógio após a migração. Ver Campo 14 e Campo 15, qa/test14.py e qa/test15.py.

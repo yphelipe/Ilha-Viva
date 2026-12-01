@@ -745,7 +745,7 @@ function cropStatus(farm,index) {
 function farmReport(farm) {
   const base = floraReport(farm), s = farm.garden.stock, planted = initialStarts-s.starts;
   return {...base,storedCarbonKg:s.cropC+s.starts*startC,storedNitrogenKg:s.cropN+s.starts*startN,
-    residualC:base.residualC+planted*startC+(farm.garden.mulchedC??0)+(farm.livestock?.ledger.manureC??0)-(farm.livestock?.ledger.grazedC??0)+(farm.predation?.ledger.meatReturnedC??0)+(farm.predation?.ledger.carcassDecayC??0),residualN:base.residualN+planted*startN+(farm.garden.mulchedN??0)+(farm.livestock?.ledger.manureN??0)-(farm.livestock?.ledger.grazedN??0)+(farm.predation?.ledger.meatReturnedN??0)+(farm.predation?.ledger.carcassDecayN??0)};
+    residualC:base.residualC+planted*startC+(farm.garden.mulchedC??0)+(farm.livestock?.ledger.manureC??0)-(farm.livestock?.ledger.grazedC??0)+(farm.predation?.ledger.meatReturnedC??0)+(farm.predation?.ledger.carcassDecayC??0)+faunaSoilBoundary(farm,'C'),residualN:base.residualN+planted*startN+(farm.garden.mulchedN??0)+(farm.livestock?.ledger.manureN??0)-(farm.livestock?.ledger.grazedN??0)+(farm.predation?.ledger.meatReturnedN??0)+(farm.predation?.ledger.carcassDecayN??0)+faunaSoilBoundary(farm,'N')};
 }
 
 function validateFarm(farm) {
@@ -1033,7 +1033,7 @@ function decodeFarmSave(text) {
         throw Error('Arquivo de outra região ou versão.');
     validateFieldPlayer(data.farm, data.player);
     validateFarm(data.farm);if(data.farm.livestock){data.farm.livestock=lvMigrate(data.farm.livestock);lvValidate(data.farm.livestock);if(data.farm.livestock.day!==data.farm.world.day)throw Error("Dia do manejo incompatível");}else data.farm.livestock=lvNew(data.farm.world.day);
-    data.farm.phenology??=phenologyInit(data.farm);phenologyValidate(data.farm);if(!data.farm.decomposition)data.farm=dcInit(data.farm);dcValidate(data.farm);if(!data.farm.reproduction)data.farm=rpInit(data.farm);if(!data.farm.forest)data.farm=fwInit(data.farm);fwValidate(data.farm);rpValidate(data.farm);if(!data.farm.predation)data.farm=pxInit(data.farm);pxValidate(data.farm);return {farm:data.farm, player:data.player};
+    data.farm.phenology??=phenologyInit(data.farm);phenologyValidate(data.farm);if(!data.farm.decomposition)data.farm=dcInit(data.farm);dcValidate(data.farm);if(!data.farm.reproduction)data.farm=rpInit(data.farm);if(!data.farm.forest)data.farm=fwInit(data.farm);fwValidate(data.farm);rpValidate(data.farm);if(!data.farm.predation)data.farm=pxInit(data.farm);data.farm=faunaMigrate(data.farm);pxValidate(data.farm);return {farm:data.farm, player:data.player};
 }
 
 const element = id => document.getElementById(id);
@@ -1083,11 +1083,10 @@ function lvShelter(a){const candidates=[];for(const o of SCENES){if(o.name!=='tr
 function lvStep(farm){const l=structuredClone(farm.livestock),w={...farm.world,cells:farm.world.cells.slice()},area=100,plots=new Set(farm.garden.plots.map(p=>p.index));l.day=w.day;
  function soilEdit(i,fn){const c=w.cells[i],s={...c.soil};fn(s);w.cells[i]={...c,soil:s}}
  function eatReturn(a,C,N){const manure=C*.35;l.ledger.respC+=C-manure;l.ledger.manureC+=manure;l.ledger.manureN+=N;soilEdit(cellAt(a.x,a.y),s=>{s.litterC+=manure/area;s.litterN+=N/area})}
- function graze(a,demand){const i=cellAt(a.x,a.y),s=w.cells[i].soil;if(plots.has(i)||s.snow>1)return {C:0,N:0};let C=0,N=0;soilEdit(i,q=>{for(const g of a.kind==='rabbit'?['legume','grass']:['grass','legume']){const bite=lvTakePlant(q,g,demand-C,area);C+=bite.C;N+=bite.N}q.plantC=q.grassCarbon+q.legumeCarbon;q.plantN=q.grassNitrogen+q.legumeNitrogen});l.ledger.grazedC+=C;l.ledger.grazedN+=N;eatReturn(a,C,N);return {C,N}}
- for(let j=0;j<l.animals.length;j++){const a=l.animals[(j+w.day)%l.animals.length];if(!pxAlive(farm,a.id))continue;const spec=LV_SPEC[a.kind],heat=Math.max(0,(w.last.climate.tempC-24)*.025),needWater=spec.water*(1+heat),needFood=spec.food;let drank=0,ate=0,ateN=0;a.route=[];
+ function graze(a,demand){const i=cellAt(a.x,a.y),s=w.cells[i].soil;if(plots.has(i)||s.snow>1)return {C:0,N:0};let C=0,N=0;soilEdit(i,q=>{for(const g of ['grass','legume']){const bite=lvTakePlant(q,g,demand-C,area);C+=bite.C;N+=bite.N}q.plantC=q.grassCarbon+q.legumeCarbon;q.plantN=q.grassNitrogen+q.legumeNitrogen});l.ledger.grazedC+=C;l.ledger.grazedN+=N;eatReturn(a,C,N);return {C,N}}
+ for(let j=0;j<l.animals.length;j++){const a=l.animals[(j+w.day)%l.animals.length];if(a.kind==='rabbit')continue;const spec=LV_SPEC[a.kind],heat=Math.max(0,(w.last.climate.tempC-24)*.025),needWater=spec.water*(1+heat),needFood=spec.food;let drank=0,ate=0,ateN=0;a.route=[];
   for(let t=0;t<4;t++){let key='rest',action='rest',target=null;const wantFood=ate<needFood-1e-9,wantWater=drank<needWater-1e-9;
-   if(a.kind==='rabbit'){if((t===0||t===3)&&wantFood){target=lvPasture(w,plots,a);if(target)action='graze'}if(!target)target=lvShelter(a)}
-   else{if(wantWater&&l.water>1e-9&&(t===0||!wantFood)){key='water';action='drink'}else if(wantFood&&l[spec.feed].C>1e-9){key=spec.feed;action='eat'}else if(wantFood&&a.kind==='cow'&&(t===1||t===2||t===3)){target=lvPasture(w,plots,a);if(target)action='graze'}else if(wantWater&&l.water>1e-9){key='water';action='drink'}else if(t===3&&a.kind==='hen')key='nest';if(!target){const p=LV_SITES[key],offset=a.kind==='cow'?0:a.id===1?-8:8;target={x:p.x+offset,y:p.y+(a.kind==='cow'?0:4)}}}
+   {if(wantWater&&l.water>1e-9&&(t===0||!wantFood)){key='water';action='drink'}else if(wantFood&&l[spec.feed].C>1e-9){key=spec.feed;action='eat'}else if(wantFood&&a.kind==='cow'&&(t===1||t===2||t===3)){target=lvPasture(w,plots,a);if(target)action='graze'}else if(wantWater&&l.water>1e-9){key='water';action='drink'}else if(t===3&&a.kind==='hen')key='nest';if(!target){const p=LV_SITES[key],offset=a.kind==='cow'?0:a.id===1?-8:8;target={x:p.x+offset,y:p.y+(a.kind==='cow'?0:4)}}}
    const travel=lvTravel(a,target,spec.budget),last=travel.path.at(-1);if(Math.abs(last.x-a.x)>1)a.face=last.x>a.x?1:-1;a.x=last.x;a.y=last.y;if(!travel.arrived)action=travel.path.length>1?'walk':'rest';a.action=action;a.route.push({x:a.x,y:a.y,action,face:a.face,path:travel.path});
    if(action==='graze'){const bite=graze(a,needFood-ate);ate+=bite.C;ateN+=bite.N}
    if(action==='drink'){const v=Math.min(l.water,needWater-drank);l.water-=v;drank+=v;const ret=v*.7;l.ledger.returnedWater+=ret;l.ledger.evapWater+=v-ret;const i=cellAt(a.x,a.y),c=w.cells[i];w.cells[i]={...c,surface:c.surface+ret/area}}
@@ -1261,32 +1260,156 @@ function fwActors(){if(!fwImage.naturalWidth||!farm.forest)return [];const arr=[
 
 const PX_ATLAS={"rest":[[0,0,30,14],[32,0,30,24]],"walk":[[64,0,30,15],[96,0,30,15],[128,0,30,15],[160,0,30,16]],"stalk":[[192,0,30,14]],"alert":[[224,0,24,24]],"jump":[[256,0,28,24]],"meat":[[288,0,30,15]],"berry":[[0,40,30,20]],"fruit":[[32,40,10,10]]};const pxImage=new Image();pxImage.src="data:image/png;base64,@@ASSET:img_134.png@@";
 /* CP22: finite rabbit bodies and carcasses; seasonal berry resource. kg C/N; illustrative parameters. */
-const PX_AREA=100,PX_NEED=.065,PX_BODY={C:.18,N:.045};
+const PX_AREA=100,PX_BODY={C:.18,N:.045};
 const pxLedger=()=>({kills:0,attempts:0,escapes:0,berryProducedC:0,berryProducedN:0,berryEatenC:0,berryEatenN:0,berryDecayC:0,berryDecayN:0,meatEatenC:0,meatEatenN:0,meatRespC:0,meatReturnedC:0,meatReturnedN:0,carcassDecayC:0,carcassDecayN:0,berryRespC:0});
 function pxInit(f){const sites=fwSites(f),r=f.livestock.animals.find(a=>a.kind==='rabbit');const p=sites.slice().sort((a,b)=>Math.abs(Math.hypot(a.x-r.x,a.y-r.y)-100)-Math.abs(Math.hypot(b.x-r.x,b.y-r.y)-100))[0];return {...f,world:{...f.world,cells:f.world.cells.map(c=>({...c,soil:{...c.soil,berryC:0,berryN:0}}))},predation:{schema:1,day:f.world.day,fox:{x:p.x,y:p.y,face:1,hunger:.35,action:'rest',route:[{x:p.x,y:p.y}],lastMeal:'none',intakeC:0,failedDays:0},prey:f.livestock.animals.filter(a=>a.kind==='rabbit').map(a=>({id:a.id,alive:true,...PX_BODY})),carcasses:[],ledger:pxLedger()}}}
-function pxAlive(f,id){return f.predation?.prey.find(a=>a.id===id)?.alive!==false}
-function pxReport(f){const z=f.predation,l=z.ledger,live=z.prey.reduce((v,a)=>({C:v.C+a.C,N:v.N+a.N}),{C:0,N:0}),dead=z.carcasses.reduce((v,a)=>({C:v.C+a.C,N:v.N+a.N}),{C:0,N:0}),berry=f.world.cells.reduce((v,c)=>({C:v.C+c.soil.berryC*100,N:v.N+c.soil.berryN*100}),{C:0,N:0});return {live,dead,berry,alive:z.prey.filter(a=>a.alive).length,fox:{...z.fox},ledger:{...l},residualC:2*PX_BODY.C-live.C-dead.C-l.meatRespC-l.meatReturnedC-l.carcassDecayC,residualN:2*PX_BODY.N-live.N-dead.N-l.meatReturnedN-l.carcassDecayN,berryResidualC:l.berryProducedC-l.berryEatenC-l.berryDecayC-berry.C,berryResidualN:l.berryProducedN-l.berryEatenN-l.berryDecayN-berry.N}}
-function pxValidate(f){const z=f.predation;if(!z||z.schema!==1||z.day!==f.world.day||!z.fox||!lvPoint(z.fox)||blocked(z.fox.x,z.fox.y)||!lvFinite(z.fox.hunger)||z.fox.hunger>1||!['rest','walk','stalk','escape','hunt','meat','berry','search'].includes(z.fox.action)||!lvFinite(z.fox.intakeC)||!Number.isInteger(z.fox.failedDays)||z.fox.failedDays<0||!['none','meat','berry'].includes(z.fox.lastMeal)||![1,-1].includes(z.fox.face)||!Array.isArray(z.fox.route)||z.fox.route.length<1||z.fox.route.length>300||!z.fox.route.every(lvPoint)||!Object.keys(pxLedger()).every(k=>lvFinite(z.ledger[k]))||!Array.isArray(z.prey)||z.prey.length!==2||!z.prey.every((a,i)=>a.id===i+4&&typeof a.alive==='boolean'&&a.C===(a.alive?PX_BODY.C:0)&&a.N===(a.alive?PX_BODY.N:0))||!Array.isArray(z.carcasses)||z.carcasses.length>2||new Set(z.carcasses.map(a=>a.id)).size!==z.carcasses.length||!z.carcasses.every(a=>z.prey.some(p=>p.id===a.id&&!p.alive)&&lvPoint(a)&&lvFinite(a.C)&&lvFinite(a.N)&&a.C<=PX_BODY.C&&a.N<=PX_BODY.N)||!f.world.cells.every(c=>lvFinite(c.soil.berryC)&&lvFinite(c.soil.berryN)))throw Error('Predação inválida');const r=pxReport(f);if([r.residualC,r.residualN,r.berryResidualC,r.berryResidualN].some(x=>Math.abs(x)>1e-7)||z.ledger.kills!==2-r.alive||z.ledger.attempts!==z.ledger.kills+z.ledger.escapes||Math.abs(z.ledger.meatEatenC-z.ledger.meatReturnedC-z.ledger.meatRespC)>1e-7||Math.abs(z.ledger.meatEatenN-z.ledger.meatReturnedN)>1e-7)throw Error('Balanço predador/presa inválido');return true}
+function pxReport(f) {
+    const z=f.predation,l=z.ledger,live=faunaTotal(z.prey);
+    const dead=z.carcasses.reduce((sum,a)=>{faunaAdd(sum,a);return sum},faunaStock());
+    const fox=faunaTotal([z.fox]);
+    const berry=f.world.cells.reduce((sum,c)=>{
+        sum.C+=c.soil.berryC*PX_AREA;sum.N+=c.soil.berryN*PX_AREA;return sum;
+    },faunaStock());
+    const residual=e=>2*PX_BODY[e]+z.opening[e]+z.flows.grazed[e]+z.flows.fruit[e]
+        -live[e]-fox[e]-dead[e]-z.flows.respired[e]-z.flows.returned[e]
+        -l['meatReturned'+e]-l['carcassDecay'+e]-(e==='C'?l.meatRespC:0);
+    return {live,dead,berry,alive:z.prey.length,fox:{...z.fox},ledger:{...l},
+        births:z.births,conceptions:z.conceptions,interruptions:z.interruptions,deaths:{...z.deaths},
+        residualC:residual('C'),residualN:residual('N'),
+        berryResidualC:l.berryProducedC-l.berryEatenC-l.berryDecayC-berry.C,
+        berryResidualN:l.berryProducedN-l.berryEatenN-l.berryDecayN-berry.N};
+}
+function pxValidate(f) {
+    const z=f.predation, stock=a=>a&&lvFinite(a.C)&&lvFinite(a.N);
+    const count=n=>Number.isSafeInteger(n)&&n>=0;
+    const point=p=>lvPoint(p)&&!blocked(p.x,p.y);
+    const memory=m=>m===null||(point(m)&&count(m.day)&&m.day<=z.day);
+    const actor=a=>stock(a)&&stock(a.reserve)&&point(a)&&count(a.age)&&count(a.cooldown)&&
+        count(a.hungryDays)&&['F','M'].includes(a.sex)&&typeof a.alive==='boolean'&&
+        (a.alive?a.cause===null:['age','hunger','predation'].includes(a.cause)&&!a.C&&!a.N&&!a.reserve.C&&!a.reserve.N&&!a.pregnancy&&!a.route?.length)&&
+        lvFinite(a.hunger)&&a.hunger<=1&&[1,-1].includes(a.face)&&memory(a.memory)&&
+        (a.pregnancy===null||(a.alive&&a.sex==='F'&&a.age>=FAUNA.maturity&&
+            stock(a.pregnancy.stock)&&a.pregnancy.stock.C===2*FAUNA.kit.C&&a.pregnancy.stock.N===2*FAUNA.kit.N&&
+            count(a.pregnancy.due)&&a.pregnancy.due>=z.day&&a.pregnancy.due<=z.day+FAUNA.gestation));
+    const fox=z?.fox;
+    if(!z||z.schema!==2||z.day!==f.world.day||!actor(fox)||fox.pregnancy!==null||
+        !['rest','walk','stalk','escape','hunt','meat','berry','search'].includes(fox.action)||
+        !lvFinite(fox.intakeC)||!count(fox.failedDays)||!['none','meat','berry'].includes(fox.lastMeal)||
+        !Array.isArray(fox.route)||fox.route.length>300||!fox.route.every(lvPoint)||
+        !stock(z.opening)||!Object.keys(faunaFlows()).every(k=>stock(z.flows?.[k]))||
+        !Object.keys(pxLedger()).every(k=>lvFinite(z.ledger?.[k]))||
+        ![z.nextId,z.births,z.conceptions,z.interruptions,z.deaths?.hunger,z.deaths?.age].every(count)||
+        z.nextId!==6+z.births||!Array.isArray(z.prey)||!z.prey.every(a=>actor(a)&&a.alive&&
+        count(a.id)&&a.id>=4&&a.id<z.nextId&&a.kind==='rabbit'&&
+        (a.motherId===undefined||(count(a.motherId)&&a.motherId>=4&&a.motherId<a.id))&&
+        ['rest','walk','graze'].includes(a.action)&&Array.isArray(a.route)&&a.route.length<=1&&
+        a.route.every(r=>lvPoint(r)&&[1,-1].includes(r.face)&&['rest','walk','graze'].includes(r.action)&&
+            Array.isArray(r.path)&&r.path.length>0&&r.path.length<=300&&r.path.every(lvPoint))&&
+        stock(a.lastIntake)&&lvFinite(a.lastIntake.targetN)&&lvFinite(a.nStress)&&a.nStress<=1)||
+        new Set(z.prey.map(a=>a.id)).size!==z.prey.length||
+        !Array.isArray(z.carcasses)||!z.carcasses.every(a=>stock(a)&&point(a)&&count(a.id)&&
+            (a.id===0?!fox.alive:a.id>=4&&a.id<z.nextId&&!z.prey.some(p=>p.id===a.id&&p.alive)))||
+        new Set(z.carcasses.map(a=>a.id)).size!==z.carcasses.length||
+        !f.world.cells.every(c=>lvFinite(c.soil.berryC)&&lvFinite(c.soil.berryN)))throw Error('Fauna inválida');
+    const r=pxReport(f);
+    if([r.residualC,r.residualN,r.berryResidualC,r.berryResidualN].some(x=>!Number.isFinite(x)||Math.abs(x)>1e-7)||
+        z.ledger.attempts!==z.ledger.kills+z.ledger.escapes||
+        2+z.births!==z.prey.length+z.ledger.kills+z.deaths.hunger+z.deaths.age-Number(!fox.alive)||
+        z.conceptions!==z.births/2+z.interruptions+z.prey.filter(a=>a.pregnancy).length)throw Error('Balanço da fauna inválido');
+    return true;
+}
 function pxTake(a,amount){const C=Math.min(a.C,Math.max(0,amount)),N=a.C>0?a.N*C/a.C:0;a.C=Math.max(0,a.C-C);a.N=Math.max(0,a.N-N);return {C,N}}
 function pxNoise(day,id){let x=Math.imul(day+1,0x9e3779b1)^Math.imul(id+9,0x85ebca6b);x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);return ((x^(x>>>16))>>>0)/4294967296}
-function pxStep(f,allowHunt=true){const z=structuredClone(f.predation),l=z.ledger,a=z.fox,w=f.world,cl=w.last.climate,sites=fwSites(f),cells=w.cells.map(c=>({...c,soil:{...c.soil}})),day=w.day,month=cl.month;let uptake=0,soilResp=0,retreat=null;a.route=[{x:a.x,y:a.y}];a.action='rest';a.intakeC=0;a.lastMeal='none';
+function pxStep(f,{allowHunt=true,allowForage=true}={}){const z=structuredClone(f.predation),l=z.ledger,a=z.fox,w=f.world,cl=w.last.climate,sites=fwSites(f),cells=w.cells.map(c=>({...c,soil:{...c.soil}})),day=w.day,month=cl.month;let uptake=0;a.route=a.alive?[{x:a.x,y:a.y}]:[];a.action='rest';a.intakeC=0;a.lastMeal='none';
  const add=(k,b)=>{l[k+'C']+=b.C;l[k+'N']+=b.N};
  for(const p of sites){const s=cells[p.i].soil;if(month>=5&&month<=8&&cl.tempC>10&&s.snow===0){const C=Math.min(.028*rpClamp(cl.light)*rpClamp(s.water/45)*rpClamp((cl.tempC-10)/12),s.mineralN*100*55,Math.max(0,.22-s.berryC*100)),N=C/55;s.mineralN-=N/100;fwAdd(s,'berry',{C,N});add('berryProduced',{C,N});uptake+=C}}
  for(const c of cells){const s=c.soil;const b=fwTake(s,'berry',s.berryC*100*(.018+.035*dcActivity(s,cl.tempC)));fwAdd(s,'litter',b);add('berryDecay',b)}
- for(const d of z.carcasses){const b=pxTake(d,d.C*(.025+.08*dcActivity(cells[cellAt(d.x,d.y)].soil,cl.tempC)));fwAdd(cells[cellAt(d.x,d.y)].soil,'litter',b);add('carcassDecay',b)}
- const distance=p=>Math.hypot(p.x-a.x,p.y-a.y);const travel=(target,budget)=>{const t=fwTravel(a,target,budget),p=t.path.at(-1);a.route=t.path;if(Math.abs(p.x-a.x)>.5)a.face=p.x>a.x?1:-1;a.x=p.x;a.y=p.y;a.action=t.path.length>1?'walk':'search';return t.arrived};
- const eatMeat=d=>{const b=pxTake(d,PX_NEED);add('meatEaten',b);const ret={C:b.C*.35,N:b.N};fwAdd(cells[cellAt(d.x,d.y)].soil,'litter',ret);add('meatReturned',ret);l.meatRespC+=b.C-ret.C;a.intakeC=b.C;a.lastMeal='meat';a.action='meat'};
- const eatBerry=p=>{const s=cells[p.i].soil,b=fwTake(s,'berry',PX_NEED);add('berryEaten',b);const ret=b.C*.35;fwAdd(s,'litter',{C:ret,N:b.N});soilResp+=b.C-ret;l.berryRespC+=b.C-ret;a.intakeC=b.C;a.lastMeal='berry';a.action='berry'};
- const carcass=z.carcasses.filter(p=>p.C>1e-8&&distance(p)<300).sort((p,q)=>distance(p)-distance(q)||p.id-q.id)[0];
- const berry=sites.filter(p=>cells[p.i].soil.berryC*100>.008&&distance(p)<280).sort((p,q)=>(Math.min(.08,cells[q.i].soil.berryC*100)-distance(q)*.0002)-(Math.min(.08,cells[p.i].soil.berryC*100)-distance(p)*.0002)||p.i-q.i)[0];
- const prey=f.livestock.animals.filter(p=>p.kind==='rabbit'&&pxAlive(f,p.id)&&distance(p)<250).sort((p,q)=>distance(p)-distance(q)||p.id-q.id)[0];
- if(a.hunger<.18){a.action='rest'}else if(carcass){if(travel(carcass,135))eatMeat(carcass)}else if(berry&&(!prey||!allowHunt||month>=5&&month<=8&&pxNoise(day,7)<.85)){if(travel(berry,120))eatBerry(berry)}else if(prey&&allowHunt){if(travel(prey,135)){a.action='stalk';l.attempts++;const cover=rpClamp(cells[cellAt(prey.x,prey.y)].soil.plantC/.25);if(pxNoise(day,prey.id)<.23*(1-cover*.65)){const p=z.prey.find(p=>p.id===prey.id),d={id:p.id,x:prey.x,y:prey.y,C:p.C,N:p.N};p.alive=false;p.C=0;p.N=0;z.carcasses.push(d);l.kills++;eatMeat(d);a.action='hunt'}else{l.escapes++;a.action='escape';const targets=sites.filter(p=>distance(p)>25&&distance(p)<100).sort((p,q)=>distance(q)-distance(p)||p.i-q.i);for(const target of targets){const t=fwTravel(prey,target,70),end=t.path.at(-1);if(distance(end)<18)continue;retreat={id:prey.id,x:end.x,y:end.y,path:t.path};break;}}}}else if(berry){if(travel(berry,120))eatBerry(berry)}else{const p=sites[(day*7+3)%sites.length];travel(p,100);if(a.action==='walk')a.action='search'}
- a.hunger=rpClamp(a.hunger+.25-.55*a.intakeC/PX_NEED);a.failedDays=a.intakeC>0?0:a.failedDays+1;z.day=day;const animals=f.livestock.animals.map(p=>{if(z.prey.some(q=>q.id===p.id&&!q.alive))return {...p,route:[],action:'rest',lastIntake:{C:0,N:0,targetN:0}};if(retreat?.id!==p.id)return p;const r=p.route.slice(),last=r.at(-1),path=[...(last?.path??[{x:p.x,y:p.y}]),...retreat.path.slice(1)];if(path.length>300)return p;const face=retreat.x<p.x?-1:1;const move={x:retreat.x,y:retreat.y,action:'walk',face,path};if(r.length)r[r.length-1]=move;else r.push(move);return {...p,x:retreat.x,y:retreat.y,face,action:'walk',route:r};});return {...f,livestock:{...f.livestock,animals},predation:z,world:{...w,cells,last:{...w.last,ledger:{...w.last.ledger,carbonUptake:w.last.ledger.carbonUptake+uptake/100,respiredC:w.last.ledger.respiredC+soilResp/100}}},fertilityLedger:{...f.fertilityLedger,uptakeC:f.fertilityLedger.uptakeC+uptake,soilRespC:f.fertilityLedger.soilRespC+soilResp},dailyFertility:{...f.dailyFertility,uptakeC:f.dailyFertility.uptakeC+uptake,soilRespC:f.dailyFertility.soilRespC+soilResp}}}
-function pxActors(){if(!pxImage.naturalWidth||!farm.predation)return [];const arr=[],a=farm.predation.fox,now=performance.now();let x=a.x,y=a.y,act=a.action,face=a.face;const elapsed=lvMotion?(now-lvMotion.start)/1000:20;if(elapsed<4&&a.route.length>1){const u=Math.min(1,elapsed/2.5),p=lvInterpolate(a.route,u);x=p.x;y=p.y;face=p.face??face;if(u<1)act='walk';else if(a.action==='hunt'&&elapsed<2.8)act='stalk';else if(a.action==='hunt'&&elapsed<3.1)act='jump'}const key=({rest:'rest',walk:'walk',search:'walk',stalk:'stalk',escape:'alert',hunt:'meat',meat:'meat',berry:'berry',jump:'jump'})[act],frames=PX_ATLAS[key],r=frames[Math.floor(now/180)%frames.length];arr.push({y,draw:g=>{g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));g.scale(face,1);g.drawImage(pxImage,...r,Math.round(-r[2]/2),-r[3],r[2],r[3]);g.restore()}});for(const p of fwSites(farm)){if(farm.world.cells[p.i].soil.berryC*100<.015)continue;const b=PX_ATLAS.fruit[0];arr.push({y:p.y,draw:g=>g.drawImage(pxImage,...b,Math.round(p.x-camera.x-b[2]/2),Math.round(p.y-camera.y-b[3]),b[2],b[3])})}return arr}
+ for(const d of z.carcasses){
+    const soil=cells[cellAt(d.x,d.y)].soil;
+    const remaining=d.C+d.N;
+    const decay=remaining<=1e-8?faunaStock(d.C,d.N):
+        pxTake(d,d.C*(.025+.08*dcActivity(soil,cl.tempC)));
+    if(remaining<=1e-8)Object.assign(d,faunaStock());
+    fwAdd(soil,'litter',decay);
+    add('carcassDecay',decay);
+ }
+ z.carcasses=z.carcasses.filter(d=>d.C+d.N>0);
+ faunaRabbits(f,z,cells,cl,allowForage);
+ if(a.alive){
+    const spec=FAUNA.fox;
+    const distance=p=>Math.hypot(p.x-a.x,p.y-a.y);
+    const travel=(target,budget)=>{
+        const t=fwTravel(a,target,budget),p=t.path.at(-1);
+        a.route=t.path;
+        if(Math.abs(p.x-a.x)>.5)a.face=p.x>a.x?1:-1;
+        Object.assign(a,p);
+        a.action=t.path.length>1?'walk':'search';
+        return t.arrived;
+    };
+    const eat=(target,meal)=>{
+        const soil=cells[cellAt(a.x,a.y)].soil;
+        const bite=meal==='meat'?pxTake(target,spec.bite):fwTake(cells[target.i].soil,'berry',spec.bite);
+        if(meal==='meat')faunaAdd(z.flows.meat,bite);
+        else{add('berryEaten',bite);faunaAdd(z.flows.fruit,bite)}
+        faunaEat(z,a,bite,spec,soil);
+        a.intakeC=bite.C;a.lastMeal=meal;a.action=meal;
+        if(bite.C>.008)a.memory={x:a.x,y:a.y,day};
+    };
+    const carcass=z.carcasses.filter(p=>p.C>1e-8&&distance(p)<240)
+        .sort((p,q)=>distance(p)-distance(q)||p.id-q.id)[0];
+    const berry=sites.filter(p=>cells[p.i].soil.berryC*PX_AREA>.008&&distance(p)<220)
+        .sort((p,q)=>distance(p)-distance(q)||p.i-q.i)[0];
+    const prey=allowHunt&&z.prey.filter(p=>p.alive&&distance(p)<210)
+        .sort((p,q)=>distance(p)-distance(q)||p.id-q.id)[0];
+    if(a.reserve.C>spec.need*5){a.action='rest'}
+    else if(carcass){if(travel(carcass,135))eat(carcass,'meat')}
+    else if(prey&&(!berry||a.reserve.N<.025||distance(prey)<distance(berry))){
+        if(travel(prey,135)){
+            l.attempts++;
+            const cover=rpClamp(cells[cellAt(prey.x,prey.y)].soil.plantC/.25);
+            if(pxNoise(day+w.seed,prey.id)<.29*(1-cover*.65)){
+                faunaDie(z,prey,'predation');
+                eat(z.carcasses.at(-1),'meat');
+                a.action='hunt';
+            }else{
+                l.escapes++;
+                a.action='escape';
+                const refuge=sites.filter(p=>distance(p)>35&&distance(p)<105)
+                    .sort((p,q)=>distance(q)-distance(p)||p.i-q.i)[0];
+                if(refuge){
+                    const t=fwTravel(prey,refuge,65),end=t.path.at(-1);
+                    if(Math.abs(end.x-prey.x)>.5)prey.face=end.x>prey.x?1:-1;
+                    Object.assign(prey,end,{action:'walk'});
+                    prey.route=[{x:prey.x,y:prey.y,face:prey.face,action:'walk',path:t.path}];
+                }
+            }
+        }
+    }else if(berry){if(travel(berry,120))eat(berry,'berry')}
+    else{
+        const nearby=sites.filter(p=>distance(p)>25&&distance(p)<220);
+        const remembered=a.memory&&day-a.memory.day<=4&&distance(a.memory)>12;
+        const target=remembered?a.memory:nearby.length?
+            nearby[Math.floor(pxNoise(day+w.seed,0)*nearby.length)]:null;
+        if(target)travel(target,100);
+        a.action='search';
+    }
+    a.failedDays=a.intakeC>0?0:a.failedDays+1;
+    faunaMaintain(z,a,spec,cells[cellAt(a.x,a.y)].soil,rpClamp((4-cl.tempC)/18)*.25);
+    if(a.alive)faunaGrow(a,spec.adult,.014);
+ }
+ z.prey=z.prey.filter(a=>a.alive);
+ z.day=day;
+ return {...f,predation:z,
+    world:{...w,cells,last:{...w.last,ledger:{...w.last.ledger,
+        carbonUptake:w.last.ledger.carbonUptake+uptake/PX_AREA}}},
+    fertilityLedger:{...f.fertilityLedger,uptakeC:f.fertilityLedger.uptakeC+uptake},
+    dailyFertility:{...f.dailyFertility,uptakeC:f.dailyFertility.uptakeC+uptake}};
+}
+function pxActors(){if(!pxImage.naturalWidth||!farm.predation)return [];const arr=[],a=farm.predation.fox,now=performance.now();let x=a.x,y=a.y,act=a.action,face=a.face;const elapsed=lvMotion?(now-lvMotion.start)/1000:20;if(elapsed<4&&a.route.length>1){const u=Math.min(1,elapsed/2.5),p=lvInterpolate(a.route,u);x=p.x;y=p.y;face=p.face??face;if(u<1)act='walk';else if(a.action==='hunt'&&elapsed<2.8)act='stalk';else if(a.action==='hunt'&&elapsed<3.1)act='jump'}const key=({rest:'rest',walk:'walk',search:'walk',stalk:'stalk',escape:'alert',hunt:'meat',meat:'meat',berry:'berry',jump:'jump'})[act],frames=PX_ATLAS[key],r=frames[Math.floor(now/180)%frames.length];if(a.alive)arr.push({y,draw:g=>{g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));g.scale(face,1);g.drawImage(pxImage,...r,Math.round(-r[2]/2),-r[3],r[2],r[3]);g.restore()}});for(const p of fwSites(farm)){if(farm.world.cells[p.i].soil.berryC*100<.015)continue;const b=PX_ATLAS.fruit[0];arr.push({y:p.y,draw:g=>g.drawImage(pxImage,...b,Math.round(p.x-camera.x-b[2]/2),Math.round(p.y-camera.y-b[3]),b[2],b[3])})}return arr}
 
 function liveStep(f){const prepared=dcPrepare(f);return pxStep(fwStep(rpStep(dcFinish(f,phenologyStep(f,lvStep(stepFarm(prepared)))))))}
 
-let farm = createFarm(COLS, ROWS, 4801);farm.livestock=lvNew(farm.world.day);farm.phenology=phenologyInit(farm);farm=dcInit(farm);dcValidate(farm);farm=rpInit(farm);rpValidate(farm);farm=fwInit(farm);fwValidate(farm);farm=pxInit(farm);pxValidate(farm);
+let farm = createFarm(COLS, ROWS, 4801);farm.livestock=lvNew(farm.world.day);farm.phenology=phenologyInit(farm);farm=dcInit(farm);dcValidate(farm);farm=rpInit(farm);rpValidate(farm);farm=fwInit(farm);fwValidate(farm);farm=faunaMigrate(pxInit(farm));pxValidate(farm);
 let lvMotion=null;
 let player = {x:805,y:415,dir:'down'};
 const camera = {x:0,y:0};
@@ -1336,8 +1459,8 @@ function updatePanel() {
     const dc=dcReport(farm);element('decomposition-status').textContent='Detritos nesta parcela: madeira '+formatted(c.soil.woodC*100)+' kg C · folhas '+formatted(c.soil.leafC*100)+' kg C. Transferido para matéria orgânica ativa no vale: '+formatted(dc.transferred.woodC+dc.transferred.leafC)+' kg C.';
     const rp=rpReport(farm);element('reproduction-status').textContent='Banco de sementes: '+rp.stocks.seedC.toFixed(3)+' kg C em '+rp.seedCells+' parcelas · Polinizadores ativos: '+rp.active+' · Visitas cruzadas: '+rp.ledger.crossVisits+' · Germinação acumulada: '+rp.ledger.germinatedC.toFixed(3)+' kg C.';
     const fr=fwReport(farm);element('forest-status').textContent='Floresta: '+fr.animals+' animais · Sementes arbóreas '+fr.stocks.mastC.toFixed(2)+' kg C · Reservas enterradas '+fr.stocks.cacheC.toFixed(2)+' kg C · Consumo de sementes herbáceas '+fr.ledger.herbEatenC.toFixed(3)+' kg C.';
-    const px=pxReport(farm);element('predator-status').textContent='Raposa-cinzenta: '+({rest:'descansando',walk:'andando',search:'procurando alimento',stalk:'espreitando',escape:'presa escapou',hunt:'caçou e comeu',meat:'comendo carne',berry:'comendo frutos'})[px.fox.action]+' · Coelhos vivos '+px.alive+' · Caças '+px.ledger.kills+' · Frutos '+px.berry.C.toFixed(2)+' kg C · Fome '+Math.round(px.fox.hunger*100)+'%.';
-    const livestockState=farm.livestock;element('livestock-status').textContent='Animais: '+livestockState.animals.filter(a=>pxAlive(farm,a.id)).map(a=>LV_SPEC[a.kind].name+' '+(a.thirst>.6?'com sede':a.hunger>.6?'com fome':a.nStress>.6?'déficit de N':({eat:'comendo',drink:'bebendo',rest:'descansando',walk:'andando',graze:'pastando'})[a.action])).join(' · ');
+    const px=pxReport(farm);element('predator-status').textContent='Raposa-cinzenta: '+(px.fox.alive?({rest:'descansando',walk:'andando',search:'procurando alimento',stalk:'espreitando',escape:'presa escapou',hunt:'caçou e comeu',meat:'comendo carne',berry:'comendo frutos'})[px.fox.action]:'morta ('+(px.fox.cause==='age'?'idade':'fome')+')')+' · Coelhos '+px.alive+' · Nascimentos '+px.births+' · Gestações '+farm.predation.prey.filter(a=>a.pregnancy).length+' · Caças '+px.ledger.kills+' · Frutos '+px.berry.C.toFixed(2)+' kg C · Fome '+Math.round(px.fox.hunger*100)+'%.';
+    const livestockState=farm.livestock;element('livestock-status').textContent='Animais: '+faunaVisible(farm).map(a=>LV_SPEC[a.kind].name+' '+(a.thirst>.6?'com sede':a.hunger>.6?'com fome':a.nStress>.6?'déficit de N':({eat:'comendo',drink:'bebendo',rest:'descansando',walk:'andando',graze:'pastando'})[a.action])).join(' · ');
     element('livestock-stock').textContent='Bebedouro '+formatted(livestockState.water)+' L · Feno '+formatted(livestockState.hay.C)+' kg C · Ração '+formatted(livestockState.ration.C)+' kg C · Pasto consumido '+formatted(livestockState.ledger.grazedC)+' kg C · N ingerido hoje '+formatted(livestockState.animals.reduce((n,a)=>n+a.lastIntake.N,0)*1000)+' g';
     element('phenology').textContent='Leguminosas: '+(PHENO_NAMES[phenologyStage(farm,index)]??'sem cobertura ativa')+' · C:N '+(c.soil.plantN>0?(c.soil.plantC/c.soil.plantN).toFixed(1):'indisponível')+' (estoques reais; estágio aproximado)';
 }
@@ -1417,11 +1540,11 @@ function drawWeather(g){
  }
  g.restore();
 }
-function lvDraw(g,key,x,y,face=1){const r=LV_ATLAS[key];if(!r||!lvImage.naturalWidth)return;g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));if(face<0)g.scale(-1,1);g.drawImage(lvImage,...r,-Math.floor(r[2]/2),-r[3],r[2],r[3]);g.restore()}
+function lvDraw(g,key,x,y,face=1,size=1){const r=LV_ATLAS[key];if(!r||!lvImage.naturalWidth)return;g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));if(face<0)g.scale(-1,1);const w=Math.round(r[2]*size),h=Math.round(r[3]*size);g.drawImage(lvImage,...r,-Math.floor(w/2),-h,w,h);g.restore()}
 function lvActors(){const l=farm.livestock,now=performance.now(),elapsed=lvMotion?(now-lvMotion.start)/1000:20;const arr=[];
- for(const a of l.animals){if(!pxAlive(farm,a.id))continue;let x=a.x,y=a.y,act=a.action,face=a.face;if(lvMotion&&elapsed<4&&a.route.length){const q=Math.min(3,Math.floor(elapsed)),u=elapsed-q,target=a.route[q],t=Math.min(1,u/.75),p=lvInterpolate(target.path,t);x=p.x;y=p.y;act=t<1&&target.path.length>1?'walk':target.action;face=p.face??target.face;}
+ for(const a of faunaVisible(farm)){let x=a.x,y=a.y,act=a.action,face=a.face;if(lvMotion&&elapsed<4&&a.route.length){const q=Math.min(a.route.length-1,Math.floor(elapsed)),u=elapsed-q,target=a.route[q],t=Math.min(1,u/.75),p=lvInterpolate(target.path,t);x=p.x;y=p.y;act=t<1&&target.path.length>1?'walk':target.action;face=p.face??target.face;}
  const type=a.kind==='rooster'?'walk':act==='walk'?'walk':act==='eat'||act==='graze'?'eat':'rest';const count=a.kind==='hen'&&type==='rest'?2:a.kind==='rabbit'&&type==='walk'?6:4;const i=act==='walk'||act==='eat'||act==='graze'?Math.floor(now/180)%count:act==='rest'?Math.floor(now/1200)%count:0;
- arr.push({y,draw:g=>{g.save();g.fillStyle='#26331b44';g.fillRect(Math.round(x-camera.x-3),Math.round(y-camera.y-1),6,2);g.restore();lvDraw(g,a.kind+'_'+type+'_'+i,x,y,face)}})}
+ arr.push({y,draw:g=>{g.save();g.fillStyle='#26331b44';g.fillRect(Math.round(x-camera.x-3),Math.round(y-camera.y-1),6,2);g.restore();lvDraw(g,a.kind+'_'+type+'_'+i,x,y,face,a.kind==='rabbit'?Math.max(.45,Math.min(1,.4+a.age/FAUNA.maturity)):1)}})}
  const state=(v,max)=>v<=1e-8?0:v<max*.65?1:2;for(const [key,site,value,max] of [['comedouro',LV_SITES.ration,l.ration.C,LV_CAP.ration],['bebedouro',LV_SITES.water,l.water,LV_CAP.water],['feno',LV_SITES.hay,l.hay.C,LV_CAP.hay],['nest',LV_SITES.nest,0,1]])arr.push({y:site.y,draw:g=>lvDraw(g,key==='nest'?key:key+'_'+state(value,max),site.x,site.y)});return arr;}
 function draw() {
     const g=fieldContext,w=fieldCanvas.width,h=fieldCanvas.height;
@@ -1584,7 +1707,7 @@ window.Continental={
     step,move,predationReport:()=>pxReport(farm),forestReport:()=>fwReport(farm),reproductionReport:()=>rpReport(farm),decompositionReport:()=>dcReport(farm),livestockReport:()=>lvReport(farm.livestock),artMode:()=>newArt?'new':'original'
 };
 scenery.onload=schedule;scenery.src=NEW_SCENE;
-element('visual').onclick=()=>{if(work)return;const previous=newArt;newArt=!newArt;if(blocked(player.x,player.y)||farm.livestock.animals.some(a=>blocked(a.x,a.y))||farm.forest.animals.some(a=>blocked(a.x,a.y))||blocked(farm.predation.fox.x,farm.predation.fox.y)){newArt=previous;notice('Afaste-se da construção antes de trocar a arte.');return}lvMotion=null;scenery.src=newArt?NEW_SCENE:SCENE_IMAGE;element('visual').textContent=newArt?'Arte nova':'Arte anterior';element('visual').setAttribute('aria-pressed',String(newArt));schedule()};
+element('visual').onclick=()=>{if(work)return;const previous=newArt;newArt=!newArt;if(blocked(player.x,player.y)||faunaVisible(farm).some(a=>a.alive!==false&&blocked(a.x,a.y))||farm.forest.animals.some(a=>blocked(a.x,a.y))||(farm.predation.fox.alive&&blocked(farm.predation.fox.x,farm.predation.fox.y))){newArt=previous;notice('Afaste-se da construção antes de trocar a arte.');return}lvMotion=null;scenery.src=newArt?NEW_SCENE:SCENE_IMAGE;element('visual').textContent=newArt?'Arte nova':'Arte anterior';element('visual').setAttribute('aria-pressed',String(newArt));schedule()};
 new ResizeObserver(resizeField).observe(fieldCanvas);
 resizeField();updateGround();
 

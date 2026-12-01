@@ -1,6 +1,6 @@
 ---
 tags: [ilha-viva, indice]
-versao: "CP-2026-11-27-10"
+versao: "CP-2026-12-01-23"
 ---
 
 > **Vigência 27/11/2026 | CP-2026-11-27-01:** região continental fictícia dos EUA, piloto Apalaches, expansão por ecorregiões; Madagascar/Amazônia são históricos. Mundo autônomo e ciência integrada, protagonista preservado. M48-A parcial: célula de solo experimental implementada; novo HTML ainda não existe. Retomar por [[CHECKPOINT_CONTINUIDADE]] e [[AMBIENTACAO_EUA]]. As notas anteriores conflitantes são histórico.
@@ -13,7 +13,7 @@ versao: "CP-2026-11-27-10"
 # Ilha Viva | Central do projeto
 YNOVIQ Studios • 26/11/2026
 
-**Fase atual:** M48-A parcial, piloto M48-B. Laboratório Continental 06 com flora funcional; campo jogável com protagonista pendente. Começar por [[docs/CHECKPOINT_CONTINUIDADE]].
+**Fase atual:** Campo Continental 15, com ciclo vital e forrageio autônomo. Começar por [[docs/CHECKPOINT_CONTINUIDADE]] e [[docs/CAMPO_15_RELATORIO]].
 
 ## Navegação
 - [[docs/SKILLS_PROJETO]] • biblioteca de procedimentos reutilizáveis
@@ -37,6 +37,7 @@ YNOVIQ Studios • 26/11/2026
 - [[CLAUDE]] • instruções futuras (envio bloqueado)
 
 ## Builds
+- [Campo Continental 15](../runtime/campo-continental/Ilha_Viva_Campo_Continental_15.html) (jogável offline)
 - [Laboratório 03](builds/Laboratorio_03.html) (base atual preservada)
 - [Laboratório 02](builds/Laboratorio_02.html) (histórico)
 - [Laboratório 01](builds/Laboratorio_01.html) (histórico)
