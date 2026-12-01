@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "checkpoint": "CP-43",
+  "status": "proposed_not_implemented",
+  "base": "badf4b3517ce21fa63eeec10098fe76dc3689ec2",
+  "note": "Adaptar a world_sim/farm/fauna_eco/save_store existentes; não criar estados paralelos. Campos candidatos, unidades explícitas; parâmetros científicos e monetários não calibrados.",
+  "records": {
+    "CropDefinition": [
+      "species_id",
+      "cultivar_id",
+      "plant_family",
+      "stage_rules",
+      "temperature_response",
+      "water_response",
+      "nutrient_response",
+      "pollination_mode",
+      "harvest_organs",
+      "composition_ref"
+    ],
+    "PlotState": [
+      "plot_id",
+      "cell_index",
+      "crop_id",
+      "seed_lot_id",
+      "planted_tick",
+      "stage",
+      "thermal_time",
+      "stress",
+      "biomass_pool_ref",
+      "harvest_event_ids"
+    ],
+    "SeedLot": [
+      "lot_id",
+      "cultivar_id",
+      "quantity_count",
+      "viability",
+      "parent_refs",
+      "genotype_ref",
+      "storage_id",
+      "composition_ref"
+    ],
+    "InventoryLot": [
+      "lot_id",
+      "item_id",
+      "quantity",
+      "unit",
+      "carbon_kg",
+      "nitrogen_kg",
+      "water_l",
+      "quality",
+      "created_tick",
+      "storage_id",
+      "origin"
+    ],
+    "AnimalOwnership": [
+      "animal_id",
+      "owner_id",
+      "facility_id",
+      "species_id",
+      "sex",
+      "age_ref",
+      "parent_ids",
+      "genotype_ref",
+      "status"
+    ],
+    "ProductionEvent": [
+      "event_id",
+      "animal_id",
+      "product_lot_id",
+      "tick",
+      "source_pool_refs",
+      "quantity",
+      "unit",
+      "status"
+    ],
+    "MarketOrder": [
+      "order_id",
+      "actor_id",
+      "direction",
+      "item_or_animal_id",
+      "quantity",
+      "unit_price_integer",
+      "reserved_currency",
+      "reserved_lot_ids",
+      "delivery_tick",
+      "status"
+    ],
+    "ProtectionZone": [
+      "zone_id",
+      "facility_id",
+      "barrier_ids",
+      "gate_ids",
+      "access_graph_ref",
+      "integrity_ref",
+      "species_access_rules"
+    ],
+    "Genotype": [
+      "genotype_id",
+      "species_id",
+      "locus_model_version",
+      "allele_pairs",
+      "quantitative_predispositions",
+      "parent_refs",
+      "seed"
+    ]
+  },
+  "invariants": [
+    "unique stable IDs",
+    "same stock must never appear as two independent pools",
+    "no stock or currency below zero",
+    "external purchased feed enters at delivery only",
+    "no automatic free managed feed in campaign",
+    "one settlement per event_id or order_id",
+    "same barrier rules in observed and distant simulation",
+    "no milk without lactation",
+    "no mandatory rooster for eggs",
+    "no story flag prerequisite for core activities",
+    "legacy M05 QA profile remains reproducible"
+  ],
+  "qa_cases": [
+    "new_game_no_story",
+    "plant_without_seed",
+    "water_without_stock",
+    "harvest_twice",
+    "seed_lot_persistence",
+    "purchase_without_funds",
+    "purchase_without_facility",
+    "cancel_delivery",
+    "save_mid_order",
+    "no_free_feed",
+    "hen_without_rooster",
+    "product_mass_balance",
+    "closed_gate_access",
+    "open_gate_access",
+    "observed_lod_consistency",
+    "market_saturation",
+    "legacy_save_migration",
+    "M05_regression",
+    "long_run_1_5_20_year_targets"
+  ],
+  "asset_dependencies": {
+    "m06": [
+      "hen",
+      "coop",
+      "fence",
+      "gate",
+      "nest",
+      "feeder",
+      "waterer",
+      "grass_soil",
+      "debris"
+    ],
+    "candidate_crop_ids": [
+      "lettuce",
+      "bean"
+    ],
+    "note": "Mapear culturas escolhidas após auditar arte; não gastar gerações adicionais sem gate CP-40."
+  }
+}
