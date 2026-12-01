@@ -94,6 +94,22 @@ function faunaGrow(a, target, rate) {
     faunaAdd(a, {C,N});
 }
 
+function faunaFlee(a,predator,sites,budget){
+    const start=Math.hypot(a.x-predator.x,a.y-predator.y),options=[];
+    for(let i=0;i<16;i++){const angle=i*Math.PI/8;for(const radius of [budget,budget*.6]){
+        const p={x:a.x+Math.cos(angle)*radius,y:a.y+Math.sin(angle)*radius};
+        if(!blocked(p.x,p.y))options.push(p);
+    }}
+    for(const p of sites??[])if(Math.hypot(p.x-a.x,p.y-a.y)<=budget*1.2&&!blocked(p.x,p.y))options.push(p);
+    options.sort((p,q)=>Math.hypot(q.x-predator.x,q.y-predator.y)-Math.hypot(p.x-predator.x,p.y-predator.y));
+    for(const p of options.slice(0,8)){
+        if(Math.hypot(p.x-predator.x,p.y-predator.y)<=start+8)continue;
+        const t=fwTravel(a,p,budget),end=t.path.at(-1);
+        if(Math.hypot(end.x-predator.x,end.y-predator.y)>start+5)return t;
+    }
+    return {path:[{x:a.x,y:a.y}],arrived:false};
+}
+
 function faunaRabbits(f, z, cells, cl, allowForage) {
     const spec = FAUNA.rabbit;
     const plots = new Set(f.garden.plots.map(p => p.index));
@@ -106,14 +122,14 @@ function faunaRabbits(f, z, cells, cl, allowForage) {
     for (let i = 0; i < living.length; i++) {
         const a = living[(i + day) % living.length];
         const scale = Math.min(1, .16 + a.age / FAUNA.maturity);
-        const threat = z.fox.alive && Math.hypot(a.x-z.fox.x,a.y-z.fox.y) < 55;
+        const threat = z.fox.alive && Math.hypot(a.x-z.fox.x,a.y-z.fox.y) < 65;
         const shelter = lvShelter(a);
         const patch = a.memory && day - a.memory.day <= 5 ? a.memory : null;
         const remembered = patch && !threat && Math.hypot(a.x-patch.x,a.y-patch.y) < 160 &&
             cells[cellAt(patch.x,patch.y)].soil.plantC > .025;
         const seeksFood = allowForage && a.age >= FAUNA.weaning && !threat && (a.hunger > .15 || a.reserve.C < .10);
         const target = seeksFood ? (remembered ? patch : lvPasture({cells},plots,a)) : null;
-        const move = a.age >= FAUNA.weaning ? fwTravel(a,target ?? shelter,85*scale) :
+        const move = a.age >= FAUNA.weaning ? (threat?faunaFlee(a,z.fox,[],100*scale):fwTravel(a,target ?? shelter,85*scale)) :
             {path:[{x:a.x,y:a.y}],arrived:false};
         const end = move.path.at(-1);
         if (Math.abs(end.x-a.x) > .5) a.face = end.x > a.x ? 1 : -1;

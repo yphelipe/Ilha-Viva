@@ -75,6 +75,9 @@ jobs:
           git -C ../.. worktree add --detach "$RUNNER_TEMP/campo16" 7da7e9ace268049c8ce237a880165f470b227504
           python "$RUNNER_TEMP/campo16/runtime/campo-continental/build.py"
           cp "$RUNNER_TEMP/campo16/runtime/campo-continental/Ilha_Viva_Campo_Continental_16.html" .
+          git -C ../.. worktree add --detach "$RUNNER_TEMP/campo17" 5e534d434e0fab4cb052df2f2e830fd3172feff3
+          python "$RUNNER_TEMP/campo17/runtime/campo-continental/build.py"
+          cp "$RUNNER_TEMP/campo17/runtime/campo-continental/Ilha_Viva_Campo_Continental_17.html" .
           python build.py
           echo 'd988dc069020987502366b15d15aeacac384b9bb5a3537635797bd577bbdf88d  Ilha_Viva_Campo_Continental_15.html' | sha256sum -c
           node qa/test16_model.cjs
@@ -84,22 +87,26 @@ jobs:
         run: python qa/test16.py
       - name: Campo 17 em Chromium
         run: python qa/test17.py
+      - name: Campo 18 em Chromium
+        run: python qa/test18.py
       - name: Oficina de arte e catalogo
         run: python art/review.py
       - name: Publicar HTMLs de teste, nao lancamento final
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="campo-17-${GITHUB_SHA:0:8}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Campo 17 - build de teste" --notes "HTML offline de desenvolvimento; nao e lancamento do jogo."
-          gh release upload "$tag" Ilha_Viva_Campo_Continental_16.html Ilha_Viva_Campo_Continental_17.html art/Art_Review.html --clobber
+          tag="campo-18-${GITHUB_SHA:0:8}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Campo 18 - build de teste" --notes "HTML offline de desenvolvimento; nao e lancamento do jogo."
+          gh release upload "$tag" Ilha_Viva_Campo_Continental_16.html Ilha_Viva_Campo_Continental_17.html Ilha_Viva_Campo_Continental_18.html art/Art_Review.html --clobber
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Ilha-Viva-Campo-Continental-17
+          name: Ilha-Viva-Campo-Continental-18
           path: |
             runtime/campo-continental/Ilha_Viva_Campo_Continental_17.html
             runtime/campo-continental/qa/evidence17/
+            runtime/campo-continental/Ilha_Viva_Campo_Continental_18.html
+            runtime/campo-continental/qa/evidence18/
             runtime/campo-continental/art/Art_Review.html
             runtime/campo-continental/Ilha_Viva_Campo_Continental_16.html
             runtime/campo-continental/Ilha_Viva_Campo_Continental_15.html

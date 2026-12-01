@@ -1029,6 +1029,8 @@ const fieldContext = fieldCanvas.getContext('2d', {alpha:false});
 const scenery = new Image();
 let newArt=true;
 const heroImages = new Map();
+let lastHeroFrame=null;
+const heroDiagnostics={requested:0,fallbacks:0,missing:0,drawn:0};
 const slot = 'ilha-viva.campo-continental.cp11';
 const seasonCalendar = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 /* CP17: point navigation on the same collision geometry used by the player.
@@ -1234,6 +1236,12 @@ function fwStep(f){if(!f.forest)return f;const z=structuredClone(f.forest),w=f.w
  for(const c of cells){const s=c.soil,activity=dcActivity(s,cl.tempC);for(const key of ['mast','cache']){const a=fwTake(s,key,s[key+'C']*FW_AREA*(key==='mast'?.007:.002)*activity);fwAdd(s,'litter',a);add('decayed',a)}}
  const herbs=sites.map(p=>({...p})); // Ground-accessible herbaceous seed bank; not a full cardinal diet.
  for(let j=0;j<z.animals.length;j++){const a=z.animals[(j+day)%z.animals.length],bird=a.kind==='cardinal',need=bird?.003:.015;let eaten=0,nitrogen=0;a.route=[];
+  const fox=f.predation?.fox;
+  if(fox?.alive&&Math.hypot(a.x-fox.x,a.y-fox.y)<(bird?70:85)){
+   const flight=faunaFlee(a,fox,sites,bird?160:100),end=flight.path.at(-1);
+   if(Math.abs(end.x-a.x)>1)a.face=end.x>a.x?1:-1;Object.assign(a,end);a.action=flight.path.length>1?'walk':'rest';
+   a.route=[{path:flight.path,action:a.action,face:a.face}];a.intakeC=0;a.intakeN=0;a.hunger=rpClamp(a.hunger+.25);continue;
+  }
   for(let phase=0;phase<2;phase++){const options=(bird?herbs:sites).map(p=>{const s=cells[p.i].soil,d=Math.hypot(p.x-a.x,p.y-a.y),key=bird?'seed':s.mastC>1e-9?'mast':s.cacheC>1e-9?'cache':'seed',stock=s[key+'C']*FW_AREA;return {...p,key,stock,d,score:Math.min(1,stock/need)*3-d/220}}).filter(p=>p.d<(bird?420:240)&&p.stock>1e-9&&cells[p.i].soil.snow<1);options.sort((p,q)=>q.score-p.score||p.i-q.i);const target=options[0];let act='rest',path=[{x:a.x,y:a.y}];
    if(target){const travel=bird?{path:[{x:a.x,y:a.y},{x:target.x,y:target.y}],arrived:true}:fwTravel(a,target,120);path=travel.path;const end=path.at(-1);if(Math.abs(end.x-a.x)>1)a.face=end.x>a.x?1:-1;a.x=end.x;a.y=end.y;act=travel.arrived?'eat':path.length>1?'walk':'rest';if(travel.arrived){const s=cells[target.i].soil,key=target.key,food=fwTake(s,key,Math.max(0,need-eaten));add(key==='seed'?'herbEaten':'mastEaten',food);if(key==='cache')add('recovered',food);eaten+=food.C;nitrogen+=food.N;const returned=food.C*.35;fwAdd(s,'litter',{C:returned,N:food.N});l.returnedC+=returned;l.returnedN+=food.N;resp+=food.C-returned;l.respC+=food.C-returned;
     // Cache in the same visited cell: burial is real; spatial transport is deferred until a carried-stock model exists.
@@ -1243,7 +1251,7 @@ function fwStep(f){if(!f.forest)return f;const z=structuredClone(f.forest),w=f.w
  }
  z.day=day;const fertilityLedger={...f.fertilityLedger,uptakeC:f.fertilityLedger.uptakeC+uptake,soilRespC:f.fertilityLedger.soilRespC+resp},dailyFertility={...f.dailyFertility,uptakeC:f.dailyFertility.uptakeC+uptake,soilRespC:f.dailyFertility.soilRespC+resp};const last={...w.last,ledger:{...w.last.ledger,carbonUptake:w.last.ledger.carbonUptake+uptake/FW_AREA,respiredC:w.last.ledger.respiredC+resp/FW_AREA}};return {...f,world:{...w,cells,last},forest:z,fertilityLedger,dailyFertility};
 }
-function fwActors(){if(!fwImage.naturalWidth||!farm.forest)return [];const arr=[],now=performance.now();for(const p of fwSites(farm)){const q=farm.world.cells[p.i].soil;if(q.mastC*FW_AREA<.015||q.snow>1||p.x<camera.x-8||p.x>camera.x+fieldCanvas.width+8||p.y<camera.y-8||p.y>camera.y+fieldCanvas.height+8)continue;const r=FW_ATLAS.mast[0];arr.push({y:p.y,draw:g=>{g.drawImage(fwImage,...r,Math.round(p.x-camera.x-r[2]/2),Math.round(p.y-camera.y-r[3]),r[2],r[3])}})}for(const a of farm.forest.animals){let x=a.x,y=a.y,act=a.action,face=a.face,flight=false;if(lvMotion&&a.route.length){const e=(now-lvMotion.start)/1000;if(e<4){const phase=Math.min(1,Math.floor(e/2)),r=a.route[phase],u=Math.min(1,(e-phase*2)/1.5),p=lvInterpolate(r.path,u);x=p.x;y=p.y;act=u<1&&r.path.length>1?'walk':r.action;face=p.face??r.face;flight=a.kind==='cardinal'&&act==='walk'}}const key=a.kind+'_'+(act==='walk'?'walk':act==='eat'||act==='cache'?'eat':'rest'),frames=FW_ATLAS[key],r=frames[Math.floor(now/(act==='walk'?150:350))%frames.length];if(x<camera.x-30||y<camera.y-30||x>camera.x+fieldCanvas.width+30||y>camera.y+fieldCanvas.height+30)continue;arr.push({y,draw:g=>{g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y-(flight?12:0)));g.scale(face,1);g.drawImage(fwImage,...r,Math.round(-r[2]/2),-r[3],r[2],r[3]);g.restore()}})}return arr}
+function fwActors(){if(!fwImage.naturalWidth||!farm.forest)return [];const arr=[],now=performance.now();for(const p of fwSites(farm)){const q=farm.world.cells[p.i].soil;if(q.mastC*FW_AREA<.015||q.snow>1||p.x<camera.x-8||p.x>camera.x+fieldCanvas.width+8||p.y<camera.y-8||p.y>camera.y+fieldCanvas.height+8)continue;const r=FW_ATLAS.mast[0];arr.push({y:p.y,draw:g=>{g.drawImage(fwImage,...r,Math.round(p.x-camera.x-r[2]/2),Math.round(p.y-camera.y-r[3]),r[2],r[3])}})}for(const a of farm.forest.animals){let x=a.x,y=a.y,act=a.action,face=a.face,flight=false;if(lvMotion&&a.route.length){const e=(now-lvMotion.start)/1000;if(e<4){const phase=Math.min(a.route.length-1,Math.floor(e/2)),r=a.route[phase],u=Math.min(1,(e-phase*2)/1.5),p=lvInterpolate(r.path,u);x=p.x;y=p.y;act=u<1&&r.path.length>1?'walk':r.action;face=p.face??r.face;flight=a.kind==='cardinal'&&act==='walk'}}if(!lvMotion||now-lvMotion.start>=4000){if(act==='walk')act='rest'}const key=a.kind+'_'+(act==='walk'?'walk':act==='eat'||act==='cache'?'eat':'rest'),frames=FW_ATLAS[key],r=frames[Math.floor(now/(act==='walk'?150:350))%frames.length];if(x<camera.x-30||y<camera.y-30||x>camera.x+fieldCanvas.width+30||y>camera.y+fieldCanvas.height+30)continue;arr.push({y,draw:g=>{g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y-(flight?12:0)));g.scale(face,1);g.drawImage(fwImage,...r,Math.round(-r[2]/2),-r[3],r[2],r[3]);g.restore()}})}return arr}
 
 const PX_ATLAS={"rest":[[0,0,30,14],[32,0,30,24]],"walk":[[64,0,30,15],[96,0,30,15],[128,0,30,15],[160,0,30,16]],"stalk":[[192,0,30,14]],"alert":[[224,0,24,24]],"jump":[[256,0,28,24]],"meat":[[288,0,30,15]],"berry":[[0,40,30,20]],"fruit":[[32,40,10,10]]};const pxImage=new Image();pxImage.src="data:image/png;base64,@@ASSET:img_134.png@@";
 /* CP22: finite rabbit bodies and carcasses; seasonal berry resource. kg C/N; illustrative parameters. */
@@ -1361,13 +1369,13 @@ function pxStep(f,{allowHunt=true,allowForage=true}={}){const z=structuredClone(
             }else{
                 l.escapes++;
                 a.action='escape';
-                const refuge=sites.filter(p=>distance(p)>35&&distance(p)<105)
-                    .sort((p,q)=>distance(q)-distance(p)||p.i-q.i)[0];
-                if(refuge){
-                    const t=fwTravel(prey,refuge,65),end=t.path.at(-1);
+                const t=faunaFlee(prey,a,sites,75),end=t.path.at(-1);
+                const prefix=prey.route[0]?.path??[{x:prey.x,y:prey.y}];
+                const joined=[...prefix,...t.path.slice(1)];
+                if(t.path.length>1&&joined.length<=300){
                     if(Math.abs(end.x-prey.x)>.5)prey.face=end.x>prey.x?1:-1;
                     Object.assign(prey,end,{action:'walk'});
-                    prey.route=[{x:prey.x,y:prey.y,face:prey.face,action:'walk',path:t.path}];
+                    prey.route=[{x:prey.x,y:prey.y,face:prey.face,action:'walk',path:joined}];
                 }
             }
         }
@@ -1392,7 +1400,7 @@ function pxStep(f,{allowHunt=true,allowForage=true}={}){const z=structuredClone(
     fertilityLedger:{...f.fertilityLedger,uptakeC:f.fertilityLedger.uptakeC+uptake},
     dailyFertility:{...f.dailyFertility,uptakeC:f.dailyFertility.uptakeC+uptake}};
 }
-function pxActors(){if(!pxImage.naturalWidth||!farm.predation)return [];const arr=[],a=farm.predation.fox,now=performance.now();let x=a.x,y=a.y,act=a.action,face=a.face;const elapsed=lvMotion?(now-lvMotion.start)/1000:20;if(elapsed<4&&a.route.length>1){const u=Math.min(1,elapsed/2.5),p=lvInterpolate(a.route,u);x=p.x;y=p.y;face=p.face??face;if(u<1)act='walk';else if(a.action==='hunt'&&elapsed<2.8)act='stalk';else if(a.action==='hunt'&&elapsed<3.1)act='jump'}const key=({rest:'rest',walk:'walk',search:'walk',stalk:'stalk',escape:'alert',hunt:'meat',meat:'meat',berry:'berry',jump:'jump'})[act],frames=PX_ATLAS[key],r=frames[Math.floor(now/180)%frames.length];if(a.alive)arr.push({y,draw:g=>{g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));g.scale(face,1);g.drawImage(pxImage,...r,Math.round(-r[2]/2),-r[3],r[2],r[3]);g.restore()}});for(const p of fwSites(farm)){if(farm.world.cells[p.i].soil.berryC*100<.015)continue;const b=PX_ATLAS.fruit[0];arr.push({y:p.y,draw:g=>g.drawImage(pxImage,...b,Math.round(p.x-camera.x-b[2]/2),Math.round(p.y-camera.y-b[3]),b[2],b[3])})}return arr}
+function pxActors(){if(!pxImage.naturalWidth||!farm.predation)return [];const arr=[],a=farm.predation.fox,now=performance.now();let x=a.x,y=a.y,act=a.action,face=a.face;const elapsed=lvMotion?(now-lvMotion.start)/1000:20;if(elapsed<4&&a.route.length>1){const u=Math.min(1,elapsed/2.5),p=lvInterpolate(a.route,u);x=p.x;y=p.y;face=p.face??face;if(u<1)act='walk';else if(a.action==='hunt'&&elapsed<2.8)act='stalk';else if(a.action==='hunt'&&elapsed<3.1)act='jump'}if(elapsed>=4&&(act==='walk'||act==='search'))act='rest';const key=({rest:'rest',walk:'walk',search:'walk',stalk:'stalk',escape:'alert',hunt:'meat',meat:'meat',berry:'berry',jump:'jump'})[act],frames=PX_ATLAS[key],r=frames[Math.floor(now/180)%frames.length];if(a.alive)arr.push({y,draw:g=>{g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));g.scale(face,1);g.drawImage(pxImage,...r,Math.round(-r[2]/2),-r[3],r[2],r[3]);g.restore()}});for(const p of fwSites(farm)){if(farm.world.cells[p.i].soil.berryC*100<.015)continue;const b=PX_ATLAS.fruit[0];arr.push({y:p.y,draw:g=>g.drawImage(pxImage,...b,Math.round(p.x-camera.x-b[2]/2),Math.round(p.y-camera.y-b[3]),b[2],b[3])})}return arr}
 
 function liveStep(f){const prepared=dcPrepare(f);const next=pxStep(fwStep(rpStep(dcFinish(f,phenologyStep(f,lvStep(stepFarm(prepared)))))));return aqFarmStep(next)}
 
@@ -1510,8 +1518,15 @@ function drawHero() {
     const kind=work?.kind ?? (isMoving?(isRunning?'run':'walk'):'idle');
     const seq=HERO.atlas[kind][player.dir];
     const i=work?Math.min(seq.length-1,Math.floor(work.elapsed/work.duration*seq.length)):Math.floor(gait)%seq.length;
-    const f=seq[i],im=heroImage(f.id),g=fieldContext;
-    if(!im.naturalWidth)return;
+    let f=seq[i],im=heroImage(f.id);const g=fieldContext;heroDiagnostics.requested++;
+    if(!im.naturalWidth){
+        heroDiagnostics.fallbacks++;
+        const substitute=[...seq.slice(i),...seq.slice(0,i),...HERO.atlas.idle[player.dir]].find(q=>heroImage(q.id).naturalWidth>0);
+        if(substitute){f=substitute;im=heroImage(f.id)}
+        else if(lastHeroFrame){f=lastHeroFrame;im=heroImage(f.id)}
+    }
+    if(!im.naturalWidth){heroDiagnostics.missing++;return;}
+    lastHeroFrame=f;heroDiagnostics.drawn++;
     // 80 px da prancha correspondem a ~35 px no mundo; porta frontal mede 41 px.
     const scale=.45;
     g.save();g.translate(Math.round(player.x-camera.x),Math.round(player.y-camera.y));
@@ -1560,8 +1575,9 @@ function drawWeather(g){
 }
 function lvDraw(g,key,x,y,face=1,size=1){const r=LV_ATLAS[key];if(!r||!lvImage.naturalWidth)return;g.save();g.translate(Math.round(x-camera.x),Math.round(y-camera.y));if(face<0)g.scale(-1,1);const w=Math.round(r[2]*size),h=Math.round(r[3]*size);g.drawImage(lvImage,...r,-Math.floor(w/2),-h,w,h);g.restore()}
 function lvActors(){const l=farm.livestock,now=performance.now(),elapsed=lvMotion?(now-lvMotion.start)/1000:20;const arr=[];
- for(const a of faunaVisible(farm)){let x=a.x,y=a.y,act=a.action,face=a.face;if(lvMotion&&elapsed<4&&a.route.length){const q=Math.min(a.route.length-1,Math.floor(elapsed)),u=elapsed-q,target=a.route[q],t=Math.min(1,u/.75),p=lvInterpolate(target.path,t);x=p.x;y=p.y;act=t<1&&target.path.length>1?'walk':target.action;face=p.face??target.face;}
- const type=a.kind==='rooster'?'walk':act==='walk'?'walk':act==='eat'||act==='graze'?'eat':'rest';const count=a.kind==='hen'&&type==='rest'?2:a.kind==='rabbit'&&type==='walk'?6:4;const i=act==='walk'||act==='eat'||act==='graze'?Math.floor(now/180)%count:act==='rest'?Math.floor(now/1200)%count:0;
+ for(const a of faunaVisible(farm)){let x=a.x,y=a.y,act=a.action,face=a.face;if(lvMotion&&elapsed<4&&a.route.length){const q=Math.min(a.route.length-1,Math.floor(elapsed)),u=elapsed-q,target=a.route[q],t=Math.min(1,Math.max(0,u/.85)),p=lvInterpolate(target.path,t);x=p.x;y=p.y;act=t<1&&target.path.length>1?'walk':target.action;face=p.face??target.face;}
+ if(elapsed>=4&&act==='walk')act='rest';
+ const type=a.kind==='rooster'?'walk':act==='walk'?'walk':act==='eat'||act==='graze'?'eat':'rest';const count=a.kind==='hen'&&type==='rest'?2:a.kind==='rabbit'&&type==='walk'?6:4;const i=a.kind==='rooster'&&act!=='walk'?0:act==='walk'||act==='eat'||act==='graze'?Math.floor(now/180+a.id*.7)%count:0;
  arr.push({y,draw:g=>{g.save();g.fillStyle='#26331b44';g.fillRect(Math.round(x-camera.x-3),Math.round(y-camera.y-1),6,2);g.restore();lvDraw(g,a.kind+'_'+type+'_'+i,x,y,face,a.kind==='rabbit'?Math.max(.45,Math.min(1,.4+a.age/FAUNA.maturity)):1)}})}
  const state=(v,max)=>v<=1e-8?0:v<max*.65?1:2;for(const [key,site,value,max] of [['comedouro',LV_SITES.ration,l.ration.C,LV_CAP.ration],['bebedouro',LV_SITES.water,l.water,LV_CAP.water],['feno',LV_SITES.hay,l.hay.C,LV_CAP.hay],['nest',LV_SITES.nest,0,1]])arr.push({y:site.y,draw:g=>lvDraw(g,key==='nest'?key:key+'_'+state(value,max),site.x,site.y)});return arr;}
 function draw() {
@@ -1590,9 +1606,11 @@ function frame(time){
     const dy=Number(held.has('down'))-Number(held.has('up'))+stickVector.y;
     isRunning=touchRun||keysHeld.has('ShiftLeft')||keysHeld.has('ShiftRight');
     if(work){work.elapsed+=dt;if(work.elapsed>=work.duration)work=null;needsPaint=true}
+    const wasMoving=isMoving;
     isMoving=Boolean((dx||dy)&&move(dx,dy,dt,isRunning));
+    if(wasMoving!==isMoving)needsPaint=true;
     if(needsPaint){draw();needsPaint=false}
-    if(dx||dy||work)schedule();else lastTime=0;
+    if(dx||dy||work||(lvMotion&&performance.now()-lvMotion.start<4000))schedule();else lastTime=0;
 }
 function step(days=1) {
     if(!Number.isInteger(days)||days<1||days>365)throw Error('Intervalo inválido');
@@ -1611,7 +1629,7 @@ function restore(text) {
     farm=decoded.farm;lvMotion=null;player=p;inspected=null;follow();updateGround();
 }
 for(const kind of ['water','hay','ration'])element('lv-'+kind).onclick=()=>{if(work)return;if(Math.hypot(player.x-LV_SITES.ration.x,player.y-LV_SITES.ration.y)>150){notice('Aproxime-se do pátio dos animais.');return}const r=lvRefill(farm,kind);farm=r.farm;notice(r.message);updateGround()};
-setInterval(()=>{if(!document.hidden)schedule()},100);
+setInterval(()=>{if(!document.hidden)schedule()},50);
 element('next').onclick=()=>{if(!work)step()};
 element('run').onclick=()=>{touchRun=!touchRun;element('run').setAttribute('aria-pressed',String(touchRun));schedule()};
 element('auto').onclick=()=>setAuto(autoTimer===null);
@@ -1722,9 +1740,11 @@ element('collect').onclick=()=>{
 };
 window.Continental={
     snapshot:()=>structuredClone({world:farm.world,farm,player,camera,season:seasonNames[season],action:work?.kind??(isMoving?(isRunning?'run':'walk'):'idle')}),
-    step,move,aquaticReport:()=>aqReport(farm.aquatic),predationReport:()=>pxReport(farm),forestReport:()=>fwReport(farm),reproductionReport:()=>rpReport(farm),decompositionReport:()=>dcReport(farm),livestockReport:()=>lvReport(farm.livestock),artMode:()=>newArt?'new':'original'
+    step,move,heroDiagnostics:()=>({...heroDiagnostics,ready:[...heroImages.values()].filter(i=>i.naturalWidth>0).length,total:Object.keys(HERO.images).length}),aquaticReport:()=>aqReport(farm.aquatic),predationReport:()=>pxReport(farm),forestReport:()=>fwReport(farm),reproductionReport:()=>rpReport(farm),decompositionReport:()=>dcReport(farm),livestockReport:()=>lvReport(farm.livestock),artMode:()=>newArt?'new':'original'
 };
 scenery.onload=schedule;scenery.src=NEW_SCENE;
+// Preload original frames; preserve atlas and pivots.
+for(const id of Object.keys(HERO.images))heroImage(id);
 element('visual').onclick=()=>{if(work)return;const previous=newArt;newArt=!newArt;if(blocked(player.x,player.y)||faunaVisible(farm).some(a=>a.alive!==false&&blocked(a.x,a.y))||farm.forest.animals.some(a=>blocked(a.x,a.y))||(farm.predation.fox.alive&&blocked(farm.predation.fox.x,farm.predation.fox.y))){newArt=previous;notice('Afaste-se da construção antes de trocar a arte.');return}lvMotion=null;scenery.src=newArt?NEW_SCENE:SCENE_IMAGE;element('visual').textContent=newArt?'Arte nova':'Arte anterior';element('visual').setAttribute('aria-pressed',String(newArt));schedule()};
 new ResizeObserver(resizeField).observe(fieldCanvas);
 for(const name of ['farm','animals','map','journal'])element('tab-'+name).onclick=()=>setFieldTab(name);
