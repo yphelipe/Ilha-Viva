@@ -244,3 +244,6 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 
 ## Diretriz complementar | pipeline de arte e aprendizagem
 Produzir sprites em paralelo ao roteiro Godot, por lotes ligados a gameplay. Auditar, recuperar Gemini acessível, preservar aprovados, usar ferramentas gratuitas disponíveis, controlar custos e não comprar PixelLab sem autorização. Integrar e validar em Godot; revisão humana e Android físico continuam obrigatórios. Skill canônica `.agents/skills/pipeline-producao-sprites/SKILL.md` e missão [[MISSAO_CLAUDE_ARTE_SKILLS]]. Cada agente mantém skills pertinentes com aprendizados comprovados, evidência, procedimento e limites, sem duplicar longos históricos. Esta proposta é documental, sem novos sprites, build ou testes; integrar após a missão Claude corrente.
+
+## CP-38 | Planejamento de abertura M06
+Retomar por [[docs/ABERTURA_PROPRIEDADE_M06]] e [[docs/checkpoints/CP-2026-12-01-38]]. Branch `planejamento/m06-propriedade-abandonada`, base M05 `badf4b3`. Decisão: compra de lote degradado na floresta, recuperação e evolução. Não enviar missão antes de fechar planejamento. A branch do Claude permanece intacta.
