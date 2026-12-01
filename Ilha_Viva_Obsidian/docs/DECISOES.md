@@ -157,3 +157,7 @@ Aprovado: jogo sem final obrigatório, história opcional, continuidade livre e 
 
 ## CP-48 | Divisão de trabalho
 Usuário definiu ChatGPT como direção, pesquisa, planejamento, documentação, auditoria e apoio auxiliar; Claude Code responsável por criação de artes PixelLab/MCP, implementação Godot, integração e builds/testes. Evitar código paralelo descartável e gastos por este ambiente. M07 é planejamento futuro, não substitui missão M06 CP-44.
+
+
+## CP-49 | Escala e biodiversidade
+Usuário aprovou mapa gigante e muitos animais, permitindo espécies de outras regiões se compatíveis. Apalaches são ponto de partida do continente fictício, não fronteira do jogo. Tamanho físico e elenco final pendentes; novas artes não autorizadas nesta revisão.
