@@ -67,6 +67,12 @@ STATUS = {  # grupo -> (pasta, ids do ledger, decisão, nota)
  "furniture/chest": ("furniture", ["chest_v1"], "candidata ativa (interior da casa)", "baú reforçado; footprint 0,8 x 0,55 m"),
  "furniture/stove": ("furniture", ["stove_v1"], "candidata ativa (interior da casa)", "fogão a lenha; footprint 0,7 x 0,7 m"),
  "furniture/trough": ("furniture", ["trough_v1"], "candidata", "cocho (P2)"),
+ "hats/straw": ("hats/straw", ["hat_straw_south", "hat_straw_east", "hat_straw_north"], "em uso (candidata ativa)", "chapéu de palha: edição da base masculina; camada extraída por diferença e ancorada à cabeça por quadro; feltro é variante recolorida (sem geração)"),
+ "hats/cap": ("hats/cap", ["hat_cap_south", "hat_cap_east", "hat_cap_north"], "em uso (candidata ativa)", "boné: 3 vistas (a vista leste foi cobrada 0 e a norte 2; saldo conciliado)"),
+ "tecidos/xadrez": ("tecidos", ["tecido_xadrez", "tecido_xadrez_v2"], "em uso (candidata ativa)", "textura xadrez aplicada por máscara de material; a 1ª resposta foi perdida por falha do leitor (1 geração gasta sem arte, registrada no ledger)"),
+ "tecidos/jeans": ("tecidos", ["tecido_jeans"], "em uso (candidata ativa)", "textura jeans aplicada por máscara (contraste reduzido no jogo)"),
+ "hair/fade": ("hair/fade", ["hat_fade_south", "hat_fade_east", "hat_fade_north", "hat_fade_north_r2"], "em uso (candidata ativa)", "degradê curto masculino: a 1ª vista norte saiu de frente (rejeitada, 1 geração), a 2ª tentativa ('visto por trás') foi aceita; teto de 122 atingido"),
+ "hair/raspado": ("hair/raspado", ["hat_buzz_south", "hat_buzz_east", "hat_buzz_north"], "em uso (candidata ativa)", "penteado raspado masculino: edição da base; camada de cabeça que substitui a cabeça do corpo; ids do ledger usam o prefixo 'hat_buzz' (nome de trabalho)"),
 }
 led = {e["id"]: e for e in L["entries"]}
 assets = []
@@ -88,9 +94,9 @@ man = {"schema": 1, "balance_generations": gens, "plan_total": total, "pilot_spe
 (ART / "MANIFESTO.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
 md = ["# Relatório de consumo PixelLab — M06 (piloto)", "", "> Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).", "",
       f"Saldo real consultado em `GET /v2/balance`: **{gens:.0f}** gerações restantes de {total:.0f} (ciclo Tier 1).",
-      f"Gasto do piloto: **{spent:.0f}** de 106 gerações. Tetos do piloto (total 106): fauna 62 (congelada) / protagonistas 35 / construções 3 / móveis e objetos 6 (protagonistas: +14 gerações autorizadas pelo usuário em 2026-12-01, exclusivamente para os dois corpos; lote de 400 fechado). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).", "",
+      f"Gasto do piloto: **{spent:.0f}** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).", "",
       "| Categoria | Gasto | Teto piloto |", "|---|---|---|"]
-caps = {"fauna": 62, "characters": 35, "buildings": 3, "furniture_objects": 6}
+caps = {"fauna": 62, "characters": 51, "buildings": 3, "furniture_objects": 6}
 for k, v in by_cat.items():
     md.append(f"| {k} | {v:.0f} | {caps.get(k, '-')} |")
 md += ["", "## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)", "",

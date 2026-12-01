@@ -451,12 +451,14 @@ static func run_protagonistas(world: Node2D,folder: String) -> bool:
 	_set_time(world,11.0*60.0)
 	var cam: Camera2D=world.get_viewport().get_camera_2d()
 	var z0: Vector2=cam.zoom
-	for combo in [["M2","fazendeiro"],["F2","fazendeiro"],["M2","trabalhador_rural"],["F2","rural_alternativo"],["M2","original"],["F2","original"],["M2","fazendeiro","cabelo_raspado"],["M2","trabalhador_rural","cabelo_raspado","nenhum"],["M1","original","cabelo_raspado","feltro"]]:
+	for combo in [["M2","fazendeiro"],["F2","fazendeiro"],["M2","trabalhador_rural"],["F2","rural_alternativo"],["M2","original"],["F2","original"],["M2","fazendeiro","cabelo_raspado"],["M2","trabalhador_rural","cabelo_degrade","nenhum","cabelo_4"],["M1","original","cabelo_degrade","feltro","cabelo_2"],["M3","fazendeiro","cabelo_degrade","palha","cabelo_5"]]:
 		var prof: Dictionary=Appearance.from_preset(combo[0],combo[1])
 		if combo.size()>2:
 			prof.hair_id=combo[2]
 		if combo.size()>3:
 			prof.hat_id=combo[3]
+		if combo.size()>4:
+			prof.hair_palette_id=combo[4]
 		world.sim.state.appearance=prof
 		world.apply_appearance()
 		for dname in ["down","right","up"]:

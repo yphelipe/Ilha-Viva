@@ -6,11 +6,11 @@ import pixellab_client as P
 from PIL import Image
 hid,desc,views=sys.argv[1],sys.argv[2],sys.argv[3].split(',')
 src=P.ART/"hero"/"base_masc_a"
-out=P.ART/"hats"/hid; out.mkdir(parents=True,exist_ok=True)
+out=P.ART/(sys.argv[4] if len(sys.argv)>4 else "hats")/hid; out.mkdir(parents=True,exist_ok=True)
 for v in views:
     if (out/f"{v}.png").exists(): continue
     body={"image":P.b64(src/f"{v}.png"),"description":desc,"no_background":True,"seed":3100}
-    ok,r,e=P.paid(f"hat_{hid}_{v}","characters","pilot",1,"/edit-image-pixen",body,note=f"chapeu {hid} vista {v} (edição da base masculina)")
+    ok,r,e=P.paid(f"hat_{hid}_{v}_r2","characters","pilot",1,"/edit-image-pixen",body,note=f"chapeu {hid} vista {v} (edição da base masculina)")
     if not ok: print("falhou",v,json.dumps(r)[:200]); continue
     lr=r.get("last_response") or {}
     img=lr.get("image") or (lr.get("images") or [None])[0]

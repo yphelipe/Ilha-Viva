@@ -495,10 +495,11 @@
   },
   {
    "id": "cabelo_degrade",
-   "rotulo": "Curto degradê",
-   "status": "pendente_arte",
+   "rotulo": "Degradê curto",
+   "status": "gerado",
    "sexo": "masc",
-   "custo_estimado": 3
+   "camada": "fade",
+   "origem": "PixelLab (edição da base masculina, 3 vistas; norte exigiu 2ª tentativa; oeste espelha leste)"
   },
   {
    "id": "cabelo_careca",

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1883.0,
- "balance_verified_at": "2026-12-01T22:17:19.924849+00:00",
+ "balance_verified": 1879.0,
+ "balance_verified_at": "2026-12-01T22:36:38.631431+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -1737,6 +1737,82 @@
    ],
    "actual": 1.0,
    "balance_after": 1882.0
+  },
+  {
+   "id": "hat_fade_south",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "chapeu fade vista south (edição da base masculina)",
+   "balance_before": 1882.0,
+   "created": "2026-12-01T22:35:30.837549+00:00",
+   "job_id": "1a6c366d-f8ba-4c91-a267-c4b06f367ff7",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1881.0
+  },
+  {
+   "id": "hat_fade_east",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "chapeu fade vista east (edição da base masculina)",
+   "balance_before": 1881.0,
+   "created": "2026-12-01T22:35:48.030080+00:00",
+   "job_id": "f03d661b-2307-4709-9984-34671c166346",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1880.0
+  },
+  {
+   "id": "hat_fade_north",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "chapeu fade vista north (edição da base masculina)",
+   "balance_before": 1880.0,
+   "created": "2026-12-01T22:36:05.386192+00:00",
+   "job_id": "057bc5fe-8920-4b7f-8249-ca71a6d15867",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1879.0
+  },
+  {
+   "id": "hat_fade_north_r2",
+   "phase": "pilot",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "chapeu fade vista north (edição da base masculina)",
+   "balance_before": 1879.0,
+   "created": "2026-12-01T22:36:38.631431+00:00",
+   "job_id": "f26eee41-1357-46b3-893b-ba55520ed258",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1878.0
   }
  ]
 }

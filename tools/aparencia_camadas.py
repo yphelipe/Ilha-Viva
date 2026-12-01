@@ -140,7 +140,9 @@ def build():
                         import colorsys
                         h, sat, val = colorsys.rgb_to_hsv(r, g, b)
                         if 5 <= h * 360 <= 34 and val > 0.72 and 0.2 <= sat <= 0.72:
-                            mk[y, x] = 1
+                            mk[y, x] = 1          # pele (recolorível)
+                        elif 8 <= h * 360 <= 45 and sat >= 0.3 and 0.2 <= val <= 0.72:
+                            mk[y, x] = 2          # cabelo (paleta de cabelo vale também nos penteados novos)
             Image.fromarray((mk * 40).astype("uint8"), "L").save(lay_dir / f"hair_{hd.name}_{v}_m.png")
             entry["sprites"][v] = {"file": f"hero_layers/hair_{hd.name}_{v}.png", "mask": f"hero_layers/hair_{hd.name}_{v}_m.png", "w": crop.width, "h": crop.height, "x0": bb[0], "y0": bb[1]}
         body = ha["bodies"]["masc"]

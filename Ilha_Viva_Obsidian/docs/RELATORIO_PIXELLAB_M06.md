@@ -2,15 +2,15 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1894** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **106** de 106 gerações. Tetos do piloto (total 106): fauna 62 (congelada) / protagonistas 35 / construções 3 / móveis e objetos 6 (protagonistas: +14 gerações autorizadas pelo usuário em 2026-12-01, exclusivamente para os dois corpos; lote de 400 fechado). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
+Saldo real consultado em `GET /v2/balance`: **1878** gerações restantes de 2000 (ciclo Tier 1).
+Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
 | fauna | 62 | 62 |
 | buildings | 3 | 3 |
 | furniture_objects | 6 | 6 |
-| characters | 35 | 35 |
+| characters | 51 | 51 |
 
 ## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
 
@@ -91,6 +91,12 @@ Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_
 | furniture/chest | candidata ativa (interior da casa) | 1 | baú reforçado; footprint 0,8 x 0,55 m |
 | furniture/stove | candidata ativa (interior da casa) | 1 | fogão a lenha; footprint 0,7 x 0,7 m |
 | furniture/trough | candidata | 1 | cocho (P2) |
+| hats/straw | em uso (candidata ativa) | 3 | chapéu de palha: edição da base masculina; camada extraída por diferença e ancorada à cabeça por quadro; feltro é variante recolorida (sem geração) |
+| hats/cap | em uso (candidata ativa) | 3 | boné: 3 vistas (a vista leste foi cobrada 0 e a norte 2; saldo conciliado) |
+| tecidos/xadrez | em uso (candidata ativa) | 2 | textura xadrez aplicada por máscara de material; a 1ª resposta foi perdida por falha do leitor (1 geração gasta sem arte, registrada no ledger) |
+| tecidos/jeans | em uso (candidata ativa) | 1 | textura jeans aplicada por máscara (contraste reduzido no jogo) |
+| hair/fade | em uso (candidata ativa) | 4 | degradê curto masculino: a 1ª vista norte saiu de frente (rejeitada, 1 geração), a 2ª tentativa ('visto por trás') foi aceita; teto de 122 atingido |
+| hair/raspado | em uso (candidata ativa) | 3 | penteado raspado masculino: edição da base; camada de cabeça que substitui a cabeça do corpo; ids do ledger usam o prefixo 'hat_buzz' (nome de trabalho) |
 
 Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/MANIFESTO.json` e `godot/design/pixellab_ledger.json`. Nenhuma URL efêmera, token ou credencial é gravada.
 
