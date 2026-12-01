@@ -1,25 +1,75 @@
 {
  "fox": {
+  "post": {
+   "walk_e": {
+    "src": "v3a_cat_walk8",
+    "scale": 0.6,
+    "dirs": [
+     "east"
+    ],
+    "mirror_west": true,
+    "blue_to": [
+     43,
+     27,
+     22
+    ]
+   },
+   "run_e": {
+    "src": "v3a_cat_run8",
+    "scale": 0.6,
+    "dirs": [
+     "east"
+    ],
+    "mirror_west": true,
+    "blue_to": [
+     43,
+     27,
+     22
+    ],
+    "palette_from": "v3a_cat_walk8"
+   },
+   "idle_e": {
+    "src": "v3a_cat_idle",
+    "scale": 0.6,
+    "dirs": [
+     "east"
+    ],
+    "mirror_west": true,
+    "blue_to": [
+     43,
+     27,
+     22
+    ],
+    "palette_from": "v3a_cat_walk8"
+   },
+   "walk_s": {
+    "src": "v3a_cat_walk_south",
+    "scale": 0.6,
+    "dirs": [
+     "south"
+    ],
+    "drop_first": true,
+    "palette_from": "v3a_cat_walk8"
+   }
+  },
   "gaits": {
    "walk": {
-    "east": "walk8",
-    "west": "walk8",
-    "north": "walk8",
-    "south": "walk_south_pm"
+    "east": "_post/walk_e",
+    "west": "_post/walk_e",
+    "south": "_post/walk_s"
    },
-   "run": "run8"
+   "run": {
+    "east": "_post/run_e",
+    "west": "_post/run_e"
+   }
   },
-  "idle": "idle",
-  "clips_map": {},
+  "idle": "_post/idle_e",
   "dirs_ok": [
    "east",
    "west",
-   "south",
-   "north"
+   "south"
   ],
-  "drop_first": [
-   "walk"
-  ]
+  "clips_map": {}
  },
  "cow": {
   "gaits": {

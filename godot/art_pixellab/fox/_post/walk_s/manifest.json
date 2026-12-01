@@ -1,0 +1,15 @@
+{
+ "source": "fox/v3a_cat_walk_south",
+ "scale": 0.6,
+ "mirror_west": false,
+ "files": {
+  "south_00.png": "0e244f38bf99e38ad760a29577bf51b39a199021637a837af0fa1089891adf20",
+  "south_01.png": "ecb4185a6a602e5d34cd037cbd21769d87d4b71d0ac6fb7446cc196bacd69ad7",
+  "south_02.png": "ba9328d63cdadb300647f92776b7e89ba975b7aa480e53287a2f126579149b93",
+  "south_03.png": "d764e2c049b416615ab798998ffddd32fb0cec6508db6d3644a3f89163e4ccae",
+  "south_04.png": "43f8ba3f69f3d4da440a8e6ec6896376bc399c504f512a88e2bcc987094d6eac",
+  "south_05.png": "0e66bb8c7e1e718993037c8e033e801602bb94ced462b15ae7d7ec403fd6fc55",
+  "south_06.png": "6f4a20a282bcaafe2d27dc4c945cc4a8abfa56a0a6665d448db7d6b1d12f120a",
+  "south_07.png": "61a463621f919ed82f650982d4accfb2c60b39478869a6ce4d1f38cfa3fdd0de"
+ }
+}

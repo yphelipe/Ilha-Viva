@@ -1,0 +1,44 @@
+{
+ "east": [
+  {
+   "file": "east_00.png",
+   "sha256": "0732444343db4854d3b9bbb0efc97a44a07cf513e37b2d2a231b110996d184f7",
+   "width": 44
+  },
+  {
+   "file": "east_01.png",
+   "sha256": "b0d269ebe3f73d8622338d6c3c0efbae605f50efd8f09c0a8c95b03d20cc8e9d",
+   "width": 44
+  },
+  {
+   "file": "east_02.png",
+   "sha256": "30e115b9ec2ca291183d8109253c3935b6853af6d770ca3eb51f055864fdefde",
+   "width": 44
+  },
+  {
+   "file": "east_03.png",
+   "sha256": "ae4aba91a60b56f9a7c0a59dc1af5a12c4012460e07d8c6fc82ea1906180c365",
+   "width": 44
+  },
+  {
+   "file": "east_04.png",
+   "sha256": "13410340c0210dd351f6e9b93e287121fdd9dd1e6bc777af75e72ea983a4a66a",
+   "width": 44
+  },
+  {
+   "file": "east_05.png",
+   "sha256": "087c2ec45196e45ea97e0d45ac34ace53e464fa082e2468d1a9a8878e2d52d36",
+   "width": 44
+  },
+  {
+   "file": "east_06.png",
+   "sha256": "69d3b5805302a099161c4714d8d301c983b4bb197175158f9183d4d48b8879b5",
+   "width": 44
+  },
+  {
+   "file": "east_07.png",
+   "sha256": "6288325dac42a0684d2c7c0bd0ae36a324250fa2ae072b61ba16efffdcd9e8a8",
+   "width": 44
+  }
+ ]
+}

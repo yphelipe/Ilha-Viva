@@ -4,6 +4,8 @@
   pixellab : candidate art from godot/art_pixellab (E/W/S/N where approved for use), same calibration
 The procedural M05 rig stays in animal_rig.json as non-definitive art.
 Run after tools/import_campo20_godot.py and tools/animal_rig.py:  python tools/animal_sets.py"""
+import sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
 import json, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -140,8 +142,13 @@ def approved():
 
 
 def pixellab(cfg):
+    import pixellab_post as post
     sp = {}
     for kind, c in cfg.items():
+        # derived sets: {"post": {name: {src, scale, dirs, mirror_west, drop_first, blue_to}}}; resolved before globbing
+        for name, o in c.get("post", {}).items():
+            post.process(kind, o["src"], name, o.get("scale", 1.0), tuple(o.get("dirs", ["east"])), o.get("mirror_west", False),
+                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"))
         gaits, clips = {}, {}
         for g, adir in c["gaits"].items():
             gaits[g] = {}
@@ -181,6 +188,8 @@ if __name__ == "__main__":
     print("approved:", {k: (v["gaits"]["walk"]["D"], v["gaits"]["walk"]["N"]) for k, v in a["species"].items()})
     cfgp = ART / "pixellab_sets.json"
     if cfgp.exists():
+        prom = ART / "promoted.json"
+        (DATA / "art_promoted.json").write_text(prom.read_text() if prom.exists() else "{}")
         _cfg = json.loads(cfgp.read_text())
         CFG_OVERRIDE.update(_cfg)
         p = build_set("pixellab", pixellab(_cfg))

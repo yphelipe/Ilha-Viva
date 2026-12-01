@@ -1,0 +1,75 @@
+"""Deterministic post-step for PixelLab frames (documented, no drawing): premultiplied box downscale to scene scale,
+palette snap to the sprite's own most frequent colours, optional remap of off-model hues, optional horizontal mirror.
+Output goes to godot/art_pixellab/<kind>/_post/<name>/ and is what animal_sets.py consumes."""
+import hashlib, json, shutil
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+ART = Path(__file__).resolve().parents[1] / "godot/art_pixellab"
+
+
+def _palette(files, n=24):
+    cols = {}
+    for f in files:
+        a = np.array(Image.open(f).convert("RGBA")).reshape(-1, 4)
+        for p in a[a[:, 3] > 127]:
+            cols[tuple(int(x) for x in p[:3])] = cols.get(tuple(int(x) for x in p[:3]), 0) + 1
+    return [c for c, _ in sorted(cols.items(), key=lambda x: -x[1])[:n]]
+
+
+def _shrink(im, f, pal):
+    im = im.convert("RGBA")
+    w, h = im.size
+    nw, nh = max(1, round(w * f)), max(1, round(h * f))
+    arr = np.array(im).astype(float)
+    a = arr[..., 3:4] / 255.0
+    pm = np.concatenate([arr[..., :3] * a, arr[..., 3:]], axis=2)
+    q = np.array(Image.fromarray(pm.astype("uint8"), "RGBA").resize((nw, nh), Image.BOX)).astype(float)
+    al = q[..., 3:4]
+    rgb = np.where(al > 0, q[..., :3] / np.maximum(al / 255.0, 1e-3), 0)
+    p = np.array(pal, dtype=float)
+    idx = ((rgb[:, :, None, :] - p[None, None, :, :]) ** 2).sum(-1).argmin(-1)
+    out = np.zeros((nh, nw, 4), dtype="uint8")
+    out[..., :3] = p[idx]
+    out[..., 3] = np.where(al[..., 0] > 110, 255, 0)
+    return Image.fromarray(out, "RGBA")
+
+
+def _remap_blue(im, to):
+    a = np.array(im)
+    m = (a[..., 3] > 0) & (a[..., 2].astype(int) > a[..., 0].astype(int) + 18) & (a[..., 2].astype(int) > a[..., 1].astype(int) + 8)
+    a[m, :3] = to
+    return Image.fromarray(a, "RGBA")
+
+
+def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None):
+    src = ART / kind / src_sub
+    dst = ART / kind / "_post" / name
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    pal_files = sorted((ART / kind / (palette_from or src_sub)).glob("east_*.png")) or sorted(src.glob("*_*.png"))
+    pal = _palette(pal_files)
+    if blue_to:
+        pal = [c for c in pal if not (c[2] > c[0] + 18 and c[2] > c[1] + 8)]
+        pal.append(tuple(blue_to))
+    man = {"source": f"{kind}/{src_sub}", "scale": scale, "mirror_west": mirror_west, "files": {}}
+    for d in dirs:
+        fs = sorted(src.glob(f"{d}_*.png"))
+        if drop_first and len(fs) > 8:
+            fs = fs[1:]
+        for i, f in enumerate(fs):
+            im = Image.open(f).convert("RGBA")
+            if blue_to:
+                im = _remap_blue(im, blue_to)
+            im = _shrink(im, scale, pal) if scale != 1.0 else im
+            p = dst / f"{d}_{i:02}.png"
+            im.save(p)
+            man["files"][p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+            if d == "east" and mirror_west:
+                pw = dst / f"west_{i:02}.png"
+                im.transpose(Image.FLIP_LEFT_RIGHT).save(pw)
+                man["files"][pw.name] = hashlib.sha256(pw.read_bytes()).hexdigest()
+    (dst / "manifest.json").write_text(json.dumps(man, indent=1))
+    return f"_post/{name}"

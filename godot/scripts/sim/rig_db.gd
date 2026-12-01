@@ -31,8 +31,34 @@ static func load_set(name: String) -> Dictionary:
 static func ensure() -> void:
 	load_set("approved")
 
+## Species promoted to PixelLab art after passing the quality gate (godot/art_pixellab/promoted.json
+## -> data/art_promoted.json). An explicit --art=/override always wins (used for comparisons and tests).
+static var promoted: Dictionary={}
+static var promoted_loaded: bool=false
+
+static func promoted_set(kind: String) -> String:
+	if not promoted_loaded:
+		promoted_loaded=true
+		if FileAccess.file_exists("res://data/art_promoted.json"):
+			var p=JSON.parse_string(FileAccess.get_file_as_string("res://data/art_promoted.json"))
+			if p is Dictionary:
+				promoted=p
+	return str(promoted.get(kind,"approved"))
+
+static func explicit_set() -> String:
+	if override_set!="":
+		return override_set
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--art="):
+			return arg.trim_prefix("--art=")
+	return ""
+
 static func set_for(kind: String) -> String:
-	var w=wanted()
+	var w=explicit_set()
+	if w=="":
+		w=promoted_set(kind)
+		if w=="approved":
+			w=str(ProjectSettings.get_setting("ilhaviva/animal_art","approved"))
 	if w!="approved" and load_set(w).species.has(kind):
 		return w
 	return "approved"

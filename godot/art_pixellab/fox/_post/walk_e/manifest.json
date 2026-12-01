@@ -1,0 +1,23 @@
+{
+ "source": "fox/v3a_cat_walk8",
+ "scale": 0.6,
+ "mirror_west": true,
+ "files": {
+  "east_00.png": "439ab870db97974e5537cf469f4434ac16875d90d60051f773928eef24c16ce9",
+  "west_00.png": "4c0f109593a68bb8b5a6ec4d199e1ce5a0ec5e8f97d26b01f6146c6b0d0edf50",
+  "east_01.png": "d230e80e888efcd16d364ac5d107807a56fc1daa791a70b5e02061c826b4e7d4",
+  "west_01.png": "f731cf38ff9b1da6a0e020d383bcd31f6f650bae7a284a9869d984ae19ae7640",
+  "east_02.png": "9b62ccb4b1bcd7b83841d3715ba34c06af3ec5d98ac8c2e90361fda69880f67e",
+  "west_02.png": "faca080d390d668cd2b4f0788f113b37a0da7cd1b43633a775f1eaff06882af2",
+  "east_03.png": "f8e577c7d3b93cb8c6ea789230cff758a3c51cc737423f8d446f630e9bc78986",
+  "west_03.png": "81664170c8c8dea6aad324fc37bee727cbb6378b1c088cd761b99f9256f41b7b",
+  "east_04.png": "768720674c8daff5e98548e402aa0fb75a31dbdf8e2b0087a98be33dcbdc0bbd",
+  "west_04.png": "51957b88f7dd506f36b735d892ac27c222ad7ccab99791cc9fcc968b08e3ff7f",
+  "east_05.png": "cc59075c3fa8d2206f4f74d134031e802563fbc29600f00cf29823a0ba7d5bf7",
+  "west_05.png": "4fedbd441228b177e66579ba189eac4ca7d64c3d8d76606d2b8ed1be23f96595",
+  "east_06.png": "9cd0e4019550fc89868b359cbddc3a966068ec9581a7809dc161e920b62600d6",
+  "west_06.png": "8da8cb7a2f1e92ac7ddb15111a6682e4585b31e5caed0be1bbb9935d1a325599",
+  "east_07.png": "892593d0afedf3ba1f1620fccfb05094d3e7d42c104c1fd92f1a6c31a9800ebe",
+  "west_07.png": "180c8b446ebb40a75df40b2193e9bcd3d4333ce2255e35b350411c0547aa5c0a"
+ }
+}
