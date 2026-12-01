@@ -149,3 +149,7 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 
 ## CP-38 | 01/12/2026
 Aprovado pelo usuário: protagonista compra lote barato, degradado e parcialmente abandonado na floresta fictícia dos EUA e melhora progressivamente. Aprovada continuidade de planejamento e registro persistente. Propostas ainda ajustáveis (saldo, calendário, preços, upgrades, mapa e sequência): [[ABERTURA_PROPRIEDADE_M06]]. Rejeitada qualidade artística procedural M05; recuperar arte anterior sem perder evolução biomecânica/ecológica; PixelLab ainda não contratada nem autorizada para gastos.
+
+
+## CP-42 | 01/12/2026
+Aprovado: jogo sem final obrigatório, história opcional, continuidade livre e futuras atualizações com novos conteúdos/moradores. Não confundir com mapa literalmente infinito. Quantidade de moradores no lançamento, sítios vizinhos, família, envelhecimento humano e sucessão ainda em aberto. Ver [[SANDBOX_PERMANENTE_EXPANSOES]].
