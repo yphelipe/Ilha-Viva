@@ -303,3 +303,7 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## CP-52 | Protagonista personalizável (proposta)
 [[docs/PERSONALIZACAO_PROTAGONISTA]]: três presets masculinos e três femininos, editor modular candidato, narrativa comum com variações, arte final 100% PixelLab inclusive protagonista. Não gerar seis conjuntos completos antes de medir custo/validar base. Claude segue execução; sem alteração de runtime.
+
+
+## CP-53 | Pesquisa de referências
+[[docs/REFERENCIAS_FARMING_SOBREVIVENCIA]]: análise de Stardew Valley, Vintage Story, The Long Dark, Project Zomboid, Eco, Roots of Pacha, Story of Seasons, Medieval Dynasty, Don't Starve, UnReal World e Dinkum. Princípios adaptáveis, fontes e backlog; nenhuma autorização de gasto. M06 continua em execução pelo Claude.
