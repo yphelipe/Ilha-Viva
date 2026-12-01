@@ -251,3 +251,7 @@ Retomar por [[docs/ABERTURA_PROPRIEDADE_M06]] e [[docs/checkpoints/CP-2026-12-01
 
 ## CP-39 | Autonomia e orçamento artístico
 [[docs/ESCOPO_SOCIAL_E_ORCAMENTO_ARTE]] registra orçamento hipotético de 2000 gerações, mundo autônomo e decisões sociais pendentes (moradores, sítios, família). Não assumir comunidade aprovada nem gastar créditos. Retomar CP-38 e CP-39 juntos.
+
+
+## CP-40 | PixelLab contratada
+Retomar por [[docs/PIXELLAB_PIPELINE_M06]] e `godot/design/pixellab_catalog_m06.json`. Usuário informou 2000 gerações/mês e MCP no Claude; saldo não verificado. Piloto máximo 100, lote 1 condicional máximo 400 adicionais, 1500 retidas. Nenhuma geração nesta etapa. CP-38/39 seguem vigentes exceto status de contratação.
