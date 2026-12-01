@@ -29,6 +29,7 @@ const STOP_HOLD := 0.09          # s without travel before dropping to the idle 
 var assets_ok: bool = true
 var running: bool = false
 var frozen: bool = false
+var cinematic: bool = false      # a cutscene drives position/visuals: the physics step does nothing
 var speed_scale: float = 1.0
 
 func _ready() -> void:
@@ -122,6 +123,8 @@ func reload_art(new_atlas: Dictionary,new_images: Dictionary) -> void:
 		_set_frame(anim,frame_at(atlas[anim][dir],phase))
 
 func _physics_process(delta: float) -> void:
+	if cinematic:
+		return
 	var input = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	var wasd = Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
 	input = (input+wasd).limit_length(1.0)

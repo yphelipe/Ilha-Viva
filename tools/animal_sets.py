@@ -209,3 +209,5 @@ if __name__ == "__main__":
     bases_anim_sets.build()
     import interiores_sets
     interiores_sets.build()
+    import aparencia_camadas
+    aparencia_camadas.build()

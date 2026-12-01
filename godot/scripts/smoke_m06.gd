@@ -78,6 +78,65 @@ static func interior_checks(w) -> String:
 	print("M06_INTERIOR ",JSON.stringify({"celulas_alcancaveis":seen.size(),"itens":lay.items.size(),"porta_px":snappedf(da.distance_to(db),0.1),"acordar_livre":true}))
 	return ""
 
+## Runs the pilot cutscene twice on the live scene (full + skipped) and verifies the contract. Returns "" when everything holds.
+static func cutscene_checks(w) -> String:
+	const Cut=preload("res://scripts/sim/cutscenes.gd")
+	var tree=w.get_tree()
+	w.cutscene_speed=40.0
+	var cam0=w.get_viewport().get_camera_2d()
+	var money0: int=int(w.sim.state.farm.campaign.money)
+	var id: String="chegada_propriedade"
+	if Cut.status(w.sim.state,id)!="nao_vista":
+		return "estado inicial já tem a cena"
+	var r=w.start_cutscene(id)
+	if r==null:
+		return "não iniciou"
+	if not (w.hero.cinematic and w.hero.frozen):
+		return "herói não ficou sob controle da cena"
+	if w.start_cutscene(id)!=null:
+		return "duas cutscenes ao mesmo tempo"
+	await r.finished
+	if w.hero.cinematic or w.hero.frozen or w.hero.acting:
+		return "controle não devolvido ao fim"
+	if w.get_viewport().get_camera_2d()!=cam0 or not w.ui_layer.visible:
+		return "câmera/UI não restauradas ao fim"
+	if r.ended_skipped:
+		return "terminou como pulada sem pedir"
+	if Cut.status(w.sim.state,id)!="vista" or not Cut.has_flag(w.sim.state,"chegada_assistida") or not Cut.has_flag(w.sim.state,"propriedade_conhecida"):
+		return "estado/flags não persistidos"
+	var door: Vector2=r.points()["casa_porta"]
+	if w.hero.position.distance_to(door)>2.0:
+		return "herói não chegou ao ponto final (%.1f px)" % w.hero.position.distance_to(door)
+	if not r.events_emitted.has("chegada_concluida") or not r.log.has("camera") or not r.log.has("dialogo") or not r.log.has("expressao") or not r.log.has("luz"):
+		return "passos esperados não executados: "+str(r.log)
+	if not r.sounds_pending.is_empty():
+		return "som ambiente ausente: "+str(r.sounds_pending)
+	# replay + skip: nothing changes in state, control still returns, hero ends at the final spot
+	w.hero.position=r.points()["inicio"]
+	var r2=w.start_cutscene(id,true)
+	if r2==null:
+		return "replay não iniciou"
+	await tree.create_timer(0.05).timeout
+	r2.skip=true
+	await r2.finished
+	if not r2.ended_skipped or w.hero.cinematic or w.hero.frozen:
+		return "pular não devolveu o controle"
+	if w.hero.position.distance_to(door)>2.0:
+		return "pular não levou o herói ao desfecho"
+	if int(w.sim.state.farm.campaign.money)!=money0 or Cut.status(w.sim.state,id)!="vista":
+		return "replay alterou o estado"
+	# skip right at the start of a brand-new run (state erased): outcome applied once, flags set, no reward duplicated
+	w.sim.state.erase("cutscenes")
+	var r3=w.start_cutscene(id)
+	r3.skip=true
+	await r3.finished
+	if Cut.status(w.sim.state,id)!="pulada" or not Cut.has_flag(w.sim.state,"chegada_assistida"):
+		return "pular no início não aplicou o desfecho"
+	if w.get_viewport().get_camera_2d()!=cam0 or w.hero.cinematic:
+		return "pular no início deixou a câmera/controle presos"
+	w.cutscene_speed=1.0
+	return ""
+
 static func run(w) -> void:
 	var tree=w.get_tree()
 	await tree.physics_frame
@@ -224,6 +283,11 @@ static func run(w) -> void:
 		if not w.hero.visible or w.hero.position.distance_to(Vector2(wk[0],wk[1]))>1.0 or w.sim.day()<=before_day-1:
 			fail(w,44,"dormir: herói não voltou ao ponto livre ao lado da cama")
 			return
+	# 5c. M07 cutscenes on the real scene: full playback, skip, no duplicate effects, control and camera always returned
+	var cerr: String=await cutscene_checks(w)
+	if cerr!="":
+		fail(w,45,"cutscene: "+cerr)
+		return
 	# 6. save/load through the real store
 	var dec=Save.decode(Save.encode(w.sim.state))
 	if not dec.has("state"):

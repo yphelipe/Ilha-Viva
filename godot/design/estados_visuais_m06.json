@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "nota": "Estados visuais das construções orientados a dados. Cada estado define tintura (apoio) e VESTIMENTA de cena (elementos que aparecem/somem: mato, pedras, vigas caídas, caixas, lanternas, flores), em coordenadas relativas à base do prédio (px do mundo). Estado final de arte (paredes/telhado/portas/janelas em PixelLab por estado) continua pendente: ver status_arte e a proposta de lote em PROPOSTA_PROXIMO_LOTE_M07.md. Nada aqui gasta créditos: usa texturas já existentes de world_art.json como provisório explícito.",
+ "estados_derivados": {
+  "casa": {"melhorada": {"quando": ["galinheiro:reparado", "deposito:reparado", "cerca_horta:reparada"]}}
+ },
+ "estruturas": {
+  "galinheiro": {
+   "ruina": {"rotulo": "Em ruína", "tint": [0.62, 0.57, 0.52], "status_arte": "provisorio_props_e_tintura",
+    "vestimenta": [{"tex": "fern_0", "dx": -34, "dy": 4}, {"tex": "tuft_0_1", "dx": 30, "dy": 3}, {"tex": "bush_0", "dx": 38, "dy": 2}, {"tex": "log", "dx": -22, "dy": 10}, {"tex": "rock_1", "dx": 20, "dy": 9}, {"tex": "tuft_0_2", "dx": 0, "dy": 8}]},
+   "reparado": {"rotulo": "Reformado", "tint": [1, 1, 1], "status_arte": "provisorio_props_e_tintura",
+    "vestimenta": [{"tex": "bucket_0", "dx": -30, "dy": 6}, {"tex": "flower_0_0", "dx": 32, "dy": 4}]}
+  },
+  "deposito": {
+   "parcial": {"rotulo": "Parcialmente refeito", "tint": [0.8, 0.75, 0.7], "status_arte": "provisorio_props_e_tintura",
+    "vestimenta": [{"tex": "tuft_0_0", "dx": -30, "dy": 5}, {"tex": "crate", "dx": 28, "dy": 7}, {"tex": "rock_0", "dx": -18, "dy": 10}]},
+   "reparado": {"rotulo": "Em ordem", "tint": [1, 1, 1], "status_arte": "provisorio_props_e_tintura",
+    "vestimenta": [{"tex": "crate", "dx": 28, "dy": 7}, {"tex": "barrel_0", "dx": 38, "dy": 6}, {"tex": "tool_rack", "dx": -30, "dy": 4}]}
+  },
+  "celeiro": {
+   "interditado": {"rotulo": "Interditado", "tint": [0.7, 0.65, 0.6], "status_arte": "provisorio_props_e_tintura",
+    "vestimenta": [{"tex": "bush_0", "dx": -56, "dy": 4}, {"tex": "fern_0", "dx": 54, "dy": 3}, {"tex": "rock_2", "dx": -30, "dy": 11}, {"tex": "tuft_0_3", "dx": 28, "dy": 9}, {"tex": "log", "dx": 40, "dy": 12}]}
+  },
+  "casa": {
+   "habitavel": {"rotulo": "Habitável (simples)", "tint": [1, 1, 1], "status_arte": "arte_original_sem_estado_novo",
+    "vestimenta": [{"tex": "tuft_0_1", "dx": -44, "dy": 6}, {"tex": "rock_0", "dx": 46, "dy": 8}]},
+   "melhorada": {"rotulo": "Melhorada", "tint": [1, 1, 1], "status_arte": "provisorio_props_e_tintura",
+    "vestimenta": [{"tex": "lantern", "dx": -26, "dy": 4}, {"tex": "flower_0_0", "dx": -44, "dy": 6}, {"tex": "flower_0_1", "dx": 44, "dy": 7}, {"tex": "bucket_1", "dx": 30, "dy": 6}]}
+  },
+  "cerca_horta": {
+   "quebrada": {"rotulo": "Cerca quebrada", "status_arte": "provisorio_props_e_tintura",
+    "vestimenta_nos_vaos": [{"tex": "log", "dx": 0, "dy": 4}]},
+   "reparada": {"rotulo": "Cerca reformada", "status_arte": "provisorio_props_e_tintura",
+    "vestimenta_nos_vaos": []}
+  }
+ }
+}

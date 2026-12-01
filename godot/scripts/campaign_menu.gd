@@ -307,7 +307,8 @@ func _look() -> void:
 		vale.apply_appearance()
 		note.text="Aparência salva."
 		draft={}
-		_tab("look"))
+		_tab("look")
+		vale.check_auto_cutscene.call_deferred())
 	_button("Voltar (descartar mudanças)",func(): draft={}; _tab("status"))
 
 # ------------------------------------------------------------------ diary: skills, goals, pending animations
@@ -320,6 +321,13 @@ func _diary() -> void:
 	for g in Progress.GOALS:
 		var done: bool=p.goals.has(g.id)
 		_label("%s %s — %s (prêmio %d moedas)" % ["✔" if done else "○",g.titulo,g.desc,int(g.premio)])
+	_label("Cenas da história (podem ser revistas; rever não dá recompensa):")
+	for cid in vale.Cutscenes.ids():
+		var cd: Dictionary=vale.Cutscenes.get_def(cid)
+		var stt: String=vale.Cutscenes.status(vale.sim.state,cid)
+		var rid: String=cid
+		_button("▶ %s — %s" % [str(cd.titulo),{"nao_vista":"ainda não vista","vista":"vista","pulada":"pulada"}[stt]],func():
+			vale.start_cutscene(rid,stt!="nao_vista"))
 	var miss: Array=[]
 	for id in camps.missing_clips:
 		miss.append("%s (%d vezes)" % [camps.acoes.acoes[id].nome,int(camps.missing_clips[id])])

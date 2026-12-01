@@ -220,6 +220,8 @@ func _ready() -> void:
 				_capture.call_deferred(arg.trim_prefix("--capture-dir="))
 			elif arg=="--video":
 				_video.call_deferred()
+			elif arg=="--video-cutscene":
+				_video_cutscene.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -576,10 +578,12 @@ func _enter_campaign() -> void:
 		menu.toggle(true)
 		menu._tab("look")
 		_say("Crie seu personagem: escolha corpo, conjunto, chapéu e cores. O fazendeiro tradicional é o padrão.")
+	else:
+		check_auto_cutscene.call_deferred()
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene":
 			return true
 	return false
 
@@ -918,6 +922,45 @@ func _load() -> void:
 	else:
 		_say(r.error)
 
+const CutRunner=preload("res://scripts/cutscene_runner.gd")
+const Cutscenes=preload("res://scripts/sim/cutscenes.gd")
+var cutscene: Node=null
+var cutscene_speed: float=1.0
+
+func cutscene_ctx() -> Dictionary:
+	var ctx: Dictionary=Cutscenes.ctx_from_state(sim.state)
+	var cal=sim.calendar()
+	ctx.hour=float(cal.hour)+float(cal.min)/60.0
+	ctx.season=int(cal.season)
+	return ctx
+
+## Starts a cutscene (never two at once). Replays never change state/rewards. Returns the runner or null.
+func start_cutscene(id: String,replay: bool=false) -> Node:
+	if cutscene!=null and is_instance_valid(cutscene) and cutscene.running:
+		return null
+	if Cutscenes.get_def(id).is_empty():
+		return null
+	if menu!=null:
+		menu.toggle(false)
+	cutscene=CutRunner.new()
+	cutscene.speed=cutscene_speed
+	add_child(cutscene)
+	cutscene.setup(self)
+	cutscene.finished.connect(func(_id,_sk):
+		if not smoke and not _capture_mode():
+			Save.write(SAVE_PATH,sim.state)
+		cutscene.queue_free.call_deferred())
+	cutscene.play(id,replay)
+	return cutscene
+
+## Automatic trigger by conditions (new game after the creator, loaded saves that qualify). One cutscene at a time.
+func check_auto_cutscene() -> void:
+	if smoke or _capture_mode() or sim==null:
+		return
+	var id: String=Cutscenes.next_auto(sim.state,cutscene_ctx())
+	if id!="":
+		start_cutscene(id)
+
 func _say(text: String) -> void:
 	if message==null:
 		return
@@ -1116,6 +1159,20 @@ func _capture(folder: String) -> void:
 	else:
 		push_error("Capturas falharam")
 		get_tree().quit(23)
+
+## Demo of the pilot cutscene for Movie Maker: godot --write-movie out.avi --fixed-fps 30 -- --campaign --video-cutscene
+func _video_cutscene() -> void:
+	Capture._set_time(self,8.5*60.0)
+	Capture._pause(self,true)
+	await get_tree().create_timer(0.5).timeout
+	var r=start_cutscene("chegada_propriedade")
+	var info: Dictionary={"passos":0,"pulada":false}
+	if r!=null:
+		await r.finished
+		info={"passos":r.log.size(),"pulada":r.ended_skipped}
+	await get_tree().create_timer(1.5).timeout
+	print("M07_CUTSCENE_VIDEO_OK ",JSON.stringify(info))
+	get_tree().quit()
 
 func _video() -> void:
 	await Capture.video(self)

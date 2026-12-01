@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "nota": "Cutscenes in-engine orientadas a dados (sem vídeo pré-renderizado, sem geração paga). Tipos de passo e condições em scripts/sim/cutscenes.gd. Toda cutscene é pulável, persistida no save (state.cutscenes), com recompensa idempotente e devolve o controle ao jogador. Pontos nomeados (inicio, casa, casa_porta, galinheiro, deposito, celeiro, horta) são resolvidos pela cena.",
+ "cutscenes": {
+  "chegada_propriedade": {
+   "titulo": "Chegada à propriedade abandonada",
+   "auto": true,
+   "prioridade": 100,
+   "pulavel": true,
+   "repetivel": false,
+   "condicoes": [{"tipo": "dia", "max": 1}, {"tipo": "cutscene_vista", "id": "chegada_propriedade", "valor": false}],
+   "recompensa": {"flags": ["propriedade_conhecida"]},
+   "passos": [
+    {"tipo": "fade", "para": "preto", "dur": 0},
+    {"tipo": "luz", "cor": [1.0, 0.80, 0.55, 0.14], "dur": 0.1},
+    {"tipo": "camera", "para": "casa", "zoom": 1.05, "dur": 0},
+    {"tipo": "som", "id": "vento_vale"},
+    {"tipo": "fade", "para": "claro", "dur": 2.2},
+    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "Uma manhã fria no vale. O córrego corre devagar entre os amieiros."},
+    {"tipo": "camera", "para": "casa", "zoom": 1.6, "dur": 3.0},
+    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "A casa ainda está de pé, mas ninguém mora aqui há muitos anos."},
+    {"tipo": "camera", "para": "galinheiro", "zoom": 1.9, "dur": 2.6},
+    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "O galinheiro cedeu em um canto. A cerca da horta também pede mãos."},
+    {"tipo": "camera", "para": "horta", "zoom": 1.9, "dur": 2.2},
+    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "Mas a terra é boa, e a água não falta. Dá para recomeçar."},
+    {"tipo": "camera", "para": "inicio", "zoom": 2.0, "dur": 2.0},
+    {"tipo": "olhar", "ator": "heroi", "dir": "up"},
+    {"tipo": "espera", "dur": 0.5},
+    {"tipo": "expressao", "ator": "heroi", "nome": "exclamacao", "dur": 1.1},
+    {"tipo": "mover", "ator": "heroi", "para": "casa_porta", "vel": 44},
+    {"tipo": "olhar", "ator": "heroi", "dir": "up"},
+    {"tipo": "dialogo", "quem": "Você", "texto": "É aqui. Primeiro a casa, depois o galinheiro, depois a horta. Sem pressa."},
+    {"tipo": "luz", "cor": [1.0, 0.80, 0.55, 0.0], "dur": 1.5},
+    {"tipo": "flag", "nome": "chegada_assistida"},
+    {"tipo": "evento", "nome": "chegada_concluida"},
+    {"tipo": "nota", "texto": "Abra o menu (☰) para ver o diário da propriedade e as primeiras metas."}
+   ]
+  }
+ }
+}
