@@ -1,0 +1,279 @@
+extends RefCounted
+## M05 world depth: layered vegetation by season, creek margin, tools/objects,
+## night lights and directional tree shadows. Presentation only; placement is a
+## deterministic function of the map (same seed -> same meadow), validated against
+## buildings, garden, river, trees and the painted ground (grass pixels only).
+const Climate=preload("res://scripts/sim/climate.gd")
+const SEED=4801
+var vale
+var man: Dictionary={}
+var items: Array=[]          ## {node, kind, v, site}
+var lights: Array=[]
+var shadows: Array=[]
+var placed: Dictionary={}
+var ground_img: Image
+var no_go: Array=[]
+var solids: Array=[]
+var cistern_node: Node2D
+var bucket_node: Node2D
+var can_node: Node2D
+var shadow_tex: Texture2D
+var last_hour: int=-1
+
+func tex(name: String) -> Texture2D:
+	return vale._texture(man.sprites[name].file)
+
+func _sprite(parent: Node,name: String,pos: Vector2) -> Node2D:
+	var node=Node2D.new()
+	node.position=pos
+	parent.add_child(node)
+	var sp=Sprite2D.new()
+	sp.texture=tex(name)
+	sp.centered=false
+	var a: Array=man.sprites[name].anchor
+	sp.position=Vector2(-float(a[0]),-float(a[1]))
+	node.add_child(sp)
+	return node
+
+func _is_grass(p: Vector2) -> bool:
+	var x=int(p.x)
+	var y=int(p.y)
+	if x<6 or y<6 or x>=ground_img.get_width()-6 or y>=ground_img.get_height()-6:
+		return false
+	var c=ground_img.get_pixel(x,y)
+	return c.g>=c.r-0.02 and c.g>c.b+0.10
+
+func _free(p: Vector2,margin: float,garden_ok: bool=false) -> bool:
+	if not _is_grass(p):
+		return false
+	if not garden_ok and p.x>790 and p.x<1125 and p.y>455 and p.y<700:
+		return false
+	for poly in no_go:
+		if Geometry2D.is_point_in_polygon(p,poly):
+			return false
+	for s in solids:
+		if absf(p.x-s.x)<s.hw+margin and p.y>s.y-s.depth-margin and p.y<s.y+margin:
+			return false
+	return true
+
+func setup(v) -> void:
+	vale=v
+	man=JSON.parse_string(FileAccess.get_file_as_string("res://data/world_art.json"))
+	ground_img=vale._texture("ground_s0.png").get_image()
+	for id in vale.rooms:
+		var inflated=Geometry2D.offset_polygon(vale.rooms[id].polygon,16.0)
+		if not inflated.is_empty():
+			no_go.append(inflated[0])
+	for e in vale.data["solid"]:
+		solids.append({"x":e.x,"y":e.y,"hw":e.hw,"depth":e.depth})
+	for poly in vale.data["river_polys"]:
+		var pts=PackedVector2Array()
+		for q in poly:
+			pts.append(Vector2(q[0],q[1]))
+		var grown=Geometry2D.offset_polygon(pts,7.0)
+		if not grown.is_empty():
+			no_go.append(grown[0])
+	_make_shadow_tex()
+	_scatter()
+	_creek()
+	_objects()
+	_lights()
+	_tree_shadows()
+
+func _h(i: int,k: int) -> float:
+	return Climate.hash01(SEED,i,100+k)
+
+func _scatter() -> void:
+	var plan=[["tuft",560,7],["flower",150,11],["fern",55,13],["bush",26,17],["rock",18,19]]
+	var idx=0
+	for entry in plan:
+		var kind: String=entry[0]
+		var want: int=entry[1]
+		var got=0
+		var tries=0
+		while got<want and tries<want*30:
+			tries+=1
+			idx+=1
+			var p=Vector2(30+_h(idx,1)*(float(vale.data.size[0])-60),30+_h(idx,2)*(float(vale.data.size[1])-60))
+			var margin=8.0 if kind=="tuft" or kind=="flower" else 16.0
+			if not _free(p,margin):
+				continue
+			if kind=="fern":
+				# ferns grow in tree shade: near a canopy
+				var near=false
+				for t in vale.trees:
+					if t.node.position.distance_to(p)<46.0:
+						near=true
+						break
+				if not near:
+					continue
+			var v=int(_h(idx,3)*4)
+			var parent: Node2D=vale.ground if kind in ["tuft","flower"] else vale.actors
+			var node=_sprite(parent,_name_for(kind,v,0),p.round())
+			if kind in ["tuft","flower"]:
+				node.z_index=0
+			items.append({"node":node,"kind":kind,"v":v})
+			got+=1
+		placed[kind]=got
+
+func _creek() -> void:
+	var reeds=0
+	var rocks=0
+	var n=0
+	for poly in vale.data["river_polys"]:
+		for i in range(0,poly.size(),6):
+			n+=1
+			var q: Array=poly[i]
+			var p=Vector2(q[0],q[1])+Vector2((_h(n,5)-0.5)*5.0,(_h(n,6)-0.5)*3.0)
+			if absf(p.y-415.0)<44.0 and absf(p.x-543.0)<90.0:
+				continue
+			if not _is_grass(p+Vector2(0,0)) and not _near_bank(p):
+				continue
+			var r=_h(n,7)
+			if r<0.62:
+				var node=_sprite(vale.actors,_name_for("reed",int(_h(n,8)*2),0),p.round())
+				items.append({"node":node,"kind":"reed","v":int(_h(n,8)*2)})
+				reeds+=1
+			elif r<0.7:
+				var node2=_sprite(vale.actors,"rock_%d" % int(_h(n,9)*3),p.round())
+				rocks+=1
+				items.append({"node":node2,"kind":"rockfix","v":0})
+	placed["reed"]=reeds
+	placed["bank_rock"]=rocks
+
+func _near_bank(p: Vector2) -> bool:
+	for dx in [-6,6]:
+		if _is_grass(p+Vector2(dx,0)):
+			return true
+	return false
+
+func _name_for(kind: String,v: int,season: int) -> String:
+	match kind:
+		"tuft": return "tuft_%d_%d" % [season,v]
+		"flower": return "flower_%d_%d" % [v%4,v%2]
+		"fern": return "fern_%d" % season
+		"bush": return "bush_%d" % season
+		"reed": return "reed_%d_%d" % [season,v%2]
+		"rock": return "rock_%d" % (v%3)
+	return ""
+
+func set_season(season: int) -> void:
+	for it in items:
+		var kind: String=it.kind
+		if kind=="rock" or kind=="rockfix":
+			continue
+		var sp: Sprite2D=it.node.get_child(0)
+		if kind=="flower":
+			it.node.visible=season<=1 and (season==0 or it.v%2==0)
+			continue
+		var name=_name_for(kind,it.v,season)
+		var a: Array=man.sprites[name].anchor
+		sp.texture=tex(name)
+		sp.position=Vector2(-float(a[0]),-float(a[1]))
+
+func _spot(want: Vector2,margin: float) -> Vector2:
+	if _free(want,margin,true):
+		return want
+	for r in [8,14,20,28,36]:
+		for a in range(12):
+			var p=want+Vector2.from_angle(a*TAU/12.0)*r
+			if _free(p,margin,true):
+				return p
+	return Vector2.INF
+
+func _solid_box(center: Vector2,size: Vector2) -> void:
+	vale._box(center,size)
+
+func _objects() -> void:
+	var specs=[["barrel_0",Vector2(878,468),Vector2(12,6)],["bucket_1",Vector2(940,474),Vector2.ZERO],["watering_can",Vector2(888,520),Vector2.ZERO],
+		["crate",Vector2(1150,396),Vector2(14,6)],["scarecrow",Vector2(1010,596),Vector2(6,4)],["wheelbarrow",Vector2(722,452),Vector2(18,6)],
+		["tool_rack",Vector2(1196,336),Vector2(18,5)],["log",Vector2(420,300),Vector2.ZERO],["log",Vector2(1300,540),Vector2.ZERO]]
+	for s in specs:
+		var p=_spot(s[1],10.0)
+		if p==Vector2.INF:
+			placed["skipped_"+s[0]]=1
+			continue
+		var node=_sprite(vale.actors,s[0],p.round())
+		if s[2]!=Vector2.ZERO:
+			_solid_box(p+Vector2(0,-s[2].y/2.0),s[2])
+		match s[0]:
+			"barrel_0":
+				cistern_node=node
+			"bucket_1":
+				bucket_node=node
+			"watering_can":
+				can_node=node
+		placed[s[0]]=int(placed.get(s[0],0))+1
+
+func _lights() -> void:
+	var glow: Texture2D=tex("glow")
+	var spots: Array=[]
+	for b in vale.data.buildings:
+		if b.id in ["casa","celeiro"]:
+			var a=vale._v(b.corners[0])
+			var f=vale._v(b.corners[1])
+			var door: Vector2=a.lerp(f,(float(b.door[0])+float(b.door[1]))*0.5)
+			var normal: Vector2=Vector2(f.y-a.y,a.x-f.x).normalized()
+			spots.append(door-normal*11.0)
+	spots.append(Vector2(905,472))
+	for p in spots:
+		var q=_spot(p+Vector2(10,0),4.0)
+		if q==Vector2.INF:
+			q=p
+		var lantern=_sprite(vale.actors,"lantern",q.round())
+		var l=PointLight2D.new()
+		l.texture=glow
+		l.texture_scale=2.4
+		l.color=Color(1.0,0.78,0.46)
+		l.energy=0.0
+		l.position=q+Vector2(4,-20)
+		vale.add_child(l)
+		lights.append(l)
+		placed["lantern"]=int(placed.get("lantern",0))+1
+
+func _make_shadow_tex() -> void:
+	var w=64
+	var h=22
+	var img=Image.create(w,h,false,Image.FORMAT_RGBA8)
+	for y in range(h):
+		for x in range(w):
+			var dx=(x+0.5-w/2.0)/(w/2.0)
+			var dy=(y+0.5-h/2.0)/(h/2.0)
+			var d=dx*dx+dy*dy
+			if d<=0.5:
+				img.set_pixel(x,y,Color(0.06,0.09,0.05,0.30))
+			elif d<=1.0:
+				img.set_pixel(x,y,Color(0.06,0.09,0.05,0.16))
+	shadow_tex=ImageTexture.create_from_image(img)
+
+func _tree_shadows() -> void:
+	for t in vale.trees:
+		var key="copa0_%d" % int(t.e.tree)
+		var r: Array=vale.data.canopies[key]
+		var sp=Sprite2D.new()
+		sp.texture=shadow_tex
+		sp.centered=true
+		var s: float=float(r[2])/64.0*0.62
+		sp.scale=Vector2(s,s*0.95)
+		sp.position=t.node.position+Vector2(0,-2)
+		vale.ground.add_child(sp)
+		shadows.append({"sp":sp,"base":t.node.position+Vector2(0,-2),"scale":sp.scale})
+
+func update(sun: float,hour: float,tank_mm: float) -> void:
+	var night: float=clampf((0.12-sun)/0.35,0.0,1.0)
+	for l in lights:
+		l.energy=1.15*night
+	var hi=int(hour*2)
+	if hi!=last_hour:
+		last_hour=hi
+		var ox: float=clampf((hour-12.0)/5.0,-1.2,1.2)*11.0
+		var strength: float=clampf(sun*1.6,0.0,1.0)
+		for s in shadows:
+			s.sp.position=s.base+Vector2(-ox,0)
+			s.sp.modulate.a=strength*0.9
+			s.sp.scale=Vector2(s.scale.x*(1.0+0.35*(1.0-clampf(sun,0.15,1.0))),s.scale.y)
+	var level: int=0 if tank_mm<0.2 else 1 if tank_mm<1.5 else 2 if tank_mm<3.2 else 3
+	if cistern_node!=null:
+		cistern_node.get_child(0).texture=tex("barrel_%d" % level)
+	if bucket_node!=null:
+		bucket_node.get_child(0).texture=tex("bucket_%d" % (1 if tank_mm>0.2 else 0))

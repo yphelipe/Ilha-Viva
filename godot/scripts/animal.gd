@@ -69,6 +69,7 @@ var shadow: Sprite2D
 var dir_timer: float = 0.0
 var distance_total: float = 0.0
 var gait_changes: int = 0
+var scripted: bool = false   ## QA/video stage drives state and target externally
 
 func _ready() -> void:
 	home=position
@@ -242,6 +243,12 @@ func _decide() -> void:
 		_remember_food()
 		_set_state("eat",rng.randf_range(1.8,4.0))
 		return
+	if wants_food and world!=null and threat_memory<=0 and food_spots.is_empty():
+		var site=world.food_site_near(eco_id,260.0)
+		if site!=Vector2.INF and site.distance_to(position)>10.0:
+			target=site+Vector2((rng.randf()-0.5)*50.0,(rng.randf()-0.5)*30.0)
+			_set_state("forage",3.5)
+			return
 	if wants_food and not food_spots.is_empty() and threat_memory<=0:
 		target=food_spots[0].pos
 		_set_state("forage",3.0)
@@ -293,6 +300,17 @@ func _decide_fox(me,hunger: float) -> void:
 		_set_state("sleep",6.0)
 		return
 	var prey=_nearest(["rabbit"],SIGHT[kind])
+	if prey==null and hunger>0.3 and world!=null:
+		# Omnivore: wild fruit when no prey is in sight (stored in the berry pool).
+		if world.food_here(eco_id)>0.02:
+			_set_state("eat",2.5)
+			world.animal_feed(eco_id,dt_game)
+			return
+		var fruit=world.food_site_near(eco_id,300.0)
+		if fruit!=Vector2.INF and position.distance_to(fruit)>8.0:
+			target=fruit
+			_set_state("investigate",1.0)
+			return
 	if prey!=null:
 		prey_target=prey
 		last_seen=prey.position
@@ -363,7 +381,7 @@ func _physics_process(delta: float) -> void:
 	state_time-=delta
 	decision_time-=delta
 	cooldown=maxf(0,cooldown-delta)
-	if decision_time<=0:
+	if decision_time<=0 and not scripted:
 		_decide()
 		decision_time=0.12
 	var moving=state in ["wander","flee","stalk","chase","investigate","forage","home","leave"]

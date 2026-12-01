@@ -143,14 +143,14 @@ def foot_path(phase, S, duty, lift):
 SPEC = {
     "fox": dict(cell=(48, 34), k=0.8, outline=hexc('#2a2224'), base=hexc('#716b6e'), rust=hexc('#a8512f'), white=hexc('#dcd6cb'),
                 dark=hexc('#2c282b'), hip_y=-10.0, hip_f=5.4, hip_h=-5.8, l1=5.6, l2=6.4, wu=3.5, wl=2.7, low=hexc("#6a4a3c"),
-                gaits={"walk": dict(duty=0.62, lift=2.4, order="lateral", D=17.7, N=8, f=2.8, vmin=0, vmax=70),
-                       "trot": dict(duty=0.50, lift=3.0, order="trot", D=24.0, N=8, f=3.6, vmin=70, vmax=140),
-                       "gallop": dict(duty=0.30, lift=4.0, order="trot", D=43.0, N=8, f=4.8, vmin=140, vmax=270)},
+                gaits={"walk": dict(duty=0.62, lift=2.4, order="lateral", D=17.7, N=8, f=3.4, vmin=0, vmax=62),
+                       "trot": dict(duty=0.50, lift=3.0, order="trot", D=24.0, N=8, f=4.2, vmin=62, vmax=110),
+                       "gallop": dict(duty=0.30, lift=4.0, order="trot", D=43.0, N=8, f=4.8, vmin=110, vmax=230)},
                 accel=240.0, brake=420.0, turn=7.0, shadow=(15, 4.0), bob=0.9, mass=1.0),
     "cow": dict(cell=(64, 46), k=1.0, outline=hexc('#3a2418'), base=hexc('#bd763f'), rust=hexc('#92593a'), white=hexc('#e8c9b0'),
                 dark=hexc('#4a2c1c'), hip_y=-15.4, hip_f=11.5, hip_h=-15.2, l1=8.2, l2=9.6, wu=4.4, wl=3.2, low=hexc("#8a5638"),
-                gaits={"walk": dict(duty=0.68, lift=2.2, order="lateral", D=17.6, N=8, f=2.0, vmin=0, vmax=60),
-                       "trot": dict(duty=0.52, lift=2.8, order="trot", D=28.8, N=8, f=3.0, vmin=60, vmax=125)},
+                gaits={"walk": dict(duty=0.68, lift=2.2, order="lateral", D=17.6, N=8, f=2.0, vmin=0, vmax=50),
+                       "trot": dict(duty=0.52, lift=2.8, order="trot", D=28.8, N=8, f=3.0, vmin=50, vmax=110)},
                 accel=60.0, brake=140.0, turn=2.2, shadow=(24, 5.5), bob=0.5, mass=6.0),
 }
 SPEC_KIND = {"fox": "quad", "cow": "quad"}
@@ -180,6 +180,8 @@ def quad_side(kind, pose, phase=0.0, gait=None):
             body_dy = -2.4 * math.sin(2 * math.pi * phase) ** 2
     if pose == "stalk":
         crouch = 2.8
+    if pose == "sleep":
+        crouch = 6.2 if kind == "fox" else 0.0
     ydn = -body_dy + crouch  # screen shift down
     hipy = sp["hip_y"] + (-body_dy) * 0 + crouch * 0.0 - body_dy + (crouch if pose != "stalk" else crouch)
     hips = {"F": (sp["hip_f"], hipy), "H": (sp["hip_h"], hipy)}
@@ -209,22 +211,23 @@ def quad_side(kind, pose, phase=0.0, gait=None):
         cv.paint([cv.cap(knee, foot, sp["wl"])], low)
         cv.paint([cv.cap((foot[0] - 0.4, foot[1] - 0.4), (foot[0] + 1.3, foot[1] - 0.4), sp["wl"] * 0.8)], shade(DK, f))
 
+    lying = pose == "sleep"
     for L in legs:
-        if L[4] == "R":
+        if L[4] == "R" and not lying:
             draw_leg(L, True)
     if kind == "fox":
         _fox_body(cv, sp, pose, head_dy, body_dy, crouch, phase)
     else:
         _cow_body(cv, sp, pose, head_dy, body_dy, phase)
     for L in legs:
-        if L[4] == "L":
+        if L[4] == "L" and not lying:
             draw_leg(L, False)
     return cv.finish(), feet, cv
 
 
 def _fox_body(cv, sp, pose, head_dy, body_dy, crouch, phase):
     B, R, W_, DK = sp["base"], sp["rust"], sp["white"], sp["dark"]
-    dy = body_dy - crouch
+    dy = body_dy + crouch
     tail_lift = 1.5 if pose in ("walk", "gallop") else 0.0
     tail_wave = 0.8 * math.sin(2 * math.pi * phase * 2) if pose == "walk" else 0.0
     # tail
@@ -246,6 +249,9 @@ def _fox_body(cv, sp, pose, head_dy, body_dy, crouch, phase):
     hx, hy = 12.2, -15.4 + dy + head_dy
     if pose == "alert":
         hy -= 2.6
+    if pose == "sleep":
+        hy += 4.2
+        hx += 1.5
     if pose in ("eat",):
         hy += 5.5
         hx += 2.0
@@ -267,7 +273,7 @@ def _fox_body(cv, sp, pose, head_dy, body_dy, crouch, phase):
 
 def _cow_body(cv, sp, pose, head_dy, body_dy, phase):
     B, R, W_, DK = sp["base"], sp["rust"], sp["white"], sp["dark"]
-    dy = body_dy - 3.2
+    dy = body_dy - 3.2 + (9.0 if pose == "sleep" else 0.0)
     sway = 1.0 * math.sin(2 * math.pi * phase) if pose == "walk" else 0.0
     cv.paint([cv.cap((-17.5, -24 + dy), (-19.5 + sway * 0.3, -14 + dy), 1.6)], R)
     cv.paint([cv.ell(-19.7 + sway * 0.3, -12.8 + dy, 1.6, 2.2)], DK)
@@ -279,6 +285,8 @@ def _cow_body(cv, sp, pose, head_dy, body_dy, phase):
     if pose == "eat":
         hy += 9.0
         hx -= 1.0
+    if pose == "sleep":
+        hy += 2.5
     cv.paint([cv.poly([(14, -25 + dy), (hx - 3, hy - 3), (hx - 1, hy + 4), (15, -13 + dy)])], B)
     cv.paint([cv.ell(hx, hy, 4.4, 3.8)], B, hi=[cv.ell(hx - 0.8, hy - 1.6, 3.4, 1.4)])
     cv.paint([cv.ell(hx + 3.6, hy + 2.2, 2.6, 2.3)], hexc('#d7a590'))
@@ -326,11 +334,11 @@ def hop_params(phase, A, D, crouch=1.6):
 MAMMALS = {
     "rabbit": dict(cell=(32, 28), k=0.9, outline=hexc('#33241f'), base=hexc('#9a7c63'), belly=hexc('#d8c4a6'), dark=hexc('#6d5444'),
                    ear_in=hexc('#c99a8c'), tail=hexc('#f0eadf'), hip_y=-5.0, hip_f=4.8, hip_h=-3.6, l1=3.3, l2=3.7, wu=2.8, wl=1.8,
-                   gaits={"hop": dict(D=14.0, A=2.6, N=8, f=2.9, vmin=0, vmax=95), "sprint": dict(D=34.0, A=5.2, N=8, f=5.0, vmin=95, vmax=210)},
+                   gaits={"hop": dict(D=14.0, A=2.6, N=8, f=3.3, vmin=0, vmax=70), "sprint": dict(D=34.0, A=5.2, N=8, f=5.4, vmin=70, vmax=210)},
                    accel=520.0, brake=900.0, turn=14.0, shadow=(8, 2.4)),
     "squirrel": dict(cell=(36, 34), k=0.9, outline=hexc('#33261f'), base=hexc('#8c7a6a'), belly=hexc('#d4c3a6'), dark=hexc('#5a463e'),
                      ear_in=hexc('#b89a88'), tail=hexc('#a8957f'), hip_y=-4.6, hip_f=4.4, hip_h=-3.6, l1=2.8, l2=3.2, wu=2.6, wl=1.7,
-                     gaits={"hop": dict(D=13.0, A=2.4, N=8, f=3.7, vmin=0, vmax=90), "sprint": dict(D=26.0, A=4.4, N=8, f=6.0, vmin=90, vmax=190)},
+                     gaits={"hop": dict(D=13.0, A=2.4, N=8, f=3.8, vmin=0, vmax=70), "sprint": dict(D=26.0, A=4.4, N=8, f=6.5, vmin=70, vmax=190)},
                      accel=480.0, brake=800.0, turn=12.0, shadow=(8, 2.2)),
 }
 
@@ -431,13 +439,13 @@ def _squirrel_body(cv, sp, pose, dy, pitch, phase):
 BIRDS = {
     "hen": dict(cell=(32, 28), k=1.0, outline=hexc('#3a1f14'), base=hexc('#b05a2a'), wing=hexc('#8f4524'), light=hexc('#cf7a3a'), comb=hexc('#c02a30'),
                 beak=hexc('#d8a030'), leg=hexc('#c9a040'), hip=(0.6, -5.4), l1=3.5, l2=3.7, body=(5.8, 4.5), tail="hen",
-                gaits={"walk": dict(duty=0.6, lift=1.8, D=10.0, N=8, f=2.6, vmin=0, vmax=55),
-                       "run": dict(duty=0.4, lift=2.4, D=16.0, N=8, f=6.0, vmin=55, vmax=130)},
+                gaits={"walk": dict(duty=0.6, lift=1.8, D=10.0, N=8, f=2.6, vmin=0, vmax=48),
+                       "run": dict(duty=0.4, lift=2.4, D=16.0, N=8, f=6.0, vmin=48, vmax=130)},
                 accel=300.0, brake=600.0, turn=10.0, shadow=(7, 2.2)),
     "rooster": dict(cell=(34, 32), k=1.08, outline=hexc('#241812'), base=hexc('#9a3a1e'), wing=hexc('#2f4a3c'), light=hexc('#d9772c'), comb=hexc('#d9333a'),
                     beak=hexc('#d8a030'), leg=hexc('#c0983c'), hip=(0.8, -5.8), l1=3.7, l2=3.9, body=(6.0, 4.7), tail="rooster",
-                    gaits={"walk": dict(duty=0.6, lift=2.0, D=11.0, N=8, f=2.6, vmin=0, vmax=58),
-                           "run": dict(duty=0.4, lift=2.6, D=17.0, N=8, f=6.0, vmin=58, vmax=140)},
+                    gaits={"walk": dict(duty=0.6, lift=2.0, D=11.0, N=8, f=2.6, vmin=0, vmax=52),
+                           "run": dict(duty=0.4, lift=2.6, D=17.0, N=8, f=6.0, vmin=52, vmax=140)},
                     accel=300.0, brake=600.0, turn=10.0, shadow=(7.5, 2.3)),
 }
 
@@ -733,6 +741,8 @@ def build():
                 save(img, OUT / kind / f"{gname}_e_{i:02}.png")
                 frames.append({"file": f"animal_rig/{kind}/{gname}_e_{i:02}.png", "feet": feet})
             entry["gaits"][gname] = {k: g[k] for k in ("D", "N", "f", "vmin", "vmax")}
+            entry["gaits"][gname]["D"] = round(g["D"] * sp["k"], 4)  # pixels per cycle (drawing is scaled by k)
+            entry["gaits"][gname]["D_local"] = g["D"]
             entry["gaits"][gname]["e"] = frames
         poses = {"fox": ("idle", "alert", "eat", "stalk", "pounce", "sleep"), "cow": ("idle", "alert", "eat", "sleep"),
                  "rabbit": ("idle", "alert", "eat", "sleep"), "squirrel": ("idle", "alert", "eat", "rest"),

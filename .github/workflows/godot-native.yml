@@ -1,4 +1,4 @@
-name: Ilha Viva - Godot nativo M04
+name: Ilha Viva - Godot nativo M05
 on:
   push:
     branches: ['missao/campo-continental','claude/**']
@@ -7,6 +7,7 @@ on:
       - 'tools/import_campo20_godot.py'
       - 'tools/export_m04_fixtures.py'
       - 'tools/animal_rig.py'
+      - 'tools/world_art.py'
       - '.github/workflows/godot-native.yml'
   workflow_dispatch:
 permissions:
@@ -30,6 +31,7 @@ jobs:
           python tools/import_campo20_godot.py
           python tools/export_m04_fixtures.py
           python tools/animal_rig.py
+          python tools/world_art.py
       - name: Godot oficial com SHA256 fixado
         run: |
           curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
@@ -47,8 +49,8 @@ jobs:
           timeout 120 "$GODOT" --headless --path godot -- --smoke 2>&1 | tee "$RUNNER_TEMP/smoke.log"
           grep -q M04_SMOKE_OK "$RUNNER_TEMP/smoke.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/smoke.log"
-          timeout 400 "$GODOT" --headless --path godot -s res://scripts/tests/flicker_compare.gd 2>&1 | tee "$RUNNER_TEMP/flicker.log"
-          grep -q M04_FLICKER "$RUNNER_TEMP/flicker.log"
+          timeout 400 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tests/gait_tests.gd 2>&1 | tee "$RUNNER_TEMP/gait.log"
+          grep -q M05_GAIT_OK "$RUNNER_TEMP/gait.log"
       - name: Capturas reais Godot via Xvfb
         run: |
           sudo apt-get update -qq
@@ -72,25 +74,26 @@ jobs:
           mkdir -p dist/video
           LIBGL_ALWAYS_SOFTWARE=1 timeout 900 xvfb-run -a "$GODOT" --path godot --rendering-method gl_compatibility --write-movie "$GITHUB_WORKSPACE/dist/video/m04.avi" --fixed-fps 30 -- --video 2>&1 | tee "$RUNNER_TEMP/video.log"
           grep -q M04_VIDEO_OK "$RUNNER_TEMP/video.log"
-          ffmpeg -y -loglevel error -i dist/video/m04.avi -vf "scale=960:-2:flags=neighbor" -c:v libx264 -pix_fmt yuv420p -crf 23 dist/video/Ilha_Viva_M04_demo.mp4
+          ffmpeg -y -loglevel error -i dist/video/m04.avi -vf "scale=960:-2:flags=neighbor" -c:v libx264 -pix_fmt yuv420p -crf 23 dist/video/Ilha_Viva_M05_demo.mp4
           rm dist/video/m04.avi
-          test -s dist/video/Ilha_Viva_M04_demo.mp4
+          test -s dist/video/Ilha_Viva_M05_demo.mp4
+          GODOT="$GODOT" OUT="$GITHUB_WORKSPACE/dist/video" tools/record_locomotion.sh
       - name: Empacotar projeto editavel
         run: |
           mkdir -p dist
-          zip -qr dist/Ilha_Viva_Godot_M04.zip godot -x 'godot/.godot/*' 'godot/build/*' 'godot/data/*'
-          cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/flicker.log" dist/
+          zip -qr dist/Ilha_Viva_Godot_M05.zip godot -x 'godot/.godot/*' 'godot/build/*' 'godot/data/*'
+          cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: Ilha-Viva-Godot-M04-projeto
+          name: Ilha-Viva-Godot-M05-projeto
           path: dist/
       - name: Publicar projeto editavel validado
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="godot-m04-${GITHUB_SHA:0:8}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M04 - relógio, clima, solo, horta e fauna integrada" --notes "Build de desenvolvimento. APK debug sem teste em aparelho físico."
-          gh release upload "$tag" dist/Ilha_Viva_Godot_M04.zip dist/capturas/*.png dist/video/*.mp4 --clobber
+          tag="godot-m05-${GITHUB_SHA:0:8}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M05 - marcha sem deslizamento, ecologia sustentável, arte procedural" --notes "Build de desenvolvimento. APK debug sem teste em aparelho físico."
+          gh release upload "$tag" dist/Ilha_Viva_Godot_M05.zip dist/capturas/*.png dist/video/*.mp4 --clobber
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -116,17 +119,17 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
-          "$GODOT" --headless --verbose --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Ilha_Viva_M04.apk"
-          test -s dist/Ilha_Viva_M04.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Ilha_Viva_M04.apk
+          "$GODOT" --headless --verbose --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Ilha_Viva_M05.apk"
+          test -s dist/Ilha_Viva_M05.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Ilha_Viva_M05.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Ilha-Viva-Godot-M04-APK
-          path: dist/Ilha_Viva_M04.apk
+          name: Ilha-Viva-Godot-M05-APK
+          path: dist/Ilha_Viva_M05.apk
       - name: Publicar projeto e APK de desenvolvimento
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="godot-m04-${GITHUB_SHA:0:8}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M04 - relógio, clima, solo, horta e fauna integrada" --notes "APK debug, sem validação em aparelho físico."
-          gh release upload "$tag" dist/Ilha_Viva_M04.apk --clobber
+          tag="godot-m05-${GITHUB_SHA:0:8}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M05 - marcha sem deslizamento, ecologia sustentável, arte procedural" --notes "APK debug, sem validação em aparelho físico."
+          gh release upload "$tag" dist/Ilha_Viva_M05.apk --clobber

@@ -13,6 +13,7 @@ const Fauna = preload("res://scripts/sim/fauna_eco.gd")
 const Farm = preload("res://scripts/sim/farm.gd")
 const Climate = preload("res://scripts/sim/climate.gd")
 const Save = preload("res://scripts/sim/save_store.gd")
+const Decor = preload("res://scripts/world_decor.gd")
 const SPEEDS = [1.0,10.0,60.0]
 const CROP = ["#41583b","#66854e","#abb572"]
 
@@ -47,13 +48,14 @@ var selected_plot: int = -1
 var autosave_day: int = -1
 var touch: Control
 var sync_timer: float = 0.0
+var decor = null
 
 class CropBeds extends Node2D:
-	## Native port of Campo 20 drawBeds: rows, soil moisture and plant height
-	## read directly from the legume pool of each scientific cell.
+	## Tilled beds and crop plants from the world-art lot; stage follows the real
+	## legume pool / growth progress of each scientific cell.
 	var vale
 	func _draw() -> void:
-		if vale==null or vale.sim==null:
+		if vale==null or vale.sim==null or vale.decor==null:
 			return
 		var farm: Dictionary=vale.sim.state.farm
 		for p in farm.garden.plots:
@@ -62,25 +64,21 @@ class CropBeds extends Node2D:
 			var x: float=pt[0]
 			var y: float=pt[1]
 			var soil: Dictionary=farm.world.cells[index].soil
-			var height: int=clampi(roundi(2.0+soil.legumeCarbon*75.0),2,10)
-			for row in range(4):
-				var start: float=roundf(x-23+row*2)
-				var yy: float=roundf(y+row*4)
-				draw_rect(Rect2(start,yy,43,4),Color("#71614a") if soil.water>65 else Color("#8c7150"))
-				draw_rect(Rect2(start+2,yy,39,1),Color("#ae9165"))
-				if soil.snow>1.0:
-					draw_rect(Rect2(start+1,yy,41,2),Color("#e1e4d6"))
-				if p.plantedDay==null:
-					continue
-				for j in range(6):
-					var xx: float=start+3+j*7
-					draw_rect(Rect2(xx,yy-height+2,1,height),Color("#41583b"))
-					draw_rect(Rect2(xx-2,yy-height+2,2,2),Color("#66854e"))
-					draw_rect(Rect2(xx+1,yy-height+1,2,2),Color("#66854e"))
-					draw_rect(Rect2(xx,yy-height,2,1),Color("#abb572"))
-			if index==vale.selected_plot:
+			var kind: int=2 if soil.snow>1.0 else (1 if soil.water>65 else 0)
+			draw_texture(vale.decor.tex("bed_%d" % kind),Vector2(roundf(x-26),roundf(y-3)))
+			if p.plantedDay!=null:
 				var st=Farm.crop_status(farm,index)
-				draw_rect(Rect2(roundf(x-28),roundf(y-12),56,30),Color("#e4ce78") if st.kind=="ready" else Color("#faf1c3"),false,1.0)
+				var stage: int=4 if st.kind=="frozen" else (3 if st.kind=="ready" else (0 if st.progress<0.3 else 1 if st.progress<0.7 else 2))
+				var ct: Texture2D=vale.decor.tex("crop_%d" % stage)
+				for row in range(4):
+					var start: float=roundf(x-21+row*2)
+					var yy: float=roundf(y+row*5+2)
+					for j in range(6):
+						var xx: float=start+3+j*7
+						draw_texture(ct,Vector2(xx-7,yy-12))
+			if index==vale.selected_plot:
+				var cs=Farm.crop_status(farm,index)
+				draw_rect(Rect2(roundf(x-30),roundf(y-8),60,32),Color("#e4ce78") if cs.kind=="ready" else Color("#faf1c3"),false,1.0)
 
 func _ready() -> void:
 	smoke = "--smoke" in OS.get_cmdline_user_args()
@@ -169,6 +167,8 @@ func _ready() -> void:
 		get_tree().quit(20)
 		return
 	fixture=JSON.parse_string(source.get_as_text())
+	decor=Decor.new()
+	decor.setup(self)
 	_build_ui()
 	_start_world()
 	_update_room()
@@ -327,6 +327,31 @@ func fox_attempt(id: int,prey: Node) -> bool:
 		_sync_fauna()
 	return ok
 
+## Perception of food: richest diet cell within `radius` px (cell centres), by what the
+## species actually eats. Returns Vector2.INF when nothing is worth the walk.
+func food_site_near(id: int,radius: float) -> Vector2:
+	var a=fauna_individual(id)
+	if a==null:
+		return Vector2.INF
+	var here=Vector2(a.x,a.y)
+	var best=Vector2.INF
+	var best_food: float=0.02
+	var c0: int=Fauna.cell_at(here.x,here.y)
+	for dy in range(-2,3):
+		for dx in range(-2,3):
+			var cx: int=c0%8+dx
+			var cy: int=c0/8+dy
+			if cx<0 or cy<0 or cx>=8 or cy>=7:
+				continue
+			var p=Vector2((cx+0.5)*192.0,(cy+0.5)*112.0)
+			if p.distance_to(here)>radius:
+				continue
+			var f: float=Fauna.food_available(sim.state.farm,a.kind,p.x,p.y)
+			if f>best_food:
+				best_food=f
+				best=p
+	return best
+
 func carcass_near(pos: Vector2,radius: float) -> Vector2:
 	var best=Vector2.INF
 	for d in sim.state.fauna.carcasses:
@@ -382,6 +407,8 @@ func _refresh_world_visuals(force: bool) -> void:
 		var tex=_texture("ground_s%d.png" % season_shown)
 		if tex!=null:
 			ground_sprite.texture=tex
+		if decor!=null:
+			decor.set_season(season_shown)
 		for t in trees:
 			var key="copa%d_%d" % [season_shown,int(t.e.tree)]
 			var r: Array=data.canopies[key]
@@ -423,6 +450,8 @@ func _update_light() -> void:
 	if active_room!="" and sun<0.25:
 		c=c.lerp(Color(0.92,0.80,0.62),0.75)
 	shade.color=c
+	if decor!=null:
+		decor.update(sun,cal.hour+cal.min/60.0,sim.state.farm.world.steward.tankMm if sim.state.farm.world.get("steward") is Dictionary else 0.0)
 	rain.emitting=raining and active_room==""
 	if raining:
 		var snow: bool=cal.weather.tempC<=0.5
@@ -520,7 +549,7 @@ func _update_hud() -> void:
 	var cal=sim.calendar()
 	var w: Dictionary=cal.weather
 	var place: String=rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro"
-	status.text="Ilha Viva | M04 • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
+	status.text="Ilha Viva | M05 • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
 	var sky: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
 	var rep=sim.report()
 	var fox_txt: String="no vale"
