@@ -1,5 +1,12 @@
 # Ilha Viva | YNOVIQ Studios
 
+## INSTRUÇÕES VIGENTES CP-32 (prevalecem sobre histórico)
+**Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
+Antes de implementar, ler `Ilha_Viva_Obsidian/docs/ROTEIRO_MESTRE_GODOT.md`, GDD, checkpoint e ROADMAP. Executar próximo marco do roteiro; testar, publicar e atualizar documentação; capturas reais obrigatórias. Não retornar a M48A nem HTML como plataforma principal. O HTML Campo 20 fica como oráculo. Não sobrescrever trabalho concorrente. Não inventar testes.
+
+## Histórico de instruções
+# Ilha Viva | YNOVIQ Studios
+
 ## Retomada vigente
 Ler primeiro `Ilha_Viva_Obsidian/docs/CHECKPOINT_CONTINUIDADE.md`, `Ilha_Viva_Obsidian/docs/MISSAO_CODEX_M48A.md` e `.agents/skills/economia-de-sessao/SKILL.md`, além das skills pertinentes. Cenário continental EUA; Madagascar e Amazônia históricos. O fluxo de economia de sessão é obrigatório sem reduzir qualidade ou QA.
 
@@ -39,3 +46,8 @@ CP-12 confirmado: Campo 04 compilado e entregue; CI 46154034962, 26 testes Chrom
 ## Diretriz de plataforma e entrega | 30/11/2026
 Decisão do usuário: manter HTML5 como ambiente principal de desenvolvimento e validação até o jogo estar funcionalmente completo e aprovado. Não iniciar port para Godot nem manter duas implementações em paralelo sem nova autorização. Preparar interfaces de simulação, dados, renderização, entrada e persistência desacopladas, com contratos e testes independentes do motor. Na fase pré-lançamento, mediante autorização, Claude Code executará a migração para Godot; ChatGPT poderá revisar código, commits e evidências do repositório quando solicitado, sem pressupor execução do editor Godot, acesso a uma sessão externa ou monitoramento contínuo. A migração não equivale a lançamento: exigir paridade funcional, regressão, compatibilidade dos saves (ou migração documentada), perfil de desempenho e testes físicos Android antes de aprovar publicação.
 Cada entrega do Claude deve conter relatório versionado: branch, commit base/final, arquivos alterados, funcionalidades realmente implementadas, pendências, decisões de arquitetura, fontes e parâmetros de simulação, assets e licenças quando aplicável, comandos de build/teste, resultados reais e ambiente, evidências visuais, caminho do HTML jogável ou artefato, limitações, riscos de migração e próxima missão. Atualizar GDD, Obsidian, skills pertinentes e checkpoint. Não declarar artefato local sincronizado sem verificar a presença no GitHub. Não confundir relatório de entrega com prova de execução; revisar diffs e evidências.
+
+
+## CP-32 | Retomada vigente
+**Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
+M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e regressão HTML 46563471368 aprovados. 135 PNGs originais, 127 texturas de protagonista, 319 camadas, 7 espécies/67 quadros, 10 animais em movimento, 1870 desenhos sem quadro faltante no smoke, 4 interiores. Água doce: 730 dias, 385 comparações JS/GDScript, erro máximo 7,28e-12. Oito capturas reais Linux/Xvfb, APK debug ARM64 29480369 bytes assinado e ZIP editável. Android físico e avaliação visual ainda pendentes. Release https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m03-06f76e59 .

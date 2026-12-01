@@ -1,11 +1,14 @@
 ---
 tags: [ilha-viva, continuidade, checkpoint]
-checkpoint: CP-2026-12-01-31
+checkpoint: CP-2026-12-01-32
 status: ativo
 ---
-# Checkpoint mestre de continuidade | CP-2026-12-01-31
+# Checkpoint mestre de continuidade | CP-2026-12-01-32
 
 ## Retomada obrigatória
+**Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
+M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e regressão HTML 46563471368 aprovados. 135 PNGs originais, 127 texturas de protagonista, 319 camadas, 7 espécies/67 quadros, 10 animais em movimento, 1870 desenhos sem quadro faltante no smoke, 4 interiores. Água doce: 730 dias, 385 comparações JS/GDScript, erro máximo 7,28e-12. Oito capturas reais Linux/Xvfb, APK debug ARM64 29480369 bytes assinado e ZIP editável. Android físico e avaliação visual ainda pendentes. Release https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m03-06f76e59 .
+
 Repositório: https://github.com/yphelipe/Ilha-Viva ; branch missao/campo-continental. Leia o HEAD atual e este arquivo, [[GDD]], [[AMBIENTACAO_EUA]], [[DECISOES]], [[ROADMAP]], [[PROTAGONISTA]], [[QA_SPRITES]] e ESTADO_ATUAL.md na raiz. Este checkpoint referencia a base documental anterior 81b5e0eb022dae8b589717e983af1d76938e6e5e e preserva CP-2026-11-27-01. Não recriar o projeto, não pedir novamente decisões já registradas, não voltar a builds antigos como se fossem novos. Se houver checkpoint posterior confirmado, ele prevalece.
 
 ## CP-2026-12-01-23 | Campo 15 integrado
@@ -236,3 +239,8 @@ M01 importou 135 PNGs, abriu no Godot 4.6.3 e passou smoke headless; projeto ZIP
 
 ## CP-31 | Godot M03: água nativa e evidência visual
 M02 passou importação e smoke headless em Actions 46563076432; ZIP publicado. M03 porta o modelo aquático do Campo 20 em GDScript puro, com fixture JS de 730 dias de clima sintético e cinco checkpoints de paridade (stocks, temperatura, sombra e ledger). Botão Dia +1 • água avança apenas o cenário de teste hídrico, sem afirmar relógio/ecologia global. Dados de terra, agricultura, inventário, saves e metabolismo de fauna ainda não portados. Pipeline Xvfb renderiza o jogo real em GL Compatibility, captura fazenda, 4 interiores e sequência de 3 imagens da raposa; publica PNGs e ZIP, com validação de dimensões e variedade de cores. Capturas são desktop Linux, não aparelho Android; posições de câmera de QA, não mockups. Testes M03 e exportação pendentes. Preservar Campo 20 como oráculo e continuar portando sistemas; sprites adicionais ainda necessários.
+
+
+## CP-32 | Retomada vigente
+**Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
+M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e regressão HTML 46563471368 aprovados. 135 PNGs originais, 127 texturas de protagonista, 319 camadas, 7 espécies/67 quadros, 10 animais em movimento, 1870 desenhos sem quadro faltante no smoke, 4 interiores. Água doce: 730 dias, 385 comparações JS/GDScript, erro máximo 7,28e-12. Oito capturas reais Linux/Xvfb, APK debug ARM64 29480369 bytes assinado e ZIP editável. Android físico e avaliação visual ainda pendentes. Release https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m03-06f76e59 .
