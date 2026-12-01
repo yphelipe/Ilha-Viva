@@ -7,6 +7,7 @@ var fade: ColorRect
 var logo: Label
 var sub: Label
 var box: VBoxContainer
+var center: CenterContainer
 var panel_cfg: PanelContainer
 var panel_confirm: PanelContainer
 var cam: Camera2D
@@ -23,62 +24,68 @@ func setup(v: Node,save_exists: bool) -> void:
 	has_save=save_exists
 	layer=80
 	root=Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter=Control.MOUSE_FILTER_STOP
 	add_child(root)
-	for edge in [0,1]:
+	# soft vignette bands (top and bottom) so the logo and buttons read over any scenery
+	var vig: VBoxContainer=VBoxContainer.new()
+	vig.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vig.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	vig.add_theme_constant_override("separation",0)
+	root.add_child(vig)
+	for spec in [[0.34,0.55],[0.0,0.0],[0.30,0.55]]:
 		var g: ColorRect=ColorRect.new()
 		g.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		g.color=Color(0.05,0.04,0.03,0.55)
-		g.set_anchors_preset(Control.PRESET_TOP_WIDE if edge==0 else Control.PRESET_BOTTOM_WIDE)
-		g.custom_minimum_size=Vector2(0,150)
-		if edge==1:
-			g.offset_top=-190
-		else:
-			g.offset_bottom=150
-		root.add_child(g)
+		g.color=Color(0.05,0.04,0.03,spec[1])
+		g.size_flags_vertical=Control.SIZE_EXPAND_FILL
+		g.size_flags_stretch_ratio=maxf(spec[0],0.36) if spec[0]>0.0 else 1.0
+		vig.add_child(g)
+	var main: VBoxContainer=VBoxContainer.new()
+	main.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT,Control.PRESET_MODE_MINSIZE,24)
+	main.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	main.add_theme_constant_override("separation",6)
+	root.add_child(main)
 	logo=Label.new()
 	logo.text="ILHA VIVA"
-	logo.add_theme_font_size_override("font_size",64)
+	logo.add_theme_font_size_override("font_size",58)
 	logo.add_theme_color_override("font_color",Color(0.99,0.9,0.62))
 	logo.add_theme_color_override("font_outline_color",Color(0.2,0.1,0.05))
 	logo.add_theme_constant_override("outline_size",14)
-	logo.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	logo.offset_left=-260
-	logo.offset_right=260
-	logo.offset_top=34
 	logo.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(logo)
+	main.add_child(logo)
 	sub=Label.new()
 	sub.text="Vale do Amieiro  •  YNOVIQ Studios"
-	sub.add_theme_font_size_override("font_size",20)
+	sub.add_theme_font_size_override("font_size",18)
 	sub.add_theme_color_override("font_color",Color(0.95,0.93,0.85))
 	sub.add_theme_color_override("font_outline_color",Color(0,0,0))
 	sub.add_theme_constant_override("outline_size",6)
-	sub.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	sub.offset_left=-260
-	sub.offset_right=260
-	sub.offset_top=112
 	sub.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(sub)
+	main.add_child(sub)
+	var spacer: Control=Control.new()
+	spacer.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	main.add_child(spacer)
+	var bc: CenterContainer=CenterContainer.new()
+	bc.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	main.add_child(bc)
 	box=VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	box.offset_left=-150
-	box.offset_right=150
-	box.offset_top=-180
-	box.offset_bottom=-24
-	box.add_theme_constant_override("separation",10)
-	root.add_child(box)
+	box.custom_minimum_size=Vector2(300,0)
+	box.add_theme_constant_override("separation",8)
+	bc.add_child(box)
 	if has_save:
 		_add_btn("Continuar",_on_continue)
 	_add_btn("Novo jogo",_on_new)
 	_add_btn("Configurações",func(): panel_cfg.visible=true; box.visible=false)
+	center=CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	root.add_child(center)
 	_build_cfg()
 	_build_confirm()
 	fade=ColorRect.new()
 	fade.color=Color(0,0,0,1)
 	fade.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(fade)
 	# camera pan along real places of the property
 	prev_cam=vale.get_viewport().get_camera_2d()
@@ -111,18 +118,14 @@ func _add_btn(text: String,cb: Callable) -> Button:
 
 func _panel(w: float,h: float) -> PanelContainer:
 	var p: PanelContainer=PanelContainer.new()
-	p.set_anchors_preset(Control.PRESET_CENTER)
-	p.offset_left=-w/2.0
-	p.offset_right=w/2.0
-	p.offset_top=-h/2.0
-	p.offset_bottom=h/2.0
+	p.custom_minimum_size=Vector2(w,0)
 	var sb: StyleBoxFlat=StyleBoxFlat.new()
 	sb.bg_color=Color(0.09,0.07,0.05,0.93)
 	sb.set_corner_radius_all(8)
 	sb.set_content_margin_all(16)
 	p.add_theme_stylebox_override("panel",sb)
 	p.visible=false
-	root.add_child(p)
+	center.add_child(p)
 	return p
 
 func _build_cfg() -> void:
@@ -227,7 +230,8 @@ func _process(delta: float) -> void:
 	t+=delta
 	if fade.color.a>0.0 and not closing:
 		fade.color.a=maxf(0.0,fade.color.a-delta*0.7)        # fade in from black
-	logo.position.y=sin(t*1.3)*3.0
+	logo.pivot_offset=logo.size/2.0
+	logo.scale=Vector2.ONE*(1.0+0.012*sin(t*1.3))
 	var a: float=clampf(t/1.4,0.0,1.0)
 	box.modulate.a=a
 	sub.modulate.a=a

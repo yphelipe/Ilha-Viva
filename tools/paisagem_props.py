@@ -135,6 +135,25 @@ def build():
     toco = load("toco")
     if toco is not None:
         put("stump", trim(toco)); n += 1
+    # --- ninho e cocho PixelLab (lote anterior, mobília do galinheiro): cocho em 3 níveis de ração, ninho com ovos para o interior
+    furn = ROOT / "godot/art_pixellab/furniture"
+    def shrink(im, f):
+        im = trim(im); r = im.resize((max(8, round(im.width * f)), max(8, round(im.height * f))), Image.BOX)
+        a = np.array(r); a[..., 3] = np.where(a[..., 3] > 110, 255, 0); return Image.fromarray(a, "RGBA")
+    if (furn / "trough_v1.png").exists():
+        tr = shrink(Image.open(furn / "trough_v1.png").convert("RGBA"), 0.58)
+        arr = np.array(tr)
+        grain = (arr[..., 3] > 0) & (arr[..., 0] > 200) & (arr[..., 1] > 165)
+        for lvl, keep in ((2, 1.0), (1, 0.45), (0, 0.0)):
+            a2 = arr.copy()
+            ys, xs = np.nonzero(grain)
+            for y, x in zip(ys, xs):
+                if int(hashlib.md5(f"g{x},{y}".encode()).hexdigest()[:2], 16) / 255.0 >= keep:
+                    a2[y, x, :3] = (118, 82, 56)        # fundo do cocho (madeira escura) onde não há ração
+            im = Image.fromarray(a2, "RGBA"); im.save(DATA / "props" / f"comedouro_{lvl}.png"); n += 1
+    if (furn / "nest_v1.png").exists():
+        nest = shrink(Image.open(furn / "nest_v1.png").convert("RGBA"), 0.6)
+        nest.save(DATA / "world_art" / "ninho_pl.png"); n += 1
     man["note"] = man.get("note", "") + " | vegetação de PixelLab (lote 2) sobre os nomes do Decor: arbusto, pedra, flores; árvores em tree_art.json"
     man_p.write_text(json.dumps(man, indent=1))
     print("props PixelLab escritos:", n)

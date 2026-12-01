@@ -59,6 +59,7 @@ func setup(v) -> void:
 			for o in b.objects:
 				if o.kind=="cama":
 					bed_pos=Vector2(o.x,o.y)
+	_swap_nest()
 	delivery_pos=vale.decor._spot(Vector2(735,438),6.0) if vale.decor!=null else Vector2(735,438)
 	if delivery_pos==Vector2.INF:
 		delivery_pos=Vector2(735,438)
@@ -129,6 +130,17 @@ func _apply_state_sprite(id: String,path: String) -> void:
 		var sp0: Sprite2D=closed[0].get_child(0) as Sprite2D
 		if sp0!=null:
 			sp0.texture=tx
+
+## The coop's old nest (part of the original furniture sprite) is replaced by the PixelLab nest with eggs, anchored at the nest object's position.
+func _swap_nest() -> void:
+	var tx=load("res://data/world_art/ninho_pl.png")
+	if not tx is Texture2D or not vale.rooms.has("galinheiro") or nest_pos==Vector2.ZERO:
+		return
+	for n in vale.rooms.galinheiro.open:
+		var sp: Sprite2D=n.get_child(0) as Sprite2D
+		if sp!=null and sp.texture!=null and str(sp.texture.resource_path).contains("galinheiro_furniture"):
+			sp.texture=tx
+			sp.position=nest_pos-n.position-Vector2(roundf(tx.get_width()/2.0),float(tx.get_height()-4))
 
 func work_active() -> bool:
 	return camp().work!=null or not pending.is_empty()

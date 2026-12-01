@@ -627,9 +627,12 @@ func new_game() -> void:
 	for id in npcs:
 		npcs[id].call("snap")
 
+var title_node: Node=null
+
 func _open_title() -> void:
 	var ts: Node=TitleMenu.new()
 	add_child(ts)
+	title_node=ts
 	ts.call("setup",self,FileAccess.file_exists(SAVE_PATH))
 
 func _capture_mode() -> bool:
@@ -888,6 +891,8 @@ func _set_prop(kind: String,frame: int) -> void:
 	var f: Array=props[kind].prop.frames[frame]
 	var sp: Sprite2D=props[kind].node.get_child(0)
 	sp.texture=_texture(f[0])
+	if sp.texture!=null:
+		sp.position=Vector2(roundf(-sp.texture.get_width()/2.0),float(-sp.texture.get_height()+2))   # frames of different size (PixelLab trough) stay anchored at the base
 
 func _update_light() -> void:
 	var cal=sim.calendar()
@@ -1376,6 +1381,10 @@ func _capture(folder: String) -> void:
 	var ok: bool
 	if "--protagonistas" in OS.get_cmdline_user_args():
 		ok=await Capture.run_protagonistas(self,folder)
+	elif "--moradores" in OS.get_cmdline_user_args():
+		ok=await Capture.run_moradores(self,folder)
+	elif "--titulo" in OS.get_cmdline_user_args():
+		ok=await Capture.run_titulo(self,folder)
 	elif "--ferramentas" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ferramentas(self,folder)
 	elif "--estados" in OS.get_cmdline_user_args():

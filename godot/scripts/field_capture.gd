@@ -478,6 +478,86 @@ static func run_protagonistas(world: Node2D,folder: String) -> bool:
 	world.apply_appearance()
 	return true
 
+## Residents at their workplaces after a simulated morning, plus a contextual conversation. Run: -- --campaign --moradores --capture-dir=<dir>
+static func run_moradores(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	var M=world.Moradores
+	var st: Dictionary=M.ensure(world.sim.state)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(world.sim.state.farm.campaign)
+	pst.stats.planted=1
+	pst.stats.harvested=1
+	pst.stats.nights=1
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	var w: Dictionary=world.resident_world()
+	w.erase("player")
+	for i in range(0,70):
+		w.hour=fposmod(5.0+float(i)*5.0/60.0,24.0)
+		M.step(world.sim.state,5.0,w)
+	_set_time(world,10.5*60.0)
+	for id in world.npcs:
+		world.npcs[id].call("snap")
+	world.hero.set_physics_process(false)
+	for id in ["helena","tobias","clara"]:
+		var r: Dictionary=st.res[id]
+		world.hero.position=r.pos+Vector2(-34,22)
+		world.hero.dir="right"
+		world.hero.call("visual_step",0.0,false,0.2)
+		_place(world,world.hero.position+Vector2(26,-14))
+		cam.zoom=Vector2(3.0,3.0)
+		cam.force_update_scroll()
+		cam.reset_smoothing()
+		for i in range(6):
+			await tree.process_frame
+		if not await save_view(world,folder+"/morador_%s_%s.png" % [id,str(r.act)]):
+			return false
+	# conversation with Helena (she saw the garden: the line must come from what she knows)
+	st.res.helena.know["horta_plantada"]={"dia":1,"fonte":"obs"}
+	world.hero.position=st.res.helena.pos+Vector2(-30,10)
+	_place(world,world.hero.position+Vector2(20,-14))
+	world.talk_to("helena")
+	for i in range(8):
+		await tree.process_frame
+	if not await save_view(world,folder+"/conversa_helena.png"):
+		return false
+	world.cutscene.skip=true
+	await world.cutscene.finished
+	# decision inspector (F9)
+	world.toggle_inspector()
+	for i in range(4):
+		await tree.process_frame
+	if not await save_view(world,folder+"/inspetor_decisoes.png"):
+		return false
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true
+
+## Title screen over the real valley (animated pan), then the settings panel. Run: -- --campaign --titulo --capture-dir=<dir>
+static func run_titulo(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,7.0*60.0)
+	if world.audio==null:
+		world._setup_audio()
+	world.title_pending=true
+	world._open_title()
+	await tree.create_timer(2.2).timeout
+	if not await save_view(world,folder+"/titulo_1.png"):
+		return false
+	await tree.create_timer(6.0).timeout
+	if not await save_view(world,folder+"/titulo_2_panoramica.png"):
+		return false
+	var ts: Node=world.title_node
+	ts.panel_cfg.visible=true
+	ts.box.visible=false
+	await tree.create_timer(0.4).timeout
+	if not await save_view(world,folder+"/titulo_3_configuracoes.png"):
+		return false
+	return true
+
 ## Tool clips (hoe, axe, sickle, watering can) for both bodies in the real scene with the personalised look (outfit, hat, hairstyle).
 ## Run: -- --ferramentas --capture-dir=<dir>. Frames 1,3,5,7,8 of each clip, east and south.
 static func run_ferramentas(world: Node2D,folder: String) -> bool:
