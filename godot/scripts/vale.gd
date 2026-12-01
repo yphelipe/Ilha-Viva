@@ -4,6 +4,12 @@ const DATA = "res://data/field.json"
 const PlayerScript = preload("res://scripts/player.gd")
 const TouchScript = preload("res://scripts/touch.gd")
 const AnimalScript = preload("res://scripts/animal.gd")
+const Aquatic = preload("res://scripts/aquatic.gd")
+const Capture = preload("res://scripts/field_capture.gd")
+var aquatic: Dictionary = {}
+var fixture: Dictionary = {}
+var sample_index: int = 0
+var water_label: Label
 var fauna: Array = []
 var data: Dictionary = {}
 var textures: Dictionary = {}
@@ -111,9 +117,33 @@ func _ready() -> void:
 	status.add_theme_constant_override("outline_size",6)
 	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(status)
+	var source=FileAccess.open("res://data/aquatic_fixture.json",FileAccess.READ)
+	if source==null:
+		push_error("Fixture aquática ausente")
+		get_tree().quit(20)
+		return
+	fixture=JSON.parse_string(source.get_as_text())
+	aquatic=fixture.initial.duplicate(true)
+	var box=VBoxContainer.new()
+	box.position=Vector2(410,10)
+	ui.add_child(box)
+	water_label=Label.new()
+	water_label.add_theme_color_override("font_outline_color",Color("#243629"))
+	water_label.add_theme_constant_override("outline_size",6)
+	box.add_child(water_label)
+	var next=Button.new()
+	next.text="Dia +1 • água"
+	next.pressed.connect(_advance_water)
+	box.add_child(next)
+	_refresh_water()
 	_update_room()
 	if smoke:
 		_smoke.call_deferred()
+	else:
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--capture-dir="):
+				_capture.call_deferred(arg.trim_prefix("--capture-dir="))
+
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(hero):
@@ -188,7 +218,7 @@ func _update_room() -> void:
 			for n in rooms[id].open:
 				n.visible = id == next
 		active_room = next
-	status.text = "Ilha Viva | M02\n"+(rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro")+"\nFauna em movimento • protótipo"
+	status.text = "Ilha Viva | M03\n"+(rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro")+"\nFauna em movimento • protótipo"
 
 func _smoke() -> void:
 	await get_tree().physics_frame
@@ -277,5 +307,52 @@ func _smoke() -> void:
 	if fox.state!="idle":
 		get_tree().quit(13)
 		return
-	print("M02_SMOKE_OK rooms=",rooms.size()," fauna=",fauna.size()," moved=",moved," frames=",frames," missing=0")
+	var check: Dictionary=fixture.initial.duplicate(true)
+	var count=0
+	var max_error=0.0
+	for i in range(fixture.inputs.size()):
+		check=Aquatic.step(check,fixture.inputs[i],int(check.day)+1)
+		if not Aquatic.validate(check):
+			push_error("Balanço água "+str(i))
+			get_tree().quit(21)
+			return
+		for expected in fixture.checkpoints:
+			if int(expected.index)==i+1:
+				var target: Dictionary=expected.state
+				for r in range(check.reaches.size()):
+					for key in Aquatic.KEYS+["temp","shade"]:
+						var diff=absf(check.reaches[r][key]-target.reaches[r][key])
+						max_error=maxf(max_error,diff)
+						count+=1
+				for key in check.ledger:
+					max_error=maxf(max_error,absf(check.ledger[key]-target.ledger[key]))
+					count+=1
+	if max_error>0.00001:
+		push_error("Divergência JS/GDScript "+str(max_error))
+		get_tree().quit(22)
+		return
+	print("M03_SMOKE_OK rooms=",rooms.size()," fauna=",fauna.size()," moved=",moved," frames=",frames," missing=0 aquatic_days=",fixture.inputs.size()," comparisons=",count," max_error=",max_error)
 	get_tree().quit()
+
+func _advance_water() -> void:
+	if sample_index>=fixture.inputs.size():
+		return
+	var next: Dictionary=Aquatic.step(aquatic,fixture.inputs[sample_index],int(aquatic.day)+1)
+	if next.is_empty() or not Aquatic.validate(next):
+		push_error("Tick aquático rejeitado")
+		return
+	aquatic=next
+	sample_index+=1
+	_refresh_water()
+
+func _refresh_water() -> void:
+	var r: Dictionary=Aquatic.report(aquatic)
+	water_label.text="Água • cenário de teste\nDia %d | O₂ %.1f mg/L" % [sample_index,r.minDO]
+
+func _capture(folder: String) -> void:
+	if await Capture.run(self,folder):
+		print("M03_CAPTURE_OK")
+		get_tree().quit()
+	else:
+		push_error("Capturas falharam")
+		get_tree().quit(23)

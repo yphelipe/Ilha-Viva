@@ -1,4 +1,4 @@
-name: Ilha Viva - Godot nativo M02
+name: Ilha Viva - Godot nativo M03
 on:
   push:
     branches: ['missao/campo-continental']
@@ -38,24 +38,41 @@ jobs:
           "$GODOT" --headless --editor --path godot --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/import.log"
           timeout 60 "$GODOT" --headless --path godot -- --smoke 2>&1 | tee "$RUNNER_TEMP/smoke.log"
-          grep -q M02_SMOKE_OK "$RUNNER_TEMP/smoke.log"
+          grep -q M03_SMOKE_OK "$RUNNER_TEMP/smoke.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/smoke.log"
+      - name: Capturas reais Godot via Xvfb
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          mkdir -p dist/capturas
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90 xvfb-run -a "$GODOT" --path godot --rendering-method gl_compatibility -- --capture-dir="$GITHUB_WORKSPACE/dist/capturas" 2>&1 | tee "$RUNNER_TEMP/capture.log"
+          grep -q M03_CAPTURE_OK "$RUNNER_TEMP/capture.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/capture.log"
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          files=list(Path("dist/capturas").glob("*.png"))
+          assert len(files)==8,files
+          for path in files:
+              with Image.open(path) as im:
+                  assert im.width>=640 and im.height>=360 and len(im.getcolors(maxcolors=10000000))>30,path
+          PY
       - name: Empacotar projeto editavel
         run: |
           mkdir -p dist
-          zip -qr dist/Ilha_Viva_Godot_M02.zip godot -x 'godot/.godot/*' 'godot/build/*'
+          zip -qr dist/Ilha_Viva_Godot_M03.zip godot -x 'godot/.godot/*' 'godot/build/*'
           cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/smoke.log" dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: Ilha-Viva-Godot-M02-projeto
+          name: Ilha-Viva-Godot-M03-projeto
           path: dist/
       - name: Publicar projeto editavel validado
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="godot-m02-${GITHUB_SHA:0:8}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M02 - fauna nativa" --notes "Protótipo visual nativo; ecologia ainda não migrada. APK debug somente se exportação passar."
-          gh release upload "$tag" dist/Ilha_Viva_Godot_M02.zip --clobber
+          tag="godot-m03-${GITHUB_SHA:0:8}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M03 - fauna nativa" --notes "Protótipo visual nativo; ecologia ainda não migrada. APK debug somente se exportação passar."
+          gh release upload "$tag" dist/Ilha_Viva_Godot_M03.zip dist/capturas/*.png --clobber
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -81,17 +98,17 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
-          "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Ilha_Viva_M02.apk"
-          test -s dist/Ilha_Viva_M02.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Ilha_Viva_M02.apk
+          "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Ilha_Viva_M03.apk"
+          test -s dist/Ilha_Viva_M03.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Ilha_Viva_M03.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Ilha-Viva-Godot-M02-APK
-          path: dist/Ilha_Viva_M02.apk
+          name: Ilha-Viva-Godot-M03-APK
+          path: dist/Ilha_Viva_M03.apk
       - name: Publicar projeto e APK de desenvolvimento
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="godot-m02-${GITHUB_SHA:0:8}"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M02 - migração piloto" --notes "Projeto visual nativo. Ecologia ainda não migrada. APK debug, sem validação em aparelho físico."
-          gh release upload "$tag" dist/Ilha_Viva_M02.apk --clobber
+          tag="godot-m03-${GITHUB_SHA:0:8}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "Godot M03 - migração piloto" --notes "Projeto visual nativo. Ecologia ainda não migrada. APK debug, sem validação em aparelho físico."
+          gh release upload "$tag" dist/Ilha_Viva_M03.apk --clobber

@@ -70,7 +70,8 @@ with sync_playwright() as p:
             animal_atlases:{livestock:LV_ATLAS,forest:FW_ATLAS,fox:PX_ATLAS},
             solid:SCENES.filter(o=>!o.building).map(({x,y,hw,depth})=>({x,y,hw,depth})),
             river_polys:[bank(0,Math.floor(bridgeY-15)),bank(Math.ceil(bridgeY+15),MAP_H)],
-            source_farm:farm}
+            source_farm:farm,
+            aquatic_fixture:(()=>{const initial=structuredClone(farm.aquatic);let a=initial;const inputs=[],checkpoints=[];for(let i=1;i<=730;i++){const cl={tempC:12+15*Math.sin(i*2*Math.PI/365),rainMm:i%7===0?28:0,light:.65+.2*Math.cos(i*2*Math.PI/365)};inputs.push(cl);a=aqStep(a,cl,initial.day+i);aqValidate(a);if([1,30,90,365,730].includes(i))checkpoints.push({index:i,state:a});}return {initial,inputs,checkpoints}})()}
     }""")
     assert not errors,errors
     b.close()
@@ -125,6 +126,7 @@ for kind in sorted({a["kind"] for a in result["animals"]}):
                 frames.append(str(path.relative_to(OUT).as_posix()))
             clips[kind][action]={"frames":frames,"anchor":[width/2,height-2]}
 result["animal_clips"]=clips
+(OUT/"aquatic_fixture.json").write_text(json.dumps(result.pop("aquatic_fixture"),ensure_ascii=False))
 print("Animal clips:",len(clips),"species,",sum(len(c["frames"]) for g in clips.values() for c in g.values()),"frames")
 # Preserve initial scientific state as reference, not native active simulation.
 (OUT/"campo20_initial_state.json").write_text(json.dumps(result.pop("source_farm"),ensure_ascii=False))
