@@ -56,3 +56,7 @@ Histórias secundárias, relações entre NPCs e acontecimentos públicos evolue
 
 ## Contexto insular v0.4
 A fragilidade logística regional sustenta o conflito de abastecimento, conservação e autonomia; não depende de catástrofe constante. Estradas, comércio e ofícios locais conectam histórias. A comunidade pode resolver problemas sozinha, mas o jogador tem escolhas pessoais exclusivas no arco principal. Sem final obrigatório da simulação.
+
+
+## CP-42 | História inteiramente opcional
+Decisão explícita do usuário: jogador pode ignorar a campanha e continuar indefinidamente em qualquer ambiente disponível. Nenhum final encerra o save; não condicionar mecânicas essenciais ao arco principal. Recompensas funcionais têm alternativa coerente. Histórias locais e expansões futuras não reiniciam o mundo. Elenco inicial, família e propriedades vizinhas ainda não decididos; a lista de NPCs acima é candidata. Ver [[SANDBOX_PERMANENTE_EXPANSOES]].

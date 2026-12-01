@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "period": null,
+  "balance_verified": null,
+  "balance_verified_at": null,
+  "pilot_approved": false,
+  "entries": []
+}

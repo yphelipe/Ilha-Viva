@@ -1,0 +1,735 @@
+{
+  "schema": 1,
+  "checkpoint": "CP-40",
+  "status": "planning_only",
+  "note": "Dimensões candidatas de canvas, não escala final. Pivôs, footprints, âncoras e custos reais pendentes de medição. Não gerar automaticamente todos os estados.",
+  "budget": {
+    "monthly_user_reported": 2000,
+    "categories": {
+      "fauna": 650,
+      "terrain_flora": 350,
+      "buildings": 250,
+      "characters": 250,
+      "furniture_objects": 150,
+      "ui": 50,
+      "reserve": 300
+    },
+    "pilot_cap": 100,
+    "lot1_additional_cap": 400,
+    "requires_user_visual_approval_before_lot1": true
+  },
+  "entries": [
+    {
+      "id": "fox",
+      "category": "fauna",
+      "lot": "pilot",
+      "canvas_candidate_px": [
+        96,
+        96
+      ],
+      "states": [
+        "idle_standing",
+        "walk",
+        "trot",
+        "gallop",
+        "eat",
+        "drink",
+        "sleep",
+        "alert",
+        "pounce"
+      ],
+      "placement": "existing_species:fox",
+      "status": "planned",
+      "directions": [
+        "S",
+        "N",
+        "E",
+        "W"
+      ],
+      "first_pass": [
+        "idle_standing",
+        "walk"
+      ],
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "cow",
+      "category": "fauna",
+      "lot": "pilot",
+      "canvas_candidate_px": [
+        128,
+        128
+      ],
+      "states": [
+        "idle_standing",
+        "walk",
+        "trot",
+        "graze",
+        "drink",
+        "ruminate",
+        "lie_down",
+        "rise"
+      ],
+      "placement": "existing_species:cow",
+      "status": "planned",
+      "directions": [
+        "S",
+        "N",
+        "E",
+        "W"
+      ],
+      "first_pass": [
+        "idle_standing",
+        "walk"
+      ],
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "hen",
+      "category": "fauna",
+      "lot": "pilot",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "idle_standing",
+        "walk",
+        "run",
+        "peck",
+        "scratch",
+        "drink",
+        "nest",
+        "sleep"
+      ],
+      "placement": "existing_species:hen",
+      "status": "planned",
+      "directions": [
+        "S",
+        "N",
+        "E",
+        "W"
+      ],
+      "first_pass": [
+        "idle_standing",
+        "walk"
+      ],
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "house_module",
+      "category": "buildings",
+      "lot": "pilot",
+      "canvas_candidate_px": [
+        256,
+        256
+      ],
+      "states": [
+        "degraded",
+        "repaired"
+      ],
+      "placement": "existing:casa",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "bed",
+      "category": "furniture",
+      "lot": "pilot",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "empty",
+        "occupied"
+      ],
+      "placement": "existing:casa_cama_0",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "rabbit",
+      "category": "fauna",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "idle_standing",
+        "hop",
+        "sprint",
+        "eat",
+        "drink",
+        "rest",
+        "alert"
+      ],
+      "placement": "existing_species:rabbit",
+      "status": "planned",
+      "directions": [
+        "S",
+        "N",
+        "E",
+        "W"
+      ],
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "squirrel",
+      "category": "fauna",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "idle_standing",
+        "hop",
+        "sprint",
+        "eat",
+        "cache",
+        "climb",
+        "rest"
+      ],
+      "placement": "existing_species:squirrel",
+      "status": "planned",
+      "directions": [
+        "S",
+        "N",
+        "E",
+        "W"
+      ],
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "rooster",
+      "category": "fauna",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "idle_standing",
+        "walk",
+        "run",
+        "peck",
+        "drink",
+        "crow",
+        "sleep"
+      ],
+      "placement": "existing_species:rooster",
+      "status": "planned",
+      "directions": [
+        "S",
+        "N",
+        "E",
+        "W"
+      ],
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "cardinal",
+      "category": "fauna",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "perch",
+        "hop",
+        "peck",
+        "takeoff",
+        "fly",
+        "land"
+      ],
+      "placement": "existing_species:cardinal",
+      "status": "planned",
+      "directions": [
+        "S",
+        "N",
+        "E",
+        "W"
+      ],
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "house_door",
+      "category": "buildings",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        96
+      ],
+      "states": [
+        "degraded",
+        "closed",
+        "open",
+        "repaired"
+      ],
+      "placement": "existing:casa",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "coop",
+      "category": "buildings",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        192,
+        192
+      ],
+      "states": [
+        "degraded",
+        "repaired",
+        "roof_layer",
+        "interior"
+      ],
+      "placement": "existing:galinheiro",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "shed",
+      "category": "buildings",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        192,
+        192
+      ],
+      "states": [
+        "degraded",
+        "repaired",
+        "roof_layer",
+        "interior"
+      ],
+      "placement": "existing:deposito",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "fence",
+      "category": "buildings",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "intact",
+        "broken",
+        "corner",
+        "end"
+      ],
+      "placement": "zone:piquete_aves",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "gate",
+      "category": "buildings",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "open",
+        "closed",
+        "broken"
+      ],
+      "placement": "zone:piquete_aves",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "chest",
+      "category": "furniture",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "placement": "existing:casa_bau_2",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "nest",
+      "category": "furniture",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        48,
+        48
+      ],
+      "states": [
+        "empty",
+        "occupied",
+        "egg"
+      ],
+      "placement": "existing:galinheiro_ninho_0",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "feeder",
+      "category": "furniture",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "empty",
+        "partial",
+        "full"
+      ],
+      "placement": "existing:comedouro",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "waterer",
+      "category": "furniture",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "empty",
+        "partial",
+        "full"
+      ],
+      "placement": "existing:bebedouro",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "grass_soil",
+      "category": "terrain",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        32,
+        32
+      ],
+      "states": [
+        "grass",
+        "bare",
+        "transition"
+      ],
+      "placement": "terrain:world",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "path",
+      "category": "terrain",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        32,
+        32
+      ],
+      "states": [
+        "dirt",
+        "grass_edge"
+      ],
+      "placement": "terrain:world",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "riverbank",
+      "category": "terrain",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        32,
+        32
+      ],
+      "states": [
+        "water",
+        "bank",
+        "transition"
+      ],
+      "placement": "terrain:existing_river",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "weeds",
+      "category": "flora",
+      "lot": "lot1",
+      "canvas_candidate_px": [
+        64,
+        64
+      ],
+      "states": [
+        "low",
+        "dense",
+        "cut"
+      ],
+      "placement": "zone:recoverable",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "barn",
+      "category": "buildings",
+      "lot": "backlog",
+      "canvas_candidate_px": [
+        320,
+        320
+      ],
+      "states": [
+        "degraded",
+        "repaired",
+        "roof_layer",
+        "interior"
+      ],
+      "placement": "existing:celeiro",
+      "status": "planned",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "protagonist",
+      "category": "characters",
+      "lot": "preserve",
+      "canvas_candidate_px": null,
+      "states": [],
+      "placement": "existing:player",
+      "status": "preserve_existing",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    },
+    {
+      "id": "social_characters",
+      "category": "characters",
+      "lot": "blocked",
+      "canvas_candidate_px": null,
+      "states": [],
+      "placement": "decision:community_family",
+      "status": "blocked_pending_user",
+      "directions": null,
+      "first_pass": null,
+      "asset_id": null,
+      "job_ids": [],
+      "actual_generations": null,
+      "ground_pivot": null,
+      "footprint_polygon": null,
+      "world_scale": null,
+      "interaction_anchor": null,
+      "sha256": null
+    }
+  ]
+}

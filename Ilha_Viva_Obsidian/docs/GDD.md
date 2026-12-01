@@ -533,3 +533,43 @@ Detalhes em [[GODOT_M04_RELATORIO]].
 - **Ecologia:** biomassa vegetal sustentada (mín. 228 kg C na seca em 5 anos). Pasto com resíduo mínimo e cercado; banco de sementes e regeneração; fenologia; mastro com safras variáveis; frutos silvestres; decomposição de madeira e folhas. A vaca depende de feno comprado e a raposa da paisagem (fronteiras explícitas, sem compensação por fome).
 - **Cenário vivo:** gramado em camadas por estação, flores, samambaias, arbustos, juncos, rochas, objetos de trabalho, lanternas que acendem à noite e sombras das árvores seguindo o sol.
 Detalhes em [[GODOT_M05_RELATORIO]].
+
+
+## CP-38 | Abertura: propriedade comprada e degradada
+Decisão aprovada em 01/12/2026: protagonista compra lote barato e parcialmente abandonado no Vale do Amieiro, cercado pela floresta fictícia dos EUA; recuperação, personalização e expansão são o eixo do gameplay. Não é herança nem propriedade pronta. Especificação e propostas de balanceamento: [[ABERTURA_PROPRIEDADE_M06]]. Preservar M05 ecológico, protagonista e arte anterior; rig procedural rejeitado como arte definitiva. M06 ainda documental nesta branch; não declarar implementação.
+
+
+## CP-40 | Produção artística PixelLab
+PixelLab contratada conforme usuário, com 2000 gerações mensais informadas. Pipeline e orçamento em [[PIXELLAB_PIPELINE_M06]], catálogo em `godot/design/pixellab_catalog_m06.json`. Preservar arte aprovada, desacoplar biomecânica da textura, conferir saldo e custo real, aprovação visual antes de lotes. Moradores, sítios vizinhos e família continuam em aberto.
+
+
+## CP-41 | Construção e sobrevivência rural
+Direção confirmada: sobrevivência, progressão rural inspirada em Harvest Moon e mundo interativo autônomo. Especificação candidata [[CONSTRUCAO_INTERIORES_M06]] define reformas por componente, interiores, instalações, obras, necessidades e contratos de integração. `godot/design/construction_catalog_m06.json` complementa catálogo artístico CP-40. Manter decisões sociais abertas, sem gastos/implementação nesta revisão.
+
+
+## CP-42 | Regra central: jogo sem fim obrigatório
+Ilha Viva é sandbox permanente. História opcional, sem bloqueio de funções essenciais por campanha, continuidade no mesmo save após qualquer desfecho. Atualizações futuras expandem sistemas, ambientes e moradores. Especificação [[SANDBOX_PERMANENTE_EXPANSOES]]; IDs estáveis, conteúdo orientado a dados, migrações versionadas e regressões de longa duração. Escopo social inicial e família continuam em aberto. Esta etapa é documental.
+
+
+## CP-43 | Ciclo rural integrado
+[[PRODUCAO_RURAL_M06]] define agricultura, pecuária, genética candidata, economia e proteção baseadas no motor M05. Primeira fatia duas culturas e galinha, compra/estoque/produção/venda reais; ração gratuita proibida na campanha, perfil QA legado preservado. Contratos candidatos `godot/design/rural_contract_m06.json`. Espécies, preços e coeficientes a calibrar. Nenhum código alterado.
+
+
+## CP-44 | Execução M06 consolidada
+[[MISSAO_CLAUDE_M06]] é a especificação de execução vigente, consolidando CP-38 a CP-43. Primeira fatia rural funcional, preservando M05, sandbox permanente, economia real, arte aprovada, piloto PixelLab com gates e testes. Esta revisão não altera runtime nem confirma execução do Claude.
+
+
+## CP-48 | Expansão ecológica M07
+[[EXPANSAO_ECOLOGICA_M07]] especifica habitats, corredores, fauna/flora candidata, comportamento offline e exploração. Espécies grandes exigem escala territorial e fluxos plausíveis. ChatGPT facilita com pesquisa/design/auditoria; Claude executa arte e código Godot. M07 condicionado à validação M06, sem gastos novos ou elenco social definido.
+
+
+## CP-49 | Mundo continental expansível
+Aprovado mundo gigante, fauna diversificada, inclusive espécies de outras origens quando ecologicamente compatíveis. [[MUNDO_CONTINENTAL_E_BIODIVERSIDADE]] estabelece ecorregiões, fichas, fluxos, streaming e LOD. Escala e espécies finais ainda não congeladas; preservar M06 e saves.
+
+
+## CP-50 | Sem sistema de combate tradicional
+Decisão do usuário: proteger propriedade e afastar fauna por prevenção, barreiras, armazenamento, alerta, manejo e retirada segura. Predação natural permanece. Dicas contextuais de moradores quando incluídos; alternativa acessível sem NPC. [[CONVIVENCIA_FAUNA_SEM_COMBATE]] define comportamento e critérios. Não introduzir armas/XP de abate. 
+
+
+## CP-51 | Fechamento de pré-produção M06
+[[FECHAMENTO_PRE_PRODUCAO_M06]] consolida ordem de produção de sprites, integração e entrega jogável. [[MISSAO_CLAUDE_M06]] com complementos vigentes é a missão de execução. Não bloquear M06 por decisões sociais, mapa continental completo ou catálogo futuro; preservar autonomia ecológica, arte aprovada, sandbox e ausência de combate. Nenhum runtime alterado nesta etapa.

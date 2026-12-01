@@ -244,3 +244,58 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 
 ## Diretriz complementar | pipeline de arte e aprendizagem
 Produzir sprites em paralelo ao roteiro Godot, por lotes ligados a gameplay. Auditar, recuperar Gemini acessível, preservar aprovados, usar ferramentas gratuitas disponíveis, controlar custos e não comprar PixelLab sem autorização. Integrar e validar em Godot; revisão humana e Android físico continuam obrigatórios. Skill canônica `.agents/skills/pipeline-producao-sprites/SKILL.md` e missão [[MISSAO_CLAUDE_ARTE_SKILLS]]. Cada agente mantém skills pertinentes com aprendizados comprovados, evidência, procedimento e limites, sem duplicar longos históricos. Esta proposta é documental, sem novos sprites, build ou testes; integrar após a missão Claude corrente.
+
+## CP-38 | Planejamento de abertura M06
+Retomar por [[docs/ABERTURA_PROPRIEDADE_M06]] e [[docs/checkpoints/CP-2026-12-01-38]]. Branch `planejamento/m06-propriedade-abandonada`, base M05 `badf4b3`. Decisão: compra de lote degradado na floresta, recuperação e evolução. Não enviar missão antes de fechar planejamento. A branch do Claude permanece intacta.
+
+
+## CP-39 | Autonomia e orçamento artístico
+[[docs/ESCOPO_SOCIAL_E_ORCAMENTO_ARTE]] registra orçamento hipotético de 2000 gerações, mundo autônomo e decisões sociais pendentes (moradores, sítios, família). Não assumir comunidade aprovada nem gastar créditos. Retomar CP-38 e CP-39 juntos.
+
+
+## CP-40 | PixelLab contratada
+Retomar por [[docs/PIXELLAB_PIPELINE_M06]] e `godot/design/pixellab_catalog_m06.json`. Usuário informou 2000 gerações/mês e MCP no Claude; saldo não verificado. Piloto máximo 100, lote 1 condicional máximo 400 adicionais, 1500 retidas. Nenhuma geração nesta etapa. CP-38/39 seguem vigentes exceto status de contratação.
+
+
+## CP-41 | Construção, interiores e sobrevivência
+Retomar por [[docs/CONSTRUCAO_INTERIORES_M06]] e `godot/design/construction_catalog_m06.json`. Reformas por componentes, instalações funcionais, sobrevivência calibrável e construção modular. Catálogo complementar de 20 grupos; não gerar antes dos gates CP-40. Comunidade e família em aberto. Nenhum runtime alterado.
+
+
+## CP-42 | Sandbox permanente
+Decisão explícita: jogo sem final obrigatório, história opcional e expansões futuras com novos moradores e conteúdos. Retomar [[docs/SANDBOX_PERMANENTE_EXPANSOES]]. Quantidade inicial de moradores, propriedades vizinhas e família ainda em aberto. Preservar saves e núcleo autônomo. Planejamento, sem implementação.
+
+
+## CP-43 | Produção rural integrada
+Retomar [[docs/PRODUCAO_RURAL_M06]] e `godot/design/rural_contract_m06.json`. Auditoria M05 identificou ração externa sem economia; separar campanha e QA legado. Agricultura, pecuária, genética, mercado e proteção planejados; próxima etapa consolidar missão M06. Nenhum runtime/arte/teste executado.
+
+
+## CP-44 | Missão M06 pronta para execução
+Abrir [[docs/MISSAO_CLAUDE_M06]]. Base M05 badf4b3517ce21fa63eeec10098fe76dc3689ec2, branch de planejamento descendente direto verificada. Integrar após conferir HEAD. A missão consolida CP-38 a CP-43, com programação em paralelo ao piloto PixelLab (até 100 gerações, lote posterior até 400 somente após aprovação visual). Não alterar main, não reiniciar, não declarar build/teste/gasto antes de execução. Próximo: usuário enviar comando ao Claude e avaliar entregas.
+
+
+## CP-45 | Guarda de orçamento PixelLab
+[[docs/checkpoints/CP-2026-12-01-45]]: ferramenta offline `tools/pixellab_budget_m06.mjs`, modelo `godot/design/pixellab_ledger_template.json`, 33 verificações V8 aprovadas. CLI/MCP/CI pendentes. Missão M06 CP-44 permanece vigente; sem gasto ou alteração de runtime.
+
+
+## CP-46 | QA de sprites
+[[docs/checkpoints/CP-2026-12-01-46]]: validadores de PNG/manifesto, 29 verificações JS e 9 Python com dados sintéticos aprovadas. Risco de ZIP editável sem godot/data registrado. Nenhuma geração ou alteração do runtime. Missão CP-44 permanece vigente.
+
+
+## CP-47 | Referência de mercado animal
+[[docs/checkpoints/CP-2026-12-01-47]]: `tools/reference_animal_market_m06.mjs`, reserva/entrega/cancelamento com 35 verificações V8 aprovadas. Modelo isolado, sem integração Godot, sem gasto. Missão M06 CP-44 vigente.
+
+
+## CP-48 | Planejamento M07: mundo vivo
+[[docs/EXPANSAO_ECOLOGICA_M07]] reúne referências científicas, habitats, fauna/flora candidata, IA, LOD e exploração. Divisão aprovada: ChatGPT pesquisa, planeja e audita; Claude implementa Godot, gera artes via MCP e testa. CP-44 permanece missão vigente M06; M07 não autoriza execução ou gastos. Nenhum runtime alterado.
+
+
+## CP-49 | Mundo continental gigantesco
+[[docs/MUNDO_CONTINENTAL_E_BIODIVERSIDADE]]: decisão do usuário de mapa gigante, muitas espécies e inclusão de outras regiões mediante compatibilidade. Apalaches são ponto inicial, não limite. M06 vigente, M07 planejamento, sem gasto.
+
+
+## CP-50 | Convivência com fauna sem combate
+[[docs/CONVIVENCIA_FAUNA_SEM_COMBATE]] registra proteção não letal, atrativos, barreiras, dissuasão segura, memória e dicas dos moradores. M06: proteção básica; M07+ expansão. Nenhum gasto/implementação nesta revisão.
+
+
+## CP-51 | Pré-produção encerrada, Claude liberado
+Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila P0-P5, integração dos sprites, critérios de entrega e escopo não bloqueante consolidados. CP-45/46/47 são ferramentas de apoio, CP-48/49/50 diretrizes de expansão e convivência. Não acumular documentação como requisito para iniciar execução. Nenhum runtime ou gasto nesta revisão.

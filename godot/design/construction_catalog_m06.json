@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "checkpoint": "CP-41",
+  "status": "planning_only",
+  "note": "Complementa o catálogo PixelLab CP-40; evitar duplicar IDs/gerações. P1/P2 são prioridades, não autorização de gasto. Todos os pivôs, dimensões e footprints dependem de medição no M05. Nenhum asset gerado.",
+  "groups": [
+    {
+      "id": "wall_wood",
+      "states": [
+        "degraded",
+        "repaired"
+      ],
+      "reuse_from": "house_module",
+      "placement": "wall_edge",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "roof",
+      "states": [
+        "damaged",
+        "repaired"
+      ],
+      "reuse_from": "house_module",
+      "placement": "roof_layer",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "floor",
+      "states": [
+        "worn",
+        "repaired"
+      ],
+      "reuse_from": "house_module",
+      "placement": "room_grid",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "window",
+      "states": [
+        "damaged",
+        "closed",
+        "open"
+      ],
+      "reuse_from": "house_module",
+      "placement": "wall_socket",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "porch",
+      "states": [
+        "base",
+        "steps",
+        "railing"
+      ],
+      "reuse_from": "house_module",
+      "placement": "entry_socket",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "table",
+      "states": [
+        "empty",
+        "set"
+      ],
+      "reuse_from": null,
+      "placement": "casa_mesa_0",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "chair",
+      "states": [
+        "empty",
+        "occupied"
+      ],
+      "reuse_from": null,
+      "placement": "room_uv",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "stove",
+      "states": [
+        "off",
+        "on"
+      ],
+      "reuse_from": null,
+      "placement": "kitchen_uv",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "sink",
+      "states": [
+        "empty",
+        "in_use"
+      ],
+      "reuse_from": null,
+      "placement": "kitchen_uv",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "shelf",
+      "states": [
+        "empty",
+        "stocked"
+      ],
+      "reuse_from": null,
+      "placement": "deposito_uv",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "lamp",
+      "states": [
+        "off",
+        "on"
+      ],
+      "reuse_from": null,
+      "placement": "room_uv",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "perch",
+      "states": [
+        "empty",
+        "occupied"
+      ],
+      "reuse_from": null,
+      "placement": "galinheiro_uv",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "animal_bedding",
+      "states": [
+        "dry",
+        "wet",
+        "dirty"
+      ],
+      "reuse_from": null,
+      "placement": "facility_floor",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "stall",
+      "states": [
+        "open",
+        "closed"
+      ],
+      "reuse_from": null,
+      "placement": "celeiro_uv",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "hay_rack",
+      "states": [
+        "empty",
+        "partial",
+        "full"
+      ],
+      "reuse_from": null,
+      "placement": "celeiro_uv",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "workbench",
+      "states": [
+        "idle",
+        "in_use"
+      ],
+      "reuse_from": null,
+      "placement": "future_workshop",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "cistern",
+      "states": [
+        "empty",
+        "partial",
+        "full"
+      ],
+      "reuse_from": null,
+      "placement": "validated_water_zone",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "compost_bin",
+      "states": [
+        "empty",
+        "fresh",
+        "mature"
+      ],
+      "reuse_from": null,
+      "placement": "validated_compost_zone",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "debris",
+      "states": [
+        "branch",
+        "stone",
+        "board"
+      ],
+      "reuse_from": null,
+      "placement": "recoverable_lot",
+      "priority": "P1",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    },
+    {
+      "id": "repair_site",
+      "states": [
+        "planned",
+        "in_progress"
+      ],
+      "reuse_from": null,
+      "placement": "building_footprint",
+      "priority": "P2",
+      "status": "planned_not_generated",
+      "generation_gate": "CP-40 visual approval and measured cost",
+      "native_size": null,
+      "world_scale": null,
+      "ground_pivot": null,
+      "footprint": null,
+      "interaction_anchor": null,
+      "asset_id": null,
+      "actual_generations": null
+    }
+  ]
+}

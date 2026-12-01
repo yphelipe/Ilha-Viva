@@ -1,0 +1,79 @@
+// Ilha Viva CP-45 | Offline PixelLab budget guard. No network or generation.
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
+export function auditBudget(ledger, request=null){
+  const caps={fauna:650,terrain_flora:350,buildings:250,characters:250,furniture_objects:150,ui:50,reserve:300};
+  const pilot={fauna:75,buildings:15,furniture_objects:10};
+  const lot1={fauna:225,terrain_flora:75,buildings:60,furniture_objects:40};
+  const errors=[],blocks=[],ids=new Set(),jobs=new Set();
+  const used={pilot:0,lot1:0},byCategory={},byPhase={pilot:{},lot1:{}};
+  let charged=0,pending=0,activePending=0;
+  const isNum=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0&&Math.round(n*1000)===n*1000;
+  const milli=n=>Math.round(n*1000);
+  if(!ledger||typeof ledger!=="object"||Array.isArray(ledger)) return {ok:false,errors:["ledger invalido"]};
+  if(ledger.schema!==1) errors.push("schema deve ser 1");
+  if(typeof ledger.period!=="string"||!ledger.period.trim())errors.push("periodo da franquia ausente");
+  if(!isNum(ledger.balance_verified))errors.push("saldo verificado invalido ou ausente");
+  if(!Array.isArray(ledger.entries))errors.push("entries deve ser array");
+  function record(e,i,proposal=false){
+    const prefix=proposal?"pedido":"entrada "+i;
+    if(!e||typeof e!=="object"){errors.push(prefix+": invalida");return;}
+    if(typeof e.id!=="string"||!e.id.trim()||ids.has(e.id))errors.push(prefix+": ID ausente/duplicado");else ids.add(e.id);
+    if(e.job_id!=null){if(typeof e.job_id!=="string"||!e.job_id.trim()||jobs.has(e.job_id))errors.push(prefix+": job_id invalido/duplicado");else jobs.add(e.job_id);}
+    if(!Object.prototype.hasOwnProperty.call(used,e.phase)){errors.push(prefix+": fase nao liberada");return;}
+    const phase=e.phase,limit=phase==="pilot"?pilot:lot1;
+    if(!Object.prototype.hasOwnProperty.call(limit,e.category)){errors.push(prefix+": categoria nao permitida nesta fase");return;}
+    if(!["reserved","submitted","settled","cancelled","failed"].includes(e.status)){errors.push(prefix+": status invalido");return;}
+    if(["submitted","settled","failed"].includes(e.status)&&!e.job_id)errors.push(prefix+": job_id obrigatorio para chamada enviada");
+    if(!isNum(e.estimate)||!isNum(e.actual??0)){errors.push(prefix+": custo invalido");return;}
+    if(["settled","failed","cancelled"].includes(e.status)&&!isNum(e.actual))errors.push(prefix+": custo real obrigatorio ao fechar");
+    if(["reserved","submitted"].includes(e.status)&&e.estimate<=0)errors.push(prefix+": reserva deve ser positiva");
+    if(e.status==="reserved"&&e.job_id)errors.push(prefix+": reserva ainda nao enviada nao deve ter job_id");
+    if(["reserved","submitted"].includes(e.status)&&(e.actual??0)!==0)errors.push(prefix+": custo real somente ao fechar");
+    if(proposal&&e.status!=="reserved")errors.push(prefix+": pedido deve estar reservado");
+    const open=["reserved","submitted"].includes(e.status);
+    const amount=milli(open?e.estimate:e.actual??0);
+    if(open){pending+=amount;activePending++;}else charged+=amount;
+    used[phase]+=amount;
+    byCategory[e.category]=(byCategory[e.category]??0)+amount;
+    byPhase[phase][e.category]=(byPhase[phase][e.category]??0)+amount;
+    if(phase==="lot1"&&ledger.pilot_approved!==true)blocks.push(prefix+": lote 1 exige aprovacao visual");
+  }
+  (Array.isArray(ledger.entries)?ledger.entries:[]).forEach((e,i)=>record(e,i));
+  if(request!==null){
+    if(activePending>0) blocks.push("reconciliar reservas/jobs pendentes antes de nova chamada");
+    record(request,"",true);
+  }
+  for(const phase of ["pilot","lot1"]){
+    const cap=phase==="pilot"?100:400;
+    if(used[phase]>cap*1000)blocks.push("teto da fase "+phase+" excedido");
+    const limits=phase==="pilot"?pilot:lot1;
+    for(const [k,v] of Object.entries(byPhase[phase]))if(v>limits[k]*1000)blocks.push("teto "+phase+"/"+k+" excedido");
+  }
+  for(const [k,v] of Object.entries(byCategory))if(v>caps[k]*1000)blocks.push("teto mensal de "+k+" excedido");
+  if(charged+pending>2000000)blocks.push("franquia mensal de 2000 excedida");
+  if(isNum(ledger.balance_verified)&&pending>milli(ledger.balance_verified))blocks.push("reservas excedem saldo verificado (conservador; reconciliar cobrancas pendentes)");
+  if(typeof ledger.balance_verified_at!=="string"||!Number.isFinite(Date.parse(ledger.balance_verified_at)))errors.push("data da verificacao de saldo ausente/invalida");
+  const display=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v/1000]));
+  return {ok:errors.length===0&&blocks.length===0,errors,blocks,charged:charged/1000,pending:pending/1000,committed:(charged+pending)/1000,phase:display(used),categories:display(byCategory),note:"Estimativas locais, nao consultam MCP. Revalidar saldo imediatamente antes da chamada. Reservas pendentes bloqueiam nova chamada por seguranca."};
+}
+
+function selfTest(){
+ const base=()=>({schema:1,period:"ciclo-teste",balance_verified:2000,balance_verified_at:"2026-12-01T12:00:00Z",pilot_approved:false,entries:[]});
+ const req=(o={})=>({id:"r1",phase:"pilot",category:"fauna",estimate:1,status:"reserved",...o});
+ const done=(o={})=>req({job_id:"j1",status:"settled",actual:1,...o});
+ let count=0;const failures=[];const check=(name,condition)=>{count++;if(!condition)failures.push(name);};
+ const valid=(b,r=null)=>auditBudget(b,r).ok;
+ check("empty",valid(base()));check("request",valid(base(),req()));check("exact cap",valid(base(),req({estimate:75})));check("category cap",!valid(base(),req({estimate:76})));check("unknown phase",!valid(base(),req({phase:"future"})));check("blocked category",!valid(base(),req({category:"characters"})));check("lot gate",!valid(base(),req({phase:"lot1"})));check("lot approved",valid({...base(),pilot_approved:true},req({phase:"lot1"})));check("lot cap",!valid({...base(),pilot_approved:true},req({phase:"lot1",estimate:226})));check("negative",!valid(base(),req({estimate:-1})));check("nan",!valid(base(),req({estimate:NaN})));check("no balance",!valid({...base(),balance_verified:null},req()));check("no time",!valid({...base(),balance_verified_at:null},req()));check("no period",!valid({...base(),period:""}));check("low balance",!valid({...base(),balance_verified:0},req()));check("equal balance",valid({...base(),balance_verified:1},req()));check("duplicate request",!valid({...base(),entries:[done()]},req()));check("duplicate job",!valid({...base(),entries:[done(),done({id:"r2"})]}));check("pending blocks",!valid({...base(),entries:[req()]},req({id:"r2"})));check("submitted blocks",!valid({...base(),entries:[req({status:"submitted",job_id:"j"})]},req({id:"r2"})));check("settled then request",valid({...base(),entries:[done()]},req({id:"r2"})));check("settled missing actual",!valid({...base(),entries:[done({actual:null})]}));check("settled missing job",!valid({...base(),entries:[done({job_id:null})]}));check("cancelled zero",auditBudget({...base(),entries:[req({status:"cancelled",actual:0})]}).charged===0);check("failed charged",auditBudget({...base(),entries:[done({status:"failed",actual:3})]}).charged===3);check("overrun detected",!valid({...base(),entries:[done({actual:80})]}));check("fraction",auditBudget(base(),req({estimate:0.125})).pending===0.125);check("reserved zero",!valid(base(),req({estimate:0})));check("reserved job",!valid(base(),req({job_id:"j"})));check("open actual",!valid(base(),req({actual:1})));check("invalid entries",!valid({...base(),entries:null}));check("unknown category",!valid(base(),req({category:"constructor"})));check("phase actual sum",auditBudget({...base(),entries:[done({actual:2})]},req({id:"r2",estimate:3})).phase.pilot===5);
+ return {count,passed:count-failures.length,failures};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    const args = process.argv.slice(2);
+    if (args[0] === "--self-test") { const r = selfTest(); console.log(JSON.stringify(r,null,2)); process.exitCode = r.failures.length ? 1 : 0; }
+    else if (args.length === 1 || args.length === 2) { const ledger=JSON.parse(readFileSync(args[0],"utf8")); const req=args[1]?JSON.parse(readFileSync(args[1],"utf8")):null; const r=auditBudget(ledger,req); console.log(JSON.stringify(r,null,2)); process.exitCode=r.ok?0:1; }
+    else { console.error("Usage: node tools/pixellab_budget_m06.mjs --self-test | ledger.json [request.json]"); process.exitCode=2; }
+  } catch(e) { console.error(e.message); process.exitCode=2; }
+}

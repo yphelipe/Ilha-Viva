@@ -145,3 +145,23 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 4. **Sem geração externa:** PixelLab (1 geração) e Higgsfield (0,55 crédito) não foram usados; arte original em Pillow.
 5. **Save schema 2** com migração do schema 1 (M04 continua sem camada de ecologia).
 6. **Luz noturna por PointLight2D** sob CanvasModulate, em vez de sprites de brilho.
+
+
+## CP-38 | 01/12/2026
+Aprovado pelo usuário: protagonista compra lote barato, degradado e parcialmente abandonado na floresta fictícia dos EUA e melhora progressivamente. Aprovada continuidade de planejamento e registro persistente. Propostas ainda ajustáveis (saldo, calendário, preços, upgrades, mapa e sequência): [[ABERTURA_PROPRIEDADE_M06]]. Rejeitada qualidade artística procedural M05; recuperar arte anterior sem perder evolução biomecânica/ecológica; PixelLab ainda não contratada nem autorizada para gastos.
+
+
+## CP-42 | 01/12/2026
+Aprovado: jogo sem final obrigatório, história opcional, continuidade livre e futuras atualizações com novos conteúdos/moradores. Não confundir com mapa literalmente infinito. Quantidade de moradores no lançamento, sítios vizinhos, família, envelhecimento humano e sucessão ainda em aberto. Ver [[SANDBOX_PERMANENTE_EXPANSOES]].
+
+
+## CP-48 | Divisão de trabalho
+Usuário definiu ChatGPT como direção, pesquisa, planejamento, documentação, auditoria e apoio auxiliar; Claude Code responsável por criação de artes PixelLab/MCP, implementação Godot, integração e builds/testes. Evitar código paralelo descartável e gastos por este ambiente. M07 é planejamento futuro, não substitui missão M06 CP-44.
+
+
+## CP-49 | Escala e biodiversidade
+Usuário aprovou mapa gigante e muitos animais, permitindo espécies de outras regiões se compatíveis. Apalaches são ponto de partida do continente fictício, não fronteira do jogo. Tamanho físico e elenco final pendentes; novas artes não autorizadas nesta revisão.
+
+
+## CP-50 | Manejo não letal
+Usuário definiu afastamento de animais e proteção da propriedade em vez de combate; moradores poderão ensinar dicas. Elenco, família e quantidade inicial permanecem abertos. Ver [[CONVIVENCIA_FAUNA_SEM_COMBATE]].
