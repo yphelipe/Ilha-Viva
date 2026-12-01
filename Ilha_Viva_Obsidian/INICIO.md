@@ -307,3 +307,7 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## CP-53 | Pesquisa de referências
 [[docs/REFERENCIAS_FARMING_SOBREVIVENCIA]]: análise de Stardew Valley, Vintage Story, The Long Dark, Project Zomboid, Eco, Roots of Pacha, Story of Seasons, Medieval Dynasty, Don't Starve, UnReal World e Dinkum. Princípios adaptáveis, fontes e backlog; nenhuma autorização de gasto. M06 continua em execução pelo Claude.
+
+
+## CP-54 | Auditoria de fechamento M06
+[[docs/checkpoints/CP-2026-12-01-54]]: HEAD Claude 05a5fa6, campanha integrada à cena normal, CI anterior verde e APK físico pendente; gate visual de escala, 74/100 piloto e reserva 300. Fechar ciclo rural, arte integrada e release testável antes de ampliar escopo. Sem novos gastos ou alterações de runtime.
