@@ -22,3 +22,7 @@ Trilhas orgânicas, observação e diário de campo opcional, vestígios, coleta
 Claude usa PixelLab, CP-40/45/46, referências aprovadas, catálogo por espécie/habitat, estados próprios, contatos e pivôs; arte modular, não pranchas genéricas de todos os animais. Não gastar créditos reservados ao M06. P1 shortlist após medir custo real do piloto. Referência científica não é licença para copiar foto. Proposta de produção: uma espécie nova por grupo funcional com comportamento e arte integrada, e vegetação/margem modular em paralelo, sem perder coerência.
 ## Gates
 M06 integrado, arte aprovada e regressões verificadas antes de expandir. M07A habitats e corredores, M07B comportamento/memória e fauna P1 selecionada, M07C exploração e flora, M07D QA e performance. Divisão de frentes proposta, não datas. Nenhum código, asset, teste ou geração executado nesta etapa. Registrar resultados reais em checkpoints; atualizar GDD e Obsidian. 
+
+
+## Atualização CP-49
+Escopo continental gigante aprovado, com espécies de outras regiões condicionadas a compatibilidade ecológica, não apenas lista dos Apalaches. [[MUNDO_CONTINENTAL_E_BIODIVERSIDADE]] complementa e prevalece sobre limites geográficos anteriores; M06 segue vigente. 
