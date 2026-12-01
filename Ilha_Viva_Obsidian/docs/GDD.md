@@ -541,3 +541,7 @@ Decisão aprovada em 01/12/2026: protagonista compra lote barato e parcialmente 
 
 ## CP-40 | Produção artística PixelLab
 PixelLab contratada conforme usuário, com 2000 gerações mensais informadas. Pipeline e orçamento em [[PIXELLAB_PIPELINE_M06]], catálogo em `godot/design/pixellab_catalog_m06.json`. Preservar arte aprovada, desacoplar biomecânica da textura, conferir saldo e custo real, aprovação visual antes de lotes. Moradores, sítios vizinhos e família continuam em aberto.
+
+
+## CP-41 | Construção e sobrevivência rural
+Direção confirmada: sobrevivência, progressão rural inspirada em Harvest Moon e mundo interativo autônomo. Especificação candidata [[CONSTRUCAO_INTERIORES_M06]] define reformas por componente, interiores, instalações, obras, necessidades e contratos de integração. `godot/design/construction_catalog_m06.json` complementa catálogo artístico CP-40. Manter decisões sociais abertas, sem gastos/implementação nesta revisão.
