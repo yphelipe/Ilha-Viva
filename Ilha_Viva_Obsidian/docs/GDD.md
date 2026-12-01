@@ -527,3 +527,9 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 - **Fauna:** cada refeição, morte, nascimento e dispersão move estoques reais. Coelhos são crepusculares e a raposa noturna, com território maior que o vale; galinhas, vaca, esquilos e cardeais são diurnos.
 - **Saves:** automáticos ao fim de cada dia, com verificação de integridade e balanços.
 Detalhes em [[GODOT_M04_RELATORIO]].
+
+## CP-37 | Godot M05 (realismo físico, artístico e ecológico)
+- **Locomoção:** a fase da marcha avança com a distância percorrida (px por ciclo = comprimento de passo ÷ fração de apoio). Raposa anda, troa e galopa; vaca anda e troa; galinha e galo andam e correm; coelho e esquilo saltam. Vistas E/W/S/N, sombra de contato, aceleração, frenagem e giro por espécie.
+- **Ecologia:** biomassa vegetal sustentada (mín. 228 kg C na seca em 5 anos). Pasto com resíduo mínimo e cercado; banco de sementes e regeneração; fenologia; mastro com safras variáveis; frutos silvestres; decomposição de madeira e folhas. A vaca depende de feno comprado e a raposa da paisagem (fronteiras explícitas, sem compensação por fome).
+- **Cenário vivo:** gramado em camadas por estação, flores, samambaias, arbustos, juncos, rochas, objetos de trabalho, lanternas que acendem à noite e sombras das árvores seguindo o sol.
+Detalhes em [[GODOT_M05_RELATORIO]].

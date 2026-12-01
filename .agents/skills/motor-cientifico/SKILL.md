@@ -51,3 +51,10 @@ Separar tecido, reservas e estoque gestacional. Ao migrar uma espécie que ainda
 - Emular `Math.imul`/`>>>` em u32.
 - Não serializar doubles por JSON no Godot quando o determinismo importa.
 - Testes que alteram estoques devem lançar a alteração no razão (ex.: jejum lançado como respiração).
+
+
+## Aprendizado CP-37 (Godot M05)
+- Crescimento proporcional à biomassa torna zero um estado absorvente: exigir banco de sementes ou reserva de coroa.
+- Pastejo sempre com resíduo mínimo e cercado; capacidade de suporte pela produção primária líquida medida.
+- O leite deve ter C:N compatível (6,5), senão o N da mãe zera e os filhotes morrem.
+- Teste que altera um estoque deve lançar no razão.

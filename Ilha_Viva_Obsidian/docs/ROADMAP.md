@@ -291,3 +291,7 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 ## CP-36 | Godot M04 concluído localmente
 Feito: relógio, calendário, estações, dia/noite, clima, persistência, água no tick, solo/flora/horta/inventário com paridade, fauna ligada aos estoques, investigação da extinção, piscada medida, mapa da horta e estações. Pendente: publicar a branch e rodar o CI (bloqueio 403), teste no S23 e revisão visual.
 Próximo, M05: fenologia, decomposição detalhada, frutos e mastro, rebanho com balanço de pasto, novas culturas e ferramentas, lotes de sprites (Gemini/PixelLab com crédito) e TileMapLayer.
+
+## CP-37 | Godot M05 concluído localmente
+Feito: marcha sem deslizamento (testada), rig procedural de 6 espécies, ecologia sustentável com matriz plurianual, arte e cenário em camadas, lanternas e sombras. Pendente: CI do M05, revisão humana de arte, S23.
+Próximo, M06: fisiologia e ciclos vitais, cardeal e vistas S/N faltantes, economia de ração, interiores e NPCs, TileMapLayer e chunks.

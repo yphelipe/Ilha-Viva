@@ -14,9 +14,19 @@ static func ensure() -> void:
 	else:
 		data={"species":{}}
 
+## Art set switch: project setting ilhaviva/animal_art ("rig" default, "approved" = the
+## Campo 20 approved frames) or the command-line flag --art=approved.
+static func use_rig() -> bool:
+	for arg in OS.get_cmdline_user_args():
+		if arg=="--art=approved":
+			return false
+		if arg=="--art=rig":
+			return true
+	return str(ProjectSettings.get_setting("ilhaviva/animal_art","rig"))!="approved"
+
 static func has(kind: String) -> bool:
 	ensure()
-	return data.species.has(kind)
+	return use_rig() and data.species.has(kind)
 
 static func species(kind: String) -> Dictionary:
 	ensure()

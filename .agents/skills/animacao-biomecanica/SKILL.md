@@ -45,3 +45,10 @@ Derivar passo da distância efetiva, usar histerese nas trocas de eixo e testar 
   3. Aplicar permanência mínima de pose, histerese de velocidade e de direção.
   4. Posicionar o sprite em pixel inteiro.
 - **Evidência:** M03 com 3 trocas abaixo de 0,22 s e 11 alternâncias andar ↔ deitada em 20 s; M04 com 0.
+
+
+## Aprendizado CP-37 (Godot M05, comprovado por `gait_tests.gd`)
+- **Gatilho:** animal "arrasta" ou "patina".
+- **Procedimento:** gerar os quadros por cinemática (perna de 2 ossos); o pé de apoio recua no corpo exatamente a distância percorrida: `D = S/duty` e, se o desenho for escalado por `k`, `D_px = D_local × k`. Avançar a fase com a distância, não com o tempo. Verificar alcance da perna (nenhum pé apoiado fora do alcance). Marcha por faixa de velocidade, histerese de ±10 px/s.
+- **Falhas evitadas:** D em unidades locais com desenho escalado (deslizamento de 10–20%); stride e D independentes; pose deitada como "parado".
+- **Evidência:** 13 marchas, deslizamento ≤ D/N; 0 violações em 392 quadros. **Limite:** a tolerância é um passo de quadro (até 4 px no galope); arte candidata sem aprovação humana.

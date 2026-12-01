@@ -312,3 +312,6 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 
 ## 01/12/2026 | CP-36 Godot M04
 Porte com paridade exata de clima e solo/horta. WorldSim global com fauna ligada aos estoques e saves binários exatos. A extinção do Campo 20 foi explicada: 2 fundadores sem reserva, macho sempre a mais de 135 px, alimentação apenas ao chegar e raposa num domínio de 0,56 ha. O modelo nativo ficou estável por 5 anos. A piscada da raposa (andar ↔ pose deitada) foi medida e corrigida. Horta movida para fora da estrada. Push bloqueado (403); entregáveis gerados localmente.
+
+## 01/12/2026 | CP-37 Godot M05
+CI do M04 verde antes de mexer no código. A biomassa zero em 701 dias foi reproduzida: a vaca pastava o vale inteiro sem resíduo e a ração injetada escondia o colapso. A ecologia foi refeita com sementes, fenologia, mastro e capacidade de suporte; a matriz de 11 cenários fechou sem colapso. O rig de marcha foi gerado com IK e testado contra deslizamento nos 13 modos de marcha. Um erro de escala (D em unidades locais) foi achado e corrigido antes dos testes. Minha hipótese de que os quadros aprovados "quase não variavam" foi desmentida pela medição; o defeito era passada e cadência desacopladas do apoio.

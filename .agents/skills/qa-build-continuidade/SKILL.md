@@ -49,3 +49,8 @@ Publicar projeto editável após importação/smoke, independentemente do SDK An
 - Se push ou Actions estiverem indisponíveis, rodar `tools/m04_local_pipeline.sh`: importação, testes, smoke, piscada, 14 capturas, vídeo Movie Maker, APK com `apksigner` e ZIP.
 - Registrar o bloqueio e não declarar CI.
 - No Movie Maker, os loops por `physics_frame` rodam a 60 Hz mesmo com `--fixed-fps 30`; dimensionar os roteiros por quadros de física.
+
+
+## Aprendizado CP-37 (Godot M05)
+- `tools/m05_local_pipeline.sh` reproduz o CI localmente (testes, marcha, smoke, capturas, vídeos por espécie, APK, ZIP).
+- Confirmar o CI da etapa anterior antes de alterar o código. Hipótese sem medida não entra no relatório (a de "quadros quase iguais" foi refutada por contagem de pixels).

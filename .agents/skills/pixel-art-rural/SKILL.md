@@ -52,3 +52,10 @@ Derive a profundidade horizontal da fachada pelos segmentos frontais da planta. 
 - Antes de gerar arte, recuperar o que já existe no atlas aprovado: estações das copas, repousos e adereços.
 - Conferir a organização do mapa em captura real: canteiros sobre a estrada e árvores dentro de recinto cercado são defeitos.
 - Caminhos devem usar a paleta da estrada, bordas irregulares e junções sem faixa escura.
+
+
+## Aprendizado CP-37 (Godot M05)
+- Desenho procedural em Pillow com máscara supersampleada (8×) e limiar 118/255 dá formas limpas; contorno de 1 px por vizinhança-4.
+- Elementos finos (gramíneas, pernas) devem ser grossos o bastante (≥ 2 px) ou sem contorno; contorno de 1 px engole lâminas de 1 px.
+- Terra arada: torrões irregulares, não faixas lisas (liam como tábuas).
+- Auditar o acervo antes de produzir: `ART.json` (127 imagens) já estava inteiro no runtime; as 35 pranchas Gemini não estão no repositório.

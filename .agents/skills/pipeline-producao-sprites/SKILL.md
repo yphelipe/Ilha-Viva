@@ -33,3 +33,8 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 - Identidade visual: espécie, anatomia, olhos, focinho, patas, cauda, penas/pelagem, material de objetos, textura e forma devem ser reconhecíveis em jogo, sem microdetalhes que virem ruído. Construções legíveis, móveis identificáveis e plantações distinguíveis por estágio. Paleta, luz, sombra de contato, volume e perspectiva consistentes entre lotes. Não sacrificar legibilidade por excesso de cores ou contorno preto grosso.
 - Gate artístico por lote: comparar original, recorte ampliado com nearest, escala nativa, escala real em Godot e cena móvel com elementos aprovados. Animar sequências para conferir silhueta, pivô e estabilidade temporal. Rejeitar identidade ambígua, membro deformado, halo, borda quebrada, blur, detalhes irreconhecíveis ou mudança de proporção entre quadros; corrigir apenas quadros defeituosos. QA automático verifica dimensões/alfa/recortes, mas reconhecimento e acabamento exigem inspeção visual. Não declarar arte aprovada sem revisão humana.
 - Capturar antes/depois em Godot, manter fonte em resolução original e manifesto de candidatos. Nenhum DPI, resolução universal ou número de cores fixado sem piloto visual: decidir por categoria de sprite e validar no Android.
+
+
+## Aprendizado CP-37 (Godot M05)
+- Sem gerador externo gratuito, usar pipeline procedural reproduzível (`tools/animal_rig.py`, `tools/world_art.py`) e registrar manifesto; PixelLab (1 geração) e Higgsfield (0,55 crédito) ficaram sem uso.
+- O manifesto do rig guarda pés por quadro para testes automáticos de deslizamento.

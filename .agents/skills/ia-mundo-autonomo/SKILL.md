@@ -63,3 +63,9 @@ Guarde o ponto observado durante a perseguição. Investigação pode voltar ao 
 - Comportamento em tempo real e LOD diário compartilham o mesmo estoque. Quem é observado come na célula onde está; o LOD só completa o que faltou.
 - Toda morte, nascimento ou migração passa pelo razão. Fronteiras do domínio (território da raposa, dispersão) são explícitas.
 - Antes de aceitar um modelo populacional, rodar 5 anos headless (`world_tests.gd`) e exigir ausência de extinção sem causa, ausência de explosão e balanço abaixo de 1e-6 kg.
+
+
+## Aprendizado CP-37 (Godot M05)
+- Percepção de alimento por célula da dieta (`food_site_near`); a raposa onívora busca frutos quando não há presa. Memória de comida (8 h de jogo) e de ameaça.
+- Toda fronteira do domínio é classificada (ecológica, manejada, artificial) e testada; compensação por fome e "efeito resgate" por falta de sexo foram removidos.
+- Antes de aceitar um modelo populacional, rodar matriz plurianual com sementes e ambientes distintos (`world_tests.gd`).

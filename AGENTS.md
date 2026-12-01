@@ -1,6 +1,10 @@
 # Ilha Viva | YNOVIQ Studios
 
-## INSTRUÇÕES VIGENTES CP-36 (prevalecem sobre histórico)
+## INSTRUÇÕES VIGENTES CP-37 (prevalecem sobre histórico)
+**Vigência CP-37 | Godot M05 implementado; CI do M04 verde (run 46661034918).** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável. M05: marcha sem deslizamento (rig procedural com IK, fase por distância, vistas E/W/S/N, 6 espécies), ecologia sustentável (biomassa zero em ~701 dias explicada e corrigida; fenologia, decomposição, mastro, frutos, sementes, regeneração, capacidade de suporte, fronteiras ecológicas separadas de manejo), 65 sprites procedurais de cenário, lanternas e sombras. Relatório [[GODOT_M05_RELATORIO]]. Arte e cardeal sem revisão humana; Android físico pendente.
+Pipeline local equivalente ao CI: `tools/m05_local_pipeline.sh` (importação, testes de paridade/ecologia/marcha, smoke, capturas, vídeos, APK). Próximo marco: M06 do [[ROTEIRO_MESTRE_GODOT]].
+
+## Instruções CP-36 (histórico)
 **Vigência CP-36 | Godot M04 implementado e validado localmente.** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável de regressão. M04: relógio global, calendário, estações, dia/noite, clima determinístico, solo/flora/horta/inventário com paridade exata ao Campo 20, água no tick diário, fauna ligada aos estoques, saves versionados, correção medida da piscada. Relatório [[GODOT_M04_RELATORIO]]. CI/push bloqueados nesta sessão (403); testes, capturas, vídeo e APK gerados localmente com `tools/m04_local_pipeline.sh`. Android físico e avaliação visual pendentes. Vale do Amieiro, Apalaches fictícios. Não reiniciar o projeto.
 Retomar pela branch `claude/ilha-viva-m04-continuidade-jfymjf` (ou sua integração em `missao/campo-continental`). Próximo marco: M05 do [[ROTEIRO_MESTRE_GODOT]].
 

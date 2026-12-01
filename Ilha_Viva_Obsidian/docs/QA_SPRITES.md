@@ -115,3 +115,9 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 - Excluído: `fox rest[1]` (enrolada), desenhada em escala maior que o corpo.
 - Piscada: M03 alternava andar ↔ deitada (11 vezes em 20 s ao vagar) e teve 3 trocas abaixo de 0,22 s no limiar de caça. M04 teve 0 trocas abaixo de 0,22 s. Confirmação visual no S23 pendente.
 - Filhotes usam o sprite adulto em escala 0,6/0,8; arte dedicada pendente.
+
+## CP-37 | M05
+- Rig procedural: 392 quadros (6 espécies, E/W/S/N, marchas e poses) e 65 sprites de cenário; todos candidatos sem aprovação humana.
+- Automático: 0 violações de alcance de pé; marcha, contato com o chão, continuidade (IoU ≥ 0,65), pivô vertical estável e cadência ≤ 8,5 Hz em `gait_tests.gd`.
+- Visual: capturas e vídeos por espécie no CI; comparação aprovado × rig em `qa/m05/evidencias`.
+- Pendente: cardeal, vistas S/N de comer e dormir, filhotes dedicados, revisão artística e Android.

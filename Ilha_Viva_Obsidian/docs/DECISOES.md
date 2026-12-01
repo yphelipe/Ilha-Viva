@@ -137,3 +137,11 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 4. **Consumo em tempo real:** o animal só come o que existe na célula onde está. O LOD diário completa a ração de quem foi pouco observado.
 5. **Pose parada da raposa em pé;** a pose deitada é só para o sono. A pose enrolada fica excluída por escala.
 6. **Ração comprada** para vaca e aves como fronteira explícita, até existir o balanço de pasto do rebanho.
+
+## CP-37 | Decisões técnicas M05
+1. **Fase da marcha pela distância percorrida**, não pelo tempo: sem deslizamento por construção; a cadência surge da velocidade.
+2. **Rig procedural como conjunto candidato** carregado quando a espécie o possui; sprites aprovados preservados para o cardeal e como fallback.
+3. **Fronteiras classificadas:** ecológica (paisagem, migração), manejada (feno/ração comprados) e artificial (proibida e testada com valor zero).
+4. **Sem geração externa:** PixelLab (1 geração) e Higgsfield (0,55 crédito) não foram usados; arte original em Pillow.
+5. **Save schema 2** com migração do schema 1 (M04 continua sem camada de ecologia).
+6. **Luz noturna por PointLight2D** sob CanvasModulate, em vez de sprites de brilho.
