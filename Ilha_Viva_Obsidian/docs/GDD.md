@@ -537,3 +537,7 @@ Detalhes em [[GODOT_M05_RELATORIO]].
 
 ## CP-38 | Abertura: propriedade comprada e degradada
 Decisão aprovada em 01/12/2026: protagonista compra lote barato e parcialmente abandonado no Vale do Amieiro, cercado pela floresta fictícia dos EUA; recuperação, personalização e expansão são o eixo do gameplay. Não é herança nem propriedade pronta. Especificação e propostas de balanceamento: [[ABERTURA_PROPRIEDADE_M06]]. Preservar M05 ecológico, protagonista e arte anterior; rig procedural rejeitado como arte definitiva. M06 ainda documental nesta branch; não declarar implementação.
+
+
+## CP-40 | Produção artística PixelLab
+PixelLab contratada conforme usuário, com 2000 gerações mensais informadas. Pipeline e orçamento em [[PIXELLAB_PIPELINE_M06]], catálogo em `godot/design/pixellab_catalog_m06.json`. Preservar arte aprovada, desacoplar biomecânica da textura, conferir saldo e custo real, aprovação visual antes de lotes. Moradores, sítios vizinhos e família continuam em aberto.
