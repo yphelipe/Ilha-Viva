@@ -49,3 +49,11 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 - **Recolorização:** máscara de material por quadro (classe de cor + posição + filtro de vizinhança) preserva o sombreamento; pixels isolados viram manchas sem o filtro.
 - **API:** `GET /characters/{id}/zip` entrega as rotações (o host de armazenamento é bloqueado pelo proxy); `/map-objects` com `init_image` forte copia a arte aprovada.
 - **Armadilha de padrão:** conferir sempre o conjunto de arte padrão do projeto (`ilhaviva/animal_art`); estava em `rig` (procedural rejeitado).
+
+## Lições comprovadas no M06 rodada 3 (PixelLab)
+- **Humanos:** `create-character-v3` do zero com `template_id: mannequin`, vista `high top-down`, 48 px e prompt de legibilidade (cabeça grande, ombros/mãos/botas visíveis, cores chapadas, contorno forte) dá personagem com identidade; custa 2 gerações e já fica animável por template depois. O manequim 4-direções direto (vista baixa) saiu frontal e rígido.
+- **Tamanho:** reduzir 48→38 px por caixa + paleta mantém rosto e mãos legíveis; custo de v3 é 1 + ceil(s²·8/65536): até ~90 px custa o mesmo.
+- **Máscaras de material:** atribuir material por COR (votação de posição em todas as vistas), forçar pés/topo da cabeça, e filtro de vizinhança; por pixel/posição gera manchas ao recolorir. Verificar sempre com recoloração de teste.
+- **Mobília:** `/map-objects` 1 geração por peça funciona bem sem `init_image`; escala uniforme 0,8 e footprint em metros pelos eixos reais do piso; espelhar a cama alinha o eixo longo à parede oposta.
+- **Interior:** validar com colisores reais (busca em grade + `test_move`), nunca só visualmente; ordenar profundidade pela ponta mais próxima do footprint.
+- **Guarda de orçamento:** a estimativa reservada conta contra o teto; usar a estimativa igual ao custo conhecido.

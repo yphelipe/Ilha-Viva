@@ -7,16 +7,16 @@ Créditos: `RELATORIO_PIXELLAB_M06.md` (saldo real, tetos, reserva de 300). **Lo
 ## P0 — personagens e animais
 | Item | Em uso agora | Observação |
 |---|---|---|
-| Protagonista | **PixelLab v2 (candidata ativa)** | corpo largo; caminhada/corrida leste/sul/norte, oeste espelhado; sombra de contato; ações de ferramenta, nado, pesca e sono ainda **temporárias (arte antiga)** |
+| Protagonista | **arte antiga (padrão)** | v2 PixelLab **reprovado** (auditoria 6485d09) e fora de uso; **duas bases estáticas novas** (masculina e feminina, 4 direções, 38 px) aguardam aprovação visual; sem animação antes dela; ações de ferramenta, nado, pesca e sono seguem arte antiga |
 | Raposa | **PixelLab (candidata ativa)** | ruiva; escala corrigida (25×18); direções: leste/oeste (espelho), **sul e norte próprios** (norte deixou de usar o perfil); deitar/alerta/bote/comer ainda temporários |
 | Vaca | **PixelLab (candidata ativa)** | escala corrigida (44×30); leste/oeste (espelho), **sul e norte próprios**; pastar/ruminar/dormir temporários |
 | Galinha | arte antiga | candidata PixelLab existe, não promovida (escala 2x e deslizamento acima da tolerância) |
 | Galo, coelho, esquilo, cardeal | arte antiga | aguardam lote 1 |
 
 ## P1 — construções e interiores
-Todas **temporárias** (arte antiga). Piloto do galinheiro com `/map-objects` rejeitado. Caminho a testar: objeto 1 direção + estados (custo de 10–25 gerações por objeto).
+**Interior da casa: mobília PixelLab na escala (candidata ativa)** — ver `INTERIOR_CASA_M06.md`; piso/paredes dos interiores, galinheiro, depósito, celeiro e exteriores **temporários** (arte antiga). Piloto do galinheiro com `/map-objects` rejeitado. Caminho a testar: objeto 1 direção + estados (custo de 10–25 gerações por objeto).
 ## P2 — móveis, cercas, portões, objetos, ferramentas, cochos, ninhos
-Cama, ninho e cocho PixelLab gerados (boa base), não integrados (escala e pivô). Em uso: arte antiga.
+**Em cena (casa):** cama, baú, mesa com cadeiras e fogão PixelLab. Ninho e cocho PixelLab gerados, ainda não integrados (galinheiro com arte antiga).
 ## P3/P4 — terreno, vegetação, água, árvores, flores, caminhos e demais
 Todos **temporários** (arte antiga). Nada gerado.
 

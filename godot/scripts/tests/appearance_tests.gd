@@ -41,7 +41,7 @@ func _init() -> void:
 	# 2. art body fallback is explicit and reversible
 	check(Appearance.art_body(Appearance.from_preset("M2")).fallback==false,"M2 usa arte própria")
 	var fb: Dictionary=Appearance.art_body(Appearance.from_preset("F1"))
-	check(fb.fallback and fb.body=="masc_medio" and fb.pending=="fem_esguia","F1 usa substituto declarado")
+	check(fb.fallback and fb.body=="fem_media" and fb.pending=="fem_esguia","F1 usa substituto declarado")
 	# 3. migration and validation never fail
 	var m0: Dictionary=Appearance.migrate(null)
 	check(m0.preset_id=="M2" and m0.confirmed,"save antigo recebe a aparência atual")
@@ -109,6 +109,41 @@ func _init() -> void:
 			check(changed_by_mat.get(id,0)>0,"material %d sem pixels nos quadros testados" % id)
 	else:
 		check(false,"hero_pixellab.json ausente")
+	# 7. new static bases (male/female): masks by colour => recoloring touches only material pixels, never alpha/outline
+	var hb=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_bases.json"))
+	if hb is Dictionary:
+		for key in ["masc","fem"]:
+			check(hb.bases.has(key),"base ausente: "+key)
+			if not hb.bases.has(key):
+				continue
+			var bs: Dictionary=hb.bases[key]
+			check(bs.materiais.size()==6,"seis materiais na base "+key)
+			var tab: Dictionary=Appearance.recolor_table(Appearance.from_preset("M3" if key=="masc" else "F3"))
+			for d in ["south","east","north","west"]:
+				var t=load("res://data/"+bs.frames[d].file)
+				var m=load("res://data/"+bs.mascaras[d])
+				if not (t is Texture2D and m is Texture2D):
+					check(false,"quadro/máscara ausente %s/%s" % [key,d])
+					continue
+				var a2: Image=t.get_image()
+				a2.convert(Image.FORMAT_RGBA8)
+				var mk2: Image=m.get_image()
+				var b2: Image=Appearance.recolor_image(a2,mk2,bs.materiais,tab)
+				var changed=0
+				var nbad=0
+				for y in range(a2.get_height()):
+					for x in range(a2.get_width()):
+						var p1: Color=a2.get_pixel(x,y)
+						var p2: Color=b2.get_pixel(x,y)
+						var id2: int=int(round(mk2.get_pixel(x,y).r*255.0/40.0))
+						if absf(p1.a-p2.a)>0.001 or (id2==0 and p1.a>0.5 and (absf(p1.r-p2.r)>0.002 or absf(p1.g-p2.g)>0.002)):
+							nbad+=1
+						if id2>0 and p1.a>0.5 and (absf(p1.r-p2.r)>0.01 or absf(p1.g-p2.g)>0.01 or absf(p1.b-p2.b)>0.01):
+							changed+=1
+				check(nbad==0,"recolor altera alfa/contorno em %s/%s" % [key,d])
+				check(changed>20,"recolor sem efeito em %s/%s" % [key,d])
+	else:
+		check(false,"hero_bases.json ausente")
 	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"presets":Appearance.preset_ids(),"corpos_com_arte":1,"corpos_pendentes":5}))
 	if failures.is_empty():
 		print("M06_APPEARANCE_OK")

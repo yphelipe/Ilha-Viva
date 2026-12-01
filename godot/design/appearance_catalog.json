@@ -6,8 +6,8 @@
    "id": "masc_medio",
    "apresentacao": "masc",
    "rotulo": "Masculino médio",
-   "arte": "hero_v2",
-   "status": "gerado",
+   "arte": "base_masc_a",
+   "status": "base_estatica_aguardando_aprovacao",
    "proporcoes_api": {
     "type": "custom",
     "head_size": 1.25,
@@ -15,7 +15,8 @@
     "hip_width": 1.3,
     "arms_length": 1.0,
     "legs_length": 0.95
-   }
+   },
+   "nota": "base estática v3 (aguarda aprovação visual); animação só após aprovação; hero_v2 reprovado, mantido apenas como candidata reversível"
   },
   {
    "id": "masc_esguio",
@@ -53,20 +54,21 @@
    "id": "fem_media",
    "apresentacao": "fem",
    "rotulo": "Feminino médio",
-   "arte": null,
+   "arte": "base_fem_a",
    "substituto": "masc_medio",
-   "status": "pendente_arte",
+   "status": "base_estatica_aguardando_aprovacao",
    "proporcoes_api": {
     "type": "preset",
     "name": "realistic_female"
-   }
+   },
+   "nota": "base estática v3 (aguarda aprovação visual); animação só após aprovação"
   },
   {
    "id": "fem_esguia",
    "apresentacao": "fem",
    "rotulo": "Feminino esguio",
    "arte": null,
-   "substituto": "masc_medio",
+   "substituto": "fem_media",
    "status": "pendente_arte",
    "proporcoes_api": {
     "type": "custom",
@@ -82,7 +84,7 @@
    "apresentacao": "fem",
    "rotulo": "Feminino robusta",
    "arte": null,
-   "substituto": "masc_medio",
+   "substituto": "fem_media",
    "status": "pendente_arte",
    "proporcoes_api": {
     "type": "custom",

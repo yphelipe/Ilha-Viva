@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "decisao": "Interior da casa refeito na régua (M06 rodada 3). Coordenadas em METROS no piso da casa: origem no canto oeste (A), s ao longo da parede da frente (porta), t ao longo da parede oeste. Footprint = área no chão (não o bbox do sprite). Escala dos sprites uniforme 0,8 (cama 2,0 m ≈ 43 px). Móveis PixelLab; os demais cômodos seguem temporários.",
+ "px_por_metro": 20.6,
+ "escala_sprites": 0.8,
+ "cômodos": {
+  "casa": {
+   "largura_m": 4.6,
+   "profundidade_m": 6.2,
+   "porta": {
+    "s0": 1.75,
+    "s1": 3.27,
+    "folga_min_px": 20
+   },
+   "itens": [
+    {
+     "id": "cama",
+     "tipo": "cama",
+     "arte": "bed_v1.png",
+     "s": 0.12,
+     "t": 4.15,
+     "w": 0.95,
+     "d": 2.0,
+     "ancora_y": 0.7,
+     "flip": true,
+     "interacao": "dormir"
+    },
+    {
+     "id": "bau",
+     "tipo": "bau",
+     "arte": "chest_v1.png",
+     "s": 0.2,
+     "t": 3.35,
+     "w": 0.8,
+     "d": 0.55,
+     "ancora_y": 0.62
+    },
+    {
+     "id": "mesa",
+     "tipo": "mesa",
+     "arte": "table_v1.png",
+     "s": 2.25,
+     "t": 1.75,
+     "w": 1.5,
+     "d": 1.1,
+     "ancora_y": 0.72
+    },
+    {
+     "id": "fogao",
+     "tipo": "fogao",
+     "arte": "stove_v1.png",
+     "s": 0.12,
+     "t": 1.05,
+     "w": 0.7,
+     "d": 0.7,
+     "ancora_y": 0.8
+    }
+   ],
+   "acordar": {
+    "s": 1.6,
+    "t": 4.7
+   }
+  }
+ }
+}

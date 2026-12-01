@@ -52,3 +52,7 @@ P0 protagonista/raposa/vaca concluídos e promovidos; galinha, galo, coelho, esq
 
 ## M06 rodada 2
 Ordem mantida (P0→P4). Antes de abrir o lote 1: o usuário aprova visualmente (ou rejeita) protagonista v2, raposa e vaca na cena real (`qa/m06/evidencias/`). Em seguida: galinha/galo/coelho/esquilo/cardeal com a receita validada, construções/interiores, mobiliário na régua, vegetação e terreno.
+
+
+## M06 rodada 3
+Aprovação visual das bases m/f → animação (≈7 gerações por corpo) → corpos extras → galinheiro/depósito/celeiro e mobília restante → animais P0 restantes → exteriores/terreno/vegetação. Nada disso abre o lote de 400 sem decisão do usuário.

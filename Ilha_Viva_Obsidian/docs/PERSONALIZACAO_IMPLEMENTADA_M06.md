@@ -14,3 +14,9 @@ Base: `PERSONALIZACAO_PROTAGONISTA.md` (branch de planejamento). **Não há seis
 - Estilos de cabelo, barba, chapéu, óculos, saia e galochas (camadas por quadro sincronizadas por direção/pivô/oclusão ainda a investigar; não prometidas).
 - Ações de ferramenta, pesca, sono e nado com o novo corpo; NPCs; narrativa personalizada (nome/tratamento/história opcional).
 - Verificação humana em vídeo antes de qualquer promoção.
+
+## Atualização rodada 3 (após auditoria 6485d09)
+- Protagonista v2 reprovado; **duas bases estáticas** (masculina e feminina) geradas com `create-character-v3` do zero + esqueleto `mannequin`, vista alta, 48 px, reduzidas a 38 px. Não animadas (aguardam aprovação visual).
+- O catálogo aponta `masc_medio` → `base_masc_a` e `fem_media` → `base_fem_a` (status `base_estatica_aguardando_aprovacao`); esguio/robusto de cada sexo seguem `pendente_arte` com o corpo médio do mesmo sexo como substituto reversível: **os seis modelos ainda não têm diferenças físicas reais** — a meta é um corpo próprio por modelo (proporções já registradas no catálogo), com custo medido antes.
+- **Manchas de recoloração eliminadas** nas bases novas: máscara de material por **cor** (cada cor da paleta pertence a um material, por votação em todas as vistas) + regra de pés/cabeça + filtro de vizinhança; testes (`appearance_tests.gd`) provam que só pixels de material mudam (alfa e contorno intocados) nas duas bases e quatro direções. Prévia do editor e presets usam as bases novas (`bases_presets_zoom.png`).
+- A aparência confirmada só altera o personagem do jogo quando a base for aprovada e animada.

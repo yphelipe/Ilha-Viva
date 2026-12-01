@@ -36,6 +36,20 @@ def _shrink(im, f, pal):
     return Image.fromarray(out, "RGBA")
 
 
+def _soften_outline(im, to=(74, 50, 40), amount=0.55):
+    """Contorno externo muito escuro (luminância < 70) é aproximado de um marrom escuro; só pixels de borda."""
+    a = np.array(im).astype(float)
+    op = a[..., 3] > 127
+    h, w = op.shape
+    for y in range(h):
+        for x in range(w):
+            if op[y, x]:
+                edge = any((not (0 <= y + dy < h and 0 <= x + dx < w)) or (not op[y + dy, x + dx]) for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                if edge and (a[y, x, :3] @ np.array([0.299, 0.587, 0.114])) < 70:
+                    a[y, x, :3] = a[y, x, :3] * (1 - amount) + np.array(to) * amount
+    return Image.fromarray(a.astype("uint8"), "RGBA")
+
+
 def _remap_blue(im, to):
     a = np.array(im)
     m = (a[..., 3] > 0) & (a[..., 2].astype(int) > a[..., 1].astype(int) + 8)   # navy / violet cast (blue above green); warm animal coats never trigger it
@@ -52,7 +66,7 @@ def native_len(kind, src_sub, d="east"):
     return ws[len(ws) // 2]
 
 
-def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None, target_len=None, target_h=None):
+def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None, target_len=None, target_h=None, soften=False):
     src = ART / kind / src_sub
     if target_len:
         scale = round(target_len / native_len(kind, src_sub), 4)
@@ -83,6 +97,8 @@ def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, d
             if blue_to:
                 im = _remap_blue(im, blue_to)
             im = _shrink(im, scale, pal) if scale != 1.0 else im
+            if soften:
+                im = _soften_outline(im)
             p = dst / f"{d}_{i:02}.png"
             im.save(p)
             man["files"][p.name] = hashlib.sha256(p.read_bytes()).hexdigest()

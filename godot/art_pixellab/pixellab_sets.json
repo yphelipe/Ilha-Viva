@@ -12,7 +12,8 @@
      27,
      22
     ],
-    "target_len": 25
+    "target_len": 25,
+    "soften": true
    },
    "run_e": {
     "src": "v3a_cat_run8",
@@ -26,7 +27,8 @@
      22
     ],
     "palette_from": "v3a_cat_walk8",
-    "scale": 0.4717
+    "scale": 0.4717,
+    "soften": true
    },
    "idle_e": {
     "src": "v3a_cat_idle",
@@ -40,7 +42,8 @@
      22
     ],
     "palette_from": "v3a_cat_walk8",
-    "scale": 0.4717
+    "scale": 0.4717,
+    "soften": true
    },
    "walk_s": {
     "src": "v3a_cat_walk_south",
@@ -49,7 +52,8 @@
     ],
     "drop_first": true,
     "palette_from": "v3a_cat_walk8",
-    "scale": 0.4717
+    "scale": 0.4717,
+    "soften": true
    },
    "walk_n": {
     "src": "v3a_walk_north",
@@ -58,7 +62,8 @@
     ],
     "drop_first": true,
     "target_h": 18,
-    "palette_from": "v3a_cat_walk8"
+    "palette_from": "v3a_cat_walk8",
+    "soften": true
    }
   },
   "gaits": {
@@ -99,7 +104,8 @@
      36,
      28
     ],
-    "target_len": 44
+    "target_len": 44,
+    "soften": true
    },
    "walk_s": {
     "src": "v3_walk_south",
@@ -113,7 +119,8 @@
      58,
      36,
      28
-    ]
+    ],
+    "soften": true
    },
    "walk_n": {
     "src": "v3_walk_north",
@@ -127,7 +134,8 @@
      58,
      36,
      28
-    ]
+    ],
+    "soften": true
    }
   },
   "gaits": {

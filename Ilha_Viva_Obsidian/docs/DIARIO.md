@@ -323,3 +323,7 @@ Campanha integrada à cena; piloto PixelLab: raposa ruiva (receita v3 sem esquel
 
 ## 2026-12-01 | M06 (rodada 2)
 Correção de direção: o usuário reprovou a escala e o protagonista estreito. Prancha de escala antes de qualquer crédito; raposa/vaca corrigidas por tamanho de renderização; protagonista v2 largo; direções N/S próprias; personalização implementada (sistema), arte dos demais corpos pendente. Achado: o padrão do projeto ainda era o rig procedural rejeitado; voltou a `approved`. Crédito: 85/100 do piloto; saldo 1.915.
+
+
+## 2026-12-01 | M06 (rodada 3)
+Auditoria 6485d09 reprovou o protagonista v2. Receita nova (v3 do zero + mannequin, vista alta) deu bases m/f com identidade; interior da casa refeito na escala com validação real. Crédito 92/100; saldo 1.908.

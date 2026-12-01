@@ -12,6 +12,8 @@ on:
       - 'tools/pixellab_post.py'
       - 'tools/hero_sets.py'
       - 'tools/appearance_masks.py'
+      - 'tools/bases_sets.py'
+      - 'tools/interiores_sets.py'
       - 'tools/world_art.py'
       - '.github/workflows/godot-native.yml'
   workflow_dispatch:

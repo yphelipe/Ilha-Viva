@@ -155,7 +155,7 @@ def pixellab(cfg):
         # derived sets: {"post": {name: {src, scale, dirs, mirror_west, drop_first, blue_to}}}; resolved before globbing
         for name, o in c.get("post", {}).items():
             post.process(kind, o["src"], name, o.get("scale", 1.0), tuple(o.get("dirs", ["east"])), o.get("mirror_west", False),
-                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"))
+                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"), o.get("soften", False))
         gaits, clips = {}, {}
         for g, adir in c["gaits"].items():
             gaits[g] = {}
@@ -203,3 +203,7 @@ if __name__ == "__main__":
         print("pixellab:", {k: {g: (x["D"], x["vmin"], x["vmax"]) for g, x in v["gaits"].items()} for k, v in p["species"].items()})
     import hero_sets
     hero_sets.build()
+    import bases_sets
+    bases_sets.build()
+    import interiores_sets
+    interiores_sets.build()

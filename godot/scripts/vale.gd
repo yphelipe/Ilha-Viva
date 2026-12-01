@@ -30,6 +30,7 @@ var ground: Node2D
 var ground_sprite: Sprite2D
 var hero: CharacterBody2D
 var rooms: Dictionary = {}
+var interior: Dictionary = {}     # M06 interior layout (furniture on the real scale; footprint colliders); empty = legacy interiors
 var active_room: String = ""
 var status: Label
 var info: Label
@@ -115,6 +116,10 @@ func _ready() -> void:
 	beds.vale = self
 	beds.z_index = -1
 	add_child(beds)
+	if FileAccess.file_exists("res://data/interior_layout.json"):
+		var il=JSON.parse_string(FileAccess.get_file_as_string("res://data/interior_layout.json"))
+		if il is Dictionary:
+			interior=il.rooms
 	for room in data["buildings"]:
 		var polygon = PackedVector2Array()
 		for p in room["corners"]:
@@ -122,9 +127,12 @@ func _ready() -> void:
 		rooms[room["id"]] = {"polygon":polygon,"closed":[],"open":[],"label":room["label"]}
 		for wall in room["walls"]:
 			_segment(_v(wall[0]), _v(wall[1]))
-		for o in room["objects"]:
-			_box(Vector2(o.x, o.y - o.h / 4.0), Vector2(o.w + 4, o.h / 2.0 + 4))
+		if not interior.has(room["id"]):
+			for o in room["objects"]:
+				_box(Vector2(o.x, o.y - o.h / 4.0), Vector2(o.w + 4, o.h / 2.0 + 4))
 	for e in data["sprites"]:
+		if e.has("room") and interior.has(e.room) and str(e.get("file","")).begins_with(str(e.room)+"_furniture"):
+			continue     # replaced by the M06 interior layout
 		var layer: Node2D = ground if e.get("floor",false) else actors
 		var node = _make_sprite(layer,e)
 		if e.has("room"):
@@ -135,6 +143,19 @@ func _ready() -> void:
 			trees.append({"node":node,"e":e})
 		if e.has("fence"):
 			fences.append({"node":node,"body":null,"pos":Vector2(e.fence[0],e.fence[1]),"garden":false})
+	for rid in interior:
+		for it in interior[rid].items:
+			var fnode=_make_sprite(actors,{"file":it.file,"x":it.x,"y":it.y,"left":it.left,"top":it.top})
+			fnode.visible=false
+			rooms[rid].open.append(fnode)
+			var fbody=StaticBody2D.new()
+			var fshape=CollisionPolygon2D.new()
+			var pts=PackedVector2Array()
+			for pp in it.polygon:
+				pts.append(Vector2(pp[0],pp[1]))
+			fshape.polygon=pts
+			fbody.add_child(fshape)
+			add_child(fbody)
 	for e in data["solid"]:
 		var sb=_box(Vector2(e.x,e.y-e.depth/2.0),Vector2(2*e.hw+6,e.depth+6))
 		if e.get("name","")=="cerca":
@@ -205,7 +226,7 @@ func _ready() -> void:
 func _hero_art() -> Array:
 	var hero_atlas: Dictionary=data["hero_atlas"]
 	var hero_images: Dictionary=data["hero_images"]
-	if RigDb.promoted_set("hero")=="pixellab" and RigDb.explicit_set()!="approved" and FileAccess.file_exists("res://data/hero_pixellab.json"):
+	if (RigDb.promoted_set("hero")=="pixellab" or RigDb.explicit_set()=="pixellab") and RigDb.explicit_set()!="approved" and FileAccess.file_exists("res://data/hero_pixellab.json"):
 		var hp=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_pixellab.json"))
 		if hp is Dictionary:
 			hero_atlas=hero_atlas.duplicate(true)
@@ -225,10 +246,12 @@ func _hero_pl() -> Dictionary:
 	return hero_pl
 
 ## Recolored hero frames for a profile ({} when the art needs no recoloring or the old art is active).
-func tint_frames_for(profile: Dictionary,only: Array=[]) -> Dictionary:
+func tint_frames_for(profile: Dictionary,only: Array=[],preview: bool=false) -> Dictionary:
 	var out: Dictionary={}
 	var hp: Dictionary=_hero_pl()
-	if hp.is_empty() or RigDb.explicit_set()=="approved" or RigDb.promoted_set("hero")!="pixellab":
+	if hp.is_empty() or RigDb.explicit_set()=="approved":
+		return out
+	if not preview and not (RigDb.promoted_set("hero")=="pixellab" or RigDb.explicit_set()=="pixellab"):
 		return out
 	var table: Dictionary=Appearance.recolor_table(profile)
 	if Appearance.is_identity(table,hp.materials):
@@ -842,7 +865,11 @@ func _smoke() -> void:
 
 func _capture(folder: String) -> void:
 	var ok: bool
-	if "--escala" in OS.get_cmdline_user_args():
+	if "--interior" in OS.get_cmdline_user_args():
+		ok=await Capture.run_interior(self,folder)
+	elif "--bases" in OS.get_cmdline_user_args():
+		ok=await Capture.run_bases(self,folder)
+	elif "--escala" in OS.get_cmdline_user_args():
 		ok=await Capture.run_escala(self,folder)
 	elif camps!=null:
 		ok=await Capture.run_campaign(self,folder)

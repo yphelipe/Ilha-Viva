@@ -2,15 +2,15 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1915** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **85** de 100 gerações. Tetos do piloto (total 100): fauna 70 / protagonista 21 / construções 3 / móveis e objetos 6 (protagonista incluído por diretriz do usuário em 2026-12-01; teto reequilibrado com construções e móveis, já gastos). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
+Saldo real consultado em `GET /v2/balance`: **1908** gerações restantes de 2000 (ciclo Tier 1).
+Gasto do piloto: **92** de 100 gerações. Tetos do piloto (total 100): fauna 70 (congelada: sem mais créditos em raposa/vaca) / protagonista 21 / construções 3 / móveis e objetos 6 (protagonista incluído por diretriz do usuário em 2026-12-01; teto reequilibrado com construções e móveis, já gastos). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
 | fauna | 62 | 70 |
 | buildings | 3 | 3 |
-| furniture_objects | 3 | 6 |
-| characters | 17 | 21 |
+| furniture_objects | 6 | 6 |
+| characters | 21 | 21 |
 
 ## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
 
@@ -63,21 +63,26 @@ Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_
 | hero/char_v1 | rejeitada | 1 | protagonista v1: estreito (11-14 px de largura), proporção incompatível com o cenário |
 | hero/walk8 | rejeitada | 4 | caminhada do protagonista v1 |
 | hero/run8 | rejeitada | 4 | corrida do protagonista v1 |
-| hero/herov2_a | candidata ativa | 1 | protagonista v2: proporções largas pela API (cabeça 1,25 / ombros 1,45 / quadril 1,3); base do corpo masculino médio |
+| hero/herov2_a | REPROVADO (auditoria 6485d09) | 1 | protagonista v2: proporções largas pela API (cabeça 1,25 / ombros 1,45 / quadril 1,3); base do corpo masculino médio |
 | hero/herov2_b | alternativa | 1 | variante 'heroic' com barba; guardada para futuro modelo |
-| hero/v2_walk8 | candidata ativa | 3 | caminhada leste/sul/norte (oeste espelhado) |
-| hero/v2_run8 | candidata ativa | 3 | corrida leste/sul/norte (oeste espelhado) |
+| hero/v2_walk8 | REPROVADO (v2) | 3 | caminhada leste/sul/norte (oeste espelhado) |
+| hero/v2_run8 | REPROVADO (v2) | 3 | corrida leste/sul/norte (oeste espelhado) |
 | fox/v3a_walk_north | candidata ativa | 1 | marcha de costas (texto), substitui o perfil usado no norte |
 | cow/v3_walk_south | candidata ativa | 1 | marcha de frente (texto) |
 | cow/v3_walk_north | candidata ativa | 1 | marcha de costas (texto) |
+| hero/base_masc_a | base estática candidata | 2 | base masculina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação |
+| hero/base_fem_a | base estática candidata | 2 | base feminina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação |
 | hen/char_v1 | candidata | 2 | galinha 8 direções sem esqueleto (a refazer com o pipeline da raposa quando o lote 1 for liberado) |
 | hen/walk_pm | candidata | 2 | marcha E/O; deslizamento 2,18 px > 2,00 (dispensa declarada no teste); não promovida |
 | hen/walk_pm2 | rejeitada | 2 | 2ª tentativa paga: deslizamento 3,2 px |
 | coop/repaired_v1 | rejeitada | 1 | cópia da arte antiga |
 | coop/repaired_v2 | rejeitada | 1 | ruído, sem ganho |
 | coop/degraded_v1 | rejeitada | 1 | não preserva a área ocupada |
-| furniture/bed | candidata | 1 | cama rústica; boa, mas precisa de tamanho de cena e integração (P2) |
-| furniture/nest | candidata | 1 | ninho com ovos (P2) |
+| furniture/bed | candidata ativa (interior da casa) | 1 | cama rústica; footprint 2,0 x 0,95 m, espelhada contra a parede oeste |
+| furniture/nest | candidata | 1 | ninho com ovos (galinheiro ainda com arte antiga) |
+| furniture/table | candidata ativa (interior da casa) | 1 | mesa com duas cadeiras; footprint 1,5 x 1,1 m |
+| furniture/chest | candidata ativa (interior da casa) | 1 | baú reforçado; footprint 0,8 x 0,55 m |
+| furniture/stove | candidata ativa (interior da casa) | 1 | fogão a lenha; footprint 0,7 x 0,7 m |
 | furniture/trough | candidata | 1 | cocho (P2) |
 
 Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/MANIFESTO.json` e `godot/design/pixellab_ledger.json`. Nenhuma URL efêmera, token ou credencial é gravada.

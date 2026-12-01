@@ -26,6 +26,10 @@ var door_marker: Node2D
 
 func setup(v) -> void:
 	vale=v
+	if vale.interior.has("casa"):
+		for it in vale.interior.casa.items:
+			if it.tipo=="cama":
+				bed_pos=Vector2(it.x,it.y)
 	for b in vale.data.buildings:
 		if b.id=="galinheiro":
 			var poly: PackedVector2Array=vale.rooms.galinheiro.polygon
@@ -209,8 +213,17 @@ func perform(a: Dictionary) -> void:
 			working=false
 			vale.hero.set("frozen",false)
 		"sleep":
+			# the hero lies in the bed (hidden: there is no lying sprite yet) and wakes on a free spot beside it: no clipping
+			var wake: Vector2=vale.hero.position
+			if vale.interior.has("casa"):
+				var w: Array=vale.interior.casa.wake
+				wake=Vector2(w[0],w[1])
+				vale.hero.position=bed_pos
+			vale.hero.visible=false
 			var ev=sim.sleep_until_morning()
 			vale._on_new_day(ev)
+			vale.hero.position=wake
+			vale.hero.visible=true
 			r={"ok":true,"message":"Você dormiu até as 06:00."}
 		"eat":
 			r=sim.eat(a.item,1.0)

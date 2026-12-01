@@ -9,6 +9,75 @@ static func fail(w,code: int,msg: String) -> void:
 	push_error("M06 smoke: "+msg)
 	w.get_tree().quit(code)
 
+## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,
+## pieces inside the floor, sleeping never leaves the hero stuck. Returns "" when everything holds.
+static func interior_checks(w) -> String:
+	if not w.interior.has("casa"):
+		return ""
+	var tree=w.get_tree()
+	var lay: Dictionary=w.interior.casa
+	var floor_poly=PackedVector2Array()
+	for p in lay.floor:
+		floor_poly.append(Vector2(p[0],p[1]))
+	for it in lay.items:
+		for pp in it.polygon:
+			if not Geometry2D.is_point_in_polygon(Vector2(pp[0],pp[1]),floor_poly):
+				return "móvel %s fora do piso" % it.id
+	var da=Vector2(lay.door.a[0],lay.door.a[1])
+	var db=Vector2(lay.door.b[0],lay.door.b[1])
+	var mid=(da+db)/2.0
+	if da.distance_to(db)<float(lay.folga_porta_px):
+		return "porta estreita: %.1f px" % da.distance_to(db)
+	var inward=(Vector2(lay.floor[3][0],lay.floor[3][1])-Vector2(lay.floor[0][0],lay.floor[0][1])).normalized()
+	var start: Vector2=mid+inward*10.0
+	# grid BFS over the floor (hero collider)
+	var step=4.0
+	var seen={}
+	var q: Array=[start]
+	seen[Vector2i(roundi(start.x/step),roundi(start.y/step))]=true
+	var xf=w.hero.global_transform
+	while not q.is_empty():
+		var cur: Vector2=q.pop_front()
+		for d in [Vector2(step,0),Vector2(-step,0),Vector2(0,step),Vector2(0,-step)]:
+			var nx: Vector2=cur+d
+			var key=Vector2i(roundi(nx.x/step),roundi(nx.y/step))
+			if seen.has(key) or not Geometry2D.is_point_in_polygon(nx,floor_poly):
+				continue
+			var t=Transform2D(0.0,cur)
+			if w.hero.test_move(t,d):
+				continue
+			seen[key]=true
+			q.append(nx)
+	w.hero.global_transform=xf
+	var reach=func(p: Vector2) -> bool:
+		return seen.has(Vector2i(roundi(p.x/step),roundi(p.y/step)))
+	if seen.size()<150:
+		return "circulação mínima: só %d células alcançáveis" % seen.size()
+	# every piece must be reachable from the door side (some cell within 10 px of its footprint)
+	for it in lay.items:
+		var poly=PackedVector2Array()
+		for pp in it.polygon:
+			poly.append(Vector2(pp[0],pp[1]))
+		var ok=false
+		for key in seen:
+			var c=Vector2(key.x*step,key.y*step)
+			for i in range(poly.size()):
+				var cp=Geometry2D.get_closest_point_to_segment(c,poly[i],poly[(i+1)%poly.size()])
+				if cp.distance_to(c)<=10.0:
+					ok=true
+					break
+			if ok:
+				break
+		if not ok:
+			return "móvel %s inacessível" % it.id
+	var wake=Vector2(lay.wake[0],lay.wake[1])
+	if not reach.call(wake):
+		return "ponto de acordar não alcançável pela porta"
+	if w.hero.test_move(Transform2D(0.0,wake),Vector2(0.01,0)):
+		return "ponto de acordar colide"
+	print("M06_INTERIOR ",JSON.stringify({"celulas_alcancaveis":seen.size(),"itens":lay.items.size(),"porta_px":snappedf(da.distance_to(db),0.1),"acordar_livre":true}))
+	return ""
+
 static func run(w) -> void:
 	var tree=w.get_tree()
 	await tree.physics_frame
@@ -114,6 +183,22 @@ static func run(w) -> void:
 	if hen_nodes!=1 or w.sim.owned_hens()!=1:
 		fail(w,40,"galinha não apareceu na cena (%d)" % hen_nodes)
 		return
+	# 5b. interior: real-scale furniture, circulation, access, wake spot, sleeping
+	var ierr: String=interior_checks(w)
+	if ierr!="":
+		fail(w,43,"interior: "+ierr)
+		return
+	if w.interior.has("casa"):
+		w.hero.position=w.camps.bed_pos+Vector2(0,24)
+		await tree.physics_frame
+		w._update_room()
+		var before_day: int=w.sim.day()
+		w.camps.perform({"kind":"sleep","label":"Dormir"})
+		await tree.physics_frame
+		var wk: Array=w.interior.casa.wake
+		if not w.hero.visible or w.hero.position.distance_to(Vector2(wk[0],wk[1]))>1.0 or w.sim.day()<=before_day-1:
+			fail(w,44,"dormir: herói não voltou ao ponto livre ao lado da cama")
+			return
 	# 6. save/load through the real store
 	var dec=Save.decode(Save.encode(w.sim.state))
 	if not dec.has("state"):

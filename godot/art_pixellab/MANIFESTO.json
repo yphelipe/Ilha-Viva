@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "balance_generations": 1915.0,
+ "balance_generations": 1908.0,
  "plan_total": 2000.0,
- "pilot_spent": 85.0,
+ "pilot_spent": 92.0,
  "by_category": {
   "fauna": 62.0,
   "buildings": 3.0,
-  "furniture_objects": 3.0,
-  "characters": 17.0
+  "furniture_objects": 6.0,
+  "characters": 21.0
  },
  "failed_requests": [
   "fox_char_v1",
@@ -2176,7 +2176,7 @@
   },
   {
    "asset": "hero/herov2_a",
-   "decision": "candidata ativa",
+   "decision": "REPROVADO (auditoria 6485d09)",
    "note": "protagonista v2: proporções largas pela API (cabeça 1,25 / ombros 1,45 / quadril 1,3); base do corpo masculino médio",
    "ledger": [
     {
@@ -2238,7 +2238,7 @@
   },
   {
    "asset": "hero/v2_walk8",
-   "decision": "candidata ativa",
+   "decision": "REPROVADO (v2)",
    "note": "caminhada leste/sul/norte (oeste espelhado)",
    "ledger": [
     {
@@ -2349,7 +2349,7 @@
   },
   {
    "asset": "hero/v2_run8",
-   "decision": "candidata ativa",
+   "decision": "REPROVADO (v2)",
    "note": "corrida leste/sul/norte (oeste espelhado)",
    "ledger": [
     {
@@ -2608,6 +2608,100 @@
     {
      "path": "cow/v3_walk_north/north_08.png",
      "sha256": "b55b2c8c23b476f426ac496b9c4b00d5aca6d5292556fd898faa9116359c7350"
+    }
+   ]
+  },
+  {
+   "asset": "hero/base_masc_a",
+   "decision": "base estática candidata",
+   "note": "base masculina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação",
+   "ledger": [
+    {
+     "id": "base_masc_a",
+     "job_id": "d522baee-02cf-4250-bc1a-99c1fb308fe6",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/base_masc_a/east.png",
+     "sha256": "4f0efbc5e37e25641b23028d5af4fe64e455c7e7c0ae68e05141d8d66fcf30da"
+    },
+    {
+     "path": "hero/base_masc_a/north-east.png",
+     "sha256": "b5424033c4f38b6f9f1d3d480f4ef2639989479596e05abda180662cdb53a0e2"
+    },
+    {
+     "path": "hero/base_masc_a/north-west.png",
+     "sha256": "7c7347ff28df5fab14082c0e8b994ebfa307f2ecf566251cc29541da8b38bcd1"
+    },
+    {
+     "path": "hero/base_masc_a/north.png",
+     "sha256": "0856c0189f410baa1476db9d416403d62cd5c5b0aeac63812ac61f4ee1ecb3fb"
+    },
+    {
+     "path": "hero/base_masc_a/south-east.png",
+     "sha256": "45536b33c215d9eb4b0aa64ac44432656943f4efd5a4db444dc302c4b8058444"
+    },
+    {
+     "path": "hero/base_masc_a/south-west.png",
+     "sha256": "bfecef59f6f04bcc6a5715bb5aa4429c414a80e234816190060d92bad03af791"
+    },
+    {
+     "path": "hero/base_masc_a/south.png",
+     "sha256": "394dd1acdfa6f30a69e2dde94e539008bff16a0738d72dc993cd194c00e08286"
+    },
+    {
+     "path": "hero/base_masc_a/west.png",
+     "sha256": "55ff2d7748610de35441b448c29a20e84af0155fa44181bfbf43ff83ac69b1ea"
+    }
+   ]
+  },
+  {
+   "asset": "hero/base_fem_a",
+   "decision": "base estática candidata",
+   "note": "base feminina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação",
+   "ledger": [
+    {
+     "id": "base_fem_a",
+     "job_id": "590d063c-ce30-4508-8021-5309f0dc712a",
+     "cost": 2.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "hero/base_fem_a/east.png",
+     "sha256": "973d91cc94e88d2b7045415d087232a3b8b7e38cddd45df0f174095e89b58b65"
+    },
+    {
+     "path": "hero/base_fem_a/north-east.png",
+     "sha256": "0a2ebbcacc5c9bca71a0b17dcdba6434914ddab798c9030731c5a39ea52f47e9"
+    },
+    {
+     "path": "hero/base_fem_a/north-west.png",
+     "sha256": "ad18e4e182473bc28e0e6e15d36b5cc02a8d7deb4c2a07734ea040d1a1178cd9"
+    },
+    {
+     "path": "hero/base_fem_a/north.png",
+     "sha256": "fbb0f379a2b0786f9bd5206ad45af74fd65c6a5116daf94dfe71facc5e9d67a9"
+    },
+    {
+     "path": "hero/base_fem_a/south-east.png",
+     "sha256": "7b85143c1738d4554aafed699f045dc2881a0d6047c0aa93b243a8a98a3a38e1"
+    },
+    {
+     "path": "hero/base_fem_a/south-west.png",
+     "sha256": "13dff458d15b2ca2a0b97db5c989c79e7ca827e5bee24383542d0b41fa811816"
+    },
+    {
+     "path": "hero/base_fem_a/south.png",
+     "sha256": "9c089273bbd21534401aebcd5030e6e0f9dce4307634f71c5961dde41396239b"
+    },
+    {
+     "path": "hero/base_fem_a/west.png",
+     "sha256": "d7c6e2dcb364918873d22e75c1c3eb9df501d78c0242972c4ee41572993ce6e8"
     }
    ]
   },
@@ -2891,8 +2985,8 @@
   },
   {
    "asset": "furniture/bed",
-   "decision": "candidata",
-   "note": "cama rústica; boa, mas precisa de tamanho de cena e integração (P2)",
+   "decision": "candidata ativa (interior da casa)",
+   "note": "cama rústica; footprint 2,0 x 0,95 m, espelhada contra a parede oeste",
    "ledger": [
     {
      "id": "bed_v1",
@@ -2911,7 +3005,7 @@
   {
    "asset": "furniture/nest",
    "decision": "candidata",
-   "note": "ninho com ovos (P2)",
+   "note": "ninho com ovos (galinheiro ainda com arte antiga)",
    "ledger": [
     {
      "id": "nest_v1",
@@ -2924,6 +3018,63 @@
     {
      "path": "furniture/nest_v1.png",
      "sha256": "99a4a32cd11decbb2b71118accc3fa2970bcb70ca135eb207d303b79fb447813"
+    }
+   ]
+  },
+  {
+   "asset": "furniture/table",
+   "decision": "candidata ativa (interior da casa)",
+   "note": "mesa com duas cadeiras; footprint 1,5 x 1,1 m",
+   "ledger": [
+    {
+     "id": "table_v1",
+     "job_id": "f4016947-a3d7-490f-aac9-f7ad9ea461e9",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "furniture/table_v1.png",
+     "sha256": "11a33a250fc5c3673bf9261a83572a1b91a1415ca5aa6587d935c14204a51533"
+    }
+   ]
+  },
+  {
+   "asset": "furniture/chest",
+   "decision": "candidata ativa (interior da casa)",
+   "note": "baú reforçado; footprint 0,8 x 0,55 m",
+   "ledger": [
+    {
+     "id": "chest_v1",
+     "job_id": "77a4082f-c696-47a4-88fe-8008fc63beb5",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "furniture/chest_v1.png",
+     "sha256": "e36217e4f7207a09d1c63cd03d1fee47abc028234ffc6ab4898b48c3e0c59891"
+    }
+   ]
+  },
+  {
+   "asset": "furniture/stove",
+   "decision": "candidata ativa (interior da casa)",
+   "note": "fogão a lenha; footprint 0,7 x 0,7 m",
+   "ledger": [
+    {
+     "id": "stove_v1",
+     "job_id": "a7c554a8-2f87-4abc-9a2c-15be4326038a",
+     "cost": 1.0,
+     "status": "settled"
+    }
+   ],
+   "files": [
+    {
+     "path": "furniture/stove_v1.png",
+     "sha256": "dff7f6c78c9400066ba8a212c5691090186ee824065f06ab54a6adb4d6455e26"
     }
    ]
   },

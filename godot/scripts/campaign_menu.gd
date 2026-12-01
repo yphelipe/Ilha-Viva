@@ -196,14 +196,19 @@ func _look() -> void:
 	_label("Aparência (só visual: não muda habilidades, atributos nem preços). "+Appearance.describe(draft))
 	if ab.fallback:
 		_label("Arte deste corpo ainda não foi gerada (%s): o jogo usa o corpo-base como substituto reversível." % ab.pending)
+	_label("Prévia com as bases estáticas novas (aguardam aprovação visual). O personagem do jogo só muda quando a base for aprovada e animada.")
 	var prev=HBoxContainer.new()
-	var hp: Dictionary=vale._hero_pl()
-	if not hp.is_empty():
-		var ids=["hp_walk_south_00","hp_walk_east_00","hp_walk_north_00","hp_walk_west_00"]
-		var tint: Dictionary=vale.tint_frames_for(draft,ids)
-		for fid in ids:
+	var hb=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_bases.json"))
+	var key: String="fem" if str(draft.presentation_id)=="fem" else "masc"
+	if hb is Dictionary and hb.bases.has(key):
+		var bs: Dictionary=hb.bases[key]
+		var table: Dictionary=Appearance.recolor_table(draft)
+		for d in ["south","east","north","west"]:
+			var t=load("res://data/"+bs.frames[d].file)
+			var m=load("res://data/"+bs.mascaras[d])
 			var tr=TextureRect.new()
-			tr.texture=tint[fid] if tint.has(fid) else load("res://data/"+hp.images[fid])
+			if t is Texture2D and m is Texture2D:
+				tr.texture=ImageTexture.create_from_image(Appearance.recolor_image(t.get_image(),m.get_image(),bs.materiais,table))
 			tr.custom_minimum_size=Vector2(96,96)
 			tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 			tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED

@@ -1,0 +1,61 @@
+"""Interior M06: converte o layout em metros (godot/design/interiores_m06.json) para px de mundo pela geometria real do piso,
+gera os sprites de mobília na escala (redução por caixa + paleta) e escreve godot/data/interior_layout.json
+(sprite, posição, âncora, polígono de colisão por footprint, ponto de acordar, porta)."""
+import json, shutil, sys
+from pathlib import Path
+from PIL import Image
+sys.path.insert(0, str(Path(__file__).parent))
+import pixellab_post as post
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "godot/data"
+ART = ROOT / "godot/art_pixellab/furniture"
+
+
+def build():
+    lay = json.loads((ROOT / "godot/design/interiores_m06.json").read_text())
+    field = json.loads((DATA / "field.json").read_text())
+    out = {"schema": 1, "rooms": {}}
+    dest = DATA / "interior"
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    k = lay["escala_sprites"]
+    for rid, r in lay["cômodos"].items():
+        b = next(x for x in field["buildings"] if x["id"] == rid)
+        A, B, C, D = [tuple(p) for p in b["corners"]]      # A oeste, B sul, C leste, D norte
+        e1 = ((B[0] - A[0]) / r["largura_m"], (B[1] - A[1]) / r["largura_m"])          # px por metro ao longo da frente
+        e2 = ((D[0] - A[0]) / r["profundidade_m"], (D[1] - A[1]) / r["profundidade_m"])  # px por metro ao longo da parede oeste
+
+        def P(s, t):
+            return [round(A[0] + s * e1[0] + t * e2[0], 2), round(A[1] + s * e1[1] + t * e2[1], 2)]
+        items = []
+        for it in r["itens"]:
+            src = Image.open(ART / it["arte"]).convert("RGBA")
+            ys, xs = [v for v in zip(*[(y, x) for y in range(src.height) for x in range(src.width) if src.getpixel((x, y))[3] > 127])]
+            pal = post._palette([ART / it["arte"]], 40)
+            im = post._shrink(src, k, pal)
+            if it.get("flip"):
+                im = im.transpose(Image.FLIP_LEFT_RIGHT)
+            bb = im.getchannel("A").getbbox()
+            im = im.crop(bb)
+            fid = f"interior/{rid}_{it['id']}.png"
+            im.save(DATA / fid)
+            poly = [P(it["s"], it["t"]), P(it["s"] + it["w"], it["t"]), P(it["s"] + it["w"], it["t"] + it["d"]), P(it["s"], it["t"] + it["d"])]
+            cx = sum(p[0] for p in poly) / 4.0
+            cy = sum(p[1] for p in poly) / 4.0
+            ysort = max(p[1] for p in poly)           # ponto mais próximo da câmera ordena a profundidade
+            # âncora: centro do footprint cai em (largura/2, altura*ancora_y) do sprite
+            left = cx - im.width / 2.0
+            top = cy - im.height * it["ancora_y"]
+            items.append({"id": it["id"], "tipo": it["tipo"], "file": fid, "w": im.width, "h": im.height, "x": round(cx, 2), "y": round(ysort, 2),
+                          "left": round(left, 2), "top": round(top, 2), "polygon": poly, "interacao": it.get("interacao", "")})
+        wake = P(r["acordar"]["s"], r["acordar"]["t"])
+        door = {"a": P(r["porta"]["s0"], 0.0), "b": P(r["porta"]["s1"], 0.0)}
+        out["rooms"][rid] = {"items": items, "wake": wake, "door": door, "floor": [list(A), list(B), list(C), list(D)], "folga_porta_px": r["porta"]["folga_min_px"]}
+    (DATA / "interior_layout.json").write_text(json.dumps(out))
+    print("interior_layout:", {rid: [(i["id"], i["w"], i["h"]) for i in v["items"]] for rid, v in out["rooms"].items()})
+
+
+if __name__ == "__main__":
+    build()

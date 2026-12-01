@@ -275,6 +275,174 @@ static func run_escala(world: Node2D,folder: String) -> bool:
 	world.toggle_art()
 	return true
 
+## Static candidate bases (male/female, 4 directions) in the real scene, beside the old hero, animals and the house door.
+## Run: godot --path godot -- --bases --capture-dir=<dir>. Stand-ins are static on purpose (animation only after approval).
+static func _stand(world: Node2D,file: String,ax: float,ay: float,pos: Vector2) -> void:
+	var sp=Sprite2D.new()
+	sp.texture=load("res://data/"+file)
+	sp.centered=false
+	sp.offset=Vector2(-ax,-ay)
+	sp.position=pos.round()
+	var sh=Sprite2D.new()
+	sh.texture=world.hero.shadow.texture
+	sh.centered=true
+	sh.scale=Vector2(0.9,0.7)
+	sh.position=Vector2(0,0)
+	sh.z_index=-1
+	var holder=Node2D.new()
+	holder.position=pos.round()
+	sp.position=Vector2.ZERO
+	holder.add_child(sh)
+	holder.add_child(sp)
+	world.actors.add_child(holder)
+
+static func _stand_tex(world: Node2D,tex: Texture2D,ax: float,ay: float,pos: Vector2) -> void:
+	var sp=Sprite2D.new()
+	sp.texture=tex
+	sp.centered=false
+	sp.offset=Vector2(-ax,-ay)
+	var sh=Sprite2D.new()
+	sh.texture=world.hero.shadow.texture
+	sh.centered=true
+	sh.scale=Vector2(0.9,0.7)
+	sh.z_index=-1
+	var holder=Node2D.new()
+	holder.position=pos.round()
+	holder.add_child(sh)
+	holder.add_child(sp)
+	world.actors.add_child(holder)
+
+static func run_bases(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var hb=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_bases.json"))
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	var dirs=["south","east","north","west"]
+	# --- ponto 1: fila (herói antigo | masculina S/E/N/O | feminina S/E/N/O) e animais embaixo, no mesmo chão
+	var base: Vector2=Vector2(680,462)
+	world.hero.position=base
+	var x: float=base.x+34.0
+	for key in ["masc","fem"]:
+		for i in range(4):
+			var f: Dictionary=hb.bases[key].frames[dirs[i]]
+			_stand(world,f.file,float(f.ax),float(f.ay),Vector2(x,base.y))
+			x+=27.0
+		x+=10.0
+	var ax: float=base.x+8.0
+	for kind in ["cow","fox","hen","rooster","rabbit","squirrel"]:
+		for a in world.fauna:
+			if is_instance_valid(a) and a.kind==kind:
+				a.paused=true
+				a.visible=true
+				a.position=Vector2(ax,base.y+34.0)
+				a.face="e"
+				break
+		ax+=(54.0 if kind=="cow" else 34.0)
+	_place(world,Vector2(base.x+138,base.y+14))
+	for i in range(6):
+		await tree.process_frame
+	if not await save_view(world,folder+"/bases_fila_jogo.png"):
+		return false
+	cam.zoom=Vector2(2.7,2.7)
+	cam.force_update_scroll()
+	cam.reset_smoothing()
+	for i in range(6):
+		await tree.process_frame
+	if not await save_view(world,folder+"/bases_fila_zoom.png"):
+		return false
+	cam.zoom=z0
+	for n in world.actors.get_children():
+		if n is Node2D and n.get_child_count()==2 and n.get_child(0) is Sprite2D and n.get_child(1) is Sprite2D:
+			n.queue_free()
+	# --- ponto 2: as duas bases (frente) e o herói antigo ao lado da porta da casa (altura da porta ~41 px)
+	var door: Vector2=Vector2(747,360)
+	var fm: Dictionary=hb.bases.masc.frames.south
+	var ff: Dictionary=hb.bases.fem.frames.south
+	_stand(world,fm.file,float(fm.ax),float(fm.ay),door+Vector2(-30,16))
+	_stand(world,ff.file,float(ff.ax),float(ff.ay),door+Vector2(30,16))
+	world.hero.position=door+Vector2(0,20)
+	_place(world,door+Vector2(0,-6))
+	for i in range(6):
+		await tree.process_frame
+	if not await save_view(world,folder+"/bases_porta_jogo.png"):
+		return false
+	cam.zoom=Vector2(3.4,3.4)
+	cam.force_update_scroll()
+	cam.reset_smoothing()
+	for i in range(6):
+		await tree.process_frame
+	if not await save_view(world,folder+"/bases_porta_zoom.png"):
+		return false
+	cam.zoom=z0
+	# --- ponto 3: os seis presets (corpo-base por apresentação, recolorido por máscara de material), frente e perfil
+	const Appearance=preload("res://scripts/sim/appearance.gd")
+	for n in world.actors.get_children():
+		if n is Node2D and n.get_child_count()==2 and n.get_child(0) is Sprite2D and n.get_child(1) is Sprite2D:
+			n.queue_free()
+	await tree.process_frame
+	var pb: Vector2=Vector2(680,462)
+	for a in world.fauna:
+		if is_instance_valid(a):
+			a.visible=false
+	world.hero.position=pb+Vector2(-40,60)
+	world.hero.visible=false
+	var px: float=pb.x
+	for row in range(2):
+		px=pb.x
+		for pid in Appearance.preset_ids():
+			var prof: Dictionary=Appearance.from_preset(pid)
+			var key: String="fem" if prof.presentation_id=="fem" else "masc"
+			var bs: Dictionary=hb.bases[key]
+			var d: String="south" if row==0 else "east"
+			var f: Dictionary=bs.frames[d]
+			var t=load("res://data/"+f.file)
+			var m=load("res://data/"+bs.mascaras[d])
+			var img: Image=Appearance.recolor_image(t.get_image(),m.get_image(),bs.materiais,Appearance.recolor_table(prof))
+			_stand_tex(world,ImageTexture.create_from_image(img),float(f.ax),float(f.ay),Vector2(px,pb.y+row*34.0))
+			px+=30.0
+	_place(world,Vector2(pb.x+75,pb.y+4))
+	cam.zoom=Vector2(3.0,3.0)
+	cam.force_update_scroll()
+	cam.reset_smoothing()
+	for i in range(8):
+		await tree.process_frame
+	if not await save_view(world,folder+"/bases_presets_zoom.png"):
+		return false
+	cam.zoom=z0
+	world.hero.visible=true
+	return true
+
+## Interior of the house on the real scale: door, table, bed, stove and an overview. Run: -- --interior --capture-dir=<dir>
+static func run_interior(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,13.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	var lay: Dictionary=world.interior.casa
+	var fl: Array=lay.floor
+	var A=Vector2(fl[0][0],fl[0][1])
+	var e1=(Vector2(fl[1][0],fl[1][1])-A)/4.6
+	var e2=(Vector2(fl[3][0],fl[3][1])-A)/6.2
+	var spots=[["porta_fora",2.5,-0.9,1.35],["porta_dentro",2.5,0.9,2.2],["mesa",1.2,3.1,2.2],["cama",1.3,4.5,2.2],["fogao",3.7,3.0,2.2],["visao_geral",2.3,3.1,1.6]]
+	for sp in spots:
+		world.hero.position=A+e1*float(sp[1])+e2*float(sp[2])
+		world.hero.velocity=Vector2.ZERO
+		_place(world,world.hero.position+Vector2(0,-6))
+		cam.zoom=Vector2(sp[3],sp[3])
+		cam.force_update_scroll()
+		cam.reset_smoothing()
+		for i in range(8):
+			await tree.process_frame
+		if not await save_view(world,folder+"/casa_%s.png" % sp[0]):
+			return false
+	cam.zoom=z0
+	return true
+
 ## ~24 s scripted demo for Movie Maker (--write-movie): walk, garden, dusk,
 ## night hunt. Input is injected through the real action map.
 static func video(world: Node2D) -> void:

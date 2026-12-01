@@ -581,3 +581,7 @@ Identidade única PixelLab: base em `create-character-v3` (8 direções), anima�
 
 ## Escala e personalização (M06)
 Régua única de 20,6 px por metro (`ESCALA_REFERENCIA_M06.md`). Protagonista personalizável (3 corpos masculinos + 3 femininos, cabelo, pele, roupas, acessórios) por perfil versionado e catálogo data-driven; aparência é só visual e nunca altera mecânicas. Corpos e peças sem arte usam substituto reversível até serem gerados e aprovados.
+
+
+## Interiores e protagonista (rodada 3)
+Interiores medem footprint no chão projetado (não bbox do sprite); circulação, porta, cama e ponto de acordar são validados com colisores reais. O protagonista final só será animado após aprovação visual das bases masculina e feminina; seis modelos futuros terão corpos próprios, não só recoloração.

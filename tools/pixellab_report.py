@@ -39,21 +39,26 @@ STATUS = {  # grupo -> (pasta, ids do ledger, decisão, nota)
  "hero/char_v1": ("hero/char_v1", ["hero_char_v1"], "rejeitada", "protagonista v1: estreito (11-14 px de largura), proporção incompatível com o cenário"),
  "hero/walk8": ("hero/walk8", ["hero_walk8_v1"], "rejeitada", "caminhada do protagonista v1"),
  "hero/run8": ("hero/run8", ["hero_run8_v1"], "rejeitada", "corrida do protagonista v1"),
- "hero/herov2_a": ("hero/herov2_a", ["herov2_a"], "candidata ativa", "protagonista v2: proporções largas pela API (cabeça 1,25 / ombros 1,45 / quadril 1,3); base do corpo masculino médio"),
+ "hero/herov2_a": ("hero/herov2_a", ["herov2_a"], "REPROVADO (auditoria 6485d09)", "protagonista v2: proporções largas pela API (cabeça 1,25 / ombros 1,45 / quadril 1,3); base do corpo masculino médio"),
  "hero/herov2_b": ("hero/herov2_b", ["herov2_b"], "alternativa", "variante 'heroic' com barba; guardada para futuro modelo"),
- "hero/v2_walk8": ("hero/v2_walk8", ["herov2_walk8_v1"], "candidata ativa", "caminhada leste/sul/norte (oeste espelhado)"),
- "hero/v2_run8": ("hero/v2_run8", ["herov2_run8_v1"], "candidata ativa", "corrida leste/sul/norte (oeste espelhado)"),
+ "hero/v2_walk8": ("hero/v2_walk8", ["herov2_walk8_v1"], "REPROVADO (v2)", "caminhada leste/sul/norte (oeste espelhado)"),
+ "hero/v2_run8": ("hero/v2_run8", ["herov2_run8_v1"], "REPROVADO (v2)", "corrida leste/sul/norte (oeste espelhado)"),
  "fox/v3a_walk_north": ("fox/v3a_walk_north", ["fox_north_pm_v1"], "candidata ativa", "marcha de costas (texto), substitui o perfil usado no norte"),
  "cow/v3_walk_south": ("cow/v3_walk_south", ["cow_south_pm_v1"], "candidata ativa", "marcha de frente (texto)"),
  "cow/v3_walk_north": ("cow/v3_walk_north", ["cow_north_pm_v1"], "candidata ativa", "marcha de costas (texto)"),
+ "hero/base_masc_a": ("hero/base_masc_a", ["base_masc_a"], "base estática candidata", "base masculina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação"),
+ "hero/base_fem_a": ("hero/base_fem_a", ["base_fem_a"], "base estática candidata", "base feminina (v3 do zero + esqueleto mannequin, 48 px, vista alta); aguarda aprovação visual; sem animação"),
  "hen/char_v1": ("hen/char_v1", ["hen_char_v1"], "candidata", "galinha 8 direções sem esqueleto (a refazer com o pipeline da raposa quando o lote 1 for liberado)"),
  "hen/walk_pm": ("hen/walk_pm", ["hen_walk_pm_v1"], "candidata", "marcha E/O; deslizamento 2,18 px > 2,00 (dispensa declarada no teste); não promovida"),
  "hen/walk_pm2": ("hen/walk_pm2", ["hen_walk_pm_v2"], "rejeitada", "2ª tentativa paga: deslizamento 3,2 px"),
  "coop/repaired_v1": ("coop", ["coop_repaired_v1"], "rejeitada", "cópia da arte antiga"),
  "coop/repaired_v2": ("coop", ["coop_repaired_v2"], "rejeitada", "ruído, sem ganho"),
  "coop/degraded_v1": ("coop", ["coop_degraded_v1"], "rejeitada", "não preserva a área ocupada"),
- "furniture/bed": ("furniture", ["bed_v1"], "candidata", "cama rústica; boa, mas precisa de tamanho de cena e integração (P2)"),
- "furniture/nest": ("furniture", ["nest_v1"], "candidata", "ninho com ovos (P2)"),
+ "furniture/bed": ("furniture", ["bed_v1"], "candidata ativa (interior da casa)", "cama rústica; footprint 2,0 x 0,95 m, espelhada contra a parede oeste"),
+ "furniture/nest": ("furniture", ["nest_v1"], "candidata", "ninho com ovos (galinheiro ainda com arte antiga)"),
+ "furniture/table": ("furniture", ["table_v1"], "candidata ativa (interior da casa)", "mesa com duas cadeiras; footprint 1,5 x 1,1 m"),
+ "furniture/chest": ("furniture", ["chest_v1"], "candidata ativa (interior da casa)", "baú reforçado; footprint 0,8 x 0,55 m"),
+ "furniture/stove": ("furniture", ["stove_v1"], "candidata ativa (interior da casa)", "fogão a lenha; footprint 0,7 x 0,7 m"),
  "furniture/trough": ("furniture", ["trough_v1"], "candidata", "cocho (P2)"),
 }
 led = {e["id"]: e for e in L["entries"]}
@@ -76,7 +81,7 @@ man = {"schema": 1, "balance_generations": gens, "plan_total": total, "pilot_spe
 (ART / "MANIFESTO.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
 md = ["# Relatório de consumo PixelLab — M06 (piloto)", "", "> Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).", "",
       f"Saldo real consultado em `GET /v2/balance`: **{gens:.0f}** gerações restantes de {total:.0f} (ciclo Tier 1).",
-      f"Gasto do piloto: **{spent:.0f}** de 100 gerações. Tetos do piloto (total 100): fauna 70 / protagonista 21 / construções 3 / móveis e objetos 6 (protagonista incluído por diretriz do usuário em 2026-12-01; teto reequilibrado com construções e móveis, já gastos). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).", "",
+      f"Gasto do piloto: **{spent:.0f}** de 100 gerações. Tetos do piloto (total 100): fauna 70 (congelada: sem mais créditos em raposa/vaca) / protagonista 21 / construções 3 / móveis e objetos 6 (protagonista incluído por diretriz do usuário em 2026-12-01; teto reequilibrado com construções e móveis, já gastos). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).", "",
       "| Categoria | Gasto | Teto piloto |", "|---|---|---|"]
 caps = {"fauna": 70, "characters": 21, "buildings": 3, "furniture_objects": 6}
 for k, v in by_cat.items():
