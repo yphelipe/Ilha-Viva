@@ -127,3 +127,7 @@ A interface aguarda o fim da rota visual antes de outro avanço de dia. Os atlas
 ## CP-2026-12-01-28 | Campo 20
 
 Continuação da missão Campo 19 sobre `badbcab`. A fachada oblíqua da casa e do celeiro usa profundidade por coluna derivada da planta. O zoom mantém a mesma rota em exibição. A raposa pode investigar o último ponto observado por dois dias simulados. A versão mantém o mapa, os quatro interiores e os saves do Campo 19. Veja [[CAMPO_20_RELATORIO]] e [[checkpoints/CP-2026-12-01-28]].
+
+
+## CP-29 | Godot nativo M01
+Jogador autorizou migrar agora: ainda percebe raposa piscando no Campo 20 e faltam muitos sprites/conteúdos. Godot torna-se engine principal, HTML Campo 20 (SHA256 a32b1068b5677d76ef4966cf044ed346a569a0fca7aae6d3ba8f6356ae1aa86a) preservado como referência de comportamento e testes. Projeto godot/ em GDScript, Compatibility, Godot 4.6.3 fixado; importador de dados reproduz geometria, 135 PNGs, atlas e pivôs, chão inicial, quatro interiores e animais estáticos. Cena, movimento CharacterBody2D, Y-sort, câmera e controles móveis; sem ecologia nativa, sem save, agricultura ou gameplay equivalente ainda. Workflow independente prepara projeto editável, valida headless e exporta APK debug arm64 se SDK/templates funcionarem. Compilação pendente, nenhuma validação física Android. Foco imediato: paridade visual, portas e raposa, depois simulação e sistemas existentes; lotes de sprites e conteúdo em paralelo. Preservar VERSION Campo 20 enquanto M01 não é validado.

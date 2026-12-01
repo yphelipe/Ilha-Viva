@@ -1,0 +1,7 @@
+# Missão Codex | Migração Godot
+Partir do HEAD de missao/campo-continental. Autorização do jogador substitui a regra antiga de adiar Godot. Não recriar do zero.
+- Verificar o workflow Godot M01, corrigir importação/compilação antes de acrescentar sistemas, testar percurso pelas 4 portas e colisões. Gerar APK arm64 e projeto editável em GitHub Releases. Usar o Campo 20 como oráculo.
+- Corrigir raposa piscando: observar PNG original, verificar alfa e silhueta por quadro, distinguir alternância de pose e perda real; preparar clips coerentes por estado e direção com pivô estável, AnimationPlayer/AnimatedSprite2D ou equivalente nativo, testar gravações do movimento e contagem de quadros. Não trocar o problema por um animal estático.
+- Migrar fauna, tempo, plantas, solo, clima, água, agricultura e inventário em módulos GDScript com fixtures obtidas do JS. Não perder conservação C/N/água, determinismo e histórico de saves; calibrar equilíbrio predador/presa e alimentação.
+- Planejar regiões, TileMapLayer, navegação, oclusão, plantas de interiores e UI mobile. Migrar ferramentas e animações aprovadas, depois moradores, economia e regiões. Auditar acervo e gerar lotes originais de sprites com Gemini/MCP quando disponíveis; não recomeçar artes aprovadas. Comparar escala, pivô, luz, alfa, perspectiva.
+- Atualizar GDD/Obsidian/skills/checkpoints. Usar GitHub Actions, não depender do tempo de sessão do Codex; exportar projeto zip e APK de teste a cada marco validado. Não alegar build/Android sem resultados. M01 não é jogo completo. Progressão alta e testes reais.
