@@ -263,3 +263,7 @@ Retomar por [[docs/CONSTRUCAO_INTERIORES_M06]] e `godot/design/construction_cata
 
 ## CP-42 | Sandbox permanente
 Decisão explícita: jogo sem final obrigatório, história opcional e expansões futuras com novos moradores e conteúdos. Retomar [[docs/SANDBOX_PERMANENTE_EXPANSOES]]. Quantidade inicial de moradores, propriedades vizinhas e família ainda em aberto. Preservar saves e núcleo autônomo. Planejamento, sem implementação.
+
+
+## CP-43 | Produção rural integrada
+Retomar [[docs/PRODUCAO_RURAL_M06]] e `godot/design/rural_contract_m06.json`. Auditoria M05 identificou ração externa sem economia; separar campanha e QA legado. Agricultura, pecuária, genética, mercado e proteção planejados; próxima etapa consolidar missão M06. Nenhum runtime/arte/teste executado.
