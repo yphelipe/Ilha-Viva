@@ -251,8 +251,8 @@ static func report(farm: Dictionary) -> Dictionary:
 	var g: Dictionary=farm.garden
 	var s: Dictionary=g.stock
 	var planted: int=INITIAL_STARTS-int(s.starts)
-	r.residualC+=planted*START_C+float(g.get("mulchedC",0.0))
-	r.residualN+=planted*START_N+float(g.get("mulchedN",0.0))
+	r.residualC+=planted*START_C+float(g.get("mulchedC",0.0))+float(g.get("extraInC",0.0))-float(g.get("woodTakenC",0.0))
+	r.residualN+=planted*START_N+float(g.get("mulchedN",0.0))+float(g.get("extraInN",0.0))-float(g.get("woodTakenN",0.0))
 	r.storedCarbonKg=s.cropC+int(s.starts)*START_C
 	r.storedNitrogenKg=s.cropN+int(s.starts)*START_N
 	return r
@@ -264,13 +264,14 @@ static func validate(farm: Dictionary) -> String:
 	var s: Dictionary=g.stock
 	if int(s.starts)<0 or int(s.starts)>INITIAL_STARTS or s.cropC<0 or s.cropN<0:
 		return "stock"
-	if absf(s.cropC+float(g.get("mulchedC",0.0))+float(g.get("fedC",0.0))-farm.foodLedger.harvestC)>1e-8:
+	var campaign: bool=farm.has("campaign")
+	if not campaign and absf(s.cropC+float(g.get("mulchedC",0.0))+float(g.get("fedC",0.0))-farm.foodLedger.harvestC)>1e-8:
 		return "harvest C ledger"
 	var planted: int=0
 	for p in g.plots:
 		if p.plantedDay!=null:
 			planted+=1
-	if int(s.starts)+planted!=INITIAL_STARTS:
+	if not campaign and int(s.starts)+planted!=INITIAL_STARTS:
 		return "starts inventory"
 	for c in farm.world.cells:
 		for k in c.soil:

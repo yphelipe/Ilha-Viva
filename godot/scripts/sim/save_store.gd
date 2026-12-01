@@ -4,7 +4,7 @@ extends RefCounted
 const WorldSim=preload("res://scripts/sim/world_sim.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const FORMAT="ilha-viva-save"
-const CURRENT=2
+const CURRENT=3
 
 ## Payload is the exact binary Variant (Godot's JSON parser is not correctly
 ## rounded, so a text payload would change doubles and break deterministic
@@ -19,6 +19,18 @@ static func encode(state: Dictionary) -> String:
 
 static func migrate(state: Dictionary,from: int) -> Dictionary:
 	if from==CURRENT:
+		return state
+	if from==2:
+		# M05 save: QA profile, no campaign. Add the M06 ledger keys with zero values.
+		var fl: Dictionary=state.fauna.ledger
+		for k in Fauna.LEDGER:
+			if not fl.has(k):
+				fl[k]=0.0
+		if not state.fauna.has("profile"):
+			state.fauna.profile="qa"
+		state.profile="qa"
+		state.milestone="M05"
+		state.schema=CURRENT
 		return state
 	if from==1:
 		# M04 save: no ecology layers and the M04 fauna ledger. The run continues
@@ -43,8 +55,8 @@ static func migrate(state: Dictionary,from: int) -> Dictionary:
 		f.sources={}
 		f.seed=int(state.get("seed",4801))
 		state.env={"rain":1.0,"temp":0.0}
-		state.schema=CURRENT
-		return state
+		state.schema=2
+		return migrate(state,2)
 	return {}
 
 static func decode(raw: String) -> Dictionary:

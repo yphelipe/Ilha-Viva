@@ -40,12 +40,15 @@ const SPECIES={
 ## ~28-day gestation, several litters from late winter to early autumn).
 const RABBIT={"maturity":100,"weaning":18,"gestation":28,"kits":4,"kitC":0.012,"postpartum":7,"breedFrom":1,"breedTo":8,"browseAssim":0.35}
 const SNOW_BLOCK=25.0
+const EGG_C=0.0073
+const EGG_N=0.0011
+const COOP_REACH=95.0
 const MILK_CN=6.5
 const FEED_MINUTES=300.0
 const HAY_CN=22.0
 const LEDGER=["eatenPlantC","eatenPlantN","eatenLitterC","eatenLitterN","eatenSeedC","eatenSeedN","eatenMastC","eatenMastN",
 	"eatenBerryC","eatenBerryN","returnedC","returnedN","respiredC","carcassDecayC","carcassDecayN",
-	"landscapeC","landscapeN","migrantInC","migrantInN","exportC","exportN","stockFeedC","stockFeedN","purchasedC","purchasedN"]
+	"landscapeC","landscapeN","migrantInC","migrantInN","exportC","exportN","stockFeedC","stockFeedN","purchasedC","purchasedN","eggC","eggN"]
 static var seed_offset: int=0
 
 static func cell_at(x: float,y: float) -> int:
@@ -72,7 +75,7 @@ static func individual(id: int,kind: String,x: float,y: float,sex: String,age: i
 static func create(animals: Array,opts: Dictionary={}) -> Dictionary:
 	var st={"schema":SCHEMA,"nextId":100,"animals":[],"carcasses":[],"births":0,"conceptions":0,"immigrants":0,"emigrants":0,
 		"kills":0,"attempts":0,"escapes":0,"deaths":{"hunger":0,"age":0,"predation":0},"ledger":{},"opening":_stock(),
-		"sources":{},"seed":int(opts.get("seed",4801))}
+		"sources":{},"seed":int(opts.get("seed",4801)),"profile":str(opts.get("profile","qa"))}
 	for k in LEDGER:
 		st.ledger[k]=0.0
 	var rabbit_sites: Array=[]
@@ -181,6 +184,8 @@ static func _lact(a: Dictionary) -> float:
 static func intake_target(a: Dictionary) -> float:
 	var sp: Dictionary=SPECIES[a.kind]
 	var base: float=sp.need*1.15/sp.assim*_scale(a)*_lact(a)
+	if a.kind=="hen" and str(a.get("owner",""))!="" and int(a.age)>=140:
+		base+=0.72*EGG_C/sp.assim     # feed that pays for the eggs
 	# Rebuild a two-day safety reserve (metabolism runs before the daily meal).
 	var refill: float=maxf(0.0,sp.need*_scale(a)*2.0-a.reserve.C)/sp.assim
 	return minf(base+refill,maxf(sp.bite*_scale(a)*_lact(a),base))
@@ -279,6 +284,19 @@ static func feed(st: Dictionary,farm: Dictionary,a: Dictionary,minutes: float) -
 		return 0.0
 	var s: Dictionary=_soil(farm,a.x,a.y)
 	var eaten=0.0
+	var camp=farm.get("campaign")
+	if camp!=null and a.kind in ["hen","rooster"] and camp.trough.C>1e-7:
+		var tp: Dictionary=camp.get("coop",{"x":915.0,"y":315.0})
+		if Vector2(a.x,a.y).distance_to(Vector2(tp.x,tp.y))<COOP_REACH:
+			var tc: float=minf(want,camp.trough.C)
+			var tn: float=camp.trough.N*tc/camp.trough.C
+			camp.trough.C-=tc
+			camp.trough.N-=tn
+			st.ledger.purchasedC+=tc
+			st.ledger.purchasedN+=tn
+			_tally(st,a.kind,"purchased",tc)
+			_assimilate(st,a,_stock(tc,tn),0.8,s)
+			eaten+=tc
 	for d in sp.diet:
 		if want-eaten<=1e-12:
 			break
@@ -489,9 +507,10 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 						break
 					if not _lod_move(farm,a):
 						break
-			if sp.managed and a.fedToday<target*0.98:
+			if sp.managed and a.fedToday<target*0.98 and str(st.get("profile","qa"))!="campaign":
 				_managed_feed(st,farm,a,target-a.fedToday)
 	_fox_daily(st,farm,day,cl,events,observed)
+	_laying(st,farm,day,cl,events)
 	var males_ok: Array=[]
 	for a in alive_of(st,"rabbit"):
 		if a.sex=="M" and int(a.age)>=RABBIT.maturity and a.hunger<0.75:
@@ -618,16 +637,76 @@ static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,e
 					if observed or not _lod_move(farm,a):
 						break
 		var prey: Array=alive_of(st,"rabbit")
+		var camp=farm.get("campaign")
+		var exposed: Array=[]
+		var owned_hens: Array=[]
+		if camp!=null:
+			for h in alive_of(st,"hen"):
+				if str(h.get("owner",""))!="":
+					owned_hens.append(h)
+			if not _coop_secure(camp):
+				exposed=owned_hens
 		var shortfall: float=maxf(0.0,target*1.2-a.fedToday)
+		if camp!=null and not a.away and not owned_hens.is_empty() and exposed.is_empty() and noise(day,21)<0.35:
+			# Same decision as the observed fox: a closed, repaired coop blocks access.
+			camp.flags.fox_visits+=1
+			camp.flags.fox_blocked+=1
+			events.append("Pegadas de raposa junto ao galinheiro: a porta fechada protegeu as galinhas.")
 		if shortfall>1e-9 and a.reserve.C<sp.reserve*0.7:
-			if not observed and not a.away and not prey.is_empty() and noise(day,7)<0.3:
-				var victim=prey[int(noise(day,11)*prey.size())%prey.size()]
+			var pool: Array=prey+exposed
+			if not observed and not a.away and not pool.is_empty() and noise(day,7)<0.3:
+				var victim=pool[int(noise(day,11)*pool.size())%pool.size()]
 				if attempt_kill(st,farm,a,victim,day):
-					events.append("raposa capturou coelho %d" % victim.id)
+					if victim.kind=="hen":
+						camp.flags.hens_lost+=1
+						events.append("A raposa levou uma galinha: o galinheiro estava aberto à noite.")
+					else:
+						events.append("raposa capturou coelho %d" % victim.id)
 					eat_carcass(st,farm,a,st.carcasses[-1],90.0)
 		# The farm is ~0.5% of a gray fox home range: visits are episodic.
 		var lure: float=0.15+0.04*prey.size()
 		a.away=noise(day,5)>clampf(lure,0.15,0.5)
+
+static func _coop_secure(camp: Dictionary) -> bool:
+	return camp.structures.galinheiro.state=="reparado" and not camp.doors.galinheiro
+
+## Eggs are laid only by adult owned hens that ate enough today, are in condition and have a
+## hen-day light cycle. The egg is taken from the hen's reserve (C and N), never created.
+## No rooster is needed; eggs are unfertilised in M06.
+static func _laying(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array) -> void:
+	var camp=farm.get("campaign")
+	if camp==null:
+		return
+	for a in alive_of(st,"hen"):
+		if str(a.get("owner",""))=="" or int(a.age)<140 or a.away:
+			continue
+		if a.reserve.C<EGG_C+0.03 or a.reserve.N<EGG_N+0.004:
+			continue
+		if a.fedToday<intake_target(a)*0.85:
+			continue
+		if float(cl.daylightHours)<11.5 and noise(day,int(a.id)+500)>0.25:
+			continue
+		if noise(day,int(a.id)+300)>0.72:
+			continue
+		a.reserve.C-=EGG_C
+		a.reserve.N-=EGG_N
+		st.ledger.eggC+=EGG_C
+		st.ledger.eggN+=EGG_N
+		camp.nest.eggs+=1
+		camp.nest.C+=EGG_C
+		camp.nest.N+=EGG_N
+		camp.counters.eggsLaid+=1
+
+## A purchased adult hen arrives: its body is a managed boundary input (ledger.purchased*).
+static func spawn_hen(st: Dictionary,x: float,y: float) -> Dictionary:
+	var ind=individual(st.nextId,"hen",x,y,"F",200)
+	st.nextId+=1
+	ind.owner="player"
+	ind.species_id="chicken"
+	st.ledger.purchasedC+=ind.C+ind.reserve.C
+	st.ledger.purchasedN+=ind.N+ind.reserve.N
+	st.animals.append(ind)
+	return ind
 
 static func _boundaries(st: Dictionary,farm: Dictionary,day: int,month: int,events: Array) -> void:
 	var rabbits: Array=alive_of(st,"rabbit")
@@ -685,8 +764,8 @@ static func report(st: Dictionary) -> Dictionary:
 	var o: Dictionary=st.opening
 	var in_c: float=l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC+l.landscapeC+l.migrantInC+l.stockFeedC+l.purchasedC
 	var in_n: float=l.eatenPlantN+l.eatenLitterN+l.eatenSeedN+l.eatenMastN+l.eatenBerryN+l.landscapeN+l.migrantInN+l.stockFeedN+l.purchasedN
-	var out_c: float=l.respiredC+l.returnedC+l.carcassDecayC+l.exportC
-	var out_n: float=l.returnedN+l.carcassDecayN+l.exportN
+	var out_c: float=l.respiredC+l.returnedC+l.carcassDecayC+l.exportC+l.eggC
+	var out_n: float=l.returnedN+l.carcassDecayN+l.exportN+l.eggN
 	var counts={}
 	for a in st.animals:
 		if a.alive:

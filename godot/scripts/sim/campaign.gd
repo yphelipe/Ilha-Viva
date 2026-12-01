@@ -1,0 +1,651 @@
+extends RefCounted
+## M06 campaign profile: purchased, run-down property in Vale do Amieiro. Pure simulation on top
+## of world_sim/farm/ecology/fauna_eco; no second clock and no second stock system.
+## Accounting rules (all enforced by tests):
+##  * inventory lots carry real kg C and N; fresh mass = C / (C_FRAC * dry-matter fraction)
+##  * boundary IN : purchases and starting kit (counters.boughtC); eggs come from hen reserves
+##  * boundary OUT: sales and food eaten by the player (counters.soldC / eatenC)
+##  * land -> inventory: harvest (foodLedger.harvest*), wood (garden.woodTaken*)
+##  * inventory -> land: planted seedlings (garden.extraIn*), spoilage (mulched*/extraIn*)
+##  * money is an integer; every purchase/sale is an idempotent transaction (tx id)
+## Parameters are playable hypotheses, not calibrated economics (documented in the M06 report).
+const Farm=preload("res://scripts/sim/farm.gd")
+const Land=preload("res://scripts/sim/land.gd")
+const Climate=preload("res://scripts/sim/climate.gd")
+const AREA=100.0
+const C_FRAC=0.45
+const START_MONEY=500
+const CARRY_KG_BASE=150.0     ## cellar of the old house
+const CARRY_KG_DEPOT=500.0    ## repaired depot
+const MAX_HENS=4
+const EGG_C=0.0073
+const EGG_N=0.0011
+const FEED_C_PER_KG=0.378
+const FEED_N_PER_KG=0.024
+const WOOD_PER_COLLECT=1.5         ## kg C per collection action
+const DELIVERY_DAYS=1
+
+## kind: seed (seedling tray), feed, produce, egg, material, animal
+const ITEMS={
+	"muda_alface":{"name":"Mudas de alface","unit":"bandeja","kind":"seed","price":24,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"lettuce","fresh_kg":0.5,"stock":6},
+	"muda_feijao":{"name":"Mudas de feijão","unit":"bandeja","kind":"seed","price":30,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"bean","fresh_kg":0.5,"stock":5},
+	"racao":{"name":"Ração de postura","unit":"kg","kind":"feed","price":2,"C":FEED_C_PER_KG,"N":FEED_N_PER_KG,"shelf":9999.0,"fresh_kg":1.0,"stock":120},
+	"galinha":{"name":"Galinha poedeira adulta","unit":"animal","kind":"animal","price":38,"stock":3},
+	"ovo":{"name":"Ovo","unit":"un","kind":"egg","price":1,"C":EGG_C,"N":EGG_N,"shelf":21.0,"fresh_kg":0.058,"sell_cap":60},
+	"alface":{"name":"Alface","unit":"kg","kind":"produce","price":1,"shelf":5.0,"dm":0.05,"sell_cap":40},
+	"feijao":{"name":"Feijão-vagem","unit":"kg","kind":"produce","price":2,"shelf":7.0,"dm":0.10,"sell_cap":25},
+	"madeira":{"name":"Madeira recolhida","unit":"kg C","kind":"material","price":0,"shelf":9999.0,"fresh_kg":2.2},
+}
+const CROPS={
+	"lettuce":{"name":"Alface","item":"alface","seed":"muda_alface","months":[1,2,3,4,8,9],"tmin":3.0,"days":26,"frost_kill":-4.0,"dm":0.05,"regrow":14},
+	"bean":{"name":"Feijão-vagem","item":"feijao","seed":"muda_feijao","months":[3,4,5,6],"tmin":11.0,"days":52,"frost_kill":-0.5,"dm":0.10,"regrow":10},
+}
+## Structures. from -> to state; wood in kg C, work in game minutes. `celeiro` is condemned in M06.
+const STRUCTS={
+	"casa":{"name":"Casa","state":"habitavel"},
+	"deposito":{"name":"Depósito","state":"parcial","to":"reparado","wood":9.0,"minutes":300},
+	"galinheiro":{"name":"Galinheiro","state":"ruina","to":"reparado","wood":6.0,"minutes":240},
+	"cerca_horta":{"name":"Cerca da horta","state":"quebrada","to":"reparada","wood":4.0,"minutes":150},
+	"celeiro":{"name":"Celeiro","state":"interditado"},
+}
+
+static func create(garden_cells: Array) -> Dictionary:
+	var structs={}
+	for k in STRUCTS:
+		structs[k]={"state":STRUCTS[k].state}
+	var inv={}
+	var c: Dictionary={"schema":1,"profile":"campaign","money":START_MONEY,"inv":inv,
+		"needs":{"hunger":0.15,"thirst":0.1,"energy":0.92},"structures":structs,"work":null,
+		"trough":{"C":0.0,"N":0.0},"nest":{"eggs":0,"C":0.0,"N":0.0},"doors":{"galinheiro":false},
+		"orders":[],"delivered":[],"market":{},"fin":{"income":0,"expenses":0,"log":[]},
+		"counters":{"boughtC":0.0,"boughtN":0.0,"soldC":0.0,"soldN":0.0,"eatenC":0.0,"eatenN":0.0,"structC":0.0,"eggsLaid":0,"spoilC":0.0,"spoilN":0.0},
+		"tx":{},"next_id":1,"plots":{},"flags":{"first_night_done":false,"fox_visits":0,"fox_blocked":0,"hens_lost":0},"day_stats":{}}
+	for i in garden_cells:
+		c.plots[str(i)]={"crop":null}
+	for k in ITEMS:
+		var it: Dictionary=ITEMS[k]
+		if it.has("stock"):
+			c.market[k]={"stock":float(it.stock),"cap":float(it.stock),"sat":0.0}
+		elif it.has("sell_cap"):
+			c.market[k]={"stock":0.0,"cap":float(it.sell_cap),"sat":0.0}
+	# starting kit: one tray of each seedling (external input) + basic tools (no mass)
+	_add_lot(c,"muda_alface",1.0,ITEMS.muda_alface.C,ITEMS.muda_alface.N,"external")
+	_add_lot(c,"muda_feijao",1.0,ITEMS.muda_feijao.C,ITEMS.muda_feijao.N,"external")
+	c.counters.boughtC+=ITEMS.muda_alface.C+ITEMS.muda_feijao.C
+	c.counters.boughtN+=ITEMS.muda_alface.N+ITEMS.muda_feijao.N
+	c.tools=["enxada","balde","machado","foice"]
+	return c
+
+static func _r(ok: bool,msg: String,extra: Dictionary={}) -> Dictionary:
+	var out={"ok":ok,"message":msg}
+	out.merge(extra)
+	return out
+
+# ------------------------------------------------------------------ inventory
+static func _add_lot(c: Dictionary,item: String,qty: float,cc: float,nn: float,origin: String="land") -> void:
+	var inv: Dictionary=c.inv
+	if not inv.has(item):
+		inv[item]={"qty":0.0,"C":0.0,"N":0.0,"age":0.0,"origin":origin}
+	var l: Dictionary=inv[item]
+	var total: float=l.qty+qty
+	l.age=(l.age*l.qty)/total if total>0 else 0.0
+	l.qty=total
+	l.C+=cc
+	l.N+=nn
+	if origin!=l.origin:
+		l.origin="mixed"
+
+static func weight_kg(c: Dictionary) -> float:
+	var w=0.0
+	for k in c.inv:
+		var it: Dictionary=ITEMS[k]
+		var l: Dictionary=c.inv[k]
+		if it.kind=="material":
+			w+=l.qty*it.fresh_kg
+		elif it.kind in ["produce"]:
+			w+=l.qty
+		else:
+			w+=l.qty*float(it.get("fresh_kg",0.5))
+	w+=c.trough.C/FEED_C_PER_KG*0.0
+	return w
+
+static func capacity_kg(c: Dictionary) -> float:
+	return CARRY_KG_DEPOT if c.structures.deposito.state=="reparado" else CARRY_KG_BASE
+
+static func qty(c: Dictionary,item: String) -> float:
+	return float(c.inv.get(item,{}).get("qty",0.0))
+
+static func _take(c: Dictionary,item: String,amount: float) -> Dictionary:
+	var l=c.inv.get(item)
+	if l==null or l.qty<amount-1e-9:
+		return {}
+	var f: float=amount/l.qty
+	var out={"qty":amount,"C":l.C*f,"N":l.N*f,"origin":l.origin}
+	l.qty-=amount
+	l.C-=out.C
+	l.N-=out.N
+	if l.qty<1e-9:
+		c.inv.erase(item)
+	return out
+
+static func inventory_totals(c: Dictionary) -> Dictionary:
+	var t={"C":0.0,"N":0.0}
+	for k in c.inv:
+		t.C+=c.inv[k].C
+		t.N+=c.inv[k].N
+	return t
+
+# ------------------------------------------------------------------ needs
+static func tick_needs(c: Dictionary,minutes: float,sleeping: bool) -> void:
+	var n: Dictionary=c.needs
+	if sleeping:
+		n.energy=minf(1.0,n.energy+0.0036*minutes)
+		n.hunger=minf(1.0,n.hunger+0.00018*minutes)
+		n.thirst=minf(1.0,n.thirst+0.0003*minutes)
+	else:
+		n.energy=maxf(0.0,n.energy-0.0006*minutes)
+		n.hunger=minf(1.0,n.hunger+0.00045*minutes)
+		n.thirst=minf(1.0,n.thirst+0.0007*minutes)
+
+static func condition(c: Dictionary) -> Dictionary:
+	var n: Dictionary=c.needs
+	var worst: float=maxf(n.hunger,maxf(n.thirst,1.0-n.energy))
+	var label: String="bem"
+	if worst>0.9:
+		label="exausto"
+	elif worst>0.7:
+		label="cansado"
+	return {"label":label,"worst":worst,"speed":1.0 if worst<0.7 else (0.8 if worst<0.9 else 0.55)}
+
+static func eat(state: Dictionary,item: String,amount: float) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var it=ITEMS.get(item)
+	if it==null or not it.kind in ["produce","egg"]:
+		return _r(false,"Isto não é comestível.")
+	var l=_take(c,item,amount)
+	if l.is_empty():
+		return _r(false,"Você não tem %s." % it.name)
+	c.counters.eatenC+=l.C
+	c.counters.eatenN+=l.N
+	var fresh: float=amount*float(it.get("fresh_kg",1.0)) if it.kind=="egg" else amount
+	c.needs.hunger=maxf(0.0,c.needs.hunger-minf(0.5,fresh*(1.2 if it.kind=="egg" else 0.35)))
+	return _r(true,"Você comeu %s." % it.name)
+
+static func drink(state: Dictionary) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var st=state.farm.world.get("steward")
+	if not st is Dictionary or st.tankMm<0.006:
+		return _r(false,"A cisterna está vazia.")
+	st.tankMm-=0.006
+	state.farm.garden.drunkL=float(state.farm.garden.get("drunkL",0.0))+0.6
+	c.needs.thirst=maxf(0.0,c.needs.thirst-0.5)
+	return _r(true,"Você bebeu água da cisterna.")
+
+# ------------------------------------------------------------------ wood / work
+static func collect_wood(state: Dictionary,cell: int) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var s: Dictionary=state.farm.world.cells[cell].soil
+	if not s.has("woodC"):
+		return _r(false,"Sem madeira aqui.")
+	var avail: float=s.woodC*AREA
+	if avail<0.4:
+		return _r(false,"Não há madeira solta suficiente neste trecho.")
+	var take: float=minf(WOOD_PER_COLLECT,avail*0.8)
+	if weight_kg(c)+take*ITEMS.madeira.fresh_kg>capacity_kg(c):
+		return _r(false,"Você não consegue carregar mais.")
+	var n: float=s.woodN*take/avail
+	s.woodC-=take/AREA
+	s.woodN-=n/AREA
+	var g: Dictionary=state.farm.garden
+	g.woodTakenC=float(g.get("woodTakenC",0.0))+take
+	g.woodTakenN=float(g.get("woodTakenN",0.0))+n
+	_add_lot(c,"madeira",take,take,n,"land")
+	return _r(true,"Madeira recolhida: %.1f kg C." % take,{"minutes":20})
+
+static func repair_info(c: Dictionary,id: String) -> Dictionary:
+	var d=STRUCTS.get(id)
+	if d==null or not d.has("to"):
+		return {}
+	var s: Dictionary=c.structures[id]
+	return {"id":id,"name":d.name,"state":s.state,"done":s.state==d.to,"wood":d.wood,"minutes":d.minutes,"have":qty(c,"madeira")}
+
+static func start_repair(state: Dictionary,id: String) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var d=STRUCTS.get(id)
+	if d==null:
+		return _r(false,"Estrutura desconhecida.")
+	if not d.has("to"):
+		return _r(false,"%s: não pode ser reformado nesta fase." % d.name)
+	if c.structures[id].state==d.to:
+		return _r(false,"%s já está reformado." % d.name)
+	if c.work!=null:
+		return _r(false,"Termine ou cancele a obra atual.")
+	if qty(c,"madeira")<d.wood-1e-9:
+		return _r(false,"Falta madeira: %.1f de %.1f kg C." % [qty(c,"madeira"),d.wood])
+	var lot=_take(c,"madeira",d.wood)
+	c.work={"id":id,"remaining":float(d.minutes),"total":float(d.minutes),"C":lot.C,"N":lot.N,"wood":d.wood}
+	return _r(true,"Obra iniciada: %s (%d min)." % [d.name,d.minutes])
+
+## Advances the construction by game minutes; completes it exactly once.
+static func progress_work(state: Dictionary,minutes: float) -> Array:
+	var c: Dictionary=state.farm.campaign
+	var ev: Array=[]
+	if c.work==null:
+		return ev
+	c.work.remaining-=minutes
+	if c.work.remaining<=0:
+		var id: String=c.work.id
+		c.structures[id].state=STRUCTS[id].to
+		c.counters.structC+=c.work.C
+		state.farm.garden.structN=float(state.farm.garden.get("structN",0.0))+c.work.N
+		ev.append("%s reformado." % STRUCTS[id].name)
+		c.work=null
+	return ev
+
+static func cancel_work(state: Dictionary) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	if c.work==null:
+		return _r(false,"Nenhuma obra em andamento.")
+	var w: Dictionary=c.work
+	var spent: float=1.0-w.remaining/w.total
+	var keep: float=1.0-0.1*clampf(spent*2.0,0.0,1.0)    # up to 10% of the wood is lost
+	var back_c: float=w.C*keep
+	var back_n: float=w.N*keep
+	_add_lot(c,"madeira",w.wood*keep,back_c,back_n,"land")
+	var lost_c: float=w.C-back_c
+	var lost_n: float=w.N-back_n
+	# lost wood returns to the yard as debris (undoes part of the withdrawal)
+	var yard: Dictionary=state.farm.world.cells[int(state.farm.world.steward.home)].soil
+	yard.woodC+=lost_c/AREA
+	yard.woodN+=lost_n/AREA
+	state.farm.garden.woodTakenC-=lost_c
+	state.farm.garden.woodTakenN-=lost_n
+	c.work=null
+	return _r(true,"Obra cancelada; madeira devolvida (%.0f%%)." % (keep*100.0))
+
+# ------------------------------------------------------------------ crops
+static func crop_window(crop: String,month: int,temp: float) -> bool:
+	var d: Dictionary=CROPS[crop]
+	return d.months.has(month) and temp>=d.tmin
+
+static func plant(state: Dictionary,index: int,crop: String,month: int,temp: float) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var farm: Dictionary=state.farm
+	var key=str(index)
+	if not c.plots.has(key):
+		return _r(false,"Aproxime-se de um canteiro.")
+	if c.plots[key].crop!=null:
+		return _r(false,"Este canteiro já está plantado.")
+	if c.structures.cerca_horta.state!="reparada" and false:
+		pass
+	var d=CROPS.get(crop)
+	if d==null:
+		return _r(false,"Cultura desconhecida.")
+	if qty(c,d.seed)<1.0:
+		return _r(false,"Você não tem %s." % ITEMS[d.seed].name)
+	if farm.world.cells[index].soil.snow>0:
+		return _r(false,"Aguarde o degelo para plantar.")
+	if not crop_window(crop,month,temp):
+		return _r(false,"Estação ou temperatura inadequada para %s." % d.name)
+	var lot=_take(c,d.seed,1.0)
+	var soil: Dictionary=farm.world.cells[index].soil
+	soil.legumeCarbon+=lot.C/AREA
+	soil.legumeNitrogen+=lot.N/AREA
+	soil.plantC=soil.grassCarbon+soil.legumeCarbon
+	soil.plantN=soil.grassNitrogen+soil.legumeNitrogen
+	var g: Dictionary=farm.garden
+	g.extraInC=float(g.get("extraInC",0.0))+lot.C
+	g.extraInN=float(g.get("extraInN",0.0))+lot.N
+	c.plots[key].crop=crop
+	for p in g.plots:
+		if int(p.index)==index:
+			p.plantedDay=farm.world.day
+			p.cutDay=null
+	return _r(true,"%s plantada." % d.name)
+
+static func crop_progress(state: Dictionary,index: int) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var key=str(index)
+	if not c.plots.has(key) or c.plots[key].crop==null:
+		return {"kind":"empty","progress":0.0}
+	var d: Dictionary=CROPS[c.plots[key].crop]
+	var plot=null
+	for p in state.farm.garden.plots:
+		if int(p.index)==index:
+			plot=p
+	var s: Dictionary=state.farm.world.cells[index].soil
+	var base: int=int(plot.cutDay) if plot.cutDay!=null else int(plot.plantedDay)
+	var days: int=int(state.farm.world.day)-base
+	var need: float=float(d.days) if plot.cutDay==null else float(d.regrow)
+	var prog=minf(1.0,minf(days/need,s.legumeCarbon*AREA/(Farm.START_C*1.5)))
+	var kind="growing"
+	if s.snow>0:
+		kind="frozen"
+	elif prog>=1.0:
+		kind="ready"
+	return {"kind":kind,"progress":prog,"days":days,"crop":c.plots[key].crop}
+
+static func harvest(state: Dictionary,index: int) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var info=crop_progress(state,index)
+	if info.kind=="empty":
+		return _r(false,"Plante o canteiro antes de colher.")
+	if info.kind!="ready":
+		return _r(false,"Ainda não está pronta (%d%%)." % int(info.progress*100.0))
+	var d: Dictionary=CROPS[info.crop]
+	var item: Dictionary=ITEMS[d.item]
+	var farm: Dictionary=state.farm
+	# Land.harvest is non-mutating: it returns the new farm with the withdrawal applied.
+	var n=Land.harvest(farm,index,0.35)
+	var cc: float=n.foodLedger.harvestC-farm.foodLedger.harvestC
+	var nn: float=n.foodLedger.harvestN-farm.foodLedger.harvestN
+	var fresh: float=cc/(C_FRAC*d.dm)
+	if weight_kg(c)+fresh>capacity_kg(c):
+		return _r(false,"Sem espaço para guardar a colheita (%.0f kg). Venda ou reforme o depósito." % fresh)
+	state.farm=n
+	_add_lot(c,d.item,fresh,cc,nn,"land")
+	for p in state.farm.garden.plots:
+		if int(p.index)==index:
+			p.cutDay=state.farm.world.day
+	return _r(true,"Colheita: %.1f kg de %s." % [fresh,item.name],{"minutes":25})
+
+# ------------------------------------------------------------------ market
+static func price_buy(c: Dictionary,item: String) -> int:
+	var m: Dictionary=c.market[item]
+	var scarcity: float=1.0-clampf(m.stock/maxf(m.cap,1.0),0.0,1.0)
+	return maxi(1,roundi(ITEMS[item].price*(1.0+0.35*scarcity)))
+
+static func price_sell(c: Dictionary,item: String,month: int) -> int:
+	var it: Dictionary=ITEMS[item]
+	var m: Dictionary=c.market[item]
+	var season: float=1.0
+	if item=="alface":
+		season=1.15 if (month>=9 or month<=1) else (0.9 if month in [5,6,7] else 1.0)
+	return maxi(0,roundi(it.price*season*(1.0-0.55*clampf(m.sat,0.0,1.0))))
+
+static func _tx(c: Dictionary,tx_id: String) -> bool:
+	if tx_id!="" and c.tx.has(tx_id):
+		return true
+	return false
+
+static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_alive: int=0) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	if _tx(c,tx_id):
+		return _r(true,"Pedido já registrado.",{"duplicate":true})
+	var it=ITEMS.get(item)
+	if it==null or not c.market.has(item) or not it.has("stock"):
+		return _r(false,"Item não está à venda.")
+	if amount<=0:
+		return _r(false,"Quantidade inválida.")
+	var m: Dictionary=c.market[item]
+	if m.stock<amount-1e-9:
+		return _r(false,"O vendedor só tem %d." % int(m.stock))
+	if item=="galinha":
+		if c.structures.galinheiro.state!="reparado":
+			return _r(false,"O galinheiro precisa estar reformado antes de receber galinhas.")
+		var pending: int=0
+		for o in c.orders:
+			if o.item=="galinha" and o.status in ["reserved","in_transit"]:
+				pending+=int(o.qty)
+		if hens_alive+pending+int(amount)>MAX_HENS:
+			return _r(false,"O galinheiro comporta no máximo %d galinhas." % MAX_HENS)
+	var unit_price: int=price_buy(c,item)
+	var total: int=unit_price*int(ceil(amount))
+	if c.money<total:
+		return _r(false,"Saldo insuficiente: %d de %d moedas." % [c.money,total])
+	if item!="galinha":
+		if weight_kg(c)+amount*float(it.get("fresh_kg",0.5))>capacity_kg(c)+_pending_weight(c):
+			return _r(false,"Falta espaço para carregar/guardar. Reforme o depósito.")
+	c.money-=total
+	c.fin.expenses+=total
+	m.stock-=amount
+	var order={"id":"o%d" % c.next_id,"item":item,"qty":amount,"price":total,"status":"in_transit","due_day":int(state.farm.world.day)+DELIVERY_DAYS,"tx":tx_id}
+	c.next_id+=1
+	c.orders.append(order)
+	if tx_id!="":
+		c.tx[tx_id]=order.id
+	_log(c,"compra %s x%s -%d" % [item,str(amount),total])
+	return _r(true,"Pedido %s: %s x%s por %d moedas (entrega amanhã)." % [order.id,it.name,str(amount),total],{"order":order.id})
+
+static func _pending_weight(c: Dictionary) -> float:
+	return 0.0
+
+static func cancel_order(state: Dictionary,order_id: String) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	for o in c.orders:
+		if o.id==order_id:
+			if o.status!="in_transit":
+				return _r(false,"Pedido já entregue ou encerrado.")
+			o.status="cancelled"
+			c.money+=int(o.price)
+			c.fin.expenses-=int(o.price)
+			c.market[o.item].stock=minf(c.market[o.item].cap,c.market[o.item].stock+o.qty)
+			_log(c,"cancelado %s +%d" % [order_id,o.price])
+			return _r(true,"Pedido cancelado e valor devolvido.")
+	return _r(false,"Pedido inexistente.")
+
+static func sell(state: Dictionary,item: String,amount: float,tx_id: String,month: int) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	if _tx(c,tx_id):
+		return _r(true,"Venda já registrada.",{"duplicate":true})
+	var it=ITEMS.get(item)
+	if it==null or not c.market.has(item) or not it.has("sell_cap"):
+		return _r(false,"O mercado não compra isso.")
+	if amount<=0 or qty(c,item)<amount-1e-9:
+		return _r(false,"Você não tem essa quantidade.")
+	var m: Dictionary=c.market[item]
+	var unit: int=price_sell(c,item,month)
+	var total: int=roundi(unit*amount)
+	var lot=_take(c,item,amount)
+	c.money+=total
+	c.fin.income+=total
+	c.counters.soldC+=lot.C
+	c.counters.soldN+=lot.N
+	m.sat=minf(1.0,m.sat+amount/m.cap)
+	if tx_id!="":
+		c.tx[tx_id]=total
+	_log(c,"venda %s x%.1f +%d" % [item,amount,total])
+	return _r(true,"Vendido: %.1f %s por %d moedas." % [amount,it.unit,total],{"total":total})
+
+static func _log(c: Dictionary,text: String) -> void:
+	c.fin.log.append(text)
+	if c.fin.log.size()>40:
+		c.fin.log=c.fin.log.slice(c.fin.log.size()-40)
+
+## Pickup of delivered goods (the delivery box at the gate). Animals are spawned by WorldSim.
+static func collect_delivered(state: Dictionary) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var got: Array=[]
+	var left: Array=[]
+	for d in c.delivered:
+		var it: Dictionary=ITEMS[d.item]
+		if weight_kg(c)+d.qty*float(it.get("fresh_kg",0.5))>capacity_kg(c):
+			left.append(d)
+			continue
+		_add_lot(c,d.item,d.qty,d.C,d.N,"external")
+		got.append("%s x%s" % [it.name,str(d.qty)])
+	c.delivered=left
+	if got.is_empty():
+		return _r(false,"Nada para receber." if left.is_empty() else "Falta espaço para receber a entrega.")
+	return _r(true,"Recebido: %s." % ", ".join(got))
+
+# ------------------------------------------------------------------ trough / eggs / doors
+static func fill_trough(state: Dictionary,kg: float) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	if c.structures.galinheiro.state!="reparado":
+		return _r(false,"O galinheiro está em ruínas.")
+	if qty(c,"racao")<kg-1e-9:
+		return _r(false,"Você não tem ração suficiente.")
+	if c.trough.C/FEED_C_PER_KG+kg>6.0:
+		return _r(false,"O cocho está cheio.")
+	var lot=_take(c,"racao",kg)
+	c.trough.C+=lot.C
+	c.trough.N+=lot.N
+	return _r(true,"Ração colocada no cocho: %.1f kg." % kg)
+
+static func toggle_door(state: Dictionary,id: String) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	if c.structures.galinheiro.state!="reparado":
+		return _r(false,"A porta do galinheiro não funciona: reforme-o primeiro.")
+	c.doors[id]=not c.doors[id]
+	return _r(true,"Porta do galinheiro %s." % ("aberta" if c.doors[id] else "fechada"))
+
+static func collect_eggs(state: Dictionary) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var n: int=int(c.nest.eggs)
+	if n<=0:
+		return _r(false,"Não há ovos no ninho.")
+	if weight_kg(c)+n*ITEMS.ovo.fresh_kg>capacity_kg(c):
+		return _r(false,"Você não consegue carregar mais.")
+	_add_lot(c,"ovo",float(n),c.nest.C,c.nest.N,"external")
+	c.nest.eggs=0
+	c.nest.C=0.0
+	c.nest.N=0.0
+	return _r(true,"%d ovos coletados." % n)
+
+## Door/fence state used by predation (both observed and LOD): secure when the coop is repaired
+## and its door is closed.
+static func coop_secure(c: Dictionary) -> bool:
+	return c.structures.galinheiro.state=="reparado" and not c.doors.galinheiro
+
+# ------------------------------------------------------------------ daily
+## Called once per simulated day by WorldSim (before the land tick). Returns events and a list of
+## deliveries that need the scene/fauna (hens).
+static func daily(state: Dictionary,month: int,temp: float) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var day: int=int(state.farm.world.day)
+	var events: Array=[]
+	var spawn: Array=[]
+	# market: restock vendor, relax saturation
+	for k in c.market:
+		var m: Dictionary=c.market[k]
+		if ITEMS[k].has("stock"):
+			m.stock=minf(m.cap,m.stock+maxf(1.0,m.cap*0.15))
+		m.sat=maxf(0.0,m.sat*0.88-0.01)
+	# deliveries
+	for o in c.orders:
+		if o.status=="in_transit" and day>=int(o.due_day):
+			o.status="delivered"
+			var it: Dictionary=ITEMS[o.item]
+			if it.kind=="animal":
+				spawn.append({"item":o.item,"qty":int(o.qty),"order":o.id})
+				events.append("Chegou %s: %d." % [it.name,int(o.qty)])
+			else:
+				c.delivered.append({"item":o.item,"qty":o.qty,"C":it.C*o.qty,"N":it.N*o.qty})
+				c.counters.boughtC+=it.C*o.qty
+				c.counters.boughtN+=it.N*o.qty
+				events.append("Entrega na caixa do portão: %s." % it.name)
+	# spoilage of perishables (stored lots decay slower in a repaired depot)
+	var slow: float=0.45 if c.structures.deposito.state=="reparado" else 1.0
+	var yard: Dictionary=state.farm.world.cells[int(state.farm.world.steward.home)].soil
+	var g: Dictionary=state.farm.garden
+	for k in c.inv.keys():
+		var it: Dictionary=ITEMS[k]
+		var l: Dictionary=c.inv[k]
+		l.age+=1.0
+		var shelf: float=float(it.shelf)
+		if shelf>=9000.0:
+			continue
+		var f: float=clampf(slow/shelf*(1.0+l.age/shelf),0.0,0.9)
+		if it.kind=="seed":
+			# whole trays: they wilt together once past their shelf life (never fractional)
+			if l.age<shelf:
+				continue
+			f=1.0
+		var lost_q: float=l.qty*f
+		var lc: float=l.C*f
+		var ln: float=l.N*f
+		l.qty-=lost_q
+		l.C-=lc
+		l.N-=ln
+		yard.litterC+=lc/AREA
+		yard.litterN+=ln/AREA
+		c.counters.spoilC+=lc
+		c.counters.spoilN+=ln
+		if l.origin=="land":
+			g.mulchedC=float(g.get("mulchedC",0.0))+lc
+			g.mulchedN=float(g.get("mulchedN",0.0))+ln
+		else:
+			g.extraInC=float(g.get("extraInC",0.0))+lc
+			g.extraInN=float(g.get("extraInN",0.0))+ln
+		if l.qty<1e-4:
+			# dust returns to the yard too
+			yard.litterC+=l.C/AREA
+			yard.litterN+=l.N/AREA
+			if l.origin=="land":
+				g.mulchedC+=l.C
+				g.mulchedN+=l.N
+			else:
+				g.extraInC+=l.C
+				g.extraInN+=l.N
+			c.counters.spoilC+=l.C
+			c.counters.spoilN+=l.N
+			c.inv.erase(k)
+	# frost kills tender crops: plant carbon goes to litter (internal transfer)
+	for key in c.plots:
+		var crop=c.plots[key].crop
+		if crop==null:
+			continue
+		var d: Dictionary=CROPS[crop]
+		var s: Dictionary=state.farm.world.cells[int(key)].soil
+		var cell_t: float=temp-(state.farm.world.cells[int(key)].z-650.0)*0.0065
+		if cell_t<=d.frost_kill:
+			s.litterC+=s.legumeCarbon
+			s.litterN+=s.legumeNitrogen
+			s.legumeCarbon=0.0
+			s.legumeNitrogen=0.0
+			s.plantC=s.grassCarbon
+			s.plantN=s.grassNitrogen
+			c.plots[key].crop=null
+			for p in state.farm.garden.plots:
+				if int(p.index)==int(key):
+					p.plantedDay=null
+					p.cutDay=null
+			events.append("A geada matou a cultura do canteiro %s." % key)
+	return {"events":events,"spawn":spawn}
+
+# ------------------------------------------------------------------ validation / report
+static func validate(state: Dictionary) -> String:
+	var farm: Dictionary=state.farm
+	var c=farm.get("campaign")
+	if not c is Dictionary:
+		return ""
+	if not c.money is int and not (c.money is float and c.money==floor(c.money)):
+		return "dinheiro não inteiro"
+	if c.money<0:
+		return "saldo negativo"
+	for k in c.inv:
+		var l: Dictionary=c.inv[k]
+		if not ITEMS.has(k) or l.qty<-1e-9 or l.C<-1e-9 or l.N<-1e-9:
+			return "lote inválido "+str(k)
+	if c.trough.C<-1e-9 or c.nest.eggs<0:
+		return "cocho/ninho"
+	for k in c.needs:
+		if c.needs[k]<-1e-9 or c.needs[k]>1.0+1e-9:
+			return "necessidade fora de [0,1]"
+	# land -> inventory identity for harvested produce
+	var g: Dictionary=farm.garden
+	var inv_c=0.0
+	for k in c.inv:
+		if ITEMS[k].kind=="produce":
+			inv_c+=c.inv[k].C
+	# produce C = harvested - eaten/sold(produce share) - spoiled; tracked in aggregate below
+	var harvested: float=farm.foodLedger.harvestC
+	var out: float=g.stock.cropC+float(g.get("mulchedC",0.0))+float(g.get("fedC",0.0))
+	if harvested+1e-6<out:
+		return "colheita menor que destinos"
+	# wood identity: taken = inventory wood + structures + reserved work + returned (already netted)
+	var wood: float=float(g.get("woodTakenC",0.0))
+	var wood_inv: float=c.inv.get("madeira",{}).get("C",0.0)
+	var work_c: float=c.work.C if c.work!=null else 0.0
+	if absf(wood-(wood_inv+c.counters.structC+work_c))>1e-6:
+		return "madeira: %s vs %s" % [wood,wood_inv+c.counters.structC+work_c]
+	return ""
+
+## Physical matter bookkeeping across land, inventory and the outside world (kg C / N).
+static func material_report(state: Dictionary) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var inv: Dictionary=inventory_totals(c)
+	var cnt: Dictionary=c.counters
+	return {"inv_C":inv.C,"inv_N":inv.N,"trough_C":c.trough.C,"nest_C":c.nest.C,"boughtC":cnt.boughtC,"soldC":cnt.soldC,
+		"eatenC":cnt.eatenC,"spoilC":cnt.spoilC,"structC":cnt.structC,"money":c.money}

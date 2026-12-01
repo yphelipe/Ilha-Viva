@@ -6,13 +6,15 @@ const Farm=preload("res://scripts/sim/farm.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Aquatic=preload("res://scripts/aquatic.gd")
 const Ecology=preload("res://scripts/sim/ecology.gd")
-const SCHEMA=2
+const Campaign=preload("res://scripts/sim/campaign.gd")
+const SCHEMA=3
 const SEED=4801
 const START_MINUTE=6*60+30
 
 var state: Dictionary={}
 var events: Array=[]
 var observed: bool=false
+var sleeping: bool=false
 
 ## opts: seed, rain (precipitation multiplier), temp (offset C), cows, rabbits_extra,
 ## drop (species list to omit), trees (array of [x,y] canopy positions).
@@ -27,7 +29,18 @@ static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[],opt
 	aq.day=int(farm.world.day)
 	var fo: Dictionary=opts.duplicate()
 	fo.seed=seed
-	return {"schema":SCHEMA,"game":"ilha-viva","milestone":"M05","seed":seed,"minute":float(START_MINUTE),
+	var profile: String=str(opts.get("profile","qa"))
+	if profile=="campaign":
+		var drop: Array=fo.get("drop",[]).duplicate()
+		for k in ["cow","hen","rooster"]:
+			if not drop.has(k):
+				drop.append(k)
+		fo.drop=drop
+		var camp=Campaign.create(beds if not beds.is_empty() else Farm.bed_indices(farm.world))
+		camp.coop=opts.get("coop",{"x":915.0,"y":315.0})
+		camp.delivery=opts.get("delivery",{"x":735.0,"y":438.0})
+		farm.campaign=camp
+	return {"schema":SCHEMA,"game":"ilha-viva","milestone":"M06","profile":profile,"seed":seed,"minute":float(START_MINUTE),
 		"env":{"rain":float(opts.get("rain",1.0)),"temp":float(opts.get("temp",0.0))},
 		"farm":farm,"aquatic":aq,"fauna":Fauna.create(animals,fo),"journal":[]}
 
@@ -72,6 +85,11 @@ func advance(minutes: float) -> Array:
 	while minutes>0:
 		var step=minf(minutes,1440.0-state.minute)
 		Fauna.metabolize(state.fauna,state.farm,step,air_temp())
+		if state.farm.has("campaign"):
+			Campaign.tick_needs(state.farm.campaign,step,sleeping)
+			for e in Campaign.progress_work(state,step):
+				out.append(e)
+				state.journal.append("D%d %s" % [day(),e])
 		state.minute+=step
 		minutes-=step
 		if state.minute>=1440.0-1e-9:
@@ -82,6 +100,14 @@ func advance(minutes: float) -> Array:
 func end_day() -> Array:
 	var cl=climate()
 	var r=Fauna.daily(state.fauna,state.farm,day(),cl,observed)
+	if state.farm.has("campaign"):
+		var cd=Campaign.daily(state,int(cl.month),float(cl.tempC))
+		for e in cd.events:
+			r.events.append(e)
+		var dl: Dictionary=state.farm.campaign.delivery
+		for sp in cd.spawn:
+			for i in range(int(sp.qty)):
+				Fauna.spawn_hen(state.fauna,float(dl.x)+i*6.0,float(dl.y))
 	var has_eco: bool=state.farm.has("eco")
 	if has_eco:
 		Ecology.pre(state.farm,cl)
@@ -119,12 +145,16 @@ func report() -> Dictionary:
 	return {"landResidualC":land.residualC-ex.C,"landResidualN":land.residualN-ex.N,"faunaResidualC":fauna.residualC,
 		"faunaResidualN":fauna.residualN,"counts":fauna.counts,"minDO":aq.minDO,"stored":land.storedCarbonKg,
 		"boundaries":fauna.boundaries,"plantC":Ecology.plant_total(state.farm),"npp":float(state.farm.get("eco",{}).get("npp",0.0)),
-		"tankMm":state.farm.world.steward.tankMm if state.farm.world.get("steward") is Dictionary else 0.0}
+		"tankMm":state.farm.world.steward.tankMm if state.farm.world.get("steward") is Dictionary else 0.0,
+		"campaign":Campaign.material_report(state) if state.farm.has("campaign") else {}}
 
 func validate() -> String:
 	var v=Farm.validate(state.farm)
 	if v!="":
 		return "farm: "+v
+	v=Campaign.validate(state)
+	if v!="":
+		return "campaign: "+v
 	v=Fauna.validate(state.fauna)
 	if v!="":
 		return "fauna: "+v
@@ -161,3 +191,89 @@ func collect_stream(y: float) -> Dictionary:
 	st.tankMm+=liters/100.0
 	state.farm.garden.collectedWaterL=float(state.farm.garden.get("collectedWaterL",0.0))+liters
 	return {"ok":true,"message":"Balde cheio: %d L levados à cisterna." % roundi(liters)}
+
+
+# ---------------------------------------------------------------- campaign actions
+func is_campaign() -> bool:
+	return state.farm.has("campaign")
+
+func camp() -> Dictionary:
+	return state.farm.campaign
+
+func owned_hens() -> int:
+	var n=0
+	for a in Fauna.alive_of(state.fauna,"hen"):
+		if str(a.get("owner",""))!="":
+			n+=1
+	return n
+
+func _tx() -> String:
+	var c: Dictionary=camp()
+	var id="t%d" % c.next_id
+	c.next_id+=1
+	return id
+
+func buy(item: String,amount: float,tx: String="") -> Dictionary:
+	return Campaign.buy(state,item,amount,tx if tx!="" else _tx(),owned_hens())
+
+func sell(item: String,amount: float,tx: String="") -> Dictionary:
+	return Campaign.sell(state,item,amount,tx if tx!="" else _tx(),int(calendar().month))
+
+func plant_crop(index: int,crop: String) -> Dictionary:
+	var cl=climate()
+	var cell: Dictionary=state.farm.world.cells[index]
+	var temp: float=air_temp()-(cell.z-650.0)*0.0065
+	return Campaign.plant(state,index,crop,int(calendar().month),temp)
+
+func harvest_crop(index: int) -> Dictionary:
+	var r=Campaign.harvest(state,index)
+	if r.ok:
+		advance(float(r.get("minutes",0)))
+	return r
+
+func water_crop(index: int) -> Dictionary:
+	var r=Farm.water(state.farm,index)
+	if r.ok:
+		state.farm=r.farm
+		advance(10.0)
+	return r
+
+func repair(id: String) -> Dictionary:
+	return Campaign.start_repair(state,id)
+
+func collect_wood(cell: int) -> Dictionary:
+	var r=Campaign.collect_wood(state,cell)
+	if r.ok:
+		advance(float(r.get("minutes",0)))
+	return r
+
+func eat(item: String,amount: float=1.0) -> Dictionary:
+	return Campaign.eat(state,item,amount)
+
+func drink() -> Dictionary:
+	return Campaign.drink(state)
+
+func fill_trough(kg: float) -> Dictionary:
+	return Campaign.fill_trough(state,kg)
+
+func toggle_door() -> Dictionary:
+	return Campaign.toggle_door(state,"galinheiro")
+
+func collect_eggs() -> Dictionary:
+	return Campaign.collect_eggs(state)
+
+func collect_delivered() -> Dictionary:
+	return Campaign.collect_delivered(state)
+
+## Sleep in the bed until 06:00 (or 06:00 next day). Needs recover; the world keeps simulating.
+func sleep_until_morning() -> Array:
+	var target: float=6.0*60.0
+	var minutes: float=target-state.minute if state.minute<target else 1440.0-state.minute+target
+	if minutes<60.0:
+		minutes+=1440.0
+	sleeping=true
+	var ev=advance(minutes)
+	sleeping=false
+	if is_campaign():
+		camp().flags.first_night_done=true
+	return ev
