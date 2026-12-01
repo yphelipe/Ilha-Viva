@@ -137,3 +137,7 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 4. **Consumo em tempo real:** o animal só come o que existe na célula onde está. O LOD diário completa a ração de quem foi pouco observado.
 5. **Pose parada da raposa em pé;** a pose deitada é só para o sono. A pose enrolada fica excluída por escala.
 6. **Ração comprada** para vaca e aves como fronteira explícita, até existir o balanço de pasto do rebanho.
+
+
+## CP-37 | Plano de gameplay integrado (proposta)
+Consultar [[PLANO_GAMEPLAY_INTEGRADO]] e `godot/design/layout_m05.json`. A fatia inicial une chegada, recuperação da propriedade, agricultura, comércio, compra de animais, proteção, produção/venda, reforma e estados persistentes. Posições existentes vêm do M04; reservas novas requerem validação de colisão, navegação e habitat. Cada lote de arte inclui integração funcional e captura, sem declarar candidatos aprovados. Próxima prioridade: biomecânica, recuperação vegetal, primeiro ciclo de pecuária/comércio, ambientes e móveis. CI M04 46661034918 aprovado; teste físico e revisão visual pendentes. Proposta documental, sem alteração de runtime. 

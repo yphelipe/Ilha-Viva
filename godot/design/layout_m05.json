@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "status": "proposta_para_integracao_M05",
+  "baseline": "85bbe2c9f2d25bad4f530093a407271e00dc893f",
+  "coordinate_system": {
+    "unit": "world_pixel",
+    "origin": "top_left",
+    "size": [
+      1536,
+      784
+    ],
+    "scientific_grid": [
+      8,
+      7
+    ],
+    "scientific_cell": [
+      192,
+      112
+    ],
+    "note": "Pixels do mundo, não pixels de tela, não metros. Coordenadas dos edifícios e móveis atuais derivadas de layout.js; horta e adereços de importador M04. Novas zonas são reservas propostas, ainda não validadas contra todos os obstáculos."
+  },
+  "existing": {
+    "player_spawn": [
+      805,
+      415
+    ],
+    "buildings": [
+      {
+        "id": "casa",
+        "anchor": [
+          798,
+          372
+        ],
+        "corners": [
+          [
+            699,
+            337
+          ],
+          [
+            788,
+            371
+          ],
+          [
+            895,
+            304
+          ],
+          [
+            808,
+            268
+          ]
+        ],
+        "door": [
+          0.38,
+          0.71
+        ],
+        "door_center": [
+          747.51,
+          355.53
+        ],
+        "furniture": [
+          {
+            "id": "casa_cama_0",
+            "kind": "cama",
+            "uv": [
+              0.73,
+              0.75
+            ],
+            "anchor": [
+              844.63,
+              311.16
+            ],
+            "legacy_draw_size": [
+              28,
+              16
+            ]
+          },
+          {
+            "id": "casa_mesa_1",
+            "kind": "mesa",
+            "uv": [
+              0.3,
+              0.73
+            ],
+            "anchor": [
+              804.83,
+              297.27
+            ],
+            "legacy_draw_size": [
+              19,
+              13
+            ]
+          },
+          {
+            "id": "casa_bau_2",
+            "kind": "bau",
+            "uv": [
+              0.82,
+              0.3
+            ],
+            "anchor": [
+              804.19,
+              344.67
+            ],
+            "legacy_draw_size": [
+              11,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "celeiro",
+        "anchor": [
+          1070,
+          362
+        ],
+        "corners": [
+          [
+            965,
+            308
+          ],
+          [
+            1070,
+            361
+          ],
+          [
+            1176,
+            299
+          ],
+          [
+            1072,
+            248
+          ]
+        ],
+        "door": [
+          0.32,
+          0.67
+        ],
+        "door_center": [
+          1016.98,
+          334.24
+        ],
+        "furniture": [
+          {
+            "id": "celeiro_feno_0",
+            "kind": "feno",
+            "uv": [
+              0.24,
+              0.72
+            ],
+            "anchor": [
+              1067.07,
+              277.17
+            ],
+            "legacy_draw_size": [
+              23,
+              15
+            ]
+          },
+          {
+            "id": "celeiro_caixas_1",
+            "kind": "caixas",
+            "uv": [
+              0.78,
+              0.7
+            ],
+            "anchor": [
+              1121.25,
+              306.25
+            ],
+            "legacy_draw_size": [
+              16,
+              14
+            ]
+          },
+          {
+            "id": "celeiro_feno_2",
+            "kind": "feno",
+            "uv": [
+              0.79,
+              0.3
+            ],
+            "anchor": [
+              1079.81,
+              331.4
+            ],
+            "legacy_draw_size": [
+              20,
+              12
+            ]
+          }
+        ]
+      },
+      {
+        "id": "galinheiro",
+        "anchor": [
+          915,
+          315
+        ],
+        "corners": [
+          [
+            876,
+            300
+          ],
+          [
+            923,
+            315
+          ],
+          [
+            958,
+            290
+          ],
+          [
+            911,
+            276
+          ]
+        ],
+        "door": [
+          0.34,
+          0.79
+        ],
+        "door_center": [
+          902.56,
+          308.48
+        ],
+        "furniture": [
+          {
+            "id": "galinheiro_ninho_0",
+            "kind": "ninho",
+            "uv": [
+              0.69,
+              0.69
+            ],
+            "anchor": [
+              932.58,
+              293.31
+            ],
+            "legacy_draw_size": [
+              14,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "id": "deposito",
+        "anchor": [
+          990,
+          242
+        ],
+        "corners": [
+          [
+            944,
+            227
+          ],
+          [
+            991,
+            242
+          ],
+          [
+            1037,
+            214
+          ],
+          [
+            990,
+            199
+          ]
+        ],
+        "door": [
+          0.28,
+          0.7
+        ],
+        "door_center": [
+          967.03,
+          234.35
+        ],
+        "furniture": [
+          {
+            "id": "deposito_caixas_0",
+            "kind": "caixas",
+            "uv": [
+              0.27,
+              0.73
+            ],
+            "anchor": [
+              990.27,
+              210.61
+            ],
+            "legacy_draw_size": [
+              13,
+              10
+            ]
+          },
+          {
+            "id": "deposito_bau_1",
+            "kind": "bau",
+            "uv": [
+              0.73,
+              0.65
+            ],
+            "anchor": [
+              1008.21,
+              219.75
+            ],
+            "legacy_draw_size": [
+              15,
+              13
+            ]
+          }
+        ]
+      }
+    ],
+    "garden": [
+      {
+        "cell": 36,
+        "anchor": [
+          850,
+          505
+        ]
+      },
+      {
+        "cell": 37,
+        "anchor": [
+          1010,
+          505
+        ]
+      },
+      {
+        "cell": 44,
+        "anchor": [
+          850,
+          598
+        ]
+      }
+    ],
+    "props": [
+      {
+        "id": "comedouro",
+        "anchor": [
+          942,
+          336
+        ]
+      },
+      {
+        "id": "bebedouro",
+        "anchor": [
+          1104,
+          378
+        ]
+      },
+      {
+        "id": "feno",
+        "anchor": [
+          1150,
+          352
+        ]
+      }
+    ]
+  },
+  "proposed_zones": [
+    {
+      "id": "pasto_rotativo_leste",
+      "bounds": [
+        1170,
+        485,
+        1450,
+        690
+      ],
+      "anchor": [
+        1310,
+        585
+      ],
+      "gate_candidates": [
+        [
+          1170,
+          570
+        ],
+        [
+          1310,
+          485
+        ]
+      ],
+      "rules": "conectar ao celeiro, atravessar estrada por acesso explícito, subdividir piquetes conforme capacidade de suporte; inventariar obstáculos e habitat antes de abrir"
+    },
+    {
+      "id": "piquete_aves",
+      "bounds": [
+        873,
+        330,
+        950,
+        365
+      ],
+      "anchor": [
+        910,
+        350
+      ],
+      "gate_candidates": [
+        [
+          912,
+          365
+        ]
+      ],
+      "rules": "ajustar à geometria do galinheiro e passagem; preservar entrada, não sobrepor casa ou estrada"
+    },
+    {
+      "id": "lago_natural_oeste",
+      "bounds": [
+        235,
+        165,
+        405,
+        280
+      ],
+      "anchor": [
+        320,
+        220
+      ],
+      "rules": "reservar área, verificar relevo/vegetação, ligação hidrológica e drenagem; não criar água sem balanço"
+    },
+    {
+      "id": "faixa_flores_horta",
+      "bounds": [
+        805,
+        665,
+        1065,
+        690
+      ],
+      "anchor": [
+        935,
+        677
+      ],
+      "rules": "fora do portão e caminho; plantas regionais, floracao e polinizadores; ajustar aos obstáculos"
+    },
+    {
+      "id": "acesso_vila",
+      "anchor": [
+        16,
+        467
+      ],
+      "rules": "transição por estrada; vila em região separada, não comprimir no piloto"
+    }
+  ],
+  "asset_contract": {
+    "required": [
+      "asset_id",
+      "file",
+      "source",
+      "license",
+      "sha256",
+      "native_size",
+      "ground_pivot",
+      "world_scale",
+      "footprint_polygon",
+      "interaction_anchor",
+      "collision_layer",
+      "depth_mode",
+      "states",
+      "direction",
+      "status"
+    ],
+    "rules": "Cada asset tem origem e pivô de contato. Coordenadas existentes não substituem validação de colisão. Móveis em UV local do cômodo; construções com planta, entrada, cobertura e interior compartilhados; plantas e objetos ligados ao estado real; animações com poses e contatos por quadro. Sem arquivo real não marcar integrado."
+  }
+}

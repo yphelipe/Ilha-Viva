@@ -1,6 +1,6 @@
 # Game Design Document | Ilha Viva
 
-**Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
+**Vigência CP-36 | Godot M04 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
 > **Vigência 27/11/2026 | CP-2026-11-27-01:** região continental fictícia dos EUA, piloto Apalaches, expansão por ecorregiões; Madagascar/Amazônia são históricos. Mundo autônomo e ciência integrada, protagonista preservado. M48-A parcial: célula de solo experimental implementada; novo HTML ainda não existe. Retomar por [[CHECKPOINT_CONTINUIDADE]] e [[AMBIENTACAO_EUA]]. As notas anteriores conflitantes são histórico.
 
@@ -527,3 +527,7 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 - **Fauna:** cada refeição, morte, nascimento e dispersão move estoques reais. Coelhos são crepusculares e a raposa noturna, com território maior que o vale; galinhas, vaca, esquilos e cardeais são diurnos.
 - **Saves:** automáticos ao fim de cada dia, com verificação de integridade e balanços.
 Detalhes em [[GODOT_M04_RELATORIO]].
+
+
+## CP-37 | Plano de gameplay integrado (proposta)
+Consultar [[PLANO_GAMEPLAY_INTEGRADO]] e `godot/design/layout_m05.json`. A fatia inicial une chegada, recuperação da propriedade, agricultura, comércio, compra de animais, proteção, produção/venda, reforma e estados persistentes. Posições existentes vêm do M04; reservas novas requerem validação de colisão, navegação e habitat. Cada lote de arte inclui integração funcional e captura, sem declarar candidatos aprovados. Próxima prioridade: biomecânica, recuperação vegetal, primeiro ciclo de pecuária/comércio, ambientes e móveis. CI M04 46661034918 aprovado; teste físico e revisão visual pendentes. Proposta documental, sem alteração de runtime. 

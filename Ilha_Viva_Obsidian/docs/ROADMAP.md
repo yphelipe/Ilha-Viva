@@ -291,3 +291,7 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 ## CP-36 | Godot M04 concluído localmente
 Feito: relógio, calendário, estações, dia/noite, clima, persistência, água no tick, solo/flora/horta/inventário com paridade, fauna ligada aos estoques, investigação da extinção, piscada medida, mapa da horta e estações. Pendente: publicar a branch e rodar o CI (bloqueio 403), teste no S23 e revisão visual.
 Próximo, M05: fenologia, decomposição detalhada, frutos e mastro, rebanho com balanço de pasto, novas culturas e ferramentas, lotes de sprites (Gemini/PixelLab com crédito) e TileMapLayer.
+
+
+## CP-37 | Plano de gameplay integrado (proposta)
+Consultar [[PLANO_GAMEPLAY_INTEGRADO]] e `godot/design/layout_m05.json`. A fatia inicial une chegada, recuperação da propriedade, agricultura, comércio, compra de animais, proteção, produção/venda, reforma e estados persistentes. Posições existentes vêm do M04; reservas novas requerem validação de colisão, navegação e habitat. Cada lote de arte inclui integração funcional e captura, sem declarar candidatos aprovados. Próxima prioridade: biomecânica, recuperação vegetal, primeiro ciclo de pecuária/comércio, ambientes e móveis. CI M04 46661034918 aprovado; teste físico e revisão visual pendentes. Proposta documental, sem alteração de runtime. 

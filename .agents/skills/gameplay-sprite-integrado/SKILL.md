@@ -1,0 +1,6 @@
+---
+name: gameplay-sprite-integrado
+description: Projetar e implementar sistemas rurais com arte, posição, colisão, interação, persistência e simulação no mesmo lote.
+---
+# Entrega vertical gameplay + sprite
+Leia PLANO_GAMEPLAY_INTEGRADO, ROTEIRO_MESTRE_GODOT e pipeline-producao-sprites. Para cada ação, defina pré-condições, estado de origem/destino, recursos e transação, evento, save, feedback e falha recuperável. Use layout_m05.json como referência; valide contra field.json e colisões. Coordenadas de mapa não são pixels de tela. Móveis em UV da planta, pivôs anatômicos/de chão, portas e cobertura pela mesma geometria. Não alterar planta existente sem teste de rota. Novo asset: manifesto obrigatório, origem/licença/hash, dimensões, pivô, escala, footprint, interação, direção/estado, arquivo e status. Integre em Godot imediatamente se compatível; não contar candidato como integrado. Faça captura em escala real e vídeo se animado. Para compras, transferir ID e estoques uma única vez, validar capacidade, impedir débito duplicado e preservar save. Para animais, ligar alimento/água/proteção ao mundo, respeitar balanços. Para construções, preservar inventário e ID durante upgrade. Registrar resultados e aprendizados; atualizar skills existentes quando reutilizável. Procedimento proposto CP-37; ainda não validado em gameplay.
