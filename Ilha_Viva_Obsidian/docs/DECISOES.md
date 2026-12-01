@@ -145,3 +145,7 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 4. **Sem geração externa:** PixelLab (1 geração) e Higgsfield (0,55 crédito) não foram usados; arte original em Pillow.
 5. **Save schema 2** com migração do schema 1 (M04 continua sem camada de ecologia).
 6. **Luz noturna por PointLight2D** sob CanvasModulate, em vez de sprites de brilho.
+
+
+## CP-38 | 01/12/2026
+Aprovado pelo usuário: protagonista compra lote barato, degradado e parcialmente abandonado na floresta fictícia dos EUA e melhora progressivamente. Aprovada continuidade de planejamento e registro persistente. Propostas ainda ajustáveis (saldo, calendário, preços, upgrades, mapa e sequência): [[ABERTURA_PROPRIEDADE_M06]]. Rejeitada qualidade artística procedural M05; recuperar arte anterior sem perder evolução biomecânica/ecológica; PixelLab ainda não contratada nem autorizada para gastos.
