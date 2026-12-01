@@ -153,3 +153,7 @@ Aprovado pelo usuário: protagonista compra lote barato, degradado e parcialment
 
 ## CP-42 | 01/12/2026
 Aprovado: jogo sem final obrigatório, história opcional, continuidade livre e futuras atualizações com novos conteúdos/moradores. Não confundir com mapa literalmente infinito. Quantidade de moradores no lançamento, sítios vizinhos, família, envelhecimento humano e sucessão ainda em aberto. Ver [[SANDBOX_PERMANENTE_EXPANSOES]].
+
+
+## CP-48 | Divisão de trabalho
+Usuário definiu ChatGPT como direção, pesquisa, planejamento, documentação, auditoria e apoio auxiliar; Claude Code responsável por criação de artes PixelLab/MCP, implementação Godot, integração e builds/testes. Evitar código paralelo descartável e gastos por este ambiente. M07 é planejamento futuro, não substitui missão M06 CP-44.
