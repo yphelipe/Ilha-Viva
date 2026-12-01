@@ -39,3 +39,7 @@ Reproduzir a interrupção de rota pressionando Avançar dia duas vezes na mesma
 ## Campo 20 | CP-28
 
 Coloque o protagonista junto ao extremo dianteiro de uma fachada oblíqua e verifique a ordem de desenho na coluna dos pés. Reexecute a suíte integrada sobre o novo HTML com diretório de evidência próprio.
+
+
+## Godot M02
+Publicar projeto editável após importação/smoke, independentemente do SDK Android. Configurar SDK explicitamente; registrar logs e SHA dos templates. Não promover APK nem afirmar teste físico até evidência. A ausência de falhas no cache de texturas não prova qualidade visual da animação. Preservar oráculo Campo 20.

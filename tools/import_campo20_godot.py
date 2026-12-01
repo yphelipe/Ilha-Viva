@@ -67,6 +67,7 @@ with sync_playwright() as p:
         function bank(lo,hi){const l=[],r=[];for(let y=lo;y<=hi;y+=2){l.push([riverX(y)-riverWidth(y)+2,y]);r.push([riverX(y)+riverWidth(y)-2,y])}return l.concat(r.reverse())}
         return {ground:ground.toDataURL(),rendered,hero_atlas:HERO.atlas,hero_images:HERO.images,
             size:[MAP_W,MAP_H],player,buildings:FIELD_BUILDINGS,sprites,animals,
+            animal_atlases:{livestock:LV_ATLAS,forest:FW_ATLAS,fox:PX_ATLAS},
             solid:SCENES.filter(o=>!o.building).map(({x,y,hw,depth})=>({x,y,hw,depth})),
             river_polys:[bank(0,Math.floor(bridgeY-15)),bank(Math.ceil(bridgeY+15),MAP_H)],
             source_farm:farm}
@@ -85,6 +86,46 @@ for e in result.pop("rendered"):
         result["sprites"].append(dict(e,file=name,left=bbox[0],top=bbox[1]))
 for id,uri in result["hero_images"].items():
     result["hero_images"][id]=hash_to_file[hashlib.sha256(decode(uri)).hexdigest()]
+# Extract approved atlas frames to transparent, consistently anchored cells.
+# Never overwrite the original PNGs; crop rectangles retain their original pixel scale.
+atlas=result.pop("animal_atlases")
+clips={}
+for kind in sorted({a["kind"] for a in result["animals"]}):
+    if kind=="fox":
+        source="img_134.png"
+        # rest[1] is a distinct tall pose, not a breathing loop. Keep rest stable.
+        groups={"idle":[atlas["fox"]["rest"][0]],"walk":atlas["fox"]["walk"],"alert":atlas["fox"]["alert"],"stalk":atlas["fox"]["stalk"]}
+    elif kind in ("squirrel","cardinal"):
+        source="img_133.png"
+        groups={"idle":atlas["forest"][kind+"_rest"][:1],"walk":atlas["forest"][kind+"_walk"],"eat":atlas["forest"][kind+"_eat"]}
+    else:
+        source="img_130.png"
+        def group(action):
+            prefix=kind+"_"+action+"_"
+            return [atlas["livestock"][k] for k in sorted(atlas["livestock"]) if k.startswith(prefix)]
+        groups={"idle":(group("rest") or group("walk"))[:1],"walk":group("walk")}
+        if group("eat"):groups["eat"]=group("eat")
+    clips[kind]={}
+    width=max(r[2] for rs in groups.values() for r in rs)+4
+    height=max(r[3] for rs in groups.values() for r in rs)+4
+    dest=OUT/"animal_frames"/kind;dest.mkdir(parents=True,exist_ok=True)
+    with Image.open(assets/source) as im:
+        im=im.convert("RGBA")
+        for action,rects in groups.items():
+            frames=[]
+            for i,(x,y,w,h) in enumerate(rects):
+                assert x>=0 and y>=0 and x+w<=im.width and y+h<=im.height,(kind,action)
+                crop=im.crop((x,y,x+w,y+h))
+                bounds=crop.getchannel("A").getbbox()
+                assert bounds,(kind,action,i)
+                # Preserve the atlas cell's original floor contact, no per-frame rescale.
+                cell=Image.new("RGBA",(width,height))
+                cell.paste(crop,((width-w)//2,height-h-2))
+                path=dest/f"{action}_{i:02}.png";cell.save(path)
+                frames.append(str(path.relative_to(OUT).as_posix()))
+            clips[kind][action]={"frames":frames,"anchor":[width/2,height-2]}
+result["animal_clips"]=clips
+print("Animal clips:",len(clips),"species,",sum(len(c["frames"]) for g in clips.values() for c in g.values()),"frames")
 # Preserve initial scientific state as reference, not native active simulation.
 (OUT/"campo20_initial_state.json").write_text(json.dumps(result.pop("source_farm"),ensure_ascii=False))
 assert len(result["buildings"])==4 and result["animals"] and result["hero_images"]

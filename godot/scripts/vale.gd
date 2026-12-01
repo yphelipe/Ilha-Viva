@@ -3,6 +3,8 @@ extends Node2D
 const DATA = "res://data/field.json"
 const PlayerScript = preload("res://scripts/player.gd")
 const TouchScript = preload("res://scripts/touch.gd")
+const AnimalScript = preload("res://scripts/animal.gd")
+var fauna: Array = []
 var data: Dictionary = {}
 var textures: Dictionary = {}
 var actors: Node2D
@@ -75,7 +77,19 @@ func _ready() -> void:
 	hero.position = Vector2(data.player.x,data.player.y)
 	actors.add_child(hero)
 	for a in data["animals"]:
-		_make_sprite(actors,a)
+		var animal=CharacterBody2D.new()
+		animal.name="%s_%s" % [a.kind,a.id]
+		animal.set_script(AnimalScript)
+		animal.set("kind",a.kind)
+		animal.set("animal_id",int(a.id))
+		animal.set("clips",data["animal_clips"][a.kind])
+		animal.set("direction",-1 if a.get("flip",false) else 1)
+		animal.set("player",hero)
+		animal.position=Vector2(a.x,a.y)
+		actors.add_child(animal)
+		fauna.append(animal)
+	for animal in fauna:
+		animal.set("peers",fauna)
 	var cam = Camera2D.new()
 	cam.limit_left = 0
 	cam.limit_top = 0
@@ -174,9 +188,11 @@ func _update_room() -> void:
 			for n in rooms[id].open:
 				n.visible = id == next
 		active_room = next
-	status.text = "Ilha Viva | M01\n"+(rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro")+"\nMigração visual • fauna estática"
+	status.text = "Ilha Viva | M02\n"+(rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro")+"\nFauna em movimento • protótipo"
 
 func _smoke() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	if failed or rooms.size()!=4 or textures.size()<6 or not hero.get("assets_ok"):
 		push_error("M01: falha ao importar sprites/geometria")
 		get_tree().quit(3)
@@ -206,5 +222,60 @@ func _smoke() -> void:
 	if active_room!="":
 		get_tree().quit(7)
 		return
-	print("M01_SMOKE_OK rooms=",rooms.size()," textures=",textures.size()," animals=",data.animals.size())
+	# Actual collision query through the entrance of each room, not just visibility.
+	for b in data["buildings"]:
+		var a: Vector2=_v(b.corners[0])
+		var f: Vector2=_v(b.corners[1])
+		var door: Vector2=a.lerp(f,(float(b.door[0])+float(b.door[1]))*0.5)
+		var normal: Vector2=Vector2(f.y-a.y,a.x-f.x).normalized()
+		var outside: Vector2=door-normal*8
+		var inside: Vector2=door+normal*8
+		hero.position=outside
+		await get_tree().physics_frame
+		if hero.test_move(hero.global_transform,inside-outside):
+			push_error("Porta bloqueada: "+b.id)
+			get_tree().quit(8)
+			return
+		hero.position=inside
+		_update_room()
+		if active_room!=b.id:
+			push_error("Gatilho interior: "+b.id)
+			get_tree().quit(9)
+			return
+		hero.position=outside
+		_update_room()
+		if active_room==b.id:
+			get_tree().quit(10)
+			return
+	hero.position=original
+	_update_room()
+	var starts: Dictionary={}
+	var fox: Node2D=null
+	for a in fauna:
+		starts[a.name]=a.position
+		if a.kind=="fox":
+			fox=a
+	# Observe native physics and animation for 180 frames.
+	for i in range(180):
+		await get_tree().physics_frame
+	var moved: int=0
+	var frames: int=0
+	for a in fauna:
+		if a.missing_frames!=0 or a.sprite.texture==null or not a.sprite.visible or a.frame_count<2:
+			push_error("Animal com falha de quadro: "+str(a.name))
+			get_tree().quit(11)
+			return
+		frames+=a.frame_count
+		if a.position.distance_to(starts[a.name])>1:
+			moved+=1
+	if moved==0 or fox==null:
+		get_tree().quit(12)
+		return
+	# Sated predator must not pursue prey, independent from UI rendering.
+	fox.force_sated=true
+	fox._decide()
+	if fox.state!="idle":
+		get_tree().quit(13)
+		return
+	print("M02_SMOKE_OK rooms=",rooms.size()," fauna=",fauna.size()," moved=",moved," frames=",frames," missing=0")
 	get_tree().quit()
