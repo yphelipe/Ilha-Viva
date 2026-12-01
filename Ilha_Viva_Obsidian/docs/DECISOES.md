@@ -161,3 +161,7 @@ Usuário definiu ChatGPT como direção, pesquisa, planejamento, documentação,
 
 ## CP-49 | Escala e biodiversidade
 Usuário aprovou mapa gigante e muitos animais, permitindo espécies de outras regiões se compatíveis. Apalaches são ponto de partida do continente fictício, não fronteira do jogo. Tamanho físico e elenco final pendentes; novas artes não autorizadas nesta revisão.
+
+
+## CP-50 | Manejo não letal
+Usuário definiu afastamento de animais e proteção da propriedade em vez de combate; moradores poderão ensinar dicas. Elenco, família e quantidade inicial permanecem abertos. Ver [[CONVIVENCIA_FAUNA_SEM_COMBATE]].
