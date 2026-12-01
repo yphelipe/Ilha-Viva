@@ -93,6 +93,7 @@ class CropBeds extends Node2D:
 
 func _ready() -> void:
 	smoke = "--smoke" in OS.get_cmdline_user_args()
+	title_pending = not smoke and not _capture_mode()
 	var file = FileAccess.open(DATA, FileAccess.READ)
 	if file == null:
 		push_error("Execute tools/import_campo20_godot.py antes de abrir o projeto.")
@@ -210,6 +211,9 @@ func _ready() -> void:
 	decor.setup(self)
 	_build_ui()
 	_start_world()
+	if not smoke and not _capture_mode():
+		_setup_audio()
+		_open_title.call_deferred()
 	apply_appearance()
 	_update_room()
 	if smoke:
@@ -490,6 +494,20 @@ func hat_pack_for_body(profile: Dictionary,key: String) -> Dictionary:
 
 var hero_body_override: String=""
 
+## Recolored frames of a given body for a profile (used by residents: they reuse the protagonist bodies with their own look).
+func tint_frames_for_body(profile: Dictionary,key: String) -> Dictionary:
+	var saved: String=hero_body_override
+	hero_body_override=key
+	var prof: Dictionary=profile.duplicate(true)
+	prof["presentation_id"]=key
+	var r: Dictionary=tint_frames_for(prof)
+	hero_body_override=saved
+	return r
+
+func _texture_res(path: String) -> Texture2D:
+	var t=load(path)
+	return t if t is Texture2D else null
+
 func apply_appearance() -> void:
 	var prof: Dictionary=Appearance.ensure(sim.state)
 	var art=_hero_art()
@@ -512,6 +530,8 @@ func toggle_art() -> String:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F8:
 		toggle_art()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F9:
+		toggle_inspector()
 
 func garden_cells() -> Array:
 	var out: Array=[]
@@ -572,14 +592,45 @@ func _enter_campaign() -> void:
 	menu.setup(self,camps)
 	menu_button.visible=true
 	money_label.visible=true
-	# character creation before a NEW game (never in tests/captures; loaded saves are already confirmed)
-	if not smoke and not _capture_mode() and not Appearance.ensure(sim.state).confirmed:
+	_setup_residents.call_deferred()
+	# character creation before a NEW game (never in tests/captures; loaded saves are already confirmed); with a title screen it starts when the title closes
+	if not title_pending:
+		after_title()
+
+func after_title() -> void:
+	if smoke or _capture_mode() or menu==null:
+		return
+	if not Appearance.ensure(sim.state).confirmed:
 		menu.draft={}
 		menu.toggle(true)
 		menu._tab("look")
 		_say("Crie seu personagem: escolha corpo, conjunto, chapéu e cores. O fazendeiro tradicional é o padrão.")
 	else:
 		check_auto_cutscene.call_deferred()
+
+## New game from the title screen: the previous save is copied to .bak first (never lost), then the world is rebuilt from scratch.
+func new_game() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.copy_absolute(SAVE_PATH,SAVE_PATH+".bak")
+	sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),_world_opts()))
+	sim.observed=true
+	sim.state.erase("appearance")
+	sim.state.erase("cutscenes")
+	sim.state.erase("moradores")
+	hero.position=Vector2(data.player.x,data.player.y)
+	_rebuild_fauna()
+	_refresh_world_visuals(true)
+	autosave_day=sim.day()
+	if camps!=null:
+		camps.refresh()
+	apply_appearance()
+	for id in npcs:
+		npcs[id].call("snap")
+
+func _open_title() -> void:
+	var ts: Node=TitleMenu.new()
+	add_child(ts)
+	ts.call("setup",self,FileAccess.file_exists(SAVE_PATH))
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
@@ -751,7 +802,7 @@ func _process(delta: float) -> void:
 		return
 	if camps!=null:
 		camps.process_work(delta)
-	if not smoke and not _capture_mode():
+	if not smoke and not _capture_mode() and not title_open:
 		var events: Array=sim.advance(delta*time_scale())
 		if not events.is_empty() or int(sim.day())!=autosave_day:
 			_on_new_day(events)
@@ -762,6 +813,14 @@ func _process(delta: float) -> void:
 	_update_room()
 	_update_light()
 	_update_hud()
+	if not smoke and not _capture_mode() and not title_open:
+		_step_residents(delta)
+		auto_cut_t-=delta
+		if auto_cut_t<=0.0:
+			auto_cut_t=4.0
+			check_auto_cutscene()
+	_update_inspector()
+	_update_audio_ctx(delta)
 	if message_time>0:
 		message_time-=delta
 		if message_time<=0:
@@ -787,10 +846,17 @@ func _refresh_world_visuals(force: bool) -> void:
 			ground_sprite.texture=tex
 		if decor!=null:
 			decor.set_season(season_shown)
+		_load_tree_art()
 		for t in trees:
 			var key="copa%d_%d" % [season_shown,int(t.e.tree)]
 			var r: Array=data.canopies[key]
 			var sp: Sprite2D=t.node.get_child(0)
+			var tk: String="%d_%d" % [int(t.e.tree),season_shown]
+			if tree_art.has(tk):
+				var tx: Texture2D=tree_art[tk]       # PixelLab tree art (M08 lote 2): bottom-centre anchored like the original crown
+				sp.texture=tx
+				sp.position=Vector2(roundf(-tx.get_width()/2.0),-tx.get_height()+3)
+				continue
 			var atlas: AtlasTexture=sp.texture
 			atlas.region=Rect2(r[0],r[1],r[2],r[3])
 			sp.position=Vector2(roundf(-r[2]/2.0),-r[3]+3)
@@ -799,6 +865,22 @@ func _refresh_world_visuals(force: bool) -> void:
 	var tank: float=farm.world.steward.tankMm if farm.world.get("steward") is Dictionary else 0.0
 	_set_prop("bebedouro",0 if tank<0.3 else 1 if tank<2.0 else 2)
 	beds.queue_redraw()
+
+var tree_art: Dictionary={}
+var tree_art_loaded: bool=false
+
+func _load_tree_art() -> void:
+	if tree_art_loaded:
+		return
+	tree_art_loaded=true
+	if not FileAccess.file_exists("res://data/tree_art.json"):
+		return
+	var j=JSON.parse_string(FileAccess.get_file_as_string("res://data/tree_art.json"))
+	if j is Dictionary:
+		for k in j:
+			var tx=load("res://data/"+str(j[k].file))
+			if tx is Texture2D:
+				tree_art[k]=tx
 
 func _set_prop(kind: String,frame: int) -> void:
 	if not props.has(kind):
@@ -923,9 +1005,24 @@ func _load() -> void:
 		_say(r.error)
 
 const CutRunner=preload("res://scripts/cutscene_runner.gd")
+const AudioManager=preload("res://scripts/audio_manager.gd")
+var audio: Node=null
+var audio_ctx_t: float=0.0
+var last_animal_sfx: float=-10.0
+const Moradores=preload("res://scripts/sim/moradores.gd")
+const NpcScript=preload("res://scripts/npc.gd")
+const AgentAI=preload("res://scripts/sim/agent_ai.gd")
+var npcs: Dictionary={}
+var npc_acc: float=0.0
+var inspector: Label=null
+var inspector_on: bool=false
 const Cutscenes=preload("res://scripts/sim/cutscenes.gd")
 var cutscene: Node=null
 var cutscene_speed: float=1.0
+var title_open: bool=false
+var title_pending: bool=false
+const TitleMenu=preload("res://scripts/title_menu.gd")
+var auto_cut_t: float=6.0
 
 func cutscene_ctx() -> Dictionary:
 	var ctx: Dictionary=Cutscenes.ctx_from_state(sim.state)
@@ -933,6 +1030,140 @@ func cutscene_ctx() -> Dictionary:
 	ctx.hour=float(cal.hour)+float(cal.min)/60.0
 	ctx.season=int(cal.season)
 	return ctx
+
+## ---------------------------------------------------------------- audio hooks (M08)
+func _setup_audio() -> void:
+	audio=AudioManager.new()
+	audio.name="Audio"
+	add_child(audio)
+	hero.connect("stepped",func(run):
+		var inside: bool=active_room!=""
+		audio.play_sfx("passo_terra" if inside else "passo_grama",-9.0 if not run else -6.0,0.1))
+
+func sfx_for_action(kind: String) -> void:
+	if audio==null:
+		return
+	var map: Dictionary={"plant":"enxada_impacto","wood":"machado_impacto","harvest":"foice_corte","water":"regador_agua","eggs":"coletar","trough":"coletar","door":"porta_rangendo","sell":"moeda","collect_delivered":"moeda"}
+	if map.has(kind):
+		audio.play_sfx(str(map[kind]),-2.0)
+
+func animal_sound(kind: String,pos: Vector2,state_to: String) -> void:
+	if audio==null or hero==null or kind!="hen" or not state_to in ["alert","flee"]:
+		return
+	var now: float=Time.get_ticks_msec()/1000.0
+	if now-last_animal_sfx>3.0 and pos.distance_to(hero.position)<160.0:
+		last_animal_sfx=now
+		audio.play_sfx("galinha",-6.0,0.1)
+
+func _update_audio_ctx(delta: float) -> void:
+	if audio==null or sim==null:
+		return
+	audio_ctx_t-=delta
+	if audio_ctx_t>0.0:
+		return
+	audio_ctx_t=0.5
+	var cal=sim.calendar()
+	audio.set_context({"place":"title" if title_open else ("interior" if active_room!="" else "world"),"hour":float(cal.hour)+float(cal.min)/60.0,
+		"rain":float(cal.weather.rainMm),"near_stream":_near_stream(hero.position)})
+
+## ---------------------------------------------------------------- residents (M08)
+func _setup_residents() -> void:
+	if sim==null or not npcs.is_empty() or hero_mode()!="bases":
+		return
+	Moradores.ensure(sim.state)
+	for id in Moradores.ids():
+		var n: Node2D=NpcScript.new()
+		actors.add_child(n)
+		n.call("setup",self,id)
+		npcs[id]=n
+
+func resident_world() -> Dictionary:
+	var cal=sim.calendar()
+	var w: Dictionary=sim.calendar().weather
+	var world: Dictionary=Moradores.world_from_state(sim.state,float(cal.hour)+float(cal.min)/60.0,float(w.rainMm),float(w.tempC),hero.position)
+	world["season"]=int(cal.season)
+	return world
+
+func _step_residents(delta: float) -> void:
+	if npcs.is_empty():
+		return
+	npc_acc+=delta*time_scale()
+	if npc_acc<2.0:
+		return
+	var dt: float=npc_acc
+	npc_acc=0.0
+	Moradores.step(sim.state,dt,resident_world())
+
+func residents_near(p: Vector2,radius: float) -> Array:
+	var out: Array=[]
+	if npcs.is_empty():
+		return out
+	var st: Dictionary=Moradores.ensure(sim.state)
+	for id in npcs:
+		var r: Dictionary=st.res[id]
+		if r.on_map and not bool(r.controlled) and (npcs[id] as Node2D).position.distance_to(p)<radius:
+			out.append(id)
+	return out
+
+func resident_name(id: String) -> String:
+	return str(Moradores.defs().moradores[id].nome)
+
+## Conversation with a resident: the line comes only from what that resident knows (see Moradores.talk); shown with the caption UI.
+func talk_to(id: String) -> void:
+	var line: Dictionary=Moradores.talk(sim.state,id,resident_world(),randf())
+	var def: Dictionary={"titulo":"Conversa","pulavel":true,"passos":[{"tipo":"dialogo","quem":"%s — %s" % [line.nome,line.profissao],"texto":str(line.texto)}]}
+	start_dialogue(def)
+
+func start_dialogue(def: Dictionary) -> Node:
+	if cutscene!=null and is_instance_valid(cutscene) and cutscene.running:
+		return null
+	if menu!=null:
+		menu.toggle(false)
+	cutscene=CutRunner.new()
+	cutscene.speed=cutscene_speed
+	cutscene.quiet=true
+	add_child(cutscene)
+	cutscene.setup(self)
+	cutscene.finished.connect(func(_id,_sk): cutscene.queue_free.call_deferred())
+	cutscene.play_def(def,true)
+	return cutscene
+
+## Debug inspector (F9): why the nearest animal / resident did what it did (decision trace, needs, knowledge).
+func toggle_inspector() -> void:
+	inspector_on=not inspector_on
+	if inspector==null:
+		inspector=Label.new()
+		inspector.position=Vector2(12,170)
+		inspector.add_theme_font_size_override("font_size",11)
+		inspector.add_theme_color_override("font_color",Color(0.85,1,0.85))
+		inspector.add_theme_color_override("font_outline_color",Color(0,0,0))
+		inspector.add_theme_constant_override("outline_size",4)
+		ui_layer.add_child(inspector)
+	inspector.visible=inspector_on
+
+func _update_inspector() -> void:
+	if not inspector_on or inspector==null:
+		return
+	var lines: Array=["[F9 inspetor de decisões]"]
+	var best: Node=null
+	var bd: float=1e9
+	for a in fauna:
+		var d: float=a.position.distance_to(hero.position)
+		if d<bd and a.get("decisions")!=null:
+			bd=d
+			best=a
+	if best!=null and bd<200.0:
+		lines.append("Animal %s (%s) a %.0f px — habituação %.2f" % [str(best.name),str(best.state),bd,float(best.habituation)])
+		for e in best.decisions.slice(0,3):
+			lines.append("  • %s → %s: %s" % [str(e.from),str(e.to),str(e.why)])
+	var st: Dictionary=Moradores.ensure(sim.state)
+	for id in st.res:
+		var r: Dictionary=st.res[id]
+		if r.on_map or true:
+			lines.append("%s: %s%s | energia %.2f social %.2f | sabe %d fatos | relação %d" % [Moradores.defs().moradores[id].nome,str(r.act),"" if r.on_map else " (em casa)",float(r.needs.energia),float(r.needs.social),r.know.size(),int(r.rel_player.value)])
+			for e in r.trace.slice(0,2):
+				lines.append("  • %02d:%02d %s — %s" % [int(e.hora),int((float(e.hora)-int(e.hora))*60.0),str(e.acao),str(e.porque)])
+	inspector.text="\n".join(lines)
 
 ## Starts a cutscene (never two at once). Replays never change state/rewards. Returns the runner or null.
 func start_cutscene(id: String,replay: bool=false) -> Node:
@@ -955,7 +1186,9 @@ func start_cutscene(id: String,replay: bool=false) -> Node:
 
 ## Automatic trigger by conditions (new game after the creator, loaded saves that qualify). One cutscene at a time.
 func check_auto_cutscene() -> void:
-	if smoke or _capture_mode() or sim==null:
+	if smoke or _capture_mode() or sim==null or camps==null:
+		return
+	if not Appearance.ensure(sim.state).confirmed or camps.work_active() or (cutscene!=null and is_instance_valid(cutscene) and cutscene.running):
 		return
 	var id: String=Cutscenes.next_auto(sim.state,cutscene_ctx())
 	if id!="":
@@ -1143,6 +1376,8 @@ func _capture(folder: String) -> void:
 	var ok: bool
 	if "--protagonistas" in OS.get_cmdline_user_args():
 		ok=await Capture.run_protagonistas(self,folder)
+	elif "--ferramentas" in OS.get_cmdline_user_args():
+		ok=await Capture.run_ferramentas(self,folder)
 	elif "--estados" in OS.get_cmdline_user_args():
 		ok=await Capture.run_estados(self,folder)
 	elif "--interior" in OS.get_cmdline_user_args():

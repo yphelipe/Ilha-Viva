@@ -2,15 +2,17 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1878** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
+Saldo real consultado em `GET /v2/balance`: **1829** gerações restantes de 2000 (ciclo Tier 1).
+Gasto do piloto: **171** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
 | fauna | 62 | 62 |
-| buildings | 3 | 3 |
+| buildings | 11 | 3 |
 | furniture_objects | 6 | 6 |
 | characters | 51 | 51 |
+| tool_animations | 24 | - |
+| terrain_flora | 17 | - |
 
 ## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
 
@@ -26,7 +28,7 @@ Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 6
 
 Regra de reaproveitamento: um personagem ou animal custa de 6 a 10 gerações (base + esqueleto com referências + marcha + corrida/parada + vista frontal); o oeste é espelhado do leste (grátis), vistas ruins viram perfil, e a escala de cena é resolvida no pós-processo, não regenerando.
 
-Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1, anim_masc_sleep, anim_fem_sleep.
+Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1, anim_masc_sleep, anim_fem_sleep, paisagem_flores_amarelas_422_tamanho, paisagem_pedra_a_422_tamanho.
 
 ## Ativos, decisão e custo
 
@@ -109,3 +111,58 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 - **Receita que funcionou (raposa, vaca):** `create-character-v3` sem esqueleto produz a arte-base profissional (8 direções); depois `create-character-with-4-directions` com o esqueleto mais próximo (gato/cavalo) e as vistas leste/sul da base como `directions` dá marcha/corrida/parada coerentes. Gerar direto pelo esqueleto com paleta forçada produziu 'cão acinzentado'.
 - Tamanhos pequenos (32 px) pioram a pose: gerar em 48–64 px e reduzir no pós-processo (`tools/pixellab_post.py`: redução por caixa + ajuste à paleta própria + troca de azuis fora do modelo).
 - Vista frontal/dorsal de quadrúpedes por template é frágil (raposa sentada, vaca com cabeça duplicada): usar `pixminimax` por texto e validar visualmente antes de gastar.
+
+## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
+
+Gasto do lote 2: **49 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1829**.
+
+| Categoria | Gasto | Teto |
+|---|---|---|
+| buildings | 8 | 16 |
+| tool_animations | 24 | 24 |
+| terrain_flora | 17 | 40 |
+
+| Pedido | Custo | Status | Observação |
+|---|---|---|---|
+| tool_masc_enxada_v1_east | 1 | settled | masc enxada ['east'] (v3 texto, 8 quadros) | cobrança conciliada depois (saldo atualiza com atraso) |
+| tool_masc_enxada_v1_south-north | 2 | settled | masc enxada ['south', 'north'] (v3 texto, 8 quadros) |
+| tool_masc_machado_v1_east | 1 | settled | masc machado ['east'] (v3 texto, 8 quadros) |
+| tool_masc_foice_v1_east | 1 | settled | masc foice ['east'] (v3 texto, 8 quadros) |
+| tool_masc_regador_v1_east | 1 | settled | masc regador ['east'] (v3 texto, 8 quadros) |
+| tool_masc_machado_v1_south-north | 2 | settled | masc machado ['south', 'north'] (v3 texto, 8 quadros) |
+| tool_masc_foice_v1_south-north | 2 | settled | masc foice ['south', 'north'] (v3 texto, 8 quadros) |
+| tool_masc_regador_v1_south-north | 2 | settled | masc regador ['south', 'north'] (v3 texto, 8 quadros) |
+| tool_fem_enxada_v1_east-south-north | 3 | settled | fem enxada ['east', 'south', 'north'] (v3 texto, 8 quadros) |
+| tool_fem_machado_v1_east-south-north | 3 | settled | fem machado ['east', 'south', 'north'] (v3 texto, 8 quadros) |
+| tool_fem_foice_v1_east-south-north | 3 | settled | fem foice ['east', 'south', 'north'] (v3 texto, 8 quadros) |
+| tool_fem_regador_v1_east-south-north | 3 | settled | fem regador ['east', 'south', 'north'] (v3 texto, 8 quadros) |
+| paisagem_grama_caminho | 1 | settled | tileset lush green meadow grass with tiny clover and a few small wildflowers, muted natural greens, top-down / |
+| paisagem_grama_caminho16 | 1 | settled | tileset lush green meadow grass with tiny clover and a few small wildflowers, muted natural olive greens, top- |
+| paisagem_grama_rio16 | 1 | settled | tileset lush green meadow grass with tiny clover and a few small wildflowers, muted natural olive greens, top- |
+| paisagem_neve_caminho16 | 1 | settled | tileset fresh white snow covered meadow with tiny blue shadows and a few dry grass tips, top-down / packed pal |
+| paisagem_arbusto | 1 | settled | sprite round leafy green shrub bush, natural olive greens, small le |
+| paisagem_flores_amarelas_422_tamanho | 0 | failed | sprite small patch of yellow wildflowers and green stems in grass |
+| paisagem_pedra_a_422_tamanho | 0 | failed | sprite gray mossy field rock with moss on top |
+| paisagem_carvalho | 1 | settled | sprite broadleaf oak tree with a full rounded canopy of layered gre |
+| paisagem_flores_amarelas | 1 | settled | sprite small patch of yellow wildflowers with green stems in grass, |
+| paisagem_pedra_a | 1 | settled | sprite gray mossy field rock with moss on top, seen from above |
+| paisagem_arbusto2 | 1 | settled | sprite dense green garden bush made of many small leaf clumps in la |
+| paisagem_pedra2 | 1 | settled | sprite gray granite boulder, weathered natural stone with a little  |
+| paisagem_flores2 | 1 | settled | sprite wildflowers growing from grass tufts: thin green stems with  |
+| paisagem_betula | 1 | settled | sprite slender birch tree with white bark with dark marks and a lig |
+| paisagem_pinheiro | 1 | settled | sprite tall spruce pine tree with dark green layered drooping branc |
+| paisagem_tufo | 1 | settled | sprite tuft of tall wild grass blades, several slender green blades |
+| paisagem_junco | 1 | settled | sprite cattail reeds with brown cattail heads and slender green sta |
+| paisagem_toco | 1 | settled | sprite old cut tree stump with visible rings and moss on the bark |
+| paisagem_samambaia | 1 | settled | sprite fern plant with arching green fronds, no soil |
+| constr_galinheiro_ruina_a | 1 | settled | galinheiro ruina (pixen) |
+| constr_galinheiro_reparado_a | 1 | settled | galinheiro reparado (pixen) |
+| constr_deposito_parcial_a | 1 | settled | deposito parcial (pixen) |
+| constr_deposito_reparado_a | 1 | settled | deposito reparado (pixen) |
+| constr_casa_habitavel_a | 1 | settled | casa habitavel (pixen) |
+| constr_casa_melhorada_a | 1 | settled | casa melhorada (pixen) |
+| constr_celeiro_interditado_a | 1 | settled | celeiro interditado (pixen) |
+| constr_celeiro_reformado_a | 1 | settled | celeiro reformado (pixen) |
+
+Técnicas validadas no lote 2: animação v3 por texto (ferramentas, 1 geração/direção a 48 px, 9 quadros); `create-tileset` standard 16 px (1 geração; terreno Wang composto offline); `create-image-pixen` sem fundo para vegetação (1 geração; árvores muito boas, arbustos/pedras exigem prompt e vista 'low top-down' com contorno preto, flores vêm com base de terra e são recortadas); `edit-image-pixen` do exterior original preserva forma e pegada com prompt detalhado (1 geração por estado, 8 estados).
+Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; custo 0); tileset de neve gerado ficou liso e foi substituído por gradação de inverno sobre a composição (1 geração sem uso final); 1ª tentativa de flores/arbusto/pedra rejeitada por estilo (3 gerações).

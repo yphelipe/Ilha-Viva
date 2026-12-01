@@ -1,37 +1,239 @@
 {
  "schema": 1,
- "nota": "Estados visuais das construções orientados a dados. Cada estado define tintura (apoio) e VESTIMENTA de cena (elementos que aparecem/somem: mato, pedras, vigas caídas, caixas, lanternas, flores), em coordenadas relativas à base do prédio (px do mundo). Estado final de arte (paredes/telhado/portas/janelas em PixelLab por estado) continua pendente: ver status_arte e a proposta de lote em PROPOSTA_PROXIMO_LOTE_M07.md. Nada aqui gasta créditos: usa texturas já existentes de world_art.json como provisório explícito.",
+ "nota": "Estados visuais das construções orientados a dados. Cada estado define tintura (apoio) e VESTIMENTA de cena (elementos que aparecem/somem: mato, pedras, vigas caídas, caixas, lanternas, flores), em coordenadas relativas à base do prédio (px do mundo). Estado final de arte (paredes/telhado/portas/janelas em PixelLab por estado) continua pendente: ver status_arte e a proposta de lote em PROPOSTA_PROXIMO_LOTE_M07.md. Nada aqui gasta créditos: usa texturas já existentes de world_art.json como provisório explícito. M08: galinheiro, depósito, casa e celeiro têm o exterior PixelLab por estado (edição pixen da imagem original, 1 geração cada); 'pixellab_candidato' = candidato ativo sem aprovação do usuário.",
  "estados_derivados": {
-  "casa": {"melhorada": {"quando": ["galinheiro:reparado", "deposito:reparado", "cerca_horta:reparada"]}}
+  "casa": {
+   "melhorada": {
+    "quando": [
+     "galinheiro:reparado",
+     "deposito:reparado",
+     "cerca_horta:reparada"
+    ]
+   }
+  }
  },
  "estruturas": {
   "galinheiro": {
-   "ruina": {"rotulo": "Em ruína", "tint": [0.62, 0.57, 0.52], "status_arte": "provisorio_props_e_tintura",
-    "vestimenta": [{"tex": "fern_0", "dx": -34, "dy": 4}, {"tex": "tuft_0_1", "dx": 30, "dy": 3}, {"tex": "bush_0", "dx": 38, "dy": 2}, {"tex": "log", "dx": -22, "dy": 10}, {"tex": "rock_1", "dx": 20, "dy": 9}, {"tex": "tuft_0_2", "dx": 0, "dy": 8}]},
-   "reparado": {"rotulo": "Reformado", "tint": [1, 1, 1], "status_arte": "provisorio_props_e_tintura",
-    "vestimenta": [{"tex": "bucket_0", "dx": -30, "dy": 6}, {"tex": "flower_0_0", "dx": 32, "dy": 4}]}
+   "ruina": {
+    "rotulo": "Em ruína",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "log",
+      "dx": -26,
+      "dy": 12
+     },
+     {
+      "tex": "rock_1",
+      "dx": 28,
+      "dy": 11
+     }
+    ],
+    "sprite": "res://art_pixellab/construcoes/galinheiro/ruina.png"
+   },
+   "reparado": {
+    "rotulo": "Reformado",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "bucket_0",
+      "dx": -30,
+      "dy": 8
+     },
+     {
+      "tex": "flower_0_0",
+      "dx": 32,
+      "dy": 6
+     }
+    ],
+    "sprite": "res://art_pixellab/construcoes/galinheiro/reparado.png"
+   }
   },
   "deposito": {
-   "parcial": {"rotulo": "Parcialmente refeito", "tint": [0.8, 0.75, 0.7], "status_arte": "provisorio_props_e_tintura",
-    "vestimenta": [{"tex": "tuft_0_0", "dx": -30, "dy": 5}, {"tex": "crate", "dx": 28, "dy": 7}, {"tex": "rock_0", "dx": -18, "dy": 10}]},
-   "reparado": {"rotulo": "Em ordem", "tint": [1, 1, 1], "status_arte": "provisorio_props_e_tintura",
-    "vestimenta": [{"tex": "crate", "dx": 28, "dy": 7}, {"tex": "barrel_0", "dx": 38, "dy": 6}, {"tex": "tool_rack", "dx": -30, "dy": 4}]}
+   "parcial": {
+    "rotulo": "Parcialmente refeito",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "crate",
+      "dx": 30,
+      "dy": 9
+     },
+     {
+      "tex": "rock_0",
+      "dx": -20,
+      "dy": 11
+     }
+    ],
+    "sprite": "res://art_pixellab/construcoes/deposito/parcial.png"
+   },
+   "reparado": {
+    "rotulo": "Em ordem",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "crate",
+      "dx": 30,
+      "dy": 9
+     },
+     {
+      "tex": "barrel_0",
+      "dx": 40,
+      "dy": 8
+     },
+     {
+      "tex": "tool_rack",
+      "dx": -32,
+      "dy": 6
+     }
+    ],
+    "sprite": "res://art_pixellab/construcoes/deposito/reparado.png"
+   }
   },
   "celeiro": {
-   "interditado": {"rotulo": "Interditado", "tint": [0.7, 0.65, 0.6], "status_arte": "provisorio_props_e_tintura",
-    "vestimenta": [{"tex": "bush_0", "dx": -56, "dy": 4}, {"tex": "fern_0", "dx": 54, "dy": 3}, {"tex": "rock_2", "dx": -30, "dy": 11}, {"tex": "tuft_0_3", "dx": 28, "dy": 9}, {"tex": "log", "dx": 40, "dy": 12}]}
+   "interditado": {
+    "rotulo": "Interditado",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "rock_2",
+      "dx": -34,
+      "dy": 12
+     },
+     {
+      "tex": "log",
+      "dx": 44,
+      "dy": 14
+     },
+     {
+      "tex": "stump",
+      "dx": -58,
+      "dy": 8
+     }
+    ],
+    "sprite": "res://art_pixellab/construcoes/celeiro/interditado.png"
+   },
+   "reformado": {
+    "rotulo": "Reformado",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "sprite": "res://art_pixellab/construcoes/celeiro/reformado.png",
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "barrel_0",
+      "dx": -52,
+      "dy": 8
+     },
+     {
+      "tex": "flower_0_0",
+      "dx": 50,
+      "dy": 8
+     }
+    ]
+   }
   },
   "casa": {
-   "habitavel": {"rotulo": "Habitável (simples)", "tint": [1, 1, 1], "status_arte": "arte_original_sem_estado_novo",
-    "vestimenta": [{"tex": "tuft_0_1", "dx": -44, "dy": 6}, {"tex": "rock_0", "dx": 46, "dy": 8}]},
-   "melhorada": {"rotulo": "Melhorada", "tint": [1, 1, 1], "status_arte": "provisorio_props_e_tintura",
-    "vestimenta": [{"tex": "lantern", "dx": -26, "dy": 4}, {"tex": "flower_0_0", "dx": -44, "dy": 6}, {"tex": "flower_0_1", "dx": 44, "dy": 7}, {"tex": "bucket_1", "dx": 30, "dy": 6}]}
+   "habitavel": {
+    "rotulo": "Habitável (simples)",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "rock_0",
+      "dx": 50,
+      "dy": 10
+     },
+     {
+      "tex": "tuft_0_1",
+      "dx": -48,
+      "dy": 8
+     }
+    ],
+    "sprite": "res://art_pixellab/construcoes/casa/habitavel.png"
+   },
+   "melhorada": {
+    "rotulo": "Melhorada",
+    "tint": [
+     1,
+     1,
+     1
+    ],
+    "status_arte": "pixellab_candidato",
+    "vestimenta": [
+     {
+      "tex": "lantern",
+      "dx": -30,
+      "dy": 6
+     },
+     {
+      "tex": "flower_0_0",
+      "dx": -50,
+      "dy": 8
+     },
+     {
+      "tex": "flower_1_1",
+      "dx": 52,
+      "dy": 9
+     },
+     {
+      "tex": "bucket_1",
+      "dx": 34,
+      "dy": 8
+     }
+    ],
+    "sprite": "res://art_pixellab/construcoes/casa/melhorada.png"
+   }
   },
   "cerca_horta": {
-   "quebrada": {"rotulo": "Cerca quebrada", "status_arte": "provisorio_props_e_tintura",
-    "vestimenta_nos_vaos": [{"tex": "log", "dx": 0, "dy": 4}]},
-   "reparada": {"rotulo": "Cerca reformada", "status_arte": "provisorio_props_e_tintura",
-    "vestimenta_nos_vaos": []}
+   "quebrada": {
+    "rotulo": "Cerca quebrada",
+    "status_arte": "provisorio_props_e_tintura",
+    "vestimenta_nos_vaos": [
+     {
+      "tex": "log",
+      "dx": 0,
+      "dy": 4
+     }
+    ]
+   },
+   "reparada": {
+    "rotulo": "Cerca reformada",
+    "status_arte": "provisorio_props_e_tintura",
+    "vestimenta_nos_vaos": []
+   }
   }
  }
 }

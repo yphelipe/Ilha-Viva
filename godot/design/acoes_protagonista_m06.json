@@ -1,70 +1,74 @@
 {
  "schema": 1,
- "decisao": "Registro das ações do protagonista (M06 rodada 4). 'clip_novo' = clipe das bases PixelLab aprovadas; 'clip_antigo' = clipe da arte antiga (só usado quando a arte antiga está ativa). Nunca se mistura estilos: sem clipe na arte ativa a ação funciona sem animação (contador de pendências no Diário). Custos de geração são estimativas (1 geração por direção por corpo; oeste espelhado) e dependem de nova autorização. 'impacto' = fração da duração do clipe em que a mão/ferramenta toca o alvo: o efeito no mundo só é aplicado nesse instante.",
+ "decisao": "Registro das ações do protagonista (M06 rodada 4). 'clip_novo' = clipe das bases PixelLab aprovadas; 'clip_antigo' = clipe da arte antiga (só usado quando a arte antiga está ativa). Nunca se mistura estilos: sem clipe na arte ativa a ação funciona sem animação (contador de pendências no Diário). Custos de geração são estimativas (1 geração por direção por corpo; oeste espelhado) e dependem de nova autorização. 'impacto' = fração da duração do clipe em que a mão/ferramenta toca o alvo: o efeito no mundo só é aplicado nesse instante. M08: enxada/machado/foice/regador gerados por animação v3 por texto (1 geração por direção, 9 quadros: o 1º é a pose em pé), nos dois corpos; clip_reserva é usado se o corpo ativo não tiver o clipe.",
  "acoes": {
   "plantar": {
    "nome": "Plantar",
-   "ferramenta": "mãos / enxada",
+   "ferramenta": "enxada",
    "habilidade": "agricultura",
-   "duracao_s": 0.8,
-   "clip_novo": "pickup",
+   "duracao_s": 1.1,
+   "clip_novo": "enxada",
    "clip_antigo": "hoe",
-   "status_arte": "parcial",
-   "pendente": "clipe de enxada (preparar o canteiro)",
+   "status_arte": "disponivel",
+   "pendente": "",
    "geracao": {
-    "metodo": "texto (pixminimax)",
+    "metodo": "texto v3 (M08)",
     "direcoes": 3,
     "custo_por_corpo": 3
    },
-   "impacto": 0.55
+   "impacto": 0.78,
+   "clip_reserva": "pickup"
   },
   "colher": {
    "nome": "Colher",
    "ferramenta": "foice",
    "habilidade": "agricultura",
-   "duracao_s": 0.8,
-   "clip_novo": "pickup",
+   "duracao_s": 0.9,
+   "clip_novo": "foice",
    "clip_antigo": "sickle",
-   "status_arte": "parcial",
-   "pendente": "clipe de foice",
+   "status_arte": "disponivel",
+   "pendente": "",
    "geracao": {
-    "metodo": "texto (pixminimax)",
+    "metodo": "texto v3 (M08)",
     "direcoes": 3,
     "custo_por_corpo": 3
    },
-   "impacto": 0.55
+   "impacto": 0.5,
+   "clip_reserva": "pickup"
   },
   "madeira": {
    "nome": "Recolher madeira",
-   "ferramenta": "mãos (madeira solta)",
+   "ferramenta": "machado",
    "habilidade": "coleta",
-   "duracao_s": 0.7,
-   "clip_novo": "pickup",
+   "duracao_s": 1.0,
+   "clip_novo": "machado",
    "clip_antigo": "axe",
    "status_arte": "disponivel",
-   "pendente": "machado só quando houver derrubada de árvores",
+   "pendente": "",
    "geracao": {
-    "metodo": "texto (pixminimax)",
+    "metodo": "texto v3 (M08)",
     "direcoes": 3,
     "custo_por_corpo": 3
    },
-   "impacto": 0.55
+   "impacto": 0.62,
+   "clip_reserva": "pickup"
   },
   "regar": {
    "nome": "Regar",
    "ferramenta": "regador",
    "habilidade": "agricultura",
-   "duracao_s": 0.9,
-   "clip_novo": "",
+   "duracao_s": 1.1,
+   "clip_novo": "regador",
    "clip_antigo": "water",
-   "status_arte": "pendente",
-   "pendente": "clipe de regador (template 'drinking' não serve: usar texto)",
+   "status_arte": "disponivel",
+   "pendente": "",
    "geracao": {
-    "metodo": "texto (pixminimax)",
+    "metodo": "texto v3 (M08)",
     "direcoes": 3,
     "custo_por_corpo": 3
    },
-   "impacto": 0.5
+   "impacto": 0.55,
+   "clip_reserva": "pickup"
   },
   "ovos": {
    "nome": "Coletar ovos",

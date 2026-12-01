@@ -478,6 +478,49 @@ static func run_protagonistas(world: Node2D,folder: String) -> bool:
 	world.apply_appearance()
 	return true
 
+## Tool clips (hoe, axe, sickle, watering can) for both bodies in the real scene with the personalised look (outfit, hat, hairstyle).
+## Run: -- --ferramentas --capture-dir=<dir>. Frames 1,3,5,7,8 of each clip, east and south.
+static func run_ferramentas(world: Node2D,folder: String) -> bool:
+	const Appearance=preload("res://scripts/sim/appearance.gd")
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	world.hero.set_physics_process(false)
+	for combo in [["M2","fazendeiro","cabelo_raspado","palha"],["F2","fazendeiro","cabelo_base","palha"],["M1","trabalhador_rural","cabelo_degrade","feltro"]]:
+		var prof: Dictionary=Appearance.from_preset(combo[0],combo[1])
+		prof.hair_id=combo[2]
+		prof.hat_id=combo[3]
+		world.sim.state.appearance=prof
+		world.apply_appearance()
+		for tool in ["enxada","machado","foice","regador"]:
+			for dname in ["right","down","up"]:
+				world.hero.position=Vector2(748,392)
+				world.hero.dir=dname
+				world.hero.call("visual_step",0.0,false,0.2)
+				_place(world,world.hero.position+Vector2(0,-6))
+				cam.zoom=Vector2(3.6,3.6)
+				cam.force_update_scroll()
+				cam.reset_smoothing()
+				if not world.hero.call("play_action",tool,1.0):
+					push_error("clipe ausente: "+tool)
+					return false
+				for idx in [1,3,5,7,8]:
+					world.hero.action_t=(float(idx)+0.5)/9.0
+					world.hero.call("_action_step",0.0)
+					for i in range(2):
+						await tree.process_frame
+					if not await save_view(world,folder+"/%s_%s_%s_%s_f%d.png" % [combo[0],combo[2].replace("cabelo_",""),tool,dname,idx]):
+						return false
+				world.hero.acting=false
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	world.sim.state.appearance=Appearance.from_preset("M2","fazendeiro")
+	world.apply_appearance()
+	return true
+
 ## Visual states of the buildings (abandoned -> reformed -> improved) in the real scene. Run: -- --campaign --estados --capture-dir=<dir>
 static func run_estados(world: Node2D,folder: String) -> bool:
 	DirAccess.make_dir_recursive_absolute(folder)

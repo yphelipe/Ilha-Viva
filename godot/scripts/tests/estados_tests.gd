@@ -23,13 +23,22 @@ func _init() -> void:
 	c.structures.cerca_horta.state="reparada"
 	check(Visuais.look_state(c,"casa")=="melhorada","casa melhorada com tudo reformado")
 	check(Visuais.look_state(c,"galinheiro")=="reparado","estado simulado preservado")
-	# states are visibly distinct beyond tint (dressing sets differ), and a ruin reads darker than a repaired one
-	for id in ["galinheiro","deposito"]:
-		var a: Dictionary=Visuais.entry(id,"ruina" if id=="galinheiro" else "parcial")
-		var b: Dictionary=Visuais.entry(id,"reparado")
-		check(JSON.stringify(a.vestimenta)!=JSON.stringify(b.vestimenta),"%s: estados só por tintura" % id)
-		check(a.vestimenta.size()>b.vestimenta.size() or id=="deposito","%s: ruína deve ter mais mato/entulho" % id)
-	check(Visuais.tint("galinheiro","ruina").v<Visuais.tint("galinheiro","reparado").v,"ruína mais escura que reformado")
+	# states are distinct beyond tint: different PixelLab sprite (same canvas as the original, so the anchor holds) and/or different dressing
+	var canvas: Dictionary={"galinheiro":Vector2i(84,76),"deposito":Vector2i(96,84),"casa":Vector2i(212,204),"celeiro":Vector2i(236,220)}
+	for id in canvas:
+		var seen: Dictionary={}
+		for st in Visuais.reg().estruturas[id]:
+			var path: String=Visuais.sprite(id,st)
+			check(path!="" and ResourceLoader.exists(path),"%s/%s: sprite PixelLab ausente (%s)" % [id,st,path])
+			if path=="" or not ResourceLoader.exists(path):
+				continue
+			var tx: Texture2D=load(path)
+			check(Vector2i(tx.get_width(),tx.get_height())==canvas[id],"%s/%s: tela %dx%d difere da original (âncora)" % [id,st,tx.get_width(),tx.get_height()])
+			var h: int=hash(tx.get_image().get_data())
+			check(not seen.has(h),"%s: estados %s e %s têm a mesma imagem" % [id,st,str(seen.get(h,""))])
+			seen[h]=st
+	var gr: Dictionary=Visuais.reg().estruturas.galinheiro
+	check(JSON.stringify(gr.ruina.vestimenta)!=JSON.stringify(gr.reparado.vestimenta),"galinheiro: vestimenta de cena difere entre ruína e reformado")
 	var s: Dictionary=Visuais.art_summary()
 	print("M07_ESTADOS ",JSON.stringify({"failures":failures.size(),"resumo":s}))
 	if failures.is_empty():

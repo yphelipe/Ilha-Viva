@@ -28,6 +28,10 @@ static func look_state(c: Dictionary,id: String) -> String:
 			return str(k)
 	return base
 
+## PixelLab sprite for a state (single-sprite buildings), "" when the state still uses the original art + dressing.
+static func sprite(id: String,state: String) -> String:
+	return str(entry(id,state).get("sprite",""))
+
 static func tint(id: String,state: String) -> Color:
 	var t=entry(id,state).get("tint")
 	if t is Array:

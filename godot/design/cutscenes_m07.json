@@ -8,32 +8,454 @@
    "prioridade": 100,
    "pulavel": true,
    "repetivel": false,
-   "condicoes": [{"tipo": "dia", "max": 1}, {"tipo": "cutscene_vista", "id": "chegada_propriedade", "valor": false}],
-   "recompensa": {"flags": ["propriedade_conhecida"]},
+   "condicoes": [
+    {
+     "tipo": "dia",
+     "max": 1
+    },
+    {
+     "tipo": "cutscene_vista",
+     "id": "chegada_propriedade",
+     "valor": false
+    }
+   ],
+   "recompensa": {
+    "flags": [
+     "propriedade_conhecida"
+    ]
+   },
    "passos": [
-    {"tipo": "fade", "para": "preto", "dur": 0},
-    {"tipo": "luz", "cor": [1.0, 0.80, 0.55, 0.14], "dur": 0.1},
-    {"tipo": "camera", "para": "casa", "zoom": 1.05, "dur": 0},
-    {"tipo": "som", "id": "vento_vale"},
-    {"tipo": "fade", "para": "claro", "dur": 2.2},
-    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "Uma manhã fria no vale. O córrego corre devagar entre os amieiros."},
-    {"tipo": "camera", "para": "casa", "zoom": 1.6, "dur": 3.0},
-    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "A casa ainda está de pé, mas ninguém mora aqui há muitos anos."},
-    {"tipo": "camera", "para": "galinheiro", "zoom": 1.9, "dur": 2.6},
-    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "O galinheiro cedeu em um canto. A cerca da horta também pede mãos."},
-    {"tipo": "camera", "para": "horta", "zoom": 1.9, "dur": 2.2},
-    {"tipo": "dialogo", "quem": "Vale do Amieiro", "texto": "Mas a terra é boa, e a água não falta. Dá para recomeçar."},
-    {"tipo": "camera", "para": "inicio", "zoom": 2.0, "dur": 2.0},
-    {"tipo": "olhar", "ator": "heroi", "dir": "up"},
-    {"tipo": "espera", "dur": 0.5},
-    {"tipo": "expressao", "ator": "heroi", "nome": "exclamacao", "dur": 1.1},
-    {"tipo": "mover", "ator": "heroi", "para": "casa_porta", "vel": 44},
-    {"tipo": "olhar", "ator": "heroi", "dir": "up"},
-    {"tipo": "dialogo", "quem": "Você", "texto": "É aqui. Primeiro a casa, depois o galinheiro, depois a horta. Sem pressa."},
-    {"tipo": "luz", "cor": [1.0, 0.80, 0.55, 0.0], "dur": 1.5},
-    {"tipo": "flag", "nome": "chegada_assistida"},
-    {"tipo": "evento", "nome": "chegada_concluida"},
-    {"tipo": "nota", "texto": "Abra o menu (☰) para ver o diário da propriedade e as primeiras metas."}
+    {
+     "tipo": "fade",
+     "para": "preto",
+     "dur": 0
+    },
+    {
+     "tipo": "luz",
+     "cor": [
+      1.0,
+      0.8,
+      0.55,
+      0.14
+     ],
+     "dur": 0.1
+    },
+    {
+     "tipo": "camera",
+     "para": "casa",
+     "zoom": 1.05,
+     "dur": 0
+    },
+    {
+     "tipo": "som",
+     "id": "vento_vale"
+    },
+    {
+     "tipo": "fade",
+     "para": "claro",
+     "dur": 2.2
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Vale do Amieiro",
+     "texto": "Uma manhã fria no vale. O córrego corre devagar entre os amieiros."
+    },
+    {
+     "tipo": "camera",
+     "para": "casa",
+     "zoom": 1.6,
+     "dur": 3.0
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Vale do Amieiro",
+     "texto": "A casa ainda está de pé, mas ninguém mora aqui há muitos anos."
+    },
+    {
+     "tipo": "camera",
+     "para": "galinheiro",
+     "zoom": 1.9,
+     "dur": 2.6
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Vale do Amieiro",
+     "texto": "O galinheiro cedeu em um canto. A cerca da horta também pede mãos."
+    },
+    {
+     "tipo": "camera",
+     "para": "horta",
+     "zoom": 1.9,
+     "dur": 2.2
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Vale do Amieiro",
+     "texto": "Mas a terra é boa, e a água não falta. Dá para recomeçar."
+    },
+    {
+     "tipo": "camera",
+     "para": "inicio",
+     "zoom": 2.0,
+     "dur": 2.0
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "up"
+    },
+    {
+     "tipo": "espera",
+     "dur": 0.5
+    },
+    {
+     "tipo": "expressao",
+     "ator": "heroi",
+     "nome": "exclamacao",
+     "dur": 1.1
+    },
+    {
+     "tipo": "mover",
+     "ator": "heroi",
+     "para": "casa_porta",
+     "vel": 44
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "up"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "É aqui. Primeiro a casa, depois o galinheiro, depois a horta. Sem pressa."
+    },
+    {
+     "tipo": "luz",
+     "cor": [
+      1.0,
+      0.8,
+      0.55,
+      0.0
+     ],
+     "dur": 1.5
+    },
+    {
+     "tipo": "flag",
+     "nome": "chegada_assistida"
+    },
+    {
+     "tipo": "evento",
+     "nome": "chegada_concluida"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Abra o menu (☰) para ver o diário da propriedade e as primeiras metas."
+    }
+   ]
+  },
+  "primeira_noite": {
+   "titulo": "Primeira noite",
+   "auto": true,
+   "prioridade": 80,
+   "pulavel": true,
+   "repetivel": false,
+   "condicoes": [
+    {
+     "tipo": "cutscene_vista",
+     "id": "chegada_propriedade"
+    },
+    {
+     "tipo": "hora",
+     "min": 19.5,
+     "max": 24.0
+    },
+    {
+     "tipo": "dia",
+     "max": 8
+    },
+    {
+     "tipo": "stat",
+     "nome": "nights",
+     "min": 0
+    }
+   ],
+   "recompensa": {
+    "flags": [
+     "primeira_noite_vivida"
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "fade",
+     "para": "preto",
+     "dur": 0.9
+    },
+    {
+     "tipo": "posicionar",
+     "ator": "heroi",
+     "para": "casa_porta"
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "up"
+    },
+    {
+     "tipo": "camera",
+     "para": "casa_porta",
+     "zoom": 2.1,
+     "dur": 0
+    },
+    {
+     "tipo": "luz",
+     "cor": [
+      0.08,
+      0.12,
+      0.32,
+      0.38
+     ],
+     "dur": 0.1
+    },
+    {
+     "tipo": "fade",
+     "para": "claro",
+     "dur": 1.6
+    },
+    {
+     "tipo": "espera",
+     "dur": 0.8
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "A casa está em silêncio. Faz muito tempo que ninguém acendia uma luz aqui."
+    },
+    {
+     "tipo": "camera",
+     "para": "horta",
+     "zoom": 1.7,
+     "dur": 3.2
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "Lá fora, a escuridão do vale não parece vazia: tem grilo, água correndo, o vento nos amieiros."
+    },
+    {
+     "tipo": "camera",
+     "para": "casa_porta",
+     "zoom": 2.2,
+     "dur": 2.4
+    },
+    {
+     "tipo": "expressao",
+     "ator": "heroi",
+     "nome": "reticencias",
+     "dur": 1.4
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "Não é a vida que eu tinha. Pode ser que seja a que eu estava procurando."
+    },
+    {
+     "tipo": "luz",
+     "cor": [
+      0.08,
+      0.12,
+      0.32,
+      0.0
+     ],
+     "dur": 1.8
+    },
+    {
+     "tipo": "flag",
+     "nome": "primeira_noite_vista"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Durma na cama quando o cansaço chegar. Amanhã a terra ainda estará aqui."
+    }
+   ]
+  },
+  "visita_de_helena": {
+   "titulo": "A vizinha chega",
+   "auto": true,
+   "prioridade": 70,
+   "pulavel": true,
+   "repetivel": false,
+   "condicoes": [
+    {
+     "tipo": "cutscene_vista",
+     "id": "chegada_propriedade"
+    },
+    {
+     "tipo": "dia",
+     "min": 1,
+     "max": 60
+    },
+    {
+     "tipo": "hora",
+     "min": 8.5,
+     "max": 16.5
+    },
+    {
+     "tipo": "morador_conhece",
+     "id": "helena",
+     "fato": "horta_plantada"
+    }
+   ],
+   "recompensa": {
+    "dinheiro": 12,
+    "flags": [
+     "conhece_helena",
+     "presente_helena"
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "aparecer",
+     "ator": "helena",
+     "em": "r3"
+    },
+    {
+     "tipo": "camera",
+     "para": "helena",
+     "zoom": 1.8,
+     "dur": 1.6
+    },
+    {
+     "tipo": "mover",
+     "ator": "helena",
+     "para": "perto_heroi",
+     "vel": 40
+    },
+    {
+     "tipo": "camera",
+     "para": "heroi",
+     "zoom": 2.2,
+     "dur": 1.2
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "left"
+    },
+    {
+     "tipo": "olhar",
+     "ator": "helena",
+     "dir": "right"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Helena Duarte",
+     "texto": "Vi fumaça na chaminé e fiquei curiosa. Trouxe pão de milho e uma geleia de amora que sobrou do verão."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "Não precisava se incomodar. Agradeço de coração."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Helena Duarte",
+     "texto": "Quem volta para uma casa como essa precisa de vizinho, não de visita. A venda fica logo ali, e a porta nunca está trancada."
+    },
+    {
+     "tipo": "expressao",
+     "ator": "helena",
+     "nome": "coracao",
+     "dur": 1.2
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Helena Duarte",
+     "texto": "Cuide bem dessa terra. Ela tem memória, e gosta de quem volta."
+    },
+    {
+     "tipo": "mover",
+     "ator": "helena",
+     "para": "r3",
+     "vel": 40
+    },
+    {
+     "tipo": "flag",
+     "nome": "visita_helena_vista"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Helena deixou um presente. Passe na venda do cruzamento quando puder."
+    }
+   ]
+  },
+  "primeira_colheita_cena": {
+   "titulo": "A primeira colheita",
+   "auto": true,
+   "prioridade": 60,
+   "pulavel": true,
+   "repetivel": false,
+   "condicoes": [
+    {
+     "tipo": "cutscene_vista",
+     "id": "chegada_propriedade"
+    },
+    {
+     "tipo": "stat",
+     "nome": "harvested",
+     "min": 1
+    },
+    {
+     "tipo": "hora",
+     "min": 7.0,
+     "max": 18.0
+    }
+   ],
+   "recompensa": {
+    "flags": [
+     "primeira_colheita_vivida"
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "camera",
+     "para": "heroi",
+     "zoom": 2.4,
+     "dur": 1.4
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "down"
+    },
+    {
+     "tipo": "espera",
+     "dur": 0.6
+    },
+    {
+     "tipo": "expressao",
+     "ator": "heroi",
+     "nome": "coracao",
+     "dur": 1.3
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "É pouca coisa. Duas folhas, uma terra molhada nas mãos. E mesmo assim..."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "Tem um cheiro que eu não sentia desde criança. Cheiro de começo."
+    },
+    {
+     "tipo": "flag",
+     "nome": "primeira_colheita_vista"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Venda o que sobrar no mercado ou guarde sementes para a próxima estação."
+    }
    ]
   }
  }

@@ -11,6 +11,8 @@ python tools/export_m04_fixtures.py
 python tools/animal_rig.py
 python tools/animal_sets.py
 python tools/world_art.py
+python tools/paisagem_props.py
+python tools/paisagem_ground.py
 "$GODOT" --headless --editor --path godot --import --quit > "$OUT/logs/import.log" 2>&1 || true
 ! grep -E 'SCRIPT ERROR|Parse Error' "$OUT/logs/import.log"
 timeout 900 "$GODOT" --headless --path godot -s res://scripts/tests/run_tests.gd > "$OUT/logs/tests.log" 2>&1
@@ -28,6 +30,8 @@ timeout 400 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tes
 grep -q M06_HERO_OK "$OUT/logs/hero.log"
 timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/progress_tests.gd > "$OUT/logs/progress.log" 2>&1
 grep -q M06_PROGRESS_OK "$OUT/logs/progress.log"
+timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/ia_tests.gd > "$OUT/logs/ia.log" 2>&1
+grep -q M08_IA_OK "$OUT/logs/ia.log"
 timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/estados_tests.gd > "$OUT/logs/estados.log" 2>&1
 grep -q M07_ESTADOS_OK "$OUT/logs/estados.log"
 timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/cutscene_tests.gd > "$OUT/logs/cutscene.log" 2>&1

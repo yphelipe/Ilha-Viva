@@ -7,6 +7,7 @@ const RigDb = preload("res://scripts/sim/rig_db.gd")
 ## Legacy speeds (px/s) only for species without a rig (cardinal).
 const SPEEDS = {"fox":38.0,"rabbit":58.0,"hen":30.0,"rooster":30.0,"cow":15.0,"squirrel":46.0,"cardinal":52.0}
 const LEGACY_TURN = 8.0
+const AgentAI=preload("res://scripts/sim/agent_ai.gd")
 const SIGHT = {"fox":165.0,"rabbit":80.0,"hen":70.0,"rooster":75.0,"cow":48.0,"squirrel":95.0,"cardinal":85.0}
 const HOLD = 0.22            ## minimum seconds a pose (clip) stays on screen
 const FLIP_HOLD = 0.18       ## horizontal velocity must persist this long to turn
@@ -170,10 +171,41 @@ func _nearest(kinds: Array,radius: float) -> Node2D:
 			nearest_dist=d
 	return found
 
+## Decision trace for the debug inspector (F9): every state change records what the animal perceived/needed (see _explain).
+var decisions: Array=[]
+var ctx_threat: String=""
+var harmless_timer: float=0.0
+var habituation: float=0.0         ## 0..1: learned tolerance to the player (harmless encounters); see AgentAI.habituate
+
 func _set_state(next: String, duration: float) -> void:
 	if state!=next:
+		AgentAI.trace(decisions,{"t":Time.get_ticks_msec()/1000.0,"from":state,"to":next,"why":_explain(next)})
+		if world!=null and world.has_method("animal_sound"):
+			world.animal_sound(kind,position,next)
 		state=next
 	state_time=duration
+
+func _explain(next: String) -> String:
+	var me=eco()
+	var hunger: float=me.hunger if me is Dictionary else 0.3
+	match next:
+		"alert":
+			return "percebeu %s e ficou em alerta" % (ctx_threat if ctx_threat!="" else "uma ameaça")
+		"flee":
+			return "fugiu de %s (distância de fuga ×%.2f pela habituação %.2f)" % [ctx_threat if ctx_threat!="" else "ameaça",AgentAI.flee_distance_scale(habituation),habituation]
+		"home":
+			return "período inativo: volta ao abrigo"
+		"sleep","rest":
+			return "período inativo no abrigo" if not active_now() else "sem necessidade urgente (fome %.2f)" % hunger
+		"eat":
+			return "fome %.2f e há comida aqui" % hunger
+		"forage":
+			return "fome %.2f; busca comida (%d locais lembrados, ameaça lembrada %.0f)" % [hunger,food_spots.size(),threat_memory]
+		"wander":
+			return "evita o perigo lembrado (%.0f)" % threat_memory if threat_memory>0 else "passeio sem necessidade urgente"
+		"investigate","pounce","chase","stalk","leave","eat_meat":
+			return "caça/investigação (fome %.2f)" % hunger
+	return "mudança de estado"
 
 func _remember_food() -> void:
 	for s in food_spots:
@@ -190,7 +222,13 @@ func _threat_from() -> Node2D:
 		return fox
 	if kind in ["fox"] or not is_instance_valid(player):
 		return null
-	var near: float=28.0 if kind=="cow" else 40.0
+	var near: float=(28.0 if kind=="cow" else 40.0)*AgentAI.flee_distance_scale(habituation)
+	var d_player: float=position.distance_to(player.position)
+	if d_player<near*2.4 and not player.get("running"):
+		harmless_timer+=0.12
+		if harmless_timer>=3.0 and d_player>near*0.9:
+			habituation=AgentAI.habituate(habituation,true)   # the player kept walking calmly nearby: learns it is harmless
+			harmless_timer=0.0
 	var heard: bool=player.get("running") and position.distance_to(player.position)<near*2.2
 	if heard or _visible_to(player,near):
 		return player
@@ -210,6 +248,9 @@ func _decide() -> void:
 	# Prey and livestock: perception first.
 	var threat=_threat_from()
 	if threat!=null:
+		ctx_threat=("o jogador (%s)" % ("correndo" if player.get("running") else "a pé")) if threat==player else str(threat.name)
+		if threat==player:
+			habituation=AgentAI.habituate(habituation,false)   # a scare resets most of the tolerance
 		threat_pos=threat.position
 		threat_memory=90.0
 		if state!="alert" and state!="flee":

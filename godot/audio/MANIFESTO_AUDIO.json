@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "nota": "Áudio original procedural provisório; revisão humana pendente.",
+ "faixas": {
+  "tema_vale": {
+   "duracao_s": 45.7
+  },
+  "tema_noite": {
+   "duracao_s": 33.1
+  },
+  "tema_titulo": {
+   "duracao_s": 26.7
+  },
+  "passo_grama": {
+   "duracao_s": 0.1
+  },
+  "passo_terra": {
+   "duracao_s": 0.1
+  },
+  "enxada_impacto": {
+   "duracao_s": 0.3
+  },
+  "machado_impacto": {
+   "duracao_s": 0.3
+  },
+  "foice_corte": {
+   "duracao_s": 0.4
+  },
+  "regador_agua": {
+   "duracao_s": 1.0
+  },
+  "porta_rangendo": {
+   "duracao_s": 0.7
+  },
+  "ui_click": {
+   "duracao_s": 0.0
+  },
+  "ui_confirmar": {
+   "duracao_s": 0.2
+  },
+  "ui_cancelar": {
+   "duracao_s": 0.2
+  },
+  "moeda": {
+   "duracao_s": 0.3
+  },
+  "coletar": {
+   "duracao_s": 0.1
+  },
+  "galinha": {
+   "duracao_s": 0.4
+  },
+  "ambiente_chuva": {
+   "duracao_s": 10.0
+  },
+  "ambiente_grilos": {
+   "duracao_s": 10.0
+  },
+  "ambiente_rio": {
+   "duracao_s": 10.0
+  }
+ }
+}

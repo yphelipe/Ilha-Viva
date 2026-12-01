@@ -116,5 +116,19 @@ md += ["", "Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/a
        "- **Receita que funcionou (raposa, vaca):** `create-character-v3` sem esqueleto produz a arte-base profissional (8 direções); depois `create-character-with-4-directions` com o esqueleto mais próximo (gato/cavalo) e as vistas leste/sul da base como `directions` dá marcha/corrida/parada coerentes. Gerar direto pelo esqueleto com paleta forçada produziu 'cão acinzentado'.",
        "- Tamanhos pequenos (32 px) pioram a pose: gerar em 48–64 px e reduzir no pós-processo (`tools/pixellab_post.py`: redução por caixa + ajuste à paleta própria + troca de azuis fora do modelo).",
        "- Vista frontal/dorsal de quadrúpedes por template é frágil (raposa sentada, vaca com cabeça duplicada): usar `pixminimax` por texto e validar visualmente antes de gastar."]
+# ---- lote 2 (M08): gerado direto do ledger (fase lot2)
+l2 = [e for e in L["entries"] if e.get("phase") == "lot2"]
+l2caps = {"buildings": 16, "tool_animations": 24, "terrain_flora": 40}
+l2by = {}
+for e in l2:
+    l2by[e["category"]] = l2by.get(e["category"], 0) + float(e.get("actual") or 0)
+md += ["", "## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)", "",
+       f"Gasto do lote 2: **{sum(l2by.values()):.0f} de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **{gens:.0f}**.", "",
+       "| Categoria | Gasto | Teto |", "|---|---|---|"] + [f"| {k} | {l2by.get(k, 0):.0f} | {v} |" for k, v in l2caps.items()] + [
+       "", "| Pedido | Custo | Status | Observação |", "|---|---|---|---|"]
+for e in l2:
+    md.append(f"| {e['id']} | {float(e.get('actual') or 0):.0f} | {e['status']} | {str(e.get('note',''))[:110]} |")
+md += ["", "Técnicas validadas no lote 2: animação v3 por texto (ferramentas, 1 geração/direção a 48 px, 9 quadros); `create-tileset` standard 16 px (1 geração; terreno Wang composto offline); `create-image-pixen` sem fundo para vegetação (1 geração; árvores muito boas, arbustos/pedras exigem prompt e vista 'low top-down' com contorno preto, flores vêm com base de terra e são recortadas); `edit-image-pixen` do exterior original preserva forma e pegada com prompt detalhado (1 geração por estado, 8 estados).",
+       "Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; custo 0); tileset de neve gerado ficou liso e foi substituído por gradação de inverno sobre a composição (1 geração sem uso final); 1ª tentativa de flores/arbusto/pedra rejeitada por estilo (3 gerações)."]
 (ROOT / "Ilha_Viva_Obsidian/docs/RELATORIO_PIXELLAB_M06.md").write_text("\n".join(md) + "\n")
 print("spent", spent, "balance", gens)

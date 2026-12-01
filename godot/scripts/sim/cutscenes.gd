@@ -17,9 +17,11 @@ const STEP_TYPES={
 	"flag":["nome"],                  # sets a persisted story flag
 	"evento":["nome"],                # emits a named game event (game hooks listen)
 	"nota":["texto"],                 # one-line HUD message
+	"posicionar":["ator","para"],     # instant placement hidden by a fade (hero) — never used to teleport visible residents
+	"aparecer":["ator","em"],         # a resident enters the map at a road-graph node (walks from there)
 }
 const EXPRESSIONS={"exclamacao":"!","interrogacao":"?","reticencias":"...","coracao":"♥","suor":"~"}
-const COND_TYPES=["flag","dia","hora","estacao","estrutura","cutscene_vista","habilidade","dinheiro"]
+const COND_TYPES=["flag","dia","hora","estacao","estrutura","cutscene_vista","habilidade","dinheiro","stat","morador_conhece","relacao_min"]
 
 static var _defs: Dictionary={}
 
@@ -95,6 +97,16 @@ static func cond_ok(state: Dictionary,cond: Dictionary,ctx: Dictionary) -> bool:
 			return camp.has("progress") and camp.progress is Dictionary and int(camp.progress.get("xp",{}).get(str(cond.skill),0))>=int(cond.get("xp_min",0))
 		"dinheiro":
 			return int(ctx.get("money",0))>=int(cond.get("min",0))
+		"stat":
+			var camp2: Dictionary=state.get("farm",{}).get("campaign",{})
+			var stats: Dictionary=camp2.progress.get("stats",{}) if camp2.get("progress") is Dictionary else {}
+			return int(stats.get(str(cond.nome),0))>=int(cond.get("min",1))
+		"morador_conhece":
+			var mr: Dictionary=state.get("moradores",{}).get("res",{}).get(str(cond.id),{})
+			return mr.get("know",{}).has(str(cond.fato))==bool(cond.get("valor",true))
+		"relacao_min":
+			var mr2: Dictionary=state.get("moradores",{}).get("res",{}).get(str(cond.id),{})
+			return int(mr2.get("rel_player",{}).get("value",0))>=int(cond.get("min",1))
 	return false
 
 ## True when the cutscene may start now: not yet played (unless repeatable) and every condition holds.

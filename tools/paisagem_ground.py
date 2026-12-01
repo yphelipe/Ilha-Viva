@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Compositor de terreno PixelLab (lote 2). Lê as máscaras de caminho/rio do chão ORIGINAL (godot/data/ground_orig_s<N>.png, copiado na 1ª execução),
+escolhe tiles Wang pelos 4 cantos (tilesets de godot/art_pixellab/paisagem/<id>/tileset.json) e grava godot/data/ground_s<N>.png. Preserva ponte e placas
+do original. Nada é gerado aqui (0 créditos). Gradação por estação: matiz/saturação/brilho aplicados à composição final.
+Uso: python tools/paisagem_ground.py [tamanho_tile=32]"""
+import json, base64, io, sys, shutil, colorsys
+from pathlib import Path
+import numpy as np
+from PIL import Image
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "godot/art_pixellab/paisagem"
+DATA = ROOT / "godot/data"
+TS = 32
+
+def load_tileset(tid):
+    p = ART / tid / "tileset.json"
+    if not p.exists(): return None
+    d = json.loads(p.read_text()); tiles = {}
+    for tl in d["tileset"]["tiles"]:
+        c = tl["corners"]; key = "".join(c[k][0] for k in ("NW", "NE", "SW", "SE"))   # u = upper, l = lower
+        im = tl["image"]; b = im.get("base64") if isinstance(im, dict) else im
+        tiles[key] = Image.open(io.BytesIO(base64.b64decode(b))).convert("RGBA")
+    # a API chama os terrenos de "lower"/"upper", mas qual é qual na imagem varia: o terreno-base (grama) é o MAIS VERDE entre llll e uuuu
+    def greenness(im):
+        m = np.array(im.convert("RGB")).reshape(-1, 3).mean(0); return m[1] - 0.5 * (m[0] + m[2])
+    gl = "u" if greenness(tiles["uuuu"]) >= greenness(tiles["llll"]) else "l"
+    return {"tiles": tiles, "base": gl, "feat": "l" if gl == "u" else "u", "size": tiles["uuuu"].width}
+
+def classify(img):
+    a = np.array(img.convert("RGB")).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    path = (r > 170) & (g > 140) & (b < 140) & (r - b > 45)            # areia/terra clara do caminho
+    water = (b > r + 20) & (b > 90)                                      # azul do rio
+    return path, water
+
+def pick(ts, v, cx, cy):
+    """Tile cujos 4 cantos casam com os vértices (v=True: terreno 'feature' do tileset, ex.: caminho/água; False: terreno-base)."""
+    key = "".join(ts["feat"] if v[cy + dy, cx + dx] else ts["base"] for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1)))
+    return ts["tiles"].get(key)
+
+def vertices(mask, th):
+    h, w = mask.shape; nx, ny = -(-w // TS) + 1, -(-h // TS) + 1
+    v = np.zeros((ny, nx), dtype=bool)
+    for j in range(ny):
+        for i in range(nx):
+            x0, x1 = max(0, i * TS - TS // 2), min(w, i * TS + TS // 2); y0, y1 = max(0, j * TS - TS // 2), min(h, j * TS + TS // 2)
+            v[j, i] = mask[y0:y1, x0:x1].mean() > th if x1 > x0 and y1 > y0 else False
+    return v
+
+def grade(im, hue=0.0, sat=1.0, val=1.0, tint=(0, 0, 0), dirt_sat=None):
+    """Gradação: grama/água e terra recebem saturação própria (a terra mantém o calor; a grama assenta no verde-oliva do cenário)."""
+    a = np.array(im.convert("RGBA")).astype(float) / 255.0
+    rgb = a[..., :3]
+    gray = (rgb * np.array([0.299, 0.587, 0.114])).sum(-1, keepdims=True)
+    dirt = ((rgb[..., 0] >= rgb[..., 1] - 0.01) & (rgb[..., 2] < rgb[..., 0]))[..., None]
+    s = np.where(dirt, dirt_sat if dirt_sat is not None else sat, sat)
+    rgb = gray + (rgb - gray) * s
+    rgb = rgb * val + np.array(tint) / 255.0
+    a[..., :3] = np.clip(rgb, 0, 1)
+    return Image.fromarray((a * 255).astype("uint8"), "RGBA")
+
+SEASONS = {   # primavera, verão, outono, inverno: (saturação, brilho, tinta RGB somada)
+    0: dict(sat=0.62, val=0.90, tint=(-4, -2, -6), dirt_sat=0.95), 1: dict(sat=0.70, val=0.94, tint=(6, 2, -12), dirt_sat=1.0),
+    2: dict(sat=0.58, val=0.90, tint=(24, 4, -24), dirt_sat=0.9), 3: dict(sat=0.30, val=1.10, tint=(12, 18, 36))}
+
+def grade_winter(im):
+    """Inverno: neve sobre a composição de primavera (textura da grama preservada), terra com poeira de neve, água com gelo fino."""
+    a = np.array(im.convert("RGBA")).astype(float)
+    rgb = a[..., :3]
+    green = (rgb[..., 1] > rgb[..., 0] + 4) & (rgb[..., 1] >= rgb[..., 2])
+    water = (rgb[..., 2] > rgb[..., 0] + 14)
+    dirt = ~green & ~water
+    lum = (rgb * np.array([0.299, 0.587, 0.114])).sum(-1, keepdims=True)
+    snow = np.array([246.0, 250.0, 255.0]) * (0.9 + 0.1 * (lum / 255.0 - lum.mean() / 255.0) * 4.0).clip(0.82, 1.04)
+    for m, k in ((green, 0.88), (dirt, 0.58), (water, 0.40)):
+        tgt = snow if m is not water else np.array([205.0, 228.0, 240.0]) * np.ones_like(rgb)
+        rgb = np.where(m[..., None], rgb * (1 - k) + tgt * k, rgb)
+    a[..., :3] = rgb.clip(0, 255)
+    return Image.fromarray(a.astype("uint8"), "RGBA")
+
+def smooth(mask, r=5):
+    """Suaviza a máscara (média em janela) para o rio não herdar degraus; limiar 0.5 recupera a borda."""
+    from PIL import ImageFilter
+    im = Image.fromarray((mask * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(r))
+    return np.array(im) > 127
+
+def build(seasons=(0, 1, 2, 3)):
+    global TS
+    t_path = load_tileset("grama_caminho16") or load_tileset("grama_caminho")
+    t_water = load_tileset("grama_rio16") or load_tileset("grama_rio")
+    t_snow = load_tileset("neve_caminho16") or load_tileset("neve_caminho")
+    if t_path:
+        TS = t_path["size"]
+    if not t_path:
+        print("sem tileset de caminho: nada a fazer"); return
+    for s in seasons:
+        src = DATA / f"ground_s{s}.png"; orig = DATA / f"ground_orig_s{s}.png"
+        if not orig.exists():
+            if not src.exists(): continue
+            shutil.copy2(src, orig)
+        base = Image.open(orig).convert("RGBA"); w, h = base.size
+        path_m, water_m = classify(base)
+        vp, vw = vertices(path_m, 0.40), vertices(smooth(water_m), 0.45)
+        tp = t_path           # inverno: gradação sobre a composição normal (o tileset de neve gerado ficou liso demais; mantido só como registro)
+        out = Image.new("RGBA", (w, h))
+        for cy in range(-(-h // TS)):
+            for cx in range(-(-w // TS)):
+                tile = None
+                if t_water and any(vw[cy + dy, cx + dx] for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1))):
+                    tile = pick(t_water, vw, cx, cy)
+                if tile is None:
+                    tile = pick(tp, vp, cx, cy)
+                if tile is not None:
+                    out.alpha_composite(tile, (cx * TS, cy * TS))
+        out = out.crop((0, 0, w, h))
+        out = grade(out, **SEASONS[0]) if s == 3 else grade(out, **SEASONS[s])
+        if s == 3:
+            out = grade_winter(out)
+        # preserva pontes e placas do original (objetos assados no chão)
+        keep = [(468, 362, 580, 404), (672, 386, 690, 408), (754, 442, 772, 466), (938, 418, 958, 440)]
+        for bi, (x0, y0, x1, y1) in enumerate(keep):
+            crop = base.crop((x0, y0, x1, y1))
+            if bi == 0:
+                out.paste(crop, (x0, y0)); continue                 # ponte inteira
+            arr = np.array(crop); flat = arr.reshape(-1, 4)[:, :3]
+            vals, counts = np.unique(flat, axis=0, return_counts=True); mode = vals[counts.argmax()].astype(int)
+            far = (np.abs(arr[..., :3].astype(int) - mode).sum(-1) > 40)         # só os pixels da placa (não o fundo de grama)
+            arr[..., 3] = np.where(far, 255, 0).astype("uint8")
+            out.alpha_composite(Image.fromarray(arr, "RGBA"), (x0, y0))
+        out.save(src)
+        print(f"ground_s{s}.png composto de tiles PixelLab ({w}x{h})")
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1: TS = int(sys.argv[1])
+    build()

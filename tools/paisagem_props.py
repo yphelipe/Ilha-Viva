@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Vegetação PixelLab (lote 2) → atlas do jogo. Gera as variantes por estação SEM novas gerações (matiz/saturação das folhas), recorta/ancora e escreve:
+  godot/data/tree_art/tree_<tipo>_<estacao>.png + godot/data/tree_art.json   (árvores; o jogo troca a copa original quando existe)
+  godot/data/world_art/<nome>.png + atualização de world_art.json            (arbusto_<estacao>, pedra_0..2, flower_<cor>_<v>) mantendo nomes/âncoras do Decor
+Roda depois de tools/world_art.py. Estações: 0 primavera, 1 verão, 2 outono, 3 inverno."""
+import json, colorsys, hashlib
+from pathlib import Path
+import numpy as np
+from PIL import Image
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "godot/art_pixellab/paisagem"
+DATA = ROOT / "godot/data"
+
+def load(name):
+    p = ART / name / "img_00.png"
+    return Image.open(p).convert("RGBA") if p.exists() else None
+
+def trim(im):
+    bb = im.getchannel("A").getbbox()
+    return im.crop(bb) if bb else im
+
+def leafmask(a):
+    r, g, b = [a[..., i].astype(float) / 255 for i in range(3)]
+    mx, mn = np.maximum.reduce([r, g, b]), np.minimum.reduce([r, g, b])
+    s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    h = np.zeros_like(mx)
+    d = np.maximum(mx - mn, 1e-6)
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60
+    return (h > 60) & (h < 200) & (s > 0.12) & (mx > 0.12), h, s, mx
+
+def season(im, s, hue_target=None):
+    """Folhas (matiz verde-azulado) por estação; casca/tronco/pedra intactos."""
+    a = np.array(im).astype(float)
+    lm, h, sat, val = leafmask(a.astype("uint8"))
+    out = a.copy()
+    ys, xs = np.nonzero(lm)
+    for y, x in zip(ys, xs):
+        r, g, b = a[y, x, :3] / 255
+        hh, ss, vv = colorsys.rgb_to_hsv(r, g, b)
+        k = int(hashlib.md5(f"{x},{y}".encode()).hexdigest()[:2], 16) / 255.0    # variação estável por pixel (cachos de folhas)
+        if s == 0:      # primavera: verde fresco, um pouco mais claro
+            nh, ns, nv = 0.255 + (hh - 0.30) * 0.25, ss * 0.88, min(1, vv * 1.04)
+        elif s == 1:    # verão: verde profundo e saturado
+            nh, ns, nv = 0.245 + (hh - 0.30) * 0.2, min(1, ss * 1.0), vv * 0.93
+        elif s == 2:    # outono: laranja/amarelo/ocre em cachos
+            nh = 0.065 + 0.07 * k if k > 0.25 else 0.17
+            ns, nv = min(1, ss * 0.95 + 0.1), min(1, vv * 1.02)
+        else:           # inverno: copa carregada de neve
+            nh, ns, nv = 0.55, ss * 0.18, min(1, vv * 0.85 + 0.35)
+        rr, gg, bb = colorsys.hsv_to_rgb(nh % 1.0, max(0, min(1, ns)), max(0, min(1, nv)))
+        out[y, x, :3] = (rr * 255, gg * 255, bb * 255)
+    return Image.fromarray(out.astype("uint8"), "RGBA")
+
+def anchor_bottom(im):
+    return [im.width / 2.0, float(im.height - 3)]
+
+def build():
+    man_p = DATA / "world_art.json"
+    if not man_p.exists():
+        print("world_art.json ausente (rode tools/world_art.py antes)"); return
+    man = json.loads(man_p.read_text())
+    (DATA / "world_art").mkdir(exist_ok=True)
+    def put(name, im, anchor=None):
+        im.save(DATA / "world_art" / f"{name}.png")
+        man["sprites"][name] = {"file": f"world_art/{name}.png", "size": [im.width, im.height], "anchor": anchor or anchor_bottom(im)}
+    n = 0
+    # --- árvores: tipo 0 carvalho, 1 bétula, 2 pinheiro (as 3 copas do mapa)
+    trees = {}
+    (DATA / "tree_art").mkdir(exist_ok=True)
+    for t, name in enumerate(["carvalho", "betula", "pinheiro"]):
+        im = load(name)
+        if im is None: continue
+        im = trim(im)
+        for s in range(4):
+            v = season(im, s) if name != "pinheiro" or s != 2 else season(im, 1)     # pinheiro é perene: outono = verão
+            if name == "pinheiro" and s == 0: v = season(im, 1)
+            f = f"tree_art/tree_{t}_{s}.png"
+            v.save(DATA / f)
+            trees[f"{t}_{s}"] = {"file": f, "w": v.width, "h": v.height}
+            n += 1
+    (DATA / "tree_art.json").write_text(json.dumps(trees))
+    # --- arbustos por estação
+    b = load("arbusto2")
+    if b is not None:
+        b = trim(b)
+        for s in range(4):
+            put(f"bush_{s}", season(b, s)); n += 1
+    # --- pedras: 3 variantes (escala e espelho)
+    r = load("pedra2")
+    if r is not None:
+        r = trim(r)
+        for i, (sc, flip) in enumerate([(0.62, False), (0.74, True), (0.88, False)]):
+            im = r.resize((max(8, round(r.width * sc)), max(8, round(r.height * sc))), Image.NEAREST)
+            put(f"rock_{i}", im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im); n += 1
+    # --- flores: só as flores e hastes (corta a base de terra do bloco gerado), 4 cores × 2 variantes
+    f = load("flores2")
+    if f is not None:
+        f = trim(f)
+        top = f.crop((0, 0, f.width, int(f.height * 0.62)))
+        a = np.array(top)
+        for y in range(a.shape[0]):                        # haste termina em lâminas verdes (sem bloco)
+            pass
+        top = Image.fromarray(a, "RGBA")
+        def tint(im, hue_shift):
+            arr = np.array(im).astype(float)
+            for y in range(arr.shape[0]):
+                for x in range(arr.shape[1]):
+                    if arr[y, x, 3] < 128: continue
+                    rr, gg, bb = arr[y, x, :3] / 255
+                    hh, ss, vv = colorsys.rgb_to_hsv(rr, gg, bb)
+                    if ss > 0.35 and not (0.2 < hh < 0.45):     # blossoms (não-verdes): gira o matiz
+                        rr, gg, bb = colorsys.hsv_to_rgb((hh + hue_shift) % 1.0, ss, vv)
+                        arr[y, x, :3] = (rr * 255, gg * 255, bb * 255)
+            return Image.fromarray(arr.astype("uint8"), "RGBA")
+        for c, hs in enumerate([0.0, 0.55, 0.88, 0.12]):
+            base = tint(top, hs)
+            put(f"flower_{c}_0", base); put(f"flower_{c}_1", base.transpose(Image.FLIP_LEFT_RIGHT)); n += 2
+    # --- tufos, juncos, samambaia, toco (por estação)
+    for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
+        im = load(src)
+        if im is None: continue
+        im = trim(im)
+        if src == "tufo": im = im.resize((max(8, round(im.width * 0.7)), max(8, round(im.height * 0.7))), Image.NEAREST)
+        for s in range(4):
+            v = season(im, s)
+            if src == "junco": v = season(im, s if s != 2 else 1)       # juncos: verde até o outono; inverno com neve
+            if base == "tuft":
+                for k in range(variants):
+                    put(f"tuft_{s}_{k}", v if k % 2 == 0 else v.transpose(Image.FLIP_LEFT_RIGHT)); n += 1
+            elif base == "reed":
+                for k in range(variants):
+                    put(f"reed_{s}_{k}", v if k == 0 else v.transpose(Image.FLIP_LEFT_RIGHT)); n += 1
+            else:
+                put(f"fern_{s}", v); n += 1
+    toco = load("toco")
+    if toco is not None:
+        put("stump", trim(toco)); n += 1
+    man["note"] = man.get("note", "") + " | vegetação de PixelLab (lote 2) sobre os nomes do Decor: arbusto, pedra, flores; árvores em tree_art.json"
+    man_p.write_text(json.dumps(man, indent=1))
+    print("props PixelLab escritos:", n)
+
+if __name__ == "__main__":
+    build()

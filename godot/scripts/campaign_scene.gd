@@ -95,6 +95,44 @@ func broken(pos: Vector2) -> bool:
 			return true
 	return false
 
+## PixelLab exterior per state. Single-sprite buildings (coop, shed): the exterior texture changes in place. Multi-slice buildings (house, barn):
+## the 3 px slices are replaced once by ONE composite sprite (same top-left, same y-sort base), still part of the "closed" group so entering still reveals the interior.
+var composite: Dictionary={}      ## building id -> Sprite2D
+func _apply_state_sprite(id: String,path: String) -> void:
+	var tx=load(path)
+	if not tx is Texture2D:
+		return
+	var closed: Array=vale.rooms[id].closed
+	if id in ["casa","celeiro"]:
+		if not composite.has(id):
+			var org: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://art_pixellab/construcoes/%s/origem.json" % id))
+			var b: Dictionary={}
+			for e in vale.data.buildings:
+				if str(e.id)==id:
+					b=e
+			var holder: Node2D=Node2D.new()
+			holder.position=Vector2(float(b.x),float(b.y))
+			var sp: Sprite2D=Sprite2D.new()
+			sp.centered=false
+			sp.offset=Vector2(float(org.x0)-float(b.x),float(org.y0)-float(b.y))
+			holder.add_child(sp)
+			vale.actors.add_child(holder)
+			for n in closed:
+				n.queue_free()
+			closed.clear()
+			closed.append(holder)
+			composite[id]=sp
+			holder.visible=vale.active_room!=id
+		composite[id].texture=tx
+		return
+	if closed.size()>0:
+		var sp0: Sprite2D=closed[0].get_child(0) as Sprite2D
+		if sp0!=null:
+			sp0.texture=tx
+
+func work_active() -> bool:
+	return camp().work!=null or not pending.is_empty()
+
 func refresh() -> void:
 	var c: Dictionary=camp()
 	var fixed: bool=c.structures.cerca_horta.state=="reparada"
@@ -102,12 +140,16 @@ func refresh() -> void:
 		var off: bool=f.garden and not fixed and broken(f.pos)
 		f.node.visible=not off
 		f.body.get_child(0).set_deferred("disabled",off)
-	for id in ["galinheiro","deposito","celeiro"]:
+	for id in ["galinheiro","deposito","celeiro","casa"]:
 		if not vale.rooms.has(id):
 			continue
-		var col: Color=Visuais.tint(id,Visuais.look_state(c,id))
+		var vstate: String=Visuais.look_state(c,id)
+		var col: Color=Visuais.tint(id,vstate)
+		var spr_path: String=Visuais.sprite(id,vstate)
 		for n in vale.rooms[id].closed:
 			n.modulate=col
+		if spr_path!="":
+			_apply_state_sprite(id,spr_path)
 	_refresh_dressing(c)
 	var closed: bool=not c.doors.galinheiro and c.structures.galinheiro.state=="reparado"
 	door_body.get_child(0).set_deferred("disabled",not closed)
@@ -170,6 +212,8 @@ func actions_here() -> Array:
 	if c.work!=null:
 		out.append({"label":"Cancelar obra","kind":"cancel_work"})
 		return out
+	for rid in vale.residents_near(p,38.0):
+		out.append({"label":"Conversar com %s" % str(vale.resident_name(rid)),"kind":"talk","rid":rid})
 	if p.distance_to(delivery_pos)<42:
 		out.append({"label":"Receber entrega" if not c.delivered.is_empty() else "Caixa vazia","kind":"collect_delivered"})
 	if vale.active_room=="galinheiro" or p.distance_to(door_mid)<40:
@@ -225,6 +269,9 @@ func perform(a: Dictionary) -> void:
 	# Animated actions: the clip starts now and the effect is applied at the contact instant (hoe hits soil before it changes).
 	if not pending.is_empty():
 		return
+	if str(a.kind)=="talk":
+		vale.talk_to(str(a.rid))
+		return
 	if str(a.kind) in ["plant","harvest","wood","water","eggs","trough"]:
 		var info: Dictionary=_clip_info(str(a.kind))
 		if not info.is_empty() and vale.hero.call("play_action",info.clip,info.dur):
@@ -239,6 +286,8 @@ func _clip_info(kind: String) -> Dictionary:
 		return {}
 	var reg: Dictionary=acoes.acoes[id]
 	var clip: String=str(reg.clip_novo) if vale.hero_mode()=="bases" else str(reg.clip_antigo)
+	if (clip=="" or not vale.hero.call("has_action",clip)) and vale.hero_mode()=="bases":
+		clip=str(reg.get("clip_reserva",""))        # the active body lacks the tool clip: generic pick-up instead (never another art style)
 	if clip=="" or not vale.hero.call("has_action",clip):
 		missing_clips[id]=int(missing_clips.get(id,0))+1
 		return {}
@@ -246,6 +295,8 @@ func _clip_info(kind: String) -> Dictionary:
 	return {"id":id,"clip":clip,"dur":dur,"impact":float(reg.get("impacto",0.55))}
 
 func _perform_now(a: Dictionary) -> void:
+	if str(a.kind) in ["door","collect_delivered"]:
+		vale.sfx_for_action(str(a.kind))
 	var sim=vale.sim
 	var r: Dictionary={"ok":false,"message":""}
 	match a.kind:
@@ -325,6 +376,7 @@ func process_work(delta: float) -> void:
 		pending.t+=delta
 		if not pending.fired and pending.t>=pending.impact:
 			pending.fired=true
+			vale.sfx_for_action(str(pending.a.kind))
 			_perform_now(pending.a)
 		if pending.t>=pending.dur:
 			pending={}

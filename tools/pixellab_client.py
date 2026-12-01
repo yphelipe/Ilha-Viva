@@ -126,6 +126,8 @@ def paid(entry_id, category, phase, estimate, path, body, note="", poll=True):
                   "animation_group_id": resp.get("animation_group_id")}
     elif poll and job:
         result = wait_job(job)
+    import time as _t
+    _t.sleep(8)   # o saldo atualiza com atraso depois do job (cobrança tardia observada no M07)
     after, _, _ = balance()
     final = (result or {}).get("status", "completed")
     ok = str(final).lower() in ("completed", "complete", "done", "succeeded")

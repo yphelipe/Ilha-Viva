@@ -15,12 +15,27 @@ func _fake_state(day: int=0) -> Dictionary:
 func _init() -> void:
 	# 1. shipped data is valid; every cutscene is skippable and bounded
 	var dd: Dictionary=Cutscenes.defs()
-	var pts=["inicio","casa","casa_porta","galinheiro","galinheiro_porta","deposito","celeiro","horta"]
+	var pts=["inicio","casa","casa_porta","galinheiro","galinheiro_porta","deposito","celeiro","horta","perto_heroi","helena","tobias","clara","r3"]
 	var errs: Array=Cutscenes.validate_defs(dd,pts)
 	check(errs.is_empty(),"dados inválidos: "+str(errs))
 	check(Cutscenes.ids().has("chegada_propriedade"),"cutscene piloto ausente")
 	var dur: float=Cutscenes.duration_of("chegada_propriedade")
 	check(dur>20.0 and dur<75.0,"duração da cutscene piloto fora da faixa: %.1f s" % dur)
+	for cid in Cutscenes.ids():
+		check(Cutscenes.duration_of(cid)<90.0,"%s longa demais (%.0f s)" % [cid,Cutscenes.duration_of(cid)])
+	# 1b. M08 narrative cutscenes: conditions use real state (stat / resident knowledge) and sequences stay ordered
+	var sn: Dictionary=_fake_state(1)
+	Cutscenes.complete(sn,"chegada_propriedade",false)
+	var cn: Dictionary=Cutscenes.ctx_from_state(sn)
+	check(not Cutscenes.eligible(sn,"primeira_colheita_cena",cn),"colheita só depois da primeira colheita")
+	sn.farm.campaign.progress["stats"]={"harvested":1}
+	check(Cutscenes.eligible(sn,"primeira_colheita_cena",cn) or cn.hour<7.0,"colheita liberada com a estatística (se dentro do horário)")
+	check(not Cutscenes.eligible(sn,"visita_de_helena",cn),"visita de Helena exige que ela saiba da horta")
+	sn["moradores"]={"v":1,"res":{"helena":{"know":{"horta_plantada":{"dia":1,"fonte":"obs"}},"rel_player":{"value":0}}}}
+	cn.hour=10.0
+	check(Cutscenes.eligible(sn,"visita_de_helena",cn),"visita de Helena depois de ela ter visto a horta")
+	check(Cutscenes.cond_ok(sn,{"tipo":"relacao_min","id":"helena","min":0},cn) and not Cutscenes.cond_ok(sn,{"tipo":"relacao_min","id":"helena","min":3},cn),"condição de relação")
+	check(Cutscenes.next_auto(sn,cn)=="visita_de_helena","prioridade: a visita vem antes da cena de colheita (70 > 60)")
 	# 2. validation rejects bad data
 	var bad={"cutscenes":{"x":{"titulo":"x","pulavel":true,"passos":[{"tipo":"voar"},{"tipo":"camera","dur":1},{"tipo":"expressao","ator":"heroi","nome":"nada"}]}}}
 	var be: Array=Cutscenes.validate_defs(bad,pts)

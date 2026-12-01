@@ -1,0 +1,129 @@
+extends Node2D
+## M08 resident visual node. Position/activity come from the pure model (sim/moradores.gd); this node only draws: it reuses the animated protagonist bodies
+## with the resident's own appearance profile and hat (TEMPORARY ART, labelled as such). It smooths toward the model position and animates by travelled distance.
+const Mor=preload("res://scripts/sim/moradores.gd")
+var vale
+var rid: String=""
+var data: Dictionary={}
+var body: Dictionary={}
+var frames: Dictionary={}
+var sprite: Sprite2D
+var hat_sprite: Sprite2D
+var name_label: Label
+var dir: String="down"
+var phase: float=0.0
+var moving: bool=false
+var hat: Dictionary={}
+var cur_frame_id: String=""
+var visual_pos: Vector2=Vector2.ZERO
+var stop_timer: float=0.0
+const HAT_DIR={"down":"south","up":"north","left":"west","right":"east"}
+
+func setup(v,id: String) -> void:
+	vale=v
+	rid=id
+	data=Mor.defs().moradores[id]
+	name=id
+	var prof: Dictionary=vale.Appearance.from_preset(str(data.preset),str(data.conjunto))
+	prof.hat_id=str(data.chapeu)
+	prof.hair_palette_id=str(data.cabelo_paleta)
+	prof.hair_id="cabelo_base"
+	var key: String=str(data.corpo)
+	body=vale._hero_anim().bodies[key]
+	var tint: Dictionary=vale.tint_frames_for_body(prof,key)
+	for fid in body.images:
+		frames[fid]=tint[fid] if tint.has(fid) else vale._texture_res("res://data/"+body.images[fid])
+	hat=vale.hat_pack_for_body(prof,key)
+	sprite=Sprite2D.new()
+	sprite.centered=false
+	add_child(sprite)
+	hat_sprite=Sprite2D.new()
+	hat_sprite.centered=false
+	hat_sprite.visible=false
+	add_child(hat_sprite)
+	name_label=Label.new()
+	name_label.text="%s\n[arte temporária]" % str(data.nome)
+	name_label.add_theme_font_size_override("font_size",8)
+	name_label.add_theme_color_override("font_color",Color(1,0.95,0.7))
+	name_label.add_theme_color_override("font_outline_color",Color(0,0,0))
+	name_label.add_theme_constant_override("outline_size",3)
+	name_label.position=Vector2(-30,-62)
+	name_label.visible=false
+	add_child(name_label)
+	var r: Dictionary=Mor.ensure(vale.sim.state).res[id]
+	visual_pos=r.pos
+	position=r.pos.round()
+	_frame("idle",0)
+
+func _frame(act: String,idx: int) -> void:
+	if not body.atlas.has(act) or not body.atlas[act].has(dir):
+		act="idle"
+	var seq: Array=body.atlas[act][dir]
+	var f: Dictionary=seq[posmod(idx,seq.size())]
+	if not frames.has(f.id):
+		return
+	sprite.texture=frames[f.id]
+	cur_frame_id=str(f.id)
+	var sc: float=float(f.get("s",1.0))
+	sprite.scale=Vector2(-sc if f.mirror else sc,sc)
+	sprite.offset=Vector2(-(f.w-f.ax if f.mirror else f.ax),-f.ay)
+	hat_sprite.visible=false
+	if not hat.is_empty():
+		var vk: String=str(HAT_DIR.get(dir,"south"))
+		if hat.tex.has(vk) and hat.pos.has(cur_frame_id):
+			hat_sprite.texture=hat.tex[vk]
+			hat_sprite.position=hat.pos[cur_frame_id]
+			hat_sprite.visible=true
+
+func _process(delta: float) -> void:
+	if vale==null or vale.sim==null:
+		return
+	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
+	visible=bool(r.on_map)
+	if not visible:
+		visual_pos=r.pos
+		return
+	var before: Vector2=visual_pos
+	visual_pos=visual_pos.lerp(r.pos,minf(1.0,delta*6.0))
+	if visual_pos.distance_to(r.pos)>200.0:
+		visual_pos=r.pos        # first appearance / LOD jump: show the real position (no gliding across the map)
+	position=visual_pos.round()
+	var travel: float=before.distance_to(visual_pos)
+	if travel>0.05:
+		stop_timer=0.0
+		var d: Vector2=visual_pos-before
+		if absf(d.x)>absf(d.y)*1.15:
+			dir="right" if d.x>0 else "left"
+		elif absf(d.y)>absf(d.x)*1.15:
+			dir="down" if d.y>0 else "up"
+		var seq: Array=body.atlas["walk"][dir]
+		var cyc: float=float(seq[0].get("cyc",24.0))
+		phase=fposmod(phase+travel/cyc,1.0)
+		_frame("walk",load("res://scripts/player.gd").frame_at(seq,phase))
+	else:
+		stop_timer+=delta
+		if stop_timer>0.12:
+			phase=0.0
+			_frame("idle",0)
+	var near: bool=vale.hero!=null and vale.hero.position.distance_to(position)<75.0
+	name_label.visible=near
+
+## Cutscene control: animate a resident that the cutscene moves (walk cycle by travelled distance) or face a direction.
+func drive(travel: float,ndir: String) -> void:
+	dir=ndir
+	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
+	visual_pos=r.pos
+	position=r.pos.round()
+	visible=true
+	if travel>0.01:
+		var seq: Array=body.atlas["walk"][dir]
+		phase=fposmod(phase+travel/float(seq[0].get("cyc",24.0)),1.0)
+		_frame("walk",load("res://scripts/player.gd").frame_at(seq,phase))
+	else:
+		_frame("idle",0)
+
+func snap() -> void:
+	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
+	visual_pos=r.pos
+	position=r.pos.round()
+	visible=r.on_map

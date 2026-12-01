@@ -20,6 +20,12 @@ SRC = {   # (ação, direção) -> subpasta
              ("run", "east"): "masc_run8", ("run", "south"): "masc_run8", ("run", "north"): "masc_run8", ("pickup", "east"): "masc_pickup"},
     "fem": {("walk", "east"): "fem_walk8", ("walk", "south"): "fem_walk8", ("walk", "north"): "fem_walk8",
             ("run", "east"): "fem_run8", ("run", "south"): "fem_run8", ("run", "north"): "fem_run8", ("pickup", "east"): "fem_pickup"}}
+TOOLS = ["enxada", "machado", "foice", "regador"]   # clipes do lote 2 (animação v3 por texto; 1 geração por direção, oeste espelhado)
+for _sex in SRC:
+    for _tool in TOOLS:
+        for _d in ("east", "south", "north"):
+            if (ART / f"{_sex}_tool_{_tool}_v1" / f"{_d}_00.png").exists():
+                SRC[_sex][(_tool, _d)] = f"{_sex}_tool_{_tool}_v1"
 DIRMAP = {"down": "south", "left": "west", "right": "east", "up": "north"}
 CYC_FILE = ROOT / "godot/design/heroi_ciclos_m06.json"
 CYCLES = json.loads(CYC_FILE.read_text())["corpos"] if CYC_FILE.exists() else {}
@@ -58,12 +64,12 @@ def _fill_dark_interior(a, passes=4):
     return a
 
 
-def clean_anim(im):
+def clean_anim(im, shadow=True):
     a = np.array(im.convert("RGBA"))
     a[a[..., 3] < 200, 3] = 0              # sombras/halos semitransparentes
-    # sombra de chão assada no template: cinza dessaturado nas últimas linhas da figura
+    # sombra de chão assada no template: cinza dessaturado nas últimas linhas da figura (clipes de ferramenta: o aço fica)
     ys, xs = np.nonzero(a[..., 3] > 127)
-    if len(ys):
+    if len(ys) and shadow:
         bot = ys.max()
         for y in range(max(0, bot - 5), bot + 1):
             for x in range(a.shape[1]):
@@ -89,9 +95,10 @@ def build():
         raw = {}
         for (act, d), sub in srcs.items():
             fs = sorted((ART / sub).glob(f"{d}_*.png"))
-            raw[(act, d)] = [clean_anim(Image.open(f)) for f in fs]
+            raw[(act, d)] = [clean_anim(Image.open(f), shadow=act not in TOOLS) for f in fs]
         # espelho do leste para oeste
-        for act in ("walk", "run", "pickup"):
+        tool_acts = [a for a in TOOLS if (a, "east") in raw]
+        for act in ["walk", "run", "pickup"] + tool_acts:
             raw[(act, "west")] = [im.transpose(Image.FLIP_LEFT_RIGHT) for im in raw[(act, "east")]]
         hs = sorted(bs.fig_height(im) for im in raw[("walk", "east")])
         scale = round(bs.TARGET_H / hs[len(hs) // 2], 4)
@@ -99,16 +106,25 @@ def build():
         for (act, d), sub in srcs.items():
             pal_files += sorted((ART / sub).glob(f"{d}_*.png"))[:4]
         pal = post._palette(pal_files[:24] + [ART / f"base_{sex}_a" / f"{d}.png" for d in ("south", "east", "north", "west")], 48)
-        small = {k: [post._shrink(im, scale, pal) for im in v] for k, v in raw.items()}
-        allims = [im for v in small.values() for im in v]
+        # cores novas das ferramentas (aço, cabo, água) entram na paleta sem tocar nas cores do corpo: ficam fora do mapa de materiais (não recoloridas)
+        tool_files = [f for (act, d), sub in srcs.items() if act in TOOLS for f in sorted((ART / sub).glob(f"{d}_*.png"))]
+        pal_t = list(pal)
+        if tool_files:
+            for c in post._palette(tool_files, 80):
+                if min(sum((a - b) ** 2 for a, b in zip(c, q)) for q in pal) > 13 ** 2:
+                    pal_t.append(c)
+        small = {k: [post._shrink(im, scale, pal_t if k[0] in TOOLS else pal) for im in v] for k, v in raw.items()}
+        allims = [im for k, v in small.items() if k[0] not in TOOLS for im in v]
         cmap = bs.color_materials(allims)
-        atlas, images, masks, feet_data, pairs = {"walk": {}, "run": {}, "idle": {}, "pickup": {}}, {}, {}, {}, []
+        atlas, images, masks, feet_data, pairs = {"walk": {}, "run": {}, "idle": {}, "pickup": {}, **{a: {} for a in TOOLS if (a, "east") in raw}}, {}, {}, {}, []
         floors = {}
+        torso = {}
         for (act, d), ims in small.items():
-            floors[d] = max([floors.get(d, 0)] + [im.getchannel("A").getbbox()[3] for im in ims])
+            if act not in TOOLS:
+                floors[d] = max([floors.get(d, 0)] + [im.getchannel("A").getbbox()[3] for im in ims])
         for (act, d), ims in small.items():
             key = {"south": "down", "west": "left", "east": "right", "north": "up"}[d]
-            floor = floors[d]
+            floor = floors[d] if act not in TOOLS else ims[0].getchannel("A").getbbox()[3]   # ferramentas: pé = base do 1º quadro (figura em pé)
             seq = []
             for i, im in enumerate(ims):
                 fid = f"ha_{sex}_{act}_{d}_{i:02}"
@@ -120,6 +136,10 @@ def build():
                         if a[y, x, 3] > 127:
                             mk[y, x] = cmap.get(tuple(int(v) for v in a[y, x, :3]), 0)
                 ys_, xs_ = np.nonzero(a[..., 3] > 127)
+                if act in TOOLS:
+                    ys_, xs_ = np.nonzero(mk > 0)        # extensão só do corpo (a ferramenta não conta nas regras por posição)
+                    if len(ys_) == 0:
+                        ys_, xs_ = np.nonzero(a[..., 3] > 127)
                 top_, bot_ = ys_.min(), ys_.max()
                 for y in range(a.shape[0]):
                     yr = (y - top_) / max(bot_ - top_, 1)
@@ -133,6 +153,40 @@ def build():
                                 mk[y, x] = 5          # marrom da calça/saia votado como cabelo: cabelo só existe na região da cabeça (e trança)
                             elif yr < 0.22 and mk[y, x] == 5:
                                 mk[y, x] = 2
+                if act in TOOLS:
+                    # calça/botas só existem na faixa horizontal das pernas (linhas baixas da figura): cabo/lâmina esticados para o lado não são calça
+                    low = [x for y in range(a.shape[0]) for x in range(a.shape[1]) if mk[y, x] in (5, 6) and (y - top_) / max(bot_ - top_, 1) > 0.80]
+                    if low:
+                        lo_x, hi_x = min(low) - 3, max(low) + 3
+                        for y in range(a.shape[0]):
+                            for x in range(a.shape[1]):
+                                if mk[y, x] in (5, 6) and not (lo_x <= x <= hi_x):
+                                    mk[y, x] = 0
+                if act in TOOLS:
+                    # regador: a lata tem o azul da jaqueta; jaqueta fora da faixa do tronco (quadro 0 da mesma direção) é a lata, não roupa
+                    if i == 0:
+                        xs3 = [x for y in range(a.shape[0]) for x in range(a.shape[1]) if mk[y, x] == 3]
+                        torso[(act, d)] = (min(xs3), max(xs3)) if xs3 else None
+                    elif act == "regador" and torso.get((act, d)):
+                        tx0, tx1 = torso[(act, d)]
+                        for y in range(a.shape[0]):
+                            for x in range(a.shape[1]):
+                                if mk[y, x] == 3 and not (tx0 - 5 <= x <= tx1 + 5):
+                                    mk[y, x] = 0
+                    gr = (a[..., 1].astype(int) > a[..., 0].astype(int) + 15) & (a[..., 1].astype(int) > a[..., 2].astype(int) + 10)
+                    mk[gr] = 0                           # capim/folhas cortados não são roupa
+                    # cabo fino da ferramenta com a cor da calça: abertura morfológica 3x3 mantém só massas (pernas), o cabo vira "sem material"
+                    for mid in (2, 5, 6):
+                        m_ = (mk == mid)
+                        er = m_.copy()
+                        for dy in (-1, 0, 1):
+                            for dx in (-1, 0, 1):
+                                er &= np.roll(np.roll(m_, dy, 0), dx, 1)
+                        op = er.copy()
+                        for dy in (-1, 0, 1):
+                            for dx in (-1, 0, 1):
+                                op |= np.roll(np.roll(er, dy, 0), dx, 1) & m_
+                        mk[m_ & ~op] = 0
                 mk = am._despeckle(mk, a[..., 3] > 127, passes=2)
                 Image.fromarray((mk * 40).astype("uint8"), "L").save(dest / f"mask_{fid}.png")
                 images[fid] = f"hero_anim_{sex}/{fid}.png"

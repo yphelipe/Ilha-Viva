@@ -31,6 +31,8 @@ var running: bool = false
 var frozen: bool = false
 var cinematic: bool = false      # a cutscene drives position/visuals: the physics step does nothing
 var speed_scale: float = 1.0
+signal stepped(run: bool)             # a foot touched the ground (walk/run frames 0 and 4): footstep sound hook
+var last_step_idx: int = -1
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING

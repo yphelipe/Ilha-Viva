@@ -1,13 +1,15 @@
 {
  "schema": 1,
- "balance_generations": 1878.0,
+ "balance_generations": 1829.0,
  "plan_total": 2000.0,
- "pilot_spent": 122.0,
+ "pilot_spent": 171.0,
  "by_category": {
   "fauna": 62.0,
-  "buildings": 3.0,
+  "buildings": 11.0,
   "furniture_objects": 6.0,
-  "characters": 51.0
+  "characters": 51.0,
+  "tool_animations": 24.0,
+  "terrain_flora": 17.0
  },
  "failed_requests": [
   "fox_char_v1",
@@ -17,7 +19,9 @@
   "fox_walk8_v2",
   "cow_idle_v1",
   "anim_masc_sleep",
-  "anim_fem_sleep"
+  "anim_fem_sleep",
+  "paisagem_flores_amarelas_422_tamanho",
+  "paisagem_pedra_a_422_tamanho"
  ],
  "pilot_approved": false,
  "assets": [

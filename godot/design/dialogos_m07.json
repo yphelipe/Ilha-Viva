@@ -1,0 +1,692 @@
+{
+ "schema": 1,
+ "nota": "Diálogos contextuais (M08). cond: clima/estacao/hora/rel_min/talks_min/talks_max/sabe (todos os fatos conhecidos)/nao_sabe_algum/cooldown (dias). {fonte} é preenchido com 'Eu vi que' ou 'Ouvi de <morador> que' conforme a origem real do conhecimento.",
+ "linhas": [
+  {
+   "id": "h_primeira",
+   "res": "helena",
+   "texto": "Então é você quem comprou o sítio dos Amieiro! Sou a Helena, da venda do cruzamento. Passe aqui quando precisar de semente ou de uma conversa.",
+   "peso": 5,
+   "cond": {
+    "talks_max": 0
+   }
+  },
+  {
+   "id": "h_chuva",
+   "res": "helena",
+   "texto": "Com essa chuva ninguém aparece na venda. Pelo menos a terra bebe. Você tem cisterna funcionando?",
+   "peso": 2,
+   "cond": {
+    "clima": [
+     "chuva"
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_neve",
+   "res": "helena",
+   "texto": "Neve no vale... Meu pai dizia que ela cobre os erros do ano. Cuidado com os canos.",
+   "peso": 2,
+   "cond": {
+    "clima": [
+     "neve"
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_manha",
+   "res": "helena",
+   "texto": "Café fresco e pão de milho, só falta a clientela. Dormiu bem na casa velha?",
+   "peso": 1.2,
+   "cond": {
+    "hora": [
+     6.5,
+     10.0
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_tarde",
+   "res": "helena",
+   "texto": "A tarde aqui na venda é de contar prosa. Quando você fecha o dia na horta, passe por aqui.",
+   "peso": 1,
+   "cond": {
+    "hora": [
+     14.0,
+     18.0
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_primavera",
+   "res": "helena",
+   "texto": "Primavera é quando todo mundo acha que sabe plantar. A terra ensina rápido, você vai ver.",
+   "peso": 1.2,
+   "cond": {
+    "estacao": [
+     0
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_verao",
+   "res": "helena",
+   "texto": "Calor desse jeito pede sombra e água. Não esqueça de regar cedo, antes do sol alto.",
+   "peso": 1.2,
+   "cond": {
+    "estacao": [
+     1
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_outono",
+   "res": "helena",
+   "texto": "No outono a gente guarda o que deu e se prepara pro frio. É meu tempo preferido.",
+   "peso": 1.2,
+   "cond": {
+    "estacao": [
+     2
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_inverno",
+   "res": "helena",
+   "texto": "Inverno é de ficar perto do fogão. Se o depósito estiver em ordem, o que você guardou dura mais.",
+   "peso": 1.2,
+   "cond": {
+    "estacao": [
+     3
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_f_galinheiro",
+   "res": "helena",
+   "texto": "{fonte} o galinheiro foi reformado. Fico feliz: tem um som de galinha que a gente só percebe quando falta.",
+   "peso": 4,
+   "cond": {
+    "sabe": [
+     "galinheiro_reformado"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "h_f_galinhas",
+   "res": "helena",
+   "texto": "{fonte} já tem galinha por lá. Se sobrar ovo, eu compro. Venda sem ovo fica sem graça.",
+   "peso": 3,
+   "cond": {
+    "sabe": [
+     "tem_galinhas"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "h_f_colheita",
+   "res": "helena",
+   "texto": "{fonte} a primeira colheita saiu. A primeira é a que a gente nunca esquece, guarde um pouco só para olhar.",
+   "peso": 4,
+   "cond": {
+    "sabe": [
+     "primeira_colheita"
+    ],
+    "talks_min": 1,
+    "cooldown": 8
+   }
+  },
+  {
+   "id": "h_f_cerca",
+   "res": "helena",
+   "texto": "{fonte} a cerca da horta foi refeita. Cerca boa é meio caminho andado contra coelho.",
+   "peso": 2,
+   "cond": {
+    "sabe": [
+     "cerca_reformada"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "h_f_casa",
+   "res": "helena",
+   "texto": "{fonte} a casa voltou a ter gente dormindo. Aquela casa precisava de alguém, e acho que você precisava dela.",
+   "peso": 4,
+   "cond": {
+    "sabe": [
+     "casa_habitada"
+    ],
+    "talks_min": 1,
+    "cooldown": 8
+   }
+  },
+  {
+   "id": "h_nsabe",
+   "res": "helena",
+   "texto": "Ainda não passei por aí nesses dias. Me conte o que anda mudando no sítio.",
+   "peso": 1.5,
+   "cond": {
+    "nao_sabe_algum": [
+     "galinheiro_reformado",
+     "horta_plantada"
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_amiga",
+   "res": "helena",
+   "texto": "Você já faz parte do vale, sabia? Não é só a venda. As pessoas perguntam por você.",
+   "peso": 3,
+   "cond": {
+    "rel_min": 6,
+    "talks_min": 3,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "t_primeira",
+   "res": "tobias",
+   "texto": "Tobias. Carpinteiro. Se precisar de madeira ou de conselho de obra, estou no celeiro. Conselho custa pouco.",
+   "peso": 5,
+   "cond": {
+    "talks_max": 0
+   }
+  },
+  {
+   "id": "t_chuva",
+   "res": "tobias",
+   "texto": "Chuva molha a madeira e a pressa. Obra boa espera o tempo bom.",
+   "peso": 2,
+   "cond": {
+    "clima": [
+     "chuva"
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "t_manha",
+   "res": "tobias",
+   "texto": "Cedo é a melhor hora de medir. Antes de a madeira esquentar.",
+   "peso": 1.2,
+   "cond": {
+    "hora": [
+     6.5,
+     10.0
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "t_inverno",
+   "res": "tobias",
+   "texto": "No frio a madeira trabalha. Deixe folga nas juntas, ou ela te cobra na primavera.",
+   "peso": 1.5,
+   "cond": {
+    "estacao": [
+     3
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "t_verao",
+   "res": "tobias",
+   "texto": "Verão racha o que foi mal seco. Se for reformar, use madeira curada.",
+   "peso": 1.5,
+   "cond": {
+    "estacao": [
+     1
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "t_f_galinheiro",
+   "res": "tobias",
+   "texto": "{fonte} o galinheiro foi reformado. Se foi você sozinho, bom serviço. A trave do canto aguenta.",
+   "peso": 4,
+   "cond": {
+    "sabe": [
+     "galinheiro_reformado"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "t_f_deposito",
+   "res": "tobias",
+   "texto": "{fonte} o depósito foi consertado. Telhado primeiro, sempre. Quase ninguém faz nessa ordem.",
+   "peso": 4,
+   "cond": {
+    "sabe": [
+     "deposito_reformado"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "t_f_cerca",
+   "res": "tobias",
+   "texto": "{fonte} a cerca está de pé de novo. Estaca enterrada fundo, espero.",
+   "peso": 2,
+   "cond": {
+    "sabe": [
+     "cerca_reformada"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "t_nsabe",
+   "res": "tobias",
+   "texto": "Não olhei suas obras ainda. Não opino sobre o que não vi.",
+   "peso": 1.5,
+   "cond": {
+    "nao_sabe_algum": [
+     "galinheiro_reformado",
+     "deposito_reformado"
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "t_amigo",
+   "res": "tobias",
+   "texto": "Meu pai dizia que se conhece um vizinho pela cerca. A sua está ficando boa.",
+   "peso": 3,
+   "cond": {
+    "rel_min": 6,
+    "talks_min": 3,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "t_vidro",
+   "res": "tobias",
+   "texto": "Faz tempo que ninguém mora naquela casa. Eu consertava o telhado dela quando eu era moço. Bom ver luz acesa.",
+   "peso": 3,
+   "cond": {
+    "sabe": [
+     "casa_habitada"
+    ],
+    "talks_min": 2,
+    "cooldown": 12
+   }
+  },
+  {
+   "id": "c_primeira",
+   "res": "clara",
+   "texto": "Clara Whitfield, veterinária. Rodo o vale vendo os bichos. Quando comprar animal, me chame antes: olho dente, pata e bico.",
+   "peso": 5,
+   "cond": {
+    "talks_max": 0
+   }
+  },
+  {
+   "id": "c_chuva",
+   "res": "clara",
+   "texto": "Chuva mexe com os animais. Galinha encharcada pega friagem. Cuide do abrigo.",
+   "peso": 2,
+   "cond": {
+    "clima": [
+     "chuva"
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "c_f_raposa",
+   "res": "clara",
+   "texto": "{fonte} uma raposa anda rondando. Não é maldade, é fome. Galinheiro fechado à noite resolve quase tudo, sem precisar machucar ninguém.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "raposa_rondando"
+    ],
+    "talks_min": 1,
+    "cooldown": 7
+   }
+  },
+  {
+   "id": "c_f_galinhas",
+   "res": "clara",
+   "texto": "{fonte} já tem galinhas por lá. Água limpa, grão, sombra. O resto elas resolvem.",
+   "peso": 3,
+   "cond": {
+    "sabe": [
+     "tem_galinhas"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "c_f_galinheiro",
+   "res": "clara",
+   "texto": "{fonte} o galinheiro foi refeito. Ótimo. Ventilação alta e porta que fecha, é o que importa.",
+   "peso": 3,
+   "cond": {
+    "sabe": [
+     "galinheiro_reformado"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "c_verao",
+   "res": "clara",
+   "texto": "Calor forte: sombra e água para todo mundo. Ave com bico aberto está pedindo socorro.",
+   "peso": 1.5,
+   "cond": {
+    "estacao": [
+     1
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "c_inverno",
+   "res": "clara",
+   "texto": "Frio forte: palha seca no abrigo e nada de corrente de ar. Animal saudável aguenta quase tudo.",
+   "peso": 1.5,
+   "cond": {
+    "estacao": [
+     3
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "c_nsabe",
+   "res": "clara",
+   "texto": "Passo por aqui de vez em quando. Se tiver bicho doente, deixe um recado na venda da Helena.",
+   "peso": 1.5,
+   "cond": {
+    "nao_sabe_algum": [
+     "tem_galinhas"
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "c_amiga",
+   "res": "clara",
+   "texto": "Gosto de passar por aqui. Dá para ver o sítio voltando à vida, bicho e gente.",
+   "peso": 3,
+   "cond": {
+    "rel_min": 6,
+    "talks_min": 3,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "g_ola",
+   "res": "*",
+   "texto": "Bom dia. O vale acorda cedo, e quem planta também.",
+   "peso": 1,
+   "cond": {
+    "hora": [
+     5.5,
+     11.0
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "g_noite",
+   "res": "*",
+   "texto": "Já está escurecendo. É melhor recolher as coisas e acender uma luz.",
+   "peso": 1,
+   "cond": {
+    "hora": [
+     18.5,
+     24.0
+    ],
+    "talks_min": 1
+   }
+  },
+  {
+   "id": "h_vale",
+   "res": "helena",
+   "texto": "O vale se chama Amieiro por causa das árvores da beira do córrego. Antigamente a venda era só uma mesa embaixo de uma delas.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "h_pergunta",
+   "res": "helena",
+   "texto": "O que você pretende plantar primeiro? Aqui todo mundo tem uma opinião, e a minha é: comece pequeno e teimoso.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 12
+   }
+  },
+  {
+   "id": "h_comida",
+   "res": "helena",
+   "texto": "Se um dia sobrar abóbora, faço um doce que a minha avó chamava de 'remédio de inverno'. Funciona pra tristeza também.",
+   "peso": 1,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "h_ofício",
+   "res": "helena",
+   "texto": "Vender é ouvir. Metade do que passa pela venda não é compra, é gente querendo contar o dia.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 2,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "h_casa",
+   "res": "helena",
+   "texto": "Aquela casa velha rangia quando ventava. Dizem que o vento passava a noite inteira contando os moradores antigos.",
+   "peso": 1,
+   "cond": {
+    "talks_min": 2,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "h_saudade",
+   "res": "helena",
+   "texto": "Meu marido plantava milho ali na baixada. Faz tempo. Às vezes a gente cuida de uma terra pra cuidar de uma lembrança.",
+   "peso": 1.5,
+   "cond": {
+    "talks_min": 3,
+    "rel_min": 3,
+    "cooldown": 20
+   }
+  },
+  {
+   "id": "t_vale",
+   "res": "tobias",
+   "texto": "O telhado aguenta chuva, vento e preguiça. Só não aguenta descuido. Isso vale pra casa e pra gente.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "t_ferramenta",
+   "res": "tobias",
+   "texto": "Ferramenta boa dura uma vida. Cuide do cabo, afie a lâmina, e ela cuida de você.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 12
+   }
+  },
+  {
+   "id": "t_madeira",
+   "res": "tobias",
+   "texto": "Cada madeira tem seu tempo: o carvalho é lento, o pinho é apressado. Gente também.",
+   "peso": 1,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "t_silencio",
+   "res": "tobias",
+   "texto": "Falo pouco. Mas escuto o telhado, o vento e o que o vizinho não diz. Dá pra aprender muito assim.",
+   "peso": 1,
+   "cond": {
+    "talks_min": 2,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "t_pai",
+   "res": "tobias",
+   "texto": "Meu pai construiu metade das cercas daqui. Quando passo por uma que ainda está de pé, cumprimento.",
+   "peso": 1.5,
+   "cond": {
+    "talks_min": 3,
+    "rel_min": 3,
+    "cooldown": 20
+   }
+  },
+  {
+   "id": "t_pergunta",
+   "res": "tobias",
+   "texto": "Já pensou onde vai ficar o poço, ou a cisterna maior? Obra boa começa na água.",
+   "peso": 1,
+   "cond": {
+    "talks_min": 2,
+    "cooldown": 12
+   }
+  },
+  {
+   "id": "c_vale",
+   "res": "clara",
+   "texto": "Esse vale tem de tudo: raposa, coelho, esquilo, cardeal. Se o equilíbrio está bom, ninguém passa fome demais nem sobra demais.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "c_curiosidade",
+   "res": "clara",
+   "texto": "Sabia que galinha reconhece dezenas de rostos? Ela aprende quem traz comida e quem assusta.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "c_observar",
+   "res": "clara",
+   "texto": "Eu anoto tudo num caderno: onde vi a raposa, quando a corujinha canta. O vale conta histórias se a gente anota.",
+   "peso": 1,
+   "cond": {
+    "talks_min": 2,
+    "cooldown": 15
+   }
+  },
+  {
+   "id": "c_coelho",
+   "res": "clara",
+   "texto": "Coelho em horta é negociação, não guerra. Cerca baixa, cenoura pra ele de um lado, e você planta do outro.",
+   "peso": 1.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 12
+   }
+  },
+  {
+   "id": "c_sonho",
+   "res": "clara",
+   "texto": "Um dia quero montar uma clínica aqui no vale, pra ninguém precisar ir até a cidade. Por enquanto sou só uma bolsa e uma bicicleta.",
+   "peso": 1.5,
+   "cond": {
+    "talks_min": 3,
+    "rel_min": 3,
+    "cooldown": 20
+   }
+  },
+  {
+   "id": "c_pergunta",
+   "res": "clara",
+   "texto": "Pretende criar o quê além de galinha? Vaca dá trabalho, mas é companhia. Me avise antes de comprar.",
+   "peso": 1,
+   "cond": {
+    "talks_min": 2,
+    "cooldown": 12
+   }
+  },
+  {
+   "id": "fb1",
+   "res": "*",
+   "texto": "Bom te ver por aqui.",
+   "peso": 0.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 1
+   }
+  },
+  {
+   "id": "fb2",
+   "res": "*",
+   "texto": "O dia rende mais com um pouco de conversa.",
+   "peso": 0.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 1
+   }
+  },
+  {
+   "id": "fb3",
+   "res": "*",
+   "texto": "Se precisar de alguma coisa, é só chamar.",
+   "peso": 0.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 1
+   }
+  },
+  {
+   "id": "fb4",
+   "res": "*",
+   "texto": "Olha só, vizinho novo e trabalhando. Isso é bom de ver.",
+   "peso": 0.2,
+   "cond": {
+    "talks_min": 1,
+    "cooldown": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "nota": "Comunidade inicial do Vale do Amieiro (M08). Arte temporária: reutiliza os corpos animados dos protagonistas com perfis de aparência próprios, identificada na UI como '[arte temporária]'. Moradores são agentes com percepção limitada, necessidades, rotina, memória, relações e conhecimento situado (só sabem o que viram, ouviram de outro morador ou o jogador contou). Posições são autoritativas no modelo (px do mundo; 36 px por minuto de jogo) e caminham pelo grafo de caminhos, sem teleporte.",
+ "velocidade_px_min": 36.0,
+ "percepcao_px": 95.0,
+ "grafo": {
+  "nos": {"leste":[1530,392],"r1":[1300,428],"r2":[1150,448],"r2b":[1040,452],"cruz":[925,458],"r3":[800,385],"r4":[735,372],"r5":[600,360],"r6":[300,384],"oeste":[6,470],
+          "venda":[735,440],"horta":[748,398],"casa_porta":[773,380],"galinheiro":[915,326],"celeiro":[1032,372],"deposito":[990,250],"cerca":[870,470]},
+  "arestas": [["leste","r1"],["r1","r2"],["r2","r2b"],["r2b","cruz"],["cruz","r3"],["r3","r4"],["r4","r5"],["r5","r6"],["r6","oeste"],["r4","venda"],["r4","horta"],["r3","casa_porta"],["cruz","galinheiro"],["r2b","celeiro"],["galinheiro","deposito"],["cruz","cerca"]]
+ },
+ "fatos": {
+  "galinheiro_reformado": {"ancora": "galinheiro", "obs": "o galinheiro foi reformado"},
+  "deposito_reformado": {"ancora": "deposito", "obs": "o depósito foi consertado"},
+  "cerca_reformada": {"ancora": "horta", "obs": "a cerca da horta foi refeita"},
+  "horta_plantada": {"ancora": "horta", "obs": "há plantas crescendo na horta"},
+  "tem_galinhas": {"ancora": "galinheiro", "obs": "já há galinhas no galinheiro"},
+  "primeira_colheita": {"ancora": "horta", "obs": "a primeira colheita saiu"},
+  "casa_habitada": {"ancora": "casa_porta", "obs": "a casa voltou a ser dormida"},
+  "raposa_rondando": {"ancora": "galinheiro", "obs": "uma raposa anda rondando o vale"}
+ },
+ "moradores": {
+  "helena": {
+   "nome": "Helena Duarte", "profissao": "dona da venda do cruzamento", "corpo": "fem", "preset": "F3", "conjunto": "trabalhador_rural", "chapeu": "nenhum", "cabelo_paleta": "cabelo_7",
+   "tracos": {"sociabilidade": 0.85, "curiosidade": 0.55, "cautela": 0.35, "bom_humor": 0.75},
+   "casa": "leste", "trabalho": "venda", "almoco": "venda",
+   "rotina": [[7.0,8.0,"ir_trabalhar"],[8.0,12.0,"trabalhar"],[12.0,13.0,"almoco"],[13.0,17.5,"trabalhar"],[17.5,19.5,"lazer"],[19.5,31.0,"em_casa"]],
+   "interesses": ["horta", "galinheiro"]
+  },
+  "tobias": {
+   "nome": "Tobias Wren", "profissao": "carpinteiro", "corpo": "masc", "preset": "M3", "conjunto": "fazendeiro", "chapeu": "feltro", "cabelo_paleta": "cabelo_6",
+   "tracos": {"sociabilidade": 0.3, "curiosidade": 0.4, "cautela": 0.7, "bom_humor": 0.45},
+   "casa": "leste", "trabalho": "celeiro", "almoco": "celeiro",
+   "rotina": [[6.5,7.5,"ir_trabalhar"],[7.5,12.0,"trabalhar"],[12.0,13.0,"almoco"],[13.0,17.0,"trabalhar"],[17.0,18.5,"lazer"],[18.5,30.5,"em_casa"]],
+   "interesses": ["deposito", "galinheiro", "cerca"]
+  },
+  "clara": {
+   "nome": "Clara Whitfield", "profissao": "veterinária rural itinerante", "corpo": "fem", "preset": "F2", "conjunto": "rural_alternativo", "chapeu": "palha", "cabelo_paleta": "cabelo_4",
+   "tracos": {"sociabilidade": 0.6, "curiosidade": 0.9, "cautela": 0.5, "bom_humor": 0.6},
+   "casa": "oeste", "trabalho": "casa_porta", "almoco": "horta",
+   "rotina": [[8.0,9.0,"ir_trabalhar"],[9.0,12.0,"trabalhar"],[12.0,13.0,"almoco"],[13.0,16.5,"trabalhar"],[16.5,18.5,"lazer"],[18.5,32.0,"em_casa"]],
+   "interesses": ["galinheiro", "horta", "raposa_rondando"]
+  }
+ }
+}

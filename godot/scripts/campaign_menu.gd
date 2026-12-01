@@ -96,7 +96,10 @@ func _button(text: String,cb: Callable) -> void:
 	b.add_theme_font_size_override("font_size",12)
 	b.focus_mode=Control.FOCUS_NONE
 	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-	b.pressed.connect(cb)
+	b.pressed.connect(func():
+		if vale.audio!=null:
+			vale.audio.click()
+		cb.call())
 	body.add_child(b)
 
 func _report(r: Dictionary) -> void:

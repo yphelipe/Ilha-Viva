@@ -6,6 +6,8 @@ python tools/export_m04_fixtures.py
 python tools/animal_rig.py
 python tools/animal_sets.py        # encadeia hero_sets, bases, animações, interiores e aparencia_camadas
 python tools/world_art.py
+python tools/paisagem_props.py     # vegetação PixelLab por estação (árvores, arbustos, pedras, flores)
+python tools/paisagem_ground.py    # terreno composto de tiles PixelLab (grama, caminho, rio) por estação
 godot --headless --editor --path godot --import --quit
 godot --headless --path godot -s res://scripts/tests/run_tests.gd   # e demais testes em godot/scripts/tests
 ```

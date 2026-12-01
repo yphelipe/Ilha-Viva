@@ -35,6 +35,8 @@ var final_pos: Vector2=Vector2.ZERO
 var final_dir: String=""
 var ended_skipped: bool=false
 var messages: Array=[]
+var grabbed: Dictionary={}      # residents under cutscene control (released in _finish)
+var quiet: bool=false          # dialogue-only runs keep the hero camera (no takeover)
 
 func setup(v: Node) -> void:
 	vale=v
@@ -61,7 +63,25 @@ func _door_of(b: Dictionary) -> Vector2:
 	var d=b.get("door",[0.5,0.7])
 	return Vector2(minx+float(d[0])*(maxx-minx),float(b.y)+7.0)
 
+func _is_res(a) -> bool:
+	return str(a)!="heroi" and vale.get("npcs")!=null and vale.npcs.has(str(a))
+
+func _res(a) -> Dictionary:
+	return vale.Moradores.ensure(vale.sim.state).res[str(a)]
+
+func _grab(a) -> void:
+	if _is_res(a):
+		_res(a).controlled=true
+		grabbed[str(a)]=true
+
+func _actor_pos(a) -> Vector2:
+	return _res(a).pos if _is_res(a) else vale.hero.position
+
 func _resolve(p) -> Vector2:
+	if p is String and (p in vale.npcs if vale.get("npcs")!=null else false):
+		return _res(p).pos
+	if p is String and p=="perto_heroi":
+		return vale.hero.position+Vector2(-30,6)
 	if p is Array:
 		return Vector2(float(p[0]),float(p[1]))
 	if str(p)=="heroi":
@@ -69,11 +89,17 @@ func _resolve(p) -> Vector2:
 	var pts: Dictionary=points()
 	return pts.get(str(p),vale.hero.position)
 
+func play_def(d: Dictionary,is_replay: bool=true) -> void:
+	await _play(str(d.get("titulo","dialogo")),d,is_replay)
+
 func play(cutscene_id: String,is_replay: bool=false) -> void:
+	await _play(cutscene_id,Cutscenes.get_def(cutscene_id),is_replay)
+
+func _play(cutscene_id: String,d: Dictionary,is_replay: bool) -> void:
 	if running:
 		return
 	id=cutscene_id
-	def=Cutscenes.get_def(id)
+	def=d
 	replay=is_replay
 	if def.is_empty():
 		push_error("cutscene desconhecida: "+id)
@@ -154,17 +180,22 @@ func _build() -> void:
 	layer.add_child(skip_btn)
 	# world camera that the cutscene owns (the hero camera is restored in _finish)
 	prev_cam=vale.get_viewport().get_camera_2d()
-	cam=Camera2D.new()
-	cam.limit_left=0
-	cam.limit_top=0
-	cam.limit_right=int(vale.data.size[0])
-	cam.limit_bottom=int(vale.data.size[1])
-	cam.zoom=prev_cam.zoom if prev_cam!=null else Vector2(1.35,1.35)
-	cam.position_smoothing_enabled=false
-	cam.offset=Vector2(0,26)       # subject sits above the caption box
-	vale.add_child(cam)
-	cam.global_position=vale.hero.global_position
-	cam.make_current()
+	if quiet:
+		bar_top.visible=false
+		bar_bot.visible=false
+		skip_btn.visible=false
+	else:
+		cam=Camera2D.new()
+		cam.limit_left=0
+		cam.limit_top=0
+		cam.limit_right=int(vale.data.size[0])
+		cam.limit_bottom=int(vale.data.size[1])
+		cam.zoom=prev_cam.zoom if prev_cam!=null else Vector2(1.35,1.35)
+		cam.position_smoothing_enabled=false
+		cam.offset=Vector2(0,26)       # subject sits above the caption box
+		vale.add_child(cam)
+		cam.global_position=vale.hero.global_position
+		cam.make_current()
 	bubble=Label.new()
 	bubble.visible=false
 	bubble.z_index=200
@@ -202,6 +233,8 @@ func _precompute_final() -> void:
 			final_pos=_resolve(s.para)
 		elif str(s.tipo)=="olhar" and str(s.ator)=="heroi":
 			final_dir=str(s.dir)
+		elif str(s.tipo)=="posicionar" and str(s.ator)=="heroi":
+			final_pos=_resolve(s.para)
 
 func _tick(dt_real: float) -> float:
 	var dt: float=dt_real*speed
@@ -273,10 +306,18 @@ func _exec(s: Dictionary) -> void:
 		"mover":
 			await _move(s)
 		"olhar":
-			vale.hero.dir=str(s.dir)
-			vale.hero.call("visual_step",0.0,false,0.2)
+			if _is_res(s.ator):
+				vale.npcs[str(s.ator)].call("drive",0.0,str(s.dir))
+			else:
+				vale.hero.dir=str(s.dir)
+				vale.hero.call("visual_step",0.0,false,0.2)
+		"aparecer":
+			_appear(s)
+		"posicionar":
+			if not _is_res(s.ator):
+				vale.hero.position=_resolve(s.para)
 		"expressao":
-			await _emote(str(s.nome),float(s.get("dur",1.2)))
+			await _emote(str(s.nome),float(s.get("dur",1.2)),s.ator)
 		"som":
 			_sound(s)
 		"luz":
@@ -312,39 +353,73 @@ func _instant(s: Dictionary) -> void:
 				vale.call("on_cutscene_event",str(s.nome))
 		"som":
 			_sound(s)
+		"mover":
+			if _is_res(s.ator):
+				_grab(s.ator)
+				_res(s.ator).pos=_resolve(s.para)
+		"aparecer":
+			_appear(s)
+		"posicionar":
+			if not _is_res(s.ator):
+				vale.hero.position=_resolve(s.para)
 
 func _move(s: Dictionary) -> void:
+	var is_npc: bool=_is_res(s.ator)
 	var hero: CharacterBody2D=vale.hero
 	var target: Vector2=_resolve(s.para)
 	var vel: float=float(s.get("vel",52.0))
 	var run: bool=bool(s.get("correr",false))
 	if run:
 		vel=maxf(vel,110.0)
-	var follow: bool=bool(s.get("camera_segue",true))
-	while hero.position.distance_to(target)>1.0 and not skip:
+	var follow: bool=bool(s.get("camera_segue",true)) and not quiet and cam!=null
+	if is_npc:
+		_grab(s.ator)
+		follow=false
+	while _actor_pos(s.ator).distance_to(target)>1.0 and not skip:
 		await get_tree().process_frame
 		var dt: float=_tick(get_process_delta_time())
-		var d: Vector2=target-hero.position
+		var cur: Vector2=_actor_pos(s.ator)
+		var d: Vector2=target-cur
 		var step: float=minf(vel*dt,d.length())
+		var ndir: String=str(hero.dir) if not is_npc else str(vale.npcs[str(s.ator)].dir)
 		if absf(d.x)>absf(d.y)*1.15:
-			hero.dir="right" if d.x>0 else "left"
+			ndir="right" if d.x>0 else "left"
 		elif absf(d.y)>absf(d.x)*1.15:
-			hero.dir="down" if d.y>0 else "up"
-		hero.position+=d.normalized()*step
-		hero.call("visual_step",step,run,dt)
-		if follow:
-			cam.global_position=hero.global_position
+			ndir="down" if d.y>0 else "up"
+		var np_: Vector2=cur+d.normalized()*step
+		if is_npc:
+			_res(s.ator).pos=np_
+			vale.npcs[str(s.ator)].call("drive",step,ndir)
+		else:
+			hero.dir=ndir
+			hero.position=np_
+			hero.call("visual_step",step,run,dt)
+			if follow:
+				cam.global_position=hero.global_position
 	if not skip:
-		hero.call("visual_step",0.0,false,0.2)
+		if is_npc:
+			vale.npcs[str(s.ator)].call("drive",0.0,str(vale.npcs[str(s.ator)].dir))
+		else:
+			hero.call("visual_step",0.0,false,0.2)
 
-func _emote(name: String,dur: float) -> void:
+func _appear(s: Dictionary) -> void:
+	if _is_res(s.ator):
+		_grab(s.ator)
+		var r: Dictionary=_res(s.ator)
+		r.on_map=true
+		r.pos=vale.Moradores.node_pos(str(s.em))
+		r.dest=""
+		r.path=[]
+		vale.npcs[str(s.ator)].call("snap")
+
+func _emote(name: String,dur: float,ator="heroi") -> void:
 	bubble.text=str(Cutscenes.EXPRESSIONS.get(name,"!"))
 	bubble.visible=true
 	var t: float=0.0
 	while t<dur and not skip:
 		await get_tree().process_frame
 		t+=_tick(get_process_delta_time())
-		bubble.global_position=vale.hero.global_position+Vector2(-4,-52-3.0*sin(t*9.0))
+		bubble.global_position=_actor_pos(ator)+Vector2(-4,-52-3.0*sin(t*9.0))
 	bubble.visible=false
 
 func _sound(s: Dictionary) -> void:
@@ -365,6 +440,10 @@ func _finish() -> void:
 	if skip:
 		hero.position=final_pos
 		hero.dir=final_dir
+	for g in grabbed:
+		if vale.get("npcs")!=null and vale.npcs.has(g):
+			_res(g).controlled=false
+	grabbed.clear()
 	hero.cinematic=false
 	hero.frozen=false
 	hero.acting=false
@@ -381,7 +460,7 @@ func _finish() -> void:
 	_set_ui_hidden(false)
 	if is_instance_valid(layer):
 		layer.queue_free()
-	if vale.get("sim")!=null:
+	if vale.get("sim")!=null and not quiet:
 		messages=Cutscenes.complete(vale.sim.state,id,skip,replay)
 		for m in messages:
 			vale._say(m)
