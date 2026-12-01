@@ -315,3 +315,7 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## Painel de produção | auditoria CP-55
 [[docs/PAINEL_PRODUCAO_E_CONCLUSAO]]: estimativa qualitativa ponderada (46,25% de uma versão inicial proposta), evidências no commit 12ddd8b, prioridades e gates de entrega; não mede mundo completo nem autoriza gasto. Retomar sessão interrompida e reconciliar saldo antes de novas gerações.
+
+
+## Direção de experiência
+[[docs/EXPERIENCIA_INTERFACE_AUDIO_NARRATIVA]]: menus animados, áudio original/licenciado contextual, diálogos inteligentes offline e história emocionante opcional; complementa cutscenes, painel de produção e missão vigente. Nenhum gasto ou implementação nesta revisão.
