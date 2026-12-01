@@ -39,3 +39,7 @@ Quantidade de moradores iniciais, propriedades vizinhas, família, romance, enve
 
 ## Complemento vigente CP-50
 Leia [[CONVIVENCIA_FAUNA_SEM_COMBATE]]. Não implementar combate tradicional, armas ofensivas ou XP por matar. M06 mantém proteção física, armazenamento, alerta contextual e possibilidade de retirada; dissuasão avançada/habituação e dicas de moradores entram por expansão, sem gerar elenco não aprovado. Predação natural permanece. Sem créditos extras.
+
+
+## Fechamento CP-51 | Vigência atual
+Leia também [[FECHAMENTO_PRE_PRODUCAO_M06]], [[EXPANSAO_ECOLOGICA_M07]], [[MUNDO_CONTINENTAL_E_BIODIVERSIDADE]] e checkpoints CP-45/46/47. Fila de produção P0-P5 e critérios de integração consolidados. Usar ferramentas auxiliares apenas se testadas localmente; não duplicar motor. Mundo continental gigante, expansão por compatibilidade ecológica, sem combate tradicional. M06 não depende de completar o mapa ou elenco final. Implementação imediata em Godot, piloto PixelLab até 100 gerações, lote adicional até 400 condicionado à aprovação. Entregar fatia jogável antes de expandir e ZIP editável verificado em pasta limpa. Nenhuma geração ou execução foi iniciada pelo ChatGPT. 
