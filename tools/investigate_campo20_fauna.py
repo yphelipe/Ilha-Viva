@@ -54,6 +54,17 @@ with sync_playwright() as p:
             out["experiments"][name]={"error":str(e)[:400]}
         r=out["experiments"][name]
         print(name,{k:r.get(k) for k in ("firstExtinct","foxDeath","final","error")})
+    page.reload();page.wait_for_function("window.Continental && typeof liveStep==='function'")
+    out["diagnostico_reproducao_sem_raposa"]=page.evaluate("""()=>{const _px=pxStep;pxStep=(f,o)=>_px(f,{...o,allowHunt:false});let f=structuredClone(farm);
+     const founders=f.predation.prey.map(a=>({id:a.id,sex:a.sex,age:a.age,reserveC:a.reserve.C,hunger:a.hunger??null}));
+     const fail={days:0,season:0,reserveC:0,reserveN:0,maleFarther135px:0,maleHungry:0,cooldown:0,allConditions:0,femaleDead:0};const dist=[];
+     for(let d=0;d<500;d++){f=liveStep(f);const z=f.predation,cl=f.world.last.climate,F=z.prey.find(a=>a.sex==='F'),M=z.prey.find(a=>a.sex==='M');fail.days++;
+      if(!F||!M){fail.femaleDead+=F?0:1;continue}
+      const s=cl.month>=2&&cl.month<=8,rc=F.reserve.C>=.086,rn=F.reserve.N>=.011,near=Math.hypot(F.x-M.x,F.y-M.y)<135,mh=M.hunger<.75,cd=!F.cooldown;
+      dist.push(Math.round(Math.hypot(F.x-M.x,F.y-M.y)));
+      if(!s)fail.season++;if(!rc)fail.reserveC++;if(!rn)fail.reserveN++;if(!near)fail.maleFarther135px++;if(!mh)fail.maleHungry++;if(!cd)fail.cooldown++;if(s&&rc&&rn&&near&&mh&&cd)fail.allConditions++;}
+     dist.sort((a,b)=>a-b);return {founders,conditionFailures:fail,mateDistancePxMin:dist[0],mateDistancePxMedian:dist[dist.length>>1],conceptions:f.predation.conceptions,deaths:f.predation.deaths}}""")
+    print("diagnostico",out["diagnostico_reproducao_sem_raposa"])
     assert not errors,errors
     b.close()
 (ROOT/"qa/m04").mkdir(parents=True,exist_ok=True)

@@ -3328,5 +3328,41 @@
    "cells": 56,
    "areaM2": 5600
   }
+ },
+ "diagnostico_reproducao_sem_raposa": {
+  "founders": [
+   {
+    "id": 4,
+    "sex": "F",
+    "age": 120,
+    "reserveC": 0,
+    "hunger": 0
+   },
+   {
+    "id": 5,
+    "sex": "M",
+    "age": 120,
+    "reserveC": 0,
+    "hunger": 0
+   }
+  ],
+  "conditionFailures": {
+   "days": 500,
+   "season": 0,
+   "reserveC": 22,
+   "reserveN": 11,
+   "maleFarther135px": 32,
+   "maleHungry": 1,
+   "cooldown": 0,
+   "allConditions": 0,
+   "femaleDead": 468
+  },
+  "mateDistancePxMin": 139,
+  "mateDistancePxMedian": 203,
+  "conceptions": 0,
+  "deaths": {
+   "hunger": 2,
+   "age": 1
+  }
  }
 }

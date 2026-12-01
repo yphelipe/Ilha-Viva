@@ -19,3 +19,9 @@ Aprendizado inicial do CP-03: atlas grande não retornou pelo conector textual; 
 
 ## Continuidade de execução | CP-2026-11-27-06
 Publicar commits incrementais coerentes após testes direcionados, sem esperar o fim de uma missão longa. Registrar checkpoint curto antes de trocar de frente e snapshot no marco integrado; evitar duplicar relatórios. Se o push não estiver disponível, informar e preservar estado local. Antes de continuar, conferir HEAD e comparar alterações ainda não publicadas do Codex com main; não sobrescrever. Laboratório 02 e IA adaptativa diagnóstica disponíveis; consultar checkpoint mestre.
+
+
+## Aprendizado CP-36
+- Verificar o saldo de geradores externos antes de planejar lotes (PixelLab: trial com 1 geração).
+- Baixar SDK e templates em segundo plano enquanto se programa.
+- Rodar testes headless longos (5 anos) em segundos e reservar Xvfb para captura e vídeo.

@@ -145,20 +145,17 @@ static func video(world: Node2D) -> void:
 	world._refresh_world_visuals(true)
 	_set_time(world,7.5*60.0)
 	_place(world,Vector2(760,420))
-	# 1) Walk east along the road, then south into the fenced garden.
-	Input.action_press("ui_right")
-	for i in range(150):
-		await tree.physics_frame
-		world.sim.advance(1.0/30.0*20.0)
-	Input.action_release("ui_right")
-	Input.action_press("ui_down")
-	for i in range(70):
-		await tree.physics_frame
-	Input.action_release("ui_down")
-	for i in range(40):
+	# 1) Walk east along the road, through the garden gate, to the first bed.
+	for step in [["ui_right",108],["ui_down",96],["ui_left",24]]:
+		Input.action_press(step[0])
+		for i in range(step[1]):
+			await tree.physics_frame
+			world.sim.advance(1.0/30.0*20.0)
+		Input.action_release(step[0])
+	for i in range(20):
 		await tree.physics_frame
 	world._on_action()
-	for i in range(60):
+	for i in range(70):
 		await tree.physics_frame
 	# 2) Time-lapse to dusk and night around the farmyard.
 	_place(world,Vector2(820,470))
@@ -182,7 +179,7 @@ static func video(world: Node2D) -> void:
 		fox.visible=true
 		fox.position=prey.position+Vector2(110,10)
 		_set_time(world,21.0*60.0)
-		for i in range(300):
+		for i in range(450):
 			await tree.physics_frame
 			world.sim.advance(1.0/30.0*2.0)
-			_place(world,fox.position.lerp(prey.position if is_instance_valid(prey) else fox.position,0.5)+Vector2(0,20))
+			_place(world,fox.position+Vector2(0,70))

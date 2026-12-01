@@ -128,3 +128,12 @@ Decisão explícita do usuário: manter HTML5/JavaScript como plataforma atual d
 ## CP-32 | Retomada vigente
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e regressão HTML 46563471368 aprovados. 135 PNGs originais, 127 texturas de protagonista, 319 camadas, 7 espécies/67 quadros, 10 animais em movimento, 1870 desenhos sem quadro faltante no smoke, 4 interiores. Água doce: 730 dias, 385 comparações JS/GDScript, erro máximo 7,28e-12. Oito capturas reais Linux/Xvfb, APK debug ARM64 29480369 bytes assinado e ZIP editável. Android físico e avaliação visual ainda pendentes. Release https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m03-06f76e59 .
+
+
+## CP-36 | Decisões técnicas M04
+1. **Save com payload binário exato** (`var_to_bytes` + base64 + SHA-256) e resumo JSON. O parser JSON do Godot 4.6.3 alterou o último bit de 30% dos doubles num teste com 20 000 valores, o que quebrava a retomada determinística.
+2. **Raposa com território além do mapa:** fronteira explícita de importação e exportação, e visitas episódicas. **Recolonização** por dispersores registrada no razão, sem reaparecimento sem massa.
+3. **Horta** nas células 36/37/44, fora da estrada; a paridade com o oráculo continua testada nas células originais 28/29/36.
+4. **Consumo em tempo real:** o animal só come o que existe na célula onde está. O LOD diário completa a ração de quem foi pouco observado.
+5. **Pose parada da raposa em pé;** a pose deitada é só para o sono. A pose enrolada fica excluída por escala.
+6. **Ração comprada** para vaca e aves como fronteira explícita, até existir o balanço de pasto do rebanho.

@@ -44,3 +44,10 @@ Banco de sementes e frutos imaturos são estoques físicos C/N, com transferênc
 ## Aprendizado CP-23
 
 Separar tecido, reservas e estoque gestacional. Ao migrar uma espécie que ainda não tinha corpo material, registrar a biomassa inicial como entrada explícita. Ao morrer, transferir tecido, reservas e gestação à carcaça. Ver Campo 15, qa/test15.py para C/N e água no mesmo tick.
+
+
+## Aprendizado CP-36 (Godot M04)
+- Portar do oráculo com fixtures (`tools/export_m04_fixtures.py`) e comparação por célula e chave. Clima e solo atingiram erro de 1e-15.
+- Emular `Math.imul`/`>>>` em u32.
+- Não serializar doubles por JSON no Godot quando o determinismo importa.
+- Testes que alteram estoques devem lançar a alteração no razão (ex.: jejum lançado como respiração).

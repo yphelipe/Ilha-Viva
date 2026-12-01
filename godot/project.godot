@@ -4,6 +4,7 @@ config_version=5
 [application]
 config/name="Ilha Viva - M04"
 run/main_scene="res://scenes/vale.tscn"
+config/icon="res://icon.png"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [display]

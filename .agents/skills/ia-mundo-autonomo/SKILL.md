@@ -57,3 +57,9 @@ Testar linha de visão e faixa de saída do alerta separadamente. Resolver perse
 ## Campo 20 | CP-28
 
 Guarde o ponto observado durante a perseguição. Investigação pode voltar ao ponto com prazo curto, sem consultar a posição atual da presa escondida. Teste expiração e persistência.
+
+
+## Aprendizado CP-36 (Godot M04)
+- Comportamento em tempo real e LOD diário compartilham o mesmo estoque. Quem é observado come na célula onde está; o LOD só completa o que faltou.
+- Toda morte, nascimento ou migração passa pelo razão. Fronteiras do domínio (território da raposa, dispersão) são explícitas.
+- Antes de aceitar um modelo populacional, rodar 5 anos headless (`world_tests.gd`) e exigir ausência de extinção sem causa, ausência de explosão e balanço abaixo de 1e-6 kg.

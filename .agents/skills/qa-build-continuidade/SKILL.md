@@ -43,3 +43,9 @@ Coloque o protagonista junto ao extremo dianteiro de uma fachada oblíqua e veri
 
 ## Godot M02
 Publicar projeto editável após importação/smoke, independentemente do SDK Android. Configurar SDK explicitamente; registrar logs e SHA dos templates. Não promover APK nem afirmar teste físico até evidência. A ausência de falhas no cache de texturas não prova qualidade visual da animação. Preservar oráculo Campo 20.
+
+
+## Aprendizado CP-36 (Godot M04)
+- Se push ou Actions estiverem indisponíveis, rodar `tools/m04_local_pipeline.sh`: importação, testes, smoke, piscada, 14 capturas, vídeo Movie Maker, APK com `apksigner` e ZIP.
+- Registrar o bloqueio e não declarar CI.
+- No Movie Maker, os loops por `physics_frame` rodam a 60 Hz mesmo com `--fixed-fps 30`; dimensionar os roteiros por quadros de física.

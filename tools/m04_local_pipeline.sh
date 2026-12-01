@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# M04 local equivalent of .github/workflows/godot-native.yml (used when CI is unavailable).
+# Requires: GODOT (4.6.3 binary), CHROMIUM_PATH, xvfb-run, ffmpeg; for APK also the
+# Android SDK/JDK configured in Godot editor settings and the debug keystore env vars.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
+OUT="${OUT:-$ROOT/dist}"; mkdir -p "$OUT/capturas" "$OUT/video" "$OUT/logs"
+export GODOT_SILENCE_ROOT_WARNING=1
+python tools/import_campo20_godot.py
+python tools/export_m04_fixtures.py
+"$GODOT" --headless --editor --path godot --import --quit > "$OUT/logs/import.log" 2>&1 || true
+! grep -E 'SCRIPT ERROR|Parse Error' "$OUT/logs/import.log"
+timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/run_tests.gd > "$OUT/logs/tests.log" 2>&1
+grep -q M04_TESTS_OK "$OUT/logs/tests.log"
+timeout 120 "$GODOT" --headless --path godot -- --smoke > "$OUT/logs/smoke.log" 2>&1
+grep -q M04_SMOKE_OK "$OUT/logs/smoke.log"
+! grep -E 'SCRIPT ERROR|Parse Error' "$OUT/logs/smoke.log"
+timeout 300 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tests/flicker_compare.gd > "$OUT/logs/flicker.log" 2>&1
+grep -q M04_FLICKER "$OUT/logs/flicker.log"
+rm -f "$OUT"/capturas/*.png
+LIBGL_ALWAYS_SOFTWARE=1 timeout 400 xvfb-run -a "$GODOT" --path godot --rendering-method gl_compatibility -- --capture-dir="$OUT/capturas" > "$OUT/logs/capture.log" 2>&1
+grep -q M04_CAPTURE_OK "$OUT/logs/capture.log"
+LIBGL_ALWAYS_SOFTWARE=1 timeout 1200 xvfb-run -a "$GODOT" --path godot --rendering-method gl_compatibility --write-movie "$OUT/video/m04.avi" --fixed-fps 30 -- --video > "$OUT/logs/video.log" 2>&1
+grep -q M04_VIDEO_OK "$OUT/logs/video.log"
+ffmpeg -y -loglevel error -i "$OUT/video/m04.avi" -vf "scale=960:-2:flags=neighbor" -c:v libx264 -pix_fmt yuv420p -crf 23 "$OUT/video/Ilha_Viva_M04_demo.mp4"
+rm -f "$OUT/video/m04.avi"
+if [ -n "${GODOT_ANDROID_KEYSTORE_DEBUG_PATH:-}" ]; then
+  timeout 900 "$GODOT" --headless --path godot --export-debug Android "$OUT/Ilha_Viva_M04.apk" > "$OUT/logs/export.log" 2>&1
+  test -s "$OUT/Ilha_Viva_M04.apk"
+fi
+(cd "$ROOT" && rm -f "$OUT/Ilha_Viva_Godot_M04.zip" && zip -qr "$OUT/Ilha_Viva_Godot_M04.zip" godot -x 'godot/.godot/*' 'godot/build/*' 'godot/data/*')
+echo M04_PIPELINE_OK

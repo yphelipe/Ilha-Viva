@@ -46,3 +46,9 @@ Derivar os acessos da silhueta e da posição do chão no atlas aprovado. Manter
 ## Campo 20 | CP-28
 
 Derive a profundidade horizontal da fachada pelos segmentos frontais da planta. Faça o corte em colunas do atlas em runtime, preservando a imagem Gemini e seus pivôs.
+
+
+## Aprendizado CP-36 (Godot M04)
+- Antes de gerar arte, recuperar o que já existe no atlas aprovado: estações das copas, repousos e adereços.
+- Conferir a organização do mapa em captura real: canteiros sobre a estrada e árvores dentro de recinto cercado são defeitos.
+- Caminhos devem usar a paleta da estrada, bordas irregulares e junções sem faixa escura.

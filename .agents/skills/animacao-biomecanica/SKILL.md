@@ -35,3 +35,13 @@ Recebido Animais rpg.zip com 30 JPEG, dimensões 2048×2048, 2304×1856, 2400×1
 ## Campo 19 | CP-27
 
 Derivar passo da distância efetiva, usar histerese nas trocas de eixo e testar continuidade entre fases. Vincular entradas e saídas de indivíduos à janela de apresentação. Usar altura de voo interpolada a partir da posição lógica.
+
+
+## Aprendizado CP-36 (Godot M04)
+- **Gatilho:** animal "pisca" em movimento.
+- **Procedimento:**
+  1. Medir com `godot/scripts/tests/flicker_compare.gd`: trocas de pose abaixo de 0,22 s, vai-e-volta e silhueta.
+  2. Nunca usar pose deitada ou sentada como "parado" de quem anda.
+  3. Aplicar permanência mínima de pose, histerese de velocidade e de direção.
+  4. Posicionar o sprite em pixel inteiro.
+- **Evidência:** M03 com 3 trocas abaixo de 0,22 s e 11 alternâncias andar ↔ deitada em 20 s; M04 com 0.

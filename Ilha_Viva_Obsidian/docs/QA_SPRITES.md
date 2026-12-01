@@ -105,3 +105,13 @@ Base: HTML 07 enviado pelo usuário. Preservados os atlas Original 02 e Top-down
 ## CP-32 | Retomada vigente
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e regressão HTML 46563471368 aprovados. 135 PNGs originais, 127 texturas de protagonista, 319 camadas, 7 espécies/67 quadros, 10 animais em movimento, 1870 desenhos sem quadro faltante no smoke, 4 interiores. Água doce: 730 dias, 385 comparações JS/GDScript, erro máximo 7,28e-12. Oito capturas reais Linux/Xvfb, APK debug ARM64 29480369 bytes assinado e ZIP editável. Android físico e avaliação visual ainda pendentes. Release https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m03-06f76e59 .
+
+
+## CP-36 | M04
+- Clipes novos extraídos do atlas aprovado, sem redimensionar:
+  - raposa: sono (`rest[0]`), comer (`meat`), bote (`jump`);
+  - repouso de coelho, galinha, vaca, esquilo e cardeal;
+  - adereços: comedouro, bebedouro e feno.
+- Excluído: `fox rest[1]` (enrolada), desenhada em escala maior que o corpo.
+- Piscada: M03 alternava andar ↔ deitada (11 vezes em 20 s ao vagar) e teve 3 trocas abaixo de 0,22 s no limiar de caça. M04 teve 0 trocas abaixo de 0,22 s. Confirmação visual no S23 pendente.
+- Filhotes usam o sprite adulto em escala 0,6/0,8; arte dedicada pendente.

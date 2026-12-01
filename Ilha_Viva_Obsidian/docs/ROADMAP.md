@@ -286,3 +286,8 @@ M02 passou importação e smoke headless em Actions 46563076432; ZIP publicado. 
 ## CP-32 | Retomada vigente
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e regressão HTML 46563471368 aprovados. 135 PNGs originais, 127 texturas de protagonista, 319 camadas, 7 espécies/67 quadros, 10 animais em movimento, 1870 desenhos sem quadro faltante no smoke, 4 interiores. Água doce: 730 dias, 385 comparações JS/GDScript, erro máximo 7,28e-12. Oito capturas reais Linux/Xvfb, APK debug ARM64 29480369 bytes assinado e ZIP editável. Android físico e avaliação visual ainda pendentes. Release https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m03-06f76e59 .
+
+
+## CP-36 | Godot M04 concluído localmente
+Feito: relógio, calendário, estações, dia/noite, clima, persistência, água no tick, solo/flora/horta/inventário com paridade, fauna ligada aos estoques, investigação da extinção, piscada medida, mapa da horta e estações. Pendente: publicar a branch e rodar o CI (bloqueio 403), teste no S23 e revisão visual.
+Próximo, M05: fenologia, decomposição detalhada, frutos e mastro, rebanho com balanço de pasto, novas culturas e ferramentas, lotes de sprites (Gemini/PixelLab com crédito) e TileMapLayer.

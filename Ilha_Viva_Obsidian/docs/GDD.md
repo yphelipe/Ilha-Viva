@@ -518,3 +518,12 @@ M02 passou importação e smoke headless em Actions 46563076432; ZIP publicado. 
 ## CP-32 | Retomada vigente
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e regressão HTML 46563471368 aprovados. 135 PNGs originais, 127 texturas de protagonista, 319 camadas, 7 espécies/67 quadros, 10 animais em movimento, 1870 desenhos sem quadro faltante no smoke, 4 interiores. Água doce: 730 dias, 385 comparações JS/GDScript, erro máximo 7,28e-12. Oito capturas reais Linux/Xvfb, APK debug ARM64 29480369 bytes assinado e ZIP editável. Android físico e avaliação visual ainda pendentes. Release https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m03-06f76e59 .
+
+
+## CP-36 | Godot M04 (sistemas nativos)
+- **Tempo:** 1 min de jogo por segundo (10× e 60× opcionais); ano de 365 dias; início em 10 de abril; estações pelo mês; luz pela altura do sol a 35,4° N; dormir na casa avança até 06:00.
+- **Clima:** normais NOAA de Asheville com anomalias determinísticas por semente; chuva nas horas sorteadas de cada dia úmido; neve a ≤ 0,5 °C.
+- **Horta:** cercada ao sul da estrada (células 36/37/44). Plantar (mudas de leguminosa), regar com a cisterna, levar água do córrego com balde, colher 35% da biomassa e cobrir com forragem. Tudo troca C/N com os estoques do solo.
+- **Fauna:** cada refeição, morte, nascimento e dispersão move estoques reais. Coelhos são crepusculares e a raposa noturna, com território maior que o vale; galinhas, vaca, esquilos e cardeais são diurnos.
+- **Saves:** automáticos ao fim de cada dia, com verificação de integridade e balanços.
+Detalhes em [[GODOT_M04_RELATORIO]].

@@ -1,0 +1,12 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+chase legacy_animal_m03.gd fox pos (124.7089, 339.3102) state stalk
+chase animal.gd fox pos (132.8279, 256.8146) state stalk
+  seq m04 chase []
+wander legacy_animal_m03.gd fox pos (288.942, 237.3537) state eat
+wander animal.gd fox pos (280.1977, 233.7338) state wander
+  seq m04 wander ["walk", "idle", "walk"]
+threshold legacy_animal_m03.gd fox pos (304.4959, 250.0) state idle
+threshold animal.gd fox pos (304.0902, 250.0) state idle
+  seq m04 threshold ["walk", "pounce", "idle", "pounce", "idle", "pounce", "idle", "pounce", "idle", "pounce", "idle"]
+M04_FLICKER {"chase":{"m03":{"clip_switches":0,"flips":0,"pingpong_lt_0_3s":0,"seconds":20,"short_switches_lt_0_22s":0,"silhouette_jumps_ge_3px":0,"texture_swaps":0},"m04":{"clip_switches":0,"flips":1,"pingpong_lt_0_3s":0,"seconds":20,"short_switches_lt_0_22s":0,"silhouette_jumps_ge_3px":0,"texture_swaps":0}},"threshold":{"m03":{"clip_switches":7,"flips":0,"pingpong_lt_0_3s":0,"seconds":20,"short_switches_lt_0_22s":3,"silhouette_jumps_ge_3px":6,"texture_swaps":19},"m04":{"clip_switches":11,"flips":0,"pingpong_lt_0_3s":0,"seconds":20,"short_switches_lt_0_22s":0,"silhouette_jumps_ge_3px":10,"texture_swaps":21}},"wander":{"m03":{"clip_switches":11,"flips":4,"pingpong_lt_0_3s":0,"seconds":20,"short_switches_lt_0_22s":0,"silhouette_jumps_ge_3px":0,"texture_swaps":31},"m04":{"clip_switches":3,"flips":5,"pingpong_lt_0_3s":0,"seconds":20,"short_switches_lt_0_22s":0,"silhouette_jumps_ge_3px":0,"texture_swaps":75}}}
