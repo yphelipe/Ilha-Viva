@@ -1,0 +1,109 @@
+{
+ "schema": 1,
+ "decisao": "M16 movimento em unidades físicas (m/s; 20,6 px/m). Cada espécie tem velocidade própria de pasto/deslocamento/fuga e comprimento de passada; a animação avança pela DISTÂNCIA percorrida (sem deslizamento). Humanos: passeio 1,0, caminhada 1,5, corrida 3,4 m/s; moradores caminham (nunca correm como padrão). Valores de jogo plausíveis a partir de ordens de grandeza publicadas; incerteza declarada.",
+ "especies": {
+  "humano": {
+   "passeio": 1.0,
+   "caminhada": 1.5,
+   "corrida": 3.4,
+   "passada_m": 1.22,
+   "nota": "adulto: 1,4 m/s é a caminhada média; corrida leve 3,4 m/s; ciclo de 1,2 m (cadência ~1,2 ciclos/s)"
+  },
+  "hen": {
+   "pasto": 0.35,
+   "desloca": 0.8,
+   "fuga": 2.4,
+   "passada_m": 0.3
+  },
+  "rooster": {
+   "pasto": 0.4,
+   "desloca": 0.9,
+   "fuga": 2.6,
+   "passada_m": 0.34
+  },
+  "chick": {
+   "pasto": 0.25,
+   "desloca": 0.6,
+   "fuga": 1.6,
+   "passada_m": 0.16
+  },
+  "cow": {
+   "pasto": 0.5,
+   "desloca": 0.95,
+   "fuga": 2.6,
+   "passada_m": 1.35
+  },
+  "rabbit": {
+   "pasto": 0.5,
+   "desloca": 1.3,
+   "fuga": 6.0,
+   "passada_m": 0.55
+  },
+  "squirrel": {
+   "pasto": 0.7,
+   "desloca": 1.6,
+   "fuga": 4.5,
+   "passada_m": 0.45
+  },
+  "cardinal": {
+   "pasto": 0.5,
+   "desloca": 1.1,
+   "fuga": 3.0,
+   "passada_m": 0.28
+  },
+  "fox": {
+   "pasto": 0.7,
+   "desloca": 1.3,
+   "fuga": 7.0,
+   "passada_m": 0.55
+  },
+  "deer": {
+   "pasto": 0.55,
+   "desloca": 1.2,
+   "fuga": 8.0,
+   "passada_m": 1.7
+  },
+  "raccoon": {
+   "pasto": 0.5,
+   "desloca": 0.9,
+   "fuga": 3.5,
+   "passada_m": 0.5
+  },
+  "turkey": {
+   "pasto": 0.5,
+   "desloca": 0.9,
+   "fuga": 4.0,
+   "passada_m": 0.55
+  },
+  "opossum": {
+   "pasto": 0.4,
+   "desloca": 0.7,
+   "fuga": 1.8,
+   "passada_m": 0.35
+  },
+  "wood_duck": {
+   "pasto": 0.3,
+   "desloca": 0.6,
+   "fuga": 2.0,
+   "passada_m": 0.3
+  },
+  "frog": {
+   "pasto": 0.2,
+   "desloca": 0.5,
+   "fuga": 2.0,
+   "passada_m": 0.25
+  },
+  "turtle": {
+   "pasto": 0.06,
+   "desloca": 0.15,
+   "fuga": 0.3,
+   "passada_m": 0.12
+  },
+  "hummingbird": {
+   "pasto": 1.0,
+   "desloca": 6.0,
+   "fuga": 10.0,
+   "passada_m": 1.0
+  }
+ }
+}

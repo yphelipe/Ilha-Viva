@@ -395,6 +395,10 @@ func _decide_fox(me,hunger: float) -> void:
 ## Target ground speed for a behaviour state, from the species' gait table
 ## (nominal speed of a gait = stride length x natural cadence).
 func _target_speed() -> float:
+	# M16: velocidade física da espécie (m/s) em vez de um múltiplo da cadência genérica
+	var phys: float=preload("res://scripts/sim/movimento.gd").speed_px(kind,state)
+	if phys>0.0 and rig_ok:
+		return phys
 	if not rig_ok:
 		var legacy: float=SPEEDS[kind]
 		if state in ["wander","investigate","forage","home"]:

@@ -24,6 +24,17 @@ var acting: bool = false         # a timed action clip (pick up, hoe...) is play
 var action_name: String = ""
 var action_t: float = 0.0
 var action_dur: float = 0.0
+## M16 movimento humano em unidades físicas (20,6 px/m): passeio 1,0 m/s (inclinação leve do direcional), caminhada 1,5 m/s, corrida 3,4 m/s.
+## A passada vem da distância percorrida (ciclo D da arte), então cadência e deslocamento ficam sincronizados: caminhada ~1,2 ciclos/s, corrida ~1,9 ciclos/s (antes 4 m/s e 6,6 m/s).
+const PX_M := 20.6
+const STROLL_MS := 1.0
+const WALK_MS := 1.5
+const RUN_MS := 3.4
+const WALK_PX := WALK_MS*PX_M
+const RUN_PX := RUN_MS*PX_M
+const STROLL_PX := STROLL_MS*PX_M
+const ACCEL_PX := 150.0          ## px/s^2: ~0,25 s até a velocidade de caminhada
+const DECEL_PX := 260.0
 const RUN_HOLD := 0.10           # s before the gait switches (no flicker on edge input)
 const STOP_HOLD := 0.09          # s without travel before dropping to the idle pose
 var assets_ok: bool = true
@@ -149,7 +160,14 @@ func _physics_process(delta: float) -> void:
 	running=run and input.length()>0.08
 	if frozen or acting:
 		input=Vector2.ZERO
-	velocity=input*(135.0 if run else 82.0)*speed_scale*water_mult
+	# alvo físico: corrida fixa; caminhada proporcional à inclinação do direcional entre passeio e caminhada (analógico), com aceleração/desaceleração (sem arrancar nem parar de uma vez)
+	var mag: float=input.length()
+	var top: float=RUN_PX if run else lerpf(STROLL_PX,WALK_PX,clampf((mag-0.35)/0.55,0.0,1.0))
+	var target: Vector2=input.normalized()*top*speed_scale*water_mult if mag>0.05 else Vector2.ZERO
+	var rate: float=ACCEL_PX if target.length()>velocity.length() else DECEL_PX
+	if run:
+		rate*=1.6
+	velocity=velocity.move_toward(target,rate*delta)
 	var before = position
 	move_and_slide()
 	var travel = before.distance_to(position)

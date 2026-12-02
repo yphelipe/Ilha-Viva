@@ -1,5 +1,5 @@
 # Orçamento PixelLab conciliado | CP-65 (M15)
-Saldo real verificado no ledger: **1600** (1.748 no início do M15). Reserva de 300 intacta; lote antigo de 400 fechado; o lote de 260 do M15 substitui a proposta antiga (sem duplicar) e soma só as 28 sobras anteriores. Sublotes 80/100/80 liberados por gate (`lot4_gate` no ledger).
+Saldo real final: **1597** (1.748 no início do M15). Reserva de 300 intacta; lote antigo de 400 fechado; o lote de 260 do M15 substitui a proposta antiga (sem duplicar) e soma só as 28 sobras anteriores. Sublotes 80/100/80 liberados por gate (`lot4_gate` no ledger).
 
 | Autorização | Teto | Gasto (inclui falhas cobradas) | Restante |
 |---|---:|---:|---:|
@@ -17,3 +17,9 @@ Saldo real verificado no ledger: **1600** (1.748 no início do M15). Reserva de 
 
 Total gasto no M15 (lot4 + sobras): **161** de 288 autorizados. Falhas cobradas registradas: m15_equip_lampiao_a, m15_equip_tronco_caido_a, m15_flora_gelo_borda_a.
 Observação: o teto por fase vem do guard `tools/pixellab_budget_m06.mjs` (auditável offline); a conciliação por categoria acima usa o ledger. Arte rejeitada ou não integrada não conta como conteúdo concluído (ver INVENTARIO_ATIVOS_M15).
+
+## Conciliação do saldo (M15)
+- Saldo no início do M15: 1.748 (publicado). Saldo verificado agora no ledger: 1597. Redução real do saldo: **151**.
+- Soma das entradas do ledger do M15 (settled + failed cobradas, com cadeia de saldo sem saltos): **151**.
+- O relatório do M15 somava **161** porque incluía as 10 gerações de flora do M14 (saldo 1.758 -> 1.748), que não pertencem ao M15. 161 - 10 = 151.
+- Divergência 161 x 148 (= 13): 10 são as gerações de flora do M14 contadas por engano e 3 são as gerações do beija-flor feitas DEPOIS do saldo publicado de 1.600 (o saldo real final é 1.597). 161 - 10 - 3 = 148. Não há consumo fora do ledger: cada entrada tem saldo antes/depois encadeado, sem saltos.

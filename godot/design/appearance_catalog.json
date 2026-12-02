@@ -119,9 +119,9 @@
     "id": "pele_2",
     "nome": "Média clara",
     "rgb": [
-     223,
-     138,
-     96
+     225,
+     139,
+     97
     ]
    },
    {
@@ -164,9 +164,9 @@
     "id": "pele_f",
     "nome": "Original da base feminina",
     "rgb": [
-     233,
+     234,
      154,
-     115
+     116
     ]
    }
   ],
@@ -177,7 +177,7 @@
     "rgb": [
      116,
      53,
-     46
+     45
     ]
    },
    {
@@ -247,9 +247,9 @@
     "id": "cabelo_f",
     "nome": "Original da base feminina",
     "rgb": [
-     143,
-     46,
-     36
+     141,
+     44,
+     35
     ]
    }
   ],
@@ -258,7 +258,7 @@
     "id": "jaq_1",
     "nome": "Azul",
     "rgb": [
-     68,
+     67,
      106,
      151
     ]
@@ -324,8 +324,8 @@
     "nome": "Creme",
     "rgb": [
      238,
-     216,
-     179
+     217,
+     181
     ]
    },
    {
@@ -368,9 +368,9 @@
     "id": "cam_f",
     "nome": "Original da base feminina",
     "rgb": [
-     251,
-     249,
-     241
+     252,
+     250,
+     242
     ]
    }
   ],
@@ -424,9 +424,9 @@
     "id": "cal_f",
     "nome": "Original da base feminina",
     "rgb": [
-     115,
-     52,
-     52
+     114,
+     50,
+     51
     ]
    }
   ],
@@ -435,9 +435,9 @@
     "id": "bot_1",
     "nome": "Marrom",
     "rgb": [
-     105,
+     104,
      44,
-     47
+     46
     ]
    },
    {
@@ -471,9 +471,9 @@
     "id": "bot_f",
     "nome": "Original da base feminina",
     "rgb": [
-     111,
-     41,
-     49
+     109,
+     40,
+     47
     ]
    }
   ]

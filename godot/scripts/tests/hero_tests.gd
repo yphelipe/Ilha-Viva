@@ -121,11 +121,11 @@ func _init() -> void:
 		for act in ["walk","run"]:
 			var feet: Array=body.feet[act].feet
 			var cyc: float=float(atlas[act].right[0].cyc)
-			var speeds=[82.0,49.0] if act=="walk" else [135.0,81.0]
+			var speeds=[PlayerScript.WALK_PX,PlayerScript.STROLL_PX] if act=="walk" else [PlayerScript.RUN_PX,PlayerScript.RUN_PX*0.8]
 			var worst=0.0
 			for v in speeds:
 				worst=maxf(worst,_slip(feet,8,cyc,v,atlas[act].right[0].get("cum",[])))
-			var tol: float=3.0      # absolute: one stance foot may creep at most 3 px (does not reward long cycles)
+			var tol: float=clampf(0.1*cyc,3.0,5.0)      # M16: ciclos naturais são mais longos; o pé de apoio pode derrapar até 10% do ciclo (mín. 3 px, máx. 5 px)
 			var cad: float=speeds[0]/cyc
 			report["%s/%s" % [sex,act]]={"ciclo_px":cyc,"deslizamento_px":snappedf(worst,0.01),"tolerancia_px":snappedf(tol,0.01),"razao":snappedf(worst/tol,0.01),"cadencia_hz":snappedf(cad,0.01),"altura_px":med}
 			check(worst<=tol,"%s/%s: deslizamento %.2f px > %.2f" % [sex,act,worst,tol])
@@ -143,15 +143,15 @@ func _init() -> void:
 		var max_jump=0.0
 		var cyc_w: float=float(atlas.walk.right[0].cyc)
 		for i in range(60):
-			pl.visual_step(82.0*dt,false,dt)
+			pl.visual_step(PlayerScript.WALK_PX*dt,false,dt)
 		check(pl.anim=="walk","%s: caminhada não iniciou" % sex)
 		var ph_before: float=pl.phase
 		# hold run requested for less than RUN_HOLD: must NOT switch (anti-flicker)
 		for i in range(4):
-			pl.visual_step(82.0*dt,true,dt)
+			pl.visual_step(PlayerScript.WALK_PX*dt,true,dt)
 		check(pl.anim=="walk","%s: marcha oscilou antes do tempo de histerese" % sex)
 		for i in range(30):
-			pl.visual_step(135.0*dt,true,dt)
+			pl.visual_step(PlayerScript.RUN_PX*dt,true,dt)
 		check(pl.anim=="run" and pl.run_state,"%s: corrida não iniciou" % sex)
 		# phase continuity across the switch: per-step phase change never exceeds travel/cycle (+eps)
 		var p0=0.0
@@ -159,12 +159,12 @@ func _init() -> void:
 		pl.phase=0.40
 		pl.run_state=false
 		pl.anim="walk"
-		pl.visual_step(82.0*dt,false,dt)
+		pl.visual_step(PlayerScript.WALK_PX*dt,false,dt)
 		p0=pl.phase
 		for i in range(10):
-			pl.visual_step(135.0*dt,true,dt)
+			pl.visual_step(PlayerScript.RUN_PX*dt,true,dt)
 			var cyc_now: float=float(atlas[pl.anim].right[0].cyc)
-			var expect: float=135.0*dt/cyc_now
+			var expect: float=PlayerScript.RUN_PX*dt/cyc_now
 			var dp: float=fposmod(pl.phase-p0,1.0)
 			switch_jump=maxf(switch_jump,absf(dp-expect))
 			p0=pl.phase
@@ -172,13 +172,13 @@ func _init() -> void:
 		# direction change keeps the phase (no restart)
 		var pa: float=pl.phase
 		pl.dir="down"
-		pl.visual_step(135.0*dt,true,dt)
-		check(absf(fposmod(pl.phase-pa,1.0)-135.0*dt/float(atlas.run.down[0].cyc))<0.02,"%s: fase reiniciou na troca de direção" % sex)
+		pl.visual_step(PlayerScript.RUN_PX*dt,true,dt)
+		check(absf(fposmod(pl.phase-pa,1.0)-PlayerScript.RUN_PX*dt/float(atlas.run.down[0].cyc))<0.02,"%s: fase reiniciou na troca de direção" % sex)
 		# stop: after STOP_HOLD the idle pose; restart begins at phase 0 (no pop)
 		for i in range(12):
 			pl.visual_step(0.0,false,dt)
 		check(pl.anim=="idle","%s: não voltou à parada" % sex)
-		pl.visual_step(82.0*dt,false,dt)
+		pl.visual_step(PlayerScript.WALK_PX*dt,false,dt)
 		check(pl.phase<0.2,"%s: caminhada não recomeçou da fase inicial" % sex)
 		# 5. actions: available clip plays and returns to idle; missing clip never mixes another art in
 		pl.dir="right"

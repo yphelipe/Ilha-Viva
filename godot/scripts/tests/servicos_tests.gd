@@ -115,7 +115,7 @@ func _init() -> void:
 	check(cm.ok and c2.work!=null and str(c2.work.id)=="galinheiro" and w2.state.moradores.res.tobias.has("servico"),"encomenda: obra real iniciada e Tobias contratado: "+str(cm.message))
 	check(Campaign.qty(c2,"madeira")<m_w and money_w-int(c2.money)==20,"madeira consumida e 20 moedas pagas")
 	check(not Mor.commission(w2.state,"deposito",wdc).ok,"não aceita segunda encomenda enquanto há obra")
-	Mor.step(w2.state,60.0*6.0,wdc)
+	Mor.step(w2.state,60.0*9.0,wdc)       # M16: moradores caminham a 1,26 m/s (antes 1,75): o carpinteiro leva mais tempo para chegar
 	check(c2.work==null and c2.structures.galinheiro.state=="reparado","a obra encomendada termina sem o jogador ficar parado")
 	balances(w2,"encomenda ao carpinteiro")
 	# ---- Clara: needs animals; the diagnosis comes from the real welfare she inspected

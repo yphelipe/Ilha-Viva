@@ -5,8 +5,8 @@ import json, random
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "godot/data/hero_anim.json").read_text())
-SPEEDS = {"walk": (82.0, 49.0), "run": (135.0, 81.0)}
-CAD = {"walk": 4.8, "run": 4.5}
+SPEEDS = {"walk": (30.9, 20.6), "run": (70.0, 56.0)}     # M16: velocidades físicas (1,5 e 1,0 m/s; 3,4 e 2,7 m/s a 20,6 px/m)
+CAD = {"walk": 1.6, "run": 2.6}      # M16: cadência natural (ciclos/s): caminhada <= 1,6 (3,2 passos/s), corrida <= 2,6
 random.seed(7)
 
 

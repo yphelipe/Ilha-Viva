@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "nota": "Comunidade inicial do Vale do Amieiro (M08). Arte temporária: reutiliza os corpos animados dos protagonistas com perfis de aparência próprios, identificada na UI como '[arte temporária]'. Moradores são agentes com percepção limitada, necessidades, rotina, memória, relações e conhecimento situado (só sabem o que viram, ouviram de outro morador ou o jogador contou). Posições são autoritativas no modelo (px do mundo; 36 px por minuto de jogo) e caminham pelo grafo de caminhos, sem teleporte. 'rota' (opcional): a veterinária itinerante faz o trabalho em um lugar diferente a cada dia (encontros reais com os vizinhos).",
- "velocidade_px_min": 36.0,
+ "velocidade_px_min": 26.0,
  "percepcao_px": 95.0,
  "grafo": {
   "nos": {
