@@ -720,6 +720,15 @@ func _sync_fauna() -> void:
 				n.queue_free()
 
 # ---- API used by animals (all consumption goes through the stocks) ----
+## An owned cow close to `p` (her node), or null: enables milking and feeding actions only next to her.
+func owned_cow_near(p: Vector2,radius: float):
+	for a in fauna:
+		if a.kind=="cow" and a.position.distance_to(p)<radius:
+			var ind=fauna_individual(int(a.eco_id))
+			if ind!=null and str(ind.get("owner",""))!="":
+				return a
+	return null
+
 func fauna_individual(id: int):
 	for a in sim.state.fauna.animals:
 		if int(a.id)==id:
@@ -1183,6 +1192,22 @@ func resident_service(id: String) -> void:
 	if camps!=null:
 		camps.refresh()
 
+func resident_commission(struct_id: String) -> void:
+	var r: Dictionary=Moradores.commission(sim.state,struct_id,resident_world())
+	if r.ok and audio!=null:
+		audio.play_sfx("ui_confirmar",-3.0)
+	_say(str(r.message))
+	if camps!=null:
+		camps.refresh()
+
+## One line about where a resident is and what they are doing (for the village tab; only what the player could reasonably see).
+func resident_status(id: String) -> String:
+	var r: Dictionary=Moradores.ensure(sim.state).res[id]
+	if not r.on_map:
+		return "em casa"
+	var names: Dictionary={"trabalhar":"trabalhando","ir_trabalhar":"a caminho do trabalho","almoco":"almoçando","visitar_propriedade":"passeando pelo vale","passear":"passeando","descansar":"descansando","obra":"ajudando na sua obra","consulta":"examinando os animais","abrigar":"se abrigando da chuva","em_casa":"voltando para casa"}
+	return str(names.get(str(r.act),str(r.act)))
+
 func resident_service_label(id: String) -> String:
 	return {"helena":"Vender à Helena","tobias":"Contratar Tobias para a obra (%d)" % int(Moradores.SERV.tobias.preco),"clara":"Pedir consulta à Clara (%d)" % int(Moradores.SERV.clara.preco)}[id]
 
@@ -1617,6 +1642,41 @@ func _fluxo_test() -> void:
 	resident_service("helena")
 	if int(cmp.money)<=money0 or Camp.qty(cmp,"ovo")>0.01:
 		fail.call("serviço da Helena pela cena não vendeu os ovos (%d -> %d)" % [money0,int(cmp.money)])
+		return
+	# village tab builds (no script errors) and the cow cycle works through the scene: buy -> arrives -> milk accumulates -> "Ordenhar" action
+	menu.toggle(true)
+	menu._tab("village")
+	menu._tab("shop")
+	menu.toggle(false)
+	cmp.structures.cerca_horta.state="reparada"
+	cmp.structures.deposito.state="reparado"
+	cmp.money=int(cmp.money)+400
+	if not sim.buy("vaca",1.0).ok:
+		fail.call("compra da vaca falhou")
+		return
+	for i in range(4):
+		sim.advance(1440.0)
+	_sync_fauna()
+	var cown=null
+	for a in fauna:
+		if a.kind=="cow":
+			var ind=fauna_individual(int(a.eco_id))
+			if ind!=null and str(ind.get("owner",""))!="":
+				cown=a
+	if cown==null:
+		fail.call("a vaca comprada não apareceu na cena")
+		return
+	hero.position=cown.position+Vector2(20,0)
+	var has_milk_action=false
+	for act in camps.actions_here():
+		if str(act.kind)=="milk":
+			has_milk_action=true
+	if not has_milk_action or float(cmp.get("milk",{"L":0.0}).L)<0.5:
+		fail.call("ação de ordenha ausente ou sem leite (%.1f L)" % float(cmp.get("milk",{"L":0.0}).L))
+		return
+	camps._perform_now({"kind":"milk"})
+	if Camp.qty(cmp,"leite")<0.5:
+		fail.call("a ordenha não colocou leite no inventário")
 		return
 	var dec=Save.decode(Save.encode(sim.state))
 	if not dec.has("state") or Cutscenes.status(dec.state,"chegada_propriedade")!="vista" or Moradores.validate(dec.state)!="":

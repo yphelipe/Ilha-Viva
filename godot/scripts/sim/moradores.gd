@@ -522,7 +522,7 @@ static func _at_work(id: String,r: Dictionary,hour: float) -> bool:
 static func _owned_hens(state: Dictionary) -> int:
 	var n=0
 	for a in state.get("fauna",{}).get("animals",[]):
-		if a.get("kind","")=="hen" and bool(a.get("alive",false)) and str(a.get("owner",""))!="":
+		if a.get("kind","") in ["hen","cow"] and bool(a.get("alive",false)) and str(a.get("owner",""))!="":
 			n+=1
 	return n
 
@@ -592,14 +592,22 @@ static func _service_tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: D
 	elif str(sv.tipo)=="consulta" and not bool(sv.feito):
 		var wf: Dictionary=Campaign.welfare(state)
 		var txt: String
-		if int(wf.n)==0:
+		var wc: Dictionary=Campaign.welfare_cows(state)
+		if int(wf.n)==0 and int(wc.n)==0:
 			txt="Não encontrei galinhas no galinheiro. Se foram soltas, recolha-as antes da noite."
+		elif int(wf.n)==0:
+			txt="Examinei a vaca: está %s (condição %d%%)." % [str(wc.label),roundi(float(wc.fed)*100.0)]
+			txt+=(" "+" ".join(wc.tips)) if not wc.tips.is_empty() else " Continue com pasto, feno quando faltar e ordenha todo dia."
 		else:
 			txt="Examinei %d galinha(s): estão %s (alimentação %d%%)." % [int(wf.n),str(wf.label),roundi(float(wf.fed)*100.0)]
 			if not wf.tips.is_empty():
 				txt+=" "+" ".join(wf.tips)
 			else:
 				txt+=" Continue assim: água, grão e porta fechada à noite."
+			if int(wc.n)>0:
+				txt+=" A vaca está %s (condição %d%%)." % [str(wc.label),roundi(float(wc.fed)*100.0)]
+				if not wc.tips.is_empty():
+					txt+=" "+" ".join(wc.tips)
 		if bool(c.flags.get("fox_visits",0)) or int(c.flags.get("fox_visits",0))>0:
 			txt+=" Vi rastros de raposa por perto."
 			r.know["raposa_rondando"]={"dia":int(w.day),"fonte":"obs"}
@@ -648,6 +656,40 @@ static func sell_to_helena(state: Dictionary,world: Dictionary) -> Dictionary:
 		_trace(r,world,"comprou","%.1f %s por %d (+%d pela amizade)" % [amt,item,int(res.total),bonus])
 		return {"ok":true,"message":"Helena comprou %.1f %s: %d moedas (+%d pela amizade)." % [amt,str(Campaign.ITEMS[item].name),int(res.total),bonus],"total":int(res.total)+bonus}
 	return {"ok":false,"message":"Hoje a Helena já comprou o que precisava, ou você não tem nada que ela compre."}
+
+## Commission a repair from the carpenter: starts the real repair (the player supplies the wood) and hires him for it in one step; refused with a reason otherwise.
+static func commission_block(state: Dictionary,struct_id: String,world: Dictionary) -> String:
+	var c: Dictionary=state.farm.campaign
+	var info: Dictionary=Campaign.repair_info(c,struct_id)
+	if info.is_empty():
+		return "Isto não pode ser reformado nesta fase."
+	if info.done:
+		return "Já está reformado."
+	if c.work!=null:
+		return "Já há uma obra em andamento."
+	if float(info.have)<float(info.wood)-1e-9:
+		return "Falta madeira: %.1f de %.1f kg C (o carpinteiro usa a sua madeira)." % [float(info.have),float(info.wood)]
+	var r: Dictionary=ensure(state).res.tobias
+	if r.has("servico"):
+		return "Tobias já está ocupado."
+	if not _at_work("tobias",r,float(world.hour)):
+		return "Tobias não está trabalhando agora."
+	if int(c.money)<int(SERV.tobias.preco):
+		return "Faltam moedas (%d)." % int(SERV.tobias.preco)
+	return ""
+
+static func commission(state: Dictionary,struct_id: String,world: Dictionary) -> Dictionary:
+	var why: String=commission_block(state,struct_id,world)
+	if why!="":
+		return {"ok":false,"message":why}
+	var sr: Dictionary=Campaign.start_repair(state,struct_id)
+	if not sr.ok:
+		return sr
+	var hr: Dictionary=request_service(state,"tobias",world)
+	if not hr.ok:      # never leave a half-done commission: give the wood back by cancelling the work
+		Campaign.cancel_work(state)
+		return hr
+	return {"ok":true,"message":"Encomenda feita: %s Tobias vai até a obra." % str(sr.message)}
 
 static func pop_events(state: Dictionary) -> Array:
 	var st: Dictionary=ensure(state)

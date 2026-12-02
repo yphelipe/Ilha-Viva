@@ -27,7 +27,7 @@ func setup(v,cs) -> void:
 	tabs=HBoxContainer.new()
 	tabs.position=Vector2(20,14)
 	add_child(tabs)
-	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["diary","Diário"]]:
+	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["village","Aldeia"],["diary","Diário"]]:
 		var b=Button.new()
 		b.text=t[1]
 		b.custom_minimum_size=Vector2(70,30)
@@ -78,6 +78,8 @@ func _tab(t: String) -> void:
 			_acts()
 		"look":
 			_look()
+		"village":
+			_village()
 		"diary":
 			_diary()
 
@@ -139,9 +141,9 @@ func _shop() -> void:
 	var c: Dictionary=camps.camp()
 	_label("Loja do vale — entrega amanhã na caixa do portão. Moedas: %d" % c.money)
 	Campaign.ensure_market(c)
-	for k in ["muda_alface","muda_feijao","muda_cenoura","muda_tomate","racao","galinha"]:
+	for k in ["muda_alface","muda_feijao","muda_cenoura","muda_tomate","racao","feno","galinha","vaca"]:
 		var it: Dictionary=Campaign.ITEMS[k]
-		var n: float=10.0 if k=="racao" else 1.0
+		var n: float=10.0 if k in ["racao","feno"] else 1.0
 		var price: int=Campaign.price_buy(c,k)*int(n)
 		var stock: int=int(c.market[k].stock)
 		var kk=k
@@ -172,6 +174,52 @@ func _sell() -> void:
 			_button("Vender tudo (%d) de %s por ~%d moedas" % [int(qq),Campaign.ITEMS[k].name,roundi(unit*qq)],func(): _report(vale.sim.sell(kk,qq)))
 	if not any:
 		_label("Você não tem nada que o mercado compre: ovos, alface, feijão-vagem, cenoura ou tomate.")
+
+## Village tab: residents, their state, the services with the reason when unavailable, carpenter commissions and the vet's last guidance.
+func _village() -> void:
+	var Mor=vale.Moradores
+	var st: Dictionary=Mor.ensure(vale.sim.state)
+	var world: Dictionary=vale.resident_world()
+	_label("Aldeia do Vale do Amieiro (arte dos moradores ainda temporária). Serviços só no expediente e com o morador no lugar.")
+	for id in Mor.ids():
+		var d: Dictionary=Mor.defs().moradores[id]
+		var r: Dictionary=st.res[id]
+		_label("%s — %s: %s | amizade %d | sabe %d fatos" % [str(d.nome),str(d.profissao),vale.resident_status(id),int(r.rel_player.value),r.know.size()])
+		var why: String="" if id!="helena" else Mor.service_block(vale.sim.state,"helena",world)
+		if id!="helena":
+			why=Mor.service_block(vale.sim.state,id,world)
+		var idd: String=id
+		var b: Button=Button.new()
+		b.text=vale.resident_service_label(id)+("" if why=="" else "  — "+why)
+		b.custom_minimum_size=Vector2(580,30)
+		b.add_theme_font_size_override("font_size",12)
+		b.focus_mode=Control.FOCUS_NONE
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.disabled=why!="" and id!="tobias"
+		b.pressed.connect(func():
+			vale.resident_service(idd)
+			_tab("village"))
+		if id!="tobias":
+			body.add_child(b)
+		if id=="clara" and r.has("diagnostico"):
+			_label("Última orientação da Clara (dia %d): %s" % [int(r.diagnostico.dia),str(r.diagnostico.texto)])
+		if id=="tobias":
+			_label("Encomendar obra ao Tobias (você fornece a madeira; ele cobra %d e trabalha junto):" % int(Mor.SERV.tobias.preco))
+			for sid in ["galinheiro","deposito","cerca_horta"]:
+				var cb: String=Mor.commission_block(vale.sim.state,sid,world)
+				var sname: String=str(Campaign.STRUCTS[sid].name)
+				var bb: Button=Button.new()
+				bb.text="Encomendar: %s%s" % [sname,"" if cb=="" else "  — "+cb]
+				bb.custom_minimum_size=Vector2(580,30)
+				bb.add_theme_font_size_override("font_size",12)
+				bb.focus_mode=Control.FOCUS_NONE
+				bb.alignment=HORIZONTAL_ALIGNMENT_LEFT
+				bb.disabled=cb!=""
+				var sid2: String=sid
+				bb.pressed.connect(func():
+					vale.resident_commission(sid2)
+					_tab("village"))
+				body.add_child(bb)
 
 func _works() -> void:
 	var c: Dictionary=camps.camp()

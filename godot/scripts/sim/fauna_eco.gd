@@ -186,6 +186,8 @@ static func intake_target(a: Dictionary) -> float:
 	var base: float=sp.need*1.15/sp.assim*_scale(a)*_lact(a)
 	if a.kind=="hen" and str(a.get("owner",""))!="" and int(a.age)>=140:
 		base+=0.72*EGG_C/sp.assim     # feed that pays for the eggs
+	if a.kind=="cow" and str(a.get("owner",""))!="" and bool(a.get("dairy",false)):
+		base+=MILK_L*MILK_C_L/sp.assim     # feed that pays for the milk
 	# Rebuild a two-day safety reserve (metabolism runs before the daily meal).
 	var refill: float=maxf(0.0,sp.need*_scale(a)*2.0-a.reserve.C)/sp.assim
 	return minf(base+refill,maxf(sp.bite*_scale(a)*_lact(a),base))
@@ -297,6 +299,16 @@ static func feed(st: Dictionary,farm: Dictionary,a: Dictionary,minutes: float) -
 			_tally(st,a.kind,"purchased",tc)
 			_assimilate(st,a,_stock(tc,tn),0.8,s)
 			eaten+=tc
+	if camp!=null and a.kind=="cow" and str(a.get("owner",""))!="" and camp.get("manger",{"C":0.0}).C>1e-7:
+		var mc: float=minf(want,camp.manger.C)
+		var mn: float=camp.manger.N*mc/camp.manger.C
+		camp.manger.C-=mc
+		camp.manger.N-=mn
+		st.ledger.purchasedC+=mc
+		st.ledger.purchasedN+=mn
+		_tally(st,a.kind,"purchased",mc)
+		_assimilate(st,a,_stock(mc,mn),0.6,s)
+		eaten+=mc
 	for d in sp.diet:
 		if want-eaten<=1e-12:
 			break
@@ -511,6 +523,7 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 				_managed_feed(st,farm,a,target-a.fedToday)
 	_fox_daily(st,farm,day,cl,events,observed)
 	_laying(st,farm,day,cl,events)
+	_milking(st,farm,day,cl,events)
 	var males_ok: Array=[]
 	for a in alive_of(st,"rabbit"):
 		if a.sex=="M" and int(a.age)>=RABBIT.maturity and a.hunger<0.75:
@@ -673,6 +686,54 @@ static func _coop_secure(camp: Dictionary) -> bool:
 ## Eggs are laid only by adult owned hens that ate enough today, are in condition and have a
 ## hen-day light cycle. The egg is taken from the hen's reserve (C and N), never created.
 ## No rooster is needed; eggs are unfertilised in M06.
+const MILK_L=6.0          ## litres per well-fed day (hypothesis, not calibrated)
+const MILK_C_L=0.055      ## kg C per litre of milk (fat+protein+lactose)
+const MILK_N_L=0.0053     ## kg N per litre (protein / 6.38)
+const MILK_CAP_L=14.0     ## uncollected milk cap: beyond it the cow simply stops being milked (no matter is created)
+
+## Owned lactating cows give milk from their own reserve when well fed (same accounting as eggs: ledger.eggC/eggN leaves the fauna, lands in campaign.milk).
+static func _milking(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array) -> void:
+	var camp=farm.get("campaign")
+	if camp==null:
+		return
+	if not camp.has("milk"):
+		camp["milk"]={"L":0.0,"C":0.0,"N":0.0,"stale":0}
+	var pool: Dictionary=camp.milk
+	pool["stale"]=int(pool.stale)+1 if float(pool.L)>=8.0 else 0
+	for a in alive_of(st,"cow"):
+		if str(a.get("owner",""))=="" or not bool(a.get("dairy",false)) or a.away:
+			continue
+		var ratio: float=clampf(float(a.fedToday)/maxf(intake_target(a),1e-9),0.0,1.0)
+		if ratio<0.6:
+			continue                                     # poorly fed cows dry up for the day (visible in the vet's report)
+		var litres: float=MILK_L*ratio*(0.9+0.2*noise(day,int(a.id)+700))
+		litres=minf(litres,MILK_CAP_L-float(pool.L))
+		if int(pool.stale)>=3:
+			litres*=0.4                                  # milk left in the udder for days: production falls
+		var c_need: float=litres*MILK_C_L
+		var n_need: float=litres*MILK_N_L
+		if litres<=0.01 or a.reserve.C<c_need+0.05 or a.reserve.N<n_need+0.004:
+			continue
+		a.reserve.C-=c_need
+		a.reserve.N-=n_need
+		st.ledger.eggC+=c_need
+		st.ledger.eggN+=n_need
+		pool.L=float(pool.L)+litres
+		pool.C=float(pool.C)+c_need
+		pool.N=float(pool.N)+n_need
+		camp.counters["milkL"]=float(camp.counters.get("milkL",0.0))+litres
+
+## A purchased lactating cow arrives (boundary input accounted by the ledger, like hens).
+static func spawn_cow(st: Dictionary,x: float,y: float) -> Dictionary:
+	var ind=individual(st.nextId,"cow",x,y,"F",1100)
+	st.nextId+=1
+	ind.owner="player"
+	ind["dairy"]=true     # separate from the per-day "lactating" flag (recomputed daily for rabbits)
+	st.ledger.purchasedC+=ind.C+ind.reserve.C
+	st.ledger.purchasedN+=ind.N+ind.reserve.N
+	st.animals.append(ind)
+	return ind
+
 static func _laying(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array) -> void:
 	var camp=farm.get("campaign")
 	if camp==null:

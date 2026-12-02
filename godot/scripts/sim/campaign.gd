@@ -19,6 +19,7 @@ const START_MONEY=500
 const CARRY_KG_BASE=150.0     ## cellar of the old house
 const CARRY_KG_DEPOT=500.0    ## repaired depot
 const MAX_HENS=4
+const MAX_COWS=1
 const EGG_C=0.0073
 const EGG_N=0.0011
 const FEED_C_PER_KG=0.378
@@ -33,7 +34,11 @@ const ITEMS={
 	"muda_cenoura":{"name":"Mudas de cenoura","unit":"bandeja","kind":"seed","price":26,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"carrot","fresh_kg":0.5,"stock":4,"skill":["agricultura",1]},
 	"muda_tomate":{"name":"Mudas de tomate","unit":"bandeja","kind":"seed","price":40,"C":0.8,"N":0.0444,"shelf":10.0,"crop":"tomato","fresh_kg":0.5,"stock":3,"skill":["agricultura",2]},
 	"racao":{"name":"Ração de postura","unit":"kg","kind":"feed","price":2,"C":FEED_C_PER_KG,"N":FEED_N_PER_KG,"shelf":9999.0,"fresh_kg":1.0,"stock":120},
+	"feno":{"name":"Feno","unit":"kg","kind":"feed","price":2,"C":0.42,"N":0.0105,"shelf":9999.0,"fresh_kg":1.0,"stock":150},
 	"galinha":{"name":"Galinha poedeira adulta","unit":"animal","kind":"animal","price":38,"stock":3},
+	"vaca":{"name":"Vaca leiteira","unit":"animal","kind":"animal","price":340,"stock":1},
+	"leite":{"name":"Leite","unit":"L","kind":"produce","price":3,"shelf":2.5,"dm":0.125,"sell_cap":40},
+	"queijo_fresco":{"name":"Queijo fresco","unit":"kg","kind":"produce","price":12,"shelf":40.0,"dm":0.55,"sell_cap":10},
 	"ovo":{"name":"Ovo","unit":"un","kind":"egg","price":1,"C":EGG_C,"N":EGG_N,"shelf":21.0,"fresh_kg":0.058,"sell_cap":60},
 	"alface":{"name":"Alface","unit":"kg","kind":"produce","price":1,"shelf":5.0,"dm":0.05,"sell_cap":40},
 	"feijao":{"name":"Feijão-vagem","unit":"kg","kind":"produce","price":2,"shelf":7.0,"dm":0.10,"sell_cap":25},
@@ -49,6 +54,7 @@ const ITEMS={
 const RECIPES={
 	"conserva_feijao":{"nome":"Conservar feijão-vagem","entrada":"feijao","saida":"conserva_feijao","energia":0.05,"skill":["agricultura",0]},
 	"conserva_cenoura":{"nome":"Conservar cenoura","entrada":"cenoura","saida":"conserva_cenoura","energia":0.05,"skill":["agricultura",1]},
+	"queijo_fresco":{"nome":"Fazer queijo fresco","entrada":"leite","saida":"queijo_fresco","energia":0.03,"skill":["pecuaria",0]},
 	"tomate_seco":{"nome":"Secar tomate","entrada":"tomate","saida":"tomate_seco","energia":0.06,"skill":["agricultura",2]},
 }
 const CROPS={
@@ -73,7 +79,7 @@ static func create(garden_cells: Array) -> Dictionary:
 	var inv={}
 	var c: Dictionary={"schema":1,"profile":"campaign","money":START_MONEY,"inv":inv,
 		"needs":{"hunger":0.15,"thirst":0.1,"energy":0.92},"structures":structs,"work":null,
-		"trough":{"C":0.0,"N":0.0},"nest":{"eggs":0,"C":0.0,"N":0.0},"doors":{"galinheiro":false},
+		"trough":{"C":0.0,"N":0.0},"nest":{"eggs":0,"C":0.0,"N":0.0},"manger":{"C":0.0,"N":0.0},"doors":{"galinheiro":false},
 		"orders":[],"delivered":[],"market":{},"fin":{"income":0,"expenses":0,"log":[]},
 		"counters":{"boughtC":0.0,"boughtN":0.0,"soldC":0.0,"soldN":0.0,"eatenC":0.0,"eatenN":0.0,"structC":0.0,"eggsLaid":0,"spoilC":0.0,"spoilN":0.0},
 		"tx":{},"next_id":1,"plots":{},"flags":{"first_night_done":false,"fox_visits":0,"fox_blocked":0,"hens_lost":0},"day_stats":{}}
@@ -453,6 +459,21 @@ static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_
 	var m: Dictionary=c.market[item]
 	if m.stock<amount-1e-9:
 		return _r(false,"O vendedor só tem %d." % int(m.stock))
+	if item=="vaca":
+		if c.structures.cerca_horta.state!="reparada":
+			return _r(false,"A vaca precisa de pasto cercado: reforme a cerca antes.")
+		if c.structures.deposito.state!="reparado":
+			return _r(false,"Guardar leite e feno exige o depósito reformado.")
+		var Fa=load("res://scripts/sim/fauna_eco.gd")
+		var owned: int=0
+		for a in Fa.alive_of(state.fauna,"cow"):
+			if str(a.get("owner",""))!="":
+				owned+=1
+		for o in c.orders:
+			if o.item=="vaca" and o.status in ["reserved","in_transit"]:
+				owned+=1
+		if owned>=MAX_COWS:
+			return _r(false,"A propriedade comporta %d vaca leiteira por enquanto." % MAX_COWS)
 	if item=="galinha":
 		if c.structures.galinheiro.state!="reparado":
 			return _r(false,"O galinheiro precisa estar reformado antes de receber galinhas.")
@@ -557,12 +578,50 @@ static func fill_trough(state: Dictionary,kg: float) -> Dictionary:
 	c.trough.N+=lot.N
 	return _r(true,"Ração colocada no cocho: %.1f kg." % kg)
 
+## Hay into the manger (cow feed). Cap 20 kg of hay; refuses without a cow to feed or without hay.
+static func fill_manger(state: Dictionary,kg: float) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	if not c.has("manger"):
+		c["manger"]={"C":0.0,"N":0.0}
+	if qty(c,"feno")<kg-1e-9:
+		return _r(false,"Você não tem feno suficiente.")
+	if c.manger.C/0.42+kg>20.0:
+		return _r(false,"A manjedoura está cheia.")
+	var lot=_take(c,"feno",kg)
+	c.manger.C+=lot.C
+	c.manger.N+=lot.N
+	return _r(true,"Feno na manjedoura: %.1f kg." % kg)
+
 static func toggle_door(state: Dictionary,id: String) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	if c.structures.galinheiro.state!="reparado":
 		return _r(false,"A porta do galinheiro não funciona: reforme-o primeiro.")
 	c.doors[id]=not c.doors[id]
 	return _r(true,"Porta do galinheiro %s." % ("aberta" if c.doors[id] else "fechada"))
+
+## Milking: moves the milk in the udder pool to the inventory (same C/N). Needs the player to carry it (weight) and the depot for storage.
+static func milk_block(state: Dictionary) -> String:
+	var c: Dictionary=state.farm.campaign
+	var p: Dictionary=c.get("milk",{"L":0.0})
+	if float(p.L)<0.5:
+		return "Ainda não há leite para ordenhar."
+	if weight_kg(c)+float(p.L)>capacity_kg(c):
+		return "Você não consegue carregar mais."
+	return ""
+
+static func milk_cow(state: Dictionary) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var why: String=milk_block(state)
+	if why!="":
+		return _r(false,why)
+	var p: Dictionary=c.milk
+	var l: float=float(p.L)
+	_add_lot(c,"leite",l,float(p.C),float(p.N),"external")
+	p.L=0.0
+	p.C=0.0
+	p.N=0.0
+	p.stale=0
+	return _r(true,"Ordenha: %.1f L de leite." % l,{"litros":l})
 
 static func collect_eggs(state: Dictionary) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
@@ -584,6 +643,32 @@ static func coop_secure(c: Dictionary) -> bool:
 
 ## Derived hen welfare (0..1, no mass): fed share of the day's target, coop repaired, door closed at night. Used for
 ## warnings and the status screen; it never creates or removes matter.
+## Cow welfare (owned cows): fed share, pasture/fence, uncollected milk; guidance text for the vet. Never silent: n=0 says so explicitly.
+static func welfare_cows(state: Dictionary) -> Dictionary:
+	var Fauna=load("res://scripts/sim/fauna_eco.gd")
+	var c: Dictionary=state.farm.campaign
+	var cows: Array=[]
+	for a in Fauna.alive_of(state.fauna,"cow"):
+		if str(a.get("owner",""))!="":
+			cows.append(a)
+	if cows.is_empty():
+		return {"n":0,"score":1.0,"fed":1.0,"label":"sem vacas","tips":[]}
+	var fed=0.0
+	for a in cows:
+		# today's meal share OR body condition (reserve), whichever is higher: at the start of a day nobody has eaten yet
+		var today: float=clampf(float(a.fedToday)/maxf(Fauna.intake_target(a),1e-9),0.0,1.0)
+		var cond: float=clampf(float(a.reserve.C)/float(Fauna.SPECIES.cow.reserve),0.0,1.0)
+		fed+=maxf(today,cond)
+	fed/=float(cows.size())
+	var tips: Array=[]
+	var p: Dictionary=c.get("milk",{"L":0.0,"stale":0})
+	if float(p.L)>=8.0:
+		tips.append("Há %.0f L de leite sem ordenhar: ordenhe para a vaca não secar." % float(p.L))
+	if fed<0.6:
+		tips.append("A vaca está magra e comendo pouco: o pasto não basta, ponha feno na manjedoura.")
+	var score: float=0.7*fed+0.3*(1.0 if float(p.L)<8.0 else 0.4)
+	return {"n":cows.size(),"score":score,"fed":fed,"label":"bem" if score>=0.75 else ("regular" if score>=0.5 else "mal"),"tips":tips}
+
 static func welfare(state: Dictionary) -> Dictionary:
 	var Fauna=load("res://scripts/sim/fauna_eco.gd")
 	var c: Dictionary=state.farm.campaign

@@ -112,7 +112,10 @@ func end_day() -> Array:
 		var dl: Dictionary=state.farm.campaign.delivery
 		for sp in cd.spawn:
 			for i in range(int(sp.qty)):
-				Fauna.spawn_hen(state.fauna,float(dl.x)+i*6.0,float(dl.y))
+				if str(sp.item)=="vaca":
+					Fauna.spawn_cow(state.fauna,float(dl.x)+20.0,float(dl.y)+10.0)
+				else:
+					Fauna.spawn_hen(state.fauna,float(dl.x)+i*6.0,float(dl.y))
 	var has_eco: bool=state.farm.has("eco")
 	if has_eco:
 		Ecology.pre(state.farm,cl)
@@ -292,6 +295,20 @@ func fill_trough(kg: float) -> Dictionary:
 
 func toggle_door() -> Dictionary:
 	return Campaign.toggle_door(state,"galinheiro")
+
+func fill_manger(kg: float) -> Dictionary:
+	var r=Campaign.fill_manger(state,kg)
+	if r.ok:
+		_with(r,Progress.award(state,"pecuaria",1,"fed"))
+	return r
+
+func milk_cow() -> Dictionary:
+	var l: float=float(camp().get("milk",{"L":0.0}).L)
+	var r=Campaign.milk_cow(state)
+	if r.ok:
+		advance(15.0)
+		_with(r,Progress.award(state,"pecuaria",3+int(l),"milked"))
+	return r
 
 func collect_eggs() -> Dictionary:
 	var n: int=int(camp().nest.eggs)

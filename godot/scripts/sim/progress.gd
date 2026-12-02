@@ -36,7 +36,7 @@ static func fresh() -> Dictionary:
 	var xp={}
 	for k in SKILLS:
 		xp[k]=0
-	return {"v":1,"xp":xp,"goals":{},"stats":{"planted":0,"watered":0,"harvested":0,"eggs":0,"wood_actions":0,"repairs":0,"sold_value":0,"nights":0,"hens_bought":0,"fed":0,"processed":0}}
+	return {"v":1,"xp":xp,"goals":{},"stats":{"planted":0,"watered":0,"harvested":0,"eggs":0,"wood_actions":0,"repairs":0,"sold_value":0,"nights":0,"hens_bought":0,"fed":0,"processed":0,"milked":0}}
 
 ## Lazy creation: saves from M05/M06 (no key) migrate by receiving a fresh progress block.
 static func ensure(c: Dictionary) -> Dictionary:

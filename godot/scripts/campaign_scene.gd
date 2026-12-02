@@ -227,6 +227,12 @@ func actions_here() -> Array:
 	for rid in vale.residents_near(p,38.0):
 		out.append({"label":"Conversar com %s" % str(vale.resident_name(rid)),"kind":"talk","rid":rid})
 		out.append({"label":vale.resident_service_label(rid),"kind":"service","rid":rid})
+	var cow=vale.owned_cow_near(p,52.0)
+	if cow!=null:
+		var mp: Dictionary=c.get("milk",{"L":0.0})
+		out.append({"label":"Ordenhar (%.1f L)" % float(mp.L),"kind":"milk"})
+		if Campaign.qty(c,"feno")>=1.0:
+			out.append({"label":"Feno na manjedoura (1 kg)","kind":"manger"})
 	if p.distance_to(delivery_pos)<42:
 		out.append({"label":"Receber entrega" if not c.delivered.is_empty() else "Caixa vazia","kind":"collect_delivered"})
 	if vale.active_room=="galinheiro" or p.distance_to(door_mid)<40:
@@ -331,6 +337,10 @@ func _perform_now(a: Dictionary) -> void:
 			r=sim.fill_trough(1.0)
 		"eggs":
 			r=sim.collect_eggs()
+		"milk":
+			r=sim.milk_cow()
+		"manger":
+			r=sim.fill_manger(1.0)
 		"plant":
 			r=sim.plant_crop(int(a.index),a.crop)
 		"harvest":
