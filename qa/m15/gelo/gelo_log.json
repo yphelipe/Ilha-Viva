@@ -1,0 +1,50 @@
+[
+  {
+    "ar": 1.0,
+    "corredeira_cobertura": 0.0,
+    "etapa": "0_antes",
+    "gas_remanso": 1.0,
+    "remanso_cm": 0.0,
+    "remanso_cobertura": 0.0
+  },
+  {
+    "ar": -8.2,
+    "corredeira_cobertura": 0.0,
+    "etapa": "1_dia6",
+    "gas_remanso": 0.15,
+    "remanso_cm": 6.0,
+    "remanso_cobertura": 0.93
+  },
+  {
+    "ar": -17.6,
+    "corredeira_cobertura": 0.08,
+    "etapa": "2_dia12",
+    "gas_remanso": 0.15,
+    "remanso_cm": 6.2,
+    "remanso_cobertura": 0.93
+  },
+  {
+    "ar": -11.2,
+    "corredeira_cobertura": 0.13,
+    "etapa": "3_dia20",
+    "gas_remanso": 0.15,
+    "remanso_cm": 7.1,
+    "remanso_cobertura": 0.93
+  },
+  {
+    "ar": 14.5,
+    "corredeira_cobertura": 0.0,
+    "etapa": "4_degelo_dia4",
+    "gas_remanso": 1.0,
+    "remanso_cm": 0.0,
+    "remanso_cobertura": 0.0
+  },
+  {
+    "ar": 17.8,
+    "corredeira_cobertura": 0.0,
+    "etapa": "5_degelo_dia10",
+    "gas_remanso": 1.0,
+    "remanso_cm": 0.0,
+    "remanso_cobertura": 0.0
+  }
+]

@@ -50,7 +50,7 @@ static func daily(state: Dictionary,air: float,water_temps: Array,snow_cm: float
 		# a água precisa estar fria (perto de 0 °C) para o gelo começar; com gelo já formado ele continua crescendo enquanto o ar está abaixo de 0
 		var can_start: bool=wt<=2.5 or float(r.cm)>0.0
 		if air<0.0 and can_start and float(r.fdd)>thr:
-			var alpha: float=GROW*(1.0-0.5*float(FLOW[k]))/(1.0+snow_cm/12.0)
+			var alpha: float=GROW*(1.0-0.5*float(FLOW[k]))/(1.0+snow_cm/25.0)
 			var target: float=alpha*sqrt(float(r.fdd)-thr)
 			r.cm=maxf(float(r.cm),minf(target,float(r.cm)+3.0))     # no máximo 3 cm/dia
 		elif air>0.0 and float(r.cm)>0.0:

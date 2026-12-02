@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1633.0,
- "balance_verified_at": "2026-12-02T19:58:47.761452+00:00",
+ "balance_verified": 1627.0,
+ "balance_verified_at": "2026-12-02T20:00:51.370852+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6250,12 +6250,58 @@
    "phase": "lot4",
    "category": "actions",
    "estimate": 3,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/characters/animations",
    "note": "masc ordenhar ['east', 'south', 'north'] (v3 texto, 8 quadros)",
    "balance_before": 1633.0,
    "created": "2026-12-02T19:58:47.761452+00:00",
    "job_id": "92c79345-620e-4bae-9296-6f4122bc826c+c3e0ca39-f89b-49cc-a65b-151aea42fc41+ce900067-f526-48b7-bcaf-0076877422b9",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1630.0
+  },
+  {
+   "id": "acao_fem_ordenhar_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem ordenhar ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1630.0,
+   "created": "2026-12-02T19:59:41.820744+00:00",
+   "job_id": "371b7ed2-6aa7-472a-b8ac-98537b8b57bd+81d5a791-ccaa-4c59-8c6e-5e3078e93fb3+b6bac4cc-d873-4af2-85a4-9fcee8cf62c3",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1627.0
+  },
+  {
+   "id": "acao_masc_carregar_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "submitted",
+   "endpoint": "/characters/animations",
+   "note": "masc carregar ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1627.0,
+   "created": "2026-12-02T20:00:51.370852+00:00",
+   "job_id": "5fff2ad7-1878-4d34-8af0-f1bc1e6d1c28+8b23cfdf-9011-4da8-b6f8-6ef3e0a7d368+23730fc8-f5f7-4fea-9dba-e30da4794444",
    "response_keys": [
     "background_job_ids",
     "directions",
