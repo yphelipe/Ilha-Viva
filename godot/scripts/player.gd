@@ -47,6 +47,7 @@ var water_sub: float = 0.0          # fraction of the body below the waterline (
 var water_t: float = 0.0
 var water_state_prev: String="terra"
 var swim_phase: float=0.0
+var wake_t: float=0.0
 var bob: float=0.0
 var splash: Array=[]
 signal stepped(run: bool)             # a foot touched the ground (walk/run frames 0 and 4): footstep sound hook
@@ -292,10 +293,11 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO,8.0+ph2*13.0,0.0,TAU,24,Color(0.85,0.95,1.0,0.4*(1.0-ph2)),1.2)
 	draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
 
-func set_water(depth_state: String,delta: float) -> void:
+func set_water(depth_state: String,delta: float,depth: float=-1.0) -> void:
 	var AguaH=preload("res://scripts/sim/agua_hero.gd")
-	water_mult=float(AguaH.SPEED[depth_state])
-	var target: float=float(AguaH.SUBMERGE[depth_state])
+	# M17: com a profundidade real, velocidade e linha d'água variam continuamente (entrada progressiva); sem ela, valores discretos do estado
+	water_mult=float(AguaH.SPEED[depth_state]) if depth<0.0 else (AguaH.speed_of(depth) if depth_state!="terra" else 1.0)
+	var target: float=float(AguaH.SUBMERGE[depth_state]) if depth<0.0 else (AguaH.submerge_of(depth) if depth_state!="terra" else 0.0)
 	# entering/leaving: the waterline climbs and falls over ~0.35 s instead of snapping, with a splash burst when the state changes
 	if depth_state!=water_state_prev:
 		if depth_state!="terra" or water_state_prev!="terra":
@@ -308,6 +310,12 @@ func set_water(depth_state: String,delta: float) -> void:
 			bob=sin(water_t*5.5)*0.9            # head and shoulders bob with the stroke
 		else:
 			bob=0.0
+		# esteira (M17): ao se mover, gotas curtas saem da linha d'água para trás; mais fortes ao nadar
+		wake_t-=delta
+		if velocity.length()>5.0 and wake_t<=0.0:
+			wake_t=0.16 if depth_state=="nado" else 0.24
+			var back: Vector2=-velocity.normalized()
+			splash.append({"p":Vector2(0,-40.0+41.0*(1.0-water_sub)),"v":back*18.0+Vector2(0,-12.0),"life":0.35})
 	else:
 		bob=0.0
 	for d in splash:

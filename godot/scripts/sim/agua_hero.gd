@@ -3,7 +3,9 @@ extends RefCounted
 ## custo de energia (maior no frio), recusa de nado quando exausto e passagem pela contabilidade da campanha. Sem arte nova:
 ## o corpo é recortado na linha d'água (player.gd) e as marolas são desenhadas por código.
 const SHALLOW=0.5          ## depth below this = wading (vau)
-const BANK_PX=8.0          ## distance from the bank (px) at which depth reaches 1.0
+const BANK_PX=16.0         ## M17: rampa de margem (px, ~0,8 m): a profundidade sobe em S (smoothstep) da margem (0) até aqui (1,0) — entrada progressiva, sem degrau
+const NADO_IN=0.62         ## histerese: entra em nado acima disto e só volta a vadear abaixo de NADO_OUT (sem tremer na fronteira)
+const NADO_OUT=0.46
 const MIN_ENERGY_DEEP=0.15
 const EXHAUSTED=0.02        ## at or below this in deep water the swimmer is dragged ashore with a penalty ## below this the player cannot start swimming (refused with a reason)
 const SUBMERGE={"terra":0.0,"vau":0.22,"nado":0.40}
@@ -15,13 +17,44 @@ static func depth(p: Vector2,polys: Array) -> float:
 			var best: float=1e9
 			for i in range(pts.size()):
 				best=minf(best,Geometry2D.get_closest_point_to_segment(p,pts[i],pts[(i+1)%pts.size()]).distance_to(p))
-			return clampf(best/BANK_PX,0.08,1.0)
+			return clampf(smoothstep(0.0,1.0,best/BANK_PX),0.08,1.0)
 	return 0.0
 
 static func state_of(d: float) -> String:
 	if d<=0.0:
 		return "terra"
 	return "vau" if d<SHALLOW else "nado"
+
+## Estado com histerese: terra→vau ao tocar a água; vau→nado só acima de NADO_IN; nado→vau só abaixo de NADO_OUT.
+static func state_hyst(d: float,prev: String) -> String:
+	if d<=0.0:
+		return "terra"
+	if prev=="nado":
+		return "nado" if d>=NADO_OUT else "vau"
+	return "nado" if d>=NADO_IN else "vau"
+
+## Submersão visual e velocidade contínuas na profundidade (a linha d'água sobe com o corpo, não por estados).
+static func submerge_of(d: float) -> float:
+	if d<=0.0:
+		return 0.0
+	if d<SHALLOW:
+		return lerpf(0.0,SUBMERGE.vau,d/SHALLOW)
+	return lerpf(SUBMERGE.vau,SUBMERGE.nado,clampf((d-SHALLOW)/(1.0-SHALLOW),0.0,1.0))
+
+static func speed_of(d: float) -> float:
+	if d<=0.0:
+		return 1.0
+	if d<SHALLOW:
+		return lerpf(1.0,SPEED.vau,d/SHALLOW)
+	return lerpf(SPEED.vau,SPEED.nado,clampf((d-SHALLOW)/(1.0-SHALLOW),0.0,1.0))
+
+## Deriva da correnteza (px/s) pela tangente local do canal do atlas (IV-08): zero fora de canal, proporcional à profundidade (a lagoa não arrasta).
+static func current_drift(p: Vector2,d: float) -> Vector2:
+	if d<=0.0:
+		return Vector2.ZERO
+	var Atlas=preload("res://scripts/sim/atlas.gd")
+	var dir: Vector2=Atlas.flow_dir(p,40.0)
+	return dir*(6.0*d if d>=SHALLOW else 1.5*d)
 
 static func energy_per_min(st: String,temp_c: float) -> float:
 	match st:

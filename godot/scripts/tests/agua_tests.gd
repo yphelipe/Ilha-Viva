@@ -24,6 +24,27 @@ func _init() -> void:
 	check(AguaH.energy_per_min("nado",20.0)>AguaH.energy_per_min("vau",20.0) and AguaH.energy_per_min("terra",20.0)==0.0,"nadar cansa mais que vadear")
 	check(AguaH.energy_per_min("nado",2.0)>AguaH.energy_per_min("nado",22.0)*1.5,"água fria cansa bem mais")
 	check(not AguaH.can_start_deep(0.1) and AguaH.can_start_deep(0.6),"exausto não começa a nadar; descansado começa")
+	# M17: entrada progressiva (profundidade em S), histerese de nado, submersão/velocidade contínuas e correnteza pela tangente do canal
+	var prev: float=0.0
+	var maxstep: float=0.0
+	for xi in range(1,24):
+		var dd: float=AguaH.depth(Vector2(float(xi),20.0),polys)
+		maxstep=maxf(maxstep,absf(AguaH.submerge_of(dd)-AguaH.submerge_of(prev)))
+		prev=dd
+	check(maxstep<0.05,"a linha d'água sobe de forma contínua pela rampa de margem (maior salto %.3f por px)" % maxstep)
+	check(AguaH.state_hyst(0.55,"vau")=="vau" and AguaH.state_hyst(0.55,"nado")=="nado","histerese: 0,55 é vau vindo da margem e nado vindo do fundo")
+	check(AguaH.state_hyst(0.7,"vau")=="nado" and AguaH.state_hyst(0.3,"nado")=="vau" and AguaH.state_hyst(0.0,"nado")=="terra","histerese: limiares de entrada e saída do nado")
+	check(AguaH.speed_of(0.0)==1.0 and AguaH.speed_of(0.5)<AguaH.speed_of(0.2) and AguaH.speed_of(1.0)<=AguaH.SPEED.nado+0.001,"velocidade decresce com a profundidade")
+	check(AguaH.current_drift(Vector2(100,100),0.0)==Vector2.ZERO,"fora d'água não há correnteza")
+	var Atlas=preload("res://scripts/sim/atlas.gd")
+	var ch: Array=Atlas.meta().get("canais",[])
+	if not ch.is_empty():
+		var pp: Array=ch[0].pontos
+		var mid_p: Vector2=Vector2(float(pp[2][0]),float(pp[2][1]))
+		var dr: Vector2=AguaH.current_drift(mid_p,1.0)
+		var tg: Vector2=(Vector2(float(pp[3][0]),float(pp[3][1]))-Vector2(float(pp[2][0]),float(pp[2][1]))).normalized()
+		check(dr.length()>3.0 and dr.normalized().dot(Atlas.flow_dir(mid_p,40.0))>0.99,"a deriva segue a tangente local do canal (%.1f px/s)" % dr.length())
+		check(AguaH.current_drift(mid_p,1.0).length()>AguaH.current_drift(mid_p,0.3).length(),"mais fundo, mais correnteza")
 	# campaign accounting: energy falls with swimming time, minutes counted separately for wading and swimming
 	var w=S.make({"profile":"campaign","coop":{"x":915.0,"y":315.0},"delivery":{"x":735.0,"y":438.0}})
 	var c: Dictionary=w.camp()

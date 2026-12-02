@@ -1672,7 +1672,7 @@ func _update_water(delta: float) -> void:
 	if hero==null or water_polys.is_empty():
 		return
 	var d: float=AguaHero.depth(hero.position,water_polys)
-	var st: String=AguaHero.state_of(d)
+	var st: String=AguaHero.state_hyst(d,water_state)
 	var energy: float=1.0
 	if camps!=null:
 		energy=float(camps.camp().needs.energy)
@@ -1684,7 +1684,12 @@ func _update_water(delta: float) -> void:
 		if audio!=null and (st!="terra" or water_state!="terra"):
 			audio.play_sfx("regador_agua",-10.0)
 		water_state=st
-	hero.call("set_water",st,delta)
+	hero.call("set_water",st,delta,d)
+	if st!="terra" and not smoke:
+		# correnteza pela tangente local do canal: arrasta devagar o corpo na água funda (nada contra/a favor sente-se); lagoa e remanso não arrastam
+		var drift: Vector2=AguaHero.current_drift(hero.position,d)
+		if drift!=Vector2.ZERO:
+			hero.move_and_collide(drift*delta)
 	if st=="nado" and camps!=null and energy<=AguaHero.EXHAUSTED:
 		# safety: exhausted in deep water -> dragged to the nearest bank, shaken (energy floor) and a little thirstier; never stuck or drowned
 		hero.position=AguaHero.rescue_point(hero.position,water_polys)
