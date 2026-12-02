@@ -132,6 +132,9 @@ def build():
                     put(f"reed_{s}_{k}", v if k == 0 else v.transpose(Image.FLIP_LEFT_RIGHT)); n += 1
             else:
                 put(f"fern_{s}", v); n += 1
+    gate = load("porteira")
+    if gate is not None:
+        put("porteira", trim(gate)); n += 1
     toco = load("toco")
     if toco is not None:
         put("stump", trim(toco)); n += 1

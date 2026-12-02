@@ -241,8 +241,10 @@ func _refresh_dressing(c: Dictionary) -> void:
 		_clear_dressing("cerca_horta")
 		var nodes2: Array=[]
 		for it in Visuais.entry("cerca_horta",fs).get("vestimenta_nos_vaos",[]):
-			for gap in BROKEN_FENCES:
-				nodes2.append(_dress(str(it.tex),gap+Vector2(float(it.dx),float(it.dy))))
+			for gi in range(BROKEN_FENCES.size()):
+				if it.has("vao") and int(it.vao)!=gi:
+					continue          # a single gate at one gap, not at every gap
+				nodes2.append(_dress(str(it.tex),BROKEN_FENCES[gi]+Vector2(float(it.dx),float(it.dy))))
 		dressing["cerca_horta"]={"state":fs,"nodes":nodes2}
 
 func _clear_dressing(id: String) -> void:

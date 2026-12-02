@@ -232,7 +232,14 @@
    "reparada": {
     "rotulo": "Cerca reformada",
     "status_arte": "provisorio_props_e_tintura",
-    "vestimenta_nos_vaos": []
+    "vestimenta_nos_vaos": [
+     {
+      "tex": "porteira",
+      "dx": 0,
+      "dy": 6,
+      "vao": 0
+     }
+    ]
    }
   }
  }

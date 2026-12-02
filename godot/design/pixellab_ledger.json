@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1823.0,
- "balance_verified_at": "2026-12-02T12:26:37.156922+00:00",
+ "balance_verified": 1820.0,
+ "balance_verified_at": "2026-12-02T12:31:14.517271+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -2743,6 +2743,26 @@
    ],
    "actual": 3.0,
    "balance_after": 1820.0
+  },
+  {
+   "id": "construcoes_porteira_a",
+   "phase": "lot2",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "porteira da horta (cerca/portão)",
+   "balance_before": 1820.0,
+   "created": "2026-12-02T12:31:14.517271+00:00",
+   "job_id": "construcoes_porteira_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1819.0
   }
  ],
  "lot2_authorized": true,

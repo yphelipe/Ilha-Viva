@@ -79,3 +79,8 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 - **Sprites de vegetação** (`create-image-pixen`, sem fundo): árvores saem ótimas; arbusto/pedra pedem vista `low top-down` + contorno preto e descrição concreta ("granite boulder", "dense bush made of leaf clumps"); flores vêm sobre bloco de terra (recorte). Lado menor < 32 exige imagem quadrada (senão HTTP 422, custo 0). Variantes por estação, **sem geração**: gire o matiz só das folhas.
 - **Estados de construção**: `edit-image-pixen` do exterior original (mesma tela, múltiplo de 4) com descrição detalhada ("same barn abandoned and condemned: …; keep the same shape, camera angle, size and pixel art style") preservou forma e pegada nas 8 edições. Prédios de várias fatias (casa, celeiro) exigem montar a imagem composta antes (`tools/construcoes_compostos.py`).
 - **Saldo**: a API atualiza o saldo com atraso depois do job; espere ~8 s antes de conciliar (já em `pixellab_client.paid`) e confira no fim.
+
+## Lições comprovadas no M09.2
+- Animação v3 por texto: **pesca** funcionou (arremesso e vara à frente, 1 geração/direção); **deitar/dormir falhou** (o personagem só acena): para "deitado" gire o quadro de repouso já recolorido do jogador (sem crédito). Valide uma direção antes das demais.
+- Prop isolado de cerca/portão: `create-image-pixen` 48×40, vista `low top-down` e contorno preto sem "ground" saiu bom em 1 geração.
+- A guarda por fase (`lot2`, `lot3`) separa autorizações; relatório financeiro deve somar por fase (o antigo somava tudo no piloto).

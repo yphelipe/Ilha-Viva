@@ -28,3 +28,6 @@ Nada foi aprovado pelo usuário; nenhum teste em Android físico; áudio provis�
 
 ## Autoteste do fluxo real (`--campaign --fluxo`, com display) e defeitos que ele encontrou
 Menu principal → Novo jogo → criador → confirmação → cena de chegada automática → controle devolvido → conversa com moradora → inspetor F9 → save/load (`M08_FLUXO_OK`, também no CI). Em seu primeiro uso achou **dois defeitos que os testes sem cena não pegavam**: (1) "Novo jogo" apagava a aparência e a migração de saves antigos a marcava como confirmada (o criador nunca abriria); (2) a campanha nova começa no **dia 100** do calendário, então as condições `dia ≤ 1` das cenas nunca disparariam no jogo real; as condições passaram a usar progresso (noites dormidas) e o teste de cutscene simula o calendário em 100+.
+
+## Atualização M09.2 (CP-59)
+Pecuária de vacas (`campaign.gd`: compra/feno/leite/ordenha/queijo/bem-estar; `fauna_eco.gd`: `spawn_cow`, `_milking`, flag `dairy` separada de `lactating`, que é recalculada todo dia), pesca (`fish_daily/fish_attempt`; livro aquático `carbonOut/nitrogenOut`), sono deitado, aba Aldeia, porteira. Lição técnica: `lactating` era zerado a cada dia (leite nunca sairia); testes de pecuária e pesca provam o efeito comparando mundos com e sem a intervenção. Detalhes e números em `PAINEL_PRODUCAO_E_CONCLUSAO.md` (CP-59).

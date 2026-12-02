@@ -598,3 +598,6 @@ Estados visuais de construção são arte própria por estado (abandono, remendo
 
 ## Profissões e aldeia viva (M09)
 Os moradores prestam serviços reais (compra de produtos, ajuda em obras, consulta veterinária) ligados à economia e ao estado do mundo, e a aldeia vive acontecimentos e conversas mesmo sem o jogador. Ver `COMUNIDADE_IA_M08` (atualização M09).
+
+## Vacas, leite e pesca (M09.2)
+A vaca leiteira exige pasto cercado e depósito; só dá leite se bem alimentada (feno quando o pasto não basta) e se for ordenhada; leite vira queijo (dura mais). O riacho tem peixes que vivem do detrito da água; pescar tira peixes reais do estoque e o riacho se recupera com o tempo. A aldeia tem aba própria para serviços e encomendas.
