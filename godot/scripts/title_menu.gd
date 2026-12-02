@@ -108,7 +108,7 @@ func _add_btn(text: String,cb: Callable) -> Button:
 	b.text=text
 	b.custom_minimum_size=Vector2(300,46)
 	b.add_theme_font_size_override("font_size",20)
-	b.focus_mode=Control.FOCUS_NONE
+	preload("res://scripts/ui_kit.gd").style_button(b,"primary")
 	b.pressed.connect(func():
 		if vale.audio!=null:
 			vale.audio.play_sfx("ui_confirmar",-4.0,0.02,"Interface")
@@ -119,9 +119,8 @@ func _add_btn(text: String,cb: Callable) -> Button:
 func _panel(w: float,h: float) -> PanelContainer:
 	var p: PanelContainer=PanelContainer.new()
 	p.custom_minimum_size=Vector2(w,0)
-	var sb: StyleBoxFlat=StyleBoxFlat.new()
-	sb.bg_color=Color(0.09,0.07,0.05,0.93)
-	sb.set_corner_radius_all(8)
+	var Kit=preload("res://scripts/ui_kit.gd")
+	var sb: StyleBoxFlat=Kit.box(Color(Kit.WOOD.r,Kit.WOOD.g,Kit.WOOD.b,0.96),Kit.GOLD,8,2,true)
 	sb.set_content_margin_all(16)
 	p.add_theme_stylebox_override("panel",sb)
 	p.visible=false
@@ -134,12 +133,15 @@ func _build_cfg() -> void:
 	vb.add_theme_constant_override("separation",8)
 	panel_cfg.add_child(vb)
 	var h: Label=Label.new()
-	h.text="Configurações de som"
+	h.text="Configurações"
 	h.add_theme_font_size_override("font_size",22)
+	h.add_theme_color_override("font_color",Color("#d9b665"))
 	vb.add_child(h)
 	build_volume_sliders(vb,vale)
+	build_camera_option(vb,vale)
 	var back: Button=Button.new()
 	back.text="Voltar"
+	preload("res://scripts/ui_kit.gd").style_button(back,"primary")
 	back.custom_minimum_size=Vector2(0,40)
 	back.pressed.connect(func(): panel_cfg.visible=false; box.visible=true)
 	vb.add_child(back)
@@ -169,6 +171,46 @@ static func build_volume_sliders(parent: Control,vale_ref: Node) -> void:
 		row.add_child(l)
 		row.add_child(s)
 		parent.add_child(row)
+
+## Camera zoom presets (M11). 4/3, 5/3 and 2 give exact 4x, 5x and 6x pixels on a 1080p-class phone (viewport 640x360 = 3x base); persisted in user://config.cfg.
+const ZOOMS=[["Padrão (1,35x)",1.35],["Longe (4/3 = 4x exato)",1.3333],["Perto (5/3 = 5x exato)",1.6667],["Muito perto (2x = 6x exato)",2.0]]
+static func load_zoom() -> float:
+	var cf=ConfigFile.new()
+	if cf.load("user://config.cfg")==OK:
+		return float(cf.get_value("camera","zoom",1.35))
+	return 1.35
+
+static func build_camera_option(parent: Control,vale_ref: Node) -> void:
+	var row: HBoxContainer=HBoxContainer.new()
+	var l: Label=Label.new()
+	l.text="Aproximação"
+	l.custom_minimum_size=Vector2(110,0)
+	var ob: OptionButton=OptionButton.new()
+	ob.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var cur: float=load_zoom()
+	var sel: int=0
+	for i in range(ZOOMS.size()):
+		ob.add_item(str(ZOOMS[i][0]),i)
+		if absf(float(ZOOMS[i][1])-cur)<0.01:
+			sel=i
+	ob.select(sel)
+	preload("res://scripts/ui_kit.gd").style_button(ob,"primary")
+	ob.item_selected.connect(func(i: int):
+		var z: float=float(ZOOMS[i][1])
+		var cf=ConfigFile.new()
+		cf.load("user://config.cfg")
+		cf.set_value("camera","zoom",z)
+		cf.save("user://config.cfg")
+		var cam=vale_ref.hero.get_node_or_null("Camera2D") if vale_ref.hero!=null else null
+		if cam==null and vale_ref.hero!=null:
+			for ch in vale_ref.hero.get_children():
+				if ch is Camera2D:
+					cam=ch
+		if cam!=null:
+			cam.zoom=Vector2.ONE*z)
+	row.add_child(l)
+	row.add_child(ob)
+	parent.add_child(row)
 
 func _build_confirm() -> void:
 	panel_confirm=_panel(480,190)

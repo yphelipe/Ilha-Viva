@@ -205,6 +205,7 @@ func _ready() -> void:
 	cam.limit_right = int(size.x)
 	cam.limit_bottom = int(size.y)
 	cam.zoom = Vector2(1.35,1.35)
+	cam.zoom = Vector2.ONE*clampf(preload("res://scripts/title_menu.gd").load_zoom(),0.8,3.0)     # saved preference (settings > Aproximação)
 	for ua in OS.get_cmdline_user_args():
 		if ua.begins_with("--zoom="):
 			# test/capture override: integer device-pixel ratios keep pixel art crisp (viewport 640x360 -> S23 scale 3.0; zoom 4/3, 5/3, 2 give 4x, 5x, 6x)
