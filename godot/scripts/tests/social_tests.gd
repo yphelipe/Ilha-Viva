@@ -43,6 +43,24 @@ func _init() -> void:
 	var bad: Array=Cat.validate()
 	check(bad.size()>=2,"validador rejeita domicílio inexistente e ciclo de ancestralidade: "+str(bad))
 	Cat._cat=saved
+	# ---- complete proposals are consistent but never applied; policies default off and are gated
+	check(Cat.data().propostas_pessoas.size()==8,"oito propostas de pessoas (parentes e novos moradores)")
+	for pid in Cat.data().propostas_pessoas:
+		check(not Mor.defs().moradores.has(pid),"proposta %s não entrou no modelo de moradores" % pid)
+	check(Cat.policy("romance")=="desligado" and Cat.policy("casamento")=="desligado" and Cat.policy("filhos")=="desligado","políticas de romance, casamento e filhos desligadas por padrão")
+	var st0: Dictionary={}
+	Mor.ensure(st0)
+	check(not Social.bump_romance(st0.moradores,"helena","tobias",0.1),"romance recusado com a política desligada")
+	var sv2=Cat._cat.duplicate(true)
+	Cat._cat.politicas_ativas.casamento="ligado"
+	check(Cat.validate().size()>=1,"política ligada sem aprovação é rejeitada pelo validador")
+	Cat._cat=sv2.duplicate(true)
+	Cat._cat.propostas_pessoas.prop_lia.nascimento.ano=-45
+	check(Cat.validate().size()>=1,"diferença de idade pai/filha implausível é rejeitada")
+	Cat._cat=sv2
+	Cat._cat.politicas_ativas.envelhecimento="congelado"
+	check(Cat.age("helena",189)==46 and Cat.age("helena",189+365)==46,"envelhecimento congelado mantém a idade inicial")
+	Cat._cat.politicas_ativas.envelhecimento="calendario"
 	# ---- multidimensional social life over a year
 	var a=run(400)
 	var b=run(400)

@@ -31,6 +31,14 @@ static func bump(st: Dictionary,a: String,b: String,dafin: float,dconf: float,dc
 	p.conf=clampf(float(p.conf)+(dconf*(1.0-float(p.conf)) if dconf>0.0 else dconf*float(p.conf)),0.0,1.0)
 	p.conflito=clampf(float(p.conflito)+dconf2,0.0,1.0)
 
+## Optional romance dimension (architecture only): refused while the policy is "desligado" (default); no pair ever gets it otherwise.
+static func bump_romance(st: Dictionary,a: String,b: String,delta: float) -> bool:
+	if Cat.policy("romance")=="desligado":
+		return false
+	var p: Dictionary=get_pair(st,a,b)
+	p["romance"]=clampf(float(p.get("romance",0.0))+delta,0.0,1.0)
+	return true
+
 static func _key(a: String,b: String) -> String:
 	return "%s_%s" % [a,b] if a<b else "%s_%s" % [b,a]
 

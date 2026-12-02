@@ -2,7 +2,7 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1785** gerações restantes de 2000 (ciclo Tier 1).
+Saldo real consultado em `GET /v2/balance`: **1778** gerações restantes de 2000 (ciclo Tier 1).
 Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
@@ -26,7 +26,7 @@ Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 6
 
 Regra de reaproveitamento: um personagem ou animal custa de 6 a 10 gerações (base + esqueleto com referências + marcha + corrida/parada + vista frontal); o oeste é espelhado do leste (grátis), vistas ruins viram perfil, e a escala de cena é resolvida no pós-processo, não regenerando.
 
-Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1, anim_masc_sleep, anim_fem_sleep, paisagem_flores_amarelas_422_tamanho, paisagem_pedra_a_422_tamanho, fauna_rabbit_char16_s911.
+Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1, anim_masc_sleep, anim_fem_sleep, paisagem_flores_amarelas_422_tamanho, paisagem_pedra_a_422_tamanho, fauna_rabbit_char16_s911, interior_baia, interior_bancada, interior_poleiro, interior_prateleira, interior_barris_sacas, interior_carroca_feno, interior_banco_balde, interior_baia_b, interior_bancada_b, interior_poleiro_b, interior_prateleira_b, interior_barris_sacas_b, interior_carroca_feno_b, interior_banco_balde_b.
 
 ## Ativos, decisão e custo
 
@@ -112,11 +112,11 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1785**.
+Gasto do lote 2: **59 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1778**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
-| buildings | 9 | 16 |
+| buildings | 16 | 16 |
 | tool_animations | 24 | 24 |
 | terrain_flora | 19 | 40 |
 
@@ -164,13 +164,34 @@ Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; sal
 | paisagem_grama_pasto16 | 1 | settled | tileset lush green meadow grass with tiny clover and a few small wildflowers, muted natural olive greens, top- |
 | paisagem_pasto16b | 1 | settled | tileset lush green meadow grass with tiny clover, muted natural olive greens, soft top-down / slightly taller  |
 | construcoes_porteira_a | 1 | settled | porteira da horta (cerca/portão) |
+| interior_baia | 0 | failed | interior baia |
+| interior_bancada | 0 | failed | interior bancada |
+| interior_poleiro | 0 | failed | interior poleiro |
+| interior_prateleira | 0 | failed | interior prateleira |
+| interior_barris_sacas | 0 | failed | interior barris_sacas |
+| interior_carroca_feno | 0 | failed | interior carroca_feno |
+| interior_banco_balde | 0 | failed | interior banco_balde |
+| interior_baia_b | 0 | failed | interior baia |
+| interior_bancada_b | 0 | failed | interior bancada |
+| interior_poleiro_b | 0 | failed | interior poleiro |
+| interior_prateleira_b | 0 | failed | interior prateleira |
+| interior_barris_sacas_b | 0 | failed | interior barris_sacas |
+| interior_carroca_feno_b | 0 | failed | interior carroca_feno |
+| interior_banco_balde_b | 0 | failed | interior banco_balde |
+| interior_baia_c | 1 | settled | interior baia |
+| interior_bancada_c | 1 | settled | interior bancada |
+| interior_poleiro_c | 1 | settled | interior poleiro |
+| interior_prateleira_c | 1 | settled | interior prateleira |
+| interior_barris_sacas_c | 1 | settled | interior barris_sacas |
+| interior_carroca_feno_c | 1 | settled | interior carroca_feno |
+| interior_banco_balde_c | 1 | settled | interior banco_balde |
 
 Técnicas validadas no lote 2: animação v3 por texto (ferramentas, 1 geração/direção a 48 px, 9 quadros); `create-tileset` standard 16 px (1 geração; terreno Wang composto offline); `create-image-pixen` sem fundo para vegetação (1 geração; árvores muito boas, arbustos/pedras exigem prompt e vista 'low top-down' com contorno preto, flores vêm com base de terra e são recortadas); `edit-image-pixen` do exterior original preserva forma e pegada com prompt detalhado (1 geração por estado, 8 estados).
 Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; custo 0); tileset de neve gerado ficou liso e foi substituído por gradação de inverno sobre a composição (1 geração sem uso final); 1ª tentativa de flores/arbusto/pedra rejeitada por estilo (3 gerações).
 
 ## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
 
-Gasto da fase M09: **41 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M09 41/78; total geral 215; saldo real 1785; reserva de 300 intocada; lote de 400 fechado.
+Gasto da fase M09: **41 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, M09 41/78; total geral 222; saldo real 1778; reserva de 300 intocada; lote de 400 fechado.
 
 | Categoria | Gasto | Teto |
 |---|---|---|

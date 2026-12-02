@@ -657,6 +657,23 @@ static func run_interior(world: Node2D,folder: String) -> bool:
 			await tree.process_frame
 		if not await save_view(world,folder+"/casa_%s.png" % sp[0]):
 			return false
+	# M11: barn, coop and shed interiors (centre of the floor, near and far)
+	for rid in ["celeiro","galinheiro","deposito"]:
+		if not world.interior.has(rid):
+			continue
+		var fl2: Array=world.interior[rid].floor
+		var ctr: Vector2=(Vector2(fl2[0][0],fl2[0][1])+Vector2(fl2[1][0],fl2[1][1])+Vector2(fl2[2][0],fl2[2][1])+Vector2(fl2[3][0],fl2[3][1]))/4.0
+		for zz in [1.8,3.0]:
+			world.hero.position=ctr+Vector2(0,8)
+			world.hero.velocity=Vector2.ZERO
+			_place(world,world.hero.position)
+			cam.zoom=Vector2(zz,zz)
+			cam.force_update_scroll()
+			cam.reset_smoothing()
+			for i in range(8):
+				await tree.process_frame
+			if not await save_view(world,folder+"/%s_z%d.png" % [rid,int(zz*10)]):
+				return false
 	cam.zoom=z0
 	return true
 

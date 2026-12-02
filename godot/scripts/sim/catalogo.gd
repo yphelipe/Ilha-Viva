@@ -30,8 +30,14 @@ static func date_of(day: int) -> Dictionary:
 		m+=1
 	return {"ano":year,"mes":m+1,"dia":doy+1}
 
+## Policy flag from the catalog; everything is "desligado" until the user approves the matching proposal.
+static func policy(name: String) -> String:
+	return str(data().get("politicas_ativas",{}).get(name,"desligado"))
+
 static func age(id: String,day: int) -> int:
 	var b: Dictionary=data().moradores[id].nascimento
+	if policy("envelhecimento")=="congelado":
+		day=int(data().get("calendario",{}).get("inicio_dia",100))
 	var t: Dictionary=date_of(day)
 	var a: int=int(t.ano)-int(b.ano)
 	if int(t.mes)<int(b.mes) or (int(t.mes)==int(b.mes) and int(t.dia)<int(b.dia)):
@@ -112,7 +118,51 @@ static func validate(extra_resident_ids: Array=[]) -> Array:
 	for p in d.propostas.parentescos:
 		if str(p.status)!="aguardando_decisao":
 			errs.append("proposta %s deveria aguardar decisão (não implementada)" % p.id)
+	# policies: anything beyond the default needs an approved proposal
+	var pol: Dictionary=d.get("politicas_ativas",{})
+	for k in ["romance","casamento","filhos"]:
+		if str(pol.get(k,"desligado"))!="desligado":
+			var ok: bool=false
+			for q in d.propostas.politicas:
+				if str(q.get("tema","")).begins_with(k) and bool(q.get("aprovado_por_usuario",false)):
+					ok=true
+			if not ok:
+				errs.append("política '%s' ligada sem aprovação do usuário" % k)
+	# complete proposals: plausible ages and links (never implemented; every one waits for a decision)
+	var pe: Dictionary=d.get("propostas_pessoas",{})
+	for pid in pe:
+		var q2: Dictionary=pe[pid]
+		if str(q2.status)!="aguardando_decisao":
+			errs.append("proposta %s deveria aguardar decisão" % pid)
+		var qa: int=1-int(q2.nascimento.ano)-(1 if (int(q2.nascimento.mes)>4 or (int(q2.nascimento.mes)==4 and int(q2.nascimento.dia)>11)) else 0)
+		for lk in q2.get("familia",[]):
+			if str(lk.tipo)=="pai_mae":
+				var par: String=str(lk.pai_mae)
+				var kid: String=str(lk.filho)
+				var pa: int=_age_any(d,par)
+				var ka: int=_age_any(d,kid)
+				if pa<0 or ka<0:
+					errs.append("vínculo pai/filho com pessoa inexistente em %s" % pid)
+				elif pa-ka<16:
+					errs.append("diferença de idade implausível entre %s e %s" % [par,kid])
+			if str(lk.tipo)=="conjuge":
+				var oa: int=_age_any(d,str(lk.com))
+				if oa<0:
+					errs.append("cônjuge inexistente em %s" % pid)
+				elif absi(oa-qa)>15:
+					errs.append("diferença de idade entre cônjuges implausível em %s" % pid)
 	for id in extra_resident_ids:
 		if not ms.has(id):
 			errs.append("morador do modelo sem identidade no catálogo: %s" % id)
 	return errs
+
+## Age at the campaign start (11 Apr, year 1) of a canon resident or a proposed person; -1 if unknown.
+static func _age_any(d: Dictionary,id: String) -> int:
+	var b: Dictionary={}
+	if d.moradores.has(id):
+		b=d.moradores[id].nascimento
+	elif d.get("propostas_pessoas",{}).has(id):
+		b=d.propostas_pessoas[id].nascimento
+	else:
+		return -1
+	return 1-int(b.ano)-(1 if (int(b.mes)>4 or (int(b.mes)==4 and int(b.dia)>11)) else 0)

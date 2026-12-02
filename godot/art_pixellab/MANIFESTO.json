@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "balance_generations": 1785.0,
+ "balance_generations": 1778.0,
  "plan_total": 2000.0,
  "pilot_spent": 122.0,
- "total_spent_all_phases": 215.0,
+ "total_spent_all_phases": 222.0,
  "by_phase": {
   "pilot": 122.0,
-  "lot2": 52.0,
+  "lot2": 59.0,
   "lot3": 41.0
  },
  "by_category": {
@@ -26,7 +26,21 @@
   "anim_fem_sleep",
   "paisagem_flores_amarelas_422_tamanho",
   "paisagem_pedra_a_422_tamanho",
-  "fauna_rabbit_char16_s911"
+  "fauna_rabbit_char16_s911",
+  "interior_baia",
+  "interior_bancada",
+  "interior_poleiro",
+  "interior_prateleira",
+  "interior_barris_sacas",
+  "interior_carroca_feno",
+  "interior_banco_balde",
+  "interior_baia_b",
+  "interior_bancada_b",
+  "interior_poleiro_b",
+  "interior_prateleira_b",
+  "interior_barris_sacas_b",
+  "interior_carroca_feno_b",
+  "interior_banco_balde_b"
  ],
  "pilot_approved": false,
  "assets": [

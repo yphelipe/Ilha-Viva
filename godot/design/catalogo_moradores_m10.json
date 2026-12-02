@@ -20,7 +20,8 @@
    31,
    30,
    31
-  ]
+  ],
+  "inicio_dia": 100
  },
  "estagios_vida": [
   [
@@ -379,5 +380,288 @@
   "Parentes fora do mapa são registrados sem sprite.",
   "Afinidade, confiança e conflito são dimensões separadas.",
   "Não deduzir idade pelo sprite."
+ ],
+ "politicas_ativas": {
+  "envelhecimento": "calendario",
+  "romance": "desligado",
+  "casamento": "desligado",
+  "filhos": "desligado",
+  "nota": "Valores possíveis: envelhecimento = calendario|congelado; romance/casamento/filhos = desligado|ligado. Qualquer política diferente de 'desligado' (ou envelhecimento diferente do padrão atual) exige a proposta correspondente com aprovado_por_usuario=true. Padrão: tudo desligado; o sandbox permanente não depende de nenhuma delas."
+ },
+ "propostas_pessoas": {
+  "prop_otavio": {
+   "nome": "Otávio Duarte",
+   "nascimento": {
+    "ano": -48,
+    "mes": 3,
+    "dia": 15
+   },
+   "papel": "marido de Helena",
+   "familia": [
+    {
+     "tipo": "conjuge",
+     "com": "helena"
+    }
+   ],
+   "domicilio": "dom_venda",
+   "profissao": "seleiro e sapateiro",
+   "personalidade": "calmo, minucioso, de humor seco; deixa Helena falar e resolve com as mãos",
+   "historia": "Herdou de um tio a oficina de selaria nos fundos da venda; conserta arreios, cintos e botas do vale e conhece cada animal pelo couro que usa.",
+   "objetivos": [
+    "ensinar o ofício a alguém paciente",
+    "manter a oficina aberta sem competir com a venda"
+   ],
+   "relacoes": {
+    "helena": "casados há mais de vinte e cinco anos; ele fala pouco e ela fala por ele",
+    "tobias": "velho amigo de bancada: trocam ferramentas e silêncio"
+   },
+   "presenca": "no_mapa",
+   "entrada_sugerida": "depois de decidida a política de casamento/famílias",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  },
+  "prop_lia": {
+   "nome": "Lia Duarte",
+   "nascimento": {
+    "ano": -22,
+    "mes": 9,
+    "dia": 6
+   },
+   "papel": "filha de Helena e Otávio",
+   "familia": [
+    {
+     "tipo": "pai_mae",
+     "pai_mae": "helena",
+     "filho": "prop_lia"
+    },
+    {
+     "tipo": "pai_mae",
+     "pai_mae": "prop_otavio",
+     "filho": "prop_lia"
+    }
+   ],
+   "domicilio": "dom_venda",
+   "profissao": "estudante de agronomia (sazonal)",
+   "personalidade": "curiosa e prática; discute com a mãe e imita o pai",
+   "historia": "Estuda agronomia na cidade e volta nas férias com perguntas sobre solo e cultivos; sonha em voltar com ideias novas, mas teme decepcionar a venda.",
+   "objetivos": [
+    "voltar ao vale com um projeto de cultivo",
+    "descobrir o que quer da venda"
+   ],
+   "relacoes": {
+    "clara": "admira a veterinária e quer acompanhá-la nas rotas",
+    "helena": "amor com atrito: a mãe quer que ela fique"
+   },
+   "presenca": "fora_do_mapa_com_visitas",
+   "entrada_sugerida": "visitante nas férias, só após aprovação",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  },
+  "prop_davi": {
+   "nome": "Davi Wren",
+   "nascimento": {
+    "ano": -30,
+    "mes": 6,
+    "dia": 2
+   },
+   "papel": "filho de Tobias",
+   "familia": [
+    {
+     "tipo": "pai_mae",
+     "pai_mae": "tobias",
+     "filho": "prop_davi"
+    }
+   ],
+   "domicilio": "fora_do_vale",
+   "profissao": "engenheiro civil",
+   "personalidade": "reservado como o pai, mas escreve melhor do que fala",
+   "historia": "Deixou o vale para estudar engenharia depois de brigar com Tobias sobre seguir ou não o ofício; hoje projeta pontes em uma cidade portuária e guarda uma plaina do avô.",
+   "objetivos": [
+    "reconciliar-se com o pai",
+    "voltar para uma visita sem pressa"
+   ],
+   "relacoes": {
+    "tobias": "afeto profundo, orgulho ferido dos dois lados"
+   },
+   "presenca": "fora_do_mapa_com_cartas",
+   "entrada_sugerida": "cartas e uma visita opcional, só após aprovação",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  },
+  "prop_marta": {
+   "nome": "Marta Whitfield",
+   "nascimento": {
+    "ano": -57,
+    "mes": 4,
+    "dia": 22
+   },
+   "papel": "mãe de Clara",
+   "familia": [
+    {
+     "tipo": "pai_mae",
+     "pai_mae": "prop_marta",
+     "filho": "clara"
+    },
+    {
+     "tipo": "conjuge",
+     "com": "prop_edgar"
+    }
+   ],
+   "domicilio": "fora_do_vale",
+   "profissao": "professora aposentada",
+   "personalidade": "orgulhosa, atenta, de conselhos longos",
+   "historia": "Professora de escola rural aposentada; ensinou meia região a ler e escreve cartas semanais com receitas e recomendações.",
+   "objetivos": [
+    "ver Clara estabelecida em algum lugar"
+   ],
+   "relacoes": {
+    "clara": "preocupação amorosa com a vida de estrada"
+   },
+   "presenca": "fora_do_mapa_com_cartas",
+   "entrada_sugerida": "cartas, só após aprovação",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  },
+  "prop_edgar": {
+   "nome": "Edgar Whitfield",
+   "nascimento": {
+    "ano": -60,
+    "mes": 11,
+    "dia": 9
+   },
+   "papel": "pai de Clara",
+   "familia": [
+    {
+     "tipo": "pai_mae",
+     "pai_mae": "prop_edgar",
+     "filho": "clara"
+    },
+    {
+     "tipo": "conjuge",
+     "com": "prop_marta"
+    }
+   ],
+   "domicilio": "fora_do_vale",
+   "profissao": "apicultor",
+   "personalidade": "paciente, observador, brincalhão",
+   "historia": "Apicultor; ensinou Clara a ler o comportamento de qualquer bicho esperando o tempo certo; manda potes de mel pela rota do carteiro.",
+   "objetivos": [
+    "aposentar-se com as colmeias em ordem"
+   ],
+   "relacoes": {
+    "clara": "cumplicidade silenciosa"
+   },
+   "presenca": "fora_do_mapa_com_cartas",
+   "entrada_sugerida": "cartas e mel, só após aprovação",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  },
+  "prop_ines": {
+   "nome": "Inês Aragão",
+   "nascimento": {
+    "ano": -53,
+    "mes": 5,
+    "dia": 18
+   },
+   "papel": "moleira e padeira",
+   "familia": [],
+   "domicilio": "dom_moinho",
+   "profissao": "moleira e padeira",
+   "personalidade": "firme e generosa; trata trigo como assunto de família",
+   "historia": "Mantém o moinho d'água do riacho a jusante que era do pai; viúva, faz pão toda manhã e vende farinha por peso certo, nunca por palpite.",
+   "objetivos": [
+    "modernizar a roda do moinho sem perder o som",
+    "ter quem lhe traga grão do vale"
+   ],
+   "relacoes": {
+    "helena": "fornecedora de farinha e pão para a venda; amizade com atrito sobre preço",
+    "tobias": "ele conserta a roda; ela paga em pão",
+    "jonas": "troca peixe por pão"
+   },
+   "presenca": "no_mapa",
+   "entrada_sugerida": "quando houver cultivo de grãos no jogo",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  },
+  "prop_jonas": {
+   "nome": "Jonas Ferraz",
+   "nascimento": {
+    "ano": -40,
+    "mes": 8,
+    "dia": 14
+   },
+   "papel": "pescador ribeirinho",
+   "familia": [],
+   "domicilio": "dom_barranco",
+   "profissao": "pescador",
+   "personalidade": "calado, contador de histórias quando se confia nele; territorial com os melhores poços",
+   "historia": "Pesca no riacho e no lago desde menino; defende o rodízio dos poços para o peixe não acabar e desconfia de quem pesca demais em um mesmo ponto.",
+   "objetivos": [
+    "ensinar o rodízio dos poços",
+    "ter um comprador fixo"
+   ],
+   "relacoes": {
+    "ines": "troca peixe por pão",
+    "helena": "vende peixe fresco às quartas",
+    "clara": "consulta sobre os cães que o acompanham"
+   },
+   "presenca": "no_mapa",
+   "entrada_sugerida": "depois de definidos o lago e as margens",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  },
+  "prop_fino": {
+   "nome": "Rufino Salles (Fino)",
+   "nascimento": {
+    "ano": -26,
+    "mes": 12,
+    "dia": 1
+   },
+   "papel": "carteiro e tropeiro",
+   "familia": [],
+   "domicilio": "dom_estrada",
+   "profissao": "carteiro-tropeiro",
+   "personalidade": "sociável, curioso, bom de ouvido; leva e traz notícias com prudência",
+   "historia": "Faz a rota do vale com uma mula, entregando cartas e encomendas; sabe quem escreve para quem, mas só conta o que lhe pedem para contar.",
+   "objetivos": [
+    "fechar a rota sem atrasar nenhuma carta",
+    "juntar para ter a própria mula de reserva"
+   ],
+   "relacoes": {
+    "helena": "deixa a correspondência e toma café",
+    "clara": "traz as cartas dos pais",
+    "tobias": "entrega as cartas do filho"
+   },
+   "presenca": "no_mapa_na_rota",
+   "entrada_sugerida": "quando houver parentes fora do mapa",
+   "status": "aguardando_decisao",
+   "arte": "nenhuma (só após aprovação)"
+  }
+ },
+ "propostas_relacoes_planejadas": [
+  {
+   "de": "prop_otavio",
+   "para": "prop_lia",
+   "tipo": "pai/filha",
+   "tom": "cumplicidade silenciosa"
+  },
+  {
+   "de": "helena",
+   "para": "prop_lia",
+   "tipo": "mãe/filha",
+   "tom": "amor com atrito"
+  },
+  {
+   "de": "prop_ines",
+   "para": "prop_jonas",
+   "tipo": "troca peixe por pão",
+   "tom": "cooperação"
+  },
+  {
+   "de": "prop_fino",
+   "para": "clara",
+   "tipo": "carteiro/destinatária",
+   "tom": "confiança"
+  }
  ]
 }
