@@ -963,6 +963,16 @@ static func run_ui(world: Node2D,folder: String) -> bool:
 		world.menu._tab(t)
 		if not await save_view(world,folder+"/ui_aba_%s.png" % t):
 			return false
+		if t=="map":
+			# M16: aba "Povoado" do mapa (região 2)
+			for ch in world.menu.body.get_children():
+				if ch.get_script()!=null and ch.has_method("_has_village") and ch._has_village():
+					ch.region=1
+					ch.queue_redraw()
+			for i in range(3):
+				await world.get_tree().process_frame
+			if not await save_view(world,folder+"/ui_aba_mapa_povoado.png"):
+				return false
 	world.menu.toggle(false)
 	return true
 

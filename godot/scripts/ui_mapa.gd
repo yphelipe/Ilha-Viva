@@ -4,24 +4,42 @@ extends Control
 var vale
 var marks: Array=[]          # {p(screen), label}
 var picked: String=""
-const MAP_SIZE=Vector2(1536.0,784.0)
+const MAP_SIZE=Vector2(1536.0,784.0)      # tamanho de UMA região (o mundo tem 2: propriedade x<1536 e povoado x≥1536)
+const REGION_W=1536.0
+var region: int=0                          # M16: região mostrada (0 propriedade, 1 povoado); abas no topo do mapa
+var tab_rects: Array=[]
 
 func setup(v) -> void:
 	vale=v
 	custom_minimum_size=Vector2(556,226)
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	clip_contents=true
+	if vale.hero!=null and float(vale.hero.position.x)>=REGION_W and float(vale.data.size[0])>REGION_W:
+		region=1
 
 const MAP_K=0.25      # pixel perfeito: o chão é reduzido por caixa a 1/4 (384x196)
 func _origin() -> Vector2:
 	return Vector2(roundf((size.x-MAP_SIZE.x*MAP_K)*0.5),4.0)
 
 func _to_screen(w: Vector2) -> Vector2:
-	return (_origin()+w*MAP_K).round()
+	return (_origin()+(w-Vector2(float(region)*REGION_W,0.0))*MAP_K).round()
+
+func _in_region(w: Vector2) -> bool:
+	return w.x>=float(region)*REGION_W-30.0 and w.x<float(region+1)*REGION_W+30.0
+
+func _has_village() -> bool:
+	return float(vale.data.size[0])>REGION_W+1.0
 
 func _gui_input(e: InputEvent) -> void:
 	if (e is InputEventMouseButton and e.pressed) or (e is InputEventScreenTouch and e.pressed):
 		var p: Vector2=e.position
+		for i in range(tab_rects.size()):
+			if (tab_rects[i] as Rect2).grow(3.0).has_point(p):
+				region=i
+				picked=""
+				queue_redraw()
+				return
 		var best: float=22.0
 		picked=""
 		for m in marks:
@@ -35,8 +53,8 @@ func _draw() -> void:
 	var Kit=preload("res://scripts/ui_kit.gd")
 	var f: Font=ThemeDB.fallback_font
 	marks.clear()
-	var tl: Vector2=_to_screen(Vector2.ZERO)
-	var br: Vector2=_to_screen(MAP_SIZE)
+	var tl: Vector2=_origin().round()                 # quadro fixo da região mostrada (independe do deslocamento de região)
+	var br: Vector2=(_origin()+MAP_SIZE*MAP_K).round()
 	# the map IS the real ground art of the valley (current season), downscaled once with a smooth filter and tinted like old paper
 	var tex: Texture2D=_ground()
 	draw_rect(Rect2(tl-Vector2(6,6),br-tl+Vector2(12,12)),Color("#c9b283"),true)
@@ -49,10 +67,12 @@ func _draw() -> void:
 	var season_i: int=clampi(int(vale.season_shown),0,3) if int(vale.season_shown)>=0 else 0
 	var tl_list: Array=[]
 	for t in vale.trees:
-		if t.node!=null and is_instance_valid(t.node):
+		if t.node!=null and is_instance_valid(t.node) and _in_region(t.node.position):
 			tl_list.append(t)
 	tl_list.sort_custom(func(a,b): return a.node.position.y<b.node.position.y)
 	for it in vale.decor.items:
+		if it.node!=null and is_instance_valid(it.node) and not _in_region(it.node.position):
+			continue
 		if it.node!=null and is_instance_valid(it.node) and str(it.kind)=="bush":
 			var bt: Texture2D=_icon("bush_%d" % season_i)
 			if bt!=null:
@@ -72,6 +92,8 @@ func _draw() -> void:
 	var bi: int=0
 	for b in vale.data.buildings:
 		bi+=1
+		if not _in_region(Vector2(float(b.corners[0][0]),float(b.corners[0][1]))):
+			continue
 		var cs: PackedVector2Array=PackedVector2Array()
 		for c in b.corners:
 			cs.append(_to_screen(Vector2(float(c[0]),float(c[1]))))
@@ -92,6 +114,8 @@ func _draw() -> void:
 		marks.append({"p":base-Vector2(0,10),"label":"%s — %s" % [nm,_state_of(str(b.id))]})
 	for k in vale.data.garden:
 		var gp=vale.data.garden[k]
+		if not _in_region(Vector2(float(gp[0]),float(gp[1]))):
+			continue
 		var sp2: Vector2=_to_screen(Vector2(float(gp[0]),float(gp[1])))
 		var bedt: Texture2D=vale.decor.tex("bed_0")
 		if bedt!=null:
@@ -106,21 +130,58 @@ func _draw() -> void:
 	# moradores, criação própria e você: o sprite PixelLab real de cada um, em miniatura (sem círculos/triângulos)
 	for id in vale.Moradores.ids():
 		var r: Dictionary=vale.Moradores.ensure(vale.sim.state).res[id]
-		if bool(r.on_map):
+		if bool(r.on_map) and _in_region(r.pos):
 			var p: Vector2=_to_screen(r.pos)
 			_sprite_mark(vale.npcs[id] if vale.npcs.has(id) else null,p,0.42,false)
 			marks.append({"p":p,"label":"%s (%s)" % [str(vale.Moradores.defs().moradores[id].nome),vale.resident_status(id)]})
 	for a in vale.sim.state.fauna.animals:
-		if a.alive and str(a.get("owner",""))!="":
+		if a.alive and str(a.get("owner",""))!="" and _in_region(Vector2(float(a.x),float(a.y))):
 			var pa: Vector2=_to_screen(Vector2(float(a.x),float(a.y)))
 			var an=vale.nodes_by_eco.get(int(a.id))
 			_sprite_mark(an,pa,0.5,false)
 			marks.append({"p":pa,"label":"%s (sua criação)" % {"hen":"Galinha","rooster":"Galo","cow":"Vaca"}.get(str(a.kind),str(a.kind))})
 	var hp: Vector2=_to_screen(vale.hero.position)
-	_sprite_mark(vale.hero,hp,0.5,true)
-	marks.append({"p":hp,"label":"Você"})
+	if _in_region(vale.hero.position):
+		_sprite_mark(vale.hero,hp,0.5,true)
+		marks.append({"p":hp,"label":"Você"})
+	else:
+		# você está na outra região: seta na borda correspondente
+		var ax: float=br.x-14.0 if vale.hero.position.x>=float(region+1)*REGION_W else tl.x+14.0
+		var dir: float=1.0 if ax>tl.x+20.0 else -1.0
+		var ay: float=tl.y+(br.y-tl.y)*0.5
+		draw_colored_polygon(PackedVector2Array([Vector2(ax+dir*8,ay),Vector2(ax-dir*4,ay-8),Vector2(ax-dir*4,ay+8)]),Kit.GOLD)
+		marks.append({"p":Vector2(ax,ay),"label":"Você (na outra região, %s)" % ("no povoado" if region==0 else "na propriedade")})
+	# M16: construções do povoado (lotes da planta) com miniatura PixelLab e nome do morador/serviço
+	if region==1 and _has_village():
+		var Lay=preload("res://scripts/sim/layout_m15.gd")
+		var labels: Dictionary={"consultorio_clara":"Consultório da Clara","venda_helena":"Venda da Helena","oficina_tobias":"Oficina do Tobias","mercado_comunitario":"Mercado comunitário"}
+		for lk in Lay.povoado().lotes:
+			var lot: Dictionary=Lay.povoado().lotes[lk]
+			var lb: Vector2=_to_screen(Vector2(Lay.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Lay.LOT_SETBACK))
+			var vic: Texture2D=_icon("b_v_%s" % lot.arte)
+			if vic!=null:
+				draw_texture(vic,lb+Vector2(-vic.get_width()*0.5,2-vic.get_height()))
+			marks.append({"p":lb-Vector2(0,10),"label":"%s — %s" % [labels.get(lk,lk),str(lot.funcao)]})
+			if picked.begins_with(str(labels.get(lk,lk))):
+				var lw: float=f.get_string_size(str(labels.get(lk,lk)),HORIZONTAL_ALIGNMENT_LEFT,-1,9).x
+				draw_rect(Rect2(Vector2(lb.x-lw*0.5-3,lb.y+4),Vector2(lw+6,12)),Color(0.12,0.09,0.06,0.9),true)
+				draw_string(f,Vector2(lb.x-lw*0.5,lb.y+13),str(labels.get(lk,lk)),HORIZONTAL_ALIGNMENT_LEFT,-1,9,Kit.CREAM)
+	# abas de região
+	tab_rects.clear()
+	if _has_village():
+		var names: Array=["Propriedade","Povoado"]
+		var xr: float=br.x-10.0
+		tab_rects.resize(2)
+		for i in [1,0]:
+			var tw2: float=f.get_string_size(str(names[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,11).x
+			var rr: Rect2=Rect2(Vector2(xr-tw2-14.0,tl.y+8.0),Vector2(tw2+14.0,18.0))
+			xr=rr.position.x-6.0
+			tab_rects[i]=rr
+			draw_rect(rr,Color("#2a1f14") if i!=region else Color("#5a4326"),true)
+			draw_rect(rr,Kit.GOLD if i==region else Color(0.85,0.72,0.42,0.5),false,1.5 if i==region else 1.0)
+			draw_string(f,rr.position+Vector2(7,13),str(names[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Kit.GOLD if i==region else Kit.CREAM)
 	# cartucho do título (faixa de madeira com dobras) e barra de escala real (20,6 px = 1 m)
-	var tt: String="Vale do Amieiro"
+	var tt: String="Vale do Amieiro" if region==0 else "Povoado"
 	var tw: float=f.get_string_size(tt,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
 	var rb: Rect2=Rect2(tl+Vector2(10,8),Vector2(tw+22,20))
 	draw_colored_polygon(PackedVector2Array([rb.position+Vector2(-8,4),rb.position+Vector2(0,4),rb.position+Vector2(0,20),rb.position+Vector2(-8,20),rb.position+Vector2(-3,12)]),Color("#4a3622"))
@@ -177,11 +238,13 @@ static var _gtex: Dictionary={}
 ## M14: o mapa é uma ILUSTRAÇÃO do vale (pergaminho): o chão real da estação lavado em sépia, rio com contorno de tinta e vinheta; não um diagrama técnico.
 func _ground() -> Texture2D:
 	var season: int=int(vale.season_shown) if int(vale.season_shown)>=0 else 0
-	if not _gtex.has(season):
-		var t=vale._texture("ground_s%d.png" % season)
+	var gkey: int=season+region*10
+	if not _gtex.has(gkey):
+		var gname: String="ground_s%d.png" % season if region==0 else "ground2_s%d.png" % season
+		var t=vale._texture(gname)
 		if t==null:
 			return null
-		var gp: String="res://data/map_icons/ground_s%d.png" % season
+		var gp: String="res://data/map_icons/%s" % gname
 		var has_g: bool=ResourceLoader.exists(gp)
 		var img: Image=(load(gp) as Texture2D).get_image() if has_g else t.get_image()
 		if not has_g:
@@ -212,8 +275,8 @@ func _ground() -> Texture2D:
 				var vig: float=clampf(0.55+0.45*clampf(ex,0.0,1.0),0.0,1.0)
 				o=Color(o.r*vig+0.08*(1.0-vig),o.g*vig+0.06*(1.0-vig),o.b*vig+0.03*(1.0-vig),1.0)
 				img.set_pixel(x,y,o)
-		_gtex[season]=ImageTexture.create_from_image(img)
-	return _gtex[season]
+		_gtex[gkey]=ImageTexture.create_from_image(img)
+	return _gtex[gkey]
 
 func _state_of(id: String) -> String:
 	if vale.camps!=null and vale.camps.camp().structures.has(id):

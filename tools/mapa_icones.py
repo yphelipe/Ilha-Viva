@@ -36,6 +36,15 @@ for st in range(4):
     if g.exists():
         im = Image.open(g).convert("RGBA")
         im.resize((im.width // 4, im.height // 4), Image.BOX).save(OUT / f"ground_s{st}.png"); n += 1
+# M16: região 2 (povoado): chão reduzido a 1/4 e miniaturas das construções dos lotes
+for st in range(4):
+    g = DATA / f"ground2_s{st}.png"
+    if g.exists():
+        im = Image.open(g).convert("RGBA")
+        im.resize((im.width // 4, im.height // 4), Image.BOX).save(OUT / f"ground2_s{st}.png"); n += 1
+for nm in ["casa_vizinha", "comercio_helena", "oficina_tobias", "estabulo"]:
+    p = DATA / "world_art" / f"x_{nm}.png"
+    if p.exists(): shrink(Image.open(p).convert("RGBA"), 26).save(OUT / f"b_v_{nm}.png"); n += 1
 # ícones de interface (PixelLab, 24 px pela régua de UI); balde/regador vêm dos equipamentos, "animal" da galinha aprovada
 UI = {"egg": "ovo", "leaf": "alface", "seed": "semente", "grain": "saco_grao", "milk": "leite", "cheese": "queijo", "fish": "peixe", "wood": "lenha", "coin": "moeda",
       "jar": "conserva", "home": "casa_icone", "enxada": "enxada", "machado": "machado", "foice": "foice", "vara": "vara_pesca"}
