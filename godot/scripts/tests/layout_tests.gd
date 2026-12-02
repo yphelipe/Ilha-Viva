@@ -84,6 +84,21 @@ func _init() -> void:
 		for gy in range(maxi(y0,0),mini(y1,H-1)+1):
 			for gx in range(maxi(x0,0),mini(x1,W-1)+1):
 				blocked[gy*W+gx]=1
+	# M16: pegadas dos prédios do povoado (80% da largura da arte, 14 px de fundo) e das cercas vivas da horta entram na grade de obstáculos
+	var extra_boxes: Array=[]
+	for k in Layout.povoado().lotes:
+		var lot: Dictionary=Layout.povoado().lotes[k]
+		extra_boxes.append([Layout.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Layout.LOT_SETBACK-6.0,66.0,14.0])
+	for sx in [802.0,1106.0]:
+		var yy: float=494.0
+		while yy<=646.0:
+			if not (sx<900.0 and yy>=556.0 and yy<=598.0):
+				extra_boxes.append([sx,yy-2.0,9.0,6.0])
+			yy+=31.0
+	for bx in extra_boxes:
+		for gy in range(maxi(int((float(bx[1])-float(bx[3])*0.5-4.0)/CELL),0),mini(int((float(bx[1])+float(bx[3])*0.5+4.0)/CELL),H-1)+1):
+			for gx in range(maxi(int((float(bx[0])-float(bx[2])-4.0)/CELL),0),mini(int((float(bx[0])+float(bx[2])+4.0)/CELL),W-1)+1):
+				blocked[gy*W+gx]=1
 	for pp in polys:
 		for gy in range(H):
 			for gx in range(W):

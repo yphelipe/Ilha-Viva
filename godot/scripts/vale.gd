@@ -303,6 +303,8 @@ func _ready() -> void:
 				_video_m14.call_deferred()
 			elif arg=="--video-m15":
 				_video_m15.call_deferred()
+			elif arg=="--video-m16":
+				_video_m16.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -713,7 +715,7 @@ func _open_title() -> void:
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14" or arg=="--video-m15":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14" or arg=="--video-m15" or arg=="--video-m16":
 			return true
 	return false
 
@@ -1041,7 +1043,8 @@ func fauna_ctx(cal: Dictionary) -> Dictionary:
 	var season: int=int(cal.season)
 	var snow: bool=float(cal.weather.tempC)<=0.5 and float(cal.weather.rainMm)>0.0
 	return {"month":int(cal.month)+1,"hour":float(cal.hour)+float(cal.min)/60.0,"tempC":float(cal.weather.tempC),"rain":float(cal.weather.rainMm) if _precip_now(cal) else 0.0,
-		"food":[0.9,0.95,0.8,0.45][clampi(season,0,3)],"shelter":0.75,"snow":snow,"gelo":preload("res://scripts/sim/gelo.gd").mean_cover(sim.state)}
+		"food":[0.9,0.95,0.8,0.45][clampi(season,0,3)],"shelter":0.75,"snow":snow,"gelo":preload("res://scripts/sim/gelo.gd").mean_cover(sim.state),
+		"habitats":{"mata_borda":0.55,"clareira":0.4,"pasto":0.6,"riacho":1.0,"quintal":0.8,"lagoa":0.85 if float(data.size[0])>1536.0 else 0.0,"margem_umida":0.6}}   # M16: a lagoa do povoado é habitat real
 
 ## Visitas do dia: população persistente decide quem aparece e quando; o visitante entra e sai andando pela borda do mapa; avistamento vira diário naturalista.
 func _visitors_tick(delta: float) -> void:
@@ -1085,6 +1088,22 @@ func _spawn_visitor(v: Dictionary) -> void:
 	var entry: Vector2=Vector2(lerpf(300.0,size.x-120.0,r1),12.0) if r2<0.5 else Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r1))
 	var leave: Vector2=Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r3)) if r2<0.5 else Vector2(lerpf(300.0,size.x-120.0,r3),12.0)
 	var spot: Vector2=entry
+	var fich: Dictionary=FaunaRegional.fichas().get(sp,{})
+	if float(data.size[0])>1536.0 and fich.has("habitats") and "lagoa" in fich.habitats and not ("pasto" in fich.habitats):
+		# M16: espécies de lagoa (pato, rã, tartaruga) aparecem na margem da lagoa do povoado e passam pela beira da água
+		var lg: Dictionary=Layout.povoado().lagoa
+		var lc: Vector2=Vector2(Layout.REGION_W+float(lg.centro[0]),float(lg.centro[1]))
+		var a0: float=TAU*r1
+		var shore: Vector2=lc+Vector2(cos(a0)*(float(lg.rx)+22.0),sin(a0)*(float(lg.ry)+16.0))
+		var a1: float=a0+PI*(0.35+0.5*r3)
+		var away: Vector2=lc+Vector2(cos(a1)*(float(lg.rx)+34.0),sin(a1)*(float(lg.ry)+26.0))
+		var node2=Visitante.new()
+		actors.add_child(node2)
+		if node2.setup(self,sp,shore.lerp(lc,0.0)+Vector2(0,6),shore,away,float(v.dur_h)*14.0,int(v.idx)):
+			visit_nodes.append(node2)
+		else:
+			node2.queue_free()
+		return
 	for k in range(14):
 		var cand: Vector2=entry.lerp(Vector2(size.x*0.55,size.y*0.5),0.35+0.45*FaunaRegional.noise(visit_day,sp,int(v.idx)+3400+k))
 		if decor!=null and decor._free(cand,10.0):
@@ -2103,6 +2122,92 @@ func _video_m15() -> void:
 	cam.zoom=Vector2(2.6,2.6)
 	await get_tree().create_timer(10.0).timeout
 	print("M15_VIDEO_OK")
+	get_tree().quit()
+
+## M16: o herói atravessa a propriedade até o povoado com a FÍSICA REAL do jogador (passeio, caminhada, corrida, aceleração, curvas, paradas), pelo grafo de estradas; registra a velocidade
+## medida por trecho em m/s (qa/m16/video/velocidades_m16.json). Run: --write-movie ... -- --campaign --video-m16
+func _steer(target: Vector2,mag: float,run: bool) -> void:
+	var d: Vector2=(target-hero.position)
+	var v: Vector2=d.normalized()*mag if d.length()>1.0 else Vector2.ZERO
+	Input.action_release("ui_left")
+	Input.action_release("ui_right")
+	Input.action_release("ui_up")
+	Input.action_release("ui_down")
+	if v.x>0.0:
+		Input.action_press("ui_right",v.x)
+	elif v.x<0.0:
+		Input.action_press("ui_left",-v.x)
+	if v.y>0.0:
+		Input.action_press("ui_down",v.y)
+	elif v.y<0.0:
+		Input.action_press("ui_up",-v.y)
+	var ev: InputEventKey=InputEventKey.new()
+	ev.physical_keycode=KEY_SHIFT
+	ev.keycode=KEY_SHIFT
+	ev.pressed=run
+	Input.parse_input_event(ev)
+
+func _release_steer() -> void:
+	for a in ["ui_left","ui_right","ui_up","ui_down"]:
+		Input.action_release(a)
+	var ev: InputEventKey=InputEventKey.new()
+	ev.physical_keycode=KEY_SHIFT
+	ev.keycode=KEY_SHIFT
+	ev.pressed=false
+	Input.parse_input_event(ev)
+
+func _video_m16() -> void:
+	Capture._set_time(self,9.0*60.0+20.0)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.nights=1
+	title_pending=true
+	_open_title()
+	await get_tree().create_timer(3.5).timeout
+	await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	cam.zoom=Vector2(2.2,2.2)
+	hero.position=Moradores.node_pos("casa_porta")+Vector2(0,24)
+	Capture._place(self,hero.position)
+	hero.set_physics_process(true)
+	var log: Array=[]
+	await get_tree().create_timer(1.5).timeout
+	var legs: Array=[["r3","stroll",""],["cruz","walk",""],["r2b","walk",""],["r2","run",""],["r1","run",""],["leste","run","zoom_out"],["v_r1","walk",""],["v_clara_r","walk",""],["v_clara","walk","pausa"],["v_clara_r","walk",""],["v_praca","walk",""],["venda","walk","pausa"],["v_praca","walk",""],["v_r3","walk",""],["v_tobias_r","walk",""],["v_tobias","walk","pausa"]]
+	var stuck: int=0
+	for leg in legs:
+		var tgt: Vector2=Moradores.node_pos(str(leg[0]))
+		var mode: String=str(leg[1])
+		var mag: float=0.42 if mode=="stroll" else 1.0
+		var t0: float=Time.get_ticks_msec()/1000.0
+		var p0: Vector2=hero.position
+		var sum: float=0.0
+		var n: int=0
+		var peak: float=0.0
+		var frames: int=0
+		var max_frames: int=int(p0.distance_to(tgt)/20.0*30.0)+120
+		while hero.position.distance_to(tgt)>10.0 and frames<max_frames:
+			_steer(tgt,mag,mode=="run")
+			await get_tree().physics_frame
+			frames+=1
+			if frames>20:
+				var sp: float=hero.velocity.length()/20.6
+				sum+=sp
+				n+=1
+				peak=maxf(peak,sp)
+		if hero.position.distance_to(tgt)>10.0:
+			stuck+=1
+		log.append({"nó":str(leg[0]),"modo":mode,"dist_px":snappedf(p0.distance_to(hero.position),0.1),"v_media_ms":snappedf(sum/maxf(1.0,float(n)),0.01),"v_pico_ms":snappedf(peak,0.01),"quadros":frames,"chegou":hero.position.distance_to(tgt)<=10.0})
+		if str(leg[2])=="zoom_out":
+			cam.zoom=Vector2(1.9,1.9)
+		if str(leg[2])=="pausa":
+			_release_steer()
+			await get_tree().create_timer(2.2).timeout
+	_release_steer()
+	await get_tree().create_timer(2.0).timeout
+	var dir_abs: String=OS.get_environment("M16_VIDEO_LOG")
+	var out: FileAccess=FileAccess.open(dir_abs if dir_abs!="" else "user://velocidades_m16.json",FileAccess.WRITE)
+	if out!=null:
+		out.store_string(JSON.stringify({"trechos":log,"presos":stuck,"px_por_m":20.6},"  "))
+	print("M16_VIDEO_OK presos=",stuck)
 	get_tree().quit()
 
 func Fauna_spawn_chick(p: Vector2) -> Dictionary:
