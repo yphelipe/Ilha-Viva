@@ -14,3 +14,6 @@ Complemento: [[../ESTRATEGIA_LANCAMENTO_E_CENARIOS]], commit 2b80c79. Pesquisa p
 
 
 Complemento de direção: usuário concedeu liberdade para revisar soluções que possam levar o jogo ao fracasso. Aplicar julgamento profissional e evidências de jogabilidade, preservar animações, ambientação, realismo e qualidade global; documentar mudanças e motivos. Não confundir autonomia criativa com autorização de gastos, mudanças irreversíveis ou aprovação de propostas pendentes. Próxima missão somente após auditoria M12.
+
+
+Atualização CP-63: execução auditada em d95c274e78662c8d9f8ac3cecd4e59edc0015265; painel 65,37%, saldo publicado 1.758, 38 autorizados restantes. Usuário solicitou maior riqueza de cores sem exagero. Ver [[../DIRECAO_ARTISTICA_E_ACABAMENTO]] seção Cor, contraste e identidade visual. Reconciliar linguagem artística M13, testar remapeamento seletivo e incluir na próxima missão unificada. Sem alteração de execução ou gasto.
