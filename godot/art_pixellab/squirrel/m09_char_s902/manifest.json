@@ -1,0 +1,13 @@
+{
+ "character_id": "c6173920-b054-4903-8ab5-6708a7ead6db",
+ "sha256": {
+  "south.png": "d27b8bf34c80feb6c09a80c5b5e4d0ab53c29b553b53ff830057dc97e899bafc",
+  "south-east.png": "80a3032bb40c29ee4a89db476a27d5bcd6532bfc2ffe00978c1e53c28321cb67",
+  "east.png": "7b93d4436210f192846bf5393f7c0c96901b87f8d095d1cff27c23355bcd178d",
+  "north-east.png": "5cefa40b6fdbdcd7112539005c0e9b83c56fffcb6615b92d2f9f573699f4eb3d",
+  "north.png": "27c880c492eab191acfe14d3845fb0e1683a0ff6bfbeeebc8c6401413af092c7",
+  "north-west.png": "2d14dfe93d75db2a165f66e938d80b2b4e4840b72637fcc7d7b0410a19c4db35",
+  "west.png": "9e4680f1bbc0f44b7b98df1be0bbdc2fdbfe418532b69f2559fafe0c4ef148b7",
+  "south-west.png": "9f73fc730c02d48021043548cd21e5d4ffe2f83a682a0a9844dd77f0f8eb9cb1"
+ }
+}

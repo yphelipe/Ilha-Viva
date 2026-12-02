@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "balance_generations": 1819.0,
+ "balance_generations": 1802.0,
  "plan_total": 2000.0,
  "pilot_spent": 122.0,
- "total_spent_all_phases": 181.0,
+ "total_spent_all_phases": 198.0,
  "by_phase": {
   "pilot": 122.0,
   "lot2": 52.0,
-  "lot3": 7.0
+  "lot3": 24.0
  },
  "by_category": {
   "fauna": 62.0,

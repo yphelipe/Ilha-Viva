@@ -155,7 +155,7 @@ def pixellab(cfg):
         # derived sets: {"post": {name: {src, scale, dirs, mirror_west, drop_first, blue_to}}}; resolved before globbing
         for name, o in c.get("post", {}).items():
             post.process(kind, o["src"], name, o.get("scale", 1.0), tuple(o.get("dirs", ["east"])), o.get("mirror_west", False),
-                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"), o.get("soften", False))
+                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"), o.get("soften", False), o.get("mirror_east", False))
         gaits, clips = {}, {}
         for g, adir in c["gaits"].items():
             gaits[g] = {}

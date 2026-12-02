@@ -183,5 +183,136 @@
   "waive_slip": {
    "walk": "walk_pm 2 tentativas pagas: pixminimax gera ciclo irregular (p\u00e9 de apoio 2.0/2.0/1.5 px por quadro); deslizamento 2.18 px vs tol 2.00 px; candidata, nao aprovada para marcha definitiva"
   }
+ },
+ "rabbit": {
+  "post": {
+   "hop_e": {
+    "src": "m09_hop",
+    "dirs": [
+     "east"
+    ],
+    "mirror_west": true,
+    "drop_first": true,
+    "scale": 0.7,
+    "soften": true
+   }
+  },
+  "gaits": {
+   "walk": {
+    "east": "_post/hop_e",
+    "west": "_post/hop_e"
+   }
+  },
+  "idle_frame": [
+   "_post/hop_e",
+   0
+  ],
+  "dirs_ok": [
+   "east",
+   "west"
+  ],
+  "clips_map": {},
+  "D_override": {
+   "walk": 8
+  }
+ },
+ "squirrel": {
+  "post": {
+   "bound_e": {
+    "src": "m09_bound",
+    "dirs": [
+     "east"
+    ],
+    "mirror_west": true,
+    "drop_first": true,
+    "scale": 0.65,
+    "soften": true
+   }
+  },
+  "gaits": {
+   "walk": {
+    "east": "_post/bound_e",
+    "west": "_post/bound_e"
+   }
+  },
+  "idle_frame": [
+   "_post/bound_e",
+   0
+  ],
+  "dirs_ok": [
+   "east",
+   "west"
+  ],
+  "clips_map": {},
+  "D_override": {
+   "walk": 9.0
+  }
+ },
+ "cardinal": {
+  "post": {
+   "hop_w": {
+    "src": "m09_hop",
+    "dirs": [
+     "west"
+    ],
+    "mirror_east": true,
+    "drop_first": true,
+    "scale": 0.7,
+    "soften": true
+   }
+  },
+  "gaits": {
+   "walk": {
+    "east": "_post/hop_w",
+    "west": "_post/hop_w"
+   }
+  },
+  "idle_frame": [
+   "_post/hop_w",
+   0
+  ],
+  "dirs_ok": [
+   "east",
+   "west"
+  ],
+  "clips_map": {},
+  "D_override": {
+   "walk": 6.0
+  },
+  "waive_slip": {
+   "walk": "M09.2: salto de ave (fase a\u00e9rea) em 1 gera\u00e7\u00e3o v3 por texto; deslizamento 1.21 px vs tol 0.87 px para D 5..12 testados (menor excesso em D=6); candidato visual melhor que o antigo, nao aprovado para marcha definitiva"
+  }
+ },
+ "rooster": {
+  "post": {
+   "walk_w": {
+    "src": "m09_walk",
+    "dirs": [
+     "west"
+    ],
+    "mirror_east": true,
+    "drop_first": true,
+    "scale": 1.0,
+    "soften": true
+   }
+  },
+  "gaits": {
+   "walk": {
+    "east": "_post/walk_w",
+    "west": "_post/walk_w"
+   }
+  },
+  "idle_frame": [
+   "_post/walk_w",
+   0
+  ],
+  "dirs_ok": [
+   "east",
+   "west"
+  ],
+  "clips_map": {},
+  "D_override": {
+   "walk": 15.0
+  }
  }
 }

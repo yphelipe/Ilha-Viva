@@ -1,5 +1,9 @@
 {
  "fox": "pixellab",
  "cow": "pixellab",
- "hero": "bases"
+ "hero": "bases",
+ "rabbit": "pixellab",
+ "squirrel": "pixellab",
+ "cardinal": "pixellab",
+ "rooster": "pixellab"
 }

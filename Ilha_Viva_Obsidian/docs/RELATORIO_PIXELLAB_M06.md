@@ -2,7 +2,7 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1819** gerações restantes de 2000 (ciclo Tier 1).
+Saldo real consultado em `GET /v2/balance`: **1802** gerações restantes de 2000 (ciclo Tier 1).
 Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
@@ -112,7 +112,7 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1819**.
+Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1802**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
@@ -170,11 +170,11 @@ Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; c
 
 ## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
 
-Gasto da fase M09: **7 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M09 7/78; total geral 181; saldo real 1819; reserva de 300 intocada; lote de 400 fechado.
+Gasto da fase M09: **24 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M09 24/78; total geral 198; saldo real 1802; reserva de 300 intocada; lote de 400 fechado.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
-| fauna | 0 | 40 |
+| fauna | 17 | 40 |
 | characters | 0 | 24 |
 | actions | 7 | 14 |
 
@@ -184,3 +184,14 @@ Gasto da fase M09: **7 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M
 | acao_masc_pescar_v1_east | 1 | settled | masc pescar ['east'] (v3 texto, 8 quadros) |
 | acao_masc_pescar_v1_south-north | 2 | settled | masc pescar ['south', 'north'] (v3 texto, 8 quadros) |
 | acao_fem_pescar_v1_east-south-north | 3 | settled | fem pescar ['east', 'south', 'north'] (v3 texto, 8 quadros) |
+| fauna_rabbit_char_s901 | 2 | settled | rabbit personagem v3 32px |
+| fauna_rabbit_hop_east | 1 | settled | rabbit hop ['east'] v3 texto |
+| fauna_rabbit_char_s902 | 2 | settled | rabbit personagem v3 32px |
+| fauna_rabbit_hop_east_4352f2 | 1 | settled | rabbit hop ['east'] v3 texto |
+| fauna_squirrel_char_s902 | 2 | settled | squirrel personagem v3 32px |
+| fauna_cardinal_char_s902 | 2 | settled | cardinal personagem v3 32px |
+| fauna_rooster_char_s902 | 2 | settled | rooster personagem v3 32px |
+| fauna_rooster_char_s903 | 2 | settled | rooster personagem v3 32px |
+| fauna_squirrel_bound_east_c61739 | 1 | settled | squirrel bound ['east'] v3 texto |
+| fauna_cardinal_hop_west_e7121b | 1 | settled | cardinal hop ['west'] v3 texto |
+| fauna_rooster_walk_west_69bd8a | 1 | settled | rooster walk ['west'] v3 texto |

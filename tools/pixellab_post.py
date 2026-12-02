@@ -66,7 +66,7 @@ def native_len(kind, src_sub, d="east"):
     return ws[len(ws) // 2]
 
 
-def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None, target_len=None, target_h=None, soften=False):
+def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None, target_len=None, target_h=None, soften=False, mirror_east=False):
     src = ART / kind / src_sub
     if target_len:
         scale = round(target_len / native_len(kind, src_sub), 4)
@@ -102,6 +102,10 @@ def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, d
             p = dst / f"{d}_{i:02}.png"
             im.save(p)
             man["files"][p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+            if d == "west" and mirror_east:
+                pe = dst / f"east_{i:02}.png"
+                im.transpose(Image.FLIP_LEFT_RIGHT).save(pe)
+                man["files"][pe.name] = hashlib.sha256(pe.read_bytes()).hexdigest()
             if d == "east" and mirror_west:
                 pw = dst / f"west_{i:02}.png"
                 im.transpose(Image.FLIP_LEFT_RIGHT).save(pw)
