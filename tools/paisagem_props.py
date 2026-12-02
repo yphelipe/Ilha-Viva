@@ -213,9 +213,13 @@ def build():
         "nogueira": (0.95, True), "macieira": (0.84, True), "salgueiro": (0.72, True), "arvore_morta": (0.97, False),
         "amoreira": (1.0, True), "arbusto_baga": (1.0, True), "capim_alto": (1.0, True), "capim_ralo": (1.0, True),
         "raizes": (1.0, False), "taboa": (0.92, True), "vitoria_regia": (1.0, False), "pedra_grande": (0.9, False),
+        "abrigo_pasto": (1.0, False), "poco_pedra": (1.0, False),
     }
     for fid, (keep, seas) in X.items():
         im = load_fl(fid)
+        if im is None:
+            pb = ART.parent / "m15" / "build" / f"{fid}_v1.png"
+            im = Image.open(pb).convert("RGBA") if pb.exists() else None
         if im is None: continue
         im = trim(im)
         im = trim(im.crop((0, 0, im.width, max(8, int(im.height * keep)))))

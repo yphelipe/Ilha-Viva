@@ -198,7 +198,7 @@ const EXTRAS=[
 	["macieira",Vector2(1195,545),true],["macieira",Vector2(1262,505),true],["nogueira",Vector2(1190,255),true],["arvore_morta",Vector2(1330,640),true],
 	["amoreira",Vector2(640,560),false],["amoreira",Vector2(1010,250),false],["arbusto_baga",Vector2(1255,470),false],["arbusto_baga",Vector2(585,310),false],
 	["capim_alto",Vector2(1040,520),false],["capim_alto",Vector2(1130,610),false],["capim_alto",Vector2(1210,330),false],["capim_alto",Vector2(740,610),false],
-	["capim_ralo",Vector2(910,520),false],["capim_ralo",Vector2(840,590),false],["raizes",Vector2(1180,262),false],["pedra_grande",Vector2(1285,380),true],
+	["capim_ralo",Vector2(910,520),false],["capim_ralo",Vector2(840,590),false],["raizes",Vector2(1180,262),false],["pedra_grande",Vector2(1285,380),true],["abrigo_pasto",Vector2(1330,350),true],["poco_pedra",Vector2(950,425),true],
 ]
 func _extras_m15() -> void:
 	var made: int=0
@@ -214,7 +214,12 @@ func _extras_m15() -> void:
 			continue
 		var node=_sprite(vale.actors,nm,p.round())
 		if tall:
-			_solid_box(p+Vector2(0,-3),Vector2(10 if id!="pedra_grande" else 18,5))
+			var bw: float=10.0
+			if id=="pedra_grande":
+				bw=18.0
+			elif id=="abrigo_pasto" or id=="poco_pedra":
+				bw=float(tex(nm).get_width())*0.6          # pegada da construção (abrigo de pastagem e poço), não o retângulo todo do sprite
+			_solid_box(p+Vector2(0,-3),Vector2(bw,6 if id!="abrigo_pasto" else 14))
 		items.append({"node":node,"kind":"x","id":id,"v":0})
 		made+=1
 	# salgueiro na margem do córrego (trecho de remanso), de frente para a água

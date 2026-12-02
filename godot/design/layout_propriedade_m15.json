@@ -108,6 +108,14 @@
   "ponte": {
    "x": 560,
    "y": 320
+  },
+  "abrigo_pasto": {
+   "x": 1330,
+   "y": 392
+  },
+  "poco": {
+   "x": 950,
+   "y": 440
   }
  },
  "objetos_por_funcao": {
