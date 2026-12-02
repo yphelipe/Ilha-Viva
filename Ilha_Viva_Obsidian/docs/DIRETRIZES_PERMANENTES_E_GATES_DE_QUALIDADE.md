@@ -48,3 +48,7 @@ C. Experiência: alfa fechada e beta propostas, jogadores externos de RPG rural,
 D. Android: APK real em paisagem e teste físico em dispositivos alvo, incluindo S23; CI não substitui.
 E. Comercial: licenças e procedência conferidas, declarações exigidas pelas plataformas vigentes, comunicação fiel ao gameplay, sem ocultar uso de IA ou manipular avaliações. Lançamento depende de autorização do usuário e evidências dos portões.
 Nenhum lançamento, gasto, teste novo, convite externo ou alteração de gameplay foi realizado por esta consolidação. As diretrizes são permanentes até alteração explícita pelo usuário; o estado de execução é sempre lido do checkpoint mais recente.
+
+
+## Complemento permanente IV-18 | animação ambiental e detalhamento arquitetônico
+Clima, vento, chuva, neve, vegetação e efeitos devem responder de forma coerente à simulação e ao ambiente; casas, interiores e objetos interativos precisam de detalhes legíveis por material, partes móveis com estados reais e animações funcionais. Não animar elementos rígidos sem motivo. Estudar Stardew Valley como referência de legibilidade e acabamento, sem copiar assets. Consultar [[ANIMACAO_AMBIENTAL_E_LEGIBILIDADE_ARQUITETONICA]] para inventário, diagnóstico, referências, pipeline e gates. Incorporar IV-18 à matriz de todas as missões aplicáveis, sem substituir IV-01 a IV-17. Sem novo crédito ou mudança na branch ativa.
