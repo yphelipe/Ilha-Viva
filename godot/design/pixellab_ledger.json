@@ -6024,6 +6024,7 @@
  "lot3_authorized": true,
  "lot3_note": "Autorização do usuário (M09.2, 2026-12-02): até 78 novas gerações = renovação dos 5 animais 40 + aparência de Helena/Tobias/Clara 24 + sono/pesca/natação 14; mais as 29 que sobraram do lote 2 (construções 8, paisagem 21), sem duplicar. Teto combinado 107. Reserva 300 intocável; lote de 400 fechado.",
  "lot4_authorized": true,
- "lot4_gate": 1,
- "lot4_note": "Autorização do usuário (M15, 2026-12-02): até 260 novas gerações, substituindo (sem duplicar) a proposta antiga de 260: fauna 75, paisagem 55, construções+interiores+equipamentos 40, moradores 30, ações 25, interface 15, correções/contingência 20; sublotes 80/100/80 liberados por gate técnico (lot4_gate). Mais as 28 sobras anteriores nas fases lot2/lot3. Reserva 300 intocável."
+ "lot4_gate": 2,
+ "lot4_note": "Autorização do usuário (M15, 2026-12-02): até 260 novas gerações, substituindo (sem duplicar) a proposta antiga de 260: fauna 75, paisagem 55, construções+interiores+equipamentos 40, moradores 30, ações 25, interface 15, correções/contingência 20; sublotes 80/100/80 liberados por gate técnico (lot4_gate). Mais as 28 sobras anteriores nas fases lot2/lot3. Reserva 300 intocável.",
+ "lot4_gate_nota": "Gate 1 (80) validado: props/equipamentos (11), interiores (10), construções na régua (6), ícones (15), flora (27+), fauna v3 (cervo, guaxinim com rótulos corrigidos). Gate 2 liberado (cumulativo 180) em 2026-12-02. Gate 3 (260) após validar animações de ações e fauna em série."
 }
