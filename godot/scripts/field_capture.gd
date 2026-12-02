@@ -933,3 +933,35 @@ static func run_estacoes(world: Node2D,folder: String) -> bool:
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true
+
+## M14 UI demo: HUD with the new touch controls (right- and left-handed, large buttons), inventory, valley map, shop, diary with open opportunities, village, settings.
+## Run: -- --campaign --ui --capture-dir=<dir>
+static func run_ui(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var Prefs=load("res://scripts/prefs.gd")
+	var Op=load("res://scripts/sim/oportunidades.gd")
+	var Cam=load("res://scripts/sim/campaign.gd")
+	var c: Dictionary=world.sim.state.farm.campaign
+	Cam._add_lot(c,"cenoura",8.0,0.4,0.04,"market")
+	Cam._add_lot(c,"ovo",14.0,0.7,0.07,"market")
+	c.counters.boughtC+=1.1
+	c.counters.boughtN+=0.11
+	Op.daily(world.sim.state,int(world.sim.state.farm.world.day))
+	for shot in [["hud_destro",1.0,false],["hud_canhoto_grande",1.5,true]]:
+		Prefs.set_pref("escala",float(shot[1]))
+		Prefs.set_pref("canhoto",bool(shot[2]))
+		world.touch.set("action_label","Colher")
+		world.touch.queue_redraw()
+		if not await save_view(world,folder+"/ui_%s.png" % shot[0]):
+			return false
+	Prefs.set_pref("escala",1.0)
+	Prefs.set_pref("canhoto",false)
+	for t in ["inv","map","shop","diary","village","status"]:
+		world.menu.toggle(true)
+		world.menu._tab(t)
+		if not await save_view(world,folder+"/ui_aba_%s.png" % t):
+			return false
+	world.menu.toggle(false)
+	return true
