@@ -61,7 +61,7 @@ static func ensure(state: Dictionary) -> Dictionary:
 
 ## M16: versão do grafo. v2 = povoado na região 2 (casas/trabalhos movidos). Migração de saves antigos: quem estava em casa reaparece na nova casa; quem estava na rua
 ## segue de onde estava (o grafo antigo é subconjunto do novo); rotas e destinos são recalculados; nada de memória, relações ou conhecimento é tocado.
-const GRAPH_V=3
+const GRAPH_V=4
 const SAFE_PX=70.0      # M17: quem está na rua e longe de qualquer nó do novo grafo (bairro reorganizado) é reposto no nó mais próximo (posição segura)
 static func _migrate_graph(st: Dictionary) -> void:
 	for id in st.res:

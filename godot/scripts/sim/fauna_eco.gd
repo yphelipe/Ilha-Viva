@@ -292,7 +292,7 @@ static func feed(st: Dictionary,farm: Dictionary,a: Dictionary,minutes: float) -
 	var eaten=0.0
 	var camp=farm.get("campaign")
 	if camp!=null and a.kind in ["hen","rooster"] and camp.trough.C>1e-7:
-		var tp: Dictionary=camp.get("coop",{"x":915.0,"y":315.0})
+		var tp: Dictionary=camp.get("coop",{"x":1245.0,"y":325.0})
 		if Vector2(a.x,a.y).distance_to(Vector2(tp.x,tp.y))<COOP_REACH:
 			var tc: float=minf(want,camp.trough.C)
 			var tn: float=camp.trough.N*tc/camp.trough.C

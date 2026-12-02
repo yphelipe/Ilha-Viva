@@ -49,7 +49,7 @@ func _init() -> void:
 		check(Layout.zone_of(Vector2(float(data.garden[k][0]),float(data.garden[k][1])))=="horta","canteiro %s dentro da horta" % k)
 	for b in data.buildings:
 		var z: String=Layout.zone_of(Vector2(float(b.x),float(b.y)))
-		check(z=="quintal" or z=="patio","construção %s em zona de serviço (%s)" % [b.id,z])
+		check(z=="quintal" or z=="patio" or z=="galinheiro_quintal","construção %s em zona de serviço (%s)" % [b.id,z])
 	# sobreposição física entre construções
 	var polys: Array=[]
 	for b in data.buildings:

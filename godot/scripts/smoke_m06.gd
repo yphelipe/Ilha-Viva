@@ -299,5 +299,16 @@ static func run(w) -> void:
 	if v!="":
 		fail(w,42,"mundo inválido: "+v)
 		return
+	var cnt: Dictionary=_count_nodes(get_tree().root)
+	print("M17_PERF nos=",cnt.nos," sprites=",cnt.sprites," particulas=",cnt.parts," colisores=",cnt.colisores," objetos=",int(Performance.get_monitor(Performance.OBJECT_COUNT))," mem_estatica_mb=",snappedf(Performance.get_monitor(Performance.MEMORY_STATIC)/1048576.0,0.1))
 	print("M06_SMOKE_OK fences_gap=",hidden," work_frames=",frames," hens=",hen_nodes," money=",c.money," structures=",JSON.stringify(c.structures))
 	w.get_tree().quit()
+
+## M17 métrica de desempenho (auditoria): conta nós por tipo na cena viva.
+func _count_nodes(n: Node) -> Dictionary:
+	var c: Dictionary={"nos":1,"sprites":1 if n is Sprite2D else 0,"parts":1 if (n is CPUParticles2D or n is GPUParticles2D) else 0,"colisores":1 if (n is CollisionShape2D or n is CollisionPolygon2D) else 0}
+	for ch in n.get_children():
+		var d: Dictionary=_count_nodes(ch)
+		for k in c:
+			c[k]+=d[k]
+	return c

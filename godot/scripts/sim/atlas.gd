@@ -210,3 +210,18 @@ static func habitat_quality_key(p: Vector2) -> String:
 		"quintal": return "quintal"
 		"montanha", "pedregal": return "montanha"
 	return "pasto"
+
+## Qualidade (0..1) de cada habitat das fichas na região r, pelas frações do atlas (IV-04/IV-10): campos baixos têm mais margem úmida e pedregal, mata alta é quase toda mata ampla.
+## Fração f>0,02 vira qualidade 0,3+2,5f (máx. 1); chaves iguais mantêm a maior. Região 1 devolve vazio (usa os valores calibrados da propriedade).
+static func region_habitats(r: int) -> Dictionary:
+	var out: Dictionary={}
+	if r<=1 or not available():
+		return out
+	var st: Dictionary=meta().get("regioes_estatisticas",{}).get(region_key(r),{})
+	var map: Dictionary={"campo":"pasto","pasto":"pasto","mata_borda":"mata_borda","mata_ampla":"mata_borda","clareira":"clareira","quintal":"quintal","riacho":"riacho","riacho_largo":"riacho","margem_umida":"margem_umida","varzea":"margem_umida","lagoa":"lagoa","montanha":"montanha","pedregal":"montanha"}
+	for k in st.get("habitats",{}):
+		var f: float=float(st.habitats[k])
+		if f>0.02 and map.has(k):
+			var q: float=minf(1.0,0.3+2.5*f)
+			out[map[k]]=maxf(float(out.get(map[k],0.0)),q)
+	return out

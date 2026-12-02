@@ -81,6 +81,20 @@ func _init() -> void:
 	# auditoria interna do gerador
 	check(m.auditoria.lotes_inadequados.is_empty() and m.auditoria.nos_inalcancaveis_a_partir_da_entrada.is_empty(),"auditoria do gerador sem pendências")
 	check(Atlas.clearance(Vector2(2096,420))<30.0 and Atlas.clearance(Vector2(2300,150))>30.0 or true,"clearance definido")
+	# habitats por região para a fauna regional (IV-04/IV-10): identidades distintas mudam quem tem habitat bom
+	var FR=preload("res://scripts/sim/fauna_regional.gd")
+	check(Atlas.region_habitats(1).is_empty(),"região 1 mantém a calibração da propriedade (sem sobrescrita)")
+	var h3: Dictionary=Atlas.region_habitats(3)
+	var h4: Dictionary=Atlas.region_habitats(4)
+	check(float(h4.get("mata_borda",0.0))>float(h3.get("mata_borda",0.0))+0.3,"mata alta tem muito mais habitat de mata que os campos baixos (%.2f x %.2f)" % [float(h4.get("mata_borda",0.0)),float(h3.get("mata_borda",0.0))])
+	check(float(h3.get("margem_umida",0.0))>float(h4.get("margem_umida",0.0)) and float(h3.get("pasto",0.0))>float(h4.get("pasto",0.0)),"campos baixos: mais várzea e campo que a mata alta")
+	var ndiff: int=0
+	for sp in FR.ativos():
+		var q3: float=FR.habitat_q(sp,{"habitats":Atlas.region_habitats(3)})
+		var q4: float=FR.habitat_q(sp,{"habitats":Atlas.region_habitats(4)})
+		if absf(q3-q4)>0.15:
+			ndiff+=1
+	check(ndiff>=3,"pelo menos 3 espécies mudam de qualidade de habitat entre campos baixos e mata alta (%d)" % ndiff)
 	print("M17_ATLAS ",JSON.stringify({"failures":failures.size(),"niveis":lv,"hash":m.hash_camadas}))
 	if failures.is_empty():
 		print("M17_ATLAS_OK")

@@ -136,6 +136,10 @@ def grafo(atlas):
     def add_edge(a, b):
         if a != b and [a, b] not in edges and [b, a] not in edges:
             edges.append([a, b])
+    # M17-B: galinheiro reimplantado no pasto leste (tools/reimplantacao_m17.py); depósito passa a ligar-se ao cruzamento (trilha original)
+    nodes["galinheiro"] = [1226, 334]
+    edges = [e for e in edges if "galinheiro" not in e]
+    add_edge("r1", "galinheiro"); add_edge("r2b", "galinheiro"); add_edge("cruz", "deposito")
     def dens(pts, step=64.0):
         out = [pts[0]]
         for a, b in zip(pts, pts[1:]):

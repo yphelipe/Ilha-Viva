@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "decisao": "M15 projeto espacial (gate de level design): zonas funcionais com IDs estáveis, em coordenadas de mundo (px; régua 20,6 px/m, protagonista 36 px). As posições das construções e dos canteiros NÃO mudam (saves, interiores, rotas dos moradores e células da simulação dependem delas); a reorganização acontece no entorno: clareiras, pomar, pasto natural, posição dos objetos por função, regras de vegetação por zona. Zonas são relações funcionais, não quadrículas rígidas.",
+ "decisao": "M15 projeto espacial (gate de level design): zonas funcionais com IDs estáveis, em coordenadas de mundo (px; régua 20,6 px/m, protagonista 36 px). As posições das construções e dos canteiros NÃO mudam (saves, interiores, rotas dos moradores e células da simulação dependem delas); a reorganização acontece no entorno: clareiras, pomar, pasto natural, posição dos objetos por função, regras de vegetação por zona. Zonas são relações funcionais, não quadrículas rígidas. | M17-B: o galinheiro foi reimplantado (+330,+10 px) do vão entre casa e celeiro para o pasto leste (tools/reimplantacao_m17.py; migração de save em scripts/sim/reimplantacao.gd); a tolerância casa×galinheiro foi removida.",
  "px_por_metro": 20.6,
  "zonas": {
   "quintal": {
@@ -16,14 +16,14 @@
    "clareira": false
   },
   "patio": {
-   "nome": "Pátio produtivo (celeiro, depósito, galinheiro)",
+   "nome": "Pátio produtivo (celeiro, depósito, ferramentas)",
    "rect": [
     880,
     180,
     1180,
     440
    ],
-   "funcao": "armazenar, carregar, criar aves",
+   "funcao": "armazenar e carregar; o galinheiro saiu do vão estreito entre casa e celeiro (M17)",
    "vegetacao": "solo batido e capim ralo; sem arbustos",
    "clareira": false
   },
@@ -54,9 +54,9 @@
   "pasto": {
    "nome": "Pasto natural e clareira leste",
    "rect": [
-    1180,
+    1320,
     220,
-    1420,
+    1500,
     440
    ],
    "funcao": "pastagem natural, flores silvestres, observação de fauna",
@@ -86,6 +86,18 @@
    "funcao": "habitat de aves aquáticas, anfíbios e peixes; pesca",
    "vegetacao": "junco e taboa nas margens",
    "clareira": false
+  },
+  "galinheiro_quintal": {
+   "nome": "Quintal das aves (galinheiro, cocho)",
+   "rect": [
+    1182,
+    262,
+    1316,
+    404
+   ],
+   "funcao": "criar aves junto ao celeiro, com acesso próprio pelo pasto",
+   "vegetacao": "capim ralo; sem arbustos nem pedras",
+   "clareira": true
   }
  },
  "destinos": {
@@ -94,8 +106,8 @@
    "y": 380
   },
   "galinheiro": {
-   "x": 915,
-   "y": 325
+   "x": 1226,
+   "y": 334
   },
   "deposito": {
    "x": 990,
@@ -126,7 +138,7 @@
    "y": 560
   },
   "pasto": {
-   "x": 1300,
+   "x": 1400,
    "y": 340
   },
   "ponte": {
@@ -134,8 +146,8 @@
    "y": 320
   },
   "abrigo_pasto": {
-   "x": 1330,
-   "y": 392
+   "x": 1425,
+   "y": 414
   },
   "poco": {
    "x": 950,
@@ -312,13 +324,6 @@
    "flower_raro"
   ]
  },
- "sobreposicoes_toleradas": [
-  {
-   "a": "casa",
-   "b": "galinheiro",
-   "area_max_px2": 160,
-   "motivo": "o canto oeste do galinheiro encosta no beiral leste da casa (arte original aprovada); as posições de construções não mudam porque interiores, saves e rotas dependem delas. Pendência: afastar o galinheiro numa migração de layout com migração de save"
-  }
- ],
+ "sobreposicoes_toleradas": [],
  "atlas": "b4346133e36a2ad9"
 }

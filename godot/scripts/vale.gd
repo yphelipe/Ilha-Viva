@@ -38,6 +38,7 @@ var water_polys: Array=[]
 var water_state: String="terra"
 var water_hint_t: float=0.0
 const AguaHero=preload("res://scripts/sim/agua_hero.gd")
+const Atlas=preload("res://scripts/sim/atlas.gd")
 const SoloVivo=preload("res://scripts/sim/solo_vivo.gd")
 var ambiente
 var hint_label: Label
@@ -1052,7 +1053,18 @@ func fauna_ctx(cal: Dictionary) -> Dictionary:
 	var snow: bool=float(cal.weather.tempC)<=0.5 and float(cal.weather.rainMm)>0.0
 	return {"month":int(cal.month)+1,"hour":float(cal.hour)+float(cal.min)/60.0,"tempC":float(cal.weather.tempC),"rain":float(cal.weather.rainMm) if _precip_now(cal) else 0.0,
 		"food":[0.9,0.95,0.8,0.45][clampi(season,0,3)],"shelter":0.75,"snow":snow,"gelo":preload("res://scripts/sim/gelo.gd").mean_cover(sim.state),
-		"habitats":{"mata_borda":0.55,"clareira":0.4,"pasto":0.6,"riacho":1.0,"quintal":0.8,"lagoa":0.85 if float(data.size[0])>1536.0 else 0.0,"margem_umida":0.6}}   # M16: a lagoa do povoado é habitat real
+		"habitats":_region_habitats()}   # M16: a lagoa do povoado é habitat real; M17: fora da propriedade os habitats vêm do atlas da região do herói
+
+func _region_habitats() -> Dictionary:
+	var h: Dictionary={"mata_borda":0.55,"clareira":0.4,"pasto":0.6,"riacho":1.0,"quintal":0.8,"lagoa":0.85 if float(data.size[0])>1536.0 else 0.0,"margem_umida":0.6}
+	if hero!=null and float(data.size[0])>1536.0:
+		var r: int=Atlas.region_of(hero.position)
+		var rh: Dictionary=Atlas.region_habitats(r)
+		if not rh.is_empty():
+			h={"mata_borda":0.0,"clareira":0.0,"pasto":0.0,"riacho":0.0,"quintal":0.0,"lagoa":0.0,"margem_umida":0.0}
+			for k in rh:
+				h[k]=rh[k]
+	return h
 
 ## Visitas do dia: população persistente decide quem aparece e quando; o visitante entra e sai andando pela borda do mapa; avistamento vira diário naturalista.
 func _visitors_tick(delta: float) -> void:
@@ -1112,6 +1124,9 @@ func _spawn_visitor(v: Dictionary) -> void:
 		else:
 			node2.queue_free()
 		return
+	if hero!=null and float(data.size[0])>1536.0 and Atlas.region_of(hero.position)!=1:
+		_spawn_regional_visitor(v,sp,fich,r1,r2,r3)       # M17: povoado, campos baixos e mata alta têm visitantes do próprio habitat
+		return
 	for k in range(14):
 		var cand: Vector2=entry.lerp(Vector2(size.x*0.55,size.y*0.5),0.35+0.45*FaunaRegional.noise(visit_day,sp,int(v.idx)+3400+k))
 		if decor!=null and decor._free(cand,10.0):
@@ -1119,6 +1134,41 @@ func _spawn_visitor(v: Dictionary) -> void:
 			break
 	if spot==entry:
 		return
+	var node=Visitante.new()
+	actors.add_child(node)
+	if node.setup(self,sp,entry,spot,leave,float(v.dur_h)*14.0,int(v.idx)):
+		visit_nodes.append(node)
+	else:
+		node.queue_free()
+
+## M17: visitante fora da região 1. O ponto de forrageio é um trecho livre de água perto do herói (90-300 px) cujo habitat do atlas consta na ficha da espécie;
+## entra andando de uma direção fora da tela e sai por outra, dentro do mundo. Sem habitat compatível por perto, a visita é descartada (nunca em habitat errado).
+func _spawn_regional_visitor(v: Dictionary,sp: String,fich: Dictionary,r1: float,r2: float,r3: float) -> void:
+	var ws: Vector2=Atlas.world_size()
+	var reg: int=Atlas.region_of(hero.position)
+	var org: Vector2=Atlas.region_origin(reg)
+	var rect: Rect2=Rect2(org+Vector2(40,40),Vector2(Atlas.REGION_W,Atlas.REGION_H)-Vector2(80,80))
+	var habs: Array=fich.get("habitats",[])
+	var spot: Vector2=Vector2.INF
+	for k in range(24):
+		var ang: float=TAU*FaunaRegional.noise(visit_day,sp,int(v.idx)+3500+k)
+		var dist: float=90.0+210.0*FaunaRegional.noise(visit_day,sp,int(v.idx)+3600+k)
+		var cand: Vector2=hero.position+Vector2(cos(ang),sin(ang)*0.7)*dist
+		if not rect.has_point(cand) or Atlas.is_water(cand) or Atlas.is_road(cand):
+			continue
+		if not (Atlas.habitat_quality_key(cand) in habs):
+			continue
+		if decor!=null and not decor._free(cand,10.0):
+			continue
+		spot=cand
+		break
+	if spot==Vector2.INF:
+		return
+	var dir: Vector2=Vector2.from_angle(TAU*r2)
+	var bounds: Rect2=Rect2(Vector2(14,14),ws-Vector2(28,28))
+	var entry: Vector2=Vector2(clampf((spot+dir*430.0).x,bounds.position.x,bounds.end.x),clampf((spot+dir*430.0).y,bounds.position.y,bounds.end.y))
+	var out: Vector2=(-dir).rotated(lerpf(-0.9,0.9,r3))*430.0
+	var leave: Vector2=Vector2(clampf((spot+out).x,bounds.position.x,bounds.end.x),clampf((spot+out).y,bounds.position.y,bounds.end.y))
 	var node=Visitante.new()
 	actors.add_child(node)
 	if node.setup(self,sp,entry,spot,leave,float(v.dur_h)*14.0,int(v.idx)):

@@ -6,6 +6,7 @@ const Oport=preload("res://scripts/sim/oportunidades.gd")
 const Climate=preload("res://scripts/sim/climate.gd")
 const Farm=preload("res://scripts/sim/farm.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+const Reimplantacao=preload("res://scripts/sim/reimplantacao.gd")
 const Aquatic=preload("res://scripts/aquatic.gd")
 const Gelo=preload("res://scripts/sim/gelo.gd")
 const Ecology=preload("res://scripts/sim/ecology.gd")
@@ -42,7 +43,8 @@ static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[],opt
 				drop.append(k)
 		fo.drop=drop
 		var camp=Campaign.create(beds if not beds.is_empty() else Farm.bed_indices(farm.world))
-		camp.coop=opts.get("coop",{"x":915.0,"y":315.0})
+		camp.coop=opts.get("coop",{"x":1245.0,"y":325.0})
+		camp.layout_v=Reimplantacao.LAYOUT_V        # campanha nova já nasce no layout reimplantado
 		camp.delivery=opts.get("delivery",{"x":735.0,"y":438.0})
 		farm.campaign=camp
 	var st: Dictionary={"schema":SCHEMA,"game":"ilha-viva","milestone":"M06","profile":profile,"seed":seed,"minute":float(START_MINUTE),
@@ -67,6 +69,7 @@ static func _climate(world: Dictionary,seed: int,rain: float,temp: float) -> Dic
 
 func setup(s: Dictionary) -> void:
 	state=s
+	Reimplantacao.migrate(state)       # M17-B: saves anteriores à reimplantação do galinheiro (idempotente)
 
 func day() -> int:
 	return int(state.farm.world.day)
