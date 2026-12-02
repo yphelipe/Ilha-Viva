@@ -33,7 +33,7 @@ func setup(v: Node,save_exists: bool) -> void:
 	vig.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	vig.add_theme_constant_override("separation",0)
 	root.add_child(vig)
-	for spec in [[0.34,0.55],[0.0,0.0],[0.30,0.55]]:
+	for spec in [[0.34,0.22],[0.0,0.0],[0.30,0.28]]:
 		var g: ColorRect=ColorRect.new()
 		g.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		g.color=Color(0.05,0.04,0.03,spec[1])
@@ -45,21 +45,17 @@ func setup(v: Node,save_exists: bool) -> void:
 	main.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	main.add_theme_constant_override("separation",6)
 	root.add_child(main)
-	logo=Label.new()
-	logo.text="ILHA VIVA"
-	logo.add_theme_font_size_override("font_size",58)
-	logo.add_theme_color_override("font_color",Color(0.99,0.9,0.62))
-	logo.add_theme_color_override("font_outline_color",Color(0.2,0.1,0.05))
-	logo.add_theme_constant_override("outline_size",14)
-	logo.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var placa=preload("res://scripts/ui_placa.gd").new()
+	placa.subtitle="Vale do Amieiro  •  YNOVIQ Studios"
+	var pc: CenterContainer=CenterContainer.new()
+	pc.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	pc.add_child(placa)
+	main.add_child(pc)
+	logo=Label.new()          # kept (invisible) so the existing fade/animation code that references the logo keeps working
+	logo.visible=false
 	main.add_child(logo)
 	sub=Label.new()
-	sub.text="Vale do Amieiro  •  YNOVIQ Studios"
-	sub.add_theme_font_size_override("font_size",18)
-	sub.add_theme_color_override("font_color",Color(0.95,0.93,0.85))
-	sub.add_theme_color_override("font_outline_color",Color(0,0,0))
-	sub.add_theme_constant_override("outline_size",6)
-	sub.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	sub.visible=false
 	main.add_child(sub)
 	var spacer: Control=Control.new()
 	spacer.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -70,7 +66,7 @@ func setup(v: Node,save_exists: bool) -> void:
 	main.add_child(bc)
 	box=VBoxContainer.new()
 	box.custom_minimum_size=Vector2(300,0)
-	box.add_theme_constant_override("separation",8)
+	box.add_theme_constant_override("separation",6)
 	bc.add_child(box)
 	if has_save:
 		_add_btn("Continuar",_on_continue)
@@ -125,8 +121,8 @@ func setup(v: Node,save_exists: bool) -> void:
 func _add_btn(text: String,cb: Callable) -> Button:
 	var b: Button=Button.new()
 	b.text=text
-	b.custom_minimum_size=Vector2(300,46)
-	b.add_theme_font_size_override("font_size",20)
+	b.custom_minimum_size=Vector2(300,40)
+	b.add_theme_font_size_override("font_size",18)
 	preload("res://scripts/ui_kit.gd").style_button(b,"primary")
 	b.pressed.connect(func():
 		if vale.audio!=null:
