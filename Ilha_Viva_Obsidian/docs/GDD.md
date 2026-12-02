@@ -608,3 +608,6 @@ A vaca leiteira exige pasto cercado e depósito; só dá leite se bem alimentada
 3. **Leitura em vários zooms** (jogo 1,35x, 3x e superior) sem alterar a câmera definitiva; evidência em `qa/m09/evidencias/`.
 4. **Qualidade profissional**: sem aparência genérica, movimentos artificiais ou detalhe em excesso; não substituir arte satisfatória por inferior (hen aprovada preservada).
 5. Entregar sempre: prancha de escala, antes/depois, capturas reais, vídeos de animação, testes de regressão (escala, colisão, animação), progresso por departamento, saldo real e APK quando validado.
+
+## Água, vida social e catálogo (M10)
+Vau e nado dependem da profundidade (distância à margem): vadear reduz a velocidade a 72%, nadar a 48%, gasta energia (mais no frio) e o herói exausto não consegue entrar em água funda. Os moradores têm relações em três dimensões (afinidade, confiança, conflito) que evoluem por tarefas conjuntas, aniversários, desentendimentos e pazes; o catálogo central guarda a identidade e deriva a idade do calendário. O galo guarda o galinheiro (alarme em cerca de 45% das noites). Parentescos, novos moradores, envelhecimento, casamento e filhos são propostas pendentes de decisão.

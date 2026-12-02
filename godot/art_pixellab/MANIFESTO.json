@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "balance_generations": 1787.0,
+ "balance_generations": 1785.0,
  "plan_total": 2000.0,
  "pilot_spent": 122.0,
- "total_spent_all_phases": 213.0,
+ "total_spent_all_phases": 215.0,
  "by_phase": {
   "pilot": 122.0,
   "lot2": 52.0,
-  "lot3": 39.0
+  "lot3": 41.0
  },
  "by_category": {
   "fauna": 62.0,
@@ -25,7 +25,8 @@
   "anim_masc_sleep",
   "anim_fem_sleep",
   "paisagem_flores_amarelas_422_tamanho",
-  "paisagem_pedra_a_422_tamanho"
+  "paisagem_pedra_a_422_tamanho",
+  "fauna_rabbit_char16_s911"
  ],
  "pilot_approved": false,
  "assets": [

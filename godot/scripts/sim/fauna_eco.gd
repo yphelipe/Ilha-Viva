@@ -675,7 +675,10 @@ static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,e
 			var pool: Array=prey+exposed
 			if not observed and not a.away and not pool.is_empty() and noise(day,7)<0.3:
 				var victim=pool[int(noise(day,11)*pool.size())%pool.size()]
-				if attempt_kill(st,farm,a,victim,day):
+				if victim.kind=="hen" and rooster_guard(st,day):
+					camp.counters["galo_alarmes"]=int(camp.counters.get("galo_alarmes",0))+1
+					events.append("O galo deu o alarme e a raposa recuou.")
+				elif attempt_kill(st,farm,a,victim,day):
 					if victim.kind=="hen":
 						camp.flags.hens_lost+=1
 						events.append("A raposa levou uma galinha: o galinheiro estava aberto à noite.")
@@ -685,6 +688,14 @@ static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,e
 		# The farm is ~0.5% of a gray fox home range: visits are episodic.
 		var lure: float=0.15+0.04*prey.size()
 		a.away=noise(day,5)>clampf(lure,0.15,0.5)
+
+## Territorial guard (M10): an owned adult rooster raises the alarm against a predator at the flock about 45% of the nights,
+## and the predator retreats without a kill. No rooster, no alarm (a species-specific consequence of keeping one).
+static func rooster_guard(st: Dictionary,day: int) -> bool:
+	for r in alive_of(st,"rooster"):
+		if str(r.get("owner",""))!="" and not bool(r.get("chick",false)) and not r.away and noise(day,int(r.id)+31)<0.45:
+			return true
+	return false
 
 static func _coop_secure(camp: Dictionary) -> bool:
 	return camp.structures.galinheiro.state=="reparado" and not camp.doors.galinheiro

@@ -2,7 +2,7 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1787** gerações restantes de 2000 (ciclo Tier 1).
+Saldo real consultado em `GET /v2/balance`: **1785** gerações restantes de 2000 (ciclo Tier 1).
 Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
@@ -26,7 +26,7 @@ Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 6
 
 Regra de reaproveitamento: um personagem ou animal custa de 6 a 10 gerações (base + esqueleto com referências + marcha + corrida/parada + vista frontal); o oeste é espelhado do leste (grátis), vistas ruins viram perfil, e a escala de cena é resolvida no pós-processo, não regenerando.
 
-Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1, anim_masc_sleep, anim_fem_sleep, paisagem_flores_amarelas_422_tamanho, paisagem_pedra_a_422_tamanho.
+Pedidos que falharam por validação (custo 0, sem cobrança): fox_char_v1, fox_char_v2, fox_char_v3, fox_walk8_v1, fox_walk8_v2, cow_idle_v1, anim_masc_sleep, anim_fem_sleep, paisagem_flores_amarelas_422_tamanho, paisagem_pedra_a_422_tamanho, fauna_rabbit_char16_s911.
 
 ## Ativos, decisão e custo
 
@@ -112,7 +112,7 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1787**.
+Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1785**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
@@ -170,11 +170,11 @@ Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; c
 
 ## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
 
-Gasto da fase M09: **39 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M09 39/78; total geral 213; saldo real 1787; reserva de 300 intocada; lote de 400 fechado.
+Gasto da fase M09: **41 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M09 41/78; total geral 215; saldo real 1785; reserva de 300 intocada; lote de 400 fechado.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
-| fauna | 17 | 40 |
+| fauna | 19 | 40 |
 | characters | 15 | 24 |
 | actions | 7 | 14 |
 
@@ -201,3 +201,5 @@ Gasto da fase M09: **39 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, 
 | morador_helena_walk_east_south_north_3e15b7 | 3 | settled | helena andar ['east', 'south', 'north'] |
 | morador_tobias_walk_east_south_north_00d633 | 3 | settled | tobias andar ['east', 'south', 'north'] |
 | morador_clara_walk_east_south_north_dccb62 | 3 | settled | clara andar ['east', 'south', 'north'] |
+| fauna_rabbit_char16_s911 | 0 | failed | rabbit personagem v3 32px |
+| fauna_rabbit_char32_s912 | 2 | settled | rabbit personagem v3 32px |

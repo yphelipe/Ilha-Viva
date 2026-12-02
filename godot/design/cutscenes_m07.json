@@ -459,6 +459,115 @@
      "texto": "Venda o que sobrar no mercado ou guarde sementes para a próxima estação."
     }
    ]
+  },
+  "bolo_da_helena": {
+   "titulo": "O bolo da Helena",
+   "auto": true,
+   "prioridade": 60,
+   "pulavel": true,
+   "repetivel": false,
+   "condicoes": [
+    {
+     "tipo": "cutscene_vista",
+     "id": "visita_de_helena"
+    },
+    {
+     "tipo": "morador_conhece",
+     "id": "helena",
+     "fato": "aniversario_helena"
+    },
+    {
+     "tipo": "relacao_min",
+     "id": "helena",
+     "min": 2
+    },
+    {
+     "tipo": "hora",
+     "min": 9.0,
+     "max": 17.0
+    }
+   ],
+   "recompensa": {
+    "dinheiro": 0,
+    "flags": [
+     "bolo_helena"
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "aparecer",
+     "ator": "helena",
+     "em": "r3"
+    },
+    {
+     "tipo": "camera",
+     "para": "helena",
+     "zoom": 1.8,
+     "dur": 1.4
+    },
+    {
+     "tipo": "mover",
+     "ator": "helena",
+     "para": "perto_heroi",
+     "vel": 40
+    },
+    {
+     "tipo": "camera",
+     "para": "heroi",
+     "zoom": 2.2,
+     "dur": 1.0
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "left"
+    },
+    {
+     "tipo": "olhar",
+     "ator": "helena",
+     "dir": "right"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Helena Duarte",
+     "texto": "Hoje é meu aniversário, e a venda ficou tão cheia de gente com pressa que ninguém sentou comigo. Então vim eu mesma sentar com alguém."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "Parabéns, Helena. Eu não sabia, senão teria passado na venda."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Helena Duarte",
+     "texto": "Quem soube foi o vale inteiro, esse povo comenta tudo. Trouxe uma fatia do bolo de fubá da minha mãe; a receita ela nunca escreveu, eu aprendi olhando."
+    },
+    {
+     "tipo": "expressao",
+     "ator": "helena",
+     "nome": "coracao",
+     "dur": 1.2
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Helena Duarte",
+     "texto": "Fazia tempo que esta casa não recebia mesa posta. Fica bem nela. Quando quiser, a porta da venda continua sem tranca."
+    },
+    {
+     "tipo": "mover",
+     "ator": "helena",
+     "para": "r3",
+     "vel": 40
+    },
+    {
+     "tipo": "flag",
+     "nome": "bolo_helena_visto"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Helena dividiu o bolo da mãe com você. Algo entre vocês mudou."
+    }
+   ]
   }
  }
 }

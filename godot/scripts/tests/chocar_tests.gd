@@ -161,6 +161,27 @@ func _init() -> void:
 		check(int(w3.camp().brood.eggs)==0,"sem galo a choca é abandonada")
 		check(float(w3.state.fauna.ledger.returnedC)>returned0,"ovos abandonados devolvem carbono ao solo")
 		balances(w3,"choca abandonada")
+	# territorial guard: only a rooster gives the alarm; about 45% of nights
+	var wg=make()
+	wg.buy("galo",1.0,"g1")
+	wg.buy("racao",10.0,"g2")
+	for i in range(2):
+		day(wg)
+	wg.collect_delivered()
+	var alarms: int=0
+	var alarms_none: int=0
+	for d in range(300):
+		if Fauna.rooster_guard(wg.state.fauna,d):
+			alarms+=1
+	var rr0=owned(wg,"rooster")
+	check(rr0.size()==1,"galo para a guarda")
+	rr0[0].alive=false
+	for d in range(300):
+		if Fauna.rooster_guard(wg.state.fauna,d):
+			alarms_none+=1
+	notes["alarmes_300_noites"]=alarms
+	check(alarms>=90 and alarms<=180,"o galo dá alarme em cerca de 45%% das noites (%d de 300)" % alarms)
+	check(alarms_none==0,"sem galo não há alarme")
 	print("M09_CHOCAR ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M09_CHOCAR_OK")

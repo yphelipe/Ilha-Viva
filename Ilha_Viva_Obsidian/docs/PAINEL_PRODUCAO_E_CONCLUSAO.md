@@ -40,3 +40,6 @@ Total **65,10%** (CP-59 64,35: fauna 58→62 +0,40 com coelho, esquilo, cardeal 
 
 ### Revisão CP-59d (por departamento; escala e reprodução)
 Total **65,55%** (CP-59c 65,10: QA 39→42 +0,36 com teste de regressão de escala e de reprodução no CI; agricultura/pecuária 66→67 +0,09 com galo, choca e pintinhos). Por departamento (pontos): programação/simulação 70, QA 42, arte de personagens/fauna 62, arte de cenário 52, construções 69, IA/moradores 61, economia 58, interface 51, áudio 45, narrativa 48. Saldo real PixelLab **1.787**, reserva de 300 intacta, lote de 400 fechado.
+
+### Revisão CP-60 (M10)
+Total **67,05%** (CP-59d 65,55: IA/moradores +0,40 catálogo e vida social; exploração +0,50 água funda; interface +0,30 HUD; narrativa +0,20 cutscene; arte de fauna +0,10 galinha e régua). Sem avaliação humana de arte; sem S23 físico. Pontos: simulação 71, QA 44, arte de personagens/fauna 63, arte de cenário 53, construções 69, IA/moradores 64, economia 58, interface 54, áudio 45, narrativa 50. Saldo real PixelLab **1.785**.
