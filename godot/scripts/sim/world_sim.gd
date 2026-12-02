@@ -2,6 +2,7 @@ extends RefCounted
 ## M04 global world: one deterministic clock drives land, garden, freshwater
 ## and fauna. Presentation reads this state; it never owns the simulation.
 const SoloVivo=preload("res://scripts/sim/solo_vivo.gd")
+const Oport=preload("res://scripts/sim/oportunidades.gd")
 const Climate=preload("res://scripts/sim/climate.gd")
 const Farm=preload("res://scripts/sim/farm.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
@@ -130,6 +131,8 @@ func end_day() -> Array:
 	if has_eco:
 		Ecology.post(next,cl,int(state.seed))
 	state.farm=next
+	if state.farm.has("campaign") and state.has("moradores"):
+		Oport.daily(state,day())
 	SoloVivo.after_step(state.farm)              # runoff on slopes moves litter downslope (C and N conserved)
 	var aq=Aquatic.step(state.aquatic,next.world.last.climate,int(next.world.day))
 	if aq.is_empty() or not Aquatic.validate(aq):

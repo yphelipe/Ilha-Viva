@@ -233,6 +233,11 @@
    "aldeia": true,
    "ancora": "venda",
    "obs": "Helena e Tobias fizeram as pazes"
+  },
+  "jogador_generoso": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "o dono da propriedade levou ovos ao Tobias sem pedir nada"
   }
  },
  "moradores": {

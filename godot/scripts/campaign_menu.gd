@@ -533,6 +533,24 @@ func _look() -> void:
 # ------------------------------------------------------------------ diary: skills, goals, pending animations
 func _diary() -> void:
 	var c: Dictionary=camps.camp()
+	var Op=preload("res://scripts/sim/oportunidades.gd")
+	var ops: Dictionary=Op.ensure(vale.sim.state)
+	if not ops.abertas.is_empty():
+		_heading("Oportunidades (nada é obrigatório)")
+		for gen in ops.abertas.keys():
+			var o: Dictionary=ops.abertas[gen]
+			_label("%s — %s" % [str(o.titulo),str(o.fato)])
+			for opt in o.opcoes:
+				var gg: String=str(gen)
+				var oid: String=str(opt.id)
+				_row("coin",str(opt.rotulo),str(opt.efeito),"","Escolher",func():
+					_report(Op.decide(vale.sim.state,gg,oid,int(vale.sim.day()),int(vale.sim.calendar().month))))
+	if not ops.historico.is_empty():
+		_heading("O que você decidiu (memória)")
+		var hs: Array=ops.historico.duplicate()
+		hs.reverse()
+		for h in hs.slice(0,4):
+			_label("Dia %d: %s" % [int(h.dia)-99,str(h.texto)])
 	_heading("Diário da propriedade — metas %d/%d" % [Progress.goals_done(c),Progress.GOALS.size()])
 	for line in Progress.summary_lines(c):
 		_label("• "+line)

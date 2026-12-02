@@ -41,9 +41,17 @@ static func ensure(farm: Dictionary) -> Dictionary:
 			s["infil"]=infil_factor(s)
 	return farm.solo
 
-static func infil_factor(s: Dictionary) -> float:
+## Recompute one cell's infiltration (called when a player decision such as a drainage ditch changes the soil).
+static func refresh_cell(farm: Dictionary,i: int,day: int) -> void:
+	ensure(farm)
+	farm.world.cells[i].soil["infil"]=infil_factor(farm.world.cells[i].soil,day)
+
+static func infil_factor(s: Dictionary,day: int=-1) -> float:
+	var ditch: float=1.0
+	if day>=0 and int(s.get("dreno_ate",-1))>=day:
+		ditch=1.3              # an open drainage ditch lets water leave the bed faster
 	var base: float=0.75+0.9*float(s.get("sand",0.3))+0.4*float(s.get("gravel",0.1))-0.45*float(s.get("clay",0.4))
-	return clampf(base*(1.0-0.55*float(s.get("compact",0.0))),0.2,1.5)
+	return clampf(base*(1.0-0.55*float(s.get("compact",0.0)))*ditch,0.2,1.9)
 
 static func wear_idx(p: Vector2) -> int:
 	return clampi(int(p.y/PX),0,GH-1)*GW+clampi(int(p.x/PX),0,GW-1)
@@ -101,7 +109,7 @@ static func daily(farm: Dictionary,fauna: Dictionary) -> void:
 	for ci in range(cells.size()):
 		var s2: Dictionary=cells[ci].soil
 		s2.compact=clampf(sums[ci]/per/255.0*2.2,0.0,1.0)
-		s2.infil=infil_factor(s2)
+		s2.infil=infil_factor(s2,int(farm.world.day))
 	so.wear=wear
 	so.dias=int(so.dias)+1
 

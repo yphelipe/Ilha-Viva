@@ -33,6 +33,7 @@ var water_hint_t: float=0.0
 const AguaHero=preload("res://scripts/sim/agua_hero.gd")
 const SoloVivo=preload("res://scripts/sim/solo_vivo.gd")
 var ambiente
+var hint_label: Label
 var solo_mat: ShaderMaterial
 var solo_timer: float=0.0
 var solo_last_pos: Vector2=Vector2.ZERO
@@ -1030,6 +1031,7 @@ func _build_ui() -> void:
 	menu_button.visible=false
 	money_label=_label(ui,Vector2(436,76),12)
 	money_label.visible=false
+	hint_label=_label(ui,Vector2(10,86),11)
 
 func _label(parent: Node,pos: Vector2,size: int) -> Label:
 	var l=Label.new()
@@ -1421,7 +1423,7 @@ func _say(text: String) -> void:
 	message_time=4.0
 
 func _update_hud() -> void:
-	for hl in [status,info,stock_label,money_label]:
+	for hl in [status,info,stock_label,money_label,hint_label]:
 		if hl!=null:
 			_hud_panel_for(hl)
 	var cal=sim.calendar()
@@ -1439,6 +1441,11 @@ func _update_hud() -> void:
 	info.text="%.0f °C • %s" % [sim.air_temp(),sky]
 	var s: Dictionary=sim.state.farm.garden.stock
 	stock_label.text="Mudas %d • Forragem %.2f kg C\nCisterna %d L" % [int(s.starts),s.cropC,roundi(rep.tankMm*100.0)]
+	if hint_label!=null:
+		hint_label.text=preload("res://scripts/sim/oportunidades.gd").hint(sim.state) if (camps!=null and (menu==null or not menu.visible)) else ""
+		if menu_button!=null:
+			var open_ops: bool=sim.state.has("oportunidades") and not sim.state.oportunidades.abertas.is_empty()
+			menu_button.text="Menu •" if open_ops else "Menu"
 	var prompt: String=camps.primary_label() if camps!=null else _context_action().label
 	if camps!=null:
 		var c: Dictionary=camps.camp()

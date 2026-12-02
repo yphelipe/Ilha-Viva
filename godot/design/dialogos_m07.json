@@ -1009,6 +1009,32 @@
     "talks_min": 1,
     "cooldown": 10
    }
+  },
+  {
+   "id": "t_ovos_presente",
+   "res": "tobias",
+   "texto": "{fonte} os ovos que o senhor trouxe. Não costumo aceitar nada, mas ovo fresco de gente que cuida da terra eu aceito. Se precisar de um conserto, me avise.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "jogador_generoso"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
+  },
+  {
+   "id": "h_ovos_presente",
+   "res": "helena",
+   "texto": "{fonte} você levou ovos ao Tobias. Ele ficou calado o dia todo, que é o jeito dele de dizer obrigado. Agora me conta: sobraram ovos para a venda?",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "jogador_generoso"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
   }
  ]
 }
