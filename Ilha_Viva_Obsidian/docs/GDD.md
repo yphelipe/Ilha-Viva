@@ -626,3 +626,6 @@ O mundo oferece, sem obrigar: ovos de sobra (vender à Helena, presentear o Tobi
 
 ## Estações, identidade e história (M14)
 O cenário tem paleta própria por estação e por material, lida de `linguagem_artistica_m13.json` (grama, terra, água, folhagem, luz de dia/crepúsculo/noite). A primavera é a estação mais florida; o inverno é frio com acentos quentes dos lampiões e das casas. A flora muda por estação (espécies e densidade). Há nove oportunidades emergentes em rotação (no máximo duas abertas), todas ligadas a fatos reais da fazenda ou das relações, com alternativas e consequências persistentes, sem missões obrigatórias nem punição por ignorar. Tobias e Clara têm cenas pessoais disparadas por gestos reais do jogador (nunca por sorteio) e nenhuma delas aprova romance, casamento, filhos ou sucessão. O mapa é uma ilustração do vale; os controles de toque aceitam escala, modo canhoto, texto maior e alto contraste.
+
+## Escala universal (M15, regra permanente)
+Todo ativo visual segue a régua única: 20,6 px/m e protagonista de 36 px. Cada novo ativo tem dimensão física, exagero justificado e alvo de renderização; o canvas de geração é calculado pela régua e a arte nunca é ampliada. Ver `ESCALA_UNIVERSAL_M15.md`. Nenhum ativo é concluído sem passar pelo teste de escala de sua categoria.
