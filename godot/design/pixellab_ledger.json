@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1695.0,
- "balance_verified_at": "2026-12-02T18:35:52.741512+00:00",
+ "balance_verified": 1688.0,
+ "balance_verified_at": "2026-12-02T18:38:52.370706+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -5218,7 +5218,7 @@
    "phase": "lot2",
    "category": "terrain_flora",
    "estimate": 1,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/create-image-pixen",
    "note": "M15 flora feijao_3",
    "balance_before": 1695.0,
@@ -5229,7 +5229,140 @@
     "image",
     "enhanced_prompt",
     "enhance_usage"
-   ]
+   ],
+   "actual": 1.0,
+   "balance_after": 1694.0
+  },
+  {
+   "id": "m15_flora_cenoura_1_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora cenoura_1",
+   "balance_before": 1694.0,
+   "created": "2026-12-02T18:36:17.666491+00:00",
+   "job_id": "m15_flora_cenoura_1_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1693.0
+  },
+  {
+   "id": "m15_flora_cenoura_2_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora cenoura_2",
+   "balance_before": 1693.0,
+   "created": "2026-12-02T18:36:45.117023+00:00",
+   "job_id": "m15_flora_cenoura_2_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1692.0
+  },
+  {
+   "id": "m15_flora_cenoura_3_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora cenoura_3",
+   "balance_before": 1692.0,
+   "created": "2026-12-02T18:37:17.056797+00:00",
+   "job_id": "m15_flora_cenoura_3_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1691.0
+  },
+  {
+   "id": "m15_flora_tomate_1_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora tomate_1",
+   "balance_before": 1691.0,
+   "created": "2026-12-02T18:37:41.360851+00:00",
+   "job_id": "m15_flora_tomate_1_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1690.0
+  },
+  {
+   "id": "m15_flora_tomate_2_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora tomate_2",
+   "balance_before": 1690.0,
+   "created": "2026-12-02T18:38:03.167086+00:00",
+   "job_id": "m15_flora_tomate_2_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1689.0
+  },
+  {
+   "id": "m15_flora_tomate_3_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora tomate_3",
+   "balance_before": 1689.0,
+   "created": "2026-12-02T18:38:25.456541+00:00",
+   "job_id": "m15_flora_tomate_3_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1688.0
+  },
+  {
+   "id": "m15_flora_terra_arada_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "reserved",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora terra_arada",
+   "balance_before": 1688.0,
+   "created": "2026-12-02T18:38:52.370706+00:00"
   }
  ],
  "lot2_authorized": true,

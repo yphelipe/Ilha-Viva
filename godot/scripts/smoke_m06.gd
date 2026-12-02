@@ -55,6 +55,8 @@ static func interior_checks(w) -> String:
 		return "circulação mínima: só %d células alcançáveis" % seen.size()
 	# every piece must be reachable from the door side (some cell within 10 px of its footprint)
 	for it in lay.items:
+		if it.polygon.is_empty():
+			continue                     # decoração de chão (tapete): sem colisão, não precisa de acesso
 		var poly=PackedVector2Array()
 		for pp in it.polygon:
 			poly.append(Vector2(pp[0],pp[1]))

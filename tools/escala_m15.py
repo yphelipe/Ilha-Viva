@@ -31,7 +31,7 @@ def opaque(im):
 def fit(i, im):
     """Recorta a área opaca e redimensiona (caixa, alfa binarizado) para o alvo no eixo controlador. Retorna (imagem, k)."""
     s = A[i]; bb, (w, h) = opaque(im); im = im.crop(bb)
-    cur = w if s["eixo"] == "w" else h
+    cur = max(w, h) if s["eixo"] == "max" else (w if s["eixo"] == "w" else h)
     k = s["alvo_px"] / cur
     r = im.resize((max(3, round(w * k)), max(3, round(h * k))), Image.BOX)
     a = np.array(r); a[..., 3] = np.where(a[..., 3] >= 120, 255, 0)
@@ -47,7 +47,7 @@ def audit():
         p = src_path(i)
         if p is None or not p.exists(): continue
         bb, (w, h) = opaque(Image.open(p).convert("RGBA"))
-        cur = w if s["eixo"] == "w" else h
+        cur = max(w, h) if s["eixo"] == "max" else (w if s["eixo"] == "w" else h)
         k = s["alvo_px"] / cur
         st = "ok"
         if k > SPEC["k_max"]: st = "REGENERAR (ampliaria %.2fx)" % k; bad += 1

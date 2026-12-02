@@ -606,7 +606,7 @@
   },
   "ovo": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -614,7 +614,7 @@
   },
   "alface": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -622,7 +622,7 @@
   },
   "semente": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -630,7 +630,7 @@
   },
   "saco_grao": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -638,7 +638,7 @@
   },
   "leite": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -646,7 +646,7 @@
   },
   "queijo": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -654,7 +654,7 @@
   },
   "peixe": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -662,7 +662,7 @@
   },
   "lenha": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -670,7 +670,7 @@
   },
   "moeda": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -678,7 +678,7 @@
   },
   "conserva": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -686,7 +686,7 @@
   },
   "casa_icone": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -694,7 +694,7 @@
   },
   "enxada": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -702,7 +702,7 @@
   },
   "machado": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -710,7 +710,7 @@
   },
   "foice": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
@@ -718,7 +718,7 @@
   },
   "vara_pesca": {
    "cat": "ui",
-   "eixo": "h",
+   "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",

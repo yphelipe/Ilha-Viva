@@ -38,7 +38,7 @@ func _init() -> void:
 			var p: String="res://art_pixellab/m15/%s/%s_v1.png" % [GROUP[cat],id]
 			if FileAccess.file_exists(p):
 				var r: Rect2i=bbox(p)
-				var cur: int=r.size.x if str(s.eixo)=="w" else r.size.y
+				var cur: int=maxi(r.size.x,r.size.y) if str(s.eixo)=="max" else (r.size.x if str(s.eixo)=="w" else r.size.y)
 				var k: float=float(tgt)/float(maxi(cur,1))
 				n_art+=1
 				check(k<=float(spec.k_max)+1e-6,"%s: arte gerada %d px exigiria ampliar %.2fx (regenerar com canvas maior)" % [id,cur,k])
