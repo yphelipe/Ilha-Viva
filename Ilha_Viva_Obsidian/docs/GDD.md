@@ -593,3 +593,7 @@ Usuário propôs três modelos masculinos e três femininos diferenciados e pers
 
 ## Pesquisa competitiva M12+ | 02/12/2026
 [[PESQUISA_COMPETITIVA_E_SUCESSO_M12]] registra pesquisa pública de popularidade, críticas de jogadores, qualidade Android e estratégia de divulgação. Meta do usuário: disputar relevância entre os jogos rurais mais jogados, sem garantia de mercado. Priorizar experiência inicial memorável, objetivos após estabilidade da propriedade, oportunidades causais, redução de trabalho repetitivo, testes voluntários e qualidade mobile. PC/Steam e modelo comercial são propostas, não decisões. Integrar após M12, sem gasto novo.
+
+
+## Estratégia comercial e cenários | M12+ (02/12/2026)
+[[ESTRATEGIA_LANCAMENTO_E_CENARIOS]] registra pesquisa de mercado, hipóteses de lançamento e adoção, alternativas de monetização, requisitos atuais Android, validação de público, riscos e reação. Meta de relevância não garante vendas; 01/03/2027 permanece hipótese condicionada a gates, não compromisso. Sem decisão de preço, plataforma adicional, gasto ou lançamento. Priorizar região inicial, diversão, estabilidade e identidade; integrar após M12.
