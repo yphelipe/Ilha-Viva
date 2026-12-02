@@ -595,3 +595,6 @@ Cutscenes são curtas, in-engine, puláveis e persistidas; a história é opcion
 
 ## Mundo, comunidade e áudio (M08)
 Estados visuais de construção são arte própria por estado (abandono, remendo, reforma, melhoria). O vale muda por estação em terreno, árvores, flores e vento. Moradores vivem rotinas, só sabem o que viram ou ouviram, conversam entre si e com o jogador sem repetir falas; a história é opcional (cenas emocionais puláveis). O ciclo rural inclui conservar alimentos na despensa. A experiência abre num menu sobre o vale real, com música contextual e áudio ambiente por barramentos independentes. Detalhes: `PRODUCAO_MUNDO_M08`, `COMUNIDADE_IA_M08`, `AUDIO_E_MENU_M08`.
+
+## Profissões e aldeia viva (M09)
+Os moradores prestam serviços reais (compra de produtos, ajuda em obras, consulta veterinária) ligados à economia e ao estado do mundo, e a aldeia vive acontecimentos e conversas mesmo sem o jogador. Ver `COMUNIDADE_IA_M08` (atualização M09).

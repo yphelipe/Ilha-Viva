@@ -761,6 +761,71 @@
     "sumido_min": 7,
     "cooldown": 10
    }
+  },
+  {
+   "id": "h_f_balcao",
+   "res": "helena",
+   "texto": "{fonte} o balcão da venda foi consertado. O Tobias nunca cobra o que merece, então eu pago em pão.",
+   "peso": 4,
+   "cond": {
+    "sabe": [
+     "tobias_conserta_venda"
+    ],
+    "talks_min": 1,
+    "cooldown": 9
+   }
+  },
+  {
+   "id": "c_f_balcao",
+   "res": "clara",
+   "texto": "{fonte} o balcão da venda foi consertado. Gente que cuida do que é de todos faz bem ao vale.",
+   "peso": 3,
+   "cond": {
+    "sabe": [
+     "tobias_conserta_venda"
+    ],
+    "talks_min": 1,
+    "cooldown": 9
+   }
+  },
+  {
+   "id": "t_f_cavalo",
+   "res": "tobias",
+   "texto": "{fonte} a Clara atendeu o cavalo de um vizinho. Ela é boa no que faz.",
+   "peso": 3,
+   "cond": {
+    "sabe": [
+     "clara_atendeu_vizinho"
+    ],
+    "talks_min": 1,
+    "cooldown": 9
+   }
+  },
+  {
+   "id": "h_f_cavalo",
+   "res": "helena",
+   "texto": "{fonte} a Clara salvou o cavalo de um vizinho. Quando bicho adoece, é ela que o povo chama.",
+   "peso": 4,
+   "cond": {
+    "sabe": [
+     "clara_atendeu_vizinho"
+    ],
+    "talks_min": 1,
+    "cooldown": 9
+   }
+  },
+  {
+   "id": "h_f_feira",
+   "res": "helena",
+   "texto": "{fonte} a feira no cruzamento foi boa. Quem tiver excedente, traga: a venda sempre abre espaço.",
+   "peso": 3,
+   "cond": {
+    "sabe": [
+     "feira_do_cruzamento"
+    ],
+    "talks_min": 1,
+    "cooldown": 9
+   }
   }
  ]
 }

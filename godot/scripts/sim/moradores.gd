@@ -180,7 +180,7 @@ static func _perceive(r: Dictionary,world: Dictionary) -> void:
 	var truths: Array=world.get("fatos",[])
 	for f in r.know.keys():
 		# a fact the resident believes but that is no longer true is revised only when they SEE the place again (no omniscience either way)
-		if not f in truths and defs().fatos.has(f) and node_pos(str(defs().fatos[f].ancora)).distance_to(r.pos)<=radius:
+		if not f in truths and defs().fatos.has(f) and not bool(defs().fatos[f].get("aldeia",false)) and node_pos(str(defs().fatos[f].ancora)).distance_to(r.pos)<=radius:
 			r.know.erase(f)
 			_trace(r,world,"revisou","viu que já não é verdade: %s" % str(defs().fatos[f].obs))
 	for f in world.get("fatos",[]):
@@ -215,6 +215,7 @@ static func _gossip(state: Dictionary,world: Dictionary) -> void:
 			b.needs.social=minf(1.0,float(b.needs.social)+0.4)
 			a.rel[keys[j]]=clampi(int(a.rel.get(keys[j],0))+1,-100,100)
 			b.rel[keys[i]]=clampi(int(b.rel.get(keys[i],0))+1,-100,100)
+			state["n_conversas"]=int(state.get("n_conversas",0))+1
 			state.log.append({"dia":int(world.get("day",0)),"hora":snappedf(float(world.get("hour",0.0)),0.1),"tipo":"conversa_independente","a":keys[i],"b":keys[j],"fatos":told})
 			if state.log.size()>60:
 				state.log.pop_front()
@@ -226,6 +227,8 @@ static func step(state: Dictionary,dt_min: float,world: Dictionary) -> void:
 	var left: float=dt_min
 	var w: Dictionary=world.duplicate()
 	w["_root"]=state
+	if int(world.get("day",0))>int(st.get("day",-1)):
+		daily(state,int(world.day))     # day change detected from the world clock (also when steps are short and never cross midnight themselves)
 	var hour: float=float(world.hour)
 	while left>0.0:
 		# LOD: residents far from the player (and on the map) are integrated in coarse steps; anyone near, or no player given, in fine steps
@@ -280,7 +283,7 @@ static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionar
 		"em_casa":
 			dest=str(d.casa)
 		"ir_trabalhar","trabalhar":
-			dest=str(d.trabalho)
+			dest=str(d.rota[int(w.day)%d.rota.size()]) if d.has("rota") else str(d.trabalho)
 		"almoco":
 			dest=str(d.almoco)
 		"abrigar":
@@ -304,10 +307,51 @@ static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionar
 	r.needs.social=clampf(float(r.needs.social)-0.0004*dt*(0.5+float(d.tracos.sociabilidade)),0.0,1.0)
 	_perceive(r,w)
 
+## Village life that happens WITHOUT the player: scheduled shared events (deterministic by day) and evening talks between neighbours (same home).
+static func _village_day(st: Dictionary,day: int) -> void:
+	var evs: Array=[]
+	if day%9==0:
+		evs.append(["tobias_conserta_venda",["tobias","helena"]])
+	if day%11==0:
+		evs.append(["clara_atendeu_vizinho",["clara"]])
+	if day%14==0:
+		evs.append(["feira_do_cruzamento",["helena","tobias","clara"]])
+	for e in evs:
+		for id in e[1]:
+			if st.res.has(id) and not st.res[id].know.has(e[0]):
+				st.res[id].know[e[0]]={"dia":day,"fonte":"obs"}
+		for a in e[1]:
+			for b in e[1]:
+				if a!=b:
+					st.res[a].rel[b]=clampi(int(st.res[a].rel.get(b,0))+1,-100,100)
+		st.log.append({"dia":day,"hora":0.0,"tipo":"evento_aldeia","fato":e[0],"quem":e[1]})
+	# neighbours (same home node) talk at night and share what they know
+	var keys: Array=st.res.keys()
+	keys.sort()
+	for i in range(keys.size()):
+		for j in range(i+1,keys.size()):
+			var a: Dictionary=st.res[keys[i]]
+			var b: Dictionary=st.res[keys[j]]
+			if str(defs().moradores[keys[i]].casa)!=str(defs().moradores[keys[j]].casa):
+				continue
+			var told: Array=[]
+			for pair in [[keys[i],a,keys[j],b],[keys[j],b,keys[i],a]]:
+				for f in pair[1].know:
+					if not pair[3].know.has(f):
+						pair[3].know[f]={"dia":day,"fonte":str(pair[0])}
+						told.append("%s→%s:%s" % [pair[0],pair[2],f])
+						break
+			if not told.is_empty():
+				st["n_conversas"]=int(st.get("n_conversas",0))+1
+				st.log.append({"dia":day,"hora":21.0,"tipo":"conversa_independente","a":keys[i],"b":keys[j],"fatos":told})
+	while st.log.size()>60:
+		st.log.pop_front()
+
 ## Daily bookkeeping: relations drift toward 0 when neglected, memory pruning, needs rest.
 static func daily(state: Dictionary,day: int) -> void:
 	var st: Dictionary=ensure(state)
 	st.day=day
+	_village_day(st,day)
 	for id in st.res:
 		var r: Dictionary=st.res[id]
 		r.mem=r.mem.filter(func(m): return AgentAI.strength(m,float(day))>=0.05)

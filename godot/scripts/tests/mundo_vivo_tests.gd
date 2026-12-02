@@ -56,10 +56,7 @@ func _init() -> void:
 		check(r.needs.energia>=0.0 and r.needs.energia<=1.0 and r.needs.social>=0.0 and r.needs.social<=1.0,"necessidades de %s na faixa" % id)
 		check(r.pos.x>=0.0 and r.pos.x<=1540.0 and r.pos.y>=0.0 and r.pos.y<=790.0,"%s dentro do mapa" % id)
 		known_total+=r.know.size()
-	var gossip=0
-	for e in w.state.moradores.log:
-		if e.tipo=="conversa_independente":
-			gossip+=1
+	var gossip: int=int(w.state.moradores.get("n_conversas",0))
 	check(gossip>=1,"conversas independentes do jogador ocorreram sozinhas (%d no log)" % gossip)
 	var rp=w.report()
 	check(absf(rp.landResidualC)<1e-6 and absf(rp.landResidualN)<1e-6,"balanço terrestre após 60 dias sem jogador")

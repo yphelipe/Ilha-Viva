@@ -19,3 +19,9 @@ Implementado (substitui a "arquitetura proposta" de `ARQUITETURA_COMUNIDADE_FAUN
 
 ## Limites declarados
 Sem profissões jogáveis ainda (loja, obras, clínica), sem relações entre moradores além da contagem de conversas, sem família/romance (propostas apenas), arte provisória, sem revisão humana dos textos, nenhum teste em aparelho físico. A "inteligência" é utilidade + máquinas de estado + memória; não há LLM nem rede.
+
+## Atualização M09 (CP-58): serviços e vida autônoma
+- **Serviços** (`moradores.gd`: `service_block/request_service/sell_to_helena`; botão contextual "Vender à Helena", "Contratar Tobias", "Pedir consulta à Clara"): só no expediente e com o morador no lugar; pagamentos pela contabilidade da campanha (vendas pela fronteira de mercado, C/N conservados; bônus de amizade 5–15%; demanda diária de 12 ovos e 6 kg por dia), Tobias trabalha na obra real enquanto estiver presente, Clara diagnostica a partir do bem-estar real das galinhas e relata rastros de raposa quando houve.
+- **Conhecimento**: crenças falsas só são revisadas ao rever o lugar; fatos da aldeia (`aldeia:true`) nascem de eventos independentes (balcão, atendimento, feira) e circulam por conversas de vizinhos e encontros da rota da Clara.
+- **Tempo**: moradores seguem o relógio da simulação (dormir, 10×, 60× e saltos), troca de dia detectada pelo relógio do mundo.
+- **Teste**: `servicos_tests.gd` e `mundo_vivo_tests.gd`.
