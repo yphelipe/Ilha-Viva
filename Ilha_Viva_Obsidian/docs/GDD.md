@@ -617,3 +617,7 @@ Primavera com maior diversidade cromática, verão e outono moderados, inverno c
 
 ## Prioridade de produção ampliada | M14/M15+
 [[PLANO_MESTRE_EXPANSAO_E_CONTEUDO]] seção Revisão de ritmo detalha água viva/congelamento e degelo por condições térmicas e fluxo, fila de construções, interiores, habitats, fauna e arte modular. Usuário solicita acelerar uso produtivo da PixelLab, sem abandonar realismo, qualidade, jogabilidade e otimização. Proposta 260 revisada ainda sem teto novo explicitamente autorizado; preservar reserva e conciliar saldo após M14. Não abrir lote duplicado nem interromper execução.
+
+
+## Reafirmação permanente | Arte final integral PixelLab
+Regra inegociável do usuário: apresentação inteira em pixel art de origem PixelLab, inclusive mapa/minimapa e interfaces. Eliminar artes de protótipo e ilustrações geométricas substitutas da versão normal; manter debug separado. Ver [[DIRECAO_ARTISTICA_E_ACABAMENTO]]. Composição, efeitos e texto funcional podem ser implementados por código respeitando estética e legibilidade. Auditar proveniência e substituir pendências na M15 com orçamento autorizado.
