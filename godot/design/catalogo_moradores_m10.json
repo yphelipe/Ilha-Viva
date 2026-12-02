@@ -116,11 +116,10 @@
     "status": "candidato sem aceite final",
     "animacoes": [
      "andar (4 direções)",
-     "repouso (4 direções)"
+     "repouso (4 direções)",
+     "atender (clipe de ofício, M13)"
     ],
     "pendente": [
-     "trabalhar",
-     "atender",
      "conversar"
     ]
    },
@@ -191,10 +190,11 @@
     "status": "candidato sem aceite final",
     "animacoes": [
      "andar (4 direções)",
-     "repouso (4 direções)"
+     "repouso (4 direções)",
+     "trabalhar: martelar (clipe de ofício, M13)"
     ],
     "pendente": [
-     "trabalhar (serrar/martelar)",
+     "serrar",
      "conversar"
     ]
    },
@@ -266,10 +266,11 @@
     "status": "candidato sem aceite final",
     "animacoes": [
      "andar (4 direções)",
-     "repouso (4 direções)"
+     "repouso (4 direções)",
+     "examinar (clipe de ofício, M13)"
     ],
     "pendente": [
-     "atender animal",
+     "atender animal em cena",
      "conversar"
     ]
    },

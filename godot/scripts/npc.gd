@@ -132,7 +132,10 @@ func _process(delta: float) -> void:
 			phase=0.0
 			# trade clip (M13): working (at the workplace, no travel) or serving a real commission/consultation
 			var working: bool=str(r.act)=="trabalhar" or r.has("servico")
-			if working and body.atlas.has("work") and body.atlas.work.has(dir):
+			if working and body.atlas.has("work") and not body.atlas.work.is_empty():
+				# the trade clip exists for some directions only (Tobias/Clara right-left, Helena down): face the one that exists
+				if not body.atlas.work.has(dir):
+					dir=str(body.atlas.work.keys()[0])
 				work_t+=delta
 				_frame("work",int(fposmod(work_t/1.1,1.0)*float(body.atlas.work[dir].size())))
 			else:

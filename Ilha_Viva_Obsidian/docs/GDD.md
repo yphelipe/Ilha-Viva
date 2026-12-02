@@ -620,3 +620,6 @@ Os moradores abrem encomendas pequenas e com prazo do que o jogador já produz (
 
 ## Solo vivo (M12)
 Cada célula do solo tem substrato (areia/argila/cascalho), compactação, fator de infiltração e erosão acumulada além de água, poça, serapilheira, matéria orgânica e vegetação já existentes. O pisoteio do herói e dos animais (grade de 16 px) compacta o chão e abre trilhas de terra batida que a vegetação recupera quando há umidade; a compactação reduz a infiltração, a mesma chuva escorre mais e forma poças e lama; o escoamento em declive leva serapilheira (C e N juntos) para baixo, mais em solo nu. Um shader lê esses estados e altera o chão da arte PixelLab (seco, úmido, chuvoso, pisoteado), sem tempo nem cintilação.
+
+## Oportunidades emergentes e fogo real (M13)
+O mundo oferece, sem obrigar: ovos de sobra (vender à Helena, presentear o Tobias ou guardar), leite sobrando (queijo, venda ou deixar estragar), canteiro encharcado (abrir valeta ou esperar). Cada decisão altera estados reais (dinheiro, relação, infiltração do solo, estoque) e vira memória no diário; as oportunidades somem sozinhas quando o fato desaparece. A casa só solta fumaça quando há fogo: cozinhar ou aquecer queimando lenha do estoque.

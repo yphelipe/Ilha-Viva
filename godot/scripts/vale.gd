@@ -255,6 +255,8 @@ func _ready() -> void:
 				_video_m08.call_deferred()
 			elif arg=="--video-m12":
 				_video_m12.call_deferred()
+			elif arg=="--video-m13":
+				_video_m13.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -665,7 +667,7 @@ func _open_title() -> void:
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13":
 			return true
 	return false
 
@@ -1776,6 +1778,109 @@ func _walk_to(target: Vector2,speed: float,run: bool=false) -> void:
 		hero.position+=d.normalized()*step
 		hero.call("visual_step",step,run,dt)
 		await get_tree().process_frame
+
+## M13 gameplay video: title sign, animals eating/resting, chicks, residents at work, swimming, real fire and smoke, storm on the soil, inventory and map.
+func _video_m13() -> void:
+	Capture._set_time(self,10.0*60.0)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.nights=1
+	title_pending=true
+	_open_title()
+	await get_tree().create_timer(4.5).timeout
+	await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	hero.set_physics_process(false)
+	# 1) animals eat, then rest (real behaviour states, the same clips the AI uses)
+	cam.zoom=Vector2(3.0,3.0)
+	hero.position=Vector2(800,452)
+	Capture._place(self,Vector2(800,436))
+	var x0: float=752.0
+	var i0: int=0
+	for kind in ["hen","rooster","rabbit","squirrel","cardinal"]:
+		for a in fauna:
+			if is_instance_valid(a) and a.kind==kind and not a.get("is_chick_node"):
+				a.position=Vector2(x0+float(i0)*24.0,432)
+				a.home=a.position
+				a.paused=false
+				a.call("_set_state","eat",4.0)
+				i0+=1
+				break
+	await get_tree().create_timer(4.3).timeout
+	for a in fauna:
+		if is_instance_valid(a) and a.position.distance_to(Vector2(800,432))<70.0 and a.kind in ["hen","rabbit"]:
+			a.call("_set_state","rest",4.0)
+	await get_tree().create_timer(4.0).timeout
+	# 2) two chicks born from the simulation (chick art for 45 days, then hen art)
+	for k in range(2):
+		var ch=Fauna_spawn_chick(Vector2(790.0+float(k)*18.0,436.0))
+	_sync_fauna()
+	await get_tree().create_timer(4.0).timeout
+	# 3) residents at their trade
+	var st: Dictionary=Moradores.ensure(sim.state)
+	for id in ["tobias","helena"]:
+		var r: Dictionary=st.res[id]
+		r.on_map=true
+		r.act="trabalhar"
+		r.pos=Vector2(840.0 if id=="tobias" else 760.0,440.0)
+		npcs[id].call("snap")
+	cam.zoom=Vector2(3.0,3.0)
+	Capture._place(self,Vector2(800,430))
+	await get_tree().create_timer(5.0).timeout
+	st.res.tobias.on_map=false
+	st.res.helena.on_map=false
+	# 4) swimming
+	var deep=deep_clear_point()
+	cam.zoom=Vector2(2.6,2.6)
+	hero.position=deep+Vector2(-60,0)
+	hero.dir="right"
+	hero.call("visual_step",0.0,false,0.2)
+	await get_tree().create_timer(1.0).timeout
+	await _walk_to(deep+Vector2(60,0),48.0)
+	await get_tree().create_timer(0.6).timeout
+	await _walk_to(deep+Vector2(-60,0),48.0)
+	await get_tree().create_timer(0.8).timeout
+	# 5) real fire: cooking lights the stove -> smoke at dusk
+	Capture._set_time(self,19.0*60.0)
+	preload("res://scripts/sim/campaign.gd").light_stove(sim.state,3.0,"cozinhar")
+	cam.zoom=Vector2(1.9,1.9)
+	hero.position=Vector2(800,330)
+	Capture._place(self,Vector2(820,240))
+	await get_tree().create_timer(6.0).timeout
+	# 6) storm on the soil
+	Capture._set_time(self,12.0*60.0)
+	cam.zoom=Vector2(1.7,1.7)
+	hero.position=Vector2(760,430)
+	Capture._place(self,hero.position)
+	var farm: Dictionary=sim.state.farm
+	SoloVivo.ensure(farm)
+	var Land=load("res://scripts/sim/land.gd")
+	for c in farm.world.cells:
+		c.soil.water=70.0
+		c.surface=0.0
+	for k in range(3):
+		var nw=Land.world_advance(farm.world,{"rainMm":30.0,"tempC":14.0,"light":0.3,"month":4,"daylightHours":13.0},true)
+		if not nw.is_empty():
+			farm.world=nw
+		solo_timer=0.0
+		await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0).timeout
+	# 7) inventory and map
+	if camps!=null:
+		menu.toggle(true)
+		for t in ["inv","map"]:
+			menu._tab(t)
+			await get_tree().create_timer(2.0).timeout
+		menu.toggle(false)
+	print("M13_VIDEO_OK")
+	get_tree().quit()
+
+func Fauna_spawn_chick(p: Vector2) -> Dictionary:
+	var ind: Dictionary=Fauna.spawn_hen(sim.state.fauna,p.x,p.y)
+	ind["chick"]=true
+	ind["age"]=4
+	ind.C=ind.C*0.12
+	ind.N=ind.N*0.12
+	return ind
 
 ## M12 demo video: menu, soil under a storm, swimming (entry, strokes, exit), smoke and fireflies. Run with --write-movie.
 func _video_m12() -> void:

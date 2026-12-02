@@ -1,0 +1,78 @@
+{
+ "schema": "m13-linguagem-artistica-v1",
+ "nota": "Fonte única dos tokens visuais e sonoros do Ilha Viva. Toda tela, efeito e ativo novo consulta estes valores; ativos de pixel art não ganham escala própria (ver escala_referencia_m06.json).",
+ "paleta": {
+  "madeira_escura": "#2a1f14",
+  "madeira": "#4a3622",
+  "ouro_envelhecido": "#d9b665",
+  "creme": "#fff1ce",
+  "musgo": "#1f2e21",
+  "verde_ok": "#8fc46a",
+  "ambar_alerta": "#e6a54a",
+  "vermelho_perigo": "#d65b4a",
+  "agua": "#4a7fa0",
+  "terra_batida": "#847052",
+  "lama": "#4f3b29",
+  "poca": "#617f94"
+ },
+ "iluminacao": {
+  "direcao": "alto-esquerda",
+  "sombra": "curta, escura, deslocada para baixo-direita; sombras de contato nos animais e props",
+  "dia_noite": "CanvasModulate contínuo; fogo, brasa e vagalumes contrariam o escurecimento",
+  "estacoes": "saturação e tinta por estação aplicadas ao chão e à vegetação, não aos personagens"
+ },
+ "contornos": {
+  "personagens_fauna": "contorno de cor única marrom escuro (não preto puro), 1 px",
+  "props": "contorno selecionado escuro da própria paleta",
+  "efeitos": "sem contorno; blocos 2x2 e tons chapados"
+ },
+ "perspectiva": {
+  "vista": "top-down oblíqua baixa (câmera ~35°), construções em projeção 2:1",
+  "pivo": "pés/base do objeto; colisão e sombra pelo footprint"
+ },
+ "escala": {
+  "fonte": "godot/design/escala_referencia_m06.json",
+  "px_por_metro": 20.6,
+  "regra": "comprimento real x exagero decrescente com o porte; juvenis proporcionais ao adulto; tolerâncias 8% (comprimento) e 15% (altura); móveis pela pegada (razão 0,6 a 1,1)"
+ },
+ "resolucao_pixel": "pixel art sem suavização: ruídos e efeitos em blocos 2x2, degraus de umidade com dither, poças em tons chapados; zoom apenas em razões que dão pixels inteiros no S23 (4/3, 5/3, 2)",
+ "tipografia": {
+  "atual": "fonte padrão do Godot (limitação declarada)",
+  "regra": "sem fonte de terceiros sem licença verificada; títulos com contorno e sombra gravada, corpo 11-13 px, nomes completos sem corte (quebra de linha)",
+  "pendente": "fonte pixel art autoral ou licenciada (decisão do usuário)"
+ },
+ "materiais": [
+  "madeira envelhecida",
+  "palha",
+  "terra batida",
+  "argila",
+  "areia",
+  "cascalho",
+  "pedra",
+  "tecido rústico",
+  "ferro fosco",
+  "água rasa e funda"
+ ],
+ "animacao": {
+  "principios": "antecipação, contato com o chão, peso, ciclos fechados (último quadro leva ao primeiro), transições curtas e canceláveis",
+  "ui": "80-200 ms, sem bloquear toque; 'reduzir movimento' desliga microanimações e efeitos",
+  "mundo": "todo movimento ambiental tem causa simulada; efeitos puramente visuais não criam entidades simuladas"
+ },
+ "interface": {
+  "componentes": "ui_kit.gd (painel de madeira, abas, botões, medidores, linhas, ícones por código)",
+  "ordem": "HUD mínimo; dados científicos no menu (Status); oportunidades no Diário"
+ },
+ "audio": {
+  "identidade": "folk acústico rural: violão sintetizado e piano suave, laços curtos, silêncio natural entre faixas",
+  "temas": [
+   "titulo",
+   "vale (primavera/verão)",
+   "outono",
+   "inverno",
+   "noite",
+   "festa"
+  ],
+  "sfx": "por superfície (grama, terra, areia, lama, água) e por ação (ferramentas, ordenha, galo, sino)",
+  "licenca": "100% original procedural; nada de terceiros; revisão humana pendente"
+ }
+}

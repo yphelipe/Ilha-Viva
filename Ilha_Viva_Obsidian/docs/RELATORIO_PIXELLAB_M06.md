@@ -2,7 +2,7 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1762** gerações restantes de 2000 (ciclo Tier 1).
+Saldo real consultado em `GET /v2/balance`: **1758** gerações restantes de 2000 (ciclo Tier 1).
 Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
@@ -112,7 +112,7 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **59 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1762**.
+Gasto do lote 2: **59 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1758**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
@@ -191,12 +191,12 @@ Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; c
 
 ## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
 
-Gasto da fase M09: **57 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, M09 57/78; total geral 238; saldo real 1762; reserva de 300 intocada; lote de 400 fechado.
+Gasto da fase M09: **61 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, M09 61/78; total geral 242; saldo real 1758; reserva de 300 intocada; lote de 400 fechado.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
 | fauna | 29 | 40 |
-| characters | 15 | 24 |
+| characters | 19 | 24 |
 | actions | 13 | 14 |
 
 | Pedido | Custo | Status | Observação |
@@ -237,3 +237,7 @@ Gasto da fase M09: **57 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, 
 | acao_fem_nadar_v2_east | 1 | settled | fem nadar ['east'] (v3 texto, 8 quadros) |
 | acao_masc_nadar_v2_south-north | 2 | settled | masc nadar ['south', 'north'] (v3 texto, 8 quadros) |
 | acao_fem_nadar_v2_south-north | 2 | settled | fem nadar ['south', 'north'] (v3 texto, 8 quadros) |
+| morador_tobias_trabalhar_east_00d633 | 1 | settled | tobias trabalhar ['east'] v3 texto |
+| morador_helena_atender_south_3e15b7 | 1 | settled | helena atender ['south'] v3 texto |
+| morador_clara_examinar_east_dccb62 | 1 | settled | clara examinar ['east'] v3 texto |
+| morador_clara_examinar_east_dccb62_b | 1 | settled | clara examinar ['east'] v3 texto |

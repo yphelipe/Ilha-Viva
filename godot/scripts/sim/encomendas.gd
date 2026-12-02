@@ -28,6 +28,8 @@ static func can_supply(state: Dictionary,item: String) -> bool:
 	if not state.farm.has("campaign"):
 		return false
 	var c: Dictionary=state.farm.campaign
+	if not c.has("counters"):
+		return false          # synthetic campaigns in tests have no production history: nothing can be supplied
 	var cnt: Dictionary=c.counters
 	var pr: Dictionary=Progress.ensure(c)
 	match item:
