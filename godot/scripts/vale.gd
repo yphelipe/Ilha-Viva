@@ -1019,8 +1019,43 @@ func _button(parent: Node,text: String,cb: Callable) -> Button:
 	b.add_theme_font_size_override("font_size",11)
 	b.focus_mode=Control.FOCUS_NONE
 	b.pressed.connect(cb)
+	b.add_theme_color_override("font_color",Color("#fff1ce"))
+	b.add_theme_color_override("font_hover_color",Color("#ffffff"))
+	b.add_theme_stylebox_override("normal",_hud_box(Color(0.13,0.2,0.15,0.72),Color("#c9a45c")))
+	b.add_theme_stylebox_override("hover",_hud_box(Color(0.2,0.3,0.2,0.85),Color("#f0cf82")))
+	b.add_theme_stylebox_override("pressed",_hud_box(Color(0.3,0.22,0.1,0.9),Color("#f0cf82")))
 	parent.add_child(b)
 	return b
+
+## Warm dark-wood panel used behind HUD text and buttons (M10: less prototype look, readable over any ground).
+func _hud_box(bg: Color,border: Color) -> StyleBoxFlat:
+	var sb=StyleBoxFlat.new()
+	sb.bg_color=bg
+	sb.border_color=border
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
+	sb.content_margin_left=6.0
+	sb.content_margin_right=6.0
+	sb.content_margin_top=2.0
+	sb.content_margin_bottom=2.0
+	sb.shadow_color=Color(0,0,0,0.25)
+	sb.shadow_size=2
+	return sb
+
+var hud_panels: Dictionary={}
+func _hud_panel_for(l: Label) -> void:
+	if not hud_panels.has(l):
+		var pnl=Panel.new()
+		pnl.add_theme_stylebox_override("panel",_hud_box(Color(0.1,0.16,0.12,0.5),Color(0.79,0.64,0.36,0.55)))
+		pnl.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		l.get_parent().add_child(pnl)
+		l.get_parent().move_child(pnl,l.get_index())
+		hud_panels[l]=pnl
+	var pn: Panel=hud_panels[l]
+	pn.visible=l.visible and l.text.strip_edges()!=""
+	var ms: Vector2=l.get_minimum_size()
+	pn.position=l.position+Vector2(-5,-1)
+	pn.size=ms+Vector2(10,2)
 
 func _toggle_speed() -> void:
 	speed_index=(speed_index+1)%SPEEDS.size()
@@ -1321,6 +1356,9 @@ func _say(text: String) -> void:
 	message_time=4.0
 
 func _update_hud() -> void:
+	for hl in [status,info,stock_label,money_label]:
+		if hl!=null:
+			_hud_panel_for(hl)
 	var cal=sim.calendar()
 	var w: Dictionary=cal.weather
 	var place: String=rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro"
