@@ -527,7 +527,7 @@ const Progress=preload("res://scripts/sim/progress.gd")
 ## tobias: paid help on the current repair (he walks there and works while present: progress happens even when the player is away);
 ## clara: paid check-up of the hens (walks to the coop, inspects the real welfare, diagnosis from what she saw); helena: buys produce at her
 ## shop with a relationship bonus, within her daily demand (sale goes through the market boundary: C/N accounting intact).
-const SERV={"tobias":{"tipo":"obra","preco":20,"horas":5.0,"ritmo":0.8},"clara":{"tipo":"consulta","preco":8,"horas":3.0}}
+const SERV={"tobias":{"tipo":"obra","preco":20,"horas":6.5,"ritmo":0.8},"clara":{"tipo":"consulta","preco":8,"horas":3.0}}
 const STRUCT_NODE={"galinheiro":"galinheiro","deposito":"deposito","cerca_horta":"cerca"}
 const HELENA_BUYS=["ovo","queijo_fresco","leite","peixe","conserva_feijao","conserva_cenoura","tomate_seco","feijao","cenoura","tomate","alface"]
 
