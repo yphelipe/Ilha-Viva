@@ -585,3 +585,7 @@ Usuário propôs três modelos masculinos e três femininos diferenciados e pers
 
 ## Diretriz permanente M11+ | Solo vivo, ambientação e acabamento animado (02/12/2026)
 [[AMBIENTACAO_SOLO_E_ACABAMENTO_ANIMADO]] registra o pedido do usuário: solo visualmente coerente com clima, umidade e manejo; transições naturais; animações ambientais e comportamentais com propósito; menus envolventes, responsivos e animados. Validar em gameplay e Android, preservar escala, simulação, orçamento e identidade PixelLab. Incorporar após a M11, sem interromper a execução nem autorizar novos gastos. Checkpoint de planejamento: [[checkpoints/CP-2026-12-02-AMBIENTACAO]].
+
+
+## Diretriz permanente M12+ | Desafio equilibrado e sandbox sem encerramento (02/12/2026)
+[[EXPERIENCIA_DO_JOGADOR_E_RETENCAO]] consolida a decisão do usuário: o Ilha Viva não terá vitória global nem final obrigatório; mesmo após muitas horas e anos de campanha, o jogador deve encontrar atividades e objetivos significativos, diversos e causalmente ligados ao mundo vivo. Projetos e histórias individuais têm conclusão. Realismo com escolhas, consequências proporcionais e recuperação; evitar facilidade excessiva, grind, burocracia, repetição artificial e punição por ausência. Validar variedade e economia em múltiplos horizontes, sem prometer conteúdo infinito já implementado. Integrar às diretrizes de solo, arte, IA e ambientação após M12. [[checkpoints/CP-2026-12-02-JOGABILIDADE]].
