@@ -34,7 +34,12 @@ def build():
             src = Image.open(ART / it["arte"]).convert("RGBA")
             ys, xs = [v for v in zip(*[(y, x) for y in range(src.height) for x in range(src.width) if src.getpixel((x, y))[3] > 127])]
             pal = post._palette([ART / it["arte"]], 40)
-            im = post._shrink(src, k, pal)
+            kk = k
+            if it.get("auto_escala"):
+                # M12: escala pela régua (largura projetada ~ razão x (w+d) x px/m), não por fator global; sem ampliar (pixel art)
+                crop_w = src.getchannel("A").getbbox()[2] - src.getchannel("A").getbbox()[0]
+                kk = min(1.0, float(it["auto_escala"]) * (it["w"] + it["d"]) * 20.6 / float(crop_w))
+            im = post._shrink(src, kk, pal) if kk != 1.0 else src
             if it.get("flip"):
                 im = im.transpose(Image.FLIP_LEFT_RIGHT)
             bb = im.getchannel("A").getbbox()

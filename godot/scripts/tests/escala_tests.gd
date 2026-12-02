@@ -62,19 +62,19 @@ func _init() -> void:
 	check(float(report.rooster.medido[0])<=float(report.cow.medido[0])*0.5,"galo não pode passar da metade da vaca")
 	# protagonist and residents share one height
 	var ha=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_anim.json"))
-	var lo: float=float(tol.protagonista_altura_px[0])
+	var lo_h: float=float(tol.protagonista_altura_px[0])
 	var hi: float=float(tol.protagonista_altura_px[1])
 	for key in ha.bodies:
 		var f0=ha.bodies[key].atlas.idle.down[0]
 		var r0: Rect2i=bbox("res://data/"+str(ha.bodies[key].images[f0.id]))
 		report["protagonista_"+key]=r0.size.y
-		check(float(r0.size.y)>=lo and float(r0.size.y)<=hi,"protagonista %s: altura %d fora de %d..%d" % [key,r0.size.y,int(lo),int(hi)])
+		check(float(r0.size.y)>=lo_h and float(r0.size.y)<=hi,"protagonista %s: altura %d fora de %d..%d" % [key,r0.size.y,int(lo_h),int(hi)])
 	var mc=JSON.parse_string(FileAccess.get_file_as_string("res://data/moradores_corpos.json"))
 	for rid in mc.bodies:
 		var f1=mc.bodies[rid].atlas.idle.down[0]
 		var r1: Rect2i=bbox("res://data/"+str(mc.bodies[rid].images[f1.id]))
 		report["morador_"+rid]=r1.size.y
-		check(float(r1.size.y)>=lo-1.0 and float(r1.size.y)<=hi+3.0,"morador %s: altura %d incoerente com o protagonista" % [rid,r1.size.y])
+		check(float(r1.size.y)>=lo_h-1.0 and float(r1.size.y)<=hi+3.0,"morador %s: altura %d incoerente com o protagonista" % [rid,r1.size.y])
 	# the tallest animal must not tower over the hero, and the hen must not be taller than the hero's waist-high ratio
 	check(float(report.cow.medido[1])<float(report.protagonista_masc),"vaca mais alta que o protagonista no quadro")
 	# props de cena contra a régua: porteira = altura da cerca (+2); árvores/pedras não passam da casa
@@ -85,6 +85,15 @@ func _init() -> void:
 	for k in wa:
 		check(float(wa[k].size[1])<=house_h,"prop %s mais alto que a casa" % k)
 		check(float(wa[k].anchor[1])<=float(wa[k].size[1]) and float(wa[k].anchor[1])>=float(wa[k].size[1])*0.5,"prop %s com pivô fora da base" % k)
+	# interiors: every piece's drawn width follows its real footprint (width+depth in metres x px/m), same band as the approved house furniture
+	var lay=JSON.parse_string(FileAccess.get_file_as_string("res://data/interior_layout.json")).rooms
+	var des=JSON.parse_string(FileAccess.get_file_as_string("res://design/interiores_m06.json"))["cômodos"]
+	for rid in lay:
+		for lo in lay[rid].items:
+			for di in des[rid].itens:
+				if str(di.id)==str(lo.id):
+					var ratio: float=float(lo.w)/((float(di.w)+float(di.d))*float(ref.px_por_metro))
+					check(ratio>=0.6 and ratio<=1.1,"interior %s/%s: largura %.0f px = %.2f da pegada (faixa 0,6 a 1,1)" % [rid,str(lo.id),float(lo.w),ratio])
 	print("M09_ESCALA ",JSON.stringify({"failures":failures.size(),"medidas":report}))
 	if failures.is_empty():
 		print("M09_ESCALA_OK")

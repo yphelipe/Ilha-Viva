@@ -182,6 +182,21 @@ func _init() -> void:
 	notes["alarmes_300_noites"]=alarms
 	check(alarms>=90 and alarms<=180,"o galo dá alarme em cerca de 45%% das noites (%d de 300)" % alarms)
 	check(alarms_none==0,"sem galo não há alarme")
+	# shelter: the repaired coop halves cold stress, so sheltered hens burn less reserve in a cold spell (same hens, only the structure differs)
+	var ws=make()
+	var wu=make()
+	wu.camp().structures.galinheiro.state="ruina"
+	for w_ in [ws,wu]:
+		Fauna.spawn_hen(w_.state.fauna,915.0,320.0)
+	var ra: Dictionary=Fauna.alive_of(ws.state.fauna,"hen")[0]
+	var rb: Dictionary=Fauna.alive_of(wu.state.fauna,"hen")[0]
+	var res0: float=float(ra.reserve.C)
+	for i in range(2):
+		Fauna.metabolize(ws.state.fauna,ws.state.farm,1440.0,-6.0)
+		Fauna.metabolize(wu.state.fauna,wu.state.farm,1440.0,-6.0)
+	check(res0>float(ra.reserve.C),"a reserva é de fato consumida")
+	notes["reserva_abrigada_vs_exposta"]=[snappedf(float(ra.reserve.C),0.001),snappedf(float(rb.reserve.C),0.001)]
+	check(float(ra.reserve.C)>float(rb.reserve.C),"galinha abrigada gasta menos reserva no frio (%.3f contra %.3f kg C)" % [float(ra.reserve.C),float(rb.reserve.C)])
 	print("M09_CHOCAR ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M09_CHOCAR_OK")

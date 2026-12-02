@@ -395,6 +395,10 @@ static func metabolize(st: Dictionary,farm: Dictionary,minutes: float,temp: floa
 			continue
 		var sp: Dictionary=SPECIES[a.kind]
 		var cold: float=clampf((8.0-temp)/20.0,0.0,1.0)*0.35
+		# shelter (M12): a repaired coop with roosts and straw halves the cold stress of owned poultry (less feed burned on warmth, more left for eggs)
+		var camp_s=farm.get("campaign")
+		if camp_s!=null and a.kind in ["hen","rooster"] and str(a.get("owner",""))!="" and str(camp_s.structures.galinheiro.state)=="reparado":
+			cold*=0.5
 		var need: float=sp.need*_scale(a)*(1.0+cold)*minutes/1440.0
 		var used=minf(need,a.reserve.C)
 		a.reserve.C-=used
