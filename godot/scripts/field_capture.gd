@@ -713,3 +713,52 @@ static func video(world: Node2D) -> void:
 			await tree.physics_frame
 			world.sim.advance(1.0/30.0*2.0)
 			_place(world,fox.position+Vector2(0,70))
+
+
+## M10 water for the hero: wading near the bank and swimming mid-channel (waterline clip + ripples, no new art).
+## Run: -- --campaign --agua --capture-dir=<dir>
+static func run_agua(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	var best_deep=null
+	var best_shallow=null
+	var pts: PackedVector2Array=world.water_polys[0]
+	var r: Rect2=Rect2(pts[0],Vector2.ZERO)
+	for q in pts:
+		r=r.expand(q)
+	var y: float=r.position.y
+	while y<r.end.y:
+		var x: float=r.position.x
+		while x<r.end.x:
+			var d: float=world.AguaHero.depth(Vector2(x,y),world.water_polys)
+			if d>=1.0 and absf(y-415.0)<60.0 and best_deep==null:
+				best_deep=Vector2(x,y)
+			if d>0.2 and d<0.4 and absf(y-415.0)<60.0 and best_shallow==null:
+				best_shallow=Vector2(x,y)
+			x+=2.0
+		y+=2.0
+	if best_deep==null or best_shallow==null:
+		push_error("sem ponto fundo/raso no córrego")
+		return false
+	world.hero.set_physics_process(false)
+	var spots=[["vau",best_shallow,"right"],["nado",best_deep,"right"],["nado_esq",best_deep,"left"]]
+	for sp in spots:
+		world.hero.position=sp[1]
+		world.hero.dir=sp[2]
+		for z in [1.35,3.0]:
+			cam.zoom=Vector2(z,z)
+			_place(world,world.hero.position)
+			cam.force_update_scroll()
+			cam.reset_smoothing()
+			for i in range(8):
+				world.hero.call("visual_step",0.0,false,0.1)
+				await tree.process_frame
+			if not await save_view(world,folder+"/agua_%s_z%d.png" % [sp[0],int(z*10)]):
+				return false
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true

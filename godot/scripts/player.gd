@@ -31,6 +31,9 @@ var running: bool = false
 var frozen: bool = false
 var cinematic: bool = false      # a cutscene drives position/visuals: the physics step does nothing
 var speed_scale: float = 1.0
+var water_mult: float = 1.0         # wading/swimming slows the body (set by the valley from sim/agua_hero.gd)
+var water_sub: float = 0.0          # fraction of the body below the waterline (visual clip, no new art)
+var water_t: float = 0.0
 signal stepped(run: bool)             # a foot touched the ground (walk/run frames 0 and 4): footstep sound hook
 var last_step_idx: int = -1
 
@@ -142,7 +145,7 @@ func _physics_process(delta: float) -> void:
 	running=run and input.length()>0.08
 	if frozen or acting:
 		input=Vector2.ZERO
-	velocity=input*(135.0 if run else 82.0)*speed_scale
+	velocity=input*(135.0 if run else 82.0)*speed_scale*water_mult
 	var before = position
 	move_and_slide()
 	var travel = before.distance_to(position)
@@ -234,4 +237,31 @@ func _set_frame(action: String,index: int) -> void:
 	sprite.offset = Vector2(-(f.w-f.ax if f.mirror else f.ax),-f.ay)
 	# Whole-pixel feet anchor on screen-space grid (prevents sub-pixel shimmer).
 	sprite.position = position.round()-position
+	# waterline: hide the submerged lower part of the frame (the offset anchors the top-left, so cutting the bottom is exact)
+	sprite.region_enabled = water_sub>0.01
+	if sprite.region_enabled and sprite.texture!=null:
+		var th: float=float(sprite.texture.get_height())
+		sprite.region_rect = Rect2(0,0,float(sprite.texture.get_width()),maxf(4.0,th-roundf(th*water_sub)))
 	_refresh_hat()
+	queue_redraw()
+
+## Ripples at the waterline (code-drawn, no art): two expanding ellipses while in water, stronger when moving.
+func _draw() -> void:
+	if water_sub<=0.01:
+		return
+	var ph: float=fposmod(water_t,1.0)
+	var col: Color=Color(0.85,0.95,1.0,0.55*(1.0-ph))
+	draw_arc(Vector2(0,-2),6.0+ph*9.0,0.0,TAU,20,col,1.0)
+	var ph2: float=fposmod(water_t+0.5,1.0)
+	draw_arc(Vector2(0,-2),6.0+ph2*9.0,0.0,TAU,20,Color(0.85,0.95,1.0,0.4*(1.0-ph2)),1.0)
+
+func set_water(depth_state: String,delta: float) -> void:
+	var AguaH=preload("res://scripts/sim/agua_hero.gd")
+	water_mult=float(AguaH.SPEED[depth_state])
+	water_sub=float(AguaH.SUBMERGE[depth_state])
+	if water_sub>0.01:
+		water_t+=delta*(0.9 if velocity.length()>5.0 else 0.4)
+		queue_redraw()
+	elif sprite!=null and sprite.region_enabled:
+		sprite.region_enabled=false
+		queue_redraw()

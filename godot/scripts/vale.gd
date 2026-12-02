@@ -27,6 +27,10 @@ var data: Dictionary = {}
 var textures: Dictionary = {}
 var actors: Node2D
 var ground: Node2D
+var water_polys: Array=[]
+var water_state: String="terra"
+var water_hint_t: float=0.0
+const AguaHero=preload("res://scripts/sim/agua_hero.gd")
 var ground_sprite: Sprite2D
 var hero: CharacterBody2D
 var rooms: Dictionary = {}
@@ -173,7 +177,9 @@ func _ready() -> void:
 		var points = PackedVector2Array()
 		for p in poly:
 			points.append(_v(p))
+		water_polys.append(points)
 		var body = StaticBody2D.new()
+		body.collision_layer = 2        # the creek blocks animals and (exhausted) swimmers; the healthy hero wades/swims through it
 		var shape = CollisionPolygon2D.new()
 		shape.polygon = points
 		body.add_child(shape)
@@ -671,6 +677,7 @@ func _spawn_animal(a: Dictionary) -> Node:
 	animal.set("clips",data["animal_clips"][a.kind])
 	animal.set("player",hero)
 	animal.set("world",self)
+	animal.collision_mask=3            # layer 2 = the creek: animals never wade in (the hero does)
 	animal.position=Vector2(a.x,a.y)
 	actors.add_child(animal)
 	animal.home=Vector2(a.home[0],a.home[1])
@@ -833,6 +840,7 @@ func _process(delta: float) -> void:
 		sync_timer=1.0
 		_sync_fauna()
 	_update_room()
+	_update_water(delta)
 	_update_light()
 	_update_hud()
 	if not smoke and not _capture_mode() and not title_open:
@@ -1339,6 +1347,33 @@ func _update_hud() -> void:
 	touch.set("action_label",prompt)
 	touch.queue_redraw()
 
+## Water for the hero (M10): depth from the bank distance, wading/swimming slows and tires (colder water costs more),
+## and an exhausted hero is blocked from entering deep water (the creek collision is switched on only for him).
+func _update_water(delta: float) -> void:
+	if hero==null or water_polys.is_empty():
+		return
+	var d: float=AguaHero.depth(hero.position,water_polys)
+	var st: String=AguaHero.state_of(d)
+	var energy: float=1.0
+	if camps!=null:
+		energy=float(camps.camp().needs.energy)
+	if st=="terra":
+		hero.collision_mask=1 if AguaHero.can_start_deep(energy) else 3
+	else:
+		hero.collision_mask=1
+	if st!=water_state:
+		if audio!=null and (st!="terra" or water_state!="terra"):
+			audio.play_sfx("regador_agua",-10.0)
+		water_state=st
+	hero.call("set_water",st,delta)
+	if st!="terra" and sim!=null and not smoke and not _capture_mode():
+		var minutes: float=delta*time_scale()
+		var msg: String=AguaHero.tick(sim.state,minutes,st,sim.air_temp())
+		water_hint_t-=delta
+		if msg!="" and water_hint_t<=0.0:
+			water_hint_t=6.0
+			_say(msg)
+
 ## The best action for where the player stands (garden bed, stream, bed).
 func _context_action() -> Dictionary:
 	selected_plot=-1
@@ -1498,6 +1533,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_estados(self,folder)
 	elif "--interior" in OS.get_cmdline_user_args():
 		ok=await Capture.run_interior(self,folder)
+	elif "--agua" in OS.get_cmdline_user_args():
+		ok=await Capture.run_agua(self,folder)
 	elif "--bases" in OS.get_cmdline_user_args():
 		ok=await Capture.run_bases(self,folder)
 	elif "--escala" in OS.get_cmdline_user_args():

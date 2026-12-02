@@ -1,0 +1,55 @@
+extends RefCounted
+## M10 água para o protagonista (pura): profundidade pela distância à margem do polígono do córrego, estados terra/vau/nado,
+## custo de energia (maior no frio), recusa de nado quando exausto e passagem pela contabilidade da campanha. Sem arte nova:
+## o corpo é recortado na linha d'água (player.gd) e as marolas são desenhadas por código.
+const SHALLOW=0.5          ## depth below this = wading (vau)
+const BANK_PX=8.0          ## distance from the bank (px) at which depth reaches 1.0
+const MIN_ENERGY_DEEP=0.15 ## below this the player cannot start swimming (refused with a reason)
+const SUBMERGE={"terra":0.0,"vau":0.30,"nado":0.58}
+const SPEED={"terra":1.0,"vau":0.72,"nado":0.48}
+
+static func depth(p: Vector2,polys: Array) -> float:
+	for pts in polys:
+		if Geometry2D.is_point_in_polygon(p,pts):
+			var best: float=1e9
+			for i in range(pts.size()):
+				best=minf(best,Geometry2D.get_closest_point_to_segment(p,pts[i],pts[(i+1)%pts.size()]).distance_to(p))
+			return clampf(best/BANK_PX,0.08,1.0)
+	return 0.0
+
+static func state_of(d: float) -> String:
+	if d<=0.0:
+		return "terra"
+	return "vau" if d<SHALLOW else "nado"
+
+static func energy_per_min(st: String,temp_c: float) -> float:
+	match st:
+		"vau":
+			return 0.0012+maxf(0.0,(10.0-temp_c))*0.00015
+		"nado":
+			return 0.0075+maxf(0.0,(14.0-temp_c))*0.0007
+	return 0.0
+
+static func can_start_deep(energy: float) -> bool:
+	return energy>=MIN_ENERGY_DEEP
+
+static func hint(st: String,energy: float,temp_c: float) -> String:
+	if st=="nado" and energy<0.2:
+		return "Você está ficando exausto: volte para a margem."
+	if st=="nado" and temp_c<8.0:
+		return "A água está gelada; nadar agora cansa muito."
+	return ""
+
+## Applies the cost to the campaign: energy drops, thirst eases slightly, stats count minutes swum. Returns the hint (may be "").
+static func tick(state: Dictionary,minutes: float,st: String,temp_c: float) -> String:
+	if st=="terra" or not state.farm.has("campaign"):
+		return ""
+	var c: Dictionary=state.farm.campaign
+	c.needs.energy=maxf(0.0,float(c.needs.energy)-energy_per_min(st,temp_c)*minutes)
+	c.needs.thirst=maxf(0.0,float(c.needs.thirst)-0.0008*minutes)
+	var pr: Dictionary=preload("res://scripts/sim/progress.gd").ensure(c)
+	if true:
+		var s: Dictionary=pr.stats
+		var key: String="swum" if st=="nado" else "waded"
+		s[key]=float(s.get(key,0.0))+minutes
+	return hint(st,float(c.needs.energy),temp_c)

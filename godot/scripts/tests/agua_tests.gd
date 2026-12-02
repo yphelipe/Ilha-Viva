@@ -1,0 +1,47 @@
+extends SceneTree
+## M10 água do protagonista: godot --headless --path godot -s res://scripts/tests/agua_tests.gd
+const AguaH=preload("res://scripts/sim/agua_hero.gd")
+const WorldSim=preload("res://scripts/sim/world_sim.gd")
+const S=preload("res://scripts/tests/scenarios.gd")
+var failures: Array=[]
+
+func check(c: bool,m: String) -> void:
+	if not c:
+		failures.append(m)
+		push_error("FALHA: "+m)
+
+func _init() -> void:
+	var poly: PackedVector2Array=PackedVector2Array([Vector2(0,0),Vector2(40,0),Vector2(40,40),Vector2(0,40)])
+	var polys: Array=[poly]
+	check(AguaH.depth(Vector2(100,100),polys)==0.0,"fora do córrego não há água")
+	var edge: float=AguaH.depth(Vector2(2,20),polys)
+	var mid: float=AguaH.depth(Vector2(20,20),polys)
+	check(edge>0.0 and edge<AguaH.SHALLOW,"perto da margem é vau (%.2f)" % edge)
+	check(mid==1.0,"no meio do canal é fundo (%.2f)" % mid)
+	check(AguaH.state_of(0.0)=="terra" and AguaH.state_of(edge)=="vau" and AguaH.state_of(mid)=="nado","estados terra/vau/nado")
+	check(AguaH.SPEED.nado<AguaH.SPEED.vau and AguaH.SPEED.vau<AguaH.SPEED.terra,"nadar é mais lento que vadear, que é mais lento que andar")
+	check(AguaH.SUBMERGE.nado>AguaH.SUBMERGE.vau and AguaH.SUBMERGE.terra==0.0,"submersão visual cresce com a profundidade")
+	check(AguaH.energy_per_min("nado",20.0)>AguaH.energy_per_min("vau",20.0) and AguaH.energy_per_min("terra",20.0)==0.0,"nadar cansa mais que vadear")
+	check(AguaH.energy_per_min("nado",2.0)>AguaH.energy_per_min("nado",22.0)*1.5,"água fria cansa bem mais")
+	check(not AguaH.can_start_deep(0.1) and AguaH.can_start_deep(0.6),"exausto não começa a nadar; descansado começa")
+	# campaign accounting: energy falls with swimming time, minutes counted separately for wading and swimming
+	var w=S.make({"profile":"campaign","coop":{"x":915.0,"y":315.0},"delivery":{"x":735.0,"y":438.0}})
+	var c: Dictionary=w.camp()
+	c.needs.energy=0.9
+	var msg: String=AguaH.tick(w.state,10.0,"nado",18.0)
+	check(float(c.needs.energy)<0.9-0.05 and float(c.needs.energy)>0.7,"10 min nadando gastam energia moderada (%.2f)" % float(c.needs.energy))
+	AguaH.tick(w.state,5.0,"vau",18.0)
+	check(float(c.progress.stats.get("swum",0.0))==10.0 and float(c.progress.stats.get("waded",0.0))==5.0,"minutos nadados e vadeados registrados")
+	c.needs.energy=0.17
+	check(AguaH.tick(w.state,3.0,"nado",18.0)!="","exaustão gera aviso para voltar à margem")
+	var before: float=float(c.needs.energy)
+	AguaH.tick(w.state,10.0,"terra",18.0)
+	check(float(c.needs.energy)==before,"em terra a função não altera a energia")
+	check(w.validate()=="","a campanha continua válida depois de nadar: "+w.validate())
+	print("M10_AGUA ",JSON.stringify({"failures":failures.size()}))
+	if failures.is_empty():
+		print("M10_AGUA_OK")
+	else:
+		for f in failures:
+			print("  - ",f)
+	quit(0 if failures.is_empty() else 1)
