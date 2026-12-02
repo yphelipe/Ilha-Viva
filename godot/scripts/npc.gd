@@ -20,6 +20,19 @@ var visual_pos: Vector2=Vector2.ZERO
 var stop_timer: float=0.0
 const HAT_DIR={"down":"south","up":"north","left":"west","right":"east"}
 
+var own_art: bool=false
+static var _own_cache: Dictionary={}
+
+## Resident bodies generated for the residents themselves (design: data/moradores_corpos.json); empty when the file is absent.
+static func _own_bodies() -> Dictionary:
+	if _own_cache.is_empty():
+		var p="res://data/moradores_corpos.json"
+		if FileAccess.file_exists(p):
+			var d=JSON.parse_string(FileAccess.get_file_as_string(p))
+			if d is Dictionary:
+				_own_cache=d.get("bodies",{})
+	return _own_cache
+
 func setup(v,id: String) -> void:
 	vale=v
 	rid=id
@@ -30,11 +43,20 @@ func setup(v,id: String) -> void:
 	prof.hair_palette_id=str(data.cabelo_paleta)
 	prof.hair_id="cabelo_base"
 	var key: String=str(data.corpo)
-	body=vale._hero_anim().bodies[key]
-	var tint: Dictionary=vale.tint_frames_for_body(prof,key)
-	for fid in body.images:
-		frames[fid]=tint[fid] if tint.has(fid) else vale._texture_res("res://data/"+body.images[fid])
-	hat=vale.hat_pack_for_body(prof,key)
+	var own: Dictionary=_own_bodies().get(id,{})
+	if not own.is_empty():
+		# M09.2: own PixelLab body (hat/hair/clothes are drawn in), no recolour and no temporary label
+		own_art=true
+		body=own
+		for fid in body.images:
+			frames[fid]=vale._texture_res("res://data/"+body.images[fid])
+		hat={}
+	else:
+		body=vale._hero_anim().bodies[key]
+		var tint: Dictionary=vale.tint_frames_for_body(prof,key)
+		for fid in body.images:
+			frames[fid]=tint[fid] if tint.has(fid) else vale._texture_res("res://data/"+body.images[fid])
+		hat=vale.hat_pack_for_body(prof,key)
 	sprite=Sprite2D.new()
 	sprite.centered=false
 	add_child(sprite)
@@ -43,7 +65,7 @@ func setup(v,id: String) -> void:
 	hat_sprite.visible=false
 	add_child(hat_sprite)
 	name_label=Label.new()
-	name_label.text="%s\n[arte temporária]" % str(data.nome)
+	name_label.text=str(data.nome) if own_art else "%s\n[arte temporária]" % str(data.nome)
 	name_label.add_theme_font_size_override("font_size",8)
 	name_label.add_theme_color_override("font_color",Color(1,0.95,0.7))
 	name_label.add_theme_color_override("font_outline_color",Color(0,0,0))

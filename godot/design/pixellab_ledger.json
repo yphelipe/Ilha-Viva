@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1803.0,
- "balance_verified_at": "2026-12-02T13:01:15.506116+00:00",
+ "balance_verified": 1790.0,
+ "balance_verified_at": "2026-12-02T13:29:05.298866+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -3010,6 +3010,141 @@
    ],
    "actual": 1.0,
    "balance_after": 1802.0
+  },
+  {
+   "id": "morador_helena_char_s3101",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "helena corpo proprio v3 mannequin 48px",
+   "balance_before": 1802.0,
+   "created": "2026-12-02T13:21:33.944169+00:00",
+   "job_id": "5314ae0e-a255-4265-9c47-84d65940d2d4",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1800.0
+  },
+  {
+   "id": "morador_tobias_char_s3102",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "tobias corpo proprio v3 mannequin 48px",
+   "balance_before": 1800.0,
+   "created": "2026-12-02T13:23:30.090068+00:00",
+   "job_id": "de42986a-d171-4048-b9e4-ad01d60b6dd2",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1798.0
+  },
+  {
+   "id": "morador_clara_char_s3103",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "clara corpo proprio v3 mannequin 48px",
+   "balance_before": 1798.0,
+   "created": "2026-12-02T13:25:18.598968+00:00",
+   "job_id": "1bad4e9d-cc69-44cc-ab42-efe942eb9b94",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1796.0
+  },
+  {
+   "id": "morador_helena_walk_east_south_north_3e15b7",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "helena andar ['east', 'south', 'north']",
+   "balance_before": 1796.0,
+   "created": "2026-12-02T13:27:05.720102+00:00",
+   "job_id": "d9471fbd-397b-460e-8be5-b5129b6e10a6+218ff730-71b1-4f00-b4b5-f8c585e1a9c5+ca762b1d-b225-4e07-8a13-e3a61975e2b4",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1793.0
+  },
+  {
+   "id": "morador_tobias_walk_east_south_north_00d633",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "tobias andar ['east', 'south', 'north']",
+   "balance_before": 1793.0,
+   "created": "2026-12-02T13:27:57.473721+00:00",
+   "job_id": "6a59b10d-ecd1-4406-9840-f56931a5ca13+a1419f31-6ed3-433c-8199-ea6e53504022+8885bff4-5304-4deb-a05d-6554e011cafc",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1790.0
+  },
+  {
+   "id": "morador_clara_walk_east_south_north_dccb62",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "clara andar ['east', 'south', 'north']",
+   "balance_before": 1790.0,
+   "created": "2026-12-02T13:29:05.298866+00:00",
+   "job_id": "e7a0cd80-611a-4308-b5d5-971b30327eda+e048de7f-13db-4336-8ec2-e932ee382f3e+1f510df6-2bce-49ee-8922-0c1d41253701",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1787.0
   }
  ],
  "lot2_authorized": true,

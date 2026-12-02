@@ -2,7 +2,7 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1802** gerações restantes de 2000 (ciclo Tier 1).
+Saldo real consultado em `GET /v2/balance`: **1787** gerações restantes de 2000 (ciclo Tier 1).
 Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
@@ -112,7 +112,7 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1802**.
+Gasto do lote 2: **52 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1787**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
@@ -170,12 +170,12 @@ Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; c
 
 ## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
 
-Gasto da fase M09: **24 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M09 24/78; total geral 198; saldo real 1802; reserva de 300 intocada; lote de 400 fechado.
+Gasto da fase M09: **39 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, M09 39/78; total geral 213; saldo real 1787; reserva de 300 intocada; lote de 400 fechado.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
 | fauna | 17 | 40 |
-| characters | 0 | 24 |
+| characters | 15 | 24 |
 | actions | 7 | 14 |
 
 | Pedido | Custo | Status | Observação |
@@ -195,3 +195,9 @@ Gasto da fase M09: **24 de 78**. Resumo por fase: piloto 122/122, lote 2 52/80, 
 | fauna_squirrel_bound_east_c61739 | 1 | settled | squirrel bound ['east'] v3 texto |
 | fauna_cardinal_hop_west_e7121b | 1 | settled | cardinal hop ['west'] v3 texto |
 | fauna_rooster_walk_west_69bd8a | 1 | settled | rooster walk ['west'] v3 texto |
+| morador_helena_char_s3101 | 2 | settled | helena corpo proprio v3 mannequin 48px |
+| morador_tobias_char_s3102 | 2 | settled | tobias corpo proprio v3 mannequin 48px |
+| morador_clara_char_s3103 | 2 | settled | clara corpo proprio v3 mannequin 48px |
+| morador_helena_walk_east_south_north_3e15b7 | 3 | settled | helena andar ['east', 'south', 'north'] |
+| morador_tobias_walk_east_south_north_00d633 | 3 | settled | tobias andar ['east', 'south', 'north'] |
+| morador_clara_walk_east_south_north_dccb62 | 3 | settled | clara andar ['east', 'south', 'north'] |

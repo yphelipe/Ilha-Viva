@@ -91,6 +91,20 @@ func _init() -> void:
 	var dd: String=WT.deep_diff(a.state.moradores,c2.state.moradores,"")
 	check(dd=="","após carregar, os moradores evoluem de forma idêntica: "+dd)
 	check(WT.deep_diff(a.state.farm.campaign,c2.state.farm.campaign,"")=="","após carregar, a campanha evolui de forma idêntica")
+	# M09.2: corpos próprios dos moradores (PixelLab): conjunto completo, texturas carregáveis, escala coerente com o protagonista
+	var mc=JSON.parse_string(FileAccess.get_file_as_string("res://data/moradores_corpos.json"))
+	check(mc is Dictionary and mc.get("bodies",{}).size()==3,"conjunto de corpos dos 3 moradores presente")
+	for rid in ["helena","tobias","clara"]:
+		var bd: Dictionary=mc.get("bodies",{}).get(rid,{})
+		for dname in ["right","left","down","up"]:
+			check(bd.get("atlas",{}).get("walk",{}).get(dname,[]).size()==8,"%s anda em %s com 8 quadros" % [rid,dname])
+			check(bd.get("atlas",{}).get("idle",{}).get(dname,[]).size()==1,"%s tem repouso em %s" % [rid,dname])
+		for fid in bd.get("images",{}):
+			var tx=load("res://data/"+str(bd.images[fid]))
+			check(tx is Texture2D,"textura carregável: "+str(fid))
+			if tx is Texture2D:
+				check(tx.get_height()>=30 and tx.get_height()<=48,"altura coerente com o protagonista: %s (%d)" % [fid,tx.get_height()])
+				break
 	notes={"dias":60,"ms_total":snappedf(total_ms,1.0),"us_por_fatia":snappedf(per_slice_us,1.0),"fatos_conhecidos":known_total,"conversas":gossip}
 	print("M09_MUNDO_VIVO ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
