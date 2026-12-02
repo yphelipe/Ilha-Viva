@@ -11,6 +11,15 @@ RES = {
  "tobias": ("stocky older carpenter man, short graying brown beard, brown felt hat, checked red and cream shirt with rolled sleeves, leather work apron with a tool belt, dark suspender trousers, heavy work boots, " + COMMON, 3102),
  "clara": ("young rural veterinarian woman, ginger hair in a high ponytail, straw hat, olive green vest over a white shirt, a small brown leather medical satchel on one shoulder, rolled-up blue jeans, sturdy boots, " + COMMON, 3103),
 }
+ACT = {
+ "tobias:trabalhar": "carpenter working: raises a hammer and strikes down on a nail on a wooden board in front of him, then lifts the hammer again, shoulders and arms moving, feet planted",
+ "helena:atender": "shopkeeper serving at a counter: leans slightly forward, picks up a small item and holds it out toward the customer with a friendly nod, then straightens up",
+ "clara:examinar": "veterinarian examining something low in front of her: she stays in place standing bent slightly forward at the waist, one hand reaches down gently as if feeling and checking, head tilted attentively, then straightens; only the character appears, no animals and no other objects",
+ "tobias:conversar": "talking with calm small hand gestures, one hand rises and falls slowly, head nods slightly",
+ "helena:conversar": "talking animatedly with open hand gestures and head nods, warm expression",
+ "clara:conversar": "talking attentively with one hand gesturing and the head tilting curiously",
+}
+
 if __name__ == "__main__":
     mode, rid = sys.argv[1], sys.argv[2]
     if mode == "char":
@@ -21,6 +30,13 @@ if __name__ == "__main__":
         print(ok)
         if ok:
             cid = r["last_response"]["character_id"]; zipsave(cid, P.ART / "moradores" / rid / f"char_s{seed}"); (P.ART / "moradores" / rid / "char_id.txt").write_text(cid); print(cid)
+    elif mode == "acao":
+        act = sys.argv[3]; dirs = sys.argv[4].split(",")
+        cid = (P.ART / "moradores" / rid / "char_id.txt").read_text().strip()
+        body = {"character_id": cid, "mode": "v3", "animation_name": act, "action_description": ACT[f"{rid}:{act}"], "frame_count": 8, "directions": dirs, "keep_first_frame": False}
+        ok, r, e = P.paid(f"morador_{rid}_{act}_{'_'.join(dirs)}_{cid[:6]}_b", "characters", "lot3", len(dirs), "/characters/animations", body, note=f"{rid} {act} {dirs} v3 texto")
+        print(ok)
+        if ok: P.save_frames(r["jobs"], dirs, P.ART / "moradores" / rid / f"m11_{act}")
     else:
         dirs = sys.argv[3].split(",")
         cid = (P.ART / "moradores" / rid / "char_id.txt").read_text().strip()

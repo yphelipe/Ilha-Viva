@@ -99,6 +99,9 @@ func _init() -> void:
 		for dname in ["right","left","down","up"]:
 			check(bd.get("atlas",{}).get("walk",{}).get(dname,[]).size()==8,"%s anda em %s com 8 quadros" % [rid,dname])
 			check(bd.get("atlas",{}).get("idle",{}).get(dname,[]).size()==1,"%s tem repouso em %s" % [rid,dname])
+		check(bd.get("atlas",{}).has("work") and not bd.atlas.work.is_empty(),"%s tem clipe de ofício (trabalhar/atender/examinar)" % rid)
+		for wdir in bd.get("atlas",{}).get("work",{}):
+			check(bd.atlas.work[wdir].size()>=8,"%s: clipe de ofício em %s com ao menos 8 quadros" % [rid,wdir])
 		for fid in bd.get("images",{}):
 			var tx=load("res://data/"+str(bd.images[fid]))
 			check(tx is Texture2D,"textura carregável: "+str(fid))

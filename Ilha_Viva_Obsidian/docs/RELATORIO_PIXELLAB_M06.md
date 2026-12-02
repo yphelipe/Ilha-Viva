@@ -2,7 +2,7 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1778** gerações restantes de 2000 (ciclo Tier 1).
+Saldo real consultado em `GET /v2/balance`: **1762** gerações restantes de 2000 (ciclo Tier 1).
 Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
@@ -112,7 +112,7 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **59 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1778**.
+Gasto do lote 2: **59 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1762**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
@@ -191,13 +191,13 @@ Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; c
 
 ## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
 
-Gasto da fase M09: **41 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, M09 41/78; total geral 222; saldo real 1778; reserva de 300 intocada; lote de 400 fechado.
+Gasto da fase M09: **57 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, M09 57/78; total geral 238; saldo real 1762; reserva de 300 intocada; lote de 400 fechado.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
-| fauna | 19 | 40 |
+| fauna | 29 | 40 |
 | characters | 15 | 24 |
-| actions | 7 | 14 |
+| actions | 13 | 14 |
 
 | Pedido | Custo | Status | Observação |
 |---|---|---|---|
@@ -224,3 +224,16 @@ Gasto da fase M09: **41 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, 
 | morador_clara_walk_east_south_north_dccb62 | 3 | settled | clara andar ['east', 'south', 'north'] |
 | fauna_rabbit_char16_s911 | 0 | failed | rabbit personagem v3 32px |
 | fauna_rabbit_char32_s912 | 2 | settled | rabbit personagem v3 32px |
+| fauna_hen_peck_east_aa0510 | 1 | settled | hen peck ['east'] v3 texto |
+| fauna_rabbit_eat_east_4352f2 | 1 | settled | rabbit eat ['east'] v3 texto |
+| fauna_squirrel_eat_east_c61739 | 1 | settled | squirrel eat ['east'] v3 texto |
+| fauna_cardinal_peck_west_e7121b | 1 | settled | cardinal peck ['west'] v3 texto |
+| fauna_rooster_peck_west_69bd8a | 1 | settled | rooster peck ['west'] v3 texto |
+| fauna_hen_rest_east_aa0510 | 1 | settled | hen rest ['east'] v3 texto |
+| fauna_rabbit_rest_east_4352f2 | 1 | settled | rabbit rest ['east'] v3 texto |
+| fauna_chick_char32_s904 | 2 | settled | chick personagem v3 32px |
+| fauna_chick_walk_east_c518f2 | 1 | settled | chick walk ['east'] v3 texto |
+| acao_masc_nadar_v2_east | 1 | settled | masc nadar ['east'] (v3 texto, 8 quadros) |
+| acao_fem_nadar_v2_east | 1 | settled | fem nadar ['east'] (v3 texto, 8 quadros) |
+| acao_masc_nadar_v2_south-north | 2 | settled | masc nadar ['south', 'north'] (v3 texto, 8 quadros) |
+| acao_fem_nadar_v2_south-north | 2 | settled | fem nadar ['south', 'north'] (v3 texto, 8 quadros) |

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1764.0,
- "balance_verified_at": "2026-12-02T16:26:48.641391+00:00",
+ "balance_verified": 1759.0,
+ "balance_verified_at": "2026-12-02T16:35:19.535322+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -3830,6 +3830,98 @@
    ],
    "actual": 2.0,
    "balance_after": 1762.0
+  },
+  {
+   "id": "morador_tobias_trabalhar_east_00d633",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "tobias trabalhar ['east'] v3 texto",
+   "balance_before": 1762.0,
+   "created": "2026-12-02T16:32:09.094629+00:00",
+   "job_id": "2c24e839-982a-4514-89ba-28dc002f7f1d",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1761.0
+  },
+  {
+   "id": "morador_helena_atender_south_3e15b7",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "helena atender ['south'] v3 texto",
+   "balance_before": 1761.0,
+   "created": "2026-12-02T16:33:10.279072+00:00",
+   "job_id": "39ca09ce-741e-401e-84e2-5343ec6bfcca",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1760.0
+  },
+  {
+   "id": "morador_clara_examinar_east_dccb62",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "clara examinar ['east'] v3 texto",
+   "balance_before": 1760.0,
+   "created": "2026-12-02T16:34:10.713483+00:00",
+   "job_id": "284a5413-24e6-49bb-9ee4-f2c4408e655c",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1759.0
+  },
+  {
+   "id": "morador_clara_examinar_east_dccb62_b",
+   "phase": "lot3",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "clara examinar ['east'] v3 texto",
+   "balance_before": 1759.0,
+   "created": "2026-12-02T16:35:19.535322+00:00",
+   "job_id": "159db23c-978e-4562-9f5f-e0145036a482",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1758.0
   }
  ],
  "lot2_authorized": true,

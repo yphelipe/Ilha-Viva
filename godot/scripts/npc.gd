@@ -21,6 +21,7 @@ var stop_timer: float=0.0
 const HAT_DIR={"down":"south","up":"north","left":"west","right":"east"}
 
 var own_art: bool=false
+var work_t: float=0.0
 static var _own_cache: Dictionary={}
 
 ## Resident bodies generated for the residents themselves (design: data/moradores_corpos.json); empty when the file is absent.
@@ -81,6 +82,8 @@ func setup(v,id: String) -> void:
 func _frame(act: String,idx: int) -> void:
 	if not body.atlas.has(act) or not body.atlas[act].has(dir):
 		act="idle"
+		if not body.atlas.idle.has(dir):
+			dir="down"
 	var seq: Array=body.atlas[act][dir]
 	var f: Dictionary=seq[posmod(idx,seq.size())]
 	if not frames.has(f.id):
@@ -127,7 +130,14 @@ func _process(delta: float) -> void:
 		stop_timer+=delta
 		if stop_timer>0.12:
 			phase=0.0
-			_frame("idle",0)
+			# trade clip (M13): working (at the workplace, no travel) or serving a real commission/consultation
+			var working: bool=str(r.act)=="trabalhar" or r.has("servico")
+			if working and body.atlas.has("work") and body.atlas.work.has(dir):
+				work_t+=delta
+				_frame("work",int(fposmod(work_t/1.1,1.0)*float(body.atlas.work[dir].size())))
+			else:
+				work_t=0.0
+				_frame("idle",0)
 	var near: bool=vale.hero!=null and vale.hero.position.distance_to(position)<75.0
 	name_label.visible=near
 

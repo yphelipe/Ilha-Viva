@@ -10,6 +10,43 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "godot/art_pixellab/moradores"
 DATA = ROOT / "godot/data"
 IDS = ["helena", "tobias", "clara"]
+# clipes de ofício (M13, v3 por texto, 1 geração/direção): (pasta, direção de origem, direções do jogo que usam)
+WORK = {"tobias": ("m11_trabalhar", "east", ["right", "left"]), "helena": ("m11_atender", "south", ["down"]), "clara": ("m11_examinar", "east", ["right", "left"])}
+
+
+def _keep_main(im, frac=0.25):
+    """Remove componentes pequenos e soltos (pregos, poeira, bichos alucinados pelo gerador): mantém só o corpo e o que passa de frac do maior."""
+    import numpy as np
+    a = np.array(im.convert("RGBA"))
+    h, w = a.shape[:2]
+    lab = np.zeros((h, w), dtype=int)
+    n = 0
+    sizes = {}
+    for y in range(h):
+        for x in range(w):
+            if a[y, x, 3] > 40 and lab[y, x] == 0:
+                n += 1
+                stack = [(y, x)]
+                lab[y, x] = n
+                cnt = 0
+                while stack:
+                    cy, cx = stack.pop()
+                    cnt += 1
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            yy, xx = cy + dy, cx + dx
+                            if 0 <= yy < h and 0 <= xx < w and a[yy, xx, 3] > 40 and lab[yy, xx] == 0:
+                                lab[yy, xx] = n
+                                stack.append((yy, xx))
+                sizes[n] = cnt
+    if not sizes:
+        return im
+    big = max(sizes.values())
+    for yy in range(h):
+        for xx in range(w):
+            if lab[yy, xx] and sizes[lab[yy, xx]] < frac * big:
+                a[yy, xx, 3] = 0
+    return Image.fromarray(a, "RGBA")
 
 def build():
     ha = json.loads((DATA / "hero_anim.json").read_text())["bodies"]["masc"]
@@ -54,6 +91,15 @@ def build():
             atlas["idle"][d] = [entry(f"mc_{rid}_idle_{key}")]
         atlas["walk"]["left"] = [entry(f"mc_{rid}_walk_east_{i:02}", True, {"cyc": cyc, "cum": cum}) for i in range(8)]
         atlas["idle"]["left"] = [entry(f"mc_{rid}_idle_west")]
+        if rid in WORK and (ART / rid / WORK[rid][0]).exists():
+            folder, src_dir, game_dirs = WORK[rid]
+            fs = sorted((ART / rid / folder).glob(f"{src_dir}_*.png"))
+            atlas["work"] = {}
+            for i, f in enumerate(fs):
+                put(f"mc_{rid}_work_{i:02}", _keep_main(Image.open(f)))
+            for gd in game_dirs:
+                mir = gd == "left"
+                atlas["work"][gd] = [entry(f"mc_{rid}_work_{i:02}", mir) for i in range(len(fs))]
         out["bodies"][rid] = {"atlas": atlas, "images": images, "floor": floor}
     (DATA / "moradores_corpos.json").write_text(json.dumps(out, indent=1))
     return list(out["bodies"])
