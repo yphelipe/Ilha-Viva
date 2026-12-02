@@ -31,6 +31,12 @@ var water_polys: Array=[]
 var water_state: String="terra"
 var water_hint_t: float=0.0
 const AguaHero=preload("res://scripts/sim/agua_hero.gd")
+const SoloVivo=preload("res://scripts/sim/solo_vivo.gd")
+var solo_mat: ShaderMaterial
+var solo_timer: float=0.0
+var solo_last_pos: Vector2=Vector2.ZERO
+var solo_wear_tex: ImageTexture
+var solo_coarse_tex: ImageTexture
 var ground_sprite: Sprite2D
 var hero: CharacterBody2D
 var rooms: Dictionary = {}
@@ -842,6 +848,7 @@ func _process(delta: float) -> void:
 		_sync_fauna()
 	_update_room()
 	_update_water(delta)
+	_update_solo(delta)
 	_update_light()
 	_update_hud()
 	if not smoke and not _capture_mode() and not title_open:
@@ -1379,15 +1386,23 @@ func _update_hud() -> void:
 		fox_txt="fora do mapa" if a.away else "no vale"
 	if Fauna.alive_of(sim.state.fauna,"fox").is_empty():
 		fox_txt="território vago"
-	info.text="%.0f °C • %s • O₂ córrego %.1f mg/L\nCoelhos %d • Raposa %s" % [sim.air_temp(),sky,rep.minDO,int(rep.counts.get("rabbit",0)),fox_txt]
+	# M12: HUD limpo. O principal fica na tela; os dados científicos (O2, fauna, cisterna, solo) vivem na aba Status do menu.
+	info.text="%.0f °C • %s" % [sim.air_temp(),sky]
 	var s: Dictionary=sim.state.farm.garden.stock
 	stock_label.text="Mudas %d • Forragem %.2f kg C\nCisterna %d L" % [int(s.starts),s.cropC,roundi(rep.tankMm*100.0)]
 	var prompt: String=camps.primary_label() if camps!=null else _context_action().label
 	if camps!=null:
 		var c: Dictionary=camps.camp()
 		var cond=preload("res://scripts/sim/campaign.gd").condition(c)
-		money_label.text="%d moedas • %s\nFome %d%% Sede %d%% Energia %d%%" % [c.money,cond.label,roundi(c.needs.hunger*100),roundi(c.needs.thirst*100),roundi(c.needs.energy*100)]
-		stock_label.text="Cocho %.1f kg • Ovos %d • Galinhas %d\nCisterna %d L" % [c.trough.C/0.378,int(c.nest.eggs),sim.owned_hens(),roundi(rep.tankMm*100.0)]
+		var alerts: Array=[]
+		if float(c.needs.hunger)>0.6:
+			alerts.append("com fome")
+		if float(c.needs.thirst)>0.6:
+			alerts.append("com sede")
+		if float(c.needs.energy)<0.3:
+			alerts.append("cansado")
+		money_label.text="%d moedas" % c.money+((" • "+", ".join(alerts)) if not alerts.is_empty() else "")
+		stock_label.text=("Cocho %.1f kg • Ovos %d • Galinhas %d" % [c.trough.C/0.378,int(c.nest.eggs),sim.owned_hens()]) if active_room=="galinheiro" else ""
 		if c.work!=null:
 			prompt="Obra %d%%" % roundi((1.0-c.work.remaining/c.work.total)*100.0)
 		hero.set("speed_scale",cond.speed)
@@ -1396,6 +1411,39 @@ func _update_hud() -> void:
 
 ## Water for the hero (M10): depth from the bank distance, wading/swimming slows and tires (colder water costs more),
 ## and an exhausted hero is blocked from entering deep water (the creek collision is switched on only for him).
+## M12 living soil on screen: the baked ground gets a shader fed by the simulation's own soil state (wetness, puddles, organic matter,
+## sand, trampling). The hero's footsteps feed the same wear grid the animals use. Refreshed every second; no per-frame image work.
+func _update_solo(delta: float) -> void:
+	if sim==null or ground_sprite==null or not sim.state.farm.has("world"):
+		return
+	if solo_mat==null:
+		solo_mat=ShaderMaterial.new()
+		solo_mat.shader=load("res://shaders/solo_vivo.gdshader")
+		ground_sprite.material=solo_mat
+	if hero!=null and not smoke and not _capture_mode():
+		var travel: float=hero.position.distance_to(solo_last_pos)
+		solo_last_pos=hero.position
+		if travel>0.05 and travel<40.0 and active_room=="" and water_state=="terra":
+			SoloVivo.step_on(sim.state.farm,hero.position,travel)
+	solo_timer-=delta
+	if solo_timer>0.0:
+		return
+	solo_timer=1.0
+	var m: Dictionary=SoloVivo.maps(sim.state.farm)
+	if solo_coarse_tex==null:
+		solo_coarse_tex=ImageTexture.create_from_image(m.coarse)
+		solo_wear_tex=ImageTexture.create_from_image(m.wear)
+	else:
+		solo_coarse_tex.update(m.coarse)
+		solo_wear_tex.update(m.wear)
+	solo_mat.set_shader_parameter("soil_coarse",solo_coarse_tex)
+	solo_mat.set_shader_parameter("wear_map",solo_wear_tex)
+	var cal=sim.calendar()
+	var winter: bool=int(cal.get("season",0))==3 if cal is Dictionary else false
+	solo_mat.set_shader_parameter("effects",0.15 if season_shown==3 else 1.0)
+	solo_mat.set_shader_parameter("dry_season",0.6 if season_shown==1 else (0.2 if season_shown==2 else 0.0))
+	solo_mat.set_shader_parameter("rain_now",1.0 if (cal.weather.rainMm>1.0 and rain.emitting) else 0.0)
+
 func _update_water(delta: float) -> void:
 	if hero==null or water_polys.is_empty():
 		return
@@ -1589,6 +1637,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_estados(self,folder)
 	elif "--interior" in OS.get_cmdline_user_args():
 		ok=await Capture.run_interior(self,folder)
+	elif "--solo" in OS.get_cmdline_user_args():
+		ok=await Capture.run_solo(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
 		ok=await Capture.run_agua(self,folder)
 	elif "--bases" in OS.get_cmdline_user_args():

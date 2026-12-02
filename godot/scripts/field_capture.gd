@@ -779,3 +779,61 @@ static func run_agua(world: Node2D,folder: String) -> bool:
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true
+
+
+## M12 living soil comparison at one fixed view: dry, humid, rainy (puddles), trampled and eroded-after-storm.
+## Run: -- --campaign --solo --capture-dir=<dir>
+static func run_solo(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	var farm: Dictionary=world.sim.state.farm
+	var Solo=world.SoloVivo
+	Solo.ensure(farm)
+	world.hero.set_physics_process(false)
+	world.hero.position=Vector2(760,430)
+	var Land=load("res://scripts/sim/land.gd")
+	var states=[["1_seco",44.0,0.0,0.0],["2_umido",85.0,0.0,0.0],["3_chuvoso",100.0,-1.0,0.0],["4_pisoteado_umido",96.0,-1.0,1.0]]
+	for st in states:
+		for c in farm.world.cells:
+			c.soil.water=float(st[1])
+			c.surface=0.0
+		if float(st[2])<0.0:
+			# real storm through the simulation's own soil step: puddles collect where water routes and infiltration is low
+			for k in range(2):
+				var nw=Land.world_advance(farm.world,{"rainMm":38.0,"tempC":14.0,"light":0.3,"month":4,"daylightHours":13.0},true)
+				if not nw.is_empty():
+					farm.world=nw
+			Solo.after_step(farm)
+		var wear: PackedByteArray=PackedByteArray()
+		wear.resize(Solo.GW*Solo.GH)
+		if float(st[3])>0.0:
+			# a trampled lane between the gate, the beds and the well, plus a worn yard (what many trips and the herd leave behind)
+			for i in range(Solo.GW*Solo.GH):
+				var p: Vector2=Vector2((float(i%Solo.GW)+0.5)*Solo.PX,(float(i/Solo.GW)+0.5)*Solo.PX)
+				var lane: float=absf((p.y-430.0)-0.15*(p.x-700.0))
+				if lane<14.0 and p.x>560.0 and p.x<980.0:
+					wear[i]=int(clampf(255.0-lane*10.0,0.0,255.0))
+				if p.distance_to(Vector2(905,330))<70.0:
+					wear[i]=maxi(wear[i],int(clampf(230.0-p.distance_to(Vector2(905,330))*1.5,0.0,255.0)))
+		farm.solo.wear=wear
+		world.solo_timer=0.0
+		if world.solo_mat!=null:
+			world.solo_mat.set_shader_parameter("rain_now",1.0 if float(st[2])<0.0 else 0.0)
+		for zz in [1.35,2.4]:
+			cam.zoom=Vector2(zz,zz)
+			_place(world,world.hero.position)
+			cam.force_update_scroll()
+			cam.reset_smoothing()
+			for i in range(10):
+				await tree.process_frame
+			if float(st[2])<0.0 and world.solo_mat!=null:
+				world.solo_mat.set_shader_parameter("rain_now",1.0)
+			if not await save_view(world,folder+"/solo_%s_z%d.png" % [st[0],int(zz*100)]):
+				return false
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true

@@ -165,6 +165,15 @@ func _status() -> void:
 	var wf: Dictionary=Campaign.welfare(vale.sim.state)
 	if wf.n>0:
 		_label("Bem-estar das galinhas: %s (alimentadas %d%%). %s" % [wf.label,roundi(wf.fed*100.0)," ".join(wf.tips)])
+	_heading("Vale hoje")
+	var rep=vale.sim.report()
+	var fox_txt: String="território vago"
+	for fa in Fauna.alive_of(vale.sim.state.fauna,"fox"):
+		fox_txt="fora do mapa" if fa.away else "no vale"
+	_label("Oxigênio do córrego %.1f mg/L  |  Coelhos %d  |  Raposa %s  |  Cisterna %d L" % [rep.minDO,int(rep.counts.get("rabbit",0)),fox_txt,roundi(rep.tankMm*100.0)])
+	var Solo=preload("res://scripts/sim/solo_vivo.gd")
+	var sm: Dictionary=Solo.summary(vale.sim.state.farm,vale.hero.position)
+	_label("Solo sob seus pés — umidade %d%%, poça %.1f mm, compactação %d%%, infiltração x%.2f, areia %d%% / argila %d%% / cascalho %d%%, orgânico %.2f kg C/m², erodido %.3f kg C/m²" % [roundi(float(sm.umidade)*100.0),float(sm.poca_mm),roundi(float(sm.compactacao)*100.0),float(sm.infiltracao),roundi(float(sm.areia)*100.0),roundi(float(sm.argila)*100.0),roundi(float(sm.cascalho)*100.0),float(sm.organico_kgC_m2),float(sm.erodido_kgC_m2)])
 	_heading("Propriedade")
 	for k in c.structures:
 		var stt: String=str(c.structures[k].state)

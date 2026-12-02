@@ -30,7 +30,7 @@ static func step_soil(state: Dictionary,cl: Dictionary,canopy_c: float) -> Dicti
 	var melt=minf(s.snow,maxf(0.0,temp)*1.5)
 	s.snow-=melt
 	var liquid=rain+melt
-	var infiltration=minf(minf(liquid,maxf(0.0,110.0-s.water)),0.0 if temp<=0 else 35.0)
+	var infiltration=minf(minf(liquid,maxf(0.0,110.0-s.water)),0.0 if temp<=0 else 35.0*float(s.get("infil",1.0)))
 	var runoff=liquid-infiltration
 	s.water+=infiltration
 	var drainage=minf(s.water,maxf(0.0,s.water-75.0)*0.14)
@@ -231,7 +231,7 @@ static func world_advance(world: Dictionary,cl: Dictionary,fixation: bool) -> Di
 		var y: int=i/w
 		var temp: float=cl.tempC-(c.z-650.0)*0.0065
 		var s: Dictionary=c.soil.duplicate()
-		var intake: float=minf(minf(c.surface,maxf(0.0,110.0-s.water)),15.0) if temp>0 else 0.0
+		var intake: float=minf(minf(c.surface,maxf(0.0,110.0-s.water)),15.0*float(s.get("infil",1.0))) if temp>0 else 0.0
 		s.water+=intake
 		var r=grouped_soil(s,{"rainMm":cl.rainMm,"tempC":temp,"light":cl.light},fixation)
 		if r.is_empty():
