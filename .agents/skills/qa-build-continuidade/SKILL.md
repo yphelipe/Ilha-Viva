@@ -54,3 +54,7 @@ Publicar projeto editável após importação/smoke, independentemente do SDK An
 ## Aprendizado CP-37 (Godot M05)
 - `tools/m05_local_pipeline.sh` reproduz o CI localmente (testes, marcha, smoke, capturas, vídeos por espécie, APK, ZIP).
 - Confirmar o CI da etapa anterior antes de alterar o código. Hipótese sem medida não entra no relatório (a de "quadros quase iguais" foi refutada por contagem de pixels).
+
+
+## Gate de qualidade M16+ | revisão documental 02/12/2026
+Consultar `Ilha_Viva_Obsidian/docs/DIRETRIZES_PERMANENTES_E_GATES_DE_QUALIDADE.md` antes de cada macromissão. Registrar requisitos IV-01 a IV-17 aplicáveis, evidências e pendências; diferenciar implementado, testado e aprovado. CI não substitui avaliação artística, playtest independente nem Android físico. Antes de lançamento exigir portões técnico, artístico, experiência, dispositivo e comercial. Preservar GDD/Obsidian/AGENTS/skills mais recentes na sincronização. Godot é a plataforma atual; HTML anterior é histórico/oráculo. Não autoriza geração adicional, alteração de gameplay ou publicação.
