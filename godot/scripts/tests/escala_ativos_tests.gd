@@ -69,6 +69,28 @@ func _init() -> void:
 	check(float(A.nogueira.alvo_px)>float(ref.referencias_medidas.arvore_copa_px[1])*0.9,"nogueira do porte das árvores aprovadas")
 	for u in ["ovo","enxada","moeda"]:
 		check(int(A[u].alvo_px)==24,"ícone %s: 24 px fixos de interface" % u)
+	# fauna regional com arte integrada: o corpo na caminhada leste mede o alvo da régua (união dos quadros), mesma razão em todas as ações
+	var n_fauna: int=0
+	for sp in ["deer","raccoon","turkey","wood_duck","frog","turtle","opossum","hummingbird","trout"]:
+		var ap: String="res://data/fauna_m15/%s/atlas.json" % sp
+		if not FileAccess.file_exists(ap):
+			continue
+		var at=JSON.parse_string(FileAccess.get_file_as_string(ap))
+		var mv: String="walk"
+		for cand in ["walk","hop","fly","swim"]:
+			if at.acts.has(cand):
+				mv=cand
+				break
+		var ux0: int=100000
+		var ux1: int=-1
+		for fn in at.acts[mv].east:
+			var rr: Rect2i=bbox("res://data/fauna_m15/%s/%s" % [sp,fn])
+			ux0=mini(ux0,rr.position.x)
+			ux1=maxi(ux1,rr.position.x+rr.size.x)
+		var wpx: int=ux1-ux0
+		n_fauna+=1
+		check(absf(float(wpx)-float(A[sp].alvo_px))<=float(A[sp].alvo_px)*0.12+1.0,"%s: corpo %d px no mundo, alvo %d (régua)" % [sp,wpx,int(A[sp].alvo_px)])
+		check(float(at.k)<=float(spec.k_max),"%s: arte nunca ampliada (k=%.2f)" % [sp,float(at.k)])
 	# ícones de interface existem como arte PixelLab para todas as espécies de ícone usadas (sem desenho por código na versão normal)
 	var ui_ok: int=0
 	for k in ["egg","leaf","seed","grain","milk","cheese","fish","wood","coin","jar","home","enxada","machado","foice","vara","balde","regador","animal"]:
@@ -79,7 +101,7 @@ func _init() -> void:
 			check(maxi(r.size.x,r.size.y)<=24 and maxi(r.size.x,r.size.y)>=12,"ícone %s em 12-24 px (%d)" % [k,maxi(r.size.x,r.size.y)])
 	if FileAccess.file_exists("res://data/ui_icons/egg.png"):
 		check(ui_ok>=16,"ícones de interface PixelLab presentes (%d)" % ui_ok)
-	print("M15_ESCALA ativos=%d arte_gerada=%d no_mundo=%d falhas=%d" % [A.size(),n_art,n_world,fails.size()])
+	print("M15_ESCALA ativos=%d arte_gerada=%d no_mundo=%d fauna=%d falhas=%d" % [A.size(),n_art,n_world,n_fauna,fails.size()])
 	if fails.is_empty():
 		print("M15_ESCALA_OK")
 	else:

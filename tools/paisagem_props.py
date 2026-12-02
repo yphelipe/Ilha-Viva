@@ -207,7 +207,7 @@ def build():
                 a2 = np.array(r).copy(); rng = np.random.default_rng(15)
                 m = (a2[..., 3] > 0) & (rng.random(a2.shape[:2]) < 0.45)
                 a2[m, :3] = (232, 238, 240); rb = Image.fromarray(a2, "RGBA")
-            put(b, rb, [rb.width // 2, 3]); n += 1
+            put(b, rb); n += 1          # âncora padrão na base (CropBeds desenha pelo canto superior)
     # --- M15: árvores, arbustos, gramíneas e plantas de margem novos (PixelLab, grupo flora), por estação com a mesma remapagem de folhas; base de terra cortada; escala pela régua
     X = {  # id: (fração do alto mantida, estações com variante sazonal?)
         "nogueira": (0.95, True), "macieira": (0.84, True), "salgueiro": (0.72, True), "arvore_morta": (0.97, False),

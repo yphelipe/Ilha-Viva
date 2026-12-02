@@ -8,3 +8,4 @@ for act in ordenhar carregar beber comer; do
     python3 tools/pixellab_acoes.py $sex $act east,south,north v1
   done
 done
+python3 tools/pixellab_m15.py tools/m15/ui2.json

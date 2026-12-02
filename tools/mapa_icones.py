@@ -49,4 +49,9 @@ for kind, nm in {"balde": "balde", "regador": "regador"}.items():
     if p.exists(): shrink(Image.open(p).convert("RGBA"), 24).save(UO / f"{kind}.png"); n += 1
 hen = DATA / "animal_pixellab/hen/walk_e_00.png"
 if hen.exists(): shrink(Image.open(hen).convert("RGBA"), 24).save(UO / "animal.png"); n += 1
+for nm, outn in (("placa_titulo", "placa"), ("moldura_painel", "moldura")):
+    p = ROOT / "godot/art_pixellab/m15/ui" / f"{nm}_v1.png"
+    if p.exists():
+        im = Image.open(p).convert("RGBA"); bb = im.getchannel("A").getbbox()
+        (UO / f"{outn}.png").write_bytes(b"") if False else (im.crop(bb) if bb else im).save(UO / f"{outn}.png"); n += 1
 print("ícones do mapa e de interface:", n)

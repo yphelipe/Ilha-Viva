@@ -294,6 +294,8 @@ func _ready() -> void:
 				_video_m13.call_deferred()
 			elif arg=="--video-m14":
 				_video_m14.call_deferred()
+			elif arg=="--video-m15":
+				_video_m15.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -704,7 +706,7 @@ func _open_title() -> void:
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14" or arg=="--video-m15":
 			return true
 	return false
 
@@ -1534,7 +1536,7 @@ func _update_hud() -> void:
 	var cal=sim.calendar()
 	var w: Dictionary=cal.weather
 	var place: String=rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro"
-	status.text="Ilha Viva | M06 • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
+	status.text="Ilha Viva • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
 	var sky: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
 	var rep=sim.report()
 	var fox_txt: String="no vale"
@@ -1562,7 +1564,7 @@ func _update_hud() -> void:
 			alerts.append("com sede")
 		if float(c.needs.energy)<0.3:
 			alerts.append("cansado")
-		money_label.text="%d moedas" % c.money+((" • "+", ".join(alerts)) if not alerts.is_empty() else "")
+		money_label.text="%d moedas" % c.money+(("\n"+", ".join(alerts)) if not alerts.is_empty() else "")      # M15: duas linhas, nada cortado na borda
 		stock_label.text=("Cocho %.1f kg • Ovos %d • Galinhas %d" % [c.trough.C/0.378,int(c.nest.eggs),sim.owned_hens()]) if active_room=="galinheiro" else ""
 		if c.work!=null:
 			prompt="Obra %d%%" % roundi((1.0-c.work.remaining/c.work.total)*100.0)
@@ -1812,6 +1814,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
 		ok=await Capture.run_agua(self,folder)
+	elif "--fauna" in OS.get_cmdline_user_args():
+		ok=await Capture.run_fauna(self,folder)
 	elif "--planta" in OS.get_cmdline_user_args():
 		ok=await Capture.run_planta(self,folder)
 	elif "--gelo" in OS.get_cmdline_user_args():
@@ -2031,6 +2035,47 @@ func _video_m14() -> void:
 			await get_tree().create_timer(2.0).timeout
 		menu.toggle(false)
 	print("M14_VIDEO_OK")
+	get_tree().quit()
+
+## M15 video: tour dos interiores (casa com cozinha, sala e quarto; celeiro) e caminhada pelo quintal, pátio, horta, pomar e pasto, com a fauna visitante quando há arte.
+func _video_m15() -> void:
+	Capture._set_time(self,10.0*60.0)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.nights=1
+	title_pending=true
+	_open_title()
+	await get_tree().create_timer(4.0).timeout
+	await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	hero.set_physics_process(false)
+	cam.zoom=Vector2(2.4,2.4)
+	hero.position=Vector2(805,430)
+	Capture._place(self,hero.position)
+	await get_tree().create_timer(0.8).timeout
+	for p in [Vector2(790,392),Vector2(786,364),Vector2(765,340),Vector2(742,322),Vector2(790,330),Vector2(836,306),Vector2(790,350),Vector2(786,392)]:
+		await _walk_to(p,46.0)
+		await get_tree().create_timer(0.7).timeout
+	cam.zoom=Vector2(2.0,2.0)
+	for p in [Vector2(915,452),Vector2(960,440),Vector2(1050,400),Vector2(1050,350),Vector2(1048,392),Vector2(1010,470),Vector2(1010,520)]:
+		await _walk_to(p,48.0)
+		await get_tree().create_timer(0.6).timeout
+	cam.zoom=Vector2(1.7,1.7)
+	for p in [Vector2(1100,470),Vector2(1230,520),Vector2(1300,400),Vector2(1330,392)]:
+		await _walk_to(p,52.0)
+		await get_tree().create_timer(0.5).timeout
+	# visitantes da fauna regional (arte PixelLab) forrageando no pasto
+	var i: int=0
+	for sp in ["deer","raccoon","turkey","opossum","wood_duck","frog","turtle","hummingbird"]:
+		if Visitante.has_art(sp):
+			var n=Visitante.new()
+			actors.add_child(n)
+			var spot: Vector2=hero.position+Vector2(-70.0+float(i)*30.0,-26.0+float(i%2)*40.0)
+			if n.setup(self,sp,spot+Vector2(-60,0),spot,spot+Vector2(260,0),12.0,i):
+				visit_nodes.append(n)
+			i+=1
+	cam.zoom=Vector2(2.6,2.6)
+	await get_tree().create_timer(10.0).timeout
+	print("M15_VIDEO_OK")
 	get_tree().quit()
 
 func Fauna_spawn_chick(p: Vector2) -> Dictionary:

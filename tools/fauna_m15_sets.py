@@ -14,6 +14,28 @@ SRC = ROOT / "godot/art_pixellab/m15/fauna"
 OUT = ROOT / "godot/data/fauna_m15"
 MOVE = {"deer": "walk", "raccoon": "walk", "turkey": "walk", "wood_duck": "walk", "frog": "hop", "turtle": "walk", "opossum": "walk", "hummingbird": "fly", "trout": "swim"}
 LABEL = {"east": "south-east", "south": "south-west", "north": "north-east"}   # rótulos do v3 vêm girados 45 graus (ver pixellab_fauna_m15.py)
+def keep_main(a, min_px=10):
+    """Remove componentes soltos pequenos (artefatos do gerador) mantendo o maior e os que passam de min_px."""
+    h, w = a.shape[:2]; lab = np.zeros((h, w), int); comps = []
+    for y in range(h):
+        for x in range(w):
+            if a[y, x, 3] and not lab[y, x]:
+                stack = [(y, x)]; lab[y, x] = len(comps) + 1; cells = []
+                while stack:
+                    cy, cx = stack.pop(); cells.append((cy, cx))
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            ny, nx = cy + dy, cx + dx
+                            if 0 <= ny < h and 0 <= nx < w and a[ny, nx, 3] and not lab[ny, nx]:
+                                lab[ny, nx] = len(comps) + 1; stack.append((ny, nx))
+                comps.append(cells)
+    if not comps: return a
+    big = max(len(c) for c in comps)
+    for c in comps:
+        if len(c) < big and len(c) < min_px:
+            for cy, cx in c: a[cy, cx, 3] = 0
+    return a
+
 def frames(sp, act, d):
     p = SRC / sp / act
     if not p.exists(): return []
@@ -47,7 +69,7 @@ def build(sp):
             for i, f in enumerate(fs):
                 im = Image.open(f).convert("RGBA").crop(cb)
                 r = im.resize((max(2, round(im.width * k)), max(2, round(im.height * k))), Image.BOX)
-                a = np.array(r); a[..., 3] = np.where(a[..., 3] >= 120, 255, 0)
+                a = np.array(r); a[..., 3] = np.where(a[..., 3] >= 120, 255, 0); a = keep_main(a)
                 nm = f"{act}_{d}_{i:02}.png"
                 Image.fromarray(a, "RGBA").save(od / nm); names.append(nm)
             atlas["acts"][act][d] = names

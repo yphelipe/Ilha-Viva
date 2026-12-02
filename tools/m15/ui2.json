@@ -1,0 +1,36 @@
+[
+ {
+  "name": "ovo",
+  "group": "ui",
+  "cat": "contingencia",
+  "desc": "a single plain brown chicken egg lying on a tiny nest of straw, simple oval egg with a soft highlight and no face, game icon, centered",
+  "view": "side",
+  "outline": "single color outline",
+  "seed": 1811,
+  "tent": "b",
+  "w": 32,
+  "h": 32
+ },
+ {
+  "name": "placa_titulo",
+  "group": "ui",
+  "cat": "contingencia",
+  "desc": "blank hanging wooden signboard with two short ropes at the top, weathered planks with nails and carved empty center panel for text, no letters, front view, naturalistic detailed pixel art, warm wood palette, centered, isolated with no background",
+  "view": "side",
+  "outline": "single color outline",
+  "seed": 1812,
+  "w": 212,
+  "h": 84
+ },
+ {
+  "name": "moldura_painel",
+  "group": "ui",
+  "cat": "contingencia",
+  "desc": "square ornate dark wood panel frame with a gold inner trim, rounded corner studs, empty dark brown center fill, symmetrical, front view, naturalistic detailed pixel art, warm wood palette, centered, isolated with no background",
+  "view": "side",
+  "outline": "single color outline",
+  "seed": 1813,
+  "w": 96,
+  "h": 96
+ }
+]

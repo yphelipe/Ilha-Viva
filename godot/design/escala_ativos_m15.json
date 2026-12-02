@@ -763,6 +763,30 @@
    "exag": 1.0,
    "motivo": "",
    "alvo_px": 16
+  },
+  "placa_titulo": {
+   "cat": "ui",
+   "eixo": "max",
+   "m": 0.0,
+   "exag": 1.0,
+   "motivo": "placa do título: 200 px de largura em espaço de interface (fora da régua de mundo)",
+   "alvo_px": 200,
+   "canvas": [
+    212,
+    84
+   ]
+  },
+  "moldura_painel": {
+   "cat": "ui",
+   "eixo": "max",
+   "m": 0.0,
+   "exag": 1.0,
+   "motivo": "moldura de painel 9-slice: 96 px, bordas de 16 px",
+   "alvo_px": 96,
+   "canvas": [
+    96,
+    96
+   ]
   }
  }
 }

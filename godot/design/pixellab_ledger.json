@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1655.0,
- "balance_verified_at": "2026-12-02T19:41:20.245498+00:00",
+ "balance_verified": 1649.0,
+ "balance_verified_at": "2026-12-02T19:45:40.576770+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -5886,7 +5886,7 @@
    "phase": "lot4",
    "category": "fauna",
    "estimate": 1,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/characters/animations",
    "note": "M15 deer rest ['south-east']",
    "balance_before": 1655.0,
@@ -5900,6 +5900,97 @@
     "enhanced_prompt",
     "enhance_usage",
     "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1654.0
+  },
+  {
+   "id": "m15_fauna_raccoon_walk_south-east_south-west_north-east_dbc5e9",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 raccoon walk ['south-east', 'south-west', 'north-east']",
+   "balance_before": 1654.0,
+   "created": "2026-12-02T19:42:29.711934+00:00",
+   "job_id": "d8e2a68e-ee3f-4ac2-8ab9-28f607a7f491+2b9d9ba5-985d-4ced-b499-cc30a4f2047f+65eb3590-1493-497c-aea9-99752c2d4345",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1651.0
+  },
+  {
+   "id": "m15_fauna_raccoon_forage_south-east_dbc5e9",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 raccoon forage ['south-east']",
+   "balance_before": 1651.0,
+   "created": "2026-12-02T19:43:39.668989+00:00",
+   "job_id": "5c27ca0d-6767-4fc6-812b-b3d39dbf38a1",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1650.0
+  },
+  {
+   "id": "m15_fauna_raccoon_rest_south-east_dbc5e9",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 raccoon rest ['south-east']",
+   "balance_before": 1650.0,
+   "created": "2026-12-02T19:44:39.999052+00:00",
+   "job_id": "c078ba0e-372f-441b-963f-444195b5dde9",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1649.0
+  },
+  {
+   "id": "m15_fauna_turkey_char32_s1501",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "submitted",
+   "endpoint": "/create-character-v3",
+   "note": "M15 turkey personagem v3",
+   "balance_before": 1649.0,
+   "created": "2026-12-02T19:45:40.576770+00:00",
+   "job_id": "e84182ce-acf2-4fbc-ae05-6c38b33f934a",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
    ]
   }
  ],
@@ -5908,6 +5999,7 @@
  "lot3_authorized": true,
  "lot3_note": "Autorização do usuário (M09.2, 2026-12-02): até 78 novas gerações = renovação dos 5 animais 40 + aparência de Helena/Tobias/Clara 24 + sono/pesca/natação 14; mais as 29 que sobraram do lote 2 (construções 8, paisagem 21), sem duplicar. Teto combinado 107. Reserva 300 intocável; lote de 400 fechado.",
  "lot4_authorized": true,
- "lot4_gate": 1,
- "lot4_note": "Autorização do usuário (M15, 2026-12-02): até 260 novas gerações, substituindo (sem duplicar) a proposta antiga de 260: fauna 75, paisagem 55, construções+interiores+equipamentos 40, moradores 30, ações 25, interface 15, correções/contingência 20; sublotes 80/100/80 liberados por gate técnico (lot4_gate). Mais as 28 sobras anteriores nas fases lot2/lot3. Reserva 300 intocável."
+ "lot4_gate": 2,
+ "lot4_note": "Autorização do usuário (M15, 2026-12-02): até 260 novas gerações, substituindo (sem duplicar) a proposta antiga de 260: fauna 75, paisagem 55, construções+interiores+equipamentos 40, moradores 30, ações 25, interface 15, correções/contingência 20; sublotes 80/100/80 liberados por gate técnico (lot4_gate). Mais as 28 sobras anteriores nas fases lot2/lot3. Reserva 300 intocável.",
+ "lot4_gate_nota": "Gate 1 (80) validado: props/equipamentos (11), interiores (10), construções na régua (6), ícones (15), flora (27+), fauna v3 (cervo, guaxinim com rótulos corrigidos). Gate 2 liberado (cumulativo 180) em 2026-12-02. Gate 3 (260) após validar animações de ações e fauna em série."
 }

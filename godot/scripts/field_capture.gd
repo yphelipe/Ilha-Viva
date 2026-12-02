@@ -1069,3 +1069,41 @@ static func run_planta(world: Node2D,folder: String) -> bool:
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true
+
+## M15 fauna regional: visitantes com a arte PixelLab no pasto leste (andando, forrageando, descansando) para evidência visual de escala e animação.
+## Run: -- --campaign --fauna --capture-dir=<dir>
+static func run_fauna(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	_set_time(world,7.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	world.hero.set_physics_process(false)
+	var Vis=load("res://scripts/visitante.gd")
+	var species: Array=[]
+	for sp in ["deer","raccoon","turkey","wood_duck","opossum","frog","turtle","hummingbird","trout"]:
+		if Vis.has_art(sp):
+			species.append(sp)
+	var nodes: Array=[]
+	var x0: float=1250.0
+	for i in range(species.size()):
+		var n=Vis.new()
+		world.actors.add_child(n)
+		var spot: Vector2=Vector2(x0+float(i)*34.0,372.0+float((i%2))*26.0)
+		if n.setup(world,species[i],spot-Vector2(70,0),spot,spot+Vector2(220,0),40.0,i):
+			nodes.append(n)
+	world.hero.position=Vector2(x0+float(species.size())*17.0,392.0)
+	cam.zoom=Vector2(2.6,2.6)
+	_place(world,world.hero.position)
+	var shot: int=0
+	for step in range(3):
+		for i in range(90):
+			await tree.process_frame
+		if not await save_view(world,folder+"/fauna_%d.png" % step):
+			return false
+	for n in nodes:
+		n.queue_free()
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true

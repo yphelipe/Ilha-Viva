@@ -17,6 +17,7 @@ GROUPS = {"equipamento": "equip", "interior": "interior", "construcao": "build",
 def canvas_for(i):
     """Canvas de geração: o eixo controlador gera em ~alvo/0.85 (a arte ocupa ~85-95% do canvas), mínimo 32; largas (construções) 4:3."""
     s = A[i]; t = s["alvo_px"]
+    if s.get("canvas"): return tuple(s["canvas"])       # tamanho de geração explícito (interface), registrado na régua
     side = max(32, int(math.ceil(t / 0.85 / 4.0) * 4))
     if s["cat"] == "ui": return (32, 32)
     if s["cat"] == "fauna": return (32, 32) if i != "deer" else (40, 40)

@@ -11,6 +11,8 @@ var t: float=0.0
 var acc: float=0.0
 var ice_tex: Texture2D
 var cover: Array=[]
+var pads: Array=[]            # vitórias-régias (arte PixelLab x_vitoria_regia) nos remansos, longe das margens
+var pad_tex: Texture2D
 var wet: float=0.0           # chuva recente 0..1 (aumenta a correnteza)
 const SPEED={"remanso":4.0,"corrente":14.0,"corredeira":34.0}
 
@@ -19,6 +21,13 @@ func setup(v) -> void:
 	z_index=-1
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	_build()
+	pad_tex=vale.decor.tex_or_null("x_vitoria_regia") if vale.decor!=null else null
+	pads=[]
+	var rng2=RandomNumberGenerator.new()
+	rng2.seed=1516
+	for q in pts:
+		if _klass(int(q.reach))=="remanso" and float(q.bank)>9.0 and rng2.randf()<0.012:
+			pads.append((q.p as Vector2).floor())
 	var p: String="res://art_pixellab/m15/flora/gelo_liso_v1.png"
 	if FileAccess.file_exists(p):
 		ice_tex=load_ice(p)
@@ -82,6 +91,11 @@ func _draw() -> void:
 	for c in cover:
 		if float(c)>0.02:
 			ice_on=true
+	if pad_tex!=null and (int(cal.season)<=2):
+		for pp in pads:
+			var prc: int=mini(6,int(floor(pp.y/BAND)))
+			if (float(cover[prc]) if prc<cover.size() else 0.0)<0.05:
+				draw_texture(pad_tex,pp-Vector2(pad_tex.get_width()*0.5,pad_tex.get_height()*0.5))
 	for q in pts:
 		var rc: int=int(q.reach)
 		var kl: String=_klass(rc)

@@ -20,6 +20,25 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var Kit=preload("res://scripts/ui_kit.gd")
+	# M15: a placa é a ilustração PixelLab (data/ui_icons/placa.png); o código só posiciona, balança e grava o texto em dourado com a fonte do jogo
+	var pt: Texture2D=preload("res://scripts/ui_icon.gd").icon_tex("placa")
+	if pt!=null:
+		texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+		var k: float=minf(size.x/float(pt.get_width()),size.y/float(pt.get_height()))
+		var sz: Vector2=pt.get_size()*maxf(1.0,floorf(k)) if k>=1.0 else pt.get_size()*k
+		var org: Vector2=Vector2((size.x-sz.x)*0.5,0.0)
+		draw_texture_rect(pt,Rect2(org,sz),false)
+		var f0: Font=ThemeDB.fallback_font
+		var fs0: int=int(clampf(sz.y*0.34,14.0,34.0))
+		var tw0: float=f0.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,fs0).x
+		var cy0: float=org.y+sz.y*0.56
+		draw_string(f0,Vector2(org.x+(sz.x-tw0)*0.5+1.0,cy0+1.0),title,HORIZONTAL_ALIGNMENT_LEFT,-1,fs0,Color("#2a1608"))
+		draw_string(f0,Vector2(org.x+(sz.x-tw0)*0.5,cy0),title,HORIZONTAL_ALIGNMENT_LEFT,-1,fs0,Color("#e9c46a"))
+		if subtitle!="":
+			var fs1: int=maxi(10,int(float(fs0)*0.42))
+			var tw1: float=f0.get_string_size(subtitle,HORIZONTAL_ALIGNMENT_LEFT,-1,fs1).x
+			draw_string(f0,Vector2(org.x+(sz.x-tw1)*0.5,cy0+float(fs1)+4.0),subtitle,HORIZONTAL_ALIGNMENT_LEFT,-1,fs1,Color("#d9b665"))
+		return
 	var w: float=size.x
 	var h: float=size.y
 	var bx: float=18.0
