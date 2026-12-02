@@ -1,10 +1,28 @@
 extends Control
-## Ícones rurais desenhados por código (M11): mesma silhueta em inventário, comércio e diário, sem depender de arte.
+## M15: ícones de interface = pixel art PixelLab (data/ui_icons/<tipo>.png, gerados por tools/mapa_icones.py a partir de art_pixellab/m15/ui e dos equipamentos). Mesma imagem em inventário,
+## comércio e diário. O desenho por código abaixo é SÓ contingência técnica (arte ausente em build sem os dados) e nunca é a versão final exibida.
 var kind: String="leaf"
+static var _cache: Dictionary={}
+
+static func icon_tex(k: String) -> Texture2D:
+	if not _cache.has(k):
+		var p: String="res://data/ui_icons/%s.png" % k
+		_cache[k]=ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path(p))) if FileAccess.file_exists(p) else null
+	return _cache[k]
 
 func _draw() -> void:
 	var s: float=minf(size.x,size.y)
 	var c: Vector2=size*0.5
+	var tex: Texture2D=icon_tex(kind)
+	if tex!=null:
+		texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+		# inteiro mais próximo (pixel perfeito) quando cabe; senão ajusta ao espaço
+		var k: float=maxf(1.0,floorf(s/maxf(float(tex.get_width()),float(tex.get_height()))))
+		if s<float(maxi(tex.get_width(),tex.get_height())):
+			k=s/float(maxi(tex.get_width(),tex.get_height()))
+		var sz: Vector2=tex.get_size()*k
+		draw_texture_rect(tex,Rect2((size-sz)*0.5,sz),false)
+		return
 	var ink: Color=Color("#2a1f14")
 	match kind:
 		"egg":

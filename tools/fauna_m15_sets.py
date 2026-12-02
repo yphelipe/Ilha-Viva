@@ -13,9 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "godot/art_pixellab/m15/fauna"
 OUT = ROOT / "godot/data/fauna_m15"
 MOVE = {"deer": "walk", "raccoon": "walk", "turkey": "walk", "wood_duck": "walk", "frog": "hop", "turtle": "walk", "opossum": "walk", "hummingbird": "fly", "trout": "swim"}
+LABEL = {"east": "south-east", "south": "south-west", "north": "north-east"}   # rótulos do v3 vêm girados 45 graus (ver pixellab_fauna_m15.py)
 def frames(sp, act, d):
     p = SRC / sp / act
-    return sorted(p.glob(f"{d}_*.png")) if p.exists() else []
+    if not p.exists(): return []
+    fs = sorted(p.glob(f"{LABEL[d]}_*.png"))
+    return fs or sorted(p.glob(f"{d}_*.png"))
 def union_box(files):
     x0 = y0 = 10**9; x1 = y1 = -1
     for f in files:

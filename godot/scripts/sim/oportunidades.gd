@@ -18,7 +18,8 @@ const DRY_MM=24.0
 const FEUD=0.3
 const WOOD_LOW=3.0
 const HAY_LOW=4.0
-const GENS=["canteiro_encharcado","seca_horta","leite_sobrando","excedente_ovos","colheita_farta","desentendimento","aniversario","lenha_inverno","feno_baixo"]
+const GENS=["canteiro_encharcado","seca_horta","leite_sobrando","excedente_ovos","colheita_farta","desentendimento","aniversario","lenha_inverno","feno_baixo","rastros_noturnos","primeiro_avistamento"]
+const NOCTURNAL=["raccoon","opossum"]
 const PRODUCE=["cenoura","feijao","tomate","alface"]
 const CONSERVA={"cenoura":"conserva_cenoura","feijao":"conserva_feijao","tomate":"tomate_seco"}
 const EGGS_SURPLUS=10.0
@@ -118,6 +119,26 @@ static func facts(state: Dictionary,day: int) -> Dictionary:
 		out["feno_baixo"]={"titulo":"Feno acabando","fato":"Só %.0f kg de feno para a vaca." % Campaign.qty(c,"feno"),
 			"opcoes":[{"id":"comprar_feno","rotulo":"Encomendar 20 kg de feno","efeito":"%d moedas; chega amanhã" % (Campaign.price_buy(c,"feno")*20)},
 				{"id":"so_pasto","rotulo":"Contar só com o pasto","efeito":"a vaca come menos no frio; o leite cai"}]}
+	# M15 fauna regional: visitantes REAIS do dia (população persistente) viram oportunidades
+	var fr: Dictionary=state.get("fauna_regional",{})
+	if fr is Dictionary and not fr.is_empty():
+		for v in fr.get("visit_today",[]):
+			if str(v.sp) in NOCTURNAL and state.farm.campaign.structures.galinheiro.state=="reparado" and not Campaign.coop_secure(c) and Campaign.qty(c,"ovo")>=0.0:
+				var nm: String=str(preload("res://scripts/sim/fauna_regional.gd").fichas()[v.sp].nome)
+				out["rastros_noturnos"]={"titulo":"Rastros perto do galinheiro","fato":"%s rondou o quintal e a porta do galinheiro está aberta." % nm,"sp":str(v.sp),
+					"opcoes":[{"id":"fechar_porta","rotulo":"Fechar a porta do galinheiro","efeito":"as aves ficam protegidas; custa um pouco de energia"},
+						{"id":"vigiar","rotulo":"Vigiar um pouco à noite","efeito":"gasta mais energia; o visitante vai embora sem levar nada"},
+						{"id":"deixar","rotulo":"Deixar como está","efeito":"o visitante pode levar alguns ovos da despensa do galinheiro"}]}
+				break
+		for sp in fr.get("avist",{}):
+			var av: Dictionary=fr.avist[sp]
+			if int(av.n)>=1 and day-int(av.primeiro_dia)<=2 and not bool(av.get("anotado",false)):
+				var fich: Dictionary=preload("res://scripts/sim/fauna_regional.gd").fichas()[sp]
+				out["primeiro_avistamento"]={"titulo":"Você avistou: %s" % str(fich.nome),"fato":"Primeiro registro de %s na propriedade (%s)." % [str(fich.nome),str(fich.cientifico)],"sp":sp,
+					"opcoes":[{"id":"anotar","rotulo":"Anotar no diário naturalista","efeito":"registra hábitos e horários; não gasta nada"},
+						{"id":"seguir_rastros","rotulo":"Seguir os rastros e observar","efeito":"gasta energia; aprende onde e quando ela costuma aparecer"},
+						{"id":"ignorar","rotulo":"Deixar para lá","efeito":"nada muda"}]}
+				break
 	return out
 
 static func _produce_kg(c: Dictionary) -> float:
@@ -364,6 +385,39 @@ static func decide(state: Dictionary,gen: String,option: String,day: int,month: 
 			msg="Feno encomendado: %s" % str(rb.message)
 		"feno_baixo:so_pasto":
 			msg="Você decidiu contar só com o pasto."
+		"rastros_noturnos:fechar_porta":
+			if c.doors.galinheiro:
+				c.doors.galinheiro=false
+			c.needs.energy=maxf(0.0,float(c.needs.energy)-0.01)
+			msg="Você fechou a porta do galinheiro. As aves dormem em segurança."
+		"rastros_noturnos:vigiar":
+			if float(c.needs.energy)<0.15:
+				return {"ok":false,"message":"Você está cansado demais para vigiar."}
+			c.needs.energy=maxf(0.0,float(c.needs.energy)-0.06)
+			msg="Você ficou de vigia com uma lamparina. O visitante farejou e foi embora."
+		"rastros_noturnos:deixar":
+			var lost=Campaign._take(c,"ovo",minf(2.0,floorf(Campaign.qty(c,"ovo"))))
+			if lost.is_empty():
+				msg="Nada foi levado: não havia ovos guardados."
+			else:
+				c.counters.soldC+=lost.C       # predação: a matéria sai da fazenda (mesma fronteira de uma venda sem dinheiro)
+				c.counters.soldN+=lost.N
+				msg="De manhã faltavam ovos: o visitante da noite levou o que achou."
+		"primeiro_avistamento:anotar","primeiro_avistamento:seguir_rastros":
+			var spx: String=str(op.abertas[gen].sp)
+			if option=="seguir_rastros":
+				if float(c.needs.energy)<0.1:
+					return {"ok":false,"message":"Você está cansado demais para seguir rastros."}
+				c.needs.energy=maxf(0.0,float(c.needs.energy)-0.04)
+			var frs: Dictionary=state.fauna_regional
+			frs.avist[spx]["anotado"]=true
+			var pst: Dictionary=Progress.ensure(c)
+			pst.stats["avistamentos"]=int(pst.stats.get("avistamentos",0))+1
+			var fi: Dictionary=preload("res://scripts/sim/fauna_regional.gd").fichas()[spx]
+			msg="Anotado: %s. Hábitos: %s." % [str(fi.nome),str(fi.atividade.perfil).replace("_"," ")]
+		"primeiro_avistamento:ignorar":
+			state.fauna_regional.avist[str(op.abertas[gen].sp)]["anotado"]=true
+			msg="Você deixou o registro para outra hora."
 		_:
 			return {"ok":false,"message":"Opção desconhecida."}
 	op.historico.append({"dia":day,"gen":gen,"opcao":option,"texto":msg})

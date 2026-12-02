@@ -36,4 +36,17 @@ for st in range(4):
     if g.exists():
         im = Image.open(g).convert("RGBA")
         im.resize((im.width // 4, im.height // 4), Image.BOX).save(OUT / f"ground_s{st}.png"); n += 1
-print("ícones do mapa:", n)
+# ícones de interface (PixelLab, 24 px pela régua de UI); balde/regador vêm dos equipamentos, "animal" da galinha aprovada
+UI = {"egg": "ovo", "leaf": "alface", "seed": "semente", "grain": "saco_grao", "milk": "leite", "cheese": "queijo", "fish": "peixe", "wood": "lenha", "coin": "moeda",
+      "jar": "conserva", "home": "casa_icone", "enxada": "enxada", "machado": "machado", "foice": "foice", "vara": "vara_pesca"}
+UO = DATA / "ui_icons"; UO.mkdir(exist_ok=True)
+for kind, nm in UI.items():
+    p = ROOT / "godot/art_pixellab/m15/ui" / f"{nm}_v2.png"
+    if not p.exists(): p = ROOT / "godot/art_pixellab/m15/ui" / f"{nm}_v1.png"
+    if p.exists(): shrink(Image.open(p).convert("RGBA"), 24).save(UO / f"{kind}.png"); n += 1
+for kind, nm in {"balde": "balde", "regador": "regador"}.items():
+    p = ROOT / "godot/art_pixellab/m15/equip" / f"{nm}_v1.png"
+    if p.exists(): shrink(Image.open(p).convert("RGBA"), 24).save(UO / f"{kind}.png"); n += 1
+hen = DATA / "animal_pixellab/hen/walk_e_00.png"
+if hen.exists(): shrink(Image.open(hen).convert("RGBA"), 24).save(UO / "animal.png"); n += 1
+print("ícones do mapa e de interface:", n)

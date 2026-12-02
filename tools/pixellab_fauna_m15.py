@@ -59,7 +59,11 @@ if __name__ == "__main__":
         if ok:
             cid = r["last_response"]["character_id"]; M.zipsave(cid, out / f"char_s{seed}"); (out / "char_id.txt").write_text(cid); print(cid)
     else:
-        act = sys.argv[3]; dirs = (sys.argv[4] if len(sys.argv) > 4 else "east").split(",")
+        act = sys.argv[3]; dirs = (sys.argv[4] if len(sys.argv) > 4 else "south-east").split(",")
+        # M15 lição: os rótulos de direção do personagem v3 vêm girados 45 graus no modo "side": o perfil direito (leste de verdade) é o rótulo south-east, o frente é south-west, as costas north-east
+        # e o perfil esquerdo north-west. O conjunto (tools/fauna_m15_sets.py) converte; peça sempre os rótulos south-east, south-west, north-east.
+        if (out / act / f"{dirs[0]}_00.png").exists():
+            print("já existe", act, dirs); sys.exit(0)
         cid = (out / "char_id.txt").read_text().strip()
         body = {"character_id": cid, "mode": "v3", "animation_name": act, "action_description": ACTS.get(f"{sp}:{act}", ESP[sp][1]), "frame_count": 8, "directions": dirs, "keep_first_frame": False}
         ph = phase_n(len(dirs))

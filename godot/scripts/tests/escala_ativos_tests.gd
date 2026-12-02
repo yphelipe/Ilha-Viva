@@ -69,6 +69,16 @@ func _init() -> void:
 	check(float(A.nogueira.alvo_px)>float(ref.referencias_medidas.arvore_copa_px[1])*0.9,"nogueira do porte das árvores aprovadas")
 	for u in ["ovo","enxada","moeda"]:
 		check(int(A[u].alvo_px)==24,"ícone %s: 24 px fixos de interface" % u)
+	# ícones de interface existem como arte PixelLab para todas as espécies de ícone usadas (sem desenho por código na versão normal)
+	var ui_ok: int=0
+	for k in ["egg","leaf","seed","grain","milk","cheese","fish","wood","coin","jar","home","enxada","machado","foice","vara","balde","regador","animal"]:
+		var ip: String="res://data/ui_icons/%s.png" % k
+		if FileAccess.file_exists(ip):
+			ui_ok+=1
+			var r: Rect2i=bbox(ip)
+			check(maxi(r.size.x,r.size.y)<=24 and maxi(r.size.x,r.size.y)>=12,"ícone %s em 12-24 px (%d)" % [k,maxi(r.size.x,r.size.y)])
+	if FileAccess.file_exists("res://data/ui_icons/egg.png"):
+		check(ui_ok>=16,"ícones de interface PixelLab presentes (%d)" % ui_ok)
 	print("M15_ESCALA ativos=%d arte_gerada=%d no_mundo=%d falhas=%d" % [A.size(),n_art,n_world,fails.size()])
 	if fails.is_empty():
 		print("M15_ESCALA_OK")

@@ -1043,6 +1043,7 @@ func _visitors_tick(delta: float) -> void:
 		visit_plan=FaunaRegional.visits(sim.state,ctx,day)
 		for v in visit_plan:
 			v["done"]=false
+		sim.state.fauna_regional["visit_today"]=visit_plan.map(func(v): return {"sp":v.sp,"hora":v.hora})
 	var hour: float=float(ctx.hour)
 	for v in visit_plan:
 		if not v.done and hour>=float(v.hora):

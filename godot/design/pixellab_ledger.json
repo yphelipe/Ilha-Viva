@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1660.0,
- "balance_verified_at": "2026-12-02T18:56:14.882085+00:00",
+ "balance_verified": 1655.0,
+ "balance_verified_at": "2026-12-02T19:41:20.245498+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -5834,6 +5834,73 @@
    ],
    "actual": 1.0,
    "balance_after": 1659.0
+  },
+  {
+   "id": "m15_fauna_deer_walk_south-east_south-west_north-east_2607f7",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 deer walk ['south-east', 'south-west', 'north-east']",
+   "balance_before": 1659.0,
+   "created": "2026-12-02T19:38:50.874461+00:00",
+   "job_id": "5dc10f23-8fe7-4cb8-9837-f987fadfbf7d+72408ef7-c161-4de6-af89-22177c094c96+fbadc59b-c9e5-4498-89c0-f0479334111b",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1656.0
+  },
+  {
+   "id": "m15_fauna_deer_graze_south-east_2607f7",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 deer graze ['south-east']",
+   "balance_before": 1656.0,
+   "created": "2026-12-02T19:40:10.443624+00:00",
+   "job_id": "e6e555ac-c69c-4c8e-b6d9-b5f173669fd9",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1655.0
+  },
+  {
+   "id": "m15_fauna_deer_rest_south-east_2607f7",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "submitted",
+   "endpoint": "/characters/animations",
+   "note": "M15 deer rest ['south-east']",
+   "balance_before": 1655.0,
+   "created": "2026-12-02T19:41:20.245498+00:00",
+   "job_id": "48d67a95-8f3a-4945-b638-01726f804af3",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ]
   }
  ],
  "lot2_authorized": true,

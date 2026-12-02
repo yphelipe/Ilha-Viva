@@ -144,6 +144,78 @@
     "custo_por_corpo": 3
    },
    "impacto": 0.0
+  },
+  "ordenhar": {
+   "nome": "Ordenhar",
+   "ferramenta": "balde",
+   "habilidade": "pecuaria",
+   "duracao_s": 1.8,
+   "clip_novo": "ordenhar",
+   "clip_antigo": "",
+   "status_arte": "candidato_pixellab_M15",
+   "ativo": true,
+   "pendente": "clipe PixelLab M15 (2 corpos x 3 direções); sem o clipe usa 'pegar'",
+   "geracao": {
+    "metodo": "texto v3 (M15): agachada ao lado da vaca, ordenha rítmica",
+    "direcoes": 3,
+    "custo_por_corpo": 3
+   },
+   "impacto": 0.6,
+   "clip_reserva": "pickup"
+  },
+  "carregar": {
+   "nome": "Carregar",
+   "ferramenta": "caixote",
+   "habilidade": "",
+   "duracao_s": 1.4,
+   "clip_novo": "carregar",
+   "clip_antigo": "",
+   "status_arte": "candidato_pixellab_M15",
+   "ativo": true,
+   "pendente": "clipe PixelLab M15 (2 corpos x 3 direções); sem o clipe usa 'pegar'",
+   "geracao": {
+    "metodo": "texto v3 (M15): levanta a caixa e dá alguns passos com a carga",
+    "direcoes": 3,
+    "custo_por_corpo": 3
+   },
+   "impacto": 0.5,
+   "clip_reserva": "pickup"
+  },
+  "beber": {
+   "nome": "Beber",
+   "ferramenta": "",
+   "habilidade": "",
+   "duracao_s": 1.2,
+   "clip_novo": "beber",
+   "clip_antigo": "",
+   "status_arte": "candidato_pixellab_M15",
+   "ativo": true,
+   "pendente": "clipe PixelLab M15 (2 corpos x 3 direções); sem o clipe usa 'pegar'",
+   "geracao": {
+    "metodo": "texto v3 (M15): copo à boca, cabeça para trás",
+    "direcoes": 3,
+    "custo_por_corpo": 3
+   },
+   "impacto": 0.6,
+   "clip_reserva": "pickup"
+  },
+  "comer": {
+   "nome": "Comer",
+   "ferramenta": "",
+   "habilidade": "",
+   "duracao_s": 1.4,
+   "clip_novo": "comer",
+   "clip_antigo": "",
+   "status_arte": "candidato_pixellab_M15",
+   "ativo": true,
+   "pendente": "clipe PixelLab M15 (2 corpos x 3 direções); sem o clipe usa 'pegar'",
+   "geracao": {
+    "metodo": "texto v3 (M15): pão nas duas mãos, mastiga",
+    "direcoes": 3,
+    "custo_por_corpo": 3
+   },
+   "impacto": 0.6,
+   "clip_reserva": "pickup"
   }
  },
  "mapa_acao_cena": {
@@ -154,6 +226,10 @@
   "eggs": "ovos",
   "trough": "racao",
   "sleep": "dormir",
-  "fish": "pescar"
+  "fish": "pescar",
+  "milk": "ordenhar",
+  "collect_delivered": "carregar",
+  "drink": "beber",
+  "eat": "comer"
  }
 }

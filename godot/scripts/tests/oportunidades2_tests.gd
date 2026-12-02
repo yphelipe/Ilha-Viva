@@ -13,6 +13,9 @@ func check(c: bool,m: String) -> void:
 		failures.append(m)
 		push_error("FALHA: "+m)
 
+func Progress_stats(w) -> Dictionary:
+	return load("res://scripts/sim/progress.gd").ensure(w.camp()).stats
+
 func make():
 	var w=S.make({"profile":"campaign","coop":{"x":915.0,"y":315.0},"delivery":{"x":735.0,"y":438.0}})
 	Mor.ensure(w.state)
@@ -102,6 +105,27 @@ func _init() -> void:
 	var w6=make()
 	var f6=Op.facts(w6.state,day)
 	check(not f6.has("feno_baixo"),"sem vaca não há oportunidade de feno")
+	# 6b) fauna regional: visitante noturno + porta aberta; primeiro avistamento
+	var wf=make()
+	wf.camp().structures.galinheiro.state="reparado"
+	wf.camp().doors.galinheiro=true
+	var FRm=load("res://scripts/sim/fauna_regional.gd")
+	FRm.ensure(wf.state,{})
+	wf.state.fauna_regional["visit_today"]=[{"sp":"raccoon","hora":23.0}]
+	check(Op.facts(wf.state,day).has("rastros_noturnos"),"visitante noturno com a porta aberta vira oportunidade")
+	wf.state.oportunidades=Op.ensure(wf.state)
+	Op.daily(wf.state,day)
+	check(wf.state.oportunidades.abertas.has("rastros_noturnos"),"aberta pelo gerador diário")
+	Op.decide(wf.state,"rastros_noturnos","fechar_porta",day,4)
+	check(not wf.camp().doors.galinheiro,"fechar a porta realmente fecha")
+	check(not Op.facts(wf.state,day).has("rastros_noturnos"),"com a porta fechada o fato some")
+	var wg=make()
+	FRm.ensure(wg.state,{})
+	FRm.avistar(wg.state,"deer",day)
+	Op.daily(wg.state,day)
+	check(wg.state.oportunidades.abertas.has("primeiro_avistamento"),"primeiro avistamento abre o diário naturalista")
+	var rn=Op.decide(wg.state,"primeiro_avistamento","anotar",day,4)
+	check(rn.ok and int(Progress_stats(wg).get("avistamentos",0))==1,"anotar soma ao diário e ao progresso")
 	# 7) máximo de 2 abertas, rotação e nada obrigatório
 	var w7=make()
 	give(w7,"cenoura",9.0)
