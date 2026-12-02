@@ -581,3 +581,7 @@ Usuário propôs três modelos masculinos e três femininos diferenciados e pers
 
 ## CP-53 | Referências externas de design
 [[REFERENCIAS_FARMING_SOBREVIVENCIA]] registra pesquisa de farming sims e sobrevivência, com Stardew Valley como referência principal de jogabilidade rural e legibilidade; Vintage Story/Eco para profundidade ecológica, The Long Dark/Project Zomboid para ambiente e sobrevivência. Adaptar princípios, não copiar arte, código, mapas ou balanceamento. Preservar sandbox, ausência de combate tradicional, escala global e orçamento PixelLab. Backlog candidato, sem alterar escopo M06 vigente.
+
+
+## Diretriz permanente M11+ | Solo vivo, ambientação e acabamento animado (02/12/2026)
+[[AMBIENTACAO_SOLO_E_ACABAMENTO_ANIMADO]] registra o pedido do usuário: solo visualmente coerente com clima, umidade e manejo; transições naturais; animações ambientais e comportamentais com propósito; menus envolventes, responsivos e animados. Validar em gameplay e Android, preservar escala, simulação, orçamento e identidade PixelLab. Incorporar após a M11, sem interromper a execução nem autorizar novos gastos. Checkpoint de planejamento: [[checkpoints/CP-2026-12-02-AMBIENTACAO]].
