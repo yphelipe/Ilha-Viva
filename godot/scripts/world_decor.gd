@@ -84,7 +84,7 @@ func _h(i: int,k: int) -> float:
 	return Climate.hash01(SEED,i,100+k)
 
 func _scatter() -> void:
-	var plan=[["tuft",560,7],["flower",150,11],["fern",55,13],["bush",26,17],["rock",18,19]]
+	var plan=[["tuft",560,7],["flower",260,11],["fern",55,13],["bush",26,17],["rock",18,19]]
 	var idx=0
 	for entry in plan:
 		var kind: String=entry[0]
@@ -107,12 +107,12 @@ func _scatter() -> void:
 						break
 				if not near:
 					continue
-			var v=int(_h(idx,3)*4)
+			var v=int(_h(idx,3)*24)
 			var parent: Node2D=vale.ground if kind in ["tuft","flower"] else vale.actors
 			var node=_sprite(parent,_name_for(kind,v,0),p.round())
 			if kind in ["tuft","flower"]:
 				node.z_index=0
-			items.append({"node":node,"kind":kind,"v":v})
+			items.append({"node":node,"kind":kind,"v":v,"r":_h(idx,5)})
 			got+=1
 		placed[kind]=got
 
@@ -149,13 +149,20 @@ func _near_bank(p: Vector2) -> bool:
 
 func _name_for(kind: String,v: int,season: int) -> String:
 	match kind:
-		"tuft": return "tuft_%d_%d" % [season,v]
-		"flower": return "flower_%d_%d" % [v%4,v%2]
+		"tuft": return "tuft_%d_%d" % [season,v%4]
+		"flower": return "flower_%d_%d_%d" % [season,v%FLOWER_SPECIES[clampi(season,0,3)],(v/8)%2]
 		"fern": return "fern_%d" % season
 		"bush": return "bush_%d" % season
 		"reed": return "reed_%d_%d" % [season,v%2]
 		"rock": return "rock_%d" % (v%3)
 	return ""
+
+## M14: espécies por estação (nº de variedades) e densidade: primavera plena e variada; verão menos; outono ásteres esparsos; inverno raras campânulas.
+const FLOWER_SPECIES=[6,4,4,2]
+const FLOWER_DENSITY=[1.0,0.55,0.22,0.07]
+
+func _flower_on(season: int,it: Dictionary) -> bool:
+	return float(it.get("r",0.0))<FLOWER_DENSITY[clampi(season,0,3)]
 
 func set_season(season: int) -> void:
 	for it in items:
@@ -164,7 +171,13 @@ func set_season(season: int) -> void:
 			continue
 		var sp: Sprite2D=it.node.get_child(0)
 		if kind=="flower":
-			it.node.visible=season<=1 and (season==0 or it.v%2==0)
+			it.node.visible=_flower_on(season,it)
+			if it.node.visible:
+				var fname: String=_name_for(kind,it.v,season)
+				if man.sprites.has(fname):
+					var fa: Array=man.sprites[fname].anchor
+					sp.texture=tex(fname)
+					sp.position=Vector2(-float(fa[0]),-float(fa[1]))
 			continue
 		var name=_name_for(kind,it.v,season)
 		var a: Array=man.sprites[name].anchor

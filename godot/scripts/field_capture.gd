@@ -902,3 +902,34 @@ static func run_ambiente(world: Node2D,folder: String) -> bool:
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true
+
+## M14 four-season comparison: the SAME region (farm yard + creek) in each season, midday and dusk, plus a close shot.
+## Run: -- --campaign --estacoes --capture-dir=<dir>
+static func run_estacoes(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	world.hero.set_physics_process(false)
+	var names=["primavera","verao","outono","inverno"]
+	for target in [0,1,2,3]:
+		var guard: int=0
+		while int(world.sim.calendar().season)!=target and guard<60:
+			_jump_days(world,10)
+			guard+=1
+		# stay in the middle of the season (flowers/leaves at their peak)
+		_jump_days(world,20)
+		_pause(world,true)
+		world.hero.position=Vector2(760,430)
+		for shot in [["meio_dia",11.0*60.0,1.1],["entardecer",18.2*60.0,1.1],["perto",11.0*60.0,2.4]]:
+			_set_time(world,float(shot[1]))
+			cam.zoom=Vector2(float(shot[2]),float(shot[2]))
+			_place(world,world.hero.position)
+			for i in range(10):
+				await tree.process_frame
+			if not await save_view(world,folder+"/%d_%s_%s.png" % [target,names[target],shot[0]]):
+				return false
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true

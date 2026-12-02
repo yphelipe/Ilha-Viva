@@ -103,20 +103,32 @@ def build():
         for y in range(a.shape[0]):                        # haste termina em lâminas verdes (sem bloco)
             pass
         top = Image.fromarray(a, "RGBA")
-        def tint(im, hue_shift):
+        # M14: espécies por estação (grátis: mesma arte base, matiz absoluto por espécie + saturação/valor por estação). Os tokens definem os acentos.
+        SPECIES = {  # estação -> [(matiz, sat*, val*)]: primavera = mais diversa e florida; verão = quentes; outono = ásteres/ocre; inverno = campânula-branca
+            0: [(0.93, 1.00, 1.08), (0.60, 0.95, 1.05), (0.76, 0.95, 1.05), (0.14, 1.00, 1.10), (0.00, 0.90, 1.05), (0.50, 0.55, 1.15)],
+            1: [(0.12, 1.00, 1.05), (0.04, 1.00, 1.00), (0.90, 0.90, 0.95), (0.58, 0.80, 0.95)],
+            2: [(0.78, 0.65, 0.85), (0.10, 0.75, 0.80), (0.96, 0.55, 0.80), (0.64, 0.50, 0.85)],
+            3: [(0.55, 0.12, 1.10), (0.58, 0.20, 1.05)],
+        }
+        def tint(im, spec):
+            tgt, sm, vm = spec
             arr = np.array(im).astype(float)
             for y in range(arr.shape[0]):
                 for x in range(arr.shape[1]):
                     if arr[y, x, 3] < 128: continue
                     rr, gg, bb = arr[y, x, :3] / 255
                     hh, ss, vv = colorsys.rgb_to_hsv(rr, gg, bb)
-                    if ss > 0.35 and not (0.2 < hh < 0.45):     # blossoms (não-verdes): gira o matiz
-                        rr, gg, bb = colorsys.hsv_to_rgb((hh + hue_shift) % 1.0, ss, vv)
+                    if ss > 0.35 and not (0.2 < hh < 0.45):     # pétalas (não-verdes): matiz da espécie
+                        rr, gg, bb = colorsys.hsv_to_rgb((tgt + (hh - 0.0) * 0.0) % 1.0, min(0.95, ss * sm), min(1.0, vv * vm))
+                        arr[y, x, :3] = (rr * 255, gg * 255, bb * 255)
+                    elif s_ == 2 and 0.2 < hh < 0.45:           # outono: haste seca
+                        rr, gg, bb = colorsys.hsv_to_rgb(0.11, ss * 0.6, vv * 0.85)
                         arr[y, x, :3] = (rr * 255, gg * 255, bb * 255)
             return Image.fromarray(arr.astype("uint8"), "RGBA")
-        for c, hs in enumerate([0.0, 0.55, 0.88, 0.12]):
-            base = tint(top, hs)
-            put(f"flower_{c}_0", base); put(f"flower_{c}_1", base.transpose(Image.FLIP_LEFT_RIGHT)); n += 2
+        for s_, specs in SPECIES.items():
+            for c, spec in enumerate(specs):
+                base = tint(top, spec)
+                put(f"flower_{s_}_{c}_0", base); put(f"flower_{s_}_{c}_1", base.transpose(Image.FLIP_LEFT_RIGHT)); n += 2
     # --- tufos, juncos, samambaia, toco (por estação)
     for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
         im = load(src)

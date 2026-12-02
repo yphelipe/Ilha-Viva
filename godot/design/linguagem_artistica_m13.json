@@ -87,9 +87,9 @@
    "0": {
     "nome": "primavera",
     "grama": [
-     "#2f6a45",
-     "#6fa84a",
-     "#b6d86e"
+     "#3a7a4c",
+     "#7cb852",
+     "#c2e47a"
     ],
     "terra": [
      "#5b3c28",
@@ -102,7 +102,7 @@
      "#8fcbe0"
     ],
     "mix": {
-     "grama": 0.78,
+     "grama": 0.86,
      "terra": 0.62,
      "agua": 0.7
     },

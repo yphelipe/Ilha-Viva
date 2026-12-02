@@ -1699,6 +1699,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
 		ok=await Capture.run_agua(self,folder)
+	elif "--estacoes" in OS.get_cmdline_user_args():
+		ok=await Capture.run_estacoes(self,folder)
 	elif "--bases" in OS.get_cmdline_user_args():
 		ok=await Capture.run_bases(self,folder)
 	elif "--escala" in OS.get_cmdline_user_args():
