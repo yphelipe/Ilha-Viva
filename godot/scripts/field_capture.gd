@@ -741,23 +741,14 @@ static func run_agua(world: Node2D,folder: String) -> bool:
 	_set_time(world,11.0*60.0)
 	var cam: Camera2D=world.get_viewport().get_camera_2d()
 	var z0: Vector2=cam.zoom
-	var best_deep=null
+	var best_deep=world.deep_clear_point()
 	var best_shallow=null
 	var pts: PackedVector2Array=world.water_polys[0]
-	var r: Rect2=Rect2(pts[0],Vector2.ZERO)
 	for q in pts:
-		r=r.expand(q)
-	var y: float=r.position.y
-	while y<r.end.y:
-		var x: float=r.position.x
-		while x<r.end.x:
-			var d: float=world.AguaHero.depth(Vector2(x,y),world.water_polys)
-			if d>=1.0 and absf(y-415.0)<60.0 and best_deep==null:
-				best_deep=Vector2(x,y)
-			if d>0.2 and d<0.4 and absf(y-415.0)<60.0 and best_shallow==null:
-				best_shallow=Vector2(x,y)
-			x+=2.0
-		y+=2.0
+		for off in [Vector2(5,0),Vector2(-5,0),Vector2(0,5)]:
+			var d: float=world.AguaHero.depth(q+off,world.water_polys)
+			if best_shallow==null and d>0.2 and d<0.4 and absf(q.y-415.0)<60.0:
+				best_shallow=q+off
 	if best_deep==null or best_shallow==null:
 		push_error("sem ponto fundo/raso no córrego")
 		return false

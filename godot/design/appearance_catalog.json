@@ -119,9 +119,9 @@
     "id": "pele_2",
     "nome": "Média clara",
     "rgb": [
-     222,
-     136,
-     95
+     223,
+     138,
+     96
     ]
    },
    {
@@ -164,8 +164,8 @@
     "id": "pele_f",
     "nome": "Original da base feminina",
     "rgb": [
-     232,
-     153,
+     233,
+     154,
      115
     ]
    }
@@ -175,7 +175,7 @@
     "id": "cabelo_1",
     "nome": "Castanho",
     "rgb": [
-     117,
+     116,
      53,
      46
     ]
@@ -248,8 +248,8 @@
     "nome": "Original da base feminina",
     "rgb": [
      143,
-     47,
-     37
+     46,
+     36
     ]
    }
   ],
@@ -324,7 +324,7 @@
     "nome": "Creme",
     "rgb": [
      238,
-     215,
+     216,
      179
     ]
    },
@@ -379,9 +379,9 @@
     "id": "cal_1",
     "nome": "Marrom",
     "rgb": [
-     118,
-     55,
-     51
+     117,
+     56,
+     50
     ]
    },
    {
@@ -424,9 +424,9 @@
     "id": "cal_f",
     "nome": "Original da base feminina",
     "rgb": [
-     116,
-     53,
-     53
+     115,
+     52,
+     52
     ]
    }
   ],
@@ -471,8 +471,8 @@
     "id": "bot_f",
     "nome": "Original da base feminina",
     "rgb": [
-     112,
-     42,
+     111,
+     41,
      49
     ]
    }

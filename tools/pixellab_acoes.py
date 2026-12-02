@@ -9,7 +9,7 @@ CH = {"masc": "88ad33fa-14dd-4eff-a7f9-573864b03c5f", "fem": "b89b0acd-7a94-4968
 ACOES = {
  "dormir": "lying down on a bed to sleep: the character lowers into a horizontal lying pose on their back with eyes closed and arms resting, then breathes slowly while asleep",
  "pescar": "fishing with a long wooden fishing rod held in both hands: raise the rod back, cast it forward so the line flies out over the water, then hold the rod steady and pull back to reel in a small catch",
- "nadar": "swimming in water: the character floats with only the head and shoulders above the water surface, arms making alternating breaststroke strokes, water ripples around the body",
+ "nadar": "swimming in water seen from the side: the body stays upright in place with the head steady, both arms sweep forward and then pull back to the sides in a breaststroke motion, shoulders rolling slightly, as if treading water",
 }
 body = {"character_id": CH, "mode": "v3", "animation_name": f"{act}_{tent}", "action_description": ACOES[act], "frame_count": 8, "directions": dirs, "keep_first_frame": False}
 aid = f"acao_{sex}_{act}_{tent}_{'-'.join(dirs)}"

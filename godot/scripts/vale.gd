@@ -685,6 +685,7 @@ func _spawn_animal(a: Dictionary) -> Node:
 	animal.name="%s_%d" % [a.kind,int(a.id)]
 	animal.set_script(AnimalScript)
 	animal.set("kind",a.kind)
+	animal.set("skin",_skin_for(a))
 	animal.set("animal_id",int(a.id))
 	animal.set("eco_id",int(a.id))
 	animal.set("clips",data["animal_clips"][a.kind])
@@ -703,7 +704,8 @@ func _spawn_animal(a: Dictionary) -> Node:
 
 func _sync_animal(node: Node,a: Dictionary) -> void:
 	if a.kind in ["hen","rooster"] and bool(a.get("chick",false)):
-		node.age_scale=clampf(0.45+0.55*float(a.age)/140.0,0.45,1.0)     # chicks are drawn small and grow with the simulated body
+		var ag: float=float(a.age)
+		node.age_scale=1.0+0.5*ag/45.0 if ag<45.0 else 0.55+0.45*(ag-45.0)/95.0     # chick art 1.0-1.5x, then the young hen/rooster 0.55-1.0x (matches the simulated body)
 	if a.kind=="rabbit":
 		var age: int=int(a.age)
 		node.age_scale=0.6 if age<30 else 0.8 if age<70 else 1.0
@@ -724,6 +726,12 @@ func _sync_animal(node: Node,a: Dictionary) -> void:
 	if a.get("seekMate")!=null:
 		node.home=Vector2(a.seekMate[0],a.seekMate[1])
 
+## Art key for an eco individual: chicks wear the chick art for 45 days, then the hen/rooster art grows up to the adult size at 140 days.
+func _skin_for(a: Dictionary) -> String:
+	if a.kind in ["hen","rooster"] and bool(a.get("chick",false)) and int(a.age)<45:
+		return "chick"
+	return ""
+
 func _sync_fauna() -> void:
 	var alive_ids={}
 	for a in sim.state.fauna.animals:
@@ -732,6 +740,13 @@ func _sync_fauna() -> void:
 		alive_ids[int(a.id)]=true
 		var node=nodes_by_eco.get(int(a.id))
 		if node==null or not is_instance_valid(node):
+			node=_spawn_animal(a)
+			for n in fauna:
+				n.set("peers",fauna)
+		elif str(node.get("skin"))!=_skin_for(a):
+			nodes_by_eco.erase(int(a.id))             # the chick grew out of the chick art: rebuild the node with the hen art
+			fauna.erase(node)
+			node.queue_free()
 			node=_spawn_animal(a)
 			for n in fauna:
 				n.set("peers",fauna)
@@ -1716,6 +1731,31 @@ func _video_cutscene() -> void:
 
 ## M08 demo for Movie Maker: title screen -> tools at the garden (hoe, watering can, sickle, axe) -> residents and a contextual conversation.
 ## godot --write-movie out.avi --fixed-fps 30 -- --campaign --video-m08
+## A deep-water point of the creek with no reeds in front of it (clean view for captures and videos).
+func deep_clear_point(near_y: float=415.0,band: float=140.0):
+	var best=null
+	var bscore: float=-1.0
+	for poly in water_polys:
+		var r: Rect2=Rect2(poly[0],Vector2.ZERO)
+		for q in poly:
+			r=r.expand(q)
+		var yy: float=r.position.y
+		while yy<r.end.y:
+			var xx: float=r.position.x
+			while xx<r.end.x:
+				var p: Vector2=Vector2(xx,yy)
+				if absf(yy-near_y)<band and AguaHero.depth(p,water_polys)>=1.0 and not Rect2(440,335,190,95).has_point(p):      # not under the bridge
+					var clear: float=1e9
+					for it in decor.items:
+						if str(it.kind)=="reed" and it.node!=null and is_instance_valid(it.node):
+							clear=minf(clear,it.node.position.distance_to(p+Vector2(0,10)))
+					if clear>bscore:
+						bscore=clear
+						best=p
+				xx+=3.0
+			yy+=3.0
+	return best
+
 ## Walks the hero to `target` at `speed` px/s driving the real visual state machine, so water, footsteps (soil wear) and splash react like in play.
 func _walk_to(target: Vector2,speed: float,run: bool=false) -> void:
 	while hero.position.distance_to(target)>1.5:
@@ -1743,16 +1783,7 @@ func _video_m12() -> void:
 	var cam: Camera2D=get_viewport().get_camera_2d()
 	hero.set_physics_process(false)
 	# 1) swimming across the creek
-	var deep=null
-	var pts0: PackedVector2Array=water_polys[0]
-	var yy: float=pts0[0].y
-	while yy<pts0[0].y+400.0 and deep==null:
-		var xx: float=pts0[0].x-30.0
-		while xx<pts0[0].x+120.0 and deep==null:
-			if AguaHero.depth(Vector2(xx,yy),water_polys)>=1.0 and absf(yy-415.0)<70.0:
-				deep=Vector2(xx,yy)
-			xx+=2.0
-		yy+=2.0
+	var deep=deep_clear_point()
 	cam.zoom=Vector2(2.4,2.4)
 	hero.position=deep+Vector2(-60,0)
 	hero.dir="right"
@@ -1984,7 +2015,7 @@ func _fluxo_test() -> void:
 	cmp.needs.thirst=0.4
 	cmp.needs.energy=0.8
 	_update_water(0.2)
-	if water_state!="nado" or float(hero.water_mult)>=0.5 or float(hero.water_sub)<0.5:
+	if water_state!="nado" or float(hero.water_mult)>=0.5 or float(hero.water_sub)<0.38:
 		fail.call("em água funda o herói deveria nadar mais devagar e submerso: %s %.2f %.2f" % [water_state,float(hero.water_mult),float(hero.water_sub)])
 		return
 	var thirst0: float=float(cmp.needs.thirst)

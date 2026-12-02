@@ -4,7 +4,7 @@ extends SceneTree
 ## design/escala_referencia_m06.json: comprimento ±12%, altura ±30%, pivô nos pés, sombra proporcional; protagonista e moradores na mesma altura.
 var failures: Array=[]
 var report: Dictionary={}
-const NAMES={"cow":"vaca","fox":"raposa","hen":"galinha","rooster":"galo","rabbit":"coelho","squirrel":"esquilo","cardinal":"cardeal"}
+const NAMES={"cow":"vaca","fox":"raposa","hen":"galinha","rooster":"galo","rabbit":"coelho","squirrel":"esquilo","cardinal":"cardeal","chick":"pintinho"}
 
 func check(c: bool,m: String) -> void:
 	if not c:
@@ -54,6 +54,23 @@ func _init() -> void:
 		# shadow footprint proportional to the body length
 		var sh: Array=rig[kind].shadow if rig.has(kind) else [5.0,1.6]
 		check(float(sh[0])>=w*0.25 and float(sh[0])<=w*1.3,"%s: sombra %.1f px desproporcional ao comprimento %.0f" % [kind,float(sh[0]),w])
+	# behaviour clips (eat/rest) share the walk's scale: no size jump when the animal stops walking and starts eating or resting
+	for kind in ["hen","rabbit","squirrel","cardinal","rooster"]:
+		var spx: Dictionary=sets.pixellab[kind]
+		var wl: Array=[]
+		for f in spx.gaits.walk.e:
+			wl.append(float(bbox("res://data/"+str(f.file)).size.y))
+		var walk_h: float=median(wl)
+		for clip in ["eat","rest"]:
+			if not spx.clips.has(clip):
+				continue
+			var cl: Array=[]
+			for f in spx.clips[clip]:
+				cl.append(float(bbox("res://data/"+str(f.file)).size.y))
+			var ch: float=median(cl)
+			check(ch>=walk_h*0.4 and ch<=walk_h*1.35,"%s: clipe %s com altura %.0f px fora da escala do andar (%.0f px)" % [kind,clip,ch,walk_h])
+		check(spx.clips.has("eat"),"%s tem clipe próprio de comer (não cai no repouso estático)" % kind)
+	check(sets.pixellab.hen.clips.has("rest") and sets.pixellab.rabbit.clips.has("rest"),"galinha e coelho têm clipe de descanso próprio")
 	# relative order of sizes (real-life sanity): cow > fox > rooster >= hen > rabbit, cardinal smallest in length
 	var L: Dictionary={}
 	for k in report:

@@ -55,6 +55,7 @@ var clip_changes: int = 0
 var short_clips: int = 0
 var flips: int = 0
 var age_scale: float = 1.0
+var skin: String = ""            # art key when it differs from the behaviour kind (chicks use the chick art while behaving as hens)
 # --- M05 gait model (rig species)
 var rig_ok: bool = false
 var rig_sp: Dictionary = {}
@@ -88,9 +89,9 @@ func _ready() -> void:
 	sprite=Sprite2D.new()
 	sprite.centered=false
 	add_child(sprite)
-	rig_ok = RigDb.has(kind)
+	rig_ok = RigDb.has(skin if skin!="" else kind)
 	if rig_ok:
-		rig_sp = RigDb.species(kind)
+		rig_sp = RigDb.species(skin if skin!="" else kind)
 		heading = Vector2.RIGHT if direction>=0 else Vector2.LEFT
 		face = "e" if direction>=0 else "w"
 		_make_shadow()

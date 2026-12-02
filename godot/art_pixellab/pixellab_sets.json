@@ -172,6 +172,26 @@
     "drop_first": true,
     "alvo": "galinha",
     "soften": true
+   },
+   "peck_e": {
+    "src": "m09_peck",
+    "dirs": [
+     "east"
+    ],
+    "drop_first": true,
+    "escala_de": "walk_ew",
+    "soften": true,
+    "mirror_west": true
+   },
+   "rest_e": {
+    "src": "m09_rest",
+    "dirs": [
+     "east"
+    ],
+    "drop_first": true,
+    "escala_de": "walk_ew",
+    "soften": true,
+    "mirror_west": true
    }
   },
   "gaits": {
@@ -188,7 +208,11 @@
    "east",
    "west"
   ],
-  "clips_map": {},
+  "clips_map": {
+   "eat": "_post/peck_e",
+   "rest": "_post/rest_e",
+   "sleep": "_post/rest_e"
+  },
   "D_override": {
    "walk": 10.0
   }
@@ -204,6 +228,26 @@
     "drop_first": true,
     "soften": true,
     "alvo": "coelho"
+   },
+   "eat_e": {
+    "src": "m09_eat",
+    "dirs": [
+     "east"
+    ],
+    "drop_first": true,
+    "escala_de": "hop_e",
+    "soften": true,
+    "mirror_west": true
+   },
+   "rest_e": {
+    "src": "m09_rest",
+    "dirs": [
+     "east"
+    ],
+    "drop_first": true,
+    "escala_de": "hop_e",
+    "soften": true,
+    "mirror_west": true
    }
   },
   "gaits": {
@@ -220,7 +264,11 @@
    "east",
    "west"
   ],
-  "clips_map": {},
+  "clips_map": {
+   "eat": "_post/eat_e",
+   "rest": "_post/rest_e",
+   "sleep": "_post/rest_e"
+  },
   "D_override": {
    "walk": 8
   }
@@ -236,6 +284,16 @@
     "drop_first": true,
     "soften": true,
     "alvo": "esquilo"
+   },
+   "eat_e": {
+    "src": "m09_eat",
+    "dirs": [
+     "east"
+    ],
+    "drop_first": true,
+    "escala_de": "bound_e",
+    "soften": true,
+    "mirror_west": true
    }
   },
   "gaits": {
@@ -252,7 +310,9 @@
    "east",
    "west"
   ],
-  "clips_map": {},
+  "clips_map": {
+   "eat": "_post/eat_e"
+  },
   "D_override": {
    "walk": 9.0
   }
@@ -268,6 +328,16 @@
     "drop_first": true,
     "soften": true,
     "alvo": "cardeal"
+   },
+   "peck_w": {
+    "src": "m09_peck",
+    "dirs": [
+     "west"
+    ],
+    "drop_first": true,
+    "escala_de": "hop_w",
+    "soften": true,
+    "mirror_east": true
    }
   },
   "gaits": {
@@ -284,7 +354,9 @@
    "east",
    "west"
   ],
-  "clips_map": {},
+  "clips_map": {
+   "eat": "_post/peck_w"
+  },
   "D_override": {
    "walk": 6.0
   },
@@ -303,6 +375,16 @@
     "drop_first": true,
     "soften": true,
     "alvo": "galo"
+   },
+   "peck_w": {
+    "src": "m09_peck",
+    "dirs": [
+     "west"
+    ],
+    "drop_first": true,
+    "escala_de": "walk_w",
+    "soften": true,
+    "mirror_east": true
    }
   },
   "gaits": {
@@ -319,9 +401,43 @@
    "east",
    "west"
   ],
-  "clips_map": {},
+  "clips_map": {
+   "eat": "_post/peck_w"
+  },
   "D_override": {
    "walk": 9.0
+  }
+ },
+ "chick": {
+  "post": {
+   "walk_e": {
+    "src": "m09_walk",
+    "dirs": [
+     "east"
+    ],
+    "mirror_west": true,
+    "drop_first": true,
+    "alvo": "pintinho",
+    "soften": true
+   }
+  },
+  "gaits": {
+   "walk": {
+    "east": "_post/walk_e",
+    "west": "_post/walk_e"
+   }
+  },
+  "idle_frame": [
+   "_post/walk_e",
+   0
+  ],
+  "dirs_ok": [
+   "east",
+   "west"
+  ],
+  "clips_map": {},
+  "D_override": {
+   "walk": 5.0
   }
  }
 }

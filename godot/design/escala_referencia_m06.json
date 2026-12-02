@@ -50,6 +50,10 @@
   "cardeal": [
    12,
    14
+  ],
+  "pintinho": [
+   8,
+   9
   ]
  },
  "moveis_alvo_px": {
@@ -103,7 +107,8 @@
    "galinha": 42,
    "coelho": 40,
    "esquilo": 38,
-   "cardeal": 22
+   "cardeal": 22,
+   "pintinho": 12
   },
   "exagero": {
    "vaca": 1.02,
@@ -112,8 +117,10 @@
    "galinha": 1.6,
    "coelho": 1.95,
    "esquilo": 2.2,
-   "cardeal": 2.7
+   "cardeal": 2.7,
+   "pintinho": 3.2
   },
   "referencias_anatomicas": "coelho-de-rabo-de-algodão (Sylvilagus floridanus) 38-48 cm, sentado alerta altura ~ comprimento; esquilo-vermelho 18-23 cm corpo + 15-20 cm cauda; cardeal-do-norte 21-23 cm; galinha doméstica ~40 cm, galo até 65 cm com cauda; raposa-cinzenta 80-110 cm com cauda"
- }
+ },
+ "revisao_m13": "Juvenis seguem a razão do adulto, não o piso de 12 px: pintinho = 0,57 x galinha (8 px de comprimento), real 12 cm x exagero 3,2. Cresce na tela de 1,0x a 1,5x até 45 dias e depois vira a arte da galinha/galo (escala 0,55 a 1,0 até 140 dias), em sincronia com o corpo simulado."
 }

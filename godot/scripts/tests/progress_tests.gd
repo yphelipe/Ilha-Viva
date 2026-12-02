@@ -139,7 +139,7 @@ func _init() -> void:
 		check(reg.acoes.has(reg.mapa_acao_cena[k]),"mapa aponta ação inexistente %s" % k)
 	# M09.2: fishing now has a real mechanic (fish stock from the water, see pesca_tests) so it is active and mapped; swimming still has none and stays inactive
 	check(reg.acoes.pescar.get("ativo",false)==true and reg.mapa_acao_cena.get("fish","")=="pescar","pesca ativa e mapeada (mecânica real em pesca_tests)")
-	check(reg.acoes.nadar.get("ativo",true)==false and not reg.mapa_acao_cena.values().has("nadar"),"nado inativo até haver mecânica de água profunda")
+	check(reg.acoes.nadar.get("ativo",false)==true and str(reg.acoes.nadar.get("status_arte",""))=="disponivel" and not reg.mapa_acao_cena.values().has("nadar"),"nado ativo (água funda existe, clipe PixelLab disponível) e é estado de água, não ação de cena")
 	# 8. new crops: data consistent, skill-gated purchase, market migration for old saves
 	for k in Campaign.CROPS:
 		var cr: Dictionary=Campaign.CROPS[k]

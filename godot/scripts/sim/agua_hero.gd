@@ -6,7 +6,7 @@ const SHALLOW=0.5          ## depth below this = wading (vau)
 const BANK_PX=8.0          ## distance from the bank (px) at which depth reaches 1.0
 const MIN_ENERGY_DEEP=0.15
 const EXHAUSTED=0.02        ## at or below this in deep water the swimmer is dragged ashore with a penalty ## below this the player cannot start swimming (refused with a reason)
-const SUBMERGE={"terra":0.0,"vau":0.30,"nado":0.58}
+const SUBMERGE={"terra":0.0,"vau":0.22,"nado":0.40}
 const SPEED={"terra":1.0,"vau":0.72,"nado":0.48}
 
 static func depth(p: Vector2,polys: Array) -> float:

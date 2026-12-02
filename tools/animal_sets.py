@@ -19,10 +19,11 @@ rig = json.loads((DATA / "animal_rig.json").read_text())["species"]
 FIELD = json.loads((DATA / "field.json").read_text())
 PHYS = {k: {x: rig[k][x] for x in ("accel", "brake", "turn", "shadow")} for k in rig}
 PHYS["cardinal"] = {"accel": 420.0, "brake": 760.0, "turn": 12.0, "shadow": [5, 1.6]}
+PHYS["chick"] = {"accel": 300.0, "brake": 600.0, "turn": 12.0, "shadow": [4, 1.2]}
 # Minimum stride per cycle (px) that keeps the natural cadence <= ~4 Hz at the nominal speed.
-MIN_D = {"fox": 16.0, "cow": 18.0, "rabbit": 11.0, "hen": 9.0, "rooster": 10.0, "squirrel": 11.0, "cardinal": 8.0}
+MIN_D = {"fox": 16.0, "cow": 18.0, "rabbit": 11.0, "hen": 9.0, "rooster": 10.0, "squirrel": 11.0, "cardinal": 8.0, "chick": 5.0}
 F = {"fox": {"walk": 3.2, "run": 4.6}, "cow": {"walk": 2.0}, "rabbit": {"walk": 3.4}, "hen": {"walk": 3.0},
-     "rooster": {"walk": 3.0}, "squirrel": {"walk": 3.8}, "cardinal": {"walk": 4.2}}
+     "rooster": {"walk": 3.0}, "squirrel": {"walk": 3.8}, "cardinal": {"walk": 4.2}, "chick": {"walk": 3.8}}
 
 
 CAD_MAX = 6.0
@@ -154,7 +155,10 @@ def pixellab(cfg):
     for kind, c in cfg.items():
         # derived sets: {"post": {name: {src, scale, dirs, mirror_west, drop_first, blue_to}}}; resolved before globbing
         for name, o in c.get("post", {}).items():
-            if o.get("alvo"):          # escala vinda da régua única (design/escala_referencia_m06.json), nunca manual
+            if o.get("escala_de"):      # mesmo fator de outro clipe da espécie (sem salto de tamanho entre andar, comer e descansar)
+                ref=json.loads((ART / kind / "_post" / o["escala_de"] / "manifest.json").read_text())
+                o = dict(o, scale=float(ref["scale"]))
+            elif o.get("alvo"):          # escala vinda da régua única (design/escala_referencia_m06.json), nunca manual
                 o = dict(o, target_len=json.loads((ROOT / "godot/design/escala_referencia_m06.json").read_text())["alvos_px"][o["alvo"]][0])
             post.process(kind, o["src"], name, o.get("scale", 1.0), tuple(o.get("dirs", ["east"])), o.get("mirror_west", False),
                          o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"), o.get("soften", False), o.get("mirror_east", False), o.get("modo", "media"))

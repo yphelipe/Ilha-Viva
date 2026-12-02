@@ -35,6 +35,7 @@ var water_mult: float = 1.0         # wading/swimming slows the body (set by the
 var water_sub: float = 0.0          # fraction of the body below the waterline (visual clip, no new art)
 var water_t: float = 0.0
 var water_state_prev: String="terra"
+var swim_phase: float=0.0
 var bob: float=0.0
 var splash: Array=[]
 signal stepped(run: bool)             # a foot touched the ground (walk/run frames 0 and 4): footstep sound hook
@@ -160,6 +161,15 @@ func _physics_process(delta: float) -> void:
 ## Visual state machine (public so tests can drive it): idle/walk/run with a continuous distance-driven phase.
 ## Walk<->run keeps the phase (no pose pop), run/walk changes need RUN_HOLD seconds, stopping needs STOP_HOLD.
 func visual_step(travel: float,want_run: bool,delta: float) -> void:
+	# swimming (M13): in deep water the PixelLab breaststroke clip plays (arms sweep out and back); the waterline clip hides the legs
+	if water_sub>=0.36 and atlas.has("nadar") and not acting and atlas.nadar.has(dir):
+		var sq: Array=atlas.nadar[dir]
+		swim_phase=fposmod(swim_phase+delta*(0.85 if travel>0.02 else 0.3),1.0)
+		anim="nadar"
+		_set_frame("nadar",clampi(int(swim_phase*float(sq.size())),0,sq.size()-1))
+		return
+	if anim=="nadar":
+		anim="idle"
 	if travel>0.02:
 		stop_timer=0.0
 		if want_run!=run_state:
@@ -256,9 +266,13 @@ func _draw() -> void:
 		return
 	var ph: float=fposmod(water_t,1.0)
 	var col: Color=Color(0.85,0.95,1.0,0.55*(1.0-ph))
-	draw_arc(Vector2(0,-2),6.0+ph*9.0,0.0,TAU,20,col,1.0)
+	# rings spread on the surface AT the waterline (flattened ellipses), not at the feet
+	var wl: float=-40.0+41.0*(1.0-water_sub)
+	draw_set_transform(Vector2(0,wl),0.0,Vector2(1.0,0.4))
+	draw_arc(Vector2.ZERO,8.0+ph*13.0,0.0,TAU,24,col,1.2)
 	var ph2: float=fposmod(water_t+0.5,1.0)
-	draw_arc(Vector2(0,-2),6.0+ph2*9.0,0.0,TAU,20,Color(0.85,0.95,1.0,0.4*(1.0-ph2)),1.0)
+	draw_arc(Vector2.ZERO,8.0+ph2*13.0,0.0,TAU,24,Color(0.85,0.95,1.0,0.4*(1.0-ph2)),1.2)
+	draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
 
 func set_water(depth_state: String,delta: float) -> void:
 	var AguaH=preload("res://scripts/sim/agua_hero.gd")
@@ -292,4 +306,4 @@ func set_water(depth_state: String,delta: float) -> void:
 func _splash(n: int) -> void:
 	for i in range(n):
 		var a: float=-PI*0.5+(float(i)/float(maxi(n-1,1))-0.5)*1.9
-		splash.append({"p":Vector2(0,-4),"v":Vector2(cos(a),sin(a))*(28.0+float(i%3)*9.0),"life":0.45})
+		splash.append({"p":Vector2(0,-40.0+41.0*(1.0-water_sub)),"v":Vector2(cos(a),sin(a))*(28.0+float(i%3)*9.0),"life":0.45})
