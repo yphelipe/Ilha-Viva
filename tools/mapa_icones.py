@@ -38,10 +38,11 @@ for st in range(4):
         im.resize((im.width // 4, im.height // 4), Image.BOX).save(OUT / f"ground_s{st}.png"); n += 1
 # M16: região 2 (povoado): chão reduzido a 1/4 e miniaturas das construções dos lotes
 for st in range(4):
-    g = DATA / f"ground2_s{st}.png"
-    if g.exists():
-        im = Image.open(g).convert("RGBA")
-        im.resize((im.width // 4, im.height // 4), Image.BOX).save(OUT / f"ground2_s{st}.png"); n += 1
+    for rid in (1, 2, 3, 4):       # M17: pisos das 4 regiões (1 = propriedade com trilhas novas)
+        g = DATA / f"ground{rid}_s{st}.png"
+        if g.exists():
+            im = Image.open(g).convert("RGBA")
+            im.resize((im.width // 4, im.height // 4), Image.BOX).save(OUT / f"ground{rid}_s{st}.png"); n += 1
 for nm in ["casa_vizinha", "comercio_helena", "oficina_tobias", "estabulo"]:
     p = DATA / "world_art" / f"x_{nm}.png"
     if p.exists(): shrink(Image.open(p).convert("RGBA"), 26).save(OUT / f"b_v_{nm}.png"); n += 1

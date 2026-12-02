@@ -6,7 +6,10 @@ var marks: Array=[]          # {p(screen), label}
 var picked: String=""
 const MAP_SIZE=Vector2(1536.0,784.0)      # tamanho de UMA região (o mundo tem 2: propriedade x<1536 e povoado x≥1536)
 const REGION_W=1536.0
-var region: int=0                          # M16: região mostrada (0 propriedade, 1 povoado); abas no topo do mapa
+const REGION_H=784.0
+const REGION_NAMES=["Propriedade","Povoado","Campos","Mata alta"]
+const REGION_TITLES=["Vale do Amieiro","Povoado e Lagoa","Campos Baixos","Mata Alta"]
+var region: int=0                          # M17: região mostrada (0 propriedade, 1 povoado, 2 campos baixos, 3 mata alta); abas no topo do mapa
 var tab_rects: Array=[]
 
 func setup(v) -> void:
@@ -15,21 +18,33 @@ func setup(v) -> void:
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents=true
-	if vale.hero!=null and float(vale.hero.position.x)>=REGION_W and float(vale.data.size[0])>REGION_W:
-		region=1
+	if vale.hero!=null:
+		region=clampi(_region_of(vale.hero.position),0,_n_regions()-1)
 
 const MAP_K=0.25      # pixel perfeito: o chão é reduzido por caixa a 1/4 (384x196)
 func _origin() -> Vector2:
 	return Vector2(roundf((size.x-MAP_SIZE.x*MAP_K)*0.5),4.0)
 
+func _reg_org(r: int) -> Vector2:
+	return Vector2(REGION_W if (r==1 or r==3) else 0.0,REGION_H if r>=2 else 0.0)
+
+func _region_of(w: Vector2) -> int:
+	return (1 if w.x>=REGION_W else 0)+(2 if w.y>=REGION_H else 0)
+
+func _n_regions() -> int:
+	if float(vale.data.size[1])>REGION_H+1.0:
+		return 4
+	return 2 if float(vale.data.size[0])>REGION_W+1.0 else 1
+
 func _to_screen(w: Vector2) -> Vector2:
-	return (_origin()+(w-Vector2(float(region)*REGION_W,0.0))*MAP_K).round()
+	return (_origin()+(w-_reg_org(region))*MAP_K).round()
 
 func _in_region(w: Vector2) -> bool:
-	return w.x>=float(region)*REGION_W-30.0 and w.x<float(region+1)*REGION_W+30.0
+	var o: Vector2=_reg_org(region)
+	return w.x>=o.x-30.0 and w.x<o.x+REGION_W+30.0 and w.y>=o.y-30.0 and w.y<o.y+REGION_H+30.0
 
 func _has_village() -> bool:
-	return float(vale.data.size[0])>REGION_W+1.0
+	return _n_regions()>1
 
 func _gui_input(e: InputEvent) -> void:
 	if (e is InputEventMouseButton and e.pressed) or (e is InputEventScreenTouch and e.pressed):
@@ -146,11 +161,15 @@ func _draw() -> void:
 		marks.append({"p":hp,"label":"Você"})
 	else:
 		# você está na outra região: seta na borda correspondente
-		var ax: float=br.x-14.0 if vale.hero.position.x>=float(region+1)*REGION_W else tl.x+14.0
-		var dir: float=1.0 if ax>tl.x+20.0 else -1.0
-		var ay: float=tl.y+(br.y-tl.y)*0.5
-		draw_colored_polygon(PackedVector2Array([Vector2(ax+dir*8,ay),Vector2(ax-dir*4,ay-8),Vector2(ax-dir*4,ay+8)]),Kit.GOLD)
-		marks.append({"p":Vector2(ax,ay),"label":"Você (na outra região, %s)" % ("no povoado" if region==0 else "na propriedade")})
+		var rc: Vector2=_reg_org(region)+Vector2(REGION_W,REGION_H)*0.5
+		var dv: Vector2=(vale.hero.position-rc).normalized()
+		var half: Vector2=(br-tl)*0.5-Vector2(14,14)
+		var kx: float=half.x/maxf(absf(dv.x),0.001)
+		var ky: float=half.y/maxf(absf(dv.y),0.001)
+		var ap: Vector2=(tl+br)*0.5+dv*minf(kx,ky)
+		var pv: Vector2=dv.orthogonal()
+		draw_colored_polygon(PackedVector2Array([ap+dv*8.0,ap-dv*4.0+pv*8.0,ap-dv*4.0-pv*8.0]),Kit.GOLD)
+		marks.append({"p":ap,"label":"Você (em outra região: %s)" % REGION_NAMES[clampi(_region_of(vale.hero.position),0,3)]})
 	# M16: construções do povoado (lotes da planta) com miniatura PixelLab e nome do morador/serviço
 	if region==1 and _has_village():
 		var Lay=preload("res://scripts/sim/layout_m15.gd")
@@ -169,10 +188,10 @@ func _draw() -> void:
 	# abas de região
 	tab_rects.clear()
 	if _has_village():
-		var names: Array=["Propriedade","Povoado"]
+		var names: Array=REGION_NAMES
 		var xr: float=br.x-10.0
-		tab_rects.resize(2)
-		for i in [1,0]:
+		tab_rects.resize(_n_regions())
+		for i in range(_n_regions()-1,-1,-1):
 			var tw2: float=f.get_string_size(str(names[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,11).x
 			var rr: Rect2=Rect2(Vector2(xr-tw2-14.0,tl.y+8.0),Vector2(tw2+14.0,18.0))
 			xr=rr.position.x-6.0
@@ -181,7 +200,7 @@ func _draw() -> void:
 			draw_rect(rr,Kit.GOLD if i==region else Color(0.85,0.72,0.42,0.5),false,1.5 if i==region else 1.0)
 			draw_string(f,rr.position+Vector2(7,13),str(names[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Kit.GOLD if i==region else Kit.CREAM)
 	# cartucho do título (faixa de madeira com dobras) e barra de escala real (20,6 px = 1 m)
-	var tt: String="Vale do Amieiro" if region==0 else "Povoado"
+	var tt: String=str(REGION_TITLES[clampi(region,0,3)])
 	var tw: float=f.get_string_size(tt,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
 	var rb: Rect2=Rect2(tl+Vector2(10,8),Vector2(tw+22,20))
 	draw_colored_polygon(PackedVector2Array([rb.position+Vector2(-8,4),rb.position+Vector2(0,4),rb.position+Vector2(0,20),rb.position+Vector2(-8,20),rb.position+Vector2(-3,12)]),Color("#4a3622"))
@@ -240,7 +259,9 @@ func _ground() -> Texture2D:
 	var season: int=int(vale.season_shown) if int(vale.season_shown)>=0 else 0
 	var gkey: int=season+region*10
 	if not _gtex.has(gkey):
-		var gname: String="ground_s%d.png" % season if region==0 else "ground2_s%d.png" % season
+		var gname: String="ground%d_s%d.png" % [region+1,season]
+		if not ResourceLoader.exists("res://data/%s" % gname):
+			gname="ground_s%d.png" % season
 		var t=vale._texture(gname)
 		if t==null:
 			return null

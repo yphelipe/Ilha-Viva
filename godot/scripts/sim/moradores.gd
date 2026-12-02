@@ -8,6 +8,7 @@ const AgentAI=preload("res://scripts/sim/agent_ai.gd")
 const Encomendas=preload("res://scripts/sim/encomendas.gd")
 const PATH="res://design/moradores_m07.json"
 const DIALOGOS="res://design/dialogos_m07.json"
+const GRAFO_M17="res://design/grafo_m17.json"
 const NEAR_MIN=5.0     # simulation sub-step (game minutes) near the player
 const FAR_MIN=30.0     # coarse sub-step far from the player (LOD)
 static var _d: Dictionary={}
@@ -18,6 +19,11 @@ static func defs() -> Dictionary:
 		var j=JSON.parse_string(FileAccess.get_file_as_string(PATH))
 		if j is Dictionary:
 			_d=j
+			# M17: o grafo de caminhada vem do atlas (design/grafo_m17.json): nós antigos da região 1 preservados + rede orgânica das regiões 2-4
+			if FileAccess.file_exists(GRAFO_M17):
+				var g=JSON.parse_string(FileAccess.get_file_as_string(GRAFO_M17))
+				if g is Dictionary and g.has("nos") and g.has("arestas"):
+					_d["grafo"]={"nos":g.nos,"arestas":g.arestas}
 	return _d
 
 static func dialogs() -> Dictionary:
@@ -55,7 +61,8 @@ static func ensure(state: Dictionary) -> Dictionary:
 
 ## M16: versão do grafo. v2 = povoado na região 2 (casas/trabalhos movidos). Migração de saves antigos: quem estava em casa reaparece na nova casa; quem estava na rua
 ## segue de onde estava (o grafo antigo é subconjunto do novo); rotas e destinos são recalculados; nada de memória, relações ou conhecimento é tocado.
-const GRAPH_V=2
+const GRAPH_V=3
+const SAFE_PX=70.0      # M17: quem está na rua e longe de qualquer nó do novo grafo (bairro reorganizado) é reposto no nó mais próximo (posição segura)
 static func _migrate_graph(st: Dictionary) -> void:
 	for id in st.res:
 		if not defs().moradores.has(id):
@@ -63,6 +70,10 @@ static func _migrate_graph(st: Dictionary) -> void:
 		var r: Dictionary=st.res[id]
 		if not bool(r.get("on_map",false)):
 			r.pos=node_pos(str(defs().moradores[id].casa))
+		else:
+			var nn: String=nearest_node(r.pos)
+			if node_pos(nn).distance_to(r.pos)>SAFE_PX:
+				r.pos=node_pos(nn)
 		r.dest=""
 		r.path=[]
 		if r.has("servico") and r.servico is Dictionary and not defs().grafo.nos.has(str(r.servico.get("alvo",""))):

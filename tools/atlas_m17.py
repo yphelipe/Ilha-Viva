@@ -342,8 +342,8 @@ def build():
 # --------------------------------------------------------------------------------------------- CIRCULAÇÃO
 def cost_grid(A, existing_discount=True):
     s = A["slope"]
-    c = 1.0 + (np.maximum(s - 6.0, 0.0) / 8.0) ** 2 * 3.0                     # a partir de 4% sobe depressa; 10% já custa 4x
-    c = c + np.where(A["soil"] == 2, 2.0, 0.0)                                # várzea encharcada: evitar
+    c = 1.0 + (np.maximum(s - 9.0, 0.0) / 10.0) ** 2 * 2.0                     # a partir de 4% sobe depressa; 10% já custa 4x
+    c = c + np.where(A["soil"] == 2, 1.5, 0.0)                                # várzea encharcada: evitar
     c = c + np.where(A["flood"], 1.2, 0.0)
     c = c + np.where((A["uso"] == 2) | (A["uso"] == 3), 0.6, 0.0)             # mata fechada custa desmatar
     c = c + np.where(A["water"], 220.0, 0.0)                                   # atravessar água só em ponte/vau (poucas células)
@@ -412,6 +412,15 @@ def road1_nodes(A):
     return ((0.0, float(ys0.mean() * CELL + CELL / 2)) if ys0.size else (0.0, 470.0),
             (REG_W - CELL / 2, float(ys1.mean() * CELL + CELL / 2)) if ys1.size else (1535.0, 400.0))
 
+def footprint_ok(A, p, half_w=88, up=150, down=34):
+    """A construção ocupa de (x±88, y-150) até (x±88, y+34): não pode tocar água, risco de cheia, várzea nem declive forte."""
+    j0, j1 = max(0, int((p[1] - up) / CELL)), min(NY, int((p[1] + down) / CELL) + 1)
+    i0, i1 = max(0, int((p[0] - half_w) / CELL)), min(NX, int((p[0] + half_w) / CELL) + 1)
+    if A["water"][j0:j1, i0:i1].any() or A["flood"][j0:j1, i0:i1].mean() > 0.12:
+        return False
+    jb = max(0, int((p[1] - 40) / CELL)); ja = min(NY, int((p[1] + 6) / CELL) + 1)
+    return float(A["slope"][jb:ja, i0:i1].max()) < 14.0 and not (A["soil"][jb:ja, i0:i1] == 2).any()
+
 def pick_site(A, score, center, radius, minsep, taken):
     """Melhor célula por pontuação dentro do raio, respeitando separação mínima das já tomadas."""
     cj, ci = cell_of(center); r = int(radius / CELL)
@@ -421,7 +430,9 @@ def pick_site(A, score, center, radius, minsep, taken):
             if math.hypot(j - cj, i - ci) * CELL > radius: continue
             p = ((i + 0.5) * CELL, (j + 0.5) * CELL)
             if any(math.hypot(p[0] - t[0], p[1] - t[1]) < minsep for t in taken): continue
-            sc = score[j, i]
+            if not (1600 <= p[0] <= 2960 and 230 <= p[1] <= 735): continue      # lotes dentro da região 2, longe da borda sul
+            if not footprint_ok(A, p): continue
+            sc = score[j, i] - 0.012 * math.hypot(p[0] - center[0], p[1] - center[1])      # prefere o lugar desejado; o terreno só o desloca quando necessário
             if sc > bs: bs, best = sc, p
     return best, bs
 
@@ -452,25 +463,31 @@ def plan_circulation(A):
     lotes = {}
     LOTES_ALVO = [   # (id, arte, centro desejado relativo à praça, raio de busca, separação mínima, função)
         ("venda_helena", "comercio_helena", (0, -78), 40, 150, "comércio e moradia de Helena — de frente para a praça"),
-        ("consultorio_clara", "casa_vizinha", (-300, 40), 70, 180, "atendimento veterinário e moradia de Clara — encosta suave a oeste, longe do barulho"),
-        ("oficina_tobias", "oficina_tobias", (330, 70), 80, 180, "oficina e moradia de Tobias — beira do riacho a leste (água e ruído)"),
-        ("mercado_comunitario", "estabulo", (80, 190), 70, 200, "mercado e abrigo comunitário — chão firme ao sul da praça, a caminho da lagoa"),
+        ("consultorio_clara", "casa_vizinha", (-300, 40), 70, 170, "atendimento veterinário e moradia de Clara — encosta suave a oeste, longe do barulho"),
+        ("oficina_tobias", "oficina_tobias", (330, 70), 80, 170, "oficina e moradia de Tobias — beira do riacho a leste (água e ruído)"),
+        ("mercado_comunitario", "estabulo", (80, 190), 70, 170, "mercado e abrigo comunitário — chão firme ao sul da praça, a caminho da lagoa"),
     ]
     for lid, arte, off, rad, sep, fun in LOTES_ALVO:
         ctr = (praca[0] + off[0], praca[1] + off[1])
         p, s = pick_site(A, sc, ctr, rad, sep, taken)
+        grow = rad
+        while p is None and grow < 420:                      # sem terreno firme no raio ideal: amplia a busca (documentado no relatório)
+            grow *= 1.35
+            p, s = pick_site(A, sc, ctr, grow, sep, taken)
+        if p is None:
+            raise SystemExit("sem sítio válido para o lote " + lid)
         taken.append(p)
         lotes[lid] = {"arte": arte, "pe": [round(p[0], 1), round(p[1], 1)], "aptidao": round(float(s), 2), "funcao": fun}
     # --- redes: arestas por caminho de menor custo (declividade, várzea, mata, água) ---
     edges = []
-    def route(id_, a, b, nivel, funcao, via=None):
+    def route(id_, a, b, nivel, funcao, via=None, existente=False):
         pts = []
         segs = [a] + ([via] if via else []) + [b]
         for p0, p1 in zip(segs, segs[1:]):
             pts += dijkstra(cost, cell_of(p0), cell_of(p1))
         w = smooth_world(rdp(to_world(pts), 2.0))
         w[0] = tuple(segs[0]); w[-1] = tuple(segs[-1])
-        edges.append({"id": id_, "nivel": nivel, "pontos": [[round(x, 1), round(y, 1)] for x, y in w], "funcao": funcao})
+        edges.append({"id": id_, "nivel": nivel, "pontos": [[round(x, 1), round(y, 1)] for x, y in w], "funcao": funcao, "existente": existente})
     # ponte = onde a estrada existente cruza o rio da região 1; junções = ponto da estrada mais próximo de cada porta/portão
     rj, ri = np.nonzero(A["road1"] & (edt(A["river1"]) * CELL < 40.0))
     ponte = ((ri.mean() + 0.5) * CELL, (rj.mean() + 0.5) * CELL) if ri.size else (520.0, 380.0)
@@ -489,7 +506,7 @@ def plan_circulation(A):
         chain.append(("r1_jun_" + nid.split("_", 1)[1], jp))
     chain.append(("r1_leste", east))
     for (n0, p0), (n1, p1) in zip(chain, chain[1:]):
-        route("estrada_" + n0.replace("r1_", "") + "__" + n1.replace("r1_", ""), p0, p1, "A", "estrada principal da propriedade (existente): " + n0 + " → " + n1)
+        route("estrada_" + n0.replace("r1_", "") + "__" + n1.replace("r1_", ""), p0, p1, "A", "estrada principal da propriedade (existente): " + n0 + " → " + n1, existente=True)
     for nid, door, jp in jun:
         route("acesso_" + nid.replace("r1_", ""), jp, door, "C" if nid == "r1_horta_portao" else "B", "acesso da estrada à porta/portão " + nid)
     route("estrada_povoado", east, praca, "A", "continuação da estrada para a praça do povoado, contornando a encosta")
@@ -499,7 +516,7 @@ def plan_circulation(A):
         L["porta"] = [round(door[0], 1), round(door[1], 1)]
         node("porta_" + lid, door, "porta")
     route("rua_helena", praca, tuple(lotes["venda_helena"]["porta"]), "B", "praça → venda de Helena")
-    route("rua_clara", tuple(lotes["venda_helena"]["porta"]), tuple(lotes["consultorio_clara"]["porta"]), "B", "praça → consultório de Clara (curva com a encosta)")
+    route("rua_clara", praca, tuple(lotes["consultorio_clara"]["porta"]), "B", "praça → consultório de Clara (curva com a encosta)")
     route("rua_tobias", praca, tuple(lotes["oficina_tobias"]["porta"]), "B", "praça → oficina de Tobias")
     route("rua_mercado", praca, tuple(lotes["mercado_comunitario"]["porta"]), "B", "praça → mercado comunitário")
     lag_edge = (A["lag_c"][0] - 150, A["lag_c"][1] - 40)
@@ -535,14 +552,16 @@ def plan_circulation(A):
             for k in range(n + 1):
                 t = k / n; p = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
                 j, i = cell_of(p)
-                sl.append(float(A["slope"][j, i]))
+                near_w = A["water"][max(0, j - 2):j + 3, max(0, i - 2):i + 3].any()
+                if not near_w:
+                    sl.append(float(A["slope"][j, i]))          # taludes de margem (vau/ponte) não contam como rampa da via
                 if A["water"][j, i]:
                     wat += 1
                     if not crossings or math.hypot(crossings[-1][0] - p[0], crossings[-1][1] - p[1]) > 24: crossings.append([round(p[0]), round(p[1])])
             L += math.hypot(b[0] - a[0], b[1] - a[1])
         e["comprimento_px"] = round(L, 1); e["comprimento_m"] = round(L / PXM, 1)
         e["largura_px"] = NIVEIS[e["nivel"]]["largura_px"]; e["material"] = NIVEIS[e["nivel"]]["material"]
-        e["declividade_media_pct"] = round(float(np.mean(sl)), 2); e["declividade_max_pct"] = round(float(np.max(sl)), 2)
+        e["declividade_media_pct"] = round(float(np.mean(sl)) if sl else 0.0, 2); e["declividade_max_pct"] = round(float(np.max(sl)) if sl else 0.0, 2)
         e["travessias_agua"] = crossings
         e["tempo_caminhada_min"] = round(L / PXM / 1.5 / 60.0, 2)      # 1,5 m/s (caminhada M16)
         e["de"] = ""; e["para"] = ""

@@ -20,7 +20,7 @@ func _init() -> void:
 	var pv: Dictionary=Layout.povoado()
 	check(not pv.is_empty() and int(pv.tamanho_mundo[0])==3072,"planta do povoado carregada, mundo 3072 px")
 	# todas as portas dos lotes e o poço/lagoa são alcançáveis pelo grafo a partir da casa do jogador
-	for dest in ["venda","v_clara","v_tobias","v_mercado","v_poco","v_lagoa","v_leste"]:
+	for dest in ["venda","v_clara","v_tobias","v_mercado","v_poco","v_lagoa","v_serra_norte","r3_sede_pasto","r3_pedregal","r3_vau","r4_cabana","r4_mirante","r4_ribeirao_vau"]:
 		check(route_len("casa_porta",dest)>0.0,"rota casa do jogador → %s" % dest)
 	# distância e tempo a pé: o povoado é longe o bastante para ser um deslocamento real, mas viável (< 2 h de jogo a 26 px/min)
 	var d_venda: float=route_len("casa_porta","venda")
@@ -44,7 +44,8 @@ func _init() -> void:
 		"clara":{"pos":Vector2(6,470),"act":"em_casa","dest":"","path":[],"on_map":false,"needs":{"energia":0.9,"social":0.5},"know":{},"mem":[],"rel_player":{"value":0,"talks":0,"last_talk_day":-99,"last_gain_day":-99,"hist":[],"used":{}},"rel":{},"trace":[],"lazer_until":-1.0,"lazer_act":"","controlled":false}}}}
 	var st: Dictionary=Mor.ensure(state)
 	check(int(st.v)==Mor.GRAPH_V,"save v1 migrado para v%d" % Mor.GRAPH_V)
-	check(st.res.tobias.pos.is_equal_approx(Mor.node_pos("v_tobias")) and st.res.clara.pos.is_equal_approx(Mor.node_pos("v_clara")),"quem estava em casa reaparece na casa nova do povoado")
+	check(st.res.tobias.pos.is_equal_approx(Mor.node_pos("v_tobias")),"quem estava em casa reaparece na casa nova do povoado")
+	check(not bool(st.res.clara.on_map) and st.res.clara.pos.is_equal_approx(Mor.node_pos("v_clara")),"Clara em casa reaparece no consultório reorganizado")
 	check(st.res.helena.pos.is_equal_approx(Vector2(735,440)) and bool(st.res.helena.on_map),"quem estava na rua continua de onde estava (sem teleporte)")
 	check(str(st.res.helena.dest)=="" and st.res.helena.path.is_empty(),"rota recalculada no novo grafo")
 	check(st.res.helena.know.has("horta_plantada") and st.res.helena.mem.size()==1 and int(st.res.helena.rel_player.value)==5 and int(st.res.helena.rel.tobias)==2,"memória, conhecimento e relações preservados")
@@ -55,6 +56,12 @@ func _init() -> void:
 	Mor.step(state,5.0,world)
 	check(st.res.helena.pos.distance_to(before)<=float(Mor.defs().velocidade_px_min)*5.0+0.01,"migrada anda pelo grafo em velocidade física")
 	check(Mor.validate(state)=="","estado migrado válido: "+Mor.validate(state))
+	# M17: quem estava na rua num ponto que não existe mais no bairro reorganizado é reposto no nó mais próximo (posição segura)
+	var st2: Dictionary={"farm":{"campaign":{}},"moradores":{"v":2,"day":9,"res":{"helena":{"pos":Vector2(3000,200),"act":"passear","dest":"","path":[],"on_map":true,"needs":{"energia":0.5,"social":0.5},"know":{},"mem":[],"rel_player":{"value":0,"talks":0,"last_talk_day":-99,"last_gain_day":-99,"hist":[],"used":{}},"rel":{},"trace":[],"lazer_until":-1.0,"lazer_act":"","controlled":false}}}}
+	Mor.ensure(st2)
+	var hp: Vector2=st2.moradores.res.helena.pos
+	check(Mor.node_pos(Mor.nearest_node(hp)).distance_to(hp)<1.0 or Mor.node_pos(Mor.nearest_node(hp)).distance_to(hp)<=Mor.SAFE_PX,"posição segura após reorganização (%s)" % str(hp))
+	check(hp.distance_to(Vector2(3000,200))>1.0,"morador em ponto que não existe mais foi reposto num nó do novo grafo")
 	# migração idempotente
 	var snap: String=JSON.stringify(st.res.tobias.pos)
 	Mor.ensure(state)

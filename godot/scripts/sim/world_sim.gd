@@ -55,7 +55,7 @@ static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[],opt
 static func tree_positions(sprites: Array) -> Array:
 	var out: Array=[]
 	for e in sprites:
-		if e.has("tree") and float(e.x)<1536.0:       # M16: a grade ecológica/hidrológica é só da região 1; árvores do povoado não sombreiam as células
+		if e.has("tree") and float(e.x)<1536.0 and float(e.y)<784.0:       # M16: a grade ecológica/hidrológica é só da região 1; árvores do povoado não sombreiam as células
 			out.append([float(e.x),float(e.y)])
 	return out
 

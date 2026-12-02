@@ -4,6 +4,7 @@ extends RefCounted
 ## deterministic function of the map (same seed -> same meadow), validated against
 ## buildings, garden, river, trees and the painted ground (grass pixels only).
 const Layout=preload("res://scripts/sim/layout_m15.gd")
+const Atlas=preload("res://scripts/sim/atlas.gd")
 const Climate=preload("res://scripts/sim/climate.gd")
 const SEED=4801
 var vale
@@ -64,13 +65,19 @@ func _free(p: Vector2,margin: float,garden_ok: bool=false) -> bool:
 func setup(v) -> void:
 	vale=v
 	man=JSON.parse_string(FileAccess.get_file_as_string("res://data/world_art.json"))
-	ground_img=vale._texture("ground_s0.png").get_image()
+	ground_img=vale._texture("ground1_s0.png" if ResourceLoader.exists("res://data/ground1_s0.png") else "ground_s0.png").get_image()
 	if float(vale.data.size[0])>1536.0 and ResourceLoader.exists("res://data/ground2_s0.png"):
-		# M16: imagem de consulta do chão = região 1 + região 2 lado a lado (grama/estrada/água para posicionar decoração)
-		var g2: Image=(load("res://data/ground2_s0.png") as Texture2D).get_image()
-		var both: Image=Image.create(ground_img.get_width()+g2.get_width(),ground_img.get_height(),false,Image.FORMAT_RGBA8)
+		# M17: imagem de consulta do chão = as 4 regiões em 2x2 (grama/estrada/água para posicionar decoração)
+		var w1: int=ground_img.get_width()
+		var h1: int=ground_img.get_height()
+		var both: Image=Image.create(w1*2,h1*(2 if float(vale.data.size[1])>float(h1)+1.0 else 1),false,Image.FORMAT_RGBA8)
 		both.blit_rect(ground_img,Rect2i(Vector2i.ZERO,ground_img.get_size()),Vector2i.ZERO)
-		both.blit_rect(g2,Rect2i(Vector2i.ZERO,g2.get_size()),Vector2i(ground_img.get_width(),0))
+		for rid in [2,3,4]:
+			var gp: String="res://data/ground%d_s0.png" % rid
+			if ResourceLoader.exists(gp):
+				var gi: Image=(load(gp) as Texture2D).get_image()
+				gi.convert(Image.FORMAT_RGBA8)
+				both.blit_rect(gi,Rect2i(Vector2i.ZERO,gi.get_size()),Vector2i(w1 if (rid==2 or rid==4) else 0,h1 if rid>=3 else 0))
 		ground_img=both
 	for id in vale.rooms:
 		var inflated=Geometry2D.offset_polygon(vale.rooms[id].polygon,16.0)
@@ -99,7 +106,7 @@ func _h(i: int,k: int) -> float:
 	return Climate.hash01(SEED,i,100+k)
 
 func _scatter() -> void:
-	var wk: float=float(vale.data.size[0])/1536.0         # M16: metas por área (o mundo cresceu)
+	var wk: float=minf(float(vale.data.size[0])/1536.0*float(vale.data.size[1])/784.0,2.4)         # M17: metas por área, limitadas (o mundo cresceu 4x; a densidade cai por habitat e orçamento de nós)
 	var plan=[["tuft",int(560.0*wk),7],["flower",int(260.0*wk),11],["fern",int(55.0*wk),13],["bush",int(26.0*wk),17],["rock",int(18.0*wk),19]]
 	var idx=0
 	for entry in plan:
@@ -136,6 +143,8 @@ func _scatter() -> void:
 
 ## M15 regras de vegetação por zona do layout: flores no pasto e no pomar (poucas nas bordas), nada de flor/arbusto/samambaia na horta e no pátio, arbusto/samambaia/pedra só na mata ou em borda de pasto.
 func _zone_allows(kind: String,p: Vector2,r: float) -> bool:
+	if Atlas.available() and Atlas.region_of(p)!=1 and Layout.zone_of(p)!="povoado" and Layout.zone_of(p)!="lagoa_regiao":
+		return _habitat_allows(kind,p,r)
 	var z: String=Layout.zone_of(p)
 	match kind:
 		"flower":
@@ -156,6 +165,24 @@ func _zone_allows(kind: String,p: Vector2,r: float) -> bool:
 			return z=="mata"
 		"rock":
 			return z=="mata" or (z=="pasto" and r<0.3)
+	return true
+
+## M17: regras de vegetação por HABITAT do atlas (regiões 2–4 fora do núcleo do povoado): cada região tem sua própria vegetação, não a mesma receita.
+func _habitat_allows(kind: String,p: Vector2,r: float) -> bool:
+	var h: String=Atlas.habitat_name(p)
+	if Atlas.is_road(p) or Atlas.is_water(p):
+		return false
+	match kind:
+		"tuft":
+			return r<float({"pasto":1.0,"campo":1.0,"clareira":0.9,"varzea":0.8,"mata_borda":0.5,"mata_ampla":0.22,"pedregal":0.3,"montanha":0.25,"margem_umida":0.7}.get(h,0.4))
+		"flower":
+			return r<float({"pasto":0.5,"campo":0.45,"clareira":0.6,"margem_umida":0.35,"varzea":0.15,"mata_borda":0.12}.get(h,0.03))
+		"bush":
+			return r<float({"mata_borda":0.5,"mata_ampla":0.35,"clareira":0.25,"pedregal":0.1,"montanha":0.2,"pasto":0.04}.get(h,0.02))
+		"fern":
+			return h=="mata_ampla" or h=="mata_borda" or (h=="montanha" and r<0.5)
+		"rock":
+			return r<float({"pedregal":0.9,"montanha":0.5,"mata_ampla":0.15,"mata_borda":0.12,"pasto":0.03}.get(h,0.02))
 	return true
 
 func _creek() -> void:

@@ -22,12 +22,12 @@ func _init() -> void:
 	var n_village: int=0
 	for e in data.sprites:
 		if e.has("tree"):
-			if float(e.x)>=1536.0:
-				n_village+=1                  # M16: árvores da região 2 (povoado) não contam como clareira
+			if float(e.x)>=1536.0 or float(e.y)>=784.0:
+				n_village+=1                  # M16/M17: árvores das regiões 2, 3 e 4 não contam como clareira da região 1
 			else:
 				n_tree1+=1
-	check(n_village==int(rep.povoado_arvores) and n_village>=60,"M16: mata da região 2 plantada ao redor do povoado (%d)" % n_village)
-	check(int(data.size[0])==3072,"M16: mundo ampliado para 3072 px")
+	check(n_village==int(rep.povoado_arvores) and n_village>=250,"M17: mata plantada por habitat nas regiões 2-4 (%d)" % n_village)
+	check(int(data.size[0])==3072 and int(data.size[1])==1568,"M17: mundo 2x2 de 3072x1568 px")
 	check(n_tree0-n_tree1==int(rep.arvores) and int(rep.arvores)>=5,"clareiras removem as árvores do pomar e do pasto (%d de %d)" % [int(rep.arvores),n_tree0])
 	check(n_tree1>=80,"a mata continua densa (%d árvores)" % n_tree1)
 	for e in data.sprites:

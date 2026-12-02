@@ -48,6 +48,7 @@ var solo_wear_tex: ImageTexture
 var solo_coarse_tex: ImageTexture
 var ground_sprite: Sprite2D
 var ground2_sprite: Sprite2D
+var ground_extra: Dictionary={}      # M17: id da região (2..4) -> Sprite2D do piso
 var village_doors: Dictionary={}      # M16: porta (ponto de chegada) de cada lote do povoado, em coordenadas do mundo
 var hero: CharacterBody2D
 var rooms: Dictionary = {}
@@ -157,10 +158,17 @@ func _ready() -> void:
 	actors.name = "YSortedWorld"
 	actors.y_sort_enabled = true
 	add_child(actors)
-	ground_sprite = _make_sprite(ground, {"file":"ground_s0.png","x":0,"y":0,"left":0,"top":0}).get_child(0)
-	# M16: região 2 (povoado) à direita da propriedade, mesmo compositor de piso e mesmas estações
-	if float(data.size[0])>1536.0 and ResourceLoader.exists("res://data/ground2_s0.png"):
-		ground2_sprite = _make_sprite(ground, {"file":"ground2_s0.png","x":1536,"y":0,"left":1536,"top":0}).get_child(0)
+	# M17: região 1 usa ground1_* (arte aprovada + trilhas de acesso novas) quando existe; regiões 2, 3 e 4 (povoado, campos baixos, mata alta) em 2x2, mesmo compositor e estações
+	var g1: String="ground1_s0.png" if ResourceLoader.exists("res://data/ground1_s0.png") else "ground_s0.png"
+	ground_sprite = _make_sprite(ground, {"file":g1,"x":0,"y":0,"left":0,"top":0}).get_child(0)
+	for rid in [2,3,4]:
+		var ox: int=1536 if (rid==2 or rid==4) else 0
+		var oy: int=784 if rid>=3 else 0
+		if float(data.size[0])>float(ox)+1.0 and float(data.size[1])>float(oy)+1.0 and ResourceLoader.exists("res://data/ground%d_s0.png" % rid):
+			var gs: Sprite2D=_make_sprite(ground, {"file":"ground%d_s0.png" % rid,"x":ox,"y":oy,"left":ox,"top":oy}).get_child(0)
+			ground_extra[rid]=gs
+			if rid==2:
+				ground2_sprite=gs
 	beds = CropBeds.new()
 	beds.vale = self
 	beds.z_index = -1
@@ -961,13 +969,13 @@ func _refresh_world_visuals(force: bool) -> void:
 	var cal=sim.calendar()
 	if force or cal.season!=season_shown:
 		season_shown=cal.season
-		var tex=_texture("ground_s%d.png" % season_shown)
+		var tex=_texture(("ground1_s%d.png" if ResourceLoader.exists("res://data/ground1_s0.png") else "ground_s%d.png") % season_shown)
 		if tex!=null:
 			ground_sprite.texture=tex
-		if ground2_sprite!=null:
-			var tex2=_texture("ground2_s%d.png" % season_shown)
+		for rid in ground_extra:
+			var tex2=_texture("ground%d_s%d.png" % [rid,season_shown])
 			if tex2!=null:
-				ground2_sprite.texture=tex2
+				(ground_extra[rid] as Sprite2D).texture=tex2
 		if decor!=null:
 			decor.set_season(season_shown)
 		_load_tree_art()
@@ -2180,7 +2188,17 @@ func _video_m16() -> void:
 		guard+=1
 		await get_tree().physics_frame
 	await get_tree().create_timer(1.5).timeout
-	var legs: Array=[["cruz","stroll",""],["r2b","walk",""],["r2b","walk",""],["r2","run",""],["r1","run",""],["leste","run","zoom_out"],["v_r1","walk",""],["v_clara_r","walk",""],["v_clara","walk","pausa"],["v_clara_r","walk",""],["v_praca","walk",""],["venda","walk","pausa"],["v_praca","walk",""],["v_r3","walk",""],["v_tobias_r","walk",""],["v_tobias","walk","pausa"]]
+	var legs0: Array=[["cruz","stroll",""],["r2b","walk",""],["r2","run",""],["r1","run",""],["leste","run","zoom_out"],["v_praca","walk",""],["venda","walk","pausa"],["v_praca","walk",""],["v_clara","walk","pausa"],["v_praca","walk",""],["v_tobias","walk","pausa"],["v_lagoa","walk","pausa"]]
+	# M17: cada trecho segue a ROTA do grafo (ruas orgânicas do atlas), nó a nó, no mesmo modo de marcha
+	var legs: Array=[]
+	var at: String="cruz"
+	for l0 in legs0:
+		var rt: Array=Moradores.route(at,str(l0[0]))
+		for k in range(1,rt.size()):
+			legs.append([str(rt[k]),str(l0[1]),str(l0[2]) if k==rt.size()-1 else ""])
+		if rt.size()<=1:
+			legs.append([str(l0[0]),str(l0[1]),str(l0[2])])
+		at=str(l0[0])
 	var stuck: int=0
 	for leg in legs:
 		var tgt: Vector2=Moradores.node_pos(str(leg[0]))

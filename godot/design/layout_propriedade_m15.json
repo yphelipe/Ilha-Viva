@@ -66,10 +66,10 @@
   "povoado": {
    "nome": "Povoado (região 2)",
    "rect": [
-    1636,
-    290,
-    2980,
-    520
+    1776,
+    286,
+    2384,
+    710
    ],
    "funcao": "serviços de Tobias, Helena e Clara, praça, mercado comunitário",
    "vegetacao": "capim ralo e algumas flores; sem arbustos nem samambaias",
@@ -78,10 +78,10 @@
   "lagoa_regiao": {
    "nome": "Lagoa e margem",
    "rect": [
-    2530,
+    2390,
     520,
-    2800,
-    700
+    2890,
+    760
    ],
    "funcao": "habitat de aves aquáticas, anfíbios e peixes; pesca",
    "vegetacao": "junco e taboa nas margens",
@@ -142,28 +142,56 @@
    "y": 440
   },
   "povoado_praca": {
-   "x": 2096,
-   "y": 410
+   "x": 2204.0,
+   "y": 524.0
   },
   "venda_helena": {
-   "x": 2096,
-   "y": 412
+   "x": 2196.0,
+   "y": 465.0
   },
   "oficina_tobias": {
-   "x": 2426,
-   "y": 412
+   "x": 2356.0,
+   "y": 537.0
   },
   "consultorio_clara": {
-   "x": 1866,
-   "y": 412
+   "x": 1916.0,
+   "y": 577.0
   },
   "mercado": {
-   "x": 2732,
-   "y": 408
+   "x": 2212.0,
+   "y": 649.0
   },
   "lagoa": {
-   "x": 2560,
-   "y": 540
+   "x": 2490.0,
+   "y": 600.0
+  },
+  "r3_sede_pasto": {
+   "x": 900,
+   "y": 1060
+  },
+  "r3_pedregal": {
+   "x": 230,
+   "y": 1400
+  },
+  "r3_vau": {
+   "x": 590,
+   "y": 960
+  },
+  "r4_cabana": {
+   "x": 2330,
+   "y": 1000
+  },
+  "r4_mirante": {
+   "x": 2500,
+   "y": 1230
+  },
+  "r4_ribeirao_vau": {
+   "x": 1700,
+   "y": 1085
+  },
+  "v_serra_norte": {
+   "x": 2210,
+   "y": 70
   }
  },
  "objetos_por_funcao": {
@@ -291,5 +319,6 @@
    "area_max_px2": 160,
    "motivo": "o canto oeste do galinheiro encosta no beiral leste da casa (arte original aprovada); as posições de construções não mudam porque interiores, saves e rotas dependem delas. Pendência: afastar o galinheiro numa migração de layout com migração de save"
   }
- ]
+ ],
+ "atlas": "ce4bd9ec668a8f96"
 }

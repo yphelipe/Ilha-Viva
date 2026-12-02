@@ -12,12 +12,15 @@ static func layout() -> Dictionary:
 			_l=d
 	return _l
 
+const Atlas=preload("res://scripts/sim/atlas.gd")
 const REGION_W=1536.0
+const POVOADO_PATH_M17="res://design/povoado_planta_m17.json"
 const POVOADO_PATH="res://design/povoado_planta_m16.json"
 static var _pv: Dictionary={}
 static func povoado() -> Dictionary:
-	if _pv.is_empty() and FileAccess.file_exists(POVOADO_PATH):
-		var d=JSON.parse_string(FileAccess.get_file_as_string(POVOADO_PATH))
+	if _pv.is_empty():
+		var path: String=POVOADO_PATH_M17 if FileAccess.file_exists(POVOADO_PATH_M17) else POVOADO_PATH
+		var d=JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
 		if d is Dictionary:
 			_pv=d
 	return _pv
@@ -110,6 +113,8 @@ static func _apply_povoado(data: Dictionary) -> int:
 	var pv: Dictionary=povoado()
 	if pv.is_empty():
 		return 0
+	if Atlas.available() and int(pv.get("schema",1))>=2:
+		return _apply_atlas(data)
 	data.size=[int(pv.tamanho_mundo[0]),int(pv.tamanho_mundo[1])]
 	var l: Dictionary=pv.lagoa
 	var pond: Array=[]
@@ -147,6 +152,48 @@ static func _apply_povoado(data: Dictionary) -> int:
 				data.sprites.append(e2)
 				data.solid.append({"x":wp.x,"y":wp.y,"hw":7,"depth":5,"name":"tree"})
 				made+=1
+			cx+=cell
+		cy+=cell
+	return made
+
+## M17: mundo 2x2 pelo atlas. Água das regiões 2–4 vem do contorno do atlas (rios, ribeirão, riacho da serra, lagoa por bacia) e a mata é plantada por HABITAT
+## (mata ampla/borda/montanha densas; campo, pasto, várzea e pedregal quase limpos), longe de ruas, praça, lotes e água. A região 1 não muda.
+const DENS_HAB={"mata_ampla":0.88,"mata_borda":0.5,"montanha":0.28,"clareira":0.10,"pasto":0.03,"campo":0.05,"varzea":0.025,"pedregal":0.05,"quintal":0.0,"margem_umida":0.08,"riacho":0.02,"riacho_largo":0.0,"lagoa":0.0}
+static func _apply_atlas(data: Dictionary) -> int:
+	var sz: Vector2=Atlas.world_size()
+	data.size=[int(sz.x),int(sz.y)]
+	for a in Atlas.meta().agua:
+		data.river_polys.append(a.poligono)
+	var model: Dictionary={}
+	for e in data.sprites:
+		if e.has("tree") and not model.has(int(e.tree)):
+			model[int(e.tree)]=e
+	var made: int=0
+	var cell: float=54.0
+	var cy: float=26.0
+	while cy<sz.y-18.0:
+		var cx: float=26.0
+		while cx<sz.x-18.0:
+			var h1: float=Climate.hash01(2617,int(cx),int(cy)*3+1)
+			var h2: float=Climate.hash01(2617,int(cx)*5+2,int(cy))
+			var h3: float=Climate.hash01(2617,int(cx)+int(cy)*7,9)
+			var wp: Vector2=Vector2(cx+h1*cell*0.8,cy+h2*cell*0.8)
+			if Atlas.region_of(wp)!=1:
+				var dens: float=float(DENS_HAB.get(Atlas.habitat_name(wp),0.05))
+				if dens>0.0 and not Atlas.is_water(wp):
+					var clear: float=Atlas.clearance(wp)
+					var keep: float=0.0 if clear<20.0 else clampf((clear-20.0)/120.0,0.0,1.0)*dens
+					if h3<keep:
+						var ty: int=int(h1*3.0)%3
+						var m: Dictionary=model[ty]
+						var e2: Dictionary=m.duplicate(true)
+						e2.x=wp.x
+						e2.y=wp.y
+						e2.left=wp.x-(float(m.x)-float(m.left))
+						e2.top=wp.y-(float(m.y)-float(m.top))
+						data.sprites.append(e2)
+						data.solid.append({"x":wp.x,"y":wp.y,"hw":7,"depth":5,"name":"tree"})
+						made+=1
 			cx+=cell
 		cy+=cell
 	return made

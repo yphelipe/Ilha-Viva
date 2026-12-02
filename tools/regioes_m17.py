@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""M17 pisos das 4 regiões a partir do atlas (godot/design/atlas_m17.json + atlas_m17_camadas.json): estradas por nível (largura/material), lagoa e cursos d'água por
+contorno do atlas (não elipse), compostos pelo mesmo compositor PixelLab de tiles (paisagem_ground.build) e depois graduados por SOLO (material por unidade pedológica).
+Região 1: preserva a arte aprovada (ground_orig_s*.png) e só PINTA as trilhas novas de acesso (portas/portões e a estrada sul) -> ground1_s*.png.
+Regiões 2, 3, 4 -> ground2/3/4_s*.png. Também grava godot/design/povoado_planta_m17.json (planta local da região 2 lida por Layout/mapa).
+A gradação por solo é código sobre tiles PixelLab (interino): tilesets de solo próprios dependem de gerações PixelLab da categoria paisagem (ver MISSAO_M17).
+Uso: python tools/regioes_m17.py"""
+import json, base64, sys, math
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paisagem_ground as G
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "godot/data"
+DESIGN = ROOT / "godot/design"
+GRASS = (135, 149, 88, 255); PATH = (189, 168, 118, 255); WATER = (83, 127, 131, 255)
+RW, RH = 1536, 784
+REG = {1: (0, 0), 2: (RW, 0), 3: (0, RH), 4: (RW, RH)}
+
+def load_atlas():
+    a = json.loads((DESIGN / "atlas_m17.json").read_text())
+    c = json.loads((DESIGN / "atlas_m17_camadas.json").read_text())
+    nx, ny = c["grade"]
+    L = {k: np.frombuffer(base64.b64decode(c[k]), np.uint8).reshape(ny, nx) for k in ("solo", "uso", "habitat", "agua", "estrada", "cheia")}
+    return a, L
+
+def draw_world(atlas, only_new_r1=True):
+    """Tela do mundo inteiro com estradas e água do atlas (regiões 2–4 completas; região 1 só trilhas novas)."""
+    W, H = atlas["mundo_px"]
+    im = Image.new("RGBA", (W, H), GRASS)
+    d = ImageDraw.Draw(im)
+    def road(pts, w):
+        pts = [tuple(p) for p in pts]
+        for a, b in zip(pts, pts[1:]):
+            d.line([a, b], fill=PATH, width=w)
+        for p in pts:
+            d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=PATH)
+    for ag in atlas["agua"]:
+        d.polygon([tuple(p) for p in ag["poligono"]], fill=WATER)
+    pr = [n for n in atlas["nos"] if n["id"] == "v_praca"][0]
+    d.ellipse([pr["x"] - 64, pr["y"] - 44, pr["x"] + 64, pr["y"] + 44], fill=PATH)
+    for e in atlas["arestas"]:
+        w = {"A": 40, "B": 28, "C": 18}[e["nivel"]]
+        road(e["pontos"], w)
+    # lagoa: cais de madeira é objeto (decoração); aqui só a margem de terra batida (2 px de largura de passagem) até a água
+    return im
+
+def r1_extra_trails(atlas):
+    """Trilhas novas dentro da região 1 (acessos às portas e estrada sul): máscara em coordenadas locais da região 1."""
+    im = Image.new("L", (RW, RH), 0)
+    d = ImageDraw.Draw(im)
+    for e in atlas["arestas"]:
+        if e.get("existente"):
+            continue
+        pts = [tuple(p) for p in e["pontos"]]
+        w = {"A": 40, "B": 28, "C": 18}[e["nivel"]]
+        for a, b in zip(pts, pts[1:]):
+            if a[0] < RW and b[0] < RW and a[1] < RH and b[1] < RH:
+                d.line([a, b], fill=255, width=w)
+        for p in pts:
+            if p[0] < RW and p[1] < RH:
+                d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=255)
+    return np.asarray(im) > 0
+
+# tintas por unidade pedológica (multiplicadores RGB aplicados só onde há grama) — gradação interina sobre os tiles PixelLab
+SOLO_TINT = {1: (0.93, 0.95, 0.88), 2: (0.80, 0.93, 0.93), 3: (1.0, 1.0, 1.0), 4: (1.07, 0.97, 0.86), 5: (1.20, 1.15, 0.90), 6: (0.78, 0.78, 0.76), 7: (0.74, 0.86, 0.72)}
+
+def soil_weights(layer_solo, x0, y0, w, h, cell=8):
+    """Peso suave (0..1) de cada unidade de solo na região: máscara por célula ampliada com bicúbica e desfocada, normalizada."""
+    cx0, cy0 = x0 // cell, y0 // cell
+    sub = layer_solo[cy0:cy0 + h // cell, cx0:cx0 + w // cell]
+    ws = {}
+    for k in SOLO_TINT:
+        m = (sub == k).astype(np.float32) * 255
+        im = Image.fromarray(m.astype(np.uint8)).resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(7))
+        ws[k] = np.asarray(im).astype(np.float32) / 255.0
+    tot = np.maximum(sum(ws.values()), 1e-3)
+    return {k: v / tot for k, v in ws.items()}
+
+def soil_grade(img, region, atlas, L, season):
+    x0, y0 = REG[region]
+    a = np.asarray(img.convert("RGBA")).astype(np.float32) / 255.0
+    rgb = a[..., :3]
+    water = rgb[..., 2] > rgb[..., 0] + 0.05
+    green = (rgb[..., 1] > np.maximum(rgb[..., 0], rgb[..., 2]) + 0.012) & ~water
+    w = soil_weights(L["solo"], x0, y0, RW, RH)
+    mult = np.zeros_like(rgb)
+    for k, t in SOLO_TINT.items():
+        mult += w[k][..., None] * np.array(t, np.float32)
+    # bordas dos solos em blocos de 2 px (pixel art, não borrão): quantiza o multiplicador em 6 níveis por canal
+    mult = np.round(mult * 12.0) / 12.0
+    # pedregal: seixos claros/escuros esparsos onde o peso do solo raso é alto
+    yy, xx = np.mgrid[0:RH, 0:RW]
+    hsh = (((xx // 2) * 73856093) ^ ((yy // 2) * 19349663)) & 0xFFFF
+    peb = (hsh % 997) < (w[6] * 70).astype(np.int32)
+    out = np.where(green[..., None], rgb * mult, rgb)
+    out = np.where((green & peb)[..., None], np.where(((hsh % 2) == 0)[..., None], out * 0.72, np.minimum(out * 1.28, 1.0)), out)
+    a[..., :3] = np.clip(out, 0, 1)
+    return Image.fromarray((a * 255).astype(np.uint8), "RGBA")
+
+def build():
+    atlas, L = load_atlas()
+    world = draw_world(atlas)
+    extra = r1_extra_trails(atlas)
+    for s in range(4):
+        # região 1: arte aprovada + trilhas novas
+        orig_src = DATA / f"ground_orig_s{s}.png"
+        if not orig_src.exists():
+            print("sem ground_orig_s%d.png (rode paisagem_ground.py antes)" % s)
+            continue
+        r1 = Image.open(orig_src).convert("RGBA")
+        arr = np.array(r1)
+        arr[extra] = PATH
+        Image.fromarray(arr, "RGBA").save(DATA / f"ground_orig1_s{s}.png")
+        for rid in (2, 3, 4):
+            x0, y0 = REG[rid]
+            world.crop((x0, y0, x0 + RW, y0 + RH)).save(DATA / f"ground_orig{rid}_s{s}.png")
+    for rid, pref in ((1, "ground1"), (2, "ground2"), (3, "ground3"), (4, "ground4")):
+        G.build(seasons=(0, 1, 2, 3), prefix=pref, keep_regions=(rid == 1))
+    for rid in (2, 3, 4):
+        for s in range(4):
+            p = DATA / f"ground{rid}_s{s}.png"
+            if p.exists():
+                soil_grade(Image.open(p), rid, atlas, L, s).save(p)
+    planta(atlas)
+    grafo(atlas)
+    atualiza_layout(atlas)
+
+def grafo(atlas):
+    """Grafo de caminhada v3 dos moradores/visitantes: nós antigos da região 1 preservados; a rede nova vem das polilinhas do atlas densificadas (a cada <=64 px),
+    portas dos lotes e destinos nomeados. Nós do povoado e das regiões 3/4 em coordenadas de MUNDO."""
+    old = json.loads((DESIGN / "moradores_m07.json").read_text())["grafo"]
+    nodes = {k: v for k, v in old["nos"].items() if not (k.startswith("v_") or k == "venda")}
+    edges = [e for e in old["arestas"] if e[0] in nodes and e[1] in nodes]
+    def add_edge(a, b):
+        if a != b and [a, b] not in edges and [b, a] not in edges:
+            edges.append([a, b])
+    def dens(pts, step=64.0):
+        out = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / step + 0.999))
+            for k in range(1, n + 1):
+                out.append([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n])
+        return out
+    def nearest(p, within):
+        best, bd = None, within
+        for k, v in nodes.items():
+            d = math.hypot(v[0] - p[0], v[1] - p[1])
+            if d < bd: best, bd = k, d
+        return best
+    for e in atlas["arestas"]:
+        if e.get("existente") or e["id"].startswith("acesso_"):
+            continue
+        pts = dens(e["pontos"])
+        prev = None
+        for k, p in enumerate(pts):
+            near = nearest(p, 14.0) if k in (0, len(pts) - 1) else None
+            nid = near or f"{e['id']}:{k}"
+            if nid not in nodes: nodes[nid] = [round(p[0]), round(p[1])]
+            if prev: add_edge(prev, nid)
+            prev = nid
+    for n in atlas["nos"]:
+        if n["tipo"] in ("portao_regiao", "vau", "mirante", "curral", "cabana", "cais", "praca") and not n["id"].startswith("r1_"):
+            nodes[n["id"]] = [round(n["x"]), round(n["y"])]
+            q = nearest([n["x"], n["y"]], 80.0) if False else None
+            best, bd = None, 1e9
+            for k, v in nodes.items():
+                if k == n["id"]: continue
+                d = math.hypot(v[0] - n["x"], v[1] - n["y"])
+                if d < bd: best, bd = k, d
+            if best: add_edge(n["id"], best)
+    SET = 34.0
+    for lid, alias in (("venda_helena", "venda"), ("consultorio_clara", "v_clara"), ("oficina_tobias", "v_tobias"), ("mercado_comunitario", "v_mercado")):
+        pe = atlas["lotes"][lid]["pe"]
+        door = [round(pe[0]), round(pe[1] - SET * 0.5 - 6.0 + 17)]     # porta voltada à rua: base do prédio (pe.y-34) + 23, recuada 17 px da rua
+        nodes[alias] = door
+        best, bd = None, 1e9
+        for k, v in nodes.items():
+            if k == alias or k in ("venda", "v_clara", "v_tobias", "v_mercado"): continue
+            d = math.hypot(v[0] - door[0], v[1] - door[1])
+            if d < bd: best, bd = k, d
+        add_edge(alias, best)
+    pr = [n for n in atlas["nos"] if n["id"] == "v_praca"][0]
+    poco = [round(pr["x"] + 78), round(pr["y"] + 34)]
+    nodes["v_poco"] = poco; add_edge("v_poco", "v_praca")
+    nodes["v_lagoa"] = nodes["v_lagoa_margem"]
+    add_edge("v_lagoa", "v_lagoa_margem")
+    # liga a estrada existente da região 1 ao novo ramo (nó 'leste' ao primeiro nó da estrada do povoado)
+    first = [k for k in nodes if k.startswith("estrada_povoado:")]
+    if first:
+        add_edge("leste", min(first, key=lambda k: math.hypot(nodes[k][0] - nodes['leste'][0], nodes[k][1] - nodes['leste'][1])))
+    # estrada sul: da cruz (pátio/horta) ao ramo da região 3
+    cs = [k for k in nodes if k.startswith("estrada_sul:")]
+    if cs:
+        add_edge("cruz", min(cs, key=lambda k: math.hypot(nodes[k][0] - nodes['cruz'][0], nodes[k][1] - nodes['cruz'][1])))
+    out = {"schema": 3, "nota": "M17: grafo derivado do atlas (nós antigos da região 1 preservados)", "atlas": atlas["hash_camadas"], "nos": nodes, "arestas": edges}
+    (DESIGN / "grafo_m17.json").write_text(json.dumps(out, ensure_ascii=False))
+    print("grafo M17:", len(nodes), "nós,", len(edges), "arestas")
+
+def atualiza_layout(atlas):
+    """Zonas e destinos do layout (design/layout_propriedade_m15.json) das regiões 2-4 passam a vir do atlas (idempotente); região 1 intocada."""
+    p = DESIGN / "layout_propriedade_m15.json"
+    lay = json.loads(p.read_text())
+    L = atlas["lotes"]
+    xs = [l["pe"][0] for l in L.values()]; ys = [l["pe"][1] for l in L.values()]
+    lag = atlas["lagoa"]
+    lag_rect = [lag["centro"][0] - 250, lag["centro"][1] - 120, lag["centro"][0] + 250, lag["centro"][1] + 120]
+    vil = [min(xs) - 140, min(ys) - 190, min(max(xs) + 140, lag_rect[0] - 6), max(ys) + 50]
+    lay["zonas"]["povoado"]["rect"] = [round(v) for v in vil]
+    lay["zonas"]["lagoa_regiao"]["rect"] = [round(v) for v in lag_rect]
+    D = lay["destinos"]
+    pr = [n for n in atlas["nos"] if n["id"] == "v_praca"][0]
+    door = lambda k: [L[k]["pe"][0], L[k]["pe"][1] - 11]
+    D["povoado_praca"] = {"x": pr["x"], "y": pr["y"]}
+    D["venda_helena"] = dict(zip("xy", door("venda_helena")))
+    D["oficina_tobias"] = dict(zip("xy", door("oficina_tobias")))
+    D["consultorio_clara"] = dict(zip("xy", door("consultorio_clara")))
+    D["mercado"] = dict(zip("xy", door("mercado_comunitario")))
+    D["lagoa"] = {"x": [n for n in atlas["nos"] if n["id"] == "v_lagoa_margem"][0]["x"], "y": [n for n in atlas["nos"] if n["id"] == "v_lagoa_margem"][0]["y"]}
+    for nid in ("r3_sede_pasto", "r3_pedregal", "r3_vau", "r4_cabana", "r4_mirante", "r4_ribeirao_vau", "v_serra_norte"):
+        n = [q for q in atlas["nos"] if q["id"] == nid][0]
+        D[nid] = {"x": n["x"], "y": n["y"]}
+    lay["atlas"] = atlas["hash_camadas"]
+    p.write_text(json.dumps(lay, indent=1, ensure_ascii=False))
+
+def planta(atlas):
+    """Planta local da região 2 (coordenadas locais; origem do mundo [1536,0]) — mesmo contrato do M16 + polígono real da lagoa e rede viária do atlas."""
+    praca = [n for n in atlas["nos"] if n["id"] == "v_praca"][0]
+    local = lambda p: [round(p[0] - RW, 1), round(p[1], 1)]
+    ruas = []
+    for e in atlas["arestas"]:
+        if e["id"].startswith(("rua_", "trilha_lagoa", "trilha_serra")):
+            ruas.append({"id": e["id"], "nivel": e["nivel"], "pontos": [local(p) for p in e["pontos"]]})
+    lotes = {}
+    for k, l in atlas["lotes"].items():
+        lotes[k] = {"arte": l["arte"], "pe": local(l["pe"]), "porta": local(l["porta"]), "funcao": l["funcao"], "solo": l.get("solo", ""), "declividade_pct": l.get("declividade_pct", 0)}
+    lag = atlas["lagoa"]
+    lag_poly = None
+    xs0 = lag["centro"][0]
+    # contorno da lagoa = o polígono d'água da região 2 cujo centroide está mais perto do centro da lagoa
+    best = None
+    for ag in atlas["agua"]:
+        if ag["regiao"] == 2:
+            best = ag
+    if best:
+        pts = best["poligono"]
+        lag_poly = [local(p) for p in pts]
+    rx = ry = 0.0
+    if lag_poly:
+        xs = [p[0] for p in lag_poly]; ys = [p[1] for p in lag_poly]
+    est = [e for e in atlas["arestas"] if e["id"] == "estrada_povoado"][0]
+    plan = {"schema": 2, "regiao": "povoado", "origem_mundo": [RW, 0], "tamanho": [RW, RH],
+            "estrada": [local(p) for p in est["pontos"]],
+            "praca": {"centro": local([praca["x"], praca["y"]]), "raio": 62},
+            "ruas": ruas,
+            "lagoa": {"centro": local(lag["centro"]), "rx": 150.0, "ry": 64.0, "area_px2": lag["area_px2"], "nivel_transbordo_m": lag["nivel_transbordo_m"], "poligono": lag_poly},
+            "lotes": lotes,
+            "pocos": [local([praca["x"] + 78, praca["y"] + 34])],
+            "bancos": [local([praca["x"] - 74, praca["y"] + 40]), local([praca["x"] + 10, praca["y"] - 56])],
+            "tamanho_mundo": atlas["mundo_px"], "atlas": atlas["hash_camadas"]}
+    (DESIGN / "povoado_planta_m17.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False))
+    print("planta M17:", len(lotes), "lotes,", len(ruas), "ruas")
+
+if __name__ == "__main__":
+    build()

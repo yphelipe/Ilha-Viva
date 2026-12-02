@@ -1066,8 +1066,9 @@ static func run_planta(world: Node2D,folder: String) -> bool:
 	var zfit: float=minf(vs.x/1536.0,vs.y/784.0)
 	var wsz: Vector2=Vector2(float(world.data.size[0]),float(world.data.size[1]))
 	var zterr: float=minf(vs.x/wsz.x,vs.y/wsz.y)
-	var spots: Dictionary={"territorio":Vector2(wsz.x*0.5,wsz.y*0.5),"geral":Vector2(768,392),"quintal":Vector2(870,420),"povoado":Vector2(2300,400),"povoado_centro":Vector2(2250,390),"horta":Vector2(955,560)}
-	for shot in [["territorio",zterr],["geral",zfit],["quintal",zfit*2.0],["povoado",zfit*1.2],["povoado_centro",zfit*2.4],["horta",zfit*2.0]]:
+	var spots: Dictionary={"territorio":Vector2(wsz.x*0.5,wsz.y*0.5),"geral":Vector2(768,392),"quintal":Vector2(870,420),"povoado":Vector2(2250,520),"povoado_centro":Vector2(2204,500),"horta":Vector2(955,560),
+		"lagoa":Vector2(2560,620),"campos_vau":Vector2(640,960),"campos_sede":Vector2(900,1040),"pedregal":Vector2(260,1380),"mata_cabana":Vector2(2330,1000),"mirante":Vector2(2500,1220),"ribeirao":Vector2(1700,1085)}
+	for shot in [["territorio",zterr],["geral",zfit],["quintal",zfit*2.0],["povoado",zfit*1.2],["povoado_centro",zfit*2.4],["horta",zfit*2.0],["lagoa",zfit*2.2],["campos_vau",zfit*2.2],["campos_sede",zfit*2.2],["pedregal",zfit*2.2],["mata_cabana",zfit*2.2],["mirante",zfit*2.2],["ribeirao",zfit*2.2]]:
 		cam.zoom=Vector2(float(shot[1]),float(shot[1]))
 		world.hero.position=spots[shot[0]]
 		cam.limit_left=-10000
