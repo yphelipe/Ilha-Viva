@@ -100,3 +100,10 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | opossum | fauna | 20 | rejeitado | silhueta ilegível a 21 px; refazer | m15_fauna_opossum_char32_s1501 |
 
 Resumo: candidato 14, integrado 65, pendente 14, rejeitado 2
+
+## Adendo M16 (origem dos ativos novos)
+- **Chão da região 2 (povoado)** `ground2_s0..3`: composto por `tools/povoado_mapa.py` a partir dos tilesets PixelLab de caminho/água/grama já existentes (M13/M14), pelo mesmo compositor e paleta por estação; sem geração nova.
+- **Construções do povoado**: `x_casa_vizinha`, `x_comercio_helena`, `x_oficina_tobias`, `x_estabulo` = candidatas PixelLab da M15 (pasta `art_pixellab/m15/build`), aprovadas na régua (`escala_ativos_m15.json`), reaproveitadas sem regenerar; poço = `x_poco_pedra` (M15).
+- **Cerca viva da horta**: arbustos `bush_N` existentes; árvores do povoado: modelos de árvore PixelLab existentes (3 tipos).
+- **Ícones do mapa do povoado**: miniaturas BOX das construções (`b_v_*`) e chão `ground2_s*` a 1/4 via `tools/mapa_icones.py`.
+- Nenhuma geração PixelLab nesta rodada; reserva de 300 intacta.
