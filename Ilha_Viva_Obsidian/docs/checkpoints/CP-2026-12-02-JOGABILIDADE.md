@@ -8,3 +8,6 @@ Próximo passo: deixar Claude concluir M12; auditar HEAD, evidências, CI e orç
 
 
 Complemento de pesquisa: [[../PESQUISA_COMPETITIVA_E_SUCESSO_M12]], commit 59ee4b0. Objetivo de relevância no gênero, fontes públicas, riscos de abandono, propostas de progressão, validação de diversão e qualidade Android. Reconciliar GDD e índice na próxima missão; não interpretar dados de Steam como previsão de Android ou comprometer lançamento PC.
+
+
+Complemento: [[../ESTRATEGIA_LANCAMENTO_E_CENARIOS]], commit 2b80c79. Pesquisa pública de 02/12/2026, cenários comerciais e técnicos, alternativas de monetização não aprovadas, gates Play Store e plano de testes. Priorizar e integrar na próxima missão após auditoria, sem modificar execução atual.
