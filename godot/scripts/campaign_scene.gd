@@ -226,6 +226,7 @@ func actions_here() -> Array:
 		return out
 	for rid in vale.residents_near(p,38.0):
 		out.append({"label":"Conversar com %s" % str(vale.resident_name(rid)),"kind":"talk","rid":rid})
+		out.append({"label":vale.resident_service_label(rid),"kind":"service","rid":rid})
 	if p.distance_to(delivery_pos)<42:
 		out.append({"label":"Receber entrega" if not c.delivered.is_empty() else "Caixa vazia","kind":"collect_delivered"})
 	if vale.active_room=="galinheiro" or p.distance_to(door_mid)<40:
@@ -283,6 +284,9 @@ func perform(a: Dictionary) -> void:
 		return
 	if str(a.kind)=="talk":
 		vale.talk_to(str(a.rid))
+		return
+	if str(a.kind)=="service":
+		vale.resident_service(str(a.rid))
 		return
 	if str(a.kind) in ["plant","harvest","wood","water","eggs","trough"]:
 		var info: Dictionary=_clip_info(str(a.kind))

@@ -687,6 +687,80 @@
     "talks_min": 1,
     "cooldown": 1
    }
+  },
+  {
+   "id": "h_compras",
+   "res": "helena",
+   "texto": "Aqueles ovos que você trouxe sumiram antes do meio-dia. O pessoal pergunta de onde vêm. Eu digo: do sítio dos Amieiro, de novo.",
+   "peso": 4,
+   "cond": {
+    "memoria": "comprou_do_jogador",
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "h_sumido",
+   "res": "helena",
+   "texto": "Ora, achei que tinha ido embora! Faz dias que você não aparece na venda.",
+   "peso": 5,
+   "cond": {
+    "sumido_min": 7,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "t_obra",
+   "res": "tobias",
+   "texto": "A obra ficou firme. Trabalhar ao lado de quem aprende é o melhor pagamento, mas as moedas também ajudam.",
+   "peso": 5,
+   "cond": {
+    "memoria": "obra_concluida",
+    "talks_min": 1,
+    "cooldown": 8
+   }
+  },
+  {
+   "id": "t_contratado",
+   "res": "tobias",
+   "texto": "Combinado é combinado: enquanto houver luz, eu estou na sua obra.",
+   "peso": 3,
+   "cond": {
+    "memoria": "contratado",
+    "talks_min": 1,
+    "cooldown": 4
+   }
+  },
+  {
+   "id": "t_sumido",
+   "res": "tobias",
+   "texto": "Sumiu. Achei que a madeira tinha te vencido.",
+   "peso": 4,
+   "cond": {
+    "sumido_min": 7,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "c_diag",
+   "res": "clara",
+   "texto": "Sobre a consulta: {diagnostico}",
+   "peso": 6,
+   "cond": {
+    "diagnostico": true,
+    "talks_min": 1,
+    "cooldown": 5
+   }
+  },
+  {
+   "id": "c_sumido",
+   "res": "clara",
+   "texto": "Faz tempo que não nos vemos. Como estão os bichos?",
+   "peso": 4,
+   "cond": {
+    "sumido_min": 7,
+    "cooldown": 10
+   }
   }
  ]
 }

@@ -179,7 +179,8 @@ var habituation: float=0.0         ## 0..1: learned tolerance to the player (har
 
 func _set_state(next: String, duration: float) -> void:
 	if state!=next:
-		AgentAI.trace(decisions,{"t":Time.get_ticks_msec()/1000.0,"from":state,"to":next,"why":_explain(next)})
+		# the explanation text is only built while the F9 inspector is open (no string work per decision on Android)
+		AgentAI.trace(decisions,{"t":Time.get_ticks_msec()/1000.0,"from":state,"to":next,"why":_explain(next) if (world!=null and bool(world.get("inspector_on"))) else ""})
 		if world!=null and world.has_method("animal_sound"):
 			world.animal_sound(kind,position,next)
 		state=next
@@ -232,6 +233,11 @@ func _threat_from() -> Node2D:
 	var heard: bool=player.get("running") and position.distance_to(player.position)<near*2.2
 	if heard or _visible_to(player,near):
 		return player
+	# residents walking by: a smaller, seen-only stimulus (they do not run); habituation to people applies to them too
+	if world!=null and world.has_method("residents_scaring") and kind!="cow":
+		for n in world.residents_scaring(position,near*0.65):
+			if _visible_to(n,near*0.65):
+				return n
 	return null
 
 func _decide() -> void:
@@ -248,7 +254,7 @@ func _decide() -> void:
 	# Prey and livestock: perception first.
 	var threat=_threat_from()
 	if threat!=null:
-		ctx_threat=("o jogador (%s)" % ("correndo" if player.get("running") else "a pé")) if threat==player else str(threat.name)
+		ctx_threat=("o jogador (%s)" % ("correndo" if player.get("running") else "a pé")) if threat==player else ("o morador %s" % str(threat.name) if threat.get("rid")!=null else str(threat.name))
 		if threat==player:
 			habituation=AgentAI.habituate(habituation,false)   # a scare resets most of the tolerance
 		threat_pos=threat.position

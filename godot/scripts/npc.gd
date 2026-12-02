@@ -2,6 +2,7 @@ extends Node2D
 ## M08 resident visual node. Position/activity come from the pure model (sim/moradores.gd); this node only draws: it reuses the animated protagonist bodies
 ## with the resident's own appearance profile and hat (TEMPORARY ART, labelled as such). It smooths toward the model position and animates by travelled distance.
 const Mor=preload("res://scripts/sim/moradores.gd")
+const PlayerScript=preload("res://scripts/player.gd")
 var vale
 var rid: String=""
 var data: Dictionary={}
@@ -99,7 +100,7 @@ func _process(delta: float) -> void:
 		var seq: Array=body.atlas["walk"][dir]
 		var cyc: float=float(seq[0].get("cyc",24.0))
 		phase=fposmod(phase+travel/cyc,1.0)
-		_frame("walk",load("res://scripts/player.gd").frame_at(seq,phase))
+		_frame("walk",PlayerScript.frame_at(seq,phase))
 	else:
 		stop_timer+=delta
 		if stop_timer>0.12:
@@ -118,7 +119,7 @@ func drive(travel: float,ndir: String) -> void:
 	if travel>0.01:
 		var seq: Array=body.atlas["walk"][dir]
 		phase=fposmod(phase+travel/float(seq[0].get("cyc",24.0)),1.0)
-		_frame("walk",load("res://scripts/player.gd").frame_at(seq,phase))
+		_frame("walk",PlayerScript.frame_at(seq,phase))
 	else:
 		_frame("idle",0)
 

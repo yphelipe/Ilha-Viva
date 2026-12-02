@@ -177,6 +177,12 @@ static func _perceive(r: Dictionary,world: Dictionary) -> void:
 	if not r.on_map:
 		return
 	var radius: float=float(defs().percepcao_px)
+	var truths: Array=world.get("fatos",[])
+	for f in r.know.keys():
+		# a fact the resident believes but that is no longer true is revised only when they SEE the place again (no omniscience either way)
+		if not f in truths and defs().fatos.has(f) and node_pos(str(defs().fatos[f].ancora)).distance_to(r.pos)<=radius:
+			r.know.erase(f)
+			_trace(r,world,"revisou","viu que já não é verdade: %s" % str(defs().fatos[f].obs))
 	for f in world.get("fatos",[]):
 		if r.know.has(f) or not defs().fatos.has(f):
 			continue
@@ -219,6 +225,7 @@ static func step(state: Dictionary,dt_min: float,world: Dictionary) -> void:
 	var st: Dictionary=ensure(state)
 	var left: float=dt_min
 	var w: Dictionary=world.duplicate()
+	w["_root"]=state
 	var hour: float=float(world.hour)
 	while left>0.0:
 		# LOD: residents far from the player (and on the map) are integrated in coarse steps; anyone near, or no player given, in fine steps
@@ -229,6 +236,7 @@ static func step(state: Dictionary,dt_min: float,world: Dictionary) -> void:
 				any_near=true
 		var sub: float=minf(left,NEAR_MIN if any_near else FAR_MIN)
 		w.hour=hour
+		w["abs"]=float(w.day)*1440.0+hour*60.0
 		for id in st.res:
 			var r: Dictionary=st.res[id]
 			if not bool(r.controlled):
@@ -257,6 +265,13 @@ static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionar
 		act=str(r.lazer_act)
 	elif sched in ["ir_trabalhar","trabalhar","almoco"] and rain>0.85 and float(d.tracos.cautela)>0.6 and sched!="almoco":
 		act="abrigar"    # very cautious people wait out heavy rain indoors (loses a work block, visible in the trace)
+	var sv=r.get("servico")
+	if sv is Dictionary:
+		if sched in ["em_casa","abrigar"] or act=="abrigar" or float(w.get("abs",0.0))>float(sv.ate) or bool(sv.get("feito",false)):
+			_trace(r,w,"servico_fim","%s encerrado (%s)" % [str(sv.tipo),"concluído" if bool(sv.get("feito",false)) else "fim do expediente"])
+			r.erase("servico")
+		else:
+			act=str(sv.tipo)
 	if act!=str(r.act):
 		_trace(r,w,act,"agenda: %s%s" % [sched," (chuva forte)" if act=="abrigar" else ""])
 		r.act=act
@@ -272,6 +287,8 @@ static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionar
 			dest=str(d.casa)
 		"visitar_propriedade","passear","descansar":
 			dest=_leisure_dest(r,d,act,int(w.day))
+		"obra","consulta":
+			dest=str(r.servico.alvo)
 	if dest!="":
 		if act!="em_casa" and not r.on_map:
 			r.on_map=true
@@ -281,6 +298,8 @@ static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionar
 		var arrived: bool=_move(r,dt)
 		if arrived and (act=="em_casa" or act=="abrigar") and dest==str(d.casa):
 			r.on_map=false
+		if arrived and act in ["obra","consulta"]:
+			_service_tick(st,id,r,dt,w)
 	r.needs.energia=clampf(float(r.needs.energia)+(-0.0008 if act in ["trabalhar","ir_trabalhar"] else (0.0012 if act in ["em_casa","descansar","abrigar"] else -0.0002))*dt,0.0,1.0)
 	r.needs.social=clampf(float(r.needs.social)-0.0004*dt*(0.5+float(d.tracos.sociabilidade)),0.0,1.0)
 	_perceive(r,w)
@@ -292,6 +311,9 @@ static func daily(state: Dictionary,day: int) -> void:
 	for id in st.res:
 		var r: Dictionary=st.res[id]
 		r.mem=r.mem.filter(func(m): return AgentAI.strength(m,float(day))>=0.05)
+		var rp: Dictionary=r.rel_player
+		if int(rp.value)>0 and day-int(rp.last_talk_day)>7 and int(rp.talks)>0:
+			rp.value=int(rp.value)-1       # a neglected friendship cools slowly (consequence, never below 0 by neglect alone)
 		r.needs.energia=maxf(float(r.needs.energia),0.6)
 
 # ------------------------------------------------------------------ world facts from the live state
@@ -318,7 +340,7 @@ static func world_from_state(state: Dictionary,hour: float,rain_mm: float,temp_c
 	if int(camp.get("flags",{}).get("fox_visits",0))>=1:
 		facts.append("raposa_rondando")
 	var snow: bool=rain_mm>0.0 and temp_c<=0.5
-	var w: Dictionary={"day":int(farm.get("world",{}).get("day",0)),"hour":hour,"rain":rain_mm,"temp":temp_c,"fatos":facts,"clima":"neve" if snow else ("chuva" if rain_mm>0.3 else "seco")}
+	var w: Dictionary={"day":int(farm.get("world",{}).get("day",0)),"month":int(state.get("_month",4)),"hour":hour,"rain":rain_mm,"temp":temp_c,"fatos":facts,"clima":"neve" if snow else ("chuva" if rain_mm>0.3 else "seco")}
 	if player is Vector2:
 		w["player"]=player
 	return w
@@ -332,6 +354,12 @@ static func _eligible(line: Dictionary,r: Dictionary,world: Dictionary) -> bool:
 	if c.has("estacao") and not int(world.get("season",-1)) in c.estacao:
 		return false
 	if c.has("hora") and (float(world.hour)<float(c.hora[0]) or float(world.hour)>=float(c.hora[1])):
+		return false
+	if c.has("memoria") and AgentAI.recall(r.mem,str(c.memoria),float(world.day)).is_empty():
+		return false
+	if c.has("sumido_min") and (int(rp.talks)==0 or int(world.day)-int(rp.last_talk_day)<int(c.sumido_min)):
+		return false
+	if c.has("diagnostico") and not r.has("diagnostico"):
 		return false
 	if c.has("rel_min") and int(rp.value)<int(c.rel_min):
 		return false
@@ -396,6 +424,8 @@ static func talk(state: Dictionary,id: String,world: Dictionary,roll: float) -> 
 	if not pick.is_empty():
 		line_id=str(pick.id)
 		text=str(pick.texto)
+		if text.contains("{diagnostico}"):
+			text=text.replace("{diagnostico}",str(r.get("diagnostico",{}).get("texto","")))
 		if text.contains("{fonte}"):
 			var fact: String=str(pick.cond.sabe[0]) if pick.cond.has("sabe") and not pick.cond.sabe.is_empty() else ""
 			text=text.replace("{fonte}",source_text(r,fact) if fact!="" else "Soube que")
@@ -431,3 +461,152 @@ static func validate(state: Dictionary) -> String:
 		if absi(int(r.rel_player.value))>100:
 			return "relação fora da faixa"
 	return ""
+
+# ------------------------------------------------------------------ professions as services (M08 Opus): real effects on economy and world
+const Campaign=preload("res://scripts/sim/campaign.gd")
+const Progress=preload("res://scripts/sim/progress.gd")
+## tobias: paid help on the current repair (he walks there and works while present: progress happens even when the player is away);
+## clara: paid check-up of the hens (walks to the coop, inspects the real welfare, diagnosis from what she saw); helena: buys produce at her
+## shop with a relationship bonus, within her daily demand (sale goes through the market boundary: C/N accounting intact).
+const SERV={"tobias":{"tipo":"obra","preco":20,"horas":5.0,"ritmo":0.8},"clara":{"tipo":"consulta","preco":8,"horas":3.0}}
+const STRUCT_NODE={"galinheiro":"galinheiro","deposito":"deposito","cerca_horta":"cerca"}
+const HELENA_BUYS=["ovo","conserva_feijao","conserva_cenoura","tomate_seco","feijao","cenoura","tomate","alface"]
+
+static func _at_work(id: String,r: Dictionary,hour: float) -> bool:
+	return r.on_map and scheduled(defs().moradores[id],hour) in ["trabalhar","almoco"] and not r.has("servico")
+
+static func _owned_hens(state: Dictionary) -> int:
+	var n=0
+	for a in state.get("fauna",{}).get("animals",[]):
+		if a.get("kind","")=="hen" and bool(a.get("alive",false)) and str(a.get("owner",""))!="":
+			n+=1
+	return n
+
+## Why the service cannot be done now ("" when it can). Grounded in the real state, never invented.
+static func service_block(state: Dictionary,id: String,world: Dictionary) -> String:
+	var st: Dictionary=ensure(state)
+	var r: Dictionary=st.res[id]
+	var nome: String=str(defs().moradores[id].nome).split(" ")[0]
+	var c: Dictionary=state.farm.campaign
+	if r.has("servico"):
+		return "%s já está cuidando do seu pedido." % nome
+	if not _at_work(id,r,float(world.hour)):
+		return "%s não está trabalhando agora." % nome
+	if id=="tobias":
+		if c.work==null:
+			return "Não há obra em andamento para o Tobias ajudar."
+		if int(c.money)<int(SERV.tobias.preco):
+			return "Faltam moedas (%d)." % int(SERV.tobias.preco)
+	elif id=="clara":
+		if _owned_hens(state)==0:
+			return "Não há animais para a Clara examinar."
+		if int(c.money)<int(SERV.clara.preco):
+			return "Faltam moedas (%d)." % int(SERV.clara.preco)
+	elif id=="helena":
+		if r.pos.distance_to(node_pos("venda"))>70.0:
+			return "Helena não está na venda."
+	return ""
+
+static func request_service(state: Dictionary,id: String,world: Dictionary) -> Dictionary:
+	var why: String=service_block(state,id,world)
+	if why!="" or not SERV.has(id):
+		return {"ok":false,"message":why if why!="" else "Serviço indisponível."}
+	var st: Dictionary=ensure(state)
+	var r: Dictionary=st.res[id]
+	var c: Dictionary=state.farm.campaign
+	var s: Dictionary=SERV[id]
+	c.money=int(c.money)-int(s.preco)
+	c.fin["services"]=int(c.fin.get("services",0))+int(s.preco)
+	var alvo: String=STRUCT_NODE.get(str(c.work.id),"galinheiro") if id=="tobias" else "galinheiro"
+	var abs_now: float=float(world.day)*1440.0+float(world.hour)*60.0
+	r["servico"]={"tipo":str(s.tipo),"alvo":alvo,"ate":abs_now+float(s.horas)*60.0,"feito":false,"pago":int(s.preco),"minutos":0.0}
+	AgentAI.remember(r.mem,"contratado",r.pos,float(world.day),1.0)
+	_trace(r,world,"aceitou","%s pago (%d moedas): vai até %s" % [str(s.tipo),int(s.preco),alvo])
+	return {"ok":true,"message":"%s aceitou (%d moedas) e vai até %s." % [str(defs().moradores[id].nome).split(" ")[0],int(s.preco),alvo]}
+
+static func _service_tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionary) -> void:
+	var state: Dictionary=w.get("_root",{})
+	if state.is_empty():
+		return
+	var sv: Dictionary=r.servico
+	var c: Dictionary=state.farm.campaign
+	if not st.has("eventos"):
+		st["eventos"]=[]
+	if str(sv.tipo)=="obra":
+		if c.work==null:
+			sv.feito=true
+			return
+		var mins: float=dt*float(SERV.tobias.ritmo)
+		sv.minutos=float(sv.minutos)+mins
+		var ev: Array=Campaign.progress_work(state,mins)
+		if c.work==null:
+			sv.feito=true
+			st.eventos.append("Tobias terminou a obra com você.")
+			r.rel_player.value=clampi(int(r.rel_player.value)+1,-100,100)
+			AgentAI.remember(r.mem,"obra_concluida",r.pos,float(w.day),1.5)
+		st.eventos.append_array(ev)
+	elif str(sv.tipo)=="consulta" and not bool(sv.feito):
+		var wf: Dictionary=Campaign.welfare(state)
+		var txt: String
+		if int(wf.n)==0:
+			txt="Não encontrei galinhas no galinheiro. Se foram soltas, recolha-as antes da noite."
+		else:
+			txt="Examinei %d galinha(s): estão %s (alimentação %d%%)." % [int(wf.n),str(wf.label),roundi(float(wf.fed)*100.0)]
+			if not wf.tips.is_empty():
+				txt+=" "+" ".join(wf.tips)
+			else:
+				txt+=" Continue assim: água, grão e porta fechada à noite."
+		if bool(c.flags.get("fox_visits",0)) or int(c.flags.get("fox_visits",0))>0:
+			txt+=" Vi rastros de raposa por perto."
+			r.know["raposa_rondando"]={"dia":int(w.day),"fonte":"obs"}
+		r["diagnostico"]={"dia":int(w.day),"texto":txt}
+		sv.feito=true
+		st.eventos.append("Clara: "+txt)
+		st.eventos.append_array(Progress.award(state,"pecuaria",4,""))
+		r.rel_player.value=clampi(int(r.rel_player.value)+1,-100,100)
+
+## Helena buys at the shop: daily demand per item class, price bonus by relationship, she learns about the farm from the goods themselves.
+static func sell_to_helena(state: Dictionary,world: Dictionary) -> Dictionary:
+	var why: String=service_block(state,"helena",world)
+	if why!="":
+		return {"ok":false,"message":why}
+	var st: Dictionary=ensure(state)
+	var r: Dictionary=st.res.helena
+	var c: Dictionary=state.farm.campaign
+	var day: int=int(world.day)
+	if int(r.get("demanda",{}).get("dia",-1))!=day:
+		r["demanda"]={"dia":day,"ovo":12.0,"kg":6.0}
+	for item in HELENA_BUYS:
+		var have: float=Campaign.qty(c,item)
+		if have<=0.0:
+			continue
+		var key: String="ovo" if item=="ovo" else "kg"
+		var amt: float=minf(have,float(r.demanda[key]))
+		if item=="ovo":
+			amt=floorf(amt)
+		if amt<=0.0:
+			continue
+		var n_tx: int=int(r.get("vendas",0))
+		var res: Dictionary=Campaign.sell(state,item,amt,"helena_%d_%s_%d" % [day,item,n_tx],int(world.get("month",4)))
+		if not res.ok:
+			continue
+		r["vendas"]=n_tx+1
+		r.demanda[key]=float(r.demanda[key])-amt
+		var bonus: int=roundi(float(res.total)*(0.05+0.01*float(clampi(int(r.rel_player.value),0,10))))
+		c.money=int(c.money)+bonus
+		c.fin.income=int(c.fin.income)+bonus
+		c.fin["local"]=int(c.fin.get("local",0))+int(res.total)+bonus
+		var learned: String={"ovo":"tem_galinhas","conserva_feijao":"horta_plantada","conserva_cenoura":"horta_plantada","tomate_seco":"horta_plantada"}.get(item,"primeira_colheita")
+		if not r.know.has(learned):
+			r.know[learned]={"dia":day,"fonte":"jogador"}
+		AgentAI.remember(r.mem,"comprou_do_jogador",r.pos,float(day),1.0)
+		Progress.award(state,"comercio",1+int(res.total)/8,"sold_value",int(res.total))
+		_trace(r,world,"comprou","%.1f %s por %d (+%d pela amizade)" % [amt,item,int(res.total),bonus])
+		return {"ok":true,"message":"Helena comprou %.1f %s: %d moedas (+%d pela amizade)." % [amt,str(Campaign.ITEMS[item].name),int(res.total),bonus],"total":int(res.total)+bonus}
+	return {"ok":false,"message":"Hoje a Helena já comprou o que precisava, ou você não tem nada que ela compre."}
+
+static func pop_events(state: Dictionary) -> Array:
+	var st: Dictionary=ensure(state)
+	var ev: Array=st.get("eventos",[])
+	st["eventos"]=[]
+	return ev

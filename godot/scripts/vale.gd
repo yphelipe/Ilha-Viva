@@ -1027,7 +1027,7 @@ const Moradores=preload("res://scripts/sim/moradores.gd")
 const NpcScript=preload("res://scripts/npc.gd")
 const AgentAI=preload("res://scripts/sim/agent_ai.gd")
 var npcs: Dictionary={}
-var npc_acc: float=0.0
+var npc_acc: float=-1.0
 var inspector: Label=null
 var inspector_on: bool=false
 const Cutscenes=preload("res://scripts/sim/cutscenes.gd")
@@ -1131,17 +1131,37 @@ func resident_world() -> Dictionary:
 	var w: Dictionary=sim.calendar().weather
 	var world: Dictionary=Moradores.world_from_state(sim.state,float(cal.hour)+float(cal.min)/60.0,float(w.rainMm),float(w.tempC),hero.position)
 	world["season"]=int(cal.season)
+	world["month"]=int(cal.month)
 	return world
 
 func _step_residents(delta: float) -> void:
 	if npcs.is_empty():
 		return
-	npc_acc+=delta*time_scale()
-	if npc_acc<2.0:
+	# driven by the SIMULATION clock, not screen time: sleeping, 10x/60x speed and long jumps also advance the residents (coarse LOD steps)
+	var now_abs: float=float(sim.state.farm.world.day)*1440.0+float(sim.state.minute)
+	if npc_acc<0.0 or now_abs<npc_acc:
+		npc_acc=now_abs
 		return
-	var dt: float=npc_acc
-	npc_acc=0.0
-	Moradores.step(sim.state,dt,resident_world())
+	var dt: float=minf(now_abs-npc_acc,3.0*1440.0)
+	if dt<2.0:
+		return
+	var w: Dictionary=resident_world()
+	var start: float=now_abs-dt
+	w.day=int(floor(start/1440.0))
+	w.hour=fposmod(start,1440.0)/60.0
+	Moradores.step(sim.state,dt,w)
+	npc_acc=now_abs
+	for e in Moradores.pop_events(sim.state):
+		_say(str(e))
+
+## Residents an animal at `p` can perceive (visible on the map, within radius). Clara (vet) handles animals calmly and does not scare them.
+func residents_scaring(p: Vector2,radius: float) -> Array:
+	var out: Array=[]
+	for id in npcs:
+		var n: Node2D=npcs[id]
+		if n.visible and id!="clara" and n.position.distance_to(p)<radius:
+			out.append(n)
+	return out
 
 func residents_near(p: Vector2,radius: float) -> Array:
 	var out: Array=[]
@@ -1153,6 +1173,18 @@ func residents_near(p: Vector2,radius: float) -> Array:
 		if r.on_map and not bool(r.controlled) and (npcs[id] as Node2D).position.distance_to(p)<radius:
 			out.append(id)
 	return out
+
+## Service request from the contextual action (Helena buys; Tobias helps on the repair; Clara examines the hens).
+func resident_service(id: String) -> void:
+	var r: Dictionary=Moradores.sell_to_helena(sim.state,resident_world()) if id=="helena" else Moradores.request_service(sim.state,id,resident_world())
+	if r.ok and audio!=null:
+		audio.play_sfx("moeda" if id=="helena" else "ui_confirmar",-3.0)
+	_say(str(r.message))
+	if camps!=null:
+		camps.refresh()
+
+func resident_service_label(id: String) -> String:
+	return {"helena":"Vender à Helena","tobias":"Contratar Tobias para a obra (%d)" % int(Moradores.SERV.tobias.preco),"clara":"Pedir consulta à Clara (%d)" % int(Moradores.SERV.clara.preco)}[id]
 
 func resident_name(id: String) -> String:
 	return str(Moradores.defs().moradores[id].nome)
