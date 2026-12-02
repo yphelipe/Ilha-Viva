@@ -200,7 +200,8 @@ func _solid_box(center: Vector2,size: Vector2) -> void:
 func _objects() -> void:
 	var specs=[["barrel_0",Vector2(878,468),Vector2(12,6)],["bucket_1",Vector2(940,474),Vector2.ZERO],["watering_can",Vector2(888,520),Vector2.ZERO],
 		["crate",Vector2(1150,396),Vector2(14,6)],["scarecrow",Vector2(1010,596),Vector2(6,4)],["wheelbarrow",Vector2(722,452),Vector2(18,6)],
-		["tool_rack",Vector2(1196,336),Vector2(18,5)],["log",Vector2(420,300),Vector2.ZERO],["log",Vector2(1300,540),Vector2.ZERO]]
+		["tool_rack",Vector2(1196,336),Vector2(18,5)],["log",Vector2(420,300),Vector2.ZERO],["log",Vector2(1300,540),Vector2.ZERO],
+		["woodpile",Vector2(690,395),Vector2(20,6)],["haybale",Vector2(1120,335),Vector2(18,6)]]
 	for s in specs:
 		var p=_spot(s[1],10.0)
 		if p==Vector2.INF:

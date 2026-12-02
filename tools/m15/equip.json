@@ -1,0 +1,115 @@
+[
+ {
+  "name": "balde",
+  "group": "equip",
+  "cat": "contingencia",
+  "w": 32,
+  "h": 32,
+  "desc": "a simple galvanized metal pail bucket with a wire handle seen from a slight top-down angle, farm equipment, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1500,
+  "tent": "b"
+ },
+ {
+  "name": "regador",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 32,
+  "h": 32,
+  "desc": "green metal watering can with a long spout and a handle, farm equipment, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1501
+ },
+ {
+  "name": "caixote",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 32,
+  "h": 32,
+  "desc": "wooden slatted crate with a few vegetables inside, farm storage, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1502
+ },
+ {
+  "name": "barril_cisterna",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 32,
+  "h": 40,
+  "desc": "large oak rain barrel with iron hoops full of water, under a drain pipe, farm cistern, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1503
+ },
+ {
+  "name": "espantalho",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 32,
+  "h": 48,
+  "desc": "scarecrow on a wooden cross pole with a straw hat, patched shirt and straw sticking out, farm field decoration, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1504
+ },
+ {
+  "name": "carrinho_mao",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 48,
+  "h": 32,
+  "desc": "wooden wheelbarrow with one iron wheel, farm equipment, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1505
+ },
+ {
+  "name": "rack_ferramentas",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 40,
+  "h": 40,
+  "desc": "wooden tool rack on posts holding a hoe, a rake, a shovel and a scythe, farm equipment, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1506
+ },
+ {
+  "name": "lampiao",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 32,
+  "h": 48,
+  "desc": "iron lantern post with a glowing warm yellow oil lamp, rural lighting, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1507,
+  "tent": "b"
+ },
+ {
+  "name": "lenha_pilha",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 40,
+  "h": 32,
+  "desc": "neat stack of split firewood logs, farm, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1508
+ },
+ {
+  "name": "fardo_feno",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 40,
+  "h": 32,
+  "desc": "two rectangular bales of golden hay tied with twine, farm, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1509
+ },
+ {
+  "name": "tronco_caido",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "w": 48,
+  "h": 32,
+  "desc": "fallen mossy tree log with a cut end, forest, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1510,
+  "tent": "b"
+ }
+]

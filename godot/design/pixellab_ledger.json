@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1749.0,
- "balance_verified_at": "2026-12-02T17:35:03.892660+00:00",
+ "balance_verified": 1737.0,
+ "balance_verified_at": "2026-12-02T18:08:06.179438+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -4122,10 +4122,283 @@
    ],
    "actual": 1.0,
    "balance_after": 1748.0
+  },
+  {
+   "id": "m15_equip_balde_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip balde",
+   "balance_before": 1748.0,
+   "created": "2026-12-02T18:02:08.911813+00:00",
+   "job_id": "m15_equip_balde_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1747.0
+  },
+  {
+   "id": "m15_equip_regador_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip regador",
+   "balance_before": 1747.0,
+   "created": "2026-12-02T18:02:41.324240+00:00",
+   "job_id": "m15_equip_regador_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1746.0
+  },
+  {
+   "id": "m15_equip_caixote_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip caixote",
+   "balance_before": 1746.0,
+   "created": "2026-12-02T18:03:06.567529+00:00",
+   "job_id": "m15_equip_caixote_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1745.0
+  },
+  {
+   "id": "m15_equip_balde_b",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip balde",
+   "balance_before": 1745.0,
+   "created": "2026-12-02T18:03:49.791927+00:00",
+   "job_id": "m15_equip_balde_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1744.0
+  },
+  {
+   "id": "m15_equip_barril_cisterna_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip barril_cisterna",
+   "balance_before": 1744.0,
+   "created": "2026-12-02T18:04:15.073682+00:00",
+   "job_id": "m15_equip_barril_cisterna_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1743.0
+  },
+  {
+   "id": "m15_equip_espantalho_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip espantalho",
+   "balance_before": 1743.0,
+   "created": "2026-12-02T18:04:42.359514+00:00",
+   "job_id": "m15_equip_espantalho_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1742.0
+  },
+  {
+   "id": "m15_equip_carrinho_mao_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip carrinho_mao",
+   "balance_before": 1742.0,
+   "created": "2026-12-02T18:05:13.631417+00:00",
+   "job_id": "m15_equip_carrinho_mao_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1741.0
+  },
+  {
+   "id": "m15_equip_rack_ferramentas_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip rack_ferramentas",
+   "balance_before": 1741.0,
+   "created": "2026-12-02T18:05:40.591654+00:00",
+   "job_id": "m15_equip_rack_ferramentas_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1740.0
+  },
+  {
+   "id": "m15_equip_lampiao_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip lampiao",
+   "balance_before": 1740.0,
+   "created": "2026-12-02T18:06:07.840587+00:00",
+   "job_id": "m15_equip_lampiao_a:http422",
+   "actual": 0.0,
+   "balance_after": 1740.0,
+   "error": "{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\", \"image_size\"], \"msg\": \"Value error, canvas must be square when either side is below 32, got 24x40 \\u2014 use 24x24, or raise the short side to at least 32\", \"input\": {\"width\": 24, \"height\": 40}, \"ctx\": {\"error\": {}}}]}"
+  },
+  {
+   "id": "m15_equip_lenha_pilha_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip lenha_pilha",
+   "balance_before": 1740.0,
+   "created": "2026-12-02T18:06:08.590712+00:00",
+   "job_id": "m15_equip_lenha_pilha_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1739.0
+  },
+  {
+   "id": "m15_equip_fardo_feno_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip fardo_feno",
+   "balance_before": 1739.0,
+   "created": "2026-12-02T18:06:38.633380+00:00",
+   "job_id": "m15_equip_fardo_feno_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1738.0
+  },
+  {
+   "id": "m15_equip_tronco_caido_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip tronco_caido",
+   "balance_before": 1738.0,
+   "created": "2026-12-02T18:07:02.265580+00:00",
+   "job_id": "m15_equip_tronco_caido_a:http422",
+   "actual": 0.0,
+   "balance_after": 1738.0,
+   "error": "{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\", \"image_size\"], \"msg\": \"Value error, canvas must be square when either side is below 32, got 48x24 \\u2014 use 24x24, or raise the short side to at least 32\", \"input\": {\"width\": 48, \"height\": 24}, \"ctx\": {\"error\": {}}}]}"
+  },
+  {
+   "id": "m15_equip_lampiao_b",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip lampiao",
+   "balance_before": 1738.0,
+   "created": "2026-12-02T18:07:17.368212+00:00",
+   "job_id": "m15_equip_lampiao_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1737.0
+  },
+  {
+   "id": "m15_equip_tronco_caido_b",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip tronco_caido",
+   "balance_before": 1737.0,
+   "created": "2026-12-02T18:08:06.179438+00:00",
+   "job_id": "m15_equip_tronco_caido_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1736.0
   }
  ],
  "lot2_authorized": true,
  "lot2_note": "Autorização do usuário (M07 produção do mundo, 2026-12-01): até 80 gerações = construções 16 + animações de ferramentas 24 + paisagem/vegetação/terrenos 40. Tetos, não obrigação. Lote de 400 fechado; reserva de 300 intocável.",
  "lot3_authorized": true,
- "lot3_note": "Autorização do usuário (M09.2, 2026-12-02): até 78 novas gerações = renovação dos 5 animais 40 + aparência de Helena/Tobias/Clara 24 + sono/pesca/natação 14; mais as 29 que sobraram do lote 2 (construções 8, paisagem 21), sem duplicar. Teto combinado 107. Reserva 300 intocável; lote de 400 fechado."
+ "lot3_note": "Autorização do usuário (M09.2, 2026-12-02): até 78 novas gerações = renovação dos 5 animais 40 + aparência de Helena/Tobias/Clara 24 + sono/pesca/natação 14; mais as 29 que sobraram do lote 2 (construções 8, paisagem 21), sem duplicar. Teto combinado 107. Reserva 300 intocável; lote de 400 fechado.",
+ "lot4_authorized": true,
+ "lot4_gate": 1,
+ "lot4_note": "Autorização do usuário (M15, 2026-12-02): até 260 novas gerações, substituindo (sem duplicar) a proposta antiga de 260: fauna 75, paisagem 55, construções+interiores+equipamentos 40, moradores 30, ações 25, interface 15, correções/contingência 20; sublotes 80/100/80 liberados por gate técnico (lot4_gate). Mais as 28 sobras anteriores nas fases lot2/lot3. Reserva 300 intocável."
 }

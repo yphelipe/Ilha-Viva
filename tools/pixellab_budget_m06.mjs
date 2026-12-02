@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export function auditBudget(ledger, request=null){
-  const caps={fauna:650,terrain_flora:350,buildings:250,characters:250,furniture_objects:150,ui:50,tool_animations:24,actions:14,reserve:300};
+  const caps={fauna:650,terrain_flora:350,buildings:250,characters:250,furniture_objects:150,ui:50,tool_animations:24,actions:40,contingencia:20,reserve:300};
   const pilot={fauna:62,buildings:3,furniture_objects:6,characters:51}; // 2026-12-01: usuario autorizou +14 geracoes SO para os dois protagonistas (teto do piloto 106); fauna congelada em 62 // diretriz do usuario 2026-12-01: protagonista no P0; reequilibrio M06 (construcoes/moveis ja gastos 3+3): teto total do piloto continua 100; 2026-12-01 (missao integrada): +16 geracoes SO para personalizacao visual dos protagonistas (categoria characters: 35 + 16 = 51), teto acumulado 122
   const lot1={fauna:225,terrain_flora:75,buildings:60,furniture_objects:40};
   // 2026-12-01 (M07 producao do mundo): usuario autorizou um lote controlado de ate 80 geracoes: construcoes e estados de reforma 16, animacoes das ferramentas 24, paisagem/vegetacao/terrenos 40.
@@ -12,8 +12,13 @@ export function auditBudget(ledger, request=null){
   // 2026-12-02 (M09.2): NOVA autorizacao de 78 geracoes (fauna 40: galinha, galo, coelho, esquilo, cardeal; moradores 24: Helena, Tobias, Clara; sono/pesca/natacao 14).
   // As 29 geracoes que sobraram de construcoes (8) e paisagem (21) continuam na fase lot2 (nao duplicam). Teto combinado M09: 29+78=107. Reserva de 300 e lote de 400 intactos.
   const lot3={fauna:40,characters:24,actions:14};
+  // 2026-12-02 (M15): NOVA autorizacao de ate 260 geracoes (substitui a proposta antiga de 260, sem duplicar): fauna 75, paisagem 55, construcoes+interiores+equipamentos 40
+  // (grupo), moradores 30, acoes 25, interface 15, correcoes e contingencia 20. Sublotes internos 80/100/80 liberados por gate tecnico (ledger.lot4_gate 1..3, cumulativo 80/180/260).
+  // As 28 sobras anteriores continuam nas fases lot2 (paisagem 11) e lot3 (fauna 11, moradores 5, acoes 1); nao somam duas vezes. Reserva de 300 intocavel.
+  const lot4={fauna:75,terrain_flora:55,buildings:40,furniture_objects:40,characters:30,actions:25,ui:15,contingencia:20};
   const errors=[],blocks=[],ids=new Set(),jobs=new Set();
-  const used={pilot:0,lot1:0,lot2:0,lot3:0},byCategory={},byPhase={pilot:{},lot1:{},lot2:{},lot3:{}};
+  const used={pilot:0,lot1:0,lot2:0,lot3:0,lot4:0},byCategory={},byPhase={pilot:{},lot1:{},lot2:{},lot3:{},lot4:{}};
+  const limitOf=ph=>ph==="pilot"?pilot:(ph==="lot2"?lot2:(ph==="lot3"?lot3:(ph==="lot4"?lot4:lot1)));
   let charged=0,pending=0,activePending=0;
   const isNum=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0&&Math.round(n*1000)===n*1000;
   const milli=n=>Math.round(n*1000);
@@ -28,7 +33,7 @@ export function auditBudget(ledger, request=null){
     if(typeof e.id!=="string"||!e.id.trim()||ids.has(e.id))errors.push(prefix+": ID ausente/duplicado");else ids.add(e.id);
     if(e.job_id!=null){if(typeof e.job_id!=="string"||!e.job_id.trim()||jobs.has(e.job_id))errors.push(prefix+": job_id invalido/duplicado");else jobs.add(e.job_id);}
     if(!Object.prototype.hasOwnProperty.call(used,e.phase)){errors.push(prefix+": fase nao liberada");return;}
-    const phase=e.phase,limit=phase==="pilot"?pilot:(phase==="lot2"?lot2:(phase==="lot3"?lot3:lot1));
+    const phase=e.phase,limit=limitOf(phase);
     if(!Object.prototype.hasOwnProperty.call(limit,e.category)){errors.push(prefix+": categoria nao permitida nesta fase");return;}
     if(!["reserved","submitted","settled","cancelled","failed"].includes(e.status)){errors.push(prefix+": status invalido");return;}
     if(["submitted","settled","failed"].includes(e.status)&&!e.job_id)errors.push(prefix+": job_id obrigatorio para chamada enviada");
@@ -46,6 +51,7 @@ export function auditBudget(ledger, request=null){
     byPhase[phase][e.category]=(byPhase[phase][e.category]??0)+amount;
     if(phase==="lot1"&&ledger.pilot_approved!==true)blocks.push(prefix+": lote 1 exige aprovacao visual");
     if(phase==="lot3"&&ledger.lot3_authorized!==true)blocks.push(prefix+": lote M09 (lot3) exige autorizacao registrada no ledger (lot3_authorized)");
+    if(phase==="lot4"&&ledger.lot4_authorized!==true)blocks.push(prefix+": lote M15 (lot4) exige autorizacao registrada no ledger (lot4_authorized)");
     if(phase==="lot2"&&ledger.lot2_authorized!==true)blocks.push(prefix+": lote 2 exige autorizacao registrada no ledger (lot2_authorized)");
   }
   (Array.isArray(ledger.entries)?ledger.entries:[]).forEach((e,i)=>record(e,i));
@@ -54,10 +60,16 @@ export function auditBudget(ledger, request=null){
     record(request,"",true);
   }
   for(const phase of ["pilot","lot1","lot2","lot3"]){
-    const cap=phase==="pilot"?122:(phase==="lot2"?80:(phase==="lot3"?78:400));   // piloto 106 por autorizacao do usuario (2026-12-01); lote 1 segue 400 e fechado
+    const cap=phase==="pilot"?122:(phase==="lot2"?80:(phase==="lot3"?78:(phase==="lot4"?260:400)));   // piloto 106 por autorizacao do usuario (2026-12-01); lote 1 segue 400 e fechado
     if(used[phase]>cap*1000)blocks.push("teto da fase "+phase+" excedido");
-    const limits=phase==="pilot"?pilot:(phase==="lot2"?lot2:(phase==="lot3"?lot3:lot1));
+    const limits=limitOf(phase);
     for(const [k,v] of Object.entries(byPhase[phase]))if(v>limits[k]*1000)blocks.push("teto "+phase+"/"+k+" excedido");
+  }
+  if(used.lot4>0||(request&&request.phase==="lot4")){
+    const gate=Number(ledger.lot4_gate??1),capGate=[80,180,260][Math.min(Math.max(gate,1),3)-1];
+    if(used.lot4>capGate*1000)blocks.push("sublote M15 "+gate+" excedido (cumulativo "+capGate+"); validar tecnica e liberar o proximo gate no ledger");
+    const grp=(byPhase.lot4.buildings??0)+(byPhase.lot4.furniture_objects??0);
+    if(grp>40000)blocks.push("grupo construcoes+interiores+equipamentos do lot4 excede 40");
   }
   for(const [k,v] of Object.entries(byCategory))if(v>caps[k]*1000)blocks.push("teto mensal de "+k+" excedido");
   if(charged+pending>2000000)blocks.push("franquia mensal de 2000 excedida");

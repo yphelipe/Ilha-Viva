@@ -149,6 +149,43 @@ def build():
             c = nxt[st_]; nxt[st_] += 1
             put(f"flower_{st_}_{c}_0", im); put(f"flower_{st_}_{c}_1", im.transpose(Image.FLIP_LEFT_RIGHT)); n += 2
     json.dump({str(k): v for k, v in nxt.items()}, open(DATA / "flora_species.json", "w"))
+    # --- M15: equipamentos PixelLab (grupo equip) substituem os props procedurais: mesmo nome, mesma âncora na base, escala para caber na pegada original
+    EQUIP = {"balde": ["bucket_0", "bucket_1"], "regador": ["watering_can"], "caixote": ["crate"], "barril_cisterna": ["barrel_0", "barrel_1", "barrel_2", "barrel_3"],
+             "espantalho": ["scarecrow"], "carrinho_mao": ["wheelbarrow"], "rack_ferramentas": ["tool_rack"], "lampiao": ["lantern"], "tronco_caido": ["log"]}
+    EXTRA = {"lenha_pilha": ("woodpile", 30), "fardo_feno": ("haybale", 26)}
+    def load_eq(n):
+        p_ = ART.parent / "m15" / "equip" / f"{n}_v1.png"
+        return trim(Image.open(p_).convert("RGBA")) if p_.exists() else None
+    for src, names in EQUIP.items():
+        im = load_eq(src)
+        if im is None: continue
+        for nm in names:
+            old = man["sprites"].get(nm)
+            ow, oh = (old["size"] if old else (im.width, im.height))
+            k = min(ow / im.width, oh / im.height) if nm != "lantern" else min(ow / im.width, oh / im.height)
+            r = im.resize((max(6, round(im.width * k)), max(6, round(im.height * k))), Image.BOX)
+            a_ = np.array(r); a_[..., 3] = np.where(a_[..., 3] >= 128, 255, 0)
+            if nm.startswith("barrel_"):             # nível da água no barril: azul -> madeira escura conforme o nível
+                lv = int(nm.split("_")[1]); a2 = a_.astype(float)
+                for y in range(a2.shape[0]):
+                    for x in range(a2.shape[1]):
+                        if a2[y, x, 3] and a2[y, x, 2] > a2[y, x, 0] + 25:
+                            f = [0.0, 0.35, 0.7, 1.0][lv]
+                            dark = np.array([58, 38, 24.0])
+                            a2[y, x, :3] = dark * (1 - f) + a2[y, x, :3] * f
+                a_ = a2.astype("uint8")
+            r = Image.fromarray(a_, "RGBA")
+            meta = old.get("meta") if old else None
+            put(nm, r, old["anchor"] if False else None)
+            if meta: man["sprites"][nm]["meta"] = meta
+            n += 1
+    for src, (nm, wpx) in EXTRA.items():
+        im = load_eq(src)
+        if im is None: continue
+        k = wpx / im.width
+        r = im.resize((max(6, round(im.width * k)), max(6, round(im.height * k))), Image.BOX)
+        a_ = np.array(r); a_[..., 3] = np.where(a_[..., 3] >= 128, 255, 0)
+        put(nm, Image.fromarray(a_, "RGBA")); n += 1
     # --- tufos, juncos, samambaia, toco (por estação)
     for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
         im = load(src)
