@@ -251,9 +251,10 @@ jobs:
           "$GODOT" --headless --verbose --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Ilha_Viva_M05.apk"
           test -s dist/Ilha_Viva_M05.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Ilha_Viva_M05.apk
-          # M16: orientação horizontal verificada NO APK exportado (AndroidManifest): screenOrientation deve ser sensorLandscape (6) ou landscape (0), nunca sensor/retrato
+          # M16: orientação horizontal verificada NO APK exportado (AndroidManifest): screenOrientation deve ser alguma variante de paisagem (0, 6, 8 ou 11), nunca sensor livre/retrato
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump xmltree --file AndroidManifest.xml dist/Ilha_Viva_M05.apk | tee "$RUNNER_TEMP/manifest.txt" | grep -i "screenOrientation" || true
-          grep -E "screenOrientation.*=\(type 0x1[0-9a-f]\)0x(6|0)$" "$RUNNER_TEMP/manifest.txt"
+          # Godot mapeia orientation=4 para userLandscape (11): paisagem nos dois sentidos (respeita o bloqueio de rotação do sistema). Aceitos: landscape 0, sensorLandscape 6, reverseLandscape 8, userLandscape 11.
+          grep -E "screenOrientation.*=((\(type 0x1[0-9a-f]\)0x(6|0|8|b))|(0|6|8|11))$" "$RUNNER_TEMP/manifest.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: Ilha-Viva-Godot-M05-APK
