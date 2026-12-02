@@ -1,0 +1,383 @@
+{
+ "schema": "m10-catalogo-moradores-v1",
+ "nota": "Registro único de identidade (canônica, autorada). Estado mutável (memória, relações, posição) fica no save, em state.moradores. Idade NÃO é guardada: deriva da data de nascimento e do relógio do jogo (ano 1, 11 de abril é o início da campanha). Itens com status 'proposta' aguardam decisão do usuário e NÃO são implementados: nenhum nome, idade ou sprite de parente/novo morador é definitivo.",
+ "calendario": {
+  "inicio_campanha": {
+   "ano": 1,
+   "mes": 4,
+   "dia": 11
+  },
+  "meses_dias": [
+   31,
+   28,
+   31,
+   30,
+   31,
+   30,
+   31,
+   31,
+   30,
+   31,
+   30,
+   31
+  ]
+ },
+ "estagios_vida": [
+  [
+   0,
+   12,
+   "crianca"
+  ],
+  [
+   13,
+   17,
+   "adolescente"
+  ],
+  [
+   18,
+   29,
+   "jovem_adulto"
+  ],
+  [
+   30,
+   59,
+   "adulto"
+  ],
+  [
+   60,
+   200,
+   "idoso"
+  ]
+ ],
+ "moradores": {
+  "helena": {
+   "nome": "Helena Duarte",
+   "nascimento": {
+    "ano": -46,
+    "mes": 7,
+    "dia": 9,
+    "status": "proposta"
+   },
+   "residencia": {
+    "domicilio": "dom_venda",
+    "no": "leste",
+    "status": "canone"
+   },
+   "profissao": "comerciante (dona da venda do cruzamento)",
+   "competencias": [
+    "comercio",
+    "trato com fornecedores",
+    "conversa"
+   ],
+   "personalidade": {
+    "resumo": "comunicativa, acolhedora, bem-humorada; vigia o bem-estar da vizinhança",
+    "valores": [
+     "comunidade",
+     "trabalho honesto",
+     "mesa farta"
+    ],
+    "defeitos": [
+     "fala demais quando nervosa",
+     "insiste em ajudar sem ser pedida"
+    ]
+   },
+   "historia": "Cresceu atrás do balcão da venda, herdada do pai; conhece o pé-de-meia de cada família do vale e se preocupa com os pequenos produtores que vendem fiado.",
+   "objetivos": [
+    "manter a venda aberta no inverno",
+    "comprar produção local antes dos atacadistas",
+    "ver o vale ganhar uma feira de cruzamento"
+   ],
+   "interesses": [
+    "horta",
+    "galinheiro",
+    "receitas de conserva"
+   ],
+   "relacoes_iniciais": {
+    "tobias": {
+     "afinidade": 0.45,
+     "confianca": 0.55,
+     "conflito": 0.05,
+     "nota": "vizinhos de longa data; ele conserta a porta da venda"
+    },
+    "clara": {
+     "afinidade": 0.5,
+     "confianca": 0.5,
+     "conflito": 0.0,
+     "nota": "Clara faz consultas e compra mantimentos na venda"
+    }
+   },
+   "fisico": {
+    "altura_px": 37,
+    "descricao": "mulher de meia-idade de porte médio, coque escuro baixo, pele morena, avental claro sobre blusa de mangas arregaçadas, saia verde-azulada, botas marrons"
+   },
+   "arte": {
+    "corpo": "moradores_corpos/helena",
+    "status": "candidato sem aceite final",
+    "animacoes": [
+     "andar (4 direções)",
+     "repouso (4 direções)"
+    ],
+    "pendente": [
+     "trabalhar",
+     "atender",
+     "conversar"
+    ]
+   },
+   "voz": "frases curtas e calorosas, perguntas sobre a família, humor leve"
+  },
+  "tobias": {
+   "nome": "Tobias Wren",
+   "nascimento": {
+    "ano": -57,
+    "mes": 2,
+    "dia": 21,
+    "status": "proposta"
+   },
+   "residencia": {
+    "domicilio": "dom_oficina",
+    "no": "leste",
+    "status": "canone"
+   },
+   "profissao": "carpinteiro",
+   "competencias": [
+    "carpintaria",
+    "avaliação de estruturas",
+    "madeira local"
+   ],
+   "personalidade": {
+    "resumo": "reservado, cauteloso, experiente; fala pouco e sempre com precisão",
+    "valores": [
+     "ofício bem-feito",
+     "palavra dada",
+     "privacidade"
+    ],
+    "defeitos": [
+     "demora a confiar",
+     "guarda mágoas em silêncio"
+    ]
+   },
+   "historia": "Aprendeu o ofício com o avô e reformou metade das casas do vale; lembra do imóvel do protagonista em dias melhores e gostaria de passar adiante o que sabe.",
+   "objetivos": [
+    "transmitir o ofício a quem demonstre cuidado",
+    "reformar a antiga propriedade com respeito ao projeto original",
+    "reaproximar-se do filho que saiu do vale"
+   ],
+   "interesses": [
+    "madeira",
+    "ferramentas",
+    "construções antigas"
+   ],
+   "relacoes_iniciais": {
+    "helena": {
+     "afinidade": 0.45,
+     "confianca": 0.55,
+     "conflito": 0.05,
+     "nota": "vizinhos de longa data"
+    },
+    "clara": {
+     "afinidade": 0.3,
+     "confianca": 0.4,
+     "conflito": 0.0,
+     "nota": "respeita o trabalho dela, ainda pouco convívio"
+    }
+   },
+   "fisico": {
+    "altura_px": 37,
+    "descricao": "homem robusto mais velho, barba grisalha curta, chapéu de feltro marrom, camisa xadrez, avental de couro com cinto de ferramentas, calça com suspensórios"
+   },
+   "arte": {
+    "corpo": "moradores_corpos/tobias",
+    "status": "candidato sem aceite final",
+    "animacoes": [
+     "andar (4 direções)",
+     "repouso (4 direções)"
+    ],
+    "pendente": [
+     "trabalhar (serrar/martelar)",
+     "conversar"
+    ]
+   },
+   "voz": "poucas palavras, termos de ofício, ironia seca"
+  },
+  "clara": {
+   "nome": "Clara Whitfield",
+   "nascimento": {
+    "ano": -29,
+    "mes": 10,
+    "dia": 3,
+    "status": "proposta"
+   },
+   "residencia": {
+    "domicilio": "dom_itinerante",
+    "no": "leste",
+    "status": "canone",
+    "nota": "itinerante: dorme onde o trabalho a leva; ponto de apoio no cruzamento (não é a casa de Helena)"
+   },
+   "profissao": "veterinária rural itinerante",
+   "competencias": [
+    "clínica de pequenos e grandes animais",
+    "diagnóstico de campo",
+    "manejo"
+   ],
+   "personalidade": {
+    "resumo": "curiosa, dedicada, observadora; pergunta antes de opinar",
+    "valores": [
+     "bem-estar animal",
+     "ciência prática",
+     "independência"
+    ],
+    "defeitos": [
+     "subestima o próprio cansaço",
+     "impaciente com improviso"
+    ]
+   },
+   "historia": "Estudou longe e escolheu a clínica de campo; chegou ao vale seguindo um surto de verminose em galinheiros e ficou pelas visitas.",
+   "objetivos": [
+    "montar um ponto de atendimento fixo no vale",
+    "documentar a fauna local",
+    "decidir se fica ou segue a rota"
+   ],
+   "interesses": [
+    "animais",
+    "natureza",
+    "plantas medicinais"
+   ],
+   "relacoes_iniciais": {
+    "helena": {
+     "afinidade": 0.5,
+     "confianca": 0.5,
+     "conflito": 0.0,
+     "nota": "compra mantimentos na venda"
+    },
+    "tobias": {
+     "afinidade": 0.3,
+     "confianca": 0.4,
+     "conflito": 0.0,
+     "nota": "pode pedir bancada e baia ao carpinteiro"
+    }
+   },
+   "fisico": {
+    "altura_px": 39,
+    "descricao": "jovem ruiva com rabo-de-cavalo alto, chapéu de palha, colete verde-oliva sobre camisa branca, bolsa de couro de atendimento, jeans arregaçado, botas"
+   },
+   "arte": {
+    "corpo": "moradores_corpos/clara",
+    "status": "candidato sem aceite final",
+    "animacoes": [
+     "andar (4 direções)",
+     "repouso (4 direções)"
+    ],
+    "pendente": [
+     "atender animal",
+     "conversar"
+    ]
+   },
+   "voz": "perguntas curtas, termos técnicos explicados, tom atento"
+  }
+ },
+ "domicilios": {
+  "dom_venda": {
+   "membros": [
+    "helena"
+   ],
+   "status": "canone"
+  },
+  "dom_oficina": {
+   "membros": [
+    "tobias"
+   ],
+   "status": "canone"
+  },
+  "dom_itinerante": {
+   "membros": [
+    "clara"
+   ],
+   "status": "canone"
+  }
+ },
+ "vinculos_familiares": [],
+ "parentes_fora_do_mapa": [],
+ "propostas": {
+  "parentescos": [
+   {
+    "id": "p_helena_familia",
+    "para": "helena",
+    "proposta": "marido e filha jovem adulta (a filha pode morar na venda ou fora do vale)",
+    "status": "aguardando_decisao",
+    "observacao": "sem nomes nem idades até aprovação; entram como parentes fora do mapa antes de qualquer sprite"
+   },
+   {
+    "id": "p_tobias_filho",
+    "para": "tobias",
+    "proposta": "filho adulto que deixou o vale; correspondência e possível visita",
+    "status": "aguardando_decisao"
+   },
+   {
+    "id": "p_clara_pais",
+    "para": "clara",
+    "proposta": "pais em outra região; cartas e uma visita opcional",
+    "status": "aguardando_decisao"
+   }
+  ],
+  "novos_moradores": [
+   {
+    "id": "n_moleiro",
+    "papel": "moleiro/padeiro: transforma a colheita de cereal em farinha e pão",
+    "necessidade_funcional": "processamento de grãos e economia local",
+    "status": "aguardando_decisao"
+   },
+   {
+    "id": "n_pescador",
+    "papel": "pescador ribeirinho: ensina pesca e compra peixe",
+    "necessidade_funcional": "liga a mecânica de pesca ao comércio",
+    "status": "aguardando_decisao"
+   },
+   {
+    "id": "n_carteiro",
+    "papel": "carteiro/tropeiro: traz cartas e encomendas",
+    "necessidade_funcional": "parentes fora do mapa e entregas",
+    "status": "aguardando_decisao"
+   }
+  ],
+  "politicas": [
+   {
+    "id": "pol_envelhecimento",
+    "tema": "envelhecimento",
+    "opcoes": [
+     "sem envelhecimento visual; idade só no catálogo",
+     "envelhecimento lento por ano do jogo, sem morte",
+     "ciclo completo com sucessão"
+    ],
+    "recomendacao": "opção 1 ou 2 preserva o sandbox",
+    "status": "aguardando_decisao"
+   },
+   {
+    "id": "pol_romance_casamento",
+    "tema": "romance e casamento (jogador e moradores)",
+    "opcoes": [
+     "nenhum",
+     "amizades profundas sem casamento",
+     "casamento opcional entre moradores e com o jogador"
+    ],
+    "status": "aguardando_decisao"
+   },
+   {
+    "id": "pol_filhos_sucessao",
+    "tema": "filhos e sucessão",
+    "opcoes": [
+     "nenhum",
+     "crianças como moradores visitantes, sem crescimento",
+     "crescimento por gerações"
+    ],
+    "status": "aguardando_decisao"
+   }
+  ]
+ },
+ "regras": [
+  "Compartilhar nó de entrada NÃO implica morar junto nem parentesco.",
+  "Aniversários usam o relógio do jogo, não o do aparelho.",
+  "Parentes fora do mapa são registrados sem sprite.",
+  "Afinidade, confiança e conflito são dimensões separadas.",
+  "Não deduzir idade pelo sprite."
+ ]
+}

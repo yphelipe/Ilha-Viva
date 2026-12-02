@@ -188,6 +188,51 @@
    "aldeia": true,
    "ancora": "venda",
    "obs": "houve feira no cruzamento"
+  },
+  "aniversario_helena": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "é aniversário da Helena"
+  },
+  "aniversario_tobias": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "é aniversário do Tobias"
+  },
+  "aniversario_clara": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "é aniversário da Clara"
+  },
+  "desentendimento_clara_helena": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "Clara e Helena se desentenderam"
+  },
+  "reconciliacao_clara_helena": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "Clara e Helena fizeram as pazes"
+  },
+  "desentendimento_clara_tobias": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "Clara e Tobias se desentenderam"
+  },
+  "reconciliacao_clara_tobias": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "Clara e Tobias fizeram as pazes"
+  },
+  "desentendimento_helena_tobias": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "Helena e Tobias se desentenderam"
+  },
+  "reconciliacao_helena_tobias": {
+   "aldeia": true,
+   "ancora": "venda",
+   "obs": "Helena e Tobias fizeram as pazes"
   }
  },
  "moradores": {

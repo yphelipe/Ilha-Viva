@@ -3,6 +3,7 @@ extends RefCounted
 ## situated knowledge (observed, heard from another resident, or told by the player), relations, independent resident-to-resident talks and
 ## contextual dialogue. Positions are authoritative here (px, walking along the road graph at `velocidade_px_min`): no teleporting,
 ## no omniscience. State is additive (state.moradores, created lazily; old saves migrate untouched).
+const Social=preload("res://scripts/sim/social.gd")
 const AgentAI=preload("res://scripts/sim/agent_ai.gd")
 const PATH="res://design/moradores_m07.json"
 const DIALOGOS="res://design/dialogos_m07.json"
@@ -325,6 +326,11 @@ static func _village_day(st: Dictionary,day: int) -> void:
 				if a!=b:
 					st.res[a].rel[b]=clampi(int(st.res[a].rel.get(b,0))+1,-100,100)
 		st.log.append({"dia":day,"hora":0.0,"tipo":"evento_aldeia","fato":e[0],"quem":e[1]})
+		if e[1].size()>1:
+			Social.cooperated(st,e[1],day)       # a shared task builds trust (separate from affinity and conflict)
+	for ev in Social.daily(st,day):
+		st.log.append(ev)
+		st["n_social"]=int(st.get("n_social",0))+1
 	# neighbours (same home node) talk at night and share what they know
 	var keys: Array=st.res.keys()
 	keys.sort()
@@ -502,6 +508,9 @@ static func validate(state: Dictionary) -> String:
 		for f in r.know:
 			if not defs().fatos.has(f):
 				return "fato desconhecido %s em %s" % [f,id]
+		var sv: String=Social.validate(state.moradores)
+		if sv!="":
+			return sv
 		if absi(int(r.rel_player.value))>100:
 			return "relação fora da faixa"
 	return ""

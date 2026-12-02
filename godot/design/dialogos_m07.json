@@ -826,6 +826,189 @@
     "talks_min": 1,
     "cooldown": 9
    }
+  },
+  {
+   "id": "h_aniv_propria",
+   "res": "helena",
+   "texto": "Hoje é meu aniversário e passei o dia ouvindo o sino da porta. Não se preocupe, fiz um bolo que dá pra meio vale.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "aniversario_helena"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
+  },
+  {
+   "id": "t_aniv_propria",
+   "res": "tobias",
+   "texto": "Aniversário. Fiz mais um ano e a plaina continua afiada. Isso basta.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "aniversario_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
+  },
+  {
+   "id": "c_aniv_propria",
+   "res": "clara",
+   "texto": "Completei mais um ano na estrada hoje. Ganhei do vale a melhor coisa: ninguém perguntou minha idade.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "aniversario_clara"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
+  },
+  {
+   "id": "h_aniv_tobias",
+   "res": "helena",
+   "texto": "{fonte} é aniversário do Tobias. Ele finge que esquece, mas eu mando um pão de milho e ele finge que não gosta.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "aniversario_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
+  },
+  {
+   "id": "c_aniv_helena",
+   "res": "clara",
+   "texto": "{fonte} é aniversário da Helena. Vou levar um pote de mel; ela nunca aceita pagamento, só visitas.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "aniversario_helena"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
+  },
+  {
+   "id": "t_aniv_clara",
+   "res": "tobias",
+   "texto": "{fonte} é aniversário da Clara. Fiz uma caixa para a bolsa de atendimento dela; couro rasga, madeira dura.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "aniversario_clara"
+    ],
+    "talks_min": 1,
+    "cooldown": 30
+   }
+  },
+  {
+   "id": "h_briga_tobias",
+   "res": "helena",
+   "texto": "{fonte} eu e o Tobias nos desentendemos. Falo demais, ele de menos; no meio disso a gente se perde. Mas passa.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "desentendimento_helena_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 6,
+    "rel_min": 0
+   }
+  },
+  {
+   "id": "t_briga_helena",
+   "res": "tobias",
+   "texto": "{fonte} houve atrito com a Helena. Ela tem razão em metade e eu na outra. Resolvo com uma dobradiça, não com palavra.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "desentendimento_helena_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "c_briga_helena",
+   "res": "clara",
+   "texto": "{fonte} eu e a Helena nos desentendemos por pouca coisa. Sou direta demais quando estou cansada.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "desentendimento_clara_helena"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "c_briga_tobias",
+   "res": "clara",
+   "texto": "{fonte} discuti com o Tobias sobre prazo de obra. Ele tem ritmo próprio; eu preciso aprender a esperar.",
+   "peso": 5,
+   "cond": {
+    "sabe": [
+     "desentendimento_clara_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 6
+   }
+  },
+  {
+   "id": "h_pazes_tobias",
+   "res": "helena",
+   "texto": "{fonte} fiz as pazes com o Tobias. Levei pão e ele consertou a dobradiça sem eu pedir. É o jeito dele de pedir desculpa.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "reconciliacao_helena_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "t_pazes_helena",
+   "res": "tobias",
+   "texto": "{fonte} as coisas se acertaram com a Helena. Bom: balcão torto me tira o sono.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "reconciliacao_helena_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "c_pazes_helena",
+   "res": "clara",
+   "texto": "{fonte} eu e a Helena fizemos as pazes. Ela me deu um pedaço de queijo e o assunto acabou.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "reconciliacao_clara_helena"
+    ],
+    "talks_min": 1,
+    "cooldown": 10
+   }
+  },
+  {
+   "id": "c_pazes_tobias",
+   "res": "clara",
+   "texto": "{fonte} acertei o prazo com o Tobias. Combinamos que ele me avisa antes de começar.",
+   "peso": 6,
+   "cond": {
+    "sabe": [
+     "reconciliacao_clara_tobias"
+    ],
+    "talks_min": 1,
+    "cooldown": 10
+   }
   }
  ]
 }
