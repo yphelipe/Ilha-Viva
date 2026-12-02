@@ -331,3 +331,7 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## Pesquisa competitiva | M12+
 [[docs/PESQUISA_COMPETITIVA_E_SUCESSO_M12]] complementa [[docs/EXPERIENCIA_DO_JOGADOR_E_RETENCAO]] e o checkpoint [[docs/checkpoints/CP-2026-12-02-JOGABILIDADE]]. Fontes verificadas em 02/12/2026, críticas qualitativas, prioridades de produto, critérios de playtest e divulgação. Incorporar à próxima missão após auditoria M12. Sem nova autorização de gastos.
+
+
+## Estratégia de sucesso comercial | M12+
+[[docs/ESTRATEGIA_LANCAMENTO_E_CENARIOS]] complementa pesquisa competitiva, jogabilidade e ambientação; cenários condicionais, riscos, conformidade Google Play e validação de jogadores. Próximo checkpoint da execução somente após auditoria da M12. Nenhuma autorização adicional.
