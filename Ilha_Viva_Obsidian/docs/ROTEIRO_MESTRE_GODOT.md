@@ -66,3 +66,6 @@ Concluído nesta janela: personalização rural (conjuntos, tecidos, chapéus, 2
 
 ## M08 (CP-57)
 Concluído: ferramentas, paisagem, estados de construção, IA/moradores/diálogos, menu/áudio, conservação de alimentos, CI. Próxima ordem: (1) aprovação visual do usuário; (2) restante do lote 2 (cercas/portões/pastagem com nova técnica, margens, interiores); (3) arte e profissões dos moradores (lote E), eventos sazonais; (4) sono/pesca/nado/transporte, penteados femininos/barba, cinco animais; (5) trilha final, inventário e acessibilidade; (6) gate de lançamento (S23, revisão humana). Painel: 59,64%.
+
+## M14 | Identidade visual, estações e experiência (CP-64)
+Concluído: paleta por material e estação (tokens), flora sazonal com 10 espécies PixelLab, mapa ilustrado, controles e acessibilidade, oportunidades v2 (9 geradores), cenas pessoais de Tobias e Clara, pintinhos com a mãe, passos sazonais, vídeo e capturas em `qa/m14/`. Próximos: pastagens e margens com arte (paisagem 11), tipografia própria, mais cenas opcionais, teste físico no S23 e avaliação humana de arte.

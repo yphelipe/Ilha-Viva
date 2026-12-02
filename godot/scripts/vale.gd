@@ -260,6 +260,8 @@ func _ready() -> void:
 				_video_m12.call_deferred()
 			elif arg=="--video-m13":
 				_video_m13.call_deferred()
+			elif arg=="--video-m14":
+				_video_m14.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -670,7 +672,7 @@ func _open_title() -> void:
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14":
 			return true
 	return false
 
@@ -1881,6 +1883,52 @@ func _video_m13() -> void:
 			await get_tree().create_timer(2.0).timeout
 		menu.toggle(false)
 	print("M13_VIDEO_OK")
+	get_tree().quit()
+
+## M14 video: the same yard through the four seasons (real light, ground, flowers, footsteps), the new touch controls (right and left handed), the illustrated map and the diary with opportunities.
+func _video_m14() -> void:
+	Capture._set_time(self,10.0*60.0)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.nights=1
+	title_pending=true
+	_open_title()
+	await get_tree().create_timer(4.0).timeout
+	await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	hero.set_physics_process(false)
+	cam.zoom=Vector2(1.8,1.8)
+	for target in [0,1,2,3]:
+		var guard: int=0
+		while int(sim.calendar().season)!=target and guard<60:
+			Capture._jump_days(self,10)
+			guard+=1
+		Capture._jump_days(self,20)
+		Capture._pause(self,false)
+		Capture._set_time(self,10.5*60.0)
+		hero.position=Vector2(660,436)
+		Capture._place(self,hero.position)
+		await get_tree().create_timer(0.8).timeout
+		await _walk_to(Vector2(900,430),44.0)
+		await get_tree().create_timer(0.6).timeout
+		Capture._set_time(self,18.3*60.0)
+		await _walk_to(Vector2(780,442),44.0,true)
+		await get_tree().create_timer(0.6).timeout
+	var Prefs=load("res://scripts/prefs.gd")
+	Prefs.set_pref("canhoto",true)
+	Prefs.set_pref("escala",1.25)
+	touch.set("action_label","Colher")
+	touch.queue_redraw()
+	await get_tree().create_timer(1.6).timeout
+	Prefs.set_pref("canhoto",false)
+	Prefs.set_pref("escala",1.0)
+	touch.queue_redraw()
+	if camps!=null:
+		menu.toggle(true)
+		for t in ["map","diary"]:
+			menu._tab(t)
+			await get_tree().create_timer(2.0).timeout
+		menu.toggle(false)
+	print("M14_VIDEO_OK")
 	get_tree().quit()
 
 func Fauna_spawn_chick(p: Vector2) -> Dictionary:

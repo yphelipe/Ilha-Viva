@@ -2,7 +2,7 @@
 
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
-Saldo real consultado em `GET /v2/balance`: **1758** gerações restantes de 2000 (ciclo Tier 1).
+Saldo real consultado em `GET /v2/balance`: **1748** gerações restantes de 2000 (ciclo Tier 1).
 Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
@@ -112,13 +112,13 @@ Hashes SHA-256 dos arquivos, IDs de job e custo por pedido: `godot/art_pixellab/
 
 ## Lote 2 (M08, autorizado até 80 gerações; tetos, não obrigação)
 
-Gasto do lote 2: **59 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1758**.
+Gasto do lote 2: **69 de 80**. Lote de 400 fechado; reserva de 300 intocada; saldo real **1748**.
 
 | Categoria | Gasto | Teto |
 |---|---|---|
 | buildings | 16 | 16 |
 | tool_animations | 24 | 24 |
-| terrain_flora | 19 | 40 |
+| terrain_flora | 29 | 40 |
 
 | Pedido | Custo | Status | Observação |
 |---|---|---|---|
@@ -185,13 +185,23 @@ Gasto do lote 2: **59 de 80**. Lote de 400 fechado; reserva de 300 intocada; sal
 | interior_barris_sacas_c | 1 | settled | interior barris_sacas |
 | interior_carroca_feno_c | 1 | settled | interior carroca_feno |
 | interior_banco_balde_c | 1 | settled | interior banco_balde |
+| paisagem_flora_girassol_v1 | 1 | settled | flora M14 girassol |
+| paisagem_flora_tulipa_v1 | 1 | settled | flora M14 tulipa |
+| paisagem_flora_margarida_v1 | 1 | settled | flora M14 margarida |
+| paisagem_flora_papoula_v1 | 1 | settled | flora M14 papoula |
+| paisagem_flora_lavanda_v1 | 1 | settled | flora M14 lavanda |
+| paisagem_flora_aster_v1 | 1 | settled | flora M14 aster |
+| paisagem_flora_abobora_v1 | 1 | settled | flora M14 abobora |
+| paisagem_flora_cogumelos_v1 | 1 | settled | flora M14 cogumelos |
+| paisagem_flora_campanula_v1 | 1 | settled | flora M14 campanula |
+| paisagem_flora_folhas_v1 | 1 | settled | flora M14 folhas |
 
 Técnicas validadas no lote 2: animação v3 por texto (ferramentas, 1 geração/direção a 48 px, 9 quadros); `create-tileset` standard 16 px (1 geração; terreno Wang composto offline); `create-image-pixen` sem fundo para vegetação (1 geração; árvores muito boas, arbustos/pedras exigem prompt e vista 'low top-down' com contorno preto, flores vêm com base de terra e são recortadas); `edit-image-pixen` do exterior original preserva forma e pegada com prompt detalhado (1 geração por estado, 8 estados).
 Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; custo 0); tileset de neve gerado ficou liso e foi substituído por gradação de inverno sobre a composição (1 geração sem uso final); 1ª tentativa de flores/arbusto/pedra rejeitada por estilo (3 gerações).
 
 ## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
 
-Gasto da fase M09: **61 de 78**. Resumo por fase: piloto 122/122, lote 2 59/80, M09 61/78; total geral 242; saldo real 1758; reserva de 300 intocada; lote de 400 fechado.
+Gasto da fase M09: **61 de 78**. Resumo por fase: piloto 122/122, lote 2 69/80, M09 61/78; total geral 252; saldo real 1748; reserva de 300 intocada; lote de 400 fechado.
 
 | Categoria | Gasto | Teto |
 |---|---|---|

@@ -1,22 +1,26 @@
-# Painel de produção vigente | CP-63 (M13)
+# Painel de produção vigente | CP-64 (M14)
 
-Pesos e metodologia IGUAIS aos do CP-61 e CP-62 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Não é aprovação artística nem teste físico.** Histórico: seções abaixo e `PAINEL_PRODUCAO_E_CONCLUSAO.md` (outra metodologia).
+Pesos e metodologia IGUAIS aos do CP-61, CP-62 e CP-63 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Não é aprovação artística nem teste físico.** Histórico: seções abaixo e `PAINEL_PRODUCAO_E_CONCLUSAO.md` (outra metodologia).
 
-| Departamento | Peso | Nota | CP-62 | Contribuição | Evidência / lacuna |
+| Departamento | Peso | Nota | CP-63 | Contribuição | Evidência / lacuna |
 |---|---:|---:|---:|---:|---|
-| Simulação e ecologia | 15 | 78 | 76 | 11.70 | fogão e lenha com carbono contabilizado, oportunidades com consequência real, valeta de drenagem; solo vivo estendido |
-| IA e moradores | 12 | 68 | 67 | 8.16 | oportunidades e memória de decisões, ofícios dos moradores em jogo; 8 propostas ainda pendentes |
-| Arte de personagens e fauna | 10 | 68 | 63 | 6.80 | natação PixelLab (2 corpos, 3 direções), comer/descansar das aves e coelho, pintinhos, ofícios de 3 moradores; coelho/cardeal ainda pouco definidos |
-| Arte de cenário e props | 10 | 60 | 58 | 6.00 | poças e lama em pixel art, mapa a partir do chão real; pastagens, margens e equipamentos ainda sem arte |
+| Simulação e ecologia | 15 | 79 | 78 | 11.85 | oportunidades leem fatos reais (seca, colheita, lenha, feno) e aplicam consequências conservando C/N |
+| IA e moradores | 12 | 70 | 68 | 8.40 | desentendimento/mediação, aniversário, memória de gestos; pintinhos acompanham a mãe; 8 propostas ainda pendentes |
+| Arte de personagens e fauna | 10 | 68 | 68 | 6.80 | sem arte nova de personagem nesta rodada |
+| Arte de cenário e props | 10 | 68 | 60 | 6.80 | paleta por material e estação, 10 espécies de flora PixelLab por estação, comparação das quatro estações; pastagens e margens ainda sem arte |
 | Construções e interiores | 8 | 71 | 71 | 5.68 | sem mudança |
-| Economia e jogabilidade | 8 | 65 | 62 | 5.20 | oportunidades (ovos, leite, canteiro), lenha, valeta; sem grind |
-| Interface | 10 | 75 | 71 | 7.50 | placa do título, inventário com nomes e ícones de ferramentas, mapa artístico, dica contextual; faltam configurações completas e controles Android redesenhados |
-| Áudio e música | 6 | 53 | 53 | 3.18 | sem mudança |
-| Narrativa e cutscenes | 8 | 50 | 50 | 4.00 | sem mudança |
-| QA, build e entrega | 13 | 55 | 53 | 7.15 | 4 suítes novas (fogo, oportunidades, ambiente, audio) no CI; sem S23 |
-| **Total** | 100 | | 63,35 | **65.37%** | |
+| Economia e jogabilidade | 8 | 69 | 65 | 5.52 | nove oportunidades em rotação, alternativas com custo, sem grind |
+| Interface | 10 | 80 | 75 | 8.00 | mapa ilustrado, controles restilizados, canhoto/escala/texto/contraste; falta tipografia própria |
+| Áudio e música | 6 | 55 | 53 | 3.30 | passos de neve e folhas secas; música sem mudança |
+| Narrativa e cutscenes | 8 | 54 | 50 | 4.32 | cenas pessoais de Tobias e Clara por fatos reais |
+| QA, build e entrega | 13 | 57 | 55 | 7.41 | 4 suítes novas (estações, oportunidades v2, prefs, história), vídeo e capturas; sem S23 |
+| **Total** | 100 | | 65,37 | **68.08%** | |
 
-Saldo real PixelLab: 1.758 (ver `ORCAMENTO_PIXELLAB_CONCILIADO_M13.md`). Restante autorizado: fauna 11, moradores 5, ações 1, paisagem 21, construções 0 = 38; reserva 300; lote de 400 fechado; lote de 260 pendente.
+Saldo real PixelLab: 1.748 (ver `ORCAMENTO_PIXELLAB_CONCILIADO_M14.md`). Restante autorizado: fauna 11, moradores 5, ações 1, paisagem 11, construções 0 = 28; reserva 300; lote de 400 fechado; lote de 260 pendente.
+
+---
+## Histórico: CP-63 (M13)
+Painel anterior (65,37%): ver `CHECKPOINT_CONTINUIDADE.md` (CP-63).
 
 ---
 ## Histórico: CP-62 (M12)
