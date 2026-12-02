@@ -20,3 +20,6 @@ Atualização CP-63: execução auditada em d95c274e78662c8d9f8ac3cecd4e59edc001
 
 
 M13 concluída: HEAD confirmado d95c274e78662c8d9f8ac3cecd4e59edc0015265, CP-63, 65,37% estimado, 242 créditos consumidos, saldo publicado 1.758, 38 restantes autorizados (fauna 11, paisagem 21, moradores 5, ações 1, construções 0). Direção sazonal refinada no relatório artístico: primavera máxima riqueza, verão/outono moderados, inverno poucas cores e acentos quentes. Próxima missão M14: cena vertical, paleta, ambiente, UI, animações, oportunidades, narrativa, áudio, QA. Lote 260 segue pendente; CI do HEAD não confirmado (consulta push sem resultados), teste físico pendente. Nenhum runtime ou gasto alterado pelo planejamento.
+
+
+Complemento M14 em andamento: [[../PLANO_MESTRE_EXPANSAO_E_CONTEUDO]], commit f32aa63, auditoria HEAD 9a20083. Expandir produção por habitats e ondas integradas, com shortlist científica e orçamento candidato não autorizado. Ver [[CP-2026-12-02-EXPANSAO]].
