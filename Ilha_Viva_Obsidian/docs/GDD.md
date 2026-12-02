@@ -605,3 +605,7 @@ O usuário delega autonomia à direção de produto e técnica para corrigir, si
 
 ## Diretriz permanente CP-63+ | Paleta de cores mais rica
 [[DIRECAO_ARTISTICA_E_ACABAMENTO]] complementa a linguagem artística M13: maior variedade cromática natural por material, ambiente, estação e luz, com acentos controlados, sem arco-íris ou saturação global. Preservar realismo causal, escala, pixel art e legibilidade. Testar comparativos com ativos existentes antes de gastar créditos; integrar ao catálogo de tokens vigente na próxima missão. 
+
+
+## Direção sazonal M14 | CP-63+
+Primavera com maior diversidade cromática, verão e outono moderados, inverno com poucas cores e contraste acolhedor. [[DIRECAO_ARTISTICA_E_ACABAMENTO]] contém paletas candidatas, não definitivas; validar no motor sem saturação global e sem alterar causalidade ecológica. M14 prioriza beleza do conjunto, jogabilidade e conteúdo da região inicial.
