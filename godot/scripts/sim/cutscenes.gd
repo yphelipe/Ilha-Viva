@@ -21,7 +21,7 @@ const STEP_TYPES={
 	"aparecer":["ator","em"],         # a resident enters the map at a road-graph node (walks from there)
 }
 const EXPRESSIONS={"exclamacao":"!","interrogacao":"?","reticencias":"...","coracao":"♥","suor":"~"}
-const COND_TYPES=["flag","dia","hora","estacao","estrutura","cutscene_vista","habilidade","dinheiro","stat","morador_conhece","relacao_min"]
+const COND_TYPES=["flag","dia","hora","estacao","estrutura","cutscene_vista","habilidade","dinheiro","stat","stat_max","morador_conhece","relacao_min"]
 
 static var _defs: Dictionary={}
 
@@ -101,6 +101,10 @@ static func cond_ok(state: Dictionary,cond: Dictionary,ctx: Dictionary) -> bool:
 			var camp2: Dictionary=state.get("farm",{}).get("campaign",{})
 			var stats: Dictionary=camp2.progress.get("stats",{}) if camp2.get("progress") is Dictionary else {}
 			return int(stats.get(str(cond.nome),0))>=int(cond.get("min",1))
+		"stat_max":
+			var camp3: Dictionary=state.get("farm",{}).get("campaign",{})
+			var stats3: Dictionary=camp3.progress.get("stats",{}) if camp3.get("progress") is Dictionary else {}
+			return int(stats3.get(str(cond.nome),0))<=int(cond.max)
 		"morador_conhece":
 			var mr: Dictionary=state.get("moradores",{}).get("res",{}).get(str(cond.id),{})
 			return mr.get("know",{}).has(str(cond.fato))==bool(cond.get("valor",true))

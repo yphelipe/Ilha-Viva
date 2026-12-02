@@ -215,6 +215,8 @@ func _ready() -> void:
 	if not smoke and not _capture_mode():
 		_setup_audio()
 		_open_title.call_deferred()
+		if "--fluxo" in OS.get_cmdline_user_args():
+			_fluxo_test.call_deferred()
 	apply_appearance()
 	_update_room()
 	if smoke:
@@ -617,7 +619,6 @@ func new_game() -> void:
 		DirAccess.copy_absolute(SAVE_PATH,SAVE_PATH+".bak")
 	sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),_world_opts()))
 	sim.observed=true
-	sim.state.erase("appearance")
 	sim.state.erase("cutscenes")
 	sim.state.erase("moradores")
 	hero.position=Vector2(data.player.x,data.player.y)
@@ -1507,6 +1508,74 @@ func _video_m08() -> void:
 		cutscene.skip=true
 	await get_tree().create_timer(1.0).timeout
 	print("M08_VIDEO_OK")
+	get_tree().quit()
+
+## Self-test of the real player flow (non-capture mode): title -> new game -> creator -> confirm -> automatic arrival cutscene -> control returned.
+## godot --path godot -- --campaign --fluxo   (needs a display: xvfb-run)
+func _fluxo_test() -> void:
+	var fail=func(msg: String):
+		push_error("FLUXO: "+msg)
+		get_tree().quit(60)
+	cutscene_speed=40.0
+	await get_tree().create_timer(1.5).timeout
+	if not title_open or title_node==null:
+		fail.call("menu principal não abriu")
+		return
+	var paused_day: int=sim.day()
+	await get_tree().create_timer(1.0).timeout
+	if sim.day()!=paused_day or int(sim.state.minute)!=int(sim.state.minute):
+		fail.call("o mundo avançou com o menu aberto")
+		return
+	await title_node._begin(true)
+	await get_tree().create_timer(0.3).timeout
+	if title_open or not menu.visible:
+		fail.call("o criador de personagem não abriu depois do novo jogo")
+		return
+	if Appearance.ensure(sim.state).confirmed:
+		fail.call("novo jogo deveria começar com aparência não confirmada")
+		return
+	# the confirm button's behaviour
+	var draft: Dictionary=Appearance.ensure(sim.state).duplicate(true)
+	draft.confirmed=true
+	sim.state.appearance=Appearance.validate(draft).profile
+	apply_appearance()
+	menu.toggle(false)
+	check_auto_cutscene()
+	await get_tree().create_timer(0.5).timeout
+	if cutscene==null or not is_instance_valid(cutscene) or not cutscene.running:
+		fail.call("a cena de chegada não começou depois de confirmar (calendário no dia %d)" % int(sim.state.farm.world.day))
+		return
+	await cutscene.finished
+	if hero.cinematic or hero.frozen or not ui_layer.visible:
+		fail.call("controle/UI não devolvidos")
+		return
+	if Cutscenes.status(sim.state,"chegada_propriedade")!="vista":
+		fail.call("estado da cena não persistido")
+		return
+	# conversation, inspector and save round trip in the real scene
+	var hl: Dictionary=Moradores.ensure(sim.state).res.helena
+	hl.on_map=true
+	hl.pos=hero.position+Vector2(20,0)
+	for id in npcs:
+		npcs[id].call("snap")
+	cutscene_speed=1.0
+	talk_to("helena")
+	await get_tree().create_timer(0.6).timeout
+	if cutscene==null or not is_instance_valid(cutscene) or not cutscene.running:
+		fail.call("a conversa com a moradora não abriu")
+		return
+	cutscene.skip=true
+	await cutscene.finished
+	toggle_inspector()
+	await get_tree().create_timer(0.3).timeout
+	if inspector==null or not inspector.visible or inspector.text.length()<20:
+		fail.call("inspetor de decisões vazio")
+		return
+	var dec=Save.decode(Save.encode(sim.state))
+	if not dec.has("state") or Cutscenes.status(dec.state,"chegada_propriedade")!="vista" or Moradores.validate(dec.state)!="":
+		fail.call("save/load do fluxo falhou")
+		return
+	print("M08_FLUXO_OK")
 	get_tree().quit()
 
 func _video() -> void:

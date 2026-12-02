@@ -25,3 +25,6 @@ Branch `claude/ilha-viva-m04-continuidade-jfymjf`, a partir de fe79754. Autoriza
 
 ## Limites e pendências reais
 Nada foi aprovado pelo usuário; nenhum teste em Android físico; áudio provisório sem revisão; 2 tilesets de pasto reprovados; cercas, portões, pastagem, margens, interiores dos anexos, sono/pesca/nado/transporte, penteados femininos/barba, cinco animais antigos e arte própria dos moradores continuam pendentes; o release do CI falhou duas vezes com HTTP 403 intermitente (testes passaram; passo de publicação agora repete e não bloqueia o APK).
+
+## Autoteste do fluxo real (`--campaign --fluxo`, com display) e defeitos que ele encontrou
+Menu principal → Novo jogo → criador → confirmação → cena de chegada automática → controle devolvido → conversa com moradora → inspetor F9 → save/load (`M08_FLUXO_OK`, também no CI). Em seu primeiro uso achou **dois defeitos que os testes sem cena não pegavam**: (1) "Novo jogo" apagava a aparência e a migração de saves antigos a marcava como confirmada (o criador nunca abriria); (2) a campanha nova começa no **dia 100** do calendário, então as condições `dia ≤ 1` das cenas nunca disparariam no jogo real; as condições passaram a usar progresso (noites dormidas) e o teste de cutscene simula o calendário em 100+.

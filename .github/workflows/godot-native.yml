@@ -103,6 +103,9 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE=1 timeout 300 xvfb-run -a "$GODOT" --path godot --rendering-method gl_compatibility -- --capture-dir="$GITHUB_WORKSPACE/dist/capturas" 2>&1 | tee "$RUNNER_TEMP/capture.log"
           grep -q M04_CAPTURE_OK "$RUNNER_TEMP/capture.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/capture.log"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300 xvfb-run -a "$GODOT" --path godot --rendering-method gl_compatibility -- --campaign --fluxo 2>&1 | tee "$RUNNER_TEMP/fluxo.log"
+          grep -q M08_FLUXO_OK "$RUNNER_TEMP/fluxo.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/fluxo.log"
           python - <<'PY'
           from PIL import Image
           from pathlib import Path

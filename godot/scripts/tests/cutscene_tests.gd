@@ -10,7 +10,7 @@ func check(cond: bool,msg: String) -> void:
 		push_error("FALHA: "+msg)
 
 func _fake_state(day: int=0) -> Dictionary:
-	return {"minute":8*60,"farm":{"world":{"day":day},"campaign":{"money":100,"fin":{"income":0,"rewards":0},"structures":{"galinheiro":{"state":"abandonado"},"deposito":{"state":"reparado"}},"progress":{"xp":{"agricultura":40}}}}}
+	return {"minute":8*60,"farm":{"world":{"day":100+day},"campaign":{"money":100,"fin":{"income":0,"rewards":0},"structures":{"galinheiro":{"state":"abandonado"},"deposito":{"state":"reparado"}},"progress":{"xp":{"agricultura":40},"stats":{"nights":day}}}}}
 
 func _init() -> void:
 	# 1. shipped data is valid; every cutscene is skippable and bounded
@@ -28,7 +28,7 @@ func _init() -> void:
 	Cutscenes.complete(sn,"chegada_propriedade",false)
 	var cn: Dictionary=Cutscenes.ctx_from_state(sn)
 	check(not Cutscenes.eligible(sn,"primeira_colheita_cena",cn),"colheita só depois da primeira colheita")
-	sn.farm.campaign.progress["stats"]={"harvested":1}
+	sn.farm.campaign.progress["stats"]={"harvested":1,"nights":1}
 	check(Cutscenes.eligible(sn,"primeira_colheita_cena",cn) or cn.hour<7.0,"colheita liberada com a estatística (se dentro do horário)")
 	check(not Cutscenes.eligible(sn,"visita_de_helena",cn),"visita de Helena exige que ela saiba da horta")
 	sn["moradores"]={"v":1,"res":{"helena":{"know":{"horta_plantada":{"dia":1,"fonte":"obs"}},"rel_player":{"value":0}}}}
@@ -53,7 +53,7 @@ func _init() -> void:
 	check(Cutscenes.eligible(st,"chegada_propriedade",ctx),"elegível no dia 0")
 	check(Cutscenes.next_auto(st,ctx)=="chegada_propriedade","gatilho automático escolhe a cena de chegada")
 	var late: Dictionary=_fake_state(5)
-	check(not Cutscenes.eligible(late,"chegada_propriedade",Cutscenes.ctx_from_state(late)),"save antigo (dia 5) não dispara a chegada")
+	check(not Cutscenes.eligible(late,"chegada_propriedade",Cutscenes.ctx_from_state(late)),"save antigo (5 noites) não dispara a chegada, mesmo com o calendário em 105")
 	check(Cutscenes.cond_ok(st,{"tipo":"estrutura","id":"deposito","estado":"reparado"},ctx),"condição de estrutura")
 	check(not Cutscenes.cond_ok(st,{"tipo":"estrutura","id":"galinheiro","estado":"reparado"},ctx),"condição de estrutura falsa")
 	check(Cutscenes.cond_ok(st,{"tipo":"hora","min":6.0,"max":10.0},ctx) and not Cutscenes.cond_ok(st,{"tipo":"hora","min":20.0,"max":24.0},ctx),"condição de hora")
