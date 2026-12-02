@@ -19,6 +19,7 @@ on:
       - 'tools/world_art.py'
       - 'tools/paisagem_props.py'
       - 'tools/paisagem_ground.py'
+      - 'tools/povoado_mapa.py'
       - 'tools/mapa_icones.py'
       - 'tools/fauna_m15_sets.py'
       - 'tools/escala_m15.py'
@@ -50,6 +51,7 @@ jobs:
           python tools/world_art.py
           python tools/paisagem_props.py
           python tools/paisagem_ground.py
+          python tools/povoado_mapa.py
           python tools/mapa_icones.py
           python tools/fauna_m15_sets.py
           python tools/interiores_sets.py
@@ -143,6 +145,9 @@ jobs:
           timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/layout_tests.gd 2>&1 | tee "$RUNNER_TEMP/layout.log"
           grep -q M15_LAYOUT_OK "$RUNNER_TEMP/layout.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/layout.log"
+          timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/povoado_tests.gd 2>&1 | tee "$RUNNER_TEMP/povoado.log"
+          grep -q M16_POVOADO_OK "$RUNNER_TEMP/povoado.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/povoado.log"
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/fauna_regional_tests.gd 2>&1 | tee "$RUNNER_TEMP/fauna_regional.log"
           grep -q M15_FAUNA_REGIONAL_OK "$RUNNER_TEMP/fauna_regional.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/fauna_regional.log"

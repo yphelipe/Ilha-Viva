@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "nota": "Comunidade inicial do Vale do Amieiro (M08). Arte temporária: reutiliza os corpos animados dos protagonistas com perfis de aparência próprios, identificada na UI como '[arte temporária]'. Moradores são agentes com percepção limitada, necessidades, rotina, memória, relações e conhecimento situado (só sabem o que viram, ouviram de outro morador ou o jogador contou). Posições são autoritativas no modelo (px do mundo; 36 px por minuto de jogo) e caminham pelo grafo de caminhos, sem teleporte. 'rota' (opcional): a veterinária itinerante faz o trabalho em um lugar diferente a cada dia (encontros reais com os vizinhos).",
+ "nota": "Comunidade inicial do Vale do Amieiro (M08). Arte temporária: reutiliza os corpos animados dos protagonistas com perfis de aparência próprios, identificada na UI como '[arte temporária]'. Moradores são agentes com percepção limitada, necessidades, rotina, memória, relações e conhecimento situado (só sabem o que viram, ouviram de outro morador ou o jogador contou). Posições são autoritativas no modelo (px do mundo; 36 px por minuto de jogo) e caminham pelo grafo de caminhos, sem teleporte. 'rota' (opcional): a veterinária itinerante faz o trabalho em um lugar diferente a cada dia (encontros reais com os vizinhos). | M16: povoado (região 2, x≥1536) com venda, oficina e consultório; moradores moram e trabalham no povoado.",
  "velocidade_px_min": 26.0,
  "percepcao_px": 95.0,
  "grafo": {
@@ -45,10 +45,6 @@
     6,
     470
    ],
-   "venda": [
-    735,
-    440
-   ],
    "horta": [
     748,
     398
@@ -72,6 +68,70 @@
    "cerca": [
     870,
     470
+   ],
+   "v_r1": [
+    1676,
+    396
+   ],
+   "v_clara_r": [
+    1866,
+    388
+   ],
+   "v_clara": [
+    1866,
+    372
+   ],
+   "venda": [
+    2096,
+    372
+   ],
+   "v_praca": [
+    2096,
+    398
+   ],
+   "v_poco": [
+    2176,
+    436
+   ],
+   "v_r3": [
+    2236,
+    398
+   ],
+   "v_tobias_r": [
+    2426,
+    394
+   ],
+   "v_tobias": [
+    2426,
+    376
+   ],
+   "v_r4": [
+    2546,
+    390
+   ],
+   "v_mercado_r": [
+    2732,
+    387
+   ],
+   "v_mercado": [
+    2732,
+    370
+   ],
+   "v_r5": [
+    2896,
+    388
+   ],
+   "v_leste": [
+    3060,
+    380
+   ],
+   "v_trilha": [
+    2296,
+    520
+   ],
+   "v_lagoa": [
+    2440,
+    596
    ]
   },
   "arestas": [
@@ -113,10 +173,6 @@
    ],
    [
     "r4",
-    "venda"
-   ],
-   [
-    "r4",
     "horta"
    ],
    [
@@ -138,6 +194,70 @@
    [
     "cruz",
     "cerca"
+   ],
+   [
+    "leste",
+    "v_r1"
+   ],
+   [
+    "v_r1",
+    "v_clara_r"
+   ],
+   [
+    "v_clara_r",
+    "v_clara"
+   ],
+   [
+    "v_clara_r",
+    "v_praca"
+   ],
+   [
+    "v_praca",
+    "venda"
+   ],
+   [
+    "v_praca",
+    "v_poco"
+   ],
+   [
+    "v_praca",
+    "v_r3"
+   ],
+   [
+    "v_r3",
+    "v_tobias_r"
+   ],
+   [
+    "v_tobias_r",
+    "v_tobias"
+   ],
+   [
+    "v_tobias_r",
+    "v_r4"
+   ],
+   [
+    "v_r4",
+    "v_mercado_r"
+   ],
+   [
+    "v_mercado_r",
+    "v_mercado"
+   ],
+   [
+    "v_mercado_r",
+    "v_r5"
+   ],
+   [
+    "v_r5",
+    "v_leste"
+   ],
+   [
+    "v_r3",
+    "v_trilha"
+   ],
+   [
+    "v_trilha",
+    "v_lagoa"
    ]
   ]
  },
@@ -243,7 +363,7 @@
  "moradores": {
   "helena": {
    "nome": "Helena Duarte",
-   "profissao": "dona da venda do cruzamento",
+   "profissao": "dona da venda da praça do povoado",
    "corpo": "fem",
    "preset": "F3",
    "conjunto": "trabalhador_rural",
@@ -255,7 +375,7 @@
     "cautela": 0.35,
     "bom_humor": 0.75
    },
-   "casa": "leste",
+   "casa": "venda",
    "trabalho": "venda",
    "almoco": "venda",
    "rotina": [
@@ -297,7 +417,7 @@
   },
   "tobias": {
    "nome": "Tobias Wren",
-   "profissao": "carpinteiro",
+   "profissao": "carpinteiro (oficina no povoado)",
    "corpo": "masc",
    "preset": "M3",
    "conjunto": "fazendeiro",
@@ -309,9 +429,9 @@
     "cautela": 0.7,
     "bom_humor": 0.45
    },
-   "casa": "leste",
-   "trabalho": "celeiro",
-   "almoco": "celeiro",
+   "casa": "v_tobias",
+   "trabalho": "v_tobias",
+   "almoco": "v_tobias",
    "rotina": [
     [
      6.5,
@@ -364,9 +484,9 @@
     "cautela": 0.5,
     "bom_humor": 0.6
    },
-   "casa": "oeste",
-   "trabalho": "casa_porta",
-   "almoco": "horta",
+   "casa": "v_clara",
+   "trabalho": "v_clara",
+   "almoco": "v_clara",
    "rotina": [
     [
      8.0,
@@ -405,6 +525,7 @@
     "raposa_rondando"
    ],
    "rota": [
+    "v_clara",
     "casa_porta",
     "venda",
     "celeiro",

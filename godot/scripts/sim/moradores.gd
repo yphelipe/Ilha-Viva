@@ -48,8 +48,26 @@ static func ensure(state: Dictionary) -> Dictionary:
 			res[id]={"pos":node_pos(str(d.casa)),"act":"em_casa","dest":"","path":[],"on_map":false,"needs":{"energia":0.85,"social":0.5},
 				"know":{},"mem":[],"rel_player":{"value":0,"talks":0,"last_talk_day":-99,"last_gain_day":-99,"hist":[],"used":{}},"rel":{},
 				"trace":[],"lazer_until":-1.0,"lazer_act":"","controlled":false}
-		state["moradores"]={"v":1,"day":-1,"res":res,"log":[],"pairs":{}}
+		state["moradores"]={"v":GRAPH_V,"day":-1,"res":res,"log":[],"pairs":{}}
+	elif int(state.moradores.get("v",1))<GRAPH_V:
+		_migrate_graph(state.moradores)
 	return state.moradores
+
+## M16: versão do grafo. v2 = povoado na região 2 (casas/trabalhos movidos). Migração de saves antigos: quem estava em casa reaparece na nova casa; quem estava na rua
+## segue de onde estava (o grafo antigo é subconjunto do novo); rotas e destinos são recalculados; nada de memória, relações ou conhecimento é tocado.
+const GRAPH_V=2
+static func _migrate_graph(st: Dictionary) -> void:
+	for id in st.res:
+		if not defs().moradores.has(id):
+			continue
+		var r: Dictionary=st.res[id]
+		if not bool(r.get("on_map",false)):
+			r.pos=node_pos(str(defs().moradores[id].casa))
+		r.dest=""
+		r.path=[]
+		if r.has("servico") and r.servico is Dictionary and not defs().grafo.nos.has(str(r.servico.get("alvo",""))):
+			r.erase("servico")
+	st["v"]=GRAPH_V
 
 # ------------------------------------------------------------------ road graph
 static func _neighbors(id: String) -> Array:
@@ -310,6 +328,8 @@ static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionar
 	_perceive(r,w)
 
 ## Village life that happens WITHOUT the player: scheduled shared events (deterministic by day) and evening talks between neighbours (same home).
+const NEIGHBOR_PX=700.0
+
 static func _village_day(st: Dictionary,day: int) -> void:
 	var evs: Array=[]
 	if day%9==0:
@@ -332,15 +352,15 @@ static func _village_day(st: Dictionary,day: int) -> void:
 	for ev in Social.daily(st,day):
 		st.log.append(ev)
 		st["n_social"]=int(st.get("n_social",0))+1
-	# neighbours (same home node) talk at night and share what they know
+	# neighbours (homes within NEIGHBOR_PX) talk at night and share what they know
 	var keys: Array=st.res.keys()
 	keys.sort()
 	for i in range(keys.size()):
 		for j in range(i+1,keys.size()):
 			var a: Dictionary=st.res[keys[i]]
 			var b: Dictionary=st.res[keys[j]]
-			if str(defs().moradores[keys[i]].casa)!=str(defs().moradores[keys[j]].casa):
-				continue
+			if node_pos(str(defs().moradores[keys[i]].casa)).distance_to(node_pos(str(defs().moradores[keys[j]].casa)))>NEIGHBOR_PX:
+				continue                    # M16: vizinhos = casas a até 700 px (todas as do povoado)
 			var told: Array=[]
 			for pair in [[keys[i],a,keys[j],b],[keys[j],b,keys[i],a]]:
 				for f in pair[1].know:

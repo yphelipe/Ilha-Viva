@@ -54,7 +54,7 @@ func _init() -> void:
 		var r: Dictionary=w.state.moradores.res[id]
 		check(r.trace.size()>=5,"%s tem rastro de decisões (%d)" % [id,r.trace.size()])
 		check(r.needs.energia>=0.0 and r.needs.energia<=1.0 and r.needs.social>=0.0 and r.needs.social<=1.0,"necessidades de %s na faixa" % id)
-		check(r.pos.x>=0.0 and r.pos.x<=1540.0 and r.pos.y>=0.0 and r.pos.y<=790.0,"%s dentro do mapa" % id)
+		check(r.pos.x>=0.0 and r.pos.x<=3076.0 and r.pos.y>=0.0 and r.pos.y<=790.0,"%s dentro do mapa" % id)
 		known_total+=r.know.size()
 	var gossip: int=int(w.state.moradores.get("n_conversas",0))
 	check(gossip>=1,"conversas independentes do jogador ocorreram sozinhas (%d no log)" % gossip)
