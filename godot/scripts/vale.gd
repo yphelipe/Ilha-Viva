@@ -1404,6 +1404,15 @@ func _update_water(delta: float) -> void:
 			audio.play_sfx("regador_agua",-10.0)
 		water_state=st
 	hero.call("set_water",st,delta)
+	if st=="nado" and camps!=null and energy<=AguaHero.EXHAUSTED:
+		# safety: exhausted in deep water -> dragged to the nearest bank, shaken (energy floor) and a little thirstier; never stuck or drowned
+		hero.position=AguaHero.rescue_point(hero.position,water_polys)
+		hero.velocity=Vector2.ZERO
+		camps.camp().needs.energy=0.06
+		camps.camp().needs.thirst=minf(1.0,float(camps.camp().needs.thirst)+0.08)
+		water_state="terra"
+		_say("Exausto, você foi arrastado de volta à margem. Descanse antes de tentar de novo.")
+		return
 	if st!="terra" and sim!=null and not smoke and not _capture_mode():
 		var minutes: float=delta*time_scale()
 		var msg: String=AguaHero.tick(sim.state,minutes,st,sim.air_temp())
@@ -1762,6 +1771,40 @@ func _fluxo_test() -> void:
 	var dec=Save.decode(Save.encode(sim.state))
 	if not dec.has("state") or Cutscenes.status(dec.state,"chegada_propriedade")!="vista" or Moradores.validate(dec.state)!="":
 		fail.call("save/load do fluxo falhou")
+		return
+	# M11 water through the real scene: swimming slows and tires, never hydrates, and exhaustion drags the hero ashore
+	var deep=null
+	var pts0: PackedVector2Array=water_polys[0]
+	var yy: float=pts0[0].y
+	while yy<pts0[0].y+400.0 and deep==null:
+		var xx: float=pts0[0].x-30.0
+		while xx<pts0[0].x+120.0 and deep==null:
+			if AguaHero.depth(Vector2(xx,yy),water_polys)>=1.0:
+				deep=Vector2(xx,yy)
+			xx+=2.0
+		yy+=2.0
+	if deep==null:
+		fail.call("sem ponto fundo no córrego para o teste de natação")
+		return
+	hero.position=deep
+	cmp.needs.thirst=0.4
+	cmp.needs.energy=0.8
+	_update_water(0.2)
+	if water_state!="nado" or float(hero.water_mult)>=0.5 or float(hero.water_sub)<0.5:
+		fail.call("em água funda o herói deveria nadar mais devagar e submerso: %s %.2f %.2f" % [water_state,float(hero.water_mult),float(hero.water_sub)])
+		return
+	var thirst0: float=float(cmp.needs.thirst)
+	var en0: float=float(cmp.needs.energy)
+	for i in range(30):
+		AguaHero.tick(sim.state,1.0,"nado",15.0)
+	if float(cmp.needs.thirst)<thirst0 or float(cmp.needs.energy)>=en0:
+		fail.call("nadar não pode hidratar nem poupar energia")
+		return
+	cmp.needs.energy=0.01
+	hero.position=deep
+	_update_water(0.2)
+	if AguaHero.depth(hero.position,water_polys)>0.0 or float(cmp.needs.energy)<0.05:
+		fail.call("exaustão deveria arrastar o herói à margem com energia mínima")
 		return
 	print("M08_FLUXO_OK")
 	get_tree().quit()

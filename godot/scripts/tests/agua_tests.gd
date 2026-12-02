@@ -34,6 +34,20 @@ func _init() -> void:
 	check(float(c.progress.stats.get("swum",0.0))==10.0 and float(c.progress.stats.get("waded",0.0))==5.0,"minutos nadados e vadeados registrados")
 	c.needs.energy=0.17
 	check(AguaH.tick(w.state,3.0,"nado",18.0)!="","exaustão gera aviso para voltar à margem")
+	# hydration bug guard: being in the water must never lower thirst (swimming makes the player thirstier)
+	c.needs.thirst=0.3
+	AguaH.tick(w.state,10.0,"nado",18.0)
+	check(float(c.needs.thirst)>0.3,"nadar não hidrata: a sede sobe (%.3f)" % float(c.needs.thirst))
+	c.needs.thirst=0.3
+	AguaH.tick(w.state,10.0,"vau",18.0)
+	check(float(c.needs.thirst)>=0.3,"vadear não hidrata")
+	# safety: the rescue point is on dry land outside the water, for every position in the channel
+	var worst: float=0.0
+	for y in range(2,40,6):
+		for x in range(2,40,6):
+			var rp: Vector2=AguaH.rescue_point(Vector2(x,y),polys)
+			worst=maxf(worst,AguaH.depth(rp,polys))
+	check(worst==0.0,"o ponto de resgate fica fora da água em todo o canal (profundidade máxima %.2f)" % worst)
 	var before: float=float(c.needs.energy)
 	AguaH.tick(w.state,10.0,"terra",18.0)
 	check(float(c.needs.energy)==before,"em terra a função não altera a energia")

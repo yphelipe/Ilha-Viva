@@ -4,7 +4,8 @@ extends RefCounted
 ## o corpo é recortado na linha d'água (player.gd) e as marolas são desenhadas por código.
 const SHALLOW=0.5          ## depth below this = wading (vau)
 const BANK_PX=8.0          ## distance from the bank (px) at which depth reaches 1.0
-const MIN_ENERGY_DEEP=0.15 ## below this the player cannot start swimming (refused with a reason)
+const MIN_ENERGY_DEEP=0.15
+const EXHAUSTED=0.02        ## at or below this in deep water the swimmer is dragged ashore with a penalty ## below this the player cannot start swimming (refused with a reason)
 const SUBMERGE={"terra":0.0,"vau":0.30,"nado":0.58}
 const SPEED={"terra":1.0,"vau":0.72,"nado":0.48}
 
@@ -40,13 +41,33 @@ static func hint(st: String,energy: float,temp_c: float) -> String:
 		return "A água está gelada; nadar agora cansa muito."
 	return ""
 
+## Safety: nearest point on the bank, pushed 7 px outside the water polygon, where the exhausted swimmer is dragged ashore.
+static func rescue_point(p: Vector2,polys: Array) -> Vector2:
+	var best: Vector2=p
+	var bd: float=1e9
+	for pts in polys:
+		for i in range(pts.size()):
+			var q: Vector2=Geometry2D.get_closest_point_to_segment(p,pts[i],pts[(i+1)%pts.size()])
+			var dd: float=q.distance_to(p)
+			if dd<bd:
+				bd=dd
+				best=q
+	# step outward along the direction from the water centre of the nearest edge
+	var out: Vector2=(best-p).normalized() if bd>0.01 else Vector2(0,-1)
+	var cand: Vector2=best+out*7.0
+	for pts in polys:
+		if Geometry2D.is_point_in_polygon(cand,pts):
+			cand=best-out*7.0
+	return cand
+
 ## Applies the cost to the campaign: energy drops, thirst eases slightly, stats count minutes swum. Returns the hint (may be "").
 static func tick(state: Dictionary,minutes: float,st: String,temp_c: float) -> String:
 	if st=="terra" or not state.farm.has("campaign"):
 		return ""
 	var c: Dictionary=state.farm.campaign
 	c.needs.energy=maxf(0.0,float(c.needs.energy)-energy_per_min(st,temp_c)*minutes)
-	c.needs.thirst=maxf(0.0,float(c.needs.thirst)-0.0008*minutes)
+	# swimming never hydrates (creek water is not drunk by being in it); the effort makes the player thirstier instead
+	c.needs.thirst=minf(1.0,float(c.needs.thirst)+(0.0012 if st=="nado" else 0.0004)*minutes)
 	var pr: Dictionary=preload("res://scripts/sim/progress.gd").ensure(c)
 	if true:
 		var s: Dictionary=pr.stats
