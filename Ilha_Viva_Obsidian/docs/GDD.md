@@ -601,3 +601,7 @@ Usuário propôs três modelos masculinos e três femininos diferenciados e pers
 
 ## Diretriz permanente | Autonomia de direção e qualidade (02/12/2026)
 O usuário delega autonomia à direção de produto e técnica para corrigir, simplificar, substituir ou retirar propostas e mecânicas que comprometam diversão, beleza, realismo causal, desempenho, acessibilidade ou viabilidade comercial. Preservar a identidade do Ilha Viva, mundo vivo, sandbox sem encerramento obrigatório, ausência de combate tradicional, arte definitiva PixelLab, animações naturais e ambiente rico. Priorizar experiência de jogador e evidências, não quantidade de sistemas. Decisões reversíveis de design e implementação podem ser tomadas sem microaprovação, com justificativa, comparação de alternativas, regressão e registro no checkpoint. Mudanças de pilares, gastos adicionais, decisões comerciais, remoções irreversíveis de conteúdo/saves e políticas familiares ainda pendentes não são automaticamente autorizadas. Aguardar conclusão da M12 antes de consolidar missão seguinte; não interromper a execução atual.
+
+
+## Diretriz permanente CP-63+ | Paleta de cores mais rica
+[[DIRECAO_ARTISTICA_E_ACABAMENTO]] complementa a linguagem artística M13: maior variedade cromática natural por material, ambiente, estação e luz, com acentos controlados, sem arco-íris ou saturação global. Preservar realismo causal, escala, pixel art e legibilidade. Testar comparativos com ativos existentes antes de gastar créditos; integrar ao catálogo de tokens vigente na próxima missão. 
