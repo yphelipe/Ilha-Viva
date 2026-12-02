@@ -319,3 +319,7 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## Direção de experiência
 [[docs/EXPERIENCIA_INTERFACE_AUDIO_NARRATIVA]]: menus animados, áudio original/licenciado contextual, diálogos inteligentes offline e história emocionante opcional; complementa cutscenes, painel de produção e missão vigente. Nenhum gasto ou implementação nesta revisão.
+
+
+## Continuidade M11+ | 02/12/2026
+[[docs/checkpoints/CP-2026-12-02-AMBIENTACAO]]: ponto de retomada do planejamento. [[docs/AMBIENTACAO_SOLO_E_ACABAMENTO_ANIMADO]] reúne solo vivo, efeitos ambientais, animações e interface; [[docs/BIBLIA_PERSONAGENS_FAMILIAS]], [[docs/PORTOES_QUALIDADE_PROFISSIONAL]] e [[docs/EXPERIENCIA_INTERFACE_AUDIO_NARRATIVA]] preservam diretrizes anteriores. Claude segue M11; antes da próxima missão conferir HEAD, checkpoint e saldo da branch de execução, sem duplicar trabalho.
