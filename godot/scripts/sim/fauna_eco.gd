@@ -48,7 +48,7 @@ const FEED_MINUTES=300.0
 const HAY_CN=22.0
 const LEDGER=["eatenPlantC","eatenPlantN","eatenLitterC","eatenLitterN","eatenSeedC","eatenSeedN","eatenMastC","eatenMastN",
 	"eatenBerryC","eatenBerryN","returnedC","returnedN","respiredC","carcassDecayC","carcassDecayN",
-	"landscapeC","landscapeN","migrantInC","migrantInN","exportC","exportN","stockFeedC","stockFeedN","purchasedC","purchasedN","eggC","eggN"]
+	"landscapeC","landscapeN","migrantInC","migrantInN","exportC","exportN","stockFeedC","stockFeedN","purchasedC","purchasedN","eggC","eggN","hatchC","hatchN"]
 static var seed_offset: int=0
 
 static func cell_at(x: float,y: float) -> int:
@@ -175,6 +175,8 @@ static func _take_tissue(a: Dictionary,amount: float) -> Dictionary:
 static func _scale(a: Dictionary) -> float:
 	if a.kind=="rabbit":
 		return minf(1.0,0.16+float(a.age)/RABBIT.maturity)
+	if bool(a.get("chick",false)):
+		return minf(1.0,CHICK_SCALE0+(1.0-CHICK_SCALE0)*float(a.age)/float(CHICK_DAYS))
 	return 1.0
 
 static func _lact(a: Dictionary) -> float:
@@ -188,6 +190,8 @@ static func intake_target(a: Dictionary) -> float:
 		base+=0.72*EGG_C/sp.assim     # feed that pays for the eggs
 	if a.kind=="cow" and str(a.get("owner",""))!="" and bool(a.get("dairy",false)):
 		base+=MILK_L*MILK_C_L/sp.assim     # feed that pays for the milk
+	if bool(a.get("chick",false)):
+		base+=sp.body*(1.0-CHICK_SCALE0)/float(CHICK_DAYS)/sp.assim     # feed that pays for growth
 	# Rebuild a two-day safety reserve (metabolism runs before the daily meal).
 	var refill: float=maxf(0.0,sp.need*_scale(a)*2.0-a.reserve.C)/sp.assim
 	return minf(base+refill,maxf(sp.bite*_scale(a)*_lact(a),base))
@@ -523,6 +527,7 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 				_managed_feed(st,farm,a,target-a.fedToday)
 	_fox_daily(st,farm,day,cl,events,observed)
 	_laying(st,farm,day,cl,events)
+	_brooding(st,farm,day,events)
 	_milking(st,farm,day,cl,events)
 	var males_ok: Array=[]
 	for a in alive_of(st,"rabbit"):
@@ -552,6 +557,7 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 			continue
 		var sp: Dictionary=SPECIES[a.kind]
 		a.age=int(a.age)+1
+		_growth(a)
 		a.hungryDays=int(a.hungryDays)+1 if a.deficitToday>1e-8 else 0
 		a.deficitToday=0.0
 		a.fedToday=0.0
@@ -734,12 +740,101 @@ static func spawn_cow(st: Dictionary,x: float,y: float) -> Dictionary:
 	st.animals.append(ind)
 	return ind
 
+const CHICK_DAYS=140          ## days from hatching to adult (laying age for hens)
+const CHICK_SCALE0=0.12       ## hatchling body share of the adult body
+const BROOD_DAYS=21
+const MAX_BROOD=4
+const HATCH_RATE=0.75         ## fertile eggs that hatch (hypothesis); the rest returns to the soil with its carbon and nitrogen
+
+## Broody hen: while a brood is active the chosen hen stays on the nest (does not lay). After BROOD_DAYS the eggs hatch into chicks that
+## owe their body to the egg C/N (campaign.brood pool -> fauna ledger.hatchC/N); eggs that fail return to the soil at the nest.
+static func _brooding(st: Dictionary,farm: Dictionary,day: int,events: Array) -> void:
+	var camp=farm.get("campaign")
+	if camp==null or not camp.has("brood") or int(camp.brood.eggs)<=0:
+		return
+	var b: Dictionary=camp.brood
+	var hen: Variant=find(st,int(b.hen))
+	var rooster_ok: bool=false
+	for r in alive_of(st,"rooster"):
+		if str(r.get("owner",""))!="":
+			rooster_ok=true
+	if hen==null or not hen.alive or not rooster_ok or int(hen.hungryDays)>=3:
+		# abandoned: eggs go cold and return to the soil (matter conserved)
+		var nx: float=902.0
+		var ny: float=326.0
+		st.ledger["hatchC"]=float(st.ledger.get("hatchC",0.0))+float(b.C)     # the pool passes through the fauna books and goes back to the soil
+		st.ledger["hatchN"]=float(st.ledger.get("hatchN",0.0))+float(b.N)
+		_return(st,_soil(farm,nx,ny),float(b.C),float(b.N))
+		events.append("A choca foi interrompida: os ovos esfriaram.")
+		b.eggs=0
+		b.C=0.0
+		b.N=0.0
+		b.hen=-1
+		if hen!=null:
+			hen["brooding"]=false
+		return
+	if day-int(b.day)<BROOD_DAYS:
+		return
+	var n: int=int(b.eggs)
+	var per_c: float=float(b.C)/float(n)
+	var per_n: float=float(b.N)/float(n)
+	var hatched: int=mini(n,int(floor(float(n)*HATCH_RATE+noise(day,int(hen.id)*10+900))))     # expected rate with one draw: 4 eggs -> 3 chicks
+	var lost: int=n-hatched
+	st.ledger["hatchC"]=float(st.ledger.get("hatchC",0.0))+float(b.C)
+	st.ledger["hatchN"]=float(st.ledger.get("hatchN",0.0))+float(b.N)
+	if lost>0:
+		_return(st,_soil(farm,hen.x,hen.y),per_c*lost,per_n*lost)
+	for i in range(hatched):
+		var sex: String="F" if noise(day,int(hen.id)*10+i+950)<0.55 else "M"
+		var kind: String="hen" if sex=="F" else "rooster"
+		var ch=individual(st.nextId,kind,hen.x+float(i)*3.0,hen.y,sex,0,CHICK_SCALE0)
+		ch.C=per_c*0.8
+		ch.N=per_n*0.8
+		ch.reserve=_stock(per_c*0.2,per_n*0.2)
+		ch.peakC=ch.C
+		ch["owner"]="player"
+		ch["chick"]=true
+		ch.motherId=hen.id
+		ch.species_id="chicken"
+		st.nextId+=1
+		st.animals.append(ch)
+		st.births+=1
+	if hatched>0:
+		events.append("Nasceram %d pintinhos!" % hatched)
+	else:
+		events.append("Nenhum ovo chocou desta vez.")
+	camp.counters["chicks"]=int(camp.counters.get("chicks",0))+hatched
+	hen["brooding"]=false
+	b.eggs=0
+	b.C=0.0
+	b.N=0.0
+	b.hen=-1
+
+## Chicks grow: assimilated reserve becomes body (matter moves between pools of the same animal), until adult.
+static func _growth(a: Dictionary) -> void:
+	if not bool(a.get("chick",false)):
+		return
+	var sp: Dictionary=SPECIES[a.kind]
+	var target: float=sp.body*_scale(a)
+	var dc: float=minf(maxf(0.0,target-a.C),a.reserve.C*0.6)
+	var dn: float=dc/sp.cn
+	if dn>a.reserve.N:
+		dn=a.reserve.N
+		dc=dn*sp.cn
+	a.C+=dc
+	a.N+=dn
+	a.reserve.C-=dc
+	a.reserve.N-=dn
+	a.peakC=maxf(float(a.get("peakC",a.C)),a.C)
+	if int(a.age)>=CHICK_DAYS:
+		a["chick"]=false
+
 static func _laying(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,events: Array) -> void:
 	var camp=farm.get("campaign")
 	if camp==null:
 		return
 	for a in alive_of(st,"hen"):
-		if str(a.get("owner",""))=="" or int(a.age)<140 or a.away:
+		if str(a.get("owner",""))=="" or int(a.age)<140 or a.away or bool(a.get("brooding",false)) or bool(a.get("chick",false)):
 			continue
 		if a.reserve.C<EGG_C+0.03 or a.reserve.N<EGG_N+0.004:
 			continue
@@ -761,6 +856,17 @@ static func _laying(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,even
 ## A purchased adult hen arrives: its body is a managed boundary input (ledger.purchased*).
 static func spawn_hen(st: Dictionary,x: float,y: float) -> Dictionary:
 	var ind=individual(st.nextId,"hen",x,y,"F",200)
+	st.nextId+=1
+	ind.owner="player"
+	ind.species_id="chicken"
+	st.ledger.purchasedC+=ind.C+ind.reserve.C
+	st.ledger.purchasedN+=ind.N+ind.reserve.N
+	st.animals.append(ind)
+	return ind
+
+## A purchased adult rooster arrives (boundary input accounted by the ledger, like hens).
+static func spawn_rooster(st: Dictionary,x: float,y: float) -> Dictionary:
+	var ind=individual(st.nextId,"rooster",x,y,"M",200)
 	st.nextId+=1
 	ind.owner="player"
 	ind.species_id="chicken"
@@ -823,8 +929,8 @@ static func report(st: Dictionary) -> Dictionary:
 	var t=totals(st)
 	var l: Dictionary=st.ledger
 	var o: Dictionary=st.opening
-	var in_c: float=l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC+l.landscapeC+l.migrantInC+l.stockFeedC+l.purchasedC
-	var in_n: float=l.eatenPlantN+l.eatenLitterN+l.eatenSeedN+l.eatenMastN+l.eatenBerryN+l.landscapeN+l.migrantInN+l.stockFeedN+l.purchasedN
+	var in_c: float=l.eatenPlantC+l.eatenLitterC+l.eatenSeedC+l.eatenMastC+l.eatenBerryC+l.landscapeC+l.migrantInC+l.stockFeedC+l.purchasedC+l.get("hatchC",0.0)
+	var in_n: float=l.eatenPlantN+l.eatenLitterN+l.eatenSeedN+l.eatenMastN+l.eatenBerryN+l.landscapeN+l.migrantInN+l.stockFeedN+l.purchasedN+l.get("hatchN",0.0)
 	var out_c: float=l.respiredC+l.returnedC+l.carcassDecayC+l.exportC+l.eggC
 	var out_n: float=l.returnedN+l.carcassDecayN+l.exportN+l.eggN
 	var counts={}

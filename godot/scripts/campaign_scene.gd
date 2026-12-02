@@ -291,6 +291,8 @@ func actions_here() -> Array:
 			if vale.active_room=="galinheiro":
 				out.append({"label":"Pôr ração (1 kg)","kind":"trough"})
 				out.append({"label":"Coletar ovos (%d)" % int(c.nest.eggs),"kind":"eggs"})
+				if int(c.nest.eggs)>0 or int(c.get("brood",{}).get("eggs",0))>0:
+					out.append({"label":"Chocar ovos" if int(c.get("brood",{}).get("eggs",0))==0 else "Choca em andamento","kind":"brood"})
 	var plot=_near_plot()
 	if plot>=0:
 		vale.selected_plot=plot
@@ -388,6 +390,8 @@ func _perform_now(a: Dictionary) -> void:
 			r=sim.fill_trough(1.0)
 		"eggs":
 			r=sim.collect_eggs()
+		"brood":
+			r=sim.brood()
 		"fish":
 			r=sim.fish()
 		"milk":

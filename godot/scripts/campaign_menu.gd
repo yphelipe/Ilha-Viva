@@ -141,7 +141,7 @@ func _shop() -> void:
 	var c: Dictionary=camps.camp()
 	_label("Loja do vale — entrega amanhã na caixa do portão. Moedas: %d" % c.money)
 	Campaign.ensure_market(c)
-	for k in ["muda_alface","muda_feijao","muda_cenoura","muda_tomate","racao","feno","galinha","vaca"]:
+	for k in ["muda_alface","muda_feijao","muda_cenoura","muda_tomate","racao","feno","galinha","galo","vaca"]:
 		var it: Dictionary=Campaign.ITEMS[k]
 		var n: float=10.0 if k in ["racao","feno"] else 1.0
 		var price: int=Campaign.price_buy(c,k)*int(n)

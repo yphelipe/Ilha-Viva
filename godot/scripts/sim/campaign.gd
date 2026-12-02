@@ -20,6 +20,7 @@ const CARRY_KG_BASE=150.0     ## cellar of the old house
 const CARRY_KG_DEPOT=500.0    ## repaired depot
 const MAX_HENS=4
 const MAX_COWS=1
+const MAX_ROOSTERS=1
 ## Stream fish (M09.2): a catchable population whose body matter is taken from the water's detritus (ledger carbonOut/nitrogenOut of the aquatic model) and
 ## returned on mortality (carbonIn/nitrogenIn): fishing can never create matter. Hypotheses, not calibrated ecology.
 const FISH_CAP_C=0.9            ## kg C of catchable fish the stretch sustains
@@ -43,6 +44,7 @@ const ITEMS={
 	"racao":{"name":"Ração de postura","unit":"kg","kind":"feed","price":2,"C":FEED_C_PER_KG,"N":FEED_N_PER_KG,"shelf":9999.0,"fresh_kg":1.0,"stock":120},
 	"feno":{"name":"Feno","unit":"kg","kind":"feed","price":2,"C":0.42,"N":0.0105,"shelf":9999.0,"fresh_kg":1.0,"stock":150},
 	"galinha":{"name":"Galinha poedeira adulta","unit":"animal","kind":"animal","price":38,"stock":3},
+	"galo":{"name":"Galo adulto","unit":"animal","kind":"animal","price":55,"stock":1},
 	"vaca":{"name":"Vaca leiteira","unit":"animal","kind":"animal","price":340,"stock":1},
 	"leite":{"name":"Leite","unit":"L","kind":"produce","price":3,"shelf":2.5,"dm":0.125,"sell_cap":40},
 	"queijo_fresco":{"name":"Queijo fresco","unit":"kg","kind":"produce","price":12,"shelf":40.0,"dm":0.55,"sell_cap":10},
@@ -87,7 +89,7 @@ static func create(garden_cells: Array) -> Dictionary:
 	var inv={}
 	var c: Dictionary={"schema":1,"profile":"campaign","money":START_MONEY,"inv":inv,
 		"needs":{"hunger":0.15,"thirst":0.1,"energy":0.92},"structures":structs,"work":null,
-		"trough":{"C":0.0,"N":0.0},"nest":{"eggs":0,"C":0.0,"N":0.0},"manger":{"C":0.0,"N":0.0},"fish":{"C":0.0,"N":0.0,"caught":0},"doors":{"galinheiro":false},
+		"trough":{"C":0.0,"N":0.0},"nest":{"eggs":0,"C":0.0,"N":0.0},"brood":{"eggs":0,"C":0.0,"N":0.0,"day":0,"hen":-1},"manger":{"C":0.0,"N":0.0},"fish":{"C":0.0,"N":0.0,"caught":0},"doors":{"galinheiro":false},
 		"orders":[],"delivered":[],"market":{},"fin":{"income":0,"expenses":0,"log":[]},
 		"counters":{"boughtC":0.0,"boughtN":0.0,"soldC":0.0,"soldN":0.0,"eatenC":0.0,"eatenN":0.0,"structC":0.0,"eggsLaid":0,"spoilC":0.0,"spoilN":0.0},
 		"tx":{},"next_id":1,"plots":{},"flags":{"first_night_done":false,"fox_visits":0,"fox_blocked":0,"hens_lost":0},"day_stats":{}}
@@ -482,6 +484,18 @@ static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_
 				owned+=1
 		if owned>=MAX_COWS:
 			return _r(false,"A propriedade comporta %d vaca leiteira por enquanto." % MAX_COWS)
+	if item=="galo":
+		if c.structures.galinheiro.state!="reparado":
+			return _r(false,"O galinheiro precisa estar reformado antes de receber o galo.")
+		var roosters: int=0
+		for an in state.fauna.animals:
+			if an.alive and an.kind=="rooster" and str(an.get("owner",""))!="":
+				roosters+=1
+		for o in c.orders:
+			if o.item=="galo" and o.status in ["reserved","in_transit"]:
+				roosters+=1
+		if roosters+int(amount)>MAX_ROOSTERS:
+			return _r(false,"O galinheiro comporta %d galo; mais de um briga pelas galinhas." % MAX_ROOSTERS)
 	if item=="galinha":
 		if c.structures.galinheiro.state!="reparado":
 			return _r(false,"O galinheiro precisa estar reformado antes de receber galinhas.")
@@ -713,6 +727,37 @@ static func fish_attempt(state: Dictionary,day: int) -> Dictionary:
 	_add_lot(c,"peixe",FISH_CATCH_KG,per_fish_c,n_take,"external")
 	return _r(true,"Você pescou um peixe (%.1f kg)." % FISH_CATCH_KG,{"caught":true})
 
+## Brooding: the eggs in the nest are set under a hen when the farm has a rooster (fertile eggs) and an adult, well fed, laying-age hen.
+## `hen_id` (>=0) is resolved by WorldSim from the live fauna; a failure message explains the missing condition.
+static func brood_block(state: Dictionary,hen_id: int,has_rooster: bool) -> String:
+	var c: Dictionary=state.farm.campaign
+	if not c.has("brood"):
+		c["brood"]={"eggs":0,"C":0.0,"N":0.0,"day":0,"hen":-1}
+	if int(c.brood.eggs)>0:
+		return "Uma choca já está em andamento (%d ovos). Aguarde os pintinhos." % int(c.brood.eggs)
+	if int(c.nest.eggs)<1:
+		return "Não há ovos no ninho para chocar."
+	if not has_rooster:
+		return "Sem galo os ovos não são férteis. Compre um galo na loja."
+	if hen_id<0:
+		return "Nenhuma galinha adulta e bem alimentada para chocar agora."
+	return ""
+
+static func start_brood(state: Dictionary,hen_id: int,has_rooster: bool) -> Dictionary:
+	var why: String=brood_block(state,hen_id,has_rooster)
+	if why!="":
+		return _r(false,why)
+	var c: Dictionary=state.farm.campaign
+	var n: int=mini(int(c.nest.eggs),4)
+	var per_c: float=float(c.nest.C)/float(maxi(1,int(c.nest.eggs)))
+	var per_n: float=float(c.nest.N)/float(maxi(1,int(c.nest.eggs)))
+	c.nest.eggs=int(c.nest.eggs)-n
+	c.nest.C=maxf(0.0,float(c.nest.C)-per_c*n)
+	c.nest.N=maxf(0.0,float(c.nest.N)-per_n*n)
+	c.brood={"eggs":n,"C":per_c*n,"N":per_n*n,"day":int(state.farm.world.day),"hen":hen_id}
+	_log(c,"choca iniciada com %d ovos" % n)
+	return _r(true,"A galinha chocou %d ovos: em 21 dias podem nascer pintinhos. Ela não bota enquanto choca." % n,{"eggs":n})
+
 static func collect_eggs(state: Dictionary) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	var n: int=int(c.nest.eggs)
@@ -924,5 +969,5 @@ static func material_report(state: Dictionary) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	var inv: Dictionary=inventory_totals(c)
 	var cnt: Dictionary=c.counters
-	return {"inv_C":inv.C,"inv_N":inv.N,"trough_C":c.trough.C,"nest_C":c.nest.C,"boughtC":cnt.boughtC,"soldC":cnt.soldC,
+	return {"inv_C":inv.C,"inv_N":inv.N,"trough_C":c.trough.C,"nest_C":c.nest.C,"brood_C":float(c.get("brood",{}).get("C",0.0)),"boughtC":cnt.boughtC,"soldC":cnt.soldC,
 		"eatenC":cnt.eatenC,"spoilC":cnt.spoilC,"structC":cnt.structC,"money":c.money}

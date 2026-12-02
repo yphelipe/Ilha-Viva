@@ -114,6 +114,8 @@ func end_day() -> Array:
 			for i in range(int(sp.qty)):
 				if str(sp.item)=="vaca":
 					Fauna.spawn_cow(state.fauna,float(dl.x)+20.0,float(dl.y)+10.0)
+				elif str(sp.item)=="galo":
+					Fauna.spawn_rooster(state.fauna,float(dl.x)+i*6.0,float(dl.y))
 				else:
 					Fauna.spawn_hen(state.fauna,float(dl.x)+i*6.0,float(dl.y))
 	var has_eco: bool=state.farm.has("eco")
@@ -318,6 +320,22 @@ func milk_cow() -> Dictionary:
 		advance(15.0)
 		_with(r,Progress.award(state,"pecuaria",3+int(l),"milked"))
 	return r
+
+## Starts a brood: picks the best candidate hen (owned adult, not already brooding, fed today) and requires an owned rooster.
+func brood() -> Dictionary:
+	var hen_id: int=-1
+	for a in Fauna.alive_of(state.fauna,"hen"):
+		if str(a.get("owner",""))!="" and int(a.age)>=140 and not bool(a.get("brooding",false)) and not a.away and int(a.hungryDays)<2:
+			hen_id=int(a.id)
+			break
+	var rooster: bool=false
+	for r in Fauna.alive_of(state.fauna,"rooster"):
+		if str(r.get("owner",""))!="":
+			rooster=true
+	var res=Campaign.start_brood(state,hen_id,rooster)
+	if res.ok:
+		Fauna.find(state.fauna,hen_id)["brooding"]=true
+	return res
 
 func collect_eggs() -> Dictionary:
 	var n: int=int(camp().nest.eggs)

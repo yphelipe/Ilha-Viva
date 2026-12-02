@@ -154,6 +154,8 @@ def pixellab(cfg):
     for kind, c in cfg.items():
         # derived sets: {"post": {name: {src, scale, dirs, mirror_west, drop_first, blue_to}}}; resolved before globbing
         for name, o in c.get("post", {}).items():
+            if o.get("alvo"):          # escala vinda da régua única (design/escala_referencia_m06.json), nunca manual
+                o = dict(o, target_len=json.loads((ROOT / "godot/design/escala_referencia_m06.json").read_text())["alvos_px"][o["alvo"]][0])
             post.process(kind, o["src"], name, o.get("scale", 1.0), tuple(o.get("dirs", ["east"])), o.get("mirror_west", False),
                          o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"), o.get("soften", False), o.get("mirror_east", False))
         gaits, clips = {}, {}

@@ -678,6 +678,8 @@ func _spawn_animal(a: Dictionary) -> Node:
 	return animal
 
 func _sync_animal(node: Node,a: Dictionary) -> void:
+	if a.kind in ["hen","rooster"] and bool(a.get("chick",false)):
+		node.age_scale=clampf(0.45+0.55*float(a.age)/140.0,0.45,1.0)     # chicks are drawn small and grow with the simulated body
 	if a.kind=="rabbit":
 		var age: int=int(a.age)
 		node.age_scale=0.6 if age<30 else 0.8 if age<70 else 1.0

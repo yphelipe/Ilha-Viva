@@ -69,7 +69,7 @@ def native_len(kind, src_sub, d="east"):
 def process(kind, src_sub, name, scale=1.0, dirs=("east",), mirror_west=False, drop_first=False, blue_to=None, palette_from=None, target_len=None, target_h=None, soften=False, mirror_east=False):
     src = ART / kind / src_sub
     if target_len:
-        scale = round(target_len / native_len(kind, src_sub), 4)
+        scale = round(target_len / native_len(kind, src_sub, dirs[0]), 4)
     if target_h:
         hs = []
         for d0 in dirs:

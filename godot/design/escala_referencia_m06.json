@@ -4,14 +4,88 @@
  "px_por_metro": 20.6,
  "perspectiva": "top-down oblíqua (câmera ~35° de elevação, construções em projeção 2:1); toda arte nova usa view 'low top-down' ou equivalente e a mesma luz (alto-esquerda)",
  "referencias_medidas": {
-  "protagonista_altura_px": 36, "protagonista_largura_px": 18, "protagonista_altura_m": 1.75,
-  "casa_altura_px": 204, "casa_largura_px": 210, "arvore_copa_px": [105, 132], "cerca_altura_px": 25,
-  "porta_casa_altura_px": 41, "porta_galinheiro_altura_px": 30
+  "protagonista_altura_px": 36,
+  "protagonista_largura_px": 18,
+  "protagonista_altura_m": 1.75,
+  "casa_altura_px": 204,
+  "casa_largura_px": 210,
+  "arvore_copa_px": [
+   105,
+   132
+  ],
+  "cerca_altura_px": 25,
+  "porta_casa_altura_px": 41,
+  "porta_galinheiro_altura_px": 30
  },
  "alvos_px": {
   "nota": "[comprimento, altura] do corpo parado em perfil, pés no chão; alvo de renderização (não de geração). Animais pequenos têm exagero de legibilidade 1,3–1,6x sobre o tamanho real.",
-  "protagonista": [18, 36], "vaca": [42, 30], "raposa": [25, 15], "galinha": [12, 13], "galo": [14, 15], "coelho": [12, 10], "esquilo": [17, 12], "cardeal": [10, 7]
+  "protagonista": [
+   18,
+   36
+  ],
+  "vaca": [
+   42,
+   30
+  ],
+  "raposa": [
+   25,
+   15
+  ],
+  "galinha": [
+   12,
+   13
+  ],
+  "galo": [
+   14,
+   17
+  ],
+  "coelho": [
+   12,
+   13
+  ],
+  "esquilo": [
+   17,
+   16
+  ],
+  "cardeal": [
+   10,
+   11
+  ]
  },
- "moveis_alvo_px": {"cama": [40, 22], "mesa": [30, 20], "bau": [20, 15], "ninho": [18, 11], "cocho": [30, 14], "feno": [27, 17]},
- "regra": "Corrigir escala por tamanho de renderização, pivô e posição (tools/pixellab_post.py, alvo_px); regenerar só quando proporção/anatomia/perspectiva estiverem erradas."
+ "moveis_alvo_px": {
+  "cama": [
+   40,
+   22
+  ],
+  "mesa": [
+   30,
+   20
+  ],
+  "bau": [
+   20,
+   15
+  ],
+  "ninho": [
+   18,
+   11
+  ],
+  "cocho": [
+   30,
+   14
+  ],
+  "feno": [
+   27,
+   17
+  ]
+ },
+ "regra": "Corrigir escala por tamanho de renderização, pivô e posição (tools/pixellab_post.py, alvo_px); regenerar só quando proporção/anatomia/perspectiva estiverem erradas.",
+ "revisao_m09": "M09.2: comprimento dos alvos inalterado; alturas de coelho, esquilo, cardeal e galo ajustadas à postura da arte PixelLab nova (orelhas, cauda, crista e pescoço contam no quadro). Escala de TODO animal novo vem daqui (campo 'alvo' em pixellab_sets.json), nunca de um fator manual; tools/escala_tests e escala_tests.gd falham se o tamanho renderizado divergir mais que a tolerância.",
+ "tolerancia": {
+  "comprimento_pct": 12,
+  "altura_pct": 30,
+  "protagonista_altura_px": [
+   34,
+   38
+  ]
+ }
 }

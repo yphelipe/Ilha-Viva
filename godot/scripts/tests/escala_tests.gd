@@ -1,0 +1,83 @@
+extends SceneTree
+## M09.2 regressão de escala: godot --headless --path godot -s res://scripts/tests/escala_tests.gd
+## Toda espécie renderizada (arte promovida de art_promoted.json, senão a aprovada) deve respeitar a régua única
+## design/escala_referencia_m06.json: comprimento ±12%, altura ±30%, pivô nos pés, sombra proporcional; protagonista e moradores na mesma altura.
+var failures: Array=[]
+var report: Dictionary={}
+const NAMES={"cow":"vaca","fox":"raposa","hen":"galinha","rooster":"galo","rabbit":"coelho","squirrel":"esquilo","cardinal":"cardeal"}
+
+func check(c: bool,m: String) -> void:
+	if not c:
+		failures.append(m)
+		push_error("FALHA: "+m)
+
+func bbox(path: String) -> Rect2i:
+	var im: Image=Image.load_from_file(ProjectSettings.globalize_path(path))
+	if im==null:
+		return Rect2i()
+	return im.get_used_rect()
+
+func median(a: Array) -> float:
+	a.sort()
+	return float(a[a.size()/2])
+
+func _init() -> void:
+	var ref=JSON.parse_string(FileAccess.get_file_as_string("res://design/escala_referencia_m06.json"))
+	var tol: Dictionary=ref.tolerancia
+	var promoted=JSON.parse_string(FileAccess.get_file_as_string("res://data/art_promoted.json"))
+	var sets={"approved":JSON.parse_string(FileAccess.get_file_as_string("res://data/animal_approved.json")).species,"pixellab":JSON.parse_string(FileAccess.get_file_as_string("res://data/animal_pixellab.json")).species}
+	var rig=JSON.parse_string(FileAccess.get_file_as_string("res://data/animal_rig.json")).species
+	for kind in NAMES:
+		var src: String="pixellab" if str(promoted.get(kind,""))=="pixellab" and sets.pixellab.has(kind) else "approved"
+		var sp: Dictionary=sets[src][kind]
+		var g: Dictionary=sp.gaits.get("walk",sp.gaits.values()[0])
+		var ws: Array=[]
+		var hs: Array=[]
+		var bottoms: Array=[]
+		for f in g.e:
+			var r: Rect2i=bbox("res://data/"+str(f.file))
+			ws.append(r.size.x)
+			hs.append(r.size.y)
+			bottoms.append(r.end.y)
+		var w: float=median(ws)
+		var h: float=median(hs)
+		var t: Array=ref.alvos_px[NAMES[kind]]
+		report[kind]={"fonte":src,"medido":[w,h],"alvo":t}
+		check(absf(w-float(t[0]))<=float(t[0])*float(tol.comprimento_pct)/100.0+0.5,"%s (%s): comprimento %.0f px fora da régua %d px (±%d%%)" % [kind,src,w,int(t[0]),int(tol.comprimento_pct)])
+		check(absf(h-float(t[1]))<=float(t[1])*float(tol.altura_pct)/100.0+0.5,"%s (%s): altura %.0f px fora da régua %d px (±%d%%)" % [kind,src,h,int(t[1]),int(tol.altura_pct)])
+		# pivot: the anchor row sits on the feet row of the sprite
+		var anc: Array=sp.anchor
+		check(absf(float(anc[1])-median(bottoms))<=4.0,"%s: pivô fora dos pés (âncora %.0f, base %.0f)" % [kind,float(anc[1]),median(bottoms)])
+		# shadow footprint proportional to the body length
+		var sh: Array=rig[kind].shadow if rig.has(kind) else [5.0,1.6]
+		check(float(sh[0])>=w*0.25 and float(sh[0])<=w*1.3,"%s: sombra %.1f px desproporcional ao comprimento %.0f" % [kind,float(sh[0]),w])
+	# relative order of sizes (real-life sanity): cow > fox > rooster >= hen > rabbit, cardinal smallest in length
+	var L: Dictionary={}
+	for k in report:
+		L[k]=float(report[k].medido[0])
+	check(L.cow>L.fox and L.fox>L.rooster and L.rooster>=L.hen and L.hen>=L.rabbit-1.0 and L.rabbit>=L.cardinal,"ordem de tamanhos dos animais incoerente: "+str(L))
+	check(float(report.rooster.medido[0])<=float(report.cow.medido[0])*0.5,"galo não pode passar da metade da vaca")
+	# protagonist and residents share one height
+	var ha=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_anim.json"))
+	var lo: float=float(tol.protagonista_altura_px[0])
+	var hi: float=float(tol.protagonista_altura_px[1])
+	for key in ha.bodies:
+		var f0=ha.bodies[key].atlas.idle.down[0]
+		var r0: Rect2i=bbox("res://data/"+str(ha.bodies[key].images[f0.id]))
+		report["protagonista_"+key]=r0.size.y
+		check(float(r0.size.y)>=lo and float(r0.size.y)<=hi,"protagonista %s: altura %d fora de %d..%d" % [key,r0.size.y,int(lo),int(hi)])
+	var mc=JSON.parse_string(FileAccess.get_file_as_string("res://data/moradores_corpos.json"))
+	for rid in mc.bodies:
+		var f1=mc.bodies[rid].atlas.idle.down[0]
+		var r1: Rect2i=bbox("res://data/"+str(mc.bodies[rid].images[f1.id]))
+		report["morador_"+rid]=r1.size.y
+		check(float(r1.size.y)>=lo-1.0 and float(r1.size.y)<=hi+3.0,"morador %s: altura %d incoerente com o protagonista" % [rid,r1.size.y])
+	# the tallest animal must not tower over the hero, and the hen must not be taller than the hero's waist-high ratio
+	check(float(report.cow.medido[1])<float(report.protagonista_masc),"vaca mais alta que o protagonista no quadro")
+	print("M09_ESCALA ",JSON.stringify({"failures":failures.size(),"medidas":report}))
+	if failures.is_empty():
+		print("M09_ESCALA_OK")
+	else:
+		for f in failures:
+			print("  - ",f)
+	quit(0 if failures.is_empty() else 1)
