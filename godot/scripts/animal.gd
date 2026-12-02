@@ -389,7 +389,7 @@ func _decide_fox(me,hunger: float) -> void:
 		_set_state("investigate",0.4)
 		return
 	if state_time<=0:
-		target=home+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(20.0,120.0)
+		target=home+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(20.0,120.0)*(0.4 if skin=="chick" else 1.0)
 		_set_state("wander",rng.randf_range(1.6,3.5))
 
 ## Target ground speed for a behaviour state, from the species' gait table

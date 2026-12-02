@@ -568,6 +568,242 @@
      "texto": "Helena dividiu o bolo da mãe com você. Algo entre vocês mudou."
     }
    ]
+  },
+  "tobias_memoria": {
+   "titulo": "A casa em dias melhores",
+   "auto": true,
+   "prioridade": 55,
+   "pulavel": true,
+   "repetivel": false,
+   "condicoes": [
+    {
+     "tipo": "cutscene_vista",
+     "id": "visita_de_helena"
+    },
+    {
+     "tipo": "morador_conhece",
+     "id": "tobias",
+     "fato": "jogador_generoso"
+    },
+    {
+     "tipo": "relacao_min",
+     "id": "tobias",
+     "min": 3
+    },
+    {
+     "tipo": "hora",
+     "min": 9.0,
+     "max": 17.0
+    },
+    {
+     "tipo": "stat",
+     "nome": "nights",
+     "min": 8
+    }
+   ],
+   "recompensa": {
+    "flags": [
+     "tobias_memoria_vivida"
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "aparecer",
+     "ator": "tobias",
+     "em": "r3"
+    },
+    {
+     "tipo": "camera",
+     "para": "tobias",
+     "zoom": 1.8,
+     "dur": 1.4
+    },
+    {
+     "tipo": "mover",
+     "ator": "tobias",
+     "para": "perto_heroi",
+     "vel": 38
+    },
+    {
+     "tipo": "camera",
+     "para": "heroi",
+     "zoom": 2.2,
+     "dur": 1.0
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "left"
+    },
+    {
+     "tipo": "olhar",
+     "ator": "tobias",
+     "dir": "right"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Tobias Wren",
+     "texto": "Os ovos eu comi no mesmo dia. Mas vim por outra coisa: fazia tempo que eu não passava pela frente desta casa sem desviar o olhar."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "Você conhecia a casa antes?"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Tobias Wren",
+     "texto": "Troquei o telhado dela duas vezes. Meu avô levantou aquele celeiro, e eu ajudei a assentar a última viga. Naquele tempo tinha cheiro de pão aqui na varanda."
+    },
+    {
+     "tipo": "expressao",
+     "ator": "tobias",
+     "nome": "reticencias",
+     "dur": 1.2
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Tobias Wren",
+     "texto": "Não quero pagamento, nem agradecimento. Só vi você consertando a cerca do jeito certo e achei que alguém devia saber o que aquela madeira aguenta."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Tobias Wren",
+     "texto": "Quando quiser, eu mostro como a gente emenda uma viga. Vale mais que qualquer prego."
+    },
+    {
+     "tipo": "mover",
+     "ator": "tobias",
+     "para": "r3",
+     "vel": 38
+    },
+    {
+     "tipo": "flag",
+     "nome": "tobias_memoria_vista"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Tobias lembrou da casa em dias melhores. A confiança entre vocês é de outro tipo agora."
+    }
+   ]
+  },
+  "clara_ficar": {
+   "titulo": "A clínica no vale",
+   "auto": true,
+   "prioridade": 55,
+   "pulavel": true,
+   "repetivel": false,
+   "condicoes": [
+    {
+     "tipo": "cutscene_vista",
+     "id": "visita_de_helena"
+    },
+    {
+     "tipo": "morador_conhece",
+     "id": "clara",
+     "fato": "jogador_generoso"
+    },
+    {
+     "tipo": "relacao_min",
+     "id": "clara",
+     "min": 3
+    },
+    {
+     "tipo": "hora",
+     "min": 9.0,
+     "max": 17.0
+    },
+    {
+     "tipo": "stat",
+     "nome": "nights",
+     "min": 10
+    }
+   ],
+   "recompensa": {
+    "flags": [
+     "clara_ficar_vivida"
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "aparecer",
+     "ator": "clara",
+     "em": "r3"
+    },
+    {
+     "tipo": "camera",
+     "para": "clara",
+     "zoom": 1.8,
+     "dur": 1.4
+    },
+    {
+     "tipo": "mover",
+     "ator": "clara",
+     "para": "perto_heroi",
+     "vel": 40
+    },
+    {
+     "tipo": "camera",
+     "para": "heroi",
+     "zoom": 2.2,
+     "dur": 1.0
+    },
+    {
+     "tipo": "olhar",
+     "ator": "heroi",
+     "dir": "left"
+    },
+    {
+     "tipo": "olhar",
+     "ator": "clara",
+     "dir": "right"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Clara Whitfield",
+     "texto": "Cheguei aqui seguindo um surto de verminose em galinheiro. Era para ser uma semana. Já faz mais tempo do que eu quero contar."
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Você",
+     "texto": "E o surto?"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Tobias Wren",
+     "texto": "(Ao longe, uma serra cortando madeira. O vale continua trabalhando.)"
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Clara Whitfield",
+     "texto": "Passou. O que ficou foi o hábito de ser esperada: alguém abre a porteira, serve café, pergunta pela galinha doente pelo nome. Na cidade ninguém sabia o meu."
+    },
+    {
+     "tipo": "expressao",
+     "ator": "clara",
+     "nome": "reticencias",
+     "dur": 1.2
+    },
+    {
+     "tipo": "dialogo",
+     "quem": "Clara Whitfield",
+     "texto": "Vou ficar. Não é promessa a ninguém, é só que eu parei de procurar a estrada de volta. Quando precisar de uma segunda opinião sobre os seus bichos, é só me chamar."
+    },
+    {
+     "tipo": "mover",
+     "ator": "clara",
+     "para": "r3",
+     "vel": 40
+    },
+    {
+     "tipo": "flag",
+     "nome": "clara_ficar_vista"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Clara decidiu ficar no vale. A sua amizade pesou na decisão."
+    }
+   ]
   }
  }
 }

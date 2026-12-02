@@ -712,6 +712,11 @@ func _sync_animal(node: Node,a: Dictionary) -> void:
 	if a.kind in ["hen","rooster"] and bool(a.get("chick",false)):
 		var ag: float=float(a.age)
 		node.age_scale=1.0+0.5*ag/45.0 if ag<45.0 else 0.55+0.45*(ag-45.0)/95.0     # chick art 1.0-1.5x, then the young hen/rooster 0.55-1.0x (matches the simulated body)
+	if a.kind in ["hen","rooster"] and bool(a.get("chick",false)) and int(a.age)<45 and int(a.get("motherId",-1))>=0:
+		# M14: pintinhos acompanham a mãe (o ponto de pouso do passeio é a posição dela), sem se afastar do cuidado dela
+		var hen=nodes_by_eco.get(int(a.motherId))
+		if hen!=null and is_instance_valid(hen):
+			node.home=hen.position
 	if a.kind=="rabbit":
 		var age: int=int(a.age)
 		node.age_scale=0.6 if age<30 else 0.8 if age<70 else 1.0
