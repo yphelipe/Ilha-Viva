@@ -39,6 +39,12 @@ def build():
                 # M12: escala pela régua (largura projetada ~ razão x (w+d) x px/m), não por fator global; sem ampliar (pixel art)
                 crop_w = src.getchannel("A").getbbox()[2] - src.getchannel("A").getbbox()[0]
                 kk = min(1.0, float(it["auto_escala"]) * (it["w"] + it["d"]) * 20.6 / float(crop_w))
+            if it.get("escala_id"):
+                # M15: alvo da régua universal (escala_ativos_m15.json), nunca ampliando; mede a área opaca
+                import escala_m15 as ESC
+                sp_ = ESC.A[it["escala_id"]]; bb0 = src.getchannel("A").getbbox()
+                cur_ = (bb0[2] - bb0[0]) if sp_["eixo"] == "w" else (bb0[3] - bb0[1])
+                kk = min(1.0, float(sp_["alvo_px"]) / float(cur_))
             im = post._shrink(src, kk, pal) if kk != 1.0 else src
             if it.get("flip"):
                 im = im.transpose(Image.FLIP_LEFT_RIGHT)
@@ -46,15 +52,18 @@ def build():
             im = im.crop(bb)
             fid = f"interior/{rid}_{it['id']}.png"
             im.save(DATA / fid)
+            chao = bool(it.get("chao"))
             poly = [P(it["s"], it["t"]), P(it["s"] + it["w"], it["t"]), P(it["s"] + it["w"], it["t"] + it["d"]), P(it["s"], it["t"] + it["d"])]
             cx = sum(p[0] for p in poly) / 4.0
             cy = sum(p[1] for p in poly) / 4.0
             ysort = max(p[1] for p in poly)           # ponto mais próximo da câmera ordena a profundidade
+            if chao:
+                ysort = min(q[1] for q in (A, B, C, D)) - 8.0      # tapete: decoração de chão, sempre desenhado abaixo de quem anda
             # âncora: centro do footprint cai em (largura/2, altura*ancora_y) do sprite
             left = cx - im.width / 2.0
             top = cy - im.height * it["ancora_y"]
             items.append({"id": it["id"], "tipo": it["tipo"], "file": fid, "w": im.width, "h": im.height, "x": round(cx, 2), "y": round(ysort, 2),
-                          "left": round(left, 2), "top": round(top, 2), "polygon": poly, "interacao": it.get("interacao", "")})
+                          "left": round(left, 2), "top": round(top, 2), "polygon": [] if chao else poly, "interacao": it.get("interacao", "")})
         wake = P(r["acordar"]["s"], r["acordar"]["t"])
         door = {"a": P(r["porta"]["s0"], 0.0), "b": P(r["porta"]["s1"], 0.0)}
         out["rooms"][rid] = {"items": items, "wake": wake, "door": door, "floor": [list(A), list(B), list(C), list(D)], "folga_porta_px": r["porta"]["folga_min_px"]}

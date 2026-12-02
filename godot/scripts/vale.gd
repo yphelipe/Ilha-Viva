@@ -164,6 +164,8 @@ func _ready() -> void:
 			var fnode=_make_sprite(actors,{"file":it.file,"x":it.x,"y":it.y,"left":it.left,"top":it.top})
 			fnode.visible=false
 			rooms[rid].open.append(fnode)
+			if it.polygon.is_empty():
+				continue                       # decoração de chão (tapete): sem colisão
 			var fbody=StaticBody2D.new()
 			var fshape=CollisionPolygon2D.new()
 			var pts=PackedVector2Array()

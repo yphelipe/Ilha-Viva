@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1709.0,
- "balance_verified_at": "2026-12-02T18:29:57.943157+00:00",
+ "balance_verified": 1695.0,
+ "balance_verified_at": "2026-12-02T18:35:52.741512+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -4938,11 +4938,298 @@
    "phase": "lot4",
    "category": "ui",
    "estimate": 1,
-   "status": "reserved",
+   "status": "settled",
    "endpoint": "/create-image-pixen",
    "note": "M15 ui peixe",
    "balance_before": 1709.0,
-   "created": "2026-12-02T18:29:57.943157+00:00"
+   "created": "2026-12-02T18:29:57.943157+00:00",
+   "job_id": "m15_ui_peixe_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1708.0
+  },
+  {
+   "id": "m15_ui_lenha_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui lenha",
+   "balance_before": 1708.0,
+   "created": "2026-12-02T18:30:25.962043+00:00",
+   "job_id": "m15_ui_lenha_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1707.0
+  },
+  {
+   "id": "m15_ui_moeda_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui moeda",
+   "balance_before": 1707.0,
+   "created": "2026-12-02T18:30:51.454272+00:00",
+   "job_id": "m15_ui_moeda_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1706.0
+  },
+  {
+   "id": "m15_ui_conserva_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui conserva",
+   "balance_before": 1706.0,
+   "created": "2026-12-02T18:31:13.203409+00:00",
+   "job_id": "m15_ui_conserva_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1705.0
+  },
+  {
+   "id": "m15_ui_casa_icone_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui casa_icone",
+   "balance_before": 1705.0,
+   "created": "2026-12-02T18:31:39.306779+00:00",
+   "job_id": "m15_ui_casa_icone_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1704.0
+  },
+  {
+   "id": "m15_ui_enxada_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui enxada",
+   "balance_before": 1704.0,
+   "created": "2026-12-02T18:32:08.619517+00:00",
+   "job_id": "m15_ui_enxada_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1703.0
+  },
+  {
+   "id": "m15_ui_machado_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui machado",
+   "balance_before": 1703.0,
+   "created": "2026-12-02T18:32:35.424914+00:00",
+   "job_id": "m15_ui_machado_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1702.0
+  },
+  {
+   "id": "m15_ui_foice_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui foice",
+   "balance_before": 1702.0,
+   "created": "2026-12-02T18:33:05.741331+00:00",
+   "job_id": "m15_ui_foice_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1701.0
+  },
+  {
+   "id": "m15_ui_vara_pesca_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui vara_pesca",
+   "balance_before": 1701.0,
+   "created": "2026-12-02T18:33:32.399854+00:00",
+   "job_id": "m15_ui_vara_pesca_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1700.0
+  },
+  {
+   "id": "m15_flora_alface_1_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora alface_1",
+   "balance_before": 1700.0,
+   "created": "2026-12-02T18:33:51.780347+00:00",
+   "job_id": "m15_flora_alface_1_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1699.0
+  },
+  {
+   "id": "m15_flora_alface_2_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora alface_2",
+   "balance_before": 1699.0,
+   "created": "2026-12-02T18:34:15.139659+00:00",
+   "job_id": "m15_flora_alface_2_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1698.0
+  },
+  {
+   "id": "m15_flora_alface_3_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora alface_3",
+   "balance_before": 1698.0,
+   "created": "2026-12-02T18:34:43.990683+00:00",
+   "job_id": "m15_flora_alface_3_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1697.0
+  },
+  {
+   "id": "m15_flora_feijao_1_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora feijao_1",
+   "balance_before": 1697.0,
+   "created": "2026-12-02T18:35:07.576772+00:00",
+   "job_id": "m15_flora_feijao_1_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1696.0
+  },
+  {
+   "id": "m15_flora_feijao_2_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora feijao_2",
+   "balance_before": 1696.0,
+   "created": "2026-12-02T18:35:29.643201+00:00",
+   "job_id": "m15_flora_feijao_2_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1695.0
+  },
+  {
+   "id": "m15_flora_feijao_3_a",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "submitted",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora feijao_3",
+   "balance_before": 1695.0,
+   "created": "2026-12-02T18:35:52.741512+00:00",
+   "job_id": "m15_flora_feijao_3_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ]
   }
  ],
  "lot2_authorized": true,
