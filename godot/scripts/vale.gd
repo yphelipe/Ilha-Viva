@@ -1603,6 +1603,21 @@ func _fluxo_test() -> void:
 	if inspector==null or not inspector.visible or inspector.text.length()<20:
 		fail.call("inspetor de decisões vazio")
 		return
+	# service through the scene (Helena buys eggs at the shop at 10:00): money in, goods out, no script errors
+	sim.state.minute=10.0*60.0
+	var cmp: Dictionary=sim.state.farm.campaign
+	var Camp=load("res://scripts/sim/campaign.gd")
+	Camp._add_lot(cmp,"ovo",6.0,6.0*Camp.EGG_C,6.0*Camp.EGG_N,"market")
+	cmp.counters.boughtC+=6.0*Camp.EGG_C
+	cmp.counters.boughtN+=6.0*Camp.EGG_N
+	hl.on_map=true
+	hl.controlled=false
+	hl.pos=Moradores.node_pos("venda")
+	var money0: int=int(cmp.money)
+	resident_service("helena")
+	if int(cmp.money)<=money0 or Camp.qty(cmp,"ovo")>0.01:
+		fail.call("serviço da Helena pela cena não vendeu os ovos (%d -> %d)" % [money0,int(cmp.money)])
+		return
 	var dec=Save.decode(Save.encode(sim.state))
 	if not dec.has("state") or Cutscenes.status(dec.state,"chegada_propriedade")!="vista" or Moradores.validate(dec.state)!="":
 		fail.call("save/load do fluxo falhou")
