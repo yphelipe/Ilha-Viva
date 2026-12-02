@@ -609,3 +609,7 @@ O usuário delega autonomia à direção de produto e técnica para corrigir, si
 
 ## Direção sazonal M14 | CP-63+
 Primavera com maior diversidade cromática, verão e outono moderados, inverno com poucas cores e contraste acolhedor. [[DIRECAO_ARTISTICA_E_ACABAMENTO]] contém paletas candidatas, não definitivas; validar no motor sem saturação global e sem alterar causalidade ecológica. M14 prioriza beleza do conjunto, jogabilidade e conteúdo da região inicial.
+
+
+## Plano mestre M15+ | expansão integrada de habitats e conteúdo
+[[PLANO_MESTRE_EXPANSAO_E_CONTEUDO]] organiza inventário auditado, catálogo candidato de fauna regional/sazonal, flora, interiores, produção rural, comunidade, exploração e QA. Princípio: população, localização, atividade e observabilidade distintas; habitat antes de espécie; ciclos de vida e migração contabilizados; região inicial completa antes de expansão continental. Ondas M15–M18 candidatas, sem datas garantidas. Proposta de 260 revisada, NÃO autorizada; não somar ao lote anterior. M14 em execução; reconciliar entregas antes do próximo comando.
