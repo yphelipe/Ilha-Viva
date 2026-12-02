@@ -87,25 +87,26 @@ func _init() -> void:
 	check(not st.res.tobias.has("servico"),"o serviço termina no fim do expediente ou ao concluir")
 	balances(w,"obra com Tobias")
 	# ---- Clara: needs animals; the diagnosis comes from the real welfare she inspected
-	check(Mor.service_block(w.state,"clara",world_at(w,10.0))!="","Clara recusa sem galinhas do jogador ou fora do expediente")
-	var hen=null
-	for a in w.state.fauna.animals:
-		if a.kind=="hen" and a.alive:
-			hen=a
-			break
-	if hen!=null:
-		hen["owner"]="jogador"
-		var wd4: Dictionary=run_hours(w,5.0,4.5)     # next morning 9:30
-		var q: Dictionary=Mor.request_service(w.state,"clara",wd4)
-		check(q.ok,"consulta da Clara: "+str(q.message))
-		Mor.step(w.state,120.0,wd4)
-		check(st.res.clara.has("diagnostico") and str(st.res.clara.diagnostico.texto).contains("galinha"),"diagnóstico baseado no que ela examinou")
-		var evs: Array=Mor.pop_events(w.state)
-		var found=false
-		for e in evs:
-			if str(e).begins_with("Clara:"):
-				found=true
-		check(found,"o diagnóstico chega ao jogador como evento")
+	# negative control: with NO hen owned by the player the consultation must be refused (and nothing charged) — the check can never be skipped silently
+	var wd_c: Dictionary=run_hours(w,5.0,4.5)     # next morning 9:30, Clara at work
+	var m_c: int=int(c.money)
+	var refused: Dictionary=Mor.request_service(w.state,"clara",wd_c)
+	check(not refused.ok and str(refused.message).contains("animais") and int(c.money)==m_c,"sem galinhas a consulta é recusada e nada é cobrado: "+str(refused.message))
+	var Fauna=load("res://scripts/sim/fauna_eco.gd")
+	var hen: Dictionary=Fauna.spawn_hen(w.state.fauna,915.0,300.0)       # a real, player-owned hen (boundary input accounted by the ledger)
+	hen.fedToday=0.0
+	check(Mor._owned_hens(w.state)==1,"a galinha do jogador existe (obrigatório para o teste veterinário)")
+	var q: Dictionary=Mor.request_service(w.state,"clara",wd_c)
+	check(q.ok,"consulta da Clara: "+str(q.message))
+	Mor.step(w.state,120.0,wd_c)
+	var dg: String=str(st.res.clara.get("diagnostico",{}).get("texto",""))
+	check(dg.contains("galinha") and dg.contains("cocho"),"diagnóstico reflete o estado real (galinha com fome e cocho vazio): "+dg)
+	var found=false
+	for e in Mor.pop_events(w.state):
+		if str(e).begins_with("Clara:"):
+			found=true
+	check(found,"o diagnóstico chega ao jogador como evento")
+	balances(w,"consulta veterinária")
 	# ---- knowledge revision: a believed fact that is no longer true is dropped only when the place is seen again
 	var h: Dictionary=st.res.helena
 	h.know["galinheiro_reformado"]={"dia":1,"fonte":"tobias"}

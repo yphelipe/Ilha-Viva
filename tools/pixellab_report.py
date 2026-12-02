@@ -84,12 +84,13 @@ for name, (d, ids, dec, note) in STATUS.items():
     entries = [{"id": i, "job_id": led[i].get("job_id"), "cost": led[i].get("actual"), "status": led[i]["status"]} for i in ids if i in led]
     assets.append({"asset": name, "decision": dec, "note": note, "ledger": entries,
                    "files": [{"path": str(p.relative_to(ART)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]})
-spent = sum(float(e.get("actual") or 0) for e in L["entries"])
+spent_all = sum(float(e.get("actual") or 0) for e in L["entries"])
+spent = sum(float(e.get("actual") or 0) for e in L["entries"] if e.get("phase") == "pilot")
 by_cat = {}
-for e in L["entries"]:
+for e in [x for x in L["entries"] if x.get("phase") == "pilot"]:
     by_cat[e["category"]] = by_cat.get(e["category"], 0) + float(e.get("actual") or 0)
 failed = [e["id"] for e in L["entries"] if e["status"] == "failed"]
-man = {"schema": 1, "balance_generations": gens, "plan_total": total, "pilot_spent": spent, "by_category": by_cat,
+man = {"schema": 1, "balance_generations": gens, "plan_total": total, "pilot_spent": spent, "total_spent_all_phases": spent_all, "by_phase": {ph: sum(float(e.get("actual") or 0) for e in L["entries"] if e.get("phase") == ph) for ph in ("pilot", "lot2", "lot3")}, "by_category": by_cat,
        "failed_requests": failed, "pilot_approved": L.get("pilot_approved", False), "assets": assets}
 (ART / "MANIFESTO.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
 md = ["# Relatório de consumo PixelLab — M06 (piloto)", "", "> Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).", "",
@@ -130,5 +131,14 @@ for e in l2:
     md.append(f"| {e['id']} | {float(e.get('actual') or 0):.0f} | {e['status']} | {str(e.get('note',''))[:110]} |")
 md += ["", "Técnicas validadas no lote 2: animação v3 por texto (ferramentas, 1 geração/direção a 48 px, 9 quadros); `create-tileset` standard 16 px (1 geração; terreno Wang composto offline); `create-image-pixen` sem fundo para vegetação (1 geração; árvores muito boas, arbustos/pedras exigem prompt e vista 'low top-down' com contorno preto, flores vêm com base de terra e são recortadas); `edit-image-pixen` do exterior original preserva forma e pegada com prompt detalhado (1 geração por estado, 8 estados).",
        "Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; custo 0); tileset de neve gerado ficou liso e foi substituído por gradação de inverno sobre a composição (1 geração sem uso final); 1ª tentativa de flores/arbusto/pedra rejeitada por estilo (3 gerações)."]
+l3 = [e for e in L["entries"] if e.get("phase") == "lot3"]
+l3by = {}
+for e in l3:
+    l3by[e["category"]] = l3by.get(e["category"], 0) + float(e.get("actual") or 0)
+md += ["", "## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)", "",
+       f"Gasto da fase M09: **{sum(l3by.values()):.0f} de 78**. Resumo por fase: piloto {spent:.0f}/122, lote 2 {sum(l2by.values()):.0f}/80, M09 {sum(l3by.values()):.0f}/78; total geral {spent_all:.0f}; saldo real {gens:.0f}; reserva de 300 intocada; lote de 400 fechado.", "",
+       "| Categoria | Gasto | Teto |", "|---|---|---|"] + [f"| {k} | {l3by.get(k, 0):.0f} | {v} |" for k, v in {"fauna": 40, "characters": 24, "actions": 14}.items()] + ["", "| Pedido | Custo | Status | Observação |", "|---|---|---|---|"]
+for e in l3:
+    md.append(f"| {e['id']} | {float(e.get('actual') or 0):.0f} | {e['status']} | {str(e.get('note',''))[:110]} |")
 (ROOT / "Ilha_Viva_Obsidian/docs/RELATORIO_PIXELLAB_M06.md").write_text("\n".join(md) + "\n")
-print("spent", spent, "balance", gens)
+print("pilot", spent, "todas as fases", spent_all, "saldo", gens)

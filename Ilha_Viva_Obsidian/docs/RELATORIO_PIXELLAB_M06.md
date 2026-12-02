@@ -3,16 +3,14 @@
 > Atualizado automaticamente por `tools/pixellab_report.py` (saldo real + ledger).
 
 Saldo real consultado em `GET /v2/balance`: **1827** gerações restantes de 2000 (ciclo Tier 1).
-Gasto do piloto: **173** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
+Gasto do piloto: **122** de 122 gerações. Tetos do piloto (total 122): fauna 62 (congelada) / protagonistas 51 / construções 3 / móveis e objetos 6 (protagonistas: +14 e depois +16 gerações autorizadas pelo usuário, exclusivamente para os dois corpos e sua personalização visual; lote de 400 fechado; reserva de 300 intocada). Lote 1 **não iniciado**: aguarda aprovação visual explícita do usuário (`pilot_approved: false`).
 
 | Categoria | Gasto | Teto piloto |
 |---|---|---|
 | fauna | 62 | 62 |
-| buildings | 11 | 3 |
+| buildings | 3 | 3 |
 | furniture_objects | 6 | 6 |
 | characters | 51 | 51 |
-| tool_animations | 24 | - |
-| terrain_flora | 19 | - |
 
 ## Distribuição das 2.000 gerações mensais (guarda `tools/pixellab_budget_m06.mjs`)
 
@@ -168,3 +166,16 @@ Gasto do lote 2: **51 de 80**. Lote de 400 fechado; reserva de 300 intocada; sal
 
 Técnicas validadas no lote 2: animação v3 por texto (ferramentas, 1 geração/direção a 48 px, 9 quadros); `create-tileset` standard 16 px (1 geração; terreno Wang composto offline); `create-image-pixen` sem fundo para vegetação (1 geração; árvores muito boas, arbustos/pedras exigem prompt e vista 'low top-down' com contorno preto, flores vêm com base de terra e são recortadas); `edit-image-pixen` do exterior original preserva forma e pegada com prompt detalhado (1 geração por estado, 8 estados).
 Falhas: 2 pedidos recusados por validação (lado menor que 32 exige quadrado; custo 0); tileset de neve gerado ficou liso e foi substituído por gradação de inverno sobre a composição (1 geração sem uso final); 1ª tentativa de flores/arbusto/pedra rejeitada por estilo (3 gerações).
+
+## Fase M09 (lot3, autorizada em 2026-12-02: até 78 novas; teto combinado com as sobras do lote 2 = 107)
+
+Gasto da fase M09: **0 de 78**. Resumo por fase: piloto 122/122, lote 2 51/80, M09 0/78; total geral 173; saldo real 1827; reserva de 300 intocada; lote de 400 fechado.
+
+| Categoria | Gasto | Teto |
+|---|---|---|
+| fauna | 0 | 40 |
+| characters | 0 | 24 |
+| actions | 0 | 14 |
+
+| Pedido | Custo | Status | Observação |
+|---|---|---|---|

@@ -2654,5 +2654,7 @@
   }
  ],
  "lot2_authorized": true,
- "lot2_note": "Autorização do usuário (M07 produção do mundo, 2026-12-01): até 80 gerações = construções 16 + animações de ferramentas 24 + paisagem/vegetação/terrenos 40. Tetos, não obrigação. Lote de 400 fechado; reserva de 300 intocável."
+ "lot2_note": "Autorização do usuário (M07 produção do mundo, 2026-12-01): até 80 gerações = construções 16 + animações de ferramentas 24 + paisagem/vegetação/terrenos 40. Tetos, não obrigação. Lote de 400 fechado; reserva de 300 intocável.",
+ "lot3_authorized": true,
+ "lot3_note": "Autorização do usuário (M09.2, 2026-12-02): até 78 novas gerações = renovação dos 5 animais 40 + aparência de Helena/Tobias/Clara 24 + sono/pesca/natação 14; mais as 29 que sobraram do lote 2 (construções 8, paisagem 21), sem duplicar. Teto combinado 107. Reserva 300 intocável; lote de 400 fechado."
 }

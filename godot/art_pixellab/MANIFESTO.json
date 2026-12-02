@@ -2,14 +2,18 @@
  "schema": 1,
  "balance_generations": 1827.0,
  "plan_total": 2000.0,
- "pilot_spent": 173.0,
+ "pilot_spent": 122.0,
+ "total_spent_all_phases": 173.0,
+ "by_phase": {
+  "pilot": 122.0,
+  "lot2": 51.0,
+  "lot3": 0
+ },
  "by_category": {
   "fauna": 62.0,
-  "buildings": 11.0,
+  "buildings": 3.0,
   "furniture_objects": 6.0,
-  "characters": 51.0,
-  "tool_animations": 24.0,
-  "terrain_flora": 19.0
+  "characters": 51.0
  },
  "failed_requests": [
   "fox_char_v1",
