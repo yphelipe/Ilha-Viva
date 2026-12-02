@@ -32,24 +32,24 @@
    15
   ],
   "galinha": [
-   12,
-   13
+   14,
+   15
   ],
   "galo": [
-   14,
-   17
+   16,
+   19
   ],
   "coelho": [
-   12,
-   13
+   16,
+   17
   ],
   "esquilo": [
    17,
-   16
+   17
   ],
   "cardeal": [
-   10,
-   11
+   12,
+   14
   ]
  },
  "moveis_alvo_px": {
@@ -81,11 +81,39 @@
  "regra": "Corrigir escala por tamanho de renderização, pivô e posição (tools/pixellab_post.py, alvo_px); regenerar só quando proporção/anatomia/perspectiva estiverem erradas.",
  "revisao_m09": "M09.2: comprimento dos alvos inalterado; alturas de coelho, esquilo, cardeal e galo ajustadas à postura da arte PixelLab nova (orelhas, cauda, crista e pescoço contam no quadro). Escala de TODO animal novo vem daqui (campo 'alvo' em pixellab_sets.json), nunca de um fator manual; tools/escala_tests e escala_tests.gd falham se o tamanho renderizado divergir mais que a tolerância.",
  "tolerancia": {
-  "comprimento_pct": 12,
-  "altura_pct": 30,
+  "comprimento_pct": 8,
+  "altura_pct": 15,
   "protagonista_altura_px": [
    34,
    38
-  ]
+  ],
+  "altura_pct_excecoes": {
+   "raposa": {
+    "pct": 22,
+    "motivo": "arte aprovada preservada: cabeça e orelhas erguidas elevam a altura (18 px para alvo 15); não regenerar"
+   }
+  }
+ },
+ "revisao_m10": {
+  "regra": "Comprimento em px = comprimento real (cm) x 0,206 x exagero; o exagero de legibilidade diminui com o porte (vaca ~1,0x, raposa 1,35x, galo 1,2x, galinha 1,6x, coelho 1,95x, cardeal 2,7x). Nenhum animal abaixo de 12 px de comprimento. Sprites vêm de canvas PixelLab de no mínimo 32 px (o gerador preenche o canvas), logo todo animal pequeno sofre downscale: um exagero maior reduz a perda de definição, e não a tolerância.",
+  "real_cm": {
+   "vaca": 200,
+   "raposa": 90,
+   "galo": 66,
+   "galinha": 42,
+   "coelho": 40,
+   "esquilo": 38,
+   "cardeal": 22
+  },
+  "exagero": {
+   "vaca": 1.02,
+   "raposa": 1.35,
+   "galo": 1.2,
+   "galinha": 1.6,
+   "coelho": 1.95,
+   "esquilo": 2.2,
+   "cardeal": 2.7
+  },
+  "referencias_anatomicas": "coelho-de-rabo-de-algodão (Sylvilagus floridanus) 38-48 cm, sentado alerta altura ~ comprimento; esquilo-vermelho 18-23 cm corpo + 15-20 cm cauda; cardeal-do-norte 21-23 cm; galinha doméstica ~40 cm, galo até 65 cm com cauda; raposa-cinzenta 80-110 cm com cauda"
  }
 }

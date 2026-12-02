@@ -162,26 +162,35 @@
   }
  },
  "hen": {
-  "gaits": {
-   "walk": "walk_pm"
+  "post": {
+   "walk_ew": {
+    "src": "walk_pm",
+    "dirs": [
+     "east",
+     "west"
+    ],
+    "drop_first": true,
+    "alvo": "galinha",
+    "soften": true
+   }
   },
-  "clips_map": {},
+  "gaits": {
+   "walk": {
+    "east": "_post/walk_ew",
+    "west": "_post/walk_ew"
+   }
+  },
+  "idle_frame": [
+   "_post/walk_ew",
+   0
+  ],
   "dirs_ok": [
    "east",
    "west"
   ],
-  "drop_first": [
-   "walk"
-  ],
-  "idle_frame": [
-   "walk_pm",
-   0
-  ],
+  "clips_map": {},
   "D_override": {
-   "walk": 15.0
-  },
-  "waive_slip": {
-   "walk": "walk_pm 2 tentativas pagas: pixminimax gera ciclo irregular (p\u00e9 de apoio 2.0/2.0/1.5 px por quadro); deslizamento 2.18 px vs tol 2.00 px; candidata, nao aprovada para marcha definitiva"
+   "walk": 10.0
   }
  },
  "rabbit": {
@@ -280,7 +289,7 @@
    "walk": 6.0
   },
   "waive_slip": {
-   "walk": "M09.2: salto de ave (fase a\u00e9rea) em 1 gera\u00e7\u00e3o v3 por texto; deslizamento 1.21 px vs tol 0.87 px para D 5..12 testados (menor excesso em D=6); candidato visual melhor que o antigo, nao aprovado para marcha definitiva"
+   "walk": "M10: salto de ave com fase a\u00e9rea, 1 gera\u00e7\u00e3o v3 por texto; deslizamento 2.58 px vs tol 0.87 px com a r\u00e9gua revisada (12 px); candidato visual melhor que o antigo, nao aprovado para marcha definitiva; revisar com clipe novo se houver autoriza\u00e7\u00e3o"
   }
  },
  "rooster": {
@@ -312,7 +321,7 @@
   ],
   "clips_map": {},
   "D_override": {
-   "walk": 15.0
+   "walk": 9.0
   }
  }
 }

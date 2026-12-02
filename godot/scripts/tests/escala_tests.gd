@@ -44,7 +44,10 @@ func _init() -> void:
 		var t: Array=ref.alvos_px[NAMES[kind]]
 		report[kind]={"fonte":src,"medido":[w,h],"alvo":t}
 		check(absf(w-float(t[0]))<=float(t[0])*float(tol.comprimento_pct)/100.0+0.5,"%s (%s): comprimento %.0f px fora da régua %d px (±%d%%)" % [kind,src,w,int(t[0]),int(tol.comprimento_pct)])
-		check(absf(h-float(t[1]))<=float(t[1])*float(tol.altura_pct)/100.0+0.5,"%s (%s): altura %.0f px fora da régua %d px (±%d%%)" % [kind,src,h,int(t[1]),int(tol.altura_pct)])
+		var hp: float=float(tol.altura_pct)
+		if tol.get("altura_pct_excecoes",{}).has(NAMES[kind]):
+			hp=float(tol.altura_pct_excecoes[NAMES[kind]].pct)      # exceção documentada na régua (arte aprovada preservada)
+		check(absf(h-float(t[1]))<=float(t[1])*hp/100.0+0.5,"%s (%s): altura %.0f px fora da régua %d px (±%d%%)" % [kind,src,h,int(t[1]),int(hp)])
 		# pivot: the anchor row sits on the feet row of the sprite
 		var anc: Array=sp.anchor
 		check(absf(float(anc[1])-median(bottoms))<=4.0,"%s: pivô fora dos pés (âncora %.0f, base %.0f)" % [kind,float(anc[1]),median(bottoms)])
