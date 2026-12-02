@@ -58,3 +58,4 @@ Separar tecido, reservas e estoque gestacional. Ao migrar uma espécie que ainda
 - Pastejo sempre com resíduo mínimo e cercado; capacidade de suporte pela produção primária líquida medida.
 - O leite deve ter C:N compatível (6,5), senão o N da mãe zera e os filhotes morrem.
 - Teste que altera um estoque deve lançar no razão.
+- (M12) Estados novos do solo vivem DENTRO de `soil` com nomes que não terminam em C/N (os balanços somam chaves que terminam em C/N); chaves de célula fora de `soil` somem a cada passo (`world_advance` recria a célula). Pisoteio fino em grade separada (PackedByteArray) e erosão como transferência interna conservando C e N. Teste de chuva: use `Land.world_advance` com clima explícito; teste de cadeia: compare seca x normal (mais água nem sempre cresce mais: lixiviação).
