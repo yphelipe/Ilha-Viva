@@ -33,7 +33,7 @@ func _init() -> void:
 	var n_edge: int=0
 	for i in range(farm.world.cells.size()):
 		var s: Dictionary=farm.world.cells[i].soil
-		check(float(s.sand)>=0.0 and float(s.clay)>=0.0 and float(s.gravel)>=0.0 and float(s.sand)+float(s.clay)+float(s.gravel)<=1.55,"substrato válido na célula %d" % i)
+		check(float(s.sand)>=0.0 and float(s.clay)>=0.0 and float(s.gravel)>=0.0 and absf(float(s.sand)+float(s.clay)+float(s.gravel)-1.0)<1e-9,"substrato válido na célula %d" % i)
 		var u: float=float(i%8)/7.0
 		var v: float=float(i/8)/6.0
 		var valley: float=0.49+0.14*sin(v*6.3)

@@ -33,35 +33,48 @@ func _draw() -> void:
 	marks.clear()
 	var tl: Vector2=_to_screen(Vector2.ZERO)
 	var br: Vector2=_to_screen(MAP_SIZE)
-	draw_rect(Rect2(tl,br-tl),Color("#46603a"),true)
-	# dirt tracks from the field data
-	for pth in vale.data.get("paths",[]):
-		var pts: PackedVector2Array=PackedVector2Array()
-		if pth is Array:
-			for q in pth:
-				if q is Array and q.size()>=2:
-					pts.append(_to_screen(Vector2(float(q[0]),float(q[1]))))
-		if pts.size()>1:
-			draw_polyline(pts,Color("#a89968"),2.0)
-	for poly in vale.water_polys:
-		var sp: PackedVector2Array=PackedVector2Array()
-		for q in poly:
-			sp.append(_to_screen(q))
-		if sp.size()>2:
-			draw_colored_polygon(sp,Color("#4a7fa0"))
+	# the map IS the real ground art of the valley (current season), downscaled once with a smooth filter and tinted like old paper
+	var tex: Texture2D=_ground()
+	draw_rect(Rect2(tl-Vector2(5,5),br-tl+Vector2(10,10)),Color("#d9c9a0"),true)
+	if tex!=null:
+		draw_texture_rect(tex,Rect2(tl,br-tl),false,Color(1.0,0.96,0.86))
+	else:
+		draw_rect(Rect2(tl,br-tl),Color("#46603a"),true)
 	for b in vale.data.buildings:
 		var cs: PackedVector2Array=PackedVector2Array()
 		for c in b.corners:
 			cs.append(_to_screen(Vector2(float(c[0]),float(c[1]))))
-		draw_colored_polygon(cs,Color("#7a5a38"))
+		draw_colored_polygon(cs,Color(0.48,0.35,0.22,0.55))
 		draw_polyline(cs+PackedVector2Array([cs[0]]),Kit.GOLD,1.0)
 		var ctr: Vector2=(cs[0]+cs[1]+cs[2]+cs[3])/4.0
-		draw_string(f,ctr+Vector2(-18,3),str(b.id).capitalize().substr(0,9),HORIZONTAL_ALIGNMENT_LEFT,-1,9,Kit.CREAM)
-		marks.append({"p":ctr,"label":"%s — %s" % [str(b.id).capitalize(),_state_of(str(b.id))]})
+		var nm: String=str(b.id).capitalize()
+		var w: float=f.get_string_size(nm,HORIZONTAL_ALIGNMENT_LEFT,-1,9).x
+		draw_rect(Rect2(ctr+Vector2(-w*0.5-3,-16),Vector2(w+6,12)),Color(0.12,0.09,0.06,0.78),true)
+		draw_string(f,ctr+Vector2(-w*0.5,-7),nm,HORIZONTAL_ALIGNMENT_LEFT,-1,9,Kit.CREAM)
+		marks.append({"p":ctr,"label":"%s — %s" % [nm,_state_of(str(b.id))]})
 	for k in vale.data.garden:
 		var gp=vale.data.garden[k]
 		var sp2: Vector2=_to_screen(Vector2(float(gp[0]),float(gp[1])))
 		draw_rect(Rect2(sp2-Vector2(3,2),Vector2(6,4)),Color("#5a3d24"),true)
+		draw_rect(Rect2(sp2-Vector2(3,2),Vector2(6,4)),Color(0.95,0.85,0.5),false,1.0)
+	# vegetation and stones actually scattered in the world (same positions the player sees), as tiny map marks
+	for it in vale.decor.items:
+		if it.node==null or not is_instance_valid(it.node):
+			continue
+		var wp: Vector2=_to_screen(it.node.position)
+		match str(it.kind):
+			"bush":
+				draw_circle(wp,2.2,Color("#3c5a2e"))
+			"rock":
+				draw_rect(Rect2(wp-Vector2(1,1),Vector2(3,2)),Color("#8c8c86"),true)
+			"flower":
+				draw_rect(Rect2(wp,Vector2(1,1)),Color("#e8c64a"),true)
+	# compass rose
+	var cp: Vector2=br-Vector2(26,26)
+	draw_circle(cp,13.0,Color(0.12,0.09,0.06,0.7))
+	draw_colored_polygon(PackedVector2Array([cp+Vector2(0,-11),cp+Vector2(4,0),cp+Vector2(-4,0)]),Kit.GOLD)
+	draw_colored_polygon(PackedVector2Array([cp+Vector2(0,11),cp+Vector2(4,0),cp+Vector2(-4,0)]),Color("#7a6a50"))
+	draw_string(f,cp+Vector2(-3,-14),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Kit.CREAM)
 	# residents on the map, owned animals, the player
 	for id in vale.Moradores.ids():
 		var r: Dictionary=vale.Moradores.ensure(vale.sim.state).res[id]
@@ -80,6 +93,19 @@ func _draw() -> void:
 	marks.append({"p":hp,"label":"Você"})
 	draw_rect(Rect2(tl,br-tl),Kit.GOLD,false,1.5)
 	draw_string(f,Vector2(8,size.y-6),(picked if picked!="" else "Toque em um marcador: construções, moradores, criação, você."),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Kit.GOLD)
+
+static var _gtex: Dictionary={}
+func _ground() -> Texture2D:
+	var season: int=int(vale.season_shown) if int(vale.season_shown)>=0 else 0
+	if not _gtex.has(season):
+		var t=vale._texture("ground_s%d.png" % season)
+		if t==null:
+			return null
+		var img: Image=t.get_image()
+		var k: float=minf(size.x/MAP_SIZE.x,(size.y-22.0)/MAP_SIZE.y)
+		img.resize(int(MAP_SIZE.x*k),int(MAP_SIZE.y*k),Image.INTERPOLATE_LANCZOS)
+		_gtex[season]=ImageTexture.create_from_image(img)
+	return _gtex[season]
 
 func _state_of(id: String) -> String:
 	if vale.camps!=null and vale.camps.camp().structures.has(id):

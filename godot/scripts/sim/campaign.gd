@@ -186,10 +186,10 @@ static func inventory_totals(c: Dictionary) -> Dictionary:
 	return t
 
 # ------------------------------------------------------------------ needs
-static func tick_needs(c: Dictionary,minutes: float,sleeping: bool) -> void:
+static func tick_needs(c: Dictionary,minutes: float,sleeping: bool,cold_unheated: bool=false) -> void:
 	var n: Dictionary=c.needs
 	if sleeping:
-		n.energy=minf(1.0,n.energy+0.0036*minutes)
+		n.energy=minf(1.0,n.energy+0.0036*minutes*(0.82 if cold_unheated else 1.0))     # a cold, unheated house gives worse rest
 		n.hunger=minf(1.0,n.hunger+0.00018*minutes)
 		n.thirst=minf(1.0,n.thirst+0.0003*minutes)
 	else:
@@ -829,11 +829,48 @@ static func welfare(state: Dictionary) -> Dictionary:
 # ------------------------------------------------------------------ daily
 ## Called once per simulated day by WorldSim (before the land tick). Returns events and a list of
 ## deliveries that need the scene/fauna (hens).
+## ---- stove / fireplace (M13): the only source of chimney smoke. It burns real wood from the inventory (carbon leaves through the burned counter).
+const HEAT_WOOD=0.35          ## kg C of wood burned per cold day to heat the house
+static func now_min(state: Dictionary) -> float:
+	return float(state.farm.world.day)*1440.0+float(state.minute)
+
+static func stove_lit(state: Dictionary) -> bool:
+	var c: Dictionary=state.farm.campaign
+	return c.has("fire") and float(c.fire.get("until",-1.0))>now_min(state)
+
+static func light_stove(state: Dictionary,hours: float,why: String) -> void:
+	var c: Dictionary=state.farm.campaign
+	var until: float=maxf(float(c.get("fire",{}).get("until",-1.0)),now_min(state)+hours*60.0)
+	c["fire"]={"until":until,"why":why}
+
+static func house_lived_in(state: Dictionary) -> bool:
+	var c: Dictionary=state.farm.campaign
+	var pr: Dictionary=Progress.ensure(c)
+	return str(c.structures.casa.state) in ["habitavel","melhorada","melhorado"] and int(pr.stats.get("nights",0))>=1
+
+## Cold day with an inhabited house and wood in the pantry: the stove heats it all day and burns HEAT_WOOD. Returns a message ("" when nothing happened).
+static func heat_house(state: Dictionary,temp: float) -> String:
+	if temp>=8.0 or not house_lived_in(state):
+		return ""
+	var c: Dictionary=state.farm.campaign
+	if qty(c,"madeira")<HEAT_WOOD-1e-9:
+		return "Frio e sem lenha para aquecer a casa: o descanso rende menos."
+	var lot=_take(c,"madeira",HEAT_WOOD)
+	if lot.is_empty():
+		return ""
+	c.counters["burnedC"]=float(c.counters.get("burnedC",0.0))+float(lot.C)
+	c.counters["burnedN"]=float(c.counters.get("burnedN",0.0))+float(lot.N)
+	light_stove(state,13.0,"aquecer")
+	return "O fogão aqueceu a casa e queimou %.2f kg C de lenha." % float(lot.C)
+
 static func daily(state: Dictionary,month: int,temp: float) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	var day: int=int(state.farm.world.day)
 	var events: Array=[]
 	var spawn: Array=[]
+	var heat_msg: String=heat_house(state,temp)
+	if heat_msg!="":
+		events.append(heat_msg)
 	ensure_market(c)
 	# market: restock vendor, relax saturation
 	for k in c.market:
@@ -960,8 +997,9 @@ static func validate(state: Dictionary) -> String:
 	var wood: float=float(g.get("woodTakenC",0.0))
 	var wood_inv: float=c.inv.get("madeira",{}).get("C",0.0)
 	var work_c: float=c.work.C if c.work!=null else 0.0
-	if absf(wood-(wood_inv+c.counters.structC+work_c))>1e-6:
-		return "madeira: %s vs %s" % [wood,wood_inv+c.counters.structC+work_c]
+	var burned: float=float(c.counters.get("burnedC",0.0))
+	if absf(wood-(wood_inv+c.counters.structC+work_c+burned))>1e-6:
+		return "madeira: %s vs %s" % [wood,wood_inv+c.counters.structC+work_c+burned]
 	return ""
 
 ## Physical matter bookkeeping across land, inventory and the outside world (kg C / N).
@@ -969,5 +1007,5 @@ static func material_report(state: Dictionary) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	var inv: Dictionary=inventory_totals(c)
 	var cnt: Dictionary=c.counters
-	return {"inv_C":inv.C,"inv_N":inv.N,"trough_C":c.trough.C,"nest_C":c.nest.C,"brood_C":float(c.get("brood",{}).get("C",0.0)),"boughtC":cnt.boughtC,"soldC":cnt.soldC,
+	return {"inv_C":inv.C,"inv_N":inv.N,"trough_C":c.trough.C,"nest_C":c.nest.C,"burnedC":float(c.counters.get("burnedC",0.0)),"brood_C":float(c.get("brood",{}).get("C",0.0)),"boughtC":cnt.boughtC,"soldC":cnt.soldC,
 		"eatenC":cnt.eatenC,"spoilC":cnt.spoilC,"structC":cnt.structC,"money":c.money}

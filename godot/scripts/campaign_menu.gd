@@ -212,7 +212,7 @@ func _inventory() -> void:
 		var it: Dictionary=Campaign.ITEMS[k]
 		var kk=k
 		var b=Button.new()
-		b.custom_minimum_size=Vector2(86,58)
+		b.custom_minimum_size=Vector2(88,74)
 		b.text=""
 		Kit.style_button(b,"tab_on" if inv_pick==k else "primary")
 		var v=VBoxContainer.new()
@@ -226,7 +226,8 @@ func _inventory() -> void:
 		ic_row.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		ic_row.add_child(ic)
 		v.add_child(ic_row)
-		var nl=Kit.label(str(it.name).substr(0,13),9,Kit.MUTED,false)
+		var nl=Kit.label(str(it.name),9,Kit.MUTED,true)
+		nl.custom_minimum_size=Vector2(78,0)
 		nl.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		nl.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		v.add_child(nl)
@@ -255,7 +256,17 @@ func _inventory() -> void:
 			var ik: String=inv_pick
 			_row(Kit.icon_for_item(ik,it2),"Comer 1","reduz a fome; gasta uma unidade","","Comer",func(): _report(vale.sim.eat(ik,1.0)))
 	_heading("Ferramentas")
-	_label(", ".join(c.tools))
+	var trow=HFlowContainer.new()
+	trow.add_theme_constant_override("h_separation",8)
+	for tl in c.tools:
+		var tb=PanelContainer.new()
+		tb.add_theme_stylebox_override("panel",Kit.box(Color(1,1,1,0.05),Color(Kit.GOLD.r,Kit.GOLD.g,Kit.GOLD.b,0.35),5,1))
+		var th=HBoxContainer.new()
+		th.add_child(Kit.icon(str(tl),22.0))
+		th.add_child(Kit.label(str(tl).capitalize(),11,Kit.CREAM,false))
+		tb.add_child(th)
+		trow.add_child(tb)
+	body.add_child(trow)
 
 ## Interactive map of the property.
 func _map() -> void:

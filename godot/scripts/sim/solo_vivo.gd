@@ -31,10 +31,11 @@ static func ensure(farm: Dictionary) -> Dictionary:
 			var d: float=absf(u-valley)
 			var sand: float=clampf(0.50-1.1*d+0.2*(_h(seed,i%w,i/w)-0.5),0.08,0.7)       # channel deposits are sandier
 			var gravel: float=clampf(0.04+0.45*d*d+0.08*_h(seed+3,i%w,i/w),0.02,0.35)     # hillslopes shed gravel
-			var clay: float=clampf(1.0-sand-gravel,0.08,0.8)
-			s["sand"]=sand
-			s["gravel"]=gravel
-			s["clay"]=clay
+			var clay: float=maxf(0.08,1.0-sand-gravel)
+			var tot: float=sand+gravel+clay
+			s["sand"]=sand/tot             # texture fractions always sum to exactly 1 (normalised)
+			s["gravel"]=gravel/tot
+			s["clay"]=clay/tot
 			s["compact"]=0.0
 			s["eroded"]=0.0
 			s["infil"]=infil_factor(s)

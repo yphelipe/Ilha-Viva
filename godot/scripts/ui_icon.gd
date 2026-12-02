@@ -51,5 +51,26 @@ func _draw() -> void:
 		"home":
 			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.38,0),c+Vector2(0,-s*0.38),c+Vector2(s*0.38,0)]),Color("#a85a3a"))
 			draw_rect(Rect2(c+Vector2(-s*0.28,0),Vector2(s*0.56,s*0.34)),Color("#d9c39a"),true)
+		"enxada":
+			draw_line(c+Vector2(s*0.3,-s*0.38),c+Vector2(-s*0.18,s*0.3),Color("#8a5a2e"),2.0)
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.38,s*0.12),c+Vector2(-s*0.08,s*0.42),c+Vector2(s*0.02,s*0.28),c+Vector2(-s*0.22,s*0.0)]),Color("#9aa3a8"))
+		"machado":
+			draw_line(c+Vector2(s*0.3,-s*0.38),c+Vector2(-s*0.22,s*0.38),Color("#8a5a2e"),2.0)
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.02,-s*0.34),c+Vector2(s*0.3,-s*0.12),c+Vector2(s*0.18,s*0.06),c+Vector2(-s*0.1,-s*0.04)]),Color("#aab2b6"))
+		"foice":
+			draw_line(c+Vector2(s*0.3,s*0.38),c+Vector2(s*0.0,-s*0.1),Color("#8a5a2e"),2.0)
+			draw_arc(c+Vector2(-s*0.06,-s*0.02),s*0.3,PI*1.05,PI*1.95,12,Color("#aab2b6"),2.0)
+		"balde":
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.28,-s*0.2),c+Vector2(s*0.28,-s*0.2),c+Vector2(s*0.2,s*0.36),c+Vector2(-s*0.2,s*0.36)]),Color("#8d99a0"))
+			draw_arc(c+Vector2(0,-s*0.2),s*0.28,PI,TAU,10,Color("#5c666b"),1.5)
+			draw_rect(Rect2(c+Vector2(-s*0.28,-s*0.22),Vector2(s*0.56,s*0.06)),Color("#b9c3c8"),true)
+		"regador":
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.3,-s*0.1),c+Vector2(s*0.12,-s*0.1),c+Vector2(s*0.12,s*0.34),c+Vector2(-s*0.3,s*0.34)]),Color("#5f88a8"))
+			draw_line(c+Vector2(s*0.12,s*0.05),c+Vector2(s*0.4,-s*0.22),Color("#476b88"),2.0)
+			draw_arc(c+Vector2(-s*0.09,-s*0.1),s*0.2,PI,TAU,8,Color("#476b88"),1.5)
+		"vara":
+			draw_line(c+Vector2(-s*0.36,s*0.36),c+Vector2(s*0.34,-s*0.34),Color("#7a5a30"),2.0)
+			draw_line(c+Vector2(s*0.34,-s*0.34),c+Vector2(s*0.38,s*0.1),Color("#d8d8d0"),1.0)
+			draw_circle(c+Vector2(s*0.38,s*0.14),2.0,Color("#d65b4a"))
 		_:
 			draw_line(c+Vector2(-s*0.3,s*0.3),c+Vector2(s*0.3,-s*0.3),Color("#c9b98f"),2.0)

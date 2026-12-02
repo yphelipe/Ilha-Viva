@@ -1447,6 +1447,9 @@ func _update_hud() -> void:
 ## and an exhausted hero is blocked from entering deep water (the creek collision is switched on only for him).
 ## M12 living soil on screen: the baked ground gets a shader fed by the simulation's own soil state (wetness, puddles, organic matter,
 ## sand, trampling). The hero's footsteps feed the same wear grid the animals use. Refreshed every second; no per-frame image work.
+func Campaign_stove_lit() -> bool:
+	return preload("res://scripts/sim/campaign.gd").stove_lit(sim.state)
+
 func Progress_stats_nights() -> int:
 	if camps==null:
 		return 0

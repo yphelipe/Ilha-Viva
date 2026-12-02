@@ -52,14 +52,16 @@ func _in_view(p: Vector2,pad: float=40.0) -> bool:
 	return absf(p.x-cam.get_screen_center_position().x)<half.x and absf(p.y-cam.get_screen_center_position().y)<half.y
 
 ## What the weather/season/occupancy allow right now (pure of rendering, used by tests and by _process).
-static func conditions(hour: float,season: int,temp: float,rain_mm: float,house_lived_in: bool,reduce_motion_on: bool) -> Dictionary:
+static func conditions(hour: float,season: int,temp: float,rain_mm: float,fire_lit: bool,reduce_motion_on: bool,veg: float=1.0) -> Dictionary:
 	if reduce_motion_on:
 		return {"fumaca":false,"borboletas":0,"vagalumes":0,"folhas":false}
-	var cooking: bool=(hour>=5.5 and hour<9.0) or (hour>=11.5 and hour<13.5) or (hour>=17.0 and hour<22.5)
 	var dry: bool=rain_mm<0.5
+	# smoke needs a REAL fire (the stove, lit by cooking or by heating with wood from the pantry), never a presumed schedule;
+	# butterflies are ambience only (not simulated animals) but scale with the simulated vegetation cover
+	var butter: int=int(roundf(6.0*clampf(veg/0.4,0.0,1.0)))
 	return {
-		"fumaca":house_lived_in and (cooking or temp<8.0),
-		"borboletas":(6 if (season in [0,1] and hour>=9.0 and hour<18.0 and temp>15.0 and dry) else 0),
+		"fumaca":fire_lit,
+		"borboletas":(butter if (season in [0,1] and hour>=9.0 and hour<18.0 and temp>15.0 and dry) else 0),
 		"vagalumes":(10 if (season in [0,1] and hour>=19.0 and hour<23.0 and temp>12.0 and dry) else 0),
 		"folhas":season==2 and dry and hour>=8.0 and hour<19.0}
 
@@ -72,12 +74,12 @@ func _process(delta: float) -> void:
 		rebuild_t=2.0
 		reduce=reduce_motion()
 		var cal=vale.sim.calendar()
-		var lived: bool=false
-		if vale.camps!=null:
-			var c: Dictionary=vale.camps.camp()
-			var stt: String=str(c.structures.casa.state)
-			lived=stt in ["habitavel","melhorada","melhorado"] and int(vale.Progress_stats_nights())>=1
-		var cond: Dictionary=conditions(float(cal.hour)+float(cal.min)/60.0,int(cal.season),float(vale.sim.air_temp()),float(cal.weather.rainMm),lived,reduce)
+		var fire: bool=vale.camps!=null and vale.Campaign_stove_lit()
+		var veg: float=0.0
+		for cell in vale.sim.state.farm.world.cells:
+			veg+=float(cell.soil.plantC)
+		veg/=float(maxi(1,vale.sim.state.farm.world.cells.size()))
+		var cond: Dictionary=conditions(float(cal.hour)+float(cal.min)/60.0,int(cal.season),float(vale.sim.air_temp()),float(cal.weather.rainMm),fire,reduce,veg)
 		stats=cond.duplicate()
 		smoke_on=bool(cond.fumaca)
 		leaves_on=bool(cond.folhas)

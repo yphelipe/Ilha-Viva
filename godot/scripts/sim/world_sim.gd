@@ -92,7 +92,7 @@ func advance(minutes: float) -> Array:
 		var step=minf(minutes,1440.0-state.minute)
 		Fauna.metabolize(state.fauna,state.farm,step,air_temp())
 		if state.farm.has("campaign"):
-			Campaign.tick_needs(state.farm.campaign,step,sleeping)
+			Campaign.tick_needs(state.farm.campaign,step,sleeping,sleeping and air_temp()<5.0 and not Campaign.stove_lit(state))
 			for e in Campaign.progress_work(state,step):
 				out.append(e)
 				state.journal.append("D%d %s" % [day(),e])
@@ -284,6 +284,7 @@ func collect_wood(cell: int) -> Dictionary:
 func process_food(id: String,kg: float) -> Dictionary:
 	var r=Campaign.process(state,id,kg)
 	if r.ok:
+		Campaign.light_stove(state,3.0,"cozinhar")      # cooking lights the stove: that is the smoke's cause
 		advance(25.0*kg*Progress.minutes_mult(camp(),"agricultura"))
 		_with(r,Progress.award(state,"agricultura",3,"processed"))
 	return r
