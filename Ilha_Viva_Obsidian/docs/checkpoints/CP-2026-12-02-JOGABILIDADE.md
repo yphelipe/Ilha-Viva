@@ -17,3 +17,6 @@ Complemento de direção: usuário concedeu liberdade para revisar soluções qu
 
 
 Atualização CP-63: execução auditada em d95c274e78662c8d9f8ac3cecd4e59edc0015265; painel 65,37%, saldo publicado 1.758, 38 autorizados restantes. Usuário solicitou maior riqueza de cores sem exagero. Ver [[../DIRECAO_ARTISTICA_E_ACABAMENTO]] seção Cor, contraste e identidade visual. Reconciliar linguagem artística M13, testar remapeamento seletivo e incluir na próxima missão unificada. Sem alteração de execução ou gasto.
+
+
+M13 concluída: HEAD confirmado d95c274e78662c8d9f8ac3cecd4e59edc0015265, CP-63, 65,37% estimado, 242 créditos consumidos, saldo publicado 1.758, 38 restantes autorizados (fauna 11, paisagem 21, moradores 5, ações 1, construções 0). Direção sazonal refinada no relatório artístico: primavera máxima riqueza, verão/outono moderados, inverno poucas cores e acentos quentes. Próxima missão M14: cena vertical, paleta, ambiente, UI, animações, oportunidades, narrativa, áudio, QA. Lote 260 segue pendente; CI do HEAD não confirmado (consulta push sem resultados), teste físico pendente. Nenhum runtime ou gasto alterado pelo planejamento.
