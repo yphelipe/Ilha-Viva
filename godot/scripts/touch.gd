@@ -12,16 +12,23 @@ func _ready() -> void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+const Prefs=preload("res://scripts/prefs.gd")
+
+func _in_stick_zone(pos: Vector2,s: Vector2,lay: Dictionary) -> bool:
+	var half: bool=pos.y>s.y*0.5
+	return half and ((pos.x>s.x*0.58) if lay.left else (pos.x<s.x*0.42))
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			var s: Vector2 = get_viewport_rect().size
-			if event.position.x<s.x*.42 and event.position.y>s.y*.55 and move_id<0:
+			var lay: Dictionary=Prefs.layout(s)
+			if _in_stick_zone(event.position,s,lay) and event.position.y>s.y*.55 and move_id<0:
 				move_id=event.index
 				anchor=event.position
-			elif event.position.distance_to(Vector2(s.x-50,s.y-124))<30 and action_label!="":
+			elif event.position.distance_to(lay.act)<lay.act_r+4.0 and action_label!="":
 				action_pressed.emit()
-			elif event.position.x>s.x*.78 and event.position.y>s.y*.56 and run_id<0:
+			elif event.position.distance_to(lay.run)<lay.run_r+14.0 and run_id<0:
 				run_id=event.index
 				running=true
 		else:
@@ -33,7 +40,7 @@ func _input(event: InputEvent) -> void:
 				running=false
 		queue_redraw()
 	elif event is InputEventScreenDrag and event.index==move_id:
-		axis=((event.position-anchor)/RADIUS).limit_length()
+		axis=((event.position-anchor)/Prefs.layout(get_viewport_rect().size).radius).limit_length()
 		queue_redraw()
 
 func _notification(what: int) -> void:
@@ -46,15 +53,36 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
 	var s: Vector2 = get_viewport_rect().size
-	var center = anchor if move_id>=0 else Vector2(62,s.y-62)
-	draw_circle(center,RADIUS,Color(0.19,0.28,0.20,0.65))
-	draw_arc(center,RADIUS,0,TAU,48,Color(0.95,0.92,0.77,0.7),2,true)
-	draw_circle(center+axis*RADIUS*.7,17,Color(0.89,0.86,0.66,0.8))
-	var run_center=Vector2(s.x-50,s.y-52)
-	draw_circle(run_center,30,Color(0.21,0.34,0.25,0.78) if not running else Color(0.66,0.53,0.29,0.92))
-	draw_string(ThemeDB.fallback_font,run_center+Vector2(-22,5),"Correr",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color.WHITE)
+	var lay: Dictionary=Prefs.layout(s)
+	var hc: bool=bool(Prefs.get_pref("contraste"))
+	var R: float=lay.radius
+	var center: Vector2 = anchor if move_id>=0 else lay.stick
+	var wood: Color=Color(0.16,0.12,0.08,0.82 if hc else 0.62)
+	var ring: Color=Color(1.0,0.95,0.78,1.0 if hc else 0.8)
+	# direcional: base de madeira escura, aro dourado e cruz sutil (orienta sem texto)
+	draw_circle(center+Vector2(0,2),R+2,Color(0,0,0,0.25))
+	draw_circle(center,R,wood)
+	draw_arc(center,R,0,TAU,48,ring,2.5 if hc else 2.0,true)
+	for d in [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT]:
+		draw_circle(center+d*R*0.72,2.2,ring)
+	draw_circle(center+axis*R*.62,R*0.4,Color(0.89,0.80,0.52,0.92))
+	draw_arc(center+axis*R*.62,R*0.4,0,TAU,32,Color(0.35,0.25,0.12,0.9),1.5,true)
+	var rc: Vector2=lay.run
+	var rr: float=lay.run_r
+	draw_circle(rc+Vector2(0,2),rr+2,Color(0,0,0,0.25))
+	draw_circle(rc,rr,Color(0.66,0.53,0.29,0.95) if running else Color(0.18,0.30,0.21,0.9 if hc else 0.78))
+	draw_arc(rc,rr,0,TAU,40,ring,2.0,true)
+	# ícone de corrida (setas de velocidade), não só texto
+	var ic: Color=Color.WHITE
+	draw_line(rc+Vector2(-9,-4),rc+Vector2(4,-4),ic,2.0)
+	draw_line(rc+Vector2(-12,2),rc+Vector2(1,2),ic,2.0)
+	draw_line(rc+Vector2(-9,8),rc+Vector2(4,8),ic,2.0)
+	draw_polyline(PackedVector2Array([rc+Vector2(6,-6),rc+Vector2(12,2),rc+Vector2(6,10)]),ic,2.2)
 	if action_label!="":
-		var act=Vector2(s.x-50,s.y-124)
-		draw_circle(act,28,Color(0.55,0.42,0.22,0.88))
-		draw_arc(act,28,0,TAU,40,Color(0.98,0.90,0.66,0.9),2,true)
-		draw_string(ThemeDB.fallback_font,act+Vector2(-26,5),action_label,HORIZONTAL_ALIGNMENT_CENTER,52,13,Color.WHITE)
+		var ac: Vector2=lay.act
+		var ar: float=lay.act_r
+		draw_circle(ac+Vector2(0,2),ar+2,Color(0,0,0,0.25))
+		draw_circle(ac,ar,Color(0.55,0.42,0.22,0.95))
+		draw_arc(ac,ar,0,TAU,40,Color(0.98,0.90,0.66,1.0),2.5,true)
+		var fs: int=int(round(13.0*float(lay.k)*Prefs.text_scale()))
+		draw_string(ThemeDB.fallback_font,ac+Vector2(-ar,fs*0.35),action_label,HORIZONTAL_ALIGNMENT_CENTER,ar*2.0,fs,Color.WHITE)

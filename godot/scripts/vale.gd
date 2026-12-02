@@ -7,6 +7,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const TouchScript = preload("res://scripts/touch.gd")
 const AnimalScript = preload("res://scripts/animal.gd")
 const Estacoes = preload("res://scripts/estacoes.gd")
+const Prefs = preload("res://scripts/prefs.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
 const Capture = preload("res://scripts/field_capture.gd")
 const WorldSim = preload("res://scripts/sim/world_sim.gd")
@@ -65,6 +66,7 @@ var message_time: float = 0.0
 var selected_plot: int = -1
 var autosave_day: int = -1
 var touch: Control
+var hud_labels: Array=[]
 var sync_timer: float = 0.0
 var decor = null
 var camps = null
@@ -1031,10 +1033,18 @@ func _label(parent: Node,pos: Vector2,size: int) -> Label:
 	l.add_theme_color_override("font_color",Color("#fff1ce"))
 	l.add_theme_color_override("font_outline_color",Color("#243629"))
 	l.add_theme_constant_override("outline_size",5)
-	l.add_theme_font_size_override("font_size",size)
+	l.add_theme_font_size_override("font_size",roundi(float(size)*Prefs.text_scale()))
+	l.set_meta("base_size",size)
 	l.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)
+	hud_labels.append(l)
 	return l
+
+## M14: escala de texto do HUD (acessibilidade); reaplicada na hora quando a preferência muda.
+func apply_text_scale() -> void:
+	for l in hud_labels:
+		if is_instance_valid(l):
+			l.add_theme_font_size_override("font_size",roundi(float(l.get_meta("base_size",11))*Prefs.text_scale()))
 
 func _button(parent: Node,text: String,cb: Callable) -> Button:
 	var b=Button.new()

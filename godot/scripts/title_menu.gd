@@ -172,7 +172,7 @@ func _stagger_in() -> void:
 			i+=1
 
 func _build_cfg() -> void:
-	panel_cfg=_panel(440,360)
+	panel_cfg=_panel(440,470)
 	var vb: VBoxContainer=VBoxContainer.new()
 	vb.add_theme_constant_override("separation",8)
 	panel_cfg.add_child(vb)
@@ -184,6 +184,7 @@ func _build_cfg() -> void:
 	build_volume_sliders(vb,vale)
 	build_camera_option(vb,vale)
 	build_motion_option(vb,vale)
+	build_control_options(vb,vale)
 	var back: Button=Button.new()
 	back.text="Voltar"
 	preload("res://scripts/ui_kit.gd").style_button(back,"primary")
@@ -256,6 +257,46 @@ static func build_camera_option(parent: Control,vale_ref: Node) -> void:
 	row.add_child(l)
 	row.add_child(ob)
 	parent.add_child(row)
+
+## M14: controles de toque e acessibilidade (escala, canhoto, texto, alto contraste); vale na hora e é persistido.
+static func build_control_options(parent: Control,vale_ref: Node) -> void:
+	var Prefs=preload("res://scripts/prefs.gd")
+	var rows: Array=[["Botões de toque","escala",Prefs.SCALES],["Tamanho do texto","texto",Prefs.TEXTS]]
+	for r in rows:
+		var row: HBoxContainer=HBoxContainer.new()
+		var l: Label=Label.new()
+		l.text=str(r[0])
+		l.custom_minimum_size=Vector2(110,0)
+		var ob: OptionButton=OptionButton.new()
+		ob.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		var sel: int=0
+		var key: String=str(r[1])
+		for i in range(r[2].size()):
+			ob.add_item(str(r[2][i][0]),i)
+			if absf(float(r[2][i][1])-float(Prefs.get_pref(key)))<0.01:
+				sel=i
+		ob.select(sel)
+		preload("res://scripts/ui_kit.gd").style_button(ob,"primary")
+		var opts: Array=r[2]
+		ob.item_selected.connect(func(i: int):
+			Prefs.set_pref(key,float(opts[i][1]))
+			vale_ref.apply_text_scale()
+			if vale_ref.touch!=null:
+				vale_ref.touch.queue_redraw())
+		row.add_child(l)
+		row.add_child(ob)
+		parent.add_child(row)
+	for t in [["Modo canhoto (controles espelhados)","canhoto"],["Alto contraste nos controles","contraste"]]:
+		var cb: CheckBox=CheckBox.new()
+		cb.text=str(t[0])
+		cb.button_pressed=bool(Prefs.get_pref(str(t[1])))
+		cb.add_theme_font_size_override("font_size",16)
+		var k2: String=str(t[1])
+		cb.toggled.connect(func(on: bool):
+			Prefs.set_pref(k2,on)
+			if vale_ref.touch!=null:
+				vale_ref.touch.queue_redraw())
+		parent.add_child(cb)
 
 ## "Reduzir movimento" (M12): turns the atmospheric layer off (smoke, insects, fireflies, leaves) without touching the simulation.
 static func build_motion_option(parent: Control,vale_ref: Node) -> void:
