@@ -11,3 +11,6 @@ Complemento de pesquisa: [[../PESQUISA_COMPETITIVA_E_SUCESSO_M12]], commit 59ee4
 
 
 Complemento: [[../ESTRATEGIA_LANCAMENTO_E_CENARIOS]], commit 2b80c79. Pesquisa pública de 02/12/2026, cenários comerciais e técnicos, alternativas de monetização não aprovadas, gates Play Store e plano de testes. Priorizar e integrar na próxima missão após auditoria, sem modificar execução atual.
+
+
+Complemento de direção: usuário concedeu liberdade para revisar soluções que possam levar o jogo ao fracasso. Aplicar julgamento profissional e evidências de jogabilidade, preservar animações, ambientação, realismo e qualidade global; documentar mudanças e motivos. Não confundir autonomia criativa com autorização de gastos, mudanças irreversíveis ou aprovação de propostas pendentes. Próxima missão somente após auditoria M12.
