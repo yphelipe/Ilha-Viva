@@ -6,28 +6,28 @@
       "chegou": false,
       "dist_px": 0.0,
       "modo": "stroll",
-      "nó": "r3",
-      "quadros": 169,
+      "nó": "cruz",
+      "quadros": 361,
       "v_media_ms": 0.0,
       "v_pico_ms": 0.0
     },
     {
       "chegou": true,
-      "dist_px": 151.6,
+      "dist_px": 261.8,
       "modo": "walk",
-      "nó": "cruz",
-      "quadros": 300,
+      "nó": "r2b",
+      "quadros": 514,
       "v_media_ms": 1.5,
       "v_pico_ms": 1.5
     },
     {
       "chegou": true,
-      "dist_px": 114.3,
+      "dist_px": 0.0,
       "modo": "walk",
       "nó": "r2b",
-      "quadros": 222,
-      "v_media_ms": 1.5,
-      "v_pico_ms": 1.5
+      "quadros": 0,
+      "v_media_ms": 0.0,
+      "v_pico_ms": 0.0
     },
     {
       "chegou": true,
@@ -40,28 +40,28 @@
     },
     {
       "chegou": true,
-      "dist_px": 151.8,
+      "dist_px": 150.6,
       "modo": "run",
       "nó": "r1",
-      "quadros": 130,
+      "quadros": 129,
       "v_media_ms": 3.4,
       "v_pico_ms": 3.4
     },
     {
       "chegou": true,
-      "dist_px": 232.3,
+      "dist_px": 233.5,
       "modo": "run",
       "nó": "leste",
-      "quadros": 199,
+      "quadros": 200,
       "v_media_ms": 3.4,
       "v_pico_ms": 3.4
     },
     {
       "chegou": true,
-      "dist_px": 145.9,
+      "dist_px": 145.4,
       "modo": "walk",
       "nó": "v_r1",
-      "quadros": 277,
+      "quadros": 276,
       "v_media_ms": 1.5,
       "v_pico_ms": 1.5
     },
@@ -76,7 +76,7 @@
     },
     {
       "chegou": true,
-      "dist_px": 9.7,
+      "dist_px": 9.5,
       "modo": "walk",
       "nó": "v_clara",
       "quadros": 21,

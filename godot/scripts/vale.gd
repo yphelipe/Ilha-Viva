@@ -2129,6 +2129,11 @@ func _video_m15() -> void:
 func _steer(target: Vector2,mag: float,run: bool) -> void:
 	var d: Vector2=(target-hero.position)
 	var v: Vector2=d.normalized()*mag if d.length()>1.0 else Vector2.ZERO
+	if mag<0.5:
+		# passeio: o analógico de toque entrega inclinações pequenas (as ações de teclado têm zona morta de 0,5)
+		touch.set("axis",v)
+		return
+	touch.set("axis",Vector2.ZERO)
 	Input.action_release("ui_left")
 	Input.action_release("ui_right")
 	Input.action_release("ui_up")
@@ -2148,6 +2153,7 @@ func _steer(target: Vector2,mag: float,run: bool) -> void:
 	Input.parse_input_event(ev)
 
 func _release_steer() -> void:
+	touch.set("axis",Vector2.ZERO)
 	for a in ["ui_left","ui_right","ui_up","ui_down"]:
 		Input.action_release(a)
 	var ev: InputEventKey=InputEventKey.new()
