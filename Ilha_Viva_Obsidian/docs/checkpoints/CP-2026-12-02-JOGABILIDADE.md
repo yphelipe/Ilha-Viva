@@ -1,0 +1,7 @@
+# Checkpoint de planejamento | 02/12/2026 | M12 em execução
+
+Base auditada: CP-61, `5c85e52086ab211c3bff4b54424c51b5aa652fe0`. Painel vigente 60,32% (nova metodologia); saldo anterior 1.778; 58 gerações ainda autorizadas; reserva 300; proposta de 260 não autorizada. Valores anteriores à entrega da M12, não medições atuais.
+
+Decisão do usuário: jogo de duração aberta, sem vitória global, dificuldade equilibrada (nem fácil demais, nem maçante), objetivos significativos e variados mesmo após muitas horas. Realismo causal, beleza, animação e autonomia são pilares. Ver [[../EXPERIENCIA_DO_JOGADOR_E_RETENCAO]], [[../AMBIENTACAO_SOLO_E_ACABAMENTO_ANIMADO]], [[../BIBLIA_PERSONAGENS_FAMILIAS]], [[../PORTOES_QUALIDADE_PROFISSIONAL]], [[../EXPERIENCIA_INTERFACE_AUDIO_NARRATIVA]]. GDD e índice atualizados. Projetos e histórias individuais podem terminar; sandbox não. Evitar grind, punição por ausência e retenção compulsiva. Não confundir objetivo de design com conteúdo comprovadamente ilimitado.
+
+Próximo passo: deixar Claude concluir M12; auditar HEAD, evidências, CI e orçamento; reconciliar documentação da execução e incorporar todas as exigências em uma missão unificada, sem repetir entregas. Nenhuma alteração de runtime, teste, geração ou autorização adicional nesta revisão.
