@@ -323,3 +323,7 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## Continuidade M11+ | 02/12/2026
 [[docs/checkpoints/CP-2026-12-02-AMBIENTACAO]]: ponto de retomada do planejamento. [[docs/AMBIENTACAO_SOLO_E_ACABAMENTO_ANIMADO]] reúne solo vivo, efeitos ambientais, animações e interface; [[docs/BIBLIA_PERSONAGENS_FAMILIAS]], [[docs/PORTOES_QUALIDADE_PROFISSIONAL]] e [[docs/EXPERIENCIA_INTERFACE_AUDIO_NARRATIVA]] preservam diretrizes anteriores. Claude segue M11; antes da próxima missão conferir HEAD, checkpoint e saldo da branch de execução, sem duplicar trabalho.
+
+
+## Continuidade M12+ | Experiência do jogador e sandbox
+[[docs/EXPERIENCIA_DO_JOGADOR_E_RETENCAO]] e [[docs/checkpoints/CP-2026-12-02-JOGABILIDADE]] registram progressão sem final obrigatório, dificuldade justa e variedade causal sem grind. Complementam [[docs/AMBIENTACAO_SOLO_E_ACABAMENTO_ANIMADO]], GDD e as diretrizes anteriores. M12 está em execução; auditar o HEAD publicado antes de consolidar a próxima missão única. Nenhuma autorização nova de arte.
