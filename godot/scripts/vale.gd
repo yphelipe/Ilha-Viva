@@ -32,6 +32,7 @@ var water_state: String="terra"
 var water_hint_t: float=0.0
 const AguaHero=preload("res://scripts/sim/agua_hero.gd")
 const SoloVivo=preload("res://scripts/sim/solo_vivo.gd")
+var ambiente
 var solo_mat: ShaderMaterial
 var solo_timer: float=0.0
 var solo_last_pos: Vector2=Vector2.ZERO
@@ -229,6 +230,9 @@ func _ready() -> void:
 	_setup_wind.call_deferred()
 	_build_ui()
 	_start_world()
+	ambiente=preload("res://scripts/ambiente_vivo.gd").new()
+	add_child(ambiente)
+	ambiente.setup(self)
 	if not smoke and not _capture_mode():
 		_setup_audio()
 		_open_title.call_deferred()
@@ -248,6 +252,8 @@ func _ready() -> void:
 				_video_cutscene.call_deferred()
 			elif arg=="--video-m08":
 				_video_m08.call_deferred()
+			elif arg=="--video-m12":
+				_video_m12.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -658,7 +664,7 @@ func _open_title() -> void:
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12":
 			return true
 	return false
 
@@ -1413,6 +1419,11 @@ func _update_hud() -> void:
 ## and an exhausted hero is blocked from entering deep water (the creek collision is switched on only for him).
 ## M12 living soil on screen: the baked ground gets a shader fed by the simulation's own soil state (wetness, puddles, organic matter,
 ## sand, trampling). The hero's footsteps feed the same wear grid the animals use. Refreshed every second; no per-frame image work.
+func Progress_stats_nights() -> int:
+	if camps==null:
+		return 0
+	return int(preload("res://scripts/sim/progress.gd").ensure(camps.camp()).stats.get("nights",0))
+
 func _update_solo(delta: float) -> void:
 	if sim==null or ground_sprite==null or not sim.state.farm.has("world"):
 		return
@@ -1637,6 +1648,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_estados(self,folder)
 	elif "--interior" in OS.get_cmdline_user_args():
 		ok=await Capture.run_interior(self,folder)
+	elif "--ambiente" in OS.get_cmdline_user_args():
+		ok=await Capture.run_ambiente(self,folder)
 	elif "--solo" in OS.get_cmdline_user_args():
 		ok=await Capture.run_solo(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
@@ -1672,6 +1685,97 @@ func _video_cutscene() -> void:
 
 ## M08 demo for Movie Maker: title screen -> tools at the garden (hoe, watering can, sickle, axe) -> residents and a contextual conversation.
 ## godot --write-movie out.avi --fixed-fps 30 -- --campaign --video-m08
+## Walks the hero to `target` at `speed` px/s driving the real visual state machine, so water, footsteps (soil wear) and splash react like in play.
+func _walk_to(target: Vector2,speed: float,run: bool=false) -> void:
+	while hero.position.distance_to(target)>1.5:
+		var dt: float=get_process_delta_time()
+		var d: Vector2=(target-hero.position)
+		var step: float=minf(d.length(),speed*float(hero.water_mult)*dt)
+		if absf(d.x)>absf(d.y):
+			hero.dir="right" if d.x>0 else "left"
+		else:
+			hero.dir="down" if d.y>0 else "up"
+		hero.position+=d.normalized()*step
+		hero.call("visual_step",step,run,dt)
+		await get_tree().process_frame
+
+## M12 demo video: menu, soil under a storm, swimming (entry, strokes, exit), smoke and fireflies. Run with --write-movie.
+func _video_m12() -> void:
+	Capture._set_time(self,10.0*60.0)
+	Capture._pause(self,true)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.nights=1
+	title_pending=true
+	_open_title()
+	await get_tree().create_timer(4.0).timeout
+	await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	hero.set_physics_process(false)
+	# 1) swimming across the creek
+	var deep=null
+	var pts0: PackedVector2Array=water_polys[0]
+	var yy: float=pts0[0].y
+	while yy<pts0[0].y+400.0 and deep==null:
+		var xx: float=pts0[0].x-30.0
+		while xx<pts0[0].x+120.0 and deep==null:
+			if AguaHero.depth(Vector2(xx,yy),water_polys)>=1.0 and absf(yy-415.0)<70.0:
+				deep=Vector2(xx,yy)
+			xx+=2.0
+		yy+=2.0
+	cam.zoom=Vector2(2.4,2.4)
+	hero.position=deep+Vector2(-60,0)
+	hero.dir="right"
+	hero.call("visual_step",0.0,false,0.2)
+	await get_tree().create_timer(1.2).timeout
+	await _walk_to(deep+Vector2(70,0),50.0)
+	await get_tree().create_timer(0.8).timeout
+	await _walk_to(deep+Vector2(-70,0),50.0)
+	await get_tree().create_timer(0.8).timeout
+	# 2) storm on the soil, then the trampled lane (same simulation, shader reads it)
+	cam.zoom=Vector2(1.6,1.6)
+	hero.position=Vector2(760,430)
+	Capture._place(self,hero.position)
+	var farm: Dictionary=sim.state.farm
+	SoloVivo.ensure(farm)
+	var Land=load("res://scripts/sim/land.gd")
+	for c in farm.world.cells:
+		c.soil.water=70.0
+		c.surface=0.0
+	await get_tree().create_timer(1.5).timeout
+	for k in range(3):
+		var nw=Land.world_advance(farm.world,{"rainMm":30.0,"tempC":14.0,"light":0.3,"month":4,"daylightHours":13.0},true)
+		if not nw.is_empty():
+			farm.world=nw
+		solo_timer=0.0
+		await get_tree().create_timer(1.1).timeout
+	for i in range(14):
+		SoloVivo.step_on(farm,Vector2(640.0+float(i)*24.0,380.0+float(i)*3.0),60.0)
+		SoloVivo.step_on(farm,Vector2(640.0+float(i)*24.0+12.0,383.0+float(i)*3.0),60.0)
+	solo_timer=0.0
+	await _walk_to(Vector2(900,452),55.0)
+	await get_tree().create_timer(1.0).timeout
+	# 3) dusk: chimney smoke and fireflies by the creek
+	Capture._set_time(self,19.2*60.0)
+	cam.zoom=Vector2(1.9,1.9)
+	hero.position=Vector2(800,330)
+	Capture._place(self,Vector2(820,240))
+	ambiente.smoke_on=true
+	ambiente.set_process(false)
+	for i in range(160):
+		ambiente.tick(0.04)
+	ambiente.set_process(true)
+	await get_tree().create_timer(3.5).timeout
+	# 4) the animated menu
+	if camps!=null:
+		menu.toggle(true)
+		for t in ["status","shop","village"]:
+			menu._tab(t)
+			await get_tree().create_timer(1.4).timeout
+		menu.toggle(false)
+	await get_tree().create_timer(0.8).timeout
+	print("M12_VIDEO_OK")
+	get_tree().quit()
+
 func _video_m08() -> void:
 	Capture._set_time(self,9.5*60.0)
 	Capture._pause(self,true)

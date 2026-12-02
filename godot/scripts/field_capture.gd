@@ -837,3 +837,77 @@ static func run_solo(world: Node2D,folder: String) -> bool:
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true
+
+
+## M12 atmospheric layer showcase (forced ON for the shot; the real causes are covered by ambiente_tests): chimney smoke, butterflies near flowers, fireflies at the creek.
+## Run: -- --campaign --ambiente --capture-dir=<dir>
+static func run_ambiente(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	var amb=world.ambiente
+	amb.set_process(false)
+	world.hero.set_physics_process(false)
+	# 1) smoke from the chimney at dusk
+	_set_time(world,18.5*60.0)
+	amb.smoke_on=true
+	world.hero.position=Vector2(800,330)
+	cam.zoom=Vector2(1.8,1.8)
+	_place(world,Vector2(820,230))
+	cam.force_update_scroll()
+	cam.reset_smoothing()
+	for i in range(260):
+		amb.tick(0.04)
+	amb.queue_redraw()
+	await tree.process_frame
+	if not await save_view(world,folder+"/ambiente_fumaca.png"):
+		return false
+	amb.smoke_on=false
+	amb.puffs.clear()
+	# 2) butterflies at flowers, mid-morning
+	_set_time(world,10.5*60.0)
+	var fl=null
+	for it in world.decor.items:
+		if it.kind=="flower" and it.node!=null and it.node.position.x>600 and it.node.position.x<900:
+			fl=it.node.position
+			break
+	if fl!=null:
+		world.hero.position=fl+Vector2(30,30)
+		_place(world,fl)
+		amb._fit(amb.bugs,6,false)
+		for b in amb.bugs:
+			b.a=world.hero.position+Vector2(-50.0+float(b.c)*35.0+float(amb.bugs.find(b))*9.0,-40.0+float(amb.bugs.find(b))*7.0)
+			b.p=b.a
+		cam.zoom=Vector2(2.6,2.6)
+		cam.force_update_scroll()
+		cam.reset_smoothing()
+		for i in range(10):
+			amb.queue_redraw()
+			await tree.process_frame
+		if not await save_view(world,folder+"/ambiente_borboletas.png"):
+			return false
+	amb.bugs.clear()
+	# 3) fireflies at dusk near the creek
+	_set_time(world,20.8*60.0)
+	var q: Vector2=world.water_polys[0][int(world.water_polys[0].size()/3)]
+	world.hero.position=q+Vector2(26,10)
+	_place(world,q)
+	amb._fit(amb.flies,10,true)
+	for f in amb.flies:
+		f.a=world.hero.position+Vector2(-70.0+float(amb.flies.find(f))*16.0,-50.0+float((amb.flies.find(f)*37)%80))
+		f.p=f.a
+	cam.zoom=Vector2(2.2,2.2)
+	cam.force_update_scroll()
+	cam.reset_smoothing()
+	for i in range(10):
+		amb.queue_redraw()
+		await tree.process_frame
+	if not await save_view(world,folder+"/ambiente_vagalumes.png"):
+		return false
+	amb.flies.clear()
+	amb.set_process(true)
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true

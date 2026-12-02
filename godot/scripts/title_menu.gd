@@ -139,6 +139,7 @@ func _build_cfg() -> void:
 	vb.add_child(h)
 	build_volume_sliders(vb,vale)
 	build_camera_option(vb,vale)
+	build_motion_option(vb,vale)
 	var back: Button=Button.new()
 	back.text="Voltar"
 	preload("res://scripts/ui_kit.gd").style_button(back,"primary")
@@ -211,6 +212,21 @@ static func build_camera_option(parent: Control,vale_ref: Node) -> void:
 	row.add_child(l)
 	row.add_child(ob)
 	parent.add_child(row)
+
+## "Reduzir movimento" (M12): turns the atmospheric layer off (smoke, insects, fireflies, leaves) without touching the simulation.
+static func build_motion_option(parent: Control,vale_ref: Node) -> void:
+	var cb: CheckBox=CheckBox.new()
+	cb.text="Reduzir movimento e efeitos"
+	var cf=ConfigFile.new()
+	cf.load("user://config.cfg")
+	cb.button_pressed=bool(cf.get_value("motion","reduce",false))
+	cb.add_theme_font_size_override("font_size",16)
+	cb.toggled.connect(func(on: bool):
+		var c2=ConfigFile.new()
+		c2.load("user://config.cfg")
+		c2.set_value("motion","reduce",on)
+		c2.save("user://config.cfg"))
+	parent.add_child(cb)
 
 func _build_confirm() -> void:
 	panel_confirm=_panel(480,190)

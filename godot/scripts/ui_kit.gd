@@ -51,6 +51,31 @@ static func style_button(b: Button,kind: String="primary") -> void:
 	b.add_theme_color_override("font_color",CREAM if kind!="blocked" else MUTED)
 	b.add_theme_color_override("font_hover_color",Color.WHITE)
 	b.focus_mode=Control.FOCUS_NONE
+	_micro(b)
+
+## Micro-animation of focus/press (M12): 4% grow on hover, 4% shrink on press, short (80 ms) and cancelable; off with "reduzir movimento".
+static func _micro(b: Control) -> void:
+	if b.has_meta("micro") or ambiente_reduce():
+		return
+	b.set_meta("micro",true)
+	b.resized.connect(func(): b.pivot_offset=b.size*0.5)
+	var go=func(sc: float):
+		if not b.is_inside_tree():
+			return
+		var old=b.get_meta("tw") if b.has_meta("tw") else null
+		if old!=null and old.is_valid():
+			old.kill()
+		var tw=b.create_tween()
+		b.set_meta("tw",tw)
+		tw.tween_property(b,"scale",Vector2(sc,sc),0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	b.mouse_entered.connect(func(): go.call(1.04))
+	b.mouse_exited.connect(func(): go.call(1.0))
+	b.button_down.connect(func(): go.call(0.96))
+	b.button_up.connect(func(): go.call(1.0))
+
+static func ambiente_reduce() -> bool:
+	var cf=ConfigFile.new()
+	return cf.load("user://config.cfg")==OK and bool(cf.get_value("motion","reduce",false))
 
 static func label(text: String,size: int=11,color: Color=CREAM,wrap: bool=true) -> Label:
 	var l=Label.new()

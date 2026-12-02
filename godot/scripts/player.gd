@@ -34,6 +34,9 @@ var speed_scale: float = 1.0
 var water_mult: float = 1.0         # wading/swimming slows the body (set by the valley from sim/agua_hero.gd)
 var water_sub: float = 0.0          # fraction of the body below the waterline (visual clip, no new art)
 var water_t: float = 0.0
+var water_state_prev: String="terra"
+var bob: float=0.0
+var splash: Array=[]
 signal stepped(run: bool)             # a foot touched the ground (walk/run frames 0 and 4): footstep sound hook
 var last_step_idx: int = -1
 
@@ -236,7 +239,7 @@ func _set_frame(action: String,index: int) -> void:
 	sprite.scale = Vector2(-sc if f.mirror else sc,sc)
 	sprite.offset = Vector2(-(f.w-f.ax if f.mirror else f.ax),-f.ay)
 	# Whole-pixel feet anchor on screen-space grid (prevents sub-pixel shimmer).
-	sprite.position = position.round()-position
+	sprite.position = position.round()-position+Vector2(0,bob)
 	# waterline: hide the submerged lower part of the frame (the offset anchors the top-left, so cutting the bottom is exact)
 	sprite.region_enabled = water_sub>0.01
 	if sprite.region_enabled and sprite.texture!=null:
@@ -247,6 +250,8 @@ func _set_frame(action: String,index: int) -> void:
 
 ## Ripples at the waterline (code-drawn, no art): two expanding ellipses while in water, stronger when moving.
 func _draw() -> void:
+	for d in splash:
+		draw_rect(Rect2(d.p.round(),Vector2(1,1)),Color(0.85,0.95,1.0,clampf(d.life*2.4,0.0,0.9)),true)
 	if water_sub<=0.01:
 		return
 	var ph: float=fposmod(water_t,1.0)
@@ -258,10 +263,33 @@ func _draw() -> void:
 func set_water(depth_state: String,delta: float) -> void:
 	var AguaH=preload("res://scripts/sim/agua_hero.gd")
 	water_mult=float(AguaH.SPEED[depth_state])
-	water_sub=float(AguaH.SUBMERGE[depth_state])
+	var target: float=float(AguaH.SUBMERGE[depth_state])
+	# entering/leaving: the waterline climbs and falls over ~0.35 s instead of snapping, with a splash burst when the state changes
+	if depth_state!=water_state_prev:
+		if depth_state!="terra" or water_state_prev!="terra":
+			_splash(8 if depth_state=="nado" or water_state_prev=="nado" else 5)
+		water_state_prev=depth_state
+	water_sub=move_toward(water_sub,target,delta*3.0)
 	if water_sub>0.01:
 		water_t+=delta*(0.9 if velocity.length()>5.0 else 0.4)
+		if depth_state=="nado":
+			bob=sin(water_t*5.5)*0.9            # head and shoulders bob with the stroke
+		else:
+			bob=0.0
+	else:
+		bob=0.0
+	for d in splash:
+		d.life-=delta
+		d.p+=d.v*delta
+		d.v.y+=70.0*delta
+	splash=splash.filter(func(d): return d.life>0.0)
+	if water_sub>0.01 or not splash.is_empty():
 		queue_redraw()
 	elif sprite!=null and sprite.region_enabled:
 		sprite.region_enabled=false
 		queue_redraw()
+
+func _splash(n: int) -> void:
+	for i in range(n):
+		var a: float=-PI*0.5+(float(i)/float(maxi(n-1,1))-0.5)*1.9
+		splash.append({"p":Vector2(0,-4),"v":Vector2(cos(a),sin(a))*(28.0+float(i%3)*9.0),"life":0.45})
