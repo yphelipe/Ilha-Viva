@@ -7,7 +7,8 @@ static var _cache: Dictionary={}
 static func icon_tex(k: String) -> Texture2D:
 	if not _cache.has(k):
 		var p: String="res://data/ui_icons/%s.png" % k
-		_cache[k]=ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path(p))) if FileAccess.file_exists(p) else null
+		# load() + ResourceLoader.exists: funciona no APK (as PNG importadas só existem como recurso remapeado; FileAccess/Image.load_from_file falham fora do editor)
+		_cache[k]=load(p) if ResourceLoader.exists(p) else null
 	return _cache[k]
 
 func _draw() -> void:

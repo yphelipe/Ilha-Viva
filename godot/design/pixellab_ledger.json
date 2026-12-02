@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1640.0,
- "balance_verified_at": "2026-12-02T19:54:45.295547+00:00",
+ "balance_verified": 1633.0,
+ "balance_verified_at": "2026-12-02T19:58:47.761452+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6110,11 +6110,161 @@
    "phase": "lot4",
    "category": "terrain_flora",
    "estimate": 1,
-   "status": "reserved",
+   "status": "settled",
    "endpoint": "/create-image-pixen",
    "note": "M15 flora gelo_borda",
    "balance_before": 1640.0,
-   "created": "2026-12-02T19:54:45.295547+00:00"
+   "created": "2026-12-02T19:54:45.295547+00:00",
+   "job_id": "m15_flora_gelo_borda_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1639.0
+  },
+  {
+   "id": "m15_flora_geada_capim_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora geada_capim",
+   "balance_before": 1639.0,
+   "created": "2026-12-02T19:55:29.043044+00:00",
+   "job_id": "m15_flora_geada_capim_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1638.0
+  },
+  {
+   "id": "m15_flora_folhas_acumuladas_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora folhas_acumuladas",
+   "balance_before": 1638.0,
+   "created": "2026-12-02T19:55:48.653368+00:00",
+   "job_id": "m15_flora_folhas_acumuladas_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1637.0
+  },
+  {
+   "id": "m15_flora_pedra_rio_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora pedra_rio",
+   "balance_before": 1637.0,
+   "created": "2026-12-02T19:56:15.675392+00:00",
+   "job_id": "m15_flora_pedra_rio_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1636.0
+  },
+  {
+   "id": "m15_ui_ovo_b",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui ovo",
+   "balance_before": 1636.0,
+   "created": "2026-12-02T19:56:42.571489+00:00",
+   "job_id": "m15_ui_ovo_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1635.0
+  },
+  {
+   "id": "m15_ui_placa_titulo_a",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui placa_titulo",
+   "balance_before": 1635.0,
+   "created": "2026-12-02T19:57:10.514956+00:00",
+   "job_id": "m15_ui_placa_titulo_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1634.0
+  },
+  {
+   "id": "m15_ui_moldura_painel_a",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui moldura_painel",
+   "balance_before": 1634.0,
+   "created": "2026-12-02T19:57:52.759585+00:00",
+   "job_id": "m15_ui_moldura_painel_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1633.0
+  },
+  {
+   "id": "acao_masc_ordenhar_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "submitted",
+   "endpoint": "/characters/animations",
+   "note": "masc ordenhar ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1633.0,
+   "created": "2026-12-02T19:58:47.761452+00:00",
+   "job_id": "92c79345-620e-4bae-9296-6f4122bc826c+c3e0ca39-f89b-49cc-a65b-151aea42fc41+ce900067-f526-48b7-bcaf-0076877422b9",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ]
   }
  ],
  "lot2_authorized": true,

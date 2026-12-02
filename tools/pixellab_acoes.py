@@ -23,7 +23,7 @@ def _phase(n):
         if e_["phase"] == "lot3" and e_["category"] == "actions":
             u += e_["estimate"] if e_["status"] in ("reserved", "submitted") else (e_.get("actual") or 0)
     return "lot3" if u + n <= 14 + 1e-9 else "lot4"
-ok, r, e = P.paid(aid, "actions", _phase(len(dirs)), "/characters/animations", body, note=f"{sex} {act} {dirs} (v3 texto, 8 quadros)")
+ok, r, e = P.paid(aid, "actions", _phase(len(dirs)), len(dirs), "/characters/animations", body, note=f"{sex} {act} {dirs} (v3 texto, 8 quadros)")
 if ok:
     dest = P.ART / "hero" / f"{sex}_acao_{act}_{tent}"
     old = json.loads((dest / "manifest.json").read_text()) if (dest / "manifest.json").exists() else {}

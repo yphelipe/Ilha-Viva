@@ -145,7 +145,7 @@ func _draw() -> void:
 static var _itex: Dictionary={}
 func _icon(name: String) -> Texture2D:
 	if not _itex.has(name):
-		_itex[name]=vale._texture("map_icons/%s.png" % name) if FileAccess.file_exists("res://data/map_icons/%s.png" % name) else null
+		_itex[name]=load("res://data/map_icons/%s.png" % name) if ResourceLoader.exists("res://data/map_icons/%s.png" % name) else null
 	return _itex[name]
 
 ## Building miniature by real state (casa/celeiro/galinheiro/depósito) from the PixelLab exteriors; falls back to the original art.
@@ -182,8 +182,9 @@ func _ground() -> Texture2D:
 		if t==null:
 			return null
 		var gp: String="res://data/map_icons/ground_s%d.png" % season
-		var img: Image=Image.load_from_file(gp) if FileAccess.file_exists(gp) else t.get_image()
-		if not FileAccess.file_exists(gp):
+		var has_g: bool=ResourceLoader.exists(gp)
+		var img: Image=(load(gp) as Texture2D).get_image() if has_g else t.get_image()
+		if not has_g:
 			img.resize(int(MAP_SIZE.x*MAP_K),int(MAP_SIZE.y*MAP_K),Image.INTERPOLATE_NEAREST)
 		img.convert(Image.FORMAT_RGBA8)
 		var w: int=img.get_width()

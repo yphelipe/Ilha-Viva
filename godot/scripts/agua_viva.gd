@@ -29,12 +29,8 @@ func setup(v) -> void:
 		if _klass(int(q.reach))=="remanso" and float(q.bank)>9.0 and rng2.randf()<0.012:
 			pads.append((q.p as Vector2).floor())
 	var p: String="res://art_pixellab/m15/flora/gelo_liso_v1.png"
-	if FileAccess.file_exists(p):
-		ice_tex=load_ice(p)
-
-func load_ice(p: String) -> Texture2D:
-	var im: Image=Image.load_from_file(ProjectSettings.globalize_path(p))
-	return ImageTexture.create_from_image(im) if im!=null else null
+	if ResourceLoader.exists(p):
+		ice_tex=load(p) as Texture2D
 
 func _build() -> void:
 	pts.clear()
