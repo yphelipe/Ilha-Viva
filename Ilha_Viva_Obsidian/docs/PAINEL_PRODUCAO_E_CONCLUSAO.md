@@ -1,3 +1,5 @@
+> HISTÓRICO (CP-7 a CP-60). A tabela VIGENTE está em `PAINEL_ATUAL.md`, que usa pesos explícitos; os percentuais abaixo usaram outra metodologia e NÃO são comparáveis com ela.
+
 # Painel de produção e conclusão | revisão CP-59 (M09.2) — revisões CP-58 e CP-57 abaixo, mantidas
 Data: 2026-12-01. Histórico: CP-55 **46,25%** → CP-56 **49,45%** → **CP-57 59,64%**. Pesos fixos; atualização **somente por evidência** (commits 99f421f, a49e83c e seguintes; capturas e vídeos em `qa/m08/evidencias/`; testes locais e CI). Não é data prevista nem medição do mundo ilimitado. Legenda de estado: *implementado / testado (headless e CI) / aprovado artisticamente pelo usuário / pronto para lançamento*. **Nenhuma frente tem aprovação artística do usuário nem teste em Android físico**; por isso nenhuma passa de 82 e o painel não afirma qualidade final, apenas progresso verificável.
 
