@@ -37,3 +37,6 @@ Lacunas desta revisão: natação e transições aquáticas (sem mecânica de á
 
 ### Revisão CP-59c (fauna pequena e corpos dos moradores)
 Total **65,10%** (CP-59 64,35: fauna 58→62 +0,40 com coelho, esquilo, cardeal e galo em PixelLab; moradores 56→61 +0,35 com corpos próprios de Helena, Tobias e Clara, sem rótulo "arte temporária"). Evidências: `gait_tests` (cardeal com dispensa registrada), `mundo_vivo_tests` (conjunto de corpos), `--escala` e `--moradores` em `dist/m09/`. Faltam: galinha pelo método novo, clipes de comer/dormir, vistas N/S dos animais, ações dos moradores (trabalhar, atender) com arte própria, cercas/pasto/margens/interiores/equipamento.
+
+### Revisão CP-59d (por departamento; escala e reprodução)
+Total **65,55%** (CP-59c 65,10: QA 39→42 +0,36 com teste de regressão de escala e de reprodução no CI; agricultura/pecuária 66→67 +0,09 com galo, choca e pintinhos). Por departamento (pontos): programação/simulação 70, QA 42, arte de personagens/fauna 62, arte de cenário 52, construções 69, IA/moradores 61, economia 58, interface 51, áudio 45, narrativa 48. Saldo real PixelLab **1.787**, reserva de 300 intacta, lote de 400 fechado.

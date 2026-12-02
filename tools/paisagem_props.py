@@ -7,6 +7,8 @@ import json, colorsys, hashlib
 from pathlib import Path
 import numpy as np
 from PIL import Image
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "godot/art_pixellab/paisagem"
 DATA = ROOT / "godot/data"
@@ -134,7 +136,13 @@ def build():
                 put(f"fern_{s}", v); n += 1
     gate = load("porteira")
     if gate is not None:
-        put("porteira", trim(gate)); n += 1
+        g = trim(gate)
+        # escala pela régua única: a porteira tem a altura da cerca (design/escala_referencia_m06.json: cerca_altura_px) + 2 px de travessa
+        alvo_h = int(json.loads((ROOT / "godot/design/escala_referencia_m06.json").read_text())["referencias_medidas"]["cerca_altura_px"]) + 2
+        import pixellab_post as _post
+        pal = _post._palette([ART / "porteira" / "img_00.png"], 32)
+        g = _post._shrink(g, alvo_h / g.height, pal)
+        put("porteira", g); n += 1
     toco = load("toco")
     if toco is not None:
         put("stump", trim(toco)); n += 1

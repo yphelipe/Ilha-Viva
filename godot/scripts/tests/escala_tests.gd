@@ -74,6 +74,14 @@ func _init() -> void:
 		check(float(r1.size.y)>=lo-1.0 and float(r1.size.y)<=hi+3.0,"morador %s: altura %d incoerente com o protagonista" % [rid,r1.size.y])
 	# the tallest animal must not tower over the hero, and the hen must not be taller than the hero's waist-high ratio
 	check(float(report.cow.medido[1])<float(report.protagonista_masc),"vaca mais alta que o protagonista no quadro")
+	# props de cena contra a régua: porteira = altura da cerca (+2); árvores/pedras não passam da casa
+	var wa=JSON.parse_string(FileAccess.get_file_as_string("res://data/world_art.json")).sprites
+	var fence_h: float=float(ref.referencias_medidas.cerca_altura_px)
+	check(wa.has("porteira") and absf(float(wa.porteira.size[1])-fence_h)<=fence_h*0.25,"porteira %s px fora da altura da cerca %d px" % [str(wa.get("porteira",{}).get("size","?")),int(fence_h)])
+	var house_h: float=float(ref.referencias_medidas.casa_altura_px)
+	for k in wa:
+		check(float(wa[k].size[1])<=house_h,"prop %s mais alto que a casa" % k)
+		check(float(wa[k].anchor[1])<=float(wa[k].size[1]) and float(wa[k].anchor[1])>=float(wa[k].size[1])*0.5,"prop %s com pivô fora da base" % k)
 	print("M09_ESCALA ",JSON.stringify({"failures":failures.size(),"medidas":report}))
 	if failures.is_empty():
 		print("M09_ESCALA_OK")

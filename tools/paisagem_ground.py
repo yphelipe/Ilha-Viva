@@ -48,6 +48,26 @@ def vertices(mask, th):
             v[j, i] = mask[y0:y1, x0:x1].mean() > th if x1 > x0 and y1 > y0 else False
     return v
 
+def _refine_dirt(rgb, dirt):
+    """M09.2 (pós-processamento, sem crédito): a terra/areia dos caminhos ganha grão determinístico em blocos de 2 px (+-4% de luz),
+    seixos esparsos escuros e uma borda externa 10% mais escura onde encosta na grama, para romper o aspecto chapado."""
+    h, w = dirt.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    hsh = ((xx // 2) * 73856093 ^ (yy // 2) * 19349663) & 0xFFFF
+    grain = ((hsh % 1000) / 1000.0 - 0.5) * 0.14
+    pebble = ((hsh % 997) < 9)
+    out = rgb.copy()
+    m = dirt[..., None]
+    out = np.where(m, out * (1.0 + grain[..., None]), out)
+    out = np.where((dirt & pebble)[..., None], out * 0.78, out)
+    nb = np.zeros_like(dirt)
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        nb |= ~np.roll(np.roll(dirt, dy, 0), dx, 1)
+    edge = dirt & nb
+    out = np.where(edge[..., None], out * 0.80, out)
+    return out
+
+
 def grade(im, hue=0.0, sat=1.0, val=1.0, tint=(0, 0, 0), dirt_sat=None):
     """Gradação: grama/água e terra recebem saturação própria (a terra mantém o calor; a grama assenta no verde-oliva do cenário)."""
     a = np.array(im.convert("RGBA")).astype(float) / 255.0
@@ -57,6 +77,7 @@ def grade(im, hue=0.0, sat=1.0, val=1.0, tint=(0, 0, 0), dirt_sat=None):
     s = np.where(dirt, dirt_sat if dirt_sat is not None else sat, sat)
     rgb = gray + (rgb - gray) * s
     rgb = rgb * val + np.array(tint) / 255.0
+    rgb = _refine_dirt(rgb, dirt[..., 0])
     a[..., :3] = np.clip(rgb, 0, 1)
     return Image.fromarray((a * 255).astype("uint8"), "RGBA")
 

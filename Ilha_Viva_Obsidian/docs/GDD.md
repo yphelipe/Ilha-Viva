@@ -601,3 +601,10 @@ Os moradores prestam serviços reais (compra de produtos, ajuda em obras, consul
 
 ## Vacas, leite e pesca (M09.2)
 A vaca leiteira exige pasto cercado e depósito; só dá leite se bem alimentada (feno quando o pasto não basta) e se for ordenhada; leite vira queijo (dura mais). O riacho tem peixes que vivem do detrito da água; pescar tira peixes reais do estoque e o riacho se recupera com o tempo. A aldeia tem aba própria para serviços e encomendas.
+
+## Exigências permanentes de qualidade (M09.2, diretriz do usuário em 2026-12-02)
+1. **Escala única**: toda dimensão vem de `godot/design/escala_referencia_m06.json` (régua). Nenhum ativo recebe fator manual: animais usam `"alvo"` em `pixellab_sets.json`; props usam a régua em `paisagem_props.py`. `escala_tests.gd` (CI) falha se animal, protagonista, morador, porteira ou prop sair da tolerância (comprimento ±12%, altura ±30%, pivô nos pés, sombra proporcional, ordem de tamanhos).
+2. **Corrigir antes de gerar**: escala, pivô, sombra, colisão, máscara e composição são ajustados por renderização e pós-processamento antes de qualquer geração PixelLab; regenerar só o que não puder ser recuperado. Nenhuma nova autorização de créditos; reserva de 300 intocada.
+3. **Leitura em vários zooms** (jogo 1,35x, 3x e superior) sem alterar a câmera definitiva; evidência em `qa/m09/evidencias/`.
+4. **Qualidade profissional**: sem aparência genérica, movimentos artificiais ou detalhe em excesso; não substituir arte satisfatória por inferior (hen aprovada preservada).
+5. Entregar sempre: prancha de escala, antes/depois, capturas reais, vídeos de animação, testes de regressão (escala, colisão, animação), progresso por departamento, saldo real e APK quando validado.

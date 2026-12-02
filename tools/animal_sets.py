@@ -157,7 +157,7 @@ def pixellab(cfg):
             if o.get("alvo"):          # escala vinda da régua única (design/escala_referencia_m06.json), nunca manual
                 o = dict(o, target_len=json.loads((ROOT / "godot/design/escala_referencia_m06.json").read_text())["alvos_px"][o["alvo"]][0])
             post.process(kind, o["src"], name, o.get("scale", 1.0), tuple(o.get("dirs", ["east"])), o.get("mirror_west", False),
-                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"), o.get("soften", False), o.get("mirror_east", False))
+                         o.get("drop_first", False), o.get("blue_to"), o.get("palette_from"), o.get("target_len"), o.get("target_h"), o.get("soften", False), o.get("mirror_east", False), o.get("modo", "media"))
         gaits, clips = {}, {}
         for g, adir in c["gaits"].items():
             gaits[g] = {}
