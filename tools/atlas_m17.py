@@ -478,6 +478,13 @@ def plan_circulation(A):
             raise SystemExit("sem sítio válido para o lote " + lid)
         taken.append(p)
         lotes[lid] = {"arte": arte, "pe": [round(p[0], 1), round(p[1], 1)], "aptidao": round(float(s), 2), "funcao": fun}
+    # corpo de cada construção (x±88, de y-150 a y-2) é obstáculo para qualquer rota: ruas contornam o prédio e chegam à porta pela frente (sul)
+    cost = cost.copy()
+    for L in lotes.values():
+        px, py = L["pe"]
+        j0, j1 = max(0, int((py - 165) / CELL)), min(NY, int((py - 2) / CELL))
+        i0, i1 = max(0, int((px - 116) / CELL)), min(NX, int((px + 116) / CELL) + 1)
+        cost[j0:j1, i0:i1] += 400.0
     # --- redes: arestas por caminho de menor custo (declividade, várzea, mata, água) ---
     edges = []
     def route(id_, a, b, nivel, funcao, via=None, existente=False):
