@@ -1066,8 +1066,8 @@ static func run_planta(world: Node2D,folder: String) -> bool:
 	var zfit: float=minf(vs.x/1536.0,vs.y/784.0)
 	var wsz: Vector2=Vector2(float(world.data.size[0]),float(world.data.size[1]))
 	var zterr: float=minf(vs.x/wsz.x,vs.y/wsz.y)
-	var spots: Dictionary={"territorio":Vector2(wsz.x*0.5,wsz.y*0.5),"geral":Vector2(768,392),"quintal":Vector2(870,420),"povoado":Vector2(2300,400),"povoado_centro":Vector2(2250,390)}
-	for shot in [["territorio",zterr],["geral",zfit],["quintal",zfit*2.0],["povoado",zfit*1.2],["povoado_centro",zfit*2.4]]:
+	var spots: Dictionary={"territorio":Vector2(wsz.x*0.5,wsz.y*0.5),"geral":Vector2(768,392),"quintal":Vector2(870,420),"povoado":Vector2(2300,400),"povoado_centro":Vector2(2250,390),"horta":Vector2(955,560)}
+	for shot in [["territorio",zterr],["geral",zfit],["quintal",zfit*2.0],["povoado",zfit*1.2],["povoado_centro",zfit*2.4],["horta",zfit*2.0]]:
 		cam.zoom=Vector2(float(shot[1]),float(shot[1]))
 		world.hero.position=spots[shot[0]]
 		cam.limit_left=-10000

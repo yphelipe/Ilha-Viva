@@ -91,6 +91,7 @@ func setup(v) -> void:
 	_objects()
 	_extras_m15()
 	_povoado_m16()
+	_cerca_viva_m16()
 	_lights()
 	_tree_shadows()
 
@@ -246,6 +247,24 @@ func _extras_m15() -> void:
 			items.append({"node":wn,"kind":"x","id":"salgueiro","v":0})
 			made+=1
 	placed["x_m15"]=made
+
+## M16: a horta é cercada de verdade: cercas de madeira ao norte e ao sul (já existentes) e cerca viva (arbustos) a oeste e a leste, com um portão de 40 px a oeste (lado do córrego).
+func _cerca_viva_m16() -> void:
+	var made: int=0
+	var v: int=0
+	for sx in [802.0,1106.0]:
+		var y: float=494.0
+		while y<=646.0:
+			var gate: bool=sx<900.0 and y>=556.0 and y<=598.0
+			if not gate:
+				var p: Vector2=Vector2(sx,y)
+				var node=_sprite(vale.actors,_name_for("bush",v,0),p.round())
+				_solid_box(p+Vector2(0,-2),Vector2(18,6))
+				items.append({"node":node,"kind":"bush","v":v,"r":0.5})
+				v+=7
+				made+=1
+			y+=31.0
+	placed["cerca_viva_m16"]=made
 
 ## M16: construções do povoado (arte PixelLab m15/build) nos lotes da planta: pé ao norte da rua, porta voltada para ela, pegada sólida na base (80% da largura, 14 px de fundo).
 func _povoado_m16() -> void:

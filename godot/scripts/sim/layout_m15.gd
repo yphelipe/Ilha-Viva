@@ -64,6 +64,9 @@ static func is_clearing(p: Vector2) -> bool:
 	var id: String=zone_of(p)
 	return id!="mata" and bool(z[id].get("clareira",false))
 
+## M16: segmentos de cerca soltos (sem função) na frente do quintal da casa.
+const STRAY_FENCES=[Vector2i(630,479),Vector2i(683,476),Vector2i(736,473)]
+
 ## Remove árvores e pedras decorativas dentro das clareiras. Retorna o relatório {arvores,pedras}.
 static func apply(data: Dictionary) -> Dictionary:
 	var rep: Dictionary={"arvores":0,"pedras":0}
@@ -77,12 +80,22 @@ static func apply(data: Dictionary) -> Dictionary:
 			rep.arvores+=1
 		else:
 			keep_sprites.append(e)
+	# M16: cercas sem função (segmentos soltos à beira da estrada, sem cercar nada) são removidas; as da horta e do pátio ficam
+	var cut: Array=[]
+	for e in keep_sprites:
+		if e.has("fence") and STRAY_FENCES.has(Vector2i(int(e.fence[0]),int(e.fence[1]))):
+			cut.append(e)
+	for e in cut:
+		keep_sprites.erase(e)
+	rep["cercas_removidas"]=cut.size()
 	data.sprites=keep_sprites
 	var keep_solid: Array=[]
 	for s in data.solid:
 		var key: String="%d,%d" % [int(s.x),int(s.y)]
 		var nm: String=str(s.get("name",""))
 		if (nm=="tree" and gone.has(key)):
+			continue
+		if nm=="cerca" and STRAY_FENCES.has(Vector2i(int(s.x),int(s.y))):
 			continue
 		if nm=="pedra" and is_clearing(Vector2(float(s.x),float(s.y))):
 			rep.pedras+=1
