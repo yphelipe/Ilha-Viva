@@ -2175,7 +2175,7 @@ func _video_m16() -> void:
 		guard+=1
 		await get_tree().physics_frame
 	await get_tree().create_timer(1.5).timeout
-	var legs: Array=[["r3","stroll",""],["cruz","walk",""],["r2b","walk",""],["r2","run",""],["r1","run",""],["leste","run","zoom_out"],["v_r1","walk",""],["v_clara_r","walk",""],["v_clara","walk","pausa"],["v_clara_r","walk",""],["v_praca","walk",""],["venda","walk","pausa"],["v_praca","walk",""],["v_r3","walk",""],["v_tobias_r","walk",""],["v_tobias","walk","pausa"]]
+	var legs: Array=[["cruz","stroll",""],["r2b","walk",""],["r2b","walk",""],["r2","run",""],["r1","run",""],["leste","run","zoom_out"],["v_r1","walk",""],["v_clara_r","walk",""],["v_clara","walk","pausa"],["v_clara_r","walk",""],["v_praca","walk",""],["venda","walk","pausa"],["v_praca","walk",""],["v_r3","walk",""],["v_tobias_r","walk",""],["v_tobias","walk","pausa"]]
 	var stuck: int=0
 	for leg in legs:
 		var tgt: Vector2=Moradores.node_pos(str(leg[0]))
