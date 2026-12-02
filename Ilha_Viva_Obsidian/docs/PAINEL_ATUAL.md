@@ -1,22 +1,26 @@
-# Painel de produção vigente | CP-65 (M15)
+# Painel de produção vigente | CP-66 (M16)
 
-Pesos e metodologia IGUAIS aos de CP-61 a CP-64 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Não é aprovação artística nem teste físico.** Cobertura de conteúdo é medida à parte (`INVENTARIO_ATIVOS_M15.md`).
+Pesos e metodologia IGUAIS aos de CP-61 a CP-65 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Não é aprovação artística nem teste físico.**
 
-| Departamento | Peso | Nota | CP-64 | Contribuição | Evidência / lacuna |
+| Departamento | Peso | Nota | CP-65 | Contribuição | Evidência / lacuna |
 |---|---:|---:|---:|---:|---|
-| Simulação e ecologia | 15 | 82 | 79 | 12.30 | gelo por graus-dia acoplado ao oxigênio, ondas de frio, população regional com migração contabilizada, vidas realistas |
-| IA e moradores | 12 | 71 | 70 | 8.52 | visitantes da fauna com presença condicionada, rastros noturnos e primeiro avistamento; moradores sem novidade; 8 propostas pendentes |
-| Arte de personagens e fauna | 10 | 72 | 68 | 7.20 | cervo, guaxinim e peru animados (andar, comer, descansar), 4 ações novas do protagonista; gambá e beija-flor rejeitados (refazer) |
-| Arte de cenário e props | 10 | 76 | 68 | 7.60 | equipamentos, cultivos, árvores, arbustos, gelo e água viva em PixelLab; mapa sem formas geométricas; pastos e margens ainda por refinar |
-| Construções e interiores | 8 | 75 | 71 | 6.00 | casa com cozinha, sala e quarto; abrigo e poço; 6 construções novas na régua, ainda sem a região do povoado |
-| Economia e jogabilidade | 8 | 70 | 69 | 5.60 | 11 oportunidades em rotação, ligadas a fatos reais (inclusive fauna) |
-| Interface | 10 | 84 | 80 | 8.40 | ícones, ovo, placa e mapa PixelLab, textos sem corte, controles acessíveis; falta tipografia própria |
+| Simulação e ecologia | 15 | 83 | 82 | 12.45 | lagoa como habitat; mundo 2× maior; fauna das bordas da região 1 |
+| IA e moradores | 12 | 74 | 71 | 8.88 | moradores no povoado, rotas físicas de 1374 px, vizinhança por distância, migração de save testada |
+| Arte de personagens e fauna | 10 | 72 | 72 | 7.20 | sem arte nova; refinamento gráfico dos personagens pendente |
+| Arte de cenário e props | 10 | 78 | 76 | 7.80 | região 2 composta nas 4 estações, mata, lagoa, estrada e praça; pastos/margens ainda por refinar |
+| Construções e interiores | 8 | 76 | 75 | 6.08 | povoado com 4 construções na régua; horta cercada; casa/celeiro não foram reposicionados |
+| Economia e jogabilidade | 8 | 70 | 70 | 5.60 | sem mudança (serviços agora exigem ir ao povoado) |
+| Interface | 10 | 86 | 84 | 8.60 | paisagem obrigatória (orientation=4, aspect expand, margens de segurança), mapa com abas; falta tipografia própria |
 | Áudio e música | 6 | 55 | 55 | 3.30 | sem mudança |
 | Narrativa e cutscenes | 8 | 54 | 54 | 4.32 | sem mudança |
-| QA, build e entrega | 13 | 60 | 57 | 7.80 | 8 suítes novas (escala, layout, gelo, fauna, prefs...), auditoria de escala no CI; sem S23 |
-| **Total** | 100 | | 68,08 | **71.04%** | |
+| QA, build e entrega | 13 | 63 | 60 | 8.19 | povoado_tests (migração, alcance), checagem do manifesto no CI, vídeo com velocidades medidas; sem S23 |
+| **Total** | 100 | | 71,04 | **72.42%** | |
 
-Saldo e autorizações: ver `ORCAMENTO_PIXELLAB_CONCILIADO_M15.md`.
+Saldo e autorizações: ver `ORCAMENTO_PIXELLAB_CONCILIADO_M15.md` (sem gasto na M16 até agora).
+
+---
+## Histórico: CP-65 (M15)
+Painel anterior (71,04%): ver `CHECKPOINT_CONTINUIDADE.md` (CP-65).
 
 ---
 ## Histórico: CP-64 (M14)

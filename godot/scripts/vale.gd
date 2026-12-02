@@ -2170,6 +2170,10 @@ func _video_m16() -> void:
 	Capture._place(self,hero.position)
 	hero.set_physics_process(true)
 	var log: Array=[]
+	var guard: int=0
+	while (hero.frozen or hero.cinematic) and guard<600:
+		guard+=1
+		await get_tree().physics_frame
 	await get_tree().create_timer(1.5).timeout
 	var legs: Array=[["r3","stroll",""],["cruz","walk",""],["r2b","walk",""],["r2","run",""],["r1","run",""],["leste","run","zoom_out"],["v_r1","walk",""],["v_clara_r","walk",""],["v_clara","walk","pausa"],["v_clara_r","walk",""],["v_praca","walk",""],["venda","walk","pausa"],["v_praca","walk",""],["v_r3","walk",""],["v_tobias_r","walk",""],["v_tobias","walk","pausa"]]
 	var stuck: int=0
