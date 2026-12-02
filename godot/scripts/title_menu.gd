@@ -74,8 +74,27 @@ func setup(v: Node,save_exists: bool) -> void:
 	bc.add_child(box)
 	if has_save:
 		_add_btn("Continuar",_on_continue)
+		var info: String=_save_summary()
+		if info!="":
+			var sl: Label=Label.new()
+			sl.text=info
+			sl.add_theme_font_size_override("font_size",13)
+			sl.add_theme_color_override("font_color",Color("#d9b665"))
+			sl.add_theme_color_override("font_outline_color",Color(0,0,0))
+			sl.add_theme_constant_override("outline_size",5)
+			sl.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			box.add_child(sl)
 	_add_btn("Novo jogo",_on_new)
 	_add_btn("Configurações",func(): panel_cfg.visible=true; box.visible=false)
+	var credit: Label=Label.new()
+	credit.text="Versão de teste • arte, música e simulação originais"
+	credit.add_theme_font_size_override("font_size",11)
+	credit.add_theme_color_override("font_color",Color(0.85,0.83,0.75,0.8))
+	credit.add_theme_color_override("font_outline_color",Color(0,0,0))
+	credit.add_theme_constant_override("outline_size",4)
+	credit.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	main.add_child(credit)
+	_stagger_in()
 	center=CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -126,6 +145,35 @@ func _panel(w: float,h: float) -> PanelContainer:
 	p.visible=false
 	center.add_child(p)
 	return p
+
+## One-line summary of the existing save (date, money) so "Continuar" says what it continues.
+func _save_summary() -> String:
+	var path: String=str(vale.get("SAVE_PATH")) if vale.get("SAVE_PATH")!=null else ""
+	if path=="" or not FileAccess.file_exists(path):
+		return ""
+	var dec=preload("res://scripts/sim/save_store.gd").decode(FileAccess.get_file_as_string(path))
+	if not dec.has("state"):
+		return ""
+	var st: Dictionary=dec.state
+	var day: int=int(st.farm.world.day)
+	var d: Dictionary=preload("res://scripts/sim/catalogo.gd").date_of(day)
+	var money: String=""
+	if st.farm.has("campaign"):
+		money=" • %d moedas" % int(st.farm.campaign.money)
+	return "Dia %d, %02d/%02d do ano %d%s" % [day-99,int(d.dia),int(d.mes),int(d.ano),money]
+
+## Buttons slide/fade in one after another (140 ms apart, 200 ms each); skipped with "reduzir movimento". Never blocks input.
+func _stagger_in() -> void:
+	if preload("res://scripts/ui_kit.gd").ambiente_reduce():
+		return
+	var i: int=0
+	for ch in box.get_children():
+		if ch is Button:
+			ch.modulate.a=0.0
+			var tw=ch.create_tween()
+			tw.tween_interval(0.35+0.14*float(i))
+			tw.tween_property(ch,"modulate:a",1.0,0.2)
+			i+=1
 
 func _build_cfg() -> void:
 	panel_cfg=_panel(440,360)

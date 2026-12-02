@@ -11,7 +11,7 @@ var vale
 var camps
 var tab: String="status"
 var body: VBoxContainer
-var tabs: HBoxContainer
+var tabs: GridContainer
 var note: Label
 var draft: Dictionary={}
 
@@ -25,14 +25,16 @@ func setup(v,cs) -> void:
 	bg.position=Vector2(14,10)
 	bg.size=Vector2(612,340)
 	add_child(bg)
-	tabs=HBoxContainer.new()
+	tabs=GridContainer.new()
+	tabs.columns=6
 	tabs.position=Vector2(20,14)
-	tabs.add_theme_constant_override("separation",3)
+	tabs.add_theme_constant_override("h_separation",3)
+	tabs.add_theme_constant_override("v_separation",3)
 	add_child(tabs)
-	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["village","Aldeia"],["diary","Diário"]]:
+	for t in [["status","Status"],["inv","Inventário"],["map","Mapa"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["village","Aldeia"],["diary","Diário"]]:
 		var b=Button.new()
 		b.text=t[1]
-		b.custom_minimum_size=Vector2(60,28)
+		b.custom_minimum_size=Vector2(92,24)
 		b.add_theme_font_size_override("font_size",11)
 		Kit.style_button(b,"tab")
 		b.pressed.connect(func(): _tab(t[0]))
@@ -40,21 +42,21 @@ func setup(v,cs) -> void:
 		tab_buttons[t[0]]=b
 	var close=Button.new()
 	close.text="Fechar"
-	close.custom_minimum_size=Vector2(62,28)
+	close.custom_minimum_size=Vector2(92,24)
 	close.add_theme_font_size_override("font_size",12)
 	Kit.style_button(close,"danger")
 	close.pressed.connect(func(): toggle(false))
 	tabs.add_child(close)
 	var scroll=ScrollContainer.new()
-	scroll.position=Vector2(20,50)
-	scroll.size=Vector2(600,270)
+	scroll.position=Vector2(20,76)
+	scroll.size=Vector2(600,246)
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	body=VBoxContainer.new()
 	body.custom_minimum_size=Vector2(590,0)
 	scroll.add_child(body)
 	note=Label.new()
-	note.position=Vector2(22,324)
+	note.position=Vector2(22,326)
 	note.add_theme_font_size_override("font_size",11)
 	note.add_theme_color_override("font_color",Kit.GOLD)
 	add_child(note)
@@ -74,6 +76,10 @@ func _tab(t: String) -> void:
 	match t:
 		"status":
 			_status()
+		"inv":
+			_inventory()
+		"map":
+			_map()
 		"shop":
 			_shop()
 		"sell":
@@ -187,6 +193,76 @@ func _status() -> void:
 		if not os.is_empty():
 			_label("Pedidos a caminho: " + ", ".join(os))
 	_label("Receitas %d / despesas %d moedas." % [c.fin.income,c.fin.expenses])
+
+## Inventory: a grid of slots (icon, quantity, freshness bar), details of the picked item (what it is, where its matter came from, what to do with it).
+var inv_pick: String=""
+func _inventory() -> void:
+	var c: Dictionary=camps.camp()
+	_heading("Inventário  (%.0f/%.0f kg)" % [Campaign.weight_kg(c),Campaign.capacity_kg(c)])
+	var grid=GridContainer.new()
+	grid.columns=6
+	grid.add_theme_constant_override("h_separation",6)
+	grid.add_theme_constant_override("v_separation",6)
+	var keys: Array=[]
+	for k in c.inv:
+		if float(c.inv[k].qty)>0.0001:
+			keys.append(k)
+	keys.sort()
+	for k in keys:
+		var it: Dictionary=Campaign.ITEMS[k]
+		var kk=k
+		var b=Button.new()
+		b.custom_minimum_size=Vector2(86,58)
+		b.text=""
+		Kit.style_button(b,"tab_on" if inv_pick==k else "primary")
+		var v=VBoxContainer.new()
+		v.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		v.alignment=BoxContainer.ALIGNMENT_CENTER
+		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var ic=Kit.icon(Kit.icon_for_item(k,it),24.0)
+		ic.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		var ic_row=HBoxContainer.new()
+		ic_row.alignment=BoxContainer.ALIGNMENT_CENTER
+		ic_row.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		ic_row.add_child(ic)
+		v.add_child(ic_row)
+		var nl=Kit.label(str(it.name).substr(0,13),9,Kit.MUTED,false)
+		nl.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		nl.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		v.add_child(nl)
+		var ql=Kit.label("%.1f %s" % [float(c.inv[k].qty),str(it.unit)],10,Kit.CREAM,false)
+		ql.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		ql.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		v.add_child(ql)
+		b.add_child(v)
+		b.pressed.connect(func():
+			inv_pick=kk
+			_tab("inv"))
+		grid.add_child(b)
+	if keys.is_empty():
+		_label("Nada guardado. Colha, pesque, ordenhe ou compre para encher a despensa.")
+	else:
+		body.add_child(grid)
+	if inv_pick!="" and c.inv.has(inv_pick) and float(c.inv[inv_pick].qty)>0.0001:
+		var it2: Dictionary=Campaign.ITEMS[inv_pick]
+		var l: Dictionary=c.inv[inv_pick]
+		_heading(str(it2.name))
+		var shelf: float=float(it2.get("shelf",9999.0))
+		var fresh: String=("fresco (%.0f de %.0f dias de validade)" % [float(l.age),shelf]) if shelf<9000.0 else "não estraga"
+		_label("%.2f %s • %s • origem: %s" % [float(l.qty),str(it2.unit),fresh,{"land":"da sua terra","market":"comprado","external":"entrega","mixed":"misto"}.get(str(l.origin),str(l.origin))])
+		_label("Matéria guardada: %.3f kg de carbono e %.4f kg de nitrogênio (a mesma que sai da terra, dos animais e do mercado)." % [float(l.C),float(l.N)])
+		if str(it2.kind) in ["produce","egg"]:
+			var ik: String=inv_pick
+			_row(Kit.icon_for_item(ik,it2),"Comer 1","reduz a fome; gasta uma unidade","","Comer",func(): _report(vale.sim.eat(ik,1.0)))
+	_heading("Ferramentas")
+	_label(", ".join(c.tools))
+
+## Interactive map of the property.
+func _map() -> void:
+	_heading("Mapa do Vale do Amieiro")
+	var m=preload("res://scripts/ui_mapa.gd").new()
+	m.setup(vale)
+	body.add_child(m)
 
 func _shop() -> void:
 	var c: Dictionary=camps.camp()
