@@ -114,18 +114,19 @@
    "nome": "Pescar",
    "ferramenta": "vara",
    "habilidade": "pesca",
-   "duracao_s": 1.2,
-   "clip_novo": "",
+   "duracao_s": 1.6,
+   "clip_novo": "pescar",
    "clip_antigo": "",
-   "status_arte": "pendente",
-   "ativo": false,
-   "pendente": "mecânica ligada ao modelo aquático (peixe é massa conservada) e clipe de pesca",
+   "status_arte": "pendente_arte_final",
+   "ativo": true,
+   "pendente": "clipe de pesca PixelLab (fase M09, em produção); sem o clipe usa 'pegar'",
    "geracao": {
-    "metodo": "texto (pixminimax)",
+    "metodo": "texto v3 (M09)",
     "direcoes": 3,
     "custo_por_corpo": 3
    },
-   "impacto": 0.0
+   "impacto": 0.7,
+   "clip_reserva": "pickup"
   },
   "nadar": {
    "nome": "Nadar",
@@ -152,6 +153,7 @@
   "water": "regar",
   "eggs": "ovos",
   "trough": "racao",
-  "sleep": "dormir"
+  "sleep": "dormir",
+  "fish": "pescar"
  }
 }

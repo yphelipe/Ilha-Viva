@@ -20,6 +20,13 @@ const CARRY_KG_BASE=150.0     ## cellar of the old house
 const CARRY_KG_DEPOT=500.0    ## repaired depot
 const MAX_HENS=4
 const MAX_COWS=1
+## Stream fish (M09.2): a catchable population whose body matter is taken from the water's detritus (ledger carbonOut/nitrogenOut of the aquatic model) and
+## returned on mortality (carbonIn/nitrogenIn): fishing can never create matter. Hypotheses, not calibrated ecology.
+const FISH_CAP_C=0.9            ## kg C of catchable fish the stretch sustains
+const FISH_CN=5.0
+const FISH_GROWTH=0.03          ## share of the stock cap that can be built per day from detritus
+const FISH_DEATH=0.012          ## daily natural mortality share (returns to detritus)
+const FISH_CATCH_KG=0.3         ## fresh kg of a typical catch
 const EGG_C=0.0073
 const EGG_N=0.0011
 const FEED_C_PER_KG=0.378
@@ -39,6 +46,7 @@ const ITEMS={
 	"vaca":{"name":"Vaca leiteira","unit":"animal","kind":"animal","price":340,"stock":1},
 	"leite":{"name":"Leite","unit":"L","kind":"produce","price":3,"shelf":2.5,"dm":0.125,"sell_cap":40},
 	"queijo_fresco":{"name":"Queijo fresco","unit":"kg","kind":"produce","price":12,"shelf":40.0,"dm":0.55,"sell_cap":10},
+	"peixe":{"name":"Peixe do riacho","unit":"kg","kind":"produce","price":6,"shelf":2.0,"dm":0.25,"sell_cap":15},
 	"ovo":{"name":"Ovo","unit":"un","kind":"egg","price":1,"C":EGG_C,"N":EGG_N,"shelf":21.0,"fresh_kg":0.058,"sell_cap":60},
 	"alface":{"name":"Alface","unit":"kg","kind":"produce","price":1,"shelf":5.0,"dm":0.05,"sell_cap":40},
 	"feijao":{"name":"Feijão-vagem","unit":"kg","kind":"produce","price":2,"shelf":7.0,"dm":0.10,"sell_cap":25},
@@ -79,7 +87,7 @@ static func create(garden_cells: Array) -> Dictionary:
 	var inv={}
 	var c: Dictionary={"schema":1,"profile":"campaign","money":START_MONEY,"inv":inv,
 		"needs":{"hunger":0.15,"thirst":0.1,"energy":0.92},"structures":structs,"work":null,
-		"trough":{"C":0.0,"N":0.0},"nest":{"eggs":0,"C":0.0,"N":0.0},"manger":{"C":0.0,"N":0.0},"doors":{"galinheiro":false},
+		"trough":{"C":0.0,"N":0.0},"nest":{"eggs":0,"C":0.0,"N":0.0},"manger":{"C":0.0,"N":0.0},"fish":{"C":0.0,"N":0.0,"caught":0},"doors":{"galinheiro":false},
 		"orders":[],"delivered":[],"market":{},"fin":{"income":0,"expenses":0,"log":[]},
 		"counters":{"boughtC":0.0,"boughtN":0.0,"soldC":0.0,"soldN":0.0,"eatenC":0.0,"eatenN":0.0,"structC":0.0,"eggsLaid":0,"spoilC":0.0,"spoilN":0.0},
 		"tx":{},"next_id":1,"plots":{},"flags":{"first_night_done":false,"fox_visits":0,"fox_blocked":0,"hens_lost":0},"day_stats":{}}
@@ -622,6 +630,88 @@ static func milk_cow(state: Dictionary) -> Dictionary:
 	p.N=0.0
 	p.stale=0
 	return _r(true,"Ordenha: %.1f L de leite." % l,{"litros":l})
+
+## Daily fish dynamics against the aquatic model (called by WorldSim after the aquatic step). Returns nothing; mutates both sides consistently.
+static func fish_daily(state: Dictionary) -> void:
+	var c: Dictionary=state.farm.campaign
+	if not c.has("fish"):
+		c["fish"]={"C":0.0,"N":0.0,"caught":0}
+	var f: Dictionary=c.fish
+	var aq: Dictionary=state.aquatic
+	if aq.is_empty() or not aq.has("reaches"):
+		return
+	var dead_c: float=float(f.C)*FISH_DEATH
+	var dead_n: float=float(f.N)*FISH_DEATH
+	if dead_c>0.0:
+		var r0: Dictionary=aq.reaches[0]
+		r0.detC+=dead_c
+		r0.detN+=dead_n
+		aq.ledger.carbonIn+=dead_c
+		aq.ledger.nitrogenIn+=dead_n
+		f.C=float(f.C)-dead_c
+		f.N=float(f.N)-dead_n
+	var room: float=maxf(0.0,FISH_CAP_C-float(f.C))
+	var want_c: float=minf(room,FISH_GROWTH*FISH_CAP_C)
+	var avail_c: float=0.0
+	var avail_n: float=0.0
+	for r in aq.reaches:
+		avail_c+=float(r.detC)*0.2           # at most a fifth of the detritus is ever available to fish
+		avail_n+=float(r.detN)*0.2
+	var take_c: float=minf(want_c,avail_c)
+	var take_n: float=take_c/FISH_CN
+	if take_n>avail_n:
+		take_n=avail_n
+		take_c=take_n*FISH_CN
+	if take_c<=1e-9:
+		return
+	var share_c: float=take_c/maxf(avail_c,1e-12)
+	var share_n: float=take_n/maxf(avail_n,1e-12)
+	for r in aq.reaches:
+		r.detC-=float(r.detC)*0.2*share_c
+		r.detN-=float(r.detN)*0.2*share_n
+	aq.ledger.carbonOut+=take_c
+	aq.ledger.nitrogenOut+=take_n
+	f.C=float(f.C)+take_c
+	f.N=float(f.N)+take_n
+
+static func fish_block(state: Dictionary) -> String:
+	var c: Dictionary=state.farm.campaign
+	if c.needs.energy<0.15:
+		return "Você está cansado demais para pescar."
+	if weight_kg(c)+FISH_CATCH_KG>capacity_kg(c):
+		return "Você não consegue carregar mais."
+	return ""
+
+## One fishing attempt: chance follows the real stock; a catch removes exactly its matter from the stock. Returns {ok, caught, message}.
+static func fish_attempt(state: Dictionary,day: int) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var why: String=fish_block(state)
+	if why!="":
+		return _r(false,why)
+	if not c.has("fish"):
+		c["fish"]={"C":0.0,"N":0.0,"caught":0}
+	var f: Dictionary=c.fish
+	c.needs.energy=maxf(0.0,c.needs.energy-0.03)
+	var attempts: int=int(c.counters.get("fishAttempts",0))
+	c.counters["fishAttempts"]=attempts+1
+	var per_fish_c: float=FISH_CATCH_KG*0.25*C_FRAC          # dry matter 25% of fresh mass
+	var dens: float=clampf(float(f.C)/FISH_CAP_C,0.0,1.0)
+	if float(f.C)<per_fish_c+1e-9:
+		return _r(true,"Nenhum peixe mordeu: o riacho está quase sem peixes. Dê tempo para ele se recuperar.",{"caught":false})
+	var lvl: int=Progress.level(c,"pesca")
+	var chance: float=clampf(0.15+0.5*dens+0.04*float(lvl),0.0,0.85)
+	var x: int=(((day+13)*0x9e3779b1)^((attempts+1)*0x85ebca6b))&0xFFFFFFFF
+	x=((x^(x>>16))*0x7feb352d)&0xFFFFFFFF
+	var roll: float=float((x^(x>>15))&0xFFFFFFFF)/4294967296.0
+	if roll>chance:
+		return _r(true,"O peixe não mordeu desta vez.",{"caught":false})
+	var share: float=per_fish_c/float(f.C)
+	var n_take: float=float(f.N)*share
+	f.C=float(f.C)-per_fish_c
+	f.N=float(f.N)-n_take
+	f["caught"]=int(f.get("caught",0))+1
+	_add_lot(c,"peixe",FISH_CATCH_KG,per_fish_c,n_take,"external")
+	return _r(true,"Você pescou um peixe (%.1f kg)." % FISH_CATCH_KG,{"caught":true})
 
 static func collect_eggs(state: Dictionary) -> Dictionary:
 	var c: Dictionary=state.farm.campaign

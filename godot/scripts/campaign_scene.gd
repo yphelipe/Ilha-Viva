@@ -142,6 +142,54 @@ func _swap_nest() -> void:
 			sp.texture=tx
 			sp.position=nest_pos-n.position-Vector2(roundf(tx.get_width()/2.0),float(tx.get_height()-4))
 
+## Sleeping with a visible lying body: the player's own (already tinted) idle frame rotated 90 degrees lies on the bed for a moment, "Zzz" floats up, then the
+## night is simulated and the hero wakes on the free spot beside the bed (no clipping). Without waiting in smoke/capture runs (tests need the immediate result).
+func _sleep_scene() -> void:
+	var hero=vale.hero
+	var wake: Vector2=hero.position
+	var lay: Node2D=null
+	if vale.interior.has("casa"):
+		var w: Array=vale.interior.casa.wake
+		wake=Vector2(w[0],w[1])
+		hero.position=bed_pos
+	var fid: String=str(hero.atlas.idle.right[0].id)
+	if hero.frames.has(fid):
+		var img: Image=(hero.frames[fid] as Texture2D).get_image()
+		img.rotate_90(COUNTERCLOCKWISE)
+		lay=Node2D.new()
+		lay.position=bed_pos+Vector2(0,2)
+		var sp: Sprite2D=Sprite2D.new()
+		sp.texture=ImageTexture.create_from_image(img)
+		sp.centered=true
+		sp.position=Vector2(0,-6)
+		lay.add_child(sp)
+		var zz: Label=Label.new()
+		zz.text="z z z"
+		zz.add_theme_font_size_override("font_size",9)
+		zz.add_theme_color_override("font_color",Color(1,1,1))
+		zz.add_theme_color_override("font_outline_color",Color(0,0,0))
+		zz.add_theme_constant_override("outline_size",3)
+		zz.position=Vector2(-10,-28)
+		lay.add_child(zz)
+		vale.actors.add_child(lay)
+	hero.visible=false
+	hero.set("frozen",true)
+	if lay!=null and not vale.smoke and not vale._capture_mode():
+		await vale.get_tree().create_timer(1.6).timeout
+	var ev=sim_sleep()
+	if lay!=null:
+		lay.queue_free()
+	hero.position=wake
+	hero.visible=true
+	hero.set("frozen",false)
+	vale._on_new_day(ev)
+	vale._say("Você dormiu até as 06:00.")
+	vale._refresh_world_visuals(false)
+	refresh()
+
+func sim_sleep() -> Array:
+	return vale.sim.sleep_until_morning()
+
 func work_active() -> bool:
 	return camp().work!=null or not pending.is_empty()
 
@@ -254,6 +302,7 @@ func actions_here() -> Array:
 			out.append({"label":"Regar","kind":"water","index":plot})
 	if vale._near_stream(p):
 		out.append({"label":"Água","kind":"stream"})
+		out.append({"label":"Pescar","kind":"fish"})
 	var cell: int=Fauna.cell_at(p.x,p.y)
 	if sim.state.farm.world.cells[cell].soil.get("woodC",0.0)*100.0>=0.4 and vale.active_room=="":
 		out.append({"label":"Madeira","kind":"wood","index":cell})
@@ -294,7 +343,7 @@ func perform(a: Dictionary) -> void:
 	if str(a.kind)=="service":
 		vale.resident_service(str(a.rid))
 		return
-	if str(a.kind) in ["plant","harvest","wood","water","eggs","trough"]:
+	if str(a.kind) in ["plant","harvest","wood","water","eggs","trough","fish"]:
 		var info: Dictionary=_clip_info(str(a.kind))
 		if not info.is_empty() and vale.hero.call("play_action",info.clip,info.dur):
 			pending={"a":a,"t":0.0,"impact":float(info.impact)*float(info.dur),"dur":float(info.dur),"fired":false,"id":info.id}
@@ -337,6 +386,8 @@ func _perform_now(a: Dictionary) -> void:
 			r=sim.fill_trough(1.0)
 		"eggs":
 			r=sim.collect_eggs()
+		"fish":
+			r=sim.fish()
 		"milk":
 			r=sim.milk_cow()
 		"manger":
@@ -361,18 +412,8 @@ func _perform_now(a: Dictionary) -> void:
 			working=false
 			vale.hero.set("frozen",false)
 		"sleep":
-			# the hero lies in the bed (hidden: there is no lying sprite yet) and wakes on a free spot beside it: no clipping
-			var wake: Vector2=vale.hero.position
-			if vale.interior.has("casa"):
-				var w: Array=vale.interior.casa.wake
-				wake=Vector2(w[0],w[1])
-				vale.hero.position=bed_pos
-			vale.hero.visible=false
-			var ev=sim.sleep_until_morning()
-			vale._on_new_day(ev)
-			vale.hero.position=wake
-			vale.hero.visible=true
-			r={"ok":true,"message":"Você dormiu até as 06:00."}
+			_sleep_scene()
+			return
 		"eat":
 			r=sim.eat(a.item,1.0)
 		"drink":

@@ -575,7 +575,7 @@ static func run_ferramentas(world: Node2D,folder: String) -> bool:
 		prof.hat_id=combo[3]
 		world.sim.state.appearance=prof
 		world.apply_appearance()
-		for tool in ["enxada","machado","foice","regador"]:
+		for tool in ["enxada","machado","foice","regador","pescar"]:
 			for dname in ["right","down","up"]:
 				world.hero.position=Vector2(748,392)
 				world.hero.dir=dname

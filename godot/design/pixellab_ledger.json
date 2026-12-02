@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1828.0,
- "balance_verified_at": "2026-12-01T23:53:34.166012+00:00",
+ "balance_verified": 1823.0,
+ "balance_verified_at": "2026-12-02T12:26:37.156922+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -2651,6 +2651,98 @@
    ],
    "actual": 1.0,
    "balance_after": 1827.0
+  },
+  {
+   "id": "acao_masc_dormir_v1_east",
+   "phase": "lot3",
+   "category": "actions",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc dormir ['east'] (v3 texto, 8 quadros)",
+   "balance_before": 1827.0,
+   "created": "2026-12-02T12:23:30.481105+00:00",
+   "job_id": "bd031c2d-18f7-4374-a11e-f3fd639d26ac",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1826.0
+  },
+  {
+   "id": "acao_masc_pescar_v1_east",
+   "phase": "lot3",
+   "category": "actions",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc pescar ['east'] (v3 texto, 8 quadros)",
+   "balance_before": 1826.0,
+   "created": "2026-12-02T12:24:14.389062+00:00",
+   "job_id": "10f195d2-281c-4727-88cb-91d73155f141",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1825.0
+  },
+  {
+   "id": "acao_masc_pescar_v1_south-north",
+   "phase": "lot3",
+   "category": "actions",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc pescar ['south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1825.0,
+   "created": "2026-12-02T12:25:44.913128+00:00",
+   "job_id": "0df352db-d973-4a78-9685-131c1459e7f5+84e553bc-f062-4f8a-96c7-c140ad4bc75d",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 2.0,
+   "balance_after": 1823.0
+  },
+  {
+   "id": "acao_fem_pescar_v1_east-south-north",
+   "phase": "lot3",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem pescar ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1823.0,
+   "created": "2026-12-02T12:26:37.156922+00:00",
+   "job_id": "cab99359-c0c9-4533-bcfa-e31db3592afb+24454d97-54dc-457e-a8e1-3b9550a68ed0+2bde7b5e-2432-41f5-90c6-01fd6cd7f003",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1820.0
   }
  ],
  "lot2_authorized": true,

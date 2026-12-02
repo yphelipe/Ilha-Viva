@@ -11,7 +11,7 @@ func check(cond: bool,msg: String) -> void:
 func _init() -> void:
 	var ha=JSON.parse_string(FileAccess.get_file_as_string("res://data/hero_anim.json"))
 	var reg=JSON.parse_string(FileAccess.get_file_as_string("res://design/acoes_protagonista_m06.json"))
-	var tools: Dictionary={"enxada":"plantar","machado":"madeira","foice":"colher","regador":"regar"}
+	var tools: Dictionary={"enxada":"plantar","machado":"madeira","foice":"colher","regador":"regar","pescar":"pescar"}
 	var frames_total=0
 	for sex in ["masc","fem"]:
 		var body: Dictionary=ha.bodies[sex]

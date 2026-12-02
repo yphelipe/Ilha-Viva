@@ -10,7 +10,7 @@ const SKILLS={
 	"coleta":{"name":"Coleta","perk":"+5% de madeira e 3% menos tempo por nível"},
 	"construcao":{"name":"Construção","perk":"obras 5% mais rápidas e 3% menos madeira por nível"},
 	"comercio":{"name":"Comércio","perk":"preços de venda +1,5% por nível"},
-	"pesca":{"name":"Pesca","perk":"sem bônus ainda (atividade em preparação)"},
+	"pesca":{"name":"Pesca","perk":"+4% de chance de fisgar por nível"},
 }
 ## type: stat (progress.stats[stat]>=min) | struct (structure state) | money_income | skill_level | days | structs_all | plots
 const GOALS=[
@@ -36,7 +36,7 @@ static func fresh() -> Dictionary:
 	var xp={}
 	for k in SKILLS:
 		xp[k]=0
-	return {"v":1,"xp":xp,"goals":{},"stats":{"planted":0,"watered":0,"harvested":0,"eggs":0,"wood_actions":0,"repairs":0,"sold_value":0,"nights":0,"hens_bought":0,"fed":0,"processed":0,"milked":0}}
+	return {"v":1,"xp":xp,"goals":{},"stats":{"planted":0,"watered":0,"harvested":0,"eggs":0,"wood_actions":0,"repairs":0,"sold_value":0,"nights":0,"hens_bought":0,"fed":0,"processed":0,"milked":0,"fished":0}}
 
 ## Lazy creation: saves from M05/M06 (no key) migrate by receiving a fresh progress block.
 static func ensure(c: Dictionary) -> Dictionary:

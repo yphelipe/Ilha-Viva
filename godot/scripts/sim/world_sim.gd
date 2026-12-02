@@ -131,6 +131,8 @@ func end_day() -> Array:
 		push_error("Tick aquático rejeitado")
 	else:
 		state.aquatic=aq
+		if state.farm.has("campaign"):
+			Campaign.fish_daily(state)      # fish take their body matter from the water's detritus (and return it on death)
 	events=r.events
 	for e in events:
 		state.journal.append("D%d %s" % [day(),e])
@@ -300,6 +302,13 @@ func fill_manger(kg: float) -> Dictionary:
 	var r=Campaign.fill_manger(state,kg)
 	if r.ok:
 		_with(r,Progress.award(state,"pecuaria",1,"fed"))
+	return r
+
+func fish() -> Dictionary:
+	var r=Campaign.fish_attempt(state,day())
+	if r.ok:
+		advance(25.0)
+		_with(r,Progress.award(state,"pesca",4 if bool(r.get("caught",false)) else 1,"fished",1 if bool(r.get("caught",false)) else 0))
 	return r
 
 func milk_cow() -> Dictionary:

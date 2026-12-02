@@ -30,6 +30,8 @@ timeout 400 "$GODOT" --headless --fixed-fps 60 --path godot -s res://scripts/tes
 grep -q M06_HERO_OK "$OUT/logs/hero.log"
 timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/progress_tests.gd > "$OUT/logs/progress.log" 2>&1
 grep -q M06_PROGRESS_OK "$OUT/logs/progress.log"
+timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/pesca_tests.gd > "$OUT/logs/pesca.log" 2>&1
+grep -q M09_PESCA_OK "$OUT/logs/pesca.log"
 timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/pecuaria_tests.gd > "$OUT/logs/pecuaria.log" 2>&1
 grep -q M09_PECUARIA_OK "$OUT/logs/pecuaria.log"
 timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/mundo_vivo_tests.gd > "$OUT/logs/mundo_vivo.log" 2>&1

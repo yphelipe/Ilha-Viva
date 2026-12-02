@@ -20,12 +20,13 @@ SRC = {   # (ação, direção) -> subpasta
              ("run", "east"): "masc_run8", ("run", "south"): "masc_run8", ("run", "north"): "masc_run8", ("pickup", "east"): "masc_pickup"},
     "fem": {("walk", "east"): "fem_walk8", ("walk", "south"): "fem_walk8", ("walk", "north"): "fem_walk8",
             ("run", "east"): "fem_run8", ("run", "south"): "fem_run8", ("run", "north"): "fem_run8", ("pickup", "east"): "fem_pickup"}}
-TOOLS = ["enxada", "machado", "foice", "regador"]   # clipes do lote 2 (animação v3 por texto; 1 geração por direção, oeste espelhado)
+TOOLS = ["enxada", "machado", "foice", "regador", "pescar"]   # clipes do lote 2 (animação v3 por texto; 1 geração por direção, oeste espelhado)
 for _sex in SRC:
     for _tool in TOOLS:
         for _d in ("east", "south", "north"):
-            if (ART / f"{_sex}_tool_{_tool}_v1" / f"{_d}_00.png").exists():
-                SRC[_sex][(_tool, _d)] = f"{_sex}_tool_{_tool}_v1"
+            _folder = f"{_sex}_acao_{_tool}_v1" if _tool == "pescar" else f"{_sex}_tool_{_tool}_v1"     # ações M09 (pescar) vivem em *_acao_*
+            if (ART / _folder / f"{_d}_00.png").exists():
+                SRC[_sex][(_tool, _d)] = _folder
 DIRMAP = {"down": "south", "left": "west", "right": "east", "up": "north"}
 CYC_FILE = ROOT / "godot/design/heroi_ciclos_m06.json"
 CYCLES = json.loads(CYC_FILE.read_text())["corpos"] if CYC_FILE.exists() else {}
