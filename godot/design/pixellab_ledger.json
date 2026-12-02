@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1759.0,
- "balance_verified_at": "2026-12-02T16:35:19.535322+00:00",
+ "balance_verified": 1749.0,
+ "balance_verified_at": "2026-12-02T17:35:03.892660+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -3922,6 +3922,206 @@
    ],
    "actual": 1.0,
    "balance_after": 1758.0
+  },
+  {
+   "id": "paisagem_flora_girassol_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 girassol",
+   "balance_before": 1758.0,
+   "created": "2026-12-02T17:30:47.564788+00:00",
+   "job_id": "paisagem_flora_girassol_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1757.0
+  },
+  {
+   "id": "paisagem_flora_tulipa_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 tulipa",
+   "balance_before": 1757.0,
+   "created": "2026-12-02T17:31:16.376884+00:00",
+   "job_id": "paisagem_flora_tulipa_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1756.0
+  },
+  {
+   "id": "paisagem_flora_margarida_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 margarida",
+   "balance_before": 1756.0,
+   "created": "2026-12-02T17:32:02.738542+00:00",
+   "job_id": "paisagem_flora_margarida_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1755.0
+  },
+  {
+   "id": "paisagem_flora_papoula_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 papoula",
+   "balance_before": 1755.0,
+   "created": "2026-12-02T17:32:26.079249+00:00",
+   "job_id": "paisagem_flora_papoula_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1754.0
+  },
+  {
+   "id": "paisagem_flora_lavanda_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 lavanda",
+   "balance_before": 1754.0,
+   "created": "2026-12-02T17:32:55.547751+00:00",
+   "job_id": "paisagem_flora_lavanda_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1753.0
+  },
+  {
+   "id": "paisagem_flora_aster_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 aster",
+   "balance_before": 1753.0,
+   "created": "2026-12-02T17:33:21.117661+00:00",
+   "job_id": "paisagem_flora_aster_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1752.0
+  },
+  {
+   "id": "paisagem_flora_abobora_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 abobora",
+   "balance_before": 1752.0,
+   "created": "2026-12-02T17:33:44.685356+00:00",
+   "job_id": "paisagem_flora_abobora_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1751.0
+  },
+  {
+   "id": "paisagem_flora_cogumelos_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 cogumelos",
+   "balance_before": 1751.0,
+   "created": "2026-12-02T17:34:07.237180+00:00",
+   "job_id": "paisagem_flora_cogumelos_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1750.0
+  },
+  {
+   "id": "paisagem_flora_campanula_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 campanula",
+   "balance_before": 1750.0,
+   "created": "2026-12-02T17:34:35.553682+00:00",
+   "job_id": "paisagem_flora_campanula_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1749.0
+  },
+  {
+   "id": "paisagem_flora_folhas_v1",
+   "phase": "lot2",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "flora M14 folhas",
+   "balance_before": 1749.0,
+   "created": "2026-12-02T17:35:03.892660+00:00",
+   "job_id": "paisagem_flora_folhas_v1:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1748.0
   }
  ],
  "lot2_authorized": true,

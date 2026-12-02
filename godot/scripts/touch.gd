@@ -84,5 +84,16 @@ func _draw() -> void:
 		draw_circle(ac+Vector2(0,2),ar+2,Color(0,0,0,0.25))
 		draw_circle(ac,ar,Color(0.55,0.42,0.22,0.95))
 		draw_arc(ac,ar,0,TAU,40,Color(0.98,0.90,0.66,1.0),2.5,true)
-		var fs: int=int(round(13.0*float(lay.k)*Prefs.text_scale()))
-		draw_string(ThemeDB.fallback_font,ac+Vector2(-ar,fs*0.35),action_label,HORIZONTAL_ALIGNMENT_CENTER,ar*2.0,fs,Color.WHITE)
+		# rótulo em até duas linhas, com fonte ajustada ao círculo (nada é cortado)
+		var words: PackedStringArray=action_label.split(" ",false)
+		var lines: Array=[action_label]
+		if words.size()>=2:
+			lines=[words[0]," ".join(words.slice(1))]
+		var longest: int=0
+		for ln in lines:
+			longest=maxi(longest,str(ln).length())
+		var fs: int=mini(int(round(13.0*float(lay.k)*Prefs.text_scale())),int(floor(ar*1.75/(0.52*float(maxi(longest,1))))))
+		fs=maxi(fs,8)
+		var y0: float=ac.y+fs*0.35-(lines.size()-1)*fs*0.55
+		for i in range(lines.size()):
+			draw_string(ThemeDB.fallback_font,Vector2(ac.x-ar,y0+i*fs*1.1),str(lines[i]),HORIZONTAL_ALIGNMENT_CENTER,ar*2.0,fs,Color.WHITE)

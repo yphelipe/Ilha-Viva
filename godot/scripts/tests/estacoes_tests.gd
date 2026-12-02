@@ -31,5 +31,14 @@ func _init() -> void:
 	ok(dusk.r>dusk.b,"crepúsculo quente")
 	var w: Array=Estacoes.season(3).acentos
 	ok(w.size()>=1 and Color(str(w[0])).r>Color(str(w[0])).b,"inverno tem acento quente (luz de interior/fogo)")
+	# toda espécie sazonal do decor tem arte no atlas (variantes por matiz + espécies PixelLab)
+	var Decor=preload("res://scripts/world_decor.gd")
+	var wa=JSON.parse_string(FileAccess.get_file_as_string("res://data/world_art.json")) if FileAccess.file_exists("res://data/world_art.json") else {}
+	if wa is Dictionary and wa.has("sprites"):
+		for se in 4:
+			for c in Decor.FLOWER_SPECIES[se]:
+				for x in 2:
+					ok(wa.sprites.has("flower_%d_%d_%d" % [se,c,x]),"arte da flor estação %d espécie %d variante %d" % [se,c,x])
+		print("flores sazonais: ",Decor.FLOWER_SPECIES)
 	print("ESTACOES_OK" if fails==0 else "ESTACOES_FALHAS=%d" % fails)
 	quit(fails)

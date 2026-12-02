@@ -158,7 +158,7 @@ func _name_for(kind: String,v: int,season: int) -> String:
 	return ""
 
 ## M14: espécies por estação (nº de variedades) e densidade: primavera plena e variada; verão menos; outono ásteres esparsos; inverno raras campânulas.
-const FLOWER_SPECIES=[6,4,4,2]
+const FLOWER_SPECIES=[10,8,8,3]
 const FLOWER_DENSITY=[1.0,0.55,0.22,0.07]
 
 func _flower_on(season: int,it: Dictionary) -> bool:

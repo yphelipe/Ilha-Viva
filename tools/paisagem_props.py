@@ -129,6 +129,26 @@ def build():
             for c, spec in enumerate(specs):
                 base = tint(top, spec)
                 put(f"flower_{s_}_{c}_0", base); put(f"flower_{s_}_{c}_1", base.transpose(Image.FLIP_LEFT_RIGHT)); n += 2
+    # --- M14: espécies PixelLab por estação (arte da fase lot2/paisagem: godot/art_pixellab/paisagem/flora_*_v1). Corta a base de terra/laje que o gerador desenha,
+    #     reduz à escala do mundo (régua) e entra na mesma tabela de espécies sazonais (índices depois das variantes de matiz).
+    FLORA = {  # id: (fração mantida do alto, escala, estações)
+        "girassol": (0.90, 0.6, [1]), "tulipa": (0.66, 0.5, [0]), "margarida": (0.62, 0.5, [0, 1]), "papoula": (0.70, 0.5, [0, 1]),
+        "lavanda": (0.62, 0.5, [0, 1]), "aster": (0.72, 0.5, [2]), "abobora": (0.86, 0.5, [2]), "cogumelos": (0.80, 0.4, [2]),
+        "campanula": (0.78, 0.5, [3]), "folhas": (1.0, 0.45, [2]),
+    }
+    nxt = {st_: len(SPECIES[st_]) for st_ in SPECIES}
+    for fid, (keep, sc_, seasons) in FLORA.items():
+        im = load(f"flora_{fid}_v1")
+        if im is None: continue
+        im = trim(im)
+        im = im.crop((0, 0, im.width, max(8, int(im.height * keep))))
+        im = trim(im)
+        im = im.resize((max(6, round(im.width * sc_)), max(6, round(im.height * sc_))), Image.BOX)
+        a_ = np.array(im); a_[..., 3] = np.where(a_[..., 3] >= 128, 255, 0); im = Image.fromarray(a_, "RGBA")
+        for st_ in seasons:
+            c = nxt[st_]; nxt[st_] += 1
+            put(f"flower_{st_}_{c}_0", im); put(f"flower_{st_}_{c}_1", im.transpose(Image.FLIP_LEFT_RIGHT)); n += 2
+    json.dump({str(k): v for k, v in nxt.items()}, open(DATA / "flora_species.json", "w"))
     # --- tufos, juncos, samambaia, toco (por estação)
     for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
         im = load(src)
