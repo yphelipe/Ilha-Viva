@@ -1,0 +1,55 @@
+extends Control
+## Ícones rurais desenhados por código (M11): mesma silhueta em inventário, comércio e diário, sem depender de arte.
+var kind: String="leaf"
+
+func _draw() -> void:
+	var s: float=minf(size.x,size.y)
+	var c: Vector2=size*0.5
+	var ink: Color=Color("#2a1f14")
+	match kind:
+		"egg":
+			draw_circle(c+Vector2(0,1),s*0.34,Color("#f1e3c4"))
+			draw_arc(c+Vector2(0,1),s*0.34,0,TAU,18,ink,1.0)
+		"leaf":
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.3,s*0.2),c+Vector2(-s*0.05,-s*0.3),c+Vector2(s*0.3,-s*0.2),c+Vector2(s*0.1,s*0.28)]),Color("#6fae4a"))
+			draw_line(c+Vector2(-s*0.3,s*0.3),c+Vector2(s*0.15,-s*0.15),ink,1.0)
+		"seed":
+			draw_line(c+Vector2(0,s*0.35),c+Vector2(0,-s*0.05),Color("#5f9a3e"),2.0)
+			draw_colored_polygon(PackedVector2Array([c+Vector2(0,-s*0.05),c+Vector2(-s*0.3,-s*0.25),c+Vector2(-s*0.05,-s*0.33)]),Color("#7bc257"))
+			draw_colored_polygon(PackedVector2Array([c+Vector2(0,-s*0.05),c+Vector2(s*0.3,-s*0.25),c+Vector2(s*0.05,-s*0.33)]),Color("#7bc257"))
+			draw_rect(Rect2(c+Vector2(-s*0.32,s*0.3),Vector2(s*0.64,s*0.1)),Color("#6b4a2a"),true)
+		"grain":
+			for i in range(3):
+				var x: float=-s*0.2+float(i)*s*0.2
+				draw_line(c+Vector2(x,s*0.35),c+Vector2(x,-s*0.1),Color("#c9a24a"),1.5)
+				draw_colored_polygon(PackedVector2Array([c+Vector2(x,-s*0.3),c+Vector2(x-s*0.07,-s*0.05),c+Vector2(x+s*0.07,-s*0.05)]),Color("#e3bf5e"))
+		"milk":
+			draw_colored_polygon(PackedVector2Array([c+Vector2(0,-s*0.38),c+Vector2(-s*0.26,s*0.12),c+Vector2(0,s*0.38),c+Vector2(s*0.26,s*0.12)]),Color("#f3f1e6"))
+			draw_arc(c+Vector2(0,s*0.1),s*0.26,0.2,PI-0.2,10,Color("#9fb6c9"),1.0)
+		"cheese":
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.36,s*0.25),c+Vector2(s*0.36,s*0.25),c+Vector2(s*0.28,-s*0.15),c+Vector2(-s*0.3,-s*0.2)]),Color("#efc860"))
+			draw_circle(c+Vector2(-s*0.1,s*0.05),s*0.06,Color("#c79a35"))
+			draw_circle(c+Vector2(s*0.14,s*0.1),s*0.05,Color("#c79a35"))
+		"fish":
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.38,0),c+Vector2(-s*0.05,-s*0.22),c+Vector2(s*0.25,0),c+Vector2(-s*0.05,s*0.22)]),Color("#7fa3b8"))
+			draw_colored_polygon(PackedVector2Array([c+Vector2(s*0.25,0),c+Vector2(s*0.42,-s*0.18),c+Vector2(s*0.42,s*0.18)]),Color("#5e8398"))
+			draw_circle(c+Vector2(-s*0.24,-s*0.04),1.2,ink)
+		"wood":
+			draw_rect(Rect2(c+Vector2(-s*0.36,-s*0.2),Vector2(s*0.72,s*0.4)),Color("#8a5a2e"),true)
+			draw_circle(c+Vector2(s*0.36,0),s*0.2,Color("#c99a5a"))
+			draw_arc(c+Vector2(s*0.36,0),s*0.1,0,TAU,10,Color("#8a5a2e"),1.0)
+		"coin":
+			draw_circle(c,s*0.33,Color("#e2b94a"))
+			draw_arc(c,s*0.33,0,TAU,18,Color("#8d6a1c"),1.2)
+		"jar":
+			draw_rect(Rect2(c+Vector2(-s*0.25,-s*0.2),Vector2(s*0.5,s*0.55)),Color("#b9533b"),true)
+			draw_rect(Rect2(c+Vector2(-s*0.3,-s*0.35),Vector2(s*0.6,s*0.15)),Color("#e0c9a0"),true)
+		"animal":
+			draw_circle(c+Vector2(0,s*0.08),s*0.28,Color("#c98b57"))
+			draw_circle(c+Vector2(s*0.2,-s*0.15),s*0.16,Color("#c98b57"))
+			draw_colored_polygon(PackedVector2Array([c+Vector2(s*0.28,-s*0.3),c+Vector2(s*0.34,-s*0.1),c+Vector2(s*0.2,-s*0.2)]),Color("#a86d3f"))
+		"home":
+			draw_colored_polygon(PackedVector2Array([c+Vector2(-s*0.38,0),c+Vector2(0,-s*0.38),c+Vector2(s*0.38,0)]),Color("#a85a3a"))
+			draw_rect(Rect2(c+Vector2(-s*0.28,0),Vector2(s*0.56,s*0.34)),Color("#d9c39a"),true)
+		_:
+			draw_line(c+Vector2(-s*0.3,s*0.3),c+Vector2(s*0.3,-s*0.3),Color("#c9b98f"),2.0)

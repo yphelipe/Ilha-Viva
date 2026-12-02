@@ -1,0 +1,176 @@
+extends RefCounted
+## M11 UI kit rural: componentes reutilizáveis (painel de madeira, abas, botões, medidores, linhas com ícone, selos de preço) com a
+## mesma paleta em todas as telas. Ícones são desenhados por código (sem arte nova) e coerentes entre inventário, comércio e diário.
+const WOOD=Color("#2a1f14")
+const WOOD_LIGHT=Color("#4a3622")
+const MOSS=Color("#1f2e21")
+const GOLD=Color("#d9b665")
+const CREAM=Color("#fff1ce")
+const MUTED=Color("#c9b98f")
+const GOOD=Color("#8fc46a")
+const WARN=Color("#e6a54a")
+const BAD=Color("#d65b4a")
+
+static func box(bg: Color,border: Color,radius: int=5,bw: int=1,shadow: bool=false) -> StyleBoxFlat:
+	var sb=StyleBoxFlat.new()
+	sb.bg_color=bg
+	sb.border_color=border
+	sb.set_border_width_all(bw)
+	sb.set_corner_radius_all(radius)
+	sb.content_margin_left=8.0
+	sb.content_margin_right=8.0
+	sb.content_margin_top=3.0
+	sb.content_margin_bottom=3.0
+	if shadow:
+		sb.shadow_color=Color(0,0,0,0.35)
+		sb.shadow_size=4
+	return sb
+
+static func panel() -> Panel:
+	var p=Panel.new()
+	p.add_theme_stylebox_override("panel",box(Color(WOOD.r,WOOD.g,WOOD.b,0.96),GOLD,8,2,true))
+	return p
+
+static func style_button(b: Button,kind: String="primary") -> void:
+	var base: Color=MOSS
+	var edge: Color=GOLD
+	if kind=="tab":
+		base=WOOD_LIGHT
+	elif kind=="tab_on":
+		base=Color("#6a4c2a")
+		edge=Color("#f4d58a")
+	elif kind=="danger":
+		base=Color("#4a2018")
+	elif kind=="blocked":
+		base=Color("#2b2b26")
+		edge=Color("#6b6652")
+	b.add_theme_stylebox_override("normal",box(base,edge))
+	b.add_theme_stylebox_override("hover",box(base.lightened(0.18),Color("#f4d58a")))
+	b.add_theme_stylebox_override("pressed",box(base.darkened(0.2),Color("#f4d58a")))
+	b.add_theme_stylebox_override("disabled",box(Color("#2b2b26"),Color("#6b6652")))
+	b.add_theme_color_override("font_color",CREAM if kind!="blocked" else MUTED)
+	b.add_theme_color_override("font_hover_color",Color.WHITE)
+	b.focus_mode=Control.FOCUS_NONE
+
+static func label(text: String,size: int=11,color: Color=CREAM,wrap: bool=true) -> Label:
+	var l=Label.new()
+	l.text=text
+	l.add_theme_font_size_override("font_size",size)
+	l.add_theme_color_override("font_color",color)
+	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+	return l
+
+static func heading(text: String) -> Control:
+	var h=HBoxContainer.new()
+	var l=label(text,13,GOLD)
+	l.autowrap_mode=TextServer.AUTOWRAP_OFF
+	h.add_child(l)
+	var line=ColorRect.new()
+	line.color=Color(GOLD.r,GOLD.g,GOLD.b,0.35)
+	line.custom_minimum_size=Vector2(300,1)
+	line.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	h.add_child(line)
+	h.custom_minimum_size=Vector2(556,18)
+	return h
+
+## Need/quantity meter: label, value 0..1, `good_high` tells whether a high value is good (energy) or bad (hunger, thirst).
+static func meter(title: String,value: float,good_high: bool) -> Control:
+	var m=Control.new()
+	m.custom_minimum_size=Vector2(185,30)
+	m.set_script(preload("res://scripts/ui_meter.gd"))
+	m.set("title",title)
+	m.set("value",clampf(value,0.0,1.0))
+	m.set("good_high",good_high)
+	return m
+
+## Code-drawn icon (no art): `kind` in egg|leaf|seed|grain|milk|cheese|fish|wood|coin|tool|animal|jar|home.
+static func icon(kind: String,size: float=22.0) -> Control:
+	var c=Control.new()
+	c.custom_minimum_size=Vector2(size,size)
+	c.set_script(preload("res://scripts/ui_icon.gd"))
+	c.set("kind",kind)
+	return c
+
+static func icon_for_item(id: String,item: Dictionary) -> String:
+	if id.begins_with("conserva") or id=="tomate_seco":
+		return "jar"
+	match id:
+		"ovo":
+			return "egg"
+		"leite":
+			return "milk"
+		"queijo_fresco":
+			return "cheese"
+		"peixe":
+			return "fish"
+		"madeira":
+			return "wood"
+		"racao","feno":
+			return "grain"
+		"galinha","galo","vaca":
+			return "animal"
+	match str(item.get("kind","")):
+		"seed":
+			return "seed"
+		"produce":
+			return "leaf"
+		"feed":
+			return "grain"
+		"animal":
+			return "animal"
+		"egg":
+			return "egg"
+	return "leaf"
+
+## Item row: icon, title + subtitle, price chip and one action button (disabled with the reason when blocked).
+static func row(icon_kind: String,title: String,subtitle: String,price_text: String,btn_text: String,cb: Callable,blocked: String="") -> Control:
+	var pc=PanelContainer.new()
+	pc.add_theme_stylebox_override("panel",box(Color(1,1,1,0.04),Color(GOLD.r,GOLD.g,GOLD.b,0.25),5,1))
+	pc.custom_minimum_size=Vector2(556,36)
+	var h=HBoxContainer.new()
+	h.add_theme_constant_override("separation",8)
+	pc.add_child(h)
+	h.add_child(icon(icon_kind,24.0))
+	var v=VBoxContainer.new()
+	v.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation",0)
+	v.add_child(label(title,12,CREAM,false))
+	var sub=label(blocked if blocked!="" else subtitle,10,WARN if blocked!="" else MUTED,false)
+	v.add_child(sub)
+	h.add_child(v)
+	if price_text!="":
+		var chip=Label.new()
+		chip.text=price_text
+		chip.add_theme_font_size_override("font_size",12)
+		chip.add_theme_color_override("font_color",GOLD)
+		h.add_child(chip)
+	if btn_text!="":
+		var b=Button.new()
+		b.text=btn_text
+		b.add_theme_font_size_override("font_size",11)
+		b.custom_minimum_size=Vector2(78,26)
+		style_button(b,"blocked" if blocked!="" else "primary")
+		b.disabled=blocked!=""
+		b.pressed.connect(cb)
+		h.add_child(b)
+	return pc
+
+## Smooth open/close: fade + small slide (0.16 s). Safe to call when the node is not in the tree.
+static func animate_open(node: Control,on: bool,instant: bool=false) -> void:
+	if instant or not node.is_inside_tree():
+		node.visible=on
+		node.modulate.a=1.0
+		node.position.y=0.0
+		return
+	var tw=node.create_tween()
+	if on:
+		node.visible=true
+		node.modulate.a=0.0
+		node.position.y=10.0
+		tw.set_parallel(true)
+		tw.tween_property(node,"modulate:a",1.0,0.16)
+		tw.tween_property(node,"position:y",0.0,0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		tw.tween_property(node,"modulate:a",0.0,0.1)
+		tw.tween_callback(func(): node.visible=false)

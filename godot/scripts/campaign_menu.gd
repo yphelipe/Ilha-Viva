@@ -5,6 +5,8 @@ const Campaign=preload("res://scripts/sim/campaign.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Appearance=preload("res://scripts/sim/appearance.gd")
 const Progress=preload("res://scripts/sim/progress.gd")
+const Kit=preload("res://scripts/ui_kit.gd")
+var tab_buttons: Dictionary={}
 var vale
 var camps
 var tab: String="status"
@@ -19,26 +21,28 @@ func setup(v,cs) -> void:
 	visible=false
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter=Control.MOUSE_FILTER_STOP
-	var bg=ColorRect.new()
-	bg.color=Color(0.10,0.14,0.10,0.94)
+	var bg=Kit.panel()
 	bg.position=Vector2(14,10)
 	bg.size=Vector2(612,340)
 	add_child(bg)
 	tabs=HBoxContainer.new()
 	tabs.position=Vector2(20,14)
+	tabs.add_theme_constant_override("separation",3)
 	add_child(tabs)
 	for t in [["status","Status"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["village","Aldeia"],["diary","Diário"]]:
 		var b=Button.new()
 		b.text=t[1]
-		b.custom_minimum_size=Vector2(70,30)
+		b.custom_minimum_size=Vector2(60,28)
 		b.add_theme_font_size_override("font_size",11)
-		b.focus_mode=Control.FOCUS_NONE
+		Kit.style_button(b,"tab")
 		b.pressed.connect(func(): _tab(t[0]))
 		tabs.add_child(b)
+		tab_buttons[t[0]]=b
 	var close=Button.new()
 	close.text="Fechar"
-	close.custom_minimum_size=Vector2(80,30)
+	close.custom_minimum_size=Vector2(62,28)
 	close.add_theme_font_size_override("font_size",12)
+	Kit.style_button(close,"danger")
 	close.pressed.connect(func(): toggle(false))
 	tabs.add_child(close)
 	var scroll=ScrollContainer.new()
@@ -52,17 +56,19 @@ func setup(v,cs) -> void:
 	note=Label.new()
 	note.position=Vector2(22,324)
 	note.add_theme_font_size_override("font_size",11)
-	note.add_theme_color_override("font_color",Color("#fff1ce"))
+	note.add_theme_color_override("font_color",Kit.GOLD)
 	add_child(note)
 
 func toggle(on: bool) -> void:
-	visible=on
 	if on:
 		_tab(tab)
+	Kit.animate_open(self,on,vale.smoke or vale._capture_mode())
 	vale.hero.set("frozen",on or camps.working)
 
 func _tab(t: String) -> void:
 	tab=t
+	for k in tab_buttons:
+		Kit.style_button(tab_buttons[k],"tab_on" if k==t else "tab")
 	for ch in body.get_children():
 		ch.queue_free()
 	match t:
@@ -87,9 +93,19 @@ func _label(text: String) -> void:
 	var l=Label.new()
 	l.text=text
 	l.add_theme_font_size_override("font_size",11)
+	l.add_theme_color_override("font_color",Kit.CREAM)
 	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size=Vector2(580,0)
 	body.add_child(l)
+
+func _heading(text: String) -> void:
+	body.add_child(Kit.heading(text))
+
+func _row(icon_kind: String,title: String,subtitle: String,price: String,btn: String,cb: Callable,blocked: String="") -> void:
+	body.add_child(Kit.row(icon_kind,title,subtitle,price,btn,func():
+		if vale.audio!=null:
+			vale.audio.click()
+		cb.call(),blocked))
 
 func _button(text: String,cb: Callable) -> void:
 	var b=Button.new()
@@ -98,6 +114,7 @@ func _button(text: String,cb: Callable) -> void:
 	b.add_theme_font_size_override("font_size",12)
 	b.focus_mode=Control.FOCUS_NONE
 	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	Kit.style_button(b,"primary")
 	b.pressed.connect(func():
 		if vale.audio!=null:
 			vale.audio.click()
@@ -114,20 +131,45 @@ func _report(r: Dictionary) -> void:
 func _status() -> void:
 	var c: Dictionary=camps.camp()
 	var cond=Campaign.condition(c)
-	_label("Moedas: %d   |   Condição: %s   |   Peso guardado: %.0f/%.0f kg" % [c.money,cond.label,Campaign.weight_kg(c),Campaign.capacity_kg(c)])
-	_label("Fome %d%%   Sede %d%%   Energia %d%%" % [roundi(c.needs.hunger*100),roundi(c.needs.thirst*100),roundi(c.needs.energy*100)])
-	var lines: Array=[]
+	_heading("Você")
+	var hb=HBoxContainer.new()
+	hb.add_theme_constant_override("separation",14)
+	hb.add_child(Kit.icon("coin",24.0))
+	hb.add_child(Kit.label("%d moedas" % c.money,13,Kit.GOLD,false))
+	hb.add_child(Kit.label("Condição: %s" % cond.label,11,Kit.CREAM,false))
+	body.add_child(hb)
+	var mb=HBoxContainer.new()
+	mb.add_theme_constant_override("separation",12)
+	mb.add_child(Kit.meter("Fome",float(c.needs.hunger),false))
+	mb.add_child(Kit.meter("Sede",float(c.needs.thirst),false))
+	mb.add_child(Kit.meter("Energia",float(c.needs.energy),true))
+	body.add_child(mb)
+	_heading("Despensa  (%.0f/%.0f kg)" % [Campaign.weight_kg(c),Campaign.capacity_kg(c)])
+	var any: bool=false
 	for k in c.inv:
-		lines.append("%s: %.1f %s" % [Campaign.ITEMS[k].name,c.inv[k].qty,Campaign.ITEMS[k].unit])
-	_label("Inventário: " + (", ".join(lines) if not lines.is_empty() else "vazio") + ". Ferramentas: " + ", ".join(c.tools))
+		var it: Dictionary=Campaign.ITEMS[k]
+		var q: float=float(c.inv[k].qty)
+		if q<=0.0001:
+			continue
+		any=true
+		var hr=HBoxContainer.new()
+		hr.add_theme_constant_override("separation",6)
+		hr.add_child(Kit.icon(Kit.icon_for_item(k,it),18.0))
+		hr.add_child(Kit.label("%s: %.1f %s" % [it.name,q,it.unit],11,Kit.CREAM,false))
+		body.add_child(hr)
+	if not any:
+		_label("A despensa está vazia.")
+	_label("Ferramentas: "+", ".join(c.tools))
+	_heading("Criação")
 	_label("Cocho: %.1f kg de ração  |  Ninho: %d ovos  |  Galinhas: %d" % [c.trough.C/Campaign.FEED_C_PER_KG,int(c.nest.eggs),vale.sim.owned_hens()])
 	var wf: Dictionary=Campaign.welfare(vale.sim.state)
 	if wf.n>0:
 		_label("Bem-estar das galinhas: %s (alimentadas %d%%). %s" % [wf.label,roundi(wf.fed*100.0)," ".join(wf.tips)])
-	var st: Array=[]
+	_heading("Propriedade")
 	for k in c.structures:
-		st.append("%s: %s" % [Campaign.STRUCTS[k].name,c.structures[k].state])
-	_label("Propriedade — " + "; ".join(st))
+		var stt: String=str(c.structures[k].state)
+		var good: bool=stt in ["reparado","reparada","habitavel","melhorada","melhorado"]
+		body.add_child(Kit.row("home",Campaign.STRUCTS[k].name,"estado: "+stt,"","",func(): pass,""))
 	if not c.orders.is_empty():
 		var os: Array=[]
 		for o in c.orders:
@@ -139,7 +181,8 @@ func _status() -> void:
 
 func _shop() -> void:
 	var c: Dictionary=camps.camp()
-	_label("Loja do vale — entrega amanhã na caixa do portão. Moedas: %d" % c.money)
+	_heading("Loja do vale — entrega amanhã na caixa do portão")
+	_label("Moedas: %d" % c.money)
 	Campaign.ensure_market(c)
 	for k in ["muda_alface","muda_feijao","muda_cenoura","muda_tomate","racao","feno","galinha","galo","vaca"]:
 		var it: Dictionary=Campaign.ITEMS[k]
@@ -149,18 +192,28 @@ func _shop() -> void:
 		var kk=k
 		var nn=n
 		var gate: String=Campaign.skill_gate(c,k)
-		_button(("Comprar %s %s%s — %d moedas (estoque %d)" % [it.name,str(int(n)) if n>1 else "1 ",it.unit if n>1 else it.unit,price,stock])+("  [BLOQUEADO: %s]" % gate if gate!="" else ""),func(): _report(vale.sim.buy(kk,nn)))
+		if stock<=0 and gate=="":
+			gate="Esgotado por enquanto"
+		var title: String="%s%s" % [it.name,(" ×%d %s" % [int(n),it.unit]) if n>1 else ""]
+		_row(Kit.icon_for_item(k,it),title,"estoque %d" % stock,"%d" % price,"Comprar",func(): _report(vale.sim.buy(kk,nn)),gate)
+	var any_order: bool=false
 	for o in c.orders:
 		if o.status=="in_transit":
+			if not any_order:
+				_heading("Pedidos a caminho")
+				any_order=true
 			var oid: String=o.id
-			_button("Cancelar pedido %s (%s) e receber %d moedas" % [o.id,Campaign.ITEMS[o.item].name,o.price],func(): _report(Campaign.cancel_order(vale.sim.state,oid)))
+			_row("coin","Pedido %s: %s" % [o.id,Campaign.ITEMS[o.item].name],"cancelar devolve %d moedas" % o.price,"","Cancelar",func(): _report(Campaign.cancel_order(vale.sim.state,oid)))
 
 func _sell() -> void:
 	var c: Dictionary=camps.camp()
 	var month: int=int(vale.sim.calendar().month)
-	_label("Ponto de venda do mercado regional. Preço cai com a saturação e se recupera com os dias.")
+	_heading("Mercado regional")
+	_label("O preço cai com a saturação e se recupera com os dias.")
 	var any=false
-	for k in ["ovo","alface","feijao","cenoura","tomate"]:
+	for k in ["ovo","alface","feijao","cenoura","tomate","leite","queijo_fresco","peixe"]:
+		if not Campaign.ITEMS.has(k):
+			continue
 		var q: float=Campaign.qty(c,k)
 		if q<=0.0001:
 			continue
@@ -169,11 +222,12 @@ func _sell() -> void:
 		var kk=k
 		var half: float=maxf(1.0,floorf(q/2.0))
 		var qq: float=floorf(q)
-		_button("Vender metade (%d) de %s por ~%d moedas" % [int(half),Campaign.ITEMS[k].name,roundi(unit*half)],func(): _report(vale.sim.sell(kk,half)))
+		var it: Dictionary=Campaign.ITEMS[k]
+		_row(Kit.icon_for_item(k,it),"%s (%.1f %s)" % [it.name,q,it.unit],"~%d moedas por unidade" % unit,"~%d" % roundi(unit*half),"Vender ½",func(): _report(vale.sim.sell(kk,half)))
 		if qq>=1.0:
-			_button("Vender tudo (%d) de %s por ~%d moedas" % [int(qq),Campaign.ITEMS[k].name,roundi(unit*qq)],func(): _report(vale.sim.sell(kk,qq)))
+			_row(Kit.icon_for_item(k,it),"%s — tudo" % it.name,"%d unidades" % int(qq),"~%d" % roundi(unit*qq),"Vender tudo",func(): _report(vale.sim.sell(kk,qq)))
 	if not any:
-		_label("Você não tem nada que o mercado compre: ovos, alface, feijão-vagem, cenoura ou tomate.")
+		_label("Você não tem nada que o mercado compre: ovos, hortaliças, leite, queijo ou peixe.")
 
 ## Village tab: residents, their state, the services with the reason when unavailable, carpenter commissions and the vet's last guidance.
 func _village() -> void:
@@ -386,14 +440,14 @@ func _look() -> void:
 # ------------------------------------------------------------------ diary: skills, goals, pending animations
 func _diary() -> void:
 	var c: Dictionary=camps.camp()
-	_label("Diário da propriedade — metas cumpridas: %d/%d" % [Progress.goals_done(c),Progress.GOALS.size()])
+	_heading("Diário da propriedade — metas %d/%d" % [Progress.goals_done(c),Progress.GOALS.size()])
 	for line in Progress.summary_lines(c):
 		_label("• "+line)
 	var p: Dictionary=Progress.ensure(c)
 	for g in Progress.GOALS:
 		var done: bool=p.goals.has(g.id)
 		_label("%s %s — %s (prêmio %d moedas)" % ["✔" if done else "○",g.titulo,g.desc,int(g.premio)])
-	_label("Cenas da história (podem ser revistas; rever não dá recompensa):")
+	_heading("Cenas da história (rever não dá recompensa)")
 	for cid in vale.Cutscenes.ids():
 		var cd: Dictionary=vale.Cutscenes.get_def(cid)
 		var stt: String=vale.Cutscenes.status(vale.sim.state,cid)
