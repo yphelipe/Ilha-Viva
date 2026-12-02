@@ -47,6 +47,7 @@ var solo_last_pos: Vector2=Vector2.ZERO
 var solo_wear_tex: ImageTexture
 var solo_coarse_tex: ImageTexture
 var ground_sprite: Sprite2D
+var ground2_sprite: Sprite2D
 var hero: CharacterBody2D
 var rooms: Dictionary = {}
 var interior: Dictionary = {}     # M06 interior layout (furniture on the real scale; footprint colliders); empty = legacy interiors
@@ -156,6 +157,9 @@ func _ready() -> void:
 	actors.y_sort_enabled = true
 	add_child(actors)
 	ground_sprite = _make_sprite(ground, {"file":"ground_s0.png","x":0,"y":0,"left":0,"top":0}).get_child(0)
+	# M16: região 2 (povoado) à direita da propriedade, mesmo compositor de piso e mesmas estações
+	if float(data.size[0])>1536.0 and ResourceLoader.exists("res://data/ground2_s0.png"):
+		ground2_sprite = _make_sprite(ground, {"file":"ground2_s0.png","x":1536,"y":0,"left":1536,"top":0}).get_child(0)
 	beds = CropBeds.new()
 	beds.vale = self
 	beds.z_index = -1
@@ -957,6 +961,10 @@ func _refresh_world_visuals(force: bool) -> void:
 		var tex=_texture("ground_s%d.png" % season_shown)
 		if tex!=null:
 			ground_sprite.texture=tex
+		if ground2_sprite!=null:
+			var tex2=_texture("ground2_s%d.png" % season_shown)
+			if tex2!=null:
+				ground2_sprite.texture=tex2
 		if decor!=null:
 			decor.set_season(season_shown)
 		_load_tree_art()
@@ -1071,7 +1079,7 @@ func _spawn_visitor(v: Dictionary) -> void:
 	var r1: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3100)
 	var r2: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3200)
 	var r3: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3300)
-	var size: Vector2=Vector2(float(data.size[0]),float(data.size[1]))
+	var size: Vector2=Vector2(minf(float(data.size[0]),1536.0),float(data.size[1]))      # M16: visitantes da fauna usam as bordas da região 1 (o povoado tem vida própria)
 	# borda de entrada: norte ou leste (mata); saída: outra borda
 	var entry: Vector2=Vector2(lerpf(300.0,size.x-120.0,r1),12.0) if r2<0.5 else Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r1))
 	var leave: Vector2=Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r3)) if r2<0.5 else Vector2(lerpf(300.0,size.x-120.0,r3),12.0)

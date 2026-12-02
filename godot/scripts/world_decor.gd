@@ -65,6 +65,13 @@ func setup(v) -> void:
 	vale=v
 	man=JSON.parse_string(FileAccess.get_file_as_string("res://data/world_art.json"))
 	ground_img=vale._texture("ground_s0.png").get_image()
+	if float(vale.data.size[0])>1536.0 and ResourceLoader.exists("res://data/ground2_s0.png"):
+		# M16: imagem de consulta do chão = região 1 + região 2 lado a lado (grama/estrada/água para posicionar decoração)
+		var g2: Image=(load("res://data/ground2_s0.png") as Texture2D).get_image()
+		var both: Image=Image.create(ground_img.get_width()+g2.get_width(),ground_img.get_height(),false,Image.FORMAT_RGBA8)
+		both.blit_rect(ground_img,Rect2i(Vector2i.ZERO,ground_img.get_size()),Vector2i.ZERO)
+		both.blit_rect(g2,Rect2i(Vector2i.ZERO,g2.get_size()),Vector2i(ground_img.get_width(),0))
+		ground_img=both
 	for id in vale.rooms:
 		var inflated=Geometry2D.offset_polygon(vale.rooms[id].polygon,16.0)
 		if not inflated.is_empty():
@@ -90,7 +97,8 @@ func _h(i: int,k: int) -> float:
 	return Climate.hash01(SEED,i,100+k)
 
 func _scatter() -> void:
-	var plan=[["tuft",560,7],["flower",260,11],["fern",55,13],["bush",26,17],["rock",18,19]]
+	var wk: float=float(vale.data.size[0])/1536.0         # M16: metas por área (o mundo cresceu)
+	var plan=[["tuft",int(560.0*wk),7],["flower",int(260.0*wk),11],["fern",int(55.0*wk),13],["bush",int(26.0*wk),17],["rock",int(18.0*wk),19]]
 	var idx=0
 	for entry in plan:
 		var kind: String=entry[0]
@@ -129,6 +137,8 @@ func _zone_allows(kind: String,p: Vector2,r: float) -> bool:
 	var z: String=Layout.zone_of(p)
 	match kind:
 		"flower":
+			if z=="povoado":
+				return r<0.22
 			if z=="horta" or z=="patio":
 				return false
 			if z=="pasto" or z=="pomar":
@@ -137,6 +147,8 @@ func _zone_allows(kind: String,p: Vector2,r: float) -> bool:
 		"tuft":
 			return z!="horta"
 		"bush":
+			if z=="povoado":
+				return false
 			return z=="mata" or (z=="pasto" and r<0.2)
 		"fern":
 			return z=="mata"

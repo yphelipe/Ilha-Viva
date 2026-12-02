@@ -1,4 +1,5 @@
 extends RefCounted
+const Climate=preload("res://scripts/sim/climate.gd")
 ## M15 layout da propriedade (gate de level design): zonas funcionais em dados versionados (design/layout_propriedade_m15.json), clareiras e destinos para teste.
 ## Construções, canteiros e interiores NÃO se movem (saves/rotas/simulação); `apply` só remove árvores e pedras decorativas dentro das clareiras (pomar e pasto), no próprio `data`
 ## carregado pelo jogo (a simulação lê as mesmas posições de árvore, então a causalidade de sombra/umidade acompanha). Pura e testável.
@@ -10,6 +11,42 @@ static func layout() -> Dictionary:
 		if d is Dictionary:
 			_l=d
 	return _l
+
+const REGION_W=1536.0
+const POVOADO_PATH="res://design/povoado_planta_m16.json"
+static var _pv: Dictionary={}
+static func povoado() -> Dictionary:
+	if _pv.is_empty() and FileAccess.file_exists(POVOADO_PATH):
+		var d=JSON.parse_string(FileAccess.get_file_as_string(POVOADO_PATH))
+		if d is Dictionary:
+			_pv=d
+	return _pv
+
+static func _dist_seg(p: Vector2,a: Vector2,b: Vector2) -> float:
+	return Geometry2D.get_closest_point_to_segment(p,a,b).distance_to(p)
+
+## Distância mínima do ponto (coordenadas LOCAIS da região 2) a estradas, praça, ruas e lotes; usada para manter o povoado livre de árvores.
+static func village_clearance(lp: Vector2) -> float:
+	var pv: Dictionary=povoado()
+	var best: float=1e9
+	var est: Array=pv.estrada
+	for i in range(est.size()-1):
+		best=minf(best,_dist_seg(lp,Vector2(float(est[i][0]),float(est[i][1])),Vector2(float(est[i+1][0]),float(est[i+1][1])))-20.0)
+	for rua in pv.ruas:
+		for i in range(rua.size()-1):
+			best=minf(best,_dist_seg(lp,Vector2(float(rua[i][0]),float(rua[i][1])),Vector2(float(rua[i+1][0]),float(rua[i+1][1])))-12.0)
+	var c: Vector2=Vector2(float(pv.praca.centro[0]),float(pv.praca.centro[1]))
+	best=minf(best,lp.distance_to(c)-float(pv.praca.raio))
+	for k in pv.lotes:
+		var pe: Vector2=Vector2(float(pv.lotes[k].pe[0]),float(pv.lotes[k].pe[1]))
+		var dx: float=maxf(absf(lp.x-pe.x)-95.0,0.0)
+		var dy: float=maxf(maxf(pe.y-lp.y-120.0,0.0),maxf(lp.y-pe.y-40.0,0.0))
+		best=minf(best,sqrt(dx*dx+dy*dy))
+	var l: Dictionary=pv.lagoa
+	var ex: float=(lp.x-float(l.centro[0]))/(float(l.rx)+34.0)
+	var ey: float=(lp.y-float(l.centro[1]))/(float(l.ry)+34.0)
+	best=minf(best,(sqrt(ex*ex+ey*ey)-1.0)*60.0)
+	return best
 
 static func zone_of(p: Vector2,margin: float=0.0) -> String:
 	var z: Dictionary=layout().get("zonas",{})
@@ -49,4 +86,51 @@ static func apply(data: Dictionary) -> Dictionary:
 			continue
 		keep_solid.append(s)
 	data.solid=keep_solid
+	rep["povoado_arvores"]=_apply_povoado(data)
 	return rep
+
+## Região 2 (povoado): amplia o mundo para 3072 px, acrescenta a lagoa como corpo d'água e planta a mata ao redor do povoado (centro livre), com sólidos de tronco.
+static func _apply_povoado(data: Dictionary) -> int:
+	var pv: Dictionary=povoado()
+	if pv.is_empty():
+		return 0
+	data.size=[int(pv.tamanho_mundo[0]),int(pv.tamanho_mundo[1])]
+	var l: Dictionary=pv.lagoa
+	var pond: Array=[]
+	for i in range(48):
+		var a: float=TAU*float(i)/48.0
+		pond.append([REGION_W+float(l.centro[0])+cos(a)*float(l.rx),float(l.centro[1])+sin(a)*float(l.ry)])
+	data.river_polys.append(pond)
+	# modelos de árvore por tipo (cópia da entrada existente, deslocada)
+	var model: Dictionary={}
+	for e in data.sprites:
+		if e.has("tree") and not model.has(int(e.tree)):
+			model[int(e.tree)]=e
+	var made: int=0
+	var cell: float=44.0
+	var gy: int=0
+	var cy: float=26.0
+	while cy<float(pv.tamanho[1])-18.0:
+		var cx: float=26.0
+		while cx<float(pv.tamanho[0])-18.0:
+			var h1: float=Climate.hash01(2616,int(cx),int(cy)*3+1)
+			var h2: float=Climate.hash01(2616,int(cx)*5+2,int(cy))
+			var h3: float=Climate.hash01(2616,int(cx)+int(cy)*7,9)
+			var lp: Vector2=Vector2(cx+h1*cell*0.8,cy+h2*cell*0.8)
+			var clear: float=village_clearance(lp)
+			var keep: float=0.0 if clear<18.0 else clampf((clear-18.0)/140.0,0.0,1.0)*0.9+0.08
+			if h3<keep*0.62:
+				var ty: int=int(h1*3.0)%3
+				var m: Dictionary=model[ty]
+				var wp: Vector2=Vector2(REGION_W+lp.x,lp.y)
+				var e2: Dictionary=m.duplicate(true)
+				e2.x=wp.x
+				e2.y=wp.y
+				e2.left=wp.x-(float(m.x)-float(m.left))
+				e2.top=wp.y-(float(m.y)-float(m.top))
+				data.sprites.append(e2)
+				data.solid.append({"x":wp.x,"y":wp.y,"hw":7,"depth":5,"name":"tree"})
+				made+=1
+			cx+=cell
+		cy+=cell
+	return made

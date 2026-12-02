@@ -1,0 +1,209 @@
+{
+ "schema": 1,
+ "regiao": "povoado",
+ "origem_mundo": [
+  1536,
+  0
+ ],
+ "tamanho": [
+  1536,
+  784
+ ],
+ "estrada": [
+  [
+   0,
+   392
+  ],
+  [
+   140,
+   396
+  ],
+  [
+   300,
+   386
+  ],
+  [
+   470,
+   392
+  ],
+  [
+   620,
+   400
+  ],
+  [
+   820,
+   396
+  ],
+  [
+   1010,
+   390
+  ],
+  [
+   1190,
+   386
+  ],
+  [
+   1360,
+   388
+  ],
+  [
+   1536,
+   380
+  ]
+ ],
+ "praca": {
+  "centro": [
+   560,
+   400
+  ],
+  "raio": 62
+ },
+ "ruas": [
+  [
+   [
+    560,
+    400
+   ],
+   [
+    560,
+    468
+   ]
+  ],
+  [
+   [
+    320,
+    388
+   ],
+   [
+    330,
+    440
+   ]
+  ],
+  [
+   [
+    880,
+    396
+   ],
+   [
+    890,
+    462
+   ]
+  ],
+  [
+   [
+    1190,
+    386
+   ],
+   [
+    1196,
+    440
+   ]
+  ],
+  [
+   [
+    700,
+    398
+   ],
+   [
+    760,
+    520
+   ],
+   [
+    900,
+    600
+   ]
+  ],
+  [
+   [
+    560,
+    340
+   ],
+   [
+    540,
+    230
+   ],
+   [
+    600,
+    120
+   ]
+  ]
+ ],
+ "lagoa": {
+  "centro": [
+   1100,
+   610
+  ],
+  "rx": 150,
+  "ry": 64
+ },
+ "lotes": {
+  "consultorio_clara": {
+   "arte": "casa_vizinha",
+   "pe": [
+    330,
+    392
+   ],
+   "porta": [
+    330,
+    400
+   ],
+   "funcao": "atendimento veterinário e moradia de Clara"
+  },
+  "venda_helena": {
+   "arte": "comercio_helena",
+   "pe": [
+    560,
+    392
+   ],
+   "porta": [
+    560,
+    400
+   ],
+   "funcao": "comércio e moradia de Helena"
+  },
+  "oficina_tobias": {
+   "arte": "oficina_tobias",
+   "pe": [
+    890,
+    396
+   ],
+   "porta": [
+    890,
+    404
+   ],
+   "funcao": "oficina e moradia de Tobias"
+  },
+  "mercado_comunitario": {
+   "arte": "estabulo",
+   "pe": [
+    1196,
+    390
+   ],
+   "porta": [
+    1196,
+    398
+   ],
+   "funcao": "mercado e abrigo comunitário (feiras, festas)"
+  }
+ },
+ "pocos": [
+  [
+   640,
+   440
+  ]
+ ],
+ "bancos": [
+  [
+   470,
+   440
+  ],
+  [
+   650,
+   360
+  ]
+ ],
+ "tamanho_mundo": [
+  3072,
+  784
+ ]
+}

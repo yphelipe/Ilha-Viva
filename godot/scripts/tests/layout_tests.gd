@@ -19,9 +19,15 @@ func _init() -> void:
 			n_tree0+=1
 	var rep: Dictionary=Layout.apply(data)
 	var n_tree1: int=0
+	var n_village: int=0
 	for e in data.sprites:
 		if e.has("tree"):
-			n_tree1+=1
+			if float(e.x)>=1536.0:
+				n_village+=1                  # M16: árvores da região 2 (povoado) não contam como clareira
+			else:
+				n_tree1+=1
+	check(n_village==int(rep.povoado_arvores) and n_village>=60,"M16: mata da região 2 plantada ao redor do povoado (%d)" % n_village)
+	check(int(data.size[0])==3072,"M16: mundo ampliado para 3072 px")
 	check(n_tree0-n_tree1==int(rep.arvores) and int(rep.arvores)>=5,"clareiras removem as árvores do pomar e do pasto (%d de %d)" % [int(rep.arvores),n_tree0])
 	check(n_tree1>=80,"a mata continua densa (%d árvores)" % n_tree1)
 	for e in data.sprites:

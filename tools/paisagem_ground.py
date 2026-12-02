@@ -191,7 +191,7 @@ def pasture_vertices(shape, vp, vw, h, w):
     near = np.array(Image.fromarray(((vp | vw) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(5))) > 0
     return v & ~near
 
-def build(seasons=(0, 1, 2, 3)):
+def build(seasons=(0, 1, 2, 3), prefix="ground", keep_regions=True):
     global TS
     t_path = load_tileset("grama_caminho16") or load_tileset("grama_caminho")
     t_water = load_tileset("grama_rio16") or load_tileset("grama_rio")
@@ -202,7 +202,7 @@ def build(seasons=(0, 1, 2, 3)):
     if not t_path:
         print("sem tileset de caminho: nada a fazer"); return
     for s in seasons:
-        src = DATA / f"ground_s{s}.png"; orig = DATA / f"ground_orig_s{s}.png"
+        src = DATA / f"{prefix}_s{s}.png"; orig = DATA / f"ground_orig{prefix[6:]}_s{s}.png"
         if not orig.exists():
             if not src.exists(): continue
             shutil.copy2(src, orig)
@@ -229,7 +229,7 @@ def build(seasons=(0, 1, 2, 3)):
             out = grade_winter(out)
         # preserva pontes e placas do original (objetos assados no chão)
         keep = [(468, 362, 580, 404), (672, 386, 690, 408), (754, 442, 772, 466), (938, 418, 958, 440)]
-        for bi, (x0, y0, x1, y1) in enumerate(keep):
+        for bi, (x0, y0, x1, y1) in (enumerate(keep) if keep_regions else []):
             crop = base.crop((x0, y0, x1, y1))
             if bi == 0:
                 out.paste(crop, (x0, y0)); continue                 # ponte inteira
