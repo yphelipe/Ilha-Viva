@@ -9,6 +9,8 @@ const AnimalScript = preload("res://scripts/animal.gd")
 const Estacoes = preload("res://scripts/estacoes.gd")
 const Prefs = preload("res://scripts/prefs.gd")
 const AguaViva = preload("res://scripts/agua_viva.gd")
+const FaunaRegional = preload("res://scripts/sim/fauna_regional.gd")
+const Visitante = preload("res://scripts/visitante.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
 const Capture = preload("res://scripts/field_capture.gd")
 const WorldSim = preload("res://scripts/sim/world_sim.gd")
@@ -69,6 +71,10 @@ var autosave_day: int = -1
 var touch: Control
 var hud_labels: Array=[]
 var agua_viva: Node2D
+var visit_day: int=-1
+var visit_plan: Array=[]
+var visit_nodes: Array=[]
+var visit_seen_t: float=0.0
 var sync_timer: float = 0.0
 var decor = null
 var camps = null
@@ -911,6 +917,7 @@ func _process(delta: float) -> void:
 	_update_hud()
 	if not smoke and not _capture_mode() and not title_open:
 		_step_residents(delta)
+		_visitors_tick(delta)
 		auto_cut_t-=delta
 		if auto_cut_t<=0.0:
 			auto_cut_t=4.0
@@ -1014,6 +1021,68 @@ func _update_light() -> void:
 		rain.scale_amount_max=1.0 if not snow else 2.5
 
 ## Rain falls on a deterministic subset of hours of wet days.
+## M15 fauna regional: contexto ecológico do momento (estação, temperatura, chuva, neve, horário, alimento, gelo) para presença e visitas.
+func fauna_ctx(cal: Dictionary) -> Dictionary:
+	var season: int=int(cal.season)
+	var snow: bool=float(cal.weather.tempC)<=0.5 and float(cal.weather.rainMm)>0.0
+	return {"month":int(cal.month)+1,"hour":float(cal.hour)+float(cal.min)/60.0,"tempC":float(cal.weather.tempC),"rain":float(cal.weather.rainMm) if _precip_now(cal) else 0.0,
+		"food":[0.9,0.95,0.8,0.45][clampi(season,0,3)],"shelter":0.75,"snow":snow,"gelo":preload("res://scripts/sim/gelo.gd").mean_cover(sim.state)}
+
+## Visitas do dia: população persistente decide quem aparece e quando; o visitante entra e sai andando pela borda do mapa; avistamento vira diário naturalista.
+func _visitors_tick(delta: float) -> void:
+	if sim==null or camps==null:
+		return
+	var cal=sim.calendar()
+	var day: int=int(sim.day())
+	var ctx: Dictionary=fauna_ctx(cal)
+	if day!=visit_day:
+		visit_day=day
+		FaunaRegional.daily(sim.state,ctx,day)
+		visit_plan=FaunaRegional.visits(sim.state,ctx,day)
+		for v in visit_plan:
+			v["done"]=false
+	var hour: float=float(ctx.hour)
+	for v in visit_plan:
+		if not v.done and hour>=float(v.hora):
+			v.done=true
+			if active_room=="" and Visitante.has_art(str(v.sp)):
+				_spawn_visitor(v)
+	visit_nodes=visit_nodes.filter(func(n): return is_instance_valid(n))
+	visit_seen_t-=delta
+	if visit_seen_t<=0.0 and hero!=null and active_room=="":
+		visit_seen_t=0.6
+		for n in visit_nodes:
+			if n.position.distance_to(hero.position)<150.0:
+				var first: bool=FaunaRegional.avistar(sim.state,n.sp,day)
+				if first:
+					var nome: String=str(FaunaRegional.fichas()[n.sp].nome)
+					_say("Você avistou: %s. Anotado no diário naturalista." % nome)
+					sim.state.journal.append("D%d Avistamento (primeiro): %s" % [day,nome])
+
+func _spawn_visitor(v: Dictionary) -> void:
+	var sp: String=str(v.sp)
+	var r1: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3100)
+	var r2: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3200)
+	var r3: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3300)
+	var size: Vector2=Vector2(float(data.size[0]),float(data.size[1]))
+	# borda de entrada: norte ou leste (mata); saída: outra borda
+	var entry: Vector2=Vector2(lerpf(300.0,size.x-120.0,r1),12.0) if r2<0.5 else Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r1))
+	var leave: Vector2=Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r3)) if r2<0.5 else Vector2(lerpf(300.0,size.x-120.0,r3),12.0)
+	var spot: Vector2=entry
+	for k in range(14):
+		var cand: Vector2=entry.lerp(Vector2(size.x*0.55,size.y*0.5),0.35+0.45*FaunaRegional.noise(visit_day,sp,int(v.idx)+3400+k))
+		if decor!=null and decor._free(cand,10.0):
+			spot=cand
+			break
+	if spot==entry:
+		return
+	var node=Visitante.new()
+	actors.add_child(node)
+	if node.setup(self,sp,entry,spot,leave,float(v.dur_h)*14.0,int(v.idx)):
+		visit_nodes.append(node)
+	else:
+		node.queue_free()
+
 func _precip_now(cal: Dictionary) -> bool:
 	var mm: float=cal.weather.rainMm
 	if mm<=0:

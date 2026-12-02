@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1671.0,
- "balance_verified_at": "2026-12-02T18:48:49.715782+00:00",
+ "balance_verified": 1660.0,
+ "balance_verified_at": "2026-12-02T18:56:14.882085+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -5680,7 +5680,7 @@
    "phase": "lot3",
    "category": "fauna",
    "estimate": 3,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/characters/animations",
    "note": "M15 deer walk ['east', 'south', 'north']",
    "balance_before": 1671.0,
@@ -5694,7 +5694,146 @@
     "enhanced_prompt",
     "enhance_usage",
     "note"
-   ]
+   ],
+   "actual": 3.0,
+   "balance_after": 1668.0
+  },
+  {
+   "id": "m15_fauna_deer_graze_east_2607f7",
+   "phase": "lot3",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 deer graze ['east']",
+   "balance_before": 1668.0,
+   "created": "2026-12-02T18:50:23.678372+00:00",
+   "job_id": "defdb0fd-6c45-4d9a-b194-101afdea3342",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1667.0
+  },
+  {
+   "id": "m15_fauna_deer_rest_east_2607f7",
+   "phase": "lot3",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 deer rest ['east']",
+   "balance_before": 1667.0,
+   "created": "2026-12-02T18:51:23.853326+00:00",
+   "job_id": "c055de60-289b-4472-9d12-069a32719f64",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1666.0
+  },
+  {
+   "id": "m15_fauna_raccoon_char32_s1501",
+   "phase": "lot3",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "M15 raccoon personagem v3",
+   "balance_before": 1666.0,
+   "created": "2026-12-02T18:52:24.736702+00:00",
+   "job_id": "4e8a1852-7f91-4ee9-8241-4465b3238620",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1664.0
+  },
+  {
+   "id": "m15_fauna_raccoon_walk_east_south_north_dbc5e9",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 raccoon walk ['east', 'south', 'north']",
+   "balance_before": 1664.0,
+   "created": "2026-12-02T18:53:48.703306+00:00",
+   "job_id": "d4b989b9-bf62-4067-89d5-4bd54395b0b0+b462d3c1-3bd2-4faa-82f0-9a08965d7e65+1ab87a31-0a04-4518-bdc7-a998d38b0e43",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1661.0
+  },
+  {
+   "id": "m15_fauna_raccoon_forage_east_dbc5e9",
+   "phase": "lot3",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 raccoon forage ['east']",
+   "balance_before": 1661.0,
+   "created": "2026-12-02T18:55:14.559225+00:00",
+   "job_id": "95b6c812-feae-40b8-a97b-d5d5d72ea63a",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1660.0
+  },
+  {
+   "id": "m15_fauna_raccoon_rest_east_dbc5e9",
+   "phase": "lot3",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 raccoon rest ['east']",
+   "balance_before": 1660.0,
+   "created": "2026-12-02T18:56:14.882085+00:00",
+   "job_id": "2262429d-ef25-43e0-8125-901df14bac0a",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1659.0
   }
  ],
  "lot2_authorized": true,
