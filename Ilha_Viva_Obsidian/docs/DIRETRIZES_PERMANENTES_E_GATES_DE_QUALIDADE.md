@@ -52,3 +52,7 @@ Nenhum lançamento, gasto, teste novo, convite externo ou alteração de gamepla
 
 ## Complemento permanente IV-18 | animação ambiental e detalhamento arquitetônico
 Clima, vento, chuva, neve, vegetação e efeitos devem responder de forma coerente à simulação e ao ambiente; casas, interiores e objetos interativos precisam de detalhes legíveis por material, partes móveis com estados reais e animações funcionais. Não animar elementos rígidos sem motivo. Estudar Stardew Valley como referência de legibilidade e acabamento, sem copiar assets. Consultar [[ANIMACAO_AMBIENTAL_E_LEGIBILIDADE_ARQUITETONICA]] para inventário, diagnóstico, referências, pipeline e gates. Incorporar IV-18 à matriz de todas as missões aplicáveis, sem substituir IV-01 a IV-17. Sem novo crédito ou mudança na branch ativa.
+
+
+### Benchmark arquitetônico reforçado pelo usuário | 02/12/2026
+Alcançar nível de acabamento e harmonia de construções e interiores das referências de Stardew Valley, com identidade e artes próprias. Aplicar protocolo de piloto completo, materiais legíveis, silhuetas, plantas e revisão em zoom de jogo descrito em [[ANIMACAO_AMBIENTAL_E_LEGIBILIDADE_ARQUITETONICA]]. A régua de aceitação IV-03/04/05/06/18 foi elevada; arte dimensionalmente correta ou integrada não basta. Não copiar assets nem declarar equivalência estética sem revisão humana. Preservar todas as demais diretrizes e o orçamento vigente.
