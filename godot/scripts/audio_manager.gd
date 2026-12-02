@@ -149,13 +149,18 @@ static func pick_track(c: Dictionary) -> String:
 	return "tema_vale"
 
 ## Which footstep sound fits the ground under the hero (from the soil state: water, wet mud, dry sand, packed earth, grass).
-static func footstep_for(in_water: bool,wet: float,sand: float,wear: float,inside: bool) -> String:
+static func footstep_for(in_water: bool,wet: float,sand: float,wear: float,inside: bool,season: int=-1) -> String:
 	if in_water:
 		return "respingo"
 	if inside:
 		return "passo_terra"
 	if wet>0.7 and wear>0.25:
 		return "passo_lama"
+	# M14: a estação muda o som do chão (neve no inverno; folhas secas sobre grama no outono)
+	if season==3 and wear<0.55:
+		return "passo_neve"
+	if season==2 and wear<0.25 and sand<0.42:
+		return "passo_folhas"
 	if sand>0.42 and wet<0.55 and wear>0.15:
 		return "passo_areia"
 	if wear>0.55:

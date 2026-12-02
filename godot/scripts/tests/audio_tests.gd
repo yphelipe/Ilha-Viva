@@ -28,6 +28,12 @@ func _init() -> void:
 	check(AM.footstep_for(false,0.3,0.2,0.8,false)=="passo_terra","terra muito batida: terra")
 	check(AM.footstep_for(false,0.3,0.2,0.05,false)=="passo_grama","grama intacta: grama")
 	check(AM.footstep_for(false,0.9,0.9,0.9,true)=="passo_terra","dentro de casa: piso")
+	check(AM.footstep_for(false,0.3,0.2,0.05,false,3)=="passo_neve","inverno: neve sobre grama")
+	check(AM.footstep_for(false,0.3,0.2,0.05,false,2)=="passo_folhas","outono: folhas secas sobre grama")
+	check(AM.footstep_for(false,0.3,0.2,0.8,false,3)=="passo_terra","caminho muito batido no inverno continua terra")
+	check(AM.footstep_for(false,0.9,0.2,0.5,false,3)=="passo_lama","lama vence a neve")
+	check(AM.footstep_for(true,0.0,0.0,0.0,false,3)=="respingo","água vence a estação")
+	check(FileAccess.file_exists("res://audio/passo_neve.wav") and FileAccess.file_exists("res://audio/passo_folhas.wav"),"arquivos de passo sazonais existem")
 	print("M12_AUDIO ",JSON.stringify({"failures":failures.size()}))
 	if failures.is_empty():
 		print("M12_AUDIO_OK")

@@ -1188,7 +1188,7 @@ func _setup_audio() -> void:
 			var sm: Dictionary=SoloVivo.summary(sim.state.farm,hero.position)
 			var wi: int=SoloVivo.wear_idx(hero.position)
 			var wear01: float=float(sim.state.farm.solo.wear[wi])/255.0 if sim.state.farm.has("solo") else 0.0
-			sfx_name=AudioManager.footstep_for(water_state!="terra",float(sm.umidade),float(sm.areia),wear01,false)
+			sfx_name=AudioManager.footstep_for(water_state!="terra",float(sm.umidade),float(sm.areia),wear01,false,int(sim.calendar().season))
 		else:
 			sfx_name=AudioManager.footstep_for(false,0.0,0.0,0.0,true)
 		audio.play_sfx(sfx_name,-9.0 if not run else -6.0,0.1))
