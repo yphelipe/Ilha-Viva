@@ -6,6 +6,7 @@ const SAVE_PATH = "user://ilha_viva.save"
 const PlayerScript = preload("res://scripts/player.gd")
 const TouchScript = preload("res://scripts/touch.gd")
 const AnimalScript = preload("res://scripts/animal.gd")
+const Estacoes = preload("res://scripts/estacoes.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
 const Capture = preload("res://scripts/field_capture.gd")
 const WorldSim = preload("res://scripts/sim/world_sim.gd")
@@ -960,18 +961,7 @@ func _set_prop(kind: String,frame: int) -> void:
 func _update_light() -> void:
 	var cal=sim.calendar()
 	var sun: float=cal.sun
-	var day_c=Color(1,1,1)
-	var dusk_c=Color(1.0,0.80,0.66)
-	var night_c=Color(0.30,0.35,0.55)
-	var c: Color
-	if sun>0.25:
-		c=day_c
-	elif sun>0.0:
-		c=dusk_c.lerp(day_c,sun/0.25)
-	elif sun>-0.25:
-		c=night_c.lerp(dusk_c,(sun+0.25)/0.25)
-	else:
-		c=night_c
+	var c: Color=Estacoes.light(int(cal.season),sun)   # M14: iluminação sazonal vinda dos tokens
 	var raining: bool=_precip_now(cal)
 	if raining:
 		c=c*Color(0.82,0.84,0.9)

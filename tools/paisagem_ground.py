@@ -81,6 +81,71 @@ def grade(im, hue=0.0, sat=1.0, val=1.0, tint=(0, 0, 0), dirt_sat=None):
     a[..., :3] = np.clip(rgb, 0, 1)
     return Image.fromarray((a * 255).astype("uint8"), "RGBA")
 
+_TOK = None
+def _tokens():
+    global _TOK
+    if _TOK is None:
+        _TOK = json.loads((ROOT / "godot/design/linguagem_artistica_m13.json").read_text())["cenario"]["estacoes"]
+    return _TOK
+
+def _hex(c):
+    c = c.lstrip("#")
+    return np.array([int(c[i:i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
+
+def _ramp(t, cols):
+    """Mapa de gradiente de 3 paradas: t em 0..1 -> cor."""
+    c0, c1, c2 = [_hex(x) for x in cols]
+    t = t[..., None]
+    lo = c0 + (c1 - c0) * np.clip(t * 2.0, 0, 1)
+    return np.where(t < 0.5, lo, c1 + (c2 - c1) * np.clip((t - 0.5) * 2.0, 0, 1))
+
+def _patches(shape, seed, cell, amp, levels=0):
+    """Ruído de baixa frequência em -amp..amp (determinístico por estação), com borda DITHERADA em blocos 2x2 e, se `levels`, posterizado:
+    manchas de pixel art de bordas duras, não borrões."""
+    rng = np.random.default_rng(1000 + seed)
+    h, w = shape
+    g = rng.random((h // cell + 3, w // cell + 3))
+    big = np.array(Image.fromarray((g * 255).astype("uint8")).resize((w + 3 * cell, h + 3 * cell), Image.BICUBIC)).astype(float) / 255.0
+    v = big[:h, :w]
+    hh, ww = (h + 1) // 2, (w + 1) // 2
+    jit = np.kron(rng.random((hh, ww)), np.ones((2, 2)))[:h, :w] - 0.5
+    v = np.clip(v + jit * 0.10, 0, 1)
+    if levels:
+        v = np.floor(v * levels) / (levels - 1) if levels > 1 else v
+        v = np.clip(v, 0, 1)
+    return (v - 0.5) * 2.0 * amp
+
+def grade_season(im, s):
+    """M14: paleta POR MATERIAL e estação (não é filtro global). Grama, terra/caminho e água têm rampas próprias (tokens do cenário),
+    aplicadas por luminância e misturadas com o original para preservar a textura; terra recebe depois o refino de grão/borda."""
+    tk = _tokens()[str(s)]
+    a = np.array(im.convert("RGBA")).astype(float) / 255.0
+    rgb = a[..., :3]
+    lum = (rgb * np.array([0.299, 0.587, 0.114])).sum(-1)
+    water = (rgb[..., 2] > rgb[..., 0] + 0.05)
+    green = (rgb[..., 1] > np.maximum(rgb[..., 0], rgb[..., 2]) + 0.012) & ~water
+    dirt = ~green & ~water
+    out = rgb.copy()
+    for name, m in (("grama", green), ("terra", dirt), ("agua", water)):
+        if not m.any():
+            continue
+        lo, hi = np.percentile(lum[m], 4), np.percentile(lum[m], 96)
+        t = np.clip((lum - lo) / max(hi - lo, 1e-4), 0, 1)
+        if name == "grama":
+            t = np.clip(t + _patches(t.shape, s, 11, 0.15, 4), 0, 1)   # manchas amplas: o campo deixa de ser uma cor chapada
+        tgt = _ramp(t, tk[name])
+        if name == "grama":
+            # manchas de matiz secundário (flores/folhas secas/neve rala) vindas dos acentos da estação
+            acc = [_hex(x) for x in tk["acentos"]]
+            for j, c in enumerate(acc):
+                m2 = _patches(t.shape, s * 7 + j, 17, 1.0) > (0.74 if s != 3 else 0.82)
+                tgt = np.where(m2[..., None], tgt * 0.78 + c * 0.22, tgt)
+        k = float(tk["mix"][name])
+        out = np.where(m[..., None], rgb * (1 - k) + tgt * k, out)
+    out = _refine_dirt(out, dirt)
+    a[..., :3] = np.clip(out, 0, 1)
+    return Image.fromarray((a * 255).astype("uint8"), "RGBA")
+
 SEASONS = {   # primavera, verão, outono, inverno: (saturação, brilho, tinta RGB somada)
     0: dict(sat=0.62, val=0.90, tint=(-4, -2, -6), dirt_sat=0.95), 1: dict(sat=0.70, val=0.94, tint=(6, 2, -12), dirt_sat=1.0),
     2: dict(sat=0.58, val=0.90, tint=(24, 4, -24), dirt_sat=0.9), 3: dict(sat=0.30, val=1.10, tint=(12, 18, 36))}
@@ -159,7 +224,7 @@ def build(seasons=(0, 1, 2, 3)):
                 if tile is not None:
                     out.alpha_composite(tile, (cx * TS, cy * TS))
         out = out.crop((0, 0, w, h))
-        out = grade(out, **SEASONS[0]) if s == 3 else grade(out, **SEASONS[s])
+        out = grade_season(out, 0) if s == 3 else grade_season(out, s)
         if s == 3:
             out = grade_winter(out)
         # preserva pontes e placas do original (objetos assados no chão)

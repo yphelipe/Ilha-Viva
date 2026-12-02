@@ -1,5 +1,5 @@
 {
- "schema": "m13-linguagem-artistica-v1",
+ "schema": "m14-linguagem-artistica-v2",
  "nota": "Fonte única dos tokens visuais e sonoros do Ilha Viva. Toda tela, efeito e ativo novo consulta estes valores; ativos de pixel art não ganham escala própria (ver escala_referencia_m06.json).",
  "paleta": {
   "madeira_escura": "#2a1f14",
@@ -74,5 +74,214 @@
   ],
   "sfx": "por superfície (grama, terra, areia, lama, água) e por ação (ferramentas, ordenha, galo, sino)",
   "licenca": "100% original procedural; nada de terceiros; revisão humana pendente"
+ },
+ "cenario": {
+  "nota": "M14: paleta de cenário por estação, por MATERIAL (grama, terra, água, folhagem) e iluminação sazonal. Não é filtro global: cada material tem uma rampa de 3 cores aplicada por luminância (mapa de gradiente) e misturada com o original, para preservar textura. Candidatas da branch de planejamento refinadas. Lidas por tools/paisagem_ground.py, tools/paisagem_props.py (build) e por vale.gd (iluminação, em execução).",
+  "riqueza": {
+   "primavera": "alta (maior diversidade de matizes e floração)",
+   "verao": "moderada",
+   "outono": "moderada",
+   "inverno": "baixa (frio, com acentos quentes de luz)"
+  },
+  "estacoes": {
+   "0": {
+    "nome": "primavera",
+    "grama": [
+     "#2f6a45",
+     "#6fa84a",
+     "#b6d86e"
+    ],
+    "terra": [
+     "#5b3c28",
+     "#8e6a47",
+     "#c8a66e"
+    ],
+    "agua": [
+     "#3f8aa4",
+     "#62a7c2",
+     "#8fcbe0"
+    ],
+    "mix": {
+     "grama": 0.78,
+     "terra": 0.62,
+     "agua": 0.7
+    },
+    "folhagem": {
+     "matiz": 0.255,
+     "sat": 1.08,
+     "val": 1.06,
+     "claros": "#b1d470"
+    },
+    "luz": [
+     1.0,
+     1.0,
+     0.98
+    ],
+    "crepusculo": [
+     1.0,
+     0.82,
+     0.7
+    ],
+    "noite": [
+     0.3,
+     0.36,
+     0.56
+    ],
+    "acentos": [
+     "#F2D36B",
+     "#D87992",
+     "#9C87C5",
+     "#79B6CE"
+    ]
+   },
+   "1": {
+    "nome": "verao",
+    "grama": [
+     "#245432",
+     "#5f9540",
+     "#9bbd5a"
+    ],
+    "terra": [
+     "#6a4a2c",
+     "#a8845a",
+     "#dcc080"
+    ],
+    "agua": [
+     "#2f7585",
+     "#4f9aaa",
+     "#7cc0cb"
+    ],
+    "mix": {
+     "grama": 0.72,
+     "terra": 0.6,
+     "agua": 0.66
+    },
+    "folhagem": {
+     "matiz": 0.245,
+     "sat": 1.0,
+     "val": 0.95,
+     "claros": "#97b85a"
+    },
+    "luz": [
+     1.0,
+     0.97,
+     0.9
+    ],
+    "crepusculo": [
+     1.0,
+     0.78,
+     0.6
+    ],
+    "noite": [
+     0.32,
+     0.36,
+     0.55
+    ],
+    "acentos": [
+     "#D6C17A",
+     "#569DAA",
+     "#E8A33D",
+     "#8f6bb5"
+    ]
+   },
+   "2": {
+    "nome": "outono",
+    "grama": [
+     "#5a4c2a",
+     "#a07838",
+     "#d2a24a"
+    ],
+    "terra": [
+     "#52331f",
+     "#8b5a35",
+     "#c1844c"
+    ],
+    "agua": [
+     "#3d6a72",
+     "#5c8a8e",
+     "#86adaa"
+    ],
+    "mix": {
+     "grama": 0.82,
+     "terra": 0.6,
+     "agua": 0.6
+    },
+    "folhagem": {
+     "matiz": 0.09,
+     "sat": 1.0,
+     "val": 1.02,
+     "claros": "#d9b779"
+    },
+    "luz": [
+     1.0,
+     0.93,
+     0.8
+    ],
+    "crepusculo": [
+     1.0,
+     0.74,
+     0.56
+    ],
+    "noite": [
+     0.31,
+     0.33,
+     0.52
+    ],
+    "acentos": [
+     "#C98B42",
+     "#B56543",
+     "#D9B779",
+     "#8a5a8c"
+    ]
+   },
+   "3": {
+    "nome": "inverno",
+    "grama": [
+     "#34484f",
+     "#6b8591",
+     "#a9bcc4"
+    ],
+    "terra": [
+     "#4a4a4c",
+     "#7a7e82",
+     "#aeb4b8"
+    ],
+    "agua": [
+     "#4b6d80",
+     "#7fa3b6",
+     "#c4dce8"
+    ],
+    "mix": {
+     "grama": 0.7,
+     "terra": 0.55,
+     "agua": 0.65
+    },
+    "folhagem": {
+     "matiz": 0.55,
+     "sat": 0.2,
+     "val": 0.95,
+     "claros": "#e0e5e3"
+    },
+    "luz": [
+     0.9,
+     0.95,
+     1.06
+    ],
+    "crepusculo": [
+     0.9,
+     0.78,
+     0.84
+    ],
+    "noite": [
+     0.26,
+     0.31,
+     0.56
+    ],
+    "acentos": [
+     "#D4A264",
+     "#E0E5E3"
+    ]
+   }
+  }
  }
 }
