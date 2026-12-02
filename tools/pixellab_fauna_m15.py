@@ -32,6 +32,7 @@ ACTS = {
  "opossum:rest": "resting: curled up on the ground with the nose tucked in, slow breathing",
  "turtle:rest": "resting: head and legs pulled mostly inside the shell, completely still with tiny breathing movement",
  "frog:hop": ESP["frog"][1],
+ "hummingbird:fly": ESP["hummingbird"][1],
 }
 LEFT_PHASE = {"cat": "fauna", "phase": "lot3", "cap": 40}
 def phase():

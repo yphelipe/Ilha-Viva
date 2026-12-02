@@ -10,9 +10,16 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | terra_umida | cultivo | 52 | candidato | substituída por escurecimento do canteiro arado | m15_flora_terra_umida_a |
 | banco_sala | interior | 31 | candidato | removido do layout da casa (bloqueava a circulação: 150 células alcançáveis mínimas) | m15_interior_banco_sala_a |
 | barranco | vegetacao | 41 | candidato | candidato; não colocado (aparência de bloco) | m15_flora_barranco_a |
+| folhas_acumuladas | vegetacao | 21 | candidato | folhas no chão (outono) | m15_flora_folhas_acumuladas_a |
+| geada_capim | vegetacao | 10 | candidato | geada sobre capim | m15_flora_geada_capim_a |
+| gelo_borda | vegetacao | 32 | candidato | borda de gelo | m15_flora_gelo_borda_b |
+| gelo_liso | vegetacao | 32 | candidato | textura de gelo | m15_flora_gelo_liso_a |
+| pedra_grande | vegetacao | 31 | candidato | REJEITADA: fundo translúcido azul no sprite (defeito do gerador); retirada da cena | m15_flora_pedra_grande_a |
+| pedra_rio | vegetacao | 16 | candidato | pedra com espuma | m15_flora_pedra_rio_a |
 | taboa | vegetacao | 31 | candidato | candidato; ainda não colocado | m15_flora_taboa_a |
 | deer | fauna | 35 | em produção | fauna regional (fichas e modelo prontos) | m15_fauna_deer_char40_s1501 |
 | raccoon | fauna | 22 | em produção | fauna regional (fichas e modelo prontos) | m15_fauna_raccoon_char32_s1501 |
+| turkey | fauna | 25 | em produção | fauna regional (fichas e modelo prontos) | m15_fauna_turkey_char32_s1501 |
 | abrigo_pasto | construcao | 103 | integrado | pasto leste (colisão por pegada) | m15_build_abrigo_pasto_a |
 | poco_pedra | construcao | 27 | integrado | pátio (colisão por pegada) | m15_build_poco_pedra_a |
 | alface_1 | cultivo | 8 | integrado | canteiros por espécie e estágio | m15_flora_alface_1_a |
@@ -57,8 +64,10 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | lenha | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_equip_lenha_pilha_a |
 | machado | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_machado_a |
 | moeda | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_moeda_a |
+| moldura_painel | ui | 96 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_moldura_painel_a |
 | ovo | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) (ovo: arte provisória a refazer) | m15_ui_ovo_a |
 | peixe | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_peixe_a |
+| placa_titulo | ui | 200 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_placa_titulo_a |
 | queijo | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_queijo_a |
 | saco_grao | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_saco_grao_a |
 | semente | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_semente_a |
@@ -70,7 +79,6 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | capim_ralo | vegetacao | 8 | integrado | quintal/pátio | m15_flora_capim_ralo_a |
 | macieira | vegetacao | 78 | integrado | pomar (2) | m15_flora_macieira_a |
 | nogueira | vegetacao | 165 | integrado | clareira leste | m15_flora_nogueira_a |
-| pedra_grande | vegetacao | 31 | integrado | pasto | m15_flora_pedra_grande_a |
 | raizes | vegetacao | 21 | integrado | base da nogueira | m15_flora_raizes_a |
 | salgueiro | vegetacao | 144 | integrado | margem do córrego | m15_flora_salgueiro_a |
 | vitoria_regia | vegetacao | 25 | integrado | remansos do córrego (água viva) | m15_flora_vitoria_regia_a |
@@ -78,23 +86,17 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | hummingbird | fauna | 7 | pendente |  |  |
 | opossum | fauna | 20 | pendente |  |  |
 | trout | fauna | 12 | pendente |  |  |
-| turkey | fauna | 25 | pendente |  |  |
 | turtle | fauna | 12 | pendente |  |  |
 | wood_duck | fauna | 15 | pendente |  |  |
 | abobora | flora | 17 | pendente |  | ledger lot2 (M14) |
 | aster | flora | 17 | pendente |  | ledger lot2 (M14) |
 | campanula | flora | 9 | pendente |  | ledger lot2 (M14) |
 | cogumelos | flora | 10 | pendente |  | ledger lot2 (M14) |
-| folhas | flora | 12 | pendente |  | ledger lot2 (M14) |
+| folhas | flora | 12 | pendente |  | m15_flora_folhas_acumuladas_a |
 | girassol | flora | 33 | pendente |  | ledger lot2 (M14) |
 | lavanda | flora | 15 | pendente |  | ledger lot2 (M14) |
 | margarida | flora | 10 | pendente |  | ledger lot2 (M14) |
 | papoula | flora | 14 | pendente |  | ledger lot2 (M14) |
 | tulipa | flora | 12 | pendente |  | ledger lot2 (M14) |
-| folhas_acumuladas | vegetacao | 21 | pendente |  |  |
-| geada_capim | vegetacao | 10 | pendente |  |  |
-| gelo_borda | vegetacao | 32 | pendente |  |  |
-| gelo_liso | vegetacao | 32 | pendente |  |  |
-| pedra_rio | vegetacao | 16 | pendente |  |  |
 
-Resumo: candidato 8, em produção 2, integrado 61, pendente 22
+Resumo: candidato 14, em produção 3, integrado 62, pendente 16

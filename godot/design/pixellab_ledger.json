@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1627.0,
- "balance_verified_at": "2026-12-02T20:00:51.370852+00:00",
+ "balance_verified": 1609.0,
+ "balance_verified_at": "2026-12-02T20:15:34.120751+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6296,7 +6296,7 @@
    "phase": "lot4",
    "category": "actions",
    "estimate": 3,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/characters/animations",
    "note": "masc carregar ['east', 'south', 'north'] (v3 texto, 8 quadros)",
    "balance_before": 1627.0,
@@ -6310,6 +6310,143 @@
     "enhanced_prompt",
     "enhance_usage",
     "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1624.0
+  },
+  {
+   "id": "acao_fem_carregar_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem carregar ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1624.0,
+   "created": "2026-12-02T20:02:08.813124+00:00",
+   "job_id": "19202dcd-466a-487e-8fe2-d3b055fc26d9+888adc15-35de-4714-a774-07b8f34957d5+a27a8ef0-77e3-48af-963a-10adb329af09",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1621.0
+  },
+  {
+   "id": "acao_masc_beber_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc beber ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1621.0,
+   "created": "2026-12-02T20:03:59.332756+00:00",
+   "job_id": "d0e63b98-3b2b-458e-9a32-bca3d105594f+9efcf147-27c8-404d-81da-7fcc2d94594c+08c421d8-fdfd-4924-9081-82ba99aa5564",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1618.0
+  },
+  {
+   "id": "acao_fem_beber_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem beber ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1618.0,
+   "created": "2026-12-02T20:04:52.114036+00:00",
+   "job_id": "2b1385ad-63f2-4084-aff7-d164d751a802+26d0c7b7-b4d5-449e-a318-8630e5630452+e9b85f47-2647-44a4-998e-42ffffd2c490",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1615.0
+  },
+  {
+   "id": "acao_masc_comer_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "masc comer ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1615.0,
+   "created": "2026-12-02T20:06:00.924354+00:00",
+   "job_id": "19936f7a-76af-4860-9667-d2907ccc16ba+23045042-3ad8-41a3-a8f4-c01be0ea8fc8+a63ca05d-eae3-4455-8f4f-b5feff249395",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1612.0
+  },
+  {
+   "id": "acao_fem_comer_v1_east-south-north",
+   "phase": "lot4",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "fem comer ['east', 'south', 'north'] (v3 texto, 8 quadros)",
+   "balance_before": 1612.0,
+   "created": "2026-12-02T20:07:26.441628+00:00",
+   "job_id": "da6dec50-3c8b-4e38-8950-c0d67402c156+e95e625f-ca80-4910-948e-00e4eab23c80+46616a33-2391-419a-9628-6dfdc5cd0312",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1609.0
+  },
+  {
+   "id": "m15_fauna_opossum_char32_s1501",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "submitted",
+   "endpoint": "/create-character-v3",
+   "note": "M15 opossum personagem v3",
+   "balance_before": 1609.0,
+   "created": "2026-12-02T20:15:34.120751+00:00",
+   "job_id": "e81a416c-3f60-4099-b93e-a71b394b9720",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
    ]
   }
  ],

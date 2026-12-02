@@ -17,6 +17,7 @@ var t_state: float=0.0
 var stay: float=0.0
 var speed: float=22.0
 var idx: int=0
+var skittish: bool=true        # foge quando o jogador chega perto (as capturas de evidência desligam)
 const SPEEDS={"deer":30.0,"raccoon":24.0,"turkey":26.0,"wood_duck":18.0,"frog":16.0,"turtle":8.0,"opossum":20.0,"hummingbird":60.0,"trout":0.0}
 const FORAGE={"deer":"graze","raccoon":"forage","turkey":"peck","wood_duck":"dabble","opossum":"forage"}
 
@@ -94,7 +95,7 @@ func _process(delta: float) -> void:
 	z_index=0
 	t_state+=delta
 	var hero_d: float=vale.hero.position.distance_to(position) if vale.hero!=null else 999.0
-	if state!="flee" and state!="leave" and hero_d<70.0:
+	if skittish and state!="flee" and state!="leave" and hero_d<70.0:
 		state="flee"
 		t_state=0.0
 	match state:

@@ -21,13 +21,13 @@ INTEGRADO_OUTROS = {
  "lareira_pedra": "interior da casa", "mesa_cabeceira": "interior da casa", "pia_bomba": "interior da casa", "tapete": "interior da casa (chão, sem colisão)",
  "abrigo_pasto": "pasto leste (colisão por pegada)", "poco_pedra": "pátio (colisão por pegada)",
  "nogueira": "clareira leste", "macieira": "pomar (2)", "salgueiro": "margem do córrego", "arvore_morta": "borda da mata", "amoreira": "cerca viva (2)", "arbusto_baga": "cerca viva (2)",
- "capim_alto": "pasto (verão/outono)", "capim_ralo": "quintal/pátio", "raizes": "base da nogueira", "pedra_grande": "pasto", "vitoria_regia": "remansos do córrego (água viva)",
+ "capim_alto": "pasto (verão/outono)", "capim_ralo": "quintal/pátio", "raizes": "base da nogueira", "vitoria_regia": "remansos do córrego (água viva)",
  "terra_arada": "canteiros (seco, molhado por escurecimento e geada)",
 }
 CAND = {
  "banco_sala": "removido do layout da casa (bloqueava a circulação: 150 células alcançáveis mínimas)", "oficina_tobias": "arte na escala; destino: povoado (região ainda não construída)",
  "comercio_helena": "arte na escala; destino: povoado", "estabulo": "arte na escala; sem função na região inicial", "casa_vizinha": "arte na escala; destino: povoado",
- "terra_umida": "substituída por escurecimento do canteiro arado", "barranco": "candidato; não colocado (aparência de bloco)", "taboa": "candidato; ainda não colocado",
+ "terra_umida": "substituída por escurecimento do canteiro arado", "barranco": "candidato; não colocado (aparência de bloco)", "pedra_grande": "REJEITADA: fundo translúcido azul no sprite (defeito do gerador); retirada da cena", "taboa": "candidato; ainda não colocado",
  "gelo_liso": "textura de gelo", "gelo_borda": "borda de gelo", "geada_capim": "geada sobre capim", "folhas_acumuladas": "folhas no chão (outono)", "pedra_rio": "pedra com espuma",
 }
 rows = []
@@ -50,7 +50,8 @@ for i, s in A.items():
         st, onde = "integrado", "flora sazonal (M14, 10 espécies)"
     elif s["cat"] == "fauna":
         d = ROOT / f"godot/art_pixellab/m15/fauna/{i}"
-        st, onde = ("em produção", "fauna regional (fichas e modelo prontos)") if d.exists() else ("pendente", "")
+        at = ROOT / f"godot/data/fauna_m15/{i}/atlas.json"
+        st, onde = ("integrado", "visitante da fauna regional (andar, forragear, descansar; população e presença no modelo)") if at.exists() else (("em produção", "arte gerada, conjunto pendente") if d.exists() else ("pendente", "sem habitat na região inicial" if i in ("wood_duck","turtle") else ""))
     else:
         st, onde = ("pendente", "") if not exists else ("candidato", "")
     origem = next((k for k in led if f"_{i}_" in k or k.endswith(f"_{i}_a") or f"_{i}_" in k + "_"), "")
