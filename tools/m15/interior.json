@@ -1,0 +1,102 @@
+[
+ {
+  "name": "bancada_cozinha",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 56,
+  "h": 40,
+  "desc": "rustic wooden kitchen counter with a basin sink, a cutting board, a kettle and a bowl of vegetables on top, farm kitchen furniture, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1600
+ },
+ {
+  "name": "armario_louca",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 48,
+  "h": 56,
+  "desc": "tall wooden cupboard with glass-front doors showing plates, cups and jars, farm kitchen furniture, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1601
+ },
+ {
+  "name": "cadeira",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 32,
+  "h": 32,
+  "desc": "simple wooden dining chair with a woven seat, farmhouse furniture, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1602
+ },
+ {
+  "name": "guarda_roupa",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 48,
+  "h": 56,
+  "desc": "tall wooden wardrobe with two doors and an iron latch, farmhouse bedroom furniture, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1603
+ },
+ {
+  "name": "tapete",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 56,
+  "h": 40,
+  "desc": "oval braided rag rug in warm red, cream and brown stripes lying flat on the floor, farmhouse decoration, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1604
+ },
+ {
+  "name": "mesa_cabeceira",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 32,
+  "h": 32,
+  "desc": "small wooden bedside table with an oil lamp and a book, farmhouse bedroom furniture, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1605
+ },
+ {
+  "name": "pia_bomba",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 40,
+  "h": 40,
+  "desc": "cast iron hand water pump over a stone basin with a bucket, farm kitchen, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1606
+ },
+ {
+  "name": "estante_livros",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 48,
+  "h": 56,
+  "desc": "wooden bookshelf full of old books, jars and a clock, farmhouse living room furniture, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1607
+ },
+ {
+  "name": "banco_sala",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 56,
+  "h": 32,
+  "desc": "long cushioned wooden bench with a folded wool blanket, farmhouse living room furniture, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1608
+ },
+ {
+  "name": "lareira_pedra",
+  "group": "interior",
+  "cat": "furniture_objects",
+  "w": 56,
+  "h": 56,
+  "desc": "small stone fireplace with a warm fire burning and a wooden mantel with a pot, farmhouse living room, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1609
+ }
+]

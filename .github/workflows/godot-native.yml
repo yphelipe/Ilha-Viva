@@ -130,6 +130,10 @@ jobs:
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/historia_tests.gd 2>&1 | tee "$RUNNER_TEMP/historia.log"
           grep -q M14_HISTORIA_OK "$RUNNER_TEMP/historia.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/historia.log"
+          python3 tools/escala_m15.py audit --strict
+          timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/escala_ativos_tests.gd 2>&1 | tee "$RUNNER_TEMP/escala_ativos.log"
+          grep -q M15_ESCALA_OK "$RUNNER_TEMP/escala_ativos.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/escala_ativos.log"
           timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/mundo_vivo_tests.gd 2>&1 | tee "$RUNNER_TEMP/mundo_vivo.log"
           grep -q M09_MUNDO_VIVO_OK "$RUNNER_TEMP/mundo_vivo.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/mundo_vivo.log"

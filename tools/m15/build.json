@@ -1,0 +1,62 @@
+[
+ {
+  "name": "oficina_tobias",
+  "group": "build",
+  "cat": "buildings",
+  "w": 96,
+  "h": 80,
+  "desc": "carpenter workshop building with a timber frame, shingle roof, large open double door showing a workbench, stacked planks and logs outside, front three-quarter view from above, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "high top-down",
+  "seed": 1650
+ },
+ {
+  "name": "comercio_helena",
+  "group": "build",
+  "cat": "buildings",
+  "w": 96,
+  "h": 80,
+  "desc": "small country general store with a wooden porch, striped awning, shop windows with goods, barrels and crates by the door and a hanging sign, front three-quarter view from above, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "high top-down",
+  "seed": 1651
+ },
+ {
+  "name": "abrigo_pasto",
+  "group": "build",
+  "cat": "buildings",
+  "w": 80,
+  "h": 64,
+  "desc": "open-sided wooden pasture shelter with a sloped shingle roof on four posts and straw on the ground, front three-quarter view from above, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "high top-down",
+  "seed": 1652
+ },
+ {
+  "name": "estabulo",
+  "group": "build",
+  "cat": "buildings",
+  "w": 96,
+  "h": 80,
+  "desc": "wooden livestock stable barn with a gambrel roof, two stall doors and a hay loft window, front three-quarter view from above, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "high top-down",
+  "seed": 1653
+ },
+ {
+  "name": "poco_pedra",
+  "group": "build",
+  "cat": "buildings",
+  "w": 32,
+  "h": 48,
+  "desc": "old stone water well with a small wooden roof, a crank and a rope bucket, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "high top-down",
+  "seed": 1654
+ },
+ {
+  "name": "casa_vizinha",
+  "group": "build",
+  "cat": "buildings",
+  "w": 88,
+  "h": 72,
+  "desc": "cozy rural farmhouse with a stone chimney, shingle roof, front porch and a small flower box under the window, front three-quarter view from above, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "high top-down",
+  "seed": 1655
+ }
+]

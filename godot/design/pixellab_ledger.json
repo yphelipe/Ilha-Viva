@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1737.0,
- "balance_verified_at": "2026-12-02T18:08:06.179438+00:00",
+ "balance_verified": 1710.0,
+ "balance_verified_at": "2026-12-02T18:29:04.018378+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -4392,6 +4392,537 @@
    ],
    "actual": 1.0,
    "balance_after": 1736.0
+  },
+  {
+   "id": "m15_interior_bancada_cozinha_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior bancada_cozinha",
+   "balance_before": 1736.0,
+   "created": "2026-12-02T18:10:30.271180+00:00",
+   "job_id": "m15_interior_bancada_cozinha_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1735.0
+  },
+  {
+   "id": "m15_interior_armario_louca_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior armario_louca",
+   "balance_before": 1735.0,
+   "created": "2026-12-02T18:10:58.149757+00:00",
+   "job_id": "m15_interior_armario_louca_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1734.0
+  },
+  {
+   "id": "m15_interior_cadeira_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior cadeira",
+   "balance_before": 1734.0,
+   "created": "2026-12-02T18:11:26.197115+00:00",
+   "job_id": "m15_interior_cadeira_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1733.0
+  },
+  {
+   "id": "m15_interior_guarda_roupa_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior guarda_roupa",
+   "balance_before": 1733.0,
+   "created": "2026-12-02T18:11:46.867649+00:00",
+   "job_id": "m15_interior_guarda_roupa_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1732.0
+  },
+  {
+   "id": "m15_interior_tapete_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior tapete",
+   "balance_before": 1732.0,
+   "created": "2026-12-02T18:12:17.022919+00:00",
+   "job_id": "m15_interior_tapete_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1731.0
+  },
+  {
+   "id": "m15_interior_mesa_cabeceira_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior mesa_cabeceira",
+   "balance_before": 1731.0,
+   "created": "2026-12-02T18:12:46.172872+00:00",
+   "job_id": "m15_interior_mesa_cabeceira_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1730.0
+  },
+  {
+   "id": "m15_interior_pia_bomba_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior pia_bomba",
+   "balance_before": 1730.0,
+   "created": "2026-12-02T18:13:12.927722+00:00",
+   "job_id": "m15_interior_pia_bomba_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1729.0
+  },
+  {
+   "id": "m15_interior_estante_livros_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior estante_livros",
+   "balance_before": 1729.0,
+   "created": "2026-12-02T18:13:41.229437+00:00",
+   "job_id": "m15_interior_estante_livros_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1728.0
+  },
+  {
+   "id": "m15_interior_banco_sala_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior banco_sala",
+   "balance_before": 1728.0,
+   "created": "2026-12-02T18:14:19.112268+00:00",
+   "job_id": "m15_interior_banco_sala_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1727.0
+  },
+  {
+   "id": "m15_interior_lareira_pedra_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 interior lareira_pedra",
+   "balance_before": 1727.0,
+   "created": "2026-12-02T18:14:43.911079+00:00",
+   "job_id": "m15_interior_lareira_pedra_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1726.0
+  },
+  {
+   "id": "m15_build_oficina_tobias_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build oficina_tobias",
+   "balance_before": 1726.0,
+   "created": "2026-12-02T18:15:09.692141+00:00",
+   "job_id": "m15_build_oficina_tobias_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1725.0
+  },
+  {
+   "id": "m15_build_comercio_helena_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build comercio_helena",
+   "balance_before": 1725.0,
+   "created": "2026-12-02T18:16:19.839798+00:00",
+   "job_id": "m15_build_comercio_helena_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1724.0
+  },
+  {
+   "id": "m15_build_abrigo_pasto_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build abrigo_pasto",
+   "balance_before": 1724.0,
+   "created": "2026-12-02T18:17:11.330168+00:00",
+   "job_id": "m15_build_abrigo_pasto_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1723.0
+  },
+  {
+   "id": "m15_build_estabulo_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build estabulo",
+   "balance_before": 1723.0,
+   "created": "2026-12-02T18:17:57.531218+00:00",
+   "job_id": "m15_build_estabulo_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1722.0
+  },
+  {
+   "id": "m15_build_poco_pedra_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build poco_pedra",
+   "balance_before": 1722.0,
+   "created": "2026-12-02T18:18:45.627123+00:00",
+   "job_id": "m15_build_poco_pedra_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1721.0
+  },
+  {
+   "id": "m15_build_casa_vizinha_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build casa_vizinha",
+   "balance_before": 1721.0,
+   "created": "2026-12-02T18:19:17.448763+00:00",
+   "job_id": "m15_build_casa_vizinha_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1720.0
+  },
+  {
+   "id": "m15_ui_ovo_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui ovo",
+   "balance_before": 1720.0,
+   "created": "2026-12-02T18:19:57.779306+00:00",
+   "job_id": "m15_ui_ovo_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1719.0
+  },
+  {
+   "id": "m15_ui_alface_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui alface",
+   "balance_before": 1719.0,
+   "created": "2026-12-02T18:20:32.778325+00:00",
+   "job_id": "m15_ui_alface_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1718.0
+  },
+  {
+   "id": "m15_ui_semente_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui semente",
+   "balance_before": 1718.0,
+   "created": "2026-12-02T18:21:00.281123+00:00",
+   "job_id": "m15_ui_semente_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1717.0
+  },
+  {
+   "id": "m15_ui_saco_grao_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui saco_grao",
+   "balance_before": 1717.0,
+   "created": "2026-12-02T18:21:36.908342+00:00",
+   "job_id": "m15_ui_saco_grao_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1716.0
+  },
+  {
+   "id": "m15_ui_leite_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui leite",
+   "balance_before": 1716.0,
+   "created": "2026-12-02T18:22:01.195929+00:00",
+   "job_id": "m15_ui_leite_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1715.0
+  },
+  {
+   "id": "m15_build_oficina_tobias_b",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build oficina_tobias",
+   "balance_before": 1715.0,
+   "created": "2026-12-02T18:25:11.814637+00:00",
+   "job_id": "m15_build_oficina_tobias_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1714.0
+  },
+  {
+   "id": "m15_build_comercio_helena_b",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build comercio_helena",
+   "balance_before": 1714.0,
+   "created": "2026-12-02T18:26:03.754994+00:00",
+   "job_id": "m15_build_comercio_helena_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1713.0
+  },
+  {
+   "id": "m15_build_abrigo_pasto_b",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build abrigo_pasto",
+   "balance_before": 1713.0,
+   "created": "2026-12-02T18:26:55.456203+00:00",
+   "job_id": "m15_build_abrigo_pasto_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1712.0
+  },
+  {
+   "id": "m15_build_estabulo_b",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build estabulo",
+   "balance_before": 1712.0,
+   "created": "2026-12-02T18:27:24.826887+00:00",
+   "job_id": "m15_build_estabulo_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1711.0
+  },
+  {
+   "id": "m15_build_casa_vizinha_b",
+   "phase": "lot4",
+   "category": "contingencia",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build casa_vizinha",
+   "balance_before": 1711.0,
+   "created": "2026-12-02T18:27:56.625058+00:00",
+   "job_id": "m15_build_casa_vizinha_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1710.0
+  },
+  {
+   "id": "m15_ui_queijo_a",
+   "phase": "lot4",
+   "category": "ui",
+   "estimate": 1,
+   "status": "reserved",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 ui queijo",
+   "balance_before": 1710.0,
+   "created": "2026-12-02T18:29:04.018378+00:00"
   }
  ],
  "lot2_authorized": true,

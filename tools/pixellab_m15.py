@@ -6,6 +6,7 @@ ids que falham não são reutilizados (sufixo de tentativa). Rejeitadas ou não 
 import sys, json, base64
 sys.path.insert(0, 'tools')
 import pixellab_client as P
+import escala_m15 as ESC   # adendo de escala: o canvas de geração vem da régua universal, nunca do palpite
 LEFT = {("terrain_flora", "lot2"): 40, ("fauna", "lot3"): 40, ("characters", "lot3"): 24, ("actions", "lot3"): 14}
 def used(phase, cat):
     L = P.load_ledger(); t = 0.0
@@ -25,7 +26,10 @@ def run(jobs, maxn=10**6):
         out = P.ART / "m15" / j["group"]; out.mkdir(parents=True, exist_ok=True)
         dest = out / f"{j['name']}_v1.png"
         if dest.exists(): continue
-        body = {"description": j["desc"], "image_size": {"width": j["w"], "height": j["h"]}, "no_background": True,
+        if j["name"] not in ESC.A:
+            print("SEM ENTRADA NA RÉGUA (escala_ativos_m15.json):", j["name"]); continue
+        cw, ch = ESC.canvas_for(j["name"])
+        body = {"description": j["desc"], "image_size": {"width": cw, "height": ch}, "no_background": True,
                 "view": j.get("view", "low top-down"), "outline": j.get("outline", "single color outline"), "detail": j.get("detail", "highly detailed")}
         if j.get("seed"): body["seed"] = j["seed"]
         cat = j["cat"]; ph = pick_phase(cat)

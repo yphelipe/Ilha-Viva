@@ -25,15 +25,15 @@ const SPECIES={
 		"diet":[["plant",0.75,0.02],["seed",0.6,0.0],["litter",0.3,0.05]],"landscape":0.12,"paddock":-1,"managed":false},
 	"fox":{"body":0.65,"need":0.035,"bite":0.12,"reserve":0.55,"life":2600,"cn":4.0,"assim":0.85,
 		"diet":[["berry",0.7,0.0]],"landscape":0.82,"paddock":-1,"managed":false},
-	"cow":{"body":60.0,"need":1.09,"bite":2.6,"reserve":8.0,"life":99999,"cn":4.0,"assim":0.6,
+	"cow":{"body":60.0,"need":1.09,"bite":2.6,"reserve":8.0,"life":6500,"cn":4.0,"assim":0.6,
 		"diet":[["plant",0.6,0.06]],"landscape":0.0,"paddock":1,"managed":true},
-	"hen":{"body":0.25,"need":0.018,"bite":0.06,"reserve":0.12,"life":99999,"cn":4.0,"assim":0.7,
+	"hen":{"body":0.25,"need":0.018,"bite":0.06,"reserve":0.12,"life":2600,"cn":4.0,"assim":0.7,
 		"diet":[["seed",0.7,0.0],["litter",0.35,0.08]],"landscape":0.0,"paddock":2,"managed":true},
-	"rooster":{"body":0.3,"need":0.021,"bite":0.07,"reserve":0.14,"life":99999,"cn":4.0,"assim":0.7,
+	"rooster":{"body":0.3,"need":0.021,"bite":0.07,"reserve":0.14,"life":2400,"cn":4.0,"assim":0.7,
 		"diet":[["seed",0.7,0.0],["litter",0.35,0.08]],"landscape":0.0,"paddock":2,"managed":true},
-	"squirrel":{"body":0.07,"need":0.0069,"bite":0.025,"reserve":0.06,"life":99999,"cn":4.0,"assim":0.75,
+	"squirrel":{"body":0.07,"need":0.0069,"bite":0.025,"reserve":0.06,"life":2000,"cn":4.0,"assim":0.75,
 		"diet":[["cache",0.8,0.0],["mast",0.8,0.0],["berry",0.7,0.0],["seed",0.7,0.0]],"landscape":0.4,"paddock":-1,"managed":false},
-	"cardinal":{"body":0.006,"need":0.001,"bite":0.004,"reserve":0.004,"life":99999,"cn":4.0,"assim":0.75,
+	"cardinal":{"body":0.006,"need":0.001,"bite":0.004,"reserve":0.004,"life":1500,"cn":4.0,"assim":0.75,
 		"diet":[["seed",0.75,0.0],["berry",0.75,0.0]],"landscape":0.5,"paddock":-1,"managed":false}
 }
 ## Eastern cottontail reproduction (illustrative; literature reports 3-8 kits,
@@ -571,7 +571,10 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 			die(st,a,"hunger")
 			events.append("%s %d morreu de fome" % [a.kind,a.id])
 			continue
-		if int(a.age)>=int(sp.life):
+		# M15: senescência gradual (vidas M15: vaca 6500 d ~18 anos, galinha 2600 ~7, galo 2400, esquilo 2000, cardeal 1500): a partir de 70% da vida o risco diário sobe até a certeza
+		var fr: float=float(a.age)/float(sp.life)
+		var old_death: bool=int(a.age)>=int(sp.life) or (fr>0.7 and noise(int(a.age)+int(st.get("day",0)),int(a.id)+4242)<(fr-0.7)/0.3*0.012)
+		if old_death:
 			die(st,a,"age")
 			events.append("%s %d morreu de velhice" % [a.kind,a.id])
 			continue

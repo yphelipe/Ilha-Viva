@@ -1716,6 +1716,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
 		ok=await Capture.run_agua(self,folder)
+	elif "--mapicons" in OS.get_cmdline_user_args():
+		ok=await Capture.run_mapicons(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ui(self,folder)
 	elif "--estacoes" in OS.get_cmdline_user_args():

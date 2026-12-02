@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import escala_m15 as ESC   # M15: régua universal de ativos (alvo em px por ativo, adendo de escala)
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "godot/art_pixellab/paisagem"
 DATA = ROOT / "godot/data"
@@ -142,9 +143,7 @@ def build():
         if im is None: continue
         im = trim(im)
         im = im.crop((0, 0, im.width, max(8, int(im.height * keep))))
-        im = trim(im)
-        im = im.resize((max(6, round(im.width * sc_)), max(6, round(im.height * sc_))), Image.BOX)
-        a_ = np.array(im); a_[..., 3] = np.where(a_[..., 3] >= 128, 255, 0); im = Image.fromarray(a_, "RGBA")
+        im, _k = ESC.fit(fid, im)                 # alvo físico em px da régua (escala_ativos_m15.json), nunca "0,5 porque sim"
         for st_ in seasons:
             c = nxt[st_]; nxt[st_] += 1
             put(f"flower_{st_}_{c}_0", im); put(f"flower_{st_}_{c}_1", im.transpose(Image.FLIP_LEFT_RIGHT)); n += 2
@@ -161,10 +160,8 @@ def build():
         if im is None: continue
         for nm in names:
             old = man["sprites"].get(nm)
-            ow, oh = (old["size"] if old else (im.width, im.height))
-            k = min(ow / im.width, oh / im.height) if nm != "lantern" else min(ow / im.width, oh / im.height)
-            r = im.resize((max(6, round(im.width * k)), max(6, round(im.height * k))), Image.BOX)
-            a_ = np.array(r); a_[..., 3] = np.where(a_[..., 3] >= 128, 255, 0)
+            r, _k = ESC.fit(src, im)               # M15: alvo da régua universal (metros x 20,6 x exagero registrado), não o tamanho do placeholder antigo
+            a_ = np.array(r)
             if nm.startswith("barrel_"):             # nível da água no barril: azul -> madeira escura conforme o nível
                 lv = int(nm.split("_")[1]); a2 = a_.astype(float)
                 for y in range(a2.shape[0]):
@@ -179,13 +176,11 @@ def build():
             put(nm, r, old["anchor"] if False else None)
             if meta: man["sprites"][nm]["meta"] = meta
             n += 1
-    for src, (nm, wpx) in EXTRA.items():
+    for src, (nm, _w) in EXTRA.items():
         im = load_eq(src)
         if im is None: continue
-        k = wpx / im.width
-        r = im.resize((max(6, round(im.width * k)), max(6, round(im.height * k))), Image.BOX)
-        a_ = np.array(r); a_[..., 3] = np.where(a_[..., 3] >= 128, 255, 0)
-        put(nm, Image.fromarray(a_, "RGBA")); n += 1
+        r, _k = ESC.fit(src, im)
+        put(nm, r); n += 1
     # --- tufos, juncos, samambaia, toco (por estação)
     for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
         im = load(src)

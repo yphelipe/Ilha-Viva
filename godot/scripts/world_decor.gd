@@ -178,6 +178,11 @@ func set_season(season: int) -> void:
 					var fa: Array=man.sprites[fname].anchor
 					sp.texture=tex(fname)
 					sp.position=Vector2(-float(fa[0]),-float(fa[1]))
+					# M15: plantas altas (>= 20 px: girassol) entram na camada com profundidade, para o protagonista passar atrás/à frente conforme a posição
+					var tall: bool=sp.texture!=null and sp.texture.get_height()>=20
+					var want: Node=vale.actors if tall else vale.ground
+					if it.node.get_parent()!=want:
+						it.node.reparent(want,true)
 			continue
 		var name=_name_for(kind,it.v,season)
 		var a: Array=man.sprites[name].anchor

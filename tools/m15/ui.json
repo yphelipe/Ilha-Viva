@@ -1,0 +1,152 @@
+[
+ {
+  "name": "ovo",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "single brown chicken egg icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1800
+ },
+ {
+  "name": "alface",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "single green lettuce head icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1801
+ },
+ {
+  "name": "semente",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "small paper seed packet with a sprout drawing, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1802
+ },
+ {
+  "name": "saco_grao",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "burlap sack of grain tied with string, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1803
+ },
+ {
+  "name": "leite",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "glass milk bottle with a cork, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1804
+ },
+ {
+  "name": "queijo",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "wedge of yellow cheese with holes, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1805
+ },
+ {
+  "name": "peixe",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "single silver trout fish, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1806
+ },
+ {
+  "name": "lenha",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "two split firewood logs, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1807
+ },
+ {
+  "name": "moeda",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "single gold coin with a small emblem, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1808
+ },
+ {
+  "name": "conserva",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "glass preserving jar with a lid full of red tomatoes, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1809
+ },
+ {
+  "name": "casa_icone",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "small cozy farmhouse icon with a red roof, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1810
+ },
+ {
+  "name": "enxada",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "garden hoe with a wooden handle and iron blade, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1811
+ },
+ {
+  "name": "machado",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "woodcutting axe with a wooden handle and steel head, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1812
+ },
+ {
+  "name": "foice",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "curved harvesting sickle with a wooden handle, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1813
+ },
+ {
+  "name": "vara_pesca",
+  "group": "ui",
+  "cat": "ui",
+  "w": 32,
+  "h": 32,
+  "desc": "fishing rod with a line and a small float, icon, centered, game UI icon, clean readable silhouette, naturalistic detailed pixel art, warm palette, transparent background",
+  "view": "side",
+  "seed": 1814
+ }
+]

@@ -965,3 +965,41 @@ static func run_ui(world: Node2D,folder: String) -> bool:
 			return false
 	world.menu.toggle(false)
 	return true
+
+## M15 map icons: each real building rendered by the game itself (PixelLab art) is cropped from the viewport; tools/mapa_icones.py reduces it to the map miniature.
+## Run: -- --campaign --mapicons --capture-dir=<dir>
+static func run_mapicons(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	cam.zoom=Vector2(1.6,1.6)
+	world.hero.set_physics_process(false)
+	RenderingServer.set_default_clear_color(Color(1,0,1))
+	world.ground.visible=false
+	world.shade.visible=false
+	for b in world.data.buildings:
+		var minp: Vector2=Vector2(1e9,1e9)
+		var maxp: Vector2=Vector2(-1e9,-1e9)
+		for c in b.corners:
+			minp=Vector2(minf(minp.x,float(c[0])),minf(minp.y,float(c[1])))
+			maxp=Vector2(maxf(maxp.x,float(c[0])),maxf(maxp.y,float(c[1])))
+		var ctr: Vector2=(minp+maxp)*0.5
+		world.hero.position=ctr+Vector2(0,60)
+		world._update_room()
+		cam.force_update_scroll()
+		cam.reset_smoothing()
+		for i in range(8):
+			await world.get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var img: Image=world.get_viewport().get_texture().get_image()
+		var xf: Transform2D=world.get_viewport().get_canvas_transform()
+		var a: Vector2=xf*(minp+Vector2(-6,-78))
+		var d: Vector2=xf*(maxp+Vector2(6,6))
+		var r: Rect2i=Rect2i(Vector2i(int(maxf(a.x,0.0)),int(maxf(a.y,0.0))),Vector2i(int(d.x-a.x),int(d.y-a.y)))
+		r=r.intersection(Rect2i(Vector2i.ZERO,img.get_size()))
+		img.get_region(r).save_png(folder+"/%s.png" % str(b.id))
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true
