@@ -23,6 +23,10 @@ var last_hour: int=-1
 func tex(name: String) -> Texture2D:
 	return vale._texture(man.sprites[name].file)
 
+## Textura opcional (ativos M15 que podem faltar em builds sem a arte): null quando o nome não existe no atlas.
+func tex_or_null(name: String) -> Texture2D:
+	return tex(name) if man.sprites.has(name) else null
+
 func _sprite(parent: Node,name: String,pos: Vector2) -> Node2D:
 	var node=Node2D.new()
 	node.position=pos

@@ -1,0 +1,984 @@
+{
+ "schema": 1,
+ "decisao": "M15: fichas ecológicas da fauna regional (visitantes e populações), uma por espécie. Parâmetros de jogo plausíveis com fonte pública e incerteza declarada; não são calibração de campo. Categorias: individual (rastreada, visível), agregada (população/coro, sem indivíduo por tela) e ambiental (efeito sem indivíduo). Planejadas só entram com habitat e território compatíveis.",
+ "especies": {
+  "deer": {
+   "nome": "Veado-de-cauda-branca",
+   "cientifico": "Odocoileus virginianus",
+   "categoria": "individual",
+   "habitats": [
+    "mata_borda",
+    "clareira",
+    "pasto"
+   ],
+   "comprimento_m": 1.7,
+   "alvo_px": 35,
+   "dieta": "folhas, brotos, frutos, bolotas; pasta em clareiras ao amanhecer e entardecer",
+   "vida_dias": {
+    "media": 2200,
+    "max": 5500
+   },
+   "reproducao": {
+    "meses": [
+     10,
+     11
+    ],
+    "gestacao_dias": 200,
+    "prole": [
+     1,
+     2
+    ],
+    "nascimentos_meses": [
+     5,
+     6
+    ]
+   },
+   "atividade": {
+    "perfil": "crepuscular",
+    "horas": [
+     [
+      5,
+      9,
+      1.0
+     ],
+     [
+      17,
+      21,
+      1.0
+     ],
+     [
+      9,
+      17,
+      0.25
+     ],
+     [
+      21,
+      5,
+      0.35
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": -25,
+    "otima": [
+     -5,
+     25
+    ],
+    "max": 35
+   },
+   "chuva_tolerancia": 0.7,
+   "migracao": {
+    "tipo": "residente"
+   },
+   "abrigo": "mata densa e clareira",
+   "predadores": "coiote/lince (filhotes), humanos",
+   "fonte": "NPS Great Smoky Mountains mamíferos; ecologia do cervo-de-cauda-branca",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "território_km2": 1.0,
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "raccoon": {
+   "nome": "Guaxinim",
+   "cientifico": "Procyon lotor",
+   "categoria": "individual",
+   "habitats": [
+    "mata_borda",
+    "riacho",
+    "quintal"
+   ],
+   "comprimento_m": 0.75,
+   "alvo_px": 22,
+   "dieta": "onívoro: frutos, insetos, anfíbios, ovos, lixo; tateia a água do riacho",
+   "vida_dias": {
+    "media": 1800,
+    "max": 4000
+   },
+   "reproducao": {
+    "meses": [
+     2,
+     3
+    ],
+    "gestacao_dias": 63,
+    "prole": [
+     2,
+     5
+    ],
+    "nascimentos_meses": [
+     4,
+     5
+    ]
+   },
+   "atividade": {
+    "perfil": "noturno",
+    "horas": [
+     [
+      20,
+      5,
+      1.0
+     ],
+     [
+      5,
+      8,
+      0.3
+     ],
+     [
+      8,
+      20,
+      0.04
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": -20,
+    "otima": [
+     2,
+     28
+    ],
+    "max": 36
+   },
+   "chuva_tolerancia": 0.6,
+   "migracao": {
+    "tipo": "residente",
+    "inverno": "letargia parcial em frio prolongado (<-5 °C por dias)"
+   },
+   "abrigo": "árvore oca ou toca",
+   "predadores": "coiote, lince",
+   "fonte": "NPS Great Smoky Mountains mamíferos",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "opossum": {
+   "nome": "Gambá-da-virgínia",
+   "cientifico": "Didelphis virginiana",
+   "categoria": "individual",
+   "habitats": [
+    "mata_borda",
+    "quintal"
+   ],
+   "comprimento_m": 0.7,
+   "alvo_px": 20,
+   "dieta": "onívoro oportunista: frutos, insetos, carniça, caracóis",
+   "vida_dias": {
+    "media": 730,
+    "max": 1500
+   },
+   "reproducao": {
+    "meses": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "gestacao_dias": 13,
+    "prole": [
+     5,
+     9
+    ],
+    "nascimentos_meses": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "atividade": {
+    "perfil": "noturno",
+    "horas": [
+     [
+      21,
+      5,
+      1.0
+     ],
+     [
+      5,
+      8,
+      0.2
+     ],
+     [
+      8,
+      21,
+      0.03
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": -10,
+    "otima": [
+     5,
+     28
+    ],
+    "max": 36
+   },
+   "chuva_tolerancia": 0.5,
+   "migracao": {
+    "tipo": "residente",
+    "inverno": "pouco ativo abaixo de -5 °C"
+   },
+   "abrigo": "toca ou tronco oco",
+   "predadores": "coiote, corujas",
+   "fonte": "NPS Great Smoky Mountains mamíferos",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "turkey": {
+   "nome": "Peru-selvagem",
+   "cientifico": "Meleagris gallopavo",
+   "categoria": "individual",
+   "habitats": [
+    "mata_borda",
+    "clareira",
+    "pasto"
+   ],
+   "comprimento_m": 1.0,
+   "alvo_px": 25,
+   "dieta": "bolotas, sementes, insetos e brotos; forrageia em grupo ao amanhecer",
+   "vida_dias": {
+    "media": 1500,
+    "max": 3600
+   },
+   "reproducao": {
+    "meses": [
+     4,
+     5
+    ],
+    "incubacao_dias": 28,
+    "prole": [
+     8,
+     12
+    ],
+    "nascimentos_meses": [
+     5,
+     6
+    ]
+   },
+   "atividade": {
+    "perfil": "diurno",
+    "horas": [
+     [
+      6,
+      10,
+      1.0
+     ],
+     [
+      16,
+      19,
+      0.9
+     ],
+     [
+      10,
+      16,
+      0.4
+     ],
+     [
+      19,
+      6,
+      0.0
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": -25,
+    "otima": [
+     -5,
+     28
+    ],
+    "max": 38
+   },
+   "chuva_tolerancia": 0.6,
+   "migracao": {
+    "tipo": "residente",
+    "noite": "dorme em poleiro nas árvores"
+   },
+   "abrigo": "poleiro em árvore alta à noite",
+   "predadores": "raposa, coiote, lince, corujas (ovos/pintos)",
+   "fonte": "Cornell Lab All About Birds – Wild Turkey",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "wood_duck": {
+   "nome": "Pato-carolino",
+   "cientifico": "Aix sponsa",
+   "categoria": "individual",
+   "habitats": [
+    "lagoa",
+    "riacho"
+   ],
+   "comprimento_m": 0.5,
+   "alvo_px": 15,
+   "dieta": "sementes, frutos, insetos aquáticos; nada em águas rasas",
+   "vida_dias": {
+    "media": 1100,
+    "max": 3000
+   },
+   "reproducao": {
+    "meses": [
+     3,
+     4,
+     5
+    ],
+    "incubacao_dias": 30,
+    "prole": [
+     9,
+     12
+    ],
+    "nascimentos_meses": [
+     5,
+     6
+    ]
+   },
+   "atividade": {
+    "perfil": "diurno",
+    "horas": [
+     [
+      6,
+      10,
+      1.0
+     ],
+     [
+      16,
+      20,
+      1.0
+     ],
+     [
+      10,
+      16,
+      0.4
+     ],
+     [
+      20,
+      6,
+      0.0
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": -2,
+    "otima": [
+     8,
+     28
+    ],
+    "max": 36
+   },
+   "chuva_tolerancia": 0.8,
+   "migracao": {
+    "tipo": "parcial",
+    "meses_presenca": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "nota": "parte da população migra; exige água aberta (sem gelo contínuo)"
+   },
+   "abrigo": "cavidade de árvore ou caixa-ninho perto da água",
+   "predadores": "guaxinim, raposa, tartaruga (patinhos), corujas",
+   "fonte": "Cornell Lab All About Birds – Wood Duck",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "frog": {
+   "nome": "Rã-verde",
+   "cientifico": "Lithobates clamitans",
+   "categoria": "agregada",
+   "habitats": [
+    "lagoa",
+    "riacho",
+    "margem_umida"
+   ],
+   "comprimento_m": 0.1,
+   "alvo_px": 7,
+   "dieta": "insetos e pequenos invertebrados; coro noturno de acasalamento",
+   "vida_dias": {
+    "media": 1100,
+    "max": 2200
+   },
+   "reproducao": {
+    "meses": [
+     5,
+     6,
+     7
+    ],
+    "incubacao_dias": 5,
+    "prole": [
+     1000,
+     4000
+    ],
+    "nascimentos_meses": [
+     6,
+     7
+    ]
+   },
+   "atividade": {
+    "perfil": "crepuscular_noturno",
+    "horas": [
+     [
+      19,
+      24,
+      1.0
+     ],
+     [
+      0,
+      5,
+      0.6
+     ],
+     [
+      5,
+      19,
+      0.1
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": 6,
+    "otima": [
+     15,
+     28
+    ],
+    "max": 34
+   },
+   "chuva_tolerancia": 1.0,
+   "migracao": {
+    "tipo": "residente",
+    "inverno": "hiberna enterrada na lama de fundo abaixo de 6 °C"
+   },
+   "abrigo": "margem úmida e vegetação",
+   "predadores": "garças, cobras, guaxinim, peixes",
+   "fonte": "NPS anfíbios e ecologia",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "salamander": {
+   "nome": "Salamandra-de-riacho",
+   "cientifico": "Gyrinophilus porphyriticus",
+   "categoria": "agregada",
+   "habitats": [
+    "riacho",
+    "margem_umida"
+   ],
+   "comprimento_m": 0.15,
+   "alvo_px": 8,
+   "dieta": "invertebrados do leito e da serapilheira úmida",
+   "vida_dias": {
+    "media": 3000,
+    "max": 7000
+   },
+   "reproducao": {
+    "meses": [
+     9,
+     10
+    ],
+    "incubacao_dias": 90,
+    "prole": [
+     20,
+     60
+    ],
+    "nascimentos_meses": [
+     5
+    ]
+   },
+   "atividade": {
+    "perfil": "noturno",
+    "horas": [
+     [
+      20,
+      6,
+      1.0
+     ],
+     [
+      6,
+      20,
+      0.05
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": 2,
+    "otima": [
+     7,
+     16
+    ],
+    "max": 22
+   },
+   "chuva_tolerancia": 1.0,
+   "migracao": {
+    "tipo": "residente",
+    "nota": "exige água fria e oxigenada; sensível à qualidade da água"
+   },
+   "abrigo": "sob pedras úmidas do riacho",
+   "predadores": "peixes, cobras",
+   "fonte": "NPS anfíbios Great Smoky Mountains",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "turtle": {
+   "nome": "Tartaruga-pintada",
+   "cientifico": "Chrysemys picta",
+   "categoria": "individual",
+   "habitats": [
+    "lagoa"
+   ],
+   "comprimento_m": 0.2,
+   "alvo_px": 12,
+   "dieta": "plantas aquáticas, insetos, caracóis; toma sol em troncos",
+   "vida_dias": {
+    "media": 9000,
+    "max": 14000
+   },
+   "reproducao": {
+    "meses": [
+     6
+    ],
+    "incubacao_dias": 70,
+    "prole": [
+     4,
+     10
+    ],
+    "nascimentos_meses": [
+     8,
+     9
+    ]
+   },
+   "atividade": {
+    "perfil": "diurno",
+    "horas": [
+     [
+      10,
+      16,
+      1.0
+     ],
+     [
+      7,
+      10,
+      0.5
+     ],
+     [
+      16,
+      19,
+      0.5
+     ],
+     [
+      19,
+      7,
+      0.0
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": 8,
+    "otima": [
+     18,
+     30
+    ],
+    "max": 38
+   },
+   "chuva_tolerancia": 0.5,
+   "migracao": {
+    "tipo": "residente",
+    "inverno": "hiberna no fundo da lagoa"
+   },
+   "abrigo": "fundo da lagoa e troncos",
+   "predadores": "guaxinim (ovos), garças",
+   "fonte": "NPS répteis e anfíbios",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "hummingbird": {
+   "nome": "Beija-flor-de-garganta-rubi",
+   "cientifico": "Archilochus colubris",
+   "categoria": "individual",
+   "habitats": [
+    "pasto",
+    "quintal",
+    "clareira"
+   ],
+   "comprimento_m": 0.09,
+   "alvo_px": 8,
+   "dieta": "néctar de flores nativas (e bebedouros) e pequenos insetos",
+   "vida_dias": {
+    "media": 1100,
+    "max": 2900
+   },
+   "reproducao": {
+    "meses": [
+     5,
+     6,
+     7
+    ],
+    "incubacao_dias": 13,
+    "prole": [
+     2,
+     2
+    ],
+    "nascimentos_meses": [
+     6,
+     7
+    ]
+   },
+   "atividade": {
+    "perfil": "diurno",
+    "horas": [
+     [
+      6,
+      19,
+      1.0
+     ],
+     [
+      19,
+      6,
+      0.0
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": 8,
+    "otima": [
+     16,
+     30
+    ],
+    "max": 38
+   },
+   "chuva_tolerancia": 0.3,
+   "migracao": {
+    "tipo": "migrante",
+    "meses_presenca": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nota": "chega em abril e parte em outubro; ausência é migração contabilizada, não desaparecimento"
+   },
+   "abrigo": "arbusto ou galho alto",
+   "predadores": "gaviões, mantídeos",
+   "fonte": "Cornell Lab All About Birds – Ruby-throated Hummingbird",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "trout": {
+   "nome": "Truta-de-riacho",
+   "cientifico": "Salvelinus fontinalis",
+   "categoria": "agregada",
+   "habitats": [
+    "riacho"
+   ],
+   "comprimento_m": 0.3,
+   "alvo_px": 12,
+   "dieta": "insetos aquáticos e invertebrados; exige água fria (<20 °C) e oxigenada",
+   "vida_dias": {
+    "media": 1300,
+    "max": 2200
+   },
+   "reproducao": {
+    "meses": [
+     10,
+     11
+    ],
+    "incubacao_dias": 100,
+    "prole": [
+     100,
+     400
+    ],
+    "nascimentos_meses": [
+     3
+    ]
+   },
+   "atividade": {
+    "perfil": "crepuscular",
+    "horas": [
+     [
+      5,
+      9,
+      1.0
+     ],
+     [
+      17,
+      21,
+      1.0
+     ],
+     [
+      9,
+      17,
+      0.5
+     ],
+     [
+      21,
+      5,
+      0.3
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": 0,
+    "otima": [
+     7,
+     15
+    ],
+    "max": 20
+   },
+   "chuva_tolerancia": 1.0,
+   "migracao": {
+    "tipo": "residente",
+    "nota": "mortalidade sobe com água >20 °C ou pouco oxigênio"
+   },
+   "abrigo": "remansos sombreados e fundo",
+   "predadores": "garças, lontras, guaxinim",
+   "fonte": "NPS peixes Great Smoky Mountains",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "bee": {
+   "nome": "Abelhas nativas",
+   "cientifico": "Apidae",
+   "categoria": "ambiental",
+   "habitats": [
+    "pasto",
+    "clareira",
+    "quintal"
+   ],
+   "comprimento_m": 0.01,
+   "alvo_px": 0,
+   "dieta": "néctar e pólen de flores; polinizam culturas e pomar",
+   "vida_dias": {
+    "media": 60,
+    "max": 120
+   },
+   "reproducao": {
+    "meses": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "incubacao_dias": 21,
+    "prole": [
+     1,
+     1
+    ],
+    "nascimentos_meses": [
+     5,
+     6,
+     7
+    ]
+   },
+   "atividade": {
+    "perfil": "diurno",
+    "horas": [
+     [
+      9,
+      17,
+      1.0
+     ],
+     [
+      7,
+      9,
+      0.4
+     ],
+     [
+      17,
+      19,
+      0.3
+     ],
+     [
+      19,
+      7,
+      0.0
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": 10,
+    "otima": [
+     18,
+     32
+    ],
+    "max": 38
+   },
+   "chuva_tolerancia": 0.1,
+   "migracao": {
+    "tipo": "residente",
+    "inverno": "colônia em repouso abaixo de 10 °C"
+   },
+   "abrigo": "ninho no solo ou tronco",
+   "predadores": "aves insetívoras, ácaros",
+   "fonte": "Efeito ambiental: polinização proporcional às flores e à temperatura",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "butterfly": {
+   "nome": "Borboletas",
+   "cientifico": "Lepidoptera",
+   "categoria": "ambiental",
+   "habitats": [
+    "pasto",
+    "clareira",
+    "quintal"
+   ],
+   "comprimento_m": 0.04,
+   "alvo_px": 0,
+   "dieta": "néctar de flores; lagartas em plantas hospedeiras",
+   "vida_dias": {
+    "media": 30,
+    "max": 300
+   },
+   "reproducao": {
+    "meses": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "incubacao_dias": 5,
+    "prole": [
+     100,
+     400
+    ],
+    "nascimentos_meses": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "atividade": {
+    "perfil": "diurno",
+    "horas": [
+     [
+      10,
+      16,
+      1.0
+     ],
+     [
+      8,
+      10,
+      0.5
+     ],
+     [
+      16,
+      18,
+      0.4
+     ],
+     [
+      18,
+      8,
+      0.0
+     ]
+    ]
+   },
+   "temperatura_c": {
+    "min": 12,
+    "otima": [
+     18,
+     30
+    ],
+    "max": 36
+   },
+   "chuva_tolerancia": 0.1,
+   "migracao": {
+    "tipo": "residente",
+    "inverno": "ovos/crisálidas; sem adultos"
+   },
+   "abrigo": "vegetação",
+   "predadores": "aves, vespas",
+   "fonte": "Efeito ambiental: riqueza proporcional às flores (já existente em ambiente_vivo)",
+   "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
+   "estado_arte": "em_geracao",
+   "estado_integracao": "modelo_pronto"
+  },
+  "beaver": {
+   "nome": "Castor-americano",
+   "cientifico": "Castor canadensis",
+   "categoria": "planejada",
+   "habitats": [
+    "lagoa",
+    "riacho_largo"
+   ],
+   "nota": "requer bacia/lagoa >= 1 ha e salgueiros",
+   "estado_arte": "nao_iniciada",
+   "estado_integracao": "planejada"
+  },
+  "otter": {
+   "nome": "Lontra-do-rio",
+   "cientifico": "Lontra canadensis",
+   "categoria": "planejada",
+   "habitats": [
+    "riacho",
+    "lagoa"
+   ],
+   "nota": "requer peixes abundantes e território linear de vários km",
+   "estado_arte": "nao_iniciada",
+   "estado_integracao": "planejada"
+  },
+  "coyote": {
+   "nome": "Coiote",
+   "cientifico": "Canis latrans",
+   "categoria": "planejada",
+   "habitats": [
+    "mata_ampla",
+    "pasto"
+   ],
+   "nota": "território de ~10 km²; só em trânsito regional",
+   "estado_arte": "nao_iniciada",
+   "estado_integracao": "planejada"
+  },
+  "owl": {
+   "nome": "Coruja-barrada",
+   "cientifico": "Strix varia",
+   "categoria": "planejada",
+   "habitats": [
+    "mata_borda",
+    "mata_ampla"
+   ],
+   "nota": "requer árvores com cavidade",
+   "estado_arte": "nao_iniciada",
+   "estado_integracao": "planejada"
+  },
+  "lynx": {
+   "nome": "Lince-pardo",
+   "cientifico": "Lynx rufus",
+   "categoria": "planejada",
+   "habitats": [
+    "mata_ampla"
+   ],
+   "nota": "território de dezenas de km²; só em mata ampla conectada",
+   "estado_arte": "nao_iniciada",
+   "estado_integracao": "planejada"
+  },
+  "bear": {
+   "nome": "Urso-negro-americano",
+   "cientifico": "Ursus americanus",
+   "categoria": "planejada",
+   "habitats": [
+    "mata_ampla",
+    "montanha"
+   ],
+   "nota": "território de dezenas de km²; torpor no inverno; só após corredores ecológicos",
+   "estado_arte": "nao_iniciada",
+   "estado_integracao": "planejada"
+  }
+ }
+}

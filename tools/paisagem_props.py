@@ -181,6 +181,26 @@ def build():
         if im is None: continue
         r, _k = ESC.fit(src, im)
         put(nm, r); n += 1
+    # --- M15: cultivos por espécie e estágio + canteiros (PixelLab, grupo flora), alvo da régua; nomes cult_<espécie>_<1..3> e bed_0/1/2
+    def load_fl(n):
+        p_ = ART.parent / "m15" / "flora" / f"{n}_v1.png"
+        return Image.open(p_).convert("RGBA") if p_.exists() else None
+    for cid in ("alface", "feijao", "cenoura", "tomate"):
+        for k in (1, 2, 3):
+            im = load_fl(f"{cid}_{k}")
+            if im is None: continue
+            r, _k = ESC.fit(f"{cid}_{k}", im); put(f"cult_{cid}_{k}", r); n += 1
+    for nm, bn in (("terra_arada", ["bed_0", "bed_2"]), ("terra_umida", ["bed_1"])):
+        im = load_fl(nm)
+        if im is None: continue
+        r, _k = ESC.fit(nm, im)
+        for b in bn:
+            rb = r
+            if b == "bed_2":                       # geada/neve sobre o canteiro: salpicos brancos determinísticos
+                a2 = np.array(r).copy(); rng = np.random.default_rng(15)
+                m = (a2[..., 3] > 0) & (rng.random(a2.shape[:2]) < 0.45)
+                a2[m, :3] = (232, 238, 240); rb = Image.fromarray(a2, "RGBA")
+            put(b, rb, [rb.width // 2, 3]); n += 1
     # --- tufos, juncos, samambaia, toco (por estação)
     for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
         im = load(src)

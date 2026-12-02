@@ -16,7 +16,7 @@
   "fauna": 4.0,
   "flora": 3.0,
   "vegetacao": 1.6,
-  "cultivo": 2.0,
+  "cultivo": 4.5,
   "ui": 1.0
  },
  "ativos": {
@@ -496,97 +496,97 @@
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.1,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 4
+   "exag": 3.883495145631068,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 3.9x",
+   "alvo_px": 8
   },
   "alface_2": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.18,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 7
+   "exag": 3.7756202804746493,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 3.8x",
+   "alvo_px": 14
   },
   "alface_3": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.25,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 10
+   "exag": 3.495145631067961,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 3.5x",
+   "alvo_px": 18
   },
   "feijao_1": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.12,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 5
+   "exag": 3.236245954692557,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 3.2x",
+   "alvo_px": 8
   },
   "feijao_2": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.35,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 14
+   "exag": 2.4965325936199725,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 2.5x",
+   "alvo_px": 18
   },
   "feijao_3": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.6,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 25
+   "exag": 2.1035598705501615,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 2.1x",
+   "alvo_px": 26
   },
   "cenoura_1": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.1,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 4
+   "exag": 3.883495145631068,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 3.9x",
+   "alvo_px": 8
   },
   "cenoura_2": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.25,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 10
+   "exag": 3.1067961165048543,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 3.1x",
+   "alvo_px": 16
   },
   "cenoura_3": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.35,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 14
+   "exag": 2.7739251040221915,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 2.8x",
+   "alvo_px": 20
   },
   "tomate_1": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.15,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 6
+   "exag": 3.2362459546925564,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 3.2x",
+   "alvo_px": 10
   },
   "tomate_2": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 0.6,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 25
+   "exag": 1.7799352750809059,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 1.8x",
+   "alvo_px": 22
   },
   "tomate_3": {
    "cat": "cultivo",
    "eixo": "h",
    "m": 1.1,
-   "exag": 2.0,
-   "motivo": "representação de canteiro (várias plantas por célula de 100 m2): exagero 2x",
-   "alvo_px": 45
+   "exag": 1.4121800529567519,
+   "motivo": "representação de canteiro (várias plantas por célula de 100 m2) e mínimo legível de 8 px: exagero registrado 1.4x",
+   "alvo_px": 32
   },
   "terra_arada": {
    "cat": "cultivo",

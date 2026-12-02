@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1688.0,
- "balance_verified_at": "2026-12-02T18:38:52.370706+00:00",
+ "balance_verified": 1683.0,
+ "balance_verified_at": "2026-12-02T18:42:10.819331+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -5358,11 +5358,111 @@
    "phase": "lot4",
    "category": "terrain_flora",
    "estimate": 1,
-   "status": "reserved",
+   "status": "settled",
    "endpoint": "/create-image-pixen",
    "note": "M15 flora terra_arada",
    "balance_before": 1688.0,
-   "created": "2026-12-02T18:38:52.370706+00:00"
+   "created": "2026-12-02T18:38:52.370706+00:00",
+   "job_id": "m15_flora_terra_arada_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1687.0
+  },
+  {
+   "id": "m15_flora_terra_umida_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora terra_umida",
+   "balance_before": 1687.0,
+   "created": "2026-12-02T18:39:23.104204+00:00",
+   "job_id": "m15_flora_terra_umida_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1686.0
+  },
+  {
+   "id": "m15_flora_nogueira_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora nogueira",
+   "balance_before": 1686.0,
+   "created": "2026-12-02T18:40:00.430537+00:00",
+   "job_id": "m15_flora_nogueira_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1685.0
+  },
+  {
+   "id": "m15_flora_macieira_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora macieira",
+   "balance_before": 1685.0,
+   "created": "2026-12-02T18:40:34.267889+00:00",
+   "job_id": "m15_flora_macieira_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1684.0
+  },
+  {
+   "id": "m15_flora_salgueiro_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora salgueiro",
+   "balance_before": 1684.0,
+   "created": "2026-12-02T18:41:16.244193+00:00",
+   "job_id": "m15_flora_salgueiro_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1683.0
+  },
+  {
+   "id": "m15_flora_arvore_morta_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "reserved",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora arvore_morta",
+   "balance_before": 1683.0,
+   "created": "2026-12-02T18:42:10.819331+00:00"
   }
  ],
  "lot2_authorized": true,

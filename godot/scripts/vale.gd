@@ -91,17 +91,33 @@ class CropBeds extends Node2D:
 			var y: float=pt[1]
 			var soil: Dictionary=farm.world.cells[index].soil
 			var kind: int=2 if soil.snow>1.0 else (1 if soil.water>65 else 0)
-			draw_texture(vale.decor.tex("bed_%d" % kind),Vector2(roundf(x-26),roundf(y-3)))
+			var bt: Texture2D=vale.decor.tex("bed_%d" % kind)
+			draw_texture(bt,Vector2(roundf(x-bt.get_width()*0.5),roundf(y-3)))
 			if p.plantedDay!=null:
 				var st=Farm.crop_status(farm,index)
-				var stage: int=4 if st.kind=="frozen" else (3 if st.kind=="ready" else (0 if st.progress<0.3 else 1 if st.progress<0.7 else 2))
-				var ct: Texture2D=vale.decor.tex("crop_%d" % stage)
-				for row in range(4):
-					var start: float=roundf(x-21+row*2)
-					var yy: float=roundf(y+row*5+2)
-					for j in range(6):
-						var xx: float=start+3+j*7
-						draw_texture(ct,Vector2(xx-7,yy-12))
+				var cinfo=farm.get("campaign",{}).get("plots",{}).get(str(index),{}) if farm.has("campaign") else {}
+				var cname: String={"lettuce":"alface","bean":"feijao","carrot":"cenoura","tomato":"tomate"}.get(str(cinfo.get("crop","")) if cinfo is Dictionary else "","")
+				var stg: int=3 if st.kind=="ready" else (1 if st.progress<0.3 else 2 if st.progress<0.7 else 2)
+				if st.kind=="frozen":
+					stg=1
+				var ct: Texture2D=vale.decor.tex_or_null("cult_%s_%d" % [cname,stg]) if cname!="" else null
+				var dim: Color=Color(0.78,0.86,0.95) if st.kind=="frozen" else Color.WHITE
+				if ct!=null:
+					# M15: sprites PixelLab por espécie e estágio, em fileiras do canteiro (pé da planta ancorado no solo)
+					for row in range(3):
+						for j in range(5):
+							var xx: float=roundf(x-22+j*10+(row%2)*4)
+							var yy: float=roundf(y+row*7+4)
+							draw_texture(ct,Vector2(xx-ct.get_width()*0.5,yy-ct.get_height()),dim)
+				else:
+					var stage: int=4 if st.kind=="frozen" else (3 if st.kind=="ready" else (0 if st.progress<0.3 else 1 if st.progress<0.7 else 2))
+					var ct2: Texture2D=vale.decor.tex("crop_%d" % stage)
+					for row in range(4):
+						var start: float=roundf(x-21+row*2)
+						var yy2: float=roundf(y+row*5+2)
+						for j in range(6):
+							var xx2: float=start+3+j*7
+							draw_texture(ct2,Vector2(xx2-7,yy2-12))
 			if index==vale.selected_plot:
 				var cs=Farm.crop_status(farm,index)
 				draw_rect(Rect2(roundf(x-30),roundf(y-8),60,32),Color("#e4ce78") if cs.kind=="ready" else Color("#faf1c3"),false,1.0)
