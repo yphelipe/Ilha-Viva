@@ -90,6 +90,7 @@ func setup(v) -> void:
 	_creek()
 	_objects()
 	_extras_m15()
+	_povoado_m16()
 	_lights()
 	_tree_shadows()
 
@@ -245,6 +246,34 @@ func _extras_m15() -> void:
 			items.append({"node":wn,"kind":"x","id":"salgueiro","v":0})
 			made+=1
 	placed["x_m15"]=made
+
+## M16: construções do povoado (arte PixelLab m15/build) nos lotes da planta: pé ao norte da rua, porta voltada para ela, pegada sólida na base (80% da largura, 14 px de fundo).
+func _povoado_m16() -> void:
+	var pv: Dictionary=Layout.povoado()
+	if pv.is_empty():
+		return
+	var made: int=0
+	for k in pv.lotes:
+		var lot: Dictionary=pv.lotes[k]
+		var nm: String="x_%s" % lot.arte
+		if not man.sprites.has(nm):
+			placed["skipped_lote_"+str(k)]=1
+			continue
+		var base: Vector2=Vector2(Layout.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Layout.LOT_SETBACK).round()
+		var node=_sprite(vale.actors,nm,base)
+		var w: float=float(tex(nm).get_width())*0.8
+		_solid_box(base+Vector2(0,-6),Vector2(w,14))
+		items.append({"node":node,"kind":"x","id":str(lot.arte),"v":0})
+		vale.village_doors[str(k)]=base+Vector2(0,Layout.LOT_SETBACK*0.5+6.0)
+		made+=1
+	for pc in pv.pocos:
+		if man.sprites.has("x_poco_pedra"):
+			var wp: Vector2=Vector2(Layout.REGION_W+float(pc[0]),float(pc[1]))
+			var wn=_sprite(vale.actors,"x_poco_pedra",wp.round())
+			_solid_box(wp+Vector2(0,-3),Vector2(16,6))
+			items.append({"node":wn,"kind":"x","id":"poco_pedra","v":0})
+			made+=1
+	placed["povoado_m16"]=made
 
 func _x_name(id: String,season: int) -> String:
 	var seasonal: String="x_%s_%d" % [id,season]

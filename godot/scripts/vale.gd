@@ -48,6 +48,7 @@ var solo_wear_tex: ImageTexture
 var solo_coarse_tex: ImageTexture
 var ground_sprite: Sprite2D
 var ground2_sprite: Sprite2D
+var village_doors: Dictionary={}      # M16: porta (ponto de chegada) de cada lote do povoado, em coordenadas do mundo
 var hero: CharacterBody2D
 var rooms: Dictionary = {}
 var interior: Dictionary = {}     # M06 interior layout (furniture on the real scale; footprint colliders); empty = legacy interiors

@@ -26,6 +26,9 @@ static func _dist_seg(p: Vector2,a: Vector2,b: Vector2) -> float:
 	return Geometry2D.get_closest_point_to_segment(p,a,b).distance_to(p)
 
 ## Distância mínima do ponto (coordenadas LOCAIS da região 2) a estradas, praça, ruas e lotes; usada para manter o povoado livre de árvores.
+## Recuo do prédio em relação ao eixo da rua (px): o pé do prédio fica ao norte da estrada, a porta dá para a rua.
+const LOT_SETBACK=34.0
+
 static func village_clearance(lp: Vector2) -> float:
 	var pv: Dictionary=povoado()
 	var best: float=1e9
@@ -40,7 +43,7 @@ static func village_clearance(lp: Vector2) -> float:
 	for k in pv.lotes:
 		var pe: Vector2=Vector2(float(pv.lotes[k].pe[0]),float(pv.lotes[k].pe[1]))
 		var dx: float=maxf(absf(lp.x-pe.x)-95.0,0.0)
-		var dy: float=maxf(maxf(pe.y-lp.y-120.0,0.0),maxf(lp.y-pe.y-40.0,0.0))
+		var dy: float=maxf(maxf(pe.y-LOT_SETBACK-lp.y-150.0,0.0),maxf(lp.y-pe.y-30.0,0.0))   # prédio ao norte da rua, porta voltada para ela
 		best=minf(best,sqrt(dx*dx+dy*dy))
 	var l: Dictionary=pv.lagoa
 	var ex: float=(lp.x-float(l.centro[0]))/(float(l.rx)+34.0)
