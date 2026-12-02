@@ -58,6 +58,33 @@
   },
   "ambiente_rio": {
    "duracao_s": 10.0
+  },
+  "tema_outono": {
+   "duracao_s": 29.1
+  },
+  "tema_inverno": {
+   "duracao_s": 38.4
+  },
+  "tema_festa": {
+   "duracao_s": 17.1
+  },
+  "passo_lama": {
+   "duracao_s": 0.2
+  },
+  "passo_areia": {
+   "duracao_s": 0.1
+  },
+  "respingo": {
+   "duracao_s": 0.4
+  },
+  "ordenha": {
+   "duracao_s": 0.9
+  },
+  "galo": {
+   "duracao_s": 1.1
+  },
+  "sino": {
+   "duracao_s": 1.6
   }
  }
 }

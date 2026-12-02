@@ -1159,12 +1159,20 @@ func _setup_audio() -> void:
 	add_child(audio)
 	hero.connect("stepped",func(run):
 		var inside: bool=active_room!=""
-		audio.play_sfx("passo_terra" if inside else "passo_grama",-9.0 if not run else -6.0,0.1))
+		var sfx_name: String="passo_terra"
+		if not inside:
+			var sm: Dictionary=SoloVivo.summary(sim.state.farm,hero.position)
+			var wi: int=SoloVivo.wear_idx(hero.position)
+			var wear01: float=float(sim.state.farm.solo.wear[wi])/255.0 if sim.state.farm.has("solo") else 0.0
+			sfx_name=AudioManager.footstep_for(water_state!="terra",float(sm.umidade),float(sm.areia),wear01,false)
+		else:
+			sfx_name=AudioManager.footstep_for(false,0.0,0.0,0.0,true)
+		audio.play_sfx(sfx_name,-9.0 if not run else -6.0,0.1))
 
 func sfx_for_action(kind: String) -> void:
 	if audio==null:
 		return
-	var map: Dictionary={"plant":"enxada_impacto","wood":"machado_impacto","harvest":"foice_corte","water":"regador_agua","eggs":"coletar","trough":"coletar","door":"porta_rangendo","sell":"moeda","collect_delivered":"moeda"}
+	var map: Dictionary={"plant":"enxada_impacto","wood":"machado_impacto","harvest":"foice_corte","water":"regador_agua","eggs":"coletar","milk":"ordenha","trough":"coletar","door":"porta_rangendo","sell":"moeda","collect_delivered":"moeda"}
 	if map.has(kind):
 		audio.play_sfx(str(map[kind]),-2.0)
 
@@ -1185,7 +1193,27 @@ func _update_audio_ctx(delta: float) -> void:
 	audio_ctx_t=0.5
 	var cal=sim.calendar()
 	audio.set_context({"place":"title" if title_open else ("interior" if active_room!="" else "world"),"hour":float(cal.hour)+float(cal.min)/60.0,
-		"rain":float(cal.weather.rainMm),"near_stream":_near_stream(hero.position)})
+		"rain":float(cal.weather.rainMm),"near_stream":_near_stream(hero.position),"season":int(cal.season),"festa":_village_festa()})
+	_dawn_rooster(cal)
+
+## True on days with a village event (fair) or a birthday logged by the residents' own calendar (music theme "festa").
+func _village_festa() -> bool:
+	var day: int=int(sim.day())
+	for e in Moradores.ensure(sim.state).log:
+		if int(e.get("dia",-1))==day and (str(e.get("tipo",""))=="aniversario" or str(e.get("fato",""))=="feira_do_cruzamento"):
+			return true
+	return false
+
+var rooster_day: int=-1
+## The owned rooster crows once at dawn (only if he is alive: the sound has a source).
+func _dawn_rooster(cal) -> void:
+	var h: float=float(cal.hour)+float(cal.min)/60.0
+	if h>=5.5 and h<6.6 and rooster_day!=int(sim.day()):
+		for r in Fauna.alive_of(sim.state.fauna,"rooster"):
+			if str(r.get("owner",""))!="":
+				rooster_day=int(sim.day())
+				audio.play_sfx("galo",-12.0,0.03)
+				return
 
 ## ---------------------------------------------------------------- residents (M08)
 func _setup_residents() -> void:

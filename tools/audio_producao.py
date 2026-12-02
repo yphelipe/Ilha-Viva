@@ -107,5 +107,31 @@ for c0 in np.arange(0.1, 10.2, 0.31):
     seg = int(SR * 0.05); tt = np.arange(seg) / SR; gr[int(c0 * SR):int(c0 * SR) + seg] += np.sin(2 * np.pi * 4300 * tt) * np.sin(np.pi * tt / 0.05) * 0.6
 save("ambiente_grilos", loopfix(gr + lp(noise(10.4), 60) * 0.05), ogg=False, peak=0.35)
 rio = lp(noise(10.4), 5) * (0.55 + 0.45 * lp(noise(10.4), 1200)); save("ambiente_rio", loopfix(rio), ogg=False, peak=0.4)
+
+# ---------------------------------------------------------------- M12: temas por estação e festa (composição própria, laços curtos)
+CH.update({"Dm": [38, 45, 50, 53], "Bb": [46, 53, 58, 62]})
+MEL_O = [(0, 0, 76, 2), (0, 2, 79, 1), (0, 3, 76, 1), (1, 0, 74, 3), (1, 3, 71, 1), (2, 0, 72, 2), (2, 2, 74, 2), (3, 0, 71, 4),
+         (4, 0, 76, 1), (4, 1, 79, 1), (4, 2, 83, 2), (5, 0, 81, 2), (5, 2, 79, 2), (6, 0, 74, 2), (6, 2, 76, 1), (6, 3, 74, 1), (7, 0, 76, 4)]
+save("tema_outono", tema("tema_outono", 66, ["Em", "C", "G", "D", "Em", "C", "G", "D"], MEL_O, guitar_gain=0.6, piano_gain=0.42, melody_inst="pluck"))
+MEL_I = [(0, 0, 74, 4), (1, 0, 72, 2), (1, 2, 69, 2), (2, 0, 77, 4), (3, 0, 76, 2), (3, 2, 72, 2), (4, 0, 74, 3), (4, 3, 77, 1), (5, 0, 72, 4), (6, 0, 74, 2), (6, 2, 69, 2), (7, 0, 69, 4)]
+save("tema_inverno", tema("tema_inverno", 50, ["Dm", "Bb", "F", "C", "Dm", "Bb", "F", "C"], MEL_I, guitar_gain=0.12, piano_gain=0.75))
+MEL_F = [(0, 0, 79, 1), (0, 1, 83, 1), (0, 2, 86, 1), (0, 3, 83, 1), (1, 0, 84, 2), (1, 2, 81, 1), (1, 3, 84, 1), (2, 0, 83, 1), (2, 1, 79, 1), (2, 2, 74, 2), (3, 0, 79, 3), (3, 3, 74, 1),
+         (4, 0, 79, 1), (4, 1, 83, 1), (4, 2, 86, 1), (4, 3, 88, 1), (5, 0, 84, 2), (5, 2, 88, 1), (5, 3, 84, 1), (6, 0, 83, 1), (6, 1, 81, 1), (6, 2, 79, 2), (7, 0, 79, 4)]
+save("tema_festa", tema("tema_festa", 112, ["G", "C", "G", "D", "G", "C", "D", "G"], MEL_F, guitar_gain=0.62, piano_gain=0.45, swing=0.35, melody_inst="pluck"))
+# ---------------------------------------------------------------- M12: passos por superfície, respingo, ordenha, galo, sino
+n = noise(0.18); sfx("passo_lama", (lp(n, 22) * 0.9 + 0.35 * lp(noise(0.18), 80)) * env(len(n), 0.006, 0.06) * (0.8 + 0.2 * np.sin(2 * np.pi * 30 * np.arange(len(n)) / SR)), 0.55)
+n = noise(0.14); sfx("passo_areia", lp(n, 4) * env(len(n), 0.002, 0.03) * 0.8 + 0.25 * lp(noise(0.14), 2) * env(len(n), 0.002, 0.05), 0.5)
+t5 = np.arange(int(SR * 0.45)) / SR; sfx("respingo", (lp(noise(0.45), 3) * np.exp(-t5 * 9) + 0.5 * lp(noise(0.45), 18) * np.exp(-t5 * 5)) * np.minimum(1, t5 / 0.01), 0.6)
+t6 = np.arange(int(SR * 0.9)) / SR; ord_ = np.zeros_like(t6)
+for k, c0 in enumerate([0.0, 0.22, 0.44, 0.66]):
+    seg = int(SR * 0.16); tt = np.arange(seg) / SR
+    ord_[int(c0 * SR):int(c0 * SR) + seg] += (lp(noise(0.16), 5) * np.exp(-tt * 22) + 0.4 * np.sin(2 * np.pi * (260 + 90 * k) * tt) * np.exp(-tt * 30)) * (0.8 - 0.1 * k)
+sfx("ordenha", ord_, 0.55)
+def crow():
+    t = np.arange(int(SR * 1.1)) / SR; f = np.interp(t, [0, 0.12, 0.3, 0.55, 0.8, 1.1], [520, 900, 760, 940, 620, 380]); g = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    return g * np.sin(np.pi * np.minimum(1, t / 1.1)) ** 0.7 * (0.8 + 0.2 * np.sin(2 * np.pi * 14 * t))
+sfx("galo", crow(), 0.5)
+t7 = np.arange(int(SR * 1.6)) / SR; sino = (np.sin(2 * np.pi * 880 * t7) + 0.5 * np.sin(2 * np.pi * 1320 * t7) + 0.3 * np.sin(2 * np.pi * 2350 * t7)) * np.exp(-t7 * 2.6) * np.minimum(1, t7 / 0.003)
+sfx("sino", sino, 0.5)
 (OUT / "MANIFESTO_AUDIO.json").write_text(json.dumps(man, indent=1, ensure_ascii=False))
 print(len(man["faixas"]), "faixas", sum(p.stat().st_size for p in OUT.iterdir()) // 1024, "KB")

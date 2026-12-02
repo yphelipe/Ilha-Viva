@@ -50,6 +50,8 @@ timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/solo_tests.g
 grep -q M12_SOLO_OK "$OUT/logs/solo.log"
 timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/ambiente_tests.gd > "$OUT/logs/ambiente.log" 2>&1
 grep -q M12_AMBIENTE_OK "$OUT/logs/ambiente.log"
+timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/audio_tests.gd > "$OUT/logs/audio.log" 2>&1
+grep -q M12_AUDIO_OK "$OUT/logs/audio.log"
 timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/mundo_vivo_tests.gd > "$OUT/logs/mundo_vivo.log" 2>&1
 grep -q M09_MUNDO_VIVO_OK "$OUT/logs/mundo_vivo.log"
 timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/servicos_tests.gd > "$OUT/logs/servicos.log" 2>&1

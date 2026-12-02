@@ -136,7 +136,31 @@ static func pick_track(c: Dictionary) -> String:
 	if str(c.get("mood",""))=="noite":
 		return "tema_noite"
 	var h: float=float(c.get("hour",12.0))
-	return "tema_vale" if (h>=6.0 and h<19.5) else "tema_noite"
+	var day: bool=h>=6.0 and h<19.5
+	if not day:
+		return "tema_noite"
+	if bool(c.get("festa",false)):
+		return "tema_festa"                      # village events (fair, birthdays) get their own bright theme
+	match int(c.get("season",0)):
+		2:
+			return "tema_outono"
+		3:
+			return "tema_inverno"
+	return "tema_vale"
+
+## Which footstep sound fits the ground under the hero (from the soil state: water, wet mud, dry sand, packed earth, grass).
+static func footstep_for(in_water: bool,wet: float,sand: float,wear: float,inside: bool) -> String:
+	if in_water:
+		return "respingo"
+	if inside:
+		return "passo_terra"
+	if wet>0.7 and wear>0.25:
+		return "passo_lama"
+	if sand>0.42 and wet<0.55 and wear>0.15:
+		return "passo_areia"
+	if wear>0.55:
+		return "passo_terra"
+	return "passo_grama"
 
 static func music_db(c: Dictionary) -> float:
 	var db: float=-6.0
