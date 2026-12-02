@@ -589,3 +589,7 @@ Usuário propôs três modelos masculinos e três femininos diferenciados e pers
 
 ## Diretriz permanente M12+ | Desafio equilibrado e sandbox sem encerramento (02/12/2026)
 [[EXPERIENCIA_DO_JOGADOR_E_RETENCAO]] consolida a decisão do usuário: o Ilha Viva não terá vitória global nem final obrigatório; mesmo após muitas horas e anos de campanha, o jogador deve encontrar atividades e objetivos significativos, diversos e causalmente ligados ao mundo vivo. Projetos e histórias individuais têm conclusão. Realismo com escolhas, consequências proporcionais e recuperação; evitar facilidade excessiva, grind, burocracia, repetição artificial e punição por ausência. Validar variedade e economia em múltiplos horizontes, sem prometer conteúdo infinito já implementado. Integrar às diretrizes de solo, arte, IA e ambientação após M12. [[checkpoints/CP-2026-12-02-JOGABILIDADE]].
+
+
+## Pesquisa competitiva M12+ | 02/12/2026
+[[PESQUISA_COMPETITIVA_E_SUCESSO_M12]] registra pesquisa pública de popularidade, críticas de jogadores, qualidade Android e estratégia de divulgação. Meta do usuário: disputar relevância entre os jogos rurais mais jogados, sem garantia de mercado. Priorizar experiência inicial memorável, objetivos após estabilidade da propriedade, oportunidades causais, redução de trabalho repetitivo, testes voluntários e qualidade mobile. PC/Steam e modelo comercial são propostas, não decisões. Integrar após M12, sem gasto novo.
