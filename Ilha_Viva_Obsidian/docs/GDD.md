@@ -613,3 +613,7 @@ Primavera com maior diversidade cromática, verão e outono moderados, inverno c
 
 ## Plano mestre M15+ | expansão integrada de habitats e conteúdo
 [[PLANO_MESTRE_EXPANSAO_E_CONTEUDO]] organiza inventário auditado, catálogo candidato de fauna regional/sazonal, flora, interiores, produção rural, comunidade, exploração e QA. Princípio: população, localização, atividade e observabilidade distintas; habitat antes de espécie; ciclos de vida e migração contabilizados; região inicial completa antes de expansão continental. Ondas M15–M18 candidatas, sem datas garantidas. Proposta de 260 revisada, NÃO autorizada; não somar ao lote anterior. M14 em execução; reconciliar entregas antes do próximo comando.
+
+
+## Prioridade de produção ampliada | M14/M15+
+[[PLANO_MESTRE_EXPANSAO_E_CONTEUDO]] seção Revisão de ritmo detalha água viva/congelamento e degelo por condições térmicas e fluxo, fila de construções, interiores, habitats, fauna e arte modular. Usuário solicita acelerar uso produtivo da PixelLab, sem abandonar realismo, qualidade, jogabilidade e otimização. Proposta 260 revisada ainda sem teto novo explicitamente autorizado; preservar reserva e conciliar saldo após M14. Não abrir lote duplicado nem interromper execução.
