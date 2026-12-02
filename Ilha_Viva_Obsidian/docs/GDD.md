@@ -611,3 +611,6 @@ A vaca leiteira exige pasto cercado e depósito; só dá leite se bem alimentada
 
 ## Água, vida social e catálogo (M10)
 Vau e nado dependem da profundidade (distância à margem): vadear reduz a velocidade a 72%, nadar a 48%, gasta energia (mais no frio) e o herói exausto não consegue entrar em água funda. Os moradores têm relações em três dimensões (afinidade, confiança, conflito) que evoluem por tarefas conjuntas, aniversários, desentendimentos e pazes; o catálogo central guarda a identidade e deriva a idade do calendário. O galo guarda o galinheiro (alarme em cerca de 45% das noites). Parentescos, novos moradores, envelhecimento, casamento e filhos são propostas pendentes de decisão.
+
+## Economia regional e interiores (M11)
+Os moradores abrem encomendas pequenas e com prazo do que o jogador já produz (ovos, leite, queijo, peixe, madeira, hortaliças); entregar traz 30% sobre o preço de mercado, melhora a relação e retira a matéria do mundo pelo mercado. Celeiro, galinheiro e depósito têm interiores com baias, bancada, poleiros, prateleiras, barris e equipamentos. Interface com identidade rural única (painéis de madeira, medidores, ícones).

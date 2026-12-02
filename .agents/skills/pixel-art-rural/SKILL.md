@@ -59,3 +59,4 @@ Derive a profundidade horizontal da fachada pelos segmentos frontais da planta. 
 - Elementos finos (gramíneas, pernas) devem ser grossos o bastante (≥ 2 px) ou sem contorno; contorno de 1 px engole lâminas de 1 px.
 - Terra arada: torrões irregulares, não faixas lisas (liam como tábuas).
 - Auditar o acervo antes de produzir: `ART.json` (127 imagens) já estava inteiro no runtime; as 35 pranchas Gemini não estão no repositório.
+- (M11) UI: componentes reutilizáveis (`ui_kit.gd`) com ícones desenhados por código; em Container, Label com autowrap precisa de largura mínima (senão quebra letra por letra) e separadores de título não podem impor largura mínima. Capturas devem desligar tweens (`animate_open(..., instant)`) para não fotografar o meio da animação.
