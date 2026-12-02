@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "decisao": "M15 projeto espacial (gate de level design): zonas funcionais com IDs estáveis, em coordenadas de mundo (px; régua 20,6 px/m, protagonista 36 px). As posições das construções e dos canteiros NÃO mudam (saves, interiores, rotas dos moradores e células da simulação dependem delas); a reorganização acontece no entorno: clareiras, pomar, pasto natural, posição dos objetos por função, regras de vegetação por zona. Zonas são relações funcionais, não quadrículas rígidas.",
+ "px_por_metro": 20.6,
+ "zonas": {
+  "quintal": {
+   "nome": "Quintal da casa (núcleo residencial)",
+   "rect": [
+    660,
+    200,
+    930,
+    460
+   ],
+   "funcao": "vida doméstica, lenha, cisterna, lampiões",
+   "vegetacao": "gramado baixo, poucas flores junto às bordas",
+   "clareira": false
+  },
+  "patio": {
+   "nome": "Pátio produtivo (celeiro, depósito, galinheiro)",
+   "rect": [
+    880,
+    180,
+    1180,
+    440
+   ],
+   "funcao": "armazenar, carregar, criar aves",
+   "vegetacao": "solo batido e capim ralo; sem arbustos",
+   "clareira": false
+  },
+  "horta": {
+   "nome": "Horta e canteiros (área agrícola cercada)",
+   "rect": [
+    800,
+    470,
+    1120,
+    680
+   ],
+   "funcao": "cultivo; portão no cruzamento da trilha",
+   "vegetacao": "nenhuma decoração; cultivos e espantalho",
+   "clareira": false
+  },
+  "pomar": {
+   "nome": "Pomar (frutíferas em fileira)",
+   "rect": [
+    1130,
+    470,
+    1330,
+    620
+   ],
+   "funcao": "frutas; árvores afastadas das trilhas",
+   "vegetacao": "capim ralo e flores nativas ao redor",
+   "clareira": true
+  },
+  "pasto": {
+   "nome": "Pasto natural e clareira leste",
+   "rect": [
+    1180,
+    220,
+    1420,
+    440
+   ],
+   "funcao": "pastagem natural, flores silvestres, observação de fauna",
+   "vegetacao": "capim alto e flores silvestres; uma nogueira solitária",
+   "clareira": true
+  }
+ },
+ "destinos": {
+  "casa_porta": {
+   "x": 788,
+   "y": 380
+  },
+  "galinheiro": {
+   "x": 915,
+   "y": 325
+  },
+  "deposito": {
+   "x": 990,
+   "y": 262
+  },
+  "celeiro_porta": {
+   "x": 1050,
+   "y": 380
+  },
+  "canteiro_36": {
+   "x": 850,
+   "y": 512
+  },
+  "canteiro_37": {
+   "x": 1010,
+   "y": 512
+  },
+  "canteiro_44": {
+   "x": 850,
+   "y": 605
+  },
+  "cisterna": {
+   "x": 878,
+   "y": 472
+  },
+  "pomar": {
+   "x": 1200,
+   "y": 560
+  },
+  "pasto": {
+   "x": 1300,
+   "y": 340
+  },
+  "ponte": {
+   "x": 560,
+   "y": 320
+  }
+ },
+ "objetos_por_funcao": {
+  "barrel_0": {
+   "zona": "quintal",
+   "perto": [
+    860,
+    445
+   ],
+   "nota": "cisterna ao lado da casa, junto ao caminho da horta"
+  },
+  "bucket_1": {
+   "zona": "horta",
+   "perto": [
+    872,
+    476
+   ]
+  },
+  "watering_can": {
+   "zona": "horta",
+   "perto": [
+    838,
+    484
+   ]
+  },
+  "wheelbarrow": {
+   "zona": "horta",
+   "perto": [
+    826,
+    470
+   ],
+   "nota": "no portão da horta"
+  },
+  "scarecrow": {
+   "zona": "horta",
+   "perto": [
+    1010,
+    600
+   ]
+  },
+  "crate": {
+   "zona": "patio",
+   "perto": [
+    1050,
+    418
+   ],
+   "nota": "carga junto à porta do celeiro"
+  },
+  "tool_rack": {
+   "zona": "patio",
+   "perto": [
+    1000,
+    272
+   ],
+   "nota": "ferramentas junto ao depósito"
+  },
+  "woodpile": {
+   "zona": "quintal",
+   "perto": [
+    705,
+    395
+   ],
+   "nota": "lenha ao lado da casa"
+  },
+  "haybale": {
+   "zona": "patio",
+   "perto": [
+    1115,
+    410
+   ],
+   "nota": "feno junto ao celeiro"
+  },
+  "log": {
+   "zona": "mata",
+   "perto": [
+    330,
+    420
+   ],
+   "nota": "troncos na borda da mata, nunca sobre trilha"
+  }
+ },
+ "regras_vegetacao": {
+  "flower": [
+   "pasto",
+   "pomar",
+   "quintal_borda"
+  ],
+  "tuft": [
+   "quintal",
+   "patio",
+   "pasto",
+   "pomar"
+  ],
+  "bush": [
+   "mata",
+   "pasto_borda"
+  ],
+  "fern": [
+   "mata"
+  ],
+  "rock": [
+   "mata",
+   "pasto_borda"
+  ],
+  "proibido_na_horta": [
+   "flower",
+   "bush",
+   "rock",
+   "fern"
+  ],
+  "proibido_no_patio": [
+   "flower",
+   "bush",
+   "fern"
+  ]
+ },
+ "sobreposicoes_toleradas": [
+  {
+   "a": "casa",
+   "b": "galinheiro",
+   "area_max_px2": 160,
+   "motivo": "o canto oeste do galinheiro encosta no beiral leste da casa (arte original aprovada); as posições de construções não mudam porque interiores, saves e rotas dependem delas. Pendência: afastar o galinheiro numa migração de layout com migração de save"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ const AnimalScript = preload("res://scripts/animal.gd")
 const Estacoes = preload("res://scripts/estacoes.gd")
 const Prefs = preload("res://scripts/prefs.gd")
 const AguaViva = preload("res://scripts/agua_viva.gd")
+const Layout = preload("res://scripts/sim/layout_m15.gd")
 const FaunaRegional = preload("res://scripts/sim/fauna_regional.gd")
 const Visitante = preload("res://scripts/visitante.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
@@ -143,6 +144,7 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	data = parsed
+	Layout.apply(data)        # M15: clareiras do pomar e do pasto (layout em dados versionados)
 	ground = Node2D.new()
 	ground.name = "Terrain"
 	ground.z_index = -2
@@ -1809,6 +1811,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
 		ok=await Capture.run_agua(self,folder)
+	elif "--planta" in OS.get_cmdline_user_args():
+		ok=await Capture.run_planta(self,folder)
 	elif "--gelo" in OS.get_cmdline_user_args():
 		ok=await Capture.run_gelo(self,folder)
 	elif "--mapicons" in OS.get_cmdline_user_args():

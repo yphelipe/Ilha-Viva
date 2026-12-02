@@ -1042,3 +1042,30 @@ static func run_gelo(world: Node2D,folder: String) -> bool:
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true
+
+## M15 planta geral e áreas: vista ampla da propriedade inteira (zoom que cobre o mapa) para auditar layout, circulação e distribuição.
+## Run: -- --campaign --planta --capture-dir=<dir>
+static func run_planta(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	_pause(world,true)
+	_set_time(world,11.0*60.0)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	world.hero.set_physics_process(false)
+	var vs: Vector2=world.get_viewport().get_visible_rect().size
+	var zfit: float=minf(vs.x/1536.0,vs.y/784.0)
+	for shot in [["geral",zfit],["quintal",zfit*2.0]]:
+		cam.zoom=Vector2(float(shot[1]),float(shot[1]))
+		world.hero.position=Vector2(768,392) if shot[0]=="geral" else Vector2(870,420)
+		cam.limit_left=-10000
+		cam.limit_top=-10000
+		cam.limit_right=10000
+		cam.limit_bottom=10000
+		_place(world,world.hero.position)
+		for i in range(10):
+			await world.get_tree().process_frame
+		if not await save_view(world,folder+"/planta_%s.png" % shot[0]):
+			return false
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true

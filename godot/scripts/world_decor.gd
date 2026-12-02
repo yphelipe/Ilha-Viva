@@ -3,6 +3,7 @@ extends RefCounted
 ## night lights and directional tree shadows. Presentation only; placement is a
 ## deterministic function of the map (same seed -> same meadow), validated against
 ## buildings, garden, river, trees and the painted ground (grass pixels only).
+const Layout=preload("res://scripts/sim/layout_m15.gd")
 const Climate=preload("res://scripts/sim/climate.gd")
 const SEED=4801
 var vale
@@ -103,6 +104,8 @@ func _scatter() -> void:
 			var margin=8.0 if kind=="tuft" or kind=="flower" else 16.0
 			if not _free(p,margin):
 				continue
+			if not _zone_allows(kind,p,_h(idx,6)):
+				continue
 			if kind=="fern":
 				# ferns grow in tree shade: near a canopy
 				var near=false
@@ -120,6 +123,26 @@ func _scatter() -> void:
 			items.append({"node":node,"kind":kind,"v":v,"r":_h(idx,5)})
 			got+=1
 		placed[kind]=got
+
+## M15 regras de vegetação por zona do layout: flores no pasto e no pomar (poucas nas bordas), nada de flor/arbusto/samambaia na horta e no pátio, arbusto/samambaia/pedra só na mata ou em borda de pasto.
+func _zone_allows(kind: String,p: Vector2,r: float) -> bool:
+	var z: String=Layout.zone_of(p)
+	match kind:
+		"flower":
+			if z=="horta" or z=="patio":
+				return false
+			if z=="pasto" or z=="pomar":
+				return true
+			return r<(0.18 if z=="quintal" else 0.42)
+		"tuft":
+			return z!="horta"
+		"bush":
+			return z=="mata" or (z=="pasto" and r<0.2)
+		"fern":
+			return z=="mata"
+		"rock":
+			return z=="mata" or (z=="pasto" and r<0.3)
+	return true
 
 func _creek() -> void:
 	var reeds=0
@@ -262,8 +285,15 @@ func _objects() -> void:
 		["crate",Vector2(1150,396),Vector2(14,6)],["scarecrow",Vector2(1010,596),Vector2(6,4)],["wheelbarrow",Vector2(722,452),Vector2(18,6)],
 		["tool_rack",Vector2(1196,336),Vector2(18,5)],["log",Vector2(420,300),Vector2.ZERO],["log",Vector2(1300,540),Vector2.ZERO],
 		["woodpile",Vector2(690,395),Vector2(20,6)],["haybale",Vector2(1120,335),Vector2(18,6)]]
+	var lay: Dictionary=Layout.layout().get("objetos_por_funcao",{})
+	var used_log: bool=false
 	for s in specs:
-		var p=_spot(s[1],10.0)
+		var want: Vector2=s[1]
+		if lay.has(s[0]) and not (s[0]=="log" and used_log):
+			want=Vector2(float(lay[s[0]].perto[0]),float(lay[s[0]].perto[1]))      # M15: objeto perto da sua atividade
+			if s[0]=="log":
+				used_log=true
+		var p=_spot(want,10.0)
 		if p==Vector2.INF:
 			placed["skipped_"+s[0]]=1
 			continue
