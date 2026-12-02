@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1609.0,
- "balance_verified_at": "2026-12-02T20:15:34.120751+00:00",
+ "balance_verified": 1600.0,
+ "balance_verified_at": "2026-12-02T20:21:59.579030+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6434,7 +6434,7 @@
    "phase": "lot4",
    "category": "fauna",
    "estimate": 3,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/create-character-v3",
    "note": "M15 opossum personagem v3",
    "balance_before": 1609.0,
@@ -6447,7 +6447,123 @@
     "status",
     "enhanced_prompt",
     "enhance_usage"
-   ]
+   ],
+   "actual": 2.0,
+   "balance_after": 1607.0
+  },
+  {
+   "id": "m15_fauna_opossum_walk_south-east_south-west_north-east_c462a6",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 opossum walk ['south-east', 'south-west', 'north-east']",
+   "balance_before": 1607.0,
+   "created": "2026-12-02T20:16:58.927936+00:00",
+   "job_id": "d4045eff-412a-4fea-a381-792e354d79ac+204ba2db-38fb-4faa-a459-ac1137db972d+c64c0852-40af-4474-8375-bdcd7183ba0d",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1604.0
+  },
+  {
+   "id": "m15_fauna_opossum_forage_south-east_c462a6",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 opossum forage ['south-east']",
+   "balance_before": 1604.0,
+   "created": "2026-12-02T20:18:07.964830+00:00",
+   "job_id": "bc2950f2-bbed-471d-a563-0370a7799c11",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1603.0
+  },
+  {
+   "id": "m15_fauna_opossum_rest_south-east_c462a6",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 opossum rest ['south-east']",
+   "balance_before": 1603.0,
+   "created": "2026-12-02T20:19:10.993944+00:00",
+   "job_id": "bc6f80a8-9490-4a75-b3e0-7df1d028d50d",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1602.0
+  },
+  {
+   "id": "m15_fauna_hummingbird_char32_s1501",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "M15 hummingbird personagem v3",
+   "balance_before": 1602.0,
+   "created": "2026-12-02T20:20:19.216845+00:00",
+   "job_id": "04679d21-9c13-47ba-98af-3212b31ba57e",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1600.0
+  },
+  {
+   "id": "m15_fauna_hummingbird_fly_south-east_south-west_north-east_ab4bcc",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 hummingbird fly ['south-east', 'south-west', 'north-east']",
+   "balance_before": 1600.0,
+   "created": "2026-12-02T20:21:59.579030+00:00",
+   "job_id": "f5aece94-7297-4d9d-b6c2-970c809e70e8+d5c0cc5a-e469-45fd-8298-9a7b74ec7dfa+498a3821-08e9-41e5-a1ca-9a5465c3dfec",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1597.0
   }
  ],
  "lot2_authorized": true,

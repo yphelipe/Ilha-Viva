@@ -48,6 +48,8 @@ for i, s in A.items():
         st, onde = "integrado", INTEG["ui"] + (" (ovo: arte provisória a refazer)" if i == "ovo" else "")
     elif s["cat"] == "flora" and exists:
         st, onde = "integrado", "flora sazonal (M14, 10 espécies)"
+    elif s["cat"] == "fauna" and i in ("opossum", "hummingbird"):
+        st, onde = "rejeitado", {"opossum": "silhueta ilegível a 21 px; refazer", "hummingbird": "7 px ilegíveis; refazer com canvas dedicado"}[i]
     elif s["cat"] == "fauna":
         d = ROOT / f"godot/art_pixellab/m15/fauna/{i}"
         at = ROOT / f"godot/data/fauna_m15/{i}/atlas.json"

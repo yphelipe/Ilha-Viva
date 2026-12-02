@@ -1,9 +1,9 @@
 # Orçamento PixelLab conciliado | CP-65 (M15)
-Saldo real verificado no ledger: **1612** (1.748 no início do M15). Reserva de 300 intacta; lote antigo de 400 fechado; o lote de 260 do M15 substitui a proposta antiga (sem duplicar) e soma só as 28 sobras anteriores. Sublotes 80/100/80 liberados por gate (`lot4_gate` no ledger).
+Saldo real verificado no ledger: **1600** (1.748 no início do M15). Reserva de 300 intacta; lote antigo de 400 fechado; o lote de 260 do M15 substitui a proposta antiga (sem duplicar) e soma só as 28 sobras anteriores. Sublotes 80/100/80 liberados por gate (`lot4_gate` no ledger).
 
 | Autorização | Teto | Gasto (inclui falhas cobradas) | Restante |
 |---|---:|---:|---:|
-| Fauna e animações (lot4 75) | 75 | 20 | 55 |
+| Fauna e animações (lot4 75) | 75 | 32 | 43 |
 | Paisagem e vegetação (lot4 55) | 55 | 22 | 33 |
 | Construções + interiores + equipamentos (lot4 grupo 40) | 40 | 27 | 13 |
 | Moradores (lot4 30) | 30 | 0 | 30 |
@@ -15,5 +15,5 @@ Saldo real verificado no ledger: **1612** (1.748 no início do M15). Reserva de 
 | Sobra: moradores (lot3, de 5) | 5 | 0 | 5 |
 | Sobra: ações (lot3, de 1) | 1 | 0 | 1 |
 
-Total gasto no M15 (lot4 + sobras): **149** de 288 autorizados. Falhas cobradas registradas: m15_equip_lampiao_a, m15_equip_tronco_caido_a, m15_flora_gelo_borda_a.
+Total gasto no M15 (lot4 + sobras): **161** de 288 autorizados. Falhas cobradas registradas: m15_equip_lampiao_a, m15_equip_tronco_caido_a, m15_flora_gelo_borda_a.
 Observação: o teto por fase vem do guard `tools/pixellab_budget_m06.mjs` (auditável offline); a conciliação por categoria acima usa o ledger. Arte rejeitada ou não integrada não conta como conteúdo concluído (ver INVENTARIO_ATIVOS_M15).

@@ -769,8 +769,8 @@
    "eixo": "max",
    "m": 0.0,
    "exag": 1.0,
-   "motivo": "placa do título: 200 px de largura em espaço de interface (fora da régua de mundo)",
-   "alvo_px": 200,
+   "motivo": "placa do título: 118 px de largura em espaço de interface (a arte gerada ocupa 118 px do canvas; mostrada em múltiplo inteiro pelo código, fora da régua de mundo)",
+   "alvo_px": 118,
    "canvas": [
     212,
     84

@@ -17,9 +17,6 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | pedra_grande | vegetacao | 31 | candidato | REJEITADA: fundo translúcido azul no sprite (defeito do gerador); retirada da cena | m15_flora_pedra_grande_a |
 | pedra_rio | vegetacao | 16 | candidato | pedra com espuma | m15_flora_pedra_rio_a |
 | taboa | vegetacao | 31 | candidato | candidato; ainda não colocado | m15_flora_taboa_a |
-| deer | fauna | 35 | em produção | fauna regional (fichas e modelo prontos) | m15_fauna_deer_char40_s1501 |
-| raccoon | fauna | 22 | em produção | fauna regional (fichas e modelo prontos) | m15_fauna_raccoon_char32_s1501 |
-| turkey | fauna | 25 | em produção | fauna regional (fichas e modelo prontos) | m15_fauna_turkey_char32_s1501 |
 | abrigo_pasto | construcao | 103 | integrado | pasto leste (colisão por pegada) | m15_build_abrigo_pasto_a |
 | poco_pedra | construcao | 27 | integrado | pátio (colisão por pegada) | m15_build_poco_pedra_a |
 | alface_1 | cultivo | 8 | integrado | canteiros por espécie e estágio | m15_flora_alface_1_a |
@@ -46,6 +43,9 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | rack_ferramentas | equipamento | 31 | integrado | mundo (world_art: balde, regador, caixote, barril, espantalho, carrinho, rack, lampião, tronco; lenha e feno no quintal/celeiro/depósito) | m15_equip_rack_ferramentas_a |
 | regador | equipamento | 11 | integrado | mundo (world_art: balde, regador, caixote, barril, espantalho, carrinho, rack, lampião, tronco; lenha e feno no quintal/celeiro/depósito) | m15_equip_regador_a |
 | tronco_caido | equipamento | 41 | integrado | mundo (world_art: balde, regador, caixote, barril, espantalho, carrinho, rack, lampião, tronco; lenha e feno no quintal/celeiro/depósito) | m15_equip_tronco_caido_b |
+| deer | fauna | 35 | integrado | visitante da fauna regional (andar, forragear, descansar; população e presença no modelo) | m15_fauna_deer_char40_s1501 |
+| raccoon | fauna | 22 | integrado | visitante da fauna regional (andar, forragear, descansar; população e presença no modelo) | m15_fauna_raccoon_char32_s1501 |
+| turkey | fauna | 25 | integrado | visitante da fauna regional (andar, forragear, descansar; população e presença no modelo) | m15_fauna_turkey_char32_s1501 |
 | armario_louca | interior | 39 | integrado | interior da casa | m15_interior_armario_louca_a |
 | bancada_cozinha | interior | 37 | integrado | interior da casa | m15_interior_bancada_cozinha_a |
 | cadeira | interior | 20 | integrado | interior da casa (2) | m15_interior_cadeira_a |
@@ -67,7 +67,7 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | moldura_painel | ui | 96 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_moldura_painel_a |
 | ovo | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) (ovo: arte provisória a refazer) | m15_ui_ovo_a |
 | peixe | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_peixe_a |
-| placa_titulo | ui | 200 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_placa_titulo_a |
+| placa_titulo | ui | 118 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_placa_titulo_a |
 | queijo | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_queijo_a |
 | saco_grao | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_saco_grao_a |
 | semente | ui | 24 | integrado | ícones de inventário/comércio/diário (data/ui_icons) | m15_ui_semente_a |
@@ -83,11 +83,9 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | salgueiro | vegetacao | 144 | integrado | margem do córrego | m15_flora_salgueiro_a |
 | vitoria_regia | vegetacao | 25 | integrado | remansos do córrego (água viva) | m15_flora_vitoria_regia_a |
 | frog | fauna | 7 | pendente |  |  |
-| hummingbird | fauna | 7 | pendente |  |  |
-| opossum | fauna | 20 | pendente |  |  |
 | trout | fauna | 12 | pendente |  |  |
-| turtle | fauna | 12 | pendente |  |  |
-| wood_duck | fauna | 15 | pendente |  |  |
+| turtle | fauna | 12 | pendente | sem habitat na região inicial |  |
+| wood_duck | fauna | 15 | pendente | sem habitat na região inicial |  |
 | abobora | flora | 17 | pendente |  | ledger lot2 (M14) |
 | aster | flora | 17 | pendente |  | ledger lot2 (M14) |
 | campanula | flora | 9 | pendente |  | ledger lot2 (M14) |
@@ -98,5 +96,7 @@ Origem de TODA arte definitiva: PixelLab (ids do ledger `godot/design/pixellab_l
 | margarida | flora | 10 | pendente |  | ledger lot2 (M14) |
 | papoula | flora | 14 | pendente |  | ledger lot2 (M14) |
 | tulipa | flora | 12 | pendente |  | ledger lot2 (M14) |
+| hummingbird | fauna | 7 | rejeitado | 7 px ilegíveis; refazer com canvas dedicado | m15_fauna_hummingbird_char32_s1501 |
+| opossum | fauna | 20 | rejeitado | silhueta ilegível a 21 px; refazer | m15_fauna_opossum_char32_s1501 |
 
-Resumo: candidato 14, em produção 3, integrado 62, pendente 16
+Resumo: candidato 14, integrado 65, pendente 14, rejeitado 2

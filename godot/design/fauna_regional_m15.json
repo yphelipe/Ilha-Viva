@@ -75,8 +75,8 @@
    "fonte": "NPS Great Smoky Mountains mamíferos; ecologia do cervo-de-cauda-branca",
    "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
    "território_km2": 1.0,
-   "estado_arte": "em_geracao",
-   "estado_integracao": "modelo_pronto"
+   "estado_arte": "integrada (cervo: andar, pastar, deitar)",
+   "estado_integracao": "visitante integrado"
   },
   "raccoon": {
    "nome": "Guaxinim",
@@ -146,8 +146,8 @@
    "predadores": "coiote, lince",
    "fonte": "NPS Great Smoky Mountains mamíferos",
    "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
-   "estado_arte": "em_geracao",
-   "estado_integracao": "modelo_pronto"
+   "estado_arte": "integrada (andar, forragear, descansar)",
+   "estado_integracao": "visitante integrado"
   },
   "opossum": {
    "nome": "Gambá-da-virgínia",
@@ -224,7 +224,7 @@
    "predadores": "coiote, corujas",
    "fonte": "NPS Great Smoky Mountains mamíferos",
    "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
-   "estado_arte": "em_geracao",
+   "estado_arte": "rejeitada_qualidade (gerada, 7 gerações; refazer)",
    "estado_integracao": "modelo_pronto"
   },
   "turkey": {
@@ -300,8 +300,8 @@
    "predadores": "raposa, coiote, lince, corujas (ovos/pintos)",
    "fonte": "Cornell Lab All About Birds – Wild Turkey",
    "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
-   "estado_arte": "em_geracao",
-   "estado_integracao": "modelo_pronto"
+   "estado_arte": "integrada (andar, bicar, descansar)",
+   "estado_integracao": "visitante integrado"
   },
   "wood_duck": {
    "nome": "Pato-carolino",
@@ -670,7 +670,7 @@
    "predadores": "gaviões, mantídeos",
    "fonte": "Cornell Lab All About Birds – Ruby-throated Hummingbird",
    "incerteza": "parâmetros de jogo calibrados em ordem de grandeza a partir de fontes públicas; não medidos em campo",
-   "estado_arte": "em_geracao",
+   "estado_arte": "rejeitada_tamanho (gerada, 6 gerações; refazer com canvas dedicado)",
    "estado_integracao": "modelo_pronto"
   },
   "trout": {

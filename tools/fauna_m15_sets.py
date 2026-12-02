@@ -76,8 +76,12 @@ def build(sp):
     atlas["size_px"] = [round((cb[2] - cb[0]) * k), round((cb[3] - cb[1]) * k)]
     (od / "atlas.json").write_text(json.dumps(atlas, indent=1))
     return atlas
+REJEITADAS = {"opossum": "silhueta ilegível a 21 px (parece roedor genérico); regenerar com canvas e descrição melhores antes de integrar",
+              "hummingbird": "7 px ilegíveis (corpo minúsculo gerado em canvas de 32 px, k=0,21); precisa de geração dedicada com canvas ~ alvo e fundo de contraste"}
 if __name__ == "__main__":
-    only = sys.argv[1:] or list(MOVE)
+    only = [x for x in (sys.argv[1:] or list(MOVE)) if x not in REJEITADAS]
+    for x, why in REJEITADAS.items():
+        print("rejeitada:", x, "-", why)
     for sp in only:
         a = build(sp)
         print(sp, "sem quadros" if a is None else f"k={a['k']} tamanho={a['size_px']} ações={list(a['acts'])}")
