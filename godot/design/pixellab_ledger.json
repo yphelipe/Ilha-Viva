@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1646.0,
- "balance_verified_at": "2026-12-02T19:50:06.771097+00:00",
+ "balance_verified": 1640.0,
+ "balance_verified_at": "2026-12-02T19:54:45.295547+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6017,6 +6017,104 @@
    ],
    "actual": 1.0,
    "balance_after": 1646.0
+  },
+  {
+   "id": "m15_fauna_turkey_walk_south-east_south-west_north-east_4f74b0",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 turkey walk ['south-east', 'south-west', 'north-east']",
+   "balance_before": 1646.0,
+   "created": "2026-12-02T19:50:45.619719+00:00",
+   "job_id": "82a23b1a-3b7a-4d41-9686-e6029f37e2ed+3cb725c7-d4b2-4600-bdc3-cdc9b46e6bf9+57cb1f01-67f2-41ab-b34b-9532ea264d0d",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1643.0
+  },
+  {
+   "id": "m15_fauna_turkey_rest_south-east_4f74b0",
+   "phase": "lot4",
+   "category": "fauna",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M15 turkey rest ['south-east']",
+   "balance_before": 1643.0,
+   "created": "2026-12-02T19:51:56.510179+00:00",
+   "job_id": "4d76f779-b51c-4634-b445-4cc72af0c504",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1642.0
+  },
+  {
+   "id": "m15_flora_gelo_liso_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora gelo_liso",
+   "balance_before": 1642.0,
+   "created": "2026-12-02T19:52:48.612674+00:00",
+   "job_id": "m15_flora_gelo_liso_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1641.0
+  },
+  {
+   "id": "m15_flora_gelo_borda_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora gelo_borda",
+   "balance_before": 1641.0,
+   "created": "2026-12-02T19:53:22.571470+00:00",
+   "job_id": "m15_flora_gelo_borda_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1640.0,
+   "error": "conexão reiniciada (Errno 104) durante a chamada síncrona; imagem não recebida; custo medido pelo saldo"
+  },
+  {
+   "id": "m15_flora_gelo_borda_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "reserved",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora gelo_borda",
+   "balance_before": 1640.0,
+   "created": "2026-12-02T19:54:45.295547+00:00"
   }
  ],
  "lot2_authorized": true,

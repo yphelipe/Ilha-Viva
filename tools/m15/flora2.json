@@ -19,7 +19,8 @@
   "outline": "lineless",
   "seed": 1991,
   "w": 32,
-  "h": 32
+  "h": 32,
+  "tent": "b"
  },
  {
   "name": "geada_capim",
