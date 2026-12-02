@@ -19,7 +19,8 @@ func setup(v,cs) -> void:
 	vale=v
 	camps=cs
 	visible=false
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	preload("res://scripts/ui_layout.gd").center_design(self)       # M16: painel de 640x360 centralizado no viewport largo (paisagem 19,5:9)
+	get_viewport().size_changed.connect(func(): preload("res://scripts/ui_layout.gd").center_design(self))
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	var bg=Kit.panel()
 	bg.position=Vector2(14,10)

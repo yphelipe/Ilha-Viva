@@ -10,6 +10,7 @@ const Estacoes = preload("res://scripts/estacoes.gd")
 const Prefs = preload("res://scripts/prefs.gd")
 const AguaViva = preload("res://scripts/agua_viva.gd")
 const Layout = preload("res://scripts/sim/layout_m15.gd")
+const UiLayout = preload("res://scripts/ui_layout.gd")
 const FaunaRegional = preload("res://scripts/sim/fauna_regional.gd")
 const Visitante = preload("res://scripts/visitante.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
@@ -71,6 +72,7 @@ var selected_plot: int = -1
 var autosave_day: int = -1
 var touch: Control
 var hud_labels: Array=[]
+var hud_bar: Control
 var agua_viva: Node2D
 var visit_day: int=-1
 var visit_plan: Array=[]
@@ -1123,6 +1125,7 @@ func _build_ui() -> void:
 	var bar=HBoxContainer.new()
 	bar.position=Vector2(436,6)
 	ui.add_child(bar)
+	hud_bar=bar
 	speed_button=_button(bar,"1×",_toggle_speed)
 	_button(bar,"Salvar",_save)
 	_button(bar,"Carregar",_load)
@@ -1131,6 +1134,21 @@ func _build_ui() -> void:
 	money_label=_label(ui,Vector2(436,76),12)
 	money_label.visible=false
 	hint_label=_label(ui,Vector2(10,86),11)
+	layout_hud()
+	get_viewport().size_changed.connect(layout_hud)
+
+## M16: HUD ancorado nos dois lados do viewport horizontal e dentro da área segura (recorte da câmera frontal).
+func layout_hud() -> void:
+	if status==null or hud_bar==null:
+		return
+	var dx: float=UiLayout.extra(self)
+	var ins: Vector2=UiLayout.safe_insets(self)
+	for l in [status,info,hint_label]:
+		l.position.x=10.0+ins.x
+	for l in [stock_label,money_label]:
+		l.position.x=436.0+dx-ins.y
+	hud_bar.position.x=436.0+dx-ins.y
+	message.position.x=120.0+dx*0.5
 
 func _label(parent: Node,pos: Vector2,size: int) -> Label:
 	var l=Label.new()

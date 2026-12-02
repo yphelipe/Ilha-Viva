@@ -41,9 +41,10 @@ static func layout(s: Vector2) -> Dictionary:
 	var k: float=control_scale()
 	var m: float=18.0*k+30.0*k          # margem do centro à borda
 	var left: bool=bool(_load().canhoto)
-	var stick: Vector2=Vector2(m+14.0*k,s.y-m-14.0*k)
-	var run: Vector2=Vector2(s.x-m-6.0*k,s.y-m-4.0*k)
-	var act: Vector2=Vector2(s.x-m-6.0*k,s.y-m-4.0*k-76.0*k)
+	var ins: Vector2=preload("res://scripts/ui_layout.gd").safe_insets(null)      # M16: recorte/câmera frontal em paisagem
+	var stick: Vector2=Vector2(m+14.0*k+ins.x,s.y-m-14.0*k)
+	var run: Vector2=Vector2(s.x-m-6.0*k-ins.y,s.y-m-4.0*k)
+	var act: Vector2=Vector2(s.x-m-6.0*k-ins.y,s.y-m-4.0*k-76.0*k)
 	if left:
 		stick.x=s.x-stick.x
 		run.x=s.x-run.x
