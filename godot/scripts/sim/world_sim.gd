@@ -7,6 +7,7 @@ const Climate=preload("res://scripts/sim/climate.gd")
 const Farm=preload("res://scripts/sim/farm.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Aquatic=preload("res://scripts/aquatic.gd")
+const Gelo=preload("res://scripts/sim/gelo.gd")
 const Ecology=preload("res://scripts/sim/ecology.gd")
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const Progress=preload("res://scripts/sim/progress.gd")
@@ -61,7 +62,7 @@ static func tree_positions(sprites: Array) -> Array:
 static func _climate(world: Dictionary,seed: int,rain: float,temp: float) -> Dictionary:
 	var c=Climate.weather(int(world.day),seed)
 	c.rainMm*=rain
-	c.tempC+=temp
+	c.tempC+=temp+Climate.cold_snap(int(world.day),seed)      # M15: ondas de frio persistentes no inverno (base do gelo)
 	return c
 
 func setup(s: Dictionary) -> void:
@@ -134,11 +135,19 @@ func end_day() -> Array:
 	if state.farm.has("campaign") and state.has("moradores"):
 		Oport.daily(state,day())
 	SoloVivo.after_step(state.farm)              # runoff on slopes moves litter downslope (C and N conserved)
-	var aq=Aquatic.step(state.aquatic,next.world.last.climate,int(next.world.day))
+	# M15: gelo (graus-dia) usa o ar, a temperatura da água e a neve do dia anterior; a cobertura reduz a troca de gás deste passo
+	var aq=Aquatic.step(state.aquatic,next.world.last.climate,int(next.world.day),{"gas_by_reach":Gelo.gas_mults(state)})
 	if aq.is_empty() or not Aquatic.validate(aq):
 		push_error("Tick aquático rejeitado")
 	else:
 		state.aquatic=aq
+		var wts: Array=[]
+		for rr in aq.reaches:
+			wts.append(float(rr.temp))
+		var snow_sum: float=0.0
+		for cell in state.farm.world.cells:
+			snow_sum+=float(cell.soil.snow)
+		Gelo.daily(state,float(next.world.last.climate.tempC),wts,snow_sum/maxf(1.0,float(state.farm.world.cells.size())),float(next.world.last.climate.rainMm))
 		if state.farm.has("campaign"):
 			Campaign.fish_daily(state)      # fish take their body matter from the water's detritus (and return it on death)
 	events=r.events

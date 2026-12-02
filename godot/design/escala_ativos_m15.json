@@ -399,10 +399,10 @@
   "macieira": {
    "cat": "vegetacao",
    "eixo": "h",
-   "m": 4.5,
+   "m": 3.8,
    "exag": 1.0,
    "motivo": "",
-   "alvo_px": 93
+   "alvo_px": 78
   },
   "salgueiro": {
    "cat": "vegetacao",
@@ -723,6 +723,46 @@
    "exag": 1.0,
    "motivo": "ícone de interface: 24 px fixos, fora da régua de mundo",
    "alvo_px": 24
+  },
+  "gelo_liso": {
+   "cat": "vegetacao",
+   "eixo": "w",
+   "m": 1.55,
+   "exag": 1.0,
+   "motivo": "textura de piso de 32 px (1 px de arte = 1 px de mundo)",
+   "alvo_px": 32
+  },
+  "gelo_borda": {
+   "cat": "vegetacao",
+   "eixo": "w",
+   "m": 1.55,
+   "exag": 1.0,
+   "motivo": "textura de borda de gelo de 32 px",
+   "alvo_px": 32
+  },
+  "geada_capim": {
+   "cat": "vegetacao",
+   "eixo": "h",
+   "m": 0.3,
+   "exag": 1.6,
+   "motivo": "tufo pequeno (<0,5 m): legibilidade 1,6x",
+   "alvo_px": 10
+  },
+  "folhas_acumuladas": {
+   "cat": "vegetacao",
+   "eixo": "w",
+   "m": 1.0,
+   "exag": 1.0,
+   "motivo": "",
+   "alvo_px": 21
+  },
+  "pedra_rio": {
+   "cat": "vegetacao",
+   "eixo": "w",
+   "m": 0.8,
+   "exag": 1.0,
+   "motivo": "",
+   "alvo_px": 16
   }
  }
 }

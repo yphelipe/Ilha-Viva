@@ -1,0 +1,57 @@
+[
+ {
+  "name": "gelo_liso",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "seamless top-down frozen ice surface texture, pale blue and white with thin cracks and tiny frozen bubbles, flat tileable pattern filling the whole square, no border",
+  "view": "high top-down",
+  "outline": "lineless",
+  "seed": 1990,
+  "w": 32,
+  "h": 32
+ },
+ {
+  "name": "gelo_borda",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "top-down frozen pond ice edge texture, thin white-blue ice sheet with frosty irregular border and snow dust, flat pattern filling the square",
+  "view": "high top-down",
+  "outline": "lineless",
+  "seed": 1991,
+  "w": 32,
+  "h": 32
+ },
+ {
+  "name": "geada_capim",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "small grass tuft covered in white hoarfrost with icy blades, winter, isolated single object with no ground slab, naturalistic detailed pixel art, soft natural colors",
+  "view": "high top-down",
+  "outline": "selective outline",
+  "seed": 1992,
+  "w": 32,
+  "h": 32
+ },
+ {
+  "name": "folhas_acumuladas",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "loose patch of accumulated fallen autumn leaves in browns, oranges and reds on the ground, isolated single object with no ground slab, naturalistic detailed pixel art, soft natural colors",
+  "view": "high top-down",
+  "outline": "selective outline",
+  "seed": 1993,
+  "w": 32,
+  "h": 32
+ },
+ {
+  "name": "pedra_rio",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "smooth wet river stone with a little white foam splash around it, isolated single object with no ground slab, naturalistic detailed pixel art, soft natural colors",
+  "view": "high top-down",
+  "outline": "selective outline",
+  "seed": 1994,
+  "w": 32,
+  "h": 32
+ }
+]

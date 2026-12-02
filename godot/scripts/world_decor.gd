@@ -81,6 +81,7 @@ func setup(v) -> void:
 	_scatter()
 	_creek()
 	_objects()
+	_extras_m15()
 	_lights()
 	_tree_shadows()
 
@@ -168,12 +169,62 @@ const FLOWER_DENSITY=[1.0,0.55,0.22,0.07]
 func _flower_on(season: int,it: Dictionary) -> bool:
 	return float(it.get("r",0.0))<FLOWER_DENSITY[clampi(season,0,3)]
 
+## M15: árvores, arbustos com frutos, gramíneas e raízes novos (PixelLab) em habitats coerentes: pomar perto da casa, nogueira em clareira, salgueiro na margem do córrego,
+## árvore morta na borda, amoreiras e arbustos de baga na cerca viva, capim alto no pasto. Posições por semente (determinístico), livres de colisão; copas com tronco sólido.
+const EXTRAS=[
+	["macieira",Vector2(1195,545),true],["macieira",Vector2(1262,505),true],["nogueira",Vector2(1190,255),true],["arvore_morta",Vector2(1330,640),true],
+	["amoreira",Vector2(640,560),false],["amoreira",Vector2(1010,250),false],["arbusto_baga",Vector2(1255,470),false],["arbusto_baga",Vector2(585,310),false],
+	["capim_alto",Vector2(1040,520),false],["capim_alto",Vector2(1130,610),false],["capim_alto",Vector2(1210,330),false],["capim_alto",Vector2(740,610),false],
+	["capim_ralo",Vector2(910,520),false],["capim_ralo",Vector2(840,590),false],["raizes",Vector2(1180,262),false],["pedra_grande",Vector2(1285,380),true],
+]
+func _extras_m15() -> void:
+	var made: int=0
+	for e in EXTRAS:
+		var id: String=str(e[0])
+		var nm: String="x_%s_0" % id if man.sprites.has("x_%s_0" % id) else "x_%s" % id
+		if not man.sprites.has(nm):
+			continue
+		var tall: bool=bool(e[2])
+		var p: Vector2=_spot(e[1],14.0 if tall else 8.0)
+		if p==Vector2.INF:
+			placed["skipped_x_"+id]=int(placed.get("skipped_x_"+id,0))+1
+			continue
+		var node=_sprite(vale.actors,nm,p.round())
+		if tall:
+			_solid_box(p+Vector2(0,-3),Vector2(10 if id!="pedra_grande" else 18,5))
+		items.append({"node":node,"kind":"x","id":id,"v":0})
+		made+=1
+	# salgueiro na margem do córrego (trecho de remanso), de frente para a água
+	if man.sprites.has("x_salgueiro_0"):
+		var pts: Array=vale.data["river_polys"][0]
+		var q=pts[int(pts.size()*0.62)]
+		var wp: Vector2=_spot(Vector2(q[0]+26.0,q[1]),14.0)
+		if wp!=Vector2.INF:
+			var wn=_sprite(vale.actors,"x_salgueiro_0",wp.round())
+			_solid_box(wp+Vector2(0,-3),Vector2(10,5))
+			items.append({"node":wn,"kind":"x","id":"salgueiro","v":0})
+			made+=1
+	placed["x_m15"]=made
+
+func _x_name(id: String,season: int) -> String:
+	var seasonal: String="x_%s_%d" % [id,season]
+	return seasonal if man.sprites.has(seasonal) else "x_%s" % id
+
 func set_season(season: int) -> void:
 	for it in items:
 		var kind: String=it.kind
 		if kind=="rock" or kind=="rockfix":
 			continue
 		var sp: Sprite2D=it.node.get_child(0)
+		if kind=="x":
+			var xn: String=_x_name(str(it.id),season)
+			var xa: Array=man.sprites[xn].anchor
+			sp.texture=tex(xn)
+			sp.position=Vector2(-float(xa[0]),-float(xa[1]))
+			# capim alto só no verão e no outono; ralo sempre; frutos aparecem nas estações quentes pela própria arte
+			if str(it.id)=="capim_alto":
+				it.node.visible=season==1 or season==2
+			continue
 		if kind=="flower":
 			it.node.visible=_flower_on(season,it)
 			if it.node.visible:

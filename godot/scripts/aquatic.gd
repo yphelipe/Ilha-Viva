@@ -50,7 +50,10 @@ static func step(a: Dictionary,cl: Dictionary,day: int,forcing: Dictionary={}) -
 	l.oxygenIn+=incoming.oxygen
 	l.carbonIn+=organic
 	l.nitrogenIn+=incoming.detN+incoming.minN
+	var gas_by: Array=forcing.get("gas_by_reach",[])
+	var ri: int=-1
 	for s in n.reaches:
+		ri+=1
 		var old_water: float=s.water
 		for k in KEYS:
 			s[k]+=incoming[k]
@@ -81,7 +84,8 @@ static func step(a: Dictionary,cl: Dictionary,day: int,forcing: Dictionary={}) -
 			s.oxygen=maxf(0,s.oxygen-decay*2670)
 			l.respC+=decay
 			l.respO+=decay*2670
-			var exchange: float=(saturation(s.temp)*s.water/1000-s.oxygen)*(.08 if pond else .42)
+			var gm: float=float(gas_by[ri]) if ri<gas_by.size() else 1.0     # M15: gelo cobre a superfície e reduz a troca de gás com o ar
+			var exchange: float=(saturation(s.temp)*s.water/1000-s.oxygen)*(.08 if pond else .42)*gm
 			s.oxygen+=exchange
 			l.gas+=exchange
 		else:

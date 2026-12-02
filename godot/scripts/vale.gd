@@ -8,6 +8,7 @@ const TouchScript = preload("res://scripts/touch.gd")
 const AnimalScript = preload("res://scripts/animal.gd")
 const Estacoes = preload("res://scripts/estacoes.gd")
 const Prefs = preload("res://scripts/prefs.gd")
+const AguaViva = preload("res://scripts/agua_viva.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
 const Capture = preload("res://scripts/field_capture.gd")
 const WorldSim = preload("res://scripts/sim/world_sim.gd")
@@ -67,6 +68,7 @@ var selected_plot: int = -1
 var autosave_day: int = -1
 var touch: Control
 var hud_labels: Array=[]
+var agua_viva: Node2D
 var sync_timer: float = 0.0
 var decor = null
 var camps = null
@@ -254,6 +256,10 @@ func _ready() -> void:
 	_start_world()
 	ambiente=preload("res://scripts/ambiente_vivo.gd").new()
 	add_child(ambiente)
+	agua_viva=AguaViva.new()
+	agua_viva.name="AguaViva"
+	add_child(agua_viva)
+	agua_viva.setup(self)
 	ambiente.setup(self)
 	if not smoke and not _capture_mode():
 		_setup_audio()
@@ -1734,6 +1740,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
 		ok=await Capture.run_agua(self,folder)
+	elif "--gelo" in OS.get_cmdline_user_args():
+		ok=await Capture.run_gelo(self,folder)
 	elif "--mapicons" in OS.get_cmdline_user_args():
 		ok=await Capture.run_mapicons(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():

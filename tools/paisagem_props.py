@@ -190,17 +190,41 @@ def build():
             im = load_fl(f"{cid}_{k}")
             if im is None: continue
             r, _k = ESC.fit(f"{cid}_{k}", im); put(f"cult_{cid}_{k}", r); n += 1
-    for nm, bn in (("terra_arada", ["bed_0", "bed_2"]), ("terra_umida", ["bed_1"])):
+    for nm, bn in (("terra_arada", ["bed_0", "bed_1", "bed_2"]),):
         im = load_fl(nm)
         if im is None: continue
         r, _k = ESC.fit(nm, im)
         for b in bn:
             rb = r
+            if b == "bed_1":                       # canteiro molhado: o mesmo canteiro PixelLab, escurecido e com brilho de umidade (efeito por código sobre a arte)
+                a1 = np.array(r).astype(float)
+                m1 = a1[..., 3] > 0
+                a1[m1, :3] = a1[m1, :3] * 0.68
+                hl = m1 & (np.random.default_rng(16).random(a1.shape[:2]) < 0.07)
+                a1[hl, :3] = np.minimum(255, a1[hl, :3] + 55)
+                rb = Image.fromarray(a1.astype("uint8"), "RGBA")
             if b == "bed_2":                       # geada/neve sobre o canteiro: salpicos brancos determinísticos
                 a2 = np.array(r).copy(); rng = np.random.default_rng(15)
                 m = (a2[..., 3] > 0) & (rng.random(a2.shape[:2]) < 0.45)
                 a2[m, :3] = (232, 238, 240); rb = Image.fromarray(a2, "RGBA")
             put(b, rb, [rb.width // 2, 3]); n += 1
+    # --- M15: árvores, arbustos, gramíneas e plantas de margem novos (PixelLab, grupo flora), por estação com a mesma remapagem de folhas; base de terra cortada; escala pela régua
+    X = {  # id: (fração do alto mantida, estações com variante sazonal?)
+        "nogueira": (0.95, True), "macieira": (0.84, True), "salgueiro": (0.72, True), "arvore_morta": (0.97, False),
+        "amoreira": (1.0, True), "arbusto_baga": (1.0, True), "capim_alto": (1.0, True), "capim_ralo": (1.0, True),
+        "raizes": (1.0, False), "taboa": (0.92, True), "vitoria_regia": (1.0, False), "pedra_grande": (0.9, False),
+    }
+    for fid, (keep, seas) in X.items():
+        im = load_fl(fid)
+        if im is None: continue
+        im = trim(im)
+        im = trim(im.crop((0, 0, im.width, max(8, int(im.height * keep)))))
+        im, _k = ESC.fit(fid, im)
+        if seas:
+            for st_ in range(4):
+                put(f"x_{fid}_{st_}", season(im, st_)); n += 1
+        else:
+            put(f"x_{fid}", im); n += 1
     # --- tufos, juncos, samambaia, toco (por estação)
     for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
         im = load(src)

@@ -1003,3 +1003,42 @@ static func run_mapicons(world: Node2D,folder: String) -> bool:
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true
+
+## M15 river freezing demo through the REAL chain (climate -> water temperature -> ice by degree-days -> gas exchange): a forced cold spell (env temp offset), then thaw.
+## Run: -- --campaign --gelo --capture-dir=<dir>
+static func run_gelo(world: Node2D,folder: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(folder)
+	var tree=world.get_tree()
+	_pause(world,true)
+	var cam: Camera2D=world.get_viewport().get_camera_2d()
+	var z0: Vector2=cam.zoom
+	world.hero.set_physics_process(false)
+	var Gelo=load("res://scripts/sim/gelo.gd")
+	# vá para o inverno (estação 3) antes do frio forçado
+	var guard: int=0
+	while int(world.sim.calendar().season)!=3 and guard<60:
+		_jump_days(world,10)
+		guard+=1
+	var log: Array=[]
+	var plan=[["0_antes",0,0.0],["1_dia6",6,-16.0],["2_dia12",6,-16.0],["3_dia20",8,-16.0],["4_degelo_dia4",4,9.0],["5_degelo_dia10",6,9.0]]
+	for st in plan:
+		world.sim.state["env"]={"rain":1.0,"temp":float(st[2])}
+		if int(st[1])>0:
+			_jump_days(world,int(st[1]))
+		_pause(world,true)
+		_set_time(world,11.0*60.0)
+		world.hero.position=Vector2(470,430)
+		cam.zoom=Vector2(2.2,2.2)
+		_place(world,world.hero.position)
+		for i in range(12):
+			await tree.process_frame
+		var g: Dictionary=Gelo.ensure(world.sim.state)
+		log.append({"etapa":st[0],"remanso_cm":snapped(float(g.reaches[0].cm),0.1),"remanso_cobertura":snapped(float(g.reaches[0].cover),0.01),"corredeira_cobertura":snapped(float(g.reaches[2].cover),0.01),
+			"gas_remanso":snapped(float(Gelo.gas_mults(world.sim.state)[0]),0.01),"ar":snapped(float(world.sim.state.farm.world.last.climate.tempC),0.1)})
+		if not await save_view(world,folder+"/gelo_%s.png" % st[0]):
+			return false
+	world.sim.state["env"]={"rain":1.0,"temp":0.0}
+	FileAccess.open(folder+"/gelo_log.json",FileAccess.WRITE).store_string(JSON.stringify(log,"  "))
+	world.hero.set_physics_process(true)
+	cam.zoom=z0
+	return true

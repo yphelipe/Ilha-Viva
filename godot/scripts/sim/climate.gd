@@ -56,6 +56,25 @@ static func weather(day: int,seed: int) -> Dictionary:
 	var hours=daylight_hours(day)
 	return {"tempC":temp_c(m)+(hash01(seed,day,3)-0.5)*14.0,"light":hours/24.0,"daylightHours":hours,"rainMm":rain,"month":m}
 
+## M15: ondas de frio persistentes no inverno (dez-fev). A estação meteorológica fornece só a média mensal e o ruído diário é independente, então nunca há "frio duradouro";
+## o gelo de rios e lagos depende da DURAÇÃO do frio. Em janelas de 11 dias do inverno, com probabilidade ~0,5, ocorre uma onda de 5-9 dias de -4 a -10 °C (perfil suave).
+static func cold_snap(day: int,seed: int) -> float:
+	var doy: int=posmod(day,365)
+	var shifted: int=posmod(doy+31,365)          # 0 = 1 dez
+	if shifted>=90:
+		return 0.0
+	var year: int=int(floor(float(day)/365.0))
+	var w: int=shifted/11
+	var pos: int=shifted%11
+	if hash01(seed,year*100+w,77)>=0.5:
+		return 0.0
+	var length: int=5+int(floor(hash01(seed,year*100+w,78)*5.0))
+	var start: int=int(floor(hash01(seed,year*100+w,79)*float(11-length+1)))
+	if pos<start or pos>=start+length:
+		return 0.0
+	var amp: float=4.0+6.0*hash01(seed,year*100+w,80)
+	return -amp*sin(PI*(float(pos-start)+0.5)/float(length))
+
 static func season_index(month: int) -> int:
 	if month<2 or month==11:
 		return 3
