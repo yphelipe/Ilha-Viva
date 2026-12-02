@@ -1241,6 +1241,14 @@ func resident_service(id: String) -> void:
 	if camps!=null:
 		camps.refresh()
 
+func resident_deliver(id: String) -> void:
+	var r: Dictionary=preload("res://scripts/sim/encomendas.gd").deliver(sim.state,id,int(sim.day()),int(sim.calendar().month))
+	if r.ok and audio!=null:
+		audio.play_sfx("moeda",-3.0)
+	_say(str(r.message))
+	if camps!=null:
+		camps.refresh()
+
 func resident_commission(struct_id: String) -> void:
 	var r: Dictionary=Moradores.commission(sim.state,struct_id,resident_world())
 	if r.ok and audio!=null:

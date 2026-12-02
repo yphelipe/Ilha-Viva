@@ -5,6 +5,7 @@ extends RefCounted
 ## no omniscience. State is additive (state.moradores, created lazily; old saves migrate untouched).
 const Social=preload("res://scripts/sim/social.gd")
 const AgentAI=preload("res://scripts/sim/agent_ai.gd")
+const Encomendas=preload("res://scripts/sim/encomendas.gd")
 const PATH="res://design/moradores_m07.json"
 const DIALOGOS="res://design/dialogos_m07.json"
 const NEAR_MIN=5.0     # simulation sub-step (game minutes) near the player
@@ -354,10 +355,15 @@ static func _village_day(st: Dictionary,day: int) -> void:
 		st.log.pop_front()
 
 ## Daily bookkeeping: relations drift toward 0 when neglected, memory pruning, needs rest.
+static func _month_of(day: int) -> int:
+	return int(load("res://scripts/sim/catalogo.gd").date_of(day).mes)
+
 static func daily(state: Dictionary,day: int) -> void:
 	var st: Dictionary=ensure(state)
 	st.day=day
 	_village_day(st,day)
+	if state.has("farm"):
+		Encomendas.daily(state,day,int(_month_of(day)))
 	for id in st.res:
 		var r: Dictionary=st.res[id]
 		r.mem=r.mem.filter(func(m): return AgentAI.strength(m,float(day))>=0.05)

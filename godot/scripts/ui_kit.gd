@@ -67,7 +67,7 @@ static func heading(text: String) -> Control:
 	h.add_child(l)
 	var line=ColorRect.new()
 	line.color=Color(GOLD.r,GOLD.g,GOLD.b,0.35)
-	line.custom_minimum_size=Vector2(300,1)
+	line.custom_minimum_size=Vector2(20,1)
 	line.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	h.add_child(line)

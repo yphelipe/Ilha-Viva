@@ -153,7 +153,7 @@ static func run_campaign(world: Node2D,folder: String) -> bool:
 	_place(world,dep+Vector2(0,40))
 	if not await save_view(world,folder+"/c04_deposito_parcial.png"):
 		return false
-	for t in [["status","c05_menu_status"],["shop","c06_menu_loja"],["works","c07_menu_obras"]]:
+	for t in [["status","c05_menu_status"],["shop","c06_menu_loja"],["works","c07_menu_obras"],["village","c07c_menu_aldeia"]]:
 		_place(world,spawn)
 		world.menu.toggle(true)
 		world.menu._tab(t[0])

@@ -232,48 +232,45 @@ func _sell() -> void:
 ## Village tab: residents, their state, the services with the reason when unavailable, carpenter commissions and the vet's last guidance.
 func _village() -> void:
 	var Mor=vale.Moradores
+	var Cat=preload("res://scripts/sim/catalogo.gd")
+	var Enc=preload("res://scripts/sim/encomendas.gd")
 	var st: Dictionary=Mor.ensure(vale.sim.state)
 	var world: Dictionary=vale.resident_world()
-	_label("Aldeia do Vale do Amieiro (arte dos moradores ainda temporária). Serviços só no expediente e com o morador no lugar.")
+	var day: int=int(vale.sim.day())
+	_label("Aldeia do Vale do Amieiro. Serviços só no expediente e com o morador no lugar.")
 	for id in Mor.ids():
 		var d: Dictionary=Mor.defs().moradores[id]
 		var r: Dictionary=st.res[id]
-		_label("%s — %s: %s | amizade %d | sabe %d fatos" % [str(d.nome),str(d.profissao),vale.resident_status(id),int(r.rel_player.value),r.know.size()])
-		var why: String="" if id!="helena" else Mor.service_block(vale.sim.state,"helena",world)
-		if id!="helena":
-			why=Mor.service_block(vale.sim.state,id,world)
+		var cm: Dictionary=Cat.data().moradores.get(id,{})
+		var age: String=(", %d anos" % Cat.age(id,day)) if not cm.is_empty() else ""
+		_heading("%s — %s%s" % [str(d.nome),str(d.profissao),age])
+		_label("%s  |  amizade %d  |  conhece %d fatos" % [vale.resident_status(id),int(r.rel_player.value),r.know.size()])
 		var idd: String=id
-		var b: Button=Button.new()
-		b.text=vale.resident_service_label(id)+("" if why=="" else "  — "+why)
-		b.custom_minimum_size=Vector2(580,30)
-		b.add_theme_font_size_override("font_size",12)
-		b.focus_mode=Control.FOCUS_NONE
-		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		b.disabled=why!="" and id!="tobias"
-		b.pressed.connect(func():
-			vale.resident_service(idd)
-			_tab("village"))
+		var why: String=Mor.service_block(vale.sim.state,id,world)
 		if id!="tobias":
-			body.add_child(b)
+			_row("coin" if id=="helena" else "animal",vale.resident_service_label(id),"","","Pedir",func():
+				vale.resident_service(idd)
+				_tab("village"),why)
 		if id=="clara" and r.has("diagnostico"):
 			_label("Última orientação da Clara (dia %d): %s" % [int(r.diagnostico.dia),str(r.diagnostico.texto)])
 		if id=="tobias":
 			_label("Encomendar obra ao Tobias (você fornece a madeira; ele cobra %d e trabalha junto):" % int(Mor.SERV.tobias.preco))
 			for sid in ["galinheiro","deposito","cerca_horta"]:
 				var cb: String=Mor.commission_block(vale.sim.state,sid,world)
-				var sname: String=str(Campaign.STRUCTS[sid].name)
-				var bb: Button=Button.new()
-				bb.text="Encomendar: %s%s" % [sname,"" if cb=="" else "  — "+cb]
-				bb.custom_minimum_size=Vector2(580,30)
-				bb.add_theme_font_size_override("font_size",12)
-				bb.focus_mode=Control.FOCUS_NONE
-				bb.alignment=HORIZONTAL_ALIGNMENT_LEFT
-				bb.disabled=cb!=""
 				var sid2: String=sid
-				bb.pressed.connect(func():
+				_row("home","Obra: %s" % str(Campaign.STRUCTS[sid].name),"","","Encomendar",func():
 					vale.resident_commission(sid2)
-					_tab("village"))
-				body.add_child(bb)
+					_tab("village"),cb)
+		# regional economy: this resident's open order (deadline, reason, price) with delivery blocked when stock is short
+		var enc: Dictionary=Enc.ensure(st)
+		if enc.abertas.has(id):
+			var o: Dictionary=enc.abertas[id]
+			var it: Dictionary=Campaign.ITEMS[str(o.item)]
+			var left: int=int(o.limite)-day
+			var eblock: String=Enc.block(vale.sim.state,id)
+			_row(Kit.icon_for_item(str(o.item),it),"Encomenda: %.0f × %s" % [float(o.qtd),str(it.name).to_lower()],"%s (prazo: %d dias)" % [str(o.motivo),maxi(0,left)],"%d" % (Enc.price(camps.camp(),str(o.item),4)*int(o.qtd)),"Entregar",func():
+				vale.resident_deliver(idd)
+				_tab("village"),eblock)
 
 func _works() -> void:
 	var c: Dictionary=camps.camp()
