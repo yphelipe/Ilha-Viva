@@ -1,0 +1,3 @@
+# Checkpoint planejamento M15+ | 02/12/2026
+
+M14 em andamento, último HEAD auditado 9a200837a8835d76e098a69b585acd45c58e1d4f; último painel CP-63 65,37%, ledger 1.758 restantes, 38 autorizações anteriores, reserva 300. Não houve teste físico nem confirmação CI nesta revisão. [[../PLANO_MESTRE_EXPANSAO_E_CONTEUDO]] consolida inventário, pesquisa regional, fauna sazonal, habitats, interiores, arquitetura regional, quatro ondas, prioridades e proposta orçamentária de até 260 em etapas, não autorizada. GDD, índice e checkpoint de jogabilidade atualizados. Após M14: reconciliar HEAD, ledger, evidências, atualizar inventário e preparar missão única. Sem alteração de execução, arte ou gastos.
