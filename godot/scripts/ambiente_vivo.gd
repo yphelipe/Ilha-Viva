@@ -2,7 +2,12 @@ extends Node2D
 ## M12 mundo vivo atmosférico (camada leve, com causa): fumaça só quando a casa está habitada e acesa/fria, borboletas e abelhas só em dia quente e seco
 ## perto de flores reais, vagalumes no entardecer quente perto do córrego, folhas ao vento no outono. Culling pela câmera, orçamento fixo de partículas,
 ## desligável em "reduzir movimento". Efeito puramente visual: não cria animais nem altera a simulação.
-const CHIMNEY=Vector2(827,174)
+const Layout=preload("res://scripts/sim/layout_m15.gd")
+const Moradores=preload("res://scripts/sim/moradores.gd")
+const Vento=preload("res://scripts/sim/vento.gd")
+const CHIMNEYS_JSON="res://design/chamines_m17.json"
+var chimneys: Array=[]       # [{id, p(Vector2 mundo), fonte, lit}] ancoradas nas construções (design/chamines_m17.json)
+var wind: Dictionary={"dir":Vector2.RIGHT,"speed":0.45,"gust":0.45,"vec":Vector2(0.45,0)}
 var vale
 var smoke_on: bool=false
 var leaves_on: bool=false
@@ -29,6 +34,12 @@ func setup(v) -> void:
 	reduce=reduce_motion()
 	puffs.clear()
 	petals.clear()
+	chimneys=load_chimneys(vale.data.get("buildings",[]) if vale.get("data")!=null else [])
+	for c in chimneys:
+		if str(c.lote)!="":
+			var lot: Dictionary=Layout.povoado().lotes.get(str(c.lote),{})
+			if not lot.is_empty():
+				c.p=Vector2(Layout.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Layout.LOT_SETBACK)+c.offset
 
 ## Small soft pixel blob used as the particle texture (CPUParticles2D without a texture drew nothing in the compatibility renderer).
 static func blob(size: int,hard: bool) -> ImageTexture:
@@ -42,13 +53,21 @@ static func blob(size: int,hard: bool) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 func _cam() -> Camera2D:
+	if vale==null or vale.get_viewport()==null:
+		return null
 	return vale.get_viewport().get_camera_2d()
+
+## Meia-tela visível em px de mundo, lida do viewport REAL (aspect expand: 640→780 px de largura no S23), não de uma constante 640x360.
+func half_view() -> Vector2:
+	var cam: Camera2D=_cam()
+	var vp: Vector2=vale.get_viewport().get_visible_rect().size if vale!=null and vale.get_viewport()!=null else Vector2(640,360)
+	return vp/(cam.zoom if cam!=null else Vector2.ONE)*0.5
 
 func _in_view(p: Vector2,pad: float=40.0) -> bool:
 	var cam: Camera2D=_cam()
 	if cam==null:
 		return true
-	var half: Vector2=Vector2(640,360)/cam.zoom*0.5+Vector2(pad,pad)
+	var half: Vector2=half_view()+Vector2(pad,pad)
 	return absf(p.x-cam.get_screen_center_position().x)<half.x and absf(p.y-cam.get_screen_center_position().y)<half.y
 
 ## What the weather/season/occupancy allow right now (pure of rendering, used by tests and by _process).
@@ -68,7 +87,6 @@ static func conditions(hour: float,season: int,temp: float,rain_mm: float,fire_l
 func _process(delta: float) -> void:
 	if vale==null or vale.sim==null:
 		return
-	t_clock+=delta
 	rebuild_t-=delta
 	if rebuild_t<=0.0:
 		rebuild_t=2.0
@@ -82,6 +100,7 @@ func _process(delta: float) -> void:
 		var cond: Dictionary=conditions(float(cal.hour)+float(cal.min)/60.0,int(cal.season),float(vale.sim.air_temp()),float(cal.weather.rainMm),fire,reduce,veg)
 		stats=cond.duplicate()
 		smoke_on=bool(cond.fumaca)
+		_update_lit()
 		leaves_on=bool(cond.folhas)
 		_fit(bugs,int(cond.borboletas),false)
 		_fit(flies,int(cond.vagalumes),true)
@@ -93,15 +112,21 @@ func _process(delta: float) -> void:
 
 ## Particle step (also called directly by captures/tests to fast-forward). Wind comes from the same gust the vegetation shader uses.
 func tick(delta: float) -> void:
-	t_clock+=delta
-	var gust: float=0.45+0.25*sin(t_clock*0.07)+0.12*sin(t_clock*0.31)
+	t_clock+=delta                      # ÚNICO incremento do relógio (antes _process e tick somavam, dobrando o tempo)
+	wind=sample_wind()
+	for c in chimneys:
+		if str(c.fonte)=="fogao_campanha":
+			c.lit=smoke_on                  # fogão/lareira da propriedade: fogo REAL aceso (calculado em conditions)
 	smoke_t-=delta
-	if smoke_on and smoke_t<=0.0 and puffs.size()<24:
+	if smoke_t<=0.0 and puffs.size()<48:
 		smoke_t=0.3
-		puffs.append({"p":CHIMNEY+Vector2(randf_range(-1.0,1.0),0.0),"age":0.0,"life":4.5,"size":1.6,"d":randf_range(-0.2,0.2)})
+		for c in chimneys:
+			if bool(c.lit) and _in_view(c.p,200.0):
+				puffs.append({"p":c.p+Vector2(randf_range(-1.0,1.0),0.0),"age":0.0,"life":4.5,"size":1.6,"d":randf_range(-0.2,0.2),"id":c.id})
+	var drift: Vector2=Vento.drift(wind,14.0)
 	for q in puffs:
 		q.age+=delta
-		q.p+=Vector2(5.0+10.0*gust+q.d*6.0,-9.0)*delta
+		q.p+=(Vector2(drift.x+q.d*6.0,-9.0+drift.y))*delta
 		q.size=1.8+q.age*1.0
 	puffs=puffs.filter(func(q): return q.age<q.life)
 	leaf_t-=delta
@@ -109,8 +134,9 @@ func tick(delta: float) -> void:
 	if leaves_on and leaf_t<=0.0 and petals.size()<14 and cam!=null:
 		leaf_t=0.7
 		var c: Vector2=cam.get_screen_center_position()
-		var hv: Vector2=Vector2(640,360)/cam.zoom*0.5
-		petals.append({"p":Vector2(c.x+randf_range(-hv.x,hv.x*0.4),c.y-hv.y-6.0),"v":Vector2(10.0+14.0*gust,11.0),"age":0.0,"life":9.0,"c":randi()%3})
+		var hv: Vector2=half_view()
+		var lv: Vector2=Vento.drift(wind,24.0)
+		petals.append({"p":Vector2(c.x+randf_range(-hv.x,hv.x*0.4),c.y-hv.y-6.0),"v":Vector2(lv.x,11.0+lv.y),"age":0.0,"life":9.0,"c":randi()%3})
 	for l in petals:
 		l.age+=delta
 		l.p+=(l.v+Vector2(sin(l.age*2.3+float(l.c))*8.0,0.0))*delta
@@ -119,6 +145,48 @@ func tick(delta: float) -> void:
 		_wander(b,delta,32.0,0.9)
 	for f in flies:
 		_wander(f,delta,22.0,0.35)
+
+## Vento no instante do relógio único (dia/semente/precipitação vêm da simulação).
+func sample_wind() -> Dictionary:
+	var day: int=0
+	var seed: int=0
+	var precip: bool=false
+	var mm: float=0.0
+	if vale!=null and vale.sim!=null:
+		day=int(vale.sim.day())
+		seed=int(vale.sim.state.farm.world.seed) if vale.sim.state.farm.has("world") else 0
+		var cal=vale.sim.calendar()
+		precip=vale._precip_now(cal)
+		mm=float(cal.weather.rainMm)
+	return Vento.sample(t_clock,day,seed,precip,mm)
+
+## Chaminés ancoradas nas construções pelo ID (design/chamines_m17.json); a posição segue a construção, nunca uma constante de mundo.
+static func load_chimneys(buildings: Array) -> Array:
+	var out: Array=[]
+	var js=JSON.parse_string(FileAccess.get_file_as_string(CHIMNEYS_JSON))
+	if not js is Dictionary:
+		return out
+	for c in js.chamines:
+		if c.has("construcao"):
+			for b in buildings:
+				if str(b.id)==str(c.construcao):
+					out.append({"id":str(c.id),"p":Vector2(float(b.x)+float(c.offset[0]),float(b.y)+float(c.offset[1])),"fonte":str(c.fonte),"lit":false,"lote":""})
+		elif c.has("lote"):
+			out.append({"id":str(c.id),"p":Vector2.ZERO,"fonte":str(c.fonte),"lit":false,"lote":str(c.lote),"offset":Vector2(float(c.offset[0]),float(c.offset[1])),"morador":str(c.get("morador",""))})
+	return out
+
+## Chaminés do povoado: acesas só quando o morador está em casa e faz frio/noite (lareira por ocupação, nunca por relógio fixo).
+func _update_lit() -> void:
+	if vale==null or vale.sim==null:
+		return
+	var st: Dictionary=Moradores.ensure(vale.sim.state)
+	var cal=vale.sim.calendar()
+	var h: float=float(cal.hour)+float(cal.min)/60.0
+	var cold: bool=float(vale.sim.air_temp())<14.0 or h<7.0 or h>=18.0
+	for c in chimneys:
+		if str(c.fonte)=="morador_em_casa":
+			var r: Dictionary=st.res.get(str(c.morador),{})
+			c.lit=(not r.is_empty()) and not bool(r.get("on_map",false)) and cold and not reduce
 
 func _fit(arr: Array,n: int,near_water: bool) -> void:
 	while arr.size()>n:

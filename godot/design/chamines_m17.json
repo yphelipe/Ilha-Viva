@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "nota": "M17: chaminés ancoradas na construção (ID estável), em px relativos ao pé (x,y) do corredor/pegada da construção em field.json. Fumaça só sai com fogo real (fogão/lareira) ou, no povoado, com o morador em casa.",
+  "chamines": [
+    {
+      "id": "casa_fogao",
+      "construcao": "casa",
+      "offset": [
+        29,
+        -198
+      ],
+      "fonte": "fogao_campanha"
+    },
+    {
+      "id": "clara_lareira",
+      "lote": "consultorio_clara",
+      "offset": [
+        -32,
+        -122
+      ],
+      "fonte": "morador_em_casa",
+      "morador": "clara"
+    }
+  ]
+}

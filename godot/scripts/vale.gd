@@ -1030,7 +1030,7 @@ func _update_light() -> void:
 	rain.emitting=raining and active_room==""
 	if raining:
 		var snow: bool=cal.weather.tempC<=0.5
-		rain.direction=Vector2(0.15,1) if not snow else Vector2(0.3,1)
+		rain.direction=Vento.fall_dir(ambiente.wind,snow) if ambiente!=null else (Vector2(0.15,1) if not snow else Vector2(0.3,1))
 		rain.initial_velocity_min=420.0 if not snow else 40.0
 		rain.initial_velocity_max=520.0 if not snow else 70.0
 		rain.color=Color(0.75,0.82,0.95,0.55) if not snow else Color(1,1,1,0.9)
@@ -1266,6 +1266,7 @@ var audio_ctx_t: float=0.0
 var wind_t: float=0.0
 var last_animal_sfx: float=-10.0
 const Moradores=preload("res://scripts/sim/moradores.gd")
+const Vento=preload("res://scripts/sim/vento.gd")
 const NpcScript=preload("res://scripts/npc.gd")
 const AgentAI=preload("res://scripts/sim/agent_ai.gd")
 var npcs: Dictionary={}
@@ -1315,12 +1316,10 @@ func _setup_wind() -> void:
 func _update_wind() -> void:
 	if wind_mats.is_empty() or sim==null:
 		return
-	var t: float=Time.get_ticks_msec()/1000.0
-	var s: float=0.45+0.25*sin(t*0.07)+0.12*sin(t*0.31)
-	if _precip_now(sim.calendar()):
-		s+=0.3
+	var w: Dictionary=ambiente.wind if ambiente!=null else {"vec":Vector2(0.45,0.0),"speed":0.45}
 	for m in wind_mats:
-		m.set_shader_parameter("strength",clampf(s,0.15,1.0))
+		m.set_shader_parameter("strength",clampf(float(w.speed),0.15,1.0))
+		m.set_shader_parameter("lean",Vento.plant_lean(w))
 
 ## ---------------------------------------------------------------- audio hooks (M08)
 func _setup_audio() -> void:
