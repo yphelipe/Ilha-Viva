@@ -1,0 +1,5 @@
+# Checkpoint de planejamento | 02/12/2026 | M11 em execução
+
+Última base de execução auditada: CP-60, `7ee68c00c8f84c810e53a4dfc7adbb518af5e256`. Painel estimado 67,05%; ledger anterior 1.785 gerações restantes, 65 ainda autorizadas, reserva 300. Não são medições atuais da M11. Claude executa M11; não interromper nem abrir missão concorrente.
+
+Pedido novo: melhorar ambientação, realismo visual e funcional do solo, menus animados e envolventes, aumentar animações e personalidade do jogo. Diretriz: [[../AMBIENTACAO_SOLO_E_ACABAMENTO_ANIMADO]]. Preservar [[../BIBLIA_PERSONAGENS_FAMILIAS]], [[../EXPERIENCIA_INTERFACE_AUDIO_NARRATIVA]], [[../PORTOES_QUALIDADE_PROFISSIONAL]] e demais decisões. Próximo passo após entrega: auditar repositório, conferir progresso por departamento, saldo e evidências, reconciliar GDD/Obsidian da execução sem sobrescrever trabalho do Claude, integrar pendências em uma missão unificada. Nenhuma alteração de runtime, geração, teste ou autorização adicional nesta etapa.
