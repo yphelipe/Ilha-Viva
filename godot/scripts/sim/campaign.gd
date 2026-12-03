@@ -426,25 +426,35 @@ static func crop_window(crop: String,month: int,temp: float) -> bool:
 	var d: Dictionary=CROPS[crop]
 	return d.months.has(month) and temp>=d.tmin
 
+## Mesma validação usada pela ação real e pela consulta da horta.
+static func plant_block(state: Dictionary,index: int,crop: String,month: int,temp: float) -> String:
+	var c: Dictionary=state.farm.campaign
+	var key: String=str(index)
+	if not c.plots.has(key):
+		return "Aproxime-se de um canteiro."
+	if c.plots[key].crop!=null:
+		return "Este canteiro já está plantado."
+	var d: Dictionary=CROPS.get(crop,{})
+	if d.is_empty():
+		return "Cultura desconhecida."
+	if qty(c,d.seed)<1.0:
+		return "Você não tem %s." % ITEMS[d.seed].name
+	if state.farm.world.cells[index].soil.snow>0:
+		return "Aguarde o degelo para plantar."
+	if not d.months.has(month):
+		return "Fora da época de plantio de %s." % d.name
+	if temp<float(d.tmin):
+		return "Temperatura local baixa para %s (mín. %.0f °C)." % [d.name,float(d.tmin)]
+	return ""
+
 static func plant(state: Dictionary,index: int,crop: String,month: int,temp: float) -> Dictionary:
+	var why: String=plant_block(state,index,crop,month,temp)
+	if why!="":
+		return _r(false,why)
 	var c: Dictionary=state.farm.campaign
 	var farm: Dictionary=state.farm
-	var key=str(index)
-	if not c.plots.has(key):
-		return _r(false,"Aproxime-se de um canteiro.")
-	if c.plots[key].crop!=null:
-		return _r(false,"Este canteiro já está plantado.")
-	if c.structures.cerca_horta.state!="reparada" and false:
-		pass
-	var d=CROPS.get(crop)
-	if d==null:
-		return _r(false,"Cultura desconhecida.")
-	if qty(c,d.seed)<1.0:
-		return _r(false,"Você não tem %s." % ITEMS[d.seed].name)
-	if farm.world.cells[index].soil.snow>0:
-		return _r(false,"Aguarde o degelo para plantar.")
-	if not crop_window(crop,month,temp):
-		return _r(false,"Estação ou temperatura inadequada para %s." % d.name)
+	var key: String=str(index)
+	var d: Dictionary=CROPS[crop]
 	var lot=_take(c,d.seed,1.0)
 	var soil: Dictionary=farm.world.cells[index].soil
 	soil.legumeCarbon+=lot.C/AREA
@@ -481,7 +491,7 @@ static func crop_progress(state: Dictionary,index: int) -> Dictionary:
 		kind="frozen"
 	elif prog>=1.0:
 		kind="ready"
-	return {"kind":kind,"progress":prog,"days":days,"crop":c.plots[key].crop}
+	return {"kind":kind,"progress":maxf(0.0,prog),"days":days,"crop":c.plots[key].crop,"min_days_left":maxi(0,ceili(need)-days),"regrowing":plot.cutDay!=null}
 
 static func harvest(state: Dictionary,index: int) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
@@ -620,6 +630,10 @@ const FEIRA_BONUS=0.10
 static func feira_dia(day: int) -> bool:
 	return posmod(day,7)==6
 
+## Preço total exibido e cobrado pela mesma fórmula, incluindo habilidades e feira.
+static func sell_quote(c: Dictionary,item: String,amount: float,month: int,extra_bonus: float=0.0) -> int:
+	return roundi(price_sell(c,item,month)*amount*(1.0+Progress.sell_bonus(c,item)+extra_bonus))
+
 static func sell(state: Dictionary,item: String,amount: float,tx_id: String,month: int,extra_bonus: float=0.0) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	ensure_market(c)
@@ -631,8 +645,7 @@ static func sell(state: Dictionary,item: String,amount: float,tx_id: String,mont
 	if amount<=0 or qty(c,item)<amount-1e-9:
 		return _r(false,"Você não tem essa quantidade.")
 	var m: Dictionary=c.market[item]
-	var unit: int=price_sell(c,item,month)
-	var total: int=roundi(unit*amount*(1.0+Progress.sell_bonus(c,item)+extra_bonus))
+	var total: int=sell_quote(c,item,amount,month,extra_bonus)
 	var lot=_take(c,item,amount)
 	c.money+=total
 	c.fin.income+=total
