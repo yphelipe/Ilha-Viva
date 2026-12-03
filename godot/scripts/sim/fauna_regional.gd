@@ -228,6 +228,66 @@ static func visits(state: Dictionary,ctx: Dictionary,day: int) -> Array:
 	out.sort_custom(func(a,b): return a.hora<b.hora)
 	return out
 
+## PF-28: contextos territoriais fixos. A posição do herói nunca participa
+## da capacidade de suporte ou do sorteio de região. População continua
+## sendo um total do vale (não duplicar indivíduos por região).
+const Atlas=preload("res://scripts/sim/atlas.gd")
+
+static func territory_contexts(ctx: Dictionary,expanded: bool) -> Dictionary:
+	var base: Dictionary=ctx.duplicate(true)
+	base["habitats"]={"mata_borda":0.55,"clareira":0.4,"pasto":0.6,"riacho":1.0,"quintal":0.8,"lagoa":0.0,"margem_umida":0.6}
+	var regions: Dictionary={1:base}
+	if expanded and Atlas.available():
+		for rid in [2,3,4]:
+			var h: Dictionary=Atlas.region_habitats(rid)
+			if h.is_empty():
+				continue
+			var rc: Dictionary=ctx.duplicate(true)
+			rc["habitats"]=h
+			regions[rid]=rc
+	return regions
+
+static func valley_context(ctx: Dictionary,regions: Dictionary) -> Dictionary:
+	var out: Dictionary=ctx.duplicate(true)
+	var h: Dictionary={}
+	for rid in regions:
+		for k in habitats(regions[rid]):
+			h[k]=maxf(float(h.get(k,0.0)),float(habitats(regions[rid])[k]))
+	out["habitats"]=h
+	return out
+
+## Sorteio ponderado pela qualidade do habitat; cada visita recebe UMA região.
+static func region_for_visit(sp: String,regions: Dictionary,day: int,idx: int) -> int:
+	var ids: Array=regions.keys()
+	ids.sort()
+	var total_q: float=0.0
+	for rid in ids:
+		total_q+=habitat_q(sp,regions[rid])
+	if total_q<=0.0:
+		return 0
+	var roll: float=noise(day,sp,idx+7100)*total_q
+	var last: int=0
+	for rid in ids:
+		var q: float=habitat_q(sp,regions[rid])
+		if q<=0.0:
+			continue
+		last=int(rid)
+		roll-=q
+		if roll<=0.0:
+			return last
+	return last
+
+static func territorial_visits(state: Dictionary,ctx: Dictionary,day: int,expanded: bool) -> Array:
+	var regions: Dictionary=territory_contexts(ctx,expanded)
+	var out: Array=[]
+	for v in visits(state,valley_context(ctx,regions),day):
+		var rid: int=region_for_visit(str(v.sp),regions,day,int(v.idx))
+		if rid>0:
+			v["region"]=rid
+			v["done"]=false
+			out.append(v)
+	return out
+
 ## Diário naturalista: registra o avistamento (primeira data e contagem).
 static func avistar(state: Dictionary,sp: String,day: int) -> bool:
 	var st: Dictionary=ensure(state)
