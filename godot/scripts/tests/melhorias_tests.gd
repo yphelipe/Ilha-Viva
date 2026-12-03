@@ -134,6 +134,29 @@ func _init() -> void:
 	ts.set_blocked(false)
 	ts._input(ev)
 	check(hits[0]==1,"ferramenta volta a responder depois de fechar menu")
+	# PF-26: todas as culturas do modelo têm escolha explícita; a mesma seleção
+	# acompanha o alvo atual e não guarda o índice de um canteiro antigo.
+	var choices: Array=[{"kind":"talk"},{"kind":"plant","crop":"lettuce","index":3},{"kind":"plant","crop":"bean","index":3},{"kind":"plant","crop":"carrot","index":3},{"kind":"plant","crop":"tomato","index":3}]
+	check(CS.tool_options(choices).size()==4,"quatro culturas selecionaveis, conversa excluida")
+	check(CS.pick_tool(choices,"plant:bean").crop=="bean","feijao escolhido explicitamente")
+	check(CS.next_tool(choices,"plant:bean").crop=="carrot","troca feijao para cenoura")
+	check(CS.next_tool(choices,"plant:tomato").crop=="lettuce","troca circular")
+	check(CS.pick_tool([{"kind":"plant","crop":"bean","index":9}],"plant:bean").index==9,"preferencia nao guarda alvo antigo")
+	check(CS.pick_tool([{"kind":"water"}],"plant:bean").kind=="water","contexto sem semente usa acao valida")
+	check(CS.next_tool([{"kind":"talk"}],"plant:bean").is_empty(),"sem alternativa nao inventa ferramenta")
+	var scn=CS.new()
+	check(scn.tool_names(choices[3])[1]=="Cenoura","rotulo corresponde a cultura real")
+	# O botão de troca tem sinal próprio e não dispara a ferramenta.
+	var cycles: Array=[0]
+	ts.tool_count=4
+	ts.tool_cycle_pressed.connect(func(): cycles[0]+=1)
+	var lay: Dictionary=preload("res://scripts/prefs.gd").layout(ts.get_viewport_rect().size)
+	ev.position=lay.tool_cycle
+	ts._input(ev)
+	check(cycles[0]==1 and hits[0]==1,"troca de ferramenta nao executa plantio")
+	ts.tool_count=1
+	ts._input(ev)
+	check(cycles[0]==1,"sem alternativas nao existe toque de troca")
 	ts.free()
 	print("M18_MELHORIAS ",JSON.stringify({"failures":failures.size(),"capacidade":Campaign.capacity_kg(c),"galinhas_max":Campaign.max_hens(c)}))
 	if failures.is_empty():
