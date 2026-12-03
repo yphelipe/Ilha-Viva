@@ -6,6 +6,7 @@ const Oport=preload("res://scripts/sim/oportunidades.gd")
 const Climate=preload("res://scripts/sim/climate.gd")
 const Farm=preload("res://scripts/sim/farm.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+const Regional=preload("res://scripts/sim/fauna_regional.gd")
 const Reimplantacao=preload("res://scripts/sim/reimplantacao.gd")
 const Aquatic=preload("res://scripts/aquatic.gd")
 const Gelo=preload("res://scripts/sim/gelo.gd")
@@ -51,6 +52,7 @@ static func create(animals: Array,aquatic_initial: Dictionary,beds: Array=[],opt
 		"env":{"rain":float(opts.get("rain",1.0)),"temp":float(opts.get("temp",0.0))},
 		"farm":farm,"aquatic":aq,"fauna":Fauna.create(animals,fo),"journal":[]}
 	if profile=="campaign":
+		st["regional_atlas"]=bool(opts.get("regional_atlas",false))
 		st["appearance"]=Appearance.default_profile()     # NEW game: traditional farmer, not yet confirmed -> the creator opens first
 	return st
 
@@ -91,9 +93,23 @@ func air_temp() -> float:
 	var cl=climate()
 	return cl.tempC+5.0*sin((state.minute/60.0-9.0)/24.0*TAU)
 
+## Contexto diário estável: independe da posição, câmera e hora de visita.
+func regional_context() -> Dictionary:
+	var cl: Dictionary=climate()
+	var season: int=Climate.season_index(int(cl.month))
+	return {"month":int(cl.month)+1,"hour":state.minute/60.0,"tempC":float(cl.tempC),"rain":float(cl.rainMm),"food":[0.9,0.95,0.8,0.45][season],"shelter":0.75,"snow":float(cl.tempC)<=0.5 and float(cl.rainMm)>0.0,"gelo":Gelo.mean_cover(state)}
+
+func sync_regional_fauna() -> void:
+	if not is_campaign() or int(state.get("fauna_regional",{}).get("last_day",-1))>=day():
+		return
+	var ctx: Dictionary=regional_context()
+	var regions: Dictionary=Regional.territory_contexts(ctx,bool(state.get("regional_atlas",false)))
+	Regional.daily(state,Regional.valley_context(ctx,regions),day())
+
 func advance(minutes: float) -> Array:
 	var out: Array=[]
 	while minutes>0:
+		sync_regional_fauna()
 		var step=minf(minutes,1440.0-state.minute)
 		Fauna.metabolize(state.fauna,state.farm,step,air_temp())
 		if state.farm.has("campaign"):
@@ -106,6 +122,7 @@ func advance(minutes: float) -> Array:
 		if state.minute>=1440.0-1e-9:
 			out.append_array(end_day())
 			state.minute=0.0
+			sync_regional_fauna()
 	return out
 
 func end_day() -> Array:
