@@ -141,13 +141,53 @@ class CropBeds extends Node2D:
 ## M17 marcos de boot (P0 APK): duração acumulada e memória em cada etapa; vai ao console/logcat e a user://boot_log.txt (recuperável pelo aparelho).
 var boot_t0: int=0
 var boot_marks: Array=[]
+var boot_layer: CanvasLayer
+var boot_text: Label
+const BOOT_ROTULOS={"inicio":"Abrindo o vale…","json_field":"Lendo o mapa…","layout_atlas":"Planejando o território…","chao_4_regioes":"Pintando o chão das quatro regiões…","predios_paredes":"Erguendo as construções…","sprites_interiores":"Arrumando os interiores…","agua_polis":"Guiando o córrego…","heroi_camera":"Chamando o fazendeiro…","decor_setup":"Plantando árvores e flores…","ui":"Montando a interface…","start_world":"Despertando os animais…","audio_titulo":"Quase pronto…"}
 var boot_ready_ms: int=-1          ## M17: ms do início ao "pronto" (orçamento de arranque verificado no smoke)
+## M17 P0: tela de carregamento com progresso REAL (a splash do Godot ficava parada enquanto o mundo era montado). Desenha um quadro a cada etapa; some em "pronto".
+func _boot_overlay(label: String) -> void:
+	if DisplayServer.get_name()=="headless" or smoke or _capture_mode():
+		return
+	if label=="pronto":
+		if boot_layer!=null:
+			boot_layer.queue_free()
+			boot_layer=null
+		return
+	if boot_layer==null:
+		boot_layer=CanvasLayer.new()
+		boot_layer.layer=100
+		var bg: ColorRect=ColorRect.new()
+		bg.color=Color(0.08,0.13,0.09)
+		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		boot_layer.add_child(bg)
+		boot_text=Label.new()
+		boot_text.set_anchors_preset(Control.PRESET_FULL_RECT)
+		boot_text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		boot_text.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		boot_text.add_theme_font_size_override("font_size",16)
+		bg.add_child(boot_text)
+		add_child(boot_layer)
+	boot_text.text="Ilha Viva\n\n%s" % BOOT_ROTULOS.get(label,"Carregando…")
+	RenderingServer.force_draw(false)
+	for ua in OS.get_cmdline_user_args():                       # evidência: --boot-shot=<pasta> grava o quadro de cada etapa do carregamento
+		if ua.begins_with("--boot-shot="):
+			DirAccess.make_dir_recursive_absolute(ua.get_slice("=",1))
+			get_viewport().get_texture().get_image().save_png("%s/boot_%s.png" % [ua.get_slice("=",1),label])
+
+var booting: bool=false
+func _boot_step(label: String) -> void:
+	_boot_mark(label)
+	if booting:
+		await get_tree().process_frame
+
 func _boot_mark(label: String) -> void:
 	var now: int=Time.get_ticks_msec()
 	if boot_t0==0:
 		boot_t0=now
 	if label=="pronto":
 		boot_ready_ms=now-boot_t0
+	_boot_overlay(label)
 	var rec: String="M17_BOOT %-22s +%5d ms  mem=%.0f MB  nos=%d" % [label,now-boot_t0,OS.get_static_memory_usage()/1048576.0,int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))]
 	boot_marks.append(rec)
 	print(rec)
@@ -158,8 +198,9 @@ func _boot_mark(label: String) -> void:
 		f.close()
 
 func _ready() -> void:
-	_boot_mark("inicio")
 	smoke = "--smoke" in OS.get_cmdline_user_args()
+	booting = DisplayServer.get_name()!="headless" and not smoke and not _capture_mode()      # M17 P0: carregamento em etapas (um quadro entre elas) com tela de progresso
+	await _boot_step("inicio")
 	title_pending = not smoke and not _capture_mode()
 	var file = FileAccess.open(DATA, FileAccess.READ)
 	if file == null:
@@ -171,9 +212,9 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	data = parsed
-	_boot_mark("json_field")
+	await _boot_step("json_field")
 	Layout.apply(data)        # M15: clareiras do pomar e do pasto (layout em dados versionados)
-	_boot_mark("layout_atlas")
+	await _boot_step("layout_atlas")
 	ground = Node2D.new()
 	ground.name = "Terrain"
 	ground.z_index = -2
@@ -193,7 +234,7 @@ func _ready() -> void:
 			ground_extra[rid]=gs
 			if rid==2:
 				ground2_sprite=gs
-	_boot_mark("chao_4_regioes")
+	await _boot_step("chao_4_regioes")
 	beds = CropBeds.new()
 	beds.vale = self
 	beds.z_index = -1
@@ -212,7 +253,7 @@ func _ready() -> void:
 		if not interior.has(room["id"]):
 			for o in room["objects"]:
 				_box(Vector2(o.x, o.y - o.h / 4.0), Vector2(o.w + 4, o.h / 2.0 + 4))
-	_boot_mark("predios_paredes")
+	await _boot_step("predios_paredes")
 	for e in data["sprites"]:
 		if e.has("room") and interior.has(e.room) and str(e.get("file","")).begins_with(str(e.room)+"_furniture"):
 			continue     # replaced by the M06 interior layout
@@ -241,7 +282,7 @@ func _ready() -> void:
 			fshape.polygon=pts
 			fbody.add_child(fshape)
 			add_child(fbody)
-	_boot_mark("sprites_interiores")
+	await _boot_step("sprites_interiores")
 	for e in data["solid"]:
 		var sb=_box(Vector2(e.x,e.y-e.depth/2.0),Vector2(2*e.hw+6,e.depth+6))
 		if e.get("name","")=="cerca":
@@ -265,7 +306,7 @@ func _ready() -> void:
 		shape.polygon = points
 		body.add_child(shape)
 		add_child(body)
-	_boot_mark("agua_polis")
+	await _boot_step("agua_polis")
 	var size: Vector2 = _v(data["size"])
 	_box(Vector2(size.x/2,2),Vector2(size.x,4))
 	_box(Vector2(size.x/2,size.y-2),Vector2(size.x,4))
@@ -300,33 +341,34 @@ func _ready() -> void:
 		get_tree().quit(20)
 		return
 	fixture=JSON.parse_string(source.get_as_text())
-	_boot_mark("heroi_camera")
+	await _boot_step("heroi_camera")
 	decor=Decor.new()
 	decor.setup(self)
-	_boot_mark("decor_setup")
+	await _boot_step("decor_setup")
 	_setup_wind.call_deferred()
 	_build_ui()
-	_boot_mark("ui")
+	await _boot_step("ui")
 	_start_world()
-	_boot_mark("start_world")
+	await _boot_step("start_world")
 	ambiente=preload("res://scripts/ambiente_vivo.gd").new()
 	add_child(ambiente)
 	agua_viva=AguaViva.new()
 	agua_viva.name="AguaViva"
 	add_child(agua_viva)
-	_boot_mark("agua_viva_nodes")
+	await _boot_step("agua_viva_nodes")
 	agua_viva.setup(self)
-	_boot_mark("agua_viva_setup")
+	await _boot_step("agua_viva_setup")
 	ambiente.setup(self)
-	_boot_mark("ambiente_setup")
+	await _boot_step("ambiente_setup")
 	if not smoke and not _capture_mode():
 		_setup_audio()
 		_open_title.call_deferred()
 		if "--fluxo" in OS.get_cmdline_user_args():
 			_fluxo_test.call_deferred()
-	_boot_mark("audio_titulo")
+	await _boot_step("audio_titulo")
 	apply_appearance()
 	_update_room()
+	booting=false
 	_boot_mark("pronto")
 	if smoke:
 		_smoke.call_deferred()
@@ -652,6 +694,8 @@ func toggle_art() -> String:
 	return label
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if booting:
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F8:
 		toggle_art()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F9:
@@ -956,6 +1000,8 @@ func fox_eat(id: int,minutes: float) -> float:
 
 # ---- clock, presentation ----
 func _process(delta: float) -> void:
+	if booting:
+		return
 	if sim==null:
 		return
 	if camps!=null:
@@ -1842,6 +1888,8 @@ func _near_stream(p: Vector2) -> bool:
 	return false
 
 func _unhandled_input(event: InputEvent) -> void:
+	if booting:
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_E:
 		_on_action()
 
