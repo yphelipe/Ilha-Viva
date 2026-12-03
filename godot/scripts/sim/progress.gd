@@ -45,6 +45,10 @@ const GOALS=[
 	{"id":"vale_conhecido","titulo":"De ponta a ponta","desc":"Descubra os 6 marcos do vale.","tipo":"landmarks","min":6,"premio":35},
 	{"id":"despensa_ampliada","titulo":"Casa mais confortável","desc":"Conclua a ampliação da despensa.","tipo":"upgrade","upgrade":"despensa_casa","premio":20},
 	{"id":"criacao_ampliada","titulo":"Espaço para a criação","desc":"Conclua a ampliação do galinheiro.","tipo":"upgrade","upgrade":"galinheiro_ampliado","premio":25},
+	{"id":"pescador_do_vale","titulo":"Pescador do vale","desc":"Pesque 12 vezes com sucesso.","tipo":"stat","stat":"fished","min":12,"premio":25},
+	{"id":"rotina_leiteira","titulo":"Rotina leiteira","desc":"Ordenhe 12 vezes.","tipo":"stat","stat":"milked","min":12,"premio":30},
+	{"id":"artesao_da_despensa","titulo":"Artesão da despensa","desc":"Processe 20 lotes de alimentos.","tipo":"stat","stat":"processed","min":20,"premio":40},
+	{"id":"vida_rural","titulo":"Vida rural","desc":"Durma 60 noites na propriedade.","tipo":"stat","stat":"nights","min":60,"premio":45},
 ]
 
 static func fresh() -> Dictionary:
@@ -147,34 +151,37 @@ static func award(state: Dictionary,skill: String,xp: int,stat: String="",stat_a
 	out.append_array(evaluate(state))
 	return out
 
-static func _done(state: Dictionary,g: Dictionary) -> bool:
-	var c: Dictionary=state.farm.campaign
-	var p: Dictionary=c.progress
+## Uma fonte de verdade para a meta e seu medidor. Não altera saldo ou estatísticas.
+static func goal_progress(c: Dictionary,g: Dictionary) -> Dictionary:
+	var p: Dictionary=ensure(c)
+	var target: int=maxi(1,int(g.get("min",1)))
+	var current: int=0
 	match g.tipo:
 		"stat":
-			return int(p.stats.get(g.stat,0))>=int(g.min)
+			current=int(p.stats.get(g.stat,0))
 		"struct":
-			return c.structures[g.id_struct].state==g.estado
+			current=1 if c.structures[g.id_struct].state==g.estado else 0
 		"income":
-			return int(c.fin.income)>=int(g.min)
+			current=int(c.fin.income)
 		"plots":
-			var n=0
 			for k in c.plots:
 				if c.plots[k].crop!=null:
-					n+=1
-			return n>=int(g.min)
+					current+=1
 		"skill_level":
 			for k in SKILLS:
-				if level_of(int(p.xp[k]))>=int(g.min):
-					return true
-			return false
+				current=maxi(current,level_of(int(p.xp[k])))
 		"structs_all":
-			return c.structures.galinheiro.state=="reparado" and c.structures.deposito.state=="reparado" and c.structures.cerca_horta.state=="reparada"
+			target=3
+			current=int(c.structures.galinheiro.state=="reparado")+int(c.structures.deposito.state=="reparado")+int(c.structures.cerca_horta.state=="reparada")
 		"landmarks":
-			return p.get("landmarks",{}).size()>=int(g.min)
+			current=p.get("landmarks",{}).size()
 		"upgrade":
-			return bool(c.get("upgrades",{}).get(str(g.upgrade),false))
-	return false
+			current=int(bool(c.get("upgrades",{}).get(str(g.upgrade),false)))
+	current=clampi(current,0,target)
+	return {"current":current,"target":target,"fraction":float(current)/float(target),"eligible":current>=target,"claimed":p.goals.has(g.id)}
+
+static func _done(state: Dictionary,g: Dictionary) -> bool:
+	return bool(goal_progress(state.farm.campaign,g).eligible)
 
 ## Idempotent: each goal pays once (flag), money is integer; rewards are not market income.
 static func evaluate(state: Dictionary) -> Array:
