@@ -202,6 +202,40 @@ func _init() -> void:
 	Progress.award(wx.state,"agricultura",5,"watered")
 	check(int(Progress.ensure(cx).xp.agricultura)==before_next+5,"o limite diário reinicia no dia seguinte")
 	notes.xp_spam_40=[spam_xp,200]
+	# PF-32: descobertas persistentes, sem pagamento repetido ou por interior.
+	var explore=S.make({"profile":"campaign","regional_atlas":true})
+	var ec: Dictionary=explore.camp()
+	var AT=preload("res://scripts/sim/atlas.gd")
+	var nodes: Dictionary=AT.nodes()
+	var initial_money: int=int(ec.money)
+	check(Progress.discover(explore.state,Vector2(-50,-50),true).is_empty(),"fora do mundo nao descobre")
+	check(Progress.discover(explore.state,nodes["v_praca"],false).is_empty(),"interior nao descobre")
+	explore.state.regional_atlas=false
+	check(Progress.discover(explore.state,nodes["v_praca"],true).is_empty(),"mapa antigo nao descobre marcos indisponiveis")
+	explore.state.regional_atlas=true
+	var seen_count: int=0
+	for id in Progress.LANDMARKS:
+		var ep: Vector2=nodes[id]
+		check(not Progress.discover(explore.state,ep,true).is_empty(),"descoberta do marco "+id)
+		seen_count+=1
+		check(Progress.ensure(ec).landmarks.size()==seen_count,"registro unico por marco")
+		check(Progress.discover(explore.state,ep,true).is_empty(),"revisita nao paga nem duplica "+id)
+	check(int(ec.money)==initial_money+50,"metas de tres e seis marcos pagam 50 moedas uma vez")
+	check(Progress.evaluate(explore.state).is_empty(),"reavaliacao de metas idempotente")
+	var SaveExplore=preload("res://scripts/sim/save_store.gd")
+	var loaded: Dictionary=SaveExplore.decode(SaveExplore.encode(explore.state))
+	check(loaded.has("state"),"save de exploracao valido")
+	if loaded.has("state"):
+		check(Progress.ensure(loaded.state.farm.campaign).landmarks.size()==6,"save preserva seis descobertas")
+		check(Progress.discover(loaded.state,nodes["r4_mirante"],true).is_empty(),"recarregar nao repete premio")
+	var legacy: Dictionary=ec.duplicate(true)
+	legacy.progress.erase("landmarks")
+	check(Progress.ensure(legacy).landmarks.is_empty(),"migracao aditiva de save anterior")
+	var balance_before: int=int(ec.money)
+	ec["upgrades"]={"despensa_casa":true,"galinheiro_ampliado":true}
+	Progress.evaluate(explore.state)
+	check(int(ec.money)==balance_before+45,"metas de melhorias recompensam conclusao")
+	check(Progress.evaluate(explore.state).is_empty(),"melhorias nao pagam novamente")
 	print("M06_PROGRESS ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M06_PROGRESS_OK")
