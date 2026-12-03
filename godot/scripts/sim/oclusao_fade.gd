@@ -15,11 +15,16 @@ static func deve_esmaecer(pes: Vector2,sort_y: float,rect: Rect2) -> bool:
 static func rect_do_sprite(sp: Sprite2D) -> Rect2:
 	if sp.texture==null:
 		return Rect2()
-	var sz: Vector2=sp.texture.get_size()
-	var pos: Vector2=sp.global_position+sp.offset
-	if sp.centered:
-		pos-=sz*0.5
-	return Rect2(pos,sz)
+	# get_rect() respeita região, quadros, centragem e offset em coordenadas locais.
+	# Transformar os quatro cantos evita subestimar/deslocar a copa escalada,
+	# inclusive sob um nó pai transformado ou com escala negativa.
+	var r: Rect2=sp.get_rect()
+	var xf: Transform2D=sp.global_transform
+	var out: Rect2=Rect2(xf*r.position,Vector2.ZERO)
+	out=out.expand(xf*Vector2(r.end.x,r.position.y))
+	out=out.expand(xf*r.end)
+	out=out.expand(xf*Vector2(r.position.x,r.end.y))
+	return out
 
 ## Atualiza o alfa dos candidatos perto do herói. cands: Array de Sprite2D (fatias de construção) e de Node2D com Sprite2D filho (árvores).
 static func atualizar(pes: Vector2,cands: Array,delta: float) -> int:
