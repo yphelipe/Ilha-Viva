@@ -107,6 +107,34 @@ func _init() -> void:
 		var d: float=TM.snap_zoom(1.35,win)*sc
 		check(absf(d-roundf(d))<0.0001,"zoom 1,35 em %s vira razao inteira (%.3f px de tela por pixel de arte)" % [str(win),d])
 		check(absf(1.35*sc-roundf(1.35*sc))>0.005 or win==Vector2(2560,1440),"NEGATIVO: o zoom bruto 1,35 nao era inteiro em %s (%.3f)" % [str(win),1.35*sc])
+	# PF-23: plantio/regas devem atingir o canteiro mais próximo.
+	var beds: Dictionary={"0":[100,100],"1":[124,100],"2":[200,100]}
+	check(CS.nearest_plot(beds,Vector2(123,106))==1,"canteiro vizinho mais proximo vence o primeiro do JSON")
+	check(CS.nearest_plot(beds,Vector2(112,106))==0,"empate usa indice menor")
+	check(CS.nearest_plot({"1":[124,100],"0":[100,100]},Vector2(112,106))==0,"empate independe da ordem")
+	check(CS.nearest_plot(beds,Vector2(400,400))==-1,"fora do alcance nao usa ferramenta")
+	check(CS.nearest_plot({},Vector2.ZERO)==-1,"sem canteiros")
+	# PF-24: menu cancela gesto, bloqueia toque e nao retoma corrida antiga.
+	var ts=preload("res://scripts/touch.gd").new()
+	root.add_child(ts)
+	ts.move_id=3
+	ts.run_id=4
+	ts.axis=Vector2.RIGHT
+	ts.running=true
+	ts.set_blocked(true)
+	check(ts.move_id==-1 and ts.run_id==-1 and ts.axis==Vector2.ZERO and not ts.running,"menu cancela movimento e corrida")
+	var hits: Array=[0]
+	ts.tool_pressed.connect(func(): hits[0]+=1)
+	var ev=InputEventScreenTouch.new()
+	ev.index=6
+	ev.pressed=true
+	ev.position=preload("res://scripts/prefs.gd").layout(ts.get_viewport_rect().size).tool
+	ts._input(ev)
+	check(hits[0]==0,"toque na ferramenta bloqueado enquanto menu esta aberto")
+	ts.set_blocked(false)
+	ts._input(ev)
+	check(hits[0]==1,"ferramenta volta a responder depois de fechar menu")
+	ts.free()
 	print("M18_MELHORIAS ",JSON.stringify({"failures":failures.size(),"capacidade":Campaign.capacity_kg(c),"galinhas_max":Campaign.max_hens(c)}))
 	if failures.is_empty():
 		print("M18_MELHORIAS_OK")
