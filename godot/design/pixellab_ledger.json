@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1445.0,
- "balance_verified_at": "2026-12-03T14:49:55.380884+00:00",
+ "balance_verified": 1441.0,
+ "balance_verified_at": "2026-12-03T15:12:38.049911+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -8262,6 +8262,52 @@
    ],
    "actual": 3.0,
    "balance_after": 1442.0
+  },
+  {
+   "id": "m18_masc_robusto_a_andar_north_r1",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_robusto andar ['north'] tentativa r1 (consistencia entre direcoes)",
+   "balance_before": 1442.0,
+   "created": "2026-12-03T15:11:22.364719+00:00",
+   "job_id": "e23e7956-e264-4ce5-a0be-cecf34fac949",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1441.0
+  },
+  {
+   "id": "m18_masc_robusto_a_andar_south_r2",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_robusto andar ['south'] tentativa r2 (consistencia entre direcoes)",
+   "balance_before": 1441.0,
+   "created": "2026-12-03T15:12:38.049911+00:00",
+   "job_id": "6a89497c-8a44-4686-9b49-62d3e340561c",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 4.0,
+   "balance_after": 1437.0
   }
  ],
  "lot2_authorized": true,
@@ -8274,6 +8320,6 @@
  "lot4_gate_nota": "Gate 1 (80) validado: props/equipamentos (11), interiores (10), construções na régua (6), ícones (15), flora (27+), fauna v3 (cervo, guaxinim com rótulos corrigidos). Gate 2 liberado (cumulativo 180) em 2026-12-02. Gate 3 (260) após validar animações de ações e fauna em série.",
  "lot5_authorized": true,
  "lot5_gate": 2,
- "lot5_note": "Autorização do usuário (03/12/2026, AUTORIZACAO_LOTE_QUALIDADE_800.md, branch planejamento/m06-propriedade-abandonada, commit 761b2e49 e mensagem direta na sessão): até 800 créditos ADICIONAIS: personagens/customização 170, construções 160, interiores/mobília 130, fauna/animações 120, vegetação/terreno/água 80, ferramentas/ações/portas 60 (categoria actions), interface 30, contingência/correções 50. Tetos, não metas. Gates operacionais lot5_gate: 1=piloto até 80 cumulativos; 2=até 300 após evidência comparativa de personagem/customização e casa completa em cena real; 3=até 800 após repetir o padrão em famílias, teste integrado e conciliação. Reserva 300 intocável. Substituição de artes antigas autorizada com rollback (fontes e versão anterior preservadas).",
+ "lot5_note": "Autorização do usuário (03/12/2026, AUTORIZACAO_LOTE_QUALIDADE_800.md, branch planejamento/m06-propriedade-abandonada, commit 761b2e49 e mensagem direta na sessão): até 800 créditos ADICIONAIS: personagens/customização 170, construções 160, interiores/mobília 130, fauna/animações 120, vegetação/terreno/água 80, ferramentas/ações/portas 60 (categoria actions), interface 30, contingência/correções 50. Tetos, não metas. Gates operacionais lot5_gate: 1=piloto até 80 cumulativos; 2=até 300 após evidência comparativa de personagem/customização e casa completa em cena real; 3=até 800 após repetir o padrão em famílias, teste integrado e conciliação. Reserva 300 intocável. Substituição de artes antigas autorizada com rollback (fontes e versão anterior preservadas). | 03/12/2026 (adendo deformacoes dos corpos, PF-15): 5 creditos de characters em 5 amostras de andar do masc_robusto (norte r1-r3, sul r1-r2) para tentar reduzir a diferenca de ombros costas/frente; nenhuma superou a arte vigente (norte 0.71-0.72 contra 0.76); candidatos arquivados fora do pipeline. Categorias lot5 ao fim: actions 60/60, characters 38, furniture_objects 20.",
  "lot5_gate_nota": "Gate 1 (80) em uso: corpo masc_robusto completo (27 cr. com as 3 bases). Gate 2 liberado em 03/12/2026 (cumulativo 300) por evidencia comparativa: qa/m18/corpos_M2_M3robusto_F2_cena_real.png (corpo novo no jogo, mesma escala, matriz de recolor 8928 e hero_tests por corpo verdes, commit ace3d52) e casa completa em cena real (qa/m18 interiores + capturas c01/c10). Sem aprovacao humana de estetica; sem teste no S23."
 }

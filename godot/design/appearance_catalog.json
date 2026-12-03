@@ -169,7 +169,7 @@
     "id": "pele_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     192,
+     191,
      114,
      83
     ]
@@ -196,9 +196,9 @@
     "id": "pele_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     212,
+     211,
      148,
-     118
+     119
     ]
    }
   ],
@@ -288,9 +288,9 @@
     "id": "cabelo_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     90,
-     48,
-     48
+     92,
+     49,
+     49
     ]
    },
    {
@@ -398,9 +398,9 @@
     "id": "jaq_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     129,
-     40,
-     40
+     127,
+     38,
+     39
     ]
    },
    {
@@ -416,9 +416,9 @@
     "id": "jaq_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     126,
-     143,
-     157
+     127,
+     144,
+     158
     ]
    }
   ],
@@ -481,8 +481,8 @@
     "id": "cam_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     182,
-     160,
+     183,
+     161,
      144
     ]
    },
@@ -499,8 +499,8 @@
     "id": "cam_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
+     171,
      170,
-     169,
      178
     ]
    },
@@ -574,17 +574,17 @@
     "nome": "Original (masc_robusto)",
     "rgb": [
      71,
-     61,
-     69
+     62,
+     70
     ]
    },
    {
     "id": "cal_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     56,
+     57,
      62,
-     96
+     95
     ]
    },
    {
@@ -602,7 +602,7 @@
     "rgb": [
      90,
      53,
-     52
+     53
     ]
    }
   ],
@@ -656,18 +656,18 @@
     "id": "bot_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     72,
-     46,
-     53
+     74,
+     50,
+     58
     ]
    },
    {
     "id": "bot_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     100,
-     55,
-     43
+     97,
+     56,
+     47
     ]
    },
    {
@@ -683,8 +683,8 @@
     "id": "bot_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     87,
-     51,
+     85,
+     50,
      51
     ]
    }

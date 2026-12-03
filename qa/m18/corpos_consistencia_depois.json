@@ -1,0 +1,190 @@
+{
+ "metricas": {
+  "masc": {
+   "south": {
+    "altura": 38,
+    "cranio": 14.0,
+    "ombros": 13.0,
+    "quadril": 19.0,
+    "pes_ancora": 0.0,
+    "desvio_pivo": 0.16
+   },
+   "east": {
+    "altura": 37,
+    "cranio": 12.714285714285714,
+    "ombros": 10.5,
+    "quadril": 10.0,
+    "pes_ancora": 1.0,
+    "desvio_pivo": -0.46
+   },
+   "north": {
+    "altura": 38,
+    "cranio": 13.571428571428571,
+    "ombros": 12.25,
+    "quadril": 18.75,
+    "pes_ancora": 2.0,
+    "desvio_pivo": 0.59
+   }
+  },
+  "fem": {
+   "south": {
+    "altura": 37,
+    "cranio": 10.857142857142858,
+    "ombros": 13.5,
+    "quadril": 19.0,
+    "pes_ancora": 1.0,
+    "desvio_pivo": 0.8
+   },
+   "east": {
+    "altura": 38,
+    "cranio": 11.0,
+    "ombros": 10.0,
+    "quadril": 9.0,
+    "pes_ancora": 0.0,
+    "desvio_pivo": -0.06
+   },
+   "north": {
+    "altura": 38,
+    "cranio": 11.0,
+    "ombros": 12.5,
+    "quadril": 17.75,
+    "pes_ancora": 1.0,
+    "desvio_pivo": 0.52
+   }
+  },
+  "masc_robusto": {
+   "south": {
+    "altura": 37,
+    "cranio": 12.571428571428571,
+    "ombros": 22.25,
+    "quadril": 27.0,
+    "pes_ancora": 1.0,
+    "desvio_pivo": -0.73
+   },
+   "east": {
+    "altura": 37,
+    "cranio": 12.142857142857142,
+    "ombros": 11.25,
+    "quadril": 9.5,
+    "pes_ancora": 2.0,
+    "desvio_pivo": 1.12
+   },
+   "north": {
+    "altura": 37,
+    "cranio": 10.857142857142858,
+    "ombros": 17.0,
+    "quadril": 26.0,
+    "pes_ancora": 2.0,
+    "desvio_pivo": 0.77
+   }
+  },
+  "masc_esguio": {
+   "south": {
+    "altura": 38,
+    "cranio": 12.142857142857142,
+    "ombros": 17.75,
+    "quadril": 22.0,
+    "pes_ancora": 0.0,
+    "desvio_pivo": 0.22
+   },
+   "east": {
+    "altura": 38,
+    "cranio": 11.714285714285714,
+    "ombros": 8.0,
+    "quadril": 9.0,
+    "pes_ancora": 1.0,
+    "desvio_pivo": 0.25
+   },
+   "north": {
+    "altura": 37,
+    "cranio": 11.285714285714286,
+    "ombros": 15.25,
+    "quadril": 20.5,
+    "pes_ancora": 1.0,
+    "desvio_pivo": 0.21
+   }
+  },
+  "fem_robusta": {
+   "south": {
+    "altura": 38,
+    "cranio": 13.142857142857142,
+    "ombros": 13.75,
+    "quadril": 20.0,
+    "pes_ancora": 1.0,
+    "desvio_pivo": 0.65
+   },
+   "east": {
+    "altura": 38,
+    "cranio": 12.714285714285714,
+    "ombros": 9.75,
+    "quadril": 10.0,
+    "pes_ancora": 0.0,
+    "desvio_pivo": 0.08
+   },
+   "north": {
+    "altura": 38,
+    "cranio": 12.714285714285714,
+    "ombros": 14.5,
+    "quadril": 20.5,
+    "pes_ancora": 1.0,
+    "desvio_pivo": 0.34
+   }
+  },
+  "fem_esguia": {
+   "south": {
+    "altura": 38,
+    "cranio": 13.0,
+    "ombros": 12.0,
+    "quadril": 14.0,
+    "pes_ancora": 0.0,
+    "desvio_pivo": 0.3
+   },
+   "east": {
+    "altura": 38,
+    "cranio": 15.714285714285714,
+    "ombros": 13.25,
+    "quadril": 7.0,
+    "pes_ancora": 0.0,
+    "desvio_pivo": -0.19
+   },
+   "north": {
+    "altura": 37,
+    "cranio": 12.857142857142858,
+    "ombros": 11.75,
+    "quadril": 14.25,
+    "pes_ancora": 2.0,
+    "desvio_pivo": 0.24
+   }
+  }
+ },
+ "violacoes": {
+  "masc": [],
+  "fem": [],
+  "masc_robusto": [],
+  "masc_esguio": [],
+  "fem_robusta": [],
+  "fem_esguia": []
+ },
+ "chapeu": [],
+ "limites": {
+  "altura": 1,
+  "cabeca_fc": 2.0,
+  "cabeca_lf": [
+   0.75,
+   1.15
+  ],
+  "cabeca_lf_apendice": 1.3,
+  "ombros_cf": 0.85,
+  "ombros_lf": [
+   0.4,
+   1.0
+  ],
+  "quadril_cf": [
+   0.8,
+   1.25
+  ],
+  "pes_ancora": 2,
+  "pivo": 1.5,
+  "chapeu_rosto": 0.12
+ }
+}

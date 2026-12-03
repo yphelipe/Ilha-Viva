@@ -153,6 +153,8 @@ jobs:
           python3 tools/qa_interior_criterios.py --check
           python3 tools/qa_piso_ruido.py --selftest
           python3 tools/qa_piso_ruido.py --check
+          python3 tools/qa_corpo_consistencia.py --selftest
+          python3 tools/qa_corpo_consistencia.py --check
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/escala_ativos_tests.gd 2>&1 | tee "$RUNNER_TEMP/escala_ativos.log"
           grep -q M15_ESCALA_OK "$RUNNER_TEMP/escala_ativos.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/escala_ativos.log"
@@ -204,6 +206,9 @@ jobs:
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/melhorias_tests.gd 2>&1 | tee "$RUNNER_TEMP/melhorias.log"
           grep -q M18_MELHORIAS_OK "$RUNNER_TEMP/melhorias.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/melhorias.log"
+          timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/corpos_consistencia_tests.gd 2>&1 | tee "$RUNNER_TEMP/corpos_consistencia.log"
+          grep -q M18_CORPOS_CONSISTENCIA_OK "$RUNNER_TEMP/corpos_consistencia.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/corpos_consistencia.log"
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/ia_tests.gd 2>&1 | tee "$RUNNER_TEMP/ia.log"
           grep -q M08_IA_OK "$RUNNER_TEMP/ia.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/ia.log"

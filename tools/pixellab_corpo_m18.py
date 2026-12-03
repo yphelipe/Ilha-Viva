@@ -56,10 +56,11 @@ if __name__ == "__main__":
             body = {"character_id": CH, "mode": "template", "template_animation_id": TPL[act], "animation_name": act, "directions": dirs}; cat = "characters"
         else:
             body = {"character_id": CH, "mode": "v3", "animation_name": f"{act}_v1", "action_description": ACOES[act], "frame_count": 8, "directions": dirs, "keep_first_frame": False}; cat = "actions"
-        aid = f"m18_{corpo}_{tent}_{act}_{'-'.join(dirs)}"
-        ok, r, e = P.paid(aid, cat, "lot5", len(dirs), "/characters/animations", body, note=f"M18 {corpo} {act} {dirs}")
+        rep = sys.argv[6] if len(sys.argv) > 6 else ""          # tentativa extra (ex.: r1): id proprio no ledger e pasta candidata, NAO sobrescreve a arte vigente
+        aid = f"m18_{corpo}_{tent}_{act}_{'-'.join(dirs)}" + (f"_{rep}" if rep else "")
+        ok, r, e = P.paid(aid, cat, "lot5", len(dirs), "/characters/animations", body, note=f"M18 {corpo} {act} {dirs}" + (f" tentativa {rep} (consistencia entre direcoes)" if rep else ""))
         if ok:
-            dest = P.ART / "hero" / f"{corpo}_{act}"
+            dest = P.ART / "hero" / (f"{corpo}_{act}" + (f"_{rep}" if rep else ""))
             old = json.loads((dest / "manifest.json").read_text()) if (dest / "manifest.json").exists() else {}
             old.update(P.save_frames(r["jobs"], dirs, dest)); dest.mkdir(parents=True, exist_ok=True); (dest / "manifest.json").write_text(json.dumps(old, indent=1))
         print(aid, ok)

@@ -634,9 +634,12 @@ func hat_pack_for(profile: Dictionary) -> Dictionary:
 	if hat_tex_cache.has(cache_key):
 		return hat_tex_cache[cache_key]
 	var h: Dictionary=hl.hats[layer]
+	var spr: Dictionary=h.sprites
+	if h.has("sprites_corpo") and h.sprites_corpo.has(key):
+		spr=h.sprites_corpo[key]                      # corpos novos: chapeu reescalado e ancorado a propria cabeca
 	var tex: Dictionary={}
-	for v in h.sprites:
-		var t=load("res://data/"+h.sprites[v].file)
+	for v in spr:
+		var t=load("res://data/"+spr[v].file)
 		if t is Texture2D:
 			tex[v]=t
 	var pos: Dictionary={}

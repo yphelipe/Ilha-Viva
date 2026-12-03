@@ -154,7 +154,15 @@ def build():
             for c in post._palette(tool_files, 80):
                 if min(sum((a - b) ** 2 for a, b in zip(c, q)) for q in pal) > 13 ** 2:
                     pal_t.append(c)
-        small = {k: [post._shrink(im, scale, pal_t if k[0] in TOOLS else pal) for im in v] for k, v in raw.items()}
+        # corpos novos: escala isotropica POR DIRECAO (altura util = alvo em S/L/N). O template gera cada direcao com altura/proporcao ligeiramente diferente;
+        # uma escala so (do leste) deixava a vista norte 2 px mais alta que o sul. masc/fem (aprovados) mantem a escala unica.
+        scales = {"east": scale, "west": scale, "south": scale, "north": scale}
+        if key not in ("masc", "fem"):
+            for dd in ("south", "north"):
+                hd_ = sorted(bs.fig_height(im) for im in raw[("walk", dd)])
+                scales[dd] = round(bs.TARGET_H / hd_[len(hd_) // 2], 4)
+        small = {k: [post._shrink(im, scales[k[1]], pal_t if k[0] in TOOLS else pal) for im in v] for k, v in raw.items()}
+        scale_dir = {d: scales[d] for d in ("south", "east", "north")}
         allims = [im for k, v in small.items() if k[0] not in TOOLS for im in v]
         cmap = bs.color_materials(allims, key)
         atlas, images, masks, feet_data, pairs = {"walk": {}, "run": {}, "idle": {}, "pickup": {}, **{a: {} for a in TOOLS if (a, "east") in raw}}, {}, {}, {}, []
@@ -179,8 +187,20 @@ def build():
             fl = min(floors["east"], ims_e[0].height - 1)   # pe na ultima linha da imagem (corpo novo): a faixa de contato nao pode sair da tela
             feet[act] = {"feet": ans.gait_feet(files, fl, delta), "delta_medido": delta, "D_medido": (m or {}).get("D_px", 0)}
             shutil.rmtree(tmp)
+        # pivo = centro dos PES (15% inferiores da figura; media dos quadros, ou so o 1o quadro nas ferramentas), nao o centro do canvas:
+        # cabelo/rabo de cavalo/ferramenta nao podem deslocar o corpo em relacao ao ponto de apoio (corpos novos; masc/fem inalterados)
+        def _feet_cx(ims_, first_only):
+            cs = []
+            for im_ in (ims_[:1] if first_only else ims_):
+                al = np.array(im_)[..., 3] > 127
+                ys0, xs0 = np.nonzero(al)
+                h0 = ys0.max() - ys0.min() + 1
+                sel = ys0 >= ys0.max() - max(2, int(round(h0 * 0.15)))
+                cs.append(float(xs0[sel].mean()) + 0.5)
+            return float(np.mean(cs))
         for (act, d), ims in small.items():
             dk = {"south": "down", "west": "left", "east": "right", "north": "up"}[d]
+            pivot_x = _feet_cx(ims, act in TOOLS) if key not in ("masc", "fem") else ims[0].width / 2.0
             floor = floors[d] if (act not in TOOLS and not (act == "pickup" and key not in ("masc", "fem"))) else ims[0].getchannel("A").getbbox()[3]   # ferramentas: pé = base do 1º quadro (figura em pé)
             seq = []
             for i, im in enumerate(ims):
@@ -250,7 +270,7 @@ def build():
                 masks[fid] = f"hero_anim_{key}/mask_{fid}.png"
                 pairs.append((im, mk))
                 bb = im.getchannel("A").getbbox()
-                seq.append({"id": fid, "w": im.width, "h": im.height, "ax": (bb[0] + bb[2]) / 2.0 if act == "pickup" else im.width / 2.0, "ay": float(floor), "mirror": False, "s": 1.0, "cyc": float(CYC_B.get(act, {}).get("D", 24.0 if act == "walk" else 44.0)) if act in ("walk", "run") else 0.0, **({"cum": CYC_B[act]["cum"]} if act in ("walk", "run") and CYC_B.get(act, {}).get("cum") else {})})
+                seq.append({"id": fid, "w": im.width, "h": im.height, "ax": (bb[0] + bb[2]) / 2.0 if act == "pickup" else round(pivot_x, 2), "ay": float(floor), "mirror": False, "s": 1.0, "cyc": float(CYC_B.get(act, {}).get("D", 24.0 if act == "walk" else 44.0)) if act in ("walk", "run") else 0.0, **({"cum": CYC_B[act]["cum"]} if act in ("walk", "run") and CYC_B.get(act, {}).get("cum") else {})})
             atlas[act][dk] = seq
         # idle = primeiro quadro da caminhada em cada direção
         for dk in ("down", "left", "right", "up"):
@@ -282,7 +302,7 @@ def build():
         cp.write_text(json.dumps(cat, indent=1, ensure_ascii=False))
         reg = json.loads((ROOT / "godot/design/acoes_protagonista_m06.json").read_text())["acoes"]
         pend = sorted({str(a["clip_novo"]) for a in reg.values() if a.get("status_arte") == "disponivel" and a.get("clip_novo") and a["clip_novo"] not in atlas}) if key not in ("masc", "fem") else []   # clipes de acao ainda nao gerados neste corpo (o jogo tolera: a acao funciona sem animacao e o Diario conta)
-        out["bodies"][key] = {"sex": sex, "scale": scale, "atlas": atlas, "images": images, "masks": masks, "materials": mats, "feet": feet, "floor": floors, "pendentes": pend}
+        out["bodies"][key] = {"sex": sex, "scale": scale, "scale_dir": scale_dir, "atlas": atlas, "images": images, "masks": masks, "materials": mats, "feet": feet, "floor": floors, "pendentes": pend}
         print(f"hero_anim {key}: escala {scale}", {a: {d: len(s) for d, s in v.items()} for a, v in atlas.items()})
     (DATA / "hero_anim.json").write_text(json.dumps(out))
 
