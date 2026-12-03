@@ -2,6 +2,7 @@ extends RefCounted
 ## M18: auditoria física de colisões com a física real do herói (círculo r=2,5, camada 1). Transparência/fade não substitui colisão.
 ## Categorias auditadas: árvores, decoração sólida (pedra, arbusto, objetos, plantas altas, construções do povoado), margem (pedras/galho), faixa de base das fachadas.
 const TOLERANCIA_PROF=6          # px que o pé pode entrar na base da fachada (a sombra/contorno da arte); mais que isso é parede atravessável
+const FRAC_MIN_INTERIOR=0.6      # fração mínima das células livres do piso alcançáveis a partir de fora pela porta
 const SOLIDOS_X_NAO=["capim_alto","capim_ralo","raizes"]
 static var _forma: CircleShape2D
 static func _bloqueado(w, p: Vector2) -> bool:
@@ -91,7 +92,15 @@ static func entradas(w, id: String, porta_a: Vector2, porta_b: Vector2, folga: f
 					ilegais.append(wp2.round())
 			vis[n2.y*nx+n2.x]=1
 			fila.append(n2)
-	return {"ok":ilegais.is_empty(),"dentro":dentro,"ilegais":ilegais.slice(0,6),"n_ilegais":ilegais.size()}
+	# porta bloqueada (móvel/arbusto/parede no vão) deixava dentro=0 e ilegais=[] -> passava como "ok" (PF-01): o interior precisa ser alcançável e a porta livre
+	var total: int=0
+	for j in range(ny):
+		for i in range(nx):
+			if Geometry2D.is_point_in_polygon(r.position+Vector2(i*st,j*st),poly) and bloq[j*nx+i]==0:
+				total+=1
+	var frac: float=float(dentro)/float(maxi(total,1))
+	var porta_ok: bool=dentro>0 and frac>=FRAC_MIN_INTERIOR
+	return {"ok":ilegais.is_empty() and porta_ok,"dentro":dentro,"livres":total,"frac":snappedf(frac,0.01),"porta_ok":porta_ok,"ilegais":ilegais.slice(0,6),"n_ilegais":ilegais.size()}
 
 ## Faixa de base das fachadas: ponto de pé (círculo do herói) dentro dos 8 px inferiores de uma coluna opaca da arte e fora da folga da porta deve estar bloqueado.
 ## (A arte acima da base é alta de propósito: o herói passa ATRÁS dela, não através dela.)
@@ -189,4 +198,44 @@ static func sobreposicoes(w) -> Dictionary:
 		for j in range(i+1,solidos.size()):
 			if (solidos[i].p as Vector2).distance_to(solidos[j].p)<6.0:
 				falhas.append("%s x %s @%s" % [solidos[i].nome,solidos[j].nome,str((solidos[i].p as Vector2).round())])
+	return {"n":n,"falhas":falhas}
+
+
+## PF-01: varredura de perímetro independente da ordem de visita. Para cada amostra (a cada 3 px) de TODAS as arestas e cantos da pegada, lança raios de fora para dentro (normal e diagonais ±45°, passos de 2 px,
+## círculo do herói, camada 1). Todo raio fora da folga da porta tem que ser interceptado por algum colisor (ou nascer/terminar dentro de um sólido). Raio livre = parede atravessável, mesmo na corrida/diagonal.
+static func perimetro(w, id: String, porta_a: Vector2, porta_b: Vector2, folga: float=14.0) -> Dictionary:
+	if not w.rooms.has(id):
+		return {"n":0,"falhas":[]}
+	var poly: PackedVector2Array=w.rooms[id].polygon
+	var falhas: Array=[]
+	var n: int=0
+	var cx: Vector2=Vector2.ZERO
+	for p in poly:
+		cx+=p
+	cx/=float(poly.size())
+	for i in range(poly.size()):
+		var a: Vector2=poly[i]
+		var b: Vector2=poly[(i+1)%poly.size()]
+		var comp: float=a.distance_to(b)
+		var dir: Vector2=(b-a)/maxf(comp,0.001)
+		var nrm: Vector2=Vector2(-dir.y,dir.x)
+		if (cx-a).dot(nrm)<0.0:
+			nrm=-nrm                           # normal para dentro
+		var passos: int=maxi(1,int(comp/3.0))
+		for k in range(passos+1):
+			var q: Vector2=a+dir*(comp*float(k)/float(passos))
+			if Geometry2D.get_closest_point_to_segment(q,porta_a,porta_b).distance_to(q)<=folga:
+				continue
+			for ang in [0.0,PI/4.0,-PI/4.0]:
+				var d: Vector2=nrm.rotated(ang)
+				var ini: Vector2=q-d*12.0
+				var livre: bool=true
+				for s in range(0,13):          # 12 px antes da aresta até 12 depois, 2 px por passo
+					if _bloqueado(w,ini+d*(float(s)*2.0)):
+						livre=false
+						break
+				n+=1
+				if livre:
+					falhas.append("%s ang%d" % [str(q.round()),int(rad_to_deg(ang))])
+					break
 	return {"n":n,"falhas":falhas}

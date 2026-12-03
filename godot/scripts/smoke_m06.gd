@@ -134,9 +134,103 @@ static func colisao_checks(w) -> String:
 		var e: Dictionary=Q.entradas(w,id,da,db)
 		if not e.ok:
 			return "%s: entrada fora do portal (%d células, ex.: %s) %s" % [id,int(e.get("n_ilegais",0)),str(e.get("ilegais",[])),str(e.get("msg",""))]
+		var pm: Dictionary=Q.perimetro(w,id,da,db)
+		if not pm.falhas.is_empty():
+			return "%s: parede atravessável no perímetro (%d de %d raios, ex.: %s)" % [id,pm.falhas.size(),pm.n,str(pm.falhas.slice(0,3))]
 		var f: Dictionary=Q.fachada_base(w,id,da,db)
 		if not f.falhas.is_empty():
 			return "%s: fachada atravessável (%d colunas, ex.: %s)" % [id,f.falhas.size(),str(f.falhas.slice(0,3))]
+	return ""
+
+## PF-01: o verificador de colisão precisa FALHAR com defeitos controlados no mundo real (e voltar a passar ao reverter). Cada defeito é injetado, aferido e revertido.
+static func _corpos_com_ponto(w, pt: Vector2, raio: float=5.0) -> Array:
+	var f: CircleShape2D=CircleShape2D.new()
+	f.radius=raio
+	var q: PhysicsShapeQueryParameters2D=PhysicsShapeQueryParameters2D.new()
+	q.shape=f
+	q.collision_mask=1
+	q.transform=Transform2D(0.0,pt)
+	var r: Array=[]
+	for h in w.get_world_2d().direct_space_state.intersect_shape(q,64):
+		var c=h.collider
+		if c is StaticBody2D and not r.has(c):
+			r.append(c)
+	return r
+
+static func colisao_negativos(w) -> String:
+	var Q=preload("res://scripts/qa_colisoes.gd")
+	var tree=w.get_tree()
+	# N1: tronco sem colisor -> auditar() acusa a árvore
+	var alvo=null
+	var corpos: Array=[]
+	for t in w.trees:
+		corpos=_corpos_com_ponto(w,t.node.position+Vector2(0,-2),3.0)
+		if not corpos.is_empty():
+			alvo=t
+			break
+	if alvo==null:
+		return "N1 sem árvore com colisor retangular para a fixture"
+	for c in corpos:
+		c.set_meta("camada_orig",c.collision_layer)
+		c.collision_layer=0
+	await tree.physics_frame
+	await tree.physics_frame
+	var r1: Dictionary=Q.auditar(w)
+	for c in corpos:
+		c.collision_layer=int(c.get_meta("camada_orig"))
+	await tree.physics_frame
+	await tree.physics_frame
+	if r1.falhas.is_empty():
+		return "N1 árvore sem colisor NÃO foi detectada"
+	if not Q.auditar(w).falhas.is_empty():
+		return "N1 reverter a fixture não restaurou a colisão"
+	for id in ["casa","celeiro","venda_helena"]:
+		if not w.interior.has(id):
+			continue
+		var lay: Dictionary=w.interior[id]
+		var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+		var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+		var poly: PackedVector2Array=w.rooms[id].polygon
+		# N2: furo REAL na parede: desliga todo colisor que cubra o meio da aresta mais afastada da porta (a casa tem barreira dupla; um furo só existe se todas caírem)
+		var mid_porta: Vector2=(da+db)*0.5
+		var melhor: float=-1.0
+		var ponto: Vector2=Vector2.ZERO
+		for q in range(poly.size()):
+			var m: Vector2=(poly[q]+poly[(q+1)%poly.size()])*0.5
+			if m.distance_to(mid_porta)>melhor and Geometry2D.get_closest_point_to_segment(m,da,db).distance_to(m)>30.0:
+				melhor=m.distance_to(mid_porta)
+				ponto=m
+		var furados: Array=_corpos_com_ponto(w,ponto,16.0)
+		if furados.is_empty():
+			return "N2 %s: nenhum colisor na aresta escolhida (%s) para a fixture" % [id,str(ponto)]
+		for c in furados:
+			c.set_meta("camada_orig",c.collision_layer)
+			c.collision_layer=0
+		await tree.physics_frame
+		await tree.physics_frame
+		var e2: Dictionary=Q.entradas(w,id,da,db)
+		var p2: Dictionary=Q.perimetro(w,id,da,db)
+		for c in furados:
+			c.collision_layer=int(c.get_meta("camada_orig"))
+		await tree.physics_frame
+		await tree.physics_frame
+		if e2.ok or p2.falhas.is_empty():
+			return "N2 %s: furo na parede não detectado (entradas.ok=%s perimetro livres=%d, %d colisores removidos em %s)" % [id,str(e2.ok),p2.falhas.size(),furados.size(),str(ponto)]
+		# N3: porta bloqueada por um sólido no vão -> interior inalcançável
+		var mid_d: Vector2=(da+db)*0.5
+		var inward: Vector2=Vector2(0,-1)
+		var bloco=w._box(mid_d+inward*6.0,Vector2(absf(db.x-da.x)+12.0,22.0))
+		await tree.physics_frame
+		await tree.physics_frame
+		var e3: Dictionary=Q.entradas(w,id,da,db)
+		bloco.free()
+		await tree.physics_frame
+		await tree.physics_frame
+		if e3.ok:
+			return "N3 %s: porta bloqueada NÃO foi detectada (%s)" % [id,str(e3)]
+		var e4: Dictionary=Q.entradas(w,id,da,db)
+		if not e4.ok or not Q.perimetro(w,id,da,db).falhas.is_empty():
+			return "N3 %s: reverter a fixture não restaurou a passagem pela porta (%s)" % [id,str(e4)]
 	return ""
 
 ## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,
@@ -469,6 +563,10 @@ static func run(w) -> void:
 	var colerr: String=colisao_checks(w)
 	if colerr!="":
 		fail(w,47,"colisão: "+colerr)
+		return
+	var nerr: String=await colisao_negativos(w)
+	if nerr!="":
+		fail(w,49,"colisão (fixtures negativas): "+nerr)
 		return
 	var aerr: String=acesso_checks(w)
 	if aerr!="":

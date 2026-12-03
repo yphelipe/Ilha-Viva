@@ -2175,13 +2175,15 @@ func _capture(folder: String) -> void:
 			var kk: String=str(f).split("@")[0]
 			hist[kk]=int(hist.get(kk,0))+1
 		print("M18_COLISOES n=",rr.n," falhas=",rr.falhas.size()," ",hist)
-		for rid in ["casa","celeiro","galinheiro","deposito"]:
+		for rid in interior:
 			if interior.has(rid):
 				var da: Vector2=Vector2(interior[rid].door.a[0],interior[rid].door.a[1])
 				var db: Vector2=Vector2(interior[rid].door.b[0],interior[rid].door.b[1])
 				print("M18_ENTRADA ",rid," ",preload("res://scripts/qa_colisoes.gd").entradas(self,rid,da,db))
 				var fb: Dictionary=preload("res://scripts/qa_colisoes.gd").fachada_base(self,rid,da,db)
 				print("M18_FACHADA ",rid," n=",fb.n," falhas=",fb.falhas.size()," ",fb.falhas.slice(0,8))
+				var pm: Dictionary=preload("res://scripts/qa_colisoes.gd").perimetro(self,rid,da,db)
+				print("M18_PERIMETRO ",rid," raios=",pm.n," livres=",pm.falhas.size()," ",pm.falhas.slice(0,6))
 		var so: Dictionary=preload("res://scripts/qa_colisoes.gd").sobreposicoes(self)
 		print("M18_SOBREPOSICOES n=",so.n," falhas=",so.falhas.size()," ",so.falhas.slice(0,30))
 		ok=true
