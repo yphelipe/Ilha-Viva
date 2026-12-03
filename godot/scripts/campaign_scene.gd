@@ -348,7 +348,6 @@ func actions_here() -> Array:
 					out.append({"label":"Chocar ovos" if int(c.get("brood",{}).get("eggs",0))==0 else "Choca em andamento","kind":"brood"})
 	var plot=_near_plot()
 	if plot>=0:
-		vale.selected_plot=plot
 		var info=Campaign.crop_progress(sim.state,plot)
 		if info.kind=="empty":
 			for crop in ["lettuce","bean","carrot","tomato"]:
@@ -453,6 +452,30 @@ func tool_names(a: Dictionary) -> Array:
 	if str(a.get("kind",""))=="plant" and a.has("crop"):
 		return ["Plantar",str(SEED_LABELS.get(str(a.crop),"Muda"))]
 	return TOOL_NAMES.get(str(a.get("kind","")),["",""]) if not a.is_empty() else ["",""]
+
+## PF-31: leitura do canteiro e da ferramenta sem alterar o estado.
+static func plot_caption(info: Dictionary,seed: String,stock: float) -> String:
+	match str(info.get("kind","empty")):
+		"empty":
+			return "Canteiro livre • %s: %d mudas" % [str(SEED_LABELS.get(seed,"Plantio")),floori(stock)]
+		"ready":
+			return "%s • Pronto para colher" % str(SEED_LABELS.get(str(info.get("crop","")),"Cultivo"))
+		"frozen":
+			return "%s • Aguarde o degelo" % str(SEED_LABELS.get(str(info.get("crop","")),"Cultivo"))
+	return "%s • Crescimento %d%%" % [str(SEED_LABELS.get(str(info.get("crop","")),"Cultivo")),clampi(floori(float(info.get("progress",0.0))*100.0),0,99)]
+
+func plot_feedback(a: Dictionary) -> String:
+	if str(a.get("kind","")) not in ["plant","harvest","water"]:
+		return ""
+	var idx: int=int(a.get("index",-1))
+	if idx<0:
+		return ""
+	var info: Dictionary=Campaign.crop_progress(vale.sim.state,idx)
+	var seed: String=str(a.get("crop",""))
+	var stock: float=0.0
+	if Campaign.CROPS.has(seed):
+		stock=Campaign.qty(camp(),str(Campaign.CROPS[seed].seed))
+	return plot_caption(info,seed,stock)
 
 func primary_label() -> String:
 	var a: Dictionary=primary_action()
