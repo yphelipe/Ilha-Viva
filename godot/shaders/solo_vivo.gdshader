@@ -48,7 +48,8 @@ void fragment() {
 	c = mix(c, vec3(0.52, 0.42, 0.29) * (1.0 - 0.28 * wq), bare * k);
 	c = mix(c, c * vec3(0.90, 1.0, 0.84), step(0.5, s.b + (n - 0.5) * 0.3) * grassy * 0.35 * k);
 	// lama: manchas binárias onde úmido e gasto/caminho
-	float mud_score = wet_raw * (wear * 1.3 + dirt * 0.35) + (n - 0.5) * 0.25;
+	// M18: a lama vem do PISOTEIO (caminho gasto); solo escuro de remendo (húmus, várzea) não vira placa marrom só porque chove (peso do chão genérico 0,35 -> 0,12)
+	float mud_score = wet_raw * (wear * 1.3 + dirt * 0.12) + (n - 0.5) * 0.25;
 	float mud = step(0.42, mud_score) * (1.0 - blue);
 	c = mix(c, vec3(0.31, 0.23, 0.16), mud * 0.7 * k);
 	// poças: forma por ruído de baixa frequência pixelado; 3 tons chapados (aro úmido, água, brilho de céu), cobertura máxima ~45%

@@ -220,6 +220,14 @@
    "motivo": "",
    "alvo_px": 165
   },
+  "mercado_comunitario": {
+   "cat": "construcao",
+   "eixo": "w",
+   "m": 8.0,
+   "exag": 1.0,
+   "motivo": "M18: refaz o mercado comunitário no estilo enxaimel/toldo listrado dos demais prédios do povoado (o estábulo marrom liso destoava)",
+   "alvo_px": 165
+  },
   "poco_pedra": {
    "cat": "construcao",
    "eixo": "w",

@@ -31,7 +31,7 @@ PLAN = {
    "consultorio_clara": {"arte": "casa_vizinha", "pe": [330, 392], "porta": [330, 358], "funcao": "atendimento veterinário e moradia de Clara"},
    "venda_helena": {"arte": "comercio_helena", "pe": [560, 392], "porta": [560, 358], "funcao": "comércio e moradia de Helena"},
    "oficina_tobias": {"arte": "oficina_tobias", "pe": [890, 396], "porta": [890, 362], "funcao": "oficina e moradia de Tobias"},
-   "mercado_comunitario": {"arte": "estabulo", "pe": [1196, 390], "porta": [1196, 356], "funcao": "mercado e abrigo comunitário (feiras, festas)"},
+   "mercado_comunitario": {"arte": "mercado_comunitario", "pe": [1196, 390], "porta": [1196, 356], "funcao": "mercado e abrigo comunitário (feiras, festas)"},
  },
  "pocos": [[640, 440]], "bancos": [[470, 440], [650, 360]],
  "tamanho_mundo": [3072, 784],

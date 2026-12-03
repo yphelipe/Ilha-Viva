@@ -184,7 +184,7 @@
    "funcao": "oficina e moradia de Tobias"
   },
   "mercado_comunitario": {
-   "arte": "estabulo",
+   "arte": "mercado_comunitario",
    "pe": [
     1196,
     390

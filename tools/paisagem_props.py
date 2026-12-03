@@ -214,7 +214,7 @@ def build():
         "amoreira": (1.0, True), "arbusto_baga": (1.0, True), "capim_alto": (1.0, True), "capim_ralo": (1.0, True),
         "raizes": (1.0, False), "taboa": (0.92, True), "vitoria_regia": (1.0, False), "pedra_grande": (0.9, False),
         "abrigo_pasto": (1.0, False), "poco_pedra": (1.0, False),
-        "oficina_tobias": (1.0, False), "comercio_helena": (1.0, False), "casa_vizinha": (1.0, False), "estabulo": (1.0, False),
+        "oficina_tobias": (1.0, False), "comercio_helena": (1.0, False), "casa_vizinha": (1.0, False), "estabulo": (1.0, False), "mercado_comunitario": (1.0, False),
     }
     for fid, (keep, seas) in X.items():
         im = load_fl(fid)

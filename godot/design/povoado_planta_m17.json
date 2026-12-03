@@ -4715,7 +4715,7 @@
    "solo": "argiloso_pesado_planalto",
    "declividade_pct": 2.69,
    "interior": "sala_jogavel_m18",
-   "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
+   "interior_nota": "M18 P0b: sala jogável (design/interiores_povoado_m18.json, tools/interiores_povoado_m18.py): paredes físicas com vão só na porta, mobília, estação do morador; o atendimento continua no nó do grafo (porta) e o morador é desenhado na estação"
   },
   "consultorio_clara": {
    "arte": "casa_vizinha",
@@ -4731,7 +4731,7 @@
    "solo": "argiloso_pesado_planalto",
    "declividade_pct": 2.44,
    "interior": "sala_jogavel_m18",
-   "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
+   "interior_nota": "M18 P0b: sala jogável (design/interiores_povoado_m18.json, tools/interiores_povoado_m18.py): paredes físicas com vão só na porta, mobília, estação do morador; o atendimento continua no nó do grafo (porta) e o morador é desenhado na estação"
   },
   "oficina_tobias": {
    "arte": "oficina_tobias",
@@ -4747,10 +4747,10 @@
    "solo": "franco_argiloso_coluvio",
    "declividade_pct": 5.74,
    "interior": "sala_jogavel_m18",
-   "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
+   "interior_nota": "M18 P0b: sala jogável (design/interiores_povoado_m18.json, tools/interiores_povoado_m18.py): paredes físicas com vão só na porta, mobília, estação do morador; o atendimento continua no nó do grafo (porta) e o morador é desenhado na estação"
   },
   "mercado_comunitario": {
-   "arte": "estabulo",
+   "arte": "mercado_comunitario",
    "pe": [
     676.0,
     660.0
@@ -4763,7 +4763,7 @@
    "solo": "franco_argiloso_coluvio",
    "declividade_pct": 4.23,
    "interior": "sala_jogavel_m18",
-   "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
+   "interior_nota": "M18 P0b: sala jogável (design/interiores_povoado_m18.json, tools/interiores_povoado_m18.py): paredes físicas com vão só na porta, mobília, estação do morador; o atendimento continua no nó do grafo (porta) e o morador é desenhado na estação"
   }
  },
  "pocos": [

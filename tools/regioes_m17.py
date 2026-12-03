@@ -99,6 +99,7 @@ def soil_grade(img, region, atlas, L, season):
     a[..., :3] = np.clip(out, 0, 1)
     return Image.fromarray((a * 255).astype(np.uint8), "RGBA")
 
+ALFA_SOLO = {7: 0.60}      # opacidade do overlay por unidade de solo
 SOIL_TS = {6: "solo_pedregal", 2: "solo_varzea_b", 7: "solo_humus_c", 1: "solo_silte"}     # unidade de solo do atlas -> tileset PixelLab (grama -> solo)
 
 def soil_overlay_factory(region, atlas, L):
@@ -159,7 +160,12 @@ def soil_overlay_factory(region, atlas, L):
                         continue
                     tile = G.pick(ts, v, cx, cy)
                     if tile is not None:
-                        res.alpha_composite(sem_base(tile, ts), (cx * TS, cy * TS))
+                        t2 = sem_base(tile, ts)
+                        if k in ALFA_SOLO:        # M18: húmus escuro em área grande vira "terra sobre grama" (a grama aparece por baixo), não placa marrom
+                            a2 = np.array(t2)
+                            a2[..., 3] = (a2[..., 3].astype(np.float32) * ALFA_SOLO[k]).astype(np.uint8)
+                            t2 = Image.fromarray(a2, "RGBA")
+                        res.alpha_composite(t2, (cx * TS, cy * TS))
             if k == 6:
                 stones |= m
         res = res.crop((0, 0, wd, h))
@@ -171,7 +177,7 @@ def soil_overlay_factory(region, atlas, L):
         lowf_mid = lowf_mid_global
         yy0, xx0 = np.mgrid[0:h, 0:wd]
         hs0 = (((xx0 // 2) * 2654435761) ^ ((yy0 // 2) * 40503) ^ (region * 977)) & 0xFFFF
-        gain = 0.80 + 0.40 * lowf
+        gain = 0.88 + 0.40 * lowf
         gain = np.where(chg & ((hs0 % 11) == 0), gain * 0.78, gain)
         gain = np.where(chg & ((hs0 % 13) == 1), gain * 1.28, gain)
         cur_px[..., :3] = np.where(chg[..., None], np.clip(cur_px[..., :3].astype(np.float32) * gain[..., None], 0, 255).astype(np.uint8), cur_px[..., :3])

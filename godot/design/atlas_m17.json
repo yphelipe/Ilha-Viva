@@ -2039,7 +2039,7 @@
    "solo": "franco_argiloso_coluvio"
   },
   "mercado_comunitario": {
-   "arte": "estabulo",
+   "arte": "mercado_comunitario",
    "pe": [
     2212.0,
     660.0

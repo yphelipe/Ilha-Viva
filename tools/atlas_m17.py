@@ -465,7 +465,7 @@ def plan_circulation(A):
         ("venda_helena", "comercio_helena", (0, -78), 40, 150, "comércio e moradia de Helena — de frente para a praça"),
         ("consultorio_clara", "casa_vizinha", (-300, 40), 70, 170, "atendimento veterinário e moradia de Clara — encosta suave a oeste, longe do barulho"),
         ("oficina_tobias", "oficina_tobias", (330, 70), 80, 170, "oficina e moradia de Tobias — beira do riacho a leste (água e ruído)"),
-        ("mercado_comunitario", "estabulo", (80, 190), 70, 170, "mercado e abrigo comunitário — chão firme ao sul da praça, a caminho da lagoa"),
+        ("mercado_comunitario", "mercado_comunitario", (80, 190), 70, 170, "mercado e abrigo comunitário — chão firme ao sul da praça, a caminho da lagoa"),
     ]
     for lid, arte, off, rad, sep, fun in LOTES_ALVO:
         ctr = (praca[0] + off[0], praca[1] + off[1])

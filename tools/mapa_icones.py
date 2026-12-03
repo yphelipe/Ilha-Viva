@@ -43,7 +43,7 @@ for st in range(4):
         if g.exists():
             im = Image.open(g).convert("RGBA")
             im.resize((im.width // 4, im.height // 4), Image.BOX).save(OUT / f"ground{rid}_s{st}.png"); n += 1
-for nm in ["casa_vizinha", "comercio_helena", "oficina_tobias", "estabulo"]:
+for nm in ["casa_vizinha", "comercio_helena", "oficina_tobias", "estabulo", "mercado_comunitario"]:
     p = DATA / "world_art" / f"x_{nm}.png"
     if p.exists(): shrink(Image.open(p).convert("RGBA"), 26).save(OUT / f"b_v_{nm}.png"); n += 1
 # ícones de interface (PixelLab, 24 px pela régua de UI); balde/regador vêm dos equipamentos, "animal" da galinha aprovada

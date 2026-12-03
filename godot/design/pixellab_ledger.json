@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1567.0,
- "balance_verified_at": "2026-12-03T09:29:48.570028+00:00",
+ "balance_verified": 1566.0,
+ "balance_verified_at": "2026-12-03T10:07:36.831440+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -7244,6 +7244,26 @@
    ],
    "actual": 1.0,
    "balance_after": 1566.0
+  },
+  {
+   "id": "m15_build_mercado_comunitario_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 build mercado_comunitario",
+   "balance_before": 1566.0,
+   "created": "2026-12-03T10:07:36.831440+00:00",
+   "job_id": "m15_build_mercado_comunitario_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1565.0
   }
  ],
  "lot2_authorized": true,

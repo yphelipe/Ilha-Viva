@@ -144,6 +144,15 @@ func _scatter() -> void:
 				continue
 			if not _zone_allows(kind,p,_h(idx,6)):
 				continue
+			if kind=="bush" or kind=="rock":
+				# M18: arbustos/pedras do espalhamento nunca ocupam o mesmo ponto de outro objeto sólido já posto
+				var dup=false
+				for it in items:
+					if it.kind in ["bush","rock"] and it.node.position.distance_to(p.round())<10.0:
+						dup=true
+						break
+				if dup:
+					continue
 			if kind=="fern":
 				# ferns grow in tree shade: near a canopy
 				var near=false
