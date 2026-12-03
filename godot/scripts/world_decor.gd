@@ -305,12 +305,13 @@ func _povoado_m16() -> void:
 		if not man.sprites.has(nm):
 			placed["skipped_lote_"+str(k)]=1
 			continue
-		var base: Vector2=Vector2(Layout.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Layout.LOT_SETBACK).round()
+		var base: Vector2=Layout.lot_foot(lot).round()
 		var node=_sprite(vale.actors,nm,base)
-		var w: float=float(tex(nm).get_width())*0.8
-		_solid_box(base+Vector2(0,-6),Vector2(w,14))
+		var rec: Dictionary=Layout.lot_record(lot,float(tex(nm).get_width()),float(tex(nm).get_height()))
+		var col: Rect2=rec.collider
+		_solid_box(col.position+col.size*0.5,col.size)
 		items.append({"node":node,"kind":"x","id":str(lot.arte),"v":0})
-		vale.village_doors[str(k)]=base+Vector2(0,Layout.LOT_SETBACK*0.5+6.0)
+		vale.village_doors[str(k)]=rec.door
 		made+=1
 	for pc in pv.pocos:
 		if man.sprites.has("x_poco_pedra"):

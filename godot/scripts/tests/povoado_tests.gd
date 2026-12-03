@@ -34,8 +34,8 @@ func _init() -> void:
 	# portas dos lotes não estão dentro da pegada sólida (80% da largura, 14 px de fundo ao norte da rua)
 	for k in pv.lotes:
 		var lot: Dictionary=pv.lotes[k]
-		var base: Vector2=Vector2(1536.0+float(lot.pe[0]),float(lot.pe[1])-Layout.LOT_SETBACK)
-		var nearest: String=Mor.nearest_node(base+Vector2(0,Layout.LOT_SETBACK*0.5+6.0))
+		var base: Vector2=Layout.lot_foot(lot)
+		var nearest: String=Mor.nearest_node(Layout.lot_door(lot))
 		check(Mor.node_pos(nearest).distance_to(base)<70.0,"lote %s tem nó de porta perto da base (%s)" % [k,nearest])
 	# ---- migração: save antigo (v1) com Helena na antiga venda do cruzamento, Tobias fora de casa e Clara em casa
 	var state: Dictionary={"farm":{"campaign":{"money":123,"inv":{"ovo":7}}},"moradores":{"v":1,"day":9,"res":{

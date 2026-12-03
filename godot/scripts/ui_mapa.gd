@@ -176,7 +176,7 @@ func _draw() -> void:
 		var labels: Dictionary={"consultorio_clara":"Consultório da Clara","venda_helena":"Venda da Helena","oficina_tobias":"Oficina do Tobias","mercado_comunitario":"Mercado comunitário"}
 		for lk in Lay.povoado().lotes:
 			var lot: Dictionary=Lay.povoado().lotes[lk]
-			var lb: Vector2=_to_screen(Vector2(Lay.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Lay.LOT_SETBACK))
+			var lb: Vector2=_to_screen(Lay.lot_foot(lot))
 			var vic: Texture2D=_icon("b_v_%s" % lot.arte)
 			if vic!=null:
 				draw_texture(vic,lb+Vector2(-vic.get_width()*0.5,2-vic.get_height()))

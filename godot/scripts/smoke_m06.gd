@@ -9,6 +9,48 @@ static func fail(w,code: int,msg: String) -> void:
 	push_error("M06 smoke: "+msg)
 	w.get_tree().quit(code)
 
+## M17 P0 portas: com a física real da cena, o herói parte 56 px ao sul de cada porta do povoado e anda em linha reta até ela (test_move passo a passo) —
+## tem de chegar sem ser barrado; o ponto da porta tem de estar livre e o centro do colisor do prédio tem de bloquear (teste negativo). Devolve "" se tudo vale.
+static func door_checks(w) -> String:
+	var Layout=preload("res://scripts/sim/layout_m15.gd")
+	if w.village_doors.is_empty():
+		return "sem portas do povoado registradas"
+	var space: PhysicsDirectSpaceState2D=w.get_world_2d().direct_space_state
+	var probe: CircleShape2D=CircleShape2D.new()
+	probe.radius=2.5
+	var q: PhysicsShapeQueryParameters2D=PhysicsShapeQueryParameters2D.new()
+	q.shape=probe
+	q.collision_mask=1
+	var saved: Vector2=w.hero.position
+	for k in w.village_doors:
+		var door: Vector2=w.village_doors[k]
+		var lot: Dictionary=Layout.povoado().lotes[k]
+		if door.distance_to(Layout.lot_door(lot))>0.5:
+			return "porta %s difere do registro canônico" % k
+		q.transform=Transform2D(0.0,door)
+		if not space.intersect_shape(q,1).is_empty():
+			return "porta %s está dentro de um colisor" % k
+		var nm: String="x_%s" % lot.arte
+		var rec: Dictionary=Layout.lot_record(lot,float(w.decor.tex(nm).get_width()),float(w.decor.tex(nm).get_height()))
+		q.transform=Transform2D(0.0,(rec.collider as Rect2).get_center())
+		if space.intersect_shape(q,1).is_empty():
+			return "colisor do prédio %s ausente (teste negativo)" % k
+		# chegada física
+		w.hero.position=door+Vector2(0,56)
+		var steps: int=0
+		while w.hero.position.distance_to(door)>2.0 and steps<200:
+			var mv: Vector2=(door-w.hero.position).limit_length(1.0)
+			if w.hero.test_move(w.hero.global_transform,mv):
+				w.hero.position=saved
+				return "porta %s inalcançável em linha reta (barrado em %s)" % [k,str(w.hero.position)]
+			w.hero.position+=mv
+			steps+=1
+		if w.hero.position.distance_to(door)>2.0:
+			w.hero.position=saved
+			return "porta %s não alcançada" % k
+	w.hero.position=saved
+	return ""
+
 ## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,
 ## pieces inside the floor, sleeping never leaves the hero stuck. Returns "" when everything holds.
 static func interior_checks(w) -> String:
@@ -268,6 +310,10 @@ static func run(w) -> void:
 			hen_nodes+=1
 	if hen_nodes!=1 or w.sim.owned_hens()!=1:
 		fail(w,40,"galinha não apareceu na cena (%d)" % hen_nodes)
+		return
+	var derr: String=door_checks(w)
+	if derr!="":
+		fail(w,45,"portas: "+derr)
 		return
 	# 5b. interior: real-scale furniture, circulation, access, wake spot, sleeping
 	var ierr: String=interior_checks(w)

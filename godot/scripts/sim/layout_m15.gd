@@ -29,8 +29,21 @@ static func _dist_seg(p: Vector2,a: Vector2,b: Vector2) -> float:
 	return Geometry2D.get_closest_point_to_segment(p,a,b).distance_to(p)
 
 ## Distância mínima do ponto (coordenadas LOCAIS da região 2) a estradas, praça, ruas e lotes; usada para manter o povoado livre de árvores.
-## Recuo do prédio em relação ao eixo da rua (px): o pé do prédio fica ao norte da estrada, a porta dá para a rua.
-const LOT_SETBACK=34.0
+## M17 (registro canônico, IV-17/P0 portas): o pé do prédio é `pe` e a porta é `porta` — as mesmas coordenadas que o atlas usa para pegadas, rotas e grafo.
+## Antes, o desenho recuava o prédio 34 px (LOT_SETBACK) e recalculava a porta: sprite, colisor, porta e rota discordavam (transformação dupla). Agora há uma só fonte.
+static func lot_foot(lot: Dictionary) -> Vector2:
+	return Vector2(REGION_W+float(lot.pe[0]),float(lot.pe[1]))
+
+static func lot_door(lot: Dictionary) -> Vector2:
+	if lot.has("porta"):
+		return Vector2(REGION_W+float(lot.porta[0]),float(lot.porta[1]))
+	return lot_foot(lot)+Vector2(0,6)
+
+## Registro de um lote: pé, porta, retângulo do colisor (80% da largura da arte × 14 px de fundo, encostado ao pé) e retângulo da arte.
+static func lot_record(lot: Dictionary,art_w: float,art_h: float) -> Dictionary:
+	var f: Vector2=lot_foot(lot)
+	var w: float=art_w*0.8
+	return {"foot":f,"door":lot_door(lot),"collider":Rect2(f+Vector2(-w*0.5,-13.0),Vector2(w,14.0)),"art":Rect2(f+Vector2(-art_w*0.5,-art_h),Vector2(art_w,art_h))}
 
 static func village_clearance(lp: Vector2) -> float:
 	var pv: Dictionary=povoado()
@@ -46,7 +59,7 @@ static func village_clearance(lp: Vector2) -> float:
 	for k in pv.lotes:
 		var pe: Vector2=Vector2(float(pv.lotes[k].pe[0]),float(pv.lotes[k].pe[1]))
 		var dx: float=maxf(absf(lp.x-pe.x)-95.0,0.0)
-		var dy: float=maxf(maxf(pe.y-LOT_SETBACK-lp.y-150.0,0.0),maxf(lp.y-pe.y-30.0,0.0))   # prédio ao norte da rua, porta voltada para ela
+		var dy: float=maxf(maxf(pe.y-lp.y-170.0,0.0),maxf(lp.y-pe.y-30.0,0.0))   # prédio ao norte da rua, porta voltada para ela
 		best=minf(best,sqrt(dx*dx+dy*dy))
 	var l: Dictionary=pv.lagoa
 	var ex: float=(lp.x-float(l.centro[0]))/(float(l.rx)+34.0)

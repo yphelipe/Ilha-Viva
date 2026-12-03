@@ -39,7 +39,7 @@ func setup(v) -> void:
 		if str(c.lote)!="":
 			var lot: Dictionary=Layout.povoado().lotes.get(str(c.lote),{})
 			if not lot.is_empty():
-				c.p=Vector2(Layout.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Layout.LOT_SETBACK)+c.offset
+				c.p=Layout.lot_foot(lot)+c.offset
 
 ## Small soft pixel blob used as the particle texture (CPUParticles2D without a texture drew nothing in the compatibility renderer).
 static func blob(size: int,hard: bool) -> ImageTexture:

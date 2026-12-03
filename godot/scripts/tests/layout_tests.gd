@@ -88,7 +88,7 @@ func _init() -> void:
 	var extra_boxes: Array=[]
 	for k in Layout.povoado().lotes:
 		var lot: Dictionary=Layout.povoado().lotes[k]
-		extra_boxes.append([Layout.REGION_W+float(lot.pe[0]),float(lot.pe[1])-Layout.LOT_SETBACK-6.0,66.0,14.0])
+		extra_boxes.append([Layout.REGION_W+float(lot.pe[0]),float(lot.pe[1])-6.0,66.0,14.0])
 	for sx in [802.0,1106.0]:
 		var yy: float=494.0
 		while yy<=646.0:
