@@ -212,6 +212,13 @@ static func _fabric_mean(img: Image,id: String) -> Color:
 		_fab_mean[id]=Color(r/n,g/n,b/n)
 	return _fab_mean[id]
 
+## M18 lote 3 (IV-20): recolor limpo. (1) pixels sem máscara são o contorno seletivo da arte e ficam INTOCADOS (contrato de appearance_tests); (2) o contorno escuro de cada material
+## (razão de luminância baixa) mantém o tom escuro do próprio material em vez de receber o xadrez; (3) tecido amostrado em blocos inteiros 2x2 (xadrez legível na escala
+## do personagem, sem passo fracionário) e sombreamento em 4 degraus (sem ruído por pixel).
+const FAB_BLOCK=2   # passo inteiro de texel: um quadro de 32 px repete a cada 16 px do personagem
+static func _degrau(r: float) -> float:
+	return roundf(clampf(r,0.55,1.35)*6.0)/6.0          # 6 degraus de sombreamento mantendo a média de luminância
+
 static func recolor_image(img: Image,mask: Image,materials: Dictionary,table: Dictionary,fabrics: Dictionary={}) -> Image:
 	var out: Image=img.duplicate()
 	if out.get_format()!=Image.FORMAT_RGBA8:
@@ -219,13 +226,25 @@ static func recolor_image(img: Image,mask: Image,materials: Dictionary,table: Di
 	var by_id: Dictionary={}
 	for name in materials:
 		by_id[int(materials[name].id)]={"name":name,"lum":maxf(float(materials[name].lum),1.0)/255.0}
-	for y in range(out.get_height()):
-		for x in range(out.get_width()):
+	var w: int=out.get_width()
+	var h: int=out.get_height()
+	var ids: PackedInt32Array=PackedInt32Array()
+	ids.resize(w*h)
+	for y in range(h):
+		for x in range(w):
+			var mid: int=0
+			if out.get_pixel(x,y).a>=0.5:
+				mid=int(round(mask.get_pixel(x,y).r*255.0/40.0))
+				if not by_id.has(mid):
+					mid=0
+			ids[y*w+x]=mid
+	for y in range(h):
+		for x in range(w):
 			var px: Color=out.get_pixel(x,y)
 			if px.a<0.5:
 				continue
-			var id: int=int(round(mask.get_pixel(x,y).r*255.0/40.0))
-			if id<=0 or not by_id.has(id):
+			var id: int=ids[y*w+x]
+			if id<=0:
 				continue
 			var info: Dictionary=by_id[id]
 			var lum: float=0.299*px.r+0.587*px.g+0.114*px.b
@@ -234,11 +253,14 @@ static func recolor_image(img: Image,mask: Image,materials: Dictionary,table: Di
 			if t is Dictionary:
 				var fab=fabrics.get(t.fabric)
 				if fab is Image:
-					var c: Color=fab.get_pixel(int(x*FAB_STEP)%fab.get_width(),int(y*FAB_STEP)%fab.get_height())
-					var k: float=float(fabric_contrast(str(t.fabric)))
 					var mean: Color=_fabric_mean(fab,str(t.fabric))
-					c=Color(mean.r+(c.r-mean.r)*k,mean.g+(c.g-mean.g)*k,mean.b+(c.b-mean.b)*k)
-					var r2: float=clampf(ratio,0.55,1.35)
+					var outline: bool=ratio<0.40
+					var c: Color=mean
+					if not outline:
+						var raw: Color=fab.get_pixel((x*FAB_BLOCK)%fab.get_width(),(y*FAB_BLOCK)%fab.get_height())
+						var k: float=float(fabric_contrast(str(t.fabric)))*0.8      # xadrez menos duro na escala do personagem
+						c=Color(mean.r+(raw.r-mean.r)*k,mean.g+(raw.g-mean.g)*k,mean.b+(raw.b-mean.b)*k)
+					var r2: float=_degrau(ratio) if not outline else 0.5
 					out.set_pixel(x,y,Color(clampf(c.r*r2,0.0,1.0),clampf(c.g*r2,0.0,1.0),clampf(c.b*r2,0.0,1.0),px.a))
 				continue
 			out.set_pixel(x,y,Color(clampf(t.r*ratio,0.0,1.0),clampf(t.g*ratio,0.0,1.0),clampf(t.b*ratio,0.0,1.0),px.a))

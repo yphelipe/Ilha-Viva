@@ -151,6 +151,22 @@ func _status() -> void:
 	mb.add_child(Kit.meter("Sede",float(c.needs.thirst),false))
 	mb.add_child(Kit.meter("Energia",float(c.needs.energy),true))
 	body.add_child(mb)
+	var sv=HBoxContainer.new()
+	sv.add_theme_constant_override("separation",8)
+	for par in [["Salvar jogo",vale._save],["Carregar jogo",vale._load]]:
+		var sb=Button.new()
+		sb.text=par[0]
+		sb.custom_minimum_size=Vector2(150,30)
+		sb.focus_mode=Control.FOCUS_NONE
+		sb.add_theme_font_size_override("font_size",12)
+		Kit.style_button(sb,"primary")
+		var fn: Callable=par[1]
+		sb.pressed.connect(func():
+			if vale.audio!=null:
+				vale.audio.click()
+			fn.call())
+		sv.add_child(sb)
+	body.add_child(sv)
 	_heading("Despensa  (%.0f/%.0f kg)" % [Campaign.weight_kg(c),Campaign.capacity_kg(c)])
 	var any: bool=false
 	for k in c.inv:

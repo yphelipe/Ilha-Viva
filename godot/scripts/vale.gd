@@ -782,6 +782,9 @@ func _enter_campaign() -> void:
 	menu.setup(self,camps)
 	menu_button.visible=true
 	money_label.visible=true
+	for hb in hud_bar.get_children():
+		if hb is Button and hb.text in ["Salvar","Carregar"]:
+			hb.visible=false                # M18 lote 3: Salvar/Carregar passaram para a aba Você do menu (barra superior limpa: 1× e Menu)
 	_setup_residents.call_deferred()
 	# character creation before a NEW game (never in tests/captures; loaded saves are already confirmed); with a title screen it starts when the title closes
 	if not title_pending:
@@ -1325,10 +1328,11 @@ func _build_ui() -> void:
 	ui.add_child(touch)
 	touch.connect("action_pressed",_on_action)
 	hero.set("touch_control",touch)
-	status = _label(ui,Vector2(10,6),13)
+	status = _label(ui,Vector2(10,6),11)
 	info = _label(ui,Vector2(10,60),11)
-	info.mouse_filter=Control.MOUSE_FILTER_STOP
-	info.gui_input.connect(_on_info_input)
+	info.visible=false                      # M18 lote 3: o clima entrou no bloco de data e hora (um único painel); o toque nele alterna a previsão
+	status.mouse_filter=Control.MOUSE_FILTER_STOP
+	status.gui_input.connect(_on_info_input)
 	stock_label = _label(ui,Vector2(436,58),11)
 	message = _label(ui,Vector2(120,300),12)
 	message.size=Vector2(400,40)
@@ -1342,9 +1346,9 @@ func _build_ui() -> void:
 	_button(bar,"Carregar",_load)
 	menu_button=_button(bar,"Menu",func(): if menu!=null: menu.toggle(not menu.visible))
 	menu_button.visible=false
-	money_label=_label(ui,Vector2(436,76),12)
+	money_label=_label(ui,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)
 	money_label.visible=false
-	hint_label=_label(ui,Vector2(10,100),11)
+	hint_label=_label(ui,Vector2(10,44),10)         # M18 lote 3: objetivo em chip pequeno abaixo do bloco de data/clima; esmaece quando não muda
 	layout_hud()
 	get_viewport().size_changed.connect(layout_hud)
 
@@ -1409,6 +1413,8 @@ func _hud_box(bg: Color,border: Color) -> StyleBoxFlat:
 	sb.shadow_size=2
 	return sb
 
+var hint_prev: String=""
+var hint_t0: int=0
 var hud_panels: Dictionary={}
 func _hud_panel_for(l: Label) -> void:
 	if not hud_panels.has(l):
@@ -1769,8 +1775,11 @@ func _update_hud() -> void:
 	var cal=sim.calendar()
 	var w: Dictionary=cal.weather
 	var place: String=rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro"
-	status.text="Ilha Viva • %s\n%02d %s, ano %d • %s • %02d:%02d" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min]
-	var sky: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
+	var sky0: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
+	var prev0: String=Previsao.linha_hud(sim.state)
+	status.text="%s • %02d %s, ano %d\n%s • %02d:%02d • %.0f °C • %s" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min,sim.air_temp(),sky0]
+	if prev0!="":
+		status.text+="\n"+prev0
 	var rep=sim.report()
 	var fox_txt: String="no vale"
 	for a in Fauna.alive_of(sim.state.fauna,"fox"):
@@ -1778,16 +1787,22 @@ func _update_hud() -> void:
 	if Fauna.alive_of(sim.state.fauna,"fox").is_empty():
 		fox_txt="território vago"
 	# M12: HUD limpo. O principal fica na tela; os dados científicos (O2, fauna, cisterna, solo) vivem na aba Status do menu.
-	info.text="%.0f °C • %s" % [sim.air_temp(),sky]
-	var prev_line: String=Previsao.linha_hud(sim.state)       # M17 IV-19: previsão offline (toque no clima oculta/mostra)
-	if prev_line!="":
-		info.text+="\n"+prev_line
+	info.text=""       # M18 lote 3: clima e previsão (IV-19, toque no bloco oculta/mostra) agora vivem no bloco de data e hora
 	var s: Dictionary=sim.state.farm.garden.stock
 	stock_label.text="Mudas %d • Forragem %.2f kg C\nCisterna %d L" % [int(s.starts),s.cropC,roundi(rep.tankMm*100.0)]
 	if hint_label!=null:
 		hint_label.text=preload("res://scripts/sim/oportunidades.gd").hint(sim.state) if (camps!=null and (menu==null or not menu.visible)) else ""
 		if hint_label.text=="" and camps!=null and (menu==null or not menu.visible):
 			hint_label.text=Previsao.conselho_para_hud(sim.state)          # conselho facultativo (1 por vez, sem repetir por 6 dias); só possibilidade, nada é executado
+		# M18 lote 3: o objetivo aparece pleno por 14 s quando muda e depois esmaece (continua legível, deixa de competir com a cena)
+		if hint_label.text!=hint_prev:
+			hint_prev=hint_label.text
+			hint_t0=Time.get_ticks_msec()
+		var hint_a: float=1.0 if float(Time.get_ticks_msec()-hint_t0)<14000.0 else 0.5
+		hint_label.modulate.a=hint_a
+		hint_label.position.y=status.position.y+status.get_minimum_size().y+6.0          # abaixo do bloco de data/clima, qualquer que seja o número de linhas
+		if hud_panels.has(hint_label):
+			hud_panels[hint_label].modulate.a=hint_a
 		if menu_button!=null:
 			var open_ops: bool=sim.state.has("oportunidades") and not sim.state.oportunidades.abertas.is_empty()
 			menu_button.text="Menu •" if open_ops else "Menu"
@@ -2075,12 +2090,43 @@ func room_at(point: Vector2) -> String:
 func _update_room() -> void:
 	var next: String = room_at(hero.position)
 	if next != active_room:
+		# M18 lote 3: no jogo real a fachada e o interior trocam com um fade curto (0,22 s) ao cruzar o vão da porta; em smoke, testes e capturas a troca segue instantânea (determinística)
+		var fade: bool=not smoke and not _capture_mode() and is_inside_tree() and hero!=null
 		for id in rooms:
 			for n in rooms[id].closed:
-				n.visible = id != next
+				_room_node_vis(n,id != next,fade)
 			for n in rooms[id].open:
-				n.visible = id == next
+				_room_node_vis(n,id == next,fade)
 		active_room = next
+
+func _room_node_vis(n,show: bool,fade: bool) -> void:
+	if not is_instance_valid(n):
+		return
+	if n.has_meta("room_tw"):
+		var old=n.get_meta("room_tw")
+		if old is Tween and old.is_valid():
+			old.kill()
+		n.remove_meta("room_tw")
+	if not fade or not (n is CanvasItem):
+		n.visible=show
+		if n is CanvasItem:
+			n.modulate.a=1.0
+		return
+	if show:
+		if not n.visible:
+			n.modulate.a=0.0
+			n.visible=true
+		var tw=create_tween()
+		tw.tween_property(n,"modulate:a",1.0,0.22)
+		n.set_meta("room_tw",tw)
+	elif n.visible:
+		var tw2=create_tween()
+		tw2.tween_property(n,"modulate:a",0.0,0.22)
+		tw2.tween_callback(func():
+			if is_instance_valid(n):
+				n.visible=false
+				n.modulate.a=1.0)
+		n.set_meta("room_tw",tw2)
 
 # ---- automated QA ----
 func _smoke() -> void:
