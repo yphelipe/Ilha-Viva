@@ -642,3 +642,11 @@ Moradores moram e trabalham no povoado (grafo v2 com migração de saves): Helen
 
 ## Movimento natural (M16, regra permanente)
 Velocidades físicas: protagonista passeio 1,0 / caminhada 1,5 / corrida 3,4 m/s com aceleração e desaceleração e passada sincronizada à distância (sem patinar; tolerância proporcional ao passo); moradores 26 px/min de jogo (≈ 1,3 m/s) e nunca correm por padrão; animais por espécie (`movimento_m16.json`). Detalhes e testes em `ORIENTACAO_E_MOVIMENTO_M16.md`.
+
+## Reconstrução territorial, boot e previsão (M17)
+- **Boot:** inicialização em etapas com tela de progresso; água em blocos de 128 px construídos sob demanda (1 por quadro).
+- **Portas e colisores:** um registro canônico por lote (pé, porta = pé + 6 px, colisor 80% × 14 px); interiores do povoado ainda como fachada de serviço.
+- **Previsão do tempo (IV-19):** previsão de 4 dias no HUD (alternável), determinística e pura; a incerteza cresce com o horizonte e converge ao dia; conselhos facultativos em tom de possibilidade (chuva na horta, frio e lenha, chuva forte), sem obrigar o jogador.
+- **Arte:** ponte, placas e macieira em PixelLab, vista ortogonal; inventário em `INVENTARIO_ARTE_M17.md`.
+- **Pendente:** portas animadas, lama/poças, fluxo de água tangente, interiores do povoado, autonomia regional completa.
+

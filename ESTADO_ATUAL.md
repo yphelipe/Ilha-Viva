@@ -158,3 +158,6 @@ Testes locais: `M04_TESTS_OK` (clima 3650 d erro 3,6e-15; solo/horta 730 d 9670 
 
 
 **M06 (2026-12-01):** campanha ligada à cena; protagonista, raposa e vaca em PixelLab; ver `Ilha_Viva_Obsidian/docs/SUBSTITUICAO_ARTE_PIXELLAB.md` e `RELATORIO_PIXELLAB_M06.md`.
+
+**M17 (2026-12-03, CP-67):** boot em etapas (P0 S23, só medido em Linux), CI/reimplantação corrigidos, portas e colisores canônicos, ponte/placas/macieira PixelLab, previsão do tempo (IV-19). Sem teste físico no S23, sem aprovação humana de arte. Ver `Ilha_Viva_Obsidian/docs/CHECKPOINT_CONTINUIDADE.md` (CP-67).
+

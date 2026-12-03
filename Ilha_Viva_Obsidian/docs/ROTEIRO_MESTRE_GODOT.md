@@ -69,3 +69,7 @@ Concluído: ferramentas, paisagem, estados de construção, IA/moradores/diálog
 
 ## M14 | Identidade visual, estações e experiência (CP-64)
 Concluído: paleta por material e estação (tokens), flora sazonal com 10 espécies PixelLab, mapa ilustrado, controles e acessibilidade, oportunidades v2 (9 geradores), cenas pessoais de Tobias e Clara, pintinhos com a mãe, passos sazonais, vídeo e capturas em `qa/m14/`. Próximos: pastagens e margens com arte (paisagem 11), tipografia própria, mais cenas opcionais, teste físico no S23 e avaliação humana de arte.
+
+## M17 | Reconstrução territorial e excelência (CP-67)
+Concluído nesta rodada: boot em etapas com tela de progresso e água preguiçosa (P0 do S23, medido só em Linux), pipeline de reimplantação e CI (incl. arte em `build/` ignorada pelo git), registro canônico de portas/colisores com `door_checks`, ponte/placas/macieira PixelLab, solo sem retângulos, previsão do tempo e conselhos (IV-19, `previsao_tests`), matriz IV, auditoria, inventário e orçamento conciliado, vídeo da travessia.
+Próximos (ordem): (1) validar o boot no S23 (logcat e `boot_log.txt`); (2) portas/portões animados e chuva → lama/poças; (3) interiores navegáveis do povoado e histerese de portal; (4) efeitos de água pelo fluxo tangente + `agua_prof`; (5) elevação do acabamento de construções, personagens e animais dentro do orçamento autorizado (reserva 300 intocável); (6) autonomia regional completa e vídeo antes/depois do IV-19; (7) auditoria IV-05 de recortes legados; (8) separar o harness de captura de `vale.gd`.
