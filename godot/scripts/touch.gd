@@ -21,7 +21,25 @@ func _in_stick_zone(pos: Vector2,s: Vector2,lay: Dictionary) -> bool:
 	var half: bool=pos.y>s.y*0.5
 	return half and ((pos.x>s.x*0.58) if lay.left else (pos.x<s.x*0.42))
 
+## Bloqueio explícito do gameplay quando um menu/modal ocupa a tela.
+## Soltar os dedos virtuais evita corrida ou movimento presos ao fechar o menu.
+var blocked: bool=false
+
+func reset_gesture() -> void:
+	move_id=-1
+	run_id=-1
+	axis=Vector2.ZERO
+	running=false
+	queue_redraw()
+
+func set_blocked(on: bool) -> void:
+	blocked=on
+	if on:
+		reset_gesture()
+
 func _input(event: InputEvent) -> void:
+	if blocked or not is_visible_in_tree():
+		return
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			var s: Vector2 = get_viewport_rect().size
@@ -49,12 +67,8 @@ func _input(event: InputEvent) -> void:
 		queue_redraw()
 
 func _notification(what: int) -> void:
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
-		move_id=-1
-		run_id=-1
-		axis=Vector2.ZERO
-		running=false
-		queue_redraw()
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT or (what==NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree()):
+		reset_gesture()
 
 func _draw() -> void:
 	var s: Vector2 = get_viewport_rect().size
