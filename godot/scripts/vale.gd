@@ -2121,22 +2121,24 @@ func _room_node_vis(n,show: bool,fade: bool) -> void:
 	if not fade or not (n is CanvasItem):
 		n.visible=show
 		if n is CanvasItem:
-			n.modulate.a=1.0
+			OclusaoFade.definir_fade_sala(n,1.0)
 		return
+	var cur: float=float(n.get_meta("room_fade",1.0))
 	if show:
 		if not n.visible:
-			n.modulate.a=0.0
+			OclusaoFade.definir_fade_sala(n,0.0)
 			n.visible=true
+			cur=0.0
 		var tw=create_tween()
-		tw.tween_property(n,"modulate:a",1.0,0.22)
+		tw.tween_method(func(x: float): OclusaoFade.definir_fade_sala(n,x),cur,1.0,0.22*(1.0-cur)+0.02)
 		n.set_meta("room_tw",tw)
 	elif n.visible:
 		var tw2=create_tween()
-		tw2.tween_property(n,"modulate:a",0.0,0.22)
+		tw2.tween_method(func(x: float): OclusaoFade.definir_fade_sala(n,x),cur,0.0,0.22*cur+0.02)
 		tw2.tween_callback(func():
 			if is_instance_valid(n):
 				n.visible=false
-				n.modulate.a=1.0)
+				OclusaoFade.definir_fade_sala(n,1.0))
 		n.set_meta("room_tw",tw2)
 
 # ---- automated QA ----

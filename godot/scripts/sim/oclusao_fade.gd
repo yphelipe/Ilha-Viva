@@ -35,8 +35,23 @@ static func atualizar(pes: Vector2,cands: Array,delta: float) -> int:
 			if deve_esmaecer(pes,n.global_position.y,rect_do_sprite(sp)):
 				alvo=ALFA_ATRAS
 				ativos+=1
-		var c: Color=n.modulate
-		if absf(c.a-alvo)>0.004:
-			c.a=move_toward(c.a,alvo,VELOCIDADE*delta)
-			n.modulate=c
+		# alfa da oclusão guardado à parte (meta occ_a); o alfa final = oclusão x fade de porta (meta room_fade), então os dois efeitos nunca brigam pela mesma propriedade
+		var occ: float=float(n.get_meta("occ_a",1.0))
+		if absf(occ-alvo)>0.004:
+			occ=move_toward(occ,alvo,VELOCIDADE*delta)
+			n.set_meta("occ_a",occ)
+		compor(n)
 	return ativos
+
+## Aplica ao modulate.a de n o produto dos dois fatores independentes (oclusão x fade de porta).
+static func compor(n: CanvasItem) -> void:
+	var a: float=float(n.get_meta("occ_a",1.0))*float(n.get_meta("room_fade",1.0))
+	if absf(n.modulate.a-a)>0.001:
+		var c: Color=n.modulate
+		c.a=a
+		n.modulate=c
+
+## Fade de porta (fachada/interior): define o fator e recompõe.
+static func definir_fade_sala(n: CanvasItem,v: float) -> void:
+	n.set_meta("room_fade",clampf(v,0.0,1.0))
+	compor(n)

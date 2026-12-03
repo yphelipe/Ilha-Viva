@@ -35,6 +35,39 @@ func _initialize() -> void:
 	var tl: Vector2=sp0.position+sp0.offset
 	var at: AtlasTexture=sp0.texture
 	check(absf(tl.x-(500.0+at.region.position.x))<0.01 and absf(tl.y-100.0)<0.01,"canto da fatia coincide com a arte original")
+	# M18 pente-fino (PF-03): fade de porta e oclusão não podem brigar pelo mesmo modulate.a. O fade de porta desce 1->0 enquanto a oclusão (herói não está atrás) pede alfa 1.
+	var fn: Sprite2D=Sprite2D.new()
+	fn.texture=ImageTexture.create_from_image(Image.create(60,80,false,Image.FORMAT_RGBA8))
+	var tr: Array=[]
+	for i in range(0,12):
+		Fade.definir_fade_sala(fn,1.0-float(i)/11.0)
+		Fade.atualizar(Vector2(900,900),[fn],1.0/60.0)
+		tr.append(fn.modulate.a)
+	var mono: bool=true
+	for i in range(1,tr.size()):
+		if tr[i]>tr[i-1]+0.0005:
+			mono=false
+	check(mono and tr[tr.size()-1]<0.01,"fade de porta desce a zero mesmo com a oclusão ativa no mesmo quadro (%.3f)" % tr[tr.size()-1])
+	# produto: oclusão atrás (0,42) x fade de porta pela metade = 0,21
+	var fp: Sprite2D=Sprite2D.new()
+	fp.texture=fn.texture
+	fp.global_position=Vector2(100,230)
+	var pes2: Vector2=Vector2(100,200)
+	for i in range(0,40):
+		Fade.atualizar(pes2,[fp],1.0/30.0)
+	Fade.definir_fade_sala(fp,0.5)
+	Fade.atualizar(pes2,[fp],1.0/30.0)
+	check(absf(fp.modulate.a-Fade.ALFA_ATRAS*0.5)<0.01,"alfa final = oclusão x fade de porta (%.3f)" % fp.modulate.a)
+	# NEGATIVO: o esquema antigo (escrever direto no modulate e deixar a oclusão empurrar para 1) NÃO chega a zero: prova que o teste enxerga o defeito
+	var fo: Sprite2D=Sprite2D.new()
+	var naive: float=1.0
+	for i in range(0,12):
+		naive=1.0-float(i)/11.0
+		fo.modulate.a=naive
+		var c2: Color=fo.modulate
+		c2.a=move_toward(c2.a,1.0,Fade.VELOCIDADE/60.0)
+		fo.modulate=c2
+	check(fo.modulate.a>0.05,"negativo: o esquema antigo ficaria preso acima de zero (%.3f), logo o teste detecta a briga" % fo.modulate.a)
 	# esmaecimento suave e retorno
 	var n: Sprite2D=Sprite2D.new()
 	var it: ImageTexture=ImageTexture.create_from_image(Image.create(60,80,false,Image.FORMAT_RGBA8))

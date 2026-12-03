@@ -215,6 +215,7 @@ static func _fabric_mean(img: Image,id: String) -> Color:
 ## M18 lote 3 (IV-20): recolor limpo. (1) pixels sem máscara são o contorno seletivo da arte e ficam INTOCADOS (contrato de appearance_tests); (2) o contorno escuro de cada material
 ## (razão de luminância baixa) mantém o tom escuro do próprio material em vez de receber o xadrez; (3) tecido amostrado em blocos inteiros 2x2 (xadrez legível na escala
 ## do personagem, sem passo fracionário) e sombreamento em 4 degraus (sem ruído por pixel).
+const LIM_CONTORNO=0.40   # abaixo disto (luminância relativa ao material) o pixel mascarado é contorno/sombra funda e não é recolorido
 const FAB_BLOCK=2   # passo inteiro de texel: um quadro de 32 px repete a cada 16 px do personagem
 static func _degrau(r: float) -> float:
 	return roundf(clampf(r,0.55,1.35)*6.0)/6.0          # 6 degraus de sombreamento mantendo a média de luminância
@@ -249,18 +250,17 @@ static func recolor_image(img: Image,mask: Image,materials: Dictionary,table: Di
 			var info: Dictionary=by_id[id]
 			var lum: float=0.299*px.r+0.587*px.g+0.114*px.b
 			var ratio: float=lum/info.lum
+			if ratio<LIM_CONTORNO:
+				continue      # contorno/sombra funda do material: arte original intocada (IV-20, pente-fino PF-02)
 			var t=table[info.name]
 			if t is Dictionary:
 				var fab=fabrics.get(t.fabric)
 				if fab is Image:
 					var mean: Color=_fabric_mean(fab,str(t.fabric))
-					var outline: bool=ratio<0.40
-					var c: Color=mean
-					if not outline:
-						var raw: Color=fab.get_pixel((x*FAB_BLOCK)%fab.get_width(),(y*FAB_BLOCK)%fab.get_height())
-						var k: float=float(fabric_contrast(str(t.fabric)))*0.8      # xadrez menos duro na escala do personagem
-						c=Color(mean.r+(raw.r-mean.r)*k,mean.g+(raw.g-mean.g)*k,mean.b+(raw.b-mean.b)*k)
-					var r2: float=_degrau(ratio) if not outline else 0.5
+					var raw: Color=fab.get_pixel((x*FAB_BLOCK)%fab.get_width(),(y*FAB_BLOCK)%fab.get_height())
+					var k: float=float(fabric_contrast(str(t.fabric)))*0.8      # xadrez menos duro na escala do personagem
+					var c: Color=Color(mean.r+(raw.r-mean.r)*k,mean.g+(raw.g-mean.g)*k,mean.b+(raw.b-mean.b)*k)
+					var r2: float=_degrau(ratio)
 					out.set_pixel(x,y,Color(clampf(c.r*r2,0.0,1.0),clampf(c.g*r2,0.0,1.0),clampf(c.b*r2,0.0,1.0),px.a))
 				continue
 			out.set_pixel(x,y,Color(clampf(t.r*ratio,0.0,1.0),clampf(t.g*ratio,0.0,1.0),clampf(t.b*ratio,0.0,1.0),px.a))
