@@ -238,8 +238,70 @@ def costura(img, vizinho, lado, banda=96):
         a[:, :banda] = reg2
     return Image.fromarray(a, "RGBA")
 
+def generate_fords(atlas):
+    """PF-30: travessias rasas apenas sobre as trilhas existentes dos Campos Baixos.
+    O rio do atlas continua intacto; só a máscara de bloqueio de nado muda.
+    Geometria gerada offline, nunca recortada a cada frame.
+    """
+    from shapely.geometry import Polygon, LineString, Point
+    from shapely.ops import unary_union
+    def polygons(g):
+        if g.is_empty:
+            return []
+        if g.geom_type == "Polygon":
+            return [g]
+        if hasattr(g, "geoms"):
+            return [p for x in g.geoms for p in polygons(x)]
+        return []
+    def encode(g):
+        out = []
+        for p in polygons(g):
+            if p.area < 0.01:
+                continue
+            if p.interiors:
+                raise ValueError("PF30: recorte com buracos; nao publicar colisao incorreta")
+            out.append([[round(x, 4), round(y, 4)] for x, y in list(p.exterior.coords)[:-1]])
+        return out
+    corridors = []
+    for e in atlas["arestas"]:
+        if e["id"] not in ("trilha_vau", "trilha_pedregal"):
+            continue
+        line = LineString(e["pontos"])
+        for q in e.get("travessias_agua", []):
+            if q[1] < RH:
+                continue
+            # 42 px de aproximação em cada margem; largura 18 igual à trilha desenhada.
+            near = line.intersection(Point(q).buffer(42))
+            if not near.is_empty:
+                corridors.append(near.buffer(9, cap_style=1, join_style=1))
+    if not corridors:
+        raise ValueError("PF30: atlas sem travessias previstas")
+    corridor = unary_union(corridors)
+    deep = []
+    shallow = []
+    area = 0.0
+    for ag in atlas["agua"]:
+        p = Polygon(ag["poligono"])
+        if not p.is_valid:
+            p = p.buffer(0)
+        if ag.get("lagoa") or not p.intersects(corridor):
+            deep.append(None)  # manter o polígono original sem mudanças
+            continue
+        cut = p.intersection(corridor)
+        diff = p.difference(corridor)
+        if abs(p.area - diff.area - cut.area) > 0.01:
+            raise ValueError("PF30: perda de area no recorte")
+        deep.append(encode(diff))
+        shallow.extend(encode(cut))
+        area += cut.area
+    if area <= 0 or not shallow:
+        raise ValueError("PF30: nenhuma faixa rasa real")
+    (DESIGN / "vau_m18.json").write_text(json.dumps({"atlas": atlas["hash_camadas"], "deep": deep, "shallow": shallow, "area_px2": round(area, 2)}, ensure_ascii=False))
+    print("PF30_VAUS", len(shallow), "faixas;", round(area, 2), "px2 de passagem rasa")
+
 def build():
     atlas, L = load_atlas()
+    generate_fords(atlas)
     world = draw_world(atlas)
     extra = r1_extra_trails(atlas)
     for s in range(4):
