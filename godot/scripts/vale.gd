@@ -1389,7 +1389,7 @@ func _build_ui() -> void:
 	ui.add_child(touch)
 	touch.connect("action_pressed",_on_action)
 	hero.set("touch_control",touch)
-	status = _label(ui,Vector2(10,6),11)
+	status = _label(ui,Vector2(14,8),12)
 	info = _label(ui,Vector2(10,60),11)
 	info.visible=false                      # M18 lote 3: o clima entrou no bloco de data e hora (um único painel); o toque nele alterna a previsão
 	status.mouse_filter=Control.MOUSE_FILTER_STOP
@@ -1409,7 +1409,7 @@ func _build_ui() -> void:
 	menu_button.visible=false
 	money_label=_label(ui,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)
 	money_label.visible=false
-	hint_label=_label(ui,Vector2(10,44),10)         # M18 lote 3: objetivo em chip pequeno abaixo do bloco de data/clima; esmaece quando não muda
+	hint_label=_label(ui,Vector2(14,44),11)         # M18 lote 3: objetivo em chip pequeno abaixo do bloco de data/clima; esmaece quando não muda
 	layout_hud()
 	get_viewport().size_changed.connect(layout_hud)
 
@@ -1420,7 +1420,7 @@ func layout_hud() -> void:
 	var dx: float=UiLayout.extra(self)
 	var ins: Vector2=UiLayout.safe_insets(self)
 	for l in [status,info,hint_label]:
-		l.position.x=10.0+ins.x
+		l.position.x=14.0+ins.x
 	for l in [stock_label,money_label]:
 		l.position.x=436.0+dx-ins.y
 	hud_bar.position.x=436.0+dx-ins.y
@@ -1453,26 +1453,55 @@ func _button(parent: Node,text: String,cb: Callable) -> Button:
 	b.pressed.connect(cb)
 	b.add_theme_color_override("font_color",Color("#fff1ce"))
 	b.add_theme_color_override("font_hover_color",Color("#ffffff"))
-	b.add_theme_stylebox_override("normal",_hud_box(Color(0.13,0.2,0.15,0.72),Color("#c9a45c")))
-	b.add_theme_stylebox_override("hover",_hud_box(Color(0.2,0.3,0.2,0.85),Color("#f0cf82")))
-	b.add_theme_stylebox_override("pressed",_hud_box(Color(0.3,0.22,0.1,0.9),Color("#f0cf82")))
+	b.add_theme_stylebox_override("normal",_hud_box(Color(0.2,0.13,0.08,0.92),Color("#d9ad5c")))
+	b.add_theme_stylebox_override("hover",_hud_box(Color(0.3,0.2,0.11,0.95),Color("#f0cf82")))
+	b.add_theme_stylebox_override("pressed",_hud_box(Color(0.38,0.26,0.12,0.97),Color("#f8dc96")))
 	parent.add_child(b)
 	return b
 
 ## Warm dark-wood panel used behind HUD text and buttons (M10: less prototype look, readable over any ground).
-func _hud_box(bg: Color,border: Color) -> StyleBoxFlat:
-	var sb=StyleBoxFlat.new()
-	sb.bg_color=bg
-	sb.border_color=border
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(4)
-	sb.content_margin_left=6.0
-	sb.content_margin_right=6.0
-	sb.content_margin_top=2.0
-	sb.content_margin_bottom=2.0
-	sb.shadow_color=Color(0,0,0,0.25)
-	sb.shadow_size=2
-	return sb
+func _hud_box(bg: Color,border: Color) -> StyleBox:
+	return hud_frame(bg,border)
+
+## M18 interface: moldura de pixel-art em 2 tons quentes (contorno escuro + filete dourado + faixa de madeira) com miolo quase opaco,
+## 9-slice de 4 px. Autoria propria (nao copia o quadro do Stardew): legibilidade sobre qualquer chao e identidade quente.
+static var _frame_cache: Dictionary={}
+static func hud_frame(bg: Color,line: Color) -> StyleBoxTexture:
+	var key: String="%s|%s" % [bg.to_html(true),line.to_html(false)]
+	if not _frame_cache.has(key):
+		var n: int=12
+		var img: Image=Image.create(n,n,false,Image.FORMAT_RGBA8)
+		var outline: Color=Color(0.14,0.08,0.04,1.0)
+		var wood: Color=line.darkened(0.45)
+		var fill: Color=Color(bg.r,bg.g,bg.b,maxf(bg.a,0.9))
+		for y in range(n):
+			for x in range(n):
+				var d: int=mini(mini(x,n-1-x),mini(y,n-1-y))
+				var c: Color=fill
+				if d==0:
+					c=outline
+				elif d==1:
+					c=line
+				elif d==2:
+					c=wood
+				# cantos arredondados: os 3 px do vertice somem
+				var cx: int=mini(x,n-1-x)
+				var cy: int=mini(y,n-1-y)
+				if cx+cy<=1:
+					c=Color(0,0,0,0)
+				img.set_pixel(x,y,c)
+		var sb=StyleBoxTexture.new()
+		sb.texture=ImageTexture.create_from_image(img)
+		sb.texture_margin_left=4.0
+		sb.texture_margin_right=4.0
+		sb.texture_margin_top=4.0
+		sb.texture_margin_bottom=4.0
+		sb.content_margin_left=8.0
+		sb.content_margin_right=8.0
+		sb.content_margin_top=4.0
+		sb.content_margin_bottom=4.0
+		_frame_cache[key]=sb
+	return _frame_cache[key]
 
 var hint_prev: String=""
 var hint_t0: int=0
@@ -1480,7 +1509,7 @@ var hud_panels: Dictionary={}
 func _hud_panel_for(l: Label) -> void:
 	if not hud_panels.has(l):
 		var pnl=Panel.new()
-		pnl.add_theme_stylebox_override("panel",_hud_box(Color(0.1,0.16,0.12,0.5),Color(0.79,0.64,0.36,0.55)))
+		pnl.add_theme_stylebox_override("panel",_hud_box(Color(0.16,0.11,0.07,0.9),Color(0.85,0.66,0.36,1.0)))
 		pnl.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		l.get_parent().add_child(pnl)
 		l.get_parent().move_child(pnl,l.get_index())
@@ -1488,8 +1517,8 @@ func _hud_panel_for(l: Label) -> void:
 	var pn: Panel=hud_panels[l]
 	pn.visible=l.visible and l.text.strip_edges()!=""
 	var ms: Vector2=l.get_minimum_size()
-	pn.position=l.position+Vector2(-5,-1)
-	pn.size=ms+Vector2(10,2)
+	pn.position=l.position+Vector2(-8,-3)
+	pn.size=ms+Vector2(16,6)
 
 func _toggle_speed() -> void:
 	speed_index=(speed_index+1)%SPEEDS.size()
@@ -1861,7 +1890,7 @@ func _update_hud() -> void:
 			hint_t0=Time.get_ticks_msec()
 		var hint_a: float=1.0 if float(Time.get_ticks_msec()-hint_t0)<14000.0 else 0.5
 		hint_label.modulate.a=hint_a
-		hint_label.position.y=status.position.y+status.get_minimum_size().y+6.0          # abaixo do bloco de data/clima, qualquer que seja o número de linhas
+		hint_label.position.y=status.position.y+status.get_minimum_size().y+10.0          # abaixo do bloco de data/clima, qualquer que seja o número de linhas
 		if hud_panels.has(hint_label):
 			hud_panels[hint_label].modulate.a=hint_a
 		if menu_button!=null:

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1501.0,
- "balance_verified_at": "2026-12-03T14:26:36.116729+00:00",
+ "balance_verified": 1498.0,
+ "balance_verified_at": "2026-12-03T14:27:37.909022+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -7785,12 +7785,35 @@
    "phase": "lot5",
    "category": "actions",
    "estimate": 3,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/characters/animations",
    "note": "M18 masc_esguio machado ['east', 'south', 'north']",
    "balance_before": 1501.0,
    "created": "2026-12-03T14:26:36.116729+00:00",
    "job_id": "af5c9a2a-ae5c-4db9-8553-a5df0e99b06e+337f1f31-5935-407d-9c4b-2f62e24b178e+cee6b908-92d2-4999-a224-1f36920f8e9f",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1498.0
+  },
+  {
+   "id": "m18_masc_esguio_a_foice_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "submitted",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_esguio foice ['east', 'south', 'north']",
+   "balance_before": 1498.0,
+   "created": "2026-12-03T14:27:37.909022+00:00",
+   "job_id": "bff93d54-4154-4134-ae72-cab6a8744cb3+b8d8f0e6-2d98-48a8-a642-4a07f9272e01+847cfb52-62be-476c-8b33-24d982417d64",
    "response_keys": [
     "background_job_ids",
     "directions",
