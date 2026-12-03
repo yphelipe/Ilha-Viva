@@ -9,6 +9,7 @@ const AnimalScript = preload("res://scripts/animal.gd")
 const Estacoes = preload("res://scripts/estacoes.gd")
 const Prefs = preload("res://scripts/prefs.gd")
 const AguaViva = preload("res://scripts/agua_viva.gd")
+const Previsao = preload("res://scripts/sim/previsao.gd")
 const Layout = preload("res://scripts/sim/layout_m15.gd")
 const UiLayout = preload("res://scripts/ui_layout.gd")
 const FaunaRegional = preload("res://scripts/sim/fauna_regional.gd")
@@ -1239,6 +1240,8 @@ func _build_ui() -> void:
 	hero.set("touch_control",touch)
 	status = _label(ui,Vector2(10,6),13)
 	info = _label(ui,Vector2(10,60),11)
+	info.mouse_filter=Control.MOUSE_FILTER_STOP
+	info.gui_input.connect(_on_info_input)
 	stock_label = _label(ui,Vector2(436,58),11)
 	message = _label(ui,Vector2(120,300),12)
 	message.size=Vector2(400,40)
@@ -1254,7 +1257,7 @@ func _build_ui() -> void:
 	menu_button.visible=false
 	money_label=_label(ui,Vector2(436,76),12)
 	money_label.visible=false
-	hint_label=_label(ui,Vector2(10,86),11)
+	hint_label=_label(ui,Vector2(10,100),11)
 	layout_hud()
 	get_viewport().size_changed.connect(layout_hud)
 
@@ -1667,6 +1670,11 @@ func _say(text: String) -> void:
 	message.text=text
 	message_time=4.0
 
+func _on_info_input(ev: InputEvent) -> void:
+	if (ev is InputEventMouseButton and ev.pressed) or (ev is InputEventScreenTouch and ev.pressed):
+		Previsao.set_visivel(sim.state,not Previsao.visivel(sim.state))
+		_update_hud()
+
 func _update_hud() -> void:
 	for hl in [status,info,stock_label,money_label,hint_label]:
 		if hl!=null:
@@ -1684,10 +1692,17 @@ func _update_hud() -> void:
 		fox_txt="território vago"
 	# M12: HUD limpo. O principal fica na tela; os dados científicos (O2, fauna, cisterna, solo) vivem na aba Status do menu.
 	info.text="%.0f °C • %s" % [sim.air_temp(),sky]
+	var prev_line: String=Previsao.linha_hud(sim.state)       # M17 IV-19: previsão offline (toque no clima oculta/mostra)
+	if prev_line!="":
+		info.text+="\n"+prev_line
 	var s: Dictionary=sim.state.farm.garden.stock
 	stock_label.text="Mudas %d • Forragem %.2f kg C\nCisterna %d L" % [int(s.starts),s.cropC,roundi(rep.tankMm*100.0)]
 	if hint_label!=null:
 		hint_label.text=preload("res://scripts/sim/oportunidades.gd").hint(sim.state) if (camps!=null and (menu==null or not menu.visible)) else ""
+		if hint_label.text=="" and camps!=null and (menu==null or not menu.visible) and Previsao.visivel(sim.state):
+			var cons: Array=Previsao.conselhos(sim.state)                  # conselho facultativo: só possibilidade, nada é executado
+			if not cons.is_empty():
+				hint_label.text=str(cons[0].texto)
 		if menu_button!=null:
 			var open_ops: bool=sim.state.has("oportunidades") and not sim.state.oportunidades.abertas.is_empty()
 			menu_button.text="Menu •" if open_ops else "Menu"
