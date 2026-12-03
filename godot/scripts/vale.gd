@@ -38,6 +38,7 @@ var textures: Dictionary = {}
 var actors: Node2D
 var ground: Node2D
 var water_polys: Array=[]
+var shallow_fords: Array=[]
 var water_state: String="terra"
 var water_block_t: float=-99.0        # ultimo aviso de agua funda bloqueada (exausto)
 var water_hint_t: float=0.0
@@ -317,17 +318,41 @@ func _ready() -> void:
 		var node=_make_sprite(actors,{"file":f[0],"x":prop.x,"y":prop.y,"left":prop.x-f[1]/2.0,"top":prop.y-f[2]+2})
 		props[prop.kind]={"node":node,"prop":prop}
 		_box(Vector2(prop.x,prop.y-3),Vector2(f[1]-2,6))
-	for poly in data["river_polys"]:
-		var points = PackedVector2Array()
+	# PF-30: máscaras profundas recortadas offline apenas nos vaus do atlas.
+	var ford_data: Dictionary={}
+	var start_reg: int=int(data.get("regional_water_start",-1))
+	if start_reg>=0 and FileAccess.file_exists("res://design/vau_m18.json"):
+		var fd=JSON.parse_string(FileAccess.get_file_as_string("res://design/vau_m18.json"))
+		if fd is Dictionary and fd.get("atlas","") == Atlas.meta().get("hash_camadas","?") and fd.get("deep",[]).size()==data.river_polys.size()-start_reg:
+			ford_data=fd
+			for poly in fd.get("shallow",[]):
+				var pts: PackedVector2Array=PackedVector2Array()
+				for p in poly:
+					pts.append(_v(p))
+				shallow_fords.append(pts)
+	for wi in range(data.river_polys.size()):
+		var poly: Array=data.river_polys[wi]
+		var points: PackedVector2Array=PackedVector2Array()
 		for p in poly:
 			points.append(_v(p))
 		water_polys.append(points)
-		var body = StaticBody2D.new()
-		body.collision_layer = 2        # the creek blocks animals and (exhausted) swimmers; the healthy hero wades/swims through it
-		var shape = CollisionPolygon2D.new()
-		shape.polygon = points
-		body.add_child(shape)
-		add_child(body)
+		var collision_polys: Array=[poly]
+		if not ford_data.is_empty() and wi>=start_reg:
+			var replacement=ford_data.deep[wi-start_reg]
+			if replacement is Array:
+				collision_polys=replacement
+		for cp in collision_polys:
+			var deep_pts: PackedVector2Array=PackedVector2Array()
+			for pp in cp:
+				deep_pts.append(_v(pp))
+			if deep_pts.size()<3:
+				continue
+			var body=StaticBody2D.new()
+			body.collision_layer=2
+			var shape=CollisionPolygon2D.new()
+			shape.polygon=deep_pts
+			body.add_child(shape)
+			add_child(body)
 	await _boot_step("agua_polis")
 	var size: Vector2 = _v(data["size"])
 	_box(Vector2(size.x/2,2),Vector2(size.x,4))
@@ -1974,7 +1999,7 @@ func _update_solo_regional(_m: Dictionary,cal,winter: bool) -> void:
 func _update_water(delta: float) -> void:
 	if hero==null or water_polys.is_empty():
 		return
-	var d: float=AguaHero.depth(hero.position,water_polys)
+	var d: float=AguaHero.travel_depth(hero.position,water_polys,shallow_fords)
 	var st: String=AguaHero.state_hyst(d,water_state)
 	var energy: float=1.0
 	if camps!=null:
@@ -1989,7 +2014,7 @@ func _update_water(delta: float) -> void:
 				water_block_t=Time.get_ticks_msec()/1000.0
 				_say("Cansado demais para atravessar água funda. Descanse na cama ou coma algo; ou procure um trecho raso/ponte.")
 	else:
-		hero.collision_mask=1
+		hero.collision_mask=3 if st=="vau" and not AguaHero.can_start_deep(energy) else 1
 	if st!=water_state:
 		if audio!=null and (st!="terra" or water_state!="terra"):
 			audio.play_sfx("regador_agua",-10.0)
