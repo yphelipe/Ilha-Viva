@@ -11,6 +11,12 @@ func check(c: bool,m: String) -> void:
 		failures.append(m)
 		push_error("FALHA: "+m)
 
+const _ALCANCE=["pickup","enxada","machado","foice","regador","pescar","nadar","ordenhar","carregar","beber","comer"]
+
+## NEGATIVO da regra de alcance: 8 px abaixo da linha de chao reprova; 4 px de alcance passa.
+static func _alcance_ok(dev: int) -> bool:
+	return dev<=5
+
 func _bbox(tex: Texture2D) -> Rect2i:
 	var img: Image=tex.get_image()
 	var minx=9999
@@ -77,8 +83,9 @@ func _init() -> void:
 		check(false,"hero_anim.json ausente")
 		_finish()
 		return
+	check(_alcance_ok(4) and not _alcance_ok(8),"regra de alcance: 4 px passa e 8 px reprova (negativo)")
 	var target: float=float(ha.alvo_altura_px)
-	for sex in ["masc","fem"]:
+	for sex in ha.bodies.keys():                       # M18: inclui corpos novos (masc_robusto); toda a bateria vale para cada corpo
 		check(ha.bodies.has(sex),"corpo ausente "+sex)
 		if not ha.bodies.has(sex):
 			continue
@@ -94,6 +101,7 @@ func _init() -> void:
 		# 2. scale + ground contact + pivots on every frame
 		var heights=[]
 		var floor_dev=0       # walk/idle/pickup: feet on the ground line
+		var reach_dev=0       # pickup/tools: quadros de alcance (o primeiro quadro, em pe, segue a regra do chao)
 		var air_dev=0         # run: flight phase may lift the figure a few px
 		var frames_checked=0
 		for act in atlas:
@@ -106,13 +114,17 @@ func _init() -> void:
 					var bb: Rect2i=_bbox(tex)
 					frames_checked+=1
 					var bottom: int=bb.position.y+bb.size.y
+					var dev: int=absi(bottom-int(f.ay))
 					if act=="run":
-						air_dev=maxi(air_dev,absi(bottom-int(f.ay)))
+						air_dev=maxi(air_dev,dev)
+					elif _ALCANCE.has(act) and f!=atlas[act][d][0]:
+						reach_dev=maxi(reach_dev,dev)     # mao/ponta da ferramenta alcancando o chao a frente dos pes (M18)
 					else:
-						floor_dev=maxi(floor_dev,absi(bottom-int(f.ay)))
+						floor_dev=maxi(floor_dev,dev)
 					if act=="walk" and d=="down":
 						heights.append(bb.size.y)
 		check(floor_dev<=2,"%s: pés fora da linha de chão (desvio %d px)" % [sex,floor_dev])
+		check(_alcance_ok(reach_dev),"%s: quadros de alcance afundam/flutuam %d px (limite 5, ponta da ferramenta/mao a frente dos pes)" % [sex,reach_dev])
 		check(air_dev<=6,"%s: corrida com a figura longe do chão (%d px)" % [sex,air_dev])
 		heights.sort()
 		var med: float=float(heights[heights.size()/2])

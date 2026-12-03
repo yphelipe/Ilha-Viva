@@ -426,7 +426,22 @@ func hero_body_key() -> String:
 	var prof: Dictionary=Appearance.default_profile()
 	if sim!=null:
 		prof=Appearance.ensure(sim.state)
-	return "fem" if str(prof.presentation_id)=="fem" else "masc"
+	return body_key_for(prof)
+
+## Body pack key of a profile: its own body (M18: masc_robusto...) when art exists, else the sex-based base body.
+func body_key_for(prof: Dictionary) -> String:
+	var bid: String=str(prof.get("body_id",""))
+	var ha: Dictionary=_hero_anim()
+	if bid!="" and not ha.is_empty() and ha.bodies.has(bid):
+		return bid
+	return "fem" if str(prof.get("presentation_id","masc"))=="fem" else "masc"
+
+## Sex/presentation family of a body pack key ("masc_robusto" -> "masc").
+func body_sex(key: String) -> String:
+	var ha: Dictionary=_hero_anim()
+	if not ha.is_empty() and ha.bodies.has(key):
+		return str(ha.bodies[key].get("sex",key))
+	return key
 
 var hero_anim_data: Dictionary={}
 
@@ -570,7 +585,7 @@ func hair_pack_for(profile: Dictionary) -> Dictionary:
 	if hero_mode()!="bases":
 		return {}
 	var def: Dictionary=Appearance.hair_layer_def(profile)
-	if def.is_empty() or hero_body_key()!=str(profile.get("presentation_id","masc")):
+	if def.is_empty() or body_sex(hero_body_key())!=str(profile.get("presentation_id","masc")):
 		return {}
 	var hl: Dictionary=_layers()
 	var layer: String=str(def.camada)
@@ -634,7 +649,7 @@ func hat_pack_for(profile: Dictionary) -> Dictionary:
 ## Four preview textures (south, east, north, west idle frames) with recolor and hat, for the editor.
 func preview_textures(profile: Dictionary) -> Array:
 	var out: Array=[]
-	var key: String="fem" if str(profile.presentation_id)=="fem" else "masc"
+	var key: String=body_key_for(profile)
 	var ha: Dictionary=_hero_anim()
 	if ha.is_empty():
 		return out

@@ -194,6 +194,8 @@ static func recolor_table(p: Dictionary) -> Dictionary:
 ## True when every target equals the art's own base color (no recoloring needed).
 static func is_identity(table: Dictionary,materials: Dictionary) -> bool:
 	for m in table:
+		if not materials.has(m):
+			continue          # corpo sem esse material (ex.: masc_robusto sem camisa visivel): nada a recolorir
 		if table[m] is Dictionary:
 			return false
 		var b: Array=materials[m].base

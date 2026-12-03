@@ -62,7 +62,7 @@ func _initialize() -> void:
 		if t is Texture2D:
 			fabs[f.id]=t.get_image()
 	var primeiro: Dictionary={}
-	for corpo in ["masc","fem"]:
+	for corpo in ha.bodies.keys():                   # M18: corpos novos entram na matriz
 		var pack: Dictionary=ha.bodies[corpo]
 		var ids: Array=[]
 		for clip in pack.atlas:

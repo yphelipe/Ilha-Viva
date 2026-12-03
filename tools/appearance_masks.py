@@ -8,32 +8,45 @@ from PIL import Image
 MATERIAIS = {1: "pele", 2: "cabelo", 3: "jaqueta", 4: "camisa", 5: "calca", 6: "botas"}
 
 
-def classify(rgb, yr):
+# Configuracao por corpo (M18): corpos novos tem roupa/pele de outras cores; o padrao reproduz EXATAMENTE a regra antiga (corpos masc_medio/fem_media).
+CFG_PADRAO = {"jaqueta": ((195, 235), 0.25), "pele": ((5, 24), 0.2, 0.55, 0.68), "cabelo_yr": 0.27, "botas_yr": 0.84, "barba_yr": 0.0, "escuro_v": 0.30}
+CFG = {
+    # camisa verde = jaqueta; pele bronzeada (v mais baixo e matiz um pouco mais amplo); barba entra como cabelo ate yr 0.36
+    "masc_robusto": {"jaqueta": ((70, 165), 0.18), "pele": ((5, 32), 0.22, 0.85, 0.50), "cabelo_yr": 0.22, "botas_yr": 0.86, "barba_yr": 0.36, "escuro_v": 0.22},
+}
+
+
+def classify(rgb, yr, cfg=None):
+    c = cfg or CFG_PADRAO
     r, g, b = [v / 255.0 for v in rgb]
     h, s, v = colorsys.rgb_to_hsv(r, g, b)
     h *= 360
-    if 195 <= h <= 235 and s > 0.25:
+    (jlo, jhi), jsmin = c["jaqueta"]
+    if jlo <= h <= jhi and s > jsmin:
         return 3
     if s < 0.2 and v > 0.55:
         return 4
-    if v > 0.68 and 5 <= h <= 24 and 0.2 <= s <= 0.55:
+    (plo, phi), psmin, psmax, pvmin = c["pele"]
+    if v > pvmin and plo <= h <= phi and psmin <= s <= psmax and yr >= c["cabelo_yr"] - (0.0 if pvmin > 0.6 else 0.08):
         return 1
-    if yr < 0.27:
+    if yr < c["cabelo_yr"]:
         return 2
-    if yr > 0.84:
+    if c["barba_yr"] and yr < c["barba_yr"] and v < 0.5 and (h <= 45 or h >= 340):
+        return 2
+    if yr > c["botas_yr"]:
         return 6 if v >= 0.2 else 0
-    if v < 0.30:
+    if v < c["escuro_v"]:
         return 0
     return 5
 
 
-def mask_for(img):
+def mask_for(img, corpo=None):
     a = np.array(img.convert("RGBA"))
     ys, xs = np.nonzero(a[..., 3] > 127)
     top, bot = ys.min(), ys.max()
     m = np.zeros(a.shape[:2], dtype="uint8")
     for y, x in zip(ys, xs):
-        m[y, x] = classify(a[y, x, :3], (y - top) / max(bot - top, 1))
+        m[y, x] = classify(a[y, x, :3], (y - top) / max(bot - top, 1), CFG.get(corpo))
     return _despeckle(m, a[..., 3] > 127)
 
 
@@ -74,6 +87,8 @@ def materials_summary(frames_masks):
                 acc[k].append(px)
     out = {}
     for k, lst in acc.items():
+        if not lst:
+            continue          # material ausente neste corpo (ex.: sem camisa visivel)
         px = np.concatenate(lst).astype(float)
         mean = px.mean(axis=0)
         lum = float((px @ np.array([0.299, 0.587, 0.114])).mean())

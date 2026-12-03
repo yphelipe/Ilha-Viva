@@ -276,10 +276,11 @@ func _init() -> void:
 			check(not Appearance.art_body(Appearance.from_preset(str(pid))).fallback,"preset %s oferecido não pode depender de corpo substituto" % pid)
 		else:
 			check(Appearance.art_body(Appearance.from_preset(str(pid))).fallback,"preset %s indisponível tem que ser mesmo um corpo sem arte" % pid)
-	check(oferecidos>=2 and Appearance.preset_disponivel("M2") and Appearance.preset_disponivel("F2"),"pelo menos os dois corpos com arte (M2, F2) estão disponíveis (%d)" % oferecidos)
+	check(oferecidos>=3 and Appearance.preset_disponivel("M2") and Appearance.preset_disponivel("F2") and Appearance.preset_disponivel("M3"),"pelo menos os corpos com arte (M2, F2, M3 robusto M18) estão disponíveis (%d)" % oferecidos)
+	check(Appearance.art_body(Appearance.from_preset("M3")).body=="masc_robusto" and not Appearance.art_body(Appearance.from_preset("M3")).fallback,"M3 usa o corpo próprio masc_robusto (arte gerada, sem substituto)")
 	check(not Appearance.preset_disponivel("M1") and not Appearance.preset_disponivel("F3") and not Appearance.preset_disponivel("inexistente"),"NEGATIVO: M1, F3 (corpo sem arte) e id inexistente NÃO são opções finais")
 	notes_hat["presets_oferecidos"]=oferecidos
-	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"chapeus":notes_hat,"presets":Appearance.preset_ids(),"corpos_com_arte":1,"corpos_pendentes":5}))
+	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"chapeus":notes_hat,"presets":Appearance.preset_ids(),"corpos_com_arte":3,"corpos_pendentes":3}))
 	if failures.is_empty():
 		print("M06_APPEARANCE_OK")
 	quit(0 if failures.is_empty() else 1)

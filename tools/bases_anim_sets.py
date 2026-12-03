@@ -27,6 +27,20 @@ for _sex in SRC:
             _folder = f"{_sex}_acao_{_tool}_v2" if _tool == "nadar" else (f"{_sex}_acao_{_tool}_v1" if _tool in ("pescar", "ordenhar", "carregar", "beber", "comer") else f"{_sex}_tool_{_tool}_v1")     # ações M09 (pescar) vivem em *_acao_*
             if (ART / _folder / f"{_d}_00.png").exists():
                 SRC[_sex][(_tool, _d)] = _folder
+# Corpos (M18): chave = id do corpo; "sex" governa as regras de posicao (cabelo x saia), "base" = pasta da base estatica, "hair_yr_max" = limite de cabelo/barba.
+BODIES = {"masc": {"sex": "masc", "base": "base_masc_a", "hair_yr_max": 0.32}, "fem": {"sex": "fem", "base": "base_fem_a", "hair_yr_max": 0.52}}
+NOVOS = {"masc_robusto": {"sex": "masc", "base": "masc_robusto_a", "hair_yr_max": 0.40}}   # M18 lote 5: arte propria (PixelLab v3), pasta godot/art_pixellab/hero/<corpo>_<act>
+_NAMES = {"walk": "andar", "run": "correr", "pickup": "colher"}
+for _k, _sp in NOVOS.items():
+    _src = {}
+    for _act in ["walk", "run", "pickup"] + TOOLS:
+        _folder = f"{_k}_{_NAMES.get(_act, _act)}"
+        for _d in (("east",) if _act == "pickup" else ("east", "south", "north")):
+            if (ART / _folder / f"{_d}_00.png").exists():
+                _src[(_act, _d)] = _folder
+    if ("walk", "east") in _src and ("run", "east") in _src:
+        BODIES[_k] = _sp
+        SRC[_k] = _src
 DIRMAP = {"down": "south", "left": "west", "right": "east", "up": "north"}
 CYC_FILE = ROOT / "godot/design/heroi_ciclos_m06.json"
 CYCLES = json.loads(CYC_FILE.read_text())["corpos"] if CYC_FILE.exists() else {}
@@ -84,12 +98,35 @@ def clean_anim(im, shadow=True):
     return bs.clean(Image.fromarray(a, "RGBA"))
 
 
+def _catalogo_corpo_novo(cat, key, mats):
+    """Corpo novo: cores originais da arte viram entradas de paleta proprias (sem recolor por padrao) e o preset do corpo aponta para elas;
+    o corpo passa a ter arte (aparece como opcao final)."""
+    ids = {"pele": f"pele_{key}", "cabelo": f"cabelo_{key}", "jaqueta": f"jaq_{key}", "camisa": f"cam_{key}", "calca": f"cal_{key}", "botas": f"bot_{key}"}
+    for mat, pid in ids.items():
+        if mat not in mats:
+            continue
+        ent = next((e for e in cat["paletas"][mat] if e["id"] == pid), None)
+        if ent is None:
+            ent = {"id": pid, "nome": f"Original ({key})", "rgb": mats[mat]["base"]}
+            cat["paletas"][mat].append(ent)
+        ent["rgb"] = mats[mat]["base"]
+    pr = next(x for x in cat["presets"] if x["corpo"] == key)
+    for mat, pid in ids.items():
+        if mat in mats:
+            pr[mat] = pid
+    corpo = next(c for c in cat["corpos"] if c["id"] == key)
+    corpo["arte"] = key
+    corpo["status"] = "arte_propria_m18_aguardando_aprovacao"
+    corpo.pop("substituto", None)
+
+
 def build():
     out = {"schema": 1, "alvo_altura_px": bs.TARGET_H, "bodies": {}}
-    for sex, srcs in SRC.items():
+    for key, srcs in SRC.items():
+        sex = BODIES[key]["sex"]
         if not all((ART / s).exists() for s in set(srcs.values())):
             continue
-        dest = DATA / f"hero_anim_{sex}"
+        dest = DATA / f"hero_anim_{key}"
         if dest.exists():
             shutil.rmtree(dest)
         dest.mkdir(parents=True)
@@ -106,7 +143,7 @@ def build():
         pal_files = []
         for (act, d), sub in srcs.items():
             pal_files += sorted((ART / sub).glob(f"{d}_*.png"))[:4]
-        pal = post._palette(pal_files[:24] + [ART / f"base_{sex}_a" / f"{d}.png" for d in ("south", "east", "north", "west")], 48)
+        pal = post._palette(pal_files[:24] + [ART / BODIES[key]["base"] / f"{d}.png" for d in ("south", "east", "north", "west")], 48)
         # cores novas das ferramentas (aço, cabo, água) entram na paleta sem tocar nas cores do corpo: ficam fora do mapa de materiais (não recoloridas)
         tool_files = [f for (act, d), sub in srcs.items() if act in TOOLS for f in sorted((ART / sub).glob(f"{d}_*.png"))]
         pal_t = list(pal)
@@ -116,19 +153,35 @@ def build():
                     pal_t.append(c)
         small = {k: [post._shrink(im, scale, pal_t if k[0] in TOOLS else pal) for im in v] for k, v in raw.items()}
         allims = [im for k, v in small.items() if k[0] not in TOOLS for im in v]
-        cmap = bs.color_materials(allims)
+        cmap = bs.color_materials(allims, key)
         atlas, images, masks, feet_data, pairs = {"walk": {}, "run": {}, "idle": {}, "pickup": {}, **{a: {} for a in TOOLS if (a, "east") in raw}}, {}, {}, {}, []
         floors = {}
         torso = {}
+        CYC_B = CYCLES.get(key, CYCLES.get(sex, {}))    # ciclo calibrado por corpo (tools/calibra_heroi.py); sem entrada: usa o do mesmo sexo
         for (act, d), ims in small.items():
             if act not in TOOLS:
                 floors[d] = max([floors.get(d, 0)] + [im.getchannel("A").getbbox()[3] for im in ims])
+        # contatos dos pés (perfil leste): [x, y, apoiado] por quadro, pelo mesmo critério dos animais
+        import animal_sets as ans
+        feet = {}
+        for act in ("walk", "run"):
+            ims_e = small[(act, "east")]
+            tmp = DATA / f"_tmp_{key}_{act}"
+            tmp.mkdir(exist_ok=True)
+            files = []
+            for i, im in enumerate(ims_e):
+                p = tmp / f"e_{i:02}.png"; im.save(p); files.append(p)
+            m = measure(files)
+            delta = m["delta_px_per_frame"] if m else 1.5
+            fl = min(floors["east"], ims_e[0].height - 1)   # pe na ultima linha da imagem (corpo novo): a faixa de contato nao pode sair da tela
+            feet[act] = {"feet": ans.gait_feet(files, fl, delta), "delta_medido": delta, "D_medido": (m or {}).get("D_px", 0)}
+            shutil.rmtree(tmp)
         for (act, d), ims in small.items():
-            key = {"south": "down", "west": "left", "east": "right", "north": "up"}[d]
-            floor = floors[d] if act not in TOOLS else ims[0].getchannel("A").getbbox()[3]   # ferramentas: pé = base do 1º quadro (figura em pé)
+            dk = {"south": "down", "west": "left", "east": "right", "north": "up"}[d]
+            floor = floors[d] if (act not in TOOLS and not (act == "pickup" and key not in ("masc", "fem"))) else ims[0].getchannel("A").getbbox()[3]   # ferramentas: pé = base do 1º quadro (figura em pé)
             seq = []
             for i, im in enumerate(ims):
-                fid = f"ha_{sex}_{act}_{d}_{i:02}"
+                fid = f"ha_{key}_{act}_{d}_{i:02}"
                 im.save(dest / f"{fid}.png")
                 a = np.array(im)
                 mk = np.zeros(a.shape[:2], dtype="uint8")
@@ -150,7 +203,7 @@ def build():
                                 mk[y, x] = 6
                             elif yr < 0.80 and mk[y, x] == 6:
                                 mk[y, x] = 5          # cor de bota igual à da calça: acima do tornozelo é calça
-                            elif mk[y, x] == 2 and yr > (0.32 if sex == "masc" else 0.52):
+                            elif mk[y, x] == 2 and yr > BODIES[key]["hair_yr_max"]:
                                 mk[y, x] = 5          # marrom da calça/saia votado como cabelo: cabelo só existe na região da cabeça (e trança)
                             elif yr < 0.22 and mk[y, x] == 5:
                                 mk[y, x] = 2
@@ -190,37 +243,24 @@ def build():
                         mk[m_ & ~op] = 0
                 mk = am._despeckle(mk, a[..., 3] > 127, passes=2)
                 Image.fromarray((mk * 40).astype("uint8"), "L").save(dest / f"mask_{fid}.png")
-                images[fid] = f"hero_anim_{sex}/{fid}.png"
-                masks[fid] = f"hero_anim_{sex}/mask_{fid}.png"
+                images[fid] = f"hero_anim_{key}/{fid}.png"
+                masks[fid] = f"hero_anim_{key}/mask_{fid}.png"
                 pairs.append((im, mk))
                 bb = im.getchannel("A").getbbox()
-                seq.append({"id": fid, "w": im.width, "h": im.height, "ax": (bb[0] + bb[2]) / 2.0 if act == "pickup" else im.width / 2.0, "ay": float(floor), "mirror": False, "s": 1.0, "cyc": float(CYCLES.get(sex, {}).get(act, {}).get("D", 24.0 if act == "walk" else 44.0)) if act in ("walk", "run") else 0.0, **({"cum": CYCLES[sex][act]["cum"]} if act in ("walk", "run") and CYCLES.get(sex, {}).get(act, {}).get("cum") else {})})
-            atlas[act][key] = seq
+                seq.append({"id": fid, "w": im.width, "h": im.height, "ax": (bb[0] + bb[2]) / 2.0 if act == "pickup" else im.width / 2.0, "ay": float(floor), "mirror": False, "s": 1.0, "cyc": float(CYC_B.get(act, {}).get("D", 24.0 if act == "walk" else 44.0)) if act in ("walk", "run") else 0.0, **({"cum": CYC_B[act]["cum"]} if act in ("walk", "run") and CYC_B.get(act, {}).get("cum") else {})})
+            atlas[act][dk] = seq
         # idle = primeiro quadro da caminhada em cada direção
-        for key in ("down", "left", "right", "up"):
-            atlas["idle"][key] = [atlas["walk"][key][0]]
+        for dk in ("down", "left", "right", "up"):
+            atlas["idle"][dk] = [atlas["walk"][dk][0]]
         # pickup só tem leste/oeste: sul/norte usam o leste (ação curta, estática)
-        for key in ("down", "up"):
-            atlas["pickup"][key] = atlas["pickup"]["right"] if key == "down" else atlas["pickup"]["right"]
-        # contatos dos pés (perfil leste): [x, y, apoiado] por quadro, pelo mesmo critério dos animais
-        import animal_sets as ans
-        feet = {}
-        for act in ("walk", "run"):
-            ims_e = small[(act, "east")]
-            tmp = DATA / f"_tmp_{sex}_{act}"
-            tmp.mkdir(exist_ok=True)
-            files = []
-            for i, im in enumerate(ims_e):
-                p = tmp / f"e_{i:02}.png"; im.save(p); files.append(p)
-            m = measure(files)
-            delta = m["delta_px_per_frame"] if m else 1.5
-            fl = floors["east"]
-            feet[act] = {"feet": ans.gait_feet(files, fl, delta), "delta_medido": delta, "D_medido": (m or {}).get("D_px", 0)}
-            shutil.rmtree(tmp)
+        for dk in ("down", "up"):
+            atlas["pickup"][dk] = atlas["pickup"]["right"]
         mats = am.materials_summary(pairs)
         cp = ROOT / "godot/design/appearance_catalog.json"
         cat = json.loads(cp.read_text())
-        if sex == "masc":
+        if key not in ("masc", "fem"):
+            _catalogo_corpo_novo(cat, key, mats)
+        elif sex == "masc":
             m2 = next(x for x in cat["presets"] if x["id"] == "M2")
             for mat in ("pele", "cabelo", "jaqueta", "camisa", "calca", "botas"):
                 for e in cat["paletas"][mat]:
@@ -237,8 +277,8 @@ def build():
                 ent["rgb"] = mats[mat]["base"]
                 f2[{"pele": "pele", "cabelo": "cabelo", "jaqueta": "jaqueta", "camisa": "camisa", "calca": "calca", "botas": "botas"}[mat]] = pid
         cp.write_text(json.dumps(cat, indent=1, ensure_ascii=False))
-        out["bodies"][sex] = {"scale": scale, "atlas": atlas, "images": images, "masks": masks, "materials": mats, "feet": feet, "floor": floors}
-        print(f"hero_anim {sex}: escala {scale}", {a: {d: len(s) for d, s in v.items()} for a, v in atlas.items()})
+        out["bodies"][key] = {"sex": sex, "scale": scale, "atlas": atlas, "images": images, "masks": masks, "materials": mats, "feet": feet, "floor": floors}
+        print(f"hero_anim {key}: escala {scale}", {a: {d: len(s) for d, s in v.items()} for a, v in atlas.items()})
     (DATA / "hero_anim.json").write_text(json.dumps(out))
 
 

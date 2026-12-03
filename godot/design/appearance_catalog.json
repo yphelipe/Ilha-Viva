@@ -38,9 +38,8 @@
    "id": "masc_robusto",
    "apresentacao": "masc",
    "rotulo": "Masculino robusto",
-   "arte": null,
-   "substituto": "masc_medio",
-   "status": "pendente_arte",
+   "arte": "masc_robusto",
+   "status": "arte_propria_m18_aguardando_aprovacao",
    "proporcoes_api": {
     "type": "custom",
     "head_size": 1.2,
@@ -168,6 +167,15 @@
      154,
      116
     ]
+   },
+   {
+    "id": "pele_masc_robusto",
+    "nome": "Original (masc_robusto)",
+    "rgb": [
+     190,
+     113,
+     82
+    ]
    }
   ],
   "cabelo": [
@@ -251,6 +259,15 @@
      44,
      35
     ]
+   },
+   {
+    "id": "cabelo_masc_robusto",
+    "nome": "Original (masc_robusto)",
+    "rgb": [
+     93,
+     47,
+     49
+    ]
    }
   ],
   "jaqueta": [
@@ -315,6 +332,15 @@
      85,
      128,
      76
+    ]
+   },
+   {
+    "id": "jaq_masc_robusto",
+    "nome": "Original (masc_robusto)",
+    "rgb": [
+     83,
+     102,
+     75
     ]
    }
   ],
@@ -428,6 +454,15 @@
      50,
      51
     ]
+   },
+   {
+    "id": "cal_masc_robusto",
+    "nome": "Original (masc_robusto)",
+    "rgb": [
+     69,
+     60,
+     68
+    ]
    }
   ],
   "botas": [
@@ -474,6 +509,15 @@
      109,
      40,
      47
+    ]
+   },
+   {
+    "id": "bot_masc_robusto",
+    "nome": "Original (masc_robusto)",
+    "rgb": [
+     76,
+     50,
+     57
     ]
    }
   ]
@@ -693,14 +737,14 @@
    "id": "M3",
    "rotulo": "Modelo M3 — robusto",
    "corpo": "masc_robusto",
-   "pele": "pele_5",
+   "pele": "pele_masc_robusto",
    "cabelo_estilo": "cabelo_base",
-   "cabelo": "cabelo_7",
+   "cabelo": "cabelo_masc_robusto",
    "barba": "sem_barba",
-   "jaqueta": "jaq_3",
+   "jaqueta": "jaq_masc_robusto",
    "camisa": "cam_5",
-   "calca": "cal_5",
-   "botas": "bot_2",
+   "calca": "cal_masc_robusto",
+   "botas": "bot_masc_robusto",
    "acessorios": [
     "nenhum"
    ]

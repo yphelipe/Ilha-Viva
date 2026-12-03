@@ -72,6 +72,42 @@
     "tolerancia_px": 4.98,
     "cadencia_hz": 1.8
    }
+  },
+  "masc_robusto": {
+   "walk": {
+    "D": 21.3,
+    "cum": [
+     0.0625,
+     0.1875,
+     0.375,
+     0.5,
+     0.65625,
+     0.8125,
+     0.875,
+     1.0
+    ],
+    "razao": 0.37,
+    "deslizamento_px": 1.03,
+    "tolerancia_px": 2.78,
+    "cadencia_hz": 1.45
+   },
+   "run": {
+    "D": 28.9,
+    "cum": [
+     0.0625,
+     0.1875,
+     0.3125,
+     0.4375,
+     0.5625,
+     0.75,
+     0.875,
+     1.0
+    ],
+    "razao": 0.313,
+    "deslizamento_px": 1.17,
+    "tolerancia_px": 3.73,
+    "cadencia_hz": 2.42
+   }
   }
  }
 }

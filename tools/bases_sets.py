@@ -35,14 +35,16 @@ def fig_height(im):
     return b[3] - b[1]
 
 
-def region_vote(im):
+def region_vote(im, corpo=None):
     """Rótulo provisório por posição/cor (só para votar); o rótulo final de cada cor é a maioria dos votos."""
     a = np.array(im.convert("RGBA")); ys, xs = np.nonzero(a[..., 3] > 127)
     top, bot = ys.min(), ys.max(); votes = {}
     for y, x in zip(ys, xs):
         rgb = tuple(int(v) for v in a[y, x, :3]); yr = (y - top) / max(bot - top, 1)
         r, g, b = [v / 255 for v in rgb]; h, s, v = colorsys.rgb_to_hsv(r, g, b); h *= 360
-        if v < 0.27:
+        if corpo in am.CFG:
+            m = am.classify(rgb, yr, am.CFG[corpo])           # corpos novos (M18): regras por corpo em appearance_masks.CFG
+        elif v < 0.27:
             m = 0                                   # contorno (preto, azul/roxo muito escuros)
         elif s < 0.32 and v > 0.8:
             m = 4                                   # camisa/blusa clara
@@ -61,10 +63,10 @@ def region_vote(im):
     return votes
 
 
-def color_materials(views):
+def color_materials(views, corpo=None):
     tot = {}
     for im in views:
-        for rgb, d in region_vote(im).items():
+        for rgb, d in region_vote(im, corpo).items():
             for m, n in d.items():
                 tot.setdefault(rgb, {}).setdefault(m, 0)
                 tot[rgb][m] += n
