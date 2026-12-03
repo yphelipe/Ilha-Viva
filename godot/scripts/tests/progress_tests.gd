@@ -236,6 +236,40 @@ func _init() -> void:
 	Progress.evaluate(explore.state)
 	check(int(ec.money)==balance_before+45,"metas de melhorias recompensam conclusao")
 	check(Progress.evaluate(explore.state).is_empty(),"melhorias nao pagam novamente")
+	# PF-34: os medidores e o pagamento usam o mesmo critério.
+	var rural=make()
+	var rc: Dictionary=rural.camp()
+	var rp: Dictionary=Progress.ensure(rc)
+	var goal_defs: Dictionary={}
+	for goal in Progress.GOALS:
+		goal_defs[goal.id]=goal
+		var gp: Dictionary=Progress.goal_progress(rc,goal)
+		check(float(gp.fraction)>=0.0 and float(gp.fraction)<=1.0,"medidor limitado "+str(goal.id))
+		check(bool(gp.eligible)==Progress._done(rural.state,goal),"medidor e meta concordam "+str(goal.id))
+	rp.stats.fished=11
+	var fish_goal: Dictionary=goal_defs.pescador_do_vale
+	var fish_p: Dictionary=Progress.goal_progress(rc,fish_goal)
+	check(fish_p.current==11 and fish_p.target==12 and not fish_p.eligible,"pesca quase completa sem premio")
+	var rural_money: int=int(rc.money)
+	Progress.award(rural.state,"",0,"fished")
+	check(rc.money==rural_money+25 and Progress.goal_progress(rc,fish_goal).claimed,"pesca completa paga uma vez")
+	Progress.award(rural.state,"",0,"fished",100)
+	check(rc.money==rural_money+25 and Progress.goal_progress(rc,fish_goal).fraction==1.0,"pesca excedente nao repete premio")
+	rc.structures.galinheiro.state="reparado"
+	var repairs: Dictionary=Progress.goal_progress(rc,goal_defs.dono_da_propriedade)
+	check(repairs.current==1 and repairs.target==3 and not repairs.eligible,"reforma composta mostra etapas")
+	# Projeção de estoque: fórmula original, muda inteira e depósito reparado.
+	var stock: Dictionary=rc.duplicate(true)
+	stock.structures.deposito.state="parcial"
+	stock.inv["peixe"]={"qty":2.0,"age":0.0}
+	var risk: Dictionary=Campaign.inventory_risk(stock,"peixe")
+	check(is_equal_approx(float(risk.fraction),0.75) and is_equal_approx(float(risk.loss),1.5),"perda de peixe prevista")
+	stock.structures.deposito.state="reparado"
+	check(is_equal_approx(float(Campaign.inventory_risk(stock,"peixe").fraction),0.3375),"deposito reduz perda prevista")
+	check(Campaign.spoilage_fraction(stock,"muda_alface",9.0)==0.0 and Campaign.spoilage_fraction(stock,"muda_alface",10.0)==1.0,"mudas murcham inteiras no limite")
+	check(Campaign.spoilage_fraction(stock,"madeira",500.0)==0.0,"madeira nao deteriora")
+	check(Campaign.spoilage_fraction(stock,"peixe",100.0)==0.9,"limite diario de deterioracao preservado")
+	check(float(stock.inv.peixe.qty)==2.0 and float(stock.inv.peixe.age)==0.0,"previsao nao altera estoque")
 	print("M06_PROGRESS ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M06_PROGRESS_OK")
