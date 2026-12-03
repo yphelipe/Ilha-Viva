@@ -178,7 +178,7 @@ func _swap_nest() -> void:
 	if not tx is Texture2D or not vale.rooms.has("galinheiro") or nest_pos==Vector2.ZERO:
 		return
 	for n in vale.rooms.galinheiro.open:
-		var sp: Sprite2D=n.get_child(0) as Sprite2D
+		var sp: Sprite2D=n.get_child(0) as Sprite2D if n.get_child_count()>0 else null      # as fatias de parede de corte são Sprite2D sem filhos
 		if sp!=null and sp.texture!=null and str(sp.texture.resource_path).contains("galinheiro_furniture"):
 			sp.texture=tx
 			sp.position=nest_pos-n.position-Vector2(roundf(tx.get_width()/2.0),float(tx.get_height()-4))

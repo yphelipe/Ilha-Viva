@@ -101,6 +101,22 @@ func _frame(act: String,idx: int) -> void:
 			hat_sprite.position=hat.pos[cur_frame_id]
 			hat_sprite.visible=true
 
+## M18 P0b: quem trabalha/mora numa sala do povoado, chegando à porta (nó do grafo), entra e fica na estação: balcão, forja, maca (trabalho) ou perto da cama (casa).
+## O modelo continua na porta (grafo/serviços inalterados); só o desenho entra na sala, e só aparece com o herói dentro (a fachada cobre a sala por fora).
+func _alvo_visual(r: Dictionary) -> Vector2:
+	var sala: Dictionary=vale.sala_do_morador(rid)
+	if sala.is_empty() or r.has("servico") or not r.path.is_empty():
+		return r.pos
+	var no: Vector2=Mor.node_pos(str(data.trabalho))
+	if r.pos.distance_to(no)>4.0:
+		return r.pos
+	var est: Dictionary=sala.estacoes
+	var act: String=str(r.act)
+	var k: String="trabalho" if act in ["trabalhar","almoco"] else ("casa" if act=="em_casa" else "")
+	if k=="" or not est.has(k):
+		return r.pos
+	return Vector2(float(est[k][0]),float(est[k][1]))
+
 func _process(delta: float) -> void:
 	if vale==null or vale.sim==null:
 		return
@@ -110,9 +126,10 @@ func _process(delta: float) -> void:
 		visual_pos=r.pos
 		return
 	var before: Vector2=visual_pos
-	visual_pos=visual_pos.lerp(r.pos,minf(1.0,delta*6.0))
-	if visual_pos.distance_to(r.pos)>200.0:
-		visual_pos=r.pos        # first appearance / LOD jump: show the real position (no gliding across the map)
+	var alvo: Vector2=_alvo_visual(r)
+	visual_pos=visual_pos.lerp(alvo,minf(1.0,delta*6.0))
+	if visual_pos.distance_to(alvo)>200.0:
+		visual_pos=alvo        # first appearance / LOD jump: show the real position (no gliding across the map)
 	position=visual_pos.round()
 	var travel: float=before.distance_to(visual_pos)
 	if travel>0.05:

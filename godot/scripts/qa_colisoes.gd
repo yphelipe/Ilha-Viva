@@ -21,11 +21,15 @@ static func auditar(w) -> Dictionary:
 		var p: Vector2=t.node.position+Vector2(0,-2)
 		if not _bloqueado(w,p):
 			falhas.append("arvore@%s" % str(t.node.position.round()))
+	var com_sala: Array=[]            # lotes do povoado com interior: o pé da arte é a porta; a pegada física são as paredes (testadas por `entradas`)
+	for rid in w.interior:
+		if bool(w.interior[rid].get("povoado",false)):
+			com_sala.append(str(w.interior[rid].arte))
 	if w.decor!=null:
 		for it in w.decor.items:
 			var k: String=str(it.kind)
 			var id: String=str(it.get("id",""))
-			var solido: bool=k=="rock" or k=="bush" or (k=="x" and not (id in SOLIDOS_X_NAO)) or (k=="margem" and id in ["pedras_musgo","galho_caido"])
+			var solido: bool=k=="rock" or k=="bush" or (k=="x" and not (id in SOLIDOS_X_NAO) and not (id in com_sala)) or (k=="margem" and id in ["pedras_musgo","galho_caido"])
 			if not solido:
 				continue
 			n+=1
@@ -58,10 +62,13 @@ static func entradas(w, id: String, porta_a: Vector2, porta_b: Vector2, folga: f
 			bloq[j*nx+i]=1 if _bloqueado(w,r.position+Vector2(i*st,j*st)) else 0
 	var vis: PackedByteArray=PackedByteArray()
 	vis.resize(nx*ny)
-	var fila: Array=[Vector2i(0,0)]
-	if bloq[0]==1:
-		return {"ok":false,"msg":"canto de partida bloqueado"}
-	vis[0]=1
+	var fila: Array=[]
+	for i in range(nx):                # partida: qualquer célula livre da borda superior (a faixa externa é livre; um tronco no canto não invalida o teste)
+		if bloq[i]==0:
+			fila.append(Vector2i(i,0))
+			vis[i]=1
+	if fila.is_empty():
+		return {"ok":false,"msg":"borda superior toda bloqueada"}
 	var dentro: int=0
 	var ilegais: Array=[]
 	var h: int=0
@@ -108,4 +115,78 @@ static func fachada_base(w, id: String, porta_a: Vector2, porta_b: Vector2, folg
 			prof+=1
 		if prof>TOLERANCIA_PROF:
 			falhas.append("%s:%d" % [str(p0.round()),prof])
+	return {"n":n,"falhas":falhas}
+
+
+## M18 P0c: sobreposições. (1) pegadas dos prédios (piso das salas) não se tocam entre si; (2) nenhuma peça sólida de decoração (pedra, arbusto, tora, margem, props) nasce dentro da pegada
+## de um prédio (+4 px) nem sobre a linha de uma cerca (6 px); (3) cercas não entram em prédio; (4) duas peças sólidas não ocupam o mesmo ponto (centros a menos de 6 px).
+static func sobreposicoes(w) -> Dictionary:
+	var falhas: Array=[]
+	var n: int=0
+	var pegadas: Dictionary={}
+	for rid in w.rooms:
+		pegadas[rid]=w.rooms[rid].polygon
+	var ids: Array=pegadas.keys()
+	for i in range(ids.size()):
+		for j in range(i+1,ids.size()):
+			n+=1
+			var inter: Array=Geometry2D.intersect_polygons(pegadas[ids[i]],pegadas[ids[j]])
+			if not inter.is_empty():
+				falhas.append("predio:%s x %s" % [ids[i],ids[j]])
+	var solidos: Array=[]
+	if w.decor!=null:
+		for it in w.decor.items:
+			var k: String=str(it.kind)
+			var id: String=str(it.get("id",""))
+			if k=="rock" or k=="bush" or (k=="margem" and id in ["pedras_musgo","galho_caido"]) or (k=="x" and id=="log"):
+				solidos.append({"p":it.node.position,"nome":"%s:%s" % [k,id]})
+	for pk in w.props:
+		solidos.append({"p":w.props[pk].node.position,"nome":"prop:%s" % pk})
+	if w.decor!=null:
+		for ob in w.decor.objetos:
+			solidos.append({"p":ob.p,"nome":"obj:%s" % ob.id})
+	for s in solidos:
+		n+=1
+		for rid in pegadas:
+			var poly: PackedVector2Array=pegadas[rid]
+			if Geometry2D.is_point_in_polygon(s.p,poly):
+				falhas.append("%s@%s dentro de %s" % [s.nome,str((s.p as Vector2).round()),rid])
+				continue
+			for q in range(poly.size()):
+				if Geometry2D.get_closest_point_to_segment(s.p,poly[q],poly[(q+1)%poly.size()]).distance_to(s.p)<4.0:
+					falhas.append("%s@%s encosta em %s" % [s.nome,str((s.p as Vector2).round()),rid])
+					break
+	for f in w.fences:
+		var fp: Vector2=f.pos
+		n+=1
+		for rid in pegadas:
+			if Geometry2D.is_point_in_polygon(fp,pegadas[rid]):
+				falhas.append("cerca@%s dentro de %s" % [str(fp.round()),rid])
+		for s in solidos:
+			var a: Vector2=Vector2(fp.x-25.0,fp.y)
+			var b: Vector2=Vector2(fp.x+25.0,fp.y)
+			if Geometry2D.get_closest_point_to_segment(s.p,a,b).distance_to(s.p)<6.0:
+				falhas.append("%s@%s sobre cerca@%s" % [s.nome,str((s.p as Vector2).round()),str(fp.round())])
+	# caminhos: nenhuma amostra (a cada 4 px) da trilha passa por dentro de um prédio
+	for pth in w.data.paths:
+		for i in range(pth.size()-1):
+			var pa: Vector2=Vector2(float(pth[i][0]),float(pth[i][1]))
+			var pb: Vector2=Vector2(float(pth[i+1][0]),float(pth[i+1][1]))
+			var passos: int=maxi(1,int(pa.distance_to(pb)/4.0))
+			for sidx in range(passos+1):
+				var q: Vector2=pa.lerp(pb,float(sidx)/float(passos))
+				n+=1
+				for rid in pegadas:
+					if Geometry2D.is_point_in_polygon(q,pegadas[rid]):
+						if w.interior.has(rid):          # a trilha termina no vão da porta (ponto sobre a aresta, até 6 px)
+							var da: Vector2=Vector2(w.interior[rid].door.a[0],w.interior[rid].door.a[1])
+							var db: Vector2=Vector2(w.interior[rid].door.b[0],w.interior[rid].door.b[1])
+							if Geometry2D.get_closest_point_to_segment(q,da,db).distance_to(q)<=6.0:
+								continue
+						falhas.append("trilha@%s dentro de %s" % [str(q.round()),rid])
+						break
+	for i in range(solidos.size()):
+		for j in range(i+1,solidos.size()):
+			if (solidos[i].p as Vector2).distance_to(solidos[j].p)<6.0:
+				falhas.append("%s x %s @%s" % [solidos[i].nome,solidos[j].nome,str((solidos[i].p as Vector2).round())])
 	return {"n":n,"falhas":falhas}

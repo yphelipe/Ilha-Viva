@@ -4714,7 +4714,7 @@
    "funcao": "comércio e moradia de Helena — de frente para a praça",
    "solo": "argiloso_pesado_planalto",
    "declividade_pct": 2.69,
-   "interior": "fachada_servico_na_porta",
+   "interior": "sala_jogavel_m18",
    "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
   },
   "consultorio_clara": {
@@ -4730,7 +4730,7 @@
    "funcao": "atendimento veterinário e moradia de Clara — encosta suave a oeste, longe do barulho",
    "solo": "argiloso_pesado_planalto",
    "declividade_pct": 2.44,
-   "interior": "fachada_servico_na_porta",
+   "interior": "sala_jogavel_m18",
    "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
   },
   "oficina_tobias": {
@@ -4746,7 +4746,7 @@
    "funcao": "oficina e moradia de Tobias — beira do riacho a leste (água e ruído)",
    "solo": "franco_argiloso_coluvio",
    "declividade_pct": 5.74,
-   "interior": "fachada_servico_na_porta",
+   "interior": "sala_jogavel_m18",
    "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
   },
   "mercado_comunitario": {
@@ -4762,7 +4762,7 @@
    "funcao": "mercado e abrigo comunitário — chão firme ao sul da praça, a caminho da lagoa",
    "solo": "franco_argiloso_coluvio",
    "declividade_pct": 4.23,
-   "interior": "fachada_servico_na_porta",
+   "interior": "sala_jogavel_m18",
    "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"
   }
  },

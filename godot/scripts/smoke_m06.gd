@@ -33,7 +33,7 @@ static func door_checks(w) -> String:
 		var nm: String="x_%s" % lot.arte
 		var rec: Dictionary=Layout.lot_record(lot,float(w.decor.tex(nm).get_width()),float(w.decor.tex(nm).get_height()))
 		q.transform=Transform2D(0.0,(rec.collider as Rect2).get_center())
-		if space.intersect_shape(q,1).is_empty():
+		if not w.interior.has(k) and space.intersect_shape(q,1).is_empty():
 			return "colisor do prédio %s ausente (teste negativo)" % k
 		# chegada física
 		w.hero.position=door+Vector2(0,56)
@@ -124,13 +124,16 @@ static func colisao_checks(w) -> String:
 	var r: Dictionary=Q.auditar(w)
 	if not r.falhas.is_empty():
 		return "peça sólida atravessável (%d de %d): %s" % [r.falhas.size(),r.n,str(r.falhas.slice(0,5))]
+	var so: Dictionary=Q.sobreposicoes(w)
+	if not so.falhas.is_empty():
+		return "sobreposição (%d de %d): %s" % [so.falhas.size(),so.n,str(so.falhas.slice(0,5))]
 	for id in w.interior:
 		var lay: Dictionary=w.interior[id]
 		var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
 		var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
 		var e: Dictionary=Q.entradas(w,id,da,db)
 		if not e.ok:
-			return "%s: entrada fora do portal (%d células, ex.: %s)" % [id,int(e.get("n_ilegais",0)),str(e.get("ilegais",[]))]
+			return "%s: entrada fora do portal (%d células, ex.: %s) %s" % [id,int(e.get("n_ilegais",0)),str(e.get("ilegais",[])),str(e.get("msg",""))]
 		var f: Dictionary=Q.fachada_base(w,id,da,db)
 		if not f.falhas.is_empty():
 			return "%s: fachada atravessável (%d colunas, ex.: %s)" % [id,f.falhas.size(),str(f.falhas.slice(0,3))]
@@ -138,23 +141,23 @@ static func colisao_checks(w) -> String:
 
 ## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,
 ## pieces inside the floor, sleeping never leaves the hero stuck. Returns "" when everything holds.
-static func interior_checks(w) -> String:
-	if not w.interior.has("casa"):
+static func interior_checks(w,id: String="casa") -> String:
+	if not w.interior.has(id):
 		return ""
 	var tree=w.get_tree()
-	var lay: Dictionary=w.interior.casa
+	var lay: Dictionary=w.interior[id]
 	var floor_poly=PackedVector2Array()
 	for p in lay.floor:
 		floor_poly.append(Vector2(p[0],p[1]))
 	for it in lay.items:
 		for pp in it.polygon:
 			if not Geometry2D.is_point_in_polygon(Vector2(pp[0],pp[1]),floor_poly):
-				return "móvel %s fora do piso" % it.id
+				return "%s: móvel %s fora do piso" % [id,it.id]
 	var da=Vector2(lay.door.a[0],lay.door.a[1])
 	var db=Vector2(lay.door.b[0],lay.door.b[1])
 	var mid=(da+db)/2.0
 	if da.distance_to(db)<float(lay.folga_porta_px):
-		return "porta estreita: %.1f px" % da.distance_to(db)
+		return "%s: porta estreita: %.1f px" % [id,da.distance_to(db)]
 	var inward=(Vector2(lay.floor[3][0],lay.floor[3][1])-Vector2(lay.floor[0][0],lay.floor[0][1])).normalized()
 	var start: Vector2=mid+inward*10.0
 	# grid BFS over the floor (hero collider)
@@ -179,7 +182,7 @@ static func interior_checks(w) -> String:
 	var reach=func(p: Vector2) -> bool:
 		return seen.has(Vector2i(roundi(p.x/step),roundi(p.y/step)))
 	if seen.size()<150:
-		return "circulação mínima: só %d células alcançáveis" % seen.size()
+		return "%s: circulação mínima: só %d células alcançáveis" % [id,seen.size()]
 	# every piece must be reachable from the door side (some cell within 10 px of its footprint)
 	for it in lay.items:
 		if it.polygon.is_empty():
@@ -198,13 +201,76 @@ static func interior_checks(w) -> String:
 			if ok:
 				break
 		if not ok:
-			return "móvel %s inacessível" % it.id
+			return "%s: móvel %s inacessível" % [id,it.id]
 	var wake=Vector2(lay.wake[0],lay.wake[1])
 	if not reach.call(wake):
-		return "ponto de acordar não alcançável pela porta"
+		return "%s: ponto de acordar não alcançável pela porta" % id
 	if w.hero.test_move(Transform2D(0.0,wake),Vector2(0.01,0)):
-		return "ponto de acordar colide"
-	print("M06_INTERIOR ",JSON.stringify({"celulas_alcancaveis":seen.size(),"itens":lay.items.size(),"porta_px":snappedf(da.distance_to(db),0.1),"acordar_livre":true}))
+		return "%s: ponto de acordar colide" % id
+	for ek in lay.get("estacoes",{}):
+		var ep: Vector2=Vector2(lay.estacoes[ek][0],lay.estacoes[ek][1])
+		if not reach.call(ep) or w.hero.test_move(Transform2D(0.0,ep),Vector2(0.01,0)):
+			return "%s: estação '%s' inalcançável ou ocupada" % [id,ek]
+	print("M06_INTERIOR ",id," ",JSON.stringify({"celulas_alcancaveis":seen.size(),"itens":lay.items.size(),"porta_px":snappedf(da.distance_to(db),0.1),"acordar_livre":true}))
+	return ""
+
+## M18 P0b: interiores do povoado. Com a física real do herói: entra pela porta e anda em linha reta até cada estação (sem atravessar móvel), sai pelo mesmo vão,
+## e as paredes laterais/fundo barram (teste negativo dos dois lados). Devolve "" se tudo vale.
+static func povoado_checks(w) -> String:
+	var n: int=0
+	var saved: Vector2=w.hero.position
+	for id in w.interior:
+		var lay: Dictionary=w.interior[id]
+		if not bool(lay.get("povoado",false)):
+			continue
+		n+=1
+		var e: String=interior_checks(w,id)
+		if e!="":
+			return e
+		var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+		var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+		var mid: Vector2=(da+db)*0.5
+		var fl: Array=lay.floor
+		var a: Vector2=Vector2(fl[0][0],fl[0][1])
+		var c: Vector2=Vector2(fl[2][0],fl[2][1])
+		var alvos: Array=[]
+		for ek in lay.estacoes:
+			alvos.append(Vector2(lay.estacoes[ek][0],lay.estacoes[ek][1]))
+		if alvos.is_empty():
+			alvos.append(Vector2(lay.wake[0],lay.wake[1]))
+		for alvo in alvos:
+			# fora -> porta -> estação em linha reta, depois de volta pelo vão
+			var rota: Array=[mid+Vector2(0,40),mid,mid+Vector2(0,-8),alvo,mid+Vector2(0,-8),mid,mid+Vector2(0,40)]
+			w.hero.position=rota[0]
+			for i in range(1,rota.size()):
+				var steps: int=0
+				while w.hero.position.distance_to(rota[i])>1.5 and steps<400:
+					var mv: Vector2=(rota[i]-w.hero.position).limit_length(1.0)
+					if w.hero.test_move(w.hero.global_transform,mv):
+						var onde: Vector2=w.hero.position
+						w.hero.position=saved
+						return "%s: barrado em %s indo para %s" % [id,str(onde.round()),str(rota[i].round())]
+					w.hero.position+=mv
+					steps+=1
+		# parede: de dentro para fora pelas laterais e pelo fundo (e de fora para dentro pelo lado leste) deve barrar
+		var meio_y: float=(a.y+float(fl[3][1]))*0.5
+		var testes: Array=[[Vector2(a.x+6.0,meio_y),Vector2(-1,0)],[Vector2(c.x-6.0,meio_y),Vector2(1,0)],[Vector2((a.x+c.x)*0.5,float(fl[3][1])+6.0),Vector2(0,-1)],
+			[Vector2(c.x+12.0,meio_y),Vector2(-1,0)],[Vector2(a.x-12.0,meio_y),Vector2(1,0)],[Vector2(a.x+6.0,a.y-6.0),Vector2(0,1)]]
+		for tt in testes:
+			var pos: Vector2=tt[0]
+			var dirv: Vector2=tt[1]
+			var barrado: bool=false
+			for i in range(24):
+				if w.hero.test_move(Transform2D(0.0,pos),dirv):
+					barrado=true
+					break
+				pos+=dirv
+			if not barrado:
+				w.hero.position=saved
+				return "%s: parede atravessável a partir de %s na direção %s" % [id,str(tt[0]),str(dirv)]
+	w.hero.position=saved
+	if n<4:
+		return "salas do povoado: só %d de 4" % n
 	return ""
 
 ## Runs the pilot cutscene twice on the live scene (full + skipped) and verifies the contract. Returns "" when everything holds.
@@ -407,6 +473,10 @@ static func run(w) -> void:
 	var aerr: String=acesso_checks(w)
 	if aerr!="":
 		fail(w,46,"acesso: "+aerr)
+		return
+	var perr: String=povoado_checks(w)
+	if perr!="":
+		fail(w,48,"interiores do povoado: "+perr)
 		return
 	# 5b. interior: real-scale furniture, circulation, access, wake spot, sleeping
 	var ierr: String=interior_checks(w)

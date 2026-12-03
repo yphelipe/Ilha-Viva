@@ -220,6 +220,7 @@ const MARGEM_FAMILIAS=[
 ]
 const MARGEM_FIXAS=["pedras_musgo","galho_caido"]
 
+var margem_fixas_pos: Array=[]
 func _creek() -> void:
 	var reeds=0
 	var rocks=0
@@ -250,6 +251,15 @@ func _creek() -> void:
 			var nm: String=_m_name(fid,0)
 			if not man.sprites.has(nm):
 				continue
+			if fid in MARGEM_FIXAS:
+				var dup: bool=false
+				for pp in margem_fixas_pos:
+					if (pp as Vector2).distance_to(p)<10.0:       # polígonos de rio vizinhos repetem pontos da emenda: uma pedra/galho por lugar
+						dup=true
+						break
+				if dup:
+					continue
+				margem_fixas_pos.append(p.round())
 			var node=_sprite(vale.actors,nm,p.round())
 			if _h(n,10)<0.5:
 				var sp0: Sprite2D=node.get_child(0)
@@ -368,7 +378,10 @@ func _povoado_m16() -> void:
 		var node=_sprite(vale.actors,nm,base)
 		var rec: Dictionary=Layout.lot_record(lot,float(tex(nm).get_width()),float(tex(nm).get_height()))
 		var col: Rect2=rec.collider
-		_solid_box(col.position+col.size*0.5,col.size)
+		if vale.rooms.has(str(k)):
+			vale.rooms[str(k)].closed.append(node)          # M18 P0b: a pegada física são as paredes da sala (vão só na porta); a fachada some com o herói dentro
+		else:
+			_solid_box(col.position+col.size*0.5,col.size)
 		items.append({"node":node,"kind":"x","id":str(lot.arte),"v":0})
 		vale.village_doors[str(k)]=rec.door
 		made+=1
@@ -457,6 +470,7 @@ func _solid_base(node: Node2D,fator: float=0.7,fundo: float=6.0) -> void:
 func _solid_box(center: Vector2,size: Vector2) -> void:
 	vale._box(center,size)
 
+var objetos: Array=[]      ## M18: objetos de cena (barril, caixote, tora...) para a auditoria de sobreposição
 func _objects() -> void:
 	var specs=[["barrel_0",Vector2(878,468),Vector2(12,6)],["bucket_1",Vector2(940,474),Vector2.ZERO],["watering_can",Vector2(888,520),Vector2.ZERO],
 		["crate",Vector2(1150,396),Vector2(14,6)],["scarecrow",Vector2(1010,596),Vector2(6,4)],["wheelbarrow",Vector2(722,452),Vector2(18,6)],
@@ -475,6 +489,7 @@ func _objects() -> void:
 			placed["skipped_"+s[0]]=1
 			continue
 		var node=_sprite(vale.actors,s[0],p.round())
+		objetos.append({"id":s[0],"p":p.round()})
 		if s[0]=="log":
 			_solid_base(node,0.85,6.0)
 		if s[2]!=Vector2.ZERO:

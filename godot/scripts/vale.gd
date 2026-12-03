@@ -258,6 +258,9 @@ func _ready() -> void:
 		if not interior.has(room["id"]):
 			for o in room["objects"]:
 				_box(Vector2(o.x, o.y - o.h / 4.0), Vector2(o.w + 4, o.h / 2.0 + 4))
+	for rid in interior:
+		if bool(interior[rid].get("povoado",false)) and not rooms.has(rid):
+			_sala_povoado(rid)
 	await _boot_step("predios_paredes")
 	for e in data["sprites"]:
 		if e.has("room") and interior.has(e.room) and str(e.get("file","")).begins_with(str(e.room)+"_furniture"):
@@ -2024,6 +2027,35 @@ func _box(center: Vector2,size: Vector2) -> StaticBody2D:
 	add_child(body)
 	return body
 
+## M18 P0b: sala do povoado (venda, oficina, consultório, mercado). O piso é um retângulo atrás da fachada; as paredes são segmentos físicos com o vão da porta na frente
+## (entrada e saída só por ele). A fachada de arte do lote entra em `closed` pelo world_decor; piso, paredes de corte e mobília aparecem só com o herói dentro.
+func _sala_povoado(rid: String) -> void:
+	var lay: Dictionary=interior[rid]
+	var fl: Array=lay.floor
+	var a: Vector2=Vector2(fl[0][0],fl[0][1])
+	var b: Vector2=Vector2(fl[1][0],fl[1][1])
+	var c: Vector2=Vector2(fl[2][0],fl[2][1])
+	var d: Vector2=Vector2(fl[3][0],fl[3][1])
+	rooms[rid]={"polygon":PackedVector2Array([a,b,c,d]),"closed":[],"open":[],"label":str(lay.label)}
+	var pa: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+	var pb: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+	_segment(a,pa)
+	_segment(pb,b)
+	_segment(b,c)
+	_segment(c,d)
+	_segment(d,a)
+	var ptex: Dictionary=lay.piso
+	var pn=_make_sprite(ground,{"file":ptex.file,"x":float(ptex.left),"y":float(ptex.top),"left":float(ptex.left),"top":float(ptex.top)})
+	pn.visible=false
+	rooms[rid].open.append(pn)
+
+## Sala (interior) onde o morador trabalha/mora; {} se ele não tem sala.
+func sala_do_morador(id: String) -> Dictionary:
+	for rid in interior:
+		if str(interior[rid].get("residente",""))==id:
+			return interior[rid]
+	return {}
+
 func _segment(a: Vector2,b: Vector2) -> void:
 	var body = StaticBody2D.new()
 	var shape = CollisionShape2D.new()
@@ -2091,6 +2123,8 @@ func _capture(folder: String) -> void:
 				print("M18_ENTRADA ",rid," ",preload("res://scripts/qa_colisoes.gd").entradas(self,rid,da,db))
 				var fb: Dictionary=preload("res://scripts/qa_colisoes.gd").fachada_base(self,rid,da,db)
 				print("M18_FACHADA ",rid," n=",fb.n," falhas=",fb.falhas.size()," ",fb.falhas.slice(0,8))
+		var so: Dictionary=preload("res://scripts/qa_colisoes.gd").sobreposicoes(self)
+		print("M18_SOBREPOSICOES n=",so.n," falhas=",so.falhas.size()," ",so.falhas.slice(0,30))
 		ok=true
 	elif "--terreno" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_terreno.gd").run(self,folder)

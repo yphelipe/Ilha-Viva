@@ -12,6 +12,32 @@ DATA = ROOT / "godot/data"
 ART = ROOT / "godot/art_pixellab/furniture"
 
 
+def sprite_item(rid, it, k):
+    """Gera o sprite de mobília na escala (redução por caixa + paleta) e grava em godot/data/interior/. Devolve (imagem recortada, id do arquivo)."""
+    src = Image.open(ART / it["arte"]).convert("RGBA")
+    ys, xs = [v for v in zip(*[(y, x) for y in range(src.height) for x in range(src.width) if src.getpixel((x, y))[3] > 127])]
+    pal = post._palette([ART / it["arte"]], 40)
+    kk = k
+    if it.get("auto_escala"):
+        # M12: escala pela régua (largura projetada ~ razão x (w+d) x px/m), não por fator global; sem ampliar (pixel art)
+        crop_w = src.getchannel("A").getbbox()[2] - src.getchannel("A").getbbox()[0]
+        kk = min(1.0, float(it["auto_escala"]) * (it["w"] + it["d"]) * 20.6 / float(crop_w))
+    if it.get("escala_id"):
+        # M15: alvo da régua universal (escala_ativos_m15.json), nunca ampliando; mede a área opaca
+        import escala_m15 as ESC
+        sp_ = ESC.A[it["escala_id"]]; bb0 = src.getchannel("A").getbbox()
+        cur_ = (bb0[2] - bb0[0]) if sp_["eixo"] == "w" else (bb0[3] - bb0[1])
+        kk = min(1.0, float(sp_["alvo_px"]) / float(cur_))
+    im = post._shrink(src, kk, pal) if kk != 1.0 else src
+    if it.get("flip"):
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    bb = im.getchannel("A").getbbox()
+    im = im.crop(bb)
+    fid = f"interior/{rid}_{it['id']}.png"
+    im.save(DATA / fid)
+    return im, fid
+
+
 def build():
     lay = json.loads((ROOT / "godot/design/interiores_m06.json").read_text())
     field = json.loads((DATA / "field.json").read_text())
@@ -31,27 +57,7 @@ def build():
             return [round(A[0] + s * e1[0] + t * e2[0], 2), round(A[1] + s * e1[1] + t * e2[1], 2)]
         items = []
         for it in r["itens"]:
-            src = Image.open(ART / it["arte"]).convert("RGBA")
-            ys, xs = [v for v in zip(*[(y, x) for y in range(src.height) for x in range(src.width) if src.getpixel((x, y))[3] > 127])]
-            pal = post._palette([ART / it["arte"]], 40)
-            kk = k
-            if it.get("auto_escala"):
-                # M12: escala pela régua (largura projetada ~ razão x (w+d) x px/m), não por fator global; sem ampliar (pixel art)
-                crop_w = src.getchannel("A").getbbox()[2] - src.getchannel("A").getbbox()[0]
-                kk = min(1.0, float(it["auto_escala"]) * (it["w"] + it["d"]) * 20.6 / float(crop_w))
-            if it.get("escala_id"):
-                # M15: alvo da régua universal (escala_ativos_m15.json), nunca ampliando; mede a área opaca
-                import escala_m15 as ESC
-                sp_ = ESC.A[it["escala_id"]]; bb0 = src.getchannel("A").getbbox()
-                cur_ = (bb0[2] - bb0[0]) if sp_["eixo"] == "w" else (bb0[3] - bb0[1])
-                kk = min(1.0, float(sp_["alvo_px"]) / float(cur_))
-            im = post._shrink(src, kk, pal) if kk != 1.0 else src
-            if it.get("flip"):
-                im = im.transpose(Image.FLIP_LEFT_RIGHT)
-            bb = im.getchannel("A").getbbox()
-            im = im.crop(bb)
-            fid = f"interior/{rid}_{it['id']}.png"
-            im.save(DATA / fid)
+            im, fid = sprite_item(rid, it, k)
             chao = bool(it.get("chao"))
             poly = [P(it["s"], it["t"]), P(it["s"] + it["w"], it["t"]), P(it["s"] + it["w"], it["t"] + it["d"]), P(it["s"], it["t"] + it["d"])]
             cx = sum(p[0] for p in poly) / 4.0
@@ -75,6 +81,8 @@ def build():
             wfun.save(DATA / f"interior/{rid}_paredes_fundo.png")
             wfre.save(DATA / f"interior/{rid}_paredes_frente.png")
             out["rooms"][rid]["paredes"] = {"fundo": f"interior/{rid}_paredes_fundo.png", "frente": f"interior/{rid}_paredes_frente.png", "left": wl, "top": wt, "w": wfun.width, "h": wfun.height}
+    import interiores_povoado_m18 as POV
+    POV.build(out)
     (DATA / "interior_layout.json").write_text(json.dumps(out))
     print("interior_layout:", {rid: [(i["id"], i["w"], i["h"]) for i in v["items"]] for rid, v in out["rooms"].items()})
 

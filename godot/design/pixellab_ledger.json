@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1571.0,
- "balance_verified_at": "2026-12-03T09:14:29.746742+00:00",
+ "balance_verified": 1567.0,
+ "balance_verified_at": "2026-12-03T09:29:48.570028+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -7164,6 +7164,86 @@
    ],
    "actual": 1.0,
    "balance_after": 1570.0
+  },
+  {
+   "id": "m18_interior_balcao_venda_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 interior povoado balcao_venda",
+   "balance_before": 1570.0,
+   "created": "2026-12-03T09:28:27.013686+00:00",
+   "job_id": "m18_interior_balcao_venda_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1569.0
+  },
+  {
+   "id": "m18_interior_forja_bigorna_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 interior povoado forja_bigorna",
+   "balance_before": 1569.0,
+   "created": "2026-12-03T09:28:54.037970+00:00",
+   "job_id": "m18_interior_forja_bigorna_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1568.0
+  },
+  {
+   "id": "m18_interior_maca_consulta_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 interior povoado maca_consulta",
+   "balance_before": 1568.0,
+   "created": "2026-12-03T09:29:21.660564+00:00",
+   "job_id": "m18_interior_maca_consulta_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1567.0
+  },
+  {
+   "id": "m18_interior_caixas_mercado_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 interior povoado caixas_mercado",
+   "balance_before": 1567.0,
+   "created": "2026-12-03T09:29:48.570028+00:00",
+   "job_id": "m18_interior_caixas_mercado_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1566.0
   }
  ],
  "lot2_authorized": true,

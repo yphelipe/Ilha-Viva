@@ -1,0 +1,516 @@
+{
+ "schema": 1,
+ "decisao": "M18 P0b: interiores funcionais do povoado. Planta FRONTAL (vista de cima inclinada, a mesma dos prédios do povoado): piso retangular atrás da fachada, porta na parede da frente, coordenadas em metros (s para leste a partir da parede oeste; t para o norte a partir da parede da frente). Mobília = arte PixelLab existente + 4 peças novas (balcão, forja, maca, caixas de mercado). Estações = onde cada morador fica no trabalho e em casa.",
+ "px_por_metro_x": 20.6,
+ "px_por_metro_y": 13.0,
+ "profundidade_m": 5.4,
+ "altura_parede_px": 54,
+ "salas": {
+  "venda_helena": {
+   "parede": "casa",
+   "label": "Venda da Helena",
+   "residente": "helena",
+   "largura_m": 7.1,
+   "porta": {
+    "s0": 2.9,
+    "s1": 4.2
+   },
+   "estacoes": {
+    "trabalho": [
+     3.55,
+     3.7
+    ],
+    "casa": [
+     5.5,
+     1.9
+    ]
+   },
+   "acordar": [
+    3.55,
+    0.9
+   ],
+   "itens": [
+    {
+     "id": "prateleira_a",
+     "tipo": "armazenamento",
+     "arte": "prateleira_v1.png",
+     "s": 0.25,
+     "t": 4.75,
+     "w": 0.9,
+     "d": 0.55,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "barris",
+     "tipo": "armazenamento",
+     "arte": "barris_sacas_v1.png",
+     "s": 1.3,
+     "t": 4.65,
+     "w": 1.1,
+     "d": 0.7,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "prateleira_b",
+     "tipo": "armazenamento",
+     "arte": "prateleira_v1.png",
+     "s": 2.6,
+     "t": 4.75,
+     "w": 0.9,
+     "d": 0.55,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "caixas",
+     "tipo": "venda",
+     "arte": "../m18/povoado/caixas_mercado_v1.png",
+     "s": 4.5,
+     "t": 4.6,
+     "w": 1.4,
+     "d": 0.75,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8,
+     "interacao": "comprar"
+    },
+    {
+     "id": "prateleira_c",
+     "tipo": "armazenamento",
+     "arte": "prateleira_v1.png",
+     "s": 6.0,
+     "t": 4.75,
+     "w": 0.9,
+     "d": 0.55,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "balcao",
+     "tipo": "balcao",
+     "arte": "../m18/povoado/balcao_venda_v1.png",
+     "s": 0.4,
+     "t": 2.6,
+     "w": 2.3,
+     "d": 0.9,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8,
+     "interacao": "vender"
+    },
+    {
+     "id": "bau",
+     "tipo": "bau",
+     "arte": "chest_v1.png",
+     "s": 0.3,
+     "t": 0.5,
+     "w": 0.8,
+     "d": 0.55,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "cama",
+     "tipo": "cama",
+     "arte": "bed_v1.png",
+     "s": 6.0,
+     "t": 0.5,
+     "w": 0.95,
+     "d": 2.0,
+     "ancora_y": 0.7,
+     "flip": true,
+     "auto_escala": 0.8,
+     "interacao": "dormir"
+    },
+    {
+     "id": "mesa_cabeceira",
+     "tipo": "mesa_cabeceira",
+     "arte": "../m15/interior/mesa_cabeceira_v1.png",
+     "s": 5.3,
+     "t": 0.5,
+     "w": 0.45,
+     "d": 0.45,
+     "ancora_y": 0.7,
+     "escala_id": "mesa_cabeceira"
+    },
+    {
+     "id": "guarda_roupa",
+     "tipo": "guarda_roupa",
+     "arte": "../m15/interior/guarda_roupa_v1.png",
+     "s": 5.9,
+     "t": 3.0,
+     "w": 1.1,
+     "d": 0.55,
+     "ancora_y": 0.7,
+     "escala_id": "guarda_roupa"
+    },
+    {
+     "id": "tapete",
+     "tipo": "tapete",
+     "arte": "../m15/interior/tapete_v1.png",
+     "s": 2.9,
+     "t": 1.4,
+     "w": 1.4,
+     "d": 1.0,
+     "ancora_y": 0.7,
+     "escala_id": "tapete",
+     "chao": true
+    }
+   ]
+  },
+  "oficina_tobias": {
+   "parede": "celeiro",
+   "label": "Oficina do Tobias",
+   "residente": "tobias",
+   "largura_m": 6.3,
+   "porta": {
+    "s0": 2.5,
+    "s1": 3.8
+   },
+   "estacoes": {
+    "trabalho": [
+     3.15,
+     3.3
+    ],
+    "casa": [
+     4.4,
+     1.6
+    ]
+   },
+   "acordar": [
+    3.15,
+    0.9
+   ],
+   "itens": [
+    {
+     "id": "forja",
+     "tipo": "forja",
+     "arte": "../m18/povoado/forja_bigorna_v1.png",
+     "s": 0.25,
+     "t": 4.3,
+     "w": 2.1,
+     "d": 1.0,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8,
+     "interacao": "obra"
+    },
+    {
+     "id": "bancada",
+     "tipo": "oficina",
+     "arte": "bancada_v1.png",
+     "s": 2.45,
+     "t": 4.55,
+     "w": 1.6,
+     "d": 0.8,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "rack_ferramentas",
+     "tipo": "rack",
+     "arte": "../m15/equip/rack_ferramentas_v1.png",
+     "s": 4.7,
+     "t": 4.85,
+     "w": 1.1,
+     "d": 0.5,
+     "ancora_y": 0.7,
+     "escala_id": "rack_ferramentas"
+    },
+    {
+     "id": "barris",
+     "tipo": "armazenamento",
+     "arte": "barris_sacas_v1.png",
+     "s": 5.2,
+     "t": 2.9,
+     "w": 1.0,
+     "d": 0.8,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "lenha_pilha",
+     "tipo": "lenha",
+     "arte": "../m15/equip/lenha_pilha_v1.png",
+     "s": 0.2,
+     "t": 2.5,
+     "w": 1.0,
+     "d": 0.5,
+     "ancora_y": 0.7,
+     "escala_id": "lenha_pilha"
+    },
+    {
+     "id": "cama",
+     "tipo": "cama",
+     "arte": "bed_v1.png",
+     "s": 5.3,
+     "t": 0.5,
+     "w": 0.95,
+     "d": 2.0,
+     "ancora_y": 0.7,
+     "flip": true,
+     "auto_escala": 0.8,
+     "interacao": "dormir"
+    },
+    {
+     "id": "mesa_cabeceira",
+     "tipo": "mesa_cabeceira",
+     "arte": "../m15/interior/mesa_cabeceira_v1.png",
+     "s": 4.7,
+     "t": 0.5,
+     "w": 0.45,
+     "d": 0.45,
+     "ancora_y": 0.7,
+     "escala_id": "mesa_cabeceira"
+    },
+    {
+     "id": "mesa",
+     "tipo": "mesa",
+     "arte": "table_v1.png",
+     "s": 0.3,
+     "t": 0.6,
+     "w": 1.5,
+     "d": 1.1,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "cadeira",
+     "tipo": "cadeira",
+     "arte": "../m15/interior/cadeira_v1.png",
+     "s": 1.95,
+     "t": 0.8,
+     "w": 0.45,
+     "d": 0.45,
+     "ancora_y": 0.7,
+     "escala_id": "cadeira",
+     "flip": true
+    }
+   ]
+  },
+  "consultorio_clara": {
+   "parede": "casa",
+   "label": "Consultório da Clara",
+   "residente": "clara",
+   "largura_m": 7.3,
+   "porta": {
+    "s0": 3.0,
+    "s1": 4.3
+   },
+   "estacoes": {
+    "trabalho": [
+     3.65,
+     3.4
+    ],
+    "casa": [
+     5.5,
+     1.8
+    ]
+   },
+   "acordar": [
+    3.65,
+    0.9
+   ],
+   "itens": [
+    {
+     "id": "maca",
+     "tipo": "maca",
+     "arte": "../m18/povoado/maca_consulta_v1.png",
+     "s": 0.4,
+     "t": 3.5,
+     "w": 2.2,
+     "d": 1.4,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8,
+     "interacao": "consulta"
+    },
+    {
+     "id": "estante_livros",
+     "tipo": "estante",
+     "arte": "../m15/interior/estante_livros_v1.png",
+     "s": 4.5,
+     "t": 4.95,
+     "w": 1.0,
+     "d": 0.4,
+     "ancora_y": 0.7,
+     "escala_id": "estante_livros"
+    },
+    {
+     "id": "armario_louca",
+     "tipo": "armario",
+     "arte": "../m15/interior/armario_louca_v1.png",
+     "s": 5.6,
+     "t": 4.85,
+     "w": 0.9,
+     "d": 0.5,
+     "ancora_y": 0.7,
+     "escala_id": "armario_louca"
+    },
+    {
+     "id": "mesa",
+     "tipo": "mesa",
+     "arte": "table_v1.png",
+     "s": 5.0,
+     "t": 2.9,
+     "w": 1.5,
+     "d": 1.1,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "cadeira",
+     "tipo": "cadeira",
+     "arte": "../m15/interior/cadeira_v1.png",
+     "s": 4.35,
+     "t": 3.2,
+     "w": 0.45,
+     "d": 0.45,
+     "ancora_y": 0.7,
+     "escala_id": "cadeira"
+    },
+    {
+     "id": "banco_espera",
+     "tipo": "banco",
+     "arte": "../m15/interior/banco_sala_v1.png",
+     "s": 0.3,
+     "t": 1.0,
+     "w": 1.4,
+     "d": 0.5,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "cama",
+     "tipo": "cama",
+     "arte": "bed_v1.png",
+     "s": 6.2,
+     "t": 0.5,
+     "w": 0.95,
+     "d": 2.0,
+     "ancora_y": 0.7,
+     "flip": true,
+     "auto_escala": 0.8,
+     "interacao": "dormir"
+    },
+    {
+     "id": "mesa_cabeceira",
+     "tipo": "mesa_cabeceira",
+     "arte": "../m15/interior/mesa_cabeceira_v1.png",
+     "s": 5.6,
+     "t": 0.5,
+     "w": 0.45,
+     "d": 0.45,
+     "ancora_y": 0.7,
+     "escala_id": "mesa_cabeceira"
+    },
+    {
+     "id": "tapete",
+     "tipo": "tapete",
+     "arte": "../m15/interior/tapete_v1.png",
+     "s": 3.0,
+     "t": 1.4,
+     "w": 1.4,
+     "d": 1.0,
+     "ancora_y": 0.7,
+     "escala_id": "tapete",
+     "chao": true
+    }
+   ]
+  },
+  "mercado_comunitario": {
+   "parede": "celeiro",
+   "label": "Mercado comunitário",
+   "residente": "",
+   "largura_m": 6.3,
+   "porta": {
+    "s0": 2.5,
+    "s1": 3.8
+   },
+   "estacoes": {},
+   "acordar": [
+    3.15,
+    0.9
+   ],
+   "itens": [
+    {
+     "id": "caixas_a",
+     "tipo": "venda",
+     "arte": "../m18/povoado/caixas_mercado_v1.png",
+     "s": 0.3,
+     "t": 4.4,
+     "w": 1.4,
+     "d": 0.75,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "caixas_b",
+     "tipo": "venda",
+     "arte": "../m18/povoado/caixas_mercado_v1.png",
+     "s": 1.9,
+     "t": 4.5,
+     "w": 1.4,
+     "d": 0.75,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8,
+     "flip": true
+    },
+    {
+     "id": "balcao",
+     "tipo": "balcao",
+     "arte": "../m18/povoado/balcao_venda_v1.png",
+     "s": 4.1,
+     "t": 3.2,
+     "w": 2.0,
+     "d": 0.9,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8,
+     "interacao": "feira"
+    },
+    {
+     "id": "barris",
+     "tipo": "armazenamento",
+     "arte": "barris_sacas_v1.png",
+     "s": 0.3,
+     "t": 2.8,
+     "w": 1.1,
+     "d": 0.8,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "carroca",
+     "tipo": "equipamento",
+     "arte": "carroca_feno_v1.png",
+     "s": 0.2,
+     "t": 1.0,
+     "w": 1.6,
+     "d": 1.1,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "fardo_feno",
+     "tipo": "feno",
+     "arte": "../m15/equip/fardo_feno_v1.png",
+     "s": 4.6,
+     "t": 4.75,
+     "w": 1.0,
+     "d": 0.6,
+     "ancora_y": 0.7,
+     "escala_id": "fardo_feno"
+    },
+    {
+     "id": "banco_balde",
+     "tipo": "utensilio",
+     "arte": "banco_balde_v1.png",
+     "s": 5.2,
+     "t": 1.4,
+     "w": 0.6,
+     "d": 0.6,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    }
+   ]
+  }
+ }
+}

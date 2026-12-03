@@ -105,6 +105,9 @@ func _init() -> void:
 	# interiors: every piece's drawn width follows its real footprint (width+depth in metres x px/m), same band as the approved house furniture
 	var lay=JSON.parse_string(FileAccess.get_file_as_string("res://data/interior_layout.json")).rooms
 	var des=JSON.parse_string(FileAccess.get_file_as_string("res://design/interiores_m06.json"))["cômodos"]
+	var pov=JSON.parse_string(FileAccess.get_file_as_string("res://design/interiores_povoado_m18.json")).salas      # M18 P0b: salas do povoado entram na mesma régua
+	for pk in pov:
+		des[pk]={"itens":pov[pk].itens}
 	for rid in lay:
 		for lo in lay[rid].items:
 			for di in des[rid].itens:

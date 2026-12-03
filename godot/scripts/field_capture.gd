@@ -674,6 +674,39 @@ static func run_interior(world: Node2D,folder: String) -> bool:
 				await tree.process_frame
 			if not await save_view(world,folder+"/%s_z%d.png" % [rid,int(zz*10)]):
 				return false
+	# M18 P0b: interiores do povoado com o morador na estação (10:00, em serviço): de fora, na porta, dentro e visão geral
+	var Mor=preload("res://scripts/sim/moradores.gd")
+	for rid in world.interior:
+		var lay2: Dictionary=world.interior[rid]
+		if not bool(lay2.get("povoado",false)):
+			continue
+		var resid: String=str(lay2.get("residente",""))
+		if resid!="" and world.npcs.has(resid):
+			var rr: Dictionary=Mor.ensure(world.sim.state).res[resid]
+			rr.on_map=true
+			rr.pos=Mor.node_pos(str(Mor.defs().moradores[resid].trabalho))
+			rr.act="trabalhar"
+			rr.path=[]
+			var nn: Node2D=world.npcs[resid]
+			nn.visual_pos=nn._alvo_visual(rr)
+			nn.position=nn.visual_pos.round()
+		var da: Vector2=Vector2(lay2.door.a[0],lay2.door.a[1])
+		var db: Vector2=Vector2(lay2.door.b[0],lay2.door.b[1])
+		var mid: Vector2=(da+db)*0.5
+		var fl3: Array=lay2.floor
+		var ctr3: Vector2=(Vector2(fl3[0][0],fl3[0][1])+Vector2(fl3[2][0],fl3[2][1]))*0.5
+		var vspots=[["fora",mid+Vector2(0,34),1.5],["porta",mid+Vector2(0,-6),2.6],["dentro",mid+Vector2(0,-20),3.4],["visao",ctr3+Vector2(0,4),2.8]]
+		for vs in vspots:
+			world.hero.position=vs[1]
+			world.hero.velocity=Vector2.ZERO
+			_place(world,world.hero.position)
+			cam.zoom=Vector2(vs[2],vs[2])
+			cam.force_update_scroll()
+			cam.reset_smoothing()
+			for i in range(8):
+				await tree.process_frame
+			if not await save_view(world,folder+"/povoado_%s_%s.png" % [rid,vs[0]]):
+				return false
 	cam.zoom=z0
 	return true
 

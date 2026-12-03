@@ -387,7 +387,7 @@ def planta(atlas):
             ruas.append({"id": e["id"], "nivel": e["nivel"], "pontos": [local(p) for p in e["pontos"]]})
     lotes = {}
     for k, l in atlas["lotes"].items():
-        lotes[k] = {"arte": l["arte"], "pe": local(l["pe"]), "porta": local(l["porta"]), "funcao": l["funcao"], "solo": l.get("solo", ""), "declividade_pct": l.get("declividade_pct", 0), "interior": "fachada_servico_na_porta", "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"}
+        lotes[k] = {"arte": l["arte"], "pe": local(l["pe"]), "porta": local(l["porta"]), "funcao": l["funcao"], "solo": l.get("solo", ""), "declividade_pct": l.get("declividade_pct", 0), "interior": "sala_jogavel_m18", "interior_nota": "M18 P0b: sala jogável (design/interiores_povoado_m18.json, tools/interiores_povoado_m18.py): paredes físicas com vão só na porta, mobília, estação do morador; o atendimento continua no nó do grafo (porta) e o morador é desenhado na estação"}
     lag = atlas["lagoa"]
     lag_poly = None
     xs0 = lag["centro"][0]
