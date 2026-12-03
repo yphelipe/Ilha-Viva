@@ -46,9 +46,11 @@ static func layout(s: Vector2) -> Dictionary:
 	var run: Vector2=Vector2(s.x-m-6.0*k-ins.y,s.y-m-4.0*k)
 	var act: Vector2=Vector2(s.x-m-6.0*k-ins.y,s.y-m-4.0*k-76.0*k)
 	var tool: Vector2=act+Vector2(-68.0*k,40.0*k)      # botao de ferramenta: ao lado do botao de acao, no alcance do polegar
+	var tool_cycle: Vector2=tool+Vector2(0,-64.0*k)
 	if left:
 		stick.x=s.x-stick.x
 		run.x=s.x-run.x
 		act.x=s.x-act.x
 		tool.x=s.x-tool.x
-	return {"stick":stick,"run":run,"act":act,"tool":tool,"tool_r":28.0*k+4.0*k*(k-1.0),"radius":42.0*k,"run_r":30.0*k,"act_r":28.0*k+4.0*k*(k-1.0),"left":left,"k":k}
+		tool_cycle.x=s.x-tool_cycle.x
+	return {"stick":stick,"run":run,"act":act,"tool":tool,"tool_cycle":tool_cycle,"tool_cycle_r":21.0*k,"tool_r":28.0*k+4.0*k*(k-1.0),"radius":42.0*k,"run_r":30.0*k,"act_r":28.0*k+4.0*k*(k-1.0),"left":left,"k":k}
