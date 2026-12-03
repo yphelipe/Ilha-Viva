@@ -56,7 +56,7 @@ def r1_extra_trails(atlas):
         pts = [tuple(p) for p in e["pontos"]]
         w = {"A": 40, "B": 28, "C": 18}[e["nivel"]]
         for a, b in zip(pts, pts[1:]):
-            if a[0] < RW and b[0] < RW and a[1] < RH and b[1] < RH:
+            if min(a[0], b[0]) < RW + w and min(a[1], b[1]) < RH + w:      # M18: segmentos que cruzam a emenda vão até a borda (PIL recorta); antes paravam antes dela e a trilha da vizinha nascia do nada
                 d.line([a, b], fill=255, width=w)
         for p in pts:
             if p[0] < RW and p[1] < RH:
@@ -99,7 +99,7 @@ def soil_grade(img, region, atlas, L, season):
     a[..., :3] = np.clip(out, 0, 1)
     return Image.fromarray((a * 255).astype(np.uint8), "RGBA")
 
-SOIL_TS = {6: "solo_pedregal", 2: "solo_varzea", 7: "solo_humus_b", 1: "solo_silte"}     # unidade de solo do atlas -> tileset PixelLab (grama -> solo)
+SOIL_TS = {6: "solo_pedregal", 2: "solo_varzea_b", 7: "solo_humus_b", 1: "solo_silte"}     # unidade de solo do atlas -> tileset PixelLab (grama -> solo)
 
 def soil_overlay_factory(region, atlas, L):
     """Sobrepõe, em tiles Wang PixelLab de 16 px, os solos que o atlas distingue (pedregoso, várzea, húmus de mata, silte aluvial) onde dominam e longe de caminho/água.
@@ -117,8 +117,9 @@ def soil_overlay_factory(region, atlas, L):
         a = np.asarray(im).astype(np.float32)
         return (a - a.min()) / max(float(a.max() - a.min()), 1e-3)
     # cada solo só ocupa parte da sua área (ruído de baixa frequência): manchas orgânicas e barras de silte intermitentes, sem faixas paralelas contínuas nem placas chapadas
-    NOISE_THR = {6: 0.40, 2: 0.50, 7: 0.0, 1: 0.58}
-    noise = {k: noise_field(26.0 if k != 1 else 18.0) for k in sets}
+    NOISE_THR = {6: 0.40, 2: 0.60, 7: 0.0, 1: 0.58}   # M18: várzea em manchas menores (limiar mais alto, sigma menor), não faixas contínuas
+    noise = {k: noise_field({1: 18.0, 2: 11.0}.get(k, 26.0)) for k in sets}
+    lowf_global = noise_field(7.0)
     _cache = {}
     def sem_base(tile, ts):
         """Torna transparentes os pixels do tile que têm a cor da grama-base do tileset: o tile deixa de trazer um retângulo de grama própria (mais escura que o chão aprovado) e só pinta o solo."""
@@ -161,6 +162,18 @@ def soil_overlay_factory(region, atlas, L):
             if k == 6:
                 stones |= m
         res = res.crop((0, 0, wd, h))
+        # M18: o solo pintado nunca fica como placa chapada — variação de brilho em baixa frequência + salpicos de 2 px (determinísticos) onde o overlay mudou o chão
+        base_px = np.array(out.crop((0, 0, wd, h)))
+        cur_px = np.array(res)
+        chg = np.any(cur_px != base_px, axis=-1)
+        lowf = lowf_global
+        yy0, xx0 = np.mgrid[0:h, 0:wd]
+        hs0 = (((xx0 // 2) * 2654435761) ^ ((yy0 // 2) * 40503) ^ (region * 977)) & 0xFFFF
+        gain = 0.88 + 0.26 * lowf
+        gain = np.where(chg & ((hs0 % 11) == 0), gain * 0.80, gain)
+        gain = np.where(chg & ((hs0 % 13) == 1), gain * 1.22, gain)
+        cur_px[..., :3] = np.where(chg[..., None], np.clip(cur_px[..., :3].astype(np.float32) * gain[..., None], 0, 255).astype(np.uint8), cur_px[..., :3])
+        res = Image.fromarray(cur_px, "RGBA")
         # pedregal: seixos e lascas em blocos de 2 px (determinísticos) dentro da área do solo, para quebrar a placa de tile liso
         px = np.array(res)
         yy, xx = np.mgrid[0:h, 0:wd]
@@ -171,6 +184,43 @@ def soil_overlay_factory(region, atlas, L):
         px[..., :3] = np.where(light[..., None], np.minimum(px[..., :3].astype(np.int32) * 1.25 + 8, 255).astype(np.uint8), px[..., :3])
         return Image.fromarray(px, "RGBA")
     return overlay
+
+BAYER8 = np.array([[0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26], [12, 44, 4, 36, 14, 46, 6, 38], [60, 28, 52, 20, 62, 30, 54, 22],
+                   [3, 35, 11, 43, 1, 33, 9, 41], [51, 19, 59, 27, 49, 17, 57, 25], [15, 47, 7, 39, 13, 45, 5, 37], [63, 31, 55, 23, 61, 29, 53, 21]], np.float32) / 64.0
+
+def _classes(a):
+    r, g, b = [a[..., i].astype(np.int32) for i in range(3)]
+    water = (b > r + 25) & (b >= g - 10)
+    path = (r > g + 5) & (r > 130) & (b < r - 30)
+    grass = (g >= r - 6) & (g > b + 25) & ~water & ~path
+    return water, path, grass
+
+def costura(img, vizinho, lado, banda=96):
+    """M18: costura de região. A faixa de `banda` px junto à emenda mistura (dither de Bayer, pixel a pixel: sem borrar) a grama desta região com o espelho da borda da vizinha,
+    para o tom e a textura da grama não saltarem na linha; água e trilha nunca são apagadas por isso (rio e estrada seguem contínuos), só a grama é costurada.
+    lado: 'topo' (vizinha ao norte) ou 'esq' (vizinha a oeste). A região 1 (arte aprovada) nunca é alterada."""
+    a = np.array(img.convert("RGBA")); v = np.array(vizinho.convert("RGBA"))
+    h, w = a.shape[:2]
+    if lado == "topo":
+        ext = v[::-1][:banda]                   # linha j = j-ésima linha da vizinha contada a partir da emenda
+        reg = a[:banda]
+        d = np.arange(banda, dtype=np.float32)[:, None] * np.ones((1, w), np.float32)
+        yy, xx = np.mgrid[0:banda, 0:w]
+    else:
+        ext = v[:, ::-1][:, :banda]
+        reg = a[:, :banda]
+        d = np.ones((h, 1), np.float32) * np.arange(banda, dtype=np.float32)[None, :]
+        yy, xx = np.mgrid[0:h, 0:banda]
+    wgt = np.clip(1.0 - d / banda, 0.0, 1.0) ** 1.25
+    _, _, g_reg = _classes(reg)
+    wa_e, pa_e, g_ext = _classes(ext)
+    use = (BAYER8[yy % 8, xx % 8] < wgt) & g_reg & g_ext
+    reg2 = np.where(use[..., None], ext, reg)
+    if lado == "topo":
+        a[:banda] = reg2
+    else:
+        a[:, :banda] = reg2
+    return Image.fromarray(a, "RGBA")
 
 def build():
     atlas, L = load_atlas()
@@ -196,6 +246,16 @@ def build():
             p = DATA / f"ground{rid}_s{s}.png"
             if p.exists():
                 soil_grade(Image.open(p), rid, atlas, L, s).save(p)
+    # M18: costuras entre regiões (grama sem salto de tom na emenda; rio/estrada contínuos). Ordem: 2 (oeste=1), 3 (norte=1), 4 (norte=2, oeste=3).
+    for s in range(4):
+        P = {r: DATA / f"ground{r}_s{s}.png" for r in (1, 2, 3, 4)}
+        if not all(p.exists() for p in P.values()):
+            continue
+        g1, g2, g3, g4 = [Image.open(P[r]).convert("RGBA") for r in (1, 2, 3, 4)]
+        g2 = costura(g2, g1, "esq"); g3 = costura(g3, g1, "topo")
+        g4 = costura(costura(g4, g2, "topo"), g3, "esq")
+        for r, im in ((2, g2), (3, g3), (4, g4)):
+            im.save(P[r])
     planta(atlas)
     grafo(atlas)
     atualiza_layout(atlas)

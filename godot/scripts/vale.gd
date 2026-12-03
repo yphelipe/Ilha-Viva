@@ -2077,6 +2077,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--antesdepois" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_antes_depois.gd").run(self,folder)
+	elif "--terreno" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_terreno.gd").run(self,folder)
 	elif "--visaogeral" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_oclusao.gd").visao_geral(self,folder)
 	elif "--oclusao" in OS.get_cmdline_user_args():

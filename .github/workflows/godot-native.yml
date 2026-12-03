@@ -24,6 +24,7 @@ on:
       - 'tools/atlas_m17.py'
       - 'tools/reimplantacao_m17.py'
       - 'tools/regioes_m17.py'
+      - 'tools/costuras_audit.py'
       - 'tools/fauna_m15_sets.py'
       - 'tools/escala_m15.py'
       - 'tools/audio_producao.py'
@@ -58,6 +59,7 @@ jobs:
           python tools/povoado_mapa.py
           python tools/atlas_m17.py --audit
           python tools/regioes_m17.py
+          python tools/costuras_audit.py
           python tools/mapa_icones.py
           python tools/fauna_m15_sets.py
           python tools/interiores_sets.py
