@@ -651,9 +651,27 @@ func _diary() -> void:
 		for h in hs.slice(0,4):
 			_label("Dia %d: %s" % [int(h.dia)-99,str(h.texto)])
 	_heading("Diário da propriedade — metas %d/%d" % [Progress.goals_done(c),Progress.GOALS.size()])
-	for line in Progress.summary_lines(c):
-		_label("• "+line)
 	var p: Dictionary=Progress.ensure(c)
+	_heading("Habilidades")
+	for sk in Progress.SKILLS:
+		var xp: int=int(p.xp[sk])
+		var lv: int=Progress.level_of(xp)
+		var frac: float=1.0 if lv>=Progress.MAX_LEVEL else clampf(float(xp-Progress.xp_for_level(lv))/float(Progress.xp_for_level(lv+1)-Progress.xp_for_level(lv)),0.0,1.0)
+		var m: Control=Kit.meter("%s • Nv. %d" % [Progress.SKILLS[sk].name,lv],frac,true)
+		m.set("progress_mode",true)
+		body.add_child(m)
+		_label(str(Progress.SKILLS[sk].perk)+(" • nível máximo" if lv>=Progress.MAX_LEVEL else " • faltam %d XP" % (Progress.xp_for_level(lv+1)-xp)))
+	if bool(vale.sim.state.get("regional_atlas",false)):
+		_heading("Diário de exploração")
+		var count: int=p.landmarks.size()
+		var lm: Control=Kit.meter("Marcos %d/%d" % [count,Progress.LANDMARKS.size()],float(count)/float(Progress.LANDMARKS.size()),true)
+		lm.set("progress_mode",true)
+		body.add_child(lm)
+		for id in Progress.LANDMARKS:
+			var found: bool=p.landmarks.has(id)
+			var rg: String=["","Propriedade","Povoado","Campos Baixos","Mata Alta"][int(Progress.LANDMARKS[id].region)]
+			_label("%s %s | %s" % ["✔" if found else "○",Progress.LANDMARKS[id].name,rg])
+	_heading("Metas da propriedade")
 	for g in Progress.GOALS:
 		var done: bool=p.goals.has(g.id)
 		_label("%s %s — %s (prêmio %d moedas)" % ["✔" if done else "○",g.titulo,g.desc,int(g.premio)])
