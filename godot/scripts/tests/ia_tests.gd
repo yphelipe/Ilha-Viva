@@ -53,7 +53,11 @@ func _init() -> void:
 		if not (Mor.defs().grafo.nos.has(e[0]) and Mor.defs().grafo.nos.has(e[1])):
 			errs.append("aresta inválida")
 	check(errs.is_empty(),"dados dos moradores inválidos: "+str(errs))
-	check(Mor.route("leste","galinheiro").size()>=4 and Mor.route("leste","galinheiro")[0]=="leste","rota pelo grafo")
+	var rota: Array=Mor.route("leste","galinheiro")      # M17: o galinheiro foi reimplantado no pasto leste, mais perto do nó "leste" (3 nós: leste → r1 → galinheiro)
+	var comp: float=0.0
+	for i in range(rota.size()-1):
+		comp+=Mor.node_pos(rota[i]).distance_to(Mor.node_pos(rota[i+1]))
+	check(rota.size()>=3 and rota[0]=="leste" and rota[rota.size()-1]=="galinheiro" and comp>=Mor.node_pos("leste").distance_to(Mor.node_pos("galinheiro"))-0.01,"rota pelo grafo")
 	var state: Dictionary={"farm":{"world":{"day":0},"campaign":{"structures":{"galinheiro":{"state":"ruina"},"deposito":{"state":"parcial"},"cerca_horta":{"state":"quebrada"}},"progress":{"stats":{}},"flags":{}}}}
 	var st: Dictionary=Mor.ensure(state)
 	check(st.res.helena.on_map==false and st.res.helena.act=="em_casa","moradores começam em casa")

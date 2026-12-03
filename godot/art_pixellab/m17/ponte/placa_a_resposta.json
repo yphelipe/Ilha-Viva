@@ -1,0 +1,1 @@
+{"detail": [{"type": "value_error", "loc": ["body", "image_size"], "msg": "Value error, canvas must be square when either side is below 32, got 24x32 \u2014 use 24x24, or raise the short side to at least 32", "input": {"width": 24, "height": 32}, "ctx": {"error": {}}}]}

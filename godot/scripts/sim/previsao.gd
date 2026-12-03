@@ -1,8 +1,10 @@
 extends RefCounted
 ## M17 IV-19 previsão do tempo OFFLINE e DETERMINÍSTICA (hoje + 3 dias) + conselhos facultativos.
-## PURA: lê só (semente, dia, env) e as funções-hash de climate.gd; nunca avança relógio, RNG ou semente e não escreve no estado
-## (única escrita: o interruptor `state.previsao.mostrar`, aditivo). A previsão de D+n é exatamente o que a simulação vai produzir (mesmas funções), com
-## confiança decrescente apenas na LINGUAGEM ("deve", "pode") — sem sorteios próprios.
+## PURA: lê só (semente, dia, env) e as funções-hash de climate.gd; nunca avança relógio, RNG ou semente e não escreve no estado.
+## INCERTEZA DETERMINÍSTICA (não revela futuro perfeito, sem percentuais inventados): hoje (D+0) é o clima real; D+1..D+3 = clima real + ruído-hash que depende só do
+## dia ALVO (semente, dia) e cresce com o horizonte (temperatura ±1/±2/±3 °C, volume de chuva até ±50%, e em D+2/D+3 pode "falhar" um aguaceiro ou "inventar" pingos).
+## O ruído do dia alvo é o mesmo em toda emissão, só a amplitude encolhe: a previsão converge ao real à medida que o evento se aproxima. Mesma previsão no mesmo save/dia.
+## Escritas no estado (aditivas, só pela UI): interruptores `state.previsao.{mostrar,conselhos}` e o registro de avisos já exibidos (para não repetir).
 ## Conselhos: sugestões proporcionais ao ESTADO REAL (fatos de oportunidades.gd, sem duplicar cartões), em linguagem de possibilidade, sem prêmio, sem
 ## punição, sem execução automática; podem ser ocultados no HUD.
 const Climate=preload("res://scripts/sim/climate.gd")
@@ -10,7 +12,10 @@ const Oport=preload("res://scripts/sim/oportunidades.gd")
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const DIAS=4
 const ROTULOS=["hoje","amanhã","em 2 dias","em 3 dias"]
-const CONFIANCA=[0.97,0.9,0.8,0.7]
+const SIGMA_T=[0.0,1.0,2.0,3.0]      ## incerteza declarada da temperatura (°C) por horizonte
+const SIGMA_R=[0.0,0.2,0.4,0.5]      ## incerteza relativa do volume de chuva
+const FALHA=[0.0,0.0,0.08,0.16]      ## chance determinística de falhar/inventar um aguaceiro (D+2, D+3)
+const COOLDOWN_AVISO=6
 const GAROA_MM=1.0
 const CHUVA_MM=4.0
 const FORTE_MM=9.0
@@ -36,26 +41,46 @@ static func categoria(rain_mm: float,temp_c: float) -> String:
 		return "chuva"
 	return "garoa" if rain_mm>=GAROA_MM else "sereno_com_pingos"
 
-static func _verbo(cat: String,conf: float) -> String:
+static func _verbo(cat: String,conf: float,off: int=0) -> String:
 	var base: String={"seco":"tempo seco","sereno_com_pingos":"alguns pingos","garoa":"garoa","chuva":"chuva","chuva_forte":"chuva forte","neve":"neve"}[cat]
+	if off==0:
+		return base
 	if cat=="seco":
-		return base+(" (deve se manter)" if conf>=0.85 else " (provável)")
-	return ("deve haver "+base) if conf>=0.85 else ("pode haver "+base)
+		return base+(" (deve se manter)" if off==1 else " (provável)")
+	return ("deve haver "+base) if off==1 else ("pode haver "+base)
 
-## Previsão {dias:[{offset,dia,rotulo,tempC,rainMm,cat,frio,cold_snap,confianca,texto}]} de hoje até hoje+3. Puro.
+static func _ruido(seed: int,alvo: int,k: int) -> float:
+	return Climate.hash01(seed,alvo,9000+k)*2.0-1.0
+
+## Clima PREVISTO para o dia `alvo` visto de `hoje` (offset 0..3): real + ruído do dia alvo × amplitude do horizonte.
+static func clima_previsto(state: Dictionary,alvo: int,off: int) -> Dictionary:
+	var real: Dictionary=clima_dia(state,alvo)
+	var seed: int=int(state.seed)
+	var o: float=float(off)
+	var t: float=float(real.tempC)+_ruido(seed,alvo,1)*SIGMA_T[off]
+	var r: float=float(real.rainMm)*(1.0+_ruido(seed,alvo,2)*SIGMA_R[off])
+	var h: float=Climate.hash01(seed,alvo,9003)
+	if float(real.rainMm)>0.0 and h<FALHA[off]*0.5:
+		r=0.0
+	elif float(real.rainMm)<=0.0 and h>1.0-FALHA[off]*0.5:
+		r=1.5
+	var snap: float=float(real.cold_snap)*(1.0+_ruido(seed,alvo,4)*0.25*o/3.0)
+	return {"tempC":t,"rainMm":maxf(0.0,r),"cold_snap":snap}
+
+## Previsão {dias:[{offset,dia,rotulo,tempC,rainMm,cat,frio,cold_snap,horizonte,texto}]} de hoje até hoje+3. Puro.
 static func forecast(state: Dictionary,from_day: int=-1) -> Dictionary:
 	var d0: int=from_day if from_day>=0 else int(state.farm.world.day)
 	var out: Array=[]
 	for i in range(DIAS):
-		var c: Dictionary=clima_dia(state,d0+i)
+		var c: Dictionary=clima_previsto(state,d0+i,i)
 		var cat: String=categoria(float(c.rainMm),float(c.tempC))
 		var frio: bool=float(c.cold_snap)<-0.5 or float(c.tempC)<=2.0
-		var conf: float=CONFIANCA[i]
-		var t: String="%s: %s, cerca de %.0f °C" % [ROTULOS[i],_verbo(cat,conf),float(c.tempC)]
+		var conf: float=1.0-float(i)*0.1                       # só decide a linguagem ("está/deve/pode"); NÃO é exibida como percentual
+		var t: String="%s: %s, cerca de %.0f °C" % [ROTULOS[i],_verbo(cat,conf,i),float(c.tempC)]
 		if float(c.cold_snap)<-0.5:
-			t+=" — onda de frio"
-		out.append({"offset":i,"dia":d0+i,"rotulo":ROTULOS[i],"tempC":float(c.tempC),"rainMm":float(c.rainMm),"cat":cat,"frio":frio,"cold_snap":float(c.cold_snap),"confianca":conf,"texto":t})
-	return {"v":1,"dia":d0,"dias":out}
+			t+=" — pode ser uma onda de frio" if i>=2 else " — onda de frio"
+		out.append({"offset":i,"dia":d0+i,"rotulo":ROTULOS[i],"tempC":float(c.tempC),"rainMm":float(c.rainMm),"cat":cat,"frio":frio,"cold_snap":float(c.cold_snap),"horizonte":i,"texto":t})
+	return {"v":2,"dia":d0,"dias":out}
 
 static func _chuva_em(f: Dictionary,ate: int,mm: float) -> int:
 	for e in f.dias:
@@ -90,14 +115,41 @@ static func conselhos(state: Dictionary,from_day: int=-1) -> Array:
 		out.append({"id":"chuva_forte","ref":"","tom":"possibilidade","texto":"Pode vir chuva forte nos próximos dias; talvez seja bom recolher o que ficou ao relento."})
 	return out
 
-## Interruptor do HUD (aditivo ao save). Padrão: visível.
+## Interruptores do HUD (aditivos ao save, padrão: visíveis). Ocultar conselhos NÃO desliga a previsão nem a simulação.
+static func _st(state: Dictionary) -> Dictionary:
+	if not state.has("previsao") or not state.previsao is Dictionary:
+		state["previsao"]={"v":2,"mostrar":true,"conselhos":true,"avisados":{}}
+	var p: Dictionary=state.previsao
+	if not p.has("conselhos"):
+		p["conselhos"]=true
+	if not p.has("avisados"):
+		p["avisados"]={}
+	return p
+
 static func visivel(state: Dictionary) -> bool:
 	return bool(state.get("previsao",{}).get("mostrar",true))
 
+static func conselhos_ativos(state: Dictionary) -> bool:
+	return bool(state.get("previsao",{}).get("conselhos",true))
+
 static func set_visivel(state: Dictionary,on: bool) -> void:
-	if not state.has("previsao") or not state.previsao is Dictionary:
-		state["previsao"]={"v":1,"mostrar":true}
-	state.previsao["mostrar"]=on
+	_st(state)["mostrar"]=on
+
+static func set_conselhos(state: Dictionary,on: bool) -> void:
+	_st(state)["conselhos"]=on
+
+## Conselho para exibir AGORA: só se ativos, um por vez, nunca o mesmo id dentro de COOLDOWN_AVISO dias; registra que foi exibido (efeito da UI, não da leitura da previsão).
+static func conselho_para_hud(state: Dictionary) -> String:
+	if not conselhos_ativos(state):
+		return ""
+	var hoje: int=int(state.farm.world.day)
+	var p: Dictionary=_st(state)
+	for k in conselhos(state):
+		var last: int=int(p.avisados.get(str(k.id),-99))
+		if hoje-last>=COOLDOWN_AVISO or hoje==last:
+			p.avisados[str(k.id)]=last if hoje==last else hoje
+			return str(k.texto)
+	return ""
 
 ## Linha curta para o HUD ("" se oculta).
 static func linha_hud(state: Dictionary) -> String:
@@ -105,5 +157,4 @@ static func linha_hud(state: Dictionary) -> String:
 		return ""
 	var f: Dictionary=forecast(state)
 	var e: Dictionary=f.dias[1]
-	var s: String="Amanhã: %s, %.0f °C" % [{"seco":"seco","sereno_com_pingos":"pingos","garoa":"garoa","chuva":"chuva","chuva_forte":"chuva forte","neve":"neve"}[e.cat],float(e.tempC)]
-	return s
+	return "Amanhã: %s, %.0f °C" % [{"seco":"seco","sereno_com_pingos":"pingos","garoa":"garoa","chuva":"chuva","chuva_forte":"chuva forte","neve":"neve"}[e.cat],float(e.tempC)]

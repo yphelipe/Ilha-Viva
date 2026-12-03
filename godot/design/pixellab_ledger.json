@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1591.0,
- "balance_verified_at": "2026-12-03T01:42:32.651323+00:00",
+ "balance_verified": 1585.0,
+ "balance_verified_at": "2026-12-03T01:49:49.807057+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6704,6 +6704,141 @@
    ],
    "actual": 1.0,
    "balance_after": 1590.0
+  },
+  {
+   "id": "m17_ponte_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M17 ponte PixelLab (substitui recorte legado)",
+   "balance_before": 1590.0,
+   "created": "2026-12-03T01:45:30.528850+00:00",
+   "job_id": "m17_ponte_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1589.0
+  },
+  {
+   "id": "m17_placa_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/create-image-pixen",
+   "note": "M17 placa PixelLab (substitui recorte legado)",
+   "balance_before": 1589.0,
+   "created": "2026-12-03T01:46:34.008316+00:00",
+   "job_id": "m17_placa_a:http422",
+   "actual": 0.0,
+   "balance_after": 1589.0,
+   "error": "{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\", \"image_size\"], \"msg\": \"Value error, canvas must be square when either side is below 32, got 24x32 \\u2014 use 24x24, or raise the short side to at least 32\", \"input\": {\"width\": 24, \"height\": 32}, \"ctx\": {\"error\": {}}}]}"
+  },
+  {
+   "id": "m17_ponte_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M17 ponte PixelLab (substitui recorte legado)",
+   "balance_before": 1589.0,
+   "created": "2026-12-03T01:46:47.801954+00:00",
+   "job_id": "m17_ponte_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1588.0
+  },
+  {
+   "id": "m17_placa_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M17 placa PixelLab (substitui recorte legado)",
+   "balance_before": 1588.0,
+   "created": "2026-12-03T01:47:43.284407+00:00",
+   "job_id": "m17_placa_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1587.0
+  },
+  {
+   "id": "m17_placa_c",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M17 placa PixelLab (substitui recorte legado)",
+   "balance_before": 1587.0,
+   "created": "2026-12-03T01:48:21.649352+00:00",
+   "job_id": "m17_placa_c:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1586.0
+  },
+  {
+   "id": "m17_placa_d",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M17 placa PixelLab (substitui recorte legado)",
+   "balance_before": 1586.0,
+   "created": "2026-12-03T01:49:03.131107+00:00",
+   "job_id": "m17_placa_d:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1585.0
+  },
+  {
+   "id": "m17_placa_e",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M17 placa PixelLab (substitui recorte legado)",
+   "balance_before": 1585.0,
+   "created": "2026-12-03T01:49:49.807057+00:00",
+   "job_id": "m17_placa_e:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1584.0
   }
  ],
  "lot2_authorized": true,

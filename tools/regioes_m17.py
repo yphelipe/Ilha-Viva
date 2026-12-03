@@ -232,10 +232,8 @@ def grafo(atlas):
                 d = math.hypot(v[0] - n["x"], v[1] - n["y"])
                 if d < bd: best, bd = k, d
             if best: add_edge(n["id"], best)
-    SET = 34.0
     for lid, alias in (("venda_helena", "venda"), ("consultorio_clara", "v_clara"), ("oficina_tobias", "v_tobias"), ("mercado_comunitario", "v_mercado")):
-        pe = atlas["lotes"][lid]["pe"]
-        door = [round(pe[0]), round(pe[1] - SET * 0.5 - 6.0 + 17)]     # porta voltada à rua: base do prédio (pe.y-34) + 23, recuada 17 px da rua
+        door = [round(atlas["lotes"][lid]["porta"][0]), round(atlas["lotes"][lid]["porta"][1])]     # M17: porta canônica do atlas (pé do prédio = pe, porta = pe + 6); sem recuo duplicado
         nodes[alias] = door
         best, bd = None, 1e9
         for k, v in nodes.items():
@@ -296,7 +294,7 @@ def planta(atlas):
             ruas.append({"id": e["id"], "nivel": e["nivel"], "pontos": [local(p) for p in e["pontos"]]})
     lotes = {}
     for k, l in atlas["lotes"].items():
-        lotes[k] = {"arte": l["arte"], "pe": local(l["pe"]), "porta": local(l["porta"]), "funcao": l["funcao"], "solo": l.get("solo", ""), "declividade_pct": l.get("declividade_pct", 0)}
+        lotes[k] = {"arte": l["arte"], "pe": local(l["pe"]), "porta": local(l["porta"]), "funcao": l["funcao"], "solo": l.get("solo", ""), "declividade_pct": l.get("declividade_pct", 0), "interior": "fachada_servico_na_porta", "interior_nota": "sem cenário interior jogável nesta fase: o atendimento acontece na porta (nó do grafo), a pegada é sólida; interior jogável fica como pendência declarada"}
     lag = atlas["lagoa"]
     lag_poly = None
     xs0 = lag["centro"][0]

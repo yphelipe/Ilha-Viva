@@ -1699,10 +1699,8 @@ func _update_hud() -> void:
 	stock_label.text="Mudas %d • Forragem %.2f kg C\nCisterna %d L" % [int(s.starts),s.cropC,roundi(rep.tankMm*100.0)]
 	if hint_label!=null:
 		hint_label.text=preload("res://scripts/sim/oportunidades.gd").hint(sim.state) if (camps!=null and (menu==null or not menu.visible)) else ""
-		if hint_label.text=="" and camps!=null and (menu==null or not menu.visible) and Previsao.visivel(sim.state):
-			var cons: Array=Previsao.conselhos(sim.state)                  # conselho facultativo: só possibilidade, nada é executado
-			if not cons.is_empty():
-				hint_label.text=str(cons[0].texto)
+		if hint_label.text=="" and camps!=null and (menu==null or not menu.visible):
+			hint_label.text=Previsao.conselho_para_hud(sim.state)          # conselho facultativo (1 por vez, sem repetir por 6 dias); só possibilidade, nada é executado
 		if menu_button!=null:
 			var open_ops: bool=sim.state.has("oportunidades") and not sim.state.oportunidades.abertas.is_empty()
 			menu_button.text="Menu •" if open_ops else "Menu"

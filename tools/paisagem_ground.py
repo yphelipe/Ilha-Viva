@@ -229,17 +229,16 @@ def build(seasons=(0, 1, 2, 3), prefix="ground", keep_regions=True, overlay=None
         out = grade_season(out, 0) if s == 3 else grade_season(out, s)
         if s == 3:
             out = grade_winter(out)
-        # preserva pontes e placas do original (objetos assados no chão)
-        keep = [(468, 362, 580, 404), (672, 386, 690, 408), (754, 442, 772, 466), (938, 418, 958, 440)]
-        for bi, (x0, y0, x1, y1) in (enumerate(keep) if keep_regions else []):
-            crop = base.crop((x0, y0, x1, y1))
-            if bi == 0:
-                out.paste(crop, (x0, y0)); continue                 # ponte inteira
-            arr = np.array(crop); flat = arr.reshape(-1, 4)[:, :3]
-            vals, counts = np.unique(flat, axis=0, return_counts=True); mode = vals[counts.argmax()].astype(int)
-            far = (np.abs(arr[..., :3].astype(int) - mode).sum(-1) > 40)         # só os pixels da placa (não o fundo de grama)
-            arr[..., 3] = np.where(far, 255, 0).astype("uint8")
-            out.alpha_composite(Image.fromarray(arr, "RGBA"), (x0, y0))
+        # M17: ponte e placas 100% PixelLab (godot/art_pixellab/m17/ponte), no lugar dos recortes assados do original (IV: ponte legada substituída).
+        # Posições = as das peças originais; a ponte é plana (o herói passa por cima), as placas apontam como antes (esquerda, direita, direita).
+        if keep_regions:
+            pdir = ROOT / "godot/art_pixellab/m17/ponte"
+            bridge = Image.open(pdir / "ponte_b.png").convert("RGBA")
+            out.alpha_composite(bridge, (468, 358))
+            sign = Image.open(pdir / "placa_e.png").convert("RGBA")
+            for (x0, y0, x1, y1), flip in (((672, 386, 690, 408), False), ((754, 442, 772, 466), True), ((938, 418, 958, 440), True)):
+                sp = sign.transpose(Image.FLIP_LEFT_RIGHT) if flip else sign
+                out.alpha_composite(sp, ((x0 + x1) // 2 - sp.width // 2, y1 - sp.height + 2))
         out.save(src)
         print(f"ground_s{s}.png composto de tiles PixelLab ({w}x{h})")
 

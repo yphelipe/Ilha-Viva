@@ -37,6 +37,8 @@ func _init() -> void:
 		var base: Vector2=Layout.lot_foot(lot)
 		var nearest: String=Mor.nearest_node(Layout.lot_door(lot))
 		check(Mor.node_pos(nearest).distance_to(base)<70.0,"lote %s tem nó de porta perto da base (%s)" % [k,nearest])
+		check(str(lot.get("interior",""))!="","lote %s declara o estado do interior (fachada com serviço na porta ou interior jogável)" % k)
+		check(Mor.node_pos(nearest).distance_to(Layout.lot_door(lot))<1.5,"nó do grafo do lote %s coincide com a porta canônica (%s)" % [k,nearest])
 	# ---- migração: save antigo (v1) com Helena na antiga venda do cruzamento, Tobias fora de casa e Clara em casa
 	var state: Dictionary={"farm":{"campaign":{"money":123,"inv":{"ovo":7}}},"moradores":{"v":1,"day":9,"res":{
 		"helena":{"pos":Vector2(735,440),"act":"trabalhar","dest":"venda","path":[Vector2(735,440)],"on_map":true,"needs":{"energia":0.5,"social":0.5},"know":{"horta_plantada":{"dia":2,"fonte":"obs"}},"mem":[{"x":1}],"rel_player":{"value":5,"talks":2,"last_talk_day":3,"last_gain_day":3,"hist":[],"used":{}},"rel":{"tobias":2},"trace":[],"lazer_until":-1.0,"lazer_act":"","controlled":false},
