@@ -1,0 +1,43 @@
+---
+name: pente-fino-qualidade-ilha-viva
+description: Gate obrigatório compartilhado entre Claude, ChatGPT e Codex para toda missão, correção, arte, gameplay, auditoria ou entrega do Ilha Viva. Exige reprodução, causa, correção, regressão, evidência real e aprovação separada; impede declarar concluídas tarefas não validadas.
+---
+# Pente-fino permanente | Ilha Viva
+Vigente por decisão expressa do usuário em 03/12/2026. Executar automaticamente em cada retomada, durante implementação e antes de entrega. Não pedir ao usuário que repita o checklist. Esta skill coordena as skills de arte, biomecânica, IA e QA existentes; não substitui seus procedimentos específicos. Godot permanece engine principal. Consultar HEAD e instruções vigentes; se houver trabalho concorrente, integrar seletivamente sem sobrescrever.
+
+## 1. Entrada e triagem
+- Ler checkpoint mais recente, AGENTS, diretrizes IV vigentes, missão e ledger; confirmar SHA, alterações locais, CI e APK realmente associado ao commit. Não confiar em cabeçalho histórico ou percentual.
+- Converter feedback e bugs recorrentes em registros rastreáveis por ID estável: descrição, build, reprodução, localização, impacto, causa confirmada ou hipótese, estado, evidência, teste e responsável pela próxima ação. Preservar pendências anteriores. Reabrir qualquer defeito regressivo.
+- P0 bloqueia aceite da entrega: boot/travamento, save, colisão/portal, desaparecimento do jogador, controles básicos, recursos ausentes, perda de dados. P1: arte, escala, legibilidade, animação, experiência, desempenho e sistemas não integrados; P2: melhorias adicionais. Trabalhar frentes independentes em lotes substanciais sem abandonar P0; não ampliar mapa enquanto a base não estiver consolidada.
+
+## 2. Procedimento obrigatório
+1. REPRODUZIR em cena real, mesma câmera/estado quando aplicável; guardar evidência antes. Se não reproduzido, declarar hipótese e investigar. Não atribuir causa sem prova.
+2. CORRIGIR causa estrutural, não mascarar sintoma com fade, blur, alteração de escala, supressão de log ou tolerância frouxa. Preservar código, saves, assets aprovados e melhorias anteriores.
+3. COMPROVAR teste positivo e negativo: quando viável, introduzir defeito controlado em fixture isolada e provar que o teste falha; reverter fixture. Testar caminhos alternativos e casos-limite, não só percurso ideal. Executar regressão integrada, importar recursos do zero, garantir que arte e geradores chegam ao APK. Não excluir testes para obter CI verde.
+4. VALIDAR cena e fluxo jogável completos, medir o que mudou, comparar antes/depois. Separar validação automatizada, inspeção visual, revisão humana e aparelho físico. Se ambiente indisponível, registrar bloqueio; não afirmar aprovação.
+5. ENTREGAR evidências, commit, CI, artefato com hash/build associado, problemas remanescentes, estado de cada ID e próximo checkpoint. Corrigir relatório que contradiga código ou log. Não encerrar por contagem de commits ou porcentagem. Checkpoint parcial é permitido, conclusão fictícia não.
+
+## 3. Checklist transversal obrigatório (marcar N/A com motivo quando não afetado; não reexecutar investigação concluída sem regressão)
+### Arte, escala e composição
+- 100% da arte visual definitiva PixelLab, procedência por asset/job/arquivo/uso/estado; auditar recortes, fallback e sprites herdados. Código para física, composição, texto funcional e efeitos não legitima placeholders ilustrativos.
+- Padrão visual pretendido Stardew Valley ou superior, identidade própria e sem copiar assets. Validar cena completa antes de gerar em série: arquitetura legível, perspectiva oblíqua, paleta, materiais, luz, sombra, contornos, densidade, diversidade orgânica, transições e estações. Não medir beleza por arquivos PNG.
+- Régua canônica godot/design/escala_ativos_m15.json: 20,6 px/m, protagonista 36 px, canvas/pivôs/footprints consistentes. Nenhuma mudança de escala para disfarçar baixa qualidade.
+- Personagem-base preservado. Customização: comparar base/neutro/variantes; proteger rosto, traços, contornos, olhos, alpha, sombras, máscaras, passo inteiro de tecido, pivôs e offsets em direções/frames; sem franjas, tremor, recortes, blur. Testar preview, gameplay, save/reload, caminhada de oito quadros e demais clipes reais; validar tamanho nativo junto a móveis, portas, árvores e fauna. Usar checklist detalhado da M18 e IV-20.
+
+### Física, arquitetura, água e território
+- Todas as construções e bases sólidas de árvores/props: geometria real, pivô de pé, colisão, ordenação Y/oclusão coerentes; não confundir copa/volume visual com pegada física. Testes varridos em todos os lados/cantos, corrida/diagonal e negativos. Não confundir transparência com colisão.
+- Porta e portal: passagem válida pelo vão, estado interior/exterior com histerese, restauração válida no save; corredores livres, mobiliário funcional, paredes e cutaway legíveis. Testar entradas e saídas reais em todos os edifícios e reformas. Nenhum prédio sem acesso; fachada sem interior deve ser declarada.
+- Solo, relevo, habitats, água, ponte e trilhas compartilham atlas e planta; verificar costuras, margens, profundidade, correnteza, travessia seca na ponte, nado e retorno à terra, cercas e entulho funcional. Não poluir com objetos repetidos.
+
+### Experiência, simulação e Android
+- Testar fluxo de primeiro dia, criação, movimento/ação, plantar/regar/colher, descanso, recursos, animais, serviços/compra/venda, clima, save/reload. Preservar conselhos facultativos e consequências causais; autonomia regional persistente fora da câmera, sem inventar sistemas não implementados.
+- Revisar legibilidade de HUD, controles táteis em paisagem, áudio, narrativa, NPCs e economia; priorizar gargalos reais da experiência. Não adicionar telas ou sistemas sem uso jogável.
+- Medir boot, FPS/frame time, memória, travessia, retorno ao app quando disponível; manter carregamento por etapas e LOD. CI Linux, emulador e S23 são validações distintas. Não apagar saves. Teste físico e beleza só aprovados com evidência humana.
+
+## 4. Orçamento e continuidade
+Conciliar saldo/API/ledger e limites por fase/categoria antes de chamadas pagas; reserva 300 protegida; saldo não é autorização. Não burlar guard nem liberar lote adicional implicitamente. Reutilizar arte aprovada e validar piloto antes de lote; registrar falhas pagas e rejeições. Consertar código sem gastar créditos quando a causa for composição.
+Atualizar checkpoint, GDD, Obsidian, painel e skills relevantes com resultado real. Distinguir aberto, reproduzido, implementado, testado, aprovado, bloqueado; não elevar nota só por relatório. O agente implementador documenta e testa; o revisor verifica independentemente a evidência disponível, sem alegar acesso ao ambiente privado do outro. Em toda retomada, consultar versão publicada mais recente e este gate, sem pedir confirmação de regras permanentes.
+
+## 5. Contrato mínimo da entrega
+Tabela compacta: ID | defeito/requisito | reprodução | causa | commit | teste positivo/negativo | evidência | estado | pendência. Acrescentar APK/run/hash verificável, desempenho/ambiente medido, mudanças reais por departamento, orçamento e aprovação física/visual separadas. Usar a mesma lista cumulativa, não criar relatórios repetidos.
+Referência inicial: Ilha_Viva_Obsidian/docs/AUDITORIA_PENTE_FINO_CP68.md e adendo de customização de MISSAO_M18_RECONSTRUCAO_VISUAL_E_PLAYTEST.md (planejamento). A auditoria é fotografia histórica; conferir estado atual e não presumir que hipóteses ainda valem. Esta skill é procedimento, não prova de que os defeitos foram corrigidos.
