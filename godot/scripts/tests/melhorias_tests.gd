@@ -175,6 +175,12 @@ func _init() -> void:
 	var pressed: StyleBoxFlat=button.get_theme_stylebox("pressed")
 	check(pressed.bg_color!=off.bg_color and pressed.border_width_bottom!=off.border_width_bottom,"botao pressionado muda cor e relevo")
 	button.free()
+	# PF-31: estado visual e estoque correspondem ao alvo escolhido.
+	check(CS.plot_caption({"kind":"empty"},"carrot",2.0)=="Canteiro livre • Cenoura: 2 mudas","canteiro livre mostra estoque da muda selecionada")
+	check(CS.plot_caption({"kind":"empty"},"tomato",0.0).contains("0 mudas"),"falta de mudas visível antes da ação")
+	check(CS.plot_caption({"kind":"ready","crop":"bean"},"",0.0).contains("Pronto para colher"),"colheita pronta explicitada")
+	check(CS.plot_caption({"kind":"frozen","crop":"lettuce"},"",0.0).contains("degelo"),"estado congelado tem aviso")
+	check(CS.plot_caption({"kind":"growing","crop":"tomato","progress":0.37},"",0.0).contains("37%"),"progresso real do cultivo")
 	print("M18_MELHORIAS ",JSON.stringify({"failures":failures.size(),"capacidade":Campaign.capacity_kg(c),"galinhas_max":Campaign.max_hens(c)}))
 	if failures.is_empty():
 		print("M18_MELHORIAS_OK")
