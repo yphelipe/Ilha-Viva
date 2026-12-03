@@ -81,6 +81,8 @@ var rain: CPUParticles2D
 var nodes_by_eco: Dictionary = {}
 var message_time: float = 0.0
 var selected_plot: int = -1
+var discovery_t: float=0.0
+const RuralProgress=preload("res://scripts/sim/progress.gd")
 var autosave_day: int = -1
 var touch: Control
 var hud_labels: Array=[]
@@ -1167,6 +1169,7 @@ func _process(delta: float) -> void:
 	if not smoke and not _capture_mode() and not title_open:
 		_step_residents(delta)
 		_visitors_tick(delta)
+		_discover_landmarks(delta)
 		auto_cut_t-=delta
 		if auto_cut_t<=0.0:
 			auto_cut_t=4.0
@@ -1181,6 +1184,20 @@ func _process(delta: float) -> void:
 		message_time-=delta
 		if message_time<=0:
 			message.text=""
+
+func _discover_landmarks(delta: float) -> void:
+	discovery_t-=delta
+	if discovery_t>0.0:
+		return
+	discovery_t=0.4
+	if hero==null or camps==null or _world_input_blocked():
+		return
+	var events: Array=RuralProgress.discover(sim.state,hero.position,active_room=="")
+	if events.is_empty():
+		return
+	for e in events:
+		sim.state.journal.append("D%d %s" % [sim.day(),e])
+	_say(" | ".join(events))
 
 func _on_new_day(events: Array) -> void:
 	_refresh_world_visuals(false)
@@ -1879,7 +1896,8 @@ func _update_hud() -> void:
 			_hud_panel_for(hl)
 	var cal=sim.calendar()
 	var w: Dictionary=cal.weather
-	var place: String=rooms[active_room].label if not active_room.is_empty() else "Vale do Amieiro"
+	var region_names: Array=["Vale do Amieiro","Povoado e Lagoa","Campos Baixos","Mata Alta"]
+	var place: String=rooms[active_room].label if not active_room.is_empty() else str(region_names[clampi(Atlas.region_of(hero.position)-1,0,3)])
 	var sky0: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
 	var prev0: String=Previsao.linha_hud(sim.state)
 	status.text="%s • %02d %s, ano %d\n%s • %02d:%02d • %.0f °C • %s" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min,sim.air_temp(),sky0]
