@@ -159,10 +159,9 @@ jobs:
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/atlas.log"
           timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/reimplantacao_tests.gd 2>&1 | tee "$RUNNER_TEMP/reimplantacao.log"
           grep -q M17_REIMPLANTACAO_OK "$RUNNER_TEMP/reimplantacao.log"
-      - name: Testes de previsão do tempo (M17 IV-19)
-        run: |
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/previsao_tests.gd 2>&1 | tee "$RUNNER_TEMP/previsao.log"
           grep -q M17_PREVISAO_OK "$RUNNER_TEMP/previsao.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/previsao.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/reimplantacao.log"
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/fauna_regional_tests.gd 2>&1 | tee "$RUNNER_TEMP/fauna_regional.log"
           grep -q M15_FAUNA_REGIONAL_OK "$RUNNER_TEMP/fauna_regional.log"
