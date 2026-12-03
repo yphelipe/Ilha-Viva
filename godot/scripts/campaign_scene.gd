@@ -133,6 +133,7 @@ func _apply_state_sprite(id: String,path: String) -> void:
 		vale.actors.add_child(sp)
 		closed.append(sp)
 	_muro_da_arte(id,closed)
+	vale.oclusao_n=-1
 
 ## M18: o pé físico da fachada segue a arte. Uma poligonal no pé de cada coluna opaca (menos a folga da porta) vira colisão sólida: transparência/fade nunca substitui colisão.
 const MURO_RECUO: float=3.0
@@ -301,12 +302,22 @@ func _dress(tex_name: String,pos: Vector2) -> Node2D:
 	return n
 
 # ------------------------------------------------------------------ contextual actions
+## Escolhe o canteiro mais próximo, não o primeiro na ordem do JSON.
+## Empates usam o índice menor para não depender da ordem de serialização do save.
+static func nearest_plot(garden: Dictionary,p: Vector2,radius: float=34.0) -> int:
+	var best: int=-1
+	var best_d: float=radius*radius
+	for k in garden:
+		var pt: Array=garden[k]
+		var d: float=p.distance_squared_to(Vector2(pt[0],pt[1]+6))
+		var idx: int=int(k)
+		if d<best_d or (best>=0 and is_equal_approx(d,best_d) and idx<best):
+			best=idx
+			best_d=d
+	return best
+
 func _near_plot() -> int:
-	for k in vale.data.garden:
-		var pt: Array=vale.data.garden[k]
-		if vale.hero.position.distance_to(Vector2(pt[0],pt[1]+6))<34:
-			return int(k)
-	return -1
+	return nearest_plot(vale.data.garden,vale.hero.position)
 
 func actions_here() -> Array:
 	var out: Array=[]
