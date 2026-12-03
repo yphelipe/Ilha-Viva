@@ -1,5 +1,8 @@
 # Ilha Viva | YNOVIQ Studios
 
+## Gate permanente obrigatório | Pente-fino de qualidade (03/12/2026)
+Por decisão expressa do usuário, toda retomada, implementação, auditoria e entrega deve aplicar `.agents/skills/pente-fino-qualidade-ilha-viva/SKILL.md` sem esperar novo pedido, inclusive comandos curtos de continuidade. Claude Code tem entrada em `.claude/skills/pente-fino-qualidade-ilha-viva/SKILL.md`. Reproduzir, corrigir causa, comprovar regressão, validar cena/aparelho e reportar evidências. Nunca declarar conclusão sem prova; manter pendências cumulativas. Esta regra vale para todos os agentes, complementa IV vigentes e skills existentes. Integrar seletivamente na branch ativa preservando versões mais recentes destes arquivos.
+
 ## INSTRUÇÕES VIGENTES CP-37 (prevalecem sobre histórico)
 **Vigência CP-37 | Godot M05 implementado; CI do M04 verde (run 46661034918).** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável. M05: marcha sem deslizamento (rig procedural com IK, fase por distância, vistas E/W/S/N, 6 espécies), ecologia sustentável (biomassa zero em ~701 dias explicada e corrigida; fenologia, decomposição, mastro, frutos, sementes, regeneração, capacidade de suporte, fronteiras ecológicas separadas de manejo), 65 sprites procedurais de cenário, lanternas e sombras. Relatório [[GODOT_M05_RELATORIO]]. Arte e cardeal sem revisão humana; Android físico pendente.
 Pipeline local equivalente ao CI: `tools/m05_local_pipeline.sh` (importação, testes de paridade/ecologia/marcha, smoke, capturas, vídeos, APK). Próximo marco: M06 do [[ROTEIRO_MESTRE_GODOT]].
