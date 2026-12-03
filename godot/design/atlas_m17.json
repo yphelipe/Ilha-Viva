@@ -2121,12 +2121,12 @@
     "campo": 0.5153,
     "agua": 0.0399,
     "mata": 0.0927,
-    "pasto": 0.0621,
+    "pasto": 0.0614,
     "lavoura": 0.0138,
     "varzea": 0.033,
     "pomar": 0.0239,
-    "estrada": 0.084,
-    "quintal": 0.0894,
+    "estrada": 0.083,
+    "quintal": 0.0911,
     "horta": 0.0461
    },
    "habitats": {
@@ -18741,5 +18741,5 @@
    "r4_cabana": 1.96
   }
  },
- "hash_camadas": "905a5f1e87e944a9"
+ "hash_camadas": "8d7f282f7241e1da"
 }

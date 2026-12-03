@@ -54,9 +54,9 @@
   "pasto": {
    "nome": "Pasto natural e clareira leste",
    "rect": [
-    1320,
-    220,
-    1500,
+    1440,
+    200,
+    1536,
     440
    ],
    "funcao": "pastagem natural, flores silvestres, observação de fauna",
@@ -92,8 +92,8 @@
    "rect": [
     1182,
     262,
-    1316,
-    404
+    1436,
+    440
    ],
    "funcao": "criar aves junto ao celeiro, com acesso próprio pelo pasto",
    "vegetacao": "capim ralo; sem arbustos nem pedras",
@@ -110,8 +110,8 @@
    "y": 334
   },
   "deposito": {
-   "x": 990,
-   "y": 262
+   "x": 1346,
+   "y": 412
   },
   "celeiro_porta": {
    "x": 1050,
@@ -253,10 +253,10 @@
    "nota": "carga junto à porta do celeiro"
   },
   "tool_rack": {
-   "zona": "patio",
+   "zona": "galinheiro_quintal",
    "perto": [
-    1000,
-    272
+    1398,
+    404
    ],
    "nota": "ferramentas junto ao depósito"
   },
@@ -325,5 +325,5 @@
   ]
  },
  "sobreposicoes_toleradas": [],
- "atlas": "905a5f1e87e944a9"
+ "atlas": "8d7f282f7241e1da"
 }

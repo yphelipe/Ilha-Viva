@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1572.0,
- "balance_verified_at": "2026-12-03T04:04:51.325444+00:00",
+ "balance_verified": 1571.0,
+ "balance_verified_at": "2026-12-03T09:14:29.746742+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -7144,6 +7144,26 @@
    ],
    "actual": 1.0,
    "balance_after": 1571.0
+  },
+  {
+   "id": "m17_solo_solo_humus_c",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "M17 solo solo_humus_c: forest floor, mix of dark brown leaf litter, patches of green moss, sm",
+   "balance_before": 1571.0,
+   "created": "2026-12-03T09:14:29.746742+00:00",
+   "job_id": "63e3324a-ed3b-4696-b82e-9d5fdcb27322",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1570.0
   }
  ],
  "lot2_authorized": true,

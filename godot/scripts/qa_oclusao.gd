@@ -134,6 +134,7 @@ static func _oclusores(world: Node2D,p: Vector2) -> Array:
 					out.append({"y":snappedf(n.position.y,0.1),"base":snappedf(r.end.y,0.1),"tex":tp.get_file()})
 	return out.slice(0,4)
 
+static var CENTROS_VISAO: Array=[]
 ## Vista geral da propriedade (zoom 1,0, 3 centros) para planejamento e antes/depois: -- --campaign --visaogeral --capture-dir=<dir>
 static func visao_geral(world: Node2D,folder: String,prefixo: String="geral") -> bool:
 	DirAccess.make_dir_recursive_absolute(folder)
@@ -144,7 +145,7 @@ static func visao_geral(world: Node2D,folder: String,prefixo: String="geral") ->
 	var z0: Vector2=cam.zoom
 	cam.zoom=Vector2(1.0,1.0)
 	var k: int=0
-	for c in [Vector2(780,330),Vector2(1180,330),Vector2(1000,560)]:
+	for c in (CENTROS_VISAO if CENTROS_VISAO.size()>0 else [Vector2(780,330),Vector2(1180,330),Vector2(1000,560)]):
 		Capture._place(world,c)
 		for i in range(6):
 			await world.get_tree().process_frame

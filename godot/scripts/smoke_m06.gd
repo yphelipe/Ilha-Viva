@@ -118,6 +118,24 @@ static func acesso_checks(w) -> String:
 						return "decoração %s dentro de corredor de acesso em %s" % [it.kind,str(it.node.position.round())]
 	return ""
 
+## M18: colisões físicas reais (sem depender de fade/transparência): árvores, decoração sólida, props, fachada seguindo a arte e entrada só pelo portal.
+static func colisao_checks(w) -> String:
+	var Q=preload("res://scripts/qa_colisoes.gd")
+	var r: Dictionary=Q.auditar(w)
+	if not r.falhas.is_empty():
+		return "peça sólida atravessável (%d de %d): %s" % [r.falhas.size(),r.n,str(r.falhas.slice(0,5))]
+	for id in w.interior:
+		var lay: Dictionary=w.interior[id]
+		var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+		var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+		var e: Dictionary=Q.entradas(w,id,da,db)
+		if not e.ok:
+			return "%s: entrada fora do portal (%d células, ex.: %s)" % [id,int(e.get("n_ilegais",0)),str(e.get("ilegais",[]))]
+		var f: Dictionary=Q.fachada_base(w,id,da,db)
+		if not f.falhas.is_empty():
+			return "%s: fachada atravessável (%d colunas, ex.: %s)" % [id,f.falhas.size(),str(f.falhas.slice(0,3))]
+	return ""
+
 ## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,
 ## pieces inside the floor, sleeping never leaves the hero stuck. Returns "" when everything holds.
 static func interior_checks(w) -> String:
@@ -381,6 +399,10 @@ static func run(w) -> void:
 	var derr: String=door_checks(w)
 	if derr!="":
 		fail(w,45,"portas: "+derr)
+		return
+	var colerr: String=colisao_checks(w)
+	if colerr!="":
+		fail(w,47,"colisão: "+colerr)
 		return
 	var aerr: String=acesso_checks(w)
 	if aerr!="":

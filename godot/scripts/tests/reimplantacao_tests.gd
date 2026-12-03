@@ -31,6 +31,14 @@ func _init() -> void:
 	for other in ["casa","celeiro","deposito"]:
 		if polys.has(other):
 			check(_poly_overlap(polys.galinheiro,polys[other])==0.0,"galinheiro não toca %s" % other)
+	for other in ["casa","celeiro","galinheiro"]:
+		check(_poly_overlap(polys.deposito,polys[other])==0.0,"depósito não toca %s" % other)
+	# M18: a arte do celeiro (retângulo 236x220) não cobre mais o depósito; pegada do depósito fora do retângulo da arte do celeiro e da casa
+	var arte_celeiro: Rect2=Rect2(952.5,147.0,236.0,220.0)
+	var arte_casa: Rect2=Rect2(693.0,171.0,212.0,204.0)
+	for p in polys.deposito:
+		check(not arte_celeiro.has_point(p) and not arte_casa.has_point(p),"pegada do depósito fora da arte de celeiro/casa (%s)" % str(p))
+	check(data.has("reimplantacao_m18") and float(data.reimplantacao_m18.delta[0])==Reimp.DELTA_DEP.x and float(data.reimplantacao_m18.delta[1])==Reimp.DELTA_DEP.y,"depósito reimplantado com o mesmo delta da migração M18")
 	check(data.has("reimplantacao_m17") and float(data.reimplantacao_m17.delta[0])==Reimp.DELTA.x and float(data.reimplantacao_m17.delta[1])==Reimp.DELTA.y,"dados reimplantados com o mesmo delta da migração")
 	var minx: float=1e9
 	for p in polys.galinheiro:
@@ -89,6 +97,12 @@ func _init() -> void:
 				reach[nb]=true
 				open.append(nb)
 	check(reach.has("deposito") and reach.has("casa_porta") and reach.has("venda"),"do galinheiro chega-se ao depósito, à casa e ao povoado pelo grafo")
+	# M18: migração v2 -> v3 (depósito): animal na pegada antiga é levado ao quintal novo; animal fora dela não é tocado; idempotente
+	var st3: Dictionary={"farm":{"campaign":{"layout_v":2,"coop":{"x":1245.0,"y":325.0}}},"fauna":{"animals":[{"id":1,"x":985.0,"y":225.0,"home":[985.0,225.0]},{"id":2,"x":700.0,"y":500.0,"home":[700.0,500.0]}]}}
+	check(Reimp.migrate(st3),"migração v2->v3 aplicada")
+	check(absf(float(st3.fauna.animals[0].x)-(985.0+Reimp.DELTA_DEP.x))<0.01 and float(st3.fauna.animals[1].x)==700.0,"só o animal da pegada antiga do depósito foi movido")
+	check(int(st3.farm.campaign.layout_v)==Reimp.LAYOUT_V and st3.farm.campaign.layout_backup.dep_movidos==[1],"layout_v=3 e registro dos movidos")
+	check(not Reimp.migrate(st3),"migração idempotente")
 	print("M17_REIMPLANTACAO ",JSON.stringify({"falhas":failures.size()}))
 	if failures.is_empty():
 		print("M17_REIMPLANTACAO_OK")

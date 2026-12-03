@@ -159,6 +159,10 @@ func _scatter() -> void:
 			if kind in ["tuft","flower"]:
 				node.z_index=0
 			items.append({"node":node,"kind":kind,"v":v,"r":_h(idx,5)})
+			if kind=="rock":
+				_solid_base(node,0.7,6.0)
+			elif kind=="bush":
+				_solid_base(node,0.6,6.0)
 			got+=1
 		placed[kind]=got
 
@@ -253,6 +257,7 @@ func _creek() -> void:
 				sp0.position.x=-(float(sp0.texture.get_width())-float(man.sprites[nm].anchor[0]))
 			items.append({"node":node,"kind":"margem","id":fid,"v":0})
 			if fid in MARGEM_FIXAS:
+				_solid_base(node,0.8,5.0)
 				rocks+=1
 			else:
 				reeds+=1
@@ -291,7 +296,7 @@ const EXTRAS=[
 	["macieira",Vector2(1195,545),true],["macieira",Vector2(1262,505),true],["nogueira",Vector2(1190,255),true],["arvore_morta",Vector2(1330,640),true],
 	["amoreira",Vector2(640,560),false],["amoreira",Vector2(1010,250),false],["arbusto_baga",Vector2(1255,470),false],["arbusto_baga",Vector2(585,310),false],
 	["capim_alto",Vector2(1040,520),false],["capim_alto",Vector2(1130,610),false],["capim_alto",Vector2(1210,330),false],["capim_alto",Vector2(740,610),false],
-	["capim_ralo",Vector2(910,520),false],["capim_ralo",Vector2(840,590),false],["raizes",Vector2(1180,262),false],["abrigo_pasto",Vector2(1425,372),true],["poco_pedra",Vector2(950,425),true],
+	["capim_ralo",Vector2(910,520),false],["capim_ralo",Vector2(840,590),false],["raizes",Vector2(1180,262),false],["abrigo_pasto",Vector2(1462,300),true],["poco_pedra",Vector2(950,425),true],
 ]
 func _extras_m15() -> void:
 	var made: int=0
@@ -306,6 +311,8 @@ func _extras_m15() -> void:
 			placed["skipped_x_"+id]=int(placed.get("skipped_x_"+id,0))+1
 			continue
 		var node=_sprite(vale.actors,nm,p.round())
+		if not tall and (id=="amoreira" or id=="arbusto_baga"):
+			_solid_base(node,0.6,6.0)
 		if tall:
 			var bw: float=10.0
 			if id=="pedra_grande":
@@ -431,6 +438,22 @@ func _spot(want: Vector2,margin: float) -> Vector2:
 				return p
 	return Vector2.INF
 
+## M18: colisão física das peças sólidas de decoração (pedra, arbusto, galho, pedras de margem) num único StaticBody2D compartilhado (um corpo, N formas): barato no boot e sem peça atravessável.
+var corpo_solidos: StaticBody2D
+func _solid_base(node: Node2D,fator: float=0.7,fundo: float=6.0) -> void:
+	if corpo_solidos==null:
+		corpo_solidos=StaticBody2D.new()
+		corpo_solidos.name="SolidosDecor"
+		vale.add_child(corpo_solidos)
+	var sp: Sprite2D=node.get_child(0)
+	var w: float=maxf(6.0,float(sp.texture.get_width())*fator)
+	var cs: CollisionShape2D=CollisionShape2D.new()
+	var rect: RectangleShape2D=RectangleShape2D.new()
+	rect.size=Vector2(w,fundo)
+	cs.shape=rect
+	cs.position=node.position+Vector2(0,-fundo*0.5)
+	corpo_solidos.add_child(cs)
+
 func _solid_box(center: Vector2,size: Vector2) -> void:
 	vale._box(center,size)
 
@@ -452,6 +475,8 @@ func _objects() -> void:
 			placed["skipped_"+s[0]]=1
 			continue
 		var node=_sprite(vale.actors,s[0],p.round())
+		if s[0]=="log":
+			_solid_base(node,0.85,6.0)
 		if s[2]!=Vector2.ZERO:
 			_solid_box(p+Vector2(0,-s[2].y/2.0),s[2])
 		match s[0]:

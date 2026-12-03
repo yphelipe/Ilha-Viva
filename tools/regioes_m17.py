@@ -99,7 +99,7 @@ def soil_grade(img, region, atlas, L, season):
     a[..., :3] = np.clip(out, 0, 1)
     return Image.fromarray((a * 255).astype(np.uint8), "RGBA")
 
-SOIL_TS = {6: "solo_pedregal", 2: "solo_varzea_b", 7: "solo_humus_b", 1: "solo_silte"}     # unidade de solo do atlas -> tileset PixelLab (grama -> solo)
+SOIL_TS = {6: "solo_pedregal", 2: "solo_varzea_b", 7: "solo_humus_c", 1: "solo_silte"}     # unidade de solo do atlas -> tileset PixelLab (grama -> solo)
 
 def soil_overlay_factory(region, atlas, L):
     """Sobrepõe, em tiles Wang PixelLab de 16 px, os solos que o atlas distingue (pedregoso, várzea, húmus de mata, silte aluvial) onde dominam e longe de caminho/água.
@@ -117,9 +117,10 @@ def soil_overlay_factory(region, atlas, L):
         a = np.asarray(im).astype(np.float32)
         return (a - a.min()) / max(float(a.max() - a.min()), 1e-3)
     # cada solo só ocupa parte da sua área (ruído de baixa frequência): manchas orgânicas e barras de silte intermitentes, sem faixas paralelas contínuas nem placas chapadas
-    NOISE_THR = {6: 0.40, 2: 0.60, 7: 0.0, 1: 0.58}   # M18: várzea em manchas menores (limiar mais alto, sigma menor), não faixas contínuas
-    noise = {k: noise_field({1: 18.0, 2: 11.0}.get(k, 26.0)) for k in sets}
+    NOISE_THR = {6: 0.40, 2: 0.60, 7: 0.42, 1: 0.58}   # M18: várzea em manchas menores (limiar mais alto, sigma menor), não faixas contínuas
+    noise = {k: noise_field({1: 18.0, 2: 11.0, 7: 15.0}.get(k, 26.0)) for k in sets}
     lowf_global = noise_field(7.0)
+    lowf_mid_global = noise_field(3.5)
     _cache = {}
     def sem_base(tile, ts):
         """Torna transparentes os pixels do tile que têm a cor da grama-base do tileset: o tile deixa de trazer um retângulo de grama própria (mais escura que o chão aprovado) e só pinta o solo."""
@@ -167,12 +168,21 @@ def soil_overlay_factory(region, atlas, L):
         cur_px = np.array(res)
         chg = np.any(cur_px != base_px, axis=-1)
         lowf = lowf_global
+        lowf_mid = lowf_mid_global
         yy0, xx0 = np.mgrid[0:h, 0:wd]
         hs0 = (((xx0 // 2) * 2654435761) ^ ((yy0 // 2) * 40503) ^ (region * 977)) & 0xFFFF
-        gain = 0.88 + 0.26 * lowf
-        gain = np.where(chg & ((hs0 % 11) == 0), gain * 0.80, gain)
-        gain = np.where(chg & ((hs0 % 13) == 1), gain * 1.22, gain)
+        gain = 0.80 + 0.40 * lowf
+        gain = np.where(chg & ((hs0 % 11) == 0), gain * 0.78, gain)
+        gain = np.where(chg & ((hs0 % 13) == 1), gain * 1.28, gain)
         cur_px[..., :3] = np.where(chg[..., None], np.clip(cur_px[..., :3].astype(np.float32) * gain[..., None], 0, 255).astype(np.uint8), cur_px[..., :3])
+        # manchas de musgo (verde-oliva) e serapilheira (marrom claro) em blocos de 2 px dentro do solo pintado: nenhuma placa de cor única
+        escuro = (cur_px[..., 0] < 135) & (cur_px[..., 0].astype(np.int32) >= cur_px[..., 1].astype(np.int32) - 4)      # só onde o pixel é solo escuro (nunca em trilha de areia ou grama)
+        moss = chg & escuro & (lowf_mid > 0.64)
+        litter = chg & escuro & ((hs0 % 17) < 2)
+        px3 = cur_px[..., :3].astype(np.float32)
+        px3 = np.where(moss[..., None], px3 * 0.55 + np.array([74, 96, 46], np.float32) * 0.45, px3)
+        px3 = np.where(litter[..., None], px3 * 0.6 + np.array([146, 108, 66], np.float32) * 0.4, px3)
+        cur_px[..., :3] = px3.clip(0, 255).astype(np.uint8)
         res = Image.fromarray(cur_px, "RGBA")
         # pedregal: seixos e lascas em blocos de 2 px (determinísticos) dentro da área do solo, para quebrar a placa de tile liso
         px = np.array(res)
@@ -272,7 +282,10 @@ def grafo(atlas):
     # M17-B: galinheiro reimplantado no pasto leste (tools/reimplantacao_m17.py); depósito passa a ligar-se ao cruzamento (trilha original)
     nodes["galinheiro"] = [1226, 334]
     edges = [e for e in edges if "galinheiro" not in e]
-    add_edge("r1", "galinheiro"); add_edge("r2b", "galinheiro"); add_edge("cruz", "deposito")
+    add_edge("r1", "galinheiro"); add_edge("r2b", "galinheiro")
+    nodes["deposito"] = [1352, 410]                                # M18: depósito reimplantado ao norte da estrada leste (tools/reimplantacao_m17.py, DELTA_DEP)
+    edges = [e for e in edges if "deposito" not in e or "galinheiro" in e]
+    add_edge("r1", "deposito")
     def dens(pts, step=64.0):
         out = [pts[0]]
         for a, b in zip(pts, pts[1:]):
@@ -356,6 +369,11 @@ def atualiza_layout(atlas):
     for nid in ("r3_sede_pasto", "r3_pedregal", "r3_vau", "r4_cabana", "r4_mirante", "r4_ribeirao_vau", "v_serra_norte"):
         n = [q for q in atlas["nos"] if q["id"] == nid][0]
         D[nid] = {"x": n["x"], "y": n["y"]}
+    D["deposito"] = {"x": 1346, "y": 412}                           # M18: porta do depósito reimplantado
+    lay["objetos_por_funcao"]["tool_rack"]["perto"] = [1398, 404]
+    lay["objetos_por_funcao"]["tool_rack"]["zona"] = "galinheiro_quintal"
+    lay["zonas"]["galinheiro_quintal"]["rect"] = [1182, 262, 1436, 440]     # M18: quintal de serviço leste (galinheiro + depósito)
+    lay["zonas"]["pasto"]["rect"] = [1440, 200, 1536, 440]
     lay["atlas"] = atlas["hash_camadas"]
     p.write_text(json.dumps(lay, indent=1, ensure_ascii=False))
 

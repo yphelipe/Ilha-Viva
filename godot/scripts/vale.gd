@@ -2077,9 +2077,29 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--antesdepois" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_antes_depois.gd").run(self,folder)
+	elif "--colisoes" in OS.get_cmdline_user_args():
+		var rr: Dictionary=preload("res://scripts/qa_colisoes.gd").auditar(self)
+		var hist: Dictionary={}
+		for f in rr.falhas:
+			var kk: String=str(f).split("@")[0]
+			hist[kk]=int(hist.get(kk,0))+1
+		print("M18_COLISOES n=",rr.n," falhas=",rr.falhas.size()," ",hist)
+		for rid in ["casa","celeiro","galinheiro","deposito"]:
+			if interior.has(rid):
+				var da: Vector2=Vector2(interior[rid].door.a[0],interior[rid].door.a[1])
+				var db: Vector2=Vector2(interior[rid].door.b[0],interior[rid].door.b[1])
+				print("M18_ENTRADA ",rid," ",preload("res://scripts/qa_colisoes.gd").entradas(self,rid,da,db))
+				var fb: Dictionary=preload("res://scripts/qa_colisoes.gd").fachada_base(self,rid,da,db)
+				print("M18_FACHADA ",rid," n=",fb.n," falhas=",fb.falhas.size()," ",fb.falhas.slice(0,8))
+		ok=true
 	elif "--terreno" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_terreno.gd").run(self,folder)
 	elif "--visaogeral" in OS.get_cmdline_user_args():
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--centros="):
+				for pr in a.trim_prefix("--centros=").split(";"):
+					var xy=pr.split(",")
+					preload("res://scripts/qa_oclusao.gd").CENTROS_VISAO.append(Vector2(float(xy[0]),float(xy[1])))
 		ok=await preload("res://scripts/qa_oclusao.gd").visao_geral(self,folder)
 	elif "--oclusao" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_oclusao.gd").run(self,folder)

@@ -132,6 +132,45 @@ func _apply_state_sprite(id: String,path: String) -> void:
 		sp.modulate=col
 		vale.actors.add_child(sp)
 		closed.append(sp)
+	_muro_da_arte(id,closed)
+
+## M18: o pé físico da fachada segue a arte. Uma poligonal no pé de cada coluna opaca (menos a folga da porta) vira colisão sólida: transparência/fade nunca substitui colisão.
+const MURO_RECUO: float=3.0
+const MURO_FOLGA_PORTA: float=20.0
+var muros: Dictionary={}
+func _muro_da_arte(id: String,strips: Array) -> void:
+	if muros.has(id) and is_instance_valid(muros[id]):
+		muros[id].queue_free()
+	var body: StaticBody2D=StaticBody2D.new()
+	body.name="MuroArte_%s" % id
+	var pa: Vector2=Vector2.INF
+	var pb: Vector2=Vector2.INF
+	if vale.interior.has(id):
+		pa=Vector2(vale.interior[id].door.a[0],vale.interior[id].door.a[1])
+		pb=Vector2(vale.interior[id].door.b[0],vale.interior[id].door.b[1])
+	var prev: Vector2=Vector2.INF
+	for sp in strips:
+		var p: Vector2=Vector2(sp.position.x,sp.position.y-1.0-MURO_RECUO)
+		var livre: bool=pa!=Vector2.INF and Geometry2D.get_closest_point_to_segment(p,pa,pb).distance_to(p)<=MURO_FOLGA_PORTA
+		if livre:
+			prev=Vector2.INF
+			continue
+		var cs0: CollisionShape2D=CollisionShape2D.new()
+		var seg0: SegmentShape2D=SegmentShape2D.new()
+		seg0.a=p+Vector2(-1.5,0)
+		seg0.b=p+Vector2(1.5,0)
+		cs0.shape=seg0
+		body.add_child(cs0)
+		if prev!=Vector2.INF and absf(p.x-prev.x)<=4.5 and absf(p.y-prev.y)<=40.0:
+			var cs: CollisionShape2D=CollisionShape2D.new()
+			var seg: SegmentShape2D=SegmentShape2D.new()
+			seg.a=prev
+			seg.b=p
+			cs.shape=seg
+			body.add_child(cs)
+		prev=p
+	vale.add_child(body)
+	muros[id]=body
 
 ## The coop's old nest (part of the original furniture sprite) is replaced by the PixelLab nest with eggs, anchored at the nest object's position.
 func _swap_nest() -> void:
