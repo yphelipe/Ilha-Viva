@@ -41,3 +41,10 @@ Atualizar checkpoint, GDD, Obsidian, painel e skills relevantes com resultado re
 ## 5. Contrato mínimo da entrega
 Tabela compacta: ID | defeito/requisito | reprodução | causa | commit | teste positivo/negativo | evidência | estado | pendência. Acrescentar APK/run/hash verificável, desempenho/ambiente medido, mudanças reais por departamento, orçamento e aprovação física/visual separadas. Usar a mesma lista cumulativa, não criar relatórios repetidos.
 Referência inicial: Ilha_Viva_Obsidian/docs/AUDITORIA_PENTE_FINO_CP68.md e adendo de customização de MISSAO_M18_RECONSTRUCAO_VISUAL_E_PLAYTEST.md (planejamento). A auditoria é fotografia histórica; conferir estado atual e não presumir que hipóteses ainda valem. Esta skill é procedimento, não prova de que os defeitos foram corrigidos.
+
+## Aprendizados comprovados (M18, referências Stardew)
+- **Métrica antes de afirmar defeito.** O primeiro critério de "móvel solto" contava só a parede de fundo e inventou defeitos; só depois de contar todas as arestas e fileiras contínuas sobraram os defeitos reais (banco de ordenha). Corrigir a métrica e documentar o falso positivo antes de mexer na arte.
+- **Critério novo que reprova o próprio ajuste é sinal bom.** Aprofundar salas fez a cobertura de mobília cair abaixo de 15%; o teste obrigou a mobiliar em vez de aceitar sala vazia.
+- **Conferir a cena real depois de cada correção visual.** Ganho de luminância por multiplicação em material arroxeado deu piso malva (invisível nos números de std/luminância); só a captura mostrou. Métrica numérica não substitui olhar a captura, nem o contrário.
+- **Asset regenerado exige `godot --headless --import` antes da captura**, senão a cena mostra "Texture ausente" e a evidência é inválida.
+- Verificadores de dados (python, sem Godot) com autoteste positivo+negativo entram no CI barato; fixtures negativas provam que o critério reprova.

@@ -48,7 +48,7 @@ jobs:
           python-version: '3.12'
       - name: Preparar arte e mapa original
         run: |
-          python -m pip install pillow numpy playwright
+          python -m pip install pillow numpy shapely playwright
           python -m playwright install --with-deps chromium
           python tools/import_campo20_godot.py
           python tools/reimplantacao_m17.py
@@ -149,6 +149,10 @@ jobs:
           grep -q M14_HISTORIA_OK "$RUNNER_TEMP/historia.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/historia.log"
           python3 tools/escala_m15.py audit --strict
+          python3 tools/qa_interior_criterios.py --selftest
+          python3 tools/qa_interior_criterios.py --check
+          python3 tools/qa_piso_ruido.py --selftest
+          python3 tools/qa_piso_ruido.py --check
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/escala_ativos_tests.gd 2>&1 | tee "$RUNNER_TEMP/escala_ativos.log"
           grep -q M15_ESCALA_OK "$RUNNER_TEMP/escala_ativos.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/escala_ativos.log"

@@ -1,15 +1,27 @@
 # Referências visuais | Stardew Valley (somente estudo)
-Material © ConcernedApe. Coletado em 03/12/2026 por `tools/referencias_stardew.py` (manifesto com URL, bytes e SHA-256 em `manifesto.json`) a pedido do usuário, **apenas como régua mínima de qualidade** (escala, perspectiva, legibilidade, composição, organização do espaço, materiais, densidade). **Não copiar, não integrar ao jogo, não redistribuir.** A pasta fica fora de `godot/`: não é importada pelo Godot nem entra no APK.
+Material © ConcernedApe. Coletado em 03/12/2026 por `tools/referencias_stardew.py` (base) e `tools/referencias_stardew_ext.py` (expansão), via curl; `manifesto.json` registra URL, bytes, SHA-256 e finalidade de cada item. **Apenas régua mínima de qualidade** (escala, perspectiva, legibilidade, composição, organização do espaço, materiais, densidade). **Não copiar, não integrar ao jogo, não redistribuir.** A pasta fica fora de `godot/`: o Godot não importa e o APK não inclui.
 
-| Pasta | Fonte | Itens | O que serve para estudar |
-|---|---|---:|---|
-| `oficial_presskit/` | stardewvalley.net/press (imprensa oficial) | 8 | cena completa de fazenda dia/entardecer, densidade, luz, leitura do terreno |
-| `construcoes_externas/` | wiki (stardewvalleywiki.com) | 17 | casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, poço, lagoa |
-| `interiores_casa/` | wiki | 15 | casa em 3 estágios e variações de planta: parede de corte, piso, cama, mesa, lareira |
-| `interiores_comercio_servico/` | wiki | 11 | ferreiro, clínica, loja geral, taverna, rancho: balcão, prateleiras, circulação |
-| `interiores_galpao_celeiro/` | wiki | 7 | celeiro/galinheiro/galpão por dentro: baias, cocho, feno, piso |
-| `mobilia_e_decoracao/` | wiki | 70 | camas, mesas, cadeiras, estantes, lareiras, tapetes, luminárias |
-| `terreno_e_caminhos/` | wiki | 22 | trilhas, pisos, cercas, mapas de fazenda |
+**Total: 466 itens, 21.7 MB, 14 categorias.**
 
-Atenção: algumas imagens do wiki estão ampliadas 3x (ex.: casa nível 1 = 432 px = 144 x 3). Medidas em tiles usam 16 px por tile sobre o arquivo como está; a análise declara quando isso importa.
-A análise está em `Ilha_Viva_Obsidian/docs/ANALISE_REFERENCIAS_STARDEW_M18.md`.
+| Pasta | Fonte e conteúdo | Itens | Tamanho | Serve para |
+|---|---|---:|---:|---|
+| `personagens_npcs/` | wiki: retratos/expressões de NPC (128 px) | 120 | 0.2 MB | personagem, rosto, NPC |
+| `mobilia_e_decoracao/` | wiki: camas, mesas, cadeiras, estantes, tapetes | 70 | 0.1 MB | móveis, decoração |
+| `arvores_vegetacao/` | wiki: árvores por estágio/estação, plantas, flores | 60 | 0.1 MB | vegetação, ambiente |
+| `construcoes_cabanas_e_lojas/` | wiki: cabanas, lojas, estufa, ferreiro | 44 | 1.2 MB | arquitetura, fachadas |
+| `animais_e_pets/` | wiki: galinhas, vaca, gatos, cães | 30 | 0.1 MB | fauna, animação |
+| `personagem_roupas_chapeus/` | wiki: chapéus, laços, máscaras (≈18 px) | 28 | 0.0 MB | personagem, customização |
+| `terreno_e_caminhos/` | wiki: trilhas, pisos, cercas, mapas | 22 | 1.5 MB | terreno, caminhos, cercas, composição |
+| `ui_hud_menus/` | wiki: calendário, energia, inventário, ícones de status | 21 | 0.1 MB | UI, legibilidade |
+| `construcoes_externas/` | wiki: casa 3 estágios, celeiro, galinheiro, galpão, estábulo | 17 | 0.1 MB | arquitetura, fachadas, composição |
+| `interiores_casa/` | wiki: casa em estágios e plantas | 15 | 0.7 MB | interiores, móveis, composição espacial |
+| `iluminacao_clima_estacoes_animacoes/` | wiki: clima, estações, animações (gif) | 13 | 0.1 MB | clima, estações, animação |
+| `interiores_comercio_servico/` | wiki: ferreiro, clínica, loja, taverna, rancho | 11 | 1.1 MB | interiores, composição espacial |
+| `oficial_presskit/` | stardewvalley.net/presskit (imprensa oficial) | 8 | 15.8 MB | composição, ambiente, UI, luz |
+| `interiores_galpao_celeiro/` | wiki: celeiro/galinheiro/galpão por dentro | 7 | 0.6 MB | interiores, arquitetura rural |
+
+## Notas de uso
+- Algumas imagens do wiki estão ampliadas 3x (ex.: casa nível 1 = 432 px = 144 x 3) e várias são composições com entorno; medidas em tiles têm incerteza declarada (±15%) nas análises.
+- **Lacunas declaradas:** não há folhas de caminhada em 4 direções do protagonista nem das animações de ação em fonte oficial; só retratos, ícones, itens e gifs de clima. Isso limita a comparação de animação a observação, não a medida.
+- Análises derivadas: `Ilha_Viva_Obsidian/docs/ANALISE_REFERENCIAS_STARDEW_M18.md` (primeira rodada), `ANALISE_COMPARATIVA_POR_DEPARTAMENTO_M18.md` (por frente) e `CHECKLIST_PRODUCAO_REVISAO_M18.md` (critérios de produção/revisão).
+- Reproduzir: `python3 tools/referencias_stardew.py && python3 tools/referencias_stardew_ext.py` (exige acesso aos hosts do wiki e do presskit).

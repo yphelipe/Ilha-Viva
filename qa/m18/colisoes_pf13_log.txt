@@ -1,0 +1,27 @@
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+M18_COLISOES n=510 falhas=0 {  }
+M18_ENTRADA casa { "ok": true, "dentro": 499, "livres": 499, "frac": 1.0, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA casa n=49 falhas=0 []
+M18_PERIMETRO casa raios=396 livres=0 []
+M18_ENTRADA celeiro { "ok": true, "dentro": 660, "livres": 695, "frac": 0.95, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA celeiro n=62 falhas=0 []
+M18_PERIMETRO celeiro raios=429 livres=0 []
+M18_ENTRADA galinheiro { "ok": true, "dentro": 59, "livres": 60, "frac": 0.98, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA galinheiro n=12 falhas=0 []
+M18_PERIMETRO galinheiro raios=150 livres=0 []
+M18_ENTRADA deposito { "ok": true, "dentro": 57, "livres": 62, "frac": 0.92, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA deposito n=16 falhas=0 []
+M18_PERIMETRO deposito raios=165 livres=0 []
+M18_ENTRADA venda_helena { "ok": true, "dentro": 1153, "livres": 1153, "frac": 1.0, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA venda_helena n=0 falhas=0 []
+M18_PERIMETRO venda_helena raios=450 livres=0 []
+M18_ENTRADA oficina_tobias { "ok": true, "dentro": 987, "livres": 987, "frac": 1.0, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA oficina_tobias n=0 falhas=0 []
+M18_PERIMETRO oficina_tobias raios=420 livres=0 []
+M18_ENTRADA consultorio_clara { "ok": true, "dentro": 1124, "livres": 1124, "frac": 1.0, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA consultorio_clara n=0 falhas=0 []
+M18_PERIMETRO consultorio_clara raios=459 livres=0 []
+M18_ENTRADA mercado_comunitario { "ok": true, "dentro": 951, "livres": 951, "frac": 1.0, "porta_ok": true, "ilegais": [], "n_ilegais": 0 }
+M18_FACHADA mercado_comunitario n=0 falhas=0 []
+M18_PERIMETRO mercado_comunitario raios=420 livres=0 []
+M18_SOBREPOSICOES n=368 falhas=0 []

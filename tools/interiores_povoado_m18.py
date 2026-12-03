@@ -25,24 +25,49 @@ def _tex(nome):
 
 
 def piso(nome, x0, y0, x1, y1):
-    """Piso de tábuas horizontais: a textura de parede PixelLab girada 90 graus, ladrilhada com espelhamento alternado, variação por tábua e sombra junto às paredes."""
+    """Piso de tabuas longas (M18, regua SDV: piso plano e de baixo contraste, o objeto sempre se destaca). Cor-base = mediana da textura PixelLab do mesmo material (sem
+    inventar paleta); o veio da textura entra COMPRIMIDO (30%) para dar vida sem blocos escuros; variacao fraca por tabua; emenda escura + realce de 1 px entre tabuas;
+    junta de topo escalonada a cada ~44 px. Sombra junto as paredes como antes. Medido por tools/qa_piso_ruido.py (std, pixels escuros, contraste local)."""
     tex, _, _ = _tex(nome)
     tex = tex.rotate(90)
     tw, th = tex.size
     tp = tex.load()
+    pts = [tp[x, y] for x in range(tw) for y in range(th) if tp[x, y][3] > 200]
+    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+    pts.sort(key=lum)
+    base = pts[len(pts) // 2]
+    ml = max(1.0, lum(base))
+    if ml * 0.86 < 85.0 and nome != "casa":
+        # material escuro: multiplicar manteria o matiz arroxeado (visto em cena); ancora 70% na madeira aprovada da casa (mediana) e 30% na propria cor
+        t2, _, _ = _tex("casa")
+        t2 = t2.rotate(90)
+        p2 = sorted([t2.getpixel((x, y)) for x in range(t2.width) for y in range(t2.height) if t2.getpixel((x, y))[3] > 200], key=lum)
+        ref = p2[len(p2) // 2]
+        base = tuple(int(0.7 * ref[i] + 0.3 * base[i]) for i in range(3)) + (255,)
+        ml = max(1.0, lum(base))
+    # piso de meio-tom (regua SDV: o objeto se destaca do piso): material escuro (celeiro) sobe ate luminancia media ~105; claro nao muda
+    ganho = min(2.6, max(1.0, 105.0 / (ml * 0.86)))
     w, h = int(x1 - x0), int(y1 - y0)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     px = img.load()
     for y in range(h):
-        ty = y % th
         tabua = y // 8
-        var = 0.92 + 0.10 * (((tabua * 2654435761) >> 7) % 100) / 100.0
+        var = 0.96 + 0.08 * (((tabua * 2654435761) >> 7) % 100) / 100.0
         for x in range(w):
             seg, off = divmod(x + 13 * tabua, tw)
             if seg % 2:
                 off = tw - 1 - off
-            c = tp[off, ty]
-            px[x, y] = _shade((c[0], c[1], c[2], 255), 0.80 * var)
+            c = tp[off, y % th]
+            f = 1.0 + (lum(c) / ml - 1.0) * 0.30
+            f = max(0.88, min(1.10, f)) * var
+            k = f * 0.86 * ganho
+            if y % 8 == 0:
+                k *= 0.80
+            elif y % 8 == 1:
+                k *= 1.05
+            if (x + 44 * (tabua % 3) + 17 * tabua) % 88 == 0:
+                k *= 0.84
+            px[x, y] = _shade((base[0], base[1], base[2], 255), k)
     for y in range(h):
         for x in range(w):
             k = 1.0

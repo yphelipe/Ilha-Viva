@@ -106,3 +106,8 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 
 ## Regra contínua IV-20 (personagens)
 Refino de personagem nunca altera a régua: gerar no canvas de `ESC.canvas_for`, nunca ampliar; conferir altura do protagonista (36 px) contra porta, móvel, árvore e animal numa captura de cena real; comparar antes/depois na mesma câmera; consistência entre frames e direções antes de integrar; serrilhado/deformação = rejeitar e arquivar. Sem aprovação humana, registrar apenas "validado em cena".
+
+## Critérios de interior e piso (M18, comprovados)
+- Sala habitável: profundidade ≥ 90 px (2,5 alturas de herói), cobertura de mobília 15–40%, ≥ 90% do piso alcançável da porta, peças na parede ou em fileira contínua (centro só mesa+cadeira, balcão, maca, banco, carroça, tapete). Verificação: `tools/qa_interior_criterios.py`.
+- Piso: tábuas longas derivadas da **cor mediana** da textura do mesmo material (veio comprimido a 30%), nunca a textura de parede girada crua (27% de pixels escuros medidos); luminância média ≥ 85; material escuro ancora o matiz na madeira aprovada da casa. Verificação: `tools/qa_piso_ruido.py`.
+- Fonte dos layouts do povoado: `godot/design/interiores_povoado_m18.json` (metros) → `tools/interiores_sets.py`; `godot/data/` é gerado e ignorado pelo git.

@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "decisao": "M18 P0b: interiores funcionais do povoado. Planta FRONTAL (vista de cima inclinada, a mesma dos prédios do povoado): piso retangular atrás da fachada, porta na parede da frente, coordenadas em metros (s para leste a partir da parede oeste; t para o norte a partir da parede da frente). Mobília = arte PixelLab existente + 4 peças novas (balcão, forja, maca, caixas de mercado). Estações = onde cada morador fica no trabalho e em casa.",
+ "decisao": "M18 P0b: interiores funcionais do povoado. Planta FRONTAL (vista de cima inclinada, a mesma dos prédios do povoado): piso retangular atrás da fachada, porta na parede da frente, coordenadas em metros (s para leste a partir da parede oeste; t para o norte a partir da parede da frente). Mobília = arte PixelLab existente + 4 peças novas (balcão, forja, maca, caixas de mercado). Estações = onde cada morador fica no trabalho e em casa. | M18 (referencias SDV): profundidade 5,4 m -> 8,0 m (1,9 -> 2,9 alturas de heroi; a casa inicial do SDV tem ~2,5): fileira de fundo encostada na nova parede (+2,6 m), fileira do meio +1,3 m, frente (cama, bau, mesa) mantida.",
  "px_por_metro_x": 20.6,
  "px_por_metro_y": 13.0,
- "profundidade_m": 5.4,
+ "profundidade_m": 8.0,
  "altura_parede_px": 54,
  "salas": {
   "venda_helena": {
@@ -18,7 +18,7 @@
    "estacoes": {
     "trabalho": [
      3.55,
-     3.7
+     5.0
     ],
     "casa": [
      5.5,
@@ -35,7 +35,7 @@
      "tipo": "armazenamento",
      "arte": "prateleira_v1.png",
      "s": 0.25,
-     "t": 4.75,
+     "t": 7.35,
      "w": 0.9,
      "d": 0.55,
      "ancora_y": 0.7,
@@ -46,7 +46,7 @@
      "tipo": "armazenamento",
      "arte": "barris_sacas_v1.png",
      "s": 1.3,
-     "t": 4.65,
+     "t": 7.25,
      "w": 1.1,
      "d": 0.7,
      "ancora_y": 0.7,
@@ -57,7 +57,7 @@
      "tipo": "armazenamento",
      "arte": "prateleira_v1.png",
      "s": 2.6,
-     "t": 4.75,
+     "t": 7.35,
      "w": 0.9,
      "d": 0.55,
      "ancora_y": 0.7,
@@ -68,7 +68,7 @@
      "tipo": "venda",
      "arte": "../m18/povoado/caixas_mercado_v1.png",
      "s": 4.5,
-     "t": 4.6,
+     "t": 7.2,
      "w": 1.4,
      "d": 0.75,
      "ancora_y": 0.7,
@@ -80,7 +80,7 @@
      "tipo": "armazenamento",
      "arte": "prateleira_v1.png",
      "s": 6.0,
-     "t": 4.75,
+     "t": 7.35,
      "w": 0.9,
      "d": 0.55,
      "ancora_y": 0.7,
@@ -91,7 +91,7 @@
      "tipo": "balcao",
      "arte": "../m18/povoado/balcao_venda_v1.png",
      "s": 0.4,
-     "t": 2.6,
+     "t": 3.9,
      "w": 2.3,
      "d": 0.9,
      "ancora_y": 0.7,
@@ -138,7 +138,7 @@
      "tipo": "guarda_roupa",
      "arte": "../m15/interior/guarda_roupa_v1.png",
      "s": 5.9,
-     "t": 3.0,
+     "t": 4.3,
      "w": 1.1,
      "d": 0.55,
      "ancora_y": 0.7,
@@ -155,6 +155,17 @@
      "ancora_y": 0.7,
      "escala_id": "tapete",
      "chao": true
+    },
+    {
+     "id": "bau_b",
+     "tipo": "bau",
+     "arte": "chest_v1.png",
+     "s": 3.6,
+     "t": 7.4,
+     "w": 0.8,
+     "d": 0.55,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
     }
    ]
   },
@@ -170,7 +181,7 @@
    "estacoes": {
     "trabalho": [
      3.15,
-     3.3
+     4.6
     ],
     "casa": [
      4.4,
@@ -187,7 +198,7 @@
      "tipo": "forja",
      "arte": "../m18/povoado/forja_bigorna_v1.png",
      "s": 0.25,
-     "t": 4.3,
+     "t": 6.9,
      "w": 2.1,
      "d": 1.0,
      "ancora_y": 0.7,
@@ -199,7 +210,7 @@
      "tipo": "oficina",
      "arte": "bancada_v1.png",
      "s": 2.45,
-     "t": 4.55,
+     "t": 7.15,
      "w": 1.6,
      "d": 0.8,
      "ancora_y": 0.7,
@@ -210,7 +221,7 @@
      "tipo": "rack",
      "arte": "../m15/equip/rack_ferramentas_v1.png",
      "s": 4.7,
-     "t": 4.85,
+     "t": 7.45,
      "w": 1.1,
      "d": 0.5,
      "ancora_y": 0.7,
@@ -221,7 +232,7 @@
      "tipo": "armazenamento",
      "arte": "barris_sacas_v1.png",
      "s": 5.2,
-     "t": 2.9,
+     "t": 4.2,
      "w": 1.0,
      "d": 0.8,
      "ancora_y": 0.7,
@@ -232,7 +243,7 @@
      "tipo": "lenha",
      "arte": "../m15/equip/lenha_pilha_v1.png",
      "s": 0.2,
-     "t": 2.5,
+     "t": 3.8,
      "w": 1.0,
      "d": 0.5,
      "ancora_y": 0.7,
@@ -299,7 +310,7 @@
    "estacoes": {
     "trabalho": [
      3.65,
-     3.4
+     4.7
     ],
     "casa": [
      5.5,
@@ -316,7 +327,7 @@
      "tipo": "maca",
      "arte": "../m18/povoado/maca_consulta_v1.png",
      "s": 0.4,
-     "t": 3.5,
+     "t": 4.8,
      "w": 2.2,
      "d": 1.4,
      "ancora_y": 0.7,
@@ -328,7 +339,7 @@
      "tipo": "estante",
      "arte": "../m15/interior/estante_livros_v1.png",
      "s": 4.5,
-     "t": 4.95,
+     "t": 7.55,
      "w": 1.0,
      "d": 0.4,
      "ancora_y": 0.7,
@@ -339,7 +350,7 @@
      "tipo": "armario",
      "arte": "../m15/interior/armario_louca_v1.png",
      "s": 5.6,
-     "t": 4.85,
+     "t": 7.45,
      "w": 0.9,
      "d": 0.5,
      "ancora_y": 0.7,
@@ -350,7 +361,7 @@
      "tipo": "mesa",
      "arte": "table_v1.png",
      "s": 5.0,
-     "t": 2.9,
+     "t": 4.2,
      "w": 1.5,
      "d": 1.1,
      "ancora_y": 0.7,
@@ -361,7 +372,7 @@
      "tipo": "cadeira",
      "arte": "../m15/interior/cadeira_v1.png",
      "s": 4.35,
-     "t": 3.2,
+     "t": 4.5,
      "w": 0.45,
      "d": 0.45,
      "ancora_y": 0.7,
@@ -413,6 +424,39 @@
      "ancora_y": 0.7,
      "escala_id": "tapete",
      "chao": true
+    },
+    {
+     "id": "estante_livros_b",
+     "tipo": "estante",
+     "arte": "../m15/interior/estante_livros_v1.png",
+     "s": 3.4,
+     "t": 7.55,
+     "w": 1.0,
+     "d": 0.4,
+     "ancora_y": 0.7,
+     "escala_id": "estante_livros"
+    },
+    {
+     "id": "armario_louca_b",
+     "tipo": "armario",
+     "arte": "../m15/interior/armario_louca_v1.png",
+     "s": 2.3,
+     "t": 7.45,
+     "w": 0.9,
+     "d": 0.5,
+     "ancora_y": 0.7,
+     "escala_id": "armario_louca"
+    },
+    {
+     "id": "banco_espera_b",
+     "tipo": "banco",
+     "arte": "../m15/interior/banco_sala_v1.png",
+     "s": 0.3,
+     "t": 2.7,
+     "w": 1.4,
+     "d": 0.5,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
     }
    ]
   },
@@ -436,7 +480,7 @@
      "tipo": "venda",
      "arte": "../m18/povoado/caixas_mercado_v1.png",
      "s": 0.3,
-     "t": 4.4,
+     "t": 7.0,
      "w": 1.4,
      "d": 0.75,
      "ancora_y": 0.7,
@@ -447,7 +491,7 @@
      "tipo": "venda",
      "arte": "../m18/povoado/caixas_mercado_v1.png",
      "s": 1.9,
-     "t": 4.5,
+     "t": 7.1,
      "w": 1.4,
      "d": 0.75,
      "ancora_y": 0.7,
@@ -459,7 +503,7 @@
      "tipo": "balcao",
      "arte": "../m18/povoado/balcao_venda_v1.png",
      "s": 4.1,
-     "t": 3.2,
+     "t": 4.5,
      "w": 2.0,
      "d": 0.9,
      "ancora_y": 0.7,
@@ -471,7 +515,7 @@
      "tipo": "armazenamento",
      "arte": "barris_sacas_v1.png",
      "s": 0.3,
-     "t": 2.8,
+     "t": 4.1,
      "w": 1.1,
      "d": 0.8,
      "ancora_y": 0.7,
@@ -493,7 +537,7 @@
      "tipo": "feno",
      "arte": "../m15/equip/fardo_feno_v1.png",
      "s": 4.6,
-     "t": 4.75,
+     "t": 7.35,
      "w": 1.0,
      "d": 0.6,
      "ancora_y": 0.7,
@@ -503,10 +547,43 @@
      "id": "banco_balde",
      "tipo": "utensilio",
      "arte": "banco_balde_v1.png",
-     "s": 5.2,
+     "s": 5.7,
      "t": 1.4,
      "w": 0.6,
      "d": 0.6,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "barris_b",
+     "tipo": "armazenamento",
+     "arte": "barris_sacas_v1.png",
+     "s": 3.45,
+     "t": 7.1,
+     "w": 1.1,
+     "d": 0.8,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "prateleira_m",
+     "tipo": "armazenamento",
+     "arte": "prateleira_v1.png",
+     "s": 5.4,
+     "t": 3.0,
+     "w": 0.9,
+     "d": 0.55,
+     "ancora_y": 0.7,
+     "auto_escala": 0.8
+    },
+    {
+     "id": "bau_m",
+     "tipo": "bau",
+     "arte": "chest_v1.png",
+     "s": 5.5,
+     "t": 6.0,
+     "w": 0.8,
+     "d": 0.55,
      "ancora_y": 0.7,
      "auto_escala": 0.8
     }

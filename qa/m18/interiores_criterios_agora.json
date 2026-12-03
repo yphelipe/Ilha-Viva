@@ -1,0 +1,98 @@
+[
+ {
+  "sala": "casa",
+  "prof_px": 103,
+  "piso_px2": 9764,
+  "itens": 13,
+  "tipos": 12,
+  "cobertura": 0.31,
+  "alcancavel": 0.999,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ },
+ {
+  "sala": "celeiro",
+  "prof_px": 113,
+  "piso_px2": 11912,
+  "itens": 8,
+  "tipos": 7,
+  "cobertura": 0.281,
+  "alcancavel": 0.952,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ },
+ {
+  "sala": "galinheiro",
+  "prof_px": 39,
+  "piso_px2": 1659,
+  "itens": 2,
+  "tipos": 1,
+  "cobertura": 0.299,
+  "alcancavel": 1.0,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ },
+ {
+  "sala": "deposito",
+  "prof_px": 43,
+  "piso_px2": 2006,
+  "itens": 4,
+  "tipos": 3,
+  "cobertura": 0.331,
+  "alcancavel": 0.938,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ },
+ {
+  "sala": "venda_helena",
+  "prof_px": 104,
+  "piso_px2": 15184,
+  "itens": 11,
+  "tipos": 7,
+  "cobertura": 0.158,
+  "alcancavel": 0.998,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ },
+ {
+  "sala": "oficina_tobias",
+  "prof_px": 104,
+  "piso_px2": 13520,
+  "itens": 9,
+  "tipos": 9,
+  "cobertura": 0.182,
+  "alcancavel": 1.0,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ },
+ {
+  "sala": "consultorio_clara",
+  "prof_px": 104,
+  "piso_px2": 15600,
+  "itens": 11,
+  "tipos": 8,
+  "cobertura": 0.174,
+  "alcancavel": 1.0,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ },
+ {
+  "sala": "mercado_comunitario",
+  "prof_px": 104,
+  "piso_px2": 13520,
+  "itens": 10,
+  "tipos": 7,
+  "cobertura": 0.185,
+  "alcancavel": 1.0,
+  "encostada": 1.0,
+  "soltas": "-",
+  "cadeira_sem_mesa": "-"
+ }
+]

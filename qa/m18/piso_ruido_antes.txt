@@ -1,0 +1,5 @@
+piso|std|escuros|borda
+consultorio_clara|40.8|0.271|11.0
+mercado_comunitario|20.7|0.124|6.7
+oficina_tobias|20.7|0.124|6.7
+venda_helena|40.8|0.269|11.0

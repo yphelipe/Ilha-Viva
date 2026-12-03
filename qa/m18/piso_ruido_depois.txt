@@ -1,0 +1,6 @@
+piso|lum|std|escuros|borda
+consultorio_clara|113|14.0|0.000|2.4
+mercado_comunitario|93|11.2|0.000|2.4
+oficina_tobias|93|11.2|0.000|2.4
+venda_helena|113|14.0|0.000|2.4
+M18_PISO_RUIDO_OK
