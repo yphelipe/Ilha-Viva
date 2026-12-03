@@ -49,7 +49,7 @@ Uso: **antes de gerar** (produção) e **antes de integrar** (revisão). Cada cr
 
 ## Interface
 - [V] Moldura de 2 tons quente, miolo opaco ou ≥ 80% opaco; ícone grande e simples.
-- [A, a criar] Contraste de texto do HUD ≥ 4,5:1 medido nas capturas.
+- [A] Contraste de texto do HUD ≥ 4,5:1 (`tools/qa_hud_contraste.py captura.png`; medido 12,5:1).
 - [V] Alvos de toque ≥ 48 px no S23 (confirmar no aparelho; sem S23 = pendente).
 
 ## Terreno e composição
@@ -70,7 +70,7 @@ Uso: **antes de gerar** (produção) e **antes de integrar** (revisão). Cada cr
 | 1 | Salas rasas + piso ruidoso/escuro no povoado | interiores_casa, interiores_comercio_servico | 0 crédito | **feito (PF-13/14)** |
 | 2 | Rosto/cabelo do protagonista (olho 4 funções, cabelo 3 tons) | personagens_npcs, personagem_roupas_chapeus | gate 1 (60/80 cr. restantes) | aberto, precisa de aprovação do uso de crédito por frente |
 | 3 | 4 corpos sem arte própria (M1, M3, F1, F3) | personagem_roupas_chapeus | gate 2 | aberto |
-| 4 | Contraste do HUD e moldura quente | ui_hud_menus | 0 crédito (código) | aberto, próximo |
+| 4 | Moldura quente e tamanho do texto do HUD (contraste já passa: 12,5:1) | ui_hud_menus | 0 crédito (código) | aberto |
 | 5 | Sombra de copa com matiz deslocado; árvore destoante | arvores_vegetacao | gate 2/3 | aberto |
 | 6 | Silhueta da fauna (molde + 4 cores) | animais_e_pets | gate 2 | aberto |
 | 7 | Porta animada + som | construcoes_* | 0 crédito (código/áudio) | aberto (PF-04) |

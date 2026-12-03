@@ -45,10 +45,10 @@ Convenções: herói da Ilha Viva = 36 px (1,75 m, 20,6 px/m); tile do SDV = 16 
 | | |
 |---|---|
 | **SDV faz bem** | moldura de **2 tons de dourado** com miolo de papel quente opaco; ícones **grandes e simples**, número com contorno escuro (legível sobre qualquer fundo); inventário em grade regular, o item selecionado destacado por moldura; calendário e relógio sempre no mesmo canto. |
-| **Ilha Viva pior** | (visual) HUD superior esquerdo em painel verde-escuro translúcido com 3 linhas de texto pequeno + botão duplicado de dica; controles Android existem e foram simplificados (L3-B). Contraste do texto não foi medido. |
+| **Ilha Viva pior** | (visual) HUD superior esquerdo em painel verde-escuro translúcido com 3 linhas de texto pequeno + botão duplicado de dica; controles Android existem e foram simplificados (L3-B). **Medido** (`tools/qa_hud_contraste.py`, captura real): contraste do texto = **12,5:1** (mínimo 4,5:1), então a legibilidade por contraste NÃO é o defeito; sobram tamanho do texto (3 linhas pequenas) e moldura sem a identidade quente do SDV (leitura visual). |
 | **Replicar** | contorno escuro no texto, moldura quente de 2 tons. |
 | **Superar** | modo paisagem com joystick e botão contextual (já existe). |
-| **Estado** | aberto (não mexido nesta rodada); medir contraste WCAG do HUD é a próxima verificação barata. |
+| **Estado** | contraste testado (passa); tamanho do texto e moldura: aberto, não mexido nesta rodada. |
 
 ## 6. Animais e animação
 | | |

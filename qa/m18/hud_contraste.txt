@@ -1,0 +1,1 @@
+M18_HUD_CONTRASTE 12.58:1 (min 4.5)
