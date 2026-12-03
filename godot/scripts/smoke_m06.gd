@@ -109,6 +109,13 @@ static func acesso_checks(w) -> String:
 					fila.append(nx)
 		if not alvo_ok:
 			return "%s: porta sem rota livre até uma trilha (%d células exploradas)" % [id,visto.size()]
+	# corredores reservados porta→trilha: sem pedra, arbusto, samambaia ou objeto dentro
+	if w.decor!=null:
+		for it in w.decor.items:
+			if it.kind in ["rock","bush","fern"]:
+				for poly in w.decor.corredores:
+					if Geometry2D.is_point_in_polygon(it.node.position,poly):
+						return "decoração %s dentro de corredor de acesso em %s" % [it.kind,str(it.node.position.round())]
 	return ""
 
 ## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,

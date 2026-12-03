@@ -15,6 +15,7 @@ var shadows: Array=[]
 var placed: Dictionary={}
 var ground_img: Image
 var no_go: Array=[]
+var corredores: Array=[]          # M18: faixas porta→trilha reservadas
 var solids: Array=[]
 var cistern_node: Node2D
 var bucket_node: Node2D
@@ -92,6 +93,7 @@ func setup(v) -> void:
 		var grown=Geometry2D.offset_polygon(pts,7.0)
 		if not grown.is_empty():
 			no_go.append(grown[0])
+	_corredores_de_acesso()
 	_make_shadow_tex()
 	_scatter()
 	_creek()
@@ -101,6 +103,25 @@ func setup(v) -> void:
 	_cerca_viva_m16()
 	_lights()
 	_tree_shadows()
+
+## M18: faixa reservada porta → trilha. Nenhum objeto, pedra, arbusto ou entulho nasce diante de uma porta (largura 44 px, profundidade 76 px, para fora do cômodo).
+func _corredores_de_acesso() -> void:
+	if not ("interior" in vale) or typeof(vale.interior)!=TYPE_DICTIONARY:
+		return
+	for id in vale.interior:
+		var lay: Dictionary=vale.interior[id]
+		if not lay.has("door") or not lay.has("floor"):
+			continue
+		var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+		var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+		var mid: Vector2=(da+db)*0.5
+		var fl: Array=lay.floor
+		var fora: Vector2=-(Vector2(fl[3][0],fl[3][1])-Vector2(fl[0][0],fl[0][1])).normalized()
+		var lado: Vector2=(db-da).normalized()
+		var meia: float=maxf(22.0,da.distance_to(db)*0.5+6.0)
+		var poly: PackedVector2Array=PackedVector2Array([mid-lado*meia,mid+lado*meia,mid+lado*meia+fora*76.0,mid-lado*meia+fora*76.0])
+		no_go.append(poly)
+		corredores.append(poly)
 
 func _h(i: int,k: int) -> float:
 	return Climate.hash01(SEED,i,100+k)
