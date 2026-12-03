@@ -27,6 +27,20 @@ static func preset_ids() -> Array:
 		out.append(p.id)
 	return out
 
+## Preset oferecido como opção final só se o corpo dele tem arte própria (sem substituto): o fallback de corpo-base parecia opção funcional e era o mesmo corpo com outras cores (feedback do usuário, PF-09).
+static func preset_disponivel(id: String) -> bool:
+	for p in catalog().presets:
+		if str(p.id)==id:
+			var b: Dictionary=_find(catalog().corpos,str(p.corpo))
+			return not b.is_empty() and b.get("arte")!=null
+	return false
+
+static func preset_rotulo(id: String) -> String:
+	for p in catalog().presets:
+		if str(p.id)==id:
+			return str(p.get("rotulo",id))
+	return id
+
 static func conjunto(id: String) -> Dictionary:
 	var c: Dictionary=_find(catalog().get("conjuntos",[]),id)
 	return c

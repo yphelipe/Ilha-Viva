@@ -268,6 +268,17 @@ func _init() -> void:
 									opaque_c+=1
 					check(opaque_b-opaque_c<=tex2.get_width()*tex2.get_height()+40,"estilo %s %s: limpeza removeu corpo demais (%d -> %d)" % [e.id,f.id,opaque_b,opaque_c])
 	notes_hat["cabelos"]=hair_notes
+	# PF-09: opção de corpo oferecida ao jogador só com arte própria; sem arte = indisponível (positivo e negativo)
+	var oferecidos: int=0
+	for pid in Appearance.preset_ids():
+		if Appearance.preset_disponivel(str(pid)):
+			oferecidos+=1
+			check(not Appearance.art_body(Appearance.from_preset(str(pid))).fallback,"preset %s oferecido não pode depender de corpo substituto" % pid)
+		else:
+			check(Appearance.art_body(Appearance.from_preset(str(pid))).fallback,"preset %s indisponível tem que ser mesmo um corpo sem arte" % pid)
+	check(oferecidos>=2 and Appearance.preset_disponivel("M2") and Appearance.preset_disponivel("F2"),"pelo menos os dois corpos com arte (M2, F2) estão disponíveis (%d)" % oferecidos)
+	check(not Appearance.preset_disponivel("M1") and not Appearance.preset_disponivel("F3") and not Appearance.preset_disponivel("inexistente"),"NEGATIVO: M1, F3 (corpo sem arte) e id inexistente NÃO são opções finais")
+	notes_hat["presets_oferecidos"]=oferecidos
 	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"chapeus":notes_hat,"presets":Appearance.preset_ids(),"corpos_com_arte":1,"corpos_pendentes":5}))
 	if failures.is_empty():
 		print("M06_APPEARANCE_OK")

@@ -448,12 +448,12 @@ func _look() -> void:
 	var ab: Dictionary=Appearance.art_body(draft)
 	_label("Criador de personagem (só visual: não muda habilidades, atributos nem preços). "+Appearance.describe(draft))
 	if ab.fallback:
-		_label("Corpo %s ainda sem arte: o jogo usa o corpo-base do mesmo sexo como substituto reversível." % ab.pending)
+		_label("Este corpo (%s) ainda não tem arte própria; o jogo usa o corpo-base como substituto reversível. Escolha um modelo com arte." % ab.pending)
 	var prev=HBoxContainer.new()
 	for tex in vale.preview_textures(draft):
 		var tr=TextureRect.new()
 		tr.texture=tex
-		tr.custom_minimum_size=Vector2(96,96)
+		tr.custom_minimum_size=Vector2(144,144)
 		tr.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
@@ -464,8 +464,10 @@ func _look() -> void:
 	row.custom_minimum_size=Vector2(580,0)
 	for pid in Appearance.preset_ids():
 		var b=Button.new()
-		b.text=str(pid)
-		b.custom_minimum_size=Vector2(56,30)
+		var disp: bool=Appearance.preset_disponivel(str(pid))
+		b.text=Appearance.preset_rotulo(str(pid)).replace("Modelo ","")+("" if disp else " [sem arte]")
+		b.custom_minimum_size=Vector2(150,30)
+		b.disabled=not disp          # corpo sem arte própria não é opção final
 		b.focus_mode=Control.FOCUS_NONE
 		var pp: String=pid
 		b.pressed.connect(func():

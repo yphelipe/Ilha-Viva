@@ -1,0 +1,1209 @@
+{
+ "aviso": "Material (c) ConcernedApe. Coletado SOMENTE como referencia interna de qualidade (analise de escala, perspectiva, legibilidade, composicao). Nao copiar, nao integrar ao jogo/APK, nao redistribuir. Pasta fora de godot/.",
+ "fontes": {
+  "oficial": "https://www.stardewvalley.net/press",
+  "wiki": "https://stardewvalleywiki.com"
+ },
+ "itens": [
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/Multiplayer_Horses.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/Multiplayer_Horses.png",
+   "bytes": 474883,
+   "sha256": "b533f9ffda70af49c4bd94ef17fd68256034bec4ea727f629593e9dbefd8937d",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/Multiplayer_Screenshot2.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/Multiplayer_Screenshot2.png",
+   "bytes": 533277,
+   "sha256": "b34cd47bb2e8fde6cb886154ad4027a63e222f0e29d17bd4d2fbf68d8caf9ab7",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/Mutiplayer_Screenshot1.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/Mutiplayer_Screenshot1.png",
+   "bytes": 1771738,
+   "sha256": "de3a9599b8099a98e3d9c55772dd8d10590927e054aab66473030549c524ca6b",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/NightMarket.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/NightMarket.png",
+   "bytes": 1041078,
+   "sha256": "254c8cbf750ee524edf2ef78809f729772ab1e7744767121c4e771865146c317",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/SDV_iPad_01.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/SDV_iPad_01.png",
+   "bytes": 7504842,
+   "sha256": "ff85682a416f35352b6ab780ca1d533af1a84e28045e9295183a72a0fc554d31",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/SDV_iPhone_08.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/SDV_iPhone_08.png",
+   "bytes": 3624628,
+   "sha256": "dd74bb516c88d7a8214f07bf65542f694b093e39e57fd69f8117e6cf83244a37",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/farm_day_1920x1080.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/farm_day_1920x1080.png",
+   "bytes": 251544,
+   "sha256": "66462484a9f2a721872e187e100bec54e92c5ca74ddb69a499114ec54aa218ec",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "oficial_presskit",
+   "arquivo": "oficial_presskit/farm_evening_1920x1080.png",
+   "url": "https://www.stardewvalley.net/presskit/Stardew%20Valley/images/farm_evening_1920x1080.png",
+   "bytes": 565489,
+   "sha256": "7f10276f5cb0ebbbc36a5133b4fa217c24fa89f61b21c1e15d082cbbac523496",
+   "finalidade": "Capturas oficiais de imprensa: composicao de cena completa (fazenda de dia/entardecer), densidade, iluminacao e leitura do terreno."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Barn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f8/Barn.png",
+   "bytes": 3672,
+   "sha256": "1147b2e40858ea64be03f8d77e794c3a1fae31a36f33d09a2ba1390426ca9dc0",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Big_Barn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/81/Big_Barn.png",
+   "bytes": 3943,
+   "sha256": "8709c51fba4377bf6192ab825ea3b84ed2ade4127adcc1d26acc8e50a953902c",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Big_Coop.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d5/Big_Coop.png",
+   "bytes": 5622,
+   "sha256": "084f47df6599902119a90f83019ea4bb4485d64ddc03c6e0b480d4f1d92a7e37",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Big_Shed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d0/Big_Shed.png",
+   "bytes": 5049,
+   "sha256": "2f71cedf396b54abaf4c68eaef592069545fb84c1cc422b86c25bb4f71903eb2",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Coop.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/48/Coop.png",
+   "bytes": 4814,
+   "sha256": "e5727d3e500a9d4da8b82498d2dc4251b0e489c220fcf1592c7accb8a1786699",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Deluxe_Barn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3d/Deluxe_Barn.png",
+   "bytes": 4319,
+   "sha256": "01ba44c774868dac7087e8a49b57210b858a4e377af0bc19634ddaa6e9af1587",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Deluxe_Coop.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/51/Deluxe_Coop.png",
+   "bytes": 4581,
+   "sha256": "297891778038fdf39ecb4ad8e123e3228bb10011e7a8cfbfed4ae84a4a1a5832",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Fish_Pond.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/65/Fish_Pond.png",
+   "bytes": 8358,
+   "sha256": "08880af977355610e80b450d29e907cba09f9f6ae6cfb3e8f2a49abf9a256de9",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Horse_Stable.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/24/Horse_Stable.png",
+   "bytes": 2470,
+   "sha256": "6cede50598dcbf4577b14c05584d7c27f1f881520dac714178c54070bd5017a5",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/House_(tier_1).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/30/House_%28tier_1%29.png",
+   "bytes": 6615,
+   "sha256": "8bff180943bd50f528fa8083b8705520131f1e2e0d4de9fa6f650478d5d425ee",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/House_(tier_2).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5d/House_%28tier_2%29.png",
+   "bytes": 4028,
+   "sha256": "76055598ad71cc8bddd7b23c22cff67ac7da1b7b3c54b597b1a71b5535d7fea1",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/House_(tier_3).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/51/House_%28tier_3%29.png",
+   "bytes": 3848,
+   "sha256": "dd9ae705cea51f0c11a9aa80418af0ca9cca97b62dd38de884ef3919834dcc8c",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Mill.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/90/Mill.png",
+   "bytes": 2958,
+   "sha256": "e8f1c9e8e57deb87cb65fa01b15d0edbafebcbc7ff65ce622a2ca8b503f3b3a3",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Plank_Cabin_Stage_1.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/ad/Plank_Cabin_Stage_1.png",
+   "bytes": 3380,
+   "sha256": "576b6682ac782c6cb7d9093799bcb03cda8d4489361b80adcb5ce687e30e4c66",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Shed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/15/Shed.png",
+   "bytes": 4655,
+   "sha256": "a6c1fcf373777792d0c8fa9a9ac02ac7a9f22c7baf2c11bd1f4c0b24eb24e965",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Silo.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5f/Silo.png",
+   "bytes": 2733,
+   "sha256": "e8e451ec9246eadafe5a37caa3cace7235536fcd948c1b60ddabd2a2efd15b05",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "construcoes_externas",
+   "arquivo": "construcoes_externas/Well.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/41/Well.png",
+   "bytes": 2493,
+   "sha256": "bbebbba93b97a816f316d3f7eb9f4547bfbab1c2ee44e37b82abc0fb775e4bae",
+   "finalidade": "Fachadas e volumes rurais: casa em 3 estágios, celeiro, galinheiro, galpão, estábulo, moinho, lagoa. Ensina volume, telhado, porta, base e leitura por tile."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Beach_Farmhouse_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/da/Beach_Farmhouse_Interior.png",
+   "bytes": 42851,
+   "sha256": "f56e87b583aec7c35181208e58bab52e9746c699906f0085610069cb516d4200",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Dining_room.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d8/Dining_room.png",
+   "bytes": 65782,
+   "sha256": "51d0cf163f0f6008371d01a16dbcb0a191373c9910a8d72f7dac1e75ad13101d",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Farmhouse_with_Attic.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ee/Farmhouse_with_Attic.png",
+   "bytes": 66708,
+   "sha256": "3cbc81ca783da07fcb5d4ba2669f5a6109789c032e08b1eca08d66b668557476",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Farmhouse_with_Cubby.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/61/Farmhouse_with_Cubby.png",
+   "bytes": 57347,
+   "sha256": "97fc4e2e916a2644a366a5cce0121fd8b908ce0a52770fcbf6ae1cae9a3f9a75",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Forest_Farmhouse_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6f/Forest_Farmhouse_Interior.png",
+   "bytes": 31747,
+   "sha256": "fa98c11f94e346b02fb40dac2499590ff854be0c2368ff44c7aedeb85cf5c349",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Four_Corners_Farmhouse_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/da/Four_Corners_Farmhouse_Interior.png",
+   "bytes": 44053,
+   "sha256": "bea0d3937c7f5d0b0640325cd1f7fd40797a0818c700029efab3cc1e4f650556",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Hill-top_Farmhouse_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7d/Hill-top_Farmhouse_Interior.png",
+   "bytes": 29219,
+   "sha256": "ba2b371182523910ba769d6f320f87bc2f0194ca523cc1a18d3fd05bafb4f090",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/House_indoors_(tier_1).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/06/House_indoors_%28tier_1%29.png",
+   "bytes": 26349,
+   "sha256": "be07d1519578b634affea60783eede3742791159e3d43a8cf4ab2fbb01c8436e",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/House_indoors_(tier_2).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/cd/House_indoors_%28tier_2%29.png",
+   "bytes": 27846,
+   "sha256": "75e3edaeb82ae5d79f8b787a0a28adf212aa1aabc73c2ba04b92af59ce91ca59",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/House_indoors_(tier_3).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/0c/House_indoors_%28tier_3%29.png",
+   "bytes": 95334,
+   "sha256": "d37b3e02ff974cedb7127917450704a4d1761640ad04952341c58b49e0448789",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Meadowlands_Farmhouse_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/75/Meadowlands_Farmhouse_Interior.png",
+   "bytes": 23587,
+   "sha256": "889a31e7aa56e826f611c6aaac51b2c8278e68d28cdecb041e37ef9b17edd1bf",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Open_dining_room.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1d/Open_dining_room.png",
+   "bytes": 64637,
+   "sha256": "aca19243c2de0e38d26a190fb6a97035dd1c7a7801bb069acdcc97385b0d843c",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Opened_bedroom.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/23/Opened_bedroom.png",
+   "bytes": 95513,
+   "sha256": "6afefe6ee43bc6586fd0383e57b443a40fec82ed1df93bc28ef654b4278b72f1",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Riverland_Farmhouse_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/ca/Riverland_Farmhouse_Interior.png",
+   "bytes": 32995,
+   "sha256": "911da44d80d8b16c0cbf4b67f9ff68d458de1ceb350685b24f63b84e2763ad39",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_casa",
+   "arquivo": "interiores_casa/Wilderness_Farmhouse_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/13/Wilderness_Farmhouse_Interior.png",
+   "bytes": 29493,
+   "sha256": "4438349337128c158b33f3f085a3fcb7c8665fcd9de684c3b368d3dba4563548",
+   "finalidade": "Interiores da casa em 3 estágios e variações: piso, paredes de corte, cama, mesa, cozinha, lareira, circulação. Ensina densidade, alinhamento a grade, parede de fundo legível."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Blacksmith.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/be/Blacksmith.png",
+   "bytes": 13936,
+   "sha256": "3dcc73257121abf72061397efecc91f662ab25fd764e0cbc84e59b29de899125",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Blacksmith_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/17/Blacksmith_Interior.png",
+   "bytes": 92948,
+   "sha256": "0be749022231ad19280411d23fda7a2f1f156a521570a8f2b4b024e5cabbbbda",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Clinic_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f8/Clinic_Interior.png",
+   "bytes": 162063,
+   "sha256": "b8126764becca2dbed2857b1ebe2318f2c6a3e2a2e4229162b06b2b93b178564",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Clinic_Upstairs.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/55/Clinic_Upstairs.png",
+   "bytes": 108236,
+   "sha256": "6094df565b1ec2bba067dd6986032ec8aaf0446204f4b9a33c6199b4437f6d78",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Marnie's_Ranch_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d3/Marnie%27s_Ranch_Interior.png",
+   "bytes": 177731,
+   "sha256": "aed979f9b1705bd82efd1d4f7d8fad45dd309ee1efa42fd7c522ff5d339a3872",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Medical_Clinic.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b2/Medical_Clinic.png",
+   "bytes": 3558,
+   "sha256": "1c6e33d3c43a8a8b9d51f6a510952437382ef27ed544c890dfca96d9770ea4ba",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Pierre's_General_Store_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3d/Pierre%27s_General_Store_Interior.png",
+   "bytes": 301373,
+   "sha256": "4a378551dcd9977214fcf1e2ff7d6d23391faf436527609f8ea2f30451a742e3",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Ranch.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/87/Ranch.png",
+   "bytes": 14623,
+   "sha256": "98efe79d25c1d51dcf8e34196101f2642bb844e1d8bd559edf6404760f351f07",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Saloon.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/69/Saloon.png",
+   "bytes": 26469,
+   "sha256": "ea0fc46988cecd59dbcbd7c0ba4d22547c2f7e95a0efb988f2cee494cc3b024c",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Saloon_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/90/Saloon_Interior.png",
+   "bytes": 222174,
+   "sha256": "fadb6ae636003cca620a111a42dbf99502ac85135df87d32c9f9de8fbeae299c",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_comercio_servico",
+   "arquivo": "interiores_comercio_servico/Saloon_Soda_Machine.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b8/Saloon_Soda_Machine.png",
+   "bytes": 653,
+   "sha256": "1c78f0608dd57fd8ef0baaf3dfdedf5df5ad4d381b141681cf2733fb7022455c",
+   "finalidade": "Lojas e serviços: loja geral, ferreiro, clínica, carpinteiro, taverna. Ensina balcão, prateleiras, circulação do cliente, paredes de corte e identidade por ofício."
+  },
+  {
+   "grupo": "interiores_galpao_celeiro",
+   "arquivo": "interiores_galpao_celeiro/Barn_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e7/Barn_Interior.png",
+   "bytes": 57156,
+   "sha256": "bd68fdaa2e4e10c01178b6a5bb0b6d280252a50735a4ab20cf4ff6d4b8c0dcdf",
+   "finalidade": "Interior de celeiro/galinheiro/galpão: cocho, feno, baias, ferramentas. Ensina organização funcional e densidade menor, piso de madeira, luz."
+  },
+  {
+   "grupo": "interiores_galpao_celeiro",
+   "arquivo": "interiores_galpao_celeiro/Big_Barn_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c7/Big_Barn_Interior.png",
+   "bytes": 67498,
+   "sha256": "da6cea0dfba8ee34067a9a3bc60736d47090fab58d3d4679cb04c9dfa83fab0c",
+   "finalidade": "Interior de celeiro/galinheiro/galpão: cocho, feno, baias, ferramentas. Ensina organização funcional e densidade menor, piso de madeira, luz."
+  },
+  {
+   "grupo": "interiores_galpao_celeiro",
+   "arquivo": "interiores_galpao_celeiro/Big_Coop_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f0/Big_Coop_Interior.png",
+   "bytes": 68456,
+   "sha256": "2d6748a84cce02d9f0bad7501b8f4022c455683e6e62c026f09581ce890842b1",
+   "finalidade": "Interior de celeiro/galinheiro/galpão: cocho, feno, baias, ferramentas. Ensina organização funcional e densidade menor, piso de madeira, luz."
+  },
+  {
+   "grupo": "interiores_galpao_celeiro",
+   "arquivo": "interiores_galpao_celeiro/Big_Shed_Inside.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/ca/Big_Shed_Inside.png",
+   "bytes": 54053,
+   "sha256": "a70ba89bd9b449ced2062be6172487c54343fdc98ce1d1cf5077a87c89a37e52",
+   "finalidade": "Interior de celeiro/galinheiro/galpão: cocho, feno, baias, ferramentas. Ensina organização funcional e densidade menor, piso de madeira, luz."
+  },
+  {
+   "grupo": "interiores_galpao_celeiro",
+   "arquivo": "interiores_galpao_celeiro/Deluxe_Barn_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1f/Deluxe_Barn_Interior.png",
+   "bytes": 59435,
+   "sha256": "31809164f97cf81f8f3d0321dd1c0039eac4af4b1ac451eee300bab7108e9ab7",
+   "finalidade": "Interior de celeiro/galinheiro/galpão: cocho, feno, baias, ferramentas. Ensina organização funcional e densidade menor, piso de madeira, luz."
+  },
+  {
+   "grupo": "interiores_galpao_celeiro",
+   "arquivo": "interiores_galpao_celeiro/Deluxe_Coop_Interior.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/0b/Deluxe_Coop_Interior.png",
+   "bytes": 88435,
+   "sha256": "4ef2fb4948732d3fc98a77e410977e68a3db0de63697e0de65751be7f3e1e86d",
+   "finalidade": "Interior de celeiro/galinheiro/galpão: cocho, feno, baias, ferramentas. Ensina organização funcional e densidade menor, piso de madeira, luz."
+  },
+  {
+   "grupo": "interiores_galpao_celeiro",
+   "arquivo": "interiores_galpao_celeiro/Shed_Inside.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/42/Shed_Inside.png",
+   "bytes": 185186,
+   "sha256": "5887e868436e05eaf2c08c545934fee8b1b751488714b889819b938717bdfeb5",
+   "finalidade": "Interior de celeiro/galinheiro/galpão: cocho, feno, baias, ferramentas. Ensina organização funcional e densidade menor, piso de madeira, luz."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Birch_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/0a/Birch_Chair.png",
+   "bytes": 310,
+   "sha256": "125d9cbe498fb4e0c99c69efe8531e6a71a6d467bb41a05b0c47e9f0d602fcdb",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Birch_Double_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/33/Birch_Double_Bed.png",
+   "bytes": 1100,
+   "sha256": "7a655d75c81da727d6b5113d42c7f61ed30158a6756d555dc75a380919e5f4e7",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Birch_Lamp_End_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/66/Birch_Lamp_End_Table.png",
+   "bytes": 971,
+   "sha256": "64e6ad9a9c56031fa697d78dafb076217a4d2e8952b24cbc15c57fa4c85f3ddc",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Blue_Diner_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/08/Blue_Diner_Chair.png",
+   "bytes": 324,
+   "sha256": "040e2a736b73d78bc94a468d62983f641820a42060e3fed6895dc6ab484f4adb",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Blue_Pinstripe_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/25/Blue_Pinstripe_Bed.png",
+   "bytes": 973,
+   "sha256": "3fe8207deb46be33d86e817f9fee904e6b8decefd2e4d61910fa0625ed42842b",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Blue_Pinstripe_Double_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/07/Blue_Pinstripe_Double_Bed.png",
+   "bytes": 1166,
+   "sha256": "9f0c9b9181ec0ed6430871697c05719d62f2e1ca1fdbdc59fe232b1d07e3828e",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Blue_Stool.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/32/Blue_Stool.png",
+   "bytes": 292,
+   "sha256": "5d8bb53c141f1fdd496fcc0c95838318b7f51e8c4b82193a84b2df3de2226113",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Boarded_Window.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/92/Boarded_Window.png",
+   "bytes": 293,
+   "sha256": "23aafa275bd284352e01f25736022d126e25cecc644d664e3bffb45f60ad1817",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Bone_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f5/Bone_Rug.png",
+   "bytes": 366,
+   "sha256": "bfbd8edb2d69d946b32230d00d3c833d390cfcbc5819afa0f23a9cd504160ce1",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Breakfast_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b6/Breakfast_Chair.png",
+   "bytes": 361,
+   "sha256": "d76f7d4fff8bee6cd06a6fb5315da0b58ae06832a0cbe7348d4bc50fbdf233c1",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Brick_Fireplace.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/97/Brick_Fireplace.png",
+   "bytes": 1425,
+   "sha256": "8a70816f2954e91739c6fa847fc0e4b9192e93c741f3ada1c4b00aab732c9bbb",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Brochure_Cabinet.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4b/Brochure_Cabinet.png",
+   "bytes": 3131,
+   "sha256": "d4ae8119e3f4fd2a71ba697ed4b2d22afff8a4b4c81c581895d72b3d5d864b37",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Burlap_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/49/Burlap_Rug.png",
+   "bytes": 510,
+   "sha256": "1620486e2ab9db866025339dfd4e30fa4e2086acfbc9262a6d09f3e4abf592fd",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Candle_Lamp.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f4/Candle_Lamp.png",
+   "bytes": 684,
+   "sha256": "fe5153c0f6aa4f47d784e5906796896cf47ad515bca54b98726a585a4eff2681",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Carved_Window.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1c/Carved_Window.png",
+   "bytes": 401,
+   "sha256": "2f54a8704818820ebc9c029645c452779b8b07a7c3fb66303fad028ae5ba890a",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Circular_Junimo_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/46/Circular_Junimo_Rug.png",
+   "bytes": 2955,
+   "sha256": "2a7ec8bf54687ef5f3b1258e7e7818dbdbaa4373e5c4f14726d6f3a066c5b1f4",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Country_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3a/Country_Chair.png",
+   "bytes": 437,
+   "sha256": "c9bf0b021e60f4eb7fc69a4d409c52e0269312b20b91e378d267caee717addec",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Crystal_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/10/Crystal_Chair.png",
+   "bytes": 442,
+   "sha256": "6d6c0264cab585a25785c88881b70aa6f5497006f5ad539693536b6a2a53e310",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Cute_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/bf/Cute_Chair.png",
+   "bytes": 407,
+   "sha256": "7a6e3e37b418772d37e184af5d3d2a061873f7aac311c7c1c623ffc340095124",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Deluxe_Red_Double_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6f/Deluxe_Red_Double_Bed.png",
+   "bytes": 1359,
+   "sha256": "4d0b7b7d71d460a325fd16856d8a26d982b9b3cfc73bea001b364567f7bec59b",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Desert_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7c/Desert_Chair.png",
+   "bytes": 389,
+   "sha256": "b2d47853a1f4cba015cce987aa1cfe6acbdf2fe89f05402a012329d3717f8c55",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Desert_Fireplace.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1e/Desert_Fireplace.png",
+   "bytes": 966,
+   "sha256": "514a7f16e8438eeff17c29701e96e200b43c1b4e01c51ce88366e2a5283f9c8a",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Desert_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/ff/Desert_Rug.png",
+   "bytes": 973,
+   "sha256": "c8050cdcfca19822d355530b515887d2da24bc2694cd3aa619c2711ba586f2bf",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Dining_Chair_(red).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/22/Dining_Chair_%28red%29.png",
+   "bytes": 459,
+   "sha256": "99a02a6d99bed77bb75c7225bbcf18e1f5c60911dadcb9f2af30ea6c969963cf",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Dining_Chair_(yellow).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4c/Dining_Chair_%28yellow%29.png",
+   "bytes": 444,
+   "sha256": "3345accbbfdd4eab48f8dc5a99c8ef3cd4ca37e204e1b95b16a95a1b54194256",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Double_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/ba/Double_Bed.png",
+   "bytes": 1158,
+   "sha256": "e81a798500a94bc8b7a76dcefc7f324da55a6caed8d1912bd19d7a25d7b0533e",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Elegant_Fireplace.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/94/Elegant_Fireplace.png",
+   "bytes": 1291,
+   "sha256": "2a77d19174d74700190dbf7d04ba3800f4cea07b090cd2b64f1ea70cc25fc3ea",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Elixir_Shelf.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/88/Elixir_Shelf.png",
+   "bytes": 2455,
+   "sha256": "a123c013c4f21ff42c5375df376dbacc8c76521eed95e1ba9120c0d9f482e492",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Elixir_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/63/Elixir_Table.png",
+   "bytes": 2912,
+   "sha256": "406a76ae25bac3c9ca9b89cbd91e3811dfbbd18730d8cdc28826fc2b60da5ec5",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Exotic_Double_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e8/Exotic_Double_Bed.png",
+   "bytes": 1193,
+   "sha256": "26af484336e0245d18a9cd2876505ff508cd58f7fc8d70aa4acf2bab8ae56650",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Fisher_Double_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e4/Fisher_Double_Bed.png",
+   "bytes": 1501,
+   "sha256": "29846769704ef1825632338536d48adea3732e51c471964c03101e3e79c21b95",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Fruit_Salad_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7c/Fruit_Salad_Rug.png",
+   "bytes": 410,
+   "sha256": "1b4982f90e9daa0ab1cb9b8bca18a3cbff822517b023defcffbc112cec3354a5",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Gray_Joja_Bookcase.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a4/Gray_Joja_Bookcase.png",
+   "bytes": 3026,
+   "sha256": "c98646e61f279ed958a4400be6e472b4ae5eb80dfe8f00438f1b5e196c1fcc92",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Gray_Joja_Coffee_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9a/Gray_Joja_Coffee_Table.png",
+   "bytes": 2095,
+   "sha256": "48638da1b7bbab0cfb624319b3f020f7a363601442f3a0ebc827d4770d33d5f0",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Gray_Joja_Dresser.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/ca/Gray_Joja_Dresser.png",
+   "bytes": 2344,
+   "sha256": "12070a9fddbd5e6f3aabb81ddb053815738f7aa2a3596f5d3033250296302acc",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Green_Cottage_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/58/Green_Cottage_Rug.png",
+   "bytes": 366,
+   "sha256": "7bdd44f1d76ba9cf454ba1bb4de80de7390734e853c44fd0746b6a6c413b46fd",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Green_Office_Stool.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4b/Green_Office_Stool.png",
+   "bytes": 370,
+   "sha256": "58475c548bc3c0f68deb37dfdb068851d533f068d393213bb311d4c36a11cd12",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Green_Stool.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/97/Green_Stool.png",
+   "bytes": 351,
+   "sha256": "0df849d1beb3aa19ba5dfe2c8b4d396206414e15a5f8b32cce6571690f0b877c",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Groovy_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d1/Groovy_Chair.png",
+   "bytes": 372,
+   "sha256": "ddb1c83284648cefed8c275425890318554a40a94723635a2fabcc6451698c72",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Icy_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/68/Icy_Rug.png",
+   "bytes": 3304,
+   "sha256": "ac97abe980496a377414a7c28736a4913ad0ad7aa3c3ae9738ac00d8f8b96d1a",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Iridium_Fireplace.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/35/Iridium_Fireplace.png",
+   "bytes": 1453,
+   "sha256": "e84741b1ec4b5e558bfaf84ae14672f5118dadeae7c39608974acbb05b60073d",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6e/Joja_Bed.png",
+   "bytes": 1126,
+   "sha256": "1f17a8adef04ce979e89d4a36523863034f12dfd627d3278d323399ae3afd861",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Bookcase.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/11/Joja_Bookcase.png",
+   "bytes": 2977,
+   "sha256": "aa2c20cf88f2f18f3f4d7d124af27d75c5caab1a3b069285ed580a0c97c41da8",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Coffee_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/71/Joja_Coffee_Table.png",
+   "bytes": 2139,
+   "sha256": "3ad658601fce42eac77ce073d54bbf726efbf3e957aa52daff8d07c1aab87452",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Cola_Fridge.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2a/Joja_Cola_Fridge.png",
+   "bytes": 2424,
+   "sha256": "f49e543c056d52933f33f0eca4b84de46f7bd534f52af28883440b379ece7df1",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Cola_Tea_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6f/Joja_Cola_Tea_Table.png",
+   "bytes": 2897,
+   "sha256": "b563c7cf7c8f9bf8c8866beecb5698b136311ea3945e028369639bf70c209740",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Dresser.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1e/Joja_Dresser.png",
+   "bytes": 2383,
+   "sha256": "cc7144c99b2b82e9f2d0ccfb80ee8634370ca0585eca84774ae26a7f1e4734f2",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Fireplace.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/74/Joja_Fireplace.png",
+   "bytes": 1080,
+   "sha256": "913c78d8a8bf7cb377e714b5c51fbb5cfd908f60bbb833c21b243d4509e35c07",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/72/Joja_Rug.png",
+   "bytes": 2428,
+   "sha256": "f938c9c194e5a2b7696419fb6068cbe46a324a699b4dfc416375150fcc9e1eb5",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Joja_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/69/Joja_Table.png",
+   "bytes": 2582,
+   "sha256": "4e665dc21d2c8d4f6d556621d12f9d7d0761a6733a9f55fa2b73326c2e3aaecf",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Bed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c9/Junimo_Bed.png",
+   "bytes": 1501,
+   "sha256": "34bbfd50bb666c20e5c2a9e28b98b1def6edd452c9f2ad91251b9311dbb63c46",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Bookcase.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/0b/Junimo_Bookcase.png",
+   "bytes": 1003,
+   "sha256": "952f1f083800a73a51c7754936fc2d77d4c1b601e5dd1170c00dc92c50d58cb3",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ed/Junimo_Chair.png",
+   "bytes": 535,
+   "sha256": "cfcd5c32736c276f58fcbe59a04e81c5121a6449ef3ce214b136cc1a356353af",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Couch.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9a/Junimo_Couch.png",
+   "bytes": 1129,
+   "sha256": "d87da50fe2d50dbbc50971dd47effaa3600088644d3eb683c00af27592459320",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Dresser.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a0/Junimo_Dresser.png",
+   "bytes": 2967,
+   "sha256": "da6d254aab6311e4e9a02d35eb7fd4daf58bb41832d5bdc995c7414bd4fff42b",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_End_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7d/Junimo_End_Table.png",
+   "bytes": 506,
+   "sha256": "4e1572703ca846c31532e8ed9b996048c044cac3ed079f6981e34ad3e25bfaaa",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Fireplace.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4b/Junimo_Fireplace.png",
+   "bytes": 3656,
+   "sha256": "db5caa422734c9cbc7ad62138887200cf94b101c2bbade23c0cf16ac616c70d9",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c1/Junimo_Rug.png",
+   "bytes": 3128,
+   "sha256": "2c0bead6dba3dfa729927026fba67f06993e9946ee60c419e9bd3687d4a26bbc",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Stool.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/8f/Junimo_Stool.png",
+   "bytes": 373,
+   "sha256": "4adc68561e943364217c8bcdfb94ce4301c824cd4d44192d6e4fcdd402f5d252",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/34/Junimo_Table.png",
+   "bytes": 966,
+   "sha256": "d13e84760ab1ec2e777f44e9d235421b135d8aaa8d34972aac8ef35fc3fc2994",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Junimo_Tea_Table.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9f/Junimo_Tea_Table.png",
+   "bytes": 561,
+   "sha256": "1793b805980cd9614dda110984e369a3e3755d8b9b7bce216b88e1b312f491ec",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/King_Chair.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/43/King_Chair.png",
+   "bytes": 390,
+   "sha256": "aed3ad0f204fa02049d3c9cf77dbe4a8a8e3994db19623539369dee2951895e6",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Large_Brown_Couch.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/50/Large_Brown_Couch.png",
+   "bytes": 709,
+   "sha256": "2daa7da78db247cd19d536b108bedcde254fa93b707e004d0ca636e02c7de794",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Large_Cottage_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7c/Large_Cottage_Rug.png",
+   "bytes": 521,
+   "sha256": "29b179667384ad3df37281f80830fbe419b9020d75a785d19f94228d7383af8c",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Large_Green_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/73/Large_Green_Rug.png",
+   "bytes": 539,
+   "sha256": "4f482bdbc18760d7f04f8b208f28927e0b67bc2dfc72e8945f8e6bc767fde06b",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Large_Joja_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5e/Large_Joja_Rug.png",
+   "bytes": 2917,
+   "sha256": "f29b18f24ab6d6902356b0d9a41253a25bb8c27dd808f8c0db8ade7e3d4463e4",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Large_Red_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1b/Large_Red_Rug.png",
+   "bytes": 513,
+   "sha256": "5ec3c85f630c7634f498a6a0efc391590489808a681fa9b8a0d708e9d377d794",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Large_Retro_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/17/Large_Retro_Rug.png",
+   "bytes": 4536,
+   "sha256": "f58bfc3ba93389cf3dc0e15764610b067a319e479194c38d8d783cb484dd58d8",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Large_Wizard_Bookcase.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f0/Large_Wizard_Bookcase.png",
+   "bytes": 957,
+   "sha256": "36b209b6e6237da9def17bdcc5ad8ddaea9e06104da9e3b26c6969e672f53447",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "mobilia_e_decoracao",
+   "arquivo": "mobilia_e_decoracao/Light_Green_Rug.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ec/Light_Green_Rug.png",
+   "bytes": 377,
+   "sha256": "67da5a933d39475136e8d207f3726b8c0c2324c6c8886e523a3e67dfb9af2a5a",
+   "finalidade": "Móveis e decoração: camas, mesas, cadeiras, estantes, armários, tapetes, lareiras. Ensina proporção do móvel em relação ao personagem, paleta por material, contorno e sombra."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Brick_Floor.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/29/Brick_Floor.png",
+   "bytes": 265,
+   "sha256": "9f5caefd309e459ea4c4aea259ee05f248c0f09e58f053444f3300945895d86c",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Cobblestone_Path.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/90/Cobblestone_Path.png",
+   "bytes": 479,
+   "sha256": "132508fc8a2d6db39e90f0ed80485374eecbba5ceb74461e5374baa480f3f604",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Crystal_Path.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9b/Crystal_Path.png",
+   "bytes": 419,
+   "sha256": "f6f3178541a61cef7cf76a6d422f1f357b0cb95e8a168d3f6773a20a76f944d9",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Farm_Map_Selection.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e5/Farm_Map_Selection.png",
+   "bytes": 21653,
+   "sha256": "7506bbc6654139dc95e27c4405249ea05e8fc7a7cf43b2ae3f8f11cd7e812d92",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Flooring_01.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d5/Flooring_01.png",
+   "bytes": 519,
+   "sha256": "864dab7aaa099a459e93a7c4dee7f331faaac25a95784e755fcaeb6a7dbfb154",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Flooring_02.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/42/Flooring_02.png",
+   "bytes": 519,
+   "sha256": "569c64fc2a6474d3ab2126fdedb1471becd6a0c86d52a284c17ec9744ea47dbf",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Flooring_03.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a9/Flooring_03.png",
+   "bytes": 519,
+   "sha256": "fcc763c34d5fee6cc4e2244d1598946ee0f81b167706e67ec7936fd2f8a6cd4c",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Flooring_04.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/08/Flooring_04.png",
+   "bytes": 519,
+   "sha256": "c8c6a7c137fd73be6f5b295fab36b8f84026226206412e1168035c6e27e1ab4b",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Flooring_05.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/30/Flooring_05.png",
+   "bytes": 518,
+   "sha256": "3be11217c3968b63b3f8a96c44f6a9bb99430b0026017548ec1e5fcb5d9fa71c",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Flooring_06.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ea/Flooring_06.png",
+   "bytes": 453,
+   "sha256": "cfa70019a96d179791fc03f1e0de9fa684e958ec73533bb92d2e546ab251cdd5",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Forest_Farm.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/64/Forest_Farm.png",
+   "bytes": 320457,
+   "sha256": "cbf842fedd8b31a64eac0d5842e3d48c0e0d17df66e4f3e19d3f8356535ebedc",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Four_Corners_Farm.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c5/Four_Corners_Farm.png",
+   "bytes": 432952,
+   "sha256": "295dd5ae1b6458a17828bd07e49034506e1d3b1de2f06b970d28afda118beae5",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Gate.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/94/Gate.png",
+   "bytes": 290,
+   "sha256": "57d7ff75f1189a3e6d8a77f4392400140cd285a357c8fb2d8e40f9c384a03d12",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Gravel_Path.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/15/Gravel_Path.png",
+   "bytes": 506,
+   "sha256": "e36cd99349dcce95177d21a056a45eb55eaab63210ef46c243a2901f16915c7e",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Hardwood_Fence.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5c/Hardwood_Fence.png",
+   "bytes": 326,
+   "sha256": "2e0e2411ba22ee2f83d67d26e1d29bf9d61bb9408bcb84e80384444eee8967c2",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Iron_Fence.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9d/Iron_Fence.png",
+   "bytes": 274,
+   "sha256": "731f3fd1d3f95fe77f13691dc28b689aedd25f23b1cb525d0faa0bb06405181f",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Standard_Farm.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/de/Standard_Farm.png",
+   "bytes": 387126,
+   "sha256": "d2382060d3f5d29a4a697530762e85ca565a6af0be6ee78bc31eae34431bc6ad",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Stepping_Stone_Path.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1b/Stepping_Stone_Path.png",
+   "bytes": 313,
+   "sha256": "404e4d958b8401ace6f2e56bcb562cf31344e7d7da4e322b9cfe209cc9b88a9a",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Stone_Fence.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2d/Stone_Fence.png",
+   "bytes": 291,
+   "sha256": "fd7f8670cc4ecd06c7a4de47d1fc170886890a26bc6cac9b08fbfdb814c8918b",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Wilderness_Farm.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/fd/Wilderness_Farm.png",
+   "bytes": 373822,
+   "sha256": "647873adcd27393b7de1d6b51317bfee145c0664885b5bce4800575e026c17b0",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Wood_Fence.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1e/Wood_Fence.png",
+   "bytes": 274,
+   "sha256": "a62d7a0eda8914afcf8dfd8eddfe4ff7ccf20e771300779b5c3f81cf2211e2cd",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  },
+  {
+   "grupo": "terreno_e_caminhos",
+   "arquivo": "terreno_e_caminhos/Wood_Path.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e3/Wood_Path.png",
+   "bytes": 296,
+   "sha256": "e8f2f149b8bc894979ba39485faf535eceffdacde6d5308ccec22204dbf8efb3",
+   "finalidade": "Leitura do terreno e dos caminhos: pisos, trilhas, cercas, mapa da fazenda. Ensina composição de acessos, bordas e densidade de props."
+  }
+ ]
+}

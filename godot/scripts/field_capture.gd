@@ -231,7 +231,7 @@ static func run_campaign(world: Node2D,folder: String) -> bool:
 	# appearance editor + the six presets on the real hero (zoomed)
 	const Appearance=preload("res://scripts/sim/appearance.gd")
 	_place(world,spawn)
-	world.menu.draft=Appearance.from_preset("M3")
+	world.menu.draft=Appearance.from_preset("M2")
 	world.menu.toggle(true)
 	world.menu._tab("look")
 	await tree.process_frame
