@@ -1,0 +1,229 @@
+{
+  "presos": 0,
+  "trechos": [
+    {
+      "chegou": true,
+      "predio": "casa",
+      "quadros": 62,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "casa",
+      "quadros": 47,
+      "sala": "casa",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "casa",
+      "quadros": 22,
+      "sala": "",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "casa",
+      "quadros": 71,
+      "sala": "",
+      "trecho": "fora"
+    },
+    {
+      "chegou": true,
+      "predio": "celeiro",
+      "quadros": 65,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "celeiro",
+      "quadros": 47,
+      "sala": "celeiro",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "celeiro",
+      "quadros": 21,
+      "sala": "celeiro",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "celeiro",
+      "quadros": 72,
+      "sala": "",
+      "trecho": "fora"
+    },
+    {
+      "chegou": true,
+      "predio": "galinheiro",
+      "quadros": 65,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "galinheiro",
+      "quadros": 39,
+      "sala": "galinheiro",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "galinheiro",
+      "quadros": 12,
+      "sala": "galinheiro",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "galinheiro",
+      "quadros": 73,
+      "sala": "",
+      "trecho": "fora"
+    },
+    {
+      "chegou": true,
+      "predio": "deposito",
+      "quadros": 65,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "deposito",
+      "quadros": 40,
+      "sala": "deposito",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "deposito",
+      "quadros": 14,
+      "sala": "deposito",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "deposito",
+      "quadros": 72,
+      "sala": "",
+      "trecho": "fora"
+    },
+    {
+      "chegou": true,
+      "predio": "venda_helena",
+      "quadros": 95,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "venda_helena",
+      "quadros": 48,
+      "sala": "venda_helena",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "venda_helena",
+      "quadros": 19,
+      "sala": "",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "venda_helena",
+      "quadros": 105,
+      "sala": "",
+      "trecho": "fora"
+    },
+    {
+      "chegou": true,
+      "predio": "consultorio_clara",
+      "quadros": 96,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "consultorio_clara",
+      "quadros": 47,
+      "sala": "consultorio_clara",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "consultorio_clara",
+      "quadros": 19,
+      "sala": "",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "consultorio_clara",
+      "quadros": 105,
+      "sala": "",
+      "trecho": "fora"
+    },
+    {
+      "chegou": true,
+      "predio": "oficina_tobias",
+      "quadros": 96,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "oficina_tobias",
+      "quadros": 47,
+      "sala": "oficina_tobias",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "oficina_tobias",
+      "quadros": 19,
+      "sala": "",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "oficina_tobias",
+      "quadros": 105,
+      "sala": "",
+      "trecho": "fora"
+    },
+    {
+      "chegou": true,
+      "predio": "mercado_comunitario",
+      "quadros": 96,
+      "sala": "",
+      "trecho": "porta"
+    },
+    {
+      "chegou": true,
+      "predio": "mercado_comunitario",
+      "quadros": 47,
+      "sala": "mercado_comunitario",
+      "trecho": "dentro"
+    },
+    {
+      "chegou": true,
+      "predio": "mercado_comunitario",
+      "quadros": 19,
+      "sala": "",
+      "trecho": "sair"
+    },
+    {
+      "chegou": true,
+      "predio": "mercado_comunitario",
+      "quadros": 105,
+      "sala": "",
+      "trecho": "fora"
+    }
+  ]
+}

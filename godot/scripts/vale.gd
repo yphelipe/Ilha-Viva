@@ -414,6 +414,8 @@ func _ready() -> void:
 				_video_m16.call_deferred()
 			elif arg=="--video-m17":
 				_video_m17.call_deferred()
+			elif arg=="--video-m18":
+				_video_m18.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -2613,6 +2615,71 @@ func _video_m17() -> void:
 	if out!=null:
 		out.store_string(JSON.stringify({"trechos":log,"presos":stuck},"  "))
 	print("M17_VIDEO_OK presos=",stuck)
+	get_tree().quit()
+
+## M18 lote 3: vídeo real de jogo. Entra e sai pelas portas das 4 construções da propriedade e dos 4 prédios do povoado com a física real (sem teleporte entre a porta e o interior),
+## com o fade de fachada/interior ativo (este modo NÃO é "captura": a troca é a do jogo real). Fecha com M18_VIDEO_OK presos=N (N deve ser 0).
+func _video_m18() -> void:
+	Capture._set_time(self,11.0*60.0)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.nights=1
+	await get_tree().create_timer(2.5).timeout       # fora do modo "captura" o jogo abre o título sozinho: só o fechamos (abrir outro deixava dois títulos)
+	if title_node!=null and is_instance_valid(title_node):
+		await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	cam.zoom=Vector2(2.4,2.4)
+	hero.set_physics_process(true)
+	var guard: int=0
+	while (hero.frozen or hero.cinematic) and guard<600:
+		guard+=1
+		await get_tree().physics_frame
+	var presos: int=0
+	var log: Array=[]
+	var rotas: Array=[]
+	for b in data.buildings:
+		var rid: String=str(b.id)
+		if not interior.has(rid) or not interior[rid].has("wake"):
+			continue
+		var a: Vector2=_v(b.corners[0])
+		var f: Vector2=_v(b.corners[1])
+		var door: Vector2=a.lerp(f,(float(b.door[0])+float(b.door[1]))*0.5)
+		var normal: Vector2=Vector2(f.y-a.y,a.x-f.x).normalized()
+		rotas.append([rid,door-normal*46.0,door-normal*8.0,Vector2(interior[rid].wake[0],interior[rid].wake[1])])
+	for lot_id in ["venda_helena","consultorio_clara","oficina_tobias","mercado_comunitario"]:
+		if village_doors.has(lot_id) and interior.has(lot_id):
+			var dr: Vector2=village_doors[lot_id]
+			rotas.append([lot_id,dr+Vector2(0,60),dr+Vector2(0,6),Vector2(interior[lot_id].wake[0],interior[lot_id].wake[1])])
+	for r in rotas:
+		_release_steer()
+		hero.position=r[1]
+		Capture._place(self,hero.position)
+		await get_tree().create_timer(0.7).timeout
+		var seq: Array=[["porta",r[2]],["dentro",r[3]],["sair",r[2]],["fora",r[1]]]
+		for st in seq:
+			var tgt: Vector2=st[1]
+			var frames: int=0
+			var p_ini: Vector2=hero.position
+			var inside_only: bool=str(st[0])=="dentro"       # o trecho interno é em linha reta (sem busca de caminho): vale chegar ao interior da sala e avançar 24 px além da porta
+			while hero.position.distance_to(tgt)>10.0 and frames<420:
+				if inside_only and frames>40 and active_room==str(r[0]) and hero.position.distance_to(p_ini)>24.0:
+					break
+				_steer(tgt,1.0,false)
+				await get_tree().physics_frame
+				frames+=1
+			var ok: bool=hero.position.distance_to(tgt)<=10.0 or (inside_only and active_room==str(r[0]) and hero.position.distance_to(p_ini)>24.0)
+			if not ok:
+				presos+=1
+			log.append({"predio":str(r[0]),"trecho":str(st[0]),"chegou":ok,"quadros":frames,"sala":active_room})
+			if st[0]=="dentro":
+				_release_steer()
+				await get_tree().create_timer(1.3).timeout
+	_release_steer()
+	await get_tree().create_timer(0.8).timeout
+	var dir_abs: String=OS.get_environment("M18_VIDEO_LOG")
+	var out: FileAccess=FileAccess.open(dir_abs if dir_abs!="" else "user://trajetos_m18.json",FileAccess.WRITE)
+	if out!=null:
+		out.store_string(JSON.stringify({"trechos":log,"presos":presos},"  "))
+	print("M18_VIDEO_OK presos=",presos)
 	get_tree().quit()
 
 func Fauna_spawn_chick(p: Vector2) -> Dictionary:
