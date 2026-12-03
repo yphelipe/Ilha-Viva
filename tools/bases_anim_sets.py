@@ -136,7 +136,7 @@ def build():
         raw = {}
         for (act, d), sub in srcs.items():
             fs = sorted((ART / sub).glob(f"{d}_*.png"))
-            raw[(act, d)] = [clean_anim(Image.open(f), shadow=act not in TOOLS) for f in fs]
+            raw[(act, d)] = [clean_anim(Image.open(f), shadow=(act not in TOOLS and key in ("masc", "fem"))) for f in fs]   # corpos novos (v3 sem fundo) nao tem sombra de chao: o filtro de cinza apagaria blusas claras
         # espelho do leste para oeste
         tool_acts = [a for a in TOOLS if (a, "east") in raw]
         for act in ["walk", "run", "pickup"] + tool_acts:
@@ -146,7 +146,7 @@ def build():
         pal_files = []
         for (act, d), sub in srcs.items():
             pal_files += sorted((ART / sub).glob(f"{d}_*.png"))[:4]
-        pal = post._palette(pal_files[:24] + [ART / BODIES[key]["base"] / f"{d}.png" for d in ("south", "east", "north", "west")], 48)
+        pal = post._palette(pal_files[:24] + [ART / BODIES[key]["base"] / f"{d}.png" for d in ("south", "east", "north", "west")], 48 if key in ("masc", "fem") else 112)   # peles escuras/roupas variadas pedem mais cores que os corpos antigos
         # cores novas das ferramentas (aço, cabo, água) entram na paleta sem tocar nas cores do corpo: ficam fora do mapa de materiais (não recoloridas)
         tool_files = [f for (act, d), sub in srcs.items() if act in TOOLS for f in sorted((ART / sub).glob(f"{d}_*.png"))]
         pal_t = list(pal)

@@ -238,6 +238,16 @@ static func run_campaign(world: Node2D,folder: String) -> bool:
 	await tree.process_frame
 	if not await save_view(world,folder+"/c11_menu_aparencia.png"):
 		return false
+	# M18: editor de aparencia com cada corpo novo, de chapeu (prova de que preview, recolor e camada de chapeu funcionam nos 6 corpos)
+	for pid in ["M1","M3","F1","F3"]:
+		var dr: Dictionary=Appearance.from_preset(pid)
+		dr["hat_id"]="palha"
+		world.menu.draft=dr
+		world.menu._tab("look")
+		await tree.process_frame
+		await tree.process_frame
+		if not await save_view(world,folder+"/c11_menu_aparencia_%s.png" % pid):
+			return false
 	world.menu.draft={}
 	world.menu.toggle(false)
 	var cam: Camera2D=world.get_viewport().get_camera_2d()

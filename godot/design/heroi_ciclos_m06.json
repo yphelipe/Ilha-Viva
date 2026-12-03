@@ -108,6 +108,114 @@
     "tolerancia_px": 3.73,
     "cadencia_hz": 2.42
    }
+  },
+  "masc_esguio": {
+   "walk": {
+    "D": 41.3,
+    "cum": [
+     0.0625,
+     0.125,
+     0.28125,
+     0.46875,
+     0.6875,
+     0.875,
+     0.9375,
+     1.0
+    ],
+    "razao": 0.483,
+    "deslizamento_px": 2.55,
+    "tolerancia_px": 5.28,
+    "cadencia_hz": 0.75
+   },
+   "run": {
+    "D": 30.9,
+    "cum": [
+     0.09375,
+     0.25,
+     0.375,
+     0.5,
+     0.6875,
+     0.8125,
+     0.90625,
+     1.0
+    ],
+    "razao": 0.586,
+    "deslizamento_px": 2.33,
+    "tolerancia_px": 3.98,
+    "cadencia_hz": 2.27
+   }
+  },
+  "fem_robusta": {
+   "walk": {
+    "D": 41.3,
+    "cum": [
+     0.0625,
+     0.125,
+     0.28125,
+     0.4375,
+     0.625,
+     0.875,
+     0.9375,
+     1.0
+    ],
+    "razao": 0.551,
+    "deslizamento_px": 2.91,
+    "tolerancia_px": 5.28,
+    "cadencia_hz": 0.75
+   },
+   "run": {
+    "D": 28.9,
+    "cum": [
+     0.0625,
+     0.25,
+     0.375,
+     0.5,
+     0.625,
+     0.75,
+     0.875,
+     1.0
+    ],
+    "razao": 0.313,
+    "deslizamento_px": 1.17,
+    "tolerancia_px": 3.73,
+    "cadencia_hz": 2.42
+   }
+  },
+  "fem_esguia": {
+   "walk": {
+    "D": 37.3,
+    "cum": [
+     0.0625,
+     0.15625,
+     0.3125,
+     0.5,
+     0.6875,
+     0.84375,
+     0.9375,
+     1.0
+    ],
+    "razao": 0.646,
+    "deslizamento_px": 3.09,
+    "tolerancia_px": 4.78,
+    "cadencia_hz": 0.83
+   },
+   "run": {
+    "D": 30.9,
+    "cum": [
+     0.15625,
+     0.3125,
+     0.4375,
+     0.5625,
+     0.6875,
+     0.8125,
+     0.90625,
+     1.0
+    ],
+    "razao": 0.586,
+    "deslizamento_px": 2.33,
+    "tolerancia_px": 3.98,
+    "cadencia_hz": 2.27
+   }
   }
  }
 }

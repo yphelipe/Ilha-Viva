@@ -42,7 +42,15 @@ func _init() -> void:
 	# 2. art body fallback is explicit and reversible
 	check(Appearance.art_body(Appearance.from_preset("M2")).fallback==false,"M2 usa arte própria")
 	var fb: Dictionary=Appearance.art_body(Appearance.from_preset("F1"))
-	check(fb.fallback and fb.body=="fem_media" and fb.pending=="fem_esguia","F1 usa substituto declarado")
+	var cat_f1: Dictionary=Appearance._find(Appearance.catalog().corpos,"fem_esguia")
+	var arte_f1=cat_f1.get("arte")
+	check(arte_f1!=null and not fb.fallback and fb.body=="fem_esguia","M18: F1 tem corpo proprio (fem_esguia), sem substituto")
+	cat_f1["arte"]=null                         # FIXTURE negativa: se o corpo perdesse a arte, o substituto declarado volta e o preset some das opcoes
+	cat_f1["substituto"]="fem_media"
+	var fb2: Dictionary=Appearance.art_body(Appearance.from_preset("F1"))
+	check(fb2.fallback and fb2.body=="fem_media" and fb2.pending=="fem_esguia" and not Appearance.preset_disponivel("F1"),"NEGATIVO: sem arte, F1 volta ao substituto declarado e fica indisponivel")
+	cat_f1["arte"]=arte_f1
+	cat_f1.erase("substituto")
 	# 3. migration and validation never fail
 	var m0: Dictionary=Appearance.migrate(null)
 	check(m0.preset_id=="M2" and m0.confirmed,"save antigo recebe a aparência atual")
@@ -276,11 +284,11 @@ func _init() -> void:
 			check(not Appearance.art_body(Appearance.from_preset(str(pid))).fallback,"preset %s oferecido não pode depender de corpo substituto" % pid)
 		else:
 			check(Appearance.art_body(Appearance.from_preset(str(pid))).fallback,"preset %s indisponível tem que ser mesmo um corpo sem arte" % pid)
-	check(oferecidos>=3 and Appearance.preset_disponivel("M2") and Appearance.preset_disponivel("F2") and Appearance.preset_disponivel("M3"),"pelo menos os corpos com arte (M2, F2, M3 robusto M18) estão disponíveis (%d)" % oferecidos)
+	check(oferecidos==6 and Appearance.preset_disponivel("M1") and Appearance.preset_disponivel("M2") and Appearance.preset_disponivel("M3") and Appearance.preset_disponivel("F1") and Appearance.preset_disponivel("F2") and Appearance.preset_disponivel("F3"),"pelo menos os corpos com arte (M2, F2, M3 robusto M18) estão disponíveis (%d)" % oferecidos)
 	check(Appearance.art_body(Appearance.from_preset("M3")).body=="masc_robusto" and not Appearance.art_body(Appearance.from_preset("M3")).fallback,"M3 usa o corpo próprio masc_robusto (arte gerada, sem substituto)")
-	check(not Appearance.preset_disponivel("M1") and not Appearance.preset_disponivel("F3") and not Appearance.preset_disponivel("inexistente"),"NEGATIVO: M1, F3 (corpo sem arte) e id inexistente NÃO são opções finais")
+	check(not Appearance.preset_disponivel("inexistente") and not Appearance.preset_disponivel(""),"NEGATIVO: id inexistente/vazio NÃO é opção final")
 	notes_hat["presets_oferecidos"]=oferecidos
-	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"chapeus":notes_hat,"presets":Appearance.preset_ids(),"corpos_com_arte":3,"corpos_pendentes":3}))
+	print("M06_APPEARANCE ",JSON.stringify({"failures":failures.size(),"chapeus":notes_hat,"presets":Appearance.preset_ids(),"corpos_com_arte":6,"corpos_pendentes":0}))
 	if failures.is_empty():
 		print("M06_APPEARANCE_OK")
 	quit(0 if failures.is_empty() else 1)

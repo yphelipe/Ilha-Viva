@@ -169,36 +169,36 @@
     "id": "pele_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     190,
-     113,
-     82
+     192,
+     114,
+     83
     ]
    },
    {
     "id": "pele_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     210,
-     123,
-     94
+     195,
+     112,
+     88
     ]
    },
    {
     "id": "pele_fem_robusta",
     "nome": "Original (fem_robusta)",
     "rgb": [
-     133,
-     60,
-     47
+     136,
+     63,
+     50
     ]
    },
    {
     "id": "pele_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     214,
-     149,
-     121
+     212,
+     148,
+     118
     ]
    }
   ],
@@ -288,36 +288,36 @@
     "id": "cabelo_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     93,
-     47,
-     49
+     90,
+     48,
+     48
     ]
    },
    {
     "id": "cabelo_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     168,
-     114,
-     56
+     171,
+     116,
+     57
     ]
    },
    {
     "id": "cabelo_fem_robusta",
     "nome": "Original (fem_robusta)",
     "rgb": [
-     115,
+     113,
      36,
-     47
+     48
     ]
    },
    {
     "id": "cabelo_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     94,
-     56,
-     61
+     91,
+     55,
+     54
     ]
    }
   ],
@@ -389,18 +389,18 @@
     "id": "jaq_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     83,
-     102,
-     75
+     79,
+     97,
+     73
     ]
    },
    {
     "id": "jaq_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     127,
-     39,
-     37
+     129,
+     40,
+     40
     ]
    },
    {
@@ -408,17 +408,17 @@
     "nome": "Original (fem_robusta)",
     "rgb": [
      175,
-     119,
-     58
+     118,
+     57
     ]
    },
    {
     "id": "jaq_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     134,
-     151,
-     165
+     126,
+     143,
+     157
     ]
    }
   ],
@@ -481,18 +481,36 @@
     "id": "cam_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     237,
-     220,
-     185
+     182,
+     160,
+     144
     ]
    },
    {
     "id": "cam_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     243,
-     243,
-     242
+     240,
+     240,
+     236
+    ]
+   },
+   {
+    "id": "cam_masc_robusto",
+    "nome": "Original (masc_robusto)",
+    "rgb": [
+     170,
+     169,
+     178
+    ]
+   },
+   {
+    "id": "cam_fem_robusta",
+    "nome": "Original (fem_robusta)",
+    "rgb": [
+     217,
+     214,
+     211
     ]
    }
   ],
@@ -555,36 +573,36 @@
     "id": "cal_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     69,
-     60,
-     68
+     71,
+     61,
+     69
     ]
    },
    {
     "id": "cal_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
+     56,
      62,
-     64,
-     94
+     96
     ]
    },
    {
     "id": "cal_fem_robusta",
     "nome": "Original (fem_robusta)",
     "rgb": [
-     46,
-     89,
-     97
+     47,
+     87,
+     95
     ]
    },
    {
     "id": "cal_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     96,
-     55,
-     59
+     90,
+     53,
+     52
     ]
    }
   ],
@@ -638,36 +656,36 @@
     "id": "bot_masc_robusto",
     "nome": "Original (masc_robusto)",
     "rgb": [
-     76,
-     50,
-     57
+     72,
+     46,
+     53
     ]
    },
    {
     "id": "bot_masc_esguio",
     "nome": "Original (masc_esguio)",
     "rgb": [
-     94,
-     60,
-     54
+     100,
+     55,
+     43
     ]
    },
    {
     "id": "bot_fem_robusta",
     "nome": "Original (fem_robusta)",
     "rgb": [
-     52,
-     80,
-     88
+     53,
+     77,
+     85
     ]
    },
    {
     "id": "bot_fem_esguia",
     "nome": "Original (fem_esguia)",
     "rgb": [
-     89,
+     87,
      51,
-     56
+     51
     ]
    }
   ]
@@ -892,7 +910,7 @@
    "cabelo": "cabelo_masc_robusto",
    "barba": "sem_barba",
    "jaqueta": "jaq_masc_robusto",
-   "camisa": "cam_5",
+   "camisa": "cam_masc_robusto",
    "calca": "cal_masc_robusto",
    "botas": "bot_masc_robusto",
    "acessorios": [
@@ -940,7 +958,7 @@
    "cabelo": "cabelo_fem_robusta",
    "barba": "sem_barba",
    "jaqueta": "jaq_fem_robusta",
-   "camisa": "cam_4",
+   "camisa": "cam_fem_robusta",
    "calca": "cal_fem_robusta",
    "botas": "bot_fem_robusta",
    "acessorios": [

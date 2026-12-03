@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1463.0,
- "balance_verified_at": "2026-12-03T14:41:23.297607+00:00",
+ "balance_verified": 1445.0,
+ "balance_verified_at": "2026-12-03T14:49:55.380884+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -8107,7 +8107,7 @@
    "phase": "lot5",
    "category": "actions",
    "estimate": 3,
-   "status": "submitted",
+   "status": "settled",
    "endpoint": "/characters/animations",
    "note": "M18 fem_esguia machado ['east', 'south', 'north']",
    "balance_before": 1463.0,
@@ -8121,7 +8121,147 @@
     "enhanced_prompt",
     "enhance_usage",
     "note"
-   ]
+   ],
+   "actual": 3.0,
+   "balance_after": 1460.0
+  },
+  {
+   "id": "m18_fem_esguia_a_foice_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 fem_esguia foice ['east', 'south', 'north']",
+   "balance_before": 1460.0,
+   "created": "2026-12-03T14:42:41.182676+00:00",
+   "job_id": "af9ce911-1746-4fc9-b92d-78800e65667c+25ec81f4-ec77-4e82-8a6c-52fdc25dfdc9+d0b794ff-653b-4ea2-b8fb-848bfb588892",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1457.0
+  },
+  {
+   "id": "m18_fem_esguia_a_regador_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 fem_esguia regador ['east', 'south', 'north']",
+   "balance_before": 1457.0,
+   "created": "2026-12-03T14:43:50.340558+00:00",
+   "job_id": "da8fa349-2ea7-4709-9cf5-54c96d1c0894+c4681b6c-b2a6-4fdd-b1c3-65beb3ff2fee+c1e9603e-544a-4e9c-bfcf-ecff22c95bc4",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1454.0
+  },
+  {
+   "id": "m18_masc_robusto_a_nadar_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_robusto nadar ['east', 'south', 'north']",
+   "balance_before": 1454.0,
+   "created": "2026-12-03T14:45:04.960785+00:00",
+   "job_id": "1f6c2d65-29f4-4727-8d39-975a5051dd39+a7503863-ed5c-4c53-8571-649e6c6e3546+18c97ccf-cbd3-4467-adba-48c7ff14ca03",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1451.0
+  },
+  {
+   "id": "m18_masc_esguio_a_nadar_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_esguio nadar ['east', 'south', 'north']",
+   "balance_before": 1451.0,
+   "created": "2026-12-03T14:47:44.808567+00:00",
+   "job_id": "6ad4e0c8-ad2a-43ce-9dd2-f2c28d1a1364+432b670f-a137-4a32-af01-16a7c278ac11+b34ceee2-07f7-4716-8825-020f9d236a73",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1448.0
+  },
+  {
+   "id": "m18_fem_robusta_a_nadar_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 fem_robusta nadar ['east', 'south', 'north']",
+   "balance_before": 1448.0,
+   "created": "2026-12-03T14:48:37.468520+00:00",
+   "job_id": "df873468-eb9a-4118-88e8-904c32931fa5+877a44b3-4ac8-4fa1-b94a-4588af2a6857+476c7f3e-07f4-4be5-b2d7-3e0026825dc6",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1445.0
+  },
+  {
+   "id": "m18_fem_esguia_a_nadar_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 fem_esguia nadar ['east', 'south', 'north']",
+   "balance_before": 1445.0,
+   "created": "2026-12-03T14:49:55.380884+00:00",
+   "job_id": "9d28cefa-05f3-47b1-b37f-13f4cac5a020+c2825c9d-1a4a-4953-bd56-255efdfc55fb+5f467141-c0e3-4289-9d53-6e24a66624bc",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1442.0
   }
  ],
  "lot2_authorized": true,
