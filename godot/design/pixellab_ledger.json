@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1566.0,
- "balance_verified_at": "2026-12-03T10:07:36.831440+00:00",
+ "balance_verified": 1558.0,
+ "balance_verified_at": "2026-12-03T10:37:21.278101+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -7264,6 +7264,146 @@
    ],
    "actual": 1.0,
    "balance_after": 1565.0
+  },
+  {
+   "id": "m15_flora_arbusto_floral_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora arbusto_floral",
+   "balance_before": 1565.0,
+   "created": "2026-12-03T10:33:54.579316+00:00",
+   "job_id": "m15_flora_arbusto_floral_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1564.0
+  },
+  {
+   "id": "m15_flora_arbusto_largo_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora arbusto_largo",
+   "balance_before": 1564.0,
+   "created": "2026-12-03T10:34:20.918452+00:00",
+   "job_id": "m15_flora_arbusto_largo_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1563.0
+  },
+  {
+   "id": "m15_flora_arbusto_espinhoso_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora arbusto_espinhoso",
+   "balance_before": 1563.0,
+   "created": "2026-12-03T10:34:52.252704+00:00",
+   "job_id": "m15_flora_arbusto_espinhoso_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1562.0
+  },
+  {
+   "id": "m15_equip_tronco_caido_b_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip tronco_caido_b",
+   "balance_before": 1562.0,
+   "created": "2026-12-03T10:35:16.347158+00:00",
+   "job_id": "m15_equip_tronco_caido_b_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1561.0
+  },
+  {
+   "id": "m15_equip_tronco_caido_c_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip tronco_caido_c",
+   "balance_before": 1561.0,
+   "created": "2026-12-03T10:35:46.938501+00:00",
+   "job_id": "m15_equip_tronco_caido_c_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1560.0
+  },
+  {
+   "id": "m15_equip_banco_rural_a",
+   "phase": "lot4",
+   "category": "furniture_objects",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 equip banco_rural",
+   "balance_before": 1560.0,
+   "created": "2026-12-03T10:36:16.322486+00:00",
+   "job_id": "m15_equip_banco_rural_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1559.0
+  },
+  {
+   "id": "m15_flora_arbusto_espinhoso_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora arbusto_espinhoso",
+   "balance_before": 1559.0,
+   "created": "2026-12-03T10:36:59.571878+00:00",
+   "job_id": "m15_flora_arbusto_espinhoso_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1558.0
   }
  ],
  "lot2_authorized": true,

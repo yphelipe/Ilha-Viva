@@ -1,0 +1,53 @@
+[
+ {
+  "name": "arbusto_floral",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "flowering shrub covered in small white blossoms among green leaves, rounded bush, isolated plant with no ground slab, naturalistic detailed pixel art, soft natural colors",
+  "view": "high top-down",
+  "outline": "selective outline",
+  "seed": 1831
+ },
+ {
+  "name": "arbusto_largo",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "broad low leafy green bush with layered wide leaves and a darker shaded underside, isolated plant with no ground slab, naturalistic detailed pixel art, soft natural colors",
+  "view": "high top-down",
+  "outline": "selective outline",
+  "seed": 1832
+ },
+ {
+  "name": "arbusto_espinhoso",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "tangled bramble thicket of thin thorny canes with a few dry leaves and small dark berries, isolated plant with no ground slab, naturalistic detailed pixel art, soft natural colors",
+  "view": "high top-down",
+  "outline": "selective outline",
+  "seed": 1833
+ },
+ {
+  "name": "tronco_caido_b",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "desc": "thin fallen birch log with pale peeling bark and a small cluster of bracket mushrooms, forest, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1834
+ },
+ {
+  "name": "tronco_caido_c",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "desc": "thick fallen oak trunk with two broken branch stubs and dark rotting bark, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1835
+ },
+ {
+  "name": "banco_rural",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "desc": "simple weathered wooden farm bench with two plank legs and a backrest, isolated single object with no ground, no base slab and no cast platform, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1836
+ }
+]

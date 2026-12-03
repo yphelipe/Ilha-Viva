@@ -88,6 +88,13 @@ def build():
         b = trim(b)
         for s in range(4):
             put(f"bush_{s}", season(b, s)); n += 1
+    # --- M18 lote 3: família de arbustos PixelLab (floral, largo, espinhoso); bush_<estação>_<1..3>, escala pela régua; o arbusto antigo segue como variante 0
+    for k, fid in enumerate(("arbusto_floral", "arbusto_largo", "arbusto_espinhoso"), 1):
+        pf = ART.parent / "m15" / "flora" / f"{fid}_v1.png"
+        if not pf.exists(): continue
+        im = ESC.fit(fid, trim(Image.open(pf).convert("RGBA")))[0]
+        for s in range(4):
+            put(f"bush_{s}_{k}", season(im, s)); n += 1
     # --- pedras: 3 variantes (escala e espelho)
     r = load("pedra2")
     if r is not None:
@@ -150,7 +157,7 @@ def build():
     json.dump({str(k): v for k, v in nxt.items()}, open(DATA / "flora_species.json", "w"))
     # --- M15: equipamentos PixelLab (grupo equip) substituem os props procedurais: mesmo nome, mesma âncora na base, escala para caber na pegada original
     EQUIP = {"balde": ["bucket_0", "bucket_1"], "regador": ["watering_can"], "caixote": ["crate"], "barril_cisterna": ["barrel_0", "barrel_1", "barrel_2", "barrel_3"],
-             "espantalho": ["scarecrow"], "carrinho_mao": ["wheelbarrow"], "rack_ferramentas": ["tool_rack"], "lampiao": ["lantern"], "tronco_caido": ["log"]}
+             "espantalho": ["scarecrow"], "carrinho_mao": ["wheelbarrow"], "rack_ferramentas": ["tool_rack"], "lampiao": ["lantern"], "tronco_caido": ["log"], "banco_rural": ["bench"]}
     EXTRA = {"lenha_pilha": ("woodpile", 30), "fardo_feno": ("haybale", 26)}
     def load_eq(n):
         p_ = ART.parent / "m15" / "equip" / f"{n}_v1.png"

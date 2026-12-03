@@ -100,6 +100,38 @@
    "motivo": "",
    "alvo_px": 21
   },
+  "arbusto_floral": {
+   "cat": "vegetacao",
+   "eixo": "h",
+   "m": 1.1,
+   "exag": 1.0,
+   "motivo": "M18 lote 3: família de arbustos (antes um único arbusto repetido)",
+   "alvo_px": 23
+  },
+  "arbusto_largo": {
+   "cat": "vegetacao",
+   "eixo": "w",
+   "m": 1.3,
+   "exag": 1.0,
+   "motivo": "M18 lote 3: família de arbustos",
+   "alvo_px": 27
+  },
+  "arbusto_espinhoso": {
+   "cat": "vegetacao",
+   "eixo": "h",
+   "m": 0.9,
+   "exag": 1.0,
+   "motivo": "M18 lote 3: família de arbustos",
+   "alvo_px": 19
+  },
+  "banco_rural": {
+   "cat": "equipamento",
+   "eixo": "w",
+   "m": 1.5,
+   "exag": 1.0,
+   "motivo": "M18 lote 3: equipamento rural novo (banco de madeira)",
+   "alvo_px": 31
+  },
   "tronco_caido": {
    "cat": "equipamento",
    "eixo": "w",

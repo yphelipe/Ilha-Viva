@@ -297,7 +297,9 @@ func _name_for(kind: String,v: int,season: int) -> String:
 		"tuft": return "tuft_%d_%d" % [season,v%4]
 		"flower": return "flower_%d_%d_%d" % [season,v%FLOWER_SPECIES[clampi(season,0,3)],(v/8)%2]
 		"fern": return "fern_%d" % season
-		"bush": return "bush_%d" % season
+		"bush":
+			var bv: int=v%4          # M18 lote 3: família de 4 arbustos (antigo, floral, largo, espinhoso)
+			return "bush_%d" % season if bv==0 else "bush_%d_%d" % [season,bv]
 		"reed": return "reed_%d_%d" % [season,v%2]
 		"rock": return "rock_%d" % (v%3)
 	return ""
@@ -484,7 +486,7 @@ func _objects() -> void:
 	var specs=[["barrel_0",Vector2(878,468),Vector2(12,6)],["bucket_1",Vector2(940,474),Vector2.ZERO],["watering_can",Vector2(888,520),Vector2.ZERO],
 		["crate",Vector2(1150,396),Vector2(14,6)],["scarecrow",Vector2(1010,596),Vector2(6,4)],["wheelbarrow",Vector2(722,452),Vector2(18,6)],
 		["tool_rack",Vector2(1196,336),Vector2(18,5)],["log",Vector2(420,300),Vector2.ZERO],["log",Vector2(1300,540),Vector2.ZERO],
-		["woodpile",Vector2(690,395),Vector2(20,6)],["haybale",Vector2(1120,335),Vector2(18,6)]]
+		["woodpile",Vector2(690,395),Vector2(20,6)],["haybale",Vector2(1120,335),Vector2(18,6)],["bench",Vector2(850,405),Vector2(26,6)]]
 	var lay: Dictionary=Layout.layout().get("objetos_por_funcao",{})
 	var used_log: bool=false
 	for s in specs:

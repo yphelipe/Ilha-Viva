@@ -1,0 +1,30 @@
+[
+ {
+  "name": "arbusto_espinhoso",
+  "group": "flora",
+  "cat": "terrain_flora",
+  "desc": "dense low bramble bush of thorny dark green leaves and thin reddish stems with a few small black berries, solid compact rounded shape, isolated plant with no ground slab, naturalistic detailed pixel art, soft natural colors",
+  "view": "high top-down",
+  "outline": "selective outline",
+  "seed": 1933,
+  "tent": "b"
+ },
+ {
+  "name": "tronco_caido_b",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "desc": "one thin fallen birch log lying horizontally with pale peeling bark and two small bracket mushrooms, forest, single object floating on a fully transparent background, absolutely no grass, no dirt, no soil, no wooden platform, no base, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1934,
+  "tent": "b"
+ },
+ {
+  "name": "tronco_caido_c",
+  "group": "equip",
+  "cat": "furniture_objects",
+  "desc": "one thick fallen oak log lying horizontally with a cut end ring, two short branch stubs and mossy dark bark, single object floating on a fully transparent background, absolutely no grass, no dirt, no soil, no wooden platform, no base, naturalistic detailed pixel art, rustic farm, warm earthy palette",
+  "view": "low top-down",
+  "seed": 1935,
+  "tent": "b"
+ }
+]

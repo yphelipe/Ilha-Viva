@@ -14,7 +14,7 @@ func bbox(path: String) -> Rect2i:
 const GROUP={"equipamento":"equip","interior":"interior","construcao":"build","ui":"ui","flora":"flora","vegetacao":"flora","cultivo":"flora"}
 ## sprites de equipamento já integrados no mundo (nome no atlas -> id na régua)
 const WORLD={"bucket_0":"balde","bucket_1":"balde","watering_can":"regador","crate":"caixote","barrel_0":"barril_cisterna","barrel_3":"barril_cisterna","scarecrow":"espantalho",
-	"wheelbarrow":"carrinho_mao","tool_rack":"rack_ferramentas","lantern":"lampiao","log":"tronco_caido","woodpile":"lenha_pilha","haybale":"fardo_feno"}
+	"wheelbarrow":"carrinho_mao","tool_rack":"rack_ferramentas","lantern":"lampiao","log":"tronco_caido","woodpile":"lenha_pilha","haybale":"fardo_feno","bench":"banco_rural"}
 
 func _init() -> void:
 	var ref=JSON.parse_string(FileAccess.get_file_as_string("res://design/escala_referencia_m06.json"))
