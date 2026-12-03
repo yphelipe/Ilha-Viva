@@ -175,6 +175,7 @@ const DENS_HAB={"mata_ampla":0.88,"mata_borda":0.5,"montanha":0.28,"clareira":0.
 static func _apply_atlas(data: Dictionary) -> int:
 	var sz: Vector2=Atlas.world_size()
 	data.size=[int(sz.x),int(sz.y)]
+	data["regional_water_start"]=data.river_polys.size()
 	for a in Atlas.meta().agua:
 		data.river_polys.append(a.poligono)
 	var model: Dictionary={}
