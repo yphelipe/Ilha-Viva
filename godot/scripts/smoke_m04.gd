@@ -14,11 +14,19 @@ static func fail(w,code: int,msg: String) -> void:
 	push_error("M04 smoke: "+msg)
 	w.get_tree().quit(code)
 
+## M18: as salas do povoado (venda, oficina, consultório, mercado) entram em w.rooms; as 4 construções da propriedade seguem sendo o contrato deste smoke
+static func _salas_propriedade(w) -> int:
+	var n=0
+	for k in w.rooms.keys():
+		if not bool(w.interior.get(k,{}).get("povoado",false)):
+			n+=1
+	return n
+
 static func run(w) -> void:
 	var tree=w.get_tree()
 	await tree.physics_frame
 	await tree.physics_frame
-	if w.failed or w.rooms.size()!=4 or w.textures.size()<6 or not w.hero.get("assets_ok"):
+	if w.failed or _salas_propriedade(w)!=4 or w.rooms.size()<4 or w.textures.size()<6 or not w.hero.get("assets_ok"):
 		fail(w,3,"importação de sprites/geometria")
 		return
 	var original: Vector2=w.hero.position
