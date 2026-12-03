@@ -26,30 +26,60 @@ static func box(bg: Color,border: Color,radius: int=5,bw: int=1,shadow: bool=fal
 		sb.shadow_size=4
 	return sb
 
+## Molduras funcionais compartilhadas: relevo, contorno e estado de interação.
+## Não gera ilustração: os ícones continuam vindo dos recursos PixelLab.
+static var _styles: Dictionary={}
+
+static func surface(bg: Color,edge: Color,depth: int=3) -> StyleBoxFlat:
+	var key: String="%s/%s/%d" % [bg.to_html(true),edge.to_html(true),depth]
+	if _styles.has(key):
+		return _styles[key]
+	var sb: StyleBoxFlat=box(bg,edge,3,2,false)
+	sb.border_width_bottom=depth
+	sb.content_margin_left=9.0
+	sb.content_margin_right=9.0
+	sb.content_margin_top=5.0
+	sb.content_margin_bottom=5.0
+	sb.shadow_color=Color(0.06,0.035,0.02,0.42)
+	sb.shadow_size=2
+	sb.shadow_offset=Vector2(0,2)
+	_styles[key]=sb
+	return sb
+
 static func panel() -> Panel:
 	var p=Panel.new()
-	p.add_theme_stylebox_override("panel",box(Color(WOOD.r,WOOD.g,WOOD.b,0.96),GOLD,8,2,true))
+	p.add_theme_stylebox_override("panel",surface(Color("#302317"),Color("#b9904d"),4))
+	p.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	return p
 
 static func style_button(b: Button,kind: String="primary") -> void:
-	var base: Color=MOSS
-	var edge: Color=GOLD
-	if kind=="tab":
-		base=WOOD_LIGHT
-	elif kind=="tab_on":
-		base=Color("#6a4c2a")
-		edge=Color("#f4d58a")
-	elif kind=="danger":
-		base=Color("#4a2018")
-	elif kind=="blocked":
-		base=Color("#2b2b26")
-		edge=Color("#6b6652")
-	b.add_theme_stylebox_override("normal",box(base,edge))
-	b.add_theme_stylebox_override("hover",box(base.lightened(0.18),Color("#f4d58a")))
-	b.add_theme_stylebox_override("pressed",box(base.darkened(0.2),Color("#f4d58a")))
-	b.add_theme_stylebox_override("disabled",box(Color("#2b2b26"),Color("#6b6652")))
-	b.add_theme_color_override("font_color",CREAM if kind!="blocked" else MUTED)
-	b.add_theme_color_override("font_hover_color",Color.WHITE)
+	var base: Color=Color("#344c30")
+	var edge: Color=Color("#b8a36b")
+	var ink: Color=CREAM
+	match kind:
+		"tab":
+			base=Color("#503c29")
+			edge=Color("#987244")
+		"tab_on":
+			base=Color("#e6c589")
+			edge=Color("#8d5729")
+			ink=Color("#392719")
+		"danger":
+			base=Color("#713d31")
+			edge=Color("#d19b70")
+		"blocked":
+			base=Color("#38352f")
+			edge=Color("#77705f")
+			ink=MUTED
+	b.add_theme_stylebox_override("normal",surface(base,edge))
+	b.add_theme_stylebox_override("hover",surface(base.lightened(0.10),edge.lightened(0.18)))
+	b.add_theme_stylebox_override("pressed",surface(base.darkened(0.16),edge.lightened(0.13),2))
+	b.add_theme_stylebox_override("disabled",surface(Color("#38352f"),Color("#77705f")))
+	b.add_theme_color_override("font_color",ink)
+	b.add_theme_color_override("font_hover_color",ink)
+	b.add_theme_color_override("font_pressed_color",ink)
+	b.add_theme_color_override("font_focus_color",ink)
+	b.add_theme_color_override("font_disabled_color",Color("#c4bba5"))
 	b.focus_mode=Control.FOCUS_NONE
 	_micro(b)
 
@@ -60,7 +90,7 @@ static func _micro(b: Control) -> void:
 	b.set_meta("micro",true)
 	b.resized.connect(func(): b.pivot_offset=b.size*0.5)
 	var go=func(sc: float):
-		if not b.is_inside_tree():
+		if not b.is_inside_tree() or ambiente_reduce():
 			return
 		var old=b.get_meta("tw") if b.has_meta("tw") else null
 		if old!=null and old.is_valid():
@@ -87,7 +117,7 @@ static func label(text: String,size: int=11,color: Color=CREAM,wrap: bool=true) 
 
 static func heading(text: String) -> Control:
 	var h=HBoxContainer.new()
-	var l=label(text,13,GOLD)
+	var l=label(text,14,Color("#efd093"))
 	l.autowrap_mode=TextServer.AUTOWRAP_OFF
 	h.add_child(l)
 	var line=ColorRect.new()
@@ -96,13 +126,13 @@ static func heading(text: String) -> Control:
 	line.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	h.add_child(line)
-	h.custom_minimum_size=Vector2(556,18)
+	h.custom_minimum_size=Vector2(556,22)
 	return h
 
 ## Need/quantity meter: label, value 0..1, `good_high` tells whether a high value is good (energy) or bad (hunger, thirst).
 static func meter(title: String,value: float,good_high: bool) -> Control:
 	var m=Control.new()
-	m.custom_minimum_size=Vector2(185,30)
+	m.custom_minimum_size=Vector2(185,38)
 	m.set_script(preload("res://scripts/ui_meter.gd"))
 	m.set("title",title)
 	m.set("value",clampf(value,0.0,1.0))
@@ -151,17 +181,17 @@ static func icon_for_item(id: String,item: Dictionary) -> String:
 ## Item row: icon, title + subtitle, price chip and one action button (disabled with the reason when blocked).
 static func row(icon_kind: String,title: String,subtitle: String,price_text: String,btn_text: String,cb: Callable,blocked: String="") -> Control:
 	var pc=PanelContainer.new()
-	pc.add_theme_stylebox_override("panel",box(Color(1,1,1,0.04),Color(GOLD.r,GOLD.g,GOLD.b,0.25),5,1))
-	pc.custom_minimum_size=Vector2(556,36)
+	pc.add_theme_stylebox_override("panel",box(Color("#423223"),Color("#84633b"),3,1))
+	pc.custom_minimum_size=Vector2(556,44)
 	var h=HBoxContainer.new()
 	h.add_theme_constant_override("separation",8)
 	pc.add_child(h)
-	h.add_child(icon(icon_kind,24.0))
+	h.add_child(icon(icon_kind,28.0))
 	var v=VBoxContainer.new()
 	v.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation",0)
-	v.add_child(label(title,12,CREAM,false))
-	var sub=label(blocked if blocked!="" else subtitle,10,WARN if blocked!="" else MUTED,false)
+	v.add_child(label(title,13,CREAM,true))
+	var sub=label(blocked if blocked!="" else subtitle,11,WARN if blocked!="" else MUTED,true)
 	v.add_child(sub)
 	h.add_child(v)
 	if price_text!="":
@@ -173,8 +203,8 @@ static func row(icon_kind: String,title: String,subtitle: String,price_text: Str
 	if btn_text!="":
 		var b=Button.new()
 		b.text=btn_text
-		b.add_theme_font_size_override("font_size",11)
-		b.custom_minimum_size=Vector2(78,26)
+		b.add_theme_font_size_override("font_size",12)
+		b.custom_minimum_size=Vector2(86,34)
 		style_button(b,"blocked" if blocked!="" else "primary")
 		b.disabled=blocked!=""
 		b.pressed.connect(cb)
@@ -183,12 +213,18 @@ static func row(icon_kind: String,title: String,subtitle: String,price_text: Str
 
 ## Smooth open/close: fade + small slide (0.16 s). Safe to call when the node is not in the tree.
 static func animate_open(node: Control,on: bool,instant: bool=false) -> void:
-	if instant or not node.is_inside_tree():
+	# Reabertura rápida não pode deixar um tween antigo esconder o menu novo.
+	if node.has_meta("open_tween"):
+		var old: Tween=node.get_meta("open_tween")
+		if old!=null and old.is_valid():
+			old.kill()
+	if instant or ambiente_reduce() or not node.is_inside_tree():
 		node.visible=on
 		node.modulate.a=1.0
 		node.position.y=0.0
 		return
 	var tw=node.create_tween()
+	node.set_meta("open_tween",tw)
 	if on:
 		node.visible=true
 		node.modulate.a=0.0
