@@ -14,7 +14,7 @@ var tab_rects: Array=[]
 
 func setup(v) -> void:
 	vale=v
-	custom_minimum_size=Vector2(556,226)
+	custom_minimum_size=Vector2(556,284)
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents=true
@@ -23,7 +23,7 @@ func setup(v) -> void:
 
 const MAP_K=0.25      # pixel perfeito: o chão é reduzido por caixa a 1/4 (384x196)
 func _origin() -> Vector2:
-	return Vector2(roundf((size.x-MAP_SIZE.x*MAP_K)*0.5),4.0)
+	return Vector2(roundf((size.x-MAP_SIZE.x*MAP_K)*0.5),39.0)
 
 func _reg_org(r: int) -> Vector2:
 	return Vector2(REGION_W if (r==1 or r==3) else 0.0,REGION_H if r>=2 else 0.0)
@@ -78,6 +78,24 @@ func _draw() -> void:
 		draw_texture_rect(tex,Rect2(tl,br-tl),false)
 	else:
 		draw_rect(Rect2(tl,br-tl),Color("#46603a"),true)
+	# Marcos reais do atlas, indicados por texto; não criar arte de cenário falsa.
+	var atlas=preload("res://scripts/sim/atlas.gd")
+	if atlas.available():
+		var names: Dictionary={"r3_portao_norte":"Acesso aos campos","r3_sede_pasto":"Sede do pasto","r3_pedregal":"Pedregal","r3_vau":"Vau do rio","r4_portao_norte":"Acesso à mata","r4_cabana":"Clareira da cabana","r4_mirante":"Mirante","r4_ribeirao_vau":"Vau do ribeirão","v_praca":"Praça","v_lagoa_margem":"Margem da lagoa"}
+		for n in atlas.meta().get("nos",[]):
+			if not names.has(str(n.id)):
+				continue
+			var wp: Vector2=Vector2(float(n.x),float(n.y))
+			if not _in_region(wp):
+				continue
+			var mp: Vector2=_to_screen(wp)
+			var nm: String=str(names[str(n.id)])
+			marks.append({"p":mp,"label":nm})
+			var ww: float=f.get_string_size(nm,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x
+			var px: float=clampf(mp.x-ww*0.5,tl.x+4,br.x-ww-4)
+			var py: float=clampf(mp.y-12,tl.y+12,br.y-5)
+			draw_string(f,Vector2(px+1,py+1),nm,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("#261c13"))
+			draw_string(f,Vector2(px,py),nm,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Kit.CREAM)
 	# M15: floresta e árvores = miniaturas pixel art das árvores PixelLab reais (nada de formas geométricas), ordenadas por profundidade
 	var season_i: int=clampi(int(vale.season_shown),0,3) if int(vale.season_shown)>=0 else 0
 	var tl_list: Array=[]
@@ -185,31 +203,20 @@ func _draw() -> void:
 				var lw: float=f.get_string_size(str(labels.get(lk,lk)),HORIZONTAL_ALIGNMENT_LEFT,-1,9).x
 				draw_rect(Rect2(Vector2(lb.x-lw*0.5-3,lb.y+4),Vector2(lw+6,12)),Color(0.12,0.09,0.06,0.9),true)
 				draw_string(f,Vector2(lb.x-lw*0.5,lb.y+13),str(labels.get(lk,lk)),HORIZONTAL_ALIGNMENT_LEFT,-1,9,Kit.CREAM)
-	# abas de região
+	# PF-29: cabeçalho separado da área ilustrada. Abas não escondem o título.
 	tab_rects.clear()
-	if _has_village():
-		var names: Array=REGION_NAMES
-		var xr: float=br.x-10.0
-		tab_rects.resize(_n_regions())
-		for i in range(_n_regions()-1,-1,-1):
-			var tw2: float=f.get_string_size(str(names[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,11).x
-			var rr: Rect2=Rect2(Vector2(xr-tw2-14.0,tl.y+8.0),Vector2(tw2+14.0,18.0))
-			xr=rr.position.x-6.0
-			tab_rects[i]=rr
-			draw_rect(rr,Color("#2a1f14") if i!=region else Color("#5a4326"),true)
-			draw_rect(rr,Kit.GOLD if i==region else Color(0.85,0.72,0.42,0.5),false,1.5 if i==region else 1.0)
-			draw_string(f,rr.position+Vector2(7,13),str(names[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Kit.GOLD if i==region else Kit.CREAM)
-	# cartucho do título (faixa de madeira com dobras) e barra de escala real (20,6 px = 1 m)
-	var tt: String=str(REGION_TITLES[clampi(region,0,3)])
-	var tw: float=f.get_string_size(tt,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
-	var rb: Rect2=Rect2(tl+Vector2(10,8),Vector2(tw+22,20))
-	draw_colored_polygon(PackedVector2Array([rb.position+Vector2(-8,4),rb.position+Vector2(0,4),rb.position+Vector2(0,20),rb.position+Vector2(-8,20),rb.position+Vector2(-3,12)]),Color("#4a3622"))
-	draw_colored_polygon(PackedVector2Array([rb.end+Vector2(8,-16),rb.end+Vector2(0,-16),rb.end,rb.end+Vector2(8,0),rb.end+Vector2(3,-8)]),Color("#4a3622"))
-	draw_rect(rb,Color("#2a1f14"),true)
-	draw_rect(rb,Kit.GOLD,false,1.5)
-	draw_string(f,rb.position+Vector2(11,15),tt,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Kit.GOLD)
-	var kk: float=minf(size.x/MAP_SIZE.x,(size.y-22.0)/MAP_SIZE.y)
-	var m50: float=50.0*20.6*kk
+	var count: int=_n_regions()
+	var gap: float=5.0
+	var tw: float=minf(132.0,(size.x-16.0-gap*float(count-1))/float(count))
+	var ox: float=(size.x-(tw*count+gap*(count-1)))*0.5
+	for i in range(count):
+		var rr: Rect2=Rect2(ox+float(i)*(tw+gap),3,tw,28)
+		tab_rects.append(rr)
+		draw_rect(rr,Color("#e6c589") if i==region else Color("#503c29"),true)
+		draw_rect(rr,Color("#8d5729") if i==region else Color("#987244"),false,2.0)
+		draw_string(f,rr.position+Vector2(0,18),str(REGION_NAMES[i]),HORIZONTAL_ALIGNMENT_CENTER,tw,12,Color("#392719") if i==region else Kit.CREAM)
+	# Escala usa a mesma transformação fixa dos marcadores e da textura.
+	var m50: float=50.0*20.6*MAP_K
 	var sb: Vector2=Vector2(tl.x+14,br.y-14)
 	draw_rect(Rect2(sb-Vector2(2,6),Vector2(m50+4,12)),Color(0.12,0.09,0.06,0.65),true)
 	draw_line(sb,sb+Vector2(m50,0),Kit.CREAM,2.0)
@@ -220,7 +227,13 @@ func _draw() -> void:
 	draw_rect(Rect2(tl+Vector2(2,2),br-tl-Vector2(4,4)),Kit.GOLD,false,1.0)
 	for cr in [tl,Vector2(br.x,tl.y),br,Vector2(tl.x,br.y)]:
 		draw_circle(cr,3.0,Kit.GOLD)
-	draw_string(f,Vector2(8,size.y-6),(picked if picked!="" else "Toque em um marcador: construções, moradores, criação, você."),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Kit.GOLD)
+	# A indicação de destino usa os marcos do atlas, não uma rota física prometida.
+	var info: String=picked if picked!="" else region_hint(region)
+	draw_string(f,Vector2(8,size.y-23),str(REGION_TITLES[region]),HORIZONTAL_ALIGNMENT_LEFT,size.x-16,12,Kit.CREAM)
+	draw_string(f,Vector2(8,size.y-7),info,HORIZONTAL_ALIGNMENT_LEFT,size.x-16,11,Kit.GOLD)
+
+static func region_hint(r: int) -> String:
+	return ["Leste: povoado. Sul: campos baixos, pela estrada da horta.","Sul: mata alta, pela estrada após o mercado.","Norte: propriedade. Leste: trilha do ribeirão.","Norte: povoado. Oeste: trilha para os campos."][clampi(r,0,3)]
 
 static var _itex: Dictionary={}
 func _icon(name: String) -> Texture2D:
