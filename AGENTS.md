@@ -1,5 +1,8 @@
 # Ilha Viva | YNOVIQ Studios
 
+## Gate permanente obrigatório | Pente-fino de qualidade (03/12/2026)
+Por decisão expressa do usuário, toda retomada, implementação, auditoria e entrega deve aplicar `.agents/skills/pente-fino-qualidade-ilha-viva/SKILL.md` sem esperar novo pedido, inclusive comandos curtos de continuidade. Claude Code tem entrada em `.claude/skills/pente-fino-qualidade-ilha-viva/SKILL.md`. Reproduzir, corrigir causa, comprovar regressão, validar cena/aparelho e reportar evidências. Nunca declarar conclusão sem prova; manter pendências cumulativas. Esta regra vale para todos os agentes, complementa IV vigentes e skills existentes. Integrar seletivamente na branch ativa preservando versões mais recentes destes arquivos.
+
 ## Leitura obrigatória M16+ | 02/12/2026
 Antes de formular ou executar macromissão, consultar `Ilha_Viva_Obsidian/docs/DIRETRIZES_PERMANENTES_E_GATES_DE_QUALIDADE.md` e os documentos vinculados. Aplicar IV-01 a IV-17, registrar requisitos afetados e evidências, conciliar checkpoint/HEAD/ledger, preservar saves e arte aprovada. Não tratar CI ou percentual interno como aprovação artística/comercial. Na sincronização, incorporar esta seção ao AGENTS vigente na branch ativa, sem sobrescrever instruções mais recentes. Esta é revisão documental de planejamento; consultar checkpoint ativo para estado real.
 
