@@ -724,6 +724,13 @@ static func run(w) -> void:
 	# e marcos que a máscara de bloqueio de água permite alcançar.
 	print("PF29_ROTAS_SEM_NADO ",JSON.stringify({"regioes":rch2.regioes,"destinos_bloqueados":rch2.chaves_inalcancaveis,"ilhas":rch2.ilhas}))
 	w.hero.collision_mask=mask0
+	if float(w.data.size[1])>784.0:
+		if w.shallow_fords.is_empty():
+			fail(w,52,"PF30: vaus do atlas não carregados")
+			return
+		if "r3_pedregal" in rch2.chaves_inalcancaveis:
+			fail(w,53,"PF30: pedregal ainda inacessível sem natação")
+			return
 	if float(rch.fracao)<0.98 or not rch.ilhas.is_empty() or not rch.chaves_inalcancaveis.is_empty():
 		fail(w,50,"mapa não navegável para o herói saudável: %s" % JSON.stringify(rch))
 		return
