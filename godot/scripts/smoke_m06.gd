@@ -80,7 +80,7 @@ static func fauna_dist_pts(pts: Array) -> Dictionary:
 ## M18 sprint final: navegabilidade do mapa. Busca em grade (passo 10 px, colisor REAL do herói via test_move) a partir do ponto inicial de jogo, sobre TODO o mapa
 ## (propriedade + povoado). Exige: as portas do povoado e os pontos-chave sao alcancaveis (apos o spawn andando), e nenhuma area livre grande (>= 40 celulas) fica
 ## isolada. Devolve "" se ok; o resumo (celulas livres/alcancadas, ilhas) vai ao log como M18_ALCANCE.
-static func alcance_checks(w,passo: float=10.0) -> Dictionary:
+static func alcance_checks(w,passo: float=10.0,registrar_rota: bool=false) -> Dictionary:
 	var sz: Vector2=Vector2(float(w.data.size[0]),float(w.data.size[1]))
 	var start: Vector2=Vector2(float(w.data.player.x),float(w.data.player.y))
 	var xf: Transform2D=w.hero.global_transform
@@ -95,6 +95,7 @@ static func alcance_checks(w,passo: float=10.0) -> Dictionary:
 				livre[Vector2i(i,j)]=true
 	var visto: Dictionary={}
 	var comp_de: Dictionary={}
+	var pais: Dictionary={}
 	var ilhas: Array=[]
 	var comps: Array=[]
 	var todas: Array=livre.keys()
@@ -121,6 +122,8 @@ static func alcance_checks(w,passo: float=10.0) -> Dictionary:
 					# passo real: o herói precisa conseguir mover da celula para a vizinha (nao so estar livre nas duas)
 					if not w.hero.test_move(Transform2D(0.0,Vector2(cur.x*passo,cur.y*passo)),Vector2(d.x*passo,d.y*passo)):
 						comp_de[nb]=id
+						if registrar_rota and id==0:
+							pais[nb]=cur
 						fila.append(nb)
 		comps.append({"n":n,"cx":sx/n*passo,"cy":sy/n*passo})
 		var x0: int=999999
@@ -141,6 +144,7 @@ static func alcance_checks(w,passo: float=10.0) -> Dictionary:
 		if i!=main_id and int(comps[i].n)>=40:
 			ilhas.append({"celulas":comps[i].n,"centro":[roundi(comps[i].cx),roundi(comps[i].cy)],"bbox":comps[i].bbox})
 	var falta: Array=[]
+	var rota: Array[Vector2]=[]
 	var chaves: Dictionary={}
 	var atlas=preload("res://scripts/sim/atlas.gd")
 	var regional: Dictionary={}
@@ -167,7 +171,62 @@ static func alcance_checks(w,passo: float=10.0) -> Dictionary:
 					ok=true
 		if not ok:
 			falta.append(nome)
-	return {"livres":livre.size(),"alcancadas":reach,"fracao":float(reach)/maxf(float(livre.size()),1.0),"ilhas":ilhas,"chaves_inalcancaveis":falta,"regioes":regional,"mapa":[int(sz.x),int(sz.y)]}
+		if registrar_rota and nome=="r3_pedregal" and main_id==0:
+			# O destino deve estar no raio de descoberta do jogo (26 px).
+			var alvo: Vector2i=pc
+			var melhor: float=26.0
+			var achou: bool=false
+			for dx in range(-3,4):
+				for dy in range(-3,4):
+					var cand: Vector2i=pc+Vector2i(dx,dy)
+					var dist: float=Vector2(cand.x*passo,cand.y*passo).distance_to(chaves[nome])
+					if comp_de.get(cand,-2)==main_id and dist<melhor:
+						alvo=cand
+						melhor=dist
+						achou=true
+			if achou:
+				var origem: Vector2i=Vector2i(roundi(start.x/passo),roundi(start.y/passo))
+				var cursor: Vector2i=alvo
+				while cursor!=origem and pais.has(cursor):
+					rota.append(Vector2(cursor.x*passo,cursor.y*passo))
+					cursor=pais[cursor]
+				if cursor==origem:
+					rota.append(Vector2(origem.x*passo,origem.y*passo))
+					rota.reverse()
+				else:
+					rota.clear()
+	return {"rota_pedregal":rota,"livres":livre.size(),"alcancadas":reach,"fracao":float(reach)/maxf(float(livre.size()),1.0),"ilhas":ilhas,"chaves_inalcancaveis":falta,"regioes":regional,"mapa":[int(sz.x),int(sz.y)]}
+
+## PF-33: reproduz a rota com o colisor real em passos de 1 px, ida e volta.
+## Não simula toque nem o relógio de gameplay.
+static func rota_pedregal_checks(w,rota: Array) -> Dictionary:
+	var res: Dictionary={"ok":false,"passos":0,"distancia_px":0.0,"erro":""}
+	if rota.size()<2:
+		res.erro="rota até o raio de descoberta não encontrada"
+		return res
+	var saved: Vector2=w.hero.position
+	var mask0: int=w.hero.collision_mask
+	w.hero.collision_mask=3
+	w.hero.position=rota[0]
+	var trajeto: Array=rota.duplicate()
+	for i in range(rota.size()-2,-1,-1):
+		trajeto.append(rota[i])
+	for i in range(1,trajeto.size()):
+		var alvo: Vector2=trajeto[i]
+		while w.hero.position.distance_to(alvo)>0.05:
+			var mv: Vector2=(alvo-w.hero.position).limit_length(1.0)
+			if w.hero.test_move(w.hero.global_transform,mv):
+				res.erro="colisão em %s rumo a %s" % [str(w.hero.position),str(alvo)]
+				break
+			w.hero.position+=mv
+			res.passos+=1
+			res.distancia_px+=mv.length()
+		if res.erro!="":
+			break
+	res.ok=res.erro=="" and w.hero.position.distance_to(rota[0])<=0.05
+	w.hero.position=saved
+	w.hero.collision_mask=mask0
+	return res
 
 ## M18: faixa de acesso das construções da propriedade. Para cada porta (interior_layout): (1) a linha de 56 px para fora da porta está livre de colisores;
 ## (2) busca em grade (passo 5 px, colisores reais) liga o ponto de saída a algum vértice de trilha (data.paths) — nada de porta emparedada por troncos, tocos ou pedras.
@@ -716,9 +775,12 @@ static func run(w) -> void:
 	var mask0: int=w.hero.collision_mask
 	w.hero.collision_mask=1          # heroi saudavel: vara/nada a agua funda (vale.gd::_update_water)
 	var rch: Dictionary=alcance_checks(w)
+	rch.erase("rota_pedregal")
 	print("M18_ALCANCE saudavel ",JSON.stringify(rch))
 	w.hero.collision_mask=3          # heroi exausto (energia < 0,15): a agua funda bloqueia
-	var rch2: Dictionary=alcance_checks(w)
+	var rch2: Dictionary=alcance_checks(w,10.0,true)
+	var rota_pedregal: Array=rch2.get("rota_pedregal",[])
+	rch2.erase("rota_pedregal")
 	print("M18_ALCANCE exausto ",JSON.stringify(rch2))
 	# Não confundir acesso com natação: relatar explicitamente as regiões
 	# e marcos que a máscara de bloqueio de água permite alcançar.
@@ -728,8 +790,13 @@ static func run(w) -> void:
 		if w.shallow_fords.is_empty():
 			fail(w,52,"PF30: vaus do atlas não carregados")
 			return
-		if "r3_pedregal" in rch2.chaves_inalcancaveis:
-			fail(w,53,"PF30: pedregal ainda inacessível sem natação")
+		if not rch2.chaves_inalcancaveis.is_empty() or not rch2.ilhas.is_empty():
+			fail(w,53,"PF33: destinos ou áreas isoladas sem natação: %s" % JSON.stringify(rch2))
+			return
+		var percurso: Dictionary=rota_pedregal_checks(w,rota_pedregal)
+		print("PF33_PEDREGAL_IDA_VOLTA ",JSON.stringify(percurso))
+		if not percurso.ok:
+			fail(w,54,"PF33: rota do pedregal não reproduzível: %s" % percurso.erro)
 			return
 	if float(rch.fracao)<0.98 or not rch.ilhas.is_empty() or not rch.chaves_inalcancaveis.is_empty():
 		fail(w,50,"mapa não navegável para o herói saudável: %s" % JSON.stringify(rch))
