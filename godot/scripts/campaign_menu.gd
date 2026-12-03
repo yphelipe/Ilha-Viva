@@ -14,6 +14,11 @@ var body: VBoxContainer
 var tabs: GridContainer
 var note: Label
 var draft: Dictionary={}
+var work_meter: Control
+var work_remaining: Label
+var work_refresh: float=0.0
+var work_id: String=""
+var scroll: ScrollContainer
 
 func setup(v,cs) -> void:
 	vale=v
@@ -28,15 +33,15 @@ func setup(v,cs) -> void:
 	add_child(bg)
 	tabs=GridContainer.new()
 	tabs.columns=6
-	tabs.position=Vector2(20,14)
+	tabs.position=Vector2(20,17)
 	tabs.add_theme_constant_override("h_separation",3)
 	tabs.add_theme_constant_override("v_separation",3)
 	add_child(tabs)
 	for t in [["status","Status"],["inv","Inventário"],["map","Mapa"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["village","Aldeia"],["diary","Diário"]]:
 		var b=Button.new()
 		b.text=t[1]
-		b.custom_minimum_size=Vector2(92,24)
-		b.add_theme_font_size_override("font_size",11)
+		b.custom_minimum_size=Vector2(95,28)
+		b.add_theme_font_size_override("font_size",12)
 		Kit.style_button(b,"tab")
 		b.pressed.connect(func(): _tab(t[0]))
 		tabs.add_child(b)
@@ -48,17 +53,20 @@ func setup(v,cs) -> void:
 	Kit.style_button(close,"danger")
 	close.pressed.connect(func(): toggle(false))
 	tabs.add_child(close)
-	var scroll=ScrollContainer.new()
-	scroll.position=Vector2(20,76)
-	scroll.size=Vector2(600,246)
+	scroll=ScrollContainer.new()
+	scroll.position=Vector2(20,84)
+	scroll.size=Vector2(600,236)
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	body=VBoxContainer.new()
-	body.custom_minimum_size=Vector2(590,0)
+	body.custom_minimum_size=Vector2(580,0)
+	body.add_theme_constant_override("separation",6)
 	scroll.add_child(body)
 	note=Label.new()
-	note.position=Vector2(22,326)
-	note.add_theme_font_size_override("font_size",11)
+	note.position=Vector2(24,326)
+	note.size=Vector2(592,22)
+	note.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	note.add_theme_font_size_override("font_size",12)
 	note.add_theme_color_override("font_color",Kit.GOLD)
 	add_child(note)
 
@@ -71,10 +79,17 @@ func toggle(on: bool) -> void:
 	vale.hero.set("frozen",on or camps.working)
 
 func _tab(t: String) -> void:
+	var changed: bool=tab!=t
 	tab=t
+	work_meter=null
+	work_remaining=null
+	work_id=""
+	if changed and is_instance_valid(scroll):
+		scroll.scroll_vertical=0
 	for k in tab_buttons:
 		Kit.style_button(tab_buttons[k],"tab_on" if k==t else "tab")
 	for ch in body.get_children():
+		body.remove_child(ch)
 		ch.queue_free()
 	match t:
 		"status":
@@ -101,7 +116,7 @@ func _tab(t: String) -> void:
 func _label(text: String) -> void:
 	var l=Label.new()
 	l.text=text
-	l.add_theme_font_size_override("font_size",11)
+	l.add_theme_font_size_override("font_size",12)
 	l.add_theme_color_override("font_color",Kit.CREAM)
 	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size=Vector2(580,0)
@@ -119,7 +134,7 @@ func _row(icon_kind: String,title: String,subtitle: String,price: String,btn: St
 func _button(text: String,cb: Callable) -> void:
 	var b=Button.new()
 	b.text=text
-	b.custom_minimum_size=Vector2(580,30)
+	b.custom_minimum_size=Vector2(580,36)
 	b.add_theme_font_size_override("font_size",12)
 	b.focus_mode=Control.FOCUS_NONE
 	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
@@ -396,6 +411,9 @@ func _village() -> void:
 
 func _works() -> void:
 	var c: Dictionary=camps.camp()
+	if c.work!=null:
+		_build_work_progress(c.work)
+	_heading("Reformas e melhorias")
 	_label("Obras exigem madeira recolhida (kg C) e tempo. Vá até o local e use a ação 'Reformar'. Madeira: %.1f kg C." % Campaign.qty(c,"madeira"))
 	for id in ["galinheiro","deposito","cerca_horta","celeiro"]:
 		var info: Dictionary=Campaign.repair_info(c,id)
@@ -417,6 +435,49 @@ func _works() -> void:
 	if c.work!=null:
 		_button("Cancelar obra atual",func(): camps.perform({"kind":"cancel_work"}); _tab("works"))
 
+## O timer lê os minutos restantes do modelo; nunca inventa um relógio paralelo.
+func _build_work_progress(w: Dictionary) -> void:
+	work_id=str(w.get("id",""))
+	var catalog: Dictionary=Campaign.UPGRADES if str(w.get("kind",""))=="upgrade" else Campaign.STRUCTS
+	var title: String=str(catalog.get(work_id,{}).get("name",work_id))
+	_heading("Em construção: "+title)
+	work_meter=Kit.meter("Progresso da obra",0.0,true)
+	work_meter.set("progress_mode",true)
+	body.add_child(work_meter)
+	work_remaining=Kit.label("",12,Kit.GOLD)
+	body.add_child(work_remaining)
+	_update_work_progress(w)
+
+static func work_fraction(w: Dictionary) -> float:
+	return clampf(1.0-float(w.get("remaining",0.0))/maxf(float(w.get("total",1.0)),0.001),0.0,1.0)
+
+static func work_time(w: Dictionary) -> String:
+	var mins: int=maxi(0,ceili(float(w.get("remaining",0.0))))
+	return "%dh %02dmin no jogo" % [floori(float(mins)/60.0),mins%60] if mins>=60 else "%d min no jogo" % mins
+
+func _update_work_progress(w: Dictionary) -> void:
+	if is_instance_valid(work_meter):
+		work_meter.set("value",work_fraction(w))
+		work_meter.queue_redraw()
+	if is_instance_valid(work_remaining):
+		work_remaining.text="Restante: "+work_time(w)
+
+func _process(delta: float) -> void:
+	if not visible or tab!="works" or camps==null:
+		return
+	work_refresh-=delta
+	if work_refresh>0.0:
+		return
+	work_refresh=0.20
+	var w=camps.camp().work
+	if w==null:
+		if work_id!="":
+			_tab("works")
+	elif str(w.get("id",""))!=work_id or not is_instance_valid(work_meter):
+		_tab("works")
+	else:
+		_update_work_progress(w)
+
 func _acts() -> void:
 	var c: Dictionary=camps.camp()
 	_label("Ações pessoais")
@@ -437,6 +498,7 @@ func _acts() -> void:
 		b.add_theme_font_size_override("font_size",12)
 		b.focus_mode=Control.FOCUS_NONE
 		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		Kit.style_button(b,"blocked" if why!="" else "primary")
 		b.disabled=why!=""
 		var kg2: float=maxf(kg,0.5)
 		b.pressed.connect(func():
