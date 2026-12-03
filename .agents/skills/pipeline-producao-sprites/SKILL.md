@@ -38,3 +38,7 @@ Diretriz explícita do jogador: pixel art bem desenhada, reconhecível, rica em 
 ## Aprendizado CP-37 (Godot M05)
 - Sem gerador externo gratuito, usar pipeline procedural reproduzível (`tools/animal_rig.py`, `tools/world_art.py`) e registrar manifesto; PixelLab (1 geração) e Higgsfield (0,55 crédito) ficaram sem uso.
 - O manifesto do rig guarda pés por quadro para testes automáticos de deslizamento.
+
+
+## IV-21 | Teste permanente do jogador de Stardew Valley (03/12/2026)
+Aplicar obrigatoriamente `Ilha_Viva_Obsidian/docs/TESTE_DO_JOGADOR_STARDEW_IV21.md` a toda tarefa, antes de implementar e antes de aceitar a entrega: avaliar pela perspectiva de jogador experiente de Stardew Valley, em arte, ambiente, personagens, mecânicas, controles, progressão, imersão e experiência. Comparar evidência de jogo real com a referência; classificar inferior/comparável/superior/não verificado, justificar e corrigir o que estiver inferior. Melhor que antes não equivale à régua atingida. Manter identidade original, 100% arte final PixelLab e **sem combate do jogador**; preservar ecologia natural e manejo não violento. Não declarar aprovação humana nem experiência de jogo sem acesso. Usar checklist cumulativo, não criar relatórios redundantes. Esta regra é compartilhada entre ChatGPT, Claude, Codex e quaisquer agentes. Integrar seletivamente na branch ativa preservando as mudanças recentes.
