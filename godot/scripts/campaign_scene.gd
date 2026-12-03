@@ -383,9 +383,34 @@ func _struct_pos(id: String) -> Vector2:
 			return Vector2(915,482)
 	return Vector2.INF
 
+## Acoes de ferramenta (botao proprio) x acoes de contexto (botao de acao: conversar, porta, dormir, reformar...).
+const TOOL_KINDS=["plant","harvest","water","wood","fish","milk","eggs","trough","manger"]
+const TOOL_NAMES={"plant":["Enxada","Plantar"],"harvest":["Foice","Colher"],"water":["Regador","Regar"],"wood":["Machado","Cortar"],"fish":["Vara","Pescar"],"milk":["Balde","Ordenhar"],"eggs":["Cesto","Ovos"],"trough":["Cocho","Racao"],"manger":["Forcado","Feno"]}
+
+static func pick_tool(acts: Array) -> Dictionary:
+	for a in acts:
+		if str(a.kind) in TOOL_KINDS:
+			return a
+	return {}
+
+static func pick_primary(acts: Array) -> Dictionary:
+	for a in acts:
+		if not (str(a.kind) in TOOL_KINDS):
+			return a
+	return {}
+
+func tool_action() -> Dictionary:
+	return pick_tool(actions_here())
+
+func primary_action() -> Dictionary:
+	return pick_primary(actions_here())
+
+func tool_names(a: Dictionary) -> Array:
+	return TOOL_NAMES.get(str(a.get("kind","")),["",""]) if not a.is_empty() else ["",""]
+
 func primary_label() -> String:
-	var a=actions_here()
-	return a[0].label if not a.is_empty() else ""
+	var a: Dictionary=primary_action()
+	return str(a.label) if not a.is_empty() else ""
 
 func perform(a: Dictionary) -> void:
 	# Animated actions: the clip starts now and the effect is applied at the contact instant (hoe hits soil before it changes).

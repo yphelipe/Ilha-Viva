@@ -17,6 +17,8 @@ const CELL_H=112.0
 const COLS=8
 const ROWS=7
 const SCHEMA=2
+## M18: ponto de partida do 2o grupo de coelhos (livre de colisores, validado com a fisica real; ver smoke M18_SITIOS)
+const RABBIT_SITE_OVERRIDE={5:Vector2(1099.0,199.0)}
 ## diet: ordered [pool, assimilation, floor kg C m-2 that must stay in the cell].
 ## landscape: share of daily intake obtained outside the map (home range > map).
 ## paddock: Chebyshev cell radius of the fenced range (-1 = free).
@@ -93,11 +95,16 @@ static func create(animals: Array,opts: Dictionary={}) -> Dictionary:
 		var sex="F" if kind=="hen" else "M" if kind=="rooster" else ("F" if int(a.id)%2==0 else "M")
 		var id: int=st.nextId
 		st.nextId+=1
-		var ind=individual(id,kind,float(a.x),float(a.y),sex,365 if kind!="rabbit" else 160)
+		var px: float=float(a.x)
+		var py: float=float(a.y)
+		if kind=="rabbit" and RABBIT_SITE_OVERRIDE.has(int(a.id)):
+			px=RABBIT_SITE_OVERRIDE[int(a.id)].x          # M18: colonias em dois pontos distantes (antes: 6 coelhos a 60 px uns dos outros)
+			py=RABBIT_SITE_OVERRIDE[int(a.id)].y
+		var ind=individual(id,kind,px,py,sex,365 if kind!="rabbit" else 160)
 		ind.source=str(a.kind)+"_"+str(a.id)
 		st.animals.append(ind)
 		if kind=="rabbit":
-			rabbit_sites.append(Vector2(a.x,a.y))
+			rabbit_sites.append(Vector2(px,py))
 	# Extra cows (stocking experiments) share the paddock of the first.
 	while cow_done<cows and cow_done>0:
 		var first=null
@@ -110,7 +117,7 @@ static func create(animals: Array,opts: Dictionary={}) -> Dictionary:
 		st.animals.append(ind)
 		cow_done+=1
 	# Six rabbit founders (3 F, 3 M) instead of the unviable Campo 20 pair.
-	var extra=[["F",Vector2(-26,14)],["M",Vector2(22,-12)],["F",Vector2(30,18)],["M",Vector2(-18,-16)]]
+	var extra=[["F",Vector2(-36,20)],["M",Vector2(32,-18)],["F",Vector2(42,24)],["M",Vector2(-28,-24)]]
 	var sexes_present={"F":0,"M":0}
 	for a in st.animals:
 		if a.kind=="rabbit":

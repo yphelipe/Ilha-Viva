@@ -220,6 +220,15 @@ static func build_volume_sliders(parent: Control,vale_ref: Node) -> void:
 
 ## Camera zoom presets (M11). 4/3, 5/3 and 2 give exact 4x, 5x and 6x pixels on a 1080p-class phone (viewport 640x360 = 3x base); persisted in user://config.cfg.
 const ZOOMS=[["Padrão (1,35x)",1.35],["Longe (4/3 = 4x exato)",1.3333],["Perto (5/3 = 5x exato)",1.6667],["Muito perto (2x = 6x exato)",2.0]]
+## Zoom efetivo em razao INTEIRA de pixels de tela por pixel de arte (M18 sprint final): o viewport 640x360 escala por min(janela/640, janela/360);
+## 1,35 x 3,0 = 4,05 no S23 (e 2,03 na captura 1170x540) repete colunas de pixel em larguras desiguais = serrilhado. Aqui o zoom vira inteiro/escala.
+static func snap_zoom(z: float,win: Vector2=Vector2.ZERO) -> float:
+	var w: Vector2=win if win!=Vector2.ZERO else Vector2(DisplayServer.window_get_size())
+	var sc: float=minf(w.x/640.0,w.y/360.0)
+	if sc<=0.5:
+		return z
+	return maxf(1.0,roundf(z*sc))/sc
+
 static func load_zoom() -> float:
 	var cf=ConfigFile.new()
 	if cf.load("user://config.cfg")==OK:
@@ -253,7 +262,7 @@ static func build_camera_option(parent: Control,vale_ref: Node) -> void:
 				if ch is Camera2D:
 					cam=ch
 		if cam!=null:
-			cam.zoom=Vector2.ONE*z)
+			cam.zoom=Vector2.ONE*snap_zoom(z))
 	row.add_child(l)
 	row.add_child(ob)
 	parent.add_child(row)

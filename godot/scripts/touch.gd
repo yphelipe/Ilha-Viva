@@ -1,5 +1,8 @@
 extends Control
 signal action_pressed
+signal tool_pressed
+var tool_label: String = ""
+var tool_sub: String = ""
 var action_label: String = ""
 var axis: Vector2 = Vector2.ZERO
 var running: bool = false
@@ -26,6 +29,8 @@ func _input(event: InputEvent) -> void:
 			if _in_stick_zone(event.position,s,lay) and event.position.y>s.y*.55 and move_id<0:
 				move_id=event.index
 				anchor=event.position
+			elif event.position.distance_to(lay.tool)<lay.tool_r+6.0:
+				tool_pressed.emit()
 			elif event.position.distance_to(lay.act)<lay.act_r+4.0 and action_label!="":
 				action_pressed.emit()
 			elif event.position.distance_to(lay.run)<lay.run_r+14.0 and run_id<0:
@@ -78,6 +83,7 @@ func _draw() -> void:
 	draw_line(rc+Vector2(-12,2),rc+Vector2(1,2),ic,2.0)
 	draw_line(rc+Vector2(-9,8),rc+Vector2(4,8),ic,2.0)
 	draw_polyline(PackedVector2Array([rc+Vector2(6,-6),rc+Vector2(12,2),rc+Vector2(6,10)]),ic,2.2)
+	_draw_tool(lay,ring,hc)
 	if action_label!="":
 		var ac: Vector2=lay.act
 		var ar: float=lay.act_r
@@ -86,14 +92,55 @@ func _draw() -> void:
 		draw_arc(ac,ar,0,TAU,40,Color(0.98,0.90,0.66,1.0),2.5,true)
 		# rótulo em até duas linhas, com fonte ajustada ao círculo (nada é cortado)
 		var words: PackedStringArray=action_label.split(" ",false)
-		var lines: Array=[action_label]
-		if words.size()>=2:
-			lines=[words[0]," ".join(words.slice(1))]
-		var longest: int=0
-		for ln in lines:
-			longest=maxi(longest,str(ln).length())
-		var fs: int=mini(int(round(13.0*float(lay.k)*Prefs.text_scale())),int(floor(ar*1.75/(0.52*float(maxi(longest,1))))))
-		fs=maxi(fs,8)
+		var font: Font=ThemeDB.fallback_font
+		var fs: int=maxi(int(round(13.0*float(lay.k)*Prefs.text_scale())),8)
+		# progresso "(0/4)" vai para linha propria; o resto divide em 1-2 linhas pela menor largura maxima
+		var prog: String=""
+		if words.size()>=2 and str(words[words.size()-1]).begins_with("("):
+			prog=str(words[words.size()-1])
+			words=words.slice(0,words.size()-1)
+		var lines: Array=[" ".join(words)]
+		var best: float=INF
+		for cut in range(1,words.size()):
+			var l1: String=" ".join(words.slice(0,cut))
+			var l2: String=" ".join(words.slice(cut))
+			var w: float=maxf(font.get_string_size(l1,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x,font.get_string_size(l2,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x)
+			if w<best:
+				best=w
+				lines=[l1,l2]
+		if prog!="":
+			lines.append(prog)
+		# fonte reduzida ate a linha mais larga caber no circulo (medido, nada e cortado)
+		while fs>8:
+			var wmax: float=0.0
+			for ln in lines:
+				wmax=maxf(wmax,font.get_string_size(str(ln),HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x)
+			if wmax<=ar*1.78:
+				break
+			fs-=1
 		var y0: float=ac.y+fs*0.35-(lines.size()-1)*fs*0.55
 		for i in range(lines.size()):
-			draw_string(ThemeDB.fallback_font,Vector2(ac.x-ar,y0+i*fs*1.1),str(lines[i]),HORIZONTAL_ALIGNMENT_CENTER,ar*2.0,fs,Color.WHITE)
+			var lw: float=font.get_string_size(str(lines[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
+			draw_string(font,Vector2(ac.x-lw*0.5,y0+i*fs*1.1),str(lines[i]),HORIZONTAL_ALIGNMENT_LEFT,-1,fs,Color.WHITE)
+
+## Botao de FERRAMENTA (M18 sprint final): sempre visivel; mostra a ferramenta e o verbo do contexto (Enxada/Plantar, Regador/Regar, Machado/Cortar, Vara/Pescar).
+## Sem uso de ferramenta no lugar, fica apagado e diz "Ferramenta" (tocar explica onde usar).
+func _draw_tool(lay: Dictionary,ring: Color,hc: bool) -> void:
+	var tc: Vector2=lay.tool
+	var tr: float=lay.tool_r
+	var on: bool=tool_label!=""
+	draw_circle(tc+Vector2(0,2),tr+2,Color(0,0,0,0.25))
+	draw_circle(tc,tr,Color(0.30,0.46,0.26,0.96) if on else Color(0.20,0.20,0.18,0.80 if hc else 0.62))
+	draw_arc(tc,tr,0,TAU,40,Color(0.98,0.90,0.66,1.0) if on else Color(ring.r,ring.g,ring.b,0.55),2.5 if on else 1.5,true)
+	var k: float=float(lay.k)*Prefs.text_scale()
+	var l1: String=tool_label if on else "Ferra-\nmenta"
+	var fs: int=maxi(int(round(12.0*k)),8)
+	var f: Font=ThemeDB.fallback_font
+	var col: Color=Color.WHITE if on else Color(1,1,1,0.65)
+	if on:
+		draw_string(f,Vector2(tc.x-tr,tc.y-fs*0.15),l1,HORIZONTAL_ALIGNMENT_CENTER,tr*2.0,fs,col)
+		draw_string(f,Vector2(tc.x-tr,tc.y+fs*1.05),tool_sub,HORIZONTAL_ALIGNMENT_CENTER,tr*2.0,maxi(fs-2,7),Color(1.0,0.95,0.7))
+	else:
+		var parts: PackedStringArray=l1.split("\n")
+		for i in range(parts.size()):
+			draw_string(f,Vector2(tc.x-tr,tc.y+fs*0.35-(parts.size()-1)*fs*0.55+i*fs*1.1),parts[i],HORIZONTAL_ALIGNMENT_CENTER,tr*2.0,fs,col)

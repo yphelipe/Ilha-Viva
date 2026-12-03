@@ -39,6 +39,7 @@ var actors: Node2D
 var ground: Node2D
 var water_polys: Array=[]
 var water_state: String="terra"
+var water_block_t: float=-99.0        # ultimo aviso de agua funda bloqueada (exausto)
 var water_hint_t: float=0.0
 const AguaHero=preload("res://scripts/sim/agua_hero.gd")
 const Atlas=preload("res://scripts/sim/atlas.gd")
@@ -349,7 +350,7 @@ func _ready() -> void:
 	cam.limit_right = int(size.x)
 	cam.limit_bottom = int(size.y)
 	cam.zoom = Vector2(1.35,1.35)
-	cam.zoom = Vector2.ONE*clampf(preload("res://scripts/title_menu.gd").load_zoom(),0.8,3.0)     # saved preference (settings > Aproximação)
+	cam.zoom = Vector2.ONE*preload("res://scripts/title_menu.gd").snap_zoom(clampf(preload("res://scripts/title_menu.gd").load_zoom(),0.8,3.0))     # saved preference (settings > Aproximação), em razao inteira de pixels
 	for ua in OS.get_cmdline_user_args():
 		if ua.begins_with("--zoom="):
 			# test/capture override: integer device-pixel ratios keep pixel art crisp (viewport 640x360 -> S23 scale 3.0; zoom 4/3, 5/3, 2 give 4x, 5x, 6x)
@@ -1391,6 +1392,7 @@ func _build_ui() -> void:
 	touch.set_script(TouchScript)
 	ui.add_child(touch)
 	touch.connect("action_pressed",_on_action)
+	touch.connect("tool_pressed",_on_tool)
 	hero.set("touch_control",touch)
 	status = _label(ui,Vector2(14,8),12)
 	info = _label(ui,Vector2(10,60),11)
@@ -1916,6 +1918,11 @@ func _update_hud() -> void:
 			prompt="Obra %d%%" % roundi((1.0-c.work.remaining/c.work.total)*100.0)
 		hero.set("speed_scale",cond.speed)
 	touch.set("action_label",prompt)
+	var tn: Array=["",""]
+	if camps!=null:
+		tn=camps.tool_names(camps.tool_action())
+	touch.set("tool_label",tn[0])
+	touch.set("tool_sub",tn[1])
 	touch.queue_redraw()
 
 ## Water for the hero (M10): depth from the bank distance, wading/swimming slows and tires (colder water costs more),
@@ -1992,6 +1999,13 @@ func _update_water(delta: float) -> void:
 		energy=float(camps.camp().needs.energy)
 	if st=="terra":
 		hero.collision_mask=1 if AguaHero.can_start_deep(energy) else 3
+		# exausto contra a agua funda: avisa por que nao passa (antes o heroi so "empacava" sem explicacao) e aponta o remedio
+		if hero.collision_mask==3 and hero.velocity.length()>5.0 and hero.get_slide_collision_count()>0:
+			var colw=hero.get_last_slide_collision()
+			var obj=colw.get_collider() if colw!=null else null
+			if obj!=null and (int(obj.get("collision_layer"))&2)!=0 and Time.get_ticks_msec()/1000.0-water_block_t>8.0:
+				water_block_t=Time.get_ticks_msec()/1000.0
+				_say("Cansado demais para atravessar água funda. Descanse na cama ou coma algo; ou procure um trecho raso/ponte.")
 	else:
 		hero.collision_mask=1
 	if st!=water_state:
@@ -2063,13 +2077,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_E:
 		_on_action()
 
+## Botao de ferramenta: executa a ferramenta do contexto (enxada/regador/machado/vara...). Sem uso aqui, explica onde usar.
+func _on_tool() -> void:
+	if booting or camps==null:
+		return
+	var ta: Dictionary=camps.tool_action()
+	if ta.is_empty():
+		_say("Sem uso de ferramenta aqui. Enxada/regador: perto de um canteiro; machado: onde houver madeira; vara: na beira do córrego.")
+		return
+	camps.perform(ta)
+
 func _on_action() -> void:
 	if camps!=null:
 		var acts: Array=camps.actions_here()
 		if acts.is_empty():
 			_say("Nada para fazer aqui. Abra o Menu para loja, obras e inventário.")
 		else:
-			camps.perform(acts[0])
+			var pa: Dictionary=camps.primary_action()          # botao de acao = contexto; sem contexto, a tecla E usa a ferramenta
+			camps.perform(pa if not pa.is_empty() else acts[0])
 		return
 	var a=_context_action()
 	match a.kind:

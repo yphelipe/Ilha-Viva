@@ -91,6 +91,22 @@ func _init() -> void:
 	var old: Dictionary=c.duplicate(true)
 	old.erase("upgrades")
 	check(Campaign.max_hens(old)==4 and Campaign.capacity_kg(old)==150.0,"save antigo sem 'upgrades': teto base, sem erro")
+	# ---- sprint final: botao de FERRAMENTA separado do botao de contexto; zoom em razao inteira
+	var CS=preload("res://scripts/campaign_scene.gd")
+	var horta: Array=[{"kind":"talk","label":"Conversar"},{"kind":"plant","label":"Plantar alface"},{"kind":"water","label":"Regar"},{"kind":"sleep","label":"Dormir"}]
+	check(CS.pick_tool(horta).kind=="plant","ferramenta do contexto da horta = enxada/plantar")
+	check(CS.pick_primary(horta).kind=="talk","botao de acao fica com a acao de contexto (conversar), nao com a ferramenta")
+	var so_ferr: Array=[{"kind":"harvest","label":"Colher"},{"kind":"water","label":"Regar"}]
+	check(CS.pick_tool(so_ferr).kind=="harvest" and CS.pick_primary(so_ferr).is_empty(),"so ferramentas: botao de acao some, ferramenta mostra Colher")
+	check(CS.pick_tool([{"kind":"door","label":"Abrir porta"},{"kind":"sleep","label":"Dormir"}]).is_empty(),"NEGATIVO: porta/dormir nao viram ferramenta")
+	check(CS.pick_tool([]).is_empty() and CS.pick_primary([]).is_empty(),"sem acoes: nada aparece")
+	check(CS.TOOL_NAMES.plant[0]=="Enxada" and CS.TOOL_NAMES.water[0]=="Regador" and CS.TOOL_NAMES.wood[0]=="Machado" and CS.TOOL_NAMES.fish[0]=="Vara","rotulos das ferramentas")
+	var TM=preload("res://scripts/title_menu.gd")
+	for win in [Vector2(2340,1080),Vector2(1170,540),Vector2(1920,1080),Vector2(2560,1440)]:
+		var sc: float=minf(win.x/640.0,win.y/360.0)
+		var d: float=TM.snap_zoom(1.35,win)*sc
+		check(absf(d-roundf(d))<0.0001,"zoom 1,35 em %s vira razao inteira (%.3f px de tela por pixel de arte)" % [str(win),d])
+		check(absf(1.35*sc-roundf(1.35*sc))>0.005 or win==Vector2(2560,1440),"NEGATIVO: o zoom bruto 1,35 nao era inteiro em %s (%.3f)" % [str(win),1.35*sc])
 	print("M18_MELHORIAS ",JSON.stringify({"failures":failures.size(),"capacidade":Campaign.capacity_kg(c),"galinhas_max":Campaign.max_hens(c)}))
 	if failures.is_empty():
 		print("M18_MELHORIAS_OK")

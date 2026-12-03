@@ -51,6 +51,110 @@ static func door_checks(w) -> String:
 	w.hero.position=saved
 	return ""
 
+## M18 sprint final: distribuicao espacial da fauna no mundo real. Grade 4x4 sobre a regiao 1 (1536 px): celulas ocupadas, maior grupo dentro de 160 px e a fracao dele.
+static func fauna_dist(w) -> Dictionary:
+	var pts: Array=[]
+	var por_esp: Dictionary={}
+	for a in w.fauna:
+		if a.kind in ["hen","cow"]:
+			continue          # a galinha/vaca da propriedade ficam por perto do dono por regra de jogo; a avaliacao e da fauna livre
+		pts.append(a.position)
+		por_esp[a.kind]=int(por_esp.get(a.kind,0))+1
+	var r: Dictionary=fauna_dist_pts(pts)
+	r["especies"]=por_esp
+	return r
+
+static func fauna_dist_pts(pts: Array) -> Dictionary:
+	var cel: Dictionary={}
+	for p in pts:
+		cel[Vector2i(int(p.x/384.0),int(p.y/392.0))]=true
+	var maior: int=0
+	for p in pts:
+		var n: int=0
+		for q in pts:
+			if p.distance_to(q)<160.0:
+				n+=1
+		maior=maxi(maior,n)
+	return {"n":pts.size(),"celulas_ocupadas":cel.size(),"maior_grupo_160px":maior,"fracao_maior_grupo":float(maior)/maxf(float(pts.size()),1.0)}
+
+## M18 sprint final: navegabilidade do mapa. Busca em grade (passo 10 px, colisor REAL do herói via test_move) a partir do ponto inicial de jogo, sobre TODO o mapa
+## (propriedade + povoado). Exige: as portas do povoado e os pontos-chave sao alcancaveis (apos o spawn andando), e nenhuma area livre grande (>= 40 celulas) fica
+## isolada. Devolve "" se ok; o resumo (celulas livres/alcancadas, ilhas) vai ao log como M18_ALCANCE.
+static func alcance_checks(w,passo: float=10.0) -> Dictionary:
+	var sz: Vector2=Vector2(float(w.data.size[0]),float(w.data.size[1]))
+	var start: Vector2=Vector2(float(w.data.player.x),float(w.data.player.y))
+	var xf: Transform2D=w.hero.global_transform
+	var saved: Vector2=w.hero.position
+	var nx: int=int(sz.x/passo)
+	var ny: int=int(sz.y/passo)
+	var livre: Dictionary={}
+	for j in range(2,ny-1):
+		for i in range(2,nx-1):
+			var p: Vector2=Vector2(i*passo,j*passo)
+			if not w.hero.test_move(Transform2D(0.0,p),Vector2(0.01,0.0)):
+				livre[Vector2i(i,j)]=true
+	var visto: Dictionary={}
+	var comp_de: Dictionary={}
+	var ilhas: Array=[]
+	var comps: Array=[]
+	var todas: Array=livre.keys()
+	var ordem: Array=[Vector2i(roundi(start.x/passo),roundi(start.y/passo))]+todas
+	for c0 in ordem:
+		if not livre.has(c0) or comp_de.has(c0):
+			continue
+		var id: int=comps.size()
+		var fila: Array=[c0]
+		comp_de[c0]=id
+		var n: int=0
+		var sx: float=0.0
+		var sy: float=0.0
+		var h: int=0
+		while h<fila.size():
+			var cur: Vector2i=fila[h]
+			h+=1
+			n+=1
+			sx+=cur.x
+			sy+=cur.y
+			for d in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
+				var nb: Vector2i=cur+d
+				if livre.has(nb) and not comp_de.has(nb):
+					# passo real: o herói precisa conseguir mover da celula para a vizinha (nao so estar livre nas duas)
+					if not w.hero.test_move(Transform2D(0.0,Vector2(cur.x*passo,cur.y*passo)),Vector2(d.x*passo,d.y*passo)):
+						comp_de[nb]=id
+						fila.append(nb)
+		comps.append({"n":n,"cx":sx/n*passo,"cy":sy/n*passo})
+		var x0: int=999999
+		var x1: int=-1
+		var y0: int=999999
+		var y1: int=-1
+		for cc in fila:
+			x0=mini(x0,cc.x)
+			x1=maxi(x1,cc.x)
+			y0=mini(y0,cc.y)
+			y1=maxi(y1,cc.y)
+		comps[id]["bbox"]=[int(x0*passo),int(y0*passo),int(x1*passo),int(y1*passo)]
+	w.hero.global_transform=xf
+	w.hero.position=saved
+	var main_id: int=comp_de.get(Vector2i(roundi(start.x/passo),roundi(start.y/passo)),-1)
+	var reach: int=int(comps[main_id].n) if main_id>=0 else 0
+	for i in range(comps.size()):
+		if i!=main_id and int(comps[i].n)>=40:
+			ilhas.append({"celulas":comps[i].n,"centro":[roundi(comps[i].cx),roundi(comps[i].cy)],"bbox":comps[i].bbox})
+	var falta: Array=[]
+	var chaves: Dictionary={}
+	for k in w.village_doors:
+		chaves["porta_"+str(k)]=w.village_doors[k]+Vector2(0,10)
+	for nome in chaves:
+		var pc: Vector2i=Vector2i(roundi(chaves[nome].x/passo),roundi(chaves[nome].y/passo))
+		var ok: bool=false
+		for dx in range(-3,4):
+			for dy in range(-3,4):
+				if comp_de.get(pc+Vector2i(dx,dy),-2)==main_id:
+					ok=true
+		if not ok:
+			falta.append(nome)
+	return {"livres":livre.size(),"alcancadas":reach,"fracao":float(reach)/maxf(float(livre.size()),1.0),"ilhas":ilhas,"chaves_inalcancaveis":falta,"mapa":[int(sz.x),int(sz.y)]}
+
 ## M18: faixa de acesso das construções da propriedade. Para cada porta (interior_layout): (1) a linha de 56 px para fora da porta está livre de colisores;
 ## (2) busca em grade (passo 5 px, colisores reais) liga o ponto de saída a algum vértice de trilha (data.paths) — nada de porta emparedada por troncos, tocos ou pedras.
 static func acesso_checks(w) -> String:
@@ -584,6 +688,30 @@ static func run(w) -> void:
 	var nerr: String=await colisao_negativos(w)
 	if nerr!="":
 		fail(w,49,"colisão (fixtures negativas): "+nerr)
+		return
+	var fd: Dictionary=fauna_dist(w)
+	print("M18_FAUNA t0 ",JSON.stringify(fd))
+	if float(fd.fracao_maior_grupo)>0.55 or int(fd.celulas_ocupadas)<5:
+		fail(w,52,"fauna agrupada: %s" % JSON.stringify(fd))
+		return
+	# controle negativo: o mesmo medidor reprova um grupo todo no mesmo canto
+	var amontoado: Dictionary=fauna_dist_pts([Vector2(600,500),Vector2(620,510),Vector2(640,520),Vector2(610,540),Vector2(650,500),Vector2(1100,200)])
+	if float(amontoado.fracao_maior_grupo)<=0.55:
+		fail(w,53,"controle negativo da fauna: grupo amontoado deveria reprovar")
+		return
+	var mask0: int=w.hero.collision_mask
+	w.hero.collision_mask=1          # heroi saudavel: vara/nada a agua funda (vale.gd::_update_water)
+	var rch: Dictionary=alcance_checks(w)
+	print("M18_ALCANCE saudavel ",JSON.stringify(rch))
+	w.hero.collision_mask=3          # heroi exausto (energia < 0,15): a agua funda bloqueia
+	var rch2: Dictionary=alcance_checks(w)
+	print("M18_ALCANCE exausto ",JSON.stringify(rch2))
+	w.hero.collision_mask=mask0
+	if float(rch.fracao)<0.98 or not rch.ilhas.is_empty() or not rch.chaves_inalcancaveis.is_empty():
+		fail(w,50,"mapa não navegável para o herói saudável: %s" % JSON.stringify(rch))
+		return
+	if not (float(rch2.fracao)<float(rch.fracao)):
+		fail(w,51,"controle negativo: a água funda deveria bloquear o herói exausto (a sonda não enxerga bloqueio)")
 		return
 	var aerr: String=acesso_checks(w)
 	if aerr!="":
