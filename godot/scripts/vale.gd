@@ -103,6 +103,7 @@ class CropBeds extends Node2D:
 	## Tilled beds and crop plants from the world-art lot; stage follows the real
 	## legume pool / growth progress of each scientific cell.
 	var vale
+	const CropModel=preload("res://scripts/sim/campaign.gd")
 	func _draw() -> void:
 		if vale==null or vale.sim==null or vale.decor==null:
 			return
@@ -117,7 +118,7 @@ class CropBeds extends Node2D:
 			var bt: Texture2D=vale.decor.tex("bed_%d" % kind)
 			draw_texture(bt,Vector2(roundf(x-bt.get_width()*0.5),roundf(y-3)))
 			if p.plantedDay!=null:
-				var st=Farm.crop_status(farm,index)
+				var st=CropModel.crop_progress(vale.sim.state,index) if farm.has("campaign") else Farm.crop_status(farm,index)
 				var cinfo=farm.get("campaign",{}).get("plots",{}).get(str(index),{}) if farm.has("campaign") else {}
 				var cname: String={"lettuce":"alface","bean":"feijao","carrot":"cenoura","tomato":"tomate"}.get(str(cinfo.get("crop","")) if cinfo is Dictionary else "","")
 				var stg: int=3 if st.kind=="ready" else (1 if st.progress<0.3 else 2 if st.progress<0.7 else 2)
@@ -142,8 +143,14 @@ class CropBeds extends Node2D:
 							var xx2: float=start+3+j*7
 							draw_texture(ct2,Vector2(xx2-7,yy2-12))
 			if index==vale.selected_plot:
-				var cs=Farm.crop_status(farm,index)
-				draw_rect(Rect2(roundf(x-30),roundf(y-8),60,32),Color("#e4ce78") if cs.kind=="ready" else Color("#faf1c3"),false,1.0)
+				var cs=CropModel.crop_progress(vale.sim.state,index) if farm.has("campaign") else Farm.crop_status(farm,index)
+				var col: Color=Color("#e4ce78") if cs.kind=="ready" else Color("#a6d5e4") if cs.kind=="frozen" else Color("#faf1c3")
+				var rect: Rect2=Rect2(roundf(x-30),roundf(y-8),60,32)
+				for corner in [Vector2(0,0),Vector2(1,0),Vector2(0,1),Vector2(1,1)]:
+					var q: Vector2=rect.position+rect.size*corner
+					var inward: Vector2=Vector2.ONE-corner*2.0
+					draw_line(q,q+Vector2(inward.x*7,0),col,1.0)
+					draw_line(q,q+Vector2(0,inward.y*7),col,1.0)
 
 ## M17 marcos de boot (P0 APK): duração acumulada e memória em cada etapa; vai ao console/logcat e a user://boot_log.txt (recuperável pelo aparelho).
 var boot_t0: int=0
@@ -1904,7 +1911,9 @@ func _update_hud() -> void:
 		if menu_button!=null:
 			var open_ops: bool=sim.state.has("oportunidades") and not sim.state.oportunidades.abertas.is_empty()
 			menu_button.text="Menu •" if open_ops else "Menu"
-	var prompt: String=camps.primary_label() if camps!=null else _context_action().label
+	var available: Array=camps.actions_here() if camps!=null else []
+	var primary: Dictionary=CampScene.pick_primary(available) if camps!=null else _context_action()
+	var prompt: String=str(primary.get("label",""))
 	if camps!=null:
 		var c: Dictionary=camps.camp()
 		var cond=preload("res://scripts/sim/campaign.gd").condition(c)
@@ -1924,9 +1933,17 @@ func _update_hud() -> void:
 	var tn: Array=["",""]
 	var options: int=0
 	if camps!=null:
-		var available: Array=camps.actions_here()
 		options=CampScene.tool_options(available).size()
-		tn=camps.tool_names(CampScene.pick_tool(available,camps.preferred_tool))
+		var chosen: Dictionary=CampScene.pick_tool(available,camps.preferred_tool)
+		tn=camps.tool_names(chosen)
+		var plot_target: int=-1
+		if not _world_input_blocked() and str(chosen.get("kind","")) in ["plant","water","harvest"]:
+			plot_target=int(chosen.get("index",-1))
+			stock_label.text=camps.plot_feedback(chosen)
+		if plot_target!=selected_plot:
+			selected_plot=plot_target
+			beds.queue_redraw()
+		_hud_panel_for(stock_label)
 	touch.set("tool_count",options)
 	touch.set("tool_label",tn[0])
 	touch.set("tool_sub",tn[1])
