@@ -230,9 +230,19 @@ func _status() -> void:
 
 ## Inventory: a grid of slots (icon, quantity, freshness bar), details of the picked item (what it is, where its matter came from, what to do with it).
 var inv_pick: String=""
+var inv_urgent: bool=false
+var diary_completed: bool=false
 func _inventory() -> void:
 	var c: Dictionary=camps.camp()
-	_heading("Inventário  (%.0f/%.0f kg)" % [Campaign.weight_kg(c),Campaign.capacity_kg(c)])
+	_heading("Inventário")
+	var weight: float=Campaign.weight_kg(c)
+	var capacity: float=Campaign.capacity_kg(c)
+	var carry: Control=Kit.meter("Armazenamento %.0f / %.0f kg" % [weight,capacity],clampf(weight/maxf(capacity,1.0),0.0,1.0),false)
+	carry.set("progress_mode",true)
+	body.add_child(carry)
+	_button("Ordenação: "+("maior risco de perda" if inv_urgent else "nome"),func():
+		inv_urgent=not inv_urgent
+		_tab("inv"))
 	var grid=GridContainer.new()
 	grid.columns=6
 	grid.add_theme_constant_override("h_separation",6)
@@ -242,11 +252,16 @@ func _inventory() -> void:
 		if float(c.inv[k].qty)>0.0001:
 			keys.append(k)
 	keys.sort()
+	if inv_urgent:
+		keys.sort_custom(func(a,b):
+			var ra: float=Campaign.inventory_risk(c,str(a)).fraction
+			var rb: float=Campaign.inventory_risk(c,str(b)).fraction
+			return str(a)<str(b) if is_equal_approx(ra,rb) else ra>rb)
 	for k in keys:
 		var it: Dictionary=Campaign.ITEMS[k]
 		var kk=k
 		var b=Button.new()
-		b.custom_minimum_size=Vector2(88,74)
+		b.custom_minimum_size=Vector2(88,92)
 		b.text=""
 		Kit.style_button(b,"tab_on" if inv_pick==k else "primary")
 		var v=VBoxContainer.new()
@@ -269,6 +284,11 @@ func _inventory() -> void:
 		ql.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		ql.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		v.add_child(ql)
+		var risk: float=Campaign.inventory_risk(c,str(k)).fraction
+		var risk_label=Kit.label(("-%d%%/dia" % roundi(risk*100.0)) if risk>0.0 else "estável hoje",9,Kit.BAD if risk>=0.5 else (Kit.WARN if risk>0.0 else Kit.GOOD),false)
+		risk_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		risk_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		v.add_child(risk_label)
 		b.add_child(v)
 		b.pressed.connect(func():
 			inv_pick=kk
@@ -283,7 +303,17 @@ func _inventory() -> void:
 		var l: Dictionary=c.inv[inv_pick]
 		_heading(str(it2.name))
 		var shelf: float=float(it2.get("shelf",9999.0))
-		var fresh: String=("fresco (%.0f de %.0f dias de validade)" % [float(l.age),shelf]) if shelf<9000.0 else "não estraga"
+		var fresh: String=("idade média %.0f dias" % float(l.age)) if shelf<9000.0 else "não deteriora"
+		var risk_info: Dictionary=Campaign.inventory_risk(c,inv_pick)
+		if shelf<9000.0:
+			var remain: Control=Kit.meter("Estoque previsto após próximo dia",1.0-float(risk_info.fraction),true)
+			remain.set("progress_mode",true)
+			body.add_child(remain)
+			_label("Perda estimada: %.2f %s (%d%%), sem novas entradas ou retiradas." % [float(risk_info.loss),str(it2.unit),roundi(float(risk_info.fraction)*100.0)])
+			if str(it2.kind)=="seed":
+				_label("Mudas murcham ao atingir %.0f dias de idade média." % shelf)
+			else:
+				_label("Alimentos perdem quantidade a cada dia. O depósito reformado reduz a deterioração.")
 		_label("%.2f %s • %s • origem: %s" % [float(l.qty),str(it2.unit),fresh,{"land":"da sua terra","market":"comprado","external":"entrega","mixed":"misto"}.get(str(l.origin),str(l.origin))])
 		_label("Matéria guardada: %.3f kg de carbono e %.4f kg de nitrogênio (a mesma que sai da terra, dos animais e do mercado)." % [float(l.C),float(l.N)])
 		if str(it2.kind) in ["produce","egg"]:
@@ -671,10 +701,26 @@ func _diary() -> void:
 			var found: bool=p.landmarks.has(id)
 			var rg: String=["","Propriedade","Povoado","Campos Baixos","Mata Alta"][int(Progress.LANDMARKS[id].region)]
 			_label("%s %s | %s" % ["✔" if found else "○",Progress.LANDMARKS[id].name,rg])
-	_heading("Metas da propriedade")
+	_heading("Metas em andamento")
+	var pending: int=0
 	for g in Progress.GOALS:
-		var done: bool=p.goals.has(g.id)
-		_label("%s %s — %s (prêmio %d moedas)" % ["✔" if done else "○",g.titulo,g.desc,int(g.premio)])
+		var gp: Dictionary=Progress.goal_progress(c,g)
+		if bool(gp.claimed):
+			continue
+		pending+=1
+		var goal_meter: Control=Kit.meter("%s  %d/%d" % [g.titulo,int(gp.current),int(gp.target)],float(gp.fraction),true)
+		goal_meter.set("progress_mode",true)
+		body.add_child(goal_meter)
+		_label("%s | Recompensa: %d moedas" % [g.desc,int(g.premio)])
+	if pending==0:
+		_label("Todas as metas disponíveis foram concluídas.")
+	_button(("Ocultar" if diary_completed else "Mostrar")+" metas concluídas (%d)" % Progress.goals_done(c),func():
+		diary_completed=not diary_completed
+		_tab("diary"))
+	if diary_completed:
+		for g in Progress.GOALS:
+			if p.goals.has(g.id):
+				_label("✔ %s | Prêmio recebido: %d moedas" % [g.titulo,int(g.premio)])
 	_heading("Cenas da história (rever não dá recompensa)")
 	for cid in vale.Cutscenes.ids():
 		var cd: Dictionary=vale.Cutscenes.get_def(cid)
