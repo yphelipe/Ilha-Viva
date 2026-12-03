@@ -191,7 +191,7 @@ def pasture_vertices(shape, vp, vw, h, w):
     near = np.array(Image.fromarray(((vp | vw) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(5))) > 0
     return v & ~near
 
-def build(seasons=(0, 1, 2, 3), prefix="ground", keep_regions=True):
+def build(seasons=(0, 1, 2, 3), prefix="ground", keep_regions=True, overlay=None):
     global TS
     t_path = load_tileset("grama_caminho16") or load_tileset("grama_caminho")
     t_water = load_tileset("grama_rio16") or load_tileset("grama_rio")
@@ -224,6 +224,8 @@ def build(seasons=(0, 1, 2, 3), prefix="ground", keep_regions=True):
                 if tile is not None:
                     out.alpha_composite(tile, (cx * TS, cy * TS))
         out = out.crop((0, 0, w, h))
+        if overlay is not None:                       # M17: solos por região (tilesets PixelLab) antes da gradação sazonal
+            out = overlay(out, path_m, water_m, s)
         out = grade_season(out, 0) if s == 3 else grade_season(out, s)
         if s == 3:
             out = grade_winter(out)

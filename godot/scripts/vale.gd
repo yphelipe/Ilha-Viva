@@ -137,7 +137,27 @@ class CropBeds extends Node2D:
 				var cs=Farm.crop_status(farm,index)
 				draw_rect(Rect2(roundf(x-30),roundf(y-8),60,32),Color("#e4ce78") if cs.kind=="ready" else Color("#faf1c3"),false,1.0)
 
+## M17 marcos de boot (P0 APK): duração acumulada e memória em cada etapa; vai ao console/logcat e a user://boot_log.txt (recuperável pelo aparelho).
+var boot_t0: int=0
+var boot_marks: Array=[]
+var boot_ready_ms: int=-1          ## M17: ms do início ao "pronto" (orçamento de arranque verificado no smoke)
+func _boot_mark(label: String) -> void:
+	var now: int=Time.get_ticks_msec()
+	if boot_t0==0:
+		boot_t0=now
+	if label=="pronto":
+		boot_ready_ms=now-boot_t0
+	var rec: String="M17_BOOT %-22s +%5d ms  mem=%.0f MB  nos=%d" % [label,now-boot_t0,OS.get_static_memory_usage()/1048576.0,int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))]
+	boot_marks.append(rec)
+	print(rec)
+	var f=FileAccess.open("user://boot_log.txt",FileAccess.WRITE if boot_marks.size()==1 else FileAccess.READ_WRITE)
+	if f!=null:
+		f.seek_end()
+		f.store_line(rec)
+		f.close()
+
 func _ready() -> void:
+	_boot_mark("inicio")
 	smoke = "--smoke" in OS.get_cmdline_user_args()
 	title_pending = not smoke and not _capture_mode()
 	var file = FileAccess.open(DATA, FileAccess.READ)
@@ -150,7 +170,9 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	data = parsed
+	_boot_mark("json_field")
 	Layout.apply(data)        # M15: clareiras do pomar e do pasto (layout em dados versionados)
+	_boot_mark("layout_atlas")
 	ground = Node2D.new()
 	ground.name = "Terrain"
 	ground.z_index = -2
@@ -170,6 +192,7 @@ func _ready() -> void:
 			ground_extra[rid]=gs
 			if rid==2:
 				ground2_sprite=gs
+	_boot_mark("chao_4_regioes")
 	beds = CropBeds.new()
 	beds.vale = self
 	beds.z_index = -1
@@ -188,6 +211,7 @@ func _ready() -> void:
 		if not interior.has(room["id"]):
 			for o in room["objects"]:
 				_box(Vector2(o.x, o.y - o.h / 4.0), Vector2(o.w + 4, o.h / 2.0 + 4))
+	_boot_mark("predios_paredes")
 	for e in data["sprites"]:
 		if e.has("room") and interior.has(e.room) and str(e.get("file","")).begins_with(str(e.room)+"_furniture"):
 			continue     # replaced by the M06 interior layout
@@ -216,6 +240,7 @@ func _ready() -> void:
 			fshape.polygon=pts
 			fbody.add_child(fshape)
 			add_child(fbody)
+	_boot_mark("sprites_interiores")
 	for e in data["solid"]:
 		var sb=_box(Vector2(e.x,e.y-e.depth/2.0),Vector2(2*e.hw+6,e.depth+6))
 		if e.get("name","")=="cerca":
@@ -239,6 +264,7 @@ func _ready() -> void:
 		shape.polygon = points
 		body.add_child(shape)
 		add_child(body)
+	_boot_mark("agua_polis")
 	var size: Vector2 = _v(data["size"])
 	_box(Vector2(size.x/2,2),Vector2(size.x,4))
 	_box(Vector2(size.x/2,size.y-2),Vector2(size.x,4))
@@ -273,25 +299,34 @@ func _ready() -> void:
 		get_tree().quit(20)
 		return
 	fixture=JSON.parse_string(source.get_as_text())
+	_boot_mark("heroi_camera")
 	decor=Decor.new()
 	decor.setup(self)
+	_boot_mark("decor_setup")
 	_setup_wind.call_deferred()
 	_build_ui()
+	_boot_mark("ui")
 	_start_world()
+	_boot_mark("start_world")
 	ambiente=preload("res://scripts/ambiente_vivo.gd").new()
 	add_child(ambiente)
 	agua_viva=AguaViva.new()
 	agua_viva.name="AguaViva"
 	add_child(agua_viva)
+	_boot_mark("agua_viva_nodes")
 	agua_viva.setup(self)
+	_boot_mark("agua_viva_setup")
 	ambiente.setup(self)
+	_boot_mark("ambiente_setup")
 	if not smoke and not _capture_mode():
 		_setup_audio()
 		_open_title.call_deferred()
 		if "--fluxo" in OS.get_cmdline_user_args():
 			_fluxo_test.call_deferred()
+	_boot_mark("audio_titulo")
 	apply_appearance()
 	_update_room()
+	_boot_mark("pronto")
 	if smoke:
 		_smoke.call_deferred()
 	else:

@@ -745,9 +745,9 @@ static func run_agua(world: Node2D,folder: String) -> bool:
 	var best_shallow=null
 	var pts: PackedVector2Array=world.water_polys[0]
 	for q in pts:
-		for off in [Vector2(5,0),Vector2(-5,0),Vector2(0,5)]:
+		for off in [Vector2(6,0),Vector2(-6,0),Vector2(0,6),Vector2(0,-6)]:
 			var d: float=world.AguaHero.depth(q+off,world.water_polys)
-			if best_shallow==null and d>0.2 and d<0.4 and absf(q.y-415.0)<60.0:
+			if best_shallow==null and d>0.15 and d<0.45 and absf(q.y-415.0)<60.0:
 				best_shallow=q+off
 	if best_deep==null or best_shallow==null:
 		push_error("sem ponto fundo/raso no córrego")

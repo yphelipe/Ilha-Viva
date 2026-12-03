@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1600.0,
- "balance_verified_at": "2026-12-02T20:21:59.579030+00:00",
+ "balance_verified": 1593.0,
+ "balance_verified_at": "2026-12-02T22:56:06.702018+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6564,6 +6564,106 @@
    ],
    "actual": 3.0,
    "balance_after": 1597.0
+  },
+  {
+   "id": "m17_solo_solo_pedregal",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "M17 solo solo_pedregal: pale gray rocky gravel ground, scattered small stones and flat slate f",
+   "balance_before": 1597.0,
+   "created": "2026-12-02T22:52:50.225048+00:00",
+   "job_id": "17a4eec7-66cf-4401-9116-56e4184c3e47",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1596.0
+  },
+  {
+   "id": "m17_solo_solo_humus",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "M17 solo solo_humus: dark brown forest floor covered with fallen leaves, pine needles, moss",
+   "balance_before": 1596.0,
+   "created": "2026-12-02T22:53:32.743172+00:00",
+   "job_id": "4b1e1cf7-10ae-4ea7-b380-21df9c61d033",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1595.0
+  },
+  {
+   "id": "m17_solo_solo_varzea",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "M17 solo solo_varzea: dark wet alluvial mud with shallow puddles and clumps of green sedge, ",
+   "balance_before": 1595.0,
+   "created": "2026-12-02T22:54:17.925206+00:00",
+   "job_id": "e39547f3-eed2-4447-b7d3-122e345a74db",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1594.0
+  },
+  {
+   "id": "m17_solo_solo_silte",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "M17 solo solo_silte: pale sandy silt and river sand with small pebbles, dry riverbank sedim",
+   "balance_before": 1594.0,
+   "created": "2026-12-02T22:55:01.801622+00:00",
+   "job_id": "13228e99-8522-40b8-8a80-be5f171f3987",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1593.0
+  },
+  {
+   "id": "m17_solo_solo_humus_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "M17 solo solo_humus_b: very dark brown earth carpeted with orange and brown fallen autumn lea",
+   "balance_before": 1593.0,
+   "created": "2026-12-02T22:56:06.702018+00:00",
+   "job_id": "c0cbdd12-f605-49de-9b1b-446bb90b80da",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "tileset_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1592.0
   }
  ],
  "lot2_authorized": true,

@@ -99,6 +99,64 @@ def soil_grade(img, region, atlas, L, season):
     a[..., :3] = np.clip(out, 0, 1)
     return Image.fromarray((a * 255).astype(np.uint8), "RGBA")
 
+SOIL_TS = {6: "solo_pedregal", 2: "solo_varzea", 7: "solo_humus_b", 1: "solo_silte"}     # unidade de solo do atlas -> tileset PixelLab (grama -> solo)
+
+def soil_overlay_factory(region, atlas, L):
+    """Sobrepõe, em tiles Wang PixelLab de 16 px, os solos que o atlas distingue (pedregoso, várzea, húmus de mata, silte aluvial) onde dominam e longe de caminho/água.
+    Regiões 2-4 (a região 1 mantém a arte aprovada). Pedaço interino: cada solo tem 1 tileset; variações por estação vêm da gradação sazonal."""
+    x0, y0 = REG[region]
+    sets = {k: G.load_tileset(t) for k, t in SOIL_TS.items()}
+    sets = {k: v for k, v in sets.items() if v}
+    w = soil_weights(L["solo"], x0, y0, RW, RH)
+    stack = np.stack([w[k] for k in sets], 0) if sets else None
+    keys = list(sets)
+    rng = np.random.default_rng(1700 + region)
+    def noise_field(sigma):
+        f = rng.random((RH // 4, RW // 4)).astype(np.float32)
+        im = Image.fromarray((f * 255).astype(np.uint8)).resize((RW, RH), Image.BICUBIC).filter(ImageFilter.GaussianBlur(sigma))
+        a = np.asarray(im).astype(np.float32)
+        return (a - a.min()) / max(float(a.max() - a.min()), 1e-3)
+    # cada solo só ocupa parte da sua área (ruído de baixa frequência): manchas orgânicas e barras de silte intermitentes, sem faixas paralelas contínuas nem placas chapadas
+    NOISE_THR = {6: 0.40, 2: 0.50, 7: 0.0, 1: 0.58}
+    noise = {k: noise_field(26.0 if k != 1 else 18.0) for k in sets}
+    def overlay(out, path_m, water_m, season):
+        if not sets:
+            return out
+        TS = sets[keys[0]]["size"]
+        G.TS = TS
+        near = ImageFilter.MaxFilter(13)
+        block = np.asarray(Image.fromarray(((path_m | water_m) * 255).astype(np.uint8)).filter(near)) > 0
+        arg = stack.argmax(0)
+        res = out.copy()
+        h, wd = path_m.shape
+        stones = np.zeros((h, wd), bool)
+        for i, k in enumerate(keys):
+            m = (arg == i) & (stack[i] > 0.6) & ~block & (noise[k] > NOISE_THR[k])
+            if not m.any():
+                continue
+            v = G.vertices(m, 0.5)
+            ts = sets[k]
+            for cy in range(-(-h // TS)):
+                for cx in range(-(-wd // TS)):
+                    if not any(v[cy + dy, cx + dx] for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1))):
+                        continue
+                    tile = G.pick(ts, v, cx, cy)
+                    if tile is not None:
+                        res.alpha_composite(tile, (cx * TS, cy * TS))
+            if k == 6:
+                stones |= m
+        res = res.crop((0, 0, wd, h))
+        # pedregal: seixos e lascas em blocos de 2 px (determinísticos) dentro da área do solo, para quebrar a placa de tile liso
+        px = np.array(res)
+        yy, xx = np.mgrid[0:h, 0:wd]
+        hs = (((xx // 2) * 73856093) ^ ((yy // 2) * 19349663)) & 0xFFFF
+        dark = stones & ((hs % 997) < 22)
+        light = stones & ((hs % 991) < 14)
+        px[..., :3] = np.where(dark[..., None], (px[..., :3] * 0.62).astype(np.uint8), px[..., :3])
+        px[..., :3] = np.where(light[..., None], np.minimum(px[..., :3].astype(np.int32) * 1.25 + 8, 255).astype(np.uint8), px[..., :3])
+        return Image.fromarray(px, "RGBA")
+    return overlay
+
 def build():
     atlas, L = load_atlas()
     world = draw_world(atlas)
@@ -117,7 +175,7 @@ def build():
             x0, y0 = REG[rid]
             world.crop((x0, y0, x0 + RW, y0 + RH)).save(DATA / f"ground_orig{rid}_s{s}.png")
     for rid, pref in ((1, "ground1"), (2, "ground2"), (3, "ground3"), (4, "ground4")):
-        G.build(seasons=(0, 1, 2, 3), prefix=pref, keep_regions=(rid == 1))
+        G.build(seasons=(0, 1, 2, 3), prefix=pref, keep_regions=(rid == 1), overlay=(soil_overlay_factory(rid, atlas, L) if rid > 1 else None))
     for rid in (2, 3, 4):
         for s in range(4):
             p = DATA / f"ground{rid}_s{s}.png"

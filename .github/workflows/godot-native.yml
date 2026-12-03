@@ -22,6 +22,7 @@ on:
       - 'tools/povoado_mapa.py'
       - 'tools/mapa_icones.py'
       - 'tools/atlas_m17.py'
+      - 'tools/reimplantacao_m17.py'
       - 'tools/regioes_m17.py'
       - 'tools/fauna_m15_sets.py'
       - 'tools/escala_m15.py'
@@ -47,6 +48,7 @@ jobs:
           python -m pip install pillow numpy playwright
           python -m playwright install --with-deps chromium
           python tools/import_campo20_godot.py
+          python tools/reimplantacao_m17.py
           python tools/export_m04_fixtures.py
           python tools/animal_rig.py
           python tools/animal_sets.py
@@ -152,6 +154,12 @@ jobs:
           timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/povoado_tests.gd 2>&1 | tee "$RUNNER_TEMP/povoado.log"
           grep -q M16_POVOADO_OK "$RUNNER_TEMP/povoado.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/povoado.log"
+          timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/atlas_tests.gd 2>&1 | tee "$RUNNER_TEMP/atlas.log"
+          grep -q M17_ATLAS_OK "$RUNNER_TEMP/atlas.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/atlas.log"
+          timeout 120 "$GODOT" --headless --path godot -s res://scripts/tests/reimplantacao_tests.gd 2>&1 | tee "$RUNNER_TEMP/reimplantacao.log"
+          grep -q M17_REIMPLANTACAO_OK "$RUNNER_TEMP/reimplantacao.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/reimplantacao.log"
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/fauna_regional_tests.gd 2>&1 | tee "$RUNNER_TEMP/fauna_regional.log"
           grep -q M15_FAUNA_REGIONAL_OK "$RUNNER_TEMP/fauna_regional.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/fauna_regional.log"
