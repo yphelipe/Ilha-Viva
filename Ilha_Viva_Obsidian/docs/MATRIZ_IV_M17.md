@@ -1,0 +1,25 @@
+# Matriz IV-01 a IV-19 | M17 (CP-67)
+
+Estados: não iniciado / em andamento / implementado / testado / aprovado. **Nenhum item está "aprovado"**: não houve revisão artística humana, playtest independente nem teste físico no Galaxy S23. "Testado" = teste automatizado local e/ou CI, não aprovação.
+
+| IV | Estado | Evidência (código, teste, imagem) | Bloqueio / pendência |
+|---|---|---|---|
+| IV-01 mundo continental | em andamento | mundo 3072×1568 (2×2 regiões), `atlas_m17.json`, `qa/m17/` | só 4 regiões; expansão continental não iniciada |
+| IV-02 geografia antes da implantação | testado | `tools/atlas_m17.py`, `atlas.gd`, `atlas_tests.gd` (M17_ATLAS_OK), camadas relevo/bacias/solos/habitats/circulação | modelo hidrológico simplificado (hipóteses no atlas) |
+| IV-03 arquitetura funcional / acessos | em andamento | registro canônico de lote (`Layout.lot_foot/lot_door/lot_record`), remoção do `LOT_SETBACK` duplicado, `povoado_tests`, chegada física às 4 portas no smoke (`door_checks`, teste negativo de colisor), vídeo `--video-m17` | interiores do povoado: **fachada com serviço na porta declarada**, sem interior jogável; portal/histerese do cutaway não reescritos; galinheiro reimplantado (`reimplantacao_tests`) |
+| IV-04 identidade regional | em andamento | solos PixelLab (4 tilesets) com overlay por região (`regioes_m17.py`) | composição de solos interina; sem revisão humana |
+| IV-05 100% PixelLab | em andamento | ponte e 3 placas legadas **substituídas** (`pixellab_ponte_m17.py`, `paisagem_ground.py`), macieira trocada, `INVENTARIO_ARTE_M17.md` | auditoria completa de todos os recortes/fallbacks herdados não concluída; nada aprovado esteticamente |
+| IV-06 régua/perspectiva | testado | `escala_tests`, `escala_ativos_tests`, ponte e placa geradas no canvas da régua | revisão visual humana |
+| IV-07 refino de personagens/animais | não iniciado nesta rodada | — | sem gerações novas; rejeições anteriores (fauna) seguem pendentes |
+| IV-08 água viva | testado (parcial) | `agua_viva.gd` em blocos, `agua_hero.gd` (deriva pela tangente do atlas), `agua_tests`, `qa/m17/agua_viva_blocos.png` | os efeitos visuais não seguem a tangente (só a deriva do herói); camada de profundidade do atlas não criada |
+| IV-09 transição terra/água | testado | rampa de margem (smoothstep), histerese vau/nado, `agua_tests`; capturas `--agua` | vídeo novo de entrada/saída não regravado nesta rodada |
+| IV-10 ecologia integrada | testado | `fauna_regional_tests` (conservação, determinismo, 5 anos), fauna por habitat do atlas nas regiões 2-4 | economia/água a jusante regionais não implementadas |
+| IV-11 vida rural | em andamento | sistemas existentes preservados (`run_tests`, `--campaign --fluxo`) | sem mecânica nova nesta rodada além da previsão |
+| IV-12 inspiração Stardew/Harvest Moon | em andamento | previsão + conselhos facultativos | avaliação humana |
+| IV-13 Android paisagem | implementado | `orientation` paisagem, viewport 780, CI confere manifesto | **sem teste físico no S23** |
+| IV-14 engenharia | em andamento | boot 18,9 s → 1,8 s (`agua_viva` em blocos), orçamento de boot no smoke (≤12 s), 42 suítes, correção de 3 causas de CI | `vale.gd` com 2,7 mil linhas (separar harness QA); CI do último commit a confirmar |
+| IV-15 produção artística | em andamento | 13 gerações M17 (ver `ORCAMENTO_PIXELLAB_CONCILIADO_M17.md`) | acabamento de construções/personagens/animais não elevado |
+| IV-16 licenças/transparência | não iniciado nesta rodada | — | checklist de procedência/IA |
+| IV-17 continuidade | implementado | saves migrados (`reimplantacao.gd`, `layout_v`), nada recomeçado, adendos incorporados | — |
+| IV-18 animação ambiental | em andamento | vento, chaminés, água viva, ambiente; sem portas/portões animados, sem lama/poças novas | pendente: portas animadas, chuva→lama/poças |
+| IV-19 previsão/conselhos/mundo autônomo | testado (parcial) | `previsao.gd` (hoje+3 dias, pura, incerteza determinística, cold_snap), conselhos ligados a `oportunidades.gd`, linha no HUD, ocultáveis (previsão e conselhos separados), `previsao_tests` (M17_PREVISAO_OK), `qa/m17/previsao_hud.png` | sem vento/geada/tempestade previsto (modelo não sustenta); sem boletim por rádio/diário; autonomia regional = fauna persistente, não economia/hidrologia; vídeo antes/depois não gravado |

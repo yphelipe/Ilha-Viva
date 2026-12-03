@@ -392,6 +392,8 @@ func _ready() -> void:
 				_video_m15.call_deferred()
 			elif arg=="--video-m16":
 				_video_m16.call_deferred()
+			elif arg=="--video-m17":
+				_video_m17.call_deferred()
 
 ## Hero atlas/images: PixelLab candidate (walk/run/idle) merged over the old atlas, which stays as fallback
 ## for the actions not yet replaced (tools, swim). --art=approved or toggle_art() selects the old art only.
@@ -804,7 +806,7 @@ func _open_title() -> void:
 
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14" or arg=="--video-m15" or arg=="--video-m16":
+		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14" or arg=="--video-m15" or arg=="--video-m16" or arg=="--video-m17":
 			return true
 	return false
 
@@ -2386,6 +2388,66 @@ func _video_m16() -> void:
 	if out!=null:
 		out.store_string(JSON.stringify({"trechos":log,"presos":stuck,"px_por_m":20.6},"  "))
 	print("M16_VIDEO_OK presos=",stuck)
+	get_tree().quit()
+
+## M17: travessia da ponte PixelLab (ida e volta) e chegada física às quatro portas do povoado, com a física real do jogador (analógico/teclas), sem teleporte dentro de cada trecho.
+## Registra por trecho se chegou e a distância final; fecha com M17_VIDEO_OK presos=N (N deve ser 0).
+func _video_m17() -> void:
+	Capture._set_time(self,10.0*60.0)
+	var pst: Dictionary=load("res://scripts/sim/progress.gd").ensure(sim.state.farm.campaign)
+	pst.stats.nights=1
+	title_pending=true
+	_open_title()
+	await get_tree().create_timer(3.0).timeout
+	await title_node._begin(false)
+	var cam: Camera2D=get_viewport().get_camera_2d()
+	cam.zoom=Vector2(2.6,2.6)
+	hero.position=Vector2(380,392)
+	Capture._place(self,hero.position)
+	hero.set_physics_process(true)
+	var guard: int=0
+	while (hero.frozen or hero.cinematic) and guard<600:
+		guard+=1
+		await get_tree().physics_frame
+	await get_tree().create_timer(1.2).timeout
+	var log: Array=[]
+	var stuck: int=0
+	var legs: Array=[["ponte_oeste",Vector2(470,388),"walk",""],["ponte_meio",Vector2(524,388),"walk",""],["ponte_leste",Vector2(610,388),"walk","pausa"],["ponte_meio_volta",Vector2(524,388),"walk",""],["margem_oeste",Vector2(400,388),"run",""]]
+	for lot_id in ["venda_helena","consultorio_clara","oficina_tobias","mercado_comunitario"]:
+		legs.append(["corte:"+lot_id,Vector2.ZERO,"corte",lot_id])
+	for leg in legs:
+		var tgt: Vector2=leg[1]
+		var mode: String=str(leg[2])
+		if mode=="corte":
+			_release_steer()
+			var door: Vector2=village_doors.get(str(leg[3]),Vector2.ZERO)
+			cam.zoom=Vector2(2.4,2.4)
+			hero.position=door+Vector2(0,70)
+			Capture._place(self,hero.position)
+			await get_tree().create_timer(0.6).timeout
+			tgt=door
+			mode="walk"
+		var p0: Vector2=hero.position
+		var frames: int=0
+		var max_frames: int=int(p0.distance_to(tgt)/20.0*30.0)+150
+		while hero.position.distance_to(tgt)>8.0 and frames<max_frames:
+			_steer(tgt,1.0,mode=="run")
+			await get_tree().physics_frame
+			frames+=1
+		var ok: bool=hero.position.distance_to(tgt)<=8.0
+		if not ok:
+			stuck+=1
+		log.append({"trecho":str(leg[0]),"dist_inicial_px":snappedf(p0.distance_to(tgt),0.1),"dist_final_px":snappedf(hero.position.distance_to(tgt),0.1),"quadros":frames,"chegou":ok})
+		if str(leg[3])=="pausa" or str(leg[2])=="corte" or str(leg[3])!="":
+			_release_steer()
+			await get_tree().create_timer(1.6).timeout
+	_release_steer()
+	await get_tree().create_timer(1.5).timeout
+	var dir_abs: String=OS.get_environment("M17_VIDEO_LOG")
+	var out: FileAccess=FileAccess.open(dir_abs if dir_abs!="" else "user://trajetos_m17.json",FileAccess.WRITE)
+	if out!=null:
+		out.store_string(JSON.stringify({"trechos":log,"presos":stuck},"  "))
+	print("M17_VIDEO_OK presos=",stuck)
 	get_tree().quit()
 
 func Fauna_spawn_chick(p: Vector2) -> Dictionary:
