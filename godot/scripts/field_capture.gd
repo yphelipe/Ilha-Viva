@@ -618,7 +618,7 @@ static func run_estados(world: Node2D,folder: String) -> bool:
 		for id in s[1]:
 			c.structures[id].state=s[1][id]
 		world.camps.refresh()
-		for spot in [["galinheiro_deposito",Vector2(950,262),2.3],["casa",Vector2(798,330),2.0],["horta",Vector2(900,470),1.6]]:
+		for spot in [["galinheiro_deposito",Vector2(1315,365),2.3],["casa",Vector2(798,330),2.0],["horta",Vector2(900,470),1.6]]:
 			world.hero.position=spot[1]+Vector2(0,52)
 			world.hero.velocity=Vector2.ZERO
 			_place(world,world.hero.position)

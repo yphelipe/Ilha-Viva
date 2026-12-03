@@ -1,7 +1,7 @@
 extends RefCounted
 ## M18: mesmos pontos, mesma câmera e mesma condição para comparar antes/depois da oclusão. -- --campaign --antesdepois --capture-dir=<dir>
 const Capture=preload("res://scripts/field_capture.gd")
-const PONTOS=[["casa_lateral_esq",Vector2(703,352)],["casa_lateral_dir",Vector2(905,320)],["celeiro_frente_dir",Vector2(1120,350)],["deposito_atras_celeiro",Vector2(998,243)],["galinheiro_lateral",Vector2(1190,310)]]
+const PONTOS=[["casa_lateral_esq",Vector2(703,352)],["casa_lateral_dir",Vector2(905,320)],["celeiro_frente_dir",Vector2(1120,350)],["deposito_quintal_leste",Vector2(1372,422)],["galinheiro_lateral",Vector2(1190,310)]]
 static func run(world: Node2D,folder: String) -> bool:
 	DirAccess.make_dir_recursive_absolute(folder)
 	Capture._pause(world,true)
