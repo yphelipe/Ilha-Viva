@@ -351,8 +351,8 @@ func actions_here() -> Array:
 		vale.selected_plot=plot
 		var info=Campaign.crop_progress(sim.state,plot)
 		if info.kind=="empty":
-			out.append({"label":"Plantar alface","kind":"plant","crop":"lettuce","index":plot})
-			out.append({"label":"Plantar feijão","kind":"plant","crop":"bean","index":plot})
+			for crop in ["lettuce","bean","carrot","tomato"]:
+				out.append({"label":"Plantar %s" % Campaign.CROPS[crop].name,"kind":"plant","crop":crop,"index":plot})
 		else:
 			if info.kind=="ready":
 				out.append({"label":"Colher","kind":"harvest","index":plot})
@@ -398,11 +398,44 @@ func _struct_pos(id: String) -> Vector2:
 const TOOL_KINDS=["plant","harvest","water","wood","fish","milk","eggs","trough","manger"]
 const TOOL_NAMES={"plant":["Enxada","Plantar"],"harvest":["Foice","Colher"],"water":["Regador","Regar"],"wood":["Machado","Cortar"],"fish":["Vara","Pescar"],"milk":["Balde","Ordenhar"],"eggs":["Cesto","Ovos"],"trough":["Cocho","Racao"],"manger":["Forcado","Feno"]}
 
-static func pick_tool(acts: Array) -> Dictionary:
+# A seleção é por identidade da ação, não pelo índice de um canteiro.
+# Preferência temporária da sessão; nenhuma alteração de schema do save.
+var preferred_tool: String=""
+const SEED_LABELS={"lettuce":"Alface","bean":"Feijão","carrot":"Cenoura","tomato":"Tomate"}
+
+static func tool_key(a: Dictionary) -> String:
+	var kind: String=str(a.get("kind",""))
+	return kind+":"+str(a.get("crop","")) if kind=="plant" else kind
+
+static func tool_options(acts: Array) -> Array:
+	var out: Array=[]
 	for a in acts:
-		if str(a.kind) in TOOL_KINDS:
+		if str(a.get("kind","")) in TOOL_KINDS:
+			out.append(a)
+	return out
+
+static func pick_tool(acts: Array,preferred: String="") -> Dictionary:
+	var opts: Array=tool_options(acts)
+	for a in opts:
+		if tool_key(a)==preferred:
 			return a
-	return {}
+	return opts[0] if not opts.is_empty() else {}
+
+static func next_tool(acts: Array,preferred: String="") -> Dictionary:
+	var opts: Array=tool_options(acts)
+	if opts.is_empty():
+		return {}
+	var current: String=tool_key(pick_tool(opts,preferred))
+	for i in range(opts.size()):
+		if tool_key(opts[i])==current:
+			return opts[(i+1)%opts.size()]
+	return opts[0]
+
+func cycle_tool() -> Dictionary:
+	var a: Dictionary=next_tool(actions_here(),preferred_tool)
+	if not a.is_empty():
+		preferred_tool=tool_key(a)
+	return a
 
 static func pick_primary(acts: Array) -> Dictionary:
 	for a in acts:
@@ -411,12 +444,14 @@ static func pick_primary(acts: Array) -> Dictionary:
 	return {}
 
 func tool_action() -> Dictionary:
-	return pick_tool(actions_here())
+	return pick_tool(actions_here(),preferred_tool)
 
 func primary_action() -> Dictionary:
 	return pick_primary(actions_here())
 
 func tool_names(a: Dictionary) -> Array:
+	if str(a.get("kind",""))=="plant" and a.has("crop"):
+		return ["Plantar",str(SEED_LABELS.get(str(a.crop),"Muda"))]
 	return TOOL_NAMES.get(str(a.get("kind","")),["",""]) if not a.is_empty() else ["",""]
 
 func primary_label() -> String:
