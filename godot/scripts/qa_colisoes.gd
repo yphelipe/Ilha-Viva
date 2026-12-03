@@ -239,3 +239,53 @@ static func perimetro(w, id: String, porta_a: Vector2, porta_b: Vector2, folga: 
 					falhas.append("%s ang%d" % [str(q.round()),int(rad_to_deg(ang))])
 					break
 	return {"n":n,"falhas":falhas}
+
+## PF-07 (adendo do usuário: animal atravessando a casa). Sonda adversarial na física real: cada espécie nasce 10 px fora de cada aresta de cada pegada com o alvo no centro do prédio e anda por `frames`
+## quadros de física. Animais NÃO têm razão para estar dentro de prédio: qualquer posição dentro da pegada (porta incluída) é falha. `salas` vazio = todas. Devolve {"n","falhas"}.
+static func fauna_atravessa(w, especies: Array, frames: int=240, salas: Array=[]) -> Dictionary:
+	var tree=w.get_tree()
+	var falhas: Array=[]
+	var n: int=0
+	var seq: int=9000
+	for rid in w.rooms:
+		if not salas.is_empty() and not (rid in salas):
+			continue
+		var poly: PackedVector2Array=w.rooms[rid].polygon
+		var cx: Vector2=Vector2.ZERO
+		for p in poly:
+			cx+=p
+		cx/=float(poly.size())
+		for e in range(poly.size()):
+			var a: Vector2=poly[e]
+			var b: Vector2=poly[(e+1)%poly.size()]
+			var mid: Vector2=(a+b)*0.5
+			var nrm: Vector2=(b-a).normalized().orthogonal()
+			if (cx-mid).dot(nrm)>0.0:
+				nrm=-nrm                    # normal para fora
+			var ini: Vector2=mid+nrm*10.0
+			if _bloqueado(w,ini):
+				continue
+			for k in especies:
+				seq+=1
+				n+=1
+				var an=w._spawn_animal({"kind":k,"id":seq,"x":ini.x,"y":ini.y,"home":[ini.x,ini.y],"chick":false,"age":120,"motherId":-1,"alive":true,"away":false})
+				an.set("scripted",true)
+				var entrou: bool=false
+				for f in range(frames):
+					if not is_instance_valid(an):
+						break
+					an.set("state","wander")
+					an.set("target",cx)
+					await tree.physics_frame
+					if is_instance_valid(an) and Geometry2D.is_point_in_polygon(an.position,poly):
+						entrou=true
+						break
+				if not is_instance_valid(an):
+					falhas.append("%s:%s aresta%d animal removido" % [k,rid,e])
+					continue
+				if entrou:
+					falhas.append("%s:%s aresta%d@%s" % [k,rid,e,str(an.position.round())])
+				w.fauna.erase(an)
+				w.nodes_by_eco.erase(seq)
+				an.queue_free()
+	return {"n":n,"falhas":falhas}

@@ -79,7 +79,7 @@ func _ready() -> void:
 	rng.seed=4201+animal_id*117+kind.hash()
 	state_time=rng.randf_range(0.5,2.0)
 	collision_layer=2
-	collision_mask=1
+	collision_mask=5      # camada 1 = terreno/prédios/árvores; camada 4 = lacre de porta (animal nunca entra em prédio). Antes: =1 aqui sobrescrevia a máscara dada pelo mundo (o córrego, camada 2, segue sem bloquear: comportamento preservado, ver pendência PF-08)
 	motion_mode=CharacterBody2D.MOTION_MODE_FLOATING
 	var shape=CollisionShape2D.new()
 	var circle=CircleShape2D.new()

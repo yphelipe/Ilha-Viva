@@ -1,0 +1,8 @@
+PF-07 | animal atravessando prédio | sonda adversarial na física real (qa_colisoes.fauna_atravessa)
+Método: cada espécie (galinha, coelho, vaca, raposa) nasce 10 px fora de cada aresta de cada pegada (8 prédios), alvo no centro, 150 quadros de física; qualquer posição dentro da pegada = falha.
+ANTES (630928f + adendo): critério frouxo (entrada >16 px do vão): 7 falhas, todas raposa. Critério estrito (qualquer posição dentro): 32 de 124 animais entraram (4 espécies x 8 prédios pela aresta da porta).
+  Causa 1: a porta é um vão físico sem barreira para animais.
+  Causa 2: animal.gd::_ready sobrescrevia collision_mask=1, anulando a máscara dada pelo mundo (a máscara 3 do córrego também nunca valeu).
+DEPOIS: lacre de porta só para animais (camada 4, 8 px de espessura sobre o vão) + máscara 5 no animal + realocação de animal que apareça dentro de pegada (spawn/sync). PF07_FAUNA n=124 falhas=0.
+Regressão no smoke_m06 (N4): sem lacre a sonda DEVE acusar (casa, raposa+galinha); com lacre 0 falhas (casa + venda_helena, 4 espécies).
+Limites: herói e moradores não usam a camada 4 (passam pelas portas); córrego continua sem bloquear animais (PF-08 aberto, não alterado para não criar regressão sem teste).

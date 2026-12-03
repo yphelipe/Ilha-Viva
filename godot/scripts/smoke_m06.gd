@@ -231,6 +231,23 @@ static func colisao_negativos(w) -> String:
 		var e4: Dictionary=Q.entradas(w,id,da,db)
 		if not e4.ok or not Q.perimetro(w,id,da,db).falhas.is_empty():
 			return "N3 %s: reverter a fixture não restaurou a passagem pela porta (%s)" % [id,str(e4)]
+	# N4 (adendo do usuário, animal atravessando a casa): sem o lacre de porta a sonda de fauna TEM que acusar; com ele, nenhuma espécie entra em prédio algum
+	if w.lacres_animais.is_empty():
+		return "N4 nenhum lacre de porta para animais foi criado"
+	for l in w.lacres_animais:
+		l.collision_layer=0
+	await tree.physics_frame
+	await tree.physics_frame
+	var sem: Dictionary=await Q.fauna_atravessa(w,["fox","hen"],150,["casa"])
+	for l in w.lacres_animais:
+		l.collision_layer=w.CAMADA_LACRE_ANIMAL
+	await tree.physics_frame
+	await tree.physics_frame
+	if sem.falhas.is_empty():
+		return "N4 animal entrando pela porta sem lacre NÃO foi detectado"
+	var com: Dictionary=await Q.fauna_atravessa(w,["fox","hen","cow","rabbit"],150,["casa","venda_helena"])
+	if not com.falhas.is_empty():
+		return "N4 animal entrou em prédio com o lacre ativo: %s" % str(com.falhas.slice(0,4))
 	return ""
 
 ## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,

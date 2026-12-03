@@ -261,6 +261,7 @@ func _ready() -> void:
 	for rid in interior:
 		if bool(interior[rid].get("povoado",false)) and not rooms.has(rid):
 			_sala_povoado(rid)
+	_selar_portas_animais()
 	await _boot_step("predios_paredes")
 	for e in data["sprites"]:
 		if e.has("room") and interior.has(e.room) and str(e.get("file","")).begins_with(str(e.room)+"_furniture"):
@@ -865,6 +866,45 @@ func _rebuild_fauna() -> void:
 	for animal in fauna:
 		animal.set("peers",fauna)
 
+## Adendo do usuário (animal atravessando a casa): a porta é um vão físico aberto também aos animais, que entravam e andavam sobre o interior. Lacre só para animais (camada 4; o herói e os moradores usam a camada 1 e passam).
+const CAMADA_LACRE_ANIMAL=4
+var lacres_animais: Array=[]
+func _selar_portas_animais() -> void:
+	for rid in interior:
+		var lay: Dictionary=interior[rid]
+		var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+		var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+		var body: StaticBody2D=StaticBody2D.new()
+		body.name="lacre_animal_%s" % rid
+		body.collision_layer=CAMADA_LACRE_ANIMAL
+		body.collision_mask=0
+		body.position=(da+db)*0.5
+		body.rotation=(db-da).angle()
+		var shape: CollisionShape2D=CollisionShape2D.new()
+		var rect: RectangleShape2D=RectangleShape2D.new()
+		rect.size=Vector2(da.distance_to(db)+4.0,8.0)
+		shape.shape=rect
+		body.add_child(shape)
+		add_child(body)
+		lacres_animais.append(body)
+
+## Animal que apareça dentro da pegada de um prédio (spawn a partir da simulação, save/reload, reentrada regional) volta para a frente da porta.
+func fora_do_predio(p: Vector2) -> Vector2:
+	var rid: String=room_at(p)
+	if rid=="" or not interior.has(rid):
+		return p
+	var lay: Dictionary=interior[rid]
+	var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+	var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+	var poly: PackedVector2Array=rooms[rid].polygon
+	var c: Vector2=Vector2.ZERO
+	for q in poly:
+		c+=q
+	c/=float(poly.size())
+	var mid: Vector2=(da+db)*0.5
+	var fora: Vector2=(mid-c).normalized()
+	return mid+fora*14.0
+
 func _spawn_animal(a: Dictionary) -> Node:
 	var animal=CharacterBody2D.new()
 	animal.name="%s_%d" % [a.kind,int(a.id)]
@@ -876,8 +916,8 @@ func _spawn_animal(a: Dictionary) -> Node:
 	animal.set("clips",data["animal_clips"][a.kind])
 	animal.set("player",hero)
 	animal.set("world",self)
-	animal.collision_mask=3            # layer 2 = the creek: animals never wade in (the hero does)
-	animal.position=Vector2(a.x,a.y)
+	animal.collision_mask=5            # layer 1 terreno; layer 4 = lacre de porta (animais nunca entram em prédios; herói e moradores passam). A máscara final é imposta em animal.gd::_ready
+	animal.position=fora_do_predio(Vector2(a.x,a.y))
 	actors.add_child(animal)
 	animal.home=Vector2(a.home[0],a.home[1])
 	if a.kind in ["hen","rooster"]:
@@ -888,6 +928,8 @@ func _spawn_animal(a: Dictionary) -> Node:
 	return animal
 
 func _sync_animal(node: Node,a: Dictionary) -> void:
+	if int(a.id)<9000 and room_at(node.position)!="":
+		node.position=fora_do_predio(node.position)
 	if a.kind in ["hen","rooster"] and bool(a.get("chick",false)):
 		var ag: float=float(a.age)
 		node.age_scale=1.0+0.5*ag/45.0 if ag<45.0 else 0.55+0.45*(ag-45.0)/95.0     # chick art 1.0-1.5x, then the young hen/rooster 0.55-1.0x (matches the simulated body)
@@ -943,6 +985,8 @@ func _sync_fauna() -> void:
 		else:
 			_sync_animal(node,a)
 	for id in nodes_by_eco.keys():
+		if int(id)>=9000 and int(id)<10000:
+			continue                      # ids de QA (sonda de colisão da fauna): não existem na simulação e não devem ser podados
 		if not alive_ids.has(id):
 			var n=nodes_by_eco[id]
 			nodes_by_eco.erase(id)
@@ -2186,6 +2230,10 @@ func _capture(folder: String) -> void:
 				print("M18_PERIMETRO ",rid," raios=",pm.n," livres=",pm.falhas.size()," ",pm.falhas.slice(0,6))
 		var so: Dictionary=preload("res://scripts/qa_colisoes.gd").sobreposicoes(self)
 		print("M18_SOBREPOSICOES n=",so.n," falhas=",so.falhas.size()," ",so.falhas.slice(0,30))
+		ok=true
+	elif "--fauna-colisao" in OS.get_cmdline_user_args():
+		var fr: Dictionary=await preload("res://scripts/qa_colisoes.gd").fauna_atravessa(self,["hen","rabbit","cow","fox"],150)
+		print("PF07_FAUNA n=",fr.n," falhas=",fr.falhas.size()," ",fr.falhas.slice(0,40))
 		ok=true
 	elif "--terreno" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_terreno.gd").run(self,folder)
