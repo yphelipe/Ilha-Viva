@@ -858,6 +858,8 @@ func _update_oclusao(delta: float) -> void:
 	var tot: int=trees.size()
 	for id in rooms:
 		tot+=rooms[id].closed.size()
+	# Uma reforma pode trocar as fatias sem alterar a quantidade de nós.
+	# A invalidação explícita em CampaignScene evita cache com sprites removidos.
 	if tot!=oclusao_n:
 		oclusao_n=tot
 		oclusao_cands.clear()
@@ -2077,9 +2079,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_E:
 		_on_action()
 
+## Ações do mundo não atravessam menus, tela de título ou cenas narrativas.
+func _world_input_blocked() -> bool:
+	return booting or title_open or (is_instance_valid(menu) and menu.visible) or (is_instance_valid(cutscene) and cutscene.running)
+
 ## Botao de ferramenta: executa a ferramenta do contexto (enxada/regador/machado/vara...). Sem uso aqui, explica onde usar.
 func _on_tool() -> void:
-	if booting or camps==null:
+	if _world_input_blocked() or camps==null:
 		return
 	var ta: Dictionary=camps.tool_action()
 	if ta.is_empty():
@@ -2088,6 +2094,8 @@ func _on_tool() -> void:
 	camps.perform(ta)
 
 func _on_action() -> void:
+	if _world_input_blocked():
+		return
 	if camps!=null:
 		var acts: Array=camps.actions_here()
 		if acts.is_empty():
