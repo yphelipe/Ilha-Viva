@@ -85,6 +85,36 @@ func _initialize() -> void:
 	for i in range(60):
 		Fade.atualizar(Vector2(100,400),[n],0.05)
 	check(absf(n.modulate.a-1.0)<0.01,"volta a 100% quando o herói sai de trás")
+	# PF-22: copa com escala 2x e offset. A caixa antiga (60x80, offset
+	# sem transformar) não cobria o herói; a arte real cobre.
+	var pai: Node2D=Node2D.new()
+	root.add_child(pai)
+	pai.position=Vector2(100,230)
+	var copa: Sprite2D=Sprite2D.new()
+	copa.texture=it
+	copa.centered=false
+	copa.offset=Vector2(-30,-80)
+	copa.scale=Vector2(2,2)
+	pai.add_child(copa)
+	var real: Rect2=Fade.rect_do_sprite(copa)
+	check(real.is_equal_approx(Rect2(40,70,120,160)),"retangulo mundial considera escala e offset da copa: %s" % str(real))
+	var heroi_alto: Vector2=Vector2(100,125)
+	var caixa_antiga: Rect2=Rect2(copa.global_position+copa.offset,copa.texture.get_size())
+	check(not Fade.deve_esmaecer(heroi_alto,pai.position.y,caixa_antiga),"fixture negativa: caixa antiga nao detecta copa")
+	check(Fade.deve_esmaecer(heroi_alto,pai.position.y,real),"copa real cobre heroi atras")
+	for i in range(30):
+		Fade.atualizar(heroi_alto,[pai],0.05)
+	check(absf(pai.modulate.a-Fade.ALFA_ATRAS)<0.01,"copa transformada esmaece")
+	# Região de atlas/frame deve usar o retângulo desenhado, não a textura inteira.
+	copa.scale=Vector2.ONE
+	copa.offset=Vector2.ZERO
+	copa.region_enabled=true
+	copa.region_rect=Rect2(0,0,20,30)
+	check(Fade.rect_do_sprite(copa).is_equal_approx(Rect2(100,230,20,30)),"sprite com regiao usa tamanho desenhado")
+	copa.region_enabled=false
+	copa.scale=Vector2(-2,1)
+	check(Fade.rect_do_sprite(copa).is_equal_approx(Rect2(-20,230,120,80)),"escala negativa conserva retangulo positivo")
+	pai.free()
 	print("M18_OCLUSAO_TESTS ",JSON.stringify({"falhas":fails}))
 	if fails==0:
 		print("M18_OCLUSAO_TESTS_OK")
