@@ -77,3 +77,6 @@ Exigência contínua para toda atualização de arte de personagens (protagonist
 4. **Preservar rigorosamente a régua global** (`escala_ativos_m15.json`; protagonista 36 px a 20,6 px/m). Nenhum refinamento pode quebrar a escala entre personagem, construções, fauna, flora, objetos e interiores; arte nunca é ampliada para compensar.
 5. Validar sempre em **cena real**, ao lado de construções, portas, móveis, árvores, animais e demais elementos (não apenas na prancha isolada). Toda geração nova de personagem é comparada na mesma câmera com a versão atual (antes/depois) e só substitui a atual se melhorar sem violar a escala; caso contrário fica arquivada.
 6. Toda arte definitiva é PixelLab; sem aprovação artística humana registrada, o estado é "implementado/validado em cena", nunca "aprovado".
+
+## IV-21 | Teste permanente do jogador Stardew Valley
+Aplicar `Ilha_Viva_Obsidian/docs/TESTE_DO_JOGADOR_STARDEW_IV21.md` em todas as tarefas e auditorias. Julgar pela perspectiva do jogador de Stardew Valley: arte, ambiente, personagens, mecânicas, controles, progressão e experiência. Consultar referências locais; inferior exige correção, comparável/superior exige evidência, não verificado não é aprovado. Sem combate do jogador, sem cópia de assets, 100% arte final PixelLab. Melhor que antes não basta. Preservar ecologia e manejo não violento. Vale para todos os agentes.
