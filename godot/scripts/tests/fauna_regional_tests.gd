@@ -83,6 +83,37 @@ func _init() -> void:
 	for v in vs:
 		check(str(F[v.sp].categoria)=="individual" and float(v.hora)>=0.0 and float(v.hora)<25.0,"visita válida de %s" % v.sp)
 	check(FR.avistar(st1,"deer",400) and not FR.avistar(st1,"deer",401),"diário naturalista: primeiro avistamento marcado uma vez")
+	# PF-28: habitats e distribuição não dependem do jogador.
+	var cx: Dictionary=ctx(6,12.0,20.0)
+	var rr: Dictionary={1:ctx(6,12.0,20.0,0.0,{"habitats":{"pasto":1.0}}),2:ctx(6,12.0,20.0,0.0,{"habitats":{"lagoa":1.0}}),3:ctx(6,12.0,20.0,0.0,{"habitats":{"mata_borda":1.0}})}
+	for j in range(30):
+		check(FR.region_for_visit("turtle",rr,400,j)==2,"tartaruga só atribuída à região com lagoa")
+	check(FR.region_for_visit("turtle",{1:rr[1]},400,0)==0,"sem habitat não agenda visita")
+	check(FR.valley_context(cx,rr).habitats.lagoa==1.0,"habitats do vale incluem região fora da propriedade")
+	var regions: Dictionary=FR.territory_contexts(cx,true)
+	var baseline: Dictionary=FR.valley_context(cx,regions)
+	var moved: Dictionary=cx.duplicate(true)
+	moved["hero_position"]=Vector2(2500,1400)
+	moved["habitats"]={"lagoa":0.0}
+	check(FR.valley_context(moved,FR.territory_contexts(moved,true)).habitats==baseline.habitats,"contexto territorial ignora posição e habitat do jogador")
+	var va: Dictionary={}
+	var vb: Dictionary={}
+	var pa: Array=FR.territorial_visits(va,cx,400,true)
+	var pb: Array=FR.territorial_visits(vb,moved,400,true)
+	check(JSON.stringify(pa)==JSON.stringify(pb),"agenda territorial determinística sem posição do jogador")
+	for v in pa:
+		check(regions.has(v.region) and FR.habitat_q(v.sp,regions[v.region])>0.0,"visita em região compatível")
+	# O relógio do modelo avança fauna sem cena e durante salto de dias.
+	var S=preload("res://scripts/tests/scenarios.gd")
+	var w=S.make({"profile":"campaign","regional_atlas":true})
+	var day0: int=w.day()
+	w.sync_regional_fauna()
+	check(int(w.state.fauna_regional.last_day)==day0,"população inicial sincronizada sem cena")
+	var snapshot: String=JSON.stringify(w.state.fauna_regional)
+	w.sync_regional_fauna()
+	check(JSON.stringify(w.state.fauna_regional)==snapshot,"sincronização no mesmo dia idempotente")
+	w.advance(1440.0*3.0)
+	check(w.day()==day0+3 and int(w.state.fauna_regional.last_day)==w.day(),"fauna atualizada em avanço de três dias sem jogador")
 	print("M15_FAUNA_REGIONAL fichas=%d falhas=%d" % [F.size(),fails.size()])
 	if fails.is_empty():
 		print("M15_FAUNA_REGIONAL_OK")
