@@ -47,6 +47,9 @@ static func run(w) -> void:
 		if w.active_room!=b.id:
 			fail(w,9,"gatilho interior "+b.id)
 			return
+		if w.door_events.is_empty() or str(w.door_events[-1].para)!=str(b.id):
+			fail(w,9,"cruzamento da porta nao registrado (PF-04) "+b.id)
+			return
 		for n in w.rooms[b.id].closed:
 			if n.visible:
 				fail(w,5,"telhado visível no interior")

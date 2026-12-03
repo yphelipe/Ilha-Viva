@@ -29,7 +29,10 @@ for _sex in SRC:
                 SRC[_sex][(_tool, _d)] = _folder
 # Corpos (M18): chave = id do corpo; "sex" governa as regras de posicao (cabelo x saia), "base" = pasta da base estatica, "hair_yr_max" = limite de cabelo/barba.
 BODIES = {"masc": {"sex": "masc", "base": "base_masc_a", "hair_yr_max": 0.32}, "fem": {"sex": "fem", "base": "base_fem_a", "hair_yr_max": 0.52}}
-NOVOS = {"masc_robusto": {"sex": "masc", "base": "masc_robusto_a", "hair_yr_max": 0.40}}   # M18 lote 5: arte propria (PixelLab v3), pasta godot/art_pixellab/hero/<corpo>_<act>
+NOVOS = {"masc_robusto": {"sex": "masc", "base": "masc_robusto_a", "hair_yr_max": 0.40},
+         "masc_esguio": {"sex": "masc", "base": "masc_esguio_a", "hair_yr_max": 0.36},
+         "fem_robusta": {"sex": "fem", "base": "fem_robusta_a", "hair_yr_max": 0.36},
+         "fem_esguia": {"sex": "fem", "base": "fem_esguia_a", "hair_yr_max": 0.52}}   # M18 lote 5: arte propria (PixelLab v3), pasta godot/art_pixellab/hero/<corpo>_<act>
 _NAMES = {"walk": "andar", "run": "correr", "pickup": "colher"}
 for _k, _sp in NOVOS.items():
     _src = {}

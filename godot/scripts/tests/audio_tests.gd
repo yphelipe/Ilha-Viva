@@ -34,6 +34,12 @@ func _init() -> void:
 	check(AM.footstep_for(false,0.9,0.2,0.5,false,3)=="passo_lama","lama vence a neve")
 	check(AM.footstep_for(true,0.0,0.0,0.0,false,3)=="respingo","água vence a estação")
 	check(FileAccess.file_exists("res://audio/passo_neve.wav") and FileAccess.file_exists("res://audio/passo_folhas.wav"),"arquivos de passo sazonais existem")
+	# PF-04: histerese do som de porta (positivo e negativo)
+	check(AM.door_sfx_allowed(-99.0,5.0),"porta: primeiro cruzamento toca")
+	check(AM.door_sfx_allowed(5.0,5.0+AM.DOOR_SFX_COOLDOWN+0.01),"porta: novo cruzamento depois do cooldown toca")
+	check(not AM.door_sfx_allowed(5.0,5.3),"NEGATIVO porta: oscilar no limiar (0,3 s) nao reativa o som")
+	check(not AM.door_sfx_allowed(5.0,5.79),"NEGATIVO porta: logo abaixo do cooldown nao toca")
+	check(FileAccess.file_exists("res://audio/porta_rangendo.wav"),"arquivo porta_rangendo existe")
 	print("M12_AUDIO ",JSON.stringify({"failures":failures.size()}))
 	if failures.is_empty():
 		print("M12_AUDIO_OK")

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1520.0,
- "balance_verified_at": "2026-12-03T14:05:37.609335+00:00",
+ "balance_verified": 1501.0,
+ "balance_verified_at": "2026-12-03T14:26:36.116729+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -7621,6 +7621,185 @@
    ],
    "actual": 3.0,
    "balance_after": 1517.0
+  },
+  {
+   "id": "m18_corpo_masc_esguio_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "M18 corpo masc_esguio candidato a (v3 + mannequin)",
+   "balance_before": 1517.0,
+   "created": "2026-12-03T14:16:20.067543+00:00",
+   "job_id": "3a2d3e95-d91c-45dc-95c2-1c7c1e50dd5d",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1515.0
+  },
+  {
+   "id": "m18_corpo_fem_robusta_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "M18 corpo fem_robusta candidato a (v3 + mannequin)",
+   "balance_before": 1515.0,
+   "created": "2026-12-03T14:18:51.427300+00:00",
+   "job_id": "94092572-7957-481e-820c-1bdab0deed06",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1513.0
+  },
+  {
+   "id": "m18_corpo_fem_esguia_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "M18 corpo fem_esguia candidato a (v3 + mannequin)",
+   "balance_before": 1513.0,
+   "created": "2026-12-03T14:20:40.307639+00:00",
+   "job_id": "fc4ef926-23d4-498b-9bf7-d3946b57ba74",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "character_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 2.0,
+   "balance_after": 1511.0
+  },
+  {
+   "id": "m18_masc_esguio_a_andar_east-south-north",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_esguio andar ['east', 'south', 'north']",
+   "balance_before": 1511.0,
+   "created": "2026-12-03T14:22:53.357650+00:00",
+   "job_id": "d7d78bf8-f6c5-4d94-b97d-8106afab94c5+5c435e6f-6a6f-4c00-a153-2b0ab4758565+b264fd26-d96e-4260-8b1e-573a6ffbb58d",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1508.0
+  },
+  {
+   "id": "m18_masc_esguio_a_correr_east-south-north",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_esguio correr ['east', 'south', 'north']",
+   "balance_before": 1508.0,
+   "created": "2026-12-03T14:23:53.669895+00:00",
+   "job_id": "38f49281-cf5a-4114-b643-837cc5629f2c+3ebdf8ec-730e-4a8e-8917-02e15975c3f2+cd40dd5b-693e-401d-9a1c-e336c7388769",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1505.0
+  },
+  {
+   "id": "m18_masc_esguio_a_colher_east",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_esguio colher ['east']",
+   "balance_before": 1505.0,
+   "created": "2026-12-03T14:24:53.010418+00:00",
+   "job_id": "7fa31af2-e174-412b-9c20-5c857bebce48",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 1.0,
+   "balance_after": 1504.0
+  },
+  {
+   "id": "m18_masc_esguio_a_enxada_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_esguio enxada ['east', 'south', 'north']",
+   "balance_before": 1504.0,
+   "created": "2026-12-03T14:25:26.742002+00:00",
+   "job_id": "fafb1564-b19c-4b15-a7a0-95444d57f06d+3172c039-a48c-4e60-a734-9aee9536f0f3+2f540ff4-0f72-4d25-90a5-a742c337eee5",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ],
+   "actual": 3.0,
+   "balance_after": 1501.0
+  },
+  {
+   "id": "m18_masc_esguio_a_machado_east-south-north",
+   "phase": "lot5",
+   "category": "actions",
+   "estimate": 3,
+   "status": "submitted",
+   "endpoint": "/characters/animations",
+   "note": "M18 masc_esguio machado ['east', 'south', 'north']",
+   "balance_before": 1501.0,
+   "created": "2026-12-03T14:26:36.116729+00:00",
+   "job_id": "af5c9a2a-ae5c-4db9-8553-a5df0e99b06e+337f1f31-5935-407d-9c4b-2f62e24b178e+cee6b908-92d2-4999-a224-1f36920f8e9f",
+   "response_keys": [
+    "background_job_ids",
+    "directions",
+    "animation_group_id",
+    "status",
+    "enhanced_prompt",
+    "enhance_usage",
+    "note"
+   ]
   }
  ],
  "lot2_authorized": true,
@@ -7632,6 +7811,7 @@
  "lot4_note": "Autorização do usuário (M15, 2026-12-02): até 260 novas gerações, substituindo (sem duplicar) a proposta antiga de 260: fauna 75, paisagem 55, construções+interiores+equipamentos 40, moradores 30, ações 25, interface 15, correções/contingência 20; sublotes 80/100/80 liberados por gate técnico (lot4_gate). Mais as 28 sobras anteriores nas fases lot2/lot3. Reserva 300 intocável.",
  "lot4_gate_nota": "Gate 1 (80) validado: props/equipamentos (11), interiores (10), construções na régua (6), ícones (15), flora (27+), fauna v3 (cervo, guaxinim com rótulos corrigidos). Gate 2 liberado (cumulativo 180) em 2026-12-02. Gate 3 (260) após validar animações de ações e fauna em série.",
  "lot5_authorized": true,
- "lot5_gate": 1,
- "lot5_note": "Autorização do usuário (03/12/2026, AUTORIZACAO_LOTE_QUALIDADE_800.md, branch planejamento/m06-propriedade-abandonada, commit 761b2e49 e mensagem direta na sessão): até 800 créditos ADICIONAIS: personagens/customização 170, construções 160, interiores/mobília 130, fauna/animações 120, vegetação/terreno/água 80, ferramentas/ações/portas 60 (categoria actions), interface 30, contingência/correções 50. Tetos, não metas. Gates operacionais lot5_gate: 1=piloto até 80 cumulativos; 2=até 300 após evidência comparativa de personagem/customização e casa completa em cena real; 3=até 800 após repetir o padrão em famílias, teste integrado e conciliação. Reserva 300 intocável. Substituição de artes antigas autorizada com rollback (fontes e versão anterior preservadas)."
+ "lot5_gate": 2,
+ "lot5_note": "Autorização do usuário (03/12/2026, AUTORIZACAO_LOTE_QUALIDADE_800.md, branch planejamento/m06-propriedade-abandonada, commit 761b2e49 e mensagem direta na sessão): até 800 créditos ADICIONAIS: personagens/customização 170, construções 160, interiores/mobília 130, fauna/animações 120, vegetação/terreno/água 80, ferramentas/ações/portas 60 (categoria actions), interface 30, contingência/correções 50. Tetos, não metas. Gates operacionais lot5_gate: 1=piloto até 80 cumulativos; 2=até 300 após evidência comparativa de personagem/customização e casa completa em cena real; 3=até 800 após repetir o padrão em famílias, teste integrado e conciliação. Reserva 300 intocável. Substituição de artes antigas autorizada com rollback (fontes e versão anterior preservadas).",
+ "lot5_gate_nota": "Gate 1 (80) em uso: corpo masc_robusto completo (27 cr. com as 3 bases). Gate 2 liberado em 03/12/2026 (cumulativo 300) por evidencia comparativa: qa/m18/corpos_M2_M3robusto_F2_cena_real.png (corpo novo no jogo, mesma escala, matriz de recolor 8928 e hero_tests por corpo verdes, commit ace3d52) e casa completa em cena real (qa/m18 interiores + capturas c01/c10). Sem aprovacao humana de estetica; sem teste no S23."
 }

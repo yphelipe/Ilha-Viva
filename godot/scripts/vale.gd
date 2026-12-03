@@ -2158,7 +2158,21 @@ func _update_room() -> void:
 				_room_node_vis(n,id != next,fade)
 			for n in rooms[id].open:
 				_room_node_vis(n,id == next,fade)
+		_door_crossed(active_room,next)
 		active_room = next
+
+## M18 PF-04: registro dos cruzamentos de porta e som de porta com histerese (testes e capturas contam os eventos; o som so toca no jogo real).
+var door_events: Array=[]
+var _door_sfx_t: float=-99.0
+
+func _door_crossed(from_room: String,to_room: String) -> void:
+	var now: float=float(Time.get_ticks_msec())/1000.0
+	var toca: bool=AudioManager.door_sfx_allowed(_door_sfx_t,now)
+	door_events.append({"de":from_room,"para":to_room,"som":toca})
+	if toca:
+		_door_sfx_t=now
+		if audio!=null and not smoke and not _capture_mode():
+			audio.play_sfx("porta_rangendo",-7.0,0.08)
 
 ## M18 lote 3: o herói está na feira (dentro do mercado comunitário ou a menos de 150 px da porta dele)?
 func feira_ativa() -> bool:

@@ -149,6 +149,12 @@ static func pick_track(c: Dictionary) -> String:
 	return "tema_vale"
 
 ## Which footstep sound fits the ground under the hero (from the soil state: water, wet mud, dry sand, packed earth, grass).
+## M18 PF-04: som de porta ao cruzar o vao. Histerese temporal: o heroi parado no limiar (entra/sai/entra) nao reativa o rangido
+## antes de DOOR_SFX_COOLDOWN segundos; cruzamentos genuinos (tempo >= cooldown) tocam sempre.
+const DOOR_SFX_COOLDOWN: float=0.8
+static func door_sfx_allowed(last_t: float,now: float) -> bool:
+	return now-last_t>=DOOR_SFX_COOLDOWN
+
 static func footstep_for(in_water: bool,wet: float,sand: float,wear: float,inside: bool,season: int=-1) -> String:
 	if in_water:
 		return "respingo"
