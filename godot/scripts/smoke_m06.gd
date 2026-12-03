@@ -142,6 +142,20 @@ static func alcance_checks(w,passo: float=10.0) -> Dictionary:
 			ilhas.append({"celulas":comps[i].n,"centro":[roundi(comps[i].cx),roundi(comps[i].cy)],"bbox":comps[i].bbox})
 	var falta: Array=[]
 	var chaves: Dictionary={}
+	var atlas=preload("res://scripts/sim/atlas.gd")
+	var regional: Dictionary={}
+	if sz.x>1536.0 and sz.y>784.0 and atlas.available():
+		var ns: Dictionary=atlas.nodes()
+		for nid in ["v_praca","r3_sede_pasto","r3_pedregal","r4_cabana","r4_mirante"]:
+			if ns.has(nid):
+				chaves[nid]=ns[nid]
+		for rid in [1,2,3,4]:
+			regional[str(rid)]={"livres":0,"alcancadas":0}
+		for c in livre:
+			var rid: String=str(atlas.region_of(Vector2(c.x*passo,c.y*passo)))
+			regional[rid].livres+=1
+			if main_id>=0 and comp_de.get(c,-2)==main_id:
+				regional[rid].alcancadas+=1
 	for k in w.village_doors:
 		chaves["porta_"+str(k)]=w.village_doors[k]+Vector2(0,10)
 	for nome in chaves:
@@ -149,11 +163,11 @@ static func alcance_checks(w,passo: float=10.0) -> Dictionary:
 		var ok: bool=false
 		for dx in range(-3,4):
 			for dy in range(-3,4):
-				if comp_de.get(pc+Vector2i(dx,dy),-2)==main_id:
+				if main_id>=0 and comp_de.get(pc+Vector2i(dx,dy),-2)==main_id:
 					ok=true
 		if not ok:
 			falta.append(nome)
-	return {"livres":livre.size(),"alcancadas":reach,"fracao":float(reach)/maxf(float(livre.size()),1.0),"ilhas":ilhas,"chaves_inalcancaveis":falta,"mapa":[int(sz.x),int(sz.y)]}
+	return {"livres":livre.size(),"alcancadas":reach,"fracao":float(reach)/maxf(float(livre.size()),1.0),"ilhas":ilhas,"chaves_inalcancaveis":falta,"regioes":regional,"mapa":[int(sz.x),int(sz.y)]}
 
 ## M18: faixa de acesso das construções da propriedade. Para cada porta (interior_layout): (1) a linha de 56 px para fora da porta está livre de colisores;
 ## (2) busca em grade (passo 5 px, colisores reais) liga o ponto de saída a algum vértice de trilha (data.paths) — nada de porta emparedada por troncos, tocos ou pedras.
@@ -706,6 +720,9 @@ static func run(w) -> void:
 	w.hero.collision_mask=3          # heroi exausto (energia < 0,15): a agua funda bloqueia
 	var rch2: Dictionary=alcance_checks(w)
 	print("M18_ALCANCE exausto ",JSON.stringify(rch2))
+	# Não confundir acesso com natação: relatar explicitamente as regiões
+	# e marcos que a máscara de bloqueio de água permite alcançar.
+	print("PF29_ROTAS_SEM_NADO ",JSON.stringify({"regioes":rch2.regioes,"destinos_bloqueados":rch2.chaves_inalcancaveis,"ilhas":rch2.ilhas}))
 	w.hero.collision_mask=mask0
 	if float(rch.fracao)<0.98 or not rch.ilhas.is_empty() or not rch.chaves_inalcancaveis.is_empty():
 		fail(w,50,"mapa não navegável para o herói saudável: %s" % JSON.stringify(rch))
