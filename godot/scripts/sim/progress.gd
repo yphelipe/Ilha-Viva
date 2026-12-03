@@ -3,7 +3,18 @@ extends RefCounted
 ## level 0..10 whose perks only change TIME, WOOD per action, WOOD needed for repairs and SALE PRICE (integer money).
 ## Mass accounting is untouched: no perk creates or destroys carbon/nitrogen. Goals ("metas") pay one-time integer money,
 ## idempotent (flag per goal). State lives in campaign.progress and is created lazily (old saves migrate untouched).
+const Atlas=preload("res://scripts/sim/atlas.gd")
 const MAX_LEVEL=10
+const DISCOVERY_RADIUS=26.0
+# Pontos existentes no atlas; não criar marcos ou serviços que ainda não existem.
+const LANDMARKS={
+	"v_praca":{"name":"Praça do povoado","region":2},
+	"v_lagoa_margem":{"name":"Margem da lagoa","region":2},
+	"r3_sede_pasto":{"name":"Sede do pasto","region":3},
+	"r3_pedregal":{"name":"Pedregal","region":3},
+	"r4_cabana":{"name":"Clareira da cabana","region":4},
+	"r4_mirante":{"name":"Mirante da mata alta","region":4},
+}
 const SKILLS={
 	"agricultura":{"name":"Agricultura","perk":"ações da horta 4% mais rápidas por nível"},
 	"pecuaria":{"name":"Pecuária","perk":"ovos vendidos por +2% por nível"},
@@ -30,6 +41,10 @@ const GOALS=[
 	{"id":"dono_da_propriedade","titulo":"Dono da propriedade","desc":"Reforme o galinheiro, o depósito e a cerca.","tipo":"structs_all","premio":50},
 	{"id":"despensa_cheia","titulo":"Despensa cheia","desc":"Conserve alimentos 3 vezes (a comida dura mais e rende mais).","tipo":"stat","stat":"processed","min":3,"premio":20},
 	{"id":"ciclo_completo","titulo":"Ciclo completo","desc":"Colha 10 vezes.","tipo":"stat","stat":"harvested","min":10,"premio":25},
+	{"id":"primeiros_caminhos","titulo":"Primeiros caminhos","desc":"Descubra 3 marcos do vale.","tipo":"landmarks","min":3,"premio":15},
+	{"id":"vale_conhecido","titulo":"De ponta a ponta","desc":"Descubra os 6 marcos do vale.","tipo":"landmarks","min":6,"premio":35},
+	{"id":"despensa_ampliada","titulo":"Casa mais confortável","desc":"Conclua a ampliação da despensa.","tipo":"upgrade","upgrade":"despensa_casa","premio":20},
+	{"id":"criacao_ampliada","titulo":"Espaço para a criação","desc":"Conclua a ampliação do galinheiro.","tipo":"upgrade","upgrade":"galinheiro_ampliado","premio":25},
 ]
 
 static func fresh() -> Dictionary:
@@ -49,7 +64,31 @@ static func ensure(c: Dictionary) -> Dictionary:
 	for k in fresh().stats:
 		if not p.stats.has(k):
 			p.stats[k]=0
+	if not p.has("landmarks"):
+		p["landmarks"]={}
 	return p
+
+## Descobertas só acontecem próximas ao ponto real, na região correta.
+## O registro armazena o primeiro dia; visitar novamente não paga nem duplica.
+static func discover(state: Dictionary,pos: Vector2,outside: bool) -> Array:
+	if not outside or not bool(state.get("regional_atlas",false)) or not Atlas.available() or not state.farm.has("campaign"):
+		return []
+	if not Rect2(Vector2.ZERO,Atlas.world_size()).has_point(pos):
+		return []
+	var c: Dictionary=state.farm.campaign
+	var p: Dictionary=ensure(c)
+	var ns: Dictionary=Atlas.nodes()
+	var out: Array=[]
+	for id in LANDMARKS:
+		if p.landmarks.has(id) or not ns.has(id) or Atlas.region_of(pos)!=int(LANDMARKS[id].region):
+			continue
+		if pos.distance_to(ns[id])>DISCOVERY_RADIUS:
+			continue
+		p.landmarks[id]=int(state.farm.world.day)
+		out.append("Descoberta: "+str(LANDMARKS[id].name))
+	if not out.is_empty():
+		out.append_array(evaluate(state))
+	return out
 
 static func level_of(xp: int) -> int:
 	return mini(MAX_LEVEL,int(floor(sqrt(float(maxi(xp,0))/16.0))))
@@ -131,6 +170,10 @@ static func _done(state: Dictionary,g: Dictionary) -> bool:
 			return false
 		"structs_all":
 			return c.structures.galinheiro.state=="reparado" and c.structures.deposito.state=="reparado" and c.structures.cerca_horta.state=="reparada"
+		"landmarks":
+			return p.get("landmarks",{}).size()>=int(g.min)
+		"upgrade":
+			return bool(c.get("upgrades",{}).get(str(g.upgrade),false))
 	return false
 
 ## Idempotent: each goal pays once (flag), money is integer; rewards are not market income.
@@ -168,6 +211,12 @@ static func validate(c: Dictionary) -> String:
 	for k in p.xp:
 		if not SKILLS.has(k) or int(p.xp[k])<0:
 			return "progresso: XP inválido %s" % k
+	var lm=p.get("landmarks",{})
+	if not lm is Dictionary:
+		return "progresso: registro de exploração inválido"
+	for id in lm:
+		if not LANDMARKS.has(id) or not (lm[id] is int or lm[id] is float) or int(lm[id])<0:
+			return "progresso: descoberta inválida "+str(id)
 	var ids={}
 	for g in GOALS:
 		ids[g.id]=true
