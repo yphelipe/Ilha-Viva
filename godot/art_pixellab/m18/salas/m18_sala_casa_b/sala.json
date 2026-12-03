@@ -1,0 +1,70 @@
+{
+ "id": "2bc94aa8-8bb2-432a-9bd1-7fcd421691f1",
+ "name": "m18_sala_casa_b",
+ "theme": "Main room of a small rustic farmhouse: warm wooden plank floor, bed with patterned quilt against the back wall, wooden table with two chairs, cast-iron stove and kitchen counter, cabinet, curtained window, round rug, potted plant. Tidy, furniture along the walls, clear middle.",
+ "view": "top-down",
+ "status": "completed",
+ "stage": null,
+ "progress_percent": null,
+ "error": null,
+ "cells": [
+  "#######",
+  "#######",
+  "#######",
+  "#######",
+  "#######",
+  "#######"
+ ],
+ "doors": [
+  {
+   "side": "s",
+   "col": 3,
+   "row": 5,
+   "anchor": [
+    112,
+    256
+   ],
+   "trigger": [
+    112,
+    240,
+    144,
+    256
+   ],
+   "arrive": [
+    128,
+    226
+   ]
+  }
+ ],
+ "walkable": [
+  [
+   16,
+   48,
+   240,
+   240
+  ],
+  [
+   112,
+   240,
+   144,
+   256
+  ]
+ ],
+ "picture_size": {
+  "width": 256,
+  "height": 256
+ },
+ "tile_size": 32,
+ "image_url": "https://backblaze.pixellab.ai/file/pixellab-characters/rooms/1d3b8d3f-8ed2-4b55-be24-e5adc3d68bb3/2bc94aa8-8bb2-432a-9bd1-7fcd421691f1/preview.png?t=1796300940007",
+ "pieces_status": "not_cut",
+ "pieces": null,
+ "pieces_error": null,
+ "building_kit": true,
+ "kit_tile_sizes": [],
+ "can_be_style_room": true,
+ "style_room": null,
+ "project_ids": [],
+ "filed_project_id": null,
+ "created_at": "2026-12-03T12:25:35.210721+00:00",
+ "updated_at": "2026-12-03T12:29:00.007221+00:00"
+}

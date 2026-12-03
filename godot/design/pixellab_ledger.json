@@ -2,7 +2,7 @@
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
  "balance_verified": 1558.0,
- "balance_verified_at": "2026-12-03T10:37:21.278101+00:00",
+ "balance_verified_at": "2026-12-03T12:25:34.978277+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -7404,6 +7404,40 @@
    ],
    "actual": 1.0,
    "balance_after": 1558.0
+  },
+  {
+   "id": "m18_sala_casa_a",
+   "phase": "lot5",
+   "category": "furniture_objects",
+   "estimate": 20.0,
+   "status": "failed",
+   "endpoint": "/create-room",
+   "note": "M18 lote qualidade: sala Main room of a small rustic farmhouse: warm wooden plank flo",
+   "balance_before": 1558.0,
+   "created": "2026-12-03T12:25:23.618636+00:00",
+   "job_id": "m18_sala_casa_a:http422",
+   "actual": 0.0,
+   "balance_after": 1558.0,
+   "error": "{\"detail\": [{\"type\": \"string_too_long\", \"loc\": [\"body\", \"theme\"], \"msg\": \"String should have at most 300 characters\", \"input\": \"Main room of a small rustic farmhouse: warm wooden plank floor, a bed with a patterned quilt against the back wall, a wooden dining table with two chairs, a cast-iron wood stove and kitchen counter, a cabinet, a window with curtains, a round rug, a potted plant. Cozy and "
+  },
+  {
+   "id": "m18_sala_casa_b",
+   "phase": "lot5",
+   "category": "furniture_objects",
+   "estimate": 20.0,
+   "status": "settled",
+   "endpoint": "/create-room",
+   "note": "M18 lote qualidade: sala Main room of a small rustic farmhouse: warm wooden plank flo",
+   "balance_before": 1558.0,
+   "created": "2026-12-03T12:25:34.978277+00:00",
+   "job_id": "2bc94aa8-8bb2-432a-9bd1-7fcd421691f1",
+   "response_keys": [
+    "usage",
+    "room_id",
+    "status"
+   ],
+   "actual": 20.0,
+   "balance_after": 1538.0
   }
  ],
  "lot2_authorized": true,

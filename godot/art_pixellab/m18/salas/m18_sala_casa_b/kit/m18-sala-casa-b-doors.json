@@ -1,0 +1,76 @@
+{
+  "name": "m18_sala_casa_b building kit doors",
+  "image": "m18-sala-casa-b-doors.png",
+  "view": "top-down",
+  "tile_px": 32,
+  "how": "Each door is drawn over the tileset: its top left at offset_x, offset_y from the top left of the back wall's face cell (the tileset's transition terrain) right above the floor cell it opens from, `cell` from that floor cell. Side and bottom doorways are openings: paint the floor through the wall.",
+  "doors": [
+    {
+      "side": "north",
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "offset_x": 0,
+      "offset_y": 0,
+      "cell": [
+        0,
+        -1
+      ]
+    }
+  ],
+  "door_tiles": {
+    "image": "m18-sala-casa-b-door-tiles.png",
+    "how": "The same door as tiles, instead of the sprite: each is a tall tile, the back wall's top over its face (the two tileset tiles listed in replaces, by their top left on the tileset sheet), with its part of the door drawn in. Put the left one and the right one in place of those tiles either side of the face cell's middle: their top left at offset_x, offset_y from the face cell's top left.",
+    "tiles": [
+      {
+        "side": "north",
+        "x": 0,
+        "y": 0,
+        "width": 32,
+        "height": 64,
+        "part": "left",
+        "replaces": [
+          [
+            96,
+            0
+          ],
+          [
+            96,
+            32
+          ]
+        ],
+        "offset_x": -16,
+        "offset_y": -16,
+        "cell": [
+          0,
+          -1
+        ]
+      },
+      {
+        "side": "north",
+        "x": 32,
+        "y": 0,
+        "width": 32,
+        "height": 64,
+        "part": "right",
+        "replaces": [
+          [
+            96,
+            0
+          ],
+          [
+            96,
+            32
+          ]
+        ],
+        "offset_x": 16,
+        "offset_y": -16,
+        "cell": [
+          0,
+          -1
+        ]
+      }
+    ]
+  }
+}
