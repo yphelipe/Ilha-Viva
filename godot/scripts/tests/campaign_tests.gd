@@ -312,6 +312,37 @@ func _init() -> void:
 	check(Campaign.price_sell(cp,"conserva_feijao",5)>Campaign.price_sell(cp,"feijao",5),"conserva vale mais por kg que o fresco")
 	balances(wp,"processamento de alimentos")
 	check(Progress.ensure(cp).stats.processed>=1,"estatística de processamento registrada")
+	# PF-35: consulta e execução concordam, sem consumir mudas na consulta.
+	var plan=make()
+	var pc: Dictionary=plan.camp()
+	var pi: int=int(pc.plots.keys()[0])
+	var soil: Dictionary=plan.state.farm.world.cells[pi].soil
+	soil.snow=0.0
+	var seed_before: float=Campaign.qty(pc,"muda_alface")
+	check(Campaign.plant_block(plan.state,pi,"lettuce",3,15.0)=="","consulta autoriza janela válida")
+	check(Campaign.qty(pc,"muda_alface")==seed_before,"consulta não consome muda")
+	check(Campaign.plant_block(plan.state,pi,"lettuce",11,15.0)!="","consulta bloqueia época inadequada")
+	check(Campaign.plant_block(plan.state,pi,"lettuce",3,0.0)!="","consulta bloqueia frio")
+	soil.snow=1.0
+	check(Campaign.plant_block(plan.state,pi,"lettuce",3,15.0)!="","consulta bloqueia neve")
+	soil.snow=0.0
+	check(Campaign.plant(plan.state,pi,"lettuce",3,15.0).ok,"plantio real segue a consulta")
+	var info: Dictionary=Campaign.crop_progress(plan.state,pi)
+	check(info.min_days_left==26 and not info.regrowing,"primeira colheita: prazo mínimo correto")
+	check(Campaign.plant_block(plan.state,pi,"lettuce",3,15.0)!="","consulta bloqueia canteiro ocupado")
+	# Cotação integral de produtos processados, frações e bônus de habilidade/feira.
+	var market=make()
+	var mc: Dictionary=market.camp()
+	Progress.ensure(mc).xp.comercio=400
+	Campaign._add_lot(mc,"tomate_seco",2.75,0.5,0.02,"external")
+	var amount: float=1.375
+	var quote: int=Campaign.sell_quote(mc,"tomate_seco",amount,5,Campaign.FEIRA_BONUS)
+	check(quote==roundi(Campaign.price_sell(mc,"tomate_seco",5)*amount*1.175),"cotação inclui habilidade e feira")
+	var market_before: int=int(mc.money)
+	var sale: Dictionary=Campaign.sell(market.state,"tomate_seco",amount,"pf35-sale",5,Campaign.FEIRA_BONUS)
+	check(sale.ok and int(sale.total)==quote and mc.money==market_before+quote,"venda fracionária cobra cotação exata")
+	check(is_equal_approx(Campaign.qty(mc,"tomate_seco"),1.375),"saldo fracionário preservado")
+	check(Campaign.sell(market.state,"tomate_seco",amount,"pf35-sale",5,Campaign.FEIRA_BONUS).get("duplicate",false),"venda fracionária idempotente")
 	print("M06_CAMPAIGN ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M06_CAMPAIGN_OK")
