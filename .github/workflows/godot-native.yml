@@ -175,6 +175,9 @@ jobs:
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/oclusao_tests.gd 2>&1 | tee "$RUNNER_TEMP/oclusao_t.log"
           grep -q M18_OCLUSAO_TESTS_OK "$RUNNER_TEMP/oclusao_t.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/oclusao_t.log"
+          node tools/pixellab_budget_m06.mjs --self-test | tee "$RUNNER_TEMP/guard.log"
+          grep -q '"failures": \[\]' "$RUNNER_TEMP/guard.log"
+          node tools/pixellab_budget_m06.mjs godot/design/pixellab_ledger.json
           timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/customizacao_matriz_tests.gd 2>&1 | tee "$RUNNER_TEMP/custom_matriz.log"
           grep -q M18_CUSTOMIZACAO_MATRIZ_OK "$RUNNER_TEMP/custom_matriz.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/custom_matriz.log"
