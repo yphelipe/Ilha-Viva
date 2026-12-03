@@ -20,6 +20,17 @@ static func depth(p: Vector2,polys: Array) -> float:
 			return clampf(smoothstep(0.0,1.0,best/BANK_PX),0.08,1.0)
 	return 0.0
 
+## A travessia mantém água e correnteza, mas a profundidade de caminhada
+## fica limitada pelo leito raso projetado. Fora da faixa, nada muda.
+static func travel_depth(p: Vector2,polys: Array,fords: Array) -> float:
+	var d: float=depth(p,polys)
+	if d<=0.0:
+		return d
+	for poly in fords:
+		if Geometry2D.is_point_in_polygon(p,poly):
+			return minf(d,0.32)
+	return d
+
 static func state_of(d: float) -> String:
 	if d<=0.0:
 		return "terra"
