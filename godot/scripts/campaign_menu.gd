@@ -63,6 +63,8 @@ func setup(v,cs) -> void:
 	add_child(note)
 
 func toggle(on: bool) -> void:
+	if is_instance_valid(vale.touch):
+		vale.touch.set_blocked(on)
 	if on:
 		_tab(tab)
 	Kit.animate_open(self,on,vale.smoke or vale._capture_mode())
