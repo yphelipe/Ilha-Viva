@@ -37,7 +37,7 @@ func setup(v,cs) -> void:
 	tabs.add_theme_constant_override("h_separation",3)
 	tabs.add_theme_constant_override("v_separation",3)
 	add_child(tabs)
-	for t in [["status","Status"],["inv","Inventário"],["map","Mapa"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["village","Aldeia"],["diary","Diário"]]:
+	for t in [["status","Status"],["inv","Inventário"],["map","Mapa"],["shop","Loja"],["sell","Vender"],["works","Obras"],["acts","Ações"],["look","Aparência"],["village","Aldeia"],["diary","Diário"],["garden","Horta"]]:
 		var b=Button.new()
 		b.text=t[1]
 		b.custom_minimum_size=Vector2(95,28)
@@ -112,6 +112,8 @@ func _tab(t: String) -> void:
 			_village()
 		"diary":
 			_diary()
+		"garden":
+			_garden()
 
 func _label(text: String) -> void:
 	var l=Label.new()
@@ -226,7 +228,16 @@ func _status() -> void:
 				os.append("%s (%s x%s)" % [o.id,Campaign.ITEMS[o.item].name,str(o.qty)])
 		if not os.is_empty():
 			_label("Pedidos a caminho: " + ", ".join(os))
-	_label("Receitas %d / despesas %d moedas." % [c.fin.income,c.fin.expenses])
+	_heading("Economia da propriedade")
+	_label("Vendas: %d | Despesas líquidas: %d | Recompensas: %d moedas" % [c.fin.income,c.fin.expenses,int(c.fin.get("rewards",0))])
+	_label("Resultado comercial acumulado: %+d moedas (sem recompensas)." % (int(c.fin.income)-int(c.fin.expenses)))
+	_label("Saldo disponível: %d moedas." % int(c.money))
+	if not c.fin.log.is_empty():
+		_heading("Movimentações recentes")
+		var records: Array=c.fin.log.duplicate()
+		records.reverse()
+		for line in records.slice(0,8):
+			_label(str(line))
 
 ## Inventory: a grid of slots (icon, quantity, freshness bar), details of the picked item (what it is, where its matter came from, what to do with it).
 var inv_pick: String=""
@@ -377,24 +388,90 @@ func _sell() -> void:
 	else:
 		var falta: int=posmod(6-int(vale.sim.state.farm.world.day),7)
 		_label("Próxima feira no mercado comunitário em %d dia(s)." % falta)
-	var any=false
-	for k in ["ovo","alface","feijao","cenoura","tomate","leite","queijo_fresco","peixe"]:
-		if not Campaign.ITEMS.has(k):
+	var extra: float=Campaign.FEIRA_BONUS if (fira and fday) else 0.0
+	_label("Valores incluem habilidades, saturação e bônus ativo; cada venda pode alterar a próxima cotação.")
+	var any: bool=false
+	for k in Campaign.ITEMS:
+		var it: Dictionary=Campaign.ITEMS[k]
+		if not it.has("sell_cap"):
 			continue
 		var q: float=Campaign.qty(c,k)
 		if q<=0.0001:
 			continue
 		any=true
-		var unit: int=Campaign.price_sell(c,k,month)
-		var kk=k
-		var half: float=maxf(1.0,floorf(q/2.0))
-		var qq: float=floorf(q)
-		var it: Dictionary=Campaign.ITEMS[k]
-		_row(Kit.icon_for_item(k,it),"%s (%.1f %s)" % [it.name,q,it.unit],"~%d moedas por unidade" % roundi(unit*(1.0+(Campaign.FEIRA_BONUS if (fira and fday) else 0.0))),"~%d" % roundi(unit*half*(1.0+(Campaign.FEIRA_BONUS if (fira and fday) else 0.0))),"Vender ½",func(): _report(vale.sim.sell(kk,half,"",fira)))
-		if qq>=1.0:
-			_row(Kit.icon_for_item(k,it),"%s — tudo" % it.name,"%d unidades" % int(qq),"~%d" % roundi(unit*qq),"Vender tudo",func(): _report(vale.sim.sell(kk,qq,"",fira)))
+		var kk: String=str(k)
+		var whole: bool=str(it.kind)=="egg"
+		# Ovos são unidades inteiras; alimentos vendidos por kg/L admitem frações.
+		var qq: float=floorf(q+1e-9) if whole else q
+		if qq<=0.0:
+			_label("%s: quantidade abaixo de uma unidade inteira." % it.name)
+			continue
+		var half: float=floorf(qq/2.0) if whole else qq/2.0
+		var total: int=Campaign.sell_quote(c,k,qq,month,extra)
+		var risk: int=roundi(float(Campaign.inventory_risk(c,k).fraction)*100.0)
+		var detail: String="%.2f %s disponíveis | perda prevista: %d%%" % [qq,it.unit,risk]
+		if half>0.0001:
+			var ht: int=Campaign.sell_quote(c,k,half,month,extra)
+			_row(Kit.icon_for_item(k,it),str(it.name),detail,"%d" % ht,"Vender ½",func(): _report(vale.sim.sell(kk,half,"",fira)),"Valor inferior a 1 moeda" if ht<=0 else "")
+		_row(Kit.icon_for_item(k,it),"%s | tudo" % it.name,detail,"%d" % total,"Vender tudo",func(): _report(vale.sim.sell(kk,qq,"",fira)),"Valor inferior a 1 moeda" if total<=0 else "")
 	if not any:
-		_label("Você não tem nada que o mercado compre: ovos, hortaliças, leite, queijo ou peixe.")
+		_label("Você não tem produtos que o mercado compre.")
+
+## Planejamento: sem plantar/colher remotamente; consulta o estado real da horta.
+func _garden() -> void:
+	var c: Dictionary=camps.camp()
+	var month: int=int(vale.sim.calendar().month)
+	var climate=preload("res://scripts/sim/climate.gd")
+	var air: float=vale.sim.air_temp()
+	_heading("Planejamento da horta")
+	_label("%s | %s | ar %.1f °C" % [climate.MONTHS[month],climate.SEASONS[climate.season_index(month)],air])
+	_label("Os dias restantes são um mínimo biológico do modelo; frio, biomassa e degelo podem atrasar a colheita.")
+	var keys: Array=c.plots.keys()
+	keys.sort_custom(func(a,b): return int(a)<int(b))
+	var empty: Array=[]
+	var ready: int=0
+	for key in keys:
+		var idx: int=int(key)
+		var cp: Dictionary=Campaign.crop_progress(vale.sim.state,idx)
+		if cp.kind=="empty":
+			empty.append(idx)
+		elif cp.kind=="ready":
+			ready+=1
+	_heading("%d canteiros | %d livres | %d prontos" % [keys.size(),empty.size(),ready])
+	var number: int=0
+	for key in keys:
+		number+=1
+		var idx: int=int(key)
+		var cp: Dictionary=Campaign.crop_progress(vale.sim.state,idx)
+		if cp.kind=="empty":
+			_label("Canteiro %d: livre" % number)
+			continue
+		var d: Dictionary=Campaign.CROPS[cp.crop]
+		var meter: Control=Kit.meter("Canteiro %d | %s | %d%%" % [number,d.name,roundi(float(cp.progress)*100.0)],float(cp.progress),true)
+		meter.set("progress_mode",true)
+		body.add_child(meter)
+		var desc: String="Pronto para colher" if cp.kind=="ready" else ("Coberto por neve; aguarde o degelo" if cp.kind=="frozen" else ("No mínimo %d dia(s) de crescimento" % int(cp.min_days_left) if int(cp.min_days_left)>0 else "Aguardando biomassa suficiente"))
+		_label(desc+(" | rebrota" if bool(cp.regrowing) else ""))
+	_heading("Culturas e época de plantio")
+	for crop in Campaign.CROPS:
+		var d: Dictionary=Campaign.CROPS[crop]
+		var months: Array=[]
+		for m in d.months:
+			months.append(climate.MONTHS[int(m)])
+		var suitable: int=0
+		var reason: String="Nenhum canteiro livre"
+		for idx in empty:
+			var local: float=air-(float(vale.sim.state.farm.world.cells[idx].z)-650.0)*0.0065
+			var why: String=Campaign.plant_block(vale.sim.state,idx,str(crop),month,local)
+			if why=="":
+				suitable+=1
+			else:
+				reason=why
+		_heading(str(d.name))
+		_label("Mudas: %.0f | janela: %s | temperatura mín. %.0f °C" % [Campaign.qty(c,d.seed),", ".join(months),float(d.tmin)])
+		_label("Primeira colheita: ≥%d dias | rebrota: ≥%d dias" % [int(d.days),int(d.regrow)])
+		_label("%d de %d canteiros livres aptos agora" % [suitable,empty.size()] if suitable>0 else reason)
+	_label("Para plantar ou colher, vá até o canteiro e use a ferramenta no mundo.")
 
 ## Village tab: residents, their state, the services with the reason when unavailable, carpenter commissions and the vet's last guidance.
 func _village() -> void:
