@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1580.0,
- "balance_verified_at": "2026-12-03T03:44:34.612944+00:00",
+ "balance_verified": 1573.0,
+ "balance_verified_at": "2026-12-03T03:59:30.667475+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6939,6 +6939,191 @@
    ],
    "actual": 1.0,
    "balance_after": 1579.0
+  },
+  {
+   "id": "m18_margem_junco_baixo_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem junco_baixo PixelLab",
+   "balance_before": 1579.0,
+   "created": "2026-12-03T03:56:15.913884+00:00",
+   "job_id": "m18_margem_junco_baixo_a:http422",
+   "actual": 0.0,
+   "balance_after": 1579.0,
+   "error": "{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\", \"image_size\"], \"msg\": \"Value error, canvas must be square when either side is below 32, got 32x24 \\u2014 use 24x24, or raise the short side to at least 32\", \"input\": {\"width\": 32, \"height\": 24}, \"ctx\": {\"error\": {}}}]}"
+  },
+  {
+   "id": "m18_margem_taboa_dupla_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem taboa_dupla PixelLab",
+   "balance_before": 1579.0,
+   "created": "2026-12-03T03:56:16.789769+00:00",
+   "job_id": "m18_margem_taboa_dupla_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1578.0
+  },
+  {
+   "id": "m18_margem_capim_arqueado_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem capim_arqueado PixelLab",
+   "balance_before": 1578.0,
+   "created": "2026-12-03T03:56:38.933183+00:00",
+   "job_id": "m18_margem_capim_arqueado_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1577.0
+  },
+  {
+   "id": "m18_margem_iris_amarelo_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem iris_amarelo PixelLab",
+   "balance_before": 1577.0,
+   "created": "2026-12-03T03:57:06.384700+00:00",
+   "job_id": "m18_margem_iris_amarelo_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1576.0
+  },
+  {
+   "id": "m18_margem_pedras_musgo_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem pedras_musgo PixelLab",
+   "balance_before": 1576.0,
+   "created": "2026-12-03T03:57:34.233103+00:00",
+   "job_id": "m18_margem_pedras_musgo_a:http422",
+   "actual": 0.0,
+   "balance_after": 1576.0,
+   "error": "{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\", \"image_size\"], \"msg\": \"Value error, canvas must be square when either side is below 32, got 32x20 \\u2014 use 20x20, or raise the short side to at least 32\", \"input\": {\"width\": 32, \"height\": 20}, \"ctx\": {\"error\": {}}}]}"
+  },
+  {
+   "id": "m18_margem_galho_caido_a",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "failed",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem galho_caido PixelLab",
+   "balance_before": 1576.0,
+   "created": "2026-12-03T03:57:35.011743+00:00",
+   "job_id": "m18_margem_galho_caido_a:http422",
+   "actual": 0.0,
+   "balance_after": 1576.0,
+   "error": "{\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\", \"image_size\"], \"msg\": \"Value error, canvas must be square when either side is below 32, got 40x20 \\u2014 use 20x20, or raise the short side to at least 32\", \"input\": {\"width\": 40, \"height\": 20}, \"ctx\": {\"error\": {}}}]}"
+  },
+  {
+   "id": "m18_margem_junco_baixo_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem junco_baixo PixelLab",
+   "balance_before": 1576.0,
+   "created": "2026-12-03T03:58:04.874019+00:00",
+   "job_id": "m18_margem_junco_baixo_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1575.0
+  },
+  {
+   "id": "m18_margem_pedras_musgo_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem pedras_musgo PixelLab",
+   "balance_before": 1575.0,
+   "created": "2026-12-03T03:58:26.268983+00:00",
+   "job_id": "m18_margem_pedras_musgo_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1574.0
+  },
+  {
+   "id": "m18_margem_galho_caido_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem galho_caido PixelLab",
+   "balance_before": 1574.0,
+   "created": "2026-12-03T03:58:56.182507+00:00",
+   "job_id": "m18_margem_galho_caido_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1573.0
+  },
+  {
+   "id": "m18_margem_iris_amarelo_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 margem iris_amarelo PixelLab",
+   "balance_before": 1573.0,
+   "created": "2026-12-03T03:59:30.667475+00:00",
+   "job_id": "m18_margem_iris_amarelo_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1572.0
   }
  ],
  "lot2_authorized": true,

@@ -1488,7 +1488,7 @@ func _setup_wind() -> void:
 		(t.node.get_child(0) as Sprite2D).material=tree_mat
 	if decor!=null:
 		for it in decor.items:
-			if it.kind in ["tuft","flower","fern","reed","bush"] and it.node is Node2D and it.node.get_child_count()>0:
+			if (it.kind in ["tuft","flower","fern","reed","bush"] or (it.kind=="margem" and not (str(it.id) in ["pedras_musgo","galho_caido"]))) and it.node is Node2D and it.node.get_child_count()>0:
 				var sp=it.node.get_child(0)
 				if sp is Sprite2D:
 					sp.material=low_mat
@@ -2142,7 +2142,7 @@ func deep_clear_point(near_y: float=415.0,band: float=140.0):
 				if absf(yy-near_y)<band and AguaHero.depth(p,water_polys)>=1.0 and not Rect2(440,335,190,95).has_point(p):      # not under the bridge
 					var clear: float=1e9
 					for it in decor.items:
-						if str(it.kind)=="reed" and it.node!=null and is_instance_valid(it.node):
+						if (str(it.kind)=="reed" or str(it.kind)=="margem") and it.node!=null and is_instance_valid(it.node):
 							clear=minf(clear,it.node.position.distance_to(p+Vector2(0,10)))
 					if clear>bscore:
 						bscore=clear

@@ -206,6 +206,16 @@ func _habitat_allows(kind: String,p: Vector2,r: float) -> bool:
 			return r<float({"pedregal":0.9,"montanha":0.5,"mata_ampla":0.15,"mata_borda":0.12,"pasto":0.03}.get(h,0.02))
 	return true
 
+## M18: margem em agrupamentos ecológicos (célula de 56 px sorteia a família), densidade variável, espelhamento e clareiras; juncos altos do desenho antigo só como acento raro.
+const MARGEM_FAMILIAS=[
+	["taboa_dupla","junco_baixo","taboa_dupla"],
+	["junco_baixo","capim_arqueado","junco_baixo"],
+	["iris_amarelo","capim_arqueado","junco_baixo"],
+	["pedras_musgo","junco_baixo","galho_caido"],
+	["capim_arqueado","capim_arqueado","taboa_dupla"],
+]
+const MARGEM_FIXAS=["pedras_musgo","galho_caido"]
+
 func _creek() -> void:
 	var reeds=0
 	var rocks=0
@@ -219,17 +229,38 @@ func _creek() -> void:
 				continue
 			if not _is_grass(p+Vector2(0,0)) and not _near_bank(p):
 				continue
+			var cx: int=int(floor(p.x/56.0))
+			var cy: int=int(floor(p.y/56.0))
+			var cel: float=Climate.hash01(SEED,cx*131+cy*7,181)
+			var dens: float=0.25+0.75*Climate.hash01(SEED,cx*17+cy*29,182)          # clareiras e trechos densos
 			var r=_h(n,7)
-			if r<0.62:
-				var node=_sprite(vale.actors,_name_for("reed",int(_h(n,8)*2),0),p.round())
-				items.append({"node":node,"kind":"reed","v":int(_h(n,8)*2)})
+			if r>dens*0.8:
+				continue
+			if r<0.04:
+				var node0=_sprite(vale.actors,_name_for("reed",int(_h(n,8)*2),0),p.round())
+				items.append({"node":node0,"kind":"reed","v":int(_h(n,8)*2)})
 				reeds+=1
-			elif r<0.7:
-				var node2=_sprite(vale.actors,"rock_%d" % int(_h(n,9)*3),p.round())
+				continue
+			var fam: Array=MARGEM_FAMILIAS[int(cel*MARGEM_FAMILIAS.size())%MARGEM_FAMILIAS.size()]
+			var fid: String=fam[int(_h(n,9)*fam.size())%fam.size()]
+			var nm: String=_m_name(fid,0)
+			if not man.sprites.has(nm):
+				continue
+			var node=_sprite(vale.actors,nm,p.round())
+			if _h(n,10)<0.5:
+				var sp0: Sprite2D=node.get_child(0)
+				sp0.flip_h=true
+				sp0.position.x=-(float(sp0.texture.get_width())-float(man.sprites[nm].anchor[0]))
+			items.append({"node":node,"kind":"margem","id":fid,"v":0})
+			if fid in MARGEM_FIXAS:
 				rocks+=1
-				items.append({"node":node2,"kind":"rockfix","v":0})
+			else:
+				reeds+=1
 	placed["reed"]=reeds
 	placed["bank_rock"]=rocks
+
+func _m_name(id: String,season: int) -> String:
+	return "mg_%s" % id if id in MARGEM_FIXAS else "mg_%s_%d" % [id,season]
 
 func _near_bank(p: Vector2) -> bool:
 	for dx in [-6,6]:
@@ -353,6 +384,15 @@ func set_season(season: int) -> void:
 		if kind=="rock" or kind=="rockfix":
 			continue
 		var sp: Sprite2D=it.node.get_child(0)
+		if kind=="margem":
+			var mn: String=_m_name(str(it.id),season)
+			if man.sprites.has(mn):
+				var ma: Array=man.sprites[mn].anchor
+				var flip: bool=sp.flip_h
+				sp.texture=tex(mn)
+				sp.position.x=-(float(sp.texture.get_width())-float(ma[0])) if flip else -float(ma[0])
+				sp.position.y=-float(ma[1])
+			continue
 		if kind=="x":
 			var xn: String=_x_name(str(it.id),season)
 			var xa: Array=man.sprites[xn].anchor

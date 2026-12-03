@@ -230,6 +230,18 @@ def build():
                 put(f"x_{fid}_{st_}", season(im, st_)); n += 1
         else:
             put(f"x_{fid}", im); n += 1
+    # --- M18: vegetação de margem 100% PixelLab (famílias variadas, base sem laranja); sazonal pelas folhas, pedras e galho fixos
+    MG = {"junco_baixo": ("b", True), "taboa_dupla": ("a", True), "capim_arqueado": ("a", True), "iris_amarelo": ("b", True),
+          "pedras_musgo": ("b", False), "galho_caido": ("b", False)}
+    for fid, (tent, seas) in MG.items():
+        pm = ART.parent / "m18" / "margem" / f"{fid}_{tent}.png"
+        if not pm.exists(): continue
+        im = trim(Image.open(pm).convert("RGBA"))
+        if seas:
+            for st_ in range(4):
+                put(f"mg_{fid}_{st_}", season(im, st_)); n += 1
+        else:
+            put(f"mg_{fid}", im); n += 1
     # --- tufos, juncos, samambaia, toco (por estação)
     for src, base, variants in (("tufo", "tuft", 4), ("junco", "reed", 2), ("samambaia", "fern", 1)):
         im = load(src)
