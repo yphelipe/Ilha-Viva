@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "decisao": "Interior da casa refeito na régua (M06 rodada 3). Coordenadas em METROS no piso da casa: origem no canto oeste (A), s ao longo da parede da frente (porta), t ao longo da parede oeste. Footprint = área no chão (não o bbox do sprite). Escala dos sprites uniforme 0,8 (cama 2,0 m ≈ 43 px). Móveis PixelLab; os demais cômodos seguem temporários.",
+ "decisao": "Interior da casa refeito na régua (M06 rodada 3). Coordenadas em METROS no piso da casa: origem no canto oeste (A), s ao longo da parede da frente (porta), t ao longo da parede oeste. Footprint = área no chão (não o bbox do sprite). Escala dos sprites uniforme 0,8 (cama 2,0 m ≈ 43 px). Móveis PixelLab; os demais cômodos seguem temporários. | M18: móveis encostados nas paredes de fundo (norte: guarda-roupa, estante, lareira; oeste: cozinha e armário), cama no canto NO com criado-mudo, zona de estar no centro, faixa livre porta->interior.",
  "px_por_metro": 20.6,
  "escala_sprites": 0.8,
  "cômodos": {
@@ -30,7 +30,7 @@
      "tipo": "bau",
      "arte": "chest_v1.png",
      "s": 0.2,
-     "t": 3.35,
+     "t": 3.5,
      "w": 0.8,
      "d": 0.55,
      "ancora_y": 0.62
@@ -59,8 +59,8 @@
      "id": "tapete",
      "tipo": "tapete",
      "arte": "../m15/interior/tapete_v1.png",
-     "s": 1.3,
-     "t": 3.05,
+     "s": 1.9,
+     "t": 3.1,
      "w": 1.4,
      "d": 1.0,
      "ancora_y": 0.5,
@@ -117,7 +117,7 @@
      "tipo": "mesa_cabeceira",
      "arte": "../m15/interior/mesa_cabeceira_v1.png",
      "s": 1.15,
-     "t": 3.55,
+     "t": 4.95,
      "w": 0.45,
      "d": 0.45,
      "ancora_y": 0.7,
@@ -127,7 +127,7 @@
      "id": "guarda_roupa",
      "tipo": "guarda_roupa",
      "arte": "../m15/interior/guarda_roupa_v1.png",
-     "s": 1.5,
+     "s": 1.2,
      "t": 5.45,
      "w": 1.1,
      "d": 0.55,
@@ -138,7 +138,7 @@
      "id": "estante_livros",
      "tipo": "estante",
      "arte": "../m15/interior/estante_livros_v1.png",
-     "s": 2.7,
+     "s": 2.35,
      "t": 5.6,
      "w": 1.0,
      "d": 0.4,
@@ -149,8 +149,8 @@
      "id": "armario_louca",
      "tipo": "armario",
      "arte": "../m15/interior/armario_louca_v1.png",
-     "s": 3.6,
-     "t": 5.5,
+     "s": 0.12,
+     "t": 2.75,
      "w": 0.9,
      "d": 0.5,
      "ancora_y": 0.7,
@@ -161,7 +161,7 @@
      "tipo": "lareira",
      "arte": "../m15/interior/lareira_pedra_v1.png",
      "s": 3.3,
-     "t": 4.4,
+     "t": 5.4,
      "w": 1.3,
      "d": 0.6,
      "ancora_y": 0.7,
@@ -169,8 +169,8 @@
     }
    ],
    "acordar": {
-    "s": 1.6,
-    "t": 4.7
+    "s": 2.0,
+    "t": 4.4
    }
   },
   "celeiro": {

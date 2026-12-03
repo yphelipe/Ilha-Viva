@@ -67,6 +67,14 @@ def build():
         wake = P(r["acordar"]["s"], r["acordar"]["t"])
         door = {"a": P(r["porta"]["s0"], 0.0), "b": P(r["porta"]["s1"], 0.0)}
         out["rooms"][rid] = {"items": items, "wake": wake, "door": door, "floor": [list(A), list(B), list(C), list(D)], "folga_porta_px": r["porta"]["folga_min_px"]}
+        # M18: paredes de corte (textura de parede PixelLab fatiada sobre as arestas do piso); sem textura gerada para o cômodo, não há paredes
+        import interiores_paredes_m18 as PAR
+        comp = PAR.compor(rid, b["corners"], door)
+        if comp is not None:
+            wfun, wfre, (wl, wt) = comp
+            wfun.save(DATA / f"interior/{rid}_paredes_fundo.png")
+            wfre.save(DATA / f"interior/{rid}_paredes_frente.png")
+            out["rooms"][rid]["paredes"] = {"fundo": f"interior/{rid}_paredes_fundo.png", "frente": f"interior/{rid}_paredes_frente.png", "left": wl, "top": wt, "w": wfun.width, "h": wfun.height}
     (DATA / "interior_layout.json").write_text(json.dumps(out))
     print("interior_layout:", {rid: [(i["id"], i["w"], i["h"]) for i in v["items"]] for rid, v in out["rooms"].items()})
 

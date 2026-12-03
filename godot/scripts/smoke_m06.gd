@@ -51,6 +51,66 @@ static func door_checks(w) -> String:
 	w.hero.position=saved
 	return ""
 
+## M18: faixa de acesso das construções da propriedade. Para cada porta (interior_layout): (1) a linha de 56 px para fora da porta está livre de colisores;
+## (2) busca em grade (passo 5 px, colisores reais) liga o ponto de saída a algum vértice de trilha (data.paths) — nada de porta emparedada por troncos, tocos ou pedras.
+static func acesso_checks(w) -> String:
+	var space: PhysicsDirectSpaceState2D=w.get_world_2d().direct_space_state
+	var probe: CircleShape2D=CircleShape2D.new()
+	probe.radius=3.0
+	var q: PhysicsShapeQueryParameters2D=PhysicsShapeQueryParameters2D.new()
+	q.shape=probe
+	q.collision_mask=1
+	var alvos: Array=[]
+	for pth in w.data.paths:
+		for v in pth:
+			alvos.append(Vector2(float(v[0]),float(v[1])))
+	for id in ["casa","celeiro","galinheiro","deposito"]:
+		if not w.interior.has(id):
+			continue
+		var lay: Dictionary=w.interior[id]
+		var da: Vector2=Vector2(lay.door.a[0],lay.door.a[1])
+		var db: Vector2=Vector2(lay.door.b[0],lay.door.b[1])
+		var mid: Vector2=(da+db)*0.5
+		var fl: Array=lay.floor
+		var inward: Vector2=(Vector2(fl[3][0],fl[3][1])-Vector2(fl[0][0],fl[0][1])).normalized()
+		var fora: Vector2=-inward
+		var k: float=4.0
+		while k<=56.0:
+			q.transform=Transform2D(0.0,mid+fora*k)
+			if not space.intersect_shape(q,1).is_empty():
+				return "%s: faixa de saída bloqueada a %.0f px da porta (%s)" % [id,k,str((mid+fora*k).round())]
+			k+=2.0
+		# conectividade até a trilha
+		var ini: Vector2=mid+fora*30.0
+		var alvo_ok: bool=false
+		var visto: Dictionary={}
+		var fila: Array=[ini]
+		visto[Vector2i(int(ini.x/5.0),int(ini.y/5.0))]=true
+		var guard: int=0
+		while not fila.is_empty() and guard<9000 and not alvo_ok:
+			guard+=1
+			var cur: Vector2=fila.pop_front()
+			for a in alvos:
+				if cur.distance_to(a)<8.0:
+					alvo_ok=true
+					break
+			if alvo_ok:
+				break
+			for d in [Vector2(5,0),Vector2(-5,0),Vector2(0,5),Vector2(0,-5)]:
+				var nx: Vector2=cur+d
+				if nx.distance_to(ini)>230.0:
+					continue
+				var key: Vector2i=Vector2i(int(nx.x/5.0),int(nx.y/5.0))
+				if visto.has(key):
+					continue
+				visto[key]=true
+				q.transform=Transform2D(0.0,nx)
+				if space.intersect_shape(q,1).is_empty():
+					fila.append(nx)
+		if not alvo_ok:
+			return "%s: porta sem rota livre até uma trilha (%d células exploradas)" % [id,visto.size()]
+	return ""
+
 ## M06 interior validation with the real colliders: door, circulation (grid BFS), access to every piece, wake spot,
 ## pieces inside the floor, sleeping never leaves the hero stuck. Returns "" when everything holds.
 static func interior_checks(w) -> String:
@@ -314,6 +374,10 @@ static func run(w) -> void:
 	var derr: String=door_checks(w)
 	if derr!="":
 		fail(w,45,"portas: "+derr)
+		return
+	var aerr: String=acesso_checks(w)
+	if aerr!="":
+		fail(w,46,"acesso: "+aerr)
 		return
 	# 5b. interior: real-scale furniture, circulation, access, wake spot, sleeping
 	var ierr: String=interior_checks(w)

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1584.0,
- "balance_verified_at": "2026-12-03T03:39:58.316128+00:00",
+ "balance_verified": 1580.0,
+ "balance_verified_at": "2026-12-03T03:44:34.612944+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6859,6 +6859,86 @@
    ],
    "actual": 1.0,
    "balance_after": 1583.0
+  },
+  {
+   "id": "m18_parede_celeiro_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 parede celeiro_a",
+   "balance_before": 1583.0,
+   "created": "2026-12-03T03:42:59.313074+00:00",
+   "job_id": "m18_parede_celeiro_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1582.0
+  },
+  {
+   "id": "m18_parede_galinheiro_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 parede galinheiro_a",
+   "balance_before": 1582.0,
+   "created": "2026-12-03T03:43:32.219179+00:00",
+   "job_id": "m18_parede_galinheiro_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1581.0
+  },
+  {
+   "id": "m18_parede_deposito_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 parede deposito_a",
+   "balance_before": 1581.0,
+   "created": "2026-12-03T03:44:00.273791+00:00",
+   "job_id": "m18_parede_deposito_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1580.0
+  },
+  {
+   "id": "m18_parede_galinheiro_b",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 parede galinheiro_b",
+   "balance_before": 1580.0,
+   "created": "2026-12-03T03:44:34.612944+00:00",
+   "job_id": "m18_parede_galinheiro_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1579.0
   }
  ],
  "lot2_authorized": true,

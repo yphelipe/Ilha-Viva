@@ -10,6 +10,7 @@ const Estacoes = preload("res://scripts/estacoes.gd")
 const Prefs = preload("res://scripts/prefs.gd")
 const AguaViva = preload("res://scripts/agua_viva.gd")
 const OclusaoFade = preload("res://scripts/sim/oclusao_fade.gd")
+const OclusaoPred = preload("res://scripts/sim/predio_geom.gd")
 const Previsao = preload("res://scripts/sim/previsao.gd")
 const Layout = preload("res://scripts/sim/layout_m15.gd")
 const UiLayout = preload("res://scripts/ui_layout.gd")
@@ -286,6 +287,18 @@ func _ready() -> void:
 			fshape.polygon=pts
 			fbody.add_child(fshape)
 			add_child(fbody)
+	for rid in interior:
+		if not interior[rid].has("paredes"):
+			continue
+		# M18: paredes de corte do interior, em fatias ordenadas pelo pé de cada coluna (mesma regra das fachadas); só aparecem com o herói dentro
+		var pw: Dictionary=interior[rid].paredes
+		for camada in ["fundo","frente"]:
+			var ptex: Texture2D=_texture(pw[camada])
+			if ptex!=null:
+				for psp in OclusaoPred.fatias(ptex,Vector2(float(pw.left),float(pw.top))):
+					psp.visible=false
+					actors.add_child(psp)
+					rooms[rid].open.append(psp)
 	await _boot_step("sprites_interiores")
 	for e in data["solid"]:
 		var sb=_box(Vector2(e.x,e.y-e.depth/2.0),Vector2(2*e.hw+6,e.depth+6))
@@ -812,7 +825,7 @@ func _open_title() -> void:
 var oclusao_cands: Array=[]
 var oclusao_n: int=-1
 func _update_oclusao(delta: float) -> void:
-	if hero==null or active_room!="":
+	if hero==null:
 		return
 	var tot: int=trees.size()
 	for id in rooms:
