@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1593.0,
- "balance_verified_at": "2026-12-02T22:56:06.702018+00:00",
+ "balance_verified": 1591.0,
+ "balance_verified_at": "2026-12-03T01:42:32.651323+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6664,6 +6664,46 @@
    ],
    "actual": 1.0,
    "balance_after": 1592.0
+  },
+  {
+   "id": "m15_flora_macieira_b",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora macieira",
+   "balance_before": 1592.0,
+   "created": "2026-12-03T01:41:16.340201+00:00",
+   "job_id": "m15_flora_macieira_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1591.0
+  },
+  {
+   "id": "m15_flora_macieira_c",
+   "phase": "lot4",
+   "category": "terrain_flora",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M15 flora macieira",
+   "balance_before": 1591.0,
+   "created": "2026-12-03T01:42:32.651323+00:00",
+   "job_id": "m15_flora_macieira_c:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1590.0
   }
  ],
  "lot2_authorized": true,
