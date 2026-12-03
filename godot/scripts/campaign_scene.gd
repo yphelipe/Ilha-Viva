@@ -8,6 +8,7 @@ const Progress=preload("res://scripts/sim/progress.gd")
 const ACOES_PATH="res://design/acoes_protagonista_m06.json"
 const WorldArt="res://data/world_art.json"
 const Visuais=preload("res://scripts/sim/estados_visuais.gd")
+const Pred=preload("res://scripts/sim/predio_geom.gd")
 const BROKEN_FENCES=[Vector2(865,482),Vector2(1015,482),Vector2(865,652),Vector2(965,652)]
 var vale
 var fences: Array=[]            ## {node, body, pos, garden}
@@ -96,40 +97,41 @@ func broken(pos: Vector2) -> bool:
 			return true
 	return false
 
-## PixelLab exterior per state. Single-sprite buildings (coop, shed): the exterior texture changes in place. Multi-slice buildings (house, barn):
-## the 3 px slices are replaced once by ONE composite sprite (same top-left, same y-sort base), still part of the "closed" group so entering still reveals the interior.
-var composite: Dictionary={}      ## building id -> Sprite2D
+## PixelLab exterior per state (M18): every building is drawn as vertical slices (sim/predio_geom.gd), each sorted by the wall-foot height at its x, so the hero standing
+## beside a lateral facade is never covered by a sprite sorted at the front corner. The slices replace the closed group (entering still reveals the interior).
+var applied: Dictionary={}      ## building id -> arte já fatiada (evita refazer as fatias a cada refresh)
+var origins: Dictionary={}      ## building id -> Vector2 (canto superior esquerdo da arte no mundo)
 func _apply_state_sprite(id: String,path: String) -> void:
+	if str(applied.get(id,""))==path:
+		return
 	var tx=load(path)
 	if not tx is Texture2D:
 		return
+	applied[id]=path
 	var closed: Array=vale.rooms[id].closed
-	if id in ["casa","celeiro"]:
-		if not composite.has(id):
+	var b: Dictionary={}
+	for e in vale.data.buildings:
+		if str(e.id)==id:
+			b=e
+	if not origins.has(id):
+		if id in ["casa","celeiro"]:
 			var org: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://art_pixellab/construcoes/%s/origem.json" % id))
-			var b: Dictionary={}
-			for e in vale.data.buildings:
-				if str(e.id)==id:
-					b=e
-			var holder: Node2D=Node2D.new()
-			holder.position=Vector2(float(b.x),float(b.y))
-			var sp: Sprite2D=Sprite2D.new()
-			sp.centered=false
-			sp.offset=Vector2(float(org.x0)-float(b.x),float(org.y0)-float(b.y))
-			holder.add_child(sp)
-			vale.actors.add_child(holder)
-			for n in closed:
-				n.queue_free()
-			closed.clear()
-			closed.append(holder)
-			composite[id]=sp
-			holder.visible=vale.active_room!=id
-		composite[id].texture=tx
-		return
-	if closed.size()>0:
-		var sp0: Sprite2D=closed[0].get_child(0) as Sprite2D
-		if sp0!=null:
-			sp0.texture=tx
+			origins[id]=Vector2(float(org.x0),float(org.y0))
+		else:
+			var sp0: Sprite2D=closed[0].get_child(0) as Sprite2D if closed.size()>0 else null
+			if sp0==null:
+				return
+			origins[id]=closed[0].position+sp0.position
+	var show: bool=vale.active_room!=id
+	var col: Color=Visuais.tint(id,Visuais.look_state(camp(),id))
+	for n in closed:
+		n.queue_free()
+	closed.clear()
+	for sp in Pred.fatias(tx,origins[id],b.corners):
+		sp.visible=show
+		sp.modulate=col
+		vale.actors.add_child(sp)
+		closed.append(sp)
 
 ## The coop's old nest (part of the original furniture sprite) is replaced by the PixelLab nest with eggs, anchored at the nest object's position.
 func _swap_nest() -> void:
@@ -206,10 +208,11 @@ func refresh() -> void:
 		var vstate: String=Visuais.look_state(c,id)
 		var col: Color=Visuais.tint(id,vstate)
 		var spr_path: String=Visuais.sprite(id,vstate)
-		for n in vale.rooms[id].closed:
-			n.modulate=col
 		if spr_path!="":
 			_apply_state_sprite(id,spr_path)
+		else:
+			for n in vale.rooms[id].closed:
+				n.modulate=col
 	_refresh_dressing(c)
 	var closed: bool=not c.doors.galinheiro and c.structures.galinheiro.state=="reparado"
 	door_body.get_child(0).set_deferred("disabled",not closed)

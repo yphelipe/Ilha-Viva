@@ -9,6 +9,7 @@ const AnimalScript = preload("res://scripts/animal.gd")
 const Estacoes = preload("res://scripts/estacoes.gd")
 const Prefs = preload("res://scripts/prefs.gd")
 const AguaViva = preload("res://scripts/agua_viva.gd")
+const OclusaoFade = preload("res://scripts/sim/oclusao_fade.gd")
 const Previsao = preload("res://scripts/sim/previsao.gd")
 const Layout = preload("res://scripts/sim/layout_m15.gd")
 const UiLayout = preload("res://scripts/ui_layout.gd")
@@ -807,6 +808,24 @@ func _open_title() -> void:
 	title_node=ts
 	ts.call("setup",self,FileAccess.file_exists(SAVE_PATH))
 
+## M18: construções e copas esmaecem quando o herói está atrás delas (sim/oclusao_fade.gd); candidatos reunidos uma vez, avaliados só perto do herói.
+var oclusao_cands: Array=[]
+var oclusao_n: int=-1
+func _update_oclusao(delta: float) -> void:
+	if hero==null or active_room!="":
+		return
+	var tot: int=trees.size()
+	for id in rooms:
+		tot+=rooms[id].closed.size()
+	if tot!=oclusao_n:
+		oclusao_n=tot
+		oclusao_cands.clear()
+		for id in rooms:
+			oclusao_cands.append_array(rooms[id].closed)
+		for t in trees:
+			oclusao_cands.append(t.node)
+	OclusaoFade.atualizar(hero.position,oclusao_cands,delta)
+
 func _capture_mode() -> bool:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--capture-dir=") or arg=="--video" or arg=="--video-cutscene" or arg=="--video-m08" or arg=="--video-m12" or arg=="--video-m13" or arg=="--video-m14" or arg=="--video-m15" or arg=="--video-m16" or arg=="--video-m17":
@@ -1020,6 +1039,7 @@ func _process(delta: float) -> void:
 		sync_timer=1.0
 		_sync_fauna()
 	_update_room()
+	_update_oclusao(delta)
 	_update_water(delta)
 	_update_solo(delta)
 	_update_light()
@@ -2042,6 +2062,12 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_ambiente(self,folder)
 	elif "--solo" in OS.get_cmdline_user_args():
 		ok=await Capture.run_solo(self,folder)
+	elif "--antesdepois" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_antes_depois.gd").run(self,folder)
+	elif "--visaogeral" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_oclusao.gd").visao_geral(self,folder)
+	elif "--oclusao" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_oclusao.gd").run(self,folder)
 	elif "--agua" in OS.get_cmdline_user_args():
 		ok=await Capture.run_agua(self,folder)
 	elif "--fauna" in OS.get_cmdline_user_args():

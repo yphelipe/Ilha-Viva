@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1585.0,
- "balance_verified_at": "2026-12-03T01:49:49.807057+00:00",
+ "balance_verified": 1584.0,
+ "balance_verified_at": "2026-12-03T03:39:58.316128+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -6839,6 +6839,26 @@
    ],
    "actual": 1.0,
    "balance_after": 1584.0
+  },
+  {
+   "id": "m18_parede_casa_a",
+   "phase": "lot4",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "M18 parede casa_a",
+   "balance_before": 1584.0,
+   "created": "2026-12-03T03:39:58.316128+00:00",
+   "job_id": "m18_parede_casa_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1583.0
   }
  ],
  "lot2_authorized": true,
