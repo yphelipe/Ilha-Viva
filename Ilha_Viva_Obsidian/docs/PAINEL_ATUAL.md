@@ -1,7 +1,25 @@
-# Painel de produção vigente | CP-66 (M16)
+# Painel de produção vigente | CP-68 PARCIAL (M18) — autoavaliação, não é aprovação artística nem teste físico
 
-Pesos e metodologia IGUAIS aos de CP-61 a CP-65 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Não é aprovação artística nem teste físico.**
+Pesos e metodologia IGUAIS aos de CP-61 a CP-66 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Correção:** o CP-67 não tinha atualizado este painel (ficou em CP-66); abaixo o histórico completo CP-66 → CP-67 → CP-68 parcial.
 
+| Departamento | Peso | CP-66 | CP-67 | CP-68 parcial | Contribuição CP-68 | Evidência / lacuna |
+|---|---:|---:|---:|---:|---:|---|
+| Simulação e ecologia | 15 | 83 | 85 | 85 | 12.75 | atlas, solo vivo regional; autonomia regional/IV-19 pendente |
+| IA e moradores | 12 | 74 | 74 | 74 | 8.88 | sem mudança |
+| Arte de personagens e fauna | 10 | 72 | 72 | 72 | 7.20 | sem arte nova de personagens/fauna na M18 até aqui |
+| Arte de cenário e props | 10 | 78 | 80 | 83 | 8.30 | margens PixelLab em famílias, costuras de piso, várzea sem placa; árvores/flores/ponte pendentes |
+| Construções e interiores | 8 | 76 | 77 | 82 | 6.56 | oclusão corrigida, paredes de corte, layout da casa, acesso testado; depósito sobreposto ainda |
+| Economia e jogabilidade | 8 | 70 | 70 | 70 | 5.60 | sem mudança |
+| Interface | 10 | 86 | 86 | 86 | 8.60 | refino de HUD pendente |
+| Áudio e música | 6 | 55 | 55 | 55 | 3.30 | sem mudança |
+| Narrativa e cutscenes | 8 | 54 | 54 | 54 | 4.32 | sem mudança |
+| QA, build e entrega | 13 | 63 | 66 | 69 | 8.97 | varredura de oclusão, acesso, costuras no CI; APK/CI do commit final a registrar; sem S23 |
+| **Total** | 100 | 72,42 | 73,39 | | **74,48%** | |
+
+Saldo e autorizações: ver `CHECKPOINT_CONTINUIDADE.md` (CP-68) e `ORCAMENTO_PIXELLAB_CONCILIADO_M17.md` (saldo 1571, reserva 300 intacta, 800 não autorizados).
+
+---
+## Histórico: CP-66 (M16)
 | Departamento | Peso | Nota | CP-65 | Contribuição | Evidência / lacuna |
 |---|---:|---:|---:|---:|---|
 | Simulação e ecologia | 15 | 83 | 82 | 12.45 | lagoa como habitat; mundo 2× maior; fauna das bordas da região 1 |
@@ -15,8 +33,6 @@ Pesos e metodologia IGUAIS aos de CP-61 a CP-65 (comparável): nota 0–100 × p
 | Narrativa e cutscenes | 8 | 54 | 54 | 4.32 | sem mudança |
 | QA, build e entrega | 13 | 63 | 60 | 8.19 | povoado_tests (migração, alcance), checagem do manifesto no CI, vídeo com velocidades medidas; sem S23 |
 | **Total** | 100 | | 71,04 | **72.42%** | |
-
-Saldo e autorizações: ver `ORCAMENTO_PIXELLAB_CONCILIADO_M15.md` (sem gasto na M16 até agora).
 
 ---
 ## Histórico: CP-65 (M15)
