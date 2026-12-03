@@ -1395,6 +1395,7 @@ func _build_ui() -> void:
 	ui.add_child(touch)
 	touch.connect("action_pressed",_on_action)
 	touch.connect("tool_pressed",_on_tool)
+	touch.connect("tool_cycle_pressed",_on_tool_cycle)
 	hero.set("touch_control",touch)
 	status = _label(ui,Vector2(14,8),12)
 	info = _label(ui,Vector2(10,60),11)
@@ -1921,8 +1922,12 @@ func _update_hud() -> void:
 		hero.set("speed_scale",cond.speed)
 	touch.set("action_label",prompt)
 	var tn: Array=["",""]
+	var options: int=0
 	if camps!=null:
-		tn=camps.tool_names(camps.tool_action())
+		var available: Array=camps.actions_here()
+		options=CampScene.tool_options(available).size()
+		tn=camps.tool_names(CampScene.pick_tool(available,camps.preferred_tool))
+	touch.set("tool_count",options)
 	touch.set("tool_label",tn[0])
 	touch.set("tool_sub",tn[1])
 	touch.queue_redraw()
@@ -2076,8 +2081,14 @@ func _near_stream(p: Vector2) -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if booting:
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_E:
-		_on_action()
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_E:
+				_on_action()
+			KEY_F:
+				_on_tool()
+			KEY_Q:
+				_on_tool_cycle()
 
 ## Ações do mundo não atravessam menus, tela de título ou cenas narrativas.
 func _world_input_blocked() -> bool:
@@ -2093,6 +2104,18 @@ func _on_tool() -> void:
 		return
 	camps.perform(ta)
 
+func _on_tool_cycle() -> void:
+	if _world_input_blocked() or camps==null or camps.work_active():
+		return
+	var a: Dictionary=camps.cycle_tool()
+	if a.is_empty():
+		return
+	var names: Array=camps.tool_names(a)
+	touch.set("tool_label",names[0])
+	touch.set("tool_sub",names[1])
+	touch.queue_redraw()
+	_say("Selecionado: "+str(a.label))
+
 func _on_action() -> void:
 	if _world_input_blocked():
 		return
@@ -2102,7 +2125,7 @@ func _on_action() -> void:
 			_say("Nada para fazer aqui. Abra o Menu para loja, obras e inventário.")
 		else:
 			var pa: Dictionary=camps.primary_action()          # botao de acao = contexto; sem contexto, a tecla E usa a ferramenta
-			camps.perform(pa if not pa.is_empty() else acts[0])
+			camps.perform(pa if not pa.is_empty() else CampScene.pick_tool(acts,camps.preferred_tool))
 		return
 	var a=_context_action()
 	match a.kind:
