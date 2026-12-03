@@ -1,5 +1,8 @@
 # Ilha Viva | YNOVIQ Studios
 
+## IV-21 | Teste permanente do jogador Stardew Valley
+Aplicar `Ilha_Viva_Obsidian/docs/TESTE_DO_JOGADOR_STARDEW_IV21.md` em todas as tarefas e auditorias. Julgar pela perspectiva do jogador de Stardew Valley: arte, ambiente, personagens, mecânicas, controles, progressão e experiência. Consultar referências locais; inferior exige correção, comparável/superior exige evidência, não verificado não é aprovado. Sem combate do jogador, sem cópia de assets, 100% arte final PixelLab. Melhor que antes não basta. Preservar ecologia e manejo não violento. Vale para todos os agentes.
+
 ## Gate permanente obrigatório | Pente-fino de qualidade (03/12/2026)
 Por decisão expressa do usuário, toda retomada, implementação, auditoria e entrega deve aplicar `.agents/skills/pente-fino-qualidade-ilha-viva/SKILL.md` sem esperar novo pedido, inclusive comandos curtos de continuidade. Claude Code tem entrada em `.claude/skills/pente-fino-qualidade-ilha-viva/SKILL.md`. Reproduzir, corrigir causa, comprovar regressão, validar cena/aparelho e reportar evidências. Nunca declarar conclusão sem prova; manter pendências cumulativas. Esta regra vale para todos os agentes, complementa IV vigentes e skills existentes. Integrar seletivamente na branch ativa preservando versões mais recentes destes arquivos.
 
