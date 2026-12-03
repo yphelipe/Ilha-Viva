@@ -255,8 +255,9 @@ func buy(item: String,amount: float,tx: String="") -> Dictionary:
 		_with(r,Progress.award(state,"pecuaria",3,"hens_bought",int(amount)))
 	return r
 
-func sell(item: String,amount: float,tx: String="") -> Dictionary:
-	var r=Campaign.sell(state,item,amount,tx if tx!="" else _tx(),int(calendar().month))
+func sell(item: String,amount: float,tx: String="",feira: bool=false) -> Dictionary:
+	var extra: float=Campaign.FEIRA_BONUS if (feira and Campaign.feira_dia(int(state.farm.world.day))) else 0.0
+	var r=Campaign.sell(state,item,amount,tx if tx!="" else _tx(),int(calendar().month),extra)
 	if r.ok and not r.get("duplicate",false):
 		var total: int=int(r.get("total",0))
 		_with(r,Progress.award(state,"comercio",1+total/8,"sold_value",total))

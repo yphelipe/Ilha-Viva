@@ -540,7 +540,12 @@ static func cancel_order(state: Dictionary,order_id: String) -> Dictionary:
 			return _r(true,"Pedido cancelado e valor devolvido.")
 	return _r(false,"Pedido inexistente.")
 
-static func sell(state: Dictionary,item: String,amount: float,tx_id: String,month: int) -> Dictionary:
+## M18 lote 3 (mundo vivo/economia): dia de feira no mercado comunitário — a cada 7 dias (dia 6 do ciclo) quem vende lá recebe +10%. Só vale com o herói no mercado; o preço-base e a saturação não mudam.
+const FEIRA_BONUS=0.10
+static func feira_dia(day: int) -> bool:
+	return posmod(day,7)==6
+
+static func sell(state: Dictionary,item: String,amount: float,tx_id: String,month: int,extra_bonus: float=0.0) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	ensure_market(c)
 	if _tx(c,tx_id):
@@ -552,7 +557,7 @@ static func sell(state: Dictionary,item: String,amount: float,tx_id: String,mont
 		return _r(false,"Você não tem essa quantidade.")
 	var m: Dictionary=c.market[item]
 	var unit: int=price_sell(c,item,month)
-	var total: int=roundi(unit*amount*(1.0+Progress.sell_bonus(c,item)))
+	var total: int=roundi(unit*amount*(1.0+Progress.sell_bonus(c,item)+extra_bonus))
 	var lot=_take(c,item,amount)
 	c.money+=total
 	c.fin.income+=total

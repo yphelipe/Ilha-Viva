@@ -323,6 +323,13 @@ func _sell() -> void:
 	var month: int=int(vale.sim.calendar().month)
 	_heading("Mercado regional")
 	_label("O preço cai com a saturação e se recupera com os dias.")
+	var fday: bool=Campaign.feira_dia(int(vale.sim.state.farm.world.day))
+	var fira: bool=vale.feira_ativa()
+	if fday:
+		_label("Hoje é dia de feira no mercado comunitário do povoado: quem vende lá recebe +%d%%.%s" % [roundi(Campaign.FEIRA_BONUS*100.0),"  (Você está na feira: bônus ativo.)" if fira else "  (Vá até o mercado para aproveitar.)"])
+	else:
+		var falta: int=posmod(6-int(vale.sim.state.farm.world.day),7)
+		_label("Próxima feira no mercado comunitário em %d dia(s)." % falta)
 	var any=false
 	for k in ["ovo","alface","feijao","cenoura","tomate","leite","queijo_fresco","peixe"]:
 		if not Campaign.ITEMS.has(k):
@@ -336,9 +343,9 @@ func _sell() -> void:
 		var half: float=maxf(1.0,floorf(q/2.0))
 		var qq: float=floorf(q)
 		var it: Dictionary=Campaign.ITEMS[k]
-		_row(Kit.icon_for_item(k,it),"%s (%.1f %s)" % [it.name,q,it.unit],"~%d moedas por unidade" % unit,"~%d" % roundi(unit*half),"Vender ½",func(): _report(vale.sim.sell(kk,half)))
+		_row(Kit.icon_for_item(k,it),"%s (%.1f %s)" % [it.name,q,it.unit],"~%d moedas por unidade" % roundi(unit*(1.0+(Campaign.FEIRA_BONUS if (fira and fday) else 0.0))),"~%d" % roundi(unit*half*(1.0+(Campaign.FEIRA_BONUS if (fira and fday) else 0.0))),"Vender ½",func(): _report(vale.sim.sell(kk,half,"",fira)))
 		if qq>=1.0:
-			_row(Kit.icon_for_item(k,it),"%s — tudo" % it.name,"%d unidades" % int(qq),"~%d" % roundi(unit*qq),"Vender tudo",func(): _report(vale.sim.sell(kk,qq)))
+			_row(Kit.icon_for_item(k,it),"%s — tudo" % it.name,"%d unidades" % int(qq),"~%d" % roundi(unit*qq),"Vender tudo",func(): _report(vale.sim.sell(kk,qq,"",fira)))
 	if not any:
 		_label("Você não tem nada que o mercado compre: ovos, hortaliças, leite, queijo ou peixe.")
 

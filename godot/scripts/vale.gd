@@ -2101,6 +2101,15 @@ func _update_room() -> void:
 				_room_node_vis(n,id == next,fade)
 		active_room = next
 
+## M18 lote 3: o herói está na feira (dentro do mercado comunitário ou a menos de 150 px da porta dele)?
+func feira_ativa() -> bool:
+	if hero==null:
+		return false
+	if active_room=="mercado_comunitario":
+		return true
+	var d: Vector2=village_doors.get("mercado_comunitario",Vector2.INF)
+	return d!=Vector2.INF and hero.position.distance_to(d)<150.0
+
 func _room_node_vis(n,show: bool,fade: bool) -> void:
 	if not is_instance_valid(n):
 		return
