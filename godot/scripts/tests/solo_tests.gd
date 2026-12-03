@@ -191,6 +191,24 @@ func _init() -> void:
 	for d in range(3):
 		old.advance(1440.0)
 	check(old.state.farm.has("solo") and old.state.farm.world.cells[0].soil.has("sand") and old.validate()=="","save antigo migra aditivamente e continua válido")
+	# M17: o clima é regional; o povoado e a mata recebem a MÉDIA da simulação (pura, sem alterar o estado)
+	var rf: Dictionary=lw.state.farm
+	var h_before: int=JSON.stringify(rf).hash()
+	var reg: Image=Solo.regional_coarse(rf)
+	check(JSON.stringify(rf).hash()==h_before,"mapa regional não altera o estado")
+	check(reg.get_width()==2 and reg.get_height()==2,"mapa regional 2x2")
+	var avg_wet: float=0.0
+	for c in rf.world.cells:
+		avg_wet+=Solo._wet(c.soil)
+	avg_wet/=float(rf.world.cells.size())
+	check(absf(reg.get_pixel(1,1).r-avg_wet)<1e-5,"umidade regional = média das células")
+	var dry_farm: Dictionary=make().state.farm
+	Solo.ensure(dry_farm)
+	for c in dry_farm.world.cells:
+		c.surface=0.0
+	for c in rf.world.cells:
+		c.surface=30.0
+	check(Solo.regional_coarse(rf).get_pixel(0,0).g>Solo.regional_coarse(dry_farm).get_pixel(0,0).g,"poças regionais crescem com a água em superfície")
 	var sm=Solo.summary(lw.state.farm,Vector2(500,300))
 	notes["resumo_celula"]=sm
 	print("M12_SOLO ",JSON.stringify({"failures":failures.size(),"notes":notes}))

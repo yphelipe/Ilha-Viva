@@ -825,6 +825,34 @@ static func run_solo(world: Node2D,folder: String) -> bool:
 				world.solo_mat.set_shader_parameter("rain_now",1.0)
 			if not await save_view(world,folder+"/solo_%s_z%d.png" % [st[0],int(zz*100)]):
 				return false
+	# M17: o mesmo clima molha o povoado (média regional da simulação): seco x tempestade, na porta do primeiro lote
+	var ids: Array=world.village_doors.keys()
+	ids.sort()
+	if not ids.is_empty():
+		var door: Vector2=world.village_doors[ids[0]]
+		world.hero.position=door+Vector2(0,48)
+		for st2 in [["1_seco",44.0,0.0],["2_tempestade",100.0,-1.0]]:
+			for c in farm.world.cells:
+				c.soil.water=float(st2[1])
+				c.surface=0.0
+			if float(st2[2])<0.0:
+				for k in range(2):
+					var nw2=Land.world_advance(farm.world,{"rainMm":38.0,"tempC":14.0,"light":0.3,"month":4,"daylightHours":13.0},true)
+					if not nw2.is_empty():
+						farm.world=nw2
+				Solo.after_step(farm)
+			world.solo_timer=0.0
+			cam.zoom=Vector2(2.2,2.2)
+			_place(world,world.hero.position)
+			cam.force_update_scroll()
+			cam.reset_smoothing()
+			for i in range(10):
+				await tree.process_frame
+			if world.solo_reg_mat!=null:
+				world.solo_reg_mat.set_shader_parameter("rain_now",1.0 if float(st2[2])<0.0 else 0.0)
+			await tree.process_frame
+			if not await save_view(world,folder+"/solo_povoado_%s.png" % st2[0]):
+				return false
 	world.hero.set_physics_process(true)
 	cam.zoom=z0
 	return true

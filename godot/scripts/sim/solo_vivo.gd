@@ -174,6 +174,25 @@ static func maps(farm: Dictionary) -> Dictionary:
 	var wear: Image=Image.create_from_data(GW,GH,false,Image.FORMAT_R8,so.wear)
 	return {"coarse":coarse,"wear":wear}
 
+## M17: chuva e lama chegam às regiões sem células simuladas (povoado, campos baixos, mata alta). O clima é regional, então o estado é a MÉDIA das células
+## da propriedade (umidade, poça, orgânico, areia) em um mapa 2x2; sem pisoteio (o povoado não tem malha de desgaste própria). Pura e determinística.
+static func regional_coarse(farm: Dictionary) -> Image:
+	var n: int=maxi(1,farm.world.cells.size())
+	var wet: float=0.0
+	var pud: float=0.0
+	var org: float=0.0
+	var sand: float=0.0
+	for c in farm.world.cells:
+		var s: Dictionary=c.soil
+		wet+=_wet(s)
+		pud+=clampf(float(c.surface)/14.0,0.0,1.0)
+		org+=clampf((float(s.litterC)+float(s.stableC))/1.2,0.0,1.0)
+		sand+=float(s.get("sand",0.3))
+	var col: Color=Color(wet/float(n),pud/float(n),org/float(n),sand/float(n))
+	var img: Image=Image.create(2,2,false,Image.FORMAT_RGBAF)
+	img.fill(col)
+	return img
+
 static func summary(farm: Dictionary,p: Vector2) -> Dictionary:
 	var c: Dictionary=farm.world.cells[_coarse(p)]
 	var s: Dictionary=c.soil

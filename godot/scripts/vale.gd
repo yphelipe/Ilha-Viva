@@ -48,6 +48,9 @@ var solo_timer: float=0.0
 var solo_last_pos: Vector2=Vector2.ZERO
 var solo_wear_tex: ImageTexture
 var solo_coarse_tex: ImageTexture
+var solo_reg_tex: ImageTexture
+var solo_reg_wear: ImageTexture
+var solo_reg_mat: ShaderMaterial
 var ground_sprite: Sprite2D
 var ground2_sprite: Sprite2D
 var ground_extra: Dictionary={}      # M17: id da região (2..4) -> Sprite2D do piso
@@ -1813,6 +1816,27 @@ func _update_solo(delta: float) -> void:
 	solo_mat.set_shader_parameter("effects",0.15 if season_shown==3 else 1.0)
 	solo_mat.set_shader_parameter("dry_season",0.6 if season_shown==1 else (0.2 if season_shown==2 else 0.0))
 	solo_mat.set_shader_parameter("rain_now",1.0 if (cal.weather.rainMm>1.0 and rain.emitting) else 0.0)
+	_update_solo_regional(m,cal,winter)
+
+## M17: o mesmo shader de solo vivo nas regiões 2..4, alimentado pela média regional da simulação (chuva molha o povoado e a mata, não só a propriedade).
+func _update_solo_regional(_m: Dictionary,cal,winter: bool) -> void:
+	if ground_extra.is_empty():
+		return
+	var img: Image=SoloVivo.regional_coarse(sim.state.farm)
+	if solo_reg_tex==null:
+		solo_reg_tex=ImageTexture.create_from_image(img)
+		solo_reg_wear=ImageTexture.create_from_image(Image.create_from_data(4,4,false,Image.FORMAT_R8,PackedByteArray([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])))
+		solo_reg_mat=ShaderMaterial.new()
+		solo_reg_mat.shader=load("res://shaders/solo_vivo.gdshader")
+		solo_reg_mat.set_shader_parameter("soil_coarse",solo_reg_tex)
+		solo_reg_mat.set_shader_parameter("wear_map",solo_reg_wear)
+		for rid in ground_extra:
+			ground_extra[rid].material=solo_reg_mat
+	else:
+		solo_reg_tex.update(img)
+	solo_reg_mat.set_shader_parameter("effects",0.15 if season_shown==3 else 1.0)
+	solo_reg_mat.set_shader_parameter("dry_season",0.6 if season_shown==1 else (0.2 if season_shown==2 else 0.0))
+	solo_reg_mat.set_shader_parameter("rain_now",1.0 if (cal.weather.rainMm>1.0 and rain.emitting) else 0.0)
 
 func _update_water(delta: float) -> void:
 	if hero==null or water_polys.is_empty():
