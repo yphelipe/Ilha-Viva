@@ -403,6 +403,15 @@ func _works() -> void:
 			_label("%s: reformado." % info.name)
 		else:
 			_label("%s (%s): precisa de %.1f kg C de madeira e %d min." % [info.name,info.state,info.wood,info.minutes])
+	_label("Melhorias da propriedade (moedas + madeira + tempo; vá até o local e use 'Melhorar')")
+	for uid in Campaign.UPGRADES:
+		var ui: Dictionary=Campaign.upgrade_info(c,uid)
+		if ui.done:
+			_label("%s: construída. %s" % [ui.name,ui.efeito])
+		elif not ui.req_ok:
+			_label("%s: reforme primeiro a estrutura exigida. (%s)" % [ui.name,ui.efeito])
+		else:
+			_label("%s: %d moedas, %.1f kg C de madeira e %d min. %s" % [ui.name,ui.money,ui.wood,ui.minutes,ui.efeito])
 	if c.work!=null:
 		_button("Cancelar obra atual",func(): camps.perform({"kind":"cancel_work"}); _tab("works"))
 

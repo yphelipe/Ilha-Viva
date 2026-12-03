@@ -559,7 +559,7 @@ const Progress=preload("res://scripts/sim/progress.gd")
 ## clara: paid check-up of the hens (walks to the coop, inspects the real welfare, diagnosis from what she saw); helena: buys produce at her
 ## shop with a relationship bonus, within her daily demand (sale goes through the market boundary: C/N accounting intact).
 const SERV={"tobias":{"tipo":"obra","preco":20,"horas":6.5,"ritmo":0.8},"clara":{"tipo":"consulta","preco":8,"horas":3.0}}
-const STRUCT_NODE={"galinheiro":"galinheiro","deposito":"deposito","cerca_horta":"cerca"}
+const STRUCT_NODE={"galinheiro":"galinheiro","deposito":"deposito","cerca_horta":"cerca","galinheiro_ampliado":"galinheiro","despensa_casa":"casa_porta"}
 const HELENA_BUYS=["ovo","queijo_fresco","leite","peixe","conserva_feijao","conserva_cenoura","tomate_seco","feijao","cenoura","tomate","alface"]
 
 static func _at_work(id: String,r: Dictionary,hour: float) -> bool:

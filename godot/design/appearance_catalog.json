@@ -22,9 +22,8 @@
    "id": "masc_esguio",
    "apresentacao": "masc",
    "rotulo": "Masculino esguio",
-   "arte": null,
-   "substituto": "masc_medio",
-   "status": "pendente_arte",
+   "arte": "masc_esguio",
+   "status": "arte_propria_m18_aguardando_aprovacao",
    "proporcoes_api": {
     "type": "custom",
     "head_size": 1.2,
@@ -66,9 +65,8 @@
    "id": "fem_esguia",
    "apresentacao": "fem",
    "rotulo": "Feminino esguio",
-   "arte": null,
-   "substituto": "fem_media",
-   "status": "pendente_arte",
+   "arte": "fem_esguia",
+   "status": "arte_propria_m18_aguardando_aprovacao",
    "proporcoes_api": {
     "type": "custom",
     "head_size": 1.25,
@@ -82,9 +80,8 @@
    "id": "fem_robusta",
    "apresentacao": "fem",
    "rotulo": "Feminino robusta",
-   "arte": null,
-   "substituto": "fem_media",
-   "status": "pendente_arte",
+   "arte": "fem_robusta",
+   "status": "arte_propria_m18_aguardando_aprovacao",
    "proporcoes_api": {
     "type": "custom",
     "head_size": 1.2,
@@ -175,6 +172,33 @@
      190,
      113,
      82
+    ]
+   },
+   {
+    "id": "pele_masc_esguio",
+    "nome": "Original (masc_esguio)",
+    "rgb": [
+     210,
+     123,
+     94
+    ]
+   },
+   {
+    "id": "pele_fem_robusta",
+    "nome": "Original (fem_robusta)",
+    "rgb": [
+     133,
+     60,
+     47
+    ]
+   },
+   {
+    "id": "pele_fem_esguia",
+    "nome": "Original (fem_esguia)",
+    "rgb": [
+     214,
+     149,
+     121
     ]
    }
   ],
@@ -268,6 +292,33 @@
      47,
      49
     ]
+   },
+   {
+    "id": "cabelo_masc_esguio",
+    "nome": "Original (masc_esguio)",
+    "rgb": [
+     168,
+     114,
+     56
+    ]
+   },
+   {
+    "id": "cabelo_fem_robusta",
+    "nome": "Original (fem_robusta)",
+    "rgb": [
+     115,
+     36,
+     47
+    ]
+   },
+   {
+    "id": "cabelo_fem_esguia",
+    "nome": "Original (fem_esguia)",
+    "rgb": [
+     94,
+     56,
+     61
+    ]
    }
   ],
   "jaqueta": [
@@ -342,6 +393,33 @@
      102,
      75
     ]
+   },
+   {
+    "id": "jaq_masc_esguio",
+    "nome": "Original (masc_esguio)",
+    "rgb": [
+     127,
+     39,
+     37
+    ]
+   },
+   {
+    "id": "jaq_fem_robusta",
+    "nome": "Original (fem_robusta)",
+    "rgb": [
+     175,
+     119,
+     58
+    ]
+   },
+   {
+    "id": "jaq_fem_esguia",
+    "nome": "Original (fem_esguia)",
+    "rgb": [
+     134,
+     151,
+     165
+    ]
    }
   ],
   "camisa": [
@@ -396,6 +474,24 @@
     "rgb": [
      252,
      250,
+     242
+    ]
+   },
+   {
+    "id": "cam_masc_esguio",
+    "nome": "Original (masc_esguio)",
+    "rgb": [
+     237,
+     220,
+     185
+    ]
+   },
+   {
+    "id": "cam_fem_esguia",
+    "nome": "Original (fem_esguia)",
+    "rgb": [
+     243,
+     243,
      242
     ]
    }
@@ -463,6 +559,33 @@
      60,
      68
     ]
+   },
+   {
+    "id": "cal_masc_esguio",
+    "nome": "Original (masc_esguio)",
+    "rgb": [
+     62,
+     64,
+     94
+    ]
+   },
+   {
+    "id": "cal_fem_robusta",
+    "nome": "Original (fem_robusta)",
+    "rgb": [
+     46,
+     89,
+     97
+    ]
+   },
+   {
+    "id": "cal_fem_esguia",
+    "nome": "Original (fem_esguia)",
+    "rgb": [
+     96,
+     55,
+     59
+    ]
    }
   ],
   "botas": [
@@ -518,6 +641,33 @@
      76,
      50,
      57
+    ]
+   },
+   {
+    "id": "bot_masc_esguio",
+    "nome": "Original (masc_esguio)",
+    "rgb": [
+     94,
+     60,
+     54
+    ]
+   },
+   {
+    "id": "bot_fem_robusta",
+    "nome": "Original (fem_robusta)",
+    "rgb": [
+     52,
+     80,
+     88
+    ]
+   },
+   {
+    "id": "bot_fem_esguia",
+    "nome": "Original (fem_esguia)",
+    "rgb": [
+     89,
+     51,
+     56
     ]
    }
   ]
@@ -705,14 +855,14 @@
    "id": "M1",
    "rotulo": "Modelo M1 — esguio",
    "corpo": "masc_esguio",
-   "pele": "pele_2",
+   "pele": "pele_masc_esguio",
    "cabelo_estilo": "cabelo_base",
-   "cabelo": "cabelo_2",
+   "cabelo": "cabelo_masc_esguio",
    "barba": "sem_barba",
-   "jaqueta": "jaq_2",
-   "camisa": "cam_1",
-   "calca": "cal_2",
-   "botas": "bot_1",
+   "jaqueta": "jaq_masc_esguio",
+   "camisa": "cam_masc_esguio",
+   "calca": "cal_masc_esguio",
+   "botas": "bot_masc_esguio",
    "acessorios": [
     "nenhum"
    ]
@@ -753,14 +903,14 @@
    "id": "F1",
    "rotulo": "Modelo F1 — esguia",
    "corpo": "fem_esguia",
-   "pele": "pele_1",
+   "pele": "pele_fem_esguia",
    "cabelo_estilo": "cabelo_base",
-   "cabelo": "cabelo_5",
+   "cabelo": "cabelo_fem_esguia",
    "barba": "sem_barba",
-   "jaqueta": "jaq_6",
-   "camisa": "cam_2",
-   "calca": "cal_3",
-   "botas": "bot_4",
+   "jaqueta": "jaq_fem_esguia",
+   "camisa": "cam_fem_esguia",
+   "calca": "cal_fem_esguia",
+   "botas": "bot_fem_esguia",
    "acessorios": [
     "nenhum"
    ]
@@ -785,14 +935,14 @@
    "id": "F3",
    "rotulo": "Modelo F3 — robusta",
    "corpo": "fem_robusta",
-   "pele": "pele_6",
+   "pele": "pele_fem_robusta",
    "cabelo_estilo": "cabelo_base",
-   "cabelo": "cabelo_2",
+   "cabelo": "cabelo_fem_robusta",
    "barba": "sem_barba",
-   "jaqueta": "jaq_5",
+   "jaqueta": "jaq_fem_robusta",
    "camisa": "cam_4",
-   "calca": "cal_4",
-   "botas": "bot_3",
+   "calca": "cal_fem_robusta",
+   "botas": "bot_fem_robusta",
    "acessorios": [
     "nenhum"
    ]

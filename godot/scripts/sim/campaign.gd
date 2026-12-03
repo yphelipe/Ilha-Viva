@@ -74,6 +74,15 @@ const CROPS={
 	"tomato":{"name":"Tomate","item":"tomate","seed":"muda_tomate","months":[4,5,6,7],"tmin":15.0,"days":75,"frost_kill":1.0,"dm":0.06,"regrow":14},
 }
 ## Structures. from -> to state; wood in kg C, work in game minutes. `celeiro` is condemned in M06.
+## M18 expansao: melhorias da propriedade (evolucao residencial/agropecuaria). Cada uma exige a estrutura no estado indicado, madeira,
+## moedas e tempo (mesma obra do jogo: uma por vez, cancelavel, Tobias ajuda) e muda uma capacidade real.
+const UPGRADES={
+	"galinheiro_ampliado":{"name":"Galinheiro ampliado","req":["galinheiro","reparado"],"wood":8.0,"money":120,"minutes":360,"efeito":"Comporta 8 galinhas (antes 4).","node":"galinheiro"},
+	"despensa_casa":{"name":"Despensa da casa","req":["casa","habitavel"],"wood":5.0,"money":80,"minutes":240,"efeito":"+150 kg de capacidade de carga e armazenamento.","node":"casa"},
+}
+const HENS_UPGRADE=4
+const CARRY_KG_PANTRY=150.0
+
 const STRUCTS={
 	"casa":{"name":"Casa","state":"habitavel"},
 	"deposito":{"name":"Depósito","state":"parcial","to":"reparado","wood":9.0,"minutes":300},
@@ -160,7 +169,14 @@ static func weight_kg(c: Dictionary) -> float:
 	return w
 
 static func capacity_kg(c: Dictionary) -> float:
-	return CARRY_KG_DEPOT if c.structures.deposito.state=="reparado" else CARRY_KG_BASE
+	var base: float=CARRY_KG_DEPOT if c.structures.deposito.state=="reparado" else CARRY_KG_BASE
+	return base+(CARRY_KG_PANTRY if has_upgrade(c,"despensa_casa") else 0.0)
+
+static func has_upgrade(c: Dictionary,id: String) -> bool:
+	return bool(c.get("upgrades",{}).get(id,false))
+
+static func max_hens(c: Dictionary) -> int:
+	return MAX_HENS+(HENS_UPGRADE if has_upgrade(c,"galinheiro_ampliado") else 0)
 
 static func qty(c: Dictionary,item: String) -> float:
 	return float(c.inv.get(item,{}).get("qty",0.0))
@@ -308,6 +324,36 @@ static func start_repair(state: Dictionary,id: String) -> Dictionary:
 	c.work={"id":id,"remaining":float(minutes),"total":float(minutes),"C":lot.C,"N":lot.N,"wood":wood}
 	return _r(true,"Obra iniciada: %s (%d min)." % [d.name,minutes])
 
+static func upgrade_info(c: Dictionary,id: String) -> Dictionary:
+	var d=UPGRADES.get(id)
+	if d==null:
+		return {}
+	var ok_req: bool=str(c.structures[str(d.req[0])].state)==str(d.req[1])
+	return {"id":id,"name":d.name,"efeito":d.efeito,"done":has_upgrade(c,id),"req_ok":ok_req,"wood":snappedf(float(d.wood)*Progress.repair_wood_mult(c),0.01),"money":int(d.money),"minutes":maxi(1,roundi(float(d.minutes)*Progress.minutes_mult(c,"construcao"))),"have":qty(c,"madeira")}
+
+static func start_upgrade(state: Dictionary,id: String) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	var d=UPGRADES.get(id)
+	if d==null:
+		return _r(false,"Melhoria desconhecida.")
+	var info: Dictionary=upgrade_info(c,id)
+	if info.done:
+		return _r(false,"%s já foi construída." % d.name)
+	if not info.req_ok:
+		return _r(false,"%s exige %s %s primeiro." % [d.name,str(STRUCTS[str(d.req[0])].name).to_lower(),"reformado" if str(d.req[1]).begins_with("repar") else str(d.req[1])])
+	if c.work!=null:
+		return _r(false,"Termine ou cancele a obra atual.")
+	if qty(c,"madeira")<float(info.wood)-1e-9:
+		return _r(false,"Falta madeira: %.1f de %.1f kg C." % [qty(c,"madeira"),float(info.wood)])
+	if int(c.money)<int(info.money):
+		return _r(false,"Saldo insuficiente: %d de %d moedas." % [int(c.money),int(info.money)])
+	var lot=_take(c,"madeira",float(info.wood))
+	c.money-=int(info.money)
+	c.fin.expenses=int(c.fin.get("expenses",0))+int(info.money)
+	_log(c,"Melhoria %s: -%d moedas" % [d.name,int(info.money)])
+	c.work={"id":id,"kind":"upgrade","remaining":float(info.minutes),"total":float(info.minutes),"C":lot.C,"N":lot.N,"wood":float(info.wood),"money":int(info.money)}
+	return _r(true,"Obra iniciada: %s (%d min, %d moedas)." % [d.name,int(info.minutes),int(info.money)])
+
 ## Advances the construction by game minutes; completes it exactly once.
 static func progress_work(state: Dictionary,minutes: float) -> Array:
 	var c: Dictionary=state.farm.campaign
@@ -317,10 +363,16 @@ static func progress_work(state: Dictionary,minutes: float) -> Array:
 	c.work.remaining-=minutes
 	if c.work.remaining<=0:
 		var id: String=c.work.id
-		c.structures[id].state=STRUCTS[id].to
+		if str(c.work.get("kind",""))=="upgrade":
+			if not c.has("upgrades"):
+				c.upgrades={}
+			c.upgrades[id]=true
+			ev.append("%s concluída: %s" % [UPGRADES[id].name,UPGRADES[id].efeito])
+		else:
+			c.structures[id].state=STRUCTS[id].to
+			ev.append("%s reformado." % STRUCTS[id].name)
 		c.counters.structC+=c.work.C
 		state.farm.garden.structN=float(state.farm.garden.get("structN",0.0))+c.work.N
-		ev.append("%s reformado." % STRUCTS[id].name)
 		c.work=null
 		ev.append_array(Progress.award(state,"construcao",25,"repairs"))
 	return ev
@@ -343,6 +395,11 @@ static func cancel_work(state: Dictionary) -> Dictionary:
 	yard.woodN+=lost_n/AREA
 	state.farm.garden.woodTakenC-=lost_c
 	state.farm.garden.woodTakenN-=lost_n
+	if str(w.get("kind",""))=="upgrade":
+		var back_money: int=int(floor(float(w.money)*0.9))      # moedas: 90% de volta (10% de perda em materiais miúdos)
+		c.money+=back_money
+		c.fin.expenses=maxi(0,int(c.fin.get("expenses",0))-back_money)
+		_log(c,"Melhoria cancelada: +%d moedas" % back_money)
 	c.work=null
 	return _r(true,"Obra cancelada; madeira devolvida (%.0f%%)." % (keep*100.0))
 
@@ -503,8 +560,8 @@ static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_
 		for o in c.orders:
 			if o.item=="galinha" and o.status in ["reserved","in_transit"]:
 				pending+=int(o.qty)
-		if hens_alive+pending+int(amount)>MAX_HENS:
-			return _r(false,"O galinheiro comporta no máximo %d galinhas." % MAX_HENS)
+		if hens_alive+pending+int(amount)>max_hens(c):
+			return _r(false,"O galinheiro comporta no máximo %d galinhas%s." % [max_hens(c),"" if has_upgrade(c,"galinheiro_ampliado") else " (amplie o galinheiro em Obras)"])
 	var unit_price: int=price_buy(c,item)
 	var total: int=unit_price*int(ceil(amount))
 	if c.money<total:

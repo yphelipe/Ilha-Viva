@@ -131,8 +131,13 @@ func _init() -> void:
 		var a: Dictionary=reg.acoes[id]
 		for sex in ha.bodies:
 			var has_clip: bool=a.clip_novo!="" and ha.bodies[sex].atlas.has(a.clip_novo)
+			var pend: Array=ha.bodies[sex].get("pendentes",[])
 			if a.status_arte=="disponivel":
-				check(has_clip,"ação %s marcada disponível sem clipe %s em %s" % [id,a.clip_novo,sex])
+				# M18: corpo novo pode declarar clipes AINDA NAO GERADOS em "pendentes" (o jogo tolera, a acao funciona sem animacao); corpo aprovado nao pode
+				check(has_clip or pend.has(a.clip_novo),"ação %s marcada disponível sem clipe %s em %s (e não declarado pendente)" % [id,a.clip_novo,sex])
+				check(not (has_clip and pend.has(a.clip_novo)),"clipe %s existe em %s mas está declarado pendente" % [a.clip_novo,sex])
+				if sex=="masc" or sex=="fem":
+					check(not pend.has(a.clip_novo),"corpo aprovado %s não pode ter clipe pendente (%s)" % [sex,a.clip_novo])
 			if a.clip_novo=="":
 				check(a.status_arte!="disponivel","ação %s sem clipe não pode ser 'disponivel'" % id)
 	for k in reg.mapa_acao_cena:

@@ -290,6 +290,9 @@ func water_crop(index: int) -> Dictionary:
 func repair(id: String) -> Dictionary:
 	return Campaign.start_repair(state,id)
 
+func upgrade(id: String) -> Dictionary:
+	return Campaign.start_upgrade(state,id)
+
 func collect_wood(cell: int) -> Dictionary:
 	var r=Campaign.collect_wood(state,cell)
 	if r.ok:

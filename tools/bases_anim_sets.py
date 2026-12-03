@@ -280,7 +280,9 @@ def build():
                 ent["rgb"] = mats[mat]["base"]
                 f2[{"pele": "pele", "cabelo": "cabelo", "jaqueta": "jaqueta", "camisa": "camisa", "calca": "calca", "botas": "botas"}[mat]] = pid
         cp.write_text(json.dumps(cat, indent=1, ensure_ascii=False))
-        out["bodies"][key] = {"sex": sex, "scale": scale, "atlas": atlas, "images": images, "masks": masks, "materials": mats, "feet": feet, "floor": floors}
+        reg = json.loads((ROOT / "godot/design/acoes_protagonista_m06.json").read_text())["acoes"]
+        pend = sorted({str(a["clip_novo"]) for a in reg.values() if a.get("status_arte") == "disponivel" and a.get("clip_novo") and a["clip_novo"] not in atlas}) if key not in ("masc", "fem") else []   # clipes de acao ainda nao gerados neste corpo (o jogo tolera: a acao funciona sem animacao e o Diario conta)
+        out["bodies"][key] = {"sex": sex, "scale": scale, "atlas": atlas, "images": images, "masks": masks, "materials": mats, "feet": feet, "floor": floors, "pendentes": pend}
         print(f"hero_anim {key}: escala {scale}", {a: {d: len(s) for d, s in v.items()} for a, v in atlas.items()})
     (DATA / "hero_anim.json").write_text(json.dumps(out))
 

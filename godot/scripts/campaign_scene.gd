@@ -357,6 +357,14 @@ func actions_here() -> Array:
 		if p.distance_to(pos)<70 and c.structures[id].state!=Campaign.STRUCTS[id].get("to",""):
 			var info2=Campaign.repair_info(c,id)
 			out.append({"label":"Reformar %s (%.0f/%.0f)" % [info2.name,info2.have,info2.wood],"kind":"repair","id":id})
+	# M18: melhorias da propriedade (ampliar galinheiro, despensa da casa), perto da estrutura correspondente
+	for uid in Campaign.UPGRADES:
+		var ud: Dictionary=Campaign.UPGRADES[uid]
+		var upos: Vector2=_struct_pos(str(ud.req[0]))
+		var near_u: bool=p.distance_to(upos)<70.0 or (str(ud.req[0])=="casa" and vale.active_room=="casa")
+		var ui: Dictionary=Campaign.upgrade_info(c,uid)
+		if near_u and not ui.done and ui.req_ok and c.work==null:
+			out.append({"label":"Melhorar: %s (%.0f kg C, %d moedas)" % [ui.name,ui.wood,ui.money],"kind":"upgrade","id":uid})
 	if vale.active_room=="casa":
 		out.append({"label":"Dormir","kind":"sleep"})
 	return out
@@ -450,6 +458,8 @@ func _perform_now(a: Dictionary) -> void:
 			r=sim.collect_stream(vale.hero.position.y)
 		"wood":
 			r=sim.collect_wood(int(a.index))
+		"upgrade":
+			r=sim.upgrade(a.id)
 		"repair":
 			r=sim.repair(a.id)
 			if r.ok:
