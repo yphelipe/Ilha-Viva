@@ -2,3 +2,7 @@
 data/
 build/
 *.uid
+
+# M17: arte PixelLab das construcoes (pasta chamada build/) NAO e saida de compilacao
+!art_pixellab/**/build/
+!art_pixellab/**/build/**

@@ -119,6 +119,21 @@ def soil_overlay_factory(region, atlas, L):
     # cada solo só ocupa parte da sua área (ruído de baixa frequência): manchas orgânicas e barras de silte intermitentes, sem faixas paralelas contínuas nem placas chapadas
     NOISE_THR = {6: 0.40, 2: 0.50, 7: 0.0, 1: 0.58}
     noise = {k: noise_field(26.0 if k != 1 else 18.0) for k in sets}
+    _cache = {}
+    def sem_base(tile, ts):
+        """Torna transparentes os pixels do tile que têm a cor da grama-base do tileset: o tile deixa de trazer um retângulo de grama própria (mais escura que o chão aprovado) e só pinta o solo."""
+        k = (id(tile), id(ts))
+        if k in _cache:
+            return _cache[k]
+        base = ts["tiles"][ts["base"] * 4]
+        pal = np.unique(np.array(base.convert("RGB")).reshape(-1, 3), axis=0).astype(np.int32)
+        a = np.array(tile)
+        rgb = a[..., :3].astype(np.int32)[:, :, None, :]
+        d = np.abs(rgb - pal[None, None, :, :]).sum(-1).min(-1)
+        a[..., 3] = np.where(d <= 36, 0, a[..., 3])
+        r = Image.fromarray(a, "RGBA")
+        _cache[k] = r
+        return r
     def overlay(out, path_m, water_m, season):
         if not sets:
             return out
@@ -142,7 +157,7 @@ def soil_overlay_factory(region, atlas, L):
                         continue
                     tile = G.pick(ts, v, cx, cy)
                     if tile is not None:
-                        res.alpha_composite(tile, (cx * TS, cy * TS))
+                        res.alpha_composite(sem_base(tile, ts), (cx * TS, cy * TS))
             if k == 6:
                 stones |= m
         res = res.crop((0, 0, wd, h))

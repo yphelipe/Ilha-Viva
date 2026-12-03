@@ -1,0 +1,68 @@
+{
+  "presos": 0,
+  "trechos": [
+    {
+      "chegou": true,
+      "dist_final_px": 7.5,
+      "dist_inicial_px": 90.1,
+      "quadros": 167,
+      "trecho": "ponte_oeste"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 8.0,
+      "dist_inicial_px": 61.5,
+      "quadros": 104,
+      "trecho": "ponte_meio"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 8.0,
+      "dist_inicial_px": 94.0,
+      "quadros": 167,
+      "trecho": "ponte_leste"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 7.9,
+      "dist_inicial_px": 79.6,
+      "quadros": 146,
+      "trecho": "ponte_meio_volta"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 7.0,
+      "dist_inicial_px": 131.9,
+      "quadros": 110,
+      "trecho": "margem_oeste"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 7.5,
+      "dist_inicial_px": 70.5,
+      "quadros": 129,
+      "trecho": "corte:venda_helena"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 7.5,
+      "dist_inicial_px": 70.0,
+      "quadros": 128,
+      "trecho": "corte:consultorio_clara"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 7.5,
+      "dist_inicial_px": 70.0,
+      "quadros": 128,
+      "trecho": "corte:oficina_tobias"
+    },
+    {
+      "chegou": true,
+      "dist_final_px": 7.5,
+      "dist_inicial_px": 70.0,
+      "quadros": 128,
+      "trecho": "corte:mercado_comunitario"
+    }
+  ]
+}
