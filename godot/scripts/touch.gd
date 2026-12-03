@@ -1,6 +1,8 @@
 extends Control
 signal action_pressed
 signal tool_pressed
+signal tool_cycle_pressed
+var tool_count: int=0
 var tool_label: String = ""
 var tool_sub: String = ""
 var action_label: String = ""
@@ -47,6 +49,8 @@ func _input(event: InputEvent) -> void:
 			if _in_stick_zone(event.position,s,lay) and event.position.y>s.y*.55 and move_id<0:
 				move_id=event.index
 				anchor=event.position
+			elif tool_count>1 and event.position.distance_to(lay.tool_cycle)<lay.tool_cycle_r+4.0:
+				tool_cycle_pressed.emit()
 			elif event.position.distance_to(lay.tool)<lay.tool_r+6.0:
 				tool_pressed.emit()
 			elif event.position.distance_to(lay.act)<lay.act_r+4.0 and action_label!="":
@@ -98,6 +102,18 @@ func _draw() -> void:
 	draw_line(rc+Vector2(-9,8),rc+Vector2(4,8),ic,2.0)
 	draw_polyline(PackedVector2Array([rc+Vector2(6,-6),rc+Vector2(12,2),rc+Vector2(6,10)]),ic,2.2)
 	_draw_tool(lay,ring,hc)
+	if tool_count>1:
+		var cc: Vector2=lay.tool_cycle
+		var cr: float=lay.tool_cycle_r
+		draw_circle(cc+Vector2(0,2),cr+2,Color(0,0,0,0.25))
+		draw_circle(cc,cr,Color(0.23,0.32,0.23,0.96))
+		draw_arc(cc,cr,0,TAU,32,ring,1.5,true)
+		var cf: Font=ThemeDB.fallback_font
+		var cs: int=maxi(8,roundi(10.0*float(lay.k)*Prefs.text_scale()))
+		while cs>8 and cf.get_string_size("Trocar",HORIZONTAL_ALIGNMENT_LEFT,-1,cs).x>cr*1.8:
+			cs-=1
+		draw_string(cf,cc+Vector2(-cr,-1),"Trocar",HORIZONTAL_ALIGNMENT_CENTER,cr*2,cs,Color.WHITE)
+		draw_string(cf,cc+Vector2(-cr,cs),str(tool_count)+" opções",HORIZONTAL_ALIGNMENT_CENTER,cr*2,maxi(7,cs-2),Color(1.0,0.95,0.7))
 	if action_label!="":
 		var ac: Vector2=lay.act
 		var ar: float=lay.act_r
