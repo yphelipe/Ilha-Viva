@@ -75,5 +75,7 @@ Concluído nesta rodada: boot em etapas com tela de progresso e água preguiços
 Próximos (ordem): (1) validar o boot no S23 (logcat e `boot_log.txt`); (2) portas/portões animados e chuva → lama/poças; (3) interiores navegáveis do povoado e histerese de portal; (4) efeitos de água pelo fluxo tangente + `agua_prof`; (5) elevação do acabamento de construções, personagens e animais dentro do orçamento autorizado (reserva 300 intocável); (6) autonomia regional completa e vídeo antes/depois do IV-19; (7) auditoria IV-05 de recortes legados; (8) separar o harness de captura de `vale.gd`.
 
 
-## M18 | Reconstrução visual e excelência artística (CP-68 PARCIAL)
+## M18 | Reconstrução visual e excelência artística (CP-68 CONSOLIDADO COM PENDÊNCIAS)
 Partiu do CP-67 (2f61fb8). Feito: oclusão/fatias Y-sort + fade + varredura CI; interiores com paredes de corte PixelLab; corredores porta→trilha; margens do rio PixelLab; costuras de piso e várzea sem placa chapada. Aberto: depósito/celeiro, entulho/cercas, ponte (teste de travessia), árvores/flores, padronização global, produção PixelLab intensiva, HUD, autonomia regional/IV-19, vídeos e inventário M18, APK/CI final. Ver checkpoint.
+
+Lote 3 (41a62f4→): CI corrigido (smoke_m04), HUD em bloco único, fade de porta, recolor do personagem sem ruído (IV-20), família de arbustos PixelLab + banco, vídeo real de portas/interiores (presos=0), inventário e orçamento M18. Pendências: refino de personagens/animais por PixelLab, clima/iluminação/estações, folha de porta animada, redesenho de inventário/menus/controles Android, mundo vivo (feira, autonomia regional, consequências ambientais), S23 e aprovação humana. Ver CHECKPOINT_CONTINUIDADE.md (CP-68 itens 12–17).

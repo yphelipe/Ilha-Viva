@@ -1,4 +1,4 @@
-# Painel de produção vigente | CP-68 PARCIAL (M18) — autoavaliação, não é aprovação artística nem teste físico
+# Painel de produção vigente | CP-68 CONSOLIDADO COM PENDÊNCIAS (M18 lote 3) — autoavaliação, não é aprovação artística nem teste físico
 
 Pesos e metodologia IGUAIS aos de CP-61 a CP-66 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Correção:** o CP-67 não tinha atualizado este painel (ficou em CP-66); abaixo o histórico completo CP-66 → CP-67 → CP-68 parcial.
 
@@ -6,17 +6,17 @@ Pesos e metodologia IGUAIS aos de CP-61 a CP-66 (comparável): nota 0–100 × p
 |---|---:|---:|---:|---:|---:|---|
 | Simulação e ecologia | 15 | 83 | 85 | 85 | 12.75 | atlas, solo vivo regional; autonomia regional/IV-19 pendente |
 | IA e moradores | 12 | 74 | 74 | 74 | 8.88 | sem mudança |
-| Arte de personagens e fauna | 10 | 72 | 72 | 72 | 7.20 | sem arte nova de personagens/fauna na M18 até aqui |
-| Arte de cenário e props | 10 | 78 | 80 | 83 | 8.30 | margens PixelLab em famílias, costuras de piso, várzea sem placa; árvores/flores/ponte pendentes |
-| Construções e interiores | 8 | 76 | 77 | 82 | 6.56 | oclusão corrigida, paredes de corte, layout da casa, acesso testado; depósito sobreposto ainda |
+| Arte de personagens e fauna | 10 | 72 | 72 | 73 | 7.30 | recolor do protagonista sem ruído de tecido (IV-20, antes/depois em qa/m18); refino por nova geração PixelLab, animais e andar de 8 quadros NÃO feitos |
+| Arte de cenário e props | 10 | 78 | 80 | 85 | 8.50 | margens, costuras, solos, mercado próprio, família de 4 arbustos e banco (lote 3); toras sem variação (teto de equipamentos), árvores/flores novas e clima/estações pendentes |
+| Construções e interiores | 8 | 76 | 77 | 86 | 6.88 | colisões físicas auditadas (510 colisores, 0 falhas), entrada só pelo vão, depósito reimplantado, 4 interiores funcionais do povoado, fade de porta; folha de porta animada e reformas visuais pendentes |
 | Economia e jogabilidade | 8 | 70 | 70 | 70 | 5.60 | sem mudança |
-| Interface | 10 | 86 | 86 | 86 | 8.60 | refino de HUD pendente |
+| Interface | 10 | 86 | 86 | 88 | 8.80 | HUD em um bloco, objetivo que esmaece, moedas sob a barra, Salvar/Carregar no menu; inventário/menus/controles Android não redesenhados; sem teste no S23 |
 | Áudio e música | 6 | 55 | 55 | 55 | 3.30 | sem mudança |
 | Narrativa e cutscenes | 8 | 54 | 54 | 54 | 4.32 | sem mudança |
-| QA, build e entrega | 13 | 63 | 66 | 69 | 8.97 | varredura de oclusão, acesso, costuras no CI; APK/CI do commit final a registrar; sem S23 |
-| **Total** | 100 | 72,42 | 73,39 | | **74,48%** | |
+| QA, build e entrega | 13 | 63 | 66 | 72 | 9.36 | auditoria de colisões/sobreposições/entradas no smoke e CI, vídeo real de portas e interiores (presos=0), inventário e orçamento M18; sem S23 |
+| **Total** | 100 | 72,42 | 73,39 | | **75,69%** | |
 
-Saldo e autorizações: ver `CHECKPOINT_CONTINUIDADE.md` (CP-68) e `ORCAMENTO_PIXELLAB_CONCILIADO_M17.md` (saldo 1571, reserva 300 intacta, 800 não autorizados).
+Saldo e autorizações: ver `CHECKPOINT_CONTINUIDADE.md` (CP-68) e `ORCAMENTO_PIXELLAB_CONCILIADO_M17.md` e `ORCAMENTO_PIXELLAB_CONCILIADO_M18.md` (saldo 1558, reserva 300 intacta, 800 não autorizados). Inventário: `INVENTARIO_ARTE_M18.md`..
 
 ---
 ## Histórico: CP-66 (M16)

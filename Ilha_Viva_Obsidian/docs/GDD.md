@@ -650,3 +650,9 @@ Velocidades físicas: protagonista passeio 1,0 / caminhada 1,5 / corrida 3,4 m/s
 - **Arte:** ponte, placas e macieira em PixelLab, vista ortogonal; inventário em `INVENTARIO_ARTE_M17.md`.
 - **Pendente:** portas animadas, lama/poças, fluxo de água tangente, interiores do povoado, autonomia regional completa.
 
+
+
+## Interface, personagem e vegetação (M18 lote 3)
+- **HUD:** um bloco de data/estação/hora/clima/previsão; objetivo em chip que esmaece; moedas sob a barra superior (1× e Menu); Salvar/Carregar na aba Você do menu. Em cena fechada a troca fachada/interior usa fade de 0,22 s.
+- **Personagens (IV-20):** exigência permanente de refino (rosto, cabelo, contorno, sombreamento, proporção, consistência entre frames/direções) preservando a régua de 36 px e validado em cena real ao lado de construções, portas, móveis, árvores e animais. O recolor por material usa tecido em passo inteiro e 6 degraus; o contorno seletivo da arte PixelLab nunca é recolorido.
+- **Vegetação:** arbustos em família (antigo, floral, largo, espinhoso) por estação; banco rural no quintal. Inventário em `INVENTARIO_ARTE_M18.md`.
