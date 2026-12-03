@@ -766,6 +766,7 @@ func _start_world() -> void:
 			_say(r.error)
 	if not loaded:
 		sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),_world_opts()))
+	_sync_regional_layout()
 	_rebuild_fauna()
 	_refresh_world_visuals(true)
 	if camps==null and sim.is_campaign():
@@ -780,7 +781,7 @@ func _wants_campaign() -> bool:
 	return not smoke and not _capture_mode()
 
 func _world_opts() -> Dictionary:
-	var o={"trees":WorldSim.tree_positions(data.sprites)}
+	var o={"trees":WorldSim.tree_positions(data.sprites),"regional_atlas":float(data.size[0])>1536.0}
 	if _wants_campaign():
 		o.profile="campaign"
 		var poly: PackedVector2Array=rooms.galinheiro.polygon
@@ -828,6 +829,7 @@ func new_game() -> void:
 	if FileAccess.file_exists(SAVE_PATH):
 		DirAccess.copy_absolute(SAVE_PATH,SAVE_PATH+".bak")
 	sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),_world_opts()))
+	_sync_regional_layout()
 	sim.observed=true
 	sim.state.erase("cutscenes")
 	sim.state.erase("moradores")
@@ -1240,134 +1242,106 @@ func _update_light() -> void:
 		rain.scale_amount_max=1.0 if not snow else 2.5
 
 ## Rain falls on a deterministic subset of hours of wet days.
-## M15 fauna regional: contexto ecológico do momento (estação, temperatura, chuva, neve, horário, alimento, gelo) para presença e visitas.
+## PF-28: migração aditiva e reset da apresentação ao trocar de partida.
+func _sync_regional_layout() -> void:
+	sim.state["regional_atlas"]=float(data.size[0])>1536.0 and Atlas.available()
+	visit_day=-1
+	visit_plan.clear()
+	for n in visit_nodes:
+		if is_instance_valid(n):
+			n.queue_free()
+	visit_nodes.clear()
+
 func fauna_ctx(cal: Dictionary) -> Dictionary:
-	var season: int=int(cal.season)
-	var snow: bool=float(cal.weather.tempC)<=0.5 and float(cal.weather.rainMm)>0.0
-	return {"month":int(cal.month)+1,"hour":float(cal.hour)+float(cal.min)/60.0,"tempC":float(cal.weather.tempC),"rain":float(cal.weather.rainMm) if _precip_now(cal) else 0.0,
-		"food":[0.9,0.95,0.8,0.45][clampi(season,0,3)],"shelter":0.75,"snow":snow,"gelo":preload("res://scripts/sim/gelo.gd").mean_cover(sim.state),
-		"habitats":_region_habitats()}   # M16: a lagoa do povoado é habitat real; M17: fora da propriedade os habitats vêm do atlas da região do herói
+	var ctx: Dictionary=sim.regional_context()
+	ctx["hour"]=float(cal.minute)/60.0
+	return ctx
 
 func _region_habitats() -> Dictionary:
-	var h: Dictionary={"mata_borda":0.55,"clareira":0.4,"pasto":0.6,"riacho":1.0,"quintal":0.8,"lagoa":0.85 if float(data.size[0])>1536.0 else 0.0,"margem_umida":0.6}
-	if hero!=null and float(data.size[0])>1536.0:
-		var r: int=Atlas.region_of(hero.position)
-		var rh: Dictionary=Atlas.region_habitats(r)
-		if not rh.is_empty():
-			h={"mata_borda":0.0,"clareira":0.0,"pasto":0.0,"riacho":0.0,"quintal":0.0,"lagoa":0.0,"margem_umida":0.0}
-			for k in rh:
-				h[k]=rh[k]
-	return h
+	var ctx: Dictionary=sim.regional_context()
+	return FaunaRegional.valley_context(ctx,FaunaRegional.territory_contexts(ctx,bool(sim.state.get("regional_atlas",false)))).habitats
 
-## Visitas do dia: população persistente decide quem aparece e quando; o visitante entra e sai andando pela borda do mapa; avistamento vira diário naturalista.
+## O calendário pertence ao vale. A cena só materializa visitas agendadas.
 func _visitors_tick(delta: float) -> void:
 	if sim==null or camps==null:
 		return
-	var cal=sim.calendar()
 	var day: int=int(sim.day())
-	var ctx: Dictionary=fauna_ctx(cal)
+	var ctx: Dictionary=sim.regional_context()
 	if day!=visit_day:
 		visit_day=day
-		FaunaRegional.daily(sim.state,ctx,day)
-		visit_plan=FaunaRegional.visits(sim.state,ctx,day)
-		for v in visit_plan:
-			v["done"]=false
-		sim.state.fauna_regional["visit_today"]=visit_plan.map(func(v): return {"sp":v.sp,"hora":v.hora})
+		sim.sync_regional_fauna()
+		var regional: Dictionary=sim.state.fauna_regional
+		if int(regional.get("visit_plan_day",-1))!=day:
+			regional["visit_plan_day"]=day
+			regional["visit_plan"]=FaunaRegional.territorial_visits(sim.state,ctx,day,bool(sim.state.get("regional_atlas",false)))
+		visit_plan=regional.get("visit_plan",[])
+		regional["visit_today"]=visit_plan.map(func(v): return {"sp":v.sp,"hora":v.hora,"region":v.region})
 	var hour: float=float(ctx.hour)
 	for v in visit_plan:
-		if not v.done and hour>=float(v.hora):
-			v.done=true
-			if active_room=="" and Visitante.has_art(str(v.sp)):
+		if not bool(v.get("done",false)) and hour>=float(v.hora):
+			v["done"]=true
+			if hour<float(v.hora)+float(v.dur_h) and Visitante.has_art(str(v.sp)):
 				_spawn_visitor(v)
 	visit_nodes=visit_nodes.filter(func(n): return is_instance_valid(n))
 	visit_seen_t-=delta
 	if visit_seen_t<=0.0 and hero!=null and active_room=="":
 		visit_seen_t=0.6
 		for n in visit_nodes:
-			if n.position.distance_to(hero.position)<150.0:
+			if not n.has_meta("seen_once") and n.position.distance_to(hero.position)<150.0:
+				n.set_meta("seen_once",true)
 				var first: bool=FaunaRegional.avistar(sim.state,n.sp,day)
 				if first:
 					var nome: String=str(FaunaRegional.fichas()[n.sp].nome)
 					_say("Você avistou: %s. Anotado no diário naturalista." % nome)
 					sim.state.journal.append("D%d Avistamento (primeiro): %s" % [day,nome])
 
+## A posição de forrageio vem do habitat da região, não do herói.
 func _spawn_visitor(v: Dictionary) -> void:
 	var sp: String=str(v.sp)
-	var r1: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3100)
-	var r2: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3200)
-	var r3: float=FaunaRegional.noise(visit_day,sp,int(v.idx)+3300)
-	var size: Vector2=Vector2(minf(float(data.size[0]),1536.0),float(data.size[1]))      # M16: visitantes da fauna usam as bordas da região 1 (o povoado tem vida própria)
-	# borda de entrada: norte ou leste (mata); saída: outra borda
-	var entry: Vector2=Vector2(lerpf(300.0,size.x-120.0,r1),12.0) if r2<0.5 else Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r1))
-	var leave: Vector2=Vector2(size.x-14.0,lerpf(120.0,size.y-100.0,r3)) if r2<0.5 else Vector2(lerpf(300.0,size.x-120.0,r3),12.0)
-	var spot: Vector2=entry
+	var rid: int=int(v.get("region",1))
+	var org: Vector2=Atlas.region_origin(rid)
+	var extent: Vector2=Vector2(Atlas.REGION_W,Atlas.REGION_H)
+	var rect: Rect2=Rect2(org+Vector2(24,24),extent-Vector2(48,48))
 	var fich: Dictionary=FaunaRegional.fichas().get(sp,{})
-	if float(data.size[0])>1536.0 and fich.has("habitats") and "lagoa" in fich.habitats and not ("pasto" in fich.habitats):
-		# M16: espécies de lagoa (pato, rã, tartaruga) aparecem na margem da lagoa do povoado e passam pela beira da água
-		var lg: Dictionary=Layout.povoado().lagoa
-		var lc: Vector2=Vector2(Layout.REGION_W+float(lg.centro[0]),float(lg.centro[1]))
-		var a0: float=TAU*r1
-		var shore: Vector2=lc+Vector2(cos(a0)*(float(lg.rx)+22.0),sin(a0)*(float(lg.ry)+16.0))
-		var a1: float=a0+PI*(0.35+0.5*r3)
-		var away: Vector2=lc+Vector2(cos(a1)*(float(lg.rx)+34.0),sin(a1)*(float(lg.ry)+26.0))
-		var node2=Visitante.new()
-		actors.add_child(node2)
-		if node2.setup(self,sp,shore.lerp(lc,0.0)+Vector2(0,6),shore,away,float(v.dur_h)*14.0,int(v.idx)):
-			visit_nodes.append(node2)
-		else:
-			node2.queue_free()
-		return
-	if hero!=null and float(data.size[0])>1536.0 and Atlas.region_of(hero.position)!=1:
-		_spawn_regional_visitor(v,sp,fich,r1,r2,r3)       # M17: povoado, campos baixos e mata alta têm visitantes do próprio habitat
-		return
-	for k in range(14):
-		var cand: Vector2=entry.lerp(Vector2(size.x*0.55,size.y*0.5),0.35+0.45*FaunaRegional.noise(visit_day,sp,int(v.idx)+3400+k))
-		if decor!=null and decor._free(cand,10.0):
-			spot=cand
-			break
-	if spot==entry:
-		return
-	var node=Visitante.new()
-	actors.add_child(node)
-	if node.setup(self,sp,entry,spot,leave,float(v.dur_h)*14.0,int(v.idx)):
-		visit_nodes.append(node)
-	else:
-		node.queue_free()
-
-## M17: visitante fora da região 1. O ponto de forrageio é um trecho livre de água perto do herói (90-300 px) cujo habitat do atlas consta na ficha da espécie;
-## entra andando de uma direção fora da tela e sai por outra, dentro do mundo. Sem habitat compatível por perto, a visita é descartada (nunca em habitat errado).
-func _spawn_regional_visitor(v: Dictionary,sp: String,fich: Dictionary,r1: float,r2: float,r3: float) -> void:
-	var ws: Vector2=Atlas.world_size()
-	var reg: int=Atlas.region_of(hero.position)
-	var org: Vector2=Atlas.region_origin(reg)
-	var rect: Rect2=Rect2(org+Vector2(40,40),Vector2(Atlas.REGION_W,Atlas.REGION_H)-Vector2(80,80))
 	var habs: Array=fich.get("habitats",[])
-	var spot: Vector2=Vector2.INF
-	for k in range(24):
-		var ang: float=TAU*FaunaRegional.noise(visit_day,sp,int(v.idx)+3500+k)
-		var dist: float=90.0+210.0*FaunaRegional.noise(visit_day,sp,int(v.idx)+3600+k)
-		var cand: Vector2=hero.position+Vector2(cos(ang),sin(ang)*0.7)*dist
-		if not rect.has_point(cand) or Atlas.is_water(cand) or Atlas.is_road(cand):
+	var idx: int=int(v.idx)
+	var expanded: bool=bool(sim.state.get("regional_atlas",false))
+	for k in range(64):
+		var cand: Vector2=rect.position+Vector2(FaunaRegional.noise(visit_day,sp,idx*131+k+3500)*rect.size.x,FaunaRegional.noise(visit_day,sp,idx*131+k+4900)*rect.size.y)
+		if expanded:
+			var habitat: String=Atlas.habitat_quality_key(cand)
+			if habitat=="mata_ampla":
+				habitat="mata_borda"
+			var compatible: bool=habitat in habs
+			if not compatible and "lagoa" in habs and habitat=="margem_umida":
+				compatible=true
+			if not compatible or Atlas.is_water(cand) or Atlas.is_road(cand):
+				continue
+		if decor==null or not decor._free(cand,10.0):
 			continue
-		if not (Atlas.habitat_quality_key(cand) in habs):
+		var angle: float=TAU*FaunaRegional.noise(visit_day,sp,idx*131+k+6200)
+		var dir: Vector2=Vector2.from_angle(angle)
+		var entry: Vector2=cand+dir*110.0
+		var leave: Vector2=cand-dir*110.0
+		if not rect.has_point(entry) or not rect.has_point(leave):
 			continue
-		if decor!=null and not decor._free(cand,10.0):
+		if not _visitor_route_clear(entry,cand,expanded) or not _visitor_route_clear(cand,leave,expanded):
 			continue
-		spot=cand
-		break
-	if spot==Vector2.INF:
+		var node=Visitante.new()
+		actors.add_child(node)
+		if node.setup(self,sp,entry,cand,leave,float(v.dur_h)*14.0,idx):
+			visit_nodes.append(node)
+		else:
+			node.queue_free()
 		return
-	var dir: Vector2=Vector2.from_angle(TAU*r2)
-	var bounds: Rect2=Rect2(Vector2(14,14),ws-Vector2(28,28))
-	var entry: Vector2=Vector2(clampf((spot+dir*430.0).x,bounds.position.x,bounds.end.x),clampf((spot+dir*430.0).y,bounds.position.y,bounds.end.y))
-	var out: Vector2=(-dir).rotated(lerpf(-0.9,0.9,r3))*430.0
-	var leave: Vector2=Vector2(clampf((spot+out).x,bounds.position.x,bounds.end.x),clampf((spot+out).y,bounds.position.y,bounds.end.y))
-	var node=Visitante.new()
-	actors.add_child(node)
-	if node.setup(self,sp,entry,spot,leave,float(v.dur_h)*14.0,int(v.idx)):
-		visit_nodes.append(node)
-	else:
-		node.queue_free()
+
+func _visitor_route_clear(a: Vector2,b: Vector2,expanded: bool) -> bool:
+	var steps: int=maxi(1,ceili(a.distance_to(b)/8.0))
+	for i in range(steps+1):
+		var p: Vector2=a.lerp(b,float(i)/float(steps))
+		if not decor._free(p,5.0) or (expanded and Atlas.is_water(p)):
+			return false
+	return true
 
 func _precip_now(cal: Dictionary) -> bool:
 	var mm: float=cal.weather.rainMm
@@ -1540,6 +1514,7 @@ func _load() -> void:
 	var r=Save.read(SAVE_PATH)
 	if r.has("state"):
 		sim.setup(r.state)
+		_sync_regional_layout()
 		_rebuild_fauna()
 		_refresh_world_visuals(true)
 		_say("Partida carregada.")
