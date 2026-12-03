@@ -172,6 +172,24 @@ static func capacity_kg(c: Dictionary) -> float:
 	var base: float=CARRY_KG_DEPOT if c.structures.deposito.state=="reparado" else CARRY_KG_BASE
 	return base+(CARRY_KG_PANTRY if has_upgrade(c,"despensa_casa") else 0.0)
 
+## PF-34: previsão do próximo passo diário de deterioração, usando a mesma regra da simulação.
+## Não representa prazo de segurança alimentar: os alimentos perdem massa gradualmente.
+static func spoilage_fraction(c: Dictionary,item: String,age_at_step: float) -> float:
+	var it: Dictionary=ITEMS[item]
+	var shelf: float=float(it.get("shelf",9999.0))
+	if shelf>=9000.0:
+		return 0.0
+	if it.kind=="seed":
+		return 1.0 if age_at_step>=shelf else 0.0
+	var slow: float=0.45 if c.structures.deposito.state=="reparado" else 1.0
+	return clampf(slow/shelf*(1.0+maxf(age_at_step,0.0)/shelf),0.0,0.9)
+
+static func inventory_risk(c: Dictionary,item: String) -> Dictionary:
+	var lot: Dictionary=c.inv.get(item,{})
+	var age: float=float(lot.get("age",0.0))
+	var frac: float=spoilage_fraction(c,item,age+1.0)
+	return {"fraction":frac,"loss":float(lot.get("qty",0.0))*frac}
+
 static func has_upgrade(c: Dictionary,id: String) -> bool:
 	return bool(c.get("upgrades",{}).get(id,false))
 
@@ -954,22 +972,14 @@ static func daily(state: Dictionary,month: int,temp: float) -> Dictionary:
 				c.counters.boughtN+=it.N*o.qty
 				events.append("Entrega na caixa do portão: %s." % it.name)
 	# spoilage of perishables (stored lots decay slower in a repaired depot)
-	var slow: float=0.45 if c.structures.deposito.state=="reparado" else 1.0
 	var yard: Dictionary=state.farm.world.cells[int(state.farm.world.steward.home)].soil
 	var g: Dictionary=state.farm.garden
 	for k in c.inv.keys():
-		var it: Dictionary=ITEMS[k]
 		var l: Dictionary=c.inv[k]
 		l.age+=1.0
-		var shelf: float=float(it.shelf)
-		if shelf>=9000.0:
+		var f: float=spoilage_fraction(c,k,float(l.age))
+		if f<=0.0:
 			continue
-		var f: float=clampf(slow/shelf*(1.0+l.age/shelf),0.0,0.9)
-		if it.kind=="seed":
-			# whole trays: they wilt together once past their shelf life (never fractional)
-			if l.age<shelf:
-				continue
-			f=1.0
 		var lost_q: float=l.qty*f
 		var lc: float=l.C*f
 		var ln: float=l.N*f
