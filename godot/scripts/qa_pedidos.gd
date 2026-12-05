@@ -5,12 +5,36 @@ const Campaign=preload("res://scripts/sim/campaign.gd")
 const Enc=preload("res://scripts/sim/encomendas.gd")
 const Capture=preload("res://scripts/field_capture.gd")
 
-static func _shot(world: Node2D,folder: String,name: String,tab: String,bottom: bool=false) -> bool:
+static func _contains_label(node: Node,prefix: String) -> bool:
+	if node is Label and str(node.text).begins_with(prefix):
+		return true
+	for child in node.get_children():
+		if _contains_label(child,prefix):
+			return true
+	return false
+
+static func _shot(world: Node2D,folder: String,name: String,tab: String,bottom: bool=false,focus_prefix: String="") -> bool:
 	world.menu.toggle(true)
 	world.menu._tab(tab)
 	await world.get_tree().process_frame
 	await world.get_tree().process_frame
 	world.menu.scroll.scroll_vertical=int(world.menu.scroll.get_v_scroll_bar().max_value) if bottom else 0
+	if focus_prefix!="":
+		var target: Control=null
+		for row in world.menu.body.get_children():
+			if row is Control and _contains_label(row,focus_prefix):
+				target=row
+				break
+		if target==null:
+			push_error("PF36 captura: linha de encomenda não encontrada")
+			return false
+		world.menu.scroll.ensure_control_visible(target)
+		await world.get_tree().process_frame
+		var viewport_rect: Rect2=world.menu.scroll.get_global_rect()
+		var row_rect: Rect2=target.get_global_rect()
+		if row_rect.position.y<viewport_rect.position.y-1.0 or row_rect.end.y>viewport_rect.end.y+1.0:
+			push_error("PF36 captura: encomenda fora da área visível")
+			return false
 	return await Capture.save_view(world,folder+"/"+name+".png")
 
 static func run(world: Node2D,folder: String) -> bool:
@@ -65,7 +89,7 @@ static func run(world: Node2D,folder: String) -> bool:
 	resident.rel_player.value=6
 	var enc: Dictionary=Enc.ensure(world.sim.state.moradores)
 	enc.abertas.helena={"item":"queijo_fresco","qtd":2.0,"limite":world.sim.day(),"aberta":day0,"motivo":"Os fregueses pediram queijo para hoje."}
-	if not await _shot(world,folder,"pf36_05_encomendas","village",true):
+	if not await _shot(world,folder,"pf36_05_encomendas","village",false,"Encomenda: 2 × queijo fresco"):
 		return false
 	world.menu.toggle(false)
 	print("PF36_CAPTURE_OK ",JSON.stringify({"width":world.get_viewport_rect().size.x,"day":world.sim.day(),"remaining_kg":Campaign.storage_info(c).awaiting_pickup,"quote":Enc.quote(world.sim.state,"helena",int(world.sim.calendar().month))}))
