@@ -46,14 +46,22 @@ func _init() -> void:
 	var b2=w.buy("vaca",1.0,"v2")
 	check(b2.ok and m0-int(c.money)==340,"vaca comprada por 340: "+str(b2.message))
 	check(not w.buy("vaca",1.0,"v3").ok,"limite de 1 vaca leiteira (inclui pedido em trânsito)")
-	for i in range(2):
-		w.advance(1440.0)
+	# PF-36: start the husbandry window at the actual promised arrival.
+	# Waiting a fixed two days gave the cow an extra unobserved day of fasting.
+	var due_day: int=int(c.orders[0].due_day)
+	check(due_day==int(w.day())+1,"vaca encomendada para a próxima virada")
+	var until_delivery: float=float(due_day-int(w.day()))*1440.0-float(w.state.minute)
+	w.advance(until_delivery-1.0)
+	check(owned_cow(w)==null,"vaca não chega antes do prazo")
+	w.advance(1.0)
+	check(int(w.day())==due_day and is_zero_approx(float(w.state.minute)),"relógio chega exatamente à primeira virada")
 	var cow=owned_cow(w)
 	check(cow!=null and bool(cow.get("dairy",false)),"a vaca chegou leiteira e é do jogador")
 	if cow==null:
 		print("M09_PECUARIA FALHOU: sem vaca")
 		quit(1)
 		return
+	var arrival_day: int=int(w.day())
 	# ---- 20 days: fed (pasture) -> milk from the cow's reserve; accounting through the fauna ledger
 	var milk_days=0
 	var fed_ratio=0.0
@@ -68,6 +76,9 @@ func _init() -> void:
 		if float(p.L)>0.0:
 			milk_days+=1
 	check(cow!=null and cow.alive,"a vaca sobreviveu 20 dias")
+	check(int(w.day())-arrival_day==20,"janela de pecuária contém 20 dias completos após a chegada")
+	notes["arrival_day"]=arrival_day
+	notes["observed_days_after_arrival"]=int(w.day())-arrival_day
 	notes["alimentada_media"]=snappedf(fed_ratio/20.0,0.01)
 	notes["leite_L_20d"]=snappedf(float(c.counters.get("milkL",0.0)),0.1)
 	check(float(c.counters.get("milkL",0.0))>10.0,"produziu leite (%.1f L em 20 dias)" % float(c.counters.get("milkL",0.0)))

@@ -19,6 +19,9 @@ var work_remaining: Label
 var work_refresh: float=0.0
 var work_id: String=""
 var scroll: ScrollContainer
+var shop_history: bool=false
+var shop_signature: String=""
+var village_signature: String=""
 
 func setup(v,cs) -> void:
 	vale=v
@@ -350,31 +353,104 @@ func _map() -> void:
 	m.setup(vale)
 	body.add_child(m)
 
+## Snapshot somente dos valores exibidos: o relógio continua durante os menus.
+## A assinatura evita reconstruir controles a cada frame ou quando nada visível mudou.
+func _shop_data() -> Dictionary:
+	var c: Dictionary=camps.camp()
+	var data: Dictionary={"money":int(c.money),"day":int(vale.sim.day()),"space":Campaign.storage_info(c),"offers":[],"pending":[],"box":{},"history":[],"history_count":0}
+	var hens: int=vale.sim.owned_hens()
+	for k in Campaign.ITEMS:
+		var it: Dictionary=Campaign.ITEMS[k]
+		if not it.has("stock"):
+			continue
+		# Um quilo continua acessível quando dez não cabem ou não há saldo para o lote.
+		var amounts: Array=[1.0,10.0] if str(it.kind)=="feed" else [1.0]
+		for amount in amounts:
+			data.offers.append({"item":str(k),"qty":float(amount),"price":Campaign.price_buy(c,k)*ceili(float(amount)),"stock":float(c.market[k].stock),"blocked":Campaign.buy_block(vale.sim.state,k,float(amount),hens)})
+	for order in c.orders:
+		var o: Dictionary={"id":str(order.id),"item":str(order.item),"qty":float(order.qty),"price":int(order.price),"status":str(order.status),"due_day":int(order.due_day)}
+		if o.status in ["reserved","in_transit"]:
+			data.pending.append(o)
+		else:
+			data.history_count+=1
+			data.history.push_front(o)
+			if data.history.size()>6:
+				data.history.pop_back()
+	for lot in c.delivered:
+		var item: String=str(lot.item)
+		data.box[item]=float(data.box.get(item,0.0))+float(lot.qty)
+	return data
+
+static func order_arrival(order: Dictionary,day: int) -> String:
+	if str(order.status)=="reserved":
+		return "Reserva pendente"
+	var remaining: int=int(order.due_day)-day
+	if remaining<=0:
+		return "Prazo atingido; aguarde o próximo fechamento do dia"
+	return "Chega amanhã" if remaining==1 else "Chega em %d dias" % remaining
+
+func _buy_offer(item: String,amount: float,shown_price: int) -> void:
+	var c: Dictionary=camps.camp()
+	var blocked: String=Campaign.buy_block(vale.sim.state,item,amount,vale.sim.owned_hens())
+	if blocked!="":
+		_report({"ok":false,"message":blocked})
+		return
+	var current_price: int=Campaign.price_buy(c,item)*ceili(amount)
+	if current_price!=shown_price:
+		_report({"ok":false,"message":"A cotação mudou para %d moedas. Confira o valor e toque em Comprar novamente." % current_price})
+		return
+	_report(vale.sim.buy(item,amount))
+
 func _shop() -> void:
 	var c: Dictionary=camps.camp()
-	_heading("Loja do vale — entrega amanhã na caixa do portão")
-	_label("Moedas: %d" % c.money)
 	Campaign.ensure_market(c)
-	for k in ["muda_alface","muda_feijao","muda_cenoura","muda_tomate","racao","feno","galinha","galo","vaca"]:
-		var it: Dictionary=Campaign.ITEMS[k]
-		var n: float=10.0 if k in ["racao","feno"] else 1.0
-		var price: int=Campaign.price_buy(c,k)*int(n)
-		var stock: int=int(c.market[k].stock)
-		var kk=k
-		var nn=n
-		var gate: String=Campaign.skill_gate(c,k)
-		if stock<=0 and gate=="":
-			gate="Esgotado por enquanto"
-		var title: String="%s%s" % [it.name,(" ×%d %s" % [int(n),it.unit]) if n>1 else ""]
-		_row(Kit.icon_for_item(k,it),title,"estoque %d" % stock,"%d" % price,"Comprar",func(): _report(vale.sim.buy(kk,nn)),gate)
-	var any_order: bool=false
-	for o in c.orders:
-		if o.status=="in_transit":
-			if not any_order:
-				_heading("Pedidos a caminho")
-				any_order=true
-			var oid: String=o.id
-			_row("coin","Pedido %s: %s" % [o.id,Campaign.ITEMS[o.item].name],"cancelar devolve %d moedas" % o.price,"","Cancelar",func(): _report(Campaign.cancel_order(vale.sim.state,oid)))
+	var data: Dictionary=_shop_data()
+	shop_signature=JSON.stringify(data)
+	var space: Dictionary=data.space
+	_heading("Loja do vale")
+	_label("Saldo: %d moedas. Compras chegam na próxima virada do dia." % data.money)
+	var meter: Control=Kit.meter("Guardado: %.1f / %.0f kg" % [float(space.stored),float(space.capacity)],float(space.stored)/maxf(1.0,float(space.capacity)),false)
+	meter.set("progress_mode",true)
+	body.add_child(meter)
+	_label("A caminho: %.1f kg | Na caixa: %.1f kg | Livre para comprar: %.1f kg" % [float(space.in_transit),float(space.awaiting_pickup),float(space.free_for_orders)])
+	if not data.box.is_empty():
+		_heading("Pronto para retirar")
+		var items: Array=data.box.keys()
+		items.sort()
+		for item in items:
+			var it: Dictionary=Campaign.ITEMS[item]
+			_row(Kit.icon_for_item(item,it),str(it.name),"%.2f %s na caixa do portão" % [float(data.box[item]),str(it.unit)],"","",func(): pass)
+		_label("Vá à caixa do portão para retirar o que couber. O restante fica lá para a próxima viagem.")
+	else:
+		_label("Caixa do portão vazia. Produtos serão retirados lá; animais chegam à propriedade.")
+	_heading("Produtos e criação")
+	for offer in data.offers:
+		var it: Dictionary=Campaign.ITEMS[offer.item]
+		var item: String=str(offer.item)
+		var amount: float=float(offer.qty)
+		var quoted: int=int(offer.price)
+		var title: String="%s ×%d %s" % [str(it.name),int(amount),str(it.unit)]
+		var storage: String="usa %.1f kg" % Campaign.item_weight_kg(item,amount) if str(it.kind)!="animal" else "vai para a criação"
+		_row(Kit.icon_for_item(item,it),title,"Estoque: %.1f %s | %s" % [float(offer.stock),str(it.unit),storage],"%d" % quoted,"Comprar",func(): _buy_offer(item,amount,quoted),str(offer.blocked))
+	_heading("Pedidos a caminho (%d)" % data.pending.size())
+	if data.pending.is_empty():
+		_label("Nenhum pedido a caminho.")
+	for order in data.pending:
+		var it: Dictionary=Campaign.ITEMS[order.item]
+		var oid: String=str(order.id)
+		var detail: String=order_arrival(order,int(data.day))
+		if str(order.status)=="in_transit":
+			detail+=" | Cancelar devolve %d moedas" % int(order.price)
+		_row(Kit.icon_for_item(order.item,it),"%s: %s ×%.1f %s" % [oid,str(it.name),float(order.qty),str(it.unit)],detail,"","Cancelar" if str(order.status)=="in_transit" else "",func(): _report(Campaign.cancel_order(vale.sim.state,oid)))
+	if int(data.history_count)>0:
+		_button(("Ocultar" if shop_history else "Mostrar")+" histórico de pedidos (%d de %d)" % [data.history.size(),int(data.history_count)],func():
+			shop_history=not shop_history
+			_tab("shop"))
+		if shop_history:
+			for order in data.history:
+				var it: Dictionary=Campaign.ITEMS[order.item]
+				var status: String="Cancelado; %d moedas devolvidas" % int(order.price) if str(order.status)=="cancelled" else ("Animal recebido na propriedade" if str(it.kind)=="animal" else "Entrega realizada na caixa do portão")
+				_row(Kit.icon_for_item(order.item,it),"%s: %s ×%.1f %s" % [str(order.id),str(it.name),float(order.qty),str(it.unit)],status,"","",func(): pass)
 
 func _sell() -> void:
 	var c: Dictionary=camps.camp()
@@ -474,6 +550,41 @@ func _garden() -> void:
 	_label("Para plantar ou colher, vá até o canteiro e use a ferramenta no mundo.")
 
 ## Village tab: residents, their state, the services with the reason when unavailable, carpenter commissions and the vet's last guidance.
+func _village_state_signature() -> String:
+	var Mor=vale.Moradores
+	var Enc=preload("res://scripts/sim/encomendas.gd")
+	var st: Dictionary=Mor.ensure(vale.sim.state)
+	var enc: Dictionary=Enc.ensure(st)
+	var world: Dictionary=vale.resident_world()
+	var data: Array=[int(vale.sim.day())]
+	for id in Mor.ids():
+		var resident: Dictionary=st.res[id]
+		data.append([id,vale.resident_status(id),int(resident.rel_player.value),resident.know.size(),resident.get("diagnostico",{}),Mor.service_block(vale.sim.state,id,world)])
+		if id=="tobias":
+			for sid in ["galinheiro","deposito","cerca_horta"]:
+				data.append(Mor.commission_block(vale.sim.state,sid,world))
+		if enc.abertas.has(id):
+			data.append([enc.abertas[id],Enc.block(vale.sim.state,id),Enc.quote(vale.sim.state,id,int(vale.sim.calendar().month))])
+	return JSON.stringify(data)
+
+func _deliver_order(resident: String,shown_order: Dictionary,shown_price: int) -> void:
+	var Enc=preload("res://scripts/sim/encomendas.gd")
+	var enc: Dictionary=Enc.ensure(vale.Moradores.ensure(vale.sim.state))
+	var current: Dictionary=enc.abertas.get(resident,{})
+	# A encomenda pode vencer e ser substituída enquanto o menu está aberto.
+	if current!=shown_order:
+		_report({"ok":false,"message":"A encomenda mudou. Confira o pedido atual antes de entregar."})
+		return
+	var why: String=Enc.block(vale.sim.state,resident)
+	if why!="":
+		_report({"ok":false,"message":why})
+		return
+	if Enc.quote(vale.sim.state,resident,int(vale.sim.calendar().month))!=shown_price:
+		_report({"ok":false,"message":"O valor da encomenda mudou. Confira a cotação e toque em Entregar novamente."})
+		return
+	vale.resident_deliver(resident)
+	_tab("village")
+
 func _village() -> void:
 	var Mor=vale.Moradores
 	var Cat=preload("res://scripts/sim/catalogo.gd")
@@ -481,6 +592,7 @@ func _village() -> void:
 	var st: Dictionary=Mor.ensure(vale.sim.state)
 	var world: Dictionary=vale.resident_world()
 	var day: int=int(vale.sim.day())
+	var month: int=int(vale.sim.calendar().month)
 	_label("Aldeia do Vale do Amieiro. Serviços só no expediente e com o morador no lugar.")
 	for id in Mor.ids():
 		var d: Dictionary=Mor.defs().moradores[id]
@@ -512,9 +624,11 @@ func _village() -> void:
 			var it: Dictionary=Campaign.ITEMS[str(o.item)]
 			var left: int=int(o.limite)-day
 			var eblock: String=Enc.block(vale.sim.state,id)
-			_row(Kit.icon_for_item(str(o.item),it),"Encomenda: %.0f × %s" % [float(o.qtd),str(it.name).to_lower()],"%s (prazo: %d dias)" % [str(o.motivo),maxi(0,left)],"%d" % (Enc.price(camps.camp(),str(o.item),4)*int(o.qtd)),"Entregar",func():
-				vale.resident_deliver(idd)
-				_tab("village"),eblock)
+			var quoted: int=Enc.quote(vale.sim.state,id,month)
+			var shown: Dictionary=o.duplicate(true)
+			var deadline: String="vence hoje" if left==0 else "prazo: %d dias" % maxi(0,left)
+			_row(Kit.icon_for_item(str(o.item),it),"Encomenda: %.0f × %s" % [float(o.qtd),str(it.name).to_lower()],"%s (%s)" % [str(o.motivo),deadline],"%d" % quoted,"Entregar",func(): _deliver_order(idd,shown,quoted),eblock)
+	village_signature=_village_state_signature()
 
 func _works() -> void:
 	var c: Dictionary=camps.camp()
@@ -570,12 +684,20 @@ func _update_work_progress(w: Dictionary) -> void:
 		work_remaining.text="Restante: "+work_time(w)
 
 func _process(delta: float) -> void:
-	if not visible or tab!="works" or camps==null:
+	if not visible or not tab in ["works","shop","village"] or camps==null:
 		return
 	work_refresh-=delta
 	if work_refresh>0.0:
 		return
 	work_refresh=0.20
+	if tab=="shop" or tab=="village":
+		# Android emula mouse a partir do toque: não remover o botão sob um dedo.
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			return
+		var changed: bool=JSON.stringify(_shop_data())!=shop_signature if tab=="shop" else _village_state_signature()!=village_signature
+		if changed:
+			_tab(tab)
+		return
 	var w=camps.camp().work
 	if w==null:
 		if work_id!="":

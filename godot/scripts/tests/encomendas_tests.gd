@@ -5,6 +5,7 @@ const Enc=preload("res://scripts/sim/encomendas.gd")
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const S=preload("res://scripts/tests/scenarios.gd")
 const WT=preload("res://scripts/tests/world_tests.gd")
+const Save=preload("res://scripts/sim/save_store.gd")
 var failures: Array=[]
 var notes: Dictionary={}
 
@@ -24,6 +25,88 @@ func give(w,item: String,q: float) -> void:
 	Campaign._add_lot(c,item,q,cc,nn,"market")
 	c.counters.boughtC+=cc          # test injection through the market boundary (keeps the material report valid)
 	c.counters.boughtN+=nn
+
+func open_order(w,rid: String,item: String,amount: float,deadline: int) -> void:
+	Mor.ensure(w.state)
+	var enc: Dictionary=Enc.ensure(w.state.moradores)
+	enc.abertas[rid]={"item":item,"qtd":amount,"limite":deadline,"aberta":int(w.state.farm.world.day),"motivo":"Pedido de teste."}
+
+func pf36_delivery_checks() -> void:
+	# A stale saved order must be refused even before the next daily cleanup.
+	var expired=make()
+	var day: int=int(expired.state.farm.world.day)
+	open_order(expired,"helena","queijo_fresco",2.0,day)
+	give(expired,"queijo_fresco",2.0)
+	var before: Dictionary=expired.state.duplicate(true)
+	var denied: Dictionary=Enc.deliver(expired.state,"helena",day+1,4)
+	check(not denied.ok and str(denied.message).contains("expir"),"PF36: entrega fora do prazo recusada antes do daily")
+	check(WT.deep_diff(before,expired.state,"")=="","PF36: recusa de encomenda vencida preserva estoque, dinheiro, relação e histórico")
+	check(Enc.block(expired.state,"helena")=="","PF36: consulta usa o dia atual, ainda dentro do prazo")
+	check(Enc.block(expired.state,"helena",day+1).contains("expir"),"PF36: consulta aceita dia explícito para verificar o vencimento")
+	expired.state.moradores.enc.abertas.helena.limite=day-1
+	before=expired.state.duplicate(true)
+	check(Enc.block(expired.state,"helena").contains("expir"),"PF36: consulta padrão rejeita encomenda vencida no dia atual")
+	check(WT.deep_diff(before,expired.state,"")=="","PF36: consultar vencimento não remove a encomenda nem aplica efeitos")
+	var loaded: Dictionary=Save.decode(Save.encode(expired.state))
+	check(loaded.has("state"),"PF36: save com encomenda aguardando limpeza diária continua compatível")
+	if loaded.has("state"):
+		before=loaded.state.duplicate(true)
+		check(not Enc.deliver(loaded.state,"helena",day,4).ok,"PF36: recarregar save não permite entregar encomenda vencida")
+		check(WT.deep_diff(before,loaded.state,"")=="","PF36: recusa após reload preserva o save inteiro")
+	# The deadline itself remains inclusive, and the received amount belongs in the economic history.
+	var valid=make()
+	open_order(valid,"helena","queijo_fresco",2.0,int(valid.state.farm.world.day))
+	give(valid,"queijo_fresco",3.5)
+	valid.state.moradores.res.helena.rel_player.value=10
+	var money_before: int=int(valid.camp().money)
+	var income_before: int=int(valid.camp().fin.income)
+	var local_before: int=int(valid.camp().fin.get("local",0))
+	var carbon_before: float=float(valid.camp().counters.soldC)
+	var nitrogen_before: float=float(valid.camp().counters.soldN)
+	var log_count: int=valid.camp().fin.log.size()
+	check(Enc.quote(valid.state,"helena",4)==35,"PF36: cotação total inclui 2 queijos a 16 moedas e 10% de relação")
+	var paid: Dictionary=Enc.deliver(valid.state,"helena",int(valid.state.farm.world.day),4)
+	check(paid.ok,"PF36: entrega no dia limite é permitida")
+	check(int(paid.get("total",0))==35 and int(valid.camp().money)==money_before+35,"PF36: entrega paga exatamente o total anunciado")
+	check(int(valid.camp().fin.income)==income_before+35 and int(valid.camp().fin.local)==local_before+35,"PF36: receita comercial e local registram o total com relação")
+	check(absf(Campaign.qty(valid.camp(),"queijo_fresco")-1.5)<1e-9,"PF36: entrega retira apenas a quantidade pedida")
+	check(absf(float(valid.camp().counters.soldC)-carbon_before-0.1)<1e-9 and absf(float(valid.camp().counters.soldN)-nitrogen_before-0.01)<1e-9,"PF36: entrega conserva C e N pela fronteira de venda")
+	check(valid.camp().fin.log.size()==log_count+1,"PF36: encomenda paga entra uma vez no histórico econômico")
+	if valid.camp().fin.log.size()>log_count:
+		var line: String=str(valid.camp().fin.log.back())
+		check(line.contains("Helena") and line.contains("+35"),"PF36: histórico identifica a moradora e o valor recebido")
+	before=valid.state.duplicate(true)
+	check(not Enc.deliver(valid.state,"helena",int(valid.state.farm.world.day),4).ok,"PF36: segunda entrega não paga de novo")
+	check(WT.deep_diff(before,valid.state,"")=="","PF36: tentativa duplicada não altera contabilidade, relação ou histórico")
+	loaded=Save.decode(Save.encode(valid.state))
+	check(loaded.has("state"),"PF36: save após pagamento continua válido")
+	if loaded.has("state"):
+		check(WT.deep_diff(valid.state.moradores.enc,loaded.state.moradores.enc,"")=="","PF36: save mantém encomenda concluída e folga")
+		check(WT.deep_diff(valid.camp().fin,loaded.state.farm.campaign.fin,"")=="","PF36: save mantém receita e histórico da encomenda")
+		before=loaded.state.duplicate(true)
+		check(not Enc.deliver(loaded.state,"helena",int(loaded.state.farm.world.day),4).ok,"PF36: reload não reabre encomenda entregue")
+		check(WT.deep_diff(before,loaded.state,"")=="","PF36: duplicata após reload não altera estado")
+	check(valid.validate()=="","PF36: contabilidade e estado válidos após entrega parcial do estoque")
+
+func pf36_quote_checks() -> void:
+	var w=make()
+	Mor.ensure(w.state)
+	var before: Dictionary=w.state.duplicate(true)
+	check(Enc.quote(w.state,"helena",4)==0,"PF36: sem encomenda não há cotação")
+	check(Enc.block(w.state,"helena")!="","PF36: consulta sem encomenda informa bloqueio")
+	check(WT.deep_diff(before,w.state,"")=="","PF36: consultas não criam campos de encomenda em save antigo")
+	open_order(w,"helena","queijo_fresco",2.0,int(w.state.farm.world.day)+1)
+	# Fixed expected values catch accidental changes to the existing price and rounding.
+	for pair in [[-20,32],[0,32],[6,34],[10,35],[100,35]]:
+		w.state.moradores.res.helena.rel_player.value=int(pair[0])
+		before=w.state.duplicate(true)
+		check(Enc.quote(w.state,"helena",0)==int(pair[1]),"PF36: cotação correta com relação %d" % int(pair[0]))
+		check(Enc.quote(w.state,"helena",11)==int(pair[1]),"PF36: preços vigentes preservados em outro mês")
+		check(WT.deep_diff(before,w.state,"")=="","PF36: cotação não altera estoque, relação, contabilidade ou save")
+	# Pricing does not require inventory; the independent availability check explains the block.
+	check(Enc.block(w.state,"helena").contains("Faltam"),"PF36: cotação disponível não libera entrega sem estoque")
+	open_order(w,"tobias","madeira",4.0,int(w.state.farm.world.day)+1)
+	check(Enc.quote(w.state,"tobias",4)==8,"PF36: madeira mantém preço próprio de 2 moedas por kg C")
 
 func _init() -> void:
 	var w=make()
@@ -104,6 +187,8 @@ func _init() -> void:
 		check(a.state.moradores.enc.abertas.size()<=3,"no máximo uma encomenda por morador")
 	check(WT.deep_diff(a.state.moradores.enc,b.state.moradores.enc,"")=="","mesma semente, mesmas encomendas")
 	check(Enc.price(a.camp(),"ovo",4)<=Campaign.ITEMS.ovo.price*1.5,"prêmio limitado a 30% sobre o mercado")
+	pf36_delivery_checks()
+	pf36_quote_checks()
 	print("M11_ENCOMENDAS ",JSON.stringify({"failures":failures.size(),"notes":notes}))
 	if failures.is_empty():
 		print("M11_ENCOMENDAS_OK")

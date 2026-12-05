@@ -2408,6 +2408,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_gelo(self,folder)
 	elif "--mapicons" in OS.get_cmdline_user_args():
 		ok=await Capture.run_mapicons(self,folder)
+	elif "--pedidos" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_pedidos.gd").run(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ui(self,folder)
 	elif "--estacoes" in OS.get_cmdline_user_args():

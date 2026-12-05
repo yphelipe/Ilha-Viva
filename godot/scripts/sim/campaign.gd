@@ -131,8 +131,13 @@ static func ensure_market(c: Dictionary) -> void:
 
 static func skill_gate(c: Dictionary,item: String) -> String:
 	var it: Dictionary=ITEMS.get(item,{})
-	if it.has("skill") and Progress.level(c,str(it.skill[0]))<int(it.skill[1]):
-		return "%s exige %s nível %d (você está no nível %d)." % [it.name,Progress.SKILLS[it.skill[0]].name,int(it.skill[1]),Progress.level(c,str(it.skill[0]))]
+	if it.has("skill"):
+		# A preview must not migrate a save merely by opening the shop.
+		var p=c.get("progress",{})
+		var xp: int=int(p.get("xp",{}).get(str(it.skill[0]),0)) if p is Dictionary and int(p.get("v",0))>=1 else 0
+		var level: int=Progress.level_of(xp)
+		if level<int(it.skill[1]):
+			return "%s exige %s nível %d (você está no nível %d)." % [it.name,Progress.SKILLS[it.skill[0]].name,int(it.skill[1]),level]
 	return ""
 
 static func _r(ok: bool,msg: String,extra: Dictionary={}) -> Dictionary:
@@ -154,23 +159,36 @@ static func _add_lot(c: Dictionary,item: String,qty: float,cc: float,nn: float,o
 	if origin!=l.origin:
 		l.origin="mixed"
 
+## One mass convention for inventory, orders and pickup. Animals go to their habitat.
+static func item_weight_kg(item: String,amount: float) -> float:
+	var it: Dictionary=ITEMS[item]
+	if it.kind=="animal":
+		return 0.0
+	if it.kind=="produce":
+		return amount
+	return amount*float(it.get("fresh_kg",0.5))
+
 static func weight_kg(c: Dictionary) -> float:
 	var w=0.0
 	for k in c.inv:
-		var it: Dictionary=ITEMS[k]
-		var l: Dictionary=c.inv[k]
-		if it.kind=="material":
-			w+=l.qty*it.fresh_kg
-		elif it.kind in ["produce"]:
-			w+=l.qty
-		else:
-			w+=l.qty*float(it.get("fresh_kg",0.5))
-	w+=c.trough.C/FEED_C_PER_KG*0.0
+		w+=item_weight_kg(str(k),float(c.inv[k].qty))
 	return w
 
 static func capacity_kg(c: Dictionary) -> float:
 	var base: float=CARRY_KG_DEPOT if c.structures.deposito.state=="reparado" else CARRY_KG_BASE
 	return base+(CARRY_KG_PANTRY if has_upgrade(c,"despensa_casa") else 0.0)
+
+## Reservations prevent new purchases from overbooking storage. Gathering may still
+## fill the inventory; pickup then transfers only the portion that fits.
+static func storage_info(c: Dictionary) -> Dictionary:
+	var stored: float=weight_kg(c)
+	var capacity: float=capacity_kg(c)
+	var transit: float=_pending_weight(c)
+	var awaiting: float=0.0
+	for d in c.delivered:
+		awaiting+=item_weight_kg(str(d.item),float(d.qty))
+	return {"capacity":capacity,"stored":stored,"in_transit":transit,"awaiting_pickup":awaiting,
+		"free_for_orders":maxf(0.0,capacity-stored-transit-awaiting)}
 
 ## PF-34: previsão do próximo passo diário de deterioração, usando a mesma regra da simulação.
 ## Não representa prazo de segurança alimentar: os alimentos perdem massa gradualmente.
@@ -521,6 +539,9 @@ static func harvest(state: Dictionary,index: int) -> Dictionary:
 static func price_buy(c: Dictionary,item: String) -> int:
 	ensure_market(c)
 	var m: Dictionary=c.market[item]
+	return _price_buy_from_market(item,m)
+
+static func _price_buy_from_market(item: String,m: Dictionary) -> int:
 	var scarcity: float=1.0-clampf(m.stock/maxf(m.cap,1.0),0.0,1.0)
 	return maxi(1,roundi(ITEMS[item].price*(1.0+0.35*scarcity)))
 
@@ -538,65 +559,77 @@ static func _tx(c: Dictionary,tx_id: String) -> bool:
 		return true
 	return false
 
-static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_alive: int=0) -> Dictionary:
+## The same read-only reason drives the shop button and the transaction.
+static func buy_block(state: Dictionary,item: String,amount: float,hens_alive: int=0) -> String:
 	var c: Dictionary=state.farm.campaign
-	ensure_market(c)
-	if _tx(c,tx_id):
-		return _r(true,"Pedido já registrado.",{"duplicate":true})
 	var it=ITEMS.get(item)
-	if it==null or not c.market.has(item) or not it.has("stock"):
-		return _r(false,"Item não está à venda.")
-	if amount<=0:
-		return _r(false,"Quantidade inválida.")
+	if it==null or not it.has("stock"):
+		return "Item não está à venda."
+	if not is_finite(amount) or amount<=0.0:
+		return "Quantidade inválida."
+	if it.kind in ["animal","seed"] and amount!=floorf(amount):
+		return "Animais e bandejas de mudas são vendidos em unidades inteiras."
 	var gate: String=skill_gate(c,item)
 	if gate!="":
-		return _r(false,gate)
-	var m: Dictionary=c.market[item]
+		return gate
+	# Older saves can lack a catalog entry. Reading its initial stock must not
+	# insert it until a purchase succeeds (price_buy keeps its legacy migration).
+	var m: Dictionary=c.market.get(item,{"stock":float(it.stock),"cap":float(it.stock),"sat":0.0})
 	if m.stock<amount-1e-9:
-		return _r(false,"O vendedor só tem %d." % int(m.stock))
+		return "O vendedor só tem %.1f %s." % [float(m.stock),str(it.unit)]
 	if item=="vaca":
 		if c.structures.cerca_horta.state!="reparada":
-			return _r(false,"A vaca precisa de pasto cercado: reforme a cerca antes.")
+			return "A vaca precisa de pasto cercado: reforme a cerca antes."
 		if c.structures.deposito.state!="reparado":
-			return _r(false,"Guardar leite e feno exige o depósito reformado.")
-		var Fa=load("res://scripts/sim/fauna_eco.gd")
-		var owned: int=0
-		for a in Fa.alive_of(state.fauna,"cow"):
-			if str(a.get("owner",""))!="":
-				owned+=1
-		for o in c.orders:
-			if o.item=="vaca" and o.status in ["reserved","in_transit"]:
-				owned+=1
-		if owned>=MAX_COWS:
-			return _r(false,"A propriedade comporta %d vaca leiteira por enquanto." % MAX_COWS)
+			return "Guardar leite e feno exige o depósito reformado."
+		if _owned_animals(state,"cow")+_pending_animals(c,item)+amount>MAX_COWS:
+			return "A propriedade comporta %d vaca leiteira por enquanto." % MAX_COWS
 	if item=="galo":
 		if c.structures.galinheiro.state!="reparado":
-			return _r(false,"O galinheiro precisa estar reformado antes de receber o galo.")
-		var roosters: int=0
-		for an in state.fauna.animals:
-			if an.alive and an.kind=="rooster" and str(an.get("owner",""))!="":
-				roosters+=1
-		for o in c.orders:
-			if o.item=="galo" and o.status in ["reserved","in_transit"]:
-				roosters+=1
-		if roosters+int(amount)>MAX_ROOSTERS:
-			return _r(false,"O galinheiro comporta %d galo; mais de um briga pelas galinhas." % MAX_ROOSTERS)
+			return "O galinheiro precisa estar reformado antes de receber o galo."
+		if _owned_animals(state,"rooster")+_pending_animals(c,item)+amount>MAX_ROOSTERS:
+			return "O galinheiro comporta %d galo; mais de um briga pelas galinhas." % MAX_ROOSTERS
 	if item=="galinha":
 		if c.structures.galinheiro.state!="reparado":
-			return _r(false,"O galinheiro precisa estar reformado antes de receber galinhas.")
-		var pending: int=0
-		for o in c.orders:
-			if o.item=="galinha" and o.status in ["reserved","in_transit"]:
-				pending+=int(o.qty)
-		if hens_alive+pending+int(amount)>max_hens(c):
-			return _r(false,"O galinheiro comporta no máximo %d galinhas%s." % [max_hens(c),"" if has_upgrade(c,"galinheiro_ampliado") else " (amplie o galinheiro em Obras)"])
-	var unit_price: int=price_buy(c,item)
+			return "O galinheiro precisa estar reformado antes de receber galinhas."
+		var hens: int=maxi(hens_alive,_owned_animals(state,"hen"))
+		if hens+_pending_animals(c,item)+amount>max_hens(c):
+			return "O galinheiro comporta no máximo %d galinhas%s." % [max_hens(c),"" if has_upgrade(c,"galinheiro_ampliado") else " (amplie o galinheiro em Obras)"]
+	var unit_price: int=_price_buy_from_market(item,m)
 	var total: int=unit_price*int(ceil(amount))
 	if c.money<total:
-		return _r(false,"Saldo insuficiente: %d de %d moedas." % [c.money,total])
-	if item!="galinha":
-		if weight_kg(c)+amount*float(it.get("fresh_kg",0.5))>capacity_kg(c)+_pending_weight(c):
-			return _r(false,"Falta espaço para carregar/guardar. Reforme o depósito.")
+		return "Saldo insuficiente: %d de %d moedas." % [c.money,total]
+	if it.kind!="animal":
+		var storage: Dictionary=storage_info(c)
+		if item_weight_kg(item,amount)>float(storage.free_for_orders)+1e-9:
+			return "Espaço para novos pedidos: %.1f kg. Use ou venda estoque, cancele um pedido em trânsito ou amplie o armazenamento." % float(storage.free_for_orders)
+	return ""
+
+static func _owned_animals(state: Dictionary,kind: String) -> int:
+	var owned: int=0
+	for a in state.fauna.animals:
+		if a.alive and a.kind==kind and str(a.get("owner",""))!="":
+			owned+=1
+	return owned
+
+static func _pending_animals(c: Dictionary,item: String) -> float:
+	var pending: float=0.0
+	for o in c.orders:
+		if o.item==item and o.status in ["reserved","in_transit"]:
+			pending+=float(o.qty)
+	return pending
+
+static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_alive: int=0) -> Dictionary:
+	var c: Dictionary=state.farm.campaign
+	if _tx(c,tx_id):
+		return _r(true,"Pedido já registrado.",{"duplicate":true})
+	var why: String=buy_block(state,item,amount,hens_alive)
+	if why!="":
+		return _r(false,why)
+	ensure_market(c)
+	var it: Dictionary=ITEMS[item]
+	var m: Dictionary=c.market[item]
+	var total: int=price_buy(c,item)*int(ceil(amount))
 	c.money-=total
 	c.fin.expenses+=total
 	m.stock-=amount
@@ -609,7 +642,11 @@ static func buy(state: Dictionary,item: String,amount: float,tx_id: String,hens_
 	return _r(true,"Pedido %s: %s x%s por %d moedas (entrega amanhã)." % [order.id,it.name,str(amount),total],{"order":order.id})
 
 static func _pending_weight(c: Dictionary) -> float:
-	return 0.0
+	var pending: float=0.0
+	for o in c.orders:
+		if o.status in ["reserved","in_transit"]:
+			pending+=item_weight_kg(str(o.item),float(o.qty))
+	return pending
 
 static func cancel_order(state: Dictionary,order_id: String) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
@@ -667,17 +704,48 @@ static func collect_delivered(state: Dictionary) -> Dictionary:
 	var c: Dictionary=state.farm.campaign
 	var got: Array=[]
 	var left: Array=[]
+	var room: float=maxf(0.0,capacity_kg(c)-weight_kg(c))
+	var received_kg: float=0.0
 	for d in c.delivered:
 		var it: Dictionary=ITEMS[d.item]
-		if weight_kg(c)+d.qty*float(it.get("fresh_kg",0.5))>capacity_kg(c):
+		var unit_kg: float=item_weight_kg(str(d.item),1.0)
+		if unit_kg<=0.0:
+			# Animals arrive through WorldSim, never as inventory cargo.
 			left.append(d)
 			continue
-		_add_lot(c,d.item,d.qty,d.C,d.N,"external")
-		got.append("%s x%s" % [it.name,str(d.qty)])
+		var full: float=float(d.qty)
+		var amount: float=minf(full,room/unit_kg)
+		if full*unit_kg<=room+1e-9:
+			# Preserve already paid fractional trays from older saves when the
+			# whole remainder fits; new purchases require whole trays.
+			amount=full
+		elif it.kind in ["seed","egg"]:
+			amount=floorf(amount+1e-9)
+		if amount<=0.0:
+			left.append(d)
+			continue
+		var share: float=amount/full
+		var cc: float=float(d.C)*share
+		var nn: float=float(d.N)*share
+		_add_lot(c,str(d.item),amount,cc,nn,"external")
+		var mass: float=amount*unit_kg
+		room=maxf(0.0,room-mass)
+		received_kg+=mass
+		got.append("%s x%s" % [it.name,str(amount)])
+		if amount<full:
+			var rest: Dictionary=d.duplicate(true)
+			rest.qty=full-amount
+			rest.C=float(d.C)-cc
+			rest.N=float(d.N)-nn
+			left.append(rest)
 	c.delivered=left
 	if got.is_empty():
 		return _r(false,"Nada para receber." if left.is_empty() else "Falta espaço para receber a entrega.")
-	return _r(true,"Recebido: %s." % ", ".join(got))
+	var remaining_kg: float=float(storage_info(c).awaiting_pickup)
+	var message: String="Recebido: %s." % ", ".join(got)
+	if not left.is_empty():
+		message+=" Restam %.2f kg na caixa; libere espaço para retirar." % remaining_kg
+	return _r(true,message,{"received_kg":received_kg,"remaining_kg":remaining_kg,"partial":not left.is_empty()})
 
 # ------------------------------------------------------------------ trough / eggs / doors
 static func fill_trough(state: Dictionary,kg: float) -> Dictionary:
@@ -971,9 +1039,11 @@ static func daily(state: Dictionary,month: int,temp: float) -> Dictionary:
 		if ITEMS[k].has("stock"):
 			m.stock=minf(m.cap,m.stock+maxf(1.0,m.cap*0.15))
 		m.sat=maxf(0.0,m.sat*0.88-0.01)
-	# deliveries
+	# WorldSim calls this before Farm.step increments the day. due_day names
+	# the morning that begins now, not the day that just ended.
+	var arrival_day: int=day+1
 	for o in c.orders:
-		if o.status=="in_transit" and day>=int(o.due_day):
+		if o.status=="in_transit" and arrival_day>=int(o.due_day):
 			o.status="delivered"
 			var it: Dictionary=ITEMS[o.item]
 			if it.kind=="animal":

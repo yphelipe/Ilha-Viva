@@ -50,6 +50,17 @@ static func price(c: Dictionary,item: String,month: int) -> int:
 		return MADEIRA_UNIT
 	return maxi(1,roundi(float(Campaign.ITEMS[item].price)*PREMIO))
 
+## Total shown to the player and paid on delivery. Reading a quote never creates save fields.
+static func quote(state: Dictionary,rid: String,month: int) -> int:
+	var residents: Dictionary=state.get("moradores",{})
+	var opened: Dictionary=residents.get("enc",{}).get("abertas",{})
+	if not opened.has(rid):
+		return 0
+	var o: Dictionary=opened[rid]
+	var r: Dictionary=residents.get("res",{}).get(rid,{})
+	var rel: int=clampi(int(r.get("rel_player",{}).get("value",0)),0,10)
+	return roundi(float(price(state.farm.campaign,str(o.item),month))*float(o.qtd)*(1.0+0.01*float(rel)))
+
 static func daily(state: Dictionary,day: int,month: int) -> void:
 	var enc: Dictionary=ensure(state.moradores)
 	# expire without penalty
@@ -77,30 +88,33 @@ static func daily(state: Dictionary,day: int,month: int) -> void:
 		enc.ultimo[rid]=item
 
 ## Why the order cannot be delivered now ("" when it can).
-static func block(state: Dictionary,rid: String) -> String:
-	var enc: Dictionary=ensure(state.moradores)
-	if not enc.abertas.has(rid):
+static func block(state: Dictionary,rid: String,day: int=-1) -> String:
+	var opened: Dictionary=state.get("moradores",{}).get("enc",{}).get("abertas",{})
+	if not opened.has(rid):
 		return "Sem encomenda aberta."
-	var o: Dictionary=enc.abertas[rid]
+	var o: Dictionary=opened[rid]
+	var today: int=int(state.farm.world.day) if day<0 else day
+	if today>int(o.limite):
+		return "O prazo desta encomenda expirou."
 	var have: float=Campaign.qty(state.farm.campaign,str(o.item))
 	if have<float(o.qtd)-1e-9:
 		return "Faltam %.1f de %s (você tem %.1f)." % [float(o.qtd)-have,str(Campaign.ITEMS[o.item].name).to_lower(),have]
 	return ""
 
 static func deliver(state: Dictionary,rid: String,day: int,month: int) -> Dictionary:
-	var why: String=block(state,rid)
+	var why: String=block(state,rid,day)
 	if why!="":
 		return {"ok":false,"message":why}
 	var enc: Dictionary=ensure(state.moradores)
 	var o: Dictionary=enc.abertas[rid]
 	var c: Dictionary=state.farm.campaign
 	var item: String=str(o.item)
+	var total: int=quote(state,rid,month)
 	var lot=Campaign._take(c,item,float(o.qtd))
 	if lot.is_empty():
 		return {"ok":false,"message":"Não foi possível separar a quantidade."}
 	var r: Dictionary=state.moradores.res[rid]
-	var rel: int=clampi(int(r.rel_player.value),0,10)
-	var total: int=roundi(float(price(c,item,month))*float(o.qtd)*(1.0+0.01*float(rel)))
+	var resident_name: String=str(r.get("nome",rid)).capitalize()
 	c.money=int(c.money)+total
 	c.fin.income=int(c.fin.income)+total
 	c.fin["local"]=int(c.fin.get("local",0))+total
@@ -113,4 +127,5 @@ static func deliver(state: Dictionary,rid: String,day: int,month: int) -> Dictio
 	enc.entregues=int(enc.entregues)+1
 	var pr: Dictionary=Progress.ensure(c)
 	pr.stats["encomendas"]=int(pr.stats.get("encomendas",0))+1
-	return {"ok":true,"message":"%s agradeceu: %d moedas pela encomenda." % [str(state.moradores.res[rid].get("nome",rid)).capitalize(),total],"total":total}
+	Campaign._log(c,"encomenda %s: %s x%.1f +%d" % [resident_name,str(Campaign.ITEMS[item].name),float(o.qtd),total])
+	return {"ok":true,"message":"%s agradeceu: %d moedas pela encomenda." % [resident_name,total],"total":total}
