@@ -1,7 +1,15 @@
 ---
 tags: [ilha-viva, indice]
-versao: "CP-2026-12-01-32"
+versao: "CP-2026-12-05-PF36"
 ---
+
+## Retomada vigente | PF-36, 05/12/2026
+
+Começar por [[docs/checkpoints/CP-2026-12-05-PF36]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Branch ativa `claude/chatgpt-m18-continuidade`; gameplay `fe0e41b`, complemento de captura `7b6005b`. Compras, reserva de carga, chegada na primeira virada, retirada parcial, interface e encomendas receberam correções verificadas. O snapshot contém resultados locais, CI, APK associado e limites de validação.
+
+Godot 4.6.3 é a engine principal. Campo 20, Madagascar e as decisões de plataforma superadas abaixo são registros históricos. Não reiniciar o projeto. S23 e revisão humana continuam pendentes; nenhum crédito PixelLab foi consumido na PF-36.
+
+## Índice e registros históricos
 
 > **Vigência 27/11/2026 | CP-2026-11-27-01:** região continental fictícia dos EUA, piloto Apalaches, expansão por ecorregiões; Madagascar/Amazônia são históricos. Mundo autônomo e ciência integrada, protagonista preservado. M48-A parcial: célula de solo experimental implementada; novo HTML ainda não existe. Retomar por [[CHECKPOINT_CONTINUIDADE]] e [[AMBIENTACAO_EUA]]. As notas anteriores conflitantes são histórico.
 

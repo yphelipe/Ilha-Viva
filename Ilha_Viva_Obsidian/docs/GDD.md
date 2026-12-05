@@ -1,5 +1,7 @@
 # Game Design Document | Ilha Viva
 
+> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
 > **Vigência 27/11/2026 | CP-2026-11-27-01:** região continental fictícia dos EUA, piloto Apalaches, expansão por ecorregiões; Madagascar/Amazônia são históricos. Mundo autônomo e ciência integrada, protagonista preservado. M48-A parcial: célula de solo experimental implementada; novo HTML ainda não existe. Retomar por [[CHECKPOINT_CONTINUIDADE]] e [[AMBIENTACAO_EUA]]. As notas anteriores conflitantes são histórico.
@@ -656,3 +658,9 @@ Velocidades físicas: protagonista passeio 1,0 / caminhada 1,5 / corrida 3,4 m/s
 - **HUD:** um bloco de data/estação/hora/clima/previsão; objetivo em chip que esmaece; moedas sob a barra superior (1× e Menu); Salvar/Carregar na aba Você do menu. Em cena fechada a troca fachada/interior usa fade de 0,22 s.
 - **Personagens (IV-20):** exigência permanente de refino (rosto, cabelo, contorno, sombreamento, proporção, consistência entre frames/direções) preservando a régua de 36 px e validado em cena real ao lado de construções, portas, móveis, árvores e animais. O recolor por material usa tecido em passo inteiro e 6 degraus; o contorno seletivo da arte PixelLab nunca é recolorido.
 - **Vegetação:** arbustos em família (antigo, floral, largo, espinhoso) por estação; banco rural no quintal. Inventário em `INVENTARIO_ARTE_M18.md`.
+
+## PF-36 | Logística e economia rural, 05/12/2026
+
+A compra compromete a capacidade conjunta de estoque, carga em trânsito e caixa pronta; animais ocupam a criação. A chegada anunciada para amanhã ocorre na próxima virada do calendário, preservando datas salvas. A caixa permite retirar a parte que cabe, conservando quantidade e C/N. A loja mostra o espaço comprometido e oferece ração/feno em 1 ou 10 kg. Cotação das encomendas inclui quantidade e relação e é a mesma aplicada na entrega; vencimento e mudanças de pedido/preço são revalidados no toque.
+
+Limites preservados: coletas posteriores ainda podem ocupar espaço reservado; produtos na caixa não envelhecem; compra fracionária mantém arredondamento legado. Não há retirada remota, nova arte ou mudança de schema. Evidências e pendências em [[checkpoints/CP-2026-12-05-PF36]].

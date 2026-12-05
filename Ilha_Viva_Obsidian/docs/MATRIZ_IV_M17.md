@@ -1,4 +1,21 @@
-# Matriz IV-01 a IV-19 | M17 (CP-67)
+# Matriz de diretrizes IV | Ilha Viva
+
+## Atualização PF-36 | 05/12/2026
+
+Esta seção registra somente as frentes afetadas nesta rodada. O snapshot [[checkpoints/CP-2026-12-05-PF36]] contém commits, testes, runs e limites. Nenhuma aprovação humana ou física foi concedida; os estados históricos abaixo permanecem nas versões indicadas.
+
+| Diretriz | Evidência PF-36 | Estado técnico | Pendência |
+|---|---|---|---|
+| IV-11 vida rural | Reserva de compras, chegada no prazo, retirada parcial, cotação e vencimento de encomendas | Testado localmente no modelo e na UI | Fluxo integrado, resultado CI e playtest |
+| IV-12 experiência e IV-21 referência Stardew | Informações de estoque/entrega e callbacks verificados; retirada continua na caixa do portão | Não verificado na avaliação qualitativa | Capturas, clareza, conforto e diversão exigem avaliação |
+| IV-13 Android paisagem | Harness de captura em 640×360 e 780×360 integrado ao workflow | Implementado; evidência produzida a conferir no snapshot | S23, toque real, áudio e desempenho físico |
+| IV-14 engenharia | 98 verificações de modelo e 38 de UI verdes; negativos isolados; regressão M04 e suites direcionadas | Testado localmente | Confirmar CI/artefatos do commit associado |
+| IV-17 continuidade | Datas, caixas legadas, schema 3, checkpoint e documentos preservados | Testado e documentado | Conferir HEAD remoto antes de retomar |
+| IV-05/06/07/20 arte, escala e personagens | Nenhum asset novo ou alterado, zero gasto PixelLab | N/A para alteração nesta rodada | Pendências visuais anteriores mantidas |
+
+As demais diretrizes não tiveram alteração específica pela PF-36; esta rodada não promove nem encerra suas pendências. Não foi atribuída nota ou equivalência artística por testes automáticos.
+
+## Histórico M17 | CP-67
 
 Estados: não iniciado / em andamento / implementado / testado / aprovado. **Nenhum item está "aprovado"**: não houve revisão artística humana, playtest independente nem teste físico no Galaxy S23. "Testado" = teste automatizado local e/ou CI, não aprovação.
 

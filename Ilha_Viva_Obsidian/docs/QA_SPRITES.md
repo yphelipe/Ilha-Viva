@@ -1,5 +1,7 @@
 # QA | Laboratório de sprites 02
 
+> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 [[INICIO]] | [[PROTAGONISTA]] | [[ARQUITETURA_QA]]
 
@@ -121,3 +123,9 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 - Automático: 0 violações de alcance de pé; marcha, contato com o chão, continuidade (IoU ≥ 0,65), pivô vertical estável e cadência ≤ 8,5 Hz em `gait_tests.gd`.
 - Visual: capturas e vídeos por espécie no CI; comparação aprovado × rig em `qa/m05/evidencias`.
 - Pendente: cardeal, vistas S/N de comer e dormir, filhotes dedicados, revisão artística e Android.
+
+## PF-36 | Evidência de interface, 05/12/2026
+
+Nenhum sprite ou asset final foi criado/alterado. O harness `godot/scripts/qa_pedidos.gd` foi integrado ao CI para cinco capturas da cena em 640×360 e cinco em 780×360: loja/reserva, pedidos, caixa, retirada parcial e encomenda. São estados controlados de QA; não constituem playtest livre nem prova visual de pagamento. O cenário final mostra cotação e bloqueio; suites verificam a transação.
+
+Confirmar produção das imagens, dimensões, textos longos, rolagem e leitura no tamanho do jogo antes de classificar acabamento. Estado da evidência em [[checkpoints/CP-2026-12-05-PF36]]. IV-21 qualitativo, S23, áudio físico e aprovação humana permanecem separados dos testes automatizados.

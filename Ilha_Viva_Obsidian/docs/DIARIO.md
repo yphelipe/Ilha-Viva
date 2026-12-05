@@ -1,5 +1,7 @@
 # Diário de desenvolvimento
 
+> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
 > **Vigência 27/11/2026 | CP-2026-11-27-01:** região continental fictícia dos EUA, piloto Apalaches, expansão por ecorregiões; Madagascar/Amazônia são históricos. Mundo autônomo e ciência integrada, protagonista preservado. M48-A parcial: célula de solo experimental implementada; novo HTML ainda não existe. Retomar por [[CHECKPOINT_CONTINUIDADE]] e [[AMBIENTACAO_EUA]]. As notas anteriores conflitantes são histórico.
@@ -339,3 +341,7 @@ Sessão retomada sem repetir trabalho. Fazendeiro como padrão (tecidos PixelLab
 
 ## 2026-12-01 | M08
 Lote 2 usado com validação de técnica antes da produção: ferramentas por animação v3 (24), terreno por tileset + composição Wang offline, vegetação por pixen, estados de construção por edição do exterior original (1 geração cada, forma preservada). A cena ficou irreconhecível para melhor: chão orgânico, árvores por estação, casa e celeiro envelhecidos, anexos reformados. Moradores com IA de utilidade, conhecimento situado e diálogos que só falam do que sabem; menu principal sobre o vale; áudio provisório procedural. Aprendizados: o saldo da API atualiza com atraso (conciliar depois do job); lado menor que 32 exige imagem quadrada; pasto por tileset não serviu; casa/celeiro são fatias de 3 px (compor antes de editar).
+
+## 05/12/2026 | PF-36
+
+Retomada confirmou CI PF-33/34/35 e publicou correções de compra, reserva, entrega, retirada parcial e encomendas em `fe0e41b`, seguidas do ajuste de enquadramento QA `7b6005b`. Foram executados testes de modelo/UI, negativos isolados e regressão M04; a falha inicial da fixture de pecuária foi explicada pelo dia de espera extra e corrigida sem mexer na fisiologia. Nenhum crédito PixelLab gasto. Resultado de integração, APK, capturas e limites ficam concentrados em [[checkpoints/CP-2026-12-05-PF36]], para evitar registros divergentes.

@@ -1,5 +1,7 @@
 # Roteiro mestre | Ilha Viva em Godot
 
+> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+
 **Vigência CP-37 | Godot M05 implementado; CI do M04 verde (run 46661034918).** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável. M05: marcha sem deslizamento (rig procedural com IK, fase por distância, vistas E/W/S/N, 6 espécies), ecologia sustentável (biomassa zero em ~701 dias explicada e corrigida; fenologia, decomposição, mastro, frutos, sementes, regeneração, capacidade de suporte, fronteiras ecológicas separadas de manejo), 65 sprites procedurais de cenário, lanternas e sombras. Relatório [[GODOT_M05_RELATORIO]]. Arte e cardeal sem revisão humana; Android físico pendente.
 **Vigência CP-36 | Godot M04 implementado e validado localmente.** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável de regressão. M04: relógio global, calendário, estações, dia/noite, clima determinístico, solo/flora/horta/inventário com paridade exata ao Campo 20, água no tick diário, fauna ligada aos estoques, saves versionados, correção medida da piscada. Relatório [[GODOT_M04_RELATORIO]]. CI/push bloqueados nesta sessão (403); testes, capturas, vídeo e APK gerados localmente com `tools/m04_local_pipeline.sh`. Android físico e avaliação visual pendentes. Vale do Amieiro, Apalaches fictícios. Não reiniciar o projeto.
 
@@ -79,3 +81,9 @@ Próximos (ordem): (1) validar o boot no S23 (logcat e `boot_log.txt`); (2) port
 Partiu do CP-67 (2f61fb8). Feito: oclusão/fatias Y-sort + fade + varredura CI; interiores com paredes de corte PixelLab; corredores porta→trilha; margens do rio PixelLab; costuras de piso e várzea sem placa chapada. Aberto: depósito/celeiro, entulho/cercas, ponte (teste de travessia), árvores/flores, padronização global, produção PixelLab intensiva, HUD, autonomia regional/IV-19, vídeos e inventário M18, APK/CI final. Ver checkpoint.
 
 Lote 3 (41a62f4→): CI corrigido (smoke_m04), HUD em bloco único, fade de porta, recolor do personagem sem ruído (IV-20), família de arbustos PixelLab + banco, vídeo real de portas/interiores (presos=0), inventário e orçamento M18. Pendências: refino de personagens/animais por PixelLab, clima/iluminação/estações, folha de porta animada, redesenho de inventário/menus/controles Android, mundo vivo (feira, autonomia regional, consequências ambientais), S23 e aprovação humana. Ver CHECKPOINT_CONTINUIDADE.md (CP-68 itens 12–17).
+
+## M18 | PF-36, compras e entregas, 05/12/2026
+
+Gameplay publicado em `fe0e41b`, complemento de enquadramento de captura em `7b6005b`. Reserva, chegada, retirada parcial, cotações e callbacks foram integrados sem reiniciar saves ou alterar arte. Modelo e UI têm testes positivos e negativos; a regressão M04 passou localmente. A confirmação de CI/artefatos e o gate visual estão registrados em [[checkpoints/CP-2026-12-05-PF36]].
+
+Próximo passo: confirmar a integração e examinar o ciclo rural completo em cena; manter S23 e revisão humana como gates independentes. As missões antigas desta página são histórico, não ordem para repetir sistemas já implementados.

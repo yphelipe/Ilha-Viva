@@ -1,4 +1,14 @@
-# Estado oficial | base histórica v0.47 e transição continental
+# Estado atual | Ilha Viva
+
+## Vigência PF-36 | 05/12/2026
+
+Retomar `claude/chatgpt-m18-continuidade`: gameplay publicado em `fe0e41beae00e64145f800843eb50c37306db1c2`, enquadramento adicional de QA em `7b6005b00a289a316f87a09911d85f761bbb1bdd`. Godot 4.6.3 permanece principal; Campo 20 é oráculo. PF-36 corrige reserva de compras, prazo de entrega, retirada parcial e cotação das encomendas; 98 verificações de modelo e 38 de UI passaram localmente, além da regressão M04.
+
+O estado atualizado de CI, APK, capturas, testes e pendências está em [CP-2026-12-05-PF36](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-05-PF36.md). PF-33/34/35 tiveram CI confirmado. Sem teste físico no S23 ou aprovação artística nova; zero consumo PixelLab nesta rodada. Conferir HEAD remoto antes de continuar e preservar o trabalho do Claude.
+
+## Registros históricos preservados
+
+As vigências e limitações abaixo descrevem suas respectivas datas; a retomada atual é a PF-36 acima.
 
 **Vigência CP-37 | Godot M05 implementado; CI do M04 verde (run 46661034918).** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável. M05: marcha sem deslizamento (rig procedural com IK, fase por distância, vistas E/W/S/N, 6 espécies), ecologia sustentável (biomassa zero em ~701 dias explicada e corrigida; fenologia, decomposição, mastro, frutos, sementes, regeneração, capacidade de suporte, fronteiras ecológicas separadas de manejo), 65 sprites procedurais de cenário, lanternas e sombras. Relatório [[GODOT_M05_RELATORIO]]. Arte e cardeal sem revisão humana; Android físico pendente.
 

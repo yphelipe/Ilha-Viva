@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-05",
+  "source_commit": "fe0e41beae00e64145f800843eb50c37306db1c2",
+  "qa_commit": "7b6005b00a289a316f87a09911d85f761bbb1bdd",
+  "baseline_commit": "13b5eb0d160ac92bbc37d1ad78915a9e5e71f7e4",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "engine_zip_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+  "environment": "Linux headless; local source assets imported; 20 data JSON extracted from verified PF-35 APK because Chromium download blocked403",
+  "fixtures_apk_sha256": "42f0650440940a3b39850bd6dab435148f9372b25b658e52202891074dece667",
+  "positive": {
+    "orders": {
+      "checks": 98,
+      "failures": 0
+    },
+    "ui": {
+      "checks": 38,
+      "failures": 0
+    },
+    "suites_passed": [
+      "campaign",
+      "progress",
+      "chocar",
+      "pecuaria",
+      "encomendas",
+      "servicos",
+      "social",
+      "feira",
+      "fauna_regional",
+      "M04/run_tests"
+    ]
+  },
+  "negative": {
+    "orders": {
+      "checks": 86,
+      "failed_assertions": 34,
+      "code": "baseline snapshot"
+    },
+    "ui": {
+      "checks": 38,
+      "failed_assertions": 26,
+      "code": "baseline menu with current simulation modules"
+    },
+    "warning": "failed assertions are not a count of independent defects"
+  },
+  "regression": [
+    {
+      "suite": "servicos",
+      "exit": 0,
+      "marker": "M08_SERVICOS_OK",
+      "marker_found": true,
+      "seconds": 0.82,
+      "errors": []
+    },
+    {
+      "suite": "social",
+      "exit": 0,
+      "marker": "M10_SOCIAL_OK",
+      "marker_found": true,
+      "seconds": 0.47,
+      "errors": []
+    },
+    {
+      "suite": "feira",
+      "exit": 0,
+      "marker": "M18_FEIRA_OK",
+      "marker_found": true,
+      "seconds": 0.57,
+      "errors": []
+    },
+    {
+      "suite": "fauna_regional",
+      "exit": 0,
+      "marker": "M15_FAUNA_REGIONAL_OK",
+      "marker_found": true,
+      "seconds": 0.92,
+      "errors": []
+    },
+    {
+      "suite": "run",
+      "exit": 0,
+      "marker": "M04_TESTS_OK",
+      "marker_found": true,
+      "seconds": 189.87,
+      "errors": []
+    }
+  ],
+  "ci_runs": [
+    47583866601,
+    47584218143
+  ],
+  "ci_status_at_recording": "in_progress; final CI evidence tracked in checkpoint",
+  "physical_s23_test": false,
+  "human_art_approval": false,
+  "pixellab_credits_spent": 0,
+  "log_sha256": {
+    "campaign.log": "883e06682a2871c629b5d849292b754dbdb3be05473432af03dad534c8b2b123",
+    "chocar.log": "30a624e9a0b3d483a893c4b30c0d223dbe6848194361ecba75b58168311abec9",
+    "encomendas-current.log": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3",
+    "encomendas-repro-current.log": "3e070b0c1662ea61e56b8aadf783e4b36f3c36e70d55392e416d4f1dc0deec9f",
+    "encomendas-repro-pf35.log": "50e82bc36b5ce342e691e029717fa7beef590ceac6a38a395078c5a987a77372",
+    "fauna_regional-integration.log": "8fc93b6de3b5431d3dbd96a3cb886fa558c141ee4bf47440ebc4cace5a43c516",
+    "feira-integration.log": "270fc0bc9193e452b4be6e0360d013bcbd8b0e32b3d967f0060ab9b9225ba32a",
+    "pecuaria.log": "54088a60b572edd64efb1140b4109cc4018515b85fd8c3abfcff58c46572cbfb",
+    "pedidos-baseline.log": "23e106b4c04fe052570a806432ff05952c993c94ee2de8a282fe1cff66f4a3ad",
+    "pedidos-current.log": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a",
+    "pedidos-ui-current.log": "6bae9ffefdb2434aab654cd29f8bfc9377c80497b607d4ed904b448c4831870a",
+    "pedidos-ui-pf35.log": "970adcbf1cd4e15cc2125a8b851f64b2bde01562ec3a9c3ea453e62e5c513029",
+    "progress.log": "64a7d2c84e46a6e8f4902b492f8e7471b6c661ccc251f8c8751431ca3cfc49b0",
+    "qa-harness-parse.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "run-integration.log": "e96a8621044688f6748d92aa4ecf06a8b7684f0b09a2ba965111b8659ecd94be",
+    "servicos-integration.log": "13f3e8ab3c097bf90881b7c70f5bdb1b206b7562a60cb54be059463de29f027a",
+    "social-integration.log": "4aa0b6a0b229a3af8fd0922b7dd18ebc176621fe5177d37b652ce542a2246216"
+  }
+}

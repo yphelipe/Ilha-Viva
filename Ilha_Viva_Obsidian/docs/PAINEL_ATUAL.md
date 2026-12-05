@@ -1,4 +1,14 @@
-# Painel de produção vigente | CP-68 CONSOLIDADO COM PENDÊNCIAS (M18 lote 3) — autoavaliação, não é aprovação artística nem teste físico
+# Painel de produção | Ilha Viva
+
+## Vigência PF-36 | 05/12/2026
+
+[[checkpoints/CP-2026-12-05-PF36]] concentra o estado verificável: gameplay `fe0e41b`, complemento de captura `7b6005b`, branch `claude/chatgpt-m18-continuidade`. A rodada entregou reserva real de compras, entrega no prazo, retirada parcial e consistência de cotações/callbacks na loja e na aldeia. Modelo: 98 verificações locais sem falhas; UI: 38 sem falhas; regressão M04 aprovada localmente.
+
+CI/artefatos novos e inspeção das capturas devem ser conferidos no snapshot. IV-21 permanece **não verificado** na avaliação qualitativa; S23 e revisão artística humana pendentes. Nenhuma nota ou porcentagem foi recalculada nesta rodada. Zero gasto PixelLab; o saldo registrado mais recente é 1.437, sem consulta atual à API.
+
+## Histórico CP-68 e anteriores
+
+As notas, saldos e percentuais abaixo foram registrados nas versões indicadas e não constituem uma medição atual nem aprovação de lançamento.
 
 Pesos e metodologia IGUAIS aos de CP-61 a CP-66 (comparável): nota 0–100 × peso fixo (soma 100). Notas só sobem com evidência. **Correção:** o CP-67 não tinha atualizado este painel (ficou em CP-66); abaixo o histórico completo CP-66 → CP-67 → CP-68 parcial.
 

@@ -1,5 +1,7 @@
 # Roadmap e gates de produção
 
+> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
 > **Vigência 27/11/2026 | CP-2026-11-27-01:** região continental fictícia dos EUA, piloto Apalaches, expansão por ecorregiões; Madagascar/Amazônia são históricos. Mundo autônomo e ciência integrada, protagonista preservado. M48-A parcial: célula de solo experimental implementada; novo HTML ainda não existe. Retomar por [[CHECKPOINT_CONTINUIDADE]] e [[AMBIENTACAO_EUA]]. As notas anteriores conflitantes são histórico.
@@ -295,3 +297,12 @@ Próximo, M05: fenologia, decomposição detalhada, frutos e mastro, rebanho com
 ## CP-37 | Godot M05 concluído localmente
 Feito: marcha sem deslizamento (testada), rig procedural de 6 espécies, ecologia sustentável com matriz plurianual, arte e cenário em camadas, lanternas e sombras. Pendente: CI do M05, revisão humana de arte, S23.
 Próximo, M06: fisiologia e ciclos vitais, cardeal e vistas S/N faltantes, economia de ração, interiores e NPCs, TileMapLayer e chunks.
+
+## PF-36 | Continuidade de execução, 05/12/2026
+
+Implementados e testados localmente o ciclo de compras/reservas/retirada, o prazo de chegada e a consistência da loja e das encomendas. Isso não encerra M18, o gate visual ou o lançamento. Consultar [[checkpoints/CP-2026-12-05-PF36]] antes de retomar.
+
+1. Confirmar CI, APK/hash e as capturas do commit PF-36 efetivamente validado.
+2. Avaliar o fluxo integrado e a legibilidade nas duas larguras de paisagem; realizar playtest no S23 quando disponível.
+3. Preservar e tratar as pendências cumulativas de oclusão, arquitetura, personagens/fauna, interface e autonomia regional.
+4. Produzir arte somente pelos gates PixelLab vigentes, após conciliação; não ampliar mapa para substituir a consolidação da base.

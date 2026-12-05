@@ -1,5 +1,7 @@
 # Registro de decisões
 
+> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
 > **Vigência 27/11/2026 | CP-2026-11-27-01:** região continental fictícia dos EUA, piloto Apalaches, expansão por ecorregiões; Madagascar/Amazônia são históricos. Mundo autônomo e ciência integrada, protagonista preservado. M48-A parcial: célula de solo experimental implementada; novo HTML ainda não existe. Retomar por [[CHECKPOINT_CONTINUIDADE]] e [[AMBIENTACAO_EUA]]. As notas anteriores conflitantes são histórico.
@@ -165,3 +167,13 @@ Usuário aprovou mapa gigante e muitos animais, permitindo espécies de outras r
 
 ## CP-50 | Manejo não letal
 Usuário definiu afastamento de animais e proteção da propriedade em vez de combate; moradores poderão ensinar dicas. Elenco, família e quantidade inicial permanecem abertos. Ver [[CONVIVENCIA_FAUNA_SEM_COMBATE]].
+
+## PF-36 | Decisões de implementação, 05/12/2026
+
+- Continuidade na branch `claude/chatgpt-m18-continuidade` durante a indisponibilidade do Claude, com código incremental, testes e documentação sincronizados; nenhuma reinicialização ou merge em main.
+- Reserva de compras é calculada sobre inventário, trânsito e caixa. Coleta/colheita posteriores continuam possíveis; retirada parcial conserva o restante em vez de descartá-lo.
+- `due_day` representa o dia que começa na virada. Datas legadas são preservadas; a fixture de pecuária observa 20 dias completos após a chegada real.
+- Consulta de compra e cotação de encomenda compartilham as regras da transação. Mudança de preço ou de pedido durante menu aberto exige conferir a informação atual antes do novo toque.
+- Preços, envelhecimento da caixa, schema e arte foram preservados. Não promover aprovação IV-21 a partir de testes automáticos.
+
+Contexto, causas e provas: [[checkpoints/CP-2026-12-05-PF36]].

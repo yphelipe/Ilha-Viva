@@ -1,0 +1,249 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: consultas compartilhadas de compras e massa disponíveis
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] helpers_and_purity (res://scripts/tests/pedidos_tests.gd:51)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:283)
+ERROR: FALHA: compra fracionária recusada: galinha
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:78)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: fração recusada sem débito/estoque/pedido: galinha
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:79)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: compra fracionária recusada: galo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:78)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: fração recusada sem débito/estoque/pedido: galo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:79)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: compra fracionária recusada: vaca
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:78)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: fração recusada sem débito/estoque/pedido: vaca
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:79)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: compra fracionária recusada: muda_alface
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:78)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: fração recusada sem débito/estoque/pedido: muda_alface
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:79)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: quantidade inválida recusada: nan
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:83)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: quantidade inválida não altera estado: nan
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:84)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: quantidade do pedido respeita limite de uma vaca mesmo havendo estoque
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:95)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: vaca não ocupa mochila ou depósito cheio
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:98)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: API direta conta galinhas vivas mais pedido, mesmo sem contagem fornecida
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:111)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: galo não ocupa armazenamento cheio
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] quantities_and_animals (res://scripts/tests/pedidos_tests.gd:125)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:284)
+ERROR: FALHA: pedidos sucessivos não excedem capacidade conjunta
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] reservations_and_cancellation (res://scripts/tests/pedidos_tests.gd:134)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:285)
+ERROR: FALHA: reserva insuficiente não debita nem consome estoque
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] reservations_and_cancellation (res://scripts/tests/pedidos_tests.gd:135)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:285)
+ERROR: FALHA: não aceita fração acima da capacidade comprometida
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] reservations_and_cancellation (res://scripts/tests/pedidos_tests.gd:139)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:285)
+ERROR: FALHA: pedido sem espaço não altera estado
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] reservations_and_cancellation (res://scripts/tests/pedidos_tests.gd:140)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:285)
+ERROR: FALHA: caixa aguardando retirada também compromete espaço
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] reservations_and_cancellation (res://scripts/tests/pedidos_tests.gd:161)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:285)
+ERROR: FALHA: bloqueio por caixa cheia não altera estado
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] unchanged (res://scripts/tests/pedidos_tests.gd:42)
+       [2] reservations_and_cancellation (res://scripts/tests/pedidos_tests.gd:162)
+       [3] _init (res://scripts/tests/pedidos_tests.gd:285)
+ERROR: FALHA: estado reservado legado também compromete a capacidade
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] reservations_and_cancellation (res://scripts/tests/pedidos_tests.gd:169)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:285)
+ERROR: FALHA: retirada aproveita os 10 kg livres sem exigir lote inteiro
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] partial_pickup (res://scripts/tests/pedidos_tests.gd:180)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:286)
+ERROR: FALHA: metade restante permanece na caixa
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] partial_pickup (res://scripts/tests/pedidos_tests.gd:181)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:286)
+ERROR: FALHA: retirada parcial aproveita exatamente a capacidade disponível
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] partial_pickup (res://scripts/tests/pedidos_tests.gd:185)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:286)
+ERROR: FALHA: retirada parcial de bandejas mantém unidades inteiras
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] partial_pickup (res://scripts/tests/pedidos_tests.gd:198)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:286)
+ERROR: FALHA: duas bandejas inteiras permanecem na caixa
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] partial_pickup (res://scripts/tests/pedidos_tests.gd:199)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:286)
+ERROR: FALHA: caixa usa 1 kg por litro de leite, como o inventário
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] partial_pickup (res://scripts/tests/pedidos_tests.gd:213)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:286)
+ERROR: FALHA: retirada de produto não usa fator genérico 0,5
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] partial_pickup (res://scripts/tests/pedidos_tests.gd:214)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:286)
+ERROR: FALHA: carga e animal chegam na primeira meia-noite prometida
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] clock_and_save (res://scripts/tests/pedidos_tests.gd:237)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:287)
+ERROR: FALHA: carga e animal chegam na primeira meia-noite prometida
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] clock_and_save (res://scripts/tests/pedidos_tests.gd:237)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:287)
+ERROR: FALHA: matéria comprada entra uma única vez na chegada da caixa
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] clock_and_save (res://scripts/tests/pedidos_tests.gd:240)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:287)
+ERROR: FALHA: retirada parcial integrada ao WorldSim
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] clock_and_save (res://scripts/tests/pedidos_tests.gd:248)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:287)
+ERROR: FALHA: entrega futura chega exatamente na data preservada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/pedidos_tests.gd:18)
+       [1] clock_and_save (res://scripts/tests/pedidos_tests.gd:279)
+       [2] _init (res://scripts/tests/pedidos_tests.gd:287)
+PF36_PEDIDOS {"checks":86,"failures":34,"notes":{"delivery_due_day":101,"first_midnight_minutes":1050.0}}
+  - consultas compartilhadas de compras e massa disponíveis
+  - compra fracionária recusada: galinha
+  - fração recusada sem débito/estoque/pedido: galinha
+  - compra fracionária recusada: galo
+  - fração recusada sem débito/estoque/pedido: galo
+  - compra fracionária recusada: vaca
+  - fração recusada sem débito/estoque/pedido: vaca
+  - compra fracionária recusada: muda_alface
+  - fração recusada sem débito/estoque/pedido: muda_alface
+  - quantidade inválida recusada: nan
+  - quantidade inválida não altera estado: nan
+  - quantidade do pedido respeita limite de uma vaca mesmo havendo estoque
+  - vaca não ocupa mochila ou depósito cheio
+  - API direta conta galinhas vivas mais pedido, mesmo sem contagem fornecida
+  - galo não ocupa armazenamento cheio
+  - pedidos sucessivos não excedem capacidade conjunta
+  - reserva insuficiente não debita nem consome estoque
+  - não aceita fração acima da capacidade comprometida
+  - pedido sem espaço não altera estado
+  - caixa aguardando retirada também compromete espaço
+  - bloqueio por caixa cheia não altera estado
+  - estado reservado legado também compromete a capacidade
+  - retirada aproveita os 10 kg livres sem exigir lote inteiro
+  - metade restante permanece na caixa
+  - retirada parcial aproveita exatamente a capacidade disponível
+  - retirada parcial de bandejas mantém unidades inteiras
+  - duas bandejas inteiras permanecem na caixa
+  - caixa usa 1 kg por litro de leite, como o inventário
+  - retirada de produto não usa fator genérico 0,5
+  - carga e animal chegam na primeira meia-noite prometida
+  - carga e animal chegam na primeira meia-noite prometida
+  - matéria comprada entra uma única vez na chegada da caixa
+  - retirada parcial integrada ao WorldSim
+  - entrega futura chega exatamente na data preservada
