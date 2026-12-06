@@ -1,0 +1,13 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "source_tree": "f64f8ceb510095be62539a2ba01f479da1571cd2",
+  "local_equivalent_commit": "3f7801705a56d57ad2b98e115ca649bbb57eae11",
+  "parent_commit": "e02a72f8ca214b8e29f44cdf82debae0d1521849",
+  "parent_tree": "5f764f49df76aad6b0ba3418ca45764eda66c571",
+  "branch": "claude/chatgpt-m18-continuidade",
+  "source_tree_identical": true,
+  "publication_method": "GitHub connector tree, commit and ref update with expected parent; public fetch and tree verification",
+  "diagnostic_run": 47680466540,
+  "native_run": 47680466493,
+  "artifacts_status": "pending final audit"
+}

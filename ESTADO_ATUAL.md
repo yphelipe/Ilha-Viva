@@ -1,6 +1,17 @@
 # Estado atual | Ilha Viva
 
-## Vigência PF-39 | 06/12/2026
+## Vigência PF-40 | 06/12/2026
+
+**TESTADO_LOCALMENTE_CI_PENDENTE.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3, marco M18-PF40. Fonte publicada `c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38`, sobre o fechamento PF39 `e02a72f8`. O [CP-2026-12-06-PF40](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF40.md) reúne as quatro correções, árvore da fonte, contrastes e limites; o [índice QA PF40](qa/m18/pf40/README.md) aponta para os logs e comandos.
+
+PF39.V1/V2 estão implementadas e testadas localmente: o roteiro usa o botão real de velocidade e o HUD trata resíduos numéricos na fronteira do minuto sem mudar a simulação. A carga dos moradores agora alinha relógio e apresentação ao save, sem reaplicar tempo anterior. O QA de fachadas passa a rejeitar defeitos, evidência vazia/inválida e falhas de escrita, restaurando os estados registrados. Schema de save preservado.
+
+<!-- PF40_CI_PENDENTE -->
+**CI, capturas, projeto e APK PF40 ainda não aprovados.** O último APK tecnicamente verificado continua sendo o [PF39 da fonte 5eb1aa10](https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10), que não contém estas correções.
+
+**Próxima ação:** fechar o CI PF40 e conferir os artefatos da fonte publicada; depois, percurso completo dos moradores e reprodução da oclusão com copas. Paridade coletiva/predação (PF39.L1), população ampliada/desempenho/S23 (PF39.L2), marcha do cardeal e revisão humana continuam abertas. IV-21 permanece **Não verificado**. Zero gasto PixelLab; preservar Campo 20, escala, artes e trabalho original do Claude.
+
+## Registro histórico PF-39 | 06/12/2026
 
 **VALIDADO_TECNICAMENTE_COM_PENDENCIAS.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3, marco M18-PF39. Fonte PF39 publicada: `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`; base publicada `23f6ac57`. O relógio dos animais, moradores e visitantes agora usa minutos de jogo, com subpassos, preservação do restante fracionário e fase da passada por distância. O modelo dos moradores avança em ticks de dois minutos. PF-38.L1 está corrigida nos casos exercitados.
 

@@ -97,3 +97,14 @@ Evidência e fontes: `Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-05-PF37.md`
 
 Fontes e provas: `godot/scripts/qa_husbandry.gd`, `godot/scripts/tests/husbandry_tests.gd`, `godot/scripts/tests/animal_route_tests.gd`, `qa/m18/pf38/` e `Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF38.md`. Não promover dados de Linux/CI a aprovação humana, S23 ou calibração biológica.
 
+## Aprendizados PF-40 (carga, HUD e contrato de QA)
+
+- Ao carregar um mundo, reconciliar os relógios e a apresentação de runtime com o estado efetivamente decodificado. Testar save anterior, futuro, novo jogo e carga inválida pelo callback real; comparar o modelo imediatamente após a carga e depois do primeiro intervalo novo. Não reaplicar tempo da sessão anterior nem inventar frações que o schema não grava. Preservar os chamadores de reset usados por cinemáticas.
+- Tratar resíduos de ponto flutuante do relógio exibido somente na apresentação quando a simulação já está dentro da tolerância. Usar margem absoluta explícita, testar fração real, fronteiras de hora e meia-noite, e comparar estado/calendário antes e depois. Não mudar o calendário compartilhado apenas para corrigir uma string do HUD.
+- Selecionar velocidade pelas mesmas ações da UI usadas no jogo; conferir taxa, texto do botão e relógio visível na cena capturada. Manter negativo que conserve a taxa física e reproduza só o rótulo obsoleto, para provar que o critério detecta o defeito visual.
+- Exigir que o retorno do QA rejeite defeitos, seleção vazia, imagem ausente, máscara vazia e falha de escrita. Exercitar negativo conhecido e restauração dos campos dirigidos, inclusive sala e eventos de porta. Distinguir o retorno da função dos filtros externos já existentes no CI; não atribuir ao pipeline uma aprovação que suas próprias regras impediam.
+- Identificar imagens sintéticas usadas para testar um critério. Reservar `rendered=true` à aquisição válida de viewport. Registrar que o ensaio arquitetônico oculta outros atores e cobre fachadas; não estender seus resultados a árvores, múltiplas copas ou aprovação artística.
+- Ao recuperar recursos de APK para diagnóstico, fixar seu hash, impedir cópia de código/bytecode e preservar os arquivos rastreados. Comparar o alvo importado antes de reutilizar metadados, mantendo os UIDs e parâmetros do checkout. Executar importação limpa no pipeline nativo e arquivar separadamente evidência gráfica e controles sintéticos.
+
+Procedimentos exercitados na fonte `c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38`; comandos, baselines, negativos e limites em `qa/m18/pf40/` e `Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF40.md`. Conferir o estado de CI e aprovação no checkpoint, sem inferi-lo da presença deste procedimento.
+

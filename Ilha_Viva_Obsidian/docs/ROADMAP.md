@@ -1,8 +1,25 @@
 # Roadmap e gates de produção
 
-> **Leitura vigente: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Detalhes em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Detalhes em [[checkpoints/CP-2026-12-06-PF40]].
 
-## Ordem de continuidade PF-39
+## Ordem de continuidade PF-40
+
+| Ordem | Frente | Gate necessário |
+| --- | --- | --- |
+| 1 | PF40.CI | Conferir CI nativo/diagnóstico, capturas nas duas larguras, oclusão de fachadas real, projeto, APK, hashes, fonte e manifesto. |
+| Implementada localmente | PF39.V1/V2 | Rótulo da fixture e formatação do minuto corrigidos; falta confirmação gráfica PF40. |
+| Implementada localmente | Carga dos moradores e contrato do QA | Baselines e negativos preservados; resultados e limites no snapshot, sem aprovação visual implícita. |
+| 2 | Percurso completo e copas | Morador atravessando portas, trabalho, conversa, pausas e retorno após save; reprodução da queixa de oclusão com o cenário relevante. |
+| Em aberto | PF39.L1 | Paridade coletiva nas fronteiras de dia/atividade e predação observada versus LOD. |
+| Em aberto | PF39.L2 | População ampliada, renderização, estabilidade prolongada e desempenho no Galaxy S23. |
+| Cumulativa | Experiência e arte | Marcha do cardeal, revisão humana e demais gates históricos; IV-21 **Não verificado**. |
+
+<!-- PF40_CI_PENDENTE -->
+CI, capturas e APK PF40 ainda não aprovados. O último APK verificado é o PF39; não contém as correções locais desta revisão. Preservar Campo 20, saves, escala e artes. Zero gasto PixelLab e nenhum lote adicional de produção iniciado.
+
+> **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Detalhes em [[checkpoints/CP-2026-12-06-PF39]].
+
+## Ordem histórica de continuidade PF-39
 
 PF-38.L1 foi corrigida nos casos locais de relógio, movimento, passada e consumo: animais 47/0, NPC/visitante 43/0, cena 30/0 e primeiro dia 23/0, com negativo animal 47/22. Manejo PF38 31/0, modal 90/0, sono 5/0 e smoke passaram nesta revisão. A marcha passou no stdout local e teve seu log final persistido pelo CI.
 

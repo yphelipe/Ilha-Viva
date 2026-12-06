@@ -1,11 +1,22 @@
 ---
 tags: [ilha-viva, continuidade, checkpoint]
-checkpoint: CP-2026-12-06-PF39
+checkpoint: CP-2026-12-06-PF40
 status: ativo
 ---
-# Checkpoint mestre de continuidade | CP-2026-12-06-PF39
+# Checkpoint mestre de continuidade | CP-2026-12-06-PF40
 
-## Vigência PF-39 | 06/12/2026
+## Vigência PF-40 | 06/12/2026
+
+**TESTADO_LOCALMENTE_CI_PENDENTE.** Retomar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF40. Fonte publicada `c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38`, árvore `f64f8ceb510095be62539a2ba01f479da1571cd2`, equivalente ao commit local `3f7801705a56d57ad2b98e115ca649bbb57eae11`. Base de fechamento `e02a72f8ca214b8e29f44cdf82debae0d1521849`; produção PF39 previamente validada `5eb1aa10`.
+
+O snapshot [[checkpoints/CP-2026-12-06-PF40]] concentra o diagnóstico e a matriz. PF39.V1/V2 estão implementadas e testadas localmente. Carga, criação dos nós e novo jogo reconciliam o runtime dos moradores sem mudar o schema; o QA arquitetônico exige evidência válida e propaga falhas. O [índice QA](../../qa/m18/pf40/README.md) mantém os baselines e negativos separados dos passes.
+
+<!-- PF40_CI_PENDENTE -->
+**Fechamento remoto pendente:** conferir CI nativo/diagnóstico da fonte publicada, imagens em 640×360 e 780×360, JSON/log da oclusão real, projeto, APK ARM64, hashes e manifesto em paisagem. O snapshot identifica as execuções em verificação; registrar aprovação dos resultados e artefatos somente depois dessa conferência. O APK PF39 continua sendo a última entrega técnica verificada.
+
+Depois do CI, seguir para percurso completo dos moradores e reprodução da oclusão com copas, mantendo PF39.L1/L2, marcha do cardeal, S23 e aprovação humana abertos. As provas locais não representam playtest completo ou aprovação IV-21. Preservar Campo 20, saves, escala, artes e histórico; zero gasto PixelLab.
+
+## Retomada histórica PF-39 | 06/12/2026
 
 **VALIDADO_TECNICAMENTE_COM_PENDENCIAS.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF39; fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base publicada `23f6ac57`. [[checkpoints/CP-2026-12-06-PF39]] concentra a reprodução, decisões, provas e limites. O fechamento PF38 foi publicado em `afe805ff1dd276d0aa99b6a020d2a1ae21df8db8`, com a mesma árvore do commit local `ffc217577634f8d8e10e4f80cee179163c088c2e`. O APK PF39 da fonte `5eb1aa10` está tecnicamente verificado.
 

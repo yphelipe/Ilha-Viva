@@ -1,6 +1,17 @@
 # Diário de desenvolvimento
 
-> **Leitura vigente: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Registro central em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Registro central em [[checkpoints/CP-2026-12-06-PF40]].
+
+## 06/12/2026 | PF-40, recarga e evidência fiel ao estado
+
+A continuidade retomou o fechamento PF39 `e02a72f8` e publicou a fonte PF40 `c8a4e2fa`. PF39.V1/V2 foram implementadas e testadas localmente: sinal real do botão na cena temporal e tolerância apenas na formatação do relógio. O baseline do HUD passou de seis falhas em 86 verificações para zero; o negativo de rótulo antigo continuou reprovando.
+
+A carga dos moradores reproduziu reaplicação de 1.500 minutos sobre um save futuro. A reconciliação agora parte do instante salvo, conserva o modelo e reinicia a apresentação. Baseline 61/20, final 61/0 e negativo 61/18; cena dirigida com botões reais 56/0 e negativo 56/19. O QA arquitetônico reproduziu aprovação sem pontos e estado alterado; a matriz final passou 16 cenários/124 verificações, com oclusão conhecida, erros de escrita e restauração.
+
+<!-- PF40_CI_PENDENTE -->
+Essas são provas locais headless. CI, imagens, projeto e APK PF40 ainda pendentes, com último APK verificado na PF39. Próxima ação: fechar CI e artefatos; depois, percurso completo dos moradores, queixa de copas, paridade coletiva e desempenho. Nenhum mapa/arte novo, gasto PixelLab, aprovação humana ou teste físico S23 nesta etapa. Baselines, negativos e histórico PF39 foram preservados.
+
+> **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Registro central em [[checkpoints/CP-2026-12-06-PF39]].
 
 ## 06/12/2026 | PF-39, minutos de jogo nos atores autônomos
 

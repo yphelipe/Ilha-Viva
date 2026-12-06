@@ -1,6 +1,20 @@
 # Registro de decisões
 
-> **Leitura vigente: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Provas e limites em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Provas e limites em [[checkpoints/CP-2026-12-06-PF40]].
+
+## Decisões PF-40 | 06/12/2026
+
+| ID | Decisão implementada | Limite preservado |
+| --- | --- | --- |
+| PF40.1 / PF39.V2 | Tratar resíduo numérico com tolerância absoluta de `1e-7` minuto somente ao formatar o HUD. | Não mudar tempo, calendário, frações reais ou save para corrigir apresentação. |
+| PF40.2 / PF39.V1 | Selecionar a taxa da cena de prova pelo sinal do botão real e conferir rótulo/relógio. | A captura dirigida continua distinta do playtest livre. |
+| PF40.3 | Reconciliar relógio e apresentação dos moradores a partir do modelo carregado, também no início e no novo jogo. | Schema 3 preservado; não inventar frações ausentes nem reaplicar minutos salvos; `snap()` antigo das cinemáticas preservado. |
+| PF40.4 | Rejeitar defeitos, amostra vazia, evidência inválida e falha de escrita no QA arquitetônico; restaurar os campos registrados. | Manter o grep externo já existente, limiares e escopo de fachadas; controle sintético não comprova copas reais. |
+
+<!-- PF40_CI_PENDENTE -->
+PF39.V1/V2 estão implementadas e testadas localmente; a aprovação de CI, capturas e APK PF40 continua pendente. Próximo gate: fechar essa conferência, depois percurso completo, copas, paridade coletiva e desempenho. Nada nesta revisão autoriza lote de arte, aumento de mapa ou encerramento de IV-21/S23.
+
+> **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Provas e limites em [[checkpoints/CP-2026-12-06-PF39]].
 
 ## Decisões PF-39 | 06/12/2026
 

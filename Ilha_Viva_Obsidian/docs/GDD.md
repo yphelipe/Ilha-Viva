@@ -1,6 +1,19 @@
 # Game Design Document | Ilha Viva
 
-> **Leitura vigente: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Estado e provas em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado e provas em [[checkpoints/CP-2026-12-06-PF40]].
+
+## Contratos de apresentação e continuidade PF-40
+
+O relógio exibido trata resíduos de ponto flutuante na fronteira do minuto sem alterar o tempo do mundo, o calendário ou o save. A fixture temporal seleciona a velocidade pelo botão real, mantendo taxa e rótulo coerentes. PF39.V1/V2 estão implementadas e testadas localmente.
+
+Carregar uma partida conserva o modelo salvo dos moradores e inicia seu relógio de runtime naquele instante. Posição visual, presença e quadro inicial correspondem à atividade carregada; tempo já representado no save não é reaplicado. Novo jogo usa a mesma reconciliação, o schema permanece 3 e as cinemáticas conservam o contrato de `snap()` sem argumento.
+
+O QA de oclusão exige pontos válidos, persistência da evidência e ausência de defeitos, com os limiares anteriores. Seu recorte continua sendo fachadas isoladas; a composição de várias copas e a queixa visual histórica exigem prova própria.
+
+<!-- PF40_CI_PENDENTE -->
+As provas PF40 são locais. CI, capturas e APK ainda pendentes. A sequência é fechar esse gate, depois percurso completo dos moradores, copas, paridade coletiva e desempenho. Experiência IV-21, arte humana e S23 continuam **Não verificado**; preservar escala, ativos aprovados e ausência de combate do jogador.
+
+> **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Estado e provas em [[checkpoints/CP-2026-12-06-PF39]].
 
 ## Contrato temporal implementado na PF-39
 

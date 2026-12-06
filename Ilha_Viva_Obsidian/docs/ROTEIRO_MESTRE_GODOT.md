@@ -1,8 +1,19 @@
 # Roteiro mestre | Ilha Viva em Godot
 
-> **Leitura vigente: PF-39, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3, M18-PF39. Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS** em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-40, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado **TESTADO_LOCALMENTE_CI_PENDENTE** em [[checkpoints/CP-2026-12-06-PF40]].
 
-## Execução vigente PF-39 e próximo gate
+## Execução vigente PF-40 e próximo gate
+
+PF39.V1/V2 estão implementadas e testadas localmente. A fonte acrescenta reconciliação de runtime dos moradores na carga/início/novo jogo e reprovação de evidência vazia, inválida ou não persistida no QA de fachadas. Schema de save, limiares de oclusão e contratos temporais da PF39 foram preservados. Usar os [comandos e logs PF40](../../qa/m18/pf40/README.md), sem reapresentar passes históricos como execução da fonte atual.
+
+<!-- PF40_CI_PENDENTE -->
+**Gate imediato:** fechar os workflows da fonte publicada, conferir logs/saídas e as imagens temporais e de moradores em 640×360 e 780×360. A matriz sintética de oclusão prova o contrato; a captura real continua obrigatória, com zero defeitos e JSON/log arquivados. Conferir projeto, APK ARM64, hashes e paisagem exportada antes de registrar aprovação técnica PF40.
+
+Após esse fechamento, executar percurso completo dos moradores e localizar a queixa sob várias copas. Manter paridade coletiva/predação e desempenho com população ampliada como provas próprias, seguidas do aparelho físico. Nenhuma aprovação artística ou IV-21 foi produzida pelos testes locais.
+
+> **Leitura histórica: PF-39, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3, M18-PF39. Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS** em [[checkpoints/CP-2026-12-06-PF39]].
+
+## Execução histórica PF-39 e gate registrado
 
 O relógio autônomo passa por `world_time.gd`; animais, apresentação dos moradores e visitantes usam subpassos em minutos, preservando frações. Movimento varre o corpo por subpasso, passada acompanha distância e alimentação debita tempo/estoque reais. O modelo dos moradores usa ticks de dois minutos com resto; meia-noite foi exercitada. PF-38.L1 corrigida nos casos testados.
 

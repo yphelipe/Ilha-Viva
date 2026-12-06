@@ -1,9 +1,20 @@
 ---
 tags: [ilha-viva, indice]
-versao: "CP-2026-12-06-PF39"
+versao: "CP-2026-12-06-PF40"
 ---
 
-## Retomada vigente | PF-39, 06/12/2026
+## Retomada vigente | PF-40, 06/12/2026
+
+Começar por [[docs/checkpoints/CP-2026-12-06-PF40]] e [[docs/CHECKPOINT_CONTINUIDADE]]. **TESTADO_LOCALMENTE_CI_PENDENTE**, Godot 4.6.3, M18-PF40, branch `claude/chatgpt-m18-continuidade`, fonte publicada `c8a4e2fa`, base de fechamento `e02a72f8`.
+
+- [QA PF40](../qa/m18/pf40/README.md): relógio/rótulos, carga dos moradores e contrato de oclusão, com baselines e negativos.
+- [[docs/ROADMAP]]: fechar CI e artefatos; depois, percurso completo, copas, paridade e desempenho.
+- [[docs/checkpoints/CP-2026-12-06-PF39]]: último APK tecnicamente verificado e evidências anteriores preservadas.
+
+<!-- PF40_CI_PENDENTE -->
+PF39.V1/V2 já estão implementadas e testadas localmente. CI, capturas e APK PF40 continuam pendentes; aprovação humana, IV-21 e Galaxy S23 não foram inferidos dos testes. Não reiniciar o projeto nem tratar os artefatos PF39 como builds PF40.
+
+## Retomada histórica PF-39, 06/12/2026
 
 Começar por [[docs/checkpoints/CP-2026-12-06-PF39]] e [[docs/CHECKPOINT_CONTINUIDADE]]. **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, Godot 4.6.3, branch `claude/chatgpt-m18-continuidade`, M18-PF39. Fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base publicada `23f6ac57`. Animais, moradores e visitantes compartilham a conversão de tempo; movimento, passada e consumo acompanham os minutos de jogo nos casos testados.
 

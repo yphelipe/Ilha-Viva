@@ -2,7 +2,9 @@
 
 ## Estado da implementação
 
-**TESTADO_LOCALMENTE_CI_PENDENTE.** Continuação da fonte PF39
+**TESTADO_LOCALMENTE_CI_PENDENTE.** Fonte PF40 publicada: [`c8a4e2fa`](https://github.com/yphelipe/Ilha-Viva/commit/c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38),
+árvore idêntica ao commit local, conforme [registro de publicação](publication.json).
+Continuação da fonte PF39
 `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, sobre o fechamento publicado
 `e02a72f8ca214b8e29f44cdf82debae0d1521849`, na branch
 `claude/chatgpt-m18-continuidade`. Os resultados abaixo são locais no Godot
