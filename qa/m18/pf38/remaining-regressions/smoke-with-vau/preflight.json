@@ -1,0 +1,49 @@
+{
+  "status": "blocked_atlas_mismatch_before_extraction",
+  "wrapper_exit_code": 1,
+  "smoke_reexecuted": false,
+  "extraction_performed": false,
+  "existing_source_modified": false,
+  "apk": {
+    "path": "/workspace/scratch/7630c5cc7a67/runtime/pf37-3ff8d3c8.apk",
+    "bytes": 75974200,
+    "sha256": "726a03029196ae29cc1131d8625067993ac8d9c27d3855c2df0a83f95281d5da",
+    "source_commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719"
+  },
+  "resource": {
+    "zip_entry": "assets/design/vau_m18.json",
+    "bytes": 55174,
+    "sha256": "3c62e05dab3c94e598a27f98597cd8bf3ce63067fd869829b6d738abb9781424",
+    "atlas": "12b9b7f295c10da9",
+    "deep_count": 2,
+    "shallow_count": 2
+  },
+  "local_atlas": {
+    "path": "snapshot/godot/design/atlas_m17.json",
+    "sha256": "588611cb675271c5c805602792eb72553510fa77674c34d2e10819c88958aecb",
+    "hash_camadas": "8d7f282f7241e1da",
+    "regional_water_polygons": 2
+  },
+  "comparison": {
+    "atlas_equal": false,
+    "deep_count_compatible": true,
+    "overall_compatible": false
+  },
+  "condition_source": {
+    "path": "godot/scripts/vale.gd",
+    "sha256": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794",
+    "function": "_ready",
+    "condition": "start_reg >= 0, file exists, fd.atlas == Atlas.meta().hash_camadas and len(fd.deep) == len(data.river_polys) - start_reg"
+  },
+  "metadata_read_source": {
+    "path": "godot/scripts/sim/atlas.gd",
+    "sha256": "3a98c7a860e804f0c0da1aa91dd935dd45b37108379af6116377e0448810f440",
+    "method": "Atlas.meta() loads res://design/atlas_m17.json"
+  },
+  "count_derivation": "Layout._apply_atlas sets regional_water_start before appending each polygon in Atlas.meta().agua.",
+  "preflight_script": {
+    "path": "retry_smoke.py",
+    "sha256": "29092dffe2ff8ddcf134b2c080e9c724ee756efdcf230e6a801aa54a5dd5cb7b"
+  },
+  "decision": "Root required stopping without extraction, generation or another smoke run when the APK resource does not match the local atlas. Original smoke exit 52 and log are preserved."
+}

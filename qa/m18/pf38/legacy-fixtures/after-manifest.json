@@ -1,0 +1,72 @@
+{
+  "note": "Mesmos scripts/modelos do baseline congelado; somente três fixtures alteradas.",
+  "changed": [
+    "scripts/tests/campaign_tests.gd",
+    "scripts/tests/chocar_tests.gd",
+    "scripts/tests/longa_tests.gd"
+  ],
+  "files": {
+    "scripts/tests/chocar_tests.gd": "7a6c148deec51e74e7c1870cae5055a917274ab4a35a8fea6749a3e0ead2d6dd",
+    "scripts/tests/longa_tests.gd": "34a7ef3695a86826bad8c0847cdb5301b7c91081b01972797811b5edb4854e55",
+    "scripts/tests/campaign_tests.gd": "cad4b0db3d9003799e894b411ca7a10dc06818a9779a032e13ff17f217b8d243"
+  },
+  "runs": [
+    {
+      "name": "chocar",
+      "argv": [
+        "timeout",
+        "180s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/after-project",
+        "-s",
+        "res://scripts/tests/chocar_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/chocar-after-user",
+      "exit_code": 0,
+      "elapsed_seconds": 5.931,
+      "log": "chocar-after.log"
+    },
+    {
+      "name": "longa",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/after-project",
+        "-s",
+        "res://scripts/tests/longa_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/longa-after-user",
+      "exit_code": 1,
+      "elapsed_seconds": 76.561,
+      "log": "longa-after.log"
+    },
+    {
+      "name": "campaign",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/after-project",
+        "-s",
+        "res://scripts/tests/campaign_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-after-user",
+      "exit_code": 1,
+      "elapsed_seconds": 19.387,
+      "log": "campaign-after.log"
+    }
+  ]
+}

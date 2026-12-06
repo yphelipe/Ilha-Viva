@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "godot",
+    "--",
+    "--campaign",
+    "--manejo",
+    "--qa-no-images",
+    "--capture-dir=/workspace/scratch/7630c5cc7a67/qa-pf38/scene-final-timed/captures"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 9.892,
+  "sources": {
+    "godot/scripts/qa_husbandry.gd": "d67fe595ecadac393e673150668ed279d6a98b589ba0085b666ad97b4186d54a",
+    "godot/scripts/animal.gd": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420",
+    "godot/scripts/vale.gd": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794",
+    "godot/scripts/animal_route.gd": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8",
+    "godot/scripts/sim/poultry_care.gd": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+    "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810"
+  }
+}

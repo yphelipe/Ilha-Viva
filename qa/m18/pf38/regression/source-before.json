@@ -1,0 +1,8 @@
+{
+  "godot/scripts/sim/poultry_care.gd": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+  "godot/scripts/sim/fauna_eco.gd": "fb0eda0af6dee4beda6d26167cd07a80ca7db13804f6076d9b64391c9a680cd1",
+  "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+  "godot/scripts/animal.gd": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420",
+  "godot/scripts/vale.gd": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794",
+  "godot/scripts/animal_route.gd": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8"
+}

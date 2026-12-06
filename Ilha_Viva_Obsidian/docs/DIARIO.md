@@ -1,6 +1,21 @@
 # Diário de desenvolvimento
 
-> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-38, 06/12/2026.** Registro central em [[checkpoints/CP-2026-12-06-PF38]], fonte `23f6ac57`, Godot 4.6.3, M18-PF38.
+
+## 06/12/2026 | PF-38, manejo das aves e HUD
+
+A reprodução isolou a ave presa junto à entrega, o cocho desconectado da busca e o abrigo concedido sem posição interna. Foram integrados destinos canônicos, acesso específico ao galinheiro, rotas físicas e LOD por minutos, além da correção da refeição interrompida e da alimentação extra na virada. O HUD passou a acomodar texto e alertas sem cobrir a informação rural. Não houve geração de arte nem gasto PixelLab.
+
+Provas locais: manejo 133/0 contra 133/39 na variante negativa; rota 97/0; HUD 314/0; cena dirigida 31/0 sem imagens; 399 ovos em 400 dias com determinismo, save e C/N preservados. As asserções e os snapshots não representam defeitos distintos nem uma única execução final. Logs e limites estão no checkpoint.
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+Segue **PF-38.L1**, contrato 1× versus 10×/60×. Herói/câmera dirigidos, capturas Linux e testes de modelo não equivalem a playtest humano ou S23; arte e pendências históricas permanecem abertas. Nenhuma nota IV-21 foi elevada; as frentes afetadas continuam **Não verificado**.
+
+## Histórico preservado até PF-37
+
+> **Leitura histórica: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "--script",
+    "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-probe.gd"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-user",
+  "seconds": 0.6474993899973924,
+  "exit_code": 0
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "base_commit": "cd21c4b230e708315c996f307a91732fb880fe71",
+  "implementation_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "implementation_tree": "d685f723053a9efba762f92a89030582a938d04c",
+  "final_source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "final_source_tree": "ed1d4dd67cacbb42f1a81d9e0f31b204626db744",
+  "followup_changed_files": [
+    ".github/workflows/godot-native.yml",
+    "godot/scripts/tests/progress_tests.gd"
+  ],
+  "production_unchanged_between_implementation_and_final": true,
+  "diagnostic_run": {
+    "id": 47608720120,
+    "source_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+    "conclusion": "success"
+  },
+  "first_native_run": {
+    "id": 47608720099,
+    "source_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+    "conclusion": "failure",
+    "failed_test": "progress_tests.gd",
+    "reason": "compared partial fedToday fractions on different days despite travel and natural seeds",
+    "M04_tests_failures": 0,
+    "M04_tests_ms": 261951
+  },
+  "final_native_run": {
+    "id": 47610398565,
+    "source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+    "conclusion": "success",
+    "job_id": 145958509349,
+    "completed_at_utc": "2026-12-06T05:16:13Z",
+    "apk_artifact_id": 15971383830,
+    "project_artifact_id": 15971153091,
+    "closure": "ci-final/manifesto.json"
+  },
+  "gate_commands_unchanged": true,
+  "physical_device_validation_claimed": false
+}

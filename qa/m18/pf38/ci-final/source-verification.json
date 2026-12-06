@@ -1,0 +1,2179 @@
+{
+  "source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "method": "Compare packaged tracked Godot scripts, shaders, scenes, resources, JSON, project.godot and export_presets.cfg against immutable Git blobs at the source commit, not the mutable working tree. Generated untracked art and data are outside this text-source comparison.",
+  "files_checked": 434,
+  "mismatches": [],
+  "missing": [],
+  "files": [
+    {
+      "path": "godot/art_pixellab/MANIFESTO.json",
+      "bytes": 119217,
+      "sha256": "27f298b3c41cfc273272750b541ef9be898d04a665e6fc7c4974c99d067538e4"
+    },
+    {
+      "path": "godot/art_pixellab/cardinal/_post/hop_w/manifest.json",
+      "bytes": 1449,
+      "sha256": "bbaa1a3e3867e313a5dca5dc52e461fd94e9c2d67bea3dffb8f913b0083a2fb1"
+    },
+    {
+      "path": "godot/art_pixellab/cardinal/_post/peck_w/manifest.json",
+      "bytes": 1450,
+      "sha256": "e4b7fcd73d84e35879a6afb7df602cd3deacb3740faaccffe03c1ce801d23f64"
+    },
+    {
+      "path": "godot/art_pixellab/cardinal/m09_char_s902/manifest.json",
+      "bytes": 757,
+      "sha256": "8532dce3729b758dc4f064fbfcc23f2fc0d7ad7373b8aa6b32d3744368b55597"
+    },
+    {
+      "path": "godot/art_pixellab/cardinal/m09_hop/manifest.json",
+      "bytes": 1195,
+      "sha256": "ec25b420b29d7ca2207e5c58b035387301cc0ae96bd609abe0afc1b1e3a175a7"
+    },
+    {
+      "path": "godot/art_pixellab/cardinal/m09_peck/manifest.json",
+      "bytes": 1195,
+      "sha256": "ae1584114111ae0a0ac20a9eb88b5c9f10678f14f6dc74fe60b554c43ba34f93"
+    },
+    {
+      "path": "godot/art_pixellab/chick/_post/walk_e/manifest.json",
+      "bytes": 1446,
+      "sha256": "68d642b78342f816be9214320dae31410f66e77784e29124c1b7f420742312ea"
+    },
+    {
+      "path": "godot/art_pixellab/chick/m09_char32_s904/manifest.json",
+      "bytes": 757,
+      "sha256": "fdfc77908673ec8bf5bb9e035dc52b2040ba324c115c2d36aed1df2486ed6aad"
+    },
+    {
+      "path": "godot/art_pixellab/chick/m09_walk/manifest.json",
+      "bytes": 1195,
+      "sha256": "ea451496a13c213696da09e2925efdd1933ab8aaa5233ecff177da62140081f9"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/casa/habitavel_a_resposta.json",
+      "bytes": 124907,
+      "sha256": "2b37cb00e21f50843d5ef7b53c68fdd567304ddff50f1d141ae309d730af2a4a"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/casa/melhorada_a_resposta.json",
+      "bytes": 95044,
+      "sha256": "ebc286f3c26276abb31e760e3bfc42c434caa191cbdfea91480705717227abb4"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/casa/origem.json",
+      "bytes": 42,
+      "sha256": "427d8a18f6020071ca746c5af8c2550b3a40c2f230aaddd1ae5607385e2a1544"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/celeiro/interditado_a_resposta.json",
+      "bytes": 130676,
+      "sha256": "09c3706c510a141a94e37075202d678651e2d91dde5a23d018b2e2ae5cc91556"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/celeiro/origem.json",
+      "bytes": 44,
+      "sha256": "5e48815622f0c4ea6deaf721dc1d7b589fd628ad552489986809f406cc78d6f0"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/celeiro/reformado_a_resposta.json",
+      "bytes": 45914,
+      "sha256": "67c0d875a0e887d136f4305ccadb2c1aef8d86985073a2c354c35ec07ad013d8"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/deposito/parcial_a_resposta.json",
+      "bytes": 34392,
+      "sha256": "c6f2adc25520e4b6f1ce43313183fe5c682243b71b26d909c8004490b1094a61"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/deposito/reparado_a_resposta.json",
+      "bytes": 22207,
+      "sha256": "9e3b94ae5735d26739c24909c2feb2adaa913e19b59208b827c6b9fd640135ac"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/galinheiro/reparado_a_resposta.json",
+      "bytes": 14638,
+      "sha256": "6b19480cc0307a5bd367a10c50ff992b649b9e3809877b746b5b64c44db15bdb"
+    },
+    {
+      "path": "godot/art_pixellab/construcoes/galinheiro/ruina_a_resposta.json",
+      "bytes": 25583,
+      "sha256": "fb38383206516cd353030c5964a43a43450b70e8104d8308d6b6493eeca022d6"
+    },
+    {
+      "path": "godot/art_pixellab/cow/_post/walk_e/manifest.json",
+      "bytes": 1442,
+      "sha256": "620dfad008b8ba1235863c69cb1d9a94a7303253db0f72e2e055c9dc7c8e83e4"
+    },
+    {
+      "path": "godot/art_pixellab/cow/_post/walk_n/manifest.json",
+      "bytes": 778,
+      "sha256": "95cb3a16a916a2616f210818ca063adf69bd896f7d2e581a60882cc2037e0fe6"
+    },
+    {
+      "path": "godot/art_pixellab/cow/_post/walk_s/manifest.json",
+      "bytes": 778,
+      "sha256": "e431995de068842c76a7e7cac3cd9024ef77d2ceb5e7d61e73d7ab8e85f7ba51"
+    },
+    {
+      "path": "godot/art_pixellab/cow/eating/manifest.json",
+      "bytes": 1340,
+      "sha256": "0a3ce9beaa76a61a56887e488ea54e79c50b5cbca4a1142bc0a1896f86d85330"
+    },
+    {
+      "path": "godot/art_pixellab/cow/rest_idle/manifest.json",
+      "bytes": 3591,
+      "sha256": "fb99eab0be7a11b92027e809e221ec600ddd57ba4866b4ced32cc20394d87473"
+    },
+    {
+      "path": "godot/art_pixellab/cow/sleep_cycle/manifest.json",
+      "bytes": 2126,
+      "sha256": "01a86a5afbc17e560c1934d48fea4c9bb021574b72a57e66795651681754d820"
+    },
+    {
+      "path": "godot/art_pixellab/cow/v3_64/manifest.json",
+      "bytes": 757,
+      "sha256": "92af340fab7f7550e557850df547a9a0e8906f5438610296fd93474cb2ca5906"
+    },
+    {
+      "path": "godot/art_pixellab/cow/v3_horse/manifest.json",
+      "bytes": 405,
+      "sha256": "f35cbbdeae138503477138d83a32ad50aceadbe838a501f908c00775c3d67150"
+    },
+    {
+      "path": "godot/art_pixellab/cow/v3_walk8/manifest.json",
+      "bytes": 1064,
+      "sha256": "7a6df7cc76f3b6c59bf897782680ab5f5cf8f861af1d84357136fc20434aeb55"
+    },
+    {
+      "path": "godot/art_pixellab/cow/v3_walk_north/manifest.json",
+      "bytes": 1205,
+      "sha256": "80f815bc2cdd96b4392c693e39c84121a5541953570e59217b83d92da238a1b4"
+    },
+    {
+      "path": "godot/art_pixellab/cow/v3_walk_south/manifest.json",
+      "bytes": 1205,
+      "sha256": "34df89f927737ea96ba40ddd20be0832866a52b133ae28ae7c463b27a4e2fe06"
+    },
+    {
+      "path": "godot/art_pixellab/cow/walk8/manifest.json",
+      "bytes": 1073,
+      "sha256": "d44d484c770c8d474235933212c321b91e0b72944f84b8e5595ebaf958642521"
+    },
+    {
+      "path": "godot/art_pixellab/fox/_post/idle_e/manifest.json",
+      "bytes": 1448,
+      "sha256": "c8222a9165bbf285daecd601786dbee3a3d877795ee373216d768be011032b90"
+    },
+    {
+      "path": "godot/art_pixellab/fox/_post/run_e/manifest.json",
+      "bytes": 1448,
+      "sha256": "8d756db6da88e3d69ba878960035adef0ed58a486f620b38a5424f567265677c"
+    },
+    {
+      "path": "godot/art_pixellab/fox/_post/walk_e/manifest.json",
+      "bytes": 1449,
+      "sha256": "43b4d3c539d724a3939c8307d9cc7b8f244523dc5a6a341c5aecb8900e08c00b"
+    },
+    {
+      "path": "godot/art_pixellab/fox/_post/walk_n/manifest.json",
+      "bytes": 777,
+      "sha256": "eec820baf9019768e73903e234f22f6f7373233112e047f52a96f307e31e290c"
+    },
+    {
+      "path": "godot/art_pixellab/fox/_post/walk_s/manifest.json",
+      "bytes": 783,
+      "sha256": "c0d96e16c44a6b8714f2a5cd00236afcb29c0af38e7b6b43d35da5e5bbfbd447"
+    },
+    {
+      "path": "godot/art_pixellab/fox/fox_cat4/manifest.json",
+      "bytes": 405,
+      "sha256": "7ae0fe2249dfc9572a39b87c0ba891f4554959345cce893704f59f5d04587787"
+    },
+    {
+      "path": "godot/art_pixellab/fox/fox_v3a/manifest.json",
+      "bytes": 757,
+      "sha256": "60f3d03a3c77a5119be5e5f19c8c0531af1c3f33cdf6c61735c8aef6763c5db1"
+    },
+    {
+      "path": "godot/art_pixellab/fox/fox_v3b/manifest.json",
+      "bytes": 757,
+      "sha256": "6eeb361af349058281cb9ce838153f47f821de37c32e4be437d2ca44e3cc196e"
+    },
+    {
+      "path": "godot/art_pixellab/fox/idle/manifest.json",
+      "bytes": 4268,
+      "sha256": "c8f7b07ffa703e7a957618dd368657dbc1881758727f164ea41157f0cccfa3c7"
+    },
+    {
+      "path": "godot/art_pixellab/fox/run8/manifest.json",
+      "bytes": 4268,
+      "sha256": "7fa2da04f51f6a1ad82290dc7d0d6c266d9408be70222829f2b5c6c019c5492c"
+    },
+    {
+      "path": "godot/art_pixellab/fox/s32_cat/manifest.json",
+      "bytes": 405,
+      "sha256": "c13a5d0d3e0ccd6025572ec46b4de2e8aeaaba7a2edfaa734d6bc017878ba783"
+    },
+    {
+      "path": "godot/art_pixellab/fox/s32_idle/manifest.json",
+      "bytes": 1064,
+      "sha256": "d47547674656115530b4e6f3831d88b37fceeea74aea72232742859a438dcf3e"
+    },
+    {
+      "path": "godot/art_pixellab/fox/s32_run8/manifest.json",
+      "bytes": 1064,
+      "sha256": "c74c9b745779455452acd11a17dfa201d8fef1eab4b503199aa0da83cff9d2a2"
+    },
+    {
+      "path": "godot/art_pixellab/fox/s32_v3/manifest.json",
+      "bytes": 757,
+      "sha256": "785e363a4df5880bf3d27a4ce11bc5b77f9b1fd138435abb0f0433f86747952b"
+    },
+    {
+      "path": "godot/art_pixellab/fox/s32_walk8/manifest.json",
+      "bytes": 1064,
+      "sha256": "124c2decef3c0c6e3c8a7cc2256ee6d6c8b91b21cc20d271230983d66a9c5d9f"
+    },
+    {
+      "path": "godot/art_pixellab/fox/s32_walk_south/manifest.json",
+      "bytes": 1205,
+      "sha256": "1194a54bb0bb3ae4c3a1840b19a51ae5ee5638ca5af5cb46cf8d11810d4d6f74"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_cat/manifest.json",
+      "bytes": 405,
+      "sha256": "55b9d4f3b911dcb311d00920e7da23fd5558d43a1886844038946f6ba7164c29"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_cat_idle/manifest.json",
+      "bytes": 1064,
+      "sha256": "9125e29c170a8e26b6cb5814c4455202287dd9af419e016d75d118a4be7d97cb"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_cat_run8/manifest.json",
+      "bytes": 1064,
+      "sha256": "62499f539430ea88a9b0718765f842fd62f62afb00d3f23715bc766a00b779d3"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_cat_walk8/manifest.json",
+      "bytes": 2126,
+      "sha256": "9c7c12b3e07fb1ce6155a47517ca5f49d00b873bf6c39b0943135b9886e8338a"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_cat_walk8n/manifest.json",
+      "bytes": 1073,
+      "sha256": "c1853b88e39e9150a16b45d9969df68450cafc8e1294d10e35b1e189b7d5fd26"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_cat_walk_south/manifest.json",
+      "bytes": 1205,
+      "sha256": "afada36fb7b18607445fd3408a5a2ee76d26625a157a876f1e24efa25da38003"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_walk/manifest.json",
+      "bytes": 2388,
+      "sha256": "292dbcad773f65758319310de2d9f0aa358595011e100b48694e2d3a83b24859"
+    },
+    {
+      "path": "godot/art_pixellab/fox/v3a_walk_north/manifest.json",
+      "bytes": 1205,
+      "sha256": "3e72d8d53b465a6bae27d90bc116e808139997daadc8e90914a84dc6b2361171"
+    },
+    {
+      "path": "godot/art_pixellab/fox/walk8/manifest.json",
+      "bytes": 4268,
+      "sha256": "81bd130d2955f5dcd3c3f7427399d66f83df3a267495332717c299385856d9f5"
+    },
+    {
+      "path": "godot/art_pixellab/fox/walk_south_pm/manifest.json",
+      "bytes": 1205,
+      "sha256": "0ee8ff7e2bde10ecfd8fb07fde846c8896275dfcb2602180e3c2dc7722993942"
+    },
+    {
+      "path": "godot/art_pixellab/hen/_post/peck_e/manifest.json",
+      "bytes": 1444,
+      "sha256": "9ca5cbe3249a8c96bc97e5139b7fc13d8ef16cd476d667383ce07df41023344a"
+    },
+    {
+      "path": "godot/art_pixellab/hen/_post/rest_e/manifest.json",
+      "bytes": 1444,
+      "sha256": "df4ca953baa92b7e012b505ca6032de963508fac3d5385ff145d9ba10ad77c61"
+    },
+    {
+      "path": "godot/art_pixellab/hen/_post/walk_ew/manifest.json",
+      "bytes": 1444,
+      "sha256": "8187434eeffbc1abf60b2d8ccb97ae99f66b2cef74ee56f12ae746b53ca35c45"
+    },
+    {
+      "path": "godot/art_pixellab/hen/char_v1/manifest.json",
+      "bytes": 757,
+      "sha256": "90f32f1d166cef472bcd6a28570791236ecb38c66811743176e3abcb4a7ebfcc"
+    },
+    {
+      "path": "godot/art_pixellab/hen/m09_peck/manifest.json",
+      "bytes": 1195,
+      "sha256": "386160c32d1b3558a6d0dacc916fe3cca3fe2a7886ac8a8888a4099c54d630e3"
+    },
+    {
+      "path": "godot/art_pixellab/hen/m09_rest/manifest.json",
+      "bytes": 1195,
+      "sha256": "b57c3f0e2907abb239440aaeb780cc2e74eed80960b08848bb5b249f44e296f9"
+    },
+    {
+      "path": "godot/art_pixellab/hen/walk_pm/manifest.json",
+      "bytes": 2388,
+      "sha256": "42439d33a3bc4a9fb5a647f710a41592f6a6f22fef7f44f80cf41bc2de60a7c5"
+    },
+    {
+      "path": "godot/art_pixellab/hen/walk_pm2/manifest.json",
+      "bytes": 2388,
+      "sha256": "4232bf5a7807396349a350c8c64b011945241188429ec650e54e4e197611547b"
+    },
+    {
+      "path": "godot/art_pixellab/hero/_candidatos_rejeitados_m18/masc_robusto_andar_r1/manifest.json",
+      "bytes": 2144,
+      "sha256": "0d421f3332142d883beebc04d28c62536f6dde14937ac3dcf4c3fd915f99175f"
+    },
+    {
+      "path": "godot/art_pixellab/hero/_candidatos_rejeitados_m18/masc_robusto_andar_r2/manifest.json",
+      "bytes": 2144,
+      "sha256": "de8f38a304085f51ae4b9213ecaca0f8ee485b8ebf56b6915c7ae646ebb0bfdc"
+    },
+    {
+      "path": "godot/art_pixellab/hero/_candidatos_rejeitados_m18/masc_robusto_andar_r3/manifest.json",
+      "bytes": 1073,
+      "sha256": "c53d1044cca32a20e055aab8d1a2be98a00e3587a63fe6d82a92cc3839d8e717"
+    },
+    {
+      "path": "godot/art_pixellab/hero/_post/post_run8/manifest.json",
+      "bytes": 2816,
+      "sha256": "5de7f302375a8537af29329eaa6ee08b677daabac7edbfda67507b20196f95b1"
+    },
+    {
+      "path": "godot/art_pixellab/hero/_post/post_v2_run8/manifest.json",
+      "bytes": 2820,
+      "sha256": "010201e751bf8d6bceae7059ffe8c8863f01d4282405e06af387343668d4ae94"
+    },
+    {
+      "path": "godot/art_pixellab/hero/_post/post_v2_walk8/manifest.json",
+      "bytes": 2821,
+      "sha256": "5143323abaf8f019ff35c203bcb403352dd0499fdcd3047d57dc01b320b5b710"
+    },
+    {
+      "path": "godot/art_pixellab/hero/_post/post_walk8/manifest.json",
+      "bytes": 2817,
+      "sha256": "5ca1d7baea9f5d8655bf6439f76c9a1ef23b8b65f31f17f00016c85c560d4fce"
+    },
+    {
+      "path": "godot/art_pixellab/hero/base_fem_a/manifest.json",
+      "bytes": 757,
+      "sha256": "2e106c47f602a6b9997449d41a22a67069cdb04da7ec2ee26702d7b04d3adb21"
+    },
+    {
+      "path": "godot/art_pixellab/hero/base_masc_a/manifest.json",
+      "bytes": 757,
+      "sha256": "3c04a51ee27be52614220a7aaab881e8398af9477c1b3e083968a19c5458f40c"
+    },
+    {
+      "path": "godot/art_pixellab/hero/char_v1/manifest.json",
+      "bytes": 405,
+      "sha256": "04d6ffd7e8e5d954dfe77ab772bfda175939becb66043df99d5a2e997c98515b"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_acao_beber_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "65f82e5466058b76722363bd52b50bddfa9a3c57201a2c53aaea34a3531f3c30"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_acao_carregar_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "51a7be9c5df9520134561c8413d96f945c9e470be061961f8e6918de1c3407ff"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_acao_comer_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "313b09f965a962910c3840e8398e0856e8af4be782e3571c6f1ac89010111fbe"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_acao_nadar_v2/manifest.json",
+      "bytes": 3601,
+      "sha256": "2cdac5f547b0bd7425e509d1c16efde133663ee95306fbfae889341325537709"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_acao_ordenhar_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "2d2c6409e266f1802c3abc1135202bfe472a05ec441f3310b7c6cf8775c32543"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_acao_pescar_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "47346cdb1b8867221c050c423fd82e9e8681b2ed58dd4770eb2b5b1dfcfecc7a"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_a/manifest.json",
+      "bytes": 757,
+      "sha256": "d5ce5bb0217c4d23ce7d832b21165bfe391d7c8a667c30f07d7ac1b17dfa6b9d"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_andar/manifest.json",
+      "bytes": 3206,
+      "sha256": "8d0b77f48a65a378b5646eeee6b13bd23ced6f11e8ac3de46cefaf0e13fc690d"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_colher/manifest.json",
+      "bytes": 671,
+      "sha256": "767363f1e847468743713bd2b369809be77ce1fea912448ee1e27dbe74d7f037"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_correr/manifest.json",
+      "bytes": 3206,
+      "sha256": "9e256dde35dfcb2bbf427cb228bef9000d02762f5df87f59bb4ef4c92bc6aa35"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_enxada/manifest.json",
+      "bytes": 3601,
+      "sha256": "daffbcd0532ebf86d0597ccc59043c8a9508ab4947e36232eb08acbf4ea87d78"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_foice/manifest.json",
+      "bytes": 3601,
+      "sha256": "3cb40ae6e6cafc111f761f088e20301e104c3a9e32d66952a65e66feb646047e"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_machado/manifest.json",
+      "bytes": 3601,
+      "sha256": "7de8a5d24df4cec64162b6c5250a67103f822970684301c9204c9a94b7241b77"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_nadar/manifest.json",
+      "bytes": 3601,
+      "sha256": "a3b47b9123f10537c7620aa1c2a212d02d757433bcc77ead1515afa0246bc321"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_esguia_regador/manifest.json",
+      "bytes": 3601,
+      "sha256": "7772d4f64dd8b419a6a8a1d21e60252fb59930ba2af11f4df654918cde470acf"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_pickup/manifest.json",
+      "bytes": 671,
+      "sha256": "9c9453957e186db0fa25b36bd98d11334f0d1007e453b02058d1ab9e2d88356b"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_a/manifest.json",
+      "bytes": 757,
+      "sha256": "03ca70b901eea44ad9211665dec7643424f46d62128b9b683e990a7bdfd1df84"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_andar/manifest.json",
+      "bytes": 3206,
+      "sha256": "64b3ac5ef20de536e6308c202e8ce2f1e7a921517b7e2ee22c868fd13c278bb3"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_colher/manifest.json",
+      "bytes": 671,
+      "sha256": "0ab39b6c64446a980e725215b763eb4e80a55ee33bd9bc78df82da0d17c400c2"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_correr/manifest.json",
+      "bytes": 3206,
+      "sha256": "f7a1fadfc0291b3c1d4e53ab0f08b21d1eced4eb5e2b2a82cee7fe272a4ae587"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_enxada/manifest.json",
+      "bytes": 3601,
+      "sha256": "584459e363f1afeefc25ed9bb2bb08cd5d42244bbcd2004501197a237ca32dd1"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_foice/manifest.json",
+      "bytes": 3601,
+      "sha256": "5a963feb4f817f71c7bc645d96417adde0ffd42b07e48aed2942a6ac988dfc2c"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_machado/manifest.json",
+      "bytes": 3601,
+      "sha256": "1a5cf3069808616a66497d6759e71e273675ecb6eb25d87cd424610291191121"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_nadar/manifest.json",
+      "bytes": 3601,
+      "sha256": "8896ef01fc2e6781f181d3d492d27a0cbb4661a3bf2c540f3d60b387a04995e2"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_robusta_regador/manifest.json",
+      "bytes": 3601,
+      "sha256": "b3e191a94a63aaff308d440105dbce844d336348d9d111512f3691a427cdec47"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_run8/manifest.json",
+      "bytes": 3206,
+      "sha256": "479da6161c2e8aff1c40b332cff260a88b6b39b800a511b07f8f952586a3a124"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_tool_enxada_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "8b09b784f451bdba6100a6290cc7e620866ad15e514b2f9e50516729177c20fe"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_tool_foice_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "e59ad4ab749eb5da688c3f5f117fb50102a49a0753645dee8f65845f30ca274f"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_tool_machado_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "db121f33c79a26b0f42263b8d8c3fa0eab008ab114bb2a2180ae23e9c3e2a0be"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_tool_regador_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "5245d89d518cad3954d2dbb0a8d0292f73033ef44a6fbc5d1cee40eec1dd7cee"
+    },
+    {
+      "path": "godot/art_pixellab/hero/fem_walk8/manifest.json",
+      "bytes": 3206,
+      "sha256": "12fc8f5da0916baeb6aeb3ce232f693bf8a3abf54445012269d051d89cbc04c6"
+    },
+    {
+      "path": "godot/art_pixellab/hero/herov2_a/manifest.json",
+      "bytes": 405,
+      "sha256": "9f8b5ab7e32636a3717159f1dda029282158946d0db228237985fd7bff20d698"
+    },
+    {
+      "path": "godot/art_pixellab/hero/herov2_b/manifest.json",
+      "bytes": 405,
+      "sha256": "7390d6cf7e67e33bb805e2f57221082db22a5f18521bed8d5d31930bf1caaabc"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_acao_beber_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "c116906ba7133188ae844f7d21c8b2ea17d2a80aea2b7f86fbb5c8a9bdd00c33"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_acao_carregar_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "28dcac7b3fc60eee142a475373f702814917fe5f1c12b71ecbcd0642bc09a0b2"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_acao_comer_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "6d9c8fa3f360ad102a92c2414ade258f3e6f14230be1448b67e694b18e622ce0"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_acao_dormir_v1/manifest.json",
+      "bytes": 1195,
+      "sha256": "d54e98c72464d828542d84f0b9a283ea73b71608f5ebc83a66f847971620f607"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_acao_nadar_v2/manifest.json",
+      "bytes": 3601,
+      "sha256": "849af6fc2ed39af8b0ca906c783f1f62265e87a6fcf13dbbf2c65da3cf50b950"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_acao_ordenhar_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "c6283bf3236b355e1638d6d58d64476fbfef719f675d3370277bbc6a1ef315c4"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_acao_pescar_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "1f90a0d20ea19cc3777603656986c64b36bb282aba0067f4a18a515d068ccbc2"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_a/manifest.json",
+      "bytes": 757,
+      "sha256": "3ead762e9865ba9339874c0916ec7bfdf109653c8bf0fe5de18ea41feb00d865"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_andar/manifest.json",
+      "bytes": 3206,
+      "sha256": "89a5caeefbdd7c2e8f915aae7408356575a4c84154f613ea50cd0d0ef783e827"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_colher/manifest.json",
+      "bytes": 671,
+      "sha256": "5ca72105898af0d677c713bd48d4b02c44f41e3d69b23029ea3dcf68537cd167"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_correr/manifest.json",
+      "bytes": 3206,
+      "sha256": "ccb2ecf43563487c8d6188c7a4d372a5e4472d5a8e15c4c571be821d3243dfb0"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_enxada/manifest.json",
+      "bytes": 3601,
+      "sha256": "fca3b64c864dc7d928d2388a7ddf56c1a9af36b468947533b00fa3f471c7a57e"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_foice/manifest.json",
+      "bytes": 3601,
+      "sha256": "0ce987f139404b6f4f5679ec9179302f2f8cc2258270e0ff92a512911504ee54"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_machado/manifest.json",
+      "bytes": 3601,
+      "sha256": "7ba686a9315afd0c308fdb4faf6812738e7bd633715e9726dd43a8d02d4b3359"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_nadar/manifest.json",
+      "bytes": 3601,
+      "sha256": "11b6f833db68393446dfa8c175bafe1815e493a256edba939531212b08792fd5"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_esguio_regador/manifest.json",
+      "bytes": 3601,
+      "sha256": "07db6d66dadfb27be3913b9e0ae5fb40ece2b5f1b19070b445c3560242b5a6ba"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_pickup/manifest.json",
+      "bytes": 671,
+      "sha256": "b868b2abb759fe06e967889fa48f2fffdd471de7008136b2c1bf04c692533b68"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_a/manifest.json",
+      "bytes": 757,
+      "sha256": "74df734145e86a75eaac50fdf862735016829e30448d4d01217ffbcdff6a14d4"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_andar/manifest.json",
+      "bytes": 3206,
+      "sha256": "ea4904b3ff4c9d5e76c07db704bfde52b4818fec358ab7d5f67cef468cbd93e4"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_colher/manifest.json",
+      "bytes": 671,
+      "sha256": "a5a9f3dea5e11813b557f0a3684b66069f6f61bdbbcbdfbe5cb6a30ecaa82e46"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_correr/manifest.json",
+      "bytes": 3206,
+      "sha256": "61bfbfb2160a2ddf1c1c7558a18d16e7bb005b4e2421f0e7d27658c4625e371f"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_enxada/manifest.json",
+      "bytes": 3601,
+      "sha256": "b5c8fd3b853ef23beb0e06d38d7ab78df9519d6bbe60e3ab865190e43f26a27b"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_foice/manifest.json",
+      "bytes": 3601,
+      "sha256": "b063e2ca11096eef37f0361060ecd92eaa8b510c6ca79a048459dcb54940c711"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_machado/manifest.json",
+      "bytes": 3601,
+      "sha256": "5eb8cb2c16a0ec27d061430a1d9ba550f2c7f244b4ca121e892a79579907b81a"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_nadar/manifest.json",
+      "bytes": 3601,
+      "sha256": "3284eea6db4e921d675090a659f7cd0b2f7a690e89343e9410ecbaa563839017"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_robusto_regador/manifest.json",
+      "bytes": 3601,
+      "sha256": "ee8acc0ec80b2f7261a54337f8a7e0505afc143cf763144694eb1e973c9d0a33"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_run8/manifest.json",
+      "bytes": 3206,
+      "sha256": "8be8a25ab4580be6befeda5366a86ed859aea7062c0e516eee84ca9c4b78dc53"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_tool_enxada_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "19c8186f57c2723b8bf4e374506a2642e1dc46fd98c9e8d335ea8a2b75020dad"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_tool_foice_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "22f7cff6bc611005a938a96a4b485e125e48868a9626d80588271f4ea9376635"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_tool_machado_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "19990285aff4be12330539fccac8509657fea69ae1af1170194ee860a53b6b6e"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_tool_regador_v1/manifest.json",
+      "bytes": 3601,
+      "sha256": "915077238f6a60928854eea4d90110af7589db8c747e526d3b77cd5f027dc752"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_walk8/manifest.json",
+      "bytes": 1064,
+      "sha256": "005c06fbd260b4b6d27a2e029b63b2e02ba524ce249993aed0773f5285b1db48"
+    },
+    {
+      "path": "godot/art_pixellab/hero/masc_walk8b/manifest.json",
+      "bytes": 2144,
+      "sha256": "de5fa9f2a8c422d9720a93257c8eb30f0d13fb4d8960d07f4a517460dc4119bc"
+    },
+    {
+      "path": "godot/art_pixellab/hero/run8/manifest.json",
+      "bytes": 4268,
+      "sha256": "913345aa6dedeb458963eb08b6c74b42b276f03aa2eeac24ce966e90dd9b8567"
+    },
+    {
+      "path": "godot/art_pixellab/hero/v2_run8/manifest.json",
+      "bytes": 3206,
+      "sha256": "2f6246779b075a45b817aefa9f855cb145302b56a890df808d0d4e020b036fc2"
+    },
+    {
+      "path": "godot/art_pixellab/hero/v2_walk8/manifest.json",
+      "bytes": 3206,
+      "sha256": "fd4e2a2b5e9e65e1559e505a940c120d31f526c2f5835e488b0f07ef9e8ca958"
+    },
+    {
+      "path": "godot/art_pixellab/hero/walk8/manifest.json",
+      "bytes": 4268,
+      "sha256": "22f81fd4c04670b69f9415b42dbf4b788452e7a71b2e025c13e4a29161a6de7d"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/deer/char_s1501/manifest.json",
+      "bytes": 757,
+      "sha256": "34cd63aa67078bfe6f11419c1c42570d388b487d2c43931f74b3d85a8ec74173"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/deer/graze/manifest.json",
+      "bytes": 1255,
+      "sha256": "a399fe42b7eeea723111f372594ba793b465cc68b909177013427982ec6aabe0"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/deer/rest/manifest.json",
+      "bytes": 1255,
+      "sha256": "6d4eb4a0166a4c497e04cd1c64c1b7ca2a14cb7cb3edac5ba58d126b81cc285f"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/deer/walk/manifest.json",
+      "bytes": 3761,
+      "sha256": "77a37f69ce923f87b10da57e47759e6e65352d30f3b3eb5cdedc22cb89b55ce6"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/hummingbird/char_s1501/manifest.json",
+      "bytes": 757,
+      "sha256": "a6e879bdea7078f90dbecdb1779ccf380061e640fda0c2bdb4bb8d12d444256d"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/hummingbird/fly/manifest.json",
+      "bytes": 3761,
+      "sha256": "003c53fc022f4448d38f76e48ddf613efb18385bbd43e8ccfb4682213070fc0c"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/opossum/char_s1501/manifest.json",
+      "bytes": 757,
+      "sha256": "e7c4c0a71669ec4203974544b7dcba421fe1479ef8bb37a1ae20f6b0bbc8b1d7"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/opossum/forage/manifest.json",
+      "bytes": 1255,
+      "sha256": "c198c9fcc65f6cc33094015ffd91bf8bb39223c7f967e90a1a61c9e794d155ec"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/opossum/rest/manifest.json",
+      "bytes": 1255,
+      "sha256": "2a871c53ad712da9de0e816a2ca1a9ad7880165487456e2f6b30202a917f97ac"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/opossum/walk/manifest.json",
+      "bytes": 3761,
+      "sha256": "9eea01edfb1e9b1a01d873abcbe3f906fede0bcb24948540c18b6301cee46fec"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/raccoon/char_s1501/manifest.json",
+      "bytes": 757,
+      "sha256": "20d422f7a3e1bcaf18557e05a32082ea55f7804c0189bec71c8e17ac35db080c"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/raccoon/forage/manifest.json",
+      "bytes": 1255,
+      "sha256": "9d978dc69a3ac34905963b6631c401bcc5b68b0c171132171bc7a89396fd40fe"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/raccoon/rest/manifest.json",
+      "bytes": 1255,
+      "sha256": "1e25213c439a0c4ef989ba86bcc2f7d0c739f3a55821d48d44b13c1ccca66eee"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/raccoon/walk/manifest.json",
+      "bytes": 3761,
+      "sha256": "224f772c975ea56ef52f5bb119459db1d85481c1d4e8e0738dcacec7b0a5ea88"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/turkey/char_s1501/manifest.json",
+      "bytes": 757,
+      "sha256": "ba0c31f4d04b1ecf72b91f0ac00e5007aea0e0250790e7416f0f2ccd4bde5c39"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/turkey/peck/manifest.json",
+      "bytes": 1255,
+      "sha256": "111a8c0a51d571604d8e144516d139f47b8e99f67673279f9f1a90191260c82b"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/turkey/rest/manifest.json",
+      "bytes": 1255,
+      "sha256": "b034692cb4d0cb383748f77b983a13875c7eec782623cc3ef3258db04983e25d"
+    },
+    {
+      "path": "godot/art_pixellab/m15/fauna/turkey/walk/manifest.json",
+      "bytes": 3761,
+      "sha256": "de5a2a73b464d39dbce5dd889a407ce65445a660fae2b7ba9dc6ce32ec39bd6d"
+    },
+    {
+      "path": "godot/art_pixellab/m17/ponte/placa_a_resposta.json",
+      "bytes": 270,
+      "sha256": "69f2067c07494c137bf5069e20733dbb782a4bc26a5ff74287d795a9180b8204"
+    },
+    {
+      "path": "godot/art_pixellab/m17/ponte/placa_b_resposta.json",
+      "bytes": 1466,
+      "sha256": "3c92114d085905554f3c71b87359d1314e258af6874100dde484e7447986c5f3"
+    },
+    {
+      "path": "godot/art_pixellab/m17/ponte/placa_c_resposta.json",
+      "bytes": 1622,
+      "sha256": "430567588c53e006134489858a316f12e3f68d13375067535820034768888a60"
+    },
+    {
+      "path": "godot/art_pixellab/m17/ponte/placa_d_resposta.json",
+      "bytes": 1374,
+      "sha256": "a144cfeb6e0c0b56adb08cd98fa5c6d16c3a8a3e824a43196b4f82a32da0735a"
+    },
+    {
+      "path": "godot/art_pixellab/m17/ponte/placa_e_resposta.json",
+      "bytes": 742,
+      "sha256": "ee0b206017e61e0932c9c42e5ba109b5978d3723fddf5838f09fc48dfabeb0ee"
+    },
+    {
+      "path": "godot/art_pixellab/m17/ponte/ponte_a_resposta.json",
+      "bytes": 6326,
+      "sha256": "d307f44fdfe2ad2c9e1f15bf2959aa034918afaecf9cb3218d9c204ddacb3896"
+    },
+    {
+      "path": "godot/art_pixellab/m17/ponte/ponte_b_resposta.json",
+      "bytes": 8746,
+      "sha256": "20d7848a469c62a9bbc5c2f8d88ee54a2b5f1ab5e218bacb83ba41e9ba33fc04"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/capim_arqueado_a_resposta.json",
+      "bytes": 1954,
+      "sha256": "d2f6ef2f2c4d3940305be821e9da5ce80d65775269414475cb3724ac8008c6b1"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/galho_caido_a_resposta.json",
+      "bytes": 536,
+      "sha256": "5be9bd2bc4b4f17b253b1f6441e9970f6d1d02fc3ec137177b826aeea6c4832d"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/galho_caido_b_resposta.json",
+      "bytes": 1518,
+      "sha256": "1ce712a2cdcce56b763a70c27d7885ea62e6f197355d6a1edff3a7be55d62cc1"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/iris_amarelo_a_resposta.json",
+      "bytes": 2254,
+      "sha256": "20442cffecb8df2bdb768403f0b000f7396bf41d28f7677bf17c317c5977a619"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/iris_amarelo_b_resposta.json",
+      "bytes": 1310,
+      "sha256": "3379b12a037748a29336b050c4d4eaa49bd9ee73f7086a564c4aaf846bee7034"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/junco_baixo_a_resposta.json",
+      "bytes": 536,
+      "sha256": "5be9bd2bc4b4f17b253b1f6441e9970f6d1d02fc3ec137177b826aeea6c4832d"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/junco_baixo_b_resposta.json",
+      "bytes": 1862,
+      "sha256": "58a3d55809734a0c515f91f804b69e4c9ea568027db168bd24b26362c42dc5e6"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/pedras_musgo_a_resposta.json",
+      "bytes": 536,
+      "sha256": "5be9bd2bc4b4f17b253b1f6441e9970f6d1d02fc3ec137177b826aeea6c4832d"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/pedras_musgo_b_resposta.json",
+      "bytes": 1762,
+      "sha256": "8c60463e8325eb2b2d8701347a62ff5c231f43265a90954a2ee2e31818b1b20d"
+    },
+    {
+      "path": "godot/art_pixellab/m18/margem/taboa_dupla_a_resposta.json",
+      "bytes": 1998,
+      "sha256": "2ed6a6fcc519276262215d5f7ff8d0a35ae1ebb735d3e129ed4ea2f2659d076d"
+    },
+    {
+      "path": "godot/art_pixellab/m18/paredes/casa_a.json",
+      "bytes": 4010,
+      "sha256": "9b86b428a8582f5f2093a94890aa185e4f8aa7f505b0ff4f22f9db83bb1ae606"
+    },
+    {
+      "path": "godot/art_pixellab/m18/paredes/celeiro_a.json",
+      "bytes": 3478,
+      "sha256": "918f6280ab8a7e77825d3567413917997aa61fa3ae7c64a23b7b80c7a4d96ae8"
+    },
+    {
+      "path": "godot/art_pixellab/m18/paredes/deposito_a.json",
+      "bytes": 5838,
+      "sha256": "2eb5be449fa94664eae84d41292491b0c94b8e9e7a195b7716f0ea54fad818a6"
+    },
+    {
+      "path": "godot/art_pixellab/m18/paredes/galinheiro_a.json",
+      "bytes": 8410,
+      "sha256": "9ff6de8a084e9898566dfd544ff9a68549a4cee98c6249b71b83591994aa8764"
+    },
+    {
+      "path": "godot/art_pixellab/m18/paredes/galinheiro_b.json",
+      "bytes": 7402,
+      "sha256": "788039f3f5c71a04064b9a34dd403a3e5a1c7cdaf21b9a7588934e808379344a"
+    },
+    {
+      "path": "godot/art_pixellab/m18/salas/m18_sala_casa_b/kit/m18-sala-casa-b-doors.json",
+      "bytes": 1916,
+      "sha256": "1df82496ec944e9f8077bd922d58a056d371007c90e72f8adbffa9e6c0998155"
+    },
+    {
+      "path": "godot/art_pixellab/m18/salas/m18_sala_casa_b/kit/m18-sala-casa-b-tileset15.json",
+      "bytes": 22848,
+      "sha256": "8d6eb1e0f90220fca8bb3bce8184d7314ae5e2f0273d8df45dfc17a1400bb2b4"
+    },
+    {
+      "path": "godot/art_pixellab/m18/salas/m18_sala_casa_b/sala.json",
+      "bytes": 1425,
+      "sha256": "16b1e092f8f8c86151d80914aa66e57251121e40fead9b4a31e2e2c5c7cfefa6"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/clara/char_s3103/manifest.json",
+      "bytes": 757,
+      "sha256": "acb550fe58b99000e6ca59b06455b95d322b6e560120977324770832c809a0ab"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/clara/m11_examinar/manifest.json",
+      "bytes": 1195,
+      "sha256": "edc7265ebd42e01a2d9fa02708b397b5ab79d59435d480a0968db78459629aa9"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/clara/m11_examinar_v1/manifest.json",
+      "bytes": 1195,
+      "sha256": "78a0714c22ba6405144e7f16c41bf0eaa66d18a60f2569abe9526e9605281471"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/clara/walk8/manifest.json",
+      "bytes": 3206,
+      "sha256": "3e6a947d1b7c05d73b73294e086a672da550cfbd12d25e006fc522336c72073d"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/helena/char_s3101/manifest.json",
+      "bytes": 757,
+      "sha256": "fc8929215e009308d2f8ecac1bd0f5ccb9564066396f15e646eab7f524d172fb"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/helena/m11_atender/manifest.json",
+      "bytes": 1205,
+      "sha256": "19501cab3a9754bd7e60c0f5e2cbb5bf40ff5105f7be382301a3e3920eead453"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/helena/walk8/manifest.json",
+      "bytes": 3206,
+      "sha256": "e89648c56573c5d4adb04655e70742302891a0377033a81aecfccc575c989114"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/tobias/char_s3102/manifest.json",
+      "bytes": 757,
+      "sha256": "aad7a7ee7e89b6ea69ec0d0945c01fcac207fa11ea9123f80ad217a5349fd0ce"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/tobias/m11_trabalhar/manifest.json",
+      "bytes": 1195,
+      "sha256": "581153e6bc7f6ee238c399f7135f11dd74bda39eb4dec2080b7b1cfeae20cd9f"
+    },
+    {
+      "path": "godot/art_pixellab/moradores/tobias/walk8/manifest.json",
+      "bytes": 3206,
+      "sha256": "0f890d30a1294b7b9ee1c1eff1c3ad2ac5941c095a33c28937bb133463f59c8c"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/arbusto/resposta.json",
+      "bytes": 2366,
+      "sha256": "60501020f9d002fd3a764a0f536b9b766b8bdf3b8849d2130d791289dbec41d6"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/arbusto2/resposta.json",
+      "bytes": 2314,
+      "sha256": "7f027090ccd5f560ffb31ac29c4462b4975eea66a862cc6270f0f0f405586b38"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/betula/resposta.json",
+      "bytes": 7310,
+      "sha256": "277b85f9f0ced80044c0619279ed3c3c1fd9c22f9349cb5c6ca0310b7b3b560b"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/carvalho/resposta.json",
+      "bytes": 12566,
+      "sha256": "221cb9e3ff6d8c72290309fe9aedb4660dc075760bfe0bd9bffc49c5c351511f"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_abobora_v1/resposta.json",
+      "bytes": 2258,
+      "sha256": "81011c56a994be226f46e8211b7a31f6013c43651804b8f7fb690cd4c7e1be5b"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_aster_v1/resposta.json",
+      "bytes": 1818,
+      "sha256": "667547635752eb96f43fb85fc7b81a72adb9e2dfe4c5bb7c1095830792b05fd3"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_campanula_v1/resposta.json",
+      "bytes": 2038,
+      "sha256": "fb3e6cd52fbb091e33b3c0f603656e55dfd452d1a1213967e79215a5e195e027"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_cogumelos_v1/resposta.json",
+      "bytes": 2002,
+      "sha256": "3f30b4505c53355ac7234a37b50731db4138e24b5513624869eaff2a27bd401c"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_folhas_v1/resposta.json",
+      "bytes": 1514,
+      "sha256": "3552ef732aa93ea5fba198dccd0894e66553c99fac3e14c34630a92b708df33c"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_girassol_v1/resposta.json",
+      "bytes": 3698,
+      "sha256": "2642281377ed7acb0ab071c16383c7c6b55a42d500c72561a1f130acf6677259"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_lavanda_v1/resposta.json",
+      "bytes": 2134,
+      "sha256": "d2815feb51d38e5d6aeb77a66e99501d61c220920bd8e1a27da17f64ef5463e8"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_margarida_v1/resposta.json",
+      "bytes": 2278,
+      "sha256": "357415a94ebbf32e18d544bfac7a08967fb8e27bb7d14f5b65b21fb500ccdbc8"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_papoula_v1/resposta.json",
+      "bytes": 2254,
+      "sha256": "e398f12457b828fca160e93b6b285c92bf4278ed99a3230650dde9ba3de4ba28"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flora_tulipa_v1/resposta.json",
+      "bytes": 1466,
+      "sha256": "22070624c27d1aa25101cc142924a4db47bacce04a26fd119e9198367b57e8ae"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flores2/resposta.json",
+      "bytes": 1438,
+      "sha256": "f6ec3ea3b05de9f206123fc9f69b839e5ea036dc8f738e17570354e4fd78bedd"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/flores_amarelas/resposta.json",
+      "bytes": 1470,
+      "sha256": "1caf481996ea44bc8d207de903b0f45e7389c31d6c1c997a652d271748ef613f"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_caminho/resposta.json",
+      "bytes": 1075,
+      "sha256": "34116af9f02adf13b062740b5929b3ef2fc0e89ee0b0b615c92d6eb56b4da24a"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_caminho/tileset.json",
+      "bytes": 45528,
+      "sha256": "7e6021f7e8f9bd144b086c20355a590f75c7e8f570b870b1411b1569107c7d43"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_caminho16/resposta.json",
+      "bytes": 1080,
+      "sha256": "2e545ce342aff085d31c540c9f9b9416f3d84dee3e99139de83562e639681c69"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_caminho16/tileset.json",
+      "bytes": 20899,
+      "sha256": "a0390f75a09e7e5748265bb58f9409a0e423726941bc9837f607f7c00076c49d"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_pasto16/resposta.json",
+      "bytes": 1109,
+      "sha256": "007812f71bd1bc6ce081cf06678973f317138987a8f9d34cb627ed1d66e46a89"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_pasto16/tileset.json",
+      "bytes": 20151,
+      "sha256": "513e4e4a5cbf99ce0096f01bf74b80ef677a898697b07c281366768dbbcbe1ce"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_rio16/resposta.json",
+      "bytes": 1099,
+      "sha256": "b5ab4104eb8101ecd89bc6920644cdb79e1ed3071fea8451fda6a170c92f2cda"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/grama_rio16/tileset.json",
+      "bytes": 18063,
+      "sha256": "ef574430dc1b7c9ef91181f53e43d3a3d4cfb4aeba177fe64d6deceeaa6dac6b"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/junco/resposta.json",
+      "bytes": 2570,
+      "sha256": "8bc4ecfaaf9242fb49c0a6a8bde94aeca43bc8bfce437050e020bb97c5c0ac69"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/neve_caminho16/resposta.json",
+      "bytes": 1058,
+      "sha256": "5a4111b0a73fdade24ad87654203ea250f9ebd215ad1fb074cd790a6c642be8c"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/neve_caminho16/tileset.json",
+      "bytes": 13358,
+      "sha256": "764c9348b05fdc1b13764d9fd065de362c31a82d5ce0942533bfbb91c03af1ee"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/pasto16b/resposta.json",
+      "bytes": 1094,
+      "sha256": "6de457cb76abd24f9f37f4c3a4f5627e7c302ad7458cf04bb4d41739d546623b"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/pasto16b/tileset.json",
+      "bytes": 21128,
+      "sha256": "d7212de51fc8d8afc7b81aa0adcf114e2209882a16a0a369d077e3d96cecfee9"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/pedra2/resposta.json",
+      "bytes": 1886,
+      "sha256": "a8524080ffdf895abd935d6a3ca01465c9e12e2b3116df24e02cf73e07ed3134"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/pedra_a/resposta.json",
+      "bytes": 1798,
+      "sha256": "9b51239f3e00557e72233fa996a2ee95da7ae7864d98620e9bd85fc59d4dfd14"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/pinheiro/resposta.json",
+      "bytes": 12194,
+      "sha256": "3bf3719aa3adddd3c621c9a305dff0f116067fc9173e9fdd10a87a78ed1baba9"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/porteira/resposta.json",
+      "bytes": 4318,
+      "sha256": "eb13dd2fffdc81b72c096b152366585dedc134cf7a5238a5f2664bc4a636477b"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/samambaia/resposta.json",
+      "bytes": 3630,
+      "sha256": "a0077485c8ebfeead135a1677551ce92c29b274750b89bdbb2f6c6ef13d76cc1"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_humus/resposta.json",
+      "bytes": 536,
+      "sha256": "17c1d0303c05291d96181b0a55b821152a5e011b3e4049e235218448812cdda9"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_humus_a_rejeitado/resposta.json",
+      "bytes": 1134,
+      "sha256": "2b50682826915d7d901ecc02ed79f703c8a4114edc87ac496ed4f121a83e1774"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_humus_a_rejeitado/tileset.json",
+      "bytes": 17691,
+      "sha256": "839fad42c673cf3b51ba7d9018aa73bd11cc264884fbb1f62048b4accdd46778"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_humus_b/resposta.json",
+      "bytes": 1139,
+      "sha256": "bc80206976f93f09984527a7cc9b86ffddea6e26d34ee9434a2408dc79e2bb95"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_humus_b/tileset.json",
+      "bytes": 15962,
+      "sha256": "ad1df33533a0c6b766d3ecda94e05deff73c8391c7c523aa88b0f41cce3de7eb"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_humus_c/resposta.json",
+      "bytes": 1190,
+      "sha256": "fad96fecaa94f61d92ef1ff34c30fb194c1039375e5d47e17d3c112ea54c8ef9"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_humus_c/tileset.json",
+      "bytes": 20059,
+      "sha256": "000be932a61c370afcc6292b76ea6f1ea4349e2f3544b5f7994adefa54b0458a"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_pedregal/resposta.json",
+      "bytes": 1134,
+      "sha256": "74a1eabb69f22b0c2e1b11301d7640bd6034e2c180e1baead2d6acbae228f30d"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_pedregal/tileset.json",
+      "bytes": 21460,
+      "sha256": "0610610e606dcfae96bf4cd12d083060b9611ab3d32edb737fdfc593d5e2aa45"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_silte/resposta.json",
+      "bytes": 1088,
+      "sha256": "22c7fd6b9f1d457c2965f87d89a243f46258c9424a31c45fb40f4a17a00b5faf"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_silte/tileset.json",
+      "bytes": 19344,
+      "sha256": "bc6fec4827f2ccffc3b53c15e1e5bf4ab5cafa0c85eb021ada3677dabd552b99"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_varzea/resposta.json",
+      "bytes": 1098,
+      "sha256": "fcc37c747901b97ae36165ceff037a811d31c965b25eb4568caba268f641c993"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_varzea/tileset.json",
+      "bytes": 19814,
+      "sha256": "bd312e4b17669b0e50a05ab8a41cd44ccded17884350883228102c16b52840a1"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_varzea_b/resposta.json",
+      "bytes": 1192,
+      "sha256": "ca74c1cbe06ab4fcd769f4b629c8b1dd5b2222fd01e460465a00e397e94440e3"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/solo_varzea_b/tileset.json",
+      "bytes": 20824,
+      "sha256": "6c9ba5099d21233bbedd58627944a49dbb7ced6bf10956bd8a097d21f0f148db"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/toco/resposta.json",
+      "bytes": 2450,
+      "sha256": "7983ecd007021fd5e815fc33102e1d8dd8288f421c1b5bfa62881eff727159d3"
+    },
+    {
+      "path": "godot/art_pixellab/paisagem/tufo/resposta.json",
+      "bytes": 1574,
+      "sha256": "afd34fd9eb89c8b0a175a1224e1724a264162d3ff1186b2e1e4c81b5d40d97ec"
+    },
+    {
+      "path": "godot/art_pixellab/pixellab_sets.json",
+      "bytes": 6805,
+      "sha256": "6eb07a569683f99d1aa2f3c1c00b8c07b1c871ba9340100ae83333b4bb249b90"
+    },
+    {
+      "path": "godot/art_pixellab/promoted.json",
+      "bytes": 199,
+      "sha256": "6f2234e7dffe425cc4eb1c99e9e074946f899e8d76f8c692e1cb4cef8bd4b117"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/_post/eat_e/manifest.json",
+      "bytes": 1446,
+      "sha256": "a381200322abf3810b6ac7e37002f10bd5a1754304eee2e858c80b9c7207e46c"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/_post/hop_e/manifest.json",
+      "bytes": 1446,
+      "sha256": "74ede30d36907f5f4c3c3330c1e2c4dc0da666c5bfe5b08208d914ee96d45508"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/_post/rest_e/manifest.json",
+      "bytes": 1447,
+      "sha256": "3d4232e25dd56d843b3502f258545e79a58ab747c1e03e7a081ab156eddafa58"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/m09_char32_s912/manifest.json",
+      "bytes": 757,
+      "sha256": "26af05ae7e20e7b1a31d214920d0abef145eabca40bb70abb3193010d8384144"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/m09_char_s901/manifest.json",
+      "bytes": 757,
+      "sha256": "2832244ad348cda498cdf4ad51cc3b5255fef58e6e54ac02ba3730be3cd69845"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/m09_char_s902/manifest.json",
+      "bytes": 757,
+      "sha256": "e6e2fa2befc68041ccdd8a223a06152d557f7ead17bc7375598181fb46ba542c"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/m09_eat/manifest.json",
+      "bytes": 1195,
+      "sha256": "c55825696fab4fbbfd7cf82865a9dc17851b876b86541f16c2dbf8d6101564f6"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/m09_hop/manifest.json",
+      "bytes": 1195,
+      "sha256": "64af209d3f6cd07dc8c951e78312b125dea597c5d526da68b81e9c2daaa4107a"
+    },
+    {
+      "path": "godot/art_pixellab/rabbit/m09_rest/manifest.json",
+      "bytes": 1195,
+      "sha256": "8b27201cae6d45c24d3171907e72da98db536c6fa62c19136847a3b5a70db27a"
+    },
+    {
+      "path": "godot/art_pixellab/rooster/_post/peck_w/manifest.json",
+      "bytes": 1449,
+      "sha256": "55f31430264e9148c9f6de1473f8dd717d37d89abb3afcbf4aecaaf72b31fbdf"
+    },
+    {
+      "path": "godot/art_pixellab/rooster/_post/walk_w/manifest.json",
+      "bytes": 1449,
+      "sha256": "bad9c0347c4e00153cb580f41c498ab7e3b59e3f9d4e54df6494fbc703f7b27e"
+    },
+    {
+      "path": "godot/art_pixellab/rooster/m09_char_s902/manifest.json",
+      "bytes": 757,
+      "sha256": "50e879ce891148e7eb95e9d9a158062662f9b009d007221b3c414c37d65829ad"
+    },
+    {
+      "path": "godot/art_pixellab/rooster/m09_char_s903/manifest.json",
+      "bytes": 757,
+      "sha256": "2696de6d6531c6dfee8a656340344677695a6728704a7bc24adb749ea7b43eb4"
+    },
+    {
+      "path": "godot/art_pixellab/rooster/m09_peck/manifest.json",
+      "bytes": 1195,
+      "sha256": "4994f7df23ba449f5de20c85b04acc94530d604de4af69d3c00cd684c5bb081b"
+    },
+    {
+      "path": "godot/art_pixellab/rooster/m09_walk/manifest.json",
+      "bytes": 1195,
+      "sha256": "19f738a2f2f694b4eb065be831c3b0f9fff1257d6b8cc9f3f0a55c7e301d9d4e"
+    },
+    {
+      "path": "godot/art_pixellab/squirrel/_post/bound_e/manifest.json",
+      "bytes": 1450,
+      "sha256": "91eee88013bc06d88073ca47f7fc1f99cfe8bb6c79e063dbf6b73e5a741cf407"
+    },
+    {
+      "path": "godot/art_pixellab/squirrel/_post/eat_e/manifest.json",
+      "bytes": 1448,
+      "sha256": "41d51e21e3eb7c89a656898754003c240c360198c39c1934e6d7fb9fd23c385f"
+    },
+    {
+      "path": "godot/art_pixellab/squirrel/m09_bound/manifest.json",
+      "bytes": 1195,
+      "sha256": "11cef46a02ad69841e946d3a911ffd293e06af95a67e8e323066771093980f62"
+    },
+    {
+      "path": "godot/art_pixellab/squirrel/m09_char_s902/manifest.json",
+      "bytes": 757,
+      "sha256": "9cf0a2005cb13f09c3c15c0217c34fae2579293ccd0a9bb0bf93ceaea3d79acf"
+    },
+    {
+      "path": "godot/art_pixellab/squirrel/m09_eat/manifest.json",
+      "bytes": 1195,
+      "sha256": "8fae54f9078bced1c0801e1832f00dfb959cb4bc0c7c41988b7ef0150cef0edf"
+    },
+    {
+      "path": "godot/art_pixellab/tecidos/jeans_resposta.json",
+      "bytes": 2770,
+      "sha256": "e308b4b999522240e376b3da1eacf74c9611f4abee3932ad2593cf4af15c583b"
+    },
+    {
+      "path": "godot/art_pixellab/tecidos/xadrez_resposta.json",
+      "bytes": 1958,
+      "sha256": "bb04a76839b760c62c586eb0231b61e27d92e76d3a24936478cd9aec22db4b00"
+    },
+    {
+      "path": "godot/audio/MANIFESTO_AUDIO.json",
+      "bytes": 1418,
+      "sha256": "83c85b33925894727552a9e3c72c9b5e8efbcc8effaec44c65842ed510b0b8b7"
+    },
+    {
+      "path": "godot/design/acoes_protagonista_m06.json",
+      "bytes": 6389,
+      "sha256": "5915307d528bdbf73ac41786177c761ed9896248a5ad6d1410446b34b6b3fc0f"
+    },
+    {
+      "path": "godot/design/appearance_catalog.json",
+      "bytes": 18202,
+      "sha256": "e66d6487cc6b638fdd45e0f723739d968fb9821a235c64c1c26f2373cfb80aa7"
+    },
+    {
+      "path": "godot/design/atlas_m17.json",
+      "bytes": 187629,
+      "sha256": "588611cb675271c5c805602792eb72553510fa77674c34d2e10819c88958aecb"
+    },
+    {
+      "path": "godot/design/atlas_m17_camadas.json",
+      "bytes": 1003730,
+      "sha256": "2ae88daab883557264ecbd753235002a1a50524771f675c5b44b3f213df2142e"
+    },
+    {
+      "path": "godot/design/catalogo_moradores_m10.json",
+      "bytes": 18730,
+      "sha256": "92d632b51211697c914595f809241beed3f82a5c5e730f2085292ba5b60b9f03"
+    },
+    {
+      "path": "godot/design/chamines_m17.json",
+      "bytes": 612,
+      "sha256": "7184b4c783182c970c52c3148b91e1dfc20a36c57de89a4fabcce1085d1a4ed1"
+    },
+    {
+      "path": "godot/design/construction_catalog_m06.json",
+      "bytes": 10267,
+      "sha256": "f81b0bf83de578d0a6be393a3c1579e35641f20ff5df977f97895a72f1c1b006"
+    },
+    {
+      "path": "godot/design/cutscenes_m07.json",
+      "bytes": 16301,
+      "sha256": "6f0e41caa48f27f0e2d08112a23e8e2f9cb59c5f4d07c0fe25e06a4d365d45bb"
+    },
+    {
+      "path": "godot/design/dialogos_m07.json",
+      "bytes": 22814,
+      "sha256": "82935d4697b1953a0a304a97dd8ed3b9dc42cbea203ab20acefde902a12cef0d"
+    },
+    {
+      "path": "godot/design/escala_ativos_m15.json",
+      "bytes": 17511,
+      "sha256": "04b001fd6b9406aa7f5304d6527a69a506d678d918fcbfd4deb5cbefacd6f3dc"
+    },
+    {
+      "path": "godot/design/escala_referencia_m06.json",
+      "bytes": 3658,
+      "sha256": "f9ffc2ab2bc720e5eb57a56283c8bb8ad7508bfafc5099acd5662ef97a0f7271"
+    },
+    {
+      "path": "godot/design/estados_visuais_m06.json",
+      "bytes": 4730,
+      "sha256": "9dea2572b2b31d40f3b35ba200113b7ccba9f7a95b49d4c1c2d1c7bd5b12f668"
+    },
+    {
+      "path": "godot/design/fauna_regional_m15.json",
+      "bytes": 18727,
+      "sha256": "d2c3d75f465eaefb28eb7da58d543b49315efa4180c66aece1dbf06a0a873c3c"
+    },
+    {
+      "path": "godot/design/grafo_m17.json",
+      "bytes": 22048,
+      "sha256": "6879221149ad137ccc6bc563a0883b2f536628684d6783951620321160183fe0"
+    },
+    {
+      "path": "godot/design/heroi_ciclos_m06.json",
+      "bytes": 3339,
+      "sha256": "05355cb423944d4c16ea234ae36cf5b6e294343345bc9f7b0466d21fd08cb838"
+    },
+    {
+      "path": "godot/design/interiores_m06.json",
+      "bytes": 7456,
+      "sha256": "2f0a6f3de1315aa882da55115868c98c57dd05846d9f92c5632909d3da080e2b"
+    },
+    {
+      "path": "godot/design/interiores_povoado_m18.json",
+      "bytes": 11658,
+      "sha256": "4ec60baa2dbc617aa7c2401f6f21dfc38f2b381a7a96a6abe83b21e5b9f82b2f"
+    },
+    {
+      "path": "godot/design/layout_m06_reference.json",
+      "bytes": 8825,
+      "sha256": "3568ed82b66502600f055568ebe18e032623a403b7d13168239d539597899ce2"
+    },
+    {
+      "path": "godot/design/layout_propriedade_m15.json",
+      "bytes": 5982,
+      "sha256": "8144ea62975a0070658fd18ade05cb870077aae6f88f5b5033ea0a7d97ac0bc7"
+    },
+    {
+      "path": "godot/design/linguagem_artistica_m13.json",
+      "bytes": 6692,
+      "sha256": "f5c8eee53d50e7ec62db1168af38a2b6d226fe741ae16ab62a29e296a291104a"
+    },
+    {
+      "path": "godot/design/moradores_m07.json",
+      "bytes": 8112,
+      "sha256": "d91567d68cbb19b1ed65ab37ab2eaf558cffecb8d55fbe9061388f7274689d72"
+    },
+    {
+      "path": "godot/design/movimento_m16.json",
+      "bytes": 2145,
+      "sha256": "e2b19ba81917642f085f350a459f2f86b7caeeaa39cf4434258711cefaae1af5"
+    },
+    {
+      "path": "godot/design/pixellab_catalog_m06.json",
+      "bytes": 18995,
+      "sha256": "a12c118a7b8d19481da4e3ed1f5950edb472981a81baf8086ae0d1a7892fbd1c"
+    },
+    {
+      "path": "godot/design/pixellab_ledger.json",
+      "bytes": 226334,
+      "sha256": "c67866b70a76e83aa428dc86109c40f65e92f0e05801b244395270a4d93ec28e"
+    },
+    {
+      "path": "godot/design/pixellab_ledger_template.json",
+      "bytes": 139,
+      "sha256": "de7090fb601ab4239b4378cde7146e6848f8740dcf22fc5ba422e616a4e50bd4"
+    },
+    {
+      "path": "godot/design/povoado_planta_m16.json",
+      "bytes": 1907,
+      "sha256": "6be9d1f604d7f96d736dfb29a59b16b7b2676ecf80de4c6954a2e6d1bdc2b277"
+    },
+    {
+      "path": "godot/design/povoado_planta_m17.json",
+      "bytes": 40893,
+      "sha256": "1c1edf327eb41c208ef335823a48c2c7d15421b91d9d5450a67dcc4c09d6a7af"
+    },
+    {
+      "path": "godot/design/rural_contract_m06.json",
+      "bytes": 3690,
+      "sha256": "855b42e17b771d8809c6896eb71aeae149dfff4053bf77b9da9d0ec45d85d047"
+    },
+    {
+      "path": "godot/design/sprite_manifest_example_m06.json",
+      "bytes": 937,
+      "sha256": "1fef572ae5efb2469e73dc225809d1d146e44918d855222a7084f23b35082fc9"
+    },
+    {
+      "path": "godot/export_presets.cfg",
+      "bytes": 907,
+      "sha256": "b3d4aea0463efdf2f2105d013c1f9a2362e9b153c2be040123285641c6a087f7"
+    },
+    {
+      "path": "godot/project.godot",
+      "bytes": 861,
+      "sha256": "2381646455ecf61fd0f54595f9fc5ced9e743a4dcceb34c03759ccd474684d31"
+    },
+    {
+      "path": "godot/scenes/stage.tscn",
+      "bytes": 180,
+      "sha256": "96415822b3c7bad0ccf174a7c46991211195f19792fd403b527a30f04d7741d3"
+    },
+    {
+      "path": "godot/scenes/vale.tscn",
+      "bytes": 178,
+      "sha256": "0c6875a9d7e7f2b50a26e07a94b16eb1abbb8f27a53dde39f3f93faaf5b5aab1"
+    },
+    {
+      "path": "godot/scripts/agua_viva.gd",
+      "bytes": 8246,
+      "sha256": "c8db8e509fcb0692a6416eecc8a168b4556542ddb5b2c6e3d35a6023ad6043c6"
+    },
+    {
+      "path": "godot/scripts/ambiente_vivo.gd",
+      "bytes": 11637,
+      "sha256": "d37227a1aa85eeeda823f053b8bdf0dd8e8a7c0a53b2e1d6c6b76c44feb7caec"
+    },
+    {
+      "path": "godot/scripts/animal.gd",
+      "bytes": 26811,
+      "sha256": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420"
+    },
+    {
+      "path": "godot/scripts/animal_route.gd",
+      "bytes": 8850,
+      "sha256": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8"
+    },
+    {
+      "path": "godot/scripts/aquatic.gd",
+      "bytes": 4207,
+      "sha256": "fb1f313b0fa7ba88eb9c90b5d5a3e26a58fec20e0a3c2a571a7f78887c5b307f"
+    },
+    {
+      "path": "godot/scripts/audio_manager.gd",
+      "bytes": 9902,
+      "sha256": "ca15625b425520eb2a52b38683fd0a8e49e59dd9e8660098be1aade21d912ba0"
+    },
+    {
+      "path": "godot/scripts/campaign_menu.gd",
+      "bytes": 42514,
+      "sha256": "1228ec0b25a1d4d12a2d8aad6314cb1c1d6a00646347c58708bc3e27dc9b4935"
+    },
+    {
+      "path": "godot/scripts/campaign_scene.gd",
+      "bytes": 24567,
+      "sha256": "76be011e6088236818efe30d58ea2638eaa24d219a4604143d963175b8cb894a"
+    },
+    {
+      "path": "godot/scripts/cutscene_runner.gd",
+      "bytes": 14847,
+      "sha256": "abb0b2f1bbecc73434e8d5545e245e68884f9569f5ba6448f60eb70c35f34884"
+    },
+    {
+      "path": "godot/scripts/estacoes.gd",
+      "bytes": 2030,
+      "sha256": "0e7f66725f07e8c806dda7b825569c7af7dcb6957905b078e34bfcf5dc7237be"
+    },
+    {
+      "path": "godot/scripts/field_capture.gd",
+      "bytes": 46260,
+      "sha256": "42682ea2e2bbde85fbba2a7a4b248398d2209b3b6a703f033218c953fb73f2f0"
+    },
+    {
+      "path": "godot/scripts/npc.gd",
+      "bytes": 6879,
+      "sha256": "e5a85e276bf15f348259b6805ea499ff9291156f070c44f108d1213599a56790"
+    },
+    {
+      "path": "godot/scripts/player.gd",
+      "bytes": 13713,
+      "sha256": "536003ea2f2c981afd3393098ffa326d8f417234d3f94dd7b8048b349b4ac16c"
+    },
+    {
+      "path": "godot/scripts/prefs.gd",
+      "bytes": 2480,
+      "sha256": "52677171fe38dbd7efe70dcfe54be053338676a61cf79aae33c36ffd1d531653"
+    },
+    {
+      "path": "godot/scripts/qa_antes_depois.gd",
+      "bytes": 1113,
+      "sha256": "660701d283dda07b7b2d57d3830e00685d61d221367d2082801ce792ddda91ba"
+    },
+    {
+      "path": "godot/scripts/qa_colisoes.gd",
+      "bytes": 12986,
+      "sha256": "3aef64548577e83ae19f346d377170bbd30d7087ac94b8722215415487c25f7f"
+    },
+    {
+      "path": "godot/scripts/qa_first_day.gd",
+      "bytes": 10763,
+      "sha256": "1f64b6ee8165717a705b79ddc93b791cb32c77354702198ce649a2594d03ad52"
+    },
+    {
+      "path": "godot/scripts/qa_husbandry.gd",
+      "bytes": 17475,
+      "sha256": "d67fe595ecadac393e673150668ed279d6a98b589ba0085b666ad97b4186d54a"
+    },
+    {
+      "path": "godot/scripts/qa_oclusao.gd",
+      "bytes": 6868,
+      "sha256": "de3cade0927248a7b9b1304ce2b0d736a79fe9cae9907e3f01f01965b855c262"
+    },
+    {
+      "path": "godot/scripts/qa_pedidos.gd",
+      "bytes": 4494,
+      "sha256": "085530c80cf85514318e4a21a59696e380fb71fbfe6b7be1a830cc7572dc4436"
+    },
+    {
+      "path": "godot/scripts/qa_terreno.gd",
+      "bytes": 1244,
+      "sha256": "333c723b1a9936a8b911489e3d6811df02116d9cce1412263840c6081effcbcd"
+    },
+    {
+      "path": "godot/scripts/sim/agent_ai.gd",
+      "bytes": 4888,
+      "sha256": "a36edd3e49a104a4f557641d222a0bed8634bf3da3d2674bc7310ef7d8ed9e15"
+    },
+    {
+      "path": "godot/scripts/sim/agua_hero.gd",
+      "bytes": 5224,
+      "sha256": "bb58035b140af3bb1ffc17d6fd6d9655d8d1e90cf2c08100008da7e50ae3da1b"
+    },
+    {
+      "path": "godot/scripts/sim/appearance.gd",
+      "bytes": 14096,
+      "sha256": "1b4712003029b347d6d989ca12dfa16f178e72e2b7c30c56f7b19c56459d90e1"
+    },
+    {
+      "path": "godot/scripts/sim/atlas.gd",
+      "bytes": 9165,
+      "sha256": "3a98c7a860e804f0c0da1aa91dd935dd45b37108379af6116377e0448810f440"
+    },
+    {
+      "path": "godot/scripts/sim/campaign.gd",
+      "bytes": 54118,
+      "sha256": "396b3635b1cd92ea5f3ba7817f291785424c46479db81d4e1f5aa552ddd9ffa4"
+    },
+    {
+      "path": "godot/scripts/sim/catalogo.gd",
+      "bytes": 6811,
+      "sha256": "6ad7230b5dca9503e2ec527b32568789c0f7bd39ac1534eadd58f49a1fb2a765"
+    },
+    {
+      "path": "godot/scripts/sim/climate.gd",
+      "bytes": 3679,
+      "sha256": "4c3753b2d355e4d933d45e32f3ba862b991260a8343fae0e70aa04450af03793"
+    },
+    {
+      "path": "godot/scripts/sim/cutscenes.gd",
+      "bytes": 9779,
+      "sha256": "a33a2fbbfac1e8ca5311a710a000d82bcedc081872439b7b37b2dd7d84c28b6e"
+    },
+    {
+      "path": "godot/scripts/sim/ecology.gd",
+      "bytes": 12893,
+      "sha256": "c3d2713b8f354a602a77ee61a6e8c1544fd5c034ea743b08ade43ac85078ddcc"
+    },
+    {
+      "path": "godot/scripts/sim/encomendas.gd",
+      "bytes": 6964,
+      "sha256": "1ea46154f84ca9980d396f88139be8bc80cac12e59be173b7476cb7198f6a37e"
+    },
+    {
+      "path": "godot/scripts/sim/estados_visuais.gd",
+      "bytes": 3093,
+      "sha256": "b4ebcfdb3218e9151aa70bd9230b1ecf8d2cb882dca6d9e3bdca553cb4657d0f"
+    },
+    {
+      "path": "godot/scripts/sim/farm.gd",
+      "bytes": 12248,
+      "sha256": "1629dc79ad36ed2b5dba3f37cb10ccd07276f70cc3dfd4cd1bc8376a6d25f790"
+    },
+    {
+      "path": "godot/scripts/sim/fauna_eco.gd",
+      "bytes": 40897,
+      "sha256": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+    },
+    {
+      "path": "godot/scripts/sim/fauna_regional.gd",
+      "bytes": 12380,
+      "sha256": "f7721636a8a95b6ecfd3a61a20634fb96c3bdd8a4dc3d4ca6d2950076e009a42"
+    },
+    {
+      "path": "godot/scripts/sim/gelo.gd",
+      "bytes": 4384,
+      "sha256": "b147fa208f79bd18f53eb4387b095c4821050ee7f87e9b2e095cda6cb0c70fd6"
+    },
+    {
+      "path": "godot/scripts/sim/land.gd",
+      "bytes": 14076,
+      "sha256": "949c1f4a8de391f56367b5ebd4bb9e3373d58b796d8d086cf6e4c4c884499562"
+    },
+    {
+      "path": "godot/scripts/sim/layout_m15.gd",
+      "bytes": 9516,
+      "sha256": "4cf5e686c03b2965120bfdeb247a37665d5f2306d1d55be5740682947eb36f62"
+    },
+    {
+      "path": "godot/scripts/sim/moradores.gd",
+      "bytes": 32880,
+      "sha256": "b7baa319d3aecd045f7134fad22b14d76a37924ffe21ade1c6537719649ef232"
+    },
+    {
+      "path": "godot/scripts/sim/movimento.gd",
+      "bytes": 1099,
+      "sha256": "640921af10f53ab6c051830337f091e7b3bb4a43df29f2804661b4d9743c5065"
+    },
+    {
+      "path": "godot/scripts/sim/oclusao_fade.gd",
+      "bytes": 2932,
+      "sha256": "8bb4cfdaddc207082c2416a16870b3aecbd95142cdfae38f66cd7db670fee477"
+    },
+    {
+      "path": "godot/scripts/sim/oportunidades.gd",
+      "bytes": 23471,
+      "sha256": "ecac8fa67729f32226144863bdd297a6297bbac6fcc647296e8c5f1c97be6dcf"
+    },
+    {
+      "path": "godot/scripts/sim/poultry_care.gd",
+      "bytes": 10099,
+      "sha256": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd"
+    },
+    {
+      "path": "godot/scripts/sim/predio_geom.gd",
+      "bytes": 2202,
+      "sha256": "47cbfa15afc05cd9ef3f28ed2cbd52cb2b2e8fbc7a31335b86cb86a9030e9f84"
+    },
+    {
+      "path": "godot/scripts/sim/previsao.gd",
+      "bytes": 8417,
+      "sha256": "b9a9f4a9eb6b83a0ad6910d9f91ab87bbf1fbb298c0e248d914961b3c5d76bd3"
+    },
+    {
+      "path": "godot/scripts/sim/progress.gd",
+      "bytes": 11998,
+      "sha256": "6e4f92c5bfac5f0bcec8c8fdbe36097e7ed3ca516bf50ab31794ab1deb077581"
+    },
+    {
+      "path": "godot/scripts/sim/reimplantacao.gd",
+      "bytes": 3427,
+      "sha256": "1cb7bfcd77bcf4dd0e42c57fa2d503793515431cce77dfd71788226fa965e5ad"
+    },
+    {
+      "path": "godot/scripts/sim/rig_db.gd",
+      "bytes": 3688,
+      "sha256": "df1c77955ed33773a108c5d7c82bba28191cf84130d2a391a95d941b49c0582e"
+    },
+    {
+      "path": "godot/scripts/sim/save_store.gd",
+      "bytes": 4086,
+      "sha256": "5c3ae75bb15541a98eff7b93de59db764dee9b8158e907702e2054336b249d3a"
+    },
+    {
+      "path": "godot/scripts/sim/social.gd",
+      "bytes": 6595,
+      "sha256": "61db275a49ca4a3119d6e8ec972489e27b6706c50d3e30de5f33cad42ccf6cd5"
+    },
+    {
+      "path": "godot/scripts/sim/solo_vivo.gd",
+      "bytes": 9215,
+      "sha256": "f2c70382eb801370eff5dc5469d92b7ee0e776ce9b70b73512570c773ca1690a"
+    },
+    {
+      "path": "godot/scripts/sim/vento.gd",
+      "bytes": 2044,
+      "sha256": "32308b0b6c7cd1e694f8d29f75c507c090132ee02f184a0511b8ed041d5ed61a"
+    },
+    {
+      "path": "godot/scripts/sim/world_sim.gd",
+      "bytes": 19570,
+      "sha256": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810"
+    },
+    {
+      "path": "godot/scripts/smoke_m04.gd",
+      "bytes": 6590,
+      "sha256": "e398131f70bb2deeef645cb27cfdf7d6e88bd2a4f25dd4828b6c4e75b1a3dcbc"
+    },
+    {
+      "path": "godot/scripts/smoke_m06.gd",
+      "bytes": 36109,
+      "sha256": "06e3701f9b0874980686d8f896b770b7aec6ffbf5b52d850f8d0251f82130303"
+    },
+    {
+      "path": "godot/scripts/stage.gd",
+      "bytes": 5597,
+      "sha256": "1ce36b898b79bc207d2855f7f459123252119dd88f62b1fd263726fcafffc6e5"
+    },
+    {
+      "path": "godot/scripts/tests/ablation.gd",
+      "bytes": 728,
+      "sha256": "a07e75e7aac942a9e3af171aa1acd76e0ec3a9fd993c1f3af31962ff4e9b816b"
+    },
+    {
+      "path": "godot/scripts/tests/acoes_tests.gd",
+      "bytes": 3507,
+      "sha256": "cc6eedd6c62c3d478cad34e07f6057bfac2b667a514ee587e94226add558d557"
+    },
+    {
+      "path": "godot/scripts/tests/agua_tests.gd",
+      "bytes": 5741,
+      "sha256": "9c55b12ce2c9be0016717864a625db3c3efcb84d24b5338f17d1014875a1a8cb"
+    },
+    {
+      "path": "godot/scripts/tests/ambiente_tests.gd",
+      "bytes": 5108,
+      "sha256": "94fe0d4a030c2fa50662dff231239ecdb8191bfd15d86d64461fb8cfce8968cf"
+    },
+    {
+      "path": "godot/scripts/tests/animal_icon_tests.gd",
+      "bytes": 4061,
+      "sha256": "4f3ba03f79a06a39ad95371648442f8ebda65843559566aa1d9e99a846f9e4d7"
+    },
+    {
+      "path": "godot/scripts/tests/animal_route_tests.gd",
+      "bytes": 11453,
+      "sha256": "2fba82436cbc06b79d702496b68e763f3ede346cf8b1dc570bfac12a5db7a311"
+    },
+    {
+      "path": "godot/scripts/tests/appearance_tests.gd",
+      "bytes": 16121,
+      "sha256": "dd18bf40e85ccb131b586a6c3a92955c9df943fa9641cf4bb04b41368729ceeb"
+    },
+    {
+      "path": "godot/scripts/tests/atlas_tests.gd",
+      "bytes": 6834,
+      "sha256": "3f514cf3abb4c7f4945d24ee0616872f3d4543395684748f144bc580b1d03cd3"
+    },
+    {
+      "path": "godot/scripts/tests/audio_cleanup_tests.gd",
+      "bytes": 4105,
+      "sha256": "e03b0706025732189131e1b9cb2bd8be060e78fd3bb21eeb1bfd787cf59c8bf4"
+    },
+    {
+      "path": "godot/scripts/tests/audio_tests.gd",
+      "bytes": 3491,
+      "sha256": "a98335ef032dfcfaf582a3e37716d53d4d51943a46a35df66af62a36efb6720c"
+    },
+    {
+      "path": "godot/scripts/tests/campaign_tests.gd",
+      "bytes": 22819,
+      "sha256": "17d02754bd44704b8aa063cf8ec207032aef3332214df3f34d80d32607fd3f15"
+    },
+    {
+      "path": "godot/scripts/tests/chocar_tests.gd",
+      "bytes": 10047,
+      "sha256": "7a6c148deec51e74e7c1870cae5055a917274ab4a35a8fea6749a3e0ead2d6dd"
+    },
+    {
+      "path": "godot/scripts/tests/corpos_consistencia_tests.gd",
+      "bytes": 3834,
+      "sha256": "ad65a4bb14c74e37c5c8c9fd5e7f25e178af3eb5589a395b86b0ead82d4e6f97"
+    },
+    {
+      "path": "godot/scripts/tests/customizacao_matriz_tests.gd",
+      "bytes": 6616,
+      "sha256": "e11448c31320c5d5cf97b812c6a69b0e222effa152891bbede34198944d6f95d"
+    },
+    {
+      "path": "godot/scripts/tests/cutscene_tests.gd",
+      "bytes": 7766,
+      "sha256": "021e6dcb25da185768aa9ca99b4d62ac0c3cab3fc99cb97a0d1b01df17fe5a6d"
+    },
+    {
+      "path": "godot/scripts/tests/encomendas_tests.gd",
+      "bytes": 11625,
+      "sha256": "db013de4c34347203fcfdf94af0ff601a6aac7a275a7de4586baeaeb5b0e7f58"
+    },
+    {
+      "path": "godot/scripts/tests/escala_ativos_tests.gd",
+      "bytes": 7232,
+      "sha256": "f45432e111771c44c296e5a38707fcc750887e94df75cac1f9dcf49d8d092203"
+    },
+    {
+      "path": "godot/scripts/tests/escala_tests.gd",
+      "bytes": 7583,
+      "sha256": "d9cc684dbbb2ee7bed6949254c26a47fb275c1fc0efe129e736856a125ba7484"
+    },
+    {
+      "path": "godot/scripts/tests/estacoes_tests.gd",
+      "bytes": 2315,
+      "sha256": "1f862a54e028527ff8e231a32b5fcd99552a87d2bd9cb354de0a94b3b3813151"
+    },
+    {
+      "path": "godot/scripts/tests/estados_tests.gd",
+      "bytes": 2710,
+      "sha256": "99b1a302847ec7d805be94f95a96007a12b1958c29e32ffe559dffee363ac395"
+    },
+    {
+      "path": "godot/scripts/tests/fauna_regional_tests.gd",
+      "bytes": 8155,
+      "sha256": "c2ed4231bee1212b7bf29eccf71816fc946eb1962215f1bd452334ca7f77f59d"
+    },
+    {
+      "path": "godot/scripts/tests/feira_tests.gd",
+      "bytes": 1566,
+      "sha256": "8fc335c492d9d656bc6ad91a7d02259ad4b45ec5683d031e0e0098c41dafb9b5"
+    },
+    {
+      "path": "godot/scripts/tests/first_day_tests.gd",
+      "bytes": 16943,
+      "sha256": "3ade241d630aeb83f7380899a6e792df53cfad853f59ae53b61ccd48a40b421b"
+    },
+    {
+      "path": "godot/scripts/tests/flicker_compare.gd",
+      "bytes": 4425,
+      "sha256": "c8b65b0631c02674c8d4ef6b10cdd02f3e65611238549080d91403045d8d2423"
+    },
+    {
+      "path": "godot/scripts/tests/fogo_tests.gd",
+      "bytes": 3524,
+      "sha256": "079664c7a4195a364a2f6bda23c828299d60c6fe1754266cde18e82a0cd33127"
+    },
+    {
+      "path": "godot/scripts/tests/gait_tests.gd",
+      "bytes": 7581,
+      "sha256": "a4753e289c5fa89e808c3d06b5e0193cc3c36ed9618d4807aa97df0c3bd5e4d3"
+    },
+    {
+      "path": "godot/scripts/tests/gelo_tests.gd",
+      "bytes": 4461,
+      "sha256": "7610e88918b7881aa6bd97bff81e7df5a1d6391ae16c318ca9f47e725c7adb02"
+    },
+    {
+      "path": "godot/scripts/tests/hero_tests.gd",
+      "bytes": 8768,
+      "sha256": "ff5add91236589eef2d718f1e993965aa0857c36ec41980ac8bc5c5164c379b2"
+    },
+    {
+      "path": "godot/scripts/tests/historia_tests.gd",
+      "bytes": 2961,
+      "sha256": "12b338b61969898934fd9cb8dafa903452b73cec37ba30ac9e20bed7343c916f"
+    },
+    {
+      "path": "godot/scripts/tests/hud_layout_tests.gd",
+      "bytes": 9064,
+      "sha256": "994f966de4c4f5f8a0f282018178476de59d129f2d4e8f88becabf067ee42784"
+    },
+    {
+      "path": "godot/scripts/tests/husbandry_tests.gd",
+      "bytes": 21465,
+      "sha256": "1511912ea157a5bf9cd21be82c1d8c4ee16ab7e0c3bc063ce1923ebc7dec8e47"
+    },
+    {
+      "path": "godot/scripts/tests/ia_tests.gd",
+      "bytes": 10550,
+      "sha256": "6c257734b7c9534052a2812b021c4815257db29428e7e1544ddd53c8db2fe200"
+    },
+    {
+      "path": "godot/scripts/tests/interiores_povoado_tests.gd",
+      "bytes": 4939,
+      "sha256": "bfb8cdac96ad96da92f82c583c4ef592ce436a8b76228f223d6f30e3e71e2c80"
+    },
+    {
+      "path": "godot/scripts/tests/layout_tests.gd",
+      "bytes": 7387,
+      "sha256": "6d6f1c25f8755bbf152d73b9e92a52a7d1b52ad33109ed36ffee4255180f30e4"
+    },
+    {
+      "path": "godot/scripts/tests/legacy_animal_m03.gd",
+      "bytes": 5919,
+      "sha256": "f419e45eb09f3c9e8f96e9a38ada5b4a2003a2a7cf1cfbf519355cc91ac7c799"
+    },
+    {
+      "path": "godot/scripts/tests/longa_tests.gd",
+      "bytes": 4725,
+      "sha256": "34a7ef3695a86826bad8c0847cdb5301b7c91081b01972797811b5edb4854e55"
+    },
+    {
+      "path": "godot/scripts/tests/melhorias_tests.gd",
+      "bytes": 11602,
+      "sha256": "fb064aa29931c1c8de89e262d72a90faa3b8c95cc71056c0a16b435e3335eabd"
+    },
+    {
+      "path": "godot/scripts/tests/modal_ui_tests.gd",
+      "bytes": 13345,
+      "sha256": "622642bb1e2bceb294e0722c7fe16eeec59c6690f1fa239487d386d69ccac43a"
+    },
+    {
+      "path": "godot/scripts/tests/mundo_vivo_tests.gd",
+      "bytes": 6019,
+      "sha256": "90bdfbce472ae9cd689759af84fe6b06be935ba036ddbc0f9b47e9f3effdfc41"
+    },
+    {
+      "path": "godot/scripts/tests/oclusao_tests.gd",
+      "bytes": 6044,
+      "sha256": "bc5973cb334767cd0d765b61802c846d3a357e8f401bf6c342da7a7d511615bb"
+    },
+    {
+      "path": "godot/scripts/tests/oportunidades2_tests.gd",
+      "bytes": 8355,
+      "sha256": "37c55e6131883e7ae1983d459ada01fa41deec7bb2010b9f43a7e63486794017"
+    },
+    {
+      "path": "godot/scripts/tests/oportunidades_tests.gd",
+      "bytes": 5772,
+      "sha256": "794c381937313579d36de0ab0c19e38812530b115c27b022de1afe4c9ee9cac2"
+    },
+    {
+      "path": "godot/scripts/tests/pecuaria_tests.gd",
+      "bytes": 7958,
+      "sha256": "51615199fd5f5a0b7c483e552a1d9f0f682779d21ee7e972cc99a64ab0565ded"
+    },
+    {
+      "path": "godot/scripts/tests/pedidos_tests.gd",
+      "bytes": 16837,
+      "sha256": "a731696a7f5a19b1ac07ddad4a4f392b286a3393902a733b0b41dbf21c03b9d8"
+    },
+    {
+      "path": "godot/scripts/tests/pedidos_ui_tests.gd",
+      "bytes": 13788,
+      "sha256": "ead9a64af0195c731936ec96e383dc59beb9734119fb7411b1fa1fd8ed28a25d"
+    },
+    {
+      "path": "godot/scripts/tests/pesca_tests.gd",
+      "bytes": 4203,
+      "sha256": "52cfeaa1b8f204928e00bb8694ba9f210f29279a7c6b77a23d3d5689466a5383"
+    },
+    {
+      "path": "godot/scripts/tests/povoado_tests.gd",
+      "bytes": 6473,
+      "sha256": "9d7b203ae19f5246a1a2f37810bb2e610fe635e570a796edc3c6cabb77aa23eb"
+    },
+    {
+      "path": "godot/scripts/tests/prefs_tests.gd",
+      "bytes": 1892,
+      "sha256": "5904da9803bc10724a5adea01f8d03a9e65b7a8144da48aa97122cbf950de411"
+    },
+    {
+      "path": "godot/scripts/tests/previsao_tests.gd",
+      "bytes": 6008,
+      "sha256": "d3248e33e5264e0216567799b0fc574d11f97e6db8a1ba97f37dc32e2b9354ea"
+    },
+    {
+      "path": "godot/scripts/tests/progress_tests.gd",
+      "bytes": 20018,
+      "sha256": "3951192078e5e4921472a5cd2f200a63fc8cf41e7628f44960ffe22707e16136"
+    },
+    {
+      "path": "godot/scripts/tests/reimplantacao_tests.gd",
+      "bytes": 6574,
+      "sha256": "8831f26a5695e4f41a988749b57044256639c54a07acc378571ffec7dad6fa0e"
+    },
+    {
+      "path": "godot/scripts/tests/run_tests.gd",
+      "bytes": 4275,
+      "sha256": "944151cb60a1e7ec9b319309b4247be7418fdec85015d434e54e96f3d0054542"
+    },
+    {
+      "path": "godot/scripts/tests/scenarios.gd",
+      "bytes": 2088,
+      "sha256": "f9a9a3b99aa63456e8b843cc0b00c04852ba961750109c124fa49f214b7e9743"
+    },
+    {
+      "path": "godot/scripts/tests/servicos_tests.gd",
+      "bytes": 8862,
+      "sha256": "0e643e1d936e281c989c7ce80d1c1e59ed8ba68e4760fff59d0a8d9aa30b62d0"
+    },
+    {
+      "path": "godot/scripts/tests/sleep_scene_tests.gd",
+      "bytes": 2574,
+      "sha256": "abad6ea63b8d039d40b849843c1be6c9f6d060a5703d571a3e15e3f3109e8a20"
+    },
+    {
+      "path": "godot/scripts/tests/social_tests.gd",
+      "bytes": 6921,
+      "sha256": "fb754f712b38c4e01d6902f496a7fb43abc836f62bc1b001e70bb32da7f725ab"
+    },
+    {
+      "path": "godot/scripts/tests/solo_tests.gd",
+      "bytes": 10197,
+      "sha256": "992bd9439a19663a68da92e3757824106160bec93435eebbe5f1b44a6f758180"
+    },
+    {
+      "path": "godot/scripts/tests/world_tests.gd",
+      "bytes": 5923,
+      "sha256": "e7540f45bc3abfeecaf7aef1281b3ed330c2a915940bab891b653a3e4ac1c60e"
+    },
+    {
+      "path": "godot/scripts/title_menu.gd",
+      "bytes": 14510,
+      "sha256": "9037a6536d9731152ba5fcf1e2652d4620da9f8f49696cfc24d27924de630f72"
+    },
+    {
+      "path": "godot/scripts/touch.gd",
+      "bytes": 7563,
+      "sha256": "4604a86d587f149f1df84ea346315c8e3bc950377a2db866cae448b4215a7df9"
+    },
+    {
+      "path": "godot/scripts/ui_icon.gd",
+      "bytes": 6509,
+      "sha256": "7b601bcf7898ba632de459e719f539500b0a5a797b1fee7653f6eaa846c3d595"
+    },
+    {
+      "path": "godot/scripts/ui_kit.gd",
+      "bytes": 8222,
+      "sha256": "c8beaef2e24cb8a0cdce8a92b9e8982995bb9a0a36173ac8ed7d9d076d456c5f"
+    },
+    {
+      "path": "godot/scripts/ui_layout.gd",
+      "bytes": 1649,
+      "sha256": "9b17371ee1a2c8c2f2413a2e48ad846fcac3c90d97c7496922729eda02cfdb5a"
+    },
+    {
+      "path": "godot/scripts/ui_mapa.gd",
+      "bytes": 15912,
+      "sha256": "905e1125881af55a86400a4a811382508b3faab8171ba569a7dbabd56beea7bd"
+    },
+    {
+      "path": "godot/scripts/ui_meter.gd",
+      "bytes": 1272,
+      "sha256": "9b2ec235db80ecf5b310976741f1ca4847b9ff23da2381617306e092289ca9b2"
+    },
+    {
+      "path": "godot/scripts/ui_placa.gd",
+      "bytes": 3854,
+      "sha256": "593f94cfefa40d2f1838823dec3403efc757f7f86157fe2ea0ff01df96389ce6"
+    },
+    {
+      "path": "godot/scripts/vale.gd",
+      "bytes": 132218,
+      "sha256": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794"
+    },
+    {
+      "path": "godot/scripts/visitante.gd",
+      "bytes": 4003,
+      "sha256": "d5af790d255d62cc7e73dc1e266312aac7b3ad6cfc7ae5154480405054e00742"
+    },
+    {
+      "path": "godot/scripts/world_decor.gd",
+      "bytes": 23120,
+      "sha256": "7234444c8000988f042d728f9d895d80f714982cad6c9b6ba734c7d916701537"
+    },
+    {
+      "path": "godot/shaders/solo_vivo.gdshader",
+      "bytes": 3941,
+      "sha256": "6202aa90daffe693814c231d4ab549b407e137cd510ffa818a3336974f145cc2"
+    },
+    {
+      "path": "godot/shaders/vento.gdshader",
+      "bytes": 656,
+      "sha256": "45660a57c293784c9e56df74fa3509f970c60b26b05ccdbb8e500665fabc955f"
+    }
+  ]
+}

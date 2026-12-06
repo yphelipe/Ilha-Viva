@@ -1,0 +1,35 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=33 MB  nos=2
+M17_BOOT json_field             +    4 ms  mem=35 MB  nos=2
+M17_BOOT layout_atlas           +  192 ms  mem=37 MB  nos=2
+M17_BOOT chao_4_regioes         +  327 ms  mem=55 MB  nos=12
+M17_BOOT predios_paredes        +  330 ms  mem=56 MB  nos=117
+M17_BOOT sprites_interiores     +  366 ms  mem=68 MB  nos=2250
+M17_BOOT agua_polis             +  535 ms  mem=74 MB  nos=3080
+M17_BOOT heroi_camera           +  583 ms  mem=87 MB  nos=3096
+M17_BOOT decor_setup            + 1309 ms  mem=125 MB  nos=8675
+M17_BOOT ui                     + 1317 ms  mem=126 MB  nos=8695
+M17_BOOT start_world            + 1351 ms  mem=131 MB  nos=9271
+M17_BOOT agua_viva_nodes        + 1351 ms  mem=131 MB  nos=9273
+M17_BOOT agua_viva_setup        + 1352 ms  mem=131 MB  nos=9273
+M17_BOOT ambiente_setup         + 1352 ms  mem=131 MB  nos=9273
+M17_BOOT audio_titulo           + 1352 ms  mem=131 MB  nos=9273
+M17_BOOT pronto                 + 1877 ms  mem=134 MB  nos=9273
+PF37_COOP_ENTRY {"canonical":{"a":[1223.62,315.62],"b":[1237.33,320.0]},"collision":"","door_mid":"(1232.555, 318.475)","end":"(1242.881, 309.0212)","room":"galinheiro"}
+PF37_FIRST_DAY_SCENE_OK {"checks":23,"coop_entry":{"canonical":{"a":[1223.62,315.62],"b":[1237.33,320.0]},"collision":"","door_mid":"(1232.555, 318.475)","end":"(1242.881, 309.0212)","room":"galinheiro"},"day":101,"door_actions":{"closed":"Abrir porta","open":"Fechar porta"},"failures":0,"feed_inventory":9.0,"feed_trough":1.0,"hens":1,"images":0,"limit":"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.","minute":360.0,"money":463,"positions_scripted":true,"rendered":false,"resources_granted":false}
+PF38_HUSBANDRY_PHASE {"end":[1265.11499023438,349.293182373047],"max_frame_step_px":0.120155900716782,"minutes":7.75,"name":"cocho_observado","plans":1,"walked_px":44.1711873710155}
+PF38_HUSBANDRY_PHASE {"end":[1287.30969238281,343.729675292969],"max_frame_step_px":0.824059784412384,"minutes":15.0,"name":"retomada_apos_ameaca","plans":0,"walked_px":152.821074970067}
+ERROR: PF38_HUSBANDRY_SCENE: ave retoma o cocho após a ameaça sem salto de posição
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_husbandry.gd:21)
+       [1] run (res://scripts/qa_husbandry.gd:213)
+       [2] _observed (res://scripts/qa_husbandry.gd:120)
+PF38_HUSBANDRY_SCENE_FAIL ave retoma o cocho após a ameaça sem salto de posição
+ERROR: Capturas falharam
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _capture (res://scripts/vale.gd:2568)
+       [1] run (res://scripts/qa_husbandry.gd:214)
+       [2] _observed (res://scripts/qa_husbandry.gd:120)

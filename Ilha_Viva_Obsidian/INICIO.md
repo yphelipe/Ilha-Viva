@@ -1,9 +1,18 @@
 ---
 tags: [ilha-viva, indice]
-versao: "CP-2026-12-05-PF37"
+versao: "CP-2026-12-06-PF38"
 ---
 
-## Retomada vigente | PF-37, 05/12/2026
+## Retomada vigente | PF-38, 06/12/2026
+
+Começar por [[docs/checkpoints/CP-2026-12-06-PF38]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Fonte publicada `23f6ac57ce21e0bf226f593da559d982e5050186`, branch `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e marco M18-PF38. A ave entregue busca o cocho externo e o abrigo por rotas, respeita a porta e mantém posição no save. O avanço fora da câmera usa minutos efetivos; a virada não acrescenta refeições sem tempo. O HUD acomoda dinheiro e alertas sem sobreposição com a informação rural.
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+Retomar pela prioridade **PF-38.L1**, contrato 1× versus 10×/60×. Os testes locais de manejo, rota, HUD e ciclo prolongado têm provas positivas e negativas no snapshot. Herói/câmera dirigidos e capturas Linux não equivalem a playtest livre, aprovação artística ou teste no S23. IV-21 permanece **Não verificado**, com pendências históricas preservadas e zero gasto PixelLab. Não reiniciar o projeto nem substituir o trabalho do Claude ou Campo 20.
+
+## Retomada histórica PF-37, 05/12/2026
 
 Começar por [[docs/checkpoints/CP-2026-12-05-PF37]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Fonte de código `3ff8d3c`, branch `claude/chatgpt-m18-continuidade`; Godot 4.6.3 e marco M18-PF37. Controles modais, ícone bovino, descanso, moradores e saves da venda de madeira corrigidos, com testes positivos e negativos. A legenda da porta foi corrigida depois da inspeção da primeira tentativa. O snapshot concentra CI, APK, projeto, capturas, hashes e limites.
 

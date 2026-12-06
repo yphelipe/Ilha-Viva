@@ -1,0 +1,35 @@
+{
+	"checks": 23,
+	"coop_entry": {
+		"canonical": {
+			"a": [
+				1223.62,
+				315.62
+			],
+			"b": [
+				1237.33,
+				320.0
+			]
+		},
+		"collision": "",
+		"door_mid": "(1232.555, 318.475)",
+		"end": "(1242.881, 309.0212)",
+		"room": "galinheiro"
+	},
+	"day": 101,
+	"door_actions": {
+		"closed": "Abrir porta",
+		"open": "Fechar porta"
+	},
+	"failures": 0,
+	"feed_inventory": 9.0,
+	"feed_trough": 1.0,
+	"hens": 1,
+	"images": 0,
+	"limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+	"minute": 360.0,
+	"money": 463,
+	"positions_scripted": true,
+	"rendered": false,
+	"resources_granted": false
+}

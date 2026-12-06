@@ -1,0 +1,7 @@
+{
+  "variant": "sleep-scene",
+  "engine_exit": 0,
+  "expected_marker": "PF37_SLEEP_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

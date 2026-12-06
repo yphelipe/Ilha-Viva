@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "timeout",
+    "600s",
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-challenge-project",
+    "-s",
+    "res://scripts/tests/campaign_tests.gd"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-challenge-user",
+  "exit_code": 0,
+  "elapsed_seconds": 31.979,
+  "model_snapshot": "final-manifest.json",
+  "changed_from_final_project": [
+    "scripts/tests/campaign_tests.gd"
+  ],
+  "campaign_test_sha256": "17d02754bd44704b8aa063cf8ec207032aef3332214df3f34d80d32607fd3f15",
+  "log": "campaign-challenge.log"
+}

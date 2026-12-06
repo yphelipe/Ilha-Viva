@@ -1,0 +1,7 @@
+{
+  "variant": "pedidos-780x360",
+  "engine_exit": 0,
+  "expected_marker": "PF36_CAPTURE_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

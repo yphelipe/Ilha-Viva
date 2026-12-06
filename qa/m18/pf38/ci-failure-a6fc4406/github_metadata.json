@@ -1,0 +1,252 @@
+{
+  "captured_at_utc": "2026-12-06T04:48:11Z",
+  "provider": "GitHub connector",
+  "run_endpoint": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/runs/47608720099",
+  "job_endpoint": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/runs/47608720099/jobs?per_page=100",
+  "artifacts_endpoint": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/runs/47608720099/artifacts?per_page=100",
+  "run": {
+    "id": 47608720099,
+    "name": "Ilha Viva - Godot nativo M06",
+    "head_branch": "claude/chatgpt-m18-continuidade",
+    "head_sha": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+    "tree": "d685f723053a9efba762f92a89030582a938d04c",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "created_at": "2026-12-06T04:32:29Z",
+    "updated_at": "2026-12-06T04:45:20Z",
+    "run_started_at": "2026-12-06T04:32:29Z",
+    "url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47608720099"
+  },
+  "job": {
+    "id": 145953218932,
+    "run_id": 47608720099,
+    "workflow_name": "Ilha Viva - Godot nativo M06",
+    "head_branch": "claude/chatgpt-m18-continuidade",
+    "run_url": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/runs/47608720099",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOV-YTos8AAAAh-31hdA",
+    "head_sha": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+    "url": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/jobs/145953218932",
+    "html_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47608720099/job/145953218932",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-06T04:32:30Z",
+    "started_at": "2026-12-06T04:32:33Z",
+    "completed_at": "2026-12-06T04:45:19Z",
+    "name": "native",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-06T04:32:33Z",
+        "completed_at": "2026-12-06T04:32:34Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-06T04:32:34Z",
+        "completed_at": "2026-12-06T04:32:43Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-06T04:32:43Z",
+        "completed_at": "2026-12-06T04:32:43Z"
+      },
+      {
+        "name": "Preparar arte e mapa original",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-06T04:32:43Z",
+        "completed_at": "2026-12-06T04:36:32Z"
+      },
+      {
+        "name": "Godot oficial com SHA256 fixado",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-06T04:36:32Z",
+        "completed_at": "2026-12-06T04:36:34Z"
+      },
+      {
+        "name": "Importar projeto e smoke test headless",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6,
+        "started_at": "2026-12-06T04:36:34Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Capturas reais Godot via Xvfb",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Video real (Movie Maker) da cena",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Empacotar projeto editavel",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Publicar projeto editavel validado",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 11,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Run actions/setup-java@v4",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Run android-actions/setup-android@v3",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 13,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Templates oficiais e SDK Android",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 14,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Exportar APK de teste arm64",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 15,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 16,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Publicar projeto e APK de desenvolvimento",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 17,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:17Z"
+      },
+      {
+        "name": "Preservar diagnostico quando o gate reprovar",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-06T04:45:17Z",
+        "completed_at": "2026-12-06T04:45:18Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 35,
+        "started_at": "2026-12-06T04:45:18Z",
+        "completed_at": "2026-12-06T04:45:18Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 36,
+        "started_at": "2026-12-06T04:45:18Z",
+        "completed_at": "2026-12-06T04:45:18Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 37,
+        "started_at": "2026-12-06T04:45:18Z",
+        "completed_at": "2026-12-06T04:45:18Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/yphelipe/Ilha-Viva/check-runs/145953218932",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000001505,
+    "runner_name": "GitHub Actions 1000001505",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "artifacts": [
+    {
+      "id": 15970104457,
+      "node_id": "MDg6QXJ0aWZhY3QxNTk3MDEwNDQ1Nw==",
+      "name": "Ilha-Viva-PF38-diagnostico-falha",
+      "size_in_bytes": 67510,
+      "url": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/artifacts/15970104457",
+      "archive_download_url": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/artifacts/15970104457/zip",
+      "expired": false,
+      "digest": "sha256:0133f6d3001bf18ce685eabc8f189ac41776c795aa56044058d7a4e093f70799",
+      "created_at": "2026-12-06T04:45:18Z",
+      "updated_at": "2026-12-06T04:45:18Z",
+      "expires_at": "2026-12-20T04:45:17Z",
+      "workflow_run": {
+        "id": 47608720099,
+        "repository_id": 1474696098,
+        "head_repository_id": 1474696098,
+        "head_branch": "claude/chatgpt-m18-continuidade",
+        "head_sha": "a6fc4406f2856d78cb9eb97ffdff1819c673788c"
+      }
+    }
+  ],
+  "download": {
+    "tool": "GitHub.download_workflow_artifact",
+    "repo_full_name": "yphelipe/Ilha-Viva",
+    "artifact_id": 15970104457,
+    "file_name": "native-a6fc4406-failure.zip"
+  },
+  "job_log": {
+    "tool": "GitHub.fetch_workflow_job_logs",
+    "repo_full_name": "yphelipe/Ilha-Viva",
+    "job_id": 145953218932,
+    "content_encoding": "Texto decodificado pelo conector e preservado integralmente em UTF-8"
+  }
+}

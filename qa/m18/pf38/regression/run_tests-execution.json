@@ -1,0 +1,27 @@
+{
+  "suite": "run_tests",
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "--script",
+    "res://scripts/tests/run_tests.gd"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/run_tests-user",
+  "timeout_seconds": 180,
+  "timed_out": true,
+  "exit_code": null,
+  "elapsed_seconds": 180.09713759000078,
+  "expected_marker": "M04_TESTS_OK",
+  "marker_count": 0,
+  "error_lines": [],
+  "passed": false,
+  "log": {
+    "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/run_tests.log",
+    "bytes": 73,
+    "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+  }
+}

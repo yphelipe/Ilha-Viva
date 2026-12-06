@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "base_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "final_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "path": ".github/workflows/godot-native.yml",
+  "base_sha256": "aa4633d0bfecc1336f466a77f231002d3f46299b1f7bc3cce670b14495560557",
+  "final_sha256": "eb7b9a0f7a12f098a3230e31bcce582054385c62c9815ceed6802514460de3fb",
+  "steps": 17,
+  "all_run_commands_byte_identical": true,
+  "gate_commands_removed": 0,
+  "only_change": "include progress.log in failure artifact paths",
+  "reason": "first native failure artifact omitted the failing progress log; full job log was needed to diagnose it"
+}

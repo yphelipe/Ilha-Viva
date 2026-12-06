@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: as galinhas alimentadas botam ovos ao longo de 400 dias (33)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/longa_tests.gd:16)
+       [1] _init (res://scripts/tests/longa_tests.gd:79)
+M11_LONGA {"failures":1,"notes":{"encomendas_entregues":0,"encomendas_expiradas":3,"eventos_sociais":41,"ms_por_dia_simulado":121.7,"ovos_postos":33,"pintinhos_400d":0}}
+  - as galinhas alimentadas botam ovos ao longo de 400 dias (33)

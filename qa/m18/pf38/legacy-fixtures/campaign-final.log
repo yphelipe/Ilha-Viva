@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: porta aberta à noite expõe as galinhas (0 perdas)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/campaign_tests.gd:16)
+       [1] _init (res://scripts/tests/campaign_tests.gd:265)
+M06_CAMPAIGN {"failures":1,"notes":{"eggs_30d":24,"fox_blocked":129,"hens_lost_closed":0,"hens_lost_open":0,"lettuce_kg":42.3,"night_energy":1.0,"protection_scenarios":[{"blocked":37,"expenses":276,"feed_inventory":41.8317975023151,"living_hens":2,"lost":0,"mode":"closed","money":284,"rewards":60,"seed":4801},{"blocked":46,"expenses":276,"feed_inventory":41.8317975023151,"living_hens":2,"lost":0,"mode":"closed","money":284,"rewards":60,"seed":17},{"blocked":46,"expenses":276,"feed_inventory":41.8317975023151,"living_hens":2,"lost":0,"mode":"closed","money":284,"rewards":60,"seed":903},{"blocked":0,"expenses":276,"feed_inventory":41.818518033745,"living_hens":2,"lost":0,"mode":"open","money":284,"rewards":60,"seed":4801},{"blocked":0,"expenses":276,"feed_inventory":41.818518033745,"living_hens":2,"lost":0,"mode":"open","money":284,"rewards":60,"seed":17},{"blocked":0,"expenses":276,"feed_inventory":41.818518033745,"living_hens":2,"lost":0,"mode":"open","money":284,"rewards":60,"seed":903}]}}
+  - porta aberta à noite expõe as galinhas (0 perdas)

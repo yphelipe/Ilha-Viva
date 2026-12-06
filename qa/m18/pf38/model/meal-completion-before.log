@@ -1,0 +1,15 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: refeição iniciada termina o alvo existente mesmo após recuperar 90% da reserva
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] meal_completion (res://scripts/tests/husbandry_tests.gd:316)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:378)
+ERROR: FALHA: produção usa o mesmo animal alimentado e sua matéria
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] long_care (res://scripts/tests/husbandry_tests.gd:357)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:379)
+PF38_HUSBANDRY {"checks":133,"elapsed_ms":1959,"failures":2,"notes":{"closed_outside":{"consumed_C":0.956440946877912,"days":36,"eggs":9,"fox_blocked":0,"hens":1,"max_fauna_residual":0.000000000000321964677141295,"max_land_residual":0.000000000014590106900414,"ration_left_kg":7.4576488069898},"journey":{"birth":[735.0,444.0],"first_minute_px":16.4799957275391,"inside_after_open":true,"managed_feed_C":0.0527494614091892,"routes":11},"managed_cycle":{"consumed_C":0.946381479916725,"days":36,"eggs":8,"fox_blocked":2,"hens":1,"max_fauna_residual":0.000000000000309974268475344,"max_land_residual":0.0000000000154440904509556,"ration_left_kg":7.49634529122559},"meal_completion":{"consumed_C":0.004,"day":107,"fed_after":0.0342328188865757,"fed_before":0.0302328188865757,"minute":520.0,"reserve_before":0.108350129942685,"target_after":0.03708,"target_before":0.03708},"midnight":{"extra_feed_C":0.0,"minute":0.0,"observed":true},"scope":"Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."}}

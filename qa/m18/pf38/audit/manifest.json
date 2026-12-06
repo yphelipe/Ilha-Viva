@@ -1,0 +1,62 @@
+{
+  "path_base": "repository root",
+  "preservation": "Original logs/commands/reports are byte-identical; their absolute scratch paths are historical provenance. Use entries.path for persisted files. No XDG data included.",
+  "original_workspace_root": "/workspace/scratch/7630c5cc7a67",
+  "metadata": {
+    "status": "historical_review_before_daily_loop_fix",
+    "temporal_daily_fix_status_at_review": "assigned; not post-verified here",
+    "clock_parity": "only1x;10x/60x remain explicit pending contract",
+    "production_edits": false,
+    "no_human_approval": true
+  },
+  "files": [
+    {
+      "path": "qa/m18/pf38/audit/auditoria.json",
+      "sha256": "b7b48bb0ca9671c13e8e8f11cd0d4903ccd6ec2241b207adeed9e8ae1a1ecff4",
+      "bytes": 10707,
+      "source_workspace_relative": "qa-pf38/model-audit/auditoria.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/audit/daily-loop-before.json",
+      "sha256": "41550f77b38aacf7bd5bc873dc37b96358c173dd179297464408a12849ebc39c",
+      "bytes": 1375,
+      "source_workspace_relative": "qa-pf38/model-audit/daily-loop-before.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/audit/daily-loop-command.json",
+      "sha256": "0d5067cb46d00fd965f0c25d9c31f75db56f8ce7cf7dd99a0ec76750c3ce8b72",
+      "bytes": 457,
+      "source_workspace_relative": "qa-pf38/model-audit/daily-loop-command.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/audit/daily-loop-probe.gd",
+      "sha256": "a41911f01bffa06700f5b25f8f363d58c712ac32bbf169b3f4fa3197fcf66aff",
+      "bytes": 1671,
+      "source_workspace_relative": "qa-pf38/model-audit/daily-loop-probe.gd",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/audit/daily-loop.log",
+      "sha256": "f26cec0d021925b4ad25f2b75d28ff9b6d1946f6e0f79446d335001df833d035",
+      "bytes": 967,
+      "source_workspace_relative": "qa-pf38/model-audit/daily-loop.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/audit/daily-loop-before-fauna.gd",
+      "sha256": "fb0eda0af6dee4beda6d26167cd07a80ca7db13804f6076d9b64391c9a680cd1",
+      "bytes": 40517,
+      "source_workspace_relative": "qa-pf38/model-audit/daily-loop-before-fauna.gd",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/audit/README.md",
+      "sha256": "d4b14c9685c996b08e3b7e4e0862eb89aa5bd38dec97013ac46f6a65b66bde91",
+      "bytes": 1847,
+      "copy": "new concise evidence index"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: galinha abrigada gasta menos reserva no frio (0.015 contra 0.015 kg C)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/chocar_tests.gd:17)
+       [1] _init (res://scripts/tests/chocar_tests.gd:199)
+M09_CHOCAR {"failures":1,"notes":{"alarmes_300_noites":128,"births":7,"choca_encerrou_no_dia":21,"hen_hungry":0,"ovos_postos":4,"pintinhos":3,"reserva_abrigada_vs_exposta":[0.015,0.015]}}
+  - galinha abrigada gasta menos reserva no frio (0.015 contra 0.015 kg C)

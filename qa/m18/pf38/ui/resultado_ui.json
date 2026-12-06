@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "source_base": "cd21c4b230e708315c996f307a91732fb880fe71",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "scope": "PF-37.V5 / PF-38: composição e legibilidade do HUD. Nenhuma alteração de modelo, áudio, toque, escala do mundo ou arte.",
+  "files": [
+    {
+      "path": "godot/scripts/vale.gd",
+      "bytes": 128904,
+      "sha256": "c00f620f52913c88d473b798984a45373092fccedcad9ad9efc1ed10c965c5f4"
+    },
+    {
+      "path": "godot/scripts/tests/hud_layout_tests.gd",
+      "bytes": 9064,
+      "sha256": "994f966de4c4f5f8a0f282018178476de59d129f2d4e8f88becabf067ee42784"
+    }
+  ],
+  "baseline": {
+    "path": "baseline-project/scripts/vale.gd",
+    "sha256": "6ed07496113800a0ea0f9e20b8faf293d8147eb2a1d78bbecbfd688a74d8f725",
+    "byte_identical_to_base": true,
+    "test_identical_to_current": true,
+    "fixture": "project.godot e scripts copiados da base antes da correção; recursos e imports existentes por symlink; user:// isolado."
+  },
+  "commands": {
+    "baseline": {
+      "source_commit": "cd21c4b230e708315c996f307a91732fb880fe71",
+      "argv": [
+        "timeout",
+        "40s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/ui/baseline-project",
+        "-s",
+        "res://scripts/tests/hud_layout_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/ui/baseline-user",
+      "fixture": "Scripts copiados antes da correção; recursos e imports existentes ligados por symlink; teste novo idêntico ao checkout.",
+      "test_sha256": "994f966de4c4f5f8a0f282018178476de59d129f2d4e8f88becabf067ee42784",
+      "criterion_note": "A regra final exige molduras sem interseção; o ensaio inicial exigia 2 px livres e marcava o estado normal de 1 px de intervalo. Critério corrigido antes de alterar a produção.",
+      "exit_code": 1,
+      "unexpected_errors": []
+    },
+    "current": {
+      "source_base": "cd21c4b230e708315c996f307a91732fb880fe71",
+      "argv": [
+        "timeout",
+        "40s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+        "-s",
+        "res://scripts/tests/hud_layout_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/ui/current-user",
+      "test_sha256": "994f966de4c4f5f8a0f282018178476de59d129f2d4e8f88becabf067ee42784",
+      "exit_code": 0,
+      "unexpected_errors": []
+    },
+    "modal": {
+      "argv": [
+        "timeout",
+        "40s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+        "-s",
+        "res://scripts/tests/modal_ui_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/ui/modal-user",
+      "exit_code": 0
+    }
+  },
+  "results": [
+    {
+      "path": "hud-baseline.log",
+      "bytes": 47168,
+      "sha256": "552d637d6637e301eef46ed3131f2179ae50e266521c0fc669bfd9e7583d4e46",
+      "checks": 314,
+      "failures": 84,
+      "unexpected_errors": [],
+      "expected_negative": true
+    },
+    {
+      "path": "hud-current.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+      "checks": 314,
+      "failures": 0,
+      "unexpected_errors": [],
+      "expected_negative": false
+    },
+    {
+      "path": "modal-regression.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "checks": 90,
+      "failures": 0,
+      "unexpected_errors": [],
+      "expected_negative": false
+    }
+  ],
+  "reproduction": {
+    "before": {
+      "context": "640x360 texto1.0 destro com sede",
+      "money": "463 moedas\ncom sede",
+      "money_lines": 2,
+      "money_panel": [
+        428.0,
+        31.0,
+        86.0,
+        43.0
+      ],
+      "stock": "Cocho 1.0 kg • Ovos 0 • Galinhas 0",
+      "stock_lines": 1,
+      "stock_panel": [
+        428.0,
+        55.0,
+        194.0,
+        22.0
+      ]
+    },
+    "after": {
+      "context": "640x360 texto1.0 destro com sede",
+      "money": "463 moedas\ncom sede",
+      "money_lines": 2,
+      "money_panel": [
+        428.0,
+        33.0,
+        86.0,
+        43.0
+      ],
+      "stock": "Cocho 1.0 kg • Ovos 0 • Galinhas 0",
+      "stock_lines": 1,
+      "stock_panel": [
+        428.0,
+        80.0,
+        194.0,
+        22.0
+      ]
+    },
+    "cause": "money_label aceita altura variável; stock_label permanecia em y=58, e a moldura era calculada antes de atualizar o conteúdo. Textos maiores também ultrapassavam a largura disponível."
+  },
+  "coverage": [
+    "Retângulos reais dos Labels, molduras, barra e controles; limites de glifos e linhas visíveis.",
+    "640x360 e 780x360 na mesma árvore, com resize real.",
+    "Sem alertas, com sede e três alertas; moedas e ovos com números longos; cocho e horta via formatadores de produção.",
+    "Texto 1.0/1.4, destro/canhoto, margens headless simuladas de 40 px à esquerda e 32 à direita.",
+    "Atualização no mesmo quadro; redução após limpar alertas; moldura vazia ocultada; modo sem campanha.",
+    "Regressão modal de 90 verificações."
+  ],
+  "limits": [
+    "Layout e glifos medidos em headless; não foram produzidas novas capturas nesta frente. A raiz fará a renderização de cena no CI.",
+    "Margens foram injetadas em _hud_safe_insets na subclasse de teste. Não é prova de hardware/cutout do S23.",
+    "A suíte usa fonte normal e muito grande disponíveis na UI, controles em tamanho normal, ambos os lados. Não afirma cobertura combinatória de todos os tamanhos de controles.",
+    "Não houve instalação Android, aprovação artística ou playtest humano.",
+    "84 falhas negativas são asserções do mesmo conjunto, não 84 defeitos independentes."
+  ],
+  "preliminary_runs": [
+    "O ensaio inicial exigia 2 px de intervalo e sinalizava o estado antigo normal de 1 px. Critério corrigido para não interseção antes da alteração de produção; log inicial preservado com sufixo initial-spacing-criterion.",
+    "Ao ampliar para o HUD sem campanha, a fixture não tinha data.garden. Os logs fixture-missing-data contêm SCRIPT ERROR e não são positivos válidos. Corrigida a fixture para carregar field.json; os três logs finais acima estão sem erros inesperados."
+  ],
+  "new_em_dash_found": false,
+  "pixellab_calls": 0,
+  "documentation": [
+    "https://docs.godotengine.org/en/4.6/classes/class_label.html"
+  ],
+  "archive": {
+    "note": "Os hashes de produção em files identificam o snapshot testado antes da integração de manejo no mesmo vale.gd. Não afirmam igualdade com o vale.gd completo do checkout final.",
+    "tested_patch": "hud-layout-tested.patch",
+    "patch_sha256": "6b8e50b13f4fec04b0bab3ce5746d45522316a02ed8b59d9498981266eba467e",
+    "reconstructs_tested_vale_sha256": "c00f620f52913c88d473b798984a45373092fccedcad9ad9efc1ed10c965c5f4",
+    "reconstruction_verified_against_logged_hash": true,
+    "external_workdir": "/workspace/scratch/7630c5cc7a67/qa-pf38/ui",
+    "included": [
+      "hud-baseline.log",
+      "hud-current.log",
+      "modal-regression.log",
+      "hud-layout-tested.patch"
+    ],
+    "excluded": "Caches, XDG, assets, snapshots completos e ensaios preliminares inválidos não foram copiados."
+  }
+}

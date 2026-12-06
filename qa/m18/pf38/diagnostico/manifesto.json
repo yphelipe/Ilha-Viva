@@ -1,0 +1,1935 @@
+{
+  "schema": 1,
+  "reviewer": "orders_ui: verificação independente de integridade e contratos",
+  "source_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "source_tree": "d685f723053a9efba762f92a89030582a938d04c",
+  "run": {
+    "id": 47608720120,
+    "url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47608720120",
+    "conclusion": "success",
+    "conclusion_provenance": "conclusão do diagnóstico fornecida pela raiz; verificação local independente do artefato e de todos os resultados/exit codes"
+  },
+  "artifact": {
+    "id": 15970447231,
+    "bytes": 14498434,
+    "sha256": "73ff44b7394fd1853795e334cbc905a024544086b115fac00a0ddecc917d7c20",
+    "zip_sha256_verified": true,
+    "zip_crc_verified": true,
+    "extracted_metadata_and_36_pngs_match_zip": true,
+    "origin": "/workspace/scratch/7630c5cc7a67/qa-pf38/ci-downloads/diagnostic-a6fc4406"
+  },
+  "source_verification": {
+    "files_checked": 126,
+    "matches_checkout": 126,
+    "matches_commit": 126,
+    "divergences": [],
+    "files": [
+      {
+        "file": "godot/project.godot",
+        "sha256": "2381646455ecf61fd0f54595f9fc5ced9e743a4dcceb34c03759ccd474684d31",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/agua_viva.gd",
+        "sha256": "c8db8e509fcb0692a6416eecc8a168b4556542ddb5b2c6e3d35a6023ad6043c6",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/ambiente_vivo.gd",
+        "sha256": "d37227a1aa85eeeda823f053b8bdf0dd8e8a7c0a53b2e1d6c6b76c44feb7caec",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/animal.gd",
+        "sha256": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/animal_route.gd",
+        "sha256": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/aquatic.gd",
+        "sha256": "fb1f313b0fa7ba88eb9c90b5d5a3e26a58fec20e0a3c2a571a7f78887c5b307f",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/audio_manager.gd",
+        "sha256": "ca15625b425520eb2a52b38683fd0a8e49e59dd9e8660098be1aade21d912ba0",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/campaign_menu.gd",
+        "sha256": "1228ec0b25a1d4d12a2d8aad6314cb1c1d6a00646347c58708bc3e27dc9b4935",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/campaign_scene.gd",
+        "sha256": "76be011e6088236818efe30d58ea2638eaa24d219a4604143d963175b8cb894a",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/cutscene_runner.gd",
+        "sha256": "abb0b2f1bbecc73434e8d5545e245e68884f9569f5ba6448f60eb70c35f34884",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/estacoes.gd",
+        "sha256": "0e7f66725f07e8c806dda7b825569c7af7dcb6957905b078e34bfcf5dc7237be",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/field_capture.gd",
+        "sha256": "42682ea2e2bbde85fbba2a7a4b248398d2209b3b6a703f033218c953fb73f2f0",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/npc.gd",
+        "sha256": "e5a85e276bf15f348259b6805ea499ff9291156f070c44f108d1213599a56790",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/player.gd",
+        "sha256": "536003ea2f2c981afd3393098ffa326d8f417234d3f94dd7b8048b349b4ac16c",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/prefs.gd",
+        "sha256": "52677171fe38dbd7efe70dcfe54be053338676a61cf79aae33c36ffd1d531653",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/qa_antes_depois.gd",
+        "sha256": "660701d283dda07b7b2d57d3830e00685d61d221367d2082801ce792ddda91ba",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/qa_colisoes.gd",
+        "sha256": "3aef64548577e83ae19f346d377170bbd30d7087ac94b8722215415487c25f7f",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/qa_first_day.gd",
+        "sha256": "1f64b6ee8165717a705b79ddc93b791cb32c77354702198ce649a2594d03ad52",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/qa_husbandry.gd",
+        "sha256": "d67fe595ecadac393e673150668ed279d6a98b589ba0085b666ad97b4186d54a",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/qa_oclusao.gd",
+        "sha256": "de3cade0927248a7b9b1304ce2b0d736a79fe9cae9907e3f01f01965b855c262",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/qa_pedidos.gd",
+        "sha256": "085530c80cf85514318e4a21a59696e380fb71fbfe6b7be1a830cc7572dc4436",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/qa_terreno.gd",
+        "sha256": "333c723b1a9936a8b911489e3d6811df02116d9cce1412263840c6081effcbcd",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/agent_ai.gd",
+        "sha256": "a36edd3e49a104a4f557641d222a0bed8634bf3da3d2674bc7310ef7d8ed9e15",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/agua_hero.gd",
+        "sha256": "bb58035b140af3bb1ffc17d6fd6d9655d8d1e90cf2c08100008da7e50ae3da1b",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/appearance.gd",
+        "sha256": "1b4712003029b347d6d989ca12dfa16f178e72e2b7c30c56f7b19c56459d90e1",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/atlas.gd",
+        "sha256": "3a98c7a860e804f0c0da1aa91dd935dd45b37108379af6116377e0448810f440",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/campaign.gd",
+        "sha256": "396b3635b1cd92ea5f3ba7817f291785424c46479db81d4e1f5aa552ddd9ffa4",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/catalogo.gd",
+        "sha256": "6ad7230b5dca9503e2ec527b32568789c0f7bd39ac1534eadd58f49a1fb2a765",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/climate.gd",
+        "sha256": "4c3753b2d355e4d933d45e32f3ba862b991260a8343fae0e70aa04450af03793",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/cutscenes.gd",
+        "sha256": "a33a2fbbfac1e8ca5311a710a000d82bcedc081872439b7b37b2dd7d84c28b6e",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/ecology.gd",
+        "sha256": "c3d2713b8f354a602a77ee61a6e8c1544fd5c034ea743b08ade43ac85078ddcc",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/encomendas.gd",
+        "sha256": "1ea46154f84ca9980d396f88139be8bc80cac12e59be173b7476cb7198f6a37e",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/estados_visuais.gd",
+        "sha256": "b4ebcfdb3218e9151aa70bd9230b1ecf8d2cb882dca6d9e3bdca553cb4657d0f",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/farm.gd",
+        "sha256": "1629dc79ad36ed2b5dba3f37cb10ccd07276f70cc3dfd4cd1bc8376a6d25f790",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/fauna_eco.gd",
+        "sha256": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/fauna_regional.gd",
+        "sha256": "f7721636a8a95b6ecfd3a61a20634fb96c3bdd8a4dc3d4ca6d2950076e009a42",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/gelo.gd",
+        "sha256": "b147fa208f79bd18f53eb4387b095c4821050ee7f87e9b2e095cda6cb0c70fd6",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/land.gd",
+        "sha256": "949c1f4a8de391f56367b5ebd4bb9e3373d58b796d8d086cf6e4c4c884499562",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/layout_m15.gd",
+        "sha256": "4cf5e686c03b2965120bfdeb247a37665d5f2306d1d55be5740682947eb36f62",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/moradores.gd",
+        "sha256": "b7baa319d3aecd045f7134fad22b14d76a37924ffe21ade1c6537719649ef232",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/movimento.gd",
+        "sha256": "640921af10f53ab6c051830337f091e7b3bb4a43df29f2804661b4d9743c5065",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/oclusao_fade.gd",
+        "sha256": "8bb4cfdaddc207082c2416a16870b3aecbd95142cdfae38f66cd7db670fee477",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/oportunidades.gd",
+        "sha256": "ecac8fa67729f32226144863bdd297a6297bbac6fcc647296e8c5f1c97be6dcf",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/poultry_care.gd",
+        "sha256": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/predio_geom.gd",
+        "sha256": "47cbfa15afc05cd9ef3f28ed2cbd52cb2b2e8fbc7a31335b86cb86a9030e9f84",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/previsao.gd",
+        "sha256": "b9a9f4a9eb6b83a0ad6910d9f91ab87bbf1fbb298c0e248d914961b3c5d76bd3",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/progress.gd",
+        "sha256": "6e4f92c5bfac5f0bcec8c8fdbe36097e7ed3ca516bf50ab31794ab1deb077581",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/reimplantacao.gd",
+        "sha256": "1cb7bfcd77bcf4dd0e42c57fa2d503793515431cce77dfd71788226fa965e5ad",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/rig_db.gd",
+        "sha256": "df1c77955ed33773a108c5d7c82bba28191cf84130d2a391a95d941b49c0582e",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/save_store.gd",
+        "sha256": "5c3ae75bb15541a98eff7b93de59db764dee9b8158e907702e2054336b249d3a",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/social.gd",
+        "sha256": "61db275a49ca4a3119d6e8ec972489e27b6706c50d3e30de5f33cad42ccf6cd5",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/solo_vivo.gd",
+        "sha256": "f2c70382eb801370eff5dc5469d92b7ee0e776ce9b70b73512570c773ca1690a",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/vento.gd",
+        "sha256": "32308b0b6c7cd1e694f8d29f75c507c090132ee02f184a0511b8ed041d5ed61a",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/sim/world_sim.gd",
+        "sha256": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/smoke_m04.gd",
+        "sha256": "e398131f70bb2deeef645cb27cfdf7d6e88bd2a4f25dd4828b6c4e75b1a3dcbc",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/smoke_m06.gd",
+        "sha256": "06e3701f9b0874980686d8f896b770b7aec6ffbf5b52d850f8d0251f82130303",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/stage.gd",
+        "sha256": "1ce36b898b79bc207d2855f7f459123252119dd88f62b1fd263726fcafffc6e5",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/ablation.gd",
+        "sha256": "a07e75e7aac942a9e3af171aa1acd76e0ec3a9fd993c1f3af31962ff4e9b816b",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/acoes_tests.gd",
+        "sha256": "cc6eedd6c62c3d478cad34e07f6057bfac2b667a514ee587e94226add558d557",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/agua_tests.gd",
+        "sha256": "9c55b12ce2c9be0016717864a625db3c3efcb84d24b5338f17d1014875a1a8cb",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/ambiente_tests.gd",
+        "sha256": "94fe0d4a030c2fa50662dff231239ecdb8191bfd15d86d64461fb8cfce8968cf",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/animal_icon_tests.gd",
+        "sha256": "4f3ba03f79a06a39ad95371648442f8ebda65843559566aa1d9e99a846f9e4d7",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/animal_route_tests.gd",
+        "sha256": "2fba82436cbc06b79d702496b68e763f3ede346cf8b1dc570bfac12a5db7a311",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/appearance_tests.gd",
+        "sha256": "dd18bf40e85ccb131b586a6c3a92955c9df943fa9641cf4bb04b41368729ceeb",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/atlas_tests.gd",
+        "sha256": "3f514cf3abb4c7f4945d24ee0616872f3d4543395684748f144bc580b1d03cd3",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/audio_cleanup_tests.gd",
+        "sha256": "e03b0706025732189131e1b9cb2bd8be060e78fd3bb21eeb1bfd787cf59c8bf4",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/audio_tests.gd",
+        "sha256": "a98335ef032dfcfaf582a3e37716d53d4d51943a46a35df66af62a36efb6720c",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/campaign_tests.gd",
+        "sha256": "17d02754bd44704b8aa063cf8ec207032aef3332214df3f34d80d32607fd3f15",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/chocar_tests.gd",
+        "sha256": "7a6c148deec51e74e7c1870cae5055a917274ab4a35a8fea6749a3e0ead2d6dd",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/corpos_consistencia_tests.gd",
+        "sha256": "ad65a4bb14c74e37c5c8c9fd5e7f25e178af3eb5589a395b86b0ead82d4e6f97",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/customizacao_matriz_tests.gd",
+        "sha256": "e11448c31320c5d5cf97b812c6a69b0e222effa152891bbede34198944d6f95d",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/cutscene_tests.gd",
+        "sha256": "021e6dcb25da185768aa9ca99b4d62ac0c3cab3fc99cb97a0d1b01df17fe5a6d",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/encomendas_tests.gd",
+        "sha256": "db013de4c34347203fcfdf94af0ff601a6aac7a275a7de4586baeaeb5b0e7f58",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/escala_ativos_tests.gd",
+        "sha256": "f45432e111771c44c296e5a38707fcc750887e94df75cac1f9dcf49d8d092203",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/escala_tests.gd",
+        "sha256": "d9cc684dbbb2ee7bed6949254c26a47fb275c1fc0efe129e736856a125ba7484",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/estacoes_tests.gd",
+        "sha256": "1f862a54e028527ff8e231a32b5fcd99552a87d2bd9cb354de0a94b3b3813151",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/estados_tests.gd",
+        "sha256": "99b1a302847ec7d805be94f95a96007a12b1958c29e32ffe559dffee363ac395",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/fauna_regional_tests.gd",
+        "sha256": "c2ed4231bee1212b7bf29eccf71816fc946eb1962215f1bd452334ca7f77f59d",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/feira_tests.gd",
+        "sha256": "8fc335c492d9d656bc6ad91a7d02259ad4b45ec5683d031e0e0098c41dafb9b5",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/first_day_tests.gd",
+        "sha256": "3ade241d630aeb83f7380899a6e792df53cfad853f59ae53b61ccd48a40b421b",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/flicker_compare.gd",
+        "sha256": "c8b65b0631c02674c8d4ef6b10cdd02f3e65611238549080d91403045d8d2423",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/fogo_tests.gd",
+        "sha256": "079664c7a4195a364a2f6bda23c828299d60c6fe1754266cde18e82a0cd33127",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/gait_tests.gd",
+        "sha256": "a4753e289c5fa89e808c3d06b5e0193cc3c36ed9618d4807aa97df0c3bd5e4d3",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/gelo_tests.gd",
+        "sha256": "7610e88918b7881aa6bd97bff81e7df5a1d6391ae16c318ca9f47e725c7adb02",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/hero_tests.gd",
+        "sha256": "ff5add91236589eef2d718f1e993965aa0857c36ec41980ac8bc5c5164c379b2",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/historia_tests.gd",
+        "sha256": "12b338b61969898934fd9cb8dafa903452b73cec37ba30ac9e20bed7343c916f",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/hud_layout_tests.gd",
+        "sha256": "994f966de4c4f5f8a0f282018178476de59d129f2d4e8f88becabf067ee42784",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/husbandry_tests.gd",
+        "sha256": "1511912ea157a5bf9cd21be82c1d8c4ee16ab7e0c3bc063ce1923ebc7dec8e47",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/ia_tests.gd",
+        "sha256": "6c257734b7c9534052a2812b021c4815257db29428e7e1544ddd53c8db2fe200",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/interiores_povoado_tests.gd",
+        "sha256": "bfb8cdac96ad96da92f82c583c4ef592ce436a8b76228f223d6f30e3e71e2c80",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/layout_tests.gd",
+        "sha256": "6d6f1c25f8755bbf152d73b9e92a52a7d1b52ad33109ed36ffee4255180f30e4",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/legacy_animal_m03.gd",
+        "sha256": "f419e45eb09f3c9e8f96e9a38ada5b4a2003a2a7cf1cfbf519355cc91ac7c799",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/longa_tests.gd",
+        "sha256": "34a7ef3695a86826bad8c0847cdb5301b7c91081b01972797811b5edb4854e55",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/melhorias_tests.gd",
+        "sha256": "fb064aa29931c1c8de89e262d72a90faa3b8c95cc71056c0a16b435e3335eabd",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/modal_ui_tests.gd",
+        "sha256": "622642bb1e2bceb294e0722c7fe16eeec59c6690f1fa239487d386d69ccac43a",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/mundo_vivo_tests.gd",
+        "sha256": "90bdfbce472ae9cd689759af84fe6b06be935ba036ddbc0f9b47e9f3effdfc41",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/oclusao_tests.gd",
+        "sha256": "bc5973cb334767cd0d765b61802c846d3a357e8f401bf6c342da7a7d511615bb",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/oportunidades2_tests.gd",
+        "sha256": "37c55e6131883e7ae1983d459ada01fa41deec7bb2010b9f43a7e63486794017",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/oportunidades_tests.gd",
+        "sha256": "794c381937313579d36de0ab0c19e38812530b115c27b022de1afe4c9ee9cac2",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/pecuaria_tests.gd",
+        "sha256": "51615199fd5f5a0b7c483e552a1d9f0f682779d21ee7e972cc99a64ab0565ded",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/pedidos_tests.gd",
+        "sha256": "a731696a7f5a19b1ac07ddad4a4f392b286a3393902a733b0b41dbf21c03b9d8",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/pedidos_ui_tests.gd",
+        "sha256": "ead9a64af0195c731936ec96e383dc59beb9734119fb7411b1fa1fd8ed28a25d",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/pesca_tests.gd",
+        "sha256": "52cfeaa1b8f204928e00bb8694ba9f210f29279a7c6b77a23d3d5689466a5383",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/povoado_tests.gd",
+        "sha256": "9d7b203ae19f5246a1a2f37810bb2e610fe635e570a796edc3c6cabb77aa23eb",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/prefs_tests.gd",
+        "sha256": "5904da9803bc10724a5adea01f8d03a9e65b7a8144da48aa97122cbf950de411",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/previsao_tests.gd",
+        "sha256": "d3248e33e5264e0216567799b0fc574d11f97e6db8a1ba97f37dc32e2b9354ea",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/progress_tests.gd",
+        "sha256": "f7029cccaab5f78fc35a2d8d62a2d0323c2a6ddf63474c83e3532c2cc14ff3a3",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/reimplantacao_tests.gd",
+        "sha256": "8831f26a5695e4f41a988749b57044256639c54a07acc378571ffec7dad6fa0e",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/run_tests.gd",
+        "sha256": "944151cb60a1e7ec9b319309b4247be7418fdec85015d434e54e96f3d0054542",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/scenarios.gd",
+        "sha256": "f9a9a3b99aa63456e8b843cc0b00c04852ba961750109c124fa49f214b7e9743",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/servicos_tests.gd",
+        "sha256": "0e643e1d936e281c989c7ce80d1c1e59ed8ba68e4760fff59d0a8d9aa30b62d0",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/sleep_scene_tests.gd",
+        "sha256": "abad6ea63b8d039d40b849843c1be6c9f6d060a5703d571a3e15e3f3109e8a20",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/social_tests.gd",
+        "sha256": "fb754f712b38c4e01d6902f496a7fb43abc836f62bc1b001e70bb32da7f725ab",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/solo_tests.gd",
+        "sha256": "992bd9439a19663a68da92e3757824106160bec93435eebbe5f1b44a6f758180",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/tests/world_tests.gd",
+        "sha256": "e7540f45bc3abfeecaf7aef1281b3ed330c2a915940bab891b653a3e4ac1c60e",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/title_menu.gd",
+        "sha256": "9037a6536d9731152ba5fcf1e2652d4620da9f8f49696cfc24d27924de630f72",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/touch.gd",
+        "sha256": "4604a86d587f149f1df84ea346315c8e3bc950377a2db866cae448b4215a7df9",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/ui_icon.gd",
+        "sha256": "7b601bcf7898ba632de459e719f539500b0a5a797b1fee7653f6eaa846c3d595",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/ui_kit.gd",
+        "sha256": "c8beaef2e24cb8a0cdce8a92b9e8982995bb9a0a36173ac8ed7d9d076d456c5f",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/ui_layout.gd",
+        "sha256": "9b17371ee1a2c8c2f2413a2e48ad846fcac3c90d97c7496922729eda02cfdb5a",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/ui_mapa.gd",
+        "sha256": "905e1125881af55a86400a4a811382508b3faab8171ba569a7dbabd56beea7bd",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/ui_meter.gd",
+        "sha256": "9b2ec235db80ecf5b310976741f1ca4847b9ff23da2381617306e092289ca9b2",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/ui_placa.gd",
+        "sha256": "593f94cfefa40d2f1838823dec3403efc757f7f86157fe2ea0ff01df96389ce6",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/vale.gd",
+        "sha256": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/visitante.gd",
+        "sha256": "d5af790d255d62cc7e73dc1e266312aac7b3ad6cfc7ae5154480405054e00742",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      },
+      {
+        "file": "godot/scripts/world_decor.gd",
+        "sha256": "7234444c8000988f042d728f9d895d80f714982cad6c9b6ba734c7d916701537",
+        "matches_checkout": true,
+        "matches_published_commit": true
+      }
+    ]
+  },
+  "resource_fixture": {
+    "fixture_source": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+    "fixture_apk_sha256": "726a03029196ae29cc1131d8625067993ac8d9c27d3855c2df0a83f95281d5da",
+    "counts": {
+      "data": 20,
+      "imported": 9232,
+      "metadata": 9232
+    }
+  },
+  "capture_verification": {
+    "manifest": "captures.json",
+    "manifest_sha256": "3e66fff2fa44d095ab9ef4a43683a430cb0cbf2c94f39f610f6faacbb4d678d6",
+    "files_checked": 36,
+    "files_decoded": 36,
+    "hash_mismatches": [],
+    "size_mismatches": [],
+    "archived_pngs": 14,
+    "selection": "12 PNGs de manejo PF38 e dois PF37_06_manejo_cocho, um por largura. Os outros 22 permanecem no artefato original.",
+    "files": [
+      {
+        "file": "capturas/pedidos-640x360/pf36_01_loja_reserva.png",
+        "bytes": 89568,
+        "sha256": "57fd5a7ff890637103396414c6d58af370d3054caae0779318b7ef2c04fc74f1",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-640x360/pf36_02_pedidos.png",
+        "bytes": 92296,
+        "sha256": "c97cb34e03e61e721fe36d0b670b468450146bb7d9fe2aab9e9f6d1c7b1776c0",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-640x360/pf36_03_caixa.png",
+        "bytes": 84240,
+        "sha256": "cfc1460982ca95f59f5f6e35e86d53252ff75ca9dc47648f5e9495d2354d7b4c",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-640x360/pf36_04_retirada_parcial.png",
+        "bytes": 88727,
+        "sha256": "577d3cfbb752da123b1709d28c683ba94910ce57ac22b578426a89611f39c2f5",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-640x360/pf36_05_encomendas.png",
+        "bytes": 96481,
+        "sha256": "94517abebb099fbdae9b506ae7481cf9446555a1e77b77c2dcb6e1940cf8eb9f",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-640x360/pf37_01_primeira_manha.png",
+        "bytes": 488453,
+        "sha256": "b40054481be58bd7f041b0b3df708f55dcfa12e0f23cf61d00399f7798787579",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-640x360/pf37_02_plantio_rega.png",
+        "bytes": 498766,
+        "sha256": "1b9db4c4abe7848de0f38ce45acb226c71103ed37094863e2f1c07b4fcb97e41",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+        "bytes": 507699,
+        "sha256": "1af2d4ce29aecbc38ee11c67f0c44290f33c9480c45e0a9520db854559ae2a21",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-640x360/pf37_04_pedidos_reais.png",
+        "bytes": 102055,
+        "sha256": "3987c4d7aeadec5673812a271acdf510981157c6960109f6b07363f6dbce09a4",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-640x360/pf37_05_primeira_entrega.png",
+        "bytes": 488373,
+        "sha256": "595834fe707925ff667485b4b151c282fe0cd3bd35108c8680d0be22fea52572",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+        "bytes": 492537,
+        "sha256": "e5a7c6ead8c2c8bd6ff7ed2124c802eaff94706598d40f773e5a0e9f8bb59f4a",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/primeiro-dia-640x360/pf37_07_save_recarregado.png",
+        "bytes": 76415,
+        "sha256": "a6186be2687c4cedb0342fae371fe5d805041670c2e4d1fec7f02fc4d172b875",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+        "bytes": 509678,
+        "sha256": "cc970a7ae14cf94ea1bfa4fa62af19f0438ce74707cedb0a4051e203ed1f523e",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+        "bytes": 506983,
+        "sha256": "4b572ff613dfc968f3c96c9517376919115b8f6be7f439d1b721bcc3f47795c5",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+        "bytes": 440188,
+        "sha256": "8bd6fa772beefcea7614ed309305043a4c18cff265848fb9602a875f751c9147",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+        "bytes": 493977,
+        "sha256": "59bbd937ed3cd54a50fc5e5f54eacde1dba4e642e4eb130fcb7e5087224ed55e",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+        "bytes": 492972,
+        "sha256": "1c61afa087e879f64af143e9a9382984c37f6635e00965c7f017bef449bbe608",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+        "bytes": 524342,
+        "sha256": "dd500b7b49c6120bf3282bb6e2596a971cbabbd086195e917b5255a28e19f02f",
+        "dimensions": [
+          640,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/pedidos-780x360/pf36_01_loja_reserva.png",
+        "bytes": 183605,
+        "sha256": "65a385daf732ba0c0ae0269c3a96d70ec6c818eec0607b0ca4b26ca1a64e6290",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-780x360/pf36_02_pedidos.png",
+        "bytes": 191333,
+        "sha256": "a3b8f21243ee3e92f3a922d3112b049ee639b72f17e6e3d7c0734b7e00699836",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-780x360/pf36_03_caixa.png",
+        "bytes": 183196,
+        "sha256": "5eda1ab09b8c4e442b038f294bad48b0db51d4e12afc3a4a875fcbf0616c80e0",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-780x360/pf36_04_retirada_parcial.png",
+        "bytes": 188491,
+        "sha256": "e0b879a657280bd35be861ca7b74d5fc22387c63c914afd5b1de4e55736f8ddd",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/pedidos-780x360/pf36_05_encomendas.png",
+        "bytes": 196064,
+        "sha256": "a9d3a3ab01546bf7353e485bb6843c21d9953f237d1f7aced06cb0425bae07dc",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-780x360/pf37_01_primeira_manha.png",
+        "bytes": 591209,
+        "sha256": "6c11e91692762559cca5501f0039c0c98238a1a50fde4b3e33566ce5d25c602b",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-780x360/pf37_02_plantio_rega.png",
+        "bytes": 610901,
+        "sha256": "fc1b8b27a8c2503bef6b8a145e7224ad54300660814f1803fea0cb52a080fc26",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+        "bytes": 633447,
+        "sha256": "b76207739fccee76364cbb14cb4c82996acfebb72a24167e4ff5f227a5f44381",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-780x360/pf37_04_pedidos_reais.png",
+        "bytes": 214572,
+        "sha256": "f1e66ecb050bd67179fa0d8a6baad2be9c04156eb63e93d1f4506ab6de57d03e",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-780x360/pf37_05_primeira_entrega.png",
+        "bytes": 597274,
+        "sha256": "f85559454f7523d509588e38a778f95c73704dacadb15715efd8125e6f031cf7",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+        "bytes": 608580,
+        "sha256": "7736527bf92fe5359afb2c8cea77b2ce9a0b45c8169131c537841c60fcb1b92f",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/primeiro-dia-780x360/pf37_07_save_recarregado.png",
+        "bytes": 180869,
+        "sha256": "35a65e6377cc50ea1e13ab496b4bdbecd17e35560c190514f4803e776fa68c3e",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": false
+      },
+      {
+        "file": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+        "bytes": 623851,
+        "sha256": "b33b4b3768991104b89c8007fcb4a8b5fbd465010847919671cf7ac3c0dae0a1",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+        "bytes": 618945,
+        "sha256": "48ab2ca76b40629527e34fe69375ed941c2867c4d70596227bfdcf60eb6fba5c",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+        "bytes": 540503,
+        "sha256": "5531c406b90e726f0d358d3c3b1c555ad506878b2839fac2d1e89225efe020b1",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+        "bytes": 607679,
+        "sha256": "dc996f33bec9e253c89fd61e166405eab85aecfdacf2d4b8f45defc05a1d716f",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+        "bytes": 607958,
+        "sha256": "36f226c6a4cb6d18f352fe6bee673e08598f490d1db1bee0b55e6e494b54d0a9",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      },
+      {
+        "file": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+        "bytes": 642743,
+        "sha256": "94821019b6a6dc15f9ec33796c228b594565e6dbff49e44fb3d4ecd033f95304",
+        "dimensions": [
+          780,
+          360
+        ],
+        "decoded": true,
+        "matches_manifest": true,
+        "archived": true
+      }
+    ]
+  },
+  "scene_results": [
+    {
+      "width": 640,
+      "height": 360,
+      "file": "capturas/manejo-640x360/pf38_husbandry_scene.json",
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "rendered": true,
+      "lod_routes": 7,
+      "physical_routes_clear": true,
+      "observed_phases": [
+        "cocho_observado",
+        "retomada_apos_ameaca",
+        "porta_fechada",
+        "entrada_abrigo"
+      ],
+      "residuals": {
+        "landResidualC": -6.77996547793214e-12,
+        "landResidualN": -2.79897632848858e-13,
+        "faunaResidualC": 1.19904086659517e-14,
+        "faunaResidualN": 0.0
+      },
+      "flags": {
+        "hero_positions_scripted": true,
+        "animal_positions_forced": false,
+        "animal_targets_forced": false,
+        "resources_granted": false,
+        "clock_staged": false
+      }
+    },
+    {
+      "width": 780,
+      "height": 360,
+      "file": "capturas/manejo-780x360/pf38_husbandry_scene.json",
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "rendered": true,
+      "lod_routes": 7,
+      "physical_routes_clear": true,
+      "observed_phases": [
+        "cocho_observado",
+        "retomada_apos_ameaca",
+        "porta_fechada",
+        "entrada_abrigo"
+      ],
+      "residuals": {
+        "landResidualC": -6.77996547793214e-12,
+        "landResidualN": -2.79897632848858e-13,
+        "faunaResidualC": 1.19904086659517e-14,
+        "faunaResidualN": 0.0
+      },
+      "flags": {
+        "hero_positions_scripted": true,
+        "animal_positions_forced": false,
+        "animal_targets_forced": false,
+        "resources_granted": false,
+        "clock_staged": false
+      }
+    }
+  ],
+  "variant_results": [
+    {
+      "variant": "animal-icons",
+      "engine_exit": 0,
+      "expected_marker": "PF37_ANIMAL_ICONS_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_ANIMAL_ICONS {\"checks\":17,\"failures\":0}",
+        "PF37_ANIMAL_ICONS_OK"
+      ]
+    },
+    {
+      "variant": "animal-route",
+      "engine_exit": 0,
+      "expected_marker": "PF38_ANIMAL_ROUTE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF38_ANIMAL_ROUTE {\"cases\":[{\"backend\":\"physics\",\"cache_hits\":195,\"case\":\"obstacle\",\"elapsed_us\":2310,\"expanded\":133,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":141.279582977295,\"path_points\":4,\"queries\":520,\"status\":\"found\"},{\"backend\":\"physics\",\"cache_hits\":149,\"case\":\"portal_0.00_closed_false_radius_2\",\"elapsed_us\":2315,\"expanded\":146,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":150.840461730957,\"path_points\":3,\"queries\":525,\"status\":\"found\"},{\"backend\":\"physics\",\"cache_hits\":148,\"case\":\"portal_0.31_closed_false_radius_2\",\"elapsed_us\":2111,\"expanded\":120,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":150.434593200684,\"path_points\":3,\"queries\":438,\"status\":\"found\"},{\"backend\":\"physics\",\"cache_hits\":325,\"case\":\"portal_0.31_closed_true_radius_2\",\"elapsed_us\":7262,\"expanded\":539,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":0,\"queries\":1497,\"status\":\"unreachable\"},{\"backend\":\"physics\",\"cache_hits\":352,\"case\":\"portal_0.00_closed_false_radius_8\",\"elapsed_us\":6826,\"expanded\":496,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":0,\"queries\":1368,\"status\":\"unreachable\"},{\"backend\":\"physics\",\"cache_hits\":369,\"case\":\"portal_0.00_closed_true_radius_2\",\"elapsed_us\":7280,\"expanded\":528,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":0,\"queries\":1456,\"status\":\"unreachable\"},{\"backend\":\"physics\",\"cache_hits\":149,\"case\":\"portal_with_body_exception\",\"elapsed_us\":2261,\"expanded\":146,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":150.840461730957,\"path_points\":3,\"queries\":525,\"status\":\"found\"},{\"backend\":\"physics\",\"cache_hits\":0,\"case\":\"goal_inside_furniture\",\"elapsed_us\":43,\"expanded\":0,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":0,\"queries\":2,\"status\":\"goal_blocked\"},{\"backend\":\"physics\",\"cache_hits\":0,\"case\":\"goal_outside_bounds\",\"elapsed_us\":4,\"expanded\":0,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":0,\"queries\":0,\"status\":\"outside_bounds\"},{\"backend\":\"physics\",\"cache_hits\":1,\"case\":\"already_arrived\",\"elapsed_us\":9,\"expanded\":0,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":1,\"queries\":1,\"status\":\"found\"},{\"backend\":\"physics\",\"cache_hits\":0,\"case\":\"subpixel_goal\",\"elapsed_us\":9,\"expanded\":0,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.000019073486328125,\"path_points\":2,\"queries\":3,\"status\":\"found_direct\"},{\"backend\":\"physics\",\"cache_hits\":538,\"case\":\"bounded_unreachable\",\"elapsed_us\":57511,\"expanded\":4096,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":0,\"queries\":12660,\"status\":\"expansion_limit\"},{\"backend\":\"physics\",\"cache_hits\":0,\"case\":\"start_inside_furniture\",\"elapsed_us\":46,\"expanded\":0,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":0.0,\"path_points\":0,\"queries\":1,\"status\":\"start_blocked\"},{\"backend\":\"physics\",\"cache_hits\":52,\"case\":\"recovered_contact_detour\",\"elapsed_us\":523,\"expanded\":20,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":46.2471771240234,\"path_points\":3,\"queries\":104,\"status\":\"found\"},{\"backend\":\"physics\",\"cache_hits\":195,\"case\":\"virtual_origin\",\"elapsed_us\":2397,\"expanded\":133,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":141.279582977295,\"path_points\":4,\"queries\":520,\"status\":\"found\"},{\"backend\":\"probe\",\"cache_hits\":195,\"case\":\"same_physics_through_probe\",\"elapsed_us\":2258,\"expanded\":133,\"grid_px\":6.0,\"max_expansions\":4096,\"max_queries\":40000,\"path_length_px\":141.279582977295,\"path_points\":4,\"queries\":520,\"status\":\"found\"}],\"checks\":97,\"failures\":0,\"negative_direct\":false}",
+        "PF38_ANIMAL_ROUTE_OK"
+      ]
+    },
+    {
+      "variant": "first-day",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_FIRST_DAY {\"checks\":87,\"failures\":0,\"notes\":{\"cycle\":{\"day\":136,\"hens\":1,\"impossible_orders\":[],\"max_fauna_residual\":0.000000000000221156426505331,\"max_land_residual\":0.0000000000124016352742728,\"money\":600},\"first_day\":{\"day\":100,\"expenses\":82,\"minute\":720.0,\"money\":463,\"orders\":3,\"planted\":2,\"rewards\":45},\"first_harvest\":{\"bean_min_days_left\":26,\"day\":126,\"kg\":41.6260793186831},\"first_sale\":{\"day\":102,\"item\":\"ovo\",\"total\":1},\"second_morning\":{\"day\":101,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"minute\":360.0},\"wood_order\":{\"amount\":4.0,\"day\":103,\"money\":492,\"quote\":8},\"wood_save_resumed\":true}}",
+        "PF37_FIRST_DAY_OK"
+      ]
+    },
+    {
+      "variant": "hud-layout",
+      "engine_exit": 0,
+      "expected_marker": "PF38_HUD_LAYOUT_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF38_HUD_GEOMETRY [{\"context\":\"640x360 texto1.0 destro sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[428.0,33.0,86.0,23.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[428.0,60.0,194.0,22.0]},{\"context\":\"640x360 texto1.0 destro com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[428.0,33.0,86.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[428.0,80.0,194.0,22.0]},{\"context\":\"640x360 texto1.0 destro três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[428.0,33.0,190.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[428.0,80.0,206.0,41.0]},{\"context\":\"640x360 texto1.0 destro horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[428.0,33.0,190.0,43.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":1,\"stock_panel\":[428.0,80.0,180.0,22.0]},{\"context\":\"640x360 texto1.0 canhoto sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[428.0,33.0,86.0,23.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[428.0,60.0,194.0,22.0]},{\"context\":\"640x360 texto1.0 canhoto com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[428.0,33.0,86.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[428.0,80.0,194.0,22.0]},{\"context\":\"640x360 texto1.0 canhoto três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[428.0,33.0,190.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[428.0,80.0,206.0,41.0]},{\"context\":\"640x360 texto1.0 canhoto horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[428.0,33.0,190.0,43.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":1,\"stock_panel\":[428.0,80.0,180.0,22.0]},{\"context\":\"640x360 texto1.4 destro sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[396.0,33.0,115.0,30.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[396.0,67.0,206.0,53.0]},{\"context\":\"640x360 texto1.4 destro com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[396.0,33.0,115.0,57.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[396.0,94.0,206.0,53.0]},{\"context\":\"640x360 texto1.4 destro três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[396.0,33.0,206.0,84.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[396.0,121.0,206.0,53.0]},{\"context\":\"640x360 texto1.4 destro horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[396.0,33.0,206.0,84.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":2,\"stock_panel\":[396.0,121.0,206.0,53.0]},{\"context\":\"640x360 texto1.4 canhoto sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[396.0,33.0,115.0,30.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[396.0,67.0,206.0,53.0]},{\"context\":\"640x360 texto1.4 canhoto com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[396.0,33.0,115.0,57.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[396.0,94.0,206.0,53.0]},{\"context\":\"640x360 texto1.4 canhoto três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[396.0,33.0,206.0,84.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[396.0,121.0,206.0,53.0]},{\"context\":\"640x360 texto1.4 canhoto horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[396.0,33.0,206.0,84.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":2,\"stock_panel\":[396.0,121.0,206.0,53.0]},{\"context\":\"780x360 texto1.0 destro sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[568.0,33.0,86.0,23.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[568.0,60.0,194.0,22.0]},{\"context\":\"780x360 texto1.0 destro com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[568.0,33.0,86.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[568.0,80.0,194.0,22.0]},{\"context\":\"780x360 texto1.0 destro três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[568.0,33.0,190.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[568.0,80.0,206.0,41.0]},{\"context\":\"780x360 texto1.0 destro horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[568.0,33.0,190.0,43.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":1,\"stock_panel\":[568.0,80.0,180.0,22.0]},{\"context\":\"780x360 texto1.0 canhoto sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[568.0,33.0,86.0,23.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[568.0,60.0,194.0,22.0]},{\"context\":\"780x360 texto1.0 canhoto com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[568.0,33.0,86.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":1,\"stock_panel\":[568.0,80.0,194.0,22.0]},{\"context\":\"780x360 texto1.0 canhoto três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[568.0,33.0,190.0,43.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[568.0,80.0,206.0,41.0]},{\"context\":\"780x360 texto1.0 canhoto horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":2,\"money_panel\":[568.0,33.0,190.0,43.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":1,\"stock_panel\":[568.0,80.0,180.0,22.0]},{\"context\":\"780x360 texto1.4 destro sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[536.0,33.0,115.0,30.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[536.0,67.0,206.0,53.0]},{\"context\":\"780x360 texto1.4 destro com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[536.0,33.0,115.0,57.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[536.0,94.0,206.0,53.0]},{\"context\":\"780x360 texto1.4 destro três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[536.0,33.0,206.0,84.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[536.0,121.0,206.0,53.0]},{\"context\":\"780x360 texto1.4 destro horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[536.0,33.0,206.0,84.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":2,\"stock_panel\":[536.0,121.0,206.0,53.0]},{\"context\":\"780x360 texto1.4 canhoto sem alertas\",\"money\":\"463 moedas\",\"money_lines\":1,\"money_panel\":[536.0,33.0,115.0,30.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[536.0,67.0,206.0,53.0]},{\"context\":\"780x360 texto1.4 canhoto com sede\",\"money\":\"463 moedas\\ncom sede\",\"money_lines\":2,\"money_panel\":[536.0,33.0,115.0,57.0],\"stock\":\"Cocho 1.0 kg • Ovos 0 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[536.0,94.0,206.0,53.0]},{\"context\":\"780x360 texto1.4 canhoto três alertas e números longos\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[536.0,33.0,206.0,84.0],\"stock\":\"Cocho 1.0 kg • Ovos 12345 • Galinhas 0\",\"stock_lines\":2,\"stock_panel\":[536.0,121.0,206.0,53.0]},{\"context\":\"780x360 texto1.4 canhoto horta e três alertas\",\"money\":\"987654321 moedas\\ncom fome, com sede, cansado\",\"money_lines\":3,\"money_panel\":[536.0,33.0,206.0,84.0],\"stock\":\"Canteiro livre • Feijão: 1 mudas\",\"stock_lines\":2,\"stock_panel\":[536.0,121.0,206.0,53.0]}]",
+        "PF38_HUD_LAYOUT {\"checks\":314,\"failures\":0}",
+        "PF38_HUD_LAYOUT_OK"
+      ]
+    },
+    {
+      "variant": "husbandry-models",
+      "engine_exit": 0,
+      "expected_marker": "PF38_HUSBANDRY_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF38_HUSBANDRY {\"checks\":133,\"elapsed_ms\":1961,\"failures\":0,\"notes\":{\"closed_outside\":{\"consumed_C\":1.31644094687791,\"days\":36,\"eggs\":27,\"fox_blocked\":0,\"hens\":1,\"max_fauna_residual\":0.000000000000326849658449646,\"max_land_residual\":0.0000000000146371803566581,\"ration_left_kg\":6.50526785460885},\"journey\":{\"birth\":[735.0,444.0],\"first_minute_px\":16.4799957275391,\"inside_after_open\":true,\"managed_feed_C\":0.0527494614091892,\"routes\":11},\"managed_cycle\":{\"consumed_C\":1.37638147991673,\"days\":36,\"eggs\":27,\"fox_blocked\":2,\"hens\":1,\"max_fauna_residual\":0.000000000000313082892944294,\"max_land_residual\":0.0000000000154170010091548,\"ration_left_kg\":6.35877915365946},\"meal_completion\":{\"consumed_C\":0.00800000000000001,\"day\":107,\"fed_after\":0.0382328188865757,\"fed_before\":0.0302328188865757,\"minute\":520.0,\"reserve_before\":0.108350129942685,\"target_after\":0.03708,\"target_before\":0.03708},\"midnight\":{\"extra_feed_C\":0.0,\"minute\":0.0,\"observed\":true},\"scope\":\"Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso.\"}}",
+        "PF38_HUSBANDRY_OK"
+      ]
+    },
+    {
+      "variant": "manejo-640x360",
+      "engine_exit": 0,
+      "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_COOP_ENTRY {\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"}",
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":23,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":0,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":false,\"resources_granted\":false}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1265.11499023438,349.293182373047],\"max_frame_step_px\":0.120155900716782,\"minutes\":7.75,\"name\":\"cocho_observado\",\"plans\":1,\"walked_px\":44.1711873710155}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1279.00439453125,348.749786376953],\"max_frame_step_px\":0.824059784412384,\"minutes\":16.4,\"name\":\"retomada_apos_ameaca\",\"plans\":0,\"walked_px\":162.724401116371}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1230.40063476562,327.073364257812],\"max_frame_step_px\":0.274696707725525,\"minutes\":20.0,\"name\":\"porta_fechada\",\"plans\":1,\"walked_px\":55.9837353304029}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1240.162109375,311.404968261719],\"max_frame_step_px\":0.274708062410355,\"minutes\":1.33333333333333,\"name\":\"entrada_abrigo\",\"plans\":1,\"walked_px\":18.8228112235665}",
+        "PF38_HUSBANDRY_SCENE_OK {\"checks\":37,\"day\":102,\"failures\":0,\"feed_trough_kg\":0.871429832899175,\"images\":6,\"lod_routes\":7,\"money\":463,\"observed_phases\":4,\"rendered\":true}"
+      ]
+    },
+    {
+      "variant": "manejo-780x360",
+      "engine_exit": 0,
+      "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_COOP_ENTRY {\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"}",
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":23,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":0,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":false,\"resources_granted\":false}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1265.11499023438,349.293182373047],\"max_frame_step_px\":0.120155900716782,\"minutes\":7.75,\"name\":\"cocho_observado\",\"plans\":1,\"walked_px\":44.1711873710155}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1279.00439453125,348.749786376953],\"max_frame_step_px\":0.824059784412384,\"minutes\":16.4,\"name\":\"retomada_apos_ameaca\",\"plans\":0,\"walked_px\":162.724401116371}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1230.40063476562,327.073364257812],\"max_frame_step_px\":0.274696707725525,\"minutes\":20.0,\"name\":\"porta_fechada\",\"plans\":1,\"walked_px\":55.9837353304029}",
+        "PF38_HUSBANDRY_PHASE {\"end\":[1240.162109375,311.404968261719],\"max_frame_step_px\":0.274708062410355,\"minutes\":1.33333333333333,\"name\":\"entrada_abrigo\",\"plans\":1,\"walked_px\":18.8228112235665}",
+        "PF38_HUSBANDRY_SCENE_OK {\"checks\":37,\"day\":102,\"failures\":0,\"feed_trough_kg\":0.871429832899175,\"images\":6,\"lod_routes\":7,\"money\":463,\"observed_phases\":4,\"rendered\":true}"
+      ]
+    },
+    {
+      "variant": "modal-ui",
+      "engine_exit": 0,
+      "expected_marker": "PF37_MODAL_UI_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_MODAL_UI {\"checks\":90,\"failures\":0}",
+        "PF37_MODAL_UI_OK"
+      ]
+    },
+    {
+      "variant": "pedidos-640x360",
+      "engine_exit": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF36_CAPTURE_OK {\"day\":101,\"quote\":34,\"remaining_kg\":28.0,\"width\":640.0}"
+      ]
+    },
+    {
+      "variant": "pedidos-780x360",
+      "engine_exit": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF36_CAPTURE_OK {\"day\":101,\"quote\":34,\"remaining_kg\":28.0,\"width\":780.0}"
+      ]
+    },
+    {
+      "variant": "primeiro-dia-640x360",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_COOP_ENTRY {\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"}",
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":30,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":7,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":true,\"resources_granted\":false}"
+      ]
+    },
+    {
+      "variant": "primeiro-dia-780x360",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_COOP_ENTRY {\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"}",
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":30,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":7,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":true,\"resources_granted\":false}"
+      ]
+    },
+    {
+      "variant": "sleep-scene",
+      "engine_exit": 0,
+      "expected_marker": "PF37_SLEEP_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "summary_lines": [
+        "PF37_SLEEP {\"checks\":5,\"end_day\":101,\"failures\":0,\"nights_notified\":1,\"start_day\":100}",
+        "PF37_SLEEP_OK"
+      ]
+    }
+  ],
+  "archived_files": [
+    {
+      "origin_file": "animal-icons.exit",
+      "archive_file": "animal-icons.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "animal-icons.json",
+      "archive_file": "animal-icons.json",
+      "bytes": 144,
+      "sha256": "e6154c667ca3201f2bc301910eccdbd6473582f40ef4fe5d2f19d9b72b6348d5",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "animal-route.exit",
+      "archive_file": "animal-route.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "animal-route.json",
+      "archive_file": "animal-route.json",
+      "bytes": 144,
+      "sha256": "e3ef9278899e059dd6981e4a99b457dd8f39f594a39c9883da78b3a4185cf96b",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+      "archive_file": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+      "bytes": 509678,
+      "sha256": "cc970a7ae14cf94ea1bfa4fa62af19f0438ce74707cedb0a4051e203ed1f523e",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+      "archive_file": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+      "bytes": 506983,
+      "sha256": "4b572ff613dfc968f3c96c9517376919115b8f6be7f439d1b721bcc3f47795c5",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+      "archive_file": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+      "bytes": 440188,
+      "sha256": "8bd6fa772beefcea7614ed309305043a4c18cff265848fb9602a875f751c9147",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+      "archive_file": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+      "bytes": 493977,
+      "sha256": "59bbd937ed3cd54a50fc5e5f54eacde1dba4e642e4eb130fcb7e5087224ed55e",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+      "archive_file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+      "bytes": 492972,
+      "sha256": "1c61afa087e879f64af143e9a9382984c37f6635e00965c7f017bef449bbe608",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+      "archive_file": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 524342,
+      "sha256": "dd500b7b49c6120bf3282bb6e2596a971cbabbd086195e917b5255a28e19f02f",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/pf38_husbandry_scene.json",
+      "archive_file": "capturas/manejo-640x360/pf38_husbandry_scene.json",
+      "bytes": 17344,
+      "sha256": "88a8b81ce4dd4d13cc8da62934ae3239a95dfdfce20cd94a8472af1b266353b9",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-640x360/setup/pf37_first_day_scene.json",
+      "archive_file": "capturas/manejo-640x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+      "archive_file": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+      "bytes": 623851,
+      "sha256": "b33b4b3768991104b89c8007fcb4a8b5fbd465010847919671cf7ac3c0dae0a1",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+      "archive_file": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+      "bytes": 618945,
+      "sha256": "48ab2ca76b40629527e34fe69375ed941c2867c4d70596227bfdcf60eb6fba5c",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+      "archive_file": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+      "bytes": 540503,
+      "sha256": "5531c406b90e726f0d358d3c3b1c555ad506878b2839fac2d1e89225efe020b1",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+      "archive_file": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+      "bytes": 607679,
+      "sha256": "dc996f33bec9e253c89fd61e166405eab85aecfdacf2d4b8f45defc05a1d716f",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+      "archive_file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+      "bytes": 607958,
+      "sha256": "36f226c6a4cb6d18f352fe6bee673e08598f490d1db1bee0b55e6e494b54d0a9",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+      "archive_file": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 642743,
+      "sha256": "94821019b6a6dc15f9ec33796c228b594565e6dbff49e44fb3d4ecd033f95304",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/pf38_husbandry_scene.json",
+      "archive_file": "capturas/manejo-780x360/pf38_husbandry_scene.json",
+      "bytes": 17344,
+      "sha256": "13a99549c447ef755fde3ae635a55948dcc5bcf8643c4f6714e7be21cebd804e",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/manejo-780x360/setup/pf37_first_day_scene.json",
+      "archive_file": "capturas/manejo-780x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+      "archive_file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+      "bytes": 492537,
+      "sha256": "e5a7c6ead8c2c8bd6ff7ed2124c802eaff94706598d40f773e5a0e9f8bb59f4a",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/primeiro-dia-640x360/pf37_first_day_scene.json",
+      "archive_file": "capturas/primeiro-dia-640x360/pf37_first_day_scene.json",
+      "bytes": 643,
+      "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+      "archive_file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+      "bytes": 608580,
+      "sha256": "7736527bf92fe5359afb2c8cea77b2ce9a0b45c8169131c537841c60fcb1b92f",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "capturas/primeiro-dia-780x360/pf37_first_day_scene.json",
+      "archive_file": "capturas/primeiro-dia-780x360/pf37_first_day_scene.json",
+      "bytes": 643,
+      "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "captures.json",
+      "archive_file": "captures.json",
+      "bytes": 6399,
+      "sha256": "3e66fff2fa44d095ab9ef4a43683a430cb0cbf2c94f39f610f6faacbb4d678d6",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "first-day.exit",
+      "archive_file": "first-day.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "first-day.json",
+      "archive_file": "first-day.json",
+      "bytes": 138,
+      "sha256": "7fdc6dcdede6023fb13c102c9355621cc233557a3543ca20e0f2de7980523fbd",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "hud-layout.exit",
+      "archive_file": "hud-layout.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "hud-layout.json",
+      "archive_file": "hud-layout.json",
+      "bytes": 140,
+      "sha256": "362267b66f5bf14d2570192bcdd7c277a07b7196f6dfad56a1af2691ddb861d3",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "husbandry-models.exit",
+      "archive_file": "husbandry-models.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "husbandry-models.json",
+      "archive_file": "husbandry-models.json",
+      "bytes": 145,
+      "sha256": "1956869f1cf3f95735846e4f15a2807a12d39093e35dd54ab32c7bff6e555d4f",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "imports-and-source.json",
+      "archive_file": "imports-and-source.json",
+      "bytes": 13894,
+      "sha256": "775d3e195b352c50e2c2c24535c229587039811046097ae4f58d4a095ed69bda",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "manejo-640x360.exit",
+      "archive_file": "manejo-640x360.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "manejo-640x360.json",
+      "archive_file": "manejo-640x360.json",
+      "bytes": 149,
+      "sha256": "be54f7c45a9f60b7fb15cc67aa7f4f02c1d304c1bca66ef95023688ecb8706d8",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "manejo-780x360.exit",
+      "archive_file": "manejo-780x360.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "manejo-780x360.json",
+      "archive_file": "manejo-780x360.json",
+      "bytes": 149,
+      "sha256": "41de4e71de8537afada2883c20e333debcfb64b9cbdaf79108ab79e676ca4ab7",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "modal-ui.exit",
+      "archive_file": "modal-ui.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "modal-ui.json",
+      "archive_file": "modal-ui.json",
+      "bytes": 136,
+      "sha256": "4c58338023ace758fdfe47ffaab3457a7422794c3490149f74d75f7d4b7f6b0d",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "pedidos-640x360.exit",
+      "archive_file": "pedidos-640x360.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "pedidos-640x360.json",
+      "archive_file": "pedidos-640x360.json",
+      "bytes": 142,
+      "sha256": "838838edf88f94b5ceec72479037a013d037c396af2417b162dbb37570bb5559",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "pedidos-780x360.exit",
+      "archive_file": "pedidos-780x360.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "pedidos-780x360.json",
+      "archive_file": "pedidos-780x360.json",
+      "bytes": 142,
+      "sha256": "036b056f9d263660b386f3778db76c9e9eccd1a7f46ce3905a1af227e29e775c",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "primeiro-dia-640x360.exit",
+      "archive_file": "primeiro-dia-640x360.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "primeiro-dia-640x360.json",
+      "archive_file": "primeiro-dia-640x360.json",
+      "bytes": 155,
+      "sha256": "092f67835541b49758fe14abc853d77c8e30e3b6a0b8b1468105ea6063586fc4",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "primeiro-dia-780x360.exit",
+      "archive_file": "primeiro-dia-780x360.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "primeiro-dia-780x360.json",
+      "archive_file": "primeiro-dia-780x360.json",
+      "bytes": 155,
+      "sha256": "f9364e28c8a43d7bd550d6455a0e60cb6b907e816e6c0dfeabe97330112d0300",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "sleep-scene.exit",
+      "archive_file": "sleep-scene.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "sleep-scene.json",
+      "archive_file": "sleep-scene.json",
+      "bytes": 136,
+      "sha256": "a9b88149914a4d6ca92e540ffe61c5b7628c5ce4a8dcfbef96eff4dbc0053e64",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "source-commit.txt",
+      "archive_file": "source-commit.txt",
+      "bytes": 41,
+      "sha256": "59a45c84d353079d99a25b06e43410a6b246e702574519b58c969643d7ab7a55",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "animal-icons.log",
+      "archive_file": "animal-icons.log",
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "animal-route.log",
+      "archive_file": "animal-route.log",
+      "bytes": 3965,
+      "sha256": "144aef608e8cb8c48d83b0c27372f0a797a0842607288e9d9f110086a2a3edbc",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "first-day.log",
+      "archive_file": "first-day.log",
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "hud-layout.log",
+      "archive_file": "hud-layout.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "husbandry-models.log",
+      "archive_file": "husbandry-models.log",
+      "bytes": 1213,
+      "sha256": "691594c092d06453252445e26932e1a35b5c0fd52bea96be0a7c227c76168cfa",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "manejo-640x360.log",
+      "archive_file": "manejo-640x360.log.gz",
+      "original_bytes": 390422,
+      "original_sha256": "e0883612b9532dcfb78efa9f94765c49a3eb38f78b8bb972a25e05d4dcd9ef11",
+      "bytes": 64614,
+      "sha256": "0dc33c008865a9eef17a4d2462e5c2ba59937389fd25d24cbf188e07ca06df9b",
+      "encoding": "gzip",
+      "roundtrip_verified": true
+    },
+    {
+      "origin_file": "manejo-780x360.log",
+      "archive_file": "manejo-780x360.log.gz",
+      "original_bytes": 390422,
+      "original_sha256": "fa7d2b585706e5bf77a6928d340086b1d64fd211afcfca508cc2135bed93fe24",
+      "bytes": 64619,
+      "sha256": "4373240197e540d3b77644c3a4d9918ada7e0587cd3f9cb6fc95157a14207014",
+      "encoding": "gzip",
+      "roundtrip_verified": true
+    },
+    {
+      "origin_file": "modal-ui.log",
+      "archive_file": "modal-ui.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "encoding": "original"
+    },
+    {
+      "origin_file": "pedidos-640x360.log",
+      "archive_file": "pedidos-640x360.log.gz",
+      "original_bytes": 378379,
+      "original_sha256": "8e8826ce6564af89effcd5710be0158a2b9bb8522bc996ca80d9e42411cfe3e7",
+      "bytes": 61843,
+      "sha256": "a2b4e10a90f9199d46272afd535bbc94778b918b2da975519c6a7b21927a7565",
+      "encoding": "gzip",
+      "roundtrip_verified": true
+    },
+    {
+      "origin_file": "pedidos-780x360.log",
+      "archive_file": "pedidos-780x360.log.gz",
+      "original_bytes": 378379,
+      "original_sha256": "00ad91e1f664e210fa8bc49f8dc1224de980660f13eb37ae93b3681b093efa54",
+      "bytes": 61842,
+      "sha256": "7c721a0b544475d900c31786caf5092df360e912fa21b9412d89ff9adca2f1ef",
+      "encoding": "gzip",
+      "roundtrip_verified": true
+    },
+    {
+      "origin_file": "primeiro-dia-640x360.log",
+      "archive_file": "primeiro-dia-640x360.log.gz",
+      "original_bytes": 382000,
+      "original_sha256": "7bbcab773cce6ce3d0b8751a11bac7a2ed26969e112c593459995e6c7be825f1",
+      "bytes": 62904,
+      "sha256": "86e8fe70258cb34118cd203a26a1d936a965b17d6819efdd819863d442111f5d",
+      "encoding": "gzip",
+      "roundtrip_verified": true
+    },
+    {
+      "origin_file": "primeiro-dia-780x360.log",
+      "archive_file": "primeiro-dia-780x360.log.gz",
+      "original_bytes": 382000,
+      "original_sha256": "86b3829537996ca1bb9bffe56fbf929f48368c305f802720218e130cf056f88f",
+      "bytes": 62906,
+      "sha256": "98c42d85ae9c64d8627f088360d29fab1d76611bd9a99eadb70977edec31f196",
+      "encoding": "gzip",
+      "roundtrip_verified": true
+    },
+    {
+      "origin_file": "sleep-scene.log",
+      "archive_file": "sleep-scene.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "encoding": "original"
+    }
+  ],
+  "visual_review": {
+    "file": "inspecao_independente.json",
+    "owned_by": "ci_audit",
+    "preserved_without_write": true,
+    "status": "concluída; 36 PNGs examinados, nenhum defeito visual material confirmado; suspeita inicial de glifos retirada após comparação de pixels e ampliações",
+    "bytes": 37641,
+    "sha256": "0294e80218b24323dabfce025a59e13cf2f7ca8d72c405739545bc89f165a735",
+    "summary_consolidated_by": "root; resultado do revisor e inspeção própria dos 14 PNGs prioritários"
+  },
+  "limits": [
+    "A aprovação registrada é somente do diagnóstico 47608720120; CI nativo e APK não foram aprovados por esta verificação.",
+    "37/0 e seis imagens por largura são resultados automatizados do cenário, não aprovação artística ou de legibilidade humana.",
+    "Herói e câmera são dirigidos; aves não têm posição/alvo impostos, recursos não foram concedidos e relógio não foi reposicionado, conforme os JSONs do cenário.",
+    "Renderização Linux/Xvfb. Sem instalação/teste físico no Galaxy S23 e sem playtest humano integral.",
+    "captures.json descreve as 36 imagens do artefato completo. Este recorte versionado contém apenas 14 PNGs selecionados.",
+    "Logs grandes foram comprimidos sem alteração do conteúdo; hashes originais e comprimidos estão em archived_files."
+  ],
+  "production_changes": false,
+  "workflow_changes": false,
+  "archive_verification": {
+    "archived_files_checked": 62,
+    "all_original_contents_match_verified_zip": true,
+    "gzip_logs": 6,
+    "gzip_roundtrip_verified": true,
+    "pngs_preserved_as_original_bytes": 14,
+    "divergences": []
+  }
+}

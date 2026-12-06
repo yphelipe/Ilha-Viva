@@ -1,6 +1,19 @@
 # Roteiro mestre | Ilha Viva em Godot
 
-> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-38, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Ler [[checkpoints/CP-2026-12-06-PF38]] antes dos marcos históricos abaixo.
+
+## Execução vigente e próximo gate
+
+O manejo integra cocho externo, porta física, abrigo, rotas observadas e LOD com orçamento de minutos; refeições e save usam os recursos reais. O HUD PF-37.V5 foi corrigido. Testes locais de manejo, rota, HUD, primeiro dia e ciclos prolongados estão registrados com seus contrastes e limites no snapshot, sem nova arte ou expansão de produção.
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+A prioridade de implementação seguinte é **PF-38.L1**, contrato de relógio, movimento e animação em 1× versus 10×/60×. Preservar Campo 20 e o trabalho original do Claude. O roteiro dirige herói/câmera e não substitui playtest livre; a comparação completa de predação observada/LOD, arte, oclusão e S23 permanece aberta. IV-21 continua **Não verificado**, sem promoção por quantidade de testes.
+
+## Histórico preservado até PF-37
+
+> **Leitura histórica: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-37 | Godot M05 implementado; CI do M04 verde (run 46661034918).** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável. M05: marcha sem deslizamento (rig procedural com IK, fase por distância, vistas E/W/S/N, 6 espécies), ecologia sustentável (biomassa zero em ~701 dias explicada e corrigida; fenologia, decomposição, mastro, frutos, sementes, regeneração, capacidade de suporte, fronteiras ecológicas separadas de manejo), 65 sprites procedurais de cenário, lanternas e sombras. Relatório [[GODOT_M05_RELATORIO]]. Arte e cardeal sem revisão humana; Android físico pendente.
 **Vigência CP-36 | Godot M04 implementado e validado localmente.** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável de regressão. M04: relógio global, calendário, estações, dia/noite, clima determinístico, solo/flora/horta/inventário com paridade exata ao Campo 20, água no tick diário, fauna ligada aos estoques, saves versionados, correção medida da piscada. Relatório [[GODOT_M04_RELATORIO]]. CI/push bloqueados nesta sessão (403); testes, capturas, vídeo e APK gerados localmente com `tools/m04_local_pipeline.sh`. Android físico e avaliação visual pendentes. Vale do Amieiro, Apalaches fictícios. Não reiniciar o projeto.

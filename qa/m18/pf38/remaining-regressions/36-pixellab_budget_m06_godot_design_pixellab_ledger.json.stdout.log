@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "errors": [],
+  "blocks": [],
+  "charged": 563,
+  "pending": 0,
+  "committed": 563,
+  "phase": {
+    "pilot": 122,
+    "lot1": 0,
+    "lot2": 80,
+    "lot3": 72,
+    "lot4": 168,
+    "lot5": 121
+  },
+  "categories": {
+    "fauna": 134,
+    "buildings": 31,
+    "furniture_objects": 54,
+    "characters": 111,
+    "tool_animations": 24,
+    "terrain_flora": 88,
+    "actions": 97,
+    "contingencia": 9,
+    "ui": 15
+  },
+  "note": "Estimativas locais, nao consultam MCP. Revalidar saldo imediatamente antes da chamada. Reservas pendentes bloqueiam nova chamada por seguranca."
+}

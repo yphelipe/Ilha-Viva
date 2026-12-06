@@ -1,0 +1,27 @@
+{
+  "suite": "gait_tests",
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "--script",
+    "res://scripts/tests/gait_tests.gd"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/gait_tests-user",
+  "timeout_seconds": 180,
+  "timed_out": false,
+  "exit_code": 0,
+  "elapsed_seconds": 1.0901117290013644,
+  "expected_marker": "M05_GAIT_OK",
+  "marker_count": 1,
+  "error_lines": [],
+  "passed": true,
+  "log": {
+    "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/gait_tests.log",
+    "bytes": 6823,
+    "sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6"
+  }
+}

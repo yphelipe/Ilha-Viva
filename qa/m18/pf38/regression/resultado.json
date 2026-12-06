@@ -1,0 +1,187 @@
+{
+  "base": "cd21c4b230e708315c996f307a91732fb880fe71",
+  "sources_before": {
+    "godot/scripts/sim/poultry_care.gd": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+    "godot/scripts/sim/fauna_eco.gd": "fb0eda0af6dee4beda6d26167cd07a80ca7db13804f6076d9b64391c9a680cd1",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/animal.gd": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420",
+    "godot/scripts/vale.gd": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794",
+    "godot/scripts/animal_route.gd": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8"
+  },
+  "sources_after": {
+    "godot/scripts/sim/poultry_care.gd": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+    "godot/scripts/sim/fauna_eco.gd": "fb0eda0af6dee4beda6d26167cd07a80ca7db13804f6076d9b64391c9a680cd1",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/animal.gd": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420",
+    "godot/scripts/vale.gd": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794",
+    "godot/scripts/animal_route.gd": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8"
+  },
+  "sources_changed_during_run": [],
+  "results": [
+    {
+      "suite": "run_tests",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+        "--script",
+        "res://scripts/tests/run_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/run_tests-user",
+      "timeout_seconds": 180,
+      "timed_out": true,
+      "exit_code": null,
+      "elapsed_seconds": 180.09713759000078,
+      "expected_marker": "M04_TESTS_OK",
+      "marker_count": 0,
+      "error_lines": [],
+      "passed": false,
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/run_tests.log",
+        "bytes": 73,
+        "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+      },
+      "classification": "inconclusive_local_timeout"
+    },
+    {
+      "suite": "pecuaria_tests",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+        "--script",
+        "res://scripts/tests/pecuaria_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/pecuaria_tests-user",
+      "timeout_seconds": 180,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 1.5733067529981781,
+      "expected_marker": "M09_PECUARIA_OK",
+      "marker_count": 1,
+      "error_lines": [],
+      "passed": true,
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/pecuaria_tests.log",
+        "bytes": 307,
+        "sha256": "54088a60b572edd64efb1140b4109cc4018515b85fd8c3abfcff58c46572cbfb"
+      },
+      "classification": "passed"
+    },
+    {
+      "suite": "gait_tests",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+        "--script",
+        "res://scripts/tests/gait_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/gait_tests-user",
+      "timeout_seconds": 180,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 1.0901117290013644,
+      "expected_marker": "M05_GAIT_OK",
+      "marker_count": 1,
+      "error_lines": [],
+      "passed": true,
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/gait_tests.log",
+        "bytes": 6823,
+        "sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6"
+      },
+      "classification": "passed"
+    },
+    {
+      "suite": "ia_tests",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+        "--script",
+        "res://scripts/tests/ia_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/ia_tests-user",
+      "timeout_seconds": 180,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 0.9015917639990221,
+      "expected_marker": "M08_IA_OK",
+      "marker_count": 1,
+      "error_lines": [],
+      "passed": true,
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/ia_tests.log",
+        "bytes": 172,
+        "sha256": "d0d336fd3b3998a01a1ea2f194e32fa0aa7fd50d1d7a1374b8e3e0a010e24c5c"
+      },
+      "classification": "passed"
+    },
+    {
+      "suite": "reimplantacao_tests",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+        "--script",
+        "res://scripts/tests/reimplantacao_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/reimplantacao_tests-user",
+      "timeout_seconds": 180,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 0.5385989800015523,
+      "expected_marker": "M17_REIMPLANTACAO_OK",
+      "marker_count": 1,
+      "error_lines": [],
+      "passed": true,
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/reimplantacao_tests.log",
+        "bytes": 125,
+        "sha256": "6b6e878fb34b3c3a7424116dfbecb91c0591b1c72667c178804db73f0e2fc068"
+      },
+      "classification": "passed"
+    }
+  ],
+  "all_passed": false,
+  "summary": {
+    "passed_suites": 4,
+    "failed_suites": 0,
+    "inconclusive_suites": 1,
+    "M04_explanation": "Local180s timeout is shorter than both already preserved successful CI runtimes; no assertion/error was observed and no local rerun was performed. Full integrated gate remains required.",
+    "M04_scope": "11 scenarios totaling49 simulated years, plus climate/land oracle, determinism/save and local feeding tests.",
+    "historical_evidence": [
+      {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf36/ci-93baa61f/tests.log",
+        "sha256": "aebf5176f6c7d5ec509092aa4fcb30c95319458e0037169d8bcf0d07ed096e47",
+        "runtime_ms": 183706,
+        "failures": 0,
+        "marker_present": true
+      },
+      {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf37/integrated-3ff8d3c/tests.log",
+        "sha256": "e69693c68ad562f58c198653bb04f80975880f8e0ac755ae6c6636f7f3c6d2e5",
+        "runtime_ms": 256290,
+        "failures": 0,
+        "marker_present": true
+      }
+    ],
+    "repeat_policy": "Do not rerun the expensive M04 locally; root assigned the integrated CI gate with900s."
+  }
+}

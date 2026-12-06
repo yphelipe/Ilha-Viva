@@ -1,0 +1,7 @@
+{
+  "variant": "hud-layout",
+  "engine_exit": 0,
+  "expected_marker": "PF38_HUD_LAYOUT_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

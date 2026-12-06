@@ -1,0 +1,105 @@
+{
+  "path_base": "repository root",
+  "preservation": "Original logs/commands/reports are byte-identical; their absolute scratch paths are historical provenance. Use entries.path for persisted files. No XDG data included.",
+  "original_workspace_root": "/workspace/scratch/7630c5cc7a67",
+  "metadata": {
+    "status": "final_helper_positive97_0; historical_contact_red94_2; negative_direct97_16",
+    "source_base": "cd21c4b230e708315c996f307a91732fb880fe71",
+    "expected_marker": "PF38_ANIMAL_ROUTE_OK",
+    "positive_exit": 0,
+    "negative_exit": 1,
+    "before_exit": 1,
+    "no_human_approval": true
+  },
+  "files": [
+    {
+      "path": "qa/m18/pf38/route/resultado.json",
+      "sha256": "ab3363f49358d3441c7714b09f1b05ed4a466f5564d5c4fb84b969de55e11988",
+      "bytes": 23393,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/resultado.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/before-command.json",
+      "sha256": "dbe7c8d48cc427de484519263a215292d1d80724c3ea63a427aafef748654aaa",
+      "bytes": 431,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/before-command.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/before-fix.log",
+      "sha256": "d7e7329a136053dd44adee6b31f58e1c789e0b31ebc90eb827bf7b480b45b6c4",
+      "bytes": 4650,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/before-fix.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/after-fix-command.json",
+      "sha256": "89a55e4c7fcfc1da5244b3389c9fe44079bf0c63da7e0732069d61829cc0e93e",
+      "bytes": 434,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/after-fix-command.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/after-fix.log",
+      "sha256": "75f9bf5a9a6754d0d6c2f62bbce3cd3a9e21ec9a86c286ff530779dc32d91bec",
+      "bytes": 3965,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/after-fix.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/negative-direct-command.json",
+      "sha256": "7b50ff13e883f4ebdabdc71bb3db5d1637110b6063cb1be11f4d11234bc633d0",
+      "bytes": 475,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/negative-direct-command.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/negative-direct.log",
+      "sha256": "520e6dd8d72c41428b53e68ddb3ecd116a5c180609bd4abbdf3ce5a8a188b548",
+      "bytes": 10729,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/negative-direct.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/contact-probe.gd",
+      "sha256": "76f753b5652fae4e9cb7a0366695fb1d6d1f46df507f2a0c09e073ea07126c89",
+      "bytes": 1758,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/probe.gd",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/contact-probe.log",
+      "sha256": "e4e5f2b1246ea82b4f282da78584180252750ab3e1afa2549d5ca12d7dda94ff",
+      "bytes": 14219,
+      "source_workspace_relative": "qa-pf38/route/contact-probe/run.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/animal_route_tested.gd",
+      "sha256": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8",
+      "bytes": 8850,
+      "source_workspace_relative": "ilha-viva/godot/scripts/animal_route.gd",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/animal_route_tests_tested.gd",
+      "sha256": "2fba82436cbc06b79d702496b68e763f3ede346cf8b1dc570bfac12a5db7a311",
+      "bytes": 11453,
+      "source_workspace_relative": "ilha-viva/godot/scripts/tests/animal_route_tests.gd",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/route/animal_route_before.gd",
+      "sha256": "ea7975da36a735f410bf1942e2a5493cdb48f2f4aed28f04bf75b1008107dbe1",
+      "bytes": 8576,
+      "copy": "reconstructed_inverse_of_endpoint_fix; matches recorded pre-fix SHA256 exactly"
+    },
+    {
+      "path": "qa/m18/pf38/route/README.md",
+      "sha256": "22f07c67dc635f453e306f1e0a7a21fcccf2fd47747ab80f7d5f433105a4680c",
+      "bytes": 2271,
+      "copy": "new concise evidence index"
+    }
+  ]
+}

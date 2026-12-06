@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "godot",
+    "--",
+    "--campaign",
+    "--manejo",
+    "--qa-no-images",
+    "--capture-dir=/workspace/scratch/7630c5cc7a67/qa-pf38/scene-04/captures"
+  ],
+  "exit_code": 23,
+  "wall_seconds": 8.186
+}

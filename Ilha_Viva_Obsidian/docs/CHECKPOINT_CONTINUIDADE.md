@@ -1,11 +1,22 @@
 ---
 tags: [ilha-viva, continuidade, checkpoint]
-checkpoint: CP-2026-12-05-PF37
+checkpoint: CP-2026-12-06-PF38
 status: ativo
 ---
-# Checkpoint mestre de continuidade | CP-2026-12-05-PF37
+# Checkpoint mestre de continuidade | CP-2026-12-06-PF38
 
-## Vigência PF-37 | 05/12/2026
+## Vigência PF-38 | 06/12/2026
+
+Continuar `claude/chatgpt-m18-continuidade` a partir da fonte publicada `23f6ac57ce21e0bf226f593da559d982e5050186`, Godot 4.6.3, marco M18-PF38. O estado central está em [[checkpoints/CP-2026-12-06-PF38]]: reprodução da ave presa na entrega, correções espaciais de cocho/abrigo/porta, rotas físicas e LOD por minutos, refeição contínua sem complemento diário e composição do HUD PF-37.V5.
+
+As provas locais incluem manejo 133/0 contra 133/39 na variante negativa, rota 97/0, HUD 314/0 e cena 31/0 sem imagens. As contagens são asserções, não defeitos independentes. O ciclo de 400 dias e as fixtures de choca/predação têm escopos próprios descritos no snapshot; o desafio explícito da raposa não comprova frequência natural nem percurso físico do predador.
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+Próxima frente: **PF-38.L1**, coerência de relógio, corpos e animações entre 1× e 10×/60×. A prova da cena usa herói/câmera dirigidos e ave autônoma; não encerra playtest humano, S23, aprovação artística, oclusão ou paridade completa de predação observada/LOD. IV-21 continua **Não verificado**, sem elevar notas. Conferir HEAD e trabalho concorrente; preservar a branch original do Claude, Campo 20 e todo o histórico. Não repetir validações encerradas por causa de cabeçalhos antigos.
+
+## Retomada histórica PF-37 | 05/12/2026
 
 Continuar `claude/chatgpt-m18-continuidade`, fonte `3ff8d3c8e9f5c9dfe662cb63074be16295a1e719`, Godot 4.6.3 e marco M18-PF37. Modal/HUD/gestos, cancelamento de obra, ícone bovino, sono sem reentrada, virada dos moradores, contabilidade da madeira vendida e elegibilidade de cultivos foram corrigidos. A inspeção da primeira tentativa encontrou também a legenda invertida da porta; a fonte vigente corrige os dois sentidos e acrescenta a regressão.
 

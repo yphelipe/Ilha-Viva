@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "base_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "corrected_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "source_status": "corrected test verified byte for byte against published final source; local proof retains its original execution context",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "scope": [
+    "godot/scripts/tests/progress_tests.gd"
+  ],
+  "proof_layout": "execucao_local contains the exact original evidence files, including their original README and manifests; absolute runtime paths are historical execution context",
+  "excludes": [
+    "XDG directories",
+    "caches"
+  ],
+  "original_ci_context": {
+    "run_id": 47608720099,
+    "source": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+    "result": "failure",
+    "gate": "M06_PROGRESS",
+    "failure": "alimentar melhora a fração alimentada (0.16 -> 0.12)",
+    "full_ci_log": "archived separately by root/orders_ui; not included in this local evidence package"
+  },
+  "local_original": {
+    "log": "execucao_local/original-progress.log",
+    "result": "execucao_local/original-result.json",
+    "exit_code": 1,
+    "failures": 1,
+    "elapsed_seconds": 2.1696251040011703,
+    "test_sha256": "f7029cccaab5f78fc35a2d8d62a2d0323c2a6ddf63474c83e3532c2cc14ff3a3",
+    "matches_published_base": true
+  },
+  "local_probe": {
+    "script": "execucao_local/progress_probe.gd",
+    "log": "execucao_local/probe.log",
+    "trace": "execucao_local/probe-result.json",
+    "analysis": "execucao_local/analysis.json",
+    "exit_code": 0,
+    "elapsed_seconds": 1.116721984999458,
+    "no_production_mutation": true
+  },
+  "local_corrected": {
+    "log": "execucao_local/fixed-progress.log",
+    "result": "execucao_local/fixed-result.json",
+    "exit_code": 0,
+    "failures": 0,
+    "marker": "M06_PROGRESS_OK",
+    "elapsed_seconds": 2.068849904000672,
+    "test_git_blob": "e1f03234dec229ce005d812554267161846061ed",
+    "test_sha256": "3951192078e5e4921472a5cd2f200a63fc8cf41e7628f44960ffe22707e16136",
+    "matches_current_tested_file": true,
+    "production_and_data_unchanged": true,
+    "other_test_sections_preserved": true,
+    "matches_published_source": true
+  },
+  "notes": {
+    "control_after": {
+      "alive": true,
+      "day": 104,
+      "door_open": false,
+      "fedToday": 0.038,
+      "fed_fraction": 1.0,
+      "hen_id": 111,
+      "minute": 690.0,
+      "position": [
+        1228.04040527344,
+        325.430541992188
+      ],
+      "purchasedC": 0.31,
+      "purchasedN": 0.0775,
+      "reserveC": 0.080086572981288,
+      "trough": {
+        "C": 0.0,
+        "N": 0.0
+      }
+    },
+    "control_before": {
+      "alive": true,
+      "day": 104,
+      "door_open": false,
+      "fedToday": 0.006,
+      "fed_fraction": 0.161812297734628,
+      "hen_id": 111,
+      "minute": 390.0,
+      "position": [
+        1228.04040527344,
+        325.430541992188
+      ],
+      "purchasedC": 0.31,
+      "purchasedN": 0.0775,
+      "reserveC": 0.0615149363546608,
+      "trough": {
+        "C": 0.0,
+        "N": 0.0
+      }
+    },
+    "days_after": {
+      "alive": true,
+      "day": 107,
+      "door_open": false,
+      "fedToday": 0.004567804079942,
+      "fed_fraction": 0.123187812296171,
+      "hen_id": 111,
+      "minute": 390.0,
+      "position": [
+        1272.0,
+        352.0
+      ],
+      "purchasedC": 0.418271216319768,
+      "purchasedN": 0.0843743629409377,
+      "reserveC": 0.0703768462463878,
+      "trough": {
+        "C": 1.78172878368023,
+        "N": 0.113125637059062
+      }
+    },
+    "days_before": {
+      "alive": true,
+      "day": 104,
+      "door_open": false,
+      "fedToday": 0.006,
+      "fed_fraction": 0.161812297734628,
+      "hen_id": 111,
+      "minute": 390.0,
+      "position": [
+        1228.04040527344,
+        325.430541992188
+      ],
+      "purchasedC": 0.31,
+      "purchasedN": 0.0775,
+      "reserveC": 0.0615149363546608,
+      "trough": {
+        "C": 1.89,
+        "N": 0.12
+      }
+    },
+    "fed_after": {
+      "alive": true,
+      "day": 104,
+      "door_open": false,
+      "fedToday": 0.036567804079942,
+      "fed_fraction": 0.98618673354752,
+      "hen_id": 111,
+      "minute": 690.0,
+      "position": [
+        1272.0,
+        352.0
+      ],
+      "purchasedC": 0.340567804079942,
+      "purchasedN": 0.0794408129574567,
+      "reserveC": 0.0821408162452417,
+      "trough": {
+        "C": 1.85943219592006,
+        "N": 0.118059187042543
+      }
+    },
+    "fed_before": {
+      "alive": true,
+      "day": 104,
+      "door_open": false,
+      "fedToday": 0.006,
+      "fed_fraction": 0.161812297734628,
+      "hen_id": 111,
+      "minute": 390.0,
+      "position": [
+        1228.04040527344,
+        325.430541992188
+      ],
+      "purchasedC": 0.31,
+      "purchasedN": 0.0775,
+      "reserveC": 0.0615149363546608,
+      "trough": {
+        "C": 1.89,
+        "N": 0.12
+      }
+    },
+    "ration_C": 0.030567804079942,
+    "ration_N": 0.00194081295745666,
+    "scenario": "same-state meal; natural seeds remain available to control; three days checked separately",
+    "three_days_C": 0.108271216319768,
+    "three_days_N": 0.00687436294093773
+  },
+  "limits": [
+    "The old failure was an invalid cross-day fraction comparison, not 1 distinct feeding defect.",
+    "No-ration control can consume natural seeds; a greater ration intake fraction than the control is not required.",
+    "This proof exercises WorldSim canonical fallback geometry and does not replace physical scene validation.",
+    "Three original days and their 06:30 sampling are preserved as separate consumption/survival checks.",
+    "Production physiology, nutrient thresholds and welfare display semantics were not modified.",
+    "No final CI or APK approval is claimed for the test correction."
+  ],
+  "files": {
+    "execucao_local/README.md": {
+      "bytes": 3720,
+      "sha256": "68b3499ad3f7e3e1ac1fd9072c3f68758bbcd095807442de8ff2b55560d93ff5"
+    },
+    "execucao_local/original-progress.log": {
+      "bytes": 597,
+      "sha256": "4c5da15d655d6800d6eda880d7719e2c956ae2caa3e1ca45471f82b21a1b6ea2"
+    },
+    "execucao_local/original-result.json": {
+      "bytes": 2936,
+      "sha256": "45fdfcfbc9e1c8035a5e2c14b82f4ade10568740e336e4ebfcbe99e8fcdce885"
+    },
+    "execucao_local/progress_tests-before.gd": {
+      "bytes": 15700,
+      "sha256": "f7029cccaab5f78fc35a2d8d62a2d0323c2a6ddf63474c83e3532c2cc14ff3a3"
+    },
+    "execucao_local/progress_probe.gd": {
+      "bytes": 3552,
+      "sha256": "c6f92c2e9bb29e6a03cf4398c5178f4b81743798f08bacac36035620acf410a1"
+    },
+    "execucao_local/probe.log": {
+      "bytes": 3837,
+      "sha256": "9315c0d848070f5e1310428f568b349ca9981cbbaab91473179a59f42f9841ed"
+    },
+    "execucao_local/probe-execution.json": {
+      "bytes": 587,
+      "sha256": "3771829ffcb74918f2ccb79caee010b560e1d10328ce5b4626497a3ff455b59f"
+    },
+    "execucao_local/probe-result.json": {
+      "bytes": 274822,
+      "sha256": "077fc5dbc812a0f6f13ae839ee4c16c89957ea916a6cd7d3934066602a439c91"
+    },
+    "execucao_local/analysis.json": {
+      "bytes": 5260,
+      "sha256": "0591c9b2e62125fc7e42cbc5e1ab88a2590de04d0407307c99b8c55e93b69988"
+    },
+    "execucao_local/fixed-progress.log": {
+      "bytes": 2302,
+      "sha256": "b967e13ce3a01bfd8d49690c13ca0b8e2e97bdd93e912d3b110a723bcf121fd9"
+    },
+    "execucao_local/fixed-result.json": {
+      "bytes": 3031,
+      "sha256": "b7d5f6123163a13a9732e4ce52e5a6841197ee4d53e7521f534f6dd9a3a6f5f0"
+    },
+    "execucao_local/final-result.json": {
+      "bytes": 5411,
+      "sha256": "a60b7cd360e51d30eeb60b2a6e002920fc84040e7a2a9523f36f6b950503ef85"
+    },
+    "execucao_local/progress_tests-after.gd": {
+      "bytes": 20018,
+      "sha256": "3951192078e5e4921472a5cd2f200a63fc8cf41e7628f44960ffe22707e16136"
+    },
+    "execucao_local/progress_tests.patch": {
+      "bytes": 6261,
+      "sha256": "eebf42ec22c1a7e06d982128ec3c21fa0a5745badeea81233262b66f4bbd68d4"
+    },
+    "README.md": {
+      "bytes": 2642,
+      "sha256": "680cadd20508016760cb6d39ab33f41965e1e5e4ff313d221cf04862a7b60951"
+    }
+  }
+}

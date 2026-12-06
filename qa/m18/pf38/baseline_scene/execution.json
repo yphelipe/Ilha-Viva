@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "-s",
+    "/workspace/scratch/7630c5cc7a67/qa-pf38/probe_arrival.gd",
+    "--",
+    "--campaign",
+    "--qa-no-images"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 13.147988003998762
+}

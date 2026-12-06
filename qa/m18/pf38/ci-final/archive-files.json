@@ -1,0 +1,241 @@
+{
+  "path_base": "this directory",
+  "source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4878,
+      "sha256": "1327c5aba7c198e11304a0596c3c564c45e4ae40e32b0a220a3c7f8799f3a8c4"
+    },
+    {
+      "path": "apk_manifest_verification.json",
+      "bytes": 3864,
+      "sha256": "71385c96045901497a391b7f46a1ce75483aa408b73ca20f00117b564a547313"
+    },
+    {
+      "path": "capturas/pf38-640x360/pf38_02_alimentacao.png",
+      "bytes": 506722,
+      "sha256": "e151bc0850b8cde3dc9a77650fc76b2b9b00d1a793dad33d5e3c5f1820966b3f"
+    },
+    {
+      "path": "capturas/pf38-640x360/pf38_04_abrigo_noite.png",
+      "bytes": 493723,
+      "sha256": "6d3596b7f43125c683b4dac5b5a5dbcfec72ccba36845878fc0e21a1ba93b9f0"
+    },
+    {
+      "path": "capturas/pf38-640x360/pf38_husbandry_scene.json",
+      "bytes": 17324,
+      "sha256": "9fada89c9da3afad6a9c6f5abab84205d8e6c6c0b26826764dcdd0b6feb8b264"
+    },
+    {
+      "path": "capturas/pf38-640x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "capturas/pf38-780x360/pf38_02_alimentacao.png",
+      "bytes": 618862,
+      "sha256": "cdf6d4c4497418e8563000d45e49624b63844d3e11134d58fdf5e78499c00d4c"
+    },
+    {
+      "path": "capturas/pf38-780x360/pf38_04_abrigo_noite.png",
+      "bytes": 608545,
+      "sha256": "6fe078265f0eb668811bd6ecb4a5f712f4c897cf77260189dd9b94e1fa8955be"
+    },
+    {
+      "path": "capturas/pf38-780x360/pf38_husbandry_scene.json",
+      "bytes": 17324,
+      "sha256": "328299fac9b23b4f8c0555bfb46cca039a416625abaeea52d388ddf4ebdfa8c3"
+    },
+    {
+      "path": "capturas/pf38-780x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "captures.json",
+      "bytes": 19928,
+      "sha256": "db275660f1b8ff8fd6f11d55dddfbc17f244154142bdee9dc3da25765a1a6d5a"
+    },
+    {
+      "path": "logs/animal_icons.log",
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51"
+    },
+    {
+      "path": "logs/animal_route.log",
+      "bytes": 3965,
+      "sha256": "77e7667483015622e82560f4814c9f12df4456ac38c7405c278efe40a40f15ce"
+    },
+    {
+      "path": "logs/appearance.log",
+      "bytes": 349,
+      "sha256": "b2ec2c22e4244ab53e659947517a8774072a6080f08fcaa3b65aef5f264c9f78"
+    },
+    {
+      "path": "logs/audio_cleanup.log",
+      "bytes": 235,
+      "sha256": "dba1cbaed00416180a6f570041ced2b8abfc6692282d1397af778cbdf327767e"
+    },
+    {
+      "path": "logs/campaign.log",
+      "bytes": 1578,
+      "sha256": "4108090f28ea89e3eb18b3aeab0a1736df3442ef52db8025a1ff89125bcfaed0"
+    },
+    {
+      "path": "logs/encomendas.log",
+      "bytes": 154,
+      "sha256": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3"
+    },
+    {
+      "path": "logs/first-day-capture-640x360.log.gz",
+      "bytes": 62906,
+      "sha256": "23154a9796de149419d82b76d5b31032f73f16990cc840eb7a09b01bd7fd9f8c"
+    },
+    {
+      "path": "logs/first-day-capture-780x360.log.gz",
+      "bytes": 62904,
+      "sha256": "754af13e98e9cd2854fd9ff558682f5557116f44654f1797e2ec623cb8f9200a"
+    },
+    {
+      "path": "logs/first_day.log",
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52"
+    },
+    {
+      "path": "logs/fluxo.log.gz",
+      "bytes": 135813,
+      "sha256": "acfe9031ea1aba8adc4f8a1115d6b81fe69a3d748254cfa27910e8b07d50d59d"
+    },
+    {
+      "path": "logs/gait.log",
+      "bytes": 6823,
+      "sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6"
+    },
+    {
+      "path": "logs/hero.log",
+      "bytes": 1632,
+      "sha256": "bcb32870b35d254f964d632ae38b4dfd7145c8305e3fe1d6eba292c73b4ea111"
+    },
+    {
+      "path": "logs/hud_layout.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad"
+    },
+    {
+      "path": "logs/husbandry-capture-640x360.log.gz",
+      "bytes": 64615,
+      "sha256": "eb8e2d3c6558f53200b7a48f3a7091680c80cb930f0c022b8444fab81db0c7e3"
+    },
+    {
+      "path": "logs/husbandry-capture-780x360.log.gz",
+      "bytes": 64615,
+      "sha256": "44bcd538183fd94ea2468516125e456b4c7b5284d63a9fe3c9ad89e7043de3a8"
+    },
+    {
+      "path": "logs/husbandry.log",
+      "bytes": 1213,
+      "sha256": "0dcb27f586381f872466fd379d88a019dd5b25726ece7fc8d32aec7affae29a1"
+    },
+    {
+      "path": "logs/import.log.gz",
+      "bytes": 51550,
+      "sha256": "fee4f6649f5a58def147d0af88ea3ec56dd9921fd7aec16b4511f15fc92c5ce4"
+    },
+    {
+      "path": "logs/modal_ui.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+    },
+    {
+      "path": "logs/pedidos-capture-640x360.log",
+      "bytes": 1467,
+      "sha256": "b526a6a6842f0a51a3aeab8a5560b9bdbb62b76f4037e01538e8947f24ac19d2"
+    },
+    {
+      "path": "logs/pedidos-capture-780x360.log",
+      "bytes": 1467,
+      "sha256": "5e0a5dae3d10b484a73abb2909312ed6ff0619f236746ceee7070698f9333614"
+    },
+    {
+      "path": "logs/pedidos.log",
+      "bytes": 194,
+      "sha256": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a"
+    },
+    {
+      "path": "logs/pedidos_ui.log",
+      "bytes": 135,
+      "sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530"
+    },
+    {
+      "path": "logs/progress.log",
+      "bytes": 2302,
+      "sha256": "b967e13ce3a01bfd8d49690c13ca0b8e2e97bdd93e912d3b110a723bcf121fd9"
+    },
+    {
+      "path": "logs/sleep_scene.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+    },
+    {
+      "path": "logs/smoke.log",
+      "bytes": 1293,
+      "sha256": "675fc457738addf682a3c699b789c049e4563aab619a783b9245d9015b8d4057"
+    },
+    {
+      "path": "logs/smoke_m06.log",
+      "bytes": 3078,
+      "sha256": "4d754ed8816ce7ef109e3d60a3114d3a70e0c629ab858e8e2f0e72aac07c5aca"
+    },
+    {
+      "path": "logs/tests.log",
+      "bytes": 4475,
+      "sha256": "7ddf0f38828e81d7e2671a9aa7c3406b0fdfece412b61df1f2197f8ae765fb2e"
+    },
+    {
+      "path": "logs/video/stage_cow.log",
+      "bytes": 971,
+      "sha256": "95a4c3840b314fb1ef9987e862b0ca5e23faa11bb2d80671fe1fd59fad7f7732"
+    },
+    {
+      "path": "logs/video/stage_fox.log",
+      "bytes": 970,
+      "sha256": "2d19221e481aa84557c509e9f28f60e93686ccf469bb24b7fc5dd0ac61145e9f"
+    },
+    {
+      "path": "logs/video/stage_hen.log",
+      "bytes": 971,
+      "sha256": "9e96ad04c180300c56454c54b5926ef820ce8d4035c6dce2b775234c969608a8"
+    },
+    {
+      "path": "logs/video/stage_rabbit.log",
+      "bytes": 977,
+      "sha256": "a4b31c39eb99ab01c4c578da5a8ece2a62cd5b18481b56ce0dca0f28c9880053"
+    },
+    {
+      "path": "logs/video/stage_rooster.log",
+      "bytes": 979,
+      "sha256": "bd8f5a1b2ea68480154d9834edec0119a34f0affd06e905ff3f9735acaf6ae39"
+    },
+    {
+      "path": "logs/video/stage_squirrel.log",
+      "bytes": 980,
+      "sha256": "84300e301a7f5057e03bcdd4fd04cbf9a6ce4ec76d49a72c672537d3850aea62"
+    },
+    {
+      "path": "logs.json",
+      "bytes": 17206,
+      "sha256": "98c5d448cfb5f988ea6d0eb04d042dba76503e1ffcedf9e14846c953c2a4b9e1"
+    },
+    {
+      "path": "manifesto.json",
+      "bytes": 4357,
+      "sha256": "6de2c30508b3f103a96a1815dccdb7ca95f74e5b104ca89c081607201efc0a00"
+    },
+    {
+      "path": "source-verification.json",
+      "bytes": 78791,
+      "sha256": "29d3297d74e4753cdd33cde948e8ff3997c9392b7a32e2e7e29cebcab2f1f53e"
+    }
+  ]
+}

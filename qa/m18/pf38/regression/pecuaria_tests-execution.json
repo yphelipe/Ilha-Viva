@@ -1,0 +1,27 @@
+{
+  "suite": "pecuaria_tests",
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "--script",
+    "res://scripts/tests/pecuaria_tests.gd"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/pecuaria_tests-user",
+  "timeout_seconds": 180,
+  "timed_out": false,
+  "exit_code": 0,
+  "elapsed_seconds": 1.5733067529981781,
+  "expected_marker": "M09_PECUARIA_OK",
+  "marker_count": 1,
+  "error_lines": [],
+  "passed": true,
+  "log": {
+    "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/pecuaria_tests.log",
+    "bytes": 307,
+    "sha256": "54088a60b572edd64efb1140b4109cc4018515b85fd8c3abfcff58c46572cbfb"
+  }
+}

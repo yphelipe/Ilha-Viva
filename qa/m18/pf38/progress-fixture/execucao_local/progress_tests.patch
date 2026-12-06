@@ -1,0 +1,80 @@
+diff --git a/godot/scripts/tests/progress_tests.gd b/godot/scripts/tests/progress_tests.gd
+index 305c301..e1f0323 100644
+--- a/godot/scripts/tests/progress_tests.gd
++++ b/godot/scripts/tests/progress_tests.gd
+@@ -2,6 +2,7 @@ extends SceneTree
+ ## M06 progression tests: godot --headless --path godot -s res://scripts/tests/progress_tests.gd
+ const WorldSim=preload("res://scripts/sim/world_sim.gd")
+ const Campaign=preload("res://scripts/sim/campaign.gd")
++const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+ const Progress=preload("res://scripts/sim/progress.gd")
+ const Save=preload("res://scripts/sim/save_store.gd")
+ const S=preload("res://scripts/tests/scenarios.gd")
+@@ -33,6 +34,14 @@ func balances(w,label: String) -> void:
+ 	check(absf(r.landResidualC)<1e-6 and absf(r.landResidualN)<1e-6,"%s: balanço terrestre" % label)
+ 	check(absf(r.faunaResidualC)<1e-6 and absf(r.faunaResidualN)<1e-6,"%s: balanço fauna" % label)
+ 
++func welfare_note(w,hen_id: int) -> Dictionary:
++	var a=Fauna.find(w.state.fauna,hen_id)
++	return {"day":w.day(),"minute":w.state.minute,"door_open":w.camp().doors.galinheiro,
++		"hen_id":hen_id,"alive":a!=null and bool(a.alive),"position":[a.x,a.y] if a!=null else [],
++		"fedToday":float(a.fedToday) if a!=null else 0.0,"reserveC":float(a.reserve.C) if a!=null else 0.0,
++		"fed_fraction":Campaign.welfare(w.state).fed,"trough":w.camp().trough.duplicate(true),
++		"purchasedC":w.state.fauna.ledger.purchasedC,"purchasedN":w.state.fauna.ledger.purchasedN}
++
+ func _init() -> void:
+ 	# 1. level math
+ 	check(Progress.level_of(0)==0 and Progress.level_of(15)==0 and Progress.level_of(16)==1 and Progress.level_of(64)==2 and Progress.level_of(10000)==Progress.MAX_LEVEL,"curva de níveis")
+@@ -180,14 +189,51 @@ func _init() -> void:
+ 		wh.advance(1440.0)
+ 	var cd=wh.collect_delivered()
+ 	check(cd.ok,"entrega recolhida: "+str(cd.message))
++	# PF38: fedToday resets at midnight. At 06:30 a hen can have eaten
++	# seeds in place or spent part of the morning walking to the trough.
++	# Compare one meal on the same day, not fractions from different days.
++	var hen_id: int=int(Fauna.alive_of(wh.state.fauna,"hen")[0].id)
++	var control=WorldSim.new()
++	control.setup(wh.state.duplicate(true))
++	check(var_to_bytes(control.state)==var_to_bytes(wh.state),"controle de bem-estar começa no mesmo estado")
+ 	var ft=wh.fill_trough(5.0)
+ 	check(ft.ok,"cocho abastecido: "+str(ft.message))
++	var fed=WorldSim.new()
++	fed.setup(wh.state.duplicate(true))
++	var meal_before: Dictionary=welfare_note(fed,hen_id)
++	var control_before: Dictionary=welfare_note(control,hen_id)
++	check(meal_before.alive and control_before.alive and meal_before.position==control_before.position,"mesma galinha viva e posição inicial nos dois braços")
++	for i in range(int(Fauna.FEED_MINUTES/10.0)):
++		fed.advance(10.0)
++		control.advance(10.0)
++	var meal_after: Dictionary=welfare_note(fed,hen_id)
++	var control_after: Dictionary=welfare_note(control,hen_id)
++	check(meal_after.day==meal_before.day and meal_after.minute==meal_before.minute+Fauna.FEED_MINUTES and meal_after.day==control_after.day and meal_after.minute==control_after.minute,"refeição compara o mesmo dia e relógio, sem virada")
++	check(meal_after.alive and control_after.alive and fed.owned_hens()==1 and control.owned_hens()==1,"refeição preserva identidade e sobrevida nos dois braços")
++	var meal_c: float=float(meal_before.trough.C)-float(meal_after.trough.C)
++	var meal_n: float=float(meal_before.trough.N)-float(meal_after.trough.N)
++	check(meal_c>0.0 and meal_n>0.0,"ave alcança o cocho e consome ração C/N reais")
++	check(absf(meal_c-(float(meal_after.purchasedC)-float(meal_before.purchasedC)))<1e-9 and absf(meal_n-(float(meal_after.purchasedN)-float(meal_before.purchasedN)))<1e-9,"débito C/N do cocho corresponde à ingestão registrada")
++	check(absf(float(meal_after.fedToday)-float(meal_before.fedToday)-meal_c)<1e-9,"fração alimentada avança com a ração efetivamente ingerida")
++	check(float(meal_after.fed_fraction)>float(meal_before.fed_fraction),"refeição melhora a própria fração no mesmo dia (%.2f -> %.2f)" % [meal_before.fed_fraction,meal_after.fed_fraction])
++	# Natural seeds also feed the control. Its fraction need not be smaller.
++	check(control_before.trough.C==0.0 and control_after.trough.C==0.0 and control_after.purchasedC==control_before.purchasedC and control_after.purchasedN==control_before.purchasedN,"controle sem ração não registra ingestão comprada C/N")
++	balances(fed,"refeição com ração")
++	balances(control,"refeição sem ração")
++	# Keep the original three-day path and clock as a separate consumption /
++	# survival gate; it is not compared to another day's partial meal share.
++	var days_before: Dictionary=welfare_note(wh,hen_id)
+ 	for i in range(3):
+ 		wh.advance(1440.0)
+ 	var wf2: Dictionary=Campaign.welfare(wh.state)
+-	check(wf2.fed>wf1.fed-1e-9,"alimentar melhora a fração alimentada (%.2f -> %.2f)" % [wf1.fed,wf2.fed])
++	var days_after: Dictionary=welfare_note(wh,hen_id)
++	check(days_after.day==days_before.day+3 and days_after.minute==days_before.minute and days_after.alive and wh.owned_hens()==1,"três dias preservam galinha e horário da fixture original")
++	var days_c: float=float(days_before.trough.C)-float(days_after.trough.C)
++	var days_n: float=float(days_before.trough.N)-float(days_after.trough.N)
++	check(days_c>0.0 and days_n>0.0 and absf(days_c-(float(days_after.purchasedC)-float(days_before.purchasedC)))<1e-9 and absf(days_n-(float(days_after.purchasedN)-float(days_before.purchasedN)))<1e-9,"três dias consomem ração real e conservam a transferência C/N")
+ 	balances(wh,"bem-estar")
+ 	notes.welfare=[snappedf(wf1.score,0.01),snappedf(wf2.score,0.01)]
++	notes.welfare_case={"scenario":"same-state meal; natural seeds remain available to control; three days checked separately","fed_before":meal_before,"fed_after":meal_after,"control_before":control_before,"control_after":control_after,"days_before":days_before,"days_after":days_after,"ration_C":meal_c,"ration_N":meal_n,"three_days_C":days_c,"three_days_N":days_n}
+ 	# 10. anti-exploit: spamming one skill's action in a day pays diminishing XP; it resets with the next day
+ 	var wx=make()
+ 	var cx: Dictionary=wx.camp()

@@ -1,0 +1,687 @@
+{
+  "source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "run_id": 47610398565,
+  "artifact_id": 15971153091,
+  "capture_root": "artifact root",
+  "images": [
+    {
+      "artifact_file": "capturas/01_manha_primavera.png",
+      "bytes": 390372,
+      "sha256": "3aff71a224f2b243489f0d33a20002aab20258563922013ee020447f3450c2ad",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/02_horta_24_dias.png",
+      "bytes": 361709,
+      "sha256": "e56915282e3f6b276a69c7a1a55f725fd079ec6961e89b6c375b8e48ef33c35a",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/03_entardecer.png",
+      "bytes": 492987,
+      "sha256": "e85d8856048fa70576d8dc7c1c28a23d936b46279209334a21a2f0538b66c0ab",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/04_noite.png",
+      "bytes": 494403,
+      "sha256": "3848887e0fc2d306721bbf17819c5c1d495ea2439444617dcd3bebbda389f0b3",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/05_verao.png",
+      "bytes": 387481,
+      "sha256": "fe187d26760f87652f55ff06969846e8cf2172c6ca40ec654444e9e716b0a19d",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/06_outono.png",
+      "bytes": 412836,
+      "sha256": "bc072a089ee79123358f7e547772cf728e931aa1209d602664f4badc8c00ac77",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/07_inverno_neve.png",
+      "bytes": 356092,
+      "sha256": "2f6ff85b2587dc920a3ce22cec2e42e6e3e5252bb0f9a49e9704b04c766ea10a",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/interior_casa.png",
+      "bytes": 368615,
+      "sha256": "7c58ee39d812efc77f6ffa5ea4a24e4dd0a6a99f60c606a20b3968b57d52bf00",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/interior_celeiro.png",
+      "bytes": 354420,
+      "sha256": "c8cbacbb123af771c4a585ff8796f34ade4ad55d351359d98c1b1ee73288bb9c",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/interior_deposito.png",
+      "bytes": 387091,
+      "sha256": "ba312daf3e6018831a028659b0af63b75d7b6d92fd5e35dc6615b694b33090ed",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/interior_galinheiro.png",
+      "bytes": 372650,
+      "sha256": "10a0368cae87438701a8e6ce1f9c5f66172a86878dfd84286f1432e5f22fc536",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-640x360/pf36_01_loja_reserva.png",
+      "bytes": 89561,
+      "sha256": "e3f2610bf3406b70fa183ef5d291973869ed0358e615e59858f8a0950fe9272d",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-640x360/pf36_02_pedidos.png",
+      "bytes": 92089,
+      "sha256": "7311bb72227a0cf8b9063539de7ea833a6d26938fb4f391aa42a4cbac4023400",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-640x360/pf36_03_caixa.png",
+      "bytes": 84034,
+      "sha256": "321df07d345bd62286137ab196de182e7dc340f5aa0c32df8f7ae3bb85886907",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-640x360/pf36_04_retirada_parcial.png",
+      "bytes": 88876,
+      "sha256": "9efa6a9b0b8beca3be51a26cc792f294c36c3a9a32b1f136d058a02f51c6a9f7",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-640x360/pf36_05_encomendas.png",
+      "bytes": 96736,
+      "sha256": "c886c768df32dfb531f400c00abbcd238197c666b053881f37055512d832685e",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-780x360/pf36_01_loja_reserva.png",
+      "bytes": 183806,
+      "sha256": "82a5559d3656230463f14fcc00c23f327bacbcde09d4908b83420b28ff56f25e",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-780x360/pf36_02_pedidos.png",
+      "bytes": 189666,
+      "sha256": "73bdbb71b7b5b53d67dc4af2f87e392be4fd6022c06a821fb979f87bb6043baa",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-780x360/pf36_03_caixa.png",
+      "bytes": 183275,
+      "sha256": "c0603445ec9e9d9a2aa4befa9e4fc7a33f51ea6db9cf45b10f73fa5cbee601ff",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-780x360/pf36_04_retirada_parcial.png",
+      "bytes": 187997,
+      "sha256": "92947f653acff92dd99be1b989ec1fb99e359d5c26ceb639e787f36c5f386f41",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf36-780x360/pf36_05_encomendas.png",
+      "bytes": 196026,
+      "sha256": "86ea2b0e0da4b8189066368808e4c134264804a02e7ac13f2d9be1281e658e0b",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-640x360/pf37_01_primeira_manha.png",
+      "bytes": 488556,
+      "sha256": "3487e018d62f6c6ba5b4319002a7772db8a805d103a87a3fab46509a3d4d1cd0",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-640x360/pf37_02_plantio_rega.png",
+      "bytes": 498315,
+      "sha256": "eb3fed6f486d76fe1b868cffdbdbc798a0ce0c820efd0a5b50c44c479c0dfb47",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-640x360/pf37_03_reforma_pronta.png",
+      "bytes": 507075,
+      "sha256": "eaa9179a50572d635312e2ec99b841eca1c7a6c6e647c662de1952da0cd80b4e",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-640x360/pf37_04_pedidos_reais.png",
+      "bytes": 102051,
+      "sha256": "c79cfc9e45141d0ab16c2d0f4d551aa2fa1bc181f97214246440dc51e4d8c1dc",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-640x360/pf37_05_primeira_entrega.png",
+      "bytes": 496990,
+      "sha256": "2f4b1c6e583a2152995086447949cc5aa57ebe0188d3079e298478fcf806caf6",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+      "bytes": 498963,
+      "sha256": "e0443cd3e4855963e3a4c6c55f1273a35ac972c87b7d885639ac3b12337c4093",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-640x360/pf37_07_save_recarregado.png",
+      "bytes": 77121,
+      "sha256": "cd53b52db0ac15ea826702d8966dc43943e30e7d0f6e062678ca90abba65cc03",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-780x360/pf37_01_primeira_manha.png",
+      "bytes": 591563,
+      "sha256": "cbb7fe6bb0d486703cf3e64e7f8102157738b8f771c534b44edcd1a74ec0cb19",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-780x360/pf37_02_plantio_rega.png",
+      "bytes": 610499,
+      "sha256": "a87f23c36ee34bc0262dba7a6903ad6138198fdc21616bbaa9934c62d7dbc2d1",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-780x360/pf37_03_reforma_pronta.png",
+      "bytes": 633173,
+      "sha256": "bd7420ab2326dc323714fe86e89d0060831ab6e70dc59aded3233d90c3af73fe",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-780x360/pf37_04_pedidos_reais.png",
+      "bytes": 214602,
+      "sha256": "60781ea32a221401b3175029efcbb1bbb2bde1d802eeeaab75717b403217bbc9",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-780x360/pf37_05_primeira_entrega.png",
+      "bytes": 618562,
+      "sha256": "482e1b86181d250e9a150c64edb4d5856a390183b0ca0e582180acd214f7468b",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-780x360/pf37_06_manejo_cocho.png",
+      "bytes": 617528,
+      "sha256": "644d1a6773ec8db64648c457d0e671c2cea71375baed1843ba91b167bd2474e9",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf37-780x360/pf37_07_save_recarregado.png",
+      "bytes": 180783,
+      "sha256": "dc77ff83c61f5d92810454dd29d0bf88caad081a3a18700abbf344ba5f5a99fe",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/pf38-640x360/pf38_01_manha_cocho.png",
+      "bytes": 509618,
+      "sha256": "5fb77369a4959e8465def2361ebd5fe711ba31ba3aef15ddfe59feda6f2dc5bc",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/pf38-640x360/pf38_02_alimentacao.png",
+      "bytes": 506722,
+      "sha256": "e151bc0850b8cde3dc9a77650fc76b2b9b00d1a793dad33d5e3c5f1820966b3f",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction",
+      "archived_file": "capturas/pf38-640x360/pf38_02_alimentacao.png"
+    },
+    {
+      "artifact_file": "capturas/pf38-640x360/pf38_03_porta_fechada.png",
+      "bytes": 440299,
+      "sha256": "b9f0d920e5b244a5f5b0dec60cf4e68286a923aacd976b1c91b404cd60092b94",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/pf38-640x360/pf38_04_abrigo_noite.png",
+      "bytes": 493723,
+      "sha256": "6d3596b7f43125c683b4dac5b5a5dbcfec72ccba36845878fc0e21a1ba93b9f0",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction",
+      "archived_file": "capturas/pf38-640x360/pf38_04_abrigo_noite.png"
+    },
+    {
+      "artifact_file": "capturas/pf38-640x360/pf38_05_save_abrigo.png",
+      "bytes": 492987,
+      "sha256": "31e7d8c2c61dc2e3749a27426153925ee1b3ae2d8021554d401abc8ca60f8b91",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/pf38-640x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 525089,
+      "sha256": "5cf1b6edcbb62ffe2317a8484c5803ce07fc519fcf8d253dfa605208a98cc3ab",
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/pf38-780x360/pf38_01_manha_cocho.png",
+      "bytes": 623386,
+      "sha256": "93b5782ee365852957c6ee9bbd637dd786e623a9a0ce3a513762ded6cf3cae11",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/pf38-780x360/pf38_02_alimentacao.png",
+      "bytes": 618862,
+      "sha256": "cdf6d4c4497418e8563000d45e49624b63844d3e11134d58fdf5e78499c00d4c",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction",
+      "archived_file": "capturas/pf38-780x360/pf38_02_alimentacao.png"
+    },
+    {
+      "artifact_file": "capturas/pf38-780x360/pf38_03_porta_fechada.png",
+      "bytes": 541787,
+      "sha256": "add88a78e6515f19166e95b72b30afad2ec97c6bde8ffa495d52722c716c5a1e",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/pf38-780x360/pf38_04_abrigo_noite.png",
+      "bytes": 608545,
+      "sha256": "6fe078265f0eb668811bd6ecb4a5f712f4c897cf77260189dd9b94e1fa8955be",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction",
+      "archived_file": "capturas/pf38-780x360/pf38_04_abrigo_noite.png"
+    },
+    {
+      "artifact_file": "capturas/pf38-780x360/pf38_05_save_abrigo.png",
+      "bytes": 607233,
+      "sha256": "6cb051cf90bc804294dae4cbfcdd1585149552940c71aa755ecff03ee5391daf",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/pf38-780x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 643488,
+      "sha256": "f1157d957b9cf77fc72cbd352dfe62228582ec90ca27690a0130626228b603ad",
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image of the original PNG, no generated reconstruction"
+    },
+    {
+      "artifact_file": "capturas/raposa_00.png",
+      "bytes": 464357,
+      "sha256": "6f125d103628ffabff510618ab6205ca547b1a88e727f13a95774ff4cd9b499f",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/raposa_01.png",
+      "bytes": 466901,
+      "sha256": "71fdcc20fa91d3a12868114832d5652f074db1230d5fa4e79fadc49ac21faf56",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    },
+    {
+      "artifact_file": "capturas/raposa_02.png",
+      "bytes": 468380,
+      "sha256": "ec3a01e4c7907ce461e8cbdca84699d9696445ae9a7f0cb00daa0c73b4e6d637",
+      "dimensions": [
+        960,
+        540
+      ],
+      "decoded": true,
+      "visually_inspected": false
+    }
+  ],
+  "scene_results": [
+    {
+      "width": 640,
+      "height": 360,
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "observed_phases": 4,
+      "lod_routes": 7,
+      "animal_positions_forced": false,
+      "animal_targets_forced": false,
+      "clock_staged": false,
+      "resources_granted": false,
+      "hero_positions_scripted": true,
+      "summary_file": "capturas/pf38-640x360/pf38_husbandry_scene.json",
+      "all_lod_routes_physical_clear": true,
+      "balance_residuals": {
+        "faunaResidualC": 1.19904086659517e-14,
+        "faunaResidualN": 0.0,
+        "landResidualC": -6.77996547793214e-12,
+        "landResidualN": -2.79897632848858e-13
+      }
+    },
+    {
+      "width": 780,
+      "height": 360,
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "observed_phases": 4,
+      "lod_routes": 7,
+      "animal_positions_forced": false,
+      "animal_targets_forced": false,
+      "clock_staged": false,
+      "resources_granted": false,
+      "hero_positions_scripted": true,
+      "summary_file": "capturas/pf38-780x360/pf38_husbandry_scene.json",
+      "all_lod_routes_physical_clear": true,
+      "balance_residuals": {
+        "faunaResidualC": 1.19904086659517e-14,
+        "faunaResidualN": 0.0,
+        "landResidualC": -6.77996547793214e-12,
+        "landResidualN": -2.79897632848858e-13
+      }
+    }
+  ],
+  "visual_review": {
+    "reviewer": "pf38_fechamento",
+    "images_inspected": 12,
+    "method": "Original PNGs opened individually with view_image; selected-light-text exact pixel comparison between shelter and reload captures at both widths.",
+    "observations": [
+      "HUD currency and status blocks remain vertically separated from rural information in both widths.",
+      "Closed and open door action labels agree with the captured state.",
+      "Bird and protagonist overlap at the shelter, reducing isolated visual identification of the bird.",
+      "The light-text pixels tested before/after reload are identical; no missing-glyph defect is established by these PNGs."
+    ],
+    "human_art_approval": false,
+    "S23_tested": false,
+    "pixel_recheck": [
+      {
+        "width": 640,
+        "region": "header",
+        "roi_xyxy_exclusive": [
+          7,
+          5,
+          245,
+          68
+        ],
+        "light_text_mask": "R>200 AND G>175 AND B>145",
+        "light_mask_differences": 0,
+        "rgb_differences_in_union_mask": 0
+      },
+      {
+        "width": 640,
+        "region": "notification",
+        "roi_xyxy_exclusive": [
+          180,
+          298,
+          458,
+          320
+        ],
+        "light_text_mask": "R>200 AND G>175 AND B>145",
+        "light_mask_differences": 0,
+        "rgb_differences_in_union_mask": 0
+      },
+      {
+        "width": 780,
+        "region": "header",
+        "roi_xyxy_exclusive": [
+          7,
+          5,
+          245,
+          68
+        ],
+        "light_text_mask": "R>200 AND G>175 AND B>145",
+        "light_mask_differences": 0,
+        "rgb_differences_in_union_mask": 0
+      },
+      {
+        "width": 780,
+        "region": "notification",
+        "roi_xyxy_exclusive": [
+          250,
+          298,
+          528,
+          320
+        ],
+        "light_text_mask": "R>200 AND G>175 AND B>145",
+        "light_mask_differences": 0,
+        "rgb_differences_in_union_mask": 0
+      }
+    ]
+  }
+}

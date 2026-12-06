@@ -1,0 +1,917 @@
+{
+  "reviewer": "ci_audit; independent of scene author",
+  "scope": "Visual inspection of all 36 original diagnostic PNGs, including 12 husbandry images and both PF37 cocho regression images. No production changes.",
+  "source_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "diagnostic_run": {
+    "id": 47608720120,
+    "job": 145953218726,
+    "conclusion": "success",
+    "conclusion_provenance": "root confirmed completed CI; reviewer did not poll GitHub again",
+    "run_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47608720120"
+  },
+  "artifact": {
+    "workspace_relative_zip": "qa-pf38/ci-downloads/diagnostic-a6fc4406.zip",
+    "bytes": 14498434,
+    "sha256": "73ff44b7394fd1853795e334cbc905a024544086b115fac00a0ddecc917d7c20",
+    "zip_integrity_provenance": "download size and SHA verified by root before handoff",
+    "extracted_workspace_relative": "qa-pf38/ci-downloads/diagnostic-a6fc4406",
+    "image_path_base": "artifact root",
+    "capture_manifest": {
+      "file": "captures.json",
+      "sha256": "3e66fff2fa44d095ab9ef4a43683a430cb0cbf2c94f39f610f6faacbb4d678d6",
+      "all36_image_hashes_verified_by_this_review": true
+    }
+  },
+  "summary": {
+    "images_total": 36,
+    "images_visually_inspected": 36,
+    "priority_images": 14,
+    "images_with_confirmed_visual_defect": 0,
+    "material_visual_findings": 0,
+    "visual_restore_clear": true,
+    "human_art_approval": false,
+    "S23_approval": false,
+    "visual_restore_scope": "Inspected text and layout in capture05 at both widths; not a claim of complete save integrity.",
+    "retracted_initial_findings": 1
+  },
+  "findings": [],
+  "positive_observations": [
+    "PF37_06 shows the complete cocho line below the thirst alert at640 and780, with no recurrence of the earlier overlap.",
+    "Shop/inventory modals cover gameplay HUD/side controls at both widths; input blocking itself is not established by stills.",
+    "Bovine icon remains distinct from rooster icon; quantities, partial-storage state and quote34 remain legible.",
+    "Door action labels match visible closed/open presentation in the inspected stages.",
+    "After independent recheck, the capture05 header and lower notification are complete at both widths; the suspected missing glyphs were an initial reading false positive."
+  ],
+  "composition_limits": [
+    "In shelter04/05 the bird and protagonist are close/overlapping, reducing independent visual identification of the bird.",
+    "Still images cannot establish collision-free travel, temporal feeding, C/N transfer or full save integrity. Those claims require the recorded assertions/logs.",
+    "Inspection is of Linux/Xvfb diagnostic rendering, not a physical Android device, full spontaneous playtest or human artistic approval."
+  ],
+  "scene_assertion_context": [
+    {
+      "file": "capturas/manejo-640x360/pf38_husbandry_scene.json",
+      "sha256": "88a8b81ce4dd4d13cc8da62934ae3239a95dfdfce20cd94a8472af1b266353b9",
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "rendered": true,
+      "animal_positions_forced": false,
+      "animal_targets_forced": false,
+      "clock_staged": false,
+      "resources_granted": false,
+      "engine_exit": 0,
+      "marker_found": true,
+      "invalid_lines": [],
+      "note": "Automated scene assertions passed. Still images and this visual review do not independently establish collision-free travel, complete save integrity or conservation."
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_husbandry_scene.json",
+      "sha256": "13a99549c447ef755fde3ae635a55948dcc5bcf8643c4f6714e7be21cebd804e",
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "rendered": true,
+      "animal_positions_forced": false,
+      "animal_targets_forced": false,
+      "clock_staged": false,
+      "resources_granted": false,
+      "engine_exit": 0,
+      "marker_found": true,
+      "invalid_lines": [],
+      "note": "Automated scene assertions passed. Still images and this visual review do not independently establish collision-free travel, complete save integrity or conservation."
+    }
+  ],
+  "images": [
+    {
+      "file": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+      "sha256": "cc970a7ae14cf94ea1bfa4fa62af19f0438ce74707cedb0a4051e203ed1f523e",
+      "bytes": 509678,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "HUD de data, previsão, moedas e sede legível; controles afastados do texto.",
+        "Ave visível na área externa do galinheiro; mensagem de abastecimento permanece visível."
+      ]
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+      "sha256": "4b572ff613dfc968f3c96c9517376919115b8f6be7f439d1b721bcc3f47795c5",
+      "bytes": 506983,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Ave visível junto à região do cocho externo, próxima ao herói.",
+        "Cabeçalhos e mensagem legíveis; esta imagem isolada não demonstra transferência de C/N nem duração da refeição."
+      ]
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+      "sha256": "8bd6fa772beefcea7614ed309305043a4c18cff265848fb9602a875f751c9147",
+      "bytes": 440188,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Cena noturna, porta fechada e botão Abrir porta coerentes entre si.",
+        "Mensagem informa uma galinha do lado de fora; não há sobreposição do cabeçalho com controles."
+      ]
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+      "sha256": "59bbd937ed3cd54a50fc5e5f54eacde1dba4e642e4eb130fcb7e5087224ed55e",
+      "bytes": 493977,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Interior exposto, botão Fechar porta e Cesto Ovos visíveis.",
+        "Linha Cocho0.9kg, Ovos0, Galinhas1 separada de com fome/com sede; letras completas.",
+        "Ave e protagonista ficam muito próximos/sobrepostos, limitando identificação visual isolada da ave."
+      ]
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+      "sha256": "1c61afa087e879f64af143e9a9382984c37f6635e00965c7f017bef449bbe608",
+      "bytes": 492972,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; separate view_image of nearest-neighbor 4x header and notification crops; exact pixel comparison with capture04",
+      "status": "no_material_visual_defect_observed_after_recheck",
+      "observations": [
+        "Cabeçalho completo nas duas larguras: Galinheiro, 12 abr. ano 1, Primavera, 19:50, 11 °C, chuva 5 mm e Amanhã: seco, 13 °C.",
+        "Mensagem inferior completa: Porta do galinheiro aberta. A leitura das ampliações e a comparação de pixels refutam a suspeita inicial de glifos ausentes.",
+        "A composição do abrigo e os textos inspecionados permanecem legíveis após a etapa de recarga; a imagem estática não comprova sozinha a integridade completa do save."
+      ]
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+      "sha256": "dd500b7b49c6120bf3282bb6e2596a971cbabbd086195e917b5255a28e19f02f",
+      "bytes": 524342,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Dia seguinte07:30, exterior e ave próximos à área do cocho; HUD legível novamente.",
+        "Imagem estática não demonstra, por si só, o percurso entre abrigo e cocho."
+      ]
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+      "sha256": "b33b4b3768991104b89c8007fcb4a8b5fbd465010847919671cf7ac3c0dae0a1",
+      "bytes": 623851,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "HUD de data, previsão, moedas e sede legível; controles afastados do texto.",
+        "Ave visível na área externa do galinheiro; mensagem de abastecimento permanece visível."
+      ]
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+      "sha256": "48ab2ca76b40629527e34fe69375ed941c2867c4d70596227bfdcf60eb6fba5c",
+      "bytes": 618945,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Ave visível junto à região do cocho externo, próxima ao herói.",
+        "Cabeçalhos e mensagem legíveis; esta imagem isolada não demonstra transferência de C/N nem duração da refeição."
+      ]
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+      "sha256": "5531c406b90e726f0d358d3c3b1c555ad506878b2839fac2d1e89225efe020b1",
+      "bytes": 540503,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Cena noturna, porta fechada e botão Abrir porta coerentes entre si.",
+        "Mensagem informa uma galinha do lado de fora; não há sobreposição do cabeçalho com controles."
+      ]
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+      "sha256": "dc996f33bec9e253c89fd61e166405eab85aecfdacf2d4b8f45defc05a1d716f",
+      "bytes": 607679,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Interior exposto, botão Fechar porta e Cesto Ovos visíveis.",
+        "Linha Cocho0.9kg, Ovos0, Galinhas1 separada de com fome/com sede; letras completas.",
+        "Ave e protagonista ficam muito próximos/sobrepostos, limitando identificação visual isolada da ave."
+      ]
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+      "sha256": "36f226c6a4cb6d18f352fe6bee673e08598f490d1db1bee0b55e6e494b54d0a9",
+      "bytes": 607958,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; separate view_image of nearest-neighbor 4x header and notification crops; exact pixel comparison with capture04",
+      "status": "no_material_visual_defect_observed_after_recheck",
+      "observations": [
+        "Cabeçalho completo nas duas larguras: Galinheiro, 12 abr. ano 1, Primavera, 19:50, 11 °C, chuva 5 mm e Amanhã: seco, 13 °C.",
+        "Mensagem inferior completa: Porta do galinheiro aberta. A leitura das ampliações e a comparação de pixels refutam a suspeita inicial de glifos ausentes.",
+        "A composição do abrigo e os textos inspecionados permanecem legíveis após a etapa de recarga; a imagem estática não comprova sozinha a integridade completa do save."
+      ]
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+      "sha256": "94821019b6a6dc15f9ec33796c228b594565e6dbff49e44fb3d4ecd033f95304",
+      "bytes": 642743,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Dia seguinte07:30, exterior e ave próximos à área do cocho; HUD legível novamente.",
+        "Imagem estática não demonstra, por si só, o percurso entre abrigo e cocho."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_01_loja_reserva.png",
+      "sha256": "57fd5a7ff890637103396414c6d58af370d3054caae0779318b7ef2c04fc74f1",
+      "bytes": 89568,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Saldo440, guardado1/150kg, a caminho30kg e livre119kg legíveis; modal sem controles laterais."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_02_pedidos.png",
+      "sha256": "c97cb34e03e61e721fe36d0b670b468450146bb7d9fe2aab9e9f6d1c7b1776c0",
+      "bytes": 92296,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Galo e vaca têm ícones distintos e reconhecíveis; bloqueios de compra legíveis.",
+        "Pedidos de20kg de ração e10kg de feno aparecem com cancelamento."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_03_caixa.png",
+      "sha256": "cfc1460982ca95f59f5f6e35e86d53252ff75ca9dc47648f5e9495d2354d7b4c",
+      "bytes": 84240,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Estado Pronto para retirar e Na caixa30kg legíveis; modal cobre controles de jogo."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_04_retirada_parcial.png",
+      "sha256": "577d3cfbb752da123b1709d28c683ba94910ce57ac22b578426a89611f39c2f5",
+      "bytes": 88727,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Armazenamento150/150kg, Na caixa28kg e aviso Entrega aguardando espaço legíveis."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_05_encomendas.png",
+      "sha256": "94517abebb099fbdae9b506ae7481cf9446555a1e77b77c2dcb6e1940cf8eb9f",
+      "bytes": 96481,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Pedido de2queijos, preço34 e falta de estoque legíveis; Helena/amizade6 visíveis.",
+        "Borda superior mostra recorte de conteúdo anterior pelo scroll, sem encobrir a encomenda focada."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_01_loja_reserva.png",
+      "sha256": "65a385daf732ba0c0ae0269c3a96d70ec6c818eec0607b0ca4b26ca1a64e6290",
+      "bytes": 183605,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Saldo440, guardado1/150kg, a caminho30kg e livre119kg legíveis; modal sem controles laterais."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_02_pedidos.png",
+      "sha256": "a3b8f21243ee3e92f3a922d3112b049ee639b72f17e6e3d7c0734b7e00699836",
+      "bytes": 191333,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Galo e vaca têm ícones distintos e reconhecíveis; bloqueios de compra legíveis.",
+        "Pedidos de20kg de ração e10kg de feno aparecem com cancelamento."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_03_caixa.png",
+      "sha256": "5eda1ab09b8c4e442b038f294bad48b0db51d4e12afc3a4a875fcbf0616c80e0",
+      "bytes": 183196,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Estado Pronto para retirar e Na caixa30kg legíveis; modal cobre controles de jogo."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_04_retirada_parcial.png",
+      "sha256": "e0b879a657280bd35be861ca7b74d5fc22387c63c914afd5b1de4e55736f8ddd",
+      "bytes": 188491,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Armazenamento150/150kg, Na caixa28kg e aviso Entrega aguardando espaço legíveis."
+      ]
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_05_encomendas.png",
+      "sha256": "a9d3a3ab01546bf7353e485bb6843c21d9953f237d1f7aced06cb0425bae07dc",
+      "bytes": 196064,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Pedido de2queijos, preço34 e falta de estoque legíveis; Helena/amizade6 visíveis.",
+        "Borda superior mostra recorte de conteúdo anterior pelo scroll, sem encobrir a encomenda focada."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_01_primeira_manha.png",
+      "sha256": "b40054481be58bd7f041b0b3df708f55dcfa12e0f23cf61d00399f7798787579",
+      "bytes": 488453,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Cabeçalho, objetivo inicial e500moedas legíveis; controles nas bordas sem encobrir o HUD."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_02_plantio_rega.png",
+      "sha256": "1b9db4c4abe7848de0f38ce45acb226c71103ed37094863e2f1c07b4fcb97e41",
+      "bytes": 498766,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Alface/Crescimento0%,510moedas e mensagem de rega legíveis; painéis separados."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+      "sha256": "1af2d4ce29aecbc38ee11c67f0c44290f33c9480c45e0a9520db854559ae2a21",
+      "bytes": 507699,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Galinheiro fechado e botão Abrir porta coerentes; HUD legível."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_04_pedidos_reais.png",
+      "sha256": "3987c4d7aeadec5673812a271acdf510981157c6960109f6b07363f6dbce09a4",
+      "bytes": 102055,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Modal encobre HUD/controles de jogo inclusive nas laterais largas.",
+        "Lista de pedidos legível; vaca usa uma silhueta bovina, distinta da ave."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_05_primeira_entrega.png",
+      "sha256": "595834fe707925ff667485b4b151c282fe0cd3bd35108c8680d0be22fea52572",
+      "bytes": 488373,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Caixa vazia e mensagem de itens recebidos legíveis; HUD de463moedas/sede separado."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+      "sha256": "e5a7c6ead8c2c8bd6ff7ed2124c802eaff94706598d40f773e5a0e9f8bb59f4a",
+      "bytes": 492537,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Correção visual PF37.V5 observada: com sede e Cocho1.0kg/Ovos0/Galinhas1 aparecem em blocos separados e completos.",
+        "Porta aberta, Fechar porta e Cesto Ovos coerentes no enquadramento."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_07_save_recarregado.png",
+      "sha256": "a6186be2687c4cedb0342fae371fe5d805041670c2e4d1fec7f02fc4d172b875",
+      "bytes": 76415,
+      "dimensions": [
+        640,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Inventário mostra1bandeja de mudas e9kg de ração; texto e ícones legíveis.",
+        "Modal sem HUD/controles laterais aparentes; imagem do inventário não comprova isoladamente integridade do save."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_01_primeira_manha.png",
+      "sha256": "6c11e91692762559cca5501f0039c0c98238a1a50fde4b3e33566ce5d25c602b",
+      "bytes": 591209,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Cabeçalho, objetivo inicial e500moedas legíveis; controles nas bordas sem encobrir o HUD."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_02_plantio_rega.png",
+      "sha256": "fc1b8b27a8c2503bef6b8a145e7224ad54300660814f1803fea0cb52a080fc26",
+      "bytes": 610901,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Alface/Crescimento0%,510moedas e mensagem de rega legíveis; painéis separados."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+      "sha256": "b76207739fccee76364cbb14cb4c82996acfebb72a24167e4ff5f227a5f44381",
+      "bytes": 633447,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Galinheiro fechado e botão Abrir porta coerentes; HUD legível."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_04_pedidos_reais.png",
+      "sha256": "f1e66ecb050bd67179fa0d8a6baad2be9c04156eb63e93d1f4506ab6de57d03e",
+      "bytes": 214572,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Modal encobre HUD/controles de jogo inclusive nas laterais largas.",
+        "Lista de pedidos legível; vaca usa uma silhueta bovina, distinta da ave."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_05_primeira_entrega.png",
+      "sha256": "f85559454f7523d509588e38a778f95c73704dacadb15715efd8125e6f031cf7",
+      "bytes": 597274,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Caixa vazia e mensagem de itens recebidos legíveis; HUD de463moedas/sede separado."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+      "sha256": "7736527bf92fe5359afb2c8cea77b2ce9a0b45c8169131c537841c60fcb1b92f",
+      "bytes": 608580,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Correção visual PF37.V5 observada: com sede e Cocho1.0kg/Ovos0/Galinhas1 aparecem em blocos separados e completos.",
+        "Porta aberta, Fechar porta e Cesto Ovos coerentes no enquadramento."
+      ]
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_07_save_recarregado.png",
+      "sha256": "35a65e6377cc50ea1e13ab496b4bdbecd17e35560c190514f4803e776fa68c3e",
+      "bytes": 180869,
+      "dimensions": [
+        780,
+        360
+      ],
+      "decoded": true,
+      "matches_capture_manifest": true,
+      "visually_inspected": true,
+      "inspection_method": "view_image on original PNG; no generated/reconstructed image",
+      "status": "no_additional_material_visual_defect_observed",
+      "observations": [
+        "Inventário mostra1bandeja de mudas e9kg de ração; texto e ícones legíveis.",
+        "Modal sem HUD/controles laterais aparentes; imagem do inventário não comprova isoladamente integridade do save."
+      ]
+    }
+  ],
+  "retracted_findings": [
+    {
+      "id": "PF38.DIAG.SAVE_GLYPHS",
+      "status": "retracted_false_positive_after_pixel_and_zoom_recheck",
+      "initial_claim": "Both pf38_05_save_abrigo captures have missing fragments of text glyphs in the upper-left HUD and lower notification. Adjacent04 and06 captures show complete text.",
+      "initial_report_sha256": "f714cd45aee034c26e5f00187e4a5f2dfe3761ad199809e396894bdc2847dbef",
+      "initial_report_workspace_relative_copy": "qa-pf38/inspection-zoom-a6fc4406/inspecao_independente_initial_retracted.json",
+      "reason": "Separate nearest-neighbor crop inspection shows complete glyphs. Exact RGB values at all pixels in the union of the selected light-text masks are identical between captures04 and05 at both widths. The initial visual interpretation is not supported by the PNG data.",
+      "files": [
+        {
+          "file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+          "sha256": "1c61afa087e879f64af143e9a9382984c37f6635e00965c7f017bef449bbe608"
+        },
+        {
+          "file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+          "sha256": "36f226c6a4cb6d18f352fe6bee673e08598f490d1db1bee0b55e6e494b54d0a9"
+        }
+      ],
+      "root_challenge": "Independent reading by root showed complete glyphs and requested exact pixel comparison before classifying a defect.",
+      "cause_of_initial_misreading": "Undetermined; no claim that the display tool, renderer, capture pipeline or saved game was defective.",
+      "production_change_required": false,
+      "capture_change_required": false,
+      "reported_to_root": true,
+      "verification": {
+        "comparison": "capture04 versus capture05 within each width",
+        "pixel_format": "PIL RGB; original image coordinates; right and lower ROI bounds exclusive",
+        "light_text_mask": "(R > 200) AND (G > 175) AND (B > 145); used as a targeted check, not a complete segmentation of every antialiased font edge",
+        "comparisons": [
+          {
+            "width": 640,
+            "name": "header",
+            "roi_xyxy_exclusive": [
+              7,
+              5,
+              245,
+              68
+            ],
+            "pixels": 14994,
+            "differing_pixels": 38,
+            "difference_bbox_xyxy_inclusive": [
+              48,
+              8,
+              222,
+              59
+            ],
+            "white_mask_different": 0,
+            "differing_rgb_inside_union_white_mask": 0,
+            "white_pixel_count": 856
+          },
+          {
+            "width": 640,
+            "name": "notification",
+            "roi_xyxy_exclusive": [
+              180,
+              298,
+              458,
+              320
+            ],
+            "pixels": 6116,
+            "differing_pixels": 4,
+            "difference_bbox_xyxy_inclusive": [
+              192,
+              298,
+              449,
+              316
+            ],
+            "white_mask_different": 0,
+            "differing_rgb_inside_union_white_mask": 0,
+            "white_pixel_count": 324
+          },
+          {
+            "width": 780,
+            "name": "header",
+            "roi_xyxy_exclusive": [
+              7,
+              5,
+              245,
+              68
+            ],
+            "pixels": 14994,
+            "differing_pixels": 51,
+            "difference_bbox_xyxy_inclusive": [
+              51,
+              8,
+              218,
+              64
+            ],
+            "white_mask_different": 0,
+            "differing_rgb_inside_union_white_mask": 0,
+            "white_pixel_count": 856
+          },
+          {
+            "width": 780,
+            "name": "notification",
+            "roi_xyxy_exclusive": [
+              250,
+              298,
+              528,
+              320
+            ],
+            "pixels": 6116,
+            "differing_pixels": 5,
+            "difference_bbox_xyxy_inclusive": [
+              259,
+              315,
+              484,
+              318
+            ],
+            "white_mask_different": 0,
+            "differing_rgb_inside_union_white_mask": 0,
+            "white_pixel_count": 324
+          }
+        ],
+        "zoom_method": "PIL resize with Image.Resampling.NEAREST at 4x, no interpolation or source modification",
+        "zoom_files": [
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/640-04-header-nearest4.png",
+            "bytes": 29137,
+            "sha256": "5ec3b34fdae96e582ec6053b16775bcf46d01b1af37865741e3a60efaa5c6c52",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": false
+          },
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/640-05-header-nearest4.png",
+            "bytes": 29137,
+            "sha256": "cbe42645f1b08baa25dbc8eba6e4be2f42e83a0a716b4e125589e29ba214e57e",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": true
+          },
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/640-04-notification-nearest4.png",
+            "bytes": 18812,
+            "sha256": "9b5a64b04f5644aea6c2f15d220ed1e04a5ff0b50abc28fc9365659d1b905a5d",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": false
+          },
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/640-05-notification-nearest4.png",
+            "bytes": 18806,
+            "sha256": "b7b7e50ef8f1f9578d83f7a42d157211be1cccaac86886cbd2396f2257b61276",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": true
+          },
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/780-04-header-nearest4.png",
+            "bytes": 29934,
+            "sha256": "5def09283719d07380bb3379c1a82e7fb1278d800f49a2228e627cc9bf1f836e",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": false
+          },
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/780-05-header-nearest4.png",
+            "bytes": 29931,
+            "sha256": "69d8c96d9de75cc1ff4d20bd168ae82c76be86292cb6c5c41e171029598976f4",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": true
+          },
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/780-04-notification-nearest4.png",
+            "bytes": 18772,
+            "sha256": "62fc54cbde710c2ca34aeb17762d59d716e934270125037b9656801d4fde7ea1",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": false
+          },
+          {
+            "workspace_relative_path": "qa-pf38/inspection-zoom-a6fc4406/780-05-notification-nearest4.png",
+            "bytes": 18772,
+            "sha256": "6c6529d0e076209d40f8ca42301e55f91e8f1ec897fd4a8e9d1076942134f083",
+            "derived_crop_only": true,
+            "original_png_modified": false,
+            "view_image_recheck": true
+          }
+        ],
+        "separately_viewed_zoom_files": 4,
+        "all_36_original_png_hashes_rechecked_unchanged": true,
+        "interpretation_of_remaining_pixels": "Changes are outside the selected light-text pixels. They do not establish missing glyphs; scene or transparency variation is plausible but not isolated by this check."
+      }
+    }
+  ],
+  "revision": {
+    "version": 2,
+    "reason": "Retracted initial missing-glyph finding after independent pixel comparison and separate nearest-neighbor zoom inspection.",
+    "previous_report_sha256": "f714cd45aee034c26e5f00187e4a5f2dfe3761ad199809e396894bdc2847dbef",
+    "original_captures_changed": false,
+    "production_changed": false
+  }
+}

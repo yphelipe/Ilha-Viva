@@ -1,0 +1,17 @@
+{
+  "executed_source_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "isolated_snapshot_source": "/workspace/scratch/7630c5cc7a67/qa-pf38/remaining-regressions/snapshot",
+  "subsequent_source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "production_diff_files": [],
+  "changed_test_files": [
+    "godot/scripts/tests/progress_tests.gd"
+  ],
+  "changed_workflow_files": [
+    ".github/workflows/godot-native.yml"
+  ],
+  "new_progress_test_executed_here": false,
+  "remaining_tail_identical_in_new_workflow": true,
+  "executed_tail_sha256": "b91a75e168922964a9a6a5c6d24d4c6a4f1986d6a364fd0e56de5517849546cf",
+  "new_workflow_tail_sha256": "b91a75e168922964a9a6a5c6d24d4c6a4f1986d6a364fd0e56de5517849546cf",
+  "scope": "The commands recorded here ran against a6fc in an isolated copy. Production files match 23f6, but the modified progress test in 23f6 was not executed by this review."
+}

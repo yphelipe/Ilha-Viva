@@ -1,0 +1,182 @@
+[
+  {
+    "file": "capturas/pedidos-640x360/pf36_01_loja_reserva.png",
+    "bytes": 89568,
+    "sha256": "57fd5a7ff890637103396414c6d58af370d3054caae0779318b7ef2c04fc74f1"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_02_pedidos.png",
+    "bytes": 92296,
+    "sha256": "c97cb34e03e61e721fe36d0b670b468450146bb7d9fe2aab9e9f6d1c7b1776c0"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_03_caixa.png",
+    "bytes": 84240,
+    "sha256": "cfc1460982ca95f59f5f6e35e86d53252ff75ca9dc47648f5e9495d2354d7b4c"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_04_retirada_parcial.png",
+    "bytes": 88727,
+    "sha256": "577d3cfbb752da123b1709d28c683ba94910ce57ac22b578426a89611f39c2f5"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_05_encomendas.png",
+    "bytes": 96481,
+    "sha256": "94517abebb099fbdae9b506ae7481cf9446555a1e77b77c2dcb6e1940cf8eb9f"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_01_primeira_manha.png",
+    "bytes": 488453,
+    "sha256": "b40054481be58bd7f041b0b3df708f55dcfa12e0f23cf61d00399f7798787579"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_02_plantio_rega.png",
+    "bytes": 498766,
+    "sha256": "1b9db4c4abe7848de0f38ce45acb226c71103ed37094863e2f1c07b4fcb97e41"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+    "bytes": 507699,
+    "sha256": "1af2d4ce29aecbc38ee11c67f0c44290f33c9480c45e0a9520db854559ae2a21"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_04_pedidos_reais.png",
+    "bytes": 102055,
+    "sha256": "3987c4d7aeadec5673812a271acdf510981157c6960109f6b07363f6dbce09a4"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_05_primeira_entrega.png",
+    "bytes": 488373,
+    "sha256": "595834fe707925ff667485b4b151c282fe0cd3bd35108c8680d0be22fea52572"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+    "bytes": 492537,
+    "sha256": "e5a7c6ead8c2c8bd6ff7ed2124c802eaff94706598d40f773e5a0e9f8bb59f4a"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_07_save_recarregado.png",
+    "bytes": 76415,
+    "sha256": "a6186be2687c4cedb0342fae371fe5d805041670c2e4d1fec7f02fc4d172b875"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+    "bytes": 509678,
+    "sha256": "cc970a7ae14cf94ea1bfa4fa62af19f0438ce74707cedb0a4051e203ed1f523e"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+    "bytes": 506983,
+    "sha256": "4b572ff613dfc968f3c96c9517376919115b8f6be7f439d1b721bcc3f47795c5"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+    "bytes": 440188,
+    "sha256": "8bd6fa772beefcea7614ed309305043a4c18cff265848fb9602a875f751c9147"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+    "bytes": 493977,
+    "sha256": "59bbd937ed3cd54a50fc5e5f54eacde1dba4e642e4eb130fcb7e5087224ed55e"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+    "bytes": 492972,
+    "sha256": "1c61afa087e879f64af143e9a9382984c37f6635e00965c7f017bef449bbe608"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+    "bytes": 524342,
+    "sha256": "dd500b7b49c6120bf3282bb6e2596a971cbabbd086195e917b5255a28e19f02f"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_01_loja_reserva.png",
+    "bytes": 183605,
+    "sha256": "65a385daf732ba0c0ae0269c3a96d70ec6c818eec0607b0ca4b26ca1a64e6290"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_02_pedidos.png",
+    "bytes": 191333,
+    "sha256": "a3b8f21243ee3e92f3a922d3112b049ee639b72f17e6e3d7c0734b7e00699836"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_03_caixa.png",
+    "bytes": 183196,
+    "sha256": "5eda1ab09b8c4e442b038f294bad48b0db51d4e12afc3a4a875fcbf0616c80e0"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_04_retirada_parcial.png",
+    "bytes": 188491,
+    "sha256": "e0b879a657280bd35be861ca7b74d5fc22387c63c914afd5b1de4e55736f8ddd"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_05_encomendas.png",
+    "bytes": 196064,
+    "sha256": "a9d3a3ab01546bf7353e485bb6843c21d9953f237d1f7aced06cb0425bae07dc"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_01_primeira_manha.png",
+    "bytes": 591209,
+    "sha256": "6c11e91692762559cca5501f0039c0c98238a1a50fde4b3e33566ce5d25c602b"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_02_plantio_rega.png",
+    "bytes": 610901,
+    "sha256": "fc1b8b27a8c2503bef6b8a145e7224ad54300660814f1803fea0cb52a080fc26"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+    "bytes": 633447,
+    "sha256": "b76207739fccee76364cbb14cb4c82996acfebb72a24167e4ff5f227a5f44381"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_04_pedidos_reais.png",
+    "bytes": 214572,
+    "sha256": "f1e66ecb050bd67179fa0d8a6baad2be9c04156eb63e93d1f4506ab6de57d03e"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_05_primeira_entrega.png",
+    "bytes": 597274,
+    "sha256": "f85559454f7523d509588e38a778f95c73704dacadb15715efd8125e6f031cf7"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+    "bytes": 608580,
+    "sha256": "7736527bf92fe5359afb2c8cea77b2ce9a0b45c8169131c537841c60fcb1b92f"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_07_save_recarregado.png",
+    "bytes": 180869,
+    "sha256": "35a65e6377cc50ea1e13ab496b4bdbecd17e35560c190514f4803e776fa68c3e"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+    "bytes": 623851,
+    "sha256": "b33b4b3768991104b89c8007fcb4a8b5fbd465010847919671cf7ac3c0dae0a1"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+    "bytes": 618945,
+    "sha256": "48ab2ca76b40629527e34fe69375ed941c2867c4d70596227bfdcf60eb6fba5c"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+    "bytes": 540503,
+    "sha256": "5531c406b90e726f0d358d3c3b1c555ad506878b2839fac2d1e89225efe020b1"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+    "bytes": 607679,
+    "sha256": "dc996f33bec9e253c89fd61e166405eab85aecfdacf2d4b8f45defc05a1d716f"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+    "bytes": 607958,
+    "sha256": "36f226c6a4cb6d18f352fe6bee673e08598f490d1db1bee0b55e6e494b54d0a9"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+    "bytes": 642743,
+    "sha256": "94821019b6a6dc15f9ec33796c228b594565e6dbff49e44fb3d4ecd033f95304"
+  }
+]

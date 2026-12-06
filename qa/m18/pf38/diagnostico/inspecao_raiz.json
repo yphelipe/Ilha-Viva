@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "reviewer": "root",
+  "source_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "method": "view_image individual dos 14 PNGs originais; comparação adicional entre 04 e 05 por pixels, combinada com a inspeção independente documentada",
+  "files": [
+    {
+      "file": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+      "bytes": 509678,
+      "sha256": "cc970a7ae14cf94ea1bfa4fa62af19f0438ce74707cedb0a4051e203ed1f523e"
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+      "bytes": 506983,
+      "sha256": "4b572ff613dfc968f3c96c9517376919115b8f6be7f439d1b721bcc3f47795c5"
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+      "bytes": 440188,
+      "sha256": "8bd6fa772beefcea7614ed309305043a4c18cff265848fb9602a875f751c9147"
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+      "bytes": 493977,
+      "sha256": "59bbd937ed3cd54a50fc5e5f54eacde1dba4e642e4eb130fcb7e5087224ed55e"
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+      "bytes": 492972,
+      "sha256": "1c61afa087e879f64af143e9a9382984c37f6635e00965c7f017bef449bbe608"
+    },
+    {
+      "file": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 524342,
+      "sha256": "dd500b7b49c6120bf3282bb6e2596a971cbabbd086195e917b5255a28e19f02f"
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+      "bytes": 623851,
+      "sha256": "b33b4b3768991104b89c8007fcb4a8b5fbd465010847919671cf7ac3c0dae0a1"
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+      "bytes": 618945,
+      "sha256": "48ab2ca76b40629527e34fe69375ed941c2867c4d70596227bfdcf60eb6fba5c"
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+      "bytes": 540503,
+      "sha256": "5531c406b90e726f0d358d3c3b1c555ad506878b2839fac2d1e89225efe020b1"
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+      "bytes": 607679,
+      "sha256": "dc996f33bec9e253c89fd61e166405eab85aecfdacf2d4b8f45defc05a1d716f"
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+      "bytes": 607958,
+      "sha256": "36f226c6a4cb6d18f352fe6bee673e08598f490d1db1bee0b55e6e494b54d0a9"
+    },
+    {
+      "file": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 642743,
+      "sha256": "94821019b6a6dc15f9ec33796c228b594565e6dbff49e44fb3d4ecd033f95304"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+      "bytes": 492537,
+      "sha256": "e5a7c6ead8c2c8bd6ff7ed2124c802eaff94706598d40f773e5a0e9f8bb59f4a"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+      "bytes": 608580,
+      "sha256": "7736527bf92fe5359afb2c8cea77b2ce9a0b45c8169131c537841c60fcb1b92f"
+    }
+  ],
+  "material_visual_defects_confirmed": [],
+  "observations": [
+    "Dinheiro, alerta de sede e estoque rural separados nas duas larguras.",
+    "Porta fechada apresenta aviso de uma galinha do lado de fora; etapas seguintes mostram o interior e a retomada matinal.",
+    "Textos antes/depois da recarga completos nas imagens originais.",
+    "A proximidade entre ave e protagonista no abrigo limita a leitura isolada do still."
+  ],
+  "limits": [
+    "Imagens estáticas não comprovam sozinhas percurso, save ou conservação; esses aspectos usam logs e asserções de cena.",
+    "Render Linux/Xvfb, sem aprovação artística humana ou execução física em S23."
+  ]
+}

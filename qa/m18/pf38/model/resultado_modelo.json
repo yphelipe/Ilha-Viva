@@ -1,0 +1,470 @@
+{
+  "base_commit": "cd21c4b230e708315c996f307a91732fb880fe71",
+  "published_source": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "source_status": "final input files verified byte for byte against the published source; intermediate snapshots retain their original provenance",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "marker": "PF38_HUSBANDRY_OK",
+  "commands": {
+    "engine": "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "arguments": [
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "godot",
+      "--script",
+      "res://scripts/tests/husbandry_tests.gd"
+    ],
+    "positive_workdir": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+    "negative_workdir": "/workspace/scratch/7630c5cc7a67/pf38-model-baseline"
+  },
+  "positive": {
+    "log": "husbandry-positive.log",
+    "exit_code": 0,
+    "checks": 133,
+    "elapsed_ms": 2016,
+    "failures": 0,
+    "notes": {
+      "closed_outside": {
+        "consumed_C": 1.31644094687791,
+        "days": 36,
+        "eggs": 27,
+        "fox_blocked": 0,
+        "hens": 1,
+        "max_fauna_residual": 3.26849658449646e-13,
+        "max_land_residual": 1.46371803566581e-11,
+        "ration_left_kg": 6.50526785460885
+      },
+      "journey": {
+        "birth": [
+          735.0,
+          444.0
+        ],
+        "first_minute_px": 16.4799957275391,
+        "inside_after_open": true,
+        "managed_feed_C": 0.0527494614091892,
+        "routes": 11
+      },
+      "managed_cycle": {
+        "consumed_C": 1.37638147991673,
+        "days": 36,
+        "eggs": 27,
+        "fox_blocked": 2,
+        "hens": 1,
+        "max_fauna_residual": 3.13082892944294e-13,
+        "max_land_residual": 1.54170010091548e-11,
+        "ration_left_kg": 6.35877915365946
+      },
+      "meal_completion": {
+        "consumed_C": 0.00800000000000001,
+        "day": 107,
+        "fed_after": 0.0382328188865757,
+        "fed_before": 0.0302328188865757,
+        "minute": 520.0,
+        "reserve_before": 0.108350129942685,
+        "target_after": 0.03708,
+        "target_before": 0.03708
+      },
+      "midnight": {
+        "extra_feed_C": 0.0,
+        "minute": 0.0,
+        "observed": true
+      },
+      "scope": "Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."
+    }
+  },
+  "negative": {
+    "log": "husbandry-negative.log",
+    "exit_code": 1,
+    "failures_are_assertions_not_distinct_bugs": true,
+    "original_models_verified_byte_for_byte": [
+      "world_sim.gd",
+      "fauna_eco.gd",
+      "campaign.gd"
+    ],
+    "copied_support": [
+      "scripts/tests/husbandry_tests.gd",
+      "scripts/sim/poultry_care.gd",
+      "scripts/animal_route.gd"
+    ],
+    "no_parse_failure": true,
+    "checks": 133,
+    "elapsed_ms": 1384,
+    "failures": 39,
+    "notes": {
+      "closed_outside": {
+        "consumed_C": 0.0,
+        "days": 36,
+        "eggs": 11,
+        "fox_blocked": 1,
+        "hens": 0,
+        "max_fauna_residual": 2.57571741713036e-14,
+        "max_land_residual": 1.21289644994249e-11,
+        "ration_left_kg": 10.0
+      },
+      "journey": {
+        "birth": [
+          735.0,
+          438.0
+        ],
+        "first_minute_px": 0.0,
+        "inside_after_open": false,
+        "managed_feed_C": 0.0,
+        "routes": 0
+      },
+      "managed_cycle": {
+        "consumed_C": 0.0,
+        "days": 36,
+        "eggs": 11,
+        "fox_blocked": 1,
+        "hens": 0,
+        "max_fauna_residual": 2.57571741713036e-14,
+        "max_land_residual": 1.21289644994249e-11,
+        "ration_left_kg": 10.0
+      },
+      "meal_completion": {},
+      "midnight": {
+        "extra_feed_C": 0.0,
+        "minute": 0.0,
+        "observed": true
+      },
+      "scope": "Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."
+    }
+  },
+  "first_day": {
+    "log": "first-day-regression.log",
+    "exit_code": 0,
+    "checks": 87,
+    "failures": 0,
+    "notes": {
+      "cycle": {
+        "day": 136,
+        "hens": 1,
+        "impossible_orders": [],
+        "max_fauna_residual": 2.21156426505331e-13,
+        "max_land_residual": 1.24016352742728e-11,
+        "money": 600
+      },
+      "first_day": {
+        "day": 100,
+        "expenses": 82,
+        "minute": 720.0,
+        "money": 463,
+        "orders": 3,
+        "planted": 2,
+        "rewards": 45
+      },
+      "first_harvest": {
+        "bean_min_days_left": 26,
+        "day": 126,
+        "kg": 41.6260793186831
+      },
+      "first_sale": {
+        "day": 102,
+        "item": "ovo",
+        "total": 1
+      },
+      "second_morning": {
+        "day": 101,
+        "feed_inventory": 9.0,
+        "feed_trough": 1.0,
+        "hens": 1,
+        "minute": 360.0
+      },
+      "wood_order": {
+        "amount": 4.0,
+        "day": 103,
+        "money": 492,
+        "quote": 8
+      },
+      "wood_save_resumed": true
+    }
+  },
+  "intermediate_proofs": {
+    "daily-budget-before.log": {
+      "exit_code": 1,
+      "checks": 126,
+      "elapsed_ms": 1703,
+      "failures": 2,
+      "notes": {
+        "closed_outside": {
+          "consumed_C": 0.796440946877912,
+          "days": 36,
+          "eggs": 17,
+          "fox_blocked": 0,
+          "hens": 1,
+          "max_fauna_residual": 3.22408766351145e-13,
+          "max_land_residual": 1.22080123787782e-11,
+          "ration_left_kg": 7.88092923027023
+        },
+        "journey": {
+          "birth": [
+            735.0,
+            444.0
+          ],
+          "first_minute_px": 16.4799957275391,
+          "inside_after_open": true,
+          "managed_feed_C": 0.0527494614091892,
+          "routes": 11
+        },
+        "managed_cycle": {
+          "consumed_C": 0.788381479916725,
+          "days": 36,
+          "eggs": 16,
+          "fox_blocked": 2,
+          "hens": 1,
+          "max_fauna_residual": 3.16191517413245e-13,
+          "max_land_residual": 1.29691812844612e-11,
+          "ration_left_kg": 7.91433470921501
+        },
+        "midnight": {
+          "extra_feed_C": 0.04,
+          "minute": 0.0,
+          "observed": true
+        },
+        "scope": "Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."
+      }
+    },
+    "daily-budget-after.log": {
+      "exit_code": 1,
+      "checks": 126,
+      "elapsed_ms": 1713,
+      "failures": 1,
+      "notes": {
+        "closed_outside": {
+          "consumed_C": 0.956440946877912,
+          "days": 36,
+          "eggs": 9,
+          "fox_blocked": 0,
+          "hens": 1,
+          "max_fauna_residual": 3.21964677141295e-13,
+          "max_land_residual": 1.4590106900414e-11,
+          "ration_left_kg": 7.4576488069898
+        },
+        "journey": {
+          "birth": [
+            735.0,
+            444.0
+          ],
+          "first_minute_px": 16.4799957275391,
+          "inside_after_open": true,
+          "managed_feed_C": 0.0527494614091892,
+          "routes": 11
+        },
+        "managed_cycle": {
+          "consumed_C": 0.946381479916725,
+          "days": 36,
+          "eggs": 8,
+          "fox_blocked": 2,
+          "hens": 1,
+          "max_fauna_residual": 3.09974268475344e-13,
+          "max_land_residual": 1.54440904509556e-11,
+          "ration_left_kg": 7.49634529122559
+        },
+        "midnight": {
+          "extra_feed_C": 0.0,
+          "minute": 0.0,
+          "observed": true
+        },
+        "scope": "Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."
+      }
+    },
+    "meal-completion-before.log": {
+      "exit_code": 1,
+      "checks": 133,
+      "elapsed_ms": 1959,
+      "failures": 2,
+      "notes": {
+        "closed_outside": {
+          "consumed_C": 0.956440946877912,
+          "days": 36,
+          "eggs": 9,
+          "fox_blocked": 0,
+          "hens": 1,
+          "max_fauna_residual": 3.21964677141295e-13,
+          "max_land_residual": 1.4590106900414e-11,
+          "ration_left_kg": 7.4576488069898
+        },
+        "journey": {
+          "birth": [
+            735.0,
+            444.0
+          ],
+          "first_minute_px": 16.4799957275391,
+          "inside_after_open": true,
+          "managed_feed_C": 0.0527494614091892,
+          "routes": 11
+        },
+        "managed_cycle": {
+          "consumed_C": 0.946381479916725,
+          "days": 36,
+          "eggs": 8,
+          "fox_blocked": 2,
+          "hens": 1,
+          "max_fauna_residual": 3.09974268475344e-13,
+          "max_land_residual": 1.54440904509556e-11,
+          "ration_left_kg": 7.49634529122559
+        },
+        "meal_completion": {
+          "consumed_C": 0.004,
+          "day": 107,
+          "fed_after": 0.0342328188865757,
+          "fed_before": 0.0302328188865757,
+          "minute": 520.0,
+          "reserve_before": 0.108350129942685,
+          "target_after": 0.03708,
+          "target_before": 0.03708
+        },
+        "midnight": {
+          "extra_feed_C": 0.0,
+          "minute": 0.0,
+          "observed": true
+        },
+        "scope": "Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."
+      }
+    },
+    "meal-completion-after.log": {
+      "exit_code": 0,
+      "checks": 133,
+      "elapsed_ms": 1962,
+      "failures": 0,
+      "notes": {
+        "closed_outside": {
+          "consumed_C": 1.31644094687791,
+          "days": 36,
+          "eggs": 27,
+          "fox_blocked": 0,
+          "hens": 1,
+          "max_fauna_residual": 3.26849658449646e-13,
+          "max_land_residual": 1.46371803566581e-11,
+          "ration_left_kg": 6.50526785460885
+        },
+        "journey": {
+          "birth": [
+            735.0,
+            444.0
+          ],
+          "first_minute_px": 16.4799957275391,
+          "inside_after_open": true,
+          "managed_feed_C": 0.0527494614091892,
+          "routes": 11
+        },
+        "managed_cycle": {
+          "consumed_C": 1.37638147991673,
+          "days": 36,
+          "eggs": 27,
+          "fox_blocked": 2,
+          "hens": 1,
+          "max_fauna_residual": 3.13082892944294e-13,
+          "max_land_residual": 1.54170010091548e-11,
+          "ration_left_kg": 6.35877915365946
+        },
+        "meal_completion": {
+          "consumed_C": 0.00800000000000001,
+          "day": 107,
+          "fed_after": 0.0382328188865757,
+          "fed_before": 0.0302328188865757,
+          "minute": 520.0,
+          "reserve_before": 0.108350129942685,
+          "target_after": 0.03708,
+          "target_before": 0.03708
+        },
+        "midnight": {
+          "extra_feed_C": 0.0,
+          "minute": 0.0,
+          "observed": true
+        },
+        "scope": "Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."
+      }
+    }
+  },
+  "intermediate_notes": [
+    "daily-budget-after.log is the intermediate state with the extra midnight meal removed but incomplete meals still present. Its production failure is preserved.",
+    "meal-completion-after.log used the same final production code and the earlier placement of two test assertions. The final harness moves those assertions outside the prerequisite branch so both baseline and current run all 133 checks. meal-completion-source-hashes.json records the preceding harness/source hashes."
+  ],
+  "input_files_final": {
+    "godot/scripts/sim/world_sim.gd": {
+      "bytes": 19570,
+      "sha256": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "git_blob": "37eda7ce8986b5127f97ef4deec8f8b5a85a8e4d"
+    },
+    "godot/scripts/sim/fauna_eco.gd": {
+      "bytes": 40897,
+      "sha256": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+      "git_blob": "84a8585847d156cd8ee099ee21e311b3cf9a75d4"
+    },
+    "godot/scripts/sim/poultry_care.gd": {
+      "bytes": 10099,
+      "sha256": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+      "git_blob": "a7d65b593df1d244ad5957cdf17f99486377296b"
+    },
+    "godot/scripts/animal_route.gd": {
+      "bytes": 8850,
+      "sha256": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8",
+      "git_blob": "da6637b7f406c04b53075d664536cf523005a417"
+    },
+    "godot/scripts/tests/husbandry_tests.gd": {
+      "bytes": 21465,
+      "sha256": "1511912ea157a5bf9cd21be82c1d8c4ee16ab7e0c3bc063ce1923ebc7dec8e47",
+      "git_blob": "7b71868ce7e9c9b4976495ff7f9e54d2c4282e95"
+    },
+    "godot/scripts/tests/first_day_tests.gd": {
+      "bytes": 16943,
+      "sha256": "3ade241d630aeb83f7380899a6e792df53cfad853f59ae53b61ccd48a40b421b",
+      "git_blob": "c816aa0b1b55d1fd972961aeacc2bed22960ab70"
+    }
+  },
+  "evidence_files": {
+    "README.md": {
+      "bytes": 4105,
+      "sha256": "75dede1d25f9cb0e76bf6243fec7844a2e95be02857570db433561a650ee6674"
+    },
+    "daily-budget-after.log": {
+      "bytes": 1335,
+      "sha256": "77489c43e1ff5652bee89682a2ff497f3c0006b041dd1d6492188ed6d0126cd7"
+    },
+    "daily-budget-before.log": {
+      "bytes": 1721,
+      "sha256": "edaf76c1e9f89df8cfef274ce074aee4bbfb72ed00ab8859493792ea49a4cf7f"
+    },
+    "first-day-regression.log": {
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52"
+    },
+    "husbandry-before.log": {
+      "bytes": 29207,
+      "sha256": "8dcec268cbd2f830fb2d8096e7b17f88338d43243e3d8dafa41dad2fc7974842"
+    },
+    "husbandry-negative.log": {
+      "bytes": 15445,
+      "sha256": "c033b6b1335f6436afd954ad20f13e67ee56fd0dee35ce424e64979073b2abb5"
+    },
+    "husbandry-positive.log": {
+      "bytes": 1213,
+      "sha256": "96e15fafd655acf308124b25d7a687b4a60b75c35387f3065552d642e7475d3f"
+    },
+    "meal-completion-after.log": {
+      "bytes": 1213,
+      "sha256": "696e3fb7c8bc6cfc913779b7792911a507d8c145edac69a0c335699db2fc0e04"
+    },
+    "meal-completion-before.log": {
+      "bytes": 1941,
+      "sha256": "da6a43c85a50f7587bda75dbd04c71c9367cffc5b2139a05b459c347ac8ff283"
+    },
+    "meal-completion-source-hashes.json": {
+      "bytes": 430,
+      "sha256": "9b52e2082d106096a277ebe7a46ad9873f47e092ee24142bf31f6ca1b5e3a5f3"
+    },
+    "repro_baseline.gd": {
+      "bytes": 3964,
+      "sha256": "64b3e2de99b3717c03659229603d4ef71123d82cb570152b3aea2c23c9a13b92"
+    }
+  },
+  "limits": [
+    "Canonical geometry fallback excludes extra procedural decoration and facade silhouettes; the game supplies the physical scene provider.",
+    "Spatial unit fixtures are not autonomous route evidence. Real journeys and managed loops never assign animal positions.",
+    "Physical speed per game minute corresponds to 1x; the existing 10x/60x accelerated clock is distinct from animation speed.",
+    "Old valid saves need no new fields; no existing bird position or identity is relocated by this change.",
+    "No APK, CI completion, S23 result or human art approval is claimed here."
+  ]
+}

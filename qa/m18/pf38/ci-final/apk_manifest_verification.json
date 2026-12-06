@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "ci_run_id": 47610398565,
+  "job_id": 145958509349,
+  "apk_file": "Ilha_Viva_M05.apk",
+  "apk_bytes": 76057144,
+  "apk_sha256": "2395141f421031c1b0d776facc53659b817afadd0394110c8652b82b9af1640b",
+  "release_url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-23f6ac57",
+  "artifact_id": 15971383830,
+  "release_asset_bytes_and_sha256_match": true,
+  "method": "Extracted AndroidManifest.xml directly from the downloaded PF38 APK and compared all bytes with the PF36 manifest previously parsed independently, also checking the 20 attribute bytes using the offsets recorded by PF37. No new local AXML parser or aapt/apksigner execution in this closure. CI export step runs aapt2 and apksigner and is confirmed successful by job metadata.",
+  "previous_manifest_verification": "../../pf37/apk_manifest_verification.json",
+  "baseline_manifest_verification": "../../pf36/apk_manifest_verification.json",
+  "manifest_bytes": 7728,
+  "manifest_sha256": "7d945be8eb8161246231d0c62e7e038cb9a2680f0e066e91c3ed72ea38f0f64c",
+  "manifest_byte_identical_to_pf36": true,
+  "manifest_byte_identical_to_pf37_recorded_hash": true,
+  "activity": "com.godot.game.GodotApp",
+  "attribute": "android:screenOrientation",
+  "namespace": "http://schemas.android.com/apk/res/android",
+  "resource_id": "0x0101001e",
+  "value_type": "0x10",
+  "value": 11,
+  "meaning": "userLandscape",
+  "attribute_offset": 5432,
+  "attribute_bytes_hex": "480000000d000000ffffffff080000100b000000",
+  "native_abis": [
+    "arm64-v8a"
+  ],
+  "json_files": [
+    "assets/data/fauna_m15/deer/atlas.json",
+    "assets/data/fauna_m15/raccoon/atlas.json",
+    "assets/data/fauna_m15/turkey/atlas.json",
+    "assets/data/animal_approved.json",
+    "assets/data/animal_pixellab.json",
+    "assets/data/animal_rig.json",
+    "assets/data/aquatic_fixture.json",
+    "assets/data/art_promoted.json",
+    "assets/data/campo20_initial_state.json",
+    "assets/data/field.json",
+    "assets/data/flora_species.json",
+    "assets/data/hero_anim.json",
+    "assets/data/hero_bases.json",
+    "assets/data/hero_layers.json",
+    "assets/data/hero_pixellab.json",
+    "assets/data/interior_layout.json",
+    "assets/data/m04_fixture.json",
+    "assets/data/moradores_corpos.json",
+    "assets/data/tree_art.json",
+    "assets/data/world_art.json"
+  ],
+  "json_count": 20,
+  "all_json_valid": true,
+  "required_exported_scripts": [
+    {
+      "path": "assets/scripts/animal.gdc",
+      "bytes": 22733,
+      "sha256": "d517c73871cfbe0fac9a475bb98ca6aa34d451f085087d1330c7ceefc1dd260c"
+    },
+    {
+      "path": "assets/scripts/animal_route.gdc",
+      "bytes": 6061,
+      "sha256": "7f83e490a3617bb22474fed809f5715f9ec00ef198f7d303eb6ac8201b783b66"
+    },
+    {
+      "path": "assets/scripts/vale.gdc",
+      "bytes": 113930,
+      "sha256": "bc1ec832b970b002e2448954f0a2e2b20ed3c84617ecd40c74a3d0f99882d35c"
+    },
+    {
+      "path": "assets/scripts/sim/poultry_care.gdc",
+      "bytes": 7552,
+      "sha256": "7b87dd37070a9124e373b2a24a36ab536873ca35130e40e4e79a3b4a2595ce3d"
+    },
+    {
+      "path": "assets/scripts/sim/world_sim.gdc",
+      "bytes": 16688,
+      "sha256": "c24c57b1e645b77dfa88a85c18a2ed9d8d5ec229d9be2c17a46f12b2b83026da"
+    }
+  ],
+  "ci_landscape_gate": "success",
+  "ci_apksigner_verify_step": "success",
+  "local_apksigner_executed": false,
+  "physical_install_tested": false,
+  "signature_update_compatibility_claimed": false,
+  "limits": [
+    "Identical binary manifest establishes configuration of the exported APK, not installation or behavior on a physical phone.",
+    "Presence and hashes of exported GDScript bytecode are recorded; they are not presented as equality with textual source hashes.",
+    "Debug signature compatibility with an installed earlier APK was not tested."
+  ]
+}

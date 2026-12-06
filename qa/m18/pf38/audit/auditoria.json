@@ -1,0 +1,223 @@
+{
+  "scope": "Independent read-only model review; no production edits. Selected existing regressions in isolated XDG; one isolated reproduction of inherited daily feeding.",
+  "base": "cd21c4b230e708315c996f307a91732fb880fe71",
+  "sources_at_review_completion": [
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/ilha-viva/godot/scripts/sim/poultry_care.gd",
+      "bytes": 10099,
+      "sha256": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/ilha-viva/godot/scripts/sim/fauna_eco.gd",
+      "bytes": 40761,
+      "sha256": "de9dcf3c6c5d7684edb555b3f5e8632a71dbc13116edaca7d14ab600fd210ed6"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/ilha-viva/godot/scripts/sim/world_sim.gd",
+      "bytes": 19570,
+      "sha256": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/ilha-viva/godot/scripts/sim/movimento.gd",
+      "bytes": 1099,
+      "sha256": "640921af10f53ab6c051830337f091e7b3bb4a43df29f2804661b4d9743c5065"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/ilha-viva/godot/scripts/animal.gd",
+      "bytes": 26811,
+      "sha256": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/ilha-viva/godot/scripts/vale.gd",
+      "bytes": 132218,
+      "sha256": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PF38.daily_feed_without_elapsed_time",
+      "severity": "material_behavior",
+      "status": "reproduced_before_fix; correction assigned to orders_model by root; post-fix verification pending in this audit",
+      "files": [
+        "godot/scripts/sim/fauna_eco.gd::daily",
+        "godot/scripts/sim/world_sim.gd::end_day"
+      ],
+      "cause": "The inherited daily loop calls feed(FEED_MINUTES/3) up to8 times for owned campaign poultry, even when the new LOD already has timed feeding.",
+      "reproduction": {
+        "kind": "direct Fauna.daily spatial unit fixture, not an autonomous journey",
+        "ration": "real buy/collect/fill APIs",
+        "bird": "spawn_hen accounts body as managed input; explicit fixture location, no gameplay-delivery claim",
+        "repair": "explicit fixture state",
+        "trough_C_before": 0.378,
+        "trough_C_after": 0.338,
+        "consumed_C": 0.04,
+        "minute_before": 0.0,
+        "minute_after": 0.0,
+        "equivalent_feed_minutes": 200.0,
+        "initial_valid": "",
+        "final_valid": "",
+        "fauna_residual_C": 0.0,
+        "fauna_residual_N": -2.22044604925031e-16
+      },
+      "interpretation": "Temporal shortcut confirmed. No duplicated mass, remote trough intake or hidden ration purchase was observed. Correction must preserve other species and QA profiles."
+    },
+    {
+      "id": "PF38.accelerated_clock_motion_parity",
+      "severity": "known_contract_limit",
+      "status": "open, explicitly accepted as separate pending work by root",
+      "files": [
+        "godot/scripts/vale.gd::SPEEDS,time_scale,_process",
+        "godot/scripts/animal.gd::_physics_process",
+        "godot/scripts/sim/world_sim.gd::_walk_poultry"
+      ],
+      "cause": "Observed movement uses speed_px*real_delta while the simulation clock uses delta*time_scale; LOD uses speed_px*game_minutes. Existing clock1/10/60 behavior predates this change.",
+      "steady_motion_example": {
+        "hen_foraging_px_per_real_second": 7.21,
+        "LOD_px_per_game_minute": 7.21,
+        "observed_px_per_game_minute_at_1x": 7.21,
+        "observed_px_per_game_minute_at_10x": 0.721,
+        "observed_px_per_game_minute_at_60x": 0.12016666666666667
+      },
+      "decision": "State observed/LOD temporal parity only at1x. Do not multiply one species velocity independently; a future contract must cover all bodies, animation and clock acceleration.",
+      "evidence_type": "Direct source relation; not a new frame simulation in this audit."
+    }
+  ],
+  "reviewed_contracts": {
+    "mass": "feed removes proportional C/N from the trough and adds the same C/N to the fauna boundary ledger; assimilation/returns remain existing code. Metabolism skip_poultry and per-animal step are complementary, not duplicate.",
+    "space": "can_feed requires living owned hen/rooster outside the coop, repaired structure, positive trough and8px reach. Shelter/protection require actual interior position; door closed protects only that interior bird.",
+    "time": "Owned birds move only when unobserved or explicitly sleeping; substeps are at most10game minutes and split at06:00/19:30. Other species keep existing timing. Temperature remains sampled by the outer advance call, as previously.",
+    "save": "No new serialized route/provider/dirty queue. setup clears pending presentation positions while keeping the runtime provider; positions, identity and stores stay in state. Legacy home is replaced by canonical shelter during simulation, not by a coordinate jump.",
+    "provider": "A valid runtime provider returning empty does not fall back to a more permissive canonical route. Runtime uses body physics, including scene decoration.",
+    "fallback": "Canonical walls/furniture/props/delivery box with a2px body, one shared A*. No claim of full facade/procedural-decor equivalence; actual scene physics is separately required.",
+    "threat_return": "Root reproduced return and feeding at16.4minutes; original15minute harness limit was too short. No cache bug established and no production change for that case."
+  },
+  "regressions": {
+    "passed_suites": 4,
+    "failed_suites": 0,
+    "inconclusive_suites": 1,
+    "M04_explanation": "Local180s timeout is shorter than both already preserved successful CI runtimes; no assertion/error was observed and no local rerun was performed. Full integrated gate remains required.",
+    "M04_scope": "11 scenarios totaling49 simulated years, plus climate/land oracle, determinism/save and local feeding tests.",
+    "historical_evidence": [
+      {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf36/ci-93baa61f/tests.log",
+        "sha256": "aebf5176f6c7d5ec509092aa4fcb30c95319458e0037169d8bcf0d07ed096e47",
+        "runtime_ms": 183706,
+        "failures": 0,
+        "marker_present": true
+      },
+      {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf37/integrated-3ff8d3c/tests.log",
+        "sha256": "e69693c68ad562f58c198653bb04f80975880f8e0ac755ae6c6636f7f3c6d2e5",
+        "runtime_ms": 256290,
+        "failures": 0,
+        "marker_present": true
+      }
+    ],
+    "repeat_policy": "Do not rerun the expensive M04 locally; root assigned the integrated CI gate with900s."
+  },
+  "regression_manifest": {
+    "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/resultado.json",
+    "bytes": 7362,
+    "sha256": "3f739980353b342f9d657e6b16aaea184d36f28aff0bd29c1c85015f416ba007"
+  },
+  "regression_results": [
+    {
+      "suite": "run_tests",
+      "classification": "inconclusive_local_timeout",
+      "exit_code": null,
+      "elapsed_seconds": 180.09713759000078,
+      "marker_count": 0,
+      "error_lines": [],
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/run_tests.log",
+        "bytes": 73,
+        "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+      }
+    },
+    {
+      "suite": "pecuaria_tests",
+      "classification": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5733067529981781,
+      "marker_count": 1,
+      "error_lines": [],
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/pecuaria_tests.log",
+        "bytes": 307,
+        "sha256": "54088a60b572edd64efb1140b4109cc4018515b85fd8c3abfcff58c46572cbfb"
+      }
+    },
+    {
+      "suite": "gait_tests",
+      "classification": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.0901117290013644,
+      "marker_count": 1,
+      "error_lines": [],
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/gait_tests.log",
+        "bytes": 6823,
+        "sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6"
+      }
+    },
+    {
+      "suite": "ia_tests",
+      "classification": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.9015917639990221,
+      "marker_count": 1,
+      "error_lines": [],
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/ia_tests.log",
+        "bytes": 172,
+        "sha256": "d0d336fd3b3998a01a1ea2f194e32fa0aa7fd50d1d7a1374b8e3e0a010e24c5c"
+      }
+    },
+    {
+      "suite": "reimplantacao_tests",
+      "classification": "passed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5385989800015523,
+      "marker_count": 1,
+      "error_lines": [],
+      "log": {
+        "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/reimplantacao_tests.log",
+        "bytes": 125,
+        "sha256": "6b6e878fb34b3c3a7424116dfbecb91c0591b1c72667c178804db73f0e2fc068"
+      }
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-probe.gd",
+      "bytes": 1671,
+      "sha256": "a41911f01bffa06700f5b25f8f363d58c712ac32bbf169b3f4fa3197fcf66aff"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop.log",
+      "bytes": 967,
+      "sha256": "f26cec0d021925b4ad25f2b75d28ff9b6d1946f6e0f79446d335001df833d035"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-command.json",
+      "bytes": 457,
+      "sha256": "0d5067cb46d00fd965f0c25d9c31f75db56f8ce7cf7dd99a0ec76750c3ce8b72"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-before-fauna.gd",
+      "bytes": 40517,
+      "sha256": "fb0eda0af6dee4beda6d26167cd07a80ca7db13804f6076d9b64391c9a680cd1"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-before.json",
+      "bytes": 1375,
+      "sha256": "41550f77b38aacf7bd5bc873dc37b96358c173dd179297464408a12849ebc39c"
+    }
+  ],
+  "limits": [
+    "No broad suite repeat. M04 final approval requires integrated CI; local timeout is not a failing assertion.",
+    "Four passing regression results apply to the exact source hashes in their manifest, before the assigned daily-loop correction.",
+    "No rendering/human/S23 approval claimed. Model fallback and synthetic spatial fixtures do not prove a full gameplay journey.",
+    "No further material defect established by this read review; remaining dynamic-scene assertions belong to the root harness."
+  ]
+}

@@ -1,0 +1,540 @@
+{
+  "classification": "blocked_missing_local_source_pngs",
+  "not_a_gameplay_regression_claim": true,
+  "original_exit": 1,
+  "reported_assertion_failures": 43,
+  "first_failure_callsite": "res://scripts/tests/escala_tests.gd:15 (Image.load_from_file)",
+  "original_log": {
+    "path": "runner-temp/escala.log",
+    "bytes": 118440,
+    "sha256": "0d3979757b2eb753cb18f3a58d487e8ce8053f814a06763c41bedf86c2fb3b98"
+  },
+  "missing_file_count": 129,
+  "missing_files": [
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/eat_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cardinal/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/chick/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/cow/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/fox/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/eat_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/rest_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/hen/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/eat_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/rest_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rabbit/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/eat_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/rooster/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/eat_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_01.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_02.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_03.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_04.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_05.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_06.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/animal_pixellab/squirrel/walk_e_07.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/hero_anim_fem/ha_fem_walk_south_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/hero_anim_fem_esguia/ha_fem_esguia_walk_south_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/hero_anim_fem_robusta/ha_fem_robusta_walk_south_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/hero_anim_masc/ha_masc_walk_south_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/hero_anim_masc_esguio/ha_masc_esguio_walk_south_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/hero_anim_masc_robusto/ha_masc_robusto_walk_south_00.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/moradores_corpos/clara/mc_clara_idle_south.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/moradores_corpos/helena/mc_helena_idle_south.png",
+      "exists": false
+    },
+    {
+      "path": "godot/data/moradores_corpos/tobias/mc_tobias_idle_south.png",
+      "exists": false
+    }
+  ],
+  "snapshot_tracked_files_matched_a6fc": 7729,
+  "snapshot_tracked_mismatches": [],
+  "imported_resources": {
+    "path": "imported-resource-files.json",
+    "count": 12858,
+    "bytes": 2599662,
+    "sha256": "51eb4574be298d2310ac3f5329235e823b0a5a1f01f54bedc25e4e4c52da7f42"
+  },
+  "later_authorization": "Root authorized continuing independent gates while preserving this original failure. No source PNGs reconstructed."
+}

@@ -1,0 +1,35 @@
+--- a/godot/scripts/sim/fauna_eco.gd
++++ b/godot/scripts/sim/fauna_eco.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++static var pf38_trace: Dictionary={}
+ ## M05 native fauna ecology. Every intake, excretion, death and birth moves kg
+ ## of elemental C and N between explicit stocks. Boundaries are classified:
+ ##   ecological : landscape intake of species whose home range exceeds the 0.56 ha
+@@ -695,6 +696,13 @@
+ 					if not PoultryCare.protected(farm,h):
+ 						exposed.append(h)
+ 		var shortfall: float=maxf(0.0,target*1.2-a.fedToday)
++		if camp!=null and not owned_hens.is_empty():
++			pf38_trace.days=int(pf38_trace.get("days",0))+1
++			if not a.away: pf38_trace.present=int(pf38_trace.get("present",0))+1
++			if shortfall>1e-9: pf38_trace.shortfall=int(pf38_trace.get("shortfall",0))+1
++			if a.reserve.C<sp.reserve*0.7: pf38_trace.low_reserve=int(pf38_trace.get("low_reserve",0))+1
++			if shortfall>1e-9 and a.reserve.C<sp.reserve*0.7 and not a.away:
++				pf38_trace.ready=int(pf38_trace.get("ready",0))+1
+ 		if camp!=null and not a.away and not owned_hens.is_empty() and exposed.is_empty() and noise(day,21)<0.35:
+ 			# Same decision as the observed fox: a closed, repaired coop blocks access.
+ 			camp.flags.fox_visits+=1
+@@ -704,6 +712,12 @@
+ 			var pool: Array=prey+exposed
+ 			if not observed and not a.away and not pool.is_empty() and noise(day,7)<0.3:
+ 				var victim=pool[int(noise(day,11)*pool.size())%pool.size()]
++				if camp!=null:
++					var key: String=str(victim.kind)+"_selected"
++					pf38_trace[key]=int(pf38_trace.get(key,0))+1
++					if not pf38_trace.has("opportunities"): pf38_trace.opportunities=[]
++					var cover: float=clampf(_soil(farm,victim.x,victim.y).plantC/0.25,0.0,1.0)
++					pf38_trace.opportunities.append({"day":day,"kind":victim.kind,"id":victim.id,"shortfall":shortfall,"reserve":a.reserve.C,"away":a.away,"owned":owned_hens.size(),"exposed":exposed.size(),"cover":cover,"hunger":victim.hunger,"chance":(0.29+0.15*victim.hunger)*(1.0-cover*0.65),"roll":noise(day*31+st.attempts+1,int(victim.id))})
+ 				if victim.kind=="hen" and rooster_guard(st,day):
+ 					camp.counters["galo_alarmes"]=int(camp.counters.get("galo_alarmes",0))+1
+ 					events.append("O galo deu o alarme e a raposa recuou.")

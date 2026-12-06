@@ -85,3 +85,15 @@ Publicar projeto editável após importação/smoke, independentemente do SDK An
 
 Evidência e fontes: `Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-05-PF37.md`, `qa/m18/pf37/`. Preservar os gates de S23 e revisão humana.
 
+## Aprendizados PF-38 (manejo espacial e tempo)
+
+- Usar o cocho e o abrigo do mapa canônico. Verificar acesso físico, propriedade e estado da construção antes de alimentação/proteção; distância ao centro do prédio não comprova acesso. Preservar lacres de outras casas e a porta real.
+- No percurso de autonomia, comprar a ave e a ração pelas APIs reais, acompanhar chegada/sono, caminho observado, porta fechada/aberta, consumo, ameaça/retomada e save. Não atribuir posição, destino, saciedade ou recurso à ave para completar esse percurso. Reservar posições dirigidas a fixtures espaciais isoladas, declaradas como tais. Isso limita a recomendação histórica M09.2 acima.
+- Separar sonda geométrica de movimento: planejar com varredura do corpo e executar com física. Reproduzir contato tangente após recuperação; uma margem de segurança não é penetração real. Manter negativos de corpo dentro do sólido, porta fechada e vão estreito.
+- Conferir duração e balanço separadamente. C/N conservados não excluem alimentação extra sem tempo na virada do dia. Testar também a continuidade de uma refeição em subpassos, sem mudar os parâmetros nutricionais para compensar interrupção da lógica. Indicadores de ingestão que zeram na virada exigem comparação dentro da mesma janela: tempo de caminhada e sementes disponíveis podem explicar uma fração matinal menor mesmo com reserva corporal maior. Comprovar débito de ração e usar controles que preservem as demais fontes de alimento.
+- Usar `--fixed-fps 60` no roteiro baseado em `physics_frame`, explicitar a relação minutos/quadros e testar o relógio 1×. Não estender paridade observado/LOD a 10×/60× sem prova própria; o contrato de aceleração permanece pendente.
+- Medir geometria de HUD depois de atualizar o conteúdo, no mesmo quadro, com alertas múltiplos, fonte ampliada, duas mãos e margens. Confirmar nas capturas reais de ambas as larguras; asserção de retângulo não substitui inspeção visual.
+- Verificar a premissa de um teste prolongado antes de alterar o modelo: fome pode impedir um teste de predação; fuga rápida exige tempo suficiente para o retorno lento. Guardar esses diagnósticos como falhas da fixture quando a evidência assim mostrar.
+
+Fontes e provas: `godot/scripts/qa_husbandry.gd`, `godot/scripts/tests/husbandry_tests.gd`, `godot/scripts/tests/animal_route_tests.gd`, `qa/m18/pf38/` e `Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF38.md`. Não promover dados de Linux/CI a aprovação humana, S23 ou calibração biológica.
+

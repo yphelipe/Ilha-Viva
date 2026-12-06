@@ -1,6 +1,19 @@
 # Game Design Document | Ilha Viva
 
-> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Estado e provas em [[checkpoints/CP-2026-12-06-PF38]].
+
+## Contrato implementado na PF-38
+
+Aves próprias buscam o cocho externo existente e o abrigo canônico por rotas. Comer exige acesso ao ponto real; abrigo climático exige posição interna, e proteção contra raposa também exige porta fechada. A cena usa colisores reais; o modelo isolado declara seu fallback geométrico. A alimentação usa minutos efetivos e completa a refeição iniciada até o alvo nutricional existente, sem complemento diário instantâneo. Posição e identidade persistem no save. O HUD mede o texto e separa verticalmente dinheiro, alertas e informação rural.
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+Os testes direcionados cobrem recursos reais, rotas, alimentação, sono e save, com herói/câmera dirigidos. **PF-38.L1** permanece aberta para 1× versus 10×/60×; não pressupor equivalência em aceleração. Arte, S23 e experiência frente à IV-21 continuam **Não verificado**, sem elevar notas ou encerrar pendências históricas.
+
+## Histórico preservado até PF-37
+
+> **Leitura histórica: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 

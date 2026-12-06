@@ -1,6 +1,19 @@
 # Roadmap e gates de produção
 
-> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Detalhes e provas em [[checkpoints/CP-2026-12-06-PF38]].
+
+## Ordem de continuidade PF-38
+
+O manejo espacial e temporal de aves e a correção do HUD PF-37.V5 têm testes direcionados positivos e negativos. O percurso cobre cocho externo, porta, abrigo, sono e save; o ciclo prolongado conserva C/N. Não ampliar a produção antes de fechar os gates desta fonte.
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+Depois, priorizar **PF-38.L1**: definir e testar o contrato de 1× versus 10×/60× para relógio, física e animação juntos. Manter os gates históricos de oclusão, arte e S23. O roteiro de cena dirige herói/câmera; não substitui playtest livre nem comprova paridade completa de predação observada/LOD. IV-21 segue **Não verificado**, sem aumento de notas.
+
+## Histórico preservado até PF-37
+
+> **Leitura histórica: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 

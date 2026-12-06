@@ -1,0 +1,45 @@
+{
+  "base_source": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "fixture_modified": true,
+  "before_sha256": {
+    "godot/scripts/tests/progress_tests.gd": "3951192078e5e4921472a5cd2f200a63fc8cf41e7628f44960ffe22707e16136",
+    "godot/scripts/tests/scenarios.gd": "f9a9a3b99aa63456e8b843cc0b00c04852ba961750109c124fa49f214b7e9743",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+    "godot/scripts/sim/poultry_care.gd": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+    "godot/scripts/sim/campaign.gd": "396b3635b1cd92ea5f3ba7817f291785424c46479db81d4e1f5aa552ddd9ffa4",
+    "godot/scripts/sim/progress.gd": "6e4f92c5bfac5f0bcec8c8fdbe36097e7ed3ca516bf50ab31794ab1deb077581",
+    "godot/scripts/animal_route.gd": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8",
+    "godot/data/field.json": "0a1a43462efdb4365cd1982c38ad197fa08cb375a64ffe2ec69330be0098e9ef",
+    "godot/data/interior_layout.json": "43216a89729e7d4d15010f39f81454d2f912be794a13cb50b969a5fd1ac2e833",
+    "godot/data/aquatic_fixture.json": "5c65c0779cbba37c276218e07152be4fcea9001c5cba29915af3c2ca00ca37be"
+  },
+  "command": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "-s",
+    "res://scripts/tests/progress_tests.gd"
+  ],
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "xdg": "xdg-fixed",
+  "exit_code": 0,
+  "elapsed_seconds": 2.068849904000672,
+  "after_sha256": {
+    "godot/scripts/tests/progress_tests.gd": "3951192078e5e4921472a5cd2f200a63fc8cf41e7628f44960ffe22707e16136",
+    "godot/scripts/tests/scenarios.gd": "f9a9a3b99aa63456e8b843cc0b00c04852ba961750109c124fa49f214b7e9743",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+    "godot/scripts/sim/poultry_care.gd": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+    "godot/scripts/sim/campaign.gd": "396b3635b1cd92ea5f3ba7817f291785424c46479db81d4e1f5aa552ddd9ffa4",
+    "godot/scripts/sim/progress.gd": "6e4f92c5bfac5f0bcec8c8fdbe36097e7ed3ca516bf50ab31794ab1deb077581",
+    "godot/scripts/animal_route.gd": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8",
+    "godot/data/field.json": "0a1a43462efdb4365cd1982c38ad197fa08cb375a64ffe2ec69330be0098e9ef",
+    "godot/data/interior_layout.json": "43216a89729e7d4d15010f39f81454d2f912be794a13cb50b969a5fd1ac2e833",
+    "godot/data/aquatic_fixture.json": "5c65c0779cbba37c276218e07152be4fcea9001c5cba29915af3c2ca00ca37be"
+  },
+  "inputs_unchanged_during_run": true,
+  "production_and_data_unchanged_from_original": true,
+  "log_sha256": "b967e13ce3a01bfd8d49690c13ca0b8e2e97bdd93e912d3b110a723bcf121fd9"
+}

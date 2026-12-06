@@ -1,0 +1,50 @@
+{
+  "path_base": "repository root",
+  "preservation": "Original logs/commands/reports are byte-identical; their absolute scratch paths are historical provenance. Use entries.path for persisted files. No XDG data included.",
+  "original_workspace_root": "/workspace/scratch/7630c5cc7a67",
+  "metadata": {
+    "status": "historical_observation_completed; autonomous_arrival_not_passed",
+    "source_base": "cd21c4b230e708315c996f307a91732fb880fe71",
+    "author": "root",
+    "preservation": "ci_audit copied evidence only",
+    "hen_position_forced": false,
+    "setup_directory_included": false,
+    "no_human_approval": true
+  },
+  "files": [
+    {
+      "path": "qa/m18/pf38/baseline_scene/report.json",
+      "sha256": "d92d65d53d878537a5382cca89cb65e72cf8d66973c7029e78757e0a2f7bf7f8",
+      "bytes": 3533,
+      "source_workspace_relative": "qa-pf38/baseline-arrival/report.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/baseline_scene/run.log",
+      "sha256": "3f28102de29fb6a2520633898074b244af719f453a819e03961b92469433bd64",
+      "bytes": 7134,
+      "source_workspace_relative": "qa-pf38/baseline-arrival/run.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/baseline_scene/execution.json",
+      "sha256": "5ebcee419bb84c5ca3ccee634a3b350261395f75c39ac8663c634e8a1390828c",
+      "bytes": 436,
+      "source_workspace_relative": "qa-pf38/baseline-arrival/execution.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/baseline_scene/probe.gd",
+      "sha256": "fa10fa7fc0f50fddb37b2d73d88d11d725e7f03bb2fb621bd6159f56eeb9dc28",
+      "bytes": 3174,
+      "source_workspace_relative": "qa-pf38/probe_arrival.gd",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/baseline_scene/README.md",
+      "sha256": "343fba6bb341c70df5e2b2b14dd8ce37634e81607eebff88d77eb6c4f14b4cc8",
+      "bytes": 1427,
+      "copy": "new concise evidence index"
+    }
+  ]
+}

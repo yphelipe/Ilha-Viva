@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: porta aberta à noite expõe as galinhas (0 perdas)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/campaign_tests.gd:16)
+       [1] _init (res://scripts/tests/campaign_tests.gd:248)
+M06_CAMPAIGN {"failures":1,"notes":{"eggs_30d":15,"fox_blocked":4,"hens_lost_closed":0,"hens_lost_open":0,"lettuce_kg":42.3,"night_energy":1.0}}
+  - porta aberta à noite expõe as galinhas (0 perdas)

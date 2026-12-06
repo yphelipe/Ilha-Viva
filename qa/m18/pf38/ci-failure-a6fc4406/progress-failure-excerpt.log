@@ -1,0 +1,9 @@
+2026-12-06T04:45:15.1304114Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-12-06T04:45:15.1591112Z 
+2026-12-06T04:45:17.4778951Z ERROR: FALHA: alimentar melhora a fração alimentada (0.16 -> 0.12)
+2026-12-06T04:45:17.4779764Z    at: push_error (core/variant/variant_utility.cpp:1024)
+2026-12-06T04:45:17.4780404Z    GDScript backtrace (most recent call first):
+2026-12-06T04:45:17.4781043Z        [0] check (res://scripts/tests/progress_tests.gd:14)
+2026-12-06T04:45:17.4781991Z        [1] _init (res://scripts/tests/progress_tests.gd:188)
+2026-12-06T04:45:17.5454047Z M06_PROGRESS {"failures":1,"notes":{"repair_n0":[6.0,240],"repair_n5":[5.1,180],"skills_after_60d":{"agricultura":0,"coleta":138,"comercio":0,"construcao":25,"pecuaria":0,"pesca":0},"welfare":[0.5,0.47],"xp_spam_40":[112,200]}}
+2026-12-06T04:45:17.5985486Z ##[error]Process completed with exit code 1.

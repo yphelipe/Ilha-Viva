@@ -1,0 +1,106 @@
+--- a/godot/scripts/vale.gd
++++ b/godot/scripts/vale.gd
+@@ -1450,21 +1450,50 @@
+ 	money_label=_label(world_hud,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)
+ 	money_label.visible=false
+ 	hint_label=_label(world_hud,Vector2(14,44),11)         # M18 lote 3: objetivo em chip pequeno abaixo do bloco de data/clima; esmaece quando não muda
++	for l in [status,info,hint_label,money_label,stock_label]:
++		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ 	layout_hud()
+ 	get_viewport().size_changed.connect(layout_hud)
++
++func _hud_safe_insets() -> Vector2:
++	return UiLayout.safe_insets(self)
++
++## Mede com a fonte escolhida e deixa o Label quebrar linhas dentro da largura disponível.
++## A altura é recalculada também quando o texto encolhe; não conserva o tamanho de um alerta anterior.
++func _fit_hud_label(l: Label,max_width: float) -> void:
++	var font: Font=l.get_theme_font("font")
++	var font_size: int=l.get_theme_font_size("font_size")
++	var natural_width: float=0.0
++	for paragraph in l.text.split("\n"):
++		natural_width=maxf(natural_width,font.get_string_size(paragraph,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x)
++	l.size.x=minf(ceilf(natural_width),max_width)
++	l.size.y=l.get_minimum_size().y
+ 
+ ## M16: HUD ancorado nos dois lados do viewport horizontal e dentro da área segura (recorte da câmera frontal).
+ func layout_hud() -> void:
+ 	if status==null or hud_bar==null:
+ 		return
+ 	var dx: float=UiLayout.extra(self)
+-	var ins: Vector2=UiLayout.safe_insets(self)
++	var ins: Vector2=_hud_safe_insets()
++	var right_x: float=436.0+dx-ins.y
++	var left_width: float=maxf(64.0,right_x-(14.0+ins.x)-24.0)
++	var right_width: float=maxf(64.0,UiLayout.viewport_w(self)-ins.y-right_x-14.0)
+ 	for l in [status,info,hint_label]:
+ 		l.position.x=14.0+ins.x
++		_fit_hud_label(l,left_width)
++	hint_label.position.y=status.position.y+status.size.y+10.0
++	hud_bar.position.x=right_x
++	hud_bar.size=hud_bar.get_combined_minimum_size()
+ 	for l in [stock_label,money_label]:
+-		l.position.x=436.0+dx-ins.y
+-	hud_bar.position.x=436.0+dx-ins.y
++		l.position.x=right_x
++		_fit_hud_label(l,right_width)
++	money_label.position.y=maxf(34.0,hud_bar.position.y+hud_bar.size.y+6.0)
++	stock_label.position.y=money_label.position.y
++	if money_label.visible and not money_label.text.is_empty():
++		stock_label.position.y+=money_label.size.y+10.0
+ 	message.position.x=120.0+dx*0.5
++	for l in [status,info,stock_label,money_label,hint_label]:
++		_hud_panel_for(l)
+ 
+ func _label(parent: Node,pos: Vector2,size: int) -> Label:
+ 	var l=Label.new()
+@@ -1484,6 +1513,7 @@
+ 	for l in hud_labels:
+ 		if is_instance_valid(l):
+ 			l.add_theme_font_size_override("font_size",roundi(float(l.get_meta("base_size",11))*Prefs.text_scale()))
++	layout_hud()
+ 
+ func _button(parent: Node,text: String,cb: Callable) -> Button:
+ 	var b=Button.new()
+@@ -1556,9 +1586,8 @@
+ 		hud_panels[l]=pnl
+ 	var pn: Panel=hud_panels[l]
+ 	pn.visible=l.visible and l.text.strip_edges()!=""
+-	var ms: Vector2=l.get_minimum_size()
+ 	pn.position=l.position+Vector2(-8,-3)
+-	pn.size=ms+Vector2(16,6)
++	pn.size=l.size+Vector2(16,6)
+ 
+ func _toggle_speed() -> void:
+ 	speed_index=(speed_index+1)%SPEEDS.size()
+@@ -1900,9 +1929,6 @@
+ 		_update_hud()
+ 
+ func _update_hud() -> void:
+-	for hl in [status,info,stock_label,money_label,hint_label]:
+-		if hl!=null:
+-			_hud_panel_for(hl)
+ 	var cal=sim.calendar()
+ 	var w: Dictionary=cal.weather
+ 	var region_names: Array=["Vale do Amieiro","Povoado e Lagoa","Campos Baixos","Mata Alta"]
+@@ -1932,7 +1958,6 @@
+ 			hint_t0=Time.get_ticks_msec()
+ 		var hint_a: float=1.0 if float(Time.get_ticks_msec()-hint_t0)<14000.0 else 0.5
+ 		hint_label.modulate.a=hint_a
+-		hint_label.position.y=status.position.y+status.get_minimum_size().y+10.0          # abaixo do bloco de data/clima, qualquer que seja o número de linhas
+ 		if hud_panels.has(hint_label):
+ 			hud_panels[hint_label].modulate.a=hint_a
+ 		if menu_button!=null:
+@@ -1970,10 +1995,11 @@
+ 		if plot_target!=selected_plot:
+ 			selected_plot=plot_target
+ 			beds.queue_redraw()
+-		_hud_panel_for(stock_label)
+ 	touch.set("tool_count",options)
+ 	touch.set("tool_label",tn[0])
+ 	touch.set("tool_sub",tn[1])
++	# PF-38: conteúdo primeiro, geometria e molduras depois, no mesmo quadro.
++	layout_hud()
+ 	touch.queue_redraw()
+ 
+ ## Water for the hero (M10): depth from the bank distance, wading/swimming slows and tires (colder water costs more),

@@ -1,0 +1,35 @@
+{
+  "scope": "Read-only spatial unit reproduction of inherited daily feeding complement, not autonomous journey or gameplay purchase of the bird",
+  "current_source_still_matches_unconditional_daily_loop": true,
+  "source_sha256_at_capture": "fb0eda0af6dee4beda6d26167cd07a80ca7db13804f6076d9b64391c9a680cd1",
+  "expected_before": {
+    "trough_C_before": 0.378,
+    "trough_C_after": 0.338,
+    "minute_before": 0.0,
+    "minute_after": 0.0,
+    "purchased_consumed_C": 0.04,
+    "equivalent_feed_minutes": 200.0
+  },
+  "evidence_files": [
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-before-fauna.gd",
+      "bytes": 40517,
+      "sha256": "fb0eda0af6dee4beda6d26167cd07a80ca7db13804f6076d9b64391c9a680cd1"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-command.json",
+      "bytes": 457,
+      "sha256": "0d5067cb46d00fd965f0c25d9c31f75db56f8ce7cf7dd99a0ec76750c3ce8b72"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop-probe.gd",
+      "bytes": 1671,
+      "sha256": "a41911f01bffa06700f5b25f8f363d58c712ac32bbf169b3f4fa3197fcf66aff"
+    },
+    {
+      "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/model-audit/daily-loop.log",
+      "bytes": 967,
+      "sha256": "f26cec0d021925b4ad25f2b75d28ff9b6d1946f6e0f79446d335001df833d035"
+    }
+  ]
+}

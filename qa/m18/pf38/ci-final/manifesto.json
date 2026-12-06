@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "source_commit": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "source_tree": "ed1d4dd67cacbb42f1a81d9e0f31b204626db744",
+  "run": {
+    "id": 47610398565,
+    "job_id": 145958509349,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565",
+    "finished_utc": "2026-12-06T05:16:13Z",
+    "finished_local": "2026-12-06T02:16:13-03:00",
+    "timezone": "America/Sao_Paulo"
+  },
+  "release": {
+    "url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-23f6ac57",
+    "target_commitish": "23f6ac57ce21e0bf226f593da559d982e5050186",
+    "apk_asset_id": 839595983,
+    "project_asset_id": 839592302
+  },
+  "artifacts": [
+    {
+      "workspace_relative_file": "Ilha_Viva_PF38_APK.zip",
+      "bytes": 70144304,
+      "sha256": "f57f351f2bd417773eb21ec749789c5aad93c9169a16b8560f521712f13f0f6e",
+      "zip_entries": 1,
+      "zip_crc_valid": true,
+      "matches_api_digest": true
+    },
+    {
+      "workspace_relative_file": "Ilha_Viva_PF38_Projeto_Capturas.zip",
+      "bytes": 53604718,
+      "sha256": "2766aa36b8463c0b357fe82960661924c0d0c02c7a915222ba490433db1ac688",
+      "zip_entries": 97,
+      "zip_crc_valid": true,
+      "matches_api_digest": true
+    },
+    {
+      "workspace_relative_file": "apk/Ilha_Viva_M05.apk",
+      "bytes": 76057144,
+      "sha256": "2395141f421031c1b0d776facc53659b817afadd0394110c8652b82b9af1640b",
+      "zip_entries": 19149,
+      "zip_crc_valid": true,
+      "matches_api_digest": true
+    },
+    {
+      "workspace_relative_file": "project/Ilha_Viva_Godot_M05.zip",
+      "bytes": 24163779,
+      "sha256": "85fba7f228608a8c59f0d02531ceefb83152fedc7988caf39e91e0ad3d6efa9d",
+      "zip_entries": 8186,
+      "zip_crc_valid": true,
+      "matches_api_digest": true
+    }
+  ],
+  "source_files_verified": 434,
+  "logs_archived": 33,
+  "warning_lines": 13,
+  "warning_kind": "V-Sync unsupported in software graphics driver",
+  "script_parse_error_or_leak_lines_in_distributed_logs": 0,
+  "full_job_log_downloaded": false,
+  "full_job_log_connector_error": "Transport closed (two attempts, no further repeats)",
+  "occlusion_log_in_distributed_artifact": false,
+  "all_captures_decoded": 50,
+  "husbandry_images_visually_inspected": 12,
+  "scene_results": [
+    {
+      "width": 640,
+      "height": 360,
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "observed_phases": 4,
+      "lod_routes": 7,
+      "animal_positions_forced": false,
+      "animal_targets_forced": false,
+      "clock_staged": false,
+      "resources_granted": false,
+      "hero_positions_scripted": true,
+      "summary_file": "capturas/pf38-640x360/pf38_husbandry_scene.json",
+      "all_lod_routes_physical_clear": true,
+      "balance_residuals": {
+        "faunaResidualC": 1.19904086659517e-14,
+        "faunaResidualN": 0.0,
+        "landResidualC": -6.77996547793214e-12,
+        "landResidualN": -2.79897632848858e-13
+      }
+    },
+    {
+      "width": 780,
+      "height": 360,
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "observed_phases": 4,
+      "lod_routes": 7,
+      "animal_positions_forced": false,
+      "animal_targets_forced": false,
+      "clock_staged": false,
+      "resources_granted": false,
+      "hero_positions_scripted": true,
+      "summary_file": "capturas/pf38-780x360/pf38_husbandry_scene.json",
+      "all_lod_routes_physical_clear": true,
+      "balance_residuals": {
+        "faunaResidualC": 1.19904086659517e-14,
+        "faunaResidualN": 0.0,
+        "landResidualC": -6.77996547793214e-12,
+        "landResidualN": -2.79897632848858e-13
+      }
+    }
+  ],
+  "local_device_tested": false,
+  "human_art_approval": false,
+  "complete_free_playtest": false,
+  "limits": [
+    "The 33 distributed logs are not the complete job log; success does not establish absence of warnings in logs that were not archived.",
+    "Local historical occlusion RID/ObjectDB warnings remain recorded; no conclusion about them is inferred from the missing final occlusion log.",
+    "No screenshot by itself establishes movement, consumption or persistence; scene JSON assertions and logs are the evidence for those behaviors.",
+    "Cardinal gait waiver and other historical artistic limits remain.",
+    "PF-38.L1 accelerated-time discrepancy is open."
+  ]
+}

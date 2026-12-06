@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "timeout",
+    "90s",
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/predation-project",
+    "-s",
+    "res://scripts/tests/pf38_fox_opportunities.gd"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/fox-opportunities-user",
+  "exit_code": 0,
+  "elapsed_seconds": 14.73,
+  "note": "Instrumenta\u00e7\u00e3o somente no snapshot externo: conta condi\u00e7\u00f5es/sele\u00e7\u00f5es do predador, sem mutar estados de simula\u00e7\u00e3o ou probabilidades.",
+  "instrumented_fauna_sha256": "111ba392a35a954df203614813410ef1d3909fff56e4f7c575b0acccdfd5668b",
+  "probe_sha256": "2596e6261632fd821bb9097729d1e6192a23e970af3edc09b79d68c4fbdabc85"
+}

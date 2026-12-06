@@ -1,0 +1,10 @@
+sala|prof_px|piso_px2|itens|tipos|cobertura|alcancavel|encostada|soltas|cadeira_sem_mesa
+casa|103|9764|13|12|0.31|0.999|1.0|-|-
+celeiro|113|11912|8|7|0.281|0.952|1.0|-|-
+galinheiro|39|1659|2|1|0.299|1.0|1.0|-|-
+deposito|43|2006|4|3|0.331|0.938|1.0|-|-
+venda_helena|104|15184|11|7|0.158|0.998|1.0|-|-
+oficina_tobias|104|13520|9|9|0.182|1.0|1.0|-|-
+consultorio_clara|104|15600|11|8|0.174|1.0|1.0|-|-
+mercado_comunitario|104|13520|10|7|0.185|1.0|1.0|-|-
+M18_INTERIOR_CRITERIOS_OK 8 salas

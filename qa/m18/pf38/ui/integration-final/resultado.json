@@ -1,0 +1,68 @@
+{
+  "tests": [
+    {
+      "name": "hud_layout",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "-s",
+        "res://scripts/tests/hud_layout_tests.gd"
+      ],
+      "exit_code": 0,
+      "seconds": 1.669,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+      "markers": [
+        "PF38_HUD_LAYOUT {\"checks\":314,\"failures\":0}",
+        "PF38_HUD_LAYOUT_OK"
+      ],
+      "errors": []
+    },
+    {
+      "name": "modal_ui",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "-s",
+        "res://scripts/tests/modal_ui_tests.gd"
+      ],
+      "exit_code": 0,
+      "seconds": 1.668,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "markers": [
+        "PF37_MODAL_UI {\"checks\":90,\"failures\":0}",
+        "PF37_MODAL_UI_OK"
+      ],
+      "errors": []
+    },
+    {
+      "name": "sleep_scene",
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "godot",
+        "-s",
+        "res://scripts/tests/sleep_scene_tests.gd"
+      ],
+      "exit_code": 0,
+      "seconds": 2.12,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "markers": [
+        "PF37_SLEEP {\"checks\":5,\"end_day\":101,\"failures\":0,\"nights_notified\":1,\"start_day\":100}",
+        "PF37_SLEEP_OK"
+      ],
+      "errors": []
+    }
+  ],
+  "vale_sha256": "f66afa4ab9dedf297df52e13b1c4c1679ae5b3d1472592ece958c3619ec84794"
+}

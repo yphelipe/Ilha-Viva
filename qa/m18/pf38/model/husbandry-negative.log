@@ -1,0 +1,237 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: nova entrega nasce livre da caixa, seis pixels ao sul
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:100)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: ponto de nascimento não penetra a caixa nem outro sólido canônico
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:101)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: lar aponta ao abrigo sem alterar o ponto de nascimento
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:104)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: WorldSim expõe sincronização runtime das posições do LOD
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:110)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: um minuto move continuamente, limitado à velocidade noturna
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:115)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: fila de posição é consumida uma vez
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:124)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: porta fechada deixa ave do lado externo do vão
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:126)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: cocho usa velocidade de forrageio, igual ao estado da cena
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:130)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: ave chega por conta própria ao cocho externo e come com porta fechada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:132)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: consumo observado no estoque aparece na fronteira de matéria
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:133)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: ao anoitecer a ave volta ao vão e espera a porta fechada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:136)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: ave entra pelo vão aberto e alcança o abrigo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:139)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: fechar depois da entrada protege esta ave
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:142)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: ave fechada dentro espera do lado interno, sem atravessar a parede
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:146)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: recarga mantém a ave dentro do galinheiro
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:149)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: reabrir permite saída e consumo real
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:152)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: todas as arestas usadas respeitam os obstáculos canônicos e a porta de cada instante
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] journey (res://scripts/tests/husbandry_tests.gd:159)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:373)
+ERROR: FALHA: inside: consumo depende de acesso real, dono, distância curta e reforma
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] spatial_contracts (res://scripts/tests/husbandry_tests.gd:192)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:374)
+ERROR: FALHA: unowned: consumo depende de acesso real, dono, distância curta e reforma
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] spatial_contracts (res://scripts/tests/husbandry_tests.gd:192)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:374)
+ERROR: FALHA: too_far: consumo depende de acesso real, dono, distância curta e reforma
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] spatial_contracts (res://scripts/tests/husbandry_tests.gd:192)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:374)
+ERROR: FALHA: ruined: consumo depende de acesso real, dono, distância curta e reforma
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] spatial_contracts (res://scripts/tests/husbandry_tests.gd:192)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:374)
+ERROR: FALHA: só posição interna reduz gasto com frio, com a mesma reforma
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] spatial_contracts (res://scripts/tests/husbandry_tests.gd:210)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:374)
+ERROR: FALHA: porta fechada bloqueia ataque apenas à ave que está dentro: true
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] spatial_contracts (res://scripts/tests/husbandry_tests.gd:218)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:374)
+ERROR: FALHA: sono avança rota mesmo quando a campanha estava observada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] ownership_and_save (res://scripts/tests/husbandry_tests.gd:229)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:375)
+ERROR: FALHA: sono entrega a posição final à cena
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] ownership_and_save (res://scripts/tests/husbandry_tests.gd:240)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:375)
+ERROR: FALHA: setup limpa posições antigas e preserva adaptador runtime
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] ownership_and_save (res://scripts/tests/husbandry_tests.gd:241)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:375)
+ERROR: FALHA: adaptador que informa bloqueio não é substituído por rota permissiva
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] ownership_and_save (res://scripts/tests/husbandry_tests.gd:242)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:375)
+ERROR: FALHA: lar legado não impede retomada contínua da rota canônica
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] ownership_and_save (res://scripts/tests/husbandry_tests.gd:250)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:375)
+ERROR: FALHA: galo também nasce fora da caixa sólida
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] rooster_delivery (res://scripts/tests/husbandry_tests.gd:264)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:376)
+ERROR: FALHA: galo percorre a rota e consome o cocho externo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] rooster_delivery (res://scripts/tests/husbandry_tests.gd:267)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:376)
+ERROR: FALHA: ave alcança cocho por rota antes do teste de relógio
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] midnight_budget (res://scripts/tests/husbandry_tests.gd:275)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:377)
+ERROR: FALHA: ciclo real reproduz refeição parcial com reserva recuperada e ração disponível
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] meal_completion (res://scripts/tests/husbandry_tests.gd:317)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:378)
+ERROR: FALHA: refeição iniciada termina o alvo existente mesmo após recuperar 90% da reserva
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] meal_completion (res://scripts/tests/husbandry_tests.gd:318)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:378)
+ERROR: FALHA: completar refeição respeita teto diário, minutos passados e débito do cocho
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] meal_completion (res://scripts/tests/husbandry_tests.gd:319)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:378)
+ERROR: FALHA: manejo abre de dia e só fecha depois de entrada autônoma em cada noite
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] long_care (res://scripts/tests/husbandry_tests.gd:354)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:379)
+ERROR: FALHA: galinha alimentada sobrevive aos 36 dias sem reposicionamento
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] long_care (res://scripts/tests/husbandry_tests.gd:355)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:379)
+ERROR: FALHA: consumo total é positivo e limitado à ração paga
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] long_care (res://scripts/tests/husbandry_tests.gd:360)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:379)
+ERROR: FALHA: porta fechada antes da entrada não dá proteção remota nas 36 noites
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] long_care (res://scripts/tests/husbandry_tests.gd:352)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:380)
+ERROR: FALHA: consumo total é positivo e limitado à ração paga
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/husbandry_tests.gd:23)
+       [1] long_care (res://scripts/tests/husbandry_tests.gd:360)
+       [2] _init (res://scripts/tests/husbandry_tests.gd:380)
+PF38_HUSBANDRY {"checks":133,"elapsed_ms":1384,"failures":39,"notes":{"closed_outside":{"consumed_C":0.0,"days":36,"eggs":11,"fox_blocked":1,"hens":0,"max_fauna_residual":0.0000000000000257571741713036,"max_land_residual":0.0000000000121289644994249,"ration_left_kg":10.0},"journey":{"birth":[735.0,438.0],"first_minute_px":0.0,"inside_after_open":false,"managed_feed_C":0.0,"routes":0},"managed_cycle":{"consumed_C":0.0,"days":36,"eggs":11,"fox_blocked":1,"hens":0,"max_fauna_residual":0.0000000000000257571741713036,"max_land_residual":0.0000000000121289644994249,"ration_left_kg":10.0},"meal_completion":{},"midnight":{"extra_feed_C":0.0,"minute":0.0,"observed":true},"scope":"Modelos reais e obstáculos canônicos; física adicional, movimento observado e arte exigem o harness de cena. Fixtures espaciais isoladas não provam percurso."}}

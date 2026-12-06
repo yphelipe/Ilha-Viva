@@ -1,0 +1,27 @@
+{
+  "suite": "reimplantacao_tests",
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "--script",
+    "res://scripts/tests/reimplantacao_tests.gd"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/reimplantacao_tests-user",
+  "timeout_seconds": 180,
+  "timed_out": false,
+  "exit_code": 0,
+  "elapsed_seconds": 0.5385989800015523,
+  "expected_marker": "M17_REIMPLANTACAO_OK",
+  "marker_count": 1,
+  "error_lines": [],
+  "passed": true,
+  "log": {
+    "path": "/workspace/scratch/7630c5cc7a67/qa-pf38/regression-audit/reimplantacao_tests.log",
+    "bytes": 125,
+    "sha256": "6b6e878fb34b3c3a7424116dfbecb91c0591b1c72667c178804db73f0e2fc068"
+  }
+}

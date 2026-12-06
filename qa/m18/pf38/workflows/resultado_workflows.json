@@ -1,0 +1,72 @@
+{
+  "scope": "Validação estática final dos workflows PF38; nenhum workflow foi publicado ou executado por esta revisão.",
+  "baseline": "cd21c4b230e708315c996f307a91732fb880fe71",
+  "results": [
+    {
+      "file": ".github/workflows/godot-native.yml",
+      "yaml_parsed": true,
+      "shell_blocks_syntax_valid": 10,
+      "python_heredocs_compiled": 2,
+      "previous_suite_paths_preserved": 50,
+      "added_suites": [
+        "res://scripts/tests/animal_route_tests.gd",
+        "res://scripts/tests/hud_layout_tests.gd",
+        "res://scripts/tests/husbandry_tests.gd"
+      ],
+      "previous_grep_gates_preserved": 119,
+      "sha256": "aa4633d0bfecc1336f466a77f231002d3f46299b1f7bc3cce670b14495560557"
+    },
+    {
+      "file": ".github/workflows/godot-pf37-resources.yml",
+      "yaml_parsed": true,
+      "shell_blocks_syntax_valid": 15,
+      "python_heredocs_compiled": 3,
+      "previous_suite_paths_preserved": 4,
+      "added_suites": [
+        "res://scripts/tests/animal_route_tests.gd",
+        "res://scripts/tests/hud_layout_tests.gd",
+        "res://scripts/tests/husbandry_tests.gd"
+      ],
+      "previous_grep_gates_preserved": 0,
+      "sha256": "1f5cf89f6786621adac5d5019fb78cd89d18d9c7efa631211c2c6f9d3c0ba49a"
+    }
+  ],
+  "milestone": "M18-PF38",
+  "fixture_source": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+  "fixture_tag": "godot-m05-3ff8d3c8",
+  "fixture_apk_sha256": "726a03029196ae29cc1131d8625067993ac8d9c27d3855c2df0a83f95281d5da",
+  "capture_contract": {
+    "widths": [
+      640,
+      780
+    ],
+    "height": 360,
+    "checks_rendered": 37,
+    "failures": 0,
+    "images_per_width": 6,
+    "total_diagnostic_pngs": 36,
+    "headless_reference": "scene-final/captures/pf38_husbandry_scene.json",
+    "headless_reference_checks": 31,
+    "headless_reference_is_render_proof": false,
+    "phases": [
+      "cocho_observado",
+      "retomada_apos_ameaca",
+      "porta_fechada",
+      "entrada_abrigo"
+    ],
+    "fixed_fps": 60,
+    "autonomy_flags_checked": true,
+    "physical_lod_routes_required": true,
+    "balance_abs_tolerance": 1e-06
+  },
+  "suite_measurements_received": {
+    "animal_route": "97/0 em aproximadamente 0,8 s, timeout 60 s no integrado",
+    "husbandry": "117/0 em 1,633 s antes da correção diária restrita, timeout 120 s no integrado",
+    "scene": "31/0 headless em 9,05 s, timeout 240 s por captura"
+  },
+  "pending": [
+    "Modelo final e repetição das fixtures de regressão antigas pela equipe.",
+    "Execução integrada e revisão visual das capturas reais."
+  ],
+  "tools": "PyYAML existente, bash -n e compile de Python; actionlint não está instalado e não foi acrescentada dependência."
+}

@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "source_commit": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "source_tree": "d685f723053a9efba762f92a89030582a938d04c",
+  "run_id": 47608720099,
+  "job_id": 145953218932,
+  "run_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47608720099",
+  "artifact": {
+    "id": 15970104457,
+    "name": "Ilha-Viva-PF38-diagnostico-falha",
+    "file": "native-a6fc4406-failure.zip",
+    "bytes": 67510,
+    "sha256": "0133f6d3001bf18ce685eabc8f189ac41776c795aa56044058d7a4e093f70799",
+    "verified_size_digest_crc_paths": true,
+    "entries": 11
+  },
+  "failure": {
+    "step_number": 6,
+    "step_name": "Importar projeto e smoke test headless",
+    "step_completed_at_utc": "2026-12-06T04:45:17Z",
+    "script": "res://scripts/tests/progress_tests.gd",
+    "assertion_line": 188,
+    "message": "alimentar melhora a fração alimentada (0.16 -> 0.12)",
+    "summary": {
+      "failures": 1,
+      "notes": {
+        "repair_n0": [
+          6.0,
+          240
+        ],
+        "repair_n5": [
+          5.1,
+          180
+        ],
+        "skills_after_60d": {
+          "agricultura": 0,
+          "coleta": 138,
+          "comercio": 0,
+          "construcao": 25,
+          "pecuaria": 0,
+          "pesca": 0
+        },
+        "welfare": [
+          0.5,
+          0.47
+        ],
+        "xp_spam_40": [
+          112,
+          200
+        ]
+      }
+    },
+    "exit_code": 1,
+    "cause_status": "Não determinada por este arquivamento. A análise da premissa e do modelo pertence à frente responsável.",
+    "excerpt": "progress-failure-excerpt.log"
+  },
+  "completed_before_failure": {
+    "marker_count": 15,
+    "marker_rule": "Somente saída real do processo começando por identificador terminado em _OK; comandos ecoados e grep excluídos. M06_PROGRESS é o 16º teste com resumo, mas falhou e não emitiu _OK.",
+    "markers": [
+      {
+        "line": 28628,
+        "output": "M04_TESTS_OK"
+      },
+      {
+        "line": 28647,
+        "output": "M04_SMOKE_OK rooms=8 fauna=14 moved=4 frames=8512 short_clips=0 max_clip_rate=0.6 fox_flips=2 tentativas=0 abates=0 clip_changes_raposa=1 grazedC=0.0146 stream=true aquatic_comparisons=315 max_error=0.00000000000182"
+      },
+      {
+        "line": 28652,
+        "output": "M05_GAIT_OK"
+      },
+      {
+        "line": 28656,
+        "output": "M06_CAMPAIGN_OK"
+      },
+      {
+        "line": 28660,
+        "output": "PF36_PEDIDOS_OK"
+      },
+      {
+        "line": 28664,
+        "output": "PF36_PEDIDOS_UI_OK"
+      },
+      {
+        "line": 28668,
+        "output": "PF37_ANIMAL_ICONS_OK"
+      },
+      {
+        "line": 28672,
+        "output": "PF37_MODAL_UI_OK"
+      },
+      {
+        "line": 28676,
+        "output": "PF37_SLEEP_OK"
+      },
+      {
+        "line": 28680,
+        "output": "PF37_FIRST_DAY_OK"
+      },
+      {
+        "line": 28685,
+        "output": "PF38_HUD_LAYOUT_OK"
+      },
+      {
+        "line": 28689,
+        "output": "PF38_ANIMAL_ROUTE_OK"
+      },
+      {
+        "line": 28693,
+        "output": "PF38_HUSBANDRY_OK"
+      },
+      {
+        "line": 28697,
+        "output": "M06_APPEARANCE_OK"
+      },
+      {
+        "line": 28701,
+        "output": "M06_HERO_OK"
+      }
+    ],
+    "M04_TESTS": {
+      "failures": 0,
+      "ms": 261951,
+      "ok_output": "2026-12-06T04:43:51.5582753Z M04_TESTS_OK"
+    },
+    "scope": "Esses resultados aprovam apenas gates já executados. A falha interrompeu as suítes seguintes."
+  },
+  "runtime_error_warning_lines": [
+    {
+      "line": 28704,
+      "output": "ERROR: FALHA: alimentar melhora a fração alimentada (0.16 -> 0.12)"
+    }
+  ],
+  "not_reached": [
+    "Gates headless posteriores a progress_tests.gd",
+    "Capturas nativas via Xvfb",
+    "Vídeo",
+    "Empacotamento do projeto editável",
+    "Exportação e artefato APK"
+  ],
+  "artifacts_absent": [
+    "Ilha-Viva-Godot-M05-projeto",
+    "Ilha-Viva-Godot-M05-APK"
+  ],
+  "job_log": {
+    "provider": "GitHub connector",
+    "tool": "fetch_workflow_job_logs",
+    "job_id": 145953218932,
+    "external_utf8_file": "/workspace/scratch/7630c5cc7a67/qa-pf38/ci-downloads/native-a6fc4406-job.log",
+    "archive_file": "job.log.gz",
+    "decoded_content_preserved_in_full": true,
+    "bytes": 2939058,
+    "sha256": "d360351da3434e59992a98fc67f503f291cd7c5bc71bc4ed31fe819c08ef425a",
+    "reason": "O artefato de falha não contém progress.log; o log integral preserva a saída e a backtrace da falha."
+  },
+  "files": [
+    {
+      "file": "native-a6fc4406-failure.zip",
+      "bytes": 67510,
+      "sha256": "0133f6d3001bf18ce685eabc8f189ac41776c795aa56044058d7a4e093f70799",
+      "encoding": "original_zip"
+    },
+    {
+      "file": "logs/animal_icons.log",
+      "origin_zip_entry": "_temp/animal_icons.log",
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/first_day.log",
+      "origin_zip_entry": "_temp/first_day.log",
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/animal_route.log",
+      "origin_zip_entry": "_temp/animal_route.log",
+      "bytes": 3969,
+      "sha256": "f6ef44aaba3d8689da5bbaca606b610a5ace75df019bb77c7aba0e0dc5c4a33e",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/hud_layout.log",
+      "origin_zip_entry": "_temp/hud_layout.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/husbandry.log",
+      "origin_zip_entry": "_temp/husbandry.log",
+      "bytes": 1213,
+      "sha256": "cd3e3a17996ed77818b8bb5d8f4aed921e3c80ad551edfec3a6ce42137c4791f",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/import.log.gz",
+      "origin_zip_entry": "_temp/import.log",
+      "bytes": 51505,
+      "sha256": "88c9feff2124592bf6c5fe1f423bb8e3c89d407727e139bee4ba61b63c521fa5",
+      "original_bytes": 2005601,
+      "original_sha256": "32111dfe419a9b9fa23498819ea71c9c25aacba21357a3334ea352faed056653",
+      "encoding": "gzip",
+      "roundtrip_verified": true
+    },
+    {
+      "file": "logs/modal_ui.log",
+      "origin_zip_entry": "_temp/modal_ui.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/pedidos.log",
+      "origin_zip_entry": "_temp/pedidos.log",
+      "bytes": 194,
+      "sha256": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/pedidos_ui.log",
+      "origin_zip_entry": "_temp/pedidos_ui.log",
+      "bytes": 135,
+      "sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/sleep_scene.log",
+      "origin_zip_entry": "_temp/sleep_scene.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "logs/tests.log",
+      "origin_zip_entry": "_temp/tests.log",
+      "bytes": 4475,
+      "sha256": "adb1e2a81f69e747fa1462452893750bd6ce1d33f6fd11d1e4aa9828680a7c13",
+      "encoding": "original_utf8"
+    },
+    {
+      "file": "job.log.gz",
+      "origin": "GitHub.fetch_workflow_job_logs(repo_full_name=yphelipe/Ilha-Viva, job_id=145953218932)",
+      "bytes": 223921,
+      "sha256": "480b9c6620e7d36946f86bdbf4e6294fe847c38995d5cb4b7d2551277b625328",
+      "original_bytes": 2939058,
+      "original_sha256": "d360351da3434e59992a98fc67f503f291cd7c5bc71bc4ed31fe819c08ef425a",
+      "encoding": "gzip_of_complete_connector_utf8_log",
+      "roundtrip_verified": true
+    },
+    {
+      "file": "progress-failure-excerpt.log",
+      "bytes": 903,
+      "sha256": "1863ab6b6456854481d9a994aedc49bbe56c029386a02d4d9fdd07a0eccbea13",
+      "encoding": "exact_line_excerpt",
+      "source_file": "job.log.gz",
+      "source_lines_1_based": [
+        28702,
+        28710
+      ]
+    },
+    {
+      "file": "github_metadata.json",
+      "bytes": 8536,
+      "sha256": "95f51bd761ad05266fd115b90a22e49412a8a7583385bb75d74c56551bfe8ce5",
+      "encoding": "normalized_connector_metadata"
+    }
+  ],
+  "limits": [
+    "A fonte deste run não produziu pacote de projeto nem APK; não há auditoria de conteúdo distribuído ou capturas nativas desta execução.",
+    "O diagnóstico renderizado separado não torna este CI nativo aprovado.",
+    "Este registro conserva a falha factual e não atribui causa a fixture ou produção.",
+    "Nenhum teste local foi repetido, nenhum workflow foi rerodado e nenhum arquivo de produção foi alterado durante este acompanhamento."
+  ],
+  "production_changes": false,
+  "reruns_requested": false
+}

@@ -1,6 +1,17 @@
 # Estado atual | Ilha Viva
 
-## Vigência PF-37 | 05/12/2026
+## Vigência PF-38 | 06/12/2026
+
+Continuar `claude/chatgpt-m18-continuidade`, fonte publicada `23f6ac57ce21e0bf226f593da559d982e5050186`, Godot 4.6.3 e marco M18-PF38. O manejo das aves próprias agora conecta o cocho externo real, a porta e o abrigo canônicos a rotas físicas e ao avanço fora da câmera. Alimentação e deslocamento consomem minutos; abrigo depende da posição efetiva. O HUD reorganiza dinheiro e alertas sem encobrir a informação rural, corrigindo PF-37.V5.
+
+Testes direcionados locais: manejo 133/0, HUD 314/0 e cena 31/0 sem imagens, com contrastes negativos preservados. O ciclo prolongado produziu 399 ovos em 400 dias, mantendo determinismo, save e C/N. Comandos, hashes, recortes de cada prova e limitações estão no [CP-2026-12-06-PF38](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF38.md).
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+Próxima prioridade: **PF-38.L1**, definir e testar o contrato de relógio, movimento e animação em 1× versus 10×/60×. O roteiro dirige herói e câmera, sem impor posição ou destino à ave; não substitui playtest livre. S23, aprovação artística humana, oclusão e demais pendências históricas continuam abertas. IV-21 permanece **Não verificado** nas frentes afetadas, sem aumento de notas; zero gasto PixelLab nesta rodada.
+
+## Registro histórico PF-37 | 05/12/2026
 
 Continuar `claude/chatgpt-m18-continuidade`, fonte `3ff8d3c8e9f5c9dfe662cb63074be16295a1e719`, Godot 4.6.3 e marco M18-PF37. Modal/HUD/gestos, cancelamento de obra, ícone bovino, sono sem reentrada, virada dos moradores, contabilidade da madeira vendida e elegibilidade de cultivos foram corrigidos. A inspeção da primeira tentativa encontrou também a legenda invertida da porta; a fonte vigente corrige os dois sentidos e acrescenta a regressão.
 

@@ -1,0 +1,995 @@
+{
+  "schema": 1,
+  "base_commit": "cd21c4b230e708315c996f307a91732fb880fe71",
+  "final_source": "a6fc4406f2856d78cb9eb97ffdff1819c673788c",
+  "final_tree": "d685f723053a9efba762f92a89030582a938d04c",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "origin": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures",
+  "scope": "Regressões legadas de choca/frio, campanha e 400 dias, com fixtures espaciais e manejo coerentes. Nenhuma alteração de produção nesta frente.",
+  "snapshots": {
+    "initial": {
+      "manifest": "baseline-manifest.json",
+      "note": "Modelo PF38 em trabalho congelado com testes legados intactos; não é execução da base inteira cd21.",
+      "model_sha256": {
+        "scripts/sim/fauna_eco.gd": "77e56cbf6f2475b65f9c02f13f025ac2bc444a336e6653e66108bb9325a83a81",
+        "scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+        "scripts/sim/poultry_care.gd": "6ebc77aca4f6a8d04c3e53b7ed34bf6349d84fbe2b43c90499a925440acb9dbd",
+        "scripts/animal_route.gd": "ea7975da36a735f410bf1942e2a5493cdb48f2f4aed28f04bf75b1008107dbe1"
+      }
+    },
+    "canonical_fixtures": {
+      "manifest": "after-manifest.json",
+      "model_identical_to": "initial",
+      "only_changed_scripts": [
+        "scripts/tests/campaign_tests.gd",
+        "scripts/tests/chocar_tests.gd",
+        "scripts/tests/longa_tests.gd"
+      ],
+      "same_model_verified": true
+    },
+    "timed_model": {
+      "manifest": "final-manifest.json",
+      "note": "Snapshot PF38 final após correção da ingestão cronometrada; scripts congelados antes das execuções, recursos/imports por symlink. Não equivale ao modelo usado nos logs before/after iniciais.",
+      "model_sha256": {
+        "scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+        "scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+        "scripts/sim/poultry_care.gd": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+        "scripts/animal_route.gd": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8"
+      }
+    },
+    "causal_challenge": {
+      "manifest": "campaign-challenge-command.json",
+      "model_identical_to": "timed_model",
+      "only_changed_scripts": [
+        "scripts/tests/campaign_tests.gd"
+      ],
+      "campaign_test_sha256": "17d02754bd44704b8aa063cf8ec207032aef3332214df3f34d80d32607fd3f15"
+    }
+  },
+  "published_sources_verified": [
+    {
+      "path": "godot/scripts/sim/fauna_eco.gd",
+      "bytes": 40897,
+      "sha256": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+      "matches_published_source": true
+    },
+    {
+      "path": "godot/scripts/sim/world_sim.gd",
+      "bytes": 19570,
+      "sha256": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "matches_published_source": true
+    },
+    {
+      "path": "godot/scripts/sim/poultry_care.gd",
+      "bytes": 10099,
+      "sha256": "d8334e63c11479c6a4201fedaa0d79523e1614d5a9c5531ddb5f0ff5aa7be2dd",
+      "matches_published_source": true
+    },
+    {
+      "path": "godot/scripts/animal_route.gd",
+      "bytes": 8850,
+      "sha256": "b4729960972bb5dbe93ff543980dc47afcc37394db44dde73ca78212949280e8",
+      "matches_published_source": true
+    },
+    {
+      "path": "godot/scripts/tests/chocar_tests.gd",
+      "bytes": 10047,
+      "sha256": "7a6c148deec51e74e7c1870cae5055a917274ab4a35a8fea6749a3e0ead2d6dd",
+      "matches_published_source": true
+    },
+    {
+      "path": "godot/scripts/tests/longa_tests.gd",
+      "bytes": 4725,
+      "sha256": "34a7ef3695a86826bad8c0847cdb5301b7c91081b01972797811b5edb4854e55",
+      "matches_published_source": true
+    },
+    {
+      "path": "godot/scripts/tests/campaign_tests.gd",
+      "bytes": 22819,
+      "sha256": "17d02754bd44704b8aa063cf8ec207032aef3332214df3f34d80d32607fd3f15",
+      "matches_published_source": true
+    }
+  ],
+  "runs": [
+    {
+      "name": "chocar",
+      "argv": [
+        "timeout",
+        "120s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/baseline-project",
+        "-s",
+        "res://scripts/tests/chocar_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/chocar-baseline-user",
+      "exit_code": 1,
+      "elapsed_seconds": 22.343,
+      "log": "chocar-before.log",
+      "snapshot": "initial",
+      "result": {
+        "failures": 1,
+        "notes": {
+          "alarmes_300_noites": 128,
+          "births": 7,
+          "choca_encerrou_no_dia": 21,
+          "hen_hungry": 0,
+          "ovos_postos": 4,
+          "pintinhos": 3,
+          "reserva_abrigada_vs_exposta": [
+            0.015,
+            0.015
+          ]
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": false
+    },
+    {
+      "name": "longa",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/baseline-project",
+        "-s",
+        "res://scripts/tests/longa_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/longa-baseline-user",
+      "exit_code": 1,
+      "elapsed_seconds": 119.211,
+      "log": "longa-before.log",
+      "snapshot": "initial",
+      "result": {
+        "failures": 1,
+        "notes": {
+          "encomendas_entregues": 0,
+          "encomendas_expiradas": 3,
+          "eventos_sociais": 41,
+          "ms_por_dia_simulado": 121.7,
+          "ovos_postos": 33,
+          "pintinhos_400d": 0
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": false
+    },
+    {
+      "name": "campaign",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/baseline-project",
+        "-s",
+        "res://scripts/tests/campaign_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-baseline-user",
+      "exit_code": 1,
+      "elapsed_seconds": 19.148,
+      "log": "campaign-before.log",
+      "snapshot": "initial",
+      "result": {
+        "failures": 2,
+        "notes": {
+          "eggs_30d": 16,
+          "fox_blocked": 0,
+          "hens_lost_closed": 0,
+          "hens_lost_open": 0,
+          "lettuce_kg": 42.3,
+          "night_energy": 1.0
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": false
+    },
+    {
+      "name": "chocar",
+      "argv": [
+        "timeout",
+        "180s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/after-project",
+        "-s",
+        "res://scripts/tests/chocar_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/chocar-after-user",
+      "exit_code": 0,
+      "elapsed_seconds": 5.931,
+      "log": "chocar-after.log",
+      "snapshot": "canonical_fixtures",
+      "result": {
+        "failures": 0,
+        "notes": {
+          "alarmes_300_noites": 128,
+          "births": 7,
+          "choca_encerrou_no_dia": 21,
+          "hen_hungry": 0,
+          "ovos_postos": 4,
+          "pintinhos": 3,
+          "reserva_abrigada_vs_exposta": [
+            0.02,
+            0.015
+          ]
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": false
+    },
+    {
+      "name": "longa",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/after-project",
+        "-s",
+        "res://scripts/tests/longa_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/longa-after-user",
+      "exit_code": 1,
+      "elapsed_seconds": 76.561,
+      "log": "longa-after.log",
+      "snapshot": "canonical_fixtures",
+      "result": {
+        "failures": 1,
+        "notes": {
+          "encomendas_entregues": 0,
+          "encomendas_expiradas": 3,
+          "eventos_sociais": 41,
+          "ms_por_dia_simulado": 76.9,
+          "ovos_postos": 28,
+          "pintinhos_400d": 0
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": false
+    },
+    {
+      "name": "campaign",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/after-project",
+        "-s",
+        "res://scripts/tests/campaign_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-after-user",
+      "exit_code": 1,
+      "elapsed_seconds": 19.387,
+      "log": "campaign-after.log",
+      "snapshot": "canonical_fixtures",
+      "result": {
+        "failures": 1,
+        "notes": {
+          "eggs_30d": 15,
+          "fox_blocked": 4,
+          "hens_lost_closed": 0,
+          "hens_lost_open": 0,
+          "lettuce_kg": 42.3,
+          "night_energy": 1.0
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": false
+    },
+    {
+      "name": "chocar",
+      "argv": [
+        "timeout",
+        "180s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/final-project",
+        "-s",
+        "res://scripts/tests/chocar_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/chocar-final-user",
+      "exit_code": 0,
+      "elapsed_seconds": 5.769,
+      "log": "chocar-final.log",
+      "snapshot": "timed_model",
+      "result": {
+        "failures": 0,
+        "notes": {
+          "alarmes_300_noites": 128,
+          "births": 7,
+          "choca_encerrou_no_dia": 21,
+          "hen_hungry": 0,
+          "ovos_postos": 4,
+          "pintinhos": 3,
+          "reserva_abrigada_vs_exposta": [
+            0.02,
+            0.015
+          ]
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": true
+    },
+    {
+      "name": "campaign",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/final-project",
+        "-s",
+        "res://scripts/tests/campaign_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-final-user",
+      "exit_code": 1,
+      "elapsed_seconds": 32.436,
+      "log": "campaign-final.log",
+      "snapshot": "timed_model",
+      "result": {
+        "failures": 1,
+        "notes": {
+          "eggs_30d": 24,
+          "fox_blocked": 129,
+          "hens_lost_closed": 0,
+          "hens_lost_open": 0,
+          "lettuce_kg": 42.3,
+          "night_energy": 1.0,
+          "protection_scenarios": [
+            {
+              "blocked": 37,
+              "expenses": 276,
+              "feed_inventory": 41.8317975023151,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "closed",
+              "money": 284,
+              "rewards": 60,
+              "seed": 4801
+            },
+            {
+              "blocked": 46,
+              "expenses": 276,
+              "feed_inventory": 41.8317975023151,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "closed",
+              "money": 284,
+              "rewards": 60,
+              "seed": 17
+            },
+            {
+              "blocked": 46,
+              "expenses": 276,
+              "feed_inventory": 41.8317975023151,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "closed",
+              "money": 284,
+              "rewards": 60,
+              "seed": 903
+            },
+            {
+              "blocked": 0,
+              "expenses": 276,
+              "feed_inventory": 41.818518033745,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "open",
+              "money": 284,
+              "rewards": 60,
+              "seed": 4801
+            },
+            {
+              "blocked": 0,
+              "expenses": 276,
+              "feed_inventory": 41.818518033745,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "open",
+              "money": 284,
+              "rewards": 60,
+              "seed": 17
+            },
+            {
+              "blocked": 0,
+              "expenses": 276,
+              "feed_inventory": 41.818518033745,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "open",
+              "money": 284,
+              "rewards": 60,
+              "seed": 903
+            }
+          ]
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": false
+    },
+    {
+      "name": "longa",
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/final-project",
+        "-s",
+        "res://scripts/tests/longa_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/longa-final-user",
+      "exit_code": 0,
+      "elapsed_seconds": 70.485,
+      "log": "longa-final.log",
+      "snapshot": "timed_model",
+      "result": {
+        "failures": 0,
+        "notes": {
+          "encomendas_entregues": 0,
+          "encomendas_expiradas": 3,
+          "eventos_sociais": 41,
+          "ms_por_dia_simulado": 71.9,
+          "ovos_postos": 399,
+          "pintinhos_400d": 0
+        }
+      },
+      "unexpected_errors": [],
+      "authoritative_positive": true
+    },
+    {
+      "argv": [
+        "timeout",
+        "600s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-challenge-project",
+        "-s",
+        "res://scripts/tests/campaign_tests.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/campaign-challenge-user",
+      "exit_code": 0,
+      "elapsed_seconds": 31.979,
+      "model_snapshot": "final-manifest.json",
+      "changed_from_final_project": [
+        "scripts/tests/campaign_tests.gd"
+      ],
+      "campaign_test_sha256": "17d02754bd44704b8aa063cf8ec207032aef3332214df3f34d80d32607fd3f15",
+      "log": "campaign-challenge.log",
+      "name": "campaign",
+      "snapshot": "causal_challenge",
+      "authoritative_positive": true,
+      "result": {
+        "failures": 0,
+        "notes": {
+          "eggs_30d": 24,
+          "fox_blocked": 129,
+          "hens_lost_closed": 0,
+          "hens_lost_open": 0,
+          "lettuce_kg": 42.3,
+          "night_energy": 1.0,
+          "protection_challenge": {
+            "closed_effective_attempts": 0,
+            "closed_losses": 0,
+            "closed_state_unchanged": true,
+            "day": 360,
+            "explicit_requests": 9,
+            "hen_id": 111,
+            "hen_position": [
+              1232.90954589844,
+              310.189453125
+            ],
+            "limit": "Tentativas provocadas no modelo; não mede frequência espontânea nem percurso físico da raposa.",
+            "minute": 390.0,
+            "open_effective_attempts": 9,
+            "open_losses": 1,
+            "totals_after": {
+              "C": 3.78892096815776,
+              "N": 1.26884879288441
+            },
+            "totals_before": {
+              "C": 3.78892096815776,
+              "N": 1.26884879288441
+            }
+          },
+          "protection_scenarios": [
+            {
+              "blocked": 37,
+              "expenses": 276,
+              "feed_inventory": 41.8317975023151,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "closed",
+              "money": 284,
+              "rewards": 60,
+              "seed": 4801
+            },
+            {
+              "blocked": 46,
+              "expenses": 276,
+              "feed_inventory": 41.8317975023151,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "closed",
+              "money": 284,
+              "rewards": 60,
+              "seed": 17
+            },
+            {
+              "blocked": 46,
+              "expenses": 276,
+              "feed_inventory": 41.8317975023151,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "closed",
+              "money": 284,
+              "rewards": 60,
+              "seed": 903
+            },
+            {
+              "blocked": 0,
+              "expenses": 276,
+              "feed_inventory": 41.818518033745,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "open",
+              "money": 284,
+              "rewards": 60,
+              "seed": 4801
+            },
+            {
+              "blocked": 0,
+              "expenses": 276,
+              "feed_inventory": 41.818518033745,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "open",
+              "money": 284,
+              "rewards": 60,
+              "seed": 17
+            },
+            {
+              "blocked": 0,
+              "expenses": 276,
+              "feed_inventory": 41.818518033745,
+              "living_hens": 2,
+              "lost": 0,
+              "mode": "open",
+              "money": 284,
+              "rewards": 60,
+              "seed": 903
+            }
+          ]
+        }
+      },
+      "unexpected_errors": []
+    }
+  ],
+  "predation_diagnosis": {
+    "starvation_log": "predation-trace.log",
+    "starvation_result": "Sem ração, as duas aves morreram de fome nos seis braços; não era um contraste válido de porta.",
+    "equal_budget": {
+      "hens": 2,
+      "feed_kg": 100,
+      "start_money": 500,
+      "expenses": 276,
+      "rewards_final": 60,
+      "money_final": 284
+    },
+    "natural_opportunities_log": "fox-opportunities.log",
+    "natural_opportunities": [
+      {
+        "seed": 4801,
+        "days": 260,
+        "hens_selected": 6,
+        "natural_hen_losses": 0,
+        "fox_present_days_with_hens": 119,
+        "ready_days": 108,
+        "hen_attempts": [
+          {
+            "away": false,
+            "chance": 0.1015,
+            "cover": 1.0,
+            "day": 122,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 111,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.163838047819682,
+            "roll": 0.739672389812768,
+            "shortfall": 0.000622594264576976
+          },
+          {
+            "away": false,
+            "chance": 0.1495443759459,
+            "cover": 0.745122674027057,
+            "day": 199,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 112,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.0921124709653967,
+            "roll": 0.317083491012454,
+            "shortfall": 0.0232819350373499
+          },
+          {
+            "away": false,
+            "chance": 0.18464046593859,
+            "cover": 0.55893652021968,
+            "day": 260,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 111,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.224015174687994,
+            "roll": 0.987014883430675,
+            "shortfall": 0.0126171811539409
+          },
+          {
+            "away": false,
+            "chance": 0.191748933553089,
+            "cover": 0.521225816694488,
+            "day": 299,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 112,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.352014648213677,
+            "roll": 0.358099383069202,
+            "shortfall": 0.0222512595149957
+          },
+          {
+            "away": false,
+            "chance": 0.197613029132435,
+            "cover": 0.490116556326604,
+            "day": 328,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 111,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.366040134256062,
+            "roll": 0.232578069670126,
+            "shortfall": 0.0171928468586433
+          },
+          {
+            "away": false,
+            "chance": 0.207684241576455,
+            "cover": 0.43668837359971,
+            "day": 355,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 112,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.0946759575187637,
+            "roll": 0.214630393311381,
+            "shortfall": 0.0191422402329971
+          }
+        ]
+      },
+      {
+        "seed": 17,
+        "days": 260,
+        "hens_selected": 3,
+        "natural_hen_losses": 0,
+        "fox_present_days_with_hens": 115,
+        "ready_days": 75,
+        "hen_attempts": [
+          {
+            "away": false,
+            "chance": 0.134812411422112,
+            "cover": 0.823276331978185,
+            "day": 162,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 112,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.111065753830512,
+            "roll": 0.507962332339957,
+            "shortfall": 0.0291530362080332
+          },
+          {
+            "away": false,
+            "chance": 0.195115345651244,
+            "cover": 0.503366866571649,
+            "day": 268,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 112,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.330252773896933,
+            "roll": 0.913565549999475,
+            "shortfall": 0.00564049570660558
+          },
+          {
+            "away": false,
+            "chance": 0.208714245395189,
+            "cover": 0.431224162359743,
+            "day": 343,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 112,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.247194118697985,
+            "roll": 0.280966562684625,
+            "shortfall": 0.0236134484724794
+          }
+        ]
+      },
+      {
+        "seed": 903,
+        "days": 260,
+        "hens_selected": 2,
+        "natural_hen_losses": 0,
+        "fox_present_days_with_hens": 123,
+        "ready_days": 96,
+        "hen_attempts": [
+          {
+            "away": false,
+            "chance": 0.150846943538378,
+            "cover": 0.738291511536404,
+            "day": 101,
+            "exposed": 2,
+            "hunger": 0.000190901260269771,
+            "id": 112,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.278990805924139,
+            "roll": 0.521863524103537,
+            "shortfall": 0.0301918128382612
+          },
+          {
+            "away": false,
+            "chance": 0.148023889219059,
+            "cover": 0.753188916609767,
+            "day": 158,
+            "exposed": 2,
+            "hunger": 0.0,
+            "id": 111,
+            "kind": "hen",
+            "owned": 2,
+            "reserve": 0.0949124163252898,
+            "roll": 0.957023384515196,
+            "shortfall": 0.0138618453797782
+          }
+        ]
+      }
+    ],
+    "natural_result": "11 tentativas espontâneas contra galinhas; os 11 sorteios excederam a chance. Zero perdas naturais nas três sementes.",
+    "causal_result": {
+      "closed_effective_attempts": 0,
+      "closed_losses": 0,
+      "closed_state_unchanged": true,
+      "day": 360,
+      "explicit_requests": 9,
+      "hen_id": 111,
+      "hen_position": [
+        1232.90954589844,
+        310.189453125
+      ],
+      "limit": "Tentativas provocadas no modelo; não mede frequência espontânea nem percurso físico da raposa.",
+      "minute": 390.0,
+      "open_effective_attempts": 9,
+      "open_losses": 1,
+      "totals_after": {
+        "C": 3.78892096815776,
+        "N": 1.26884879288441
+      },
+      "totals_before": {
+        "C": 3.78892096815776,
+        "N": 1.26884879288441
+      }
+    },
+    "causal_limit": "Solicitações explícitas testam a consequência de um ataque. Não comprovam frequência natural de mortes nem percurso físico da raposa."
+  },
+  "limits": [
+    "As fases initial e canonical_fixtures usam o mesmo modelo PF38 inicial. Não são execução integral da base cd21.",
+    "timed_model inclui correções de ingestão feitas por outra frente e a compra igual de ração no teste de proteção. Não atribuir a melhora de 28 para 399 ovos apenas ao ajuste da fixture.",
+    "campaign-final.log é um ensaio intermediário do modelo final, ainda com a expectativa antiga de morte espontânea. O positivo conclusivo da campanha é campaign-challenge.log.",
+    "As falhas históricas reproduzidas são diagnósticos preservados, não falhas adicionais pendentes no código final.",
+    "Execuções headless com recursos/imports existentes e XDG isolado; não são capturas renderizadas, playtest humano ou teste físico Android.",
+    "Estes resultados locais não equivalem a aprovação dos runs de CI em andamento."
+  ],
+  "artifacts": [
+    {
+      "path": "after-manifest.json",
+      "bytes": 2355,
+      "sha256": "19133120744204d2c317451ca892dc2fc2cb078ac3b86b2c8ed5c8c839207dc5"
+    },
+    {
+      "path": "baseline-manifest.json",
+      "bytes": 14588,
+      "sha256": "9caa5be2e4068b035459c6859672cd82cb89ce3b72cad277bc3bd2ed06a74f27"
+    },
+    {
+      "path": "campaign-after.log",
+      "bytes": 567,
+      "sha256": "ad255c5c26059c5aa23273e460a5a228ee939bb4a23f97776df28356f9d9a520"
+    },
+    {
+      "path": "campaign-before.log",
+      "bytes": 920,
+      "sha256": "4f6e6dda4653eee910980e90ccea83ec5ce5d5a65bbb42f1c734184915863888"
+    },
+    {
+      "path": "campaign-challenge-command.json",
+      "bytes": 736,
+      "sha256": "123fe0eff2a3d21d98608bb85b38368561f45d00dd149780058e536044882337"
+    },
+    {
+      "path": "campaign-challenge.log",
+      "bytes": 1578,
+      "sha256": "4108090f28ea89e3eb18b3aeab0a1736df3442ef52db8025a1ff89125bcfaed0"
+    },
+    {
+      "path": "campaign-final.log",
+      "bytes": 1428,
+      "sha256": "e9b996eaf1f806942d992d4b4e7db65ad91dadb59cf7626962e243c2ab24c905"
+    },
+    {
+      "path": "chocar-after.log",
+      "bytes": 274,
+      "sha256": "30a624e9a0b3d483a893c4b30c0d223dbe6848194361ecba75b58168311abec9"
+    },
+    {
+      "path": "chocar-before.log",
+      "bytes": 644,
+      "sha256": "579cf82bc899e9ef0db78c3915c7482cdcfe53f2e175129ba03588e13f2fb1f3"
+    },
+    {
+      "path": "chocar-final.log",
+      "bytes": 274,
+      "sha256": "30a624e9a0b3d483a893c4b30c0d223dbe6848194361ecba75b58168311abec9"
+    },
+    {
+      "path": "final-manifest.json",
+      "bytes": 14864,
+      "sha256": "beeb1ed07de8ecaf1c369e11208d1b61b9dbd4af9b1dd86037cc84d4c31e83b5"
+    },
+    {
+      "path": "fox-opportunities-command.json",
+      "bytes": 853,
+      "sha256": "97edb3db8a5166a9517c60e2f869bb6db4b4730a97f5d6698674c1ff4e35cd5b"
+    },
+    {
+      "path": "fox-opportunities.log",
+      "bytes": 18274,
+      "sha256": "f87581992ff5c116c8bc997608f92121473070084789f8617aaeab2dda405ffa"
+    },
+    {
+      "path": "longa-after.log",
+      "bytes": 602,
+      "sha256": "538c314dcbc7a941ab6d99148cef8f350c8826e21b21af9284d3f14a23dada52"
+    },
+    {
+      "path": "longa-before.log",
+      "bytes": 603,
+      "sha256": "f73c683039f53bb12dfe902751116d765bc02c11a701fd85ec9ec99d672501d2"
+    },
+    {
+      "path": "longa-final.log",
+      "bytes": 256,
+      "sha256": "1519284858943c1d05c6249316703fca404309b7e384dd5198a5766372ee621d"
+    },
+    {
+      "path": "longa-trace.log",
+      "bytes": 19096,
+      "sha256": "81429bc146e176066756d50a0c08aabf2f0491a00d166441db686453876f8638"
+    },
+    {
+      "path": "predation-trace.log",
+      "bytes": 4111,
+      "sha256": "327d7106537d380df3c97c9c2139613f966a7019f9ae2f63f94bb1f6e473401e"
+    },
+    {
+      "path": "probes/fox-instrumentation.patch",
+      "bytes": 2233,
+      "sha256": "3ed44ad5c9022dcf994482da8516ad8412836347525803c1cd2c6437356801ca"
+    },
+    {
+      "path": "probes/fox_opportunities.gd",
+      "bytes": 3325,
+      "sha256": "2596e6261632fd821bb9097729d1e6192a23e970af3edc09b79d68c4fbdabc85"
+    },
+    {
+      "path": "probes/longa_state.gd",
+      "bytes": 2920,
+      "sha256": "11e246e8659283ef4932a5468dd9adf097154c6c7ab7ee1425187d4382f2def4"
+    },
+    {
+      "path": "probes/predation_causes.gd",
+      "bytes": 3335,
+      "sha256": "1de197cabf5d3a99624271c41bdfd21bfea7eeaf4141f80cf1075b48de230977"
+    }
+  ],
+  "no_art_generated": true,
+  "no_free_feed_granted": true,
+  "diagnostic_probes": [
+    {
+      "name": "longa-state",
+      "log": "longa-trace.log",
+      "script": "probes/longa_state.gd",
+      "snapshot": "canonical_fixtures",
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/longa-probe-user",
+      "engine": "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "argv_complete_recorded": false,
+      "limit": "Estado após etapas de manejo; não mede ingestão no exato instante de postura."
+    },
+    {
+      "name": "predation-causes",
+      "log": "predation-trace.log",
+      "script": "probes/predation_causes.gd",
+      "snapshot": "canonical_fixtures",
+      "argv": [
+        "timeout",
+        "60s",
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--path",
+        "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/after-project",
+        "-s",
+        "res://scripts/tests/pf38_predation_probe.gd"
+      ],
+      "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/legacy-fixtures/predation-probe-user",
+      "exit_code": 0,
+      "elapsed_seconds": 5.561,
+      "limit": "Observa causas de morte até 60 dias; não altera alimento ou posições."
+    },
+    {
+      "name": "fox-opportunities",
+      "log": "fox-opportunities.log",
+      "script": "probes/fox_opportunities.gd",
+      "model_instrumentation": "probes/fox-instrumentation.patch",
+      "command_manifest": "fox-opportunities-command.json",
+      "snapshot": "timed_model",
+      "exit_code": 0,
+      "limit": "Instrumentação de leitura das decisões, com totais C/N verificados."
+    }
+  ]
+}

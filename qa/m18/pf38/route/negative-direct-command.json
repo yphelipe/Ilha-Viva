@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+    "--script",
+    "res://scripts/tests/animal_route_tests.gd",
+    "--",
+    "--negative-direct"
+  ],
+  "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf38/route/contact-probe/negative-direct-user",
+  "exit_code": 1,
+  "seconds": 0.8051654880000569
+}

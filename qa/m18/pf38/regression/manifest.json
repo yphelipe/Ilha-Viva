@@ -1,0 +1,105 @@
+{
+  "path_base": "repository root",
+  "preservation": "Original logs/commands/reports are byte-identical; their absolute scratch paths are historical provenance. Use entries.path for persisted files. No XDG data included.",
+  "original_workspace_root": "/workspace/scratch/7630c5cc7a67",
+  "metadata": {
+    "passed": 4,
+    "failed_assertion_suites": 0,
+    "inconclusive": 1,
+    "M04_local_timeout_seconds": 180,
+    "M04_final_CI_gate_required": true,
+    "applies_to": "source hashes in source-before.json; before assigned daily-loop correction"
+  },
+  "files": [
+    {
+      "path": "qa/m18/pf38/regression/resultado.json",
+      "sha256": "3f739980353b342f9d657e6b16aaea184d36f28aff0bd29c1c85015f416ba007",
+      "bytes": 7362,
+      "source_workspace_relative": "qa-pf38/regression-audit/resultado.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/source-before.json",
+      "sha256": "8227d556207f2fb2901827f21658768244c01a1b907332a1505dfc3dde19fbe9",
+      "bytes": 613,
+      "source_workspace_relative": "qa-pf38/regression-audit/source-before.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/run_tests.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+      "bytes": 73,
+      "source_workspace_relative": "qa-pf38/regression-audit/run_tests.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/run_tests-execution.json",
+      "sha256": "4f8d0c6c04721ac0f0074301d539c29905cfd6841b861118df3fc5eba8210866",
+      "bytes": 802,
+      "source_workspace_relative": "qa-pf38/regression-audit/run_tests-execution.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/pecuaria_tests.log",
+      "sha256": "54088a60b572edd64efb1140b4109cc4018515b85fd8c3abfcff58c46572cbfb",
+      "bytes": 307,
+      "source_workspace_relative": "qa-pf38/regression-audit/pecuaria_tests.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/pecuaria_tests-execution.json",
+      "sha256": "c2df07a20022d6c638e6bfa9298aa6ae51ff20718d78a7d49a1c4bdffec34bfb",
+      "bytes": 823,
+      "source_workspace_relative": "qa-pf38/regression-audit/pecuaria_tests-execution.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/gait_tests.log",
+      "sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6",
+      "bytes": 6823,
+      "source_workspace_relative": "qa-pf38/regression-audit/gait_tests.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/gait_tests-execution.json",
+      "sha256": "030e03ab743e9e38fdf0a843da5d32ce404a68616dda16a681de2327ad4702a4",
+      "bytes": 804,
+      "source_workspace_relative": "qa-pf38/regression-audit/gait_tests-execution.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/ia_tests.log",
+      "sha256": "d0d336fd3b3998a01a1ea2f194e32fa0aa7fd50d1d7a1374b8e3e0a010e24c5c",
+      "bytes": 172,
+      "source_workspace_relative": "qa-pf38/regression-audit/ia_tests.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/ia_tests-execution.json",
+      "sha256": "b3066baffeee91efbe9752794766be7a37e99ebc656e4ccaba2664b3aa0b05a7",
+      "bytes": 793,
+      "source_workspace_relative": "qa-pf38/regression-audit/ia_tests-execution.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/reimplantacao_tests.log",
+      "sha256": "6b6e878fb34b3c3a7424116dfbecb91c0591b1c72667c178804db73f0e2fc068",
+      "bytes": 125,
+      "source_workspace_relative": "qa-pf38/regression-audit/reimplantacao_tests.log",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/reimplantacao_tests-execution.json",
+      "sha256": "c8bc59e8f885eae45428e2f93187f4d204f8911782a53b13314da8a6541db17b",
+      "bytes": 848,
+      "source_workspace_relative": "qa-pf38/regression-audit/reimplantacao_tests-execution.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "qa/m18/pf38/regression/README.md",
+      "sha256": "60f26833deeacf42a055cd0f0f0e6c946a3c0b38b7ec261d2e98d39af9493d97",
+      "bytes": 1609,
+      "copy": "new concise evidence index"
+    }
+  ]
+}

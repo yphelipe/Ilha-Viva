@@ -1,6 +1,23 @@
 # Registro de decisões
 
-> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Requisitos, testes e limites em [[checkpoints/CP-2026-12-06-PF38]].
+
+## Decisões PF-38 | 06/12/2026
+
+| ID | Motivo e decisão implementada | Efeito e estado |
+|---|---|---|
+| PF-38.1/2/3/4 | Cocho, abrigo e lacres não formavam um percurso acessível. Reutilizar geometria canônica e cocho existente; conceder acesso específico ao galinheiro, com rotas varridas e nascimento seguro somente para novas entregas. | Alimentação/abrigo dependem da posição; paredes, porta e saves existentes permanecem respeitados. Testes direcionados de modelo e cena registrados. |
+| PF-38.5/6 | A virada acrescentava alimentação sem tempo, e a saciedade interrompia refeições. Debitar minutos e estoque e completar o alvo nutricional já existente. | C/N, determinismo e produção prolongada verificados sem alterar preços ou probabilidades de postura/predação. |
+| PF-37.V5 | Dinheiro e alertas sobrepunham a informação rural. Medir texto e organizar blocos do HUD verticalmente. | 314/0 no teste local, incluindo fonte, margens e duas larguras; avaliação humana permanece aberta. |
+
+<!-- PF38_CI_FECHADO -->
+CI nativo [47610398565](https://github.com/yphelipe/Ilha-Viva/actions/runs/47610398565) **aprovado para `23f6ac57`** em 06/12/2026 às 02h16, horário de Brasília. APK ARM64, projeto editável, hashes e manifesto exportado em `userLandscape` (11) foram conferidos. O manejo renderizado passou com 37/0 e seis capturas em cada largura, 640×360 e 780×360. O fechamento e os limites dos logs estão em [[checkpoints/CP-2026-12-06-PF38]]. O diagnóstico da fonte `a6fc4406` e a primeira falha da comparação temporal permanecem preservados no histórico.
+
+**PF-38.L1 fica aberta:** definir conjuntamente relógio, corpos e animações em 1× versus 10×/60× antes de afirmar equivalência. Herói/câmera dirigidos não provam playtest livre; arte, S23 e demais gates históricos continuam abertos. IV-21 permanece **Não verificado**, sem elevar notas. Nenhuma arte nova ou despesa PixelLab foi autorizada por essas decisões.
+
+## Histórico preservado até PF-37
+
+> **Leitura histórica: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
