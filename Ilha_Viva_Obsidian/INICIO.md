@@ -5,9 +5,9 @@ versao: "CP-2026-12-05-PF36"
 
 ## Retomada vigente | PF-36, 05/12/2026
 
-Começar por [[docs/checkpoints/CP-2026-12-05-PF36]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Branch ativa `claude/chatgpt-m18-continuidade`; gameplay `fe0e41b`, complemento de captura `7b6005b`. Compras, reserva de carga, chegada na primeira virada, retirada parcial, interface e encomendas receberam correções verificadas. O snapshot contém resultados locais, CI, APK associado e limites de validação.
+Começar por [[docs/checkpoints/CP-2026-12-05-PF36]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Branch ativa `claude/chatgpt-m18-continuidade`, fonte tecnicamente validada `93baa61f`. Integrado `47589050259` e diagnóstico estrito `47589050280` passaram; pedidos 98/0, UI 42/0, áudio 9/0 e fluxo sem erros de limpeza. APK/projeto e hashes conferidos; dez capturas finais confirmam V1/V2. O snapshot preserva a falha intermediária `54f16db` e identifica os artefatos atuais. Próximo: V3/V4 e primeiro dia completo, mantendo S23 e aprovação humana pendentes.
 
-Godot 4.6.3 é a engine principal. Campo 20, Madagascar e as decisões de plataforma superadas abaixo são registros históricos. Não reiniciar o projeto. S23 e revisão humana continuam pendentes; nenhum crédito PixelLab foi consumido na PF-36.
+Godot 4.6.3 é a engine principal e Campo 20 continua o oráculo. Madagascar e as decisões de plataforma superadas abaixo são registros históricos. Não reiniciar o projeto. S23 e revisão humana continuam pendentes; nenhum crédito PixelLab foi consumido na PF-36.
 
 ## Índice e registros históricos
 

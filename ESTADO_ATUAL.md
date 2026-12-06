@@ -2,9 +2,9 @@
 
 ## Vigência PF-36 | 05/12/2026
 
-Retomar `claude/chatgpt-m18-continuidade`: gameplay publicado em `fe0e41beae00e64145f800843eb50c37306db1c2`, enquadramento adicional de QA em `7b6005b00a289a316f87a09911d85f761bbb1bdd`. Godot 4.6.3 permanece principal; Campo 20 é oráculo. PF-36 corrige reserva de compras, prazo de entrega, retirada parcial e cotação das encomendas; 98 verificações de modelo e 38 de UI passaram localmente, além da regressão M04.
+Retomar `claude/chatgpt-m18-continuidade`, fonte tecnicamente validada `93baa61f3fd64f977703b0e19ffb926edaafc70a`. Godot 4.6.3 permanece principal; Campo 20 é oráculo. PF-36 corrige reserva de compras, prazo de entrega, retirada parcial, cotação das encomendas e encerramento do áudio. CI integrado `47589050259` e diagnóstico `47589050280` concluídos com sucesso: pedidos 98/0, UI 42/0, áudio 9/0, regressão M04 e fluxo sem erros de limpeza.
 
-O estado atualizado de CI, APK, capturas, testes e pendências está em [CP-2026-12-05-PF36](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-05-PF36.md). PF-33/34/35 tiveram CI confirmado. Sem teste físico no S23 ou aprovação artística nova; zero consumo PixelLab nesta rodada. Conferir HEAD remoto antes de continuar e preservar o trabalho do Claude.
+APK ARM64, projeto e hashes conferidos, dez capturas finais e provas estão em [CP-2026-12-05-PF36](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-05-PF36.md). V1/V2 confirmadas tecnicamente nas duas larguras; paisagem conferida no manifesto do APK. O gate PF-36.12 e a falha intermediária de `54f16db` ficam preservados. Próximo: PF-36.9/10 e primeiro dia completo. S23, áudio físico e aprovação humana seguem pendentes; zero consumo PixelLab nesta rodada. Preservar o trabalho do Claude.
 
 ## Registros históricos preservados
 

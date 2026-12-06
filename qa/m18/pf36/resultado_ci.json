@@ -1,0 +1,507 @@
+{
+  "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a",
+  "release": {
+    "url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-93baa61f",
+    "tag": "godot-m05-93baa61f",
+    "target_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a",
+    "prerelease": true
+  },
+  "ci": {
+    "run_id": 47589050259,
+    "job_id": 145890848108,
+    "url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47589050259",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Preparar arte e mapa original",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Godot oficial com SHA256 fixado",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Importar projeto e smoke test headless",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Capturas reais Godot via Xvfb",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Video real (Movie Maker) da cena",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Empacotar projeto editavel",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Publicar projeto editavel validado",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Run actions/setup-java@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Run android-actions/setup-android@v3",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Templates oficiais e SDK Android",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Exportar APK de teste arm64",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Publicar projeto e APK de desenvolvimento",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Preservar diagnostico quando o gate reprovar",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/setup-java@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 34
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 35
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 36
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 37
+      }
+    ]
+  },
+  "apk": {
+    "url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-93baa61f/Ilha_Viva_M05.apk",
+    "name": "Ilha_Viva_M05.apk",
+    "bytes": 75928271,
+    "sha256": "56663bf1693d8a5d01ef6134c39d9d82d7054c826f5bb6a2cedbd30318f019eb",
+    "release_asset_id": 838910385,
+    "downloaded_and_sha256_verified": true,
+    "abi": "arm64-v8a",
+    "data_json_count": 20,
+    "physical_install_tested": false,
+    "landscape_manifest_ci_gate": "success",
+    "screen_orientation_from_downloaded_apk": 11,
+    "screen_orientation_name": "userLandscape",
+    "manifest_verification": "apk_manifest_verification.json"
+  },
+  "editable_project": {
+    "url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-93baa61f/Ilha_Viva_Godot_M05.zip",
+    "bytes": 24107582,
+    "sha256": "483891e08634c6e5464f2be49d6c87567d4e7390999a284e47a2b0a604ea90cb",
+    "downloaded_and_sha256_verified": true,
+    "notes": "Editable source ZIP excludes generated godot/data and .godot imports; follow REBUILD_GODOT.md and the existing build pipeline."
+  },
+  "artifacts": [
+    {
+      "id": 15962621515,
+      "name": "Ilha-Viva-Godot-M05-projeto",
+      "bytes": 40659295,
+      "sha256": "aff1410a22aa4a5a97ce76e8f239298794fdb4e555e258eb4cdfc147dc030544",
+      "created_at_utc": "2026-12-06T00:58:38Z",
+      "expires_at_utc": "2027-03-06T00:40:51Z",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a",
+      "downloaded_and_sha256_verified": true
+    },
+    {
+      "id": 15962159052,
+      "name": "Ilha-Viva-Godot-M05-APK",
+      "bytes": 70016883,
+      "sha256": "50fd0120d624aff2f4116048f37352ede77da88dd0e0ccea572540769d10330c",
+      "created_at_utc": "2026-12-06T00:59:57Z",
+      "expires_at_utc": "2027-03-06T00:40:51Z",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a",
+      "downloaded_and_sha256_verified": true
+    }
+  ],
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "gameplay_commit": "fe0e41beae00e64145f800843eb50c37306db1c2",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "promotion_status": "current_test_build; integrated_and_diagnostic_CI_success; artifact_hashes_verified; technical_capture_review_complete",
+  "tests": {
+    "orders": {
+      "checks": 98,
+      "failures": 0,
+      "marker": "PF36_PEDIDOS_OK"
+    },
+    "orders_ui": {
+      "checks": 42,
+      "failures": 0,
+      "marker": "PF36_PEDIDOS_UI_OK"
+    },
+    "audio_cleanup": {
+      "checks": 9,
+      "failures": 0,
+      "observed_playbacks": 15,
+      "playbacks_alive_after_shutdown": 0,
+      "shared_streams_alive": 1,
+      "marker": "PF36_AUDIO_CLEANUP_OK"
+    },
+    "resident_orders": {
+      "failures": 0,
+      "marker": "M11_ENCOMENDAS_OK"
+    },
+    "regression": {
+      "marker": "M04_TESTS_OK",
+      "failures": 0
+    },
+    "negative_tests": "See resultado_local.json, pedidos-ui-v1v2-negative.log and audio_cleanup_result.json; failed assertions do not represent independent bug counts."
+  },
+  "flow": {
+    "marker": "M08_FLUXO_OK",
+    "strict_gate": "success",
+    "script_error_lines": [],
+    "resource_cleanup_error_lines": [],
+    "full_log_bytes": 864434,
+    "full_log_sha256": "d43fc2ee9d08d2afff3638db144227607f7a1849bf6c101201cf1e41ecd7ab6d",
+    "full_log_gzip": "ci/fluxo-93baa61f.log.gz",
+    "excerpt": "ci/fluxo-93baa61f-excerpt.log"
+  },
+  "diagnostic": {
+    "run_id": 47589050280,
+    "conclusion": "success",
+    "variants_passed": 4,
+    "resource_cleanup_error_lines": [],
+    "evidence": "resource_cleanup_diagnostic.json"
+  },
+  "captures": {
+    "count": 10,
+    "resolutions": [
+      [
+        640,
+        360
+      ],
+      [
+        780,
+        360
+      ]
+    ],
+    "mode": "Godot rendered scene under Linux Xvfb, OpenGL compatibility, audio Dummy",
+    "harness": "godot/scripts/qa_pedidos.gd",
+    "fixture_notes": "Purchases, first midnight delivery and gate pickup use game actions/models. Inventory fill and Helena order are controlled fixtures; no save written; not a free human play session.",
+    "confirmed_values": {
+      "delivery_day": 101,
+      "in_transit_kg": 30,
+      "arrived_in_box_kg": 30,
+      "pickup_kg": 2,
+      "remaining_kg": 28,
+      "inventory_full_kg": 150,
+      "helena_relationship": 6,
+      "cheese_quantity": 2,
+      "quote_coins": 34,
+      "missing_cheese_quantity": 2
+    },
+    "visual_inspection": "Root and independent assistant reviewer inspected all ten actual PNGs. V1 and V2 verified in both resolutions; Helena quote of 34 coins, missing 2 cheese and disabled delivery visible. Scope is technical screenshot inspection, not human art approval or physical touch testing.",
+    "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a",
+    "scroll_note": "The extra guidance places the second product quantity below the initial visible area in captures 03/04; normal scrolling is required. No new visual block was found in this inspection."
+  },
+  "visual_findings": [
+    {
+      "id": "PF36.V1",
+      "checkpoint_id": "PF-36.7",
+      "state": "fixed_and_technically_verified",
+      "finding": "Gate pickup guidance appears fully before the box product list in capture 03 at widths 640/780.",
+      "before_evidence": "antes-7b6005b",
+      "after_evidence": "ci/capturas"
+    },
+    {
+      "id": "PF36.V2",
+      "checkpoint_id": "PF-36.8",
+      "state": "fixed_and_technically_verified",
+      "finding": "Full-storage capture 04 shows Entrega aguardando espaço and instruction to use/sell items before returning to the gate; 150/150 kg, 28 kg in the box, 0 kg free.",
+      "before_evidence": "antes-7b6005b",
+      "after_evidence": "ci/capturas"
+    },
+    {
+      "id": "PF36.V3",
+      "state": "open",
+      "finding": "World controls remain visually exposed beside the centered modal at width 780, without visually communicating their modal block.",
+      "next_action": "Review modal feedback and real touch behavior in the first-day flow."
+    },
+    {
+      "id": "PF36.V4",
+      "state": "open",
+      "finding": "Dairy cow row uses the shared poultry icon in the current shop icon mapping.",
+      "next_action": "Review existing approved icon assets and use a semantically suitable existing asset without producing art."
+    }
+  ],
+  "superseded_runs": [
+    {
+      "source_commit": "fe0e41beae00e64145f800843eb50c37306db1c2",
+      "run_id": 47583866601,
+      "reported_conclusion": "success",
+      "qualification": "Old log guard did not reject resource retention after the flow marker."
+    },
+    {
+      "source_commit": "7b6005b00a289a316f87a09911d85f761bbb1bdd",
+      "run_id": 47584218143,
+      "reported_conclusion": "success",
+      "qualification": "Old log guard did not reject resource retention; build precedes V1/V2 and the audio shutdown fix.",
+      "apk": {
+        "url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-7b6005b0/Ilha_Viva_M05.apk",
+        "name": "Ilha_Viva_M05.apk",
+        "bytes": 75919894,
+        "sha256": "58c850476c956b4b4a8c4a62606fc175cadf32b9a44577ef1b052fc8cefd169d",
+        "downloaded_and_sha256_verified": true,
+        "abi": "arm64-v8a",
+        "data_json_count": 20,
+        "physical_install_tested": false,
+        "screen_orientation_from_ci_manifest": 11
+      },
+      "project_artifact": {
+        "id": 15960221059,
+        "name": "Ilha-Viva-Godot-M05-projeto",
+        "bytes": 40494208,
+        "sha256": "ed4726a06eed285c84c3fe88b2cc276da5792be05ec1d0013b82abe5383ade7c",
+        "created_at_utc": "2026-12-06T00:01:25Z",
+        "expires_at_utc": "2027-03-05T23:46:38Z",
+        "source_commit": "7b6005b00a289a316f87a09911d85f761bbb1bdd",
+        "downloaded_and_sha256_verified": true
+      },
+      "preserved_before_captures": "antes-7b6005b/fonte.json"
+    },
+    {
+      "source_commit": "54f16dbf06ef0393df74643f209ab07f3c0bd5d1",
+      "run_id": 47586883049,
+      "reported_conclusion": "failure",
+      "qualification": "Strict gate blocked the flow after six retained audio resources with explicit Dummy. No APK was published from this source.",
+      "apk_produced": false
+    }
+  ],
+  "physical_s23_test": false,
+  "human_art_approval": false,
+  "full_free_playtest": false,
+  "pixellab_credits_spent": 0,
+  "save_schema": 3,
+  "known_limits": [
+    "World controls remain visually exposed alongside the modal at780; the tested modal input block is preserved.",
+    "Dairy cow uses the shared poultry icon; existing art mapping refinement remains open.",
+    "Earlier occlusion fixture cleanup warning and cardinal gait exception remain separate recorded issues.",
+    "Harvest/collection can fill capacity after a purchase reservation; partial pickup preserves the remainder.",
+    "Products waiting in the gate box do not age under the existing model."
+  ],
+  "log_access": {
+    "full_combined_job_log": "GitHub endpoint returned Transport closed twice; no claim of full combined-job-log inspection.",
+    "verified_directly": "Completed job/step metadata and downloaded workflow artifacts, including full rendered flow, dedicated tests, capture logs and images."
+  },
+  "evidence_files": {
+    "ci/audio_cleanup.log": {
+      "bytes": 235,
+      "sha256": "e1ff653d3fcfee31745d49ad32ce34eb5bcb05f2a55f1946166070310a6aa072",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-640x360/pf36_01_loja_reserva.png": {
+      "bytes": 93143,
+      "sha256": "56bad2ed0ac0a5e1357cb9e4f2d37751db0cfeab845c0788828a16acb3d6f90b",
+      "width": 640,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-640x360/pf36_02_pedidos.png": {
+      "bytes": 95805,
+      "sha256": "16be219235e289a222f1c79c4bb0c637a8c8657d37c4795262ed08caca16f6a3",
+      "width": 640,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-640x360/pf36_03_caixa.png": {
+      "bytes": 87659,
+      "sha256": "d446e77fcf46c3babfc9b927ad3feb41f32743985bf19d69e8d8c0a607a0281a",
+      "width": 640,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-640x360/pf36_04_retirada_parcial.png": {
+      "bytes": 91717,
+      "sha256": "50328b3d629ace29c5eaa7884baa91ca75a435349cd8c193e6ddbd51ede4cfcb",
+      "width": 640,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-640x360/pf36_05_encomendas.png": {
+      "bytes": 99719,
+      "sha256": "755789bc923153b2e77074aac835464f14537de79cabef7f84e4a475c714fb41",
+      "width": 640,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-780x360/pf36_01_loja_reserva.png": {
+      "bytes": 201065,
+      "sha256": "971f106e900999e4904a876c1722d7a5d087c7d8b2934c661c8219e8432bd4e3",
+      "width": 780,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-780x360/pf36_02_pedidos.png": {
+      "bytes": 207816,
+      "sha256": "aa62d3974ed24bd8e842c6de911e764c28433125b8839cca16c07a6bf6b1de82",
+      "width": 780,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-780x360/pf36_03_caixa.png": {
+      "bytes": 200907,
+      "sha256": "d25b1a1d939afa744db946a8a7fded9af6d09071eebe6989871fd8fc99aac403",
+      "width": 780,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-780x360/pf36_04_retirada_parcial.png": {
+      "bytes": 203575,
+      "sha256": "40f4566852982a695426ba9fe831ae747eb40c42b9abb30361aa066eacfe9bd9",
+      "width": 780,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/capturas/pf36-780x360/pf36_05_encomendas.png": {
+      "bytes": 210198,
+      "sha256": "1ed14523ae2b2ee10c4c2fab16661aa56772d2c970f1974b253cd1f34ac9c6c3",
+      "width": 780,
+      "height": 360,
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/ci-7b6005b-excerpt.log": {
+      "bytes": 1745,
+      "sha256": "f4523c3d4128ee1fb7fafdf52af2307df7bf23283e48c5f3ae365e59b1827de2",
+      "source_commit": "7b6005b00a289a316f87a09911d85f761bbb1bdd"
+    },
+    "ci/encomendas.log": {
+      "bytes": 154,
+      "sha256": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/flow-failed-54f16db-excerpt.log": {
+      "bytes": 965,
+      "sha256": "7b1fd5f2d999d963d3da301b8869ee2b92df21832271cca0554d2530aac2187a",
+      "source_commit": "54f16dbf06ef0393df74643f209ab07f3c0bd5d1"
+    },
+    "ci/fluxo-93baa61f-excerpt.log": {
+      "bytes": 359,
+      "sha256": "91cb97d5082498f4e02f04c0223cc9c9edf41081f0cce651e02bdd033a37972a",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/fluxo-93baa61f.log.gz": {
+      "bytes": 135763,
+      "sha256": "2f48d19ab367b26c79eb70e3da10383859c7fcaec70d50ed37df2f56b8cb9b5d",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/pedidos-capture-640x360.log": {
+      "bytes": 1467,
+      "sha256": "df09740a19ce1ce554f955dd7f811b58237fa4b485cb8ff4c53572c8d5331e13",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/pedidos-capture-780x360.log": {
+      "bytes": 1467,
+      "sha256": "fc5dceac0e578241d777f4ddbd297d60491c0a102e987897134c1b3e3f4ca899",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/pedidos.log": {
+      "bytes": 194,
+      "sha256": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/pedidos_ui.log": {
+      "bytes": 135,
+      "sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/resource-cleanup-excerpts.log": {
+      "bytes": 6141,
+      "sha256": "f0243f3a4fd139a0a5e46072ed1774c346de6f3058ec1fc011e6315bc857ccf0",
+      "source_commit": "54f16dbf06ef0393df74643f209ab07f3c0bd5d1"
+    },
+    "ci/resource-cleanup-fixed-93baa61f-excerpts.log": {
+      "bytes": 2553,
+      "sha256": "18fffb7a74188bf2cf2d09b82dc94ab5c9dbcbb2cb56167d00bb0c9f259e7657",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    },
+    "ci/tests.log": {
+      "bytes": 4475,
+      "sha256": "aebf5176f6c7d5ec509092aa4fcb30c95319458e0037169d8bcf0d07ed096e47",
+      "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
+    }
+  },
+  "independent_evidence_review": {
+    "result": "passed; no inconsistencies found",
+    "scope": "Source/run/asset associations; 23 evidence-file hashes; ten final captures; four earlier captures; APK/manifest/ZIP sizes and hashes; gzip flow; six local audio logs; eight diagnostic variant logs; historical failed flow.",
+    "review_method": "Read-only verification of downloaded files and preserved logs, without rerunning game tests or claiming full combined-job-log access."
+  }
+}

@@ -6,10 +6,10 @@ Esta seção registra somente as frentes afetadas nesta rodada. O snapshot [[che
 
 | Diretriz | Evidência PF-36 | Estado técnico | Pendência |
 |---|---|---|---|
-| IV-11 vida rural | Reserva de compras, chegada no prazo, retirada parcial, cotação e vencimento de encomendas | Testado localmente no modelo e na UI | Fluxo integrado, resultado CI e playtest |
-| IV-12 experiência e IV-21 referência Stardew | Informações de estoque/entrega e callbacks verificados; retirada continua na caixa do portão | Não verificado na avaliação qualitativa | Capturas, clareza, conforto e diversão exigem avaliação |
-| IV-13 Android paisagem | Harness de captura em 640×360 e 780×360 integrado ao workflow | Implementado; evidência produzida a conferir no snapshot | S23, toque real, áudio e desempenho físico |
-| IV-14 engenharia | 98 verificações de modelo e 38 de UI verdes; negativos isolados; regressão M04 e suites direcionadas | Testado localmente | Confirmar CI/artefatos do commit associado |
+| IV-11 vida rural | Reserva de compras, chegada no prazo, retirada parcial, cotação e vencimento de encomendas | Testado localmente e no CI, no modelo e na UI | Primeiro dia completo e playtest |
+| IV-12 experiência e IV-21 referência Stardew | Informações/callbacks verificados; V1/V2 confirmadas nas dez capturas finais | Não verificado na avaliação qualitativa | V3/V4 abertas; primeiro dia completo, clareza, conforto e diversão exigem avaliação |
+| IV-13 Android paisagem | Cinco capturas em 640×360 e cinco em 780×360 de `93baa61f`; manifesto do APK com `userLandscape` | Capturas Linux/Xvfb e orientação no APK conferidas | S23, toque real, áudio e desempenho físico |
+| IV-14 engenharia | Pedidos 98/0, UI 42/0, áudio 9/0; negativos preservados; 52 guardas efetivas | Integrado `47589050259` e diagnóstico `47589050280` aprovados; APK/projeto e hashes conferidos | Preservar gates e provas; falha intermediária de `54f16db` documentada |
 | IV-17 continuidade | Datas, caixas legadas, schema 3, checkpoint e documentos preservados | Testado e documentado | Conferir HEAD remoto antes de retomar |
 | IV-05/06/07/20 arte, escala e personagens | Nenhum asset novo ou alterado, zero gasto PixelLab | N/A para alteração nesta rodada | Pendências visuais anteriores mantidas |
 

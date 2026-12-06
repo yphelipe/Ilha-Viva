@@ -1,0 +1,87 @@
+# Source: https://github.com/yphelipe/Ilha-Viva/actions/runs/47586883050
+# Selected exact output; full logs are in verified artifact 15960354323.
+# current
+# Full log SHA-256: 4b92977cd916b7fdd4bc1c038564667697bea4aeb7f2b2186062e735682c0e82
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+M08_FLUXO_OK
+
+# baseline_menu
+# Full log SHA-256: 3e2fc83aa6f08dc1b375f1ef55d5e9e49ea2ae1c3122d121e9326f0a7f4b0c93
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+M08_FLUXO_OK
+
+# current_default
+# Full log SHA-256: 0dee3b405870657745d23c7b89d66d7ce9c74c6fef23d194926a418961e08729
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:90)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+M08_FLUXO_OK
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+ERROR: 6 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackWAV:9223372570252805964 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372570236028752 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372569950816082 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372569967593300 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372569682380630 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372569397167960 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372569665603418 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372569380390748 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223373199331303933 - Reference count: 1
+Leaked instance: AudioStreamOggVorbis:9223372883298886158 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372883282108943 - Reference count: 3
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372883365995024 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372883382772241 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223373199348087178 - Reference count: 1
+Leaked instance: OggPacketSequence:9223373199247423883 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223373199264201101 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223373516487802389 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223373516538134062 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223373533365681810 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223373533315350165 - Reference count: 1
+Resource still in use: res://audio/tema_titulo.ogg::OggPacketSequence_10ph2 (OggPacketSequence)
+Resource still in use: res://audio/tema_titulo.ogg (AudioStreamOggVorbis)
+Resource still in use: res://audio/tema_vale.ogg::OggPacketSequence_0cbx8 (OggPacketSequence)
+Resource still in use: res://audio/tema_vale.ogg (AudioStreamOggVorbis)
+Resource still in use: res://audio/moeda.wav (AudioStreamWAV)
+Resource still in use: res://audio/regador_agua.wav (AudioStreamWAV)
+
+# baseline_menu_default
+# Full log SHA-256: 44d3c03d7d3ed7f881e6b646116c7a9210772df747323dd0e885a10367f97452
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:90)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+M08_FLUXO_OK
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+ERROR: 6 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackWAV:9223372570118588236 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372570101811024 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372569816598354 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372569833375572 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372569548162902 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372569262950232 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372569531385690 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223372569246173020 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223373199180308988 - Reference count: 1
+Leaked instance: AudioStreamOggVorbis:9223372883164668430 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372883147891215 - Reference count: 3
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372883231777296 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372883248554513 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223373199163537802 - Reference count: 1
+Leaked instance: OggPacketSequence:9223373199079651723 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223373199096428941 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223373516336807445 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223373516387139118 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223373532208053850 - Reference count: 1
+Leaked instance: AudioStreamWAV:9223373532157722205 - Reference count: 1
+Resource still in use: res://audio/tema_titulo.ogg::OggPacketSequence_10ph2 (OggPacketSequence)
+Resource still in use: res://audio/tema_titulo.ogg (AudioStreamOggVorbis)
+Resource still in use: res://audio/tema_vale.ogg::OggPacketSequence_0cbx8 (OggPacketSequence)
+Resource still in use: res://audio/tema_vale.ogg (AudioStreamOggVorbis)
+Resource still in use: res://audio/moeda.wav (AudioStreamWAV)
+Resource still in use: res://audio/regador_agua.wav (AudioStreamWAV)

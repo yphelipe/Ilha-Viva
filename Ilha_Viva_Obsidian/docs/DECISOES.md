@@ -175,5 +175,6 @@ Usuário definiu afastamento de animais e proteção da propriedade em vez de co
 - `due_day` representa o dia que começa na virada. Datas legadas são preservadas; a fixture de pecuária observa 20 dias completos após a chegada real.
 - Consulta de compra e cotação de encomenda compartilham as regras da transação. Mudança de preço ou de pedido durante menu aberto exige conferir a informação atual antes do novo toque.
 - Preços, envelhecimento da caixa, schema e arte foram preservados. Não promover aprovação IV-21 a partir de testes automáticos.
+- Dummy explícito permanece nos renders de CI sem dispositivo. O encerramento espera a liberação dos playbacks próprios e falha em caso de timeout, preservando streams compartilhados e o caminho normal de áudio. Integrado e diagnóstico estrito confirmados em `93baa61f`; manter guardas e provas PF-36.11/12 do snapshot.
 
 Contexto, causas e provas: [[checkpoints/CP-2026-12-05-PF36]].

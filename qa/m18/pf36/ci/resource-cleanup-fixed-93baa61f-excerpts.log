@@ -1,0 +1,35 @@
+VARIANT current; full-log SHA256 03211e9ed48ffafb6fe2c18ce214fef960c636cbefb880b4a143448e83c53cfa; bytes 864434
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+M08_FLUXO_OK
+
+VARIANT baseline_menu; full-log SHA256 a6d7f62ca2b934db75563309c7efd6429a17d50755b47a2119cbdd5bf28da7ae; bytes 863969
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+M08_FLUXO_OK
+
+VARIANT current_default; full-log SHA256 e2a0d2ee5f7ff0e005ebb135087ca80232a060082230632018dcd7aff73b6c77; bytes 865634
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+ALSA 1.2.15.3 detected.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+WARNING: All audio drivers failed, falling back to the dummy driver.
+M08_FLUXO_OK
+
+VARIANT baseline_menu_default; full-log SHA256 3f6c6eac43ce962bb0a93a51c9675c9412275b83841f01b46b76636a186e691c; bytes 865014
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+ALSA 1.2.15.3 detected.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+WARNING: All audio drivers failed, falling back to the dummy driver.
+M08_FLUXO_OK

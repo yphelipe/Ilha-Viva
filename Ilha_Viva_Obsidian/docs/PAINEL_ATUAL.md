@@ -2,9 +2,9 @@
 
 ## Vigência PF-36 | 05/12/2026
 
-[[checkpoints/CP-2026-12-05-PF36]] concentra o estado verificável: gameplay `fe0e41b`, complemento de captura `7b6005b`, branch `claude/chatgpt-m18-continuidade`. A rodada entregou reserva real de compras, entrega no prazo, retirada parcial e consistência de cotações/callbacks na loja e na aldeia. Modelo: 98 verificações locais sem falhas; UI: 38 sem falhas; regressão M04 aprovada localmente.
+[[checkpoints/CP-2026-12-05-PF36]] concentra o estado verificável: fonte tecnicamente validada `93baa61f`, branch `claude/chatgpt-m18-continuidade`. A rodada entregou reserva real, entrega no prazo, retirada parcial, consistência de cotações/callbacks e encerramento de áudio verificado. Pedidos 98/0, UI 42/0 e áudio 9/0; integrado `47589050259` e diagnóstico `47589050280` concluídos com sucesso. APK/projeto e hashes conferidos.
 
-CI/artefatos novos e inspeção das capturas devem ser conferidos no snapshot. IV-21 permanece **não verificado** na avaliação qualitativa; S23 e revisão artística humana pendentes. Nenhuma nota ou porcentagem foi recalculada nesta rodada. Zero gasto PixelLab; o saldo registrado mais recente é 1.437, sem consulta atual à API.
+PF-36.11 liberou os 15 playbacks próprios, preservou um stream compartilhado e passou no fluxo integrado. A falha intermediária e o gate PF-36.12 permanecem documentados. Dez capturas finais confirmam V1/V2; V3/V4 e primeiro dia completo são a próxima frente. IV-21 permanece **não verificado** na avaliação qualitativa; S23 e revisão artística humana pendentes. Nenhuma nota ou porcentagem recalculada. Zero gasto PixelLab; saldo registrado mais recente 1.437, sem consulta atual à API.
 
 ## Histórico CP-68 e anteriores
 

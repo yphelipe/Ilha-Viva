@@ -1,0 +1,13 @@
+# Source: https://github.com/yphelipe/Ilha-Viva/actions/runs/47586883049
+# Full fluxo.log SHA-256: 7ecd391058d73eea6aabb2d5929ea0edb9802ac3a25809a47e71bcdba241897e
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+M08_FLUXO_OK
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+ERROR: 6 resources still in use at exit.
+Resource still in use: res://audio/tema_titulo.ogg::OggPacketSequence_10ph2 (OggPacketSequence)
+Resource still in use: res://audio/tema_titulo.ogg (AudioStreamOggVorbis)
+Resource still in use: res://audio/tema_vale.ogg::OggPacketSequence_0cbx8 (OggPacketSequence)
+Resource still in use: res://audio/tema_vale.ogg (AudioStreamOggVorbis)
+Resource still in use: res://audio/moeda.wav (AudioStreamWAV)
+Resource still in use: res://audio/regador_agua.wav (AudioStreamWAV)

@@ -300,9 +300,9 @@ Próximo, M06: fisiologia e ciclos vitais, cardeal e vistas S/N faltantes, econo
 
 ## PF-36 | Continuidade de execução, 05/12/2026
 
-Implementados e testados localmente o ciclo de compras/reservas/retirada, o prazo de chegada e a consistência da loja e das encomendas. Isso não encerra M18, o gate visual ou o lançamento. Consultar [[checkpoints/CP-2026-12-05-PF36]] antes de retomar.
+O ciclo de compras/reservas/retirada, o prazo, as encomendas e o encerramento de áudio foram tecnicamente validados em `93baa61f`. Integrado `47589050259` e diagnóstico `47589050280` aprovados, APK/projeto com hashes conferidos e V1/V2 confirmadas nas dez capturas finais. A falha intermediária e as provas negativas continuam preservadas. Consultar [[checkpoints/CP-2026-12-05-PF36]] antes de retomar.
 
-1. Confirmar CI, APK/hash e as capturas do commit PF-36 efetivamente validado.
-2. Avaliar o fluxo integrado e a legibilidade nas duas larguras de paisagem; realizar playtest no S23 quando disponível.
+1. Tratar PF-36.9/10: foco visual do modal em 780×360 e ícone apropriado para a vaca, reaproveitando assets aprovados.
+2. Avaliar o primeiro dia completo e realizar playtest no S23 quando disponível, incluindo toque, rolagem, áudio e recarga de save.
 3. Preservar e tratar as pendências cumulativas de oclusão, arquitetura, personagens/fauna, interface e autonomia regional.
 4. Produzir arte somente pelos gates PixelLab vigentes, após conciliação; não ampliar mapa para substituir a consolidação da base.

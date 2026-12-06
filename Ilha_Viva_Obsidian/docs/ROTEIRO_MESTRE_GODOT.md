@@ -84,6 +84,6 @@ Lote 3 (41a62f4→): CI corrigido (smoke_m04), HUD em bloco único, fade de port
 
 ## M18 | PF-36, compras e entregas, 05/12/2026
 
-Gameplay publicado em `fe0e41b`, complemento de enquadramento de captura em `7b6005b`. Reserva, chegada, retirada parcial, cotações e callbacks foram integrados sem reiniciar saves ou alterar arte. Modelo e UI têm testes positivos e negativos; a regressão M04 passou localmente. A confirmação de CI/artefatos e o gate visual estão registrados em [[checkpoints/CP-2026-12-05-PF36]].
+Fonte tecnicamente validada `93baa61f`, após gameplay inicial `fe0e41b` e artefatos anteriores `7b6005b`. Pedidos 98/0, UI 42/0, áudio 9/0, M04 e fluxo sem erros de limpeza; integrado `47589050259` e diagnóstico `47589050280` aprovados. APK/projeto e hashes conferidos, dez capturas finais com V1/V2 confirmadas. A reprovação intermediária de `54f16db` continua documentada, junto da causa e correção de encerramento. Evidências em [[checkpoints/CP-2026-12-05-PF36]].
 
-Próximo passo: confirmar a integração e examinar o ciclo rural completo em cena; manter S23 e revisão humana como gates independentes. As missões antigas desta página são histórico, não ordem para repetir sistemas já implementados.
+Próximo passo: tratar PF-36.9/10 e examinar o primeiro dia completo em cena. Manter S23 e revisão humana como gates independentes. As missões antigas desta página são histórico, não ordem para repetir sistemas ou validações já concluídos.

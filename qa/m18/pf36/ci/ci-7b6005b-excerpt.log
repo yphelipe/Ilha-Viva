@@ -1,0 +1,16 @@
+# Source: https://github.com/yphelipe/Ilha-Viva/actions/runs/47584218143/job/145875372394
+# Exact selected output lines; full log remains at the CI run. Error lines are preserved for the documented fixture-resource limitation.
+2026-12-05T23:54:29.0701169Z PF36_PEDIDOS {"checks":98,"failures":0,"notes":{"delivery_due_day":101,"first_midnight_minutes":1050.0}}
+2026-12-05T23:54:29.7175347Z PF36_PEDIDOS_UI {"checks":38,"failures":0}
+2026-12-05T23:55:41.8512748Z ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+2026-12-05T23:58:18.0424112Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-05T23:58:28.9863969Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-05T23:58:29.1748528Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-05T23:58:39.5037988Z M08_FLUXO_OK
+2026-12-05T23:58:39.6637405Z ERROR: 6 resources still in use at exit (run with --verbose for details).
+2026-12-05T23:58:39.8792412Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-05T23:59:31.5952777Z PF36_CAPTURE_OK {"day":101,"quote":34,"remaining_kg":28.0,"width":640.0}
+2026-12-05T23:59:35.5237189Z PF36_CAPTURE_OK {"day":101,"quote":34,"remaining_kg":28.0,"width":780.0}
+2026-12-06T00:02:10.9260422Z [36;1m# M16: orientação horizontal verificada NO APK exportado (AndroidManifest): screenOrientation deve ser alguma variante de paisagem (0, 6, 8 ou 11), nunca sensor livre/retrato[0m
+2026-12-06T00:02:35.9723640Z             A: http://schemas.android.com/apk/res/android:screenOrientation(0x0101001e)=11
+2026-12-06T00:02:35.9739105Z             A: http://schemas.android.com/apk/res/android:screenOrientation(0x0101001e)=11

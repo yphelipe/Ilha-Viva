@@ -1,0 +1,12 @@
+{
+  "source_commit": "7b6005b00a289a316f87a09911d85f761bbb1bdd",
+  "run_id": 47584218143,
+  "artifact_id": 15960221059,
+  "purpose": "Unedited baseline captures for V1/V2 location guidance and full-storage warning comparison; same capture harness states and camera.",
+  "sha256": {
+    "antes-7b6005b/pf36-640x360/pf36_03_caixa.png": "1496c5604e6086dea6d9162d98f83d6f0d6802b0f010570a1dcf466f63f45f94",
+    "antes-7b6005b/pf36-640x360/pf36_04_retirada_parcial.png": "095d9df7808df3af141636ceaeb0371ed2e0cf2e3fcac8ca570b151535c345f9",
+    "antes-7b6005b/pf36-780x360/pf36_03_caixa.png": "ee94f72363117ad93a2e56ced8e1670e246bc8624805e2636aed17f53e9535ae",
+    "antes-7b6005b/pf36-780x360/pf36_04_retirada_parcial.png": "ab36ba27574e70287fdbfaf893435eb5f5261b4a31bc5a68fdad5198026bf5a8"
+  }
+}

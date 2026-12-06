@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a",
+  "apk_sha256": "56663bf1693d8a5d01ef6134c39d9d82d7054c826f5bb6a2cedbd30318f019eb",
+  "apk_bytes": 75928271,
+  "method": "Independent read-only AXML parsing directly from the downloaded APK, following official Android resource structures; root confirmed attribute bytes and manifest SHA256. aapt/aapt2 were not available locally.",
+  "activity": "com.godot.game.GodotApp",
+  "attribute": "android:screenOrientation",
+  "namespace": "http://schemas.android.com/apk/res/android",
+  "resource_id": "0x0101001e",
+  "value_type": "0x10",
+  "value": 11,
+  "meaning": "userLandscape",
+  "attribute_offset": 5432,
+  "attribute_bytes_hex": "480000000d000000ffffffff080000100b000000",
+  "manifest_bytes": 7728,
+  "manifest_sha256": "7d945be8eb8161246231d0c62e7e038cb9a2680f0e066e91c3ed72ea38f0f64c",
+  "extracted_manifest_byte_identical": true,
+  "ci_landscape_gate": "success",
+  "physical_install_tested": false,
+  "sources": [
+    "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/androidfw/include/androidfw/ResourceTypes.h",
+    "https://developer.android.com/reference/android/content/pm/ActivityInfo#SCREEN_ORIENTATION_USER_LANDSCAPE"
+  ]
+}

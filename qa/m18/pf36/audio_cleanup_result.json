@@ -39,7 +39,23 @@
     "full_log_sha256": "18d5fbaf31279045ecd3ca4c069a24b6631d61df81936ffea65446bb480d34fe"
   },
   "independent_review": "Tracking at all four play sites, timeout/retry/idempotence, shared stream and normal playback path reviewed; fixture tightened to require15 observed playbacks.",
-  "integration": "pending rendered CI for this correction",
+  "integration": {
+    "diagnostic_run": 47589050280,
+    "diagnostic_conclusion": "success",
+    "diagnostic_variants_passed": 4,
+    "diagnostic_resource_warnings": 0,
+    "integrated_run": 47589050259,
+    "integrated_status": "completed",
+    "physical_audio_test": false,
+    "flow_gate": "success",
+    "integrated_conclusion": "success",
+    "integrated_flow_sha256": "d43fc2ee9d08d2afff3638db144227607f7a1849bf6c101201cf1e41ecd7ab6d",
+    "dedicated_ci_checks": 9,
+    "dedicated_ci_failures": 0,
+    "ci_observed_playbacks": 15,
+    "ci_playbacks_alive": 0,
+    "ci_shared_streams_alive": 1
+  },
   "source_references": [
     "https://github.com/godotengine/godot/blob/4.6.3-stable/scene/audio/audio_stream_player_internal.cpp",
     "https://github.com/godotengine/godot/blob/4.6.3-stable/servers/audio/audio_server.cpp"
@@ -52,5 +68,6 @@
     "audio-owner-clear.log": "c6945f171da20533b35d4e8bd976fcbf591b9e4005d264da6be6df92c400ae54",
     "audio-owner-drain.log": "faac70db9b9aa7f76d38178f4960700e175a5fcfb4b593c85a655e173ae347c7"
   },
-  "physical_audio_test": false
+  "physical_audio_test": false,
+  "source_commit": "93baa61f3fd64f977703b0e19ffb926edaafc70a"
 }
