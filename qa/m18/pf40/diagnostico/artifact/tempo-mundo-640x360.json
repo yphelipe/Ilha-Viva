@@ -1,0 +1,7 @@
+{
+  "variant": "tempo-mundo-640x360",
+  "engine_exit": 0,
+  "expected_marker": "PF39_WORLD_TIME_SCENE_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

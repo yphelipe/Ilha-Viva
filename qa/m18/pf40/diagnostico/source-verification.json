@@ -1,0 +1,18 @@
+{
+  "commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "fixture_source": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "fixture_apk_sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+  "resource_counts": {
+    "data": 20,
+    "imported": 9232,
+    "metadata": 9232
+  },
+  "preserved_tracked_metadata": 3491,
+  "source_files_compared": 7441,
+  "all_match": true,
+  "comparison": "SHA256 of Git file bytes from immutable commit c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38 versus checkout_sources_sha256 in the CI artifact.",
+  "git_reference": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "git_archive_files_compared": 7441,
+  "git_archive_all_match": true,
+  "initial_local_checkout_comparison_also_passed": true
+}

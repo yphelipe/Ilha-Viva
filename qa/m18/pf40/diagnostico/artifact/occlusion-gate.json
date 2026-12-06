@@ -1,0 +1,7 @@
+{
+  "variant": "occlusion-gate",
+  "engine_exit": 0,
+  "expected_marker": "PF40_OCCLUSION_GATE_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

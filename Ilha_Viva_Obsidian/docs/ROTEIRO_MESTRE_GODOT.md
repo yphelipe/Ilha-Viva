@@ -1,13 +1,13 @@
 # Roteiro mestre | Ilha Viva em Godot
 
-> **Leitura vigente: PF-40, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado **TESTADO_LOCALMENTE_CI_PENDENTE** em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-40, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS** em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## Execução vigente PF-40 e próximo gate
 
 PF39.V1/V2 estão implementadas e testadas localmente. A fonte acrescenta reconciliação de runtime dos moradores na carga/início/novo jogo e reprovação de evidência vazia, inválida ou não persistida no QA de fachadas. Schema de save, limiares de oclusão e contratos temporais da PF39 foram preservados. Usar os [comandos e logs PF40](../../qa/m18/pf40/README.md), sem reapresentar passes históricos como execução da fonte atual.
 
-<!-- PF40_CI_PENDENTE -->
-**Gate imediato:** fechar os workflows da fonte publicada, conferir logs/saídas e as imagens temporais e de moradores em 640×360 e 780×360. A matriz sintética de oclusão prova o contrato; a captura real continua obrigatória, com zero defeitos e JSON/log arquivados. Conferir projeto, APK ARM64, hashes e paisagem exportada antes de registrar aprovação técnica PF40.
+<!-- PF40_CI_FECHADO -->
+**PF40 validada tecnicamente com pendências.** CI nativo [47680466493](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466493) e diagnóstico [47680466540](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540) concluídos para `c8a4e2fa`. Projeto, APK ARM64, hashes, fontes e paisagem `userLandscape` (11) conferidos; 43 logs distribuídos sem erros, 62 capturas reais catalogadas e fachadas com 309 pontos/zero defeitos. Evidências e limites no snapshot PF40 e em `qa/m18/pf40/ci-final/`. O certificado debug difere do PF39: atualização sobre a instalação anterior e preservação de dados no aparelho não foram validadas. Próxima frente: percurso dos moradores e copas sobrepostas; PF39.L1/L2, arte/IV-21, marcha do cardeal e S23 permanecem abertos.
 
 Após esse fechamento, executar percurso completo dos moradores e localizar a queixa sob várias copas. Manter paridade coletiva/predação e desempenho com população ampliada como provas próprias, seguidas do aparelho físico. Nenhuma aprovação artística ou IV-21 foi produzida pelos testes locais.
 

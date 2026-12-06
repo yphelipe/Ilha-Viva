@@ -1,0 +1,7 @@
+{
+  "variant": "clock-hud",
+  "engine_exit": 0,
+  "expected_marker": "PF40_CLOCK_HUD_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

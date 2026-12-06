@@ -1,0 +1,31 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=34 MB  nos=2
+M17_BOOT json_field             +    2 ms  mem=36 MB  nos=2
+M17_BOOT layout_atlas           +  149 ms  mem=39 MB  nos=2
+M17_BOOT chao_4_regioes         +  241 ms  mem=56 MB  nos=12
+M17_BOOT predios_paredes        +  243 ms  mem=58 MB  nos=117
+M17_BOOT sprites_interiores     +  274 ms  mem=69 MB  nos=2250
+M17_BOOT agua_polis             +  391 ms  mem=77 MB  nos=3082
+M17_BOOT heroi_camera           +  438 ms  mem=89 MB  nos=3098
+M17_BOOT decor_setup            + 1106 ms  mem=127 MB  nos=8677
+M17_BOOT ui                     + 1114 ms  mem=128 MB  nos=8697
+M17_BOOT start_world            + 1146 ms  mem=133 MB  nos=9273
+M17_BOOT agua_viva_nodes        + 1146 ms  mem=133 MB  nos=9275
+M17_BOOT agua_viva_setup        + 1147 ms  mem=133 MB  nos=9275
+M17_BOOT ambiente_setup         + 1147 ms  mem=133 MB  nos=9275
+M17_BOOT audio_titulo           + 1147 ms  mem=133 MB  nos=9275
+M17_BOOT pronto                 + 1591 ms  mem=136 MB  nos=9275
+M18_FAUNA t0 {"celulas_ocupadas":5,"especies":{"cardinal":2,"fox":1,"rabbit":6,"squirrel":2},"fracao_maior_grupo":0.545454545454545,"maior_grupo_160px":6,"n":11}
+M18_ALCANCE saudavel {"alcancadas":44035,"chaves_inalcancaveis":[],"fracao":0.990351745232098,"ilhas":[],"livres":44464,"mapa":[3072,1568],"regioes":{"1":{"alcancadas":10566,"livres":10793},"2":{"alcancadas":11155,"livres":11247},"3":{"alcancadas":11500,"livres":11508},"4":{"alcancadas":10814,"livres":10916}}}
+M18_ALCANCE exausto {"alcancadas":41189,"chaves_inalcancaveis":[],"fracao":0.985170657035566,"ilhas":[],"livres":41809,"mapa":[3072,1568],"regioes":{"1":{"alcancadas":10132,"livres":10390},"2":{"alcancadas":10441,"livres":10581},"3":{"alcancadas":10365,"livres":10445},"4":{"alcancadas":10251,"livres":10393}}}
+PF29_ROTAS_SEM_NADO {"destinos_bloqueados":[],"ilhas":[],"regioes":{"1":{"alcancadas":10132,"livres":10390},"2":{"alcancadas":10441,"livres":10581},"3":{"alcancadas":10365,"livres":10445},"4":{"alcancadas":10251,"livres":10393}}}
+PF33_PEDREGAL_IDA_VOLTA {"distancia_px":3960.0,"erro":"","ok":true,"passos":3960}
+M06_INTERIOR venda_helena {"acordar_livre":true,"celulas_alcancaveis":634,"itens":12,"porta_px":26.8}
+M06_INTERIOR oficina_tobias {"acordar_livre":true,"celulas_alcancaveis":543,"itens":9,"porta_px":26.8}
+M06_INTERIOR consultorio_clara {"acordar_livre":true,"celulas_alcancaveis":639,"itens":12,"porta_px":26.8}
+M06_INTERIOR mercado_comunitario {"acordar_livre":true,"celulas_alcancaveis":526,"itens":10,"porta_px":26.8}
+M06_INTERIOR casa {"acordar_livre":true,"celulas_alcancaveis":281,"itens":14,"porta_px":31.5}
+M17_BOOT_BUDGET pronto_ms=1591 blocos_agua=23 ms_agua=573.8
+M17_PERF nos=9008 sprites=4353 particulas=1 colisores=973 objetos=16511 mem_estatica_mb=150.5
+M06_SMOKE_OK fences_gap=4 work_frames=120 hens=1 money=472 structures={"casa":{"state":"habitavel"},"celeiro":{"state":"interditado"},"cerca_horta":{"state":"quebrada"},"deposito":{"state":"parcial"},"galinheiro":{"state":"reparado"}}

@@ -1,6 +1,6 @@
 # Game Design Document | Ilha Viva
 
-> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado e provas em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado e provas em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## Contratos de apresentação e continuidade PF-40
 
@@ -10,8 +10,8 @@ Carregar uma partida conserva o modelo salvo dos moradores e inicia seu relógio
 
 O QA de oclusão exige pontos válidos, persistência da evidência e ausência de defeitos, com os limiares anteriores. Seu recorte continua sendo fachadas isoladas; a composição de várias copas e a queixa visual histórica exigem prova própria.
 
-<!-- PF40_CI_PENDENTE -->
-As provas PF40 são locais. CI, capturas e APK ainda pendentes. A sequência é fechar esse gate, depois percurso completo dos moradores, copas, paridade coletiva e desempenho. Experiência IV-21, arte humana e S23 continuam **Não verificado**; preservar escala, ativos aprovados e ausência de combate do jogador.
+<!-- PF40_CI_FECHADO -->
+**PF40 validada tecnicamente com pendências.** CI nativo [47680466493](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466493) e diagnóstico [47680466540](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540) concluídos para `c8a4e2fa`. Projeto, APK ARM64, hashes, fontes e paisagem `userLandscape` (11) conferidos; 43 logs distribuídos sem erros, 62 capturas reais catalogadas e fachadas com 309 pontos/zero defeitos. Evidências e limites no snapshot PF40 e em `qa/m18/pf40/ci-final/`. O certificado debug difere do PF39: atualização sobre a instalação anterior e preservação de dados no aparelho não foram validadas. Próxima frente: percurso dos moradores e copas sobrepostas; PF39.L1/L2, arte/IV-21, marcha do cardeal e S23 permanecem abertos.
 
 > **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Estado e provas em [[checkpoints/CP-2026-12-06-PF39]].
 

@@ -1,0 +1,25 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "architectural_viewport": {
+    "file": "qa/pf40/occlusion-rendered/oclusao.json",
+    "points": 309,
+    "defects": 0,
+    "selected_buildings": 4,
+    "rendered": true,
+    "provider": "viewport",
+    "scope": "architectural_facades_only",
+    "other_actors_hidden": true,
+    "visibility_threshold": 0.5,
+    "minimum_visibility": 0.53
+  },
+  "synthetic_contract": {
+    "file": "qa/pf40/pf40-occlusion-gate/pf40_occlusion_gate.json",
+    "checks": 124,
+    "cases": 16,
+    "rendered": false
+  },
+  "limits": [
+    "Architecture-only probe; not a complete tree-canopy or mixed-occluder test.",
+    "Synthetic negative images are catalogued separately."
+  ]
+}

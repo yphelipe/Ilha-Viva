@@ -1,0 +1,7 @@
+{
+  "variant": "husbandry-models",
+  "engine_exit": 0,
+  "expected_marker": "PF38_HUSBANDRY_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

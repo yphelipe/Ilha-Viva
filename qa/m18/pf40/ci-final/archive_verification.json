@@ -1,0 +1,190 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "archives": [
+    {
+      "artifact_id": 16002095479,
+      "artifact_name": "Ilha-Viva-Godot-M05-projeto",
+      "file": "project-artifact.zip",
+      "bytes": 60505748,
+      "sha256": "c0a265daccbd952eb615e58025456601bdc8d4fb6b278a9e022f1cb1fa60b92c",
+      "api_bytes_and_digest_match": true,
+      "crc_valid": true,
+      "crc_bad_member": null,
+      "entries": 153
+    },
+    {
+      "artifact_id": 16001731595,
+      "artifact_name": "Ilha-Viva-Godot-M05-APK",
+      "file": "apk-artifact.zip",
+      "bytes": 70206288,
+      "sha256": "54ddd220eaa78493baf5375ba9a32df5fd454a9e559c99cd881497cb35fb637e",
+      "api_bytes_and_digest_match": true,
+      "crc_valid": true,
+      "crc_bad_member": null,
+      "entries": 1
+    }
+  ],
+  "release_files": [
+    {
+      "asset_id": 841966986,
+      "name": "01_manha_primavera.png",
+      "bytes": 390339,
+      "sha256": "4050a8586926938d5dfb29447369682dcd9ea61fd87f3a02cd210d2f486f0f5c",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841966984,
+      "name": "02_horta_24_dias.png",
+      "bytes": 361386,
+      "sha256": "baceebc917a929b2ccdd2c85ce93dcf54686a31d2d54dda4fba04e1eabd85025",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841966979,
+      "name": "03_entardecer.png",
+      "bytes": 494508,
+      "sha256": "ab9f5f258a9254dc0faaca1722f6e6b7d5894c08831da049e7ed2d8eed2c136b",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841966992,
+      "name": "04_noite.png",
+      "bytes": 494812,
+      "sha256": "939c9ff6f844b333e1c59af2d17e34611f1b0c72da1391e325102291d04e8761",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967035,
+      "name": "05_verao.png",
+      "bytes": 387677,
+      "sha256": "dd747e0ee978cedf126b3b5003121a5f16fb16b57e2120ab3443884cc07a38d0",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967045,
+      "name": "06_outono.png",
+      "bytes": 410463,
+      "sha256": "06d9293c648e4dd084f73025f508c0a8a8bfadbcd4c389567c9c476e6a8c43b0",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967042,
+      "name": "07_inverno_neve.png",
+      "bytes": 351923,
+      "sha256": "46d9dde4d8084e95ad079e0ef1dfa8bba9124e68afd24a5aa019074e21ed5181",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841966989,
+      "name": "Ilha_Viva_Godot_M05.zip",
+      "bytes": 24192018,
+      "sha256": "4ad54a2e3576ebbe162d3a287d72a8e0fdda0a96820df42cd7c1b6e642ab6e9f",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841970480,
+      "name": "Ilha_Viva_M05.apk",
+      "bytes": 76124225,
+      "sha256": "1428fbe2d5d8b6ab8183498b84ef82fda8e7d2cf2d294965a1970e1f227732b4",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967169,
+      "name": "Ilha_Viva_M05_demo.mp4",
+      "bytes": 6116328,
+      "sha256": "952d8977e031edc66eeb397ecd6d05983b1035daeb611d19142462489f7b4b09",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967038,
+      "name": "interior_casa.png",
+      "bytes": 369090,
+      "sha256": "624624801de168ea48bdff38e359c9e4c404ba3e262732ce616139ce1fe36a1a",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967088,
+      "name": "interior_celeiro.png",
+      "bytes": 355233,
+      "sha256": "40e52ded95effcc8fafa537490c69552bac32fe61cdb7b24f3a37f6bc0f561cc",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967093,
+      "name": "interior_deposito.png",
+      "bytes": 388114,
+      "sha256": "ce0ae5ef580f258f2939692f2a678ead6922175dd16b5b76d15db09a9b53f6af",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967098,
+      "name": "interior_galinheiro.png",
+      "bytes": 372860,
+      "sha256": "921417a6420af0f257210c696e5547f9b5cfbbfd6592eeb058632f45dd9d1d4d",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967167,
+      "name": "locomocao_cow.mp4",
+      "bytes": 1263334,
+      "sha256": "2098dbc72c1613c251036a8c5878f3b5b4c0270a90e83156865d60ae7b2f2488",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967182,
+      "name": "locomocao_fox.mp4",
+      "bytes": 747718,
+      "sha256": "d9d7a81eb484604500e570c729ea4b626aa324bccb832f6a83f7e1900974d298",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967209,
+      "name": "locomocao_hen.mp4",
+      "bytes": 886403,
+      "sha256": "0724e0f3440d49989c221f6513707f45747bbc8a7c50c2b162801a5ab99154bd",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967210,
+      "name": "locomocao_rabbit.mp4",
+      "bytes": 696326,
+      "sha256": "676408fefddf3a0e3dff1ae876f9bee982de29cc8b262858aff3571b2f6174ea",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967227,
+      "name": "locomocao_rooster.mp4",
+      "bytes": 956951,
+      "sha256": "5bf3ebfbb70995364bd66da9e9eea298bebb72cae621fc99b1fc458351335236",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967221,
+      "name": "locomocao_squirrel.mp4",
+      "bytes": 639802,
+      "sha256": "c9b92a3254d82dd5f7e699dfe031724812c7d4faa4b9cac85e56194cf33e413e",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967100,
+      "name": "raposa_00.png",
+      "bytes": 466493,
+      "sha256": "e51b497ed621b19dfb7771b21fcff021cc06e57b95e85704c7a6b1e9aec0e139",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967139,
+      "name": "raposa_01.png",
+      "bytes": 468132,
+      "sha256": "74809c9e079b18880f393801f3d3cb87ffdb2955a4a958da910de90a40f05cb1",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 841967151,
+      "name": "raposa_02.png",
+      "bytes": 467934,
+      "sha256": "2871d07d998f70aed999480b6463f28da81574feff289681ff69b48b901280af",
+      "api_bytes_and_digest_match": true
+    }
+  ]
+}

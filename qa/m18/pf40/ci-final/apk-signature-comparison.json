@@ -1,0 +1,41 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "method": "cryptography PKCS7 parser on public META-INF signature blocks; no private key read or stored.",
+  "previous_apk_sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+  "current_apk_sha256": "1428fbe2d5d8b6ab8183498b84ef82fda8e7d2cf2d294965a1970e1f227732b4",
+  "previous_public_certificates": [
+    {
+      "entry": "META-INF/ANDROIDD.RSA",
+      "signature_block_sha256": "159ff38d140dab1fcfdf4feb8add1698a7c56addc493436de4c20436e7d6eed0",
+      "certificates": [
+        {
+          "sha256": "d02e4d16392e7bd4625168d879cf047168039c59f830776faa054ab7b1d3ef1b",
+          "subject": "CN=Android Debug,O=Android,C=US",
+          "issuer": "CN=Android Debug,O=Android,C=US",
+          "serial_number_hex": "8e2cd73b14c710bb"
+        }
+      ]
+    }
+  ],
+  "current_public_certificates": [
+    {
+      "entry": "META-INF/ANDROIDD.RSA",
+      "signature_block_sha256": "9cc8b07ee661a25602cdba3f95ecfd9db0e882c39dc877c7c41bc15c3b48f1a1",
+      "certificates": [
+        {
+          "sha256": "97084417b21b3525ffc59a8c9bf576d7efa8dfeeda6b765d1af109bf0256b585",
+          "subject": "CN=Android Debug,O=Android,C=US",
+          "issuer": "CN=Android Debug,O=Android,C=US",
+          "serial_number_hex": "7abe68e599c1ad98"
+        }
+      ]
+    }
+  ],
+  "same_certificate_fingerprints": false,
+  "signing_certificate_changed": true,
+  "ci_apksigner_export_step_succeeded": true,
+  "local_signature_verification_executed": false,
+  "in_place_update_claimed": false,
+  "data_preservation_tested": false,
+  "limitation": "Different public signing certificates require an explicit update/data-preservation review; do not claim that installing over PF39 will work."
+}

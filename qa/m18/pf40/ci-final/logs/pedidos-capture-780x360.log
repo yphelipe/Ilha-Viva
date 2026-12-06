@@ -1,0 +1,23 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+M17_BOOT inicio                 +    0 ms  mem=41 MB  nos=2
+M17_BOOT json_field             +    3 ms  mem=43 MB  nos=2
+M17_BOOT layout_atlas           +  148 ms  mem=45 MB  nos=2
+M17_BOOT chao_4_regioes         +  242 ms  mem=44 MB  nos=12
+M17_BOOT predios_paredes        +  245 ms  mem=46 MB  nos=117
+M17_BOOT sprites_interiores     +  276 ms  mem=54 MB  nos=2250
+M17_BOOT agua_polis             +  394 ms  mem=61 MB  nos=3082
+M17_BOOT heroi_camera           +  442 ms  mem=68 MB  nos=3098
+M17_BOOT decor_setup            + 1124 ms  mem=106 MB  nos=8677
+M17_BOOT ui                     + 1132 ms  mem=107 MB  nos=8697
+M17_BOOT start_world            + 1166 ms  mem=111 MB  nos=9273
+M17_BOOT agua_viva_nodes        + 1166 ms  mem=111 MB  nos=9275
+M17_BOOT agua_viva_setup        + 1167 ms  mem=111 MB  nos=9275
+M17_BOOT ambiente_setup         + 1167 ms  mem=111 MB  nos=9275
+M17_BOOT audio_titulo           + 1167 ms  mem=111 MB  nos=9275
+M17_BOOT pronto                 + 1621 ms  mem=114 MB  nos=9275
+PF36_CAPTURE_OK {"day":101,"quote":34,"remaining_kg":28.0,"width":780.0}
+M04_CAPTURE_OK

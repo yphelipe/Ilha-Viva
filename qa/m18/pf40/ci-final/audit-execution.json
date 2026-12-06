@@ -1,0 +1,17 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "audit_script": "audit_native.py",
+  "audit_script_sha256": "2d8c9feca41461314a7708783c58cbd6f61017813fcb6d57c76f12f5092bf7e4",
+  "exit_code_observed": 0,
+  "audit_summary": "audit-summary.json",
+  "audit_summary_sha256": "1bca7088698d3992069d2c199c38b90b9941167c54a86be4ec54ab5d62eba07b",
+  "inputs": {
+    "project_artifact_id": 16002095479,
+    "apk_artifact_id": 16001731595,
+    "metadata": "github_metadata.json",
+    "baseline_apk_report": "../../pf39/ci-final/apk_manifest_verification.json"
+  },
+  "files_written_scope": "qa/m18/pf40/ci-final",
+  "project_source_edited": false,
+  "commit_or_push_executed": false
+}

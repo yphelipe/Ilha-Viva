@@ -1,6 +1,6 @@
 # Registro de decisões
 
-> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Provas e limites em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Provas e limites em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## Decisões PF-40 | 06/12/2026
 
@@ -11,8 +11,8 @@
 | PF40.3 | Reconciliar relógio e apresentação dos moradores a partir do modelo carregado, também no início e no novo jogo. | Schema 3 preservado; não inventar frações ausentes nem reaplicar minutos salvos; `snap()` antigo das cinemáticas preservado. |
 | PF40.4 | Rejeitar defeitos, amostra vazia, evidência inválida e falha de escrita no QA arquitetônico; restaurar os campos registrados. | Manter o grep externo já existente, limiares e escopo de fachadas; controle sintético não comprova copas reais. |
 
-<!-- PF40_CI_PENDENTE -->
-PF39.V1/V2 estão implementadas e testadas localmente; a aprovação de CI, capturas e APK PF40 continua pendente. Próximo gate: fechar essa conferência, depois percurso completo, copas, paridade coletiva e desempenho. Nada nesta revisão autoriza lote de arte, aumento de mapa ou encerramento de IV-21/S23.
+<!-- PF40_CI_FECHADO -->
+**PF40 validada tecnicamente com pendências.** CI nativo [47680466493](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466493) e diagnóstico [47680466540](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540) concluídos para `c8a4e2fa`. Projeto, APK ARM64, hashes, fontes e paisagem `userLandscape` (11) conferidos; 43 logs distribuídos sem erros, 62 capturas reais catalogadas e fachadas com 309 pontos/zero defeitos. Evidências e limites no snapshot PF40 e em `qa/m18/pf40/ci-final/`. O certificado debug difere do PF39: atualização sobre a instalação anterior e preservação de dados no aparelho não foram validadas. Próxima frente: percurso dos moradores e copas sobrepostas; PF39.L1/L2, arte/IV-21, marcha do cardeal e S23 permanecem abertos.
 
 > **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Provas e limites em [[checkpoints/CP-2026-12-06-PF39]].
 

@@ -1,0 +1,887 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "count": 73,
+  "counts_by_provenance": {
+    "game_viewport": 62,
+    "synthetic_fixture": 11
+  },
+  "files": [
+    {
+      "file": "capturas/01_manha_primavera.png",
+      "category": "game_viewport",
+      "bytes": 390339,
+      "sha256": "4050a8586926938d5dfb29447369682dcd9ea61fd87f3a02cd210d2f486f0f5c",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 24686,
+      "decoded": true
+    },
+    {
+      "file": "capturas/02_horta_24_dias.png",
+      "category": "game_viewport",
+      "bytes": 361386,
+      "sha256": "baceebc917a929b2ccdd2c85ce93dcf54686a31d2d54dda4fba04e1eabd85025",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 12457,
+      "decoded": true
+    },
+    {
+      "file": "capturas/03_entardecer.png",
+      "category": "game_viewport",
+      "bytes": 494508,
+      "sha256": "ab9f5f258a9254dc0faaca1722f6e6b7d5894c08831da049e7ed2d8eed2c136b",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 61885,
+      "decoded": true
+    },
+    {
+      "file": "capturas/04_noite.png",
+      "category": "game_viewport",
+      "bytes": 494812,
+      "sha256": "939c9ff6f844b333e1c59af2d17e34611f1b0c72da1391e325102291d04e8761",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 70150,
+      "decoded": true
+    },
+    {
+      "file": "capturas/05_verao.png",
+      "category": "game_viewport",
+      "bytes": 387677,
+      "sha256": "dd747e0ee978cedf126b3b5003121a5f16fb16b57e2120ab3443884cc07a38d0",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 17177,
+      "decoded": true
+    },
+    {
+      "file": "capturas/06_outono.png",
+      "category": "game_viewport",
+      "bytes": 410463,
+      "sha256": "06d9293c648e4dd084f73025f508c0a8a8bfadbcd4c389567c9c476e6a8c43b0",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 21618,
+      "decoded": true
+    },
+    {
+      "file": "capturas/07_inverno_neve.png",
+      "category": "game_viewport",
+      "bytes": 351923,
+      "sha256": "46d9dde4d8084e95ad079e0ef1dfa8bba9124e68afd24a5aa019074e21ed5181",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 11993,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_casa.png",
+      "category": "game_viewport",
+      "bytes": 369090,
+      "sha256": "624624801de168ea48bdff38e359c9e4c404ba3e262732ce616139ce1fe36a1a",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 21831,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_celeiro.png",
+      "category": "game_viewport",
+      "bytes": 355233,
+      "sha256": "40e52ded95effcc8fafa537490c69552bac32fe61cdb7b24f3a37f6bc0f561cc",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 18017,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_deposito.png",
+      "category": "game_viewport",
+      "bytes": 388114,
+      "sha256": "ce0ae5ef580f258f2939692f2a678ead6922175dd16b5b76d15db09a9b53f6af",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 14701,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_galinheiro.png",
+      "category": "game_viewport",
+      "bytes": 372860,
+      "sha256": "921417a6420af0f257210c696e5547f9b5cfbbfd6592eeb058632f45dd9d1d4d",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 25176,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_01_loja_reserva.png",
+      "category": "game_viewport",
+      "bytes": 89568,
+      "sha256": "0e63746c0a4bcd58e4dff4c2d835f9edd0e7829f60a5c2264d4137ff3411406c",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4234,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_02_pedidos.png",
+      "category": "game_viewport",
+      "bytes": 91934,
+      "sha256": "6223b35dd50e56f6c6a308a3a97aa5e58b9de38bb6b67759aa91e7c5f4081d69",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4523,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_03_caixa.png",
+      "category": "game_viewport",
+      "bytes": 84068,
+      "sha256": "5b2502805b6f0966d27f434e7dae98222df77a242018b63959a30d570db131de",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4141,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_04_retirada_parcial.png",
+      "category": "game_viewport",
+      "bytes": 88673,
+      "sha256": "2501c336f3c412b8d93749111f960ce154199f341120dbcb1673ee801875aaee",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 3965,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_05_encomendas.png",
+      "category": "game_viewport",
+      "bytes": 96482,
+      "sha256": "3b28431af4dcbbd6814b500010c467b1c90fbaf0f1efb9f5acf40633cbae0ddc",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4218,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_01_loja_reserva.png",
+      "category": "game_viewport",
+      "bytes": 183924,
+      "sha256": "3435d4dd2de028880f52e04285049b7de1d38c22494361b687a4b3ac27801fe4",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5545,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_02_pedidos.png",
+      "category": "game_viewport",
+      "bytes": 189836,
+      "sha256": "6c963cac1957b954cc601c3228b2be1f56435aac6d5e15671dfeeb4ac8ef4f2f",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5951,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_03_caixa.png",
+      "category": "game_viewport",
+      "bytes": 183423,
+      "sha256": "502b8339e4459eef93f372a2947a6df673573cddaa1439af17c3dc4603527a07",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5574,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_04_retirada_parcial.png",
+      "category": "game_viewport",
+      "bytes": 187940,
+      "sha256": "4f1a1f2a54dee52406626143a1bf2e4f2dfb234382a10b117e6662de0b9bac51",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5081,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_05_encomendas.png",
+      "category": "game_viewport",
+      "bytes": 196273,
+      "sha256": "1d472aa1916b5dafe212a61b495dba91b36a9a27dc7c9b4effd4b3d4de2641b9",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5265,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_01_primeira_manha.png",
+      "category": "game_viewport",
+      "bytes": 488033,
+      "sha256": "b7f1931aba55ce231cb11aeb2dcafcf4525d3eb85894af4420242db96bc1f81f",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 13247,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_02_plantio_rega.png",
+      "category": "game_viewport",
+      "bytes": 498428,
+      "sha256": "fdb8f72df0bfeed6e289112348174f48400d5c18844c74413fae4782eef506b8",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 11972,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_03_reforma_pronta.png",
+      "category": "game_viewport",
+      "bytes": 507417,
+      "sha256": "b3a27b4c7cdf34ea900e6a87b14271e692048542226581245d1e653de27794f8",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 14443,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_04_pedidos_reais.png",
+      "category": "game_viewport",
+      "bytes": 102024,
+      "sha256": "8235d1c4796e81f8145b816444781fe7cb80ca823e309a56ca66a7f718abd9ec",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 5093,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_05_primeira_entrega.png",
+      "category": "game_viewport",
+      "bytes": 496807,
+      "sha256": "607178ee27a1cab607f6f4a5a608e121f6bdb225b7315a20772f2b534686f52a",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 19612,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+      "category": "game_viewport",
+      "bytes": 499221,
+      "sha256": "cfcf3357ce9b6e2c1fcd4c47924abd71d9e0a16b010aa5e53c54ba11263ed805",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 16320,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_07_save_recarregado.png",
+      "category": "game_viewport",
+      "bytes": 77366,
+      "sha256": "1d5e2c6a7eb29350fa9933be3442d623e27de6313223a6683b8f6952442e49aa",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4457,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_01_primeira_manha.png",
+      "category": "game_viewport",
+      "bytes": 591189,
+      "sha256": "23c5836da2fba293f4b9d296b6a336fe4f0cfa7dacea7a487117ff18dea3fd2c",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 13888,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_02_plantio_rega.png",
+      "category": "game_viewport",
+      "bytes": 610214,
+      "sha256": "8a87d38f4ed18707f9ca126d90debc1ed809ccda84c7a38acc7446efd6898257",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 13052,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_03_reforma_pronta.png",
+      "category": "game_viewport",
+      "bytes": 633628,
+      "sha256": "abc820ef936798fbb610292083a8a1a29ee91c9df7addb3a131ac0227a9709ec",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 16892,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_04_pedidos_reais.png",
+      "category": "game_viewport",
+      "bytes": 214381,
+      "sha256": "970bb4079f512091b638c07b839988d5b2200957be1f7c3dc2fded3b0e532243",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 6885,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_05_primeira_entrega.png",
+      "category": "game_viewport",
+      "bytes": 605504,
+      "sha256": "f7d88f6c48191eece7abebea59a509b0c62ab0f3aa221777bc12c82a7b900288",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 20686,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_06_manejo_cocho.png",
+      "category": "game_viewport",
+      "bytes": 617766,
+      "sha256": "6736a05eadd94e442af7050e310455b3bfdbf14ef283f2666775810403f9b50e",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 18403,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_07_save_recarregado.png",
+      "category": "game_viewport",
+      "bytes": 180934,
+      "sha256": "ccfd21396d852f93e82e4f7cb57c4680c7d7a9deb0eaf62b025318ffc59769d8",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5830,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_01_manha_cocho.png",
+      "category": "game_viewport",
+      "bytes": 509211,
+      "sha256": "c0858928b30e90ec4645d3a8b546d8bb711324862cc531a15563161128fd8628",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 15139,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_02_alimentacao.png",
+      "category": "game_viewport",
+      "bytes": 506130,
+      "sha256": "3fbb75fc5022e5ca2dede37fbbc3bb8d68727ca6c1b4be8b85b7140c3c43626e",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12415,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_03_porta_fechada.png",
+      "category": "game_viewport",
+      "bytes": 438876,
+      "sha256": "a3a0fb23c7877436e696afe06f7ce5a8d06e89a66804b6c077586e79a8ba9a3c",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 28503,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_04_abrigo_noite.png",
+      "category": "game_viewport",
+      "bytes": 493435,
+      "sha256": "0f5eedbcefdd2731e894cfe86d9d5b8c3bc8dbf2d9fcd0fd08eff3ae74039ad6",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 27903,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_05_save_abrigo.png",
+      "category": "game_viewport",
+      "bytes": 493934,
+      "sha256": "3ea85592c8c744b49c38e0f9f905ab0fead0d6274b4cfb2d29fc52aeb02032f7",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 27884,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_06_cocho_apos_sono.png",
+      "category": "game_viewport",
+      "bytes": 524375,
+      "sha256": "74d56e5d5b3fa421c06e46238dc0ba76002ff07f9d014f7230b7abda0ceff043",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 15431,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_01_manha_cocho.png",
+      "category": "game_viewport",
+      "bytes": 623179,
+      "sha256": "19a089eb6b0985f2de6d5210d804702208a155f3b99e1f2dfd8a3f8f2272bbe2",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 17913,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_02_alimentacao.png",
+      "category": "game_viewport",
+      "bytes": 618097,
+      "sha256": "c8d53505b62f325efe7021ba0f2ec1b2bf3afa084c44efc851f741df502a9b9a",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14579,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_03_porta_fechada.png",
+      "category": "game_viewport",
+      "bytes": 540891,
+      "sha256": "4bca242ad402e692bf06a31d77d6dafbfdf3dcc75b21e6e74e4474ac331c11fe",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 33032,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_04_abrigo_noite.png",
+      "category": "game_viewport",
+      "bytes": 608185,
+      "sha256": "c627d9b86c50c3204e37745077ca5066f82c29abf07599399f2c6894bc9a1fe1",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 32792,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_05_save_abrigo.png",
+      "category": "game_viewport",
+      "bytes": 607533,
+      "sha256": "cf19e40afc359aa9c0417e24ba34d10546c1420a5a058bcb3f0e4e481dbdf40f",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 32776,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_06_cocho_apos_sono.png",
+      "category": "game_viewport",
+      "bytes": 643631,
+      "sha256": "03029edeb02d8bb80d510269c7b88a0deb8e0674e1a37ef6623817485c0f54b5",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 18323,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_10x.png",
+      "category": "game_viewport",
+      "bytes": 508254,
+      "sha256": "c6aecb666362a0e09e133bbda830f6902667eecf11ded0c7715db9fef3cacfaa",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12565,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_1x.png",
+      "category": "game_viewport",
+      "bytes": 506503,
+      "sha256": "430438321a9c16814f28046384953b62abc3395f6de2716ff6140cab6a827815",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12468,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_60x.png",
+      "category": "game_viewport",
+      "bytes": 508637,
+      "sha256": "5c8395ebc5fa5a010a4728fb9750d5bd8785c211d852e642a1b8cc8efbd0caae",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12591,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_10x.png",
+      "category": "game_viewport",
+      "bytes": 620787,
+      "sha256": "377ae29e8fb9216cfd041915afd99302c3e47d8bb66f4d1539ff12879f477498",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14755,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_1x.png",
+      "category": "game_viewport",
+      "bytes": 619851,
+      "sha256": "805363900644916a63f516d960288cdc3c02de2c7b180057e9e646dadc81962b",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14669,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_60x.png",
+      "category": "game_viewport",
+      "bytes": 621142,
+      "sha256": "512f7f5096438a79fe9f8b0af023d3482421cd7d530867803231c127e1b7054f",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14781,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf40-residents-640x360/pf40_01_carga_trabalho.png",
+      "category": "game_viewport",
+      "bytes": 471730,
+      "sha256": "c4906c5d5581671c8a4a33274290cd6ce205d23aaccc2e345b1ced157c7c02b4",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 18368,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf40-residents-640x360/pf40_02_carga_rota_anterior.png",
+      "category": "game_viewport",
+      "bytes": 449468,
+      "sha256": "64709b7a7b3cbd7375f4d7ea41777cdd7170ccebc684cadd562610131de08614",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 13304,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf40-residents-640x360/pf40_03_carga_rota_futura.png",
+      "category": "game_viewport",
+      "bytes": 449339,
+      "sha256": "017bbb0c747b98261a4ada2ffa0264977216fb2d952270bf5f7a6b744e64a556",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 13319,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf40-residents-780x360/pf40_01_carga_trabalho.png",
+      "category": "game_viewport",
+      "bytes": 570290,
+      "sha256": "136a0b855690348a373266ccbb5751f650ef2b2d4978a81ff65aab10db10fe0b",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 20256,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf40-residents-780x360/pf40_02_carga_rota_anterior.png",
+      "category": "game_viewport",
+      "bytes": 561615,
+      "sha256": "746ae3ea6a52d34a37cb7fbf0c921a748348b7ff2c5aa5898ca85574de8b3c6e",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14701,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf40-residents-780x360/pf40_03_carga_rota_futura.png",
+      "category": "game_viewport",
+      "bytes": 561438,
+      "sha256": "0fac81fdd36715550e4d20acbcd2108948f7228b5a37e59f250987503f634405",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14697,
+      "decoded": true
+    },
+    {
+      "file": "capturas/raposa_00.png",
+      "category": "game_viewport",
+      "bytes": 466493,
+      "sha256": "e51b497ed621b19dfb7771b21fcff021cc06e57b95e85704c7a6b1e9aec0e139",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 58683,
+      "decoded": true
+    },
+    {
+      "file": "capturas/raposa_01.png",
+      "category": "game_viewport",
+      "bytes": 468132,
+      "sha256": "74809c9e079b18880f393801f3d3cb87ffdb2955a4a958da910de90a40f05cb1",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 68571,
+      "decoded": true
+    },
+    {
+      "file": "capturas/raposa_02.png",
+      "category": "game_viewport",
+      "bytes": 467934,
+      "sha256": "2871d07d998f70aed999480b6463f28da81574feff289681ff69b48b901280af",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 68646,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/known_occlusion/oclusao_fixture_104_84.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/known_occlusion/oclusao_fixture_114_84.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/known_occlusion/oclusao_fixture_124_84.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/known_occlusion/oclusao_fixture_84_94.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/known_occlusion/oclusao_fixture_94_84.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/known_occlusion/oclusao_fixture_94_94.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/png_write_failure/oclusao_fixture_104_84.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/png_write_failure/oclusao_fixture_114_84.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/png_write_failure/oclusao_fixture_124_84.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/png_write_failure/oclusao_fixture_84_94.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    },
+    {
+      "file": "qa/pf40/pf40-occlusion-gate/png_write_failure/oclusao_fixture_94_94.png",
+      "category": "synthetic_fixture",
+      "bytes": 229,
+      "sha256": "2ecc97b1c8c49f2baf6e73697ef9b86f133a8200082a76406a2c865967d64412",
+      "size": [
+        204,
+        230
+      ],
+      "colors": 1,
+      "decoded": true
+    }
+  ],
+  "scope": "Decode/hash inventory is distinct from human visual inspection. Synthetic PNGs are never counted as game captures."
+}

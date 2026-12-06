@@ -1,0 +1,242 @@
+[
+  {
+    "file": "capturas/pedidos-640x360/pf36_01_loja_reserva.png",
+    "bytes": 89522,
+    "sha256": "b41fd0b4f691297deada0477c14815f1a22c0e56bf507183cee0194c30b584cc"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_02_pedidos.png",
+    "bytes": 92309,
+    "sha256": "169f778cefd3cb48dc3a72e6e3e56dce9ed925e9628f62ad2b548e6207b47c72"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_03_caixa.png",
+    "bytes": 84287,
+    "sha256": "ca623ce172666ba2786395c08764475f4a9aa496c5a5eaed3be09773525c96e6"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_04_retirada_parcial.png",
+    "bytes": 88835,
+    "sha256": "71434c7c9437b7674468cedc59fb36f11dbdc85a91aab04ea93dce68e097d928"
+  },
+  {
+    "file": "capturas/pedidos-640x360/pf36_05_encomendas.png",
+    "bytes": 96561,
+    "sha256": "2e7cfcf3b77e70339402ea544d961f1e4d7e3fcd3271f5c0b68a34cbf631988b"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_01_primeira_manha.png",
+    "bytes": 488331,
+    "sha256": "75d77f8bcea2abc4859ebd9bb3a76884da1c74886e156aa3832d9252b74a7d63"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_02_plantio_rega.png",
+    "bytes": 497819,
+    "sha256": "0f87c2fed079fa4c12a7ff0e640ad28b2f60dd373a1f2f4d60e23704041f90b2"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+    "bytes": 507418,
+    "sha256": "b2cd2800c3fd8132a9cc2709e6e0d42d3a47b7f47d44c9ffb7683a3a12691db8"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_04_pedidos_reais.png",
+    "bytes": 102088,
+    "sha256": "d679c427224af344bc2d8b2af88fdd2e084710708a08fd75173b527649f3acf6"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_05_primeira_entrega.png",
+    "bytes": 507241,
+    "sha256": "f111b055e82fc7e968cbc76c94147dbdbf8d205b5385d39a25e84562c2f8a6bb"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+    "bytes": 493008,
+    "sha256": "392b274bfcb743fc26c78ae72ddadf12bdeb56a9db437d4f3fc62efc51bc822a"
+  },
+  {
+    "file": "capturas/primeiro-dia-640x360/pf37_07_save_recarregado.png",
+    "bytes": 76507,
+    "sha256": "9e1f81aba02838d12614ff3554541ac91aa946e9db26aa85a8bdbd5ca61433b5"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+    "bytes": 509395,
+    "sha256": "98ea1ad393b8aa1ad05cb85c396147353cdd09b2258f421555b068bb4b07f62e"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+    "bytes": 506864,
+    "sha256": "cb3266f93e3410684fd6e22ee7dbdf0758a57eb84b637f830921b592e081a153"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+    "bytes": 440038,
+    "sha256": "6b71f5a52969848f2fedb571bf3b8ce9e22e815d6943c991ae79415b18f2dd70"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+    "bytes": 493805,
+    "sha256": "7b5c9da8c4cb3174aa6a9b5aff780f9945ea0245b538c003de7cca89d3e32ddd"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+    "bytes": 493476,
+    "sha256": "0b6efc8d3df1af7b8cb45220873a5512990d0f17d6664267a825cc41484852bb"
+  },
+  {
+    "file": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+    "bytes": 524977,
+    "sha256": "ff4f98259d643c449ba9977ecc2c66bfcd3c38134a80b2746cc3416bb0c87853"
+  },
+  {
+    "file": "capturas/tempo-mundo-640x360/pf39_tempo_10x.png",
+    "bytes": 508158,
+    "sha256": "f6f313d512824fbf904844c4171c7193df8a177a71c9b5d2c30b18153c38d018"
+  },
+  {
+    "file": "capturas/tempo-mundo-640x360/pf39_tempo_1x.png",
+    "bytes": 506715,
+    "sha256": "f4a2c68af428a28ba83d10397f4e2f99dd7abc1512a499568f137d476f39cf9f"
+  },
+  {
+    "file": "capturas/tempo-mundo-640x360/pf39_tempo_60x.png",
+    "bytes": 508442,
+    "sha256": "86ad33ea6676c315eca68f29463ecc65b91f14681e631047fd486d553d35f289"
+  },
+  {
+    "file": "capturas/resident-load-640x360/pf40_01_carga_trabalho.png",
+    "bytes": 471730,
+    "sha256": "c4906c5d5581671c8a4a33274290cd6ce205d23aaccc2e345b1ced157c7c02b4"
+  },
+  {
+    "file": "capturas/resident-load-640x360/pf40_02_carga_rota_anterior.png",
+    "bytes": 449468,
+    "sha256": "64709b7a7b3cbd7375f4d7ea41777cdd7170ccebc684cadd562610131de08614"
+  },
+  {
+    "file": "capturas/resident-load-640x360/pf40_03_carga_rota_futura.png",
+    "bytes": 449339,
+    "sha256": "017bbb0c747b98261a4ada2ffa0264977216fb2d952270bf5f7a6b744e64a556"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_01_loja_reserva.png",
+    "bytes": 183938,
+    "sha256": "5ebabab0afbc477607c4d5a8d2d33e8094a9931069ba1bde1ae133a0d61861c3"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_02_pedidos.png",
+    "bytes": 191644,
+    "sha256": "fa465aa8da529d46e233a59c84fdca299b499fcd2067d6a1b42256f72d2bd7a7"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_03_caixa.png",
+    "bytes": 183121,
+    "sha256": "7ee0d42edc9ab503c594edcadf1f70d7d82fb3d10937d3d7a679344a7ad5aa26"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_04_retirada_parcial.png",
+    "bytes": 188074,
+    "sha256": "34881fec313e33eb707cf2a0b21588d5bd66352dbafd345b1c9d751a8ce31738"
+  },
+  {
+    "file": "capturas/pedidos-780x360/pf36_05_encomendas.png",
+    "bytes": 195576,
+    "sha256": "cddb3bcfcffcb279f7536649ad90e5b0a5a0940443cd8defda9b10f291a8d4ab"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_01_primeira_manha.png",
+    "bytes": 590709,
+    "sha256": "a7d51cc4ea40d18f35df3d0c97191a47a14b7eca8c54ac6a5162e599688cadb7"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_02_plantio_rega.png",
+    "bytes": 610729,
+    "sha256": "2ab10eb6e0867aed8aae92f41c98075be5309ad248ff9764277f8fd28643363a"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+    "bytes": 633157,
+    "sha256": "1c0a33502b01ba51a445ad7c426283c833e08f13dae2a77d8fd9d40e019fbaeb"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_04_pedidos_reais.png",
+    "bytes": 214657,
+    "sha256": "262c82fbf892dcd132f1fef598aff6f8bf6885ce72686fabf9914cecce825692"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_05_primeira_entrega.png",
+    "bytes": 618046,
+    "sha256": "6d487ccf7878c02e2a3955613cdb7a5d09e1a98cdd8c175f3c8891477276b868"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+    "bytes": 607627,
+    "sha256": "e5b7b0ac408186adbfcdaf11ae5066cd72b90205052e7d0d386bbe730939c952"
+  },
+  {
+    "file": "capturas/primeiro-dia-780x360/pf37_07_save_recarregado.png",
+    "bytes": 177627,
+    "sha256": "00118bc5e7a8e1cc1a4d0ec5c036554725f58d530d0e420b4f583e717ad5f829"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+    "bytes": 623266,
+    "sha256": "12476e67e6d72501faada0c331be938d0b3bbb94d9f422c1791883d174c9c423"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+    "bytes": 618864,
+    "sha256": "31221f99ab745d9bc0941b75681b543a18ceb3ee8c1383db279eea2f41de90e2"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+    "bytes": 541001,
+    "sha256": "c6c85ef9a0ae5435232c16282f8a37557a5bd383f4a637d0e53d1426fb86b579"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+    "bytes": 607999,
+    "sha256": "bca6d4404b16fbcaf4b184208846eedbd118b78b32370a8865a3a6838405a642"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+    "bytes": 607506,
+    "sha256": "739e31d20f4cbad9aaaf034283c9b6ba6fb80ee8bb5a363a81caf3038295076c"
+  },
+  {
+    "file": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+    "bytes": 643513,
+    "sha256": "70b1b51adce49c27666f282ff5d9b752354fa1f4150feabc512648df86de4822"
+  },
+  {
+    "file": "capturas/tempo-mundo-780x360/pf39_tempo_10x.png",
+    "bytes": 621571,
+    "sha256": "f96de3498e043ba27adec114c3f6820d60dd39dffcd1872878c760f038161c25"
+  },
+  {
+    "file": "capturas/tempo-mundo-780x360/pf39_tempo_1x.png",
+    "bytes": 619855,
+    "sha256": "82ddfbea7afa510e9adcd9d6642bb3f84f7745d9f41d47bce07bbfcf1f7389e7"
+  },
+  {
+    "file": "capturas/tempo-mundo-780x360/pf39_tempo_60x.png",
+    "bytes": 620556,
+    "sha256": "d02f7a37df0cca6bf103219e246e1b6d3ff52b3154a62782cbc5df9942d333dc"
+  },
+  {
+    "file": "capturas/resident-load-780x360/pf40_01_carga_trabalho.png",
+    "bytes": 570290,
+    "sha256": "136a0b855690348a373266ccbb5751f650ef2b2d4978a81ff65aab10db10fe0b"
+  },
+  {
+    "file": "capturas/resident-load-780x360/pf40_02_carga_rota_anterior.png",
+    "bytes": 561615,
+    "sha256": "746ae3ea6a52d34a37cb7fbf0c921a748348b7ff2c5aa5898ca85574de8b3c6e"
+  },
+  {
+    "file": "capturas/resident-load-780x360/pf40_03_carga_rota_futura.png",
+    "bytes": 561438,
+    "sha256": "0fac81fdd36715550e4d20acbcd2108948f7228b5a37e59f250987503f634405"
+  }
+]

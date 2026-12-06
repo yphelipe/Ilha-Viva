@@ -7,14 +7,14 @@ status: ativo
 
 ## Vigência PF-40 | 06/12/2026
 
-**TESTADO_LOCALMENTE_CI_PENDENTE.** Retomar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF40. Fonte publicada `c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38`, árvore `f64f8ceb510095be62539a2ba01f479da1571cd2`, equivalente ao commit local `3f7801705a56d57ad2b98e115ca649bbb57eae11`. Base de fechamento `e02a72f8ca214b8e29f44cdf82debae0d1521849`; produção PF39 previamente validada `5eb1aa10`.
+**VALIDADO_TECNICAMENTE_COM_PENDENCIAS.** Retomar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF40. Fonte publicada `c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38`, árvore `f64f8ceb510095be62539a2ba01f479da1571cd2`, equivalente ao commit local `3f7801705a56d57ad2b98e115ca649bbb57eae11`. Base de fechamento `e02a72f8ca214b8e29f44cdf82debae0d1521849`; produção PF39 previamente validada `5eb1aa10`.
 
 O snapshot [[checkpoints/CP-2026-12-06-PF40]] concentra o diagnóstico e a matriz. PF39.V1/V2 estão implementadas e testadas localmente. Carga, criação dos nós e novo jogo reconciliam o runtime dos moradores sem mudar o schema; o QA arquitetônico exige evidência válida e propaga falhas. O [índice QA](../../qa/m18/pf40/README.md) mantém os baselines e negativos separados dos passes.
 
-<!-- PF40_CI_PENDENTE -->
-**Fechamento remoto pendente:** conferir CI nativo/diagnóstico da fonte publicada, imagens em 640×360 e 780×360, JSON/log da oclusão real, projeto, APK ARM64, hashes e manifesto em paisagem. O snapshot identifica as execuções em verificação; registrar aprovação dos resultados e artefatos somente depois dessa conferência. O APK PF39 continua sendo a última entrega técnica verificada.
+<!-- PF40_CI_FECHADO -->
+**PF40 validada tecnicamente com pendências.** CI nativo [47680466493](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466493) e diagnóstico [47680466540](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540) concluídos para `c8a4e2fa`. Projeto, APK ARM64, hashes, fontes e paisagem `userLandscape` (11) conferidos; 43 logs distribuídos sem erros, 62 capturas reais catalogadas e fachadas com 309 pontos/zero defeitos. Evidências e limites no snapshot PF40 e em `qa/m18/pf40/ci-final/`. O certificado debug difere do PF39: atualização sobre a instalação anterior e preservação de dados no aparelho não foram validadas. Próxima frente: percurso dos moradores e copas sobrepostas; PF39.L1/L2, arte/IV-21, marcha do cardeal e S23 permanecem abertos.
 
-Depois do CI, seguir para percurso completo dos moradores e reprodução da oclusão com copas, mantendo PF39.L1/L2, marcha do cardeal, S23 e aprovação humana abertos. As provas locais não representam playtest completo ou aprovação IV-21. Preservar Campo 20, saves, escala, artes e histórico; zero gasto PixelLab.
+CI PF40 fechado. Seguir para percurso completo dos moradores e reprodução da oclusão com copas, mantendo PF39.L1/L2, marcha do cardeal, S23 e aprovação humana abertos. As provas locais não representam playtest completo ou aprovação IV-21. Preservar Campo 20, saves, escala, artes e histórico; zero gasto PixelLab.
 
 ## Retomada histórica PF-39 | 06/12/2026
 

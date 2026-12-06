@@ -1,0 +1,930 @@
+{
+	"animal_id": 111,
+	"animal_positions_forced": false,
+	"animal_targets_forced": false,
+	"balance": {
+		"boundaries": {
+			"artificialC": 0.0,
+			"ecologicalInC": 0.137718139289834,
+			"internalFeedC": 0.0,
+			"managedInC": 0.358619523164114,
+			"onMapIntakeC": 0.33728105555545
+		},
+		"campaign": {
+			"boughtC": 6.18,
+			"brood_C": 0.0,
+			"burnedC": 0.0,
+			"eatenC": 0.0,
+			"inv_C": 4.202,
+			"inv_N": 0.2604,
+			"money": 463,
+			"nest_C": 0.0073,
+			"soldC": 0.0,
+			"spoilC": 0.0,
+			"structC": 6.0,
+			"trough_C": 0.329380476835886
+		},
+		"counts": {
+			"cardinal": 2,
+			"fox": 1,
+			"hen": 1,
+			"rabbit": 6,
+			"squirrel": 2
+		},
+		"faunaResidualC": -0.000000000000113242748511766,
+		"faunaResidualN": 0.000000000000000222044604925031,
+		"landResidualC": -0.00000000000122185594975122,
+		"landResidualN": -0.000000000000307670555699247,
+		"minDO": 10.2165637646993,
+		"npp": 1.27969638566495,
+		"plantC": 1005.42653334279,
+		"stored": 4.8,
+		"tankMm": 0.0
+	},
+	"checks": 37,
+	"clock_staged": false,
+	"closed_door": {
+		"position": [
+			1230.23449707031,
+			326.925415039062
+		],
+		"trough_after": 0.339619999999998,
+		"trough_before": 0.339686666666665
+	},
+	"day": 102,
+	"delivery": [
+		735.0,
+		438.0
+	],
+	"failures": 0,
+	"feed_inventory": 9.0,
+	"feed_trough_kg": 0.871376922846259,
+	"feeder": [
+		1272.0,
+		352.0
+	],
+	"first_morning_position": [
+		1228.04040527344,
+		325.430541992188
+	],
+	"hero_positions_scripted": true,
+	"hud": {
+		"money": "[P: (436.0, 36.0), S: (120.0, 37.0)]",
+		"money_text": "463 moedas\ncom fome, com sede",
+		"stock": "[P: (436.0, 83.0), S: (178.0, 16.0)]",
+		"stock_text": "Cocho 0.9 kg • Ovos 0 • Galinhas 1"
+	},
+	"images": 6,
+	"limit": "Herói e câmera dirigidos; aves autônomas. Física observada a 60 Hz e tempo decorrido por sono/LOD. Não equivale a playtest humano integral, aprovação artística ou teste no Android físico.",
+	"lod_routes": [
+		{
+			"animal": 111,
+			"door_open": false,
+			"from": [
+				735.0,
+				444.0
+			],
+			"goal": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"physical_clear": true,
+			"planner": {
+				"backend": "physics",
+				"cache_hits": 937,
+				"elapsed_us": 17347,
+				"expanded": 1279,
+				"grid_px": 6.0,
+				"max_expansions": 4096,
+				"max_queries": 40000,
+				"path_length_px": 510.999458312988,
+				"path_points": 5,
+				"queries": 4212,
+				"status": "found"
+			},
+			"points": [
+				[
+					735.0,
+					444.0
+				],
+				[
+					1029.0,
+					396.0
+				],
+				[
+					1059.0,
+					378.0
+				],
+				[
+					1185.0,
+					348.0
+				],
+				[
+					1228.04040527344,
+					325.430541992188
+				]
+			]
+		},
+		{
+			"animal": 111,
+			"door_open": false,
+			"from": [
+				897.646545410156,
+				417.445465087891
+			],
+			"goal": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"physical_clear": true,
+			"planner": {
+				"backend": "physics",
+				"cache_hits": 624,
+				"elapsed_us": 8142,
+				"expanded": 569,
+				"grid_px": 6.0,
+				"max_expansions": 4096,
+				"max_queries": 40000,
+				"path_length_px": 348.494506835938,
+				"path_points": 5,
+				"queries": 1991,
+				"status": "found"
+			},
+			"points": [
+				[
+					897.646545410156,
+					417.445465087891
+				],
+				[
+					1029.646484375,
+					399.445465087891
+				],
+				[
+					1047.646484375,
+					381.445465087891
+				],
+				[
+					1173.646484375,
+					351.445465087891
+				],
+				[
+					1228.04040527344,
+					325.430541992188
+				]
+			]
+		},
+		{
+			"animal": 111,
+			"door_open": false,
+			"from": [
+				1053.6025390625,
+				380.02734375
+			],
+			"goal": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"physical_clear": true,
+			"planner": {
+				"backend": "physics",
+				"cache_hits": 222,
+				"elapsed_us": 2183,
+				"expanded": 145,
+				"grid_px": 6.0,
+				"max_expansions": 4096,
+				"max_queries": 40000,
+				"path_length_px": 183.84741973877,
+				"path_points": 3,
+				"queries": 535,
+				"status": "found"
+			},
+			"points": [
+				[
+					1053.6025390625,
+					380.02734375
+				],
+				[
+					1179.6025390625,
+					350.02734375
+				],
+				[
+					1228.04040527344,
+					325.430541992188
+				]
+			]
+		},
+		{
+			"animal": 111,
+			"door_open": false,
+			"from": [
+				1211.05725097656,
+				334.054626464844
+			],
+			"goal": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"physical_clear": true,
+			"planner": {
+				"backend": "physics",
+				"cache_hits": 0,
+				"elapsed_us": 9,
+				"expanded": 0,
+				"grid_px": 6.0,
+				"max_expansions": 4096,
+				"max_queries": 40000,
+				"path_length_px": 19.0473709106445,
+				"path_points": 2,
+				"queries": 3,
+				"status": "found_direct"
+			},
+			"points": [
+				[
+					1211.05725097656,
+					334.054626464844
+				],
+				[
+					1228.04040527344,
+					325.430541992188
+				]
+			]
+		},
+		{
+			"animal": 111,
+			"door_open": false,
+			"from": [
+				1240.13916015625,
+				311.384857177734
+			],
+			"goal": [
+				1241.75,
+				309.100006103516
+			],
+			"physical_clear": true,
+			"planner": {
+				"backend": "physics",
+				"cache_hits": 0,
+				"elapsed_us": 41,
+				"expanded": 0,
+				"grid_px": 6.0,
+				"max_expansions": 4096,
+				"max_queries": 40000,
+				"path_length_px": 2.79559469223022,
+				"path_points": 2,
+				"queries": 3,
+				"status": "found_direct"
+			},
+			"points": [
+				[
+					1240.13916015625,
+					311.384857177734
+				],
+				[
+					1241.75,
+					309.100006103516
+				]
+			]
+		},
+		{
+			"animal": 111,
+			"door_open": false,
+			"from": [
+				1241.75,
+				309.100006103516
+			],
+			"goal": [
+				1232.90954589844,
+				310.189453125
+			],
+			"physical_clear": true,
+			"planner": {
+				"backend": "physics",
+				"cache_hits": 0,
+				"elapsed_us": 31,
+				"expanded": 0,
+				"grid_px": 6.0,
+				"max_expansions": 4096,
+				"max_queries": 40000,
+				"path_length_px": 8.90732955932617,
+				"path_points": 2,
+				"queries": 3,
+				"status": "found_direct"
+			},
+			"points": [
+				[
+					1241.75,
+					309.100006103516
+				],
+				[
+					1232.90954589844,
+					310.189453125
+				]
+			]
+		},
+		{
+			"animal": 111,
+			"door_open": true,
+			"from": [
+				1232.90954589844,
+				310.189453125
+			],
+			"goal": [
+				1272.0,
+				352.0
+			],
+			"physical_clear": true,
+			"planner": {
+				"backend": "physics",
+				"cache_hits": 74,
+				"elapsed_us": 596,
+				"expanded": 31,
+				"grid_px": 6.0,
+				"max_expansions": 4096,
+				"max_queries": 40000,
+				"path_length_px": 63.4651899337769,
+				"path_points": 3,
+				"queries": 122,
+				"status": "found"
+			},
+			"points": [
+				[
+					1232.90954589844,
+					310.189453125
+				],
+				[
+					1256.90954589844,
+					352.189453125
+				],
+				[
+					1272.0,
+					352.0
+				]
+			]
+		}
+	],
+	"minute": 450.0,
+	"money": 463,
+	"observed_phases": [
+		{
+			"end": [
+				1265.00317382812,
+				349.249206542969
+			],
+			"end_following_care": false,
+			"end_route": "[(1228.04, 325.4305), (1264.04, 349.4305), (1272.0, 352.0)]",
+			"end_route_index": 2,
+			"end_state": "eat",
+			"end_target": [
+				1272.0,
+				352.0
+			],
+			"entry_points": [],
+			"max_frame_step_px": 0.120155900716782,
+			"max_plan_us": 345,
+			"minutes": 7.61666666666667,
+			"name": "cocho_observado",
+			"plans_after": 1,
+			"plans_before": 0,
+			"samples": [
+				{
+					"minutes": 0.0166666666666667,
+					"position": [
+						1228.12255859375,
+						325.444366455078
+					],
+					"state": "forage",
+					"trough_C": 0.378
+				},
+				{
+					"minutes": 1.01666666666667,
+					"position": [
+						1234.12744140625,
+						329.415557861328
+					],
+					"state": "forage",
+					"trough_C": 0.378
+				},
+				{
+					"minutes": 2.01666666666667,
+					"position": [
+						1240.11865234375,
+						333.425567626953
+					],
+					"state": "forage",
+					"trough_C": 0.378
+				},
+				{
+					"minutes": 3.01666666666667,
+					"position": [
+						1246.10986328125,
+						337.434906005859
+					],
+					"state": "forage",
+					"trough_C": 0.378
+				},
+				{
+					"minutes": 4.01666666666667,
+					"position": [
+						1252.10107421875,
+						341.443084716797
+					],
+					"state": "forage",
+					"trough_C": 0.378
+				},
+				{
+					"minutes": 5.01666666666667,
+					"position": [
+						1258.09228515625,
+						345.451263427734
+					],
+					"state": "forage",
+					"trough_C": 0.378
+				},
+				{
+					"minutes": 6.01666666666667,
+					"position": [
+						1264.33227539062,
+						348.9853515625
+					],
+					"state": "forage",
+					"trough_C": 0.378
+				},
+				{
+					"minutes": 7.01666666666667,
+					"position": [
+						1265.00317382812,
+						349.249206542969
+					],
+					"state": "eat",
+					"trough_C": 0.377819999999999
+				}
+			],
+			"start": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"walked_px": 44.0510342121124
+		},
+		{
+			"end": [
+				1278.92321777344,
+				348.721496582031
+			],
+			"end_following_care": false,
+			"end_route": "[(1228.04, 325.4305), (1264.04, 349.4305), (1272.0, 352.0)]",
+			"end_route_index": 2,
+			"end_state": "eat",
+			"end_target": [
+				1272.0,
+				352.0
+			],
+			"entry_points": [],
+			"max_frame_step_px": 0.824006199836731,
+			"max_plan_us": 0,
+			"minutes": 16.2,
+			"name": "retomada_apos_ameaca",
+			"plans_after": 1,
+			"plans_before": 1,
+			"samples": [
+				{
+					"minutes": 0.0166666666666667,
+					"position": [
+						1332.84375,
+						320.392608642578
+					],
+					"state": "flee",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 1.01666666666667,
+					"position": [
+						1373.7158203125,
+						297.457153320312
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 2.01666666666667,
+					"position": [
+						1368.09448242188,
+						299.917724609375
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 3.01666666666667,
+					"position": [
+						1361.75903320312,
+						303.352783203125
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 4.01666666666667,
+					"position": [
+						1355.42358398438,
+						306.787841796875
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 5.01666666666667,
+					"position": [
+						1349.08813476562,
+						310.222900390625
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 6.01666666666667,
+					"position": [
+						1342.75268554688,
+						313.657958984375
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 7.01666666666667,
+					"position": [
+						1336.41723632812,
+						317.093017578125
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 8.01666666666667,
+					"position": [
+						1330.07836914062,
+						320.528076171875
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 9.01666666666667,
+					"position": [
+						1323.73937988281,
+						323.963134765625
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 10.0166666666667,
+					"position": [
+						1317.40026855469,
+						327.398193359375
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 11.0166666666667,
+					"position": [
+						1311.06127929688,
+						330.833251953125
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 12.0166666666667,
+					"position": [
+						1304.72216796875,
+						334.268310546875
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 13.0166666666667,
+					"position": [
+						1298.38305664062,
+						337.703369140625
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 14.0166666666667,
+					"position": [
+						1292.0439453125,
+						341.138427734375
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 15.0166666666667,
+					"position": [
+						1285.70495605469,
+						344.573486328125
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				},
+				{
+					"minutes": 16.0166666666667,
+					"position": [
+						1280.00964355469,
+						348.207275390625
+					],
+					"state": "forage",
+					"trough_C": 0.377689999999998
+				}
+			],
+			"start": [
+				1332.12048339844,
+				320.787414550781
+			],
+			"walked_px": 156.262210428715
+		},
+		{
+			"end": [
+				1230.23449707031,
+				326.925415039062
+			],
+			"end_following_care": true,
+			"end_route": "[(1273.95, 349.9787), (1261.95, 349.9787), (1228.04, 325.4305)]",
+			"end_route_index": 2,
+			"end_state": "home",
+			"end_target": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"entry_points": [],
+			"max_frame_step_px": 0.274722993373871,
+			"max_plan_us": 442,
+			"minutes": 20.0,
+			"name": "porta_fechada",
+			"plans_after": 2,
+			"plans_before": 1,
+			"samples": [
+				{
+					"minutes": 0.0166666666666667,
+					"position": [
+						1278.92321777344,
+						348.721496582031
+					],
+					"state": "eat",
+					"trough_C": 0.339683333333331
+				},
+				{
+					"minutes": 1.01666666666667,
+					"position": [
+						1274.18505859375,
+						349.927154541016
+					],
+					"state": "wander",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 2.01666666666667,
+					"position": [
+						1259.14501953125,
+						346.629669189453
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 3.01666666666667,
+					"position": [
+						1245.529296875,
+						337.348663330078
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 4.01666666666667,
+					"position": [
+						1231.91284179688,
+						328.068878173828
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 5.01666666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 6.01666666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 7.01666666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 8.01666666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 9.01666666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 10.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 11.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 12.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 13.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 14.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 15.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 16.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 17.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 18.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 19.0166666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				}
+			],
+			"start": [
+				1278.92321777344,
+				348.721496582031
+			],
+			"walked_px": 55.9281986057758
+		},
+		{
+			"end": [
+				1240.13916015625,
+				311.384857177734
+			],
+			"end_following_care": false,
+			"end_route": "[(1230.234, 326.9254), (1241.75, 309.1)]",
+			"end_route_index": 1,
+			"end_state": "sleep",
+			"end_target": [
+				1241.75,
+				309.100006103516
+			],
+			"entry_points": [
+				[
+					1234.69494628906,
+					319.105682373047
+				]
+			],
+			"max_frame_step_px": 0.274702429771423,
+			"max_plan_us": 33,
+			"minutes": 1.23333333333333,
+			"name": "entrada_abrigo",
+			"plans_after": 3,
+			"plans_before": 2,
+			"samples": [
+				{
+					"minutes": 0.0166666666666667,
+					"position": [
+						1230.23449707031,
+						326.925415039062
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				},
+				{
+					"minutes": 1.01666666666667,
+					"position": [
+						1238.33605957031,
+						313.942474365234
+					],
+					"state": "home",
+					"trough_C": 0.339619999999998
+				}
+			],
+			"start": [
+				1230.23449707031,
+				326.925415039062
+			],
+			"walked_px": 18.8016444072127
+		}
+	],
+	"output_folder": "/home/runner/work/Ilha-Viva/Ilha-Viva/diagnostic-pf40/capturas/manejo-640x360",
+	"physics_step_seconds": 0.0166666666666667,
+	"rendered": true,
+	"resources_granted": false,
+	"shelter": [
+		1241.75,
+		309.100006103516
+	],
+	"threat": {
+		"animal_forced": false,
+		"end": [
+			1332.12048339844,
+			320.787414550781
+		],
+		"fled": true,
+		"hero_staged": true,
+		"start": [
+			1265.00317382812,
+			349.249206542969
+		]
+	}
+}

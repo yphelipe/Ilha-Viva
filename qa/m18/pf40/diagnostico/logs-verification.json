@@ -1,0 +1,206 @@
+{
+  "variants": [
+    {
+      "variant": "animal-icons",
+      "exit_code": 0,
+      "expected_marker": "PF37_ANIMAL_ICONS_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 139,
+      "log_sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51"
+    },
+    {
+      "variant": "animal-route",
+      "exit_code": 0,
+      "expected_marker": "PF38_ANIMAL_ROUTE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 3965,
+      "log_sha256": "5b2e7e26bc27129ef1167b4ed9677dfdb19da3f25ee16454eceb43254fe9e891"
+    },
+    {
+      "variant": "clock-hud",
+      "exit_code": 0,
+      "expected_marker": "PF40_CLOCK_HUD_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 1942,
+      "log_sha256": "c8b23304850945603b2054f59484977e92b90ccefa9ad8b4ee3c426130186eca"
+    },
+    {
+      "variant": "first-day",
+      "exit_code": 0,
+      "expected_marker": "PF37_FIRST_DAY_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 706,
+      "log_sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52"
+    },
+    {
+      "variant": "hud-layout",
+      "exit_code": 0,
+      "expected_marker": "PF38_HUD_LAYOUT_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 8332,
+      "log_sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad"
+    },
+    {
+      "variant": "husbandry-models",
+      "exit_code": 0,
+      "expected_marker": "PF38_HUSBANDRY_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 1213,
+      "log_sha256": "dfdb900cce15ed8686c06e3864d9f838298e444d1d44c0d392d38cd3ddbda949"
+    },
+    {
+      "variant": "manejo-640x360",
+      "exit_code": 0,
+      "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 390287,
+      "log_sha256": "2f307d335041c58b0e953f4c7d32936641b5158abdc3cb729a4ad6327dc6c6b9"
+    },
+    {
+      "variant": "manejo-780x360",
+      "exit_code": 0,
+      "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 390287,
+      "log_sha256": "672f5ce0ab8ab56f363d477b19063778a7e426cc3f44bd736417af75266f6f72"
+    },
+    {
+      "variant": "modal-ui",
+      "exit_code": 0,
+      "expected_marker": "PF37_MODAL_UI_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 131,
+      "log_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+    },
+    {
+      "variant": "npc-time",
+      "exit_code": 0,
+      "expected_marker": "PF39_NPC_TIME_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 1232,
+      "log_sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab"
+    },
+    {
+      "variant": "occlusion-gate",
+      "exit_code": 0,
+      "expected_marker": "PF40_OCCLUSION_GATE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 1403,
+      "log_sha256": "02f4408178c316345bb495ab8e66f1fdeea41d65cd19824d73e4d7ba031914fd"
+    },
+    {
+      "variant": "pedidos-640x360",
+      "exit_code": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 378379,
+      "log_sha256": "64f6c85e794075fa079cb45b2fba77a8aa43ce25b35630451e8011209bc95eb7"
+    },
+    {
+      "variant": "pedidos-780x360",
+      "exit_code": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 378379,
+      "log_sha256": "c960a1a0148ff5ba1c8815265cb1cac94a6c622c446b4605d599f7eec4bdac56"
+    },
+    {
+      "variant": "primeiro-dia-640x360",
+      "exit_code": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 382000,
+      "log_sha256": "4efaf4434f38a13d40ad77f8ef4e248927846e54e98f66d1c64238891dbf4bd3"
+    },
+    {
+      "variant": "primeiro-dia-780x360",
+      "exit_code": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 382000,
+      "log_sha256": "8f205b8caf85644b56766dd82a767823ca2337f19c7d3d6264fdd93ae161683f"
+    },
+    {
+      "variant": "resident-load-640x360",
+      "exit_code": 0,
+      "expected_marker": "PF40_RESIDENT_LOAD_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 845501,
+      "log_sha256": "785b26c26cb1ec150cf525ca47b70bf781bf27b43881ea469b49eb6e320b1cff"
+    },
+    {
+      "variant": "resident-load-780x360",
+      "exit_code": 0,
+      "expected_marker": "PF40_RESIDENT_LOAD_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 845501,
+      "log_sha256": "6c7209cf34779b8dd623fdb5e1932833cb840baf41540a434a6655e9527f56c1"
+    },
+    {
+      "variant": "resident-load",
+      "exit_code": 0,
+      "expected_marker": "PF40_RESIDENT_LOAD_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 2560,
+      "log_sha256": "69186387da470609615da97fb8c611ea880abce599d7cd652f997a6ed47b73b2"
+    },
+    {
+      "variant": "sleep-scene",
+      "exit_code": 0,
+      "expected_marker": "PF37_SLEEP_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 174,
+      "log_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+    },
+    {
+      "variant": "tempo-mundo-640x360",
+      "exit_code": 0,
+      "expected_marker": "PF39_WORLD_TIME_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 387036,
+      "log_sha256": "b9bebbc83266eabcda3def901f76625369bb1269a252a88629eeb26d50216996"
+    },
+    {
+      "variant": "tempo-mundo-780x360",
+      "exit_code": 0,
+      "expected_marker": "PF39_WORLD_TIME_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 387036,
+      "log_sha256": "8c6d97342cedc319f2ca3ece713c9bd084db6d22f948e524ba6d337749763fba"
+    },
+    {
+      "variant": "world-time",
+      "exit_code": 0,
+      "expected_marker": "PF39_WORLD_TIME_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_bytes": 4065,
+      "log_sha256": "c58d013e2ea48563660fc1f0c90bb5f22a1b8418be9b6a4777167a532740a9d0"
+    }
+  ],
+  "variant_count": 22,
+  "all_engine_exits_zero": true,
+  "all_markers_found": true,
+  "invalid_lines": []
+}

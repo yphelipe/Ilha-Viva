@@ -1,0 +1,211 @@
+{
+	"cases": [
+		{
+			"accepted": true,
+			"acquisitions": 69,
+			"defects": 0.0,
+			"errors": [],
+			"expected": true,
+			"name": "visible",
+			"report_points": 23,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": true,
+			"acquisitions": 69,
+			"defects": 0.0,
+			"errors": [],
+			"expected": true,
+			"name": "threshold_half",
+			"report_points": 23,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": true,
+			"acquisitions": 69,
+			"defects": 0.0,
+			"errors": [],
+			"expected": true,
+			"name": "hidden_initial_hero",
+			"report_points": 23,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": true,
+			"acquisitions": 69,
+			"defects": 0.0,
+			"errors": [],
+			"expected": true,
+			"name": "interior_initial_room",
+			"report_points": 23,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 69,
+			"defects": 23.0,
+			"errors": [],
+			"expected": false,
+			"name": "known_occlusion",
+			"report_points": 23,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 3,
+			"defects": 0.0,
+			"errors": [
+				"empty_hero_mask:fixture",
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "empty_hero_mask",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 3,
+			"defects": 0.0,
+			"errors": [
+				"empty_image:fixture",
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "missing_reference",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 3,
+			"defects": 0.0,
+			"errors": [
+				"image_size_mismatch:fixture",
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "image_size_mismatch",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 0,
+			"defects": 0.0,
+			"errors": [
+				"empty_building_selection",
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "empty_buildings",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 0,
+			"defects": 0.0,
+			"errors": [
+				"empty_building_selection",
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "unknown_building",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 0,
+			"defects": 0.0,
+			"errors": [
+				"missing_room:fixture",
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "missing_room",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 0,
+			"defects": 0.0,
+			"errors": [
+				"invalid_polygon:fixture",
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "invalid_polygon",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 0,
+			"defects": 0.0,
+			"errors": [
+				"no_valid_points"
+			],
+			"expected": false,
+			"name": "all_points_blocked",
+			"report_points": 0,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 69,
+			"defects": 0,
+			"errors": [],
+			"expected": false,
+			"name": "report_write_failure",
+			"report_points": 0,
+			"report_present": false,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 69,
+			"defects": 23.0,
+			"errors": [
+				"png_write:oclusao_fixture_94_84.png"
+			],
+			"expected": false,
+			"name": "png_write_failure",
+			"report_points": 23,
+			"report_present": true,
+			"restored": true
+		},
+		{
+			"accepted": false,
+			"acquisitions": 0,
+			"defects": 0,
+			"errors": [],
+			"expected": false,
+			"name": "output_is_file",
+			"report_points": 0,
+			"report_present": false,
+			"restored": true
+		}
+	],
+	"checks": 124,
+	"failures": [],
+	"image_acquisition": "explicit synthetic provider",
+	"production_scene_tested": false,
+	"rendered": false,
+	"scope": "real architectural probe control flow and pixel criterion with known synthetic images"
+}

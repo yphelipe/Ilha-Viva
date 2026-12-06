@@ -1,0 +1,7 @@
+{
+  "variant": "npc-time",
+  "engine_exit": 0,
+  "expected_marker": "PF39_NPC_TIME_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

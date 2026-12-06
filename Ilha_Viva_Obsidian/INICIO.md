@@ -5,14 +5,14 @@ versao: "CP-2026-12-06-PF40"
 
 ## Retomada vigente | PF-40, 06/12/2026
 
-Começar por [[docs/checkpoints/CP-2026-12-06-PF40]] e [[docs/CHECKPOINT_CONTINUIDADE]]. **TESTADO_LOCALMENTE_CI_PENDENTE**, Godot 4.6.3, M18-PF40, branch `claude/chatgpt-m18-continuidade`, fonte publicada `c8a4e2fa`, base de fechamento `e02a72f8`.
+Começar por [[docs/checkpoints/CP-2026-12-06-PF40]] e [[docs/CHECKPOINT_CONTINUIDADE]]. **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, Godot 4.6.3, M18-PF40, branch `claude/chatgpt-m18-continuidade`, fonte publicada `c8a4e2fa`, base de fechamento `e02a72f8`.
 
 - [QA PF40](../qa/m18/pf40/README.md): relógio/rótulos, carga dos moradores e contrato de oclusão, com baselines e negativos.
-- [[docs/ROADMAP]]: fechar CI e artefatos; depois, percurso completo, copas, paridade e desempenho.
-- [[docs/checkpoints/CP-2026-12-06-PF39]]: último APK tecnicamente verificado e evidências anteriores preservadas.
+- [[docs/ROADMAP]]: percurso completo, copas, paridade e desempenho; CI PF40 fechado.
+- [[docs/checkpoints/CP-2026-12-06-PF39]]: APK e evidências históricos preservados.
 
-<!-- PF40_CI_PENDENTE -->
-PF39.V1/V2 já estão implementadas e testadas localmente. CI, capturas e APK PF40 continuam pendentes; aprovação humana, IV-21 e Galaxy S23 não foram inferidos dos testes. Não reiniciar o projeto nem tratar os artefatos PF39 como builds PF40.
+<!-- PF40_CI_FECHADO -->
+**PF40 validada tecnicamente com pendências.** CI nativo [47680466493](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466493) e diagnóstico [47680466540](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540) concluídos para `c8a4e2fa`. Projeto, APK ARM64, hashes, fontes e paisagem `userLandscape` (11) conferidos; 43 logs distribuídos sem erros, 62 capturas reais catalogadas e fachadas com 309 pontos/zero defeitos. Evidências e limites no snapshot PF40 e em `qa/m18/pf40/ci-final/`. O certificado debug difere do PF39: atualização sobre a instalação anterior e preservação de dados no aparelho não foram validadas. Próxima frente: percurso dos moradores e copas sobrepostas; PF39.L1/L2, arte/IV-21, marcha do cardeal e S23 permanecem abertos.
 
 ## Retomada histórica PF-39, 06/12/2026
 

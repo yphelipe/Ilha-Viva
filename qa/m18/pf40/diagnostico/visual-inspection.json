@@ -1,0 +1,186 @@
+{
+  "inspected_images": 12,
+  "inspection_type": "Assistente inspecionou os arquivos originais usando view_image, sem modificar ou recompor pixels.",
+  "human_or_device_approval": false,
+  "entries": [
+    {
+      "file": "artifact/capturas/tempo-mundo-640x360/pf39_tempo_10x.png",
+      "inspected_via": "view_image",
+      "speed_label_seen": "10×",
+      "hud_clock_seen": "06:16",
+      "readable_speed_and_clock": true,
+      "observations": [
+        "Rótulo de velocidade visível no topo direito; horário 06:16 visível no topo esquerdo.",
+        "Cenário rural renderizado, com HUD e controles presentes."
+      ],
+      "limits": [
+        "Imagem estática; não demonstra sozinha a trajetória, o consumo ou a equivalência temporal."
+      ]
+    },
+    {
+      "file": "artifact/capturas/tempo-mundo-640x360/pf39_tempo_1x.png",
+      "inspected_via": "view_image",
+      "speed_label_seen": "1×",
+      "hud_clock_seen": "06:16",
+      "readable_speed_and_clock": true,
+      "observations": [
+        "Rótulo de velocidade visível no topo direito; horário 06:16 visível no topo esquerdo.",
+        "Cenário rural renderizado, com HUD e controles presentes."
+      ],
+      "limits": [
+        "Imagem estática; não demonstra sozinha a trajetória, o consumo ou a equivalência temporal."
+      ]
+    },
+    {
+      "file": "artifact/capturas/tempo-mundo-640x360/pf39_tempo_60x.png",
+      "inspected_via": "view_image",
+      "speed_label_seen": "60×",
+      "hud_clock_seen": "06:16",
+      "readable_speed_and_clock": true,
+      "observations": [
+        "Rótulo de velocidade visível no topo direito; horário 06:16 visível no topo esquerdo.",
+        "Cenário rural renderizado, com HUD e controles presentes."
+      ],
+      "limits": [
+        "Imagem estática; não demonstra sozinha a trajetória, o consumo ou a equivalência temporal."
+      ]
+    },
+    {
+      "file": "artifact/capturas/resident-load-640x360/pf40_01_carga_trabalho.png",
+      "inspected_via": "view_image",
+      "hud_clock_seen": "09:02",
+      "place_seen": "Venda da Helena",
+      "observations": [
+        "Mensagem Partida carregada. visível.",
+        "Helena está discernível no interior da venda aberta."
+      ],
+      "limits": [
+        "Quadro estático não comprova sozinho a limpeza do acumulador, a continuação da rota nem a atividade; esses pontos dependem das verificações e snapshots JSON."
+      ],
+      "resident_clearly_distinguishable": true
+    },
+    {
+      "file": "artifact/capturas/resident-load-640x360/pf40_02_carga_rota_anterior.png",
+      "inspected_via": "view_image",
+      "hud_clock_seen": "08:02",
+      "place_seen": "Povoado e Lagoa",
+      "observations": [
+        "Mensagem Partida carregada. visível.",
+        "Enquadramento da área de rota e ação contextual Conversar com Clara visíveis. Clara não é claramente distinguível junto à fachada nestes quadros."
+      ],
+      "limits": [
+        "Estas imagens não permitem aprovar visualmente travessia, oclusão ou naturalidade da rota.",
+        "A limitação visual não demonstra defeito de carregamento. A restauração do modelo, os quadros e a continuação da rota foram verificados pelos asserts e snapshots JSON."
+      ],
+      "resident_clearly_distinguishable": false
+    },
+    {
+      "file": "artifact/capturas/resident-load-640x360/pf40_03_carga_rota_futura.png",
+      "inspected_via": "view_image",
+      "hud_clock_seen": "08:02",
+      "place_seen": "Povoado e Lagoa",
+      "observations": [
+        "Mensagem Partida carregada. visível.",
+        "Enquadramento da área de rota e ação contextual Conversar com Clara visíveis. Clara não é claramente distinguível junto à fachada nestes quadros."
+      ],
+      "limits": [
+        "Estas imagens não permitem aprovar visualmente travessia, oclusão ou naturalidade da rota.",
+        "A limitação visual não demonstra defeito de carregamento. A restauração do modelo, os quadros e a continuação da rota foram verificados pelos asserts e snapshots JSON."
+      ],
+      "resident_clearly_distinguishable": false
+    },
+    {
+      "file": "artifact/capturas/tempo-mundo-780x360/pf39_tempo_10x.png",
+      "inspected_via": "view_image",
+      "speed_label_seen": "10×",
+      "hud_clock_seen": "06:16",
+      "readable_speed_and_clock": true,
+      "observations": [
+        "Rótulo de velocidade visível no topo direito; horário 06:16 visível no topo esquerdo.",
+        "Cenário rural renderizado, com HUD e controles presentes."
+      ],
+      "limits": [
+        "Imagem estática; não demonstra sozinha a trajetória, o consumo ou a equivalência temporal."
+      ]
+    },
+    {
+      "file": "artifact/capturas/tempo-mundo-780x360/pf39_tempo_1x.png",
+      "inspected_via": "view_image",
+      "speed_label_seen": "1×",
+      "hud_clock_seen": "06:16",
+      "readable_speed_and_clock": true,
+      "observations": [
+        "Rótulo de velocidade visível no topo direito; horário 06:16 visível no topo esquerdo.",
+        "Cenário rural renderizado, com HUD e controles presentes."
+      ],
+      "limits": [
+        "Imagem estática; não demonstra sozinha a trajetória, o consumo ou a equivalência temporal."
+      ]
+    },
+    {
+      "file": "artifact/capturas/tempo-mundo-780x360/pf39_tempo_60x.png",
+      "inspected_via": "view_image",
+      "speed_label_seen": "60×",
+      "hud_clock_seen": "06:16",
+      "readable_speed_and_clock": true,
+      "observations": [
+        "Rótulo de velocidade visível no topo direito; horário 06:16 visível no topo esquerdo.",
+        "Cenário rural renderizado, com HUD e controles presentes."
+      ],
+      "limits": [
+        "Imagem estática; não demonstra sozinha a trajetória, o consumo ou a equivalência temporal."
+      ]
+    },
+    {
+      "file": "artifact/capturas/resident-load-780x360/pf40_01_carga_trabalho.png",
+      "inspected_via": "view_image",
+      "hud_clock_seen": "09:02",
+      "place_seen": "Venda da Helena",
+      "observations": [
+        "Mensagem Partida carregada. visível.",
+        "Helena está discernível no interior da venda aberta."
+      ],
+      "limits": [
+        "Quadro estático não comprova sozinho a limpeza do acumulador, a continuação da rota nem a atividade; esses pontos dependem das verificações e snapshots JSON."
+      ],
+      "resident_clearly_distinguishable": true
+    },
+    {
+      "file": "artifact/capturas/resident-load-780x360/pf40_02_carga_rota_anterior.png",
+      "inspected_via": "view_image",
+      "hud_clock_seen": "08:02",
+      "place_seen": "Povoado e Lagoa",
+      "observations": [
+        "Mensagem Partida carregada. visível.",
+        "Enquadramento da área de rota e ação contextual Conversar com Clara visíveis. Clara não é claramente distinguível junto à fachada nestes quadros."
+      ],
+      "limits": [
+        "Estas imagens não permitem aprovar visualmente travessia, oclusão ou naturalidade da rota.",
+        "A limitação visual não demonstra defeito de carregamento. A restauração do modelo, os quadros e a continuação da rota foram verificados pelos asserts e snapshots JSON."
+      ],
+      "resident_clearly_distinguishable": false
+    },
+    {
+      "file": "artifact/capturas/resident-load-780x360/pf40_03_carga_rota_futura.png",
+      "inspected_via": "view_image",
+      "hud_clock_seen": "08:02",
+      "place_seen": "Povoado e Lagoa",
+      "observations": [
+        "Mensagem Partida carregada. visível.",
+        "Enquadramento da área de rota e ação contextual Conversar com Clara visíveis. Clara não é claramente distinguível junto à fachada nestes quadros."
+      ],
+      "limits": [
+        "Estas imagens não permitem aprovar visualmente travessia, oclusão ou naturalidade da rota.",
+        "A limitação visual não demonstra defeito de carregamento. A restauração do modelo, os quadros e a continuação da rota foram verificados pelos asserts e snapshots JSON."
+      ],
+      "resident_clearly_distinguishable": false
+    }
+  ],
+  "limit": "Capturas dirigidas em Linux, 640×360 e 780×360. Não é avaliação de animação contínua, aprovação artística IV21 ou teste em S23. As quatro capturas de rota não aprovam travessia nem oclusão de Clara.",
+  "second_inspection": {
+    "reviewer": "Assistente coordenador do projeto",
+    "inspected_original_pngs": 12,
+    "agreement": "Confirma relógios/rótulos nas seis imagens de tempo, Helena discernível nas duas imagens de trabalho e Clara não claramente distinguível nas quatro de rota.",
+    "artistic_or_device_approval": false
+  }
+}

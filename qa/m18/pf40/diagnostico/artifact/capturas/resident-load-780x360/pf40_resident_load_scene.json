@@ -1,0 +1,293 @@
+{
+	"cases": [
+		{
+			"after_load": {
+				"clock": 144542.0,
+				"residents": {
+					"clara": {
+						"cur_frame_id": "mc_clara_work_00",
+						"dir": "right",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(1916.0, 525.0)",
+						"stop_timer": 0.0,
+						"visible": true,
+						"visual_pos": "(1916.19, 524.9)",
+						"work_t": 0.0
+					},
+					"helena": {
+						"cur_frame_id": "mc_helena_work_00",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2196.0, 409.0)",
+						"stop_timer": 0.0,
+						"visible": true,
+						"visual_pos": "(2196.13, 409.0)",
+						"work_t": 0.0
+					},
+					"tobias": {
+						"cur_frame_id": "mc_tobias_idle_south",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2356.0, 554.0)",
+						"stop_timer": 0.0,
+						"visible": false,
+						"visual_pos": "(2356.0, 554.0)",
+						"work_t": 0.0
+					}
+				}
+			},
+			"before_load": {
+				"clock": 144562.0,
+				"residents": {
+					"clara": {
+						"cur_frame_id": "mc_clara_work_01",
+						"dir": "right",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(1916.0, 525.0)",
+						"stop_timer": 21.2166666666667,
+						"visible": true,
+						"visual_pos": "(1916.189, 524.9003)",
+						"work_t": 21.1000000000001
+					},
+					"helena": {
+						"cur_frame_id": "mc_helena_work_06",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2196.0, 409.0)",
+						"stop_timer": 81.1999999999967,
+						"visible": true,
+						"visual_pos": "(2196.129, 409.0001)",
+						"work_t": 81.08333333333
+					},
+					"tobias": {
+						"cur_frame_id": "mc_tobias_idle_south",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2382.0, 525.0)",
+						"stop_timer": 0.0,
+						"visible": false,
+						"visual_pos": "(2356.0, 554.0)",
+						"work_t": 0.0
+					}
+				}
+			},
+			"loaded_abs_minute": 144542.0,
+			"model_activity_after_resume": "trabalhar",
+			"model_position_after_resume": [
+				2196.0,
+				482.0
+			],
+			"name": "pf40_01_carga_trabalho",
+			"resident": "helena",
+			"route_points_after_resume": 0
+		},
+		{
+			"after_load": {
+				"clock": 145922.0,
+				"residents": {
+					"clara": {
+						"cur_frame_id": "mc_clara_walk_east_00",
+						"dir": "right",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(1965.0, 576.0)",
+						"stop_timer": 0.0,
+						"visible": true,
+						"visual_pos": "(1964.884, 576.2766)",
+						"work_t": 0.0
+					},
+					"helena": {
+						"cur_frame_id": "mc_helena_work_00",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2196.0, 409.0)",
+						"stop_timer": 0.0,
+						"visible": true,
+						"visual_pos": "(2196.13, 409.0)",
+						"work_t": 0.0
+					},
+					"tobias": {
+						"cur_frame_id": "mc_tobias_idle_south",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2356.0, 554.0)",
+						"stop_timer": 0.0,
+						"visible": false,
+						"visual_pos": "(2356.0, 554.0)",
+						"work_t": 0.0
+					}
+				}
+			},
+			"before_load": {
+				"clock": 145934.0,
+				"residents": {
+					"clara": {
+						"cur_frame_id": "mc_clara_idle_west",
+						"dir": "left",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2145.0, 522.0)",
+						"stop_timer": 1.25,
+						"visible": true,
+						"visual_pos": "(2145.479, 522.2572)",
+						"work_t": 0.0
+					},
+					"helena": {
+						"cur_frame_id": "mc_helena_work_08",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2196.0, 409.0)",
+						"stop_timer": 13.2000000000002,
+						"visible": true,
+						"visual_pos": "(2196.129, 409.0001)",
+						"work_t": 13.0833333333336
+					},
+					"tobias": {
+						"cur_frame_id": "mc_tobias_idle_north",
+						"dir": "up",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2356.0, 554.0)",
+						"stop_timer": 149.216666666678,
+						"visible": false,
+						"visual_pos": "(2356.0, 554.0)",
+						"work_t": 0.0
+					}
+				}
+			},
+			"loaded_abs_minute": 145922.0,
+			"model_activity_after_resume": "ir_trabalhar",
+			"model_position_after_resume": [
+				2013.4052734375,
+				557.693359375
+			],
+			"name": "pf40_02_carga_rota_anterior",
+			"resident": "clara",
+			"route_points_after_resume": 34
+		},
+		{
+			"after_load": {
+				"clock": 145922.0,
+				"residents": {
+					"clara": {
+						"cur_frame_id": "mc_clara_walk_east_00",
+						"dir": "right",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(1965.0, 576.0)",
+						"stop_timer": 0.0,
+						"visible": true,
+						"visual_pos": "(1964.884, 576.2766)",
+						"work_t": 0.0
+					},
+					"helena": {
+						"cur_frame_id": "mc_helena_work_00",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2196.0, 409.0)",
+						"stop_timer": 0.0,
+						"visible": true,
+						"visual_pos": "(2196.13, 409.0)",
+						"work_t": 0.0
+					},
+					"tobias": {
+						"cur_frame_id": "mc_tobias_idle_south",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2356.0, 554.0)",
+						"stop_timer": 0.0,
+						"visible": false,
+						"visual_pos": "(2356.0, 554.0)",
+						"work_t": 0.0
+					}
+				}
+			},
+			"before_load": {
+				"clock": 144390.0,
+				"residents": {
+					"clara": {
+						"cur_frame_id": "mc_clara_idle_south",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(1954.0, 563.0)",
+						"stop_timer": 0.0,
+						"visible": false,
+						"visual_pos": "(1954.3, 562.6)",
+						"work_t": 0.0
+					},
+					"helena": {
+						"cur_frame_id": "mc_helena_idle_south",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2236.0, 449.0)",
+						"stop_timer": 0.0,
+						"visible": false,
+						"visual_pos": "(2236.3, 449.3)",
+						"work_t": 0.0
+					},
+					"tobias": {
+						"cur_frame_id": "mc_tobias_idle_south",
+						"dir": "down",
+						"pending_minutes": 0.0,
+						"phase": 0.0,
+						"position": "(2382.0, 525.0)",
+						"stop_timer": 0.0,
+						"visible": false,
+						"visual_pos": "(2381.64, 525.2)",
+						"work_t": 0.0
+					}
+				}
+			},
+			"loaded_abs_minute": 145922.0,
+			"model_activity_after_resume": "ir_trabalhar",
+			"model_position_after_resume": [
+				2013.4052734375,
+				557.693359375
+			],
+			"name": "pf40_03_carga_rota_futura",
+			"resident": "clara",
+			"route_points_after_resume": 34
+		}
+	],
+	"checks": 59,
+	"clock_step_minutes": 2.0,
+	"failures": [],
+	"hero_camera_staged": true,
+	"images": [
+		"pf40_01_carga_trabalho.png",
+		"pf40_02_carga_rota_anterior.png",
+		"pf40_03_carga_rota_futura.png"
+	],
+	"limit": "Cena dirigida no Godot, com fauna pausada e câmera posicionada. Não comprova colisão completa das rotas, campanha prolongada, aprovação artística nem aparelho físico.",
+	"negative": false,
+	"other_fauna_paused": true,
+	"real_menu_signals": true,
+	"rendered": true,
+	"resident_activities_forced": false,
+	"resident_positions_forced": false,
+	"resident_routes_forced": false,
+	"route_checkpoint": {
+		"activity": "ir_trabalhar",
+		"day": 101,
+		"minute": 482.0,
+		"points": 35,
+		"position": [
+			1964.8837890625,
+			576.276611328125
+		],
+		"resident": "clara"
+	}
+}

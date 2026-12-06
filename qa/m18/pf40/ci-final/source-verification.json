@@ -1,0 +1,26 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "source_tree": "f64f8ceb510095be62539a2ba01f479da1571cd2",
+  "method": "Exact immutable Git blobs, not mutable worktree files.",
+  "extensions": [
+    ".cfg",
+    ".gd",
+    ".gdshader",
+    ".godot",
+    ".json",
+    ".tres",
+    ".tscn"
+  ],
+  "files_checked": 443,
+  "missing": [],
+  "mismatches": [],
+  "package_bytes": 24192018,
+  "package_sha256": "4ad54a2e3576ebbe162d3a287d72a8e0fdda0a96820df42cd7c1b6e642ab6e9f",
+  "package_crc_valid": true,
+  "package_zip_entries": 8204,
+  "files_manifest": {
+    "path": "source-files.json.gz",
+    "sha256": "a3fd253aa1787725979530815f0087537cb4c2ee2e51276280cb93ac89820d33",
+    "uncompressed_sha256": "4ecad419d61b71613f9880e54c160a4ac80ddf83c6906bb2d91a6716332028dc"
+  }
+}

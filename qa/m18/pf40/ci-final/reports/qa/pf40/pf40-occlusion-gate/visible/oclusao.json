@@ -1,0 +1,222 @@
+{
+	"defeitos": 0,
+	"errors": [],
+	"image_provider": "injected_fixture",
+	"other_actors_hidden": true,
+	"passed": true,
+	"pontos": [
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 94.0,
+			"y": 84.0
+		},
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 104.0,
+			"y": 84.0
+		},
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 114.0,
+			"y": 84.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 124.0,
+			"y": 84.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 84.0,
+			"y": 94.0
+		},
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 94.0,
+			"y": 94.0
+		},
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 104.0,
+			"y": 94.0
+		},
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 114.0,
+			"y": 94.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 124.0,
+			"y": 94.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 84.0,
+			"y": 104.0
+		},
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 94.0,
+			"y": 104.0
+		},
+		{
+			"atras": true,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 114.0,
+			"y": 104.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 124.0,
+			"y": 104.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 84.0,
+			"y": 114.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 94.0,
+			"y": 114.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 104.0,
+			"y": 114.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 114.0,
+			"y": 114.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 124.0,
+			"y": 114.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 84.0,
+			"y": 124.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 94.0,
+			"y": 124.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 104.0,
+			"y": 124.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 114.0,
+			"y": 124.0
+		},
+		{
+			"atras": false,
+			"caixa": 560,
+			"defeito": false,
+			"id": "fixture",
+			"visibilidade": 1.0,
+			"x": 124.0,
+			"y": 124.0
+		}
+	],
+	"rendered": false,
+	"scope": "architectural_facades_only",
+	"selected_buildings": 1,
+	"skipped_collision_points": 0,
+	"valid": true,
+	"visibility_threshold": 0.5
+}

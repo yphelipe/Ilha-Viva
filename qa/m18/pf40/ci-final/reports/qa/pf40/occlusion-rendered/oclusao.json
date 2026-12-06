@@ -1,0 +1,2796 @@
+{
+	"defeitos": 0,
+	"errors": [],
+	"image_provider": "viewport",
+	"other_actors_hidden": true,
+	"passed": true,
+	"pontos": [
+		{
+			"atras": true,
+			"caixa": 12936,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 793.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12972,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 803.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12978,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 813.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12914,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.65,
+			"x": 823.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12898,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 783.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12958,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 793.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12917,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 803.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12954,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 813.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 13224,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.68,
+			"x": 823.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 13181,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 833.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 13578,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.7,
+			"x": 843.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12904,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 763.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12958,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.68,
+			"x": 773.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12885,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 783.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12924,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 793.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12908,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.66,
+			"x": 823.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 13553,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.68,
+			"x": 833.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12889,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 843.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12882,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 853.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12861,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 863.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12884,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.7,
+			"x": 873.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12967,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 753.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12943,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.68,
+			"x": 763.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12963,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.66,
+			"x": 773.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12843,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 853.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12894,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 863.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12918,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.7,
+			"x": 873.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12917,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.72,
+			"x": 883.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12908,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.73,
+			"x": 893.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12918,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.66,
+			"x": 733.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12971,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.66,
+			"x": 743.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12985,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.67,
+			"x": 753.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12965,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.66,
+			"x": 763.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12961,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 873.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12822,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.7,
+			"x": 883.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12916,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.75,
+			"x": 893.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12985,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.94,
+			"x": 903.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 13025,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 913.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12851,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.68,
+			"x": 723.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12912,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.68,
+			"x": 733.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12899,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.66,
+			"x": 743.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12917,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.94,
+			"x": 903.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12995,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 913.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12887,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.79,
+			"x": 703.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12930,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.78,
+			"x": 713.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12858,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.7,
+			"x": 723.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12927,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.68,
+			"x": 733.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12834,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.74,
+			"x": 893.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12962,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 913.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12932,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 683.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12913,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.93,
+			"x": 693.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12888,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.79,
+			"x": 703.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12919,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.76,
+			"x": 713.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12870,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.71,
+			"x": 873.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12875,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 883.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12807,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.72,
+			"x": 893.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12908,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.97,
+			"x": 903.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12975,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 683.0,
+			"y": 332.0
+		},
+		{
+			"atras": true,
+			"caixa": 12887,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.74,
+			"x": 703.0,
+			"y": 332.0
+		},
+		{
+			"atras": true,
+			"caixa": 12865,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.78,
+			"x": 873.0,
+			"y": 332.0
+		},
+		{
+			"atras": false,
+			"caixa": 12952,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 883.0,
+			"y": 332.0
+		},
+		{
+			"atras": false,
+			"caixa": 13009,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 683.0,
+			"y": 342.0
+		},
+		{
+			"atras": false,
+			"caixa": 12956,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 693.0,
+			"y": 342.0
+		},
+		{
+			"atras": true,
+			"caixa": 12895,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.97,
+			"x": 703.0,
+			"y": 342.0
+		},
+		{
+			"atras": true,
+			"caixa": 12937,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 853.0,
+			"y": 342.0
+		},
+		{
+			"atras": true,
+			"caixa": 12831,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.94,
+			"x": 863.0,
+			"y": 342.0
+		},
+		{
+			"atras": false,
+			"caixa": 12896,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 873.0,
+			"y": 342.0
+		},
+		{
+			"atras": false,
+			"caixa": 12920,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 683.0,
+			"y": 352.0
+		},
+		{
+			"atras": false,
+			"caixa": 12978,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 693.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12946,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 703.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12940,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.89,
+			"x": 713.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12951,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.69,
+			"x": 723.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12774,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.88,
+			"x": 833.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12911,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 843.0,
+			"y": 352.0
+		},
+		{
+			"atras": false,
+			"caixa": 12961,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 853.0,
+			"y": 352.0
+		},
+		{
+			"atras": false,
+			"caixa": 12978,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 703.0,
+			"y": 362.0
+		},
+		{
+			"atras": false,
+			"caixa": 12942,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 713.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12956,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.99,
+			"x": 723.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12848,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.71,
+			"x": 733.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12914,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.63,
+			"x": 743.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12894,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.58,
+			"x": 753.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12919,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.79,
+			"x": 813.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12841,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.97,
+			"x": 823.0,
+			"y": 362.0
+		},
+		{
+			"atras": false,
+			"caixa": 12923,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 833.0,
+			"y": 362.0
+		},
+		{
+			"atras": false,
+			"caixa": 12900,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 843.0,
+			"y": 362.0
+		},
+		{
+			"atras": false,
+			"caixa": 12948,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 733.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 13005,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 743.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 12963,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 753.0,
+			"y": 372.0
+		},
+		{
+			"atras": true,
+			"caixa": 12916,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.99,
+			"x": 763.0,
+			"y": 372.0
+		},
+		{
+			"atras": true,
+			"caixa": 12972,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.81,
+			"x": 773.0,
+			"y": 372.0
+		},
+		{
+			"atras": true,
+			"caixa": 12945,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.7,
+			"x": 783.0,
+			"y": 372.0
+		},
+		{
+			"atras": true,
+			"caixa": 12949,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 0.85,
+			"x": 793.0,
+			"y": 372.0
+		},
+		{
+			"atras": true,
+			"caixa": 12939,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 803.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 12971,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 813.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 12944,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 823.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 13056,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 763.0,
+			"y": 382.0
+		},
+		{
+			"atras": false,
+			"caixa": 12992,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 773.0,
+			"y": 382.0
+		},
+		{
+			"atras": false,
+			"caixa": 12994,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 783.0,
+			"y": 382.0
+		},
+		{
+			"atras": false,
+			"caixa": 13000,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 793.0,
+			"y": 382.0
+		},
+		{
+			"atras": false,
+			"caixa": 12989,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 803.0,
+			"y": 382.0
+		},
+		{
+			"atras": false,
+			"caixa": 13057,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 783.0,
+			"y": 392.0
+		},
+		{
+			"atras": false,
+			"caixa": 13014,
+			"defeito": false,
+			"id": "casa",
+			"visibilidade": 1.0,
+			"x": 793.0,
+			"y": 392.0
+		},
+		{
+			"atras": true,
+			"caixa": 12935,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1059.0,
+			"y": 232.0
+		},
+		{
+			"atras": true,
+			"caixa": 12849,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1069.0,
+			"y": 232.0
+		},
+		{
+			"atras": true,
+			"caixa": 12900,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1079.0,
+			"y": 232.0
+		},
+		{
+			"atras": true,
+			"caixa": 12787,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1089.0,
+			"y": 232.0
+		},
+		{
+			"atras": true,
+			"caixa": 12855,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.67,
+			"x": 1039.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12884,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.67,
+			"x": 1049.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12893,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1059.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12864,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1069.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12890,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1079.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12864,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.7,
+			"x": 1089.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12879,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.7,
+			"x": 1099.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12902,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1109.0,
+			"y": 242.0
+		},
+		{
+			"atras": true,
+			"caixa": 12939,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1029.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12927,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1039.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12933,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1049.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12952,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.7,
+			"x": 1059.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12955,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.71,
+			"x": 1089.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 12925,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.71,
+			"x": 1099.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 13048,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.72,
+			"x": 1109.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 14629,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.73,
+			"x": 1119.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 13484,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1129.0,
+			"y": 252.0
+		},
+		{
+			"atras": true,
+			"caixa": 13966,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.71,
+			"x": 1009.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 13016,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.7,
+			"x": 1019.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12939,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1029.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12945,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1039.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12897,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.71,
+			"x": 1109.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 13556,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.7,
+			"x": 1119.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12940,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.67,
+			"x": 1129.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12895,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1139.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12849,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.71,
+			"x": 1149.0,
+			"y": 262.0
+		},
+		{
+			"atras": true,
+			"caixa": 12936,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.67,
+			"x": 989.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12948,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.67,
+			"x": 999.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 13040,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 1009.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12923,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1019.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12910,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.71,
+			"x": 1129.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12890,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.7,
+			"x": 1139.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 13207,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.72,
+			"x": 1149.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12861,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.73,
+			"x": 1159.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12930,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.72,
+			"x": 1169.0,
+			"y": 272.0
+		},
+		{
+			"atras": true,
+			"caixa": 12934,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 969.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12950,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.67,
+			"x": 979.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12914,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.66,
+			"x": 989.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12894,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 999.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12863,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.73,
+			"x": 1149.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12811,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.74,
+			"x": 1159.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12812,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.74,
+			"x": 1169.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12944,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.83,
+			"x": 1179.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 13518,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.99,
+			"x": 1189.0,
+			"y": 282.0
+		},
+		{
+			"atras": true,
+			"caixa": 12983,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.87,
+			"x": 959.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12942,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 969.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12893,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 979.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12907,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 989.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12786,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.75,
+			"x": 1169.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12916,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.83,
+			"x": 1179.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 13862,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.99,
+			"x": 1189.0,
+			"y": 292.0
+		},
+		{
+			"atras": true,
+			"caixa": 12973,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 949.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12968,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.87,
+			"x": 959.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12965,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.68,
+			"x": 969.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12876,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.83,
+			"x": 1179.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 12956,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.98,
+			"x": 1189.0,
+			"y": 302.0
+		},
+		{
+			"atras": true,
+			"caixa": 13024,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 949.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12915,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.75,
+			"x": 1159.0,
+			"y": 312.0
+		},
+		{
+			"atras": true,
+			"caixa": 12870,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.96,
+			"x": 1189.0,
+			"y": 312.0
+		},
+		{
+			"atras": false,
+			"caixa": 12931,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 949.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12930,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.87,
+			"x": 959.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12952,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.53,
+			"x": 969.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12988,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.64,
+			"x": 979.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12895,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.74,
+			"x": 1149.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12956,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.69,
+			"x": 1159.0,
+			"y": 322.0
+		},
+		{
+			"atras": true,
+			"caixa": 12921,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.92,
+			"x": 1169.0,
+			"y": 322.0
+		},
+		{
+			"atras": false,
+			"caixa": 12969,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1179.0,
+			"y": 322.0
+		},
+		{
+			"atras": false,
+			"caixa": 12923,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 969.0,
+			"y": 332.0
+		},
+		{
+			"atras": false,
+			"caixa": 12961,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 979.0,
+			"y": 332.0
+		},
+		{
+			"atras": false,
+			"caixa": 12900,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 989.0,
+			"y": 332.0
+		},
+		{
+			"atras": true,
+			"caixa": 12838,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.94,
+			"x": 999.0,
+			"y": 332.0
+		},
+		{
+			"atras": true,
+			"caixa": 12884,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.74,
+			"x": 1009.0,
+			"y": 332.0
+		},
+		{
+			"atras": true,
+			"caixa": 12881,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.72,
+			"x": 1129.0,
+			"y": 332.0
+		},
+		{
+			"atras": true,
+			"caixa": 12869,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.94,
+			"x": 1149.0,
+			"y": 332.0
+		},
+		{
+			"atras": false,
+			"caixa": 13008,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1159.0,
+			"y": 332.0
+		},
+		{
+			"atras": false,
+			"caixa": 12971,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 989.0,
+			"y": 342.0
+		},
+		{
+			"atras": false,
+			"caixa": 12951,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 999.0,
+			"y": 342.0
+		},
+		{
+			"atras": false,
+			"caixa": 12978,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1009.0,
+			"y": 342.0
+		},
+		{
+			"atras": true,
+			"caixa": 12975,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.96,
+			"x": 1019.0,
+			"y": 342.0
+		},
+		{
+			"atras": true,
+			"caixa": 12890,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.74,
+			"x": 1029.0,
+			"y": 342.0
+		},
+		{
+			"atras": true,
+			"caixa": 12927,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.74,
+			"x": 1109.0,
+			"y": 342.0
+		},
+		{
+			"atras": true,
+			"caixa": 12950,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.96,
+			"x": 1129.0,
+			"y": 342.0
+		},
+		{
+			"atras": false,
+			"caixa": 12926,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1139.0,
+			"y": 342.0
+		},
+		{
+			"atras": false,
+			"caixa": 12883,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1009.0,
+			"y": 352.0
+		},
+		{
+			"atras": false,
+			"caixa": 12943,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1019.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12933,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1029.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12968,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.88,
+			"x": 1039.0,
+			"y": 352.0
+		},
+		{
+			"atras": true,
+			"caixa": 12895,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.97,
+			"x": 1109.0,
+			"y": 352.0
+		},
+		{
+			"atras": false,
+			"caixa": 12922,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1119.0,
+			"y": 352.0
+		},
+		{
+			"atras": false,
+			"caixa": 12990,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1029.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12975,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1039.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12849,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.84,
+			"x": 1049.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12861,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 0.88,
+			"x": 1089.0,
+			"y": 362.0
+		},
+		{
+			"atras": true,
+			"caixa": 12803,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1099.0,
+			"y": 362.0
+		},
+		{
+			"atras": false,
+			"caixa": 12878,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1109.0,
+			"y": 362.0
+		},
+		{
+			"atras": false,
+			"caixa": 13052,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1049.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 12943,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1059.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 12921,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1069.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 12908,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1079.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 12883,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1089.0,
+			"y": 372.0
+		},
+		{
+			"atras": false,
+			"caixa": 13036,
+			"defeito": false,
+			"id": "celeiro",
+			"visibilidade": 1.0,
+			"x": 1069.0,
+			"y": 382.0
+		},
+		{
+			"atras": true,
+			"caixa": 13325,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.9,
+			"x": 1230.0,
+			"y": 270.0
+		},
+		{
+			"atras": true,
+			"caixa": 12952,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.84,
+			"x": 1240.0,
+			"y": 270.0
+		},
+		{
+			"atras": true,
+			"caixa": 12938,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.82,
+			"x": 1250.0,
+			"y": 270.0
+		},
+		{
+			"atras": true,
+			"caixa": 12973,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.82,
+			"x": 1260.0,
+			"y": 270.0
+		},
+		{
+			"atras": true,
+			"caixa": 12973,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.86,
+			"x": 1220.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 12981,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.8,
+			"x": 1230.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 12971,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.76,
+			"x": 1240.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 12957,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.74,
+			"x": 1250.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 12958,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.74,
+			"x": 1260.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 13388,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.78,
+			"x": 1270.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 12963,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.85,
+			"x": 1280.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 12934,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.95,
+			"x": 1290.0,
+			"y": 280.0
+		},
+		{
+			"atras": true,
+			"caixa": 12971,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.99,
+			"x": 1200.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 12975,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.88,
+			"x": 1210.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 13454,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.79,
+			"x": 1220.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 12979,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.72,
+			"x": 1230.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 12898,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.69,
+			"x": 1270.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 12945,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.75,
+			"x": 1280.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 12945,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.91,
+			"x": 1290.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 12877,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1300.0,
+			"y": 290.0
+		},
+		{
+			"atras": true,
+			"caixa": 13006,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.98,
+			"x": 1200.0,
+			"y": 300.0
+		},
+		{
+			"atras": true,
+			"caixa": 12946,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.8,
+			"x": 1210.0,
+			"y": 300.0
+		},
+		{
+			"atras": true,
+			"caixa": 13024,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1300.0,
+			"y": 300.0
+		},
+		{
+			"atras": false,
+			"caixa": 12875,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.99,
+			"x": 1190.0,
+			"y": 310.0
+		},
+		{
+			"atras": true,
+			"caixa": 12910,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.97,
+			"x": 1200.0,
+			"y": 310.0
+		},
+		{
+			"atras": true,
+			"caixa": 12832,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.78,
+			"x": 1280.0,
+			"y": 310.0
+		},
+		{
+			"atras": false,
+			"caixa": 12938,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1290.0,
+			"y": 310.0
+		},
+		{
+			"atras": false,
+			"caixa": 13003,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1300.0,
+			"y": 310.0
+		},
+		{
+			"atras": false,
+			"caixa": 12930,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1190.0,
+			"y": 320.0
+		},
+		{
+			"atras": false,
+			"caixa": 13743,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1200.0,
+			"y": 320.0
+		},
+		{
+			"atras": false,
+			"caixa": 12999,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1210.0,
+			"y": 320.0
+		},
+		{
+			"atras": false,
+			"caixa": 12939,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1220.0,
+			"y": 320.0
+		},
+		{
+			"atras": true,
+			"caixa": 12847,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.78,
+			"x": 1230.0,
+			"y": 320.0
+		},
+		{
+			"atras": true,
+			"caixa": 12826,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 0.98,
+			"x": 1270.0,
+			"y": 320.0
+		},
+		{
+			"atras": false,
+			"caixa": 12911,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1280.0,
+			"y": 320.0
+		},
+		{
+			"atras": false,
+			"caixa": 12952,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1290.0,
+			"y": 320.0
+		},
+		{
+			"atras": false,
+			"caixa": 12966,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1200.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12969,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1210.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12947,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1220.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12958,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1230.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12852,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1240.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12875,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1250.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12986,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1260.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12970,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1270.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 13041,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1280.0,
+			"y": 330.0
+		},
+		{
+			"atras": false,
+			"caixa": 12984,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1230.0,
+			"y": 340.0
+		},
+		{
+			"atras": false,
+			"caixa": 12975,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1240.0,
+			"y": 340.0
+		},
+		{
+			"atras": false,
+			"caixa": 12984,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1250.0,
+			"y": 340.0
+		},
+		{
+			"atras": false,
+			"caixa": 12971,
+			"defeito": false,
+			"id": "galinheiro",
+			"visibilidade": 1.0,
+			"x": 1260.0,
+			"y": 340.0
+		},
+		{
+			"atras": true,
+			"caixa": 12899,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.84,
+			"x": 1373.0,
+			"y": 338.0
+		},
+		{
+			"atras": true,
+			"caixa": 12942,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.79,
+			"x": 1383.0,
+			"y": 338.0
+		},
+		{
+			"atras": true,
+			"caixa": 12948,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.78,
+			"x": 1393.0,
+			"y": 338.0
+		},
+		{
+			"atras": true,
+			"caixa": 12914,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.79,
+			"x": 1403.0,
+			"y": 338.0
+		},
+		{
+			"atras": true,
+			"caixa": 12999,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.86,
+			"x": 1353.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 13047,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.8,
+			"x": 1363.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 13012,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.75,
+			"x": 1373.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 12946,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.69,
+			"x": 1383.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 12969,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.7,
+			"x": 1393.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 12928,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.71,
+			"x": 1403.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 12923,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.73,
+			"x": 1413.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 12897,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.79,
+			"x": 1423.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 12987,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.9,
+			"x": 1433.0,
+			"y": 348.0
+		},
+		{
+			"atras": true,
+			"caixa": 12984,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.87,
+			"x": 1343.0,
+			"y": 358.0
+		},
+		{
+			"atras": true,
+			"caixa": 12983,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.77,
+			"x": 1353.0,
+			"y": 358.0
+		},
+		{
+			"atras": true,
+			"caixa": 13039,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.72,
+			"x": 1363.0,
+			"y": 358.0
+		},
+		{
+			"atras": true,
+			"caixa": 12970,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.67,
+			"x": 1373.0,
+			"y": 358.0
+		},
+		{
+			"atras": true,
+			"caixa": 12960,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.69,
+			"x": 1413.0,
+			"y": 358.0
+		},
+		{
+			"atras": true,
+			"caixa": 12898,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.72,
+			"x": 1423.0,
+			"y": 358.0
+		},
+		{
+			"atras": true,
+			"caixa": 12974,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.86,
+			"x": 1433.0,
+			"y": 358.0
+		},
+		{
+			"atras": true,
+			"caixa": 12995,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1443.0,
+			"y": 358.0
+		},
+		{
+			"atras": false,
+			"caixa": 13015,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1323.0,
+			"y": 368.0
+		},
+		{
+			"atras": true,
+			"caixa": 13005,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.98,
+			"x": 1333.0,
+			"y": 368.0
+		},
+		{
+			"atras": true,
+			"caixa": 13004,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.79,
+			"x": 1343.0,
+			"y": 368.0
+		},
+		{
+			"atras": true,
+			"caixa": 12940,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.68,
+			"x": 1353.0,
+			"y": 368.0
+		},
+		{
+			"atras": true,
+			"caixa": 12825,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1443.0,
+			"y": 368.0
+		},
+		{
+			"atras": false,
+			"caixa": 12730,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1453.0,
+			"y": 368.0
+		},
+		{
+			"atras": false,
+			"caixa": 13028,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1323.0,
+			"y": 378.0
+		},
+		{
+			"atras": true,
+			"caixa": 13016,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.97,
+			"x": 1333.0,
+			"y": 378.0
+		},
+		{
+			"atras": true,
+			"caixa": 12988,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.8,
+			"x": 1423.0,
+			"y": 378.0
+		},
+		{
+			"atras": false,
+			"caixa": 12866,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1433.0,
+			"y": 378.0
+		},
+		{
+			"atras": false,
+			"caixa": 12994,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1443.0,
+			"y": 378.0
+		},
+		{
+			"atras": false,
+			"caixa": 12999,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1323.0,
+			"y": 388.0
+		},
+		{
+			"atras": false,
+			"caixa": 13001,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1333.0,
+			"y": 388.0
+		},
+		{
+			"atras": false,
+			"caixa": 12941,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 0.99,
+			"x": 1343.0,
+			"y": 388.0
+		},
+		{
+			"atras": true,
+			"caixa": 12866,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1413.0,
+			"y": 388.0
+		},
+		{
+			"atras": false,
+			"caixa": 12915,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1423.0,
+			"y": 388.0
+		},
+		{
+			"atras": false,
+			"caixa": 12908,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1433.0,
+			"y": 388.0
+		},
+		{
+			"atras": false,
+			"caixa": 12936,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1443.0,
+			"y": 388.0
+		},
+		{
+			"atras": false,
+			"caixa": 12942,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1333.0,
+			"y": 398.0
+		},
+		{
+			"atras": false,
+			"caixa": 12963,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1343.0,
+			"y": 398.0
+		},
+		{
+			"atras": false,
+			"caixa": 13035,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1353.0,
+			"y": 398.0
+		},
+		{
+			"atras": false,
+			"caixa": 13022,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1363.0,
+			"y": 398.0
+		},
+		{
+			"atras": false,
+			"caixa": 12974,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1373.0,
+			"y": 398.0
+		},
+		{
+			"atras": false,
+			"caixa": 12896,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1393.0,
+			"y": 398.0
+		},
+		{
+			"atras": false,
+			"caixa": 12965,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1423.0,
+			"y": 398.0
+		},
+		{
+			"atras": false,
+			"caixa": 12917,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1353.0,
+			"y": 408.0
+		},
+		{
+			"atras": false,
+			"caixa": 12849,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1363.0,
+			"y": 408.0
+		},
+		{
+			"atras": false,
+			"caixa": 12907,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1373.0,
+			"y": 408.0
+		},
+		{
+			"atras": false,
+			"caixa": 12781,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1383.0,
+			"y": 408.0
+		},
+		{
+			"atras": false,
+			"caixa": 12575,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1393.0,
+			"y": 408.0
+		},
+		{
+			"atras": false,
+			"caixa": 12694,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1403.0,
+			"y": 408.0
+		},
+		{
+			"atras": false,
+			"caixa": 13011,
+			"defeito": false,
+			"id": "deposito",
+			"visibilidade": 1.0,
+			"x": 1383.0,
+			"y": 418.0
+		}
+	],
+	"rendered": true,
+	"scope": "architectural_facades_only",
+	"selected_buildings": 4,
+	"skipped_collision_points": 42,
+	"valid": true,
+	"visibility_threshold": 0.5
+}

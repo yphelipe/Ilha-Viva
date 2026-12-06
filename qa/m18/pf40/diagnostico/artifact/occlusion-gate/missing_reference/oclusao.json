@@ -1,0 +1,17 @@
+{
+	"defeitos": 0,
+	"errors": [
+		"empty_image:fixture",
+		"no_valid_points"
+	],
+	"image_provider": "injected_fixture",
+	"other_actors_hidden": true,
+	"passed": false,
+	"pontos": [],
+	"rendered": false,
+	"scope": "architectural_facades_only",
+	"selected_buildings": 1,
+	"skipped_collision_points": 0,
+	"valid": false,
+	"visibility_threshold": 0.5
+}

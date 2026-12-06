@@ -1,0 +1,26 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "source_tree": "f64f8ceb510095be62539a2ba01f479da1571cd2",
+  "run_id": 47680466493,
+  "issues": [],
+  "source_files": 443,
+  "source_missing": 0,
+  "source_mismatches": 0,
+  "apk_bytes": 76124225,
+  "apk_sha256": "1428fbe2d5d8b6ab8183498b84ef82fda8e7d2cf2d294965a1970e1f227732b4",
+  "package_bytes": 24192018,
+  "package_sha256": "4ad54a2e3576ebbe162d3a287d72a8e0fdda0a96820df42cd7c1b6e642ab6e9f",
+  "png_counts": {
+    "game_viewport": 62,
+    "synthetic_fixture": 11
+  },
+  "distributed_logs": 43,
+  "log_error_lines": 0,
+  "warnings": 18,
+  "real_architectural_points": 309,
+  "real_architectural_defects": 0,
+  "signing_certificate_changed": true,
+  "local_physical_install": false,
+  "local_apksigner_executed": false,
+  "human_art_approval": false
+}

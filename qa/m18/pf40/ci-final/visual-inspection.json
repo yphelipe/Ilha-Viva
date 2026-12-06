@@ -1,0 +1,97 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "native_run_id": 47680466493,
+  "images_inspected": 12,
+  "images": [
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_10x.png",
+      "sha256": "c6aecb666362a0e09e133bbda830f6902667eecf11ded0c7715db9fef3cacfaa",
+      "family": "time_hud",
+      "inspected_original": true,
+      "finding": "Rótulo de velocidade correto e relógio 06:16 legíveis; composição geral preservada."
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_1x.png",
+      "sha256": "430438321a9c16814f28046384953b62abc3395f6de2716ff6140cab6a827815",
+      "family": "time_hud",
+      "inspected_original": true,
+      "finding": "Rótulo de velocidade correto e relógio 06:16 legíveis; composição geral preservada."
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_60x.png",
+      "sha256": "5c8395ebc5fa5a010a4728fb9750d5bd8785c211d852e642a1b8cc8efbd0caae",
+      "family": "time_hud",
+      "inspected_original": true,
+      "finding": "Rótulo de velocidade correto e relógio 06:16 legíveis; composição geral preservada."
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_10x.png",
+      "sha256": "377ae29e8fb9216cfd041915afd99302c3e47d8bb66f4d1539ff12879f477498",
+      "family": "time_hud",
+      "inspected_original": true,
+      "finding": "Rótulo de velocidade correto e relógio 06:16 legíveis; composição geral preservada."
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_1x.png",
+      "sha256": "805363900644916a63f516d960288cdc3c02de2c7b180057e9e646dadc81962b",
+      "family": "time_hud",
+      "inspected_original": true,
+      "finding": "Rótulo de velocidade correto e relógio 06:16 legíveis; composição geral preservada."
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_60x.png",
+      "sha256": "512f7f5096438a79fe9f8b0af023d3482421cd7d530867803231c127e1b7054f",
+      "family": "time_hud",
+      "inspected_original": true,
+      "finding": "Rótulo de velocidade correto e relógio 06:16 legíveis; composição geral preservada."
+    },
+    {
+      "file": "capturas/pf40-residents-640x360/pf40_01_carga_trabalho.png",
+      "sha256": "c4906c5d5581671c8a4a33274290cd6ce205d23aaccc2e345b1ced157c7c02b4",
+      "family": "resident_load",
+      "inspected_original": true,
+      "finding": "Helena discernível na estação de trabalho dentro da venda."
+    },
+    {
+      "file": "capturas/pf40-residents-640x360/pf40_02_carga_rota_anterior.png",
+      "sha256": "64709b7a7b3cbd7375f4d7ea41777cdd7170ccebc684cadd562610131de08614",
+      "family": "resident_load",
+      "inspected_original": true,
+      "finding": "Ação de conversar com Clara aparece, mas o corpo de Clara não fica claramente distinguível junto à fachada; travessia e oclusão permanecem sem aprovação visual."
+    },
+    {
+      "file": "capturas/pf40-residents-640x360/pf40_03_carga_rota_futura.png",
+      "sha256": "017bbb0c747b98261a4ada2ffa0264977216fb2d952270bf5f7a6b744e64a556",
+      "family": "resident_load",
+      "inspected_original": true,
+      "finding": "Ação de conversar com Clara aparece, mas o corpo de Clara não fica claramente distinguível junto à fachada; travessia e oclusão permanecem sem aprovação visual."
+    },
+    {
+      "file": "capturas/pf40-residents-780x360/pf40_01_carga_trabalho.png",
+      "sha256": "136a0b855690348a373266ccbb5751f650ef2b2d4978a81ff65aab10db10fe0b",
+      "family": "resident_load",
+      "inspected_original": true,
+      "finding": "Helena discernível na estação de trabalho dentro da venda."
+    },
+    {
+      "file": "capturas/pf40-residents-780x360/pf40_02_carga_rota_anterior.png",
+      "sha256": "746ae3ea6a52d34a37cb7fbf0c921a748348b7ff2c5aa5898ca85574de8b3c6e",
+      "family": "resident_load",
+      "inspected_original": true,
+      "finding": "Ação de conversar com Clara aparece, mas o corpo de Clara não fica claramente distinguível junto à fachada; travessia e oclusão permanecem sem aprovação visual."
+    },
+    {
+      "file": "capturas/pf40-residents-780x360/pf40_03_carga_rota_futura.png",
+      "sha256": "0fac81fdd36715550e4d20acbcd2108948f7228b5a37e59f250987503f634405",
+      "family": "resident_load",
+      "inspected_original": true,
+      "finding": "Ação de conversar com Clara aparece, mas o corpo de Clara não fica claramente distinguível junto à fachada; travessia e oclusão permanecem sem aprovação visual."
+    }
+  ],
+  "human_art_approval": false,
+  "physical_test": false,
+  "limits": [
+    "Inspeção estática das 12 imagens originais do CI nativo.",
+    "Não comprova naturalidade em movimento, percurso integral, copas sobrepostas ou experiência no S23."
+  ]
+}

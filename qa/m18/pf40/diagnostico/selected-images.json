@@ -1,0 +1,19 @@
+{
+  "images": [
+    "capturas/tempo-mundo-640x360/pf39_tempo_10x.png",
+    "capturas/tempo-mundo-640x360/pf39_tempo_1x.png",
+    "capturas/tempo-mundo-640x360/pf39_tempo_60x.png",
+    "capturas/resident-load-640x360/pf40_01_carga_trabalho.png",
+    "capturas/resident-load-640x360/pf40_02_carga_rota_anterior.png",
+    "capturas/resident-load-640x360/pf40_03_carga_rota_futura.png",
+    "capturas/tempo-mundo-780x360/pf39_tempo_10x.png",
+    "capturas/tempo-mundo-780x360/pf39_tempo_1x.png",
+    "capturas/tempo-mundo-780x360/pf39_tempo_60x.png",
+    "capturas/resident-load-780x360/pf40_01_carga_trabalho.png",
+    "capturas/resident-load-780x360/pf40_02_carga_rota_anterior.png",
+    "capturas/resident-load-780x360/pf40_03_carga_rota_futura.png"
+  ],
+  "artifact_root": "/workspace/scratch/ab16ca583daf/pf40-diagnostic/extracted",
+  "git_evidence_root": "/workspace/scratch/ab16ca583daf/ilha-viva/qa/m18/pf40/diagnostico/artifact",
+  "count": 12
+}

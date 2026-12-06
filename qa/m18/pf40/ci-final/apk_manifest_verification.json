@@ -1,0 +1,119 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "ci_run_id": 47680466493,
+  "apk_bytes": 76124225,
+  "apk_sha256": "1428fbe2d5d8b6ab8183498b84ef82fda8e7d2cf2d294965a1970e1f227732b4",
+  "apk_crc_valid": true,
+  "apk_zip_entries": 19167,
+  "manifest_bytes": 7728,
+  "manifest_sha256": "7d945be8eb8161246231d0c62e7e038cb9a2680f0e066e91c3ed72ea38f0f64c",
+  "manifest_byte_identical_to_pf39": true,
+  "method": "Byte-identical binary manifest and the 20 bytes of the previously interpreted orientation attribute; CI aapt2/apksigner step checked separately.",
+  "attribute_offset": 5432,
+  "attribute_bytes_hex": "480000000d000000ffffffff080000100b000000",
+  "orientation": "userLandscape",
+  "orientation_value": 11,
+  "native_abis": [
+    "arm64-v8a"
+  ],
+  "json_files": [
+    "assets/data/animal_approved.json",
+    "assets/data/animal_pixellab.json",
+    "assets/data/animal_rig.json",
+    "assets/data/aquatic_fixture.json",
+    "assets/data/art_promoted.json",
+    "assets/data/campo20_initial_state.json",
+    "assets/data/fauna_m15/deer/atlas.json",
+    "assets/data/fauna_m15/raccoon/atlas.json",
+    "assets/data/fauna_m15/turkey/atlas.json",
+    "assets/data/field.json",
+    "assets/data/flora_species.json",
+    "assets/data/hero_anim.json",
+    "assets/data/hero_bases.json",
+    "assets/data/hero_layers.json",
+    "assets/data/hero_pixellab.json",
+    "assets/data/interior_layout.json",
+    "assets/data/m04_fixture.json",
+    "assets/data/moradores_corpos.json",
+    "assets/data/tree_art.json",
+    "assets/data/world_art.json"
+  ],
+  "json_count": 20,
+  "all_json_valid": true,
+  "required_exported_scripts": [
+    {
+      "path": "assets/scripts/animal.gdc",
+      "bytes": 24624,
+      "sha256": "3fb98a5720453d080c9adc03d4ecdd3bea309a373e958736b0ed2e85a3599a43"
+    },
+    {
+      "path": "assets/scripts/animal_route.gdc",
+      "bytes": 6061,
+      "sha256": "7f83e490a3617bb22474fed809f5715f9ec00ef198f7d303eb6ac8201b783b66"
+    },
+    {
+      "path": "assets/scripts/vale.gdc",
+      "bytes": 114106,
+      "sha256": "9b60cfc02e7dd854c8cd40c4c117100b63a7c548c02f0fd0be43468a9cda04da"
+    },
+    {
+      "path": "assets/scripts/npc.gdc",
+      "bytes": 7108,
+      "sha256": "0bac1c66dcc4c18f2474334a5023f3fee81dbd08e67248cce34336673521f1c3"
+    },
+    {
+      "path": "assets/scripts/visitante.gdc",
+      "bytes": 4408,
+      "sha256": "094820457cc11587ca4afa659d142ade64ebf0f4ef509124d96897d5c50e82e2"
+    },
+    {
+      "path": "assets/scripts/ui_clock.gdc",
+      "bytes": 406,
+      "sha256": "dbec3d5d69d7a936d1b596364a022a9311e8d73504e520679050a8354c906238"
+    },
+    {
+      "path": "assets/scripts/qa_resident_load.gdc",
+      "bytes": 7683,
+      "sha256": "f95a0cc9732465bc9ba8372becabd9e4002d3a966830eea75a23b555b5edf9f4"
+    },
+    {
+      "path": "assets/scripts/qa_world_time.gdc",
+      "bytes": 7941,
+      "sha256": "492e13994e223a580202f63b9b4fe08076d619875236750be364669dc3d968dd"
+    },
+    {
+      "path": "assets/scripts/qa_oclusao.gdc",
+      "bytes": 10139,
+      "sha256": "23be654d88cfd2d02ea1b07e4fe15d9bed0e62182fb9b4887b7c78f8f572c04d"
+    },
+    {
+      "path": "assets/scripts/sim/world_time.gdc",
+      "bytes": 358,
+      "sha256": "43ce285e050980fd8d97dd8bea87dec55508683e74a3e15bd372a188e66e0e8b"
+    },
+    {
+      "path": "assets/scripts/sim/world_sim.gdc",
+      "bytes": 16688,
+      "sha256": "c24c57b1e645b77dfa88a85c18a2ed9d8d5ec229d9be2c17a46f12b2b83026da"
+    },
+    {
+      "path": "assets/scripts/sim/poultry_care.gdc",
+      "bytes": 7552,
+      "sha256": "7b87dd37070a9124e373b2a24a36ab536873ca35130e40e4e79a3b4a2595ce3d"
+    }
+  ],
+  "ci_export_steps": [
+    {
+      "name": "Exportar APK de teste arm64",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-06T17:58:30Z",
+      "completed_at": "2026-12-06T17:58:56Z"
+    }
+  ],
+  "local_apksigner_executed": false,
+  "physical_install_tested": false,
+  "compiled_bytecode_claimed_equal_to_text_source": false,
+  "signature_update_compatibility_claimed": false
+}

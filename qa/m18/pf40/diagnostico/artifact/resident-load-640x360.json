@@ -1,0 +1,7 @@
+{
+  "variant": "resident-load-640x360",
+  "engine_exit": 0,
+  "expected_marker": "PF40_RESIDENT_LOAD_SCENE_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

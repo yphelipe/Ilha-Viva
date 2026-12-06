@@ -1,0 +1,728 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "run_id": 47680466493,
+  "count": 43,
+  "logs": [
+    {
+      "file": "animal_icons.log",
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+      "archived": "logs/animal_icons.log",
+      "stored_bytes": 139,
+      "markers": [
+        "PF37_ANIMAL_ICONS_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "animal_route.log",
+      "bytes": 3965,
+      "sha256": "bb3af9a00b4e9d1f6dea18206eee3263e68cf2f3bff5fb84137c1018d44b617c",
+      "archived": "logs/animal_route.log",
+      "stored_bytes": 3965,
+      "markers": [
+        "PF38_ANIMAL_ROUTE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "appearance.log",
+      "bytes": 349,
+      "sha256": "b2ec2c22e4244ab53e659947517a8774072a6080f08fcaa3b65aef5f264c9f78",
+      "archived": "logs/appearance.log",
+      "stored_bytes": 349,
+      "markers": [
+        "M06_APPEARANCE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "audio_cleanup.log",
+      "bytes": 235,
+      "sha256": "c084dc15d8eb4befe09337168cfaa4d8484588b06bf2ba5c51e4395e47a1eb2b",
+      "archived": "logs/audio_cleanup.log",
+      "stored_bytes": 235,
+      "markers": [
+        "PF36_AUDIO_CLEANUP_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "campaign.log",
+      "bytes": 1578,
+      "sha256": "4108090f28ea89e3eb18b3aeab0a1736df3442ef52db8025a1ff89125bcfaed0",
+      "archived": "logs/campaign.log",
+      "stored_bytes": 1578,
+      "markers": [
+        "M06_CAMPAIGN_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "clock_hud.log",
+      "bytes": 1942,
+      "sha256": "c8b23304850945603b2054f59484977e92b90ccefa9ad8b4ee3c426130186eca",
+      "archived": "logs/clock_hud.log",
+      "stored_bytes": 1942,
+      "markers": [
+        "PF40_CLOCK_HUD_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "encomendas.log",
+      "bytes": 154,
+      "sha256": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3",
+      "archived": "logs/encomendas.log",
+      "stored_bytes": 154,
+      "markers": [
+        "M11_ENCOMENDAS_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "first-day-capture-640x360.log",
+      "bytes": 382000,
+      "sha256": "80b5ad6c2c1ebdf596e2ff48cf32283b9dd39ac7dd49acde4c659315e4ca8316",
+      "archived": "logs/first-day-capture-640x360.log.gz",
+      "stored_bytes": 62903,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF37_FIRST_DAY_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "first-day-capture-780x360.log",
+      "bytes": 382000,
+      "sha256": "3e92e6127ea976343f0dfab83fe48b9e52248af8646b6fe85b38c6af0519b961",
+      "archived": "logs/first-day-capture-780x360.log.gz",
+      "stored_bytes": 62904,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF37_FIRST_DAY_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "first_day.log",
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52",
+      "archived": "logs/first_day.log",
+      "stored_bytes": 706,
+      "markers": [
+        "PF37_FIRST_DAY_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "fluxo.log",
+      "bytes": 865685,
+      "sha256": "2d51415d14ff1e0dd0605cac21cae0b1469dfbfd9f40e7c7055203967597c309",
+      "archived": "logs/fluxo.log.gz",
+      "stored_bytes": 135808,
+      "markers": [
+        "M08_FLUXO_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "gait.log",
+      "bytes": 6823,
+      "sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6",
+      "archived": "logs/gait.log",
+      "stored_bytes": 6823,
+      "markers": [
+        "M05_GAIT_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "hero.log",
+      "bytes": 1632,
+      "sha256": "bcb32870b35d254f964d632ae38b4dfd7145c8305e3fe1d6eba292c73b4ea111",
+      "archived": "logs/hero.log",
+      "stored_bytes": 1632,
+      "markers": [
+        "M06_HERO_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "hud_layout.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+      "archived": "logs/hud_layout.log",
+      "stored_bytes": 8332,
+      "markers": [
+        "PF38_HUD_LAYOUT_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "husbandry-capture-640x360.log",
+      "bytes": 390287,
+      "sha256": "fa655a13b7da2180fd512cd020c73542401b8490a3cab5d3a642e07a781e9c02",
+      "archived": "logs/husbandry-capture-640x360.log.gz",
+      "stored_bytes": 64602,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF37_FIRST_DAY_SCENE_OK",
+        "PF38_HUSBANDRY_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "husbandry-capture-780x360.log",
+      "bytes": 390287,
+      "sha256": "db81984a4596fc5c48ec516f571a50b511db8254b6d111008fac0d012a455c5d",
+      "archived": "logs/husbandry-capture-780x360.log.gz",
+      "stored_bytes": 64607,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF37_FIRST_DAY_SCENE_OK",
+        "PF38_HUSBANDRY_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "husbandry.log",
+      "bytes": 1213,
+      "sha256": "b38772715c33e23604aca301c5184483b8e7304c86a22dd6f57dbd84854f7a09",
+      "archived": "logs/husbandry.log",
+      "stored_bytes": 1213,
+      "markers": [
+        "PF38_HUSBANDRY_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "import.log",
+      "bytes": 2006123,
+      "sha256": "7400fc8be0bbde55bf3c010c6805ca3b91e4c642fd00c04fbdfb24d577e1fd47",
+      "archived": "logs/import.log.gz",
+      "stored_bytes": 51508,
+      "markers": [],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "modal_ui.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "archived": "logs/modal_ui.log",
+      "stored_bytes": 131,
+      "markers": [
+        "PF37_MODAL_UI_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "npc_time.log",
+      "bytes": 1232,
+      "sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab",
+      "archived": "logs/npc_time.log",
+      "stored_bytes": 1232,
+      "markers": [
+        "PF39_NPC_TIME_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "occlusion_gate.log",
+      "bytes": 1403,
+      "sha256": "02f4408178c316345bb495ab8e66f1fdeea41d65cd19824d73e4d7ba031914fd",
+      "archived": "logs/occlusion_gate.log",
+      "stored_bytes": 1403,
+      "markers": [
+        "PF40_OCCLUSION_GATE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "oclusao.log",
+      "bytes": 1590,
+      "sha256": "ec7186fee6febf02567c59c4d4c1215907cc9e4c030697a98309275404b5a5b0",
+      "archived": "logs/oclusao.log",
+      "stored_bytes": 1590,
+      "markers": [
+        "M04_CAPTURE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "pedidos-capture-640x360.log",
+      "bytes": 1467,
+      "sha256": "2992a9052b00944715b99782bc5dac0f9b2a33307460cb7ebcfda40f6b2f6d01",
+      "archived": "logs/pedidos-capture-640x360.log",
+      "stored_bytes": 1467,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF36_CAPTURE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "pedidos-capture-780x360.log",
+      "bytes": 1467,
+      "sha256": "9fab1fafd6646474d06fc1fa00ff4b73d8701f6ea55d03123c0edb62b916585f",
+      "archived": "logs/pedidos-capture-780x360.log",
+      "stored_bytes": 1467,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF36_CAPTURE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "pedidos.log",
+      "bytes": 194,
+      "sha256": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a",
+      "archived": "logs/pedidos.log",
+      "stored_bytes": 194,
+      "markers": [
+        "PF36_PEDIDOS_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "pedidos_ui.log",
+      "bytes": 135,
+      "sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530",
+      "archived": "logs/pedidos_ui.log",
+      "stored_bytes": 135,
+      "markers": [
+        "PF36_PEDIDOS_UI_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "progress.log",
+      "bytes": 2302,
+      "sha256": "b967e13ce3a01bfd8d49690c13ca0b8e2e97bdd93e912d3b110a723bcf121fd9",
+      "archived": "logs/progress.log",
+      "stored_bytes": 2302,
+      "markers": [
+        "M06_PROGRESS_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "resident-load-capture-640x360.log",
+      "bytes": 845501,
+      "sha256": "1b23657a6150c72a4ec06d311ac8e971a78a7f7bede21fc82ff99654ca2d5e04",
+      "archived": "logs/resident-load-capture-640x360.log.gz",
+      "stored_bytes": 132232,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF40_RESIDENT_LOAD_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "resident-load-capture-780x360.log",
+      "bytes": 845501,
+      "sha256": "fa004afded0889c46d1f5f7fbd7d72884d78757106593f8e1c2ecf17f33c7efe",
+      "archived": "logs/resident-load-capture-780x360.log.gz",
+      "stored_bytes": 132235,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF40_RESIDENT_LOAD_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "resident_load.log",
+      "bytes": 2560,
+      "sha256": "69186387da470609615da97fb8c611ea880abce599d7cd652f997a6ed47b73b2",
+      "archived": "logs/resident_load.log",
+      "stored_bytes": 2560,
+      "markers": [
+        "PF40_RESIDENT_LOAD_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "sleep_scene.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "archived": "logs/sleep_scene.log",
+      "stored_bytes": 174,
+      "markers": [
+        "PF37_SLEEP_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "smoke.log",
+      "bytes": 1293,
+      "sha256": "eb9b845240f2059b718760a8ec3fd2f7a55a6c2cf193ef57faea88a68dff2a9d",
+      "archived": "logs/smoke.log",
+      "stored_bytes": 1293,
+      "markers": [
+        "M04_SMOKE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "smoke_m06.log",
+      "bytes": 3078,
+      "sha256": "0d89f5ce234fefe1ee94634bf0c3720fb8aa8aa7b56f790a883341fdcd5d1c5a",
+      "archived": "logs/smoke_m06.log",
+      "stored_bytes": 3078,
+      "markers": [
+        "M06_SMOKE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "tests.log",
+      "bytes": 4475,
+      "sha256": "439a2ffe719037d8be55e972dcd36dadcddf725886c671e6056e3d5d24f53175",
+      "archived": "logs/tests.log",
+      "stored_bytes": 4475,
+      "markers": [
+        "M04_TESTS_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    },
+    {
+      "file": "video/stage_cow.log",
+      "bytes": 971,
+      "sha256": "9945d4a1222c17353e3f469f5c69da07fc6ec0fb98b76fcba143a11cb0b4ed6c",
+      "archived": "logs/video/stage_cow.log",
+      "stored_bytes": 971,
+      "markers": [
+        "STAGE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "video/stage_fox.log",
+      "bytes": 970,
+      "sha256": "21ef94e455ad9a43d0d2805a65a7dc2eb9ba9a0f82885e7d2228a70de98b37ad",
+      "archived": "logs/video/stage_fox.log",
+      "stored_bytes": 970,
+      "markers": [
+        "STAGE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "video/stage_hen.log",
+      "bytes": 971,
+      "sha256": "9d3e7c50d8b9541a449b4a739dabe806d62ca26fd2c380ecdab1e2c945ea5587",
+      "archived": "logs/video/stage_hen.log",
+      "stored_bytes": 971,
+      "markers": [
+        "STAGE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "video/stage_rabbit.log",
+      "bytes": 977,
+      "sha256": "f52fb9f2a2bfd1358e4420ecf71fd90ba065630bd82917ce01069c5798cd17aa",
+      "archived": "logs/video/stage_rabbit.log",
+      "stored_bytes": 977,
+      "markers": [
+        "STAGE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "video/stage_rooster.log",
+      "bytes": 979,
+      "sha256": "8a9e85eceedfaa5153f83860906985498efa9227321d868e12c83dd48f1d3d0b",
+      "archived": "logs/video/stage_rooster.log",
+      "stored_bytes": 979,
+      "markers": [
+        "STAGE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "video/stage_squirrel.log",
+      "bytes": 980,
+      "sha256": "d51570b60c98560adc7d7c5cd117e3014645567943c91eebe6a5d4b75dd3bc51",
+      "archived": "logs/video/stage_squirrel.log",
+      "stored_bytes": 980,
+      "markers": [
+        "STAGE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 2,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "world-time-capture-640x360.log",
+      "bytes": 387036,
+      "sha256": "5896c9a4d01fd52d86805feba11bd5e102124c20c8d4a9786b07ee078ae5bd6a",
+      "archived": "logs/world-time-capture-640x360.log.gz",
+      "stored_bytes": 63982,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF37_FIRST_DAY_SCENE_OK",
+        "PF39_WORLD_TIME_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "world-time-capture-780x360.log",
+      "bytes": 387036,
+      "sha256": "e4f2d6e602015b8e4c27caa4299fbab74b6ac9be12137f98b484c56a47117cc9",
+      "archived": "logs/world-time-capture-780x360.log.gz",
+      "stored_bytes": 63979,
+      "markers": [
+        "M04_CAPTURE_OK",
+        "PF37_FIRST_DAY_SCENE_OK",
+        "PF39_WORLD_TIME_SCENE_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": [
+        {
+          "number": 24,
+          "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "world_time.log",
+      "bytes": 4065,
+      "sha256": "5d1dbc700f57e9d82d96a5941ee8c67bffe4c73ba2c433d66215d92f49fc6f15",
+      "archived": "logs/world_time.log",
+      "stored_bytes": 4065,
+      "markers": [
+        "PF39_WORLD_TIME_OK"
+      ],
+      "invalid_lines": [],
+      "warnings": []
+    }
+  ],
+  "invalid_lines": [],
+  "warning_lines": [
+    {
+      "file": "first-day-capture-640x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "first-day-capture-780x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "fluxo.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "husbandry-capture-640x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "husbandry-capture-780x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "oclusao.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "pedidos-capture-640x360.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "pedidos-capture-780x360.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "resident-load-capture-640x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "resident-load-capture-780x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "video/stage_cow.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "video/stage_fox.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "video/stage_hen.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "video/stage_rabbit.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "video/stage_rooster.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "video/stage_squirrel.log",
+      "number": 2,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "world-time-capture-640x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    },
+    {
+      "file": "world-time-capture-780x360.log",
+      "number": 24,
+      "line": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+    }
+  ],
+  "verification_pattern": "SCRIPT ERROR|Parse Error|Error loading|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:|RID allocations",
+  "pattern_case_insensitive": true,
+  "root_logs_count": 37,
+  "video_logs_count": 6,
+  "warning_classification": {
+    "vsync_unsupported": 18,
+    "other_warning_lines": []
+  },
+  "full_job_log_downloaded": false,
+  "scope": "All distributed artifact logs; omitted logs are not covered."
+}

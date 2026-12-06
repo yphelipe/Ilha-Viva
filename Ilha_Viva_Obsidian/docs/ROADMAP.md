@@ -1,21 +1,21 @@
 # Roadmap e gates de produção
 
-> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Detalhes em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Detalhes em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## Ordem de continuidade PF-40
 
 | Ordem | Frente | Gate necessário |
 | --- | --- | --- |
-| 1 | PF40.CI | Conferir CI nativo/diagnóstico, capturas nas duas larguras, oclusão de fachadas real, projeto, APK, hashes, fonte e manifesto. |
-| Implementada localmente | PF39.V1/V2 | Rótulo da fixture e formatação do minuto corrigidos; falta confirmação gráfica PF40. |
+| Fechado tecnicamente | PF40.CI | CI, projeto, APK, hashes e manifesto conferidos; ver limite de assinatura e aparelho no snapshot. |
+| Confirmada em CI | PF39.V1/V2 | Rótulos 1×/10×/60× e 06:16 visíveis nas duas larguras. |
 | Implementada localmente | Carga dos moradores e contrato do QA | Baselines e negativos preservados; resultados e limites no snapshot, sem aprovação visual implícita. |
-| 2 | Percurso completo e copas | Morador atravessando portas, trabalho, conversa, pausas e retorno após save; reprodução da queixa de oclusão com o cenário relevante. |
+| 1 | Percurso completo e copas | Morador atravessando portas, trabalho, conversa, pausas e retorno após save; reprodução da queixa de oclusão com o cenário relevante. |
 | Em aberto | PF39.L1 | Paridade coletiva nas fronteiras de dia/atividade e predação observada versus LOD. |
 | Em aberto | PF39.L2 | População ampliada, renderização, estabilidade prolongada e desempenho no Galaxy S23. |
 | Cumulativa | Experiência e arte | Marcha do cardeal, revisão humana e demais gates históricos; IV-21 **Não verificado**. |
 
-<!-- PF40_CI_PENDENTE -->
-CI, capturas e APK PF40 ainda não aprovados. O último APK verificado é o PF39; não contém as correções locais desta revisão. Preservar Campo 20, saves, escala e artes. Zero gasto PixelLab e nenhum lote adicional de produção iniciado.
+<!-- PF40_CI_FECHADO -->
+**PF40 validada tecnicamente com pendências.** CI nativo [47680466493](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466493) e diagnóstico [47680466540](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540) concluídos para `c8a4e2fa`. Projeto, APK ARM64, hashes, fontes e paisagem `userLandscape` (11) conferidos; 43 logs distribuídos sem erros, 62 capturas reais catalogadas e fachadas com 309 pontos/zero defeitos. Evidências e limites no snapshot PF40 e em `qa/m18/pf40/ci-final/`. O certificado debug difere do PF39: atualização sobre a instalação anterior e preservação de dados no aparelho não foram validadas. Próxima frente: percurso dos moradores e copas sobrepostas; PF39.L1/L2, arte/IV-21, marcha do cardeal e S23 permanecem abertos.
 
 > **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Detalhes em [[checkpoints/CP-2026-12-06-PF39]].
 

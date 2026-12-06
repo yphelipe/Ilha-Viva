@@ -1,0 +1,48 @@
+{
+  "source_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "run_id": 47680466540,
+  "run_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540",
+  "conclusion": "success",
+  "artifact_id": 16001080817,
+  "artifact_sha256": "efb52d85441f323642278734ea0278608593af7fdd99a0f35c8858ebce46b154",
+  "zip_crc_valid": true,
+  "github_digest_verified": true,
+  "source_files_verified": 7441,
+  "variants_verified": 22,
+  "real_scene_captures": 48,
+  "real_scene_captures_by_width": {
+    "640x360": 24,
+    "780x360": 24
+  },
+  "real_scene_captures_by_scenario_per_width": {
+    "pedidos": 5,
+    "primeiro-dia": 7,
+    "manejo": 6,
+    "tempo-mundo": 3,
+    "resident-load": 3
+  },
+  "synthetic_occlusion_images_excluded": 11,
+  "git_preserved_pngs": 12,
+  "visually_inspected_pngs": 12,
+  "world_time_rendered_checks_per_width": 42,
+  "resident_load_rendered_checks_per_width": 59,
+  "world_time_rates": [
+    1,
+    10,
+    60
+  ],
+  "world_time_speed_labels": [
+    "1×",
+    "10×",
+    "60×"
+  ],
+  "world_time_end_clocks": [
+    "06:16",
+    "06:16",
+    "06:16"
+  ],
+  "negative_control_enabled_in_rendered_runs": false,
+  "source_and_workflow_edits_during_audit": false,
+  "limit": "Diagnóstico Linux com recursos extraídos do APK PF39 verificado e código PF40 atual. Não equivale ao pipeline nativo completo, novo APK, aprovação artística ou teste em aparelho físico.",
+  "visual_route_limit": "Nas quatro capturas de rota, Clara não fica claramente distinguível junto à fachada. A ação contextual aparece, mas esses quadros não aprovam travessia, oclusão ou naturalidade da rota; isso não implica falha de carregamento."
+}

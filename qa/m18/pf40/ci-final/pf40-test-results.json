@@ -1,0 +1,658 @@
+{
+  "world_time.log": {
+    "checks": 47,
+    "collision": [
+      {
+        "clip": "idle",
+        "distance": 47.0804023742676,
+        "door_open": false,
+        "effective_adapter_rate": 60.0,
+        "elapsed_minutes": 5.99999999999998,
+        "kind": "fox",
+        "max_x": 147.000869750977,
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.0,
+        "position": [
+          147.000869750977,
+          102.735458374023
+        ],
+        "rate": 60.0,
+        "speed": 0.0,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 823.076477050781,
+        "door_open": true,
+        "effective_adapter_rate": 60.0,
+        "elapsed_minutes": 5.99999999999998,
+        "kind": "fox",
+        "max_x": 923.076477050781,
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.267112930099685,
+        "position": [
+          923.076477050781,
+          100.0
+        ],
+        "rate": 60.0,
+        "speed": 144.2,
+        "state_time": 994.000000000005
+      }
+    ],
+    "elapsed_ms": 61.099,
+    "failure_count": 0,
+    "failures": [],
+    "movement": [
+      {
+        "clip": "gait",
+        "distance": 43.2218475341797,
+        "effective_adapter_rate": 60.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 6,
+        "game_minutes": 6.0,
+        "kind": "hen",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.289818572998047,
+        "position": [
+          143.22184753418,
+          300.0
+        ],
+        "rate": 60.0,
+        "speed": 7.21,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 60.9993591308594,
+        "effective_adapter_rate": 60.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 6,
+        "game_minutes": 6.0,
+        "kind": "cow",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.0266342163085955,
+        "position": [
+          160.999359130859,
+          600.0
+        ],
+        "rate": 60.0,
+        "speed": 10.3,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 86.1972198486328,
+        "effective_adapter_rate": 60.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 6,
+        "game_minutes": 6.0,
+        "kind": "fox",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.285317557198659,
+        "position": [
+          186.197219848633,
+          900.0
+        ],
+        "rate": 60.0,
+        "speed": 14.42,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 43.2218475341797,
+        "effective_adapter_rate": 10.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 36,
+        "game_minutes": 6.0,
+        "kind": "hen",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.289818572998047,
+        "position": [
+          143.22184753418,
+          200.0
+        ],
+        "rate": 10.0,
+        "speed": 7.21,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 60.9993591308594,
+        "effective_adapter_rate": 10.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 36,
+        "game_minutes": 6.0,
+        "kind": "cow",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.0266342163085955,
+        "position": [
+          160.999359130859,
+          500.0
+        ],
+        "rate": 10.0,
+        "speed": 10.3,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 86.1972198486328,
+        "effective_adapter_rate": 10.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 36,
+        "game_minutes": 6.0,
+        "kind": "fox",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.285317557198659,
+        "position": [
+          186.197219848633,
+          800.0
+        ],
+        "rate": 10.0,
+        "speed": 14.42,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 43.2218475341797,
+        "effective_adapter_rate": 1.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 360,
+        "game_minutes": 6.0,
+        "kind": "hen",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.289818572998047,
+        "position": [
+          143.22184753418,
+          100.0
+        ],
+        "rate": 1.0,
+        "speed": 7.21,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 60.9993591308594,
+        "effective_adapter_rate": 1.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 360,
+        "game_minutes": 6.0,
+        "kind": "cow",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.0266342163085955,
+        "position": [
+          160.999359130859,
+          400.0
+        ],
+        "rate": 1.0,
+        "speed": 10.3,
+        "state_time": 994.000000000005
+      },
+      {
+        "clip": "gait",
+        "distance": 86.1972198486328,
+        "effective_adapter_rate": 1.0,
+        "elapsed_minutes": 5.99999999999998,
+        "frames": 360,
+        "game_minutes": 6.0,
+        "kind": "fox",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.285317557198659,
+        "position": [
+          186.197219848633,
+          700.0
+        ],
+        "rate": 1.0,
+        "speed": 14.42,
+        "state_time": 994.000000000005
+      }
+    ],
+    "negative_no_clock": false,
+    "scope": "isolated actual Animal physics at fixed 60 Hz",
+    "switch_pause": {
+      "result": {
+        "clip": "gait",
+        "distance": 43.2218475341797,
+        "effective_adapter_rate": 60.0,
+        "elapsed_minutes": 5.99999999999998,
+        "kind": "hen",
+        "missing_frames": 0,
+        "pending_minutes": 0.0,
+        "phase": 0.289818572998047,
+        "position": [
+          143.22184753418,
+          200.0
+        ],
+        "rate": 60.0,
+        "speed": 7.21,
+        "state_time": 994.000000000005
+      },
+      "segments": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          2.0
+        ],
+        [
+          60.0,
+          2.0
+        ]
+      ]
+    }
+  },
+  "npc_time.log": {
+    "checks": 43,
+    "failures": [],
+    "samples": {
+      "forage": {
+        "1": {
+          "phase": 0.863455168475151,
+          "state": "leave",
+          "state_minutes": 5.43333333333332,
+          "x": 109.26676940918
+        },
+        "10": {
+          "phase": 0.863455168475151,
+          "state": "leave",
+          "state_minutes": 5.43333333333332,
+          "x": 109.26676940918
+        },
+        "60": {
+          "phase": 0.863455168475151,
+          "state": "leave",
+          "state_minutes": 5.43333333333332,
+          "x": 109.26676940918
+        }
+      },
+      "resident": {
+        "1": {
+          "frame": 0,
+          "phase": 0.0,
+          "shown": "idle",
+          "work_t": 0.0,
+          "x": 48.0
+        },
+        "10": {
+          "frame": 0,
+          "phase": 0.0,
+          "shown": "idle",
+          "work_t": 0.0,
+          "x": 48.0
+        },
+        "60": {
+          "frame": 0,
+          "phase": 0.0,
+          "shown": "idle",
+          "work_t": 0.0,
+          "x": 48.0
+        }
+      },
+      "visitor": {
+        "1": {
+          "phase": 0.769274700171324,
+          "state": "enter",
+          "state_minutes": 5.99999999999998,
+          "x": 132.000228881836
+        },
+        "10": {
+          "phase": 0.769274700171324,
+          "state": "enter",
+          "state_minutes": 5.99999999999998,
+          "x": 132.000228881836
+        },
+        "60": {
+          "phase": 0.769274700171324,
+          "state": "enter",
+          "state_minutes": 5.99999999999998,
+          "x": 132.000228881836
+        }
+      },
+      "work": {
+        "1": {
+          "frame": 2,
+          "phase": 0.0,
+          "shown": "work",
+          "work_t": 5.88333333333332,
+          "x": 0.0
+        },
+        "10": {
+          "frame": 2,
+          "phase": 0.0,
+          "shown": "work",
+          "work_t": 5.88333333333332,
+          "x": 0.0
+        },
+        "60": {
+          "frame": 2,
+          "phase": 0.0,
+          "shown": "work",
+          "work_t": 5.88333333333332,
+          "x": 0.0
+        }
+      }
+    }
+  },
+  "clock_hud.log": {
+    "checks": 86,
+    "failures": [],
+    "rendered": false,
+    "samples": [
+      {
+        "expected": "00:00",
+        "minute": 0.0,
+        "shown": "00:00",
+        "width": 640
+      },
+      {
+        "expected": "00:00",
+        "minute": 0.5,
+        "shown": "00:00",
+        "width": 640
+      },
+      {
+        "expected": "00:59",
+        "minute": 59.9999,
+        "shown": "00:59",
+        "width": 640
+      },
+      {
+        "expected": "01:00",
+        "minute": 59.999999999985,
+        "shown": "01:00",
+        "width": 640
+      },
+      {
+        "expected": "01:00",
+        "minute": 60.0,
+        "shown": "01:00",
+        "width": 640
+      },
+      {
+        "expected": "06:15",
+        "minute": 375.0,
+        "shown": "06:15",
+        "width": 640
+      },
+      {
+        "expected": "06:15",
+        "minute": 375.5,
+        "shown": "06:15",
+        "width": 640
+      },
+      {
+        "expected": "06:15",
+        "minute": 375.9999,
+        "shown": "06:15",
+        "width": 640
+      },
+      {
+        "expected": "06:16",
+        "minute": 375.999999999985,
+        "shown": "06:16",
+        "width": 640
+      },
+      {
+        "expected": "06:16",
+        "minute": 376.0,
+        "shown": "06:16",
+        "width": 640
+      },
+      {
+        "expected": "06:16",
+        "minute": 376.000000000002,
+        "shown": "06:16",
+        "width": 640
+      },
+      {
+        "expected": "07:00",
+        "minute": 419.999999999985,
+        "shown": "07:00",
+        "width": 640
+      },
+      {
+        "expected": "23:59",
+        "minute": 1439.99999999998,
+        "shown": "23:59",
+        "width": 640
+      },
+      {
+        "expected": "00:00",
+        "minute": 0.0,
+        "shown": "00:00",
+        "width": 780
+      },
+      {
+        "expected": "00:00",
+        "minute": 0.5,
+        "shown": "00:00",
+        "width": 780
+      },
+      {
+        "expected": "00:59",
+        "minute": 59.9999,
+        "shown": "00:59",
+        "width": 780
+      },
+      {
+        "expected": "01:00",
+        "minute": 59.999999999985,
+        "shown": "01:00",
+        "width": 780
+      },
+      {
+        "expected": "01:00",
+        "minute": 60.0,
+        "shown": "01:00",
+        "width": 780
+      },
+      {
+        "expected": "06:15",
+        "minute": 375.0,
+        "shown": "06:15",
+        "width": 780
+      },
+      {
+        "expected": "06:15",
+        "minute": 375.5,
+        "shown": "06:15",
+        "width": 780
+      },
+      {
+        "expected": "06:15",
+        "minute": 375.9999,
+        "shown": "06:15",
+        "width": 780
+      },
+      {
+        "expected": "06:16",
+        "minute": 375.999999999985,
+        "shown": "06:16",
+        "width": 780
+      },
+      {
+        "expected": "06:16",
+        "minute": 376.0,
+        "shown": "06:16",
+        "width": 780
+      },
+      {
+        "expected": "06:16",
+        "minute": 376.000000000002,
+        "shown": "06:16",
+        "width": 780
+      },
+      {
+        "expected": "07:00",
+        "minute": 419.999999999985,
+        "shown": "07:00",
+        "width": 780
+      },
+      {
+        "expected": "23:59",
+        "minute": 1439.99999999998,
+        "shown": "23:59",
+        "width": 780
+      }
+    ]
+  },
+  "resident_load.log": {
+    "checks": 61,
+    "failures": [],
+    "negative": false,
+    "samples": [
+      {
+        "after_load": {
+          "clock": 94140.5,
+          "dir": "right",
+          "pending_minutes": 0.0,
+          "phase": 0.0,
+          "position": "(1950.0, 552.0)",
+          "shown": "walk",
+          "shown_index": 0,
+          "stop_timer": 0.0,
+          "visible": true,
+          "visual_pos": "(1949.943, 551.7866)",
+          "work_t": 0.0
+        },
+        "case": "dia posterior em rota",
+        "energy_after_resume": 0.6484,
+        "kind": "route",
+        "loaded_abs_minute": 94140.5,
+        "old_runtime": {
+          "clock": 92640.0,
+          "dir": "left",
+          "pending_minutes": 0.01,
+          "phase": 0.73,
+          "position": "(1998.0, 576.0)",
+          "shown": "walk",
+          "shown_index": 6,
+          "stop_timer": 0.09,
+          "visible": true,
+          "visual_pos": "(1997.943, 575.7866)",
+          "work_t": 0.66
+        },
+        "resume_clock": 94142.5,
+        "target": "(1949.943, 551.7866)"
+      },
+      {
+        "after_load": {
+          "clock": 91260.5,
+          "dir": "right",
+          "pending_minutes": 0.0,
+          "phase": 0.0,
+          "position": "(1950.0, 552.0)",
+          "shown": "walk",
+          "shown_index": 0,
+          "stop_timer": 0.0,
+          "visible": true,
+          "visual_pos": "(1949.943, 551.7866)",
+          "work_t": 0.0
+        },
+        "case": "dia anterior em rota",
+        "energy_after_resume": 0.6484,
+        "kind": "route",
+        "loaded_abs_minute": 91260.5,
+        "old_runtime": {
+          "clock": 94200.0,
+          "dir": "left",
+          "pending_minutes": 0.01,
+          "phase": 0.73,
+          "position": "(1998.0, 576.0)",
+          "shown": "walk",
+          "shown_index": 6,
+          "stop_timer": 0.09,
+          "visible": true,
+          "visual_pos": "(1997.943, 575.7866)",
+          "work_t": 0.66
+        },
+        "resume_clock": 91262.5,
+        "target": "(1949.943, 551.7866)"
+      },
+      {
+        "after_load": {
+          "clock": 92760.5,
+          "dir": "down",
+          "pending_minutes": 0.0,
+          "phase": 0.0,
+          "position": "(2196.0, 409.0)",
+          "shown": "work",
+          "shown_index": 0,
+          "stop_timer": 0.0,
+          "visible": true,
+          "visual_pos": "(2196.13, 409.0)",
+          "work_t": 0.0
+        },
+        "case": "mesmo instante trabalhando",
+        "energy_after_resume": 0.6484,
+        "kind": "work",
+        "loaded_abs_minute": 92760.5,
+        "old_runtime": {
+          "clock": 92760.5,
+          "dir": "left",
+          "pending_minutes": 0.01,
+          "phase": 0.73,
+          "position": "(2244.0, 433.0)",
+          "shown": "walk",
+          "shown_index": 6,
+          "stop_timer": 0.09,
+          "visible": true,
+          "visual_pos": "(2244.13, 433.0)",
+          "work_t": 0.66
+        },
+        "resume_clock": 92762.5,
+        "target": "(2196.13, 409.0)"
+      },
+      {
+        "after_load": {
+          "clock": 93480.5,
+          "dir": "down",
+          "pending_minutes": 0.0,
+          "phase": 0.0,
+          "position": "(2236.0, 449.0)",
+          "shown": "idle",
+          "shown_index": 0,
+          "stop_timer": 0.0,
+          "visible": false,
+          "visual_pos": "(2236.3, 449.3)",
+          "work_t": 0.0
+        },
+        "case": "morador fora do mapa",
+        "energy_after_resume": 0.6524,
+        "kind": "home",
+        "loaded_abs_minute": 93480.5,
+        "old_runtime": {
+          "clock": 93480.5,
+          "dir": "left",
+          "pending_minutes": 0.01,
+          "phase": 0.73,
+          "position": "(2284.0, 473.0)",
+          "shown": "walk",
+          "shown_index": 6,
+          "stop_timer": 0.09,
+          "visible": true,
+          "visual_pos": "(2284.3, 473.3)",
+          "work_t": 0.66
+        },
+        "resume_clock": 93482.5,
+        "target": "(2236.3, 449.3)"
+      }
+    ]
+  }
+}

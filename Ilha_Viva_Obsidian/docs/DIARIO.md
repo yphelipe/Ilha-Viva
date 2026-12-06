@@ -1,6 +1,6 @@
 # Diário de desenvolvimento
 
-> **Leitura vigente: PF-40, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Registro central em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Registro central em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## 06/12/2026 | PF-40, recarga e evidência fiel ao estado
 
@@ -8,8 +8,8 @@ A continuidade retomou o fechamento PF39 `e02a72f8` e publicou a fonte PF40 `c8a
 
 A carga dos moradores reproduziu reaplicação de 1.500 minutos sobre um save futuro. A reconciliação agora parte do instante salvo, conserva o modelo e reinicia a apresentação. Baseline 61/20, final 61/0 e negativo 61/18; cena dirigida com botões reais 56/0 e negativo 56/19. O QA arquitetônico reproduziu aprovação sem pontos e estado alterado; a matriz final passou 16 cenários/124 verificações, com oclusão conhecida, erros de escrita e restauração.
 
-<!-- PF40_CI_PENDENTE -->
-Essas são provas locais headless. CI, imagens, projeto e APK PF40 ainda pendentes, com último APK verificado na PF39. Próxima ação: fechar CI e artefatos; depois, percurso completo dos moradores, queixa de copas, paridade coletiva e desempenho. Nenhum mapa/arte novo, gasto PixelLab, aprovação humana ou teste físico S23 nesta etapa. Baselines, negativos e histórico PF39 foram preservados.
+<!-- PF40_CI_FECHADO -->
+**PF40 validada tecnicamente com pendências.** CI nativo [47680466493](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466493) e diagnóstico [47680466540](https://github.com/yphelipe/Ilha-Viva/actions/runs/47680466540) concluídos para `c8a4e2fa`. Projeto, APK ARM64, hashes, fontes e paisagem `userLandscape` (11) conferidos; 43 logs distribuídos sem erros, 62 capturas reais catalogadas e fachadas com 309 pontos/zero defeitos. Evidências e limites no snapshot PF40 e em `qa/m18/pf40/ci-final/`. O certificado debug difere do PF39: atualização sobre a instalação anterior e preservação de dados no aparelho não foram validadas. Próxima frente: percurso dos moradores e copas sobrepostas; PF39.L1/L2, arte/IV-21, marcha do cardeal e S23 permanecem abertos.
 
 > **Leitura histórica: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Registro central em [[checkpoints/CP-2026-12-06-PF39]].
 
