@@ -347,7 +347,7 @@ func actions_here() -> Array:
 		out.append({"label":"Receber entrega" if not c.delivered.is_empty() else "Caixa vazia","kind":"collect_delivered"})
 	if vale.active_room=="galinheiro" or p.distance_to(door_mid)<40:
 		if c.structures.galinheiro.state=="reparado":
-			out.append({"label":"Fechar porta" if not c.doors.galinheiro else "Abrir porta","kind":"door"})
+			out.append({"label":"Fechar porta" if c.doors.galinheiro else "Abrir porta","kind":"door"})
 			if vale.active_room=="galinheiro":
 				out.append({"label":"Pôr ração (1 kg)","kind":"trough"})
 				out.append({"label":"Coletar ovos (%d)" % int(c.nest.eggs),"kind":"eggs"})

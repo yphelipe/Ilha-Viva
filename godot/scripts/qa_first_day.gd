@@ -13,8 +13,16 @@ const WOOD_CELLS=[27,28,35,43,44,45]
 static func _check(stats: Dictionary,ok: bool,label: String) -> bool:
 	stats.checks+=1
 	if not ok:
+		stats.failures+=1
 		push_error("PF37_FIRST_DAY_SCENE: "+label)
+		print("PF37_FIRST_DAY_SCENE_FAIL ",JSON.stringify(stats))
 	return ok
+
+static func _label_for(world: Node2D,kind: String) -> String:
+	for action in world.camps.actions_here():
+		if str(action.kind)==kind:
+			return str(action.label)
+	return ""
 
 static func _shot(world: Node2D,folder: String,name: String,stats: Dictionary) -> bool:
 	world._update_hud()
@@ -47,7 +55,7 @@ static func _act(world: Node2D,kind: String,extra: Dictionary={}) -> bool:
 
 static func run(world: Node2D,folder: String) -> bool:
 	DirAccess.make_dir_recursive_absolute(folder)
-	var stats: Dictionary={"checks":0,"images":0,"rendered":not "--qa-no-images" in OS.get_cmdline_user_args(),"positions_scripted":true,"resources_granted":false}
+	var stats: Dictionary={"checks":0,"failures":0,"images":0,"rendered":not "--qa-no-images" in OS.get_cmdline_user_args(),"positions_scripted":true,"resources_granted":false}
 	await world.get_tree().process_frame
 	world._setup_residents()
 	world._step_residents(0.0)
@@ -150,13 +158,21 @@ static func run(world: Node2D,folder: String) -> bool:
 	var inward: Vector2=(world.camps.coop_center-world.camps.door_mid).normalized()
 	Capture._place(world,world.camps.door_mid-inward*16.0)
 	await world.get_tree().physics_frame
+	var labels_ok: bool=true
+	stats.door_actions={}
 	if not bool(c.doors.galinheiro):
+		stats.door_actions.closed=_label_for(world,"door")
+		labels_ok=_check(stats,stats.door_actions.closed=="Abrir porta","porta fechada oferece Abrir porta; atual: "+str(stats.door_actions.closed))
 		if not _check(stats,world.hero.move_and_collide(inward*30.0,true)!=null,"porta fechada bloqueia a entrada física"):
 			return false
 		if not await _act(world,"door"):
 			return false
 		await world.get_tree().physics_frame
 		await world.get_tree().process_frame
+	stats.door_actions.open=_label_for(world,"door")
+	labels_ok=_check(stats,stats.door_actions.open=="Fechar porta","porta aberta oferece Fechar porta; atual: "+str(stats.door_actions.open)) and labels_ok
+	if not labels_ok:
+		return false
 	var collision=world.hero.move_and_collide(inward*30.0)
 	world._update_room()
 	stats.coop_entry={"door_mid":str(world.camps.door_mid),"canonical":world.interior.galinheiro.door,"end":str(world.hero.position),"room":world.active_room,"collision":str(collision.get_collider().get_path()) if collision!=null else ""}

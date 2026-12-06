@@ -157,7 +157,9 @@ jobs:
                       assert len(files) == 5, (folder, files)
                   else:
                       assert {path.name for path in files} == first_day_names, (folder, files)
-                      assert json.loads((folder / "pf37_first_day_scene.json").read_text())["rendered"] is True, folder
+                      summary = json.loads((folder / "pf37_first_day_scene.json").read_text())
+                      assert summary["rendered"] is True and summary["failures"] == 0, summary
+                      assert summary["door_actions"] == {"closed": "Abrir porta", "open": "Fechar porta"}, summary
                   for path in files:
                       with Image.open(path) as im:
                           assert im.size == (width, 360) and len(im.getcolors(maxcolors=10000000)) > 30, (path, im.size)
