@@ -280,7 +280,7 @@ static func step(state: Dictionary,dt_min: float,world: Dictionary) -> void:
 		if hour>=24.0:
 			hour-=24.0
 			w.day=int(w.day)+1
-			daily(st,int(w.day))
+			daily(state,int(w.day))
 		left-=sub
 
 static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionary) -> void:

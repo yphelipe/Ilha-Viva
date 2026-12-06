@@ -139,7 +139,7 @@ static func meter(title: String,value: float,good_high: bool) -> Control:
 	m.set("good_high",good_high)
 	return m
 
-## Code-drawn icon (no art): `kind` in egg|leaf|seed|grain|milk|cheese|fish|wood|coin|tool|animal|jar|home.
+## Ícone PixelLab compartilhado por inventário, comércio e diário.
 static func icon(kind: String,size: float=22.0) -> Control:
 	var c=Control.new()
 	c.custom_minimum_size=Vector2(size,size)
@@ -163,7 +163,9 @@ static func icon_for_item(id: String,item: Dictionary) -> String:
 			return "wood"
 		"racao","feno":
 			return "grain"
-		"galinha","galo","vaca":
+		"vaca":
+			return "cow"
+		"galinha","galo":
 			return "animal"
 	match str(item.get("kind","")):
 		"seed":

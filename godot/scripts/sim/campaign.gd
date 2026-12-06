@@ -530,6 +530,11 @@ static func harvest(state: Dictionary,index: int) -> Dictionary:
 		return _r(false,"Sem espaço para guardar a colheita (%.0f kg). Venda ou reforme o depósito." % fresh)
 	state.farm=n
 	_add_lot(c,d.item,fresh,cc,nn,"land")
+	# Production history survives selling the whole lot or losing the crop.
+	# Optional on old saves; resident orders must not infer every crop from one.
+	if not c.counters.has("harvested_crops"):
+		c.counters["harvested_crops"]={}
+	c.counters.harvested_crops[d.item]=int(c.counters.harvested_crops.get(d.item,0))+1
 	for p in state.farm.garden.plots:
 		if int(p.index)==index:
 			p.cutDay=state.farm.world.day
@@ -1148,13 +1153,18 @@ static func validate(state: Dictionary) -> String:
 	var out: float=g.stock.cropC+float(g.get("mulchedC",0.0))+float(g.get("fedC",0.0))
 	if harvested+1e-6<out:
 		return "colheita menor que destinos"
-	# wood identity: taken = inventory wood + structures + reserved work + returned (already netted)
+	# Wood identity: taken = inventory + structures + reserved work + burned + sold.
+	# Returned debris is already netted from woodTakenC; sales stay a boundary output.
 	var wood: float=float(g.get("woodTakenC",0.0))
 	var wood_inv: float=c.inv.get("madeira",{}).get("C",0.0)
 	var work_c: float=c.work.C if c.work!=null else 0.0
 	var burned: float=float(c.counters.get("burnedC",0.0))
-	if absf(wood-(wood_inv+c.counters.structC+work_c+burned))>1e-6:
-		return "madeira: %s vs %s" % [wood,wood_inv+c.counters.structC+work_c+burned]
+	var sold_wood: float=float(c.counters.get("soldWoodC",0.0))
+	var sold_wood_n: float=float(c.counters.get("soldWoodN",0.0))
+	if not is_finite(sold_wood) or sold_wood<0.0 or not is_finite(sold_wood_n) or sold_wood_n<0.0:
+		return "madeira: saída de venda inválida"
+	if absf(wood-(wood_inv+c.counters.structC+work_c+burned+sold_wood))>1e-6:
+		return "madeira: %s vs %s" % [wood,wood_inv+c.counters.structC+work_c+burned+sold_wood]
 	return ""
 
 ## Physical matter bookkeeping across land, inventory and the outside world (kg C / N).

@@ -1,0 +1,176 @@
+name: Ilha Viva - PF37 recursos e capturas
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/godot-pf37-resources.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GODOT_VERSION: 4.6.3-stable
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar engine e recursos do APK93 verificado
+        id: prepare
+        shell: bash
+        run: |
+          mkdir -p diagnostic-pf37-resources/capturas
+          git rev-parse HEAD > diagnostic-pf37-resources/source-commit.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          python3 -m pip install pillow
+          curl -fL --retry 2 --connect-timeout 20 --max-time 120 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          echo "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3  $RUNNER_TEMP/godot.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          curl -fL --retry 2 --connect-timeout 20 --max-time 120 -o "$RUNNER_TEMP/pf36-93baa61f.apk" "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-93baa61f/Ilha_Viva_M05.apk"
+          echo "56663bf1693d8a5d01ef6134c39d9d82d7054c826f5bb6a2cedbd30318f019eb  $RUNNER_TEMP/pf36-93baa61f.apk" | sha256sum -c
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          counts = {"data": 0, "imported": 0, "metadata": 0}
+          source_files = [pathlib.Path("godot/project.godot"), *sorted(pathlib.Path("godot/scripts").rglob("*.gd"))]
+          source_hashes = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in source_files}
+          with zipfile.ZipFile(pathlib.Path(os.environ["RUNNER_TEMP"]) / "pf36-93baa61f.apk") as apk:
+              for info in apk.infolist():
+                  if info.is_dir() or not info.filename.startswith("assets/"):
+                      continue
+                  relative = info.filename.removeprefix("assets/")
+                  path = pathlib.PurePosixPath(relative)
+                  if path.is_absolute() or ".." in path.parts:
+                      raise ValueError("Unsafe APK path: " + relative)
+                  if relative.endswith((".gd", ".gdc", ".cs", ".remap")) or relative == "project.binary":
+                      continue
+                  kind = "metadata" if relative.endswith(".import") else "data" if relative.startswith("data/") else "imported" if relative.startswith(".godot/imported/") else None
+                  if kind is None:
+                      continue
+                  target = pathlib.Path("godot") / path
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(apk.read(info))
+                  counts[kind] += 1
+          assert all(counts.values()), "APK missing required data/imports/metadata"
+          assert all(hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() == digest for path, digest in source_hashes.items()), "APK extraction altered checkout code"
+          summary = {"fixture_source": "93baa61f3fd64f977703b0e19ffb926edaafc70a", "fixture_apk_sha256": "56663bf1693d8a5d01ef6134c39d9d82d7054c826f5bb6a2cedbd30318f019eb", "counts": counts, "checkout_sources_sha256": source_hashes}
+          pathlib.Path("diagnostic-pf37-resources/imports-and-source.json").write_text(json.dumps(summary, indent=2) + "\n")
+          print(json.dumps(counts))
+          PY
+          cat > "$RUNNER_TEMP/run-pf37-resources.sh" <<'SH'
+          #!/usr/bin/env bash
+          set -uo pipefail
+          variant="$1"
+          marker="$2"
+          shift 2
+          log="diagnostic-pf37-resources/$variant.log"
+          mkdir -p "$RUNNER_TEMP/pf37-resources-user-$variant"
+          XDG_DATA_HOME="$RUNNER_TEMP/pf37-resources-user-$variant" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 "$@" > "$log" 2>&1
+          engine_status=$?
+          printf '%s\n' "$engine_status" > "diagnostic-pf37-resources/$variant.exit"
+          python3 - "$log" "$engine_status" "$marker" <<'PY'
+          import json, pathlib, re, sys
+          log_path = pathlib.Path(sys.argv[1])
+          lines = log_path.read_text(errors="replace").splitlines()
+          expected = sys.argv[3]
+          marker = any(line == expected or line.startswith(expected + " ") for line in lines)
+          errors = re.compile(r"SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:|No loader found|Failed loading resource|Error loading resource|Error opening file|Resource file not found|Texture ausente|Parse JSON failed", re.I)
+          invalid = [line for line in lines if errors.search(line)]
+          interesting = re.compile(r"ERROR|WARNING|PF3[67]_|Godot Engine|OpenGL API|init_output_device|All audio drivers", re.I)
+          for line in lines:
+              if interesting.search(line) or errors.search(line):
+                  print(line)
+          summary = {"variant": log_path.stem, "engine_exit": int(sys.argv[2]), "expected_marker": expected, "marker_found": marker, "invalid_lines": invalid}
+          log_path.with_suffix(".json").write_text(json.dumps(summary, indent=2) + "\n")
+          print(json.dumps(summary))
+          sys.exit(0 if marker and not invalid else 1)
+          PY
+          gate_status=$?
+          if [ "$engine_status" -ne 0 ]; then
+            exit "$engine_status"
+          fi
+          exit "$gate_status"
+          SH
+
+      - name: Icones de animais nas linhas reais
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" animal-icons PF37_ANIMAL_ICONS_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/animal_icon_tests.gd
+
+      - name: Foco modal e controles do mundo
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" modal-ui PF37_MODAL_UI_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/modal_ui_tests.gd
+
+      - name: Sono pela cena real
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" sleep-scene PF37_SLEEP_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/sleep_scene_tests.gd
+
+      - name: Primeiro dia e ciclo rural
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" first-day PF37_FIRST_DAY_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/first_day_tests.gd
+
+      - name: Captura real de pedidos em 640x360
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" pedidos-640x360 PF36_CAPTURE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 -- --campaign --pedidos --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf37-resources/capturas/pedidos-640x360"
+
+      - name: Captura real de pedidos em 780x360
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" pedidos-780x360 PF36_CAPTURE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 -- --campaign --pedidos --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf37-resources/capturas/pedidos-780x360"
+
+      - name: Primeiro dia, modal e sono em 640x360
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" primeiro-dia-640x360 PF37_FIRST_DAY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 -- --campaign --primeiro-dia --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf37-resources/capturas/primeiro-dia-640x360"
+
+      - name: Primeiro dia, modal e sono em 780x360
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf37-resources.sh" primeiro-dia-780x360 PF37_FIRST_DAY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 -- --campaign --primeiro-dia --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf37-resources/capturas/primeiro-dia-780x360"
+
+      - name: Conferir arquivos das capturas
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from PIL import Image
+          root = Path("diagnostic-pf37-resources")
+          records = []
+          first_day_names = {"pf37_01_primeira_manha.png", "pf37_02_plantio_rega.png", "pf37_03_reforma_pronta.png", "pf37_04_pedidos_reais.png", "pf37_05_primeira_entrega.png", "pf37_06_manejo_cocho.png", "pf37_07_save_recarregado.png"}
+          for width in (640, 780):
+              for scenario in ("pedidos", "primeiro-dia"):
+                  folder = root / "capturas" / f"{scenario}-{width}x360"
+                  files = sorted(folder.glob("*.png"))
+                  if scenario == "pedidos":
+                      assert len(files) == 5, (folder, files)
+                  else:
+                      assert {path.name for path in files} == first_day_names, (folder, files)
+                      assert json.loads((folder / "pf37_first_day_scene.json").read_text())["rendered"] is True, folder
+                  for path in files:
+                      with Image.open(path) as im:
+                          assert im.size == (width, 360) and len(im.getcolors(maxcolors=10000000)) > 30, (path, im.size)
+                      records.append({"file": str(path.relative_to(root)), "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+          (root / "captures.json").write_text(json.dumps(records, indent=2) + "\n")
+          print("PF37_CAPTURE_FILES_OK", len(records))
+          PY
+
+      - name: Arquivar recursos, logs e capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ilha-Viva-PF37-recursos
+          path: diagnostic-pf37-resources/
+          if-no-files-found: warn
+          retention-days: 14

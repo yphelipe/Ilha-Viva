@@ -42,7 +42,18 @@ static func can_supply(state: Dictionary,item: String) -> bool:
 		"madeira":
 			return float(state.farm.garden.get("woodTakenC",0.0))>0.0
 		"alface","feijao","cenoura","tomate":
-			return int(pr.stats.get("harvested",0))>0
+			if int(cnt.get("harvested_crops",{}).get(item,0))>0:
+				return true
+			# Old saves have no item history. Only use specific evidence still
+			# present in that save, without changing its fields or open orders.
+			var lot: Dictionary=c.inv.get(item,{})
+			if str(lot.get("origin",""))=="land" and float(lot.get("qty",0.0))>0.0:
+				return true
+			for plot in state.farm.garden.get("plots",[]):
+				var crop: String=str(c.plots.get(str(plot.index),{}).get("crop",""))
+				if plot.get("cutDay")!=null and str(Campaign.CROPS.get(crop,{}).get("item",""))==item:
+					return true
+			return false
 	return false
 
 static func price(c: Dictionary,item: String,month: int) -> int:
@@ -120,6 +131,9 @@ static func deliver(state: Dictionary,rid: String,day: int,month: int) -> Dictio
 	c.fin["local"]=int(c.fin.get("local",0))+total
 	c.counters.soldC+=lot.C
 	c.counters.soldN+=lot.N
+	if item=="madeira":
+		c.counters["soldWoodC"]=float(c.counters.get("soldWoodC",0.0))+float(lot.C)
+		c.counters["soldWoodN"]=float(c.counters.get("soldWoodN",0.0))+float(lot.N)
 	r.rel_player.value=clampi(int(r.rel_player.value)+2,-100,100)
 	r.rel_player.last_gain_day=day
 	enc.abertas.erase(rid)

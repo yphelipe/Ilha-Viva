@@ -22,14 +22,23 @@ var scroll: ScrollContainer
 var shop_history: bool=false
 var shop_signature: String=""
 var village_signature: String=""
+var modal_backdrop: ColorRect
 
 func setup(v,cs) -> void:
 	vale=v
 	camps=cs
 	visible=false
-	preload("res://scripts/ui_layout.gd").center_design(self)       # M16: painel de 640x360 centralizado no viewport largo (paisagem 19,5:9)
-	get_viewport().size_changed.connect(func(): preload("res://scripts/ui_layout.gd").center_design(self))
 	mouse_filter=Control.MOUSE_FILTER_STOP
+	mouse_force_pass_scroll_events=false
+	modal_backdrop=ColorRect.new()
+	modal_backdrop.name="ModalBackdrop"
+	modal_backdrop.color=Color(Kit.WOOD,0.55)
+	modal_backdrop.mouse_filter=Control.MOUSE_FILTER_STOP
+	modal_backdrop.mouse_force_pass_scroll_events=false
+	add_child(modal_backdrop)
+	_layout_menu()
+	item_rect_changed.connect(_layout_backdrop)
+	get_viewport().size_changed.connect(_layout_menu)
 	var bg=Kit.panel()
 	bg.position=Vector2(14,10)
 	bg.size=Vector2(612,340)
@@ -73,13 +82,23 @@ func setup(v,cs) -> void:
 	note.add_theme_color_override("font_color",Kit.GOLD)
 	add_child(note)
 
+func _layout_menu() -> void:
+	preload("res://scripts/ui_layout.gd").center_design(self)
+	_layout_backdrop()
+
+## O painel mantém o design de 640x360; o bloqueio cobre também as laterais
+## e permanece no viewport enquanto a animação desloca o painel.
+func _layout_backdrop() -> void:
+	if is_instance_valid(modal_backdrop):
+		modal_backdrop.global_position=Vector2.ZERO
+		modal_backdrop.size=get_viewport_rect().size
+
 func toggle(on: bool) -> void:
-	if is_instance_valid(vale.touch):
-		vale.touch.set_blocked(on)
 	if on:
 		_tab(tab)
 	Kit.animate_open(self,on,vale.smoke or vale._capture_mode())
-	vale.hero.set("frozen",on or camps.working)
+	# Vale acompanha visibility_changed: o mundo só recupera o controle
+	# quando o fechamento termina, respeitando obra, sono e cinemática.
 
 func _tab(t: String) -> void:
 	var changed: bool=tab!=t

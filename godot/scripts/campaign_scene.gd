@@ -22,6 +22,7 @@ var bed_pos: Vector2=Vector2.INF
 var delivery_pos: Vector2
 var delivery_node: Node2D
 var working: bool=false
+var sleeping: bool=false
 var work_label: Label
 var last_structs: Dictionary={}
 var dressing: Dictionary={}        ## structure id -> {state, nodes} scene dressing currently shown (props appear/disappear per visual state)
@@ -187,6 +188,10 @@ func _swap_nest() -> void:
 ## Sleeping with a visible lying body: the player's own (already tinted) idle frame rotated 90 degrees lies on the bed for a moment, "Zzz" floats up, then the
 ## night is simulated and the hero wakes on the free spot beside the bed (no clipping). Without waiting in smoke/capture runs (tests need the immediate result).
 func _sleep_scene() -> void:
+	if sleeping:
+		return
+	sleeping=true
+	vale._sync_world_modal()
 	var hero=vale.hero
 	var wake: Vector2=hero.position
 	var lay: Node2D=null
@@ -224,6 +229,8 @@ func _sleep_scene() -> void:
 	hero.position=wake
 	hero.visible=true
 	hero.set("frozen",false)
+	sleeping=false
+	vale._sync_world_modal()
 	vale._on_new_day(ev)
 	vale._say("Você dormiu até as 06:00.")
 	vale._refresh_world_visuals(false)
@@ -233,7 +240,7 @@ func sim_sleep() -> Array:
 	return vale.sim.sleep_until_morning()
 
 func work_active() -> bool:
-	return camp().work!=null or not pending.is_empty()
+	return sleeping or camp().work!=null or not pending.is_empty()
 
 func refresh() -> void:
 	var c: Dictionary=camp()
@@ -483,7 +490,7 @@ func primary_label() -> String:
 
 func perform(a: Dictionary) -> void:
 	# Animated actions: the clip starts now and the effect is applied at the contact instant (hoe hits soil before it changes).
-	if not pending.is_empty():
+	if sleeping or not pending.is_empty():
 		return
 	if str(a.kind)=="talk":
 		vale.talk_to(str(a.rid))
@@ -563,6 +570,7 @@ func _perform_now(a: Dictionary) -> void:
 			r=Campaign.cancel_work(sim.state)
 			working=false
 			vale.hero.set("frozen",false)
+			vale._sync_world_modal()
 		"sleep":
 			_sleep_scene()
 			return

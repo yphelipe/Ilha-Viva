@@ -3,10 +3,13 @@ extends Control
 ## comércio e diário. O desenho por código abaixo é SÓ contingência técnica (arte ausente em build sem os dados) e nunca é a versão final exibida.
 var kind: String="leaf"
 static var _cache: Dictionary={}
+## PF-37: frame PixelLab existente; candidata ativa, sem aprovação artística humana registrada.
+## Manifesto em cow/_post/walk_e: origem cow/v3_walk8, redução já existente para 51 px.
+const COW_TEXTURE: String="res://art_pixellab/cow/_post/walk_e/east_00.png"
 
 static func icon_tex(k: String) -> Texture2D:
 	if not _cache.has(k):
-		var p: String="res://data/ui_icons/%s.png" % k
+		var p: String=COW_TEXTURE if k=="cow" else "res://data/ui_icons/%s.png" % k
 		# load() + ResourceLoader.exists: funciona no APK (as PNG importadas só existem como recurso remapeado; FileAccess/Image.load_from_file falham fora do editor)
 		_cache[k]=load(p) if ResourceLoader.exists(p) else null
 	return _cache[k]
@@ -21,6 +24,8 @@ func _draw() -> void:
 		var k: float=maxf(1.0,floorf(s/maxf(float(tex.get_width()),float(tex.get_height()))))
 		if s<float(maxi(tex.get_width(),tex.get_height())):
 			k=s/float(maxi(tex.get_width(),tex.get_height()))
+		if kind=="cow":
+			k=minf(k,1.0) # Reutilizar o frame bovino nunca amplia sua arte nativa.
 		var sz: Vector2=tex.get_size()*k
 		draw_texture_rect(tex,Rect2((size-sz)*0.5,sz),false)
 		return

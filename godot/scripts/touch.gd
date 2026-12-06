@@ -35,9 +35,13 @@ func reset_gesture() -> void:
 	queue_redraw()
 
 func set_blocked(on: bool) -> void:
+	if blocked==on:
+		return
 	blocked=on
 	if on:
 		reset_gesture()
+	else:
+		queue_redraw()
 
 func _input(event: InputEvent) -> void:
 	if blocked or not is_visible_in_tree():
@@ -75,6 +79,8 @@ func _notification(what: int) -> void:
 		reset_gesture()
 
 func _draw() -> void:
+	if blocked:
+		return
 	var s: Vector2 = get_viewport_rect().size
 	var lay: Dictionary=Prefs.layout(s)
 	var hc: bool=bool(Prefs.get_pref("contraste"))

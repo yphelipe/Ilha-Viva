@@ -73,6 +73,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
           echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
       - name: Importar projeto e smoke test headless
+        shell: bash
         run: |
           "$GODOT" --headless --editor --path godot --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/import.log"; then exit 1; fi
@@ -94,6 +95,18 @@ jobs:
           timeout 180 "$GODOT" --headless --path godot -s res://scripts/tests/pedidos_ui_tests.gd 2>&1 | tee "$RUNNER_TEMP/pedidos_ui.log"
           grep -q PF36_PEDIDOS_UI_OK "$RUNNER_TEMP/pedidos_ui.log"
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/pedidos_ui.log"; then exit 1; fi
+          timeout 180 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/animal_icon_tests.gd 2>&1 | tee "$RUNNER_TEMP/animal_icons.log"
+          grep -qx PF37_ANIMAL_ICONS_OK "$RUNNER_TEMP/animal_icons.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/animal_icons.log"; then exit 1; fi
+          timeout 180 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/modal_ui_tests.gd 2>&1 | tee "$RUNNER_TEMP/modal_ui.log"
+          grep -qx PF37_MODAL_UI_OK "$RUNNER_TEMP/modal_ui.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/modal_ui.log"; then exit 1; fi
+          timeout 180 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/sleep_scene_tests.gd 2>&1 | tee "$RUNNER_TEMP/sleep_scene.log"
+          grep -qx PF37_SLEEP_OK "$RUNNER_TEMP/sleep_scene.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/sleep_scene.log"; then exit 1; fi
+          timeout 180 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/first_day_tests.gd 2>&1 | tee "$RUNNER_TEMP/first_day.log"
+          grep -qx PF37_FIRST_DAY_OK "$RUNNER_TEMP/first_day.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/first_day.log"; then exit 1; fi
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/appearance_tests.gd 2>&1 | tee "$RUNNER_TEMP/appearance.log"
           grep -q M06_APPEARANCE_OK "$RUNNER_TEMP/appearance.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/appearance.log"; then exit 1; fi
@@ -231,6 +244,7 @@ jobs:
           grep -q M06_SMOKE_OK "$RUNNER_TEMP/smoke_m06.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/smoke_m06.log"; then exit 1; fi
       - name: Capturas reais Godot via Xvfb
+        shell: bash
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri
@@ -259,15 +273,30 @@ jobs:
             grep -q PF36_CAPTURE_OK "$RUNNER_TEMP/pedidos-capture-$size.log"
             if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/pedidos-capture-$size.log"; then exit 1; fi
           done
+          for size in 640x360 780x360; do
+            mkdir -p "$RUNNER_TEMP/pf37-first-day-capture-$size"
+            XDG_DATA_HOME="$RUNNER_TEMP/pf37-first-day-capture-$size" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --verbose --rendering-method gl_compatibility --resolution "$size" -- --campaign --primeiro-dia --capture-dir="$GITHUB_WORKSPACE/dist/capturas/pf37-$size" 2>&1 | tee "$RUNNER_TEMP/first-day-capture-$size.log"
+            grep -q '^PF37_FIRST_DAY_SCENE_OK' "$RUNNER_TEMP/first-day-capture-$size.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/first-day-capture-$size.log"; then exit 1; fi
+          done
           python - <<'PY'
+          import json
           from PIL import Image
           from pathlib import Path
+          first_day_names = {"pf37_01_primeira_manha.png", "pf37_02_plantio_rega.png", "pf37_03_reforma_pronta.png", "pf37_04_pedidos_reais.png", "pf37_05_primeira_entrega.png", "pf37_06_manejo_cocho.png", "pf37_07_save_recarregado.png"}
           for width in (640,780):
               files=list(Path(f"dist/capturas/pf36-{width}x360").glob("*.png"))
               assert len(files)==5,files
               for path in files:
                   with Image.open(path) as im:
                       assert im.size==(width,360) and len(im.getcolors(maxcolors=10000000))>30,(path,im.size)
+              folder = Path(f"dist/capturas/pf37-{width}x360")
+              files = sorted(folder.glob("*.png"))
+              assert {path.name for path in files} == first_day_names, files
+              for path in files:
+                  with Image.open(path) as im:
+                      assert im.size == (width,360) and len(im.getcolors(maxcolors=10000000))>30,(path,im.size)
+              assert json.loads((folder / "pf37_first_day_scene.json").read_text())["rendered"] is True, folder
           PY
       - name: Video real (Movie Maker) da cena
         run: |
@@ -284,6 +313,8 @@ jobs:
           zip -qr dist/Ilha_Viva_Godot_M05.zip godot tools runtime/campo-continental requirements.txt GODOT_VERSION REBUILD_GODOT.md -x 'godot/.godot/*' 'godot/build/*' 'godot/data/*' 'tools/__pycache__/*'
           cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" "$RUNNER_TEMP/campaign.log" "$RUNNER_TEMP/appearance.log" "$RUNNER_TEMP/hero.log" "$RUNNER_TEMP/progress.log" "$RUNNER_TEMP/smoke_m06.log" dist/
           cp "$RUNNER_TEMP/fluxo.log" "$RUNNER_TEMP/audio_cleanup.log" "$RUNNER_TEMP/pedidos.log" "$RUNNER_TEMP/pedidos_ui.log" "$RUNNER_TEMP/encomendas.log" "$RUNNER_TEMP/pedidos-capture-"*.log dist/
+          cp "$RUNNER_TEMP/animal_icons.log" "$RUNNER_TEMP/modal_ui.log" "$RUNNER_TEMP/sleep_scene.log" "$RUNNER_TEMP/first_day.log" dist/
+          cp "$RUNNER_TEMP/first-day-capture-"*.log dist/
       - uses: actions/upload-artifact@v4
         with:
           name: Ilha-Viva-Godot-M05-projeto
@@ -351,10 +382,16 @@ jobs:
             ${{ runner.temp }}/tests.log
             ${{ runner.temp }}/pedidos.log
             ${{ runner.temp }}/pedidos_ui.log
+            ${{ runner.temp }}/animal_icons.log
+            ${{ runner.temp }}/modal_ui.log
+            ${{ runner.temp }}/sleep_scene.log
+            ${{ runner.temp }}/first_day.log
             ${{ runner.temp }}/audio_cleanup.log
             ${{ runner.temp }}/encomendas.log
             ${{ runner.temp }}/capture.log
             ${{ runner.temp }}/fluxo.log
             ${{ runner.temp }}/pedidos-capture-*.log
+            ${{ runner.temp }}/first-day-capture-*.log
+            dist/capturas/
           if-no-files-found: warn
           retention-days: 14

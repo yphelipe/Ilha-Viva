@@ -87,6 +87,8 @@ var autosave_day: int = -1
 var touch: Control
 var hud_labels: Array=[]
 var hud_bar: Control
+var world_hud: Control
+var _modal_blocked: bool=false
 var agua_viva: Node2D
 var visit_day: int=-1
 var visit_plan: Array=[]
@@ -837,6 +839,7 @@ func _enter_campaign() -> void:
 	menu=CampMenu.new()
 	ui_layer.add_child(menu)
 	menu.setup(self,camps)
+	menu.visibility_changed.connect(_sync_world_modal)
 	menu_button.visible=true
 	money_label.visible=true
 	for hb in hud_bar.get_children():
@@ -1152,6 +1155,7 @@ func _process(delta: float) -> void:
 		return
 	if camps!=null:
 		camps.process_work(delta)
+	_sync_world_modal()
 	if not smoke and not _capture_mode() and not title_open:
 		var events: Array=sim.advance(delta*time_scale())
 		if not events.is_empty() or int(sim.day())!=autosave_day:
@@ -1413,34 +1417,39 @@ func _build_ui() -> void:
 	rain.spread=4.0
 	rain.emitting=false
 	ui.add_child(rain)
+	world_hud=Control.new()
+	world_hud.name="WorldHUD"
+	world_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	ui.add_child(world_hud)
+	world_hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	touch = Control.new()
 	touch.set_script(TouchScript)
-	ui.add_child(touch)
+	world_hud.add_child(touch)
 	touch.connect("action_pressed",_on_action)
 	touch.connect("tool_pressed",_on_tool)
 	touch.connect("tool_cycle_pressed",_on_tool_cycle)
 	hero.set("touch_control",touch)
-	status = _label(ui,Vector2(14,8),12)
-	info = _label(ui,Vector2(10,60),11)
+	status = _label(world_hud,Vector2(14,8),12)
+	info = _label(world_hud,Vector2(10,60),11)
 	info.visible=false                      # M18 lote 3: o clima entrou no bloco de data e hora (um único painel); o toque nele alterna a previsão
 	status.mouse_filter=Control.MOUSE_FILTER_STOP
 	status.gui_input.connect(_on_info_input)
-	stock_label = _label(ui,Vector2(436,58),11)
-	message = _label(ui,Vector2(120,300),12)
+	stock_label = _label(world_hud,Vector2(436,58),11)
+	message = _label(world_hud,Vector2(120,300),12)
 	message.size=Vector2(400,40)
 	message.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	var bar=HBoxContainer.new()
 	bar.position=Vector2(436,6)
-	ui.add_child(bar)
+	world_hud.add_child(bar)
 	hud_bar=bar
 	speed_button=_button(bar,"1×",_toggle_speed)
 	_button(bar,"Salvar",_save)
 	_button(bar,"Carregar",_load)
 	menu_button=_button(bar,"Menu",func(): if menu!=null: menu.toggle(not menu.visible))
 	menu_button.visible=false
-	money_label=_label(ui,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)
+	money_label=_label(world_hud,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)
 	money_label.visible=false
-	hint_label=_label(ui,Vector2(14,44),11)         # M18 lote 3: objetivo em chip pequeno abaixo do bloco de data/clima; esmaece quando não muda
+	hint_label=_label(world_hud,Vector2(14,44),11)         # M18 lote 3: objetivo em chip pequeno abaixo do bloco de data/clima; esmaece quando não muda
 	layout_hud()
 	get_viewport().size_changed.connect(layout_hud)
 
@@ -2127,7 +2136,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Ações do mundo não atravessam menus, tela de título ou cenas narrativas.
 func _world_input_blocked() -> bool:
-	return booting or title_open or (is_instance_valid(menu) and menu.visible) or (is_instance_valid(cutscene) and cutscene.running)
+	return booting or title_open or (is_instance_valid(menu) and menu.visible) or (is_instance_valid(cutscene) and cutscene.running) or (camps!=null and camps.sleeping)
+
+## O modal controla a apresentação e a entrada juntas, inclusive durante fades e fim de obra.
+func _sync_world_modal() -> void:
+	var blocked: bool=_world_input_blocked()
+	if is_instance_valid(world_hud):
+		world_hud.visible=not blocked
+	if is_instance_valid(touch):
+		touch.set_blocked(blocked)
+	if is_instance_valid(hero):
+		if blocked:
+			hero.frozen=true
+			hero.velocity=Vector2.ZERO
+		elif _modal_blocked:
+			hero.frozen=hero.cinematic or (camps!=null and (camps.working or camps.sleeping))
+	_modal_blocked=blocked
 
 ## Botao de ferramenta: executa a ferramenta do contexto (enxada/regador/machado/vara...). Sem uso aqui, explica onde usar.
 func _on_tool() -> void:
@@ -2410,6 +2434,8 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_mapicons(self,folder)
 	elif "--pedidos" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_pedidos.gd").run(self,folder)
+	elif "--primeiro-dia" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_first_day.gd").run(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ui(self,folder)
 	elif "--estacoes" in OS.get_cmdline_user_args():
@@ -3029,8 +3055,9 @@ func _fluxo_test() -> void:
 		fail.call("menu principal não abriu")
 		return
 	var paused_day: int=sim.day()
+	var paused_minute: float=float(sim.state.minute)
 	await get_tree().create_timer(1.0).timeout
-	if sim.day()!=paused_day or int(sim.state.minute)!=int(sim.state.minute):
+	if sim.day()!=paused_day or not is_equal_approx(float(sim.state.minute),paused_minute):
 		fail.call("o mundo avançou com o menu aberto")
 		return
 	await title_node._begin(true)
@@ -3041,13 +3068,16 @@ func _fluxo_test() -> void:
 	if Appearance.ensure(sim.state).confirmed:
 		fail.call("novo jogo deveria começar com aparência não confirmada")
 		return
-	# the confirm button's behaviour
-	var draft: Dictionary=Appearance.ensure(sim.state).duplicate(true)
-	draft.confirmed=true
-	sim.state.appearance=Appearance.validate(draft).profile
-	apply_appearance()
-	menu.toggle(false)
-	check_auto_cutscene()
+	# Exercise the actual creator callback, including its deferred arrival trigger.
+	var confirm: Button=null
+	for control in menu.body.find_children("*","Button",true,false):
+		if control.text=="Confirmar aparência e começar":
+			confirm=control
+			break
+	if confirm==null:
+		fail.call("botão de confirmação do criador não encontrado")
+		return
+	confirm.pressed.emit()
 	await get_tree().create_timer(0.5).timeout
 	if cutscene==null or not is_instance_valid(cutscene) or not cutscene.running:
 		fail.call("a cena de chegada não começou depois de confirmar (calendário no dia %d)" % int(sim.state.farm.world.day))
