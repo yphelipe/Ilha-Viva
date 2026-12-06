@@ -1,6 +1,24 @@
 # Roadmap e gates de produção
 
-> **Leitura vigente: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Detalhes em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-41, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `cac4bfb8da1f9d3878f1853468c29ac15a443d64`, Godot 4.6.3, M18-PF41. Estado e provas em [[checkpoints/CP-2026-12-06-PF41]].
+
+## Ordem de continuidade PF-41
+
+| Ordem | Frente | Gate necessário |
+| --- | --- | --- |
+| Em execução | PF41.CI | Dois workflows da fonte cac4bfb8; capturas 640×360/780×360, projeto, APK, fontes, hashes e orientação. |
+| Implementada e testada localmente | Moradores e copas | 119/0 na cena dos moradores e 32/0 na cena de copas; confirmar viewport e inspecionar imagens. |
+| Próxima correção | Grafo global | 15 arestas com sólidos fora das 59 testadas; incluir outros pares origem/destino e serviços, sem extrapolar aprovação. |
+| Em aberto | PF40.A1 | Assinatura persistente e atualização Android que preserve os dados existentes. |
+| Em aberto | PF39.L1 | Paridade coletiva nas fronteiras de dia/atividade e predação observada versus LOD. |
+| Em aberto | PF39.L2 | População ampliada, renderização, estabilidade prolongada e desempenho no Galaxy S23. |
+| Cumulativa | Experiência e arte | Marcha do cardeal, revisão humana e gates históricos; IV-21 não verificado. |
+
+CI da fonte publicada em execução: [nativo](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396738) e [diagnóstico gráfico](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396666). A conferência de capturas, projeto e APK PF41 ainda está pendente.
+
+Manter abertas as 15 arestas globais com sólidos fora do corpus, PF40.A1 (assinatura e atualização preservando saves), PF39.L1/L2, marcha do cardeal, revisão humana/IV-21 e teste físico no S23. Zero gasto PixelLab; preservar Campo 20, escala, saves, artes aprovadas e a branch original do Claude.
+
+> **Leitura histórica: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Detalhes em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## Ordem de continuidade PF-40
 

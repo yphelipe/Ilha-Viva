@@ -1,6 +1,18 @@
 # Diário de desenvolvimento
 
-> **Leitura vigente: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Registro central em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-41, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `cac4bfb8da1f9d3878f1853468c29ac15a443d64`, Godot 4.6.3, M18-PF41. Estado e provas em [[checkpoints/CP-2026-12-06-PF41]].
+
+## Registro PF-41 | 06/12/2026
+
+A continuidade recuperou o trabalho após o chat anterior ficar em leitura, fechou tecnicamente os artefatos PF40 e publicou a PF41. Foram corrigidos caminhos que cortavam construções, interpolação que atravessava curvas, passagens diagonais pelo batente, retorno indevido do morador recolhido e pausa/retomada durante conversa. A migração preserva serviços pagos; o acesso final ao poço foi incluído na varredura.
+
+O ensaio dos moradores terminou com 119 verificações, 59 arestas, 6.041 varreduras sem colisão e sete portas, em 1.611 minutos de jogo. A composição das copas passou nos ensaios locais e mantém negativo que reproduz a ocultação anterior. A falha inicial de tipagem no callback e os contatos iniciais dos batentes permanecem registrados. Oito regressões foram reexecutadas com o grafo final e passaram.
+
+CI da fonte publicada em execução: [nativo](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396738) e [diagnóstico gráfico](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396666). A conferência de capturas, projeto e APK PF41 ainda está pendente.
+
+Manter abertas as 15 arestas globais com sólidos fora do corpus, PF40.A1 (assinatura e atualização preservando saves), PF39.L1/L2, marcha do cardeal, revisão humana/IV-21 e teste físico no S23. Zero gasto PixelLab; preservar Campo 20, escala, saves, artes aprovadas e a branch original do Claude.
+
+> **Leitura histórica: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Registro central em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## 06/12/2026 | PF-40, recarga e evidência fiel ao estado
 

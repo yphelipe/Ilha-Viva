@@ -1,6 +1,18 @@
 # Game Design Document | Ilha Viva
 
-> **Leitura vigente: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado e provas em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-41, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `cac4bfb8da1f9d3878f1853468c29ac15a443d64`, Godot 4.6.3, M18-PF41. Estado e provas em [[checkpoints/CP-2026-12-06-PF41]].
+
+## Contratos de circulação e leitura PF-41
+
+As ruas devem respeitar as pegadas canônicas dos interiores. A simplificação visual do caminho só é aceita quando todos os segmentos mantêm a folga; construções não são deslocadas para acomodar caminhos inválidos. O morador percorre os vértices produzidos pelo modelo a 26 px/min, inclui o corredor da porta e pausa somente durante sua conversa. Carga reconcilia o estado apresentado; serviços pagos, necessidades, memória e relações permanecem preservados na migração do grafo.
+
+Copas sobrepostas compõem a opacidade sobre o corpo do herói. Uma copa isolada conserva alfa 0,42; o limite composto vale depois da convergência. Ordem de profundidade, sólidos dos troncos, escala e arte permanecem no contrato existente. Testes de três posições não aprovam toda a floresta ou os estados transitórios.
+
+CI da fonte publicada em execução: [nativo](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396738) e [diagnóstico gráfico](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396666). A conferência de capturas, projeto e APK PF41 ainda está pendente.
+
+Manter abertas as 15 arestas globais com sólidos fora do corpus, PF40.A1 (assinatura e atualização preservando saves), PF39.L1/L2, marcha do cardeal, revisão humana/IV-21 e teste físico no S23. Zero gasto PixelLab; preservar Campo 20, escala, saves, artes aprovadas e a branch original do Claude.
+
+> **Leitura histórica: PF-40, 06/12/2026.** **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado e provas em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## Contratos de apresentação e continuidade PF-40
 

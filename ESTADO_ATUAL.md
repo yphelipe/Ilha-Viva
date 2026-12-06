@@ -1,6 +1,20 @@
 # Estado atual | Ilha Viva
 
-## Vigência PF-40 | 06/12/2026
+## Vigência PF-41 | 06/12/2026
+
+**TESTADO_LOCALMENTE_CI_PENDENTE.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3, M18-PF41. Fonte publicada `cac4bfb8da1f9d3878f1853468c29ac15a443d64`, árvore `09ab760ccf5f62d50bf0f3c9c466f9a4b8ef7088`, sobre o fechamento PF40 `7f68745f`. O [snapshot PF41](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF41.md) e o [índice QA PF41](qa/m18/pf41/README.md) concentram os resultados e as limitações.
+
+A circulação e a apresentação dos moradores preservam curvas, portas, pausa de conversa e retomada de save. Migração seletiva mantém serviços pagos e progresso. Copas sobrepostas compartilham a opacidade para manter a leitura do herói após a convergência do fade.
+
+Provas locais: moradores 55/0 no modelo e 119/0 na cena, com 59 arestas, 6.041 varreduras sem colisão e sete passagens por portas; copas 33/0 no modelo e 32/0 na cena. Negativos continuam reprovando o comportamento antigo. Oito regressões passaram novamente com o acesso final ao poço. Esses resultados headless não substituem capturas ou teste no aparelho.
+
+CI da fonte publicada em execução: [nativo](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396738) e [diagnóstico gráfico](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396666). A conferência de capturas, projeto e APK PF41 ainda está pendente.
+
+**Próxima ação:** concluir os dois pipelines e conferir os artefatos da fonte exata.
+
+Manter abertas as 15 arestas globais com sólidos fora do corpus, PF40.A1 (assinatura e atualização preservando saves), PF39.L1/L2, marcha do cardeal, revisão humana/IV-21 e teste físico no S23. Zero gasto PixelLab; preservar Campo 20, escala, saves, artes aprovadas e a branch original do Claude.
+
+## Registro histórico PF-40 | 06/12/2026
 
 **VALIDADO_TECNICAMENTE_COM_PENDENCIAS.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3, marco M18-PF40. Fonte publicada `c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38`, sobre o fechamento PF39 `e02a72f8`. O [CP-2026-12-06-PF40](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF40.md) reúne as quatro correções, árvore da fonte, contrastes e limites; o [índice QA PF40](qa/m18/pf40/README.md) aponta para os logs e comandos.
 

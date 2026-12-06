@@ -1,6 +1,18 @@
 # Roteiro mestre | Ilha Viva em Godot
 
-> **Leitura vigente: PF-40, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS** em [[checkpoints/CP-2026-12-06-PF40]].
+> **Leitura vigente: PF-41, 06/12/2026.** **TESTADO_LOCALMENTE_CI_PENDENTE**, fonte `cac4bfb8da1f9d3878f1853468c29ac15a443d64`, Godot 4.6.3, M18-PF41. Estado e provas em [[checkpoints/CP-2026-12-06-PF41]].
+
+## Execução vigente PF-41
+
+Retomar pelo snapshot PF41 e pelos relatórios de `qa/m18/pf41/`. Código de circulação, apresentação dos moradores, conversas, migração e composição de copas publicado. A cena dirigida chegou ao destino após salvar e carregar; as varreduras físicas cobrem os trajetos declarados, sem aprovação do grafo global.
+
+Concluir o diagnóstico e o build nativo, conferir as fontes efetivamente usadas após regenerar os pisos e inspecionar as imagens. A recuperação dos quatro pisos originais a partir de `.import/.ctex` é restrita, valida RGBA e não gera arte nova.
+
+CI da fonte publicada em execução: [nativo](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396738) e [diagnóstico gráfico](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396666). A conferência de capturas, projeto e APK PF41 ainda está pendente.
+
+Manter abertas as 15 arestas globais com sólidos fora do corpus, PF40.A1 (assinatura e atualização preservando saves), PF39.L1/L2, marcha do cardeal, revisão humana/IV-21 e teste físico no S23. Zero gasto PixelLab; preservar Campo 20, escala, saves, artes aprovadas e a branch original do Claude.
+
+> **Leitura histórica: PF-40, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `c8a4e2fa`, Godot 4.6.3, M18-PF40. Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS** em [[checkpoints/CP-2026-12-06-PF40]].
 
 ## Execução vigente PF-40 e próximo gate
 

@@ -1,9 +1,21 @@
 ---
 tags: [ilha-viva, indice]
-versao: "CP-2026-12-06-PF40"
+versao: "CP-2026-12-06-PF41"
 ---
 
-## Retomada vigente | PF-40, 06/12/2026
+## Retomada vigente | PF-41, 06/12/2026
+
+Começar por [[docs/checkpoints/CP-2026-12-06-PF41]] e [[docs/CHECKPOINT_CONTINUIDADE]]. **TESTADO_LOCALMENTE_CI_PENDENTE**, Godot 4.6.3, branch `claude/chatgpt-m18-continuidade`, fonte `cac4bfb8da1f9d3878f1853468c29ac15a443d64`, base `7f68745f`.
+
+- [QA PF41](../qa/m18/pf41/README.md): moradores, copas, recuperação dos pisos e regressões, com positivos e negativos.
+- [[docs/ROADMAP]]: fechar CI e capturas; continuar pelas pendências geométricas globais e demais gates cumulativos.
+- [[docs/checkpoints/CP-2026-12-06-PF40]]: fechamento anterior e limite de assinatura Android.
+
+CI da fonte publicada em execução: [nativo](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396738) e [diagnóstico gráfico](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396666). A conferência de capturas, projeto e APK PF41 ainda está pendente.
+
+Manter abertas as 15 arestas globais com sólidos fora do corpus, PF40.A1 (assinatura e atualização preservando saves), PF39.L1/L2, marcha do cardeal, revisão humana/IV-21 e teste físico no S23. Zero gasto PixelLab; preservar Campo 20, escala, saves, artes aprovadas e a branch original do Claude.
+
+## Retomada histórica | PF-40, 06/12/2026
 
 Começar por [[docs/checkpoints/CP-2026-12-06-PF40]] e [[docs/CHECKPOINT_CONTINUIDADE]]. **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, Godot 4.6.3, M18-PF40, branch `claude/chatgpt-m18-continuidade`, fonte publicada `c8a4e2fa`, base de fechamento `e02a72f8`.
 

@@ -1,11 +1,23 @@
 ---
 tags: [ilha-viva, continuidade, checkpoint]
-checkpoint: CP-2026-12-06-PF40
+checkpoint: CP-2026-12-06-PF41
 status: ativo
 ---
-# Checkpoint mestre de continuidade | CP-2026-12-06-PF40
+# Checkpoint mestre de continuidade | CP-2026-12-06-PF41
 
-## Vigência PF-40 | 06/12/2026
+## Vigência PF-41 | 06/12/2026
+
+**TESTADO_LOCALMENTE_CI_PENDENTE.** Retomar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF41. Fonte `cac4bfb8da1f9d3878f1853468c29ac15a443d64`, árvore `09ab760ccf5f62d50bf0f3c9c466f9a4b8ef7088`, equivalente ao commit local `43490550527f1efc8e6422db5a0c6a91a785f14f`. Base de fechamento PF40 `7f68745f47e1959201fe112e89d55cdeda435bb4`.
+
+O snapshot [[checkpoints/CP-2026-12-06-PF41]] reúne as causas, os limites e a matriz. [QA PF41](../../qa/m18/pf41/README.md): cena dos moradores 119/0 e 6.041 varreduras, modelo 55/0; copas 33/0 e cena 32/0; negativos e falhas iniciais preservados. Oito regressões finais passaram. Os moradores continuam Node2D; a prova física usa uma sonda auxiliar, sem alegar colisão dinâmica completa.
+
+CI da fonte publicada em execução: [nativo](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396738) e [diagnóstico gráfico](https://github.com/yphelipe/Ilha-Viva/actions/runs/47685396666). A conferência de capturas, projeto e APK PF41 ainda está pendente.
+
+**Próxima ação:** fechar ambos os pipelines sobre essa fonte, inspecionar os PNGs e conferir o projeto e o APK. Depois, tratar as arestas globais pendentes com novos casos que realmente as exercitem.
+
+Manter abertas as 15 arestas globais com sólidos fora do corpus, PF40.A1 (assinatura e atualização preservando saves), PF39.L1/L2, marcha do cardeal, revisão humana/IV-21 e teste físico no S23. Zero gasto PixelLab; preservar Campo 20, escala, saves, artes aprovadas e a branch original do Claude.
+
+## Registro histórico PF-40 | 06/12/2026
 
 **VALIDADO_TECNICAMENTE_COM_PENDENCIAS.** Retomar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF40. Fonte publicada `c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38`, árvore `f64f8ceb510095be62539a2ba01f479da1571cd2`, equivalente ao commit local `3f7801705a56d57ad2b98e115ca649bbb57eae11`. Base de fechamento `e02a72f8ca214b8e29f44cdf82debae0d1521849`; produção PF39 previamente validada `5eb1aa10`.
 

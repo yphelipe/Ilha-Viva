@@ -1,7 +1,7 @@
 # PF41 | Rotas dos moradores e copas sobrepostas
 
 **Verificação local concluída nas frentes abaixo; CI e APK PF41 pendentes.**
-Base publicada `7f68745f`, branch `claude/chatgpt-m18-continuidade`, Godot 4.6.3.
+Fonte publicada `cac4bfb8`, sobre a base `7f68745f`, branch `claude/chatgpt-m18-continuidade`, Godot 4.6.3.
 O [snapshot PF41](../../../Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF41.md)
 concentra a continuidade. O último APK tecnicamente conferido é o
 [PF40, fonte c8a4e2fa](https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-c8a4e2fa).
@@ -14,7 +14,7 @@ Ele não contém as alterações PF41.
 | Copas sobrepostas | [canopies/README.md](canopies/README.md): composição 33/0, cena headless 32/0, negativo 32/3 com saída 23; regressão M18 sem falhas e sem vazamentos. |
 | Recuperação de pisos | [canopies/ground-cache/verification.json](canopies/ground-cache/verification.json): quatro imagens originais com RGBA idêntico, inclusive em projeto com somente .import e .ctex; repetição sem alterações; negativo preserva arquivos e retorna 23. |
 | Capturas PF41 | Preparadas em 640×360 e 780×360; inspeção pendente. Por largura: seis PNGs de moradores e 18 de copas, baseline e correção na mesma câmera. |
-| CI, projeto e APK | Pendentes para a fonte PF41 que será publicada. Não atribuir resultados PF40 à nova fonte. |
+| CI, projeto e APK | Em execução para a fonte PF41 `cac4bfb8`. Não atribuir resultados PF40 à nova fonte. |
 
 ## O que o código muda
 
