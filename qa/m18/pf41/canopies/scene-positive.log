@@ -1,0 +1,20 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=91 MB  nos=2
+M17_BOOT json_field             +    3 ms  mem=93 MB  nos=2
+M17_BOOT layout_atlas           +  185 ms  mem=96 MB  nos=2
+M17_BOOT chao_4_regioes         +  316 ms  mem=113 MB  nos=12
+M17_BOOT predios_paredes        +  319 ms  mem=115 MB  nos=117
+M17_BOOT sprites_interiores     +  353 ms  mem=127 MB  nos=2256
+M17_BOOT agua_polis             +  473 ms  mem=133 MB  nos=3092
+M17_BOOT heroi_camera           +  545 ms  mem=145 MB  nos=3108
+M17_BOOT decor_setup            + 1284 ms  mem=184 MB  nos=8690
+M17_BOOT ui                     + 1292 ms  mem=185 MB  nos=8710
+M17_BOOT start_world            + 1347 ms  mem=189 MB  nos=9286
+M17_BOOT agua_viva_nodes        + 1347 ms  mem=189 MB  nos=9288
+M17_BOOT agua_viva_setup        + 1349 ms  mem=189 MB  nos=9288
+M17_BOOT ambiente_setup         + 1349 ms  mem=189 MB  nos=9288
+M17_BOOT audio_titulo           + 1349 ms  mem=189 MB  nos=9288
+M17_BOOT pronto                 + 1881 ms  mem=192 MB  nos=9288
+PF41_CANOPY_SCENE {"checks":32,"failures":[],"images":[],"negative":false,"rendered":false}
+PF41_CANOPY_SCENE_OK

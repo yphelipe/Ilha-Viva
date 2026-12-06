@@ -20,6 +20,8 @@ var cur_frame_id: String=""
 var visual_pos: Vector2=Vector2.ZERO
 var stop_timer: float=0.0
 var pending_minutes: float=0.0
+var motion_queue: Array[Vector2]=[]
+var motion_recorded: bool=false
 const HAT_DIR={"down":"south","up":"north","left":"west","right":"east"}
 
 var own_art: bool=false
@@ -114,13 +116,15 @@ func _alvo_visual(r: Dictionary) -> Vector2:
 		return r.pos
 	var est: Dictionary=sala.estacoes
 	var act: String=str(r.act)
-	var k: String="trabalho" if act in ["trabalhar","almoco"] else ("casa" if act=="em_casa" else "")
+	var k: String="trabalho" if act in ["ir_trabalhar","trabalhar","almoco"] else ("casa" if act in ["em_casa","abrigar"] else "")
 	if k=="" or not est.has(k):
 		return r.pos
 	return Vector2(float(est[k][0]),float(est[k][1]))
 
 func _process(delta: float) -> void:
 	if vale==null or vale.sim==null:
+		return
+	if vale.has_method("resident_is_talking") and vale.resident_is_talking(rid):
 		return
 	var minutes: float=vale.world_minutes(delta) if vale.has_method("world_minutes") else WorldTime.minutes(delta,vale.time_scale() if vale.has_method("time_scale") else 1.0)
 	if minutes<=0.0:
@@ -131,19 +135,67 @@ func _process(delta: float) -> void:
 	for i in range(steps):
 		_step_world(WorldTime.STEP_MINUTES,i==steps-1)
 
+## PF41: keep the model's travelled corners, including the doorway between an
+## indoor station and the street. A fixed walking budget replaces exponential
+## chasing of the endpoint, which cut walls and produced fast starts/stops.
+func record_motion(points: PackedVector2Array,_minutes: float) -> void:
+	motion_recorded=true
+	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
+	var length: float=0.0
+	for i in range(1,points.size()):
+		length+=points[i-1].distance_to(points[i])
+	if length>0.001:
+		for p in points:
+			_append_motion(p)
+	_append_motion(_alvo_visual(r))
+
+func _append_motion(point: Vector2) -> void:
+	var end: Vector2=visual_pos if motion_queue.is_empty() else motion_queue[-1]
+	if end.distance_to(point)<=0.001:
+		return
+	var sala: Dictionary=vale.sala_do_morador(rid)
+	if not sala.is_empty() and sala.has("wake"):
+		var floor_polygon: PackedVector2Array=PackedVector2Array()
+		for p in sala.floor:
+			floor_polygon.append(Vector2(float(p[0]),float(p[1])))
+		if Geometry2D.is_point_in_polygon(end,floor_polygon)!=Geometry2D.is_point_in_polygon(point,floor_polygon):
+			# Use the room's canonical inner doorway point before turning toward
+			# a station. A diagonal door/bed shortcut clips the front jamb.
+			var wake: Vector2=Vector2(float(sala.wake[0]),float(sala.wake[1]))
+			if end.distance_to(wake)>0.001:
+				motion_queue.append(wake)
+				end=wake
+	if end.distance_to(point)>0.001:
+		motion_queue.append(point)
+
+func _move_presentation(minutes: float,r: Dictionary) -> void:
+	var budget: float=float(Mor.defs().velocidade_px_min)*minutes
+	if not motion_recorded:
+		visual_pos=visual_pos.move_toward(_alvo_visual(r),budget)
+		return
+	while budget>0.0 and not motion_queue.is_empty():
+		var target: Vector2=motion_queue[0]
+		var distance: float=visual_pos.distance_to(target)
+		if distance<=budget:
+			visual_pos=target
+			budget-=distance
+			motion_queue.pop_front()
+		else:
+			visual_pos=visual_pos.move_toward(target,budget)
+			budget=0.0
+
 func _step_world(delta: float,draw_frame: bool=true) -> void:
 	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
-	visible=bool(r.on_map)
+	visible=bool(r.on_map) or (motion_recorded and not motion_queue.is_empty())
 	if not visible:
-		visual_pos=r.pos
+		visual_pos=_alvo_visual(r)
+		position=visual_pos.round()
 		return
 	var before: Vector2=visual_pos
-	var alvo: Vector2=_alvo_visual(r)
-	visual_pos=visual_pos.lerp(alvo,minf(1.0,delta*6.0))
-	if visual_pos.distance_to(alvo)>200.0:
-		visual_pos=alvo        # first appearance / LOD jump: show the real position (no gliding across the map)
+	_move_presentation(delta,r)
 	position=visual_pos.round()
 	var travel: float=before.distance_to(visual_pos)
+	moving=travel>0.001
 	if travel>0.05:
 		stop_timer=0.0
 		var d: Vector2=visual_pos-before
@@ -178,6 +230,8 @@ func _step_world(delta: float,draw_frame: bool=true) -> void:
 
 ## Cutscene control: animate a resident that the cutscene moves (walk cycle by travelled distance) or face a direction.
 func drive(travel: float,ndir: String) -> void:
+	motion_queue.clear()
+	motion_recorded=false
 	dir=ndir
 	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
 	visual_pos=r.pos
@@ -192,6 +246,8 @@ func drive(travel: float,ndir: String) -> void:
 
 func snap(restore_runtime: bool=false) -> void:
 	pending_minutes=0.0
+	motion_queue.clear()
+	motion_recorded=false
 	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
 	visual_pos=_alvo_visual(r) if restore_runtime else r.pos
 	position=visual_pos.round()

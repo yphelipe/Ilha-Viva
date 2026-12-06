@@ -1,0 +1,74 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "tests": [
+    {
+      "name": "npc_time",
+      "engine_exit": 0,
+      "marker": "PF39_NPC_TIME_OK",
+      "marker_found": true,
+      "errors": [
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'.",
+        "SCRIPT ERROR: Trying to assign value of type 'bool' to a variable of type 'Node'."
+      ]
+    },
+    {
+      "name": "resident_load",
+      "engine_exit": 0,
+      "marker": "PF40_RESIDENT_LOAD_OK",
+      "marker_found": true,
+      "errors": []
+    },
+    {
+      "name": "clock_hud",
+      "engine_exit": 0,
+      "marker": "PF40_CLOCK_HUD_OK",
+      "marker_found": true,
+      "errors": []
+    },
+    {
+      "name": "modal_ui",
+      "engine_exit": 0,
+      "marker": "PF37_MODAL_UI_OK",
+      "marker_found": true,
+      "errors": []
+    },
+    {
+      "name": "sleep_scene",
+      "engine_exit": 0,
+      "marker": "PF37_SLEEP_OK",
+      "marker_found": true,
+      "errors": []
+    },
+    {
+      "name": "occlusion_gate",
+      "engine_exit": 0,
+      "marker": "PF40_OCCLUSION_GATE_OK",
+      "marker_found": true,
+      "errors": []
+    }
+  ],
+  "all_passed": false,
+  "rendered": false
+}

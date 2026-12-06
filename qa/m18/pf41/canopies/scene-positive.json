@@ -1,0 +1,251 @@
+{
+	"camera_zoom": 2.0,
+	"cases": [
+		{
+			"approach": [
+				2329.0,
+				1220.0
+			],
+			"baseline_alpha": {
+				"hero_pixels": 515,
+				"max_opaque_layers": 4,
+				"mean_transmission": 0.14044590077363,
+				"min_transmission": 0.113164970234032,
+				"rendered": false,
+				"valid": true
+			},
+			"baseline_viewport": {
+				"rendered": false
+			},
+			"corrected_alpha": {
+				"hero_pixels": 515,
+				"max_opaque_layers": 4,
+				"mean_transmission": 0.671365543827308,
+				"min_transmission": 0.646758877915681,
+				"rendered": false,
+				"valid": true
+			},
+			"corrected_viewport": {
+				"rendered": false
+			},
+			"name": "point_1",
+			"position": [
+				2353.0,
+				1220.0
+			],
+			"trees": [
+				{
+					"draw_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (2349.49, 1218.656), S: (80.0, 112.0)]",
+					"position": [
+						2389.49047851562,
+						1327.65600585938
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				1944.0,
+				1173.0
+			],
+			"baseline_alpha": {
+				"hero_pixels": 515,
+				"max_opaque_layers": 4,
+				"mean_transmission": 0.17769655158864,
+				"min_transmission": 0.113164970234032,
+				"rendered": false,
+				"valid": true
+			},
+			"baseline_viewport": {
+				"rendered": false
+			},
+			"corrected_alpha": {
+				"hero_pixels": 515,
+				"max_opaque_layers": 4,
+				"mean_transmission": 0.700451111669035,
+				"min_transmission": 0.646758877915681,
+				"rendered": false,
+				"valid": true
+			},
+			"corrected_viewport": {
+				"rendered": false
+			},
+			"name": "point_2",
+			"position": [
+				1968.0,
+				1173.0
+			],
+			"trees": [
+				{
+					"draw_rect": "[P: (1905.051, 1089.162), S: (80.0, 112.0)]",
+					"position": [
+						1945.05065917969,
+						1198.16174316406
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (1960.587, 1074.587), S: (80.0, 112.0)]",
+					"position": [
+						2000.58679199219,
+						1183.58728027344
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (1913.066, 1129.487), S: (80.0, 112.0)]",
+					"position": [
+						1953.06591796875,
+						1238.48669433594
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (1930.465, 1141.279), S: (87.0, 102.0)]",
+					"position": [
+						1974.46459960938,
+						1240.279296875
+					],
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (1967.059, 1163.952), S: (80.0, 112.0)]",
+					"position": [
+						2007.05871582031,
+						1272.9521484375
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2794.0,
+				1278.0
+			],
+			"baseline_alpha": {
+				"hero_pixels": 515,
+				"max_opaque_layers": 4,
+				"mean_transmission": 0.182179359705524,
+				"min_transmission": 0.113164970234032,
+				"rendered": false,
+				"valid": true
+			},
+			"baseline_viewport": {
+				"rendered": false
+			},
+			"corrected_alpha": {
+				"hero_pixels": 515,
+				"max_opaque_layers": 4,
+				"mean_transmission": 0.6511673986604,
+				"min_transmission": 0.580000007020597,
+				"rendered": false,
+				"valid": true
+			},
+			"corrected_viewport": {
+				"rendered": false
+			},
+			"name": "point_3",
+			"position": [
+				2818.0,
+				1278.0
+			],
+			"trees": [
+				{
+					"draw_rect": "[P: (2777.782, 1189.423), S: (80.0, 112.0)]",
+					"position": [
+						2817.7822265625,
+						1298.42333984375
+					],
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (2801.323, 1182.384), S: (87.0, 102.0)]",
+					"position": [
+						2845.32348632812,
+						1281.38427734375
+					],
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (2746.511, 1228.359), S: (87.0, 102.0)]",
+					"position": [
+						2790.5107421875,
+						1327.35949707031
+					],
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"draw_rect": "[P: (2790.48, 1235.854), S: (87.0, 102.0)]",
+					"position": [
+						2834.48046875,
+						1334.85400390625
+					],
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				}
+			]
+		}
+	],
+	"checks": 32,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"images": [],
+	"initial_penetration_checked": true,
+	"negative": false,
+	"other_actors_hidden": false,
+	"particle_speed_frozen": true,
+	"passed": true,
+	"rendered": false,
+	"scope": "full_world_canopies_with_staged_hero",
+	"tree_count": 356,
+	"viewport_size": "(640.0, 640.0)",
+	"visibility_threshold": 0.5,
+	"wind_speed_frozen": true
+}

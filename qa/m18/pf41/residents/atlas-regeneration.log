@@ -1,0 +1,33 @@
+{
+ "canais_com_acumulo_alto_frac": 0.573,
+ "acumulo_max_celulas": 50459,
+ "depressoes_nao_projetadas": 11,
+ "lotes_inadequados": [],
+ "lotes_alinhamento_y_desvio_px": 66.6,
+ "lotes_pares_proximidade_min_px": 175.5,
+ "nos": 24,
+ "arestas": 24,
+ "nos_inalcancaveis_a_partir_da_entrada": [],
+ "arestas_com_declividade_media_acima_de_12": [
+  "estrada_jun_celeiro_porta__leste",
+  "trilha_serra_norte",
+  "trilha_cabana"
+ ],
+ "arestas_que_cruzam_agua_alem_de_ponte_ou_vau": [],
+ "comprimento_total_m": 585.8,
+ "percursos_m": {
+  "v_praca": 116.20000000000002,
+  "r4_mirante": 194.00000000000003,
+  "r3_pedregal": 218.3,
+  "v_lagoa_margem": 146.20000000000002,
+  "r4_cabana": 179.10000000000002
+ },
+ "percursos_min_a_1_5ms": {
+  "v_praca": 1.29,
+  "r4_mirante": 2.16,
+  "r3_pedregal": 2.43,
+  "v_lagoa_margem": 1.62,
+  "r4_cabana": 1.99
+ }
+}
+hash 061f52deabd9c9cf

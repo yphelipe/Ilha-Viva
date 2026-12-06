@@ -1,0 +1,34 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=91 MB  nos=2
+M17_BOOT json_field             +    2 ms  mem=93 MB  nos=2
+M17_BOOT layout_atlas           +  190 ms  mem=96 MB  nos=2
+M17_BOOT chao_4_regioes         +  345 ms  mem=113 MB  nos=12
+M17_BOOT predios_paredes        +  348 ms  mem=115 MB  nos=117
+M17_BOOT sprites_interiores     +  395 ms  mem=127 MB  nos=2256
+M17_BOOT agua_polis             +  528 ms  mem=133 MB  nos=3092
+M17_BOOT heroi_camera           +  604 ms  mem=145 MB  nos=3108
+M17_BOOT decor_setup            + 1335 ms  mem=184 MB  nos=8690
+M17_BOOT ui                     + 1345 ms  mem=185 MB  nos=8710
+M17_BOOT start_world            + 1387 ms  mem=189 MB  nos=9286
+M17_BOOT agua_viva_nodes        + 1387 ms  mem=189 MB  nos=9288
+M17_BOOT agua_viva_setup        + 1388 ms  mem=189 MB  nos=9288
+M17_BOOT ambiente_setup         + 1388 ms  mem=189 MB  nos=9288
+M17_BOOT audio_titulo           + 1388 ms  mem=189 MB  nos=9288
+M17_BOOT pronto                 + 1928 ms  mem=192 MB  nos=9288
+ERROR: PF41_CANOPY_SCENE: point_1: composed opacity preserves single-layer contrast
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/canopy_scene_tests.gd:31)
+       [1] run_canopies (res://scripts/tests/canopy_scene_tests.gd:163)
+ERROR: PF41_CANOPY_SCENE: point_2: composed opacity preserves single-layer contrast
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/canopy_scene_tests.gd:31)
+       [1] run_canopies (res://scripts/tests/canopy_scene_tests.gd:163)
+ERROR: PF41_CANOPY_SCENE: point_3: composed opacity preserves single-layer contrast
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/canopy_scene_tests.gd:31)
+       [1] run_canopies (res://scripts/tests/canopy_scene_tests.gd:163)
+PF41_CANOPY_SCENE {"checks":32,"failures":["point_1: composed opacity preserves single-layer contrast","point_2: composed opacity preserves single-layer contrast","point_3: composed opacity preserves single-layer contrast"],"images":[],"negative":true,"rendered":false}

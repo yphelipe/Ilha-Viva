@@ -1,0 +1,110 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "helper_sha256": "a0b896cb84302db08006922486d90c8d32d5e4855c8352207617222e234244a8",
+  "apk_sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+  "project": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/project",
+  "destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered",
+  "source_pngs_before": 0,
+  "source_pngs_after": 0,
+  "original_project_files_unchanged": true,
+  "editor_import_run": false,
+  "exit": 0,
+  "sources": [
+    {
+      "apk_entry": "assets/data/ground_orig_s0.png.import",
+      "project_path": "data/ground_orig_s0.png.import",
+      "bytes": 203,
+      "sha256": "0fa72dc916eae5dcf991ed873a076d9fbd10d2507387779b56f4ae71fa9d78aa"
+    },
+    {
+      "apk_entry": "assets/.godot/imported/ground_orig_s0.png-86fa950986e1eb543f0f202ad488e74e.ctex",
+      "project_path": ".godot/imported/ground_orig_s0.png-86fa950986e1eb543f0f202ad488e74e.ctex",
+      "bytes": 124278,
+      "sha256": "0fb98e43f00bef22e08025352238f755d388a925a842eb64e486de570cf14c68"
+    },
+    {
+      "apk_entry": "assets/data/ground_orig_s1.png.import",
+      "project_path": "data/ground_orig_s1.png.import",
+      "bytes": 203,
+      "sha256": "bc0da53f102fbaf8cb0a1ad509728e2b450491d6e20f8e9bb3998dae9b67d2f8"
+    },
+    {
+      "apk_entry": "assets/.godot/imported/ground_orig_s1.png-def308ec5175550aaddc7251e0d339d3.ctex",
+      "project_path": ".godot/imported/ground_orig_s1.png-def308ec5175550aaddc7251e0d339d3.ctex",
+      "bytes": 123884,
+      "sha256": "d67108fd065088939db6d69b4d204efb2e2e722e7582f751b75939ff2ad20525"
+    },
+    {
+      "apk_entry": "assets/data/ground_orig_s2.png.import",
+      "project_path": "data/ground_orig_s2.png.import",
+      "bytes": 203,
+      "sha256": "a1b8ab275bbf61fd6afa0640d4e9976df5cfce0949aba671004fd6d107e83509"
+    },
+    {
+      "apk_entry": "assets/.godot/imported/ground_orig_s2.png-55773c2dbfd3799eb7f42b0584f7e1e3.ctex",
+      "project_path": ".godot/imported/ground_orig_s2.png-55773c2dbfd3799eb7f42b0584f7e1e3.ctex",
+      "bytes": 114406,
+      "sha256": "ea47eb6f4b086d0282bf4d7b370fe3d153f9a851e184015c5a25776c90c27604"
+    },
+    {
+      "apk_entry": "assets/data/ground_orig_s3.png.import",
+      "project_path": "data/ground_orig_s3.png.import",
+      "bytes": 203,
+      "sha256": "7484cf6bb75c4deacd39be65c664989cc67f6f2ea6846a66cd1f3998c0f3fe35"
+    },
+    {
+      "apk_entry": "assets/.godot/imported/ground_orig_s3.png-3d26b6949f4553eadec5102a1190111b.ctex",
+      "project_path": ".godot/imported/ground_orig_s3.png-3d26b6949f4553eadec5102a1190111b.ctex",
+      "bytes": 70464,
+      "sha256": "c22a77c8bda56c2990dc12b09300f4f7f191ca122d18f436a88f0095f7d185ef"
+    }
+  ],
+  "records": [
+    {
+      "action": "created",
+      "destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s0.png",
+      "height": 784,
+      "png_sha256": "789ab667e9ec70bd72eaf107d3664cf6a53e6056e88f80c3e00e9fa99c842392",
+      "rgba_sha256": "5d6ab7e856ee3d99e4c4103b19237251366ccadcbdfb4fa2b01eb16bce4fe86c",
+      "roundtrip_rgba_sha256": "5d6ab7e856ee3d99e4c4103b19237251366ccadcbdfb4fa2b01eb16bce4fe86c",
+      "season": 0,
+      "source_resource": "res://data/ground_orig_s0.png",
+      "width": 1536
+    },
+    {
+      "action": "created",
+      "destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s1.png",
+      "height": 784,
+      "png_sha256": "5f0a3d9b072e5914f4d2c7bb6e98b275142a610e4c2e0966efc7073ac7ac31d6",
+      "rgba_sha256": "a136d67eb287538ffeca61db89f589d099c44b875e80d05a85540cc9a980b6ff",
+      "roundtrip_rgba_sha256": "a136d67eb287538ffeca61db89f589d099c44b875e80d05a85540cc9a980b6ff",
+      "season": 1,
+      "source_resource": "res://data/ground_orig_s1.png",
+      "width": 1536
+    },
+    {
+      "action": "created",
+      "destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s2.png",
+      "height": 784,
+      "png_sha256": "c67bc96589d32f7ec946fbc9dc72d0e0314381fe33c1d81d58e90a2dada08bea",
+      "rgba_sha256": "5db848ebfa2113b9a7f47931fb608f5687ee65541e6c04545e8436e8a6228d4f",
+      "roundtrip_rgba_sha256": "5db848ebfa2113b9a7f47931fb608f5687ee65541e6c04545e8436e8a6228d4f",
+      "season": 2,
+      "source_resource": "res://data/ground_orig_s2.png",
+      "width": 1536
+    },
+    {
+      "action": "created",
+      "destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s3.png",
+      "height": 784,
+      "png_sha256": "35b9b13ddbf6a1bc9963f2e60332261b84a043deb02ca3b29438d3a5feee627e",
+      "rgba_sha256": "79ce80a9e1728079242bea07e65fd476791bff5ee2c9331a8b60b2e2767c92c5",
+      "roundtrip_rgba_sha256": "79ce80a9e1728079242bea07e65fd476791bff5ee2c9331a8b60b2e2767c92c5",
+      "season": 3,
+      "source_resource": "res://data/ground_orig_s3.png",
+      "width": 1536
+    }
+  ],
+  "marker_ok": true,
+  "passed": true
+}

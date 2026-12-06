@@ -1,0 +1,31 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_TOTAL defeitos=0
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_TOTAL defeitos=0
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_TOTAL defeitos=0
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_TOTAL defeitos=0
+M18_OCLUSAO fixture pontos=23 defeitos=23
+M18_OCLUSAO_TOTAL defeitos=23
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_INVALID ["empty_hero_mask:fixture","no_valid_points"]
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_INVALID ["empty_image:fixture","no_valid_points"]
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_INVALID ["image_size_mismatch:fixture","no_valid_points"]
+M18_OCLUSAO_INVALID ["empty_building_selection","no_valid_points"]
+M18_OCLUSAO_INVALID ["empty_building_selection","no_valid_points"]
+M18_OCLUSAO_INVALID ["missing_room:fixture","no_valid_points"]
+M18_OCLUSAO_INVALID ["invalid_polygon:fixture","no_valid_points"]
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_INVALID ["no_valid_points"]
+M18_OCLUSAO fixture pontos=23 defeitos=0
+M18_OCLUSAO_INVALID report_write
+M18_OCLUSAO fixture pontos=23 defeitos=23
+M18_OCLUSAO_INVALID ["png_write:oclusao_fixture_94_84.png"]
+M18_OCLUSAO_INVALID output_directory
+PF40_OCCLUSION_GATE {"cases":16,"checks":124,"failures":[],"rendered":false}
+PF40_OCCLUSION_GATE_OK

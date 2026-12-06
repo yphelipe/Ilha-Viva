@@ -1,0 +1,87 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: PF41_RESIDENT_ROUTE: velocidade de apresentação não ultrapassa 26 px/min
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] motion_case (res://scripts/tests/resident_route_tests.gd:82)
+       [2] run (res://scripts/tests/resident_route_tests.gd:279)
+ERROR: PF41_RESIDENT_ROUTE: apresentação percorre os segmentos, sem cortar a esquina
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] motion_case (res://scripts/tests/resident_route_tests.gd:83)
+       [2] run (res://scripts/tests/resident_route_tests.gd:279)
+ERROR: PF41_RESIDENT_ROUTE: curva do modelo é visitada no percurso visual
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] motion_case (res://scripts/tests/resident_route_tests.gd:84)
+       [2] run (res://scripts/tests/resident_route_tests.gd:279)
+ERROR: PF41_RESIDENT_ROUTE: distância percorrida preserva ambos os trechos da rota
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] motion_case (res://scripts/tests/resident_route_tests.gd:86)
+       [2] run (res://scripts/tests/resident_route_tests.gd:279)
+ERROR: PF41_RESIDENT_ROUTE: chegada consome a fila inteira
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] motion_case (res://scripts/tests/resident_route_tests.gd:87)
+       [2] run (res://scripts/tests/resident_route_tests.gd:279)
+ERROR: PF41_RESIDENT_ROUTE: retomada consome apenas tempo novo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] temporal_case (res://scripts/tests/resident_route_tests.gd:111)
+       [2] run (res://scripts/tests/resident_route_tests.gd:280)
+ERROR: PF41_RESIDENT_ROUTE: fim da conversa retoma a mesma curva sem recuperar minutos pausados
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] temporal_case (res://scripts/tests/resident_route_tests.gd:119)
+       [2] run (res://scripts/tests/resident_route_tests.gd:280)
+ERROR: PF41_RESIDENT_ROUTE: moradora recolhe somente após chegar ao destino
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] arrival_and_load_case (res://scripts/tests/resident_route_tests.gd:131)
+       [2] run (res://scripts/tests/resident_route_tests.gd:281)
+ERROR: PF41_RESIDENT_ROUTE: clara: chegada em casa encerra a caminhada e mantém a cama
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] indoor_rest_case (res://scripts/tests/resident_route_tests.gd:173)
+       [2] run (res://scripts/tests/resident_route_tests.gd:282)
+ERROR: PF41_RESIDENT_ROUTE: clara: saída da cama passa pelo corredor canônico e pela porta
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] indoor_rest_case (res://scripts/tests/resident_route_tests.gd:179)
+       [2] run (res://scripts/tests/resident_route_tests.gd:282)
+ERROR: PF41_RESIDENT_ROUTE: helena: chegada em casa encerra a caminhada e mantém a cama
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] indoor_rest_case (res://scripts/tests/resident_route_tests.gd:173)
+       [2] run (res://scripts/tests/resident_route_tests.gd:282)
+ERROR: PF41_RESIDENT_ROUTE: helena: saída da cama passa pelo corredor canônico e pela porta
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] indoor_rest_case (res://scripts/tests/resident_route_tests.gd:179)
+       [2] run (res://scripts/tests/resident_route_tests.gd:282)
+ERROR: PF41_RESIDENT_ROUTE: tobias: chegada em casa encerra a caminhada e mantém a cama
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] indoor_rest_case (res://scripts/tests/resident_route_tests.gd:173)
+       [2] run (res://scripts/tests/resident_route_tests.gd:282)
+ERROR: PF41_RESIDENT_ROUTE: tobias: saída da cama passa pelo corredor canônico e pela porta
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_route_tests.gd:41)
+       [1] indoor_rest_case (res://scripts/tests/resident_route_tests.gd:179)
+       [2] run (res://scripts/tests/resident_route_tests.gd:282)
+PF41_RESIDENT_ROUTE_RESULT {"checks":55,"engine":"4.6.3-stable (official)","failures":["velocidade de apresentação não ultrapassa 26 px/min","apresentação percorre os segmentos, sem cortar a esquina","curva do modelo é visitada no percurso visual","distância percorrida preserva ambos os trechos da rota","chegada consome a fila inteira","retomada consome apenas tempo novo","fim da conversa retoma a mesma curva sem recuperar minutos pausados","moradora recolhe somente após chegar ao destino","clara: chegada em casa encerra a caminhada e mantém a cama","clara: saída da cama passa pelo corredor canônico e pela porta","helena: chegada em casa encerra a caminhada e mantém a cama","helena: saída da cama passa pelo corredor canônico e pela porta","tobias: chegada em casa encerra a caminhada e mantém a cama","tobias: saída da cama passa pelo corredor canônico e pela porta"],"negative":true,"rendered":false,"samples":{"migration":{"new":[1956.0,595.0],"old":[1964.884,576.277],"version":5},"motion":{"end":[47.9999847412109,47.9999847412109],"max_off_path_px":22.9582500457764,"max_speed_px_min":407.293510437012,"walked_px":67.8822298150667},"rate_1":{"frame":"idle","phase":0.0,"position":[47.9998474121094,47.9998474121094],"remaining_points":2},"rate_10":{"frame":"idle","phase":0.0,"position":[47.9998474121094,47.9998474121094],"remaining_points":2},"rate_60":{"frame":"idle","phase":0.0,"position":[47.9998474121094,47.9998474121094],"remaining_points":2}}}

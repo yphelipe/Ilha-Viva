@@ -347,6 +347,12 @@ def grafo(atlas):
     def add_edge(a, b):
         if a != b and [a, b] not in edges and [b, a] not in edges:
             edges.append([a, b])
+    # PF41: the original diagonal crosses the fixed bench at (850,405), whose
+    # 26x6 px footprint is instantiated by WorldDecor._objects. Keep the
+    # street endpoints and pass south/west of the bench with body clearance.
+    edges = [e for e in edges if set(e) != {"cruz", "r3"}]
+    nodes["r3_banco_sul"] = [832, 414]
+    add_edge("cruz", "r3_banco_sul"); add_edge("r3_banco_sul", "r3")
     # M17-B: galinheiro reimplantado no pasto leste (tools/reimplantacao_m17.py); depósito passa a ligar-se ao cruzamento (trilha original)
     nodes["galinheiro"] = [1226, 334]
     edges = [e for e in edges if "galinheiro" not in e]
@@ -398,8 +404,18 @@ def grafo(atlas):
             if d < bd: best, bd = k, d
         add_edge(alias, best)
     pr = [n for n in atlas["nos"] if n["id"] == "v_praca"][0]
-    poco = [round(pr["x"] + 78), round(pr["y"] + 34)]
-    nodes["v_poco"] = poco; add_edge("v_poco", "v_praca")
+    poco = [round(pr["x"] + 78), round(pr["y"] + 46)]  # stand in front of the solid well, not inside it
+    # The direct square/well link cut the market corner. Connect the approach
+    # to its nearest clear street point using the same footprint as the atlas.
+    from atlas_m17 import building_route_rects, segment_hits_rect
+    blockers = building_route_rects(atlas["lotes"])
+    blockers.append((pr["x"] + 66, pr["y"] + 24, pr["x"] + 90, pr["y"] + 38))
+    approaches = [key for key, point in nodes.items() if key.startswith("rua_tobias:")
+                  and all(not segment_hits_rect(poco, point, rect) for rect in blockers)]
+    if not approaches:
+        raise ValueError("Poço sem acesso livre à rua do Tobias")
+    approach = min(approaches, key=lambda key: math.hypot(nodes[key][0] - poco[0], nodes[key][1] - poco[1]))
+    nodes["v_poco"] = poco; add_edge("v_poco", approach)
     nodes["v_lagoa"] = nodes["v_lagoa_margem"]
     add_edge("v_lagoa", "v_lagoa_margem")
     # liga a estrada existente da região 1 ao novo ramo (nó 'leste' ao primeiro nó da estrada do povoado)

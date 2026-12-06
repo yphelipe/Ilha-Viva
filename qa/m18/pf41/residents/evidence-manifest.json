@@ -1,0 +1,169 @@
+{
+  "schema": "pf41_residents_evidence_v1",
+  "engine": "4.6.3-stable (official)",
+  "local_rendered": false,
+  "physical_device_tested": false,
+  "human_art_approval": false,
+  "model": {
+    "checks": 55,
+    "failures": []
+  },
+  "negative": {
+    "checks": 55,
+    "failure_count": 14,
+    "expected_exit_code": 1,
+    "injection": "old endpoint lerp in fixture"
+  },
+  "scene": {
+    "checks": 119,
+    "failures": [],
+    "graph_edges": 59,
+    "sweeps": 6041,
+    "collision_count": 0,
+    "door_crossings": 7,
+    "simulated_minutes": 1611.0,
+    "walked": {
+      "clara": 2178.45644526184,
+      "helena": 248.642703577876,
+      "tobias": 187.405781924725
+    },
+    "arrival": {
+      "activity": "trabalhar",
+      "day": 101,
+      "destination": "casa_porta",
+      "minute": 555.0,
+      "model_position": [
+        773.0,
+        380.0
+      ],
+      "name": "pf41_06_clara_no_destino",
+      "position": [
+        773.0,
+        380.0
+      ],
+      "queue_points": 0,
+      "remaining_model_waypoints": 0,
+      "resident": "clara",
+      "room": "",
+      "visible": true
+    }
+  },
+  "global_probe": {
+    "edges": 319,
+    "hits": 17,
+    "remaining_static_edges": [
+      [
+        "r6",
+        "oeste"
+      ],
+      [
+        "r2b",
+        "galinheiro"
+      ],
+      [
+        "estrada_sul:6",
+        "estrada_sul:7"
+      ],
+      [
+        "estrada_sul:7",
+        "estrada_sul:8"
+      ],
+      [
+        "estrada_sul:8",
+        "estrada_sul:9"
+      ],
+      [
+        "trilha_vau:7",
+        "trilha_vau:8"
+      ],
+      [
+        "trilha_vau:8",
+        "trilha_vau:9"
+      ],
+      [
+        "trilha_vau:9",
+        "trilha_vau:10"
+      ],
+      [
+        "trilha_vau:13",
+        "trilha_vau:14"
+      ],
+      [
+        "trilha_vau:41",
+        "trilha_vau:42"
+      ],
+      [
+        "trilha_vau:42",
+        "trilha_vau:43"
+      ],
+      [
+        "trilha_vau:48",
+        "trilha_vau:49"
+      ],
+      [
+        "trilha_vau:49",
+        "trilha_vau:50"
+      ],
+      [
+        "trilha_vau:53",
+        "trilha_vau:54"
+      ],
+      [
+        "trilha_ribeirao:23",
+        "trilha_ribeirao:24"
+      ]
+    ],
+    "dynamic_hits": 2,
+    "status": "diagnostic; not a pass gate"
+  },
+  "files": [
+    {
+      "path": "godot/scripts/npc.gd",
+      "sha256": "d5cfabdede6c2479736d623e8dbbd3f2e4cdb2a5469b3e01bd4702715ba59579"
+    },
+    {
+      "path": "godot/scripts/sim/moradores.gd",
+      "sha256": "2710b6edfe969f01cdebced4ee26c7e73134b6923b63efa44aa4fc4c8f9644df"
+    },
+    {
+      "path": "godot/scripts/qa_resident_routes.gd",
+      "sha256": "4ae8307f33331b6ae3851ab1f6229598727896fdff9448a83b2ba9ca528ad147"
+    },
+    {
+      "path": "godot/scripts/tests/resident_route_tests.gd",
+      "sha256": "0dbeddee1775b295dbd47ba59c05c4ae0be658b6b411553b3209df08c9bd91a1"
+    },
+    {
+      "path": "tools/atlas_m17.py",
+      "sha256": "71a5632726c2d07f4e187905039cf887e28af9c34f176ae74cf4f69c9d700dcb"
+    },
+    {
+      "path": "tools/regioes_m17.py",
+      "sha256": "2342c9c9933d7bd76734e162df7aba9b87aec903f55f1cf3b3888776e65a1cb6"
+    },
+    {
+      "path": "godot/design/grafo_m17.json",
+      "sha256": "e63aeea6cdaaede6d0d1a610c9c38cbb3c7006fc0db5051f2ff8c5ed07aabcd1"
+    },
+    {
+      "path": "qa/m18/pf41/residents/graph_physics_probe.gd",
+      "sha256": "d83e69382366023cc56ba2c9579cf205a2ca855e5f0d8036ff158cfe30a3c589"
+    },
+    {
+      "path": "qa/m18/pf41/residents/model-positive.json",
+      "sha256": "c61f0f8caaa98c334ff14d8f05e69e995c41b48b53dd097e31935775f8a7a32f"
+    },
+    {
+      "path": "qa/m18/pf41/residents/model-negative.json",
+      "sha256": "b5843e0cf506b54d56bb506d9cb0fa11fa4737408e286b09c9f5891c28398d43"
+    },
+    {
+      "path": "qa/m18/pf41/residents/scene/pf41_resident_routes_scene.json",
+      "sha256": "53bd61c090d5da3404d0cee79a0a12e011cc45253f690b31a73190972743a322"
+    },
+    {
+      "path": "qa/m18/pf41/residents/final-graph-physics.json",
+      "sha256": "506617453b1b2f0e6b2c29a2ad4f08807e00108e7df42663f790881b3d2e84de"
+    }
+  ]
+}

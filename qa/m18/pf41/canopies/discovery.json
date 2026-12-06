@@ -1,0 +1,696 @@
+{
+	"engine": "4.6.3-stable (official)",
+	"rendered": false,
+	"source": "real_loaded_world_and_texture_alpha",
+	"tested": 2688,
+	"tree_count": 356,
+	"worst": [
+		{
+			"approach": [
+				2329.0,
+				1220.0
+			],
+			"candidates": 5,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.140445889553398,
+			"max_opaque_layers": 4,
+			"position": [
+				2353.0,
+				1220.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2389.49047851562,
+						1327.65600585938
+					],
+					"sprite_rect": "[P: (2349.49, 1218.656), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2327.0,
+				1229.0
+			],
+			"candidates": 5,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.147902603805825,
+			"max_opaque_layers": 4,
+			"position": [
+				2351.0,
+				1229.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2389.49047851562,
+						1327.65600585938
+					],
+					"sprite_rect": "[P: (2349.49, 1218.656), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2322.0,
+				1225.0
+			],
+			"candidates": 5,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.148012342058252,
+			"max_opaque_layers": 4,
+			"position": [
+				2346.0,
+				1225.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2389.49047851562,
+						1327.65600585938
+					],
+					"sprite_rect": "[P: (2349.49, 1218.656), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2321.0,
+				1222.0
+			],
+			"candidates": 5,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.151353871844659,
+			"max_opaque_layers": 4,
+			"position": [
+				2345.0,
+				1222.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2389.49047851562,
+						1327.65600585938
+					],
+					"sprite_rect": "[P: (2349.49, 1218.656), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2327.0,
+				1214.0
+			],
+			"candidates": 4,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.162422109825244,
+			"max_opaque_layers": 4,
+			"position": [
+				2351.0,
+				1214.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2322.0,
+				1210.0
+			],
+			"candidates": 4,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.173389312932041,
+			"max_opaque_layers": 4,
+			"position": [
+				2346.0,
+				1210.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				1944.0,
+				1173.0
+			],
+			"candidates": 5,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.177696539339805,
+			"max_opaque_layers": 4,
+			"position": [
+				1968.0,
+				1173.0
+			],
+			"trees": [
+				{
+					"position": [
+						1945.05065917969,
+						1198.16174316406
+					],
+					"sprite_rect": "[P: (1905.051, 1089.162), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2000.58679199219,
+						1183.58728027344
+					],
+					"sprite_rect": "[P: (1960.587, 1074.587), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						1953.06591796875,
+						1238.48669433594
+					],
+					"sprite_rect": "[P: (1913.066, 1129.487), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						1974.46459960938,
+						1240.279296875
+					],
+					"sprite_rect": "[P: (1930.465, 1141.279), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2007.05871582031,
+						1272.9521484375
+					],
+					"sprite_rect": "[P: (1967.059, 1163.952), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2794.0,
+				1278.0
+			],
+			"candidates": 4,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.182179346951456,
+			"max_opaque_layers": 4,
+			"position": [
+				2818.0,
+				1278.0
+			],
+			"trees": [
+				{
+					"position": [
+						2817.7822265625,
+						1298.42333984375
+					],
+					"sprite_rect": "[P: (2777.782, 1189.423), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2845.32348632812,
+						1281.38427734375
+					],
+					"sprite_rect": "[P: (2801.323, 1182.384), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2790.5107421875,
+						1327.35949707031
+					],
+					"sprite_rect": "[P: (2746.511, 1228.359), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2834.48046875,
+						1334.85400390625
+					],
+					"sprite_rect": "[P: (2790.48, 1235.854), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2312.0,
+				1214.0
+			],
+			"candidates": 4,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.184478363339806,
+			"max_opaque_layers": 4,
+			"position": [
+				2336.0,
+				1214.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2321.0,
+				1207.0
+			],
+			"candidates": 4,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.185273965669904,
+			"max_opaque_layers": 4,
+			"position": [
+				2345.0,
+				1207.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				1936.0,
+				1178.0
+			],
+			"candidates": 5,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.191347977941746,
+			"max_opaque_layers": 4,
+			"position": [
+				1960.0,
+				1178.0
+			],
+			"trees": [
+				{
+					"position": [
+						1945.05065917969,
+						1198.16174316406
+					],
+					"sprite_rect": "[P: (1905.051, 1089.162), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2000.58679199219,
+						1183.58728027344
+					],
+					"sprite_rect": "[P: (1960.587, 1074.587), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						1953.06591796875,
+						1238.48669433594
+					],
+					"sprite_rect": "[P: (1913.066, 1129.487), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						1974.46459960938,
+						1240.279296875
+					],
+					"sprite_rect": "[P: (1930.465, 1141.279), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2007.05871582031,
+						1272.9521484375
+					],
+					"sprite_rect": "[P: (1967.059, 1163.952), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		},
+		{
+			"approach": [
+				2337.0,
+				1225.0
+			],
+			"candidates": 5,
+			"hero_pixels": 515,
+			"legacy_transmittance": 0.191937537242719,
+			"max_opaque_layers": 4,
+			"position": [
+				2361.0,
+				1225.0
+			],
+			"trees": [
+				{
+					"position": [
+						2330.20849609375,
+						1241.86169433594
+					],
+					"sprite_rect": "[P: (2290.208, 1132.862), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2361.24780273438,
+						1244.61096191406
+					],
+					"sprite_rect": "[P: (2317.248, 1145.611), S: (87.0, 102.0)]",
+					"texture": "res://data/tree_art/tree_0_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2335.71020507812,
+						1279.05432128906
+					],
+					"sprite_rect": "[P: (2295.71, 1170.054), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2368.01220703125,
+						1270.43273925781
+					],
+					"sprite_rect": "[P: (2334.012, 1176.433), S: (68.0, 97.0)]",
+					"texture": "res://data/tree_art/tree_1_0.png",
+					"trunk_blocked": true
+				},
+				{
+					"position": [
+						2389.49047851562,
+						1327.65600585938
+					],
+					"sprite_rect": "[P: (2349.49, 1218.656), S: (80.0, 112.0)]",
+					"texture": "res://data/tree_art/tree_2_0.png",
+					"trunk_blocked": true
+				}
+			]
+		}
+	]
+}

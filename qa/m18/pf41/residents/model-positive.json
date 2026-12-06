@@ -1,0 +1,56 @@
+{
+	"checks": 55,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"negative": false,
+	"rendered": false,
+	"samples": {
+		"migration": {
+			"new": [
+				1956.0,
+				595.0
+			],
+			"old": [
+				1964.884,
+				576.277
+			],
+			"version": 5
+		},
+		"motion": {
+			"end": [
+				48.0,
+				48.0
+			],
+			"max_off_path_px": 0.0000019073486328125,
+			"max_speed_px_min": 26.0000610351562,
+			"walked_px": 95.9146734774113
+		},
+		"rate_1": {
+			"frame": "walk",
+			"phase": 0.1631116134425,
+			"position": [
+				48.0,
+				4.00000524520874
+			],
+			"remaining_points": 1
+		},
+		"rate_10": {
+			"frame": "walk",
+			"phase": 0.1631116134425,
+			"position": [
+				48.0,
+				4.00000524520874
+			],
+			"remaining_points": 1
+		},
+		"rate_60": {
+			"frame": "walk",
+			"phase": 0.1631116134425,
+			"position": [
+				48.0,
+				4.00000524520874
+			],
+			"remaining_points": 1
+		}
+	}
+}

@@ -1,0 +1,30 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=33 MB  nos=2
+M17_BOOT json_field             +    3 ms  mem=34 MB  nos=2
+M17_BOOT layout_atlas           +  195 ms  mem=37 MB  nos=2
+M17_BOOT chao_4_regioes         +  349 ms  mem=55 MB  nos=12
+M17_BOOT predios_paredes        +  355 ms  mem=56 MB  nos=117
+M17_BOOT sprites_interiores     +  430 ms  mem=68 MB  nos=2256
+M17_BOOT agua_polis             +  551 ms  mem=74 MB  nos=3092
+M17_BOOT heroi_camera           +  722 ms  mem=87 MB  nos=3108
+M17_BOOT decor_setup            + 1509 ms  mem=125 MB  nos=8690
+M17_BOOT ui                     + 1518 ms  mem=126 MB  nos=8710
+M17_BOOT start_world            + 1576 ms  mem=130 MB  nos=9286
+M17_BOOT agua_viva_nodes        + 1576 ms  mem=130 MB  nos=9288
+M17_BOOT agua_viva_setup        + 1578 ms  mem=130 MB  nos=9288
+M17_BOOT ambiente_setup         + 1578 ms  mem=130 MB  nos=9288
+M17_BOOT audio_titulo           + 1578 ms  mem=130 MB  nos=9288
+M17_BOOT pronto                 + 2221 ms  mem=134 MB  nos=9288
+ERROR: PF41_RESIDENT_ROUTES_SCENE: percurso visual inteiro não atravessa sólidos da cena
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_routes.gd:16)
+       [1] run (res://scripts/qa_resident_routes.gd:191)
+       [2] _conversation (res://scripts/qa_resident_routes.gd:137)
+PF41_RESIDENT_ROUTES_SCENE_RESULT {"checks":109,"collisions":14,"failures":1,"images":0,"max_speed_px_min":26.0060083866119,"sweeps":3213,"walked":{"clara":899.562142372131,"helena":238.700082659721,"tobias":251.278984189034}}
+ERROR: Capturas falharam
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _capture (res://scripts/vale.gd:2626)
+       [1] run (res://scripts/qa_resident_routes.gd:198)

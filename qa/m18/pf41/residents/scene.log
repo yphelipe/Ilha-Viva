@@ -1,0 +1,21 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=33 MB  nos=2
+M17_BOOT json_field             +    3 ms  mem=34 MB  nos=2
+M17_BOOT layout_atlas           +  199 ms  mem=37 MB  nos=2
+M17_BOOT chao_4_regioes         +  341 ms  mem=55 MB  nos=12
+M17_BOOT predios_paredes        +  344 ms  mem=56 MB  nos=117
+M17_BOOT sprites_interiores     +  381 ms  mem=68 MB  nos=2256
+M17_BOOT agua_polis             +  502 ms  mem=74 MB  nos=3092
+M17_BOOT heroi_camera           +  549 ms  mem=87 MB  nos=3108
+M17_BOOT decor_setup            + 1309 ms  mem=125 MB  nos=8690
+M17_BOOT ui                     + 1317 ms  mem=126 MB  nos=8710
+M17_BOOT start_world            + 1352 ms  mem=130 MB  nos=9286
+M17_BOOT agua_viva_nodes        + 1352 ms  mem=130 MB  nos=9288
+M17_BOOT agua_viva_setup        + 1354 ms  mem=130 MB  nos=9288
+M17_BOOT ambiente_setup         + 1354 ms  mem=130 MB  nos=9288
+M17_BOOT audio_titulo           + 1354 ms  mem=130 MB  nos=9288
+M17_BOOT pronto                 + 1858 ms  mem=134 MB  nos=9288
+PF41_RESIDENT_ROUTES_SCENE_RESULT {"checks":119,"collisions":0,"failures":0,"images":0,"max_speed_px_min":26.0072618722916,"sweeps":6041,"walked":{"clara":2178.45644526184,"helena":248.642703577876,"tobias":187.405781924725}}
+PF41_RESIDENT_ROUTES_SCENE_OK
+M04_CAPTURE_OK

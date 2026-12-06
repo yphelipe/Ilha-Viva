@@ -1,0 +1,19 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=91 MB  nos=2
+M17_BOOT json_field             +    3 ms  mem=93 MB  nos=2
+M17_BOOT layout_atlas           +  179 ms  mem=95 MB  nos=2
+M17_BOOT chao_4_regioes         +  283 ms  mem=113 MB  nos=12
+M17_BOOT predios_paredes        +  286 ms  mem=115 MB  nos=117
+M17_BOOT sprites_interiores     +  321 ms  mem=126 MB  nos=2250
+M17_BOOT agua_polis             +  439 ms  mem=132 MB  nos=3080
+M17_BOOT heroi_camera           +  522 ms  mem=145 MB  nos=3096
+M17_BOOT decor_setup            + 1285 ms  mem=183 MB  nos=8675
+M17_BOOT ui                     + 1296 ms  mem=185 MB  nos=8695
+M17_BOOT start_world            + 1336 ms  mem=189 MB  nos=9271
+M17_BOOT agua_viva_nodes        + 1337 ms  mem=189 MB  nos=9273
+M17_BOOT agua_viva_setup        + 1338 ms  mem=189 MB  nos=9273
+M17_BOOT ambiente_setup         + 1338 ms  mem=189 MB  nos=9273
+M17_BOOT audio_titulo           + 1338 ms  mem=189 MB  nos=9273
+M17_BOOT pronto                 + 1895 ms  mem=192 MB  nos=9273
+PF41_BASELINE_GRAPH {"blocked":35,"edges":308,"sample":[{"collider":"@StaticBody2D@8203:<StaticBody2D#477496359264>","from":[925.0,458.0],"hit":[838.0859375,405.0],"nodes":["cruz","r3"],"to":[800.0,385.0]},{"collider":"@StaticBody2D@3076:<StaticBody2D#204329722106>","from":[300.0,384.0],"hit":[4.0,469.916015625],"nodes":["r6","oeste"],"to":[6.0,470.0]},{"collider":"@StaticBody2D@8199:<StaticBody2D#477194369369>","from":[1040.0,452.0],"hit":[1106.0,410.0],"nodes":["r2b","galinheiro"],"to":[1226.0,334.0]},{"collider":"@StaticBody2D@85:<StaticBody2D#73098331827>","from":[1832.0,548.0],"hit":[1840.99987792969,548.8125],"nodes":["estrada_povoado:12","estrada_povoado:13"],"to":[1864.0,552.0]},{"collider":"@StaticBody2D@1465:<StaticBody2D#122188467994>","from":[1864.0,552.0],"hit":[1864.0,550.900024414062],"nodes":["estrada_povoado:13","estrada_povoado:14"],"to":[1900.0,553.0]},{"collider":"@StaticBody2D@81:<StaticBody2D#72997668525>","from":[1969.0,550.0],"hit":[1990.99987792969,548.8125],"nodes":["estrada_povoado:16","estrada_povoado:17"],"to":[2002.0,548.0]},{"collider":"@StaticBody2D@81:<StaticBody2D#72997668525>","from":[2015.0,557.0],"hit":[1991.00012207031,566.375],"nodes":["rua_clara:5","rua_clara:6"],"to":[1992.0,567.0]},{"collider":"@StaticBody2D@81:<StaticBody2D#72997668525>","from":[1992.0,567.0],"hit":[1991.00012207031,567.0],"nodes":["rua_clara:6","rua_clara:7"],"to":[1954.0,580.0]},{"collider":"@StaticBody2D@1451:<StaticBody2D#121030840065>","from":[1954.0,580.0],"hit":[1956.35998535156,579.5],"nodes":["rua_clara:7","rua_clara:8"],"to":[1916.0,594.0]},{"collider":"@StaticBody2D@95:<StaticBody2D#73568093891>","from":[2151.0,538.0],"hit":[2149.578125,553.999877929688],"nodes":["rua_tobias:2","rua_tobias:3"],"to":[2149.0,557.0]},{"collider":"@StaticBody2D@97:<StaticBody2D#73618425542>","from":[2149.0,557.0],"hit":[2147.0,557.0],"nodes":["rua_tobias:3","rua_tobias:4"],"to":[2168.0,585.0]},{"collider":"@StaticBody2D@93:<StaticBody2D#73517762240>","from":[2271.0,609.0],"hit":[2277.0,606.6796875],"nodes":["rua_tobias:7","rua_tobias:8"],"to":[2313.0,582.0]},{"collider":"@StaticBody2D@97:<StaticBody2D#73618425542>","from":[2133.0,592.0],"hit":[2147.0,613.4921875],"nodes":["rua_mercado:4","rua_mercado:5"],"to":[2148.0,620.0]},{"collider":"@StaticBody2D@97:<StaticBody2D#73618425542>","from":[2148.0,620.0],"hit":[2147.0,620.0],"nodes":["rua_mercado:5","rua_mercado:6"],"to":[2155.0,636.0]},{"collider":"@StaticBody2D@1485:<StaticBody2D#123698417469>","from":[2155.0,636.0],"hit":[2151.1201171875,636.0],"nodes":["rua_mercado:6","rua_mercado:7"],"to":[2212.0,666.0]},{"collider":"@StaticBody2D@91:<StaticBody2D#73467430589>","from":[2212.0,666.0],"hit":[2235.5078125,658.000122070312],"nodes":["rua_mercado:7","trilha_lagoa:1"],"to":[2263.0,654.0]}]}

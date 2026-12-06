@@ -1,0 +1,53 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "helper_sha256": "a0b896cb84302db08006922486d90c8d32d5e4855c8352207617222e234244a8",
+  "positive_exit": 0,
+  "source_data_modified": false,
+  "test_destination": "scratch directories only",
+  "checks": [
+    {
+      "case": "repeat",
+      "exit": 0,
+      "all_existing_files_unchanged": true,
+      "files": {
+        "ground_orig_s1.png": "5f0a3d9b072e5914f4d2c7bb6e98b275142a610e4c2e0966efc7073ac7ac31d6",
+        "ground_orig_s0.png": "789ab667e9ec70bd72eaf107d3664cf6a53e6056e88f80c3e00e9fa99c842392",
+        "ground_orig_s2.png": "c67bc96589d32f7ec946fbc9dc72d0e0314381fe33c1d81d58e90a2dada08bea",
+        "ground_orig_s3.png": "35b9b13ddbf6a1bc9963f2e60332261b84a043deb02ca3b29438d3a5feee627e"
+      }
+    },
+    {
+      "case": "negative",
+      "exit": 23,
+      "all_existing_files_unchanged": true,
+      "files": {
+        "ground_orig_s1.png": "5f0a3d9b072e5914f4d2c7bb6e98b275142a610e4c2e0966efc7073ac7ac31d6",
+        "ground_orig_s0.png": "5f0a3d9b072e5914f4d2c7bb6e98b275142a610e4c2e0966efc7073ac7ac31d6",
+        "ground_orig_s2.png": "c67bc96589d32f7ec946fbc9dc72d0e0314381fe33c1d81d58e90a2dada08bea",
+        "ground_orig_s3.png": "35b9b13ddbf6a1bc9963f2e60332261b84a043deb02ca3b29438d3a5feee627e"
+      }
+    },
+    {
+      "case": "import-only",
+      "exit": 0,
+      "passed": true,
+      "source_pngs_before": 0,
+      "source_pngs_after": 0,
+      "editor_import_run": false,
+      "original_project_files_unchanged": true,
+      "record_count": 4,
+      "evidence": "import-only-verification.json"
+    }
+  ],
+  "files": {
+    "import-only-verification.json": "94084c62d53f6b1cbff8e2c60f6c8165d96fc3a74099a2066d0dd95ef2dd1e10",
+    "import-only.json": "0c5fa1022d1017697835d600eb9a9847b2e7834cb30b7a3e2bbfbb389bae5c00",
+    "import-only.log": "b3b0ed5fa11b52b7524d20860c891a1b4d8be18d587f33d1012fa8277c8f2471",
+    "negative.json": "5afec0676aa240c6c6b42d72857376839bd9694606acb086a40b9194e1eb0078",
+    "negative.log": "72784b720a1188156e22321bde4b714c0beb3f3d94378fbc6e377fabd1f44650",
+    "positive.json": "a429f9a1249a2ccfbc2cc8017986aa508789a5840332fa387d64a145c22684c9",
+    "positive.log": "67aaacd9c1ea0a767b97cf65cd5783e71aad05ab56329383a840e433b73edbdf",
+    "repeat.json": "7de7021486e2342dba7a1868b7c5fb91fa91c4580874dab75dafc384bfa8197b",
+    "repeat.log": "c0c0fd5c86b8e89d2c75990db4879ff49898f7c65948c48c36a107f01128bbbc"
+  }
+}

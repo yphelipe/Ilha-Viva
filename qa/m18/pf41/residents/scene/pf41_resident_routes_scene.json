@@ -1,0 +1,1114 @@
+{
+	"cases": [
+		{
+			"activity": "trabalhar",
+			"day": 100,
+			"destination": "venda",
+			"minute": 542.0,
+			"model_position": [
+				2196.0,
+				482.0
+			],
+			"name": "pf41_01_trabalho_no_interior",
+			"position": [
+				2196.1298828125,
+				409.0
+			],
+			"queue_points": 0,
+			"remaining_model_waypoints": 0,
+			"resident": "helena",
+			"room": "venda_helena",
+			"visible": true
+		},
+		{
+			"activity": "descansar",
+			"day": 100,
+			"destination": "v_clara",
+			"minute": 994.0,
+			"model_position": [
+				1916.0,
+				594.0
+			],
+			"name": "pf41_02_saida_pela_porta",
+			"position": [
+				1916.0693359375,
+				586.867248535156
+			],
+			"queue_points": 1,
+			"remaining_model_waypoints": 0,
+			"resident": "clara",
+			"room": "",
+			"visible": true
+		},
+		{
+			"activity": "ir_trabalhar",
+			"day": 101,
+			"destination": "casa_porta",
+			"minute": 484.0,
+			"model_position": [
+				2012.95288085938,
+				579.047119140625
+			],
+			"name": "pf41_03_clara_curva_livre",
+			"position": [
+				1940.06506347656,
+				594.601501464844
+			],
+			"queue_points": 4,
+			"remaining_model_waypoints": 35,
+			"resident": "clara",
+			"room": "",
+			"visible": true
+		},
+		{
+			"activity": "ir_trabalhar",
+			"day": 101,
+			"destination": "casa_porta",
+			"minute": 482.0,
+			"model_position": [
+				1967.98376464844,
+				595.299621582031
+			],
+			"name": "pf41_04_rota_carregada",
+			"position": [
+				1967.98376464844,
+				595.299621582031
+			],
+			"queue_points": 0,
+			"remaining_model_waypoints": 36,
+			"resident": "clara",
+			"room": "",
+			"visible": true
+		},
+		{
+			"activity": "ir_trabalhar",
+			"day": 101,
+			"destination": "casa_porta",
+			"minute": 502.0,
+			"model_position": [
+				1969.73071289062,
+				476.0
+			],
+			"name": "pf41_05_rota_retomada",
+			"position": [
+				1969.73071289062,
+				476.0
+			],
+			"queue_points": 0,
+			"remaining_model_waypoints": 24,
+			"resident": "clara",
+			"room": "",
+			"visible": true
+		},
+		{
+			"activity": "trabalhar",
+			"day": 101,
+			"destination": "casa_porta",
+			"minute": 555.0,
+			"model_position": [
+				773.0,
+				380.0
+			],
+			"name": "pf41_06_clara_no_destino",
+			"position": [
+				773.0,
+				380.0
+			],
+			"queue_points": 0,
+			"remaining_model_waypoints": 0,
+			"resident": "clara",
+			"room": "",
+			"visible": true
+		}
+	],
+	"checks": 119,
+	"clock_directed": true,
+	"collision_count": 0,
+	"collisions": [],
+	"doors": [
+		{
+			"day": 100,
+			"from_room": "consultorio_clara",
+			"id": "clara",
+			"minute": 994.0,
+			"position": [
+				1916.0693359375,
+				586.867248535156
+			],
+			"to_room": ""
+		},
+		{
+			"day": 100,
+			"from_room": "oficina_tobias",
+			"id": "tobias",
+			"minute": 1022.0,
+			"position": [
+				2355.96069335938,
+				546.860412597656
+			],
+			"to_room": ""
+		},
+		{
+			"day": 100,
+			"from_room": "venda_helena",
+			"id": "helena",
+			"minute": 1054.0,
+			"position": [
+				2196.04614257812,
+				474.864501953125
+			],
+			"to_room": ""
+		},
+		{
+			"day": 100,
+			"from_room": "",
+			"id": "clara",
+			"minute": 1112.0,
+			"position": [
+				1916.07470703125,
+				586.200805664062
+			],
+			"to_room": "consultorio_clara"
+		},
+		{
+			"day": 100,
+			"from_room": "",
+			"id": "tobias",
+			"minute": 1112.0,
+			"position": [
+				2355.9560546875,
+				546.19970703125
+			],
+			"to_room": "oficina_tobias"
+		},
+		{
+			"day": 100,
+			"from_room": "",
+			"id": "helena",
+			"minute": 1172.0,
+			"position": [
+				2196.052734375,
+				474.200256347656
+			],
+			"to_room": "venda_helena"
+		},
+		{
+			"day": 101,
+			"from_room": "consultorio_clara",
+			"id": "clara",
+			"minute": 484.0,
+			"position": [
+				1916.0693359375,
+				586.871704101562
+			],
+			"to_room": ""
+		}
+	],
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"graph_edges": [
+		{
+			"clear": true,
+			"from": [
+				1916.0,
+				594.0
+			],
+			"nodes": [
+				"v_clara",
+				"rua_clara:7"
+			],
+			"to": [
+				1916.0,
+				594.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1916.0,
+				594.0
+			],
+			"nodes": [
+				"rua_clara:7",
+				"rua_clara:6"
+			],
+			"to": [
+				1956.0,
+				595.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1956.0,
+				595.0
+			],
+			"nodes": [
+				"rua_clara:6",
+				"rua_clara:5"
+			],
+			"to": [
+				1996.0,
+				596.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1996.0,
+				596.0
+			],
+			"nodes": [
+				"rua_clara:5",
+				"rua_clara:4"
+			],
+			"to": [
+				2032.0,
+				560.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2032.0,
+				560.0
+			],
+			"nodes": [
+				"rua_clara:4",
+				"rua_clara:3"
+			],
+			"to": [
+				2068.0,
+				524.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2068.0,
+				524.0
+			],
+			"nodes": [
+				"rua_clara:3",
+				"rua_clara:2"
+			],
+			"to": [
+				2113.0,
+				524.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2113.0,
+				524.0
+			],
+			"nodes": [
+				"rua_clara:2",
+				"rua_clara:1"
+			],
+			"to": [
+				2159.0,
+				524.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2159.0,
+				524.0
+			],
+			"nodes": [
+				"rua_clara:1",
+				"estrada_povoado:23"
+			],
+			"to": [
+				2204.0,
+				524.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2204.0,
+				524.0
+			],
+			"nodes": [
+				"estrada_povoado:23",
+				"rua_tobias:1"
+			],
+			"to": [
+				2164.0,
+				524.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2164.0,
+				524.0
+			],
+			"nodes": [
+				"rua_tobias:1",
+				"rua_tobias:2"
+			],
+			"to": [
+				2140.0,
+				548.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2140.0,
+				548.0
+			],
+			"nodes": [
+				"rua_tobias:2",
+				"rua_tobias:3"
+			],
+			"to": [
+				2140.0,
+				608.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2140.0,
+				608.0
+			],
+			"nodes": [
+				"rua_tobias:3",
+				"rua_tobias:4"
+			],
+			"to": [
+				2140.0,
+				668.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2140.0,
+				668.0
+			],
+			"nodes": [
+				"rua_tobias:4",
+				"rua_tobias:5"
+			],
+			"to": [
+				2188.0,
+				668.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2188.0,
+				668.0
+			],
+			"nodes": [
+				"rua_tobias:5",
+				"rua_tobias:6"
+			],
+			"to": [
+				2236.0,
+				668.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2236.0,
+				668.0
+			],
+			"nodes": [
+				"rua_tobias:6",
+				"rua_tobias:7"
+			],
+			"to": [
+				2284.0,
+				668.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2284.0,
+				668.0
+			],
+			"nodes": [
+				"rua_tobias:7",
+				"rua_tobias:8"
+			],
+			"to": [
+				2284.0,
+				604.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2284.0,
+				604.0
+			],
+			"nodes": [
+				"rua_tobias:8",
+				"rua_tobias:9"
+			],
+			"to": [
+				2316.0,
+				572.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2316.0,
+				572.0
+			],
+			"nodes": [
+				"rua_tobias:9",
+				"rua_tobias:10"
+			],
+			"to": [
+				2340.0,
+				572.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2340.0,
+				572.0
+			],
+			"nodes": [
+				"rua_tobias:10",
+				"rua_tobias:11"
+			],
+			"to": [
+				2356.0,
+				554.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2356.0,
+				554.0
+			],
+			"nodes": [
+				"rua_tobias:11",
+				"v_tobias"
+			],
+			"to": [
+				2356.0,
+				554.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2204.0,
+				524.0
+			],
+			"nodes": [
+				"estrada_povoado:23",
+				"rua_helena:1"
+			],
+			"to": [
+				2204.0,
+				492.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2204.0,
+				492.0
+			],
+			"nodes": [
+				"rua_helena:1",
+				"venda"
+			],
+			"to": [
+				2196.0,
+				482.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2204.0,
+				524.0
+			],
+			"nodes": [
+				"estrada_povoado:23",
+				"estrada_povoado:22"
+			],
+			"to": [
+				2172.0,
+				492.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2172.0,
+				492.0
+			],
+			"nodes": [
+				"estrada_povoado:22",
+				"estrada_povoado:21"
+			],
+			"to": [
+				2108.0,
+				492.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2108.0,
+				492.0
+			],
+			"nodes": [
+				"estrada_povoado:21",
+				"estrada_povoado:20"
+			],
+			"to": [
+				2044.0,
+				492.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2044.0,
+				492.0
+			],
+			"nodes": [
+				"estrada_povoado:20",
+				"estrada_povoado:19"
+			],
+			"to": [
+				2036.0,
+				484.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2036.0,
+				484.0
+			],
+			"nodes": [
+				"estrada_povoado:19",
+				"estrada_povoado:18"
+			],
+			"to": [
+				2004.0,
+				484.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2004.0,
+				484.0
+			],
+			"nodes": [
+				"estrada_povoado:18",
+				"estrada_povoado:17"
+			],
+			"to": [
+				1996.0,
+				476.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1996.0,
+				476.0
+			],
+			"nodes": [
+				"estrada_povoado:17",
+				"estrada_povoado:16"
+			],
+			"to": [
+				1943.0,
+				476.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1943.0,
+				476.0
+			],
+			"nodes": [
+				"estrada_povoado:16",
+				"estrada_povoado:15"
+			],
+			"to": [
+				1889.0,
+				476.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1889.0,
+				476.0
+			],
+			"nodes": [
+				"estrada_povoado:15",
+				"estrada_povoado:14"
+			],
+			"to": [
+				1836.0,
+				476.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1836.0,
+				476.0
+			],
+			"nodes": [
+				"estrada_povoado:14",
+				"estrada_povoado:13"
+			],
+			"to": [
+				1828.0,
+				484.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1828.0,
+				484.0
+			],
+			"nodes": [
+				"estrada_povoado:13",
+				"estrada_povoado:12"
+			],
+			"to": [
+				1775.0,
+				484.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1775.0,
+				484.0
+			],
+			"nodes": [
+				"estrada_povoado:12",
+				"estrada_povoado:11"
+			],
+			"to": [
+				1721.0,
+				484.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1721.0,
+				484.0
+			],
+			"nodes": [
+				"estrada_povoado:11",
+				"estrada_povoado:10"
+			],
+			"to": [
+				1668.0,
+				484.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1668.0,
+				484.0
+			],
+			"nodes": [
+				"estrada_povoado:10",
+				"estrada_povoado:9"
+			],
+			"to": [
+				1660.0,
+				476.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1660.0,
+				476.0
+			],
+			"nodes": [
+				"estrada_povoado:9",
+				"estrada_povoado:8"
+			],
+			"to": [
+				1636.0,
+				476.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1636.0,
+				476.0
+			],
+			"nodes": [
+				"estrada_povoado:8",
+				"estrada_povoado:7"
+			],
+			"to": [
+				1612.0,
+				452.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1612.0,
+				452.0
+			],
+			"nodes": [
+				"estrada_povoado:7",
+				"estrada_povoado:6"
+			],
+			"to": [
+				1604.0,
+				452.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1604.0,
+				452.0
+			],
+			"nodes": [
+				"estrada_povoado:6",
+				"estrada_povoado:5"
+			],
+			"to": [
+				1596.0,
+				444.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1596.0,
+				444.0
+			],
+			"nodes": [
+				"estrada_povoado:5",
+				"estrada_povoado:4"
+			],
+			"to": [
+				1588.0,
+				444.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1588.0,
+				444.0
+			],
+			"nodes": [
+				"estrada_povoado:4",
+				"estrada_povoado:3"
+			],
+			"to": [
+				1564.0,
+				420.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1564.0,
+				420.0
+			],
+			"nodes": [
+				"estrada_povoado:3",
+				"estrada_povoado:2"
+			],
+			"to": [
+				1548.0,
+				420.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1548.0,
+				420.0
+			],
+			"nodes": [
+				"estrada_povoado:2",
+				"estrada_povoado:1"
+			],
+			"to": [
+				1532.0,
+				404.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1532.0,
+				404.0
+			],
+			"nodes": [
+				"estrada_povoado:1",
+				"leste"
+			],
+			"to": [
+				1530.0,
+				392.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1530.0,
+				392.0
+			],
+			"nodes": [
+				"leste",
+				"r1"
+			],
+			"to": [
+				1300.0,
+				428.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1300.0,
+				428.0
+			],
+			"nodes": [
+				"r1",
+				"r2"
+			],
+			"to": [
+				1150.0,
+				448.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1150.0,
+				448.0
+			],
+			"nodes": [
+				"r2",
+				"r2b"
+			],
+			"to": [
+				1040.0,
+				452.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1040.0,
+				452.0
+			],
+			"nodes": [
+				"r2b",
+				"cruz"
+			],
+			"to": [
+				925.0,
+				458.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				925.0,
+				458.0
+			],
+			"nodes": [
+				"cruz",
+				"r3_banco_sul"
+			],
+			"to": [
+				832.0,
+				414.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				832.0,
+				414.0
+			],
+			"nodes": [
+				"r3_banco_sul",
+				"r3"
+			],
+			"to": [
+				800.0,
+				385.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				800.0,
+				385.0
+			],
+			"nodes": [
+				"r3",
+				"r4"
+			],
+			"to": [
+				735.0,
+				372.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				735.0,
+				372.0
+			],
+			"nodes": [
+				"r4",
+				"horta"
+			],
+			"to": [
+				748.0,
+				398.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1300.0,
+				428.0
+			],
+			"nodes": [
+				"r1",
+				"galinheiro"
+			],
+			"to": [
+				1226.0,
+				334.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1040.0,
+				452.0
+			],
+			"nodes": [
+				"r2b",
+				"celeiro"
+			],
+			"to": [
+				1032.0,
+				372.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				800.0,
+				385.0
+			],
+			"nodes": [
+				"r3",
+				"casa_porta"
+			],
+			"to": [
+				773.0,
+				380.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				1300.0,
+				428.0
+			],
+			"nodes": [
+				"r1",
+				"deposito"
+			],
+			"to": [
+				1352.0,
+				410.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				925.0,
+				458.0
+			],
+			"nodes": [
+				"cruz",
+				"cerca"
+			],
+			"to": [
+				870.0,
+				470.0
+			]
+		},
+		{
+			"clear": true,
+			"from": [
+				2284.0,
+				604.0
+			],
+			"nodes": [
+				"rua_tobias:8",
+				"v_poco"
+			],
+			"to": [
+				2282.0,
+				570.0
+			]
+		}
+	],
+	"hero_camera_staged": true,
+	"images": [],
+	"initial_day": 100,
+	"limit": "Cena Linux dirigida por relógio, com herói/câmera posicionados e fauna pausada. Varreduras físicas usam círculo de 2,5 px e sólidos de cena. Não é playtest humano, validação artística ou S23.",
+	"max_speed_px_min": 26.0072618722916,
+	"other_fauna_paused": true,
+	"physics_foot_radius_px": 2.5,
+	"presentation_step_minutes": 0.0166666666666667,
+	"rendered": false,
+	"resident_positions_forced": false,
+	"resident_routes_forced": false,
+	"simulated_minutes": 1611.0,
+	"sweeps": 6041,
+	"walked": {
+		"clara": 2178.45644526184,
+		"helena": 248.642703577876,
+		"tobias": 187.405781924725
+	}
+}

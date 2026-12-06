@@ -61,9 +61,10 @@ static func ensure(state: Dictionary) -> Dictionary:
 
 ## M16: versão do grafo. v2 = povoado na região 2 (casas/trabalhos movidos). Migração de saves antigos: quem estava em casa reaparece na nova casa; quem estava na rua
 ## segue de onde estava (o grafo antigo é subconjunto do novo); rotas e destinos são recalculados; nada de memória, relações ou conhecimento é tocado.
-const GRAPH_V=4
+const GRAPH_V=5
 const SAFE_PX=70.0      # M17: quem está na rua e longe de qualquer nó do novo grafo (bairro reorganizado) é reposto no nó mais próximo (posição segura)
 static func _migrate_graph(st: Dictionary) -> void:
+	var legacy_version: int=int(st.get("v",1))
 	for id in st.res:
 		if not defs().moradores.has(id):
 			continue
@@ -72,13 +73,48 @@ static func _migrate_graph(st: Dictionary) -> void:
 			r.pos=node_pos(str(defs().moradores[id].casa))
 		else:
 			var nn: String=nearest_node(r.pos)
-			if node_pos(nn).distance_to(r.pos)>SAFE_PX:
+			var old_route_inside: bool=not r.path.is_empty() and not bool(r.get("controlled",false)) and _inside_village_building(r.pos)
+			if (legacy_version<4 and node_pos(nn).distance_to(r.pos)>SAFE_PX) or old_route_inside:
 				r.pos=node_pos(nn)
+			if legacy_version==4 and not bool(r.get("controlled",false)):
+				# v4 placed its well destination inside the existing 16 x 6 base.
+				# Repair its footprint, including saves just before arrival. Other
+				# outdoor positions and legitimate indoor service points stay exact.
+				var well: Vector2=node_pos("v_poco")
+				if _foot_overlaps_rect(r.pos,Rect2(well+Vector2(-8,-18),Vector2(16,6))):
+					r.pos=well
+				elif _foot_overlaps_rect(r.pos,Rect2(Vector2(837,399),Vector2(26,6))):
+					# The old cruz/r3 diagonal intersected this fixed bench.
+					r.pos=node_pos("r3_banco_sul")
 		r.dest=""
 		r.path=[]
-		if r.has("servico") and r.servico is Dictionary and not defs().grafo.nos.has(str(r.servico.get("alvo",""))):
+		if legacy_version<4 and r.has("servico") and r.servico is Dictionary and not defs().grafo.nos.has(str(r.servico.get("alvo",""))):
 			r.erase("servico")
 	st["v"]=GRAPH_V
+
+static func _foot_overlaps_rect(point: Vector2,bounds: Rect2) -> bool:
+	var closest: Vector2=Vector2(clampf(point.x,bounds.position.x,bounds.end.x),clampf(point.y,bounds.position.y,bounds.end.y))
+	return point.distance_squared_to(closest)<=2.5*2.5
+
+## PF41 only repairs legacy graph positions embedded in a village building.
+## Daily runtime movement never uses this relocation. Need/relationship/save
+## data remain unchanged, and a valid outdoor position is retained exactly.
+static func _inside_village_building(point: Vector2) -> bool:
+	const ROOM_PATH="res://data/interior_layout.json"
+	if not FileAccess.file_exists(ROOM_PATH):
+		return false
+	var layout=JSON.parse_string(FileAccess.get_file_as_string(ROOM_PATH))
+	if not layout is Dictionary:
+		return false
+	for room in layout.get("rooms",{}).values():
+		if not bool(room.get("povoado",false)):
+			continue
+		var polygon: PackedVector2Array=PackedVector2Array()
+		for p in room.get("floor",[]):
+			polygon.append(Vector2(float(p[0]),float(p[1])))
+		if polygon.size()>=3 and Geometry2D.is_point_in_polygon(point,polygon):
+			return true
+	return false
 
 # ------------------------------------------------------------------ road graph
 static func _neighbors(id: String) -> Array:
@@ -132,17 +168,21 @@ static func _go(r: Dictionary,dest: String) -> void:
 		r.path.append(node_pos(str(n)))
 
 ## Moves along the path at the walking speed; returns true when the destination was reached.
-static func _move(r: Dictionary,dt_min: float) -> bool:
+static func _move(r: Dictionary,dt_min: float,trail: Array=[]) -> bool:
 	var left: float=float(defs().velocidade_px_min)*dt_min
 	while left>0.0 and not r.path.is_empty():
 		var tgt: Vector2=r.path[0]
 		var d: float=r.pos.distance_to(tgt)
 		if d<=left:
 			r.pos=tgt
+			if not trail.is_empty() and trail[-1]!=r.pos:
+				trail.append(r.pos)
 			left-=d
 			r.path.pop_front()
 		else:
 			r.pos+=(tgt-r.pos)/d*left
+			if not trail.is_empty() and trail[-1]!=r.pos:
+				trail.append(r.pos)
 			left=0.0
 	return r.path.is_empty()
 
@@ -227,6 +267,8 @@ static func _gossip(state: Dictionary,world: Dictionary) -> void:
 	keys.sort()
 	for i in range(keys.size()):
 		for j in range(i+1,keys.size()):
+			if keys[i] in world.get("paused_residents",[]) or keys[j] in world.get("paused_residents",[]):
+				continue
 			var a: Dictionary=res[keys[i]]
 			var b: Dictionary=res[keys[j]]
 			if not (a.on_map and b.on_map) or a.pos.distance_to(b.pos)>40.0:
@@ -273,7 +315,7 @@ static func step(state: Dictionary,dt_min: float,world: Dictionary) -> void:
 		w["abs"]=float(w.day)*1440.0+hour*60.0
 		for id in st.res:
 			var r: Dictionary=st.res[id]
-			if not bool(r.controlled):
+			if not bool(r.controlled) and not id in world.get("paused_residents",[]):
 				_tick(st,id,r,sub,w)
 		_gossip(st,w)
 		hour+=sub/60.0
@@ -329,11 +371,17 @@ static func _tick(st: Dictionary,id: String,r: Dictionary,dt: float,w: Dictionar
 			r.pos=node_pos(str(d.casa))
 			r.dest=""
 		_go(r,dest)
-		var arrived: bool=_move(r,dt)
+		# The presentation follows these same corners. This runtime callback is
+		# never persisted in state and does not change model time or movement.
+		var sink: Callable=w.get("resident_motion",Callable())
+		var trail: Array=[r.pos] if sink.is_valid() else []
+		var arrived: bool=_move(r,dt,trail)
 		if arrived and (act=="em_casa" or act=="abrigar") and dest==str(d.casa):
 			r.on_map=false
 		if arrived and act in ["obra","consulta"]:
 			_service_tick(st,id,r,dt,w)
+		if sink.is_valid():
+			sink.call(id,PackedVector2Array(trail),dt)
 	r.needs.energia=clampf(float(r.needs.energia)+(-0.0008 if act in ["trabalhar","ir_trabalhar"] else (0.0012 if act in ["em_casa","descansar","abrigar"] else -0.0002))*dt,0.0,1.0)
 	r.needs.social=clampf(float(r.needs.social)-0.0004*dt*(0.5+float(d.tracos.sociabilidade)),0.0,1.0)
 	_perceive(r,w)

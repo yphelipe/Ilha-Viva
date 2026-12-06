@@ -1,0 +1,54 @@
+{
+	"engine": "4.6.3-stable (official)",
+	"errors": [],
+	"existing_pngs_replaced": false,
+	"operation": "lossless_RGBA_recovery",
+	"passed": true,
+	"records": [
+		{
+			"action": "created",
+			"destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s0.png",
+			"height": 784,
+			"png_sha256": "789ab667e9ec70bd72eaf107d3664cf6a53e6056e88f80c3e00e9fa99c842392",
+			"rgba_sha256": "5d6ab7e856ee3d99e4c4103b19237251366ccadcbdfb4fa2b01eb16bce4fe86c",
+			"roundtrip_rgba_sha256": "5d6ab7e856ee3d99e4c4103b19237251366ccadcbdfb4fa2b01eb16bce4fe86c",
+			"season": 0,
+			"source_resource": "res://data/ground_orig_s0.png",
+			"width": 1536
+		},
+		{
+			"action": "created",
+			"destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s1.png",
+			"height": 784,
+			"png_sha256": "5f0a3d9b072e5914f4d2c7bb6e98b275142a610e4c2e0966efc7073ac7ac31d6",
+			"rgba_sha256": "a136d67eb287538ffeca61db89f589d099c44b875e80d05a85540cc9a980b6ff",
+			"roundtrip_rgba_sha256": "a136d67eb287538ffeca61db89f589d099c44b875e80d05a85540cc9a980b6ff",
+			"season": 1,
+			"source_resource": "res://data/ground_orig_s1.png",
+			"width": 1536
+		},
+		{
+			"action": "created",
+			"destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s2.png",
+			"height": 784,
+			"png_sha256": "c67bc96589d32f7ec946fbc9dc72d0e0314381fe33c1d81d58e90a2dada08bea",
+			"rgba_sha256": "5db848ebfa2113b9a7f47931fb608f5687ee65541e6c04545e8436e8a6228d4f",
+			"roundtrip_rgba_sha256": "5db848ebfa2113b9a7f47931fb608f5687ee65541e6c04545e8436e8a6228d4f",
+			"season": 2,
+			"source_resource": "res://data/ground_orig_s2.png",
+			"width": 1536
+		},
+		{
+			"action": "created",
+			"destination": "/workspace/scratch/ab16ca583daf/pf41-canopies/ground-cache-no-source-hiznpr2q/recovered/ground_orig_s3.png",
+			"height": 784,
+			"png_sha256": "35b9b13ddbf6a1bc9963f2e60332261b84a043deb02ca3b29438d3a5feee627e",
+			"rgba_sha256": "79ce80a9e1728079242bea07e65fd476791bff5ee2c9331a8b60b2e2767c92c5",
+			"roundtrip_rgba_sha256": "79ce80a9e1728079242bea07e65fd476791bff5ee2c9331a8b60b2e2767c92c5",
+			"season": 3,
+			"source_resource": "res://data/ground_orig_s3.png",
+			"width": 1536
+		}
+	],
+	"source": "verified_apk_import_cache"
+}

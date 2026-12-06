@@ -115,6 +115,13 @@ func _initialize() -> void:
 	copa.scale=Vector2(-2,1)
 	check(Fade.rect_do_sprite(copa).is_equal_approx(Rect2(-20,230,120,80)),"escala negativa conserva retangulo positivo")
 	pai.free()
+	# PF41: estas fixtures nunca entram na SceneTree; liberar explicitamente
+	# evita que um ensaio aprovado termine com seis CanvasItems vazando.
+	for slice in fs:
+		slice.free()
+	fn.free()
+	fp.free()
+	fo.free()
 	print("M18_OCLUSAO_TESTS ",JSON.stringify({"falhas":fails}))
 	if fails==0:
 		print("M18_OCLUSAO_TESTS_OK")

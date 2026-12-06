@@ -1,6 +1,9 @@
 extends RefCounted
 ## M18: quando o herói está ATRÁS de uma construção ou copa (pés mais ao norte que o pé do elemento) e o desenho cobre o corpo, o elemento esmaece
-## (alfa 0,42) em vez de engolir o protagonista; nunca eleva o herói acima do mundo. Lógica pura (testável) + atualizador barato (só nós perto do herói).
+## (alfa combinado no máximo 0,42 após convergência) em vez de engolir o
+## protagonista; nunca eleva o herói acima do mundo.
+## PF41: camadas sobrepostas compartilham a opacidade. Aplicar 0,42 a cada
+## copa acumulava a ocultação (quatro camadas transmitiam apenas 0,58^4).
 const ALFA_ATRAS=0.42
 const VELOCIDADE=7.0           ## alfa por segundo (entrada e saída suaves)
 const CORPO=Vector2(24.0,40.0) ## caixa do herói acima dos pés (px de mundo)
@@ -26,32 +29,59 @@ static func rect_do_sprite(sp: Sprite2D) -> Rect2:
 	out=out.expand(xf*Vector2(r.position.x,r.end.y))
 	return out
 
+## Cada retângulo já está recortado à caixa do herói. Fatias lado a lado
+## preservam o alfa original; só candidatos com área sobreposta o repartem.
+## Se d camadas cobrem um pixel, cada uma tem pelo menos d vizinhas contando
+## a própria. Logo o produto das transmissões é >= 1-ALFA_ATRAS mesmo com
+## texturas opacas. Buracos no PNG e room_fade apenas aumentam a transmissão.
+## A contagem conservadora por retângulos evita ler pixels de textura na CPU
+## a cada frame e custa O(k²), onde k são apenas os oclusores junto ao herói.
+static func alfas_sobrepostos(recortes: Array[Rect2]) -> PackedFloat64Array:
+	var alfas: PackedFloat64Array=PackedFloat64Array()
+	for i in range(recortes.size()):
+		var camadas: int=1
+		for j in range(recortes.size()):
+			if i!=j and recortes[i].intersects(recortes[j]):
+				camadas+=1
+		alfas.append(1.0-pow(1.0-ALFA_ATRAS,1.0/float(camadas)))
+	return alfas
+
 ## Atualiza o alfa dos candidatos perto do herói. cands: Array de Sprite2D (fatias de construção) e de Node2D com Sprite2D filho (árvores).
 static func atualizar(pes: Vector2,cands: Array,delta: float) -> int:
-	var ativos: int=0
+	var ativos: Array=[]
+	var recortes: Array[Rect2]=[]
+	var indices: Dictionary={}
+	var vistos: Dictionary={}
+	var validos: Array=[]
 	for n in cands:
-		if not is_instance_valid(n):
+		if not is_instance_valid(n) or not n is Node2D or vistos.has(n):
 			continue
+		vistos[n]=true
+		validos.append(n)
 		var sp: Sprite2D=n as Sprite2D
-		var alvo: float=1.0
 		if sp==null and n is Node2D and n.get_child_count()>0 and n.get_child(0) is Sprite2D:
 			sp=n.get_child(0)
-		if sp!=null and absf(n.global_position.x-pes.x)<260.0 and absf(n.global_position.y-pes.y)<260.0 and n.visible:
-			if deve_esmaecer(pes,n.global_position.y,rect_do_sprite(sp)):
-				alvo=ALFA_ATRAS
-				ativos+=1
+		if sp!=null and absf(n.global_position.x-pes.x)<260.0 and absf(n.global_position.y-pes.y)<260.0 and n.visible and sp.visible:
+			var rect: Rect2=rect_do_sprite(sp)
+			if deve_esmaecer(pes,n.global_position.y,rect):
+				indices[n]=ativos.size()
+				ativos.append(n)
+				recortes.append(rect.intersection(caixa_heroi(pes)))
+	var alfas: PackedFloat64Array=alfas_sobrepostos(recortes)
+	for n in validos:
+		var alvo: float=alfas[int(indices[n])] if indices.has(n) else 1.0
 		# alfa da oclusão guardado à parte (meta occ_a); o alfa final = oclusão x fade de porta (meta room_fade), então os dois efeitos nunca brigam pela mesma propriedade
 		var occ: float=float(n.get_meta("occ_a",1.0))
-		if absf(occ-alvo)>0.004:
+		if not is_equal_approx(occ,alvo):
 			occ=move_toward(occ,alvo,VELOCIDADE*delta)
 			n.set_meta("occ_a",occ)
 		compor(n)
-	return ativos
+	return ativos.size()
 
 ## Aplica ao modulate.a de n o produto dos dois fatores independentes (oclusão x fade de porta).
 static func compor(n: CanvasItem) -> void:
 	var a: float=float(n.get_meta("occ_a",1.0))*float(n.get_meta("room_fade",1.0))
-	if absf(n.modulate.a-a)>0.001:
+	if not is_equal_approx(n.modulate.a,a):
 		var c: Color=n.modulate
 		c.a=a
 		n.modulate=c

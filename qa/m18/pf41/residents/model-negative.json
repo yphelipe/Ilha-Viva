@@ -1,0 +1,71 @@
+{
+	"checks": 55,
+	"engine": "4.6.3-stable (official)",
+	"failures": [
+		"velocidade de apresentação não ultrapassa 26 px/min",
+		"apresentação percorre os segmentos, sem cortar a esquina",
+		"curva do modelo é visitada no percurso visual",
+		"distância percorrida preserva ambos os trechos da rota",
+		"chegada consome a fila inteira",
+		"retomada consome apenas tempo novo",
+		"fim da conversa retoma a mesma curva sem recuperar minutos pausados",
+		"moradora recolhe somente após chegar ao destino",
+		"clara: chegada em casa encerra a caminhada e mantém a cama",
+		"clara: saída da cama passa pelo corredor canônico e pela porta",
+		"helena: chegada em casa encerra a caminhada e mantém a cama",
+		"helena: saída da cama passa pelo corredor canônico e pela porta",
+		"tobias: chegada em casa encerra a caminhada e mantém a cama",
+		"tobias: saída da cama passa pelo corredor canônico e pela porta"
+	],
+	"negative": true,
+	"rendered": false,
+	"samples": {
+		"migration": {
+			"new": [
+				1956.0,
+				595.0
+			],
+			"old": [
+				1964.884,
+				576.277
+			],
+			"version": 5
+		},
+		"motion": {
+			"end": [
+				47.9999847412109,
+				47.9999847412109
+			],
+			"max_off_path_px": 22.9582500457764,
+			"max_speed_px_min": 407.293510437012,
+			"walked_px": 67.8822298150667
+		},
+		"rate_1": {
+			"frame": "idle",
+			"phase": 0.0,
+			"position": [
+				47.9998474121094,
+				47.9998474121094
+			],
+			"remaining_points": 2
+		},
+		"rate_10": {
+			"frame": "idle",
+			"phase": 0.0,
+			"position": [
+				47.9998474121094,
+				47.9998474121094
+			],
+			"remaining_points": 2
+		},
+		"rate_60": {
+			"frame": "idle",
+			"phase": 0.0,
+			"position": [
+				47.9998474121094,
+				47.9998474121094
+			],
+			"remaining_points": 2
+		}
+	}
+}

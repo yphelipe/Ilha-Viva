@@ -27,6 +27,7 @@ on:
       - 'tools/reimplantacao_m17.py'
       - 'tools/regioes_m17.py'
       - 'tools/costuras_audit.py'
+      - 'tools/verify_pf41_captures.py'
       - 'tools/fauna_m15_sets.py'
       - 'tools/escala_m15.py'
       - 'tools/audio_producao.py'
@@ -134,6 +135,13 @@ jobs:
           XDG_DATA_HOME="$RUNNER_TEMP/pf40-occlusion-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/occlusion_gate_tests.gd -- --output-dir="$RUNNER_TEMP/pf40-occlusion-gate" 2>&1 | tee "$RUNNER_TEMP/occlusion_gate.log"
           grep -qx PF40_OCCLUSION_GATE_OK "$RUNNER_TEMP/occlusion_gate.log"
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/occlusion_gate.log"; then exit 1; fi
+          mkdir -p "$RUNNER_TEMP/pf41-resident-user" "$RUNNER_TEMP/pf41-canopy-user"
+          XDG_DATA_HOME="$RUNNER_TEMP/pf41-resident-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/resident_route_tests.gd -- --output-dir="$RUNNER_TEMP/pf41-resident-route" 2>&1 | tee "$RUNNER_TEMP/resident_route.log"
+          grep -qx PF41_RESIDENT_ROUTE_OK "$RUNNER_TEMP/resident_route.log"
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/resident_route.log"; then exit 1; fi
+          XDG_DATA_HOME="$RUNNER_TEMP/pf41-canopy-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/canopy_overlap_tests.gd 2>&1 | tee "$RUNNER_TEMP/canopy_overlap.log"
+          grep -qx PF41_CANOPY_OVERLAP_OK "$RUNNER_TEMP/canopy_overlap.log"
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/canopy_overlap.log"; then exit 1; fi
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/appearance_tests.gd 2>&1 | tee "$RUNNER_TEMP/appearance.log"
           grep -q M06_APPEARANCE_OK "$RUNNER_TEMP/appearance.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/appearance.log"; then exit 1; fi
@@ -405,6 +413,19 @@ jobs:
                   assert abs(case["after_load"]["clock"] - case["loaded_abs_minute"]) < 1e-7, case
                   assert (case["before_load"]["clock"] > case["loaded_abs_minute"]) if index < 2 else (case["before_load"]["clock"] < case["loaded_abs_minute"]), case
           PY
+      - name: PF41 rotas fisicas e copas sobrepostas em cena completa
+        shell: bash
+        run: |
+          for size in 640x360 780x360; do
+            mkdir -p "$RUNNER_TEMP/pf41-resident-capture-$size" "$RUNNER_TEMP/pf41-canopy-capture-$size"
+            XDG_DATA_HOME="$RUNNER_TEMP/pf41-resident-capture-$size" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --verbose --rendering-method gl_compatibility --resolution "$size" --fixed-fps 60 -- --campaign --resident-routes --capture-dir="$GITHUB_WORKSPACE/dist/capturas/pf41-residents-$size" 2>&1 | tee "$RUNNER_TEMP/resident-routes-capture-$size.log"
+            grep -Eq '^PF41_RESIDENT_ROUTES_SCENE_OK( |$)' "$RUNNER_TEMP/resident-routes-capture-$size.log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/resident-routes-capture-$size.log"; then exit 1; fi
+            XDG_DATA_HOME="$RUNNER_TEMP/pf41-canopy-capture-$size" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --verbose --rendering-method gl_compatibility --resolution "$size" --fixed-fps 60 -s res://scripts/tests/canopy_scene_tests.gd -- --campaign --capture-dir="$GITHUB_WORKSPACE/dist/capturas/pf41-canopies-$size" 2>&1 | tee "$RUNNER_TEMP/canopies-capture-$size.log"
+            grep -Eq '^PF41_CANOPY_SCENE_OK( |$)' "$RUNNER_TEMP/canopies-capture-$size.log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/canopies-capture-$size.log"; then exit 1; fi
+          done
+          python tools/verify_pf41_captures.py dist/capturas
       - name: Video real (Movie Maker) da cena
         run: |
           mkdir -p dist/video
@@ -424,6 +445,10 @@ jobs:
           cp "$RUNNER_TEMP/hud_layout.log" "$RUNNER_TEMP/animal_route.log" "$RUNNER_TEMP/husbandry.log" dist/
           cp "$RUNNER_TEMP/world_time.log" "$RUNNER_TEMP/npc_time.log" dist/
           cp "$RUNNER_TEMP/clock_hud.log" "$RUNNER_TEMP/resident_load.log" "$RUNNER_TEMP/occlusion_gate.log" "$RUNNER_TEMP/oclusao.log" dist/
+          cp "$RUNNER_TEMP/resident_route.log" "$RUNNER_TEMP/canopy_overlap.log" dist/
+          cp "$RUNNER_TEMP/resident-routes-capture-"*.log "$RUNNER_TEMP/canopies-capture-"*.log dist/
+          mkdir -p dist/qa/pf41
+          if [ -d "$RUNNER_TEMP/pf41-resident-route" ]; then cp -R "$RUNNER_TEMP/pf41-resident-route" dist/qa/pf41/; fi
           mkdir -p dist/qa/pf40
           cp -R "$RUNNER_TEMP/pf40-occlusion-gate" dist/qa/pf40/
           cp -R "$RUNNER_TEMP/oclusao" dist/qa/pf40/occlusion-rendered
@@ -508,6 +533,11 @@ jobs:
             ${{ runner.temp }}/husbandry.log
             ${{ runner.temp }}/world_time.log
             ${{ runner.temp }}/npc_time.log
+            ${{ runner.temp }}/resident_route.log
+            ${{ runner.temp }}/canopy_overlap.log
+            ${{ runner.temp }}/pf41-resident-route/
+            ${{ runner.temp }}/resident-routes-capture-*.log
+            ${{ runner.temp }}/canopies-capture-*.log
             ${{ runner.temp }}/clock_hud.log
             ${{ runner.temp }}/resident_load.log
             ${{ runner.temp }}/occlusion_gate.log

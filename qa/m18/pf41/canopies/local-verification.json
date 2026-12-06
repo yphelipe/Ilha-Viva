@@ -1,0 +1,120 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "runtime_baseline_commit": "c8a4e2fac8f6b9e9ed3922f5010c3428980c5e38",
+  "rendered": false,
+  "test_exit_codes": {
+    "overlap": 0,
+    "scene-positive": 0,
+    "scene-negative": 23,
+    "oclusao-regression": 0
+  },
+  "files": {
+    "README.md": {
+      "sha256": "4b09763ac9433de1c9701bc4e4783071d4f78b6b189c586dcdf77a770e206271",
+      "bytes": 8870
+    },
+    "discovery-initial.json": {
+      "sha256": "b4d55aa05baf03115f977691c0f4adc5c44b8fd58f3f42537c6789319733eba4",
+      "bytes": 15762
+    },
+    "discovery.gd": {
+      "sha256": "b0e01f1897290f6164cbee277b6a9de4ac09a7f2f521c6e1b5da5340309158e7",
+      "bytes": 3366
+    },
+    "discovery.json": {
+      "sha256": "36e3e99452a90900d9ca093a06b8f1b6a7444b27bf418e8e7209030c56657af4",
+      "bytes": 15762
+    },
+    "discovery.log": {
+      "sha256": "888ed3923113ce04c2fded195702ac392f0c35f735eba9cae3eb8c358a274c16",
+      "bytes": 4245
+    },
+    "ground-cache/import-only-verification.json": {
+      "sha256": "94084c62d53f6b1cbff8e2c60f6c8165d96fc3a74099a2066d0dd95ef2dd1e10",
+      "bytes": 5111
+    },
+    "ground-cache/import-only.json": {
+      "sha256": "0c5fa1022d1017697835d600eb9a9847b2e7834cb30b7a3e2bbfbb389bae5c00",
+      "bytes": 2340
+    },
+    "ground-cache/import-only.log": {
+      "sha256": "b3b0ed5fa11b52b7524d20860c891a1b4d8be18d587f33d1012fa8277c8f2471",
+      "bytes": 2224
+    },
+    "ground-cache/negative.json": {
+      "sha256": "5afec0676aa240c6c6b42d72857376839bd9694606acb086a40b9194e1eb0078",
+      "bytes": 1891
+    },
+    "ground-cache/negative.log": {
+      "sha256": "72784b720a1188156e22321bde4b714c0beb3f3d94378fbc6e377fabd1f44650",
+      "bytes": 2348
+    },
+    "ground-cache/positive.json": {
+      "sha256": "a429f9a1249a2ccfbc2cc8017986aa508789a5840332fa387d64a145c22684c9",
+      "bytes": 2248
+    },
+    "ground-cache/positive.log": {
+      "sha256": "67aaacd9c1ea0a767b97cf65cd5783e71aad05ab56329383a840e433b73edbdf",
+      "bytes": 2132
+    },
+    "ground-cache/repeat.json": {
+      "sha256": "7de7021486e2342dba7a1868b7c5fb91fa91c4580874dab75dafc384bfa8197b",
+      "bytes": 2256
+    },
+    "ground-cache/repeat.log": {
+      "sha256": "c0c0fd5c86b8e89d2c75990db4879ff49898f7c65948c48c36a107f01128bbbc",
+      "bytes": 2140
+    },
+    "ground-cache/verification.json": {
+      "sha256": "878ac86e3fe2738ae4f0c0cf4248eca6d9c08c65531bdc1366f27460df48896f",
+      "bytes": 2422
+    },
+    "legacy-test-cleanup-before.log": {
+      "sha256": "854f72dc3a44be7ae9a4249b82ed89c078ca73e083a610f00a4afd29a1c3915c",
+      "bytes": 470
+    },
+    "oclusao-regression.log": {
+      "sha256": "f2699a936e70c9cbadecac31aeac475d5d819705e166b49bc01a4dd4e90b09bb",
+      "bytes": 125
+    },
+    "overlap.log": {
+      "sha256": "14d30ce234fb2a3b019d5c71f1ee60b8512932b5d0dedb9d506cb95793d6719d",
+      "bytes": 144
+    },
+    "scene-negative.json": {
+      "sha256": "e9228785a5dd3ad5aa1857419557873eb685008435e59930d1e3d1142f95d5db",
+      "bytes": 5861
+    },
+    "scene-negative.log": {
+      "sha256": "ee22d2b259bb905ddbdbef3b0b8162a532379853b8c434837fb807917b1c0758",
+      "bytes": 2330
+    },
+    "scene-positive.json": {
+      "sha256": "60af9644b9b979b53df866a8498ec83dc7cc45f949b54f61c46f3aea16f779f3",
+      "bytes": 5671
+    },
+    "scene-positive.log": {
+      "sha256": "7f806cee322e14e66c574ff54e714d90aa0416d192fccd24335a08c3161b8e93",
+      "bytes": 1195
+    }
+  },
+  "source_files": {
+    "godot/scripts/sim/oclusao_fade.gd": "b7eceba9c036ad933bae27d621ff8ffa9daad9e3e5c1abc8a52825869217fe7f",
+    "godot/scripts/tests/canopy_overlap_tests.gd": "b4bd8874b46620b72c62f499327aa0e8ce6a1210c5f81a0b9fe5e64442b5c0b1",
+    "godot/scripts/tests/canopy_scene_tests.gd": "b07849c69f756fcfc14677661c514a2d772238b94886044bbc22370bd1a3182d",
+    "godot/scripts/tests/oclusao_tests.gd": "7eeb87706b195d2fb5a2c20dffcc9a09125d19d43f5fec5c318a587c0e9984c0",
+    "tools/restore_cached_ground.gd": "a0b896cb84302db08006922486d90c8d32d5e4855c8352207617222e234244a8"
+  },
+  "generated_data_files": {
+    "godot/data/field.json": "0a1a43462efdb4365cd1982c38ad197fa08cb375a64ffe2ec69330be0098e9ef",
+    "godot/data/tree_art.json": "df5de673b1c4c34319aacf3889cf5da348f1b29d927886bc6c309e7e7288707f"
+  },
+  "imported_resources": {
+    "godot/data/tree_art/tree_0_0.png.import": "d4b24fa265c0bd26a4ccd36c99d820bb029c38584ad1566f42bd2a9bb828a464",
+    "godot/.godot/imported/tree_0_0.png-10e3f4fa18a5bb91162a3aadc9a8fe1e.ctex": "b65ccc110b5e18a8f1bf67f2f7b464122059cb739cfe4a864d638ca7e9a0c5bc",
+    "godot/data/tree_art/tree_1_0.png.import": "d771f5153855ff04fc3fb0916ceb4f3fe506511ced682a3c38f5d84d21c0911a",
+    "godot/.godot/imported/tree_1_0.png-c6f0a5d9c7dfdb0641aae5e3473e9677.ctex": "ff9c17273e72b3d3055c8262f285dad2d85cf2af12e843431ec4a589a76ad74b",
+    "godot/data/tree_art/tree_2_0.png.import": "d472775ea2d22c3ca983336f661a2f340c43ced775bc9d7f339fe41e1108ce0f",
+    "godot/.godot/imported/tree_2_0.png-2b40dbea418ae65959f0a56f0ed89726.ctex": "1b0ae5669accfa4dfa214860e25f718f0bab4d3ee7df2daeca894040b475a246"
+  }
+}

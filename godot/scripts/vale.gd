@@ -1852,7 +1852,24 @@ func resident_world() -> Dictionary:
 	var world: Dictionary=Moradores.world_from_state(sim.state,float(cal.hour)+float(cal.min)/60.0,float(w.rainMm),float(w.tempC),hero.position)
 	world["season"]=int(cal.season)
 	world["month"]=int(cal.month)
+	var paused: Array=[]
+	for id in npcs:
+		if resident_is_talking(str(id)):
+			paused.append(str(id))
+	world["paused_residents"]=paused
 	return world
+
+## A conversation pauses its participant at their current route point. This is
+## runtime UI state, never a saved controlled flag or a pause of the world.
+func resident_is_talking(id: String) -> bool:
+	return is_instance_valid(cutscene) and bool(cutscene.get("running")) and bool(cutscene.get("quiet")) and str(cutscene.get_meta("resident_id",""))==id
+
+## The model supplies the actual polyline, including corners crossed by a tick.
+## Presentation consumes that route instead of interpolating through obstacles.
+func _resident_motion(id: String,points: PackedVector2Array,dt: float) -> void:
+	var n: Variant=npcs.get(id)
+	if n is Node and is_instance_valid(n) and n.has_method("record_motion"):
+		n.call("record_motion",points,dt)
 
 func _step_residents(delta: float) -> void:
 	if npcs.is_empty():
@@ -1869,11 +1886,20 @@ func _step_residents(delta: float) -> void:
 	if ticks<=0:
 		return
 	var w: Dictionary=resident_world()
+	# Normal ticks retain their route for presentation. Explicit time jumps
+	# (sleep/LOD) reconcile once, without queuing hours of delayed walking.
+	var present_motion: bool=elapsed<=maxf(2.0,world_minutes(delta)+2.0)+1e-7
+	if present_motion:
+		w["resident_motion"]=Callable(self,"_resident_motion")
 	for i in range(ticks):
 		w.day=int(floor(npc_acc/1440.0))
 		w.hour=fposmod(npc_acc,1440.0)/60.0
 		Moradores.step(sim.state,2.0,w)
 		npc_acc+=2.0
+	if not present_motion:
+		for n in npcs.values():
+			if n is Node and is_instance_valid(n) and n.has_method("snap"):
+				n.call("snap",true)
 	for e in Moradores.pop_events(sim.state):
 		_say(str(e))
 
@@ -1891,9 +1917,11 @@ func residents_near(p: Vector2,radius: float) -> Array:
 	if npcs.is_empty():
 		return out
 	var st: Dictionary=Moradores.ensure(sim.state)
+	var query_room: String=room_at(p)
 	for id in npcs:
 		var r: Dictionary=st.res[id]
-		if r.on_map and not bool(r.controlled) and (npcs[id] as Node2D).position.distance_to(p)<radius:
+		var n: Node2D=npcs[id]
+		if n.visible and not bool(r.controlled) and room_at(n.position)==query_room and n.position.distance_to(p)<radius:
 			out.append(id)
 	return out
 
@@ -1938,9 +1966,13 @@ func resident_name(id: String) -> String:
 
 ## Conversation with a resident: the line comes only from what that resident knows (see Moradores.talk); shown with the caption UI.
 func talk_to(id: String) -> void:
+	if is_instance_valid(cutscene) and bool(cutscene.get("running")):
+		return
 	var line: Dictionary=Moradores.talk(sim.state,id,resident_world(),randf())
-	var def: Dictionary={"titulo":"Conversa","pulavel":true,"passos":[{"tipo":"dialogo","quem":"%s — %s" % [line.nome,line.profissao],"texto":str(line.texto)}]}
-	start_dialogue(def)
+	var def: Dictionary={"titulo":"Conversa","pulavel":true,"passos":[{"tipo":"dialogo","quem":"%s • %s" % [line.nome,line.profissao],"texto":str(line.texto)}]}
+	var dialogue: Node=start_dialogue(def)
+	if is_instance_valid(dialogue):
+		dialogue.set_meta("resident_id",id)
 
 func start_dialogue(def: Dictionary) -> Node:
 	if cutscene!=null and is_instance_valid(cutscene) and cutscene.running:
@@ -2573,6 +2605,8 @@ func _capture(folder: String) -> void:
 		ok=await preload("res://scripts/qa_world_time.gd").run(self,folder)
 	elif "--resident-load" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_resident_load.gd").run(self,folder)
+	elif "--resident-routes" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_resident_routes.gd").run(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ui(self,folder)
 	elif "--estacoes" in OS.get_cmdline_user_args():

@@ -364,6 +364,10 @@ def dijkstra(cost, src, dst):
         for k, (dj, di) in enumerate(D8):
             nj, ni = j + dj, i + di
             if 0 <= nj < NY and 0 <= ni < NX:
+                if not np.isfinite(cost[nj, ni]):
+                    continue
+                if dj and di and (not np.isfinite(cost[j, ni]) or not np.isfinite(cost[nj, i])):
+                    continue
                 nd = d + D8D[k] * 0.5 * (cost[j, i] + cost[nj, ni])
                 if nd < dist[nj, ni]:
                     dist[nj, ni] = nd; prev[(nj, ni)] = (j, i)
@@ -397,6 +401,64 @@ def smooth_world(pts):
             out[k] = a[lo:hi].mean(0)
         a = out.copy()
     return [tuple(p) for p in out]
+
+
+def segment_hits_rect(a, b, rect):
+    """Exact slab intersection, including endpoints; no sampling gap at walls."""
+    lo, hi = 0.0, 1.0
+    for axis in (0, 1):
+        delta = b[axis] - a[axis]
+        minimum, maximum = rect[axis], rect[axis + 2]
+        if abs(delta) < 1e-12:
+            if not minimum <= a[axis] <= maximum:
+                return False
+        else:
+            t0, t1 = (minimum - a[axis]) / delta, (maximum - a[axis]) / delta
+            lo, hi = max(lo, min(t0, t1)), min(hi, max(t0, t1))
+            if lo > hi:
+                return False
+    return True
+
+
+def building_route_rects(lotes):
+    """Use the same canonical dimensions as interiores_povoado_m18.build.
+
+    Roads stay outside the floor, including the 2.5 px resident footprint.
+    The graph door is 8 px in front of the wall, so a 4 px clearance preserves
+    that exact portal rather than relocating the architecture.
+    """
+    design = json.loads((GODOT / "design/interiores_povoado_m18.json").read_text())
+    depth = float(design["profundidade_m"]) * float(design["px_por_metro_y"])
+    out = []
+    for key, lot in lotes.items():
+        room = design["salas"][key]
+        width = float(room["largura_m"]) * float(design["px_por_metro_x"])
+        left = round(float(lot["pe"][0]) - width / 2.0)
+        right = left + round(width)
+        front = float(lot["pe"][1]) - 2.0
+        back = round(front - depth)
+        out.append((left - 4.0, back - 4.0, right + 4.0, front + 4.0))
+    return out
+
+
+def safe_road_smoothing(raw, rects, start=None, end=None):
+    """Aesthetic smoothing must never cut through a solid building.
+
+    PF41 reproduced the old moving average cutting across Clara's room and
+    the market despite the original grid search going around their corners.
+    Preserve the valid grid path whenever a simplification loses clearance.
+    """
+    simplified = rdp(raw, 2.0)
+    for candidate in (smooth_world(simplified), simplified, raw):
+        candidate = list(candidate)
+        if start is not None:
+            candidate[0] = tuple(start)
+        if end is not None:
+            candidate[-1] = tuple(end)
+        if all(not segment_hits_rect(a, b, rect)
+               for a, b in zip(candidate, candidate[1:]) for rect in rects):
+            return candidate
+    raise ValueError("A circulação alcançou a pegada de uma construção")
 
 def cell_of(p):
     return (min(NY - 1, max(0, int(p[1] / CELL))), min(NX - 1, max(0, int(p[0] / CELL))))
@@ -478,13 +540,16 @@ def plan_circulation(A):
             raise SystemExit("sem sítio válido para o lote " + lid)
         taken.append(p)
         lotes[lid] = {"arte": arte, "pe": [round(p[0], 1), round(p[1], 1)], "aptidao": round(float(s), 2), "funcao": fun}
-    # corpo de cada construção (x±88, de y-150 a y-2) é obstáculo para qualquer rota: ruas contornam o prédio e chegam à porta pela frente (sul)
+    # PF41: the generic M17 box also covered the square in front of the market.
+    # Use the exact floor from the canonical room design as an impassable body.
     cost = cost.copy()
-    for L in lotes.values():
-        px, py = L["pe"]
-        j0, j1 = max(0, int((py - 165) / CELL)), min(NY, int((py - 2) / CELL))
-        i0, i1 = max(0, int((px - 116) / CELL)), min(NX, int((px + 116) / CELL) + 1)
-        cost[j0:j1, i0:i1] += 400.0
+    route_rects = building_route_rects(lotes)
+    # The public well uses the same offset as regioes_m17.planta and the
+    # 16x6 px solid base from WorldDecor; its centre is not a walkable node.
+    route_rects.append((praca[0] + 66, praca[1] + 24, praca[0] + 90, praca[1] + 38))
+    route_x, route_y = gx_gy()
+    for x0, y0, x1, y1 in route_rects:
+        cost[(route_x >= x0) & (route_x <= x1) & (route_y >= y0) & (route_y <= y1)] = np.inf
     # --- redes: arestas por caminho de menor custo (declividade, várzea, mata, água) ---
     edges = []
     def route(id_, a, b, nivel, funcao, via=None, existente=False):
@@ -492,8 +557,8 @@ def plan_circulation(A):
         segs = [a] + ([via] if via else []) + [b]
         for p0, p1 in zip(segs, segs[1:]):
             pts += dijkstra(cost, cell_of(p0), cell_of(p1))
-        w = smooth_world(rdp(to_world(pts), 2.0))
-        w[0] = tuple(segs[0]); w[-1] = tuple(segs[-1])
+        raw = to_world(pts)
+        w = safe_road_smoothing(raw, route_rects, segs[0], segs[-1])
         edges.append({"id": id_, "nivel": nivel, "pontos": [[round(x, 1), round(y, 1)] for x, y in w], "funcao": funcao, "existente": existente})
     # ponte = onde a estrada existente cruza o rio da região 1; junções = ponto da estrada mais próximo de cada porta/portão
     rj, ri = np.nonzero(A["road1"] & (edt(A["river1"]) * CELL < 40.0))
