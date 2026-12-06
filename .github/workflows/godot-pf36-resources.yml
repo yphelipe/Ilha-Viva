@@ -1,0 +1,116 @@
+name: Ilha Viva - PF36 diagnostico de recursos
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/godot-pf36-resources.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  resources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GODOT_VERSION: 4.6.3-stable
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      BASE_MENU_COMMIT: 13b5eb0d160ac92bbc37d1ad78915a9e5e71f7e4
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar engine e imports do APK verificado
+        id: prepare
+        shell: bash
+        run: |
+          mkdir -p diagnostic-pf36-resources
+          git rev-parse HEAD > diagnostic-pf36-resources/source-commit.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          curl -fL --retry 2 --connect-timeout 20 --max-time 120 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          echo "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3  $RUNNER_TEMP/godot.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          curl -fL --retry 2 --connect-timeout 20 --max-time 120 -o "$RUNNER_TEMP/pf36.apk" "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-7b6005b0/Ilha_Viva_M05.apk"
+          echo "58c850476c956b4b4a8c4a62606fc175cadf32b9a44577ef1b052fc8cefd169d  $RUNNER_TEMP/pf36.apk" | sha256sum -c
+          python3 - <<'PY'
+          import json, os, pathlib, zipfile
+          counts = {"data": 0, "imported": 0, "metadata": 0}
+          with zipfile.ZipFile(pathlib.Path(os.environ["RUNNER_TEMP"]) / "pf36.apk") as apk:
+              for info in apk.infolist():
+                  if info.is_dir() or not info.filename.startswith("assets/"):
+                      continue
+                  relative = info.filename.removeprefix("assets/")
+                  path = pathlib.PurePosixPath(relative)
+                  if path.is_absolute() or ".." in path.parts:
+                      raise ValueError("Unsafe APK path: " + relative)
+                  if relative.endswith((".gdc", ".remap")) or relative == "project.binary":
+                      continue
+                  kind = "metadata" if relative.endswith(".import") else "data" if relative.startswith("data/") else "imported" if relative.startswith(".godot/imported/") else None
+                  if kind is None:
+                      continue
+                  target = pathlib.Path("godot") / path
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(apk.read(info))
+                  counts[kind] += 1
+          pathlib.Path("diagnostic-pf36-resources/import-counts.json").write_text(json.dumps(counts, indent=2) + "\n")
+          print(json.dumps(counts))
+          assert all(counts.values()), "APK missing required data/imports/metadata"
+          PY
+          git fetch --no-tags --depth=1 origin "$BASE_MENU_COMMIT"
+          git show "$BASE_MENU_COMMIT:godot/scripts/campaign_menu.gd" > "$RUNNER_TEMP/pf35-campaign_menu.gd"
+          cp godot/scripts/campaign_menu.gd "$RUNNER_TEMP/pf36-campaign_menu.gd"
+          sha256sum "$RUNNER_TEMP/pf35-campaign_menu.gd" "$RUNNER_TEMP/pf36-campaign_menu.gd" > diagnostic-pf36-resources/menu-sha256.txt
+          cat > "$RUNNER_TEMP/run-pf36-resources.sh" <<'SH'
+          #!/usr/bin/env bash
+          set -uo pipefail
+          variant="$1"
+          log="diagnostic-pf36-resources/$variant.log"
+          mkdir -p "$RUNNER_TEMP/pf36-resources-user-$variant"
+          XDG_DATA_HOME="$RUNNER_TEMP/pf36-resources-user-$variant" LIBGL_ALWAYS_SOFTWARE=1 timeout 180 xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility -- --campaign --fluxo > "$log" 2>&1
+          engine_status=$?
+          printf '%s\n' "$engine_status" > "diagnostic-pf36-resources/$variant.exit"
+          python3 - "$log" "$engine_status" <<'PY'
+          import json, pathlib, re, sys
+          log_path = pathlib.Path(sys.argv[1])
+          lines = log_path.read_text(errors="replace").splitlines()
+          marker = any(line.startswith("M08_FLUXO_OK") for line in lines)
+          missing = re.compile(r"No loader found|Failed loading resource|Error loading resource|Error opening file|Resource file not found|Texture ausente|Parse JSON failed", re.I)
+          invalid = [line for line in lines if missing.search(line) or line.startswith(("SCRIPT ERROR", "Parse Error"))]
+          interesting = re.compile(r"leak|resources? still in use|orphan|ERROR|M08_FLUXO_OK|Godot Engine|OpenGL API", re.I)
+          for line in lines:
+              if interesting.search(line) or missing.search(line):
+                  print(line)
+          summary = {"variant": log_path.stem, "engine_exit": int(sys.argv[2]), "flow_marker": marker, "invalid_resource_or_script_lines": invalid}
+          log_path.with_suffix(".json").write_text(json.dumps(summary, indent=2) + "\n")
+          print(json.dumps(summary))
+          sys.exit(0 if marker and not invalid else 1)
+          PY
+          diagnostic_status=$?
+          if [ "$engine_status" -ne 0 ]; then
+            exit "$engine_status"
+          fi
+          exit "$diagnostic_status"
+          SH
+
+      - name: Fluxo com menu atual
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf36-resources.sh" current
+
+      - name: Fluxo com menu PF35 e modelos atuais
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          cp "$RUNNER_TEMP/pf35-campaign_menu.gd" godot/scripts/campaign_menu.gd
+          bash "$RUNNER_TEMP/run-pf36-resources.sh" baseline_menu
+
+      - name: Arquivar diagnostico completo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ilha-Viva-PF36-recursos
+          path: diagnostic-pf36-resources/
+          if-no-files-found: warn
+          retention-days: 14
