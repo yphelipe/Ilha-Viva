@@ -1,22 +1,26 @@
 # Roadmap e gates de produção
 
-> **Leitura vigente: PF-39, 06/12/2026.** Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Detalhes em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Detalhes em [[checkpoints/CP-2026-12-06-PF39]].
 
 ## Ordem de continuidade PF-39
 
-PF-38.L1 foi corrigida nos casos locais de relógio, movimento, passada e consumo: animais 47/0, NPC/visitante 43/0, cena 30/0 e primeiro dia 23/0, com negativo animal 47/22. Manejo PF38 31/0, modal 90/0, sono 5/0 e smoke passaram nesta revisão. A marcha passou somente com registro no stdout; aguarda log final persistente.
+PF-38.L1 foi corrigida nos casos locais de relógio, movimento, passada e consumo: animais 47/0, NPC/visitante 43/0, cena 30/0 e primeiro dia 23/0, com negativo animal 47/22. Manejo PF38 31/0, modal 90/0, sono 5/0 e smoke passaram nesta revisão. A marcha passou no stdout local e teve seu log final persistido pelo CI.
 
-<!-- PF39_CI_PENDENTE -->
-Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+<!-- PF39_CI_FECHADO -->
+CI nativo [47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e diagnóstico gráfico [47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666) **aprovados para `5eb1aa10`**. APK ARM64, projeto editável, hashes, manifesto `userLandscape` (11) e capturas finais foram conferidos. Cena temporal **33/0 por largura**, com três imagens em 640×360 e três em 780×360; manejo PF38 **37/0 por largura**. O [APK PF39](https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10) é a entrega técnica vigente. Evidências, escopos e limites estão no snapshot PF39 e em `qa/m18/pf39/ci-final/`.
+
 | Ordem | Frente | Gate necessário |
 |---|---|---|
-| 1 | PF39.CI | Conferir CI integrado da fonte publicada, capturas 640×360/780×360, projeto editável, APK, manifesto e hashes do SHA final. Último APK tecnicamente verificado: PF38. |
+| Fechado | PF39.CI | CI nativo e diagnóstico aprovados; APK, projeto, manifesto, fontes, logs e capturas conferidos para `5eb1aa10`. |
+| 1 | PF39.V1/V2 | Atualizar rótulo da fixture e formatação do minuto sem alterar o tempo armazenado. |
 | 2 | Percurso do morador e oclusão | Cena completa com portas, trabalho, interação, pausas e retorno após save; revisar a oclusão relatada pelo jogador. |
 | Em aberto | PF39.L1 | Paridade coletiva nas fronteiras de dia/atividade e predação observada versus LOD; as provas atuais não sincronizam todos os atores por subpasso. |
-| Em aberto | PF39.L2 | Medir jogo completo em 60× e S23; 2,401 ms/quadro com uma ave em Linux headless é apenas uma amostra isolada. |
+| Em aberto | PF39.L2 | Cena normal inicial medida em 60×: 19,565 ms/quadro, 120 quadros headless. População ampliada, renderização, estabilidade e S23 pendentes. |
 | Cumulativa | Experiência e arte | Aprovação humana, marcha do cardeal e demais gates históricos, com IV-21 **Não verificado**. |
 
 Preservar Campo 20, saves, escala, artes aprovadas e trabalho original do Claude. Zero gasto PixelLab; a passagem nos testes não amplia automaticamente o escopo de produção.
+
+**Próxima implementação:** PF39.V1/V2, rótulo do botão na fixture de captura e truncamento visual do relógio na fronteira do minuto; depois, percurso completo dos moradores e oclusão. **PF39.L1** mantém aberta a paridade coletiva nas fronteiras de dia/atividade e predação observada/LOD. **PF39.L2** recebeu uma amostra da cena normal com 11 animais e três moradores: 19,565 ms/quadro em média, durante 120 quadros headless em 60×; população ampliada, renderização e S23 continuam pendentes. Arte humana e IV-21 permanecem **Não verificado**. Zero gasto PixelLab; preservar Campo 20, saves, escala, artes e a branch original do Claude.
 
 > **Leitura histórica: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Detalhes e provas em [[checkpoints/CP-2026-12-06-PF38]].
 

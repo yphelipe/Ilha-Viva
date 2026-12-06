@@ -1,0 +1,21 @@
+{
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "engine": "Godot 4.6.3 Linux/Xvfb",
+  "png_catalogued_and_decoded": 56,
+  "pf39_temporal_png_catalogued": 6,
+  "images_opened_by_native_auditor": [
+    "capturas/pf39-640x360/pf39_tempo_1x.png",
+    "capturas/pf39-780x360/pf39_tempo_60x.png"
+  ],
+  "copies_preserved_unmodified": true,
+  "observations": [
+    "Both opened frames render the world, hero, hen and touch controls.",
+    "The 60x frame still displays the 1x button label; the fixture assigns speed_index directly without calling the button text update.",
+    "The opened 1x frame displays 06:15 and the opened 60x frame displays 06:16; the recorded final minute at 1x is 375.999999999985 and the HUD truncates it.",
+    "These are the already documented PF39.V1/V2 limitations, with no production or acceptance-criterion changes during audit.",
+    "No missing glyphs were confirmed in the opened frames. This is not a proof about every frame or every UI state."
+  ],
+  "physical_s23_tested": false,
+  "human_art_approval": false,
+  "scope": "Two native frames opened in this audit; 56 decoded images is a catalog count, not a claim of inspecting all 56 visually. The diagnostic run separately inspected all six of its temporal images."
+}

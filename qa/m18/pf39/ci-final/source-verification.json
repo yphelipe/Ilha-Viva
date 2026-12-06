@@ -1,0 +1,17 @@
+{
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "method": "Immutable Git blobs from the exact CI source commit; generated untracked art/data outside this source comparison.",
+  "files_checked": 438,
+  "missing": [],
+  "mismatches": [],
+  "package_bytes": 24175774,
+  "package_sha256": "1b54e768074f7bfd0ab7fc63a056a84d02ca851925360cfb9fb6247a5f65642f",
+  "package_crc_valid": true,
+  "package_zip_entries": 8194,
+  "files_manifest": {
+    "path": "source-files.json.gz",
+    "encoding": "gzip-compressed UTF-8 JSON",
+    "uncompressed_sha256": "32d572b6facf640fd5c32348decac8e3b602ff8b663b32415f5a3a83d02f2d75",
+    "sha256": "d40e2777edfc02f6ef4152ba6bc4812bb21d135d452640a332bd0077061ee015"
+  }
+}

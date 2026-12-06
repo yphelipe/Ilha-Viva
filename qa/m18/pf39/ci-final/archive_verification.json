@@ -1,0 +1,48 @@
+{
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "archives": [
+    {
+      "artifact_id": 15973670914,
+      "artifact_name": "Ilha-Viva-Godot-M05-projeto",
+      "file": "PF39_Projeto_Capturas.zip",
+      "bytes": 57122020,
+      "sha256": "ad9afb0de7baa1347d92a52f8931291066ded38cfc29df95950c7a4f04406cb1",
+      "api_bytes_and_digest_match": true,
+      "crc_valid": true,
+      "entries": 111
+    },
+    {
+      "artifact_id": 15973312062,
+      "artifact_name": "Ilha-Viva-Godot-M05-APK",
+      "file": "PF39_APK.zip",
+      "bytes": 70170239,
+      "sha256": "db1de799bffd3a8a034c722bb7732a1342cf5cfe9b301fd80a897e54d6e855de",
+      "api_bytes_and_digest_match": true,
+      "crc_valid": true,
+      "entries": 1
+    }
+  ],
+  "release_files": [
+    {
+      "asset_id": 839704206,
+      "name": "Ilha_Viva_Godot_M05.zip",
+      "bytes": 24175774,
+      "sha256": "1b54e768074f7bfd0ab7fc63a056a84d02ca851925360cfb9fb6247a5f65642f",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 839707120,
+      "name": "Ilha_Viva_M05.apk",
+      "bytes": 76086494,
+      "sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+      "api_bytes_and_digest_match": true
+    },
+    {
+      "asset_id": 839704298,
+      "name": "Ilha_Viva_M05_demo.mp4",
+      "bytes": 6110427,
+      "sha256": "ae2bd46752661b4ec0fa71e2ccbc6b8901a323a05ad26a82aae5d58f5597ccd1",
+      "api_bytes_and_digest_match": true
+    }
+  ]
+}

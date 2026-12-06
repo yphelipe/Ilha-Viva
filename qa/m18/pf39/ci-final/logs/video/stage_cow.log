@@ -1,0 +1,14 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+Movie Maker mode enabled, recording movie in 960×540 @ 30 FPS...
+STAGE_OK cow
+--------------------------------------------------------------------------------
+Done recording movie at path: /home/runner/work/Ilha-Viva/Ilha-Viva/dist/video/stage_cow.avi
+1403 frames at 30 FPS (movie length: 00:00:46:23), recorded in 00:00:15 (306% of real-time speed).
+CPU render time: 1.99 seconds (average: 1.42 ms/frame)
+GPU render time: 5.19 seconds (average: 3.70 ms/frame)
+Encoding time: 6.41 seconds (average: 4.57 ms/frame)
+--------------------------------------------------------------------------------

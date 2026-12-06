@@ -1,0 +1,222 @@
+{
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "run": {
+    "id": 47613971682,
+    "name": "Ilha Viva - Godot nativo M06",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+    "head_branch": "claude/chatgpt-m18-continuidade",
+    "run_number": 198,
+    "run_attempt": 1,
+    "event": "push",
+    "created_at": "2026-12-06T05:37:27Z",
+    "run_started_at": "2026-12-06T05:37:27Z",
+    "updated_at": "2026-12-06T06:00:46Z",
+    "html_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682"
+  },
+  "jobs": [
+    {
+      "id": 145969765010,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47613971682,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Preparar arte e mapa original",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Godot oficial com SHA256 fixado",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Importar projeto e smoke test headless",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Capturas reais Godot via Xvfb",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Video real (Movie Maker) da cena",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Empacotar projeto editavel",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Publicar projeto editavel validado",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run android-actions/setup-android@v3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Templates oficiais e SDK Android",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Exportar APK de teste arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Publicar projeto e APK de desenvolvimento",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Preservar diagnostico quando o gate reprovar",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37
+        }
+      ]
+    }
+  ],
+  "release": {
+    "id": 470942648,
+    "tag_name": "godot-m05-5eb1aa10",
+    "name": "Godot M08 - ferramentas, paisagem, construções por estado, moradores",
+    "target_commitish": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-06T05:59:31Z",
+    "html_url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10",
+    "assets": [
+      {
+        "id": 839704206,
+        "name": "Ilha_Viva_Godot_M05.zip",
+        "size": 24175774,
+        "digest": "sha256:1b54e768074f7bfd0ab7fc63a056a84d02ca851925360cfb9fb6247a5f65642f",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-5eb1aa10/Ilha_Viva_Godot_M05.zip",
+        "created_at": "2026-12-06T05:59:31Z",
+        "updated_at": "2026-12-06T05:59:33Z"
+      },
+      {
+        "id": 839707120,
+        "name": "Ilha_Viva_M05.apk",
+        "size": 76086494,
+        "digest": "sha256:cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-5eb1aa10/Ilha_Viva_M05.apk",
+        "created_at": "2026-12-06T06:00:40Z",
+        "updated_at": "2026-12-06T06:00:43Z"
+      },
+      {
+        "id": 839704298,
+        "name": "Ilha_Viva_M05_demo.mp4",
+        "size": 6110427,
+        "digest": "sha256:ae2bd46752661b4ec0fa71e2ccbc6b8901a323a05ad26a82aae5d58f5597ccd1",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-5eb1aa10/Ilha_Viva_M05_demo.mp4",
+        "created_at": "2026-12-06T05:59:33Z",
+        "updated_at": "2026-12-06T05:59:34Z"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15973670914,
+      "name": "Ilha-Viva-Godot-M05-projeto",
+      "size_in_bytes": 57122020,
+      "digest": "sha256:ad9afb0de7baa1347d92a52f8931291066ded38cfc29df95950c7a4f04406cb1",
+      "expired": false,
+      "created_at": "2026-12-06T05:59:29Z",
+      "updated_at": "2026-12-06T05:59:29Z",
+      "expires_at": "2027-03-06T05:37:27Z"
+    },
+    {
+      "id": 15973312062,
+      "name": "Ilha-Viva-Godot-M05-APK",
+      "size_in_bytes": 70170239,
+      "digest": "sha256:db1de799bffd3a8a034c722bb7732a1342cf5cfe9b301fd80a897e54d6e855de",
+      "expired": false,
+      "created_at": "2026-12-06T06:00:39Z",
+      "updated_at": "2026-12-06T06:00:39Z",
+      "expires_at": "2027-03-06T05:37:27Z"
+    }
+  ]
+}

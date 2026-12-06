@@ -1,16 +1,17 @@
 # Roteiro mestre | Ilha Viva em Godot
 
-> **Leitura vigente: PF-39, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3, M18-PF39. Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE** em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-39, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3, M18-PF39. Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS** em [[checkpoints/CP-2026-12-06-PF39]].
 
 ## Execução vigente PF-39 e próximo gate
 
 O relógio autônomo passa por `world_time.gd`; animais, apresentação dos moradores e visitantes usam subpassos em minutos, preservando frações. Movimento varre o corpo por subpasso, passada acompanha distância e alimentação debita tempo/estoque reais. O modelo dos moradores usa ticks de dois minutos com resto; meia-noite foi exercitada. PF-38.L1 corrigida nos casos testados.
 
-Provas: animais 47/0, negativo 47/22, NPC/visitante 43/0, cena 30/0 e preparo do primeiro dia 23/0. Regressões próprias PF39: manejo 31/0, modal 90/0, sono 5/0, smoke `M04_SMOKE_OK` e marcha `M05_GAIT_OK`, com esta última registrada somente no stdout. Baselines, comandos, hashes e correções das fixtures estão no índice QA do snapshot.
+Provas: animais 47/0, negativo 47/22, NPC/visitante 43/0, cena 30/0 e preparo do primeiro dia 23/0. Regressões próprias PF39: manejo 31/0, modal 90/0, sono 5/0, smoke `M04_SMOKE_OK` e marcha `M05_GAIT_OK`, com esta última registrada no stdout local e no log independente do CI final. Baselines, comandos, hashes e correções das fixtures estão no índice QA do snapshot.
 
-<!-- PF39_CI_PENDENTE -->
-Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
-Fonte publicada; próximo gate: CI integrado, capturas, projeto editável e APK PF39 verificados no SHA final. O último APK tecnicamente verificado continua PF38. Depois, percurso completo do morador e oclusão. **PF39.L1** mantém abertas paridade coletiva, fronteiras de dia/atividade e predação observada/LOD; **PF39.L2** cobre jogo completo em 60×/S23. A cena atual isola uma ave, e 2,401 ms/quadro é apenas o trecho Linux headless. Arte, experiência e IV-21 seguem **Não verificado**. Zero gasto PixelLab; preservar Campo 20, branch original do Claude, saves e escala.
+<!-- PF39_CI_FECHADO -->
+CI nativo [47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e diagnóstico gráfico [47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666) **aprovados para `5eb1aa10`**. APK ARM64, projeto editável, hashes, manifesto `userLandscape` (11) e capturas finais foram conferidos. Cena temporal **33/0 por largura**, com três imagens em 640×360 e três em 780×360; manejo PF38 **37/0 por largura**. O [APK PF39](https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10) é a entrega técnica vigente. Evidências, escopos e limites estão no snapshot PF39 e em `qa/m18/pf39/ci-final/`.
+
+**Próxima implementação:** PF39.V1/V2, rótulo do botão na fixture de captura e truncamento visual do relógio na fronteira do minuto; depois, percurso completo dos moradores e oclusão. **PF39.L1** mantém aberta a paridade coletiva nas fronteiras de dia/atividade e predação observada/LOD. **PF39.L2** recebeu uma amostra da cena normal com 11 animais e três moradores: 19,565 ms/quadro em média, durante 120 quadros headless em 60×; população ampliada, renderização e S23 continuam pendentes. Arte humana e IV-21 permanecem **Não verificado**. Zero gasto PixelLab; preservar Campo 20, saves, escala, artes e a branch original do Claude.
 
 > **Leitura histórica: PF-38, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Ler [[checkpoints/CP-2026-12-06-PF38]] antes dos marcos históricos abaixo.
 

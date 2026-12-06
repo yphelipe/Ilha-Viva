@@ -1,0 +1,622 @@
+{
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "count": 56,
+  "files": [
+    {
+      "file": "capturas/01_manha_primavera.png",
+      "bytes": 389801,
+      "sha256": "679bf44b26f9eb031f2f350a8140a8ea9a1c13cad10193771a4f39244fea2cea",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 24679,
+      "decoded": true
+    },
+    {
+      "file": "capturas/02_horta_24_dias.png",
+      "bytes": 361794,
+      "sha256": "8997ca1d09d629c3f1e9332437a2c34609dd680961820b7f9ef2d8c40da91508",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 12448,
+      "decoded": true
+    },
+    {
+      "file": "capturas/03_entardecer.png",
+      "bytes": 493389,
+      "sha256": "48f1cc44e543de7b9568882a1699b8d769f043baf1619750d65c08ad2039b25a",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 61875,
+      "decoded": true
+    },
+    {
+      "file": "capturas/04_noite.png",
+      "bytes": 495353,
+      "sha256": "555628af3fa8389c2e01b70fd7c3550a27bc47e11107bc1de00049d4fa9c6587",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 70202,
+      "decoded": true
+    },
+    {
+      "file": "capturas/05_verao.png",
+      "bytes": 383192,
+      "sha256": "9269933e2c3ac94b3d0a7207aedc64ea734f3e9588605a4a4a75d00a910a8b02",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 16016,
+      "decoded": true
+    },
+    {
+      "file": "capturas/06_outono.png",
+      "bytes": 405730,
+      "sha256": "e091c3ea08415cd8f41b7ef59c09450de2e92e489d23512c188cf54346cceb3a",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 19779,
+      "decoded": true
+    },
+    {
+      "file": "capturas/07_inverno_neve.png",
+      "bytes": 356256,
+      "sha256": "bae69fe0f6735d937559d6426b8e61ad24b9da1281fc98f247b3a29b54e3c4fe",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 12267,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_casa.png",
+      "bytes": 365215,
+      "sha256": "474909e8e2ab7faf895c80320b9e2b05144199a44399ae55fa93d7aae9b8087b",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 21173,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_celeiro.png",
+      "bytes": 352738,
+      "sha256": "4dfc219f5ee18a7dc65f181c40a2999ae09a55442de25c71ecec6f9f4a47d7e1",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 17936,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_deposito.png",
+      "bytes": 388329,
+      "sha256": "638248a4b7caebf36483266046402bc0e0a05519fbbda8e4f3e40b6518566dd5",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 14722,
+      "decoded": true
+    },
+    {
+      "file": "capturas/interior_galinheiro.png",
+      "bytes": 371900,
+      "sha256": "fae56a8c5399bfbcb9aeb732c5bc025369fed900b23f9f6ceec9b376b3a84db5",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 25187,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_01_loja_reserva.png",
+      "bytes": 89441,
+      "sha256": "316fca44768201b06bd09bb56079e668db6774e52143b71e4c949cdcda736832",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4230,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_02_pedidos.png",
+      "bytes": 91985,
+      "sha256": "6bdae2b52a1bf24d3d4fdf1b7b648eb9e437e0e232c3001bfdfff74007de6283",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4530,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_03_caixa.png",
+      "bytes": 84081,
+      "sha256": "6030f1f1b83a9737f1e6af9f38ce49db066bcb0348962385f874a412c7f06322",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4141,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_04_retirada_parcial.png",
+      "bytes": 88217,
+      "sha256": "4bb4e37285db75ab997b34d55ac7d3da3e8da9d7fb4751e7ec75a8c425d86309",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 3953,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-640x360/pf36_05_encomendas.png",
+      "bytes": 96464,
+      "sha256": "42bcf756663cbbea1d392b5d6d340642adf2dc40551d827eed8efe4de1317db6",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4202,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_01_loja_reserva.png",
+      "bytes": 183897,
+      "sha256": "f52cc72243f155b9480cd3b4c3259c632b0ed54d957c710ab4a11b0965d9541c",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5546,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_02_pedidos.png",
+      "bytes": 191429,
+      "sha256": "1fdd7036fd41aa09bf8c16c0a94ac06ba49eeada7c04330ec78e5dd5673bdfb2",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5983,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_03_caixa.png",
+      "bytes": 183400,
+      "sha256": "87bc7323ba4024af85ed739937638abc0a85aa80e74f04e163ec51886411d97b",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5580,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_04_retirada_parcial.png",
+      "bytes": 188203,
+      "sha256": "627ac345c05e0266ccd2e81839c91aeb72c9801b27cbc693e801286d45f5131d",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5023,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf36-780x360/pf36_05_encomendas.png",
+      "bytes": 196155,
+      "sha256": "c9c3458bf59b31a1ec2dcdf25911a99fc07218c8e8d320fd9a5b5c3d514dd6dd",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5281,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_01_primeira_manha.png",
+      "bytes": 488478,
+      "sha256": "676c3a92154138c3d03137dc88d2ccae8659acff3bc2227b09cbba75e4724daf",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 13242,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_02_plantio_rega.png",
+      "bytes": 499505,
+      "sha256": "3af4ec051209a632d5787ef83ca4609a7e145f39c6388cb5c72ac00676f46dfb",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 11972,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_03_reforma_pronta.png",
+      "bytes": 505951,
+      "sha256": "5ab63f8670bed5497c15b7e789c5c76c6d1448c432911d240f13d89f42e9b2d3",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 14438,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_04_pedidos_reais.png",
+      "bytes": 102252,
+      "sha256": "5bda2388bc2a085a4208ec8455786798f2952798dc36387f008055fcac7e0f27",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 5085,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_05_primeira_entrega.png",
+      "bytes": 496220,
+      "sha256": "3d6050fa28bb5ee15060f90fae827971f5ca8a7cadffd40a8ea9482d30f518ec",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 19589,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+      "bytes": 500891,
+      "sha256": "e31ed96118dd3caa755fa1785b1431df00a3fd76c597bf8bcbce6f284562503f",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 16322,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-640x360/pf37_07_save_recarregado.png",
+      "bytes": 77364,
+      "sha256": "d3947586f2f9460d24f51191a96832da6c5066aa1120c757565e1d547e3a057d",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 4461,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_01_primeira_manha.png",
+      "bytes": 591092,
+      "sha256": "662419cb259743210652da27ddff2a2857e4a31105a457c82fdea5fe48886d9f",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 13903,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_02_plantio_rega.png",
+      "bytes": 611346,
+      "sha256": "f0a9a9d236b90cd349e978c867e61df2469a5fb80b0a1359fab2d72595e28d81",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 13018,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_03_reforma_pronta.png",
+      "bytes": 632246,
+      "sha256": "34842721032c430f3206f82a99482c424b8549ae145a03a877474d3aaf03920d",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 16902,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_04_pedidos_reais.png",
+      "bytes": 214503,
+      "sha256": "d9d2e9d8189d47fa39f4017db25c5d0f30b03bcc3dc8bb19b0f7dfaa68aaf387",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 6878,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_05_primeira_entrega.png",
+      "bytes": 617638,
+      "sha256": "77e52fc021a998656af486cc01e6b3cd84a834e22e66a7438c90e627c2084fc0",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 21251,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_06_manejo_cocho.png",
+      "bytes": 609924,
+      "sha256": "3d23291e448051281e0486bc0d54f5982f9ff3c1e625617f77d31ac905507842",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 17075,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf37-780x360/pf37_07_save_recarregado.png",
+      "bytes": 177416,
+      "sha256": "3c47ceea8cad2341832f76ae915172c13915bc325b00e2948a0ac43b9b8402b5",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 5400,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_01_manha_cocho.png",
+      "bytes": 509360,
+      "sha256": "ea8457f35d7cf679a8d22947e625da179fb6caa474d62c945b0464d71886ce01",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 15125,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_02_alimentacao.png",
+      "bytes": 506132,
+      "sha256": "c6f3af324fa80e2c422b85428c38bb7b39ec37dec02b9c271fb70cb0c788b452",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12420,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_03_porta_fechada.png",
+      "bytes": 439765,
+      "sha256": "822f1cfb2d1bf8565e13f66a45d483129af1aa032ac0b162102f1e5b47de8d94",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 28503,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_04_abrigo_noite.png",
+      "bytes": 493795,
+      "sha256": "c37b647f9f05c09cd2e5679cc82e5c48a1b3499951452f9af14ffc3010ed21f4",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 27902,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_05_save_abrigo.png",
+      "bytes": 493682,
+      "sha256": "be505ca88e9ab516db4caf24fa238e682c29a8640b422bff7edc2a5890c8d2b9",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 27886,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-640x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 524991,
+      "sha256": "7ba64e24b4fbf0a1c1d651cc1d2add9494c613472af42199d09a19ee84ff488a",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 15421,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_01_manha_cocho.png",
+      "bytes": 623805,
+      "sha256": "c5b1ae9b95068efe0a36aa93c8cd51848595dfd16629cec315c60b3c2a41eda6",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 17901,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_02_alimentacao.png",
+      "bytes": 618486,
+      "sha256": "ff5790190ac0daa7d014fc1d64bc578ac11f0f5166632143e32920c07ad5707a",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14578,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_03_porta_fechada.png",
+      "bytes": 540989,
+      "sha256": "3ba1137ade584cd1387cdf55c0ccd402ccd5b7c599c969245ec96c535772a57b",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 33034,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_04_abrigo_noite.png",
+      "bytes": 607707,
+      "sha256": "146871e849a661c91ceddf4615529bd1e54ad1317630bc3e249f6d6f74dfc54e",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 32795,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_05_save_abrigo.png",
+      "bytes": 607073,
+      "sha256": "57894a72c688b1508d8f74f9b37ab96373f55c54e75079bb83f3da09a0adefcc",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 32783,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf38-780x360/pf38_06_cocho_apos_sono.png",
+      "bytes": 643284,
+      "sha256": "2d05f5d6e881fb9bff3093a6c3275ba6c2b8fb5621483304007765626436e57f",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 18324,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_10x.png",
+      "bytes": 509145,
+      "sha256": "0c553c703a554f6e9e5f72b00eba62e655f3ef9a586c61eacac69e8de5c19919",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12563,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_1x.png",
+      "bytes": 506650,
+      "sha256": "c3751179bcb94cf8f9be63871edf900d50715ac6cf0921a9364aa9b1371d89d4",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12468,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-640x360/pf39_tempo_60x.png",
+      "bytes": 508847,
+      "sha256": "7752133b1fdb8b9eb551595a62266e694e09e7c8801320d3aca7948919ec7684",
+      "size": [
+        640,
+        360
+      ],
+      "colors": 12573,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_10x.png",
+      "bytes": 621253,
+      "sha256": "477304b4a46e3569c5f3a4548f1efedb31f67f538da1ebbb0d79c115085e9cef",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14720,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_1x.png",
+      "bytes": 619995,
+      "sha256": "1a7fb932fef723ceb6bf9e1464bf4ebba9cc2b85967f12399d8ac077c7d54887",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14672,
+      "decoded": true
+    },
+    {
+      "file": "capturas/pf39-780x360/pf39_tempo_60x.png",
+      "bytes": 621013,
+      "sha256": "9075b7f5ca8cf70841e74a7991314889d1f249eb5e84acb8569b90898b0771c8",
+      "size": [
+        780,
+        360
+      ],
+      "colors": 14733,
+      "decoded": true
+    },
+    {
+      "file": "capturas/raposa_00.png",
+      "bytes": 467586,
+      "sha256": "7a0fcb0f52d23a6358a40b34075c840618254c1609ad97f013d8ad66d79999da",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 68597,
+      "decoded": true
+    },
+    {
+      "file": "capturas/raposa_01.png",
+      "bytes": 469396,
+      "sha256": "c3c122ffc1f3c164e2beaf5e3ab988ff9e023eb203f08261f4ef5618c1afc00c",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 68629,
+      "decoded": true
+    },
+    {
+      "file": "capturas/raposa_02.png",
+      "bytes": 459790,
+      "sha256": "69e42402c8e7bec048196e4b8faa419146efd7e0f96d016ee285c5bbb480f726",
+      "size": [
+        960,
+        540
+      ],
+      "colors": 64143,
+      "decoded": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Registro de decisões
 
-> **Leitura vigente: PF-39, 06/12/2026.** Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Provas e limites em [[checkpoints/CP-2026-12-06-PF39]].
+> **Leitura vigente: PF-39, 06/12/2026.** Estado **VALIDADO_TECNICAMENTE_COM_PENDENCIAS**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Provas e limites em [[checkpoints/CP-2026-12-06-PF39]].
 
 ## Decisões PF-39 | 06/12/2026
 
@@ -11,9 +11,10 @@
 | PF39.4/5 | Rotinas, apresentação e duração das visitas usavam unidades divergentes. Modelo de moradores em ticks de dois minutos com resto; apresentação e visitantes no relógio de jogo; horas de visita convertidas para minutos. | 43/0, incluindo meia-noite e pausa; percurso completo em cena ainda pendente. |
 | PF39.L1/L2 | Testes isolados não encerram a simulação coletiva nem seu custo. Manter gates explícitos de paridade global e desempenho com população completa. | Fronteiras de dia, predação observada/LOD, jogo completo em 60× e S23 abertos. |
 
-<!-- PF39_CI_PENDENTE -->
-Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
-A próxima decisão de aceite técnico depende de CI, capturas, projeto e APK associados ao SHA final. PF-38.L1 foi corrigida nos casos exercitados; o último APK verificado continua PF38. Depois do CI, percurso completo do morador e oclusão. Aprovação humana e IV-21 continuam **Não verificado**. Zero geração ou gasto PixelLab, sem mudanças de preços ou parâmetros nutricionais para obter passe.
+<!-- PF39_CI_FECHADO -->
+CI nativo [47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e diagnóstico gráfico [47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666) **aprovados para `5eb1aa10`**. APK ARM64, projeto editável, hashes, manifesto `userLandscape` (11) e capturas finais foram conferidos. Cena temporal **33/0 por largura**, com três imagens em 640×360 e três em 780×360; manejo PF38 **37/0 por largura**. O [APK PF39](https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10) é a entrega técnica vigente. Evidências, escopos e limites estão no snapshot PF39 e em `qa/m18/pf39/ci-final/`.
+
+**Próxima implementação:** PF39.V1/V2, rótulo do botão na fixture de captura e truncamento visual do relógio na fronteira do minuto; depois, percurso completo dos moradores e oclusão. **PF39.L1** mantém aberta a paridade coletiva nas fronteiras de dia/atividade e predação observada/LOD. **PF39.L2** recebeu uma amostra da cena normal com 11 animais e três moradores: 19,565 ms/quadro em média, durante 120 quadros headless em 60×; população ampliada, renderização e S23 continuam pendentes. Arte humana e IV-21 permanecem **Não verificado**. Zero gasto PixelLab; preservar Campo 20, saves, escala, artes e a branch original do Claude.
 
 > **Leitura histórica: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Requisitos, testes e limites em [[checkpoints/CP-2026-12-06-PF38]].
 

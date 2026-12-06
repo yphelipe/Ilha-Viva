@@ -13,7 +13,7 @@ Testes locais em **Godot 4.6.3**, Linux headless, física fixa de 60 Hz. As cont
 | Regressão de manejo PF38 na produção PF39 | **31/0**, exit 0 | [Log](regressions/continuity/husbandry.log), [relatório](regressions/continuity/pf38_husbandry_scene.json) e [execução](regressions/continuity/husbandry-execution.json). Quatro fases observadas, sete rotas LOD varridas, alimentação, abrigo, sono e save; zero imagens headless. |
 | Regressão de modal e sono | **90/0** e **5/0**, exits 0 | [Modal](regressions/continuity/modal.log), [sono](regressions/continuity/sleep.log) e [resumo com comandos/hashes](regressions/continuity/regression-summary.json). Executados nesta revisão, não reaproveitados da PF38. |
 | Sintaxe dos workflows | Validação estática aprovada | [Registro](workflows/static_validation.json). YAML, Bash e Python incorporados analisados; 13 e 10 gates históricos preservados. Não executa o workflow, exportação ou CI remoto. |
-| Marcha PixelLab | M05_GAIT_OK, zero falhas, relatado no stdout | O agente executor registrou exit 0 na ferramenta, mas não salvou log independente. Não há `gait.log` local nesta pasta; a evidência persistente completa depende do CI. O waiver histórico do cardeal permanece. |
+| Marcha PixelLab | M05_GAIT_OK, zero falhas, relatado no stdout | O agente executor registrou exit 0 na ferramenta, mas não salvou log independente dessa chamada local. O CI final preservou seu próprio `gait.log` no [pacote nativo](ci-final/README.md). O waiver histórico do cardeal permanece. |
 
 ## Igualdade na cena
 
@@ -48,5 +48,5 @@ O negativo deve sair com código 1. Para repetir o baseline animal, usar a fonte
 
 Preservados os diagnósticos das próprias fixtures: [limiar de distância](fixture_diagnostics/threshold.log), [contato da parede](fixture_diagnostics/contact_query.log) e [metadados do relógio](fixture_diagnostics/clock_metadata.log). O mínimo inicial de 80 px não correspondia ao forrageio de 7,21 px/min; foi corrigido antes do baseline oficial. A sonda de recuperação com deslocamento zero reportava tangência numérica de 0,00087 px; o critério passou a medir a parede analítica, exigindo profundidade abaixo de 0,01 px. A pausa compara estado do corpo, excluindo os metadados do multiplicador deliberadamente alterado.
 
-<!-- PF39_CI_PENDENTE -->
-**CI integrado e APK desta revisão ainda pendentes neste registro.** O diagnóstico gráfico está conferido acima. Nenhum teste equivale a aprovação artística, playtest livre ou teste no S23. A comparação entre ritmos isola uma ave; a sonda da cena ativa não compara 1×/10×/60× nem fecha a paridade de predação observada/LOD. Demais pendências históricas permanecem fora deste aceite.
+<!-- PF39_CI_FECHADO -->
+**CI integrado e APK PF39 conferidos para `5eb1aa10`.** [Fechamento nativo](ci-final/README.md), com importação, regressões, projeto, APK, hashes, fontes, manifesto e capturas. O diagnóstico gráfico está conferido acima. Nenhum teste equivale a aprovação artística, playtest livre ou teste no S23. A comparação entre ritmos isola uma ave; a sonda da cena ativa não compara 1×/10×/60× nem fecha a paridade de predação observada/LOD. Demais pendências históricas permanecem fora deste aceite.

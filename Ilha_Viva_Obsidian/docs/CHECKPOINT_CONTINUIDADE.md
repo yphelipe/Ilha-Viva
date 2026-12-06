@@ -7,7 +7,7 @@ status: ativo
 
 ## Vigência PF-39 | 06/12/2026
 
-**IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF39; fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base publicada `23f6ac57`. [[checkpoints/CP-2026-12-06-PF39]] concentra a reprodução, decisões, provas e limites. O fechamento PF38 foi publicado em `afe805ff1dd276d0aa99b6a020d2a1ae21df8db8`, com a mesma árvore do commit local `ffc217577634f8d8e10e4f80cee179163c088c2e`. O último APK tecnicamente verificado continua sendo o PF38.
+**VALIDADO_TECNICAMENTE_COM_PENDENCIAS.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e M18-PF39; fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base publicada `23f6ac57`. [[checkpoints/CP-2026-12-06-PF39]] concentra a reprodução, decisões, provas e limites. O fechamento PF38 foi publicado em `afe805ff1dd276d0aa99b6a020d2a1ae21df8db8`, com a mesma árvore do commit local `ffc217577634f8d8e10e4f80cee179163c088c2e`. O APK PF39 da fonte `5eb1aa10` está tecnicamente verificado.
 
 PF39 corrige a discrepância entre relógio acelerado e corpos/animações em tempo real. O helper temporal alimenta subpassos de 1/60 de minuto, preserva o restante fracionário e mantém consumo ligado ao tempo efetivo. O modelo dos moradores usa ticks de dois minutos, incluindo meia-noite e fração restante. **PF-38.L1 está corrigida nos casos exercitados.**
 
@@ -16,14 +16,13 @@ PF39 corrige a discrepância entre relógio acelerado e corpos/animações em te
 | Animais | 47/0 em pistas dirigidas; negativo controlado 47/22; reprodução da base 10/4. |
 | NPCs e visitantes | 43/0 final; baseline inicial 29/25 com menos verificações. |
 | Ave comprada em cena | 30/0, 16 minutos em cada ritmo; primeiro dia 23/0; zero imagens locais. |
-| Regressões desta fonte | Manejo PF38 31/0, modal 90/0, sono 5/0 e smoke `M04_SMOKE_OK`. Gait `M05_GAIT_OK` observado somente no stdout, sem log independente. |
-| Workflows | Validação estática de dois YAMLs, 29 blocos Bash e cinco Python, zero falhas; execução remota ainda pendente. |
+| Regressões desta fonte | Manejo PF38 31/0, modal 90/0, sono 5/0 e smoke `M04_SMOKE_OK`. Gait `M05_GAIT_OK` observado no stdout local; log independente final preservado pelo CI. |
+| Workflows | Validação estática de dois YAMLs, 29 blocos Bash e cinco Python, zero falhas; execução remota aprovada no CI nativo. |
 
-<!-- PF39_CI_PENDENTE -->
-Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
-Próxima ação: executar/conferir CI da fonte publicada, capturas nas duas larguras, projeto, APK e hashes. A cena mantém herói/câmera dirigidos e outras espécies pausadas. Reservas C variam até aproximadamente 2,74e-8 kg, dentro do gate de 1e-7; não há igualdade binária integral. A medida de 2,401 ms/quadro em 60× vale apenas para esse trecho com uma ave em Linux headless.
+<!-- PF39_CI_FECHADO -->
+CI nativo [47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e diagnóstico gráfico [47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666) **aprovados para `5eb1aa10`**. APK ARM64, projeto editável, hashes, manifesto `userLandscape` (11) e capturas finais foram conferidos. Cena temporal **33/0 por largura**, com três imagens em 640×360 e três em 780×360; manejo PF38 **37/0 por largura**. O [APK PF39](https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10) é a entrega técnica vigente. Evidências, escopos e limites estão no snapshot PF39 e em `qa/m18/pf39/ci-final/`.
 
-**PF39.L1** continua aberta para paridade coletiva, fronteiras de dia/atividade e predação observada versus LOD. **PF39.L2** cobre custo do jogo completo em 60× e S23. Depois do CI, seguir pelo percurso completo do morador e pela oclusão. Revisão humana, arte e IV-21 continuam **Não verificado**, sem aumento de notas. Zero gasto PixelLab; preservar históricos, Campo 20, escala, saves e trabalho do Claude.
+**Próxima implementação:** PF39.V1/V2, rótulo do botão na fixture de captura e truncamento visual do relógio na fronteira do minuto; depois, percurso completo dos moradores e oclusão. **PF39.L1** mantém aberta a paridade coletiva nas fronteiras de dia/atividade e predação observada/LOD. **PF39.L2** recebeu uma amostra da cena normal com 11 animais e três moradores: 19,565 ms/quadro em média, durante 120 quadros headless em 60×; população ampliada, renderização e S23 continuam pendentes. Arte humana e IV-21 permanecem **Não verificado**. Zero gasto PixelLab; preservar Campo 20, saves, escala, artes e a branch original do Claude.
 
 ## Retomada histórica PF-38 | 06/12/2026
 

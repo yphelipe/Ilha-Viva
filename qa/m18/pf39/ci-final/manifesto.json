@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "source_tree": "b6b3995e70f807c6c30b6c1da7cfcf47160e6b7b",
+  "ci_run_id": 47613971682,
+  "ci_job_id": 145969765010,
+  "ci_run_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682",
+  "ci_status": "completed",
+  "ci_conclusion": "success",
+  "ci_run_started_at": "2026-12-06T05:37:27Z",
+  "ci_run_last_updated_at": "2026-12-06T06:00:46Z",
+  "engine_log_header": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+  "release_id": 470942648,
+  "release_url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10",
+  "apk": {
+    "asset_id": 839707120,
+    "name": "Ilha_Viva_M05.apk",
+    "bytes": 76086494,
+    "sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+    "api_bytes_and_digest_match": true
+  },
+  "editable_project": {
+    "asset_id": 839704206,
+    "name": "Ilha_Viva_Godot_M05.zip",
+    "bytes": 24175774,
+    "sha256": "1b54e768074f7bfd0ab7fc63a056a84d02ca851925360cfb9fb6247a5f65642f",
+    "api_bytes_and_digest_match": true
+  },
+  "source_files_compared": 438,
+  "source_missing": 0,
+  "source_mismatches": 0,
+  "png_catalogued": 56,
+  "temporal_png_catalogued": 6,
+  "png_copies_retained": 2,
+  "distributed_logs_checked": 37,
+  "distributed_root_logs": 31,
+  "distributed_video_logs": 6,
+  "invalid_log_lines": 0,
+  "vsync_warning_lines": 15,
+  "new_gates": {
+    "world_time": {
+      "checks": 47,
+      "failures": 0,
+      "marker": "PF39_WORLD_TIME_OK"
+    },
+    "npc_time": {
+      "checks": 43,
+      "failures": 0,
+      "marker": "PF39_NPC_TIME_OK"
+    },
+    "scene_640x360": {
+      "checks": 33,
+      "failures": 0,
+      "cases": 3,
+      "images": 3,
+      "marker": "PF39_WORLD_TIME_SCENE_OK"
+    },
+    "scene_780x360": {
+      "checks": 33,
+      "failures": 0,
+      "cases": 3,
+      "images": 3,
+      "marker": "PF39_WORLD_TIME_SCENE_OK"
+    }
+  },
+  "temporal_observations": {
+    "game_minutes": 16,
+    "walked_px_each_rate": 44.0510342121124,
+    "consumed_kg_C_each_rate": 0.00197666666667962,
+    "missing_frames": 0,
+    "reserve_C_max_difference_kg": 2.743253419562608e-08,
+    "reserve_C_gate_kg": 1e-07,
+    "fixed_fps": 60,
+    "rates": [
+      1,
+      10,
+      60
+    ]
+  },
+  "apk_manifest": {
+    "byte_identical_pf36_pf38": true,
+    "orientation": "userLandscape",
+    "orientation_value": 11,
+    "native_abis": [
+      "arm64-v8a"
+    ],
+    "json_files_valid": 20,
+    "required_scripts_present": 8
+  },
+  "visual_limitations": [
+    "PF39.V1/V2: stale 1x button label in the fixture and minute-boundary truncation showing 06:15 vs 06:16."
+  ],
+  "full_job_log_downloaded": false,
+  "occlusion_log_distributed": false,
+  "physical_s23_tested": false,
+  "human_art_approval": false,
+  "pixellab_spend": 0,
+  "limits": [
+    "Linux CI, not phone FPS or physical installation.",
+    "Exact movement/intake in the isolated scene does not establish collective bitwise parity across day transitions, activity, predation or LOD.",
+    "37 distributed logs are verified; omitted logs are outside this audit.",
+    "Historical cardinal gait waiver remains explicit.",
+    "Debug-signature update compatibility was not tested."
+  ],
+  "evidence_budget_bytes": 2000000,
+  "evidence_inventory": "evidence-files.json"
+}

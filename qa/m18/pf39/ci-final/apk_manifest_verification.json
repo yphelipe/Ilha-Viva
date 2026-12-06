@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "ci_run_id": 47613971682,
+  "job_id": 145969765010,
+  "apk_file": "Ilha_Viva_M05.apk",
+  "apk_bytes": 76086494,
+  "apk_sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+  "release_url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-5eb1aa10",
+  "release_asset_id": 839707120,
+  "artifact_id": 15973312062,
+  "release_asset_bytes_and_sha256_match": true,
+  "apk_crc_valid": true,
+  "apk_zip_entries": 19157,
+  "method": "Extracted AndroidManifest.xml directly from the downloaded PF39 APK and compared all bytes with both the downloaded PF38 APK manifest and the PF36 binary manifest previously parsed independently. Rechecked the 20 attribute bytes at the recorded offset. No new local AXML parser or aapt/apksigner execution. The immutable CI export step runs aapt2 and apksigner and is confirmed successful by job metadata.",
+  "previous_manifest_verification": "../../pf38/ci-final/apk_manifest_verification.json",
+  "baseline_manifest_verification": "../../pf36/apk_manifest_verification.json",
+  "manifest_bytes": 7728,
+  "manifest_sha256": "7d945be8eb8161246231d0c62e7e038cb9a2680f0e066e91c3ed72ea38f0f64c",
+  "manifest_byte_identical_to_pf36": true,
+  "manifest_byte_identical_to_pf38": true,
+  "activity": "com.godot.game.GodotApp",
+  "attribute": "android:screenOrientation",
+  "namespace": "http://schemas.android.com/apk/res/android",
+  "resource_id": "0x0101001e",
+  "value_type": "0x10",
+  "value": 11,
+  "meaning": "userLandscape",
+  "attribute_offset": 5432,
+  "attribute_bytes_hex": "480000000d000000ffffffff080000100b000000",
+  "native_abis": [
+    "arm64-v8a"
+  ],
+  "json_files": [
+    "assets/data/animal_approved.json",
+    "assets/data/animal_pixellab.json",
+    "assets/data/animal_rig.json",
+    "assets/data/aquatic_fixture.json",
+    "assets/data/art_promoted.json",
+    "assets/data/campo20_initial_state.json",
+    "assets/data/fauna_m15/deer/atlas.json",
+    "assets/data/fauna_m15/raccoon/atlas.json",
+    "assets/data/fauna_m15/turkey/atlas.json",
+    "assets/data/field.json",
+    "assets/data/flora_species.json",
+    "assets/data/hero_anim.json",
+    "assets/data/hero_bases.json",
+    "assets/data/hero_layers.json",
+    "assets/data/hero_pixellab.json",
+    "assets/data/interior_layout.json",
+    "assets/data/m04_fixture.json",
+    "assets/data/moradores_corpos.json",
+    "assets/data/tree_art.json",
+    "assets/data/world_art.json"
+  ],
+  "json_count": 20,
+  "all_json_valid": true,
+  "required_exported_scripts": [
+    {
+      "path": "assets/scripts/animal.gdc",
+      "bytes": 24624,
+      "sha256": "3fb98a5720453d080c9adc03d4ecdd3bea309a373e958736b0ed2e85a3599a43"
+    },
+    {
+      "path": "assets/scripts/animal_route.gdc",
+      "bytes": 6061,
+      "sha256": "7f83e490a3617bb22474fed809f5715f9ec00ef198f7d303eb6ac8201b783b66"
+    },
+    {
+      "path": "assets/scripts/vale.gdc",
+      "bytes": 114106,
+      "sha256": "220401e2a4d5c18acf41338c85c4caaa4acf457320b51e781afe2f5f33a67a85"
+    },
+    {
+      "path": "assets/scripts/npc.gdc",
+      "bytes": 6447,
+      "sha256": "aa4b2bbb52743701f153e62ffe4e68d3b6e37397eff89bd4e08b723b02038ddc"
+    },
+    {
+      "path": "assets/scripts/visitante.gdc",
+      "bytes": 4408,
+      "sha256": "094820457cc11587ca4afa659d142ade64ebf0f4ef509124d96897d5c50e82e2"
+    },
+    {
+      "path": "assets/scripts/sim/world_time.gdc",
+      "bytes": 358,
+      "sha256": "43ce285e050980fd8d97dd8bea87dec55508683e74a3e15bd372a188e66e0e8b"
+    },
+    {
+      "path": "assets/scripts/sim/world_sim.gdc",
+      "bytes": 16688,
+      "sha256": "c24c57b1e645b77dfa88a85c18a2ed9d8d5ec229d9be2c17a46f12b2b83026da"
+    },
+    {
+      "path": "assets/scripts/sim/poultry_care.gdc",
+      "bytes": 7552,
+      "sha256": "7b87dd37070a9124e373b2a24a36ab536873ca35130e40e4e79a3b4a2595ce3d"
+    }
+  ],
+  "ci_landscape_gate": "success",
+  "ci_apksigner_verify_step": "success",
+  "local_apksigner_executed": false,
+  "physical_install_tested": false,
+  "signature_update_compatibility_claimed": false,
+  "limits": [
+    "Identical binary manifest establishes configuration of the exported APK, not installation or behavior on a physical phone.",
+    "Exported GDScript bytecode presence and hashes are recorded; these are not equality with textual source hashes.",
+    "Debug signature compatibility with an earlier installed APK was not tested."
+  ]
+}
