@@ -1,0 +1,1711 @@
+{
+  "schema": "pf37-integrated-project-inspection/v1",
+  "recorded_at_utc": "2026-12-06T02:07:32.354896+00:00",
+  "source": {
+    "repository": "yphelipe/Ilha-Viva",
+    "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719"
+  },
+  "workflow": {
+    "run_id": 47594384495,
+    "job_id": 145907845866,
+    "url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47594384495",
+    "status": "completed",
+    "conclusion": "success",
+    "status_observed_via_github_api": true,
+    "api_updated_at_utc": "2026-12-06T02:03:02Z"
+  },
+  "project_artifact": {
+    "id": 15964977168,
+    "name": "Ilha-Viva-Godot-M05-projeto",
+    "bytes": 46832063,
+    "sha256": "5a8c8c03e559d85ec29bcb00ed13b137ef42560364608be1ced0e05c5077ac86",
+    "size_and_digest_match_api": true,
+    "created_at_utc": "2026-12-06T02:01:42Z",
+    "extracted_files": 76,
+    "local_extract_root": "/workspace/scratch/7630c5cc7a67/qa-pf37/integrated-3ff8d3c"
+  },
+  "inner_project_zip": {
+    "path": "Ilha_Viva_Godot_M05.zip",
+    "bytes": 24127760,
+    "sha256": "2dc02d9ef27f654b078bbba2d7b6635b87a6f2e342af3751eeeb27d8f4f2cd5a"
+  },
+  "source_continuity": {
+    "comparison_manifest": "diagnostic-3ff8d3c/imports-and-source.json",
+    "comparison_manifest_sha256": "a6bbdf99196688a9d4ed87581e4f7cbda3f9822f0aae25a27ebea667ea5a7534",
+    "matched_source_files": 120,
+    "all_match": true,
+    "files": [
+      {
+        "path": "godot/project.godot",
+        "sha256": "2381646455ecf61fd0f54595f9fc5ced9e743a4dcceb34c03759ccd474684d31"
+      },
+      {
+        "path": "godot/scripts/agua_viva.gd",
+        "sha256": "c8db8e509fcb0692a6416eecc8a168b4556542ddb5b2c6e3d35a6023ad6043c6"
+      },
+      {
+        "path": "godot/scripts/ambiente_vivo.gd",
+        "sha256": "d37227a1aa85eeeda823f053b8bdf0dd8e8a7c0a53b2e1d6c6b76c44feb7caec"
+      },
+      {
+        "path": "godot/scripts/animal.gd",
+        "sha256": "3ebb688b5c3cbdfe1582d89ea254857aa928438c33c592af824aaebb67270687"
+      },
+      {
+        "path": "godot/scripts/aquatic.gd",
+        "sha256": "fb1f313b0fa7ba88eb9c90b5d5a3e26a58fec20e0a3c2a571a7f78887c5b307f"
+      },
+      {
+        "path": "godot/scripts/audio_manager.gd",
+        "sha256": "ca15625b425520eb2a52b38683fd0a8e49e59dd9e8660098be1aade21d912ba0"
+      },
+      {
+        "path": "godot/scripts/campaign_menu.gd",
+        "sha256": "1228ec0b25a1d4d12a2d8aad6314cb1c1d6a00646347c58708bc3e27dc9b4935"
+      },
+      {
+        "path": "godot/scripts/campaign_scene.gd",
+        "sha256": "265881cd00f5e593836d7d57ba32bed4f350a435c96023b90d1b88758a14be02"
+      },
+      {
+        "path": "godot/scripts/cutscene_runner.gd",
+        "sha256": "abb0b2f1bbecc73434e8d5545e245e68884f9569f5ba6448f60eb70c35f34884"
+      },
+      {
+        "path": "godot/scripts/estacoes.gd",
+        "sha256": "0e7f66725f07e8c806dda7b825569c7af7dcb6957905b078e34bfcf5dc7237be"
+      },
+      {
+        "path": "godot/scripts/field_capture.gd",
+        "sha256": "42682ea2e2bbde85fbba2a7a4b248398d2209b3b6a703f033218c953fb73f2f0"
+      },
+      {
+        "path": "godot/scripts/npc.gd",
+        "sha256": "e5a85e276bf15f348259b6805ea499ff9291156f070c44f108d1213599a56790"
+      },
+      {
+        "path": "godot/scripts/player.gd",
+        "sha256": "536003ea2f2c981afd3393098ffa326d8f417234d3f94dd7b8048b349b4ac16c"
+      },
+      {
+        "path": "godot/scripts/prefs.gd",
+        "sha256": "52677171fe38dbd7efe70dcfe54be053338676a61cf79aae33c36ffd1d531653"
+      },
+      {
+        "path": "godot/scripts/qa_antes_depois.gd",
+        "sha256": "660701d283dda07b7b2d57d3830e00685d61d221367d2082801ce792ddda91ba"
+      },
+      {
+        "path": "godot/scripts/qa_colisoes.gd",
+        "sha256": "3aef64548577e83ae19f346d377170bbd30d7087ac94b8722215415487c25f7f"
+      },
+      {
+        "path": "godot/scripts/qa_first_day.gd",
+        "sha256": "7de61e2191e38a105677b9e339aa482cca0c04e96f33e73555c2ebd557c4f5fe"
+      },
+      {
+        "path": "godot/scripts/qa_oclusao.gd",
+        "sha256": "de3cade0927248a7b9b1304ce2b0d736a79fe9cae9907e3f01f01965b855c262"
+      },
+      {
+        "path": "godot/scripts/qa_pedidos.gd",
+        "sha256": "085530c80cf85514318e4a21a59696e380fb71fbfe6b7be1a830cc7572dc4436"
+      },
+      {
+        "path": "godot/scripts/qa_terreno.gd",
+        "sha256": "333c723b1a9936a8b911489e3d6811df02116d9cce1412263840c6081effcbcd"
+      },
+      {
+        "path": "godot/scripts/sim/agent_ai.gd",
+        "sha256": "a36edd3e49a104a4f557641d222a0bed8634bf3da3d2674bc7310ef7d8ed9e15"
+      },
+      {
+        "path": "godot/scripts/sim/agua_hero.gd",
+        "sha256": "bb58035b140af3bb1ffc17d6fd6d9655d8d1e90cf2c08100008da7e50ae3da1b"
+      },
+      {
+        "path": "godot/scripts/sim/appearance.gd",
+        "sha256": "1b4712003029b347d6d989ca12dfa16f178e72e2b7c30c56f7b19c56459d90e1"
+      },
+      {
+        "path": "godot/scripts/sim/atlas.gd",
+        "sha256": "3a98c7a860e804f0c0da1aa91dd935dd45b37108379af6116377e0448810f440"
+      },
+      {
+        "path": "godot/scripts/sim/campaign.gd",
+        "sha256": "396b3635b1cd92ea5f3ba7817f291785424c46479db81d4e1f5aa552ddd9ffa4"
+      },
+      {
+        "path": "godot/scripts/sim/catalogo.gd",
+        "sha256": "6ad7230b5dca9503e2ec527b32568789c0f7bd39ac1534eadd58f49a1fb2a765"
+      },
+      {
+        "path": "godot/scripts/sim/climate.gd",
+        "sha256": "4c3753b2d355e4d933d45e32f3ba862b991260a8343fae0e70aa04450af03793"
+      },
+      {
+        "path": "godot/scripts/sim/cutscenes.gd",
+        "sha256": "a33a2fbbfac1e8ca5311a710a000d82bcedc081872439b7b37b2dd7d84c28b6e"
+      },
+      {
+        "path": "godot/scripts/sim/ecology.gd",
+        "sha256": "c3d2713b8f354a602a77ee61a6e8c1544fd5c034ea743b08ade43ac85078ddcc"
+      },
+      {
+        "path": "godot/scripts/sim/encomendas.gd",
+        "sha256": "1ea46154f84ca9980d396f88139be8bc80cac12e59be173b7476cb7198f6a37e"
+      },
+      {
+        "path": "godot/scripts/sim/estados_visuais.gd",
+        "sha256": "b4ebcfdb3218e9151aa70bd9230b1ecf8d2cb882dca6d9e3bdca553cb4657d0f"
+      },
+      {
+        "path": "godot/scripts/sim/farm.gd",
+        "sha256": "1629dc79ad36ed2b5dba3f37cb10ccd07276f70cc3dfd4cd1bc8376a6d25f790"
+      },
+      {
+        "path": "godot/scripts/sim/fauna_eco.gd",
+        "sha256": "b41bea1cef8690e5940e29ed7f7fd0bff4a1b9f6bc7a986612332d4f8345e357"
+      },
+      {
+        "path": "godot/scripts/sim/fauna_regional.gd",
+        "sha256": "f7721636a8a95b6ecfd3a61a20634fb96c3bdd8a4dc3d4ca6d2950076e009a42"
+      },
+      {
+        "path": "godot/scripts/sim/gelo.gd",
+        "sha256": "b147fa208f79bd18f53eb4387b095c4821050ee7f87e9b2e095cda6cb0c70fd6"
+      },
+      {
+        "path": "godot/scripts/sim/land.gd",
+        "sha256": "949c1f4a8de391f56367b5ebd4bb9e3373d58b796d8d086cf6e4c4c884499562"
+      },
+      {
+        "path": "godot/scripts/sim/layout_m15.gd",
+        "sha256": "4cf5e686c03b2965120bfdeb247a37665d5f2306d1d55be5740682947eb36f62"
+      },
+      {
+        "path": "godot/scripts/sim/moradores.gd",
+        "sha256": "b7baa319d3aecd045f7134fad22b14d76a37924ffe21ade1c6537719649ef232"
+      },
+      {
+        "path": "godot/scripts/sim/movimento.gd",
+        "sha256": "640921af10f53ab6c051830337f091e7b3bb4a43df29f2804661b4d9743c5065"
+      },
+      {
+        "path": "godot/scripts/sim/oclusao_fade.gd",
+        "sha256": "8bb4cfdaddc207082c2416a16870b3aecbd95142cdfae38f66cd7db670fee477"
+      },
+      {
+        "path": "godot/scripts/sim/oportunidades.gd",
+        "sha256": "ecac8fa67729f32226144863bdd297a6297bbac6fcc647296e8c5f1c97be6dcf"
+      },
+      {
+        "path": "godot/scripts/sim/predio_geom.gd",
+        "sha256": "47cbfa15afc05cd9ef3f28ed2cbd52cb2b2e8fbc7a31335b86cb86a9030e9f84"
+      },
+      {
+        "path": "godot/scripts/sim/previsao.gd",
+        "sha256": "b9a9f4a9eb6b83a0ad6910d9f91ab87bbf1fbb298c0e248d914961b3c5d76bd3"
+      },
+      {
+        "path": "godot/scripts/sim/progress.gd",
+        "sha256": "6e4f92c5bfac5f0bcec8c8fdbe36097e7ed3ca516bf50ab31794ab1deb077581"
+      },
+      {
+        "path": "godot/scripts/sim/reimplantacao.gd",
+        "sha256": "1cb7bfcd77bcf4dd0e42c57fa2d503793515431cce77dfd71788226fa965e5ad"
+      },
+      {
+        "path": "godot/scripts/sim/rig_db.gd",
+        "sha256": "df1c77955ed33773a108c5d7c82bba28191cf84130d2a391a95d941b49c0582e"
+      },
+      {
+        "path": "godot/scripts/sim/save_store.gd",
+        "sha256": "5c3ae75bb15541a98eff7b93de59db764dee9b8158e907702e2054336b249d3a"
+      },
+      {
+        "path": "godot/scripts/sim/social.gd",
+        "sha256": "61db275a49ca4a3119d6e8ec972489e27b6706c50d3e30de5f33cad42ccf6cd5"
+      },
+      {
+        "path": "godot/scripts/sim/solo_vivo.gd",
+        "sha256": "f2c70382eb801370eff5dc5469d92b7ee0e776ce9b70b73512570c773ca1690a"
+      },
+      {
+        "path": "godot/scripts/sim/vento.gd",
+        "sha256": "32308b0b6c7cd1e694f8d29f75c507c090132ee02f184a0511b8ed041d5ed61a"
+      },
+      {
+        "path": "godot/scripts/sim/world_sim.gd",
+        "sha256": "7f855bd1ced1cec10652c9b4f893d3dbb34f42d255c3579da4b27c3fa0b7fd6e"
+      },
+      {
+        "path": "godot/scripts/smoke_m04.gd",
+        "sha256": "e398131f70bb2deeef645cb27cfdf7d6e88bd2a4f25dd4828b6c4e75b1a3dcbc"
+      },
+      {
+        "path": "godot/scripts/smoke_m06.gd",
+        "sha256": "06e3701f9b0874980686d8f896b770b7aec6ffbf5b52d850f8d0251f82130303"
+      },
+      {
+        "path": "godot/scripts/stage.gd",
+        "sha256": "1ce36b898b79bc207d2855f7f459123252119dd88f62b1fd263726fcafffc6e5"
+      },
+      {
+        "path": "godot/scripts/tests/ablation.gd",
+        "sha256": "a07e75e7aac942a9e3af171aa1acd76e0ec3a9fd993c1f3af31962ff4e9b816b"
+      },
+      {
+        "path": "godot/scripts/tests/acoes_tests.gd",
+        "sha256": "cc6eedd6c62c3d478cad34e07f6057bfac2b667a514ee587e94226add558d557"
+      },
+      {
+        "path": "godot/scripts/tests/agua_tests.gd",
+        "sha256": "9c55b12ce2c9be0016717864a625db3c3efcb84d24b5338f17d1014875a1a8cb"
+      },
+      {
+        "path": "godot/scripts/tests/ambiente_tests.gd",
+        "sha256": "94fe0d4a030c2fa50662dff231239ecdb8191bfd15d86d64461fb8cfce8968cf"
+      },
+      {
+        "path": "godot/scripts/tests/animal_icon_tests.gd",
+        "sha256": "4f3ba03f79a06a39ad95371648442f8ebda65843559566aa1d9e99a846f9e4d7"
+      },
+      {
+        "path": "godot/scripts/tests/appearance_tests.gd",
+        "sha256": "dd18bf40e85ccb131b586a6c3a92955c9df943fa9641cf4bb04b41368729ceeb"
+      },
+      {
+        "path": "godot/scripts/tests/atlas_tests.gd",
+        "sha256": "3f514cf3abb4c7f4945d24ee0616872f3d4543395684748f144bc580b1d03cd3"
+      },
+      {
+        "path": "godot/scripts/tests/audio_cleanup_tests.gd",
+        "sha256": "e03b0706025732189131e1b9cb2bd8be060e78fd3bb21eeb1bfd787cf59c8bf4"
+      },
+      {
+        "path": "godot/scripts/tests/audio_tests.gd",
+        "sha256": "a98335ef032dfcfaf582a3e37716d53d4d51943a46a35df66af62a36efb6720c"
+      },
+      {
+        "path": "godot/scripts/tests/campaign_tests.gd",
+        "sha256": "abcab969f98e98a6cd76d61c06f4b12ded2dbf2cf3a62e877e5f3538434007e4"
+      },
+      {
+        "path": "godot/scripts/tests/chocar_tests.gd",
+        "sha256": "3e3bc039b5f6a21bf87c760b2d17336b880172e1edb6695a89b096cbdd496b88"
+      },
+      {
+        "path": "godot/scripts/tests/corpos_consistencia_tests.gd",
+        "sha256": "ad65a4bb14c74e37c5c8c9fd5e7f25e178af3eb5589a395b86b0ead82d4e6f97"
+      },
+      {
+        "path": "godot/scripts/tests/customizacao_matriz_tests.gd",
+        "sha256": "e11448c31320c5d5cf97b812c6a69b0e222effa152891bbede34198944d6f95d"
+      },
+      {
+        "path": "godot/scripts/tests/cutscene_tests.gd",
+        "sha256": "021e6dcb25da185768aa9ca99b4d62ac0c3cab3fc99cb97a0d1b01df17fe5a6d"
+      },
+      {
+        "path": "godot/scripts/tests/encomendas_tests.gd",
+        "sha256": "db013de4c34347203fcfdf94af0ff601a6aac7a275a7de4586baeaeb5b0e7f58"
+      },
+      {
+        "path": "godot/scripts/tests/escala_ativos_tests.gd",
+        "sha256": "f45432e111771c44c296e5a38707fcc750887e94df75cac1f9dcf49d8d092203"
+      },
+      {
+        "path": "godot/scripts/tests/escala_tests.gd",
+        "sha256": "d9cc684dbbb2ee7bed6949254c26a47fb275c1fc0efe129e736856a125ba7484"
+      },
+      {
+        "path": "godot/scripts/tests/estacoes_tests.gd",
+        "sha256": "1f862a54e028527ff8e231a32b5fcd99552a87d2bd9cb354de0a94b3b3813151"
+      },
+      {
+        "path": "godot/scripts/tests/estados_tests.gd",
+        "sha256": "99b1a302847ec7d805be94f95a96007a12b1958c29e32ffe559dffee363ac395"
+      },
+      {
+        "path": "godot/scripts/tests/fauna_regional_tests.gd",
+        "sha256": "c2ed4231bee1212b7bf29eccf71816fc946eb1962215f1bd452334ca7f77f59d"
+      },
+      {
+        "path": "godot/scripts/tests/feira_tests.gd",
+        "sha256": "8fc335c492d9d656bc6ad91a7d02259ad4b45ec5683d031e0e0098c41dafb9b5"
+      },
+      {
+        "path": "godot/scripts/tests/first_day_tests.gd",
+        "sha256": "3ade241d630aeb83f7380899a6e792df53cfad853f59ae53b61ccd48a40b421b"
+      },
+      {
+        "path": "godot/scripts/tests/flicker_compare.gd",
+        "sha256": "c8b65b0631c02674c8d4ef6b10cdd02f3e65611238549080d91403045d8d2423"
+      },
+      {
+        "path": "godot/scripts/tests/fogo_tests.gd",
+        "sha256": "079664c7a4195a364a2f6bda23c828299d60c6fe1754266cde18e82a0cd33127"
+      },
+      {
+        "path": "godot/scripts/tests/gait_tests.gd",
+        "sha256": "a4753e289c5fa89e808c3d06b5e0193cc3c36ed9618d4807aa97df0c3bd5e4d3"
+      },
+      {
+        "path": "godot/scripts/tests/gelo_tests.gd",
+        "sha256": "7610e88918b7881aa6bd97bff81e7df5a1d6391ae16c318ca9f47e725c7adb02"
+      },
+      {
+        "path": "godot/scripts/tests/hero_tests.gd",
+        "sha256": "ff5add91236589eef2d718f1e993965aa0857c36ec41980ac8bc5c5164c379b2"
+      },
+      {
+        "path": "godot/scripts/tests/historia_tests.gd",
+        "sha256": "12b338b61969898934fd9cb8dafa903452b73cec37ba30ac9e20bed7343c916f"
+      },
+      {
+        "path": "godot/scripts/tests/ia_tests.gd",
+        "sha256": "6c257734b7c9534052a2812b021c4815257db29428e7e1544ddd53c8db2fe200"
+      },
+      {
+        "path": "godot/scripts/tests/interiores_povoado_tests.gd",
+        "sha256": "bfb8cdac96ad96da92f82c583c4ef592ce436a8b76228f223d6f30e3e71e2c80"
+      },
+      {
+        "path": "godot/scripts/tests/layout_tests.gd",
+        "sha256": "6d6f1c25f8755bbf152d73b9e92a52a7d1b52ad33109ed36ffee4255180f30e4"
+      },
+      {
+        "path": "godot/scripts/tests/legacy_animal_m03.gd",
+        "sha256": "f419e45eb09f3c9e8f96e9a38ada5b4a2003a2a7cf1cfbf519355cc91ac7c799"
+      },
+      {
+        "path": "godot/scripts/tests/longa_tests.gd",
+        "sha256": "c0c48a26886dbf26abf15df396fb4b91025cd2dfcea632add793be1ac5bb07a1"
+      },
+      {
+        "path": "godot/scripts/tests/melhorias_tests.gd",
+        "sha256": "fb064aa29931c1c8de89e262d72a90faa3b8c95cc71056c0a16b435e3335eabd"
+      },
+      {
+        "path": "godot/scripts/tests/modal_ui_tests.gd",
+        "sha256": "622642bb1e2bceb294e0722c7fe16eeec59c6690f1fa239487d386d69ccac43a"
+      },
+      {
+        "path": "godot/scripts/tests/mundo_vivo_tests.gd",
+        "sha256": "90bdfbce472ae9cd689759af84fe6b06be935ba036ddbc0f9b47e9f3effdfc41"
+      },
+      {
+        "path": "godot/scripts/tests/oclusao_tests.gd",
+        "sha256": "bc5973cb334767cd0d765b61802c846d3a357e8f401bf6c342da7a7d511615bb"
+      },
+      {
+        "path": "godot/scripts/tests/oportunidades2_tests.gd",
+        "sha256": "37c55e6131883e7ae1983d459ada01fa41deec7bb2010b9f43a7e63486794017"
+      },
+      {
+        "path": "godot/scripts/tests/oportunidades_tests.gd",
+        "sha256": "794c381937313579d36de0ab0c19e38812530b115c27b022de1afe4c9ee9cac2"
+      },
+      {
+        "path": "godot/scripts/tests/pecuaria_tests.gd",
+        "sha256": "51615199fd5f5a0b7c483e552a1d9f0f682779d21ee7e972cc99a64ab0565ded"
+      },
+      {
+        "path": "godot/scripts/tests/pedidos_tests.gd",
+        "sha256": "a731696a7f5a19b1ac07ddad4a4f392b286a3393902a733b0b41dbf21c03b9d8"
+      },
+      {
+        "path": "godot/scripts/tests/pedidos_ui_tests.gd",
+        "sha256": "ead9a64af0195c731936ec96e383dc59beb9734119fb7411b1fa1fd8ed28a25d"
+      },
+      {
+        "path": "godot/scripts/tests/pesca_tests.gd",
+        "sha256": "52cfeaa1b8f204928e00bb8694ba9f210f29279a7c6b77a23d3d5689466a5383"
+      },
+      {
+        "path": "godot/scripts/tests/povoado_tests.gd",
+        "sha256": "9d7b203ae19f5246a1a2f37810bb2e610fe635e570a796edc3c6cabb77aa23eb"
+      },
+      {
+        "path": "godot/scripts/tests/prefs_tests.gd",
+        "sha256": "5904da9803bc10724a5adea01f8d03a9e65b7a8144da48aa97122cbf950de411"
+      },
+      {
+        "path": "godot/scripts/tests/previsao_tests.gd",
+        "sha256": "d3248e33e5264e0216567799b0fc574d11f97e6db8a1ba97f37dc32e2b9354ea"
+      },
+      {
+        "path": "godot/scripts/tests/progress_tests.gd",
+        "sha256": "f7029cccaab5f78fc35a2d8d62a2d0323c2a6ddf63474c83e3532c2cc14ff3a3"
+      },
+      {
+        "path": "godot/scripts/tests/reimplantacao_tests.gd",
+        "sha256": "8831f26a5695e4f41a988749b57044256639c54a07acc378571ffec7dad6fa0e"
+      },
+      {
+        "path": "godot/scripts/tests/run_tests.gd",
+        "sha256": "944151cb60a1e7ec9b319309b4247be7418fdec85015d434e54e96f3d0054542"
+      },
+      {
+        "path": "godot/scripts/tests/scenarios.gd",
+        "sha256": "f9a9a3b99aa63456e8b843cc0b00c04852ba961750109c124fa49f214b7e9743"
+      },
+      {
+        "path": "godot/scripts/tests/servicos_tests.gd",
+        "sha256": "0e643e1d936e281c989c7ce80d1c1e59ed8ba68e4760fff59d0a8d9aa30b62d0"
+      },
+      {
+        "path": "godot/scripts/tests/sleep_scene_tests.gd",
+        "sha256": "abad6ea63b8d039d40b849843c1be6c9f6d060a5703d571a3e15e3f3109e8a20"
+      },
+      {
+        "path": "godot/scripts/tests/social_tests.gd",
+        "sha256": "fb754f712b38c4e01d6902f496a7fb43abc836f62bc1b001e70bb32da7f725ab"
+      },
+      {
+        "path": "godot/scripts/tests/solo_tests.gd",
+        "sha256": "992bd9439a19663a68da92e3757824106160bec93435eebbe5f1b44a6f758180"
+      },
+      {
+        "path": "godot/scripts/tests/world_tests.gd",
+        "sha256": "e7540f45bc3abfeecaf7aef1281b3ed330c2a915940bab891b653a3e4ac1c60e"
+      },
+      {
+        "path": "godot/scripts/title_menu.gd",
+        "sha256": "9037a6536d9731152ba5fcf1e2652d4620da9f8f49696cfc24d27924de630f72"
+      },
+      {
+        "path": "godot/scripts/touch.gd",
+        "sha256": "4604a86d587f149f1df84ea346315c8e3bc950377a2db866cae448b4215a7df9"
+      },
+      {
+        "path": "godot/scripts/ui_icon.gd",
+        "sha256": "7b601bcf7898ba632de459e719f539500b0a5a797b1fee7653f6eaa846c3d595"
+      },
+      {
+        "path": "godot/scripts/ui_kit.gd",
+        "sha256": "c8beaef2e24cb8a0cdce8a92b9e8982995bb9a0a36173ac8ed7d9d076d456c5f"
+      },
+      {
+        "path": "godot/scripts/ui_layout.gd",
+        "sha256": "9b17371ee1a2c8c2f2413a2e48ad846fcac3c90d97c7496922729eda02cfdb5a"
+      },
+      {
+        "path": "godot/scripts/ui_mapa.gd",
+        "sha256": "905e1125881af55a86400a4a811382508b3faab8171ba569a7dbabd56beea7bd"
+      },
+      {
+        "path": "godot/scripts/ui_meter.gd",
+        "sha256": "9b2ec235db80ecf5b310976741f1ca4847b9ff23da2381617306e092289ca9b2"
+      },
+      {
+        "path": "godot/scripts/ui_placa.gd",
+        "sha256": "593f94cfefa40d2f1838823dec3403efc757f7f86157fe2ea0ff01df96389ce6"
+      },
+      {
+        "path": "godot/scripts/vale.gd",
+        "sha256": "6ed07496113800a0ea0f9e20b8faf293d8147eb2a1d78bbecbfd688a74d8f725"
+      },
+      {
+        "path": "godot/scripts/visitante.gd",
+        "sha256": "d5af790d255d62cc7e73dc1e266312aac7b3ad6cfc7ae5154480405054e00742"
+      },
+      {
+        "path": "godot/scripts/world_decor.gd",
+        "sha256": "7234444c8000988f042d728f9d895d80f714982cad6c9b6ba734c7d916701537"
+      }
+    ],
+    "scope": "Hashes das 120 fontes do ZIP do projeto integrado coincidem com o manifesto da mesma fonte 3ff8d3c no diagnóstico. O APK 93baa61f foi fixture do diagnóstico anterior, não identidade do build integrado atual."
+  },
+  "log_validation": {
+    "required_logs": 21,
+    "all_real_markers_present": true,
+    "marker_method": "Linha exata ou prefixo do marcador seguido de espaço em logs de execução arquivados; texto de comandos grep não conta como marcador.",
+    "error_pattern": "SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:|No loader found|Failed loading resource|Error loading resource|Error opening file|Resource file not found|Texture ausente|Parse JSON failed",
+    "logs": [
+      {
+        "path": "tests.log",
+        "bytes": 4475,
+        "sha256": "e69693c68ad562f58c198653bb04f80975880f8e0ac755ae6c6636f7f3c6d2e5",
+        "marker": "M04_TESTS_OK",
+        "marker_lines": [
+          "M04_TESTS_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "M04_TESTS": {
+            "failures": 0,
+            "ms": 256290,
+            "notes": [
+              {
+                "climate_days": 3650,
+                "climate_max_error": 3.5527136788005e-15
+              },
+              {
+                "actions": 13,
+                "land_comparisons": 9670,
+                "land_days": 730,
+                "land_max_rel_error": 2.07115846451179e-16,
+                "land_max_residual_kg": 1.10045306200846e-11
+              },
+              {
+                "regeneration_plantC_after_240d": 0.085,
+                "roundtrip_identical": true,
+                "save_bytes": 140500,
+                "scenarios": {
+                  "base": {
+                    "births": 444,
+                    "cow_dep": 0.805253618042748,
+                    "deaths": {
+                      "age": 28,
+                      "hunger": 155,
+                      "predation": 26
+                    },
+                    "emi": 255,
+                    "fauna_res": 1.02190256257018e-09,
+                    "fox_dep": 0.786387243815383,
+                    "fox_pct": 97.9,
+                    "imm": 35,
+                    "kills": 26,
+                    "land_res": 8.41623659653123e-10,
+                    "plant_end": 462.0,
+                    "plant_min": 392.0,
+                    "rabbit": [
+                      4,
+                      45
+                    ],
+                    "rabbit_dep": 0.118362270849521,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 6
+                  },
+                  "coelhos+8": {
+                    "births": 372,
+                    "cow_dep": 0.826992755809061,
+                    "deaths": {
+                      "age": 25,
+                      "hunger": 93,
+                      "predation": 21
+                    },
+                    "emi": 258,
+                    "fauna_res": 8.14253553471644e-10,
+                    "fox_dep": 0.789463343915253,
+                    "fox_pct": 100.0,
+                    "imm": 23,
+                    "kills": 21,
+                    "land_res": 4.38944880443159e-10,
+                    "plant_end": 421.0,
+                    "plant_min": 398.0,
+                    "rabbit": [
+                      4,
+                      47
+                    ],
+                    "rabbit_dep": 0.118377100738858,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 4
+                  },
+                  "duas_vacas": {
+                    "births": 328,
+                    "cow_dep": 0.845808553188961,
+                    "deaths": {
+                      "age": 17,
+                      "hunger": 43,
+                      "predation": 18
+                    },
+                    "emi": 264,
+                    "fauna_res": 1.06899733509636e-09,
+                    "fox_dep": 0.801277350488273,
+                    "fox_pct": 100.0,
+                    "imm": 23,
+                    "kills": 18,
+                    "land_res": 9.27457222132944e-10,
+                    "plant_end": 417.0,
+                    "plant_min": 397.0,
+                    "rabbit": [
+                      6,
+                      51
+                    ],
+                    "rabbit_dep": 0.114302736504077,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 4
+                  },
+                  "fria": {
+                    "births": 140,
+                    "cow_dep": 0.809190531956916,
+                    "deaths": {
+                      "age": 9,
+                      "hunger": 70,
+                      "predation": 13
+                    },
+                    "emi": 74,
+                    "fauna_res": 6.10668848821661e-10,
+                    "fox_dep": 0.842946894939572,
+                    "fox_pct": 100.0,
+                    "imm": 23,
+                    "kills": 13,
+                    "land_res": 2.38401298702229e-10,
+                    "plant_end": 385.0,
+                    "plant_min": 355.0,
+                    "rabbit": [
+                      1,
+                      39
+                    ],
+                    "rabbit_dep": 0.124021815134955,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 4
+                  },
+                  "quente": {
+                    "births": 288,
+                    "cow_dep": 0.826723129135054,
+                    "deaths": {
+                      "age": 19,
+                      "hunger": 96,
+                      "predation": 15
+                    },
+                    "emi": 174,
+                    "fauna_res": 1.04731157080096e-09,
+                    "fox_dep": 0.796195746967261,
+                    "fox_pct": 100.0,
+                    "imm": 23,
+                    "kills": 15,
+                    "land_res": 4.0313352656085e-10,
+                    "plant_end": 480.0,
+                    "plant_min": 455.0,
+                    "rabbit": [
+                      6,
+                      42
+                    ],
+                    "rabbit_dep": 0.117428102996726,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 4
+                  },
+                  "seca": {
+                    "births": 272,
+                    "cow_dep": 0.786144229123779,
+                    "deaths": {
+                      "age": 23,
+                      "hunger": 168,
+                      "predation": 22
+                    },
+                    "emi": 91,
+                    "fauna_res": 7.11111169948708e-10,
+                    "fox_dep": 0.782695812699975,
+                    "fox_pct": 97.5,
+                    "imm": 28,
+                    "kills": 22,
+                    "land_res": 5.49562173546292e-10,
+                    "plant_end": 557.0,
+                    "plant_min": 241.0,
+                    "rabbit": [
+                      3,
+                      41
+                    ],
+                    "rabbit_dep": 0.116250151136208,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 5
+                  },
+                  "sem_vaca": {
+                    "births": 268,
+                    "cow_dep": 0.0,
+                    "deaths": {
+                      "age": 10,
+                      "hunger": 95,
+                      "predation": 33
+                    },
+                    "emi": 159,
+                    "fauna_res": 4.73727723715456e-11,
+                    "fox_dep": 0.849585877100229,
+                    "fox_pct": 100.0,
+                    "imm": 23,
+                    "kills": 33,
+                    "land_res": 7.56017470848747e-11,
+                    "plant_end": 432.0,
+                    "plant_min": 417.0,
+                    "rabbit": [
+                      3,
+                      39
+                    ],
+                    "rabbit_dep": 0.119308955339648,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 4
+                  },
+                  "semente17": {
+                    "births": 384,
+                    "cow_dep": 0.795575178439693,
+                    "deaths": {
+                      "age": 16,
+                      "hunger": 159,
+                      "predation": 23
+                    },
+                    "emi": 226,
+                    "fauna_res": 1.00763486443611e-09,
+                    "fox_dep": 0.79580622169676,
+                    "fox_pct": 100.0,
+                    "imm": 39,
+                    "kills": 23,
+                    "land_res": 8.45147951622494e-10,
+                    "plant_end": 443.0,
+                    "plant_min": 374.0,
+                    "rabbit": [
+                      4,
+                      56
+                    ],
+                    "rabbit_dep": 0.119677036794994,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 5
+                  },
+                  "semente903": {
+                    "births": 420,
+                    "cow_dep": 0.803667368148372,
+                    "deaths": {
+                      "age": 22,
+                      "hunger": 54,
+                      "predation": 29
+                    },
+                    "emi": 348,
+                    "fauna_res": 9.78999992184981e-10,
+                    "fox_dep": 0.801509191849958,
+                    "fox_pct": 100.0,
+                    "imm": 32,
+                    "kills": 29,
+                    "land_res": 8.18204171082471e-10,
+                    "plant_end": 430.0,
+                    "plant_min": 372.0,
+                    "rabbit": [
+                      4,
+                      46
+                    ],
+                    "rabbit_dep": 0.115151721795547,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 5
+                  },
+                  "superpastejo": {
+                    "births": 408,
+                    "cow_dep": 0.86852516532735,
+                    "deaths": {
+                      "age": 32,
+                      "hunger": 87,
+                      "predation": 12
+                    },
+                    "emi": 310,
+                    "fauna_res": 9.19953890843317e-10,
+                    "fox_dep": 0.750374404989643,
+                    "fox_pct": 100.0,
+                    "imm": 23,
+                    "kills": 12,
+                    "land_res": 1.17051968118176e-09,
+                    "plant_end": 487.0,
+                    "plant_min": 428.0,
+                    "rabbit": [
+                      6,
+                      60
+                    ],
+                    "rabbit_dep": 0.115827130810491,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 4
+                  },
+                  "umida": {
+                    "births": 272,
+                    "cow_dep": 0.857692097546144,
+                    "deaths": {
+                      "age": 8,
+                      "hunger": 82,
+                      "predation": 26
+                    },
+                    "emi": 173,
+                    "fauna_res": 5.64369884159532e-10,
+                    "fox_dep": 0.807135322777509,
+                    "fox_pct": 100.0,
+                    "imm": 23,
+                    "kills": 26,
+                    "land_res": 2.68187250185292e-10,
+                    "plant_end": 369.0,
+                    "plant_min": 355.0,
+                    "rabbit": [
+                      3,
+                      43
+                    ],
+                    "rabbit_dep": 0.119944219016018,
+                    "rabbit_zero_pct": 0.0,
+                    "years": 4
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "path": "smoke.log",
+        "bytes": 1293,
+        "sha256": "6f2aae7e5d89a3f129e0bb99a2b12cb147448603b1c1da5a23a237b14db67b98",
+        "marker": "M04_SMOKE_OK",
+        "marker_lines": [
+          "M04_SMOKE_OK rooms=8 fauna=14 moved=6 frames=8512 short_clips=0 max_clip_rate=0.6 fox_flips=2 tentativas=0 abates=0 clip_changes_raposa=1 grazedC=0.0152 stream=true aquatic_comparisons=315 max_error=0.00000000000182"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "campaign.log",
+        "bytes": 235,
+        "sha256": "883e06682a2871c629b5d849292b754dbdb3be05473432af03dad534c8b2b123",
+        "marker": "M06_CAMPAIGN_OK",
+        "marker_lines": [
+          "M06_CAMPAIGN_OK"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "gait.log",
+        "bytes": 6823,
+        "sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6",
+        "marker": "M05_GAIT_OK",
+        "marker_lines": [
+          "M05_GAIT_OK"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "appearance.log",
+        "bytes": 349,
+        "sha256": "b2ec2c22e4244ab53e659947517a8774072a6080f08fcaa3b65aef5f264c9f78",
+        "marker": "M06_APPEARANCE_OK",
+        "marker_lines": [
+          "M06_APPEARANCE_OK"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "hero.log",
+        "bytes": 1632,
+        "sha256": "bcb32870b35d254f964d632ae38b4dfd7145c8305e3fe1d6eba292c73b4ea111",
+        "marker": "M06_HERO_OK",
+        "marker_lines": [
+          "M06_HERO_OK"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "progress.log",
+        "bytes": 316,
+        "sha256": "64a7d2c84e46a6e8f4902b492f8e7471b6c661ccc251f8c8751431ca3cfc49b0",
+        "marker": "M06_PROGRESS_OK",
+        "marker_lines": [
+          "M06_PROGRESS_OK"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "smoke_m06.log",
+        "bytes": 3078,
+        "sha256": "c4670f0a4378f1c944d994bea08a80c054be17f4a7a18dc02754f7b7344d6a4d",
+        "marker": "M06_SMOKE_OK",
+        "marker_lines": [
+          "M06_SMOKE_OK fences_gap=4 work_frames=120 hens=1 money=472 structures={\"casa\":{\"state\":\"habitavel\"},\"celeiro\":{\"state\":\"interditado\"},\"cerca_horta\":{\"state\":\"quebrada\"},\"deposito\":{\"state\":\"parcial\"},\"galinheiro\":{\"state\":\"reparado\"}}"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "pedidos.log",
+        "bytes": 194,
+        "sha256": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a",
+        "marker": "PF36_PEDIDOS_OK",
+        "marker_lines": [
+          "PF36_PEDIDOS_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF36_PEDIDOS": {
+            "checks": 98,
+            "failures": 0,
+            "notes": {
+              "delivery_due_day": 101,
+              "first_midnight_minutes": 1050.0
+            }
+          }
+        }
+      },
+      {
+        "path": "pedidos_ui.log",
+        "bytes": 135,
+        "sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530",
+        "marker": "PF36_PEDIDOS_UI_OK",
+        "marker_lines": [
+          "PF36_PEDIDOS_UI_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF36_PEDIDOS_UI": {
+            "checks": 42,
+            "failures": 0
+          }
+        }
+      },
+      {
+        "path": "encomendas.log",
+        "bytes": 154,
+        "sha256": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3",
+        "marker": "M11_ENCOMENDAS_OK",
+        "marker_lines": [
+          "M11_ENCOMENDAS_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "M11_ENCOMENDAS": {
+            "failures": 0,
+            "notes": {
+              "itens_vistos": [
+                "ovo"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "path": "audio_cleanup.log",
+        "bytes": 235,
+        "sha256": "022c2a2fde726e54ddded847847f1d67ee84ecebb8edfce00e9cc796b265bd59",
+        "marker": "PF36_AUDIO_CLEANUP_OK",
+        "marker_lines": [
+          "PF36_AUDIO_CLEANUP_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF36_AUDIO_RELEASE": {
+            "elapsed_ms": 21,
+            "playbacks_alive": 0,
+            "shared_streams_alive": 1,
+            "tracked": 15
+          },
+          "PF36_AUDIO_CLEANUP": {
+            "checks": 9,
+            "failures": 0
+          }
+        }
+      },
+      {
+        "path": "fluxo.log",
+        "bytes": 865685,
+        "sha256": "6300234acb971453fe44aa7100c4a9ca5f54ef625fef3f4f97f9c6f118e5e8b9",
+        "marker": "M08_FLUXO_OK",
+        "marker_lines": [
+          "M08_FLUXO_OK"
+        ],
+        "error_matches": [],
+        "summaries": {}
+      },
+      {
+        "path": "animal_icons.log",
+        "bytes": 139,
+        "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+        "marker": "PF37_ANIMAL_ICONS_OK",
+        "marker_lines": [
+          "PF37_ANIMAL_ICONS_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF37_ANIMAL_ICONS": {
+            "checks": 17,
+            "failures": 0
+          }
+        }
+      },
+      {
+        "path": "modal_ui.log",
+        "bytes": 131,
+        "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+        "marker": "PF37_MODAL_UI_OK",
+        "marker_lines": [
+          "PF37_MODAL_UI_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF37_MODAL_UI": {
+            "checks": 90,
+            "failures": 0
+          }
+        }
+      },
+      {
+        "path": "sleep_scene.log",
+        "bytes": 174,
+        "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+        "marker": "PF37_SLEEP_OK",
+        "marker_lines": [
+          "PF37_SLEEP_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF37_SLEEP": {
+            "checks": 5,
+            "end_day": 101,
+            "failures": 0,
+            "nights_notified": 1,
+            "start_day": 100
+          }
+        }
+      },
+      {
+        "path": "first_day.log",
+        "bytes": 707,
+        "sha256": "81c536a112640d224ba4dd8566491f04d6e85be025bccaa7b74024eba84499ef",
+        "marker": "PF37_FIRST_DAY_OK",
+        "marker_lines": [
+          "PF37_FIRST_DAY_OK"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF37_FIRST_DAY": {
+            "checks": 87,
+            "failures": 0,
+            "notes": {
+              "cycle": {
+                "day": 136,
+                "hens": 0,
+                "impossible_orders": [],
+                "max_fauna_residual": 5.86197757002083e-14,
+                "max_land_residual": 1.30273569709516e-11,
+                "money": 600
+              },
+              "first_day": {
+                "day": 100,
+                "expenses": 82,
+                "minute": 720.0,
+                "money": 463,
+                "orders": 3,
+                "planted": 2,
+                "rewards": 45
+              },
+              "first_harvest": {
+                "bean_min_days_left": 26,
+                "day": 126,
+                "kg": 41.6260793186831
+              },
+              "first_sale": {
+                "day": 102,
+                "item": "ovo",
+                "total": 1
+              },
+              "second_morning": {
+                "day": 101,
+                "feed_inventory": 9.0,
+                "feed_trough": 1.0,
+                "hens": 1,
+                "minute": 360.0
+              },
+              "wood_order": {
+                "amount": 4.0,
+                "day": 103,
+                "money": 492,
+                "quote": 8
+              },
+              "wood_save_resumed": true
+            }
+          }
+        }
+      },
+      {
+        "path": "pedidos-capture-640x360.log",
+        "bytes": 1467,
+        "sha256": "c82f2f58789794cfe4fd98136249c3daa930aefa3b2a3df6dedd7976d8145285",
+        "marker": "PF36_CAPTURE_OK",
+        "marker_lines": [
+          "PF36_CAPTURE_OK {\"day\":101,\"quote\":34,\"remaining_kg\":28.0,\"width\":640.0}"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF36_CAPTURE_OK": {
+            "day": 101,
+            "quote": 34,
+            "remaining_kg": 28.0,
+            "width": 640.0
+          }
+        }
+      },
+      {
+        "path": "pedidos-capture-780x360.log",
+        "bytes": 1467,
+        "sha256": "3c198b086ae2ae19ee0b3ffb64642f7cfa983455ab6676cede715d9237765410",
+        "marker": "PF36_CAPTURE_OK",
+        "marker_lines": [
+          "PF36_CAPTURE_OK {\"day\":101,\"quote\":34,\"remaining_kg\":28.0,\"width\":780.0}"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF36_CAPTURE_OK": {
+            "day": 101,
+            "quote": 34,
+            "remaining_kg": 28.0,
+            "width": 780.0
+          }
+        }
+      },
+      {
+        "path": "first-day-capture-640x360.log",
+        "bytes": 381855,
+        "sha256": "d2e6d7fb8394dfb4d8a14b476c327495669feb06d9f735220ad14468dedc37f2",
+        "marker": "PF37_FIRST_DAY_SCENE_OK",
+        "marker_lines": [
+          "PF37_FIRST_DAY_SCENE_OK {\"checks\":30,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":7,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":true,\"resources_granted\":false}"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF37_COOP_ENTRY": {
+            "canonical": {
+              "a": [
+                1223.62,
+                315.62
+              ],
+              "b": [
+                1237.33,
+                320.0
+              ]
+            },
+            "collision": "",
+            "door_mid": "(1232.555, 318.475)",
+            "end": "(1242.881, 309.0212)",
+            "room": "galinheiro"
+          },
+          "PF37_FIRST_DAY_SCENE_OK": {
+            "checks": 30,
+            "coop_entry": {
+              "canonical": {
+                "a": [
+                  1223.62,
+                  315.62
+                ],
+                "b": [
+                  1237.33,
+                  320.0
+                ]
+              },
+              "collision": "",
+              "door_mid": "(1232.555, 318.475)",
+              "end": "(1242.881, 309.0212)",
+              "room": "galinheiro"
+            },
+            "day": 101,
+            "door_actions": {
+              "closed": "Abrir porta",
+              "open": "Fechar porta"
+            },
+            "failures": 0,
+            "feed_inventory": 9.0,
+            "feed_trough": 1.0,
+            "hens": 1,
+            "images": 7,
+            "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+            "minute": 360.0,
+            "money": 463,
+            "positions_scripted": true,
+            "rendered": true,
+            "resources_granted": false
+          }
+        }
+      },
+      {
+        "path": "first-day-capture-780x360.log",
+        "bytes": 381855,
+        "sha256": "a60f5acceb9c183013feccac27a7de0c62521f11be430890068a44cc976097d3",
+        "marker": "PF37_FIRST_DAY_SCENE_OK",
+        "marker_lines": [
+          "PF37_FIRST_DAY_SCENE_OK {\"checks\":30,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":7,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":true,\"resources_granted\":false}"
+        ],
+        "error_matches": [],
+        "summaries": {
+          "PF37_COOP_ENTRY": {
+            "canonical": {
+              "a": [
+                1223.62,
+                315.62
+              ],
+              "b": [
+                1237.33,
+                320.0
+              ]
+            },
+            "collision": "",
+            "door_mid": "(1232.555, 318.475)",
+            "end": "(1242.881, 309.0212)",
+            "room": "galinheiro"
+          },
+          "PF37_FIRST_DAY_SCENE_OK": {
+            "checks": 30,
+            "coop_entry": {
+              "canonical": {
+                "a": [
+                  1223.62,
+                  315.62
+                ],
+                "b": [
+                  1237.33,
+                  320.0
+                ]
+              },
+              "collision": "",
+              "door_mid": "(1232.555, 318.475)",
+              "end": "(1242.881, 309.0212)",
+              "room": "galinheiro"
+            },
+            "day": 101,
+            "door_actions": {
+              "closed": "Abrir porta",
+              "open": "Fechar porta"
+            },
+            "failures": 0,
+            "feed_inventory": 9.0,
+            "feed_trough": 1.0,
+            "hens": 1,
+            "images": 7,
+            "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+            "minute": 360.0,
+            "money": 463,
+            "positions_scripted": true,
+            "rendered": true,
+            "resources_granted": false
+          }
+        }
+      }
+    ],
+    "other_root_logs": [
+      {
+        "path": "import.log",
+        "bytes": 2005310,
+        "sha256": "c36e8a07edd913212794fe8c1eda27cca3aaf6e460442c2e5be6e811599bf95d",
+        "error_matches": []
+      }
+    ],
+    "scope": "Logs completos incluídos no artefato do projeto. O log combinado do job inteiro não foi baixado nesta inspeção; logs dos vídeos não foram examinados."
+  },
+  "captures": {
+    "all_project_pngs": 38,
+    "target_pf36_pf37_pngs": 24,
+    "all_target_dimensions_valid": true,
+    "visually_inspected_count": 12,
+    "visually_inspected": [
+      "capturas/pf36-640x360/pf36_02_pedidos.png",
+      "capturas/pf37-640x360/pf37_03_reforma_pronta.png",
+      "capturas/pf37-640x360/pf37_04_pedidos_reais.png",
+      "capturas/pf37-640x360/pf37_05_primeira_entrega.png",
+      "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+      "capturas/pf37-640x360/pf37_07_save_recarregado.png",
+      "capturas/pf36-780x360/pf36_02_pedidos.png",
+      "capturas/pf37-780x360/pf37_03_reforma_pronta.png",
+      "capturas/pf37-780x360/pf37_04_pedidos_reais.png",
+      "capturas/pf37-780x360/pf37_05_primeira_entrega.png",
+      "capturas/pf37-780x360/pf37_06_manejo_cocho.png",
+      "capturas/pf37-780x360/pf37_07_save_recarregado.png"
+    ],
+    "files": [
+      {
+        "path": "capturas/pf36-640x360/pf36_01_loja_reserva.png",
+        "bytes": 89471,
+        "sha256": "c7252a40b12a1fa3be7acbf08d2920b9075a902190b85b0e6331e8257748dea4",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf36-640x360/pf36_02_pedidos.png",
+        "bytes": 92079,
+        "sha256": "60833d6893d3e4d4b9acf63df4fa39c978d9cdbe5bd580ee44412c363fb33260",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf36-640x360/pf36_03_caixa.png",
+        "bytes": 84031,
+        "sha256": "7adff528474d0c14b5075bc9e9a7280a8433e3ab0f3dcf981c7c15ec491d5321",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf36-640x360/pf36_04_retirada_parcial.png",
+        "bytes": 88678,
+        "sha256": "1c30e8a70351497a72e94297c59b9f5b0e04a0514d9f18ce8bf0d9f6720e32d9",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf36-640x360/pf36_05_encomendas.png",
+        "bytes": 96476,
+        "sha256": "a022e2e9483d6fbd4eaeab2d5d58ed6900e4ebeea9f4c0bde93feb517d0c75f7",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf37-640x360/pf37_01_primeira_manha.png",
+        "bytes": 488463,
+        "sha256": "e8a56a928690a942594a490cb729752b018588656262ac86bfc424ed920ae6a0",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf37-640x360/pf37_02_plantio_rega.png",
+        "bytes": 498945,
+        "sha256": "788bb1e0eaa28aad604f2677d677850b99a73b743e00a905750aae65cd889631",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf37-640x360/pf37_03_reforma_pronta.png",
+        "bytes": 506160,
+        "sha256": "bf9b01b18d29c8fe3913378316e82bea7368f6576d49e64f97af3a6e64273703",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-640x360/pf37_04_pedidos_reais.png",
+        "bytes": 102242,
+        "sha256": "39a34aa2e390e80ea2c5938d6cff55ca412b8e269b83ca935506918dacc7687d",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-640x360/pf37_05_primeira_entrega.png",
+        "bytes": 506132,
+        "sha256": "d44ad177d41888394c06736f971f8f7ab605e1e22af2a7d3ddd90055dbfdb59f",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+        "bytes": 492989,
+        "sha256": "0e2bdd1b73003186052f2b6378d5d9542da0a6ba556490588983daa16dafdc92",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-640x360/pf37_07_save_recarregado.png",
+        "bytes": 77349,
+        "sha256": "5313ed7ab884365e867211b13962cc59e63c26982bd8ac854d3d51217933e663",
+        "width": 640,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf36-780x360/pf36_01_loja_reserva.png",
+        "bytes": 183895,
+        "sha256": "a78f577daa84399fc99029f1b94f13fd8582cb247e9e77410770991e4f20fe02",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf36-780x360/pf36_02_pedidos.png",
+        "bytes": 191326,
+        "sha256": "68171ec271b24a2f44e5f2bb311ae4f50fa6c24d914eaeb980da463f1945d391",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf36-780x360/pf36_03_caixa.png",
+        "bytes": 183434,
+        "sha256": "a657638ad7dbb49d04bca285c1cfa13c0cb4695ca7344ca0c57179778e144d57",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf36-780x360/pf36_04_retirada_parcial.png",
+        "bytes": 188392,
+        "sha256": "c5286bd4a81bb26e27bc62f510320f3f780d5f9066842af37fb554a20369651d",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf36-780x360/pf36_05_encomendas.png",
+        "bytes": 196031,
+        "sha256": "770f6ae665781209933567a82fe7f213714bec16231fa2542ee6797a9526f994",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_01_primeira_manha.png",
+        "bytes": 591052,
+        "sha256": "2242ef2ab9d8fde033cf594acbfba5284e396501adb24ecb536e5a7b3c088bf7",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_02_plantio_rega.png",
+        "bytes": 609878,
+        "sha256": "878532a04a45d9b2ac3a2b508b82f1ccbd3fdef95b04319650ef3c54a877bb89",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": false
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_03_reforma_pronta.png",
+        "bytes": 631851,
+        "sha256": "e889f343b3114cd6c75a6be6b90dc7e0860d3b4164d2830d46d6fcd2111707da",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_04_pedidos_reais.png",
+        "bytes": 214490,
+        "sha256": "a8884b37d7cf83208e2a6ca01f9d33df248bceaed6231e73b3c525dd3faf4fbe",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_05_primeira_entrega.png",
+        "bytes": 618397,
+        "sha256": "ea9995d20282fbe4a5cdca5264ccc5bef117e95b3cebb6f8f7744a69a277ebe9",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_06_manejo_cocho.png",
+        "bytes": 618522,
+        "sha256": "5ad0208ec7260be1b9a6c5fb40083aaea3945cfa71e691b60a7f5767c41b7786",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": true
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_07_save_recarregado.png",
+        "bytes": 180546,
+        "sha256": "48f24d6d48a29c0ed0d62d4a1feb620192fb496ce9f908dbaa00fe1a57701129",
+        "width": 780,
+        "height": 360,
+        "visually_inspected": true
+      }
+    ],
+    "first_day_scenes": [
+      {
+        "path": "capturas/pf37-640x360/pf37_first_day_scene.json",
+        "bytes": 643,
+        "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654",
+        "result": {
+          "checks": 30,
+          "coop_entry": {
+            "canonical": {
+              "a": [
+                1223.62,
+                315.62
+              ],
+              "b": [
+                1237.33,
+                320.0
+              ]
+            },
+            "collision": "",
+            "door_mid": "(1232.555, 318.475)",
+            "end": "(1242.881, 309.0212)",
+            "room": "galinheiro"
+          },
+          "day": 101,
+          "door_actions": {
+            "closed": "Abrir porta",
+            "open": "Fechar porta"
+          },
+          "failures": 0,
+          "feed_inventory": 9.0,
+          "feed_trough": 1.0,
+          "hens": 1,
+          "images": 7,
+          "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+          "minute": 360.0,
+          "money": 463,
+          "positions_scripted": true,
+          "rendered": true,
+          "resources_granted": false
+        }
+      },
+      {
+        "path": "capturas/pf37-780x360/pf37_first_day_scene.json",
+        "bytes": 643,
+        "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654",
+        "result": {
+          "checks": 30,
+          "coop_entry": {
+            "canonical": {
+              "a": [
+                1223.62,
+                315.62
+              ],
+              "b": [
+                1237.33,
+                320.0
+              ]
+            },
+            "collision": "",
+            "door_mid": "(1232.555, 318.475)",
+            "end": "(1242.881, 309.0212)",
+            "room": "galinheiro"
+          },
+          "day": 101,
+          "door_actions": {
+            "closed": "Abrir porta",
+            "open": "Fechar porta"
+          },
+          "failures": 0,
+          "feed_inventory": 9.0,
+          "feed_trough": 1.0,
+          "hens": 1,
+          "images": 7,
+          "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+          "minute": 360.0,
+          "money": 463,
+          "positions_scripted": true,
+          "rendered": true,
+          "resources_granted": false
+        }
+      }
+    ]
+  },
+  "visual_findings": [
+    {
+      "id": "PF37-VISUAL-MODAL",
+      "status": "observado",
+      "scope": "640x360 e 780x360",
+      "images": [
+        "capturas/pf36-640x360/pf36_02_pedidos.png",
+        "capturas/pf37-640x360/pf37_04_pedidos_reais.png",
+        "capturas/pf37-640x360/pf37_07_save_recarregado.png",
+        "capturas/pf36-780x360/pf36_02_pedidos.png",
+        "capturas/pf37-780x360/pf37_04_pedidos_reais.png",
+        "capturas/pf37-780x360/pf37_07_save_recarregado.png"
+      ],
+      "finding": "Menu com fundo escurecido sem HUD ou controles laterais visíveis. A vaca aparece com silhueta bovina distinta de galo e galinha; inventário recarregado mostra 9,0 kg de ração e 1,0 bandeja de alface.",
+      "limit": "Captura comprova apresentação. Bloqueio de interação é coberto separadamente pela suíte modal_ui de 90 verificações, não por inferência de imagem."
+    },
+    {
+      "id": "PF37-VISUAL-PORTA",
+      "status": "observado",
+      "scope": "640x360 e 780x360",
+      "images": [
+        "capturas/pf37-640x360/pf37_03_reforma_pronta.png",
+        "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+        "capturas/pf37-780x360/pf37_03_reforma_pronta.png",
+        "capturas/pf37-780x360/pf37_06_manejo_cocho.png"
+      ],
+      "finding": "Porta fechada apresenta Abrir porta em 03; porta aberta apresenta Fechar porta em 06, em acordo com door_actions dos dois JSONs."
+    },
+    {
+      "id": "PF37-VISUAL-ENTREGA",
+      "status": "observado",
+      "scope": "640x360 e 780x360",
+      "images": [
+        "capturas/pf37-640x360/pf37_05_primeira_entrega.png",
+        "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+        "capturas/pf37-780x360/pf37_05_primeira_entrega.png",
+        "capturas/pf37-780x360/pf37_06_manejo_cocho.png"
+      ],
+      "finding": "Primeira entrega exibe recebimento de ração 10,0 e mudas 1,0. No manejo, o toast informa colocação de 1,0 kg no cocho. HUD e controles reaparecem fora do modal, com ressalva PF-37.V5. Os JSONs registram galinha 1, ração no inventário 9,0 e cocho 1,0.",
+      "limit": "Não constitui aprovação integral da composição do HUD; não valida trajeto espontâneo da galinha até o cocho."
+    },
+    {
+      "id": "PF-37.V5",
+      "status": "aberta",
+      "classification": "sobreposição visual preexistente no layout comparado",
+      "scope": "Tela de manejo do galinheiro com alerta do jogador em segunda linha, nas duas larguras capturadas",
+      "images": [
+        "capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+        "capturas/pf37-780x360/pf37_06_manejo_cocho.png"
+      ],
+      "finding": "A segunda linha do painel de moedas, com sede, sobrepõe o início da linha Cocho. Nas duas capturas ficam visíveis Ovos 0 e Galinhas 1, enquanto a quantidade do cocho é encoberta.",
+      "source_comparison": [
+        {
+          "commit": "c2834dc35e423ddab70a94171362439b1a65e146",
+          "path": "godot/scripts/vale.gd",
+          "file_sha256": "4133270f1283634af14f3596e65406d73146196d7c81de29fd8ef4627b6a2cb0",
+          "excerpts": [
+            {
+              "line": 1428,
+              "text": "stock_label = _label(ui,Vector2(436,58),11)"
+            },
+            {
+              "line": 1441,
+              "text": "money_label=_label(ui,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)"
+            },
+            {
+              "line": 1456,
+              "text": "l.position.x=436.0+dx-ins.y"
+            },
+            {
+              "line": 1945,
+              "text": "money_label.text=\"%d moedas\" % c.money+((\"\\n\"+\", \".join(alerts)) if not alerts.is_empty() else \"\")      # M15: duas linhas, nada cortado na borda"
+            },
+            {
+              "line": 1946,
+              "text": "stock_label.text=(\"Cocho %.1f kg • Ovos %d • Galinhas %d\" % [c.trough.C/0.378,int(c.nest.eggs),sim.owned_hens()]) if active_room==\"galinheiro\" else \"\""
+            }
+          ]
+        },
+        {
+          "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+          "path": "godot/scripts/vale.gd",
+          "file_sha256": "6ed07496113800a0ea0f9e20b8faf293d8147eb2a1d78bbecbfd688a74d8f725",
+          "excerpts": [
+            {
+              "line": 1437,
+              "text": "stock_label = _label(world_hud,Vector2(436,58),11)"
+            },
+            {
+              "line": 1450,
+              "text": "money_label=_label(world_hud,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)"
+            },
+            {
+              "line": 1465,
+              "text": "l.position.x=436.0+dx-ins.y"
+            },
+            {
+              "line": 1954,
+              "text": "money_label.text=\"%d moedas\" % c.money+((\"\\n\"+\", \".join(alerts)) if not alerts.is_empty() else \"\")      # M15: duas linhas, nada cortado na borda"
+            },
+            {
+              "line": 1955,
+              "text": "stock_label.text=(\"Cocho %.1f kg • Ovos %d • Galinhas %d\" % [c.trough.C/0.378,int(c.nest.eggs),sim.owned_hens()]) if active_room==\"galinheiro\" else \"\""
+            }
+          ]
+        }
+      ],
+      "comparison_conclusion": "c2834dc e 3ff8d3c mantêm money_label em y=34 e stock_label em y=58, o mesmo alinhamento horizontal responsivo e a mesma composição de duas linhas para moedas/alertas e uma linha para Cocho/Ovos/Galinhas. PF37 mudou o pai de ui para world_hud, preservando essas coordenadas e textos.",
+      "decision": "Aberta para PF38 junto do manejo, conforme triagem da raiz; sem nova alteração de build nesta rodada.",
+      "limit": "A classificação de preexistência usa o código dos dois commits. Não houve nova renderização do baseline nesta inspeção e não se declara aprovação integral do HUD."
+    }
+  ],
+  "independent_review": {
+    "agent": "orders_ui",
+    "images_reviewed": 8,
+    "scope": "pf36_02, pf37_03, pf37_06 e pf37_07 nas duas larguras",
+    "same_v5_overlap_confirmed": true,
+    "no_edits_or_game_execution": true
+  },
+  "limits": [
+    "Inspeção visual prioritária de 12 das 24 capturas PF36/PF37. Todas as 24 foram verificadas por integridade, dimensões e hash; as outras 14 imagens gerais do projeto não foram revisadas visualmente nesta rodada.",
+    "As sequências usam posições dirigidas e não concedem recursos; rendered=true comprova captura do cenário, não experiência espontânea completa.",
+    "A suíte do ciclo termina no dia 136 com hens=0. Não se afirma manejo saudável ou sobrevivência contínua das galinhas durante todo o ciclo.",
+    "Não houve validação em dispositivo Android físico, trajeto autônomo da galinha ou aprovação humana S23.",
+    "O ativo de vaca é recurso PixelLab existente, candidato ativo; esta inspeção não cria aprovação humana da arte.",
+    "APK, manifesto Android e release são verificados separadamente pela raiz; este relatório não substitui essa conferência.",
+    "Nenhum arquivo do repositório, imagem, código, workflow, commit, referência ou blob GitHub foi alterado nesta inspeção."
+  ]
+}

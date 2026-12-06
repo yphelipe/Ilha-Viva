@@ -1,0 +1,23 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: oferta de vaca usa o frame bovino PixelLab existente
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/animal_icon_tests.gd:26)
+       [1] _init (res://scripts/tests/animal_icon_tests.gd:79)
+ERROR: FALHA: vaca e galinha têm representações distintas
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/animal_icon_tests.gd:26)
+       [1] _init (res://scripts/tests/animal_icon_tests.gd:82)
+ERROR: FALHA: pedido a caminho mantém a representação bovina
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/animal_icon_tests.gd:26)
+       [1] _init (res://scripts/tests/animal_icon_tests.gd:91)
+ERROR: FALHA: histórico mantém a representação bovina
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/animal_icon_tests.gd:26)
+       [1] _init (res://scripts/tests/animal_icon_tests.gd:92)
+PF37_ANIMAL_ICONS {"checks":17,"failures":4}

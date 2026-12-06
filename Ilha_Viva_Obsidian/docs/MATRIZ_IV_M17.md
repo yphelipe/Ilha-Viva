@@ -1,6 +1,24 @@
 # Matriz de diretrizes IV | Ilha Viva
 
-## Atualização PF-36 | 05/12/2026
+## Atualização PF-37 | 05/12/2026
+
+Somente as frentes afetadas estão descritas aqui. [[checkpoints/CP-2026-12-05-PF37]] concentra as fontes, os positivos/negativos, CI, imagens e artefatos. Nenhuma nota, porcentagem, aprovação artística humana ou teste físico foi inferido.
+
+| Diretriz | Evidência PF-37 | Estado técnico | Pendência |
+|---|---|---|---|
+| IV-11 vida rural | Orçamento inicial real, primeira entrega, cocho, venda/produção no modelo e save; 87/0 de modelos e cena dirigida final 23/0 local | Testado no escopo descrito | Rota espontânea da galinha, manejo sustentado e playtest sem roteiro |
+| IV-12 experiência e IV-21 referência | Modal 90/0, ícone bovino distinto, sono 5/0, legendas da porta conferidas pelos estados | Correções técnicas; comparação qualitativa não verificada | Clareza, conforto, diversão e avaliação humana |
+| IV-13 Android paisagem | 640/780 nos testes e 24 capturas finais do diagnóstico; APK ARM64, hash e manifesto `userLandscape` conferidos | Renderização Linux e configuração do APK separadas de aparelho | Toque, áudio, desempenho, instalação e uso no S23 |
+| IV-14 engenharia | Provas negativas, save em disco, controle de sono, callbacks reais; integrado e diagnóstico de `3ff8d3c` concluídos com sucesso | Artefatos e 120 hashes de fonte conferidos; tentativas rastreadas separadamente | Preservar falhas intermediárias e limites das provas |
+| IV-17 continuidade | Schema e saves válidos preservados; histórico aditivo e checkpoint | Testado/documentado | Save legado já inconsistente exige prova de recuperação, não inferência |
+| IV-05/06/07/20 arte e escala | Reuso bovino de 51 px, nenhum PNG novo, zero crédito PixelLab | Sem alteração da arte nativa | Aprovação humana e pendências artísticas históricas |
+
+As demais diretrizes mantêm seus estados anteriores. A PF-37 não encerra o M18 nem aprova a experiência por contagem de testes.
+
+PF-37.V5 permanece aberta: “com sede” encobre parte da informação do cocho nas duas larguras. O layout já existia na base; a inspeção não aprova integralmente o HUD. Priorizar a correção junto do manejo PF-38.
+
+
+## Histórico PF-36 | 05/12/2026
 
 Esta seção registra somente as frentes afetadas nesta rodada. O snapshot [[checkpoints/CP-2026-12-05-PF36]] contém commits, testes, runs e limites. Nenhuma aprovação humana ou física foi concedida; os estados históricos abaixo permanecem nas versões indicadas.
 

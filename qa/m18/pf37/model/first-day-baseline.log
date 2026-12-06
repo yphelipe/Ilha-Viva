@@ -1,0 +1,89 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: moradores e encomendas chegam ao mesmo dia ao acordar
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] second_morning (res://scripts/tests/first_day_tests.gd:163)
+       [2] _init (res://scripts/tests/first_day_tests.gd:279)
+ERROR: FALHA: a virada não cria moradores aninhados no save
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] second_morning (res://scripts/tests/first_day_tests.gd:164)
+       [2] _init (res://scripts/tests/first_day_tests.gd:279)
+ERROR: FALHA: recarga da segunda manhã preserva um único estado dos moradores
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] second_morning (res://scripts/tests/first_day_tests.gd:175)
+       [2] _init (res://scripts/tests/first_day_tests.gd:279)
+ERROR: FALHA: após encomenda real de madeira: save aceito: Nenhum save válido.
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] reload_world (res://scripts/tests/first_day_tests.gd:91)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:227)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: após encomenda real de madeira: validação do estado: campaign: madeira: 10.575 vs 6.575
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] balances (res://scripts/tests/first_day_tests.gd:71)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:234)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: colher alface não promete culturas que ainda não produziram
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] rural_cycle (res://scripts/tests/first_day_tests.gd:243)
+       [2] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: com estoque colhido: save antigo usa evidência da cultura concreta
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] legacy_crop_evidence (res://scripts/tests/first_day_tests.gd:106)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:244)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: com estoque colhido: ausência do campo novo não invalida save antigo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] legacy_crop_evidence (res://scripts/tests/first_day_tests.gd:108)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:244)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: depois de vender o estoque: save antigo usa evidência da cultura concreta
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] legacy_crop_evidence (res://scripts/tests/first_day_tests.gd:106)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:249)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: depois de vender o estoque: ausência do campo novo não invalida save antigo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] legacy_crop_evidence (res://scripts/tests/first_day_tests.gd:108)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:249)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: encomendas posteriores respeitam os produtos que o jogador já conseguiu produzir
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] rural_cycle (res://scripts/tests/first_day_tests.gd:268)
+       [2] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: fim do ciclo rural: validação do estado: campaign: madeira: 10.575 vs 6.575
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] balances (res://scripts/tests/first_day_tests.gd:71)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:270)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+ERROR: FALHA: fim do ciclo rural: save aceito: Nenhum save válido.
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/first_day_tests.gd:21)
+       [1] reload_world (res://scripts/tests/first_day_tests.gd:91)
+       [2] rural_cycle (res://scripts/tests/first_day_tests.gd:271)
+       [3] _init (res://scripts/tests/first_day_tests.gd:281)
+PF37_FIRST_DAY {"checks":83,"failures":13,"notes":{"cycle":{"day":136,"hens":0,"impossible_orders":[{"bean_min_days_left":25,"observed_day":127,"order":{"aberta":127,"item":"feijao","limite":133,"motivo":"Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.","qtd":2.0},"resident":"helena"},{"bean_min_days_left":24,"observed_day":128,"order":{"aberta":127,"item":"feijao","limite":133,"motivo":"Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.","qtd":2.0},"resident":"helena"},{"bean_min_days_left":23,"observed_day":129,"order":{"aberta":127,"item":"feijao","limite":133,"motivo":"Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.","qtd":2.0},"resident":"helena"},{"bean_min_days_left":22,"observed_day":130,"order":{"aberta":127,"item":"feijao","limite":133,"motivo":"Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.","qtd":2.0},"resident":"helena"},{"bean_min_days_left":21,"observed_day":131,"order":{"aberta":127,"item":"feijao","limite":133,"motivo":"Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.","qtd":2.0},"resident":"helena"},{"bean_min_days_left":20,"observed_day":132,"order":{"aberta":127,"item":"feijao","limite":133,"motivo":"Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.","qtd":2.0},"resident":"helena"},{"bean_min_days_left":19,"observed_day":133,"order":{"aberta":127,"item":"feijao","limite":133,"motivo":"Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.","qtd":2.0},"resident":"helena"}],"max_fauna_residual":0.0000000000000577315972805081,"max_land_residual":0.0000000000130273569709516,"money":600},"first_day":{"day":100,"expenses":82,"minute":720.0,"money":463,"orders":3,"planted":2,"rewards":45},"first_harvest":{"bean_min_days_left":26,"day":126,"kg":41.6260793186831},"first_sale":{"day":102,"item":"ovo","total":1},"second_morning":{"day":101,"feed_inventory":9.0,"feed_trough":1.0,"hens":1,"minute":360.0},"wood_order":{"amount":4.0,"day":103,"money":492,"quote":8}}}

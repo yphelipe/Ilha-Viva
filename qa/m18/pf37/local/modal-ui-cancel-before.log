@@ -1,0 +1,23 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: 640x360: cancelar mantém o bloqueio imediatamente, antes do próximo quadro
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:54)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:218)
+ERROR: FALHA: 640x360: passo físico após cancelar não move o herói sob o menu
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:54)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:223)
+ERROR: FALHA: 780x360: cancelar mantém o bloqueio imediatamente, antes do próximo quadro
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:54)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:218)
+ERROR: FALHA: 780x360: passo físico após cancelar não move o herói sob o menu
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:54)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:223)
+PF37_MODAL_UI {"checks":90,"failures":4}

@@ -1,6 +1,6 @@
 # QA | Laboratório de sprites 02
 
-> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 [[INICIO]] | [[PROTAGONISTA]] | [[ARQUITETURA_QA]]
@@ -129,3 +129,11 @@ M03: código 06f76e59cfb76450aa6a3dd5a28c272e3a5486da; Actions 46563471519 e reg
 Nenhum sprite ou asset final foi criado/alterado. O harness `godot/scripts/qa_pedidos.gd` produziu no CI final de `93baa61f` cinco capturas em 640×360 e cinco em 780×360: loja/reserva, pedidos, caixa, retirada parcial e encomenda. As dez imagens em `qa/m18/pf36/ci/capturas` tiveram inspeção técnica; quatro imagens anteriores 03/04 permanecem em `antes-7b6005b` com fonte/hash. São estados controlados de QA; não constituem playtest livre nem prova visual de pagamento. O cenário final mostra cotação e bloqueio; suites verificam a transação.
 
 V1 confirmada na imagem 03 e V2 na 04, nas duas larguras: orientação antes da lista e, após a retirada parcial, aviso de estoque cheio com 150/150 kg guardados, 28 kg na caixa e zero livre. Helena mostra dois queijos faltantes, cotação 34 e botão bloqueado; a quantidade de ração exige rolagem normal. UI 42/0, integrado `47589050259` e diagnóstico de áudio `47589050280` aprovados. Permanecem abertas a apresentação dos controles ao lado do modal em 780×360 e o ícone de ave compartilhado pela vaca. Evidências em [[checkpoints/CP-2026-12-05-PF36]]. IV-21 qualitativo, S23, áudio físico e aprovação humana permanecem separados da validação técnica.
+
+## PF-37 | Ícone bovino e capturas de interface, 05/12/2026
+
+O ícone da vaca usa `godot/art_pixellab/cow/_post/walk_e/east_00.png`, já presente no projeto, com canvas de 51×51 e limite de escala nativa. Origem PixelLab e redução anteriores preservadas; arquivo PNG não foi alterado. É uma candidata ativa existente, sem aprovação artística humana registrada. A distinção entre bovino e ave aparece nas linhas reais da loja, pedido e histórico e tem positivo 17/0 e negativo 17/4.
+
+O menu mantém o painel 640×360 centralizado e cobre também as laterais de 780×360. A inspeção do primeiro diagnóstico confirmou ausência do HUD/controles sob o menu e restauração no mundo; também revelou a legenda invertida da porta, corrigida na fonte seguinte. As imagens são renderizações do Godot em Linux, sem equivalência a teste físico no S23. Versões, capturas finais, hashes e limites em [[checkpoints/CP-2026-12-05-PF37]].
+
+As 24 capturas do diagnóstico final foram inspecionadas; o integrado teve 12 capturas prioritárias revistas. O achado PF-37.V5 registra a sobreposição preexistente entre “com sede” e a quantidade do cocho, preservada nas duas larguras para correção em PF-38. Esses resultados não constituem aprovação integral do HUD ou da arte.

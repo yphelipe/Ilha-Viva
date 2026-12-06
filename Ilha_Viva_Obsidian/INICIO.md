@@ -1,9 +1,15 @@
 ---
 tags: [ilha-viva, indice]
-versao: "CP-2026-12-05-PF36"
+versao: "CP-2026-12-05-PF37"
 ---
 
-## Retomada vigente | PF-36, 05/12/2026
+## Retomada vigente | PF-37, 05/12/2026
+
+Começar por [[docs/checkpoints/CP-2026-12-05-PF37]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Fonte de código `3ff8d3c`, branch `claude/chatgpt-m18-continuidade`; Godot 4.6.3 e marco M18-PF37. Controles modais, ícone bovino, descanso, moradores e saves da venda de madeira corrigidos, com testes positivos e negativos. A legenda da porta foi corrigida depois da inspeção da primeira tentativa. O snapshot concentra CI, APK, projeto, capturas, hashes e limites.
+
+A cena dirigida comprovou recursos reais, entrada no galinheiro, ração e recarga. Integrado e diagnóstico concluíram com sucesso; APK ARM64 em paisagem e ZIP editável foram baixados e conferidos por hash. O percurso espontâneo da galinha até o abrigo e o alimento é a prioridade seguinte, junto da sobreposição preexistente PF-37.V5 entre sede e cocho no HUD. S23, arte humana e pendências históricas continuam abertas. Zero gasto PixelLab e nenhuma reinicialização do projeto.
+
+## Retomada histórica PF-36, 05/12/2026
 
 Começar por [[docs/checkpoints/CP-2026-12-05-PF36]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Branch ativa `claude/chatgpt-m18-continuidade`, fonte tecnicamente validada `93baa61f`. Integrado `47589050259` e diagnóstico estrito `47589050280` passaram; pedidos 98/0, UI 42/0, áudio 9/0 e fluxo sem erros de limpeza. APK/projeto e hashes conferidos; dez capturas finais confirmam V1/V2. O snapshot preserva a falha intermediária `54f16db` e identifica os artefatos atuais. Próximo: V3/V4 e primeiro dia completo, mantendo S23 e aprovação humana pendentes.
 

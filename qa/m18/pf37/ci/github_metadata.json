@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "verified_at_utc": "2026-12-06T02:07:06.973Z",
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "source_commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+  "source_tree": "33ef05076dd04cb949e1a24073e9f518b81021c2",
+  "runs": [
+    {
+      "id": 47594384500,
+      "name": "Ilha Viva - PF37 recursos e capturas",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47594384495,
+      "name": "Ilha Viva - Godot nativo M06",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "native_jobs": [
+    {
+      "id": 145907845866,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Preparar arte e mapa original",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Godot oficial com SHA256 fixado",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Importar projeto e smoke test headless",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Capturas reais Godot via Xvfb",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Video real (Movie Maker) da cena",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Empacotar projeto editavel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Publicar projeto editavel validado",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Run android-actions/setup-android@v3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Templates oficiais e SDK Android",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Exportar APK de teste arm64",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Publicar projeto e APK de desenvolvimento",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Preservar diagnostico quando o gate reprovar",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 34,
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 35,
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 36,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 37,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "native_artifacts": [
+    {
+      "id": 15965052051,
+      "name": "Ilha-Viva-Godot-M05-APK",
+      "size_in_bytes": 70061891,
+      "digest": "sha256:99e0b93230acc2715487c9bf04b66e85a155bc16fee22994ae9c73062d6d15ce",
+      "workflow_run": {
+        "id": 47594384495,
+        "repository_id": 1474696098,
+        "head_repository_id": 1474696098,
+        "head_branch": "claude/chatgpt-m18-continuidade",
+        "head_sha": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719"
+      }
+    },
+    {
+      "id": 15964977168,
+      "name": "Ilha-Viva-Godot-M05-projeto",
+      "size_in_bytes": 46832063,
+      "digest": "sha256:5a8c8c03e559d85ec29bcb00ed13b137ef42560364608be1ced0e05c5077ac86",
+      "workflow_run": {
+        "id": 47594384495,
+        "repository_id": 1474696098,
+        "head_repository_id": 1474696098,
+        "head_branch": "claude/chatgpt-m18-continuidade",
+        "head_sha": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719"
+      }
+    }
+  ],
+  "release": {
+    "id": 470817925,
+    "html_url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-3ff8d3c8",
+    "tag_name": "godot-m05-3ff8d3c8",
+    "target_commitish": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+    "prerelease": true,
+    "assets": [
+      {
+        "id": 839084300,
+        "name": "Ilha_Viva_Godot_M05.zip",
+        "size": 24127760,
+        "digest": "sha256:2dc02d9ef27f654b078bbba2d7b6635b87a6f2e342af3751eeeb27d8f4f2cd5a",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/Ilha_Viva_Godot_M05.zip"
+      },
+      {
+        "id": 839087954,
+        "name": "Ilha_Viva_M05.apk",
+        "size": 75974200,
+        "digest": "sha256:726a03029196ae29cc1131d8625067993ac8d9c27d3855c2df0a83f95281d5da",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/Ilha_Viva_M05.apk"
+      },
+      {
+        "id": 839084410,
+        "name": "Ilha_Viva_M05_demo.mp4",
+        "size": 6103174,
+        "digest": "sha256:9100123e4fde89c0470fd97f121dc0bd63b0604305b9639740d734444011968b",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/Ilha_Viva_M05_demo.mp4"
+      },
+      {
+        "id": 839084417,
+        "name": "locomocao_cow.mp4",
+        "size": 1264955,
+        "digest": "sha256:f1baa7c4f609a8af79c3ea02110ceadbd96829f352d2c8000218d4f8f2e88e0f",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/locomocao_cow.mp4"
+      },
+      {
+        "id": 839084418,
+        "name": "locomocao_fox.mp4",
+        "size": 747718,
+        "digest": "sha256:d9d7a81eb484604500e570c729ea4b626aa324bccb832f6a83f7e1900974d298",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/locomocao_fox.mp4"
+      },
+      {
+        "id": 839084427,
+        "name": "locomocao_hen.mp4",
+        "size": 886414,
+        "digest": "sha256:dbba03d1c25d4d0078a7b588d3466273f2fe64a698d2ffc3b6d70ba2b2f842e2",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/locomocao_hen.mp4"
+      },
+      {
+        "id": 839084449,
+        "name": "locomocao_rabbit.mp4",
+        "size": 696535,
+        "digest": "sha256:5a46c673204f167761d0ce57474e9fa4fda819a8ef7f2fc16e3620d4ec78a119",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/locomocao_rabbit.mp4"
+      },
+      {
+        "id": 839084451,
+        "name": "locomocao_rooster.mp4",
+        "size": 956951,
+        "digest": "sha256:5bf3ebfbb70995364bd66da9e9eea298bebb72cae621fc99b1fc458351335236",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/locomocao_rooster.mp4"
+      },
+      {
+        "id": 839084452,
+        "name": "locomocao_squirrel.mp4",
+        "size": 639322,
+        "digest": "sha256:1377b3b946e152b83a24220af6bb84c00ed2229a37bb9b91fa87f68290866454",
+        "browser_download_url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/locomocao_squirrel.mp4"
+      }
+    ]
+  }
+}

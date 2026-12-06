@@ -1,0 +1,7 @@
+{
+  "variant": "first-day",
+  "engine_exit": 0,
+  "expected_marker": "PF37_FIRST_DAY_OK",
+  "marker_found": true,
+  "invalid_lines": []
+}

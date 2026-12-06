@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-12-06T01:45:25.083131+00:00",
+  "reviewer": "ci_audit",
+  "metadata": {
+    "run_id": 47594384500,
+    "job_id": 145907845713,
+    "head_sha": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47594384500",
+    "updated_at": "2026-12-06T01:42:56Z",
+    "artifact_id": 15964380986,
+    "artifact_size": 7754225,
+    "artifact_sha256": "a357390118303c96d410d8df7d98947d4ea43ab22467fbb8705c84405450b68b",
+    "extracted_to": "/workspace/scratch/7630c5cc7a67/qa-pf37/diagnostic-3ff8d3c"
+  },
+  "validation_scope": "Diagnóstico de código do checkout com recursos/imports do APK93; não é o integrado principal nem teste no aparelho.",
+  "source_hashes_verified": 120,
+  "gate_results": [
+    {
+      "variant": "animal-icons",
+      "engine_exit": 0,
+      "expected_marker": "PF37_ANIMAL_ICONS_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51"
+    },
+    {
+      "variant": "modal-ui",
+      "engine_exit": 0,
+      "expected_marker": "PF37_MODAL_UI_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+    },
+    {
+      "variant": "sleep-scene",
+      "engine_exit": 0,
+      "expected_marker": "PF37_SLEEP_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+    },
+    {
+      "variant": "first-day",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "81c536a112640d224ba4dd8566491f04d6e85be025bccaa7b74024eba84499ef"
+    },
+    {
+      "variant": "pedidos-640x360",
+      "engine_exit": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "cb9a6c1ac02c041d89b0d96f65abda9bc3ba8bfb321fc6becf7ac32eae6b5cd2"
+    },
+    {
+      "variant": "pedidos-780x360",
+      "engine_exit": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "942ab8f6b86fcf2e2d60272604d58efb7373c5ed163987b1ceb2b40a962f2607"
+    },
+    {
+      "variant": "primeiro-dia-640x360",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "e36ee0721a9c1f023b73802b894b0e4238d1d1f370a9e9e310786f58c50ac4dd"
+    },
+    {
+      "variant": "primeiro-dia-780x360",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "860970718e2f1ba8b0ea8e5d6fcf1bf41ad10c2199033d37a5fe6322ef804f9d"
+    }
+  ],
+  "suite_counts": {
+    "animal_icons": {
+      "checks": 17,
+      "failures": 0
+    },
+    "modal_ui": {
+      "checks": 90,
+      "failures": 0
+    },
+    "sleep_scene": {
+      "checks": 5,
+      "failures": 0
+    },
+    "first_day": {
+      "checks": 87,
+      "failures": 0
+    }
+  },
+  "capture_counts": {
+    "total": 24,
+    "pedidos_per_width": 5,
+    "first_day_per_width": 7,
+    "widths": [
+      640,
+      780
+    ],
+    "height": 360
+  },
+  "capture_bytes_sha256_dimensions_verified": true,
+  "all_24_images_visually_inspected": true,
+  "captures": [
+    {
+      "file": "capturas/pedidos-640x360/pf36_01_loja_reserva.png",
+      "bytes": 89544,
+      "sha256": "158f206c12f8b3c4c90781586b9b0cf9721b7799270984ebd9cbf20cd29638d9"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_02_pedidos.png",
+      "bytes": 92252,
+      "sha256": "707cf6c05a5f844211433f16eb7c191ca2ed7c5b7d899828c456dc64f3add2d6"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_03_caixa.png",
+      "bytes": 84067,
+      "sha256": "46bd15a6f115c4d8bbc3633fd865384088f92396096a6d711f577ee7cf3d3665"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_04_retirada_parcial.png",
+      "bytes": 88953,
+      "sha256": "eecb2ff327a11aa0662939962897db1f2a0f9c6cd0f5c98d502d5b1759a7f0cf"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_05_encomendas.png",
+      "bytes": 96729,
+      "sha256": "cf8553ffaabcb71d93913e880d95545cc223ab1e0b4795ae4fba6e39288daf81"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_01_primeira_manha.png",
+      "bytes": 488202,
+      "sha256": "35d145aa2ab4e571e0d0f48d97892a638b3221dd228656abc553f3f9bd257e87"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_02_plantio_rega.png",
+      "bytes": 500290,
+      "sha256": "9f03a44f30cb78fe5a9b60369b6520658b903e84fbdd5f28a0ede3e38845d1d0"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+      "bytes": 507209,
+      "sha256": "e7c8b35cd1135bc0bc4b0e63fab48d044272acccc62656384c92d5029a7ff182"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_04_pedidos_reais.png",
+      "bytes": 102052,
+      "sha256": "a4cff7d9167dbdc0ee88093e5ba507f88b3f241494aafbef67ef33d427647ef4"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_05_primeira_entrega.png",
+      "bytes": 506200,
+      "sha256": "e6cf1ef208ed2ae3023905e5a05bbb25362aeda74ed9fcb5bd7f1d4adb970ffb"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+      "bytes": 493138,
+      "sha256": "9b98b102fcc006b40f643ee501ea2c2db057935245c47e3453e705e7b57dff92"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_07_save_recarregado.png",
+      "bytes": 76510,
+      "sha256": "418b5f04014729827a53708a13ccf2067fd124cf5a0db9c7b7aaa990e47610bd"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_01_loja_reserva.png",
+      "bytes": 183711,
+      "sha256": "31a9c9c70f4c32b34dcec596b5156e03032e7a434ae4c45e10fb568b72d167bf"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_02_pedidos.png",
+      "bytes": 191187,
+      "sha256": "ced4defe74adcaafb5136647ce72cc01224c254ffd98b04f3884c0b3c59d4dbf"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_03_caixa.png",
+      "bytes": 182807,
+      "sha256": "dffe8e3f5c8be88f8cf7d14339abea463f67632a5033abe83abfcd539b81dbe4"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_04_retirada_parcial.png",
+      "bytes": 187774,
+      "sha256": "792ca8024cbdafdba6a4989797e74a1d84c3565398dbd9176ecd16e31753f7da"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_05_encomendas.png",
+      "bytes": 195740,
+      "sha256": "72178874eb5d49bce72503adf7168617bfb2f34f6c8645918a24b22f80776048"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_01_primeira_manha.png",
+      "bytes": 591425,
+      "sha256": "4d9b776257db263d2e223faa86854d93ff5c8b66a9f12cdcd6fbe88147337e70"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_02_plantio_rega.png",
+      "bytes": 611190,
+      "sha256": "d3891e6403e111e8dd1ddb7f00ba22feff8f0566bf569ad42e45baec09b6fde0"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+      "bytes": 632953,
+      "sha256": "5b90ff5a268c5fcb38c6e177e4bbcecd133c5407fc85ef8fc64b59d8710e9bad"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_04_pedidos_reais.png",
+      "bytes": 214571,
+      "sha256": "c2d0d71fd2da695f2ac81d8feaafff416e4d9f107cfd7e1be798984b333167cd"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_05_primeira_entrega.png",
+      "bytes": 596686,
+      "sha256": "ca54f34e5906eac47f4c0dab176e2b3a9ceee0a5d5340764bd196f4281ed7978"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+      "bytes": 608112,
+      "sha256": "9c7b773f08a3e7cae6b9382d4b5a4ee6aab9788431e7fd23583caba14de07fba"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_07_save_recarregado.png",
+      "bytes": 177493,
+      "sha256": "64137f8d4b5a67d26820d693e95daf2e3dbd7f3888d79192581e5c6d57fc091d"
+    }
+  ],
+  "first_day_scene_results": {
+    "640": {
+      "checks": 30,
+      "coop_entry": {
+        "canonical": {
+          "a": [
+            1223.62,
+            315.62
+          ],
+          "b": [
+            1237.33,
+            320.0
+          ]
+        },
+        "collision": "",
+        "door_mid": "(1232.555, 318.475)",
+        "end": "(1242.881, 309.0212)",
+        "room": "galinheiro"
+      },
+      "day": 101,
+      "door_actions": {
+        "closed": "Abrir porta",
+        "open": "Fechar porta"
+      },
+      "failures": 0,
+      "feed_inventory": 9.0,
+      "feed_trough": 1.0,
+      "hens": 1,
+      "images": 7,
+      "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+      "minute": 360.0,
+      "money": 463,
+      "positions_scripted": true,
+      "rendered": true,
+      "resources_granted": false
+    },
+    "780": {
+      "checks": 30,
+      "coop_entry": {
+        "canonical": {
+          "a": [
+            1223.62,
+            315.62
+          ],
+          "b": [
+            1237.33,
+            320.0
+          ]
+        },
+        "collision": "",
+        "door_mid": "(1232.555, 318.475)",
+        "end": "(1242.881, 309.0212)",
+        "room": "galinheiro"
+      },
+      "day": 101,
+      "door_actions": {
+        "closed": "Abrir porta",
+        "open": "Fechar porta"
+      },
+      "failures": 0,
+      "feed_inventory": 9.0,
+      "feed_trough": 1.0,
+      "hens": 1,
+      "images": 7,
+      "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+      "minute": 360.0,
+      "money": 463,
+      "positions_scripted": true,
+      "rendered": true,
+      "resources_granted": false
+    }
+  },
+  "visual_observations": [
+    {
+      "id": "PF37-V3",
+      "status": "confirmado tecnicamente nas capturas",
+      "detail": "Modal centralizado sem joystick, botões de mundo ou HUD nas laterais; mundo escurecido atrás. HUD e controles reaparecem nas cenas de entrega e cocho."
+    },
+    {
+      "id": "PF37-V4",
+      "status": "confirmado tecnicamente nas capturas",
+      "detail": "Vaca é um bovino lateral distinto da ave nas ofertas. Nome, quantidade e requisito de pasto permanecem legíveis nas duas larguras. Arte existente PixelLab classificada candidata ativa; sem aprovação humana registrada."
+    },
+    {
+      "id": "PF36-regressao-entrega",
+      "status": "confirmado tecnicamente nas capturas",
+      "detail": "Pedidos mostram 30 kg em trânsito, 30 kg na caixa e 28 kg restantes após retirada parcial; encomenda de Helena mostra 2 queijos por 34 moedas."
+    },
+    {
+      "id": "PF37-primeiro-dia",
+      "status": "confirmado tecnicamente nas capturas e JSONs",
+      "detail": "Orçamento inicial de 500 moedas, rega de 40 L, reforma, três compras, primeira entrega, manejo de 1 kg no cocho e inventário com 9 kg de ração e 1 bandeja após recarga. Duas execuções renderizadas com 30 verificações, zero falhas, sete imagens, nenhuma concessão de recursos e legendas da porta coerentes."
+    }
+  ],
+  "findings": [],
+  "inspection_outcome": "Diagnóstico concluído com success. As 24 imagens foram inspecionadas; legenda da porta corrigida e nenhum achado visual material novo. Resultado do integrado principal permanece separado.",
+  "additional_material_visual_findings": [],
+  "limits": [
+    "Sem teste físico no Galaxy S23.",
+    "Sem aprovação artística humana ou declaração de qualidade comercial.",
+    "Capturas usam posições dirigidas; não demonstram percurso espontâneo completo nem autonomia da galinha até o cocho.",
+    "A suite de ciclo termina no dia 136 com hens=0; não afirmar saúde ou manejo sustentados até esse dia.",
+    "Integrado 47594384495 acompanhado separadamente pela raiz; este relatório não declara seu resultado."
+  ],
+  "repository_files_changed_by_this_inspection": false,
+  "resolved_findings": [
+    {
+      "id": "PF37-door-label-inverted",
+      "status": "corrigido e confirmado tecnicamente nas duas resoluções",
+      "original_source_commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+      "fixed_source_commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+      "file": "godot/scripts/campaign_scene.gd",
+      "detail": "Porta fechada oferece Abrir porta; porta aberta oferece Fechar porta. As quatro capturas relevantes mostram a legenda coerente e os dois JSONs registram exatamente essas ações.",
+      "evidence": [
+        "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+        "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+        "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+        "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png"
+      ],
+      "json_evidence": [
+        "capturas/primeiro-dia-640x360/pf37_first_day_scene.json",
+        "capturas/primeiro-dia-780x360/pf37_first_day_scene.json"
+      ]
+    }
+  ],
+  "previous_attempts": [
+    {
+      "source_commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+      "run_id": 47593851325,
+      "artifact_id": 15963512900,
+      "inspection_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/diagnostic-1d9b87b-inspection.json",
+      "inspection_sha256": "1386339d27a5717a51b9198df02d76ec958c761eb6ed99a69514b5616e7d0592",
+      "finding": "Legenda da porta invertida, agora corrigida; tentativa preservada sem alterações."
+    }
+  ]
+}

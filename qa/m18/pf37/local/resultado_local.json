@@ -1,0 +1,864 @@
+{
+  "schema": "ilha-viva.pf37.local-evidence.v1",
+  "published_reference": {
+    "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+    "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+  },
+  "association_note": "As evidências iniciais continuam associadas à referência 1d9b87b. A correção posterior de legenda da porta e seu positivo 23/0 estão associados a 3ff8d3c, conferido diretamente no checkout com tree 33ef050. Nenhum log anterior foi substituído.",
+  "engine": {
+    "version": "4.6.3.stable.official",
+    "build": "7d41c59c4",
+    "binary": "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64"
+  },
+  "environment": {
+    "platform": "Linux",
+    "display": "headless"
+  },
+  "ci_status_reported_when_requested": [
+    {
+      "run_id": "47593851194",
+      "kind": "integrated",
+      "status": "running",
+      "approved": false
+    },
+    {
+      "run_id": "47593851325",
+      "kind": "diagnostic",
+      "status": "running",
+      "approved": false
+    }
+  ],
+  "negative_control_note": "Negativos documentam critérios que detectaram causas corrigidas. Número de asserções falhas não é número de bugs adicionais ou remanescentes.",
+  "exit_code_note": "Exit codes só aparecem quando observados diretamente ou informados pelo executor. Ausência do campo significa que o código de saída não foi preservado nesta catalogação; marcadores e contagens vêm do próprio log.",
+  "readme": {
+    "file": "README.md",
+    "bytes": 4296,
+    "sha256": "c57ef3820754d90e6bf7537dfbe8b68dd835d36294fad2adf10ad76f469c7596"
+  },
+  "artifacts": [
+    {
+      "file": "modal-ui-final.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-ui-final.log",
+      "kind": "positive",
+      "subject": "PF-36.9 / PF-37: apresentação e entrada modal",
+      "variant": "Integração final, incluindo sincronização imediata após cancelar obra.",
+      "result": {
+        "checks": 90,
+        "failures": 0,
+        "success_marker": "PF37_MODAL_UI_OK"
+      },
+      "command": {
+        "argv": [
+          "timeout",
+          "30s",
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "godot",
+          "--script",
+          "res://scripts/tests/modal_ui_tests.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {},
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-ui-final.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Comando confirmado pelo root; espaços normalizados e argv separado do redirecionamento.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "Fixture com HUD, loop de integração e física reais, sem carregar a paisagem.",
+        "Headless em 640x360 e 780x360; não substitui captura renderizada ou S23."
+      ],
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "line_count": 4,
+      "markers": [
+        "PF37_MODAL_UI {\"checks\":90,\"failures\":0}",
+        "PF37_MODAL_UI_OK"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "modal-ui-baseline.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-ui-baseline.log",
+      "kind": "negative_control",
+      "subject": "PF-36.9 / PF-37: contraste do menu anterior",
+      "variant": "Cópia isolada do projeto com somente campaign_menu.gd e touch.gd restaurados de c2834dc35e423ddab70a94171362439b1a65e146. Hook novo do Vale mantido.",
+      "result": {
+        "checks": 70,
+        "failures": 17,
+        "exit_code_observed": 1,
+        "expected_failure": true
+      },
+      "command": {
+        "argv": [
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-baseline-project",
+          "-s",
+          "res://scripts/tests/modal_ui_tests.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-baseline-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-ui-baseline.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Registro direto da execução pelo agente orders_ui",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "Usa a versão da suite anterior ao caso de cancelamento, cujo positivo tinha 80 verificações.",
+        "Dez medições de geometria são puladas quando o backdrop não existe; por isso o negativo tem 70 verificações.",
+        "As 17 asserções reprovadas demonstram critérios detectados, não 17 bugs novos ou remanescentes.",
+        "A cópia transitória de projeto não integra este pacote."
+      ],
+      "bytes": 5879,
+      "sha256": "3431f0dffcf9ff66b833352b4a8393650b45a906338e78a7635b0eb3e1c334d2",
+      "line_count": 98,
+      "markers": [
+        "PF37_MODAL_UI {\"checks\":70,\"failures\":17}"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 17,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "modal-ui-cancel-before.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-ui-cancel-before.log",
+      "kind": "negative_control",
+      "subject": "PF-37: cancelamento de obra sob modal",
+      "variant": "Integração PF-37 antes da chamada imediata a _sync_world_modal no ramo cancel_work.",
+      "result": {
+        "checks": 90,
+        "failures": 4,
+        "exit_code_observed": 1,
+        "expected_failure": true
+      },
+      "command": {
+        "argv": [
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+          "-s",
+          "res://scripts/tests/modal_ui_tests.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-cancel-suite-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-ui-cancel-before.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Registro direto da execução pelo agente orders_ui",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "As quatro falhas são dois critérios do mesmo defeito em duas larguras: frozen imediato e posição após um passo físico.",
+        "O defeito foi corrigido na fonte publicada; modal-ui-final.log preserva o positivo 90/0."
+      ],
+      "bytes": 1384,
+      "sha256": "b4f0f6e7fc474d35960bfab09f1bf83f31699342dad4d592b97a8620728077ee",
+      "line_count": 23,
+      "markers": [
+        "PF37_MODAL_UI {\"checks\":90,\"failures\":4}"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 4,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "modal-cancel-before.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-cancel-before.log",
+      "kind": "reproduction",
+      "subject": "PF-37: medida do movimento depois de cancelar",
+      "variant": "Botão real de cancelar obra, madeira coletada pelo modelo, antes da sincronização imediata.",
+      "result": {
+        "exit_code_observed": 1,
+        "movement_reproduced": true,
+        "travel_px": 0.0416666679084301,
+        "work_cancelled": true,
+        "menu_visible": true,
+        "touch_blocked": true,
+        "hero_frozen_after_callback": false
+      },
+      "command": {
+        "argv": [
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+          "-s",
+          "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-cancel-probe.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-cancel-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-cancel-before.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Registro direto da execução pelo agente orders_ui",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "Probe de um passo físico, sem conclusão sobre distância acumulada em gameplay.",
+        "O exit 1 é o resultado intencional quando o movimento é reproduzido, sem erro de script.",
+        "O código do probe está preservado em modal-cancel-probe.gd; sobre a fonte corrigida ele verifica ausência de movimento."
+      ],
+      "bytes": 358,
+      "sha256": "ff06cdd9f4571607cfd3a7f3e15c228ef57086aaa9836bda9f920b7dcc1c3dc1",
+      "line_count": 3,
+      "markers": [
+        "PF37_CANCEL_PROBE {\"after_callback\":{\"blocked\":true,\"frozen\":false,\"menu\":true,\"position\":\"(0.0, 0.0)\",\"work_cancelled\":true},\"after_physics\":\"(0.041667, 0.0)\",\"before\":{\"blocked\":true,\"frozen\":true,\"menu\":true,\"position\":\"(0.0, 0.0)\",\"repair_ok\":true},\"travel_px\":0.0416666679084301}"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "modal-cancel-probe.gd",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/modal-cancel-probe.gd",
+      "kind": "reproduction_source",
+      "subject": "Fonte do probe de cancelamento",
+      "variant": "Código usado para gerar modal-cancel-before.log.",
+      "result": null,
+      "command": null,
+      "limits": [
+        "Depende dos scripts do projeto e da classe TestVale em modal_ui_tests.gd.",
+        "Preservado como evidência pequena; não é script de produção nem nova etapa automática do CI."
+      ],
+      "bytes": 2300,
+      "sha256": "a29845df24966531dc44ab29fe7818ab37aaabbeb603639d36e351f1933d49ac",
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "pedidos-ui.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/pedidos-ui.log",
+      "kind": "positive",
+      "subject": "Regressão de loja, pedidos e encomendas",
+      "variant": "Executado após a mudança de estrutura do menu e touch nesta rodada, antes do caso adicional de cancelamento de obra.",
+      "result": {
+        "checks": 42,
+        "failures": 0,
+        "exit_code_observed": 0,
+        "success_marker": "PF36_PEDIDOS_UI_OK"
+      },
+      "command": {
+        "argv": [
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+          "-s",
+          "res://scripts/tests/pedidos_ui_tests.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/ui-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/pedidos-ui.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Registro direto da execução pelo agente orders_ui",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "Controles e callbacks reais em fixture de UI com WorldSim.",
+        "Não é avaliação visual, toque físico ou novo teste completo de economia."
+      ],
+      "bytes": 135,
+      "sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530",
+      "line_count": 4,
+      "markers": [
+        "PF36_PEDIDOS_UI {\"checks\":42,\"failures\":0}",
+        "PF36_PEDIDOS_UI_OK"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "animal-icons-positive.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/animal-icons-positive.log",
+      "kind": "positive",
+      "subject": "PF-36.10 / PF-37: representação bovina nos controles",
+      "variant": "Kit mapeia vaca para cow; ui_icon usa frame bovino PixelLab existente.",
+      "result": {
+        "checks": 17,
+        "failures": 0,
+        "exit_code_reported": 0,
+        "success_marker": "PF37_ANIMAL_ICONS_OK"
+      },
+      "command": {
+        "argv": [
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/7630c5cc7a67/ilha-viva/godot",
+          "-s",
+          "res://scripts/tests/animal_icon_tests.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/animal-icons-positive-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/animal-icons-positive.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "argv, ambiente e exit code confirmados pelo agente ci_audit.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "Verifica recurso e controles de oferta, pedido e histórico.",
+        "Reutilização de arte existente; não comprova aprovação artística humana."
+      ],
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+      "line_count": 4,
+      "markers": [
+        "PF37_ANIMAL_ICONS {\"checks\":17,\"failures\":0}",
+        "PF37_ANIMAL_ICONS_OK"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "animal-icons-negative.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/animal-icons-negative.log",
+      "kind": "negative_control",
+      "subject": "PF-36.10 / PF-37: contraste do agrupamento antigo de animais",
+      "variant": "Fixture isolada altera somente ui_kit.gd para agrupar galinha, galo e vaca em animal; ui_icon.gd e teste permanecem corrigidos.",
+      "result": {
+        "checks": 17,
+        "failures": 4,
+        "exit_code_reported": 1,
+        "expected_failure": true
+      },
+      "command": {
+        "argv": [
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/7630c5cc7a67/qa-pf37/animal-icons-negative-rxf3vimz",
+          "-s",
+          "res://scripts/tests/animal_icon_tests.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/animal-icons-negative-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/animal-icons-negative.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "argv, ambiente, mutação isolada e exit code confirmados pelo agente ci_audit.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "As quatro falhas cobrem oferta bovina, distinção da ave, pedido e histórico do mesmo mapeamento.",
+        "Fixture copiou project.godot e scripts, com symlinks para assets/importados; esses dados grandes não foram copiados para este pacote."
+      ],
+      "bytes": 1296,
+      "sha256": "e22fa187a71d4b451f9162394fb46e625239d7113702e00880b98ab07a7bf3d3",
+      "line_count": 23,
+      "markers": [
+        "PF37_ANIMAL_ICONS {\"checks\":17,\"failures\":4}"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 4,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "sleep-positive.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/sleep-positive.log",
+      "kind": "positive",
+      "subject": "PF-37: reentrância do sono",
+      "variant": "Guard sleeping ativo no método assíncrono e em perform.",
+      "result": {
+        "checks": 5,
+        "failures": 0,
+        "start_day": 100,
+        "end_day": 101,
+        "nights_notified": 1,
+        "success_marker": "PF37_SLEEP_OK"
+      },
+      "command": {
+        "argv": [
+          "timeout",
+          "30s",
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "godot",
+          "--script",
+          "res://scripts/tests/sleep_scene_tests.gd"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {},
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/sleep-positive.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Comando confirmado pelo root; nenhum override de áudio ou XDG_DATA_HOME foi relatado para esta execução.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "Método assíncrono e WorldSim reais, com fixture de apresentação.",
+        "O teste de sono não valida o desenho da animação ou o input em um aparelho; a suite modal cobre o estado combinado de bloqueio."
+      ],
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "line_count": 4,
+      "markers": [
+        "PF37_SLEEP {\"checks\":5,\"end_day\":101,\"failures\":0,\"nights_notified\":1,\"start_day\":100}",
+        "PF37_SLEEP_OK"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "sleep-before.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37-sleep-before.log",
+      "kind": "negative_control",
+      "subject": "PF-37: reprodução anterior do sono duplicado",
+      "variant": "Implementação anterior ao guard sleeping; duas chamadas durante a mesma animação.",
+      "result": {
+        "checks": 5,
+        "failures": 2,
+        "start_day": 100,
+        "end_day": 102,
+        "nights_notified": 2,
+        "expected_failure": true
+      },
+      "command": null,
+      "known_invocation": {
+        "engine": "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "script": "res://scripts/tests/sleep_scene_tests.gd",
+        "provenance": "Root confirmou mesmo script e engine; argv completo anterior à compactação não está disponível."
+      },
+      "limits": [
+        "Duas asserções reprovadas comprovam o mesmo defeito: duas noites e duas notificações.",
+        "Não é falha adicional do HEAD publicado."
+      ],
+      "bytes": 774,
+      "sha256": "2456e4350527727b27b21b2d159bc0f25fe0c3c9699fc19544cc02741982a6ae",
+      "line_count": 13,
+      "markers": [
+        "PF37_SLEEP {\"checks\":5,\"end_day\":102,\"failures\":2,\"nights_notified\":2,\"start_day\":100}"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 2,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "flow-headless.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/flow-headless.log",
+      "kind": "positive",
+      "subject": "Fluxo real M08 com confirmação do criador pelo callback do botão",
+      "variant": "Cena real, --campaign --fluxo, sem renderização.",
+      "result": {
+        "success_marker": "M08_FLUXO_OK",
+        "script_errors_in_log": 0,
+        "cleanup_warnings_in_log": 0
+      },
+      "command": {
+        "argv": [
+          "timeout",
+          "90s",
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "godot",
+          "--",
+          "--campaign",
+          "--fluxo"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/flow-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/flow-headless.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Comando confirmado pelo root.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "O roteiro emite pressed no botão real de confirmar aparência; não simula rolagem e toque físico no criador.",
+        "Fluxo headless valida estado e callbacks, não acabamento visual ou Android físico."
+      ],
+      "bytes": 1090,
+      "sha256": "bbc4b2713ce2c0d8866100aa442cf7b21ceca071f7943925687c7f1c05d87912",
+      "line_count": 19,
+      "markers": [
+        "M08_FLUXO_OK"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      }
+    },
+    {
+      "file": "first-day-scene-headless.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/first-day-scene-headless.log",
+      "kind": "positive",
+      "subject": "Cena dirigida do primeiro dia até a segunda manhã",
+      "variant": "--primeiro-dia --qa-no-images com orçamento inicial e recursos reais.",
+      "result": {
+        "checks": 21,
+        "failures": 0,
+        "success_marker": "PF37_FIRST_DAY_SCENE_OK",
+        "rendered": false,
+        "images": 0,
+        "resources_granted": false,
+        "positions_scripted": true
+      },
+      "command": {
+        "argv": [
+          "timeout",
+          "60s",
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "godot",
+          "--",
+          "--campaign",
+          "--capture-dir=/workspace/scratch/7630c5cc7a67/qa-pf37/first-day-headless",
+          "--primeiro-dia",
+          "--qa-no-images"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/scene-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/first-day-scene-headless.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Comando final confirmado pelo root.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "O marcador M04_CAPTURE_OK não representa imagem produzida nesta execução: rendered=false e images=0.",
+        "Roteiro posiciona o herói entre tarefas e usa modo de captura; não é playtest contínuo espontâneo.",
+        "Valida porta fechada bloqueando, abertura contextual, passagem física, manejo e save/reload.",
+        "Não valida trajeto espontâneo da galinha até o cocho, Android físico ou avaliação visual."
+      ],
+      "bytes": 1736,
+      "sha256": "d2fb5d26fd6cbaf721ce497af79c6581adf50c58319574501476c3d9b72b6e18",
+      "line_count": 21,
+      "markers": [
+        "PF37_COOP_ENTRY {\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"}",
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":21,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":0,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":false,\"resources_granted\":false}",
+        "M04_CAPTURE_OK"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      },
+      "source_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      },
+      "association_note": "Evidência anterior preservada de 21 verificações, sem as duas asserções novas dos rótulos da porta."
+    },
+    {
+      "file": "pf37_first_day_scene.json",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/first-day-headless/pf37_first_day_scene.json",
+      "kind": "machine_report",
+      "subject": "Relatório da mesma cena headless do primeiro dia",
+      "variant": "Arquivo produzido pela execução documentada em first-day-scene-headless.log.",
+      "result": {
+        "checks": 21,
+        "rendered": false,
+        "images": 0,
+        "day": 101,
+        "money": 463,
+        "hens": 1,
+        "feed_inventory": 9.0,
+        "feed_trough": 1.0
+      },
+      "command_ref": "first-day-scene-headless.log",
+      "limits": [
+        "Complementa o log da mesma execução; não é um ensaio adicional nem captura visual."
+      ],
+      "bytes": 553,
+      "sha256": "9e40a174b45f053267c54ce1d455cbe471b6a74ce569900af4357ae9ea524c1c",
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      },
+      "source_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      },
+      "association_note": "Evidência anterior preservada de 21 verificações, sem as duas asserções novas dos rótulos da porta."
+    },
+    {
+      "file": "door-label-before.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/door-label-before.log",
+      "kind": "negative_control",
+      "subject": "PF-37.8: rótulo contextual da porta em desacordo com o estado físico",
+      "evidence_reference": {
+        "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+        "tree": "251a8b19825286d77a17a631e06726868704ea36"
+      },
+      "variant": "Comportamento de actions_here anterior à correção, com harness instrumentado para verificar rótulos nos estados fechado e aberto.",
+      "association_note": "O runtime mantém o mapeamento incorreto da referência 1d9b87b; o harness contém duas verificações novas e não é a árvore original intacta desse commit.",
+      "result": {
+        "checks": 18,
+        "failures": 2,
+        "exit_code_reported": 23,
+        "expected_failure": true,
+        "rendered": false,
+        "images": 0,
+        "door_actions": {
+          "closed": "Fechar porta",
+          "open": "Abrir porta"
+        }
+      },
+      "command": {
+        "argv": [
+          "timeout",
+          "60s",
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "godot",
+          "--",
+          "--campaign",
+          "--capture-dir=/workspace/scratch/7630c5cc7a67/qa-pf37/door-before",
+          "--primeiro-dia",
+          "--qa-no-images"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/door-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/door-label-before.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Mesmo comando de primeiro dia confirmado pelo root, com destinos door-before/door-after e paths absolutos expandidos.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "As duas falhas são dos rótulos invertidos, não uma falha de colisão.",
+        "O bloqueio físico da porta fechada passou; a execução termina pelos rótulos antes da tentativa final de travessia aberta.",
+        "ERROR: Capturas falharam é o encerramento esperado do harness após a reprovação dos rótulos.",
+        "A raiz identificou o problema em captura renderizada; este arquivo preserva a reprodução headless, sem imagens."
+      ],
+      "bytes": 2264,
+      "sha256": "1be0c84d35070aee136486a691e1b360f2c67defb711c2104c634fd54b69645e",
+      "line_count": 35,
+      "markers": [
+        "PF37_FIRST_DAY_SCENE_FAIL {\"checks\":16,\"door_actions\":{\"closed\":\"Fechar porta\"},\"failures\":1,\"images\":0,\"positions_scripted\":true,\"rendered\":false,\"resources_granted\":false}",
+        "PF37_FIRST_DAY_SCENE_FAIL {\"checks\":18,\"door_actions\":{\"closed\":\"Fechar porta\",\"open\":\"Abrir porta\"},\"failures\":2,\"images\":0,\"positions_scripted\":true,\"rendered\":false,\"resources_granted\":false}"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 2,
+      "aggregate_failure_line_count": 1
+    },
+    {
+      "file": "door-label-after.log",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/door-label-after.log",
+      "kind": "positive",
+      "subject": "PF-37.8: rótulos de abrir e fechar coerentes com a porta real",
+      "evidence_reference": {
+        "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+        "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+      },
+      "source_reference": {
+        "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+        "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+      },
+      "variant": "Condição de actions_here corrigida; porta fechada oferece Abrir porta e aberta oferece Fechar porta.",
+      "result": {
+        "checks": 23,
+        "failures": 0,
+        "exit_code_reported": 0,
+        "success_marker": "PF37_FIRST_DAY_SCENE_OK",
+        "rendered": false,
+        "images": 0,
+        "door_actions": {
+          "closed": "Abrir porta",
+          "open": "Fechar porta"
+        }
+      },
+      "command": {
+        "argv": [
+          "timeout",
+          "60s",
+          "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "godot",
+          "--",
+          "--campaign",
+          "--capture-dir=/workspace/scratch/7630c5cc7a67/qa-pf37/door-after",
+          "--primeiro-dia",
+          "--qa-no-images"
+        ],
+        "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+        "environment_overrides": {
+          "XDG_DATA_HOME": "/workspace/scratch/7630c5cc7a67/qa-pf37/door-user"
+        },
+        "stdout_file": "/workspace/scratch/7630c5cc7a67/qa-pf37/door-label-after.log",
+        "stderr": "mesmo arquivo de stdout",
+        "provenance": "Mesmo comando de primeiro dia confirmado pelo root, com destinos door-before/door-after e paths absolutos expandidos.",
+        "environment_limit": "Somente overrides conhecidos; não é um snapshot completo do ambiente."
+      },
+      "limits": [
+        "Headless: rendered=false e images=0, apesar do marcador legado M04_CAPTURE_OK.",
+        "O mesmo roteiro verifica bloqueio fechado, abertura contextual e travessia física aberta, sem alteração de geometria para corrigir o texto.",
+        "Não valida toque físico, aprovação visual ou trajeto espontâneo da galinha."
+      ],
+      "bytes": 1811,
+      "sha256": "9b7f27de200d325e10af662ebf8f40286a2234579df69dea9d7351effb384ed9",
+      "line_count": 21,
+      "markers": [
+        "PF37_COOP_ENTRY {\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"}",
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":23,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":0,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":false,\"resources_granted\":false}",
+        "M04_CAPTURE_OK"
+      ],
+      "script_error_lines": [],
+      "cleanup_warning_lines": [],
+      "assertion_error_line_count": 0,
+      "aggregate_failure_line_count": 0
+    },
+    {
+      "file": "door-after/pf37_first_day_scene.json",
+      "source": "/workspace/scratch/7630c5cc7a67/qa-pf37/door-after/pf37_first_day_scene.json",
+      "kind": "machine_report",
+      "subject": "Relatório do primeiro dia após a correção dos rótulos da porta",
+      "evidence_reference": {
+        "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+        "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+      },
+      "source_reference": {
+        "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+        "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+      },
+      "variant": "Relatório da mesma execução de door-label-after.log; preservado em subpasta para não substituir o JSON anterior de 21 verificações.",
+      "result": {
+        "checks": 23,
+        "failures": 0,
+        "rendered": false,
+        "images": 0,
+        "door_actions": {
+          "closed": "Abrir porta",
+          "open": "Fechar porta"
+        },
+        "day": 101,
+        "money": 463,
+        "hens": 1,
+        "feed_inventory": 9.0,
+        "feed_trough": 1.0
+      },
+      "command_ref": "door-label-after.log",
+      "limits": [
+        "Complementa o log da mesma execução, sem constituir ensaio adicional ou captura visual."
+      ],
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    }
+  ],
+  "excluded": [
+    "caches",
+    "assets",
+    "projetos temporários completos",
+    "saves de usuário",
+    "credenciais",
+    "artefatos de CI ainda não validados"
+  ],
+  "reference_history": [
+    {
+      "commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+      "tree": "251a8b19825286d77a17a631e06726868704ea36"
+    },
+    {
+      "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+      "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+    }
+  ],
+  "evidence_reference_note": "evidence_reference agrupa os registros pela fonte publicada da rodada; variantes negativas e instrumentações estão descritas por entrada e não significam execução da árvore publicada intacta.",
+  "ci_status_note": "Os registros ci_status_reported_when_requested preservam o estado informado no pedido inicial; não atestam execução ou aprovação da fonte posterior 3ff8d3c.",
+  "door_label_addendum": {
+    "source_reference": {
+      "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+      "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+    },
+    "cause": "Condição invertida em CampaignScene.actions_here para compor o rótulo da ação door.",
+    "collision_fix": false,
+    "before": "door-label-before.log",
+    "after": "door-label-after.log",
+    "report": "door-after/pf37_first_day_scene.json",
+    "discovery_provenance": "Achado em captura renderizada informado pelo root; este pacote contém os contrastes locais headless.",
+    "checkout_verified": {
+      "commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+      "tree": "33ef05076dd04cb949e1a24073e9f518b81021c2"
+    }
+  }
+}

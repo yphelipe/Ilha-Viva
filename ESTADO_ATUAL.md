@@ -1,6 +1,15 @@
 # Estado atual | Ilha Viva
 
-## Vigência PF-36 | 05/12/2026
+## Vigência PF-37 | 05/12/2026
+
+Continuar `claude/chatgpt-m18-continuidade`, fonte `3ff8d3c8e9f5c9dfe662cb63074be16295a1e719`, Godot 4.6.3 e marco M18-PF37. Modal/HUD/gestos, cancelamento de obra, ícone bovino, sono sem reentrada, virada dos moradores, contabilidade da madeira vendida e elegibilidade de cultivos foram corrigidos. A inspeção da primeira tentativa encontrou também a legenda invertida da porta; a fonte vigente corrige os dois sentidos e acrescenta a regressão.
+
+Testes locais: modal 90/0, ícones 17/0, sono 5/0, modelos do primeiro dia 87/0 e cena dirigida final 23/0 sem imagens. O fluxo de título/criador usa o botão real. A cena usa recursos iniciais reais e comprova entrada física, cocho e save, com posições dirigidas e fauna pausada. Integrado `47594384495` e diagnóstico `47594384500` concluíram com sucesso; primeiro dia renderizado 30/0 por largura, APK ARM64 em paisagem e projeto com hashes conferidos. Evidências e downloads ficam no snapshot PF-37. A próxima prioridade é verificar a rota espontânea da galinha entregue até abrigo e alimento, incluindo a diferença entre cena observada e LOD. Corrigir também PF-37.V5: o aviso de sede encobre parte da informação do cocho, em composição preexistente. S23, aprovação artística humana e pendências históricas de oclusão permanecem abertas. Nenhuma nota qualitativa foi atribuída; zero gasto PixelLab.
+
+Estado verificável: [CP-2026-12-05-PF37](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-05-PF37.md).
+
+
+## Registro histórico PF-36 | 05/12/2026
 
 Retomar `claude/chatgpt-m18-continuidade`, fonte tecnicamente validada `93baa61f3fd64f977703b0e19ffb926edaafc70a`. Godot 4.6.3 permanece principal; Campo 20 é oráculo. PF-36 corrige reserva de compras, prazo de entrega, retirada parcial, cotação das encomendas e encerramento do áudio. CI integrado `47589050259` e diagnóstico `47589050280` concluídos com sucesso: pedidos 98/0, UI 42/0, áudio 9/0, regressão M04 e fluxo sem erros de limpeza.
 
@@ -8,7 +17,7 @@ APK ARM64, projeto e hashes conferidos, dez capturas finais e provas estão em [
 
 ## Registros históricos preservados
 
-As vigências e limitações abaixo descrevem suas respectivas datas; a retomada atual é a PF-36 acima.
+As vigências e limitações abaixo descrevem suas respectivas datas; a retomada atual está na vigência mais recente acima.
 
 **Vigência CP-37 | Godot M05 implementado; CI do M04 verde (run 46661034918).** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável. M05: marcha sem deslizamento (rig procedural com IK, fase por distância, vistas E/W/S/N, 6 espécies), ecologia sustentável (biomassa zero em ~701 dias explicada e corrigida; fenologia, decomposição, mastro, frutos, sementes, regeneração, capacidade de suporte, fronteiras ecológicas separadas de manejo), 65 sprites procedurais de cenário, lanternas e sombras. Relatório [[GODOT_M05_RELATORIO]]. Arte e cardeal sem revisão humana; Android físico pendente.
 

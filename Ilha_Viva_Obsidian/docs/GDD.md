@@ -1,6 +1,6 @@
 # Game Design Document | Ilha Viva
 
-> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
@@ -664,3 +664,11 @@ Velocidades físicas: protagonista passeio 1,0 / caminhada 1,5 / corrida 3,4 m/s
 A compra compromete a capacidade conjunta de estoque, carga em trânsito e caixa pronta; animais ocupam a criação. A chegada anunciada para amanhã ocorre na próxima virada do calendário, preservando datas salvas. A caixa permite retirar a parte que cabe, conservando quantidade e C/N. A loja mostra o espaço comprometido e oferece ração/feno em 1 ou 10 kg. Cotação das encomendas inclui quantidade e relação e é a mesma aplicada na entrega; vencimento e mudanças de pedido/preço são revalidados no toque.
 
 Limites preservados: coletas posteriores ainda podem ocupar espaço reservado; produtos na caixa não envelhecem; compra fracionária mantém arredondamento legado. Não há retirada remota, nova arte ou mudança de schema. Evidências e pendências em [[checkpoints/CP-2026-12-05-PF36]].
+
+## PF-37 | Contratos rurais e interface, 05/12/2026
+
+O menu de campanha continua usando o relógio real da simulação, mas oculta o HUD e bloqueia movimento, toque e ações até terminar o fechamento. O título permanece pausado. O descanso não pode receber uma segunda execução enquanto a primeira está em andamento. Cancelar obra pelo menu respeita o mesmo bloqueio.
+
+Uma colheita só comprova a produção daquela cultura. A venda de madeira por encomenda registra a saída específica de matéria e continua permitindo salvar; não alterar a origem da madeira nem presumir vendas em saves já inconsistentes. A legenda da porta anuncia a ação disponível: Abrir quando fechada, Fechar quando aberta. O ícone da vaca reutiliza um frame PixelLab existente, sem nova geração ou aprovação artística.
+
+Evidências, versão, resultados e limites em [[checkpoints/CP-2026-12-05-PF37]]. O percurso dirigido do primeiro dia não prova a rota espontânea do animal ou a experiência no S23.

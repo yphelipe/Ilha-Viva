@@ -1,6 +1,6 @@
 # Roadmap e gates de produção
 
-> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
@@ -306,3 +306,13 @@ O ciclo de compras/reservas/retirada, o prazo, as encomendas e o encerramento de
 2. Avaliar o primeiro dia completo e realizar playtest no S23 quando disponível, incluindo toque, rolagem, áudio e recarga de save.
 3. Preservar e tratar as pendências cumulativas de oclusão, arquitetura, personagens/fauna, interface e autonomia regional.
 4. Produzir arte somente pelos gates PixelLab vigentes, após conciliação; não ampliar mapa para substituir a consolidação da base.
+
+## PF-37 | Continuidade de execução, 05/12/2026
+
+Fonte `3ff8d3c`: correções modais, sono, moradores, identidade da madeira, produção por cultura, ícone bovino e legenda da porta. Integrado e diagnóstico concluídos, APK e projeto conferidos. As provas locais, imagens e a distinção entre primeira tentativa e fonte final ficam em [[checkpoints/CP-2026-12-05-PF37]]. Preservar também os resultados PF-36.
+
+1. PF-38: observar uma galinha comprada, sem movê-la artificialmente, desde a entrega até abrigo, cocho e consumo. Comparar simulação observada, passagem da noite, LOD e recarga, preservando matéria e recursos reais.
+2. Investigar a continuidade do manejo antes de afirmar saúde ou produção sustentada. O teste de modelos PF-37 termina sem galinhas no dia 136 e não conduz seus nós até a ração.
+3. Se for necessário recuperar saves antigos já inválidos pela venda de madeira, exigir evidência suficiente de histórico ou backup. Não afrouxar a identidade de matéria para aceitar discrepâncias.
+4. Manter os gates físicos do S23, avaliação humana, arte/animação, oclusão específica e limites regionais. Testes técnicos e capturas não atribuem nota de diversão ou equivalência à referência.
+5. Corrigir PF-37.V5 no mesmo trabalho de manejo: o aviso “com sede” encobre a quantidade do cocho em 640×360 e 780×360. Comparação com a base confirma composição preexistente; preservar as imagens e exigir legibilidade das duas informações.

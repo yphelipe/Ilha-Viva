@@ -1,0 +1,98 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: 640x360: abertura: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:156)
+ERROR: FALHA: 640x360: animação em andamento: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:158)
+ERROR: FALHA: 640x360: fechamento mantém o bloqueio durante o fade
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:186)
+ERROR: FALHA: 640x360: fechamento: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:190)
+ERROR: FALHA: 640x360: menu reaberto: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:215)
+ERROR: FALHA: 640x360: viewport redimensionado com menu aberto: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:219)
+ERROR: FALHA: 640x360: sono mantém bloqueio e apresentação ao fechar
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:233)
+ERROR: FALHA: 640x360: cinemática mantém bloqueio e apresentação ao fechar
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:242)
+ERROR: FALHA: 780x360: abertura: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:156)
+ERROR: FALHA: 780x360: animação em andamento: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:158)
+ERROR: FALHA: 780x360: cliques nas duas laterais não atravessam nem fecham o menu
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:162)
+ERROR: FALHA: 780x360: fechamento mantém o bloqueio durante o fade
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:186)
+ERROR: FALHA: 780x360: fechamento: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:190)
+ERROR: FALHA: 780x360: menu reaberto: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:215)
+ERROR: FALHA: 780x360: viewport redimensionado com menu aberto: fundo modal existe
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] backdrop_fills (res://scripts/tests/modal_ui_tests.gd:80)
+       [2] run_width (res://scripts/tests/modal_ui_tests.gd:219)
+ERROR: FALHA: 780x360: sono mantém bloqueio e apresentação ao fechar
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:233)
+ERROR: FALHA: 780x360: cinemática mantém bloqueio e apresentação ao fechar
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/modal_ui_tests.gd:50)
+       [1] run_width (res://scripts/tests/modal_ui_tests.gd:242)
+PF37_MODAL_UI {"checks":70,"failures":17}

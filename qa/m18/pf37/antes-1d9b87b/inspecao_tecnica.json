@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-12-06T01:41:22.083575+00:00",
+  "reviewer": "ci_audit",
+  "metadata": {
+    "run_id": 47593851325,
+    "head_sha": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47593851325",
+    "updated_at": "2026-12-06T01:37:21Z",
+    "artifact_id": 15963512900,
+    "artifact_size": 7795875,
+    "artifact_sha256": "767fca187ffc62ffb86fdea8c33f5680291a6e5dd0bf3ac8940a38fbe2d3ceec",
+    "extracted_to": "/workspace/scratch/7630c5cc7a67/qa-pf37/diagnostic-1d9b87b"
+  },
+  "validation_scope": "Diagnóstico de código do checkout com recursos/imports do APK93; não é o integrado principal nem teste no aparelho.",
+  "source_hashes_verified": 120,
+  "gate_results": [
+    {
+      "variant": "animal-icons",
+      "engine_exit": 0,
+      "expected_marker": "PF37_ANIMAL_ICONS_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51"
+    },
+    {
+      "variant": "modal-ui",
+      "engine_exit": 0,
+      "expected_marker": "PF37_MODAL_UI_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+    },
+    {
+      "variant": "sleep-scene",
+      "engine_exit": 0,
+      "expected_marker": "PF37_SLEEP_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+    },
+    {
+      "variant": "first-day",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "81c536a112640d224ba4dd8566491f04d6e85be025bccaa7b74024eba84499ef"
+    },
+    {
+      "variant": "pedidos-640x360",
+      "engine_exit": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "0f67fd32b103672cec56cb6d8a04ba451190d396ee06201db0554ee2e2ed70e0"
+    },
+    {
+      "variant": "pedidos-780x360",
+      "engine_exit": 0,
+      "expected_marker": "PF36_CAPTURE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "d19d796a3006c679a0a36f1058fbbc80bb5d237b394b2b5bb38721f0c37225cd"
+    },
+    {
+      "variant": "primeiro-dia-640x360",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "390365a0dc96779f352378478842164bcf8f05f3b96dc514f901618e34a385de"
+    },
+    {
+      "variant": "primeiro-dia-780x360",
+      "engine_exit": 0,
+      "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log_sha256": "4776b11d9cfc1fee8d30c42936c600dbe3bfcae613016b47387d531c7189b488"
+    }
+  ],
+  "suite_counts": {
+    "animal_icons": {
+      "checks": 17,
+      "failures": 0
+    },
+    "modal_ui": {
+      "checks": 90,
+      "failures": 0
+    },
+    "sleep_scene": {
+      "checks": 5,
+      "failures": 0
+    },
+    "first_day": {
+      "checks": 87,
+      "failures": 0
+    }
+  },
+  "capture_counts": {
+    "total": 24,
+    "pedidos_per_width": 5,
+    "first_day_per_width": 7,
+    "widths": [
+      640,
+      780
+    ],
+    "height": 360
+  },
+  "capture_bytes_sha256_dimensions_verified": true,
+  "all_24_images_visually_inspected": true,
+  "captures": [
+    {
+      "file": "capturas/pedidos-640x360/pf36_01_loja_reserva.png",
+      "bytes": 89716,
+      "sha256": "14b667de3767f5aa5812be2c27c1b1878c4df98e52b28357d1cd08de0d7e1435"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_02_pedidos.png",
+      "bytes": 92303,
+      "sha256": "48ff608bb42d7f06a643074d6ac036785252d5e957576aa6666935c18930c6cf"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_03_caixa.png",
+      "bytes": 84300,
+      "sha256": "e4be06d01ee321af9d08b2a35f3e144f2740da08757313782de8f8b3d6bcf959"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_04_retirada_parcial.png",
+      "bytes": 88515,
+      "sha256": "9c14222df19cd85de55172565c6eeed364bf7d29aec93d58ebee90706eb53861"
+    },
+    {
+      "file": "capturas/pedidos-640x360/pf36_05_encomendas.png",
+      "bytes": 96371,
+      "sha256": "700d6c3243c53d1ec0436259d635d1b616918f97fc6bb707e2a4058e2454ba65"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_01_primeira_manha.png",
+      "bytes": 487829,
+      "sha256": "c5c23fcbabd27cf3a4edf156cb17a0bf4fa1388f6f8d9a4501228d306fcd7a3d"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_02_plantio_rega.png",
+      "bytes": 499394,
+      "sha256": "b1eff587f228ad0a2090d7675cd67468741647a6dbcc53969e605d95f9c13ffe"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+      "bytes": 507689,
+      "sha256": "9e799153e5ac6d9bf2d9a4cf9b202b2b7e5bad75fa92815f16e21f1ad58f04dd"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_04_pedidos_reais.png",
+      "bytes": 102046,
+      "sha256": "abc9858b94c478bdaa76525992593d50e1083961cfdb557f4b760d5293bd2355"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_05_primeira_entrega.png",
+      "bytes": 507331,
+      "sha256": "a11dc318e7a90ce6c48aca72a4e95836b13e61a3b0134e1e9e98b18c5fb4c511"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+      "bytes": 499085,
+      "sha256": "56fdb5b77472ae2b8709774ff261b7a196ae10d6417e6c2271021330c28292cb"
+    },
+    {
+      "file": "capturas/primeiro-dia-640x360/pf37_07_save_recarregado.png",
+      "bytes": 77377,
+      "sha256": "b9ba4ba4c60c4f76ab913e1a6e2b70e2dd9432c539f4ba7ee2fdb76c2e0450cb"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_01_loja_reserva.png",
+      "bytes": 183720,
+      "sha256": "80269be04a3d6c3143eb875b09ad13ac06e160e706270d5a7e39a56b9dec3efd"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_02_pedidos.png",
+      "bytes": 191185,
+      "sha256": "e0ce4d9f7ddc6d6e416700b60d4cdacf2f93dadcb6c71e15198b630c461f9091"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_03_caixa.png",
+      "bytes": 183258,
+      "sha256": "acab4e736859561eb68018545f648547c675bebeff01582a017d2dd5a8ad8b22"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_04_retirada_parcial.png",
+      "bytes": 188105,
+      "sha256": "a98bda101cf0eba09d3e0dc7d8683e09cce9c3073df4f370227824f4f464d755"
+    },
+    {
+      "file": "capturas/pedidos-780x360/pf36_05_encomendas.png",
+      "bytes": 195742,
+      "sha256": "18e694c201cf9899739f0677158c070926a125cd128d745041ba62a6278a83f4"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_01_primeira_manha.png",
+      "bytes": 591390,
+      "sha256": "0942a930d011526da73a9c378d46a50f417ec6df79f5d0e83248ad51e12ac001"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_02_plantio_rega.png",
+      "bytes": 609805,
+      "sha256": "44f2de56f16a82c8ab537f86c2861090b75860abffbf11eb9eae66a1ec58ad47"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+      "bytes": 633649,
+      "sha256": "3c2cafa1335bdeba4bee4408293fb12d8460774ec6a5f3cb8abccca677c48343"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_04_pedidos_reais.png",
+      "bytes": 214392,
+      "sha256": "eddc01f65c9a14f2d012af581ba446a8b28f8490c2347ec2be1def824a6d1fd8"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_05_primeira_entrega.png",
+      "bytes": 618234,
+      "sha256": "348751275032e4ab5c2717d6d827812ce65c86a86504bcc3d59b43fdc6e26bfa"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+      "bytes": 618217,
+      "sha256": "3556b0862931ed7d332f316c569576d41d333fda30505d50849bed7c816c24a7"
+    },
+    {
+      "file": "capturas/primeiro-dia-780x360/pf37_07_save_recarregado.png",
+      "bytes": 180839,
+      "sha256": "f81828dcfb69b9f50720e2d9bb432f58017f0e1e0868bd8b00b784680f1a2b18"
+    }
+  ],
+  "first_day_scene_results": {
+    "640": {
+      "checks": 28,
+      "coop_entry": {
+        "canonical": {
+          "a": [
+            1223.62,
+            315.62
+          ],
+          "b": [
+            1237.33,
+            320.0
+          ]
+        },
+        "collision": "",
+        "door_mid": "(1232.555, 318.475)",
+        "end": "(1242.881, 309.0212)",
+        "room": "galinheiro"
+      },
+      "day": 101,
+      "feed_inventory": 9.0,
+      "feed_trough": 1.0,
+      "hens": 1,
+      "images": 7,
+      "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+      "minute": 360.0,
+      "money": 463,
+      "positions_scripted": true,
+      "rendered": true,
+      "resources_granted": false
+    },
+    "780": {
+      "checks": 28,
+      "coop_entry": {
+        "canonical": {
+          "a": [
+            1223.62,
+            315.62
+          ],
+          "b": [
+            1237.33,
+            320.0
+          ]
+        },
+        "collision": "",
+        "door_mid": "(1232.555, 318.475)",
+        "end": "(1242.881, 309.0212)",
+        "room": "galinheiro"
+      },
+      "day": 101,
+      "feed_inventory": 9.0,
+      "feed_trough": 1.0,
+      "hens": 1,
+      "images": 7,
+      "limit": "Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.",
+      "minute": 360.0,
+      "money": 463,
+      "positions_scripted": true,
+      "rendered": true,
+      "resources_granted": false
+    }
+  },
+  "visual_observations": [
+    {
+      "id": "PF37-V3",
+      "status": "confirmado tecnicamente nas capturas",
+      "detail": "Modal centralizado sem joystick, botões de mundo ou HUD nas laterais; mundo escurecido atrás. HUD e controles reaparecem nas cenas de entrega e cocho."
+    },
+    {
+      "id": "PF37-V4",
+      "status": "confirmado tecnicamente nas capturas",
+      "detail": "Vaca é um bovino lateral distinto da ave nas ofertas. Nome, quantidade e requisito de pasto permanecem legíveis nas duas larguras. Arte existente PixelLab classificada candidata ativa; sem aprovação humana registrada."
+    },
+    {
+      "id": "PF36-regressao-entrega",
+      "status": "confirmado tecnicamente nas capturas",
+      "detail": "Pedidos mostram 30 kg em trânsito, 30 kg na caixa e 28 kg restantes após retirada parcial; encomenda de Helena mostra 2 queijos por 34 moedas."
+    },
+    {
+      "id": "PF37-primeiro-dia",
+      "status": "confirmado tecnicamente nas capturas e JSONs",
+      "detail": "Orçamento inicial de 500 moedas, rega de 40 L, reforma, três compras, primeira entrega, manejo de 1 kg no cocho e inventário com 9 kg de ração e 1 bandeja após recarga. Duas execuções renderizadas com 28 verificações, sete imagens e nenhum recurso concedido."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PF37-door-label-inverted",
+      "severity": "medium",
+      "status": "aberto nesta fonte; raiz prepara correção",
+      "origin": "identificado pela raiz e confirmado independentemente nas imagens/código pelo ci_audit",
+      "file": "godot/scripts/campaign_scene.gd",
+      "source_line": 350,
+      "detail": "actions_here usa Fechar porta quando doors.galinheiro=false e Abrir porta quando true, invertendo o contrato true=aberta.",
+      "evidence": [
+        "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+        "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+        "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+        "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png"
+      ]
+    }
+  ],
+  "inspection_outcome": "CI diagnóstico terminou success; não fechar PF37 nesta tentativa antes de corrigir/revalidar a legenda da porta.",
+  "additional_material_visual_findings": [],
+  "limits": [
+    "Sem teste físico no Galaxy S23.",
+    "Sem aprovação artística humana ou declaração de qualidade comercial.",
+    "Capturas usam posições dirigidas; não demonstram percurso espontâneo completo nem autonomia da galinha até o cocho.",
+    "A suite de ciclo termina no dia 136 com hens=0; não afirmar saúde ou manejo sustentados até esse dia.",
+    "Integrado 47593851194 acompanhado separadamente pela raiz; este relatório não declara seu resultado."
+  ],
+  "repository_files_changed_by_this_inspection": false
+}

@@ -1,6 +1,6 @@
 # Registro de decisões
 
-> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
@@ -178,3 +178,16 @@ Usuário definiu afastamento de animais e proteção da propriedade em vez de co
 - Dummy explícito permanece nos renders de CI sem dispositivo. O encerramento espera a liberação dos playbacks próprios e falha em caso de timeout, preservando streams compartilhados e o caminho normal de áudio. Integrado e diagnóstico estrito confirmados em `93baa61f`; manter guardas e provas PF-36.11/12 do snapshot.
 
 Contexto, causas e provas: [[checkpoints/CP-2026-12-05-PF36]].
+
+## PF-37 | Decisões de implementação, 05/12/2026
+
+- A autoridade do modal fica no Vale. Menu controla visibilidade/animação; HUD, toque e movimento seguem a mesma condição, inclusive até o fim do fechamento e após cancelar uma obra.
+- Sono marca estado antes de aguardar a animação. Novas ações durante esse intervalo são recusadas; uma conclusão corresponde a uma noite.
+- A atualização diária dos moradores recebe o estado raiz. A passagem da noite não cria outro subestado de moradores.
+- A saída de madeira por encomenda recebe contadores específicos de C/N e entra na identidade da madeira. Não reduzir o histórico de coleta nem relaxar validação de saves.
+- Produção agrícola é registrada por item. Saves antigos usam evidência específica disponível, sem inventar histórico e sem alterar encomendas abertas.
+- A vaca usa o frame PixelLab existente de 51 px; a interface não amplia sua resolução nativa. Não houve nova arte ou consumo de créditos.
+- A legenda da porta acompanha o estado físico e anuncia a próxima ação. O gate de captura exige os rótulos de porta fechada e aberta.
+- As provas separam modelo, cena dirigida, renderização e aparelho físico. A rota da galinha até o alimento permanece por verificar.
+
+Fontes e resultados: [[checkpoints/CP-2026-12-05-PF37]].

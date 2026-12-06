@@ -1,6 +1,15 @@
 # Painel de produção | Ilha Viva
 
-## Vigência PF-36 | 05/12/2026
+## Vigência PF-37 | 05/12/2026
+
+Continuar `claude/chatgpt-m18-continuidade`, fonte `3ff8d3c8e9f5c9dfe662cb63074be16295a1e719`, Godot 4.6.3 e marco M18-PF37. Modal/HUD/gestos, cancelamento de obra, ícone bovino, sono sem reentrada, virada dos moradores, contabilidade da madeira vendida e elegibilidade de cultivos foram corrigidos. A inspeção da primeira tentativa encontrou também a legenda invertida da porta; a fonte vigente corrige os dois sentidos e acrescenta a regressão.
+
+Testes locais: modal 90/0, ícones 17/0, sono 5/0, modelos do primeiro dia 87/0 e cena dirigida final 23/0 sem imagens. O fluxo de título/criador usa o botão real. A cena usa recursos iniciais reais e comprova entrada física, cocho e save, com posições dirigidas e fauna pausada. Integrado `47594384495` e diagnóstico `47594384500` concluíram com sucesso; primeiro dia renderizado 30/0 por largura, APK ARM64 em paisagem e projeto com hashes conferidos. Evidências e downloads ficam no snapshot PF-37. A próxima prioridade é verificar a rota espontânea da galinha entregue até abrigo e alimento, incluindo a diferença entre cena observada e LOD. Corrigir também PF-37.V5: o aviso de sede encobre parte da informação do cocho, em composição preexistente. S23, aprovação artística humana e pendências históricas de oclusão permanecem abertas. Nenhuma nota qualitativa foi atribuída; zero gasto PixelLab.
+
+Resultados e limites: [[checkpoints/CP-2026-12-05-PF37]]. Os percentuais históricos abaixo não foram recalculados.
+
+
+## Registro histórico PF-36 | 05/12/2026
 
 [[checkpoints/CP-2026-12-05-PF36]] concentra o estado verificável: fonte tecnicamente validada `93baa61f`, branch `claude/chatgpt-m18-continuidade`. A rodada entregou reserva real, entrega no prazo, retirada parcial, consistência de cotações/callbacks e encerramento de áudio verificado. Pedidos 98/0, UI 42/0 e áudio 9/0; integrado `47589050259` e diagnóstico `47589050280` concluídos com sucesso. APK/projeto e hashes conferidos.
 

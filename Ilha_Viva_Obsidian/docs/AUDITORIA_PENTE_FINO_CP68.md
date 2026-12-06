@@ -41,3 +41,22 @@ Estado: aberto / reproduzido / implementado / testado / aprovado / bloqueado. "A
 | PF-19 | "não consigo andar por outras partes do mapa" | sonda `M18_ALCANCE` no smoke | herói exausto bloqueado pela água funda sem feedback (`_update_water`) | sprint final M18 | smoke M06 (+ saudável 99,04%, portas alcançáveis; − exausto: ilha SW detectada, falha se alcance cair) | log do smoke | testado (mensagem) | bolsão SW sem ponte |
 | PF-20 | fauna agrupada (64% do grupo maior em 160 px) | `M18_FAUNA` antes | 6 coelhos nascendo a ≈60 px | sprint final M18 | smoke M06 códigos 52 (agrupada reprova) / 53 (controle negativo) | log do smoke (45%, 5 células) | testado | 5/11 ainda próximos |
 | PF-21 | serrilhado por zoom fracionário | cálculo 1,35×3,0=4,05 px/px no S23 | zoom livre gerando razão não inteira | sprint final M18 | `melhorias_tests.gd` (+ razão inteira em 4 resoluções; − zoom bruto não era inteiro) | captura 1170x540 | testado | validar no S23 |
+
+## PF-37 | Continuidade de interface e primeiro dia
+
+Fonte inicial `1d9b87b`, seguida de `3ff8d3c` após a inspeção da legenda da porta. Evidências, resultados integrados e artefatos em [[checkpoints/CP-2026-12-05-PF37]]. Os resultados locais abaixo não substituem a inspeção final ou o S23.
+
+| ID | Causa reproduzida | Correção e prova | Alcance restante |
+|---|---|---|---|
+| PF-37.1 / PF-36.9 | HUD/controles aparentes nas laterais e autoridade de input dividida | Modal cobre viewport; hook central bloqueia HUD, gesto e movimento até o fim do fechamento; 90/0 final, negativo parcial 70/17 | Conforto de toque no aparelho |
+| PF-37.1b | Cancelamento de obra descongela antes do próximo quadro | Callback sincroniza modal; negativo 90/4 e probe com 0,0416667 px de movimento, positivo final 90/0 | Mesmo gate físico/humano |
+| PF-37.2 / PF-36.10 | Vaca com ícone de ave | Frame bovino existente; linhas reais 17/0, negativo 17/4 e inspeção das capturas | Aprovação artística humana |
+| PF-37.3 | Dois toques no sono simulam duas noites | Estado de sono impede reentrada; 5/0 contra 5/2 | Animação e experiência física |
+| PF-37.4 | `daily` recebe moradores em vez de estado raiz | Virada corrigida e testada com save/reload | Legados mantêm histórico, sem limpeza arbitrária |
+| PF-37.5 | Venda de madeira omitida da identidade local | Contadores específicos e identidade preservada; save antes/depois e corrupção recusada | Recuperação de save antigo já inválido não implementada |
+| PF-37.6 | Colher alface desbloqueia culturas nunca produzidas | Histórico por produto e fallback conservador; 87/0 conjunto contra 83/13 na base | Não é garantia de estoque para todo prazo futuro |
+| PF-37.7 | QA compara o minuto consigo mesmo e simula confirmação do criador | Guarda real de minuto/dia e callback do botão no fluxo M08 | Reforço de QA, não contar como bug jogável |
+| PF-37.8 | Botões Abrir/Fechar anunciam o inverso do estado | Imagens da primeira tentativa e negativo 18/2; condição corrigida, cena final 23/0 local e 30/0 renderizada por largura | Rótulos confirmados no diagnóstico e no integrado; experiência física pendente |
+| PF-37.V5 | Aviso “com sede” encobre quantidade do cocho | Reproduzido nas duas larguras do integrado; mesmas posições e composição na base `c2834dc` | Aberta, preexistente; corrigir na PF-38 |
+
+O ciclo de modelos terminou sem galinhas no dia 136. Ele não movimenta os nós até o cocho e não comprova manejo sustentado; PF-38 deve observar a rota real sem transportar artificialmente o animal. A cena dirigida de PF-37 valida a transferência de ração e a entrada do herói, com esse limite explícito.

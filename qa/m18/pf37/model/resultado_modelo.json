@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "scope": "PF-37: primeiro dia e continuidade dos modelos de campanha",
+  "base_commit": "c2834dc35e423ddab70a94171362439b1a65e146",
+  "integrated_source_commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+  "integrated_source_status": "fonte final publicada e confirmada no CI integrado; os hashes abaixo continuam identificando somente os arquivos locais testados",
+  "ci": {
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47594384495,
+    "source_commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+    "result_claim": "Confirmação integrada informada pela raiz, separada dos ensaios locais preservados em runs. O integrado repetiu as suítes e confirmou os resultados abaixo.",
+    "diagnostic": {
+      "run_id": 47594384500,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "evidence_references": [
+      "../resultado_ci.json",
+      "../ci/inspecao_integrado.json"
+    ],
+    "confirmed_suites": {
+      "first_day": {
+        "checks": 87,
+        "failures": 0
+      },
+      "sleep": {
+        "checks": 5,
+        "failures": 0
+      },
+      "modal": {
+        "checks": 90,
+        "failures": 0
+      },
+      "animal_icons": {
+        "checks": 17,
+        "failures": 0
+      }
+    }
+  },
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "runtime_mode": "headless, audio-driver Dummy; XDG isolado por execução",
+  "first_day_command": "godot --headless --audio-driver Dummy --path godot --script res://scripts/tests/first_day_tests.gd",
+  "model_file_sha256": {
+    "godot/scripts/sim/campaign.gd": "396b3635b1cd92ea5f3ba7817f291785424c46479db81d4e1f5aa552ddd9ffa4",
+    "godot/scripts/sim/encomendas.gd": "1ea46154f84ca9980d396f88139be8bc80cac12e59be173b7476cb7198f6a37e",
+    "godot/scripts/sim/moradores.gd": "b7baa319d3aecd045f7134fad22b14d76a37924ffe21ade1c6537719649ef232",
+    "godot/scripts/tests/first_day_tests.gd": "3ade241d630aeb83f7380899a6e792df53cfad853f59ae53b61ccd48a40b421b"
+  },
+  "identical_test_sha256_in_baseline": "3ade241d630aeb83f7380899a6e792df53cfad853f59ae53b61ccd48a40b421b",
+  "assertion_counts": {
+    "current_checks": 87,
+    "current_failures": 0,
+    "baseline_checks": 83,
+    "baseline_failures": 13,
+    "distinct_reproduced_causes": 3,
+    "difference_reason": "Quatro verificações de continuidade dependem de saves que a base rejeita."
+  },
+  "runs": [
+    {
+      "kind": "current",
+      "log": "first-day-current.log",
+      "sha256": "81c536a112640d224ba4dd8566491f04d6e85be025bccaa7b74024eba84499ef",
+      "exit_code": 0,
+      "result": {
+        "checks": 87,
+        "failures": 0,
+        "notes": {
+          "cycle": {
+            "day": 136,
+            "hens": 0,
+            "impossible_orders": [],
+            "max_fauna_residual": 5.86197757002083e-14,
+            "max_land_residual": 1.30273569709516e-11,
+            "money": 600
+          },
+          "first_day": {
+            "day": 100,
+            "expenses": 82,
+            "minute": 720.0,
+            "money": 463,
+            "orders": 3,
+            "planted": 2,
+            "rewards": 45
+          },
+          "first_harvest": {
+            "bean_min_days_left": 26,
+            "day": 126,
+            "kg": 41.6260793186831
+          },
+          "first_sale": {
+            "day": 102,
+            "item": "ovo",
+            "total": 1
+          },
+          "second_morning": {
+            "day": 101,
+            "feed_inventory": 9.0,
+            "feed_trough": 1.0,
+            "hens": 1,
+            "minute": 360.0
+          },
+          "wood_order": {
+            "amount": 4.0,
+            "day": 103,
+            "money": 492,
+            "quote": 8
+          },
+          "wood_save_resumed": true
+        }
+      },
+      "bytes": 707,
+      "expected_exit_code": 0,
+      "source_scope": "final_model_file_hashes",
+      "unexpected_diagnostics": []
+    },
+    {
+      "kind": "baseline",
+      "log": "first-day-baseline.log",
+      "sha256": "05442915a3abdd59d1e1502fadfb65b85d7b30fc9d5451c965dfdc66e4eca106",
+      "exit_code": 1,
+      "result": {
+        "checks": 83,
+        "failures": 13,
+        "notes": {
+          "cycle": {
+            "day": 136,
+            "hens": 0,
+            "impossible_orders": [
+              {
+                "bean_min_days_left": 25,
+                "observed_day": 127,
+                "order": {
+                  "aberta": 127,
+                  "item": "feijao",
+                  "limite": 133,
+                  "motivo": "Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.",
+                  "qtd": 2.0
+                },
+                "resident": "helena"
+              },
+              {
+                "bean_min_days_left": 24,
+                "observed_day": 128,
+                "order": {
+                  "aberta": 127,
+                  "item": "feijao",
+                  "limite": 133,
+                  "motivo": "Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.",
+                  "qtd": 2.0
+                },
+                "resident": "helena"
+              },
+              {
+                "bean_min_days_left": 23,
+                "observed_day": 129,
+                "order": {
+                  "aberta": 127,
+                  "item": "feijao",
+                  "limite": 133,
+                  "motivo": "Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.",
+                  "qtd": 2.0
+                },
+                "resident": "helena"
+              },
+              {
+                "bean_min_days_left": 22,
+                "observed_day": 130,
+                "order": {
+                  "aberta": 127,
+                  "item": "feijao",
+                  "limite": 133,
+                  "motivo": "Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.",
+                  "qtd": 2.0
+                },
+                "resident": "helena"
+              },
+              {
+                "bean_min_days_left": 21,
+                "observed_day": 131,
+                "order": {
+                  "aberta": 127,
+                  "item": "feijao",
+                  "limite": 133,
+                  "motivo": "Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.",
+                  "qtd": 2.0
+                },
+                "resident": "helena"
+              },
+              {
+                "bean_min_days_left": 20,
+                "observed_day": 132,
+                "order": {
+                  "aberta": 127,
+                  "item": "feijao",
+                  "limite": 133,
+                  "motivo": "Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.",
+                  "qtd": 2.0
+                },
+                "resident": "helena"
+              },
+              {
+                "bean_min_days_left": 19,
+                "observed_day": 133,
+                "order": {
+                  "aberta": 127,
+                  "item": "feijao",
+                  "limite": 133,
+                  "motivo": "Os fregueses da venda pediram feijão-vagem e a prateleira está vazia.",
+                  "qtd": 2.0
+                },
+                "resident": "helena"
+              }
+            ],
+            "max_fauna_residual": 5.77315972805081e-14,
+            "max_land_residual": 1.30273569709516e-11,
+            "money": 600
+          },
+          "first_day": {
+            "day": 100,
+            "expenses": 82,
+            "minute": 720.0,
+            "money": 463,
+            "orders": 3,
+            "planted": 2,
+            "rewards": 45
+          },
+          "first_harvest": {
+            "bean_min_days_left": 26,
+            "day": 126,
+            "kg": 41.6260793186831
+          },
+          "first_sale": {
+            "day": 102,
+            "item": "ovo",
+            "total": 1
+          },
+          "second_morning": {
+            "day": 101,
+            "feed_inventory": 9.0,
+            "feed_trough": 1.0,
+            "hens": 1,
+            "minute": 360.0
+          },
+          "wood_order": {
+            "amount": 4.0,
+            "day": 103,
+            "money": 492,
+            "quote": 8
+          }
+        }
+      },
+      "bytes": 7651,
+      "expected_exit_code": 1,
+      "source_scope": "base_c2834dc",
+      "unexpected_diagnostics": []
+    },
+    {
+      "kind": "regression",
+      "log": "encomendas-current.log",
+      "sha256": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3",
+      "exit_code": 0,
+      "result": {
+        "failures": 0,
+        "notes": {
+          "itens_vistos": [
+            "ovo"
+          ]
+        }
+      },
+      "bytes": 154,
+      "expected_exit_code": 0,
+      "source_scope": "model_corrections_before_final_finite_negative_wood_output_guard",
+      "unexpected_diagnostics": []
+    },
+    {
+      "kind": "regression",
+      "log": "servicos-current.log",
+      "sha256": "13f3e8ab3c097bf90881b7c70f5bdb1b206b7562a60cb54be059463de29f027a",
+      "exit_code": 0,
+      "result": {
+        "failures": 0
+      },
+      "bytes": 117,
+      "expected_exit_code": 0,
+      "source_scope": "model_corrections_before_final_finite_negative_wood_output_guard",
+      "unexpected_diagnostics": []
+    },
+    {
+      "kind": "regression",
+      "log": "campaign-current.log",
+      "sha256": "883e06682a2871c629b5d849292b754dbdb3be05473432af03dad534c8b2b123",
+      "exit_code": 0,
+      "result": {
+        "failures": 0,
+        "notes": {
+          "eggs_30d": 11,
+          "fox_blocked": 66,
+          "hens_lost_closed": 0,
+          "hens_lost_open": 1,
+          "lettuce_kg": 42.3,
+          "night_energy": 1.0
+        }
+      },
+      "bytes": 235,
+      "expected_exit_code": 0,
+      "source_scope": "model_corrections_before_final_finite_negative_wood_output_guard",
+      "unexpected_diagnostics": []
+    }
+  ],
+  "causes": [
+    {
+      "id": "resident_midnight_state",
+      "before": "Na meia-noite Moradores.step entregava o subestado de moradores a daily, criando moradores.moradores e deixando o dia raiz atrasado.",
+      "after": "daily recebe o estado raiz; moradores e encomendas avançam junto ao primeiro sono."
+    },
+    {
+      "id": "wood_order_save_identity",
+      "before": "Encomenda natural de 4 kg C para Tobias pagava 8 moedas, mas o save falhava na identidade madeira: 10.575 vs 6.575.",
+      "after": "A venda registra soldWoodC/N; a identidade inclui a saída específica e mantém woodTakenC/N. Saídas negativas, não finitas ou incoerentes continuam recusadas."
+    },
+    {
+      "id": "crop_specific_supply",
+      "before": "Colher alface liberava encomendas de todos os cultivos. Helena pediu feijão no dia 127, prazo 133, embora o primeiro plantio só pudesse amadurecer no dia 152.",
+      "after": "Histórico aditivo por produto colhido; fallback legado por lote land ou canteiro com cutDay associado à cultura concreta."
+    }
+  ],
+  "limits": [
+    "O percurso de modelos não conduz nós visuais dos animais. Acesso físico ao abrigo e ao cocho e manejo prolongado não foram comprovados; o percurso LOD terminou no dia 136 sem galinhas.",
+    "Saves válidos sem os campos novos continuam aceitos. Saves antigos já inconsistentes por venda de madeira permanecem recusados; nenhuma venda é inferida da discrepância. fin.log retém 40 linhas e pode não provar todo o histórico.",
+    "As três regressões existentes passaram antes da última guarda contra saídas de madeira negativas ou não finitas. O teste final de primeiro dia foi executado novamente após essa guarda e verifica esses casos.",
+    "Este conjunto registra execuções locais. Commit integrado, resultado de CI, APK, avaliação visual e teste físico não são estabelecidos por estes logs."
+  ],
+  "independent_review": {
+    "reviewer": "/root/ci_audit",
+    "scope": [
+      "godot/scripts/sim/campaign.gd",
+      "godot/scripts/sim/encomendas.gd",
+      "godot/scripts/sim/moradores.gd"
+    ],
+    "result": "No concrete regression found by source/diff inspection. Reviewer did not run tests or edit models."
+  }
+}

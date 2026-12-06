@@ -1,6 +1,6 @@
 # Diário de desenvolvimento
 
-> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-32 | Godot M03 validado em CI.** A autorização de migração imediata substitui instruções anteriores de desenvolver em HTML. Godot é a engine principal; Campo 20 é referência imutável de regressão, não runtime. Consultar [[ROTEIRO_MESTRE_GODOT]] para tarefas, prioridades e gates. Vale do Amieiro, cenário rural fictício dos EUA inspirado nos Apalaches. Não reiniciar o projeto.
 
@@ -347,3 +347,13 @@ Lote 2 usado com validação de técnica antes da produção: ferramentas por an
 Retomada confirmou CI PF-33/34/35 e publicou correções de compra, reserva, entrega, retirada parcial e encomendas em `fe0e41b`, seguidas do ajuste de enquadramento QA `7b6005b`. Foram executados testes de modelo/UI, negativos isolados e regressão M04; a falha inicial da fixture de pecuária foi explicada pelo dia de espera extra e corrigida sem mexer na fisiologia. Nenhum crédito PixelLab gasto. Resultado de integração, APK, capturas e limites ficam concentrados em [[checkpoints/CP-2026-12-05-PF36]], para evitar registros divergentes.
 
 As primeiras CI PF-36 concluíram com sucesso; APK e projeto de `7b6005b` foram conferidos por hash, e dez capturas receberam inspeção técnica. Nos probes com quatro combinações, as duas variantes com Dummy ficaram limpas, mas o integrado `47586883049` reteve seis recursos mesmo com esse driver e sem erro ALSA. O gate PF-36.12 funcionou e nenhum APK de `54f16db` foi produzido. A reprodução mínima posterior, sem UI e com XDG novo, confirmou saída antes da liberação assíncrona dos playbacks. A correção `93baa61f` passou 9 verificações, liberou 15 playbacks e preservou um stream compartilhado. Diagnóstico estrito `47589050280` e integrado `47589050259` passaram; pedidos 98/0, UI 42/0, M04, encomendas e fluxo sem erros de limpeza. APK/projeto finais foram baixados e conferidos por hash; dez capturas confirmaram V1/V2. V3/V4 e primeiro dia completo são a próxima frente; não houve playtest físico nem aprovação humana.
+
+## 05/12/2026 | PF-37
+
+Continuidade da PF-36 na mesma branch, sem reiniciar o projeto. O primeiro dia com recursos reais expôs três causas: virada dos moradores com argumento errado, venda de madeira omitida da identidade de matéria e liberação de todos os cultivos após colher apenas um. Foram corrigidas com contraste contra a base e gravação/recarga reais. Em paralelo, o menu passou a controlar HUD, toque e movimento de forma consistente, incluindo a janela após cancelar uma obra; o sono recebeu proteção contra dois toques.
+
+O ícone bovino reutiliza arte existente. O diagnóstico de `1d9b87b` produziu 24 capturas e passou seus gates; a inspeção encontrou a legenda de porta invertida, mesmo com colisão e abertura funcionando. A fonte `3ff8d3c` corrige o texto pela condição real e acrescenta duas verificações ao roteiro e aos gates. A prova negativa falha nos dois sentidos; a cena headless final passou 23/0. Resultados integrados, imagens e artefatos ficam em [[checkpoints/CP-2026-12-05-PF37]].
+
+O manejo de ração foi validado como transferência, sem afirmar que a galinha percorre sozinha a distância até o abrigo. Esse comportamento e a diferença entre observado e LOD são a próxima prioridade. Nenhum gasto PixelLab, nota qualitativa ou aprovação física/humana foi registrado.
+
+Fechamento: integrado `47594384495` e diagnóstico `47594384500` concluídos com sucesso. APK de 75.974.200 bytes e projeto de 24.127.760 bytes baixados e conferidos com os digests da release `godot-m05-3ff8d3c8`. O manifesto mantém `userLandscape`. A inspeção do integrado encontrou PF-37.V5, uma sobreposição preexistente entre “com sede” e a quantidade do cocho, em ambas as larguras; segue aberta para PF-38.

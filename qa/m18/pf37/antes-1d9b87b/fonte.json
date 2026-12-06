@@ -1,0 +1,29 @@
+{
+  "source_commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+  "run": 47593851325,
+  "artifact_id": 15963512900,
+  "artifact_sha256": "767fca187ffc62ffb86fdea8c33f5680291a6e5dd0bf3ac8940a38fbe2d3ceec",
+  "status": "diagnostico success com legenda de porta invertida identificada na inspeção; corrigida em 3ff8d3c",
+  "files": [
+    {
+      "file": "primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+      "bytes": 507689,
+      "sha256": "9e799153e5ac6d9bf2d9a4cf9b202b2b7e5bad75fa92815f16e21f1ad58f04dd"
+    },
+    {
+      "file": "primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+      "bytes": 499085,
+      "sha256": "56fdb5b77472ae2b8709774ff261b7a196ae10d6417e6c2271021330c28292cb"
+    },
+    {
+      "file": "primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+      "bytes": 633649,
+      "sha256": "3c2cafa1335bdeba4bee4408293fb12d8460774ec6a5f3cb8abccca677c48343"
+    },
+    {
+      "file": "primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+      "bytes": 618217,
+      "sha256": "3556b0862931ed7d332f316c569576d41d333fda30505d50849bed7c816c24a7"
+    }
+  ]
+}

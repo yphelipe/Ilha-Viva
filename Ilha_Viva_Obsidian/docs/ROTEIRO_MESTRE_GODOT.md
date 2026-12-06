@@ -1,6 +1,6 @@
 # Roteiro mestre | Ilha Viva em Godot
 
-> **Leitura vigente: PF-36, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF36]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
+> **Leitura vigente: PF-37, 05/12/2026.** Estado da execução, evidências e próxima ação em [[checkpoints/CP-2026-12-05-PF37]]. As anotações de estado anteriores abaixo são históricas; não reiniciar o projeto a partir delas.
 
 **Vigência CP-37 | Godot M05 implementado; CI do M04 verde (run 46661034918).** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável. M05: marcha sem deslizamento (rig procedural com IK, fase por distância, vistas E/W/S/N, 6 espécies), ecologia sustentável (biomassa zero em ~701 dias explicada e corrigida; fenologia, decomposição, mastro, frutos, sementes, regeneração, capacidade de suporte, fronteiras ecológicas separadas de manejo), 65 sprites procedurais de cenário, lanternas e sombras. Relatório [[GODOT_M05_RELATORIO]]. Arte e cardeal sem revisão humana; Android físico pendente.
 **Vigência CP-36 | Godot M04 implementado e validado localmente.** Godot 4.6.3 é a engine principal; Campo 20 é oráculo imutável de regressão. M04: relógio global, calendário, estações, dia/noite, clima determinístico, solo/flora/horta/inventário com paridade exata ao Campo 20, água no tick diário, fauna ligada aos estoques, saves versionados, correção medida da piscada. Relatório [[GODOT_M04_RELATORIO]]. CI/push bloqueados nesta sessão (403); testes, capturas, vídeo e APK gerados localmente com `tools/m04_local_pipeline.sh`. Android físico e avaliação visual pendentes. Vale do Amieiro, Apalaches fictícios. Não reiniciar o projeto.
@@ -87,3 +87,11 @@ Lote 3 (41a62f4→): CI corrigido (smoke_m04), HUD em bloco único, fade de port
 Fonte tecnicamente validada `93baa61f`, após gameplay inicial `fe0e41b` e artefatos anteriores `7b6005b`. Pedidos 98/0, UI 42/0, áudio 9/0, M04 e fluxo sem erros de limpeza; integrado `47589050259` e diagnóstico `47589050280` aprovados. APK/projeto e hashes conferidos, dez capturas finais com V1/V2 confirmadas. A reprovação intermediária de `54f16db` continua documentada, junto da causa e correção de encerramento. Evidências em [[checkpoints/CP-2026-12-05-PF36]].
 
 Próximo passo: tratar PF-36.9/10 e examinar o primeiro dia completo em cena. Manter S23 e revisão humana como gates independentes. As missões antigas desta página são histórico, não ordem para repetir sistemas ou validações já concluídos.
+
+## PF-37 | Marco M18 de continuidade, 05/12/2026
+
+Retomar a fonte `3ff8d3c` e o snapshot [[checkpoints/CP-2026-12-05-PF37]]. O primeiro dia possui agora uma rota de modelos com recursos iniciais e uma rota de cena que atravessa a porta real, abastece o cocho, salva e recarrega. A segunda é dirigida: posiciona o herói e pausa a fauna. Os testes do modal usam física real e callbacks, inclusive cancelamento de obra durante o menu; o teste do sono reproduz dois toques na mesma animação.
+
+O diagnóstico inicial passou tecnicamente, mas a inspeção revelou a legenda invertida da porta. A condição foi corrigida e os workflows passaram a exigir os dois rótulos corretos. Esse histórico permanece como evidência de que CI verde não substitui revisão visual. A próxima frente é o percurso espontâneo da galinha e a coerência entre observado e LOD, mantendo os demais gates do M18.
+
+Integrado e diagnóstico da fonte final concluíram com sucesso, com APK e projeto verificados. PF-37.V5 permanece aberta: a segunda linha do painel de moedas encobre parte do cocho. Corrigir essa composição preexistente durante a continuidade PF-38; não repetir os gates PF-37 já encerrados sem risco concreto novo.

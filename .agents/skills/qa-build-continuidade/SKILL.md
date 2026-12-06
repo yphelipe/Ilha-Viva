@@ -75,3 +75,13 @@ Publicar projeto editável após importação/smoke, independentemente do SDK An
 - **Física de interiores do povoado:** `smoke_m06.povoado_checks` (código 48) anda com o herói real fora→porta→estação→porta→fora e prova que paredes laterais/fundo barram dos dois lados; `colisao_checks` (47) roda `qa_colisoes.entradas` (flood-fill, entrada só pelo vão) e `sobreposicoes` (prédios, decoração sólida, cercas, objetos, trilhas). Teste de dados `interiores_povoado_tests` no CI. Cuidado: erro de script em teste headless deixa o processo pendurado até o timeout (não é lentidão: ler o log).
 - **Auditoria que pega o que o olho não pega:** a primeira rodada de `sobreposicoes` achou polígonos de rio vizinhos repetindo a mesma pedra na emenda (dois sólidos no mesmo ponto) e trilhas que terminam sobre a aresta da porta (tolerância explícita de 6 px só nesse caso).
 
+## Aprendizados PF-37 (fluxo real e apresentação)
+
+- Acionar os callbacks de produção no QA de interface, sem copiar o comportamento do botão para a fixture. Medir bloqueio imediatamente após Fechar/Cancelar obra, antes do próximo `_process`, e durante o fade; verificar gesto anterior e velocidade residual com a física real. Ver `modal_ui_tests.gd`.
+- Reproduzir dois toques dentro da mesma espera assíncrona de sono; exigir uma noite e uma notificação de conclusão. Ver `sleep_scene_tests.gd`.
+- Separar o percurso com orçamento inicial de fixtures que concedem estoque, dinheiro ou reformas. Gravar e recarregar depois de entregas que mudam matéria, além de conferir saldo e inventário. Ver `first_day_tests.gd` e `qa_first_day.gd`.
+- Conferir o rótulo exibido contra a ação e o estado físico em ambos os sentidos. Na PF-37, o diagnóstico inicial passou, mas a imagem mostrou Abrir/Fechar invertidos; a fonte seguinte passou a exigir também esses rótulos. Preservar a captura anterior e o negativo, não apenas o resultado verde.
+- Distinguir produção e conservação no modelo de deslocamento espontâneo em cena. Posicionar uma ave no abrigo pode servir a um teste isolado de reprodução, mas não comprova que o animal entregue encontra abrigo e alimento sozinho. Registrar essa limitação sem promover o teste a playtest físico.
+
+Evidência e fontes: `Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-05-PF37.md`, `qa/m18/pf37/`. Preservar os gates de S23 e revisão humana.
+

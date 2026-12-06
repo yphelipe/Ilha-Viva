@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "source_commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+  "run_id": 47594384495,
+  "logs": [
+    {
+      "original_file": "animal_icons.log",
+      "stored_file": "animal_icons.log",
+      "original_bytes": 139,
+      "original_sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+      "stored_bytes": 139,
+      "stored_sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+      "compression": null
+    },
+    {
+      "original_file": "appearance.log",
+      "stored_file": "appearance.log",
+      "original_bytes": 349,
+      "original_sha256": "b2ec2c22e4244ab53e659947517a8774072a6080f08fcaa3b65aef5f264c9f78",
+      "stored_bytes": 349,
+      "stored_sha256": "b2ec2c22e4244ab53e659947517a8774072a6080f08fcaa3b65aef5f264c9f78",
+      "compression": null
+    },
+    {
+      "original_file": "audio_cleanup.log",
+      "stored_file": "audio_cleanup.log",
+      "original_bytes": 235,
+      "original_sha256": "022c2a2fde726e54ddded847847f1d67ee84ecebb8edfce00e9cc796b265bd59",
+      "stored_bytes": 235,
+      "stored_sha256": "022c2a2fde726e54ddded847847f1d67ee84ecebb8edfce00e9cc796b265bd59",
+      "compression": null
+    },
+    {
+      "original_file": "campaign.log",
+      "stored_file": "campaign.log",
+      "original_bytes": 235,
+      "original_sha256": "883e06682a2871c629b5d849292b754dbdb3be05473432af03dad534c8b2b123",
+      "stored_bytes": 235,
+      "stored_sha256": "883e06682a2871c629b5d849292b754dbdb3be05473432af03dad534c8b2b123",
+      "compression": null
+    },
+    {
+      "original_file": "encomendas.log",
+      "stored_file": "encomendas.log",
+      "original_bytes": 154,
+      "original_sha256": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3",
+      "stored_bytes": 154,
+      "stored_sha256": "b7ed30aa43c622369124b0afcb4eec11c4aec1789b52f89786672f7aa0173ca3",
+      "compression": null
+    },
+    {
+      "original_file": "first-day-capture-640x360.log",
+      "stored_file": "first-day-capture-640x360.log.gz",
+      "original_bytes": 381855,
+      "original_sha256": "d2e6d7fb8394dfb4d8a14b476c327495669feb06d9f735220ad14468dedc37f2",
+      "stored_bytes": 62868,
+      "stored_sha256": "a6ad4a93e4cd860bb1b1ce5aca31603b11e8d13c76d1e26750bbd8295ba6a121",
+      "compression": "gzip with mtime=0"
+    },
+    {
+      "original_file": "first-day-capture-780x360.log",
+      "stored_file": "first-day-capture-780x360.log.gz",
+      "original_bytes": 381855,
+      "original_sha256": "a60f5acceb9c183013feccac27a7de0c62521f11be430890068a44cc976097d3",
+      "stored_bytes": 62866,
+      "stored_sha256": "d30a12cd4ce25fcb4d93ada559e7ae836779b779f6df9a4461ea9cdd3a0971f6",
+      "compression": "gzip with mtime=0"
+    },
+    {
+      "original_file": "first_day.log",
+      "stored_file": "first_day.log",
+      "original_bytes": 707,
+      "original_sha256": "81c536a112640d224ba4dd8566491f04d6e85be025bccaa7b74024eba84499ef",
+      "stored_bytes": 707,
+      "stored_sha256": "81c536a112640d224ba4dd8566491f04d6e85be025bccaa7b74024eba84499ef",
+      "compression": null
+    },
+    {
+      "original_file": "fluxo.log",
+      "stored_file": "fluxo.log.gz",
+      "original_bytes": 865685,
+      "original_sha256": "6300234acb971453fe44aa7100c4a9ca5f54ef625fef3f4f97f9c6f118e5e8b9",
+      "stored_bytes": 135794,
+      "stored_sha256": "2cd440b9c5a4025228c81a88902a7ae02fd63c3695136985d09157c096ee2df4",
+      "compression": "gzip with mtime=0"
+    },
+    {
+      "original_file": "gait.log",
+      "stored_file": "gait.log",
+      "original_bytes": 6823,
+      "original_sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6",
+      "stored_bytes": 6823,
+      "stored_sha256": "368d9a0ee3522ca655f9d6ad92142f1b7fec0cca5f3ccd83af6e8fb7984e5ee6",
+      "compression": null
+    },
+    {
+      "original_file": "hero.log",
+      "stored_file": "hero.log",
+      "original_bytes": 1632,
+      "original_sha256": "bcb32870b35d254f964d632ae38b4dfd7145c8305e3fe1d6eba292c73b4ea111",
+      "stored_bytes": 1632,
+      "stored_sha256": "bcb32870b35d254f964d632ae38b4dfd7145c8305e3fe1d6eba292c73b4ea111",
+      "compression": null
+    },
+    {
+      "original_file": "modal_ui.log",
+      "stored_file": "modal_ui.log",
+      "original_bytes": 131,
+      "original_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "stored_bytes": 131,
+      "stored_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "compression": null
+    },
+    {
+      "original_file": "pedidos-capture-640x360.log",
+      "stored_file": "pedidos-capture-640x360.log",
+      "original_bytes": 1467,
+      "original_sha256": "c82f2f58789794cfe4fd98136249c3daa930aefa3b2a3df6dedd7976d8145285",
+      "stored_bytes": 1467,
+      "stored_sha256": "c82f2f58789794cfe4fd98136249c3daa930aefa3b2a3df6dedd7976d8145285",
+      "compression": null
+    },
+    {
+      "original_file": "pedidos-capture-780x360.log",
+      "stored_file": "pedidos-capture-780x360.log",
+      "original_bytes": 1467,
+      "original_sha256": "3c198b086ae2ae19ee0b3ffb64642f7cfa983455ab6676cede715d9237765410",
+      "stored_bytes": 1467,
+      "stored_sha256": "3c198b086ae2ae19ee0b3ffb64642f7cfa983455ab6676cede715d9237765410",
+      "compression": null
+    },
+    {
+      "original_file": "pedidos.log",
+      "stored_file": "pedidos.log",
+      "original_bytes": 194,
+      "original_sha256": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a",
+      "stored_bytes": 194,
+      "stored_sha256": "38cbbaabf05fd3e0d237ce06e0edf918d6d7b9be44dac32ddb1b49dcba68652a",
+      "compression": null
+    },
+    {
+      "original_file": "pedidos_ui.log",
+      "stored_file": "pedidos_ui.log",
+      "original_bytes": 135,
+      "original_sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530",
+      "stored_bytes": 135,
+      "stored_sha256": "fe93328b604d84197303891b7e23ae9b050999b2111c7662d001194387318530",
+      "compression": null
+    },
+    {
+      "original_file": "progress.log",
+      "stored_file": "progress.log",
+      "original_bytes": 316,
+      "original_sha256": "64a7d2c84e46a6e8f4902b492f8e7471b6c661ccc251f8c8751431ca3cfc49b0",
+      "stored_bytes": 316,
+      "stored_sha256": "64a7d2c84e46a6e8f4902b492f8e7471b6c661ccc251f8c8751431ca3cfc49b0",
+      "compression": null
+    },
+    {
+      "original_file": "sleep_scene.log",
+      "stored_file": "sleep_scene.log",
+      "original_bytes": 174,
+      "original_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "stored_bytes": 174,
+      "stored_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "compression": null
+    },
+    {
+      "original_file": "smoke.log",
+      "stored_file": "smoke.log",
+      "original_bytes": 1293,
+      "original_sha256": "6f2aae7e5d89a3f129e0bb99a2b12cb147448603b1c1da5a23a237b14db67b98",
+      "stored_bytes": 1293,
+      "stored_sha256": "6f2aae7e5d89a3f129e0bb99a2b12cb147448603b1c1da5a23a237b14db67b98",
+      "compression": null
+    },
+    {
+      "original_file": "smoke_m06.log",
+      "stored_file": "smoke_m06.log",
+      "original_bytes": 3078,
+      "original_sha256": "c4670f0a4378f1c944d994bea08a80c054be17f4a7a18dc02754f7b7344d6a4d",
+      "stored_bytes": 3078,
+      "stored_sha256": "c4670f0a4378f1c944d994bea08a80c054be17f4a7a18dc02754f7b7344d6a4d",
+      "compression": null
+    },
+    {
+      "original_file": "tests.log",
+      "stored_file": "tests.log",
+      "original_bytes": 4475,
+      "original_sha256": "e69693c68ad562f58c198653bb04f80975880f8e0ac755ae6c6636f7f3c6d2e5",
+      "stored_bytes": 4475,
+      "stored_sha256": "e69693c68ad562f58c198653bb04f80975880f8e0ac755ae6c6636f7f3c6d2e5",
+      "compression": null
+    }
+  ],
+  "raw_logs_preserved_exactly": true,
+  "import_log_excluded": "O log de importação de 2 MB permanece no artefato; sucesso da etapa consta na API e no resultado integrado."
+}

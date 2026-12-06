@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "recorded_at_utc": "2026-12-06T02:08:40.400391+00:00",
+  "status": "entrega_tecnica_publicada",
+  "source_commit": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+  "source_tree": "33ef05076dd04cb949e1a24073e9f518b81021c2",
+  "branch": "claude/chatgpt-m18-continuidade",
+  "milestone": "M18-PF37",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "workflows": {
+    "integrated": {
+      "run_id": 47594384495,
+      "job_id": 145907845866,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47594384495",
+      "resources_rebuilt": true,
+      "inspection": "ci/inspecao_integrado.json",
+      "raw_api_metadata": "ci/github_metadata.json"
+    },
+    "diagnostic": {
+      "run_id": 47594384500,
+      "job_id": 145907845713,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47594384500",
+      "resources": "Dados/imports extraídos do APK PF-36 verificado, scripts do checkout final e 120 hashes de fonte conferidos.",
+      "inspection": "diagnostico/inspecao_tecnica.json"
+    }
+  },
+  "release": {
+    "url": "https://github.com/yphelipe/Ilha-Viva/releases/tag/godot-m05-3ff8d3c8",
+    "tag": "godot-m05-3ff8d3c8",
+    "target_commitish": "3ff8d3c8e9f5c9dfe662cb63074be16295a1e719",
+    "prerelease": true,
+    "historical_names": "M05/M08 em nomes de arquivos, tag e workflow; GODOT_VERSION dentro do ZIP registra M18-PF37."
+  },
+  "downloads": {
+    "apk": {
+      "name": "Ilha_Viva_M05.apk",
+      "url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/Ilha_Viva_M05.apk",
+      "bytes": 75974200,
+      "sha256": "726a03029196ae29cc1131d8625067993ac8d9c27d3855c2df0a83f95281d5da",
+      "downloaded_bytes_match_release_api": true,
+      "verification": "apk_manifest_verification.json"
+    },
+    "project": {
+      "path": "Ilha_Viva_Godot_M05.zip",
+      "bytes": 24127760,
+      "sha256": "2dc02d9ef27f654b078bbba2d7b6635b87a6f2e342af3751eeeb27d8f4f2cd5a",
+      "url": "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-3ff8d3c8/Ilha_Viva_Godot_M05.zip",
+      "downloaded_bytes_match_release_api": true,
+      "godot_version_file": "M18-PF37",
+      "generated_data_excluded": true,
+      "rebuild_instructions": "REBUILD_GODOT.md dentro do ZIP; inclui scripts, ativos e runtime/campo-continental para reconstruir godot/data."
+    }
+  },
+  "actions_archives": [
+    {
+      "id": 15964380986,
+      "name": "Ilha-Viva-PF37-recursos",
+      "bytes": 7754225,
+      "sha256": "a357390118303c96d410d8df7d98947d4ea43ab22467fbb8705c84405450b68b",
+      "digest_verified": true
+    },
+    {
+      "id": 15964977168,
+      "name": "Ilha-Viva-Godot-M05-projeto",
+      "bytes": 46832063,
+      "sha256": "5a8c8c03e559d85ec29bcb00ed13b137ef42560364608be1ced0e05c5077ac86",
+      "size_and_digest_match_api": true
+    },
+    {
+      "id": 15965052051,
+      "name": "Ilha-Viva-Godot-M05-APK",
+      "bytes": 70061891,
+      "sha256": "99e0b93230acc2715487c9bf04b66e85a155bc16fee22994ae9c73062d6d15ce",
+      "digest_verified": true
+    }
+  ],
+  "integrated_results": {
+    "animal_icons": {
+      "checks": 17,
+      "failures": 0,
+      "log": "ci/animal_icons.log"
+    },
+    "modal_ui": {
+      "checks": 90,
+      "failures": 0,
+      "log": "ci/modal_ui.log"
+    },
+    "sleep_scene": {
+      "checks": 5,
+      "failures": 0,
+      "log": "ci/sleep_scene.log"
+    },
+    "first_day_models": {
+      "checks": 87,
+      "failures": 0,
+      "log": "ci/first_day.log"
+    },
+    "pedidos": {
+      "checks": 98,
+      "failures": 0,
+      "log": "ci/pedidos.log"
+    },
+    "pedidos_ui": {
+      "checks": 42,
+      "failures": 0,
+      "log": "ci/pedidos_ui.log"
+    },
+    "audio_cleanup": {
+      "checks": 9,
+      "failures": 0,
+      "log": "ci/audio_cleanup.log"
+    },
+    "title_creator_arrival": {
+      "marker": "M08_FLUXO_OK",
+      "log": "ci/fluxo.log.gz"
+    },
+    "m04": {
+      "failures": 0,
+      "log": "ci/smoke.log"
+    },
+    "verified_execution_logs": 21,
+    "all_real_markers_present": true,
+    "error_pattern": "SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:|No loader found|Failed loading resource|Error loading resource|Error opening file|Resource file not found|Texture ausente|Parse JSON failed",
+    "unexpected_diagnostics_in_checked_logs": 0,
+    "raw_logs_manifest": "ci/logs_manifest.json",
+    "logs_scope": "Logs completos incluídos no artefato do projeto. O log combinado do job inteiro não foi baixado nesta inspeção; logs dos vídeos não foram examinados.",
+    "matching_source_files": 120,
+    "rendered_first_day": [
+      {
+        "width": 640,
+        "height": 360,
+        "checks": 30,
+        "failures": 0,
+        "images": 7,
+        "rendered": true,
+        "summary": "ci/capturas/pf37-640x360/pf37_first_day_scene.json"
+      },
+      {
+        "width": 780,
+        "height": 360,
+        "checks": 30,
+        "failures": 0,
+        "images": 7,
+        "rendered": true,
+        "summary": "ci/capturas/pf37-780x360/pf37_first_day_scene.json"
+      }
+    ]
+  },
+  "captures": {
+    "diagnostic": {
+      "png_count": 24,
+      "all_visually_inspected": true,
+      "versions": [
+        {
+          "width": 640,
+          "height": 360
+        },
+        {
+          "width": 780,
+          "height": 360
+        }
+      ],
+      "persistent_root": "diagnostico/capturas"
+    },
+    "integrated": {
+      "all_project_pngs": 38,
+      "target_pf36_pf37_pngs": 24,
+      "all_target_dimensions_hashes_verified": true,
+      "visually_inspected": 12,
+      "second_independent_review_images": 8,
+      "scope": "Inspeção visual prioritária, não inspeção visual das 38 imagens."
+    },
+    "images_modified": false
+  },
+  "open_visual_findings": [
+    {
+      "id": "PF-37.V5",
+      "status": "aberta",
+      "finding": "Aviso com sede do painel de moedas encobre a quantidade do cocho nas duas larguras.",
+      "preexisting_layout": "Mesmas coordenadas e composição em c2834dc e 3ff8d3c, documentadas em ci/inspecao_integrado.json.",
+      "evidence": [
+        "ci/capturas/pf37-640x360/pf37_06_manejo_cocho.png",
+        "ci/capturas/pf37-780x360/pf37_06_manejo_cocho.png"
+      ],
+      "next_milestone": "PF-38",
+      "supersedes_prior_no_findings_scope": "A revisão posterior complementa a inspeção inicial do diagnóstico; o relatório original com timestamp foi preservado."
+    }
+  ],
+  "first_day": {
+    "initial_money": 500,
+    "expenses": 82,
+    "earned_goal_rewards": 45,
+    "resulting_money": 463,
+    "feed_inventory_kg": 9,
+    "feed_trough_kg": 1,
+    "hens_on_second_morning": 1,
+    "resources_granted": false,
+    "hero_positions_scripted": true,
+    "fauna_paused_for_capture": true
+  },
+  "next_priority": "PF-38: observar a galinha entregue, sem movê-la artificialmente, até abrigo/cocho/consumo, persistência e alternância cena observada/LOD; corrigir PF-37.V5.",
+  "limits": [
+    "Não houve instalação, toque, áudio, memória, FPS ou estabilidade medidos fisicamente no Galaxy S23.",
+    "Não houve aprovação artística humana, nota qualitativa nova ou declaração de conclusão do M18.",
+    "O roteiro de cena posiciona o herói, acelera a obra e pausa fauna. Não comprova trajeto autônomo da galinha, diversão ou playtest humano.",
+    "O ciclo de modelos termina no dia 136 com hens=0 e não movimenta os nós dos animais até o cocho. Não comprova manejo sustentado.",
+    "Saves válidos antigos são aceitos; saves já inconsistentes por antigas vendas de madeira não receberam migração inferida.",
+    "A aprovação dos testes e ausência dos diagnósticos procurados nos logs não provam ausência geral de vazamentos ou bugs.",
+    "A oclusão específica relatada pelo jogador, a exceção de marcha do cardeal e o aviso de recursos da fixture histórica de oclusão continuam pendentes."
+  ],
+  "art_budget": {
+    "new_art_generated": false,
+    "pixellab_calls": 0,
+    "pixellab_spend": 0,
+    "balance_api_queried": false,
+    "cow_asset_reused": "godot/art_pixellab/cow/_post/walk_e/east_00.png",
+    "cow_native_width_px": 51,
+    "human_art_approval": false
+  },
+  "previous_attempt": {
+    "source_commit": "1d9b87bdaaf7cd5a2bcdbedee1726f1c4ca133e9",
+    "evidence": "antes-1d9b87b/fonte.json",
+    "finding_fixed_in_current_source": "Legenda da porta invertida; nova regressão exige Abrir porta quando fechada e Fechar porta quando aberta."
+  }
+}
