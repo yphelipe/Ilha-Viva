@@ -136,6 +136,9 @@ jobs:
           timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/audio_tests.gd 2>&1 | tee "$RUNNER_TEMP/audio.log"
           grep -q M12_AUDIO_OK "$RUNNER_TEMP/audio.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/audio.log"; then exit 1; fi
+          timeout 60 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/audio_cleanup_tests.gd 2>&1 | tee "$RUNNER_TEMP/audio_cleanup.log"
+          grep -q PF36_AUDIO_CLEANUP_OK "$RUNNER_TEMP/audio_cleanup.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/audio_cleanup.log"; then exit 1; fi
           timeout 600 "$GODOT" --headless --path godot -s res://scripts/tests/fogo_tests.gd 2>&1 | tee "$RUNNER_TEMP/fogo.log"
           grep -q M13_FOGO_OK "$RUNNER_TEMP/fogo.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/fogo.log"; then exit 1; fi
@@ -280,7 +283,7 @@ jobs:
           mkdir -p dist
           zip -qr dist/Ilha_Viva_Godot_M05.zip godot tools runtime/campo-continental requirements.txt GODOT_VERSION REBUILD_GODOT.md -x 'godot/.godot/*' 'godot/build/*' 'godot/data/*' 'tools/__pycache__/*'
           cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" "$RUNNER_TEMP/campaign.log" "$RUNNER_TEMP/appearance.log" "$RUNNER_TEMP/hero.log" "$RUNNER_TEMP/progress.log" "$RUNNER_TEMP/smoke_m06.log" dist/
-          cp "$RUNNER_TEMP/fluxo.log" "$RUNNER_TEMP/pedidos.log" "$RUNNER_TEMP/pedidos_ui.log" "$RUNNER_TEMP/encomendas.log" "$RUNNER_TEMP/pedidos-capture-"*.log dist/
+          cp "$RUNNER_TEMP/fluxo.log" "$RUNNER_TEMP/audio_cleanup.log" "$RUNNER_TEMP/pedidos.log" "$RUNNER_TEMP/pedidos_ui.log" "$RUNNER_TEMP/encomendas.log" "$RUNNER_TEMP/pedidos-capture-"*.log dist/
       - uses: actions/upload-artifact@v4
         with:
           name: Ilha-Viva-Godot-M05-projeto
@@ -348,6 +351,7 @@ jobs:
             ${{ runner.temp }}/tests.log
             ${{ runner.temp }}/pedidos.log
             ${{ runner.temp }}/pedidos_ui.log
+            ${{ runner.temp }}/audio_cleanup.log
             ${{ runner.temp }}/encomendas.log
             ${{ runner.temp }}/capture.log
             ${{ runner.temp }}/fluxo.log

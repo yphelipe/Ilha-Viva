@@ -3166,6 +3166,12 @@ func _fluxo_test() -> void:
 	if AguaHero.depth(hero.position,water_polys)>0.0 or float(cmp.needs.energy)<0.05:
 		fail.call("exaustão deveria arrastar o herói à margem com energia mínima")
 		return
+	# A parada do AudioServer termina depois do mix e da limpeza da thread principal.
+	# Encerrar no mesmo frame do último efeito deixa playbacks aguardando liberação.
+	var audio_released: bool=await audio.shutdown()
+	if not audio_released:
+		fail.call("playbacks de áudio não foram liberados antes do encerramento")
+		return
 	print("M08_FLUXO_OK")
 	get_tree().quit()
 

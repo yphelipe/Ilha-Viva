@@ -20,8 +20,12 @@ var amb: Dictionary={}              # id -> {player, target_db}
 var ctx: Dictionary={}
 var played_sfx: Array=[]            # recent sfx ids (tests/inspector)
 var muted_for_test: bool=false
+var _shutting_down: bool=false
+var _playback_refs: Array[WeakRef]=[]
 
 func _ready() -> void:
+	if _shutting_down:
+		return
 	_setup_buses()
 	_load_cfg()
 	for k in BUS_OF:
@@ -41,6 +45,7 @@ func _ready() -> void:
 		if s!=null:
 			p.stream=s
 			p.play()
+			_track_playback(p)
 		amb[id]={"player":p,"target":-60.0}
 
 func _mk(bus: String) -> AudioStreamPlayer:
@@ -49,6 +54,57 @@ func _mk(bus: String) -> AudioStreamPlayer:
 	p.volume_db=-60.0
 	add_child(p)
 	return p
+
+## AudioServer libera os playbacks de forma assíncrona, depois do mix e do update.
+## Guardamos referências fracas também dos sons substituídos pelo pool/crossfade.
+func _prune_playbacks() -> void:
+	for i in range(_playback_refs.size()-1,-1,-1):
+		if _playback_refs[i].get_ref()==null:
+			_playback_refs.remove_at(i)
+
+func _track_playback(player: AudioStreamPlayer) -> void:
+	_prune_playbacks()
+	if not player.has_stream_playback():
+		return
+	var playback: AudioStreamPlayback=player.get_stream_playback()
+	if playback==null:
+		return
+	for ref in _playback_refs:
+		if ref.get_ref()==playback:
+			return
+	_playback_refs.append(weakref(playback))
+
+func _begin_shutdown() -> void:
+	if _shutting_down:
+		return
+	_shutting_down=true
+	set_process(false)
+	for child in get_children():
+		if child is AudioStreamPlayer:
+			_track_playback(child)
+			child.stop()
+			child.stream=null
+	cache.clear()
+	current_track=""
+	want_track=""
+
+## O chamador deve tratar false como falha antes de encerrar a árvore.
+## Streams podem ser compartilhados por outro dono; só aguardamos nossos playbacks.
+func shutdown(timeout_ms: int=2000) -> bool:
+	_begin_shutdown()
+	var started: int=Time.get_ticks_msec()
+	while true:
+		_prune_playbacks()
+		if _playback_refs.is_empty():
+			return true
+		if Time.get_ticks_msec()-started>=maxi(0,timeout_ms) or not is_inside_tree():
+			return false
+		await get_tree().process_frame
+	return false
+
+func _exit_tree() -> void:
+	# Fallback síncrono: a saída graciosa deve aguardar shutdown antes de quit.
+	_begin_shutdown()
 
 func _setup_buses() -> void:
 	for b in BUSES:
@@ -105,6 +161,8 @@ func _stream(id: String,loop: bool=false) -> AudioStream:
 
 ## One-shot effect with a voice limit (the oldest voice is stolen) and small pitch variation so repeated sounds do not feel mechanical.
 func play_sfx(id: String,db: float=0.0,pitch_var: float=0.06,bus: String="Efeitos") -> void:
+	if _shutting_down:
+		return
 	var s: AudioStream=_stream(id)
 	if s==null:
 		return
@@ -124,6 +182,7 @@ func play_sfx(id: String,db: float=0.0,pitch_var: float=0.06,bus: String="Efeito
 	voice.volume_db=db
 	voice.pitch_scale=1.0+randf_range(-pitch_var,pitch_var)
 	voice.play()
+	_track_playback(voice)
 
 func click() -> void:
 	play_sfx("ui_click",-4.0,0.03,"Interface")
@@ -182,13 +241,15 @@ static func music_db(c: Dictionary) -> float:
 	return db
 
 func set_context(c: Dictionary) -> void:
+	if _shutting_down:
+		return
 	if str(c.get("place",""))!=str(ctx.get("place","")) and (str(c.get("place",""))=="title" or str(ctx.get("place",""))=="title"):
 		gap_left=0.0                       # entering/leaving the title screen: switch music right away
 	ctx=c
 	want_track=pick_track(c)
 
 func _process(delta: float) -> void:
-	if muted_for_test:
+	if _shutting_down or muted_for_test:
 		return
 	# music: crossfade on context change; after a play ends, a natural silence of 20-45 s before the next one
 	var db_target: float=music_db(ctx)
@@ -202,6 +263,7 @@ func _process(delta: float) -> void:
 			back.stream=s
 			back.volume_db=-60.0
 			back.play()
+			_track_playback(back)
 			music_front=back
 			current_track=want_track
 			var tmp: AudioStreamPlayer=front
@@ -228,3 +290,4 @@ func _process(delta: float) -> void:
 		p.volume_db=move_toward(p.volume_db,float(tgt.get(id,-60.0)),delta*10.0)
 		if p.stream!=null and not p.playing:
 			p.play()
+			_track_playback(p)

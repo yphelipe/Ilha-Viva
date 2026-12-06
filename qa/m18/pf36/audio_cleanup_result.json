@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "defect_id": "PF-36.11",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "environment": "Linux headless, explicit Dummy, isolated XDG_DATA_HOME, imported audio resources from verified PF36 APK",
+  "mechanism": "AudioStreamPlayer.stop requests asynchronous playback removal. Immediate quit can end the audio thread before mixing and main-thread cleanup finish. Dummy alone was refuted by integrated run47586883049.",
+  "correction": "AudioManager tracks weak references to owned playbacks including replaced voices, blocks new starts, stops players, releases streams/cache, and conditionally waits for owned playbacks to disappear. The flow awaits success before OK/quit; timeout returns false. Shared AudioStream resources are not required to disappear.",
+  "api": "shutdown(timeout_ms: int=2000) -> bool",
+  "positive": {
+    "checks": 9,
+    "failures": 0,
+    "exit": 0,
+    "observed_playbacks": 15,
+    "playbacks_alive_after_shutdown": 0,
+    "shared_streams_alive": 1,
+    "elapsed_ms_observed": 42,
+    "warnings": []
+  },
+  "negative": {
+    "args": [
+      "--negative"
+    ],
+    "checks_failed": 1,
+    "exit": 1,
+    "named_audio_resources_retained": 6
+  },
+  "additional_contrasts": {
+    "active_quit": "six named resources retained",
+    "stop_immediate": "six named resources retained",
+    "stop_clear_immediate": "six named resources retained",
+    "conditional_drain": "15 weak refs initially alive, then all released after 2 frames/31ms observed"
+  },
+  "existing_audio_suite": "M12_AUDIO_OK, no script/error/resource warnings",
+  "local_flow": {
+    "marker": "M08_FLUXO_OK",
+    "exit": 0,
+    "errors": [],
+    "full_log_sha256": "18d5fbaf31279045ecd3ca4c069a24b6631d61df81936ffea65446bb480d34fe"
+  },
+  "independent_review": "Tracking at all four play sites, timeout/retry/idempotence, shared stream and normal playback path reviewed; fixture tightened to require15 observed playbacks.",
+  "integration": "pending rendered CI for this correction",
+  "source_references": [
+    "https://github.com/godotengine/godot/blob/4.6.3-stable/scene/audio/audio_stream_player_internal.cpp",
+    "https://github.com/godotengine/godot/blob/4.6.3-stable/servers/audio/audio_server.cpp"
+  ],
+  "log_sha256": {
+    "audio-cleanup-positive.log": "808ed37d66c64a2779274299181b96a80768d0ff275f86219820748ea7bf4568",
+    "audio-cleanup-negative.log": "f91d3f6dd9ba05987a7cdf40aa775058d98ec86a2952dc28812c33b9fcc86e75",
+    "audio-owner-active.log": "467e474cfe0c82c8302aaa3d05a0c4cc81d94b68c4ec59435553efce1a4f3414",
+    "audio-owner-stop.log": "999bcfa563ff74cfec0e13170af5086d25feca7054c8f6c51631024f42a88935",
+    "audio-owner-clear.log": "c6945f171da20533b35d4e8bd976fcbf591b9e4005d264da6be6df92c400ae54",
+    "audio-owner-drain.log": "faac70db9b9aa7f76d38178f4960700e175a5fcfb4b593c85a655e173ae347c7"
+  },
+  "physical_audio_test": false
+}
