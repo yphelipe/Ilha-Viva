@@ -414,13 +414,15 @@ func _shop() -> void:
 	body.add_child(meter)
 	_label("A caminho: %.1f kg | Na caixa: %.1f kg | Livre para comprar: %.1f kg" % [float(space.in_transit),float(space.awaiting_pickup),float(space.free_for_orders)])
 	if not data.box.is_empty():
-		_heading("Pronto para retirar")
+		# Reservas limitam novas compras; a retirada depende só do espaço físico.
+		var storage_full: bool=float(space.capacity)-float(space.stored)<=1e-9
+		_heading("Entrega aguardando espaço" if storage_full else "Pronto para retirar")
+		_label("Armazenamento cheio. Use ou venda itens e volte à caixa do portão." if storage_full else "Retire os produtos na caixa do portão. O que não couber fica lá.")
 		var items: Array=data.box.keys()
 		items.sort()
 		for item in items:
 			var it: Dictionary=Campaign.ITEMS[item]
 			_row(Kit.icon_for_item(item,it),str(it.name),"%.2f %s na caixa do portão" % [float(data.box[item]),str(it.unit)],"","",func(): pass)
-		_label("Vá à caixa do portão para retirar o que couber. O restante fica lá para a próxima viagem.")
 	else:
 		_label("Caixa do portão vazia. Produtos serão retirados lá; animais chegam à propriedade.")
 	_heading("Produtos e criação")

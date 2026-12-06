@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Sao_Paulo",
+  "defect_id": "PF-36.12",
+  "legacy_guard": "! grep -E 'SCRIPT ERROR|Parse Error' \"$RUNNER_TEMP/fluxo.log\"",
+  "corrected_guard": "if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' \"$RUNNER_TEMP/fluxo.log\"; then exit 1; fi",
+  "shell": "bash -e -o pipefail",
+  "cause": "Negated grep is exempt from errexit. A matching error could reach subsequent commands. Existing flow pattern also omitted resource errors.",
+  "explicit_error_guards": 52,
+  "results": [
+    {
+      "variant": "legacy",
+      "fixture": "clean",
+      "exit": 0,
+      "reached_next_command": true,
+      "stdout": "GATE_REACHED_NEXT_COMMAND"
+    },
+    {
+      "variant": "legacy",
+      "fixture": "script_error",
+      "exit": 0,
+      "reached_next_command": true,
+      "stdout": "SCRIPT ERROR: controlled negative fixture\nGATE_REACHED_NEXT_COMMAND"
+    },
+    {
+      "variant": "legacy",
+      "fixture": "resource_retention",
+      "exit": 0,
+      "reached_next_command": true,
+      "stdout": "GATE_REACHED_NEXT_COMMAND"
+    },
+    {
+      "variant": "corrected",
+      "fixture": "clean",
+      "exit": 0,
+      "reached_next_command": true,
+      "stdout": "GATE_REACHED_NEXT_COMMAND"
+    },
+    {
+      "variant": "corrected",
+      "fixture": "script_error",
+      "exit": 1,
+      "reached_next_command": false,
+      "stdout": "SCRIPT ERROR: controlled negative fixture"
+    },
+    {
+      "variant": "corrected",
+      "fixture": "resource_retention",
+      "exit": 1,
+      "reached_next_command": false,
+      "stdout": "WARNING: ObjectDB instances leaked at exit\nERROR: 6 resources still in use at exit"
+    }
+  ],
+  "workflow_yaml_and_shell_syntax": "passed",
+  "scope": "Preserved existing per-suite patterns, strengthened player-flow guard to reject ERROR/ObjectDB; no existing tests removed. Explicit Dummy for the three render checks without an audio device."
+}

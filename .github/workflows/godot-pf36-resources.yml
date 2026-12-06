@@ -66,23 +66,38 @@ jobs:
           #!/usr/bin/env bash
           set -uo pipefail
           variant="$1"
+          driver="$2"
+          case "$variant" in
+            current|current_default)
+              cp "$RUNNER_TEMP/pf36-campaign_menu.gd" godot/scripts/campaign_menu.gd ;;
+            baseline_menu|baseline_menu_default)
+              cp "$RUNNER_TEMP/pf35-campaign_menu.gd" godot/scripts/campaign_menu.gd ;;
+            *) exit 64 ;;
+          esac
+          audio_args=()
+          case "$driver" in
+            dummy) audio_args=(--audio-driver Dummy) ;;
+            default) ;;
+            *) exit 64 ;;
+          esac
           log="diagnostic-pf36-resources/$variant.log"
+          sha256sum godot/scripts/campaign_menu.gd > "diagnostic-pf36-resources/$variant-menu-sha256.txt"
           mkdir -p "$RUNNER_TEMP/pf36-resources-user-$variant"
-          XDG_DATA_HOME="$RUNNER_TEMP/pf36-resources-user-$variant" LIBGL_ALWAYS_SOFTWARE=1 timeout 180 xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility -- --campaign --fluxo > "$log" 2>&1
+          XDG_DATA_HOME="$RUNNER_TEMP/pf36-resources-user-$variant" LIBGL_ALWAYS_SOFTWARE=1 timeout 180 xvfb-run -a "$GODOT" --verbose "${audio_args[@]}" --path godot --rendering-method gl_compatibility -- --campaign --fluxo > "$log" 2>&1
           engine_status=$?
           printf '%s\n' "$engine_status" > "diagnostic-pf36-resources/$variant.exit"
-          python3 - "$log" "$engine_status" <<'PY'
+          python3 - "$log" "$engine_status" "$driver" <<'PY'
           import json, pathlib, re, sys
           log_path = pathlib.Path(sys.argv[1])
           lines = log_path.read_text(errors="replace").splitlines()
           marker = any(line.startswith("M08_FLUXO_OK") for line in lines)
           missing = re.compile(r"No loader found|Failed loading resource|Error loading resource|Error opening file|Resource file not found|Texture ausente|Parse JSON failed", re.I)
           invalid = [line for line in lines if missing.search(line) or line.startswith(("SCRIPT ERROR", "Parse Error"))]
-          interesting = re.compile(r"leak|resources? still in use|orphan|ERROR|M08_FLUXO_OK|Godot Engine|OpenGL API", re.I)
+          interesting = re.compile(r"leak|resources? still in use|orphan|ERROR|M08_FLUXO_OK|Godot Engine|OpenGL API|init_output_device|All audio drivers", re.I)
           for line in lines:
               if interesting.search(line) or missing.search(line):
                   print(line)
-          summary = {"variant": log_path.stem, "engine_exit": int(sys.argv[2]), "flow_marker": marker, "invalid_resource_or_script_lines": invalid}
+          summary = {"variant": log_path.stem, "audio_driver": sys.argv[3], "engine_exit": int(sys.argv[2]), "flow_marker": marker, "invalid_resource_or_script_lines": invalid}
           log_path.with_suffix(".json").write_text(json.dumps(summary, indent=2) + "\n")
           print(json.dumps(summary))
           sys.exit(0 if marker and not invalid else 1)
@@ -97,14 +112,22 @@ jobs:
       - name: Fluxo com menu atual
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf36-resources.sh" current
+        run: bash "$RUNNER_TEMP/run-pf36-resources.sh" current dummy
 
       - name: Fluxo com menu PF35 e modelos atuais
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: |
-          cp "$RUNNER_TEMP/pf35-campaign_menu.gd" godot/scripts/campaign_menu.gd
-          bash "$RUNNER_TEMP/run-pf36-resources.sh" baseline_menu
+        run: bash "$RUNNER_TEMP/run-pf36-resources.sh" baseline_menu dummy
+
+      - name: Fluxo com menu atual e audio padrao
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf36-resources.sh" current_default default
+
+      - name: Fluxo com menu PF35 e audio padrao
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf36-resources.sh" baseline_menu_default default
 
       - name: Arquivar diagnostico completo
         if: always()

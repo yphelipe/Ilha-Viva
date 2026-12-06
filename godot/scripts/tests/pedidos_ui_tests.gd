@@ -202,11 +202,29 @@ func _init() -> void:
 	w.advance(1440.0)
 	menu._process(0.25)
 	check(text_of(menu.body).contains("Pronto para retirar") and text_of(menu.body).contains("Pedidos a caminho (0)"),"virada muda o menu para entrega pronta sem reabrir")
+	var pickup_hint: Label=null
+	for child in menu.body.get_children():
+		if child is Label and child.text.begins_with("Retire os produtos na caixa do portão"):
+			pickup_hint=child
+	var box_row: Control=row_with(menu,"kg na caixa do portão")
+	check(pickup_hint!=null and box_row!=null and pickup_hint.get_index()<box_row.get_index(),"orientação de retirada vem antes dos itens da caixa")
+	var reserved_space: Dictionary=Campaign.storage_info(c)
+	check(float(reserved_space.free_for_orders)==0.0 and float(reserved_space.stored)<float(reserved_space.capacity) and not text_of(menu.body).contains("Armazenamento cheio"),"caixa reservada impede novas compras sem alegar falta de espaço para retirar")
 	var remote_pickup: bool=false
 	for button in buttons(menu.body):
 		if str(button.text).contains("Retirar") or str(button.text).contains("Receber"):
 			remote_pickup=true
 	check(not remote_pickup,"loja não cria retirada remota")
+	# Uma coleta posterior pode ocupar o espaço físico reservado para a entrega.
+	var fill_kg: float=Campaign.capacity_kg(c)-Campaign.weight_kg(c)
+	Campaign._add_lot(c,"feno",fill_kg,fill_kg*float(Campaign.ITEMS.feno.C),fill_kg*float(Campaign.ITEMS.feno.N),"external")
+	menu._process(0.25)
+	var box_before: float=float(Campaign.storage_info(c).awaiting_pickup)
+	var blocked_pickup: Dictionary=Campaign.collect_delivered(w.state)
+	check(not blocked_pickup.ok and float(Campaign.storage_info(c).awaiting_pickup)==box_before and text_of(menu.body).contains("Entrega aguardando espaço") and text_of(menu.body).contains("Armazenamento cheio. Use ou venda itens"),"aviso de estoque cheio corresponde à retirada realmente bloqueada sem perder produtos")
+	Campaign._take(c,"feno",1.0)
+	menu._process(0.25)
+	check(text_of(menu.body).contains("Pronto para retirar") and not text_of(menu.body).contains("Armazenamento cheio"),"liberar espaço físico retoma a orientação de retirada sem reabrir")
 	# Legados: caixa sem order_id, frações e mais pedidos encerrados que cabem na tela.
 	w=make()
 	c=w.camp()
