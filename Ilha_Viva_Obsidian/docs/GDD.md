@@ -1,6 +1,18 @@
 # Game Design Document | Ilha Viva
 
-> **Leitura vigente: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Estado e provas em [[checkpoints/CP-2026-12-06-PF38]].
+> **Leitura vigente: PF-39, 06/12/2026.** Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Estado e provas em [[checkpoints/CP-2026-12-06-PF39]].
+
+## Contrato temporal implementado na PF-39
+
+O tempo dos atores autônomos usa minutos de jogo. Animais, moradores e visitantes integram subpassos de 1/60 de minuto e mantêm o restante fracionário; deslocamento físico e fase da passada seguem a distância percorrida. Memória, estados e alimentação consomem o tempo efetivo, mantendo os débitos do cocho. O modelo dos moradores avança em ticks de dois minutos, preservando o resto, inclusive na virada do dia. Durações de visita informadas em horas são convertidas para minutos.
+
+As comparações 1×/10×/60× cobrem pistas dirigidas e uma cena com galinha comprada, cocho real, herói/câmera dirigidos e outras espécies pausadas. A cena compara 16 minutos, mesma posição/distância, mesmo débito C/N e reservas dentro de 1e-7 kg. Não estabelece paridade coletiva de todas as interações. Entrada do jogador, câmera, diálogos e áudio conservam tempo real; posição e recursos permanecem no contrato de save existente.
+
+<!-- PF39_CI_PENDENTE -->
+Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+**PF-38.L1 corrigida nos casos exercitados. PF39.L1/L2 abertas:** fronteiras de dia/atividade, predação observada versus LOD e custo do jogo completo em 60×/S23. CI, capturas e APK PF39 ainda pendentes; o último APK tecnicamente verificado pertence à PF38. Depois, percurso completo dos moradores e oclusão. Testes e a medida de uma ave em headless não encerram naturalidade, aprovação humana ou IV-21, que permanece **Não verificado**. Zero gasto PixelLab.
+
+> **Leitura histórica: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Estado e provas em [[checkpoints/CP-2026-12-06-PF38]].
 
 ## Contrato implementado na PF-38
 

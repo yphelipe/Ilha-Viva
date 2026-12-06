@@ -1,8 +1,20 @@
 # Roteiro mestre | Ilha Viva em Godot
 
-> **Leitura vigente: PF-38, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Ler [[checkpoints/CP-2026-12-06-PF38]] antes dos marcos históricos abaixo.
+> **Leitura vigente: PF-39, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3, M18-PF39. Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE** em [[checkpoints/CP-2026-12-06-PF39]].
 
-## Execução vigente e próximo gate
+## Execução vigente PF-39 e próximo gate
+
+O relógio autônomo passa por `world_time.gd`; animais, apresentação dos moradores e visitantes usam subpassos em minutos, preservando frações. Movimento varre o corpo por subpasso, passada acompanha distância e alimentação debita tempo/estoque reais. O modelo dos moradores usa ticks de dois minutos com resto; meia-noite foi exercitada. PF-38.L1 corrigida nos casos testados.
+
+Provas: animais 47/0, negativo 47/22, NPC/visitante 43/0, cena 30/0 e preparo do primeiro dia 23/0. Regressões próprias PF39: manejo 31/0, modal 90/0, sono 5/0, smoke `M04_SMOKE_OK` e marcha `M05_GAIT_OK`, com esta última registrada somente no stdout. Baselines, comandos, hashes e correções das fixtures estão no índice QA do snapshot.
+
+<!-- PF39_CI_PENDENTE -->
+Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+Fonte publicada; próximo gate: CI integrado, capturas, projeto editável e APK PF39 verificados no SHA final. O último APK tecnicamente verificado continua PF38. Depois, percurso completo do morador e oclusão. **PF39.L1** mantém abertas paridade coletiva, fronteiras de dia/atividade e predação observada/LOD; **PF39.L2** cobre jogo completo em 60×/S23. A cena atual isola uma ave, e 2,401 ms/quadro é apenas o trecho Linux headless. Arte, experiência e IV-21 seguem **Não verificado**. Zero gasto PixelLab; preservar Campo 20, branch original do Claude, saves e escala.
+
+> **Leitura histórica: PF-38, 06/12/2026.** Continuar `claude/chatgpt-m18-continuidade`, fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Ler [[checkpoints/CP-2026-12-06-PF38]] antes dos marcos históricos abaixo.
+
+## Execução histórica PF-38 e gate registrado
 
 O manejo integra cocho externo, porta física, abrigo, rotas observadas e LOD com orçamento de minutos; refeições e save usam os recursos reais. O HUD PF-37.V5 foi corrigido. Testes locais de manejo, rota, HUD, primeiro dia e ciclos prolongados estão registrados com seus contrastes e limites no snapshot, sem nova arte ou expansão de produção.
 

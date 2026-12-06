@@ -1,6 +1,16 @@
 # Estado atual | Ilha Viva
 
-## Vigência PF-38 | 06/12/2026
+## Vigência PF-39 | 06/12/2026
+
+**IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE.** Continuar `claude/chatgpt-m18-continuidade`, Godot 4.6.3, marco M18-PF39. Fonte PF39 publicada: `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`; base publicada `23f6ac57`. O relógio dos animais, moradores e visitantes agora usa minutos de jogo, com subpassos, preservação do restante fracionário e fase da passada por distância. O modelo dos moradores avança em ticks de dois minutos. PF-38.L1 está corrigida nos casos exercitados.
+
+Provas locais: matriz animal **47/0**, negativo temporal **47/22**, NPC/visitante **43/0**, cena com galinha comprada **30/0** e preparo do primeiro dia **23/0**. Regressões desta revisão: manejo PF38 **31/0**, modal **90/0**, sono **5/0**, smoke `M04_SMOKE_OK` e marcha `M05_GAIT_OK`, esta última registrada somente no stdout, sem log independente. Escopos, fontes e diagnósticos estão no [CP-2026-12-06-PF39](Ilha_Viva_Obsidian/docs/checkpoints/CP-2026-12-06-PF39.md) e no [índice QA](qa/m18/pf39/README.md).
+
+<!-- PF39_CI_PENDENTE -->
+Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+Próximo gate: CI integrado, capturas, projeto editável e APK PF39 associados à fonte final. O último APK tecnicamente verificado continua sendo PF38, `23f6ac57`. A igualdade em 1×/10×/60× foi comprovada em fixtures e na janela isolada da ave comprada. **PF39.L1** mantém abertas a paridade coletiva, fronteiras de dia e predação observada/LOD; **PF39.L2** mantém o custo do jogo completo em 60× e S23. Depois do CI, priorizar percurso completo do morador e oclusão. Arte e experiência IV-21 continuam **Não verificado**. Zero gasto PixelLab; preservar Campo 20, saves, escala e o trabalho original do Claude.
+
+## Registro histórico PF-38 | 06/12/2026
 
 Continuar `claude/chatgpt-m18-continuidade`, fonte publicada `23f6ac57ce21e0bf226f593da559d982e5050186`, Godot 4.6.3 e marco M18-PF38. O manejo das aves próprias agora conecta o cocho externo real, a porta e o abrigo canônicos a rotas físicas e ao avanço fora da câmera. Alimentação e deslocamento consomem minutos; abrigo depende da posição efetiva. O HUD reorganiza dinheiro e alertas sem encobrir a informação rural, corrigindo PF-37.V5.
 

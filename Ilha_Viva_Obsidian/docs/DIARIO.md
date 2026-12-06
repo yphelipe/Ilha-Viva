@@ -1,6 +1,18 @@
 # Diário de desenvolvimento
 
-> **Leitura vigente: PF-38, 06/12/2026.** Registro central em [[checkpoints/CP-2026-12-06-PF38]], fonte `23f6ac57`, Godot 4.6.3, M18-PF38.
+> **Leitura vigente: PF-39, 06/12/2026.** Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Registro central em [[checkpoints/CP-2026-12-06-PF39]].
+
+## 06/12/2026 | PF-39, minutos de jogo nos atores autônomos
+
+A reprodução confirmou o problema PF-38.L1: a mesma janela solicitada de seis minutos movia a galinha 43,22185 px em 1×, 4,28904 px em 10× e 0,68415 px em 60×. Foi implementado relógio comum, subpassos físicos e apresentação por minutos, com alimentação pelo tempo efetivo. O modelo dos moradores preserva ticks de dois minutos e resto; visitantes convertem horas para minutos.
+
+Resultado local: animais 47/0, negativo 47/22, NPC/visitante 43/0, cena da ave comprada 30/0 e preparo real do primeiro dia 23/0. O baseline NPC 29/25 tinha escopo menor. Manejo PF38, modal e sono foram reexecutados em PF39: 31/0, 90/0 e 5/0. Smoke M04 passou com log; marcha M05 passou no stdout, sem log independente salvo. As falhas intermediárias das fixtures permanecem registradas.
+
+<!-- PF39_CI_PENDENTE -->
+Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+CI, capturas finais e APK PF39 aguardam conferência; o último APK verificado pertence à PF38. A cena isola uma ave e o custo medido de 2,401 ms/quadro em 60× é Linux headless. **PF39.L1/L2** mantêm abertas paridade coletiva, fronteiras de dia/predação observada/LOD e desempenho do jogo completo/S23. Após o CI, percurso completo do morador e oclusão. Arte humana e IV-21 seguem **Não verificado**; zero gasto PixelLab.
+
+> **Leitura histórica: PF-38, 06/12/2026.** Registro central em [[checkpoints/CP-2026-12-06-PF38]], fonte `23f6ac57`, Godot 4.6.3, M18-PF38.
 
 ## 06/12/2026 | PF-38, manejo das aves e HUD
 

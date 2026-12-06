@@ -1,6 +1,21 @@
 # Registro de decisões
 
-> **Leitura vigente: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Requisitos, testes e limites em [[checkpoints/CP-2026-12-06-PF38]].
+> **Leitura vigente: PF-39, 06/12/2026.** Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Provas e limites em [[checkpoints/CP-2026-12-06-PF39]].
+
+## Decisões PF-39 | 06/12/2026
+
+| ID | Motivo e decisão implementada | Efeito e limite |
+|---|---|---|
+| PF39.1/2 | O relógio acelerava sem acelerar igualmente os corpos observados. Converter para minutos e integrar subpassos fixos de 1/60 de minuto, preservando frações e varrendo colisões. | Distância, fase e colisões equivalentes nos casos dirigidos de 1×/10×/60×; 47/0 contra 47/22 no negativo. |
+| PF39.3 | Alimentação e decisões misturavam unidades e cadência. Consumir pelo tempo efetivo no estado de comer, envelhecendo estados/memória no mesmo relógio. | Cena com ave comprada 30/0; 44,05103 px e mesmo débito C/N nos três ritmos. Reserva C dentro de 1e-7 kg, sem afirmar identidade binária. |
+| PF39.4/5 | Rotinas, apresentação e duração das visitas usavam unidades divergentes. Modelo de moradores em ticks de dois minutos com resto; apresentação e visitantes no relógio de jogo; horas de visita convertidas para minutos. | 43/0, incluindo meia-noite e pausa; percurso completo em cena ainda pendente. |
+| PF39.L1/L2 | Testes isolados não encerram a simulação coletiva nem seu custo. Manter gates explícitos de paridade global e desempenho com população completa. | Fronteiras de dia, predação observada/LOD, jogo completo em 60× e S23 abertos. |
+
+<!-- PF39_CI_PENDENTE -->
+Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+A próxima decisão de aceite técnico depende de CI, capturas, projeto e APK associados ao SHA final. PF-38.L1 foi corrigida nos casos exercitados; o último APK verificado continua PF38. Depois do CI, percurso completo do morador e oclusão. Aprovação humana e IV-21 continuam **Não verificado**. Zero geração ou gasto PixelLab, sem mudanças de preços ou parâmetros nutricionais para obter passe.
+
+> **Leitura histórica: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Requisitos, testes e limites em [[checkpoints/CP-2026-12-06-PF38]].
 
 ## Decisões PF-38 | 06/12/2026
 

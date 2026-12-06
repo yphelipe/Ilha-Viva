@@ -1,6 +1,24 @@
 # Roadmap e gates de produção
 
-> **Leitura vigente: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Detalhes e provas em [[checkpoints/CP-2026-12-06-PF38]].
+> **Leitura vigente: PF-39, 06/12/2026.** Estado **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE**, fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base `23f6ac57`, Godot 4.6.3. Detalhes em [[checkpoints/CP-2026-12-06-PF39]].
+
+## Ordem de continuidade PF-39
+
+PF-38.L1 foi corrigida nos casos locais de relógio, movimento, passada e consumo: animais 47/0, NPC/visitante 43/0, cena 30/0 e primeiro dia 23/0, com negativo animal 47/22. Manejo PF38 31/0, modal 90/0, sono 5/0 e smoke passaram nesta revisão. A marcha passou somente com registro no stdout; aguarda log final persistente.
+
+<!-- PF39_CI_PENDENTE -->
+Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+| Ordem | Frente | Gate necessário |
+|---|---|---|
+| 1 | PF39.CI | Conferir CI integrado da fonte publicada, capturas 640×360/780×360, projeto editável, APK, manifesto e hashes do SHA final. Último APK tecnicamente verificado: PF38. |
+| 2 | Percurso do morador e oclusão | Cena completa com portas, trabalho, interação, pausas e retorno após save; revisar a oclusão relatada pelo jogador. |
+| Em aberto | PF39.L1 | Paridade coletiva nas fronteiras de dia/atividade e predação observada versus LOD; as provas atuais não sincronizam todos os atores por subpasso. |
+| Em aberto | PF39.L2 | Medir jogo completo em 60× e S23; 2,401 ms/quadro com uma ave em Linux headless é apenas uma amostra isolada. |
+| Cumulativa | Experiência e arte | Aprovação humana, marcha do cardeal e demais gates históricos, com IV-21 **Não verificado**. |
+
+Preservar Campo 20, saves, escala, artes aprovadas e trabalho original do Claude. Zero gasto PixelLab; a passagem nos testes não amplia automaticamente o escopo de produção.
+
+> **Leitura histórica: PF-38, 06/12/2026.** Fonte `23f6ac57`, Godot 4.6.3, M18-PF38. Detalhes e provas em [[checkpoints/CP-2026-12-06-PF38]].
 
 ## Ordem de continuidade PF-38
 

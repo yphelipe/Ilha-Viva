@@ -1,9 +1,19 @@
 ---
 tags: [ilha-viva, indice]
-versao: "CP-2026-12-06-PF38"
+versao: "CP-2026-12-06-PF39"
 ---
 
-## Retomada vigente | PF-38, 06/12/2026
+## Retomada vigente | PF-39, 06/12/2026
+
+Começar por [[docs/checkpoints/CP-2026-12-06-PF39]] e [[docs/CHECKPOINT_CONTINUIDADE]]. **IMPLEMENTADO_VALIDADO_LOCAL_CI_PENDENTE**, Godot 4.6.3, branch `claude/chatgpt-m18-continuidade`, M18-PF39. Fonte `5eb1aa10b9c754f100b9fd070be6a03b3e9f4467`, base publicada `23f6ac57`. Animais, moradores e visitantes compartilham a conversão de tempo; movimento, passada e consumo acompanham os minutos de jogo nos casos testados.
+
+Matriz animal 47/0 contra 47/22 no negativo, NPC/visitante 43/0, cena 30/0 e preparação do primeiro dia 23/0. Manejo PF38, modal e sono foram reexecutados nesta revisão com 31/0, 90/0 e 5/0. Smoke passou; marcha passou no stdout, com registro independente ainda dependente do CI. O snapshot distingue modelos, cena dirigida, reserva C dentro da tolerância e limites dos saves.
+
+<!-- PF39_CI_PENDENTE -->
+Execução remota iniciada para a fonte `5eb1aa10`: [CI nativo 47613971682](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971682) e [diagnóstico gráfico 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). Resultados finais e artefatos ainda aguardam conferência.
+Retomar pela conferência do CI, capturas, projeto e APK PF39. O último APK tecnicamente verificado pertence à PF38. Depois, percurso completo dos moradores e oclusão; manter **PF39.L1** para paridade coletiva/fronteiras de dia/predação observada versus LOD e **PF39.L2** para custo do jogo completo em 60×/S23. A medição de 2,401 ms/quadro usa uma ave em Linux headless. Arte e IV-21 permanecem **Não verificado**. Zero gasto PixelLab; preservar saves, Campo 20 e a branch original do Claude.
+
+## Retomada histórica PF-38, 06/12/2026
 
 Começar por [[docs/checkpoints/CP-2026-12-06-PF38]] e [[docs/CHECKPOINT_CONTINUIDADE]]. Fonte publicada `23f6ac57ce21e0bf226f593da559d982e5050186`, branch `claude/chatgpt-m18-continuidade`, Godot 4.6.3 e marco M18-PF38. A ave entregue busca o cocho externo e o abrigo por rotas, respeita a porta e mantém posição no save. O avanço fora da câmera usa minutos efetivos; a virada não acrescenta refeições sem tempo. O HUD acomoda dinheiro e alertas sem sobreposição com a informação rural.
 
