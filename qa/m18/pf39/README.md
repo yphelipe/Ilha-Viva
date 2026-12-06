@@ -21,6 +21,14 @@ A mesma galinha percorreu **44,051034 px** e consumiu **0,001976666667 kg C** e 
 
 Na última execução, o trecho a 60× usou sessenta subpassos por quadro e levou 38,420 ms em dezesseis quadros, média de 2,401 ms/quadro. É custo **headless, uma ave ativa**, sem renderização e sem prova de desempenho Android.
 
+## Diagnóstico gráfico e cena ativa
+
+O [diagnóstico gráfico](diagnostico/README.md) da fonte `5eb1aa10` concluiu com sucesso no [run 47613971666](https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666). O pacote preserva os 17 logs distribuídos, relatórios de cena, verificação de 130 fontes e catálogo de 42 PNG. A cena temporal passou com **33/0 e três imagens em cada largura**, 640×360 e 780×360; o manejo PF38 permaneceu em **37/0 por largura**. Os seis quadros temporais foram abertos individualmente. O diagnóstico usa recursos do APK PF38 e não substitui a importação/exportação nativa da nova fonte.
+
+As imagens mantêm duas limitações documentadas: a fixture não atualiza o rótulo do botão, que continua mostrando 1× nos três ritmos, e o truncamento do valor `375,999999999985` mostra 06:15 em 1×, contra 06:16 nos demais casos. Os JSONs e logs comprovam os multiplicadores e a janela de dezesseis minutos dentro da tolerância. Os PNGs são originais; as observações correspondem a **PF39.V1/V2** no checkpoint.
+
+A [sonda do laço normal](runtime-probe/README.md) executou **120 quadros em 60×**, com 11 animais iniciais e três moradores ativos, sem aves compradas ou visitantes. Durante a amostra, o relógio normal avançou de 18:59 a 20:59, sem avanço manual da simulação; o horário inicial foi dirigido. Resultado válido, zero falhas, maior resíduo C/N absoluto final de **8,93e-12**. Intervalos de host: média **19,565 ms**, p95 **26,890 ms**, máximo **32,663 ms**. A medição inclui a coleta e usa passo fixo em Linux headless; não mede FPS gráfico, população ampliada ou desempenho no S23. **PF39.L1/L2 permanecem abertas.**
+
 ## Reproduzir
 
 Executar da raiz do repositório com o binário Godot 4.6.3. Usar `XDG_DATA_HOME` exclusivo para cada comando para preservar saves pessoais. Os comandos históricos exatos, inclusive caminhos temporários, estão em [execution.json](execution.json) e [smoke.json](regressions/smoke.json). Esses caminhos são registros do ambiente original; os logs e relatórios persistentes estão nas pastas relativas acima.
@@ -41,4 +49,4 @@ O negativo deve sair com código 1. Para repetir o baseline animal, usar a fonte
 Preservados os diagnósticos das próprias fixtures: [limiar de distância](fixture_diagnostics/threshold.log), [contato da parede](fixture_diagnostics/contact_query.log) e [metadados do relógio](fixture_diagnostics/clock_metadata.log). O mínimo inicial de 80 px não correspondia ao forrageio de 7,21 px/min; foi corrigido antes do baseline oficial. A sonda de recuperação com deslocamento zero reportava tangência numérica de 0,00087 px; o critério passou a medir a parede analítica, exigindo profundidade abaixo de 0,01 px. A pausa compara estado do corpo, excluindo os metadados do multiplicador deliberadamente alterado.
 
 <!-- PF39_CI_PENDENTE -->
-**Capturas gráficas, CI integrado e APK desta revisão ainda pendentes neste registro.** Nenhum teste local acima equivale a aprovação artística, playtest livre ou teste no S23. A cena isola uma ave; predação observada/LOD e demais pendências históricas permanecem fora deste aceite.
+**CI integrado e APK desta revisão ainda pendentes neste registro.** O diagnóstico gráfico está conferido acima. Nenhum teste equivale a aprovação artística, playtest livre ou teste no S23. A comparação entre ritmos isola uma ave; a sonda da cena ativa não compara 1×/10×/60× nem fecha a paridade de predação observada/LOD. Demais pendências históricas permanecem fora deste aceite.

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "scope": "PF39 local headless normal-runtime probe with every initial animal active",
+  "production_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "production_source_checks": {
+    "godot/scripts/vale.gd": {
+      "sha256": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+      "before_equals_after": true,
+      "matches_production_commit": true,
+      "matches_worktree_at_packaging": true
+    },
+    "godot/scripts/animal.gd": {
+      "sha256": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+      "before_equals_after": true,
+      "matches_production_commit": true,
+      "matches_worktree_at_packaging": true
+    },
+    "godot/scripts/npc.gd": {
+      "sha256": "5faf9732f658933e0229d6361c4f0d230a071696e92ea7148227a574ce123edb",
+      "before_equals_after": true,
+      "matches_production_commit": true,
+      "matches_worktree_at_packaging": true
+    },
+    "godot/scripts/visitante.gd": {
+      "sha256": "594e9e147ace30d79b1804058653b8da49b8c2655e0aa81ca86ca1d43e83bfd7",
+      "before_equals_after": true,
+      "matches_production_commit": true,
+      "matches_worktree_at_packaging": true
+    },
+    "godot/scripts/sim/world_time.gd": {
+      "sha256": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+      "before_equals_after": true,
+      "matches_production_commit": true,
+      "matches_worktree_at_packaging": true
+    },
+    "godot/scripts/sim/world_sim.gd": {
+      "sha256": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "before_equals_after": true,
+      "matches_production_commit": true,
+      "matches_worktree_at_packaging": true
+    },
+    "godot/scripts/sim/fauna_eco.gd": {
+      "sha256": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+      "before_equals_after": true,
+      "matches_production_commit": true,
+      "matches_worktree_at_packaging": true
+    }
+  },
+  "rendered": false,
+  "physical_device_tested": false,
+  "ci_run": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3708,
+      "sha256": "eee270cf687ede1567c6e19fbd24b77dab6e0a4a3615361c447da826abb390e6"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 2118,
+      "sha256": "381a321316e602cefba77096e19170094c806c3b82f24b38401af6025b63b7be"
+    },
+    {
+      "path": "fixture-error.gd",
+      "bytes": 7660,
+      "sha256": "b03207e404c855491bb694838dd37ecbe66264197aed9b46c800ae6f48235e39"
+    },
+    {
+      "path": "fixture-error.json",
+      "bytes": 262,
+      "sha256": "e900be02ba4b3ff95c5fa24ef997151b72d97e535d08d9f2b1b8c553ee0f1ed5"
+    },
+    {
+      "path": "fixture-error.log",
+      "bytes": 2250,
+      "sha256": "908602e04232c602fad68f05908b5a4f2499211e48e1ad70d5d8d837e75350b9"
+    },
+    {
+      "path": "probe.gd",
+      "bytes": 7663,
+      "sha256": "dd57bb6ed640230d71fbd120124a338888b61ebadc24bcc7811ad5ef0e1f7149"
+    },
+    {
+      "path": "report.json",
+      "bytes": 11177,
+      "sha256": "96a85e1f4e8e355f2dc1d76d92ca92aa634456a9882a81ab3b511a6cbb807549"
+    },
+    {
+      "path": "run.log",
+      "bytes": 1255,
+      "sha256": "84c5e41dc887bcb3383ab715e0038c6fdd9259441a68d7b1acf752aede50b489"
+    }
+  ],
+  "manifest_self_excluded": true
+}

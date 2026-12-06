@@ -1,0 +1,475 @@
+[
+  {
+    "variant": "animal-icons",
+    "engine_exit": 0,
+    "expected_marker": "PF37_ANIMAL_ICONS_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "animal-icons.json",
+    "source_exit_file": "animal-icons.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 17,
+      "failures": 0
+    }
+  },
+  {
+    "variant": "animal-route",
+    "engine_exit": 0,
+    "expected_marker": "PF38_ANIMAL_ROUTE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "animal-route.json",
+    "source_exit_file": "animal-route.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 97,
+      "failures": 0,
+      "cases": [
+        {
+          "backend": "physics",
+          "cache_hits": 195,
+          "case": "obstacle",
+          "elapsed_us": 3412,
+          "expanded": 133,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 141.279582977295,
+          "path_points": 4,
+          "queries": 520,
+          "status": "found"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 149,
+          "case": "portal_0.00_closed_false_radius_2",
+          "elapsed_us": 3412,
+          "expanded": 146,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 150.840461730957,
+          "path_points": 3,
+          "queries": 525,
+          "status": "found"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 148,
+          "case": "portal_0.31_closed_false_radius_2",
+          "elapsed_us": 3222,
+          "expanded": 120,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 150.434593200684,
+          "path_points": 3,
+          "queries": 438,
+          "status": "found"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 325,
+          "case": "portal_0.31_closed_true_radius_2",
+          "elapsed_us": 10665,
+          "expanded": 539,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 0,
+          "queries": 1497,
+          "status": "unreachable"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 352,
+          "case": "portal_0.00_closed_false_radius_8",
+          "elapsed_us": 10079,
+          "expanded": 496,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 0,
+          "queries": 1368,
+          "status": "unreachable"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 369,
+          "case": "portal_0.00_closed_true_radius_2",
+          "elapsed_us": 11318,
+          "expanded": 528,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 0,
+          "queries": 1456,
+          "status": "unreachable"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 149,
+          "case": "portal_with_body_exception",
+          "elapsed_us": 4723,
+          "expanded": 146,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 150.840461730957,
+          "path_points": 3,
+          "queries": 525,
+          "status": "found"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 0,
+          "case": "goal_inside_furniture",
+          "elapsed_us": 46,
+          "expanded": 0,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 0,
+          "queries": 2,
+          "status": "goal_blocked"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 0,
+          "case": "goal_outside_bounds",
+          "elapsed_us": 8,
+          "expanded": 0,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 0,
+          "queries": 0,
+          "status": "outside_bounds"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 1,
+          "case": "already_arrived",
+          "elapsed_us": 15,
+          "expanded": 0,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 1,
+          "queries": 1,
+          "status": "found"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 0,
+          "case": "subpixel_goal",
+          "elapsed_us": 16,
+          "expanded": 0,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 1.9073486328125e-05,
+          "path_points": 2,
+          "queries": 3,
+          "status": "found_direct"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 538,
+          "case": "bounded_unreachable",
+          "elapsed_us": 85848,
+          "expanded": 4096,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 0,
+          "queries": 12660,
+          "status": "expansion_limit"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 0,
+          "case": "start_inside_furniture",
+          "elapsed_us": 31,
+          "expanded": 0,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 0.0,
+          "path_points": 0,
+          "queries": 1,
+          "status": "start_blocked"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 52,
+          "case": "recovered_contact_detour",
+          "elapsed_us": 728,
+          "expanded": 20,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 46.2471771240234,
+          "path_points": 3,
+          "queries": 104,
+          "status": "found"
+        },
+        {
+          "backend": "physics",
+          "cache_hits": 195,
+          "case": "virtual_origin",
+          "elapsed_us": 4005,
+          "expanded": 133,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 141.279582977295,
+          "path_points": 4,
+          "queries": 520,
+          "status": "found"
+        },
+        {
+          "backend": "probe",
+          "cache_hits": 195,
+          "case": "same_physics_through_probe",
+          "elapsed_us": 3478,
+          "expanded": 133,
+          "grid_px": 6.0,
+          "max_expansions": 4096,
+          "max_queries": 40000,
+          "path_length_px": 141.279582977295,
+          "path_points": 4,
+          "queries": 520,
+          "status": "found"
+        }
+      ]
+    }
+  },
+  {
+    "variant": "first-day",
+    "engine_exit": 0,
+    "expected_marker": "PF37_FIRST_DAY_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "first-day.json",
+    "source_exit_file": "first-day.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 87,
+      "failures": 0
+    }
+  },
+  {
+    "variant": "hud-layout",
+    "engine_exit": 0,
+    "expected_marker": "PF38_HUD_LAYOUT_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "hud-layout.json",
+    "source_exit_file": "hud-layout.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 314,
+      "failures": 0
+    }
+  },
+  {
+    "variant": "husbandry-models",
+    "engine_exit": 0,
+    "expected_marker": "PF38_HUSBANDRY_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "husbandry-models.json",
+    "source_exit_file": "husbandry-models.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 133,
+      "failures": 0
+    }
+  },
+  {
+    "variant": "manejo-640x360",
+    "engine_exit": 0,
+    "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "manejo-640x360.json",
+    "source_exit_file": "manejo-640x360.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "rendered": true
+    }
+  },
+  {
+    "variant": "manejo-780x360",
+    "engine_exit": 0,
+    "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "manejo-780x360.json",
+    "source_exit_file": "manejo-780x360.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 37,
+      "failures": 0,
+      "images": 6,
+      "rendered": true
+    }
+  },
+  {
+    "variant": "modal-ui",
+    "engine_exit": 0,
+    "expected_marker": "PF37_MODAL_UI_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "modal-ui.json",
+    "source_exit_file": "modal-ui.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 90,
+      "failures": 0
+    }
+  },
+  {
+    "variant": "npc-time",
+    "engine_exit": 0,
+    "expected_marker": "PF39_NPC_TIME_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "npc-time.json",
+    "source_exit_file": "npc-time.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 43,
+      "failures": []
+    }
+  },
+  {
+    "variant": "pedidos-640x360",
+    "engine_exit": 0,
+    "expected_marker": "PF36_CAPTURE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "pedidos-640x360.json",
+    "source_exit_file": "pedidos-640x360.exit",
+    "exit_file_value": 0,
+    "result": null
+  },
+  {
+    "variant": "pedidos-780x360",
+    "engine_exit": 0,
+    "expected_marker": "PF36_CAPTURE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "pedidos-780x360.json",
+    "source_exit_file": "pedidos-780x360.exit",
+    "exit_file_value": 0,
+    "result": null
+  },
+  {
+    "variant": "primeiro-dia-640x360",
+    "engine_exit": 0,
+    "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "primeiro-dia-640x360.json",
+    "source_exit_file": "primeiro-dia-640x360.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 30,
+      "failures": 0,
+      "images": 7,
+      "rendered": true
+    }
+  },
+  {
+    "variant": "primeiro-dia-780x360",
+    "engine_exit": 0,
+    "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "primeiro-dia-780x360.json",
+    "source_exit_file": "primeiro-dia-780x360.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 30,
+      "failures": 0,
+      "images": 7,
+      "rendered": true
+    }
+  },
+  {
+    "variant": "sleep-scene",
+    "engine_exit": 0,
+    "expected_marker": "PF37_SLEEP_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "sleep-scene.json",
+    "source_exit_file": "sleep-scene.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 5,
+      "failures": 0
+    }
+  },
+  {
+    "variant": "tempo-mundo-640x360",
+    "engine_exit": 0,
+    "expected_marker": "PF39_WORLD_TIME_SCENE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "tempo-mundo-640x360.json",
+    "source_exit_file": "tempo-mundo-640x360.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 33,
+      "failures": 0,
+      "images": 3,
+      "rendered": true,
+      "cases": 3
+    }
+  },
+  {
+    "variant": "tempo-mundo-780x360",
+    "engine_exit": 0,
+    "expected_marker": "PF39_WORLD_TIME_SCENE_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "tempo-mundo-780x360.json",
+    "source_exit_file": "tempo-mundo-780x360.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 33,
+      "failures": 0,
+      "images": 3,
+      "rendered": true,
+      "cases": 3
+    }
+  },
+  {
+    "variant": "world-time",
+    "engine_exit": 0,
+    "expected_marker": "PF39_WORLD_TIME_OK",
+    "marker_found": true,
+    "invalid_lines": [],
+    "source_gate_json": "world-time.json",
+    "source_exit_file": "world-time.exit",
+    "exit_file_value": 0,
+    "result": {
+      "checks": 47,
+      "failures": [],
+      "failure_count": 0
+    }
+  }
+]

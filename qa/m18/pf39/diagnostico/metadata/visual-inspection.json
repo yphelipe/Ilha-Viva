@@ -1,0 +1,56 @@
+{
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "artifact_id": 15972093810,
+  "method": "Opened original PNG files individually with image viewer, no generated or modified image used. All 42 PNG decoded and hashes checked; only these ten images were visually inspected in this audit.",
+  "inspected_originals": [
+    "capturas/tempo-mundo-640x360/pf39_tempo_1x.png",
+    "capturas/tempo-mundo-640x360/pf39_tempo_10x.png",
+    "capturas/tempo-mundo-640x360/pf39_tempo_60x.png",
+    "capturas/tempo-mundo-780x360/pf39_tempo_1x.png",
+    "capturas/tempo-mundo-780x360/pf39_tempo_10x.png",
+    "capturas/tempo-mundo-780x360/pf39_tempo_60x.png",
+    "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+    "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+    "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+    "capturas/manejo-780x360/pf38_04_abrigo_noite.png"
+  ],
+  "selected_original_copies": [
+    {
+      "source": "capturas/tempo-mundo-640x360/pf39_tempo_1x.png",
+      "stored": "captures/640x360_pf39_tempo_1x.png",
+      "sha256": "2865fce2749c6d363c5202a7e796ac47d32980b1946f8ff0d63f6c619747dd9d"
+    },
+    {
+      "source": "capturas/tempo-mundo-640x360/pf39_tempo_60x.png",
+      "stored": "captures/640x360_pf39_tempo_60x.png",
+      "sha256": "8ba5e13409b5935e1b2eb7c7cf2ce6f759c00462843ec2aba0838461d1ee375c"
+    }
+  ],
+  "findings": [
+    {
+      "id": "DIAG-HUD-CLOCK",
+      "status": "recorded_without_production_or_gate_change",
+      "observed": "Both widths show 06:15 for 1x and 06:16 for 10x/60x, while the simulated window is 16 minutes within the existing tolerance.",
+      "reported_minute_by_rate": {
+        "1": 375.999999999985,
+        "10": 376.000000000002,
+        "60": 376.0
+      },
+      "cause_evidence": "world_sim.gd cal() derives hour/min with int(state.minute), truncating the floating-point value. vale.gd _update_hud() renders cal.hour and cal.min.",
+      "scope": "Visible clock formatting difference at this minute boundary; does not establish a one-minute physical simulation difference."
+    },
+    {
+      "id": "DIAG-HUD-RATE-LABEL",
+      "status": "recorded_without_production_or_gate_change",
+      "observed": "The speed button reads 1x in all six tempo screenshots.",
+      "cause_evidence": "qa_world_time.gd assigns speed_index directly, whereas vale.gd updates speed_button.text in _toggle_speed(). field_capture.gd _pause() only pauses fauna and does not reset the speed.",
+      "scope": "Stale label in the directed fixture. PNG proves rendering/position; report rate, frame counts and logs prove exercised multipliers."
+    }
+  ],
+  "approval_scope": "Technical inspection only. No human art approval, Android performance claim or complete-gameplay approval.",
+  "additional_notes": [
+    "The six PF39 frames render the same purchased hen at the reported final position, with scenery and controls present.",
+    "Manejo morning and shelter frames were opened at both widths; the scene reports retain all four observed phases, seven clear LOD routes and six captures per width.",
+    "No loss of HUD title/forecast/objective glyphs was confirmed; earlier small-thumbnail impressions are not treated as defects."
+  ]
+}

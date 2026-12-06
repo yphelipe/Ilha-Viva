@@ -1,0 +1,14 @@
+{
+  "remote_source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "remote_source_tree": "b6b3995e70f807c6c30b6c1da7cfcf47160e6b7b",
+  "remote_commit_api": "https://api.github.com/repos/yphelipe/Ilha-Viva/git/commits/5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "remote_commit_confirmed_by": "GitHub connector fetch during this inspection",
+  "local_immutable_commit": "6190e28d7318607092db21087c1e3b9e85d55e37",
+  "local_immutable_tree": "b6b3995e70f807c6c30b6c1da7cfcf47160e6b7b",
+  "trees_identical": true,
+  "run_id": 47613971666,
+  "job_id": 145969764987,
+  "run_api": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/runs/47613971666",
+  "run_head_sha_confirmed": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "verification_method": "Compare archived checkout_sources_sha256 with Git blob bytes read from immutable local commit after confirming full tree identity with immutable published commit, not with working-tree files."
+}

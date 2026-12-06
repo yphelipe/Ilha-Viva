@@ -1,0 +1,4 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PF37_FIRST_DAY {"checks":87,"failures":0,"notes":{"cycle":{"day":136,"hens":1,"impossible_orders":[],"max_fauna_residual":0.000000000000221156426505331,"max_land_residual":0.0000000000124016352742728,"money":600},"first_day":{"day":100,"expenses":82,"minute":720.0,"money":463,"orders":3,"planted":2,"rewards":45},"first_harvest":{"bean_min_days_left":26,"day":126,"kg":41.6260793186831},"first_sale":{"day":102,"item":"ovo","total":1},"second_morning":{"day":101,"feed_inventory":9.0,"feed_trough":1.0,"hens":1,"minute":360.0},"wood_order":{"amount":4.0,"day":103,"money":492,"quote":8},"wood_save_resumed":true}}
+PF37_FIRST_DAY_OK

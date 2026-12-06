@@ -1,0 +1,214 @@
+{
+  "run_id": 47613971666,
+  "artifact_id": 15972093810,
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "source_archive_sha256": "906bbdb206637fe93a490110229ece977d74e79efecf269b8ac4a46a445afd54",
+  "stored_png_count": 2,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7581,
+      "sha256": "a29ecf96338983da7d1e33aba4921d723dbdd1dbce9a23899c3ffdab83e39c17"
+    },
+    {
+      "path": "captures/640x360_pf39_tempo_1x.png",
+      "bytes": 506643,
+      "sha256": "2865fce2749c6d363c5202a7e796ac47d32980b1946f8ff0d63f6c619747dd9d"
+    },
+    {
+      "path": "captures/640x360_pf39_tempo_60x.png",
+      "bytes": 509563,
+      "sha256": "8ba5e13409b5935e1b2eb7c7cf2ce6f759c00462843ec2aba0838461d1ee375c"
+    },
+    {
+      "path": "logs/animal-icons.log",
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51"
+    },
+    {
+      "path": "logs/animal-route.log",
+      "bytes": 3970,
+      "sha256": "8d10e3d73c2df8a3f5ebcd65a8ef44a31d108c878149d01aaaf052b7fb82a67b"
+    },
+    {
+      "path": "logs/first-day.log",
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52"
+    },
+    {
+      "path": "logs/hud-layout.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad"
+    },
+    {
+      "path": "logs/husbandry-models.log",
+      "bytes": 1213,
+      "sha256": "e1926087116899ff08a2d4e891a71decd25a5fe14799d1e82974443b0aefffca"
+    },
+    {
+      "path": "logs/manejo-640x360.log.gz",
+      "bytes": 64605,
+      "sha256": "872a6257b6a9d865a7655ed52998132eb30b3e871ee65d40577409406d142a89"
+    },
+    {
+      "path": "logs/manejo-780x360.log.gz",
+      "bytes": 64602,
+      "sha256": "3fa7857d5a4af99bd0171c4109d413818d551db9d60dae28abff3624f7091caf"
+    },
+    {
+      "path": "logs/modal-ui.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+    },
+    {
+      "path": "logs/npc-time.log",
+      "bytes": 1232,
+      "sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab"
+    },
+    {
+      "path": "logs/pedidos-640x360.log.gz",
+      "bytes": 61839,
+      "sha256": "f4f61317bbcb3a2c08ae8f85192525d09061c6d8f3757204d0b5d4710b6aaf1c"
+    },
+    {
+      "path": "logs/pedidos-780x360.log.gz",
+      "bytes": 61840,
+      "sha256": "4e7bf89be9f579b14102c7b6fffb328752fc22e87788c27b24e74f5d1a64633b"
+    },
+    {
+      "path": "logs/primeiro-dia-640x360.log.gz",
+      "bytes": 62901,
+      "sha256": "20f345aab1a7aa21c4802bacba5c4b8cb7c9a1ad5a7dc0002f573363c87d88fe"
+    },
+    {
+      "path": "logs/primeiro-dia-780x360.log.gz",
+      "bytes": 62903,
+      "sha256": "bdbf8fde3480e9b4263919de9f35f5b48735663e13847508d7e053ab22653960"
+    },
+    {
+      "path": "logs/sleep-scene.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+    },
+    {
+      "path": "logs/tempo-mundo-640x360.log.gz",
+      "bytes": 63770,
+      "sha256": "114e58807d387ff55e0fb66ebe7c61f5b2aee089a356967a34aee75e9878c99a"
+    },
+    {
+      "path": "logs/tempo-mundo-780x360.log.gz",
+      "bytes": 63772,
+      "sha256": "759dd07d6187bda9063a21a5fbed41f8251df35e869ebce6832ec27b4b62da8d"
+    },
+    {
+      "path": "logs/world-time.log",
+      "bytes": 4066,
+      "sha256": "e86df39ddbef71fe3113a86868e75a51434beea0df72d196b2da253bf2e47b4b"
+    },
+    {
+      "path": "metadata/archive-files.json",
+      "bytes": 16915,
+      "sha256": "e909d10467016171dd4b7f1a33e136d9476489718e9b5eaf7394eb028a147950"
+    },
+    {
+      "path": "metadata/captures-verification.json",
+      "bytes": 10843,
+      "sha256": "0803a6bcf8fdd00068d453cdd6eeb7c4f1194a884b0b3a90d6ffe39b1a8909ea"
+    },
+    {
+      "path": "metadata/gates.json",
+      "bytes": 12468,
+      "sha256": "300015a3f907e4bc033ceeb64a85fd54536cfd2ca25d79607a89a6bf393dea92"
+    },
+    {
+      "path": "metadata/github-metadata.json",
+      "bytes": 5336,
+      "sha256": "5a104c28a1c73ab36d3a38eb9dde5034aca13daef480d16103a5c33d5999a821"
+    },
+    {
+      "path": "metadata/imports-and-source.json",
+      "bytes": 14335,
+      "sha256": "7bcd06c134a4cb5933fac75818cc3b09887e949f285fb085b70345f4a75a7b1c"
+    },
+    {
+      "path": "metadata/logs-storage.json",
+      "bytes": 5803,
+      "sha256": "0b64d3559929b6012678a1c7bee1d1fe6d79522a05463034f3fb7fdd3305125b"
+    },
+    {
+      "path": "metadata/logs-verification.json",
+      "bytes": 11534,
+      "sha256": "374d01648013e16b7e4ee91fdf5de6b4d911b6fa7bfc59d88e5000a917626e54"
+    },
+    {
+      "path": "metadata/source-commit.txt",
+      "bytes": 41,
+      "sha256": "49abaa6476352625f0a322a88dff675b8be69596bf2dc51db8bb941bcf76ed44"
+    },
+    {
+      "path": "metadata/source-identity.json",
+      "bytes": 950,
+      "sha256": "905024ced041b5928941cfd3dc45cc0ef50412c0eb36b3a7b80be58708efca10"
+    },
+    {
+      "path": "metadata/source-verification.json",
+      "bytes": 19875,
+      "sha256": "da0e693ca030ec50795980491ae3c2031e5b19d79e4f4a059ec8246c8e0cc5f1"
+    },
+    {
+      "path": "metadata/visual-inspection.json",
+      "bytes": 3205,
+      "sha256": "33ec198e47d67bd82c4fc2c67c54f5f32a6182fbf41a51ff65cb23dfb0076044"
+    },
+    {
+      "path": "reports/manejo-640x360/pf38_husbandry_scene.json",
+      "bytes": 17785,
+      "sha256": "5337dbef9e4b609212b2220aaf4802b5a9e9e5bb394f5850ea3ae2042764fd41"
+    },
+    {
+      "path": "reports/manejo-640x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "reports/manejo-780x360/pf38_husbandry_scene.json",
+      "bytes": 17785,
+      "sha256": "d7aff26ae97cfa23fd8ab17e3be2e9d90fe9e126f622fcbb86f3e78e98d08a74"
+    },
+    {
+      "path": "reports/manejo-780x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "reports/primeiro-dia-640x360/pf37_first_day_scene.json",
+      "bytes": 643,
+      "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654"
+    },
+    {
+      "path": "reports/primeiro-dia-780x360/pf37_first_day_scene.json",
+      "bytes": 643,
+      "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654"
+    },
+    {
+      "path": "reports/tempo-mundo-640x360/pf39_world_time_scene.json",
+      "bytes": 2645,
+      "sha256": "da43aeea9379cf6eaa89e65a76697c657bb5292a9e6f13e8f40749c03cc32543"
+    },
+    {
+      "path": "reports/tempo-mundo-640x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "reports/tempo-mundo-780x360/pf39_world_time_scene.json",
+      "bytes": 2646,
+      "sha256": "f5131aa56d2cf36d110e6154ae856d04173a54ed05be595d232cee19717770f9"
+    },
+    {
+      "path": "reports/tempo-mundo-780x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+[
+  {
+    "path": "animal-icons.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "animal-icons.json",
+    "bytes": 144,
+    "sha256": "e6154c667ca3201f2bc301910eccdbd6473582f40ef4fe5d2f19d9b72b6348d5"
+  },
+  {
+    "path": "animal-icons.log",
+    "bytes": 139,
+    "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51"
+  },
+  {
+    "path": "animal-route.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "animal-route.json",
+    "bytes": 144,
+    "sha256": "e3ef9278899e059dd6981e4a99b457dd8f39f594a39c9883da78b3a4185cf96b"
+  },
+  {
+    "path": "animal-route.log",
+    "bytes": 3970,
+    "sha256": "8d10e3d73c2df8a3f5ebcd65a8ef44a31d108c878149d01aaaf052b7fb82a67b"
+  },
+  {
+    "path": "capturas/manejo-640x360/pf38_01_manha_cocho.png",
+    "bytes": 509524,
+    "sha256": "e35ceb89862a54fb8c976e700efb4bf132b547d7ef0ae6f319b885d6d9b8ad64"
+  },
+  {
+    "path": "capturas/manejo-640x360/pf38_02_alimentacao.png",
+    "bytes": 506333,
+    "sha256": "b36484353e64fa667bd8c3c05c6749f0688780624fd4747f6f2d2930ca7fa835"
+  },
+  {
+    "path": "capturas/manejo-640x360/pf38_03_porta_fechada.png",
+    "bytes": 439968,
+    "sha256": "4d221203899a7b58bd5c98b000ba553b0e54d674c72ef5d33b0cd6177ac38074"
+  },
+  {
+    "path": "capturas/manejo-640x360/pf38_04_abrigo_noite.png",
+    "bytes": 494314,
+    "sha256": "a6664b88a35bed7c5ee316fd71886ba6c7d1e5e31827930f3a95925e760bf147"
+  },
+  {
+    "path": "capturas/manejo-640x360/pf38_05_save_abrigo.png",
+    "bytes": 493262,
+    "sha256": "cebdefc0620deea4723433d56a698adc53175ffb53a0ca120e895bdb5014446f"
+  },
+  {
+    "path": "capturas/manejo-640x360/pf38_06_cocho_apos_sono.png",
+    "bytes": 525310,
+    "sha256": "7c8cb982d9d77129ff10f269d996496b15be07814d36602d4afaa7d16cb8e039"
+  },
+  {
+    "path": "capturas/manejo-640x360/pf38_husbandry_scene.json",
+    "bytes": 17785,
+    "sha256": "5337dbef9e4b609212b2220aaf4802b5a9e9e5bb394f5850ea3ae2042764fd41"
+  },
+  {
+    "path": "capturas/manejo-640x360/setup/pf37_first_day_scene.json",
+    "bytes": 644,
+    "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+  },
+  {
+    "path": "capturas/manejo-780x360/pf38_01_manha_cocho.png",
+    "bytes": 623494,
+    "sha256": "f8661f9df7fa842735a64d76c64f93bc439f7682e97e359f4bcaeb90907589bb"
+  },
+  {
+    "path": "capturas/manejo-780x360/pf38_02_alimentacao.png",
+    "bytes": 618099,
+    "sha256": "d427c841d34f5a455827e96d5c4072cdc396b75626d7cf768062997d9c6e380a"
+  },
+  {
+    "path": "capturas/manejo-780x360/pf38_03_porta_fechada.png",
+    "bytes": 541460,
+    "sha256": "d872cbb00dba56f6c509dafd31ef143ac91f00320e0fbb150d66865a9262556b"
+  },
+  {
+    "path": "capturas/manejo-780x360/pf38_04_abrigo_noite.png",
+    "bytes": 607793,
+    "sha256": "83620dafa350e26876df38967315fc5e50bfcdbf5d814b7f2d91ed8e3261894f"
+  },
+  {
+    "path": "capturas/manejo-780x360/pf38_05_save_abrigo.png",
+    "bytes": 607327,
+    "sha256": "e39fa187ca1207a76fad3341e360c50cb69cc13ea4d329a31f1bda3ef9d82f1e"
+  },
+  {
+    "path": "capturas/manejo-780x360/pf38_06_cocho_apos_sono.png",
+    "bytes": 643960,
+    "sha256": "1b86173675f52cc426a2f7c69d458e4876171062baf2a624a95b73a77a37eeb6"
+  },
+  {
+    "path": "capturas/manejo-780x360/pf38_husbandry_scene.json",
+    "bytes": 17785,
+    "sha256": "d7aff26ae97cfa23fd8ab17e3be2e9d90fe9e126f622fcbb86f3e78e98d08a74"
+  },
+  {
+    "path": "capturas/manejo-780x360/setup/pf37_first_day_scene.json",
+    "bytes": 644,
+    "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+  },
+  {
+    "path": "capturas/pedidos-640x360/pf36_01_loja_reserva.png",
+    "bytes": 89535,
+    "sha256": "20754af554487d8faece506af7070eda289ddbb245b0cc43b18d279b185d6a8c"
+  },
+  {
+    "path": "capturas/pedidos-640x360/pf36_02_pedidos.png",
+    "bytes": 92380,
+    "sha256": "5b72778f566607ca0761303d36c34e1a2ab0f5ac8093834924f4a92259622c23"
+  },
+  {
+    "path": "capturas/pedidos-640x360/pf36_03_caixa.png",
+    "bytes": 84141,
+    "sha256": "216a15dcbf55f5b6bf49c74df7804dbb451b8389f1a0197039f5cd19d7e440f3"
+  },
+  {
+    "path": "capturas/pedidos-640x360/pf36_04_retirada_parcial.png",
+    "bytes": 88419,
+    "sha256": "c561ec286cf029bd79583bd93ce9829f737fc6c24585da9963580763d51d97d3"
+  },
+  {
+    "path": "capturas/pedidos-640x360/pf36_05_encomendas.png",
+    "bytes": 96014,
+    "sha256": "d7980b2ca80aa2c65959ede5eafca8309541b31e2a0b0ac65bb2001edfe2a190"
+  },
+  {
+    "path": "capturas/pedidos-780x360/pf36_01_loja_reserva.png",
+    "bytes": 183768,
+    "sha256": "7d393ed171d1b85a2763330bc75904191f913e01923aaf96ae5458354f94b15e"
+  },
+  {
+    "path": "capturas/pedidos-780x360/pf36_02_pedidos.png",
+    "bytes": 191540,
+    "sha256": "e391cc15bd3f1843ce479427f01c155656210c8996c0f3353934c16fe334ab11"
+  },
+  {
+    "path": "capturas/pedidos-780x360/pf36_03_caixa.png",
+    "bytes": 183193,
+    "sha256": "b5ad94cc781f212c0efe18d4df6b9c969c27e82ffffaf06d526f251cd3f9b121"
+  },
+  {
+    "path": "capturas/pedidos-780x360/pf36_04_retirada_parcial.png",
+    "bytes": 188551,
+    "sha256": "cb5f522282123dc7e8608fac48fb75da081b56e72746f724a4f721273053e6d0"
+  },
+  {
+    "path": "capturas/pedidos-780x360/pf36_05_encomendas.png",
+    "bytes": 196017,
+    "sha256": "6da5406d3f8b2685bcee4f8c2c3ceed0cdd17e692ac1d87739256b1236deb5d8"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_01_primeira_manha.png",
+    "bytes": 488128,
+    "sha256": "ddddf25ab59fc323dcc89f5426b13a18afd413b8d829785431bf4a23f42ad6ed"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_02_plantio_rega.png",
+    "bytes": 499162,
+    "sha256": "0a503c0524c436014c336e6ba8b6ebebefe084b548c555a0731abece717cdde0"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_03_reforma_pronta.png",
+    "bytes": 506177,
+    "sha256": "c38d5201c813ada39795df3df09fe4dead34eed47f0b2d57a5b1f26336e0bef1"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_04_pedidos_reais.png",
+    "bytes": 102242,
+    "sha256": "a8c6d8626bdd94a6e426610c4ef2fab59f07c4e940cb66369ad58a9658d600f0"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_05_primeira_entrega.png",
+    "bytes": 496710,
+    "sha256": "6e7803db83a5c6e1ae59ae713d00f245d3c2ed22f6ffa7dbe5ea4dda24354b0b"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_06_manejo_cocho.png",
+    "bytes": 500464,
+    "sha256": "ecb943743beedc9609ec109e4dccfdba2fe5159868e698f68b8cb13f0e6e9525"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_07_save_recarregado.png",
+    "bytes": 77508,
+    "sha256": "fbd18e34fd67edaa315be918cacc0deb77c3c8309670bc2d6e9464f57d969b6c"
+  },
+  {
+    "path": "capturas/primeiro-dia-640x360/pf37_first_day_scene.json",
+    "bytes": 643,
+    "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_01_primeira_manha.png",
+    "bytes": 590886,
+    "sha256": "8e69de88af4c7b87b32c828ae41dd2dc0fc5030dca66afa63ce448b55c8f72c8"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_02_plantio_rega.png",
+    "bytes": 609989,
+    "sha256": "2c3d0236141ebd0dfb8685c95665bbfce38babc7adbc6546983b7fb52ac9982c"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_03_reforma_pronta.png",
+    "bytes": 632139,
+    "sha256": "32b8cb3d71d3546d29f085a3bba0ec8f8cfa83a79599549abb3d91f4beeb675e"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_04_pedidos_reais.png",
+    "bytes": 214490,
+    "sha256": "a8884b37d7cf83208e2a6ca01f9d33df248bceaed6231e73b3c525dd3faf4fbe"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_05_primeira_entrega.png",
+    "bytes": 618629,
+    "sha256": "f547ff0662cf3ad6aee1ebf280735b04ba9fe34b1e54ed2cb284ec451113d812"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_06_manejo_cocho.png",
+    "bytes": 618216,
+    "sha256": "a383eac42d189bc1e07568eb1801e39d812effe5d174a47e62bacace938e1a80"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_07_save_recarregado.png",
+    "bytes": 180858,
+    "sha256": "f6456517f20f033318b64df8d2f752980acb9988b484129958bcec3fefd4c831"
+  },
+  {
+    "path": "capturas/primeiro-dia-780x360/pf37_first_day_scene.json",
+    "bytes": 643,
+    "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654"
+  },
+  {
+    "path": "capturas/tempo-mundo-640x360/pf39_tempo_10x.png",
+    "bytes": 509038,
+    "sha256": "4f6054f5ad7270ffb5182de3b39be79dcd2587b0c6c674788cc93f2fab243b8d"
+  },
+  {
+    "path": "capturas/tempo-mundo-640x360/pf39_tempo_1x.png",
+    "bytes": 506643,
+    "sha256": "2865fce2749c6d363c5202a7e796ac47d32980b1946f8ff0d63f6c619747dd9d"
+  },
+  {
+    "path": "capturas/tempo-mundo-640x360/pf39_tempo_60x.png",
+    "bytes": 509563,
+    "sha256": "8ba5e13409b5935e1b2eb7c7cf2ce6f759c00462843ec2aba0838461d1ee375c"
+  },
+  {
+    "path": "capturas/tempo-mundo-640x360/pf39_world_time_scene.json",
+    "bytes": 2645,
+    "sha256": "da43aeea9379cf6eaa89e65a76697c657bb5292a9e6f13e8f40749c03cc32543"
+  },
+  {
+    "path": "capturas/tempo-mundo-640x360/setup/pf37_first_day_scene.json",
+    "bytes": 644,
+    "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+  },
+  {
+    "path": "capturas/tempo-mundo-780x360/pf39_tempo_10x.png",
+    "bytes": 620700,
+    "sha256": "69a646d99aa19f70fb0f84bff8629bc2865925cb61147419e9d7717e0ba65e07"
+  },
+  {
+    "path": "capturas/tempo-mundo-780x360/pf39_tempo_1x.png",
+    "bytes": 619981,
+    "sha256": "32cb3b4b1bb689185b692aef1e33f72b9884fc2ea8a0c3dd659b343953e6ec87"
+  },
+  {
+    "path": "capturas/tempo-mundo-780x360/pf39_tempo_60x.png",
+    "bytes": 621522,
+    "sha256": "bfba316837b5d4a2c5409959f3feabc3e83314cfb3bb0a31d341b2bdfb31a2c9"
+  },
+  {
+    "path": "capturas/tempo-mundo-780x360/pf39_world_time_scene.json",
+    "bytes": 2646,
+    "sha256": "f5131aa56d2cf36d110e6154ae856d04173a54ed05be595d232cee19717770f9"
+  },
+  {
+    "path": "capturas/tempo-mundo-780x360/setup/pf37_first_day_scene.json",
+    "bytes": 644,
+    "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+  },
+  {
+    "path": "captures.json",
+    "bytes": 7441,
+    "sha256": "c89f9dcaaf47ed19ec35dec0efef5894cfd93b2387cdc4f820a73d6c0cc84979"
+  },
+  {
+    "path": "first-day.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "first-day.json",
+    "bytes": 138,
+    "sha256": "7fdc6dcdede6023fb13c102c9355621cc233557a3543ca20e0f2de7980523fbd"
+  },
+  {
+    "path": "first-day.log",
+    "bytes": 706,
+    "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52"
+  },
+  {
+    "path": "hud-layout.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "hud-layout.json",
+    "bytes": 140,
+    "sha256": "362267b66f5bf14d2570192bcdd7c277a07b7196f6dfad56a1af2691ddb861d3"
+  },
+  {
+    "path": "hud-layout.log",
+    "bytes": 8332,
+    "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad"
+  },
+  {
+    "path": "husbandry-models.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "husbandry-models.json",
+    "bytes": 145,
+    "sha256": "1956869f1cf3f95735846e4f15a2807a12d39093e35dd54ab32c7bff6e555d4f"
+  },
+  {
+    "path": "husbandry-models.log",
+    "bytes": 1213,
+    "sha256": "e1926087116899ff08a2d4e891a71decd25a5fe14799d1e82974443b0aefffca"
+  },
+  {
+    "path": "imports-and-source.json",
+    "bytes": 14335,
+    "sha256": "7bcd06c134a4cb5933fac75818cc3b09887e949f285fb085b70345f4a75a7b1c"
+  },
+  {
+    "path": "manejo-640x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "manejo-640x360.json",
+    "bytes": 149,
+    "sha256": "be54f7c45a9f60b7fb15cc67aa7f4f02c1d304c1bca66ef95023688ecb8706d8"
+  },
+  {
+    "path": "manejo-640x360.log",
+    "bytes": 390287,
+    "sha256": "677b53a8709e292124d1478260915b8daac688c635e51a7eff5499e2db389821"
+  },
+  {
+    "path": "manejo-780x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "manejo-780x360.json",
+    "bytes": 149,
+    "sha256": "41de4e71de8537afada2883c20e333debcfb64b9cbdaf79108ab79e676ca4ab7"
+  },
+  {
+    "path": "manejo-780x360.log",
+    "bytes": 390287,
+    "sha256": "f7ea9f236900b54c80af3bd6b4153855f10711ba888e3d2074232d1849dcbcfd"
+  },
+  {
+    "path": "modal-ui.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "modal-ui.json",
+    "bytes": 136,
+    "sha256": "4c58338023ace758fdfe47ffaab3457a7422794c3490149f74d75f7d4b7f6b0d"
+  },
+  {
+    "path": "modal-ui.log",
+    "bytes": 131,
+    "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+  },
+  {
+    "path": "npc-time.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "npc-time.json",
+    "bytes": 136,
+    "sha256": "a3c3d96188c45fe52c468037039aae14c703b4421ded71f316991381a789ae37"
+  },
+  {
+    "path": "npc-time.log",
+    "bytes": 1232,
+    "sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab"
+  },
+  {
+    "path": "pedidos-640x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "pedidos-640x360.json",
+    "bytes": 142,
+    "sha256": "838838edf88f94b5ceec72479037a013d037c396af2417b162dbb37570bb5559"
+  },
+  {
+    "path": "pedidos-640x360.log",
+    "bytes": 378379,
+    "sha256": "409971cb003683862a365c434fda15c5284b7fd6b18d0894c129658d37bfc731"
+  },
+  {
+    "path": "pedidos-780x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "pedidos-780x360.json",
+    "bytes": 142,
+    "sha256": "036b056f9d263660b386f3778db76c9e9eccd1a7f46ce3905a1af227e29e775c"
+  },
+  {
+    "path": "pedidos-780x360.log",
+    "bytes": 378379,
+    "sha256": "2617a886974f20a91ae4f032de5895cff94f59cd5cbb880fa008125ad1f0532f"
+  },
+  {
+    "path": "primeiro-dia-640x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "primeiro-dia-640x360.json",
+    "bytes": 155,
+    "sha256": "092f67835541b49758fe14abc853d77c8e30e3b6a0b8b1468105ea6063586fc4"
+  },
+  {
+    "path": "primeiro-dia-640x360.log",
+    "bytes": 382000,
+    "sha256": "d4af327e2c9d279365d71a7b0cee5161eb8c59debeab0238e6c4e48ee228696c"
+  },
+  {
+    "path": "primeiro-dia-780x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "primeiro-dia-780x360.json",
+    "bytes": 155,
+    "sha256": "f9364e28c8a43d7bd550d6455a0e60cb6b907e816e6c0dfeabe97330112d0300"
+  },
+  {
+    "path": "primeiro-dia-780x360.log",
+    "bytes": 382000,
+    "sha256": "62e391addc9a77efe9abd7bdb82b9915cd43afb935955ae24a061bcb56c6c9ef"
+  },
+  {
+    "path": "sleep-scene.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "sleep-scene.json",
+    "bytes": 136,
+    "sha256": "a9b88149914a4d6ca92e540ffe61c5b7628c5ce4a8dcfbef96eff4dbc0053e64"
+  },
+  {
+    "path": "sleep-scene.log",
+    "bytes": 174,
+    "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+  },
+  {
+    "path": "source-commit.txt",
+    "bytes": 41,
+    "sha256": "49abaa6476352625f0a322a88dff675b8be69596bf2dc51db8bb941bcf76ed44"
+  },
+  {
+    "path": "tempo-mundo-640x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "tempo-mundo-640x360.json",
+    "bytes": 155,
+    "sha256": "1d85fd90392a94a83ec139b7fe1617c96793cc804edda702da510454602a9843"
+  },
+  {
+    "path": "tempo-mundo-640x360.log",
+    "bytes": 386181,
+    "sha256": "ba5326ca02c2187fe16edf05e7a0c981dd02ee5afd02e7dcc5463469c1a94c12"
+  },
+  {
+    "path": "tempo-mundo-780x360.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "tempo-mundo-780x360.json",
+    "bytes": 155,
+    "sha256": "1609f2baa51dfe041f660073ed11ca788473a0a5c69a73eca83531d7dbafa633"
+  },
+  {
+    "path": "tempo-mundo-780x360.log",
+    "bytes": 386182,
+    "sha256": "3614f8d202a81ae1d6301ad1188d60e98917f736c572beee78a336030f5897a4"
+  },
+  {
+    "path": "world-time.exit",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "path": "world-time.json",
+    "bytes": 140,
+    "sha256": "b84604aa87a12b724d52679a2167280a3a946edcff045133ddd14ebed33f4867"
+  },
+  {
+    "path": "world-time.log",
+    "bytes": 4066,
+    "sha256": "e86df39ddbef71fe3113a86868e75a51434beea0df72d196b2da253bf2e47b4b"
+  }
+]

@@ -1,0 +1,353 @@
+{
+  "scope": "Only the complete artifact *.log files listed below, not the full GitHub job log.",
+  "files": [
+    {
+      "file": "animal-icons.log",
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+      "gate": {
+        "variant": "animal-icons",
+        "engine_exit": 0,
+        "expected_marker": "PF37_ANIMAL_ICONS_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF37_ANIMAL_ICONS_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "animal-route.log",
+      "bytes": 3970,
+      "sha256": "8d10e3d73c2df8a3f5ebcd65a8ef44a31d108c878149d01aaaf052b7fb82a67b",
+      "gate": {
+        "variant": "animal-route",
+        "engine_exit": 0,
+        "expected_marker": "PF38_ANIMAL_ROUTE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF38_ANIMAL_ROUTE_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "first-day.log",
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52",
+      "gate": {
+        "variant": "first-day",
+        "engine_exit": 0,
+        "expected_marker": "PF37_FIRST_DAY_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF37_FIRST_DAY_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "hud-layout.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+      "gate": {
+        "variant": "hud-layout",
+        "engine_exit": 0,
+        "expected_marker": "PF38_HUD_LAYOUT_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF38_HUD_LAYOUT_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "husbandry-models.log",
+      "bytes": 1213,
+      "sha256": "e1926087116899ff08a2d4e891a71decd25a5fe14799d1e82974443b0aefffca",
+      "gate": {
+        "variant": "husbandry-models",
+        "engine_exit": 0,
+        "expected_marker": "PF38_HUSBANDRY_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF38_HUSBANDRY_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "manejo-640x360.log",
+      "bytes": 390287,
+      "sha256": "677b53a8709e292124d1478260915b8daac688c635e51a7eff5499e2db389821",
+      "gate": {
+        "variant": "manejo-640x360",
+        "engine_exit": 0,
+        "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF38_HUSBANDRY_SCENE_OK {\"checks\":37,\"day\":102,\"failures\":0,\"feed_trough_kg\":0.871376922846259,\"images\":6,\"lod_routes\":7,\"money\":463,\"observed_phases\":4,\"rendered\":true}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "manejo-780x360.log",
+      "bytes": 390287,
+      "sha256": "f7ea9f236900b54c80af3bd6b4153855f10711ba888e3d2074232d1849dcbcfd",
+      "gate": {
+        "variant": "manejo-780x360",
+        "engine_exit": 0,
+        "expected_marker": "PF38_HUSBANDRY_SCENE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF38_HUSBANDRY_SCENE_OK {\"checks\":37,\"day\":102,\"failures\":0,\"feed_trough_kg\":0.871376922846259,\"images\":6,\"lod_routes\":7,\"money\":463,\"observed_phases\":4,\"rendered\":true}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "modal-ui.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "gate": {
+        "variant": "modal-ui",
+        "engine_exit": 0,
+        "expected_marker": "PF37_MODAL_UI_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF37_MODAL_UI_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "npc-time.log",
+      "bytes": 1232,
+      "sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab",
+      "gate": {
+        "variant": "npc-time",
+        "engine_exit": 0,
+        "expected_marker": "PF39_NPC_TIME_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF39_NPC_TIME_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "pedidos-640x360.log",
+      "bytes": 378379,
+      "sha256": "409971cb003683862a365c434fda15c5284b7fd6b18d0894c129658d37bfc731",
+      "gate": {
+        "variant": "pedidos-640x360",
+        "engine_exit": 0,
+        "expected_marker": "PF36_CAPTURE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF36_CAPTURE_OK {\"day\":101,\"quote\":34,\"remaining_kg\":28.0,\"width\":640.0}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "pedidos-780x360.log",
+      "bytes": 378379,
+      "sha256": "2617a886974f20a91ae4f032de5895cff94f59cd5cbb880fa008125ad1f0532f",
+      "gate": {
+        "variant": "pedidos-780x360",
+        "engine_exit": 0,
+        "expected_marker": "PF36_CAPTURE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF36_CAPTURE_OK {\"day\":101,\"quote\":34,\"remaining_kg\":28.0,\"width\":780.0}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "primeiro-dia-640x360.log",
+      "bytes": 382000,
+      "sha256": "d4af327e2c9d279365d71a7b0cee5161eb8c59debeab0238e6c4e48ee228696c",
+      "gate": {
+        "variant": "primeiro-dia-640x360",
+        "engine_exit": 0,
+        "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":30,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":7,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":true,\"resources_granted\":false}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "primeiro-dia-780x360.log",
+      "bytes": 382000,
+      "sha256": "62e391addc9a77efe9abd7bdb82b9915cd43afb935955ae24a061bcb56c6c9ef",
+      "gate": {
+        "variant": "primeiro-dia-780x360",
+        "engine_exit": 0,
+        "expected_marker": "PF37_FIRST_DAY_SCENE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF37_FIRST_DAY_SCENE_OK {\"checks\":30,\"coop_entry\":{\"canonical\":{\"a\":[1223.62,315.62],\"b\":[1237.33,320.0]},\"collision\":\"\",\"door_mid\":\"(1232.555, 318.475)\",\"end\":\"(1242.881, 309.0212)\",\"room\":\"galinheiro\"},\"day\":101,\"door_actions\":{\"closed\":\"Abrir porta\",\"open\":\"Fechar porta\"},\"failures\":0,\"feed_inventory\":9.0,\"feed_trough\":1.0,\"hens\":1,\"images\":7,\"limit\":\"Captura dirigida não valida trajeto espontâneo da galinha até o cocho nem Android físico.\",\"minute\":360.0,\"money\":463,\"positions_scripted\":true,\"rendered\":true,\"resources_granted\":false}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "sleep-scene.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "gate": {
+        "variant": "sleep-scene",
+        "engine_exit": 0,
+        "expected_marker": "PF37_SLEEP_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF37_SLEEP_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    },
+    {
+      "file": "tempo-mundo-640x360.log",
+      "bytes": 386181,
+      "sha256": "ba5326ca02c2187fe16edf05e7a0c981dd02ee5afd02e7dcc5463469c1a94c12",
+      "gate": {
+        "variant": "tempo-mundo-640x360",
+        "engine_exit": 0,
+        "expected_marker": "PF39_WORLD_TIME_SCENE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF39_WORLD_TIME_SCENE_OK {\"cases\":3,\"checks\":33,\"failures\":0,\"images\":3,\"rendered\":true}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "tempo-mundo-780x360.log",
+      "bytes": 386182,
+      "sha256": "3614f8d202a81ae1d6301ad1188d60e98917f736c572beee78a336030f5897a4",
+      "gate": {
+        "variant": "tempo-mundo-780x360",
+        "engine_exit": 0,
+        "expected_marker": "PF39_WORLD_TIME_SCENE_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF39_WORLD_TIME_SCENE_OK {\"cases\":3,\"checks\":33,\"failures\":0,\"images\":3,\"rendered\":true}"
+      ],
+      "error_matches": [],
+      "warnings": [
+        {
+          "line": 24,
+          "text": "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+        }
+      ]
+    },
+    {
+      "file": "world-time.log",
+      "bytes": 4066,
+      "sha256": "e86df39ddbef71fe3113a86868e75a51434beea0df72d196b2da253bf2e47b4b",
+      "gate": {
+        "variant": "world-time",
+        "engine_exit": 0,
+        "expected_marker": "PF39_WORLD_TIME_OK",
+        "marker_found": true,
+        "invalid_lines": []
+      },
+      "exit_file_value": 0,
+      "markers": [
+        "PF39_WORLD_TIME_OK"
+      ],
+      "error_matches": [],
+      "warnings": []
+    }
+  ],
+  "warning_count": 8,
+  "error_match_count": 0
+}

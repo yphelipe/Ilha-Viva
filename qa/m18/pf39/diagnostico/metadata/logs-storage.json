@@ -1,0 +1,155 @@
+[
+  {
+    "original": "animal-icons.log",
+    "original_bytes": 139,
+    "original_sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+    "stored": "logs/animal-icons.log",
+    "stored_bytes": 139,
+    "stored_sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51",
+    "gzip": false
+  },
+  {
+    "original": "animal-route.log",
+    "original_bytes": 3970,
+    "original_sha256": "8d10e3d73c2df8a3f5ebcd65a8ef44a31d108c878149d01aaaf052b7fb82a67b",
+    "stored": "logs/animal-route.log",
+    "stored_bytes": 3970,
+    "stored_sha256": "8d10e3d73c2df8a3f5ebcd65a8ef44a31d108c878149d01aaaf052b7fb82a67b",
+    "gzip": false
+  },
+  {
+    "original": "first-day.log",
+    "original_bytes": 706,
+    "original_sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52",
+    "stored": "logs/first-day.log",
+    "stored_bytes": 706,
+    "stored_sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52",
+    "gzip": false
+  },
+  {
+    "original": "hud-layout.log",
+    "original_bytes": 8332,
+    "original_sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+    "stored": "logs/hud-layout.log",
+    "stored_bytes": 8332,
+    "stored_sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad",
+    "gzip": false
+  },
+  {
+    "original": "husbandry-models.log",
+    "original_bytes": 1213,
+    "original_sha256": "e1926087116899ff08a2d4e891a71decd25a5fe14799d1e82974443b0aefffca",
+    "stored": "logs/husbandry-models.log",
+    "stored_bytes": 1213,
+    "stored_sha256": "e1926087116899ff08a2d4e891a71decd25a5fe14799d1e82974443b0aefffca",
+    "gzip": false
+  },
+  {
+    "original": "manejo-640x360.log",
+    "original_bytes": 390287,
+    "original_sha256": "677b53a8709e292124d1478260915b8daac688c635e51a7eff5499e2db389821",
+    "stored": "logs/manejo-640x360.log.gz",
+    "stored_bytes": 64605,
+    "stored_sha256": "872a6257b6a9d865a7655ed52998132eb30b3e871ee65d40577409406d142a89",
+    "gzip": true
+  },
+  {
+    "original": "manejo-780x360.log",
+    "original_bytes": 390287,
+    "original_sha256": "f7ea9f236900b54c80af3bd6b4153855f10711ba888e3d2074232d1849dcbcfd",
+    "stored": "logs/manejo-780x360.log.gz",
+    "stored_bytes": 64602,
+    "stored_sha256": "3fa7857d5a4af99bd0171c4109d413818d551db9d60dae28abff3624f7091caf",
+    "gzip": true
+  },
+  {
+    "original": "modal-ui.log",
+    "original_bytes": 131,
+    "original_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+    "stored": "logs/modal-ui.log",
+    "stored_bytes": 131,
+    "stored_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+    "gzip": false
+  },
+  {
+    "original": "npc-time.log",
+    "original_bytes": 1232,
+    "original_sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab",
+    "stored": "logs/npc-time.log",
+    "stored_bytes": 1232,
+    "stored_sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab",
+    "gzip": false
+  },
+  {
+    "original": "pedidos-640x360.log",
+    "original_bytes": 378379,
+    "original_sha256": "409971cb003683862a365c434fda15c5284b7fd6b18d0894c129658d37bfc731",
+    "stored": "logs/pedidos-640x360.log.gz",
+    "stored_bytes": 61839,
+    "stored_sha256": "f4f61317bbcb3a2c08ae8f85192525d09061c6d8f3757204d0b5d4710b6aaf1c",
+    "gzip": true
+  },
+  {
+    "original": "pedidos-780x360.log",
+    "original_bytes": 378379,
+    "original_sha256": "2617a886974f20a91ae4f032de5895cff94f59cd5cbb880fa008125ad1f0532f",
+    "stored": "logs/pedidos-780x360.log.gz",
+    "stored_bytes": 61840,
+    "stored_sha256": "4e7bf89be9f579b14102c7b6fffb328752fc22e87788c27b24e74f5d1a64633b",
+    "gzip": true
+  },
+  {
+    "original": "primeiro-dia-640x360.log",
+    "original_bytes": 382000,
+    "original_sha256": "d4af327e2c9d279365d71a7b0cee5161eb8c59debeab0238e6c4e48ee228696c",
+    "stored": "logs/primeiro-dia-640x360.log.gz",
+    "stored_bytes": 62901,
+    "stored_sha256": "20f345aab1a7aa21c4802bacba5c4b8cb7c9a1ad5a7dc0002f573363c87d88fe",
+    "gzip": true
+  },
+  {
+    "original": "primeiro-dia-780x360.log",
+    "original_bytes": 382000,
+    "original_sha256": "62e391addc9a77efe9abd7bdb82b9915cd43afb935955ae24a061bcb56c6c9ef",
+    "stored": "logs/primeiro-dia-780x360.log.gz",
+    "stored_bytes": 62903,
+    "stored_sha256": "bdbf8fde3480e9b4263919de9f35f5b48735663e13847508d7e053ab22653960",
+    "gzip": true
+  },
+  {
+    "original": "sleep-scene.log",
+    "original_bytes": 174,
+    "original_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+    "stored": "logs/sleep-scene.log",
+    "stored_bytes": 174,
+    "stored_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+    "gzip": false
+  },
+  {
+    "original": "tempo-mundo-640x360.log",
+    "original_bytes": 386181,
+    "original_sha256": "ba5326ca02c2187fe16edf05e7a0c981dd02ee5afd02e7dcc5463469c1a94c12",
+    "stored": "logs/tempo-mundo-640x360.log.gz",
+    "stored_bytes": 63770,
+    "stored_sha256": "114e58807d387ff55e0fb66ebe7c61f5b2aee089a356967a34aee75e9878c99a",
+    "gzip": true
+  },
+  {
+    "original": "tempo-mundo-780x360.log",
+    "original_bytes": 386182,
+    "original_sha256": "3614f8d202a81ae1d6301ad1188d60e98917f736c572beee78a336030f5897a4",
+    "stored": "logs/tempo-mundo-780x360.log.gz",
+    "stored_bytes": 63772,
+    "stored_sha256": "759dd07d6187bda9063a21a5fbed41f8251df35e869ebce6832ec27b4b62da8d",
+    "gzip": true
+  },
+  {
+    "original": "world-time.log",
+    "original_bytes": 4066,
+    "original_sha256": "e86df39ddbef71fe3113a86868e75a51434beea0df72d196b2da253bf2e47b4b",
+    "stored": "logs/world-time.log",
+    "stored_bytes": 4066,
+    "stored_sha256": "e86df39ddbef71fe3113a86868e75a51434beea0df72d196b2da253bf2e47b4b",
+    "gzip": false
+  }
+]

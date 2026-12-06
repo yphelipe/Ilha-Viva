@@ -1,0 +1,192 @@
+{
+  "run": {
+    "id": 47613971666,
+    "name": "Ilha Viva - PF39 tempo do mundo",
+    "head_branch": "claude/chatgpt-m18-continuidade",
+    "head_sha": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+    "path": ".github/workflows/godot-pf37-resources.yml",
+    "run_number": 4,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-06T05:37:27Z",
+    "created_at": "2026-12-06T05:37:27Z",
+    "updated_at": "2026-12-06T05:42:03Z",
+    "html_url": "https://github.com/yphelipe/Ilha-Viva/actions/runs/47613971666"
+  },
+  "job": {
+    "id": 145969764987,
+    "name": "resources",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47613971666,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Preparar engine e recursos do APK PF38 verificado",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Icones de animais nas linhas reais",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Foco modal e controles do mundo",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Sono pela cena real",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Primeiro dia e ciclo rural",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "HUD com alertas, cocho e horta",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Rota fisica dos animais",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Consumo e continuidade do manejo",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Tempo fisico dos animais em 1x, 10x e 60x",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Tempo de moradores e visitantes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Captura real de pedidos em 640x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Captura real de pedidos em 780x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Primeiro dia, modal e sono em 640x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Primeiro dia, modal e sono em 780x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Manejo real da galinha em 640x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Manejo real da galinha em 780x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Tempo do mundo na cena real em 640x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Tempo do mundo na cena real em 780x360",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Conferir arquivos das capturas",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Arquivar recursos, logs e capturas",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 44
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 45
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15972093810,
+    "name": "Ilha-Viva-PF39-tempo",
+    "size_in_bytes": 18067901,
+    "url": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/artifacts/15972093810",
+    "archive_download_url": "https://api.github.com/repos/yphelipe/Ilha-Viva/actions/artifacts/15972093810/zip",
+    "expired": false,
+    "created_at": "2026-12-06T05:42:01Z",
+    "expires_at": "2026-12-20T05:41:59Z",
+    "updated_at": "2026-12-06T05:42:01Z",
+    "digest": "sha256:906bbdb206637fe93a490110229ece977d74e79efecf269b8ac4a46a445afd54",
+    "workflow_run": {
+      "id": 47613971666,
+      "repository_id": 1474696098,
+      "head_repository_id": 1474696098,
+      "head_branch": "claude/chatgpt-m18-continuidade",
+      "head_sha": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467"
+    }
+  },
+  "read_method": "GitHub connector; artifact downloaded through returned signed content reference"
+}

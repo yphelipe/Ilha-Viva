@@ -1,0 +1,32 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=33 MB  nos=2
+M17_BOOT json_field             +    3 ms  mem=35 MB  nos=2
+M17_BOOT layout_atlas           +  191 ms  mem=37 MB  nos=2
+M17_BOOT chao_4_regioes         +  336 ms  mem=55 MB  nos=12
+M17_BOOT predios_paredes        +  340 ms  mem=57 MB  nos=117
+M17_BOOT sprites_interiores     +  399 ms  mem=68 MB  nos=2250
+M17_BOOT agua_polis             +  518 ms  mem=74 MB  nos=3080
+M17_BOOT heroi_camera           +  656 ms  mem=87 MB  nos=3096
+M17_BOOT decor_setup            + 1420 ms  mem=125 MB  nos=8675
+M17_BOOT ui                     + 1431 ms  mem=126 MB  nos=8695
+M17_BOOT start_world            + 1492 ms  mem=131 MB  nos=9271
+M17_BOOT agua_viva_nodes        + 1492 ms  mem=131 MB  nos=9273
+M17_BOOT agua_viva_setup        + 1494 ms  mem=131 MB  nos=9273
+M17_BOOT ambiente_setup         + 1495 ms  mem=131 MB  nos=9273
+M17_BOOT audio_titulo           + 1500 ms  mem=131 MB  nos=9288
+M17_BOOT pronto                 + 2086 ms  mem=134 MB  nos=9288
+SCRIPT ERROR: Invalid access to property or key 'visitors' on a base object of type 'Node2D (vale.gd)'.
+          at: stats (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:43)
+          GDScript backtrace (most recent call first):
+              [0] stats (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:43)
+              [1] run (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:90)
+SCRIPT ERROR: Invalid access to property or key 'visitors' on a base object of type 'Node2D (vale.gd)'.
+          at: stats (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:43)
+          GDScript backtrace (most recent call first):
+              [0] stats (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:43)
+              [1] run (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:104)
+SCRIPT ERROR: Invalid access to property or key 'physics_enabled' on a base object of type 'Dictionary'.
+          at: run (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:105)
+          GDScript backtrace (most recent call first):
+              [0] run (/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd:105)

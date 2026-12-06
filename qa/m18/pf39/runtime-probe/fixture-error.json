@@ -1,0 +1,6 @@
+{
+  "status": "interrupted",
+  "exit_code": 130,
+  "cause": "Probe referenced missing property visitors; actual production property is visit_nodes. Preparation callbacks completed; no valid observation report from this attempt.",
+  "production_changed": false
+}

@@ -92,14 +92,14 @@
       "record": "workflows/static_validation.json"
     }
   },
-  "ci_status": "pending",
-  "graphical_capture_status": "pending",
+  "ci_status": "diagnostic_verified_native_running",
+  "graphical_capture_status": "diagnostic_verified_native_artifact_pending",
   "physical_device_tested": false,
   "files": [
     {
       "path": "README.md",
-      "bytes": 6589,
-      "sha256": "2747384a8088cd9bffdc414179dee3a3683fa2719a503cdf9fa71059f573ed8d"
+      "bytes": 8392,
+      "sha256": "27a065136dba74c000923ba838b86ee94921e395491135cd05ae5b01b4321b10"
     },
     {
       "path": "baseline/fixture.gd",
@@ -115,6 +115,216 @@
       "path": "baseline/run.log",
       "bytes": 2160,
       "sha256": "42ed47513b90fe608f124591091e1b026e4b17d31e1fd1d57e732c1cebad715b"
+    },
+    {
+      "path": "diagnostico/README.md",
+      "bytes": 7581,
+      "sha256": "a29ecf96338983da7d1e33aba4921d723dbdd1dbce9a23899c3ffdab83e39c17"
+    },
+    {
+      "path": "diagnostico/captures/640x360_pf39_tempo_1x.png",
+      "bytes": 506643,
+      "sha256": "2865fce2749c6d363c5202a7e796ac47d32980b1946f8ff0d63f6c619747dd9d"
+    },
+    {
+      "path": "diagnostico/captures/640x360_pf39_tempo_60x.png",
+      "bytes": 509563,
+      "sha256": "8ba5e13409b5935e1b2eb7c7cf2ce6f759c00462843ec2aba0838461d1ee375c"
+    },
+    {
+      "path": "diagnostico/logs/animal-icons.log",
+      "bytes": 139,
+      "sha256": "fb6092b1a3812a55516fcd049c34057862c79a0041dfd9190c500e71268ecd51"
+    },
+    {
+      "path": "diagnostico/logs/animal-route.log",
+      "bytes": 3970,
+      "sha256": "8d10e3d73c2df8a3f5ebcd65a8ef44a31d108c878149d01aaaf052b7fb82a67b"
+    },
+    {
+      "path": "diagnostico/logs/first-day.log",
+      "bytes": 706,
+      "sha256": "7ee34052abf0478b233d20c71eaf42bfee643f26577605755381c3c2c4fcdb52"
+    },
+    {
+      "path": "diagnostico/logs/hud-layout.log",
+      "bytes": 8332,
+      "sha256": "d3e7561dbba823fc67ecee8381d6b2a868ba0d6eb4d6c82c091328b9f8bab4ad"
+    },
+    {
+      "path": "diagnostico/logs/husbandry-models.log",
+      "bytes": 1213,
+      "sha256": "e1926087116899ff08a2d4e891a71decd25a5fe14799d1e82974443b0aefffca"
+    },
+    {
+      "path": "diagnostico/logs/manejo-640x360.log.gz",
+      "bytes": 64605,
+      "sha256": "872a6257b6a9d865a7655ed52998132eb30b3e871ee65d40577409406d142a89"
+    },
+    {
+      "path": "diagnostico/logs/manejo-780x360.log.gz",
+      "bytes": 64602,
+      "sha256": "3fa7857d5a4af99bd0171c4109d413818d551db9d60dae28abff3624f7091caf"
+    },
+    {
+      "path": "diagnostico/logs/modal-ui.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+    },
+    {
+      "path": "diagnostico/logs/npc-time.log",
+      "bytes": 1232,
+      "sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab"
+    },
+    {
+      "path": "diagnostico/logs/pedidos-640x360.log.gz",
+      "bytes": 61839,
+      "sha256": "f4f61317bbcb3a2c08ae8f85192525d09061c6d8f3757204d0b5d4710b6aaf1c"
+    },
+    {
+      "path": "diagnostico/logs/pedidos-780x360.log.gz",
+      "bytes": 61840,
+      "sha256": "4e7bf89be9f579b14102c7b6fffb328752fc22e87788c27b24e74f5d1a64633b"
+    },
+    {
+      "path": "diagnostico/logs/primeiro-dia-640x360.log.gz",
+      "bytes": 62901,
+      "sha256": "20f345aab1a7aa21c4802bacba5c4b8cb7c9a1ad5a7dc0002f573363c87d88fe"
+    },
+    {
+      "path": "diagnostico/logs/primeiro-dia-780x360.log.gz",
+      "bytes": 62903,
+      "sha256": "bdbf8fde3480e9b4263919de9f35f5b48735663e13847508d7e053ab22653960"
+    },
+    {
+      "path": "diagnostico/logs/sleep-scene.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+    },
+    {
+      "path": "diagnostico/logs/tempo-mundo-640x360.log.gz",
+      "bytes": 63770,
+      "sha256": "114e58807d387ff55e0fb66ebe7c61f5b2aee089a356967a34aee75e9878c99a"
+    },
+    {
+      "path": "diagnostico/logs/tempo-mundo-780x360.log.gz",
+      "bytes": 63772,
+      "sha256": "759dd07d6187bda9063a21a5fbed41f8251df35e869ebce6832ec27b4b62da8d"
+    },
+    {
+      "path": "diagnostico/logs/world-time.log",
+      "bytes": 4066,
+      "sha256": "e86df39ddbef71fe3113a86868e75a51434beea0df72d196b2da253bf2e47b4b"
+    },
+    {
+      "path": "diagnostico/manifest.json",
+      "bytes": 7143,
+      "sha256": "a1ec14066eee824735d01a23bcf1327aff7cdc42f5ac78568b4968cdb43f3da2"
+    },
+    {
+      "path": "diagnostico/metadata/archive-files.json",
+      "bytes": 16915,
+      "sha256": "e909d10467016171dd4b7f1a33e136d9476489718e9b5eaf7394eb028a147950"
+    },
+    {
+      "path": "diagnostico/metadata/captures-verification.json",
+      "bytes": 10843,
+      "sha256": "0803a6bcf8fdd00068d453cdd6eeb7c4f1194a884b0b3a90d6ffe39b1a8909ea"
+    },
+    {
+      "path": "diagnostico/metadata/gates.json",
+      "bytes": 12468,
+      "sha256": "300015a3f907e4bc033ceeb64a85fd54536cfd2ca25d79607a89a6bf393dea92"
+    },
+    {
+      "path": "diagnostico/metadata/github-metadata.json",
+      "bytes": 5336,
+      "sha256": "5a104c28a1c73ab36d3a38eb9dde5034aca13daef480d16103a5c33d5999a821"
+    },
+    {
+      "path": "diagnostico/metadata/imports-and-source.json",
+      "bytes": 14335,
+      "sha256": "7bcd06c134a4cb5933fac75818cc3b09887e949f285fb085b70345f4a75a7b1c"
+    },
+    {
+      "path": "diagnostico/metadata/logs-storage.json",
+      "bytes": 5803,
+      "sha256": "0b64d3559929b6012678a1c7bee1d1fe6d79522a05463034f3fb7fdd3305125b"
+    },
+    {
+      "path": "diagnostico/metadata/logs-verification.json",
+      "bytes": 11534,
+      "sha256": "374d01648013e16b7e4ee91fdf5de6b4d911b6fa7bfc59d88e5000a917626e54"
+    },
+    {
+      "path": "diagnostico/metadata/source-commit.txt",
+      "bytes": 41,
+      "sha256": "49abaa6476352625f0a322a88dff675b8be69596bf2dc51db8bb941bcf76ed44"
+    },
+    {
+      "path": "diagnostico/metadata/source-identity.json",
+      "bytes": 950,
+      "sha256": "905024ced041b5928941cfd3dc45cc0ef50412c0eb36b3a7b80be58708efca10"
+    },
+    {
+      "path": "diagnostico/metadata/source-verification.json",
+      "bytes": 19875,
+      "sha256": "da0e693ca030ec50795980491ae3c2031e5b19d79e4f4a059ec8246c8e0cc5f1"
+    },
+    {
+      "path": "diagnostico/metadata/visual-inspection.json",
+      "bytes": 3205,
+      "sha256": "33ec198e47d67bd82c4fc2c67c54f5f32a6182fbf41a51ff65cb23dfb0076044"
+    },
+    {
+      "path": "diagnostico/reports/manejo-640x360/pf38_husbandry_scene.json",
+      "bytes": 17785,
+      "sha256": "5337dbef9e4b609212b2220aaf4802b5a9e9e5bb394f5850ea3ae2042764fd41"
+    },
+    {
+      "path": "diagnostico/reports/manejo-640x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "diagnostico/reports/manejo-780x360/pf38_husbandry_scene.json",
+      "bytes": 17785,
+      "sha256": "d7aff26ae97cfa23fd8ab17e3be2e9d90fe9e126f622fcbb86f3e78e98d08a74"
+    },
+    {
+      "path": "diagnostico/reports/manejo-780x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "diagnostico/reports/primeiro-dia-640x360/pf37_first_day_scene.json",
+      "bytes": 643,
+      "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654"
+    },
+    {
+      "path": "diagnostico/reports/primeiro-dia-780x360/pf37_first_day_scene.json",
+      "bytes": 643,
+      "sha256": "0de013d1c21fd04fc0989af523a4b613112c5078baa693911ff52a7dc9cf8654"
+    },
+    {
+      "path": "diagnostico/reports/tempo-mundo-640x360/pf39_world_time_scene.json",
+      "bytes": 2645,
+      "sha256": "da43aeea9379cf6eaa89e65a76697c657bb5292a9e6f13e8f40749c03cc32543"
+    },
+    {
+      "path": "diagnostico/reports/tempo-mundo-640x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "diagnostico/reports/tempo-mundo-780x360/pf39_world_time_scene.json",
+      "bytes": 2646,
+      "sha256": "f5131aa56d2cf36d110e6154ae856d04173a54ed05be595d232cee19717770f9"
+    },
+    {
+      "path": "diagnostico/reports/tempo-mundo-780x360/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
     },
     {
       "path": "execution.json",
@@ -222,6 +432,51 @@
       "sha256": "9663cd985756a8c780d4d885a4d98b37e591482ca4805a8d7a7e03ef5812e50e"
     },
     {
+      "path": "runtime-probe/README.md",
+      "bytes": 3708,
+      "sha256": "eee270cf687ede1567c6e19fbd24b77dab6e0a4a3615361c447da826abb390e6"
+    },
+    {
+      "path": "runtime-probe/execution.json",
+      "bytes": 2118,
+      "sha256": "381a321316e602cefba77096e19170094c806c3b82f24b38401af6025b63b7be"
+    },
+    {
+      "path": "runtime-probe/fixture-error.gd",
+      "bytes": 7660,
+      "sha256": "b03207e404c855491bb694838dd37ecbe66264197aed9b46c800ae6f48235e39"
+    },
+    {
+      "path": "runtime-probe/fixture-error.json",
+      "bytes": 262,
+      "sha256": "e900be02ba4b3ff95c5fa24ef997151b72d97e535d08d9f2b1b8c553ee0f1ed5"
+    },
+    {
+      "path": "runtime-probe/fixture-error.log",
+      "bytes": 2250,
+      "sha256": "908602e04232c602fad68f05908b5a4f2499211e48e1ad70d5d8d837e75350b9"
+    },
+    {
+      "path": "runtime-probe/manifest.json",
+      "bytes": 3243,
+      "sha256": "c1c481becb667531231126b6f151a5d8708729481210b5cd208ff0fa77265508"
+    },
+    {
+      "path": "runtime-probe/probe.gd",
+      "bytes": 7663,
+      "sha256": "dd57bb6ed640230d71fbd120124a338888b61ebadc24bcc7811ad5ef0e1f7149"
+    },
+    {
+      "path": "runtime-probe/report.json",
+      "bytes": 11177,
+      "sha256": "96a85e1f4e8e355f2dc1d76d92ca92aa634456a9882a81ab3b511a6cbb807549"
+    },
+    {
+      "path": "runtime-probe/run.log",
+      "bytes": 1255,
+      "sha256": "84c5e41dc887bcb3383ab715e0038c6fdd9259441a68d7b1acf752aede50b489"
+    },
+    {
       "path": "scene/first_day_setup.json",
       "bytes": 644,
       "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
@@ -241,5 +496,17 @@
       "bytes": 678,
       "sha256": "52b10a5a08299511c17d9586ea2f2faa3f04d5545018b48c67aef17f1243b563"
     }
-  ]
+  ],
+  "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "diagnostic_ci": {
+    "run_id": 47613971666,
+    "conclusion": "success",
+    "source_commit": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+    "index": "diagnostico/README.md"
+  },
+  "runtime_probe": {
+    "index": "runtime-probe/README.md",
+    "scope": "120 fixed-step headless frames, initial campaign population, normal world clock",
+    "physical_device_tested": false
+  }
 }

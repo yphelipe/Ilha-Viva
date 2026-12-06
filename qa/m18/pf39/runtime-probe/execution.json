@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "godot",
+    "-s",
+    "/workspace/scratch/ab16ca583daf/pf39-runtime-probe/probe.gd",
+    "--",
+    "--campaign"
+  ],
+  "cwd": "/workspace/scratch/7630c5cc7a67/ilha-viva",
+  "xdg_data_home": "/workspace/scratch/ab16ca583daf/pf39-runtime-probe/final-user",
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 7.938273106999986,
+  "source_before": {
+    "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+    "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+    "godot/scripts/npc.gd": "5faf9732f658933e0229d6361c4f0d230a071696e92ea7148227a574ce123edb",
+    "godot/scripts/visitante.gd": "594e9e147ace30d79b1804058653b8da49b8c2655e0aa81ca86ca1d43e83bfd7",
+    "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+  },
+  "source_after": {
+    "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+    "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+    "godot/scripts/npc.gd": "5faf9732f658933e0229d6361c4f0d230a071696e92ea7148227a574ce123edb",
+    "godot/scripts/visitante.gd": "594e9e147ace30d79b1804058653b8da49b8c2655e0aa81ca86ca1d43e83bfd7",
+    "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+  },
+  "sources_unchanged": true,
+  "fixture_sha256": "dd57bb6ed640230d71fbd120124a338888b61ebadc24bcc7811ad5ef0e1f7149"
+}

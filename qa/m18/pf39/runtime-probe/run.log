@@ -1,0 +1,20 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=33 MB  nos=2
+M17_BOOT json_field             +    6 ms  mem=35 MB  nos=2
+M17_BOOT layout_atlas           +  195 ms  mem=37 MB  nos=2
+M17_BOOT chao_4_regioes         +  338 ms  mem=55 MB  nos=12
+M17_BOOT predios_paredes        +  341 ms  mem=57 MB  nos=117
+M17_BOOT sprites_interiores     +  382 ms  mem=68 MB  nos=2250
+M17_BOOT agua_polis             +  514 ms  mem=74 MB  nos=3080
+M17_BOOT heroi_camera           +  566 ms  mem=87 MB  nos=3096
+M17_BOOT decor_setup            + 1352 ms  mem=125 MB  nos=8675
+M17_BOOT ui                     + 1360 ms  mem=126 MB  nos=8695
+M17_BOOT start_world            + 1395 ms  mem=131 MB  nos=9271
+M17_BOOT agua_viva_nodes        + 1395 ms  mem=131 MB  nos=9273
+M17_BOOT agua_viva_setup        + 1396 ms  mem=131 MB  nos=9273
+M17_BOOT ambiente_setup         + 1396 ms  mem=131 MB  nos=9273
+M17_BOOT audio_titulo           + 1398 ms  mem=131 MB  nos=9288
+M17_BOOT pronto                 + 1888 ms  mem=134 MB  nos=9288
+PF39_RUNTIME_PROBE {"active_all":true,"failures":[],"fauna":11,"frames":120,"game_minutes":120.0,"max_ms":32.663,"mean_ms":19.5652666666667,"p95_ms":26.89}
+PF39_RUNTIME_PROBE_OK
