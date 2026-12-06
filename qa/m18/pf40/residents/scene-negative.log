@@ -1,0 +1,137 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M17_BOOT inicio                 +    0 ms  mem=32 MB  nos=2
+M17_BOOT json_field             +    5 ms  mem=34 MB  nos=2
+M17_BOOT layout_atlas           +  203 ms  mem=37 MB  nos=2
+M17_BOOT chao_4_regioes         +  340 ms  mem=54 MB  nos=12
+M17_BOOT predios_paredes        +  344 ms  mem=56 MB  nos=117
+M17_BOOT sprites_interiores     +  384 ms  mem=67 MB  nos=2250
+M17_BOOT agua_polis             +  516 ms  mem=74 MB  nos=3080
+M17_BOOT heroi_camera           +  572 ms  mem=86 MB  nos=3096
+M17_BOOT decor_setup            + 1324 ms  mem=125 MB  nos=8675
+M17_BOOT ui                     + 1333 ms  mem=126 MB  nos=8695
+M17_BOOT start_world            + 1369 ms  mem=130 MB  nos=9271
+M17_BOOT agua_viva_nodes        + 1369 ms  mem=130 MB  nos=9273
+M17_BOOT agua_viva_setup        + 1370 ms  mem=130 MB  nos=9273
+M17_BOOT ambiente_setup         + 1370 ms  mem=130 MB  nos=9273
+M17_BOOT audio_titulo           + 1370 ms  mem=130 MB  nos=9273
+M17_BOOT pronto                 + 1885 ms  mem=133 MB  nos=9273
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_01_carga_trabalho: relógio residente alinhado ao save
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:86)
+       [2] run (res://scripts/qa_resident_load.gd:140)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_01_carga_trabalho: clara sem integradores antigos
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:92)
+       [2] run (res://scripts/qa_resident_load.gd:140)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_01_carga_trabalho: clara com quadro real da atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:96)
+       [2] run (res://scripts/qa_resident_load.gd:140)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_01_carga_trabalho: helena sem integradores antigos
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:92)
+       [2] run (res://scripts/qa_resident_load.gd:140)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_01_carga_trabalho: helena com quadro real da atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:96)
+       [2] run (res://scripts/qa_resident_load.gd:140)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_01_carga_trabalho: tobias na posição e visibilidade carregadas
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:91)
+       [2] run (res://scripts/qa_resident_load.gd:140)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_02_carga_rota_anterior: relógio residente alinhado ao save
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:86)
+       [2] run (res://scripts/qa_resident_load.gd:155)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_02_carga_rota_anterior: clara na posição e visibilidade carregadas
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:91)
+       [2] run (res://scripts/qa_resident_load.gd:155)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_02_carga_rota_anterior: clara com quadro real da atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:96)
+       [2] run (res://scripts/qa_resident_load.gd:155)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_02_carga_rota_anterior: helena sem integradores antigos
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:92)
+       [2] run (res://scripts/qa_resident_load.gd:155)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_02_carga_rota_anterior: helena com quadro real da atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:96)
+       [2] run (res://scripts/qa_resident_load.gd:155)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: relógio residente alinhado ao save
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:86)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: clara na posição e visibilidade carregadas
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:91)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: clara com quadro real da atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:96)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: helena na posição e visibilidade carregadas
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:91)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: helena com quadro real da atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:96)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: tobias na posição e visibilidade carregadas
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:91)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: nenhuma rotina reexecutada no mesmo instante
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:98)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: PF40_RESIDENT_LOAD_SCENE: pf40_03_carga_rota_futura: retomada avança somente dois minutos novos
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/qa_resident_load.gd:16)
+       [1] _load_case (res://scripts/qa_resident_load.gd:107)
+       [2] run (res://scripts/qa_resident_load.gd:162)
+ERROR: Capturas falharam
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _capture (res://scripts/vale.gd:2592)
+       [1] run (res://scripts/qa_resident_load.gd:164)

@@ -1,0 +1,57 @@
+{
+  "schema": "pf40-occlusion-local-evidence-v1",
+  "packaged_at_utc": "2026-12-06T17:36:05.918837+00:00",
+  "base_commit": "e02a72f8ca214b8e29f44cdf82debae0d1521849",
+  "working_directory": "/workspace/scratch/ab16ca583daf/ilha-viva",
+  "engine": {
+    "path": "/workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "baseline": {
+    "command": "GODOT_SILENCE_ROOT_WARNING=1 XDG_DATA_HOME=/workspace/scratch/ab16ca583daf/pf40-occlusion/baseline-user /workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64 --headless --audio-driver Dummy --path godot -s ../qa/m18/pf40/occlusion/baseline/empty_scan.gd > /workspace/scratch/ab16ca583daf/pf40-occlusion/baseline-empty/run.log 2>&1",
+    "exit_code": 1,
+    "expected_to_fail": true,
+    "executed_before_qa_changes": true,
+    "qa_oclusao_sha256": "de3cade0927248a7b9b1304ce2b0d736a79fe9cae9907e3f01f01965b855c262",
+    "fixture_sha256": "5406e8e3faa1d7d4b283bdb02c6eced74423e1cb6e11357b64ca8343cae02bb8",
+    "failed_assertions": 2,
+    "observations": [
+      "Empty building selection returned true and emitted the legacy zero-defect marker with zero points.",
+      "The minute, hero physics flag and fauna pause state were changed after return."
+    ],
+    "rendered": false
+  },
+  "final": {
+    "command": "GODOT_SILENCE_ROOT_WARNING=1 XDG_DATA_HOME=/workspace/scratch/ab16ca583daf/pf40-occlusion/final-reviewed-user /workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64 --headless --audio-driver Dummy --path godot -s res://scripts/tests/occlusion_gate_tests.gd -- --output-dir=/workspace/scratch/ab16ca583daf/pf40-occlusion/final-reviewed > /workspace/scratch/ab16ca583daf/pf40-occlusion/final-reviewed/run.log 2>&1",
+    "exit_code": 0,
+    "marker": "PF40_OCCLUSION_GATE_OK",
+    "cases": 16,
+    "checks": 124,
+    "failures": 0,
+    "source_sha256_observed_after_execution": {
+      "godot/scripts/qa_oclusao.gd": "057773cade34eb9ca9253b25d2521ec2c5f71b5297e8137c9622d1547b347263",
+      "godot/scripts/tests/occlusion_gate_tests.gd": "dba3c8582b160975ff65393c4179030fa3f2e1ab263e6e217d018d48b3f285aa",
+      "godot/scripts/field_capture.gd": "42682ea2e2bbde85fbba2a7a4b248398d2209b3b6a703f033218c953fb73f2f0",
+      "godot/scripts/sim/predio_geom.gd": "47cbfa15afc05cd9ef3f28ed2cbd52cb2b2e8fbc7a31335b86cb86a9030e9f84"
+    },
+    "source_binding_note": "The two changed source files were not edited between the final execution and these hashes. This is a local working-tree run; CI must bind the eventual immutable commit.",
+    "rendered": false,
+    "image_acquisition": "explicit synthetic provider",
+    "production_scene_tested": false
+  },
+  "existing_ci_gate": {
+    "already_rejects_counted_defects": true,
+    "required_marker": "M18_OCLUSAO_TOTAL defeitos=0",
+    "preserved": true
+  },
+  "limitations": [
+    "Architectural facades only; non-facade actors remain intentionally hidden as in the existing probe.",
+    "Synthetic pixel evidence verifies the QA control flow and pixel criterion, not the complete rendered scene or overlapping tree canopies.",
+    "No local Xvfb was available. The graphical CI capture remains required.",
+    "No physical S23 test, art acceptance or historical visual complaint reproduction is claimed.",
+    "Restoration covers the recorded staging fields, not arbitrary world simulation state or live animation/tween history."
+  ],
+  "paid_calls": 0,
+  "png_policy": "Synthetic black/white crops and expected-write-failure fixture directories were intentionally omitted from this evidence package; JSON records and unedited logs are retained."
+}

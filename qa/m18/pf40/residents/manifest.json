@@ -1,0 +1,87 @@
+{
+  "milestone": "M18 PF40 residentes/carga",
+  "source_base_head": "e02a72f8ca214b8e29f44cdf82debae0d1521849",
+  "engine": {
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "production_change": "Reconciliar relógio e apresentação de moradores a partir do estado efetivamente carregado; mesma fronteira aplicada a novo jogo e criação dos nós.",
+  "saved_schema_changed": false,
+  "runtime_fractional_backlog_persisted": false,
+  "baseline": {
+    "checks": 61,
+    "failures": 20,
+    "exit_code": 1,
+    "log": "baseline.log",
+    "results": "baseline.json",
+    "source_hashes": "baseline-source-sha256.json",
+    "source_excerpt": "baseline-resident-code.txt"
+  },
+  "positive": {
+    "checks": 61,
+    "failures": 0,
+    "exit_code": 0,
+    "log": "positive.log",
+    "results": "positive.json",
+    "marker": "PF40_RESIDENT_LOAD_OK"
+  },
+  "negative": {
+    "checks": 61,
+    "failures": 18,
+    "exit_code": 1,
+    "log": "negative.log",
+    "results": "negative.json",
+    "control": "Restaurar somente o runtime anterior após callback _load real."
+  },
+  "npc_time_regression": {
+    "checks": 43,
+    "failures": 0,
+    "exit_code": 0,
+    "log": "npc-time.log",
+    "marker": "PF39_NPC_TIME_OK"
+  },
+  "scene_headless": {
+    "checks": 56,
+    "failures": 0,
+    "exit_code": 0,
+    "rendered": false,
+    "images": 0,
+    "log": "scene-headless.log",
+    "results": "scene/pf40_resident_load_scene.json",
+    "marker": "PF40_RESIDENT_LOAD_SCENE_OK",
+    "real_menu_signals": true,
+    "resident_positions_forced": false,
+    "resident_routes_forced": false,
+    "resident_activities_forced": false
+  },
+  "scene_negative": {
+    "checks": 56,
+    "failures": 19,
+    "exit_code": 23,
+    "log": "scene-negative.log",
+    "results": "scene-negative/pf40_resident_load_scene.json",
+    "script_errors": false
+  },
+  "rendered_expected": {
+    "checks": 59,
+    "images": [
+      "pf40_01_carga_trabalho.png",
+      "pf40_02_carga_rota_anterior.png",
+      "pf40_03_carga_rota_futura.png"
+    ],
+    "status": "Não executado neste pacote local; execução gráfica pertence ao gate nativo."
+  },
+  "source_sha256": {
+    "godot/scripts/vale.gd": "cb315514bd145263341c98c4b4333adce38db69aee102b5a45ed0ab5a64cd34e",
+    "godot/scripts/npc.gd": "4aa3c73b120d53d48f6a87647ac79cfcf20dd250df30de26192726fd9cf0c3c5",
+    "godot/scripts/qa_resident_load.gd": "3474fd151f1be8ef3aa2353e733558daa0505fe39b971cfa8498f90f5cfe7023",
+    "godot/scripts/tests/resident_load_tests.gd": "8aa1a90f3ba08a8fd01ec9bb02d25eafac410ef3639c42660cd3457465094a65",
+    "godot/scripts/sim/moradores.gd": "b7baa319d3aecd045f7134fad22b14d76a37924ffe21ade1c6537719649ef232",
+    "godot/scripts/sim/save_store.gd": "5c3ae75bb15541a98eff7b93de59db764dee9b8158e907702e2054336b249d3a"
+  },
+  "limits": [
+    "Integradores fracionários anteriores continuam sendo runtime, conforme contrato PF39; não se inventa tempo que não estava no arquivo.",
+    "Rotas completas contra todas as colisões, jogo prolongado, aprovação artística e aparelho físico continuam fora desta evidência.",
+    "As imagens não foram produzidas por esta execução headless."
+  ]
+}

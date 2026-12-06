@@ -1,0 +1,79 @@
+vale.gd :: _load
+func _load() -> void:
+	var r=Save.read(SAVE_PATH)
+	if r.has("state"):
+		sim.setup(r.state)
+		_sync_regional_layout()
+		_rebuild_fauna()
+		_refresh_world_visuals(true)
+		_say("Partida carregada.")
+	else:
+		_say(r.error)
+
+const CutRunner=preload("res://scripts/cutscene_runner.gd")
+const AudioManager=preload("res://scripts/audio_manager.gd")
+var audio: Node=null
+var audio_ctx_t: float=0.0
+var wind_t: float=0.0
+var last_animal_sfx: float=-10.0
+const Moradores=preload("res://scripts/sim/moradores.gd")
+const Vento=preload("res://scripts/sim/vento.gd")
+const NpcScript=preload("res://scripts/npc.gd")
+const AgentAI=preload("res://scripts/sim/agent_ai.gd")
+var npcs: Dictionary={}
+var npc_acc: float=-1.0
+var inspector: Label=null
+var inspector_on: bool=false
+const Cutscenes=preload("res://scripts/sim/cutscenes.gd")
+var cutscene: Node=null
+var cutscene_speed: float=1.0
+var title_open: bool=false
+var title_pending: bool=false
+const TitleMenu=preload("res://scripts/title_menu.gd")
+var auto_cut_t: float=6.0
+
+vale.gd :: _setup_residents
+func _setup_residents() -> void:
+	if sim==null or not npcs.is_empty() or hero_mode()!="bases":
+		return
+	Moradores.ensure(sim.state)
+	npc_acc=float(sim.state.farm.world.day)*1440.0+float(sim.state.minute)
+	for id in Moradores.ids():
+		var n: Node2D=NpcScript.new()
+		actors.add_child(n)
+		n.call("setup",self,id)
+		npcs[id]=n
+
+vale.gd :: _step_residents
+func _step_residents(delta: float) -> void:
+	if npcs.is_empty():
+		return
+	# driven by the SIMULATION clock, not screen time: sleeping, 10x/60x speed and long jumps also advance the residents (coarse LOD steps)
+	var now_abs: float=float(sim.state.farm.world.day)*1440.0+float(sim.state.minute)
+	if npc_acc<0.0 or now_abs<npc_acc:
+		npc_acc=now_abs
+		return
+	var elapsed: float=maxf(0.0,now_abs-npc_acc)
+	# Fixed two-minute model ticks keep scheduling and needs independent of
+	# render frequency/time multiplier. Preserve the fractional remainder.
+	var ticks: int=mini(2160,int(floor((elapsed+1e-7)/2.0)))
+	if ticks<=0:
+		return
+	var w: Dictionary=resident_world()
+	for i in range(ticks):
+		w.day=int(floor(npc_acc/1440.0))
+		w.hour=fposmod(npc_acc,1440.0)/60.0
+		Moradores.step(sim.state,2.0,w)
+		npc_acc+=2.0
+	for e in Moradores.pop_events(sim.state):
+		_say(str(e))
+
+## Residents an animal at `p` can perceive (visible on the map, within radius). Clara (vet) handles animals calmly and does not scare them.
+
+npc.gd :: snap
+func snap() -> void:
+	pending_minutes=0.0
+	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
+	visual_pos=r.pos
+	position=r.pos.round()
+	visible=r.on_map

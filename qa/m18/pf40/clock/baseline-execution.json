@@ -1,0 +1,29 @@
+{
+  "source_commit": "e02a72f8ca214b8e29f44cdf82debae0d1521849",
+  "production_source": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467",
+  "command": [
+    "/workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "godot",
+    "-s",
+    "res://scripts/tests/clock_hud_tests.gd"
+  ],
+  "xdg": "/workspace/scratch/ab16ca583daf/pf40-clock/baseline-user",
+  "exit": 1,
+  "elapsed_seconds": 1.5692564299997684,
+  "before": {
+    "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+    "godot/scripts/tests/clock_hud_tests.gd": "30ff5663365f730761cb9d90fb327cc1bdee41e0ddba4a6cadb4fa905758d9f9"
+  },
+  "after": {
+    "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+    "godot/scripts/tests/clock_hud_tests.gd": "30ff5663365f730761cb9d90fb327cc1bdee41e0ddba4a6cadb4fa905758d9f9"
+  }
+}

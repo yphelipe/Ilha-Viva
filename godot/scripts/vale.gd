@@ -14,6 +14,7 @@ const OclusaoPred = preload("res://scripts/sim/predio_geom.gd")
 const Previsao = preload("res://scripts/sim/previsao.gd")
 const Layout = preload("res://scripts/sim/layout_m15.gd")
 const UiLayout = preload("res://scripts/ui_layout.gd")
+const UiClock = preload("res://scripts/ui_clock.gd")
 const FaunaRegional = preload("res://scripts/sim/fauna_regional.gd")
 const Visitante = preload("res://scripts/visitante.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
@@ -881,8 +882,7 @@ func new_game() -> void:
 	if camps!=null:
 		camps.refresh()
 	apply_appearance()
-	for id in npcs:
-		npcs[id].call("snap")
+	_restore_resident_runtime()
 
 var title_node: Node=null
 
@@ -1693,6 +1693,7 @@ func _load() -> void:
 	var r=Save.read(SAVE_PATH)
 	if r.has("state"):
 		sim.setup(r.state)
+		_restore_resident_runtime()
 		_sync_regional_layout()
 		_rebuild_fauna()
 		_refresh_world_visuals(true)
@@ -1830,12 +1831,20 @@ func _setup_residents() -> void:
 	if sim==null or not npcs.is_empty() or hero_mode()!="bases":
 		return
 	Moradores.ensure(sim.state)
-	npc_acc=float(sim.state.farm.world.day)*1440.0+float(sim.state.minute)
 	for id in Moradores.ids():
 		var n: Node2D=NpcScript.new()
 		actors.add_child(n)
 		n.call("setup",self,id)
 		npcs[id]=n
+	_restore_resident_runtime()
+
+## A loaded state already contains its resident progress. Runtime clocks and
+## presentation belong to the previous session and must not be replayed over it.
+## Saves do not contain the fractional resident backlog; resume at their clock.
+func _restore_resident_runtime() -> void:
+	npc_acc=float(sim.state.farm.world.day)*1440.0+float(sim.state.minute)
+	for n in npcs.values():
+		n.call("snap",true)
 
 func resident_world() -> Dictionary:
 	var cal=sim.calendar()
@@ -2031,7 +2040,7 @@ func _update_hud() -> void:
 	var place: String=rooms[active_room].label if not active_room.is_empty() else str(region_names[clampi(Atlas.region_of(hero.position)-1,0,3)])
 	var sky0: String="neve" if w.rainMm>0 and w.tempC<=0.5 else ("chuva %.0f mm" % w.rainMm if w.rainMm>0 else "seco")
 	var prev0: String=Previsao.linha_hud(sim.state)
-	status.text="%s • %02d %s, ano %d\n%s • %02d:%02d • %.0f °C • %s" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],cal.hour,cal.min,sim.air_temp(),sky0]
+	status.text="%s • %02d %s, ano %d\n%s • %s • %.0f °C • %s" % [place,cal.dom,Climate.MONTHS[cal.month],cal.year,Climate.SEASONS[cal.season],UiClock.format_minute(float(cal.minute)),sim.air_temp(),sky0]
 	if prev0!="":
 		status.text+="\n"+prev0
 	var rep=sim.report()
@@ -2562,6 +2571,8 @@ func _capture(folder: String) -> void:
 		ok=await preload("res://scripts/qa_husbandry.gd").run(self,folder)
 	elif "--tempo-mundo" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_world_time.gd").run(self,folder)
+	elif "--resident-load" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_resident_load.gd").run(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ui(self,folder)
 	elif "--estacoes" in OS.get_cmdline_user_args():

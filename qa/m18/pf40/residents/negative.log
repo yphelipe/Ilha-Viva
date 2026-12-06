@@ -1,0 +1,111 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: dia posterior em rota: relógio residente parte do instante carregado
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:126)
+       [2] run (res://scripts/tests/resident_load_tests.gd:185)
+ERROR: FALHA: dia posterior em rota: apresentação imediata na posição carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:127)
+       [2] run (res://scripts/tests/resident_load_tests.gd:185)
+ERROR: FALHA: dia posterior em rota: integradores da sessão anterior descartados
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:129)
+       [2] run (res://scripts/tests/resident_load_tests.gd:185)
+ERROR: FALHA: dia posterior em rota: quadro inicial corresponde à atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:131)
+       [2] run (res://scripts/tests/resident_load_tests.gd:185)
+ERROR: FALHA: dia posterior em rota: carga não reaplica minutos já representados no save
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:133)
+       [2] run (res://scripts/tests/resident_load_tests.gd:185)
+ERROR: FALHA: dia posterior em rota: minuto e meio fica pendente até o próximo passo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:137)
+       [2] run (res://scripts/tests/resident_load_tests.gd:185)
+ERROR: FALHA: dia posterior em rota: retomada avança exatamente dois minutos novos
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:145)
+       [2] run (res://scripts/tests/resident_load_tests.gd:185)
+ERROR: FALHA: dia anterior em rota: relógio residente parte do instante carregado
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:126)
+       [2] run (res://scripts/tests/resident_load_tests.gd:186)
+ERROR: FALHA: dia anterior em rota: apresentação imediata na posição carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:127)
+       [2] run (res://scripts/tests/resident_load_tests.gd:186)
+ERROR: FALHA: dia anterior em rota: integradores da sessão anterior descartados
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:129)
+       [2] run (res://scripts/tests/resident_load_tests.gd:186)
+ERROR: FALHA: dia anterior em rota: quadro inicial corresponde à atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:131)
+       [2] run (res://scripts/tests/resident_load_tests.gd:186)
+ERROR: FALHA: mesmo instante trabalhando: apresentação imediata na posição carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:127)
+       [2] run (res://scripts/tests/resident_load_tests.gd:187)
+ERROR: FALHA: mesmo instante trabalhando: integradores da sessão anterior descartados
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:129)
+       [2] run (res://scripts/tests/resident_load_tests.gd:187)
+ERROR: FALHA: mesmo instante trabalhando: quadro inicial corresponde à atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:131)
+       [2] run (res://scripts/tests/resident_load_tests.gd:187)
+ERROR: FALHA: morador fora do mapa: apresentação imediata na posição carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:127)
+       [2] run (res://scripts/tests/resident_load_tests.gd:188)
+ERROR: FALHA: morador fora do mapa: visibilidade carregada sem quadro antigo
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:128)
+       [2] run (res://scripts/tests/resident_load_tests.gd:188)
+ERROR: FALHA: morador fora do mapa: integradores da sessão anterior descartados
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:129)
+       [2] run (res://scripts/tests/resident_load_tests.gd:188)
+ERROR: FALHA: morador fora do mapa: quadro inicial corresponde à atividade carregada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/resident_load_tests.gd:36)
+       [1] load_case (res://scripts/tests/resident_load_tests.gd:131)
+       [2] run (res://scripts/tests/resident_load_tests.gd:188)
+PF40_RESIDENT_LOAD {"checks":61,"failures":["dia posterior em rota: relógio residente parte do instante carregado","dia posterior em rota: apresentação imediata na posição carregada","dia posterior em rota: integradores da sessão anterior descartados","dia posterior em rota: quadro inicial corresponde à atividade carregada","dia posterior em rota: carga não reaplica minutos já representados no save","dia posterior em rota: minuto e meio fica pendente até o próximo passo","dia posterior em rota: retomada avança exatamente dois minutos novos","dia anterior em rota: relógio residente parte do instante carregado","dia anterior em rota: apresentação imediata na posição carregada","dia anterior em rota: integradores da sessão anterior descartados","dia anterior em rota: quadro inicial corresponde à atividade carregada","mesmo instante trabalhando: apresentação imediata na posição carregada","mesmo instante trabalhando: integradores da sessão anterior descartados","mesmo instante trabalhando: quadro inicial corresponde à atividade carregada","morador fora do mapa: apresentação imediata na posição carregada","morador fora do mapa: visibilidade carregada sem quadro antigo","morador fora do mapa: integradores da sessão anterior descartados","morador fora do mapa: quadro inicial corresponde à atividade carregada"],"negative":true,"samples":[{"after_load":{"clock":92640.0,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(1998.0, 576.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(1997.943, 575.7866)","work_t":0.66},"case":"dia posterior em rota","energy_after_resume":0.902399999999997,"kind":"route","loaded_abs_minute":94140.5,"old_runtime":{"clock":92640.0,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(1998.0, 576.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(1997.943, 575.7866)","work_t":0.66},"resume_clock":94142.0,"target":"(1949.943, 551.7866)"},{"after_load":{"clock":94200.0,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(1998.0, 576.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(1997.943, 575.7866)","work_t":0.66},"case":"dia anterior em rota","energy_after_resume":0.6484,"kind":"route","loaded_abs_minute":91260.5,"old_runtime":{"clock":94200.0,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(1998.0, 576.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(1997.943, 575.7866)","work_t":0.66},"resume_clock":91262.5,"target":"(1949.943, 551.7866)"},{"after_load":{"clock":92760.5,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(2244.0, 433.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(2244.13, 433.0)","work_t":0.66},"case":"mesmo instante trabalhando","energy_after_resume":0.6484,"kind":"work","loaded_abs_minute":92760.5,"old_runtime":{"clock":92760.5,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(2244.0, 433.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(2244.13, 433.0)","work_t":0.66},"resume_clock":92762.5,"target":"(2196.13, 409.0)"},{"after_load":{"clock":93480.5,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(2284.0, 473.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(2284.3, 473.3)","work_t":0.66},"case":"morador fora do mapa","energy_after_resume":0.6524,"kind":"home","loaded_abs_minute":93480.5,"old_runtime":{"clock":93480.5,"dir":"left","pending_minutes":0.01,"phase":0.73,"position":"(2284.0, 473.0)","shown":"walk","shown_index":6,"stop_timer":0.09,"visible":true,"visual_pos":"(2284.3, 473.3)","work_t":0.66},"resume_clock":93482.5,"target":"(2236.3, 449.3)"}]}

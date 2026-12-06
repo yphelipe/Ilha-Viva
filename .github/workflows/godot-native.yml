@@ -124,6 +124,16 @@ jobs:
           XDG_DATA_HOME="$RUNNER_TEMP/pf39-npc-time-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/npc_time_tests.gd 2>&1 | tee "$RUNNER_TEMP/npc_time.log"
           grep -qx PF39_NPC_TIME_OK "$RUNNER_TEMP/npc_time.log"
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/npc_time.log"; then exit 1; fi
+          mkdir -p "$RUNNER_TEMP/pf40-clock-user" "$RUNNER_TEMP/pf40-resident-user" "$RUNNER_TEMP/pf40-occlusion-user"
+          XDG_DATA_HOME="$RUNNER_TEMP/pf40-clock-user" timeout 90 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/clock_hud_tests.gd 2>&1 | tee "$RUNNER_TEMP/clock_hud.log"
+          grep -qx PF40_CLOCK_HUD_OK "$RUNNER_TEMP/clock_hud.log"
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/clock_hud.log"; then exit 1; fi
+          XDG_DATA_HOME="$RUNNER_TEMP/pf40-resident-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/resident_load_tests.gd 2>&1 | tee "$RUNNER_TEMP/resident_load.log"
+          grep -qx PF40_RESIDENT_LOAD_OK "$RUNNER_TEMP/resident_load.log"
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/resident_load.log"; then exit 1; fi
+          XDG_DATA_HOME="$RUNNER_TEMP/pf40-occlusion-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/occlusion_gate_tests.gd -- --output-dir="$RUNNER_TEMP/pf40-occlusion-gate" 2>&1 | tee "$RUNNER_TEMP/occlusion_gate.log"
+          grep -qx PF40_OCCLUSION_GATE_OK "$RUNNER_TEMP/occlusion_gate.log"
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/occlusion_gate.log"; then exit 1; fi
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/appearance_tests.gd 2>&1 | tee "$RUNNER_TEMP/appearance.log"
           grep -q M06_APPEARANCE_OK "$RUNNER_TEMP/appearance.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/appearance.log"; then exit 1; fi
@@ -275,7 +285,7 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/fluxo.log"; then exit 1; fi
           LIBGL_ALWAYS_SOFTWARE=1 timeout 540 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1170x540 -- --campaign --oclusao --capture-dir="$RUNNER_TEMP/oclusao" 2>&1 | tee "$RUNNER_TEMP/oclusao.log"
           grep -q "M18_OCLUSAO_TOTAL defeitos=0" "$RUNNER_TEMP/oclusao.log"
-          if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/oclusao.log"; then exit 1; fi
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/oclusao.log"; then exit 1; fi
           python - <<'PY'
           from PIL import Image
           from pathlib import Path
@@ -308,6 +318,12 @@ jobs:
             grep -Eq '^PF39_WORLD_TIME_SCENE_OK( |$)' "$RUNNER_TEMP/world-time-capture-$size.log"
             if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/world-time-capture-$size.log"; then exit 1; fi
           done
+          for size in 640x360 780x360; do
+            mkdir -p "$RUNNER_TEMP/pf40-resident-capture-$size"
+            XDG_DATA_HOME="$RUNNER_TEMP/pf40-resident-capture-$size" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --verbose --rendering-method gl_compatibility --resolution "$size" --fixed-fps 60 -- --campaign --resident-load --capture-dir="$GITHUB_WORKSPACE/dist/capturas/pf40-residents-$size" 2>&1 | tee "$RUNNER_TEMP/resident-load-capture-$size.log"
+            grep -Eq '^PF40_RESIDENT_LOAD_SCENE_OK( |$)' "$RUNNER_TEMP/resident-load-capture-$size.log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/resident-load-capture-$size.log"; then exit 1; fi
+          done
           python - <<'PY'
           import json
           from PIL import Image
@@ -316,6 +332,7 @@ jobs:
           husbandry_names = {"pf38_01_manha_cocho.png", "pf38_02_alimentacao.png", "pf38_03_porta_fechada.png", "pf38_04_abrigo_noite.png", "pf38_05_save_abrigo.png", "pf38_06_cocho_apos_sono.png"}
           husbandry_phases = ["cocho_observado", "retomada_apos_ameaca", "porta_fechada", "entrada_abrigo"]
           world_time_names = {"pf39_tempo_1x.png", "pf39_tempo_10x.png", "pf39_tempo_60x.png"}
+          resident_names = {"pf40_01_carga_trabalho.png", "pf40_02_carga_rota_anterior.png", "pf40_03_carga_rota_futura.png"}
           for width in (640,780):
               files=list(Path(f"dist/capturas/pf36-{width}x360").glob("*.png"))
               assert len(files)==5,files
@@ -356,6 +373,7 @@ jobs:
                       assert im.size == (width,360) and len(im.getcolors(maxcolors=10000000)) > 30, (path,im.size)
               summary = json.loads((folder / "pf39_world_time_scene.json").read_text())
               assert summary["rendered"] is True and summary["failures"] == [], summary
+              assert summary["checks"] == 42 and summary["negative"] is False, summary
               assert len(summary["images"]) == 3 and set(summary["images"]) == world_time_names, summary
               assert len(summary["cases"]) == 3 and [case["rate"] for case in summary["cases"]] == [1.0, 10.0, 60.0], summary
               for key in ("hero_camera_staged", "other_fauna_paused", "save_checkpoint_clones"):
@@ -365,9 +383,27 @@ jobs:
               assert abs(summary["physics_step_seconds"] - 1.0 / 60.0) < 1e-10, summary
               assert summary["game_minutes_per_case"] == 16.0, summary
               for case in summary["cases"]:
+                  assert case["speed_label"] == f'{int(case["rate"])}×' and case["hud_clock"] == "06:16", case
                   assert abs(case["minute"] - summary["checkpoint_minute"] - 16.0) < 1e-7, case
                   assert abs(case["elapsed_body_minutes"] - 16.0) < 1e-7 and case["missing_frames"] == 0, case
                   assert case["state"] == "eat" and case["walked_px"] > 10.0 and case["consumed_C"] > 0.0003, case
+              folder = Path(f"dist/capturas/pf40-residents-{width}x360")
+              files = sorted(folder.glob("*.png"))
+              assert {path.name for path in files} == resident_names, files
+              for path in files:
+                  with Image.open(path) as im:
+                      assert im.size == (width,360) and len(im.getcolors(maxcolors=10000000)) > 30, (path,im.size)
+              summary = json.loads((folder / "pf40_resident_load_scene.json").read_text())
+              assert summary["rendered"] is True and summary["negative"] is False and summary["failures"] == [], summary
+              assert summary["checks"] == 59 and set(summary["images"]) == resident_names, summary
+              assert summary["clock_step_minutes"] == 2.0 and len(summary["cases"]) == 3, summary
+              for key in ("real_menu_signals", "hero_camera_staged", "other_fauna_paused"):
+                  assert summary[key] is True, (key, summary)
+              for key in ("resident_positions_forced", "resident_routes_forced", "resident_activities_forced"):
+                  assert summary[key] is False, (key, summary)
+              for index, case in enumerate(summary["cases"]):
+                  assert abs(case["after_load"]["clock"] - case["loaded_abs_minute"]) < 1e-7, case
+                  assert (case["before_load"]["clock"] > case["loaded_abs_minute"]) if index < 2 else (case["before_load"]["clock"] < case["loaded_abs_minute"]), case
           PY
       - name: Video real (Movie Maker) da cena
         run: |
@@ -387,9 +423,14 @@ jobs:
           cp "$RUNNER_TEMP/animal_icons.log" "$RUNNER_TEMP/modal_ui.log" "$RUNNER_TEMP/sleep_scene.log" "$RUNNER_TEMP/first_day.log" dist/
           cp "$RUNNER_TEMP/hud_layout.log" "$RUNNER_TEMP/animal_route.log" "$RUNNER_TEMP/husbandry.log" dist/
           cp "$RUNNER_TEMP/world_time.log" "$RUNNER_TEMP/npc_time.log" dist/
+          cp "$RUNNER_TEMP/clock_hud.log" "$RUNNER_TEMP/resident_load.log" "$RUNNER_TEMP/occlusion_gate.log" "$RUNNER_TEMP/oclusao.log" dist/
+          mkdir -p dist/qa/pf40
+          cp -R "$RUNNER_TEMP/pf40-occlusion-gate" dist/qa/pf40/
+          cp -R "$RUNNER_TEMP/oclusao" dist/qa/pf40/occlusion-rendered
           cp "$RUNNER_TEMP/first-day-capture-"*.log dist/
           cp "$RUNNER_TEMP/husbandry-capture-"*.log dist/
           cp "$RUNNER_TEMP/world-time-capture-"*.log dist/
+          cp "$RUNNER_TEMP/resident-load-capture-"*.log dist/
       - uses: actions/upload-artifact@v4
         with:
           name: Ilha-Viva-Godot-M05-projeto
@@ -451,7 +492,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: Ilha-Viva-PF38-diagnostico-falha
+          name: Ilha-Viva-PF40-diagnostico-falha
           path: |
             ${{ runner.temp }}/import.log
             ${{ runner.temp }}/tests.log
@@ -467,6 +508,12 @@ jobs:
             ${{ runner.temp }}/husbandry.log
             ${{ runner.temp }}/world_time.log
             ${{ runner.temp }}/npc_time.log
+            ${{ runner.temp }}/clock_hud.log
+            ${{ runner.temp }}/resident_load.log
+            ${{ runner.temp }}/occlusion_gate.log
+            ${{ runner.temp }}/oclusao.log
+            ${{ runner.temp }}/pf40-occlusion-gate/
+            ${{ runner.temp }}/oclusao/
             ${{ runner.temp }}/audio_cleanup.log
             ${{ runner.temp }}/encomendas.log
             ${{ runner.temp }}/capture.log
@@ -475,6 +522,7 @@ jobs:
             ${{ runner.temp }}/first-day-capture-*.log
             ${{ runner.temp }}/husbandry-capture-*.log
             ${{ runner.temp }}/world-time-capture-*.log
+            ${{ runner.temp }}/resident-load-capture-*.log
             dist/capturas/
           if-no-files-found: warn
           retention-days: 14

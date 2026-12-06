@@ -1,0 +1,108 @@
+{
+  "scope": "PF40.V1 cena de tempo: selecao pelo callback real e leitura de rotulo/horario do HUD; PF40.V2 aplicado pelo helper do HUD em vale.gd.",
+  "godot_version": "4.6.3.stable.official.7d41c59c4",
+  "source_sha256": {
+    "godot/scripts/qa_world_time.gd": "da7d1e5e3096fdde29557befdefc6145b3eeb27a73e0d792a29bf6d6b386a23b",
+    "godot/scripts/vale.gd": "cb315514bd145263341c98c4b4333adce38db69aee102b5a45ed0ab5a64cd34e",
+    "godot/scripts/ui_clock.gd": "6c8e5d5967d8eebb32338036ba69021e7ef4bbbb33cd797ab6ed6fa5132baf1d",
+    "godot/scripts/npc.gd": "4aa3c73b120d53d48f6a87647ac79cfcf20dd250df30de26192726fd9cf0c3c5"
+  },
+  "positive": {
+    "execution_file": "scene-positive-final-execution.json",
+    "log": "scene-positive-final.log",
+    "result": "scene-positive-final/pf39_world_time_scene.json",
+    "exit_code": 0,
+    "checks": 39,
+    "failures": [],
+    "success_marker_present": true,
+    "negative": false,
+    "speed_labels": [
+      "1×",
+      "10×",
+      "60×"
+    ],
+    "start_hud_clocks": [
+      "06:00",
+      "06:00",
+      "06:00"
+    ],
+    "hud_clocks": [
+      "06:16",
+      "06:16",
+      "06:16"
+    ],
+    "button_press_counts": [
+      0,
+      1,
+      1
+    ],
+    "command": "XDG_DATA_HOME=/workspace/scratch/ab16ca583daf/pf40-runtime/scene-work/scene-positive-final-user /workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64 --headless --audio-driver Dummy --fixed-fps 60 --path /workspace/scratch/ab16ca583daf/ilha-viva/godot -- --campaign --tempo-mundo --qa-no-images --capture-dir=/workspace/scratch/ab16ca583daf/ilha-viva/qa/m18/pf40/clock/scene-positive-final"
+  },
+  "controlled_negative": {
+    "execution_file": "scene-negative-execution.json",
+    "log": "scene-negative.log",
+    "result": "scene-negative/pf39_world_time_scene.json",
+    "exit_code": 23,
+    "failure_exit_code_source": "vale.gd:_capture usa get_tree().quit(23) quando run retorna false.",
+    "checks": 39,
+    "failures": [
+      "10×: rótulo do botão corresponde à taxa simulada",
+      "60×: rótulo do botão corresponde à taxa simulada"
+    ],
+    "success_marker_present": false,
+    "negative": true,
+    "flag": "--qa-world-time-stale-speed-label",
+    "reproduction": "Atribuicao direta ao speed_index como PF39 original, somente no controle QA; rotulo permanece 1×.",
+    "speed_labels": [
+      "1×",
+      "1×",
+      "1×"
+    ],
+    "active_rates": [
+      1.0,
+      10.0,
+      60.0
+    ],
+    "hud_clocks": [
+      "06:16",
+      "06:16",
+      "06:16"
+    ],
+    "command": "XDG_DATA_HOME=/workspace/scratch/ab16ca583daf/pf40-runtime/scene-work/scene-negative-user /workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64 --headless --audio-driver Dummy --fixed-fps 60 --path /workspace/scratch/ab16ca583daf/ilha-viva/godot -- --campaign --tempo-mundo --qa-no-images --qa-world-time-stale-speed-label --capture-dir=/workspace/scratch/ab16ca583daf/ilha-viva/qa/m18/pf40/clock/scene-negative"
+  },
+  "initial_positive_preserved": {
+    "result": "scene-positive/pf39_world_time_scene.json",
+    "log": "scene-positive.log",
+    "execution": "scene-positive-execution.json",
+    "reason_for_repeat": "vale.gd mudou entre o primeiro positivo e o negativo por trabalho paralelo. Primeiro positivo preservado; esta execucao busca parear os hashes com o negativo."
+  },
+  "simulation_fields_identical_between_positive_and_negative": [
+    "frames",
+    "minute",
+    "start",
+    "end",
+    "walked_px",
+    "max_frame_step_px",
+    "state",
+    "consumed_C",
+    "consumed_N",
+    "fedToday",
+    "reserve_C",
+    "reserve_N",
+    "elapsed_body_minutes",
+    "pending_body_minutes",
+    "max_substeps",
+    "missing_frames",
+    "money",
+    "inventory_feed"
+  ],
+  "preserved_pf39_checks": 30,
+  "added_checks": 9,
+  "expected_rendered_check_count": 42,
+  "preserved_image_filenames": [
+    "pf39_tempo_1x.png",
+    "pf39_tempo_10x.png",
+    "pf39_tempo_60x.png"
+  ],
+  "limit": "Execucoes headless, sem imagem. Verificam callback, strings da UI, mesma simulacao dirigida da ave e rejeicao do controle; nao comprovam pixels, enquadramento, legibilidade, fauna completa ou S23. Capturas renderizadas ficam para CI."
+}

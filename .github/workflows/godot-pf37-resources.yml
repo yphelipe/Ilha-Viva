@@ -1,4 +1,4 @@
-name: Ilha Viva - PF39 tempo do mundo
+name: Ilha Viva - PF40 continuidade e HUD
 
 on:
   push:
@@ -19,12 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Preparar engine e recursos do APK PF38 verificado
+      - name: Preparar engine e recursos do APK PF39 verificado
         id: prepare
         shell: bash
         run: |
-          mkdir -p diagnostic-pf39-tempo/capturas
-          git rev-parse HEAD > diagnostic-pf39-tempo/source-commit.txt
+          mkdir -p diagnostic-pf40/capturas
+          git rev-parse HEAD > diagnostic-pf40/source-commit.txt
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri
           python3 -m pip install pillow
@@ -33,14 +33,16 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
           chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
           echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
-          curl -fL --retry 2 --connect-timeout 20 --max-time 120 -o "$RUNNER_TEMP/pf38-23f6ac57.apk" "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-23f6ac57/Ilha_Viva_M05.apk"
-          echo "2395141f421031c1b0d776facc53659b817afadd0394110c8652b82b9af1640b  $RUNNER_TEMP/pf38-23f6ac57.apk" | sha256sum -c
+          curl -fL --retry 2 --connect-timeout 20 --max-time 120 -o "$RUNNER_TEMP/pf39-5eb1aa10.apk" "https://github.com/yphelipe/Ilha-Viva/releases/download/godot-m05-5eb1aa10/Ilha_Viva_M05.apk"
+          echo "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5  $RUNNER_TEMP/pf39-5eb1aa10.apk" | sha256sum -c
           python3 - <<'PY'
-          import hashlib, json, os, pathlib, zipfile
+          import hashlib, json, os, pathlib, re, subprocess, zipfile
           counts = {"data": 0, "imported": 0, "metadata": 0}
-          source_files = [pathlib.Path("godot/project.godot"), *sorted(pathlib.Path("godot/scripts").rglob("*.gd"))]
+          tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "godot"]).decode().split("\0")
+          source_files = [pathlib.Path(name) for name in tracked if name and pathlib.Path(name).is_file()]
           source_hashes = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in source_files}
-          with zipfile.ZipFile(pathlib.Path(os.environ["RUNNER_TEMP"]) / "pf38-23f6ac57.apk") as apk:
+          preserved_metadata = 0
+          with zipfile.ZipFile(pathlib.Path(os.environ["RUNNER_TEMP"]) / "pf39-5eb1aa10.apk") as apk:
               for info in apk.infolist():
                   if info.is_dir() or not info.filename.startswith("assets/"):
                       continue
@@ -54,26 +56,41 @@ jobs:
                   if kind is None:
                       continue
                   target = pathlib.Path("godot") / path
+                  payload = apk.read(info)
+                  if str(target) in source_hashes:
+                      assert kind == "metadata", "APK extraction would replace a tracked resource: " + str(target)
+                      # The APK omits importer settings and can carry generated UIDs.
+                      # Preserve source metadata, but require the same imported target.
+                      source_text = target.read_text()
+                      apk_text = payload.decode()
+                      for key in ("importer", "type", "path", "metadata"):
+                          pattern = rf"^{key}=(\{{.*?\}}|[^\n]*)"
+                          source_value = re.search(pattern, source_text, re.M | re.S)
+                          apk_value = re.search(pattern, apk_text, re.M | re.S)
+                          assert (source_value is None and apk_value is None) or (source_value and apk_value and source_value[1] == apk_value[1]), (target, key)
+                      preserved_metadata += 1
+                      counts[kind] += 1
+                      continue
                   target.parent.mkdir(parents=True, exist_ok=True)
-                  target.write_bytes(apk.read(info))
+                  target.write_bytes(payload)
                   counts[kind] += 1
           assert all(counts.values()), "APK missing required data/imports/metadata"
           assert all(hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() == digest for path, digest in source_hashes.items()), "APK extraction altered checkout code"
-          summary = {"fixture_source": "23f6ac57ce21e0bf226f593da559d982e5050186", "fixture_apk_sha256": "2395141f421031c1b0d776facc53659b817afadd0394110c8652b82b9af1640b", "counts": counts, "checkout_sources_sha256": source_hashes}
-          pathlib.Path("diagnostic-pf39-tempo/imports-and-source.json").write_text(json.dumps(summary, indent=2) + "\n")
+          summary = {"fixture_source": "5eb1aa10b9c754f100b9fd070be6a03b3e9f4467", "fixture_apk_sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5", "counts": counts, "preserved_tracked_metadata": preserved_metadata, "checkout_sources_sha256": source_hashes}
+          pathlib.Path("diagnostic-pf40/imports-and-source.json").write_text(json.dumps(summary, indent=2) + "\n")
           print(json.dumps(counts))
           PY
-          cat > "$RUNNER_TEMP/run-pf39-tempo.sh" <<'SH'
+          cat > "$RUNNER_TEMP/run-pf40.sh" <<'SH'
           #!/usr/bin/env bash
           set -uo pipefail
           variant="$1"
           marker="$2"
           shift 2
-          log="diagnostic-pf39-tempo/$variant.log"
-          mkdir -p "$RUNNER_TEMP/pf39-tempo-user-$variant"
-          XDG_DATA_HOME="$RUNNER_TEMP/pf39-tempo-user-$variant" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 "$@" > "$log" 2>&1
+          log="diagnostic-pf40/$variant.log"
+          mkdir -p "$RUNNER_TEMP/pf40-user-$variant"
+          XDG_DATA_HOME="$RUNNER_TEMP/pf40-user-$variant" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 "$@" > "$log" 2>&1
           engine_status=$?
-          printf '%s\n' "$engine_status" > "diagnostic-pf39-tempo/$variant.exit"
+          printf '%s\n' "$engine_status" > "diagnostic-pf40/$variant.exit"
           python3 - "$log" "$engine_status" "$marker" <<'PY'
           import json, pathlib, re, sys
           log_path = pathlib.Path(sys.argv[1])
@@ -82,7 +99,7 @@ jobs:
           marker = any(line == expected or line.startswith(expected + " ") for line in lines)
           errors = re.compile(r"SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:|No loader found|Failed loading resource|Error loading resource|Error opening file|Resource file not found|Texture ausente|Parse JSON failed", re.I)
           invalid = [line for line in lines if errors.search(line)]
-          interesting = re.compile(r"ERROR|WARNING|PF3[6789]_|Godot Engine|OpenGL API|init_output_device|All audio drivers", re.I)
+          interesting = re.compile(r"ERROR|WARNING|PF(3[6789]|40)_|Godot Engine|OpenGL API|init_output_device|All audio drivers", re.I)
           for line in lines:
               if interesting.search(line) or errors.search(line):
                   print(line)
@@ -101,87 +118,112 @@ jobs:
       - name: Icones de animais nas linhas reais
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" animal-icons PF37_ANIMAL_ICONS_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/animal_icon_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" animal-icons PF37_ANIMAL_ICONS_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/animal_icon_tests.gd
 
       - name: Foco modal e controles do mundo
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" modal-ui PF37_MODAL_UI_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/modal_ui_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" modal-ui PF37_MODAL_UI_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/modal_ui_tests.gd
 
       - name: Sono pela cena real
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" sleep-scene PF37_SLEEP_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/sleep_scene_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" sleep-scene PF37_SLEEP_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/sleep_scene_tests.gd
 
       - name: Primeiro dia e ciclo rural
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" first-day PF37_FIRST_DAY_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/first_day_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" first-day PF37_FIRST_DAY_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/first_day_tests.gd
 
       - name: HUD com alertas, cocho e horta
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" hud-layout PF38_HUD_LAYOUT_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/hud_layout_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" hud-layout PF38_HUD_LAYOUT_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/hud_layout_tests.gd
 
       - name: Rota fisica dos animais
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" animal-route PF38_ANIMAL_ROUTE_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/animal_route_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" animal-route PF38_ANIMAL_ROUTE_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/animal_route_tests.gd
 
       - name: Consumo e continuidade do manejo
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" husbandry-models PF38_HUSBANDRY_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/husbandry_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" husbandry-models PF38_HUSBANDRY_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/husbandry_tests.gd
 
       - name: Tempo fisico dos animais em 1x, 10x e 60x
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" world-time PF39_WORLD_TIME_OK "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/world_time_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" world-time PF39_WORLD_TIME_OK "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/world_time_tests.gd
 
       - name: Tempo de moradores e visitantes
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" npc-time PF39_NPC_TIME_OK "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/npc_time_tests.gd
+        run: bash "$RUNNER_TEMP/run-pf40.sh" npc-time PF39_NPC_TIME_OK "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/npc_time_tests.gd
+
+      - name: Relogio do HUD e rotulos de velocidade
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf40.sh" clock-hud PF40_CLOCK_HUD_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/clock_hud_tests.gd
+
+      - name: Retomada dos moradores pelo carregamento real
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf40.sh" resident-load PF40_RESIDENT_LOAD_OK "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/resident_load_tests.gd
+
+      - name: Reprovacao e limpeza do gate de oclusao
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf40.sh" occlusion-gate PF40_OCCLUSION_GATE_OK "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/occlusion_gate_tests.gd -- --output-dir="$GITHUB_WORKSPACE/diagnostic-pf40/occlusion-gate"
 
       - name: Captura real de pedidos em 640x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" pedidos-640x360 PF36_CAPTURE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 -- --campaign --pedidos --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/pedidos-640x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" pedidos-640x360 PF36_CAPTURE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 -- --campaign --pedidos --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/pedidos-640x360"
 
       - name: Captura real de pedidos em 780x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" pedidos-780x360 PF36_CAPTURE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 -- --campaign --pedidos --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/pedidos-780x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" pedidos-780x360 PF36_CAPTURE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 -- --campaign --pedidos --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/pedidos-780x360"
 
       - name: Primeiro dia, modal e sono em 640x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" primeiro-dia-640x360 PF37_FIRST_DAY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 -- --campaign --primeiro-dia --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/primeiro-dia-640x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" primeiro-dia-640x360 PF37_FIRST_DAY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 -- --campaign --primeiro-dia --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/primeiro-dia-640x360"
 
       - name: Primeiro dia, modal e sono em 780x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" primeiro-dia-780x360 PF37_FIRST_DAY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 -- --campaign --primeiro-dia --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/primeiro-dia-780x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" primeiro-dia-780x360 PF37_FIRST_DAY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 -- --campaign --primeiro-dia --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/primeiro-dia-780x360"
 
       - name: Manejo real da galinha em 640x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" manejo-640x360 PF38_HUSBANDRY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 --fixed-fps 60 -- --campaign --manejo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/manejo-640x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" manejo-640x360 PF38_HUSBANDRY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 --fixed-fps 60 -- --campaign --manejo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/manejo-640x360"
 
       - name: Manejo real da galinha em 780x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" manejo-780x360 PF38_HUSBANDRY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 --fixed-fps 60 -- --campaign --manejo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/manejo-780x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" manejo-780x360 PF38_HUSBANDRY_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 --fixed-fps 60 -- --campaign --manejo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/manejo-780x360"
 
       - name: Tempo do mundo na cena real em 640x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" tempo-mundo-640x360 PF39_WORLD_TIME_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 --fixed-fps 60 -- --campaign --tempo-mundo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/tempo-mundo-640x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" tempo-mundo-640x360 PF39_WORLD_TIME_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 --fixed-fps 60 -- --campaign --tempo-mundo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/tempo-mundo-640x360"
 
       - name: Tempo do mundo na cena real em 780x360
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf39-tempo.sh" tempo-mundo-780x360 PF39_WORLD_TIME_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 --fixed-fps 60 -- --campaign --tempo-mundo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf39-tempo/capturas/tempo-mundo-780x360"
+        run: bash "$RUNNER_TEMP/run-pf40.sh" tempo-mundo-780x360 PF39_WORLD_TIME_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 --fixed-fps 60 -- --campaign --tempo-mundo --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/tempo-mundo-780x360"
+
+      - name: Moradores apos carregar em 640x360
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf40.sh" resident-load-640x360 PF40_RESIDENT_LOAD_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 640x360 --fixed-fps 60 -- --campaign --resident-load --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/resident-load-640x360"
+
+      - name: Moradores apos carregar em 780x360
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: bash "$RUNNER_TEMP/run-pf40.sh" resident-load-780x360 PF40_RESIDENT_LOAD_SCENE_OK xvfb-run -a "$GODOT" --verbose --audio-driver Dummy --path godot --rendering-method gl_compatibility --resolution 780x360 --fixed-fps 60 -- --campaign --resident-load --capture-dir="$GITHUB_WORKSPACE/diagnostic-pf40/capturas/resident-load-780x360"
 
       - name: Conferir arquivos das capturas
         if: always() && steps.prepare.outcome == 'success'
@@ -191,14 +233,15 @@ jobs:
           import hashlib, json
           from pathlib import Path
           from PIL import Image
-          root = Path("diagnostic-pf39-tempo")
+          root = Path("diagnostic-pf40")
           records = []
           first_day_names = {"pf37_01_primeira_manha.png", "pf37_02_plantio_rega.png", "pf37_03_reforma_pronta.png", "pf37_04_pedidos_reais.png", "pf37_05_primeira_entrega.png", "pf37_06_manejo_cocho.png", "pf37_07_save_recarregado.png"}
           husbandry_names = {"pf38_01_manha_cocho.png", "pf38_02_alimentacao.png", "pf38_03_porta_fechada.png", "pf38_04_abrigo_noite.png", "pf38_05_save_abrigo.png", "pf38_06_cocho_apos_sono.png"}
           husbandry_phases = ["cocho_observado", "retomada_apos_ameaca", "porta_fechada", "entrada_abrigo"]
           world_time_names = {"pf39_tempo_1x.png", "pf39_tempo_10x.png", "pf39_tempo_60x.png"}
+          resident_names = {"pf40_01_carga_trabalho.png", "pf40_02_carga_rota_anterior.png", "pf40_03_carga_rota_futura.png"}
           for width in (640, 780):
-              for scenario in ("pedidos", "primeiro-dia", "manejo", "tempo-mundo"):
+              for scenario in ("pedidos", "primeiro-dia", "manejo", "tempo-mundo", "resident-load"):
                   folder = root / "capturas" / f"{scenario}-{width}x360"
                   files = sorted(folder.glob("*.png"))
                   if scenario == "pedidos":
@@ -220,11 +263,12 @@ jobs:
                       assert summary["lod_routes"] and all(route["physical_clear"] is True for route in summary["lod_routes"]), summary["lod_routes"]
                       for key in ("landResidualC", "landResidualN", "faunaResidualC", "faunaResidualN"):
                           assert abs(summary["balance"][key]) < 1e-6, (key, summary["balance"])
-                  else:
+                  elif scenario == "tempo-mundo":
                       assert {path.name for path in files} == world_time_names, (folder, files)
                       assert not list((folder / "setup").rglob("*.png")), "Setup must not repeat first-day captures"
                       summary = json.loads((folder / "pf39_world_time_scene.json").read_text())
                       assert summary["rendered"] is True and summary["failures"] == [], summary
+                      assert summary["checks"] == 42 and summary["negative"] is False, summary
                       assert len(summary["images"]) == 3 and set(summary["images"]) == world_time_names, summary
                       assert len(summary["cases"]) == 3 and [case["rate"] for case in summary["cases"]] == [1.0, 10.0, 60.0], summary
                       for key in ("hero_camera_staged", "other_fauna_paused", "save_checkpoint_clones"):
@@ -234,22 +278,36 @@ jobs:
                       assert abs(summary["physics_step_seconds"] - 1.0 / 60.0) < 1e-10, summary
                       assert summary["game_minutes_per_case"] == 16.0, summary
                       for case in summary["cases"]:
+                          assert case["speed_label"] == f'{int(case["rate"])}×' and case["hud_clock"] == "06:16", case
                           assert abs(case["minute"] - summary["checkpoint_minute"] - 16.0) < 1e-7, case
                           assert abs(case["elapsed_body_minutes"] - 16.0) < 1e-7 and case["missing_frames"] == 0, case
                           assert case["state"] == "eat" and case["walked_px"] > 10.0 and case["consumed_C"] > 0.0003, case
+                  else:
+                      assert {path.name for path in files} == resident_names, (folder, files)
+                      summary = json.loads((folder / "pf40_resident_load_scene.json").read_text())
+                      assert summary["rendered"] is True and summary["negative"] is False and summary["failures"] == [], summary
+                      assert summary["checks"] == 59 and set(summary["images"]) == resident_names, summary
+                      assert summary["clock_step_minutes"] == 2.0 and len(summary["cases"]) == 3, summary
+                      for key in ("real_menu_signals", "hero_camera_staged", "other_fauna_paused"):
+                          assert summary[key] is True, (key, summary)
+                      for key in ("resident_positions_forced", "resident_routes_forced", "resident_activities_forced"):
+                          assert summary[key] is False, (key, summary)
+                      for index, case in enumerate(summary["cases"]):
+                          assert abs(case["after_load"]["clock"] - case["loaded_abs_minute"]) < 1e-7, case
+                          assert (case["before_load"]["clock"] > case["loaded_abs_minute"]) if index < 2 else (case["before_load"]["clock"] < case["loaded_abs_minute"]), case
                   for path in files:
                       with Image.open(path) as im:
                           assert im.size == (width, 360) and len(im.getcolors(maxcolors=10000000)) > 30, (path, im.size)
                       records.append({"file": str(path.relative_to(root)), "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
           (root / "captures.json").write_text(json.dumps(records, indent=2) + "\n")
-          print("PF39_CAPTURE_FILES_OK", len(records))
+          print("PF40_CAPTURE_FILES_OK", len(records))
           PY
 
       - name: Arquivar recursos, logs e capturas
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Ilha-Viva-PF39-tempo
-          path: diagnostic-pf39-tempo/
+          name: Ilha-Viva-PF40-continuidade
+          path: diagnostic-pf40/
           if-no-files-found: warn
           retention-days: 14

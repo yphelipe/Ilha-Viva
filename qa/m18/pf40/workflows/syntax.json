@@ -1,0 +1,19 @@
+{
+  "kind": "static_only",
+  "records": [
+    {
+      "file": ".github/workflows/godot-native.yml",
+      "sha256": "2bf78b0fa482890e56b7affb3a6fc8ff3704f349349ba88e155c10f0dc5ef210",
+      "bash_scripts": 10,
+      "python_blocks": 2,
+      "failures": []
+    },
+    {
+      "file": ".github/workflows/godot-pf37-resources.yml",
+      "sha256": "0eaed94e583b350d59b00bd7bfa1734b3aab2491c1eb806492a6fc707b190324",
+      "bash_scripts": 24,
+      "python_blocks": 3,
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+	"animal_id": 111,
+	"cases": [
+		{
+			"consumed_C": 0.00197666666667962,
+			"consumed_N": 0.00012550264550288,
+			"elapsed_body_minutes": 16.0000000000004,
+			"end": [
+				1265.00317382812,
+				349.249206542969
+			],
+			"fedToday": 0.00197666666666665,
+			"frames": 960,
+			"hud_clock": "06:16",
+			"hud_text": "Vale do Amieiro • 12 abr, ano 1\nPrimavera • 06:16 • 6 °C • chuva 5 mm\nAmanhã: seco, 13 °C",
+			"inventory_feed": 9.0,
+			"max_frame_step_px": 0.120155900716782,
+			"max_substeps": 1,
+			"minute": 375.999999999985,
+			"missing_frames": 0,
+			"money": 463,
+			"pending_body_minutes": 0.0,
+			"rate": 1.0,
+			"reserve_C": 0.0567232263792564,
+			"reserve_N": 0.0151004021164023,
+			"runtime_ms": 681.452,
+			"speed_label": "1×",
+			"speed_selection": {
+				"active_rate": 1.0,
+				"maximum_presses": 3,
+				"method": "qa_negative_direct_speed_index",
+				"presses": 0
+			},
+			"start": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"start_hud_clock": "06:00",
+			"state": "eat",
+			"walked_px": 44.0510342121124
+		},
+		{
+			"consumed_C": 0.00197666666667962,
+			"consumed_N": 0.00012550264550288,
+			"elapsed_body_minutes": 16.0000000000004,
+			"end": [
+				1265.00317382812,
+				349.249206542969
+			],
+			"fedToday": 0.00197666666666665,
+			"frames": 96,
+			"hud_clock": "06:16",
+			"hud_text": "Vale do Amieiro • 12 abr, ano 1\nPrimavera • 06:16 • 6 °C • chuva 5 mm\nAmanhã: seco, 13 °C",
+			"inventory_feed": 9.0,
+			"max_frame_step_px": 1.20155906677246,
+			"max_substeps": 10,
+			"minute": 376.000000000002,
+			"missing_frames": 0,
+			"money": 463,
+			"pending_body_minutes": 0.0,
+			"rate": 10.0,
+			"reserve_C": 0.0567232221922661,
+			"reserve_N": 0.0151004021164023,
+			"runtime_ms": 86.372,
+			"speed_label": "1×",
+			"speed_selection": {
+				"active_rate": 10.0,
+				"maximum_presses": 3,
+				"method": "qa_negative_direct_speed_index",
+				"presses": 0
+			},
+			"start": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"start_hud_clock": "06:00",
+			"state": "eat",
+			"walked_px": 44.0510342121124
+		},
+		{
+			"consumed_C": 0.00197666666667962,
+			"consumed_N": 0.00012550264550288,
+			"elapsed_body_minutes": 16.0000000000004,
+			"end": [
+				1265.00317382812,
+				349.249206542969
+			],
+			"fedToday": 0.00197666666666665,
+			"frames": 16,
+			"hud_clock": "06:16",
+			"hud_text": "Vale do Amieiro • 12 abr, ano 1\nPrimavera • 06:16 • 6 °C • chuva 5 mm\nAmanhã: seco, 13 °C",
+			"inventory_feed": 9.0,
+			"max_frame_step_px": 7.20935392379761,
+			"max_substeps": 60,
+			"minute": 376.0,
+			"missing_frames": 0,
+			"money": 463,
+			"pending_body_minutes": 0.0,
+			"rate": 60.0,
+			"reserve_C": 0.0567231989467222,
+			"reserve_N": 0.0151004021164023,
+			"runtime_ms": 41.773,
+			"speed_label": "1×",
+			"speed_selection": {
+				"active_rate": 60.0,
+				"maximum_presses": 3,
+				"method": "qa_negative_direct_speed_index",
+				"presses": 0
+			},
+			"start": [
+				1228.04040527344,
+				325.430541992188
+			],
+			"start_hud_clock": "06:00",
+			"state": "eat",
+			"walked_px": 44.0510342121124
+		}
+	],
+	"checkpoint_minute": 360.0,
+	"checks": 39,
+	"expected_hud_clock": "06:16",
+	"failures": [
+		"10×: rótulo do botão corresponde à taxa simulada",
+		"60×: rótulo do botão corresponde à taxa simulada"
+	],
+	"game_minutes_per_case": 16.0,
+	"hen_position_forced": false,
+	"hen_target_forced": false,
+	"hero_camera_staged": true,
+	"images": [],
+	"limit": "Comparação dirigida da mesma campanha em Linux, com outras espécies pausadas; não comprova paridade total de predadores/LOD, aprovação artística ou aparelho físico.",
+	"negative": true,
+	"negative_control_flag": "--qa-world-time-stale-speed-label",
+	"other_fauna_paused": true,
+	"physics_step_seconds": 0.0166666666666667,
+	"rendered": false,
+	"resources_granted": false,
+	"save_checkpoint_clones": true
+}

@@ -190,9 +190,35 @@ func drive(travel: float,ndir: String) -> void:
 	else:
 		_frame("idle",0)
 
-func snap() -> void:
+func snap(restore_runtime: bool=false) -> void:
 	pending_minutes=0.0
 	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
-	visual_pos=r.pos
-	position=r.pos.round()
+	visual_pos=_alvo_visual(r) if restore_runtime else r.pos
+	position=visual_pos.round()
 	visible=r.on_map
+	if not restore_runtime:
+		return
+	# A save has model position/activity, not the previous session's animation.
+	phase=0.0
+	work_t=0.0
+	stop_timer=0.0
+	dir="down"
+	moving=not r.path.is_empty()
+	if moving:
+		for waypoint in r.path:
+			var toward: Vector2=waypoint-r.pos
+			if toward.length_squared()<0.01:
+				continue
+			if absf(toward.x)>absf(toward.y)*1.15:
+				dir="right" if toward.x>0.0 else "left"
+			elif absf(toward.y)>absf(toward.x)*1.15:
+				dir="down" if toward.y>0.0 else "up"
+			break
+		_frame("walk",0)
+	elif (str(r.act)=="trabalhar" or r.has("servico")) and body.atlas.has("work") and not body.atlas.work.is_empty():
+		if not body.atlas.work.has(dir):
+			dir=str(body.atlas.work.keys()[0])
+		_frame("work",0)
+	else:
+		_frame("idle",0)
+	name_label.visible=visible and vale.hero!=null and vale.hero.position.distance_to(position)<75.0

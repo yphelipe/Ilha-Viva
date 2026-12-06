@@ -1,0 +1,4 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+M18_OCLUSAO_TOTAL defeitos=0
+PF40_OCCLUSION_BASELINE {"accepted":true,"after":{"animal_paused":true,"hero_physics":true,"minute":660.0},"before":{"animal_paused":false,"hero_physics":false,"minute":223.5},"defects":0.0,"failures":2,"points":0,"rendered":false,"scope":"actual QA run with no building points; no image acquisition reached","source":"e02a72f8ca214b8e29f44cdf82debae0d1521849"}

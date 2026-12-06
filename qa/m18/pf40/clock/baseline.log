@@ -1,0 +1,39 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: PF40_CLOCK_HUD: 640: 59.999999999985000 apresenta 01:00, recebido 00:59
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/tests/clock_hud_tests.gd:20)
+       [1] _sample (res://scripts/tests/clock_hud_tests.gd:31)
+       [2] _run (res://scripts/tests/clock_hud_tests.gd:61)
+ERROR: PF40_CLOCK_HUD: 640: 375.999999999984993 apresenta 06:16, recebido 06:15
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/tests/clock_hud_tests.gd:20)
+       [1] _sample (res://scripts/tests/clock_hud_tests.gd:31)
+       [2] _run (res://scripts/tests/clock_hud_tests.gd:61)
+ERROR: PF40_CLOCK_HUD: 640: 419.999999999984993 apresenta 07:00, recebido 06:59
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/tests/clock_hud_tests.gd:20)
+       [1] _sample (res://scripts/tests/clock_hud_tests.gd:31)
+       [2] _run (res://scripts/tests/clock_hud_tests.gd:61)
+ERROR: PF40_CLOCK_HUD: 780: 59.999999999985000 apresenta 01:00, recebido 00:59
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/tests/clock_hud_tests.gd:20)
+       [1] _sample (res://scripts/tests/clock_hud_tests.gd:31)
+       [2] _run (res://scripts/tests/clock_hud_tests.gd:61)
+ERROR: PF40_CLOCK_HUD: 780: 375.999999999984993 apresenta 06:16, recebido 06:15
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/tests/clock_hud_tests.gd:20)
+       [1] _sample (res://scripts/tests/clock_hud_tests.gd:31)
+       [2] _run (res://scripts/tests/clock_hud_tests.gd:61)
+ERROR: PF40_CLOCK_HUD: 780: 419.999999999984993 apresenta 07:00, recebido 06:59
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://scripts/tests/clock_hud_tests.gd:20)
+       [1] _sample (res://scripts/tests/clock_hud_tests.gd:31)
+       [2] _run (res://scripts/tests/clock_hud_tests.gd:61)
+PF40_CLOCK_HUD_RESULT {"checks":86,"failures":["640: 59.999999999985000 apresenta 01:00, recebido 00:59","640: 375.999999999984993 apresenta 06:16, recebido 06:15","640: 419.999999999984993 apresenta 07:00, recebido 06:59","780: 59.999999999985000 apresenta 01:00, recebido 00:59","780: 375.999999999984993 apresenta 06:16, recebido 06:15","780: 419.999999999984993 apresenta 07:00, recebido 06:59"],"rendered":false,"samples":[{"expected":"00:00","minute":0.0,"shown":"00:00","width":640},{"expected":"00:00","minute":0.5,"shown":"00:00","width":640},{"expected":"00:59","minute":59.9999,"shown":"00:59","width":640},{"expected":"01:00","minute":59.999999999985,"shown":"00:59","width":640},{"expected":"01:00","minute":60.0,"shown":"01:00","width":640},{"expected":"06:15","minute":375.0,"shown":"06:15","width":640},{"expected":"06:15","minute":375.5,"shown":"06:15","width":640},{"expected":"06:15","minute":375.9999,"shown":"06:15","width":640},{"expected":"06:16","minute":375.999999999985,"shown":"06:15","width":640},{"expected":"06:16","minute":376.0,"shown":"06:16","width":640},{"expected":"06:16","minute":376.000000000002,"shown":"06:16","width":640},{"expected":"07:00","minute":419.999999999985,"shown":"06:59","width":640},{"expected":"23:59","minute":1439.99999999998,"shown":"23:59","width":640},{"expected":"00:00","minute":0.0,"shown":"00:00","width":780},{"expected":"00:00","minute":0.5,"shown":"00:00","width":780},{"expected":"00:59","minute":59.9999,"shown":"00:59","width":780},{"expected":"01:00","minute":59.999999999985,"shown":"00:59","width":780},{"expected":"01:00","minute":60.0,"shown":"01:00","width":780},{"expected":"06:15","minute":375.0,"shown":"06:15","width":780},{"expected":"06:15","minute":375.5,"shown":"06:15","width":780},{"expected":"06:15","minute":375.9999,"shown":"06:15","width":780},{"expected":"06:16","minute":375.999999999985,"shown":"06:15","width":780},{"expected":"06:16","minute":376.0,"shown":"06:16","width":780},{"expected":"06:16","minute":376.000000000002,"shown":"06:16","width":780},{"expected":"07:00","minute":419.999999999985,"shown":"06:59","width":780},{"expected":"23:59","minute":1439.99999999998,"shown":"23:59","width":780}]}

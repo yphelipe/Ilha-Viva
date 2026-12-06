@@ -1,0 +1,13 @@
+{
+  "kind": "read_only_compatibility_check",
+  "apk_sha256": "cea1db8dfe788d89296f51717044e30b6a9c4faa65606d7cb9e8c5b5bd7fbbd5",
+  "tracked_metadata_checked": 3491,
+  "fields": [
+    "importer",
+    "type",
+    "path",
+    "metadata"
+  ],
+  "ignored_uid_differences": "source UIDs preserved",
+  "failures": []
+}

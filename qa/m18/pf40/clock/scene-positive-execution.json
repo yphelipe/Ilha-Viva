@@ -1,0 +1,39 @@
+{
+  "case": "scene-positive",
+  "command": "XDG_DATA_HOME=/workspace/scratch/ab16ca583daf/pf40-runtime/scene-work/scene-positive-user /workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64 --headless --audio-driver Dummy --fixed-fps 60 --path /workspace/scratch/ab16ca583daf/ilha-viva/godot -- --campaign --tempo-mundo --qa-no-images --capture-dir=/workspace/scratch/ab16ca583daf/ilha-viva/qa/m18/pf40/clock/scene-positive",
+  "args": [
+    "/workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "/workspace/scratch/ab16ca583daf/ilha-viva/godot",
+    "--",
+    "--campaign",
+    "--tempo-mundo",
+    "--qa-no-images",
+    "--capture-dir=/workspace/scratch/ab16ca583daf/ilha-viva/qa/m18/pf40/clock/scene-positive"
+  ],
+  "cwd": "/workspace/scratch/ab16ca583daf/ilha-viva",
+  "started_utc": "2026-12-06T17:33:42.502428+00:00",
+  "duration_seconds": 7.735,
+  "exit_code": 0,
+  "godot_version": "4.6.3.stable.official.7d41c59c4",
+  "source_sha256_before": {
+    "godot/scripts/qa_world_time.gd": "da7d1e5e3096fdde29557befdefc6145b3eeb27a73e0d792a29bf6d6b386a23b",
+    "godot/scripts/vale.gd": "d9689292dbd838b7693c940ab28fcd8e841c57dd46f524ee56634e227e6f62c8",
+    "godot/scripts/ui_clock.gd": "6c8e5d5967d8eebb32338036ba69021e7ef4bbbb33cd797ab6ed6fa5132baf1d",
+    "godot/scripts/npc.gd": "4aa3c73b120d53d48f6a87647ac79cfcf20dd250df30de26192726fd9cf0c3c5"
+  },
+  "source_sha256_after": {
+    "godot/scripts/qa_world_time.gd": "da7d1e5e3096fdde29557befdefc6145b3eeb27a73e0d792a29bf6d6b386a23b",
+    "godot/scripts/vale.gd": "d9689292dbd838b7693c940ab28fcd8e841c57dd46f524ee56634e227e6f62c8",
+    "godot/scripts/ui_clock.gd": "6c8e5d5967d8eebb32338036ba69021e7ef4bbbb33cd797ab6ed6fa5132baf1d",
+    "godot/scripts/npc.gd": "4aa3c73b120d53d48f6a87647ac79cfcf20dd250df30de26192726fd9cf0c3c5"
+  },
+  "negative": false,
+  "rendered": false,
+  "limit": "Headless: valida callbacks reais, textos de UI e simulacao. Nao valida pixels, enquadramento, legibilidade ou aparelho fisico."
+}

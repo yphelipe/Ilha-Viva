@@ -10,6 +10,8 @@ const Save=preload("res://scripts/sim/save_store.gd")
 const WorldTests=preload("res://scripts/tests/world_tests.gd")
 const STEP: float=1.0/60.0
 const DURATION: float=16.0
+const EXPECTED_CLOCK: String="06:16"
+const STALE_SPEED_FLAG: String="--qa-world-time-stale-speed-label"
 
 static func _point(p: Vector2) -> Array:
 	return [p.x,p.y]
@@ -20,6 +22,27 @@ static func _check(stats: Dictionary,ok: bool,label: String) -> bool:
 		stats.failures.append(label)
 		push_error("PF39_WORLD_TIME_SCENE: "+label)
 	return ok
+
+static func _select_rate(world: Node2D,rate: float,stats: Dictionary) -> Dictionary:
+	var selection: Dictionary={"method":"speed_button.pressed","presses":0,"maximum_presses":world.SPEEDS.size()}
+	if stats.negative:
+		# QA-only reproduction of PF39.V1: the rate changes but the button stays stale.
+		world.speed_index=world.SPEEDS.find(rate)
+		selection.method="qa_negative_direct_speed_index"
+	else:
+		for _attempt in range(world.SPEEDS.size()):
+			if world.time_scale()==rate:
+				break
+			world.speed_button.pressed.emit()
+			selection.presses+=1
+	selection.active_rate=world.time_scale()
+	_check(stats,world.time_scale()==rate,"%.0f×: taxa solicitada selecionada" % rate)
+	return selection
+
+static func _clock_from_hud(text: String) -> String:
+	var pattern: RegEx=RegEx.create_from_string("\\b[0-9]{2}:[0-9]{2}\\b")
+	var matched: RegExMatch=pattern.search(text)
+	return matched.get_string() if matched!=null else ""
 
 static func _shot(world: Node2D,folder: String,rate: int,stats: Dictionary) -> void:
 	Capture._pause(world,true)
@@ -35,7 +58,8 @@ static func _shot(world: Node2D,folder: String,rate: int,stats: Dictionary) -> v
 
 static func run(world: Node2D,folder: String) -> bool:
 	DirAccess.make_dir_recursive_absolute(folder)
-	var stats: Dictionary={"checks":0,"failures":[],"images":[],"rendered":not "--qa-no-images" in OS.get_cmdline_user_args(),"hero_camera_staged":true,"other_fauna_paused":true,"hen_position_forced":false,"hen_target_forced":false,"resources_granted":false,"save_checkpoint_clones":true,"physics_step_seconds":STEP,"game_minutes_per_case":DURATION,"cases":[]}
+	var negative: bool=STALE_SPEED_FLAG in OS.get_cmdline_user_args()
+	var stats: Dictionary={"checks":0,"failures":[],"images":[],"rendered":not "--qa-no-images" in OS.get_cmdline_user_args(),"negative":negative,"negative_control_flag":STALE_SPEED_FLAG if negative else "","hero_camera_staged":true,"other_fauna_paused":true,"hen_position_forced":false,"hen_target_forced":false,"resources_granted":false,"save_checkpoint_clones":true,"physics_step_seconds":STEP,"game_minutes_per_case":DURATION,"expected_hud_clock":EXPECTED_CLOCK,"cases":[]}
 	if not _check(stats,await FirstDay.run(world,folder+"/setup",false),"preparo pelo primeiro dia real, compras, reforma e sono"):
 		return false
 	world.menu.toggle(false)
@@ -53,7 +77,6 @@ static func run(world: Node2D,folder: String) -> bool:
 		return false
 	stats.animal_id=id
 	stats.checkpoint_minute=checkpoint.minute
-	var index: int=0
 	for rate in [1.0,10.0,60.0]:
 		world.sim.setup(checkpoint.duplicate(true))
 		world.sim.observed=true
@@ -62,7 +85,9 @@ static func run(world: Node2D,folder: String) -> bool:
 		world.camps.refresh()
 		world._sync_fauna()
 		Capture._pause(world,true)
-		world.speed_index=index
+		var selection: Dictionary=_select_rate(world,rate,stats)
+		world._update_hud()
+		var start_clock: String=_clock_from_hud(world.status.text)
 		Capture._place(world,Vector2(1460,480))
 		world.hero.set_physics_process(false)
 		await world.get_tree().physics_frame
@@ -86,9 +111,12 @@ static func run(world: Node2D,folder: String) -> bool:
 			maximum_frame_step=maxf(maximum_frame_step,last_position.distance_to(hen.position))
 			last_position=hen.position
 		hen.paused=true
+		world._update_hud()
 		var a: Dictionary=world.fauna_individual(id)
-		var result: Dictionary={"rate":rate,"frames":total_frames,"minute":world.sim.state.minute,"start":_point(origin),"end":_point(hen.position),"walked_px":hen.distance_total-walked_before,"max_frame_step_px":maximum_frame_step,"state":hen.state,"consumed_C":float(before.C)-float(c.trough.C),"consumed_N":float(before.N)-float(c.trough.N),"fedToday":a.fedToday,"reserve_C":a.reserve.C,"reserve_N":a.reserve.N,"runtime_ms":(Time.get_ticks_usec()-start_us)/1000.0,"elapsed_body_minutes":hen.elapsed_minutes,"pending_body_minutes":hen.pending_minutes,"max_substeps":hen.max_substeps,"missing_frames":hen.missing_frames,"money":c.money,"inventory_feed":Campaign.qty(c,"racao")}
+		var result: Dictionary={"rate":rate,"frames":total_frames,"minute":world.sim.state.minute,"start":_point(origin),"end":_point(hen.position),"walked_px":hen.distance_total-walked_before,"max_frame_step_px":maximum_frame_step,"state":hen.state,"consumed_C":float(before.C)-float(c.trough.C),"consumed_N":float(before.N)-float(c.trough.N),"fedToday":a.fedToday,"reserve_C":a.reserve.C,"reserve_N":a.reserve.N,"runtime_ms":(Time.get_ticks_usec()-start_us)/1000.0,"elapsed_body_minutes":hen.elapsed_minutes,"pending_body_minutes":hen.pending_minutes,"max_substeps":hen.max_substeps,"missing_frames":hen.missing_frames,"money":c.money,"inventory_feed":Campaign.qty(c,"racao"),"speed_selection":selection,"speed_label":world.speed_button.text,"start_hud_clock":start_clock,"hud_clock":_clock_from_hud(world.status.text),"hud_text":world.status.text}
 		stats.cases.append(result)
+		_check(stats,str(result.speed_label)=="%d×" % int(rate),"%.0f×: rótulo do botão corresponde à taxa simulada" % rate)
+		_check(stats,str(result.hud_clock)==EXPECTED_CLOCK,"%.0f×: relógio exibido no HUD termina em %s" % [rate,EXPECTED_CLOCK])
 		_check(stats,Care.can_feed(world.sim.state.farm,a) and hen.state=="eat" and float(result.consumed_C)>0.0003,"%.0f×: ave percorre o caminho e come no cocho real" % rate)
 		_check(stats,float(result.walked_px)>10.0 and not hen.scripted,"%.0f×: trajetória autônoma, sem destino imposto" % rate)
 		_check(stats,absf(float(world.sim.state.minute)-float(checkpoint.minute)-DURATION)<1e-7 and absf(float(hen.elapsed_minutes)-DURATION)<1e-7,"%.0f×: corpo e relógio gastam os mesmos 16 minutos" % rate)
@@ -97,7 +125,6 @@ static func run(world: Node2D,folder: String) -> bool:
 		_check(stats,world.sim.validate()=="" and int(hen.missing_frames)==0,"%.0f×: estado válido e sprites carregados" % rate)
 		print("PF39_WORLD_TIME_CASE ",JSON.stringify(result))
 		await _shot(world,folder,int(rate),stats)
-		index+=1
 	var base: Dictionary=stats.cases[0]
 	for result in stats.cases:
 		_check(stats,Vector2(result.end[0],result.end[1]).distance_to(Vector2(base.end[0],base.end[1]))<0.15 and absf(float(result.walked_px)-float(base.walked_px))<0.15,"%.0f×: deslocamento e chegada equivalentes à janela 1×" % result.rate)
