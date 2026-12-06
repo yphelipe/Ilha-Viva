@@ -135,9 +135,10 @@ jobs:
           XDG_DATA_HOME="$RUNNER_TEMP/pf40-occlusion-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/occlusion_gate_tests.gd -- --output-dir="$RUNNER_TEMP/pf40-occlusion-gate" 2>&1 | tee "$RUNNER_TEMP/occlusion_gate.log"
           grep -qx PF40_OCCLUSION_GATE_OK "$RUNNER_TEMP/occlusion_gate.log"
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/occlusion_gate.log"; then exit 1; fi
-          mkdir -p "$RUNNER_TEMP/pf41-resident-user" "$RUNNER_TEMP/pf41-canopy-user"
-          XDG_DATA_HOME="$RUNNER_TEMP/pf41-resident-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/resident_route_tests.gd -- --output-dir="$RUNNER_TEMP/pf41-resident-route" 2>&1 | tee "$RUNNER_TEMP/resident_route.log"
-          grep -qx PF41_RESIDENT_ROUTE_OK "$RUNNER_TEMP/resident_route.log"
+          mkdir -p "$RUNNER_TEMP/pf41-resident-user" "$RUNNER_TEMP/pf41-canopy-user" "$RUNNER_TEMP/pf41-resident-route"
+          XDG_DATA_HOME="$RUNNER_TEMP/pf41-resident-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/resident_route_tests.gd -- --report="$RUNNER_TEMP/pf41-resident-route/model.json" 2>&1 | tee "$RUNNER_TEMP/resident_route.log"
+          grep -Eq '^PF41_RESIDENT_ROUTE_OK( |$)' "$RUNNER_TEMP/resident_route.log"
+          test -s "$RUNNER_TEMP/pf41-resident-route/model.json"
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/resident_route.log"; then exit 1; fi
           XDG_DATA_HOME="$RUNNER_TEMP/pf41-canopy-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/canopy_overlap_tests.gd 2>&1 | tee "$RUNNER_TEMP/canopy_overlap.log"
           grep -qx PF41_CANOPY_OVERLAP_OK "$RUNNER_TEMP/canopy_overlap.log"

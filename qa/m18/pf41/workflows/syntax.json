@@ -4,6 +4,6 @@
     ".github/workflows/godot-pf37-resources.yml"
   ],
   "bash_blocks": 38,
-  "python_blocks": 6,
-  "failures": []
+  "python_heredocs": 6,
+  "errors": []
 }

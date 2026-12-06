@@ -1,0 +1,22 @@
+{
+  "engine_exit": 0,
+  "old_exact_marker_exit": 1,
+  "corrected_marker_exit": 0,
+  "report_checks": 55,
+  "report_failures": [],
+  "command": [
+    "/workspace/scratch/ab16ca583daf/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "godot",
+    "-s",
+    "res://scripts/tests/resident_route_tests.gd",
+    "--",
+    "--report=/workspace/scratch/ab16ca583daf/ilha-viva/qa/m18/pf41/workflows/model-contract/model.json"
+  ],
+  "runtime_changed": false
+}

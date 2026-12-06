@@ -211,7 +211,10 @@ jobs:
       - name: Percurso fisico dos moradores e retomada
         if: always() && steps.prepare.outcome == 'success'
         shell: bash
-        run: bash "$RUNNER_TEMP/run-pf41.sh" resident-route PF41_RESIDENT_ROUTE_OK "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/resident_route_tests.gd -- --output-dir="$GITHUB_WORKSPACE/diagnostic-pf41/resident-route"
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/diagnostic-pf41/resident-route"
+          bash "$RUNNER_TEMP/run-pf41.sh" resident-route PF41_RESIDENT_ROUTE_OK "$GODOT" --headless --audio-driver Dummy --fixed-fps 60 --path godot -s res://scripts/tests/resident_route_tests.gd -- --report="$GITHUB_WORKSPACE/diagnostic-pf41/resident-route/model.json"
+          test -s "$GITHUB_WORKSPACE/diagnostic-pf41/resident-route/model.json"
 
       - name: Composicao de copas e transicoes
         if: always() && steps.prepare.outcome == 'success'
