@@ -1,0 +1,121 @@
+[
+  {
+    "case": "matrix",
+    "command": [
+      "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "godot",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://scripts/tests/world_time_tests.gd"
+    ],
+    "xdg_data_home": "/workspace/scratch/ab16ca583daf/qa-pf39/matrix-user",
+    "started_unix": 1796535061.9811325,
+    "exit": 0,
+    "wall_seconds": 0.5660657769985846,
+    "source_before": {
+      "godot/scripts/tests/world_time_tests.gd": "3ea14bc7f4befb782918f1aa7a894d18b1f223827c49f63a0a7544940bd01b4f",
+      "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+      "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+      "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+      "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+      "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+    },
+    "source_after": {
+      "godot/scripts/tests/world_time_tests.gd": "3ea14bc7f4befb782918f1aa7a894d18b1f223827c49f63a0a7544940bd01b4f",
+      "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+      "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+      "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+      "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+      "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+    },
+    "sources_unchanged": true
+  },
+  {
+    "case": "negative-clock",
+    "command": [
+      "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "godot",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://scripts/tests/world_time_tests.gd",
+      "--",
+      "--negative-no-clock"
+    ],
+    "xdg_data_home": "/workspace/scratch/ab16ca583daf/qa-pf39/negative-clock-user",
+    "started_unix": 1796535062.547843,
+    "exit": 1,
+    "wall_seconds": 0.5657176280001295,
+    "source_before": {
+      "godot/scripts/tests/world_time_tests.gd": "3ea14bc7f4befb782918f1aa7a894d18b1f223827c49f63a0a7544940bd01b4f",
+      "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+      "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+      "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+      "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+      "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+    },
+    "source_after": {
+      "godot/scripts/tests/world_time_tests.gd": "3ea14bc7f4befb782918f1aa7a894d18b1f223827c49f63a0a7544940bd01b4f",
+      "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+      "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+      "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+      "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+      "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+    },
+    "sources_unchanged": true
+  },
+  {
+    "case": "scene",
+    "command": [
+      "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "godot",
+      "--fixed-fps",
+      "60",
+      "--",
+      "--campaign",
+      "--tempo-mundo",
+      "--qa-no-images",
+      "--capture-dir=/workspace/scratch/ab16ca583daf/qa-pf39/scene"
+    ],
+    "xdg_data_home": "/workspace/scratch/ab16ca583daf/qa-pf39/scene-user",
+    "started_unix": 1796535063.1141808,
+    "exit": 0,
+    "wall_seconds": 7.384966620000341,
+    "source_before": {
+      "godot/scripts/tests/world_time_tests.gd": "3ea14bc7f4befb782918f1aa7a894d18b1f223827c49f63a0a7544940bd01b4f",
+      "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+      "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+      "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+      "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+      "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+    },
+    "source_after": {
+      "godot/scripts/tests/world_time_tests.gd": "3ea14bc7f4befb782918f1aa7a894d18b1f223827c49f63a0a7544940bd01b4f",
+      "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57",
+      "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+      "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+      "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+      "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+      "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce"
+    },
+    "sources_unchanged": true
+  }
+]

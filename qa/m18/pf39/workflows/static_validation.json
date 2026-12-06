@@ -1,0 +1,25 @@
+{
+  "validation": "static only; no workflow, engine, export or remote action executed",
+  "files": [
+    {
+      "path": ".github/workflows/godot-native.yml",
+      "yaml": "parsed",
+      "bash": "syntax_only_pass",
+      "python": "syntax_only_pass",
+      "historic_gate_count_preserved": 13,
+      "shell_blocks": 10,
+      "embedded_python": 2,
+      "embedded_shell": 0
+    },
+    {
+      "path": ".github/workflows/godot-pf37-resources.yml",
+      "yaml": "parsed",
+      "bash": "syntax_only_pass",
+      "python": "syntax_only_pass",
+      "historic_gate_count_preserved": 10,
+      "shell_blocks": 19,
+      "embedded_python": 3,
+      "embedded_shell": 1
+    }
+  ]
+}

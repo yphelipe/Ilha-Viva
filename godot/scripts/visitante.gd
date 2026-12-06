@@ -2,6 +2,7 @@ extends Node2D
 ## M15 visitante da fauna regional (cervo, guaxinim, peru...): chega andando pela borda do mapa, forrageia/descansa em habitat adequado, foge se o jogador se aproxima
 ## e SAI andando pela borda (nunca some à vista). Arte PixelLab (data/fauna_m15/<sp>/atlas.json); andar por distância percorrida (sem deslize), oeste espelha leste.
 const FR=preload("res://scripts/sim/fauna_regional.gd")
+const WorldTime=preload("res://scripts/sim/world_time.gd")
 var vale
 var sp: String=""
 var atlas: Dictionary={}
@@ -15,6 +16,8 @@ var flip: bool=false
 var phase: float=0.0
 var t_state: float=0.0
 var stay: float=0.0
+var pending_minutes: float=0.0
+var draw_step: bool=true
 var speed: float=22.0
 var idx: int=0
 var skittish: bool=true        # foge quando o jogador chega perto (as capturas de evidência desligam)
@@ -24,7 +27,7 @@ const FORAGE={"deer":"graze","raccoon":"forage","turkey":"peck","wood_duck":"dab
 static func has_art(s: String) -> bool:
 	return FileAccess.file_exists("res://data/fauna_m15/%s/atlas.json" % s)
 
-func setup(v,species: String,entry: Vector2,spot: Vector2,leave: Vector2,stay_s: float,i: int) -> bool:
+func setup(v,species: String,entry: Vector2,spot: Vector2,leave: Vector2,stay_minutes: float,i: int) -> bool:
 	vale=v
 	sp=species
 	idx=i
@@ -44,7 +47,7 @@ func setup(v,species: String,entry: Vector2,spot: Vector2,leave: Vector2,stay_s:
 	position=entry
 	target=spot
 	exit_pt=leave
-	stay=stay_s
+	stay=stay_minutes
 	speed=Mov.speed_px(sp,"leave")      # M16: velocidade física da espécie (m/s)
 	_show("walk","east")
 	return true
@@ -56,6 +59,8 @@ func _mv_act() -> String:
 	return "walk"
 
 func _show(act: String,d: String) -> void:
+	if not draw_step:
+		return
 	var key: String="%s_%s" % [act,d]
 	if not frames.has(key):
 		key="%s_east" % act
@@ -92,6 +97,20 @@ func _walk_to(p: Vector2,delta: float,mult: float=1.0) -> bool:
 func _process(delta: float) -> void:
 	if vale==null or sprite==null:
 		return
+	var minutes: float=vale.world_minutes(delta) if vale.has_method("world_minutes") else WorldTime.minutes(delta,vale.time_scale() if vale.has_method("time_scale") else 1.0)
+	if minutes<=0.0:
+		return
+	pending_minutes+=minutes
+	var steps: int=int(floor((pending_minutes+1e-9)/WorldTime.STEP_MINUTES))
+	pending_minutes=maxf(0.0,pending_minutes-steps*WorldTime.STEP_MINUTES)
+	for i in range(steps):
+		draw_step=i==steps-1
+		_step_world(WorldTime.STEP_MINUTES)
+		if is_queued_for_deletion():
+			return
+	draw_step=true
+
+func _step_world(delta: float) -> void:
 	z_index=0
 	t_state+=delta
 	var hero_d: float=vale.hero.position.distance_to(position) if vale.hero!=null else 999.0

@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "name": "sleep",
+      "head_at_start": "ffc217577634f8d8e10e4f80cee179163c088c2e",
+      "source_hashes": {
+        "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+        "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+        "godot/scripts/npc.gd": "5faf9732f658933e0229d6361c4f0d230a071696e92ea7148227a574ce123edb",
+        "godot/scripts/visitante.gd": "594e9e147ace30d79b1804058653b8da49b8c2655e0aa81ca86ca1d43e83bfd7",
+        "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+        "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+        "godot/scripts/campaign_scene.gd": "76be011e6088236818efe30d58ea2638eaa24d219a4604143d963175b8cb894a",
+        "godot/scripts/qa_husbandry.gd": "d67fe595ecadac393e673150668ed279d6a98b589ba0085b666ad97b4186d54a",
+        "godot/scripts/tests/modal_ui_tests.gd": "622642bb1e2bceb294e0722c7fe16eeec59c6690f1fa239487d386d69ccac43a",
+        "godot/scripts/tests/sleep_scene_tests.gd": "abad6ea63b8d039d40b849843c1be6c9f6d060a5703d571a3e15e3f3109e8a20"
+      },
+      "source_unchanged_at_end": true,
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--path",
+        "godot",
+        "-s",
+        "res://scripts/tests/sleep_scene_tests.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.817,
+      "marker": "PF37_SLEEP_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log": "/workspace/scratch/ab16ca583daf/pf39-pf38-regression/sleep.log",
+      "log_sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536",
+      "passed": true
+    },
+    {
+      "name": "modal",
+      "head_at_start": "ffc217577634f8d8e10e4f80cee179163c088c2e",
+      "source_hashes": {
+        "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+        "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+        "godot/scripts/npc.gd": "5faf9732f658933e0229d6361c4f0d230a071696e92ea7148227a574ce123edb",
+        "godot/scripts/visitante.gd": "594e9e147ace30d79b1804058653b8da49b8c2655e0aa81ca86ca1d43e83bfd7",
+        "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+        "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+        "godot/scripts/campaign_scene.gd": "76be011e6088236818efe30d58ea2638eaa24d219a4604143d963175b8cb894a",
+        "godot/scripts/qa_husbandry.gd": "d67fe595ecadac393e673150668ed279d6a98b589ba0085b666ad97b4186d54a",
+        "godot/scripts/tests/modal_ui_tests.gd": "622642bb1e2bceb294e0722c7fe16eeec59c6690f1fa239487d386d69ccac43a",
+        "godot/scripts/tests/sleep_scene_tests.gd": "abad6ea63b8d039d40b849843c1be6c9f6d060a5703d571a3e15e3f3109e8a20"
+      },
+      "source_unchanged_at_end": true,
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--path",
+        "godot",
+        "-s",
+        "res://scripts/tests/modal_ui_tests.gd"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.47,
+      "marker": "PF37_MODAL_UI_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log": "/workspace/scratch/ab16ca583daf/pf39-pf38-regression/modal.log",
+      "log_sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567",
+      "passed": true
+    },
+    {
+      "name": "husbandry",
+      "head_at_start": "ffc217577634f8d8e10e4f80cee179163c088c2e",
+      "source_hashes": {
+        "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+        "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+        "godot/scripts/npc.gd": "5faf9732f658933e0229d6361c4f0d230a071696e92ea7148227a574ce123edb",
+        "godot/scripts/visitante.gd": "594e9e147ace30d79b1804058653b8da49b8c2655e0aa81ca86ca1d43e83bfd7",
+        "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+        "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+        "godot/scripts/campaign_scene.gd": "76be011e6088236818efe30d58ea2638eaa24d219a4604143d963175b8cb894a",
+        "godot/scripts/qa_husbandry.gd": "d67fe595ecadac393e673150668ed279d6a98b589ba0085b666ad97b4186d54a",
+        "godot/scripts/tests/modal_ui_tests.gd": "622642bb1e2bceb294e0722c7fe16eeec59c6690f1fa239487d386d69ccac43a",
+        "godot/scripts/tests/sleep_scene_tests.gd": "abad6ea63b8d039d40b849843c1be6c9f6d060a5703d571a3e15e3f3109e8a20"
+      },
+      "source_unchanged_at_end": true,
+      "argv": [
+        "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--path",
+        "godot",
+        "--",
+        "--campaign",
+        "--manejo",
+        "--qa-no-images",
+        "--capture-dir=/workspace/scratch/ab16ca583daf/pf39-pf38-regression"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.296,
+      "marker": "PF38_HUSBANDRY_SCENE_OK",
+      "marker_found": true,
+      "invalid_lines": [],
+      "log": "/workspace/scratch/ab16ca583daf/pf39-pf38-regression/husbandry.log",
+      "log_sha256": "9efacb44d723ee07a9b88126f879bf69c9e4d1046485d1cce1fbae0ea08d673c",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/workspace/scratch/7630c5cc7a67/runtime/Godot_v4.6.3-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "godot",
+    "--",
+    "--smoke"
+  ],
+  "exit_code": 0,
+  "seconds": 8.334061706002103,
+  "log": "/workspace/scratch/ab16ca583daf/pf39-animal-smoke.log",
+  "animal_sha256": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c"
+}

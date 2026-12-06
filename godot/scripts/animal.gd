@@ -9,6 +9,8 @@ const SPEEDS = {"fox":38.0,"rabbit":58.0,"hen":30.0,"rooster":30.0,"cow":15.0,"s
 const LEGACY_TURN = 8.0
 const AgentAI=preload("res://scripts/sim/agent_ai.gd")
 const AnimalRoute=preload("res://scripts/animal_route.gd")
+const WorldTime=preload("res://scripts/sim/world_time.gd")
+const DECISION_MINUTES: float=0.12
 const SIGHT = {"fox":165.0,"rabbit":80.0,"hen":70.0,"rooster":75.0,"cow":48.0,"squirrel":95.0,"cardinal":85.0}
 const HOLD = 0.22            ## minimum seconds a pose (clip) stays on screen
 const FLIP_HOLD = 0.18       ## horizontal velocity must persist this long to turn
@@ -81,6 +83,14 @@ var care_retry: float=0.0
 var care_stuck: float=0.0
 var following_care: bool=false
 var care_plans: int=0
+# Runtime clocks only: the authoritative position/stocks remain in the save.
+# Every multiplier consumes the same fixed game-minute steps. Rendering runs
+# once per engine frame, including 60x (normally 60 motion steps per frame).
+var pending_minutes: float=0.0
+var elapsed_minutes: float=0.0
+var last_substeps: int=0
+var max_substeps: int=0
+var decision_elapsed: float=0.0
 
 func _ready() -> void:
 	home=position
@@ -236,7 +246,7 @@ func _threat_from() -> Node2D:
 	var near: float=(28.0 if kind=="cow" else 40.0)*AgentAI.flee_distance_scale(habituation)
 	var d_player: float=position.distance_to(player.position)
 	if d_player<near*2.4 and not player.get("running"):
-		harmless_timer+=0.12
+		harmless_timer+=decision_elapsed
 		if harmless_timer>=3.0 and d_player>near*0.9:
 			habituation=AgentAI.habituate(habituation,true)   # the player kept walking calmly nearby: learns it is harmless
 			harmless_timer=0.0
@@ -254,11 +264,6 @@ func _decide() -> void:
 	following_care=false
 	var me=eco()
 	var hunger: float=me.hunger if me is Dictionary else 0.3
-	var dt_game: float=0.12*minutes_per_second()
-	threat_memory=maxf(0.0,threat_memory-dt_game)
-	for s in food_spots:
-		s.t-=dt_game
-	food_spots=food_spots.filter(func(s): return s.t>0)
 	if kind=="fox":
 		_decide_fox(me,hunger)
 		return
@@ -289,7 +294,6 @@ func _decide() -> void:
 		if not intent.is_empty():
 			if bool(intent.get("eat",false)):
 				_set_state("eat",0.25)
-				world.animal_feed(eco_id,dt_game)
 				return
 			if bool(intent.get("rest",false)):
 				_set_state("sleep",0.25)
@@ -299,10 +303,6 @@ func _decide() -> void:
 			_set_state(str(intent.get("state","forage")),0.25)
 			return
 	if state_time>0 and state in ["eat","rest","sleep","wander","forage","idle","home"]:
-		if state=="eat" and world!=null and me is Dictionary:
-			var got: float=world.animal_feed(eco_id,dt_game)
-			if got<=0 and hunger<0.2:
-				state_time=0
 		return
 	if not active_now():
 		# Inactive period: rest at home (warren, roost, den), sleeping when there.
@@ -344,7 +344,6 @@ func _daily_ration() -> float:
 	return minf(sp.bite,sp.need*4.0)
 
 func _decide_fox(me,hunger: float) -> void:
-	var dt_game: float=0.12*minutes_per_second()
 	if me is Dictionary and me.away:
 		# Off the farm: walk to the east edge and leave the visible map.
 		target=Vector2(1530,position.y)
@@ -357,12 +356,7 @@ func _decide_fox(me,hunger: float) -> void:
 			target=carcass_pos
 			_set_state("investigate",0.6)
 			return
-		var ate: float=world.fox_eat(eco_id,dt_game) if world!=null else 0.0
-		if ate<=0:
-			carcass_pos=Vector2.INF
-			_set_state("rest",4.0)
-		else:
-			_set_state("eat_meat",0.5)
+		_set_state("eat_meat",0.5)
 		return
 	if force_sated or cooldown>0 or (me is Dictionary and hunger<0.15):
 		if not active_now():
@@ -378,7 +372,6 @@ func _decide_fox(me,hunger: float) -> void:
 		# Omnivore: wild fruit when no prey is in sight (stored in the berry pool).
 		if world.food_here(eco_id)>0.02:
 			_set_state("eat",2.5)
-			world.animal_feed(eco_id,dt_game)
 			return
 		var fruit=world.food_site_near(eco_id,300.0)
 		if fruit!=Vector2.INF and position.distance_to(fruit)>8.0:
@@ -409,7 +402,6 @@ func _decide_fox(me,hunger: float) -> void:
 		if c!=Vector2.INF:
 			carcass_pos=c
 			return
-	memory_time=maxf(0.0,memory_time-dt_game)
 	if memory_time>0 and position.distance_to(last_seen)>8:
 		target=last_seen
 		_set_state("investigate",0.4)
@@ -457,13 +449,61 @@ func _target_speed() -> float:
 func _physics_process(delta: float) -> void:
 	if paused:
 		return
+	var minutes: float=world.world_minutes(delta) if world!=null and world.has_method("world_minutes") else WorldTime.minutes(delta,minutes_per_second())
+	advance_minutes(minutes)
+
+## Integrates the same trajectory per game minute at 1x, 10x and 60x.
+## No time is clamped or thrown away: fractions remain for the next frame.
+## A normal 60 Hz frame needs at most 60 substeps at the supported speeds.
+func advance_minutes(minutes: float) -> void:
+	last_substeps=0
+	if paused or not is_finite(minutes) or minutes<=0.0:
+		return
+	pending_minutes+=minutes
+	var count: int=floori((pending_minutes+1e-10)/WorldTime.STEP_MINUTES)
+	for i in range(count):
+		_step_minutes(WorldTime.STEP_MINUTES,i==count-1)
+		elapsed_minutes+=WorldTime.STEP_MINUTES
+		last_substeps+=1
+	pending_minutes=maxf(0.0,pending_minutes-float(count)*WorldTime.STEP_MINUTES)
+	max_substeps=maxi(max_substeps,last_substeps)
+
+func _age_memory(minutes: float) -> void:
+	threat_memory=maxf(0.0,threat_memory-minutes)
+	memory_time=maxf(0.0,memory_time-minutes)
+	for i in range(food_spots.size()-1,-1,-1):
+		food_spots[i].t-=minutes
+		if float(food_spots[i].t)<=0.0:
+			food_spots.remove_at(i)
+
+## Consumption belongs to time actually spent in an eating state, independent
+## of the decision cadence. Fauna still owns diet, access, limits and C/N.
+func _consume_minutes(minutes: float) -> void:
+	if state!="eat" and state!="eat_meat":
+		return
+	var me=eco()
+	if world==null or not me is Dictionary:
+		return
+	if state=="eat":
+		var consumed: float=world.animal_feed(eco_id,minutes)
+		if consumed<=0.0 and float(me.hunger)<0.2:
+			state_time=0.0
+	elif state=="eat_meat":
+		if world.fox_eat(eco_id,minutes)<=0.0:
+			carcass_pos=Vector2.INF
+			_set_state("rest",4.0)
+
+func _step_minutes(delta: float,render: bool) -> void:
 	care_retry=maxf(0.0,care_retry-delta)
 	state_time-=delta
 	decision_time-=delta
+	decision_elapsed+=delta
 	cooldown=maxf(0,cooldown-delta)
+	_age_memory(delta)
 	if decision_time<=0 and not scripted:
 		_decide()
-		decision_time=0.12
+		decision_time+=DECISION_MINUTES
+		decision_elapsed=0.0
 	var moving=state in ["wander","flee","stalk","chase","investigate","forage","home","leave"]
 	var want_heading=Vector2.ZERO
 	var want_speed: float=0.0
@@ -501,7 +541,7 @@ func _physics_process(delta: float) -> void:
 		speed=maxf(want_speed,speed-brake*delta)
 	velocity=heading*speed
 	var before=position
-	move_and_slide()
+	_move_minutes(delta)
 	var displacement=position-before
 	if following_care and want_speed>0.1 and position.distance_to(target)>4.0:
 		care_stuck=care_stuck+delta if displacement.length()<0.01 else 0.0
@@ -513,10 +553,27 @@ func _physics_process(delta: float) -> void:
 		care_stuck=0.0
 	if world!=null and displacement.length()>0.01:
 		world.animal_moved(eco_id,position)
+	_consume_minutes(delta)
 	if rig_ok:
-		_animate_rig(delta,displacement)
+		_animate_rig(delta,displacement,render)
 	else:
-		_animate(delta,displacement)
+		_animate(delta,displacement,render)
+
+## move_and_slide() takes the engine physics delta implicitly. Here motion
+## must use each explicit game-time substep, so sweep the complete body and
+## slide the unspent motion against the collision normal instead.
+## https://docs.godotengine.org/en/4.6/classes/class_physicsbody2d.html
+func _move_minutes(minutes: float) -> void:
+	var motion: Vector2=velocity*minutes
+	for _slide in range(max_slides):
+		var collision: KinematicCollision2D=move_and_collide(motion,false,safe_margin)
+		if collision==null:
+			break
+		var normal: Vector2=collision.get_normal()
+		motion=collision.get_remainder().slide(normal)
+		velocity=velocity.slide(normal)
+		if motion.length_squared()<1e-10:
+			break
 
 func _care_waypoint() -> Vector2:
 	var revision: int=world.poultry_route_revision() if world!=null else 0
@@ -549,7 +606,7 @@ func _airborne() -> bool:
 ## Rig animation: the gait phase advances with the distance actually travelled
 ## (stride-locked), so planted feet cannot slide. Direction uses the heading with
 ## hysteresis; non-locomotion poses come from the species clip table.
-func _animate_rig(delta: float,displacement: Vector2) -> void:
+func _animate_rig(delta: float,displacement: Vector2,render: bool=true) -> void:
 	var dist: float=displacement.length()
 	var inst: float=dist/maxf(delta,1e-4)
 	speed_ema=lerpf(speed_ema,inst,clampf(delta*12.0,0.0,1.0))
@@ -631,6 +688,8 @@ func _animate_rig(delta: float,displacement: Vector2) -> void:
 	if clip=="gait" and wanted_clip!="gait":
 		clip=wanted_clip
 		clip_time=0.0
+	if not render:
+		return
 	if clip=="gait":
 		var g2: Dictionary=rig_sp.gaits[rig_gait if rig_gait!="" else gn]
 		var n: int=int(g2.N)
@@ -694,7 +753,7 @@ func _show_rig(action: String,index: int) -> void:
 ## Anti-flicker controller: smoothed speed with hysteresis decides walking,
 ## clips hold at least HOLD seconds, facing needs persistent motion to flip,
 ## and the sprite is snapped to whole pixels.
-func _animate(delta: float,displacement: Vector2) -> void:
+func _animate(delta: float,displacement: Vector2,render: bool=true) -> void:
 	var inst_speed: float=displacement.length()/maxf(delta,1e-4)
 	speed_ema=lerpf(speed_ema,inst_speed,clampf(delta*10.0,0.0,1.0))
 	if moving_visual:
@@ -746,7 +805,8 @@ func _animate(delta: float,displacement: Vector2) -> void:
 		var ms: float=LOOP_MS.get(clip,0.0)
 		if ms>0:
 			clip_frame=int(clip_time*1000.0/ms)
-	_show(clip,clip_frame)
+	if render:
+		_show(clip,clip_frame)
 
 func _show(action: String,index: int) -> void:
 	var chosen=action if cache.has(action) and not cache[action].is_empty() else "idle"

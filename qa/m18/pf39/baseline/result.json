@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "clip": "gait",
+      "distance": 0.684150695800781,
+      "frames": 6,
+      "game_minutes": 6.0,
+      "missing_frames": 0,
+      "phase": 0.0360488891601562,
+      "rate": 60.0,
+      "speed": 7.21
+    },
+    {
+      "clip": "gait",
+      "distance": 4.28903961181641,
+      "frames": 36,
+      "game_minutes": 6.0,
+      "missing_frames": 0,
+      "phase": 0.396537780761719,
+      "rate": 10.0,
+      "speed": 7.21
+    },
+    {
+      "clip": "gait",
+      "distance": 43.2218475341797,
+      "frames": 360,
+      "game_minutes": 6.0,
+      "missing_frames": 0,
+      "phase": 0.289818572998047,
+      "rate": 1.0,
+      "speed": 7.21
+    }
+  ],
+  "checks": 10,
+  "failure_count": 4,
+  "failures": [
+    "10×: same six minutes produce same physical distance (4.289040 vs 43.221848)",
+    "10×: gait phase follows the same physical distance",
+    "60×: same six minutes produce same physical distance (0.684151 vs 43.221848)",
+    "60×: gait phase follows the same physical distance"
+  ],
+  "scope": "isolated actual Animal physics at fixed 60 Hz"
+}

@@ -19,6 +19,7 @@ const Visitante = preload("res://scripts/visitante.gd")
 const Aquatic = preload("res://scripts/aquatic.gd")
 const Capture = preload("res://scripts/field_capture.gd")
 const WorldSim = preload("res://scripts/sim/world_sim.gd")
+const WorldTime = preload("res://scripts/sim/world_time.gd")
 const Fauna = preload("res://scripts/sim/fauna_eco.gd")
 const PoultryCare = preload("res://scripts/sim/poultry_care.gd")
 const AnimalRoute = preload("res://scripts/animal_route.gd")
@@ -1143,6 +1144,12 @@ func fauna_individual(id: int):
 func time_scale() -> float:
 	return SPEEDS[speed_index]
 
+## One clock conversion for simulation and autonomous actors. Input, camera,
+## dialogue and audio keep real seconds. Capture/smoke scripts drive the world
+## clock explicitly and still need actor motion at the selected multiplier.
+func world_minutes(real_seconds: float) -> float:
+	return WorldTime.minutes(real_seconds,time_scale(),booting or title_open)
+
 func game_hour() -> float:
 	return sim.state.minute/60.0 if sim!=null else 12.0
 
@@ -1233,7 +1240,7 @@ func _process(delta: float) -> void:
 		camps.process_work(delta)
 	_sync_world_modal()
 	if not smoke and not _capture_mode() and not title_open:
-		var events: Array=sim.advance(delta*time_scale())
+		var events: Array=sim.advance(world_minutes(delta))
 		if not events.is_empty() or int(sim.day())!=autosave_day:
 			_on_new_day(events)
 	sync_timer-=delta
@@ -1467,7 +1474,7 @@ func _spawn_visitor(v: Dictionary) -> void:
 			continue
 		var node=Visitante.new()
 		actors.add_child(node)
-		if node.setup(self,sp,entry,cand,leave,float(v.dur_h)*14.0,idx):
+		if node.setup(self,sp,entry,cand,leave,float(v.dur_h)*60.0,idx):
 			visit_nodes.append(node)
 		else:
 			node.queue_free()
@@ -1823,6 +1830,7 @@ func _setup_residents() -> void:
 	if sim==null or not npcs.is_empty() or hero_mode()!="bases":
 		return
 	Moradores.ensure(sim.state)
+	npc_acc=float(sim.state.farm.world.day)*1440.0+float(sim.state.minute)
 	for id in Moradores.ids():
 		var n: Node2D=NpcScript.new()
 		actors.add_child(n)
@@ -1845,15 +1853,18 @@ func _step_residents(delta: float) -> void:
 	if npc_acc<0.0 or now_abs<npc_acc:
 		npc_acc=now_abs
 		return
-	var dt: float=minf(now_abs-npc_acc,3.0*1440.0)
-	if dt<2.0:
+	var elapsed: float=maxf(0.0,now_abs-npc_acc)
+	# Fixed two-minute model ticks keep scheduling and needs independent of
+	# render frequency/time multiplier. Preserve the fractional remainder.
+	var ticks: int=mini(2160,int(floor((elapsed+1e-7)/2.0)))
+	if ticks<=0:
 		return
 	var w: Dictionary=resident_world()
-	var start: float=now_abs-dt
-	w.day=int(floor(start/1440.0))
-	w.hour=fposmod(start,1440.0)/60.0
-	Moradores.step(sim.state,dt,w)
-	npc_acc=now_abs
+	for i in range(ticks):
+		w.day=int(floor(npc_acc/1440.0))
+		w.hour=fposmod(npc_acc,1440.0)/60.0
+		Moradores.step(sim.state,2.0,w)
+		npc_acc+=2.0
 	for e in Moradores.pop_events(sim.state):
 		_say(str(e))
 
@@ -2190,7 +2201,7 @@ func _update_water(delta: float) -> void:
 		_say("Exausto, você foi arrastado de volta à margem. Descanse antes de tentar de novo.")
 		return
 	if st!="terra" and sim!=null and not smoke and not _capture_mode():
-		var minutes: float=delta*time_scale()
+		var minutes: float=world_minutes(delta)
 		var msg: String=AguaHero.tick(sim.state,minutes,st,sim.air_temp())
 		water_hint_t-=delta
 		if msg!="" and water_hint_t<=0.0:
@@ -2549,6 +2560,8 @@ func _capture(folder: String) -> void:
 		ok=await preload("res://scripts/qa_first_day.gd").run(self,folder)
 	elif "--manejo" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_husbandry.gd").run(self,folder)
+	elif "--tempo-mundo" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_world_time.gd").run(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ui(self,folder)
 	elif "--estacoes" in OS.get_cmdline_user_args():

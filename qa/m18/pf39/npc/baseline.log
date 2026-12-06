@@ -1,0 +1,128 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: FALHA: resident: posição equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:106)
+ERROR: FALHA: resident: fase por distância equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:107)
+ERROR: FALHA: resident: posição equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:106)
+ERROR: FALHA: resident: fase por distância equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:107)
+ERROR: FALHA: trabalho usa minutos em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:109)
+ERROR: FALHA: quadro de trabalho equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:110)
+ERROR: FALHA: trabalho usa minutos em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:109)
+ERROR: FALHA: quadro de trabalho equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:110)
+ERROR: FALHA: visitor: posição equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:106)
+ERROR: FALHA: visitor: fase por distância equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:107)
+ERROR: FALHA: visitor: posição equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:106)
+ERROR: FALHA: visitor: fase por distância equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:107)
+ERROR: FALHA: forage: posição equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:106)
+ERROR: FALHA: forage: fase por distância equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:107)
+ERROR: FALHA: transição de visita equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:112)
+ERROR: FALHA: duração da visita equivalente em 10x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:113)
+ERROR: FALHA: forage: posição equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:106)
+ERROR: FALHA: forage: fase por distância equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:107)
+ERROR: FALHA: transição de visita equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:112)
+ERROR: FALHA: duração da visita equivalente em 60x
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:113)
+ERROR: FALHA: pausa mantém posição e passada do morador
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:122)
+ERROR: FALHA: pausa mantém posição e duração do visitante
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:123)
+ERROR: FALHA: trocar velocidade preserva distância acumulada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:131)
+ERROR: FALHA: trocar velocidade preserva passada
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:132)
+ERROR: FALHA: Vale fornece contrato comum de minutos
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://scripts/tests/npc_time_tests.gd:42)
+       [1] run (res://scripts/tests/npc_time_tests.gd:136)
+PF39_NPC_TIME {"checks":29,"failures":["resident: posição equivalente em 10x","resident: fase por distância equivalente em 10x","resident: posição equivalente em 60x","resident: fase por distância equivalente em 60x","trabalho usa minutos em 10x","quadro de trabalho equivalente em 10x","trabalho usa minutos em 60x","quadro de trabalho equivalente em 60x","visitor: posição equivalente em 10x","visitor: fase por distância equivalente em 10x","visitor: posição equivalente em 60x","visitor: fase por distância equivalente em 60x","forage: posição equivalente em 10x","forage: fase por distância equivalente em 10x","transição de visita equivalente em 10x","duração da visita equivalente em 10x","forage: posição equivalente em 60x","forage: fase por distância equivalente em 60x","transição de visita equivalente em 60x","duração da visita equivalente em 60x","pausa mantém posição e passada do morador","pausa mantém posição e duração do visitante","trocar velocidade preserva distância acumulada","trocar velocidade preserva passada","Vale fornece contrato comum de minutos"],"samples":{"forage":{"1":{"phase":0.863455168475151,"state":"leave","state_minutes":5.43333333333332,"x":109.26676940918},"10":{"phase":0.526666666666667,"state":"rest","state_minutes":0.0333333333333333,"x":0.0},"60":{"phase":0.09,"state":"forage","state_minutes":0.1,"x":0.0}},"resident":{"1":{"frame":0,"phase":0.0,"shown":"idle","work_t":0.0,"x":48.0},"10":{"frame":7,"phase":0.954943180084229,"shown":"walk","work_t":0.0,"x":47.0},"60":{"frame":7,"phase":0.937118053436279,"shown":"walk","work_t":0.0,"x":22.0}},"visitor":{"1":{"phase":0.769274700171324,"state":"enter","state_minutes":5.99999999999998,"x":132.000228881836},"10":{"phase":0.376927470017133,"state":"enter","state_minutes":0.6,"x":13.2000036239624},"60":{"phase":0.0628212450028555,"state":"enter","state_minutes":0.1,"x":2.20000004768372}},"work":{"1":{"frame":2,"phase":0.0,"shown":"work","work_t":5.88333333333332,"x":0.0},"10":{"frame":3,"phase":0.0,"shown":"work","work_t":0.483333333333333,"x":0.0},"60":{"frame":0,"phase":0.0,"shown":"","work_t":0.0,"x":0.0}}}}

@@ -3,6 +3,7 @@ extends Node2D
 ## with the resident's own appearance profile and hat (TEMPORARY ART, labelled as such). It smooths toward the model position and animates by travelled distance.
 const Mor=preload("res://scripts/sim/moradores.gd")
 const PlayerScript=preload("res://scripts/player.gd")
+const WorldTime=preload("res://scripts/sim/world_time.gd")
 var vale
 var rid: String=""
 var data: Dictionary={}
@@ -18,6 +19,7 @@ var hat: Dictionary={}
 var cur_frame_id: String=""
 var visual_pos: Vector2=Vector2.ZERO
 var stop_timer: float=0.0
+var pending_minutes: float=0.0
 const HAT_DIR={"down":"south","up":"north","left":"west","right":"east"}
 
 var own_art: bool=false
@@ -120,6 +122,16 @@ func _alvo_visual(r: Dictionary) -> Vector2:
 func _process(delta: float) -> void:
 	if vale==null or vale.sim==null:
 		return
+	var minutes: float=vale.world_minutes(delta) if vale.has_method("world_minutes") else WorldTime.minutes(delta,vale.time_scale() if vale.has_method("time_scale") else 1.0)
+	if minutes<=0.0:
+		return
+	pending_minutes+=minutes
+	var steps: int=int(floor((pending_minutes+1e-9)/WorldTime.STEP_MINUTES))
+	pending_minutes=maxf(0.0,pending_minutes-steps*WorldTime.STEP_MINUTES)
+	for i in range(steps):
+		_step_world(WorldTime.STEP_MINUTES,i==steps-1)
+
+func _step_world(delta: float,draw_frame: bool=true) -> void:
 	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
 	visible=bool(r.on_map)
 	if not visible:
@@ -142,7 +154,8 @@ func _process(delta: float) -> void:
 		var seq: Array=body.atlas["walk"][dir]
 		var cyc: float=float(seq[0].get("cyc",24.0))
 		phase=fposmod(phase+travel/cyc,1.0)
-		_frame("walk",PlayerScript.frame_at(seq,phase))
+		if draw_frame:
+			_frame("walk",PlayerScript.frame_at(seq,phase))
 	else:
 		stop_timer+=delta
 		if stop_timer>0.12:
@@ -154,10 +167,12 @@ func _process(delta: float) -> void:
 				if not body.atlas.work.has(dir):
 					dir=str(body.atlas.work.keys()[0])
 				work_t+=delta
-				_frame("work",int(fposmod(work_t/1.1,1.0)*float(body.atlas.work[dir].size())))
+				if draw_frame:
+					_frame("work",int(fposmod(work_t/1.1,1.0)*float(body.atlas.work[dir].size())))
 			else:
 				work_t=0.0
-				_frame("idle",0)
+				if draw_frame:
+					_frame("idle",0)
 	var near: bool=vale.hero!=null and vale.hero.position.distance_to(position)<75.0
 	name_label.visible=near
 
@@ -176,6 +191,7 @@ func drive(travel: float,ndir: String) -> void:
 		_frame("idle",0)
 
 func snap() -> void:
+	pending_minutes=0.0
 	var r: Dictionary=Mor.ensure(vale.sim.state).res[rid]
 	visual_pos=r.pos
 	position=r.pos.round()

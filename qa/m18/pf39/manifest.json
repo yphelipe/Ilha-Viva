@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "baseline_source": "23f6ac57ce21e0bf226f593da559d982e5050186",
+  "baseline_animal_sha256": "7b0658133c973517be6e73fc24815b081564e3b5b266dc1b633f383e25252420",
+  "source_hashes_at_packaging": {
+    "godot/scripts/animal.gd": "8623f9c669631c4a48d49d70c3079b78e8a0bad2b36ccc86f6e0b86b3aa4619c",
+    "godot/scripts/sim/world_time.gd": "e87cce7c39f3d028ba2b1928274ec2727f8aa7599fe91b904f71f0f3a9486bcf",
+    "godot/scripts/sim/world_sim.gd": "79a6b506735e8c17191e9a03badf3022b106ef11be020a289ff1d5a16b2e0810",
+    "godot/scripts/sim/fauna_eco.gd": "0307e31cf8853808b092fc6e991029b960d10ab8e431d593cb5b53e15af536ce",
+    "godot/scripts/npc.gd": "5faf9732f658933e0229d6361c4f0d230a071696e92ea7148227a574ce123edb",
+    "godot/scripts/visitante.gd": "594e9e147ace30d79b1804058653b8da49b8c2655e0aa81ca86ca1d43e83bfd7",
+    "godot/scripts/vale.gd": "59f4b4a26733288c34282a8d666899ef1d53786a0c7671f3a2b851e82bf58903",
+    "godot/scripts/tests/world_time_tests.gd": "3ea14bc7f4befb782918f1aa7a894d18b1f223827c49f63a0a7544940bd01b4f",
+    "godot/scripts/tests/npc_time_tests.gd": "c1a1ed21f2d449da7daaf7b2ffa5b2b008a88f2d120889cee57fd5a9d5ece93a",
+    "godot/scripts/qa_world_time.gd": "cf477d2ab872e702fdeeccc3f14a67e25fa07af228ce6eab218a102af59e8f57"
+  },
+  "source_changes_after_final_local_scene": [],
+  "hash_scope_note": "Execution hashes are preserved in execution.json. Packaging hashes do not retrospectively attest NPC/gait execution.",
+  "results": {
+    "baseline_animal": {
+      "checks": 10,
+      "failures": 4,
+      "exit": 1
+    },
+    "animal": {
+      "checks": 47,
+      "failures": 0,
+      "exit": 0
+    },
+    "negative_clock": {
+      "checks": 47,
+      "failures": 22,
+      "exit": 1
+    },
+    "npc_baseline": {
+      "checks": 29,
+      "failures": 25,
+      "scope": "initial smaller fixture"
+    },
+    "npc_final": {
+      "checks": 43,
+      "failures": 0,
+      "evidence": "saved marker and JSON in log"
+    },
+    "scene": {
+      "checks": 30,
+      "failures": 0,
+      "exit": 0,
+      "images": 0
+    },
+    "first_day_setup": {
+      "checks": 23,
+      "failures": 0
+    },
+    "smoke": {
+      "marker": "M04_SMOKE_OK",
+      "exit": 0
+    },
+    "gait": {
+      "marker_reported": "M05_GAIT_OK",
+      "failures_reported": 0,
+      "exit_reported": 0,
+      "independent_log_available": false,
+      "evidence": "executor tool stdout reported to parent, persistent gait.log awaits CI"
+    },
+    "continuity_husbandry": {
+      "checks": 31,
+      "failures": 0,
+      "images": 0,
+      "exit": 0,
+      "lod_routes": 7,
+      "observed_phases": 4,
+      "execution": "regressions/continuity/husbandry-execution.json"
+    },
+    "continuity_modal": {
+      "checks": 90,
+      "failures": 0,
+      "exit": 0,
+      "execution": "regressions/continuity/modal-execution.json"
+    },
+    "continuity_sleep": {
+      "checks": 5,
+      "failures": 0,
+      "exit": 0,
+      "execution": "regressions/continuity/sleep-execution.json"
+    },
+    "workflow_syntax": {
+      "scope": "static only",
+      "result": "pass",
+      "remote_execution": false,
+      "record": "workflows/static_validation.json"
+    }
+  },
+  "ci_status": "pending",
+  "graphical_capture_status": "pending",
+  "physical_device_tested": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6589,
+      "sha256": "2747384a8088cd9bffdc414179dee3a3683fa2719a503cdf9fa71059f573ed8d"
+    },
+    {
+      "path": "baseline/fixture.gd",
+      "bytes": 3239,
+      "sha256": "3bfa6f98e2affbb3d97062b6a276b3613f1b2f235cae2b75e987c7f2c466e98a"
+    },
+    {
+      "path": "baseline/result.json",
+      "bytes": 1084,
+      "sha256": "b2c62f02a403b076e81c608180cbd09be0c8beb44ee34dc6b17a123bdeecf975"
+    },
+    {
+      "path": "baseline/run.log",
+      "bytes": 2160,
+      "sha256": "42ed47513b90fe608f124591091e1b026e4b17d31e1fd1d57e732c1cebad715b"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 6377,
+      "sha256": "52c21e52a816db4d7e8f3dec5131b53c1e02f0dd37473db87dd4f6ea9da39b2d"
+    },
+    {
+      "path": "fixture_diagnostics/clock_metadata.log",
+      "bytes": 4932,
+      "sha256": "7a3b69ac2ca140d796fb7b3ea006b5b4118975cd9e84b51ff5cf28b07e43d27c"
+    },
+    {
+      "path": "fixture_diagnostics/contact_query.log",
+      "bytes": 4135,
+      "sha256": "1674ccc1c503d4434f412b5a94760aeee72925e16a1e17ffd1c6902e26dfe7e9"
+    },
+    {
+      "path": "fixture_diagnostics/threshold.log",
+      "bytes": 2519,
+      "sha256": "3270c2e01b3f409955711b0e72f0995ac4f93a2757d4d1fb3c9d56af96649ef3"
+    },
+    {
+      "path": "models/negative_clock.json",
+      "bytes": 7205,
+      "sha256": "b7c4c6533549e6b6e3f17646e8cc8ea8aaddf737f469c2fcdd5b57298d8d4735"
+    },
+    {
+      "path": "models/negative_clock.log",
+      "bytes": 13646,
+      "sha256": "0f9a843030d362a370cecde9264e571bd0039e3cc16e9c4f6c13aea44d9e8468"
+    },
+    {
+      "path": "models/world_time.json",
+      "bytes": 5908,
+      "sha256": "aff191af923618795ee1e891ef388e5f7cce37681a0ee6a588f73ff866990e8a"
+    },
+    {
+      "path": "models/world_time.log",
+      "bytes": 4066,
+      "sha256": "edfa595f04735e6d910b46d962c6e8a221bc52c1003a76b5fafc6ad0947bce9a"
+    },
+    {
+      "path": "npc/baseline.log",
+      "bytes": 9226,
+      "sha256": "65be33349d59addae4c433e722f72fb66b24c61a19cb90e108102aac4d8f1627"
+    },
+    {
+      "path": "npc/final.log",
+      "bytes": 1232,
+      "sha256": "21eaf661ebf1ecafc5c178cacea9bb8570cf4687d5571dbde3714ea61518ccab"
+    },
+    {
+      "path": "regressions/continuity/husbandry-execution.json",
+      "bytes": 1853,
+      "sha256": "a9e933d6668bc9437cc3462bf9c3ece72f316566cad4cf5b9ef1af5d7827a327"
+    },
+    {
+      "path": "regressions/continuity/husbandry.log",
+      "bytes": 2736,
+      "sha256": "9efacb44d723ee07a9b88126f879bf69c9e4d1046485d1cce1fbae0ea08d673c"
+    },
+    {
+      "path": "regressions/continuity/modal-execution.json",
+      "bytes": 1751,
+      "sha256": "95070a30170e8a671996d3a004c625928aaa5376c5e028889a909dd056266c91"
+    },
+    {
+      "path": "regressions/continuity/modal.log",
+      "bytes": 131,
+      "sha256": "ad20a14298aa8891b5b2fbf0a6ebf888bad9751754e119d6ee0ab7a7b5121567"
+    },
+    {
+      "path": "regressions/continuity/pf38_husbandry_scene.json",
+      "bytes": 17754,
+      "sha256": "517914c7fa69d948fa9b22342ac0b766201119233526870101cbcd58dc39e641"
+    },
+    {
+      "path": "regressions/continuity/regression-summary.json",
+      "bytes": 5857,
+      "sha256": "15f4ccc833eb49c9a6411c08251fcfa4e04a803b4e5a543ac4cd872e22e22d6e"
+    },
+    {
+      "path": "regressions/continuity/setup/pf37_first_day_scene.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "regressions/continuity/sleep-execution.json",
+      "bytes": 1752,
+      "sha256": "2fa034e2810a4d6371adf87cff8c806e79fe73cb067b6309e2d443a81b239d7c"
+    },
+    {
+      "path": "regressions/continuity/sleep.log",
+      "bytes": 174,
+      "sha256": "971b92765b9257499568ec40cb75297a739ac055566dfaf32a943eeb05521536"
+    },
+    {
+      "path": "regressions/smoke.json",
+      "bytes": 435,
+      "sha256": "f89b2f6d1343a29b27b0a8d95496682683bb6c9311f475d90ee131c105a096c9"
+    },
+    {
+      "path": "regressions/smoke.log",
+      "bytes": 1293,
+      "sha256": "9663cd985756a8c780d4d885a4d98b37e591482ca4805a8d7a7e03ef5812e50e"
+    },
+    {
+      "path": "scene/first_day_setup.json",
+      "bytes": 644,
+      "sha256": "fa8997de368951cd90515b080ff4620d4c97ccd67b725de1039317c7111be21e"
+    },
+    {
+      "path": "scene/pf39_world_time_scene.json",
+      "bytes": 2569,
+      "sha256": "d5810c29980aa146ffdc01a5edfcb262f8670d3dacec11145a68ffc9a760d627"
+    },
+    {
+      "path": "scene/run.log",
+      "bytes": 3555,
+      "sha256": "b4211313d73a9cdd0269ccc33ab5e7809ef29067e61303cf881feeff2e7f8ff6"
+    },
+    {
+      "path": "workflows/static_validation.json",
+      "bytes": 678,
+      "sha256": "52b10a5a08299511c17d9586ea2f2faa3f04d5545018b48c67aef17f1243b563"
+    }
+  ]
+}
