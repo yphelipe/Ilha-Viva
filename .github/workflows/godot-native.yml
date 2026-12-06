@@ -107,6 +107,16 @@ jobs:
           timeout 180 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/first_day_tests.gd 2>&1 | tee "$RUNNER_TEMP/first_day.log"
           grep -qx PF37_FIRST_DAY_OK "$RUNNER_TEMP/first_day.log"
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/first_day.log"; then exit 1; fi
+          mkdir -p "$RUNNER_TEMP/pf38-hud-user" "$RUNNER_TEMP/pf38-route-user" "$RUNNER_TEMP/pf38-husbandry-user"
+          XDG_DATA_HOME="$RUNNER_TEMP/pf38-hud-user" timeout 180 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/hud_layout_tests.gd 2>&1 | tee "$RUNNER_TEMP/hud_layout.log"
+          grep -qx PF38_HUD_LAYOUT_OK "$RUNNER_TEMP/hud_layout.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/hud_layout.log"; then exit 1; fi
+          XDG_DATA_HOME="$RUNNER_TEMP/pf38-route-user" timeout 60 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/animal_route_tests.gd 2>&1 | tee "$RUNNER_TEMP/animal_route.log"
+          grep -qx PF38_ANIMAL_ROUTE_OK "$RUNNER_TEMP/animal_route.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/animal_route.log"; then exit 1; fi
+          XDG_DATA_HOME="$RUNNER_TEMP/pf38-husbandry-user" timeout 120 "$GODOT" --headless --audio-driver Dummy --path godot -s res://scripts/tests/husbandry_tests.gd 2>&1 | tee "$RUNNER_TEMP/husbandry.log"
+          grep -qx PF38_HUSBANDRY_OK "$RUNNER_TEMP/husbandry.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/husbandry.log"; then exit 1; fi
           timeout 300 "$GODOT" --headless --path godot -s res://scripts/tests/appearance_tests.gd 2>&1 | tee "$RUNNER_TEMP/appearance.log"
           grep -q M06_APPEARANCE_OK "$RUNNER_TEMP/appearance.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/appearance.log"; then exit 1; fi
@@ -279,11 +289,19 @@ jobs:
             grep -q '^PF37_FIRST_DAY_SCENE_OK' "$RUNNER_TEMP/first-day-capture-$size.log"
             if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/first-day-capture-$size.log"; then exit 1; fi
           done
+          for size in 640x360 780x360; do
+            mkdir -p "$RUNNER_TEMP/pf38-husbandry-capture-$size"
+            XDG_DATA_HOME="$RUNNER_TEMP/pf38-husbandry-capture-$size" LIBGL_ALWAYS_SOFTWARE=1 timeout 240 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --verbose --rendering-method gl_compatibility --resolution "$size" --fixed-fps 60 -- --campaign --manejo --capture-dir="$GITHUB_WORKSPACE/dist/capturas/pf38-$size" 2>&1 | tee "$RUNNER_TEMP/husbandry-capture-$size.log"
+            grep -Eq '^PF38_HUSBANDRY_SCENE_OK( |$)' "$RUNNER_TEMP/husbandry-capture-$size.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' "$RUNNER_TEMP/husbandry-capture-$size.log"; then exit 1; fi
+          done
           python - <<'PY'
           import json
           from PIL import Image
           from pathlib import Path
           first_day_names = {"pf37_01_primeira_manha.png", "pf37_02_plantio_rega.png", "pf37_03_reforma_pronta.png", "pf37_04_pedidos_reais.png", "pf37_05_primeira_entrega.png", "pf37_06_manejo_cocho.png", "pf37_07_save_recarregado.png"}
+          husbandry_names = {"pf38_01_manha_cocho.png", "pf38_02_alimentacao.png", "pf38_03_porta_fechada.png", "pf38_04_abrigo_noite.png", "pf38_05_save_abrigo.png", "pf38_06_cocho_apos_sono.png"}
+          husbandry_phases = ["cocho_observado", "retomada_apos_ameaca", "porta_fechada", "entrada_abrigo"]
           for width in (640,780):
               files=list(Path(f"dist/capturas/pf36-{width}x360").glob("*.png"))
               assert len(files)==5,files
@@ -299,6 +317,22 @@ jobs:
               summary = json.loads((folder / "pf37_first_day_scene.json").read_text())
               assert summary["rendered"] is True and summary["failures"] == 0, summary
               assert summary["door_actions"] == {"closed": "Abrir porta", "open": "Fechar porta"}, summary
+              folder = Path(f"dist/capturas/pf38-{width}x360")
+              files = sorted(folder.glob("*.png"))
+              assert {path.name for path in files} == husbandry_names, files
+              assert not list((folder / "setup").rglob("*.png")), "Setup must not repeat first-day captures"
+              for path in files:
+                  with Image.open(path) as im:
+                      assert im.size == (width,360) and len(im.getcolors(maxcolors=10000000))>30,(path,im.size)
+              summary = json.loads((folder / "pf38_husbandry_scene.json").read_text())
+              assert summary["rendered"] is True and summary["checks"] == 37 and summary["failures"] == 0 and summary["images"] == 6, summary
+              assert summary["hero_positions_scripted"] is True, summary
+              for key in ("animal_positions_forced", "animal_targets_forced", "resources_granted", "clock_staged"):
+                  assert summary[key] is False, (key, summary)
+              assert [phase["name"] for phase in summary["observed_phases"]] == husbandry_phases, summary["observed_phases"]
+              assert summary["lod_routes"] and all(route["physical_clear"] is True for route in summary["lod_routes"]), summary["lod_routes"]
+              for key in ("landResidualC", "landResidualN", "faunaResidualC", "faunaResidualN"):
+                  assert abs(summary["balance"][key]) < 1e-6, (key, summary["balance"])
           PY
       - name: Video real (Movie Maker) da cena
         run: |
@@ -316,7 +350,9 @@ jobs:
           cp "$RUNNER_TEMP/import.log" "$RUNNER_TEMP/tests.log" "$RUNNER_TEMP/smoke.log" "$RUNNER_TEMP/gait.log" "$RUNNER_TEMP/campaign.log" "$RUNNER_TEMP/appearance.log" "$RUNNER_TEMP/hero.log" "$RUNNER_TEMP/progress.log" "$RUNNER_TEMP/smoke_m06.log" dist/
           cp "$RUNNER_TEMP/fluxo.log" "$RUNNER_TEMP/audio_cleanup.log" "$RUNNER_TEMP/pedidos.log" "$RUNNER_TEMP/pedidos_ui.log" "$RUNNER_TEMP/encomendas.log" "$RUNNER_TEMP/pedidos-capture-"*.log dist/
           cp "$RUNNER_TEMP/animal_icons.log" "$RUNNER_TEMP/modal_ui.log" "$RUNNER_TEMP/sleep_scene.log" "$RUNNER_TEMP/first_day.log" dist/
+          cp "$RUNNER_TEMP/hud_layout.log" "$RUNNER_TEMP/animal_route.log" "$RUNNER_TEMP/husbandry.log" dist/
           cp "$RUNNER_TEMP/first-day-capture-"*.log dist/
+          cp "$RUNNER_TEMP/husbandry-capture-"*.log dist/
       - uses: actions/upload-artifact@v4
         with:
           name: Ilha-Viva-Godot-M05-projeto
@@ -378,7 +414,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: Ilha-Viva-PF36-diagnostico-falha
+          name: Ilha-Viva-PF38-diagnostico-falha
           path: |
             ${{ runner.temp }}/import.log
             ${{ runner.temp }}/tests.log
@@ -388,12 +424,16 @@ jobs:
             ${{ runner.temp }}/modal_ui.log
             ${{ runner.temp }}/sleep_scene.log
             ${{ runner.temp }}/first_day.log
+            ${{ runner.temp }}/hud_layout.log
+            ${{ runner.temp }}/animal_route.log
+            ${{ runner.temp }}/husbandry.log
             ${{ runner.temp }}/audio_cleanup.log
             ${{ runner.temp }}/encomendas.log
             ${{ runner.temp }}/capture.log
             ${{ runner.temp }}/fluxo.log
             ${{ runner.temp }}/pedidos-capture-*.log
             ${{ runner.temp }}/first-day-capture-*.log
+            ${{ runner.temp }}/husbandry-capture-*.log
             dist/capturas/
           if-no-files-found: warn
           retention-days: 14

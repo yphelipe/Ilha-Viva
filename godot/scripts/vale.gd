@@ -20,6 +20,8 @@ const Aquatic = preload("res://scripts/aquatic.gd")
 const Capture = preload("res://scripts/field_capture.gd")
 const WorldSim = preload("res://scripts/sim/world_sim.gd")
 const Fauna = preload("res://scripts/sim/fauna_eco.gd")
+const PoultryCare = preload("res://scripts/sim/poultry_care.gd")
+const AnimalRoute = preload("res://scripts/animal_route.gd")
 const Farm = preload("res://scripts/sim/farm.gd")
 const Climate = preload("res://scripts/sim/climate.gd")
 const Save = preload("res://scripts/sim/save_store.gd")
@@ -802,6 +804,7 @@ func _start_world() -> void:
 			_say(r.error)
 	if not loaded:
 		sim.setup(WorldSim.create(data.animals,fixture.initial,garden_cells(),_world_opts()))
+	sim.poultry_route_provider=Callable(self,"_poultry_lod_route")
 	_sync_regional_layout()
 	_rebuild_fauna()
 	_refresh_world_visuals(true)
@@ -926,7 +929,8 @@ func _rebuild_fauna() -> void:
 	for animal in fauna:
 		animal.set("peers",fauna)
 
-## Adendo do usuário (animal atravessando a casa): a porta é um vão físico aberto também aos animais, que entravam e andavam sobre o interior. Lacre só para animais (camada 4; o herói e os moradores usam a camada 1 e passam).
+## Lacres da camada 4 impedem fauna de entrar nas casas. Aves próprias recebem
+## uma exceção apenas para o galinheiro reparado; sua porta física continua na camada 1.
 const CAMADA_LACRE_ANIMAL=4
 var lacres_animais: Array=[]
 func _selar_portas_animais() -> void:
@@ -948,7 +952,7 @@ func _selar_portas_animais() -> void:
 		add_child(body)
 		lacres_animais.append(body)
 
-## Animal que apareça dentro da pegada de um prédio (spawn a partir da simulação, save/reload, reentrada regional) volta para a frente da porta.
+## Projeção de segurança para animais sem autorização de acesso ao prédio.
 func fora_do_predio(p: Vector2) -> Vector2:
 	var rid: String=room_at(p)
 	if rid=="" or not interior.has(rid):
@@ -976,12 +980,12 @@ func _spawn_animal(a: Dictionary) -> Node:
 	animal.set("clips",data["animal_clips"][a.kind])
 	animal.set("player",hero)
 	animal.set("world",self)
-	animal.collision_mask=5            # layer 1 terreno; layer 4 = lacre de porta (animais nunca entram em prédios; herói e moradores passam). A máscara final é imposta em animal.gd::_ready
-	animal.position=fora_do_predio(Vector2(a.x,a.y))
+	animal.collision_mask=5            # Terreno + lacres; autorização do galinheiro é uma exceção por corpo.
+	animal.position=_animal_safe_position(a,Vector2(a.x,a.y))
+	a.x=animal.position.x
+	a.y=animal.position.y
 	actors.add_child(animal)
 	animal.home=Vector2(a.home[0],a.home[1])
-	if a.kind in ["hen","rooster"]:
-		animal.home=Vector2(902,326)+Vector2((int(a.id)%3)*7-7,(int(a.id)%2)*5)
 	fauna.append(animal)
 	nodes_by_eco[int(a.id)]=animal
 	_sync_animal(animal,a)
@@ -989,7 +993,9 @@ func _spawn_animal(a: Dictionary) -> Node:
 
 func _sync_animal(node: Node,a: Dictionary) -> void:
 	if int(a.id)<9000 and room_at(node.position)!="":
-		node.position=fora_do_predio(node.position)
+		node.position=_animal_safe_position(a,node.position)
+		animal_moved(int(a.id),node.position)
+	_configure_poultry(node,a)
 	if a.kind in ["hen","rooster"] and bool(a.get("chick",false)):
 		var ag: float=float(a.age)
 		node.age_scale=1.0+0.5*ag/45.0 if ag<45.0 else 0.55+0.45*(ag-45.0)/95.0     # chick art 1.0-1.5x, then the young hen/rooster 0.55-1.0x (matches the simulated body)
@@ -1025,6 +1031,18 @@ func _skin_for(a: Dictionary) -> String:
 	return ""
 
 func _sync_fauna() -> void:
+	# Sleeping/large time steps advance along a validated route in the model.
+	# Apply only those completed LOD positions; observed bodies remain authoritative.
+	var lod_positions: Dictionary=sim.take_poultry_positions()
+	for id in lod_positions:
+		var body=nodes_by_eco.get(int(id))
+		if body!=null and is_instance_valid(body):
+			body.position=lod_positions[id]
+			body.velocity=Vector2.ZERO
+			body.speed=0.0
+			body.care_route=PackedVector2Array()
+			body.care_goal=Vector2.INF
+			body.care_retry=0.0
 	var alive_ids={}
 	for a in sim.state.fauna.animals:
 		if not a.alive:
@@ -1053,8 +1071,60 @@ func _sync_fauna() -> void:
 			fauna.erase(n)
 			if is_instance_valid(n):
 				n.queue_free()
+	_update_trough_visual()
 
 # ---- API used by animals (all consumption goes through the stocks) ----
+func _poultry_access(a: Dictionary) -> bool:
+	return sim!=null and sim.is_campaign() and PoultryCare.is_owned(a) and str(sim.camp().structures.galinheiro.state)=="reparado"
+
+func _animal_safe_position(a: Dictionary,pos: Vector2) -> Vector2:
+	if room_at(pos)=="galinheiro" and _poultry_access(a):
+		return pos
+	return fora_do_predio(pos)
+
+func _configure_poultry(node: Node,a: Dictionary) -> void:
+	var allowed: bool=_poultry_access(a)
+	for seal in lacres_animais:
+		if is_instance_valid(seal) and str(seal.name)=="lacre_animal_galinheiro":
+			if allowed:
+				node.add_collision_exception_with(seal)
+			else:
+				node.remove_collision_exception_with(seal)
+	if allowed:
+		node.home=PoultryCare.shelter_point(sim.camp())
+
+func poultry_intent(id: int) -> Dictionary:
+	var a=fauna_individual(id)
+	if a==null or not _poultry_access(a):
+		return {}
+	var hour: float=game_hour()
+	var night: bool=hour<6.0 or hour>=19.5
+	if night and PoultryCare.sheltered(sim.state.farm,a) and Vector2(float(a.x),float(a.y)).distance_to(PoultryCare.shelter_point(sim.camp()))<=4.0:
+		return {"rest":true}
+	var hungry: bool=Fauna.poultry_needs_food(a)
+	if not night and hungry and float(sim.camp().trough.C)>1e-7 and PoultryCare.can_feed(sim.state.farm,a):
+		return {"eat":true}
+	var goal: Vector2=PoultryCare.desired_target(sim.state.farm,a,hour,hungry)
+	if goal==Vector2.INF:
+		return {}
+	return {"target":goal,"state":"home" if night else "forage"}
+
+func poultry_route_revision() -> int:
+	if sim==null or not sim.is_campaign():
+		return 0
+	return int(bool(sim.camp().doors.galinheiro))+2*int(str(sim.camp().structures.galinheiro.state)=="reparado")
+
+func poultry_route_bounds(from: Vector2,goal: Vector2) -> Rect2:
+	var bounds: Rect2=Rect2(from,Vector2.ZERO).expand(goal).grow(160.0)
+	return bounds.intersection(Rect2(Vector2.ZERO,Vector2(data.size[0],data.size[1])))
+
+func _poultry_lod_route(a: Dictionary,from: Vector2,goal: Vector2) -> PackedVector2Array:
+	var body=nodes_by_eco.get(int(a.id))
+	if body==null or not is_instance_valid(body):
+		body=_spawn_animal(a)
+	_configure_poultry(body,a)
+	return AnimalRoute.plan(body,goal,poultry_route_bounds(from,goal),from)
+
 ## An owned cow close to `p` (her node), or null: enables milking and feeding actions only next to her.
 func owned_cow_near(p: Vector2,radius: float):
 	for a in fauna:
@@ -1086,13 +1156,19 @@ func food_here(id: int) -> float:
 	var a=fauna_individual(id)
 	if a==null:
 		return 0.0
-	return Fauna.food_available(sim.state.farm,a.kind,a.x,a.y)
+	var available: float=Fauna.food_available(sim.state.farm,a.kind,a.x,a.y)
+	if sim.is_campaign() and PoultryCare.can_feed(sim.state.farm,a):
+		available+=float(sim.camp().trough.C)
+	return available
 
 func animal_feed(id: int,minutes: float) -> float:
 	var a=fauna_individual(id)
 	if a==null:
 		return 0.0
-	return Fauna.feed(sim.state.fauna,sim.state.farm,a,minutes)
+	var consumed: float=Fauna.feed(sim.state.fauna,sim.state.farm,a,minutes)
+	if consumed>0.0:
+		_update_trough_visual()
+	return consumed
 
 func fox_attempt(id: int,prey: Node) -> bool:
 	var fox=fauna_individual(id)
@@ -1242,7 +1318,7 @@ func _refresh_world_visuals(force: bool) -> void:
 			atlas.region=Rect2(r[0],r[1],r[2],r[3])
 			sp.position=Vector2(roundf(-r[2]/2.0),-r[3]+3)
 	var farm: Dictionary=sim.state.farm
-	_set_prop("comedouro",0 if farm.garden.stock.cropC<=1e-6 else 1 if farm.garden.stock.cropC<1.0 else 2)
+	_update_trough_visual()
 	var tank: float=farm.world.steward.tankMm if farm.world.get("steward") is Dictionary else 0.0
 	_set_prop("bebedouro",0 if tank<0.3 else 1 if tank<2.0 else 2)
 	beds.queue_redraw()
@@ -1262,6 +1338,15 @@ func _load_tree_art() -> void:
 			var tx=load("res://data/"+str(j[k].file))
 			if tx is Texture2D:
 				tree_art[k]=tx
+
+func _update_trough_visual() -> void:
+	if sim==null or not props.has("comedouro"):
+		return
+	var feed: float=float(sim.camp().trough.C) if sim.is_campaign() else float(sim.state.farm.garden.stock.cropC)
+	var frame: int=0 if feed<=1e-6 else 1 if feed<1.0 else 2
+	if int(props.comedouro.get("shown_frame",-1))!=frame:
+		_set_prop("comedouro",frame)
+		props.comedouro.shown_frame=frame
 
 func _set_prop(kind: String,frame: int) -> void:
 	if not props.has(kind):
@@ -1450,21 +1535,50 @@ func _build_ui() -> void:
 	money_label=_label(world_hud,Vector2(436,34),12)       # M18 lote 3: moedas logo abaixo da barra (antes flutuavam a 76 px)
 	money_label.visible=false
 	hint_label=_label(world_hud,Vector2(14,44),11)         # M18 lote 3: objetivo em chip pequeno abaixo do bloco de data/clima; esmaece quando não muda
+	for l in [status,info,hint_label,money_label,stock_label]:
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	layout_hud()
 	get_viewport().size_changed.connect(layout_hud)
+
+func _hud_safe_insets() -> Vector2:
+	return UiLayout.safe_insets(self)
+
+## Mede com a fonte escolhida e deixa o Label quebrar linhas dentro da largura disponível.
+## A altura é recalculada também quando o texto encolhe; não conserva o tamanho de um alerta anterior.
+func _fit_hud_label(l: Label,max_width: float) -> void:
+	var font: Font=l.get_theme_font("font")
+	var font_size: int=l.get_theme_font_size("font_size")
+	var natural_width: float=0.0
+	for paragraph in l.text.split("\n"):
+		natural_width=maxf(natural_width,font.get_string_size(paragraph,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x)
+	l.size.x=minf(ceilf(natural_width),max_width)
+	l.size.y=l.get_minimum_size().y
 
 ## M16: HUD ancorado nos dois lados do viewport horizontal e dentro da área segura (recorte da câmera frontal).
 func layout_hud() -> void:
 	if status==null or hud_bar==null:
 		return
 	var dx: float=UiLayout.extra(self)
-	var ins: Vector2=UiLayout.safe_insets(self)
+	var ins: Vector2=_hud_safe_insets()
+	var right_x: float=436.0+dx-ins.y
+	var left_width: float=maxf(64.0,right_x-(14.0+ins.x)-24.0)
+	var right_width: float=maxf(64.0,UiLayout.viewport_w(self)-ins.y-right_x-14.0)
 	for l in [status,info,hint_label]:
 		l.position.x=14.0+ins.x
+		_fit_hud_label(l,left_width)
+	hint_label.position.y=status.position.y+status.size.y+10.0
+	hud_bar.position.x=right_x
+	hud_bar.size=hud_bar.get_combined_minimum_size()
 	for l in [stock_label,money_label]:
-		l.position.x=436.0+dx-ins.y
-	hud_bar.position.x=436.0+dx-ins.y
+		l.position.x=right_x
+		_fit_hud_label(l,right_width)
+	money_label.position.y=maxf(34.0,hud_bar.position.y+hud_bar.size.y+6.0)
+	stock_label.position.y=money_label.position.y
+	if money_label.visible and not money_label.text.is_empty():
+		stock_label.position.y+=money_label.size.y+10.0
 	message.position.x=120.0+dx*0.5
+	for l in [status,info,stock_label,money_label,hint_label]:
+		_hud_panel_for(l)
 
 func _label(parent: Node,pos: Vector2,size: int) -> Label:
 	var l=Label.new()
@@ -1484,6 +1598,7 @@ func apply_text_scale() -> void:
 	for l in hud_labels:
 		if is_instance_valid(l):
 			l.add_theme_font_size_override("font_size",roundi(float(l.get_meta("base_size",11))*Prefs.text_scale()))
+	layout_hud()
 
 func _button(parent: Node,text: String,cb: Callable) -> Button:
 	var b=Button.new()
@@ -1556,9 +1671,8 @@ func _hud_panel_for(l: Label) -> void:
 		hud_panels[l]=pnl
 	var pn: Panel=hud_panels[l]
 	pn.visible=l.visible and l.text.strip_edges()!=""
-	var ms: Vector2=l.get_minimum_size()
 	pn.position=l.position+Vector2(-8,-3)
-	pn.size=ms+Vector2(16,6)
+	pn.size=l.size+Vector2(16,6)
 
 func _toggle_speed() -> void:
 	speed_index=(speed_index+1)%SPEEDS.size()
@@ -1900,9 +2014,6 @@ func _on_info_input(ev: InputEvent) -> void:
 		_update_hud()
 
 func _update_hud() -> void:
-	for hl in [status,info,stock_label,money_label,hint_label]:
-		if hl!=null:
-			_hud_panel_for(hl)
 	var cal=sim.calendar()
 	var w: Dictionary=cal.weather
 	var region_names: Array=["Vale do Amieiro","Povoado e Lagoa","Campos Baixos","Mata Alta"]
@@ -1932,7 +2043,6 @@ func _update_hud() -> void:
 			hint_t0=Time.get_ticks_msec()
 		var hint_a: float=1.0 if float(Time.get_ticks_msec()-hint_t0)<14000.0 else 0.5
 		hint_label.modulate.a=hint_a
-		hint_label.position.y=status.position.y+status.get_minimum_size().y+10.0          # abaixo do bloco de data/clima, qualquer que seja o número de linhas
 		if hud_panels.has(hint_label):
 			hud_panels[hint_label].modulate.a=hint_a
 		if menu_button!=null:
@@ -1970,10 +2080,11 @@ func _update_hud() -> void:
 		if plot_target!=selected_plot:
 			selected_plot=plot_target
 			beds.queue_redraw()
-		_hud_panel_for(stock_label)
 	touch.set("tool_count",options)
 	touch.set("tool_label",tn[0])
 	touch.set("tool_sub",tn[1])
+	# PF-38: conteúdo primeiro, geometria e molduras depois, no mesmo quadro.
+	layout_hud()
 	touch.queue_redraw()
 
 ## Water for the hero (M10): depth from the bank distance, wading/swimming slows and tires (colder water costs more),
@@ -2436,6 +2547,8 @@ func _capture(folder: String) -> void:
 		ok=await preload("res://scripts/qa_pedidos.gd").run(self,folder)
 	elif "--primeiro-dia" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_first_day.gd").run(self,folder)
+	elif "--manejo" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_husbandry.gd").run(self,folder)
 	elif "--ui" in OS.get_cmdline_user_args():
 		ok=await Capture.run_ui(self,folder)
 	elif "--estacoes" in OS.get_cmdline_user_args():

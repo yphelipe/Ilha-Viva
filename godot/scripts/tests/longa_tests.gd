@@ -7,6 +7,7 @@ const Mor=preload("res://scripts/sim/moradores.gd")
 const S=preload("res://scripts/tests/scenarios.gd")
 const WT=preload("res://scripts/tests/world_tests.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
+const PoultryCare=preload("res://scripts/sim/poultry_care.gd")
 var failures: Array=[]
 var notes: Dictionary={}
 
@@ -16,8 +17,10 @@ func check(c: bool,m: String) -> void:
 		push_error("FALHA: "+m)
 
 func make():
-	var w=S.make({"profile":"campaign","coop":{"x":915.0,"y":315.0},"delivery":{"x":735.0,"y":438.0}})
+	var home: Vector2=PoultryCare.shelter_point({})
+	var w=S.make({"profile":"campaign","coop":{"x":home.x,"y":home.y},"delivery":{"x":735.0,"y":438.0}})
 	w.camp().structures.galinheiro.state="reparado"
+	w.camp().doors.galinheiro=true
 	w.buy("galinha",3.0,"l0")
 	w.buy("galo",1.0,"l1")
 	w.buy("racao",100.0,"l2")
@@ -25,10 +28,6 @@ func make():
 	return w
 
 func day(w) -> void:
-	for a in w.state.fauna.animals:
-		if a.alive and a.kind in ["hen","rooster"] and str(a.get("owner",""))!="":
-			a.x=915.0
-			a.y=320.0
 	if int(w.state.farm.world.day)==102:
 		w.collect_delivered()
 	w.camp().needs.energy=1.0
@@ -36,6 +35,20 @@ func day(w) -> void:
 	for h in range(24*4):
 		w.advance(15.0)
 		var cal=w.calendar()
+		# A rotina de manejo abre para o cocho exterior e só fecha após o retorno ao abrigo.
+		# O LOD move as aves; não há reposicionamento diário nem ração concedida.
+		if int(cal.hour)==6 and int(cal.min)==0:
+			w.camp().doors.galinheiro=true
+		elif int(cal.hour)==20 and int(cal.min)==0:
+			var present: int=0
+			var inside: bool=true
+			for a in w.state.fauna.animals:
+				if bool(a.alive) and PoultryCare.is_owned(a):
+					present+=1
+					inside=inside and PoultryCare.inside_coop(w.camp(),Vector2(float(a.x),float(a.y)))
+			check(inside,"aves recolhidas antes de fechar a porta na fixture longa")
+			if present>0:
+				w.camp().doors.galinheiro=false
 		var wd: Dictionary=Mor.world_from_state(w.state,float(cal.hour)+float(cal.min)/60.0,float(cal.weather.rainMm),float(cal.weather.tempC))
 		wd["month"]=int(cal.month)
 		Mor.step(w.state,15.0,wd)

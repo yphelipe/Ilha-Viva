@@ -53,9 +53,9 @@ static func _act(world: Node2D,kind: String,extra: Dictionary={}) -> bool:
 	push_error("PF37_FIRST_DAY_SCENE: ação indisponível: "+kind+" "+JSON.stringify(extra))
 	return false
 
-static func run(world: Node2D,folder: String) -> bool:
+static func run(world: Node2D,folder: String,take_images: bool=true) -> bool:
 	DirAccess.make_dir_recursive_absolute(folder)
-	var stats: Dictionary={"checks":0,"failures":0,"images":0,"rendered":not "--qa-no-images" in OS.get_cmdline_user_args(),"positions_scripted":true,"resources_granted":false}
+	var stats: Dictionary={"checks":0,"failures":0,"images":0,"rendered":take_images and not "--qa-no-images" in OS.get_cmdline_user_args(),"positions_scripted":true,"resources_granted":false}
 	await world.get_tree().process_frame
 	world._setup_residents()
 	world._step_residents(0.0)
@@ -179,10 +179,14 @@ static func run(world: Node2D,folder: String) -> bool:
 	print("PF37_COOP_ENTRY ",JSON.stringify(stats.coop_entry))
 	if not _check(stats,collision==null and world.active_room=="galinheiro","porta aberta permite a entrada física no galinheiro"):
 		return false
+	# PF38: the existing trough is outside; use the action at its real position.
+	var inside_position: Vector2=world.hero.position
+	Capture._place(world,preload("res://scripts/sim/poultry_care.gd").feeding_point(c)+Vector2(0,10))
 	if not await _act(world,"trough"):
 		return false
 	if not _check(stats,Campaign.qty(c,"racao")==9.0 and is_equal_approx(float(c.trough.C)/Campaign.FEED_C_PER_KG,1.0),"manejo transfere um kg de ração comprada para o cocho"):
 		return false
+	Capture._place(world,inside_position)
 	if not await _shot(world,folder,"pf37_06_manejo_cocho",stats):
 		return false
 	var path: String="user://pf37-scene-%d.save" % OS.get_process_id()

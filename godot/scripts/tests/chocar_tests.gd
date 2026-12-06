@@ -5,6 +5,7 @@ extends SceneTree
 const WorldSim=preload("res://scripts/sim/world_sim.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
 const Campaign=preload("res://scripts/sim/campaign.gd")
+const PoultryCare=preload("res://scripts/sim/poultry_care.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
 const S=preload("res://scripts/tests/scenarios.gd")
 const WT=preload("res://scripts/tests/world_tests.gd")
@@ -17,8 +18,10 @@ func check(c: bool,m: String) -> void:
 		push_error("FALHA: "+m)
 
 func make():
-	var w=S.make({"profile":"campaign","coop":{"x":915.0,"y":315.0},"delivery":{"x":735.0,"y":438.0}})
+	var home: Vector2=PoultryCare.shelter_point({})
+	var w=S.make({"profile":"campaign","coop":{"x":home.x,"y":home.y},"delivery":{"x":735.0,"y":438.0}})
 	w.camp().structures.galinheiro.state="reparado"
+	w.camp().doors.galinheiro=true
 	return w
 
 func balances(w,label: String) -> void:
@@ -29,14 +32,21 @@ func balances(w,label: String) -> void:
 	check(absf(r.faunaResidualC)<1e-6 and absf(r.faunaResidualN)<1e-6,"%s: balanço fauna %s %s" % [label,r.faunaResidualC,r.faunaResidualN])
 
 func day(w) -> void:
-	# in the game the animal nodes walk to the coop and report their position; headless, put the owned poultry at the coop door
-	for a in w.state.fauna.animals:
-		if a.alive and a.kind in ["hen","rooster"] and str(a.get("owner",""))!="":
-			a.x=915.0
-			a.y=320.0
+	# PF-38: o LOD conduz as aves ao cocho exterior e ao abrigo real.
+	# A fixture abre de manhã e fecha depois do recolhimento, sem transportar aves.
+	w.camp().doors.galinheiro=true
 	w.camp().needs.energy=1.0
 	w.fill_trough(0.5)
-	w.advance(1440.0)
+	var until_evening: float=1200.0-float(w.state.minute)
+	w.advance(until_evening)
+	var poultry: Array=owned(w,"hen")+owned(w,"rooster")
+	var inside: bool=true
+	for a in poultry:
+		inside=inside and PoultryCare.inside_coop(w.camp(),Vector2(float(a.x),float(a.y)))
+	check(inside,"aves recolhidas antes de fechar a porta na fixture de choca")
+	if not poultry.is_empty():
+		w.camp().doors.galinheiro=false
+	w.advance(1440.0-until_evening)
 
 func owned(w,kind: String) -> Array:
 	var out: Array=[]
@@ -186,10 +196,13 @@ func _init() -> void:
 	var ws=make()
 	var wu=make()
 	wu.camp().structures.galinheiro.state="ruina"
+	# Contraste térmico isolado: mesmo ponto dentro do piso canônico, só a reforma varia.
+	var shelter: Vector2=PoultryCare.shelter_point(ws.camp())
 	for w_ in [ws,wu]:
-		Fauna.spawn_hen(w_.state.fauna,915.0,320.0)
+		Fauna.spawn_hen(w_.state.fauna,shelter.x,shelter.y)
 	var ra: Dictionary=Fauna.alive_of(ws.state.fauna,"hen")[0]
 	var rb: Dictionary=Fauna.alive_of(wu.state.fauna,"hen")[0]
+	check(PoultryCare.sheltered(ws.state.farm,ra) and not PoultryCare.sheltered(wu.state.farm,rb),"fixture térmica distingue abrigo reformado de ruína na mesma posição")
 	var res0: float=float(ra.reserve.C)
 	for i in range(2):
 		Fauna.metabolize(ws.state.fauna,ws.state.farm,1440.0,-6.0)

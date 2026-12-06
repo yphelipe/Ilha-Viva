@@ -6,6 +6,7 @@ const Campaign=preload("res://scripts/sim/campaign.gd")
 const Save=preload("res://scripts/sim/save_store.gd")
 const Progress=preload("res://scripts/sim/progress.gd")
 const S=preload("res://scripts/tests/scenarios.gd")
+const PoultryCare=preload("res://scripts/sim/poultry_care.gd")
 var failures: Array=[]
 var notes: Dictionary={}
 
@@ -15,9 +16,27 @@ func check(c: bool,m: String) -> void:
 		push_error("FALHA: "+m)
 
 func make(extra: Dictionary={}):
-	var o={"profile":"campaign","coop":{"x":915.0,"y":315.0},"delivery":{"x":735.0,"y":438.0}}
+	var home: Vector2=PoultryCare.shelter_point({})
+	var o={"profile":"campaign","coop":{"x":home.x,"y":home.y},"delivery":{"x":735.0,"y":438.0}}
 	o.merge(extra)
 	return S.make(o)
+
+func care_day(w,close_at_night: bool=true) -> void:
+	# Rotina da fixture: dá acesso ao cocho e aguarda o retorno espontâneo pelo LOD.
+	# Não altera posições nem acrescenta alimento ao estoque comprado.
+	w.camp().doors.galinheiro=true
+	var until_evening: float=1200.0-float(w.state.minute)
+	w.advance(until_evening)
+	var present: int=0
+	var inside: bool=true
+	for a in w.state.fauna.animals:
+		if bool(a.alive) and PoultryCare.is_owned(a):
+			present+=1
+			inside=inside and PoultryCare.inside_coop(w.camp(),Vector2(float(a.x),float(a.y)))
+	if close_at_night and present>0:
+		check(inside,"aves recolhidas antes de fechar a porta na fixture de campanha")
+		w.camp().doors.galinheiro=false
+	w.advance(1440.0-until_evening)
 
 func balances(w,label: String) -> void:
 	var v=w.validate()
@@ -25,6 +44,61 @@ func balances(w,label: String) -> void:
 	var r=w.report()
 	check(absf(r.landResidualC)<1e-6 and absf(r.landResidualN)<1e-6,"%s: balanço terrestre C=%s N=%s" % [label,r.landResidualC,r.landResidualN])
 	check(absf(r.faunaResidualC)<1e-6 and absf(r.faunaResidualN)<1e-6,"%s: balanço fauna %s %s" % [label,r.faunaResidualC,r.faunaResidualN])
+
+func protection_challenge(snapshot: Dictionary) -> Dictionary:
+	# Desafio causal explícito, separado das 260 noites espontâneas abaixo.
+	# Dois clones do mesmo estado; muda só a porta. Não altera sorteio, fome ou cobertura.
+	var closed=WorldSim.new()
+	var opened=WorldSim.new()
+	closed.setup(snapshot.duplicate(true))
+	opened.setup(snapshot.duplicate(true))
+	closed.camp().doors.galinheiro=false
+	opened.camp().doors.galinheiro=true
+	var same: Dictionary=opened.state.duplicate(true)
+	same.farm.campaign.doors.galinheiro=false
+	check(var_to_bytes(closed.state)==var_to_bytes(same),"clones do desafio diferem somente pela porta")
+	var hens: Array=Fauna.alive_of(closed.state.fauna,"hen").filter(func(a): return PoultryCare.is_owned(a))
+	var foxes: Array=Fauna.alive_of(closed.state.fauna,"fox")
+	check(not hens.is_empty() and not foxes.is_empty(),"desafio usa ave comprada e raposa já vivas no estado real")
+	if hens.is_empty() or foxes.is_empty():
+		return {}
+	var closed_hen: Dictionary=hens[0]
+	var closed_fox: Dictionary=foxes[0]
+	var open_hen: Dictionary=Fauna.find(opened.state.fauna,int(closed_hen.id))
+	var open_fox: Dictionary=Fauna.find(opened.state.fauna,int(closed_fox.id))
+	check(PoultryCare.sheltered(closed.state.farm,closed_hen) and PoultryCare.sheltered(opened.state.farm,open_hen),"mesma ave permanece dentro do abrigo nos dois braços")
+	var closed_before: PackedByteArray=var_to_bytes(closed.state)
+	var inventory_before: PackedByteArray=var_to_bytes(closed.camp().inv)
+	var trough_before: PackedByteArray=var_to_bytes(closed.camp().trough)
+	var totals_before: Dictionary=Fauna.totals(closed.state.fauna)
+	var attempts_before: int=int(closed.state.fauna.attempts)
+	var kills_before: int=int(closed.state.fauna.kills)
+	var requests: int=0
+	var closed_losses: int=0
+	var open_losses: int=0
+	for i in range(64):
+		requests+=1
+		if Fauna.attempt_kill(closed.state.fauna,closed.state.farm,closed_fox,closed_hen,closed.day()):
+			closed_losses+=1
+		if Fauna.attempt_kill(opened.state.fauna,opened.state.farm,open_fox,open_hen,opened.day()):
+			open_losses+=1
+			break
+	check(closed_losses==0 and int(closed.state.fauna.attempts)==attempts_before and int(closed.state.fauna.kills)==kills_before,"porta fechada impede tentativa efetiva e perda no desafio")
+	check(var_to_bytes(closed.state)==closed_before,"tentativas bloqueadas preservam integralmente o clone fechado")
+	check(open_losses>0 and int(opened.state.fauna.attempts)>attempts_before and int(opened.state.fauna.kills)==kills_before+open_losses,"porta aberta permite perda no desafio explícito, com sorteio intacto")
+	var totals_after: Dictionary=Fauna.totals(opened.state.fauna)
+	check(absf(float(totals_after.C)-float(totals_before.C))<1e-9 and absf(float(totals_after.N)-float(totals_before.N))<1e-9,"predação transfere corpo à carcaça, sem criar ou perder C/N")
+	check(var_to_bytes(opened.camp().inv)==inventory_before and var_to_bytes(opened.camp().trough)==trough_before,"desafio não concede nem consome estoque de ração")
+	balances(closed,"desafio fechado")
+	balances(opened,"desafio aberto")
+	return {"explicit_requests":requests,"day":closed.day(),"minute":closed.state.minute,
+		"hen_id":closed_hen.id,"hen_position":[closed_hen.x,closed_hen.y],
+		"closed_losses":closed_losses,"open_losses":open_losses,
+		"closed_effective_attempts":int(closed.state.fauna.attempts)-attempts_before,
+		"open_effective_attempts":int(opened.state.fauna.attempts)-attempts_before,
+		"totals_before":totals_before,"totals_after":totals_after,
+		"closed_state_unchanged":var_to_bytes(closed.state)==closed_before,
+		"limit":"Tentativas provocadas no modelo; não mede frequência espontânea nem percurso físico da raposa."}
 
 func wood_up(w,kg: float) -> void:
 	# gather wood from the richest cells until `kg` kg C is in the inventory
@@ -165,19 +239,19 @@ func _init() -> void:
 	check(bh.ok,"compra da galinha: "+bh.message)
 	check(Fauna.alive_of(w3.state.fauna,"hen").is_empty(),"galinha ainda não entregue")
 	for i in range(2):
-		w3.advance(1440.0)
+		care_day(w3)
 	check(w3.owned_hens()==1,"galinha entregue uma única vez")
 	check(not w3.buy("galinha",5.0,"h-2").ok,"capacidade do galinheiro respeitada")
 	check(w3.buy("racao",40.0,"r-1").ok,"compra de ração")
 	for i in range(2):
-		w3.advance(1440.0)
+		care_day(w3)
 	check(w3.collect_delivered().ok,"entrega recebida da caixa do portão")
 	check(Campaign.qty(cc,"racao")>=39.0,"ração no inventário")
 	var fill=w3.fill_trough(5.0)
 	check(fill.ok,"cocho abastecido: "+fill.message)
 	var eggs0: int=int(cc.nest.eggs)
 	for i in range(30):
-		w3.advance(1440.0)
+		care_day(w3)
 		if i%3==0:
 			w3.fill_trough(1.0)
 	var eggs=int(cc.counters.eggsLaid)
@@ -207,30 +281,53 @@ func _init() -> void:
 	var lost_closed=0
 	var lost_open=0
 	var blocked=0
+	var protection_scenarios: Array=[]
+	var challenge_state: Dictionary={}
 	for mode in ["closed","open"]:
 		for seed in [4801,17,903]:
 			var wp=make({"seed":seed})
 			var cp=wp.camp()
 			cp.structures.galinheiro.state="reparado"
 			cp.doors.galinheiro=(mode=="open")
-			cp.money=500
-			wp.buy("galinha",2.0,"hp")
+			# O contraste é a porta. As duas aves e os mesmos 100 kg saem do saldo inicial.
+			# Sem esse manejo, a fome eliminava todas as aves antes da comparação de proteção.
+			check(wp.buy("galinha",2.0,"hp").ok,"compra das aves do contraste de proteção")
+			check(wp.buy("racao",100.0,"rp").ok,"ração comprada igualmente nos dois braços de proteção")
+			check(int(cp.fin.expenses)<=Campaign.START_MONEY and int(cp.money)>=0,"proteção cabe nas 500 moedas iniciais")
+			var tracked: Array=[]
 			for i in range(260):
-				wp.advance(1440.0)
+				if not cp.delivered.is_empty():
+					check(wp.collect_delivered().ok,"ração retirada da caixa para o contraste de proteção")
+				var ration: float=minf(0.4,minf(Campaign.qty(cp,"racao"),maxf(0.0,6.0-float(cp.trough.C)/Campaign.FEED_C_PER_KG)))
+				if ration>1e-6:
+					check(wp.fill_trough(ration).ok,"abastecimento com o estoque comprado para proteção")
+				care_day(wp,mode=="closed")
 				if i==2:
 					check(wp.owned_hens()>=1,"galinhas entregues (%s)" % mode)
+					for a in wp.state.fauna.animals:
+						if PoultryCare.is_owned(a):
+							tracked.append(a)
+			for a in tracked:
+				check(str(a.cause)!="hunger","contraste de porta não perde aves por fome")
+			check(int(cp.money)==Campaign.START_MONEY+int(cp.fin.income)+int(cp.fin.get("rewards",0))-int(cp.fin.expenses),"orçamento de proteção fecha sem concessão de saldo")
+			protection_scenarios.append({"mode":mode,"seed":seed,"expenses":cp.fin.expenses,"rewards":cp.fin.get("rewards",0),"money":cp.money,"feed_inventory":Campaign.qty(cp,"racao"),"living_hens":wp.owned_hens(),"lost":cp.flags.hens_lost,"blocked":cp.flags.fox_blocked})
 			if mode=="closed":
 				lost_closed+=int(cp.flags.hens_lost)
 				blocked+=int(cp.flags.fox_blocked)
+				if seed==4801:
+					challenge_state=wp.state.duplicate(true)
 			else:
 				lost_open+=int(cp.flags.hens_lost)
 			balances(wp,"protecao "+mode)
 	check(lost_closed==0,"porta fechada e galinheiro reformado: nenhuma galinha perdida (%d)" % lost_closed)
-	check(lost_open>0,"porta aberta à noite expõe as galinhas (%d perdas)" % lost_open)
 	check(blocked>0,"raposa bloqueada pela porta gera aviso de pegadas (%d)" % blocked)
+	# O aberto pode escapar de todos os sorteios espontâneos. O desafio pareado prova
+	# a consequência da exposição sem exigir morte aleatória nas três sementes.
+	notes.protection_challenge=protection_challenge(challenge_state)
 	notes.hens_lost_closed=lost_closed
 	notes.hens_lost_open=lost_open
 	notes.fox_blocked=blocked
+	notes.protection_scenarios=protection_scenarios
 	# ---- 11. eating and drinking
 	var w5=make()
 	var c5=w5.camp()

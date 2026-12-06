@@ -6,6 +6,8 @@ const Oport=preload("res://scripts/sim/oportunidades.gd")
 const Climate=preload("res://scripts/sim/climate.gd")
 const Farm=preload("res://scripts/sim/farm.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+const PoultryCare=preload("res://scripts/sim/poultry_care.gd")
+const Movimento=preload("res://scripts/sim/movimento.gd")
 const Regional=preload("res://scripts/sim/fauna_regional.gd")
 const Reimplantacao=preload("res://scripts/sim/reimplantacao.gd")
 const Aquatic=preload("res://scripts/aquatic.gd")
@@ -17,11 +19,16 @@ const Appearance=preload("res://scripts/sim/appearance.gd")
 const SCHEMA=3
 const SEED=4801
 const START_MINUTE=6*60+30
+const POULTRY_STEP_MINUTES: float=10.0
 
 var state: Dictionary={}
 var events: Array=[]
 var observed: bool=false
 var sleeping: bool=false
+## Runtime adapters are not serialized. The scene supplies real swept physics;
+## a standalone model uses PoultryCare's canonical geometry with declared limits.
+var poultry_route_provider: Callable=Callable()
+var dirty_positions: Dictionary={}
 
 ## opts: seed, rain (precipitation multiplier), temp (offset C), cows, rabbits_extra,
 ## drop (species list to omit), trees (array of [x,y] canopy positions).
@@ -71,6 +78,7 @@ static func _climate(world: Dictionary,seed: int,rain: float,temp: float) -> Dic
 
 func setup(s: Dictionary) -> void:
 	state=s
+	dirty_positions.clear()
 	Reimplantacao.migrate(state)       # M17-B: saves anteriores à reimplantação do galinheiro (idempotente)
 
 func day() -> int:
@@ -111,7 +119,11 @@ func advance(minutes: float) -> Array:
 	while minutes>0:
 		sync_regional_fauna()
 		var step=minf(minutes,1440.0-state.minute)
-		Fauna.metabolize(state.fauna,state.farm,step,air_temp())
+		var poultry_lod: bool=is_campaign() and (not observed or sleeping)
+		var temperature: float=air_temp()
+		Fauna.metabolize(state.fauna,state.farm,step,temperature,poultry_lod)
+		if poultry_lod:
+			_advance_poultry(step,temperature)
 		if state.farm.has("campaign"):
 			Campaign.tick_needs(state.farm.campaign,step,sleeping,sleeping and air_temp()<5.0 and not Campaign.stove_lit(state))
 			for e in Campaign.progress_work(state,step):
@@ -124,6 +136,86 @@ func advance(minutes: float) -> Array:
 			state.minute=0.0
 			sync_regional_fauna()
 	return out
+
+## Owned poultry walks only while unobserved or during an explicit time skip.
+## The other species retain their existing ecology and timing. No animal is
+## repositioned to a destination, and empty/blocked routes consume no food.
+func _advance_poultry(minutes: float,temperature: float) -> void:
+	var owned: Array=[]
+	for animal in state.fauna.animals:
+		if bool(animal.alive) and PoultryCare.is_owned(animal):
+			owned.append(animal)
+	if owned.is_empty():
+		return
+	var elapsed: float=0.0
+	var home: Vector2=PoultryCare.shelter_point(camp())
+	while elapsed<minutes-1e-9:
+		var clock: float=float(state.minute)+elapsed
+		var step: float=minf(POULTRY_STEP_MINUTES,minutes-elapsed)
+		# A step may not straddle dawn or the existing 19:30 rest boundary.
+		for boundary in [PoultryCare.DAY_START*60.0,PoultryCare.DAY_END*60.0]:
+			if clock<boundary-1e-9:
+				step=minf(step,boundary-clock)
+		var hour: float=clock/60.0
+		var daylight: bool=hour>=PoultryCare.DAY_START and hour<PoultryCare.DAY_END
+		for animal in owned:
+			Fauna.metabolize_animal(state.fauna,state.farm,animal,step,temperature)
+			if bool(animal.away):
+				continue
+			if home.is_finite():
+				animal.home=[home.x,home.y]
+			var needs_food: bool=Fauna.poultry_needs_food(animal)
+			if daylight and needs_food and PoultryCare.can_feed(state.farm,animal):
+				Fauna.feed(state.fauna,state.farm,animal,step)
+				continue
+			var target: Vector2=PoultryCare.desired_target(state.farm,animal,hour,needs_food)
+			if target.is_finite():
+				var remaining: float=_walk_poultry(animal,target,step,"forage" if daylight else "home")
+				if daylight and remaining>0.0 and Fauna.poultry_needs_food(animal) and PoultryCare.can_feed(state.farm,animal):
+					Fauna.feed(state.fauna,state.farm,animal,remaining)
+			elif daylight and needs_food:
+				# No purchased ration: only biomass at this actual position.
+				Fauna.feed(state.fauna,state.farm,animal,step)
+		elapsed+=step
+
+func _walk_poultry(animal: Dictionary,target: Vector2,minutes: float,behavior: String) -> float:
+	var origin: Vector2=Vector2(float(animal.x),float(animal.y))
+	if origin.distance_to(target)<=0.1:
+		return minutes
+	var route: PackedVector2Array=PackedVector2Array()
+	if poultry_route_provider.is_valid():
+		var result=poultry_route_provider.call(animal,origin,target)
+		if result is PackedVector2Array:
+			route=result
+	else:
+		route=PoultryCare.route(camp(),origin,target)
+	if route.size()<2 or route[0].distance_to(origin)>0.1 or route[-1].distance_to(target)>0.1:
+		return 0.0
+	var speed: float=Movimento.speed_px(str(animal.kind),behavior)
+	if speed<=0.0:
+		return 0.0
+	var budget: float=speed*minutes
+	var at: Vector2=origin
+	for i in range(1,route.size()):
+		var distance: float=at.distance_to(route[i])
+		if not route[i].is_finite():
+			return 0.0
+		if distance>budget:
+			at=at.move_toward(route[i],budget)
+			budget=0.0
+			break
+		at=route[i]
+		budget-=distance
+	if at!=origin:
+		animal.x=at.x
+		animal.y=at.y
+		dirty_positions[int(animal.id)]=at
+	return budget/speed
+
+func take_poultry_positions() -> Dictionary:
+	var positions: Dictionary=dirty_positions.duplicate()
+	dirty_positions.clear()
+	return positions
 
 func end_day() -> Array:
 	var cl=climate()
@@ -138,9 +230,11 @@ func end_day() -> Array:
 				if str(sp.item)=="vaca":
 					Fauna.spawn_cow(state.fauna,float(dl.x)+20.0,float(dl.y)+10.0)
 				elif str(sp.item)=="galo":
-					Fauna.spawn_rooster(state.fauna,float(dl.x)+i*6.0,float(dl.y))
+					# Future deliveries start south of the crate's solid foot.
+					# Existing birds and saved positions are never relocated here.
+					Fauna.spawn_rooster(state.fauna,float(dl.x)+i*6.0,float(dl.y)+6.0)
 				else:
-					Fauna.spawn_hen(state.fauna,float(dl.x)+i*6.0,float(dl.y))
+					Fauna.spawn_hen(state.fauna,float(dl.x)+i*6.0,float(dl.y)+6.0)
 	SoloVivo.daily(state.farm,state.fauna)       # animals trample, grass recovers, infiltration refreshes (feeds the soil step below)
 	var has_eco: bool=state.farm.has("eco")
 	if has_eco:

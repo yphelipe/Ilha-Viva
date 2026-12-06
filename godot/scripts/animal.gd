@@ -8,6 +8,7 @@ const RigDb = preload("res://scripts/sim/rig_db.gd")
 const SPEEDS = {"fox":38.0,"rabbit":58.0,"hen":30.0,"rooster":30.0,"cow":15.0,"squirrel":46.0,"cardinal":52.0}
 const LEGACY_TURN = 8.0
 const AgentAI=preload("res://scripts/sim/agent_ai.gd")
+const AnimalRoute=preload("res://scripts/animal_route.gd")
 const SIGHT = {"fox":165.0,"rabbit":80.0,"hen":70.0,"rooster":75.0,"cow":48.0,"squirrel":95.0,"cardinal":85.0}
 const HOLD = 0.22            ## minimum seconds a pose (clip) stays on screen
 const FLIP_HOLD = 0.18       ## horizontal velocity must persist this long to turn
@@ -72,6 +73,14 @@ var dir_timer: float = 0.0
 var distance_total: float = 0.0
 var gait_changes: int = 0
 var scripted: bool = false   ## QA/video stage drives state and target externally
+var care_route: PackedVector2Array=PackedVector2Array()
+var care_goal: Vector2=Vector2.INF
+var care_route_index: int=0
+var care_route_revision: int=-1
+var care_retry: float=0.0
+var care_stuck: float=0.0
+var following_care: bool=false
+var care_plans: int=0
 
 func _ready() -> void:
 	home=position
@@ -79,7 +88,7 @@ func _ready() -> void:
 	rng.seed=4201+animal_id*117+kind.hash()
 	state_time=rng.randf_range(0.5,2.0)
 	collision_layer=2
-	collision_mask=5      # camada 1 = terreno/prédios/árvores; camada 4 = lacre de porta (animal nunca entra em prédio). Antes: =1 aqui sobrescrevia a máscara dada pelo mundo (o córrego, camada 2, segue sem bloquear: comportamento preservado, ver pendência PF-08)
+	collision_mask=5      # Terreno/prédios + lacres. O Vale autoriza somente o lacre do galinheiro para aves próprias. A água, camada 2, mantém o contrato anterior (PF-08).
 	motion_mode=CharacterBody2D.MOTION_MODE_FLOATING
 	var shape=CollisionShape2D.new()
 	var circle=CircleShape2D.new()
@@ -242,6 +251,7 @@ func _threat_from() -> Node2D:
 	return null
 
 func _decide() -> void:
+	following_care=false
 	var me=eco()
 	var hunger: float=me.hunger if me is Dictionary else 0.3
 	var dt_game: float=0.12*minutes_per_second()
@@ -272,6 +282,22 @@ func _decide() -> void:
 		return
 	if state in ["flee","alert"] and state_time>0:
 		return
+	# Purchased poultry shares its feeding/shelter contract with the model.
+	# Threat perception still has priority; a route never moves the body itself.
+	if world!=null and world.has_method("poultry_intent"):
+		var intent: Dictionary=world.poultry_intent(eco_id)
+		if not intent.is_empty():
+			if bool(intent.get("eat",false)):
+				_set_state("eat",0.25)
+				world.animal_feed(eco_id,dt_game)
+				return
+			if bool(intent.get("rest",false)):
+				_set_state("sleep",0.25)
+				return
+			target=intent.target
+			following_care=true
+			_set_state(str(intent.get("state","forage")),0.25)
+			return
 	if state_time>0 and state in ["eat","rest","sleep","wander","forage","idle","home"]:
 		if state=="eat" and world!=null and me is Dictionary:
 			var got: float=world.animal_feed(eco_id,dt_game)
@@ -431,6 +457,7 @@ func _target_speed() -> float:
 func _physics_process(delta: float) -> void:
 	if paused:
 		return
+	care_retry=maxf(0.0,care_retry-delta)
 	state_time-=delta
 	decision_time-=delta
 	cooldown=maxf(0,cooldown-delta)
@@ -442,12 +469,18 @@ func _physics_process(delta: float) -> void:
 	var want_speed: float=0.0
 	if moving and position.distance_to(target)>3:
 		want_speed=_target_speed()
-		var h0=position.direction_to(target)
-		for angle in [0.0,0.65,-0.65,1.3,-1.3]:
-			var v=h0.rotated(angle)
-			if not test_move(global_transform,v*maxf(5.0,maxf(speed,8.0)*delta)):
-				want_heading=v
-				break
+		if following_care and not scripted:
+			var waypoint: Vector2=_care_waypoint()
+			if waypoint!=Vector2.INF:
+				want_heading=position.direction_to(waypoint)
+				want_speed=minf(want_speed,position.distance_to(waypoint)/maxf(delta,0.0001))
+		else:
+			var h0=position.direction_to(target)
+			for angle in [0.0,0.65,-0.65,1.3,-1.3]:
+				var v=h0.rotated(angle)
+				if not test_move(global_transform,v*maxf(5.0,maxf(speed,8.0)*delta)):
+					want_heading=v
+					break
 		if want_heading==Vector2.ZERO:
 			want_speed=0.0
 	# Turning: limited angular rate, speed drops while the body is misaligned.
@@ -470,12 +503,40 @@ func _physics_process(delta: float) -> void:
 	var before=position
 	move_and_slide()
 	var displacement=position-before
+	if following_care and want_speed>0.1 and position.distance_to(target)>4.0:
+		care_stuck=care_stuck+delta if displacement.length()<0.01 else 0.0
+		if care_stuck>0.75:
+			care_route=PackedVector2Array()
+			care_retry=0.0
+			care_stuck=0.0
+	else:
+		care_stuck=0.0
 	if world!=null and displacement.length()>0.01:
 		world.animal_moved(eco_id,position)
 	if rig_ok:
 		_animate_rig(delta,displacement)
 	else:
 		_animate(delta,displacement)
+
+func _care_waypoint() -> Vector2:
+	var revision: int=world.poultry_route_revision() if world!=null else 0
+	if care_goal==Vector2.INF or care_goal.distance_to(target)>1.0 or revision!=care_route_revision:
+		care_goal=target
+		care_route=PackedVector2Array()
+		care_route_index=0
+		care_route_revision=revision
+		care_retry=0.0
+	if care_route.is_empty() and care_retry<=0.0:
+		var bounds: Rect2=world.poultry_route_bounds(position,target)
+		care_route=AnimalRoute.plan(self,target,bounds)
+		care_plans+=1
+		care_route_index=1 if care_route.size()>1 else 0
+		care_retry=3.0
+	while care_route_index<care_route.size() and position.distance_to(care_route[care_route_index])<2.5:
+		care_route_index+=1
+	if care_route_index>=care_route.size():
+		return Vector2.INF
+	return care_route[care_route_index]
 
 func _airborne() -> bool:
 	if rig_gait=="" or not rig_ok:

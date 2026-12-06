@@ -11,6 +11,7 @@ extends RefCounted
 ## and no rescue immigrant when a sex is missing. Parameters are illustrative
 ## gameplay hypotheses scaled by Kleiber (M^0.75), not calibrated field values.
 const Ecology=preload("res://scripts/sim/ecology.gd")
+const PoultryCare=preload("res://scripts/sim/poultry_care.gd")
 const AREA=100.0
 const CELL_W=192.0
 const CELL_H=112.0
@@ -44,7 +45,6 @@ const RABBIT={"maturity":100,"weaning":18,"gestation":28,"kits":4,"kitC":0.012,"
 const SNOW_BLOCK=25.0
 const EGG_C=0.0073
 const EGG_N=0.0011
-const COOP_REACH=95.0
 const MILK_CN=6.5
 const FEED_MINUTES=300.0
 const HAY_CN=22.0
@@ -203,6 +203,16 @@ static func intake_target(a: Dictionary) -> float:
 	var refill: float=maxf(0.0,sp.need*_scale(a)*2.0-a.reserve.C)/sp.assim
 	return minf(base+refill,maxf(sp.bite*_scale(a)*_lact(a),base))
 
+## Same meal start/intake criterion as the daily ecology, shared with the scene.
+## Once eating began, complete its existing target within the actual minutes.
+## Rechecking the reserve trigger mid-meal would stop well-fed laying hens early.
+static func poultry_needs_food(a: Dictionary) -> bool:
+	if not PoultryCare.is_owned(a) or not bool(a.get("alive",false)) or bool(a.get("away",false)):
+		return false
+	var cap: float=SPECIES[a.kind].reserve*_scale(a)*_lact(a)
+	var begun: bool=float(a.fedToday)>1e-12
+	return (float(a.reserve.C)<cap*0.9 or begun) and float(a.fedToday)<intake_target(a)*0.98
+
 # ---- food pools --------------------------------------------------------
 static func pool_available(s: Dictionary,pool: String,floor_m2: float,kind: String) -> float:
 	if s.snow>SNOW_BLOCK:
@@ -298,18 +308,16 @@ static func feed(st: Dictionary,farm: Dictionary,a: Dictionary,minutes: float) -
 	var s: Dictionary=_soil(farm,a.x,a.y)
 	var eaten=0.0
 	var camp=farm.get("campaign")
-	if camp!=null and a.kind in ["hen","rooster"] and camp.trough.C>1e-7:
-		var tp: Dictionary=camp.get("coop",{"x":1245.0,"y":325.0})
-		if Vector2(a.x,a.y).distance_to(Vector2(tp.x,tp.y))<COOP_REACH:
-			var tc: float=minf(want,camp.trough.C)
-			var tn: float=camp.trough.N*tc/camp.trough.C
-			camp.trough.C-=tc
-			camp.trough.N-=tn
-			st.ledger.purchasedC+=tc
-			st.ledger.purchasedN+=tn
-			_tally(st,a.kind,"purchased",tc)
-			_assimilate(st,a,_stock(tc,tn),0.8,s)
-			eaten+=tc
+	if camp!=null and PoultryCare.can_feed(farm,a) and camp.trough.C>1e-7:
+		var tc: float=minf(want,camp.trough.C)
+		var tn: float=camp.trough.N*tc/camp.trough.C
+		camp.trough.C-=tc
+		camp.trough.N-=tn
+		st.ledger.purchasedC+=tc
+		st.ledger.purchasedN+=tn
+		_tally(st,a.kind,"purchased",tc)
+		_assimilate(st,a,_stock(tc,tn),0.8,s)
+		eaten+=tc
 	if camp!=null and a.kind=="cow" and str(a.get("owner",""))!="" and camp.get("manger",{"C":0.0}).C>1e-7:
 		var mc: float=minf(want,camp.manger.C)
 		var mn: float=camp.manger.N*mc/camp.manger.C
@@ -396,28 +404,30 @@ static func _landscape(st: Dictionary,a: Dictionary,day: int,month: int) -> void
 	a.fedToday+=c
 
 ## Continuous maintenance (minutes of game time). Reserve first, then tissue.
-static func metabolize(st: Dictionary,farm: Dictionary,minutes: float,temp: float) -> void:
+static func metabolize(st: Dictionary,farm: Dictionary,minutes: float,temp: float,skip_poultry: bool=false) -> void:
 	for a in st.animals:
-		if not a.alive:
+		if not a.alive or (skip_poultry and PoultryCare.is_owned(a)):
 			continue
-		var sp: Dictionary=SPECIES[a.kind]
-		var cold: float=clampf((8.0-temp)/20.0,0.0,1.0)*0.35
-		# shelter (M12): a repaired coop with roosts and straw halves the cold stress of owned poultry (less feed burned on warmth, more left for eggs)
-		var camp_s=farm.get("campaign")
-		if camp_s!=null and a.kind in ["hen","rooster"] and str(a.get("owner",""))!="" and str(camp_s.structures.galinheiro.state)=="reparado":
-			cold*=0.5
-		var need: float=sp.need*_scale(a)*(1.0+cold)*minutes/1440.0
-		var used=minf(need,a.reserve.C)
-		a.reserve.C-=used
-		var tissue=_take_tissue(a,need-used)
-		st.ledger.respiredC+=used+tissue.C
-		if tissue.N>0:
-			if a.away:
-				st.ledger.exportN+=tissue.N
-			else:
-				_return(st,_soil(farm,a.x,a.y),0.0,tissue.N)
-		a.deficitToday+=need-used
-		a.hunger=1.0-clampf(a.reserve.C/(sp.need*_scale(a)*4.0),0.0,1.0)
+		metabolize_animal(st,farm,a,minutes,temp)
+
+static func metabolize_animal(st: Dictionary,farm: Dictionary,a: Dictionary,minutes: float,temp: float) -> void:
+	var sp: Dictionary=SPECIES[a.kind]
+	var cold: float=clampf((8.0-temp)/20.0,0.0,1.0)*0.35
+	# Weather shelter belongs to the bird actually inside the repaired building.
+	if PoultryCare.sheltered(farm,a):
+		cold*=0.5
+	var need: float=sp.need*_scale(a)*(1.0+cold)*minutes/1440.0
+	var used=minf(need,a.reserve.C)
+	a.reserve.C-=used
+	var tissue=_take_tissue(a,need-used)
+	st.ledger.respiredC+=used+tissue.C
+	if tissue.N>0:
+		if a.away:
+			st.ledger.exportN+=tissue.N
+		else:
+			_return(st,_soil(farm,a.x,a.y),0.0,tissue.N)
+	a.deficitToday+=need-used
+	a.hunger=1.0-clampf(a.reserve.C/(sp.need*_scale(a)*4.0),0.0,1.0)
 
 static func die(st: Dictionary,a: Dictionary,cause: String) -> void:
 	var body=_stock(a.C+a.reserve.C,a.N+a.reserve.N)
@@ -438,7 +448,7 @@ static func die(st: Dictionary,a: Dictionary,cause: String) -> void:
 	st.deaths[cause]=int(st.deaths.get(cause,0))+1
 
 static func attempt_kill(st: Dictionary,farm: Dictionary,fox: Dictionary,prey: Dictionary,day: int) -> bool:
-	if not fox.alive or not prey.alive:
+	if not fox.alive or not prey.alive or PoultryCare.protected(farm,prey):
 		return false
 	seed_offset=int(st.get("seed",0))
 	st.attempts+=1
@@ -470,6 +480,8 @@ static func eat_carcass(st: Dictionary,farm: Dictionary,a: Dictionary,carcass: D
 ## Moves one Chebyshev step toward the best neighbouring cell of the animal's diet,
 ## respecting the paddock. Off-screen walk only; observed animals walk for real.
 static func _lod_move(farm: Dictionary,a: Dictionary) -> bool:
+	if farm.has("campaign") and PoultryCare.is_owned(a):
+		return false  # WorldSim advances owned poultry along swept, timed routes.
 	var sp: Dictionary=SPECIES[a.kind]
 	var here: int=cell_at(a.x,a.y)
 	var home: int=cell_at(a.home[0],a.home[1])
@@ -524,7 +536,10 @@ static func daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,observ
 		var cap: float=sp.reserve*_scale(a)*_lact(a)
 		_landscape(st,a,day,month)
 		var target: float=intake_target(a)
-		if a.reserve.C<cap*0.9:
+		# Owned campaign poultry already ate during observed decisions or timed
+		# WorldSim movement. Midnight must not grant another 8 x 100 min meal.
+		var timed_poultry: bool=farm.has("campaign") and PoultryCare.is_owned(a)
+		if a.reserve.C<cap*0.9 and not timed_poultry:
 			var guard=0
 			while a.fedToday<target*0.98 and guard<8:
 				var got=feed(st,farm,a,FEED_MINUTES/3.0)
@@ -677,8 +692,8 @@ static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,e
 			for h in alive_of(st,"hen"):
 				if str(h.get("owner",""))!="":
 					owned_hens.append(h)
-			if not _coop_secure(camp):
-				exposed=owned_hens
+					if not PoultryCare.protected(farm,h):
+						exposed.append(h)
 		var shortfall: float=maxf(0.0,target*1.2-a.fedToday)
 		if camp!=null and not a.away and not owned_hens.is_empty() and exposed.is_empty() and noise(day,21)<0.35:
 			# Same decision as the observed fox: a closed, repaired coop blocks access.
@@ -695,7 +710,7 @@ static func _fox_daily(st: Dictionary,farm: Dictionary,day: int,cl: Dictionary,e
 				elif attempt_kill(st,farm,a,victim,day):
 					if victim.kind=="hen":
 						camp.flags.hens_lost+=1
-						events.append("A raposa levou uma galinha: o galinheiro estava aberto à noite.")
+						events.append("A raposa levou uma galinha que estava fora do abrigo fechado.")
 					else:
 						events.append("raposa capturou coelho %d" % victim.id)
 					eat_carcass(st,farm,a,st.carcasses[-1],90.0)
@@ -710,9 +725,6 @@ static func rooster_guard(st: Dictionary,day: int) -> bool:
 		if str(r.get("owner",""))!="" and not bool(r.get("chick",false)) and not r.away and noise(day,int(r.id)+31)<0.45:
 			return true
 	return false
-
-static func _coop_secure(camp: Dictionary) -> bool:
-	return camp.structures.galinheiro.state=="reparado" and not camp.doors.galinheiro
 
 ## Eggs are laid only by adult owned hens that ate enough today, are in condition and have a
 ## hen-day light cycle. The egg is taken from the hen's reserve (C and N), never created.
@@ -884,6 +896,9 @@ static func spawn_hen(st: Dictionary,x: float,y: float) -> Dictionary:
 	st.nextId+=1
 	ind.owner="player"
 	ind.species_id="chicken"
+	var home: Vector2=PoultryCare.shelter_point({})
+	if home.is_finite():
+		ind.home=[home.x,home.y]
 	st.ledger.purchasedC+=ind.C+ind.reserve.C
 	st.ledger.purchasedN+=ind.N+ind.reserve.N
 	st.animals.append(ind)
@@ -895,6 +910,9 @@ static func spawn_rooster(st: Dictionary,x: float,y: float) -> Dictionary:
 	st.nextId+=1
 	ind.owner="player"
 	ind.species_id="chicken"
+	var home: Vector2=PoultryCare.shelter_point({})
+	if home.is_finite():
+		ind.home=[home.x,home.y]
 	st.ledger.purchasedC+=ind.C+ind.reserve.C
 	st.ledger.purchasedN+=ind.N+ind.reserve.N
 	st.animals.append(ind)

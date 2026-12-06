@@ -4,6 +4,7 @@ extends RefCounted
 ## state: everything it shows or changes goes through WorldSim/Campaign.
 const Campaign=preload("res://scripts/sim/campaign.gd")
 const Fauna=preload("res://scripts/sim/fauna_eco.gd")
+const PoultryCare=preload("res://scripts/sim/poultry_care.gd")
 const Progress=preload("res://scripts/sim/progress.gd")
 const ACOES_PATH="res://design/acoes_protagonista_m06.json"
 const WorldArt="res://data/world_art.json"
@@ -349,10 +350,13 @@ func actions_here() -> Array:
 		if c.structures.galinheiro.state=="reparado":
 			out.append({"label":"Fechar porta" if c.doors.galinheiro else "Abrir porta","kind":"door"})
 			if vale.active_room=="galinheiro":
-				out.append({"label":"Pôr ração (1 kg)","kind":"trough"})
 				out.append({"label":"Coletar ovos (%d)" % int(c.nest.eggs),"kind":"eggs"})
 				if int(c.nest.eggs)>0 or int(c.get("brood",{}).get("eggs",0))>0:
 					out.append({"label":"Chocar ovos" if int(c.get("brood",{}).get("eggs",0))==0 else "Choca em andamento","kind":"brood"})
+	# The visible trough is outside the coop. Offer the action at that object,
+	# so neither the player nor the birds can fill/eat through the coop wall.
+	if vale.active_room=="" and PoultryCare.repaired(c) and p.distance_to(PoultryCare.feeding_point(c))<=28.0:
+		out.append({"label":"Pôr ração (1 kg)","kind":"trough"})
 	var plot=_near_plot()
 	if plot>=0:
 		var info=Campaign.crop_progress(sim.state,plot)
