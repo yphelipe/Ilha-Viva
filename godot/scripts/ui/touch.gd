@@ -2,6 +2,11 @@ extends CanvasLayer
 ## Controles táteis: direcional flutuante à esquerda, botão de ação (A) e trocar ferramenta (B) à direita. Também aceita mouse (touch emulado) para testes.
 signal agir
 signal trocar
+signal selecionar(i: int)
+var seletor_slot: Callable
+var ativo: bool = true
+var _pressoes: Dictionary = {}
+const MOUSE_ID: int = -2
 var vetor: Vector2 = Vector2.ZERO
 var _dedo: int = -1
 var _origem: Vector2 = Vector2.ZERO
@@ -42,31 +47,70 @@ func _desenha() -> void:
 		ctl.draw_arc(cc, r.size.x * 0.5, 0, TAU, 24, aro, 1.0)
 		ctl.draw_string(_fonte, cc + Vector2(-3, 4), pr[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, aro)
 
+## O mesmo dedo não pode disparar dois comandos, nem botão e joystick.
+func limpar_entrada() -> void:
+	_pressoes.clear()
+	_dedo = -1
+	vetor = Vector2.ZERO
+	if is_instance_valid(ctl):
+		ctl.queue_redraw()
+
+func definir_ativo(valor: bool) -> void:
+	ativo = valor
+	limpar_entrada()
+	set_process_input(valor)
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		limpar_entrada()
+
 func _input(e: InputEvent) -> void:
+	if not ativo or not is_instance_valid(ctl):
+		return
 	_layout()
 	if e is InputEventScreenTouch or e is InputEventMouseButton:
+		if e is InputEventMouseButton and e.button_index != MOUSE_BUTTON_LEFT:
+			return
 		var p: Vector2 = e.position
-		var pressed: bool = e.pressed
-		var idx: int = e.index if e is InputEventScreenTouch else 0
-		if pressed:
-			if rect_a.grow(6).has_point(p):
-				agir.emit()
+		var idx: int = e.index if e is InputEventScreenTouch else MOUSE_ID
+		if not e.pressed or e.canceled:
+			var conhecido: bool = _pressoes.has(idx)
+			_pressoes.erase(idx)
+			if idx == _dedo:
+				_dedo = -1
+				vetor = Vector2.ZERO
+				ctl.queue_redraw()
+			if conhecido:
 				get_viewport().set_input_as_handled()
-			elif rect_b.grow(6).has_point(p):
-				trocar.emit()
-				get_viewport().set_input_as_handled()
-			elif p.x < ctl.size.x * 0.42 and _dedo == -1:
-				_dedo = idx
-				_origem = p
-				_atual = p
-		elif idx == _dedo:
-			_dedo = -1
+			return
+		if _pressoes.has(idx):
+			get_viewport().set_input_as_handled()
+			return
+		var slot: int = int(seletor_slot.call(p)) if seletor_slot.is_valid() else -1
+		if slot >= 0:
+			_pressoes[idx] = true
+			selecionar.emit(slot)
+		elif rect_a.has_point(p):
+			_pressoes[idx] = true
+			agir.emit()
+		elif rect_b.has_point(p):
+			_pressoes[idx] = true
+			trocar.emit()
+		elif p.x < ctl.size.x * 0.42 and _dedo == -1:
+			_pressoes[idx] = true
+			_dedo = idx
+			_origem = p
+			_atual = p
 			vetor = Vector2.ZERO
 			ctl.queue_redraw()
+		else:
+			return
+		get_viewport().set_input_as_handled()
 	elif (e is InputEventScreenDrag or e is InputEventMouseMotion) and _dedo != -1:
-		var idx2: int = e.index if e is InputEventScreenDrag else 0
+		var idx2: int = e.index if e is InputEventScreenDrag else MOUSE_ID
 		if idx2 == _dedo:
 			_atual = e.position
 			var d: Vector2 = _atual - _origem
 			vetor = (d / RAIO).limit_length(1.0) if d.length() > 4.0 else Vector2.ZERO
 			ctl.queue_redraw()
+			get_viewport().set_input_as_handled()

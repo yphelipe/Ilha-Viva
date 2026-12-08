@@ -102,7 +102,10 @@ func _desenha_barra() -> void:
 func slot_em(p: Vector2) -> int:
 	var vp: Vector2 = raiz.size
 	for i in range(Defs.TOOLS.size()):
-		if _rect_slot(i, vp).grow(2).has_point(p):
+		var r: Rect2 = _rect_slot(i, vp)
+		if i == sim.tool_idx:
+			r.position.y -= 3.0
+		if r.has_point(p):
 			return i
 	return -1
 

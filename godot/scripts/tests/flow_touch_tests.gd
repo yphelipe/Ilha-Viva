@@ -1,0 +1,203 @@
+extends SceneTree
+## Teste integrado de controles nativos, sinais e ciclo de cultivo sem teleportar.
+const Main = preload("res://scripts/main.gd")
+const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Defs = preload("res://scripts/sim/defs.gd")
+var falhas: int = 0
+var checks: int = 0
+var m: Node
+const PATH := "user://qa_fluxo_controles.json"
+
+func check(ok: bool, nome: String) -> void:
+	checks += 1
+	if not ok:
+		falhas += 1
+		push_error("FALHA: " + nome)
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func dedo(i: int, p: Vector2, pressionado: bool, cancelado: bool = false) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = i
+	e.position = p
+	e.pressed = pressionado
+	e.canceled = cancelado
+	m.touch._input(e)
+
+func arrastar(i: int, p: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.index = i
+	e.position = p
+	m.touch._input(e)
+
+func clicar(p: Vector2, i: int = 5) -> void:
+	dedo(i, p, true)
+	dedo(i, p, false)
+
+func ferramenta(i: int) -> void:
+	var r: Rect2 = m.hud._rect_slot(i, m.hud.raiz.size)
+	if m.sim.tool_idx == i:
+		r.position.y -= 3.0
+	clicar(r.get_center())
+	check(m.sim.tool_idx == i, "slot nativo %d" % i)
+
+func acao(tipo: String) -> void:
+	m.touch._layout()
+	var n: int = m.sim.log.size()
+	check(m.sim.contexto().tipo == tipo, "contexto " + tipo)
+	clicar(m.touch.rect_a.get_center())
+	check(m.sim.log.size() > n and m.sim.log.back() == tipo, "acao por toque " + tipo)
+	m._process(0.60)
+
+## BFS sobre células transitáveis, excluindo portais intermediários.
+## Caminha por mover(), não escreve pos, loc ou inventário.
+func rota(s: RefCounted, alvo: Vector2i) -> Array:
+	var ini: Vector2i = s.celula()
+	var fila: Array[Vector2i] = [ini]
+	var pais: Dictionary = {ini: ini}
+	var cursor: int = 0
+	while cursor < fila.size() and not pais.has(alvo):
+		var c: Vector2i = fila[cursor]
+		cursor += 1
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var v: Vector2i = c + d
+			if pais.has(v) or s.bloqueada(v):
+				continue
+			if v != alvo:
+				if s.loc == "fazenda" and s.lay.gatilho(v).get("tipo", "") == "entrar_casa":
+					continue
+				if s.loc == "casa" and s.lay.sala_saida(v):
+					continue
+			pais[v] = c
+			fila.append(v)
+	if not pais.has(alvo):
+		return []
+	var caminho: Array = []
+	var cur: Vector2i = alvo
+	while cur != ini:
+		caminho.push_front(cur)
+		cur = pais[cur]
+	return caminho
+
+func andar_ate(c: Vector2i, local_final: String) -> bool:
+	var s: RefCounted = m.sim
+	var origem: String = s.loc
+	var trajeto: Array = rota(s, c)
+	if trajeto.is_empty() and s.celula() != c:
+		return false
+	for etapa in trajeto:
+		var fim: Vector2 = FarmSim._centro(etapa)
+		for i in range(60):
+			if s.loc != origem:
+				m._process(0.0)
+				return s.loc == local_final and etapa == c
+			var d: Vector2 = fim - s.pos
+			if d.length() < 0.01:
+				break
+			if not s.mover(d.normalized(), minf(0.02, d.length()/70.0)):
+				return false
+			if not s._pe_livre(s.pos):
+				return false
+		if s.loc == origem and s.pos.distance_to(fim) >= 0.01:
+			return false
+	m._process(0.0)
+	return s.loc == local_final and s.celula() == c
+
+func face(d: Vector2) -> void:
+	# Movimento mínimo real para escolher direção; não escreve facing.
+	m.sim.mover(d, 0.001)
+
+func dormir_na_cama() -> bool:
+	if not andar_ate(Vector2i(7,7), "casa"):
+		return false
+	if not andar_ate(Vector2i(3,6), "casa"):
+		return false
+	face(Vector2.UP)
+	acao("dormir")
+	return m.sim.loc == "casa"
+
+func sair() -> bool:
+	return andar_ate(Vector2i(8,11), "fazenda")
+
+func rodar() -> void:
+	for p in [PATH, PATH + ".tmp"]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+	# A abertura do menu não pode destruir uma partida existente.
+	var original = FarmSim.new()
+	original.gold = 777
+	check(original.salvar(PATH), "fixture de save existente")
+	var antes: String = FileAccess.get_file_as_string(PATH)
+	m = Main.new()
+	m.save_path = PATH
+	root.add_child(m)
+	m.set_process(false)
+	await process_frame
+	check(m.pausado and not m.touch.ativo, "menu bloqueia controles")
+	m._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	check(FileAccess.get_file_as_string(PATH) == antes, "pausar antes de Continuar preserva save")
+	check(m._escolher_titulo(true) and m.sim.gold == 777, "Continuar restaura a partida")
+	check(not m.pausado and m.touch.ativo, "menu libera entrada somente apos carga")
+	# Joystick e comandos simultâneos, cancelamento e repetição de press.
+	var p0 := Vector2(35, 100)
+	dedo(0, p0, true)
+	arrastar(0, p0 + Vector2(13,0))
+	check(is_equal_approx(m.touch.vetor.x, 0.5), "joystick proporcional")
+	var pos0: Vector2 = m.sim.pos
+	m._process(0.1)
+	check(m.sim.pos.x > pos0.x, "joystick move a simulação real")
+	m.touch._layout()
+	var idx: int = m.sim.tool_idx
+	dedo(1, m.touch.rect_b.get_center(), true)
+	dedo(1, m.touch.rect_b.get_center(), true)
+	check(m.sim.tool_idx == (idx + 1) % 4, "botao B repetido no mesmo dedo nao duplica")
+	dedo(1, m.touch.rect_b.get_center(), false)
+	check(m.touch.vetor.x > 0.0, "soltar segundo dedo nao para joystick")
+	dedo(0, p0, false, true)
+	check(m.touch.vetor == Vector2.ZERO, "cancelamento para joystick")
+	dedo(0, p0, true)
+	arrastar(0, p0 + Vector2(13,0))
+	m.touch._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(m.touch.vetor == Vector2.ZERO, "perda de foco limpa entrada")
+	# Ciclo completo: ações através de toque, rotas através da simulação.
+	check(andar_ate(Vector2i(8,12), "fazenda"), "chega ao canteiro")
+	face(Vector2.DOWN)
+	ferramenta(0); acao("lavrar")
+	ferramenta(2); acao("plantar")
+	ferramenta(1); acao("regar")
+	var plot := Vector2i(8,13)
+	for dia in range(4):
+		check(dormir_na_cama(), "entra, dorme dia %d" % (dia + 1))
+		check(m.sim.day == dia + 2, "vira exatamente um dia")
+		check(sair(), "sai pela porta dia %d" % (dia + 2))
+		check(andar_ate(Vector2i(8,12), "fazenda"), "retorna ao canteiro")
+		face(Vector2.DOWN)
+		if dia < 3:
+			ferramenta(1); acao("regar")
+	check(int(m.sim.soil.get(plot, {}).get("idade", 0)) == 4, "quatro dias de cultivo")
+	ferramenta(3); acao("colher")
+	check(m.sim.inv.nabo == 1, "colheita no inventario")
+	check(andar_ate(Vector2i(18,8), "fazenda"), "chega ao galinheiro")
+	face(Vector2.UP)
+	acao("ovos")
+	check(m.sim.inv.ovo == 2, "dois ovos no inventario")
+	check(andar_ate(Vector2i(12,11), "fazenda"), "chega a remessa")
+	face(Vector2.UP)
+	acao("remessa")
+	var ouro: int = m.sim.gold
+	check(dormir_na_cama(), "dorme para vender")
+	check(m.sim.gold == ouro + Defs.CROPS.nabo.venda + 2*Defs.EGG_PRICE, "recebe venda exata")
+	check(m.sim.remessa.is_empty(), "remessa nao duplica")
+	check(m._salvar_sessao(), "salva ciclo completo")
+	var loaded = FarmSim.new()
+	check(loaded.carregar(PATH) == "" and JSON.stringify(loaded.para_dict()) == JSON.stringify(m.sim.para_dict()), "reabre estado completo")
+	m.queue_free()
+	await process_frame
+	for p in [PATH, PATH + ".tmp"]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+	print("FLUXO_CONTROLES checks=", checks, " falhas=", falhas)
+	if falhas == 0:
+		print("FLUXO_CONTROLES_OK")
+	quit(0 if falhas == 0 else 1)

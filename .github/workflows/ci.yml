@@ -45,6 +45,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/continuity_tests.gd 2>&1 | tee continuity.log
           grep -qx CONTINUIDADE_OK continuity.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' continuity.log; then exit 1; fi
+      - name: Fluxo rural integrado e controles nativos
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/flow_touch_tests.gd 2>&1 | tee flow.log
+          grep -qx FLUXO_CONTROLES_OK flow.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' flow.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri

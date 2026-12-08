@@ -16,6 +16,9 @@ var titulo: CanvasLayer
 var acao_bloqueio: float = 0.0
 var autosave_t: float = 0.0
 var _loc_vista: String = ""
+var save_path: String = FarmSim.SAVE_PATH
+var _sessao_pronta: bool = false
+var _titulo_aviso: Label
 
 func _ready() -> void:
 	fonte = _carregar_fonte()
@@ -30,9 +33,13 @@ func _ready() -> void:
 	add_child(touch)
 	touch.iniciar(fonte)
 	touch.agir.connect(_agir)
-	touch.trocar.connect(func() -> void: _trocar_ferramenta())
-	if FileAccess.file_exists(FarmSim.SAVE_PATH) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
+	touch.trocar.connect(_trocar_ferramenta)
+	touch.selecionar.connect(_selecionar_ferramenta)
+	touch.seletor_slot = hud.slot_em
+	if FileAccess.file_exists(save_path) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
 		_mostrar_titulo()
+	else:
+		_sessao_pronta = true
 	get_tree().auto_accept_quit = false
 	if "--qa" in OS.get_cmdline_user_args():
 		var qa: Node = preload("res://scripts/tests/qa_play.gd").new()
@@ -50,16 +57,26 @@ func _carregar_fonte() -> Font:
 		return load("res://art/fonts/fonte.ttf") as Font
 	return ThemeDB.fallback_font
 
+func _salvar_sessao() -> bool:
+	# No menu de escolha, a simulação inicial não representa a partida salva.
+	if not _sessao_pronta or sim == null or _modo_captura():
+		return false
+	return sim.salvar(save_path)
+
 func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		if is_instance_valid(touch):
+			touch.limpar_entrada()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
-		if not _modo_captura():
-			sim.salvar()
+		_salvar_sessao()
 		if what == NOTIFICATION_WM_CLOSE_REQUEST:
 			get_tree().quit()
 
 # ---------------------------------------------------------------- título
 func _mostrar_titulo() -> void:
 	pausado = true
+	_sessao_pronta = false
+	touch.definir_ativo(false)
 	titulo = CanvasLayer.new()
 	titulo.layer = 50
 	add_child(titulo)
@@ -79,19 +96,36 @@ func _mostrar_titulo() -> void:
 		b.add_theme_font_override("font", fonte)
 		b.add_theme_font_size_override("font_size", 8)
 		var cont: bool = pr[1]
-		b.pressed.connect(func() -> void:
-			if cont:
-				var r: String = sim.carregar()
-				if r != "":
-					hud.aviso("Save invalido: novo jogo", Vector2(180, 120))
-			else:
-				sim = FarmSim.new()
-				world.sim = sim
-				hud.sim = sim
-				world.redesenhar()
-			titulo.queue_free()
-			pausado = false)
+		b.pressed.connect(func() -> void: _escolher_titulo(cont))
+		b.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventScreenTouch and e.pressed and not e.canceled:
+				b.accept_event()
+				_escolher_titulo(cont))
 		box.add_child(b)
+	_titulo_aviso = Label.new()
+	_titulo_aviso.add_theme_font_size_override("font_size", 8)
+	box.add_child(_titulo_aviso)
+
+func _escolher_titulo(continuar: bool) -> bool:
+	if not pausado or not is_instance_valid(titulo):
+		return false
+	if continuar:
+		var erro: String = sim.carregar(save_path)
+		if erro != "":
+			_titulo_aviso.text = "Save inválido. Nenhum dado foi apagado."
+			return false
+	else:
+		sim = FarmSim.new()
+		world.sim = sim
+		hud.sim = sim
+	# A carga também precisa atualizar solo, cultivos e local visível.
+	world.redesenhar()
+	_loc_vista = ""
+	titulo.queue_free()
+	pausado = false
+	_sessao_pronta = true
+	touch.definir_ativo(true)
+	return true
 
 # ---------------------------------------------------------------- laço
 func _entrada_dir() -> Vector2:
@@ -125,14 +159,12 @@ func _process(dt: float) -> void:
 		_trocar_ferramenta()
 
 func _trocar_ferramenta() -> void:
-	sim.next_tool()
+	if not pausado and acao_bloqueio <= 0.0:
+		sim.next_tool()
 
-func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventMouseButton and e.pressed and not pausado:
-		var i: int = hud.slot_em(e.position)
-		if i >= 0:
-			sim.tool_idx = i
-			get_viewport().set_input_as_handled()
+func _selecionar_ferramenta(i: int) -> void:
+	if not pausado and acao_bloqueio <= 0.0 and i >= 0 and i < Defs.TOOLS.size():
+		sim.tool_idx = i
 
 func _agir() -> void:
 	if pausado or acao_bloqueio > 0.0:
@@ -152,9 +184,12 @@ func _agir() -> void:
 		hud.aviso(_texto_erro(String(r.motivo)), tela + Vector2(-24, -40))
 
 func _novo_dia() -> void:
-	sim.salvar()
+	var salvo: bool = _salvar_sessao()
 	world.redesenhar()
-	hud.aviso("Dia %d - salvo" % sim.day, Vector2(190, 100))
+	var texto: String = "Dia %d" % sim.day
+	if not _modo_captura():
+		texto += " - salvo" if salvo else " - falha ao salvar"
+	hud.aviso(texto, Vector2(190, 100))
 
 func _texto_ok(t: String) -> String:
 	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso"}.get(t, "ok")
