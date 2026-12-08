@@ -2551,6 +2551,10 @@ func _capture(folder: String) -> void:
 		ok=await Capture.run_solo(self,folder)
 	elif "--antesdepois" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_antes_depois.gd").run(self,folder)
+	elif "--cena" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_cena.gd").run(self,folder)
+	elif "--predios" in OS.get_cmdline_user_args():
+		ok=preload("res://scripts/qa_predios.gd").run(self,folder)
 	elif "--colisoes" in OS.get_cmdline_user_args():
 		var rr: Dictionary=preload("res://scripts/qa_colisoes.gd").auditar(self)
 		var hist: Dictionary={}

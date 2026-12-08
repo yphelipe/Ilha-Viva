@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "period": "2026-12 ciclo Tier 1 Pixel Apprentice",
- "balance_verified": 1407.0,
- "balance_verified_at": "2026-12-08T12:32:36.417691+00:00",
+ "balance_verified": 1358.0,
+ "balance_verified_at": "2026-12-08T13:19:00.116924+00:00",
  "pilot_approved": false,
  "entries": [
   {
@@ -8365,6 +8365,483 @@
    ],
    "actual": 15.0,
    "balance_after": 1392.0
+  },
+  {
+   "id": "m18_expr_helena_happy_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 15.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao happy do retrato helena (pixminimax, 3 posicoes)",
+   "balance_before": 1392.0,
+   "created": "2026-12-08T12:39:34.556753+00:00",
+   "job_id": "189663e0-aedf-487a-b417-ce3b62c471c1",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1390.0
+  },
+  {
+   "id": "m18_expr_helena_sad_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao sad do retrato helena (pixminimax, 3 posicoes)",
+   "balance_before": 1390.0,
+   "created": "2026-12-08T12:41:45.209143+00:00",
+   "job_id": "875bc667-baeb-4fc7-a60a-1aee531f8611",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1388.0
+  },
+  {
+   "id": "m18_expr_helena_surprised_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao surprised do retrato helena (pixminimax, 3 posicoes)",
+   "balance_before": 1388.0,
+   "created": "2026-12-08T12:43:33.131917+00:00",
+   "job_id": "1ce0633d-f52b-489f-b78a-d44ba5bb6f1e",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1386.0
+  },
+  {
+   "id": "m18_expr_helena_angry_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao angry do retrato helena (pixminimax, 3 posicoes)",
+   "balance_before": 1386.0,
+   "created": "2026-12-08T12:45:45.424957+00:00",
+   "job_id": "e20d4153-a8d6-42ed-8947-6483907fac5c",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1384.0
+  },
+  {
+   "id": "m18_expr_tobias_happy_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao happy do retrato tobias (pixminimax, 3 posicoes)",
+   "balance_before": 1384.0,
+   "created": "2026-12-08T12:47:33.463500+00:00",
+   "job_id": "94e950a3-1c24-48dc-9a39-218b60e93e21",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1382.0
+  },
+  {
+   "id": "m18_expr_tobias_sad_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao sad do retrato tobias (pixminimax, 3 posicoes)",
+   "balance_before": 1382.0,
+   "created": "2026-12-08T12:49:29.615900+00:00",
+   "job_id": "ac025775-13d9-4ff0-9d49-110516fddd8d",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1380.0
+  },
+  {
+   "id": "m18_expr_tobias_surprised_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao surprised do retrato tobias (pixminimax, 3 posicoes)",
+   "balance_before": 1380.0,
+   "created": "2026-12-08T12:51:09.386210+00:00",
+   "job_id": "9996f436-0265-4879-9bc7-463e0e39ecd5",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1378.0
+  },
+  {
+   "id": "m18_expr_tobias_angry_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao angry do retrato tobias (pixminimax, 3 posicoes)",
+   "balance_before": 1378.0,
+   "created": "2026-12-08T12:52:57.274867+00:00",
+   "job_id": "9b9aa6e3-a602-40e7-bef2-1798aa2e2f2d",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1376.0
+  },
+  {
+   "id": "m18_expr_clara_happy_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao happy do retrato clara (pixminimax, 3 posicoes)",
+   "balance_before": 1376.0,
+   "created": "2026-12-08T12:54:53.567850+00:00",
+   "job_id": "d2a90639-5b9f-4ddc-94e1-707689b81aa1",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1374.0
+  },
+  {
+   "id": "m18_expr_clara_sad_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao sad do retrato clara (pixminimax, 3 posicoes)",
+   "balance_before": 1374.0,
+   "created": "2026-12-08T12:57:06.944394+00:00",
+   "job_id": "765e794c-6bf7-403e-a92a-e125a90b3d30",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1372.0
+  },
+  {
+   "id": "m18_expr_clara_surprised_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao surprised do retrato clara (pixminimax, 3 posicoes)",
+   "balance_before": 1372.0,
+   "created": "2026-12-08T12:58:54.891883+00:00",
+   "job_id": "bcd62163-e066-4a82-97e6-b72f2dc274cb",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1370.0
+  },
+  {
+   "id": "m18_expr_clara_angry_pixminimax3_a",
+   "phase": "lot5",
+   "category": "characters",
+   "estimate": 3.0,
+   "status": "settled",
+   "endpoint": "/vocal-animation",
+   "note": "M18 expressao angry do retrato clara (pixminimax, 3 posicoes)",
+   "balance_before": 1370.0,
+   "created": "2026-12-08T13:00:50.945335+00:00",
+   "job_id": "40d7d6ee-5dbb-49dc-af6f-b321864caf15",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status",
+    "mood",
+    "viseme_count",
+    "engine"
+   ],
+   "actual": 2.0,
+   "balance_after": 1368.0
+  },
+  {
+   "id": "m18_predio_galinheiro_base_a",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "issue3 galinheiro base 128x116 (create)",
+   "balance_before": 1368.0,
+   "created": "2026-12-08T13:02:48.209714+00:00",
+   "job_id": "m18_predio_galinheiro_base_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1367.0
+  },
+  {
+   "id": "m18_predio_galinheiro_base_b",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "issue3 galinheiro base 128x116 (create)",
+   "balance_before": 1367.0,
+   "created": "2026-12-08T13:03:37.296717+00:00",
+   "job_id": "m18_predio_galinheiro_base_b:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1366.0
+  },
+  {
+   "id": "m18_predio_galinheiro_base_c",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "issue3 galinheiro base 160x144 (create)",
+   "balance_before": 1366.0,
+   "created": "2026-12-08T13:04:28.103447+00:00",
+   "job_id": "m18_predio_galinheiro_base_c:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1365.0
+  },
+  {
+   "id": "m18_predio_galinheiro_reparado_a",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "issue3 galinheiro reparado 160x144 (edit)",
+   "balance_before": 1365.0,
+   "created": "2026-12-08T13:05:28.172233+00:00",
+   "job_id": "17a79920-6509-4f37-9411-2861e2e3ee2e",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1364.0
+  },
+  {
+   "id": "m18_predio_galinheiro_ruina_a",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "issue3 galinheiro ruina 160x144 (edit)",
+   "balance_before": 1364.0,
+   "created": "2026-12-08T13:06:02.094737+00:00",
+   "job_id": "96574628-bb45-48d7-b85b-6acc1bb7d4cc",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1363.0
+  },
+  {
+   "id": "m18_predio_deposito_base_a",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "issue3 deposito base 192x152 (create)",
+   "balance_before": 1363.0,
+   "created": "2026-12-08T13:06:41.853025+00:00",
+   "job_id": "m18_predio_deposito_base_a:sync",
+   "response_keys": [
+    "usage",
+    "image",
+    "enhanced_prompt",
+    "enhance_usage"
+   ],
+   "actual": 1.0,
+   "balance_after": 1362.0
+  },
+  {
+   "id": "m18_predio_deposito_reparado_a",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "issue3 deposito reparado 192x152 (edit)",
+   "balance_before": 1362.0,
+   "created": "2026-12-08T13:07:43.285840+00:00",
+   "job_id": "9f68a375-2ccb-4380-87b9-722e35d05c78",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1361.0
+  },
+  {
+   "id": "m18_predio_deposito_parcial_a",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "issue3 deposito parcial 192x152 (edit)",
+   "balance_before": 1361.0,
+   "created": "2026-12-08T13:08:17.453451+00:00",
+   "job_id": "a32281a8-2924-4f0a-bcb4-81543e0ce806",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1360.0
+  },
+  {
+   "id": "m18_predio_celeiro_reformado_a",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "issue3 celeiro reformado 236x220 (edit)",
+   "balance_before": 1360.0,
+   "created": "2026-12-08T13:09:32.642089+00:00",
+   "job_id": "97dd6883-da0c-4ca1-9763-09752a579151",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1359.0
+  },
+  {
+   "id": "m18_predio_deposito_reparado_b",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "issue3 deposito reparado 192x152 (edit)",
+   "balance_before": 1359.0,
+   "created": "2026-12-08T13:17:30.110986+00:00",
+   "job_id": "90e6bec7-dcd4-40cb-afbe-72718669dd5b",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1358.0
+  },
+  {
+   "id": "m18_predio_galinheiro_reparado_b",
+   "phase": "lot5",
+   "category": "buildings",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/edit-image-pixen",
+   "note": "issue3 galinheiro reparado 160x144 (edit)",
+   "balance_before": 1358.0,
+   "created": "2026-12-08T13:19:00.116924+00:00",
+   "job_id": "3cf4d4d4-024f-439e-976c-8475875105cf",
+   "response_keys": [
+    "usage",
+    "background_job_id",
+    "status"
+   ],
+   "actual": 1.0,
+   "balance_after": 1357.0
   }
  ],
  "lot2_authorized": true,

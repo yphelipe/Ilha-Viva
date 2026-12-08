@@ -126,6 +126,21 @@ func _corredores_de_acesso() -> void:
 func _h(i: int,k: int) -> float:
 	return Climate.hash01(SEED,i,100+k)
 
+const TUFO_CORTE: float=0.35
+func _perto_de_predio(p: Vector2,folga: float) -> bool:
+	for b in vale.data.buildings:
+		var cs: Array=b.corners
+		var pts: PackedVector2Array=PackedVector2Array()
+		for c in cs:
+			pts.append(Vector2(float(c[0]),float(c[1])))
+		if Geometry2D.is_point_in_polygon(p,pts):
+			return true
+		for i in range(pts.size()):
+			var q: Vector2=Geometry2D.get_closest_point_to_segment(p,pts[i],pts[(i+1)%pts.size()])
+			if q.distance_to(p)<folga:
+				return true
+	return false
+
 func _scatter() -> void:
 	var wk: float=minf(float(vale.data.size[0])/1536.0*float(vale.data.size[1])/784.0,2.4)         # M17: metas por área, limitadas (o mundo cresceu 4x; a densidade cai por habitat e orçamento de nós)
 	var plan=[["tuft",int(560.0*wk),7],["flower",int(260.0*wk),11],["fern",int(55.0*wk),13],["bush",int(26.0*wk),17],["rock",int(18.0*wk),19]]
@@ -163,6 +178,11 @@ func _scatter() -> void:
 				if not near:
 					continue
 			var v=int(_h(idx,3)*24)
+			# Issue #4 (composição): o gramado deixa de ser ruído uniforme. 35% dos tufos saem (mesma semente: a sequência dos demais objetos NÃO muda) e nenhum tufo
+			# nasce no halo de 22 px das construções (leitura do pé da fachada, calçada e espaço de circulação).
+			if kind=="tuft" and (_h(idx,8)<TUFO_CORTE or _perto_de_predio(p,22.0)):
+				got+=1
+				continue
 			var parent: Node2D=vale.ground if kind in ["tuft","flower"] else vale.actors
 			var node=_sprite(parent,_name_for(kind,v,0),p.round())
 			if kind in ["tuft","flower"]:
@@ -317,7 +337,7 @@ const EXTRAS=[
 	["macieira",Vector2(1195,545),true],["macieira",Vector2(1262,505),true],["nogueira",Vector2(1190,255),true],["arvore_morta",Vector2(1330,640),true],
 	["amoreira",Vector2(640,560),false],["amoreira",Vector2(1010,250),false],["arbusto_baga",Vector2(1255,470),false],["arbusto_baga",Vector2(585,310),false],
 	["capim_alto",Vector2(1040,520),false],["capim_alto",Vector2(1130,610),false],["capim_alto",Vector2(1210,330),false],["capim_alto",Vector2(740,610),false],
-	["capim_ralo",Vector2(910,520),false],["capim_ralo",Vector2(840,590),false],["raizes",Vector2(1180,262),false],["abrigo_pasto",Vector2(1462,300),true],["poco_pedra",Vector2(950,425),true],
+	["capim_ralo",Vector2(910,520),false],["capim_ralo",Vector2(840,590),false],["raizes",Vector2(1180,262),false],["abrigo_pasto",Vector2(1492,232),true],["poco_pedra",Vector2(950,425),true],
 ]
 func _extras_m15() -> void:
 	var made: int=0
@@ -483,9 +503,10 @@ func _solid_box(center: Vector2,size: Vector2) -> void:
 
 var objetos: Array=[]      ## M18: objetos de cena (barril, caixote, tora...) para a auditoria de sobreposição
 func _objects() -> void:
+	# Issue #4: o rack de ferramentas do depósito agora faz parte da arte do prédio (reparado_b); o objeto solto duplicava e cobria a fachada.
 	var specs=[["barrel_0",Vector2(878,468),Vector2(12,6)],["bucket_1",Vector2(940,474),Vector2.ZERO],["watering_can",Vector2(888,520),Vector2.ZERO],
 		["crate",Vector2(1150,396),Vector2(14,6)],["scarecrow",Vector2(1010,596),Vector2(6,4)],["wheelbarrow",Vector2(722,452),Vector2(18,6)],
-		["tool_rack",Vector2(1196,336),Vector2(18,5)],["log",Vector2(420,300),Vector2.ZERO],["log",Vector2(1300,540),Vector2.ZERO],
+		["log",Vector2(420,300),Vector2.ZERO],["log",Vector2(1300,540),Vector2.ZERO],
 		["woodpile",Vector2(690,395),Vector2(20,6)],["haybale",Vector2(1120,335),Vector2(18,6)],["bench",Vector2(850,405),Vector2(26,6)]]
 	var lay: Dictionary=Layout.layout().get("objetos_por_funcao",{})
 	var used_log: bool=false

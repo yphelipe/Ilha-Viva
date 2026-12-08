@@ -24,7 +24,12 @@ func _init() -> void:
 	check(Visuais.look_state(c,"casa")=="melhorada","casa melhorada com tudo reformado")
 	check(Visuais.look_state(c,"galinheiro")=="reparado","estado simulado preservado")
 	# states are distinct beyond tint: different PixelLab sprite (same canvas as the original, so the anchor holds) and/or different dressing
-	var canvas: Dictionary={"galinheiro":Vector2i(84,76),"deposito":Vector2i(96,84),"casa":Vector2i(212,204),"celeiro":Vector2i(236,220)}
+	# Issue #3: a tela de cada estado segue o CONTRATO da própria construção (origem.json: casa/celeiro = arte original; galinheiro/depósito = arte PixelLab na escala da régua,
+	# godot/design/regua_predios_m18.json). Todos os estados do mesmo prédio têm a MESMA tela (âncora estável); a escala em si é conferida em predios_escala_tests.gd.
+	var canvas: Dictionary={}
+	for cid in ["galinheiro","deposito","casa","celeiro"]:
+		var org: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://art_pixellab/construcoes/%s/origem.json" % cid))
+		canvas[cid]=Vector2i(int(org.w),int(org.h))
 	for id in canvas:
 		var seen: Dictionary={}
 		for st in Visuais.reg().estruturas[id]:

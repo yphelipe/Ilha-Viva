@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "nota": "Régua canônica das construções (issue #3, M18). Fonte única das dimensões visuais/físicas por CLASSE, em alturas do herói (H = 36 px, IV-20) e px/m = 20,6. Medida sempre sobre a arte EFETIVAMENTE renderizada (caixa dos pixels opacos, nunca o canvas nominal). Derivada das referências aprovadas casa/celeiro (210x204 e 235x219 px) e do povoado (comercio/casa_vizinha/mercado/oficina); anexos e abrigo dimensionados pela função: o herói (1 H) tem de entrar pela porta e a construção tem de ter volume proporcional ao uso. Conferência com as referências Stardew (arte nativa = PNG/4; fazendeiro 32 px): Coop 96x109 px = 3,0 H x 3,4 H; Casa nível 1 = 3,4 H; Barn 2,6 H — o galinheiro novo (111x125 px = 3,1 H x 3,5 H) fica no mesmo patamar do Coop de referência em altura de herói, e as demais construções seguem a régua física de 20,6 px/m (IV-20), maiores que as de Stardew por decisão de escala já aprovada. Qualquer arte nova ou variante de reforma fora destas faixas FALHA no CI (predios_escala_tests.gd + captura --predios). Alterar uma faixa exige decisão registrada no CHECKPOINT e comparação em cena real.",
+  "altura_heroi_px": 36,
+  "px_por_metro": 20.6,
+  "classes": {
+    "moradia":   {"w_h": [5.4, 6.4], "alt_h": [5.2, 6.2], "aspecto": [0.95, 1.15], "porta_h": [0.70, 1.40]},
+    "celeiro":   {"w_h": [6.0, 7.0], "alt_h": [5.6, 6.6], "aspecto": [1.00, 1.15], "porta_h": [0.65, 1.40]},
+    "povoado":   {"w_h": [3.7, 5.0], "alt_h": [2.9, 4.4], "aspecto": [1.00, 1.45], "porta_h": [0.65, 1.40]},
+    "anexo_grande":  {"w_h": [3.6, 4.6], "alt_h": [3.2, 4.2], "aspecto": [1.00, 1.30], "porta_h": [0.65, 1.40]},
+    "anexo_pequeno": {"w_h": [2.9, 4.2], "alt_h": [3.0, 4.0], "aspecto": [0.80, 1.30], "porta_h": [0.65, 1.40]},
+    "abrigo":    {"w_h": [2.5, 3.4], "alt_h": [2.2, 3.0], "aspecto": [1.00, 1.30]},
+    "poco":      {"w_h": [0.6, 1.1], "alt_h": [0.75, 1.3], "aspecto": [0.70, 1.00]}
+  },
+  "relacoes": [
+    {"id": "anexo_pequeno_vs_moradia", "menor": "galinheiro", "maior": "casa", "razao_larg": [0.50, 0.80]},
+    {"id": "anexo_grande_vs_moradia", "menor": "deposito", "maior": "casa", "razao_larg": [0.50, 0.80]},
+    {"id": "celeiro_maior_que_moradia", "menor": "casa", "maior": "celeiro", "razao_larg": [0.80, 1.00]},
+    {"id": "galinheiro_menor_que_deposito", "menor": "galinheiro", "maior": "deposito", "razao_larg": [0.55, 1.00]}
+  ],
+  "geometria_propriedade": {
+    "razao_arte_pegada": [0.95, 1.25],
+    "sobra_lateral_px": [-4, 16],
+    "pe_arte_menos_canto_sul_px": [-4, 8],
+    "px_por_metro_sala": [19.5, 22.0],
+    "porta_vao_min_px": 20,
+    "variantes_largura_max_dif": 0.06,
+    "muro_cobertura_min": 0.80
+  },
+  "arte_efetiva": {
+    "preenchimento_caixa_min": 0.45,
+    "caixa_no_canvas_min": 0.85,
+    "escala_render": 1.0
+  },
+  "paleta": {
+    "nota": "Métricas sinalizam; o juízo visual decide (IV-21). S = saturação média, V = valor médio dos pixels opacos (alfa >= 0,5), brilhante = fração com S>0,65 e V>0,70. Referência aprovada: casa habitavel/melhorada/original e celeiro interditado/original (S 0,28-0,42; V 0,32-0,39). Fora do limite = FALHA, salvo registro em aprovacao_visual com razão e data.",
+    "s_media": [0.15, 0.48],
+    "v_media": [0.25, 0.52],
+    "brilhante_max": 0.06
+  },
+  "aprovacao_visual": {
+    "povoado/casa_vizinha": {"data": "2026-12-08", "razao": "família do povoado (telhas e vigas aparentes) coesa entre as quatro construções; mais rica que as rústicas da fazenda por função (centro vilarejo), sem tom estridente (brilhante 0,001). Aprovação humana/S23 pendente."},
+    "povoado/comercio_helena": {"data": "2026-12-08", "razao": "idem: toldo listrado e madeira quente dentro da família do povoado; brilhante 0,053 < limite. Aprovação humana/S23 pendente."},
+    "abrigo/abrigo_pasto": {"data": "2026-12-08", "razao": "palha dourada do abrigo de pasto, cor funcional de cobertura rústica; só S fora da faixa. Aprovação humana/S23 pendente."},
+    "poco/poco_pedra": {"data": "2026-12-08", "razao": "prop de 27x32 px: pedra com balde; poucos pixels de cor. Aprovação humana/S23 pendente."}
+  },
+  "predios": [
+    {"chave": "casa/habitavel",       "classe": "moradia", "sala": "casa", "arte": "res://art_pixellab/construcoes/casa/habitavel.png"},
+    {"chave": "casa/melhorada",       "classe": "moradia", "sala": "casa", "arte": "res://art_pixellab/construcoes/casa/melhorada.png"},
+    {"chave": "celeiro/interditado",  "classe": "celeiro", "sala": "celeiro", "arte": "res://art_pixellab/construcoes/celeiro/interditado.png"},
+    {"chave": "celeiro/reformado",    "classe": "celeiro", "sala": "celeiro", "arte": "res://art_pixellab/construcoes/celeiro/reformado.png"},
+    {"chave": "galinheiro/ruina",     "classe": "anexo_pequeno", "sala": "galinheiro", "arte": "res://art_pixellab/construcoes/galinheiro/ruina.png"},
+    {"chave": "galinheiro/reparado",  "classe": "anexo_pequeno", "sala": "galinheiro", "arte": "res://art_pixellab/construcoes/galinheiro/reparado.png"},
+    {"chave": "deposito/parcial",     "classe": "anexo_grande", "sala": "deposito", "arte": "res://art_pixellab/construcoes/deposito/parcial.png"},
+    {"chave": "deposito/reparado",    "classe": "anexo_grande", "sala": "deposito", "arte": "res://art_pixellab/construcoes/deposito/reparado.png"},
+    {"chave": "povoado/comercio_helena",  "classe": "povoado", "sala": "venda_helena", "arte": "res://data/world_art/x_comercio_helena.png"},
+    {"chave": "povoado/casa_vizinha",     "classe": "povoado", "sala": "consultorio_clara", "arte": "res://data/world_art/x_casa_vizinha.png"},
+    {"chave": "povoado/oficina_tobias",   "classe": "povoado", "sala": "oficina_tobias", "arte": "res://data/world_art/x_oficina_tobias.png"},
+    {"chave": "povoado/mercado_comunitario", "classe": "povoado", "sala": "mercado_comunitario", "arte": "res://data/world_art/x_mercado_comunitario.png"},
+    {"chave": "abrigo/abrigo_pasto",  "classe": "abrigo", "arte": "res://data/world_art/x_abrigo_pasto.png"},
+    {"chave": "poco/poco_pedra",      "classe": "poco",   "arte": "res://data/world_art/x_poco_pedra.png"}
+  ]
+}

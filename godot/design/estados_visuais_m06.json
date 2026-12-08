@@ -25,13 +25,13 @@
     "vestimenta": [
      {
       "tex": "log",
-      "dx": -26,
-      "dy": 12
+      "dx": -62,
+      "dy": 16
      },
      {
       "tex": "rock_1",
-      "dx": 28,
-      "dy": 11
+      "dx": 64,
+      "dy": 14
      }
     ],
     "sprite": "res://art_pixellab/construcoes/galinheiro/ruina.png"
@@ -44,18 +44,7 @@
      1
     ],
     "status_arte": "pixellab_candidato",
-    "vestimenta": [
-     {
-      "tex": "bucket_0",
-      "dx": -30,
-      "dy": 8
-     },
-     {
-      "tex": "flower_0_0",
-      "dx": 32,
-      "dy": 6
-     }
-    ],
+    "vestimenta": [],
     "sprite": "res://art_pixellab/construcoes/galinheiro/reparado.png"
    }
   },
@@ -71,13 +60,13 @@
     "vestimenta": [
      {
       "tex": "crate",
-      "dx": 30,
-      "dy": 9
+      "dx": 88,
+      "dy": 14
      },
      {
       "tex": "rock_0",
-      "dx": -20,
-      "dy": 11
+      "dx": -82,
+      "dy": 16
      }
     ],
     "sprite": "res://art_pixellab/construcoes/deposito/parcial.png"
@@ -92,19 +81,9 @@
     "status_arte": "pixellab_candidato",
     "vestimenta": [
      {
-      "tex": "crate",
-      "dx": 30,
-      "dy": 9
-     },
-     {
       "tex": "barrel_0",
-      "dx": 40,
-      "dy": 8
-     },
-     {
-      "tex": "tool_rack",
-      "dx": -32,
-      "dy": 6
+      "dx": 92,
+      "dy": 12
      }
     ],
     "sprite": "res://art_pixellab/construcoes/deposito/reparado.png"

@@ -1,0 +1,17 @@
+{
+ "caixa_recorte": [
+  13,
+  2,
+  174,
+  146
+ ],
+ "tamanho": [
+  161,
+  144
+ ],
+ "fontes": {
+  "parcial": "parcial_a",
+  "reparado": "reparado_b"
+ },
+ "nota": "issue #3: arte PixelLab pixen (create base + edit por estado), recorte pela caixa uniao dos estados; sem reescala"
+}

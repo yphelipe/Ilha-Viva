@@ -267,6 +267,11 @@ jobs:
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/retratos_tests.gd 2>&1 | tee "$RUNNER_TEMP/retratos.log"
           grep -q M18_RETRATOS_OK "$RUNNER_TEMP/retratos.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/retratos.log"; then exit 1; fi
+          timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/predios_escala_tests.gd 2>&1 | tee "$RUNNER_TEMP/predios_escala.log"
+          grep -q M18_PREDIOS_REGUA_OK "$RUNNER_TEMP/predios_escala.log"
+          if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/predios_escala.log"; then exit 1; fi
+          python tools/test_qa_arquitetura_m18.py
+          python tools/qa_arquitetura_m18.py --runtime --output "$RUNNER_TEMP/qa_arquitetura"
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/corpos_consistencia_tests.gd 2>&1 | tee "$RUNNER_TEMP/corpos_consistencia.log"
           grep -q M18_CORPOS_CONSISTENCIA_OK "$RUNNER_TEMP/corpos_consistencia.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/corpos_consistencia.log"; then exit 1; fi
@@ -298,6 +303,9 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE=1 timeout 540 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1170x540 -- --campaign --oclusao --capture-dir="$RUNNER_TEMP/oclusao" 2>&1 | tee "$RUNNER_TEMP/oclusao.log"
           grep -q "M18_OCLUSAO_TOTAL defeitos=0" "$RUNNER_TEMP/oclusao.log"
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use|Resource still in use:|Leaked instance:' "$RUNNER_TEMP/oclusao.log"; then exit 1; fi
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1170x540 -- --campaign --predios --capture-dir="$RUNNER_TEMP/predios" 2>&1 | tee "$RUNNER_TEMP/predios_cena.log"
+          grep -q "M18_PREDIOS_CENA_TOTAL defeitos=0" "$RUNNER_TEMP/predios_cena.log"
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/predios_cena.log"; then exit 1; fi
           python - <<'PY'
           from PIL import Image
           from pathlib import Path
