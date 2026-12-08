@@ -36,6 +36,8 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 
 - **CI do commit `0de1d52`: testes ✔ (inclui `mm04_tests`, `longrun_tests`, QA em cena 0 falhas) e APK debug ARM64 ✔ (28,98 MB; run 48157440571; artefatos `Fazenda-APK-debug`, `qa-capturas`).** Lote 1 (`823709e`) estava vermelho por expectativas antigas do QA (ração/catálogo); corrigido no lote seguinte. **Sem teste em aparelho (S23).**
 
+**CI/APK do commit `60995eb`: run 48177470184, SUCESSO (testes + QA + APK debug ARM64 29,15 MB, artefato `Fazenda-APK-debug`). Não testado em aparelho real (sem S23).**
+
 ## REGRA CENTRAL PERMANENTE (Yan, 09/12/2026): Stardew Valley melhorado — reavaliação
 Gravada em `CLAUDE.md` e `Obsidian/DIRETRIZ_ARTISTICA_STARDEW.md` (procedimento, critérios eliminatórios, matriz). Gate automático: `tools/check_art.py` exige `comparacao_stardew` para todo ativo aprovado e lista pendências em todo relatório (hoje: 31 eliminatórios = galinheiro + Teo, 5 inferiores, 1 não verificado; os 37 antes "aprovados em cena" passaram a `em_revisao_diretriz`).
 - **Galinheiro: ELIMINATÓRIO** (construção em outra família: 86×54 pequeno e frontal vs Coop 96×109 com telhado dominante). Tentativa de regeração `galinheiro_d` (1,0 crédito) saiu **isométrica** (perspectiva errada): rejeitada, família interrompida. **Teo: ELIMINATÓRIO** até regerar (escala corrigida, acabamento ainda abaixo da protagonista).
