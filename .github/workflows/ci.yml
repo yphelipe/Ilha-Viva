@@ -99,6 +99,7 @@ jobs:
         run: |
           xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/perf_tests.gd 2>&1 | tee perf.log
           grep -qx PERF_TESTES_OK perf.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' perf.log; then exit 1; fi
           grep '^PERF ' perf.log
       - uses: actions/upload-artifact@v4
         if: always()

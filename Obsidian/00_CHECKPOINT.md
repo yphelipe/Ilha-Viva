@@ -33,6 +33,8 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 
 7. **Crash no encerramento do jogo** (`corrupted size vs. prev_size`, SIGABRT): `Estilo.som_clique` era uma variável estática guardando um lambda que capturava o `main`. Achado pelo teste de desempenho; bisseção `cf21ea2`/`96a0c9b` limpos → `e8d12a8` com o crash → causa isolada trocando só essa linha. Corrigido (callable de método + limpeza em `_exit_tree`). **O CI não pegou** porque `tee` engolia o código de saída: agora `shell: bash` com `pipefail`.
 
+8. **CI vermelha em `a4c4b42`** (passo "Fluxo rural"): testes 73/0, mas o Godot acusou 4 recursos de áudio em uso no encerramento e o grep por `ERROR:` derrubou o passo. Reproduzido localmente. Causa: o AudioServer solta os playbacks de forma **assíncrona**; em headless três quadros passam rápido demais. É corrida de encerramento (o e8d12a8 passou com o mesmo teste), não falha de lógica. Correção no teste: esperar 0,3 s de tempo real antes de encerrar (flow e perf); 3/3 execuções limpas. Testei também um `_exit_tree` no `AudioManager`: **não era necessário**, então não ficou. O passo de desempenho da CI agora também falha em `ERROR:`.
+
 ## Aprendizados técnicos registrados (comprovados)
 - Godot 4.6: **WAV importa comprimido (QOA) por padrão**; testes de integridade de áudio devem ler o arquivo-fonte, não `AudioStreamWAV.data`.
 - Testes headless rodam o laço sem render; o relógio do jogo (5 min de jogo/s) corre durante esperas lentas da QA em xvfb: congelar `sim.minute` só nas esperas.
@@ -44,6 +46,13 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 - Testes locais: `SIM_TESTES_OK`, `LAYOUT_TESTES_OK`, `CONTINUIDADE_OK` 16/0, `FLUXO_CONTROLES_OK` 73/0, `MANEJO_TESTES_OK` 20/0, `MM03_TESTES_OK` 159, `AUDIO_TESTES_OK` 33, `UI_TESTES_OK` 51, `ESCALA_OK`, `ARTE_PROCEDENCIA_OK`; QA em cena 104/0. CI e APK arm64: ver Actions. **Sem S23.** Áudio nunca foi ouvido por humano; só verificado por testes de sinal.
 
 ## Ainda inferior à referência Stardew (honesto, avaliação da cena completa)
+Comparativo lado a lado: `evidencias/rodada4/comparativo_cena_stardew_vs_ilha.png` (acima `oficial_presskit/farm_day`, abaixo nossa cena do QA). **Saturação parecida não é qualidade equivalente.** Na cena completa:
+- **Densidade e composição:** a referência enche cada região com leitura de uso (cultivos em fileiras com estágios, cerca, poço, caixa, vasos, tocos, pedras). A nossa é gramado quase uniforme com flores minúsculas espalhadas; as árvores formam uma muralha repetida do mesmo modelo nas bordas — **inferior**.
+- **Arquitetura:** a casa de referência tem telhado com volume, varanda, degraus, chaminé e vasos; a nossa é pequena e plana, e o galinheiro tem outro acabamento — **inferior**.
+- **Solo e vegetação:** a referência varia terra arada, grama sombreada, moitas e flores com tamanho/contorno diferentes; o nosso chão tem pouca variação e os caminhos são uma faixa marrom lisa — **inferior**.
+- **Água:** lagoa azul chapada, sem margem com transição, juncos ou reflexo — **inferior**.
+- **Escala de leitura:** a nossa câmera mostra bem mais mapa por tela; personagens e objetos ficam pequenos demais para ler detalhe no celular — **a verificar em aparelho (S23)**.
+- Comparável: paleta geral e contraste do HUD de madeira. Nada aqui é aprovado para o Yan; melhorar exige arte PixelLab autorizada.
 - **Personagens/NPC:** Teo é a protagonista recolorida (sem rosto/retrato/estilo próprio) — **inferior**; vizinhança de 1 morador contra dezenas.
 - **Interface:** painéis planos sem ícones de itens, sem retrato no diálogo, tipografia pequena e sem animação de abertura — **inferior** (a ver em aparelho real).
 - **Pesca:** mini-jogo de uma só barra de tempo, boia desenhada por primitivas; sem animação de lançar/puxar — **inferior**.

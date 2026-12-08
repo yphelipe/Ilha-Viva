@@ -195,6 +195,7 @@ func rodar() -> void:
 	check(loaded.carregar(PATH) == "" and JSON.stringify(loaded.para_dict()) == JSON.stringify(m.sim.para_dict()), "reabre estado completo")
 	m.queue_free()
 	await process_frame
+	await create_timer(0.3).timeout   # a thread de audio solta os playbacks de forma assincrona; frames headless sao rapidos demais
 	for p in [PATH, PATH + ".tmp"]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(p)

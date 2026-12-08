@@ -104,7 +104,7 @@ func rodar() -> void:
 	check(main.sim.log.size() <= 450, "log de eventos e aparado (%d)" % main.sim.log.size())
 	main.queue_free()
 	await process_frame
-	await process_frame
+	await create_timer(0.3).timeout   # thread de audio solta os playbacks de forma assincrona
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://perf_save.json"))
 	if falhas > 0:
 		print("PERF_FALHAS=%d" % falhas)
