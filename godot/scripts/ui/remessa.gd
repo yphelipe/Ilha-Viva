@@ -62,7 +62,7 @@ func _refazer() -> void:
 		var maximo: int = int(disp.get(id, 0))
 		var q: int = int(plano.get(id, 0))
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s: %d / %d" % [Defs.ITENS[id].nome, q, maximo])
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 11), "%d moedas por unidade" % int(Defs.ITENS[id].venda))
+		Estilo.rotulo(corpo, fonte, Vector2(0, y + 11), "%d moedas por unidade%s" % [sim.preco_venda(id), "  (feira)" if sim.preco_venda(id) > int(Defs.ITENS[id].venda) else ""])
 		var menos: Button = Estilo.botao(corpo, fonte, Vector2(192, y + 1), Vector2(24, 20), "-", func() -> void: _ajustar(id, -1), false)
 		menos.name = "menos_" + id
 		menos.disabled = q <= 0

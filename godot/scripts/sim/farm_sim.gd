@@ -261,6 +261,26 @@ static func clima_do_dia(d: int) -> String:
 func previsao() -> String:
 	return clima_do_dia(day + 1)
 
+## Feira do dia (Defs.FEIRAS) ou {}. `d` = dia absoluto (padrao: hoje).
+func feira_do_dia(d: int = -1) -> Dictionary:
+	return Defs.feira_em(estacao(d), dia_da_estacao(d))
+
+## Proxima feira a partir de hoje (inclusive): {feira, dias} (dias 0 = hoje). Sempre existe uma (ha uma por estacao).
+func proxima_feira() -> Dictionary:
+	for i in range(Defs.DIAS_ESTACAO * 4 + 1):
+		var f: Dictionary = feira_do_dia(day + i)
+		if not f.is_empty():
+			return {"feira": f, "dias": i}
+	return {}
+
+## Preco de venda na remessa de HOJE: base do item, com o bonus da feira se o tipo for premiado (arredonda ao inteiro mais proximo).
+func preco_venda(item: String) -> int:
+	var base: int = int(Defs.ITENS.get(item, {}).get("venda", 0))
+	var f: Dictionary = feira_do_dia()
+	if base > 0 and not f.is_empty() and String(Defs.ITENS[item].get("tipo", "")) in f.tipos:
+		return int(round(float(base) * float(100 + int(f.bonus)) / 100.0))
+	return base
+
 ## Semente escolhida pelo jogador (toque no slot de sementes alterna). Se a escolhida esta fora de epoca, planta-se a primeira em epoca com sementes.
 var semente_sel: String = "nabo"
 
@@ -466,7 +486,7 @@ func cotar_remessa(plano: Dictionary) -> int:
 		var v: float = float(q)
 		if not is_finite(v) or v != floorf(v) or v < 0.0 or v > float(disponiveis.get(k, 0)):
 			return -1
-		total += int(v) * int(Defs.ITENS[k].venda)
+		total += int(v) * preco_venda(String(k))
 	return total
 
 func configurar_remessa(plano: Dictionary) -> Dictionary:
@@ -788,10 +808,15 @@ func dormir(tarde: bool) -> void:
 		s.molhado = false
 		soil[c] = s
 	var venda: int = 0
+	var extra_feira: int = 0
 	for k in remessa.keys():
-		venda += int(remessa[k]) * int(Defs.ITENS.get(k, {}).get("venda", 0))
+		venda += int(remessa[k]) * preco_venda(String(k))
+		extra_feira += int(remessa[k]) * (preco_venda(String(k)) - int(Defs.ITENS.get(k, {}).get("venda", 0)))
 	gold += venda
 	prog.somar("ouro_vendido", venda)
+	if extra_feira > 0:
+		prog.somar("ouro_feira", extra_feira)
+		_ev("feira_venda")
 	remessa.clear()
 	# humor do bando: todas alimentadas +1, fome -2
 	if galinhas > 0:
@@ -852,6 +877,8 @@ func dormir(tarde: bool) -> void:
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
+	if not feira_do_dia().is_empty():
+		_ev("feira")
 	if not entregas.is_empty():
 		_ev("entrega")
 	ultima_entrega = entregas.duplicate()

@@ -98,6 +98,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm06_tests.gd 2>&1 | tee mm06.log
           grep -qx MM06_TESTES_OK mm06.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm06.log; then exit 1; fi
+      - name: Feiras sazonais (calendario, precos por categoria, pagamento, missoes, save, UI da remessa e do diario)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/feira_tests.gd 2>&1 | tee feira.log
+          grep -qx FEIRA_TESTES_OK feira.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' feira.log; then exit 1; fi
       - name: MM03 pericias, culinaria, pesca, pecuaria, moradores e save v3
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm03_tests.gd 2>&1 | tee mm03.log

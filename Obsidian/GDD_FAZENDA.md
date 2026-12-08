@@ -51,6 +51,10 @@ Energia 100 (enxada 4, regador 2, sementes 1); passar de 26:00 = desmaio (50% de
 - **Teo** com identidade própria (cabelo castanho-escuro, gorro canelado, colete) e **retrato** em diálogos e cenas de amizade.
 - Ícones de itens: apenas a carpa (amostra 32×32); o restante segue em texto até aval.
 
+## Atualização pós-auditoria MM06 — feiras sazonais e método de geração travado
+- **Feiras** (data-driven, `Defs.FEIRAS`): um dia por estação em que a caixa de remessa paga +25–30 % por categorias premiadas (primavera 13 culturas/flores, verão 14 peixes, outono 15 culturas/pratos, inverno 12 pratos/ovos). O Diário anuncia a próxima feira; o aviso da manhã e a remessa mostram o bônus; missões `feira1` e `feira4`. Sem arte nova; apresentação inferior ao festival do Stardew (pendência de arte/cena).
+- **Método PixelLab**: publicação tudo-ou-nada com verificação por quadro calibrada na arte aprovada; ativos reprovados nunca são referência; galinheiro bloqueado até haver referência de construção aprovada pelo Yan. Ver `METODO_GERACAO_PIXELLAB.md`.
+
 ## Atualização MM06 — interface em grade, Roça do leste e método de geração
 - **Interface:** slot de inventário único; Mochila 12×3 com barra de ferramentas e painel do item; HUD com tecla/quantidade/nome; Despensa em duas grades; Catálogo paginado (8/página); diálogo com digitação e presentes em grade. Ícones de item pendentes (sigla tipográfica até haver arte PixelLab).
 - **Propriedade:** melhoria `roca` (Roça do leste): +10 canteiros por degrau (800 / 2400 moedas, agricultura 2 / 5), a leste da trilha da porteira; missões "Mais terra" e "Roça grande".

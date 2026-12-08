@@ -419,6 +419,9 @@ func _novo_dia() -> void:
 		hud.aviso("Nova estação: %d cultura(s) perdida(s)" % sim.perdas_estacao, Vector2(160, 136))
 	elif sim.dia_da_estacao() == Defs.DIAS_ESTACAO:
 		hud.aviso("Último dia da estação", Vector2(190, 136))
+	var feira: Dictionary = sim.feira_do_dia()
+	if not feira.is_empty():
+		hud.aviso("%s: +%d%% em %s" % [feira.nome, int(feira.bonus), feira.premia], Vector2(120, 154))
 
 func _texto_ok(t: String) -> String:
 	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "chocar": "Ovo no ninho"}.get(t, "ok")

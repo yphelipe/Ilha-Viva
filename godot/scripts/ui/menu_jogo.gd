@@ -196,6 +196,9 @@ func _diario() -> void:
 	var mel: Array = []
 	for id in Defs.MELHORIAS.keys():
 		mel.append(String(Defs.MELHORIAS[id].niveis[sim.prog.nivel_mel(id)].nome))
+	var pf: Dictionary = sim.proxima_feira()
+	var quando: String = "hoje" if int(pf.dias) == 0 else ("em %d dia%s" % [int(pf.dias), "" if int(pf.dias) == 1 else "s"])
+	Estilo.rotulo(corpo, fonte, Vector2(0, ALT - 56 - 36), "%s %s: +%d%% em %s" % [pf.feira.nome, quando, int(pf.feira.bonus), pf.feira.premia], Color(1, 0.86, 0.45))
 	_dica(Vector2(0, ALT - 56 - 24), "Equipamento: " + ", ".join(mel))
 
 func _pericias() -> void:

@@ -39,6 +39,8 @@ const MISSOES := [
 	{"id": "bancada", "titulo": "Cozinha de verdade", "texto": "Melhore a cozinha para a bancada de pedra: pratos rendem mais energia.", "chave": "mel:cozinha", "min": 1, "rec": {"itens": {"adubo": 2}}, "requer": ["cozinhar"]},
 	{"id": "roca", "titulo": "Mais terra", "texto": "Compre a Roça do leste no catálogo da estrada: 10 canteiros novos a leste da trilha da porteira (exige agricultura 2).", "chave": "mel:roca", "min": 1, "rec": {"ouro": 80}, "requer": ["vender"]},
 	{"id": "roca2", "titulo": "Roça grande", "texto": "Amplie a Roça do leste ao último degrau: mais 10 canteiros.", "chave": "mel:roca", "min": 2, "rec": {"itens": {"adubo": 3}}, "requer": ["roca"]},
+	{"id": "feira1", "titulo": "Dia de feira", "texto": "Em dia de feira (o Diário mostra a próxima), ponha na caixa de remessa um produto da categoria premiada e vá dormir: o pagamento sai com bônus.", "chave": "s:feira_venda", "min": 1, "rec": {"ouro": 80}, "requer": ["vender"]},
+	{"id": "feira4", "titulo": "Freguês de feira", "texto": "Venda com bônus em quatro feiras (há uma por estação).", "chave": "s:feira_venda", "min": 4, "rec": {"ouro": 400}, "requer": ["feira1"]},
 	{"id": "lar", "titulo": "Lar completo", "texto": "Leve a casa ao último degrau de reforma.", "chave": "mel:casa", "min": 3, "rec": {"ouro": 400}, "requer": ["colchao"]},
 	{"id": "ano_um", "titulo": "Um ano na fazenda", "texto": "Passe pelas quatro estações e chegue ao primeiro dia do segundo ano.", "chave": "dia", "min": 113, "rec": {"ouro": 500}, "requer": ["vender"]},
 ]

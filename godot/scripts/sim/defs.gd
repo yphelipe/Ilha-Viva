@@ -40,6 +40,18 @@ const CATALOGO := [
 	{"id": "galinha", "rotulo": "Galinha", "preco": 300, "qtd": 1},
 	{"id": "ampliacao", "rotulo": "Ampliar galinheiro (+2 vagas)", "preco": 600, "qtd": 1},
 ]
+## Feiras sazonais (uma por estacao, dia fixo do calendario): na caixa de remessa o mercado paga `bonus` % a mais pelas categorias (`tipo` de ITENS) premiadas. Sem arte nova.
+const FEIRAS := [
+	{"id": "sementes", "nome": "Feira das Sementes", "estacao": 0, "dia": 13, "bonus": 25, "tipos": ["cultura", "coleta"], "premia": "culturas e flores"},
+	{"id": "pesca", "nome": "Festa da Pescaria", "estacao": 1, "dia": 14, "bonus": 25, "tipos": ["peixe"], "premia": "peixes"},
+	{"id": "colheita", "nome": "Feira da Colheita", "estacao": 2, "dia": 15, "bonus": 30, "tipos": ["cultura", "prato"], "premia": "culturas e pratos"},
+	{"id": "inverno", "nome": "Mercado de Inverno", "estacao": 3, "dia": 12, "bonus": 25, "tipos": ["prato", "animal"], "premia": "pratos e ovos"},
+]
+static func feira_em(est: int, dia_est: int) -> Dictionary:
+	for f in FEIRAS:
+		if int(f.estacao) == est and int(f.dia) == dia_est:
+			return f
+	return {}
 const EGG_PRICE: int = 12
 const POND_CELLS_NOTE: String = "agua: refil do regador quando de frente para a agua"
 
