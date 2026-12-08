@@ -93,6 +93,10 @@ jobs:
           "$GODOT" --headless --audio-driver Dummy --path godot --script "$GITHUB_WORKSPACE/tools/restore_cached_ground.gd" -- --output-dir="$GITHUB_WORKSPACE/diagnostic-pf41/ground-recovery" > diagnostic-pf41/ground-recovery.log 2>&1
           grep -qx PF41_GROUND_CACHE_OK diagnostic-pf41/ground-recovery.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB.*leaked|resources still in use' diagnostic-pf41/ground-recovery.log; then exit 1; fi
+          # Issue #3 (M18): o APK de referência traz as pegadas/portas antigas de galinheiro e depósito; a arte e a régua novas exigem a mesma
+          # reimplantação idempotente do build completo, senão os sólidos da cena não batem com o grafo de rotas.
+          python3 tools/reimplantacao_m17.py
+          python3 tools/interiores_sets.py
           python3 tools/atlas_m17.py --audit
           python3 tools/regioes_m17.py
           "$GODOT" --headless --editor --path godot --import --quit > diagnostic-pf41/reimport.log 2>&1
