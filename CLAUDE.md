@@ -1,4 +1,9 @@
-# Fazenda YNOVIQ | Instruções permanentes para agentes
+# Instruções de projeto para Claude Code
+
+@AGENTS.md
+
+A skill de projeto `stardew-visual` (`.claude/skills/stardew-visual/SKILL.md`, do Jarbas) é de leitura obrigatória em toda tarefa artística, mesmo quando a invocação automática não ocorrer. Ela complementa (não substitui) a diretriz central abaixo; em caso de divergência vale a mais restritiva. Não promova candidato nem altere a régua para aprovar arte rejeitada por Yan. Barreiras automáticas: `tools/check_escala.py` (todos os quadros, altura útil), `tools/check_personagens.py` (geometria idle/walk/ação, do Jarbas) e `tools/check_art.py` (comparação Stardew obrigatória). Estados de arte permitidos: candidato, integrado, teste técnico, aprovado visualmente por Yan, reprovado; CI verde nunca é aprovação artística.
+
 
 ## REGRA CENTRAL PERMANENTE E NÃO NEGOCIÁVEL (decisão do Yan, 09/12/2026): **um Stardew Valley melhorado**
 Direção artística **fechada**. Não existe outra direção, não se misturam estilos, nada pode destoar. Não é "inspirado": tem de parecer **claramente da mesma família visual do Stardew Valley**, só que com mais acabamento, riqueza, profundidade e qualidade, de forma autoral (nunca copiando assets: referências servem só de régua).

@@ -1,5 +1,7 @@
 # Régua universal de escala + checklist permanente (vale para TODA geração futura)
 
+Contrato visual obrigatório: [skill stardew-visual](../.claude/skills/stardew-visual/SKILL.md). **NPCs adultos seguem a mesma faixa da protagonista, sem exceção não autorizada.** O teste adicional `tools/check_personagens.py` mede todo idle/walk e registra envelopes de ações; não substitui inspeção do corpo e âncora em cada quadro.
+
 Fonte de verdade executável: `godot/data/regua_escala.json` · teste: `python tools/check_escala.py` (roda no CI; sem classe = defeito).
 
 ## Régua (16 px = 1 m; protagonista PROT = 28 px úteis = 1,75 m)

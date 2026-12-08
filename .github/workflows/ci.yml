@@ -24,6 +24,8 @@ jobs:
         run: python tools/check_art.py
       - name: Regua de escala (faixas por classe, crescimento das culturas)
         run: python tools/check_escala.py
+      - name: Barreira de escala dos personagens (idle e caminhada; envelopes de acao)
+        run: python tools/check_personagens.py
       - name: Layout do mapa
         run: python tools/make_layout.py && git diff --exit-code godot/data/farm_layout.json
       - name: Audio sintetico (o gerador roda e produz exatamente os arquivos do manifesto versionado)
