@@ -1,0 +1,176 @@
+extends RefCounted
+## Modelo leve da circulação do galinheiro. Usa a mesma geometria do mapa.
+## Posições são de apresentação, reconstruídas no carregamento; produção e
+## alimentação continuam na FarmSim. Nenhuma animação ou arte é gerada aqui.
+const Defs = preload("res://scripts/sim/defs.gd")
+const T: int = Defs.TILE
+const SEP: float = 10.0
+const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
+var lay: Object
+var cells: Array[Vector2i] = []
+var allowed: Dictionary = {}
+var birds: Array[Dictionary] = []
+
+func _init(layout: Object) -> void:
+	lay = layout
+	var candidatos: Dictionary = {}
+	for o in lay.objects:
+		if String(o.tipo) != "galinheiro":
+			continue
+		# Terreiro relativo ao galinheiro: não atravessar caminhos, água,
+		# construções ou objetos sólidos, mesmo quando o herói está na casa.
+		for y in range(int(o.y) + 1, int(o.y) + 6):
+			for x in range(int(o.x) + 1, int(o.x) + 9):
+				var c := Vector2i(x, y)
+				if lay.terreno(c) == "g" and not lay.bloqueada(c):
+					candidatos[c] = true
+		break
+	# Maior componente conexa, com ordem estável da planta.
+	var vistos: Dictionary = {}
+	for c in candidatos:
+		if vistos.has(c):
+			continue
+		var fila: Array[Vector2i] = [c]
+		vistos[c] = true
+		var i: int = 0
+		while i < fila.size():
+			var atual: Vector2i = fila[i]
+			i += 1
+			for d in DIRS:
+				var n: Vector2i = atual + d
+				if candidatos.has(n) and not vistos.has(n):
+					vistos[n] = true
+					fila.append(n)
+		if fila.size() > cells.size():
+			cells = fila
+	for c in cells:
+		allowed[c] = true
+
+static func cell(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x / T), floori(p.y / T))
+
+static func centro(c: Vector2i) -> Vector2:
+	return Vector2(c * T) + Vector2(8, 8)
+
+func pe_livre(p: Vector2) -> bool:
+	for dx in [-4.0, 4.0]:
+		for dy in [-3.0, 3.0]:
+			var c: Vector2i = cell(p + Vector2(dx, dy))
+			if not allowed.has(c) or lay.bloqueada(c):
+				return false
+	return true
+
+func separado(p: Vector2, id: int) -> bool:
+	for b in birds:
+		if int(b.id) != id and p.distance_to(b.pos) < SEP:
+			return false
+	return true
+
+## O número de animais apresentados acompanha compras, entregas e carregamento.
+func sync(n: int) -> bool:
+	if n < 0 or n > Defs.VAGAS_GALINHEIRO_MAX:
+		return false
+	while birds.size() > n:
+		birds.pop_back()
+	while birds.size() < n:
+		var id: int = birds.size()
+		var achou: bool = false
+		for c in cells:
+			var reservada: bool = false
+			for b in birds:
+				if b.home == c:
+					reservada = true
+					break
+			var p: Vector2 = centro(c)
+			if reservada or not pe_livre(p) or not separado(p, id):
+				continue
+			birds.append({"id": id, "home": c, "pos": p, "rota": [], "espera": 0.3 + float(id) * 0.22,
+				"ciclo": 0, "flip": false, "repouso": false, "estado": "parada"})
+			achou = true
+			break
+		if not achou:
+			return false
+	return true
+
+func _rota(ini: Vector2i, fim: Vector2i, id: int) -> Array:
+	if not allowed.has(ini) or not allowed.has(fim):
+		return []
+	var fila: Array[Vector2i] = [ini]
+	var pais: Dictionary = {ini: ini}
+	var cursor: int = 0
+	while cursor < fila.size() and not pais.has(fim):
+		var c: Vector2i = fila[cursor]
+		cursor += 1
+		for d in DIRS:
+			var n: Vector2i = c + d
+			if not allowed.has(n) or pais.has(n) or not separado(centro(n), id):
+				continue
+			pais[n] = c
+			fila.append(n)
+	if not pais.has(fim):
+		return []
+	var caminho: Array = []
+	var cur: Vector2i = fim
+	while cur != ini:
+		caminho.push_front(centro(cur))
+		cur = pais[cur]
+	# Retomar a partir do centro da célula atual antes de mudar de eixo.
+	caminho.push_front(centro(ini))
+	return caminho
+
+func _planejar(b: Dictionary, noite: bool) -> void:
+	if noite:
+		b.rota = _rota(cell(b.pos), b.home, int(b.id))
+		return
+	for i in range(cells.size()):
+		b.ciclo += 1
+		var k: int = posmod(int(b.id) * 11 + int(b.ciclo) * 7 + i, cells.size())
+		var c: Vector2i = cells[k]
+		if c == cell(b.pos):
+			continue
+		var caminho: Array = _rota(cell(b.pos), c, int(b.id))
+		if not caminho.is_empty():
+			b.rota = caminho
+			return
+
+func tick(dt: float, minuto: float, clima: String) -> void:
+	if not is_finite(dt) or dt <= 0.0 or cells.is_empty():
+		return
+	dt = minf(dt, 0.25)
+	var hora: float = fposmod(minuto, 1440.0)
+	var noite: bool = hora < 360.0 or hora >= 1140.0
+	var velocidade: float = 12.0 if clima in ["chuva", "neve"] else 18.0
+	for b in birds:
+		if bool(b.repouso) != noite:
+			b.repouso = noite
+			b.rota.clear()
+			b.espera = 0.0
+		if noite and b.pos.distance_to(centro(b.home)) < 0.01:
+			b.estado = "descansando"
+			continue
+		if float(b.espera) > 0.0:
+			b.espera = maxf(0.0, float(b.espera) - dt)
+			b.estado = "parada"
+			continue
+		if b.rota.is_empty():
+			_planejar(b, noite)
+			if b.rota.is_empty():
+				b.espera = 0.4 + float(b.id) * 0.06
+				b.estado = "parada"
+				continue
+		var destino: Vector2 = b.rota[0]
+		var anterior: Vector2 = b.pos
+		var proximo: Vector2 = anterior.move_toward(destino, velocidade * dt)
+		if not pe_livre(proximo) or not separado(proximo, int(b.id)):
+			b.rota.clear()
+			b.espera = 0.35 + float(b.id) * 0.07
+			b.estado = "parada"
+			continue
+		b.pos = proximo
+		if absf(proximo.x - anterior.x) > 0.01:
+			b.flip = proximo.x < anterior.x
+		b.estado = "andando" if proximo.distance_to(anterior) > 0.001 else "parada"
+		if proximo.distance_to(destino) < 0.01:
+			b.rota.pop_front()
+			if b.rota.is_empty():
+				b.espera = 0.7 + float(posmod(int(b.id) + int(b.ciclo), 5)) * 0.28

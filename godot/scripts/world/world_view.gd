@@ -4,6 +4,7 @@ extends Node2D
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
 const Gradacao = preload("res://scripts/world/gradacao.gd")
 const T: int = 16
@@ -425,49 +426,47 @@ func mostrar_local(loc: String) -> void:
 			camera.limit_right = sim.lay.w * T
 			camera.limit_bottom = sim.lay.h * T
 
-## Galinhas: so visual (o estado "galinhas/ovos" vive na simulacao). Vagueiam no terreiro livre abaixo do galinheiro.
+## A visão usa o bando de circulação e o número real de galinhas da FarmSim.
+## Sprite estático reaproveitado; caminhada e bicar com frames próprios ficam pendentes.
 var _galinhas: Array = []
+var _bando: RefCounted
+var _falha_bando_reportada: bool = false
 func _inicia_galinhas() -> void:
+	_bando = Bando.new(sim.lay)
 	var tx: Texture2D = Art.tex("sprites/galinha_b")
 	if tx == null:
 		return
 	for i in range(Defs.VAGAS_GALINHEIRO_MAX):
 		var no: Node2D = Node2D.new()
 		no.y_sort_enabled = true
+		no.visible = false
 		var sp: Sprite2D = Sprite2D.new()
 		sp.texture = tx
 		sp.centered = false
 		sp.position = Vector2(-tx.get_width() * 0.5, 2 - tx.get_height()).round()
 		no.add_child(Sombra.new(5.0, 2.0, 0.2))
 		no.add_child(sp)
-		no.position = Vector2((19 + i * 2) * T + 8, 9 * T + 8)
 		mundo.add_child(no)
-		_galinhas.append({"no": no, "sp": sp, "alvo": no.position, "pausa": 0.5 + i, "bob": 0.0})
+		_galinhas.append({"no": no, "sp": sp})
 
 func _atualiza_galinhas(dt: float) -> void:
-	for gi in range(_galinhas.size()):
-		var g: Dictionary = _galinhas[gi]
-		var no: Node2D = g.no
-		no.visible = sim.loc == "fazenda" and gi < sim.galinhas
-		if g.pausa > 0.0:
-			g.pausa -= dt
-			g.sp.position.y = 2 - g.sp.texture.get_height()
-			if g.pausa <= 0.0:
-				var cx: int = randi_range(18, 24)
-				var cy: int = randi_range(9, 11)
-				if sim.bloqueada(Vector2i(cx, cy)):
-					g.pausa = 0.4
-				else:
-					g.alvo = Vector2(cx * T + randi_range(2, 14), cy * T + randi_range(6, 14))
+	if _bando == null:
+		return
+	var completo: bool = _bando.sync(sim.galinhas)
+	if not completo and not _falha_bando_reportada:
+		push_error("Terreiro sem capacidade para o bando real")
+		_falha_bando_reportada = true
+	if completo:
+		_falha_bando_reportada = false
+	_bando.tick(dt, sim.minute, sim.clima)
+	for i in range(_galinhas.size()):
+		var g: Dictionary = _galinhas[i]
+		g.no.visible = sim.loc == "fazenda" and i < _bando.birds.size()
+		if i >= _bando.birds.size():
 			continue
-		var d: Vector2 = g.alvo - no.position
-		if d.length() < 1.0:
-			g.pausa = randf_range(1.0, 3.5)
-			continue
-		no.position += d.normalized() * 18.0 * dt
-		g.bob += dt * 12.0
-		g.sp.position.y = 2 - g.sp.texture.get_height() - (1.0 if int(g.bob) % 2 == 0 else 0.0)
-		g.sp.flip_h = d.x < 0.0
+		var ave: Dictionary = _bando.birds[i]
+		g.no.position = ave.pos.round()
+		g.sp.flip_h = ave.flip
 
 func marcar_andando(a: bool) -> void:
 	if a and not _andando:

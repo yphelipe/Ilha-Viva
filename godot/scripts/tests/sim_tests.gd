@@ -60,7 +60,7 @@ func _init() -> void:
 		s.loc = "fazenda"
 		check(s.usar().ok, "regar de novo no dia %d" % s.day)
 		s.dormir(false)
-	check(s.soil[plot].idade == 5, "idade 5 (1 + 4 regados)")
+	check(s.soil[plot].idade == Defs.CROPS.nabo.dias, "cultura madura para de envelhecer")
 	s.loc = "fazenda"
 	_por(s, Vector2i(8, 12), "baixo")
 	s.tool_idx = 3

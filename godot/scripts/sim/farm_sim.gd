@@ -242,6 +242,8 @@ func usar() -> Dictionary:
 	match tipo:
 		"lavrar":
 			s.lavrado = true
+			# A chuva continua caindo durante o dia: solo recém-lavrado também fica úmido.
+			s.molhado = clima == "chuva"
 			soil[c] = s
 		"encher":
 			water = Defs.CAN_CAPACITY
@@ -317,7 +319,7 @@ func dormir(tarde: bool) -> void:
 	for c in soil.keys():
 		var s: Dictionary = soil[c]
 		if String(s.cultura) != "" and s.molhado:
-			s.idade = int(s.idade) + 1
+			s.idade = mini(int(s.idade) + 1, int(Defs.CROPS[String(s.cultura)].dias))
 		s.molhado = false
 		soil[c] = s
 	var venda: int = 0
@@ -420,8 +422,13 @@ static func validar(d: Variant) -> String:
 		var cu: String = String(s[4])
 		if cu != "" and not Defs.CROPS.has(cu):
 			return "cultura desconhecida: " + cu
-		if int(s[5]) < 0 or int(s[5]) > 99:
+		if not (s[5] is int or s[5] is float):
 			return "idade de cultura invalida"
+		var idade: float = float(s[5])
+		if not is_finite(idade) or idade < 0.0 or idade != floorf(idade):
+			return "idade de cultura invalida"
+		# Saves anteriores podiam acumular idade acima de 99 em plantas maduras.
+		# Normalizar na leitura sem perder a colheita.
 	return ""
 
 ## Carrega de um dicionário já validado. Devolve "" ou o motivo; em caso de erro o estado atual não é alterado.
@@ -446,7 +453,9 @@ func de_dict(d: Variant) -> String:
 	pos = Vector2(float(d.pos[0]), float(d.pos[1]))
 	soil = {}
 	for s in d.solo:
-		soil[Vector2i(int(s[0]), int(s[1]))] = {"lavrado": int(s[2]) == 1, "molhado": int(s[3]) == 1, "cultura": String(s[4]), "idade": int(s[5])}
+		var cultura: String = String(s[4])
+		var idade: int = int(minf(float(s[5]), float(Defs.CROPS[cultura].dias))) if cultura != "" else 0
+		soil[Vector2i(int(s[0]), int(s[1]))] = {"lavrado": int(s[2]) == 1, "molhado": int(s[3]) == 1, "cultura": cultura, "idade": idade}
 	return ""
 
 const SAVE_PATH: String = "user://save_slot1.json"
