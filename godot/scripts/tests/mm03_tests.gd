@@ -480,7 +480,7 @@ func _save_v3() -> void:
 	s.inv.truta = 2
 	s.conversar_com("teo"); s.inv.nabo = 1
 	var d: Dictionary = s.para_dict()
-	check(int(d.versao) == 4, "save v4")
+	check(int(d.versao) == Defs.SAVE_VERSION, "versao atual do save")
 	var txt: String = JSON.stringify(d)
 	var t = _novo()
 	var j: Variant = JSON.parse_string(txt)

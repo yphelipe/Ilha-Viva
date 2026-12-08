@@ -156,6 +156,28 @@ func rodar(m: Node) -> void:
 	ok(await caminhar(Vector2i(7, 7), "casa"), "entra na casa pela porta")
 	meio_dia()
 	await foto("05_interior")
+	# Despensa: caminhar ao móvel e operar a tela por eventos de toque.
+	ok(await caminhar(Vector2i(12, 9), "casa"), "anda ate a despensa")
+	await virar("dir")
+	var sementes_antes: int = int(sim.inv.semente_nabo)
+	ok(sim.contexto().tipo == "despensa", "contexto despensa no móvel")
+	main._agir()
+	await quadros(3)
+	var arm: Node = tela_com("_mover_item")
+	ok(arm != null and main.pausado, "despensa abre e pausa")
+	if arm != null:
+		var e_arm := InputEventScreenTouch.new()
+		e_arm.index = 0
+		e_arm.pressed = true
+		arm.find_child("guardar_semente_nabo", true, false).gui_input.emit(e_arm)
+		await quadros(2)
+		ok(int(sim.despensa.get("semente_nabo", 0)) == 1 and int(sim.inv.semente_nabo) == sementes_antes - 1, "guardou semente por toque")
+		await foto("05b_despensa")
+		arm.find_child("retirar_semente_nabo", true, false).gui_input.emit(e_arm)
+		await quadros(2)
+		ok(sim.despensa.is_empty() and int(sim.inv.semente_nabo) == sementes_antes, "retirou sem perder itens")
+		arm.fechar_menu()
+		await quadros(2)
 	ok(await caminhar(Vector2i(3, 6), "casa"), "chega ao pe da cama")
 	await virar("cima")
 	var dormiu: Dictionary = await usar_ferramenta(3)

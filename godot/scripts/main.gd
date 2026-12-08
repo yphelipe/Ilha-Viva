@@ -230,6 +230,9 @@ func _agir() -> void:
 		if String(r.tipo) == "remessa":
 			_abrir_remessa()
 			return
+		if String(r.tipo) == "despensa":
+			_abrir_despensa()
+			return
 		if String(r.tipo) == "conversar":
 			_abrir_dialogo(String(ctx.morador))
 			return
@@ -307,6 +310,11 @@ func _abrir_remessa() -> void:
 	var caixa: CanvasLayer = preload("res://scripts/ui/remessa.gd").new()
 	_abrir_tela(caixa)
 	caixa.abrir(sim, fonte)
+
+func _abrir_despensa() -> void:
+	var arm: CanvasLayer = preload("res://scripts/ui/despensa.gd").new()
+	_abrir_tela(arm)
+	arm.abrir(sim, fonte)
 
 func _abrir_menu() -> void:
 	if pausado or pesca != null or not _sessao_pronta:

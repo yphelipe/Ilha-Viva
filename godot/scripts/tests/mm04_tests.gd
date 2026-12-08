@@ -126,7 +126,7 @@ func _save_missoes() -> void:
 	s.water = 20
 	s.prog.historia_vista = ["intro"]
 	var d: Dictionary = s.para_dict()
-	check(int(d.versao) == 4 and d.has("progresso"), "save v4 traz progresso")
+	check(int(d.versao) == Defs.SAVE_VERSION and d.has("progresso"), "save atual traz progresso")
 	var j: Variant = JSON.parse_string(JSON.stringify(d))
 	var r = _novo()
 	check(r.de_dict(j) == "", "recarrega save com progresso")

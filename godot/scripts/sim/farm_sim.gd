@@ -17,6 +17,7 @@ var tool_idx: int = 0
 var inv: Dictionary = {"semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 6}
 var soil: Dictionary = {}                 # Vector2i -> {"lavrado":bool,"molhado":bool,"cultura":String,"idade":int}
 var remessa: Dictionary = {}              # item -> quantidade (vendida ao dormir)
+var despensa: Dictionary = {}             # estoque da casa, separado da mochila e da remessa
 var ovos_prontos: int = 0
 var galinhas: int = 2
 var loc: String = "fazenda"               # fazenda | casa
@@ -272,6 +273,8 @@ func contexto() -> Dictionary:
 			return {"tipo": "dormir", "rotulo": "Dormir", "ok": true}
 		if lay.sala_fogao(c):
 			return {"tipo": "cozinhar", "rotulo": "Cozinhar", "ok": true}
+		if lay.sala_despensa(c):
+			return {"tipo": "despensa", "rotulo": "Abrir despensa", "ok": true}
 		return {"tipo": "nada", "rotulo": "", "ok": false}
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
@@ -399,6 +402,8 @@ func usar() -> Dictionary:
 		"chocar":
 			inv.ovo = int(inv.ovo) - 1
 			chocando.append(Defs.DIAS_CHOCAR)
+		"despensa":
+			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
 			return {"ok": true, "tipo": tipo, "motivo": ""}
@@ -451,6 +456,33 @@ func configurar_remessa(plano: Dictionary) -> Dictionary:
 	remessa = nova
 	_ev("remessa")
 	return {"ok": true, "valor": valor}
+
+## Guarda ou retira uma quantidade inteira. Sem venda, XP, recompensa ou custo.
+## O modelo, não a tela, valida alcance, procedência do item e disponibilidade.
+func transferir_despensa(item: String, quantidade: Variant, guardar: bool) -> Dictionary:
+	if loc != "casa" or not lay.sala_despensa(alvo()):
+		return {"ok": false, "motivo": "longe_da_despensa"}
+	if not Defs.ITENS.has(item):
+		return {"ok": false, "motivo": "item_desconhecido"}
+	if not (quantidade is int or quantidade is float):
+		return {"ok": false, "motivo": "quantidade_invalida"}
+	var v: float = float(quantidade)
+	if not is_finite(v) or v < 1.0 or v != floorf(v) or v > 2147483647.0:
+		return {"ok": false, "motivo": "quantidade_invalida"}
+	var q: int = int(v)
+	var origem: Dictionary = inv if guardar else despensa
+	var destino: Dictionary = despensa if guardar else inv
+	var atual: int = int(origem.get(item, 0))
+	var recebido: int = int(destino.get(item, 0))
+	if atual < q:
+		return {"ok": false, "motivo": "sem_item"}
+	if recebido < 0 or recebido + q > 2147483647:
+		return {"ok": false, "motivo": "limite_quantidade"}
+	origem[item] = atual - q
+	destino[item] = recebido + q
+	if int(despensa.get(item, 0)) == 0:
+		despensa.erase(item)
+	return {"ok": true, "quantidade": q, "motivo": ""}
 
 func flor_disponivel(id: String) -> bool:
 	if estacao() == 3:
@@ -717,7 +749,7 @@ func para_dict() -> Dictionary:
 		var s: Dictionary = soil[c]
 		sl.append([c.x, c.y, 1 if s.lavrado else 0, 1 if s.molhado else 0, String(s.cultura), int(s.idade), 1 if bool(s.get("adubado", false)) else 0])
 	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
-			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
+			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "despensa": despensa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
@@ -730,7 +762,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, Defs.SAVE_VERSION]:
+	if not int(d.versao) in [1, 2, 3, 4, Defs.SAVE_VERSION]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
@@ -747,6 +779,20 @@ static func validar(d: Variant) -> String:
 	for k in d.inv.keys():
 		if int(d.inv[k]) < 0:
 			return "inventario negativo"
+	if int(d.versao) >= 5 and not d.has("despensa"):
+		return "despensa ausente"
+	var arm: Variant = d.get("despensa", {})
+	if not arm is Dictionary:
+		return "despensa invalida"
+	for k in arm:
+		if not Defs.ITENS.has(k):
+			return "item de despensa desconhecido"
+		var q: Variant = arm[k]
+		if not (q is int or q is float):
+			return "quantidade de despensa invalida"
+		var v: float = float(q)
+		if not is_finite(v) or v < 0.0 or v != floorf(v) or v > 2147483647.0:
+			return "quantidade de despensa invalida"
 	for k in d.remessa:
 		if not Defs.ITENS.has(k) or int(Defs.ITENS[k].get("venda", 0)) <= 0:
 			return "produto de remessa invalido"
@@ -835,6 +881,10 @@ func de_dict(d: Variant) -> String:
 	remessa = {}
 	for k in d.remessa.keys():
 		remessa[k] = int(d.remessa[k])
+	despensa = {}
+	for k in d.get("despensa", {}):
+		if int(d.despensa[k]) > 0:
+			despensa[k] = int(d.despensa[k])
 	# v1 (sem racao/vagas/entregas) migra para o padrao: galinhas contam como alimentadas no dia carregado
 	alimentadas = int(d.get("alimentadas", d.galinhas)); vagas_galinheiro = int(d.get("vagas", Defs.VAGAS_GALINHEIRO_BASE))
 	xp = {"agricultura": 0, "pesca": 0, "coleta": 0, "culinaria": 0}

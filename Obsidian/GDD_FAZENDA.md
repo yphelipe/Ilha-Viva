@@ -32,3 +32,6 @@ Energia 100 (enxada 4, regador 2, sementes 1); passar de 26:00 = desmaio (50% de
 - **Pesca:** espera → mordida → **duelo da linha** (segurar A sobe a zona; peixe por espécie). A lagoa tem **limite de 6 lançamentos por dia** (reposição ao dormir) para refletir população finita e manter a pesca equilibrada com a lavoura (medido em partida simulada de 3 anos).
 - **Pente-fino de longo prazo:** `longrun_tests` na CI; achado aberto: ouro sem sumidouro após o primeiro ano.
 - **Arte:** duelo, barra e ícones continuam provisórios; plano de lote B com custos em `PLANO_LOTE_B_PIXELLAB.md`.
+
+## MM05-A (candidato) | Despensa doméstica
+Interação no móvel caixa_pedra existente, sem gerar arte; substituir por móvel PixelLab próprio quando autorizado. Guarda/retira uma unidade ou pilha, com páginas, sem consumir energia nem gerar XP. Estoque separado de mochila e remessa: cozinha, presentes, plantio e venda usam apenas a mochila. Mantém itens entre dias e saves; schema v5 migra v1–v4 sem estoque anterior. Não introduz limite artificial de peso ou deterioração. Não fazer downgrade de saves v5 para a versão anterior. Validação por CI pendente até execução.

@@ -89,6 +89,17 @@ func sala_fogao(c: Vector2i) -> bool:
 			return true
 	return false
 
+## A caixa de pedra existente na sala serve de despensa nesta fatia.
+## Derivar a interação da pegada do móvel, sem duplicar coordenadas.
+func sala_despensa(c: Vector2i) -> bool:
+	for o in interior.get("objetos", []):
+		if String(o.get("id", "")) != "caixa_pedra":
+			continue
+		for b in o.get("bloqueia", []):
+			if Vector2i(int(o.x) + int(b[0]), int(o.y) + int(b[1])) == c:
+				return true
+	return false
+
 ## Flor silvestre (objeto decorativo colhivel) na celula, ou "".
 func flor_em(c: Vector2i) -> String:
 	if _flores.is_empty():
