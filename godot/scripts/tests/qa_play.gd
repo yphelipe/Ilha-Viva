@@ -209,7 +209,7 @@ func rodar(m: Node) -> void:
 	for ch in main.get_children():
 		if ch.has_method("fechar_menu"):
 			cat = ch
-	ok(cat != null and cat.botoes.size() == sim.catalogo().size() and cat.botoes.size() >= 4, "catalogo dinamico mostra todos os itens (%d)" % sim.catalogo().size())
+	ok(cat != null and cat.botoes.size() == mini(sim.catalogo().size(), cat.POR_PAG) and cat.botoes.size() >= 4, "catalogo dinamico mostra a primeira pagina (%d de %d entradas)" % [cat.botoes.size(), sim.catalogo().size()])
 	var ouro0: int = sim.gold
 	var ev: InputEventScreenTouch = InputEventScreenTouch.new()
 	ev.pressed = true

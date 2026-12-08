@@ -51,5 +51,10 @@ Energia 100 (enxada 4, regador 2, sementes 1); passar de 26:00 = desmaio (50% de
 - **Teo** com identidade própria (cabelo castanho-escuro, gorro canelado, colete) e **retrato** em diálogos e cenas de amizade.
 - Ícones de itens: apenas a carpa (amostra 32×32); o restante segue em texto até aval.
 
+## Atualização MM06 — interface em grade, Roça do leste e método de geração
+- **Interface:** slot de inventário único; Mochila 12×3 com barra de ferramentas e painel do item; HUD com tecla/quantidade/nome; Despensa em duas grades; Catálogo paginado (8/página); diálogo com digitação e presentes em grade. Ícones de item pendentes (sigla tipográfica até haver arte PixelLab).
+- **Propriedade:** melhoria `roca` (Roça do leste): +10 canteiros por degrau (800 / 2400 moedas, agricultura 2 / 5), a leste da trilha da porteira; missões "Mais terra" e "Roça grande".
+- **Produção de arte:** método PixelLab corrigido (contorno seletivo coerente, 32×32 por referência/estado, paleta forçada, dry-run por padrão, verificador de saída). Ver `METODO_GERACAO_PIXELLAB.md`.
+
 ## MM05-A (candidato) | Despensa doméstica
 Interação no móvel caixa_pedra existente, sem gerar arte; substituir por móvel PixelLab próprio quando autorizado. Guarda/retira uma unidade ou pilha, com páginas, sem consumir energia nem gerar XP. Estoque separado de mochila e remessa: cozinha, presentes, plantio e venda usam apenas a mochila. Mantém itens entre dias e saves; schema v5 migra v1–v4 sem estoque anterior. Não introduz limite artificial de peso ou deterioração. Não fazer downgrade de saves v5 para a versão anterior. Validação por CI pendente até execução.

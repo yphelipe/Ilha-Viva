@@ -21,7 +21,7 @@ Decisão do Yan (09/12/2026). Está também em `CLAUDE.md` (raiz). **Direção f
 | Pinheiro, culturas (nabo/tomate) | pequenos/rala frente ao Stardew | inferior (coerentes entre si) | regerar maiores no lote de vegetação/culturas |
 | Ícone 32×32 carpa | legível | não verificado | comparar antes de expandir |
 | Terreno/caminhos/água | terra marrom plana, lagoa azul lisa; Stardew: terra mais quente e texturizada | inferior em riqueza (não eliminatório) | enriquecer (textura/variação) |
-| **UI (menu mochila/HUD)** | lista de texto em painel de madeira; Stardew: grade de slots com ícones, abas com ícones, moldura laranja | **ELIMINATÓRIO** (interface fora do padrão) | refazer a Mochila como grade de slots + abas com ícones (programação + ícones de item = arte autorizada) |
+| **UI (menu mochila/HUD)** | MM06: grade 12×3 de slots + barra de ferramentas integrada + painel de informação (estrutura = Stardew); moldura escura, abas sem ícone, **slots com sigla (sem ícones PixelLab)** | **inferior** (estrutura corrigida; acabamento/ícones pendentes; prancha local `qa_local_stardew/ui_mochila_stardew_vs_nosso.png`) | família de ícones 16×16 (amostra boa antes de multiplicar) + moldura clara/abas com ícone: exige autorização |
 | Diálogo/retratos | caixa larga com retrato; Stardew: retrato grande ao lado, caixa laranja | coerente na estrutura; acabamento inferior | alinhar moldura/estilo à UI nova |
 
 ## Situação financeira da correção
