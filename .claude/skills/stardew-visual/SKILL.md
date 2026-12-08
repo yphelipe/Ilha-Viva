@@ -31,3 +31,6 @@ Toda entrega deve indicar exatamente o que foi visto, o que foi medido, o que ai
 
 ## Regressão atual que deve ser tratada antes de novos NPCs
 Yan reprovou a escala/proporções do Teo e a divergência de linguagem do galinheiro no lote B. Reabrir as capturas da rodada6, inspecionar sprites fonte e renderização. Teo é candidato bloqueado para aprovação, não referência de novas gerações. Galinheiro requer nova avaliação frente à casa e à referência Stardew; não assumir aprovação anterior como aprovação de Yan. Corrigir com os ativos existentes quando viável, respeitando o orçamento restante explicitamente aprovado. Não fabricar aceite.
+
+## Método de geração corrigido (MM06) — obrigatório antes de qualquer chamada paga
+Ler `Obsidian/METODO_GERACAO_PIXELLAB.md`. Resumo: contorno só `selective outline` (enum exato; texto e parâmetro nunca divergem); personagem em 32×32 por referência/estado/do zero, nunca 48; paleta forçada da família; construção por `bitforge` com `style_image` própria, `isometric=false`; dry-run por padrão (`PL_GO=1` só com aceite do Yan); verificar saída (`tools/pl_metodo.py`) e comparar lado a lado no jogo antes de aprovar. Não repetir o mesmo método esperando resultado diferente. Pixels de Stardew nunca entram no gerador.

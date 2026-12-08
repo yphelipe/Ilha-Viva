@@ -2,10 +2,11 @@
 Toda chamada paga passa por paid(): saldo real -> trava (reserva 300 + teto do lote) -> reserva no ledger -> chamada -> custo REAL = delta de saldo.
 Ledger unico (so este arquivo escreve): ledger/pixellab_ledger.json. Manifesto de procedencia: godot/art/MANIFEST.json (job, fonte, dimensoes, sha256, custo, status).
 Resposta crua e gravada ANTES de decodificar (licao do projeto anterior: a imagem pode vir no topo da resposta, como dict base64)."""
-import base64, datetime, hashlib, json, struct, time, urllib.request, urllib.error, zlib
+import base64, datetime, hashlib, json, os, struct, sys, time, urllib.request, urllib.error, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 LEDGER = ROOT / "ledger/pixellab_ledger.json"
 MANIFEST = ROOT / "godot/art/MANIFEST.json"
 BASE = "https://api.pixellab.ai/v2"
@@ -65,8 +66,19 @@ def png_size(b):
     return struct.unpack(">II", b[16:24])
 
 
-def paid(entry_id, lot, category, estimate, path, body, note=""):
-    """Uma chamada paga sob trava. Devolve (ok, resposta, entrada). Chamadas sincronas (pixen) e com job (tileset/personagem) sao tratadas."""
+def paid(entry_id, lot, category, estimate, path, body, note="", familia="personagem", origens=None):
+    """Uma chamada paga sob trava. Devolve (ok, resposta, entrada). Chamadas sincronas (pixen) e com job (tileset/personagem) sao tratadas.
+    MM06: (1) o corpo e VALIDADO (schema oficial + regras de familia, pl_metodo.validar) antes de qualquer outra coisa: erro = nada e pago;
+    (2) DRY-RUN POR PADRAO: sem PL_GO=1 so mostra o corpo validado e o custo estimado (nenhuma chamada, nenhum gasto)."""
+    import pl_metodo
+    erros_metodo = pl_metodo.validar(path, body, familia, origens)
+    if erros_metodo:
+        print("METODO REPROVADO (nada foi pago):"); [print("  -", x) for x in erros_metodo]
+        return False, {"metodo": erros_metodo}, None
+    if os.environ.get("PL_GO") != "1":
+        resumo = {k: (v if not isinstance(v, (dict, list)) or len(json.dumps(v)) < 200 else "<%d bytes>" % len(json.dumps(v))) for k, v in body.items()}
+        print(f"DRY-RUN [{entry_id}] {path} estimativa={estimate} (defina PL_GO=1 SO apos autorizacao explicita do Yan)\n  corpo validado:", json.dumps(resumo, ensure_ascii=False)[:900])
+        return False, {"dry_run": True}, None
     l = load_ledger()
     bal = balance()
     l["balance_verified"], l["balance_verified_at"] = bal, datetime.datetime.now(datetime.timezone.utc).isoformat()

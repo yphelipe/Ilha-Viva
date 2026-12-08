@@ -19,13 +19,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: python -m pip install pillow numpy
+      - run: python -m pip install pillow numpy jsonschema
       - name: Procedencia da arte (manifesto, hash, ledger, reserva)
         run: python tools/check_art.py
       - name: Regua de escala (faixas por classe, crescimento das culturas)
         run: python tools/check_escala.py
       - name: Barreira de escala dos personagens (idle e caminhada; envelopes de acao)
         run: python tools/check_personagens.py
+      - name: Metodo de geracao PixelLab (validacao pre-pagamento, dry-run, verificador; sem rede nem creditos)
+        run: python tools/test_metodo.py
       - name: Layout do mapa
         run: python tools/make_layout.py && git diff --exit-code godot/data/farm_layout.json
       - name: Audio sintetico (o gerador roda e produz exatamente os arquivos do manifesto versionado)
