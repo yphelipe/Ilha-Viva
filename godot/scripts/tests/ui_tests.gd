@@ -160,6 +160,8 @@ func _dialogo() -> void:
 	check(_textos(d).contains("Teo") and d.texto.text != "" and d.texto.text.contains("+20 amizade"), "dialogo mostra o nome, a fala e o ganho da 1a conversa")
 	check(int(s.vizinhos.amizades.teo.pontos) == 20, "abrir o dialogo conversa pela FarmSim")
 	_layout_ok(d, d.caixa, "dialogo/principal")
+	check(d.caixa.get_node_or_null("retrato") != null and (d.caixa.get_node("retrato") as TextureRect).texture != null, "dialogo do Teo mostra o retrato PixelLab")
+	check(d.texto.position.x > 60.0 and d.texto.position.x + d.texto.size.x <= d.caixa.size.x, "texto do dialogo fica ao lado do retrato, dentro da caixa")
 	_clica(_achar(d, "presentear"))
 	await process_frame
 	_layout_ok(d, d.caixa, "dialogo/presentes")

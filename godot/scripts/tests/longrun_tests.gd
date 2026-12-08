@@ -85,10 +85,15 @@ class Bot:
 			while falta > 0 and s.gold >= 90 + 24:
 				s.comprar("semente_nabo")
 				falta -= 5
+		if cultiva and (est == 1 or est == 2):         # verao/outono: tomate (mais lucrativo; um jogador razoavel troca)
+			var tom: int = int(s.inv.get("semente_tomate", 0)) + int(s.entregas.get("semente_tomate", 0))
+			while tom < plots.size() and s.gold >= 190 + 300:
+				s.comprar("semente_tomate")
+				tom += 5
 		# investimentos (o que um jogador razoavel faria): melhorias de ferramenta, galinhas, ampliacao do galinheiro
 		for item in s.catalogo():
 			var id: String = String(item.id)
-			if id == "semente_nabo" or id == "racao":
+			if id == "semente_nabo" or id == "semente_tomate" or id == "racao":
 				continue
 			if s.gold >= int(item.preco) + 300:
 				var r: Dictionary = s.comprar(id)
@@ -102,6 +107,7 @@ class Bot:
 			if not fazer():
 				break
 		# lavoura
+		s.semente_sel = "tomate" if (est == 1 or est == 2) else "nabo"
 		if cultiva and est != 3:
 			for p in plots:
 				ir(p[0], p[1], "mao")

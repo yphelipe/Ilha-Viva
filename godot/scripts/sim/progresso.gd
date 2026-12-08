@@ -29,6 +29,12 @@ const MISSOES := [
 	{"id": "chef", "titulo": "Cozinha de casa", "texto": "Cozinhe 8 pratos.", "chave": "s:cozinhou", "min": 8, "rec": {"ouro": 150}, "requer": ["cozinhar"]},
 	{"id": "pescador", "titulo": "Pescador paciente", "texto": "Pesque 10 peixes.", "chave": "s:pescou", "min": 10, "rec": {"ouro": 150}, "requer": ["pescar"]},
 	{"id": "celeiro", "titulo": "Celeiro cheio", "texto": "Colha 40 culturas ao todo.", "chave": "s:colher", "min": 40, "rec": {"ouro": 200}, "requer": ["colheita"]},
+	{"id": "tomates", "titulo": "Verão vermelho", "texto": "Compre sementes de tomate no catálogo e colha 10 tomates (verão e outono). Toque de novo no slot de sementes para trocar a cultura.", "chave": "s:colheu_tomate", "min": 10, "rec": {"ouro": 150}, "requer": ["vender"]},
+	{"id": "molho", "titulo": "Sopa da estação", "texto": "Cozinhe uma sopa de tomate em casa.", "chave": "s:cozinhou_sopa_tomate", "min": 1, "rec": {"itens": {"flor": 3}}, "requer": ["tomates", "cozinhar"]},
+	{"id": "descanso", "titulo": "Descansar de verdade", "texto": "Compre a rede no alpendre: a energia máxima sobe.", "chave": "mel:vigor", "min": 1, "rec": {"ouro": 100}, "requer": ["vender"]},
+	{"id": "viveiro", "titulo": "Peixe manejado", "texto": "Monte o viveiro da lagoa: mais lançamentos por dia sem esgotar o estoque.", "chave": "mel:lagoa", "min": 1, "rec": {"itens": {"truta": 2}}, "requer": ["pescar"]},
+	{"id": "pedido1", "titulo": "Favor de vizinho", "texto": "Entregue um pedido do Teo (fale com ele depois de conhecê-lo).", "chave": "s:pedido_entregue", "min": 1, "rec": {"itens": {"truta": 1}}, "requer": ["vizinho"]},
+	{"id": "pedido5", "titulo": "Fornecedor de confiança", "texto": "Entregue cinco pedidos do Teo.", "chave": "s:pedido_entregue", "min": 5, "rec": {"ouro": 300}, "requer": ["pedido1"]},
 	{"id": "colchao", "titulo": "Dormir melhor", "texto": "Reforme a casa: compre o colchão novo no catálogo da estrada.", "chave": "mel:casa", "min": 1, "rec": {"ouro": 60}, "requer": ["vender"]},
 	{"id": "bancada", "titulo": "Cozinha de verdade", "texto": "Melhore a cozinha para a bancada de pedra: pratos rendem mais energia.", "chave": "mel:cozinha", "min": 1, "rec": {"itens": {"adubo": 2}}, "requer": ["cozinhar"]},
 	{"id": "lar", "titulo": "Lar completo", "texto": "Leve a casa ao último degrau de reforma.", "chave": "mel:casa", "min": 3, "rec": {"ouro": 400}, "requer": ["colchao"]},
@@ -151,6 +157,12 @@ func sono_tarde() -> int:
 
 func bonus_prato() -> int:
 	return int(Defs.MELHORIAS.cozinha.niveis[nivel_mel("cozinha")].prato)
+
+func energia_max() -> int:
+	return int(Defs.MELHORIAS.vigor.niveis[nivel_mel("vigor")].max)
+
+func limite_pesca() -> int:
+	return int(Defs.MELHORIAS.lagoa.niveis[nivel_mel("lagoa")].limite)
 
 func extra_fabricacao() -> int:
 	return int(Defs.MELHORIAS.cozinha.niveis[nivel_mel("cozinha")].extra)

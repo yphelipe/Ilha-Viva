@@ -284,7 +284,7 @@ func _sincroniza_cultivos() -> void:
 		if cu == "":
 			continue
 		var dias: int = int(Defs.CROPS[cu].dias)
-		var est: int = mini(int(st.idade) * 4 / dias, 3) if int(st.idade) < dias else 3
+		var est: int = int(Defs.CROPS[cu].arte[Defs.estagio_visual(int(st.idade), dias)])
 		var tx: Texture2D = Art.tex("sprites/cultura_%s_%d" % [cu, est])
 		if tx == null:
 			continue

@@ -63,4 +63,26 @@ func rodar() -> void:
 			await process_frame
 		print("TEO pos=", st.pos, " facing=", st.facing, " andando=", s.vizinhos.andando("teo"))
 		await foto("teo_%02d_passo" % (k + 2))
+	# dialogo com retrato
+	s.vizinhos.amizades.teo.pontos = 150
+	var d: CanvasLayer = (load("res://scripts/ui/dialogo.gd") as GDScript).new()
+	root.add_child(d)
+	d.abrir(s, main.fonte, "teo")
+	await foto("teo_05_dialogo_retrato")
+	d.queue_free()
+	# cena de historia com retrato
+	var h: CanvasLayer = (load("res://scripts/ui/historia.gd") as GDScript).new()
+	root.add_child(h)
+	h.abrir(main.fonte, s.prog.HISTORIAS["teo_amigo"])
+	await foto("teo_06_historia_retrato")
+	h.queue_free()
+	# resultado da pesca com o icone 32x32 (amostra)
+	var pv: CanvasLayer = (load("res://scripts/ui/pesca_view.gd") as GDScript).new()
+	root.add_child(pv)
+	pv.abrir(s, main.fonte, Vector2(s.pos.x + 20, s.pos.y))
+	pv.fase = pv.Fase.FIM
+	pv.resultado = {"ok": true, "peixe": "carpa"}
+	pv.msg = "Pescou uma carpa!"
+	pv._fim_t = 30.0
+	await foto("teo_07_pesca_icone")
 	quit()

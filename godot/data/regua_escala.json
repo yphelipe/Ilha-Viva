@@ -207,6 +207,39 @@
     44
    ],
    "exemplo": "conifera de ~2,3x PROT; mais esguia que a arvore folhosa"
+  },
+  "icone_item32": {
+   "h": [
+    14,
+    32
+   ],
+   "w": [
+    14,
+    32
+   ],
+   "exemplo": "icone de item de 32x32 de canvas (amostra de validacao)"
+  },
+  "retrato": {
+   "h": [
+    56,
+    64
+   ],
+   "w": [
+    44,
+    56
+   ],
+   "exemplo": "retrato de dialogo (busto) de 64x64 de canvas"
+  },
+  "morador_adulto": {
+   "h": [
+    26,
+    30
+   ],
+   "w": [
+    10,
+    24
+   ],
+   "exemplo": "adulto ~1,70-1,80 m (Teo): mesma altura util da protagonista"
   }
  },
  "ativos": {
@@ -232,7 +265,12 @@
   "ui/painel": "painel_ui",
   "sprites/cerca_h": "cerca",
   "sprites/galinheiro_c3": "galinheiro",
-  "sprites/pinheiro_a": "pinheiro"
+  "sprites/pinheiro_a": "pinheiro",
+  "sprites/cultura_tomate_0": "cultura_estagio0",
+  "sprites/cultura_tomate_2": "cultura_estagio2",
+  "sprites/cultura_tomate_3": "cultura_estagio3",
+  "sprites/icone32_carpa": "icone_item32",
+  "sprites/retrato_teo_a": "retrato"
  },
  "regras": {
   "crescimento_monotonico": [
@@ -240,6 +278,21 @@
    "sprites/cultura_nabo_1",
    "sprites/cultura_nabo_2",
    "sprites/cultura_nabo_3"
-  ]
+  ],
+  "quadros": {
+   "nota": "Cada quadro PNG de personagem/NPC/animal (parado, caminhada e acao) e medido pela caixa opaca, nunca pelo tamanho do arquivo.",
+   "locomocao_h_margem": 0,
+   "acao_h": [
+    22,
+    31
+   ],
+   "variacao_altura_locomocao_max": 3,
+   "variacao_pe_max": 2,
+   "mediana_parado_vs_protagonista_px": 3
+  }
+ },
+ "personagens": {
+  "fazendeira_b": "protagonista",
+  "teo": "morador_adulto"
  }
 }

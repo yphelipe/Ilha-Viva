@@ -21,6 +21,19 @@ for k, a in man.items():
         erros.append(f"{k}: ledger_id inexistente {a['ledger_id']}")
     if a.get("status") == "placeholder":
         erros.append(f"{k}: placeholder em producao")
+# ---- DIRETRIZ CENTRAL (Stardew melhorado): toda arte aprovada exige comparacao registrada; pendencias aparecem em todo relatorio
+pend = {"eliminatorio": [], "inferior": [], "nao_verificado": []}
+for k, a in man.items():
+    st = a.get("status")
+    cmp_ = a.get("comparacao_stardew")
+    if st == "aprovado_em_cena":
+        if not cmp_ or cmp_.get("veredito") not in ("comparavel", "superior") or not cmp_.get("evidencia") or not cmp_.get("referencia"):
+            erros.append(f"{k}: aprovado sem comparacao_stardew valida (veredito comparavel/superior + referencia + evidencia): diretriz central")
+    elif st == "em_revisao_diretriz":
+        if not cmp_ or cmp_.get("veredito") not in pend or not cmp_.get("plano"):
+            erros.append(f"{k}: em_revisao_diretriz exige comparacao_stardew com veredito {list(pend)} e plano")
+        else:
+            pend[cmp_["veredito"]].append(k)
 orf = arquivos - {a["file"] for a in man.values()}
 for o in sorted(orf):
     erros.append(f"arquivo fora do manifesto (sem procedencia): {o}")
@@ -34,5 +47,12 @@ for lot, d in led["lots"].items():
 print(f"MANIFESTO {len(man)} ativos, {len(arquivos)} png, ledger {len(led['entries'])} entradas, saldo {bal}")
 for e in erros:
     print("DEFEITO", e)
+print("DIRETRIZ_STARDEW pendentes: eliminatorios=%d inferiores=%d nao_verificados=%d" % tuple(len(pend[x]) for x in ("eliminatorio", "inferior", "nao_verificado")))
+_grupos = {}
+for k in pend["eliminatorio"]:
+    _g = "/".join(k.split("/")[:2]) if k.startswith("characters/") else k
+    _grupos[_g] = _grupos.get(_g, 0) + 1
+for g, n in _grupos.items():
+    print(f"AVISO ELIMINATORIO (corrigir antes de avancar a arte): {g} ({n} ativos)")
 print("ARTE_PROCEDENCIA_OK" if not erros else f"ARTE_PROCEDENCIA_FALHA {len(erros)}")
 sys.exit(1 if erros else 0)

@@ -4,6 +4,7 @@ extends CanvasLayer
 ## Visual desenhado pelo motor (primitivas; sem arte PixelLab ainda: pendencia registrada). O resultado vem da FarmSim.
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Duelo = preload("res://scripts/sim/pesca_duelo.gd")
+const Art = preload("res://scripts/art.gd")
 signal terminou(resultado: Dictionary)
 signal mordeu
 enum Fase { ESPERA, MORDIDA, DUELO, FIM }
@@ -114,6 +115,13 @@ func _desenha() -> void:
 		_desenha_duelo(tela)
 	else:
 		ctl.draw_string(fonte, Vector2(vp.x * 0.5 - 40, 56), msg, HORIZONTAL_ALIGNMENT_CENTER, 80, 8, Color(0.98, 0.93, 0.78))
+		if fase == Fase.FIM and bool(resultado.get("ok", false)):
+			var arq: String = "sprites/icone32_" + String(resultado.get("peixe", ""))
+			if ResourceLoader.exists("res://art/%s.png" % arq):     # so ha icone PixelLab da carpa (amostra); sem ele, apenas o texto
+				var ic: Texture2D = Art.tex(arq)
+				var p: Vector2 = Vector2(vp.x * 0.5 - ic.get_width() * 0.5, 22).round()
+				ctl.draw_rect(Rect2(p - Vector2(4, 3), ic.get_size() + Vector2(8, 6)), Color(0.17, 0.10, 0.06, 0.92))
+				ctl.draw_texture(ic, p)
 
 ## Barra vertical ao lado da boia: fundo, zona da vara (verde), peixe (laranja) e progresso (ao lado). Primitivas provisorias.
 func _desenha_duelo(tela: Vector2) -> void:

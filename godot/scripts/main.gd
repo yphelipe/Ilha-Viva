@@ -208,6 +208,10 @@ func _trocar_ferramenta() -> void:
 
 func _selecionar_ferramenta(i: int) -> void:
 	if not pausado and acao_bloqueio <= 0.0 and i >= 0 and i < Defs.TOOLS.size():
+		if i == sim.tool_idx and Defs.TOOLS[i] == "sementes":
+			var c: String = sim.proxima_semente()            # tocar de novo no slot de sementes alterna a cultura
+			var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+			hud.aviso("Sementes: %s" % String(Defs.CROPS[c].nome), tela + Vector2(-26, -40))
 		sim.tool_idx = i
 
 func _agir() -> void:

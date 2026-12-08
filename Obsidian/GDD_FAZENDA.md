@@ -38,5 +38,15 @@ Energia 100 (enxada 4, regador 2, sementes 1); passar de 26:00 = desmaio (50% de
 - **Teo** passa a ter sprite próprio (PixelLab) em 4 direções andando; os demais futuros moradores usarão `ARTE_PROPRIA` por id.
 - **Galinheiro** com fachada frontal coerente com a casa e **floresta mista** (carvalho + pinheiro). Interface continua provisória (família de ícones interrompida: ver checkpoint).
 
+## Atualização MM05 rodada 2 (correção) — escala dos personagens e pedidos do Teo
+- **Régua universal de escala de personagens (permanente):** todo quadro PNG de personagem, NPC e animal é medido pela **altura útil dos pixels opacos** (não pelo tamanho do arquivo) contra a classe (`morador_adulto` 26–30 px; protagonista 28 px = 1,75 m), com tolerância própria para quadros de ação, variação máxima de altura (3 px) e dos pés (2 px) por animação, e mediana do repouso vs protagonista (≤ 3 px). Roda em `tools/check_escala.py` (CI). Nenhum personagem é aprovado sem comparação lado a lado **dentro do jogo** (`captura_escala.gd`) e, antes de gastar créditos, tenta-se corrigir com os ativos existentes (regra do Yan).
+- **Pedidos do Teo (variedade de progressão):** depois de conhecer o Teo (100 pontos), toda segunda-feira ele pede uma quantidade de um item que o jogador já consegue produzir (filtros de estação e perícia; tomate só no verão/outono; pratos conforme culinária). Prazo de 6 dias, sem punição ao vencer. Recompensa = valor de venda × 1,4 + 40 de amizade; entregue pelo botão "Pedido/Entregar" do diálogo (só com o Teo presente). Estado no save (`pedido`, validado: item existente e vendável, quantidade 1–20, prazo ≥ dia). Missões "Favor de vizinho" (1 entrega) e "Fornecedor de confiança" (5).
+
+## Atualização MM05 rodada 2 — culturas, vigor, lagoa e retrato
+- **Tomate** (verão/outono, 6 dias, 85 de venda): segunda cultura; seleção de sementes tocando de novo no slot de sementes; receitas sopa de tomate e truta ao molho; geada no inverno.
+- **Vigor** (energia máxima até 170) e **manejo da lagoa** (até 12 lançamentos/dia) como melhorias de longo prazo, junto de um 4º degrau de ferramentas; o conjunto de melhorias soma ≈ 103 mil moedas.
+- **Teo** com identidade própria (cabelo castanho-escuro, gorro canelado, colete) e **retrato** em diálogos e cenas de amizade.
+- Ícones de itens: apenas a carpa (amostra 32×32); o restante segue em texto até aval.
+
 ## MM05-A (candidato) | Despensa doméstica
 Interação no móvel caixa_pedra existente, sem gerar arte; substituir por móvel PixelLab próprio quando autorizado. Guarda/retira uma unidade ou pilha, com páginas, sem consumir energia nem gerar XP. Estoque separado de mochila e remessa: cozinha, presentes, plantio e venda usam apenas a mochila. Mantém itens entre dias e saves; schema v5 migra v1–v4 sem estoque anterior. Não introduz limite artificial de peso ou deterioração. Não fazer downgrade de saves v5 para a versão anterior. Validação por CI pendente até execução.

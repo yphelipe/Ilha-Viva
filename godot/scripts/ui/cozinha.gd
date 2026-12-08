@@ -11,14 +11,23 @@ var aba: String = "cozinhar"
 var painel: NinePatchRect
 var lista: Control
 const LARG: float = 290.0
-const LINHAS: int = 6                       # altura fixa: o maior grupo de receitas define o painel (nada pula ao trocar de aba)
+const PASSO: float = 20.0                    # altura de cada receita
+static func linhas() -> int:                 # altura fixa: o maior grupo de receitas define o painel (nada pula ao trocar de aba)
+	var n: Dictionary = {}
+	for r in Defs.RECEITAS:
+		var c: String = String(r.get("cat", "cozinhar"))
+		n[c] = int(n.get(c, 0)) + 1
+	var m: int = 0
+	for c in n.keys():
+		m = maxi(m, int(n[c]))
+	return m
 
 func abrir(s: Object, f: Font) -> void:
 	sim = s
 	fonte = f
 	layer = 20
 	Estilo.fundo(self, 0.5)
-	var alt: float = 78.0 + 24.0 * LINHAS
+	var alt: float = 78.0 + PASSO * linhas()
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Fogão e bancada")
@@ -48,10 +57,10 @@ func _ir(cat: String) -> void:
 			ing.append("%dx %s" % [int(r.ing[k]), String(Defs.ITENS[k].nome)])
 		var qtd: String = " (x%d)" % int(r.qtd) if int(r.get("qtd", 1)) > 1 else ""
 		Estilo.rotulo(lista, fonte, Vector2(14, y), String(r.rotulo) + qtd)
-		Estilo.rotulo(lista, fonte, Vector2(14, y + 10), ", ".join(ing), Color(0.8, 0.74, 0.6))
+		Estilo.rotulo(lista, fonte, Vector2(14, y + 9), ", ".join(ing), Color(0.8, 0.74, 0.6))
 		botoes[id] = Estilo.botao(lista, fonte, Vector2(LARG - 74, y + 1), Vector2(62, 18), "Cozinhar" if cat == "cozinhar" else "Fabricar", func() -> void: _cozinhar(id), false)
 		botoes[id].name = "cozinhar_" + id
-		y += 24.0
+		y += PASSO
 	_atualiza()
 
 func _cozinhar(id: String) -> void:

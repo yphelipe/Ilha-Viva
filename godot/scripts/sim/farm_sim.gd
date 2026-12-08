@@ -261,6 +261,29 @@ static func clima_do_dia(d: int) -> String:
 func previsao() -> String:
 	return clima_do_dia(day + 1)
 
+## Semente escolhida pelo jogador (toque no slot de sementes alterna). Se a escolhida esta fora de epoca, planta-se a primeira em epoca com sementes.
+var semente_sel: String = "nabo"
+
+func cultura_para_plantar() -> String:
+	var sel: String = semente_sel if Defs.CROPS.has(semente_sel) else "nabo"
+	var tem_sel: bool = int(inv.get(Defs.CROPS[sel].semente_item, 0)) > 0
+	if planta_em_epoca(sel) and tem_sel:
+		return sel
+	for c in Defs.CROPS.keys():                       # a escolhida nao serve (fora de epoca ou sem sementes): a primeira em epoca com sementes
+		if planta_em_epoca(c) and int(inv.get(Defs.CROPS[c].semente_item, 0)) > 0:
+			return c
+	if planta_em_epoca(sel):
+		return sel
+	for c in Defs.CROPS.keys():
+		if planta_em_epoca(c):
+			return c                                  # sem sementes de nada em epoca: mostra a cultura da estacao ("Plantar nabo (0)")
+	return sel
+
+func proxima_semente() -> String:
+	var ids: Array = Defs.CROPS.keys()
+	semente_sel = String(ids[(ids.find(semente_sel) + 1) % ids.size()])
+	return semente_sel
+
 func planta_em_epoca(cultura: String) -> bool:
 	return Defs.CROPS.has(cultura) and estacao() in Defs.CROPS[cultura].estacoes
 
@@ -315,12 +338,13 @@ func contexto() -> Dictionary:
 				return {"tipo": "nada", "rotulo": "A chuva já regou", "ok": false}
 		"sementes":
 			if s.get("lavrado", false) and String(s.get("cultura", "")) == "":
-				if not planta_em_epoca("nabo"):
-					return {"tipo": "plantar", "rotulo": "Fora de época", "ok": false}
-				return {"tipo": "plantar", "rotulo": "Plantar nabo", "ok": int(inv.semente_nabo) > 0}
+				var cp: String = cultura_para_plantar()
+				if not planta_em_epoca(cp):
+					return {"tipo": "plantar", "rotulo": "Fora de época", "ok": false, "cultura": cp}
+				return {"tipo": "plantar", "rotulo": "Plantar %s (%d)" % [String(Defs.CROPS[cp].nome).to_lower(), int(inv.get(Defs.CROPS[cp].semente_item, 0))], "ok": int(inv.get(Defs.CROPS[cp].semente_item, 0)) > 0, "cultura": cp}
 		"mao":
 			if terr == "w":
-				if pescas_hoje >= Defs.PESCA_LIMITE_DIA:
+				if pescas_hoje >= prog.limite_pesca():
 					return {"tipo": "pescar", "rotulo": "A lagoa está quieta hoje", "ok": false}
 				return {"tipo": "pescar", "rotulo": "Pescar", "ok": energy >= Defs.PESCA_CUSTO}
 			var fid: String = lay.flor_em(c)
@@ -333,7 +357,7 @@ func contexto() -> Dictionary:
 					return {"tipo": "adubar", "rotulo": "Adubar (%d)" % int(inv.adubo), "ok": true}
 				if not madura and bool(s.get("adubado", false)):
 					return {"tipo": "colher", "rotulo": "Crescendo (adubado)", "ok": false}
-				return {"tipo": "colher", "rotulo": "Colher" if madura else "Crescendo", "ok": madura}
+				return {"tipo": "colher", "rotulo": "Colher" if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
 	return {"tipo": "nada", "rotulo": "", "ok": false}
 
 ## Usa a ferramenta/interação no alvo. Devolve {ok, tipo, motivo}. Nunca muda o estado quando falha.
@@ -364,10 +388,11 @@ func usar() -> Dictionary:
 			soil[c] = s
 			water -= 1
 		"plantar":
-			s.cultura = "nabo"
+			var cp: String = String(ctx.cultura)
+			s.cultura = cp
 			s.idade = 0
 			soil[c] = s
-			inv.semente_nabo = int(inv.semente_nabo) - 1
+			inv[Defs.CROPS[cp].semente_item] = int(inv[Defs.CROPS[cp].semente_item]) - 1
 			ganha_xp("agricultura", 1)
 		"colher":
 			var cu: String = String(s.cultura)
@@ -411,6 +436,10 @@ func usar() -> Dictionary:
 			dormir(false)
 	energy -= custo
 	_ev(tipo)
+	if tipo == "colher":
+		_ev("colheu_" + String(ctx.get("cultura_colhida", "")))
+	if tipo == "plantar":
+		_ev("plantou_" + String(ctx.cultura))
 	return {"ok": true, "tipo": tipo, "motivo": ""}
 
 ## Produtos disponíveis para remessa incluem os já guardados na caixa.
@@ -532,16 +561,97 @@ func energia_do_item(item: String) -> int:
 		base = int(round(float(base) * (1.0 + 0.05 * float(nivel("culinaria")) + 0.01 * float(prog.bonus_prato()))))
 	return base
 
+## Nivel de uma melhoria como o save declara (0 se ausente/malformado; a validacao de progresso recusa o resto).
+static func _nivel_no_save(d: Dictionary, id: String) -> int:
+	var p: Variant = d.get("progresso", {})
+	if not p is Dictionary or not p.get("melhorias", {}) is Dictionary:
+		return 0
+	var v: Variant = p.get("melhorias", {}).get(id, 0)
+	return int(v) if (v is int or v is float) else 0
+
+func energia_max() -> int:
+	return prog.energia_max()
+
+# ---------------------------------------------------------------- pedidos do Teo
+var pedido: Dictionary = {}               # {item, qtd, dia, prazo, feito}: um pedido por semana, so depois de conhecer o Teo
+
+func pedido_ativo() -> Dictionary:
+	if pedido.is_empty() or bool(pedido.feito) or day > int(pedido.prazo):
+		return {}
+	return pedido
+
+static func recompensa_pedido(p: Dictionary) -> int:
+	return int(round(float(p.qtd) * float(Defs.ITENS[String(p.item)].venda) * Defs.PEDIDO_BONUS))
+
+func _gera_pedido() -> Dictionary:
+	var el: Array = []
+	for e in Defs.PEDIDOS:
+		if e.has("estacoes") and not estacao() in e.estacoes:
+			continue
+		if e.has("pericia") and nivel(String(e.pericia[0])) < int(e.pericia[1]):
+			continue
+		el.append(e)
+	if el.is_empty():
+		return {}
+	var e: Dictionary = el[(day * 7919 + 13) % el.size()]
+	return {"item": String(e.item), "qtd": int(e.qtd), "dia": day, "prazo": day + Defs.PEDIDO_PRAZO_DIAS, "feito": false}
+
+## Chamado ao amanhecer: na segunda-feira (ou na primeira vez) o Teo, se ja conhece a fazenda, faz um pedido novo.
+func _atualiza_pedido() -> void:
+	if not vizinhos.amizades.has("teo") or int(vizinhos.amizades.teo.pontos) < 100:
+		return
+	var segunda: bool = (day - 1) % 7 == 0
+	if pedido.is_empty() or (segunda and (bool(pedido.feito) or day > int(pedido.prazo) or day - int(pedido.dia) >= 7)):
+		pedido = _gera_pedido()
+		if not pedido.is_empty():
+			log.append("pedido_novo")
+
+func entregar_pedido() -> Dictionary:
+	var p: Dictionary = pedido_ativo()
+	if p.is_empty():
+		return {"ok": false, "motivo": "sem_pedido"}
+	if not vizinhos.presente("teo"):
+		return {"ok": false, "motivo": "teo_ausente"}
+	if int(inv.get(String(p.item), 0)) < int(p.qtd):
+		return {"ok": false, "motivo": "faltam_itens"}
+	inv[String(p.item)] = int(inv[String(p.item)]) - int(p.qtd)
+	var ouro: int = recompensa_pedido(p)
+	gold += ouro
+	vizinhos._ganha("teo", Defs.PEDIDO_AMIZADE)
+	pedido.feito = true
+	_ev("pedido_entregue")
+	_eventos_amizade()
+	return {"ok": true, "ouro": ouro, "pontos": Defs.PEDIDO_AMIZADE}
+
+static func valida_pedido(v: Variant) -> String:
+	if not v is Dictionary:
+		return "pedido invalido"
+	if v.is_empty():
+		return ""
+	for k in ["item", "qtd", "dia", "prazo", "feito"]:
+		if not v.has(k):
+			return "pedido incompleto"
+	if not v.item is String or not Defs.ITENS.has(v.item) or int(Defs.ITENS[v.item].get("venda", 0)) <= 0:
+		return "item de pedido invalido"
+	for k in ["qtd", "dia", "prazo"]:
+		if not (v[k] is int or v[k] is float) or float(v[k]) != floorf(float(v[k])) or float(v[k]) < 1.0 or float(v[k]) > 100000.0:
+			return "numero de pedido invalido: " + k
+	if float(v.qtd) > 20.0 or float(v.prazo) < float(v.dia):
+		return "pedido fora de faixa"
+	if not v.feito is bool:
+		return "flag de pedido invalida"
+	return ""
+
 func comer(item: String) -> Dictionary:
 	if energia_do_item(item) <= 0:
 		return {"ok": false, "motivo": "nao_comestivel"}
 	if int(inv.get(item, 0)) <= 0:
 		return {"ok": false, "motivo": "sem_item"}
-	if energy >= Defs.ENERGY_MAX:
+	if energy >= energia_max():
 		return {"ok": false, "motivo": "energia_cheia"}
 	inv[item] = int(inv[item]) - 1
 	var antes: int = energy
-	energy = mini(Defs.ENERGY_MAX, energy + energia_do_item(item))
+	energy = mini(energia_max(), energy + energia_do_item(item))
 	_ev("comeu_" + item)
 	return {"ok": true, "ganho": energy - antes}
 
@@ -627,6 +737,8 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 		"enxada": return "-%d de energia ao lavrar" % int(deg.reducao)
 		"vara": return "peixe morde mais rápido, janela maior"
 		"casa": return "dormir tarde restaura %d%% da energia" % int(deg.sono)
+		"vigor": return "energia máxima %d" % int(deg.max)
+		"lagoa": return "até %d lançamentos por dia" % int(deg.limite)
 		"cozinha": return "pratos +%d%% de energia%s" % [int(deg.prato), ", fabricação rende +%d" % int(deg.extra) if int(deg.extra) > 0 else ""]
 	return ""
 
@@ -653,13 +765,13 @@ func comprar(id: String) -> Dictionary:
 func _motivo(tipo: String) -> String:
 	match tipo:
 		"regar": return "regador_vazio"
-		"plantar": return "fora_de_epoca" if not planta_em_epoca("nabo") else "sem_sementes"
+		"plantar": return "fora_de_epoca" if not planta_em_epoca(cultura_para_plantar()) else "sem_sementes"
 		"colher": return "ainda_crescendo"
 		"ovos": return "sem_ovos"
 		"remessa": return "nada_para_despachar"
 		"encher": return "regador_cheio"
 		"alimentar": return "sem_racao"
-		"pescar": return "lagoa_quieta" if pescas_hoje >= Defs.PESCA_LIMITE_DIA else "sem_energia"
+		"pescar": return "lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else "sem_energia"
 		"lavrar": return "solo_congelado"
 	return "invalido"
 
@@ -707,13 +819,14 @@ func dormir(tarde: bool) -> void:
 	var est_antes: int = estacao()
 	day += 1
 	minute = float(Defs.DAY_START_MIN)
-	energy = Defs.ENERGY_MAX * prog.sono_tarde() / 100 if tarde else Defs.ENERGY_MAX
+	energy = energia_max() * prog.sono_tarde() / 100 if tarde else energia_max()
 	water = capacidade_agua()
 	dormiu_tarde = tarde
 	clima = clima_forcado if clima_forcado != "" else clima_do_dia(day)
 	vizinhos.novo_dia(day)
 	perdas_estacao = 0
 	ultima_entrega = {}
+	_atualiza_pedido()
 	if estacao() != est_antes:
 		for c in soil.keys():
 			var s2: Dictionary = soil[c]
@@ -758,7 +871,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "progresso": prog.para_dict()}
+			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict()}
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -771,7 +884,7 @@ static func validar(d: Variant) -> String:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
-	if int(d.energia) < 0 or int(d.energia) > Defs.ENERGY_MAX or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX or int(d.ouro) < 0:
+	if int(d.energia) < 0 or int(d.energia) > int(Defs.MELHORIAS.vigor.niveis[clampi(_nivel_no_save(d, "vigor"), 0, Defs.MELHORIAS.vigor.niveis.size() - 1)].max) or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX or int(d.ouro) < 0:
 		return "recursos fora de faixa"
 	if int(d.ferramenta) < 0 or int(d.ferramenta) >= Defs.TOOLS.size():
 		return "ferramenta invalida"
@@ -820,7 +933,7 @@ static func validar(d: Variant) -> String:
 	for k in xpd.keys():
 		if not k in Defs.PERICIAS or float(xpd[k]) < 0.0 or float(xpd[k]) > 100000.0:
 			return "xp fora de faixa: " + str(k)
-	if int(d.get("felicidade", 5)) < 0 or int(d.get("felicidade", 5)) > Defs.FELICIDADE_MAX or int(d.get("pescas", 0)) < 0 or int(d.get("pescas_hoje", 0)) < 0 or int(d.get("pescas_hoje", 0)) > Defs.PESCA_LIMITE_DIA:
+	if int(d.get("felicidade", 5)) < 0 or int(d.get("felicidade", 5)) > Defs.FELICIDADE_MAX or int(d.get("pescas", 0)) < 0 or int(d.get("pescas_hoje", 0)) < 0 or int(d.get("pescas_hoje", 0)) > int(Defs.MELHORIAS.lagoa.niveis[clampi(_nivel_no_save(d, "lagoa"), 0, Defs.MELHORIAS.lagoa.niveis.size() - 1)].limite):
 		return "pecuaria/pesca fora de faixa"
 	for lista in ["chocando", "pintos"]:
 		var l: Variant = d.get(lista, [])
@@ -835,6 +948,10 @@ static func validar(d: Variant) -> String:
 		return "flores invalidas"
 	if d.has("roupa") and not Aparencia.valida(d.roupa):
 		return "roupa invalida"
+	if d.has("pedido"):
+		var pe: String = valida_pedido(d.pedido)
+		if pe != "":
+			return pe
 	for campo in ["nome", "fazenda"]:
 		if d.has(campo) and (not d[campo] is String or nome_valido(d[campo]) != d[campo]):
 			return "nome invalido: " + campo
@@ -899,6 +1016,9 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("flores", {}).keys():
 		flores_colhidas[String(k)] = int(d.flores[k])
 	felicidade = int(d.get("felicidade", 5)); pescas = int(d.get("pescas", 0)); pescas_hoje = int(d.get("pescas_hoje", 0))
+	pedido = {}
+	if d.has("pedido") and not d.pedido.is_empty():
+		pedido = {"item": String(d.pedido.item), "qtd": int(d.pedido.qtd), "dia": int(d.pedido.dia), "prazo": int(d.pedido.prazo), "feito": bool(d.pedido.feito)}
 	roupa = int(d.get("roupa", 0)); nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
 	chocando = []; pintos = []
 	for v in d.get("chocando", []):

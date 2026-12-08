@@ -214,7 +214,11 @@ func rodar(m: Node) -> void:
 	var ev: InputEventScreenTouch = InputEventScreenTouch.new()
 	ev.pressed = true
 	ev.index = 0
-	cat.botoes[1].gui_input.emit(ev)      # racao pelo caminho de TOQUE nativo
+	var i_racao: int = 0
+	for i in sim.catalogo().size():
+		if String(sim.catalogo()[i].id) == "racao":
+			i_racao = i
+	cat.botoes[i_racao].gui_input.emit(ev)      # racao pelo caminho de TOQUE nativo
 	await quadros(2)
 	ok(sim.gold == ouro0 - 24 and int(sim.entregas.get("racao", 0)) == 6, "toque comprou racao: -24 moedas, entrega pendente")
 	await foto("21_catalogo_compra")
@@ -330,6 +334,7 @@ func mm03(sim: RefCounted) -> void:
 	await quadros(4)
 	var dlg: Node = tela_com("_menu_presentes")
 	ok(dlg != null and main.pausado, "dialogo abriu e pausou o jogo")
+	ok(dlg != null and dlg.find_child("retrato", true, false) != null, "dialogo do Teo mostra o retrato PixelLab")
 	meio_dia_nao_pausa()
 	await foto("31_dialogo_teo")
 	ok(int(vz.amizades.teo.pontos) == 20, "primeira conversa rendeu +20")

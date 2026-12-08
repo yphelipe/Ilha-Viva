@@ -1,0 +1,18 @@
+# Fazenda YNOVIQ | Instruções permanentes para agentes
+
+## REGRA CENTRAL PERMANENTE E NÃO NEGOCIÁVEL (decisão do Yan, 09/12/2026): **um Stardew Valley melhorado**
+Direção artística **fechada**. Não existe outra direção, não se misturam estilos, nada pode destoar. Não é "inspirado": tem de parecer **claramente da mesma família visual do Stardew Valley**, só que com mais acabamento, riqueza, profundidade e qualidade, de forma autoral (nunca copiando assets: referências servem só de régua).
+
+- Base visual 100% Stardew: mesma linguagem gráfica; mesma coerência de **escala, proporção, perspectiva e composição**; mesma **harmonia** entre ambiente, construções, interiores, NPCs, animais, objetos, interface, retratos, ícones, cutscenes e diálogos.
+- **Toda arte nova** é comparada com o Stardew (referências locais em `referencias/stardew_valley/` do repositório Ilha-Viva + internet quando necessário) **e** com as artes já aprovadas antes de ser considerada válida. Sem comparação registrada, a arte não é aprovada (gate automático em `tools/check_art.py`: ativo `aprovado_em_cena` exige `comparacao_stardew`).
+- **Critérios eliminatórios imediatos:** escala errada · proporção errada · perspectiva errada · arte destoando · personagem parecendo de outro jogo · construção em outra família visual · interface fora do padrão. Peça eliminada é corrigida **antes de qualquer avanço**.
+- Corrigir primeiro com ativos existentes; só então gastar créditos (e só dentro de autorização explícita do Yan; reserva de 300 intocável).
+- Personagens, NPCs, animais e **todos os quadros de animação** passam pela régua universal (`tools/check_escala.py`, altura útil dos pixels opacos, nunca o tamanho do PNG) e por **comparação lado a lado dentro do jogo** (`captura_escala.gd`) antes de aprovação.
+- Detalhes, matriz de conformidade e pendências: `Obsidian/DIRETRIZ_ARTISTICA_STARDEW.md` (regra central) e `Obsidian/00_CHECKPOINT.md`.
+- O Yan não repete esta regra. Aplicar em **toda** decisão artística e integração, em todas as retomadas, inclusive comandos curtos de continuidade.
+
+## Demais regras vigentes
+- Sem combate do jogador; ecologia e manejo não violento. Godot 4.6.3, Android paisagem, offline.
+- Gate de qualidade (pente-fino): reproduzir, corrigir a causa, provar regressão, validar em cena/aparelho, relatar evidências; nunca declarar conclusão sem prova; pendências cumulativas honestas.
+- Não gastar créditos PixelLab sem autorização; registrar tudo no ledger; nunca declarar arte aprovada sem captura real no jogo.
+- Commits terminam com os trailers de atribuição da sessão; não criar PR sem pedido.

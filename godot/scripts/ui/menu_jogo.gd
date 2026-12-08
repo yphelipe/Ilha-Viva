@@ -64,7 +64,7 @@ func _mochila() -> void:
 	var y: float = 0.0
 	Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
 	y += 12.0
-	Estilo.rotulo(corpo, fonte, Vector2(0, y), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, Defs.ENERGY_MAX])
+	Estilo.rotulo(corpo, fonte, Vector2(0, y), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
 	y += 14.0
 	var itens: Array = []
 	for k in sim.inv.keys():
@@ -81,7 +81,7 @@ func _mochila() -> void:
 		if e > 0:
 			var item: String = k
 			var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 78, y), Vector2(78, 16), "Comer +%d" % e, func() -> void: _comer(item), false)
-			b.disabled = sim.energy >= Defs.ENERGY_MAX
+			b.disabled = sim.energy >= sim.energia_max()
 			b.name = "comer_" + k
 		y += 18.0
 	if itens.is_empty():

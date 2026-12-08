@@ -5,15 +5,24 @@ const SAVE_VERSION: int = 5
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)
-const ENERGY_MAX: int = 100
+const ENERGY_MAX: int = 100                 # energia base; o Vigor (melhorias) a aumenta ate energia_teto()
 const CAN_CAPACITY: int = 16                 # base; melhorias do regador aumentam (ver MELHORIAS)
-const AGUA_MAX: int = 36
+const AGUA_MAX: int = 48
 const TOOLS: Array[String] = ["enxada", "regador", "sementes", "mao"]
 const ENERGY_COST := {"enxada": 4, "regador": 2, "sementes": 1, "mao": 0}
 const DIRS := {"baixo": Vector2i(0, 1), "cima": Vector2i(0, -1), "esq": Vector2i(-1, 0), "dir": Vector2i(1, 0)}
 ## culturas: dias para amadurecer (estágios 0..dias), preço de venda, preço da semente
 ## estacoes: indices em ESTACOES onde a cultura pode ser plantada; ao virar para uma estacao fora da lista as plantas morrem (geada/calor).
-const CROPS := {"nabo": {"dias": 4, "venda": 40, "semente": 20, "item": "nabo", "semente_item": "semente_nabo", "estacoes": [0, 1, 2]}}
+const CROPS := {
+	"nabo": {"nome": "Nabo", "dias": 4, "venda": 40, "semente": 20, "item": "nabo", "semente_item": "semente_nabo", "estacoes": [0, 1, 2], "arte": [0, 1, 2, 3]},
+	"tomate": {"nome": "Tomate", "dias": 6, "venda": 85, "semente": 38, "item": "tomate", "semente_item": "semente_tomate", "estacoes": [1, 2], "arte": [0, 2, 2, 3]},   # tomate: sem arte aprovada do 2o estagio (rejeitada): reaproveita o 3o
+}
+## Estagio visual (0..3): a arte "madura" so aparece quando a planta pode ser colhida (idade >= dias).
+static func estagio_visual(idade: int, dias: int) -> int:
+	if idade >= dias:
+		return 3
+	return mini(idade * 3 / maxi(dias, 1), 2)
+
 const DIAS_ESTACAO: int = 28
 const ESTACOES: Array[String] = ["Primavera", "Verão", "Outono", "Inverno"]
 const SEMANA: Array[String] = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
@@ -26,6 +35,7 @@ const VAGAS_GALINHEIRO_MAX: int = 8
 ## Catalogo da estrada (placa): compra paga na hora, entrega na manha seguinte (nao ha loja: sem arte de loja).
 const CATALOGO := [
 	{"id": "semente_nabo", "rotulo": "Sementes de nabo x5", "preco": 90, "qtd": 5},
+	{"id": "semente_tomate", "rotulo": "Sementes de tomate x5", "preco": 190, "qtd": 5},
 	{"id": "racao", "rotulo": "Ração x6", "preco": 24, "qtd": 6},
 	{"id": "galinha", "rotulo": "Galinha", "preco": 300, "qtd": 1},
 	{"id": "ampliacao", "rotulo": "Ampliar galinheiro (+2 vagas)", "preco": 600, "qtd": 1},
@@ -36,8 +46,10 @@ const POND_CELLS_NOTE: String = "agua: refil do regador quando de frente para a 
 ## ---- itens, perícias, receitas, pesca (MM03). venda 0 = nao vendavel; comer = energia restaurada.
 const ITENS := {
 	"semente_nabo": {"nome": "Semente de nabo", "tipo": "semente"},
+	"semente_tomate": {"nome": "Semente de tomate", "tipo": "semente"},
 	"racao": {"nome": "Ração", "tipo": "racao"},
 	"nabo": {"nome": "Nabo", "tipo": "cultura", "venda": 40, "comer": 12},
+	"tomate": {"nome": "Tomate", "tipo": "cultura", "venda": 85, "comer": 15},
 	"ovo": {"nome": "Ovo", "tipo": "animal", "venda": 12, "comer": 6},
 	"flor": {"nome": "Flor silvestre", "tipo": "coleta", "venda": 18},
 	"carpa": {"nome": "Carpa", "tipo": "peixe", "venda": 28, "comer": 10},
@@ -49,6 +61,8 @@ const ITENS := {
 	"truta_ervas": {"nome": "Truta com ervas", "tipo": "prato", "venda": 130, "comer": 50},
 	"caldo_peixe": {"nome": "Caldo de peixe", "tipo": "prato", "venda": 95, "comer": 40},
 	"bolinho_bagre": {"nome": "Bolinho de bagre", "tipo": "prato", "venda": 70, "comer": 32},
+	"sopa_tomate": {"nome": "Sopa de tomate", "tipo": "prato", "venda": 220, "comer": 60},
+	"molho_peixe": {"nome": "Truta ao molho", "tipo": "prato", "venda": 210, "comer": 58},
 	"adubo": {"nome": "Adubo", "tipo": "insumo"},
 }
 const RECEITAS := [
@@ -58,6 +72,8 @@ const RECEITAS := [
 	{"id": "truta_ervas", "rotulo": "Truta com ervas", "ing": {"truta": 1, "flor": 1}},
 	{"id": "caldo_peixe", "rotulo": "Caldo de peixe", "ing": {"carpa": 1, "nabo": 1}},
 	{"id": "bolinho_bagre", "rotulo": "Bolinho de bagre", "ing": {"bagre": 1, "ovo": 1}},
+	{"id": "sopa_tomate", "rotulo": "Sopa de tomate", "ing": {"tomate": 2, "nabo": 1}},
+	{"id": "molho_peixe", "rotulo": "Truta ao molho", "ing": {"truta": 1, "tomate": 1}},
 	# fabricacao (bancada): insumos, sem XP de culinaria. qtd = unidades produzidas.
 	{"id": "racao", "rotulo": "Ração caseira", "ing": {"nabo": 1, "flor": 1}, "cat": "fabricar", "qtd": 5},
 	{"id": "adubo", "rotulo": "Adubo", "ing": {"flor": 2, "ovo": 1}, "cat": "fabricar", "qtd": 2},
@@ -78,24 +94,65 @@ const MELHORIAS := {
 	"regador": {"nome": "Regador", "niveis": [
 		{"cap": 16, "nome": "Regador de lata"},
 		{"cap": 24, "nome": "Regador de cobre", "preco": 350},
-		{"cap": 36, "nome": "Regador de aço", "preco": 900, "pericia": "agricultura", "nivel": 3}]},
+		{"cap": 36, "nome": "Regador de aço", "preco": 900, "pericia": "agricultura", "nivel": 3},
+		{"cap": 48, "nome": "Regador de latão", "preco": 6000, "pericia": "agricultura", "nivel": 7}]},
 	"enxada": {"nome": "Enxada", "niveis": [
 		{"reducao": 0, "nome": "Enxada de madeira"},
 		{"reducao": 1, "nome": "Enxada reforçada", "preco": 400},
-		{"reducao": 2, "nome": "Enxada de aço", "preco": 1000, "pericia": "agricultura", "nivel": 4}]},
+		{"reducao": 2, "nome": "Enxada de aço", "preco": 1000, "pericia": "agricultura", "nivel": 4},
+		{"reducao": 3, "nome": "Enxada temperada", "preco": 7000, "pericia": "agricultura", "nivel": 8}]},
 	"vara": {"nome": "Vara de pescar", "niveis": [
 		{"bonus": 0, "nome": "Vara simples"},
 		{"bonus": 1, "nome": "Vara de bambu", "preco": 300},
-		{"bonus": 2, "nome": "Vara de fibra", "preco": 800, "pericia": "pesca", "nivel": 3}]},
+		{"bonus": 2, "nome": "Vara de fibra", "preco": 800, "pericia": "pesca", "nivel": 3},
+		{"bonus": 3, "nome": "Vara de carbono", "preco": 5500, "pericia": "pesca", "nivel": 7}]},
 	# reformas da casa (MM05): sumidouro de ouro de longo prazo com efeito real. sono = % de energia ao dormir tarde.
 	"casa": {"nome": "Casa", "niveis": [
 		{"sono": 50, "nome": "Cama de palha"},
 		{"sono": 70, "nome": "Colchão novo", "preco": 700},
 		{"sono": 85, "nome": "Quarto reformado", "preco": 1800, "pericia": "agricultura", "nivel": 3},
-		{"sono": 100, "nome": "Casa ampliada", "preco": 4200, "pericia": "agricultura", "nivel": 6}]},
+		{"sono": 100, "nome": "Casa ampliada", "preco": 9000, "pericia": "agricultura", "nivel": 6}]},
+	# vigor: energia maxima. descanso e rotina de quem cuida da propria saude (sumidouro com efeito no ritmo do dia).
+	"vigor": {"nome": "Vigor", "niveis": [
+		{"max": 100, "nome": "Fôlego comum"},
+		{"max": 120, "nome": "Rede no alpendre", "preco": 2500},
+		{"max": 140, "nome": "Banho quente", "preco": 6000, "pericia": "coleta", "nivel": 4},
+		{"max": 170, "nome": "Rotina de descanso", "preco": 30000, "pericia": "agricultura", "nivel": 8}]},
+	# lagoa: manejo (viveiro) aumenta o limite diario de lancamentos sem esgotar o estoque (ecologia).
+	"lagoa": {"nome": "Lagoa", "niveis": [
+		{"limite": 6, "nome": "Lagoa selvagem"},
+		{"limite": 8, "nome": "Viveiro pequeno", "preco": 1500, "pericia": "pesca", "nivel": 3},
+		{"limite": 10, "nome": "Viveiro com tanque", "preco": 4000, "pericia": "pesca", "nivel": 6},
+		{"limite": 12, "nome": "Piscicultura", "preco": 18000, "pericia": "pesca", "nivel": 9}]},
 	# prato = % extra de energia dos pratos; extra = unidades a mais ao fabricar insumos na bancada.
 	"cozinha": {"nome": "Cozinha", "niveis": [
 		{"prato": 0, "extra": 0, "nome": "Fogão simples"},
 		{"prato": 10, "extra": 0, "nome": "Bancada de pedra", "preco": 900, "pericia": "culinaria", "nivel": 2},
-		{"prato": 20, "extra": 1, "nome": "Cozinha completa", "preco": 2200, "pericia": "culinaria", "nivel": 5}]},
+		{"prato": 20, "extra": 1, "nome": "Cozinha completa", "preco": 5000, "pericia": "culinaria", "nivel": 5}]},
 }
+
+## Maior energia possivel (topo do Vigor): teto de validacao de saves.
+static func energia_teto() -> int:
+	return int(MELHORIAS.vigor.niveis[MELHORIAS.vigor.niveis.size() - 1].max)
+
+## Maior limite diario de pesca possivel (topo do manejo da lagoa).
+static func pesca_teto() -> int:
+	return int(MELHORIAS.lagoa.niveis[MELHORIAS.lagoa.niveis.size() - 1].limite)
+
+## Pedidos semanais do Teo (MM05): item, quantidade, estacoes validas e perícia minima. Recompensa = valor de venda x 1,4 + amizade.
+const PEDIDOS := [
+	{"item": "nabo", "qtd": 4, "estacoes": [0, 1, 2]},
+	{"item": "tomate", "qtd": 3, "estacoes": [1, 2]},
+	{"item": "ovo", "qtd": 5},
+	{"item": "flor", "qtd": 4},
+	{"item": "carpa", "qtd": 2, "pericia": ["pesca", 1]},
+	{"item": "truta", "qtd": 1, "pericia": ["pesca", 3]},
+	{"item": "bagre", "qtd": 2, "estacoes": [0, 1, 2], "pericia": ["pesca", 1]},
+	{"item": "omelete", "qtd": 2, "pericia": ["culinaria", 1]},
+	{"item": "ensopado", "qtd": 1, "pericia": ["culinaria", 2]},
+	{"item": "sopa_tomate", "qtd": 1, "estacoes": [1, 2], "pericia": ["culinaria", 2]},
+	{"item": "caldo_peixe", "qtd": 1, "pericia": ["culinaria", 3]},
+]
+const PEDIDO_PRAZO_DIAS: int = 6
+const PEDIDO_AMIZADE: int = 40
+const PEDIDO_BONUS: float = 1.4

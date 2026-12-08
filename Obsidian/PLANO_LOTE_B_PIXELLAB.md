@@ -52,3 +52,13 @@ Itens marcados **[prov]** hoje são primitivas/placeholders do motor ou recolor 
 | **Total** | **10,0** | saldo 1257,4; reserva 300 intacta; 15 créditos do teto NÃO usados |
 Custo real por chamada confirma a tabela: imagem 1,0; personagem 2,0; animação ≈ 1,0 por direção.
 Próximos passos com novo aceite: ícones em 32×32 (testar 1 amostra), retrato do Teo, 2ª cultura, interior (móveis), animações de galinha.
+
+## Rodada 2 do lote B (09/12/2026) — resultado real (autorização do Yan: usar os 15 créditos restantes por prioridade, sem gastar automaticamente)
+| Família | Gasto | Resultado |
+|---|---|---|
+| Teo v2 (cabelo/gorro) | 5,0 (personagem 2,0 + caminhada 3,0) | **aprovado** em cena; v1 (5,0) substituído |
+| Retrato do Teo | 1,0 | **aprovado** (pixflux 64×64 + paleta do personagem) |
+| Tomate (4 estágios) | 6,0 (4 + 2 regerações) | **aprovado com ressalva**: estágio 1 rejeitado 2× e dispensado |
+| Ícone 32×32 (amostra) | 1,0 | **legível**; não expandido |
+| **Total rodada 2** | **13,0** | lote B: **23,0 / 25**; saldo 1244,4; 2,0 não usados |
+Lição de custo: regerar o personagem inteiro (5,0) foi caro; vale julgar cabelo/gorro na amostra do personagem (2,0) **antes** de gerar a caminhada.

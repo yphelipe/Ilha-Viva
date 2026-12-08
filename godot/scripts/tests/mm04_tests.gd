@@ -139,7 +139,7 @@ func _save_missoes() -> void:
 	a = j.duplicate(true); a.progresso.missoes = ["vender"]; casos.append(["missao sem requisitos", a])
 	a = j.duplicate(true); a.progresso.stats = {"lavrar": -1}; casos.append(["stat negativa", a])
 	a = j.duplicate(true); a.progresso.stats = {"lavrar": 1.5}; casos.append(["stat fracionaria", a])
-	a = j.duplicate(true); a.progresso.melhorias = {"regador": 3}; casos.append(["nivel de melhoria fora", a])
+	a = j.duplicate(true); a.progresso.melhorias = {"regador": 4}; casos.append(["nivel de melhoria fora", a])
 	a = j.duplicate(true); a.progresso.melhorias = {"foice": 1}; casos.append(["melhoria desconhecida", a])
 	a = j.duplicate(true); a.progresso.melhorias = {"regador": 0}; a.agua = 20; casos.append(["agua acima da capacidade", a])
 	a = j.duplicate(true); a.progresso = "x"; casos.append(["progresso nao objeto", a])
@@ -230,7 +230,14 @@ func _catalogo_e_entrega() -> void:
 	check(s.nivel("agricultura") == 3, "XP do limiar = nivel 3")
 	check(s.comprar("mel_regador").ok and s.gold == 1100, "com nivel 3 compra o degrau 2")
 	s.dormir(false)
-	check(s.capacidade_agua() == 36 and not ("mel_regador" in _ids(s.catalogo())), "degrau maximo: sai do catalogo")
+	check(s.capacidade_agua() == 36 and "mel_regador" in _ids(s.catalogo()), "degrau 3 (latao) aparece depois do aco")
+	var g7: int = s.gold
+	s.gold = 10000
+	check(not s.comprar("mel_regador").ok and s.comprar("mel_regador").motivo == "nivel_insuficiente", "regador de latao exige agricultura 7")
+	s.xp.agricultura = Defs.XP_NIVEL[7]
+	check(s.comprar("mel_regador").ok and s.gold == 4000, "agricultura 7: compra o latao (6000)")
+	s.dormir(false)
+	check(s.capacidade_agua() == 48 and not ("mel_regador" in _ids(s.catalogo())), "degrau maximo: sai do catalogo")
 	var rm: Dictionary = s.comprar("mel_regador")
 	check(not rm.ok and rm.motivo == "item_desconhecido", "alem do maximo: recusa")
 	# sem moedas

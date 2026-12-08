@@ -3,6 +3,7 @@ extends CanvasLayer
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
+const Art = preload("res://scripts/art.gd")
 signal fechado
 var sim: Object
 var fonte: Font
@@ -12,6 +13,7 @@ var texto: Label
 var nome: Label
 var opcoes: Control
 const LARG: float = 360.0
+const RETRATO_X: float = 66.0                # espaco reservado ao retrato (quando o morador tem arte de retrato)
 const ALT: float = 92.0
 
 func abrir(s: Object, f: Font, morador: String) -> void:
@@ -20,13 +22,29 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	id = morador
 	layer = 20
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	caixa = Estilo.painel(self, Vector2((vp.x - LARG) * 0.5, vp.y - ALT - 10).round(), Vector2(LARG, ALT))
-	nome = Estilo.rotulo(caixa, fonte, Vector2(14, 8), "", Color(1, 0.86, 0.45))
-	texto = Estilo.rotulo(caixa, fonte, Vector2(14, 22), "")
-	texto.size = Vector2(LARG - 28, 30)
+	var arq: String = "sprites/retrato_%s_a" % id
+	var tem: bool = ResourceLoader.exists("res://art/%s.png" % arq)    # so Teo tem retrato PixelLab; os demais ficam sem (nada de placeholder)
+	var larg: float = LARG + (RETRATO_X if tem else 0.0)
+	var dx: float = RETRATO_X if tem else 0.0
+	caixa = Estilo.painel(self, Vector2((vp.x - larg) * 0.5, vp.y - ALT - 10).round(), Vector2(larg, ALT))
+	if tem:
+		var moldura: ColorRect = ColorRect.new()
+		moldura.color = Color(0.17, 0.10, 0.06)
+		moldura.position = Vector2(9, 10)
+		moldura.size = Vector2(54, 70)
+		caixa.add_child(moldura)
+		var ret: TextureRect = TextureRect.new()
+		ret.texture = Art.tex(arq)
+		ret.stretch_mode = TextureRect.STRETCH_KEEP
+		ret.position = Vector2(11, 14)
+		ret.name = "retrato"
+		caixa.add_child(ret)
+	nome = Estilo.rotulo(caixa, fonte, Vector2(14 + dx, 8), "", Color(1, 0.86, 0.45))
+	texto = Estilo.rotulo(caixa, fonte, Vector2(14 + dx, 22), "")
+	texto.size = Vector2(larg - 28 - dx, 30)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	opcoes = Control.new()
-	opcoes.position = Vector2(12, ALT - 26)
+	opcoes.position = Vector2(12 + dx, ALT - 26)
 	caixa.add_child(opcoes)
 	var r: Dictionary = sim.conversar_com(id)
 	nome.text = "%s  (%s)" % [r.nome, _tier_txt(r.tier)]
@@ -45,6 +63,29 @@ func _menu_principal() -> void:
 	_limpa()
 	Estilo.botao(opcoes, fonte, Vector2(0, 0), Vector2(80, 18), "Presentear", _menu_presentes, false).name = "presentear"
 	Estilo.botao(opcoes, fonte, Vector2(86, 0), Vector2(80, 18), "Despedir", fechar_menu, false).name = "despedir"
+	if id == "teo":
+		var p: Dictionary = sim.pedido_ativo()
+		var rot: String = "Pedido"
+		if not p.is_empty() and int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
+			rot = "Entregar"
+		Estilo.botao(opcoes, fonte, Vector2(172, 0), Vector2(80, 18), rot, _pedido, false).name = "pedido"
+
+## Pedido semanal do Teo: mostra o que ele precisa e, com os itens na mochila, entrega pela recompensa.
+func _pedido() -> void:
+	var p: Dictionary = sim.pedido_ativo()
+	if p.is_empty():
+		texto.text = "Teo: Por enquanto não preciso de nada. Passe por aqui na semana que vem."
+		return
+	var nome_item: String = String(Defs.ITENS[String(p.item)].nome).to_lower()
+	if int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
+		var r: Dictionary = sim.entregar_pedido()
+		if r.ok:
+			texto.text = "Teo: Era disso mesmo. Obrigado!   +%d ouro, +%d amizade" % [int(r.ouro), int(r.pontos)]
+		else:
+			texto.text = "Teo: Hoje não dá."
+		_menu_principal()
+		return
+	texto.text = "Teo: Preciso de %d %s até o dia %d. Pago %d de ouro. (você tem %d)" % [int(p.qtd), nome_item, int(p.prazo), sim.recompensa_pedido(p), int(sim.inv.get(String(p.item), 0))]
 
 func _menu_presentes() -> void:
 	_limpa()

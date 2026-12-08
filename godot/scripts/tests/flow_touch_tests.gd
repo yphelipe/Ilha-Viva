@@ -47,7 +47,7 @@ func acao(tipo: String) -> void:
 	var n: int = m.sim.log.size()
 	check(m.sim.contexto().tipo == tipo, "contexto " + tipo)
 	clicar(m.touch.rect_a.get_center())
-	check(m.sim.log.size() > n and m.sim.log.back() == tipo, "acao por toque " + tipo)
+	check(m.sim.log.size() > n and tipo in m.sim.log.slice(n), "acao por toque " + tipo)    # o log pode ter eventos derivados depois (plantou_<cultura>, missao:...)
 	m._process(0.60)
 
 ## BFS sobre células transitáveis, excluindo portais intermediários.

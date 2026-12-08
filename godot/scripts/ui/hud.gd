@@ -106,7 +106,7 @@ func _desenha_barra() -> void:
 	# energia: calha vertical (painel 9 fatias) + preenchimento
 	var rb: Rect2 = Rect2(vp.x - 18, vp.y - 66, 14, 58)
 	_caixa(rb, Color(0.8, 0.72, 0.62))
-	var f: float = float(sim.energy) / float(Defs.ENERGY_MAX)
+	var f: float = float(sim.energy) / float(sim.energia_max())
 	var altura: int = int(round((rb.size.y - 12) * f))
 	barra.draw_rect(Rect2(rb.position.x + 4, rb.position.y + rb.size.y - 6 - altura, rb.size.x - 8, altura), Color(0.45, 0.78, 0.3) if f > 0.35 else Color(0.85, 0.35, 0.2))
 

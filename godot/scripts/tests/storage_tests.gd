@@ -86,9 +86,11 @@ func rodar() -> void:
 	toque(ui, "modo")
 	toque(ui, "retirar_semente_nabo")
 	check(l.inv.semente_nabo == 1 and total(l,"semente_nabo") == n0, "toque retira unidade")
-	toque(ui, "seguinte")
-	toque(ui, "seguinte")
-	check(ui.pagina == 2 and ui.find_child("guardar_adubo",true,false) != null, "categorias da última página acessíveis")
+	var passos: int = 0
+	while ui.find_child("guardar_adubo", true, false) == null and passos < 12:   # o catalogo de itens cresce: navega ate a pagina do adubo
+		toque(ui, "seguinte")
+		passos += 1
+	check(ui.pagina >= 2 and ui.find_child("guardar_adubo",true,false) != null, "categorias da última página acessíveis")
 	toque(ui, "guardar_adubo")
 	check(l.despensa.adubo == 1 and l.inv.adubo == 1, "insumo armazenado por toque")
 	toque(ui, "fechar")
