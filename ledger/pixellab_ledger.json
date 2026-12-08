@@ -3,7 +3,7 @@
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300.0,
  "balance_verified": 1267.400000000001,
- "balance_verified_at": "2026-12-08T16:22:07.952696+00:00",
+ "balance_verified_at": "2026-12-08T17:05:54.762238+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -17,7 +17,9 @@
     "vegetacao_culturas": 40.0,
     "interior_ui": 30.0
    },
-   "nota_realocacao": "08/12: realocacao interna ao teto 150 (terreno 30->15, personagem 30->40): animacoes de ferramenta v2 (enhance_prompt) em 4 direcoes x 3 acoes. Teto do lote inalterado."
+   "nota_realocacao": "08/12: realocacao interna ao teto 150 (terreno 30->15, personagem 30->40): animacoes de ferramenta v2 (enhance_prompt) em 4 direcoes x 3 acoes. Teto do lote inalterado.",
+   "aceite_yan": false,
+   "nota_aceite": "08/12/2026: teto 150 NAO aprovado pelo Yan; 89.6 ja gastos sob o fluxo anterior. Nenhuma geracao nova ate aceite explicito."
   }
  },
  "entries": [

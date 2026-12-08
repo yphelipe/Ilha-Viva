@@ -83,8 +83,8 @@ def paid(entry_id, lot, category, estimate, path, body, note=""):
         erros.append(f"estouraria o teto do lote {lot}: gasto {spent} + {estimate} > {cap}")
     if cat_cap is not None and cat_spent + estimate > cat_cap:
         erros.append(f"estouraria o teto da categoria {category}: {cat_spent} + {estimate} > {cat_cap}")
-    if not l["lots"][lot].get("authorized"):
-        erros.append(f"lote {lot} sem autorizacao registrada")
+    if not l["lots"][lot].get("authorized") or not l["lots"][lot].get("aceite_yan"):
+        erros.append(f"lote {lot} sem aceite explicito do Yan (registrar aceite_yan=true no ledger SO apos autorizacao dele)")
     if erros:
         save_ledger(l)
         print("TRAVA:", "; ".join(erros))
