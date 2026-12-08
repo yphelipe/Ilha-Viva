@@ -1,0 +1,8 @@
+# CP-2026-12-08 | Acabamento da grama, candidato sem gasto
+Base: 371440d32193e53086fff538b342ba6943c83913. Código f521f2b85423db73f7625566eb672e35de5a76a1 na branch qa/acabamento-terreno-m18-20261208. Sem alterar a branch ativa de Claude.
+
+Causa localizada: grade_season estendia a microvariação de luminância da grama até os extremos da rampa e acrescentava manchas/acentos procedurais. Candidato remove essas adições e usa luminância absoluta, preservando textura e paletas sazonais PixelLab. Não modifica os sprites fonte, dimensões, nem lógica ecológica.
+
+Provas nesta sessão: os seis testes Python do helper ground_material passaram (hash Git f8dc2811dcf6f18c8bf58d5c4e00e5e99bec529a; teste fafd5da2ce4bff534f83dc0980bba66d9cad8bf8, iguais aos blobs publicados). Comparação local reproduzindo os ramos antigo/novo de gradação sobre o tile PixelLab puro grama_caminho16 repetido em 192×128 px (24.576 pixels). Desvio-padrão de luminância 0..255: primavera 24,043→8,259; verão 20,357→7,896; outono 19,361→7,047. Diferença média adjacente: 20,917→7,408; 17,753→7,082; 16,681→6,327. Comparação isolada, não execução integral do compositor nem aprovação estética. Nenhum crédito PixelLab gasto.
+
+Próximo: integrar seletivamente os três arquivos de código no checkout real, executar os testes, reconstruir pisos das quatro regiões/estações, verificar costuras, classificação de grama/decoração, água, rotas e capturas da mesma cena em Godot. Rejeitar candidato se a cena não melhorar ou se houver regressão. Coordenar com issues #3 e #4; preservar trabalho do Claude e foco em uma cena representativa realmente jogável. Sem novo APK, execução Godot ou aprovação final nesta sessão.
