@@ -31,3 +31,6 @@ Consultar saldo atual e ledger antes de gerar, preservar reserva de 300, não tr
 Um checkpoint curto por marco no Obsidian com HEAD, estado real, decisões, ledger, resultados, evidências, pendências e próxima ação. Manter GDD, checklist e skills como fontes vivas. Jarbas revisa commits publicados e retorna problemas concretos e prioridades ao Claude. Não prometer 100% sem validação; objetivo é cobertura total dos componentes e correção dos defeitos observados.
 
 Estado deste documento: contrato de direção, não implementação. Nenhuma nova base de código publicada por Jarbas, nenhuma geração PixelLab ou novo crédito gasto. Claude ainda precisa iniciar a base limpa.
+
+## Estudo técnico e fluxo de referência (08/12/2026)
+Ler [[NOVO_JOGO_METODO_STARDEW]] uma vez na entrada do novo projeto. Pesquisa de fontes primárias de Barone, documentação de mapas/cultivos/NPC/eventos e ferramentas Godot/PixelLab aplicada à produção. Sem combate é regra definitiva; arquitetura e parâmetros iniciais são propostas de piloto, não cópia do benchmark. Claude implementa e testa, Jarbas audita; conservar economia de contexto e créditos. Não substituir o GDD nem repetir o planejamento. Incorporar a nota ao Obsidian da nova base ao iniciar o trabalho.
