@@ -74,6 +74,17 @@ func rodar(m: Node) -> void:
 	ir(Vector2i(18, 8)); sim.facing = "cima"
 	main.world.camera.position = sim.pos
 	await foto("04_galinheiro")
+	# animacoes de ferramenta em cena (meio do movimento) nas 4 direcoes
+	sim.loc = "fazenda"
+	main.world.mostrar_local("fazenda")
+	ir(Vector2i(10, 15))
+	for a in ["hoe", "water", "harvest"]:
+		for dirn in ["baixo", "cima", "dir", "esq"]:
+			sim.facing = dirn
+			main.world.tocar_acao(a)
+			await get_tree().create_timer(0.22).timeout
+			await foto("anim_%s_%s" % [a, dirn])
+			await get_tree().create_timer(0.5).timeout
 	sim.loc = "casa"; sim.pos = sim.pos.round()
 	ir(Vector2i(4, 5)); main.world.mostrar_local("casa")
 	await foto("05_interior")

@@ -9,19 +9,27 @@ ACOES = {
  "water": "watering plants: holds a small metal watering can with one hand out in front, tilts it down so water pours for a moment, then returns it upright",
  "harvest": "harvesting a plant: crouches slightly, reaches down in front with one hand to pull a vegetable, then stands and holds it up briefly",
 }
+import os
 cid, act, dirs = sys.argv[1], sys.argv[2], sys.argv[3:]
+SUF = os.environ.get("SUF", "")           # sufixo de versao (ex. v2): ids/pastas novos, a versao anterior e preservada
+if os.environ.get("ACT_TXT"):
+    ACOES[act] = os.environ["ACT_TXT"]
 ch = json.loads((pl.ROOT / "godot/art/characters" / cid / "character.json").read_text())["character_id"]
 for d in dirs:
     body = {"character_id": ch, "mode": "v3", "animation_name": f"{act}", "action_description": ACOES[act], "frame_count": 8, "directions": [d], "keep_first_frame": False}
-    ok, r, e = pl.paid(f"A_anim_{cid}_{act}_{d}", "A", "personagem", 2, "/characters/animations", body, note=f"{cid} {act} {d}")
+    if os.environ.get("ENHANCE"):
+        body["enhance_prompt"] = True
+    if os.environ.get("DESC"):
+        body["description"] = os.environ["DESC"]
+    ok, r, e = pl.paid(f"A_anim_{cid}_{act}{SUF}_{d}", "A", "personagem", 2, "/characters/animations", body, note=f"{cid} {act} {d}")
     if not ok:
         print("falhou", d); continue
     res = r.get("jobs", [r])[0] if isinstance(r, dict) and "jobs" in r else r
     frames = (res.get("last_response") or {}).get("images") or pl.images_in(res, [])
-    out = pl.ROOT / "godot/art/characters" / cid / f"anim_{act}"
+    out = pl.ROOT / "godot/art/characters" / cid / f"anim_{act}{SUF}"
     out.mkdir(parents=True, exist_ok=True)
     for i, f in enumerate(frames):
         b = f["base64"] if isinstance(f, dict) else f
         p = out / f"{d}_{i:02}.png"; p.write_bytes(base64.b64decode(b))
-        pl.register(f"characters/{cid}/anim_{act}/{d}_{i:02}", str(p.relative_to(pl.ROOT)), e, f"PixelLab /characters/animations {act} {d}")
+        pl.register(f"characters/{cid}/anim_{act}{SUF}/{d}_{i:02}", str(p.relative_to(pl.ROOT)), e, f"PixelLab /characters/animations {act} {d}")
     print(d, len(frames), "quadros")

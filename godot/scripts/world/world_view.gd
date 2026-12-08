@@ -4,6 +4,8 @@ extends Node2D
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Sombra = preload("res://scripts/world/sombra.gd")
+const Gradacao = preload("res://scripts/world/gradacao.gd")
 const T: int = 16
 var sim: Object
 var terreno: Node2D
@@ -29,6 +31,17 @@ const SPRITES := {
 	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
 	"flor2": {"arte": "sprites/flor_c", "ancora": "pe"},
 	"placa": {"arte": "sprites/placa_a", "ancora": "pe"},
+}
+
+# sombras suaves sob os objetos (iluminacao): raio x/y, opacidade, deslocamento para cima do pe
+const SOMBRAS := {
+	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
+	"arbusto": {"rx": 13.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
+	"pedra": {"rx": 14.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
+	"casa": {"rx": 60.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
+	"galinheiro": {"rx": 34.0, "ry": 4.0, "a": 0.16, "dy": 0.0},
+	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
 }
 
 func iniciar(s: Object) -> void:
@@ -66,12 +79,20 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = true
 		sp.position -= no.position
+		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
+		if not som.is_empty():
+			var sb: Node2D = Sombra.new(float(som.rx), float(som.ry), float(som.a))
+			sb.position = Vector2(sp.position.x + w * 0.5, -float(som.dy))
+			no.add_child(sb)
 		no.add_child(sp)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
 	jogador = Sprite2D.new()
 	jogador.centered = false
+	var sj: Node2D = Sombra.new(7.0, 2.5, 0.22)
+	jogador.add_child(sj)
 	mundo.add_child(jogador)
+	add_child(Gradacao.new())
 	_inicia_galinhas()
 	camera = Camera2D.new()
 	camera.limit_left = 0
@@ -176,20 +197,27 @@ func _sincroniza_cultivos() -> void:
 			cultivos_nodes[c].queue_free()
 			cultivos_nodes.erase(c)
 
+var _n_quadros: Dictionary = {}
+## Numero de quadros existentes de uma animacao (a API pode devolver 8 ou 9): conta os arquivos presentes, uma vez.
+func _quadros(estado: String, d: String) -> int:
+	var k: String = estado + "/" + d
+	if not _n_quadros.has(k):
+		var n: int = 0
+		while ResourceLoader.exists("res://art/characters/fazendeira_b/anim_%s/%s_%02d.png" % [estado, d, n]):
+			n += 1
+		_n_quadros[k] = n
+	return int(_n_quadros[k])
+
 func _tex_jogador(estado: String, dir: String, t: float) -> Texture2D:
 	var d: String = {"baixo": "south", "cima": "north", "esq": "west", "dir": "east"}[dir]
-	if estado == "walk":
-		var n: int = 9
-		var f: int = int(t * 10.0) % n
-		var tx: Texture2D = Art.tex("characters/fazendeira_b/anim_walk/%s_%02d" % [d, f])
-		if tx != null:
-			return tx
-	elif estado != "":
-		var n2: int = 8
-		var f2: int = mini(int(t * 14.0), n2 - 1)
-		var tx2: Texture2D = Art.tex("characters/fazendeira_b/anim_%s/%s_%02d" % [estado, d, f2])
-		if tx2 != null:
-			return tx2
+	if estado != "":
+		var nome: String = estado + "_v2" if _quadros(estado + "_v2", d) > 0 else estado   # versao melhorada tem prioridade
+		var n: int = _quadros(nome, d)
+		if n > 0:
+			var f: int = int(t * 10.0) % n if estado == "walk" else mini(int(t * 14.0), n - 1)
+			var tx: Texture2D = Art.tex("characters/fazendeira_b/anim_%s/%s_%02d" % [nome, d, f])
+			if tx != null:
+				return tx
 	return Art.tex("characters/fazendeira_b/Idle_rotations_%s" % d)
 
 ## Toca a animação de ferramenta ("hoe"/"water"/"harvest"); termina sozinha.
@@ -206,7 +234,7 @@ func atualizar(dt: float) -> void:
 	_frame_t += dt
 	if _anim_acao != "":
 		_anim_t += dt
-		if _anim_t > 8.0 / 14.0:
+		if _anim_t > 9.0 / 14.0:
 			_anim_acao = ""
 	var estado: String = _anim_acao if _anim_acao != "" else ("walk" if _andando else "")
 	var tx: Texture2D = _tex_jogador(estado, sim.facing, _anim_t if _anim_acao != "" else _frame_t)
@@ -290,6 +318,7 @@ func _inicia_galinhas() -> void:
 		sp.texture = tx
 		sp.centered = false
 		sp.position = Vector2(-tx.get_width() * 0.5, 2 - tx.get_height()).round()
+		no.add_child(Sombra.new(5.0, 2.0, 0.2))
 		no.add_child(sp)
 		no.position = Vector2((19 + i * 2) * T + 8, 9 * T + 8)
 		mundo.add_child(no)

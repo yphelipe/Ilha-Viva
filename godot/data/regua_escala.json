@@ -1,0 +1,220 @@
+{
+ "versao": 1,
+ "nota": "Regua universal de escala. 16 px = 1 m. Protagonista (32x32 de canvas) tem 28 px de altura util = 1,75 m. Toda arte NOVA deve cair na faixa da sua classe (px da caixa opaca, w x h) ANTES de ser integrada. Faixas sao relativas a protagonista (PROT=28).",
+ "prot_altura_px": 28,
+ "tile_px": 16,
+ "classes": {
+  "protagonista": {
+   "h": [
+    26,
+    30
+   ],
+   "w": [
+    12,
+    22
+   ],
+   "exemplo": "personagem 1,75 m"
+  },
+  "galinha": {
+   "h": [
+    9,
+    14
+   ],
+   "w": [
+    9,
+    14
+   ],
+   "exemplo": "0,45 de PROT (referencia: galinha Stardew ~0,5)"
+  },
+  "flor": {
+   "h": [
+    8,
+    14
+   ],
+   "w": [
+    6,
+    12
+   ],
+   "exemplo": "ate a canela"
+  },
+  "cultura_estagio0": {
+   "h": [
+    6,
+    10
+   ],
+   "w": [
+    6,
+    10
+   ]
+  },
+  "cultura_estagio1": {
+   "h": [
+    9,
+    15
+   ],
+   "w": [
+    8,
+    15
+   ]
+  },
+  "cultura_estagio2": {
+   "h": [
+    12,
+    19
+   ],
+   "w": [
+    10,
+    16
+   ]
+  },
+  "cultura_estagio3": {
+   "h": [
+    16,
+    22
+   ],
+   "w": [
+    14,
+    20
+   ],
+   "exemplo": "colheita: cabe numa celula de 16 px (largura max 16)"
+  },
+  "arbusto": {
+   "h": [
+    14,
+    26
+   ],
+   "w": [
+    16,
+    26
+   ],
+   "exemplo": "ate a cintura da protagonista"
+  },
+  "pedra": {
+   "h": [
+    10,
+    20
+   ],
+   "w": [
+    12,
+    28
+   ]
+  },
+  "arvore": {
+   "h": [
+    52,
+    80
+   ],
+   "w": [
+    36,
+    56
+   ],
+   "exemplo": "~2,3x PROT"
+  },
+  "caixa_remessa": {
+   "h": [
+    16,
+    24
+   ],
+   "w": [
+    18,
+    28
+   ]
+  },
+  "placa": {
+   "h": [
+    20,
+    30
+   ],
+   "w": [
+    14,
+    24
+   ]
+  },
+  "galinheiro": {
+   "h": [
+    40,
+    56
+   ],
+   "w": [
+    64,
+    88
+   ]
+  },
+  "casa": {
+   "h": [
+    80,
+    100
+   ],
+   "w": [
+    96,
+    120
+   ],
+   "porta_h": [
+    26,
+    32
+   ],
+   "exemplo": "cabana pequena: 106x87 medida; porta ~ PROT"
+  },
+  "interior_casa": {
+   "h": [
+    176,
+    208
+   ],
+   "w": [
+    240,
+    272
+   ],
+   "exemplo": "16x12 celulas; cama ~ 0,9 PROT de altura util"
+  },
+  "icone_ui": {
+   "h": [
+    9,
+    16
+   ],
+   "w": [
+    9,
+    16
+   ]
+  },
+  "painel_ui": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    32,
+    32
+   ]
+  }
+ },
+ "ativos": {
+  "sprites/galinha_b": "galinha",
+  "sprites/flor_b": "flor",
+  "sprites/flor_c": "flor",
+  "sprites/arbusto_c": "arbusto",
+  "sprites/pedra_c": "pedra",
+  "sprites/arvore_a": "arvore",
+  "sprites/caixa_a": "caixa_remessa",
+  "sprites/placa_a": "placa",
+  "sprites/galinheiro_b": "galinheiro",
+  "sprites/casa_d": "casa",
+  "sprites/interior_casa_d": "interior_casa",
+  "sprites/cultura_nabo_0": "cultura_estagio0",
+  "sprites/cultura_nabo_1": "cultura_estagio1",
+  "sprites/cultura_nabo_2": "cultura_estagio2",
+  "sprites/cultura_nabo_3": "cultura_estagio3",
+  "ui/icone_enxada": "icone_ui",
+  "ui/icone_regador": "icone_ui",
+  "ui/icone_sementes": "icone_ui",
+  "ui/icone_mao": "icone_ui",
+  "ui/painel": "painel_ui"
+ },
+ "regras": {
+  "crescimento_monotonico": [
+   "sprites/cultura_nabo_0",
+   "sprites/cultura_nabo_1",
+   "sprites/cultura_nabo_2",
+   "sprites/cultura_nabo_3"
+  ]
+ }
+}
