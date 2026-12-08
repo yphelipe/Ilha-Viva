@@ -1,0 +1,245 @@
+extends RefCounted
+## Moradores: rotina por horario (anda de verdade pela grade, sem teleporte), dialogos por amizade/estacao/clima, presentes e amizade.
+## Dados puros + simulacao; a cena so desenha. Um morador implementado (Teo, vizinho pescador); o sistema e orientado a dados para mais.
+const Defs = preload("res://scripts/sim/defs.gd")
+const T: int = Defs.TILE
+const VEL: float = 34.0                      # px/s (o jogador anda a 70)
+const PONTOS_MAX: int = 1000
+const TIERS := [[0, "desconhecido"], [100, "conhecido"], [300, "amigo"], [600, "proximo"]]
+
+## rotina: [{de: minuto, cell: [x,y] | null (ausente/fora do mapa)}] por tipo de dia. Dia de semana: "util" (Seg-Sex), "fim" (Sab-Dom). Chuva/neve: "abrigo".
+const DADOS := {
+	"teo": {
+		"nome": "Teo", "descricao": "Vizinho tímido que vive da pesca; fala pouco e observa tudo.",
+		"entrada": [39, 20], "aniversario": [1, 12],
+		"gosta": ["truta", "carpa", "ensopado"], "adora": ["truta"], "nao_gosta": ["nabo"],
+		"rotina": {
+			"util": [{"de": 360, "cell": null}, {"de": 420, "cell": [30, 17]}, {"de": 660, "cell": [20, 19]}, {"de": 780, "cell": [38, 20]}, {"de": 1080, "cell": null}],
+			"fim": [{"de": 360, "cell": null}, {"de": 480, "cell": [20, 19]}, {"de": 720, "cell": [30, 17]}, {"de": 1020, "cell": [38, 20]}, {"de": 1140, "cell": null}],
+			"abrigo": [{"de": 360, "cell": null}],
+		},
+		"falas": {
+			"desconhecido": ["... Oi.", "Você é a nova da fazenda. Eu pesco ali na lagoa.", "Não repare. Eu falo pouco."],
+			"conhecido": ["A lagoa está calma hoje.", "Já plantou muita coisa? Eu só sei de peixe.", "Vi suas galinhas. São animadas."],
+			"amigo": ["Sabe, com você eu falo mais. Estranho.", "Quer saber um segredo? A truta gosta da chuva.", "Pesque de manhã. A água acorda cedo."],
+			"proximo": ["Sua fazenda virou meu lugar favorito.", "Obrigado por ser minha amiga. De verdade.", "Se um dia eu sumir, estou na lagoa."],
+		},
+		"falas_clima": {"chuva": ["Com chuva a truta aparece. Mas eu fico em casa."], "neve": ["Frio demais. A lagoa quase congela."], "sol": ["Dia bom pra pescar."]},
+		"falas_estacao": {0: ["Na primavera os peixes voltam."], 1: ["No verão o bagre morde qualquer coisa."], 2: ["No outono a carpa engorda."], 3: ["No inverno só a truta aguenta."]},
+		"reacao_presente": {"adora": "Isso... é perfeito. Obrigado!", "gosta": "Que gentileza. Gostei.", "neutro": "Ah. Obrigado.", "nao_gosta": "Hm. Não é bem pra mim."},
+	},
+}
+
+var lay: Object
+var estado: Dictionary = {}       # id -> {pos: Vector2, presente: bool, caminho: Array[Vector2i], alvo_idx: int, wp: int, facing: String}
+var amizades: Dictionary = {}     # id -> {pontos:int, falou_hoje:bool, presenteou_hoje:bool, presentes_semana:int}
+
+func _init(layout: Object) -> void:
+	lay = layout
+	for id in DADOS.keys():
+		estado[id] = {"pos": Vector2.ZERO, "presente": false, "caminho": [], "wp": -1, "facing": "baixo"}
+		amizades[id] = {"pontos": 0, "falou_hoje": false, "presenteou_hoje": false, "presentes_semana": 0}
+
+static func _centro(c: Vector2i) -> Vector2:
+	return Vector2(c.x * T + T * 0.5, c.y * T + T - 2)
+
+func tipo_de_dia(dia_semana_idx: int, clima: String) -> String:
+	if clima in ["chuva", "neve"]:
+		return "abrigo"
+	return "fim" if dia_semana_idx >= 5 else "util"
+
+func _entradas(id: String, tipo: String) -> Array:
+	return DADOS[id].rotina[tipo]
+
+func _alvo_wp(id: String, tipo: String, minuto: float) -> int:
+	var r: Array = _entradas(id, tipo)
+	var idx: int = 0
+	for i in range(r.size()):
+		if float(r[i].de) <= minuto:
+			idx = i
+	return idx
+
+## Novo dia: cada morador volta ao estado inicial do dia (ausente/fora do mapa) e zera os contadores diarios.
+func novo_dia(dia: int) -> void:
+	for id in estado.keys():
+		var e: Dictionary = estado[id]
+		e.presente = false
+		e.caminho = []
+		e.wp = -1
+		amizades[id].falou_hoje = false
+		amizades[id].presenteou_hoje = false
+		if (dia - 1) % 7 == 0:
+			amizades[id].presentes_semana = 0
+
+func _bfs(de: Vector2i, para: Vector2i) -> Array:
+	var pais: Dictionary = {de: de}
+	var fila: Array[Vector2i] = [de]
+	var i: int = 0
+	while i < fila.size() and not pais.has(para):
+		var c: Vector2i = fila[i]
+		i += 1
+		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var v: Vector2i = c + d
+			if pais.has(v) or lay.bloqueada(v) or lay.terreno(v) == "w":
+				continue
+			if lay.gatilho(v).get("tipo", "") == "entrar_casa":
+				continue
+			pais[v] = c
+			fila.append(v)
+	if not pais.has(para):
+		return []
+	var cam: Array = []
+	var cur: Vector2i = para
+	while cur != de:
+		cam.push_front(cur)
+		cur = pais[cur]
+	return cam
+
+func celula(id: String) -> Vector2i:
+	var p: Vector2 = estado[id].pos
+	return Vector2i(int(floorf(p.x / T)), int(floorf((p.y - 1.0) / T)))
+
+func presente(id: String) -> bool:
+	return bool(estado[id].presente)
+
+## Avanca a rotina em tempo real (dt segundos). `dia_semana_idx`: 0=Seg..6=Dom.
+func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, bloqueio_jogador: Vector2i = Vector2i(-99, -99)) -> void:
+	for id in DADOS.keys():
+		var e: Dictionary = estado[id]
+		var tipo: String = tipo_de_dia(dia_semana_idx, clima)
+		var wp: int = _alvo_wp(id, tipo, minuto)
+		var entrada: Dictionary = _entradas(id, tipo)[wp]
+		if wp != int(e.wp):
+			e.wp = wp
+			var destino: Variant = entrada.cell
+			if destino == null:
+				if bool(e.presente):
+					e.caminho = _bfs(celula(id), Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1]))
+					e.saindo = true
+				else:
+					e.caminho = []
+			else:
+				var alvo: Vector2i = Vector2i(int(destino[0]), int(destino[1]))
+				if not bool(e.presente):
+					var en: Vector2i = Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1])
+					e.presente = true
+					e.pos = _centro(en)
+					e.saindo = false
+				e.saindo = false
+				e.caminho = _bfs(celula(id), alvo)
+		# anda um pouco pelo caminho; ao terminar um trajeto de saida some (saiu do mapa)
+		var resto: float = VEL * dt
+		while resto > 0.0 and not e.caminho.is_empty():
+			var prox: Vector2 = _centro(e.caminho[0])
+			var d: Vector2 = prox - e.pos
+			if absf(d.x) > absf(d.y):
+				e.facing = "dir" if d.x > 0 else "esq"
+			elif d.length() > 0.01:
+				e.facing = "baixo" if d.y > 0 else "cima"
+			if d.length() <= resto:
+				if e.caminho[0] == bloqueio_jogador:
+					break
+				e.pos = prox
+				resto -= d.length()
+				e.caminho.pop_front()
+			else:
+				e.pos += d.normalized() * resto
+				resto = 0.0
+		if e.get("saindo", false) and e.caminho.is_empty() and bool(e.presente):
+			e.presente = false
+			e.saindo = false
+
+func andando(id: String) -> bool:
+	return bool(estado[id].presente) and not estado[id].caminho.is_empty()
+
+# ---------------------------------------------------------------- amizade
+static func tier_de(pontos: int) -> String:
+	var t: String = TIERS[0][1]
+	for q in TIERS:
+		if pontos >= int(q[0]):
+			t = String(q[1])
+	return t
+
+func tier(id: String) -> String:
+	return tier_de(int(amizades[id].pontos))
+
+func _ganha(id: String, n: int) -> void:
+	amizades[id].pontos = clampi(int(amizades[id].pontos) + n, 0, PONTOS_MAX)
+
+## Conversa: 1a do dia rende +20. A fala depende de amizade, clima e estacao (determinista por dia, sem repetir a anterior de forma obvia).
+func conversar(id: String, dia: int, estacao_idx: int, clima: String) -> Dictionary:
+	var a: Dictionary = amizades[id]
+	var d: Dictionary = DADOS[id]
+	var rodada: int = int(a.get("conversas", 0))
+	# 3 de cada 5 falas vem do nivel de amizade; as outras comentam o clima e a estacao (determinista por dia/rodada)
+	var roll: int = (dia * 7 + rodada * 3) % 5
+	var linhas: Array = d.falas[tier(id)]
+	var texto: String = ""
+	if roll <= 2:
+		texto = linhas[(dia + rodada + roll) % linhas.size()]
+	elif roll == 3 and d.falas_clima.has(clima):
+		texto = d.falas_clima[clima][0]
+	else:
+		texto = d.falas_estacao[estacao_idx][0]
+	var ganhou: int = 0
+	if not bool(a.falou_hoje):
+		a.falou_hoje = true
+		ganhou = 20
+		_ganha(id, ganhou)
+	a.conversas = rodada + 1
+	return {"nome": d.nome, "texto": texto, "pontos": ganhou, "tier": tier(id)}
+
+func reacao_de(id: String, item: String) -> String:
+	var d: Dictionary = DADOS[id]
+	if item in d.adora:
+		return "adora"
+	if item in d.gosta:
+		return "gosta"
+	if item in d.nao_gosta:
+		return "nao_gosta"
+	return "neutro"
+
+## Presente: 1 por dia, max 2 por semana. Aniversario multiplica por 4. Devolve {ok, motivo, reacao, texto, pontos}.
+func presentear(id: String, item: String, dia: int, estacao_idx: int, dia_da_estacao: int) -> Dictionary:
+	var a: Dictionary = amizades[id]
+	if not Defs.ITENS.has(item) or String(Defs.ITENS[item].get("tipo", "")) in ["semente", "racao"]:
+		return {"ok": false, "motivo": "item_invalido"}
+	if bool(a.presenteou_hoje):
+		return {"ok": false, "motivo": "ja_presenteou_hoje"}
+	if int(a.presentes_semana) >= 2:
+		return {"ok": false, "motivo": "limite_semanal"}
+	var r: String = reacao_de(id, item)
+	var base: int = {"adora": 80, "gosta": 45, "neutro": 20, "nao_gosta": -20}[r]
+	var niver: bool = estacao_idx == int(DADOS[id].aniversario[0]) and dia_da_estacao == int(DADOS[id].aniversario[1])
+	if niver and base > 0:
+		base *= 4
+	a.presenteou_hoje = true
+	a.presentes_semana = int(a.presentes_semana) + 1
+	_ganha(id, base)
+	return {"ok": true, "motivo": "", "reacao": r, "texto": DADOS[id].reacao_presente[r], "pontos": base, "aniversario": niver}
+
+func para_dict() -> Dictionary:
+	var o: Dictionary = {}
+	for id in amizades.keys():
+		var a: Dictionary = amizades[id]
+		o[id] = {"pontos": int(a.pontos), "falou_hoje": bool(a.falou_hoje), "presenteou_hoje": bool(a.presenteou_hoje), "presentes_semana": int(a.presentes_semana), "conversas": int(a.get("conversas", 0))}
+	return o
+
+static func validar(d: Variant) -> String:
+	if not d is Dictionary:
+		return "amizades invalidas"
+	for id in d.keys():
+		if not DADOS.has(id) or not d[id] is Dictionary:
+			return "morador desconhecido: " + str(id)
+		var a: Dictionary = d[id]
+		for k in ["pontos", "presentes_semana", "conversas"]:
+			if not a.has(k) or not (a[k] is int or a[k] is float) or float(a[k]) < 0.0 or float(a[k]) != floorf(float(a[k])):
+				return "campo de amizade invalido: " + k
+		if int(a.pontos) > PONTOS_MAX or int(a.presentes_semana) > 7:
+			return "amizade fora de faixa"
+	return ""
+
+func de_dict(d: Dictionary) -> void:
+	for id in d.keys():
+		var a: Dictionary = d[id]
+		amizades[id] = {"pontos": int(a.pontos), "falou_hoje": bool(a.get("falou_hoje", false)), "presenteou_hoje": bool(a.get("presenteou_hoje", false)), "presentes_semana": int(a.presentes_semana), "conversas": int(a.conversas)}

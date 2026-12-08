@@ -82,3 +82,18 @@ func sala_cama(c: Vector2i) -> bool:
 		if Vector2i(int(q[0]), int(q[1])) == c:
 			return true
 	return false
+
+func sala_fogao(c: Vector2i) -> bool:
+	for q in interior.get("fogao", []):
+		if Vector2i(int(q[0]), int(q[1])) == c:
+			return true
+	return false
+
+## Flor silvestre (objeto decorativo colhivel) na celula, ou "".
+func flor_em(c: Vector2i) -> String:
+	if _flores.is_empty():
+		for o in objects:
+			if String(o.tipo) in ["flor", "flor2"]:
+				_flores[Vector2i(int(o.x), int(o.y))] = String(o.id)
+	return String(_flores.get(c, ""))
+var _flores: Dictionary = {}

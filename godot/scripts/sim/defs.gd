@@ -1,7 +1,7 @@
 extends RefCounted
 ## Constantes e definições do jogo (dados puros). Tile de 16 px (hipótese de piloto do contrato), mapa pequeno da fazenda.
 const TILE: int = 16
-const SAVE_VERSION: int = 2
+const SAVE_VERSION: int = 3
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)
@@ -31,3 +31,32 @@ const CATALOGO := [
 ]
 const EGG_PRICE: int = 12
 const POND_CELLS_NOTE: String = "agua: refil do regador quando de frente para a agua"
+
+## ---- itens, perícias, receitas, pesca (MM03). venda 0 = nao vendavel; comer = energia restaurada.
+const ITENS := {
+	"semente_nabo": {"nome": "Semente de nabo", "tipo": "semente"},
+	"racao": {"nome": "Ração", "tipo": "racao"},
+	"nabo": {"nome": "Nabo", "tipo": "cultura", "venda": 40, "comer": 12},
+	"ovo": {"nome": "Ovo", "tipo": "animal", "venda": 12, "comer": 6},
+	"flor": {"nome": "Flor silvestre", "tipo": "coleta", "venda": 18},
+	"carpa": {"nome": "Carpa", "tipo": "peixe", "venda": 45, "comer": 10},
+	"truta": {"nome": "Truta", "tipo": "peixe", "venda": 80, "comer": 14},
+	"bagre": {"nome": "Bagre", "tipo": "peixe", "venda": 30, "comer": 8},
+	"omelete": {"nome": "Omelete", "tipo": "prato", "venda": 50, "comer": 35},
+	"ensopado": {"nome": "Ensopado de nabo", "tipo": "prato", "venda": 110, "comer": 55},
+	"salada": {"nome": "Salada de flores", "tipo": "prato", "venda": 70, "comer": 30},
+}
+const RECEITAS := [
+	{"id": "omelete", "rotulo": "Omelete", "ing": {"ovo": 2}},
+	{"id": "ensopado", "rotulo": "Ensopado de nabo", "ing": {"nabo": 2, "ovo": 1}},
+	{"id": "salada", "rotulo": "Salada de flores", "ing": {"flor": 3, "nabo": 1}},
+]
+const PERICIAS: Array[String] = ["agricultura", "pesca", "coleta", "culinaria"]
+const XP_NIVEL: Array[int] = [0, 15, 40, 80, 140, 220, 320, 450, 600, 800, 1000]   # limiar do nivel i
+const FLOR_REBROTA_DIAS: int = 3
+const PESCA_CUSTO: int = 2
+## pesos por estacao: carpa, truta, bagre
+const PESCA_PESOS := [[50, 20, 30], [40, 10, 50], [40, 40, 20], [30, 70, 0]]
+const FELICIDADE_MAX: int = 10
+const DIAS_CHOCAR: int = 4
+const DIAS_PINTO: int = 5
