@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Catalogo da estrada (placa): compra paga na hora, entrega na manha seguinte. Lista dinamica (`sim.catalogo()`): itens fixos + proximo degrau das melhorias.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
+const ItensUi = preload("res://scripts/ui/itens_ui.gd")
+const Art = preload("res://scripts/art.gd")
 signal fechado
 var sim: Object
 var fonte: Font
@@ -10,7 +12,10 @@ var ouro: Label
 var botoes: Array = []
 var painel: NinePatchRect
 var entradas: Array = []
-const LARG: float = 300.0
+var pagina: int = 0
+const POR_PAG: int = 8                       # 8 linhas por pagina: o painel cabe nos 270 px de altura
+const LARG: float = 340.0
+const SIGLAS_EXTRA := {"galinha": "Gal", "ampliacao": "Amp", "mel_vara": "Var", "mel_casa": "Cas", "mel_vigor": "Vig", "mel_lagoa": "Lag", "mel_cozinha": "Coz"}
 
 func abrir(s: Object, f: Font) -> void:
 	sim = s
@@ -18,6 +23,7 @@ func abrir(s: Object, f: Font) -> void:
 	layer = 20
 	Estilo.fundo(self, 0.45)
 	_monta("Entrega na manhã seguinte.")
+	Estilo.entrada(painel)
 
 ## (Re)constroi o painel: depois de uma compra a melhoria some da lista ate chegar.
 func _monta(msg: String) -> void:
@@ -26,23 +32,54 @@ func _monta(msg: String) -> void:
 		painel.queue_free()
 	botoes.clear()
 	entradas = sim.catalogo()
+	var paginas: int = maxi(1, ceili(float(entradas.size()) / POR_PAG))
+	pagina = clampi(pagina, 0, paginas - 1)
+	var todas: Array = entradas
+	entradas = todas.slice(pagina * POR_PAG, (pagina + 1) * POR_PAG)
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var alt: float = 48.0 + 21.0 * entradas.size() + 26.0
+	var alt: float = 48.0 + 23.0 * entradas.size() + 26.0
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Catálogo da estrada")
 	ouro = Estilo.rotulo(painel, fonte, Vector2(LARG - 84, 10), "", Color(1, 0.86, 0.45))
 	var y: float = 26.0
 	for e in entradas:
 		var id: String = String(e.id)
-		var b: Button = Estilo.botao(painel, fonte, Vector2(12, y), Vector2(LARG - 24, 19), "%s - %d" % [e.rotulo, e.preco], func() -> void: _comprar(id))
+		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y - 1), Vector2(21, 21), "tile_" + id, func() -> void: pass)
+		tile.disabled = true
+		tile.mostrar(_dados_tile(e))
+		var b: Button = Estilo.botao(painel, fonte, Vector2(36, y), Vector2(LARG - 48, 19), String(e.rotulo), func() -> void: _comprar(id))
 		b.name = "item_" + id
+		var preco: Label = Estilo.rotulo(b, fonte, Vector2(LARG - 48 - 46, 4), "%d" % int(e.preco), Color(1, 0.86, 0.45))
+		preco.name = "preco"
+		preco.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		preco.size = Vector2(40, 10)
 		botoes.append(b)
-		y += 21.0
+		y += 23.0
 	status = Estilo.rotulo(painel, fonte, Vector2(14, y + 4), msg)
-	status.size = Vector2(LARG - 100, 20)
+	status.size = Vector2(LARG - 230 if paginas > 1 else LARG - 100, 20)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Estilo.botao(painel, fonte, Vector2(LARG - 56, alt - 24), Vector2(44, 16), "Fechar", fechar_menu, false).name = "fechar"
+	if paginas > 1:
+		var ant: Button = Estilo.botao(painel, fonte, Vector2(LARG - 216, alt - 24), Vector2(50, 16), "Anterior", func() -> void: _pag(-1), false)
+		ant.name = "anterior"
+		ant.disabled = pagina == 0
+		Estilo.rotulo(painel, fonte, Vector2(LARG - 160, alt - 21), "%d/%d" % [pagina + 1, paginas])
+		var seg: Button = Estilo.botao(painel, fonte, Vector2(LARG - 130, alt - 24), Vector2(60, 16), "Próxima", func() -> void: _pag(1), false)
+		seg.name = "seguinte"
+		seg.disabled = pagina + 1 >= paginas
 	_atualiza()
+
+func _pag(d: int) -> void:
+	pagina += d
+	_monta("")
+
+func _dados_tile(e: Dictionary) -> Dictionary:
+	var id: String = String(e.id)
+	if Defs.ITENS.has(id):
+		return ItensUi.dados_slot(id, -1)
+	if e.has("melhoria") and Art.existe("ui/icone_" + String(e.melhoria)):
+		return {"icone": Art.tex("ui/icone_" + String(e.melhoria))}
+	return {"sigla": String(SIGLAS_EXTRA.get(id, id.substr(0, 3))), "cor": ItensUi.CORES_TIPO["insumo"] if id.begins_with("mel_") or id == "ampliacao" else ItensUi.CORES_TIPO["animal"]}
 
 func _comprar(id: String) -> void:
 	var r: Dictionary = sim.comprar(id)
@@ -59,7 +96,8 @@ func _atualiza() -> void:
 		var trava: bool = e.has("melhoria") and String(e.pericia) != "" and sim.nivel(String(e.pericia)) < int(e.nivel)
 		botoes[i].disabled = sim.gold < int(e.preco) or trava
 		if trava:
-			botoes[i].text = "%s - %d (exige %s %d)" % [e.rotulo, e.preco, String(e.pericia), int(e.nivel)]
+			botoes[i].text = "%s (exige %s %d)" % [e.rotulo, String(e.pericia), int(e.nivel)]
+			(botoes[i].get_node("preco") as Label).visible = false
 
 func fechar_menu() -> void:
 	fechado.emit()

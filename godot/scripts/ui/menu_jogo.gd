@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Menu do jogo (pausa): Mochila (comer), Pericias, Amigos e Opcoes (volume, salvar). Todas as acoes passam pela FarmSim; esta tela so mostra e despacha.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
+const ItensUi = preload("res://scripts/ui/itens_ui.gd")
+const Art = preload("res://scripts/art.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 signal fechado
@@ -13,7 +15,9 @@ var fonte: Font
 var cfg: Dictionary = {}
 var aba: String = "mochila"
 var mochila_pagina: int = 0
-const MOCHILA_POR_PAG: int = 5
+const MOCHILA_COLS: int = 12
+const MOCHILA_CAP: int = 36                  # 12 x 3 slots por pagina
+var sel_item: String = ""
 var corpo: Control
 var status: Label
 const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
@@ -43,6 +47,7 @@ func abrir(s: Object, f: Font, config: Dictionary) -> void:
 	np.add_child(corpo)
 	status = Estilo.rotulo(np, fonte, Vector2(14, ALT - 20), "")
 	_ir("mochila")
+	Estilo.entrada(np)
 
 func _limpa() -> void:
 	for c in corpo.get_children():
@@ -60,43 +65,101 @@ func _ir(id: String) -> void:
 		"amigos": _amigos()
 		"opcoes": _opcoes()
 
+## Mochila: barra de ferramentas (a mesma do HUD) + grade 12x3 de slots + painel de informacao do item selecionado (Stardew melhorado).
 func _mochila() -> void:
-	var y: float = 0.0
-	Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
-	y += 12.0
-	Estilo.rotulo(corpo, fonte, Vector2(0, y), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
-	y += 14.0
-	var itens: Array = []
-	for k in sim.inv.keys():
-		if int(sim.inv[k]) > 0 and Defs.ITENS.has(k):
-			itens.append(k)
-	var paginas: int = maxi(1, ceili(float(itens.size()) / MOCHILA_POR_PAG))
+	# --- barra de ferramentas integrada: tocar equipa (igual ao HUD)
+	for i in range(Defs.TOOLS.size()):
+		var idx: int = i
+		var t: Button = Estilo.slot(corpo, fonte, Vector2(i * 26, 0), Vector2(24, 24), "ferr_" + Defs.TOOLS[i], func() -> void: _equipar(idx))
+		t.mostrar(_dados_ferramenta(i))
+	Estilo.rotulo(corpo, fonte, Vector2(112, 0), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
+	Estilo.rotulo(corpo, fonte, Vector2(112, 12), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
+	# --- grade de itens
+	var itens: Array = ItensUi.ids_ordenados(sim.inv)
+	var paginas: int = maxi(1, ceili(float(itens.size()) / MOCHILA_CAP))
 	mochila_pagina = clampi(mochila_pagina, 0, paginas - 1)
-	for i in range(mochila_pagina * MOCHILA_POR_PAG, mini(itens.size(), (mochila_pagina + 1) * MOCHILA_POR_PAG)):
-		var k: String = String(itens[i])
-		var it: Dictionary = Defs.ITENS[k]
-		var venda: String = "  venda %d" % int(it.venda) if int(it.get("venda", 0)) > 0 else ""
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 4), "%s x%d%s" % [it.nome, int(sim.inv[k]), venda])
-		var e: int = sim.energia_do_item(k)
-		if e > 0:
-			var item: String = k
-			var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 78, y), Vector2(78, 16), "Comer +%d" % e, func() -> void: _comer(item), false)
-			b.disabled = sim.energy >= sim.energia_max()
-			b.name = "comer_" + k
-		y += 18.0
-	if itens.is_empty():
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 4), "A mochila está vazia.")
+	if not itens.has(sel_item):
+		sel_item = String(itens[mochila_pagina * MOCHILA_CAP]) if not itens.is_empty() else ""
+	for n in range(MOCHILA_CAP):
+		var gi: int = mochila_pagina * MOCHILA_CAP + n
+		var pos: Vector2 = Vector2((n % MOCHILA_COLS) * 26, 30 + (n / MOCHILA_COLS) * 26)
+		if gi < itens.size():
+			var id: String = String(itens[gi])
+			var sl: Button = Estilo.slot(corpo, fonte, pos, Vector2(24, 24), "slot_" + id, func() -> void: _selecionar(id))
+			sl.mostrar(ItensUi.dados_slot(id, int(sim.inv[id]), id == sel_item))
+			sl.tooltip_text = String(Defs.ITENS[id].nome)
+		else:
+			var vz: Button = Estilo.slot(corpo, fonte, pos, Vector2(24, 24), "vazio_%d" % n, func() -> void: pass)
+			vz.mostrar({"vazio": true})
+			vz.disabled = true
 	if paginas > 1:
-		var prev: Button = Estilo.botao(corpo, fonte, Vector2(0, 132), Vector2(70, 18), "Anterior", func() -> void: _mudar_mochila(-1), false)
+		var prev: Button = Estilo.botao(corpo, fonte, Vector2(230, 0), Vector2(46, 16), "Anterior", func() -> void: _mudar_mochila(-1), false)
 		prev.name = "mochila_anterior"
 		prev.disabled = mochila_pagina == 0
-		Estilo.rotulo(corpo, fonte, Vector2(123, 136), "%d / %d" % [mochila_pagina + 1, paginas])
-		var next: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 70, 132), Vector2(70, 18), "Próxima", func() -> void: _mudar_mochila(1), false)
+		var next: Button = Estilo.botao(corpo, fonte, Vector2(278, 0), Vector2(46, 16), "Próxima", func() -> void: _mudar_mochila(1), false)
 		next.name = "mochila_seguinte"
 		next.disabled = mochila_pagina + 1 >= paginas
+	_info_item()
+
+func _dados_ferramenta(i: int) -> Dictionary:
+	var d: Dictionary = {"sel": i == sim.tool_idx, "icone": Art.tex("ui/icone_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
+	if Defs.TOOLS[i] == "sementes":
+		d["qtd"] = int(sim.inv.get("semente_" + sim.semente_sel, 0))
+	return d
+
+func _equipar(i: int) -> void:
+	sim.tool_idx = i
+	_ir("mochila")
+	status.text = {"enxada": "Enxada: ara a terra.", "regador": "Regador: rega os canteiros.", "sementes": "Sementes: planta no solo arado.", "mao": "Mão: colhe, coleta e interage."}.get(Defs.TOOLS[i], "")
+
+func _selecionar(id: String) -> void:
+	sel_item = id
+	_ir("mochila")
+
+## Painel de informacao: icone/sigla grande, nome, categoria, valores e o botao de comer do item SELECIONADO.
+func _info_item() -> void:
+	var y0: float = 112.0
+	var caixa: NinePatchRect = NinePatchRect.new()
+	caixa.texture = Art.tex("ui/painel")
+	for lado in ["left", "right", "top", "bottom"]:
+		caixa.set("patch_margin_" + lado, 11)
+	caixa.position = Vector2(0, y0)
+	caixa.size = Vector2(corpo.size.x, 66)
+	caixa.modulate = Color(0.8, 0.72, 0.62)
+	caixa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	corpo.add_child(caixa)
+	if sel_item == "":
+		Estilo.rotulo(corpo, fonte, Vector2(10, y0 + 8), "A mochila está vazia.")
+		Estilo.rotulo(corpo, fonte, Vector2(10, y0 + 22), "Colha, pesque ou compre para encher.", Color(0.8, 0.74, 0.6))
+		return
+	var it: Dictionary = Defs.ITENS[sel_item]
+	var grande: Button = Estilo.slot(corpo, fonte, Vector2(8, y0 + 8), Vector2(40, 40), "info_icone", func() -> void: pass)
+	grande.disabled = true
+	var ic: Texture2D = ItensUi.icone(sel_item)
+	grande.mostrar({"icone": ic, "sigla": "" if ic != null else ItensUi.sigla(sel_item), "cor": Color(0, 0, 0, 0) if ic != null else ItensUi.cor(sel_item), "sel": false})
+	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 6), "%s  x%d" % [it.nome, int(sim.inv[sel_item])], Color(1, 0.86, 0.45))
+	var linha: Array = [String(ItensUi.NOMES_TIPO.get(it.tipo, ""))]
+	if int(it.get("venda", 0)) > 0:
+		linha.append("vale %d" % int(it.venda))
+	var e: int = sim.energia_do_item(sel_item)
+	if e > 0:
+		linha.append("energia +%d" % e)
+	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 18), "  ·  ".join(linha), Color(0.9, 0.84, 0.7))
+	var d: Label = Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 30), ItensUi.descricao(sel_item), Color(0.8, 0.74, 0.6))
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.custom_minimum_size = Vector2(corpo.size.x - 56 - 80, 0)
+	d.size = Vector2(corpo.size.x - 56 - 80, 24)
+	d.max_lines_visible = 3
+	if e > 0:
+		var item: String = sel_item
+		var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 74, y0 + 40), Vector2(66, 20), "Comer +%d" % e, func() -> void: _comer(item), false)
+		b.disabled = sim.energy >= sim.energia_max()
+		b.name = "comer_" + item
 
 func _mudar_mochila(delta: int) -> void:
 	mochila_pagina += delta
+	sel_item = ""
 	_ir("mochila")
 
 func _comer(item: String) -> void:

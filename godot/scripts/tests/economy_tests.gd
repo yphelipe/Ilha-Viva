@@ -91,13 +91,13 @@ func rodar() -> void:
 	root.add_child(m)
 	m.abrir(full, ThemeDB.fallback_font, {})
 	await process_frame
-	check(m.find_child("mochila_seguinte", true, false) != null, "mochila cheia possui paginas")
-	toque(m, "mochila_seguinte")
-	check(m.mochila_pagina == 1, "segunda pagina")
-	toque(m, "mochila_seguinte")
-	check(m.mochila_pagina == 2 and m.find_child("comer_salada", true, false) != null, "ultima categoria visivel")
+	check(m.find_child("mochila_seguinte", true, false) == null, "mochila 12x3 comporta o catalogo inteiro sem paginas")
+	check(m.find_child("slot_salada", true, false) != null and m.find_child("slot_adubo", true, false) != null, "todas as categorias visiveis na grade")
+	toque(m, "slot_salada")
+	await process_frame
+	check(m.sel_item == "salada" and m.find_child("comer_salada", true, false) != null, "selecionar mostra o botao de comer")
 	toque(m, "comer_salada")
-	check(full.inv.salada == 1 and m.mochila_pagina == 2, "comer na ultima pagina preserva contexto")
+	check(full.inv.salada == 1 and m.sel_item == "salada", "comer preserva a selecao")
 	m.queue_free()
 	await process_frame
 	print("ECONOMIA_TESTES checks=", checks, " falhas=", falhas)

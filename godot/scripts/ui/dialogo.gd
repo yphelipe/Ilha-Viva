@@ -4,6 +4,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Art = preload("res://scripts/art.gd")
+const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 signal fechado
 var sim: Object
 var fonte: Font
@@ -39,12 +40,16 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 		ret.position = Vector2(11, 14)
 		ret.name = "retrato"
 		caixa.add_child(ret)
+	_base_y = caixa.position.y
+	caixa.mouse_filter = Control.MOUSE_FILTER_STOP
+	caixa.gui_input.connect(_pular)
 	nome = Estilo.rotulo(caixa, fonte, Vector2(14 + dx, 8), "", Color(1, 0.86, 0.45))
 	texto = Estilo.rotulo(caixa, fonte, Vector2(14 + dx, 22), "")
 	texto.size = Vector2(larg - 28 - dx, 30)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	opcoes = Control.new()
 	opcoes.position = Vector2(12 + dx, ALT - 26)
+	Estilo.entrada(caixa)
 	caixa.add_child(opcoes)
 	var r: Dictionary = sim.conversar_com(id)
 	nome.text = "%s  (%s)" % [r.nome, _tier_txt(r.tier)]
@@ -59,8 +64,34 @@ func _limpa() -> void:
 		opcoes.remove_child(c)          # sai da arvore na hora: nomes dos novos botoes nao colidem com os antigos
 		c.queue_free()
 
+var _tw: Tween
+var _base_y: float = 0.0
+## Cresce a caixa para cima (ancora embaixo) e posiciona as opcoes; _menu_principal volta ao tamanho normal.
+func _altura(alt: float, y_opcoes: float) -> void:
+	caixa.size.y = alt
+	caixa.position.y = _base_y + ALT - alt
+	opcoes.position.y = y_opcoes
+
+
+## Maquina de escrever: ~80 caracteres/s (no maximo 1,2 s); tocar na caixa mostra o texto inteiro.
+func _digita() -> void:
+	if _tw != null and _tw.is_valid():
+		_tw.kill()
+	texto.visible_ratio = 0.0
+	var dur: float = clampf(texto.text.length() * 0.012, 0.15, 1.2)
+	_tw = texto.create_tween()
+	_tw.tween_property(texto, "visible_ratio", 1.0, dur)
+
+func _pular(ev: InputEvent) -> void:
+	if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed:
+		if _tw != null and _tw.is_valid():
+			_tw.kill()
+		texto.visible_ratio = 1.0
+
 func _menu_principal() -> void:
+	_digita()
 	_limpa()
+	_altura(ALT, ALT - 26.0)
 	Estilo.botao(opcoes, fonte, Vector2(0, 0), Vector2(80, 18), "Presentear", _menu_presentes, false).name = "presentear"
 	Estilo.botao(opcoes, fonte, Vector2(86, 0), Vector2(80, 18), "Despedir", fechar_menu, false).name = "despedir"
 	if id == "teo":
@@ -75,6 +106,7 @@ func _pedido() -> void:
 	var p: Dictionary = sim.pedido_ativo()
 	if p.is_empty():
 		texto.text = "Teo: Por enquanto não preciso de nada. Passe por aqui na semana que vem."
+		_digita()
 		return
 	var nome_item: String = String(Defs.ITENS[String(p.item)].nome).to_lower()
 	if int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
@@ -86,23 +118,27 @@ func _pedido() -> void:
 		_menu_principal()
 		return
 	texto.text = "Teo: Preciso de %d %s até o dia %d. Pago %d de ouro. (você tem %d)" % [int(p.qtd), nome_item, int(p.prazo), sim.recompensa_pedido(p), int(sim.inv.get(String(p.item), 0))]
+	_digita()
 
+## Presentes: grade de slots (12 por linha) com os itens da mochila que servem de presente; tocar entrega. O nome vem na dica (mouse) e na fala depois de dar.
 func _menu_presentes() -> void:
 	_limpa()
-	var x: float = 0.0
 	var n: int = 0
-	for k in sim.inv.keys():
-		if int(sim.inv[k]) <= 0 or not Defs.ITENS.has(k) or String(Defs.ITENS[k].tipo) in ["semente", "racao"]:
+	for k in ItensUi.ids_ordenados(sim.inv):
+		if String(Defs.ITENS[k].tipo) in ["semente", "racao"]:
 			continue
 		var item: String = k
-		Estilo.botao(opcoes, fonte, Vector2(x, 0), Vector2(62, 18), "%s x%d" % [String(Defs.ITENS[k].nome).substr(0, 7), int(sim.inv[k])], func() -> void: _dar(item), false).name = "dar_" + k
-		x += 64.0
+		var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % 12) * 26, (n / 12) * 26), Vector2(24, 24), "dar_" + k, func() -> void: _dar(item))
+		sl.mostrar(ItensUi.dados_slot(k, int(sim.inv[k])))
+		sl.tooltip_text = String(Defs.ITENS[k].nome)
 		n += 1
-		if n >= 5:
+		if n >= 24:
 			break
-	if n == 0:
-		texto.text = "Você não tem nada para dar."
-	Estilo.botao(opcoes, fonte, Vector2(x if n < 5 else 0.0, 0 if n < 5 else 20), Vector2(40, 18), "Voltar", _menu_principal, false).name = "voltar"
+	texto.text = "Toque num item para presentear." if n > 0 else "Você não tem nada para dar."
+	_digita()
+	var linhas: int = 2 if n > 12 else 1
+	_altura(ALT + 26.0 * (linhas - 1) + (0.0 if n > 0 else -20.0), 40.0)
+	Estilo.botao(opcoes, fonte, Vector2(0, 26 * linhas + 2 if n > 0 else 0), Vector2(46, 16), "Voltar", _menu_principal, false).name = "voltar"
 
 func _dar(item: String) -> void:
 	var r: Dictionary = sim.presentear(id, item)

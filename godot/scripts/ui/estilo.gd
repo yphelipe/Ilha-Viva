@@ -68,3 +68,76 @@ static func botao(pai: Node, fonte: Font, pos: Vector2, tam: Vector2, t: String,
 			acionar.call())
 	pai.add_child(b)
 	return b
+
+## Slot de inventario (Stardew melhorado): caixa 9 fatias do painel PixelLab + etiqueta de categoria + icone/sigla + quantidade; selecionado = moldura dourada.
+## `p`: sel, vazio, desab, hover, icone (Texture2D), sigla, cor (tile da categoria), qtd (<0 oculta), tecla ("1".."4"), rotulo_baixo.
+static func desenha_slot(ci: CanvasItem, fonte: Font, r: Rect2, p: Dictionary) -> void:
+	var tx: Texture2D = Art.tex("ui/painel")
+	var sel: bool = bool(p.get("sel", false))
+	var tom: Color = Color(1.0, 0.95, 0.7) if sel else (Color(0.62, 0.55, 0.5) if bool(p.get("vazio", false)) else Color(0.78, 0.7, 0.62))
+	if bool(p.get("hover", false)) and not sel:
+		tom = tom.lightened(0.18)
+	if bool(p.get("desab", false)):
+		tom = tom.darkened(0.3)
+	if tx != null:
+		var sb: StyleBoxTexture = StyleBoxTexture.new()
+		sb.texture = tx
+		for lado in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+			sb.set_texture_margin(lado, 8.0)
+		sb.modulate_color = tom
+		ci.draw_style_box(sb, r)
+	var cor: Color = p.get("cor", Color(0, 0, 0, 0))
+	if cor.a > 0.0:
+		ci.draw_rect(Rect2(r.position + Vector2(4, 4), r.size - Vector2(8, 8)), cor)
+	var ic: Texture2D = p.get("icone", null)
+	if ic != null:
+		ci.draw_texture(ic, r.position + ((r.size - ic.get_size()) * 0.5).round())
+	var sg: String = String(p.get("sigla", ""))
+	if sg != "" and fonte != null:
+		var y: float = r.position.y + r.size.y * 0.5 + 3.0
+		ci.draw_string_outline(fonte, Vector2(r.position.x, y), sg, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 8, 2, Color(0.18, 0.1, 0.06))
+		ci.draw_string(fonte, Vector2(r.position.x, y), sg, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 8, Color(0.99, 0.95, 0.8))
+	var q: int = int(p.get("qtd", -1))
+	if q > 1 and fonte != null:
+		var t: String = str(q)
+		var pos: Vector2 = Vector2(r.position.x, r.position.y + r.size.y - 3.0)
+		ci.draw_string_outline(fonte, pos, t, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 3.0, 8, 2, Color(0.18, 0.1, 0.06))
+		ci.draw_string(fonte, pos, t, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 3.0, 8, Color(1, 1, 1))
+	var tecla: String = String(p.get("tecla", ""))
+	if tecla != "" and fonte != null:
+		var pt: Vector2 = Vector2(r.position.x + 3.0, r.position.y + 9.0)
+		ci.draw_string_outline(fonte, pt, tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0.18, 0.1, 0.06))
+		ci.draw_string(fonte, pt, tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.86, 0.45))
+	if sel:
+		ci.draw_rect(Rect2(r.position + Vector2(1, 1), r.size - Vector2(2, 2)), Color(1.0, 0.82, 0.25), false, 2.0)
+
+## Slot clicavel (Button: `disabled`, `pressed` e toque funcionam como nos demais botoes da UI).
+static func slot(pai: Node, fonte: Font, pos: Vector2, tam: Vector2, nome: String, ao_pressionar: Callable) -> Button:
+	var b: Button = preload("res://scripts/ui/slot.gd").new()
+	b.position = pos
+	b.size = tam
+	b.name = nome
+	b.fonte = fonte
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var acionar: Callable = func() -> void:
+		if som_clique.is_valid():
+			som_clique.call()
+		ao_pressionar.call()
+	b.pressed.connect(acionar)
+	b.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventScreenTouch and ev.pressed and not ev.canceled and not b.disabled:
+			b.accept_event()
+			acionar.call())
+	pai.add_child(b)
+	return b
+
+## Entrada suave de tela: so transparencia e 6 px de deslocamento (nao bloqueia clique nem altera a geometria relativa).
+static func entrada(no: Control) -> void:
+	if not no.is_inside_tree():
+		return
+	var y0: float = no.position.y
+	no.modulate.a = 0.0
+	no.position.y = y0 + 6.0
+	var tw: Tween = no.create_tween().set_parallel(true)
+	tw.tween_property(no, "modulate:a", 1.0, 0.12)
+	tw.tween_property(no, "position:y", y0, 0.12)

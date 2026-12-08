@@ -2,6 +2,7 @@ extends CanvasLayer
 ## HUD mínimo com acabamento: relógio/ouro (topo esquerdo), barra de ferramentas (embaixo), energia, rótulo de contexto e avisos flutuantes.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
+const Estilo = preload("res://scripts/ui/estilo.gd")
 var sim: Object
 var raiz: Control
 var rotulo_ctx: Label
@@ -92,6 +93,9 @@ func _caixa(r: Rect2, tom: Color = Color(1, 1, 1)) -> void:
 	sb.modulate_color = tom
 	barra.draw_style_box(sb, r)
 
+const NOMES_TOOL := {"enxada": "Enxada", "regador": "Regador", "sementes": "Sementes", "mao": "Mão"}
+
+## Barra de ferramentas integrada: slots do mesmo estilo da Mochila (caixa 9 fatias, selecao dourada que sobe, numero da tecla, quantidade das sementes) + nome da ferramenta em maos.
 func _desenha_barra() -> void:
 	var vp: Vector2 = raiz.size
 	for i in range(Defs.TOOLS.size()):
@@ -99,10 +103,19 @@ func _desenha_barra() -> void:
 		var sel: bool = i == sim.tool_idx
 		if sel:
 			r.position.y -= 3.0                                   # selecionado "sobe"
-		_caixa(r, Color(1.0, 0.95, 0.7) if sel else Color(0.78, 0.7, 0.62))
-		var ic: Texture2D = Art.tex("ui/icone_" + Defs.TOOLS[i])
-		if ic != null:
-			barra.draw_texture(ic, r.position + Vector2((SLOT - ic.get_width()) * 0.5, (SLOT - ic.get_height()) * 0.5).round())
+		var d: Dictionary = {"sel": sel, "icone": Art.tex("ui/icone_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
+		if Defs.TOOLS[i] == "sementes":
+			d["qtd"] = int(sim.inv.get("semente_" + sim.semente_sel, 0))
+		Estilo.desenha_slot(barra, fonte, r, d)
+	var nome: String = String(NOMES_TOOL.get(Defs.TOOLS[sim.tool_idx], ""))
+	if Defs.TOOLS[sim.tool_idx] == "sementes" and Defs.CROPS.has(sim.semente_sel):
+		nome = "Sementes: " + String(Defs.CROPS[sim.semente_sel].nome)
+	var rs: Rect2 = _rect_slot(sim.tool_idx, vp)
+	var centro: float = rs.position.x + SLOT * 0.5
+	var largura: float = fonte.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	var pos: Vector2 = Vector2(clampf(centro - largura * 0.5, 4.0, vp.x - largura - 4.0), rs.position.y - 9.0)
+	barra.draw_string_outline(fonte, pos, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0.18, 0.1, 0.06))
+	barra.draw_string(fonte, pos, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.99, 0.93, 0.75))
 	# energia: calha vertical (painel 9 fatias) + preenchimento
 	var rb: Rect2 = Rect2(vp.x - 18, vp.y - 66, 14, 58)
 	_caixa(rb, Color(0.8, 0.72, 0.62))

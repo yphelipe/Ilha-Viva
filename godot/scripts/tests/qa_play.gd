@@ -493,6 +493,10 @@ func mm03(sim: RefCounted) -> void:
 		sim.energy = 10
 		menu._ir("mochila")
 		await quadros(2)
+		var sl: Node = menu.find_child("slot_omelete", true, false)
+		ok(sl != null, "mochila: omelete aparece como slot da grade")
+		sl.emit_signal("pressed")
+		await quadros(2)
 		var cb: Node = menu.find_child("comer_omelete", true, false)
 		ok(cb != null and not cb.disabled, "botao comer omelete disponivel")
 		cb.emit_signal("pressed")

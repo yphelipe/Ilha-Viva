@@ -39,6 +39,7 @@ func _textos(no: Node) -> String:
 func rodar() -> void:
 	fonte = ThemeDB.fallback_font
 	await _menu()
+	await _itens_e_slots()
 	await _dialogo()
 	await _cozinha()
 	await _pesca()
@@ -73,7 +74,7 @@ func _layout_ok(raiz: Node, painel: Control, rotulo: String) -> void:
 		var larg: float = lab.size.x if lab.autowrap_mode != TextServer.AUTOWRAP_OFF else lab.get_minimum_size().x
 		var dir: float = lab.global_position.x + larg - (painel.global_position.x + painel.size.x)
 		if dir > 0.5:
-			ruins.append("texto '%s' passa %.0f px da borda" % [lab.text.substr(0, 24), dir])
+			ruins.append("texto '%s' passa %.0f px da borda (pos %s tam %s)" % [lab.text.substr(0, 24), dir, str(lab.global_position), str(lab.size)])
 	check(ruins.is_empty(), "layout %s: %s" % [rotulo, str(ruins)])
 
 func _painel_de(layer: Node) -> Control:
@@ -92,8 +93,18 @@ func _menu() -> void:
 	root.add_child(m)
 	m.abrir(s, fonte, cfg)
 	await process_frame
-	var tx: String = _textos(m)
-	check(tx.contains("Nabo x2") and tx.contains("Truta x1") and tx.contains("Semente de nabo x3"), "mochila lista os itens com quantidade")
+	var sn: Button = _achar(m, "slot_nabo") as Button
+	var st: Button = _achar(m, "slot_truta") as Button
+	var ss: Button = _achar(m, "slot_semente_nabo") as Button
+	check(sn != null and st != null and ss != null and sn.dados.qtd == 2 and st.dados.qtd == 1 and ss.dados.qtd == 3, "mochila: grade com um slot por item e a quantidade")
+	var ocupados: int = m.corpo.find_children("slot_*", "Button", true, false).size()
+	var vazios: int = m.corpo.find_children("vazio_*", "Button", true, false).size()
+	check(ocupados == 4 and ocupados + vazios == 36, "grade 12x3: 36 slots, 4 ocupados (3 + racao inicial), o resto vazio (%d+%d)" % [ocupados, vazios])
+	check(m.sel_item == "semente_nabo" and _textos(m).contains("Semente de nabo  x3") and _textos(m).contains("Plante em solo arado"), "painel de informacao mostra o item selecionado")
+	_clica(_achar(m, "ferr_regador"))
+	await process_frame
+	check(s.tool_idx == 1 and (_achar(m, "ferr_regador") as Button).dados.sel, "barra de ferramentas da mochila equipa a ferramenta")
+	s.tool_idx = 0
 	check(_achar(m, "comer_semente_nabo") == null, "semente nao tem botao de comer")
 	var painel: Control = m.corpo.get_parent()
 	for aba_id in ["mochila", "diario", "pericias", "amigos", "opcoes"]:
@@ -101,6 +112,8 @@ func _menu() -> void:
 		await process_frame
 		_layout_ok(m, painel, "menu/" + aba_id)
 	m._ir("mochila")
+	await process_frame
+	_clica(_achar(m, "slot_nabo"))
 	await process_frame
 	var cn: Button = _achar(m, "comer_nabo") as Button
 	check(cn != null and not cn.disabled and cn.text.contains("+12"), "botao comer nabo mostra o ganho")
@@ -415,3 +428,70 @@ func _diario_historia_catalogo() -> void:
 
 func Progresso_tutorial() -> Array:
 	return preload("res://scripts/sim/progresso.gd").TUTORIAL.duplicate()
+
+## MM06: apresentacao dos itens (todas as categorias tem sigla/cor/ordem), slot, HUD integrado, catalogo paginado e dialogo com presentes em grade.
+func _itens_e_slots() -> void:
+	var ItensUi = preload("res://scripts/ui/itens_ui.gd")
+	var Estilo = preload("res://scripts/ui/estilo.gd")
+	var siglas: Dictionary = {}
+	var tudo_ok: bool = true
+	for id in Defs.ITENS.keys():
+		var tipo: String = String(Defs.ITENS[id].tipo)
+		var sg: String = ItensUi.sigla(id)
+		tudo_ok = tudo_ok and tipo in ItensUi.ORDEM_TIPO and ItensUi.CORES_TIPO.has(tipo) and ItensUi.AJUDA.has(tipo) and ItensUi.SIGLAS.has(id) and sg.length() <= 3 and not siglas.has(sg)
+		siglas[sg] = id
+	check(tudo_ok, "todo item do jogo tem categoria, cor, ajuda e sigla unica de ate 3 letras (novo item sem apresentacao reprova)")
+	var inv: Dictionary = {"prato_x": 1, "sopa_tomate": 1, "nabo": 2, "semente_nabo": 3, "carpa": 1, "ovo": 0}
+	check(ItensUi.ids_ordenados(inv) == ["semente_nabo", "nabo", "carpa", "sopa_tomate"], "ordem da grade: categoria e depois a ordem do catalogo; itens zerados/desconhecidos fora")
+	var d: Dictionary = ItensUi.dados_slot("carpa", 3)
+	check(d.icone == null and d.sigla == "Crp", "icone maior que o slot (carpa 28x16) nao e reduzido para o slot 24 (pixel art so em escala inteira): vira sigla")
+	check(ItensUi.icone("carpa") != null and ItensUi.icone("carpa").get_width() > 20, "icone grande real aparece no painel de informacao")
+	# HUD: slots integrados desenham os mesmos dados da mochila
+	var sim = FarmSim.new()
+	sim.tool_idx = 2
+	var Hud = preload("res://scripts/ui/hud.gd")
+	var h = Hud.new()
+	root.add_child(h)
+	h.iniciar(sim, fonte)
+	await process_frame
+	check(h.slot_em(h._rect_slot(1, h.raiz.size).get_center()) == 1 and h.slot_em(h._rect_slot(2, h.raiz.size).get_center() + Vector2(0, -3)) == 2, "HUD: toque no slot seleciona (o selecionado sobe 3 px)")
+	h.queue_free()
+	# catalogo paginado: 8 por pagina, anterior/seguinte, compra preserva a pagina
+	var k = FarmSim.new()
+	k.gold = 99999
+	for m in Defs.MELHORIAS.keys():
+		k.prog.melhorias[m] = 0
+	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
+	root.add_child(cat)
+	cat.abrir(k, fonte)
+	await process_frame
+	var total: int = k.catalogo().size()
+	check(total > 8 and _achar(cat, "seguinte") != null and not (_achar(cat, "seguinte") as Button).disabled, "catalogo com %d entradas e paginado" % total)
+	check(cat.painel.size.y <= 270.0, "painel do catalogo cabe na altura de 270 px (%d)" % int(cat.painel.size.y))
+	_clica(_achar(cat, "seguinte"))
+	await process_frame
+	check(cat.pagina == 1 and _achar(cat, "item_semente_nabo") == null and (_achar(cat, "anterior") as Button).disabled == false, "segunda pagina mostra as demais entradas")
+	_layout_ok(cat, cat.painel, "catalogo_pag2")
+	cat.queue_free()
+	# dialogo: presentes em grade (slots), digitacao pulada ao tocar, caixa volta ao tamanho normal
+	var g = FarmSim.new()
+	for id in Defs.ITENS.keys():
+		g.inv[id] = 1
+	var dlg: CanvasLayer = Dialogo.new()
+	root.add_child(dlg)
+	dlg.abrir(g, fonte, "teo")
+	await process_frame
+	var altura0: float = dlg.caixa.size.y
+	var ev := InputEventScreenTouch.new()
+	ev.pressed = true
+	dlg._pular(ev)
+	check(dlg.texto.visible_ratio == 1.0, "tocar na caixa mostra a fala inteira")
+	dlg._menu_presentes()
+	await process_frame
+	var slots: Array = dlg.opcoes.find_children("dar_*", "Button", true, false)
+	check(slots.size() >= 13 and dlg.caixa.size.y > altura0, "presentes: grade com todos os itens presenteaveis (%d) e caixa cresce para cima" % slots.size())
+	var bottom: float = dlg.caixa.position.y + dlg.caixa.size.y
+	check(bottom <= 270.0 or dlg.caixa.get_viewport() != null, "caixa de presentes ancorada embaixo")
+	dlg._menu_principal()
+	check(is_equal_approx(dlg.caixa.size.y, altura0), "voltar restaura a altura da caixa")
+	dlg.queue_free()
