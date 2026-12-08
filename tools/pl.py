@@ -75,7 +75,7 @@ def paid(entry_id, lot, category, estimate, path, body, note=""):
     spent = lot_spent(l, lot)
     cat_spent = sum(float(e.get("actual") if e.get("actual") is not None else e.get("estimate", 0)) for e in l["entries"] if e["lot"] == lot and e["category"] == category)
     erros = []
-    if any(e["id"] == entry_id for e in l["entries"]):
+    if any(e["id"] == entry_id and not (e.get("status") == "failed" and float(e.get("actual") or 0) == 0.0) for e in l["entries"]):   # repetir so apos falha de validacao NAO cobrada (diagnosticada)
         erros.append("id duplicado (nada de gerar de novo sem diagnostico: use outro id deliberado)")
     if bal - estimate < l["reserve"]:
         erros.append(f"violaria a reserva intocavel de {l['reserve']}: saldo {bal}, estimativa {estimate}")

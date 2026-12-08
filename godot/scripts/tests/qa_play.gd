@@ -61,9 +61,22 @@ func rodar(m: Node) -> void:
 			sim.tool_idx = 1; sim.usar()
 	main.world.redesenhar()
 	await foto("02_campo")
-	sim.dormir(false)
-	main.world.redesenhar()
-	await foto("03_dia2")
+	await foto("02b_campo_regado")
+	# crescimento: 4 dias dormindo (regando todo dia) para ver os estagios
+	for d in range(3):
+		sim.dormir(false)
+		for c in sim.soil.keys():
+			if sim.soil[c].lavrado:
+				ir(Vector2i(c.x, c.y - 1)); sim.facing = "baixo"; sim.tool_idx = 1; sim.usar()
+		sim.loc = "fazenda"
+		main.world.redesenhar()
+		await foto("03_dia%d" % (sim.day))
+	ir(Vector2i(18, 8)); sim.facing = "cima"
+	main.world.camera.position = sim.pos
+	await foto("04_galinheiro")
+	sim.loc = "casa"; sim.pos = sim.pos.round()
+	ir(Vector2i(4, 5)); main.world.mostrar_local("casa")
+	await foto("05_interior")
 	var salvou: bool = sim.salvar("user://qa_save.json")
 	ok(salvou, "salvou")
 	var s2: RefCounted = FarmSim.new()

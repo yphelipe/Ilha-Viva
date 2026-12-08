@@ -10,11 +10,11 @@ def rect(ch, x0, y0, x1, y1):
 # canteiro 10x6 ao sul da casa
 rect("f", 6, 12, 15, 17)
 # caminho da porta da casa ate o canteiro e a estrada principal
-rect("p", 7, 8, 8, 11)
-rect("p", 6, 10, 16, 11)
-rect("p", 17, 9, 18, 11)        # ate a caixa de remessa/galinheiro
+rect("p", 7, 8, 8, 10)
+rect("p", 6, 9, 16, 10)          # linha 11 = faixa de grama (o solo lavrado nunca encosta no caminho: dual-grid sem fresta)
+rect("p", 17, 8, 18, 10)        # ate a porta do galinheiro
 rect("p", 3, 19, 37, 20)        # estrada principal leste-oeste
-rect("p", 7, 18, 8, 19)
+rect("p", 3, 18, 4, 19)
 # lagoa (elipse) a leste
 import math
 for y in range(H):
@@ -27,9 +27,9 @@ def obj(i, tipo, x, y, bloqueia, gatilhos=None):
 # casa 128x104: sprite ocupa x 4..11, base na linha 7. Bloqueia x4..11,y2..7 (relativo ao canto x=4,y=7) exceto a soleira (7,7)(8,7) que e porta
 bl = [[dx, dy] for dx in range(0, 8) for dy in range(-5, 1) if not (dy == 0 and dx in (3, 4))]
 obj("casa", "casa", 4, 7, bl, [{"dx": 3, "dy": 0, "tipo": "entrar_casa"}, {"dx": 4, "dy": 0, "tipo": "entrar_casa"}])
-# galinheiro (96x80 -> x 17..22, base linha 8): bloqueia o corpo; gatilho de coleta na porta
-bl = [[dx, dy] for dx in range(0, 6) for dy in range(-2, 1) if not (dy == 0 and dx == 3)]
-obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 3, "dy": 0, "tipo": "galinheiro"}])
+# galinheiro (75x50 px -> x 17..21, base linha 7): bloqueia o corpo; a porta esta na coluna 1 da arte
+bl = [[dx, dy] for dx in range(0, 5) for dy in range(-2, 1) if not (dy == 0 and dx == 1)]
+obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinheiro"}])
 # caixa de remessa (32x24)
 obj("caixa", "caixa", 12, 9, [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}])
 # borda de arvores (tronco 1 celula; a copa e so arte) em fileiras alternadas; estrada leste livre ate a placa
@@ -63,22 +63,37 @@ for k in range(7):
     s = spot(); obj(f"arbusto{k}", "arbusto", s[0], s[1], [[0, 0]])
 for k in range(5):
     s = spot(); obj(f"pedra{k}", "pedra", s[0], s[1], [[0, 0]])
-for k in range(16):
-    s = spot(); obj(f"flor{k}", "flor", s[0], s[1], [])
-for k in range(6):   # flores perto da casa
+def tufos(k, cx, cy):   # buquês pequenos: 2-3 flores vizinhas, 2 variantes de arte alternadas
+    n = 0
+    for j in range(rnd.randrange(2, 4)):
+        for _ in range(12):
+            x, y = cx + rnd.randrange(-1, 2), cy + rnd.randrange(-1, 2)
+            if 1 <= x < W - 1 and 1 <= y < H - 1 and livre(x, y) and rows[y][x] == "g" and not any(o["x"] == x and o["y"] == y for o in objects):
+                obj(f"flor{k}_{j}", "flor" if (j + k) % 2 == 0 else "flor2", x, y, []); n += 1; break
+for k in range(10):
+    s = spot(); tufos(k, s[0], s[1])
+for k in range(4):   # perto da casa e do caminho
     for _ in range(40):
         x, y = rnd.randrange(3, 22), rnd.randrange(8, 12)
         if livre(x, y) and rows[y][x] == "g":
-            obj(f"florc{k}", "flor", x, y, []); break
+            tufos(100 + k, x, y); break
 # placa da estrada
 obj("placa", "placa", 38, 18, [[0, 0]])
-# interior da casa: 14x10 (3 linhas de parede), cama, mesa, fogao, tapete; porta embaixo
-interior = {"w": 14, "h": 10,
-            "rows": ["#" * 14] * 3 + ["#" + "f" * 12 + "#"] * 7,
-            "objetos": [{"id": "cama", "tipo": "cama", "x": 1, "y": 3, "bloqueia": [[0, 0], [1, 0]]},
-                        {"id": "mesa", "tipo": "mesa", "x": 8, "y": 5, "bloqueia": [[0, 0], [1, 0]]},
-                        {"id": "fogao", "tipo": "fogao", "x": 10, "y": 3, "bloqueia": [[0, 0]]}],
-            "cama": [1, 3], "porta": [6, 9], "spawn": [6, 8]}
+# interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
+# parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
+# cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)
+def _bl(x0, y0, x1, y1):
+    return [[x, y] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
+_rows = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 7 + ["#" * 7 + "fff" + "#" * 6]
+interior = {"w": 16, "h": 12, "rows": _rows,
+            "objetos": [{"id": "cama", "tipo": "cama", "x": 0, "y": 0, "bloqueia": _bl(1, 4, 5, 5)},
+                        {"id": "balde", "tipo": "balde", "x": 0, "y": 0, "bloqueia": _bl(10, 4, 11, 4)},
+                        {"id": "fogao", "tipo": "fogao", "x": 0, "y": 0, "bloqueia": _bl(12, 4, 13, 5)},
+                        {"id": "mesa", "tipo": "mesa", "x": 0, "y": 0, "bloqueia": _bl(1, 6, 2, 9)},
+                        {"id": "bancos", "tipo": "bancos", "x": 0, "y": 0, "bloqueia": _bl(3, 7, 4, 9)},
+                        {"id": "caixa_pedra", "tipo": "caixa_pedra", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
+            "cama": _bl(1, 4, 5, 5), "cama_pe": [3, 6],
+            "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 9]}
 spawn = [7, 12]
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))

@@ -52,10 +52,10 @@ func _label(pai: Control, p: Vector2, t: String) -> Label:
 func _painel(p: Vector2, sz: Vector2) -> Control:
 	var np: NinePatchRect = NinePatchRect.new()
 	np.texture = Art.tex("ui/painel")
-	np.patch_margin_left = 6
-	np.patch_margin_right = 6
-	np.patch_margin_top = 6
-	np.patch_margin_bottom = 6
+	np.patch_margin_left = 11
+	np.patch_margin_right = 11
+	np.patch_margin_top = 11
+	np.patch_margin_bottom = 11
 	np.position = p
 	np.size = sz
 	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,28 +69,35 @@ func _rect_slot(i: int, vp: Vector2) -> Rect2:
 	var total: float = n * (SLOT + 2) - 2
 	return Rect2(Vector2((vp.x - total) * 0.5 + i * (SLOT + 2), vp.y - SLOT - 4), Vector2(SLOT, SLOT))
 
+## Caixa de 9 fatias com a arte do painel (PixelLab); `tom` clareia/escurece sem criar arte nova.
+func _caixa(r: Rect2, tom: Color = Color(1, 1, 1)) -> void:
+	var tx: Texture2D = Art.tex("ui/painel")
+	if tx == null:
+		return
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = tx
+	for lado in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+		sb.set_texture_margin(lado, 8.0)
+	sb.modulate_color = tom
+	barra.draw_style_box(sb, r)
+
 func _desenha_barra() -> void:
 	var vp: Vector2 = raiz.size
-	var tslot: Texture2D = Art.tex("ui/slot")
-	var tsel: Texture2D = Art.tex("ui/slot_sel")
 	for i in range(Defs.TOOLS.size()):
 		var r: Rect2 = _rect_slot(i, vp)
-		if tslot != null:
-			barra.draw_texture(tslot, r.position)
+		var sel: bool = i == sim.tool_idx
+		if sel:
+			r.position.y -= 3.0                                   # selecionado "sobe"
+		_caixa(r, Color(1.0, 0.95, 0.7) if sel else Color(0.78, 0.7, 0.62))
 		var ic: Texture2D = Art.tex("ui/icone_" + Defs.TOOLS[i])
 		if ic != null:
 			barra.draw_texture(ic, r.position + Vector2((SLOT - ic.get_width()) * 0.5, (SLOT - ic.get_height()) * 0.5).round())
-		if i == sim.tool_idx and tsel != null:
-			barra.draw_texture(tsel, r.position)
-	# energia (vertical, direita) e água
-	var ex: float = vp.x - 14
-	var ey: float = vp.y - 56
-	var tb: Texture2D = Art.tex("ui/barra_energia")
-	if tb != null:
-		barra.draw_texture(tb, Vector2(ex, ey))
-		var f: float = float(sim.energy) / float(Defs.ENERGY_MAX)
-		var altura: int = int(round((tb.get_height() - 4) * f))
-		barra.draw_rect(Rect2(ex + 3, ey + tb.get_height() - 2 - altura, tb.get_width() - 6, altura), Color(0.45, 0.78, 0.3) if f > 0.35 else Color(0.85, 0.35, 0.2))
+	# energia: calha vertical (painel 9 fatias) + preenchimento
+	var rb: Rect2 = Rect2(vp.x - 18, vp.y - 66, 14, 58)
+	_caixa(rb, Color(0.8, 0.72, 0.62))
+	var f: float = float(sim.energy) / float(Defs.ENERGY_MAX)
+	var altura: int = int(round((rb.size.y - 12) * f))
+	barra.draw_rect(Rect2(rb.position.x + 4, rb.position.y + rb.size.y - 6 - altura, rb.size.x - 8, altura), Color(0.45, 0.78, 0.3) if f > 0.35 else Color(0.85, 0.35, 0.2))
 
 func slot_em(p: Vector2) -> int:
 	var vp: Vector2 = raiz.size

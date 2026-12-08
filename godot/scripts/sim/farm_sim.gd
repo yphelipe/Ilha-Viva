@@ -87,7 +87,7 @@ func _gatilhos_de_passo() -> void:
 			facing = "cima"
 			log.append("entrou_casa")
 	else:
-		if c == Vector2i(int(lay.interior.porta[0]), int(lay.interior.porta[1])) or c.y >= int(lay.interior.h) - 1:
+		if lay.sala_saida(c):
 			loc = "fazenda"
 			pos = _centro(Vector2i(7, 9))
 			facing = "baixo"
@@ -108,8 +108,7 @@ func hora_texto() -> String:
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
 	if loc == "casa":
-		var cama: Array = lay.interior.cama
-		if c == Vector2i(int(cama[0]), int(cama[1])) or c == Vector2i(int(cama[0]) + 1, int(cama[1])):
+		if lay.sala_cama(c):
 			return {"tipo": "dormir", "rotulo": "Dormir", "ok": true}
 		return {"tipo": "nada", "rotulo": "", "ok": false}
 	var g: Dictionary = lay.gatilho(c)
@@ -219,8 +218,7 @@ func dormir(tarde: bool) -> void:
 	dormiu_tarde = tarde
 	if loc == "casa" or tarde:
 		loc = "casa"
-		var cama: Array = lay.interior.cama
-		pos = _centro(Vector2i(int(cama[0]) + 2, int(cama[1]) + 1))
+		pos = _centro(Vector2i(int(lay.interior.cama_pe[0]), int(lay.interior.cama_pe[1])))
 		facing = "baixo"
 	log.append("dormiu_tarde" if tarde else "dormiu")
 

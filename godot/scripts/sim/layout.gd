@@ -70,3 +70,15 @@ func sala_bloqueada(c: Vector2i) -> bool:
 			if Vector2i(int(o.x) + int(b[0]), int(o.y) + int(b[1])) == c:
 				return true
 	return false
+
+func sala_saida(c: Vector2i) -> bool:
+	for q in interior.saida:
+		if Vector2i(int(q[0]), int(q[1])) == c:
+			return true
+	return false
+
+func sala_cama(c: Vector2i) -> bool:
+	for q in interior.cama:
+		if Vector2i(int(q[0]), int(q[1])) == c:
+			return true
+	return false

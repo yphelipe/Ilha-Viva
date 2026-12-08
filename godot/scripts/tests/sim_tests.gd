@@ -87,9 +87,9 @@ func _init() -> void:
 	check(not s.usar().ok, "encher com regador cheio: falha")
 	# ---------- ovos
 	s.ovos_prontos = 2
-	s.pos = FarmSim._centro(Vector2i(20, 8)); s.facing = "cima"
+	s.pos = FarmSim._centro(Vector2i(18, 8)); s.facing = "cima"
 	check(s.lay.gatilho(s.alvo()).get("tipo", "") == "galinheiro", "gatilho do galinheiro conhecido")
-	s.pos = FarmSim._centro(Vector2i(20, 8)); s.facing = "cima"          # alvo (20,7) = porta do galinheiro (17+3, base 7)
+	s.pos = FarmSim._centro(Vector2i(18, 8)); s.facing = "cima"          # alvo (18,7) = porta do galinheiro (17+1, base 7)
 	check(s.contexto().tipo == "ovos" and s.usar().ok and s.inv.ovo == 2 and s.ovos_prontos == 0, "pegar ovos")
 	check(not s.usar().ok, "pegar ovos sem ovos: falha")
 	# ---------- movimento e colisão
@@ -135,7 +135,7 @@ func _init() -> void:
 	# ---------- dormir na cama
 	var b = FarmSim.new()
 	b.loc = "casa"
-	b.pos = FarmSim._centro(Vector2i(1, 4)); b.facing = "cima"       # alvo = (1,3) = cama
+	b.pos = FarmSim._centro(Vector2i(3, 6)); b.facing = "cima"       # alvo = (3,5) = cama
 	check(b.contexto().tipo == "dormir", "contexto: dormir na cama")
 	var dia0: int = b.day
 	check(b.usar().ok and b.day == dia0 + 1 and b.energy == 100 and b.minute == float(Defs.DAY_START_MIN), "dormir avanca o dia e restaura energia")

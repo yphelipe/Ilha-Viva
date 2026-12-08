@@ -21,12 +21,13 @@ var animais: Array = []
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
 const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/galinheiro_a", "ancora": "canto"},
+	"galinheiro": {"arte": "sprites/galinheiro_b", "ancora": "canto"},
 	"caixa": {"arte": "sprites/caixa_a", "ancora": "canto"},
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
-	"arbusto": {"arte": "sprites/arbusto_a", "ancora": "pe"},
-	"pedra": {"arte": "sprites/pedra_a", "ancora": "pe"},
-	"flor": {"arte": "sprites/flor_a", "ancora": "pe"},
+	"arbusto": {"arte": "sprites/arbusto_c", "ancora": "pe"},
+	"pedra": {"arte": "sprites/pedra_c", "ancora": "pe"},
+	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
+	"flor2": {"arte": "sprites/flor_c", "ancora": "pe"},
 	"placa": {"arte": "sprites/placa_a", "ancora": "pe"},
 }
 
@@ -62,7 +63,7 @@ func iniciar(s: Object) -> void:
 		# a ordenação usa a base do sprite: origem de ordenação = (0, altura) relativo ao nó
 		sp.set_meta("tipo", String(o.tipo))
 		var no: Node2D = Node2D.new()
-		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor"] else 0.0))
+		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = true
 		sp.position -= no.position
 		no.add_child(sp)
@@ -71,6 +72,7 @@ func iniciar(s: Object) -> void:
 	jogador = Sprite2D.new()
 	jogador.centered = false
 	mundo.add_child(jogador)
+	_inicia_galinhas()
 	camera = Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_top = 0
@@ -139,15 +141,40 @@ func _desenha_terreno() -> void:
 	for c in sim.soil.keys():
 		if mol.call(c) and tmo != null:
 			terreno.draw_texture(tmo, Vector2(c.x * T, c.y * T))
+	_sincroniza_cultivos()
+
+var cultivos_nodes: Dictionary = {}
+## Culturas viram nos ordenados por Y (a copa da planta cobre os pes de quem esta atras e fica sob quem esta na frente).
+func _sincroniza_cultivos() -> void:
+	var vivos: Dictionary = {}
 	for c in sim.soil.keys():
-		var s: Dictionary = sim.soil[c]
-		var cu: String = String(s.cultura)
-		if cu != "":
-			var dias: int = int(Defs.CROPS[cu].dias)
-			var est: int = mini(int(s.idade) * 3 / dias, 3) if int(s.idade) < dias else 3
-			var tc: Texture2D = Art.tex("sprites/cultura_%s_%d" % [cu, est])
-			if tc != null:
-				terreno.draw_texture(tc, Vector2(c.x * T, c.y * T))
+		var st: Dictionary = sim.soil[c]
+		var cu: String = String(st.cultura)
+		if cu == "":
+			continue
+		var dias: int = int(Defs.CROPS[cu].dias)
+		var est: int = mini(int(st.idade) * 4 / dias, 3) if int(st.idade) < dias else 3
+		var tx: Texture2D = Art.tex("sprites/cultura_%s_%d" % [cu, est])
+		if tx == null:
+			continue
+		vivos[c] = true
+		var no: Node2D = cultivos_nodes.get(c)
+		if no == null:
+			no = Node2D.new()
+			no.y_sort_enabled = true
+			var sp: Sprite2D = Sprite2D.new()
+			sp.centered = false
+			no.add_child(sp)
+			mundo.add_child(no)
+			cultivos_nodes[c] = no
+		var spr: Sprite2D = no.get_child(0)
+		spr.texture = tx
+		no.position = Vector2(c.x * T, (c.y + 1) * T)
+		spr.position = Vector2(T * 0.5 - tx.get_width() * 0.5, 2 - tx.get_height()).round()
+	for c in cultivos_nodes.keys():
+		if not vivos.has(c):
+			cultivos_nodes[c].queue_free()
+			cultivos_nodes.erase(c)
 
 func _tex_jogador(estado: String, dir: String, t: float) -> Texture2D:
 	var d: String = {"baixo": "south", "cima": "north", "esq": "west", "dir": "east"}[dir]
@@ -187,17 +214,19 @@ func atualizar(dt: float) -> void:
 	if tx != null:
 		jogador.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
 	jogador.position = sim.pos.round()
-	jogador.position.y = jogador.position.y
+	_atualiza_galinhas(dt)
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = sim.pos.round()
 	# luz do dia
 	var h: float = fposmod(sim.minute / 60.0, 24.0)
 	var c: Color
-	if h < 5.5:
+	if sim.loc == "casa":
+		c = Color(1.0, 0.97, 0.92)
+	elif h < 5.5:
 		c = Color(0.45, 0.5, 0.75)
 	elif h < 7.5:
-		c = Color(0.45, 0.5, 0.75).lerp(Color(1, 1, 1), (h - 5.5) / 2.0)
+		c = Color(0.68, 0.72, 0.9).lerp(Color(1, 1, 1), (h - 5.5) / 2.0)
 	elif h < 17.0:
 		c = Color(1, 1, 1)
 	elif h < 20.0:
@@ -214,24 +243,81 @@ func mostrar_local(loc: String) -> void:
 	mundo.visible = true
 	for k in objetos_nodes.keys():
 		objetos_nodes[k].visible = not casa
+	for c in cultivos_nodes.keys():
+		cultivos_nodes[c].visible = not casa
 	if interior_node == null:
 		interior_node = Node2D.new()
 		interior_node.z_index = -9
 		add_child(interior_node)
-		var tx: Texture2D = Art.tex("sprites/interior_casa")
+		var fundo: ColorRect = ColorRect.new()                    # fora da sala: escuro (a arte tem borda escura propria)
+		fundo.color = Color(0.06, 0.045, 0.04)
+		fundo.position = Vector2(-1200, -1200)
+		fundo.size = Vector2(2600, 2600)
+		interior_node.add_child(fundo)
+		var tx: Texture2D = Art.tex("sprites/interior_casa_d")
 		if tx != null:
 			var sp: Sprite2D = Sprite2D.new()
 			sp.texture = tx
 			sp.centered = false
+			sp.position = Vector2.ZERO
 			interior_node.add_child(sp)
 	interior_node.visible = casa
 	if camera != null:
-		if casa:
-			camera.limit_right = int(sim.lay.interior.w) * T
-			camera.limit_bottom = int(sim.lay.interior.h) * T
+		if casa:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
+			var vp: Vector2 = Vector2(480, 270)
+			var sw: float = float(int(sim.lay.interior.w) * T)
+			var sh: float = float(int(sim.lay.interior.h) * T)
+			camera.limit_left = int(-(vp.x - sw) * 0.5)
+			camera.limit_top = int(-(vp.y - sh) * 0.5)
+			camera.limit_right = int(sw + (vp.x - sw) * 0.5)
+			camera.limit_bottom = int(sh + (vp.y - sh) * 0.5)
 		else:
+			camera.limit_left = 0
+			camera.limit_top = 0
 			camera.limit_right = sim.lay.w * T
 			camera.limit_bottom = sim.lay.h * T
+
+## Galinhas: so visual (o estado "galinhas/ovos" vive na simulacao). Vagueiam no terreiro livre abaixo do galinheiro.
+var _galinhas: Array = []
+func _inicia_galinhas() -> void:
+	var tx: Texture2D = Art.tex("sprites/galinha_b")
+	if tx == null:
+		return
+	for i in range(sim.galinhas):
+		var no: Node2D = Node2D.new()
+		no.y_sort_enabled = true
+		var sp: Sprite2D = Sprite2D.new()
+		sp.texture = tx
+		sp.centered = false
+		sp.position = Vector2(-tx.get_width() * 0.5, 2 - tx.get_height()).round()
+		no.add_child(sp)
+		no.position = Vector2((19 + i * 2) * T + 8, 9 * T + 8)
+		mundo.add_child(no)
+		_galinhas.append({"no": no, "sp": sp, "alvo": no.position, "pausa": 0.5 + i, "bob": 0.0})
+
+func _atualiza_galinhas(dt: float) -> void:
+	for g in _galinhas:
+		var no: Node2D = g.no
+		no.visible = sim.loc == "fazenda"
+		if g.pausa > 0.0:
+			g.pausa -= dt
+			g.sp.position.y = 2 - g.sp.texture.get_height()
+			if g.pausa <= 0.0:
+				var cx: int = randi_range(18, 24)
+				var cy: int = randi_range(9, 11)
+				if sim.bloqueada(Vector2i(cx, cy)):
+					g.pausa = 0.4
+				else:
+					g.alvo = Vector2(cx * T + randi_range(2, 14), cy * T + randi_range(6, 14))
+			continue
+		var d: Vector2 = g.alvo - no.position
+		if d.length() < 1.0:
+			g.pausa = randf_range(1.0, 3.5)
+			continue
+		no.position += d.normalized() * 18.0 * dt
+		g.bob += dt * 12.0
+		g.sp.position.y = 2 - g.sp.texture.get_height() - (1.0 if int(g.bob) % 2 == 0 else 0.0)
+		g.sp.flip_h = d.x < 0.0
 
 func marcar_andando(a: bool) -> void:
 	if a and not _andando:

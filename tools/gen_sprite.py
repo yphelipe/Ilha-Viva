@@ -10,12 +10,26 @@ view = sys.argv[7] if len(sys.argv) > 7 else "low top-down"
 body = {"description": STYLE + desc, "image_size": {"width": w, "height": h}, "no_background": not bool(__import__("os").environ.get("OPAQUE")), "view": view, "outline": "selective outline", "detail": "medium detail"}
 if seed is not None:
     body["seed"] = seed
-ok, r, e = pl.paid(f"A_{rid}", "A", cat, 1, "/create-image-pixen", body, note=desc[:120])
+import os
+ENGINE = os.environ.get("ENGINE", "pixen")   # pixen | pixflux (pixflux: isometric=false e color_image = paleta forcada da familia)
+if ENGINE == "pixflux":
+    body["isometric"] = False
+    body.pop("outline", None) if False else None
+    if os.environ.get("COLOR_REF"):
+        body["color_image"] = {"type": "base64", "base64": base64.b64encode(open(os.environ["COLOR_REF"], "rb").read()).decode()}
+ok, r, e = pl.paid(f"A_{rid}", "A", cat, 1, "/create-image-" + ENGINE, body, note=desc[:120])
 imgs = pl.images_in(r, [])
 if ok and imgs:
     out = pl.ROOT / "godot/art/sprites" / f"{rid}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(base64.b64decode(imgs[0]))
+    raw = base64.b64decode(imgs[0])
+    if not __import__("os").environ.get("NOTRIM"):   # so recorte da caixa transparente (ancora no pe do objeto); nenhum pixel e alterado
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw)).convert("RGBA"); bb = im.getbbox()
+        if bb:
+            buf = io.BytesIO(); im.crop(bb).save(buf, "PNG"); raw = buf.getvalue()
+    out.write_bytes(raw)
     pl.register(f"sprites/{rid}", str(out.relative_to(pl.ROOT)), e, "PixelLab /create-image-pixen", desc[:120])
     print("salvo", out, pl.png_size(out.read_bytes()))
 else:
