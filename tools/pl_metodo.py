@@ -214,6 +214,8 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
             erros.append("sem paleta forcada (target_palette/color_image/use_color_palette_from_reference)")
         if tp and not tp.get("colors"):
             erros.append("target_palette sem 'colors': max_colors sozinho escolhe cores diferentes por direcao")
+        if endpoint == "/create-character-state" and (tp or {}).get("colors") and corpo.get("use_color_palette_from_reference"):
+            erros.append("target_palette.colors + use_color_palette_from_reference: a API recusa (422); use so a paleta forcada")
     # 5) toda imagem do corpo tem origem declarada, CONFERIDA POR HASH, e so de ativo aprovado (nada de Stardew, nada de arte reprovada)
     origens = origens or {}
     no_corpo = set()
@@ -422,11 +424,12 @@ def verificar_pasta(pasta, familia="personagem", palette_hex=None, ref_altura=No
 CUSTOS = {
     "personagem_ref32": {"valor": 1.0, "fonte": "doc", "base": "create-character-v3 modo referencia: ceil(32*32*8/65536) = 1"},
     "personagem_zero32": {"valor": 2.0, "fonte": "ledger", "endpoint": "/create-character-v3", "base": "1 pixen + ceil(32*32*8/65536) = 2; observado 2.0 em 4 chamadas"},
-    "animar_v3": {"valor": 1.1, "fonte": "ledger", "endpoint": "/characters/animations", "base": "observado 1.0 por direcao (1.05 com enhance_prompt) em 34 chamadas, canvas 40x40"},
+    "animar_v3": {"valor": 1.0, "fonte": "ledger", "endpoint": "/characters/animations", "base": "observado 1.0 por direcao sem enhance_prompt (6 caminhadas + 12 acoes v1, canvas 40x40); com enhance_prompt 1.05 (12 acoes v2)"},
+    "animar_v3_enhance": {"valor": 1.05, "fonte": "ledger", "endpoint": "/characters/animations", "base": "observado 1.05 por direcao com enhance_prompt (12 chamadas)"},
     "animar_template": {"valor": 1.0, "fonte": "doc", "base": "mode=template: 1 geracao/direcao (canvas < ~100 px); id do template NAO confirmado"},
     "animar_skeleton_v3": {"valor": 4.0, "fonte": "doc", "base": "2-4 geracoes por direcao (teto)"},
     "animar_pixminimax": {"valor": 1.0, "fonte": "doc", "base": "64x64 com 8 quadros = 1 geracao por direcao"},
-    "estado_personagem": {"valor": 2.0, "fonte": "nao_verificado", "base": "create-character-state: custo nao documentado e nunca observado no ledger"},
+    "estado_personagem": {"valor": 10.0, "fonte": "ledger", "endpoint": "/create-character-state", "base": "OBSERVADO 10.0 (MM07, C_char_teo_d): o estado regenera a linhagem da base (giros + animacoes); NAO e 2.0 como a estimativa supunha"},
     "bitforge": {"valor": 1.0, "fonte": "nao_verificado", "base": "create-image-bitforge: custo nao documentado e nunca usado no ledger (pixen/pixflux = 1.0)"},
 }
 
@@ -450,7 +453,7 @@ def custos_observados(ledger):
 
 PLANO = [   # (descricao, chave de custo, quantidade): o que o lote C precisaria; nada disto e executado sem autorizacao do Yan
     ("Teo: edicao de estado a partir da protagonista (mesmo corpo/escala)", "estado_personagem", 1),
-    ("Teo: caminhada v3 template_action=walking, 4 direcoes", "animar_v3", 4),
+    ("Teo: caminhada v3 template_action=walking, 3 direcoes (oeste = leste espelhado)", "animar_v3", 3),
     ("Galinheiro: bitforge (STYLE sem arte reprovada; so texto+paleta), ate 3 tentativas", "bitforge", 3),
 ]
 

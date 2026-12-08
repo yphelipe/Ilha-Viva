@@ -128,6 +128,8 @@ def corpo_animacao(ch, cid, act, d, modo, template=None, acao_txt=None, enhance=
         chave = {"v3": "animar_v3", "skeleton-v3": "animar_skeleton_v3", "pixminimax": "animar_pixminimax"}[modo]
     if enhance:
         body["enhance_prompt"] = True
+        if chave == "animar_v3":
+            chave = "animar_v3_enhance"            # observado 1.05/direcao com enhance_prompt
     if descricao:
         body["description"] = descricao
     return body, origens, chave
@@ -153,7 +155,7 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
 
     for d in dirs:
         body, origens, chave = corpo_animacao(ch, cid, act, d, modo, template, acao_txt, enhance, descricao)
-        ok, r, e = pl.paid(f"{lid}_{d}", lot, "personagem", M.custo(chave), "/characters/animations", body, note=f"{cid} {act} {d}", origens=origens, custo_chave=chave)
+        ok, r, e = pl.paid(f"{lid}_{d}", lot, "teo" if cid.startswith("teo") else "personagem", M.custo(chave), "/characters/animations", body, note=f"{cid} {act} {d}", origens=origens, custo_chave=chave)
         if not ok:
             if (r or {}).get("dry_run"):
                 print(d, "dry-run")
@@ -236,6 +238,20 @@ def _character_id(o, base=None, acc=None):
     return acc
 
 
+DIRS8 = ("south", "south-east", "east", "north-east", "north", "north-west", "west", "south-west")
+
+
+def so_estado(arqs, state_name):
+    """create-character-state devolve o zip da LINHAGEM (giros e animacoes da base). Fica so o que e do estado novo: <state_name>_rotations_<dir>.png -> Idle_rotations_<dir>.png.
+    Sem isso o conjunto bom era reprovado por quadros da base e o que nao e do personagem era publicado como dele (MM07, Teo D: 8 giros certos + 233 arquivos da protagonista)."""
+    pref = f"{state_name}_rotations_"
+    novos = {f"Idle_rotations_{n[len(pref):]}": b for n, b in arqs.items() if n.startswith(pref) and n.endswith(".png")}
+    faltam = [d for d in DIRS8 if f"Idle_rotations_{d}.png" not in novos]
+    if faltam:
+        raise SystemExit(f"estado '{state_name}': giros ausentes no zip {faltam}; nada publicado")
+    return novos
+
+
 def personagem(modo, rid, args, lot="B"):
     """modo 'ref' (args: png_sul, descricao, [seed]), 'state' (base, edicao, [nome]) ou 'scratch' (descricao, [seed]). Baixa o zip, verifica CADA imagem e publica tudo-ou-nada."""
     cat = "teo" if rid.startswith("teo") else "personagem"
@@ -252,7 +268,7 @@ def personagem(modo, rid, args, lot="B"):
         base, edit = args[0], args[1]
         base_cid = json.loads((pl.ROOT / "godot/art/characters" / base / "character.json").read_text())["character_id"]
         body = {"character_id": base_cid, "edit_description": edit, "state_name": (args[2] if len(args) > 2 else rid)[:100], "no_background": True,
-                "use_color_palette_from_reference": True, "target_palette": M.target_palette()}
+                "target_palette": M.target_palette()}   # a API recusa (422) target_palette.colors + use_color_palette_from_reference juntos (MM07)
         ok, r, e = pl.paid(f"{lot}_char_{rid}", lot, cat, M.custo("estado_personagem"), "/create-character-state", body, note=edit[:120], custo_chave="estado_personagem")
     elif modo == "scratch":
         desc = args[0]
@@ -269,7 +285,13 @@ def personagem(modo, rid, args, lot="B"):
         return {"ok": False, "dry_run": bool((r or {}).get("dry_run"))}
     z = zipfile.ZipFile(io.BytesIO(pl.get_bytes(f"/characters/{cid}/zip")))
     arqs = {n.replace("/", "_"): z.read(n) for n in z.namelist() if n.endswith(".png")}
+    if modo == "state":
+        arqs = so_estado(arqs, (args[2] if len(args) > 2 else rid)[:100])   # o zip traz a linhagem da base (giros + 28 animacoes da protagonista): nao e do estado novo
     arqs["character.json"] = json.dumps({"character_id": cid, "ledger": e["id"], "metodo": modo}).encode()
+    return _publicar_personagem(arqs, rid, lot, e, cid, modo)
+
+
+def _publicar_personagem(arqs, rid, lot, e, cid, modo):
     ref_h = M.perfil(Image.open(pl.ROOT / "godot/art/characters/fazendeira_b/Idle_rotations_south.png"))["altura"]
     hexes = M.paleta_familia() if modo == "state" else None
 
@@ -285,3 +307,15 @@ def personagem(modo, rid, args, lot="B"):
         (pl.ROOT / "ledger/verificacao" / f"{rid}.json").write_text(json.dumps({n: [] for n in arqs if n.endswith(".png")}, indent=1))
         print("verificador OK;", sorted(arqs))
     return res
+
+
+def republicar_estado(rej_rel, state_name, rid, lot, ledger_id):
+    """Republica, SEM PAGAR, o que ja foi gerado: pega o conjunto reprovado so por sobras da base (art_rejeitados/<...>), filtra o estado novo (so_estado) e
+    passa pelo MESMO verificador tudo-ou-nada. Os quadros ja pagos continuam registrados como 'rejeitado' (historico); os novos entram como 'candidato' se passarem."""
+    pasta = pl.ROOT / rej_rel
+    cid = json.loads((pasta / "character.json").read_text())["character_id"]
+    arqs = {n: (pasta / n).read_bytes() for n in os.listdir(pasta) if n.endswith(".png")}
+    arqs = so_estado(arqs, state_name)
+    arqs["character.json"] = json.dumps({"character_id": cid, "ledger": ledger_id, "metodo": "state", "origem": rej_rel}).encode()
+    e = next(x for x in pl.load_ledger()["entries"] if x["id"] == ledger_id)
+    return _publicar_personagem(arqs, rid, lot, e, cid, "state")

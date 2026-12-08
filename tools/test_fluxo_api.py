@@ -366,13 +366,28 @@ check("template: template_action='walking' + mode v3 + paleta passa no validador
 check("template: template_action com action_description / acao fora do enum v3 / paleta alheia = barrados", any("AUSENTE" in x for x in e_mix) and any("nao existe em mode='v3'" in x for x in e_run) and
       any("fora da paleta" in x for x in e_pal), (e_mix, e_run, e_pal))
 obs = M.custos_observados(LEDGER_REAL)
-check("custos: estimativas com fonte 'ledger' cobrem o maximo OBSERVADO", all(M.CUSTOS[k]["valor"] >= obs[c["endpoint"]][1] for k, c in M.CUSTOS.items() if c["fonte"] == "ledger"), obs)
-check("custos: caminhada real = 1.0/direcao (nao 2.0); 34 chamadas observadas", obs["/characters/animations"][1] <= 1.05 and obs["/characters/animations"][2] >= 34, obs["/characters/animations"])
-with ambiente(nao_verificado=False) as (T, api), mudo():
-    api.zip = zip_de(ROT)
-    r = pl_fluxo.personagem("state", "novo_e", ["fazendeira_b", "older farmer"]) if (T / "godot/art/characters/fazendeira_b/character.json").exists() else None
+reais = [float(e["actual"]) for e in LEDGER_REAL["entries"] if e["endpoint"] == "/characters/animations" and e.get("status") == "settled"]
+check("custos: animar_v3 (sem enhance) cobre o maximo OBSERVADO sem enhance; animar_v3_enhance cobre o com enhance",
+      M.custo("animar_v3") >= max(x for x in reais if x <= 1.0) and M.custo("animar_v3_enhance") >= max(reais) and M.custo("personagem_zero32") >= obs["/create-character-v3"][1], (reais[:3], obs))
+check("custos: caminhada real = 1.0/direcao (nao 2.0); 34 chamadas observadas", max(reais) <= 1.05 and len(reais) >= 34, obs["/characters/animations"])
+with ambiente(paleta_construcao=True, nao_verificado=False) as (T, api), mudo():
+    r = pl_fluxo.sprite("coop_ok", 40, 40, "construcao", "galinheiro", "coop")
     n = len(api.chamadas)
-check("custos: endpoint com custo NAO verificado (state) exige confirmacao explicita; sem ela nada e pago", r is not None and not r.get("ok") and n == 0, (r, n))
+check("custos: endpoint com custo NAO verificado (bitforge) exige confirmacao explicita; sem ela nada e pago", not r.get("ok") and n == 0, (r, n))
+check("custos: create-character-state passou a custo OBSERVADO 10.0 (MM07), nao a estimativa 2.0", M.custo("estado_personagem") >= 10.0 and M.CUSTOS["estado_personagem"]["fonte"] == "ledger", M.CUSTOS["estado_personagem"])
+
+# so_estado: o zip do state traz a linhagem da base; so o estado novo e do personagem (MM07, Teo D)
+DIR8 = pl_fluxo.DIRS8
+zip_state = {f"teo_x_rotations_{d}.png": (PROTA / f"Idle_rotations_{d}.png").read_bytes() for d in DIR8}
+zip_state.update({f"Idle_rotations_{d}.png": b"BASE" for d in DIR8})
+zip_state["Idle_animations_walk_south_frame_000.png"] = b"BASE"
+so = pl_fluxo.so_estado(zip_state, "teo_x")
+check("state: so os 8 giros do estado novo sao do personagem (sobras da base descartadas)", sorted(so) == sorted(f"Idle_rotations_{d}.png" for d in DIR8) and b"BASE" not in so.values(), sorted(so))
+try:
+    pl_fluxo.so_estado({k: v for k, v in zip_state.items() if "north-west" not in k or not k.startswith("teo_x")}, "teo_x"); falhou = False
+except SystemExit:
+    falhou = True
+check("state: estado sem os 8 giros nao publica nada", falhou)
 
 print("FLUXO_API_OK" if not fails else f"FLUXO_API_FALHAS {fails}")
 sys.exit(1 if fails else 0)

@@ -32,4 +32,8 @@ check("nenhuma entrada de teo_c/teo_d/galinheiro_e no ledger", not any(e["id"] i
 bad = {"description": "x", "image_size": {"width": 200, "height": 200}, "outline": "single color black outline", "isometric": True, "color_image": M.b64("godot/art/sprites/galinheiro_c3.png")}
 e = M.validar("/create-image-bitforge", bad, "construcao", {"/color_image": "referencias/stardew_valley/coop.png"})
 check("bitforge com preto/isometrico/Stardew barrado", len(e) >= 3, e)
+st = {"character_id": "x", "edit_description": "y", "state_name": "z", "no_background": True, "use_color_palette_from_reference": True, "target_palette": M.target_palette()}
+check("state com target_palette.colors + use_color_palette_from_reference barrado (422 real da API, MM07)", any("422" in x for x in M.validar("/create-character-state", st, "personagem")), M.validar("/create-character-state", st, "personagem"))
+st.pop("use_color_palette_from_reference")
+check("state so com paleta forcada passa na validacao de corpo", not any("422" in x for x in M.validar("/create-character-state", st, "personagem")))
 sys.exit(1 if fails else 0)
