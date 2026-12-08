@@ -44,7 +44,7 @@ func _ready() -> void:
 	audio = AudioManager.new()
 	add_child(audio)
 	audio.iniciar(cfg, sim.lay)
-	Estilo.som_clique = func() -> void: audio.tocar("clique", -8.0, false)
+	Estilo.som_clique = Callable(audio, "clique")
 	hud = Hud.new()
 	add_child(hud)
 	hud.iniciar(sim, fonte)
@@ -67,6 +67,9 @@ func _ready() -> void:
 		var qa: Node = preload("res://scripts/tests/qa_play.gd").new()
 		add_child(qa)
 		qa.rodar.call_deferred(self)
+
+func _exit_tree() -> void:
+	Estilo.som_clique = Callable()             # variavel estatica nao pode sobreviver ao no (corrompia a memoria no encerramento)
 
 func _modo_captura() -> bool:
 	for a in OS.get_cmdline_user_args():

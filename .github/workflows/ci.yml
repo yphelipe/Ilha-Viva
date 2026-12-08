@@ -9,6 +9,9 @@ jobs:
   testes:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash                # -eo pipefail: o codigo de saida do Godot nao pode ser engolido pelo tee (crash no encerramento ja passou batido)
     env:
       GODOT_VERSION: 4.6.3-stable
       GODOT_SILENCE_ROOT_WARNING: '1'
@@ -92,6 +95,11 @@ jobs:
         run: |
           xvfb-run -a "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/estacao_tests.gd 2>&1 | tee estacao.log
           grep -qx ESTACAO_TESTES_OK estacao.log
+      - name: Desempenho (linha de base Linux/xvfb) e vazamento de nos ao abrir/fechar telas
+        run: |
+          xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/perf_tests.gd 2>&1 | tee perf.log
+          grep -qx PERF_TESTES_OK perf.log
+          grep '^PERF ' perf.log
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: qa-capturas, path: qa_out }

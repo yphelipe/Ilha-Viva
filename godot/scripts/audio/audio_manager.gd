@@ -103,6 +103,9 @@ func tocar(nome: String, db: float = 0.0, variar: bool = true) -> bool:
 			return true
 	return true                              # pool cheio: o som e descartado mas fica registrado (nao ha enfileiramento infinito)
 
+func clique() -> void:
+	tocar("clique", -8.0, false)
+
 ## Converte um evento do log da simulacao em som. Devolve o nome tocado ou "".
 func evento(e: String) -> String:
 	var n: String = String(LOG_SOM.get(e, ""))
