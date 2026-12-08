@@ -39,7 +39,25 @@ const HISTORIAS := {
 		{"quem": "Carta do tio Almir", "texto": "Conheça os vizinhos: Teo, da estrada, sabe tudo por aqui. E não se esqueça de comer, o trabalho pesa."},
 		{"quem": "Dica", "texto": "O botão de menu (canto superior) abre o Diário com os objetivos. Comece entrando em casa pela porta."},
 	],
+	"teo_conhecido": [
+		{"quem": "Teo", "texto": "Eu ia passar direto, mas... você sempre cumprimenta. Toma. Pesquei cedo hoje."},
+		{"quem": "Teo", "texto": "A lagoa não tem pressa. Quem tem pressa volta de mão vazia."},
+	],
+	"teo_amigo": [
+		{"quem": "Teo", "texto": "Posso te contar uma coisa? Meu pai pescava naquela lagoa. Eu vim aqui pra não esquecer o jeito dele."},
+		{"quem": "Teo", "texto": "Você cuida da terra como ele cuidava da água. Fica com estas. Não é pagamento, é gratidão."},
+	],
+	"teo_proximo": [
+		{"quem": "Teo", "texto": "Todo ano eu dizia que ia embora. Neste, eu não disse."},
+		{"quem": "Teo", "texto": "A {fazenda} tem vida de novo, e a lagoa também. Faz uma truta com ervas pra gente, {nome}? Eu trago o resto."},
+	],
 }
+## Eventos de amizade: a primeira vez que a amizade com o morador alcanca o patamar, a cena (HISTORIAS[id]) acontece e a recompensa vem uma unica vez.
+const EVENTOS_AMIZADE := [
+	{"id": "teo_conhecido", "morador": "teo", "tier": "conhecido", "rec": {"itens": {"carpa": 1}}},
+	{"id": "teo_amigo", "morador": "teo", "tier": "amigo", "rec": {"itens": {"truta": 2}, "ouro": 100}},
+	{"id": "teo_proximo", "morador": "teo", "tier": "proximo", "rec": {"itens": {"truta_ervas": 2}, "ouro": 250}},
+]
 const ATIVAS_MAX: int = 3
 ## Saves anteriores ao sistema de missoes (dia > 1) nao refazem o tutorial: a cadeia inicial entra como cumprida, sem recompensa.
 const TUTORIAL := ["chegada", "lavrar", "plantar", "regar", "galinheiro", "colheita", "vender", "vizinho", "cozinhar", "pescar"]

@@ -38,6 +38,8 @@ func _init() -> void:
 	_fabricacao()
 	_adubo()
 	_duelo()
+	_eventos_amizade()
+	_aparencia()
 	_dados()
 	print("MM04 checks=", checks, " falhas=", falhas)
 	if falhas == 0:
@@ -501,3 +503,79 @@ func _margem_agua(s: Object) -> Array:
 				if s.lay.dentro(de) and s.lay.terreno(de) != "w" and not s.bloqueada(de):
 					return [de, d]
 	return []
+
+# ---------------------------------------------------------------- eventos de amizade
+func _eventos_amizade() -> void:
+	var s = _novo()
+	s.prog.historia_vista = ["intro"]
+	s.vizinhos.amizades.teo.pontos = 90
+	var carpa0: int = int(s.inv.get("carpa", 0))
+	s.conversar_com("teo")                                  # 90 + 20 = 110 -> conhecido
+	check(s.log.has("evento:teo_conhecido") and "teo_conhecido" in s.prog.historia_vista, "chegar a conhecido dispara o evento")
+	check(int(s.inv.get("carpa", 0)) == carpa0 + 1, "evento de conhecido entrega 1 carpa")
+	check(not s.log.has("evento:teo_amigo"), "nao dispara patamar acima")
+	var n_ev: int = s.log.count("evento:teo_conhecido")
+	s.vizinhos.amizades.teo.falou_hoje = false
+	s.conversar_com("teo")
+	check(s.log.count("evento:teo_conhecido") == n_ev and int(s.inv.get("carpa", 0)) == carpa0 + 1, "evento ocorre uma unica vez")
+	# negativo: presente invalido nao dispara nada
+	var snap: String = JSON.stringify(s.para_dict())
+	var r: Dictionary = s.presentear("teo", "truta")
+	check(not r.ok and JSON.stringify(s.para_dict()) == snap, "presente sem o item nao muda nada nem dispara evento")
+	# presente que cruza o patamar de amigo
+	s.inv.truta = 3
+	s.vizinhos.amizades.teo.pontos = 260
+	var ouro0: int = s.gold
+	var pr: Dictionary = s.presentear("teo", "truta")       # +80 -> 340
+	check(pr.ok and s.log.has("evento:teo_amigo") and s.gold == ouro0 + 100 and int(s.inv.truta) == 2 - 0 + 2, "presente que cruza amigo: cena + 2 trutas + 100 moedas")
+	# salto grande: todos os patamares pendentes disparam, na ordem
+	var t = _novo()
+	t.prog.historia_vista = ["intro"]
+	t.vizinhos.amizades.teo.pontos = 650
+	var g0: int = t.gold
+	t.conversar_com("teo")
+	var ordem: Array = []
+	for e in t.log:
+		if String(e).begins_with("evento:"):
+			ordem.append(String(e))
+	check(ordem == ["evento:teo_conhecido", "evento:teo_amigo", "evento:teo_proximo"] and t.gold == g0 + 350, "salto de amizade dispara os tres eventos em ordem (%s)" % str(ordem))
+	# save/carga: nao repete
+	var j: Variant = JSON.parse_string(JSON.stringify(t.para_dict()))
+	var u = _novo()
+	check(u.de_dict(j) == "" and "teo_proximo" in u.prog.historia_vista, "eventos vistos sobrevivem ao save")
+	u.vizinhos.amizades.teo.falou_hoje = false
+	var g1: int = u.gold
+	u.conversar_com("teo")
+	check(u.gold == g1 and not u.log.has("evento:teo_conhecido"), "depois de recarregar o evento nao se repete")
+	# dados: toda cena existe, tem paginas e o morador/patamar sao validos
+	for e in Progresso.EVENTOS_AMIZADE:
+		check(Progresso.HISTORIAS.has(e.id) and Progresso.HISTORIAS[e.id].size() >= 2, "cena do evento %s existe" % e.id)
+		check(String(e.id).length() <= 32 and Moradores_tiers().has(String(e.tier)), "evento %s: id curto e patamar valido" % e.id)
+		for k in e.rec.get("itens", {}).keys():
+			check(Defs.ITENS.has(k), "recompensa do evento %s usa item existente (%s)" % [e.id, k])
+
+func Moradores_tiers() -> Array:
+	var o: Array = []
+	for q in preload("res://scripts/sim/moradores.gd").TIERS:
+		o.append(String(q[1]))
+	return o
+
+# ---------------------------------------------------------------- aparencia (cor da roupa)
+func _aparencia() -> void:
+	var s = _novo()
+	check(s.roupa == 0 and s.para_dict().roupa == 0, "roupa padrao e a original")
+	s.roupa = 3
+	var j: Variant = JSON.parse_string(JSON.stringify(s.para_dict()))
+	var t = _novo()
+	check(t.de_dict(j) == "" and t.roupa == 3, "cor da roupa sobrevive ao save")
+	for ruim in [6, -1, 1.5, "2", null, [1]]:
+		var jx: Dictionary = j.duplicate(true)
+		jx.roupa = ruim
+		check(_novo().de_dict(jx) != "", "roupa invalida recusada: " + str(ruim))
+	var sem: Dictionary = j.duplicate(true)
+	sem.erase("roupa")
+	var u = _novo()
+	check(u.de_dict(sem) == "" and u.roupa == 0, "save antigo sem roupa carrega com a cor original")
+	var Ap = preload("res://scripts/world/aparencia.gd")
+	check(Ap.material(0) == null and Ap.material(1) != null and Ap.material(Ap.total()) == null, "material: original sem shader, indice fora da faixa sem shader")
+	check(Ap.total() == 6, "seis paletas de roupa")

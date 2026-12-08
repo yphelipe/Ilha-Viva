@@ -8,6 +8,7 @@ const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
 const Gradacao = preload("res://scripts/world/gradacao.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
+const Aparencia = preload("res://scripts/world/aparencia.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const T: int = 16
 var sim: Object
@@ -311,6 +312,14 @@ func _quadros(estado: String, d: String) -> int:
 		_n_quadros[k] = n
 	return int(_n_quadros[k])
 
+## Quadro parado de frente da protagonista (previa na criacao de personagem).
+func textura_previa() -> Texture2D:
+	return _tex_jogador("", "baixo", 0.0)
+
+## Aplica a cor de roupa escolhida na criacao (recolor seletivo provisorio).
+func aplicar_aparencia(roupa: int) -> void:
+	jogador.material = Aparencia.material(roupa)
+
 func _tex_jogador(estado: String, dir: String, t: float) -> Texture2D:
 	var d: String = {"baixo": "south", "cima": "north", "esq": "west", "dir": "east"}[dir]
 	if estado != "":
@@ -524,4 +533,6 @@ func marcar_andando(a: bool) -> void:
 	_andando = a
 
 func redesenhar() -> void:
+	if sim != null and jogador != null:
+		aplicar_aparencia(sim.roupa)
 	terreno.queue_redraw()

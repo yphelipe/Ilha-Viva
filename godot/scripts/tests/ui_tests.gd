@@ -316,8 +316,13 @@ func _criacao() -> void:
 	_clica(_achar(c, "comecar"))
 	check(res.is_empty() and c.aviso.text.contains("fazenda"), "fazenda invalida: recusa e explica")
 	c.campo_fazenda.text = "  Vale   Verde "
+	check(c.roupa == 0 and _achar(c, "roupa_5") != null and c.previa.material == null, "criacao oferece 6 cores de roupa; a original nao usa shader")
+	_clica(_achar(c, "roupa_2"))
+	check(c.roupa == 2 and c.previa.material != null and _achar(c, "roupa_2").text == "•" and _achar(c, "roupa_0").text == "", "escolher cor marca a amostra e muda a previa")
+	c.escolher_roupa(99)
+	check(c.roupa == 2, "indice de roupa invalido e ignorado")
 	_clica(_achar(c, "comecar"))
-	check(res == [["Lia", "Vale Verde"]], "nomes validos: confirma normalizado")
+	check(res == [["Lia", "Vale Verde"]] and c.roupa == 2, "nomes validos: confirma normalizado e guarda a cor escolhida")
 	check(c.campo_nome.max_length == 14, "campo limita o tamanho digitado")
 	await process_frame
 	check(not is_instance_valid(c) or c.is_queued_for_deletion(), "tela liberada")

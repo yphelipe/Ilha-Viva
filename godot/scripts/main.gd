@@ -36,6 +36,7 @@ var _log_visto: int = 0
 var audio: Node
 var _se_moveu: bool = false
 var _avisos_missao: int = 0
+var _fila_historias: Array = []          # cenas de amizade pendentes (uma por vez)
 
 func _ready() -> void:
 	fonte = _carregar_fonte()
@@ -253,10 +254,11 @@ func _abrir_criacao() -> void:
 	touch.definir_ativo(false)
 	var c: CanvasLayer = Criacao.new()
 	add_child(c)
-	c.abrir(fonte, sim.nome, sim.fazenda)
+	c.abrir(fonte, sim.nome, sim.fazenda, world.textura_previa(), sim.roupa)
 	c.concluido.connect(func(n: String, f: String) -> void:
 		sim.nome = n
 		sim.fazenda = f
+		sim.roupa = c.roupa
 		world.redesenhar()
 		_loc_vista = ""
 		pausado = false
@@ -280,7 +282,12 @@ func _abrir_tela(tela: CanvasLayer) -> void:
 
 ## Exibe uma cena de historia uma unica vez (marco salvo em progresso.historia_vista).
 func _contar_historia(marco: String) -> void:
-	if _modo_captura() or marco in sim.prog.historia_vista or not Progresso.HISTORIAS.has(marco):
+	if marco in sim.prog.historia_vista:
+		return
+	_mostrar_historia(marco)
+
+func _mostrar_historia(marco: String) -> void:
+	if _modo_captura() or not Progresso.HISTORIAS.has(marco):
 		return
 	var pags: Array = []
 	for p in Progresso.HISTORIAS[marco]:
@@ -375,10 +382,14 @@ func _eventos_do_log() -> void:
 			var m: Dictionary = Progresso.missao(e.substr(7))
 			hud.aviso("Objetivo cumprido: %s" % String(m.titulo), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
+		elif e.begins_with("evento:"):
+			_fila_historias.append(e.substr(7))
 		elif e == "pinto_nasceu":
 			hud.aviso("Um pintinho nasceu!", Vector2(190, 154))
 		elif e == "pinto_cresceu":
 			hud.aviso("Um pintinho cresceu", Vector2(190, 154))
+	if not _fila_historias.is_empty() and not tela_aberta and pesca == null:
+		_mostrar_historia(String(_fila_historias.pop_front()))
 	if sim.log.size() > 400:
 		sim.log = sim.log.slice(-100)
 		_log_visto = sim.log.size()

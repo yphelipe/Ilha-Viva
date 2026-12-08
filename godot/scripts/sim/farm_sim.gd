@@ -5,6 +5,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
+const Aparencia = preload("res://scripts/world/aparencia.gd")
 
 var lay: Object
 var day: int = 1
@@ -40,6 +41,7 @@ var pescas_hoje: int = 0                   # lancamentos hoje: a lagoa tem peixe
 var vizinhos: RefCounted
 var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, marcos de historia
 var nome: String = "Fazendeira"
+var roupa: int = 0                         # indice da paleta de roupa da protagonista (criacao de personagem; ver world/aparencia.gd)
 var fazenda: String = "Minha Fazenda"
 var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
 
@@ -545,6 +547,7 @@ func cozinhar(id: String) -> Dictionary:
 func conversar_com(id: String) -> Dictionary:
 	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima)
 	_ev("conversou_" + id)
+	_eventos_amizade()
 	return r
 
 func presentear(id: String, item: String) -> Dictionary:
@@ -554,7 +557,23 @@ func presentear(id: String, item: String) -> Dictionary:
 	if r.ok:
 		inv[item] = int(inv[item]) - 1
 		_ev("presenteou_" + id)
+		_eventos_amizade()
 	return r
+
+## Eventos de amizade: cada patamar dispara uma cena e uma recompensa uma unica vez (marcado em historia_vista, que e salvo).
+func _eventos_amizade() -> void:
+	for e in Progresso.EVENTOS_AMIZADE:
+		var id: String = String(e.id)
+		if id in prog.historia_vista or not vizinhos.amizades.has(e.morador):
+			continue
+		var minimo: int = 0
+		for q in Moradores.TIERS:
+			if String(q[1]) == String(e.tier):
+				minimo = int(q[0])
+		if int(vizinhos.amizades[e.morador].pontos) >= minimo:
+			prog.historia_vista.append(id)
+			prog._recompensa(self, e.rec)
+			log.append("evento:" + id)
 
 ## Compra no catalogo: paga agora, entrega na manha seguinte. Nunca muda o estado quando falha.
 ## Catalogo atual: itens fixos + o proximo degrau de cada melhoria (some enquanto a compra anterior nao chegou ou no degrau maximo).
@@ -702,7 +721,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "progresso": prog.para_dict()}
+			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "progresso": prog.para_dict()}
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -763,6 +782,8 @@ static func validar(d: Variant) -> String:
 		return "bando acima das vagas"
 	if not d.get("flores", {}) is Dictionary:
 		return "flores invalidas"
+	if d.has("roupa") and not Aparencia.valida(d.roupa):
+		return "roupa invalida"
 	for campo in ["nome", "fazenda"]:
 		if d.has(campo) and (not d[campo] is String or nome_valido(d[campo]) != d[campo]):
 			return "nome invalido: " + campo
@@ -823,7 +844,7 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("flores", {}).keys():
 		flores_colhidas[String(k)] = int(d.flores[k])
 	felicidade = int(d.get("felicidade", 5)); pescas = int(d.get("pescas", 0)); pescas_hoje = int(d.get("pescas_hoje", 0))
-	nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
+	roupa = int(d.get("roupa", 0)); nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
 	chocando = []; pintos = []
 	for v in d.get("chocando", []):
 		chocando.append(int(v))
