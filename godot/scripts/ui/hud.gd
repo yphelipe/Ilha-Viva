@@ -1,0 +1,120 @@
+extends CanvasLayer
+## HUD mínimo com acabamento: relógio/ouro (topo esquerdo), barra de ferramentas (embaixo), energia, rótulo de contexto e avisos flutuantes.
+const Defs = preload("res://scripts/sim/defs.gd")
+const Art = preload("res://scripts/art.gd")
+var sim: Object
+var raiz: Control
+var rotulo_ctx: Label
+var painel_relogio: Control
+var lbl_dia: Label
+var lbl_hora: Label
+var lbl_ouro: Label
+var barra: Control
+var avisos: Array = []
+var fonte: Font
+signal ferramenta_escolhida(i: int)
+signal agir_pressionado
+
+func iniciar(s: Object, f: Font) -> void:
+	sim = s
+	fonte = f
+	layer = 10
+	raiz = Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(raiz)
+	painel_relogio = _painel(Vector2(4, 4), Vector2(84, 40))
+	lbl_dia = _label(painel_relogio, Vector2(6, 3), "")
+	lbl_hora = _label(painel_relogio, Vector2(6, 14), "")
+	lbl_ouro = _label(painel_relogio, Vector2(6, 25), "")
+	rotulo_ctx = _label(raiz, Vector2(0, 0), "")
+	rotulo_ctx.visible = false
+	barra = Control.new()
+	barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(barra)
+	barra.draw.connect(_desenha_barra)
+	barra.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.resized.connect(barra.queue_redraw)
+
+func _label(pai: Control, p: Vector2, t: String) -> Label:
+	var l: Label = Label.new()
+	l.position = p
+	l.text = t
+	l.add_theme_font_override("font", fonte)
+	l.add_theme_font_size_override("font_size", 8)
+	l.add_theme_color_override("font_color", Color(0.98, 0.93, 0.78))
+	l.add_theme_color_override("font_outline_color", Color(0.18, 0.1, 0.06))
+	l.add_theme_constant_override("outline_size", 2)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pai.add_child(l)
+	return l
+
+func _painel(p: Vector2, sz: Vector2) -> Control:
+	var np: NinePatchRect = NinePatchRect.new()
+	np.texture = Art.tex("ui/painel")
+	np.patch_margin_left = 6
+	np.patch_margin_right = 6
+	np.patch_margin_top = 6
+	np.patch_margin_bottom = 6
+	np.position = p
+	np.size = sz
+	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	np.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	raiz.add_child(np)
+	return np
+
+const SLOT: int = 24
+func _rect_slot(i: int, vp: Vector2) -> Rect2:
+	var n: int = Defs.TOOLS.size()
+	var total: float = n * (SLOT + 2) - 2
+	return Rect2(Vector2((vp.x - total) * 0.5 + i * (SLOT + 2), vp.y - SLOT - 4), Vector2(SLOT, SLOT))
+
+func _desenha_barra() -> void:
+	var vp: Vector2 = raiz.size
+	var tslot: Texture2D = Art.tex("ui/slot")
+	var tsel: Texture2D = Art.tex("ui/slot_sel")
+	for i in range(Defs.TOOLS.size()):
+		var r: Rect2 = _rect_slot(i, vp)
+		if tslot != null:
+			barra.draw_texture(tslot, r.position)
+		var ic: Texture2D = Art.tex("ui/icone_" + Defs.TOOLS[i])
+		if ic != null:
+			barra.draw_texture(ic, r.position + Vector2((SLOT - ic.get_width()) * 0.5, (SLOT - ic.get_height()) * 0.5).round())
+		if i == sim.tool_idx and tsel != null:
+			barra.draw_texture(tsel, r.position)
+	# energia (vertical, direita) e água
+	var ex: float = vp.x - 14
+	var ey: float = vp.y - 56
+	var tb: Texture2D = Art.tex("ui/barra_energia")
+	if tb != null:
+		barra.draw_texture(tb, Vector2(ex, ey))
+		var f: float = float(sim.energy) / float(Defs.ENERGY_MAX)
+		var altura: int = int(round((tb.get_height() - 4) * f))
+		barra.draw_rect(Rect2(ex + 3, ey + tb.get_height() - 2 - altura, tb.get_width() - 6, altura), Color(0.45, 0.78, 0.3) if f > 0.35 else Color(0.85, 0.35, 0.2))
+
+func slot_em(p: Vector2) -> int:
+	var vp: Vector2 = raiz.size
+	for i in range(Defs.TOOLS.size()):
+		if _rect_slot(i, vp).grow(2).has_point(p):
+			return i
+	return -1
+
+func aviso(txt: String, p: Vector2) -> void:
+	var l: Label = _label(raiz, p, txt)
+	var tw: Tween = create_tween()
+	tw.tween_property(l, "position:y", p.y - 14.0, 0.9)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.4)
+	tw.tween_callback(l.queue_free)
+
+func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
+	lbl_dia.text = "Primavera %d" % sim.day
+	lbl_hora.text = sim.hora_texto()
+	lbl_ouro.text = "%d moedas" % sim.gold
+	if String(ctx.get("rotulo", "")) != "":
+		rotulo_ctx.visible = true
+		rotulo_ctx.text = String(ctx.rotulo)
+		rotulo_ctx.modulate = Color(1, 1, 1) if ctx.ok else Color(1, 1, 1, 0.55)
+		rotulo_ctx.position = (pos_tela + Vector2(-rotulo_ctx.get_minimum_size().x * 0.5, -34)).round()
+	else:
+		rotulo_ctx.visible = false
+	barra.queue_redraw()

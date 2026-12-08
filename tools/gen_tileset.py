@@ -1,0 +1,32 @@
+"""python tools/gen_tileset.py <id> "<inferior>" "<superior>" [tile=16]  (1 geracao, lote A/terreno). Salva tiles em godot/art/terrain/<id>/ e registra no manifesto."""
+import json, sys, base64
+sys.path.insert(0, "tools")
+import pl
+rid, low, up = sys.argv[1], sys.argv[2], sys.argv[3]
+ts = int(sys.argv[4]) if len(sys.argv) > 4 else 16
+body = {"lower_description": low, "upper_description": up, "tile_size": {"width": ts, "height": ts}, "mode": "standard", "view": "high top-down", "transition_size": 0.0,
+        "outline": "lineless", "shading": "basic shading"}
+import os
+if os.environ.get("LOWER_REF"):   # PNG de referencia do terreno base (grama aprovada) -> mesma textura/paleta entre tilesets
+    body["lower_reference_image"] = {"type": "base64", "base64": base64.b64encode(open(os.environ["LOWER_REF"], "rb").read()).decode()}
+if os.environ.get("LOWER_ID"):   # reaproveita o terreno BASE (grama) de outro tileset -> mesma textura em todos os tilesets
+    body["lower_base_tile_id"] = os.environ["LOWER_ID"]
+ok, r, e = pl.paid(f"A_tileset_{rid}", "A", "terreno", 1, "/create-tileset", body, note=f"tileset {low} / {up} {ts}px")
+tid = (r.get("last_response") or {}).get("tileset_id") if isinstance(r, dict) else None
+print("ok", ok, "tileset_id", tid, list(r.keys())[:8] if isinstance(r, dict) else None)
+if ok and tid:
+    st, t = pl.call("GET", f"/tilesets/{tid}")
+    d = pl.ROOT / "godot/art/terrain" / rid
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "tileset.json").write_text(json.dumps(t)[:6_000_000])
+    n = 0
+    for tl in t["tileset"]["tiles"]:
+        im = tl["image"]; b = im.get("base64") if isinstance(im, dict) else im
+        c = tl["corners"]
+        key = "".join(c[k][0] for k in ("NW", "NE", "SW", "SE"))   # rotulo bruto da API; normalizado por conteudo logo abaixo (l = base/grama, u = especial)
+        (d / f"{key}.png").write_bytes(base64.b64decode(b)); n += 1
+    import norm_tileset
+    print("normalizacao", norm_tileset.normalizar(d))
+    print("tiles", n, sorted(p.name for p in d.glob("*.png")))
+    for p in d.glob("*.png"):
+        pl.register(f"terrain/{rid}/{p.stem}", str(p.relative_to(pl.ROOT)), e, f"PixelLab /create-tileset tileset_id={tid}")

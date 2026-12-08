@@ -1,0 +1,6 @@
+*.import
+*.import.bak
+__pycache__/
+dist/
+godot/.godot/
+godot/build/

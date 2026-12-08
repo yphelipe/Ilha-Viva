@@ -1,0 +1,84 @@
+name: Fazenda YNOVIQ - CI
+on:
+  push:
+    branches: ['claude/novo-rpg-**', 'novo-rpg/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: 4.6.3-stable
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install pillow
+      - name: Procedencia da arte (manifesto, hash, ledger, reserva)
+        run: python tools/check_art.py
+      - name: Layout do mapa
+        run: python tools/make_layout.py && git diff --exit-code godot/data/farm_layout.json
+      - name: Godot
+        run: |
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Importar
+        run: "$GODOT" --headless --path godot --import
+      - name: Testes da simulacao (positivos e negativos)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log
+          grep -q SIM_TESTES_OK sim.log
+      - name: QA em cena real (jogada completa + capturas)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          mkdir -p qa_out
+          xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" | tee qa.log
+          grep -q "QA_FIM falhas=0" qa.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-capturas, path: qa_out }
+  apk:
+    needs: testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GODOT_VERSION: 4.6.3-stable
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'platform-tools platforms;android-35 build-tools;35.0.0' }
+      - name: Godot e templates oficiais
+        run: |
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/templates.tpz" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          echo "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8  $RUNNER_TEMP/templates.tpz" | sha256sum -c
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.6.3.stable"
+          unzip -jq "$RUNNER_TEMP/templates.tpz" 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/android_source.zip' -d "$HOME/.local/share/godot/export_templates/4.6.3.stable"
+          mkdir -p "$HOME/.config/godot" "$HOME/.android" dist
+          test -f "$HOME/.android/debug.keystore" || keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" "$HOME/.android/debug.keystore" > "$HOME/.config/godot/editor_settings-4.6.tres"
+      - name: Importar e exportar APK arm64 (debug)
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          "$GODOT" --headless --path godot --import
+          "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
+          test -s dist/Fazenda.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Fazenda.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump xmltree --file AndroidManifest.xml dist/Fazenda.apk | tee "$RUNNER_TEMP/manifest.txt" | grep -i screenOrientation
+          grep -E "screenOrientation.*=((\(type 0x1[0-9a-f]\)0x(6|0|8|b))|(0|6|8|11))$" "$RUNNER_TEMP/manifest.txt"
+      - uses: actions/upload-artifact@v4
+        with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
