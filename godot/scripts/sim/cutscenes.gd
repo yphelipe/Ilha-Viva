@@ -3,12 +3,13 @@ extends RefCounted
 ## conditions. Persistence is additive (state.cutscenes, created lazily; old saves migrate untouched). Rewards are idempotent: a
 ## cutscene pays at most once (played[id].reward flag), whether it was watched or skipped. The runner (cutscene_runner.gd) executes steps.
 const PATH="res://design/cutscenes_m07.json"
+const Retratos=preload("res://scripts/retratos.gd")
 ## step type -> required fields (validated at load; unknown types are data errors, never silently ignored)
 const STEP_TYPES={
 	"fade":["para","dur"],            # para: "preto" | "claro"
 	"espera":["dur"],
 	"camera":["para","dur"],          # para: [x,y] | "heroi" | "<ponto nomeado>"; optional zoom
-	"dialogo":["quem","texto"],       # caption panel; auto-advances by reading time, tap/Space advances
+	"dialogo":["quem","texto"],       # caption panel; auto-advances by reading time, tap/Space advances; optional emocao (happy|sad|angry|surprised) troca o retrato
 	"mover":["ator","para"],          # ator: "heroi"; para: [x,y] | "<ponto nomeado>"; optional vel (px/s), correr
 	"olhar":["ator","dir"],           # down|up|left|right
 	"expressao":["ator","nome"],      # exclamacao | interrogacao | reticencias | coracao | suor
@@ -190,6 +191,8 @@ static func validate_defs(dd: Dictionary,points: Array=[]) -> Array:
 				for req in STEP_TYPES[t]:
 					if not s.has(req):
 						errs.append("%s[%d] %s: campo '%s' ausente" % [id,i,t,req])
+				if t=="dialogo" and not Retratos.humor_valido(str(s.get("emocao",""))):
+					errs.append("%s[%d]: emoção de retrato desconhecida '%s'" % [id,i,str(s.get("emocao",""))])
 				if t=="expressao" and not EXPRESSIONS.has(str(s.get("nome",""))):
 					errs.append("%s[%d]: expressão desconhecida" % [id,i])
 				if (t=="camera" or t=="mover") and s.get("para") is String and not points.is_empty() and not (str(s.para)=="heroi" or points.has(str(s.para))):

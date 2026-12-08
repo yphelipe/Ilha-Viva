@@ -352,7 +352,8 @@
     {
      "tipo": "dialogo",
      "quem": "Helena Duarte",
-     "texto": "Vi fumaça na chaminé e fiquei curiosa. Trouxe pão de milho e uma geleia de amora que sobrou do verão."
+     "texto": "Vi fumaça na chaminé e fiquei curiosa. Trouxe pão de milho e uma geleia de amora que sobrou do verão.",
+     "emocao": "happy"
     },
     {
      "tipo": "dialogo",
@@ -362,7 +363,8 @@
     {
      "tipo": "dialogo",
      "quem": "Helena Duarte",
-     "texto": "Quem volta para uma casa como essa precisa de vizinho, não de visita. A venda fica logo ali, e a porta nunca está trancada."
+     "texto": "Quem volta para uma casa como essa precisa de vizinho, não de visita. A venda fica logo ali, e a porta nunca está trancada.",
+     "emocao": "happy"
     },
     {
      "tipo": "expressao",
@@ -373,7 +375,8 @@
     {
      "tipo": "dialogo",
      "quem": "Helena Duarte",
-     "texto": "Cuide bem dessa terra. Ela tem memória, e gosta de quem volta."
+     "texto": "Cuide bem dessa terra. Ela tem memória, e gosta de quem volta.",
+     "emocao": "happy"
     },
     {
      "tipo": "mover",
@@ -530,7 +533,8 @@
     {
      "tipo": "dialogo",
      "quem": "Helena Duarte",
-     "texto": "Hoje é meu aniversário, e a venda ficou tão cheia de gente com pressa que ninguém sentou comigo. Então vim eu mesma sentar com alguém."
+     "texto": "Hoje é meu aniversário, e a venda ficou tão cheia de gente com pressa que ninguém sentou comigo. Então vim eu mesma sentar com alguém.",
+     "emocao": "happy"
     },
     {
      "tipo": "dialogo",
@@ -540,7 +544,8 @@
     {
      "tipo": "dialogo",
      "quem": "Helena Duarte",
-     "texto": "Quem soube foi o vale inteiro, esse povo comenta tudo. Trouxe uma fatia do bolo de fubá da minha mãe; a receita ela nunca escreveu, eu aprendi olhando."
+     "texto": "Quem soube foi o vale inteiro, esse povo comenta tudo. Trouxe uma fatia do bolo de fubá da minha mãe; a receita ela nunca escreveu, eu aprendi olhando.",
+     "emocao": "surprised"
     },
     {
      "tipo": "expressao",
@@ -551,7 +556,8 @@
     {
      "tipo": "dialogo",
      "quem": "Helena Duarte",
-     "texto": "Fazia tempo que esta casa não recebia mesa posta. Fica bem nela. Quando quiser, a porta da venda continua sem tranca."
+     "texto": "Fazia tempo que esta casa não recebia mesa posta. Fica bem nela. Quando quiser, a porta da venda continua sem tranca.",
+     "emocao": "happy"
     },
     {
      "tipo": "mover",
@@ -643,7 +649,8 @@
     {
      "tipo": "dialogo",
      "quem": "Tobias Wren",
-     "texto": "Os ovos eu comi no mesmo dia. Mas vim por outra coisa: fazia tempo que eu não passava pela frente desta casa sem desviar o olhar."
+     "texto": "Os ovos eu comi no mesmo dia. Mas vim por outra coisa: fazia tempo que eu não passava pela frente desta casa sem desviar o olhar.",
+     "emocao": "happy"
     },
     {
      "tipo": "dialogo",
@@ -653,7 +660,8 @@
     {
      "tipo": "dialogo",
      "quem": "Tobias Wren",
-     "texto": "Troquei o telhado dela duas vezes. Meu avô levantou aquele celeiro, e eu ajudei a assentar a última viga. Naquele tempo tinha cheiro de pão aqui na varanda."
+     "texto": "Troquei o telhado dela duas vezes. Meu avô levantou aquele celeiro, e eu ajudei a assentar a última viga. Naquele tempo tinha cheiro de pão aqui na varanda.",
+     "emocao": "sad"
     },
     {
      "tipo": "expressao",
@@ -664,12 +672,14 @@
     {
      "tipo": "dialogo",
      "quem": "Tobias Wren",
-     "texto": "Não quero pagamento, nem agradecimento. Só vi você consertando a cerca do jeito certo e achei que alguém devia saber o que aquela madeira aguenta."
+     "texto": "Não quero pagamento, nem agradecimento. Só vi você consertando a cerca do jeito certo e achei que alguém devia saber o que aquela madeira aguenta.",
+     "emocao": "sad"
     },
     {
      "tipo": "dialogo",
      "quem": "Tobias Wren",
-     "texto": "Quando quiser, eu mostro como a gente emenda uma viga. Vale mais que qualquer prego."
+     "texto": "Quando quiser, eu mostro como a gente emenda uma viga. Vale mais que qualquer prego.",
+     "emocao": "happy"
     },
     {
      "tipo": "mover",
@@ -761,7 +771,8 @@
     {
      "tipo": "dialogo",
      "quem": "Clara Whitfield",
-     "texto": "Cheguei aqui seguindo um surto de verminose em galinheiro. Era para ser uma semana. Já faz mais tempo do que eu quero contar."
+     "texto": "Cheguei aqui seguindo um surto de verminose em galinheiro. Era para ser uma semana. Já faz mais tempo do que eu quero contar.",
+     "emocao": "surprised"
     },
     {
      "tipo": "dialogo",
@@ -776,7 +787,8 @@
     {
      "tipo": "dialogo",
      "quem": "Clara Whitfield",
-     "texto": "Passou. O que ficou foi o hábito de ser esperada: alguém abre a porteira, serve café, pergunta pela galinha doente pelo nome. Na cidade ninguém sabia o meu."
+     "texto": "Passou. O que ficou foi o hábito de ser esperada: alguém abre a porteira, serve café, pergunta pela galinha doente pelo nome. Na cidade ninguém sabia o meu.",
+     "emocao": "sad"
     },
     {
      "tipo": "expressao",
@@ -787,7 +799,8 @@
     {
      "tipo": "dialogo",
      "quem": "Clara Whitfield",
-     "texto": "Vou ficar. Não é promessa a ninguém, é só que eu parei de procurar a estrada de volta. Quando precisar de uma segunda opinião sobre os seus bichos, é só me chamar."
+     "texto": "Vou ficar. Não é promessa a ninguém, é só que eu parei de procurar a estrada de volta. Quando precisar de uma segunda opinião sobre os seus bichos, é só me chamar.",
+     "emocao": "happy"
     },
     {
      "tipo": "mover",

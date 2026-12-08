@@ -556,7 +556,9 @@ static func talk(state: Dictionary,id: String,world: Dictionary,roll: float) -> 
 				break
 	var text: String="Bom te ver por aqui."
 	var line_id: String="fallback"
+	var emocao: String=""
 	if not pick.is_empty():
+		emocao=str(pick.get("emocao",""))
 		line_id=str(pick.id)
 		text=str(pick.texto)
 		if text.contains("{diagnostico}"):
@@ -578,7 +580,7 @@ static func talk(state: Dictionary,id: String,world: Dictionary,roll: float) -> 
 	AgentAI.remember(r.mem,"conversou_com_jogador",r.pos,float(world.day),1.0)
 	r.needs.social=minf(1.0,float(r.needs.social)+0.15)
 	_trace(r,world,"conversou","falou com o jogador (%s)" % line_id)
-	return {"id":line_id,"nome":str(d.nome),"profissao":str(d.profissao),"texto":text,"relacao":int(rp.value)}
+	return {"id":line_id,"nome":str(d.nome),"profissao":str(d.profissao),"texto":text,"relacao":int(rp.value),"emocao":emocao}
 
 static func validate(state: Dictionary) -> String:
 	if not state.has("moradores"):

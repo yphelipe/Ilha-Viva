@@ -306,6 +306,9 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE=1 timeout 300 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1170x540 -- --campaign --predios --capture-dir="$RUNNER_TEMP/predios" 2>&1 | tee "$RUNNER_TEMP/predios_cena.log"
           grep -q "M18_PREDIOS_CENA_TOTAL defeitos=0" "$RUNNER_TEMP/predios_cena.log"
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/predios_cena.log"; then exit 1; fi
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300 xvfb-run -a "$GODOT" --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1170x540 -- --campaign --dialogos --capture-dir="$RUNNER_TEMP/dialogos" 2>&1 | tee "$RUNNER_TEMP/dialogos.log"
+          grep -q "M18_DIALOGOS_TOTAL defeitos=0" "$RUNNER_TEMP/dialogos.log"
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' "$RUNNER_TEMP/dialogos.log"; then exit 1; fi
           python - <<'PY'
           from PIL import Image
           from pathlib import Path

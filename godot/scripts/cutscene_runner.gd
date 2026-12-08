@@ -320,16 +320,24 @@ func _exec(s: Dictionary) -> void:
 		"dialogo":
 			who_label.text=str(s.quem)
 			text_label.text=str(s.texto)
-			var rt: Texture2D=Retratos.textura(str(s.quem))
+			var emo: String=str(s.get("emocao",""))
+			var rt: Texture2D=Retratos.textura(str(s.quem),emo)
 			portrait.texture=rt
 			portrait_frame.visible=rt!=null
 			box.visible=true
 			advance_req=false
 			var need: float=float(s.get("dur",Cutscenes.reading_time(str(s.texto))))
 			var t3: float=0.0
+			var fala_ate: float=minf(need,0.35+0.05*float(str(s.texto).length()))
+			var boca_ant: String="rest"
 			while t3<need and not skip and not (advance_req and t3>0.3):
 				await get_tree().process_frame
 				t3+=_tick(get_process_delta_time())
+				if emo!="" and rt!=null:
+					var bc: String=Retratos.boca_no_tempo(t3,fala_ate)
+					if bc!=boca_ant:
+						boca_ant=bc
+						portrait.texture=Retratos.textura(str(s.quem),emo,bc)
 			box.visible=false
 		"mover":
 			await _move(s)

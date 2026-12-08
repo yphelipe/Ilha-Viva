@@ -1969,7 +1969,7 @@ func talk_to(id: String) -> void:
 	if is_instance_valid(cutscene) and bool(cutscene.get("running")):
 		return
 	var line: Dictionary=Moradores.talk(sim.state,id,resident_world(),randf())
-	var def: Dictionary={"titulo":"Conversa","pulavel":true,"passos":[{"tipo":"dialogo","quem":"%s • %s" % [line.nome,line.profissao],"texto":str(line.texto)}]}
+	var def: Dictionary={"titulo":"Conversa","pulavel":true,"passos":[{"tipo":"dialogo","quem":"%s • %s" % [line.nome,line.profissao],"texto":str(line.texto),"emocao":str(line.get("emocao",""))}]}
 	var dialogue: Node=start_dialogue(def)
 	if is_instance_valid(dialogue):
 		dialogue.set_meta("resident_id",id)
@@ -2553,6 +2553,8 @@ func _capture(folder: String) -> void:
 		ok=await preload("res://scripts/qa_antes_depois.gd").run(self,folder)
 	elif "--cena" in OS.get_cmdline_user_args():
 		ok=await preload("res://scripts/qa_cena.gd").run(self,folder)
+	elif "--dialogos" in OS.get_cmdline_user_args():
+		ok=await preload("res://scripts/qa_dialogos.gd").run(self,folder)
 	elif "--predios" in OS.get_cmdline_user_args():
 		ok=preload("res://scripts/qa_predios.gd").run(self,folder)
 	elif "--colisoes" in OS.get_cmdline_user_args():
