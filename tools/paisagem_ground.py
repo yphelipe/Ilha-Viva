@@ -6,6 +6,7 @@ Uso: python tools/paisagem_ground.py [tamanho_tile=32]"""
 import json, base64, io, sys, shutil, colorsys
 from pathlib import Path
 import numpy as np
+from ground_material import grass_tone
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "godot/art_pixellab/paisagem"
@@ -129,17 +130,14 @@ def grade_season(im, s):
     for name, m in (("grama", green), ("terra", dirt), ("agua", water)):
         if not m.any():
             continue
-        lo, hi = np.percentile(lum[m], 4), np.percentile(lum[m], 96)
-        t = np.clip((lum - lo) / max(hi - lo, 1e-4), 0, 1)
         if name == "grama":
-            t = np.clip(t + _patches(t.shape, s, 11, 0.15, 4), 0, 1)   # manchas amplas: o campo deixa de ser uma cor chapada
+            # Evitar esticar a microtextura do tile até os extremos de luz/sombra.
+            # A paleta sazonal existente continua; não adicionar manchas/ruído ao chão.
+            t = grass_tone(lum)
+        else:
+            lo, hi = np.percentile(lum[m], 4), np.percentile(lum[m], 96)
+            t = np.clip((lum - lo) / max(hi - lo, 1e-4), 0, 1)
         tgt = _ramp(t, tk[name])
-        if name == "grama":
-            # manchas de matiz secundário (flores/folhas secas/neve rala) vindas dos acentos da estação
-            acc = [_hex(x) for x in tk["acentos"]]
-            for j, c in enumerate(acc):
-                m2 = _patches(t.shape, s * 7 + j, 17, 1.0) > (0.74 if s != 3 else 0.82)
-                tgt = np.where(m2[..., None], tgt * 0.78 + c * 0.22, tgt)
         k = float(tk["mix"][name])
         out = np.where(m[..., None], rgb * (1 - k) + tgt * k, out)
     out = _refine_dirt(out, dirt)
