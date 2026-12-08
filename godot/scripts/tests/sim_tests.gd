@@ -16,6 +16,7 @@ func _por(s: Object, cell: Vector2i, facing: String) -> void:
 
 func _init() -> void:
 	var s = FarmSim.new()
+	s.clima_forcado = "sol"                                 # o ciclo agricola basico e testado sem chuva; o clima tem bateria propria abaixo
 	var plot := Vector2i(8, 13)
 	# ---------- estado inicial
 	check(s.day == 1 and s.energy == 100 and s.water == Defs.CAN_CAPACITY and s.inv.semente_nabo == 12, "estado inicial")
@@ -91,7 +92,7 @@ func _init() -> void:
 	check(s.lay.gatilho(s.alvo()).get("tipo", "") == "galinheiro", "gatilho do galinheiro conhecido")
 	s.pos = FarmSim._centro(Vector2i(18, 8)); s.facing = "cima"          # alvo (18,7) = porta do galinheiro (17+1, base 7)
 	check(s.contexto().tipo == "ovos" and s.usar().ok and s.inv.ovo == 2 and s.ovos_prontos == 0, "pegar ovos")
-	check(not s.usar().ok, "pegar ovos sem ovos: falha")
+	check(s.contexto().tipo == "alimentar" and s.ovos_prontos == 0, "sem ovos o galinheiro oferece racao (nao ha ovo para pegar)")
 	# ---------- movimento e colisão
 	var m = FarmSim.new()
 	var p0: Vector2 = m.pos
@@ -180,7 +181,180 @@ func _init() -> void:
 	for i in range(30):
 		a1.mover(Vector2(1, 0.3), 0.04); a2.mover(Vector2(1, 0.3), 0.04)
 	check(a1.pos == a2.pos, "determinismo do movimento")
+	_calendario_clima()
+	_galinhas_e_catalogo()
+	_save_v2()
 	print("SIM_TESTES ", JSON.stringify({"falhas": falhas.size()}))
 	if falhas.is_empty():
 		print("SIM_TESTES_OK")
 	quit(0 if falhas.is_empty() else 1)
+
+# ---------------------------------------------------------------- calendario, estacoes e clima
+func _calendario_clima() -> void:
+	var s = FarmSim.new()
+	check(s.data_texto() == "Primavera 1" and s.ano() == 1 and s.dia_semana() == "Seg", "dia 1: Primavera 1, ano 1, Seg")
+	var casos := {28: [0, 28], 29: [1, 1], 56: [1, 28], 57: [2, 1], 85: [3, 1], 112: [3, 28], 113: [0, 1]}
+	for d in casos.keys():
+		check(s.estacao(d) == casos[d][0] and s.dia_da_estacao(d) == casos[d][1], "calendario dia %d" % d)
+	check(s.ano(112) == 1 and s.ano(113) == 2 and s.dia_semana(8) == "Seg" and s.dia_semana(7) == "Dom", "ano e semana viram corretamente")
+	check(FarmSim.clima_do_dia(1) == "sol", "dia 1 sempre sol")
+	var igual: bool = true
+	for d in range(1, 400):
+		igual = igual and FarmSim.clima_do_dia(d) == FarmSim.clima_do_dia(d)
+	check(igual, "clima deterministico por dia")
+	# distribuicao por estacao (10 anos): neve so no inverno, chuva nunca no inverno, proporcoes perto dos pesos
+	for est in range(4):
+		var cont := {"sol": 0, "nublado": 0, "chuva": 0, "neve": 0}
+		var n: int = 0
+		for ano in range(10):
+			for dd in range(1, 29):
+				var d: int = ano * 112 + est * 28 + dd
+				if d == 1:
+					continue
+				cont[FarmSim.clima_do_dia(d)] += 1
+				n += 1
+		for i in range(4):
+			var peso: int = Defs.PESOS_CLIMA[est][i]
+			var obs: float = 100.0 * float(cont[Defs.CLIMAS[i]]) / float(n)
+			check(absf(obs - float(peso)) <= 12.0, "estacao %d clima %s: %.0f%% vs peso %d%%" % [est, Defs.CLIMAS[i], obs, peso])
+			if peso == 0:
+				check(cont[Defs.CLIMAS[i]] == 0, "estacao %d nunca tem %s" % [est, Defs.CLIMAS[i]])
+	# chuva rega sozinha (positivo) e sol nao (negativo)
+	for modo in ["chuva", "sol"]:
+		var r = FarmSim.new()
+		r.clima_forcado = modo
+		_por(r, Vector2i(8, 12), "baixo")
+		r.tool_idx = 0; check(r.usar().ok, "lavrar (%s)" % modo)
+		r.tool_idx = 2; check(r.usar().ok, "plantar (%s)" % modo)
+		r.dormir(false)
+		var molhado: bool = r.soil[Vector2i(8, 13)].molhado
+		check(molhado == (modo == "chuva"), "manha de %s: solo molhado=%s" % [modo, str(molhado)])
+		if modo == "chuva":
+			_por(r, Vector2i(8, 12), "baixo")
+			r.tool_idx = 1
+			check(not r.contexto().ok and r.contexto().rotulo == "A chuva já regou", "regar sob chuva: dispensado")
+			r.dormir(false)
+			check(r.soil[Vector2i(8, 13)].idade == 1, "2a noite (solo molhado pela chuva da manha): cresce 1 dia sem regador")
+			r.dormir(false)
+			check(r.soil[Vector2i(8, 13)].idade == 2, "3a noite: cresce mais 1 dia, sempre sem regador")
+		else:
+			check(r.soil[Vector2i(8, 13)].idade == 0, "sem regar e sem chuva: nao cresce")
+	# inverno: solo congelado (nao lavra), plantio fora de epoca
+	var w = FarmSim.new()
+	w.day = 85; w.clima_forcado = "neve"
+	_por(w, Vector2i(8, 12), "baixo")
+	w.tool_idx = 0
+	var cw: Dictionary = w.contexto()
+	check(not cw.ok and cw.rotulo == "Solo congelado", "inverno: enxada mostra solo congelado")
+	var rw: Dictionary = w.usar()
+	check(not rw.ok and rw.motivo == "solo_congelado" and w.soil.is_empty() and w.energy == 100, "inverno: lavrar falha sem mudar estado nem gastar energia")
+	w.soil[Vector2i(8, 13)] = {"lavrado": true, "molhado": false, "cultura": "", "idade": 0}
+	w.tool_idx = 2
+	check(not w.contexto().ok and w.contexto().rotulo == "Fora de época", "inverno: sementes fora de epoca")
+	var rp: Dictionary = w.usar()
+	check(not rp.ok and rp.motivo == "fora_de_epoca" and int(w.inv.semente_nabo) == 12, "inverno: plantar falha e preserva semente")
+	# virada de estacao: nabo planta na ultima semana do outono morre ao chegar o inverno; nao morre antes
+	var v = FarmSim.new()
+	v.clima_forcado = "sol"
+	v.day = 83
+	v.soil[Vector2i(8, 13)] = {"lavrado": true, "molhado": false, "cultura": "nabo", "idade": 1}
+	v.dormir(false)
+	check(v.day == 84 and v.soil[Vector2i(8, 13)].cultura == "nabo" and v.perdas_estacao == 0, "dentro do outono: cultura sobrevive")
+	v.dormir(false); v.dormir(false)
+	check(v.day == 86, "avanca ao inverno")
+	var v2 = FarmSim.new()
+	v2.clima_forcado = "sol"
+	v2.day = 84
+	v2.soil[Vector2i(8, 13)] = {"lavrado": true, "molhado": true, "cultura": "nabo", "idade": 3}
+	v2.dormir(false)
+	check(v2.day == 85 and v2.soil[Vector2i(8, 13)].cultura == "" and v2.perdas_estacao == 1 and "virou_estacao" in v2.log, "virada para inverno: cultura morre e e contada")
+	# previsao de amanha = clima real de amanha
+	var pv = FarmSim.new()
+	pv.day = 40
+	var amanha: String = pv.previsao()
+	pv.dormir(false)
+	check(amanha == pv.clima, "previsao confere com o clima do dia seguinte")
+
+# ---------------------------------------------------------------- galinhas (racao/ovos), catalogo e entregas
+func _galinhas_e_catalogo() -> void:
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"
+	# dia 1: galinhas ja alimentadas -> 2 ovos na manha seguinte; sem alimentar de novo, nao ha ovos novos
+	s.dormir(false)
+	check(s.ovos_prontos == 2 and s.alimentadas == 0, "alimentadas no dia 1 botam 2 ovos")
+	s.dormir(false)
+	check(s.ovos_prontos == 2, "sem racao no dia 2: nenhum ovo novo (os 2 antigos ficam)")
+	_por(s, Vector2i(18, 8), "cima")
+	check(s.contexto().tipo == "ovos" and s.contexto().ok, "coop: ovos prontos tem prioridade")
+	check(s.usar().ok and s.inv.ovo == 2 and s.ovos_prontos == 0, "coletar ovos")
+	var c: Dictionary = s.contexto()
+	check(c.tipo == "alimentar" and c.ok and c.rotulo == "Dar ração (6)", "coop: sem ovos, oferece racao")
+	check(s.usar().ok and s.inv.racao == 4 and s.alimentadas == 2, "alimentar gasta 1 racao por galinha")
+	check(s.contexto().rotulo == "Galinhas satisfeitas" and not s.contexto().ok, "todas alimentadas: satisfeitas")
+	var antes: Dictionary = s.para_dict()
+	check(not s.usar().ok and JSON.stringify(s.para_dict()) == JSON.stringify(antes), "alimentar de novo: falha sem mudar estado")
+	s.dormir(false)
+	check(s.ovos_prontos == 2, "racao dada -> 2 ovos")
+	# sem racao: nao alimenta e nao muda estado; racao parcial alimenta so parte
+	s.alimentadas = 0; s.ovos_prontos = 0; s.inv.racao = 0
+	var sr: Dictionary = s.usar()
+	check(not sr.ok and sr.motivo == "sem_racao" and s.alimentadas == 0, "sem racao: falha sem mudar estado")
+	s.inv.racao = 1
+	check(s.usar().ok and s.alimentadas == 1 and s.inv.racao == 0, "racao parcial alimenta uma galinha")
+	# acumulo de ovos tem limite (2 por vaga)
+	s.ovos_prontos = 7; s.alimentadas = 2
+	s.dormir(false)
+	check(s.ovos_prontos == 8, "ovos acumulados respeitam o limite de 2 por vaga")
+	# catalogo na placa: contexto, compra, entrega so no dia seguinte
+	var k = FarmSim.new()
+	k.clima_forcado = "sol"
+	_por(k, Vector2i(38, 19), "cima")
+	check(k.contexto().tipo == "catalogo" and k.contexto().ok and k.usar().ok, "placa abre o catalogo")
+	var ouro: int = k.gold
+	check(k.comprar("semente_nabo").ok and k.gold == ouro - 90 and k.inv.semente_nabo == 12 and k.entregas.semente_nabo == 5, "comprar sementes: paga agora, nada no inventario ainda")
+	check(not k.comprar("semente_nabo").ok and k.gold == 10 and k.entregas.semente_nabo == 5, "sem moedas: recusa e preserva tudo")
+	check(k.comprar("semente_nabo").motivo == "sem_moedas", "motivo sem_moedas")
+	check(k.comprar("xyz").motivo == "item_desconhecido" and k.gold == 10, "item desconhecido")
+	k.dormir(false)
+	check(k.inv.semente_nabo == 17 and k.entregas.is_empty() and "entrega" in k.log, "entrega chega na manha seguinte")
+	# galinhas e vagas
+	var g = FarmSim.new()
+	g.clima_forcado = "sol"; g.gold = 5000
+	check(g.comprar("galinha").ok and g.comprar("galinha").ok, "compra 2 galinhas (4 vagas)")
+	check(g.comprar("galinha").motivo == "galinheiro_cheio", "vagas contam as entregas pendentes")
+	g.dormir(false)
+	check(g.galinhas == 4, "galinhas chegam")
+	check(g.comprar("galinha").motivo == "galinheiro_cheio" and g.gold == 5000 - 600, "galinheiro cheio recusa e nao cobra")
+	check(g.comprar("ampliacao").ok and g.vagas_galinheiro == 4, "ampliacao paga, so vale amanha")
+	g.dormir(false)
+	check(g.vagas_galinheiro == 6, "ampliacao: 6 vagas")
+	g.comprar("ampliacao"); g.dormir(false)
+	check(g.vagas_galinheiro == 8, "ampliacao: 8 vagas (maximo)")
+	var ouro2: int = g.gold
+	check(g.comprar("ampliacao").motivo == "ampliacao_maxima" and g.gold == ouro2, "alem do maximo: recusa sem cobrar")
+	check(g.comprar("galinha").ok and g.comprar("galinha").ok, "agora cabem mais galinhas")
+	g.dormir(false)
+	check(g.galinhas == 6, "6 galinhas")
+
+# ---------------------------------------------------------------- save v2 e migracao do v1
+func _save_v2() -> void:
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"; s.gold = 900
+	s.comprar("galinha"); s.alimentadas = 1; s.day = 60
+	var d: Dictionary = s.para_dict()
+	check(int(d.versao) == 2 and d.has("alimentadas") and d.has("vagas") and d.entregas.galinha == 1, "save v2 inclui racao/vagas/entregas")
+	var t = FarmSim.new()
+	check(t.de_dict(JSON.parse_string(JSON.stringify(d))) == "" and t.entregas.galinha == 1 and t.alimentadas == 1 and t.clima == FarmSim.clima_do_dia(60), "roundtrip v2 + clima derivado do dia")
+	# migracao v1: sem campos novos
+	var v1: Dictionary = d.duplicate(true)
+	v1.versao = 1
+	for k in ["alimentadas", "vagas", "entregas"]:
+		v1.erase(k)
+	var u = FarmSim.new()
+	check(u.de_dict(v1) == "" and u.vagas_galinheiro == 4 and u.alimentadas == u.galinhas and u.entregas.is_empty(), "migra save v1 para os padroes")
+	# invalidos: nao tocam o estado
+	var base: String = JSON.stringify(u.para_dict())
+	for caso in [["vagas", 3], ["vagas", 9], ["alimentadas", 99], ["entregas", {"galinha": -1}], ["entregas", 5], ["galinhas", 20]]:
+		var bad: Dictionary = d.duplicate(true)
+		bad[caso[0]] = caso[1]
+		check(u.de_dict(bad) != "" and JSON.stringify(u.para_dict()) == base, "save invalido recusado: %s=%s" % [caso[0], str(caso[1])])

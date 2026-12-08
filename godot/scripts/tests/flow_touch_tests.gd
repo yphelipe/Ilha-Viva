@@ -138,6 +138,7 @@ func rodar() -> void:
 	m._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	check(FileAccess.get_file_as_string(PATH) == antes, "pausar antes de Continuar preserva save")
 	check(m._escolher_titulo(true) and m.sim.gold == 777, "Continuar restaura a partida")
+	m.sim.clima_forcado = "sol"   # o ciclo agricola por toque e isolado do clima (chuva/neve tem testes proprios em sim_tests)
 	check(not m.pausado and m.touch.ativo, "menu libera entrada somente apos carga")
 	# Joystick e comandos simultâneos, cancelamento e repetição de press.
 	var p0 := Vector2(35, 100)

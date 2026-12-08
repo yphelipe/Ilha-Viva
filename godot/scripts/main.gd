@@ -176,6 +176,9 @@ func _agir() -> void:
 		if anim != "":
 			world.tocar_acao(anim)
 			acao_bloqueio = 0.57
+		if String(r.tipo) == "catalogo":
+			_abrir_catalogo()
+			return
 		hud.aviso(_texto_ok(String(r.tipo)), tela + Vector2(-14, -40))
 		world.redesenhar()
 		if String(r.tipo) == "dormir":
@@ -183,16 +186,33 @@ func _agir() -> void:
 	elif r.motivo != "nada_aqui":
 		hud.aviso(_texto_erro(String(r.motivo)), tela + Vector2(-24, -40))
 
+func _abrir_catalogo() -> void:
+	pausado = true
+	touch.limpar_entrada()
+	touch.definir_ativo(false)
+	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
+	add_child(cat)
+	cat.abrir(sim, fonte)
+	cat.fechado.connect(func() -> void:
+		pausado = false
+		touch.definir_ativo(true))
+
 func _novo_dia() -> void:
 	var salvo: bool = _salvar_sessao()
 	world.redesenhar()
-	var texto: String = "Dia %d" % sim.day
+	var texto: String = "%s - %s" % [sim.data_texto(), String(hud.NOMES_CLIMA.get(sim.clima, ""))]
 	if not _modo_captura():
 		texto += " - salvo" if salvo else " - falha ao salvar"
 	hud.aviso(texto, Vector2(190, 100))
+	if not sim.ultima_entrega.is_empty():
+		hud.aviso("Suas compras chegaram", Vector2(190, 118))
+	if sim.perdas_estacao > 0:
+		hud.aviso("Nova estação: %d cultura(s) perdida(s)" % sim.perdas_estacao, Vector2(160, 136))
+	elif sim.dia_da_estacao() == Defs.DIAS_ESTACAO:
+		hud.aviso("Último dia da estação", Vector2(190, 136))
 
 func _texto_ok(t: String) -> String:
-	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso"}.get(t, "ok")
+	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
-	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio"}.get(m, "Nao da")
+	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração"}.get(m, "Nao da")

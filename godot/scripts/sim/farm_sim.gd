@@ -11,7 +11,7 @@ var gold: int = 100
 var energy: int = Defs.ENERGY_MAX
 var water: int = Defs.CAN_CAPACITY
 var tool_idx: int = 0
-var inv: Dictionary = {"semente_nabo": 12, "nabo": 0, "ovo": 0}
+var inv: Dictionary = {"semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 6}
 var soil: Dictionary = {}                 # Vector2i -> {"lavrado":bool,"molhado":bool,"cultura":String,"idade":int}
 var remessa: Dictionary = {}              # item -> quantidade (vendida ao dormir)
 var ovos_prontos: int = 0
@@ -21,10 +21,18 @@ var pos: Vector2 = Vector2.ZERO          # px do PÉ do jogador (centro da base)
 var facing: String = "baixo"
 var log: Array = []                       # eventos recentes ("lavrou", "plantou"...) para feedback e testes
 var dormiu_tarde: bool = false
+var alimentadas: int = 2                   # galinhas alimentadas hoje (so as alimentadas botam ovo na noite); comeca alimentadas no dia 1
+var vagas_galinheiro: int = Defs.VAGAS_GALINHEIRO_BASE
+var entregas: Dictionary = {}              # item -> qtd comprada no catalogo, chega na manha seguinte
+var clima: String = "sol"
+var clima_forcado: String = ""               # gancho de teste (nao salvo): fixa o clima para isolar ciclos agricolas
+var ultima_entrega: Dictionary = {}           # o que chegou na manha atual (feedback)
+var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
 
 func _init(layout: Object = null) -> void:
 	lay = layout if layout != null else Layout.carregar()
 	pos = _centro(lay.spawn)
+	clima = clima_do_dia(day)
 
 static func _centro(c: Vector2i) -> Vector2:
 	return Vector2(c.x * Defs.TILE + Defs.TILE * 0.5, c.y * Defs.TILE + Defs.TILE - 2)
@@ -129,6 +137,48 @@ func hora_texto() -> String:
 	var t: int = int(minute) % (24 * 60)
 	return "%02d:%02d" % [t / 60, (t % 60) / 10 * 10]
 
+# ---------------------------------------------------------------- calendario e clima
+func estacao(d: int = -1) -> int:
+	var dd: int = day if d < 0 else d
+	return ((dd - 1) / Defs.DIAS_ESTACAO) % 4
+
+func dia_da_estacao(d: int = -1) -> int:
+	var dd: int = day if d < 0 else d
+	return ((dd - 1) % Defs.DIAS_ESTACAO) + 1
+
+func ano(d: int = -1) -> int:
+	var dd: int = day if d < 0 else d
+	return (dd - 1) / (Defs.DIAS_ESTACAO * 4) + 1
+
+func dia_semana(d: int = -1) -> String:
+	var dd: int = day if d < 0 else d
+	return Defs.SEMANA[(dd - 1) % 7]
+
+func data_texto() -> String:
+	return "%s %d" % [Defs.ESTACOES[estacao()], dia_da_estacao()]
+
+## Clima deterministico por dia (sem estado a salvar, previsivel para a previsao de amanha). Dia 1 e sempre de sol.
+static func clima_do_dia(d: int) -> String:
+	if d <= 1:
+		return "sol"
+	var h: int = (d * 1103515245 + 12345) & 0x7fffffff
+	h = (h ^ (h >> 13)) & 0x7fffffff
+	h = (h * 1274126177) & 0x7fffffff
+	var r: int = (h >> 4) % 100
+	var est: int = ((d - 1) / Defs.DIAS_ESTACAO) % 4
+	var acc: int = 0
+	for i in range(Defs.CLIMAS.size()):
+		acc += int(Defs.PESOS_CLIMA[est][i])
+		if r < acc:
+			return Defs.CLIMAS[i]
+	return "sol"
+
+func previsao() -> String:
+	return clima_do_dia(day + 1)
+
+func planta_em_epoca(cultura: String) -> bool:
+	return Defs.CROPS.has(cultura) and estacao() in Defs.CROPS[cultura].estacoes
+
 # ---------------------------------------------------------------- contexto e ferramentas
 ## O que acontece se o jogador usar a ferramenta atual / interagir na célula alvo. {tipo, rotulo, ok}
 func contexto() -> Dictionary:
@@ -139,7 +189,13 @@ func contexto() -> Dictionary:
 		return {"tipo": "nada", "rotulo": "", "ok": false}
 	var g: Dictionary = lay.gatilho(c)
 	if g.get("tipo", "") == "galinheiro":
-		return {"tipo": "ovos", "rotulo": "Pegar ovos (%d)" % ovos_prontos, "ok": ovos_prontos > 0}
+		if ovos_prontos > 0:
+			return {"tipo": "ovos", "rotulo": "Pegar ovos (%d)" % ovos_prontos, "ok": true}
+		if alimentadas < galinhas:
+			return {"tipo": "alimentar", "rotulo": "Dar ração (%d)" % int(inv.get("racao", 0)), "ok": int(inv.get("racao", 0)) > 0}
+		return {"tipo": "ovos", "rotulo": "Galinhas satisfeitas", "ok": false}
+	if g.get("tipo", "") == "catalogo":
+		return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
 	if g.get("tipo", "") == "remessa":
 		var n: int = int(inv.get("nabo", 0)) + int(inv.get("ovo", 0))
 		return {"tipo": "remessa", "rotulo": "Despachar (%d)" % n, "ok": n > 0}
@@ -148,14 +204,20 @@ func contexto() -> Dictionary:
 	match tool_name():
 		"enxada":
 			if terr == "f" and not s.get("lavrado", false) and lay.objeto_em(c) == "":
+				if estacao() == 3:
+					return {"tipo": "lavrar", "rotulo": "Solo congelado", "ok": false}
 				return {"tipo": "lavrar", "rotulo": "Lavrar", "ok": true}
 		"regador":
 			if terr == "w":
 				return {"tipo": "encher", "rotulo": "Encher regador", "ok": water < Defs.CAN_CAPACITY}
 			if s.get("lavrado", false) and not s.get("molhado", false):
 				return {"tipo": "regar", "rotulo": "Regar", "ok": water > 0}
+			if s.get("lavrado", false) and s.get("molhado", false) and clima == "chuva":
+				return {"tipo": "nada", "rotulo": "A chuva já regou", "ok": false}
 		"sementes":
 			if s.get("lavrado", false) and String(s.get("cultura", "")) == "":
+				if not planta_em_epoca("nabo"):
+					return {"tipo": "plantar", "rotulo": "Fora de época", "ok": false}
 				return {"tipo": "plantar", "rotulo": "Plantar nabo", "ok": int(inv.semente_nabo) > 0}
 		"mao":
 			var cu: String = String(s.get("cultura", ""))
@@ -201,6 +263,12 @@ func usar() -> Dictionary:
 		"ovos":
 			inv.ovo = int(inv.ovo) + ovos_prontos
 			ovos_prontos = 0
+		"alimentar":
+			var n: int = mini(int(inv.racao), galinhas - alimentadas)
+			inv.racao = int(inv.racao) - n * Defs.RACAO_POR_GALINHA
+			alimentadas += n
+		"catalogo":
+			pass
 		"remessa":
 			for k in ["nabo", "ovo"]:
 				if int(inv.get(k, 0)) > 0:
@@ -212,14 +280,35 @@ func usar() -> Dictionary:
 	log.append(tipo)
 	return {"ok": true, "tipo": tipo, "motivo": ""}
 
+## Compra no catalogo: paga agora, entrega na manha seguinte. Nunca muda o estado quando falha.
+func comprar(id: String) -> Dictionary:
+	var item: Dictionary = {}
+	for e in Defs.CATALOGO:
+		if String(e.id) == id:
+			item = e
+	if item.is_empty():
+		return {"ok": false, "motivo": "item_desconhecido"}
+	if gold < int(item.preco):
+		return {"ok": false, "motivo": "sem_moedas"}
+	if id == "galinha" and galinhas + int(entregas.get("galinha", 0)) >= vagas_galinheiro:
+		return {"ok": false, "motivo": "galinheiro_cheio"}
+	if id == "ampliacao" and vagas_galinheiro + 2 * (1 + int(entregas.get("ampliacao", 0))) > Defs.VAGAS_GALINHEIRO_MAX:
+		return {"ok": false, "motivo": "ampliacao_maxima"}
+	gold -= int(item.preco)
+	entregas[id] = int(entregas.get(id, 0)) + int(item.qtd)
+	log.append("comprou_" + id)
+	return {"ok": true, "motivo": ""}
+
 func _motivo(tipo: String) -> String:
 	match tipo:
 		"regar": return "regador_vazio"
-		"plantar": return "sem_sementes"
+		"plantar": return "fora_de_epoca" if not planta_em_epoca("nabo") else "sem_sementes"
 		"colher": return "ainda_crescendo"
 		"ovos": return "sem_ovos"
 		"remessa": return "nada_para_despachar"
 		"encher": return "regador_cheio"
+		"alimentar": return "sem_racao"
+		"lavrar": return "solo_congelado"
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia
@@ -236,12 +325,41 @@ func dormir(tarde: bool) -> void:
 		venda += int(remessa[k]) * (int(Defs.CROPS.nabo.venda) if k == "nabo" else Defs.EGG_PRICE)
 	gold += venda
 	remessa.clear()
-	ovos_prontos = galinhas
+	# so as galinhas alimentadas botam; ovos nao coletados se acumulam (limite: 2 por vaga)
+	ovos_prontos = mini(ovos_prontos + alimentadas, vagas_galinheiro * 2)
+	alimentadas = 0
+	var est_antes: int = estacao()
 	day += 1
 	minute = float(Defs.DAY_START_MIN)
 	energy = Defs.ENERGY_MAX / 2 if tarde else Defs.ENERGY_MAX
 	water = Defs.CAN_CAPACITY
 	dormiu_tarde = tarde
+	clima = clima_forcado if clima_forcado != "" else clima_do_dia(day)
+	perdas_estacao = 0
+	ultima_entrega = {}
+	if estacao() != est_antes:
+		for c in soil.keys():
+			var s2: Dictionary = soil[c]
+			if String(s2.cultura) != "" and not planta_em_epoca(String(s2.cultura)):
+				s2.cultura = ""
+				s2.idade = 0
+				perdas_estacao += 1
+				soil[c] = s2
+		log.append("virou_estacao")
+	if clima == "chuva":
+		for c in soil.keys():
+			if soil[c].lavrado:
+				soil[c].molhado = true
+	for k in entregas.keys():
+		var q: int = int(entregas[k])
+		match String(k):
+			"galinha": galinhas = mini(galinhas + q, vagas_galinheiro)
+			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
+			_: inv[k] = int(inv.get(k, 0)) + q
+	if not entregas.is_empty():
+		log.append("entrega")
+	ultima_entrega = entregas.duplicate()
+	entregas.clear()
 	if loc == "casa" or tarde:
 		loc = "casa"
 		pos = _centro(Vector2i(int(lay.interior.cama_pe[0]), int(lay.interior.cama_pe[1])))
@@ -256,7 +374,8 @@ func para_dict() -> Dictionary:
 		sl.append([c.x, c.y, 1 if s.lavrado else 0, 1 if s.molhado else 0, String(s.cultura), int(s.idade)])
 	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
 			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
-			"pos": [pos.x, pos.y], "facing": facing, "solo": sl}
+			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
+			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate()}
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -265,7 +384,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if int(d.versao) != Defs.SAVE_VERSION:
+	if not int(d.versao) in [1, Defs.SAVE_VERSION]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
@@ -282,6 +401,19 @@ static func validar(d: Variant) -> String:
 	for k in d.inv.keys():
 		if int(d.inv[k]) < 0:
 			return "inventario negativo"
+	if int(d.galinhas) < 0 or int(d.galinhas) > Defs.VAGAS_GALINHEIRO_MAX:
+		return "galinhas fora de faixa"
+	var vg: int = int(d.get("vagas", Defs.VAGAS_GALINHEIRO_BASE))
+	if vg < Defs.VAGAS_GALINHEIRO_BASE or vg > Defs.VAGAS_GALINHEIRO_MAX or int(d.galinhas) > vg:
+		return "vagas do galinheiro invalidas"
+	if int(d.get("alimentadas", 0)) < 0 or int(d.get("alimentadas", 0)) > int(d.galinhas):
+		return "galinhas alimentadas invalidas"
+	var ent: Variant = d.get("entregas", {})
+	if not ent is Dictionary:
+		return "entregas invalidas"
+	for k in ent.keys():
+		if int(ent[k]) < 0:
+			return "entrega negativa"
 	for s in d.solo:
 		if not s is Array or s.size() != 6:
 			return "linha de solo malformada"
@@ -298,12 +430,18 @@ func de_dict(d: Variant) -> String:
 	if motivo != "":
 		return motivo
 	day = int(d.dia); minute = float(d.minuto); gold = int(d.ouro); energy = int(d.energia); water = int(d.agua); tool_idx = int(d.ferramenta)
-	inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0}
+	inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0, "racao": 0}
 	for k in d.inv.keys():
 		inv[k] = int(d.inv[k])
 	remessa = {}
 	for k in d.remessa.keys():
 		remessa[k] = int(d.remessa[k])
+	# v1 (sem racao/vagas/entregas) migra para o padrao: galinhas contam como alimentadas no dia carregado
+	alimentadas = int(d.get("alimentadas", d.galinhas)); vagas_galinheiro = int(d.get("vagas", Defs.VAGAS_GALINHEIRO_BASE))
+	entregas = {}
+	for k in d.get("entregas", {}).keys():
+		entregas[k] = int(d.entregas[k])
+	clima = clima_do_dia(int(d.dia))
 	ovos_prontos = int(d.ovos); galinhas = int(d.galinhas); loc = String(d.loc); facing = String(d.facing)
 	pos = Vector2(float(d.pos[0]), float(d.pos[1]))
 	soil = {}

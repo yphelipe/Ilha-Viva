@@ -12,6 +12,7 @@ var lbl_ouro: Label
 var barra: Control
 var avisos: Array = []
 var fonte: Font
+const NOMES_CLIMA := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}
 signal ferramenta_escolhida(i: int)
 signal agir_pressionado
 
@@ -23,7 +24,7 @@ func iniciar(s: Object, f: Font) -> void:
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(raiz)
-	painel_relogio = _painel(Vector2(4, 4), Vector2(84, 40))
+	painel_relogio = _painel(Vector2(4, 4), Vector2(118, 40))
 	lbl_dia = _label(painel_relogio, Vector2(6, 3), "")
 	lbl_hora = _label(painel_relogio, Vector2(6, 14), "")
 	lbl_ouro = _label(painel_relogio, Vector2(6, 25), "")
@@ -117,12 +118,12 @@ func aviso(txt: String, p: Vector2) -> void:
 	tw.tween_callback(l.queue_free)
 
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
-	lbl_dia.text = "Primavera %d" % sim.day
-	lbl_hora.text = sim.hora_texto()
+	lbl_dia.text = "%s  %s" % [sim.data_texto(), sim.dia_semana()]
+	lbl_hora.text = "%s  %s" % [sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]
 	lbl_ouro.text = "%d moedas" % sim.gold
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
-		rotulo_ctx.text = String(ctx.rotulo)
+		rotulo_ctx.text = String(ctx.rotulo) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
 		rotulo_ctx.modulate = Color(1, 1, 1) if ctx.ok else Color(1, 1, 1, 0.55)
 		rotulo_ctx.position = (pos_tela + Vector2(-rotulo_ctx.get_minimum_size().x * 0.5, -34)).round()
 	else:

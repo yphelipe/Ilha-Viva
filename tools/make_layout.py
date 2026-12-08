@@ -9,17 +9,53 @@ def rect(ch, x0, y0, x1, y1):
             rows[y][x] = ch
 # canteiro 10x6 ao sul da casa
 rect("f", 6, 12, 15, 17)
-# caminho da porta da casa ate o canteiro e a estrada principal
-rect("p", 7, 8, 8, 10)
-rect("p", 6, 9, 16, 10)          # linha 11 = faixa de grama (o solo lavrado nunca encosta no caminho: dual-grid sem fresta)
-rect("p", 17, 8, 18, 10)        # ate a porta do galinheiro
-rect("p", 3, 19, 37, 20)        # estrada principal leste-oeste
-rect("p", 3, 18, 4, 19)
-# lagoa (elipse) a leste
+# caminhos ORGANICOS: pincel de raio variavel ao longo de polilinhas (ruido deterministico por celula); nunca encosta no canteiro (dual-grid sem fresta)
 import math
+def _h(x, y, k=0):
+    return (((x * 73856093) ^ (y * 19349663) ^ (k * 83492791)) & 0xffff) / 65535.0
+def brush(pts, r, ch="p"):
+    for y in range(H):
+        for x in range(W):
+            if rows[y][x] in ("f", "w"):
+                continue
+            cx, cy = x + 0.5, y + 0.5
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                dx, dy = x1 - x0, y1 - y0
+                t = max(0.0, min(1.0, ((cx - x0) * dx + (cy - y0) * dy) / (dx * dx + dy * dy)))
+                d = math.hypot(cx - (x0 + t * dx), cy - (y0 + t * dy))
+                if d <= r * (0.82 + 0.38 * _h(x, y, 1)):
+                    rows[y][x] = ch
+                    break
+# canteiro 10x6 ao sul da casa
+rect("f", 6, 12, 15, 17)
+# trilha da porta da casa: desce, curva suave para leste ate a porta do galinheiro
+brush([(7.9, 7.9), (7.8, 9.6), (9.5, 10.4), (12.5, 10.0), (15.2, 9.4), (17.6, 8.8)], 1.25)
+brush([(18.0, 9.0), (18.6, 11.5), (18.9, 14.5), (19.6, 17.0), (19.9, 19.0)], 0.95)     # trilha do galinheiro ate a porteira
+# estrada principal leste-oeste com ondulacao suave (topo nunca acima da linha 19: a cerca fica na 18)
+road = [(3.0, 19.9), (7.0, 20.5), (11.0, 20.0), (15.0, 21.1), (19.5, 20.4), (24.0, 21.4), (28.0, 20.5), (33.0, 21.2), (38.5, 20.6)]
+brush(road, 1.3)
+brush([(3.2, 18.2), (3.6, 20.0)], 1.2)
+for x in range(W):                       # a estrada nao invade a linha da cerca
+    if rows[18][x] == "p" and not (x in (19, 20) or 3 <= x <= 4 or 18 <= x <= 20):
+        rows[18][x] = "g"
+# suaviza: remove celulas de caminho isoladas e qualquer caminho encostado no canteiro
+for _ in range(2):
+    for y in range(1, H - 1):
+        for x in range(1, W - 1):
+            if rows[y][x] == "p":
+                viz = sum(rows[y + dy][x + dx] == "p" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                if viz <= 1:
+                    rows[y][x] = "g"
 for y in range(H):
     for x in range(W):
-        if ((x - 31.5) / 4.2) ** 2 + ((y - 14.5) / 3.0) ** 2 <= 1.0:
+        if rows[y][x] == "p" and any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "f" for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+            rows[y][x] = "g"
+# lagoa a leste: contorno irregular (elipse deformada por harmonicos), sempre uma poca so
+for y in range(H):
+    for x in range(W):
+        ang = math.atan2((y + 0.5 - 14.5) / 3.0, (x + 0.5 - 31.5) / 4.4)
+        k = 1.0 + 0.16 * math.sin(3 * ang + 0.8) + 0.11 * math.sin(5 * ang + 2.1)
+        if ((x + 0.5 - 31.5) / 4.4) ** 2 + ((y + 0.5 - 14.5) / 3.0) ** 2 <= k * k:
             rows[y][x] = "w"
 objects = []
 def obj(i, tipo, x, y, bloqueia, gatilhos=None):
@@ -32,27 +68,30 @@ bl = [[dx, dy] for dx in range(0, 5) for dy in range(-2, 1) if not (dy == 0 and 
 obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinheiro"}])
 # caixa de remessa (32x24)
 obj("caixa", "caixa", 12, 9, [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}])
-# borda de arvores (tronco 1 celula; a copa e so arte) em fileiras alternadas; estrada leste livre ate a placa
+# floresta de borda com PROFUNDIDADE VARIAVEL (ruido) + clareiras, arvores soltas e bosquetes. Tronco = 1 celula; estrada leste e area da casa livres
 rnd = random.Random(1207)
 def livre(x, y):
-    return rows[y][x] == "g" and not any((o["x"] + b[0], o["y"] + b[1]) == (x, y) for o in objects for b in o["bloqueia"])
+    return 0 <= x < W and 0 <= y < H and rows[y][x] == "g" and not any((o["x"] + b[0], o["y"] + b[1]) == (x, y) for o in objects for b in o["bloqueia"])
 tid = 0
-for x in range(0, W, 2):
-    for y in (0, 1):
-        if livre(x, y) and (x + y) % 2 == 0:
-            obj(f"arv{tid}", "arvore", x, y, [[0, 0]]); tid += 1
-for x in range(0, W, 2):
-    y = H - 1
-    if livre(x, y):
+def arvore(x, y):
+    global tid
+    if any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "f" for dx in range(-3, 3) for dy in range(-3, 3)):
+        return                      # copa nao cobre o canteiro
+    if livre(x, y) and not any(o["tipo"] == "arvore" and abs(o["x"] - x) + abs(o["y"] - y) < 3 for o in objects):
         obj(f"arv{tid}", "arvore", x, y, [[0, 0]]); tid += 1
-    if livre(x + 1, y - 1) and x % 4 == 0:
-        obj(f"arv{tid}", "arvore", x + 1, y - 1, [[0, 0]]); tid += 1
-for y in range(2, H - 1, 2):
-    for x in (0, W - 1):
-        if livre(x, y):
-            obj(f"arv{tid}", "arvore", x, y, [[0, 0]]); tid += 1
-    if livre(1, y + 1) and y % 4 == 0:
-        obj(f"arv{tid}", "arvore", 1, y + 1, [[0, 0]]); tid += 1
+for y in range(H):
+    for x in range(W):
+        d = min(y, x, W - 1 - x, H - 1 - y)                    # distancia a borda
+        prof = 1.0 + 1.7 * _h(x // 3, y // 3, 7) + 0.6 * math.sin(x * 0.45 + y * 0.3)   # profundidade local da mata
+        if d <= prof and _h(x, y, 3) < 0.58 - 0.12 * d:
+            if 17 <= y <= 23 and x >= W - 4:                    # estrada de saida a leste
+                continue
+            arvore(x, y)
+for (cx, cy, n) in [(27, 4, 3), (35, 7, 3), (3, 15, 2), (36, 23, 2)]:   # bosquetes
+    for _ in range(n):
+        arvore(cx + rnd.randrange(-2, 3), cy + rnd.randrange(-2, 3))
+for (x, y) in [(25, 7), (30, 8), (37, 11), (24, 17), (13, 4), (1, 9)]:     # soltas
+    arvore(x, y)
 # arbustos, pedras, flores (decor): pedras e arbustos bloqueiam; flores nao
 def spot():
     for _ in range(200):
@@ -63,26 +102,30 @@ for k in range(7):
     s = spot(); obj(f"arbusto{k}", "arbusto", s[0], s[1], [[0, 0]])
 for k in range(5):
     s = spot(); obj(f"pedra{k}", "pedra", s[0], s[1], [[0, 0]])
-def tufos(k, cx, cy):   # buquês pequenos: 2-3 flores vizinhas, 2 variantes de arte alternadas
-    n = 0
-    for j in range(rnd.randrange(2, 4)):
-        for _ in range(12):
-            x, y = cx + rnd.randrange(-1, 2), cy + rnd.randrange(-1, 2)
-            if 1 <= x < W - 1 and 1 <= y < H - 1 and livre(x, y) and rows[y][x] == "g" and not any(o["x"] == x and o["y"] == y for o in objects):
-                obj(f"flor{k}_{j}", "flor" if (j + k) % 2 == 0 else "flor2", x, y, []); n += 1; break
-for k in range(10):
-    s = spot(); tufos(k, s[0], s[1])
-for k in range(4):   # perto da casa e do caminho
-    for _ in range(40):
-        x, y = rnd.randrange(3, 22), rnd.randrange(8, 12)
-        if livre(x, y) and rows[y][x] == "g":
+def tufos(k, cx, cy, n=None):   # buques de 3-6 flores com raio ~1.6, 2 variantes de arte misturadas
+    n = n or rnd.randrange(3, 7)
+    for j in range(n):
+        for _ in range(14):
+            x, y = cx + int(round(rnd.gauss(0, 1.1))), cy + int(round(rnd.gauss(0, 0.9)))
+            if 1 <= x < W - 1 and 1 <= y < H - 1 and livre(x, y) and not any(o["x"] == x and o["y"] == y for o in objects):
+                obj(f"flor{k}_{j}", "flor" if rnd.random() < 0.55 else "flor2", x, y, []); break
+for k in range(9):
+    s_ = spot(); tufos(k, s_[0], s_[1])
+for k in range(5):   # margens: perto da casa, da trilha e da cerca
+    for _ in range(60):
+        x, y = rnd.randrange(3, 24), rnd.randrange(7, 12)
+        if livre(x, y):
             tufos(100 + k, x, y); break
+for k in range(3):   # ao longo da cerca/estrada (lado norte)
+    x = rnd.randrange(8, 36)
+    if livre(x, 17):
+        tufos(200 + k, x, 17)
 # cerca (trilho de toras) ao longo da divisa sul, linha 18, com 2 aberturas: o caminho (x 3-4) e uma porteira (x 19-20); colisao por celula
 for x in range(5, 38):
     if x not in (19, 20) and not (3 <= x <= 4):
         obj(f"cerca_{x}", "cerca", x, 18, [[0, 0]])
 # placa da estrada
-obj("placa", "placa", 38, 18, [[0, 0]])
+obj("placa", "placa", 38, 18, [[0, 0]], [{"dx": 0, "dy": 0, "tipo": "catalogo"}])   # catalogo da estrada: compra aqui, entrega na manha seguinte
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)

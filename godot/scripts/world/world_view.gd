@@ -17,6 +17,13 @@ var objetos_nodes: Dictionary = {}
 var _frame_t: float = 0.0
 var _andando: bool = false
 var _anim_acao: String = ""
+const Estacao = preload("res://scripts/world/estacao.gd")
+const ClimaView = preload("res://scripts/world/clima_view.gd")
+var clima_view: CanvasLayer
+var _est_vista: int = -1
+var _clima_vista: String = ""
+var _loc_clima: String = ""
+var _flores: Array = []
 var _anim_t: float = 0.0
 var animais: Array = []
 
@@ -49,6 +56,7 @@ func iniciar(s: Object) -> void:
 	y_sort_enabled = false
 	terreno = Node2D.new()
 	terreno.z_index = -10
+	terreno.material = Estacao.material()
 	terreno.draw.connect(_desenha_terreno)
 	add_child(terreno)
 	mundo = Node2D.new()
@@ -73,6 +81,9 @@ func iniciar(s: Object) -> void:
 		else:
 			sp.position = Vector2(float(int(o.x) * T), base_y - h)
 		sp.y_sort_enabled = true
+		_variar(sp, o, w)
+		if String(o.tipo) in ["arvore", "arbusto"]:
+			sp.material = Estacao.material(1)
 		sp.position = sp.position.round()
 		# a ordenação usa a base do sprite: origem de ordenação = (0, altura) relativo ao nó
 		sp.set_meta("tipo", String(o.tipo))
@@ -88,12 +99,16 @@ func iniciar(s: Object) -> void:
 		no.add_child(sp)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
+		if String(o.tipo) in ["flor", "flor2"]:
+			_flores.append(no)
 	jogador = Sprite2D.new()
 	jogador.centered = false
 	var sj: Node2D = Sombra.new(7.0, 2.5, 0.22)
 	jogador.add_child(sj)
 	mundo.add_child(jogador)
 	add_child(Gradacao.new())
+	clima_view = ClimaView.new()
+	add_child(clima_view)
 	_inicia_galinhas()
 	camera = Camera2D.new()
 	camera.limit_left = 0
@@ -106,6 +121,55 @@ func iniciar(s: Object) -> void:
 	luz = CanvasModulate.new()
 	add_child(luz)
 	atualizar(0.0)
+
+## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
+func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
+	var tipo: String = String(o.tipo)
+	if not tipo in ["arvore", "arbusto", "pedra", "flor", "flor2"]:
+		return
+	var h: int = absi(String(o.id).hash())
+	var h1: float = float(h & 255) / 255.0
+	var h2: float = float((h >> 8) & 255) / 255.0
+	var h3: float = float((h >> 16) & 255) / 255.0
+	sp.flip_h = (h >> 3) & 1 == 1
+	if tipo == "arvore":
+		sp.modulate = Color(0.90 + 0.14 * h1, 0.93 + 0.10 * h2, 0.88 + 0.14 * h3)
+		sp.position.x += float(int(h2 * 7.0) - 3)
+	elif tipo == "arbusto":
+		sp.modulate = Color(0.93 + 0.10 * h1, 0.95 + 0.08 * h2, 0.92 + 0.10 * h3)
+		sp.position.x += float(int(h1 * 5.0) - 2)
+	elif tipo == "pedra":
+		sp.position.x += float(int(h3 * 5.0) - 2)
+	else:
+		sp.position.x += float(int(h1 * 9.0) - 4)
+		sp.position.y += float(int(h2 * 5.0) - 2)
+
+## Tiles da lagoa trazem grama propria (mais clara que a base) que formava um halo retangular. Derivacao em tempo de carga, sem tocar o arquivo:
+## pixels da paleta da grama-base viram transparentes e a grama-base com variacao aparece por baixo; agua e aro de margem ficam.
+var _cache_lagoa: Dictionary = {}
+var _paleta_grama: Dictionary = {}
+func _tile_lagoa(chave: String) -> Texture2D:
+	if _cache_lagoa.has(chave):
+		return _cache_lagoa[chave]
+	var tx: Texture2D = Art.tex("terrain/lagoa/" + chave)
+	if tx == null:
+		return null
+	if _paleta_grama.is_empty():
+		var base: Texture2D = Art.tex("terrain/grass_dirt/llll")
+		var bi: Image = base.get_image()
+		for y in range(bi.get_height()):
+			for x in range(bi.get_width()):
+				_paleta_grama[bi.get_pixel(x, y).to_rgba32()] = true
+	var img: Image = tx.get_image()
+	img.convert(Image.FORMAT_RGBA8)
+	for y in range(img.get_height()):
+		for x in range(img.get_width()):
+			var c: Color = img.get_pixel(x, y)
+			if _paleta_grama.has(c.to_rgba32()):
+				img.set_pixel(x, y, Color(0, 0, 0, 0))
+	var out: Texture2D = ImageTexture.create_from_image(img)
+	_cache_lagoa[chave] = out
+	return out
 
 func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 	var k: String = ""
@@ -150,9 +214,9 @@ func _desenha_terreno() -> void:
 					terreno.draw_texture(td, Vector2(i * T - T / 2, j * T - T / 2))
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
-				var tw: Texture2D = Art.tex("terrain/lagoa/" + kw)
+				var tw: Texture2D = _tile_lagoa(kw)
 				if tw != null:
-					terreno.draw_texture(tw, Vector2(i * T - T / 2, j * T - T / 2))
+					terreno.draw_texture(tw, Vector2(i * T - T / 2, j * T - T / 2), Color(0.64, 0.82, 1.0))
 	# solo lavrado / molhado (dual-grid, tilesets PixelLab solo_seco / solo_molhado) e cultivos
 	var lav: Callable = func(c: Vector2i) -> bool:
 		return sim.soil.has(c) and bool(sim.soil[c].lavrado)
@@ -253,6 +317,17 @@ func atualizar(dt: float) -> void:
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = sim.pos.round()
+	# estacao e clima (paleta sazonal provisoria, flores so fora do inverno, chuva/neve so ao ar livre)
+	if sim.estacao() != _est_vista:
+		_est_vista = sim.estacao()
+		Estacao.definir(_est_vista)
+		for f in _flores:
+			f.visible = _est_vista != 3
+		terreno.queue_redraw()
+	if sim.clima != _clima_vista or sim.loc != _loc_clima:
+		_clima_vista = sim.clima
+		_loc_clima = sim.loc
+		clima_view.definir(sim.clima if sim.loc == "fazenda" else "")
 	# luz do dia
 	var h: float = fposmod(sim.minute / 60.0, 24.0)
 	var c: Color
@@ -268,6 +343,8 @@ func atualizar(dt: float) -> void:
 		c = Color(1, 1, 1).lerp(Color(0.95, 0.72, 0.6), (h - 17.0) / 3.0)
 	else:
 		c = Color(0.95, 0.72, 0.6).lerp(Color(0.42, 0.48, 0.78), clampf((h - 20.0) / 2.5, 0.0, 1.0))
+	if sim.loc == "fazenda":
+		c *= {"sol": Color(1, 1, 1), "nublado": Color(0.88, 0.9, 0.97), "chuva": Color(0.72, 0.79, 0.92), "neve": Color(0.9, 0.94, 1.0)}.get(sim.clima, Color(1, 1, 1))
 	luz.color = c
 
 ## Cercas: corridas horizontais de celulas viram segmentos de arte (30 px, postes nas pontas) a cada 26 px (postes se sobrepoem).
@@ -354,7 +431,7 @@ func _inicia_galinhas() -> void:
 	var tx: Texture2D = Art.tex("sprites/galinha_b")
 	if tx == null:
 		return
-	for i in range(sim.galinhas):
+	for i in range(Defs.VAGAS_GALINHEIRO_MAX):
 		var no: Node2D = Node2D.new()
 		no.y_sort_enabled = true
 		var sp: Sprite2D = Sprite2D.new()
@@ -368,9 +445,10 @@ func _inicia_galinhas() -> void:
 		_galinhas.append({"no": no, "sp": sp, "alvo": no.position, "pausa": 0.5 + i, "bob": 0.0})
 
 func _atualiza_galinhas(dt: float) -> void:
-	for g in _galinhas:
+	for gi in range(_galinhas.size()):
+		var g: Dictionary = _galinhas[gi]
 		var no: Node2D = g.no
-		no.visible = sim.loc == "fazenda"
+		no.visible = sim.loc == "fazenda" and gi < sim.galinhas
 		if g.pausa > 0.0:
 			g.pausa -= dt
 			g.sp.position.y = 2 - g.sp.texture.get_height()
