@@ -276,10 +276,9 @@ func contexto() -> Dictionary:
 		return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
 	if g.get("tipo", "") == "remessa":
 		var n: int = 0
-		for k in inv.keys():
-			if int(Defs.ITENS.get(k, {}).get("venda", 0)) > 0:
-				n += int(inv[k])
-		return {"tipo": "remessa", "rotulo": "Despachar (%d)" % n, "ok": n > 0}
+		for q in remessa_disponiveis().values():
+			n += int(q)
+		return {"tipo": "remessa", "rotulo": "Caixa de remessa (%d)" % n, "ok": n > 0}
 	var terr: String = lay.terreno(c)
 	var s: Dictionary = soil.get(c, {})
 	match tool_name():
@@ -373,15 +372,57 @@ func usar() -> Dictionary:
 			inv.ovo = int(inv.ovo) - 1
 			chocando.append(Defs.DIAS_CHOCAR)
 		"remessa":
-			for k in inv.keys():
-				if int(Defs.ITENS.get(k, {}).get("venda", 0)) > 0 and int(inv[k]) > 0:
-					remessa[k] = int(remessa.get(k, 0)) + int(inv[k])
-					inv[k] = 0
+			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
+			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"dormir":
 			dormir(false)
 	energy -= custo
 	log.append(tipo)
 	return {"ok": true, "tipo": tipo, "motivo": ""}
+
+## Produtos disponíveis para remessa incluem os já guardados na caixa.
+## A configuração é uma transação: validar todas as quantidades antes de alterar
+## inventário/remessa. O dinheiro continua sendo recebido somente ao dormir.
+func remessa_disponiveis() -> Dictionary:
+	var total: Dictionary = {}
+	for k in Defs.ITENS:
+		if int(Defs.ITENS[k].get("venda", 0)) > 0:
+			var n: int = int(inv.get(k, 0)) + int(remessa.get(k, 0))
+			if n > 0:
+				total[k] = n
+	return total
+
+func cotar_remessa(plano: Dictionary) -> int:
+	var total: int = 0
+	var disponiveis: Dictionary = remessa_disponiveis()
+	for k in plano:
+		if not Defs.ITENS.has(k) or int(Defs.ITENS[k].get("venda", 0)) <= 0:
+			return -1
+		var q: Variant = plano[k]
+		if not (q is int or q is float):
+			return -1
+		var v: float = float(q)
+		if not is_finite(v) or v != floorf(v) or v < 0.0 or v > float(disponiveis.get(k, 0)):
+			return -1
+		total += int(v) * int(Defs.ITENS[k].venda)
+	return total
+
+func configurar_remessa(plano: Dictionary) -> Dictionary:
+	if loc != "fazenda" or lay.gatilho(alvo()).get("tipo", "") != "remessa":
+		return {"ok": false, "motivo": "longe_da_caixa"}
+	var valor: int = cotar_remessa(plano)
+	if valor < 0:
+		return {"ok": false, "motivo": "quantidade_invalida"}
+	var total: Dictionary = remessa_disponiveis()
+	var nova: Dictionary = {}
+	for k in total:
+		var q: int = int(plano.get(k, 0))
+		inv[k] = int(total[k]) - q
+		if q > 0:
+			nova[k] = q
+	remessa = nova
+	log.append("remessa")
+	return {"ok": true, "valor": valor}
 
 func flor_disponivel(id: String) -> bool:
 	if estacao() == 3:
@@ -626,6 +667,15 @@ static func validar(d: Variant) -> String:
 	for k in d.inv.keys():
 		if int(d.inv[k]) < 0:
 			return "inventario negativo"
+	for k in d.remessa:
+		if not Defs.ITENS.has(k) or int(Defs.ITENS[k].get("venda", 0)) <= 0:
+			return "produto de remessa invalido"
+		var q: Variant = d.remessa[k]
+		if not (q is int or q is float):
+			return "quantidade de remessa invalida"
+		var v: float = float(q)
+		if not is_finite(v) or v < 0.0 or v != floorf(v) or v > 2147483647.0:
+			return "quantidade de remessa invalida"
 	if int(d.galinhas) < 0 or int(d.galinhas) > Defs.VAGAS_GALINHEIRO_MAX:
 		return "galinhas fora de faixa"
 	var vg: int = int(d.get("vagas", Defs.VAGAS_GALINHEIRO_BASE))

@@ -69,8 +69,9 @@ func _init() -> void:
 	_por(s, Vector2i(12, 10), "baixo")                      # gatilho da caixa em (12,10)?? alvo = (12,11)
 	s.pos = FarmSim._centro(Vector2i(12, 11)); s.facing = "cima"   # alvo = (12,10)
 	check(s.contexto().tipo == "remessa" and s.contexto().ok, "contexto: remessa com item")
-	check(s.usar().ok and s.inv.nabo == 0 and s.remessa.nabo == 1, "despachar move nabo para a remessa")
-	check(not s.usar().ok, "despachar sem item: falha")
+	check(s.usar().ok and s.inv.nabo == 1 and s.remessa.is_empty(), "abrir caixa nao despacha")
+	check(s.configurar_remessa({"nabo": 1}).ok and s.inv.nabo == 0 and s.remessa.nabo == 1, "confirmar move nabo para remessa")
+	check(s.contexto().ok, "caixa pode ser reaberta para retirar produto")
 	s.dormir(false)
 	check(s.gold >= ouro0 + Defs.CROPS.nabo.venda and s.remessa.is_empty(), "dormir vende a remessa")
 	# ---------- energia e água esgotadas

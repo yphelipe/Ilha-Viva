@@ -185,7 +185,25 @@ func rodar() -> void:
 	check(m.sim.inv.ovo == 2, "dois ovos no inventario")
 	check(andar_ate(Vector2i(12,11), "fazenda"), "chega a remessa")
 	face(Vector2.UP)
-	acao("remessa")
+	m.touch._layout()
+	clicar(m.touch.rect_a.get_center())
+	var caixas: Array = m.get_children().filter(func(c: Node) -> bool: return c.has_method("confirmar") and c.has_method("_ajustar"))
+	check(caixas.size() == 1 and m.pausado, "toque abre caixa de remessa")
+	if caixas.size() != 1:
+		quit(1)
+		return
+	var caixa: Node = caixas[0]
+	check(m.sim.inv.nabo == 1 and m.sim.inv.ovo == 2, "abrir caixa nao vende automaticamente")
+	for id in ["nabo", "ovo"]:
+		var ev := InputEventScreenTouch.new()
+		ev.pressed = true
+		ev.index = 0
+		caixa.find_child("tudo_" + id, true, false).gui_input.emit(ev)
+	var ev_confirm := InputEventScreenTouch.new()
+	ev_confirm.pressed = true
+	ev_confirm.index = 0
+	caixa.find_child("confirmar", true, false).gui_input.emit(ev_confirm)
+	check(not m.pausado and m.sim.remessa.get("nabo", 0) == 1 and m.sim.remessa.get("ovo", 0) == 2, "confirmacao por toque seleciona produtos")
 	var ouro: int = m.sim.gold
 	check(dormir_na_cama(), "dorme para vender")
 	check(m.sim.gold == ouro + Defs.CROPS.nabo.venda + 2*Defs.EGG_PRICE, "recebe venda exata")

@@ -221,6 +221,9 @@ func _agir() -> void:
 		if String(r.tipo) == "catalogo":
 			_abrir_catalogo()
 			return
+		if String(r.tipo) == "remessa":
+			_abrir_remessa()
+			return
 		if String(r.tipo) == "conversar":
 			_abrir_dialogo(String(ctx.morador))
 			return
@@ -274,6 +277,11 @@ func _abrir_catalogo() -> void:
 	_abrir_tela(cat)
 	cat.abrir(sim, fonte)
 
+func _abrir_remessa() -> void:
+	var caixa: CanvasLayer = preload("res://scripts/ui/remessa.gd").new()
+	_abrir_tela(caixa)
+	caixa.abrir(sim, fonte)
+
 func _abrir_menu() -> void:
 	if pausado or pesca != null or not _sessao_pronta:
 		return
@@ -281,10 +289,13 @@ func _abrir_menu() -> void:
 	_abrir_tela(m)
 	m.abrir(sim, fonte, cfg)
 	m.volume_mudou.connect(_ao_mudar_volume)
-	m.salvar_pedido.connect(func() -> void: _salvar_sessao())
+	m.salvar_pedido.connect(func() -> void:
+		m.status.text = "Jogo salvo." if _salvar_sessao() else "Falha ao salvar. Tente novamente.")
 	m.titulo_pedido.connect(func() -> void:
-		_salvar_sessao()
-		get_tree().reload_current_scene())
+		if _salvar_sessao():
+			get_tree().reload_current_scene()
+		else:
+			m.status.text = "Falha ao salvar. Partida preservada.")
 
 func _abrir_dialogo(id: String) -> void:
 	var d: CanvasLayer = Dialogo.new()

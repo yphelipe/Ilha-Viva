@@ -85,6 +85,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/ui_tests.gd 2>&1 | tee ui.log
           grep -qx UI_TESTES_OK ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ui.log; then exit 1; fi
+      - name: MM04 economia, remessa seletiva e mochila completa
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/economy_tests.gd 2>&1 | tee economia.log
+          grep -qx ECONOMIA_TESTES_OK economia.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' economia.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri

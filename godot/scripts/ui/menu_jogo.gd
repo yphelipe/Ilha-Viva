@@ -11,6 +11,8 @@ var sim: Object
 var fonte: Font
 var cfg: Dictionary = {}
 var aba: String = "mochila"
+var mochila_pagina: int = 0
+const MOCHILA_POR_PAG: int = 5
 var corpo: Control
 var status: Label
 const ABAS := [["mochila", "Mochila"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
@@ -62,11 +64,14 @@ func _mochila() -> void:
 	y += 12.0
 	Estilo.rotulo(corpo, fonte, Vector2(0, y), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, Defs.ENERGY_MAX])
 	y += 14.0
-	var n: int = 0
+	var itens: Array = []
 	for k in sim.inv.keys():
-		if int(sim.inv[k]) <= 0 or not Defs.ITENS.has(k):
-			continue
-		n += 1
+		if int(sim.inv[k]) > 0 and Defs.ITENS.has(k):
+			itens.append(k)
+	var paginas: int = maxi(1, ceili(float(itens.size()) / MOCHILA_POR_PAG))
+	mochila_pagina = clampi(mochila_pagina, 0, paginas - 1)
+	for i in range(mochila_pagina * MOCHILA_POR_PAG, mini(itens.size(), (mochila_pagina + 1) * MOCHILA_POR_PAG)):
+		var k: String = String(itens[i])
 		var it: Dictionary = Defs.ITENS[k]
 		var venda: String = "  venda %d" % int(it.venda) if int(it.get("venda", 0)) > 0 else ""
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 4), "%s x%d%s" % [it.nome, int(sim.inv[k]), venda])
@@ -77,8 +82,20 @@ func _mochila() -> void:
 			b.disabled = sim.energy >= Defs.ENERGY_MAX
 			b.name = "comer_" + k
 		y += 18.0
-	if n == 0:
+	if itens.is_empty():
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 4), "A mochila está vazia.")
+	if paginas > 1:
+		var prev: Button = Estilo.botao(corpo, fonte, Vector2(0, 132), Vector2(70, 18), "Anterior", func() -> void: _mudar_mochila(-1), false)
+		prev.name = "mochila_anterior"
+		prev.disabled = mochila_pagina == 0
+		Estilo.rotulo(corpo, fonte, Vector2(123, 136), "%d / %d" % [mochila_pagina + 1, paginas])
+		var next: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 70, 132), Vector2(70, 18), "Próxima", func() -> void: _mudar_mochila(1), false)
+		next.name = "mochila_seguinte"
+		next.disabled = mochila_pagina + 1 >= paginas
+
+func _mudar_mochila(delta: int) -> void:
+	mochila_pagina += delta
+	_ir("mochila")
 
 func _comer(item: String) -> void:
 	var r: Dictionary = sim.comer(item)
@@ -146,11 +163,10 @@ func _opcoes() -> void:
 		corpo.add_child(sl)
 		y += 22.0
 	Estilo.botao(corpo, fonte, Vector2(0, y + 4), Vector2(110, 18), "Salvar agora", func() -> void:
-		salvar_pedido.emit()
-		status.text = "Jogo salvo.", false).name = "salvar"
+		status.text = "Salvamento solicitado."
+		salvar_pedido.emit(), false).name = "salvar"
 	Estilo.botao(corpo, fonte, Vector2(120, y + 4), Vector2(110, 18), "Menu principal", func() -> void:
-		titulo_pedido.emit()
-		fechar_menu(), false).name = "titulo"
+		titulo_pedido.emit(), false).name = "titulo"
 
 func fechar_menu() -> void:
 	fechado.emit()
