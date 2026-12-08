@@ -8,6 +8,7 @@ const Cozinha = preload("res://scripts/ui/cozinha.gd")
 const PescaView = preload("res://scripts/ui/pesca_view.gd")
 const Touch = preload("res://scripts/ui/touch.gd")
 const Criacao = preload("res://scripts/ui/criacao.gd")
+const Progresso = preload("res://scripts/sim/progresso.gd")
 var checks: int = 0
 var falhas: int = 0
 var fonte: Font
@@ -338,14 +339,14 @@ func _diario_historia_catalogo() -> void:
 	_clica(_achar(m, "aba_diario"))
 	await process_frame
 	var tx: String = _textos(m)
-	check(tx.contains("0 / 20 cumpridos") and tx.contains("Conhecer a casa   0/1") and tx.contains("Regador de lata"), "diario: total, objetivo inicial e equipamento (%s)" % tx.substr(0, 80))
+	check(tx.contains("0 / %d cumpridos" % Progresso.MISSOES.size()) and tx.contains("Conhecer a casa   0/1") and tx.contains("Regador de lata"), "diario: total, objetivo inicial e equipamento (%s)" % tx.substr(0, 80))
 	_layout_ok(m, m.corpo.get_parent(), "menu/diario_inicio")
 	s.prog.missoes_ok = ["chegada", "lavrar", "plantar", "regar"]
 	s.prog.stats = {"lavrar": 3, "colher": 1}
 	m._ir("diario")
 	await process_frame
 	tx = _textos(m)
-	check(tx.contains("4 / 20") and tx.contains("Bom dia, galinhas   0/1") and tx.contains("Primeira colheita   1/3"), "diario reflete progresso (cumpridas, 1/3 colhidos)")
+	check(tx.contains("4 / %d" % Progresso.MISSOES.size()) and tx.contains("Bom dia, galinhas   0/1") and tx.contains("Primeira colheita   1/3"), "diario reflete progresso (cumpridas, 1/3 colhidos)")
 	check(not tx.contains("Conhecer a casa"), "missao cumprida some da lista")
 	_layout_ok(m, m.corpo.get_parent(), "menu/diario_meio")
 	s.prog.missoes_ok = Progresso_tutorial()

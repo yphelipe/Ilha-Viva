@@ -25,7 +25,7 @@ for grupo in R.get("regras", {}).get("crescimento_monotonico", []) and [R["regra
         erros.append(f"estagios de crescimento nao crescem: areas {areas}")
     print("estagios (areas):", areas)
 for k in man:
-    if k.startswith(("sprites/", "ui/")) and k not in R["ativos"]:
+    if k.startswith(("sprites/", "ui/")) and k not in R["ativos"] and man[k].get("status") != "rejeitado":   # rejeitado nao entra no jogo
         erros.append(f"{k}: sem classe na regua de escala")
 print("ESCALA_OK" if not erros else f"ESCALA_FALHA {len(erros)}")
 for e in erros: print("DEFEITO", e)

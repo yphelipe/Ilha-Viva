@@ -529,7 +529,7 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 func energia_do_item(item: String) -> int:
 	var base: int = int(Defs.ITENS.get(item, {}).get("comer", 0))
 	if String(Defs.ITENS.get(item, {}).get("tipo", "")) == "prato":
-		base = int(round(float(base) * (1.0 + 0.05 * float(nivel("culinaria")))))
+		base = int(round(float(base) * (1.0 + 0.05 * float(nivel("culinaria")) + 0.01 * float(prog.bonus_prato()))))
 	return base
 
 func comer(item: String) -> Dictionary:
@@ -567,13 +567,16 @@ func cozinhar(id: String) -> Dictionary:
 		return {"ok": false, "motivo": "faltam_ingredientes"}
 	for k in rec.ing.keys():
 		inv[k] = int(inv[k]) - int(rec.ing[k])
-	inv[id] = int(inv.get(id, 0)) + int(rec.get("qtd", 1))
+	var qtd: int = int(rec.get("qtd", 1))
+	if String(rec.get("cat", "cozinhar")) == "fabricar":
+		qtd += prog.extra_fabricacao()
+	inv[id] = int(inv.get(id, 0)) + qtd
 	if String(rec.get("cat", "cozinhar")) == "fabricar":
 		_ev("fabricou_" + id)
 	else:
 		ganha_xp("culinaria", 5)
 		_ev("cozinhou_" + id)
-	return {"ok": true, "qtd": int(rec.get("qtd", 1))}
+	return {"ok": true, "qtd": qtd}
 
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
@@ -623,6 +626,8 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 		"regador": return "cabe %d de água" % int(deg.cap)
 		"enxada": return "-%d de energia ao lavrar" % int(deg.reducao)
 		"vara": return "peixe morde mais rápido, janela maior"
+		"casa": return "dormir tarde restaura %d%% da energia" % int(deg.sono)
+		"cozinha": return "pratos +%d%% de energia%s" % [int(deg.prato), ", fabricação rende +%d" % int(deg.extra) if int(deg.extra) > 0 else ""]
 	return ""
 
 func comprar(id: String) -> Dictionary:
@@ -702,7 +707,7 @@ func dormir(tarde: bool) -> void:
 	var est_antes: int = estacao()
 	day += 1
 	minute = float(Defs.DAY_START_MIN)
-	energy = Defs.ENERGY_MAX / 2 if tarde else Defs.ENERGY_MAX
+	energy = Defs.ENERGY_MAX * prog.sono_tarde() / 100 if tarde else Defs.ENERGY_MAX
 	water = capacidade_agua()
 	dormiu_tarde = tarde
 	clima = clima_forcado if clima_forcado != "" else clima_do_dia(day)

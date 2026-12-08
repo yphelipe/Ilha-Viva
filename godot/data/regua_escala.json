@@ -196,6 +196,17 @@
     34
    ],
    "exemplo": "segmento de 30 px, postes nas pontas, passo 26 px"
+  },
+  "pinheiro": {
+   "h": [
+    56,
+    76
+   ],
+   "w": [
+    28,
+    44
+   ],
+   "exemplo": "conifera de ~2,3x PROT; mais esguia que a arvore folhosa"
   }
  },
  "ativos": {
@@ -219,7 +230,9 @@
   "ui/icone_sementes": "icone_ui",
   "ui/icone_mao": "icone_ui",
   "ui/painel": "painel_ui",
-  "sprites/cerca_h": "cerca"
+  "sprites/cerca_h": "cerca",
+  "sprites/galinheiro_c3": "galinheiro",
+  "sprites/pinheiro_a": "pinheiro"
  },
  "regras": {
   "crescimento_monotonico": [

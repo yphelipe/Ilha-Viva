@@ -87,4 +87,15 @@ const MELHORIAS := {
 		{"bonus": 0, "nome": "Vara simples"},
 		{"bonus": 1, "nome": "Vara de bambu", "preco": 300},
 		{"bonus": 2, "nome": "Vara de fibra", "preco": 800, "pericia": "pesca", "nivel": 3}]},
+	# reformas da casa (MM05): sumidouro de ouro de longo prazo com efeito real. sono = % de energia ao dormir tarde.
+	"casa": {"nome": "Casa", "niveis": [
+		{"sono": 50, "nome": "Cama de palha"},
+		{"sono": 70, "nome": "Colchão novo", "preco": 700},
+		{"sono": 85, "nome": "Quarto reformado", "preco": 1800, "pericia": "agricultura", "nivel": 3},
+		{"sono": 100, "nome": "Casa ampliada", "preco": 4200, "pericia": "agricultura", "nivel": 6}]},
+	# prato = % extra de energia dos pratos; extra = unidades a mais ao fabricar insumos na bancada.
+	"cozinha": {"nome": "Cozinha", "niveis": [
+		{"prato": 0, "extra": 0, "nome": "Fogão simples"},
+		{"prato": 10, "extra": 0, "nome": "Bancada de pedra", "preco": 900, "pericia": "culinaria", "nivel": 2},
+		{"prato": 20, "extra": 1, "nome": "Cozinha completa", "preco": 2200, "pericia": "culinaria", "nivel": 5}]},
 }

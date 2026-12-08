@@ -1,13 +1,14 @@
 """python tools/gen_char.py <id> <canvas> "<descricao>" [seed]   -> /create-character-v3 (2 geracoes). Baixa as rotacoes (zip do personagem) para godot/art/characters/<id>/ e registra."""
 import io, json, sys, zipfile, urllib.request, hashlib
 sys.path.insert(0, "tools")
-import pl
+import pl, os
+LOT = os.environ.get("LOT", "A")
 STYLE = "cozy farm-sim pixel art character, clean selective outline, soft muted warm palette, simple readable shapes, slightly large head, "
 rid, canvas, desc = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 seed = int(sys.argv[4]) if len(sys.argv) > 4 else 7
 body = {"description": STYLE + desc, "image_size": {"width": canvas, "height": canvas}, "view": "low top-down", "template_id": "mannequin",
         "outline": "single color black outline", "detail": "medium detail", "seed": seed}
-ok, r, e = pl.paid(f"A_char_{rid}", "A", "personagem", 2, "/create-character-v3", body, note=desc[:120])
+ok, r, e = pl.paid(f"{LOT}_char_{rid}", LOT, "personagem", 2, "/create-character-v3", body, note=desc[:120])
 cid = None
 def find(o):
     global cid

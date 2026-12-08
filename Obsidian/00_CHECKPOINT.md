@@ -36,6 +36,18 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 
 - **CI do commit `0de1d52`: testes ✔ (inclui `mm04_tests`, `longrun_tests`, QA em cena 0 falhas) e APK debug ARM64 ✔ (28,98 MB; run 48157440571; artefatos `Fazenda-APK-debug`, `qa-capturas`).** Lote 1 (`823709e`) estava vermelho por expectativas antigas do QA (ração/catálogo); corrigido no lote seguinte. **Sem teste em aparelho (S23).**
 
+## MM05 — o que entrou (lote B piloto + reformas; Jarbas `novo-rpg/mm05-despensa` @ 1da6287 integrado)
+- **Jarbas integrado:** despensa doméstica (save v5, `storage_tests` 40/0), CI 48160631072 e APK ARM64 conforme relato dele; conflitos resolvidos preservando o save v5.
+- **Lote B (piloto de arte PixelLab) — autorização do Yan: "Autorizo o piloto artístico do lote B, com teto máximo de 25 créditos PixelLab." Gasto real: 10,0 de 25 (saldo 1257,4; reserva 300 intacta).** Não é obrigatório gastar o teto; famílias foram validadas EM CENA antes de multiplicar:
+  - **Galinheiro — APROVADO em cena (3,0 créd.):** os dois primeiros candidatos (pixen) saíram isométricos e foram REJEITADOS (`art_rejeitados/`). Aprendizado comprovado: pixen ignora "front elevation"; **pixflux + view side + `COLOR_REF=casa_d.png` entrega fachada frontal com a paleta da casa** → `galinheiro_c3` (86×54, classe galinheiro da régua). Visivelmente mais coerente com a casa.
+  - **Vegetação — pinheiro (1,0 créd.):** `pinheiro_a` (35×65) misturado a 34 % das árvores do layout (`make_layout.py`, espaçamento checado pelos dois tipos; evergreen sem material sazonal). Rompe a "muralha" de um só modelo; aprovado em cena (`00_mapa_geral`). Uma só espécie nova; mais variedade continua sendo pendência.
+  - **Teo — APROVADO em cena com ressalva (5,0 créd.: personagem 2,0 + caminhada sul/norte/leste ≈ 1,0 cada; oeste = leste espelhado):** roupa e silhueta próprias, mesma escala da protagonista (captura `evidencias/rodada6/teo_*.png`, script `captura_teo.gd`). Ressalva: o cabelo é castanho-avermelhado como o da protagonista e o gorro verde lê como capacete a distância; retrato do Teo e animações de ação NÃO foram gerados.
+  - **Interface (ícones) — INTERROMPIDA (1,0 créd.):** o ícone de carpa 16×16 do pixen voltou como borrão 10×6 após o recorte (`art_rejeitados/icone_carpa_a.png`). Não multipliquei a família. A UI continua com o painel de madeira do lote A + primitivas/texto; é **inferior** e fica pendente de um método melhor (ex.: pixflux em 32×32 e uso em 2× inteiro) a ser autorizado.
+- **Reformas da casa e da cozinha (sumidouro de ouro de longo prazo, COM efeito real e sem depender de arte):** `casa` (4 degraus: colchão 700, quarto 1800 [agricultura 3], casa ampliada 4200 [agricultura 6]; dormir tarde restaura 50→70→85→100 % da energia) e `cozinha` (bancada de pedra 900 [culinária 2]: pratos +10 %; cozinha completa 2200 [culinária 5]: pratos +20 % e fabricação rende +1). Entram no catálogo dinâmico (entrega na manhã seguinte, vale da noite seguinte), 3 metas novas (Dormir melhor, Cozinha de verdade, Lar completo), saves antigos migram para o degrau 0, valores adulterados são recusados. `mm05_tests` **58 checks / 0 falhas** (na CI); mutações provadas (energia constante → 3 falhas; extra de fabricação → 2). Total de reformas novas: 9 800 moedas.
+- **Achado de partida longa (honesto):** com as reformas o bot ativo ainda chega a ~100 mil de ouro em 3 anos (o bot é perfeito; humano real fica bem abaixo), então **o sumidouro continua curto frente à renda do fim de jogo**: o que falta é conteúdo (estufa, celeiro, animais maiores, decoração, reconstrução do povoado), que exige arte PixelLab. As reformas só dão profundidade ao primeiro e segundo ano.
+- **Régua de escala:** nova classe `pinheiro`, `galinheiro_c3` classificado; rejeitados não exigem classe (`check_escala`).
+- **Testes locais deste lote:** `SIM`, `LAYOUT`, `CONTINUIDADE` 16/0, `MANEJO` 20/0, `MM04` 1956/0, `LONGRUN` (65 checks), `MM03`, `MM05` 58/0, `AUDIO`, `UI`, `ECONOMIA` 38/0, `DESPENSA` 40/0, `FLUXO_CONTROLES`, `ESTACAO`, `PERF` (boot 334 ms, quadro ≈15 ms em xvfb/software, 325 draw calls), `ESCALA_OK`, `ARTE_PROCEDENCIA_OK`. **Sem aparelho (S23).**
+
 ## Bugs reais achados por teste/QA e corrigidos nesta rodada
 1. Recarregar o save zerava `falou_hoje` → repetia +20 de amizade (salvar/recarregar). Teste de regressão no mm03.
 2. **Teo podia entrar na célula que o pé do jogador tocava, prendendo-o no colisor** (QA: "pé dentro de colisor"). Agora o morador não entra em célula ocupada e, após 0,6 s, **contorna**. Mutação comprovada: sem a proteção o teste falha (1393 quadros presos); sem o contorno também falha.
@@ -58,7 +70,7 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 
 ## Evidência (Linux/xvfb; NÃO é aparelho)
 - Desempenho (Linux/xvfb, render por software, **não é aparelho**): boot ≈ 0,2–0,3 s, quadro ≈ 20–25 ms (p95 < 30 ms), memória estática 34 MB, texturas 8–9 MB, **561–567 draw calls** (terreno desenhado por tile: candidato a otimização), 429 nós; abrir/fechar menu, diálogo e catálogo 25× não vaza nós (429 → 429). `perf_tests` na CI.
-- Testes locais: `SIM_TESTES_OK`, `LAYOUT_TESTES_OK`, `CONTINUIDADE_OK` 16/0, `FLUXO_CONTROLES_OK` 73/0, `MANEJO_TESTES_OK` 20/0, `MM03_TESTES_OK` 159, `AUDIO_TESTES_OK` 33, `UI_TESTES_OK` 51, `ESCALA_OK`, `ARTE_PROCEDENCIA_OK`; QA em cena 104/0. CI e APK arm64: ver Actions. **Sem S23.** Áudio nunca foi ouvido por humano; só verificado por testes de sinal.
+- Testes locais: `SIM_TESTES_OK`, `LAYOUT_TESTES_OK`, `CONTINUIDADE_OK` 16/0, `FLUXO_CONTROLES_OK` 73/0, `MANEJO_TESTES_OK` 20/0, `MM03_TESTES_OK` 159, `AUDIO_TESTES_OK` 33, `UI_TESTES_OK` 51, `ESCALA_OK`, `ARTE_PROCEDENCIA_OK`; QA em cena 0 falhas (rodada 6: Obsidian/evidencias/rodada6). CI e APK arm64: ver Actions. **Sem S23.** Áudio nunca foi ouvido por humano; só verificado por testes de sinal.
 
 ## Ainda inferior à referência Stardew (honesto, avaliação da cena completa)
 Comparativo lado a lado: `evidencias/rodada4/comparativo_cena_stardew_vs_ilha.png` (acima `oficial_presskit/farm_day`, abaixo nossa cena do QA). **Saturação parecida não é qualidade equivalente.** Na cena completa:
@@ -68,10 +80,10 @@ Comparativo lado a lado: `evidencias/rodada4/comparativo_cena_stardew_vs_ilha.pn
 - **Água:** lagoa azul chapada, sem margem com transição, juncos ou reflexo — **inferior**.
 - **Escala de leitura:** a nossa câmera mostra bem mais mapa por tela; personagens e objetos ficam pequenos demais para ler detalhe no celular — **a verificar em aparelho (S23)**.
 - Comparável: paleta geral e contraste do HUD de madeira. Nada aqui é aprovado para o Yan; melhorar exige arte PixelLab autorizada.
-- **Personagens/NPC:** Teo é a protagonista recolorida (sem rosto/retrato/estilo próprio) — **inferior**; vizinhança de 1 morador contra dezenas.
+- **Personagens/NPC:** Teo agora tem arte própria (PixelLab, 4 direções andando; sem retrato nem animações de ação) — **melhorou, ainda inferior** em variedade: vizinhança de 1 morador contra dezenas.
 - **Interface:** painéis planos sem ícones de itens, sem retrato no diálogo, tipografia pequena e sem animação de abertura — **inferior** (a ver em aparelho real).
 - **Pesca:** agora tem espera, mordida e duelo da linha com dificuldade por espécie (jogabilidade comparável em estrutura ao Stardew), mas tudo desenhado por primitivas e sem animação de lançar/puxar — **visual inferior**.
-- **Agricultura:** 1 cultura (nabo; a 2ª cultura depende de arte); melhorias e adubo dão profundidade mas o **fim de jogo não tem sumidouro de ouro** (ver partida longa).
+- **Agricultura:** 1 cultura (nabo; a 2ª cultura depende de arte); melhorias, adubo e reformas dão profundidade, mas o **fim de jogo ainda acumula ouro** (ver partida longa).
 - **Mundo:** mesmo mapa 40×26; sem exploração além; galinheiro e casa ainda com acabamento diferente; só 1 modelo de árvore/pedra/arbusto; galinhas/pintinho sem animação própria.
 - **Áudio:** síntese simples (plucks, ruído filtrado): funcional, mas **inferior** a trilha/foley profissionais.
 - Sem S23, sem métricas de boot/memória/frametime.

@@ -36,9 +36,10 @@ var animais: Array = []
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
 const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/galinheiro_b", "ancora": "canto"},
+	"galinheiro": {"arte": "sprites/galinheiro_c3", "ancora": "canto"},
 	"caixa": {"arte": "sprites/caixa_a", "ancora": "canto"},
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
+	"pinheiro": {"arte": "sprites/pinheiro_a", "ancora": "pe"},          # conifera perene: sem tinta sazonal
 	"arbusto": {"arte": "sprites/arbusto_c", "ancora": "pe"},
 	"pedra": {"arte": "sprites/pedra_c", "ancora": "pe"},
 	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
@@ -49,6 +50,7 @@ const SPRITES := {
 # sombras suaves sob os objetos (iluminacao): raio x/y, opacidade, deslocamento para cima do pe
 const SOMBRAS := {
 	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
+	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
 	"arbusto": {"rx": 13.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"pedra": {"rx": 14.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
@@ -120,7 +122,8 @@ func iniciar(s: Object) -> void:
 		nm.add_child(Sombra.new(7.0, 2.5, 0.22))
 		var sm: Sprite2D = Sprite2D.new()
 		sm.centered = false
-		sm.material = NpcTint.material(0.5, 0.9, 0.82)           # provisorio (ver npc_tint.gd)
+		if not (String(id) in ARTE_PROPRIA):
+			sm.material = NpcTint.material(0.5, 0.9, 0.82)   # provisorio (ver npc_tint.gd)
 		nm.add_child(sm)
 		mundo.add_child(nm)
 		_moradores[id] = {"no": nm, "sp": sm, "t": 0.0}
@@ -143,14 +146,17 @@ func iniciar(s: Object) -> void:
 ## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
 func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	var tipo: String = String(o.tipo)
-	if not tipo in ["arvore", "arbusto", "pedra", "flor", "flor2"]:
+	if not tipo in ["arvore", "pinheiro", "arbusto", "pedra", "flor", "flor2"]:
 		return
 	var h: int = absi(String(o.id).hash())
 	var h1: float = float(h & 255) / 255.0
 	var h2: float = float((h >> 8) & 255) / 255.0
 	var h3: float = float((h >> 16) & 255) / 255.0
 	sp.flip_h = (h >> 3) & 1 == 1
-	if tipo == "arvore":
+	if tipo == "pinheiro":
+		sp.modulate = Color(0.93 + 0.10 * h1, 0.95 + 0.08 * h2, 0.93 + 0.10 * h3)
+		sp.position.x += float(int(h2 * 5.0) - 2)
+	elif tipo == "arvore":
 		sp.modulate = Color(0.90 + 0.14 * h1, 0.93 + 0.10 * h2, 0.88 + 0.14 * h3)
 		sp.position.x += float(int(h2 * 7.0) - 3)
 	elif tipo == "arbusto":
@@ -319,6 +325,40 @@ func textura_previa() -> Texture2D:
 ## Aplica a cor de roupa escolhida na criacao (recolor seletivo provisorio).
 func aplicar_aparencia(roupa: int) -> void:
 	jogador.material = Aparencia.material(roupa)
+
+## Moradores com arte PixelLab propria (personagem + caminhada); os demais usam o rig recolorido provisorio.
+const ARTE_PROPRIA: Array = ["teo"]
+var _pad_base: Dictionary = {}   # caminho -> linhas transparentes abaixo dos pes
+
+func _tex_morador(id: String, estado: String, dir: String, t: float) -> Texture2D:
+	var d: String = {"baixo": "south", "cima": "north", "esq": "east", "dir": "east"}[dir]   # oeste = leste espelhado
+	if estado == "walk":
+		var n: int = 0
+		while ResourceLoader.exists("res://art/characters/%s/anim_walk/%s_%02d.png" % [id, d, n]):
+			n += 1
+		if n > 0:
+			var tx: Texture2D = Art.tex("characters/%s/anim_walk/%s_%02d" % [id, d, int(t * 10.0) % n])
+			if tx != null:
+				return tx
+	return Art.tex("characters/%s/Idle_rotations_%s" % [id, d])
+
+## Mantem os pes do morador no mesmo ponto do jogador: parado pousa em 0, andando 4 px acima (como o rig da fazendeira).
+func _ancora_propria(tx: Texture2D, andando: bool) -> Vector2:
+	var k: String = tx.resource_path
+	if not _pad_base.has(k):
+		var im: Image = tx.get_image()
+		var b: int = im.get_height()
+		var achou: bool = false
+		while b > 0 and not achou:
+			for x in range(im.get_width()):
+				if im.get_pixel(x, b - 1).a > 0.1:
+					achou = true
+					break
+			if not achou:
+				b -= 1
+		_pad_base[k] = b
+	var pouso: int = -4 if andando else 0
+	return Vector2(-tx.get_width() * 0.5, pouso - int(_pad_base[k])).round()
 
 func _tex_jogador(estado: String, dir: String, t: float) -> Texture2D:
 	var d: String = {"baixo": "south", "cima": "north", "esq": "west", "dir": "east"}[dir]
@@ -521,10 +561,16 @@ func _atualiza_moradores(dt: float) -> void:
 			continue
 		var anda: bool = sim.vizinhos.andando(id)
 		m.t = (float(m.t) + dt) if anda else 0.0
-		var tx: Texture2D = _tex_jogador("walk" if anda else "", String(st.facing), float(m.t))
+		var proprio: bool = String(id) in ARTE_PROPRIA
+		var tx: Texture2D = _tex_morador(String(id), "walk" if anda else "", String(st.facing), float(m.t)) if proprio \
+			else _tex_jogador("walk" if anda else "", String(st.facing), float(m.t))
 		m.sp.texture = tx
+		m.sp.flip_h = proprio and String(st.facing) == "esq"
 		if tx != null:
-			m.sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
+			if proprio:
+				m.sp.offset = _ancora_propria(tx, anda)
+			else:
+				m.sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
 		m.no.position = Vector2(st.pos).round()
 
 func marcar_andando(a: bool) -> void:

@@ -29,6 +29,9 @@ const MISSOES := [
 	{"id": "chef", "titulo": "Cozinha de casa", "texto": "Cozinhe 8 pratos.", "chave": "s:cozinhou", "min": 8, "rec": {"ouro": 150}, "requer": ["cozinhar"]},
 	{"id": "pescador", "titulo": "Pescador paciente", "texto": "Pesque 10 peixes.", "chave": "s:pescou", "min": 10, "rec": {"ouro": 150}, "requer": ["pescar"]},
 	{"id": "celeiro", "titulo": "Celeiro cheio", "texto": "Colha 40 culturas ao todo.", "chave": "s:colher", "min": 40, "rec": {"ouro": 200}, "requer": ["colheita"]},
+	{"id": "colchao", "titulo": "Dormir melhor", "texto": "Reforme a casa: compre o colchão novo no catálogo da estrada.", "chave": "mel:casa", "min": 1, "rec": {"ouro": 60}, "requer": ["vender"]},
+	{"id": "bancada", "titulo": "Cozinha de verdade", "texto": "Melhore a cozinha para a bancada de pedra: pratos rendem mais energia.", "chave": "mel:cozinha", "min": 1, "rec": {"itens": {"adubo": 2}}, "requer": ["cozinhar"]},
+	{"id": "lar", "titulo": "Lar completo", "texto": "Leve a casa ao último degrau de reforma.", "chave": "mel:casa", "min": 3, "rec": {"ouro": 400}, "requer": ["colchao"]},
 	{"id": "ano_um", "titulo": "Um ano na fazenda", "texto": "Passe pelas quatro estações e chegue ao primeiro dia do segundo ano.", "chave": "dia", "min": 113, "rec": {"ouro": 500}, "requer": ["vender"]},
 ]
 ## Cenas de historia (marco -> paginas). O texto usa {nome} (nome da fazendeira) e {fazenda}.
@@ -64,7 +67,7 @@ const TUTORIAL := ["chegada", "lavrar", "plantar", "regar", "galinheiro", "colhe
 
 var stats: Dictionary = {}
 var missoes_ok: Array = []
-var melhorias: Dictionary = {"regador": 0, "enxada": 0, "vara": 0}
+var melhorias: Dictionary = _padrao()
 var historia_vista: Array = []            # marcos de historia ja exibidos ("intro", "teo_1"...)
 
 static func missao(id: String) -> Dictionary:
@@ -137,6 +140,21 @@ func _recompensa(sim: Object, rec: Dictionary) -> void:
 		sim.inv[k] = int(sim.inv.get(k, 0)) + int(it[k])
 
 # ---------------------------------------------------------------- melhorias
+static func _padrao() -> Dictionary:
+	var d: Dictionary = {}
+	for id in Defs.MELHORIAS.keys():
+		d[id] = 0
+	return d
+
+func sono_tarde() -> int:
+	return int(Defs.MELHORIAS.casa.niveis[nivel_mel("casa")].sono)
+
+func bonus_prato() -> int:
+	return int(Defs.MELHORIAS.cozinha.niveis[nivel_mel("cozinha")].prato)
+
+func extra_fabricacao() -> int:
+	return int(Defs.MELHORIAS.cozinha.niveis[nivel_mel("cozinha")].extra)
+
 func nivel_mel(id: String) -> int:
 	return int(melhorias.get(id, 0))
 
@@ -204,7 +222,7 @@ func de_dict(d: Dictionary) -> void:
 	missoes_ok = []
 	for id in d.get("missoes", []):
 		missoes_ok.append(String(id))
-	melhorias = {"regador": 0, "enxada": 0, "vara": 0}
+	melhorias = _padrao()
 	for k in d.get("melhorias", {}).keys():
 		melhorias[String(k)] = int(d.melhorias[k])
 	historia_vista = []

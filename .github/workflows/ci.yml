@@ -80,6 +80,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/longrun_tests.gd 2>&1 | tee longrun.log
           grep -qx LONGRUN_OK longrun.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' longrun.log; then exit 1; fi
+      - name: MM05 reformas da casa e da cozinha (sumidouro de ouro, efeitos, save)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm05_tests.gd 2>&1 | tee mm05.log
+          grep -qx MM05_OK mm05.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm05.log; then exit 1; fi
       - name: MM03 pericias, culinaria, pesca, pecuaria, moradores e save v3
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm03_tests.gd 2>&1 | tee mm03.log

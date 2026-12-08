@@ -33,5 +33,10 @@ Energia 100 (enxada 4, regador 2, sementes 1); passar de 26:00 = desmaio (50% de
 - **Pente-fino de longo prazo:** `longrun_tests` na CI; achado aberto: ouro sem sumidouro após o primeiro ano.
 - **Arte:** duelo, barra e ícones continuam provisórios; plano de lote B com custos em `PLANO_LOTE_B_PIXELLAB.md`.
 
+## Atualização MM05 — reformas, morador com arte própria e piloto de arte (implementado e testado)
+- **Reformas da casa e da cozinha:** casa (colchão/quarto/ampliada) melhora a energia de quem dorme tarde (50→100 %); cozinha (bancada/completa) aumenta a energia dos pratos (+10/+20 %) e a fabricação (+1). Compradas no catálogo, pedem perícia nos degraus altos, entregues na manhã seguinte; três metas novas. Serve de sumidouro de ouro, mas **o bot ativo ainda acumula ~100 mil** em 3 anos: faltam construções/animais/decoração (dependem de arte).
+- **Teo** passa a ter sprite próprio (PixelLab) em 4 direções andando; os demais futuros moradores usarão `ARTE_PROPRIA` por id.
+- **Galinheiro** com fachada frontal coerente com a casa e **floresta mista** (carvalho + pinheiro). Interface continua provisória (família de ícones interrompida: ver checkpoint).
+
 ## MM05-A (candidato) | Despensa doméstica
 Interação no móvel caixa_pedra existente, sem gerar arte; substituir por móvel PixelLab próprio quando autorizado. Guarda/retira uma unidade ou pilha, com páginas, sem consumir energia nem gerar XP. Estoque separado de mochila e remessa: cozinha, presentes, plantio e venda usam apenas a mochila. Mantém itens entre dias e saves; schema v5 migra v1–v4 sem estoque anterior. Não introduz limite artificial de peso ou deterioração. Não fazer downgrade de saves v5 para a versão anterior. Validação por CI pendente até execução.

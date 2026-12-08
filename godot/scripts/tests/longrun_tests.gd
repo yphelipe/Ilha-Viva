@@ -173,7 +173,7 @@ func rodar() -> void:
 			if s.day % Defs.DIAS_ESTACAO == 0:
 				_sao(s, "%s dia %d" % [nome, s.day])
 		_sao(s, nome + " final")
-		resultados[nome] = {"ouro": s.gold, "estacoes": ouro_estacao, "missoes": s.prog.missoes_ok.size(), "galinhas": s.galinhas, "minimo": minimo, "nivel_agri": s.nivel("agricultura"), "nivel_pesca": s.nivel("pesca"), "sem_saida": primavera_sem_saida, "dia": s.day}
+		resultados[nome] = {"ouro": s.gold, "estacoes": ouro_estacao, "missoes": s.prog.missoes_ok.size(), "galinhas": s.galinhas, "minimo": minimo, "nivel_agri": s.nivel("agricultura"), "nivel_pesca": s.nivel("pesca"), "sem_saida": primavera_sem_saida, "dia": s.day, "melhorias": s.prog.melhorias.duplicate()}
 		print("LONGRUN %s: dia %d ouro=%d missoes=%d galinhas=%d agri=%d pesca=%d melhorias=%s min=%d sem_saida=%d" % [nome, s.day, s.gold, s.prog.missoes_ok.size(), s.galinhas, s.nivel("agricultura"), s.nivel("pesca"), str(s.prog.melhorias), minimo, primavera_sem_saida])
 		print("   ouro no inicio de cada estacao: ", ouro_estacao)
 		print("   compras (id@dia): ", bot.compras)
@@ -189,6 +189,8 @@ func rodar() -> void:
 	check(int(a.sem_saida) == 0 and int(p.sem_saida) == 0, "nunca fica sem como recomecar na primavera")
 	check(int(a.estacoes[a.estacoes.size() - 1]) > int(a.estacoes[4]) and int(a.estacoes[4]) > int(a.estacoes[0]), "economia do bot ativo cresce de ano para ano")
 	check(int(p.ouro) >= 0 and int(p.minimo) >= 0, "bot preguicoso nunca quebra")
+	check(int(a.melhorias.get("casa", 0)) >= 2, "bot ativo reforma a casa (sumidouro de ouro de longo prazo em uso): " + str(a.melhorias))
+	check(int(p.melhorias.get("casa", 0)) <= 1 and int(a.melhorias.get("casa", 0)) > int(p.melhorias.get("casa", 0)), "reformas dependem de pericia: o preguicoso nao chega ao topo")
 	check(int(a.missoes) >= 12, "o bot ativo cumpre a maior parte das missoes sem seguir o roteiro (%d)" % int(a.missoes))
 	# ---- salvar/carregar no meio da partida e continuar: o futuro e identico
 	var s1 = FarmSim.new()

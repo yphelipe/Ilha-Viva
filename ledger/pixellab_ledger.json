@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300.0,
- "balance_verified": 1267.400000000001,
- "balance_verified_at": "2026-12-08T17:05:54.762238+00:00",
+ "balance_verified": 1257.400000000001,
+ "balance_verified_at": "2026-12-08T21:36:40.517494+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -20,6 +20,20 @@
    "nota_realocacao": "08/12: realocacao interna ao teto 150 (terreno 30->15, personagem 30->40): animacoes de ferramenta v2 (enhance_prompt) em 4 direcoes x 3 acoes. Teto do lote inalterado.",
    "aceite_yan": false,
    "nota_aceite": "08/12/2026: teto 150 NAO aprovado pelo Yan; 89.6 ja gastos sob o fluxo anterior. Nenhuma geracao nova ate aceite explicito."
+  },
+  "B": {
+   "cap": 25.0,
+   "authorized": true,
+   "aceite_yan": true,
+   "scope": "Piloto artistico do lote B (qualidade visual da fazenda completa): galinheiro, vegetacao, identidade do Teo e interface. Validar cada familia DENTRO do jogo antes de multiplicar; nao e obrigatorio gastar o teto; interromper a familia se a qualidade nao atingir.",
+   "categories": {
+    "galinheiro": 5.0,
+    "vegetacao": 5.0,
+    "teo": 8.0,
+    "interface": 7.0
+   },
+   "nota_aceite": "09/12/2026: Yan autorizou na MACROMISSAO 05: 'Autorizo o piloto artistico do lote B, com teto maximo de 25 creditos PixelLab.' Chamadas pagas so sob este lote; reserva 300 intocavel; lote A continua sem aceite.",
+   "nota_andamento": "09/12/2026: gastos reais 10.0/25 (galinheiro 3, pinheiro 1, Teo personagem 2 + caminhada 3 dir x ~1.0 = 5, icone 1). Familia de icones 16x16 INTERROMPIDA: pixen devolve borrao 10x6 apos recorte; nao multiplicar. Restam 15 creditos NAO obrigatorios."
   }
  },
  "entries": [
@@ -1240,6 +1254,132 @@
    "job_id": "A_cerca_h:sync",
    "actual": 1.0,
    "balance_after": 1267.400000000001
+  },
+  {
+   "id": "B_galinheiro_c1",
+   "lot": "B",
+   "category": "galinheiro",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "small rustic wooden chicken coop with attached hay yard, strictly flat orthographic FRONT elevation, symmetrical gable e",
+   "balance_before": 1267.400000000001,
+   "created": "2026-12-08T21:27:08.100938+00:00",
+   "job_id": "B_galinheiro_c1:sync",
+   "actual": 1.0,
+   "balance_after": 1266.400000000001
+  },
+  {
+   "id": "B_galinheiro_c2",
+   "lot": "B",
+   "category": "galinheiro",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "small rustic wooden chicken coop with attached hay yard, strictly flat orthographic FRONT elevation, symmetrical gable e",
+   "balance_before": 1266.400000000001,
+   "created": "2026-12-08T21:27:54.901461+00:00",
+   "job_id": "B_galinheiro_c2:sync",
+   "actual": 1.0,
+   "balance_after": 1265.400000000001
+  },
+  {
+   "id": "B_galinheiro_c3",
+   "lot": "B",
+   "category": "galinheiro",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small rustic wooden chicken coop, flat orthographic FRONT elevation like a side-scroller building, symmetrical gable fac",
+   "balance_before": 1265.400000000001,
+   "created": "2026-12-08T21:28:51.734497+00:00",
+   "job_id": "B_galinheiro_c3:sync",
+   "actual": 1.0,
+   "balance_after": 1264.400000000001
+  },
+  {
+   "id": "B_pinheiro_a",
+   "lot": "B",
+   "category": "vegetacao",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "single tall conifer pine tree, flat orthographic front elevation, layered drooping dark green boughs in a narrow triangu",
+   "balance_before": 1264.400000000001,
+   "created": "2026-12-08T21:29:48.773760+00:00",
+   "job_id": "B_pinheiro_a:sync",
+   "actual": 1.0,
+   "balance_after": 1263.400000000001
+  },
+  {
+   "id": "B_char_teo",
+   "lot": "B",
+   "category": "personagem",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "shy slim young man fisherman, short dark messy hair under a teal knit beanie, cream sweater with a mustard yellow fishin",
+   "balance_before": 1263.400000000001,
+   "created": "2026-12-08T21:30:44.943322+00:00",
+   "job_id": "5e32da9c-1b03-4553-a029-47fd17abe67f",
+   "actual": 2.0,
+   "balance_after": 1261.400000000001
+  },
+  {
+   "id": "B_anim_teo_walk_south",
+   "lot": "B",
+   "category": "personagem",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "teo walk south",
+   "balance_before": 1261.400000000001,
+   "created": "2026-12-08T21:32:27.597177+00:00",
+   "job_id": "e552f086-acc5-4727-beca-e4eb2e3ace2c",
+   "actual": 1.0,
+   "balance_after": 1260.400000000001
+  },
+  {
+   "id": "B_anim_teo_walk_north",
+   "lot": "B",
+   "category": "personagem",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "teo walk north",
+   "balance_before": 1260.400000000001,
+   "created": "2026-12-08T21:33:21.722779+00:00",
+   "job_id": "6ae465e1-861a-4f46-b74e-44c127ffa321",
+   "actual": 1.0,
+   "balance_after": 1259.400000000001
+  },
+  {
+   "id": "B_anim_teo_walk_east",
+   "lot": "B",
+   "category": "personagem",
+   "estimate": 2,
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "teo walk east",
+   "balance_before": 1259.400000000001,
+   "created": "2026-12-08T21:34:15.733818+00:00",
+   "job_id": "a49ca2f0-6a4f-41ad-ae07-a962e82ea7ae",
+   "actual": 1.0,
+   "balance_after": 1258.400000000001
+  },
+  {
+   "id": "B_icone_carpa",
+   "lot": "B",
+   "category": "interface",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "small inventory icon of a single fresh carp fish, side view, orange-gold scales, centered on transparent background, far",
+   "balance_before": 1258.400000000001,
+   "created": "2026-12-08T21:36:40.517494+00:00",
+   "job_id": "B_icone_carpa:sync",
+   "actual": 1.0,
+   "balance_after": 1257.400000000001
   }
  ]
 }

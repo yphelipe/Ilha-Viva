@@ -1,4 +1,4 @@
-# Plano do lote B de arte PixelLab (NÃO EXECUTADO)
+# Plano do lote B de arte PixelLab (PILOTO EXECUTADO em 09/12/2026 — 10,0 de 25 créditos)
 
 Data: 08/12/2026 · MM04 · **Nenhuma geração foi feita. `pl.py` continua TRAVADO (`aceite_yan=false`).** Este documento só prepara a decisão do Yan.
 
@@ -41,3 +41,14 @@ Itens marcados **[prov]** hoje são primitivas/placeholders do motor ou recolor 
 4. Cada asset entra apenas com linha no `MANIFEST.json` (job, sha256, custo, status).
 5. Nenhuma referência do Stardew é copiada: referências guiam proporção/legibilidade, não pixels.
 6. Programação **não bloqueia** pelo lote: todos os pontos têm estado provisório honesto no jogo e sobem de nível quando a arte chegar.
+
+## Resultado real do piloto (09/12/2026, autorização do Yan: teto 25)
+| Família | Gasto real | Resultado |
+|---|---|---|
+| Galinheiro | 3,0 (c1, c2 rejeitados; c3 aprovado) | pixflux + side + COLOR_REF = fachada frontal coerente; **aprovado em cena** |
+| Vegetação | 1,0 | `pinheiro_a` na floresta mista; **aprovado em cena** (pendência: mais variedade) |
+| Teo | 5,0 (personagem 2,0 + caminhada 3 dir ≈ 1,0 cada) | **aprovado em cena com ressalva** (cabelo como o da protagonista; sem retrato) |
+| Interface | 1,0 | ícone 16×16 ilegível (10×6 após recorte): **família interrompida** |
+| **Total** | **10,0** | saldo 1257,4; reserva 300 intacta; 15 créditos do teto NÃO usados |
+Custo real por chamada confirma a tabela: imagem 1,0; personagem 2,0; animação ≈ 1,0 por direção.
+Próximos passos com novo aceite: ícones em 32×32 (testar 1 amostra), retrato do Teo, 2ª cultura, interior (móveis), animações de galinha.

@@ -2,7 +2,8 @@
 Salva godot/art/characters/<char_id>/anim_<acao>/<dir>_<NN>.png e registra no manifesto."""
 import base64, json, sys
 sys.path.insert(0, "tools")
-import pl
+import pl, os
+LOT = os.environ.get("LOT", "A")
 ACOES = {
  "walk": "walking at a calm steady pace with a natural arm swing and alternating foot steps, body bobbing slightly, no sliding",
  "hoe": "tilling soil: raises a small garden hoe over the shoulder with both hands, swings it down in front of the feet to dig into the ground, then lifts it back to ready",
@@ -21,7 +22,7 @@ for d in dirs:
         body["enhance_prompt"] = True
     if os.environ.get("DESC"):
         body["description"] = os.environ["DESC"]
-    ok, r, e = pl.paid(f"A_anim_{cid}_{act}{SUF}_{d}", "A", "personagem", 2, "/characters/animations", body, note=f"{cid} {act} {d}")
+    ok, r, e = pl.paid(f"{LOT}_anim_{cid}_{act}{SUF}_{d}", LOT, "personagem", 2, "/characters/animations", body, note=f"{cid} {act} {d}")
     if not ok:
         print("falhou", d); continue
     res = r.get("jobs", [r])[0] if isinstance(r, dict) and "jobs" in r else r
