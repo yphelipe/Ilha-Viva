@@ -1,0 +1,287 @@
+"""FLUXO DE GERACAO -> VERIFICACAO -> PUBLICACAO (MM06, auditoria do Jarbas). Os CLIs (gen_anim/gen_sprite/gen_char) sao finos; a logica vive aqui para ser testada
+com uma API SIMULADA (tools/test_fluxo_api.py), sem rede e sem creditos.
+
+Regras (cada uma tem teste):
+  1. NADA vai para a pasta ativa antes de TODOS os quadros passarem: tudo e gravado em .pl_tmp/staging/<id>, verificado, e so entao a pasta e movida (os.replace).
+  2. Reprovou um quadro? o CONJUNTO inteiro vai para art_rejeitados/<destino>__<id>/ (nada se perde, nada entra no jogo) e a pasta ativa fica INTACTA.
+  3. Nunca sobrescreve: se o destino ja tem arquivos, o novo conjunto vai para <destino>__<id> (a versao aprovada anterior e preservada).
+  4. TODO quadro gerado entra no manifesto (candidato ou rejeitado), com job, ledger_id, custo, sha256 e as falhas; ids de rejeitados ficam em 'rejeitados/...' e nunca colidem com ativos.
+  5. Animacao: verifica cada direcao logo apos gerar e PARA no primeiro reprovado (nao paga as direcoes restantes).
+  6. Altura util, pe, canvas, contorno e paleta de CADA quadro contra a calibracao dos quadros aprovados da protagonista (inclui a caminhada)."""
+import io, json, os, shutil, sys, zipfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pl, pl_metodo as M
+from PIL import Image
+
+
+def _rel_art(rel):
+    """Id de manifesto: caminho relativo a godot/art sem extensao; fora dali (art_rejeitados) vira 'rejeitados/...'."""
+    rel = rel.replace("\\", "/")
+    if rel.startswith("godot/art/"):
+        rel = rel[len("godot/art/"):]
+    elif rel.startswith("art_rejeitados/"):
+        rel = "rejeitados/" + rel[len("art_rejeitados/"):]
+    return rel.rsplit(".", 1)[0] if "." in rel.rsplit("/", 1)[-1] else rel
+
+
+def _novo_dir(base_rel, lid):
+    """art_rejeitados/<slug>__<id>[ _n ] que ainda nao existe."""
+    slug = base_rel.strip("/").replace("/", "__")
+    rel = f"art_rejeitados/{slug}__{lid}"
+    n = 1
+    while (pl.ROOT / rel).exists():
+        n += 1
+        rel = f"art_rejeitados/{slug}__{lid}_{n}"
+    return rel
+
+
+def publicar(arquivos, destino_rel, verifica, entradas, source, lid, nota="", modo="dir"):
+    """arquivos {nome: bytes}; verifica({nome: bytes}) -> {nome: [falhas]} (qualquer lista nao vazia reprova o CONJUNTO);
+    entradas {nome: entrada_do_ledger} (por quadro) ou uma unica entrada; modo 'dir' = move a pasta inteira (destino nao pode ter arquivos),
+    'arquivos' = move cada arquivo para uma pasta compartilhada (destino_rel). Devolve {ok, destino, falhas, ids}."""
+    stag = pl.ROOT / ".pl_tmp/staging" / lid
+    if stag.exists():
+        shutil.rmtree(stag)
+    stag.mkdir(parents=True)
+    for nome, dados in arquivos.items():
+        (stag / nome).write_bytes(dados)
+    falhas = verifica(arquivos)
+    ruins = {k: v for k, v in falhas.items() if v}
+    por_arquivo = entradas if isinstance(entradas, dict) else {n: entradas for n in arquivos}
+    pngs = [n for n in arquivos if n.endswith(".png")]
+    if ruins:
+        rej = _novo_dir(destino_rel, lid)
+        (pl.ROOT / rej).parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(stag), str(pl.ROOT / rej))
+        resumo = "; ".join(f"{k}: {' | '.join(v)}" for k, v in list(ruins.items())[:6])
+        itens = [(_rel_art(f"{rej}/{n}"), f"{rej}/{n}", por_arquivo.get(n)) for n in pngs]
+        notas = {_rel_art(f"{rej}/{n}"): f"REJEITADO pelo verificador ({len(ruins)} item(ns) com falha): " + ("; ".join(falhas.get(n, [])) or "conjunto reprovado: " + resumo)[:600] for n in pngs}
+        pl.register_many(itens, None, source + " [REJEITADO]", nota, "rejeitado", notas)
+        print(f"REPROVADO pelo verificador ({len(ruins)} item(ns)); conjunto inteiro em {rej} (pasta ativa intacta, nada publicado):")
+        for k, v in list(ruins.items())[:8]:
+            print("  ", k, v)
+        return {"ok": False, "destino": rej, "falhas": ruins, "ids": [i[0] for i in itens]}
+    if modo == "dir":
+        dest = destino_rel
+        d = pl.ROOT / dest
+        if d.exists() and any(d.iterdir()):
+            dest = f"{destino_rel}__{lid}"            # nunca sobrescreve
+            print(f"AVISO: {destino_rel} ja tem arquivos; novo conjunto publicado em {dest} (o anterior fica preservado)")
+        (pl.ROOT / dest).parent.mkdir(parents=True, exist_ok=True)
+        if (pl.ROOT / dest).exists():
+            (pl.ROOT / dest).rmdir()
+        os.replace(stag, pl.ROOT / dest)
+        finais = {n: f"{dest}/{n}" for n in arquivos}
+    else:
+        dest = destino_rel
+        (pl.ROOT / dest).mkdir(parents=True, exist_ok=True)
+        finais = {}
+        for n in arquivos:
+            alvo = n
+            if (pl.ROOT / dest / n).exists():
+                p = Path(n)
+                alvo = f"{p.stem}__{lid}{p.suffix}"
+                print(f"AVISO: {dest}/{n} ja existe; novo arquivo publicado como {alvo} (o anterior fica preservado)")
+            os.replace(stag / n, pl.ROOT / dest / alvo)
+            finais[n] = f"{dest}/{alvo}"
+        shutil.rmtree(stag, ignore_errors=True)
+    itens = [(_rel_art(finais[n]), finais[n], por_arquivo.get(n)) for n in pngs]
+    pl.register_many(itens, None, source, nota, "candidato")
+    return {"ok": True, "destino": dest, "falhas": {}, "ids": [i[0] for i in itens], "arquivos": finais}
+
+
+# ----------------------------------------------------------------------------------------------------------------------------- animacao
+ACOES = {
+    "hoe": "tilling soil: raises a small garden hoe over the shoulder with both hands, swings it down in front of the feet to dig into the ground, then lifts it back to ready",
+    "water": "watering plants: holds a small metal watering can with one hand out in front, tilts it down so water pours for a moment, then returns it upright",
+    "harvest": "harvesting a plant: crouches slightly, reaches down in front with one hand to pull a vegetable, then stands and holds it up briefly",
+}
+
+
+def _quadros_da_resposta(r):
+    res = r.get("jobs", [r])[0] if isinstance(r, dict) and "jobs" in r else r
+    frames = (res.get("last_response") or {}).get("images") or pl.images_in(res, [])
+    import base64
+    return [base64.b64decode(f["base64"] if isinstance(f, dict) else f) for f in frames]
+
+
+def corpo_animacao(ch, cid, act, d, modo, template=None, acao_txt=None, enhance=False, descricao=None):
+    """Corpo + origens + chave de custo. Caminhada = mode v3 com template_action='walking' (enum oficial, 8 quadros); texto livre so para as demais acoes."""
+    body = {"character_id": ch, "mode": modo, "animation_name": act, "directions": [d], "keep_first_frame": False}
+    origens = {}
+    if modo == "template":
+        fontes = M.paleta_fontes("personagem")
+        body["template_animation_id"] = template
+        body["color_image"] = M.b64(M.paleta_png(fontes, f".pl_tmp/paleta/anim_{cid}.png"))
+        body["force_colors"] = True            # target_palette nao vale em template; color_image + force_colors prende as cores da familia
+        body["outline"] = M.OUTLINE            # contorno so e aceito/usado no modo template
+        origens["/color_image"] = fontes
+        chave = "animar_template"
+    else:
+        body["target_palette"] = M.target_palette_acao(act)
+        if act == "walk" and not acao_txt:
+            body["template_action"] = "walking"
+        else:
+            body["action_description"] = acao_txt or ACOES[act]
+            body["frame_count"] = 8
+        chave = {"v3": "animar_v3", "skeleton-v3": "animar_skeleton_v3", "pixminimax": "animar_pixminimax"}[modo]
+    if enhance:
+        body["enhance_prompt"] = True
+    if descricao:
+        body["description"] = descricao
+    return body, origens, chave
+
+
+def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=None, enhance=False, descricao=None):
+    """Gera UMA animacao (todas as direcoes pedidas) com publicacao tudo-ou-nada. Devolve {dry_run|ok, ...}. Para na 1a direcao reprovada (nao paga as outras)."""
+    ch = json.loads((pl.ROOT / "godot/art/characters" / cid / "character.json").read_text())["character_id"]
+    modo = modo or "v3"
+    cal = M.calibracao(act)                       # altura/pe/canvas dos quadros aprovados da protagonista (inclui walk)
+    hexes, cfg_pal = cal["paleta"], cal["paleta_cfg"]
+    destino = f"godot/art/characters/{cid}/anim_{act}{suf}"
+    lid = f"{lot}_anim_{cid}_{act}{suf}"
+    quadros, entradas, feitas = {}, {}, []
+
+    def verifica(arqs):
+        pares = [(n, Image.open(io.BytesIO(b)).convert("RGBA")) for n, b in sorted(arqs.items()) if n.endswith(".png")]
+        res = M.verificar_quadros(pares, act, hexes, cfg_pal)
+        faltam = [d for d in dirs if d not in feitas]
+        if faltam:
+            res.setdefault("_conjunto", []).append(f"direcoes nao geradas/concluidas: {faltam} (conjunto incompleto nao entra no jogo)")
+        return res
+
+    for d in dirs:
+        body, origens, chave = corpo_animacao(ch, cid, act, d, modo, template, acao_txt, enhance, descricao)
+        ok, r, e = pl.paid(f"{lid}_{d}", lot, "personagem", M.custo(chave), "/characters/animations", body, note=f"{cid} {act} {d}", origens=origens, custo_chave=chave)
+        if not ok:
+            if (r or {}).get("dry_run"):
+                print(d, "dry-run")
+                continue
+            print("falhou", d, "- parando (nao paga as direcoes seguintes)")
+            break
+        novos = _quadros_da_resposta(r)
+        for i, b in enumerate(novos):
+            quadros[f"{d}_{i:02}.png"] = b
+            entradas[f"{d}_{i:02}.png"] = e
+        feitas.append(d)
+        # reprovou esta direcao? nao gasta mais creditos nas outras
+        par = [(n, Image.open(io.BytesIO(b)).convert("RGBA")) for n, b in sorted(quadros.items()) if n.startswith(d + "_")]
+        if any(v for v in M.verificar_quadros(par, act, hexes, cfg_pal).values()):
+            print(f"direcao {d} reprovada pelo verificador: interrompendo as demais para nao gastar creditos")
+            break
+    if not quadros:
+        return {"dry_run": True} if os.environ.get("PL_GO") != "1" else {"ok": False, "motivo": "nenhum quadro gerado"}
+    res = publicar(quadros, destino, verifica, entradas, f"PixelLab /characters/animations {act}", lid, f"{cid} {act}")
+    print(f"{len(quadros)} quadros;", "publicado em " + res["destino"] if res["ok"] else "NAO publicado")
+    return res
+
+
+# ----------------------------------------------------------------------------------------------------------------------------- construcao / objeto
+def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300):
+    """Bitforge. Paleta = so de ativos APROVADOS da familia (vazia => nao paga); style/init de ativo aprovado; verificacao de paleta REAL (nao desligada)."""
+    fontes = paleta if paleta else M.paleta_fontes(fam)
+    if not fontes:
+        print(f"BLOQUEADO (nada foi pago): a familia '{fam}' nao tem ativo/paleta APROVADO em tools/ativos_referencia.json (ver nota_paletas); decisao do Yan necessaria")
+        return {"ok": False, "bloqueado": "sem_paleta_aprovada", "familia": fam}
+    for rotulo, arq in (("style_ref", style_ref), ("init_ref", init_ref)):
+        ok_ref, motivo = M.referencia_status(arq) if arq else (True, "")
+        if not ok_ref:
+            print(f"BLOQUEADO (nada foi pago): {rotulo}: {motivo}")
+            return {"ok": False, "bloqueado": "referencia_nao_aprovada", "motivo": motivo}
+    origens = {}
+    body = {"description": M.ESTILO[fam] + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": "low top-down", "outline": M.OUTLINE,
+            "shading": M.SHADING, "detail": M.DETAIL, "isometric": False, "oblique_projection": bool(obliquo)}
+    if seed is not None:
+        body["seed"] = seed
+    body["color_image"] = M.b64(M.paleta_png(fontes, f".pl_tmp/paleta/{rid}.png"))
+    origens["/color_image"] = fontes
+    if style_ref:
+        body["style_image"] = M.b64(style_ref); body["style_strength"] = style_strength; origens["/style_image"] = style_ref
+    if init_ref:
+        body["init_image"] = M.b64(init_ref); body["init_image_strength"] = init_strength; origens["/init_image"] = init_ref
+    ok, r, e = pl.paid(f"{lot}_{rid}", lot, cat, M.custo("bitforge"), "/create-image-bitforge", body, note=desc[:120], familia=fam, origens=origens, custo_chave="bitforge")
+    if not ok:
+        return {"ok": False, "dry_run": bool((r or {}).get("dry_run")), "resposta": r}
+    imgs = pl.images_in(r, [])
+    if not imgs:
+        print("sem imagem na resposta"); return {"ok": False, "motivo": "sem_imagem"}
+    import base64
+    im = Image.open(io.BytesIO(base64.b64decode(imgs[0]))).convert("RGBA")
+    bb = im.getbbox()
+    if bb:
+        im = im.crop(bb)
+    hexes = M.paleta_familia(fontes, 64)
+
+    def verifica(arqs):
+        return {n: M.verificar_saida(Image.open(io.BytesIO(b)).convert("RGBA"), fam, hexes, None, None, None, M.PALETA_GUIA) for n, b in arqs.items()}
+    buf = io.BytesIO(); im.save(buf, "PNG")
+    res = publicar({f"{rid}.png": buf.getvalue()}, "godot/art/sprites", verifica, e, "PixelLab /create-image-bitforge (metodo MM06)", e["id"], desc[:120], modo="arquivos")
+    if res["ok"]:
+        print("salvo", list(res["arquivos"].values()), im.size, "| NAO aprovado: comparar lado a lado no jogo e com Stardew (perspectiva 3/4 ortogonal) antes de integrar")
+    return res
+
+
+# ----------------------------------------------------------------------------------------------------------------------------- personagem
+def _character_id(o, base=None, acc=None):
+    acc = [] if acc is None else acc
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "character_id" and isinstance(v, str) and len(v) == 36 and v != base:
+                acc.append(v)
+            _character_id(v, base, acc)
+    elif isinstance(o, list):
+        for v in o:
+            _character_id(v, base, acc)
+    return acc
+
+
+def personagem(modo, rid, args, lot="B"):
+    """modo 'ref' (args: png_sul, descricao, [seed]), 'state' (base, edicao, [nome]) ou 'scratch' (descricao, [seed]). Baixa o zip, verifica CADA imagem e publica tudo-ou-nada."""
+    cat = "teo" if rid.startswith("teo") else "personagem"
+    base_cid = None
+    origens = {}
+    if modo == "ref":
+        ref, desc = args[0], args[1]
+        seed = int(args[2]) if len(args) > 2 else 7
+        body = {"description": M.ESTILO["personagem"] + desc, "reference_image": M.b64(ref), "view": "low top-down", "template_id": "mannequin", "n_directions": 8, "seed": seed,
+                "no_background": True}
+        origens["/reference_image"] = ref
+        ok, r, e = pl.paid(f"{lot}_char_{rid}", lot, cat, M.custo("personagem_ref32"), "/create-character-v3", body, note=desc[:120], origens=origens)
+    elif modo == "state":
+        base, edit = args[0], args[1]
+        base_cid = json.loads((pl.ROOT / "godot/art/characters" / base / "character.json").read_text())["character_id"]
+        body = {"character_id": base_cid, "edit_description": edit, "state_name": (args[2] if len(args) > 2 else rid)[:100], "no_background": True,
+                "use_color_palette_from_reference": True, "target_palette": M.target_palette()}
+        ok, r, e = pl.paid(f"{lot}_char_{rid}", lot, cat, M.custo("estado_personagem"), "/create-character-state", body, note=edit[:120], custo_chave="estado_personagem")
+    elif modo == "scratch":
+        desc = args[0]
+        seed = int(args[1]) if len(args) > 1 else 7
+        body = {"description": M.ESTILO["personagem"] + desc, "image_size": {"width": M.CANVAS_PERSONAGEM, "height": M.CANVAS_PERSONAGEM}, "view": "low top-down",
+                "template_id": "mannequin", "outline": M.OUTLINE, "detail": M.DETAIL, "n_directions": 8, "seed": seed, "no_background": True}
+        ok, r, e = pl.paid(f"{lot}_char_{rid}", lot, cat, M.custo("personagem_zero32"), "/create-character-v3", body, note=desc[:120])
+    else:
+        raise SystemExit("modo invalido")
+    ids = _character_id(r, base_cid)
+    cid = ids[0] if ids else None
+    print("ok", ok, "character_id", cid)
+    if not (ok and cid):
+        return {"ok": False, "dry_run": bool((r or {}).get("dry_run"))}
+    z = zipfile.ZipFile(io.BytesIO(pl.get_bytes(f"/characters/{cid}/zip")))
+    arqs = {n.replace("/", "_"): z.read(n) for n in z.namelist() if n.endswith(".png")}
+    arqs["character.json"] = json.dumps({"character_id": cid, "ledger": e["id"], "metodo": modo}).encode()
+    ref_h = M.perfil(Image.open(pl.ROOT / "godot/art/characters/fazendeira_b/Idle_rotations_south.png"))["altura"]
+    hexes = M.paleta_familia() if modo == "state" else None
+
+    def verifica(a):
+        out = {}
+        for n, b in a.items():
+            if n.endswith(".png"):
+                out[n] = M.verificar_saida(Image.open(io.BytesIO(b)).convert("RGBA"), "personagem", hexes, ref_h, None, None, M.PALETA_FORCADA)
+        return out
+    res = publicar(arqs, f"godot/art/characters/{rid}", verifica, e, f"PixelLab {modo} character_id={cid}", f"{lot}_char_{rid}", f"{modo}")
+    if res["ok"]:
+        (pl.ROOT / "ledger/verificacao").mkdir(parents=True, exist_ok=True)
+        (pl.ROOT / "ledger/verificacao" / f"{rid}.json").write_text(json.dumps({n: [] for n in arqs if n.endswith(".png")}, indent=1))
+        print("verificador OK;", sorted(arqs))
+    return res

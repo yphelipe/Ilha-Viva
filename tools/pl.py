@@ -66,7 +66,14 @@ def png_size(b):
     return struct.unpack(">II", b[16:24])
 
 
-def paid(entry_id, lot, category, estimate, path, body, note="", familia="personagem", origens=None):
+def get_bytes(path, timeout=120):
+    """GET autenticado de bytes (ex.: /characters/<id>/zip). Unico ponto de download: os testes o substituem por uma API simulada."""
+    req = urllib.request.Request(BASE + path, headers={"Authorization": "Bearer proxy"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def paid(entry_id, lot, category, estimate, path, body, note="", familia="personagem", origens=None, custo_chave=None):
     """Uma chamada paga sob trava. Devolve (ok, resposta, entrada). Chamadas sincronas (pixen) e com job (tileset/personagem) sao tratadas.
     MM06: (1) o corpo e VALIDADO (schema oficial + regras de familia, pl_metodo.validar) antes de qualquer outra coisa: erro = nada e pago;
     (2) DRY-RUN POR PADRAO: sem PL_GO=1 so mostra o corpo validado e o custo estimado (nenhuma chamada, nenhum gasto)."""
@@ -75,9 +82,15 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
     if erros_metodo:
         print("METODO REPROVADO (nada foi pago):"); [print("  -", x) for x in erros_metodo]
         return False, {"metodo": erros_metodo}, None
+    if custo_chave:
+        c = pl_metodo.CUSTOS[custo_chave]
+        if c["fonte"] == "nao_verificado" and os.environ.get("PL_GO") == "1" and os.environ.get("PL_CUSTO_NAO_VERIFICADO") != "1":
+            print(f"CUSTO NAO VERIFICADO ({custo_chave}: {c['base']}): nada foi pago. Autorize UMA chamada de calibracao (PL_CUSTO_NAO_VERIFICADO=1) e confira o delta de saldo no ledger.")
+            return False, {"custo_nao_verificado": custo_chave}, None
     if os.environ.get("PL_GO") != "1":
         resumo = {k: (v if not isinstance(v, (dict, list)) or len(json.dumps(v)) < 200 else "<%d bytes>" % len(json.dumps(v))) for k, v in body.items()}
-        print(f"DRY-RUN [{entry_id}] {path} estimativa={estimate} (defina PL_GO=1 SO apos autorizacao explicita do Yan)\n  corpo validado:", json.dumps(resumo, ensure_ascii=False)[:900])
+        fonte = f" fonte_custo={pl_metodo.CUSTOS[custo_chave]['fonte']}" if custo_chave else ""
+        print(f"DRY-RUN [{entry_id}] {path} estimativa={estimate}{fonte} (defina PL_GO=1 SO apos autorizacao explicita do Yan)\n  corpo validado:", json.dumps(resumo, ensure_ascii=False)[:900])
         return False, {"dry_run": True}, None
     l = load_ledger()
     bal = balance()
@@ -142,13 +155,22 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
     return ok, result, e
 
 
-def register(asset_id, path, entry, source, note=""):
+def register(asset_id, path, entry, source, note="", status="candidato"):
     """Manifesto de procedencia: nada entra no jogo sem linha aqui (job, fonte, dimensoes, sha256, custo, status)."""
+    register_many([(asset_id, path)], entry, source, note, status)
+
+
+def register_many(itens, entry, source, note="", status="candidato", notas=None):
+    """Registra VARIOS ativos numa so leitura/escrita do manifesto (itens = [(asset_id, caminho_relativo)]). notas = {asset_id: texto} (ex.: falhas do verificador).
+    Todo quadro gerado e registrado, aprovado ('candidato') ou nao ('rejeitado'): a procedencia e o custo nao se perdem."""
     m = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"schema": 1, "assets": {}}
-    p = ROOT / path
-    b = p.read_bytes()
-    w, h = png_size(b) if p.suffix == ".png" else (None, None)
-    m["assets"][asset_id] = {"file": path, "w": w, "h": h, "sha256": hashlib.sha256(b).hexdigest(), "pixellab_job": entry.get("job_id") if entry else None,
-                              "ledger_id": entry.get("id") if entry else None, "cost": entry.get("actual") if entry else None, "source": source,
-                              "status": "candidato", "note": note}
+    for it in itens:
+        asset_id, path = it[0], it[1]
+        entry_i = it[2] if len(it) > 2 else entry
+        p = ROOT / path
+        b = p.read_bytes()
+        w, h = png_size(b) if p.suffix == ".png" else (None, None)
+        m["assets"][asset_id] = {"file": path, "w": w, "h": h, "sha256": hashlib.sha256(b).hexdigest(), "pixellab_job": entry_i.get("job_id") if entry_i else None,
+                                  "ledger_id": entry_i.get("id") if entry_i else None, "cost": entry_i.get("actual") if entry_i else None, "source": source,
+                                  "status": status, "note": (notas or {}).get(asset_id, note)}
     MANIFEST.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")

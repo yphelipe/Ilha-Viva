@@ -1,0 +1,378 @@
+"""Testes do FLUXO de geracao com API SIMULADA (sem rede, sem creditos; raiz do projeto TEMPORARIA). Auditoria MM06 do Jarbas.
+Cobre: aprovacao, rejeicao (altura, pe, contorno, canvas, paleta), preservacao dos arquivos aprovados, registro de TODOS os quadros, parada sem gastar nas demais direcoes,
+conjunto incompleto, paleta real do sprite, arte reprovada/Stardew/hash como referencia, template 'walking', custos. python tools/test_fluxo_api.py -> sentinela FLUXO_API_OK"""
+import base64, contextlib, hashlib, io, json, os, shutil, sys, tempfile, types, uuid, zipfile
+from pathlib import Path
+import numpy as np
+from PIL import Image
+REAL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REAL / "tools"))
+import pl, pl_metodo as M, pl_fluxo
+
+PROTA = REAL / "godot/art/characters/fazendeira_b"
+LEDGER_REAL = json.loads((REAL / "ledger/pixellab_ledger.json").read_text())
+fails = 0
+
+
+def check(nome, cond, info=""):
+    global fails
+    print(("OK   " if cond else "FAIL ") + nome, "" if cond else f"-> {info}")
+    fails += 0 if cond else 1
+
+
+def png(im):
+    b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+
+
+def quadro(acao_dir, dire, i):
+    return Image.open(PROTA / acao_dir / f"{dire}_{i:02}.png").convert("RGBA")
+
+
+def bom(dire, act="walk", n=8):
+    pasta = {"walk": "anim_walk", "hoe": "anim_hoe_v2"}[act]
+    return [png(quadro(pasta, dire, i)) for i in range(n)]
+
+
+# ---- defeitos sinteticos (cada um deve cair numa regra do verificador)
+def d_altura(b):
+    im = Image.open(io.BytesIO(b)).convert("RGBA")
+    fig = im.crop(im.getbbox()); fig = fig.resize((int(fig.width * 1.35), int(fig.height * 1.35)), Image.NEAREST)   # figura 35% maior (altura util > banda)
+    out = Image.new("RGBA", im.size); out.paste(fig, ((im.width - fig.width) // 2, 34 - fig.height)); return png(out)
+
+
+def d_pe(b):
+    im = Image.open(io.BytesIO(b)).convert("RGBA")
+    out = Image.new("RGBA", im.size); out.paste(im, (0, 5)); return png(out)   # pe 5 px mais baixo (escorregando/deslocado)
+
+
+def d_contorno(b):
+    a = np.array(Image.open(io.BytesIO(b)).convert("RGBA")); op = a[..., 3] > 25
+    pad = np.pad(op, 1); viz = np.zeros_like(op)
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        viz |= ~pad[1 + dy:1 + dy + op.shape[0], 1 + dx:1 + dx + op.shape[1]]
+    a[op & viz, :3] = 0
+    return png(Image.fromarray(a))
+
+
+def d_canvas(b):
+    im = Image.open(io.BytesIO(b)).convert("RGBA"); out = Image.new("RGBA", (44, 44)); out.paste(im, (2, 2)); return png(out)
+
+
+def d_paleta(b):
+    a = np.array(Image.open(io.BytesIO(b)).convert("RGBA")); op = a[..., 3] > 25
+    cores, cont = np.unique(a[op][:, :3], axis=0, return_counts=True)
+    for c in cores[np.argsort(-cont)[:12]]:
+        a[(a[..., :3] == c).all(axis=2) & op, :3] = (255, 0, 255)
+    return png(Image.fromarray(a))
+
+
+DEFEITOS = {"altura": d_altura, "pe": d_pe, "contorno": d_contorno, "canvas": d_canvas, "paleta": d_paleta}
+
+
+# ---- API simulada + raiz temporaria
+class Api:
+    def __init__(s):
+        s.saldo, s.chamadas, s.jobs, s.custo = 1000.0, [], {}, 1.0
+        s.gerador = lambda body: bom(body["directions"][0])
+        s.falhar_dir = set(); s.sprite = None; s.zip = None; s.char_id = str(uuid.uuid4())
+
+    def call(s, metodo, path, body=None, timeout=0):
+        s.chamadas.append((metodo, path))
+        if metodo == "POST":
+            if path == "/characters/animations":
+                j = f"job{len(s.jobs)}"; s.jobs[j] = ("anim", body); s.saldo -= s.custo; return 200, {"background_job_id": j}
+            if path == "/create-image-bitforge":
+                s.saldo -= s.custo; return 200, {"image": {"type": "base64", "base64": base64.b64encode(s.sprite).decode()}}
+            if path in ("/create-character-v3", "/create-character-state"):
+                j = f"job{len(s.jobs)}"; s.jobs[j] = ("char", body); s.saldo -= s.custo * 2; return 200, {"background_job_id": j}
+        if metodo == "GET" and path.startswith("/background-jobs/"):
+            tipo, body = s.jobs[path.rsplit("/", 1)[1]]
+            if tipo == "anim":
+                d = body["directions"][0]
+                if d in s.falhar_dir:
+                    return 200, {"status": "failed", "last_response": {"detail": "simulado"}}
+                return 200, {"status": "completed", "last_response": {"images": [{"type": "base64", "base64": base64.b64encode(b).decode()} for b in s.gerador(body)]}}
+            return 200, {"status": "completed", "last_response": {"character_id": s.char_id}}
+        raise AssertionError(f"chamada inesperada {metodo} {path}")
+
+
+@contextlib.contextmanager
+def ambiente(paleta_construcao=False, go=True, nao_verificado=True):
+    T = Path(tempfile.mkdtemp(prefix="plfluxo_"))
+    (T / "tools").mkdir(); (T / "godot/art/characters").mkdir(parents=True); (T / "ledger").mkdir()
+    reg = json.loads((REAL / "tools/ativos_referencia.json").read_text())
+    if paleta_construcao:
+        reg["paletas"]["construcao"] = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"]
+    (T / "tools/ativos_referencia.json").write_text(json.dumps(reg))
+    shutil.copytree(PROTA, T / "godot/art/characters/fazendeira_b", ignore=shutil.ignore_patterns("*.import"))
+    for rel in ("godot/art/sprites/galinheiro_c3.png", "art_rejeitados/galinheiro_c1.png", "godot/art/characters/teo/Idle_rotations_south.png"):   # ativos REPROVADOS reais (para tentar usa-los)
+        if (REAL / rel).exists():
+            (T / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(REAL / rel, T / rel)
+    led = json.loads(json.dumps(LEDGER_REAL)); led["entries"] = []
+    led["lots"]["B"].update({"authorized": True, "aceite_yan": True, "cap": 25.0})
+    (T / "ledger/pixellab_ledger.json").write_text(json.dumps(led))
+    (T / "godot/art").mkdir(exist_ok=True)
+    (T / "godot/art/MANIFEST.json").write_text(json.dumps({"schema": 1, "assets": {}}))
+    api = Api()
+    guardado = (pl.ROOT, pl.LEDGER, pl.MANIFEST, M.ROOT, pl.call, pl.balance, pl.time, pl.get_bytes, dict(os.environ))
+    pl.ROOT, pl.LEDGER, pl.MANIFEST, M.ROOT = T, T / "ledger/pixellab_ledger.json", T / "godot/art/MANIFEST.json", T
+    pl.call, pl.balance, pl.time = api.call, (lambda: api.saldo), types.SimpleNamespace(sleep=lambda *_: None)
+    pl.get_bytes = lambda p, timeout=0: api.zip
+    if go:
+        os.environ["PL_GO"] = "1"
+    else:
+        os.environ.pop("PL_GO", None)
+    if nao_verificado:
+        os.environ["PL_CUSTO_NAO_VERIFICADO"] = "1"
+    else:
+        os.environ.pop("PL_CUSTO_NAO_VERIFICADO", None)
+    try:
+        yield T, api
+    finally:
+        pl.ROOT, pl.LEDGER, pl.MANIFEST, M.ROOT, pl.call, pl.balance, pl.time, pl.get_bytes = guardado[:8]
+        os.environ.clear(); os.environ.update(guardado[8])
+        shutil.rmtree(T, ignore_errors=True)
+
+
+def personagem_fake(T, nome):
+    d = T / "godot/art/characters" / nome; d.mkdir(parents=True, exist_ok=True)
+    (d / "character.json").write_text(json.dumps({"character_id": str(uuid.uuid4())}))
+    return d
+
+
+def snapshot(d):
+    return {str(p.relative_to(d)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(d).rglob("*")) if p.is_file()}
+
+
+def manifesto(T):
+    return json.loads((T / "godot/art/MANIFEST.json").read_text())["assets"]
+
+
+def ledger(T):
+    return json.loads((T / "ledger/pixellab_ledger.json").read_text())
+
+
+@contextlib.contextmanager
+def mudo():
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b):
+        yield b
+
+
+DIRS = ["south", "north", "east", "west"]
+
+# ============================================================================================ 1) aprovacao
+with ambiente() as (T, api), mudo() as out:
+    personagem_fake(T, "novo")
+    r = pl_fluxo.animar("novo", "walk", DIRS)
+    dest = T / "godot/art/characters/novo/anim_walk"
+    arqs = sorted(p.name for p in dest.glob("*.png")) if dest.exists() else []
+    m = manifesto(T); mq = {k: v for k, v in m.items() if k.startswith("characters/novo/anim_walk/")}
+    led = ledger(T)
+check("aprovacao: conjunto publicado, 4 direcoes x 8 quadros", r.get("ok") and len(arqs) == 32, (r, arqs[:3]))
+check("aprovacao: TODOS os 32 quadros no manifesto como candidato", len(mq) == 32 and {v["status"] for v in mq.values()} == {"candidato"}, len(mq))
+check("aprovacao: manifesto guarda job, custo e ledger_id POR direcao", len({v["ledger_id"] for v in mq.values()}) == 4 and all(v["cost"] == 1.0 and v["pixellab_job"] for v in mq.values()),
+      {v["ledger_id"] for v in mq.values()})
+check("aprovacao: 4 chamadas pagas, ledger liquidado com custo real (delta de saldo)", len(led["entries"]) == 4 and all(e["status"] == "settled" and e["actual"] == 1.0 for e in led["entries"]),
+      led["entries"])
+check("aprovacao: sem staging nem rejeitados sobrando", not [q for q in (T / "art_rejeitados").glob("*") if q.is_dir()] and not any((T / ".pl_tmp/staging").glob("*")))
+check("aprovacao: corpo da caminhada = mode v3 + template_action walking + paleta", any(c[1] == "/characters/animations" for c in api.chamadas) and
+      all(b[1].get("template_action") == "walking" and b[1]["mode"] == "v3" and "template_animation_id" not in b[1] and "action_description" not in b[1] for b in api.jobs.values()))
+
+# ============================================================================================ 2) rejeicao por defeito (cada regra) - walk e hoe
+for defeito, esperado in [("altura", "altura util"), ("pe", "pe (linha"), ("contorno", "contorno preto"), ("canvas", "canvas"), ("paleta", "fora da paleta")]:
+    for act in ("walk", "hoe"):
+        with ambiente() as (T, api), mudo():
+            personagem_fake(T, "novo")
+            api.gerador = lambda body, d=defeito, a=act: [DEFEITOS[d](b) if i == 3 else b for i, b in enumerate(bom(body["directions"][0], a))]
+            r = pl_fluxo.animar("novo", act, DIRS)
+            ativa = T / f"godot/art/characters/novo/anim_{act}"
+            m = manifesto(T); rej = {k: v for k, v in m.items() if k.startswith("rejeitados/")}
+            posts = [c for c in api.chamadas if c[0] == "POST"]
+            rdir = [q for q in (T / "art_rejeitados").glob("*") if q.is_dir()]
+            nrej = len(list(rdir[0].glob("*.png"))) if rdir else 0
+            notas = " ".join(v["note"] for v in rej.values())
+        check(f"rejeicao [{act}/{defeito}]: reprovado e NADA na pasta ativa", not r.get("ok") and not ativa.exists(), r)
+        check(f"rejeicao [{act}/{defeito}]: motivo '{esperado}' registrado e quadros preservados em art_rejeitados", esperado in notas and nrej == 8, (notas[:200], nrej))
+        check(f"rejeicao [{act}/{defeito}]: para na 1a direcao (1 chamada paga, nao gasta nas outras 3)", len(posts) == 1, posts)
+        check(f"rejeicao [{act}/{defeito}]: todos os 8 quadros no manifesto como rejeitado (ids em rejeitados/)", len(rej) == 8 and {v["status"] for v in rej.values()} == {"rejeitado"} and
+              not any(k.startswith("characters/") for k in m), len(rej))
+
+# ============================================================================================ 3) rejeicao numa direcao posterior: tudo-ou-nada
+with ambiente() as (T, api), mudo():
+    personagem_fake(T, "novo")
+    api.gerador = lambda body: [d_altura(b) if i == 0 else b for i, b in enumerate(bom(body["directions"][0]))] if body["directions"][0] == "east" else bom(body["directions"][0])
+    r = pl_fluxo.animar("novo", "walk", DIRS)
+    posts = [c for c in api.chamadas if c[0] == "POST"]
+    rdir = [q for q in (T / "art_rejeitados").glob("*") if q.is_dir()]; n = len(list(rdir[0].glob("*.png"))) if rdir else 0
+    ativa_existe = (T / "godot/art/characters/novo/anim_walk").exists()
+check("tudo-ou-nada: south/north OK mas east reprovado -> NENHUM quadro publicado (nem os bons)", not r.get("ok") and not ativa_existe, r)
+check("tudo-ou-nada: 3 chamadas pagas (parou em east) e 24 quadros guardados para revisao", len(posts) == 3 and n == 24, (len(posts), n))
+
+# ============================================================================================ 4) conjunto incompleto (direcao falhou na API)
+with ambiente() as (T, api), mudo():
+    personagem_fake(T, "novo"); api.falhar_dir = {"north"}
+    r = pl_fluxo.animar("novo", "walk", DIRS)
+    posts = [c for c in api.chamadas if c[0] == "POST"]
+    m = manifesto(T); notas = " ".join(v["note"] for v in m.values())
+check("incompleto: direcao falhou -> nada publicado, para de pagar", not r.get("ok") and not (T / "godot/art/characters/novo/anim_walk").exists() and len(posts) == 2, (r, len(posts)))
+check("incompleto: quadros ja pagos ficam registrados como rejeitado com o motivo", "nao geradas" in notas and len(m) == 8, (len(m), notas[:200]))
+
+# ============================================================================================ 5) preservacao de arquivos aprovados
+for caso in ("aprova", "reprova"):
+    with ambiente() as (T, api), mudo():
+        d = personagem_fake(T, "novo")
+        ant = d / "anim_walk"; ant.mkdir()
+        for dire in DIRS:
+            for i, b in enumerate(bom(dire)):
+                (ant / f"{dire}_{i:02}.png").write_bytes(b)
+        (T / "godot/art/MANIFEST.json").write_text(json.dumps({"schema": 1, "assets": {f"characters/novo/anim_walk/{p.stem}": {"file": str(p.relative_to(T)), "status": "aprovado_em_cena", "sha": "x"}
+                                                                                      for p in ant.glob("*.png")}}))
+        antes, m0 = snapshot(ant), manifesto(T)
+        if caso == "reprova":
+            api.gerador = lambda body: [d_contorno(b) for b in bom(body["directions"][0])]
+        r = pl_fluxo.animar("novo", "walk", DIRS)
+        depois, m1 = snapshot(ant), manifesto(T)
+        extras = [k for k in m1 if k not in m0]
+        intocados = all(m1[k] == m0[k] for k in m0)
+        novo = list((d).glob("anim_walk__*"))
+        n_novo = len(list(novo[0].glob("*.png"))) if novo else 0
+    check(f"preservacao [{caso}]: pasta ativa anterior byte a byte IGUAL", antes == depois, set(antes) ^ set(depois))
+    check(f"preservacao [{caso}]: linhas aprovadas do manifesto INTACTAS e novas nao colidem", intocados and all(not k.startswith("characters/novo/anim_walk/") or "__" in k for k in extras), extras[:3])
+    if caso == "aprova":
+        check("preservacao [aprova]: novo conjunto vai para anim_walk__<ledger_id> (nunca sobrescreve)", r.get("ok") and len(novo) == 1 and n_novo == 32, (r.get("destino"), novo, n_novo))
+    else:
+        check("preservacao [reprova]: nada novo na pasta do personagem", not novo and not r.get("ok"), novo)
+
+# ============================================================================================ 6) altura NAO e ignorada: banda calibrada por acao
+with ambiente() as (T, _), mudo():
+    cw, ch_ = M.calibracao("walk"), M.calibracao("hoe")
+check("calibracao: altura da caminhada tirada dos quadros aprovados (27-29 +-2) e canvas 40x40", cw["altura"] == (25, 31) and cw["canvas"] == (40, 40) and cw["n_quadros"] >= 36, cw)
+check("calibracao: enxada tem banda propria mais larga (braco levantado)", ch_["altura"][0] < cw["altura"][0], (ch_["altura"], cw["altura"]))
+with ambiente() as (T, _), mudo():
+    teo = Image.open(REAL / "godot/art/characters/teo/Idle_rotations_south.png") if (REAL / "godot/art/characters/teo/Idle_rotations_south.png").exists() else None
+    f = M.verificar_quadros([("south_00.png", Image.open(io.BytesIO(d_altura(bom("south")[0]))).convert("RGBA"))] * 8, "walk")
+check("verificar_quadros: caminhada com altura 1.5x reprova (nao ha excecao para 'walk')", any("altura util" in x for v in f.values() for x in v), f)
+
+# ---- auto-consistencia: a arte APROVADA da protagonista passa no proprio verificador (sem falso positivo), conjunto a conjunto
+with ambiente() as (T, _), mudo():
+    for act, pasta in (("walk", "anim_walk"), ("hoe", "anim_hoe_v2"), ("water", "anim_water_v2"), ("harvest", "anim_harvest_v2")):
+        pares = [(p.name, Image.open(p).convert("RGBA")) for p in sorted((PROTA / pasta).glob("*.png"))]
+        res = M.verificar_quadros(pares, act)
+        check(f"auto-consistencia [{act}]: {len(pares)} quadros aprovados da protagonista passam no verificador", not any(res.values()), {k: v for k, v in res.items() if v})
+
+# ============================================================================================ 7) sprite: paleta REAL, bloqueios e preservacao
+def sprite_bom():
+    a = np.array(quadro("anim_walk", "south", 0)); return png(Image.fromarray(a))
+
+
+def sprite_fora_da_paleta():
+    a = np.zeros((40, 40, 4), np.uint8); a[...] = (255, 0, 255, 255); a[:10] = 0; return png(Image.fromarray(a))
+
+
+with ambiente() as (T, api), mudo() as o:
+    r = pl_fluxo.sprite("galinheiro_e", 96, 109, "construcao", "galinheiro", "coop")
+    n = len(api.chamadas); ent = len(ledger(T)["entries"])
+check("sprite: familia sem paleta aprovada -> BLOQUEADO antes de pagar (0 chamadas, 0 ledger)", r.get("bloqueado") == "sem_paleta_aprovada" and n == 0 and ent == 0, (r, n, ent))
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    api.sprite = sprite_bom()
+    r = pl_fluxo.sprite("coop_ok", 40, 40, "construcao", "galinheiro", "coop")
+    ok_file = (T / "godot/art/sprites/coop_ok.png").exists(); m = manifesto(T)
+check("sprite: dentro da paleta -> publicado e registrado (candidato, nao aprovado)", r.get("ok") and ok_file and m["sprites/coop_ok"]["status"] == "candidato", (r, m))
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    api.sprite = sprite_fora_da_paleta()
+    r = pl_fluxo.sprite("coop_ruim", 40, 40, "construcao", "galinheiro", "coop")
+    m = manifesto(T)
+check("sprite: pixels FORA da paleta reprovam (a verificacao de paleta nao esta desligada)", not r.get("ok") and not (T / "godot/art/sprites/coop_ruim.png").exists() and
+      any("fora da paleta" in v["note"] for v in m.values()) and all(v["status"] == "rejeitado" for v in m.values()), (r, m))
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    (T / "godot/art/sprites").mkdir(parents=True, exist_ok=True); (T / "godot/art/sprites/coop_ok.png").write_bytes(b"APROVADO-ANTERIOR")
+    api.sprite = sprite_bom()
+    r = pl_fluxo.sprite("coop_ok", 40, 40, "construcao", "galinheiro", "coop")
+    conteudo = (T / "godot/art/sprites/coop_ok.png").read_bytes(); novos = list((T / "godot/art/sprites").glob("coop_ok__*.png"))
+check("sprite: arquivo existente NUNCA e sobrescrito (novo vai para <id>__<ledger_id>.png)", conteudo == b"APROVADO-ANTERIOR" and len(novos) == 1 and r.get("ok"), (conteudo[:12], novos))
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    api.sprite = sprite_bom()
+    r1 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", style_ref="godot/art/sprites/galinheiro_c3.png")
+    r2 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", style_ref="art_rejeitados/galinheiro_c1.png")
+    r3 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", init_ref="godot/art/characters/teo/Idle_rotations_south.png")
+    r4 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", paleta=["godot/art/sprites/galinheiro_c3.png"]) if False else None
+    n = len(api.chamadas)
+check("referencia: galinheiro_c3 (reprovado), art_rejeitados e Teo (reprovado) como style/init NAO passam e nada e pago", all(not r.get("ok") for r in (r1, r2, r3)) and n == 0, (r1, r2, r3, n))
+with ambiente(paleta_construcao=True) as (T, _), mudo():
+    try:
+        M.paleta_png(["godot/art/sprites/galinheiro_c3.png"], ".pl_tmp/x.png"); levantou = False
+    except ValueError:
+        levantou = True
+    try:
+        M.paleta_familia(["godot/art/characters/teo/Idle_rotations_south.png"]); levantou2 = False
+    except ValueError:
+        levantou2 = True
+check("paleta: paleta_png/paleta_familia recusam ativos reprovados (galinheiro, Teo)", levantou and levantou2)
+with ambiente(paleta_construcao=True) as (T, _), mudo():
+    prot = "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
+    outro = "godot/art/characters/fazendeira_b/Idle_rotations_north.png"
+    corpo = {"description": M.ESTILO["construcao"] + "x", "image_size": {"width": 40, "height": 40}, "outline": M.OUTLINE, "isometric": False,
+             "color_image": M.b64(prot)}
+    e_ok = M.validar("/create-image-bitforge", corpo, "construcao", {"/color_image": prot})
+    e_hash = M.validar("/create-image-bitforge", corpo, "construcao", {"/color_image": outro})
+    e_sem = M.validar("/create-image-bitforge", corpo, "construcao", {})
+    e_sd = M.validar("/create-image-bitforge", corpo, "construcao", {"/color_image": "referencias/stardew_valley/coop.png"})
+check("origem: declarada e conferida por sha256 passa", e_ok == [], e_ok)
+check("origem: bytes enviados != arquivo declarado reprova (hash)", any("sha256" in x for x in e_hash), e_hash)
+check("origem: imagem do corpo SEM origem declarada reprova", any("sem origem" in x for x in e_sem), e_sem)
+check("origem: pasta Stardew barrada", any("Stardew" in x for x in e_sd), e_sd)
+
+# ============================================================================================ 8) personagem (zip simulado): tudo-ou-nada e preservacao
+def zip_de(imgs):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        for n, d in imgs.items():
+            z.writestr(n, d)
+    return b.getvalue()
+
+
+ROT = {f"rotations/{d}.png": (PROTA / f"Idle_rotations_{d}.png").read_bytes() for d in ("south", "north", "east", "west")}
+with ambiente() as (T, api), mudo():
+    api.zip = zip_de(ROT)
+    r = pl_fluxo.personagem("scratch", "novo_c", ["older farmer"])
+    d = T / "godot/art/characters/novo_c"
+    m = {k: v for k, v in manifesto(T).items() if k.startswith("characters/novo_c")}
+    n_png, tem_json = len(list(d.glob("*.png"))), (d / "character.json").exists()
+check("personagem: zip aprovado publica a pasta e registra todas as imagens", r.get("ok") and n_png == 4 and len(m) == 4 and tem_json, (r, m.keys(), n_png))
+with ambiente() as (T, api), mudo():
+    teo = (REAL / "godot/art/characters/teo/Idle_rotations_south.png").read_bytes()
+    ruim = dict(ROT); ruim["rotations/east.png"] = teo
+    api.zip = zip_de(ruim)
+    ativa = T / "godot/art/characters/novo_c"; ativa.mkdir(parents=True); (ativa / "aprovado.png").write_bytes(b"ANTERIOR")
+    r = pl_fluxo.personagem("scratch", "novo_c", ["older farmer"])
+    m = manifesto(T); snap = snapshot(ativa)
+check("personagem: 1 imagem ruim (Teo atual: contorno preto/escala) reprova o conjunto e a pasta ativa fica intacta", not r.get("ok") and snap == {"aprovado.png": hashlib.sha256(b"ANTERIOR").hexdigest()} and
+      len(m) == 4 and all(v["status"] == "rejeitado" for v in m.values()), (r, snap, len(m)))
+
+# ============================================================================================ 9) template 'walking' e custos
+with ambiente() as (T, _), mudo():
+    base = {"character_id": str(uuid.uuid4()), "mode": "template", "animation_name": "walk", "directions": ["south"], "template_animation_id": "walking",
+            "color_image": M.b64("godot/art/characters/fazendeira_b/Idle_rotations_south.png"), "force_colors": True, "outline": M.OUTLINE}
+    org = {"/color_image": ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"]}
+    e_t = M.validar("/characters/animations", base, "personagem", org)
+    v3 = {"character_id": base["character_id"], "mode": "v3", "animation_name": "walk", "directions": ["south"], "template_action": "walking", "target_palette": M.target_palette()}
+    e_v3 = M.validar("/characters/animations", v3, "personagem")
+    e_mix = M.validar("/characters/animations", dict(v3, action_description="walk"), "personagem")
+    e_run = M.validar("/characters/animations", dict(v3, template_action="punch"), "personagem")
+    e_pal = M.validar("/characters/animations", dict(v3, target_palette={"colors": ["#ff00ff", "#00ff00"], "max_colors": 2}), "personagem")
+check("template: id 'walking' NAO confirmado e barrado (lista truncada no OpenAPI)", any("NAO confirmado" in x for x in e_t), e_t)
+check("template: template_action='walking' + mode v3 + paleta passa no validador", e_v3 == [], e_v3)
+check("template: template_action com action_description / acao fora do enum v3 / paleta alheia = barrados", any("AUSENTE" in x for x in e_mix) and any("nao existe em mode='v3'" in x for x in e_run) and
+      any("fora da paleta" in x for x in e_pal), (e_mix, e_run, e_pal))
+obs = M.custos_observados(LEDGER_REAL)
+check("custos: estimativas com fonte 'ledger' cobrem o maximo OBSERVADO", all(M.CUSTOS[k]["valor"] >= obs[c["endpoint"]][1] for k, c in M.CUSTOS.items() if c["fonte"] == "ledger"), obs)
+check("custos: caminhada real = 1.0/direcao (nao 2.0); 34 chamadas observadas", obs["/characters/animations"][1] <= 1.05 and obs["/characters/animations"][2] >= 34, obs["/characters/animations"])
+with ambiente(nao_verificado=False) as (T, api), mudo():
+    api.zip = zip_de(ROT)
+    r = pl_fluxo.personagem("state", "novo_e", ["fazendeira_b", "older farmer"]) if (T / "godot/art/characters/fazendeira_b/character.json").exists() else None
+    n = len(api.chamadas)
+check("custos: endpoint com custo NAO verificado (state) exige confirmacao explicita; sem ela nada e pago", r is not None and not r.get("ok") and n == 0, (r, n))
+
+print("FLUXO_API_OK" if not fails else f"FLUXO_API_FALHAS {fails}")
+sys.exit(1 if fails else 0)

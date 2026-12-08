@@ -12,7 +12,11 @@ Regras deste modulo (todas automatizadas):
     da pasta de referencias Stardew, referencia do tamanho do canvas). Retorna lista de erros; qualquer erro BLOQUEIA a chamada paga (pl.paid chama isto).
   - paleta_familia(): paleta compartilhada extraida dos ativos APROVADOS (nunca de Stardew).
   - verificar_saida(): mede a imagem gerada (altura util de pixels opacos, contorno preto, cores, perimetro) contra o perfil da protagonista; reprova ANTES de integrar.
-Uso: python tools/pl_metodo.py perfil | validar-plano | selftest"""
+  - tools/ativos_referencia.json: nega por padrao; so ativos APROVADOS servem de referencia/paleta, REPROVADOS (galinheiro, Teo, art_rejeitados...) sao barrados em
+    validar() e em paleta_familia()/paleta_png(). Toda imagem do corpo precisa de origem declarada e conferida por hash.
+  - calibracao(): faixas de altura/pe/canvas por acao tiradas dos quadros APROVADOS da protagonista (a altura util NUNCA e ignorada, nem na caminhada).
+  - CUSTOS: estimativas com fonte (ledger observado / documentacao / nao verificado).
+Uso: python tools/pl_metodo.py perfil | plano | custos | selftest"""
 import base64, collections, hashlib, json, sys
 from pathlib import Path
 import numpy as np
@@ -38,6 +42,63 @@ APROVADOS_PALETA = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"
 PASTAS_PROIBIDAS = ("referencias", "qa_local_stardew", "stardew")                    # nunca enviar pixels de Stardew ao gerador (sem copia)
 
 
+# ---------------------------------------------------------------- ativos de referencia (aprovados x reprovados)
+def _ativos():
+    return json.loads((ROOT / "tools/ativos_referencia.json").read_text())
+
+
+def _rel(caminho):
+    p = Path(caminho)
+    p = (p if p.is_absolute() else ROOT / p).resolve()
+    try:
+        return p.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
+def referencia_status(caminho):
+    """(ok, motivo). Nega por padrao: so passa o que esta em 'aprovados' e nao esta em 'reprovados'; nada de pasta Stardew."""
+    rel, a = _rel(caminho), _ativos()
+    bruto = str(caminho).lower().replace("\\", "/")
+    for pref, motivo in a["reprovados"].items():
+        if rel.startswith(pref):
+            return False, f"ativo REPROVADO ({rel}): {motivo}"
+    if any(x in rel.lower() or x in bruto for x in PASTAS_PROIBIDAS):
+        return False, f"{caminho} vem de pasta de referencia Stardew: copia proibida"
+    if any(rel.startswith(x) for x in a["aprovados"]):
+        return True, ""
+    return False, f"{rel} nao consta como aprovado em tools/ativos_referencia.json (negado por padrao)"
+
+
+_CACHE_CORES = {}
+
+
+def cores_aprovadas():
+    """Conjunto (hex minusculo) de TODAS as cores dos PNGs sob os prefixos aprovados (protagonista parada + animacoes aprovadas, com ferramentas)."""
+    chave = str(ROOT)
+    if chave not in _CACHE_CORES:
+        cores = set()
+        for pref in _ativos()["aprovados"]:
+            for arq in (ROOT / pref).rglob("*.png"):
+                if referencia_status(arq)[0]:
+                    a = np.array(Image.open(arq).convert("RGBA"))
+                    cores |= {"#%02x%02x%02x" % tuple(int(v) for v in c) for c in a[a[..., 3] > 25][:, :3]}
+        _CACHE_CORES[chave] = cores
+    return _CACHE_CORES[chave]
+
+
+def paleta_fontes(familia):
+    """Ativos aprovados que definem a paleta da familia ('personagem', 'construcao', 'objeto'). Lista vazia = familia SEM referencia aprovada: nao se paga geracao."""
+    return list(_ativos().get("paletas", {}).get(familia, []))
+
+
+def exigir_aprovado(caminho):
+    ok, motivo = referencia_status(caminho)
+    if not ok:
+        raise ValueError(motivo)
+    return caminho
+
+
 def _defs():
     return SCHEMA["defs"]
 
@@ -47,7 +108,9 @@ def _schema(endpoint):
 
 
 def b64(path):
-    return {"type": "base64", "base64": base64.b64encode(Path(path).read_bytes()).decode(), "format": "png"}
+    p = Path(path)
+    p = p if p.is_absolute() else ROOT / p
+    return {"type": "base64", "base64": base64.b64encode(p.read_bytes()).decode(), "format": "png"}
 
 
 # ---------------------------------------------------------------- paleta compartilhada
@@ -55,6 +118,7 @@ def paleta_familia(caminhos=None, max_cores=48):
     """Cores (hex) mais usadas dos ativos aprovados da familia. Deterministico (ordem por frequencia, depois valor)."""
     cont = collections.Counter()
     for c in caminhos or APROVADOS_PALETA:
+        exigir_aprovado(c)
         a = np.array(Image.open(ROOT / c).convert("RGBA"))
         for px in a[a[..., 3] > 25][:, :3]:
             cont[tuple(int(v) for v in px)] += 1
@@ -70,6 +134,7 @@ def paleta_png(caminhos, destino, max_cores=64):
     """Imagem-amostra das cores da familia (uma cor por pixel, 1 linha) para color_image (paleta forcada). So ativos APROVADOS nossos."""
     cont = collections.Counter()
     for c in caminhos:
+        exigir_aprovado(c)
         a = np.array(Image.open(ROOT / c).convert("RGBA"))
         for px in a[a[..., 3] > 25][:, :3]:
             cont[tuple(int(v) for v in px)] += 1
@@ -149,10 +214,68 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
             erros.append("sem paleta forcada (target_palette/color_image/use_color_palette_from_reference)")
         if tp and not tp.get("colors"):
             erros.append("target_palette sem 'colors': max_colors sozinho escolhe cores diferentes por direcao")
-    # 5) sem pixels de Stardew no gerador
-    for caminho, arq in (origens or {}).items():
-        if any(p in str(arq).lower() for p in PASTAS_PROIBIDAS):
-            erros.append(f"imagem {caminho} vem de pasta de referencia Stardew ({arq}): copia proibida")
+    # 5) toda imagem do corpo tem origem declarada, CONFERIDA POR HASH, e so de ativo aprovado (nada de Stardew, nada de arte reprovada)
+    origens = origens or {}
+    no_corpo = set()
+    for ptr, obj in _imagens_do_corpo(corpo, []):
+        no_corpo.add(ptr)
+        org = origens.get(ptr)
+        if org is None:
+            erros.append(f"imagem {ptr} sem origem declarada: nao e possivel provar que vem de ativo aprovado")
+            continue
+        erros += _checar_origem(ptr, obj, org)
+    for ptr, org in origens.items():          # origem declarada de imagem que nao esta no corpo: tambem barrada se for Stardew/reprovada
+        if ptr not in no_corpo:
+            for arq in ([org] if isinstance(org, (str, Path)) else org):
+                ok, motivo = referencia_status(arq)
+                if not ok:
+                    erros.append(f"imagem {ptr}: {motivo}")
+    # 6) cores da paleta forcada: so cores dos ativos aprovados
+    tp = corpo.get("target_palette") or {}
+    if tp.get("colors"):
+        permitidas = cores_aprovadas()
+        estranhas = [c for c in tp["colors"] if c.lower() not in permitidas]
+        if estranhas:
+            erros.append(f"target_palette tem {len(estranhas)} cor(es) fora da paleta dos ativos aprovados (ex.: {estranhas[0]})")
+    # 7) animacao: template_animation_id so confirmado; template_action so nos modos documentados
+    if endpoint == "/animate-character":
+        tid = corpo.get("template_animation_id")
+        if tid and tid not in _ativos().get("templates_confirmados", []):
+            erros.append(f"template_animation_id '{tid}' NAO confirmado (lista truncada no OpenAPI): use template_action='walking' com mode='v3' (enum oficial)")
+        if corpo.get("template_action") and corpo.get("mode") not in (None, "v3", "pixminimax"):
+            erros.append("template_action so vale com mode 'v3' (walking/running/full sprinting) ou 'pixminimax'")
+        if corpo.get("template_action") and corpo.get("mode") == "v3" and corpo["template_action"] not in ("walking", "running", "full sprinting"):
+            erros.append(f"template_action '{corpo['template_action']}' nao existe em mode='v3' (so walking, running, full sprinting)")
+        if corpo.get("template_action") and corpo.get("action_description"):
+            erros.append("template_action exige action_description AUSENTE (a doc manda omitir)")
+    return erros
+
+
+def _checar_origem(ptr, obj, org):
+    """Origem de uma imagem do corpo: arquivo unico (hash do arquivo == hash dos bytes enviados) ou lista (imagem derivada: paleta_png, cores contidas nas fontes)."""
+    erros = []
+    fontes = [org] if isinstance(org, (str, Path)) else list(org)
+    for arq in fontes:
+        ok, motivo = referencia_status(arq)
+        if not ok:
+            erros.append(f"imagem {ptr}: {motivo}")
+    if erros:
+        return erros
+    enviados = base64.b64decode(obj["base64"])
+    if isinstance(org, (str, Path)):
+        real = (ROOT / org).read_bytes() if not Path(org).is_absolute() else Path(org).read_bytes()
+        if hashlib.sha256(real).digest() != hashlib.sha256(enviados).digest():
+            erros.append(f"imagem {ptr}: os bytes enviados NAO sao os do arquivo declarado ({org}): origem nao confere (sha256)")
+    else:
+        import io
+        cores_src = set()
+        for arq in fontes:
+            a = np.array(Image.open(ROOT / arq).convert("RGBA"))
+            cores_src |= {tuple(int(v) for v in c) for c in a[a[..., 3] > 25][:, :3]}
+        a = np.array(Image.open(io.BytesIO(enviados)).convert("RGBA"))
+        fora = {tuple(int(v) for v in c) for c in a[a[..., 3] > 25][:, :3]} - cores_src
+        if fora:
+            erros.append(f"imagem {ptr}: {len(fora)} cor(es) que nao existem nas fontes declaradas {fontes}: nao e derivada de ativos aprovados")
     return erros
 
 
@@ -179,10 +302,27 @@ def perfil(img):
 
 
 LIMITES = {"borda_preta_max": 0.35, "altura_protagonista": (26, 30), "cores_max": 64}
+# paleta: modos que FORCAM cores (target_palette em v3, color_image+force_colors em template) = exata a menos de quantizacao/borda semitransparente;
+# color_image so como guia (bitforge) = tolerante. Valores NAO calibrados com saida real ate a 1a chamada autorizada (ver METODO_GERACAO_PIXELLAB.md).
+PALETA_FORCADA = {"tol": 6, "frac_max": 0.02}
+PALETA_GUIA = {"tol": 32, "frac_max": 0.15}
 
 
-def verificar_saida(img, familia="personagem", palette_hex=None, ref_altura=None):
-    """Reprova ANTES de integrar: contorno preto fechado, escala fora da banda, cores demais, pixels fora da paleta forcada. Retorna lista de falhas."""
+def fracao_fora_da_paleta(img, palette_hex, tol=0):
+    """Fracao dos pixels opacos cuja cor esta a mais de 'tol' (distancia RGB euclidiana) da cor mais proxima da paleta."""
+    pal = np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in palette_hex], dtype=int)
+    a = np.array(img.convert("RGBA"))
+    px = a[a[..., 3] > 25][:, :3].astype(int)
+    if not len(px):
+        return 0.0
+    cores, cont = np.unique(px, axis=0, return_counts=True)
+    d = np.sqrt(((cores[:, None, :] - pal[None, :, :]) ** 2).sum(axis=2)).min(axis=1)
+    return float(cont[d > tol].sum() / cont.sum())
+
+
+def verificar_saida(img, familia="personagem", palette_hex=None, ref_altura=None, altura_banda=None, pe_banda=None, paleta=None):
+    """Reprova ANTES de integrar: contorno preto fechado, escala fora da banda (altura util de pixels opacos), pe fora da banda, cores demais, pixels fora da paleta.
+    altura_banda/pe_banda (lo, hi) vem de calibracao() (quadros aprovados da protagonista); paleta = PALETA_FORCADA | PALETA_GUIA (padrao: exata). Retorna lista de falhas."""
     p = perfil(img)
     if p is None:
         return ["imagem vazia"]
@@ -190,20 +330,85 @@ def verificar_saida(img, familia="personagem", palette_hex=None, ref_altura=None
     if p["borda_preta"] > LIMITES["borda_preta_max"]:
         f.append(f"contorno preto fechado: {p['borda_preta']:.0%} da borda e preto (limite {LIMITES['borda_preta_max']:.0%}); a familia usa contorno escuro-tingido")
     if familia == "personagem":
-        lo, hi = LIMITES["altura_protagonista"]
-        if ref_altura is not None:
+        lo, hi = altura_banda or LIMITES["altura_protagonista"]
+        if altura_banda is None and ref_altura is not None:
             lo, hi = ref_altura - 3, ref_altura + 3
         if not lo <= p["altura"] <= hi:
             f.append(f"altura util {p['altura']} px fora da banda {lo}-{hi} da protagonista (escala errada)")
+        if pe_banda is not None and not pe_banda[0] <= p["pe_y"] <= pe_banda[1]:
+            f.append(f"pe (linha {p['pe_y']}) fora da banda {pe_banda[0]}-{pe_banda[1]} da protagonista (pe deslocado/escorregando)")
     if p["cores"] > LIMITES["cores_max"]:
         f.append(f"{p['cores']} cores unicas (> {LIMITES['cores_max']}): ruido; use paleta forcada")
     if palette_hex:
-        pal = {tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for h in palette_hex}
-        a = np.array(img.convert("RGBA"))
-        fora = {tuple(int(v) for v in c) for c in a[a[..., 3] > 25][:, :3]} - pal
-        if fora:
-            f.append(f"{len(fora)} cores fora da paleta forcada da familia")
+        cfg = paleta or {"tol": 0, "frac_max": 0.0}
+        fr = fracao_fora_da_paleta(img, palette_hex, cfg["tol"])
+        if fr > cfg["frac_max"]:
+            f.append(f"{fr:.1%} dos pixels fora da paleta da familia (tolerancia {cfg['tol']}, maximo {cfg['frac_max']:.0%})")
     return f
+
+
+def calibracao(acao, margem=2):
+    """Faixas por acao tiradas dos quadros APROVADOS da protagonista (godot/art/characters/fazendeira_b/anim_<acao>*): altura util, linha do pe e canvas.
+    A altura NUNCA e ignorada (caminhada inclusive). Acao sem referencia aprovada usa o envelope de todas as acoes (mais permissivo, avisado em 'fonte')."""
+    base = ROOT / "godot/art/characters/fazendeira_b"
+    pastas = sorted(d for d in base.glob(f"anim_{acao}*") if d.is_dir())
+    fonte = [d.name for d in pastas]
+    if not pastas:
+        pastas = sorted(d for d in base.glob("anim_*") if d.is_dir())
+        fonte = ["envelope:" + d.name for d in pastas]
+    hs, pes, canv, n, cont, imgs = [], [], set(), 0, collections.Counter(), []
+    arquivos = [arq for d in pastas for arq in sorted(d.glob("*.png"))] + [base / "Idle_rotations_south.png"]
+    for arq in arquivos:
+        exigir_aprovado(arq)
+        im = Image.open(arq).convert("RGBA")
+        imgs.append(im)
+        a = np.array(im)
+        for px in a[a[..., 3] > 25][:, :3]:
+            cont[tuple(int(v) for v in px)] += 1
+        if arq.name == "Idle_rotations_south.png":
+            continue
+        pf = perfil(im)
+        if pf:
+            hs.append(pf["altura"]); pes.append(pf["pe_y"]); canv.add(im.size); n += 1
+    if not hs:
+        raise RuntimeError(f"sem quadros aprovados da protagonista para calibrar '{acao}'")
+    # paleta DA ACAO: cores (ate 64, o maximo da API) dos quadros aprovados + parada, com as ferramentas/objetos que a acao segura
+    hexes = ["#%02x%02x%02x" % c for c, _ in sorted(cont.items(), key=lambda kv: (-kv[1], kv[0]))[:64]]
+    obs = max(fracao_fora_da_paleta(im, hexes, 0) for im in imgs)
+    return {"altura": (min(hs) - margem, max(hs) + margem), "pe_y": (min(pes) - margem, max(pes) + margem), "canvas": sorted(canv)[0] if len(canv) == 1 else None,
+            "canvas_set": sorted(canv), "n_quadros": n, "fonte": fonte, "paleta": hexes,
+            "paleta_cfg": {"tol": PALETA_FORCADA["tol"], "frac_max": round(obs + 0.02, 3)}, "fora_observado": round(obs, 3)}
+
+
+def target_palette_acao(acao):
+    """target_palette da ACAO (cores dos quadros aprovados dessa acao, ferramentas incluidas); as cores sao validadas contra os ativos aprovados."""
+    return {"colors": calibracao(acao)["paleta"], "name": f"ilha-viva-{acao}", "max_colors": 64}
+
+
+def verificar_quadros(quadros, acao, palette_hex=None, paleta=None, min_quadros=6):
+    """quadros = lista de (nome, PIL.Image) de UMA OU MAIS direcoes da mesma animacao. Devolve {nome: [falhas]} (lista vazia = ok); nome '_conjunto' guarda falhas do conjunto.
+    palette_hex/paleta padrao = paleta e tolerancia CALIBRADAS nos quadros aprovados da acao (calibracao). Cada quadro: contorno, altura util, pe, cores, paleta. Conjunto: canvas igual ao da protagonista e igual entre quadros, quadros suficientes por direcao."""
+    cal = calibracao(acao)
+    palette_hex = palette_hex or cal["paleta"]
+    paleta = paleta or cal["paleta_cfg"]
+    res = {}
+    por_dir = collections.defaultdict(int)
+    for nome, im in quadros:
+        res[nome] = verificar_saida(im, "personagem", palette_hex, None, cal["altura"], cal["pe_y"], paleta)
+        if cal["canvas"] and im.size != cal["canvas"]:
+            res[nome].append(f"canvas {im.size[0]}x{im.size[1]} difere do canvas {cal['canvas'][0]}x{cal['canvas'][1]} da protagonista (escala/quadro diferente)")
+        por_dir[nome.split("_")[0]] += 1
+    cj = []
+    if len({im.size for _, im in quadros}) > 1:
+        cj.append("quadros com canvas diferentes entre si")
+    for d, n in por_dir.items():
+        if n < min_quadros:
+            cj.append(f"direcao {d}: {n} quadros (< {min_quadros})")
+    if not quadros:
+        cj.append("nenhum quadro recebido")
+    if cj:
+        res["_conjunto"] = cj
+    return res
 
 
 def verificar_pasta(pasta, familia="personagem", palette_hex=None, ref_altura=None):
@@ -211,6 +416,61 @@ def verificar_pasta(pasta, familia="personagem", palette_hex=None, ref_altura=No
     for p in sorted(Path(pasta).rglob("*.png")):
         res[str(p.relative_to(ROOT) if ROOT in p.parents else p)] = verificar_saida(Image.open(p), familia, palette_hex, ref_altura)
     return res
+
+
+# ---------------------------------------------------------------- custos (estimativas com FONTE; o custo real e sempre o delta de saldo no ledger)
+CUSTOS = {
+    "personagem_ref32": {"valor": 1.0, "fonte": "doc", "base": "create-character-v3 modo referencia: ceil(32*32*8/65536) = 1"},
+    "personagem_zero32": {"valor": 2.0, "fonte": "ledger", "endpoint": "/create-character-v3", "base": "1 pixen + ceil(32*32*8/65536) = 2; observado 2.0 em 4 chamadas"},
+    "animar_v3": {"valor": 1.1, "fonte": "ledger", "endpoint": "/characters/animations", "base": "observado 1.0 por direcao (1.05 com enhance_prompt) em 34 chamadas, canvas 40x40"},
+    "animar_template": {"valor": 1.0, "fonte": "doc", "base": "mode=template: 1 geracao/direcao (canvas < ~100 px); id do template NAO confirmado"},
+    "animar_skeleton_v3": {"valor": 4.0, "fonte": "doc", "base": "2-4 geracoes por direcao (teto)"},
+    "animar_pixminimax": {"valor": 1.0, "fonte": "doc", "base": "64x64 com 8 quadros = 1 geracao por direcao"},
+    "estado_personagem": {"valor": 2.0, "fonte": "nao_verificado", "base": "create-character-state: custo nao documentado e nunca observado no ledger"},
+    "bitforge": {"valor": 1.0, "fonte": "nao_verificado", "base": "create-image-bitforge: custo nao documentado e nunca usado no ledger (pixen/pixflux = 1.0)"},
+}
+
+
+def custo(chave):
+    return CUSTOS[chave]["valor"]
+
+
+def custo_verificado(chave):
+    return CUSTOS[chave]["fonte"] != "nao_verificado"
+
+
+def custos_observados(ledger):
+    """{endpoint: (min, max, n)} dos custos reais (delta de saldo) liquidados no ledger."""
+    acc = collections.defaultdict(list)
+    for e in ledger["entries"]:
+        if e.get("status") == "settled" and e.get("actual") is not None:
+            acc[e["endpoint"]].append(float(e["actual"]))
+    return {k: (min(v), max(v), len(v)) for k, v in acc.items()}
+
+
+PLANO = [   # (descricao, chave de custo, quantidade): o que o lote C precisaria; nada disto e executado sem autorizacao do Yan
+    ("Teo: edicao de estado a partir da protagonista (mesmo corpo/escala)", "estado_personagem", 1),
+    ("Teo: caminhada v3 template_action=walking, 4 direcoes", "animar_v3", 4),
+    ("Galinheiro: bitforge (STYLE sem arte reprovada; so texto+paleta), ate 3 tentativas", "bitforge", 3),
+]
+
+
+def _cli_plano():
+    tot = 0.0
+    for d, k, n in PLANO:
+        c = CUSTOS[k]
+        print(f"{n} x {c['valor']:>4} = {n * c['valor']:>5.1f}  [{c['fonte']:14s}] {d}")
+        tot += n * c["valor"]
+    print(f"TOTAL estimado {tot:.1f} geracoes (lote B restante: 1.0; exige novo lote autorizado pelo Yan). Itens 'nao_verificado' exigem PL_CUSTO_NAO_VERIFICADO=1 numa chamada de calibracao.")
+
+
+def _cli_custos():
+    led = json.loads((ROOT / "ledger/pixellab_ledger.json").read_text())
+    obs = custos_observados(led)
+    for k, v in obs.items():
+        print(f"observado {k}: min {v[0]} max {v[1]} n={v[2]}")
+    for k, c in CUSTOS.items():
+        print(f"estimativa {k}: {c['valor']} [{c['fonte']}] {c['base']}")
 
 
 # ---------------------------------------------------------------- CLI
@@ -251,4 +511,4 @@ def _selftest():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "selftest"
-    {"perfil": _cli_perfil, "selftest": _selftest}.get(cmd, lambda: print(__doc__))()
+    {"perfil": _cli_perfil, "selftest": _selftest, "plano": _cli_plano, "custos": _cli_custos}.get(cmd, lambda: print(__doc__))()

@@ -1,0 +1,26 @@
+{
+ "nota": "Fonte unica de quais ativos NOSSOS podem servir de referencia/paleta para o gerador PixelLab (MM06, auditoria do Jarbas). Politica: nega por padrao. Um ativo so entra em 'aprovados' com veredito comparavel/superior ao Stardew registrado no manifesto (comparacao_stardew) e aprovacao do Yan. 'reprovados' (prefixos de caminho) vence sempre 'aprovados'.",
+ "aprovados": [
+  "godot/art/characters/fazendeira_b/"
+ ],
+ "reprovados": {
+  "godot/art/sprites/galinheiro_": "ELIMINATORIO (diretriz Stardew melhorado): construcao em outra familia, proporcao/telhado errados",
+  "godot/art/sprites/retrato_teo": "retrato do Teo: inferior, refazer junto com o Teo",
+  "godot/art/characters/teo": "Teo ELIMINATORIO: acabamento e contorno preto grosso de outra familia",
+  "godot/art/characters/teo_": "Teo ELIMINATORIO (versoes anteriores)",
+  "art_rejeitados/": "arte rejeitada pelo verificador ou pela revisao: nunca serve de referencia",
+  "godot/art/sprites/cultura_tomate": "culturas inferiores ao Stardew, ainda nao aprovadas como referencia de estilo",
+  "godot/art/sprites/icone32_carpa": "amostra de icone nao expandida (qualidade insuficiente)",
+  "godot/art/sprites/casa_d": "casa: candidata a eliminatoria, nao auditada"
+ },
+ "paletas": {
+  "personagem": [
+   "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
+  ],
+  "construcao": [],
+  "objeto": []
+ },
+ "nota_paletas": "Fontes de paleta POR FAMILIA (so ativos aprovados). 'construcao' e 'objeto' estao VAZIAS de proposito: medido em 09/12/2026, 33-62% dos pixels de casa/arvore/caixa ficam a mais de 32 de distancia da paleta de 37 cores da protagonista; nenhuma construcao esta aprovada. Enquanto vazias, gen_sprite NAO paga (nada a comparar). Desbloqueio = decisao do Yan: aprovar um ativo de referencia da familia (ou uma paleta autoral) e listar aqui.",
+ "templates_confirmados": [],
+ "nota_templates": "template_animation_id so e aceito aqui depois de confirmado por uma chamada autorizada (o OpenAPI trunca a lista: 'angry, attack, ..., crouched-walking, ...'; so 'walking-4-frames' aparece como exemplo). Para caminhada use template_action='walking' com mode='v3' (enum oficial, 8 quadros)."
+}

@@ -28,6 +28,10 @@ jobs:
         run: python tools/check_personagens.py
       - name: Metodo de geracao PixelLab (validacao pre-pagamento, dry-run, verificador; sem rede nem creditos)
         run: python tools/test_metodo.py
+      - name: Fluxo de geracao com API SIMULADA (aprovacao, rejeicao, preservacao, registro de todos os quadros, paleta real, referencias reprovadas)
+        run: |
+          python tools/test_fluxo_api.py | tee fluxo_api.log
+          grep -qx FLUXO_API_OK fluxo_api.log
       - name: Layout do mapa
         run: python tools/make_layout.py && git diff --exit-code godot/data/farm_layout.json
       - name: Audio sintetico (o gerador roda e produz exatamente os arquivos do manifesto versionado)
