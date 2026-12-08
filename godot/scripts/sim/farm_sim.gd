@@ -50,25 +50,51 @@ func _pe_livre(p: Vector2) -> bool:
 				return false
 	return true
 
-## Move até `vel * dt` px com colisão por eixos. Devolve true se se moveu.
+## Passos de no máximo 1 px por eixo impedem saltar uma célula bloqueada.
+## Aproximação do contato evita sobras dependentes do FPS; eixo sem deslocamento
+## não conta como caminhada. Joystick parcial preserva sua intensidade.
+func _mover_eixo(delta: Vector2) -> bool:
+	if delta == Vector2.ZERO:
+		return false
+	var destino: Vector2 = pos + delta
+	if _pe_livre(destino):
+		pos = destino
+		return true
+	var lo: float = 0.0
+	var hi: float = 1.0
+	for i in range(12):
+		var meio: float = (lo + hi) * 0.5
+		if _pe_livre(pos + delta * meio):
+			lo = meio
+		else:
+			hi = meio
+	if delta.length() * lo < 0.001:
+		return false
+	pos += delta * lo
+	return true
+
 func mover(dir: Vector2, dt: float, vel: float = 70.0) -> bool:
-	if dir == Vector2.ZERO:
+	if not dir.is_finite() or not is_finite(dt) or not is_finite(vel) or dir == Vector2.ZERO or dt <= 0.0 or vel <= 0.0:
 		return false
 	if absf(dir.x) > absf(dir.y):
 		facing = "dir" if dir.x > 0 else "esq"
 	else:
 		facing = "baixo" if dir.y > 0 else "cima"
-	var passo: Vector2 = dir.normalized() * vel * dt
+	# Após uma pausa longa, não compensar o tempo perdido com um salto.
+	var passo: Vector2 = dir.limit_length(1.0) * minf(vel, 256.0) * minf(dt, 0.25)
+	var n: int = maxi(1, ceili(maxf(absf(passo.x), absf(passo.y))))
+	var delta: Vector2 = passo / float(n)
 	var movido: bool = false
-	var np: Vector2 = pos + Vector2(passo.x, 0)
-	if _pe_livre(np):
-		pos = np
+	var local_inicial: String = loc
+	for i in range(n):
+		var mx: bool = _mover_eixo(Vector2(delta.x, 0.0))
+		var my: bool = _mover_eixo(Vector2(0.0, delta.y))
+		if not mx and not my:
+			break
 		movido = true
-	np = pos + Vector2(0, passo.y)
-	if _pe_livre(np):
-		pos = np
-		movido = true
-	_gatilhos_de_passo()
+		_gatilhos_de_passo()
+		if loc != local_inicial:
+			break
 	return movido
 
 func celula() -> Vector2i:
@@ -293,10 +319,20 @@ func salvar(path: String = SAVE_PATH) -> bool:
 	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return false
-	f.store_string(JSON.stringify(para_dict()))
+	var conteudo: String = JSON.stringify(para_dict())
+	f.store_string(conteudo)
+	f.flush()
+	var erro: Error = f.get_error()
 	f.close()
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	if erro != OK or FileAccess.get_file_as_string(tmp) != conteudo:
+		return false
+	return _publicar_save(tmp, path)
+
+## Não apagar o destino: DirAccess.rename_absolute substitui o arquivo existente.
+## A gravação temporária precisa existir antes de tentar publicá-la.
+static func _publicar_save(tmp: String, path: String) -> bool:
+	if not FileAccess.file_exists(tmp):
+		return false
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path)) == OK
 
 func carregar(path: String = SAVE_PATH) -> String:
