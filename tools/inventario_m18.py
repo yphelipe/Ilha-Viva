@@ -1,7 +1,8 @@
 """M18: inventário de arte (asset ID, origem, job, status, evidência) e orçamento PixelLab conciliado, a partir do ledger.
   python tools/inventario_m18.py  ->  Ilha_Viva_Obsidian/docs/INVENTARIO_ARTE_M18.md  e  ORCAMENTO_PIXELLAB_CONCILIADO_M18.md
 Estado: 'integrada (validada em cena, sem aprovação humana)' | 'REJEITADA (arquivada)'. Origem de toda peça: PixelLab."""
-import json, collections
+import json
+from pixellab_budget_report import budget_report
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 L = json.loads((ROOT / "godot/design/pixellab_ledger.json").read_text())
@@ -36,18 +37,6 @@ inv += ["", "## Código de acabamento (não é arte nova)",
  "- Animais, árvores novas, chuva/iluminação/estações, porta com folha animada: não produzidos neste lote.",
  "- Variação de toras: apenas 1 arte (teto de equipamentos atingido)."]
 (DOCS / "INVENTARIO_ARTE_M18.md").write_text("\n".join(inv) + "\n")
-phase = collections.Counter(); cat = collections.Counter(); fail = 0
-for e in E:
-    c = float(e.get("actual") or 0)
-    if e.get("status") == "settled":
-        phase[e["phase"]] += c; cat[e["category"]] += c
-    if e.get("status") == "failed": fail += 1
 m18 = sum(float((by.get(i) or {}).get("actual") or 0) for p in P for i in p[2])
-orc = ["# Orçamento PixelLab conciliado (M18)", "",
- f"Saldo verificado no ledger: **{L['balance_verified']:g}** créditos. Reserva de 300 intocável (saldo utilizável acima da reserva não autorizado fora dos lotes). **800 créditos novos NÃO autorizados e NÃO usados.**", "",
- f"Gasto liquidado total no ledger: {sum(phase.values()):g}. Falhas sem custo: {fail}. Gasto M18 (peças da tabela do inventário): {m18:g}.", "",
- "| Fase | Créditos liquidados |", "|---|---|"] + [f"| {k} | {v:g} |" for k, v in sorted(phase.items())]
-orc += ["", "| Categoria | Créditos |", "|---|---|"] + [f"| {k} | {v:g} |" for k, v in sorted(cat.items())]
-orc += ["", "Lot4: gate técnico 2 (cumulativo 180) vigente; grupo construções+interiores+equipamentos do lot4 no teto de 40 (guard bloqueou a 41ª geração, respeitado). Gate 3 não liberado neste lote (animações de ações e fauna em série ainda sem validação visual consolidada)."]
-(DOCS / "ORCAMENTO_PIXELLAB_CONCILIADO_M18.md").write_text("\n".join(orc) + "\n")
-print("ok", round(m18, 1), dict(phase))
+(DOCS / "ORCAMENTO_PIXELLAB_CONCILIADO_M18.md").write_text(budget_report(L, m18))
+print("ok", round(m18, 1))
