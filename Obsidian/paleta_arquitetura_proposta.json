@@ -1,0 +1,285 @@
+{
+ "nome": "arquitetura_autoral_v1",
+ "status": "proposta",
+ "validada_por": null,
+ "arquivo": "godot/art/paletas/arquitetura_autoral_v1.png",
+ "sha256": "ec1509508880b5cec1fdace149b1f6fe6c320c58d9e145dd0e87a8e21508491c",
+ "cores": [
+  {
+   "hex": "#452821",
+   "rampa": "madeira",
+   "passo": 0,
+   "papel": "tabuas, vigas, portas",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#66402e",
+   "rampa": "madeira",
+   "passo": 1,
+   "papel": "tabuas, vigas, portas",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#8a5e3f",
+   "rampa": "madeira",
+   "passo": 2,
+   "papel": "tabuas, vigas, portas",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#b08458",
+   "rampa": "madeira",
+   "passo": 3,
+   "papel": "tabuas, vigas, portas",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#d6b17c",
+   "rampa": "madeira",
+   "passo": 4,
+   "papel": "tabuas, vigas, portas",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#4c2026",
+   "rampa": "telhado",
+   "passo": 0,
+   "papel": "telhas terracota (casa, galinheiro, celeiro)",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#702e2b",
+   "rampa": "telhado",
+   "passo": 1,
+   "papel": "telhas terracota (casa, galinheiro, celeiro)",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#964a3c",
+   "rampa": "telhado",
+   "passo": 2,
+   "papel": "telhas terracota (casa, galinheiro, celeiro)",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#bd6f57",
+   "rampa": "telhado",
+   "passo": 3,
+   "papel": "telhas terracota (casa, galinheiro, celeiro)",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#de9d7c",
+   "rampa": "telhado",
+   "passo": 4,
+   "papel": "telhas terracota (casa, galinheiro, celeiro)",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#4a434c",
+   "rampa": "pedra",
+   "passo": 0,
+   "papel": "alicerce, chamine, poco",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#706369",
+   "rampa": "pedra",
+   "passo": 1,
+   "papel": "alicerce, chamine, poco",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#948781",
+   "rampa": "pedra",
+   "passo": 2,
+   "papel": "alicerce, chamine, poco",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#b8ad9e",
+   "rampa": "pedra",
+   "passo": 3,
+   "papel": "alicerce, chamine, poco",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#dbd2bd",
+   "rampa": "pedra",
+   "passo": 4,
+   "papel": "alicerce, chamine, poco",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#8f6336",
+   "rampa": "palha",
+   "passo": 0,
+   "papel": "palha, feno, ninho",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#b2894b",
+   "rampa": "palha",
+   "passo": 1,
+   "papel": "palha, feno, ninho",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#d6b46b",
+   "rampa": "palha",
+   "passo": 2,
+   "papel": "palha, feno, ninho",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#f0da95",
+   "rampa": "palha",
+   "passo": 3,
+   "papel": "palha, feno, ninho",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#c2ac97",
+   "rampa": "reboco",
+   "passo": 0,
+   "papel": "paredes caiadas, batentes, cerca branca",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#e3d6c3",
+   "rampa": "reboco",
+   "passo": 1,
+   "papel": "paredes caiadas, batentes, cerca branca",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#f4eede",
+   "rampa": "reboco",
+   "passo": 2,
+   "papel": "paredes caiadas, batentes, cerca branca",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#322f34",
+   "rampa": "contorno",
+   "passo": 0,
+   "papel": "contorno tingido (nunca preto)",
+   "origem": "protagonista"
+  },
+  {
+   "hex": "#2c2327",
+   "rampa": "contorno",
+   "passo": 1,
+   "papel": "contorno tingido (nunca preto)",
+   "origem": "autoral"
+  },
+  {
+   "hex": "#364764",
+   "rampa": "acento",
+   "passo": 0,
+   "papel": "vidro, porta azul, musgo, folha",
+   "origem": "protagonista"
+  },
+  {
+   "hex": "#4f738e",
+   "rampa": "acento",
+   "passo": 0,
+   "papel": "vidro, porta azul, musgo, folha",
+   "origem": "protagonista"
+  },
+  {
+   "hex": "#6895b2",
+   "rampa": "acento",
+   "passo": 0,
+   "papel": "vidro, porta azul, musgo, folha",
+   "origem": "protagonista"
+  },
+  {
+   "hex": "#93c2d6",
+   "rampa": "acento",
+   "passo": 0,
+   "papel": "vidro, porta azul, musgo, folha",
+   "origem": "protagonista"
+  },
+  {
+   "hex": "#376b53",
+   "rampa": "acento",
+   "passo": 0,
+   "papel": "vidro, porta azul, musgo, folha",
+   "origem": "protagonista"
+  },
+  {
+   "hex": "#497e61",
+   "rampa": "acento",
+   "passo": 0,
+   "papel": "vidro, porta azul, musgo, folha",
+   "origem": "protagonista"
+  },
+  {
+   "hex": "#78a568",
+   "rampa": "acento",
+   "passo": 0,
+   "papel": "vidro, porta azul, musgo, folha",
+   "origem": "protagonista"
+  }
+ ],
+ "verificacao": {
+  "n_cores": 31,
+  "rampa_madeira": {
+   "lum": [
+    46,
+    71,
+    101,
+    138,
+    181
+   ],
+   "sat_max": 0.55
+  },
+  "rampa_telhado": {
+   "lum": [
+    42,
+    60,
+    89,
+    126,
+    168
+   ],
+   "sat_max": 0.62
+  },
+  "rampa_pedra": {
+   "lum": [
+    69,
+    102,
+    137,
+    174,
+    210
+   ],
+   "sat_max": 0.14
+  },
+  "rampa_palha": {
+   "lum": [
+    105,
+    141,
+    182,
+    218
+   ],
+   "sat_max": 0.62
+  },
+  "rampa_reboco": {
+   "lum": [
+    175,
+    215,
+    238
+   ],
+   "sat_max": 0.22
+  },
+  "protagonista_n": 37,
+  "dist_prot_madeira": 21.6,
+  "dist_prot_telhado": 20.7,
+  "dist_prot_pedra": 44.6,
+  "dist_prot_palha": 26.7,
+  "dist_prot_reboco": 35.0,
+  "nao_copia": "menor distancia a uma cor dominante Stardew local: 3.3 (minimo exigido 2: nenhum hex identico); mediana 8.1; 1103 cores dominantes comparadas"
+ },
+ "uso": "familia 'construcao' (casa, galinheiro, celeiro, deposito, poco, cercas): bitforge/pixflux com color_image desta paleta (forcada)",
+ "nota": "PROPOSTA. Nada pago usa esta paleta ate o Yan validar. Desbloqueio: python tools/paleta_arquitetura.py --validar-yan '<nome>'"
+}

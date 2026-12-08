@@ -36,4 +36,36 @@ st = {"character_id": "x", "edit_description": "y", "state_name": "z", "no_backg
 check("state com target_palette.colors + use_color_palette_from_reference barrado (422 real da API, MM07)", any("422" in x for x in M.validar("/create-character-state", st, "personagem")), M.validar("/create-character-state", st, "personagem"))
 st.pop("use_color_palette_from_reference")
 check("state so com paleta forcada passa na validacao de corpo", not any("422" in x for x in M.validar("/create-character-state", st, "personagem")))
+
+# ---- paleta autoral de arquitetura (MM07): proposta, gate de validacao do Yan, nao-copia
+import hashlib, shutil, tempfile
+from pathlib import Path
+import paleta_arquitetura as PA
+doc = json.load(open("Obsidian/paleta_arquitetura_proposta.json"))
+atv = json.load(open("tools/ativos_referencia.json"))
+check("paleta de arquitetura: proposta com status 'proposta', sem validador, PNG com o sha registrado",
+      doc["status"] == "proposta" and doc["validada_por"] is None and hashlib.sha256(open(PA.SAIDA_PNG, "rb").read()).hexdigest() == doc["sha256"], doc["status"])
+check("paleta de arquitetura: <=64 cores, contorno nunca preto, verificacao automatica sem falhas",
+      len(doc["cores"]) <= 64 and PA.verificar(doc["cores"])[0] == [], PA.verificar(doc["cores"])[0])
+check("paleta de arquitetura PROPOSTA nao libera a familia: paletas.construcao segue vazia e paletas_autorais.arquitetura=proposta",
+      atv["paletas"]["construcao"] == [] and atv["paletas_autorais"]["arquitetura"]["status"] == "proposta", atv["paletas"])
+tmp = Path(tempfile.mkdtemp())
+for rel in (PA.SAIDA_PNG, PA.SAIDA_JSON, "tools/ativos_referencia.json"):
+    (tmp / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(rel, tmp / rel)
+raiz0 = PA.ROOT
+try:
+    PA.ROOT = tmp
+    (tmp / PA.SAIDA_PNG).write_bytes((tmp / PA.SAIDA_PNG).read_bytes() + b"x")      # adulterado depois da proposta
+    try:
+        PA.validar_yan("Yan"); adulterada = False
+    except SystemExit:
+        adulterada = True
+    shutil.copy(PA.SAIDA_PNG if False else raiz0 / PA.SAIDA_PNG, tmp / PA.SAIDA_PNG)
+    PA.validar_yan("Yan")
+    a2 = json.load(open(tmp / "tools/ativos_referencia.json")); d2 = json.load(open(tmp / PA.SAIDA_JSON))
+finally:
+    PA.ROOT = raiz0
+check("validacao do Yan: PNG adulterado apos a proposta e recusado; PNG intacto libera paletas.construcao e registra o validador",
+      adulterada and a2["paletas"]["construcao"] == [PA.SAIDA_PNG] and d2["status"] == "validada_yan" and d2["validada_por"] == "Yan", (adulterada, a2["paletas"]))
+check("o repositorio real continua com a paleta so PROPOSTA depois do teste (nada foi liberado)", json.load(open("tools/ativos_referencia.json"))["paletas"]["construcao"] == [])
 sys.exit(1 if fails else 0)
