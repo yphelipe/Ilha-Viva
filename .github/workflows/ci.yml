@@ -89,6 +89,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm05_tests.gd 2>&1 | tee mm05.log
           grep -qx MM05_OK mm05.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm05.log; then exit 1; fi
+      - name: MM06 Roça do leste (expansão da propriedade por melhoria, mapa, save, missões)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm06_tests.gd 2>&1 | tee mm06.log
+          grep -qx MM06_TESTES_OK mm06.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm06.log; then exit 1; fi
       - name: MM03 pericias, culinaria, pesca, pecuaria, moradores e save v3
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm03_tests.gd 2>&1 | tee mm03.log

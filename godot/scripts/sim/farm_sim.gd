@@ -739,6 +739,7 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 		"casa": return "dormir tarde restaura %d%% da energia" % int(deg.sono)
 		"vigor": return "energia máxima %d" % int(deg.max)
 		"lagoa": return "até %d lançamentos por dia" % int(deg.limite)
+		"roca": return "+10 canteiros a leste da trilha"
 		"cozinha": return "pratos +%d%% de energia%s" % [int(deg.prato), ", fabricação rende +%d" % int(deg.extra) if int(deg.extra) > 0 else ""]
 	return ""
 
@@ -850,6 +851,7 @@ func dormir(tarde: bool) -> void:
 			"galinha": galinhas = mini(galinhas + q, vagas_galinheiro)
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
+	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	if not entregas.is_empty():
 		_ev("entrega")
 	ultima_entrega = entregas.duplicate()
@@ -1031,6 +1033,7 @@ func de_dict(d: Variant) -> String:
 	elif int(d.dia) > 1:
 		prog.missoes_ok = Progresso.TUTORIAL.duplicate()
 		prog.historia_vista = ["intro"]
+	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	vizinhos = Moradores.new(lay)
 	if d.has("amizades"):
 		vizinhos.de_dict(d.amizades)

@@ -84,5 +84,19 @@ func rodar() -> void:
 	await foto("ui2_07_dialogo_teo")
 	dlg._menu_presentes()
 	await foto("ui2_08_dialogo_presentes")
+	dlg.queue_free()
+	await process_frame
+	# propriedade: Roca do leste no degrau 2 (20 canteiros novos), com lavoura e cultivo, ao lado do canteiro original
+	main.sim.loc = "fazenda"
+	main.sim.prog.melhorias.roca = 2
+	main.sim.lay.aplicar_expansoes(2)
+	for x in range(22, 27):
+		for y in range(13, 17):
+			main.sim.soil[Vector2i(x, y)] = {"lavrado": true, "molhado": y % 2 == 0, "cultura": "nabo" if x % 2 == 0 and y >= 15 else "", "idade": 2, "adubado": false}
+	main.sim.pos = main.sim._centro(Vector2i(20, 14))
+	main.world.redesenhar()
+	for i in range(12):
+		await process_frame
+	await foto("ui2_09_roca_do_leste")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://captura_ui2.json"))
 	quit()

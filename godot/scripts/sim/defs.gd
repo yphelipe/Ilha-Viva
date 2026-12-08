@@ -112,6 +112,11 @@ const MELHORIAS := {
 		{"sono": 70, "nome": "Colchão novo", "preco": 700},
 		{"sono": 85, "nome": "Quarto reformado", "preco": 1800, "pericia": "agricultura", "nivel": 3},
 		{"sono": 100, "nome": "Casa ampliada", "preco": 9000, "pericia": "agricultura", "nivel": 6}]},
+	# roca do leste (MM06): amplia a propriedade. Cada degrau libera 10 canteiros (5x2) a leste da trilha da porteira; vale na manha seguinte.
+	"roca": {"nome": "Roça", "niveis": [
+		{"extra": 0, "nome": "Roça inicial"},
+		{"extra": 10, "nome": "Roça do leste", "preco": 800, "pericia": "agricultura", "nivel": 2},
+		{"extra": 20, "nome": "Roça do leste ampliada", "preco": 2400, "pericia": "agricultura", "nivel": 5}]},
 	# vigor: energia maxima. descanso e rotina de quem cuida da propria saude (sumidouro com efeito no ritmo do dia).
 	"vigor": {"nome": "Vigor", "niveis": [
 		{"max": 100, "nome": "Fôlego comum"},

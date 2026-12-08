@@ -70,13 +70,20 @@ obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinhei
 obj("caixa", "caixa", 12, 9, [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}])
 # floresta de borda com PROFUNDIDADE VARIAVEL (ruido) + clareiras, arvores soltas e bosquetes. Tronco = 1 celula; estrada leste e area da casa livres
 rnd = random.Random(1207)
+# ROCA DO LESTE (MM06): reserva de 5x4 canteiros a leste da trilha da porteira (fora do terreiro das galinhas), liberada por melhoria (2 degraus de 10 canteiros). Fica gramada ate la; nada nasce dentro nem na copa vizinha.
+EXPANSOES = [{"id": "roca_leste_1", "nivel": 1, "rect": [22, 15, 26, 16]}, {"id": "roca_leste_2", "nivel": 2, "rect": [22, 13, 26, 14]}]
+RESERVA = (22, 13, 26, 16)
+def na_reserva(x, y, m=0):
+    return RESERVA[0] - m <= x <= RESERVA[2] + m and RESERVA[1] - m <= y <= RESERVA[3] + m
 def livre(x, y):
+    if na_reserva(x, y):
+        return False
     return 0 <= x < W and 0 <= y < H and rows[y][x] == "g" and not any((o["x"] + b[0], o["y"] + b[1]) == (x, y) for o in objects for b in o["bloqueia"])
 tid = 0
 def arvore(x, y):
     global tid
-    if any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "f" for dx in range(-3, 3) for dy in range(-3, 3)):
-        return                      # copa nao cobre o canteiro
+    if any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "f" for dx in range(-3, 3) for dy in range(-3, 3)) or na_reserva(x, y, 3):
+        return                      # copa nao cobre o canteiro (nem a reserva da roca do leste)
     if livre(x, y) and not any(o["tipo"] in ("arvore", "pinheiro") and abs(o["x"] - x) + abs(o["y"] - y) < 3 for o in objects):
         tipo = "pinheiro" if _h(x, y, 11) < 0.34 else "arvore"          # mata mista: um terco de coniferas (silhueta diferente)
         obj(f"arv{tid}", tipo, x, y, [[0, 0]]); tid += 1
@@ -143,6 +150,6 @@ interior = {"w": 16, "h": 12, "rows": _rows,
             "cama": _bl(1, 4, 5, 5), "cama_pe": [3, 6],
             "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 9], "fogao": [[12, 5], [13, 5]]}
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
-out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior}
+out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "expansoes": EXPANSOES}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
 print("layout", W, H, len(objects), "objetos")

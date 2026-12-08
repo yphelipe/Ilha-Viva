@@ -7,8 +7,10 @@ var h: int = 0
 var rows: Array = []
 var objects: Array = []          # {id, tipo, x, y, bloqueia:[[dx,dy]...], gatilhos:{...}}
 var spawn: Vector2i = Vector2i.ZERO
+var expansoes: Array = []        # [{id, nivel, rect:[x0,y0,x1,y1]}]: gramado reservado que vira canteiro ('f') com a melhoria 'roca'
 var interior: Dictionary = {}    # sala "casa": {w,h,rows,objetos,cama:[x,y],porta:[x,y]}
 var _block: Dictionary = {}
+var _rows_base: Array = []
 
 static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 	var l = load("res://scripts/sim/layout.gd").new()
@@ -19,9 +21,11 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 		return l
 	l.w = int(d.w); l.h = int(d.h)
 	l.rows = d.rows
+	l._rows_base = d.rows.duplicate()
 	l.objects = d.objects
 	l.spawn = Vector2i(int(d.spawn[0]), int(d.spawn[1]))
 	l.interior = d.get("interior", {})
+	l.expansoes = d.get("expansoes", [])
 	l._indexar()
 	return l
 
@@ -30,6 +34,30 @@ func _indexar() -> void:
 	for o in objects:
 		for c in o.get("bloqueia", []):
 			_block[Vector2i(int(o.x) + int(c[0]), int(o.y) + int(c[1]))] = o.id
+
+## Roca do leste: converte em canteiro os gramados reservados ate o `nivel` da melhoria. Idempotente; so toca celulas ainda gramadas e sem objeto.
+func aplicar_expansoes(nivel: int) -> int:
+	if not _rows_base.is_empty():
+		rows = _rows_base.duplicate()                # parte sempre do mapa base: carregar um save de nivel menor desfaz a expansao
+	var n: int = 0
+	for e in expansoes:
+		if int(e.nivel) > nivel:
+			continue
+		var r: Array = e.rect
+		for y in range(int(r[1]), int(r[3]) + 1):
+			for x in range(int(r[0]), int(r[2]) + 1):
+				var c: Vector2i = Vector2i(x, y)
+				if terreno(c) == "g" and not _block.has(c):
+					rows[y] = String(rows[y]).substr(0, x) + "f" + String(rows[y]).substr(x + 1)
+					n += 1
+	return n
+
+func canteiros_extra(nivel: int) -> int:
+	var n: int = 0
+	for e in expansoes:
+		if int(e.nivel) <= nivel:
+			n += (int(e.rect[2]) - int(e.rect[0]) + 1) * (int(e.rect[3]) - int(e.rect[1]) + 1)
+	return n
 
 func terreno(c: Vector2i) -> String:
 	if c.x < 0 or c.y < 0 or c.x >= w or c.y >= h:

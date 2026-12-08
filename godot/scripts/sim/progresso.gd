@@ -37,6 +37,8 @@ const MISSOES := [
 	{"id": "pedido5", "titulo": "Fornecedor de confiança", "texto": "Entregue cinco pedidos do Teo.", "chave": "s:pedido_entregue", "min": 5, "rec": {"ouro": 300}, "requer": ["pedido1"]},
 	{"id": "colchao", "titulo": "Dormir melhor", "texto": "Reforme a casa: compre o colchão novo no catálogo da estrada.", "chave": "mel:casa", "min": 1, "rec": {"ouro": 60}, "requer": ["vender"]},
 	{"id": "bancada", "titulo": "Cozinha de verdade", "texto": "Melhore a cozinha para a bancada de pedra: pratos rendem mais energia.", "chave": "mel:cozinha", "min": 1, "rec": {"itens": {"adubo": 2}}, "requer": ["cozinhar"]},
+	{"id": "roca", "titulo": "Mais terra", "texto": "Compre a Roça do leste no catálogo da estrada: 10 canteiros novos a leste da trilha da porteira (exige agricultura 2).", "chave": "mel:roca", "min": 1, "rec": {"ouro": 80}, "requer": ["vender"]},
+	{"id": "roca2", "titulo": "Roça grande", "texto": "Amplie a Roça do leste ao último degrau: mais 10 canteiros.", "chave": "mel:roca", "min": 2, "rec": {"itens": {"adubo": 3}}, "requer": ["roca"]},
 	{"id": "lar", "titulo": "Lar completo", "texto": "Leve a casa ao último degrau de reforma.", "chave": "mel:casa", "min": 3, "rec": {"ouro": 400}, "requer": ["colchao"]},
 	{"id": "ano_um", "titulo": "Um ano na fazenda", "texto": "Passe pelas quatro estações e chegue ao primeiro dia do segundo ano.", "chave": "dia", "min": 113, "rec": {"ouro": 500}, "requer": ["vender"]},
 ]
