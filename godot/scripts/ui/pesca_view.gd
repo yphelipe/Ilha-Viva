@@ -1,10 +1,14 @@
 extends CanvasLayer
-## Mini-jogo de pesca: lancar -> espera (boia na agua) -> "!" por uma janela curta -> tocar na janela fisga; cedo/tarde demais o peixe escapa.
-## Visual desenhado pelo motor (sem arte PixelLab ainda: pendencia registrada). A regra e o resultado vem da FarmSim.
+## Mini-jogo de pesca: lancar -> espera (boia na agua) -> "!" por uma janela curta -> tocar na janela fisga (cedo/tarde demais o peixe escapa)
+## -> DUELO DA LINHA: segurar A sobe a zona da vara, soltar desce; manter o peixe dentro da zona enche a barra (regras em sim/pesca_duelo.gd).
+## Visual desenhado pelo motor (primitivas; sem arte PixelLab ainda: pendencia registrada). O resultado vem da FarmSim.
 const Estilo = preload("res://scripts/ui/estilo.gd")
+const Duelo = preload("res://scripts/sim/pesca_duelo.gd")
 signal terminou(resultado: Dictionary)
 signal mordeu
-enum Fase { ESPERA, MORDIDA, FIM }
+enum Fase { ESPERA, MORDIDA, DUELO, FIM }
+var duelo: RefCounted = null
+var _segura: bool = false
 var sim: Object
 var fonte: Font
 var fase: int = Fase.ESPERA
@@ -43,6 +47,12 @@ func _process(dt: float) -> void:
 		Fase.MORDIDA:
 			if t >= janela:
 				_resolver(false, "Escapou...")
+		Fase.DUELO:
+			var est: String = duelo.passo(minf(dt, 0.05), _segura)
+			if est == "ganhou":
+				_resolver(true, "")
+			elif est == "perdeu":
+				_resolver(false, "A linha afrouxou... o peixe escapou.")
 		Fase.FIM:
 			_fim_t -= dt
 			if _fim_t <= 0.0 and not _entregue:
@@ -56,7 +66,21 @@ func _process(dt: float) -> void:
 func apertar() -> void:
 	match fase:
 		Fase.ESPERA: _resolver(false, "Cedo demais...")
-		Fase.MORDIDA: _resolver(true, "")
+		Fase.MORDIDA: _comeca_duelo()
+
+## Estado do botao A (mantido): alimenta o duelo; nas outras fases nao faz nada.
+func segurar(b: bool) -> void:
+	_segura = b
+
+func _comeca_duelo() -> void:
+	duelo = Duelo.new()
+	duelo.iniciar(sim.peixe_da_linha(), sim.nivel("pesca"), sim.prog.bonus_vara(), _pesca_semente())
+	fase = Fase.DUELO
+	t = 0.0
+	msg = "Segure A para subir a vara"
+
+func _pesca_semente() -> int:
+	return int(sim._pesca_seed) ^ 0x5bd1
 
 func _resolver(acertou: bool, txt: String) -> void:
 	if fase == Fase.FIM:
@@ -86,4 +110,30 @@ func _desenha() -> void:
 		ctl.draw_rect(Rect2(b + Vector2(-14, 8), Vector2(28, 3)), Color(0.17, 0.10, 0.06))
 		ctl.draw_rect(Rect2(b + Vector2(-13, 9), Vector2(26.0 * l, 1)), Color(1, 0.9, 0.3))
 	var vp: Vector2 = ctl.size
-	ctl.draw_string(fonte, Vector2(vp.x * 0.5 - 40, 56), msg, HORIZONTAL_ALIGNMENT_CENTER, 80, 8, Color(0.98, 0.93, 0.78))
+	if fase == Fase.DUELO:
+		_desenha_duelo(tela)
+	else:
+		ctl.draw_string(fonte, Vector2(vp.x * 0.5 - 40, 56), msg, HORIZONTAL_ALIGNMENT_CENTER, 80, 8, Color(0.98, 0.93, 0.78))
+
+## Barra vertical ao lado da boia: fundo, zona da vara (verde), peixe (laranja) e progresso (ao lado). Primitivas provisorias.
+func _desenha_duelo(tela: Vector2) -> void:
+	var altura: float = 84.0
+	var vp: Vector2 = ctl.size
+	var x: float = clampf(tela.x + 26.0, 20.0, vp.x - 60.0)
+	var y: float = clampf(tela.y - altura * 0.5, 8.0, vp.y - altura - 8.0)
+	var k: float = altura / Duelo.ALTURA
+	if t < 2.5:
+		ctl.draw_string(fonte, Vector2(x - 52, y - 8), "Segure A: sobe a vara", HORIZONTAL_ALIGNMENT_LEFT, 110, 8, Color(0.98, 0.93, 0.78))
+	ctl.draw_rect(Rect2(x - 3, y - 3, 30, altura + 6), Color(0.17, 0.10, 0.06, 0.92))
+	ctl.draw_rect(Rect2(x, y, 14, altura), Color(0.22, 0.42, 0.55))
+	var zt: float = duelo.zona_tam * k
+	var zy: float = y + altura - (duelo.zona * k) - zt
+	var dentro: bool = duelo.peixe_na_zona()
+	ctl.draw_rect(Rect2(x, zy, 14, zt), Color(0.45, 0.78, 0.38, 0.85) if dentro else Color(0.45, 0.78, 0.38, 0.55))
+	var py: float = y + altura - duelo.peixe * k
+	ctl.draw_rect(Rect2(x + 3, py - 2, 8, 4), Color(0.98, 0.62, 0.2))
+	ctl.draw_rect(Rect2(x + 10, py - 1, 2, 2), Color(0.98, 0.62, 0.2))
+	var bx: float = x + 17.0
+	ctl.draw_rect(Rect2(bx, y, 6, altura), Color(0.1, 0.06, 0.04))
+	var h: float = altura * clampf(duelo.progresso, 0.0, 1.0)
+	ctl.draw_rect(Rect2(bx + 1, y + altura - h, 4, h), Color(0.98, 0.85, 0.3) if dentro else Color(0.85, 0.4, 0.3))

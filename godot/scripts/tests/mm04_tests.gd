@@ -4,6 +4,7 @@ extends SceneTree
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
+const Duelo = preload("res://scripts/sim/pesca_duelo.gd")
 var falhas: int = 0
 var checks: int = 0
 
@@ -34,6 +35,9 @@ func _init() -> void:
 	_save_missoes()
 	_melhorias()
 	_catalogo_e_entrega()
+	_fabricacao()
+	_adubo()
+	_duelo()
 	_dados()
 	print("MM04 checks=", checks, " falhas=", falhas)
 	if falhas == 0:
@@ -270,3 +274,230 @@ func _dados() -> void:
 	for id in Progresso.TUTORIAL:
 		check(ids.has(id), "TUTORIAL contem missao existente: " + String(id))
 	check(p.valor(s, "s:inexistente") == 0 and p.valor(s, "amizade:ninguem") == 0, "chaves desconhecidas valem 0, sem erro")
+
+func _fabricacao() -> void:
+	var s = _novo()
+	s.inv = {"semente_nabo": 0, "nabo": 1, "ovo": 3, "racao": 0, "flor": 3, "truta": 1}
+	check(not s.cozinhar("racao").ok, "fora de casa: nao fabrica")
+	s.loc = "casa"
+	var r: Dictionary = s.cozinhar("racao")
+	check(r.ok and int(s.inv.racao) == 5 and int(s.inv.nabo) == 0 and int(s.inv.flor) == 2, "racao caseira: 1 nabo + 1 flor -> 5 racoes")
+	check(int(s.xp.culinaria) == 0, "fabricar nao da XP de culinaria")
+	check(int(s.prog.stats.get("fabricou", 0)) == 1 and int(s.prog.stats.get("fabricou_racao", 0)) == 1, "estatistica de fabricacao")
+	var antes: String = JSON.stringify(s.para_dict())
+	var f: Dictionary = s.cozinhar("racao")
+	check(not f.ok and f.motivo == "faltam_ingredientes" and JSON.stringify(s.para_dict()) == antes, "sem nabo: recusa sem mudar nada")
+	check(s.cozinhar("adubo").ok and int(s.inv.adubo) == 2 and int(s.inv.flor) == 0 and int(s.inv.ovo) == 2, "adubo: 2 flores + 1 ovo -> 2 adubos")
+	var d: Dictionary = s.cozinhar("truta_ervas")
+	check(not d.ok, "truta com ervas sem flor sobrando: recusa (flores acabaram)")
+	s.inv.flor = 1
+	check(s.cozinhar("truta_ervas").ok and int(s.inv.truta_ervas) == 1 and int(s.xp.culinaria) == 5, "prato novo da XP de culinaria")
+	check(not s.cozinhar("inexistente").ok and s.cozinhar("inexistente").motivo == "receita_desconhecida", "receita inexistente")
+	check(Defs.ITENS.truta_ervas.venda > Defs.ITENS.truta.venda, "cozinhar a truta vale mais que vende-la crua")
+	check(Defs.ITENS.caldo_peixe.venda > Defs.ITENS.carpa.venda and Defs.ITENS.bolinho_bagre.venda > Defs.ITENS.bagre.venda, "idem para carpa e bagre")
+	for rc in Defs.RECEITAS:
+		check(Defs.ITENS.has(rc.id), "item da receita existe: " + String(rc.id))
+		for k in rc.ing.keys():
+			check(Defs.ITENS.has(k), "ingrediente existe: " + String(k))
+
+func _adubo() -> void:
+	var s = _novo()
+	s.inv.adubo = 2
+	var c := Vector2i(8, 13)
+	_por(s, Vector2i(8, 12), "baixo")
+	s.tool_idx = 0
+	s.usar()                                   # lavra
+	s.tool_idx = 2
+	s.usar()                                   # planta
+	s.tool_idx = 3                             # mao
+	check(s.contexto().tipo == "adubar" and s.contexto().ok, "mao em planta crescendo com adubo: oferece Adubar")
+	s.tool_idx = 1
+	s.usar()                                   # rega
+	s.tool_idx = 3
+	var ctx_antes: String = String(s.contexto().rotulo)
+	check(s.usar().ok and bool(s.soil[c].adubado) and int(s.inv.adubo) == 1, "adubar gasta 1 adubo e marca o canteiro")
+	check(s.contexto().rotulo == "Crescendo (adubado)" and not s.contexto().ok, "ja adubado: nao deixa adubar de novo")
+	var g: String = JSON.stringify(s.para_dict())
+	check(not s.usar().ok and JSON.stringify(s.para_dict()) == g, "adubar de novo: recusa sem consumir")
+	# crescimento: noite 1 (regada+adubada) = +2
+	s.dormir(false)
+	check(int(s.soil[c].idade) == 2 and not bool(s.soil[c].adubado), "regada + adubada: cresce 2 dias e gasta o adubo (idade %d)" % int(s.soil[c].idade))
+	# noite 2 sem regar nem adubar: nao cresce
+	s.dormir(false)
+	check(int(s.soil[c].idade) == 2, "sem regar nao cresce")
+	# adubada mas nao regada: espera, mantem o adubo
+	s.tool_idx = 3
+	check(s.usar().ok and bool(s.soil[c].adubado), "adubar de novo na manha seguinte")
+	s.dormir(false)
+	check(int(s.soil[c].idade) == 2 and bool(s.soil[c].adubado), "nao regada: nao cresce e o adubo espera")
+	s.tool_idx = 1
+	s.usar()
+	s.dormir(false)
+	check(int(s.soil[c].idade) == Defs.CROPS.nabo.dias and not bool(s.soil[c].adubado), "regada com adubo guardado: chega ao limite (cap) e consome")
+	check(s.contexto().tipo != "adubar", "planta madura: nao oferece adubar")
+	s.tool_idx = 3
+	check(s.contexto().tipo == "colher" and s.contexto().ok, "planta madura oferece colher")
+	# sem adubo: so mostra 'Crescendo'
+	var t = _novo()
+	_por(t, Vector2i(8, 12), "baixo")
+	t.tool_idx = 0; t.usar(); t.tool_idx = 2; t.usar(); t.tool_idx = 3
+	check(t.contexto().rotulo == "Crescendo" and not t.contexto().ok, "sem adubo: Crescendo")
+	# cronograma: com adubo a colheita sai 1 dia antes
+	var a = _novo()
+	var b = _novo()
+	a.inv.adubo = 1
+	var dia_colheita := {}
+	for par in [["a", a], ["b", b]]:
+		var q = par[1]
+		_por(q, Vector2i(8, 12), "baixo")
+		q.tool_idx = 0; q.usar(); q.tool_idx = 2; q.usar()
+		var n: int = 0
+		while int(q.soil[c].idade) < Defs.CROPS.nabo.dias and n < 12:
+			q.tool_idx = 1; q.usar()
+			if par[0] == "a" and n == 1:
+				q.tool_idx = 3; q.usar()
+			q.dormir(false)
+			n += 1
+		dia_colheita[par[0]] = n
+	check(int(dia_colheita.a) == int(dia_colheita.b) - 1, "adubo antecipa a colheita em 1 dia (%d vs %d noites)" % [dia_colheita.a, dia_colheita.b])
+	# save: flag de adubo ida e volta, linha antiga (6 colunas) carrega, valor invalido recusado
+	var u = _novo()
+	u.inv.adubo = 1
+	_por(u, Vector2i(8, 12), "baixo")
+	u.tool_idx = 0; u.usar(); u.tool_idx = 2; u.usar(); u.tool_idx = 3; u.usar()
+	var j: Variant = JSON.parse_string(JSON.stringify(u.para_dict()))
+	var w = _novo()
+	check(w.de_dict(j) == "" and bool(w.soil[c].adubado), "adubado sobrevive ao salvar e carregar")
+	var j6: Dictionary = j.duplicate(true)
+	for row in j6.solo:
+		row.resize(6)
+	var w6 = _novo()
+	check(w6.de_dict(j6) == "" and not bool(w6.soil[c].adubado), "save com linha de solo de 6 colunas carrega (sem adubo)")
+	var jx: Dictionary = j.duplicate(true)
+	jx.solo[0][6] = 2
+	check(_novo().de_dict(jx) != "", "flag de adubo 2 e recusada")
+	var jy: Dictionary = j.duplicate(true)
+	jy.solo[0].resize(8)
+	check(_novo().de_dict(jy) != "", "linha de solo de 8 colunas e recusada")
+
+# ---------------------------------------------------------------- duelo da linha (pesca)
+func _joga(esp: String, nivel: int, vara: int, semente: int, modo: String) -> Object:
+	var d = Duelo.new()
+	d.iniciar(esp, nivel, vara, semente)
+	var n: int = 0
+	while d.estado == "andando" and n < 3000:
+		var seg: bool = false
+		match modo:
+			"segue": seg = d.centro_zona() + d.zona_vel * 0.2 < d.peixe
+			"sempre": seg = true
+		d.passo(1.0 / 60.0, seg)
+		n += 1
+	d.set_meta("quadros", n)
+	return d
+
+func _duelo() -> void:
+	# determinismo: mesma semente + mesmas entradas = mesma historia
+	var a = _joga("truta", 3, 1, 42, "segue")
+	var b = _joga("truta", 3, 1, 42, "segue")
+	check(a.estado == b.estado and is_equal_approx(a.tempo, b.tempo) and is_equal_approx(a.progresso, b.progresso), "duelo e determinista pela semente")
+	# sem softlock: sempre termina antes do tempo maximo
+	var infinito: int = 0
+	for sem in range(60):
+		for esp in ["carpa", "bagre", "truta"]:
+			for modo in ["segue", "ocioso", "sempre"]:
+				var d = _joga(esp, 0, 0, sem, modo)
+				if d.estado == "andando" or d.tempo > Duelo.TEMPO_MAX + 0.05:
+					infinito += 1
+				check(d.progresso >= 0.0 and d.progresso <= 1.0, "progresso do duelo dentro de 0..1")
+				check(d.zona >= -0.001 and d.zona <= Duelo.ALTURA - d.zona_tam + 0.001, "zona fica dentro da barra")
+				check(d.peixe >= Duelo.PEIXE_MIN - 0.001 and d.peixe <= Duelo.PEIXE_MAX + 0.001, "peixe fica dentro da faixa")
+	check(infinito == 0, "todo duelo termina dentro do tempo maximo (%d estouros)" % infinito)
+	# nao existe peixe de graca: ficar parado nunca ganha; segurar o tempo todo raramente ganha (sem equipamento)
+	var parado: int = 0
+	var sempre: int = 0
+	var segue: int = 0
+	var n: int = 120
+	for sem in range(n):
+		for esp in ["carpa", "bagre", "truta"]:
+			if _joga(esp, 0, 0, sem, "ocioso").estado == "ganhou": parado += 1
+			if _joga(esp, 0, 0, sem, "sempre").estado == "ganhou": sempre += 1
+			if _joga(esp, 0, 0, sem, "segue").estado == "ganhou": segue += 1
+	check(parado == 0, "sem tocar no botao ninguem pesca (%d vitorias)" % parado)
+	check(sempre * 100 / (n * 3) <= 10, "segurar o botao o tempo todo quase nunca vence (%d/%d)" % [sempre, n * 3])
+	check(segue * 100 / (n * 3) >= 90, "acompanhar o peixe vence quase sempre (%d/%d)" % [segue, n * 3])
+	# escalada de dificuldade: a truta e mais dificil que a carpa para quem reage com atraso
+	var vit: Dictionary = {"carpa": 0, "truta": 0}
+	for sem in range(100):
+		for esp in ["carpa", "truta"]:
+			var d = Duelo.new(); d.iniciar(esp, 0, 0, sem)
+			var hist: Array = []
+			var dec: bool = false
+			var prox: float = 0.0
+			while d.estado == "andando":
+				hist.append(d.peixe)
+				prox -= 1.0 / 60.0
+				if prox <= 0.0:
+					prox = 0.08
+					dec = d.centro_zona() + d.zona_vel * 0.2 < float(hist[maxi(0, hist.size() - 1 - 20)])
+				d.passo(1.0 / 60.0, dec)
+			if d.estado == "ganhou": vit[esp] += 1
+	check(int(vit.truta) < int(vit.carpa), "com reflexo de 0,33 s a truta e mais dificil que a carpa (%d x %d)" % [vit.truta, vit.carpa])
+	# regra direta: peixe dentro da zona SEM puxar a linha nao enche a barra; puxando, enche
+	var q = Duelo.new(); q.iniciar("carpa", 0, 0, 1)
+	q.peixe = q.centro_zona(); q.alvo = q.peixe; q.t_alvo = 99.0
+	var p0: float = q.progresso
+	q.passo(0.1, false)
+	check(q.peixe_na_zona() and q.progresso < p0, "peixe na zona sem puxar a linha: a barra esvazia")
+	var q2 = Duelo.new(); q2.iniciar("carpa", 0, 0, 1)
+	q2.peixe = q2.centro_zona(); q2.alvo = q2.peixe; q2.t_alvo = 99.0
+	q2.passo(0.05, true)
+	var p1: float = q2.progresso
+	q2.peixe = q2.centro_zona(); q2.alvo = q2.peixe
+	q2.passo(0.05, true)
+	check(q2.progresso > p1, "peixe na zona puxando a linha: a barra enche")
+	# progressao: nivel de pesca e vara aumentam a zona
+	check(Duelo.tamanho_da_zona(6, 2) > Duelo.tamanho_da_zona(0, 0) and Duelo.tamanho_da_zona(0, 0) >= 20.0, "nivel e vara de pesca aumentam a zona")
+	var s = _novo()
+	s.pescas = 1; s._pesca_seed = 99
+	check(["carpa", "truta", "bagre"].has(s.peixe_da_linha()) and s.peixe_da_linha() == s.peixe_sorteado(99), "peixe_da_linha e o peixe sorteado do lancamento")
+	# a lagoa tem peixes limitados por dia: o limite vale, repoe ao dormir, sobrevive ao save e e validado
+	var L = _novo()
+	var m: Array = _margem_agua(L)
+	check(not m.is_empty(), "ha margem de lagoa")
+	if not m.is_empty():
+		L.tool_idx = Defs.TOOLS.find("mao")
+		_por(L, m[0], m[1])
+		for i in range(Defs.PESCA_LIMITE_DIA):
+			check(L.usar().ok, "lancamento %d do dia" % (i + 1))
+			L.energy = Defs.ENERGY_MAX
+		check(L.pescas_hoje == Defs.PESCA_LIMITE_DIA and not L.contexto().ok and L.contexto().rotulo.contains("quieta"), "depois do limite a lagoa fica quieta")
+		var antes_q: String = JSON.stringify(L.para_dict())
+		var rq: Dictionary = L.usar()
+		check(not rq.ok and rq.motivo == "lagoa_quieta" and JSON.stringify(L.para_dict()) == antes_q, "lancar com a lagoa quieta nao altera nada")
+		var Lj: Variant = JSON.parse_string(JSON.stringify(L.para_dict()))
+		var L2 = _novo()
+		check(L2.de_dict(Lj) == "" and L2.pescas_hoje == Defs.PESCA_LIMITE_DIA, "limite do dia sobrevive ao save/carga (sem escapar por recarregar)")
+		var Lx: Dictionary = Lj.duplicate(true)
+		Lx.pescas_hoje = Defs.PESCA_LIMITE_DIA + 1
+		check(_novo().de_dict(Lx) != "", "pescas_hoje acima do limite e recusado")
+		Lx.pescas_hoje = -1
+		check(_novo().de_dict(Lx) != "", "pescas_hoje negativo e recusado")
+		L.dormir(false)
+		check(L.pescas_hoje == 0, "dormir repoe os peixes")
+	# o duelo nao toca no estado salvo
+	var antes: String = JSON.stringify(s.para_dict())
+	_joga("carpa", 0, 0, 5, "segue")
+	check(JSON.stringify(s.para_dict()) == antes, "duelo nao altera o estado salvo")
+
+func _margem_agua(s: Object) -> Array:
+	for y in range(s.lay.h):
+		for x in range(s.lay.w):
+			var c := Vector2i(x, y)
+			if s.lay.terreno(c) != "w":
+				continue
+			for d in {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}.keys():
+				var dv: Vector2i = {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}[d]
+				var de: Vector2i = c - dv
+				if s.lay.dentro(de) and s.lay.terreno(de) != "w" and not s.bloqueada(de):
+					return [de, d]
+	return []

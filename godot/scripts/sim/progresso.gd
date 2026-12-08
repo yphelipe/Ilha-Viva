@@ -4,7 +4,7 @@ extends RefCounted
 const Defs = preload("res://scripts/sim/defs.gd")
 
 ## Grupos de eventos "prefixo_<id>" contados tambem pelo prefixo (cozinhou_omelete -> cozinhou).
-const PREFIXOS := ["pescou", "cozinhou", "comprou", "comeu", "conversou", "presenteou", "adubou"]
+const PREFIXOS := ["pescou", "cozinhou", "fabricou", "comprou", "comeu", "conversou", "presenteou"]
 
 ## Cadeia de historia (tutorial jogavel) + metas de longo prazo. chave: s:<evento> | nivel:<pericia> | galinhas | mel:<melhoria> | amizade:<id> | dia | ouro_vendido
 ## requer: missoes que precisam estar cumpridas antes de aparecer. rec: {ouro, itens}.
@@ -18,6 +18,8 @@ const MISSOES := [
 	{"id": "vender", "titulo": "Vender na caixa", "texto": "Abra a caixa de remessa, escolha o que vender e vá dormir: o pagamento chega de manhã.", "chave": "ouro_vendido", "min": 1, "rec": {"ouro": 40}, "requer": ["colheita"]},
 	{"id": "vizinho", "titulo": "Conhecer o vizinho", "texto": "Teo mora na estrada. Procure por ele durante o dia e converse.", "chave": "s:conversou", "min": 1, "rec": {"itens": {"flor": 2}}, "requer": ["vender"]},
 	{"id": "cozinhar", "titulo": "Primeira refeição", "texto": "No fogão da casa, cozinhe um prato com o que colheu.", "chave": "s:cozinhou", "min": 1, "rec": {"ouro": 30}, "requer": ["vender"]},
+	{"id": "fabricar", "titulo": "Mãos à obra", "texto": "Na bancada (fogão), fabrique ração caseira ou adubo com o que você colheu.", "chave": "s:fabricou", "min": 1, "rec": {"ouro": 30}, "requer": ["cozinhar"]},
+	{"id": "adubar", "titulo": "Adubo na terra", "texto": "Com a mão livre, adube 3 plantas que ainda estão crescendo: elas ganham 1 dia.", "chave": "s:adubar", "min": 3, "rec": {"ouro": 60}, "requer": ["fabricar"]},
 	{"id": "pescar", "titulo": "Pescaria", "texto": "Equipe a mão, vá até a lagoa e fisgue um peixe.", "chave": "s:pescou", "min": 1, "rec": {"ouro": 30}, "requer": ["vender"]},
 	# metas de longo prazo
 	{"id": "bando", "titulo": "Um bando maior", "texto": "Tenha 4 galinhas (compre ou deixe chocar).", "chave": "galinhas", "min": 4, "rec": {"ouro": 100}, "requer": ["vender"]},

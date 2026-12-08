@@ -224,12 +224,32 @@ func _pesca() -> void:
 	p._process(s.pesca_espera())
 	check(p.fase == PescaView.Fase.MORDIDA and mordeu[0] == 1, "depois da espera o peixe morde (um unico aviso)")
 	p.apertar()
-	check(p.fase == PescaView.Fase.FIM and p.resultado.ok and int(s.inv.get(p.resultado.peixe, 0)) == 1, "apertar na janela fisga o peixe")
+	check(p.fase == PescaView.Fase.DUELO and p.duelo != null and s.inv.get("carpa", 0) + s.inv.get("truta", 0) + s.inv.get("bagre", 0) == 0, "fisgar na janela abre o duelo da linha (ainda sem peixe)")
+	p.apertar()
+	check(p.fase == PescaView.Fase.DUELO, "apertar durante o duelo nao o encerra")
+	var n_q: int = 0
+	while p.fase == PescaView.Fase.DUELO and n_q < 3000:                  # bot que acompanha o peixe
+		p.segurar(p.duelo.centro_zona() + p.duelo.zona_vel * 0.2 < p.duelo.peixe)
+		p._process(1.0 / 60.0)
+		n_q += 1
+	check(p.fase == PescaView.Fase.FIM and p.resultado.ok and int(s.inv.get(p.resultado.peixe, 0)) == 1, "vencer o duelo traz o peixe (%d quadros)" % n_q)
 	p.apertar()
 	check(int(s.inv.get(p.resultado.peixe, 0)) == 1, "apertar de novo nao duplica o peixe")
 	p._process(1.2)
 	await process_frame
 	check(res.size() == 1 and res[0].ok, "resultado entregue uma unica vez (%d, fase %d, fim_t %.2f)" % [res.size(), p.fase if is_instance_valid(p) else -1, p._fim_t if is_instance_valid(p) else -1.0])
+	# duelo perdido: nunca segura A -> a linha afrouxa, nada no inventario, so xp de consolo
+	var sd = FarmSim.new(); sd.clima_forcado = "sol"; sd.pescas = 1; sd._pesca_seed = 777
+	var pd: CanvasLayer = PescaView.new()
+	root.add_child(pd)
+	pd.abrir(sd, fonte, Vector2(100, 100))
+	pd._process(sd.pesca_espera()); pd.apertar()
+	var nd: int = 0
+	while pd.fase == PescaView.Fase.DUELO and nd < 3000:
+		pd.segurar(false); pd._process(1.0 / 60.0); nd += 1
+	check(pd.fase == PescaView.Fase.FIM and not pd.resultado.ok and pd.msg.contains("afrouxou"), "duelo parado: o peixe escapa (%d quadros)" % nd)
+	check(sd.inv.get("carpa", 0) + sd.inv.get("truta", 0) + sd.inv.get("bagre", 0) == 0 and int(sd.xp.pesca) == 1, "duelo perdido: nada entra e rende 1 xp")
+	pd._process(1.2)
 	# cedo demais
 	var s2 = FarmSim.new(); s2.clima_forcado = "sol"
 	var p2: CanvasLayer = PescaView.new()
@@ -313,14 +333,14 @@ func _diario_historia_catalogo() -> void:
 	_clica(_achar(m, "aba_diario"))
 	await process_frame
 	var tx: String = _textos(m)
-	check(tx.contains("0 / 18 cumpridos") and tx.contains("Conhecer a casa   0/1") and tx.contains("Regador de lata"), "diario: total, objetivo inicial e equipamento (%s)" % tx.substr(0, 80))
+	check(tx.contains("0 / 20 cumpridos") and tx.contains("Conhecer a casa   0/1") and tx.contains("Regador de lata"), "diario: total, objetivo inicial e equipamento (%s)" % tx.substr(0, 80))
 	_layout_ok(m, m.corpo.get_parent(), "menu/diario_inicio")
 	s.prog.missoes_ok = ["chegada", "lavrar", "plantar", "regar"]
 	s.prog.stats = {"lavrar": 3, "colher": 1}
 	m._ir("diario")
 	await process_frame
 	tx = _textos(m)
-	check(tx.contains("4 / 18") and tx.contains("Bom dia, galinhas   0/1") and tx.contains("Primeira colheita   1/3"), "diario reflete progresso (cumpridas, 1/3 colhidos)")
+	check(tx.contains("4 / 20") and tx.contains("Bom dia, galinhas   0/1") and tx.contains("Primeira colheita   1/3"), "diario reflete progresso (cumpridas, 1/3 colhidos)")
 	check(not tx.contains("Conhecer a casa"), "missao cumprida some da lista")
 	_layout_ok(m, m.corpo.get_parent(), "menu/diario_meio")
 	s.prog.missoes_ok = Progresso_tutorial()

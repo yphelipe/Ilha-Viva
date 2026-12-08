@@ -36,6 +36,7 @@ var chocando: Array = []                   # dias restantes de cada ovo no ninho
 var pintos: Array = []                     # idade (dias) de cada pintinho; vira galinha em DIAS_PINTO
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
 var _pesca_seed: int = 0
+var pescas_hoje: int = 0                   # lancamentos hoje: a lagoa tem peixes limitados (ecologia), repoe ao dormir
 var vizinhos: RefCounted
 var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, marcos de historia
 var nome: String = "Fazendeira"
@@ -314,6 +315,8 @@ func contexto() -> Dictionary:
 				return {"tipo": "plantar", "rotulo": "Plantar nabo", "ok": int(inv.semente_nabo) > 0}
 		"mao":
 			if terr == "w":
+				if pescas_hoje >= Defs.PESCA_LIMITE_DIA:
+					return {"tipo": "pescar", "rotulo": "A lagoa está quieta hoje", "ok": false}
 				return {"tipo": "pescar", "rotulo": "Pescar", "ok": energy >= Defs.PESCA_CUSTO}
 			var fid: String = lay.flor_em(c)
 			if fid != "" and flor_disponivel(fid):
@@ -321,6 +324,10 @@ func contexto() -> Dictionary:
 			var cu: String = String(s.get("cultura", ""))
 			if cu != "":
 				var madura: bool = int(s.idade) >= int(Defs.CROPS[cu].dias)
+				if not madura and int(inv.get("adubo", 0)) > 0 and not bool(s.get("adubado", false)):
+					return {"tipo": "adubar", "rotulo": "Adubar (%d)" % int(inv.adubo), "ok": true}
+				if not madura and bool(s.get("adubado", false)):
+					return {"tipo": "colher", "rotulo": "Crescendo (adubado)", "ok": false}
 				return {"tipo": "colher", "rotulo": "Colher" if madura else "Crescendo", "ok": madura}
 	return {"tipo": "nada", "rotulo": "", "ok": false}
 
@@ -364,6 +371,11 @@ func usar() -> Dictionary:
 			s.idade = 0
 			soil[c] = s
 			ganha_xp("agricultura", 3)
+		"adubar":
+			s.adubado = true
+			soil[c] = s
+			inv.adubo = int(inv.adubo) - 1
+			ganha_xp("agricultura", 1)
 		"ovos":
 			inv.ovo = int(inv.ovo) + ovos_prontos
 			ovos_prontos = 0
@@ -375,6 +387,7 @@ func usar() -> Dictionary:
 			pass
 		"pescar":
 			pescas += 1
+			pescas_hoje += 1
 			_pesca_seed = (day * 7919 + int(minute) * 31 + pescas * 104729) & 0x7fffffff
 		"colher_flor":
 			var qtd: int = 1 + nivel("coleta") / 4
@@ -464,6 +477,10 @@ func peixe_sorteado(seed: int) -> String:
 		r -= int(w[i])
 	return "carpa"
 
+## Peixe que esta na linha neste lancamento (o mesmo que pescar_resolver entrega se o duelo for vencido).
+func peixe_da_linha() -> String:
+	return peixe_sorteado(_pesca_seed)
+
 func pescar_resolver(acertou: bool) -> Dictionary:
 	if not acertou:
 		ganha_xp("pesca", 1)
@@ -516,10 +533,13 @@ func cozinhar(id: String) -> Dictionary:
 		return {"ok": false, "motivo": "faltam_ingredientes"}
 	for k in rec.ing.keys():
 		inv[k] = int(inv[k]) - int(rec.ing[k])
-	inv[id] = int(inv.get(id, 0)) + 1
-	ganha_xp("culinaria", 5)
-	_ev("cozinhou_" + id)
-	return {"ok": true}
+	inv[id] = int(inv.get(id, 0)) + int(rec.get("qtd", 1))
+	if String(rec.get("cat", "cozinhar")) == "fabricar":
+		_ev("fabricou_" + id)
+	else:
+		ganha_xp("culinaria", 5)
+		_ev("cozinhou_" + id)
+	return {"ok": true, "qtd": int(rec.get("qtd", 1))}
 
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
@@ -583,17 +603,19 @@ func _motivo(tipo: String) -> String:
 		"remessa": return "nada_para_despachar"
 		"encher": return "regador_cheio"
 		"alimentar": return "sem_racao"
-		"pescar": return "sem_energia"
+		"pescar": return "lagoa_quieta" if pescas_hoje >= Defs.PESCA_LIMITE_DIA else "sem_energia"
 		"lavrar": return "solo_congelado"
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia
 ## Dormir: cultivos regados crescem 1 dia, solo seca, ovos novos, remessa é vendida, energia volta. `tarde` = desmaiou às 02:00.
 func dormir(tarde: bool) -> void:
+	pescas_hoje = 0
 	for c in soil.keys():
 		var s: Dictionary = soil[c]
 		if String(s.cultura) != "" and s.molhado:
-			s.idade = mini(int(s.idade) + 1, int(Defs.CROPS[String(s.cultura)].dias))
+			s.idade = mini(int(s.idade) + 1 + (1 if bool(s.get("adubado", false)) else 0), int(Defs.CROPS[String(s.cultura)].dias))
+			s.adubado = false                       # o adubo e gasto na noite em que a planta cresce (se nao foi regada, espera)
 		s.molhado = false
 		soil[c] = s
 	var venda: int = 0
@@ -674,13 +696,13 @@ func para_dict() -> Dictionary:
 	var sl: Array = []
 	for c in soil.keys():
 		var s: Dictionary = soil[c]
-		sl.append([c.x, c.y, 1 if s.lavrado else 0, 1 if s.molhado else 0, String(s.cultura), int(s.idade)])
+		sl.append([c.x, c.y, 1 if s.lavrado else 0, 1 if s.molhado else 0, String(s.cultura), int(s.idade), 1 if bool(s.get("adubado", false)) else 0])
 	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
 			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "progresso": prog.para_dict()}
+			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "progresso": prog.para_dict()}
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -728,7 +750,7 @@ static func validar(d: Variant) -> String:
 	for k in xpd.keys():
 		if not k in Defs.PERICIAS or float(xpd[k]) < 0.0 or float(xpd[k]) > 100000.0:
 			return "xp fora de faixa: " + str(k)
-	if int(d.get("felicidade", 5)) < 0 or int(d.get("felicidade", 5)) > Defs.FELICIDADE_MAX or int(d.get("pescas", 0)) < 0:
+	if int(d.get("felicidade", 5)) < 0 or int(d.get("felicidade", 5)) > Defs.FELICIDADE_MAX or int(d.get("pescas", 0)) < 0 or int(d.get("pescas_hoje", 0)) < 0 or int(d.get("pescas_hoje", 0)) > Defs.PESCA_LIMITE_DIA:
 		return "pecuaria/pesca fora de faixa"
 	for lista in ["chocando", "pintos"]:
 		var l: Variant = d.get(lista, [])
@@ -763,8 +785,11 @@ static func validar(d: Variant) -> String:
 		if int(ent[k]) < 0:
 			return "entrega negativa"
 	for s in d.solo:
-		if not s is Array or s.size() != 6:
+		if not s is Array or (s.size() != 6 and s.size() != 7):
 			return "linha de solo malformada"
+		if s.size() == 7:
+			if not (s[6] is int or s[6] is float) or not (float(s[6]) == 0.0 or float(s[6]) == 1.0):
+				return "flag de adubo invalida"
 		var cu: String = String(s[4])
 		if cu != "" and not Defs.CROPS.has(cu):
 			return "cultura desconhecida: " + cu
@@ -797,7 +822,7 @@ func de_dict(d: Variant) -> String:
 	flores_colhidas = {}
 	for k in d.get("flores", {}).keys():
 		flores_colhidas[String(k)] = int(d.flores[k])
-	felicidade = int(d.get("felicidade", 5)); pescas = int(d.get("pescas", 0))
+	felicidade = int(d.get("felicidade", 5)); pescas = int(d.get("pescas", 0)); pescas_hoje = int(d.get("pescas_hoje", 0))
 	nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
 	chocando = []; pintos = []
 	for v in d.get("chocando", []):
@@ -823,7 +848,7 @@ func de_dict(d: Variant) -> String:
 	for s in d.solo:
 		var cultura: String = String(s[4])
 		var idade: int = int(minf(float(s[5]), float(Defs.CROPS[cultura].dias))) if cultura != "" else 0
-		soil[Vector2i(int(s[0]), int(s[1]))] = {"lavrado": int(s[2]) == 1, "molhado": int(s[3]) == 1, "cultura": cultura, "idade": idade}
+		soil[Vector2i(int(s[0]), int(s[1]))] = {"lavrado": int(s[2]) == 1, "molhado": int(s[3]) == 1, "cultura": cultura, "idade": idade, "adubado": s.size() == 7 and int(s[6]) == 1 and cultura != ""}
 	return ""
 
 const SAVE_PATH: String = "user://save_slot1.json"

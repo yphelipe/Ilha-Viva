@@ -9,6 +9,8 @@ var ativo: bool = true
 var _pressoes: Dictionary = {}
 const MOUSE_ID: int = -2
 var vetor: Vector2 = Vector2.ZERO
+var segurando_a: bool = false              # A mantido pressionado (duelo da linha de pesca)
+var _idx_a: int = -99
 var _dedo: int = -1
 var _origem: Vector2 = Vector2.ZERO
 var _atual: Vector2 = Vector2.ZERO
@@ -57,6 +59,8 @@ func _desenha() -> void:
 ## O mesmo dedo não pode disparar dois comandos, nem botão e joystick.
 func limpar_entrada() -> void:
 	_pressoes.clear()
+	_idx_a = -99
+	segurando_a = false
 	_dedo = -1
 	vetor = Vector2.ZERO
 	if is_instance_valid(ctl):
@@ -83,6 +87,9 @@ func _input(e: InputEvent) -> void:
 		if not e.pressed or e.canceled:
 			var conhecido: bool = _pressoes.has(idx)
 			_pressoes.erase(idx)
+			if idx == _idx_a:
+				_idx_a = -99
+				segurando_a = false
 			if idx == _dedo:
 				_dedo = -1
 				vetor = Vector2.ZERO
@@ -99,6 +106,8 @@ func _input(e: InputEvent) -> void:
 			selecionar.emit(slot)
 		elif rect_a.has_point(p):
 			_pressoes[idx] = true
+			_idx_a = idx
+			segurando_a = true
 			agir.emit()
 		elif rect_b.has_point(p):
 			_pressoes[idx] = true

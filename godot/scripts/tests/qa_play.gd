@@ -171,7 +171,7 @@ func rodar(m: Node) -> void:
 	var ovos: Dictionary = await usar_ferramenta(3)
 	ok(ovos.ctx.get("tipo", "") == "ovos" and sim.inv.ovo == 2, "pegou 2 ovos (ctx %s)" % str(ovos.ctx.get("tipo", "")))
 	var rac: Dictionary = await usar_ferramenta(3)
-	ok(rac.ctx.get("tipo", "") == "alimentar" and sim.alimentadas == 2 and sim.inv.racao == 4, "deu racao as 2 galinhas")
+	ok(rac.ctx.get("tipo", "") == "alimentar" and sim.alimentadas == 2 and sim.inv.racao == 8, "deu racao as 2 galinhas (6 + 4 da missao Bom dia, galinhas - 2)")
 	# ---- estrada inteira a pe ate a placa (catalogo): passa pela porteira, 20+ tiles
 	var antes_px: float = distancia_andada
 	ok(await caminhar(Vector2i(38, 19), "fazenda"), "anda pela porteira e pela estrada ate a placa")
@@ -187,7 +187,7 @@ func rodar(m: Node) -> void:
 	for ch in main.get_children():
 		if ch.has_method("fechar_menu"):
 			cat = ch
-	ok(cat != null and cat.botoes.size() == 4, "catalogo com 4 itens")
+	ok(cat != null and cat.botoes.size() == sim.catalogo().size() and cat.botoes.size() >= 4, "catalogo dinamico mostra todos os itens (%d)" % sim.catalogo().size())
 	var ouro0: int = sim.gold
 	var ev: InputEventScreenTouch = InputEventScreenTouch.new()
 	ev.pressed = true
@@ -204,7 +204,7 @@ func rodar(m: Node) -> void:
 	ok(await caminhar(Vector2i(3, 6), "casa"), "pe da cama")
 	await virar("cima")
 	await usar_ferramenta(3)
-	ok(sim.day == 3 and sim.inv.racao == 10 and sim.entregas.is_empty(), "dia 3: racao entregue (inv %d)" % sim.inv.racao)
+	ok(sim.day == 3 and sim.inv.racao == 14 and sim.entregas.is_empty(), "dia 3: racao entregue (inv %d)" % sim.inv.racao)
 	ok(await caminhar(Vector2i(8, 11), "fazenda"), "sai de casa")
 	await mm03(sim)
 	# ---- crescimento ate os 4 estagios (estado, nao circulacao): dormir com regas
@@ -373,6 +373,16 @@ func mm03(sim: RefCounted) -> void:
 	var antes_peixes: int = int(sim.inv.get("carpa", 0)) + int(sim.inv.get("truta", 0)) + int(sim.inv.get("bagre", 0))
 	main._agir()
 	await quadros(3)
+	ok(main.pesca != null and main.pesca.fase == 2, "fisgou: o duelo da linha comeca")
+	await foto("36b_pesca_duelo")
+	var dq: int = 0
+	while main.pesca != null and main.pesca.fase == 2 and dq < 1500:      # bot: acompanha o peixe com a mao no botao A
+		var du = main.pesca.duelo
+		main.touch.segurando_a = du.centro_zona() + du.zona_vel * 0.2 < du.peixe
+		await get_tree().process_frame
+		dq += 1
+	main.touch.segurando_a = false
+	ok(main.pesca != null and main.pesca.fase == 3, "venceu o duelo da linha (%d quadros)" % dq)
 	var depois_peixes: int = int(sim.inv.get("carpa", 0)) + int(sim.inv.get("truta", 0)) + int(sim.inv.get("bagre", 0))
 	ok(depois_peixes == antes_peixes + 1, "fisgou: +1 peixe no inventario")
 	await foto("37_pesca_resultado")

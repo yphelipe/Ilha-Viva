@@ -40,22 +40,33 @@ const ITENS := {
 	"nabo": {"nome": "Nabo", "tipo": "cultura", "venda": 40, "comer": 12},
 	"ovo": {"nome": "Ovo", "tipo": "animal", "venda": 12, "comer": 6},
 	"flor": {"nome": "Flor silvestre", "tipo": "coleta", "venda": 18},
-	"carpa": {"nome": "Carpa", "tipo": "peixe", "venda": 45, "comer": 10},
-	"truta": {"nome": "Truta", "tipo": "peixe", "venda": 80, "comer": 14},
-	"bagre": {"nome": "Bagre", "tipo": "peixe", "venda": 30, "comer": 8},
+	"carpa": {"nome": "Carpa", "tipo": "peixe", "venda": 28, "comer": 10},
+	"truta": {"nome": "Truta", "tipo": "peixe", "venda": 45, "comer": 14},
+	"bagre": {"nome": "Bagre", "tipo": "peixe", "venda": 18, "comer": 8},
 	"omelete": {"nome": "Omelete", "tipo": "prato", "venda": 50, "comer": 35},
 	"ensopado": {"nome": "Ensopado de nabo", "tipo": "prato", "venda": 110, "comer": 55},
 	"salada": {"nome": "Salada de flores", "tipo": "prato", "venda": 70, "comer": 30},
+	"truta_ervas": {"nome": "Truta com ervas", "tipo": "prato", "venda": 130, "comer": 50},
+	"caldo_peixe": {"nome": "Caldo de peixe", "tipo": "prato", "venda": 95, "comer": 40},
+	"bolinho_bagre": {"nome": "Bolinho de bagre", "tipo": "prato", "venda": 70, "comer": 32},
+	"adubo": {"nome": "Adubo", "tipo": "insumo"},
 }
 const RECEITAS := [
 	{"id": "omelete", "rotulo": "Omelete", "ing": {"ovo": 2}},
 	{"id": "ensopado", "rotulo": "Ensopado de nabo", "ing": {"nabo": 2, "ovo": 1}},
 	{"id": "salada", "rotulo": "Salada de flores", "ing": {"flor": 3, "nabo": 1}},
+	{"id": "truta_ervas", "rotulo": "Truta com ervas", "ing": {"truta": 1, "flor": 1}},
+	{"id": "caldo_peixe", "rotulo": "Caldo de peixe", "ing": {"carpa": 1, "nabo": 1}},
+	{"id": "bolinho_bagre", "rotulo": "Bolinho de bagre", "ing": {"bagre": 1, "ovo": 1}},
+	# fabricacao (bancada): insumos, sem XP de culinaria. qtd = unidades produzidas.
+	{"id": "racao", "rotulo": "Ração caseira", "ing": {"nabo": 1, "flor": 1}, "cat": "fabricar", "qtd": 5},
+	{"id": "adubo", "rotulo": "Adubo", "ing": {"flor": 2, "ovo": 1}, "cat": "fabricar", "qtd": 2},
 ]
 const PERICIAS: Array[String] = ["agricultura", "pesca", "coleta", "culinaria"]
 const XP_NIVEL: Array[int] = [0, 15, 40, 80, 140, 220, 320, 450, 600, 800, 1000]   # limiar do nivel i
 const FLOR_REBROTA_DIAS: int = 3
 const PESCA_CUSTO: int = 2
+const PESCA_LIMITE_DIA: int = 6            # a lagoa tem peixes limitados: repoe ao dormir (ecologia; evita pesca dominar a economia)
 ## pesos por estacao: carpa, truta, bagre
 const PESCA_PESOS := [[50, 20, 30], [40, 10, 50], [40, 40, 20], [30, 70, 0]]
 const FELICIDADE_MAX: int = 10

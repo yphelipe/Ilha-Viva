@@ -189,6 +189,8 @@ func _process(dt: float) -> void:
 	var ctx: Dictionary = sim.contexto()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
 	hud.atualizar(ctx, tela)
+	if pesca != null:
+		pesca.segurar(touch.segurando_a or Input.is_action_pressed("agir"))
 	if Input.is_action_just_pressed("agir"):
 		_agir()
 	if Input.is_key_pressed(KEY_ESCAPE) and not _esc_antes:

@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Fogao da casa: lista de receitas com ingredientes; cozinhar passa pela FarmSim.
+## Fogao e bancada da casa: duas abas (Cozinhar = pratos que dao energia/venda e XP de culinaria; Fabricar = insumos: racao caseira, adubo). Tudo passa pela FarmSim.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 signal fechado
@@ -7,35 +7,59 @@ var sim: Object
 var fonte: Font
 var status: Label
 var botoes: Dictionary = {}
-const LARG: float = 280.0
+var aba: String = "cozinhar"
+var painel: NinePatchRect
+var lista: Control
+const LARG: float = 290.0
+const LINHAS: int = 6                       # altura fixa: o maior grupo de receitas define o painel (nada pula ao trocar de aba)
 
 func abrir(s: Object, f: Font) -> void:
 	sim = s
 	fonte = f
 	layer = 20
 	Estilo.fundo(self, 0.5)
-	var alt: float = 54.0 + 26.0 * Defs.RECEITAS.size()
+	var alt: float = 78.0 + 24.0 * LINHAS
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var np: NinePatchRect = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
-	Estilo.rotulo(np, fonte, Vector2(14, 10), "Fogão")
-	var y: float = 26.0
+	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
+	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Fogão e bancada")
+	Estilo.botao(painel, fonte, Vector2(14, 22), Vector2(64, 16), "Cozinhar", func() -> void: _ir("cozinhar"), false).name = "cat_cozinhar"
+	Estilo.botao(painel, fonte, Vector2(82, 22), Vector2(64, 16), "Fabricar", func() -> void: _ir("fabricar"), false).name = "cat_fabricar"
+	lista = Control.new()
+	lista.position = Vector2(0, 42)
+	painel.add_child(lista)
+	status = Estilo.rotulo(painel, fonte, Vector2(14, alt - 20), "")
+	status.size = Vector2(LARG - 80, 16)
+	Estilo.botao(painel, fonte, Vector2(LARG - 58, alt - 24), Vector2(46, 18), "Fechar", fechar_menu, false).name = "fechar"
+	_ir("cozinhar")
+
+func _ir(cat: String) -> void:
+	aba = cat
+	for c in lista.get_children():
+		lista.remove_child(c)          # sai da arvore na hora: nomes dos botoes novos nao colidem
+		c.queue_free()
+	botoes.clear()
+	var y: float = 0.0
 	for r in Defs.RECEITAS:
+		if String(r.get("cat", "cozinhar")) != cat:
+			continue
 		var id: String = String(r.id)
 		var ing: Array = []
 		for k in r.ing.keys():
 			ing.append("%dx %s" % [int(r.ing[k]), String(Defs.ITENS[k].nome)])
-		Estilo.rotulo(np, fonte, Vector2(14, y), String(r.rotulo))
-		Estilo.rotulo(np, fonte, Vector2(14, y + 10), ", ".join(ing), Color(0.8, 0.74, 0.6))
-		botoes[id] = Estilo.botao(np, fonte, Vector2(LARG - 74, y + 2), Vector2(62, 18), "Cozinhar", func() -> void: _cozinhar(id), false)
+		var qtd: String = " (x%d)" % int(r.qtd) if int(r.get("qtd", 1)) > 1 else ""
+		Estilo.rotulo(lista, fonte, Vector2(14, y), String(r.rotulo) + qtd)
+		Estilo.rotulo(lista, fonte, Vector2(14, y + 10), ", ".join(ing), Color(0.8, 0.74, 0.6))
+		botoes[id] = Estilo.botao(lista, fonte, Vector2(LARG - 74, y + 1), Vector2(62, 18), "Cozinhar" if cat == "cozinhar" else "Fabricar", func() -> void: _cozinhar(id), false)
 		botoes[id].name = "cozinhar_" + id
-		y += 26.0
-	status = Estilo.rotulo(np, fonte, Vector2(14, y + 2), "")
-	Estilo.botao(np, fonte, Vector2(LARG - 58, alt - 24), Vector2(46, 18), "Fechar", fechar_menu, false).name = "fechar"
+		y += 24.0
 	_atualiza()
 
 func _cozinhar(id: String) -> void:
 	var r: Dictionary = sim.cozinhar(id)
-	status.text = ("Pronto: %s (+%d energia ao comer)" % [String(Defs.ITENS[id].nome), sim.energia_do_item(id)]) if r.ok else {"faltam_ingredientes": "Faltam ingredientes.", "longe_do_fogao": "Só dá para cozinhar em casa."}.get(String(r.motivo), "Não deu.")
+	if r.ok:
+		status.text = ("Pronto: %s (+%d energia ao comer)" % [String(Defs.ITENS[id].nome), sim.energia_do_item(id)]) if String(Defs.ITENS[id].tipo) == "prato" else "Fabricado: %s x%d" % [String(Defs.ITENS[id].nome), int(r.qtd)]
+	else:
+		status.text = {"faltam_ingredientes": "Faltam ingredientes.", "longe_do_fogao": "Só dá para cozinhar em casa."}.get(String(r.motivo), "Não deu.")
 	_atualiza()
 
 func _atualiza() -> void:
