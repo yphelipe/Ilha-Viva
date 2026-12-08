@@ -1,0 +1,33 @@
+---
+name: stardew-visual
+description: Direção artística obrigatória de Fazenda YNOVIQ. Aplicar antes de gerar, revisar ou integrar arte PixelLab, personagens, cenários, construções, interfaces, animações ou mudanças de câmera.
+---
+
+# Contrato artístico permanente de Yan
+
+O objetivo é Stardew Valley melhorado: a mesma linguagem visual de RPG rural pixel art, reconhecível na cena inteira, com qualidade e acabamento superiores. Esta decisão não está aberta a pivôs. Referência de estilo não autoriza copiar sprites, personagens, mapas, retratos, textos, música, interface literal, marcas ou outros ativos do jogo comercial. Todos os ativos definitivos são originais e produzidos pelo PixelLab. Sem combate. Efeitos do motor são permitidos para iluminação, água, clima e movimento, não para mascarar arte ruim.
+
+## Antes de começar qualquer tarefa de arte
+1. Leia este arquivo, a régua e o checklist do Obsidian; consulte o GDD e os últimos screenshots.
+2. Escolha referência concreta de Stardew Valley para a categoria: composição, fachada, NPC, animal, vegetação, água, interiores, retratos, UI, animação. Consulte primeiro as fontes oficiais https://www.stardewvalley.net/media/ e https://www.stardewvalley.net/press/ e o corpus já produzido no projeto anterior, se acessível. Anote fonte e categoria; use para estudo, não distribua/copiar ativos. Não procure referências de estilos divergentes.
+3. Compare a família nova com os ativos bons e com a referência em escala equivalente. Não usar somente a cor como evidência de equivalência. Defina a altura útil, largura, âncora de contato, perspectiva, paleta, luz, espessura de contorno e pegada. Só então formular o prompt.
+4. Cheque ledger/saldo/reserva, teto e escopo explicitamente autorizados por Yan. O presente documento não autoriza gasto; não liberar gerações adicionais automaticamente. Uma amostra por família antes de multiplicar.
+
+## Padrão visual e critérios eliminatórios
+- Pixel art top-down frontal 3/4 ortogonal. Volumes aparentes, bases e perspectiva iguais na cena inteira. Nada isométrico/diamante, proporções realistas de corpo fora da família chibi, arte vetorial, pintura ou outro estilo.
+- Régua vigente: tile 16 px; protagonista 26–30 px úteis de altura e 12–22 px de largura; NPC adulto na mesma faixa salvo exceção documentada e autorizada (ex.: criança, diferenças intencionais de altura), sem inflar corpo para preencher o canvas. Tamanho do PNG não mede o tamanho do personagem.
+- Medir pixels úteis (alpha), não canvas transparente. Verificar a altura/largura de cada repouso e caminhada, perfil e silhueta, tamanho de cabeça/tronco/pernas, roupa, mãos, consistência direcional. Para ação com ferramenta, distinguir corpo da ferramenta e da sombra: caixa total sozinha não certifica o corpo. Exigir prancha dos quadros e revisão da caixa do corpo. Sem esticar/escalar sprite no motor para disfarçar.
+- Âncora dos pés, contato no mesmo plano, oclusão/Y-sort, sombra coerente, sem flutuar, deslizar ou atravessar. Comparar personagens lado a lado no mesmo plano e zoom, idle/andar e as quatro direções; capturar sequência em movimento, não só o melhor quadro.
+- Arquitetura: fachada frontal e profundidade coerentes; porta, janela, telhado e materiais comparados com casa/protagonista. Rejeitar construção com estilo, contorno, luminosidade, escala ou perspectiva destoantes, ainda que a faixa numérica passe.
+- Cenário: caminhos, água, margens, árvores, culturas, animais e interiores têm uma única família gráfica; diversidade natural, legibilidade, pixel nítido, evitar padrões repetitivos, mosaico de estilos ou grandes áreas vazias sem propósito. Interior contínuo conforme direção do usuário; mudanças de arquitetura dependem de aprovação.
+- UI: legibilidade real em paisagem no Android, ícones reconhecíveis no tamanho final, molduras e textos coerentes. Retratos e personagens devem preservar a identidade. Capturar tanto em zoom normal quanto de mapa e, quando possível, em S23.
+- Fonte de engenharia: https://docs.godotengine.org/en/4.6/classes/class_sprite2d.html e https://docs.godotengine.org/en/stable/classes/class_canvasitem.html. Verificar offset, região, filtro nearest e transformações, além dos PNGs.
+
+## Fluxo obrigatório de aprovação
+Amostra -> medir -> prancha comparativa -> integrar em cena de teste -> capturas antes/depois -> revisar todos os quadros e interação -> confirmar escala, estilo e jogabilidade -> atualizar manifesto/ledger/Obsidian -> CI -> revisão independente de Jarbas/Yan.
+Executar tools/check_escala.py e tools/check_personagens.py. O segundo é uma barreira de geometria para idle/walk; mede também o envelope das ações com ferramentas, mas **não** comprova proporção anatômica nem estilo. Inspeção humana continua eliminatória.
+Não declarar aprovação artística a partir de CI verde, contagem de sprites ou aprovação do agente produtor. Estado permitido: candidato, integrado, teste técnico, aprovado visualmente por Yan, reprovado. Se Yan rejeitar, a rejeição prevalece. Não substituir arte boa sem comparação e não gastar novamente sem diagnóstico. Nunca baixar o rigor, esconder erro, desligar teste ou afrouxar a régua para passar.
+Toda entrega deve indicar exatamente o que foi visto, o que foi medido, o que ainda falta e o que não foi testado no celular. Não alegar aprovação do usuário sem evidência explícita.
+
+## Regressão atual que deve ser tratada antes de novos NPCs
+Yan reprovou a escala/proporções do Teo e a divergência de linguagem do galinheiro no lote B. Reabrir as capturas da rodada6, inspecionar sprites fonte e renderização. Teo é candidato bloqueado para aprovação, não referência de novas gerações. Galinheiro requer nova avaliação frente à casa e à referência Stardew; não assumir aprovação anterior como aprovação de Yan. Corrigir com os ativos existentes quando viável, respeitando o orçamento restante explicitamente aprovado. Não fabricar aceite.
