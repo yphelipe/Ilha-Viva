@@ -77,6 +77,10 @@ for k in range(4):   # perto da casa e do caminho
         x, y = rnd.randrange(3, 22), rnd.randrange(8, 12)
         if livre(x, y) and rows[y][x] == "g":
             tufos(100 + k, x, y); break
+# cerca (trilho de toras) ao longo da divisa sul, linha 18, com 2 aberturas: o caminho (x 3-4) e uma porteira (x 19-20); colisao por celula
+for x in range(5, 38):
+    if x not in (19, 20) and not (3 <= x <= 4):
+        obj(f"cerca_{x}", "cerca", x, 18, [[0, 0]])
 # placa da estrada
 obj("placa", "placa", 38, 18, [[0, 0]])
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):

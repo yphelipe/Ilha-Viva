@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300.0,
- "balance_verified": 1269.400000000001,
- "balance_verified_at": "2026-12-08T16:19:41.379524+00:00",
+ "balance_verified": 1267.400000000001,
+ "balance_verified_at": "2026-12-08T16:22:07.952696+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele.",
  "lots": {
   "A": {
@@ -1238,6 +1238,34 @@
    "job_id": "A_arbusto_e:sync",
    "actual": 1.0,
    "balance_after": 1269.400000000001
+  },
+  {
+   "id": "A_tileset_grama_b",
+   "lot": "A",
+   "category": "terreno",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset lush spring meadow grass with soft two-tone green blades and sparse simple tufts / same meadow grass with small clover leaves and a few tiny white and yellow wildflower dots, slightly denser tufts 16px",
+   "balance_before": 1269.400000000001,
+   "created": "2026-12-08T16:20:57.819840+00:00",
+   "job_id": "425ff8fb-cc2c-4aea-829c-570a697b4009",
+   "actual": 1.0,
+   "balance_after": 1268.400000000001
+  },
+  {
+   "id": "A_cerca_h",
+   "lot": "A",
+   "category": "construcoes",
+   "estimate": 1,
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a straight horizontal wooden rail fence section seen from the front, two thick round log posts at the far left and far r",
+   "balance_before": 1268.400000000001,
+   "created": "2026-12-08T16:22:07.952696+00:00",
+   "job_id": "A_cerca_h:sync",
+   "actual": 1.0,
+   "balance_after": 1267.400000000001
   }
  ]
 }

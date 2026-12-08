@@ -74,6 +74,8 @@ func rodar(m: Node) -> void:
 	ir(Vector2i(18, 8)); sim.facing = "cima"
 	main.world.camera.position = sim.pos
 	await foto("04_galinheiro")
+	ir(Vector2i(19, 17)); sim.facing = "baixo"
+	await foto("04b_cerca_porteira")
 	# animacoes de ferramenta em cena (meio do movimento) nas 4 direcoes
 	sim.loc = "fazenda"
 	main.world.mostrar_local("fazenda")

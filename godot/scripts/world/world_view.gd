@@ -38,7 +38,7 @@ const SOMBRAS := {
 	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"arbusto": {"rx": 13.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"pedra": {"rx": 14.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
-	"casa": {"rx": 60.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
+	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"galinheiro": {"rx": 34.0, "ry": 4.0, "a": 0.16, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
@@ -54,6 +54,7 @@ func iniciar(s: Object) -> void:
 	mundo = Node2D.new()
 	mundo.y_sort_enabled = true
 	add_child(mundo)
+	_cercas()
 	for o in sim.lay.objects:
 		var spec: Dictionary = SPRITES.get(String(o.tipo), {})
 		if spec.is_empty():
@@ -116,7 +117,8 @@ func _desenha_terreno() -> void:
 	if sim == null:
 		return
 	var L = sim.lay
-	var variantes: Array = ["terrain/grass_dirt/llll"]
+	# grama base: 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos)
+	var variantes: Array = ["terrain/grass_dirt/llll", "terrain/grama_b/llll", "terrain/grama_b/uuuu"]
 	var vt: Array = []
 	for v in variantes:
 		var tx: Texture2D = Art.tex(v)
@@ -126,10 +128,15 @@ func _desenha_terreno() -> void:
 		for x in range(L.w):
 			if vt.is_empty():
 				break
-			var hsh: int = (x * 73856093) ^ (y * 19349663)
-			var pick: int = (hsh & 0xffff) % 11
-			var tx2: Texture2D = vt[0] if pick < 8 or vt.size() == 1 else vt[1 + (pick % (vt.size() - 1))]
-			terreno.draw_texture(tx2, Vector2(x * T, y * T))
+			var mancha: int = ((x / 3) * 73856093 ^ (y / 3) * 19349663) & 0xffff
+			var pick: int = 0 if mancha % 7 < 4 else (1 + mancha % 2)
+			var hsh: int = ((x * 83492791) ^ (y * 2654435761)) & 0xffff
+			var fx: float = -1.0 if (hsh & 1) == 1 else 1.0
+			var fy: float = -1.0 if (hsh & 2) == 2 else 1.0
+			var tx2: Texture2D = vt[mini(pick, vt.size() - 1)]
+			terreno.draw_set_transform(Vector2(x * T + (T if fx < 0.0 else 0), y * T + (T if fy < 0.0 else 0)), 0.0, Vector2(fx, fy))
+			terreno.draw_texture(tx2, Vector2.ZERO)
+	terreno.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
 		return t == "p"
@@ -262,6 +269,42 @@ func atualizar(dt: float) -> void:
 	else:
 		c = Color(0.95, 0.72, 0.6).lerp(Color(0.42, 0.48, 0.78), clampf((h - 20.0) / 2.5, 0.0, 1.0))
 	luz.color = c
+
+## Cercas: corridas horizontais de celulas viram segmentos de arte (30 px, postes nas pontas) a cada 26 px (postes se sobrepoem).
+func _cercas() -> void:
+	var tx: Texture2D = Art.tex("sprites/cerca_h")
+	if tx == null:
+		return
+	var linhas: Dictionary = {}
+	for o in sim.lay.objects:
+		if String(o.tipo) == "cerca":
+			if not linhas.has(int(o.y)):
+				linhas[int(o.y)] = []
+			linhas[int(o.y)].append(int(o.x))
+	for y in linhas.keys():
+		var xs: Array = linhas[y]
+		xs.sort()
+		var i: int = 0
+		while i < xs.size():
+			var j: int = i
+			while j + 1 < xs.size() and xs[j + 1] == xs[j] + 1:
+				j += 1
+			var x0: int = int(xs[i]) * T
+			var x1: int = (int(xs[j]) + 1) * T
+			var px: int = x0
+			while px < x1:
+				var no: Node2D = Node2D.new()
+				no.y_sort_enabled = true
+				no.position = Vector2(px, (y + 1) * T)
+				var sp: Sprite2D = Sprite2D.new()
+				sp.texture = tx
+				sp.centered = false
+				sp.position = Vector2(0, -tx.get_height())
+				no.add_child(sp)
+				mundo.add_child(no)
+				objetos_nodes["cerca_%d_%d" % [y, px]] = no
+				px += 26
+			i = j + 1
 
 ## Troca entre a fazenda e o interior da casa (interior = um quadro com a sala; a colisão vem do layout).
 var interior_node: Node2D

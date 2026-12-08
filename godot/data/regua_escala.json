@@ -185,6 +185,17 @@
     32,
     32
    ]
+  },
+  "cerca": {
+   "h": [
+    12,
+    20
+   ],
+   "w": [
+    26,
+    34
+   ],
+   "exemplo": "segmento de 30 px, postes nas pontas, passo 26 px"
   }
  },
  "ativos": {
@@ -207,7 +218,8 @@
   "ui/icone_regador": "icone_ui",
   "ui/icone_sementes": "icone_ui",
   "ui/icone_mao": "icone_ui",
-  "ui/painel": "painel_ui"
+  "ui/painel": "painel_ui",
+  "sprites/cerca_h": "cerca"
  },
  "regras": {
   "crescimento_monotonico": [
