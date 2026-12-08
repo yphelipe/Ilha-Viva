@@ -194,30 +194,44 @@ func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 		k += "u" if upper.call(c) else "l"
 	return k
 
+var _grama_tex: ImageTexture = null
+
+## 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos).
+func _compoe_grama(L: Object) -> ImageTexture:
+	var imgs: Array = []
+	for v in ["terrain/grass_dirt/llll", "terrain/grama_b/llll", "terrain/grama_b/uuuu"]:
+		var tx: Texture2D = Art.tex(v)
+		if tx != null:
+			var im: Image = tx.get_image()
+			im.convert(Image.FORMAT_RGBA8)
+			imgs.append(im)
+	if imgs.is_empty():
+		return null
+	var base: Image = Image.create(L.w * T, L.h * T, false, Image.FORMAT_RGBA8)
+	for y in range(L.h):
+		for x in range(L.w):
+			var mancha: int = ((x / 3) * 73856093 ^ (y / 3) * 19349663) & 0xffff
+			var pick: int = 0 if mancha % 7 < 4 else (1 + mancha % 2)
+			var hsh: int = ((x * 83492791) ^ (y * 2654435761)) & 0xffff
+			var im: Image = imgs[mini(pick, imgs.size() - 1)]
+			if (hsh & 1) == 1 or (hsh & 2) == 2:
+				im = im.duplicate()
+				if (hsh & 1) == 1:
+					im.flip_x()
+				if (hsh & 2) == 2:
+					im.flip_y()
+			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
+	return ImageTexture.create_from_image(base)
+
 func _desenha_terreno() -> void:
 	if sim == null:
 		return
 	var L = sim.lay
-	# grama base: 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos)
-	var variantes: Array = ["terrain/grass_dirt/llll", "terrain/grama_b/llll", "terrain/grama_b/uuuu"]
-	var vt: Array = []
-	for v in variantes:
-		var tx: Texture2D = Art.tex(v)
-		if tx != null:
-			vt.append(tx)
-	for y in range(L.h):
-		for x in range(L.w):
-			if vt.is_empty():
-				break
-			var mancha: int = ((x / 3) * 73856093 ^ (y / 3) * 19349663) & 0xffff
-			var pick: int = 0 if mancha % 7 < 4 else (1 + mancha % 2)
-			var hsh: int = ((x * 83492791) ^ (y * 2654435761)) & 0xffff
-			var fx: float = -1.0 if (hsh & 1) == 1 else 1.0
-			var fy: float = -1.0 if (hsh & 2) == 2 else 1.0
-			var tx2: Texture2D = vt[mini(pick, vt.size() - 1)]
-			terreno.draw_set_transform(Vector2(x * T + (T if fx < 0.0 else 0), y * T + (T if fy < 0.0 else 0)), 0.0, Vector2(fx, fy))
-			terreno.draw_texture(tx2, Vector2.ZERO)
-	terreno.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# grama base: estatica, entao e composta UMA vez numa textura (antes: ~1040 desenhos com 3 texturas intercaladas)
+	if _grama_tex == null:
+		_grama_tex = _compoe_grama(L)
+	if _grama_tex != null:
+		terreno.draw_texture(_grama_tex, Vector2.ZERO)
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
 		return t == "p"

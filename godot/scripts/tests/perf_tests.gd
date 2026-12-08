@@ -61,6 +61,7 @@ func rodar() -> void:
 	check(boot_ms < 15000.0, "boot ate o primeiro quadro < 15 s (%.0f ms)" % boot_ms)
 	check(_p(ocioso, 0.95) < 100.0 and _p(andando, 0.95) < 100.0, "p95 de frametime < 100 ms no render por software")
 	check(mem_mb < 400.0, "memoria estatica < 400 MB (%.1f)" % mem_mb)
+	check(draws < 450.0, "chamadas de desenho < 450 (grama base composta em 1 textura; eram ~561) (%.0f)" % draws)
 	check(tex_mb < 128.0, "memoria de texturas < 128 MB (%.1f)" % tex_mb)
 	# vazamento: abre/fecha cada tela 25x; nos e objetos devem voltar ao patamar inicial
 	for t in range(3):
