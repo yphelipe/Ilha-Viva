@@ -3,6 +3,7 @@ extends Node
 ## expressions, lighting, ambient sound, flags/events. Contract: skippable at any moment (button, Esc, Enter), ends in ONE place (_finish),
 ## always returns control to the player (camera, freeze, cinematic flag, overlays) even on skip, error or watchdog timeout.
 const Cutscenes=preload("res://scripts/sim/cutscenes.gd")
+const Retratos=preload("res://scripts/retratos.gd")
 signal finished(id: String,skipped: bool)
 
 var vale: Node
@@ -19,6 +20,8 @@ var bar_top: ColorRect
 var bar_bot: ColorRect
 var box: PanelContainer
 var who_label: Label
+var portrait: TextureRect
+var portrait_frame: PanelContainer
 var text_label: Label
 var skip_btn: Button
 var cam: Camera2D
@@ -141,6 +144,7 @@ func _build() -> void:
 	box.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	box.offset_top=-150
 	box.offset_bottom=-40
+	box.grow_vertical=Control.GROW_DIRECTION_BEGIN      # texto longo cresce para cima, nunca para fora da tela
 	box.offset_left=70
 	box.offset_right=-70
 	box.mouse_filter=Control.MOUSE_FILTER_STOP
@@ -161,7 +165,28 @@ func _build() -> void:
 	vb.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	vb.add_child(who_label)
 	vb.add_child(text_label)
-	box.add_child(vb)
+	# retrato do falante (M18): moldura de dois tons quentes, busto 64 px em escala 1:1 do canvas (nearest), a esquerda do texto
+	var hb: HBoxContainer=HBoxContainer.new()
+	hb.add_theme_constant_override("separation",14)
+	portrait_frame=PanelContainer.new()
+	portrait_frame.visible=false
+	portrait_frame.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
+	var fsb: StyleBoxFlat=StyleBoxFlat.new()
+	fsb.bg_color=Color(0.16,0.12,0.09,1.0)
+	fsb.border_color=Color(0.86,0.68,0.36,1.0)
+	fsb.set_border_width_all(3)
+	fsb.set_corner_radius_all(4)
+	fsb.set_content_margin_all(3)
+	portrait_frame.add_theme_stylebox_override("panel",fsb)
+	portrait=TextureRect.new()
+	portrait.custom_minimum_size=Vector2(64,64)
+	portrait.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	portrait_frame.add_child(portrait)
+	hb.add_child(portrait_frame)
+	hb.add_child(vb)
+	box.add_child(hb)
 	layer.add_child(box)
 	fade_rect=ColorRect.new()
 	fade_rect.color=Color(0,0,0,0)
@@ -295,6 +320,9 @@ func _exec(s: Dictionary) -> void:
 		"dialogo":
 			who_label.text=str(s.quem)
 			text_label.text=str(s.texto)
+			var rt: Texture2D=Retratos.textura(str(s.quem))
+			portrait.texture=rt
+			portrait_frame.visible=rt!=null
 			box.visible=true
 			advance_req=false
 			var need: float=float(s.get("dur",Cutscenes.reading_time(str(s.texto))))

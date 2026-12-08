@@ -1,0 +1,40 @@
+{
+ "fonte": "PixelLab /v2/portrait-character-pro direction=character_to_portrait, view=low top-down, result_size=64",
+ "origem": "godot/art_pixellab/moradores/<id>/char_*/south.png (sprite aprovado)",
+ "estado": "integrada em dialogos (validada em cena real, sem aprovacao humana)",
+ "itens": [
+  {
+   "id": "helena",
+   "arquivo": "art_pixellab/retratos/helena/retrato_64_a.png",
+   "sha256": "2d71c801fbd5eaf5b4672c9332a8abdadea75824c67df14d23f20351fa81b991",
+   "ledger_id": "m18_retrato_helena_64_a",
+   "job_id": "90279069-8f73-4c37-bab7-e87d57753f3a",
+   "custo_real": 15.0,
+   "saldo_antes": 1437.0,
+   "saldo_depois": 1422.0,
+   "seed": 7100
+  },
+  {
+   "id": "tobias",
+   "arquivo": "art_pixellab/retratos/tobias/retrato_64_a.png",
+   "sha256": "848e133f1049ecf079426c8d13115301eecccfd8184f5cb861a4bc074b52f985",
+   "ledger_id": "m18_retrato_tobias_64_a",
+   "job_id": "fad4c404-c780-4921-b005-1488f04071bd",
+   "custo_real": 15.0,
+   "saldo_antes": 1422.0,
+   "saldo_depois": 1407.0,
+   "seed": 7100
+  },
+  {
+   "id": "clara",
+   "arquivo": "art_pixellab/retratos/clara/retrato_64_a.png",
+   "sha256": "9886f924242877cfa352abd4e4533590619f70cee7c8c36296245ae18260bd3a",
+   "ledger_id": "m18_retrato_clara_64_a",
+   "job_id": "8d3c2a39-130c-42a4-87a9-74199b288224",
+   "custo_real": 15.0,
+   "saldo_antes": 1407.0,
+   "saldo_depois": 1392.0,
+   "seed": 7100
+  }
+ ]
+}

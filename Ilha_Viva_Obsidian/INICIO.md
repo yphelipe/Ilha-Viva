@@ -364,3 +364,8 @@ Retomar [[docs/FECHAMENTO_PRE_PRODUCAO_M06]] e [[docs/MISSAO_CLAUDE_M06]]. Fila 
 
 ## M08 | CP-57
 [[docs/PAINEL_PRODUCAO_E_CONCLUSAO]] (59,64%), [[docs/PRODUCAO_MUNDO_M08]], [[docs/COMUNIDADE_IA_M08]], [[docs/AUDIO_E_MENU_M08]]. Orçamento: piloto 122 + lote 2 em 51 de 80; saldo real 1.827; reserva 300 intocada; lote de 400 fechado.
+
+## Retomada coordenada Claude + ChatGPT | 08/12/2026
+- [[docs/MISSAO_M18_RETOMADA_CLAUDE_20261208]]: macromissão, pesquisa PixelLab MCP, critérios, frentes e responsáveis.
+- [[docs/GALERIA_STARDEW_M18_RETOMADA]]: 63 referências selecionadas de 466 existentes, 14 categorias e fontes de mecânicas/cutscenes.
+- [[docs/checkpoints/CP-2026-12-07-M18-RETOMADA-ARTE]]: snapshot documental, sem alteração do runtime. O checkpoint técnico vigente prevalece.

@@ -264,6 +264,9 @@ jobs:
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/melhorias_tests.gd 2>&1 | tee "$RUNNER_TEMP/melhorias.log"
           grep -q M18_MELHORIAS_OK "$RUNNER_TEMP/melhorias.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/melhorias.log"; then exit 1; fi
+          timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/retratos_tests.gd 2>&1 | tee "$RUNNER_TEMP/retratos.log"
+          grep -q M18_RETRATOS_OK "$RUNNER_TEMP/retratos.log"
+          if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/retratos.log"; then exit 1; fi
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/corpos_consistencia_tests.gd 2>&1 | tee "$RUNNER_TEMP/corpos_consistencia.log"
           grep -q M18_CORPOS_CONSISTENCIA_OK "$RUNNER_TEMP/corpos_consistencia.log"
           if grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/corpos_consistencia.log"; then exit 1; fi
