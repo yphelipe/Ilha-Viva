@@ -3,6 +3,7 @@ extends CanvasLayer
 signal agir
 signal trocar
 signal selecionar(i: int)
+signal menu
 var seletor_slot: Callable
 var ativo: bool = true
 var _pressoes: Dictionary = {}
@@ -15,6 +16,7 @@ var ctl: Control
 const RAIO: float = 26.0
 var rect_a: Rect2
 var rect_b: Rect2
+var rect_menu: Rect2
 var _fonte: Font
 
 func iniciar(f: Font) -> void:
@@ -31,6 +33,7 @@ func _layout() -> void:
 	var vp: Vector2 = ctl.size
 	rect_a = Rect2(vp.x - 62, vp.y - 62, 44, 44)
 	rect_b = Rect2(vp.x - 100, vp.y - 36, 30, 30)
+	rect_menu = Rect2(vp.x - 28, 6, 22, 18)
 
 func _desenha() -> void:
 	_layout()
@@ -40,6 +43,10 @@ func _desenha() -> void:
 	ctl.draw_circle(c, RAIO, base)
 	ctl.draw_arc(c, RAIO, 0, TAU, 32, aro, 1.0)
 	ctl.draw_circle(c + vetor * (RAIO * 0.6), 8.0, Color(0.98, 0.93, 0.78, 0.7))
+	ctl.draw_rect(rect_menu, base)
+	ctl.draw_rect(rect_menu, aro, false, 1.0)
+	for i in range(3):                                      # icone de menu: tres barras
+		ctl.draw_rect(Rect2(rect_menu.position + Vector2(5, 4 + i * 4), Vector2(12, 2)), aro)
 	for pr in [[rect_a, "A"], [rect_b, "B"]]:
 		var r: Rect2 = pr[0]
 		var cc: Vector2 = r.get_center()
@@ -96,6 +103,9 @@ func _input(e: InputEvent) -> void:
 		elif rect_b.has_point(p):
 			_pressoes[idx] = true
 			trocar.emit()
+		elif rect_menu.has_point(p):
+			_pressoes[idx] = true
+			menu.emit()
 		elif p.x < ctl.size.x * 0.42 and _dedo == -1:
 			_pressoes[idx] = true
 			_dedo = idx

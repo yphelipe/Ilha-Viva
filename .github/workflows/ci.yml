@@ -16,13 +16,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: python -m pip install pillow
+      - run: python -m pip install pillow numpy
       - name: Procedencia da arte (manifesto, hash, ledger, reserva)
         run: python tools/check_art.py
       - name: Regua de escala (faixas por classe, crescimento das culturas)
         run: python tools/check_escala.py
       - name: Layout do mapa
         run: python tools/make_layout.py && git diff --exit-code godot/data/farm_layout.json
+      - name: Audio sintetico (o gerador roda e produz exatamente os arquivos do manifesto versionado)
+        run: |
+          AUDIO_OUT="$RUNNER_TEMP/audio_gerado" python tools/gen_audio.py
+          python - <<'PY'
+          import json, os
+          novo = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "audio_gerado", "MANIFEST.json")))["arquivos"]
+          velho = json.load(open("godot/audio/MANIFEST.json"))["arquivos"]
+          assert set(novo) == set(velho), (set(novo) ^ set(velho))
+          for k in velho:
+              assert novo[k]["duracao_s"] == velho[k]["duracao_s"] and novo[k]["loop"] == velho[k]["loop"], k
+          print("audio ok:", len(velho))
+          PY
       - name: Godot
         run: |
           curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
@@ -60,6 +72,16 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm03_tests.gd 2>&1 | tee mm03.log
           grep -qx MM03_TESTES_OK mm03.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm03.log; then exit 1; fi
+      - name: Audio (integridade, hash do manifesto, loops, eventos, passos, ambiencias, musica, volumes)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/audio_tests.gd 2>&1 | tee audio.log
+          grep -qx AUDIO_TESTES_OK audio.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' audio.log; then exit 1; fi
+      - name: UI (menu, mochila, dialogo, cozinha, pesca, criacao, layout sem sobreposicao)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/ui_tests.gd 2>&1 | tee ui.log
+          grep -qx UI_TESTES_OK ui.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ui.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri

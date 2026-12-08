@@ -71,7 +71,7 @@ func novo_dia(dia: int) -> void:
 		if (dia - 1) % 7 == 0:
 			amizades[id].presentes_semana = 0
 
-func _bfs(de: Vector2i, para: Vector2i) -> Array:
+func _bfs(de: Vector2i, para: Vector2i, evitar: Array = []) -> Array:
 	var pais: Dictionary = {de: de}
 	var fila: Array[Vector2i] = [de]
 	var i: int = 0
@@ -80,7 +80,7 @@ func _bfs(de: Vector2i, para: Vector2i) -> Array:
 		i += 1
 		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			var v: Vector2i = c + d
-			if pais.has(v) or lay.bloqueada(v) or lay.terreno(v) == "w":
+			if pais.has(v) or lay.bloqueada(v) or lay.terreno(v) == "w" or v in evitar:
 				continue
 			if lay.gatilho(v).get("tipo", "") == "entrar_casa":
 				continue
@@ -103,7 +103,8 @@ func presente(id: String) -> bool:
 	return bool(estado[id].presente)
 
 ## Avanca a rotina em tempo real (dt segundos). `dia_semana_idx`: 0=Seg..6=Dom.
-func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, bloqueio_jogador: Vector2i = Vector2i(-99, -99)) -> void:
+## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
+func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = []) -> void:
 	for id in DADOS.keys():
 		var e: Dictionary = estado[id]
 		var tipo: String = tipo_de_dia(dia_semana_idx, clima)
@@ -136,14 +137,24 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, bloqueio
 				e.facing = "dir" if d.x > 0 else "esq"
 			elif d.length() > 0.01:
 				e.facing = "baixo" if d.y > 0 else "cima"
+			var novo: Vector2 = prox if d.length() <= resto else e.pos + d.normalized() * resto
+			var cel_nova: Vector2i = Vector2i(int(floorf(novo.x / T)), int(floorf((novo.y - 1.0) / T)))
+			if cel_nova != celula(id) and cel_nova in ocupadas:
+				# o jogador esta nessa celula: espera um instante e, se continuar la, contorna por outro caminho (se existir)
+				e.espera = float(e.get("espera", 0.0)) + dt
+				if float(e.espera) > 0.6:
+					e.espera = 0.0
+					var alt: Array = _bfs(celula(id), e.caminho[e.caminho.size() - 1], ocupadas)
+					if not alt.is_empty():
+						e.caminho = alt
+				break
+			e.espera = 0.0
 			if d.length() <= resto:
-				if e.caminho[0] == bloqueio_jogador:
-					break
 				e.pos = prox
 				resto -= d.length()
 				e.caminho.pop_front()
 			else:
-				e.pos += d.normalized() * resto
+				e.pos = novo
 				resto = 0.0
 		if e.get("saindo", false) and e.caminho.is_empty() and bool(e.presente):
 			e.presente = false

@@ -1,0 +1,302 @@
+extends SceneTree
+## UI MM03: clica nos botoes reais de menu, mochila (comer), pericias, amigos, opcoes, dialogo (presentear), cozinha, pesca (maquina de estados) e no botao de menu do HUD tatil.
+const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Defs = preload("res://scripts/sim/defs.gd")
+const MenuJogo = preload("res://scripts/ui/menu_jogo.gd")
+const Dialogo = preload("res://scripts/ui/dialogo.gd")
+const Cozinha = preload("res://scripts/ui/cozinha.gd")
+const PescaView = preload("res://scripts/ui/pesca_view.gd")
+const Touch = preload("res://scripts/ui/touch.gd")
+const Criacao = preload("res://scripts/ui/criacao.gd")
+var checks: int = 0
+var falhas: int = 0
+var fonte: Font
+
+func check(c: bool, m: String) -> void:
+	checks += 1
+	if not c:
+		falhas += 1
+		push_error("FALHA: " + m)
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func _achar(no: Node, nome: String) -> Node:
+	return no.find_child(nome, true, false)
+
+func _clica(b: Node) -> void:
+	b.emit_signal("pressed")
+
+func _textos(no: Node) -> String:
+	var t: String = ""
+	for c in no.find_children("*", "Label", true, false):
+		t += (c as Label).text + "\n"
+	for c in no.find_children("*", "Button", true, false):
+		t += "[" + (c as Button).text + "]"
+	return t
+
+func rodar() -> void:
+	fonte = ThemeDB.fallback_font
+	await _menu()
+	await _dialogo()
+	await _cozinha()
+	await _pesca()
+	await _touch()
+	await _criacao()
+	print("UI_CHECKS=%d" % checks)
+	if falhas > 0:
+		print("UI_FALHAS=%d" % falhas)
+		quit(1)
+	else:
+		print("UI_TESTES_OK")
+		quit(0)
+
+## Layout: nenhum botao se sobrepoe a outro e nenhum texto passa da borda do painel.
+func _layout_ok(raiz: Node, painel: Control, rotulo: String) -> void:
+	var caixa: Rect2 = Rect2(Vector2.ZERO, painel.size)
+	var botoes: Array = raiz.find_children("*", "Button", true, false)
+	var ruins: Array = []
+	for i in range(botoes.size()):
+		var ri: Rect2 = Rect2(botoes[i].global_position, botoes[i].size)
+		if not Rect2(painel.global_position, painel.size).encloses(ri):
+			ruins.append("botao '%s' fora do painel" % botoes[i].text)
+		for j in range(i + 1, botoes.size()):
+			var rj: Rect2 = Rect2(botoes[j].global_position, botoes[j].size)
+			if ri.intersects(rj):
+				ruins.append("'%s' x '%s' sobrepoem" % [botoes[i].text, botoes[j].text])
+	for l in raiz.find_children("*", "Label", true, false):
+		var lab: Label = l
+		if lab.text == "" or not lab.is_visible_in_tree():
+			continue
+		var larg: float = lab.size.x if lab.autowrap_mode != TextServer.AUTOWRAP_OFF else lab.get_minimum_size().x
+		var dir: float = lab.global_position.x + larg - (painel.global_position.x + painel.size.x)
+		if dir > 0.5:
+			ruins.append("texto '%s' passa %.0f px da borda" % [lab.text.substr(0, 24), dir])
+	check(ruins.is_empty(), "layout %s: %s" % [rotulo, str(ruins)])
+
+func _painel_de(layer: Node) -> Control:
+	for ch in layer.get_children():
+		if ch is NinePatchRect:
+			return ch
+	return null
+
+func _menu() -> void:
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"
+	s.energy = 30
+	s.inv.nabo = 2; s.inv.truta = 1; s.inv.semente_nabo = 3
+	var cfg: Dictionary = {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8}
+	var m: CanvasLayer = MenuJogo.new()
+	root.add_child(m)
+	m.abrir(s, fonte, cfg)
+	await process_frame
+	var tx: String = _textos(m)
+	check(tx.contains("Nabo x2") and tx.contains("Truta x1") and tx.contains("Semente de nabo x3"), "mochila lista os itens com quantidade")
+	check(_achar(m, "comer_semente_nabo") == null, "semente nao tem botao de comer")
+	var painel: Control = m.corpo.get_parent()
+	for aba_id in ["mochila", "pericias", "amigos", "opcoes"]:
+		m._ir(aba_id)
+		await process_frame
+		_layout_ok(m, painel, "menu/" + aba_id)
+	m._ir("mochila")
+	await process_frame
+	var cn: Button = _achar(m, "comer_nabo") as Button
+	check(cn != null and not cn.disabled and cn.text.contains("+12"), "botao comer nabo mostra o ganho")
+	_clica(cn)
+	await process_frame
+	check(s.energy == 42 and s.inv.nabo == 1, "clicar em comer consome o nabo e recupera energia")
+	check(_textos(m).contains("Energia +12"), "feedback do comer na tela")
+	s.energy = Defs.ENERGY_MAX
+	m._ir("mochila")
+	await process_frame
+	check((_achar(m, "comer_nabo") as Button).disabled, "energia cheia: comer desabilitado")
+	_clica(_achar(m, "aba_pericias"))
+	await process_frame
+	check(_textos(m).contains("Agricultura  nível 0") and _textos(m).contains("Culinária"), "aba de pericias mostra as quatro")
+	s.xp.pesca = 80
+	m._ir("pericias")
+	await process_frame
+	check(_textos(m).contains("Pesca  nível 3"), "nivel refletido na aba de pericias")
+	_clica(_achar(m, "aba_amigos"))
+	await process_frame
+	check(_textos(m).contains("Teo - Desconhecido (0)") and _textos(m).contains("Verão 12"), "aba de amigos mostra Teo, amizade e aniversario")
+	_clica(_achar(m, "aba_opcoes"))
+	await process_frame
+	var recebido: Array = []
+	m.volume_mudou.connect(func(bus: String, v: float) -> void: recebido.append([bus, v]))
+	var sl: HSlider = _achar(m, "vol_musica") as HSlider
+	sl.value = 0.3
+	check(recebido == [["musica", 0.3]] and absf(float(cfg.vol_musica) - 0.3) < 0.001, "slider de volume emite e atualiza a configuracao")
+	var salvou: Array = [false]
+	m.salvar_pedido.connect(func() -> void: salvou[0] = true)
+	_clica(_achar(m, "salvar"))
+	check(salvou[0], "botao salvar pede o salvamento")
+	var fechou: Array = [false]
+	m.fechado.connect(func() -> void: fechou[0] = true)
+	_clica(_achar(m, "fechar"))
+	await process_frame
+	check(fechou[0], "fechar emite o sinal e libera o menu")
+	check(not is_instance_valid(m) or m.is_queued_for_deletion(), "menu foi liberado")
+	# mochila vazia
+	var v = FarmSim.new()
+	v.inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0, "racao": 0}
+	var m2: CanvasLayer = MenuJogo.new()
+	root.add_child(m2)
+	m2.abrir(v, fonte, cfg)
+	await process_frame
+	check(_textos(m2).contains("vazia"), "mochila vazia avisa")
+	m2.queue_free()
+
+func _dialogo() -> void:
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"
+	s.inv.truta = 1; s.inv.nabo = 1; s.inv.racao = 2
+	var d: CanvasLayer = Dialogo.new()
+	root.add_child(d)
+	d.abrir(s, fonte, "teo")
+	await process_frame
+	check(_textos(d).contains("Teo") and d.texto.text != "" and d.texto.text.contains("+20 amizade"), "dialogo mostra o nome, a fala e o ganho da 1a conversa")
+	check(int(s.vizinhos.amizades.teo.pontos) == 20, "abrir o dialogo conversa pela FarmSim")
+	_layout_ok(d, d.caixa, "dialogo/principal")
+	_clica(_achar(d, "presentear"))
+	await process_frame
+	_layout_ok(d, d.caixa, "dialogo/presentes")
+	check(_achar(d, "dar_truta") != null and _achar(d, "dar_nabo") != null and _achar(d, "dar_racao") == null, "lista de presentes exclui racao e sementes")
+	_clica(_achar(d, "dar_truta"))
+	await process_frame
+	check(s.inv.truta == 0 and int(s.vizinhos.amizades.teo.pontos) == 100 and d.texto.text.contains("perfeito"), "presente adorado: item consumido, +80 e reacao do Teo na tela")
+	_clica(_achar(d, "presentear"))
+	await process_frame
+	_clica(_achar(d, "dar_nabo"))
+	await process_frame
+	check(s.inv.nabo == 1 and d.texto.text.contains("hoje"), "segundo presente no dia e recusado e o item volta intacto")
+	var fechou: Array = [false]
+	d.fechado.connect(func() -> void: fechou[0] = true)
+	_clica(_achar(d, "despedir"))
+	check(fechou[0], "despedir fecha")
+	# sem itens
+	var v = FarmSim.new()
+	v.inv = {"semente_nabo": 1, "nabo": 0, "ovo": 0, "racao": 1}
+	var d2: CanvasLayer = Dialogo.new()
+	root.add_child(d2)
+	d2.abrir(v, fonte, "teo")
+	_clica(_achar(d2, "presentear"))
+	await process_frame
+	check(d2.texto.text.contains("nada para dar"), "sem itens presenteaveis: avisa")
+	d2.queue_free()
+
+func _cozinha() -> void:
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"
+	s.loc = "casa"
+	s.inv.ovo = 2; s.inv.nabo = 0
+	var c: CanvasLayer = Cozinha.new()
+	root.add_child(c)
+	c.abrir(s, fonte)
+	await process_frame
+	_layout_ok(c, _painel_de(c), "cozinha")
+	check(not (_achar(c, "cozinhar_omelete") as Button).disabled and (_achar(c, "cozinhar_ensopado") as Button).disabled and (_achar(c, "cozinhar_salada") as Button).disabled, "so a receita com ingredientes suficientes fica habilitada")
+	_clica(_achar(c, "cozinhar_omelete"))
+	await process_frame
+	check(s.inv.omelete == 1 and s.inv.ovo == 0 and _textos(c).contains("Pronto: Omelete"), "cozinhar pelo botao produz o prato e consome os ovos")
+	check((_achar(c, "cozinhar_omelete") as Button).disabled, "sem ovos, o botao desabilita")
+	# fora de casa a FarmSim recusa mesmo com o botao forcado
+	s.loc = "fazenda"; s.inv.ovo = 2
+	c._cozinhar("omelete")
+	check(_textos(c).contains("Só dá para cozinhar em casa") and s.inv.ovo == 2, "fora de casa: recusa sem consumir")
+	c.queue_free()
+
+func _pesca() -> void:
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"
+	s.pescas = 1; s._pesca_seed = 12345
+	# acerto: espera -> mordida -> apertar
+	var p: CanvasLayer = PescaView.new()
+	root.add_child(p)
+	p.abrir(s, fonte, Vector2(100, 100))
+	var mordeu: Array = [0]
+	p.mordeu.connect(func() -> void: mordeu[0] += 1)
+	var res: Array = []
+	p.terminou.connect(func(r: Dictionary) -> void: res.append(r))
+	p._process(0.1)
+	check(p.fase == PescaView.Fase.ESPERA and mordeu[0] == 0, "comeca esperando")
+	p._process(s.pesca_espera())
+	check(p.fase == PescaView.Fase.MORDIDA and mordeu[0] == 1, "depois da espera o peixe morde (um unico aviso)")
+	p.apertar()
+	check(p.fase == PescaView.Fase.FIM and p.resultado.ok and int(s.inv.get(p.resultado.peixe, 0)) == 1, "apertar na janela fisga o peixe")
+	p.apertar()
+	check(int(s.inv.get(p.resultado.peixe, 0)) == 1, "apertar de novo nao duplica o peixe")
+	p._process(1.2)
+	await process_frame
+	check(res.size() == 1 and res[0].ok, "resultado entregue uma unica vez (%d, fase %d, fim_t %.2f)" % [res.size(), p.fase if is_instance_valid(p) else -1, p._fim_t if is_instance_valid(p) else -1.0])
+	# cedo demais
+	var s2 = FarmSim.new(); s2.clima_forcado = "sol"
+	var p2: CanvasLayer = PescaView.new()
+	root.add_child(p2)
+	p2.abrir(s2, fonte, Vector2(100, 100))
+	p2._process(0.2)
+	p2.apertar()
+	check(p2.fase == PescaView.Fase.FIM and not p2.resultado.ok and p2.msg.contains("Cedo"), "apertar antes da mordida: peixe desconfia")
+	check(s2.inv.get("carpa", 0) + s2.inv.get("truta", 0) + s2.inv.get("bagre", 0) == 0, "nada entra no inventario")
+	p2._process(2.0); p2.queue_free()
+	# tarde demais
+	var s3 = FarmSim.new(); s3.clima_forcado = "sol"
+	var p3: CanvasLayer = PescaView.new()
+	root.add_child(p3)
+	p3.abrir(s3, fonte, Vector2(100, 100))
+	p3._process(s3.pesca_espera())
+	check(p3.fase == PescaView.Fase.MORDIDA, "mordeu")
+	p3._process(s3.pesca_janela() + 0.05)
+	check(p3.fase == PescaView.Fase.FIM and not p3.resultado.ok and p3.msg.contains("Escapou"), "janela expirada: escapou")
+	p3.queue_free()
+	# nivel maior = janela maior
+	var s4 = FarmSim.new()
+	var j0: float = s4.pesca_janela()
+	s4.xp.pesca = 320
+	check(s4.pesca_janela() > j0 + 0.4, "pericia de pesca alarga a janela")
+
+func _touch() -> void:
+	var t: CanvasLayer = Touch.new()
+	root.add_child(t)
+	t.iniciar(fonte)
+	t.ctl.size = Vector2(480, 270)
+	t._layout()
+	check(t.rect_menu.size.x >= 18 and t.rect_menu.position.x > 400 and t.rect_menu.position.y < 20, "botao de menu no canto superior direito, com alvo de toque razoavel")
+	var abriu: Array = [0]
+	t.menu.connect(func() -> void: abriu[0] += 1)
+	var ev: InputEventScreenTouch = InputEventScreenTouch.new()
+	ev.index = 0
+	ev.pressed = true
+	ev.position = t.rect_menu.get_center()
+	t._input(ev)
+	check(abriu[0] == 1, "toque no botao de menu abre o menu")
+	var up: InputEventScreenTouch = InputEventScreenTouch.new()
+	up.index = 0; up.pressed = false; up.position = ev.position
+	t._input(up)
+	var fora: InputEventScreenTouch = InputEventScreenTouch.new()
+	fora.index = 1; fora.pressed = true; fora.position = Vector2(300, 150)
+	t._input(fora)
+	check(abriu[0] == 1, "toque fora do botao nao abre o menu")
+	t.queue_free()
+
+func _criacao() -> void:
+	var c: CanvasLayer = Criacao.new()
+	root.add_child(c)
+	c.abrir(fonte, "Fazendeira", "Minha Fazenda")
+	await process_frame
+	_layout_ok(c, _painel_de(c), "criacao")
+	var res: Array = []
+	c.concluido.connect(func(n: String, f: String) -> void: res.append([n, f]))
+	c.campo_nome.text = "   "
+	_clica(_achar(c, "comecar"))
+	check(res.is_empty() and c.aviso.text.contains("nome não é válido"), "nome vazio: recusa e explica")
+	c.campo_nome.text = "Lia"
+	c.campo_fazenda.text = "Vale<>"
+	_clica(_achar(c, "comecar"))
+	check(res.is_empty() and c.aviso.text.contains("fazenda"), "fazenda invalida: recusa e explica")
+	c.campo_fazenda.text = "  Vale   Verde "
+	_clica(_achar(c, "comecar"))
+	check(res == [["Lia", "Vale Verde"]], "nomes validos: confirma normalizado")
+	check(c.campo_nome.max_length == 14, "campo limita o tamanho digitado")
+	await process_frame
+	check(not is_instance_valid(c) or c.is_queued_for_deletion(), "tela liberada")

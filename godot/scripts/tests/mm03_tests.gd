@@ -53,6 +53,7 @@ func rodar() -> void:
 	_pesca()
 	_pecuaria()
 	_moradores_rotina()
+	_rotinas_viaveis()
 	_moradores_social()
 	_save_v3()
 	print("MM03_CHECKS=%d" % checks)
@@ -332,6 +333,43 @@ func _moradores_rotina() -> void:
 			sumiu = true
 			break
 	check(sumiu, "as 18:00 o Teo volta a pe para casa e sai do mapa")
+	# convivencia: o morador nunca entra numa celula que o pe do jogador toca (nao pode prender o jogador no colisor)
+	var j = _novo()
+	j.day = 2; j.vizinhos.novo_dia(2)
+	j.minute = 430.0
+	j.tick_mundo(0.016)
+	var presos: int = 0
+	j.pos = FarmSim._centro(Vector2i(30, 17))
+	# o jogador fica parado no meio do caminho do Teo (corredor de 1 celula) e o relogio congela
+	for i in range(1500):
+		j.minute = 480.0
+		j.tick_mundo(0.05)
+		if j.bloqueada(j.celula()) or not j._pe_livre(j.pos):
+			presos += 1
+	check(presos == 0, "Teo nunca entra na celula do jogador parado no corredor (%d quadros presos)" % presos)
+	check(j.vizinhos.presente("teo") and j.vizinhos.celula("teo") != j.celula(), "o Teo esperou fora da celula do jogador")
+	j.pos = FarmSim._centro(Vector2i(31, 19))                # jogador sai da frente (estrada ao sul da cerca)
+	for i in range(800):
+		j.minute = 480.0
+		j.tick_mundo(0.05)
+	check(j.vizinhos.celula("teo") == Vector2i(30, 17), "livre o caminho, o Teo segue e chega ao ponto")
+	# contorno: numa estrada de 2 celulas, o jogador parado na frente nao impede o Teo de passar
+	var k = _novo()
+	k.day = 2; k.vizinhos.novo_dia(2)
+	k.minute = 700.0                                          # rotina util: ponto do meio-dia (20,19)
+	k.pos = FarmSim._centro(Vector2i(24, 20))
+	var contornou: bool = false
+	for i in range(4000):
+		k.minute = 700.0
+		k.tick_mundo(0.05)
+		if k.vizinhos.celula("teo") == Vector2i(20, 19):
+			contornou = true
+			break
+		if not k._pe_livre(k.pos):
+			check(false, "jogador preso no colisor durante o contorno")
+			break
+	check(contornou, "com o jogador parado na estrada, o Teo contorna e chega a margem (%s)" % str(k.vizinhos.celula("teo")))
+	check(k._pe_livre(k.pos), "o jogador nao foi preso durante o contorno")
 	# chuva: rotina de abrigo, nao aparece
 	var r = _novo()
 	r.clima_forcado = "chuva"
@@ -344,6 +382,34 @@ func _moradores_rotina() -> void:
 	check(not r.vizinhos.presente("teo"), "com chuva o Teo fica em casa")
 	# fim de semana tem outra rotina
 	check(r.vizinhos.tipo_de_dia(5, "sol") == "fim" and r.vizinhos.tipo_de_dia(1, "sol") == "util" and r.vizinhos.tipo_de_dia(1, "neve") == "abrigo", "tipos de dia: util/fim/abrigo")
+
+## Dados da rotina: cada ponto e alcancavel e cada trecho cabe no intervalo seguinte ao ritmo do jogo (5 min de jogo por s real, 34 px/s).
+func _rotinas_viaveis() -> void:
+	var s = _novo()
+	var v = s.vizinhos
+	for id in Moradores.DADOS.keys():
+		var d: Dictionary = Moradores.DADOS[id]
+		var ent := Vector2i(int(d.entrada[0]), int(d.entrada[1]))
+		check(not s.lay.bloqueada(ent), "%s: entrada livre" % id)
+		for tipo in d.rotina.keys():
+			var r: Array = d.rotina[tipo]
+			var atual: Variant = null
+			for i in range(r.size()):
+				var cel: Variant = r[i].cell
+				var fim: float = float(r[i + 1].de) if i + 1 < r.size() else 1440.0
+				var dur: float = fim - float(r[i].de)
+				var de: Vector2i = ent
+				if atual != null:
+					de = Vector2i(int(atual[0]), int(atual[1]))
+				var para: Vector2i = ent
+				if cel != null:
+					para = Vector2i(int(cel[0]), int(cel[1]))
+					check(not s.lay.bloqueada(para) and s.lay.terreno(para) != "w", "%s/%s: ponto %s e caminhavel" % [id, tipo, str(para)])
+				var cam: Array = v._bfs(de, para) if de != para else []
+				check(de == para or not cam.is_empty(), "%s/%s: %s alcanca %s" % [id, tipo, str(de), str(para)])
+				var min_jogo: float = float(cam.size()) * float(Defs.TILE) / Moradores.VEL * Defs.MIN_PER_SECOND
+				check(min_jogo <= dur * 0.8, "%s/%s: trecho %s->%s leva %.0f min de jogo e o intervalo tem %.0f" % [id, tipo, str(de), str(para), min_jogo, dur])
+				atual = cel
 
 # ---------------------------------------------------------------- moradores: conversa, amizade, presentes
 func _moradores_social() -> void:
@@ -424,15 +490,36 @@ func _save_v3() -> void:
 	check(t.nivel("pesca") == s.nivel("pesca") and t.chocando == [2] and t.pintos == [1] and t.felicidade == 9, "campos de MM03 sobrevivem")
 	check(int(t.vizinhos.amizades.teo.pontos) == 20, "amizade sobrevive ao save")
 	check(t.conversar_com("teo").pontos == 0, "salvar e recarregar no mesmo dia nao permite repetir os +20 da conversa")
+	# nomes
+	check(FarmSim.nome_valido("  Ana   Maria ") == "Ana Maria" and FarmSim.nome_valido("João D'Ávila") == "João D'Ávila" and FarmSim.nome_valido("Sítio 7-B") == "Sítio 7-B", "nomes validos sao normalizados (acentos, apostrofo, hifen)")
+	var ruins_nome: Array = ["", "   ", "A".repeat(15), "Ana<script>", "Ana\nMaria", "Ana😀", "x;y", "tab\tnome"]
+	var aceitos: Array = []
+	for n in ruins_nome:
+		if FarmSim.nome_valido(n) != "":
+			aceitos.append(n)
+	check(aceitos.is_empty(), "nomes invalidos recusados: " + str(aceitos))
+	check(FarmSim.nome_valido("A".repeat(14)) != "", "14 letras e o maximo permitido")
+	var nm = _novo()
+	nm.nome = "Lia"; nm.fazenda = "Vale Verde"
+	var dn: Variant = JSON.parse_string(JSON.stringify(nm.para_dict()))
+	var nm2 = _novo()
+	nm2.de_dict(dn)
+	check(nm2.nome == "Lia" and nm2.fazenda == "Vale Verde", "nomes sobrevivem ao save")
+	var dn2: Dictionary = dn.duplicate(true); dn2.nome = "<b>"
+	check(FarmSim.validar(dn2) != "", "save com nome invalido e recusado")
+	var dn3: Dictionary = dn.duplicate(true); dn3.fazenda = 42
+	check(FarmSim.validar(dn3) != "", "save com nome de tipo errado e recusado")
+	var dn4: Dictionary = dn.duplicate(true); dn4.nome = " Lia "
+	check(FarmSim.validar(dn4) != "", "save com nome nao normalizado e recusado")
 	# migracao v2 -> v3 (sem campos novos)
 	var v2: Dictionary = j.duplicate(true)
-	for k in ["xp", "flores", "felicidade", "chocando", "pintos", "pescas", "amizades"]:
+	for k in ["xp", "flores", "felicidade", "chocando", "pintos", "pescas", "amizades", "nome", "fazenda"]:
 		v2.erase(k)
 	v2.versao = 2
 	var m = _novo()
 	check(FarmSim.validar(v2) == "", "save v2 antigo continua valido")
 	m.de_dict(v2)
-	check(m.felicidade == 5 and m.pintos.is_empty() and int(m.xp.pesca) == 0 and int(m.vizinhos.amizades.teo.pontos) == 0, "v2 migra com padroes seguros")
+	check(m.nome == "Fazendeira" and m.fazenda == "Minha Fazenda" and m.felicidade == 5 and m.pintos.is_empty() and int(m.xp.pesca) == 0 and int(m.vizinhos.amizades.teo.pontos) == 0, "v2 migra com padroes seguros")
 	# invalidos: nada muda
 	var invalidos: Array = []
 	var a1: Dictionary = j.duplicate(true); a1.xp = {"pesca": -5}; invalidos.append(a1)

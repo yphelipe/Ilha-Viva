@@ -6,6 +6,14 @@ const WorldView = preload("res://scripts/world/world_view.gd")
 const Hud = preload("res://scripts/ui/hud.gd")
 const Touch = preload("res://scripts/ui/touch.gd")
 const Art = preload("res://scripts/art.gd")
+const MenuJogo = preload("res://scripts/ui/menu_jogo.gd")
+const Dialogo = preload("res://scripts/ui/dialogo.gd")
+const Cozinha = preload("res://scripts/ui/cozinha.gd")
+const PescaView = preload("res://scripts/ui/pesca_view.gd")
+const AudioManager = preload("res://scripts/audio/audio_manager.gd")
+const Estilo = preload("res://scripts/ui/estilo.gd")
+const Criacao = preload("res://scripts/ui/criacao.gd")
+const CFG_PATH: String = "user://config.json"
 var sim: RefCounted
 var world: Node2D
 var hud: CanvasLayer
@@ -19,13 +27,24 @@ var _loc_vista: String = ""
 var save_path: String = FarmSim.SAVE_PATH
 var _sessao_pronta: bool = false
 var _titulo_aviso: Label
+var pesca: CanvasLayer = null            # mini-jogo ativo (bloqueia movimento; A fisga)
+var tela_aberta: bool = false            # menu/dialogo/cozinha/catalogo abertos
+var cfg: Dictionary = {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8}
+var _log_visto: int = 0
+var audio: Node
+var _se_moveu: bool = false
 
 func _ready() -> void:
 	fonte = _carregar_fonte()
+	_carregar_cfg()
 	sim = FarmSim.new()
 	world = WorldView.new()
 	add_child(world)
 	world.iniciar(sim)
+	audio = AudioManager.new()
+	add_child(audio)
+	audio.iniciar(cfg, sim.lay)
+	Estilo.som_clique = func() -> void: audio.tocar("clique", -8.0, false)
 	hud = Hud.new()
 	add_child(hud)
 	hud.iniciar(sim, fonte)
@@ -34,10 +53,13 @@ func _ready() -> void:
 	touch.iniciar(fonte)
 	touch.agir.connect(_agir)
 	touch.trocar.connect(_trocar_ferramenta)
+	touch.menu.connect(_abrir_menu)
 	touch.selecionar.connect(_selecionar_ferramenta)
 	touch.seletor_slot = hud.slot_em
 	if FileAccess.file_exists(save_path) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
 		_mostrar_titulo()
+	elif not _modo_captura() and not ("--novo" in OS.get_cmdline_user_args()):
+		_abrir_criacao()
 	else:
 		_sessao_pronta = true
 	get_tree().auto_accept_quit = false
@@ -118,6 +140,10 @@ func _escolher_titulo(continuar: bool) -> bool:
 		sim = FarmSim.new()
 		world.sim = sim
 		hud.sim = sim
+		_log_visto = 0
+		titulo.queue_free()
+		_abrir_criacao()
+		return true
 	# A carga também precisa atualizar solo, cultivos e local visível.
 	world.redesenhar()
 	_loc_vista = ""
@@ -139,11 +165,15 @@ func _process(dt: float) -> void:
 		return
 	if acao_bloqueio > 0.0:
 		acao_bloqueio -= dt
-	var v: Vector2 = _entrada_dir() if acao_bloqueio <= 0.0 else Vector2.ZERO
+	var v: Vector2 = _entrada_dir() if acao_bloqueio <= 0.0 and pesca == null else Vector2.ZERO
 	var dia_antes: int = sim.day
 	var se_moveu: bool = sim.mover(v, dt)
+	_se_moveu = se_moveu
 	world.marcar_andando(se_moveu)
 	sim.avancar_minutos(dt * Defs.MIN_PER_SECOND)
+	sim.tick_mundo(dt)
+	_eventos_do_log()
+	audio.atualizar(dt, sim, se_moveu)
 	if sim.day != dia_antes:
 		_novo_dia()
 	if sim.loc != _loc_vista:
@@ -155,8 +185,13 @@ func _process(dt: float) -> void:
 	hud.atualizar(ctx, tela)
 	if Input.is_action_just_pressed("agir"):
 		_agir()
+	if Input.is_key_pressed(KEY_ESCAPE) and not _esc_antes:
+		_abrir_menu()
+	_esc_antes = Input.is_key_pressed(KEY_ESCAPE)
 	if Input.is_action_just_pressed("ferramenta_prox"):
 		_trocar_ferramenta()
+
+var _esc_antes: bool = false
 
 func _trocar_ferramenta() -> void:
 	if not pausado and acao_bloqueio <= 0.0:
@@ -169,6 +204,10 @@ func _selecionar_ferramenta(i: int) -> void:
 func _agir() -> void:
 	if pausado or acao_bloqueio > 0.0:
 		return
+	if pesca != null:
+		pesca.apertar()
+		return
+	var ctx: Dictionary = sim.contexto()
 	var r: Dictionary = sim.usar()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
 	if r.ok:
@@ -179,23 +218,133 @@ func _agir() -> void:
 		if String(r.tipo) == "catalogo":
 			_abrir_catalogo()
 			return
+		if String(r.tipo) == "conversar":
+			_abrir_dialogo(String(ctx.morador))
+			return
+		if String(r.tipo) == "cozinhar":
+			_abrir_cozinha()
+			return
+		if String(r.tipo) == "pescar":
+			_iniciar_pesca()
+			return
 		hud.aviso(_texto_ok(String(r.tipo)), tela + Vector2(-14, -40))
 		world.redesenhar()
 		if String(r.tipo) == "dormir":
 			_novo_dia()
 	elif r.motivo != "nada_aqui":
+		audio.tocar("nao", -6.0, false)
 		hud.aviso(_texto_erro(String(r.motivo)), tela + Vector2(-24, -40))
 
-func _abrir_catalogo() -> void:
+## Tela de nova fazenda: o jogo so comeca (e so salva) depois de confirmar nomes validos.
+func _abrir_criacao() -> void:
 	pausado = true
+	_sessao_pronta = false
+	touch.definir_ativo(false)
+	var c: CanvasLayer = Criacao.new()
+	add_child(c)
+	c.abrir(fonte, sim.nome, sim.fazenda)
+	c.concluido.connect(func(n: String, f: String) -> void:
+		sim.nome = n
+		sim.fazenda = f
+		world.redesenhar()
+		_loc_vista = ""
+		pausado = false
+		_sessao_pronta = true
+		touch.definir_ativo(true)
+		_salvar_sessao())
+
+func _abrir_tela(tela: CanvasLayer) -> void:
+	hud.rotulo_ctx.visible = false              # o rotulo de contexto nao fica flutuando sobre a tela aberta
+	pausado = true
+	tela_aberta = true
 	touch.limpar_entrada()
 	touch.definir_ativo(false)
-	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
-	add_child(cat)
-	cat.abrir(sim, fonte)
-	cat.fechado.connect(func() -> void:
+	add_child(tela)
+	tela.fechado.connect(func() -> void:
 		pausado = false
-		touch.definir_ativo(true))
+		tela_aberta = false
+		touch.definir_ativo(true)
+		world.redesenhar())
+
+func _abrir_catalogo() -> void:
+	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
+	_abrir_tela(cat)
+	cat.abrir(sim, fonte)
+
+func _abrir_menu() -> void:
+	if pausado or pesca != null or not _sessao_pronta:
+		return
+	var m: CanvasLayer = MenuJogo.new()
+	_abrir_tela(m)
+	m.abrir(sim, fonte, cfg)
+	m.volume_mudou.connect(_ao_mudar_volume)
+	m.salvar_pedido.connect(func() -> void: _salvar_sessao())
+	m.titulo_pedido.connect(func() -> void:
+		_salvar_sessao()
+		get_tree().reload_current_scene())
+
+func _abrir_dialogo(id: String) -> void:
+	var d: CanvasLayer = Dialogo.new()
+	_abrir_tela(d)
+	d.abrir(sim, fonte, id)
+
+func _abrir_cozinha() -> void:
+	var c: CanvasLayer = Cozinha.new()
+	_abrir_tela(c)
+	c.abrir(sim, fonte)
+
+func _iniciar_pesca() -> void:
+	var c: Vector2i = sim.alvo()
+	var alvo: Vector2 = Vector2(c.x * Defs.TILE + Defs.TILE * 0.5, c.y * Defs.TILE + Defs.TILE * 0.5)
+	pesca = PescaView.new()
+	add_child(pesca)
+	pesca.abrir(sim, fonte, alvo)
+	pesca.terminou.connect(_fim_pesca)
+	pesca.mordeu.connect(func() -> void: audio.tocar("pesca_mordida"))
+
+func _fim_pesca(res: Dictionary) -> void:
+	pesca = null
+	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+	if res.ok:
+		hud.aviso("+1 %s" % String(Defs.ITENS[res.peixe].nome).to_lower(), tela + Vector2(-14, -40))
+	else:
+		audio.tocar("pesca_escapou")
+
+func _ao_mudar_volume(bus: String, valor: float) -> void:
+	audio.definir_volume(bus, valor)
+	_salvar_cfg()
+
+func _carregar_cfg() -> void:
+	if not FileAccess.file_exists(CFG_PATH):
+		return
+	var f: FileAccess = FileAccess.open(CFG_PATH, FileAccess.READ)
+	var j: Variant = JSON.parse_string(f.get_as_text()) if f != null else null
+	if j is Dictionary:
+		for k in cfg.keys():
+			if j.has(k) and (j[k] is float or j[k] is int):
+				cfg[k] = clampf(float(j[k]), 0.0, 1.0)
+
+func _salvar_cfg() -> void:
+	var f: FileAccess = FileAccess.open(CFG_PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(cfg))
+
+## Eventos da simulacao viram avisos na tela (subiu de nivel, nasceu pintinho...); o log e aparado para nao crescer sem limite.
+func _eventos_do_log() -> void:
+	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+	while _log_visto < sim.log.size():
+		var e: String = String(sim.log[_log_visto])
+		_log_visto += 1
+		audio.evento(e)
+		if e.begins_with("nivel_"):
+			hud.aviso("Perícia subiu: %s" % e.substr(6), tela + Vector2(-30, -52))
+		elif e == "pinto_nasceu":
+			hud.aviso("Um pintinho nasceu!", Vector2(190, 154))
+		elif e == "pinto_cresceu":
+			hud.aviso("Um pintinho cresceu", Vector2(190, 154))
+	if sim.log.size() > 400:
+		sim.log = sim.log.slice(-100)
+		_log_visto = sim.log.size()
 
 func _novo_dia() -> void:
 	var salvo: bool = _salvar_sessao()
@@ -212,7 +361,7 @@ func _novo_dia() -> void:
 		hud.aviso("Último dia da estação", Vector2(190, 136))
 
 func _texto_ok(t: String) -> String:
-	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas"}.get(t, "ok")
+	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "chocar": "Ovo no ninho"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
 	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração"}.get(m, "Nao da")

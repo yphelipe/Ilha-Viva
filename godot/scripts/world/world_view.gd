@@ -7,6 +7,8 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
 const Gradacao = preload("res://scripts/world/gradacao.gd")
+const NpcTint = preload("res://scripts/world/npc_tint.gd")
+const Moradores = preload("res://scripts/sim/moradores.gd")
 const T: int = 16
 var sim: Object
 var terreno: Node2D
@@ -25,6 +27,8 @@ var _est_vista: int = -1
 var _clima_vista: String = ""
 var _loc_clima: String = ""
 var _flores: Array = []
+var _flores_ids: Array = []
+var _moradores: Dictionary = {}   # id -> {no, sp, t}
 var _anim_t: float = 0.0
 var animais: Array = []
 
@@ -102,11 +106,23 @@ func iniciar(s: Object) -> void:
 		objetos_nodes[String(o.id)] = no
 		if String(o.tipo) in ["flor", "flor2"]:
 			_flores.append(no)
+			_flores_ids.append(String(o.id))
 	jogador = Sprite2D.new()
 	jogador.centered = false
 	var sj: Node2D = Sombra.new(7.0, 2.5, 0.22)
 	jogador.add_child(sj)
 	mundo.add_child(jogador)
+	for id in Moradores.DADOS.keys():
+		var nm: Node2D = Node2D.new()
+		nm.y_sort_enabled = true
+		nm.visible = false
+		nm.add_child(Sombra.new(7.0, 2.5, 0.22))
+		var sm: Sprite2D = Sprite2D.new()
+		sm.centered = false
+		sm.material = NpcTint.material(0.5, 0.9, 0.82)           # provisorio (ver npc_tint.gd)
+		nm.add_child(sm)
+		mundo.add_child(nm)
+		_moradores[id] = {"no": nm, "sp": sm, "t": 0.0}
 	add_child(Gradacao.new())
 	clima_view = ClimaView.new()
 	add_child(clima_view)
@@ -315,6 +331,7 @@ func atualizar(dt: float) -> void:
 		jogador.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
 	jogador.position = sim.pos.round()
 	_atualiza_galinhas(dt)
+	_atualiza_moradores(dt)
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = sim.pos.round()
@@ -322,13 +339,15 @@ func atualizar(dt: float) -> void:
 	if sim.estacao() != _est_vista:
 		_est_vista = sim.estacao()
 		Estacao.definir(_est_vista)
-		for f in _flores:
-			f.visible = _est_vista != 3
 		terreno.queue_redraw()
 	if sim.clima != _clima_vista or sim.loc != _loc_clima:
 		_clima_vista = sim.clima
 		_loc_clima = sim.loc
 		clima_view.definir(sim.clima if sim.loc == "fazenda" else "")
+	# flores: ficam escondidas no inverno e enquanto rebrotam depois de colhidas (so ao ar livre)
+	if sim.loc == "fazenda":
+		for i in range(_flores.size()):
+			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
 	# luz do dia
 	var h: float = fposmod(sim.minute / 60.0, 24.0)
 	var c: Color
@@ -467,6 +486,22 @@ func _atualiza_galinhas(dt: float) -> void:
 		var ave: Dictionary = _bando.birds[i]
 		g.no.position = ave.pos.round()
 		g.sp.flip_h = ave.flip
+
+## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
+func _atualiza_moradores(dt: float) -> void:
+	for id in _moradores.keys():
+		var m: Dictionary = _moradores[id]
+		var st: Dictionary = sim.vizinhos.estado[id]
+		m.no.visible = sim.loc == "fazenda" and bool(st.presente)
+		if not m.no.visible:
+			continue
+		var anda: bool = sim.vizinhos.andando(id)
+		m.t = (float(m.t) + dt) if anda else 0.0
+		var tx: Texture2D = _tex_jogador("walk" if anda else "", String(st.facing), float(m.t))
+		m.sp.texture = tx
+		if tx != null:
+			m.sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
+		m.no.position = Vector2(st.pos).round()
 
 func marcar_andando(a: bool) -> void:
 	if a and not _andando:

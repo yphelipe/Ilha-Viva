@@ -1,0 +1,401 @@
+{
+ "arquivos": {
+  "chuva.wav": {
+   "categoria": "ambiente",
+   "descricao": "chuva constante",
+   "duracao_s": 8.0,
+   "loop": true,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "b7bcbd26838533ee"
+  },
+  "clique.wav": {
+   "categoria": "ui",
+   "descricao": "clique de botao",
+   "duracao_s": 0.05,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "44aeab07861157ef"
+  },
+  "colher.wav": {
+   "categoria": "efeito",
+   "descricao": "colheita: estalo e folhas",
+   "duracao_s": 0.3,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "dc3a0eec15843b54"
+  },
+  "comer.wav": {
+   "categoria": "efeito",
+   "descricao": "mordidas",
+   "duracao_s": 0.45,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "b36e57fa6dfccb82"
+  },
+  "cozinhar.wav": {
+   "categoria": "efeito",
+   "descricao": "fritura/chiado no fog\u00e3o",
+   "duracao_s": 0.9,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "1bb5fe9ef190a40c"
+  },
+  "dormir.wav": {
+   "categoria": "efeito",
+   "descricao": "boa noite (notas descendo)",
+   "duracao_s": 1.4,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "4da696c1d4ee2398"
+  },
+  "encher.wav": {
+   "categoria": "efeito",
+   "descricao": "regador enchendo na lagoa (borbulhas subindo)",
+   "duracao_s": 0.6,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "86ad3c541e175e77"
+  },
+  "enxada.wav": {
+   "categoria": "efeito",
+   "descricao": "enxada batendo e revirando a terra",
+   "duracao_s": 0.28,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "2f067de11e5bae5d"
+  },
+  "fala.wav": {
+   "categoria": "ui",
+   "descricao": "bip curto de dialogo",
+   "duracao_s": 0.07,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "808792e33485fc7b"
+  },
+  "flor.wav": {
+   "categoria": "efeito",
+   "descricao": "colher flor silvestre (brilho curto)",
+   "duracao_s": 0.22,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "0843cf239cc860e8"
+  },
+  "galinha_0.wav": {
+   "categoria": "animal",
+   "descricao": "galinha cacarejando",
+   "duracao_s": 0.48,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "ac69a1cc6945805f"
+  },
+  "galinha_1.wav": {
+   "categoria": "animal",
+   "descricao": "galinha cacarejando",
+   "duracao_s": 0.37,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "bff4750d9384e15e"
+  },
+  "galinha_2.wav": {
+   "categoria": "animal",
+   "descricao": "galinha cacarejando",
+   "duracao_s": 0.59,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "ce57b79ea00ef138"
+  },
+  "grilos.wav": {
+   "categoria": "ambiente",
+   "descricao": "grilos da noite",
+   "duracao_s": 8.0,
+   "loop": true,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "d5c6f3bbc92cb576"
+  },
+  "lagoa.wav": {
+   "categoria": "ambiente",
+   "descricao": "agua batendo na margem",
+   "duracao_s": 8.0,
+   "loop": true,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "c54e04814dc44688"
+  },
+  "moeda.wav": {
+   "categoria": "efeito",
+   "descricao": "moedas (compra/venda)",
+   "duracao_s": 0.35,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "f88c40c18ee51b42"
+  },
+  "musica_dia.wav": {
+   "categoria": "musica",
+   "descricao": "tema diurno de fazenda (pluck pentatonico + pad)",
+   "duracao_s": 21.82,
+   "loop": true,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "06d80a6fce662b6d"
+  },
+  "musica_noite.wav": {
+   "categoria": "musica",
+   "descricao": "tema noturno calmo",
+   "duracao_s": 29.09,
+   "loop": true,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "c39ee62daa13e446"
+  },
+  "nao.wav": {
+   "categoria": "ui",
+   "descricao": "acao recusada",
+   "duracao_s": 0.3,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "30cb0934571b27d0"
+  },
+  "nivel.wav": {
+   "categoria": "efeito",
+   "descricao": "subiu de nivel de pericia",
+   "duracao_s": 1.1,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "f8547cd7a856664f"
+  },
+  "ovo.wav": {
+   "categoria": "efeito",
+   "descricao": "ovos na cesta",
+   "duracao_s": 0.2,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "8d22dfeb8565a32d"
+  },
+  "passaro_0.wav": {
+   "categoria": "ambiente",
+   "descricao": "canto de passaro",
+   "duracao_s": 0.7,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "2b5434d8b9ecedcc"
+  },
+  "passaro_1.wav": {
+   "categoria": "ambiente",
+   "descricao": "canto de passaro",
+   "duracao_s": 0.7,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "d2606fe997880596"
+  },
+  "passaro_2.wav": {
+   "categoria": "ambiente",
+   "descricao": "canto de passaro",
+   "duracao_s": 0.7,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "70858da28b826fab"
+  },
+  "passo_grama_0.wav": {
+   "categoria": "efeito",
+   "descricao": "passo em grama (ruido de folhas)",
+   "duracao_s": 0.1,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "f718015f68343537"
+  },
+  "passo_grama_1.wav": {
+   "categoria": "efeito",
+   "descricao": "passo em grama (ruido de folhas)",
+   "duracao_s": 0.1,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "362b98c1bf951e98"
+  },
+  "passo_grama_2.wav": {
+   "categoria": "efeito",
+   "descricao": "passo em grama (ruido de folhas)",
+   "duracao_s": 0.1,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "dc574b91495754ba"
+  },
+  "passo_madeira_0.wav": {
+   "categoria": "efeito",
+   "descricao": "passo no piso de madeira da casa",
+   "duracao_s": 0.12,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "7fbb740fd2404879"
+  },
+  "passo_madeira_1.wav": {
+   "categoria": "efeito",
+   "descricao": "passo no piso de madeira da casa",
+   "duracao_s": 0.12,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "016a5599600b2e92"
+  },
+  "passo_madeira_2.wav": {
+   "categoria": "efeito",
+   "descricao": "passo no piso de madeira da casa",
+   "duracao_s": 0.12,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "b29341119c201a26"
+  },
+  "passo_terra_0.wav": {
+   "categoria": "efeito",
+   "descricao": "passo em terra batida",
+   "duracao_s": 0.1,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "85161bab8e575ab7"
+  },
+  "passo_terra_1.wav": {
+   "categoria": "efeito",
+   "descricao": "passo em terra batida",
+   "duracao_s": 0.1,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "ef9c1fa675c953da"
+  },
+  "passo_terra_2.wav": {
+   "categoria": "efeito",
+   "descricao": "passo em terra batida",
+   "duracao_s": 0.1,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "de59fadeaae4e13c"
+  },
+  "pesca_escapou.wav": {
+   "categoria": "efeito",
+   "descricao": "peixe escapou (duas notas descendo)",
+   "duracao_s": 0.6,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "0d9894dba8f5fc5b"
+  },
+  "pesca_lancar.wav": {
+   "categoria": "efeito",
+   "descricao": "linha cortando o ar e boia caindo na \u00e1gua",
+   "duracao_s": 0.5,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "0504b65795a0f338"
+  },
+  "pesca_mordida.wav": {
+   "categoria": "efeito",
+   "descricao": "peixe belisca a isca (plop)",
+   "duracao_s": 0.18,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "e1372a4523c646ad"
+  },
+  "pesca_pegou.wav": {
+   "categoria": "efeito",
+   "descricao": "peixe fisgado (arpejo alegre)",
+   "duracao_s": 0.9,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "0dd8a7657670cc90"
+  },
+  "pinto_0.wav": {
+   "categoria": "animal",
+   "descricao": "pintinho piando",
+   "duracao_s": 0.37,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "6573d5a93a61decb"
+  },
+  "pinto_1.wav": {
+   "categoria": "animal",
+   "descricao": "pintinho piando",
+   "duracao_s": 0.37,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "823298aa8ffd7e10"
+  },
+  "plantar.wav": {
+   "categoria": "efeito",
+   "descricao": "semente e terra (toque macio)",
+   "duracao_s": 0.18,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "803657d5c5294ea5"
+  },
+  "porta.wav": {
+   "categoria": "efeito",
+   "descricao": "porta da casa",
+   "duracao_s": 0.35,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "5cf8e522b7aabc1e"
+  },
+  "racao.wav": {
+   "categoria": "efeito",
+   "descricao": "gr\u00e3os de ra\u00e7\u00e3o caindo no cocho",
+   "duracao_s": 0.35,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "4193176902721fe3"
+  },
+  "regador.wav": {
+   "categoria": "efeito",
+   "descricao": "agua saindo do regador",
+   "duracao_s": 0.55,
+   "loop": false,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "f6bc0fa1c2a00da4"
+  },
+  "vento.wav": {
+   "categoria": "ambiente",
+   "descricao": "vento suave nas folhas",
+   "duracao_s": 8.0,
+   "loop": true,
+   "origem": "sintese procedural (tools/gen_audio.py)",
+   "provisorio": true,
+   "sha256": "cff177ba78fc29b3"
+  }
+ },
+ "aviso": "Audio SINTETICO provisorio gerado por tools/gen_audio.py (numpy, sem terceiros, custo zero). Nao e audio final de estudio; trilha/foley definitivos dependem de aprovacao."
+}

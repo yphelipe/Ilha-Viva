@@ -36,6 +36,8 @@ var pintos: Array = []                     # idade (dias) de cada pintinho; vira
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
 var _pesca_seed: int = 0
 var vizinhos: RefCounted
+var nome: String = "Fazendeira"
+var fazenda: String = "Minha Fazenda"
 var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
 
 func _init(layout: Object = null) -> void:
@@ -66,6 +68,16 @@ func bloqueada(c: Vector2i) -> bool:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return true
 	return false
+
+## celulas que a caixa do pe toca (1 a 4)
+func _celulas_do_pe() -> Array:
+	var r: Array = []
+	for dx in [-5.0, 4.99]:
+		for dy in [-5.0, -0.01]:
+			var c: Vector2i = cell_of(pos + Vector2(dx, dy + 1.0))
+			if not c in r:
+				r.append(c)
+	return r
 
 ## caixa do pé: 10 px de largura x 6 px de altura (centrada em pos); bloqueia se algum canto cair numa célula bloqueada.
 func _pe_livre(p: Vector2) -> bool:
@@ -150,9 +162,21 @@ func avancar_minutos(m: float) -> void:
 	if minute >= float(Defs.DAY_END_MIN):
 		dormir(true)
 
+const NOME_MAX: int = 14
+static var _re_nome: RegEx
+
+## Nome valido: 1..NOME_MAX caracteres (letras de qualquer idioma, numeros, espaco, apostrofo, hifen), sem espacos nas pontas nem repetidos. Devolve o nome normalizado ou "".
+static func nome_valido(t: String) -> String:
+	if _re_nome == null:
+		_re_nome = RegEx.create_from_string("^[\\p{L}0-9 '\\-]+$")
+	var n: String = " ".join(t.strip_edges().split(" ", false))
+	if n.length() < 1 or n.length() > NOME_MAX or _re_nome.search(n) == null:
+		return ""
+	return n
+
 ## Avanca os moradores em tempo real (chamado pelo laco do jogo e pelos testes).
 func tick_mundo(dt: float) -> void:
-	vizinhos.tick(dt, minute, clima, (day - 1) % 7, celula() if loc == "fazenda" else Vector2i(-99, -99))
+	vizinhos.tick(dt, minute, clima, (day - 1) % 7, _celulas_do_pe() if loc == "fazenda" else [])
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:
@@ -576,7 +600,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "amizades": vizinhos.para_dict()}
+			"pescas": pescas, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda}
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -628,6 +652,9 @@ static func validar(d: Variant) -> String:
 		return "bando acima das vagas"
 	if not d.get("flores", {}) is Dictionary:
 		return "flores invalidas"
+	for campo in ["nome", "fazenda"]:
+		if d.has(campo) and (not d[campo] is String or nome_valido(d[campo]) != d[campo]):
+			return "nome invalido: " + campo
 	var amz: String = Moradores.validar(d.get("amizades", {}))
 	if amz != "":
 		return amz
@@ -673,6 +700,7 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("flores", {}).keys():
 		flores_colhidas[String(k)] = int(d.flores[k])
 	felicidade = int(d.get("felicidade", 5)); pescas = int(d.get("pescas", 0))
+	nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
 	chocando = []; pintos = []
 	for v in d.get("chocando", []):
 		chocando.append(int(v))

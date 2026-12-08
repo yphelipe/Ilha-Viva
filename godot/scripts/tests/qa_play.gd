@@ -206,6 +206,7 @@ func rodar(m: Node) -> void:
 	await usar_ferramenta(3)
 	ok(sim.day == 3 and sim.inv.racao == 10 and sim.entregas.is_empty(), "dia 3: racao entregue (inv %d)" % sim.inv.racao)
 	ok(await caminhar(Vector2i(8, 11), "fazenda"), "sai de casa")
+	await mm03(sim)
 	# ---- crescimento ate os 4 estagios (estado, nao circulacao): dormir com regas
 	for d in range(2):
 		for c in sim.soil.keys():
@@ -252,6 +253,233 @@ func rodar(m: Node) -> void:
 	ok(faltando.is_empty(), "nenhuma arte faltando")
 	print("QA_FIM falhas=", falhas)
 	get_tree().quit(1 if falhas > 0 else 0)
+
+
+# ---------------------------------------------------------------- MM03: moradores, flor, pesca, presente, fogao, menu (tudo caminhando)
+func tela_com(metodo: String) -> Node:
+	for ch in main.get_children():
+		if ch is CanvasLayer and ch.has_method(metodo):
+			return ch
+	return null
+
+func vizinha_livre(alvo: Vector2i) -> Array:
+	var s: RefCounted = main.sim
+	var dirs := {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}
+	for d in dirs.keys():
+		var c: Vector2i = alvo - dirs[d]          # celula de onde se olha "d" para o alvo
+		if not s.bloqueada(c) and s.lay.terreno(c) != "w" and not rota(c).is_empty():
+			return [c, d]
+	return []
+
+func mm03(sim: RefCounted) -> void:
+	print("--- MM03")
+	sim.clima_forcado = "sol"; sim.clima = "sol"
+	sim.minute = 7.5 * 60.0
+	var vz = sim.vizinhos
+	ok(not vz.presente("teo"), "Teo ainda nao esta no mapa antes de a rotina comecar")
+	# ---- Teo chega pela borda leste andando (amostra quadro a quadro: sem salto)
+	var anterior: Vector2 = Vector2.ZERO
+	var maior_salto: float = 0.0
+	var apareceu: bool = false
+	var quadros_andando: int = 0
+	for i in range(900):
+		await get_tree().process_frame
+		if vz.presente("teo"):
+			var p: Vector2 = vz.estado.teo.pos
+			if apareceu:
+				maior_salto = maxf(maior_salto, p.distance_to(anterior))
+				quadros_andando += 1 if vz.andando("teo") else 0
+			else:
+				apareceu = true
+			anterior = p
+			if vz.celula("teo") == Vector2i(30, 17):
+				break
+	ok(apareceu and vz.celula("teo") == Vector2i(30, 17), "Teo apareceu e chegou ao ponto da manha (%s)" % str(vz.celula("teo")))
+	ok(maior_salto < 3.0 and quadros_andando > 60, "chegada continua: maior passo %.2f px/quadro, %d quadros andando" % [maior_salto, quadros_andando])
+	await foto("30_teo_chega")
+	# ---- anda ate o Teo e conversa
+	var pos_teo: Array = vizinha_livre(vz.celula("teo"))
+	ok(not pos_teo.is_empty(), "ha celula livre ao lado do Teo")
+	ok(await caminhar(pos_teo[0], "fazenda"), "anda ate o Teo")
+	await virar(pos_teo[1])
+	var cteo: Dictionary = sim.contexto()
+	ok(cteo.tipo == "conversar" and cteo.get("morador", "") == "teo", "de frente para o Teo: ofereceu Conversar (%s)" % cteo.get("rotulo", ""))
+	main._agir()
+	await quadros(4)
+	var dlg: Node = tela_com("_menu_presentes")
+	ok(dlg != null and main.pausado, "dialogo abriu e pausou o jogo")
+	meio_dia_nao_pausa()
+	await foto("31_dialogo_teo")
+	ok(int(vz.amizades.teo.pontos) == 20, "primeira conversa rendeu +20")
+	dlg._menu_presentes()
+	await quadros(2)
+	await foto("32_dialogo_presentes_vazio")
+	dlg.fechar_menu()
+	await quadros(3)
+	ok(not main.pausado, "fechar o dialogo devolve o jogo")
+	# ---- colher flor: caminha ate a mais proxima
+	var melhor: String = ""
+	var dmin: float = 9999.0
+	var celf := Vector2i.ZERO
+	for o in sim.lay.objects:
+		if String(o.tipo) in ["flor", "flor2"]:
+			var c := Vector2i(int(o.x), int(o.y))
+			var d: float = Vector2(c - sim.celula()).length()
+			if d < dmin and not vizinha_livre(c).is_empty():
+				dmin = d; melhor = String(o.id); celf = c
+	ok(melhor != "", "ha flor alcancavel (%s)" % melhor)
+	var pf: Array = vizinha_livre(celf)
+	ok(await caminhar(pf[0], "fazenda"), "anda ate a flor")
+	await virar(pf[1])
+	meio_dia_nao_pausa()
+	await foto("33_flor_antes")
+	var fr: Dictionary = await usar_ferramenta(3)
+	ok(fr.ctx.get("tipo", "") == "colher_flor" and int(sim.inv.get("flor", 0)) >= 1, "colheu a flor (ctx %s)" % fr.ctx.get("tipo", ""))
+	var idx: int = main.world._flores_ids.find(melhor)
+	await quadros(3)
+	ok(idx >= 0 and not main.world._flores[idx].visible, "a flor colhida sumiu da cena")
+	await foto("34_flor_depois")
+	# ---- pesca: anda ate a margem da lagoa e pesca de verdade
+	var margem: Array = []
+	var melhor_d: float = 9999.0
+	for y in range(sim.lay.h):
+		for x in range(sim.lay.w):
+			var c := Vector2i(x, y)
+			if sim.lay.terreno(c) != "w":
+				continue
+			for d in {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}.keys():
+				var dv: Vector2i = {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}[d]
+				var de: Vector2i = c - dv
+				if not sim.bloqueada(de) and sim.lay.terreno(de) != "w" and not rota(de).is_empty():
+					var dist: float = Vector2(de - sim.celula()).length()
+					if dist < melhor_d:
+						melhor_d = dist; margem = [de, d]
+	ok(not margem.is_empty(), "ha margem de lagoa alcancavel")
+	ok(await caminhar(margem[0], "fazenda"), "anda ate a margem da lagoa")
+	await virar(margem[1])
+	main._selecionar_ferramenta(3)
+	ok(sim.contexto().tipo == "pescar", "de frente para a agua com a mao: pescar")
+	var e0: int = sim.energy
+	main._agir()
+	await quadros(4)
+	ok(main.pesca != null and sim.energy < e0, "mini-jogo de pesca abriu e custou energia")
+	await foto("35_pesca_espera")
+	for i in range(400):
+		await get_tree().process_frame
+		if main.pesca == null or main.pesca.fase == 1:
+			break
+	ok(main.pesca != null and main.pesca.fase == 1, "o peixe mordeu depois da espera")
+	await foto("36_pesca_mordida")
+	var antes_peixes: int = int(sim.inv.get("carpa", 0)) + int(sim.inv.get("truta", 0)) + int(sim.inv.get("bagre", 0))
+	main._agir()
+	await quadros(3)
+	var depois_peixes: int = int(sim.inv.get("carpa", 0)) + int(sim.inv.get("truta", 0)) + int(sim.inv.get("bagre", 0))
+	ok(depois_peixes == antes_peixes + 1, "fisgou: +1 peixe no inventario")
+	await foto("37_pesca_resultado")
+	for i in range(120):
+		await get_tree().process_frame
+		if main.pesca == null:
+			break
+	ok(main.pesca == null and int(sim.xp.pesca) >= 4, "mini-jogo terminou e rendeu xp de pesca (%d)" % int(sim.xp.pesca))
+	# ---- presente: procura o Teo onde estiver (a rotina o levou) e entrega o peixe pescado
+	ok(await caminhar(Vector2i(22, 20), "fazenda"), "sai do corredor da lagoa para a estrada (nao bloquear o Teo)")
+	for i in range(3000):                                  # relogio congelado so durante a espera (a QA roda com poucos quadros/s)
+		sim.minute = 11.5 * 60.0
+		await get_tree().process_frame
+		if vz.presente("teo") and vz.celula("teo") == Vector2i(20, 19) and not vz.andando("teo"):
+			break
+	ok(vz.celula("teo") == Vector2i(20, 19), "Teo chegou a margem pelo caminho (porteira) e parou")
+	ok(vz.presente("teo"), "Teo continua no mapa durante o dia (%s)" % str(vz.celula("teo")))
+	var peixe: String = ""
+	for k in ["truta", "carpa", "bagre"]:
+		if int(sim.inv.get(k, 0)) > 0:
+			peixe = k
+	var pt: Array = vizinha_livre(vz.celula("teo"))
+	ok(not pt.is_empty() and await caminhar(pt[0], "fazenda"), "anda ate o Teo com o peixe")
+	await virar(pt[1])
+	sim.minute = 11.5 * 60.0
+	main._agir()
+	await quadros(4)
+	dlg = tela_com("_menu_presentes")
+	ok(dlg != null, "dialogo de novo")
+	var pts0: int = int(vz.amizades.teo.pontos)
+	dlg._menu_presentes()
+	await quadros(2)
+	meio_dia_nao_pausa()
+	await foto("38_presentear")
+	var esperado: int = {"adora": 80, "gosta": 45, "neutro": 20, "nao_gosta": -20}[vz.reacao_de("teo", peixe)]
+	dlg._dar(peixe)
+	await quadros(2)
+	ok(int(vz.amizades.teo.pontos) == pts0 + esperado and int(sim.inv.get(peixe, 0)) == 0, "presenteou %s: %+d amizade (reacao %s)" % [peixe, esperado, vz.reacao_de("teo", peixe)])
+	await foto("39_presente_reacao")
+	dlg.fechar_menu()
+	await quadros(3)
+	# ---- fogao: volta para casa andando e cozinha
+	ok(await caminhar(Vector2i(7, 7), "casa"), "entra em casa para cozinhar")
+	ok(await caminhar(Vector2i(12, 6), "casa"), "anda ate o fogao")
+	await virar("cima")
+	ok(sim.contexto().tipo == "cozinhar", "de frente para o fogao: cozinhar")
+	main._agir()
+	await quadros(4)
+	var coz: Node = tela_com("_cozinhar")
+	ok(coz != null, "tela de cozinha abriu")
+	var ovos0: int = int(sim.inv.get("ovo", 0))
+	var receita: String = "omelete" if sim.pode_cozinhar("omelete") else ""
+	await foto("40_cozinha")
+	if receita != "":
+		coz._cozinhar(receita)
+		await quadros(2)
+		ok(int(sim.inv.get("omelete", 0)) == 1 and int(sim.inv.get("ovo", 0)) == ovos0 - 2, "cozinhou omelete com os ovos do galinheiro")
+		await foto("41_cozinha_pronto")
+	else:
+		print("INFO sem ingredientes para omelete (ovos %d)" % ovos0)
+	coz.fechar_menu()
+	await quadros(3)
+	# ---- menu pelo botao tatil do HUD
+	var ev: InputEventScreenTouch = InputEventScreenTouch.new()
+	ev.pressed = true
+	ev.index = 3
+	main.touch.ctl.size = get_viewport().get_visible_rect().size
+	main.touch._layout()
+	ev.position = main.touch.rect_menu.get_center()
+	main.touch._input(ev)
+	await quadros(4)
+	var menu: Node = tela_com("_mochila")
+	ok(menu != null and main.pausado, "toque no botao de menu abriu o menu e pausou")
+	main.touch._input(ev)
+	var up: InputEventScreenTouch = InputEventScreenTouch.new()
+	up.pressed = false; up.index = 3; up.position = ev.position
+	main.touch._input(up)
+	meio_dia_nao_pausa()
+	await foto("42_menu_mochila")
+	if sim.energia_do_item("omelete") > 0 and int(sim.inv.get("omelete", 0)) > 0:
+		sim.energy = 10
+		menu._ir("mochila")
+		await quadros(2)
+		var cb: Node = menu.find_child("comer_omelete", true, false)
+		ok(cb != null and not cb.disabled, "botao comer omelete disponivel")
+		cb.emit_signal("pressed")
+		await quadros(2)
+		ok(sim.energy > 10, "comer pelo menu recupera energia (%d)" % sim.energy)
+		await foto("43_menu_comeu")
+	menu._ir("pericias")
+	await quadros(2)
+	await foto("44_menu_pericias")
+	menu._ir("amigos")
+	await quadros(2)
+	await foto("45_menu_amigos")
+	menu._ir("opcoes")
+	await quadros(2)
+	await foto("46_menu_opcoes")
+	menu.fechar_menu()
+	await quadros(3)
+	ok(not main.pausado, "fechar o menu devolve o jogo")
+	ok(sim.salvar("user://qa_mm03.json"), "salvou o estado MM03")
+	var s2: RefCounted = FarmSim.new()
+	ok(s2.carregar("user://qa_mm03.json") == "" and int(s2.vizinhos.amizades.teo.pontos) == int(vz.amizades.teo.pontos) and int(s2.xp.pesca) == int(sim.xp.pesca), "recarregou amizade e perícias")
+	# volta para fora para o restante do QA
+	ok(await caminhar(Vector2i(8, 11), "fazenda"), "sai de casa de novo")
+	sim.minute = 10.0 * 60.0
 
 func meio_dia_nao_pausa() -> void:
 	pass
