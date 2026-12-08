@@ -122,7 +122,7 @@ def paid(entry_id, lot, category, estimate, path, body, note=""):
     e.update({"status": "settled" if ok else "failed", "actual": round(max(bal - after, 0), 3), "balance_after": after})
     l = load_ledger()
     for i, x in enumerate(l["entries"]):
-        if x["id"] == entry_id:
+        if x["id"] == entry_id and x.get("created") == e["created"]:   # so a propria entrada (retentativa apos falha nao duplica)
             l["entries"][i] = e
     l["balance_verified"] = after
     save_ledger(l)
