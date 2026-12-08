@@ -34,6 +34,8 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 - **Plano do próximo lote PixelLab com custos reais do ledger:** `PLANO_LOTE_B_PIXELLAB.md` (P1 ≈ 45,5 créditos, P1+P2 ≈ 96, completo ≈ 156, com margem de 25 %; sugestão de teto 100). **Nada gerado; `pl.py` continua travado.**
 - **QA em cena (xvfb) após o duelo:** 0 falhas, captura `36b_pesca_duelo`. Local: `perf_tests` e `flow_touch_tests` OK.
 
+- **CI do commit `0de1d52`: testes ✔ (inclui `mm04_tests`, `longrun_tests`, QA em cena 0 falhas) e APK debug ARM64 ✔ (28,98 MB; run 48157440571; artefatos `Fazenda-APK-debug`, `qa-capturas`).** Lote 1 (`823709e`) estava vermelho por expectativas antigas do QA (ração/catálogo); corrigido no lote seguinte. **Sem teste em aparelho (S23).**
+
 ## Bugs reais achados por teste/QA e corrigidos nesta rodada
 1. Recarregar o save zerava `falou_hoje` → repetia +20 de amizade (salvar/recarregar). Teste de regressão no mm03.
 2. **Teo podia entrar na célula que o pé do jogador tocava, prendendo-o no colisor** (QA: "pé dentro de colisor"). Agora o morador não entra em célula ocupada e, após 0,6 s, **contorna**. Mutação comprovada: sem a proteção o teste falha (1393 quadros presos); sem o contorno também falha.
