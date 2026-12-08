@@ -24,3 +24,11 @@ Energia 100 (enxada 4, regador 2, sementes 1); passar de 26:00 = desmaio (50% de
 - **Áudio (provisório, sintético):** passos por superfície (grama/terra/madeira), ferramentas, colheita, ovos, moedas, pesca, cozinha, UI; ambiências em camadas (vento, chuva, grilos à noite, lagoa por proximidade, pássaros e galinhas esporádicos); música diurna/noturna com crossfade; três barramentos com volume persistido.
 - **Save v3** (migra v1/v2): xp, flores, humor, ninho/pintinhos, pescas, amizades, nomes; tudo validado sem tocar o estado quando inválido.
 - **Pendências de arte (nada gerado; lote A sem aceite do Yan):** arte do Teo e demais moradores, retratos de diálogo, ícones de itens/peixes/pratos, animações de pesca e de cozinha, boia/linha, segundo cultivo, galinha com animação, pintinho, arte sazonal definitiva, aparência editável do personagem.
+
+## Atualização MM04 — progressão, ofícios e pesca com duelo (implementado e testado)
+- **Missões e história:** 20 missões encadeadas (máx. 3 ativas, recompensa única, estatísticas por evento); introdução jogável de 4 páginas depois da criação do personagem; aba Diário e objetivo atual no HUD; saves antigos migram sem recompensas retroativas.
+- **Melhorias de ferramenta:** regador (16→24→36 de água), enxada (menos energia ao lavrar), vara (mordida mais rápida, janela maior e zona do duelo maior); exigem perícia no último degrau; compradas no catálogo da estrada, entregues na manhã seguinte.
+- **Fabricação:** ração caseira (nabo + flor → 5) e adubo (2 flores + ovo → 2); cozinha em abas; adubo faz a planta crescer 1 dia a mais na noite em que for regada.
+- **Pesca:** espera → mordida → **duelo da linha** (segurar A sobe a zona; peixe por espécie). A lagoa tem **limite de 6 lançamentos por dia** (reposição ao dormir) para refletir população finita e manter a pesca equilibrada com a lavoura (medido em partida simulada de 3 anos).
+- **Pente-fino de longo prazo:** `longrun_tests` na CI; achado aberto: ouro sem sumidouro após o primeiro ano.
+- **Arte:** duelo, barra e ícones continuam provisórios; plano de lote B com custos em `PLANO_LOTE_B_PIXELLAB.md`.

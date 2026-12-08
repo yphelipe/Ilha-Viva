@@ -1,11 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
-**Última atualização:** 08/12/2026 (MM03: integração Jarbas `8f0d8ee` + perícias, culinária, pesca, pecuária, moradores, UI, áudio) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
+**Última atualização:** 08/12/2026 (MM04: integração Jarbas `5eccaff`, missões/história inicial, melhorias, fabricação, duelo de pesca, partida longa; antes MM03) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
 
 ## Decisões vigentes
 - Base limpa em branch órfã do mesmo repositório (Ilha Viva intacto). Pode migrar para repositório próprio sem perda. **Aguarda confirmação do Yan sobre a branch.**
 - Estilo: top-down frontal 3/4, tile 16 px, viewport 480×270, protagonista ~28 px úteis; régua em `REGUA_ESCALA_E_CHECKLIST_PERMANENTE.md` (teste `check_escala.py` na CI).
-- Sim pura (`FarmSim`) separada da cena; save JSON **v3** (migra v1/v2), validado, publicação atômica; arte só via `Art.tex()`.
+- Sim pura (`FarmSim`) separada da cena; save JSON **v4** (migra v1–v3), validado, publicação atômica; arte só via `Art.tex()`.
 - Sem combate. Arte final só PixelLab; efeitos de motor (sombra, gradação, paleta sazonal, chuva/neve) **não são arte** e estão marcados como provisórios onde substituem arte sazonal.
 
 ## Ledger (conciliado)
@@ -22,6 +22,15 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 - **Cena/UI (S2):** Teo andando pela rotina (BFS, 34 px/s) com **arte provisória** (rig da protagonista recolorido por shader), diálogo/presentes, menu (mochila/perícias/amigos/opções), cozinha, mini-jogo de pesca, criação de personagem (nomes validados), botão de menu tátil. `ui_tests`: **51 checks** incluindo layout sem sobreposição/transbordo.
 - **Áudio (S3):** 44 sons **sintéticos provisórios** (`tools/gen_audio.py`, manifesto com hash, sem terceiros, custo zero), `AudioManager` com passos por superfície, ambiências, música dia/noite, volumes persistidos. `audio_tests`: **33 checks** (arquivo-fonte: pico/DC/loop sem estalo/hash; eventos→som; passos; clima/hora/local; crossfade; volumes).
 - **QA em cena real (sem teletransporte):** 104 PASS / 0 FAIL, 43 capturas (`Obsidian/evidencias/rodada4/`): anda até o Teo (chegada contínua: maior passo 2,04 px/quadro), conversa, colhe flor (some da cena), pesca no lago (mordida, fisga, +1 peixe), presenteia o peixe (+80, "adora"), cozinha omelete com ovos do galinheiro, abre o menu pelo botão tátil, come, vê perícias/amigos/opções, salva e recarrega.
+
+## MM04 — o que entrou (com prova; commits `823709e` e `fbdebb4`)
+- **Jarbas `novo-rpg/mm04-economia` @ 5eccaff integrado** (caixa de remessa seletiva, mochila paginada, save confirmado): `economy_tests` 38/0.
+- **Progresso (`sim/progresso.gd`):** 20 missões encadeadas (história inicial + metas, no máx. 3 ativas, recompensa única), estatísticas por evento, introdução jogável de 4 páginas, aba **Diário**, objetivo no HUD, melhorias de ferramenta (regador/enxada/vara, 2 degraus, exigem perícia), catálogo dinâmico, fabricação (ração caseira, adubo) com abas na cozinha, adubo que acelera 1 dia. Saves antigos migram (missões de tutorial marcadas sem recompensa). `mm04_tests`: **1908 checks / 0 falhas** (mutação verificada em cadeia, recompensa única, save, melhorias, adubo, duelo).
+- **Duelo da linha de pesca (`sim/pesca_duelo.gd`):** depois de fisgar, segurar **A** sobe a zona da vara e soltar desce; o peixe nada por espécie (carpa fácil, bagre lento e saltitante, truta rápida e difícil). Nível e vara aumentam a zona. Calibrado por bots: parado 0 % de vitória, segurar sempre 1–24 % (24 % só carpa com equipamento máximo), seguir o peixe com reflexo humano (0,25–0,45 s): carpa/bagre 87–100 %, truta 0–97 % conforme nível. Regra "só enche quem puxou a linha" provada por mutação. **Visual = primitivas do motor, PROVISÓRIO** (arte de barra/peixe/boia está no lote B).
+- **Pente-fino por partida longa (`longrun_tests`, 63 checks, na CI):** 3 anos simulados por bot ativo (lavoura+pesca+compras) e bot preguiçoso (só galinhas), com custo de tempo por ação/andar/lançar; integridade do save a cada estação; salvar no dia 100 e continuar → futuro idêntico. **Achados reais e correção:** (1) a pesca rendia ~4× a lavoura (no inverno 11 mil/estação contra 3 mil) → lagoa com **limite de 6 lançamentos/dia** (ecologia, repõe ao dormir, salvo e validado) e preços de peixe reduzidos (carpa 28, truta 45, bagre 18); depois disso as quatro estações rendem ~8–10 mil para o bot ativo. (2) QA em cena tinha expectativas velhas de ração/catálogo (3 falhas) → ajustadas e QA **0 falhas**.
+- **Achado que NÃO está resolvido (honesto):** o bot ativo compra tudo que existe (galinhas, ampliações, melhorias) até o dia ~22 e depois acumula ~100 mil de ouro sem destino → **faltam sumidouros de longo prazo** (novas construções, animais, decoração, melhorias de casa). Isso depende de conteúdo/arte (lote B) e fica como pendência de design. O bot é mais eficiente que um humano (sem hesitação, duelo perfeito), então o prazo real é maior, mas o teto existe. Missões não cumpridas pelo bot: vizinho, cozinhar, fabricar, adubar, amigo_teo, chef (dependem de ações que o bot não faz).
+- **Plano do próximo lote PixelLab com custos reais do ledger:** `PLANO_LOTE_B_PIXELLAB.md` (P1 ≈ 45,5 créditos, P1+P2 ≈ 96, completo ≈ 156, com margem de 25 %; sugestão de teto 100). **Nada gerado; `pl.py` continua travado.**
+- **QA em cena (xvfb) após o duelo:** 0 falhas, captura `36b_pesca_duelo`. Local: `perf_tests` e `flow_touch_tests` OK.
 
 ## Bugs reais achados por teste/QA e corrigidos nesta rodada
 1. Recarregar o save zerava `falou_hoje` → repetia +20 de amizade (salvar/recarregar). Teste de regressão no mm03.
@@ -57,8 +66,8 @@ Comparativo lado a lado: `evidencias/rodada4/comparativo_cena_stardew_vs_ilha.pn
 - Comparável: paleta geral e contraste do HUD de madeira. Nada aqui é aprovado para o Yan; melhorar exige arte PixelLab autorizada.
 - **Personagens/NPC:** Teo é a protagonista recolorida (sem rosto/retrato/estilo próprio) — **inferior**; vizinhança de 1 morador contra dezenas.
 - **Interface:** painéis planos sem ícones de itens, sem retrato no diálogo, tipografia pequena e sem animação de abertura — **inferior** (a ver em aparelho real).
-- **Pesca:** mini-jogo de uma só barra de tempo, boia desenhada por primitivas; sem animação de lançar/puxar — **inferior**.
-- **Agricultura:** 1 cultura; sem 2ª cultura/ferramentas novas (dependem de arte); **economia** curta (7 itens vendáveis).
+- **Pesca:** agora tem espera, mordida e duelo da linha com dificuldade por espécie (jogabilidade comparável em estrutura ao Stardew), mas tudo desenhado por primitivas e sem animação de lançar/puxar — **visual inferior**.
+- **Agricultura:** 1 cultura (nabo; a 2ª cultura depende de arte); melhorias e adubo dão profundidade mas o **fim de jogo não tem sumidouro de ouro** (ver partida longa).
 - **Mundo:** mesmo mapa 40×26; sem exploração além; galinheiro e casa ainda com acabamento diferente; só 1 modelo de árvore/pedra/arbusto; galinhas/pintinho sem animação própria.
 - **Áudio:** síntese simples (plucks, ruído filtrado): funcional, mas **inferior** a trilha/foley profissionais.
 - Sem S23, sem métricas de boot/memória/frametime.
@@ -67,4 +76,4 @@ Comparativo lado a lado: `evidencias/rodada4/comparativo_cena_stardew_vs_ilha.pn
 Geração de arte (aceite do lote A, teto 150) e proposta de lote B (≈ 55 créditos: galinheiro, vegetação, culturas, ícones, morador, animações de galinha, peixe) — agora acrescida de **retrato/arte do Teo, ícones de itens e aparência do personagem**. Nenhum crédito gasto.
 
 ## Próxima ação
-Conferir CI/APK; sem arte: métricas de boot/memória/frametime, interior/reformas que dispensam arte, 2º morador só com arte provisória explícita ou aguardar aceite; com aceite: lote B na ordem personagens → ícones → vegetação → culturas.
+1. Conferir CI/APK do commit atual. 2. Sem arte: eventos de amizade do Teo (diálogos contextuais), criação de personagem com variação provisória (recolor), sumidouros de longo prazo que não dependam de arte, polimento de UI/inventário. 3. Com aceite do Yan: lote B conforme `PLANO_LOTE_B_PIXELLAB.md` (P1: ícones, Teo, duelo de pesca).
