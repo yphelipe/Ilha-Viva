@@ -48,6 +48,8 @@ Movimento por passos de 1 px com contato por bisseção, multitouch/joystick/slo
 - **Régua de escala:** nova classe `pinheiro`, `galinheiro_c3` classificado; rejeitados não exigem classe (`check_escala`).
 - **Testes locais deste lote:** `SIM`, `LAYOUT`, `CONTINUIDADE` 16/0, `MANEJO` 20/0, `MM04` 1956/0, `LONGRUN` (65 checks), `MM03`, `MM05` 58/0, `AUDIO`, `UI`, `ECONOMIA` 38/0, `DESPENSA` 40/0, `FLUXO_CONTROLES`, `ESTACAO`, `PERF` (boot 334 ms, quadro ≈15 ms em xvfb/software, 325 draw calls), `ESCALA_OK`, `ARTE_PROCEDENCIA_OK`. **Sem aparelho (S23).**
 
+- **CI do commit `d94514e`: testes ✔ (inclui `mm05_tests`, `longrun_tests`, QA em cena 0 falhas) e APK debug ARM64 ✔ (run 48169123509; artefatos `Fazenda-APK-debug` 29,07 MB e `qa-capturas`).** Sem teste em aparelho (S23).
+
 ## Bugs reais achados por teste/QA e corrigidos nesta rodada
 1. Recarregar o save zerava `falou_hoje` → repetia +20 de amizade (salvar/recarregar). Teste de regressão no mm03.
 2. **Teo podia entrar na célula que o pé do jogador tocava, prendendo-o no colisor** (QA: "pé dentro de colisor"). Agora o morador não entra em célula ocupada e, após 0,6 s, **contorna**. Mutação comprovada: sem a proteção o teste falha (1393 quadros presos); sem o contorno também falha.
