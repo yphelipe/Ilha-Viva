@@ -70,6 +70,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/rural_state_tests.gd 2>&1 | tee manejo.log
           grep -qx MANEJO_TESTES_OK manejo.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' manejo.log; then exit 1; fi
+      - name: MM04 missoes, melhorias, catalogo dinamico e save v4
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm04_tests.gd 2>&1 | tee mm04.log
+          grep -qx MM04_TESTES_OK mm04.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm04.log; then exit 1; fi
       - name: MM03 pericias, culinaria, pesca, pecuaria, moradores e save v3
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm03_tests.gd 2>&1 | tee mm03.log

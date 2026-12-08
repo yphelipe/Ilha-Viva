@@ -195,6 +195,7 @@ func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 	return k
 
 var _grama_tex: ImageTexture = null
+const COR_AGUA := Color(0.56, 0.74, 0.88)   # esfria o azul do tileset para a paleta quente da fazenda
 
 ## 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos).
 func _compoe_grama(L: Object) -> ImageTexture:
@@ -234,7 +235,7 @@ func _desenha_terreno() -> void:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
-		return t == "p"
+		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
@@ -247,7 +248,7 @@ func _desenha_terreno() -> void:
 			if kw != "llll":
 				var tw: Texture2D = _tile_lagoa(kw)
 				if tw != null:
-					terreno.draw_texture(tw, Vector2(i * T - T / 2, j * T - T / 2), Color(0.64, 0.82, 1.0))
+					terreno.draw_texture(tw, Vector2(i * T - T / 2, j * T - T / 2), COR_AGUA)
 	# solo lavrado / molhado (dual-grid, tilesets PixelLab solo_seco / solo_molhado) e cultivos
 	var lav: Callable = func(c: Vector2i) -> bool:
 		return sim.soil.has(c) and bool(sim.soil[c].lavrado)

@@ -8,7 +8,7 @@ const BUSES := {"musica": "Musica", "ambiente": "Ambiente", "efeitos": "Efeitos"
 const LOG_SOM := {"lavrar": "enxada", "regar": "regador", "encher": "encher", "plantar": "plantar", "colher": "colher", "colher_flor": "flor", "ovos": "ovo",
 	"alimentar": "racao", "remessa": "moeda", "chocar": "ovo", "pescar": "pesca_lancar", "entrou_casa": "porta", "saiu_casa": "porta", "dormiu": "dormir", "dormiu_tarde": "dormir",
 	"pinto_nasceu": "pinto_0", "pinto_cresceu": "galinha_1", "virou_estacao": "nivel"}
-const LOG_PREFIXO := {"comprou_": "moeda", "comeu_": "comer", "cozinhou_": "cozinhar", "pescou_": "pesca_pegou", "nivel_": "nivel", "presenteou_": "flor"}
+const LOG_PREFIXO := {"comprou_": "moeda", "comeu_": "comer", "cozinhou_": "cozinhar", "pescou_": "pesca_pegou", "nivel_": "nivel", "presenteou_": "flor", "missao:": "nivel"}
 const AMBIENTES := ["vento", "chuva", "grilos", "lagoa"]
 const MUSICAS := ["musica_dia", "musica_noite"]
 var cfg: Dictionary = {}

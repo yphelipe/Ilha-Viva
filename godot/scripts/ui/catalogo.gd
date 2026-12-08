@@ -1,102 +1,65 @@
 extends CanvasLayer
-## Catalogo da estrada (placa): compra paga na hora, entrega na manha seguinte. Botoes aceitam mouse e toque nativo (emulacao de mouse por toque esta desligada).
+## Catalogo da estrada (placa): compra paga na hora, entrega na manha seguinte. Lista dinamica (`sim.catalogo()`): itens fixos + proximo degrau das melhorias.
 const Defs = preload("res://scripts/sim/defs.gd")
-const Art = preload("res://scripts/art.gd")
+const Estilo = preload("res://scripts/ui/estilo.gd")
 signal fechado
 var sim: Object
 var fonte: Font
 var status: Label
 var ouro: Label
 var botoes: Array = []
+var painel: NinePatchRect
+var entradas: Array = []
+const LARG: float = 300.0
 
 func abrir(s: Object, f: Font) -> void:
 	sim = s
 	fonte = f
 	layer = 20
+	Estilo.fundo(self, 0.45)
+	_monta("Entrega na manhã seguinte.")
+
+## (Re)constroi o painel: depois de uma compra a melhoria some da lista ate chegar.
+func _monta(msg: String) -> void:
+	if painel != null:
+		remove_child(painel)
+		painel.queue_free()
+	botoes.clear()
+	entradas = sim.catalogo()
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var fundo: ColorRect = ColorRect.new()
-	fundo.color = Color(0, 0, 0, 0.45)
-	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(fundo)
-	var larg: float = 232.0
-	var alt: float = 54.0 + 22.0 * Defs.CATALOGO.size() + 22.0
-	var np: NinePatchRect = NinePatchRect.new()
-	np.texture = Art.tex("ui/painel")
-	for lado in ["left", "right", "top", "bottom"]:
-		np.set("patch_margin_" + lado, 11)
-	np.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	np.size = Vector2(larg, alt)
-	np.position = ((vp - np.size) * 0.5).round()
-	add_child(np)
-	_rotulo(np, Vector2(14, 10), "Catálogo da estrada")
-	ouro = _rotulo(np, Vector2(larg - 80, 10), "")
+	var alt: float = 48.0 + 21.0 * entradas.size() + 26.0
+	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
+	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Catálogo da estrada")
+	ouro = Estilo.rotulo(painel, fonte, Vector2(LARG - 84, 10), "", Color(1, 0.86, 0.45))
 	var y: float = 26.0
-	for e in Defs.CATALOGO:
+	for e in entradas:
 		var id: String = String(e.id)
-		var b: Button = _botao(np, Vector2(12, y), Vector2(larg - 24, 20), "%s - %d" % [e.rotulo, e.preco])
-		b.pressed.connect(func() -> void: _comprar(id))
-		b.gui_input.connect(func(ev: InputEvent) -> void:
-			if ev is InputEventScreenTouch and ev.pressed and not ev.canceled:
-				b.accept_event()
-				_comprar(id))
+		var b: Button = Estilo.botao(painel, fonte, Vector2(12, y), Vector2(LARG - 24, 19), "%s - %d" % [e.rotulo, e.preco], func() -> void: _comprar(id))
+		b.name = "item_" + id
 		botoes.append(b)
-		y += 22.0
-	status = _rotulo(np, Vector2(14, y + 2), "Entrega na manhã seguinte.")
-	var fechar: Button = _botao(np, Vector2(larg - 76, alt - 24), Vector2(64, 18), "Fechar")
-	fechar.pressed.connect(fechar_menu)
-	fechar.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventScreenTouch and ev.pressed and not ev.canceled:
-			fechar.accept_event()
-			fechar_menu())
+		y += 21.0
+	status = Estilo.rotulo(painel, fonte, Vector2(14, y + 4), msg)
+	status.size = Vector2(LARG - 100, 20)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Estilo.botao(painel, fonte, Vector2(LARG - 56, alt - 24), Vector2(44, 16), "Fechar", fechar_menu, false).name = "fechar"
 	_atualiza()
-
-func _rotulo(pai: Control, p: Vector2, t: String) -> Label:
-	var l: Label = Label.new()
-	l.position = p
-	l.text = t
-	l.add_theme_font_override("font", fonte)
-	l.add_theme_font_size_override("font_size", 8)
-	l.add_theme_color_override("font_color", Color(0.98, 0.93, 0.78))
-	l.add_theme_color_override("font_outline_color", Color(0.18, 0.1, 0.06))
-	l.add_theme_constant_override("outline_size", 2)
-	pai.add_child(l)
-	return l
-
-func _botao(pai: Control, p: Vector2, sz: Vector2, t: String) -> Button:
-	var b: Button = Button.new()
-	b.position = p
-	b.size = sz
-	b.text = t
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.add_theme_font_override("font", fonte)
-	b.add_theme_font_size_override("font_size", 8)
-	b.add_theme_color_override("font_color", Color(0.98, 0.93, 0.78))
-	b.add_theme_color_override("font_hover_color", Color(1, 1, 0.9))
-	b.add_theme_color_override("font_disabled_color", Color(0.98, 0.93, 0.78, 0.45))
-	var cores := {"normal": Color(0.45, 0.30, 0.18), "hover": Color(0.56, 0.38, 0.22), "pressed": Color(0.66, 0.46, 0.26), "disabled": Color(0.27, 0.19, 0.13), "focus": Color(0.56, 0.38, 0.22)}
-	for estado in cores.keys():
-		var sb: StyleBoxFlat = StyleBoxFlat.new()
-		sb.bg_color = cores[estado]
-		sb.border_color = Color(0.17, 0.10, 0.06)
-		sb.set_border_width_all(1)
-		sb.content_margin_left = 6
-		sb.content_margin_right = 6
-		sb.content_margin_top = 2
-		sb.content_margin_bottom = 2
-		b.add_theme_stylebox_override(estado, sb)
-	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	pai.add_child(b)
-	return b
 
 func _comprar(id: String) -> void:
 	var r: Dictionary = sim.comprar(id)
-	status.text = "Comprado! Chega amanhã." if r.ok else {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo."}.get(String(r.motivo), "Não foi possível.")
+	if r.ok:
+		_monta("Comprado! Chega amanhã.")
+		return
+	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria."}.get(String(r.motivo), "Não foi possível.")
 	_atualiza()
 
 func _atualiza() -> void:
 	ouro.text = "%d moedas" % sim.gold
 	for i in range(botoes.size()):
-		botoes[i].disabled = sim.gold < int(Defs.CATALOGO[i].preco)
+		var e: Dictionary = entradas[i]
+		var trava: bool = e.has("melhoria") and String(e.pericia) != "" and sim.nivel(String(e.pericia)) < int(e.nivel)
+		botoes[i].disabled = sim.gold < int(e.preco) or trava
+		if trava:
+			botoes[i].text = "%s - %d (exige %s %d)" % [e.rotulo, e.preco, String(e.pericia), int(e.nivel)]
 
 func fechar_menu() -> void:
 	fechado.emit()

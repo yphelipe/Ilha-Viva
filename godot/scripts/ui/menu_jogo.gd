@@ -3,6 +3,7 @@ extends CanvasLayer
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
+const Progresso = preload("res://scripts/sim/progresso.gd")
 signal fechado
 signal volume_mudou(bus: String, valor: float)
 signal salvar_pedido
@@ -15,9 +16,9 @@ var mochila_pagina: int = 0
 const MOCHILA_POR_PAG: int = 5
 var corpo: Control
 var status: Label
-const ABAS := [["mochila", "Mochila"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
-const LARG: float = 300.0
-const ALT: float = 214.0
+const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
+const LARG: float = 350.0
+const ALT: float = 236.0
 const NOMES_PERICIA := {"agricultura": "Agricultura", "pesca": "Pesca", "coleta": "Coleta", "culinaria": "Culinária"}
 const NOMES_TIER := {"desconhecido": "Desconhecido", "conhecido": "Conhecido", "amigo": "Amigo", "proximo": "Próximo"}
 
@@ -54,6 +55,7 @@ func _ir(id: String) -> void:
 	status.text = ""
 	match id:
 		"mochila": _mochila()
+		"diario": _diario()
 		"pericias": _pericias()
 		"amigos": _amigos()
 		"opcoes": _opcoes()
@@ -101,6 +103,37 @@ func _comer(item: String) -> void:
 	var r: Dictionary = sim.comer(item)
 	_ir("mochila")
 	status.text = ("Energia +%d" % int(r.ganho)) if r.ok else {"energia_cheia": "Energia já está cheia.", "sem_item": "Você não tem mais isso.", "nao_comestivel": "Não dá para comer."}.get(String(r.motivo), "Não deu.")
+
+## Diario: missoes ativas com progresso, total cumprido e o estado das melhorias de ferramenta.
+func _diario() -> void:
+	var y: float = 0.0
+	var ativas: Array = sim.prog.ativas(sim)
+	var feitas: int = sim.prog.missoes_ok.size()
+	Estilo.rotulo(corpo, fonte, Vector2(0, y), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
+	y += 14.0
+	if ativas.is_empty():
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), "Sem objetivos no momento. Continue cuidando da fazenda.")
+		y += 14.0
+	for a in ativas:
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s   %d/%d" % [a.titulo, int(a.atual), int(a.meta)])
+		y += 11.0
+		var barra: ColorRect = ColorRect.new()
+		barra.position = Vector2(0, y)
+		barra.size = Vector2(corpo.size.x, 4)
+		barra.color = Color(0.17, 0.10, 0.06)
+		corpo.add_child(barra)
+		var cheia: ColorRect = ColorRect.new()
+		cheia.position = Vector2(1, y + 1)
+		cheia.size = Vector2((corpo.size.x - 2) * float(a.atual) / float(maxi(1, a.meta)), 2)
+		cheia.color = Color(0.85, 0.7, 0.25)
+		corpo.add_child(cheia)
+		y += 6.0
+		_dica(Vector2(0, y), String(a.texto))
+		y += 24.0
+	var mel: Array = []
+	for id in Defs.MELHORIAS.keys():
+		mel.append(String(Defs.MELHORIAS[id].niveis[sim.prog.nivel_mel(id)].nome))
+	_dica(Vector2(0, ALT - 56 - 24), "Equipamento: " + ", ".join(mel))
 
 func _pericias() -> void:
 	var y: float = 0.0

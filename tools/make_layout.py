@@ -141,7 +141,7 @@ interior = {"w": 16, "h": 12, "rows": _rows,
                         {"id": "caixa_pedra", "tipo": "caixa_pedra", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
             "cama": _bl(1, 4, 5, 5), "cama_pe": [3, 6],
             "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 9], "fogao": [[12, 5], [13, 5]]}
-spawn = [7, 12]
+spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
 print("layout", W, H, len(objects), "objetos")

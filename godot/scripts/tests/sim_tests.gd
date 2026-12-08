@@ -345,7 +345,7 @@ func _save_v2() -> void:
 	s.clima_forcado = "sol"; s.gold = 900
 	s.comprar("galinha"); s.alimentadas = 1; s.day = 60
 	var d: Dictionary = s.para_dict()
-	check(int(d.versao) == 3 and d.has("xp") and d.has("amizades") and d.has("alimentadas") and d.has("vagas") and d.entregas.galinha == 1, "save v2 inclui racao/vagas/entregas")
+	check(int(d.versao) == 4 and d.has("xp") and d.has("amizades") and d.has("alimentadas") and d.has("vagas") and d.entregas.galinha == 1, "save v2 inclui racao/vagas/entregas")
 	var t = FarmSim.new()
 	check(t.de_dict(JSON.parse_string(JSON.stringify(d))) == "" and t.entregas.galinha == 1 and t.alimentadas == 1 and t.clima == FarmSim.clima_do_dia(60), "roundtrip v2 + clima derivado do dia")
 	# migracao v1: sem campos novos

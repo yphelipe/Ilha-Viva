@@ -4,6 +4,7 @@ extends RefCounted
 const Defs = preload("res://scripts/sim/defs.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
+const Progresso = preload("res://scripts/sim/progresso.gd")
 
 var lay: Object
 var day: int = 1
@@ -36,6 +37,7 @@ var pintos: Array = []                     # idade (dias) de cada pintinho; vira
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
 var _pesca_seed: int = 0
 var vizinhos: RefCounted
+var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, marcos de historia
 var nome: String = "Fazendeira"
 var fazenda: String = "Minha Fazenda"
 var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
@@ -45,6 +47,13 @@ func _init(layout: Object = null) -> void:
 	pos = _centro(lay.spawn)
 	clima = clima_do_dia(day)
 	vizinhos = Moradores.new(lay)
+
+## Toda mudanca relevante passa por aqui: entra no log (feedback), conta nas estatisticas e avalia missoes (que tambem entram no log como "missao:<id>").
+func _ev(e: String) -> void:
+	log.append(e)
+	prog.contar(e)
+	for id in prog.avaliar(self):
+		log.append("missao:" + id)
 
 static func _centro(c: Vector2i) -> Vector2:
 	return Vector2(c.x * Defs.TILE + Defs.TILE * 0.5, c.y * Defs.TILE + Defs.TILE - 2)
@@ -148,13 +157,13 @@ func _gatilhos_de_passo() -> void:
 			loc = "casa"
 			pos = _centro(Vector2i(int(lay.interior.spawn[0]), int(lay.interior.spawn[1])))
 			facing = "cima"
-			log.append("entrou_casa")
+			_ev("entrou_casa")
 	else:
 		if lay.sala_saida(c):
 			loc = "fazenda"
 			pos = _centro(Vector2i(7, 9))
 			facing = "baixo"
-			log.append("saiu_casa")
+			_ev("saiu_casa")
 
 # ---------------------------------------------------------------- tempo
 func avancar_minutos(m: float) -> void:
@@ -190,16 +199,20 @@ func ganha_xp(p: String, q: int) -> bool:
 	var antes: int = nivel(p)
 	xp[p] = int(xp.get(p, 0)) + q
 	if nivel(p) > antes:
-		log.append("nivel_" + p)
+		_ev("nivel_" + p)
 		return true
 	return false
 
 ## Custo de energia da ferramenta: agricultura reduz 1 a cada 3 niveis (nunca abaixo de 1 se a base for >= 1).
+func capacidade_agua() -> int:
+	return prog.capacidade_regador()
+
 func custo_energia(tipo: String) -> int:
 	var base: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tipo in ["lavrar", "regar", "plantar"] else 0
 	if base <= 1:
 		return base
-	return maxi(1, base - nivel("agricultura") / 3)
+	var red: int = nivel("agricultura") / 3 + (prog.reducao_enxada() if tool_name() == "enxada" else 0)
+	return maxi(1, base - red)
 
 func hora_texto() -> String:
 	var t: int = int(minute) % (24 * 60)
@@ -289,7 +302,7 @@ func contexto() -> Dictionary:
 				return {"tipo": "lavrar", "rotulo": "Lavrar", "ok": true}
 		"regador":
 			if terr == "w":
-				return {"tipo": "encher", "rotulo": "Encher regador", "ok": water < Defs.CAN_CAPACITY}
+				return {"tipo": "encher", "rotulo": "Encher regador", "ok": water < capacidade_agua()}
 			if s.get("lavrado", false) and not s.get("molhado", false):
 				return {"tipo": "regar", "rotulo": "Regar", "ok": water > 0}
 			if s.get("lavrado", false) and s.get("molhado", false) and clima == "chuva":
@@ -333,7 +346,7 @@ func usar() -> Dictionary:
 			s.molhado = clima == "chuva"
 			soil[c] = s
 		"encher":
-			water = Defs.CAN_CAPACITY
+			water = capacidade_agua()
 		"regar":
 			s.molhado = true
 			soil[c] = s
@@ -377,7 +390,7 @@ func usar() -> Dictionary:
 		"dormir":
 			dormir(false)
 	energy -= custo
-	log.append(tipo)
+	_ev(tipo)
 	return {"ok": true, "tipo": tipo, "motivo": ""}
 
 ## Produtos disponíveis para remessa incluem os já guardados na caixa.
@@ -421,7 +434,7 @@ func configurar_remessa(plano: Dictionary) -> Dictionary:
 		if q > 0:
 			nova[k] = q
 	remessa = nova
-	log.append("remessa")
+	_ev("remessa")
 	return {"ok": true, "valor": valor}
 
 func flor_disponivel(id: String) -> bool:
@@ -431,10 +444,10 @@ func flor_disponivel(id: String) -> bool:
 
 # ---------------------------------------------------------------- pesca (sorteio determinista; o minigame de tempo vive na cena)
 func pesca_espera() -> float:
-	return 1.5 + float(_pesca_seed % 250) / 100.0
+	return maxf(0.8, 1.5 + float(_pesca_seed % 250) / 100.0 - 0.4 * float(prog.bonus_vara()))
 
 func pesca_janela() -> float:
-	return 0.7 + 0.08 * float(nivel("pesca"))
+	return 0.7 + 0.08 * float(nivel("pesca")) + 0.15 * float(prog.bonus_vara())
 
 func peixe_sorteado(seed: int) -> String:
 	var w: Array = Defs.PESCA_PESOS[estacao()].duplicate()
@@ -458,7 +471,7 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 	var peixe: String = peixe_sorteado(_pesca_seed)
 	inv[peixe] = int(inv.get(peixe, 0)) + 1
 	ganha_xp("pesca", 4)
-	log.append("pescou_" + peixe)
+	_ev("pescou_" + peixe)
 	return {"ok": true, "peixe": peixe}
 
 # ---------------------------------------------------------------- comer e cozinhar
@@ -478,7 +491,7 @@ func comer(item: String) -> Dictionary:
 	inv[item] = int(inv[item]) - 1
 	var antes: int = energy
 	energy = mini(Defs.ENERGY_MAX, energy + energia_do_item(item))
-	log.append("comeu_" + item)
+	_ev("comeu_" + item)
 	return {"ok": true, "ganho": energy - antes}
 
 func pode_cozinhar(id: String) -> bool:
@@ -505,12 +518,14 @@ func cozinhar(id: String) -> Dictionary:
 		inv[k] = int(inv[k]) - int(rec.ing[k])
 	inv[id] = int(inv.get(id, 0)) + 1
 	ganha_xp("culinaria", 5)
-	log.append("cozinhou_" + id)
+	_ev("cozinhou_" + id)
 	return {"ok": true}
 
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
-	return vizinhos.conversar(id, day, estacao(), clima)
+	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima)
+	_ev("conversou_" + id)
+	return r
 
 func presentear(id: String, item: String) -> Dictionary:
 	if int(inv.get(item, 0)) <= 0:
@@ -518,17 +533,36 @@ func presentear(id: String, item: String) -> Dictionary:
 	var r: Dictionary = vizinhos.presentear(id, item, day, estacao(), dia_da_estacao())
 	if r.ok:
 		inv[item] = int(inv[item]) - 1
-		log.append("presenteou_" + id)
+		_ev("presenteou_" + id)
 	return r
 
 ## Compra no catalogo: paga agora, entrega na manha seguinte. Nunca muda o estado quando falha.
+## Catalogo atual: itens fixos + o proximo degrau de cada melhoria (some enquanto a compra anterior nao chegou ou no degrau maximo).
+func catalogo() -> Array:
+	var out: Array = Defs.CATALOGO.duplicate()
+	for id in Defs.MELHORIAS.keys():
+		var deg: Dictionary = prog.proximo_degrau(id)
+		if deg.is_empty() or int(entregas.get("mel_" + id, 0)) > 0:
+			continue
+		out.append({"id": "mel_" + id, "rotulo": "%s (%s)" % [deg.nome, _efeito_melhoria(id, deg)], "preco": int(deg.preco), "qtd": 1, "melhoria": id, "pericia": String(deg.get("pericia", "")), "nivel": int(deg.get("nivel", 0))})
+	return out
+
+static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
+	match id:
+		"regador": return "cabe %d de água" % int(deg.cap)
+		"enxada": return "-%d de energia ao lavrar" % int(deg.reducao)
+		"vara": return "peixe morde mais rápido, janela maior"
+	return ""
+
 func comprar(id: String) -> Dictionary:
 	var item: Dictionary = {}
-	for e in Defs.CATALOGO:
+	for e in catalogo():
 		if String(e.id) == id:
 			item = e
 	if item.is_empty():
 		return {"ok": false, "motivo": "item_desconhecido"}
+	if item.has("melhoria") and String(item.pericia) != "" and nivel(String(item.pericia)) < int(item.nivel):
+		return {"ok": false, "motivo": "nivel_insuficiente"}
 	if gold < int(item.preco):
 		return {"ok": false, "motivo": "sem_moedas"}
 	if id == "galinha" and galinhas + pintos.size() + chocando.size() + int(entregas.get("galinha", 0)) >= vagas_galinheiro:
@@ -537,7 +571,7 @@ func comprar(id: String) -> Dictionary:
 		return {"ok": false, "motivo": "ampliacao_maxima"}
 	gold -= int(item.preco)
 	entregas[id] = int(entregas.get(id, 0)) + int(item.qtd)
-	log.append("comprou_" + id)
+	_ev("comprou_" + id)
 	return {"ok": true, "motivo": ""}
 
 func _motivo(tipo: String) -> String:
@@ -566,6 +600,7 @@ func dormir(tarde: bool) -> void:
 	for k in remessa.keys():
 		venda += int(remessa[k]) * int(Defs.ITENS.get(k, {}).get("venda", 0))
 	gold += venda
+	prog.somar("ouro_vendido", venda)
 	remessa.clear()
 	# humor do bando: todas alimentadas +1, fome -2
 	if galinhas > 0:
@@ -579,7 +614,7 @@ func dormir(tarde: bool) -> void:
 	for idade in pintos:
 		if int(idade) + 1 >= Defs.DIAS_PINTO:
 			galinhas += 1
-			log.append("pinto_cresceu")
+			_ev("pinto_cresceu")
 		else:
 			novos_pintos.append(int(idade) + 1)
 	pintos = novos_pintos
@@ -587,7 +622,7 @@ func dormir(tarde: bool) -> void:
 	for d in chocando:
 		if int(d) - 1 <= 0:
 			pintos.append(0)
-			log.append("pinto_nasceu")
+			_ev("pinto_nasceu")
 		else:
 			ainda.append(int(d) - 1)
 	chocando = ainda
@@ -595,7 +630,7 @@ func dormir(tarde: bool) -> void:
 	day += 1
 	minute = float(Defs.DAY_START_MIN)
 	energy = Defs.ENERGY_MAX / 2 if tarde else Defs.ENERGY_MAX
-	water = Defs.CAN_CAPACITY
+	water = capacidade_agua()
 	dormiu_tarde = tarde
 	clima = clima_forcado if clima_forcado != "" else clima_do_dia(day)
 	vizinhos.novo_dia(day)
@@ -609,26 +644,30 @@ func dormir(tarde: bool) -> void:
 				s2.idade = 0
 				perdas_estacao += 1
 				soil[c] = s2
-		log.append("virou_estacao")
+		_ev("virou_estacao")
 	if clima == "chuva":
 		for c in soil.keys():
 			if soil[c].lavrado:
 				soil[c].molhado = true
 	for k in entregas.keys():
 		var q: int = int(entregas[k])
+		if String(k).begins_with("mel_"):
+			var mid: String = String(k).substr(4)
+			prog.melhorias[mid] = mini(prog.nivel_mel(mid) + q, Defs.MELHORIAS[mid].niveis.size() - 1)
+			continue
 		match String(k):
 			"galinha": galinhas = mini(galinhas + q, vagas_galinheiro)
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
 	if not entregas.is_empty():
-		log.append("entrega")
+		_ev("entrega")
 	ultima_entrega = entregas.duplicate()
 	entregas.clear()
 	if loc == "casa" or tarde:
 		loc = "casa"
 		pos = _centro(Vector2i(int(lay.interior.cama_pe[0]), int(lay.interior.cama_pe[1])))
 		facing = "baixo"
-	log.append("dormiu_tarde" if tarde else "dormiu")
+	_ev("dormiu_tarde" if tarde else "dormiu")
 
 # ---------------------------------------------------------------- salvamento
 func para_dict() -> Dictionary:
@@ -641,7 +680,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda}
+			"pescas": pescas, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "progresso": prog.para_dict()}
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -650,11 +689,11 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, Defs.SAVE_VERSION]:
+	if not int(d.versao) in [1, 2, 3, Defs.SAVE_VERSION]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
-	if int(d.energia) < 0 or int(d.energia) > Defs.ENERGY_MAX or int(d.agua) < 0 or int(d.agua) > Defs.CAN_CAPACITY or int(d.ouro) < 0:
+	if int(d.energia) < 0 or int(d.energia) > Defs.ENERGY_MAX or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX or int(d.ouro) < 0:
 		return "recursos fora de faixa"
 	if int(d.ferramenta) < 0 or int(d.ferramenta) >= Defs.TOOLS.size():
 		return "ferramenta invalida"
@@ -705,6 +744,15 @@ static func validar(d: Variant) -> String:
 	for campo in ["nome", "fazenda"]:
 		if d.has(campo) and (not d[campo] is String or nome_valido(d[campo]) != d[campo]):
 			return "nome invalido: " + campo
+	var pg: String = Progresso.validar(d.get("progresso", {}))
+	if pg != "":
+		return pg
+	if d.has("progresso"):
+		var capmax: int = int(Defs.MELHORIAS.regador.niveis[int(d.progresso.get("melhorias", {}).get("regador", 0))].cap)
+		if int(d.agua) > capmax:
+			return "agua acima da capacidade do regador"
+	elif int(d.agua) > Defs.CAN_CAPACITY:
+		return "agua acima da capacidade do regador"
 	var amz: String = Moradores.validar(d.get("amizades", {}))
 	if amz != "":
 		return amz
@@ -756,6 +804,12 @@ func de_dict(d: Variant) -> String:
 		chocando.append(int(v))
 	for v in d.get("pintos", []):
 		pintos.append(int(v))
+	prog = Progresso.new()
+	if d.has("progresso"):
+		prog.de_dict(d.progresso)
+	elif int(d.dia) > 1:
+		prog.missoes_ok = Progresso.TUTORIAL.duplicate()
+		prog.historia_vista = ["intro"]
 	vizinhos = Moradores.new(lay)
 	if d.has("amizades"):
 		vizinhos.de_dict(d.amizades)

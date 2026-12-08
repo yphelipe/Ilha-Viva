@@ -13,6 +13,8 @@ const PescaView = preload("res://scripts/ui/pesca_view.gd")
 const AudioManager = preload("res://scripts/audio/audio_manager.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Criacao = preload("res://scripts/ui/criacao.gd")
+const Historia = preload("res://scripts/ui/historia.gd")
+const Progresso = preload("res://scripts/sim/progresso.gd")
 const CFG_PATH: String = "user://config.json"
 var sim: RefCounted
 var world: Node2D
@@ -33,6 +35,7 @@ var cfg: Dictionary = {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.
 var _log_visto: int = 0
 var audio: Node
 var _se_moveu: bool = false
+var _avisos_missao: int = 0
 
 func _ready() -> void:
 	fonte = _carregar_fonte()
@@ -257,7 +260,8 @@ func _abrir_criacao() -> void:
 		pausado = false
 		_sessao_pronta = true
 		touch.definir_ativo(true)
-		_salvar_sessao())
+		_salvar_sessao()
+		_contar_historia("intro"))
 
 func _abrir_tela(tela: CanvasLayer) -> void:
 	hud.rotulo_ctx.visible = false              # o rotulo de contexto nao fica flutuando sobre a tela aberta
@@ -271,6 +275,19 @@ func _abrir_tela(tela: CanvasLayer) -> void:
 		tela_aberta = false
 		touch.definir_ativo(true)
 		world.redesenhar())
+
+## Exibe uma cena de historia uma unica vez (marco salvo em progresso.historia_vista).
+func _contar_historia(marco: String) -> void:
+	if _modo_captura() or marco in sim.prog.historia_vista or not Progresso.HISTORIAS.has(marco):
+		return
+	var pags: Array = []
+	for p in Progresso.HISTORIAS[marco]:
+		pags.append({"quem": p.quem, "texto": String(p.texto).replace("{nome}", sim.nome).replace("{fazenda}", sim.fazenda)})
+	var h: CanvasLayer = Historia.new()
+	_abrir_tela(h)
+	h.abrir(fonte, pags)
+	sim.prog.historia_vista.append(marco)
+	h.fechado.connect(_salvar_sessao)
 
 func _abrir_catalogo() -> void:
 	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
@@ -352,6 +369,10 @@ func _eventos_do_log() -> void:
 		audio.evento(e)
 		if e.begins_with("nivel_"):
 			hud.aviso("Perícia subiu: %s" % e.substr(6), tela + Vector2(-30, -52))
+		elif e.begins_with("missao:"):
+			var m: Dictionary = Progresso.missao(e.substr(7))
+			hud.aviso("Objetivo cumprido: %s" % String(m.titulo), Vector2(150, 70 + 14 * _avisos_missao))
+			_avisos_missao = (_avisos_missao + 1) % 3
 		elif e == "pinto_nasceu":
 			hud.aviso("Um pintinho nasceu!", Vector2(190, 154))
 		elif e == "pinto_cresceu":

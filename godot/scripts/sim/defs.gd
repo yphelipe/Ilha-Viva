@@ -1,12 +1,13 @@
 extends RefCounted
 ## Constantes e definições do jogo (dados puros). Tile de 16 px (hipótese de piloto do contrato), mapa pequeno da fazenda.
 const TILE: int = 16
-const SAVE_VERSION: int = 3
+const SAVE_VERSION: int = 4
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)
 const ENERGY_MAX: int = 100
-const CAN_CAPACITY: int = 16
+const CAN_CAPACITY: int = 16                 # base; melhorias do regador aumentam (ver MELHORIAS)
+const AGUA_MAX: int = 36
 const TOOLS: Array[String] = ["enxada", "regador", "sementes", "mao"]
 const ENERGY_COST := {"enxada": 4, "regador": 2, "sementes": 1, "mao": 0}
 const DIRS := {"baixo": Vector2i(0, 1), "cima": Vector2i(0, -1), "esq": Vector2i(-1, 0), "dir": Vector2i(1, 0)}
@@ -60,3 +61,19 @@ const PESCA_PESOS := [[50, 20, 30], [40, 10, 50], [40, 40, 20], [30, 70, 0]]
 const FELICIDADE_MAX: int = 10
 const DIAS_CHOCAR: int = 4
 const DIAS_PINTO: int = 5
+
+## ---- melhorias de ferramentas (MM04): compradas no catalogo da estrada, valem na manha seguinte. Degrau 0 = ferramenta inicial.
+const MELHORIAS := {
+	"regador": {"nome": "Regador", "niveis": [
+		{"cap": 16, "nome": "Regador de lata"},
+		{"cap": 24, "nome": "Regador de cobre", "preco": 350},
+		{"cap": 36, "nome": "Regador de aço", "preco": 900, "pericia": "agricultura", "nivel": 3}]},
+	"enxada": {"nome": "Enxada", "niveis": [
+		{"reducao": 0, "nome": "Enxada de madeira"},
+		{"reducao": 1, "nome": "Enxada reforçada", "preco": 400},
+		{"reducao": 2, "nome": "Enxada de aço", "preco": 1000, "pericia": "agricultura", "nivel": 4}]},
+	"vara": {"nome": "Vara de pescar", "niveis": [
+		{"bonus": 0, "nome": "Vara simples"},
+		{"bonus": 1, "nome": "Vara de bambu", "preco": 300},
+		{"bonus": 2, "nome": "Vara de fibra", "preco": 800, "pericia": "pesca", "nivel": 3}]},
+}

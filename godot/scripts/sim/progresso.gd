@@ -1,0 +1,192 @@
+extends RefCounted
+## Progresso do jogador: estatisticas de eventos, missoes (historia inicial + metas), melhorias de ferramentas e marcos de historia vistos.
+## Tudo e dado + regra pura (sem UI): a FarmSim chama `contar`/`avaliar` a cada evento e salva `para_dict`.
+const Defs = preload("res://scripts/sim/defs.gd")
+
+## Grupos de eventos "prefixo_<id>" contados tambem pelo prefixo (cozinhou_omelete -> cozinhou).
+const PREFIXOS := ["pescou", "cozinhou", "comprou", "comeu", "conversou", "presenteou", "adubou"]
+
+## Cadeia de historia (tutorial jogavel) + metas de longo prazo. chave: s:<evento> | nivel:<pericia> | galinhas | mel:<melhoria> | amizade:<id> | dia | ouro_vendido
+## requer: missoes que precisam estar cumpridas antes de aparecer. rec: {ouro, itens}.
+const MISSOES := [
+	{"id": "chegada", "titulo": "Conhecer a casa", "texto": "Entre em casa pela porta e dê uma olhada no seu novo lar.", "chave": "s:entrou_casa", "min": 1, "rec": {"ouro": 20}, "requer": []},
+	{"id": "lavrar", "titulo": "Preparar a terra", "texto": "Com a enxada, lavre 3 canteiros de terra no campo.", "chave": "s:lavrar", "min": 3, "rec": {"ouro": 10}, "requer": ["chegada"]},
+	{"id": "plantar", "titulo": "Semear", "texto": "Escolha as sementes e plante 3 canteiros lavrados.", "chave": "s:plantar", "min": 3, "rec": {"ouro": 10}, "requer": ["lavrar"]},
+	{"id": "regar", "titulo": "Regar", "texto": "Encha o regador na lagoa e regue 3 canteiros. Planta seca não cresce.", "chave": "s:regar", "min": 3, "rec": {"ouro": 10}, "requer": ["plantar"]},
+	{"id": "galinheiro", "titulo": "Bom dia, galinhas", "texto": "Pela manhã, pegue os ovos do galinheiro. Elas só botam se forem alimentadas.", "chave": "s:ovos", "min": 1, "rec": {"itens": {"racao": 4}}, "requer": ["regar"]},
+	{"id": "colheita", "titulo": "Primeira colheita", "texto": "Regue todos os dias; o nabo leva 4 dias. Colha 3 nabos.", "chave": "s:colher", "min": 3, "rec": {"ouro": 30}, "requer": ["regar"]},
+	{"id": "vender", "titulo": "Vender na caixa", "texto": "Abra a caixa de remessa, escolha o que vender e vá dormir: o pagamento chega de manhã.", "chave": "ouro_vendido", "min": 1, "rec": {"ouro": 40}, "requer": ["colheita"]},
+	{"id": "vizinho", "titulo": "Conhecer o vizinho", "texto": "Teo mora na estrada. Procure por ele durante o dia e converse.", "chave": "s:conversou", "min": 1, "rec": {"itens": {"flor": 2}}, "requer": ["vender"]},
+	{"id": "cozinhar", "titulo": "Primeira refeição", "texto": "No fogão da casa, cozinhe um prato com o que colheu.", "chave": "s:cozinhou", "min": 1, "rec": {"ouro": 30}, "requer": ["vender"]},
+	{"id": "pescar", "titulo": "Pescaria", "texto": "Equipe a mão, vá até a lagoa e fisgue um peixe.", "chave": "s:pescou", "min": 1, "rec": {"ouro": 30}, "requer": ["vender"]},
+	# metas de longo prazo
+	{"id": "bando", "titulo": "Um bando maior", "texto": "Tenha 4 galinhas (compre ou deixe chocar).", "chave": "galinhas", "min": 4, "rec": {"ouro": 100}, "requer": ["vender"]},
+	{"id": "regador", "titulo": "Regador melhor", "texto": "Compre uma melhoria de regador no catálogo da estrada.", "chave": "mel:regador", "min": 1, "rec": {"ouro": 50}, "requer": ["vender"]},
+	{"id": "maos", "titulo": "Mãos calejadas", "texto": "Chegue ao nível 3 de agricultura.", "chave": "nivel:agricultura", "min": 3, "rec": {"ouro": 120}, "requer": ["colheita"]},
+	{"id": "amigo_teo", "titulo": "Amigo de verdade", "texto": "Alcance 300 pontos de amizade com Teo (conversas e presentes).", "chave": "amizade:teo", "min": 300, "rec": {"itens": {"ensopado": 2}}, "requer": ["vizinho"]},
+	{"id": "chef", "titulo": "Cozinha de casa", "texto": "Cozinhe 8 pratos.", "chave": "s:cozinhou", "min": 8, "rec": {"ouro": 150}, "requer": ["cozinhar"]},
+	{"id": "pescador", "titulo": "Pescador paciente", "texto": "Pesque 10 peixes.", "chave": "s:pescou", "min": 10, "rec": {"ouro": 150}, "requer": ["pescar"]},
+	{"id": "celeiro", "titulo": "Celeiro cheio", "texto": "Colha 40 culturas ao todo.", "chave": "s:colher", "min": 40, "rec": {"ouro": 200}, "requer": ["colheita"]},
+	{"id": "ano_um", "titulo": "Um ano na fazenda", "texto": "Passe pelas quatro estações e chegue ao primeiro dia do segundo ano.", "chave": "dia", "min": 113, "rec": {"ouro": 500}, "requer": ["vender"]},
+]
+## Cenas de historia (marco -> paginas). O texto usa {nome} (nome da fazendeira) e {fazenda}.
+const HISTORIAS := {
+	"intro": [
+		{"quem": "Carta do tio Almir", "texto": "Para {nome}: a chave da casa vai junto. Esta terra me deu tudo o que tive, e agora ela é sua."},
+		{"quem": "Carta do tio Almir", "texto": "A terra devolve o que se dá a ela, com paciência. Cuide do solo, dos bichos e da água, e a {fazenda} vai se firmar."},
+		{"quem": "Carta do tio Almir", "texto": "Conheça os vizinhos: Teo, da estrada, sabe tudo por aqui. E não se esqueça de comer, o trabalho pesa."},
+		{"quem": "Dica", "texto": "O botão de menu (canto superior) abre o Diário com os objetivos. Comece entrando em casa pela porta."},
+	],
+}
+const ATIVAS_MAX: int = 3
+## Saves anteriores ao sistema de missoes (dia > 1) nao refazem o tutorial: a cadeia inicial entra como cumprida, sem recompensa.
+const TUTORIAL := ["chegada", "lavrar", "plantar", "regar", "galinheiro", "colheita", "vender", "vizinho", "cozinhar", "pescar"]
+
+var stats: Dictionary = {}
+var missoes_ok: Array = []
+var melhorias: Dictionary = {"regador": 0, "enxada": 0, "vara": 0}
+var historia_vista: Array = []            # marcos de historia ja exibidos ("intro", "teo_1"...)
+
+static func missao(id: String) -> Dictionary:
+	for m in MISSOES:
+		if String(m.id) == id:
+			return m
+	return {}
+
+func contar(evento: String) -> void:
+	stats[evento] = int(stats.get(evento, 0)) + 1
+	for p in PREFIXOS:
+		if evento.begins_with(p + "_"):
+			stats[p] = int(stats.get(p, 0)) + 1
+			return
+
+func somar(chave: String, n: int) -> void:
+	stats[chave] = int(stats.get(chave, 0)) + n
+
+func valor(sim: Object, chave: String) -> int:
+	var p: PackedStringArray = chave.split(":")
+	match p[0]:
+		"s": return int(stats.get(p[1], 0))
+		"nivel": return sim.nivel(p[1])
+		"galinhas": return sim.galinhas
+		"mel": return int(melhorias.get(p[1], 0))
+		"amizade": return int(sim.vizinhos.amizades[p[1]].pontos) if sim.vizinhos.amizades.has(p[1]) else 0
+		"dia": return sim.day
+		"ouro_vendido": return int(stats.get("ouro_vendido", 0))
+	return 0
+
+func cumprida(id: String) -> bool:
+	return id in missoes_ok
+
+func disponivel(m: Dictionary) -> bool:
+	if cumprida(String(m.id)):
+		return false
+	for r in m.requer:
+		if not cumprida(String(r)):
+			return false
+	return true
+
+## Missoes visiveis agora (no maximo ATIVAS_MAX): [{id, titulo, texto, atual, meta}]
+func ativas(sim: Object) -> Array:
+	var out: Array = []
+	for m in MISSOES:
+		if disponivel(m):
+			out.append({"id": m.id, "titulo": m.titulo, "texto": m.texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
+			if out.size() >= ATIVAS_MAX:
+				break
+	return out
+
+## Cumpre as missoes cujas condicoes estao satisfeitas e entrega a recompensa UMA vez. Devolve os ids novos (em cascata: uma pode liberar a proxima).
+func avaliar(sim: Object) -> Array:
+	var novas: Array = []
+	var mudou: bool = true
+	while mudou:
+		mudou = false
+		for m in MISSOES:
+			if disponivel(m) and valor(sim, String(m.chave)) >= int(m.min):
+				missoes_ok.append(String(m.id))
+				_recompensa(sim, m.rec)
+				novas.append(String(m.id))
+				mudou = true
+	return novas
+
+func _recompensa(sim: Object, rec: Dictionary) -> void:
+	sim.gold += int(rec.get("ouro", 0))
+	var it: Dictionary = rec.get("itens", {})
+	for k in it.keys():
+		sim.inv[k] = int(sim.inv.get(k, 0)) + int(it[k])
+
+# ---------------------------------------------------------------- melhorias
+func nivel_mel(id: String) -> int:
+	return int(melhorias.get(id, 0))
+
+## Proximo degrau de uma melhoria ({} se no maximo): {nome, preco, ...requisitos}
+func proximo_degrau(id: String) -> Dictionary:
+	var niveis: Array = Defs.MELHORIAS[id].niveis
+	var n: int = nivel_mel(id)
+	return niveis[n + 1] if n + 1 < niveis.size() else {}
+
+func capacidade_regador() -> int:
+	return int(Defs.MELHORIAS.regador.niveis[nivel_mel("regador")].cap)
+
+func reducao_enxada() -> int:
+	return int(Defs.MELHORIAS.enxada.niveis[nivel_mel("enxada")].reducao)
+
+func bonus_vara() -> int:
+	return int(Defs.MELHORIAS.vara.niveis[nivel_mel("vara")].bonus)
+
+# ---------------------------------------------------------------- save
+func para_dict() -> Dictionary:
+	return {"stats": stats.duplicate(), "missoes": missoes_ok.duplicate(), "melhorias": melhorias.duplicate(), "historia": historia_vista.duplicate()}
+
+static func validar(d: Variant) -> String:
+	if not d is Dictionary:
+		return "progresso invalido"
+	var st: Variant = d.get("stats", {})
+	if not st is Dictionary:
+		return "stats invalidas"
+	for k in st.keys():
+		var v: Variant = st[k]
+		if not k is String or not (v is int or v is float) or float(v) < 0.0 or float(v) > 1.0e9 or float(v) != floorf(float(v)):
+			return "stat invalida: " + str(k)
+	var mo: Variant = d.get("missoes", [])
+	if not mo is Array:
+		return "missoes invalidas"
+	var vistos: Dictionary = {}
+	for id in mo:
+		if not id is String or missao(id).is_empty() or vistos.has(id):
+			return "missao desconhecida ou repetida: " + str(id)
+		vistos[id] = true
+	for id in mo:                    # uma missao cumprida exige os requisitos cumpridos (save adulterado nao pula a cadeia)
+		for r in missao(id).requer:
+			if not vistos.has(r):
+				return "missao fora de ordem: " + str(id)
+	var me: Variant = d.get("melhorias", {})
+	if not me is Dictionary:
+		return "melhorias invalidas"
+	for k in me.keys():
+		if not Defs.MELHORIAS.has(k) or not (me[k] is int or me[k] is float):
+			return "melhoria desconhecida: " + str(k)
+		if float(me[k]) < 0.0 or float(me[k]) >= float(Defs.MELHORIAS[k].niveis.size()) or float(me[k]) != floorf(float(me[k])):
+			return "nivel de melhoria fora de faixa: " + str(k)
+	var hv: Variant = d.get("historia", [])
+	if not hv is Array:
+		return "historia invalida"
+	for h in hv:
+		if not h is String or h.length() > 32:
+			return "marco de historia invalido"
+	return ""
+
+func de_dict(d: Dictionary) -> void:
+	stats = {}
+	for k in d.get("stats", {}).keys():
+		stats[String(k)] = int(d.stats[k])
+	missoes_ok = []
+	for id in d.get("missoes", []):
+		missoes_ok.append(String(id))
+	melhorias = {"regador": 0, "enxada": 0, "vara": 0}
+	for k in d.get("melhorias", {}).keys():
+		melhorias[String(k)] = int(d.melhorias[k])
+	historia_vista = []
+	for h in d.get("historia", []):
+		historia_vista.append(String(h))

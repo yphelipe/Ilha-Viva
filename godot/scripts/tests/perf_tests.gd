@@ -33,6 +33,8 @@ func rodar() -> void:
 	create_timer(150.0).timeout.connect(func() -> void:
 		push_error("FALHA: perf_tests excedeu 150 s")
 		quit(2))
+	for suf in ["", ".tmp"]:                           # resto de execucao interrompida faria o jogo abrir o titulo em vez da criacao
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://perf_save.json" + suf))
 	var t_boot: int = Time.get_ticks_msec()
 	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	main.save_path = "user://perf_save.json"
@@ -43,6 +45,17 @@ func rodar() -> void:
 		if c.has_method("confirmar"):
 			c.confirmar()
 	await process_frame
+	var intro: Node = null
+	for c in main.get_children():                      # a introducao (carta do tio) abre apos a criacao e pausa o jogo
+		if c.has_method("avancar"):
+			intro = c
+	check(intro != null and main.pausado and "intro" in main.sim.prog.historia_vista, "apos a criacao abre a introducao jogavel, pausada e marcada como vista")
+	var paginas: int = 0
+	while intro != null and is_instance_valid(intro) and not intro.is_queued_for_deletion() and paginas < 10:
+		intro.avancar()
+		paginas += 1
+	await process_frame
+	check(paginas == 4, "introducao tem 4 paginas e fecha na ultima (%d)" % paginas)
 	check(main._sessao_pronta and not main.pausado, "apos a criacao o jogo esta em andamento")
 	var boot_ms: float = float(Time.get_ticks_msec() - t_boot)
 	main.sim.clima_forcado = "sol"

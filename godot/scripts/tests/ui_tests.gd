@@ -43,6 +43,7 @@ func rodar() -> void:
 	await _pesca()
 	await _touch()
 	await _criacao()
+	await _diario_historia_catalogo()
 	print("UI_CHECKS=%d" % checks)
 	if falhas > 0:
 		print("UI_FALHAS=%d" % falhas)
@@ -94,7 +95,7 @@ func _menu() -> void:
 	check(tx.contains("Nabo x2") and tx.contains("Truta x1") and tx.contains("Semente de nabo x3"), "mochila lista os itens com quantidade")
 	check(_achar(m, "comer_semente_nabo") == null, "semente nao tem botao de comer")
 	var painel: Control = m.corpo.get_parent()
-	for aba_id in ["mochila", "pericias", "amigos", "opcoes"]:
+	for aba_id in ["mochila", "diario", "pericias", "amigos", "opcoes"]:
 		m._ir(aba_id)
 		await process_frame
 		_layout_ok(m, painel, "menu/" + aba_id)
@@ -300,3 +301,89 @@ func _criacao() -> void:
 	check(c.campo_nome.max_length == 14, "campo limita o tamanho digitado")
 	await process_frame
 	check(not is_instance_valid(c) or c.is_queued_for_deletion(), "tela liberada")
+
+func _diario_historia_catalogo() -> void:
+	# ---- Diario: objetivos ativos com progresso, total e equipamento
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"
+	var m: CanvasLayer = MenuJogo.new()
+	root.add_child(m)
+	m.abrir(s, fonte, {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8})
+	await process_frame
+	_clica(_achar(m, "aba_diario"))
+	await process_frame
+	var tx: String = _textos(m)
+	check(tx.contains("0 / 18 cumpridos") and tx.contains("Conhecer a casa   0/1") and tx.contains("Regador de lata"), "diario: total, objetivo inicial e equipamento (%s)" % tx.substr(0, 80))
+	_layout_ok(m, m.corpo.get_parent(), "menu/diario_inicio")
+	s.prog.missoes_ok = ["chegada", "lavrar", "plantar", "regar"]
+	s.prog.stats = {"lavrar": 3, "colher": 1}
+	m._ir("diario")
+	await process_frame
+	tx = _textos(m)
+	check(tx.contains("4 / 18") and tx.contains("Bom dia, galinhas   0/1") and tx.contains("Primeira colheita   1/3"), "diario reflete progresso (cumpridas, 1/3 colhidos)")
+	check(not tx.contains("Conhecer a casa"), "missao cumprida some da lista")
+	_layout_ok(m, m.corpo.get_parent(), "menu/diario_meio")
+	s.prog.missoes_ok = Progresso_tutorial()
+	m._ir("diario")
+	await process_frame
+	_layout_ok(m, m.corpo.get_parent(), "menu/diario_tres_ativas")
+	var barras: int = 0
+	for c in m.corpo.get_children():
+		if c is ColorRect:
+			barras += 1
+	check(barras <= 2 * 3, "no maximo 3 objetivos (2 barras cada), vi %d" % barras)
+	m.queue_free()
+	# ---- Historia: paginas, contador, ultima fecha
+	var h: CanvasLayer = preload("res://scripts/ui/historia.gd").new()
+	root.add_child(h)
+	h.abrir(fonte, [{"quem": "A", "texto": "um"}, {"quem": "B", "texto": "dois"}, {"quem": "C", "texto": "tres"}])
+	await process_frame
+	var fechou: Array = [false]
+	h.fechado.connect(func() -> void: fechou[0] = true)
+	check(_textos(h).contains("1 / 3") and _textos(h).contains("um"), "historia comeca na pagina 1")
+	_layout_ok(h, _painel_de(h), "historia")
+	var bt: Button = _achar(h, "continuar") as Button
+	check(bt.text == "Continuar", "botao Continuar nas paginas intermediarias")
+	_clica(bt)
+	await process_frame
+	check(_textos(h).contains("2 / 3") and _textos(h).contains("dois") and not fechou[0], "avanca para a pagina 2 sem fechar")
+	_clica(bt)
+	await process_frame
+	check(bt.text == "Começar" and _textos(h).contains("tres") and not fechou[0], "ultima pagina muda o rotulo")
+	_clica(bt)
+	check(fechou[0], "clicar na ultima pagina fecha")
+	# ---- Catalogo dinamico: melhorias, compra pelo botao, trava por nivel, rebuild
+	var k = FarmSim.new()
+	k.clima_forcado = "sol"
+	k.gold = 500
+	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
+	root.add_child(cat)
+	cat.abrir(k, fonte)
+	await process_frame
+	_layout_ok(cat, cat.painel, "catalogo")
+	check(_achar(cat, "item_mel_regador") != null and _achar(cat, "item_mel_enxada") != null and _achar(cat, "item_mel_vara") != null, "catalogo mostra as 3 melhorias")
+	check((_achar(cat, "item_mel_enxada") as Button).disabled == (500 < 400) and not (_achar(cat, "item_mel_regador") as Button).disabled, "botao habilita conforme as moedas")
+	_clica(_achar(cat, "item_mel_regador"))
+	await process_frame
+	check(k.gold == 150 and int(k.entregas.mel_regador) == 1, "comprar pelo botao cobra e agenda a entrega")
+	check(_achar(cat, "item_mel_regador") == null and _textos(cat).contains("Comprado"), "apos comprar a melhoria some e a tela confirma")
+	_layout_ok(cat, cat.painel, "catalogo_apos_compra")
+	check((_achar(cat, "item_mel_enxada") as Button).disabled, "150 moedas: enxada (400) desabilitada")
+	cat.queue_free()
+	# degrau com exigencia de nivel: botao desabilitado e texto explica
+	var k2 = FarmSim.new()
+	k2.gold = 5000
+	k2.prog.melhorias.regador = 1
+	var cat2: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
+	root.add_child(cat2)
+	cat2.abrir(k2, fonte)
+	await process_frame
+	var trava: Button = _achar(cat2, "item_mel_regador") as Button
+	check(trava != null and trava.disabled and trava.text.contains("exige agricultura 3"), "regador de aco: desabilitado e mostra a exigencia")
+	_layout_ok(cat2, cat2.painel, "catalogo_trava")
+	cat2._comprar("mel_regador")
+	check(k2.gold == 5000 and k2.entregas.is_empty() and _textos(cat2).contains("Falta nível"), "forcar a compra: recusa, nao cobra e explica")
+	cat2.queue_free()
+
+func Progresso_tutorial() -> Array:
+	return preload("res://scripts/sim/progresso.gd").TUTORIAL.duplicate()
