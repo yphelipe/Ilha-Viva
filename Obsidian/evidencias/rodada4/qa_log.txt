@@ -1,0 +1,157 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+FOTO 01_inicio (1170, 540)
+FOTO 00_mapa_geral (1170, 540)
+PASS anda ate (10, 11) para enxada
+PASS enxada em (10, 12) (ctx lavrar)
+PASS anda ate (10, 14) para enxada
+PASS enxada em (10, 13) (ctx lavrar)
+PASS anda ate (11, 11) para enxada
+PASS enxada em (11, 12) (ctx lavrar)
+PASS anda ate (11, 14) para enxada
+PASS enxada em (11, 13) (ctx lavrar)
+PASS anda ate (12, 11) para enxada
+PASS enxada em (12, 12) (ctx lavrar)
+PASS anda ate (12, 14) para enxada
+PASS enxada em (12, 13) (ctx lavrar)
+PASS anda ate (10, 11) para sementes
+PASS sementes em (10, 12) (ctx plantar)
+PASS anda ate (10, 14) para sementes
+PASS sementes em (10, 13) (ctx plantar)
+PASS anda ate (11, 11) para sementes
+PASS sementes em (11, 12) (ctx plantar)
+PASS anda ate (11, 14) para sementes
+PASS sementes em (11, 13) (ctx plantar)
+PASS anda ate (12, 11) para sementes
+PASS sementes em (12, 12) (ctx plantar)
+PASS anda ate (12, 14) para sementes
+PASS sementes em (12, 13) (ctx plantar)
+PASS anda ate (10, 11) para regador
+PASS regador em (10, 12) (ctx regar)
+PASS anda ate (10, 14) para regador
+PASS regador em (10, 13) (ctx regar)
+PASS anda ate (11, 11) para regador
+PASS regador em (11, 12) (ctx regar)
+PASS anda ate (11, 14) para regador
+PASS regador em (11, 13) (ctx regar)
+PASS anda ate (12, 11) para regador
+PASS regador em (12, 12) (ctx regar)
+PASS anda ate (12, 14) para regador
+PASS regador em (12, 13) (ctx regar)
+PASS lavrou 6/6 celulas
+PASS caminhada real: 788 quadros, 1033 px
+FOTO 02_campo (1170, 540)
+PASS entra na casa pela porta
+FOTO 05_interior (1170, 540)
+PASS chega ao pe da cama
+PASS dormiu: dia 2 (Primavera 2)
+PASS sai pela porta
+PASS cultura (10, 12) cresceu 1 dia
+PASS cultura (10, 13) cresceu 1 dia
+PASS cultura (11, 12) cresceu 1 dia
+PASS cultura (11, 13) cresceu 1 dia
+PASS cultura (12, 12) cresceu 1 dia
+PASS cultura (12, 13) cresceu 1 dia
+PASS anda ate a porta do galinheiro
+FOTO 04_galinheiro (1170, 540)
+PASS pegou 2 ovos (ctx ovos)
+PASS deu racao as 2 galinhas
+PASS anda pela porteira e pela estrada ate a placa
+PASS trajeto longo percorrido: 527 px
+PASS de frente para a placa: catalogo
+PASS menu do catalogo abriu e pausou o jogo
+FOTO 20_catalogo (1170, 540)
+PASS catalogo com 4 itens
+PASS toque comprou racao: -24 moedas, entrega pendente
+FOTO 21_catalogo_compra (1170, 540)
+PASS fechar devolve o jogo
+PASS volta para casa andando
+PASS pe da cama
+PASS dia 3: racao entregue (inv 10)
+PASS sai de casa
+--- MM03
+PASS Teo ainda nao esta no mapa antes de a rotina comecar
+PASS Teo apareceu e chegou ao ponto da manha ((30, 17))
+PASS chegada continua: maior passo 1.00 px/quadro, 319 quadros andando
+FOTO 30_teo_chega (1170, 540)
+PASS ha celula livre ao lado do Teo
+PASS anda ate o Teo
+PASS de frente para o Teo: ofereceu Conversar (Conversar com Teo)
+PASS dialogo abriu e pausou o jogo
+FOTO 31_dialogo_teo (1170, 540)
+PASS primeira conversa rendeu +20
+FOTO 32_dialogo_presentes_vazio (1170, 540)
+PASS fechar o dialogo devolve o jogo
+PASS ha flor alcancavel (flor200_5)
+PASS anda ate a flor
+FOTO 33_flor_antes (1170, 540)
+PASS colheu a flor (ctx colher_flor)
+PASS a flor colhida sumiu da cena
+FOTO 34_flor_depois (1170, 540)
+PASS ha margem de lagoa alcancavel
+PASS anda ate a margem da lagoa
+PASS de frente para a agua com a mao: pescar
+PASS mini-jogo de pesca abriu e custou energia
+FOTO 35_pesca_espera (1170, 540)
+PASS o peixe mordeu depois da espera
+FOTO 36_pesca_mordida (1170, 540)
+PASS fisgou: +1 peixe no inventario
+FOTO 37_pesca_resultado (1170, 540)
+PASS mini-jogo terminou e rendeu xp de pesca (4)
+PASS sai do corredor da lagoa para a estrada (nao bloquear o Teo)
+PASS Teo chegou a margem pelo caminho (porteira) e parou
+PASS Teo continua no mapa durante o dia ((20, 19))
+PASS anda ate o Teo com o peixe
+PASS dialogo de novo
+FOTO 38_presentear (1170, 540)
+PASS presenteou truta: +80 amizade (reacao adora)
+FOTO 39_presente_reacao (1170, 540)
+PASS entra em casa para cozinhar
+PASS anda ate o fogao
+PASS de frente para o fogao: cozinhar
+PASS tela de cozinha abriu
+FOTO 40_cozinha (1170, 540)
+PASS cozinhou omelete com os ovos do galinheiro
+FOTO 41_cozinha_pronto (1170, 540)
+PASS toque no botao de menu abriu o menu e pausou
+FOTO 42_menu_mochila (1170, 540)
+PASS botao comer omelete disponivel
+PASS comer pelo menu recupera energia (45)
+FOTO 43_menu_comeu (1170, 540)
+FOTO 44_menu_pericias (1170, 540)
+FOTO 45_menu_amigos (1170, 540)
+FOTO 46_menu_opcoes (1170, 540)
+PASS fechar o menu devolve o jogo
+PASS salvou o estado MM03
+PASS recarregou amizade e perícias
+PASS sai de casa de novo
+FOTO 03_colheita (1170, 540)
+FOTO 10_primavera_sol (1170, 540)
+FOTO 11_primavera_chuva (1170, 540)
+FOTO 12_verao (1170, 540)
+FOTO 13_outono (1170, 540)
+FOTO 14_inverno_neve (1170, 540)
+FOTO 15_inverno_sol (1170, 540)
+FOTO anim_hoe_baixo (1170, 540)
+FOTO anim_hoe_cima (1170, 540)
+FOTO anim_hoe_dir (1170, 540)
+FOTO anim_hoe_esq (1170, 540)
+FOTO anim_water_baixo (1170, 540)
+FOTO anim_water_cima (1170, 540)
+FOTO anim_water_dir (1170, 540)
+FOTO anim_water_esq (1170, 540)
+FOTO anim_harvest_baixo (1170, 540)
+FOTO anim_harvest_cima (1170, 540)
+FOTO anim_harvest_dir (1170, 540)
+FOTO anim_harvest_esq (1170, 540)
+PASS salvou
+PASS recarregou
+PASS estado identico apos recarregar
+ARTE_FALTANDO 0 []
+PASS nenhuma arte faltando
+QA_FIM falhas=0
+double free or corruption (!prev)
+Aborted
