@@ -53,9 +53,10 @@ func rodar() -> void:
 	check(s.salvar(path), "salva estoque doméstico")
 	var l = FarmSim.new()
 	check(l.carregar(path) == "" and l.para_dict() == s.para_dict(), "reabre mochila, remessa e despensa integralmente")
-	check(int(l.para_dict().versao) == Defs.SAVE_VERSION, "schema atual")
+	check(int(l.para_dict().versao) == Defs.SAVE_VERSION_PLANTAS, "schema atual (mapa com planta revisada = v10)")
 	var v4: Dictionary = s.para_dict()
 	v4.versao = 4
+	v4.erase("revisoes_salas")
 	v4.erase("despensa")
 	v4.erase("manejo_solo")
 	var migra = FarmSim.new()

@@ -20,11 +20,11 @@ func rodar() -> void:
 	s.clima="chuva"
 	s.minute=360.0
 	s.loc="teo"
-	s.pos=FarmSim._centro(Vector2i(4,7))
+	s.pos=FarmSim._centro(Vector2i(4,5))      # MM15-A: planta continua 7x7 (origem 58,5)
 	s.tick_mundo(0.1)
 	var r: Dictionary=s.vizinhos.residente("teo")
 	check(not r.is_empty() and r.id=="teo" and not s.vizinhos.presente("teo"),"Teo em casa quando chove, sem duplicata externa")
-	check(r.cell==Vector2i(8,4) and s.bloqueada(r.cell),"presenca em piso livre, celula bloqueia jogador")
+	check(r.cell==Vector2i(2,2) and s.bloqueada(r.cell),"presenca em piso livre, celula bloqueia jogador")
 	check(not s.lay.sala_bloqueada(r.cell,"teo"),"sem colisor fantasma em movel")
 	var antes: Vector2=r.pos
 	s.minute=600.0
@@ -37,8 +37,8 @@ func rodar() -> void:
 		mov=mov or bool(r.andando)
 		check(not s.lay.sala_bloqueada(r.cell,"teo") and r.cell not in s._celulas_do_pe(),"caminhada sem atravessar moveis/jogador")
 		antes=r.pos
-	check(mov and maior<=3.41 and r.cell==Vector2i(7,5),"caminha em casa ate mesa (sem salto, %.2f px)" % maior)
-	s.pos=FarmSim._centro(Vector2i(7,6))
+	check(mov and maior<=3.41 and r.cell==Vector2i(3,3),"caminha em casa ate o centro da planta (sem salto, %.2f px)" % maior)
+	s.pos=FarmSim._centro(Vector2i(3,4))
 	s.facing="cima"
 	check(s.contexto().tipo=="conversar" and s.contexto().morador=="teo","conversa com NPC real em casa")
 	s.pedido={"item":"ovo","qtd":1,"dia":1,"prazo":7,"feito":false}
@@ -54,13 +54,14 @@ func rodar() -> void:
 	w.mostrar_local("teo")
 	w.atualizar(0.0)
 	var n: Node2D=w._moradores["teo"].no
-	check(n.visible and n.position==Vector2(s.vizinhos.residente("teo").pos).round(),"renderer interno segue estado real")
+	var org: Vector2=Vector2(s.lay.portal_continuo("teo").origem)      # MM15-A: mesmo mundo do exterior (soma da origem da planta)
+	check(n.visible and n.position==(Vector2(s.vizinhos.residente("teo").pos)+org).round(),"renderer interno segue estado real (coordenada de mundo)")
 	check(not w._atendentes.has("teo"),"nao cria copia de atendente para Teo")
 	w.queue_free()
 	await process_frame
 	# Um save anterior podia ocupar a nova celula de residencia.
 	var legado: Dictionary=s.para_dict()
-	legado.pos=[FarmSim._centro(Vector2i(8,4)).x,FarmSim._centro(Vector2i(8,4)).y]
+	legado.pos=[FarmSim._centro(Vector2i(2,2)).x,FarmSim._centro(Vector2i(2,2)).y]
 	var t=FarmSim.new()
 	check(t.de_dict(legado)=="" and t._pe_livre(t.pos),"save v9 em celula de residencia preserva pe livre")
 	check(t.vizinhos.residente("teo").cell not in t._celulas_do_pe(),"residencia evita sobreposicao ao carregar")

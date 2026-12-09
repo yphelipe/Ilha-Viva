@@ -115,6 +115,7 @@ func rodar() -> void:
 	check(l.de_dict(json) == "" and l.para_dict() == save.para_dict(), "roundtrip v6 preserva solo, historico e reserva")
 	var antigo: Dictionary = json.duplicate(true)
 	antigo.versao = 5
+	antigo.erase("revisoes_salas")
 	antigo.erase("manejo_solo")
 	check(l.de_dict(antigo) == "" and Manejo.saude(l.soil[P]) == 50 and Manejo.ultima(l.soil[P]) == "" and l.soil[P].molhado, "v5 migra sem perder cultura e rega")
 	check(l.de_dict(json) == "", "restaura fixture v6")

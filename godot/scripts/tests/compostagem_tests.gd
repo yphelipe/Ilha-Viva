@@ -96,6 +96,7 @@ func rodar() -> void:
 	check(not s.recolher_composto().ok and s.para_dict() == antes, "segunda coleta sem duplicacao")
 	var v6: Dictionary = j.duplicate(true)
 	v6.versao = 6
+	v6.erase("revisoes_salas")
 	v6.erase("compostagem")
 	check(l.de_dict(v6) == "" and l.composto == Compostagem.novo() and l.soil.size() == s.soil.size(), "migra v6 conservando solo")
 	check(l.de_dict(j) == "", "restaura save v7")

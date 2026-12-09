@@ -480,7 +480,7 @@ func _save_v3() -> void:
 	s.inv.truta = 2
 	s.conversar_com("teo"); s.inv.nabo = 1
 	var d: Dictionary = s.para_dict()
-	check(int(d.versao) == Defs.SAVE_VERSION, "versao atual do save")
+	check(int(d.versao) == Defs.SAVE_VERSION_PLANTAS, "versao atual do save (mapa com planta revisada)")
 	var txt: String = JSON.stringify(d)
 	var t = _novo()
 	var j: Variant = JSON.parse_string(txt)
@@ -516,6 +516,7 @@ func _save_v3() -> void:
 	for k in ["xp", "flores", "felicidade", "chocando", "pintos", "pescas", "amizades", "nome", "fazenda"]:
 		v2.erase(k)
 	v2.versao = 2
+	v2.erase("revisoes_salas")
 	var m = _novo()
 	check(FarmSim.validar(v2) == "", "save v2 antigo continua valido")
 	m.de_dict(v2)
@@ -529,7 +530,7 @@ func _save_v3() -> void:
 	var a5: Dictionary = j.duplicate(true); a5.chocando = "oi"; invalidos.append(a5)
 	var a6: Dictionary = j.duplicate(true); a6.amizades = {"fantasma": {"pontos": 1, "presentes_semana": 0, "conversas": 0}}; invalidos.append(a6)
 	var a7: Dictionary = j.duplicate(true); a7.amizades.teo.pontos = 5000; invalidos.append(a7)
-	var a8: Dictionary = j.duplicate(true); a8.versao = Defs.SAVE_VERSION + 1; invalidos.append(a8)
+	var a8: Dictionary = j.duplicate(true); a8.versao = Defs.SAVE_VERSION_PLANTAS + 1; invalidos.append(a8)
 	var a9: Dictionary = j.duplicate(true); a9.galinhas = 4; a9.pintos = [1, 1, 1]; a9.chocando = [1]; invalidos.append(a9)
 	var a10: Dictionary = j.duplicate(true); a10.amizades.teo.pontos = 1.5; invalidos.append(a10)
 	var i: int = 0

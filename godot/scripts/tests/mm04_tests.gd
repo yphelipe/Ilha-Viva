@@ -126,7 +126,7 @@ func _save_missoes() -> void:
 	s.water = 20
 	s.prog.historia_vista = ["intro"]
 	var d: Dictionary = s.para_dict()
-	check(int(d.versao) == Defs.SAVE_VERSION and d.has("progresso"), "save atual traz progresso")
+	check(int(d.versao) == Defs.SAVE_VERSION_PLANTAS and d.has("progresso"), "save atual traz progresso")
 	var j: Variant = JSON.parse_string(JSON.stringify(d))
 	var r = _novo()
 	check(r.de_dict(j) == "", "recarrega save com progresso")
@@ -149,7 +149,7 @@ func _save_missoes() -> void:
 		check(r.de_dict(c[1]) != "", "save adulterado recusado: " + String(c[0]))
 	check(JSON.stringify(r.para_dict()) == base, "estado preservado apos recusas")
 	# migracao: save anterior (sem progresso) em dia > 1 nao refaz o tutorial; em dia 1 comeca do zero
-	var v3: Dictionary = j.duplicate(true); v3.erase("progresso"); v3.versao = 3; v3.dia = 9; v3.agua = 10
+	var v3: Dictionary = j.duplicate(true); v3.erase("progresso"); v3.erase("revisoes_salas"); v3.versao = 3; v3.dia = 9; v3.agua = 10
 	var m = _novo()
 	check(m.de_dict(v3) == "" and m.prog.missoes_ok.size() == Progresso.TUTORIAL.size(), "save v3 do dia 9 migra com tutorial cumprido")
 	var gold_m: int = m.gold

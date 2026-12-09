@@ -78,6 +78,7 @@ func rodar() -> void:
 	check(l.para_dict() == s.para_dict(), "continuidade apos recarregar")
 	var v7: Dictionary = j.duplicate(true)
 	v7.versao = 7
+	v7.erase("revisoes_salas")      # MM15-A: save legado nao tem metadado de planta
 	v7.erase("irrigacao")
 	v7.progresso.melhorias.erase("irrigacao")
 	check(l.de_dict(v7) == "" and l.irrigacao == Irrigacao.novo() and l.prog.nivel_mel("irrigacao") == 0, "migra v7 sem perder solo ou compostagem")

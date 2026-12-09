@@ -62,6 +62,7 @@ func rodar() -> void:
 	check(l.para_dict() == s.para_dict(), "continuidade deterministica")
 	var v8: Dictionary = j.duplicate(true)
 	v8.versao = 8
+	v8.erase("revisoes_salas")
 	v8.erase("aves")
 	check(l.de_dict(v8) == "" and l.aves.size() == 4 and l.aves[0].vinculo == 0 and l.galinhas == 4, "migra v8 sem alterar bando")
 	check(l.de_dict(j) == "", "restaura v9")
