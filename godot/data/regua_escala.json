@@ -672,6 +672,17 @@
     38
    ],
    "exemplo": "MM15-A: mesa de limpar peixe (2x2 celulas)"
+  },
+  "cultura_grande_inicial": {
+   "h": [
+    14,
+    24
+   ],
+   "w": [
+    14,
+    24
+   ],
+   "exemplo": "muda de cultura alta/espalhada (mandioca estagio 0): maior que o broto do nabo, menor que a planta adulta"
   }
  },
  "ativos": {
@@ -784,7 +795,18 @@
   "sprites/teo_int_fogao": "fogao_interior",
   "sprites/teo_int_cesto": "cesto_interior",
   "sprites/teo_int_cama": "cama_interior",
-  "sprites/teo_int_mesa": "mesa_interior"
+  "sprites/teo_int_mesa": "mesa_interior",
+  "sprites/cultura_mandioca_0": "cultura_grande_inicial",
+  "sprites/cultura_mandioca_1": "cultura_grande",
+  "sprites/cultura_mandioca_2": "cultura_grande",
+  "sprites/cultura_mandioca_3": "cultura_grande",
+  "sprites/icone32_mandioca": "icone_item32",
+  "sprites/icone32_semente_mandioca": "icone_item32",
+  "sprites/icone32_batata_doce": "icone_item32",
+  "sprites/icone32_semente_batata_doce": "icone_item32",
+  "sprites/icone32_galinha": "icone_item32",
+  "sprites/icone32_racao__H1_icone32_racao": "icone_item32",
+  "sprites/icone32_semente_nabo__H1_icone32_semente_nabo": "icone_item32"
  },
  "regras": {
   "crescimento_monotonico": [

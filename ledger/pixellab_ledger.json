@@ -4113,7 +4113,8 @@
    "created": "2026-12-09T17:21:47.742618+00:00",
    "job_id": "H1_cultura_mandioca_0:sync",
    "actual": 1.0,
-   "balance_after": 1070.400000000001
+   "balance_after": 1070.400000000001,
+   "resultado": "candidato_integrado_mm17"
   },
   {
    "id": "H1_cultura_mandioca_1",
@@ -4129,7 +4130,8 @@
    "created": "2026-12-09T17:22:07.618284+00:00",
    "job_id": "H1_cultura_mandioca_1:sync",
    "actual": 1.0,
-   "balance_after": 1069.400000000001
+   "balance_after": 1069.400000000001,
+   "resultado": "candidato_integrado_mm17"
   },
   {
    "id": "H1_cultura_mandioca_2",
@@ -4145,7 +4147,8 @@
    "created": "2026-12-09T17:22:33.931679+00:00",
    "job_id": "H1_cultura_mandioca_2:sync",
    "actual": 1.0,
-   "balance_after": 1068.400000000001
+   "balance_after": 1068.400000000001,
+   "resultado": "candidato_integrado_mm17"
   },
   {
    "id": "H1_cultura_mandioca_3",
@@ -4161,7 +4164,8 @@
    "created": "2026-12-09T17:23:28.710065+00:00",
    "job_id": "H1_cultura_mandioca_3:sync",
    "actual": 1.0,
-   "balance_after": 1067.400000000001
+   "balance_after": 1067.400000000001,
+   "resultado": "candidato_integrado_mm17"
   },
   {
    "id": "H1_icone32_mandioca",
@@ -4177,7 +4181,8 @@
    "created": "2026-12-09T17:23:51.268655+00:00",
    "job_id": "H1_icone32_mandioca:sync",
    "actual": 1.0,
-   "balance_after": 1066.400000000001
+   "balance_after": 1066.400000000001,
+   "resultado": "candidato_integrado_mm17"
   },
   {
    "id": "H1_icone32_semente_mandioca",
@@ -4193,7 +4198,8 @@
    "created": "2026-12-09T17:24:16.335450+00:00",
    "job_id": "H1_icone32_semente_mandioca:sync",
    "actual": 1.0,
-   "balance_after": 1065.400000000001
+   "balance_after": 1065.400000000001,
+   "resultado": "candidato_integrado_mm17"
   },
   {
    "id": "H1_cultura_batata_doce_0",
@@ -4209,7 +4215,9 @@
    "created": "2026-12-09T17:25:03.911992+00:00",
    "job_id": "H1_cultura_batata_doce_0:sync",
    "actual": 1.0,
-   "balance_after": 1064.400000000001
+   "balance_after": 1064.400000000001,
+   "resultado": "rejeitado",
+   "motivo": "estagios sem crescimento coerente (broto/muda mais altos que a planta madura; estagio 2 com flor cinza ilegivel)"
   },
   {
    "id": "H1_cultura_batata_doce_1",
@@ -4225,7 +4233,9 @@
    "created": "2026-12-09T17:25:28.716430+00:00",
    "job_id": "H1_cultura_batata_doce_1:sync",
    "actual": 1.0,
-   "balance_after": 1063.400000000001
+   "balance_after": 1063.400000000001,
+   "resultado": "rejeitado",
+   "motivo": "estagios sem crescimento coerente (broto/muda mais altos que a planta madura; estagio 2 com flor cinza ilegivel)"
   },
   {
    "id": "H1_cultura_batata_doce_2",
@@ -4241,7 +4251,9 @@
    "created": "2026-12-09T17:25:53.902282+00:00",
    "job_id": "H1_cultura_batata_doce_2:sync",
    "actual": 1.0,
-   "balance_after": 1062.400000000001
+   "balance_after": 1062.400000000001,
+   "resultado": "rejeitado",
+   "motivo": "estagios sem crescimento coerente (broto/muda mais altos que a planta madura; estagio 2 com flor cinza ilegivel)"
   },
   {
    "id": "H1_cultura_batata_doce_3",
@@ -4257,7 +4269,9 @@
    "created": "2026-12-09T17:26:14.414372+00:00",
    "job_id": "H1_cultura_batata_doce_3:sync",
    "actual": 1.0,
-   "balance_after": 1061.400000000001
+   "balance_after": 1061.400000000001,
+   "resultado": "rejeitado",
+   "motivo": "estagios sem crescimento coerente (broto/muda mais altos que a planta madura; estagio 2 com flor cinza ilegivel)"
   },
   {
    "id": "H1_icone32_batata_doce",
@@ -4273,7 +4287,8 @@
    "created": "2026-12-09T17:26:48.652187+00:00",
    "job_id": "H1_icone32_batata_doce:sync",
    "actual": 1.0,
-   "balance_after": 1060.400000000001
+   "balance_after": 1060.400000000001,
+   "resultado": "candidato_retido_sem_uso"
   },
   {
    "id": "H1_icone32_semente_batata_doce",
@@ -4289,7 +4304,8 @@
    "created": "2026-12-09T17:27:20.159554+00:00",
    "job_id": "H1_icone32_semente_batata_doce:sync",
    "actual": 1.0,
-   "balance_after": 1059.400000000001
+   "balance_after": 1059.400000000001,
+   "resultado": "candidato_retido_sem_uso"
   },
   {
    "id": "H1_icone32_semente_nabo",
@@ -4305,7 +4321,8 @@
    "created": "2026-12-09T17:27:40.271888+00:00",
    "job_id": "H1_icone32_semente_nabo:sync",
    "actual": 1.0,
-   "balance_after": 1058.400000000001
+   "balance_after": 1058.400000000001,
+   "resultado": "candidato_retido_sem_uso"
   },
   {
    "id": "H1_icone32_racao",
@@ -4321,7 +4338,8 @@
    "created": "2026-12-09T17:28:01.139607+00:00",
    "job_id": "H1_icone32_racao:sync",
    "actual": 1.0,
-   "balance_after": 1057.400000000001
+   "balance_after": 1057.400000000001,
+   "resultado": "candidato_alternativo_nao_integrado"
   },
   {
    "id": "H1_icone32_galinha",
@@ -4337,7 +4355,8 @@
    "created": "2026-12-09T17:28:20.824878+00:00",
    "job_id": "H1_icone32_galinha:sync",
    "actual": 1.0,
-   "balance_after": 1056.400000000001
+   "balance_after": 1056.400000000001,
+   "resultado": "candidato_integrado_mm17"
   }
  ]
 }

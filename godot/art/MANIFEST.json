@@ -11422,8 +11422,9 @@
    "ledger_id": "H1_cultura_batata_doce_0",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "a tiny sweet potato sprout, two small heart shaped green leaves on a thin purple stem, small mound of brown soil, orthog"
+   "status": "rejeitado",
+   "note": "a tiny sweet potato sprout, two small heart shaped green leaves on a thin purple stem, small mound of brown soil, orthog",
+   "motivo": "serie de estagios sem crescimento coerente: broto (20x28) e muda (22x28) mais altos que a planta madura (23x26) e estagio 2 com flor cinza que nao le como cultura; refazer com ancoragem de tamanho antes de integrar"
   },
   "sprites/cultura_batata_doce_1": {
    "file": "godot/art/sprites/cultura_batata_doce_1.png",
@@ -11434,8 +11435,9 @@
    "ledger_id": "H1_cultura_batata_doce_1",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "a young sweet potato vine, several small heart shaped green leaves on short purple stems spreading on the ground, small "
+   "status": "rejeitado",
+   "note": "a young sweet potato vine, several small heart shaped green leaves on short purple stems spreading on the ground, small ",
+   "motivo": "serie de estagios sem crescimento coerente: broto (20x28) e muda (22x28) mais altos que a planta madura (23x26) e estagio 2 com flor cinza que nao le como cultura; refazer com ancoragem de tamanho antes de integrar"
   },
   "sprites/cultura_batata_doce_2": {
    "file": "godot/art/sprites/cultura_batata_doce_2.png",
@@ -11446,8 +11448,9 @@
    "ledger_id": "H1_cultura_batata_doce_2",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "a sweet potato plant with a spreading mat of heart shaped green leaves and a small purple flower, small mound of brown s"
+   "status": "rejeitado",
+   "note": "a sweet potato plant with a spreading mat of heart shaped green leaves and a small purple flower, small mound of brown s",
+   "motivo": "serie de estagios sem crescimento coerente: broto (20x28) e muda (22x28) mais altos que a planta madura (23x26) e estagio 2 com flor cinza que nao le como cultura; refazer com ancoragem de tamanho antes de integrar"
   },
   "sprites/cultura_batata_doce_3": {
    "file": "godot/art/sprites/cultura_batata_doce_3.png",
@@ -11458,8 +11461,9 @@
    "ledger_id": "H1_cultura_batata_doce_3",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "a ripe sweet potato plant, leafy vines with a few purple skinned tubers pushed half out of the soil, small mound of brow"
+   "status": "rejeitado",
+   "note": "a ripe sweet potato plant, leafy vines with a few purple skinned tubers pushed half out of the soil, small mound of brow",
+   "motivo": "serie de estagios sem crescimento coerente: broto (20x28) e muda (22x28) mais altos que a planta madura (23x26) e estagio 2 com flor cinza que nao le como cultura; refazer com ancoragem de tamanho antes de integrar"
   },
   "sprites/icone32_batata_doce": {
    "file": "godot/art/sprites/icone32_batata_doce.png",
@@ -11485,18 +11489,6 @@
    "status": "candidato",
    "note": "small brown paper seed packet tied with string with a purple sweet potato drawn on the front, inventory item icon"
   },
-  "sprites/icone32_semente_nabo": {
-   "file": "godot/art/sprites/icone32_semente_nabo.png",
-   "w": 22,
-   "h": 23,
-   "sha256": "551ac7e917d280ae9726c0b6b908076fe51491bc86bb989777c882a58a82dcc9",
-   "pixellab_job": "H1_icone32_semente_nabo:sync",
-   "ledger_id": "H1_icone32_semente_nabo",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "small brown paper seed packet tied with string with a white and purple turnip drawn on the front, inventory item icon"
-  },
   "sprites/icone32_racao__H1_icone32_racao": {
    "file": "godot/art/sprites/icone32_racao__H1_icone32_racao.png",
    "w": 25,
@@ -11520,6 +11512,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "a plump hen standing in side view, white and brown feathers, red comb, inventory item icon, centered"
+  },
+  "sprites/icone32_semente_nabo__H1_icone32_semente_nabo": {
+   "file": "godot/art/sprites/icone32_semente_nabo__H1_icone32_semente_nabo.png",
+   "w": 22,
+   "h": 23,
+   "sha256": "551ac7e917d280ae9726c0b6b908076fe51491bc86bb989777c882a58a82dcc9",
+   "pixellab_job": "H1_icone32_semente_nabo:sync",
+   "ledger_id": "H1_icone32_semente_nabo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small brown paper seed packet tied with string with a white and purple turnip drawn on the front, inventory item icon"
   }
  }
 }
