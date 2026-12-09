@@ -223,3 +223,7 @@ Gate offline check_interiores_continuos: bloqueia ativação de sala sem revisã
 
 ## MM15 | Casa do Teo contínua (candidato)
 A casa do Teo é a primeira construção de interior contínuo: entra-se andando, sem tela preta/teleporte; a fachada faz crossfade para uma planta 7×7 (piso, paredes, fogão, cesto, cama, mesa — arte PixelLab) no mesmo mundo; o exterior segue visível, a chuva não cai dentro e a casa tem luz própria à noite. Residente Teo ocupa 4 postos da planta. Saves: v9 legado migra para v10 com zonas funcionais. Demais construções seguem no modo legado até a expansão do método. Detalhes: `MM15_RESULTADO_CLAUDE.md`.
+
+
+## MM16-E | Início e comércio (proposta, 09/12/2026)
+Yan pediu estudar a abertura e o comércio de Stardew Valley. Auditoria e08a81a: 100 moedas, 12 nabos-semente, 6 rações, 2 galinhas, catálogo geral compartilhado e toda compra entregue no dia seguinte. Proposta A: 250 moedas, 12 sementes, sem aves/ração, casa simples e galinheiro vazio; comparar baseline e alternativa 300. Valores não aprovados nem implementados. Comércio por ofício, consumíveis imediatos como hipótese, obras/animais encomendados, remessa e economia sem arbitragem. Diário e narrativa autoral do tio Almir preservados, primeira semana com autonomia, saves existentes intactos. Estudo, critérios e fontes em MM16_INICIO_COMERCIO_ECONOMIA.md. Zero créditos; registrar em branch isolada para não interferir no Claude.
