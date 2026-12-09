@@ -229,7 +229,27 @@ func _compoe_grama(L: Object) -> ImageTexture:
 				if (hsh & 2) == 2:
 					im.flip_y()
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
+	_assa_mato(L, base)
 	return ImageTexture.create_from_image(base)
+
+## Mato alto assado na MESMA textura estatica da grama (dual-grid): zero chamadas de desenho extras (o orcamento de 450 foi estourado quando eram tiles soltos).
+func _assa_mato(L: Object, base: Image) -> void:
+	if _mato_cache.is_empty():
+		_mato_cache = _mato_celulas(L)
+	if _mato_cache.is_empty():
+		return
+	var mato_f: Callable = func(c: Vector2i) -> bool: return _mato_cache.has(c)
+	for j in range(L.h + 1):
+		for i in range(L.w + 1):
+			var km: String = _chave_tile({}, i, j, mato_f)
+			if km == "llll":
+				continue
+			var tm: Texture2D = Art.tex("terrain/grama_c/" + km)
+			if tm == null:
+				continue
+			var im: Image = tm.get_image()
+			im.convert(Image.FORMAT_RGBA8)
+			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(i * T - T / 2, j * T - T / 2))
 
 ## MM10-2 | Mato alto: manchas organicas (ruido de valor suavizado) sobre gramado livre, longe de caminho/agua/lavoura/objetos. Decoracao de chao (sem colisao).
 ## Tileset PixelLab `grama_c` (superior = mato alto mais escuro e denso, inferior = a propria grama). Dual-grid, desenhado entre a grama e a terra.
@@ -295,18 +315,6 @@ func _desenha_terreno() -> void:
 		_grama_tex = _compoe_grama(L)
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
-	if _mato_cache.is_empty():
-		_mato_cache = _mato_celulas(L)      # a mascara e estatica (depende so do mapa base): calcula uma vez, nao a cada redesenho do solo
-	var mato: Dictionary = _mato_cache
-	if not mato.is_empty():
-		var mato_f: Callable = func(c: Vector2i) -> bool: return mato.has(c)
-		for j in range(L.h + 1):
-			for i in range(L.w + 1):
-				var km: String = _chave_tile({}, i, j, mato_f)
-				if km != "llll":
-					var tm: Texture2D = Art.tex("terrain/grama_c/" + km)
-					if tm != null:
-						terreno.draw_texture(tm, Vector2(i * T - T / 2, j * T - T / 2))
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
 		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)
