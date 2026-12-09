@@ -127,3 +127,9 @@ Lote C encerrou com 12/12 e categoria Teo excedida por cobrança desconhecida. N
 - **`normaliza_canvas` (pl_fluxo):** recoloca quadros numa tela uniforme por TRANSLAÇÃO (pés na mediana); nunca escala. Não corrige altura do corpo.
 - **Estado de personagem (create-character-state):** conferir o LADO de cada rotação antes de animar — o Bento saiu com leste e oeste virados para a esquerda (1 crédito perdido na animação "east"). Regra: ver as 4 rotações lado a lado antes de pagar as animações; usar um lado real e espelhar o oposto em runtime (`LADO_BASE` no `world_view`).
 - **Régua de largura:** quadros com braços abertos (23 px > 22) saem do ciclo em vez de afrouxar o limite.
+
+## Aprendizados MM15 (comprovados, 09/12/2026) — interiores contínuos
+- Casca de interior (retângulo opaco): `MANTER_FUNDO=1`; sem isso `no_background` apaga piso e laterais chapados (1 crédito perdido).
+- Móveis: nunca um prompt por peça (construção→edifício; objeto→prop isométrico com laje). Usar **folha única** com as peças lado a lado, gabarito de guia e `INIT_STRENGTH` ≈100; strength ≥300 copia o gabarito chapado (4 créditos perdidos no fogão).
+- Integração por recorte puro (`tools/integrar_teo_continuo.py`), base = fórmula da pegada, gate `check_interiores_continuos.py`.
+- Luz/clima de interior com exterior visível: shader de reforço no material das peças/ator (CanvasModulate é por canvas) + máscara de chuva em tela.

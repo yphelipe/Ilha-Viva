@@ -8,7 +8,7 @@ Regras (cada uma tem teste):
   4. TODO quadro gerado entra no manifesto (candidato ou rejeitado), com job, ledger_id, custo, sha256 e as falhas; ids de rejeitados ficam em 'rejeitados/...' e nunca colidem com ativos.
   5. Animacao: verifica cada direcao logo apos gerar e PARA no primeiro reprovado (nao paga as direcoes restantes).
   6. Altura util, pe, canvas, contorno e paleta de CADA quadro contra a calibracao dos quadros aprovados da protagonista (inclui a caminhada)."""
-import io, json, os, shutil, sys, zipfile
+import io, os, json, os, shutil, sys, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pl, pl_metodo as M
@@ -264,6 +264,8 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     origens = {}
     body = {"description": M.ESTILO[fam] + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": "low top-down", "outline": M.OUTLINE,
             "shading": M.SHADING, "detail": M.DETAIL, "isometric": False}
+    if os.environ.get("MANTER_FUNDO") == "1":
+        body["no_background"] = False         # MM15: cenario retangular opaco (casca de interior): o recorte de fundo apagou piso e laterais chapados (F_teo_casca_f1, 1 credito perdido)
     if outline: body["outline"] = outline     # acabamento da familia (MM08-B): construcoes seguem a casa_d = contorno preto unico + sombreado/detalhe altos
     if shading: body["shading"] = shading
     if detail: body["detail"] = detail

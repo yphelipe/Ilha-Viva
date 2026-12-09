@@ -563,7 +563,11 @@ func textura_previa() -> Texture2D:
 	return _tex_jogador("", "baixo", 0.0)
 
 ## Aplica a cor de roupa escolhida na criacao (recolor seletivo provisorio).
+var _roupa_atual: int = 0
+var _mat_jogador_luz: ShaderMaterial
 func aplicar_aparencia(roupa: int) -> void:
+	_roupa_atual = roupa
+	_mat_jogador_luz = null
 	jogador.material = Aparencia.material(roupa)
 
 ## Moradores com arte PixelLab propria (personagem + caminhada); os demais usam o rig recolorido provisorio.
@@ -698,7 +702,7 @@ func atualizar(dt: float) -> void:
 	if sim.clima != _clima_vista or sim.loc != _loc_clima:
 		_clima_vista = sim.clima
 		_loc_clima = sim.loc
-		clima_view.definir(sim.clima if sim.loc == "fazenda" else "")
+		clima_view.definir(sim.clima if _exterior_visivel() else "")   # MM15-A: com interior continuo o exterior segue visivel (chuva fora, teto dentro)
 	# flores: ficam escondidas no inverno e enquanto rebrotam depois de colhidas (so ao ar livre)
 	if _exterior_visivel():
 		for i in range(_flores.size()):
@@ -726,6 +730,67 @@ func atualizar(dt: float) -> void:
 	if _exterior_visivel():
 		c *= {"sol": Color(1, 1, 1), "nublado": Color(0.88, 0.9, 0.97), "chuva": Color(0.72, 0.79, 0.92), "neve": Color(0.9, 0.94, 1.0)}.get(sim.clima, Color(1, 1, 1))
 	luz.color = c
+	_luz_interior_continua(c)
+
+## MM15-A: crossfade fachada <-> interior ao cruzar a soleira (as flags de visibilidade ja valem de imediato; o fade e so apresentacao
+## sobre copias temporarias, entao colisao/estado nao dependem dele). fade_s = 0 desliga (testes de estado).
+var fade_s: float = 0.22
+func _fade_transicao(antes: Dictionary, agora: Dictionary) -> void:
+	if fade_s <= 0.0 or antes.is_empty() == agora.is_empty() or not is_inside_tree():
+		return
+	if not agora.is_empty():
+		var f: Node2D = objetos_nodes.get(String(agora.portal.obj))
+		if f != null:
+			_fantasma(f)
+		for no in [agora.piso] + agora.pecas:
+			_aparece(no)
+	else:
+		var f2: Node2D = objetos_nodes.get(String(antes.portal.obj))
+		if f2 != null:
+			_aparece(f2)
+		for no in [antes.piso] + antes.pecas:
+			_fantasma(no)
+
+func _fantasma(orig: Node2D) -> void:
+	var g: Node2D = orig.duplicate()
+	g.visible = true
+	g.position = orig.position
+	orig.get_parent().add_child(g)
+	var tw: Tween = g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, fade_s)
+	tw.tween_callback(g.queue_free)
+
+func _aparece(no: Node2D) -> void:
+	no.modulate.a = 0.0
+	var tw: Tween = no.create_tween()
+	tw.tween_property(no, "modulate:a", 1.0, fade_s)
+
+## MM15-A: dentro da planta continua a luz e a da propria casa (morna, constante); o tom do exterior (noite/chuva) so vale para fora.
+## O reforco cancela o CanvasModulate nos nos do interior, no jogador e no morador interno; a chuva e mascarada na area coberta.
+func _luz_interior_continua(luz_ext: Color) -> void:
+	var lote: Dictionary = _continuo_visivel
+	if lote.is_empty():
+		if _mat_jogador_luz != null:
+			_mat_jogador_luz = null
+			jogador.material = Aparencia.material(_roupa_atual)
+		clima_view.mascara = Rect2()
+		return
+	var base := Color(1.0, 0.97, 0.92)
+	var reforco := Color(minf(base.r / maxf(luz_ext.r, 0.05), 4.0), minf(base.g / maxf(luz_ext.g, 0.05), 4.0), minf(base.b / maxf(luz_ext.b, 0.05), 4.0))
+	InteriorContinuo.iluminar(lote, reforco)
+	if _mat_jogador_luz == null:
+		_mat_jogador_luz = Aparencia.material_luz(_roupa_atual)
+		jogador.material = _mat_jogador_luz
+	_mat_jogador_luz.set_shader_parameter("reforco", Vector3(reforco.r, reforco.g, reforco.b))
+	for id in _moradores.keys():
+		var res: Dictionary = sim.vizinhos.residente(sim.loc)
+		var interno: bool = not res.is_empty() and String(res.id) == String(id)
+		var sp: Sprite2D = _moradores[id].sp
+		if interno and String(id) in ARTE_PROPRIA:
+			sp.material = lote.material
+		elif sp.material == lote.material:
+			sp.material = null
+	clima_view.mascara = get_viewport().get_canvas_transform() * InteriorContinuo.cobertura(lote)
 
 ## Cercas: corridas horizontais de celulas viram segmentos de arte (30 px, postes nas pontas) a cada 26 px (postes se sobrepoem).
 func _cercas() -> void:
@@ -804,6 +869,7 @@ func _no_sala(loc: String) -> Node2D:
 
 func mostrar_local(loc: String) -> void:
 	var sala: bool = loc != "fazenda"
+	var lote_antes: Dictionary = _continuo_visivel
 	for k in _continuos_nodes:
 		InteriorContinuo.exibir(_continuos_nodes[k], false)
 	_continuo_visivel = {}
@@ -832,6 +898,7 @@ func mostrar_local(loc: String) -> void:
 	elif sala:
 		_no_sala(loc).visible = true
 	interior_node = _salas_nodes.get("casa", null)
+	_fade_transicao(lote_antes, _continuo_visivel)
 	if camera != null:
 		if sala and not continuo:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
 			var vp: Vector2 = Vector2(480, 270)

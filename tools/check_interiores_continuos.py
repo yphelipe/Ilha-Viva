@@ -61,7 +61,7 @@ def auditar(sala, ativos, medir):
         if not all(par(p.get(k)) for k in ("base","offset","tamanho")):
             erro(f"coordenadas invalidas: {id}"); continue
         x,y=p["base"]; dx,dy=p["offset"]; sw,sh=p["tamanho"]
-        if not (0<=x<area[0] and 0<=y<=area[1] and sw>0 and sh>0 and 0<=x+dx<=area[0]-sw and 0<=y+dy<=area[1]-sh):
+        if not (0<=x<area[0] and 0<=y<=area[1] and sw>0 and sh>0 and 0<=x+dx<=area[0]-sw and -48<=y+dy<=area[1]-sh):
             erro(f"peca fora do envelope: {id}")
         if papel=="movel":
             if id not in moveis: erro(f"movel sem pegada: {id}")

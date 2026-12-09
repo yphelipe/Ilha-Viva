@@ -1,0 +1,289 @@
+{
+  "estado": "fixture de teste: sala 11x9 publicada ate o MM14 (save v9). Nao e usada no jogo.",
+  "room": {
+    "nome": "Casa do Teo",
+    "w": 11,
+    "h": 9,
+    "rows": [
+      "###########",
+      "###########",
+      "###########",
+      "#fffffffff#",
+      "#fffffffff#",
+      "#fffffffff#",
+      "#fffffffff#",
+      "#fffffffff#",
+      "###ff######"
+    ],
+    "arte": "sprites/interior_teo_f1",
+    "objetos": [
+      {
+        "id": "fogao",
+        "tipo": "fogao",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "cesto",
+        "tipo": "cesto",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "cama",
+        "tipo": "cama",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "mesa",
+        "tipo": "mesa",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    ],
+    "leituras": [
+      {
+        "cells": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "texto": "O caldeirao ferve sempre: Teo so come o que pesca."
+      },
+      {
+        "cells": [
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            3
+          ]
+        ],
+        "texto": "Isca, sal e anzol. Cada coisa na sua caixa."
+      },
+      {
+        "cells": [
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "texto": "Cama arrumada. Uma vara de pesca espera ao lado."
+      },
+      {
+        "cells": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "texto": "Mesa de limpar peixe. As espinhas vao para o adubo."
+      }
+    ],
+    "saida": [
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "spawn": [
+      4,
+      7
+    ],
+    "fora": [
+      60,
+      12
+    ],
+    "residente": {
+      "id": "teo",
+      "entrada": [
+        3,
+        8
+      ],
+      "lugares": [
+        [
+          8,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "rotina": [
+        {
+          "de": 360,
+          "cell": [
+            8,
+            4
+          ]
+        },
+        {
+          "de": 600,
+          "cell": [
+            7,
+            5
+          ]
+        },
+        {
+          "de": 840,
+          "cell": [
+            8,
+            6
+          ]
+        },
+        {
+          "de": 1080,
+          "cell": [
+            8,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}

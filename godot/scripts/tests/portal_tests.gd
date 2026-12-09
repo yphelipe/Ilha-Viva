@@ -21,8 +21,11 @@ func _init() -> void:
 		var pos: Vector2 = FarmSim._centro(p.entrada)
 		check(Layout.portal_para_sala(p, Layout.portal_para_mundo(p, pos)) == pos, id + ": inversa exata")
 		check(Layout.portal_para_mundo(p, pos + Vector2(16, 0)) - Layout.portal_para_mundo(p, pos) == Vector2(16, 0), id + ": escala nativa")
-		check("sala_excede_envelope" in p.pendencias, id + ": incompatibilidade atual registrada")
 		print("PORTAL ", id, " envelope=", p.envelope.size, " interior=", p.projecao.size, " pendencias=", p.pendencias)
+		if id == "teo":      # MM15-A: primeira sala continua; atravessa a soleira sem troca de quadro (coberto em _piloto_teo)
+			check(p.pendencias.is_empty() and not s.lay.portal_continuo("teo").is_empty(), "teo: planta continua sem pendencias")
+			continue
+		check("sala_excede_envelope" in p.pendencias, id + ": incompatibilidade atual registrada")
 		for porta in p.portas:
 			var a = FarmSim.new()
 			a.minute = 600.0
@@ -80,7 +83,7 @@ func _init() -> void:
 ## Não é um novo mapa publicado e não introduz nenhum PNG provisório.
 func _piloto_teo() -> void:
 	var l = Layout.carregar()
-	check(l.portal_continuo("teo").is_empty(), "sala publicada continua em modo legado")
+	check(not l.portal_continuo("teo").is_empty() and l.portal_continuo("mercearia").is_empty() and l.portal_continuo("oficina").is_empty(), "so a sala do Teo esta em modo continuo; demais legadas")
 	var plano: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/pilotos/teo_continuo.json"))
 	l.salas.teo = plano.room.duplicate(true)
 	var s = FarmSim.new(l)

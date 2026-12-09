@@ -2,6 +2,9 @@
 
 **Última atualização:** 09/12/2026 (MM06: método PixelLab corrigido, interface em grade, Roça do leste; antes MM05/MM04: integração Jarbas `5eccaff`, missões/história inicial, melhorias, fabricação, duelo de pesca, partida longa; antes MM03) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
 
+## MM15 (09/12/2026) — residência do Teo contínua (CANDIDATO, não aprovado; MM15 em andamento)
+Resumo em `Obsidian/MM15_RESULTADO_CLAUDE.md`; evidências em `Obsidian/evidencias/mm15/teo_continuo/`. Entregue: Teo 7×7 contínua ativa (arte PixelLab F, luz própria, chuva mascarada, crossfade), contrato de parede alta (48 px), testes portal/save/renderer/QA verdes. Saldo 1075,4 (reserva 300). Pendências: B mundo, C fauna pequena, D Lúcia/Bento/agricultura, expansão do método (F arquitetura esgotada), aceite Jarbas/Yan, S23.
+
 ## MM14 (09/12/2026) — flora por habitat, zebus animados, Bento andando (CANDIDATO, não aprovado)
 Resumo em `Obsidian/MM14_RESULTADO_CLAUDE.md` (entregas, falhas, créditos, comparação Stardew) e evidências em `Obsidian/evidencias/mm14/`. Pendências acumuladas: Lúcia estática, galinhas sem animação real (canvas mínimo 32), transição exterior↔interior contínua sem base de engenharia, mercearia/fachadas, "tapete" sob alguns sprites, tomate est. 1 / semente_nabo, balanceamento do bot ativo, teste S23, aceite Jarbas/Yan.
 

@@ -53,6 +53,7 @@ func rodar() -> void:
 	await _prova_pixel(p,l.salas.teo)
 	var w = WorldView.new()
 	w._carregar_arte_continua = Callable(self,"_textura")
+	w.fade_s = 0.0      # testes de estado/contagem de nos sem apresentacao; o crossfade tem teste proprio abaixo
 	root.add_child(w)
 	w.iniciar(s)
 	var n: int = w.get_child_count()
@@ -66,6 +67,20 @@ func rodar() -> void:
 	ruim = l.salas.teo.duplicate(true)
 	ruim.arte_continua.piso = "ausente"
 	check(InteriorContinuo.montar(p,ruim,w,w.mundo,Callable(self,"_textura")).is_empty(),"recusa piso ausente")
+	# Parede de fundo pode subir ate 48 px acima da planta; 49 px nao.
+	_criar("alto_ok",Vector2i(112,64),Color.GREEN)
+	_criar("alto_ruim",Vector2i(112,65),Color.GREEN)
+	ruim = l.salas.teo.duplicate(true)
+	ruim.arte_continua.pecas[4] = {"id":"norte","papel":"parede","arte":"alto_ok","base":[56,16],"offset":[-56,-64],"tamanho":[112,64]}
+	var alto: Dictionary = InteriorContinuo.montar(p,ruim,w,w.mundo,Callable(self,"_textura"))
+	check(not alto.is_empty() and alto.topo == 48 and InteriorContinuo.cobertura(alto).size == Vector2(112,160),"aceita parede 48 px acima da planta")
+	if not alto.is_empty():
+		for no in alto.pecas:
+			no.free()
+		alto.piso.free()
+	ruim = l.salas.teo.duplicate(true)
+	ruim.arte_continua.pecas[4] = {"id":"norte","papel":"parede","arte":"alto_ruim","base":[56,16],"offset":[-56,-65],"tamanho":[112,65]}
+	check(InteriorContinuo.montar(p,ruim,w,w.mundo,Callable(self,"_textura")).is_empty(),"recusa parede 49 px acima da planta")
 	check(w.get_child_count() == n and w.mundo.get_child_count() == nm,"rejeicoes nao vazam nos")
 	s.minute = 600.0
 	s.pos = FarmSim._centro(Vector2i(60,12))
@@ -99,6 +114,20 @@ func rodar() -> void:
 	for no in lote.pecas:
 		check(no.visible and no.get_parent() == w.mundo and not no.y_sort_enabled,"volume atomico na ordenacao comum")
 	check(w.mundo.y_sort_enabled,"plano do mundo ordena por base")
+	# MM15-A: luz propria e teto (chuva mascarada) so dentro da planta continua.
+	s.minute = 1380.0
+	w.atualizar(0.0)
+	var reforco: Vector3 = lote.material.get_shader_parameter("reforco")
+	check(reforco.x > 1.5 and reforco.z > 1.1 and w.jogador.material != null,"noite: interior reforcado e jogador iluminado")
+	s.minute = 600.0
+	s.clima = "chuva"
+	w.atualizar(0.0)
+	reforco = lote.material.get_shader_parameter("reforco")
+	check(reforco.x > 1.2 and reforco.y > 1.1,"chuva: reforco desfaz o tom frio do exterior")
+	check(w.clima_view.modo == "chuva" and w.clima_view.mascara.size.x >= 112.0 and w.clima_view.mascara.size.y >= 112.0,"chuva cai fora e a planta tem teto")
+	check(InteriorContinuo.cobertura(lote).position == p.origem and InteriorContinuo.cobertura(lote).size == Vector2(112,112),"cobertura = planta (sem parede alta nesta fixture)")
+	s.clima = "sol"
+	w.atualizar(0.0)
 	var total: int = w.mundo.get_child_count()
 	for i in range(100):
 		s.mover(Vector2.DOWN,0.02)
@@ -114,11 +143,25 @@ func rodar() -> void:
 	for no in lote.pecas:
 		check(not no.visible,"movel/parede oculto ao fechar")
 	check(maior <= 2.01,"camera sem salto (arredondamento nativo): %.3f" % maior)
+	w.atualizar(0.0)
+	check(w.jogador.material == null and w.clima_view.mascara.size == Vector2.ZERO,"fora: sem reforco e sem mascara de chuva")
 	# Reentradas reutilizam os nos do lote. Nao ha multiplicacao de renderers.
 	for i in range(3):
 		w.mostrar_local("teo")
 		w.mostrar_local("fazenda")
 	check(w.mundo.get_child_count() == total,"reentrada reutiliza camada e nos")
+	# Crossfade: copias temporarias aparecem, fachada/interior animam alpha e tudo volta ao normal sem vazar nos.
+	w.fade_s = 0.1
+	w.mostrar_local("teo")
+	check(w.mundo.get_child_count() == total + 1 and lote.piso.modulate.a < 0.5 and w.objetos_nodes.casa_teo.visible == false,"entrada: fantasma da fachada e interior em fade-in")
+	for i in range(14):
+		await create_timer(0.02).timeout
+	check(w.mundo.get_child_count() == total and lote.piso.modulate.a > 0.99,"entrada: fantasma removido e interior opaco")
+	w.mostrar_local("fazenda")
+	check(w.objetos_nodes.casa_teo.visible and w.objetos_nodes.casa_teo.modulate.a < 0.5,"saida: fachada em fade-in")
+	for i in range(14):
+		await create_timer(0.02).timeout
+	check(w.mundo.get_child_count() == total and w.objetos_nodes.casa_teo.modulate.a > 0.99,"saida: sem fantasmas e fachada opaca")
 	w.queue_free()
 	await process_frame
 	print("INTERIOR_RENDER checks=%d falhas=%d" % [checks,falhas])

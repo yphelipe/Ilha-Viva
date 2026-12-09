@@ -13,22 +13,27 @@ func check(c: bool, m: String) -> void:
 		falhas += 1
 		push_error("FALHA: " + m)
 
+## MM15-A: o mapa publicado agora e a planta continua (v10); o layout legado (sala 11x9, save v9) vem de fixture.
 func _piloto() -> Object:
+	return Layout.carregar()
+
+func _legado() -> Object:
 	var l = Layout.carregar()
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/pilotos/teo_continuo.json"))
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/pilotos/teo_legado_v9.json"))
 	l.salas.teo = d.room.duplicate(true)
 	return l
 
 func _init() -> void:
-	var antigo = FarmSim.new()
+	var antigo = FarmSim.new(_legado())
 	var inicial: Dictionary = antigo.para_dict()
-	check(inicial.versao == 9 and not inicial.has("revisoes_salas"), "layout publicado continua v9")
+	check(inicial.versao == 9 and not inicial.has("revisoes_salas"), "layout legado escreve v9")
+	check(FarmSim.new().para_dict().versao == 10, "layout publicado (Teo continuo) escreve v10")
 	var piloto = FarmSim.new(_piloto())
 	check(piloto.para_dict().versao == 10 and piloto.para_dict().revisoes_salas == {"teo":1}, "mapa revisionado escreve v10")
 	check(piloto.de_dict(inicial) == "" and piloto.loc == "fazenda" and piloto.pos == antigo.pos,"save exterior v9 preservado")
 	var revisado: Dictionary = piloto.para_dict()
 	check(FarmSim.validar(revisado) == "", "v10 valido")
-	var legado = FarmSim.new()
+	var legado = FarmSim.new(_legado())
 	var antes: Dictionary = legado.para_dict()
 	check(legado.de_dict(revisado) != "" and legado.para_dict() == antes,"recusa downgrade antes de mutar")
 	var n: int = 0
