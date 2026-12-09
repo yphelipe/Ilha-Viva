@@ -77,6 +77,7 @@ const ITENS := {
 	"tomate": {"nome": "Tomate", "tipo": "cultura", "venda": 85, "comer": 15},
 	"ovo": {"nome": "Ovo", "tipo": "animal", "venda": 12, "comer": 6},
 	"flor": {"nome": "Flor silvestre", "tipo": "coleta", "venda": 18},
+	"laranja": {"nome": "Laranja", "tipo": "coleta", "venda": 30, "comer": 14},   # MM13: fruta do pomar (safra verao/outono)
 	"carpa": {"nome": "Carpa", "tipo": "peixe", "venda": 28, "comer": 10},
 	"truta": {"nome": "Truta", "tipo": "peixe", "venda": 45, "comer": 14},
 	"bagre": {"nome": "Bagre", "tipo": "peixe", "venda": 18, "comer": 8},
@@ -107,6 +108,8 @@ const RECEITAS := [
 const PERICIAS: Array[String] = ["agricultura", "pesca", "coleta", "culinaria"]
 const XP_NIVEL: Array[int] = [0, 15, 40, 80, 140, 220, 320, 450, 600, 800, 1000]   # limiar do nivel i
 const FLOR_REBROTA_DIAS: int = 3
+const FRUTA_REBROTA_DIAS: int = 4          # MM13: pomar - dias ate a arvore frutificar de novo apos a colheita
+const FRUTA_ESTACOES: Array = [1, 2]       # frutifica no verao e no outono (nunca na primavera de flor nem no inverno)
 const PESCA_CUSTO: int = 2
 const PESCA_LIMITE_DIA: int = 6            # a lagoa tem peixes limitados: repoe ao dormir (ecologia; evita pesca dominar a economia)
 ## pesos por estacao: carpa, truta, bagre

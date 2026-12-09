@@ -187,7 +187,16 @@ func sala_despensa(c: Vector2i) -> bool:
 func flor_em(c: Vector2i) -> String:
 	if _flores.is_empty():
 		for o in objects:
-			if String(o.tipo) in ["flor", "flor2"]:
+			if String(o.tipo) in ["flor", "flor2", "girassol"]:
 				_flores[Vector2i(int(o.x), int(o.y))] = String(o.id)
 	return String(_flores.get(c, ""))
 var _flores: Dictionary = {}
+
+## Arvore frutifera (tipo "pomar") cujo TRONCO esta na celula: devolve o id ou "". O tronco bloqueia; colhe-se de frente.
+func fruta_em(c: Vector2i) -> String:
+	if _frutas.is_empty():
+		for o in objects:
+			if String(o.tipo) == "pomar":
+				_frutas[Vector2i(int(o.x), int(o.y))] = String(o.id)
+	return String(_frutas.get(c, ""))
+var _frutas: Dictionary = {}

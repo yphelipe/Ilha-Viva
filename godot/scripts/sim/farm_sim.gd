@@ -555,6 +555,11 @@ func contexto() -> Dictionary:
 			var fid: String = lay.flor_em(c)
 			if fid != "" and flor_disponivel(fid):
 				return {"tipo": "colher_flor", "rotulo": "Colher flor", "ok": true, "flor": fid}
+			var pid: String = lay.fruta_em(c)
+			if pid != "":
+				if fruta_disponivel(pid):
+					return {"tipo": "colher_fruta", "rotulo": "Colher laranjas", "ok": true, "fruta": pid}
+				return {"tipo": "fruta_info", "rotulo": fruta_motivo(pid), "ok": false}
 			var cu: String = String(s.get("cultura", ""))
 			if cu != "":
 				var madura: bool = int(s.idade) >= int(Defs.CROPS[cu].dias)
@@ -647,6 +652,11 @@ func usar() -> Dictionary:
 			inv.flor = int(inv.get("flor", 0)) + qtd
 			flores_colhidas[ctx.flor] = day
 			ganha_xp("coleta", 2)
+		"colher_fruta":
+			var qf: int = 2 + nivel("coleta") / 4
+			inv.laranja = int(inv.get("laranja", 0)) + qf
+			flores_colhidas[ctx.fruta] = day   # reaproveita o dicionario do save v9 (ids "pomar_*" nao colidem com flores)
+			ganha_xp("coleta", 3)
 		"chocar":
 			inv.ovo = int(inv.ovo) - 1
 			chocando.append(Defs.DIAS_CHOCAR)
@@ -744,6 +754,18 @@ func flor_disponivel(id: String) -> bool:
 	if estacao() == 3:
 		return false
 	return not flores_colhidas.has(id) or day - int(flores_colhidas[id]) >= Defs.FLOR_REBROTA_DIAS
+
+## Pomar (MM13): frutifica so no verao/outono e rebrota FRUTA_REBROTA_DIAS dias depois da colheita.
+func fruta_disponivel(id: String) -> bool:
+	if not (estacao() in Defs.FRUTA_ESTACOES):
+		return false
+	return not flores_colhidas.has(id) or day - int(flores_colhidas[id]) >= Defs.FRUTA_REBROTA_DIAS
+
+func fruta_motivo(id: String) -> String:
+	if not (estacao() in Defs.FRUTA_ESTACOES):
+		return "Fora de safra: laranjas so no verao e no outono"
+	var faltam: int = Defs.FRUTA_REBROTA_DIAS - (day - int(flores_colhidas.get(id, day - Defs.FRUTA_REBROTA_DIAS)))
+	return "A laranjeira ainda descansa (%d dia%s)" % [maxi(faltam, 1), "" if faltam <= 1 else "s"]
 
 # ---------------------------------------------------------------- pesca (sorteio determinista; o minigame de tempo vive na cena)
 func pesca_espera() -> float:

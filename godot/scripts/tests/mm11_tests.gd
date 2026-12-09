@@ -153,7 +153,7 @@ func _init() -> void:
 	# MM11-6 povoado: mapa continuo a leste, ligado pela estrada, sem portal/teleporte
 	var v = FarmSim.new()
 	var VL = v.lay
-	check(VL.w == 72 and VL.h == 26, "mapa estendido a leste (72x26): fazenda + povoado no mesmo mundo continuo")
+	check(VL.w == 80 and VL.h == 26, "mapa estendido a leste (80x26 desde a MM13: povoado + campina): fazenda + povoado no mesmo mundo continuo")
 	var porta_teo := Vector2i(Moradores.DADOS.teo.entrada[0], Moradores.DADOS.teo.entrada[1])
 	var merc: Dictionary = {}
 	var casa_teo: Dictionary = {}

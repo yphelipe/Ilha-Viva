@@ -5,7 +5,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const DIR: String = "res://audio/"
 const BUSES := {"musica": "Musica", "ambiente": "Ambiente", "efeitos": "Efeitos"}
 ## evento do log da FarmSim -> som (prefixos terminam em "_")
-const LOG_SOM := {"lavrar": "enxada", "regar": "regador", "encher": "encher", "plantar": "plantar", "colher": "colher", "colher_flor": "flor", "ovos": "ovo",
+const LOG_SOM := {"lavrar": "enxada", "regar": "regador", "encher": "encher", "plantar": "plantar", "colher": "colher", "colher_flor": "flor", "colher_fruta": "colher", "ovos": "ovo",
 	"alimentar": "racao", "remessa": "moeda", "chocar": "ovo", "pescar": "pesca_lancar", "entrou_casa": "porta", "saiu_casa": "porta", "entrou_mercearia": "porta", "saiu_mercearia": "porta", "dormiu": "dormir", "dormiu_tarde": "dormir",
 	"pinto_nasceu": "pinto_0", "pinto_cresceu": "galinha_1", "virou_estacao": "nivel"}
 const LOG_PREFIXO := {"comprou_": "moeda", "comeu_": "comer", "cozinhou_": "cozinhar", "pescou_": "pesca_pegou", "nivel_": "nivel", "presenteou_": "flor", "missao:": "nivel"}
@@ -121,7 +121,7 @@ func evento(e: String) -> String:
 func _superficie(sim: Object) -> String:
 	if sim.loc != "fazenda":
 		return "passo_madeira"
-	return "passo_terra" if sim.lay.terreno(sim.celula()) == "p" else "passo_grama"
+	return "passo_terra" if sim.lay.terreno(sim.celula()) in ["p", "c"] else "passo_grama"
 
 func hora(sim: Object) -> float:
 	return fposmod(sim.minute / 60.0, 24.0)

@@ -29,6 +29,7 @@ var _clima_vista: String = ""
 var _loc_clima: String = ""
 var _flores: Array = []
 var _flores_ids: Array = []
+var _pomares: Array = []   # MM13: {sp, id, f1, f2} - troca com/sem fruta conforme a safra
 var _moradores: Dictionary = {}   # id -> {no, sp, t}
 var _anim_t: float = 0.0
 var animais: Array = []
@@ -53,6 +54,11 @@ const SPRITES := {
 	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
+	"pomar": {"arte": "sprites/arvore_fruta_f1", "ancora": "pe"},       # MM13: laranjeira colhivel (estado f1 com fruta / f2 sem fruta)
+	"girassol": {"arte": "sprites/girassol_f1", "ancora": "pe"},
+	"capim_alto": {"arte": "sprites/capim_alto_f1", "ancora": "pe"},
+	"toco": {"arte": "sprites/toco_f1", "ancora": "pe"},
+	"pedra_grande": {"arte": "sprites/pedra_grande_f1", "ancora": "pe"},
 	"pinheiro": {"arte": "sprites/pinheiro_a", "ancora": "pe"},          # conifera perene: sem tinta sazonal
 	"arbusto": {"arte": "sprites/arbusto_c", "ancora": "pe"},
 	"pedra": {"arte": "sprites/pedra_c", "ancora": "pe"},
@@ -69,6 +75,11 @@ const SPRITES := {
 const SOMBRAS := {
 	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
+	"pomar": {"rx": 14.0, "ry": 4.5, "a": 0.2, "dy": 1.0},
+	"girassol": {"rx": 6.0, "ry": 2.0, "a": 0.16, "dy": 1.0},
+	"capim_alto": {"rx": 10.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
+	"toco": {"rx": 12.0, "ry": 3.5, "a": 0.18, "dy": 1.0},
+	"pedra_grande": {"rx": 19.0, "ry": 4.5, "a": 0.2, "dy": 1.0},
 	"arbusto": {"rx": 13.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"pedra": {"rx": 14.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"taboa": {"rx": 8.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
@@ -159,7 +170,9 @@ func iniciar(s: Object) -> void:
 			_res_sp = sp
 			_res_x = float(int(o.x) * T)
 			_res_estado = ""
-		if String(o.tipo) in ["flor", "flor2"]:
+		if String(o.tipo) == "pomar":
+			_pomares.append({"sp": sp, "id": String(o.id), "f1": tx, "f2": Art.tex("sprites/arvore_fruta_f2")})
+		if String(o.tipo) in ["flor", "flor2", "girassol"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
 	jogador = Sprite2D.new()
@@ -199,7 +212,7 @@ func iniciar(s: Object) -> void:
 ## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
 func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	var tipo: String = String(o.tipo)
-	if not tipo in ["arvore", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa", "junco"]:
+	if not tipo in ["arvore", "pomar", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa", "junco", "girassol", "capim_alto", "toco"]:
 		return
 	var h: int = absi(String(o.id).hash())
 	var h1: float = float(h & 255) / 255.0
@@ -209,6 +222,8 @@ func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	if tipo == "pinheiro":
 		sp.modulate = Color(0.93 + 0.10 * h1, 0.95 + 0.08 * h2, 0.93 + 0.10 * h3)
 		sp.position.x += float(int(h2 * 5.0) - 2)
+	elif tipo == "pomar":
+		sp.position.x += float(int(h2 * 3.0) - 1)
 	elif tipo == "arvore":
 		sp.modulate = Color(0.90 + 0.14 * h1, 0.93 + 0.10 * h2, 0.88 + 0.14 * h3)
 		sp.position.x += float(int(h2 * 7.0) - 3)
@@ -217,6 +232,8 @@ func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 		sp.position.x += float(int(h1 * 5.0) - 2)
 	elif tipo == "pedra":
 		sp.position.x += float(int(h3 * 5.0) - 2)
+	elif tipo in ["toco", "capim_alto"]:
+		sp.position.x += float(int(h3 * 3.0) - 1)
 	else:
 		sp.position.x += float(int(h1 * 9.0) - 4)
 		sp.position.y += float(int(h2 * 5.0) - 2)
@@ -247,6 +264,35 @@ func _tile_lagoa(chave: String) -> Texture2D:
 	var out: Texture2D = ImageTexture.create_from_image(img)
 	_cache_lagoa[chave] = out
 	return out
+
+## MM13: calcada de pedra da praca (tileset PixelLab proprio). Mesma tecnica da lagoa: a grama do proprio tileset (paleta de llll) vira transparente
+## e a grama-base com variacao aparece por baixo; sobram so as pedras e a borda. Derivacao em tempo de carga, sem tocar o arquivo.
+var _cache_calcada: Dictionary = {}
+var _paleta_calcada: Dictionary = {}
+func _tile_calcada(chave: String) -> Image:
+	if _cache_calcada.has(chave):
+		return _cache_calcada[chave]
+	var tx: Texture2D = Art.tex("terrain/calcada/" + chave)
+	if tx == null:
+		_cache_calcada[chave] = null
+		return null
+	if _paleta_calcada.is_empty():
+		var base: Texture2D = Art.tex("terrain/calcada/llll")
+		if base != null:
+			var bi: Image = base.get_image()
+			bi.convert(Image.FORMAT_RGBA8)
+			for y in range(bi.get_height()):
+				for x in range(bi.get_width()):
+					_paleta_calcada[bi.get_pixel(x, y).to_rgba32()] = true
+	var img: Image = tx.get_image()
+	img.convert(Image.FORMAT_RGBA8)
+	if chave != "uuuu":
+		for y in range(img.get_height()):
+			for x in range(img.get_width()):
+				if _paleta_calcada.has(img.get_pixel(x, y).to_rgba32()):
+					img.set_pixel(x, y, Color(0, 0, 0, 0))
+	_cache_calcada[chave] = img
+	return img
 
 func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 	var k: String = ""
@@ -292,8 +338,9 @@ func _compoe_grama(L: Object) -> ImageTexture:
 func _assa_terra_agua(L: Object, base: Image) -> void:
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
-		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)
+		return t == "p" or t == "f" or t == "c"      # canteiro = terra nua (le como lavoura antes de lavrar)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
+	var calc: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "c"
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
 			var pos := Vector2i(i * T - T / 2, j * T - T / 2)
@@ -304,6 +351,11 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					var imd: Image = td.get_image()
 					imd.convert(Image.FORMAT_RGBA8)
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
+			var kc: String = _chave_tile({}, i, j, calc)
+			if kc != "llll":
+				var imc: Image = _tile_calcada(kc)
+				if imc != null:
+					base.blend_rect(imc, Rect2i(Vector2i.ZERO, imc.get_size()), pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
 				if not _agua_img.has(kw):
@@ -638,6 +690,11 @@ func atualizar(dt: float) -> void:
 	if sim.loc == "fazenda":
 		for i in range(_flores.size()):
 			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
+		for pm in _pomares:
+			var com: bool = sim.fruta_disponivel(String(pm.id))
+			var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
+			if pm.sp.texture != alvo_tx:
+				pm.sp.texture = alvo_tx
 	# luz do dia
 	var h: float = fposmod(sim.minute / 60.0, 24.0)
 	var c: Color

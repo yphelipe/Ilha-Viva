@@ -433,7 +433,7 @@ func _novo_dia() -> void:
 		hud.aviso("%s: +%d%% em %s" % [feira.nome, int(feira.bonus), feira.premia], Vector2(120, 154))
 
 func _texto_ok(t: String) -> String:
-	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido"}.get(t, "ok")
+	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "colher_fruta": "+laranjas", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
 	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso"}.get(m, "Nao da")

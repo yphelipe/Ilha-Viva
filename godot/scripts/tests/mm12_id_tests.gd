@@ -197,9 +197,9 @@ func _init() -> void:
 	var mob: int = 0
 	for id in ["vpoco", "vmesa", "vquadro", "vbanco1"]:
 		var po: Dictionary = _obj(L, id)
-		if not po.is_empty() and (L.terreno(Vector2i(int(po.x), int(po.y) + 1)) == "p" or L.terreno(Vector2i(int(po.x), int(po.y) - 1)) == "p"):
+		if not po.is_empty() and (L.terreno(Vector2i(int(po.x), int(po.y) + 1)) in ["p", "c"] or L.terreno(Vector2i(int(po.x), int(po.y) - 1)) in ["p", "c"]):
 			mob += 1
-	check(mob == 4, "praca com poco, barraca, quadro de avisos e banco assentes na terra batida (%d/4)" % mob)
+	check(mob == 4, "praca com poco, barraca, quadro de avisos e banco assentes na terra batida ou calcada (%d/4)" % mob)
 	# cada peca de cenario legivel tem micro-historia (texto curto)
 	var com_texto: int = 0
 	var longos: int = 0
