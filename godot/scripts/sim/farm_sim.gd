@@ -1308,7 +1308,7 @@ const ENCOMENDAS_MERCEARIA := ["galinha"]
 func semente_de_epoca(id: String) -> bool:
 	for c in Defs.CROPS.keys():
 		if String(Defs.CROPS[c].semente_item) == id:
-			return estacao(day + 1) in Defs.CROPS[c].estacoes   # a entrega e imediata, mas o plantio e no dia seguinte, no minimo
+			return estacao() in Defs.CROPS[c].estacoes   # entrega imediata; risco de maturacao e informado separadamente
 	return true
 
 func catalogo_mercearia() -> Array:

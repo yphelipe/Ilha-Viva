@@ -107,6 +107,29 @@ func rodar() -> void:
 		if id.begins_with("mel_") or id == "ampliacao":
 			obras = true
 	check(not obras, "mercearia nao vende obras da oficina")
+	# Estoque sazonal de compra IMEDIATA acompanha a data de hoje.
+	for d in [1,28,29,56,57,84,85,112,113]:
+		var fim = FarmSim.nova_carreira("recuperacao")
+		fim.day = d
+		var estoque: Array = []
+		for e in fim.catalogo_mercearia():
+			estoque.append(String(e.id))
+		for cu in Defs.CROPS:
+			var dados: Dictionary = Defs.CROPS[cu]
+			check(estoque.has(String(dados.semente_item)) == (fim.estacao() in dados.estacoes), "estoque da data atual dia=%d cultura=%s" % [d,cu])
+		check(estoque.has("racao") and estoque.has("galinha"),"insumos nao sazonais dia=%d" % d)
+	var virada = FarmSim.nova_carreira("recuperacao")
+	virada.day = 28
+	virada.minute = 600.0
+	frente(virada,Vector2i(6,7),"mercearia")
+	var pre: Dictionary = virada.para_dict()
+	check(virada.comprar_servico("semente_tomate","mercearia").motivo=="fora_de_epoca" and virada.para_dict()==pre,"tomate de verao nao antecipado para ultimo dia de primavera")
+	check(virada.comprar_servico("semente_nabo","mercearia").ok and virada.gold==160 and int(virada.inv.semente_nabo)==17,"nabo comprado no ultimo dia da primavera")
+	virada.day = 56
+	check(virada.semente_de_epoca("semente_milho") and not virada.semente_de_epoca("semente_abobora"),"ultimo dia de verao conserva estoque de verao")
+	check(virada.previsao_plantio("milho").estado=="risco_estacao","estoque nao equivale a previsao de colheita segura")
+	virada.day = 112
+	check(not virada.semente_de_epoca("semente_nabo"),"ultimo dia de inverno nao antecipa sementes de primavera")
 	frente(m, Vector2i(6, 7), "mercearia")
 	m.minute = 600.0
 	var base: Dictionary = m.para_dict()

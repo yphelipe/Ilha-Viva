@@ -1,0 +1,23 @@
+# MM17 | Auditoria independente da MM16-E
+Data 09/12/2026. Claude 68d7648 (CI 48355374576 verde, APK exportado); Jarbas 71f24dc (CI 48354551757 verde). Análise de FarmSim, bot_jogador, inicio_sim, inicio_carreira_tests, dados JSONL e capturas reais 02,04,05. Não testado no S23. A nova carreira A 250 moedas / 12 sementes / 0 aves é recomendação de Jarbas para padrão Clássico, números finais dependem do Yan/balanceamento. Não alterar saves existentes. Defs.INICIOS.classico é o identificador legado (100/12/2), distinguir de dificuldade classico candidata em Perfis.
+
+## Economia: não interpretar saldo como receita
+Abertura A, 336 dias, sem cenário de perda:
+| Estratégia | Saldo final | Vendas acumuladas | Aves no fim | Colheitas |
+| --- | ---: | ---: | ---: | ---: |
+| agricultor | 14466 | 98938 | 8 | 1142 |
+| pescador | 108233 | 152561 | 8 | 0 |
+| mista | 62946 | 178196 | 8 | 1146 |
+Pescador/agricultor = 7,48x saldo final, mas 1,54x receita bruta total. O agricultor termina com casa3, enxada3, irrigação2, roça2, regador3; pescador casa1, enxada1, irrigação0, roça0, regador1, lagoa3 e vara3. Mista vende mais que pesca. Não dizer que pesca tem 7,7 vezes lucro intrínseco: o saldo inclui investimento/recompensas e as três estratégias criam galinhas. Não cortar preço de peixe arbitrariamente. Bot.ir escreve pos diretamente e contabiliza distância estimada, bot.fazer cobra 5 min por ação; bot.dia força acerto da pesca e usa gasto estimado (62 min por lance após chegada), sem simular integralmente relógio, rotas e minigame. A prova de caminho por mover() pertence ao teste novo, não às 27 execuções. Os dados sustentam viabilidade sob as estratégias testadas, não ausência universal de softlock. A anotação dia_primeira_reforma detecta qualquer melhoria, não necessariamente reforma da casa.
+
+## Correção objetiva de comércio
+A compra imediata de sementes consultava estacao(day+1). Na última data de primavera apresentava tomate antes da estação, e no último dia de verão removia milho e antecipava abóbora. Corrigido para estacao() com regressão para dias 1/28/29/56/57/84/85/112/113, compra e recusa sem alteração de estado e risco de plantio separado. Aviso de maturação deve ser exibido na loja na próxima fase. A estrada pode continuar vendendo encomendas de outra estação como fallback até definir regra própria. Não mudar preços, saldos, progresso, arte ou schema nesta correção.
+
+## Próxima execução de economia
+Registrar receita bruta por fonte, gastos com sementes/ração/animais/melhorias, recompensas, patrimônio separado de caixa, produção, minuto ativo, energia, falha/acerto, custo da ação, tempo disponível, quantidade de cultivos realmente acessíveis e tempo até marcos. Distinguir perfis realmente especializados (sem comprar automaticamente toda melhoria/aves), estratégia mista, coleta e jogador novo. Rodar acertos determinísticos de pesca 50/70/90/100% em múltiplos dias/seeds; medir a janela real do minigame, caminhos e loja, congelamento de tempo e impacto de upgrade. Verificar capacidade efetiva de canteiros, risco sazonal, compras imediatas. Testar políticas de preço estável, demanda diária ou semanal e pesca com estoques ecológicos, sem punição arbitrária por jogar um ofício. Se adotar saturação, cotação e liquidação da mesma remessa devem usar idêntica função e estado, sem contornar via venda em lotes/loja, persistência e regra de transição transparente. Beneficiar agricultura/pecuária por novas culturas, produtividade, qualidade, processamento e expansão real; não inventar recursos gratuitos. Só mudar economia dos saves existentes com decisão explícita e migração/teste.
+
+## Revisão visual
+Captura 02: galinheiro vazio, HUD 250, campo e caminhos ainda muito uniformes, casa/galinheiro íntegros sem aparência de reforma progressiva. Capturas 04/05: siglas SNb/SMl/Raç/Gal, ausência de previsão de cultivo e organização em lista simples. HUD do fundo é fazenda 06h: evidência de tela/compra de teste, não caminhada em loja aberta. Teste de movimento separado cobre chegada ao balcão. Precisamos de capturas físicas dentro da mercearia durante horário, fluxo ida/volta, ícones reais, informações de compra/quantidade/previsão, diálogo da Lúcia e estados de estoque/horário. Sem aceite artístico.
+
+## Integração MM17
+Merge preserva ledger e código do Claude; adiciona preparação H e perfis puros. Rodar registro de H na sessão PixelLab autenticada depois de CI e reconciliação, sem substituir saldo. CI combinada ainda não confirmada na publicação. Continuar todas as frentes, iniciar produção em massa por famílias e não ficar parado no estudo econômico.
