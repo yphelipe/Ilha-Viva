@@ -14,3 +14,10 @@
 - [ ] Todos os repousos/caminhadas passam `tools/check_personagens.py`; ações com ferramentas inspecionadas quadro a quadro, corpo separado do envelope da ferramenta.
 - [ ] Lado a lado no mesmo plano, zoom e câmera: protagonista, NPC, portas, animais e construções. Comparar proporções, âncoras e movimento, não só tamanho do canvas.
 - [ ] Referência Stardew específica, amostra PixelLab original e evidência de revisão. Aprovação artística não inferida de CI ou relatório do produtor.
+
+## Gate de comparação MM08-C
+- [ ] Ficha visual da família e três referências concretas (catálogo MM08-C).
+- [ ] Cena completa antes/depois, mesmo zoom e plano; hierarquia de silhuetas e materiais.
+- [ ] Porta/pegada/base e oclusão comprovadas em caminhada e contato reais.
+- [ ] Melhorias perceptíveis sem descaracterização, não somente contagem, saturação ou CI.
+- [ ] Atualizar GDD, Obsidian, skill, manifesto, ledger e checkpoint; separar validação técnica e visual.

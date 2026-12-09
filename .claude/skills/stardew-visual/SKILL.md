@@ -46,3 +46,6 @@ Ler `Obsidian/METODO_GERACAO_PIXELLAB.md`. Resumo: contorno só `selective outli
 
 ## Orçamento após o incidente MM07
 Não confundir estimativa com teto remoto. Lotes encerrados e categorias sem autorização explícita não pagam. Custo desconhecido exige calibração única, reserva explícita no ledger e aceite de Yan para a exposição máxima; a API pode cobrar acima da estimativa. Incidente de cobrança ou job sem terminal interrompe novas chamadas até reconciliação. Nunca apagar lock/pendência para prosseguir. Aumentar orçamento não reduz o rigor artístico.
+
+## Biblioteca obrigatória de pesquisa MM08-C
+Antes de gerar ou auditar, consultar `Obsidian/ESTUDO_PRODUCAO_STARDEW_MM08.md`, `Obsidian/GALERIA_STARDEW_MM08.md` e `Obsidian/referencias/stardew_catalogo_mm08.json`. A biblioteca recupera o acervo histórico e novas referências por URL. Comparar pelo menos três referências pertinentes, com cenas completas e a família interna aprovada. Ficha de arquitetura (projeção, porta, base, pegada, materiais) obrigatória; mesma linguagem não significa mesmo formato de telhado. A qualidade Stardew Valley melhorado é critério de produto, não meta opcional. Nunca usar pixels de Stardew em geração ou runtime. Reprovar diferenças de família antes de declarar pronto.
