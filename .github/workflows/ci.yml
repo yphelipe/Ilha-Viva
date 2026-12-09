@@ -93,6 +93,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/culinaria_economia_tests.gd 2>&1 | tee culinaria_economia.log
           grep -qx CULINARIA_ECONOMIA_OK culinaria_economia.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' culinaria_economia.log; then exit 1; fi
+      - name: MM09-B manejo do solo, agua, rotacao e save v6
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/manejo_solo_tests.gd 2>&1 | tee manejo_solo.log
+          grep -qx MANEJO_SOLO_OK manejo_solo.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' manejo_solo.log; then exit 1; fi
       - name: Partida longa (3 anos, economia, bloqueios de progressao, save no meio)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/longrun_tests.gd 2>&1 | tee longrun.log

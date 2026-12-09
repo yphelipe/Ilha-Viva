@@ -2,6 +2,7 @@ extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
+const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
@@ -290,10 +291,12 @@ func previsao_plantio(cultura: String, d: int = -1) -> Dictionary:
 
 ## Resumo dos canteiros existentes; plantas maduras nao precisam crescer.
 func resumo_lavoura() -> Dictionary:
-	var r: Dictionary = {"plantadas": 0, "maduras": 0, "regar": 0, "livres": 0}
+	var r: Dictionary = {"plantadas": 0, "maduras": 0, "regar": 0, "livres": 0, "solo_bem_cuidado": 0, "umidas": 0}
 	for c in soil.keys():
 		var s: Dictionary = soil[c]
 		var cultura: String = String(s.get("cultura", ""))
+		if bool(s.get("lavrado", false)) and ManejoSolo.saude(s) >= ManejoSolo.LIMIAR_RETENCAO:
+			r.solo_bem_cuidado += 1
 		if cultura == "":
 			if bool(s.get("lavrado", false)):
 				r.livres += 1
@@ -305,6 +308,8 @@ func resumo_lavoura() -> Dictionary:
 			r.maduras += 1
 		elif not bool(s.get("molhado", false)):
 			r.regar += 1
+		else:
+			r.umidas += 1
 	return r
 
 ## Feira do dia (Defs.FEIRAS) ou {}. `d` = dia absoluto (padrao: hoje).
@@ -463,8 +468,8 @@ func contexto() -> Dictionary:
 				return {"tipo": "encher", "rotulo": "Encher regador", "ok": water < capacidade_agua()}
 			if s.get("lavrado", false) and not s.get("molhado", false):
 				return {"tipo": "regar", "rotulo": "Regar", "ok": water > 0}
-			if s.get("lavrado", false) and s.get("molhado", false) and clima == "chuva":
-				return {"tipo": "nada", "rotulo": "A chuva já regou", "ok": false}
+			if s.get("lavrado", false) and s.get("molhado", false):
+				return {"tipo": "nada", "rotulo": "A chuva já regou" if clima == "chuva" else "Solo já úmido", "ok": false}
 		"sementes":
 			if s.get("lavrado", false) and String(s.get("cultura", "")) == "":
 				var cp: String = cultura_para_plantar()
@@ -508,12 +513,14 @@ func usar() -> Dictionary:
 		"lavrar":
 			s.lavrado = true
 			# A chuva continua caindo durante o dia: solo recém-lavrado também fica úmido.
-			s.molhado = clima == "chuva"
+			s.molhado = false
+			if clima == "chuva":
+				ManejoSolo.regar(s)
 			soil[c] = s
 		"encher":
 			water = capacidade_agua()
 		"regar":
-			s.molhado = true
+			ManejoSolo.regar(s)
 			soil[c] = s
 			water -= 1
 		"plantar":
@@ -526,6 +533,7 @@ func usar() -> Dictionary:
 		"colher":
 			var cu: String = String(s.cultura)
 			inv[Defs.CROPS[cu].item] = int(inv.get(Defs.CROPS[cu].item, 0)) + 1
+			ManejoSolo.colher(s, cu)
 			s.cultura = ""
 			s.idade = 0
 			soil[c] = s
@@ -925,12 +933,11 @@ func _motivo(tipo: String) -> String:
 ## Dormir: cultivos regados crescem 1 dia, solo seca, ovos novos, remessa é vendida, energia volta. `tarde` = desmaiou às 02:00.
 func dormir(tarde: bool) -> void:
 	pescas_hoje = 0
+	var proximo_clima: String = clima_forcado if clima_forcado != "" else clima_do_dia(day + 1)
+	var proxima_estacao: int = estacao(day + 1)
 	for c in soil.keys():
 		var s: Dictionary = soil[c]
-		if String(s.cultura) != "" and s.molhado:
-			s.idade = mini(int(s.idade) + 1 + (1 if bool(s.get("adubado", false)) else 0), int(Defs.CROPS[String(s.cultura)].dias))
-			s.adubado = false                       # o adubo e gasto na noite em que a planta cresce (se nao foi regada, espera)
-		s.molhado = false
+		ManejoSolo.noite(s, proxima_estacao, proximo_clima)
 		soil[c] = s
 	var venda: int = 0
 	var extra_feira: int = 0
@@ -984,13 +991,14 @@ func dormir(tarde: bool) -> void:
 			if String(s2.cultura) != "" and not planta_em_epoca(String(s2.cultura)):
 				s2.cultura = ""
 				s2.idade = 0
+				s2.adubado = false
 				perdas_estacao += 1
 				soil[c] = s2
 		_ev("virou_estacao")
 	if clima == "chuva":
 		for c in soil.keys():
 			if soil[c].lavrado:
-				soil[c].molhado = true
+				ManejoSolo.regar(soil[c])
 	for k in entregas.keys():
 		var q: int = int(entregas[k])
 		if String(k).begins_with("mel_"):
@@ -1017,12 +1025,14 @@ func dormir(tarde: bool) -> void:
 # ---------------------------------------------------------------- salvamento
 func para_dict() -> Dictionary:
 	var sl: Array = []
+	var manejo: Array = []
 	for c in soil.keys():
 		var s: Dictionary = soil[c]
 		sl.append([c.x, c.y, 1 if s.lavrado else 0, 1 if s.molhado else 0, String(s.cultura), int(s.idade), 1 if bool(s.get("adubado", false)) else 0])
+		manejo.append(ManejoSolo.linha(c, s))
 	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
 			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "despensa": despensa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
-			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
+			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
 			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
@@ -1034,7 +1044,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, Defs.SAVE_VERSION]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, Defs.SAVE_VERSION]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
@@ -1150,6 +1160,10 @@ static func validar(d: Variant) -> String:
 			return "idade de cultura invalida"
 		# Saves anteriores podiam acumular idade acima de 99 em plantas maduras.
 		# Normalizar na leitura sem perder a colheita.
+	if int(d.versao) >= 6:
+		var erro_manejo: String = ManejoSolo.validar(d.solo, d.get("manejo_solo", null))
+		if erro_manejo != "":
+			return erro_manejo
 	return ""
 
 ## Carrega de um dicionário já validado. Devolve "" ou o motivo; em caso de erro o estado atual não é alterado.
@@ -1211,6 +1225,8 @@ func de_dict(d: Variant) -> String:
 		var cultura: String = String(s[4])
 		var idade: int = int(minf(float(s[5]), float(Defs.CROPS[cultura].dias))) if cultura != "" else 0
 		soil[Vector2i(int(s[0]), int(s[1]))] = {"lavrado": int(s[2]) == 1, "molhado": int(s[3]) == 1, "cultura": cultura, "idade": idade, "adubado": s.size() == 7 and int(s[6]) == 1 and cultura != ""}
+	if int(d.versao) >= 6:
+		ManejoSolo.carregar(soil, d.manejo_solo)
 	return ""
 
 const SAVE_PATH: String = "user://save_slot1.json"

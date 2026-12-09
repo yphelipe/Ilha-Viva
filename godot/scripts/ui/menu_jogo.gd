@@ -222,7 +222,8 @@ func _planejar() -> void:
 	var r: Dictionary = sim.resumo_lavoura()
 	Estilo.rotulo(corpo, fonte, Vector2(0, 44), "Hoje: %s | %d dia(s) após hoje nesta estação" % [sim.data_texto(), Defs.DIAS_ESTACAO - sim.dia_da_estacao()], destaque)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 57), "Plantadas: %d  |  Maduras: %d  |  Regar: %d  |  Livres: %d" % [r.plantadas, r.maduras, r.regar, r.livres])
-	Estilo.rotulo(corpo, fonte, Vector2(0, 75), "Plantio hoje: estimativa com rega diária, sem adubo", destaque)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 69), "Solo bem cuidado: %d  |  Plantas já úmidas: %d" % [r.solo_bem_cuidado, r.umidas], Color(0.65, 0.95, 0.65))
+	Estilo.rotulo(corpo, fonte, Vector2(0, 83), "Plantio hoje: estimativa com rega diária, sem adubo", destaque)
 	var culturas: Array = Defs.CROPS.keys()
 	var paginas: int = maxi(1, ceili(float(culturas.size()) / PLANEJAMENTO_CAP))
 	planejamento_pagina = clampi(planejamento_pagina, 0, paginas - 1)
@@ -230,7 +231,7 @@ func _planejar() -> void:
 	for i in range(inicio, mini(inicio + PLANEJAMENTO_CAP, culturas.size())):
 		var id: String = String(culturas[i])
 		var plano: Dictionary = sim.previsao_plantio(id)
-		var y: float = 91.0 + (i - inicio) * 27.0
+		var y: float = 99.0 + (i - inicio) * 27.0
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | %d noites | sementes: %d" % [Defs.CROPS[id].nome, plano.noites, plano.sementes])
 		var msg: String
 		var cor: Color

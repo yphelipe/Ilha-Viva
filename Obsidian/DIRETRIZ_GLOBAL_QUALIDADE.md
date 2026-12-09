@@ -59,3 +59,9 @@ MM08-C2 tecnicamente validada (CI 48206822789, UI 120 checks, APK debug exportad
 
 ### MM09-A (candidato)
 Culinária: novos preços-base e cotação contextual propostos; teste anual de cesta idêntica e vendas reais incorporados à CI. Ainda não validado no Godot/aparelho neste commit. Estratégias de produção completas e processamento com máquinas continuam pendentes.
+
+
+## MM09-B | Manejo do solo e retenção de água (candidato)
+- Referências consultadas: USDA NRCS https://www.nrcs.usda.gov/conservation-basics/soil/soil-health/soil-health-for-water-quality-and-quantity e https://www.nrcs.usda.gov/getting-assistance/other-topics/organic/nrcs-assistance-for-organic-farmers/healthy-soils. Matéria orgânica, estrutura e rotação influenciam retenção e saúde do solo. Índice 0–100 e coeficientes são decisões de gameplay, não medições científicas. Descanso até o neutro pressupõe resíduos implícitos; solo nu real não é recomendado.
+- Índice neutro 50; colheita repetida −8, alternada/primeira −4; adubo consumido em crescimento +12 e mantém bônus de crescimento existente; repouso recupera 2 até 50. A partir de 80, água nova pode sustentar uma noite adicional, exceto inverno e verão ensolarado. Reserva é consumida uma vez, chuva/rega renovam. Sem penalidade nova de crescimento por índice baixo: benefício opcional, sem grind obrigatório. Geada limpa adubo pendente. Aba Planejar informa plantas úmidas e solo bem cuidado. Não há irrigador físico ou arte nova.
+- Save v6: novo campo manejo_solo separado, valida um registro por canteiro, coordenadas, faixa, última cultura e reserva. v1–v5 migram para índice neutro mantendo as antigas linhas de solo, umidade e culturas. Não fazer downgrade de v6 para versão anterior. Testes de fluxo, clima, adubação, rotação, limite, migração, estado inválido sem mutação, continuidade e CI. Validação ainda pendente; sem PixelLab gasto.
