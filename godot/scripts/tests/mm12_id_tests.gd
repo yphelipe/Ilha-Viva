@@ -167,7 +167,7 @@ func _init() -> void:
 		var tipos: Dictionary = {}
 		var n: int = 0
 		for p in L.objects:
-			if dono.get(String(p.id), "") == id:
+			if dono.get(String(p.id), "") == id and not String(p.get("cond", "")).begins_with("andamento"):    # H1: pilhas de canteiro sao transitorias, nao identidade do quintal
 				tipos[String(p.tipo)] = true
 				n += 1
 		var ident: Array = []
@@ -179,7 +179,7 @@ func _init() -> void:
 		check(n >= 2, "lote %s tem quintal com >=2 pecas proprias (%d: %s)" % [id, n, str(tipos.keys())])
 		var func_ok: bool = false
 		for g in o.gatilhos:
-			if String(g.tipo).begins_with("sala:") or String(g.tipo) == "ler":
+			if String(g.tipo).begins_with("sala:") or String(g.tipo) in ["ler", "obra"]:    # H1: a ruina oferece reforma (obra) em vez de so observar
 				func_ok = true
 		check(func_ok, "lote %s tem funcao jogavel (entrar ou observar)" % id)
 	for i in range(LOTES_POVO.size()):

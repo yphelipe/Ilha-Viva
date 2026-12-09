@@ -1,0 +1,80 @@
+extends CanvasLayer
+## MM17-H1 | Casa de Beneficiamento (a cabana reformada): maquina generica de entrada -> tempo -> saida com capacidade. Receitas em data/projetos_propriedade.json.
+const Defs = preload("res://scripts/sim/defs.gd")
+const Estilo = preload("res://scripts/ui/estilo.gd")
+const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
+signal fechado
+var sim: Object
+var fonte: Font
+var status: Label
+var painel: NinePatchRect
+var lista: Control
+var botoes: Dictionary = {}
+const LARG: float = 360.0
+const PASSO: float = 22.0
+const MOTIVOS := {"maquina_cheia": "Todas as bancadas estão em uso.", "faltam_ingredientes": "Faltam ingredientes.", "casa_fechada": "A casa ainda não foi reformada.", "longe_da_maquina": "Fique de frente para a porta."}
+
+func abrir(s: Object, f: Font) -> void:
+	sim = s
+	fonte = f
+	layer = 20
+	Estilo.fundo(self, 0.5)
+	var rec: Dictionary = ObrasProp.receitas()
+	var alt: float = 86.0 + PASSO * rec.size()
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
+	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Casa de Beneficiamento")
+	lista = Control.new()
+	lista.position = Vector2(0, 30)
+	painel.add_child(lista)
+	status = Estilo.rotulo(painel, fonte, Vector2(14, alt - 22), "")
+	status.size = Vector2(LARG - 90, 16)
+	Estilo.botao(painel, fonte, Vector2(LARG - 62, alt - 24), Vector2(50, 18), "Fechar", fechar_menu, false).name = "fechar"
+	_monta()
+
+func _monta() -> void:
+	for c in lista.get_children():
+		lista.remove_child(c)
+		c.queue_free()
+	botoes.clear()
+	var y: float = 0.0
+	var rec: Dictionary = ObrasProp.receitas()
+	for rid in rec.keys():
+		var r: Dictionary = rec[rid]
+		var ing: Array = []
+		for k in r.ing.keys():
+			ing.append("%d/%d %s" % [int(sim.inv.get(k, 0)), int(r.ing[k]), String(Defs.ITENS[k].nome).to_lower()])
+		Estilo.rotulo(lista, fonte, Vector2(14, y), "%s x%d" % [String(r.rotulo), int(r.qtd)])
+		Estilo.rotulo(lista, fonte, Vector2(14, y + 9), ", ".join(ing) + " | %d dia(s)" % int(r.dias), Color(0.8, 0.74, 0.6))
+		var b: Button = Estilo.botao(lista, fonte, Vector2(LARG - 78, y + 1), Vector2(66, 18), "Processar", func() -> void: _iniciar(String(rid)), false)
+		b.name = "proc_" + String(rid)
+		b.disabled = ObrasProp.ben_motivo(sim, String(rid)) != ""
+		botoes[String(rid)] = b
+		y += PASSO
+	var fila: Array = []
+	for e in sim.beneficio:
+		fila.append("%s (%s)" % [String(ObrasProp.receitas()[String(e.r)].rotulo), "pronto" if int(e.pronto) <= sim.day else "dia %d" % int(e.pronto)])
+	Estilo.rotulo(lista, fonte, Vector2(14, y + 4), "Bancadas %d/%d: %s" % [sim.beneficio.size(), ObrasProp.capacidade_beneficio(), ", ".join(fila) if not fila.is_empty() else "livres"], Color(0.98, 0.93, 0.78))
+	if ObrasProp.ben_prontos(sim) > 0:
+		var rb: Button = Estilo.botao(lista, fonte, Vector2(14, y + 18), Vector2(96, 16), "Recolher", _recolher, false)
+		rb.name = "recolher"
+
+func _iniciar(rid: String) -> void:
+	var r: Dictionary = ObrasProp.ben_iniciar(sim, rid)
+	status.text = "Na bancada." if r.ok else String(MOTIVOS.get(String(r.motivo), "Não deu."))
+	_monta()
+
+func _recolher() -> void:
+	var r: Dictionary = ObrasProp.ben_recolher(sim)
+	if r.ok:
+		var t: Array = []
+		for k in r.itens.keys():
+			t.append("%d %s" % [int(r.itens[k]), String(Defs.ITENS[k].nome).to_lower()])
+		status.text = "Recolhido: " + ", ".join(t)
+	else:
+		status.text = "Nada pronto."
+	_monta()
+
+func fechar_menu() -> void:
+	fechado.emit()
+	queue_free()

@@ -54,7 +54,7 @@ func rodar() -> void:
 	var ids: Array = []
 	for e in s.catalogo_oficina():
 		ids.append(String(e.id))
-	check(ids.size() == 5 and not ids.has("semente_nabo") and ids.has("mel_casa"), "lista de obras distinta do comercio")
+	check(ids.size() == 7 and not ids.has("semente_nabo") and ids.has("mel_casa") and ids.has("madeira") and ids.has("pedra"), "lista de obras distinta do comercio (H1: Bento tambem vende madeira e pedra)")
 	s.gold = 0
 	var b: Dictionary = s.para_dict()
 	check(not s.comprar_servico("mel_casa","oficina").ok and s.para_dict()==b, "sem moedas: recusa atomica")

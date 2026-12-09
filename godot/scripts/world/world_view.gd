@@ -20,6 +20,8 @@ var jogador: Sprite2D
 var camera: Camera2D
 var luz: CanvasModulate
 var objetos_nodes: Dictionary = {}
+var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
+var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lote escolhido
 var _frame_t: float = 0.0
 var _andando: bool = false
 var _anim_acao: String = ""
@@ -44,6 +46,9 @@ const SPRITES := {
 	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
 	"casa_teo": {"arte": "sprites/casa_teo_v2", "ancora": "canto"},     # MM12-ID: empena de ardosia + galpao de redes (substitui o chale f1, parecido demais com as outras casas)
 	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
+	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
+	"celeiro": {"arte": "sprites/celeiro_f3", "ancora": "canto"},               # MM17-H1: celeiro 142x86 na caixa 9x6; silo na porta grande
+	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
 	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
 	"poco": {"arte": "sprites/poco_f1", "ancora": "canto"},
 	"banco": {"arte": "sprites/banco_f1", "ancora": "canto"},
@@ -131,6 +136,9 @@ const SOMBRAS := {
 	"casa_teo": {"rx": 44.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
+	"cabana": {"rx": 52.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
+	"celeiro": {"rx": 62.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
+	"galhada": {"rx": 9.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
 	"poco": {"rx": 14.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"banco": {"rx": 14.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
 	"rack_peixe": {"rx": 20.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
@@ -201,6 +209,8 @@ func iniciar(s: Object) -> void:
 		no.add_child(sp)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
+		if o.has("cond") and not String(o.tipo) in ["composteira", "reservatorio"]:
+			_cond_nodes.append([String(o.id), no])
 		if String(o.tipo) == "composteira":
 			_comp_sp = sp
 			_comp_x = float(int(o.x) * T)
@@ -691,6 +701,40 @@ func _atualiza_reservatorio() -> void:
 	_res_sp.texture = tx
 	_res_sp.position = Vector2(_res_x + float(int((2 * T - tx.get_width()) / 2)), -float(tx.get_height()))
 
+## Objetos condicionais (obra pronta/em andamento, recurso coletado) seguem o estado da simulacao; so ao ar livre.
+func _atualiza_condicionais() -> void:
+	if not _exterior_visivel():
+		return
+	for e in _cond_nodes:
+		var v: bool = sim.lay.ativo(String(e[0]))
+		if e[1].visible != v:
+			e[1].visible = v
+
+## Previa da obra: o sprite do projeto, translucido, na posicao do lote/ruina quando o dialogo de obra esta aberto (sim.previa_obra).
+func _atualiza_previa() -> void:
+	var pv: Dictionary = sim.previa_obra
+	if pv.is_empty() or not _exterior_visivel():
+		if _previa != null:
+			_previa.visible = false
+		return
+	if _previa == null:
+		_previa = Node2D.new()
+		_previa.z_index = 50
+		var spv: Sprite2D = Sprite2D.new()
+		spv.name = "sp"
+		spv.centered = false
+		_previa.add_child(spv)
+		mundo.add_child(_previa)
+	var spr: Sprite2D = _previa.get_node("sp")
+	var tx: Texture2D = Art.tex(String(pv.arte))
+	if tx == null:
+		_previa.visible = false
+		return
+	spr.texture = tx
+	spr.position = Vector2(float(int(pv.x) * T) + float(pv.get("ox", 0)), float((int(pv.y) + 1) * T) - tx.get_height())
+	spr.modulate = Color(0.75, 0.95, 1.0, 0.62)
+	_previa.visible = true
+
 func acao_ativa() -> bool:
 	return _anim_acao != ""
 
@@ -713,6 +757,8 @@ func atualizar(dt: float) -> void:
 	_atualiza_moradores(dt)
 	_atualiza_composteira()
 	_atualiza_reservatorio()
+	_atualiza_condicionais()
+	_atualiza_previa()
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = pos_visual(sim.pos).round()

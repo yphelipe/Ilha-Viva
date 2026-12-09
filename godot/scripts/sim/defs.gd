@@ -8,6 +8,8 @@ const SAVE_VERSION_PLANTAS: int = 10
 # MM17: somente carreiras configuradas escrevem v11; builds anteriores recusam
 # em vez de perder silenciosamente modo e dificuldade.
 const SAVE_VERSION_CARREIRA: int = 11
+# MM17-H1: obras, recursos coletados, beneficiamento e silo (so quando usados); builds anteriores recusam em vez de perder a obra.
+const SAVE_VERSION_OBRAS: int = 12
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)
@@ -61,6 +63,8 @@ const CATALOGO := [
 	{"id": "racao", "rotulo": "Ração x6", "preco": 24, "qtd": 6},
 	{"id": "galinha", "rotulo": "Galinha", "preco": 300, "qtd": 1},
 	{"id": "ampliacao", "rotulo": "Ampliar galinheiro (+2 vagas)", "preco": 600, "qtd": 1},
+	{"id": "madeira", "rotulo": "Madeira serrada x4", "preco": 72, "qtd": 4},
+	{"id": "pedra", "rotulo": "Pedra de cantaria x3", "preco": 84, "qtd": 3},
 ]
 ## Feiras sazonais (uma por estacao, dia fixo do calendario): na caixa de remessa o mercado paga `bonus` % a mais pelas categorias (`tipo` de ITENS) premiadas. Sem arte nova.
 const FEIRAS := [
@@ -117,6 +121,11 @@ const ITENS := {
 	"sopa_tomate": {"nome": "Sopa de tomate", "tipo": "prato", "venda": 200, "comer": 60},
 	"molho_peixe": {"nome": "Truta ao molho", "tipo": "prato", "venda": 115, "comer": 58},
 	"adubo": {"nome": "Adubo", "tipo": "insumo"},
+	"madeira": {"nome": "Madeira", "tipo": "material"},      # MM17-H1: galhadas da propriedade (rebrotam) ou serrada no Bento; sem venda
+	"pedra": {"nome": "Pedra", "tipo": "material"},          # MM17-H1: pedras soltas do terreno (removidas para sempre) ou cantaria do Bento; sem venda
+	"farinha": {"nome": "Farinha de mandioca", "tipo": "processado", "venda": 190},   # MM17-H1: Casa de Beneficiamento (ver data/projetos_propriedade.json)
+	"fuba": {"nome": "Fubá de milho", "tipo": "processado", "venda": 150},
+	"achard": {"nome": "Achard de tomate", "tipo": "processado", "venda": 170},
 }
 ## Pratos: valor base <= venda dos ingredientes; feiras permitem oportunidade sazonal limitada (MM09-A).
 const RECEITAS := [

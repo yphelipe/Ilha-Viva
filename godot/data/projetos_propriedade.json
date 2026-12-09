@@ -1,0 +1,85 @@
+{
+	"schema": 1,
+	"nota": "MM17-H1: projetos de obra por dados. Custo unico (moedas + materiais do inventario), prazo em dias, estado persistente (obras no save v12). Funcao so existe quando a obra esta pronta.",
+	"projetos": {
+		"reforma_cabana": {
+			"nome": "Reformar a cabana da estrada",
+			"resumo": "Telhado novo, parede refeita e lareira acesa: vira a Casa de Beneficiamento do povoado.",
+			"custo": {
+				"ouro": 480,
+				"madeira": 10,
+				"pedra": 6
+			},
+			"prazo": 3,
+			"local": "fixo",
+			"pre": {
+				"dia_min": 3
+			},
+			"funcao": "beneficio",
+			"pronto": "A cabana foi reformada. A Casa de Beneficiamento esta aberta.",
+			"previa": {
+				"arte": "sprites/casa_vila_b_f4",
+				"ox": 5,
+				"x": 43,
+				"y": 8
+			}
+		},
+		"celeiro": {
+			"nome": "Construir o celeiro",
+			"resumo": "Silo de racao que alimenta o bando toda manha e abriga o estoque da propriedade.",
+			"custo": {
+				"ouro": 900,
+				"madeira": 16,
+				"pedra": 10
+			},
+			"prazo": 4,
+			"local": "lote",
+			"lotes": [
+				"sul_a",
+				"sul_b",
+				"sul_c"
+			],
+			"pre": {
+				"vagas_min": 6
+			},
+			"funcao": "silo",
+			"pronto": "O celeiro esta de pe. O silo ja recebe racao.",
+			"previa": {
+				"arte": "sprites/celeiro_f3",
+				"ox": 0
+			}
+		}
+	},
+	"beneficio": {
+		"capacidade": 2,
+		"receitas": {
+			"farinha": {
+				"rotulo": "Farinha de mandioca",
+				"ing": {
+					"mandioca": 3
+				},
+				"qtd": 2,
+				"dias": 1
+			},
+			"fuba": {
+				"rotulo": "Fuba de milho",
+				"ing": {
+					"milho": 3
+				},
+				"qtd": 2,
+				"dias": 1
+			},
+			"achard": {
+				"rotulo": "Achard de tomate",
+				"ing": {
+					"tomate": 3
+				},
+				"qtd": 2,
+				"dias": 1
+			}
+		}
+	},
+	"silo": {
+		"capacidade": 60
+	}
+}

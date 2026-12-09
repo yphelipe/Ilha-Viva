@@ -11,6 +11,8 @@ var expansoes: Array = []        # [{id, nivel, rect:[x0,y0,x1,y1]}]: gramado re
 var interior: Dictionary = {}    # sala "casa": {w,h,rows,objetos,cama:[x,y],porta:[x,y]}
 var salas: Dictionary = {}       # MM12-1: salas extras (id -> {nome,w,h,rows,arte,objetos,saida,spawn,fora,balcao,abre,fecha}); "casa" continua em `interior`
 var _block: Dictionary = {}
+var _block_alt: Dictionary = {}   # MM17-H1: celula -> ids adicionais (objetos condicionais que trocam de lugar: ruina/cabana, canteiro/celeiro compartilham pegada)
+var lotes: Dictionary = {}        # MM17-H1: lotes de obra reservados {id: {nome, rect:[x0,y0,x1,y1]}} (rect inclui pegada + 2 linhas de calcada)
 var _cond_de: Dictionary = {}     # id de objeto -> condicao (MM11: reservatorio so existe com a rede de gotejo; decidido em tempo de execucao, nada vai ao save)
 var cond_fn: Callable = Callable()
 var _rows_base: Array = []
@@ -33,6 +35,7 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 	l.salas = d.get("salas", {})
 	l.expansoes = d.get("expansoes", [])
 	l.superficies = d.get("superficies", {})
+	l.lotes = d.get("lotes", {})
 	for id in l.superficies:
 		for xy in l.superficies[id]:
 			l._superficie_em[Vector2i(int(xy[0]), int(xy[1]))] = String(id)
@@ -41,12 +44,19 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 
 func _indexar() -> void:
 	_block.clear()
+	_block_alt.clear()
 	_cond_de.clear()
 	for o in objects:
 		if o.has("cond"):
 			_cond_de[String(o.id)] = String(o.cond)
 		for c in o.get("bloqueia", []):
-			_block[Vector2i(int(o.x) + int(c[0]), int(o.y) + int(c[1]))] = o.id
+			var cel: Vector2i = Vector2i(int(o.x) + int(c[0]), int(o.y) + int(c[1]))
+			if _block.has(cel) and String(_block[cel]) != String(o.id):
+				if not _block_alt.has(cel):
+					_block_alt[cel] = []
+				_block_alt[cel].append(o.id)
+			else:
+				_block[cel] = o.id
 
 ## Roca do leste: converte em canteiro os gramados reservados ate o `nivel` da melhoria. Idempotente; so toca celulas ainda gramadas e sem objeto.
 func aplicar_expansoes(nivel: int) -> int:
@@ -102,7 +112,12 @@ func ativo(id: String) -> bool:
 
 func objeto_em(c: Vector2i) -> String:
 	var id: String = String(_block.get(c, ""))
-	return id if id != "" and ativo(id) else ""
+	if id != "" and ativo(id):
+		return id
+	for alt in _block_alt.get(c, []):
+		if ativo(String(alt)):
+			return String(alt)
+	return ""
 
 func gatilho(c: Vector2i) -> Dictionary:
 	for o in objects:
@@ -113,6 +128,10 @@ func gatilho(c: Vector2i) -> Dictionary:
 				var r: Dictionary = {"obj": o.id, "tipo": g.tipo, "texto": String(g.get("texto", ""))}
 				if g.has("servico"):
 					r["servico"] = String(g.servico)
+				if g.has("projeto"):
+					r["projeto"] = String(g.projeto)
+				if g.has("lote"):
+					r["lote"] = String(g.lote)
 				return r
 	return {}
 
@@ -334,3 +353,12 @@ func fruta_em(c: Vector2i) -> String:
 				_frutas[Vector2i(int(o.x), int(o.y))] = String(o.id)
 	return String(_frutas.get(c, ""))
 var _frutas: Dictionary = {}
+
+## Recurso de coleta do objeto ({item, qtd, rebrota}) ou {}: pedras soltas e galhadas (MM17-H1).
+func recurso_de(id: String) -> Dictionary:
+	if _recursos.is_empty():
+		for o in objects:
+			if o.has("recurso"):
+				_recursos[String(o.id)] = o.recurso
+	return _recursos.get(id, {})
+var _recursos: Dictionary = {}

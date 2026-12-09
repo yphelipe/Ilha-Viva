@@ -11858,6 +11858,30 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "a screw pine pandanus tree with prop roots, a thin trunk and spiral tufts of long sword shaped leaves, tropical, pixel a"
+  },
+  "sprites/galhada_f1": {
+   "file": "art_rejeitados/galhada_f1.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "e72c94d79c2b7e74b80701b75e58869465801bf376d4061c0ad154ca3b467889",
+   "pixellab_job": "H1_galhada_f1:sync",
+   "ledger_id": "H1_galhada_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "a small pile of fallen dry tree branches and twigs with a few thin grey brown sticks crossed, lying low on the ground, p | REJEITADO: disco chato de gravetos sem volume, mais fraco que lenha/toco/pedra; substituido por galhada_f2 (resposta bruta 32x32 preservada)"
+  },
+  "sprites/galhada_f2": {
+   "file": "godot/art/sprites/galhada_f2.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "6be5dbbcd66045985519972eb5e2c8b646944a79af7513640049996dbd25aab6",
+   "pixellab_job": "H1_galhada_f2:sync",
+   "ledger_id": "H1_galhada_f2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "two fallen tree branches with forked twigs and a few dry brown leaves, a thick brown branch lying diagonally over a thin | NAO aprovado por Yan; f2 escolhida sobre f1 por volume e leitura de galhos; sombra no proprio PNG"
   }
  }
 }

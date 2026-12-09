@@ -8,8 +8,26 @@ ROOT = Path(__file__).resolve().parents[1]
 SERVICOS = {"caixa", "composteira", "reservatorio"}
 DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
 
+def _exclusivos(a, b):
+    """Dois objetos condicionais que nunca existem juntos (ex.: ruina `!obra:X` e cabana `obra:X`, ou obra pronta x canteiro `andamento:X`)."""
+    ca, cb = a.get("cond") or "", b.get("cond") or ""
+    if not ca or not cb:
+        return False
+    def par(c):
+        neg = c.startswith("!")
+        tipo, _, alvo = c.lstrip("!").partition(":")
+        return neg, tipo, alvo.split("@")[-1]
+    na, ta, aa = par(ca)
+    nb, tb, ab = par(cb)
+    if aa != ab:
+        return False
+    if ta == tb == "obra" and na != nb:
+        return True
+    return not na and not nb and ta != tb and {ta, tb} <= {"obra", "andamento", "livre"}
+
 def auditar(d, ativos=True):
     erros, ocupadas = [], {}
+    por_id = {o["id"]: o for o in d["objects"]}
     objetos = [o for o in d["objects"] if not o.get("cond") or ativos]
     def terreno(x,y):
         return d["rows"][y][x] if 0 <= x < d["w"] and 0 <= y < d["h"] else "#"
@@ -20,7 +38,7 @@ def auditar(d, ativos=True):
             c = o["x"]+dx,o["y"]+dy
             if terreno(*c) in ("#", "w"):
                 erros.append(f"solido fora de solo: {o['id']} {c}")
-            if c in ocupadas:
+            if c in ocupadas and not _exclusivos(por_id[ocupadas[c]], o):
                 erros.append(f"sobreposicao: {ocupadas[c]} / {o['id']} {c}")
             ocupadas[c] = o["id"]
     # Uma plantacao futura nao pode perder area para decoracao de hoje.
@@ -67,7 +85,7 @@ def main():
     next(o for o in a["objects"] if o["id"]=="caixa")["x"]=12
     assert any("servico em caminho" in e for e in auditar(a))
     b=copy.deepcopy(d)
-    next(o for o in b["objects"] if o["id"]=="arbusto1").update(x=29,y=18)
+    next(o for o in b["objects"] if o["id"]=="arbusto3").update(x=29,y=18)
     assert any("sobreposicao" in e for e in auditar(b))
     # Controle negativo independente de uma especie ou coordenada futura.
     c=copy.deepcopy(d)

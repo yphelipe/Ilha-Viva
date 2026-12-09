@@ -486,7 +486,7 @@ _mata("ravenala_v", "ravenala", [(61, 3), (73, 3), (60, 8), (74, 8), (48, 8), (5
 _mata("banana_q", "bananeira", [(15, 4), (2, 9), (10, 10), (14, 10), (20, 11)], 2)                            # quintal da casa
 _mata("banana_v", "bananeira", [(55, 12), (60, 14), (63, 16), (57, 12), (55, 14)], 3)               # quintais do povoado
 _mata("hibisco_q", "hibisco", [(10, 8), (12, 8), (2, 8), (16, 10), (5, 8)], 4)                      # sebe florida da casa
-_mata("hibisco_v", "hibisco", [(43, 19), (47, 19), (55, 16), (59, 14), (62, 13), (66, 14), (50, 7), (45, 14), (49, 15), (61, 15), (69, 15), (42, 14), (48, 13)], 6)   # frentes e quintais do povoado
+_mata("hibisco_v", "hibisco", [(43, 19), (47, 19), (55, 16), (59, 14), (62, 13), (66, 14), (45, 14), (49, 15), (61, 15), (69, 15), (42, 14), (48, 13)], 6)   # frentes e quintais do povoado
 _mata("tamarindo_v", "tamarindo", [(53, 11), (53, 15), (42, 15), (42, 11), (60, 15), (73, 15)], 3)                     # sombra de rua do povoado (MM17)
 _mata("jacaranda_v", "jacaranda", [(51, 9), (55, 9), (53, 12), (67, 11), (75, 11), (69, 11), (73, 11), (76, 11), (52, 10), (56, 9)], 3)            # floracao azul na rua principal e na entrada leste (MM17)
 _mata("jacaranda_q", "jacaranda", [(20, 9), (21, 11), (4, 8), (1, 7)], 1)                          # um marco florido perto da casa (MM17)
@@ -501,8 +501,155 @@ _mata("pandano_v", "pandano", [(76, 5), (76, 6), (78, 7), (73, 10)], 1)         
 _mata("bugan_v", "buganvilia", [(77, 11), (77, 12), (78, 13), (58, 2), (59, 3)], 3)                                       # fachadas do povoado (MM17)
 _mata("aloe_s", "aloe", [(6, 23), (15, 25), (34, 24), (73, 25), (63, 25)], 3)                                             # solo seco do limite sul (MM17)
 _mata("perv_s", "pervinca", [(7, 22), (8, 23), (33, 22), (45, 22), (60, 23), (50, 23)], 4)                                # canteiros do limite sul (MM17)
-_mata("samam_n", "samambaia", [(50, 3), (74, 1), (73, 1), (51, 3), (48, 2), (49, 2)], 4)                                  # sombra da mata do norte (MM17)
+_mata("samam_n", "samambaia", [(74, 1), (73, 1), (51, 3), (48, 2), (49, 2), (52, 3)], 4)                                  # sombra da mata do norte (MM17)
+
+# ===================== MM17-H1: TERRAS DO SUL, LOTES DE OBRA, CABANA REFORMADA, MATERIAIS =====================
+# O mapa cresce SO para baixo (H 26 -> 38): nenhuma coordenada existente muda (saves e solos preservados). A propriedade ganha um terreno
+# de lotes ao sul (celeiro e obras futuras) ligado pela estrada principal; a metade leste vira costa (baia) para pesca e regioes futuras.
+_H0 = H
+H = 38
+for _ in range(H - _H0):
+    rows.append(["g"] * W)
+_TIPOS_LIMPAVEIS = ("flor", "flor2", "capim_alto", "pinheiro", "arbusto", "ravenala", "bananeira", "bambu", "hibisco", "mangueira", "coqueiro", "tamarindo", "jacaranda", "palmeira_rafia", "cafeeiro", "acacia", "frangipani", "pandano", "buganvilia", "aloe", "pervinca", "samambaia", "pedra", "baoba", "flamboyant", "girassol")
+def _limpa_rect(x0, y0, x1, y1):
+    """Remove cenario limpavel da caixa (nunca estrutura, poco, cerca...). Falha se algo importante estiver dentro."""
+    keep = []
+    for o in objects:
+        cel = [(o["x"] + b[0], o["y"] + b[1]) for b in o["bloqueia"]] + [(o["x"], o["y"])]
+        dentro = any(x0 <= cx <= x1 and y0 <= cy <= y1 for cx, cy in cel)
+        if dentro:
+            assert o["tipo"] in _TIPOS_LIMPAVEIS, ("objeto importante na caixa", o["id"], o["tipo"], x0, y0, x1, y1)
+            continue
+        keep.append(o)
+    objects[:] = keep
+# --- estrada de acesso (da estrada principal ate a calcada dos lotes) e estrada dos lotes
+_limpa_rect(23, 22, 28, 33)
+_ant = [r[:] for r in rows]
+brush([(25.3, 21.0), (25.7, 24.0), (25.0, 27.5), (25.4, 31.0), (25.6, 34.0)], 1.0)
+brush([(2.5, 34.4), (9.0, 34.8), (17.0, 34.2), (25.5, 34.6), (33.5, 34.2), (40.5, 34.6)], 1.0)
+# a estrada nao invade o interior dos lotes (so as 2 linhas de calcada, y>=32)
+for _y in range(26, 32):
+    for _x in range(0, 42):
+        if rows[_y][_x] == "p" and not (23 <= _x <= 28):
+            rows[_y][_x] = "g"
+# --- baia sul-leste (agua): contorno irregular, so x>=42
+for _y in range(26, H):
+    for _x in range(42, W):
+        _a = math.atan2((_y + 0.5 - 38.5) / 8.0, (_x + 0.5 - 62.0) / 21.0)
+        _k = 1.0 + 0.10 * math.sin(3 * _a + 0.7) + 0.06 * math.sin(5 * _a + 1.9)
+        if ((_x + 0.5 - 62.0) / 21.0) ** 2 + ((_y + 0.5 - 38.5) / 8.0) ** 2 <= _k * _k:
+            rows[_y][_x] = "w"
+# --- lotes de obra (9 colunas x 6 linhas de pegada + 2 linhas de calcada). base y=31
+LOTES = {"sul_a": {"nome": "Lote da Nascente", "x0": 3}, "sul_b": {"nome": "Lote do Meio", "x0": 13}, "sul_c": {"nome": "Lote do Poente", "x0": 29}}
+lotes_out = {}
+for _id, _d in LOTES.items():
+    _x0 = _d["x0"]
+    _limpa_rect(_x0, 26, _x0 + 8, 33)
+    lotes_out[_id] = {"nome": _d["nome"], "rect": [_x0, 26, _x0 + 8, 33]}
+    for _y in range(26, 32):
+        for _x in range(_x0, _x0 + 9):
+            assert rows[_y][_x] == "g", (_id, _x, _y)
+    _bl = [[dx, dy] for dx in range(0, 9) for dy in range(-5, 1)]
+    _sx = _x0 + 3
+    # placa do lote (livre) e placa de obra (em andamento): mesma celula, gatilho de obra
+    obj(f"placa_lote_{_id[-1]}", "placa", _sx, 32, [[0, 0]], [{"dx": 0, "dy": 0, "tipo": "obra_lote", "lote": _id}])
+    objects[-1]["cond"] = f"livre:{_id}"
+    obj(f"placa_obra_{_id[-1]}", "placa", _sx, 32, [[0, 0]], [{"dx": 0, "dy": 0, "tipo": "obra_lote", "lote": _id}])
+    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    # canteiro (em andamento): pegada inteira bloqueada + pilhas de lenha visiveis
+    obj(f"canteiro_{_id}", "obra_bloqueio", _x0, 31, _bl)
+    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    obj(f"canteiro_lenha_{_id}a", "lenha", _x0 + 1, 31, [], [])
+    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    obj(f"canteiro_lenha_{_id}b", "lenha", _x0 + 6, 30, [], [])
+    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    # celeiro pronto: pegada de 9x6, silo na porta grande (dx 5..6, linha da calcada)
+    obj(f"celeiro_{_id}", "celeiro", _x0, 31, _bl, [{"dx": 5, "dy": 1, "tipo": "silo"}, {"dx": 6, "dy": 1, "tipo": "silo"}])
+    objects[-1]["cond"] = f"obra:celeiro@{_id}"
+# --- cabana reformada (povoado): 8x6 sobre a ruina (6x5); a ruina e a cerca quebrada somem quando a reforma termina
+_ru = [o for o in objects if o["id"] == "ruina"][0]
+_ru["cond"] = "!obra:reforma_cabana"
+_ru["gatilhos"] = [{"dx": 3, "dy": 0, "tipo": "obra", "projeto": "reforma_cabana"}, {"dx": 4, "dy": 0, "tipo": "obra", "projeto": "reforma_cabana"}]
+_vc = [o for o in objects if o["id"] == "vcerca"][0]
+_vc["cond"] = "!obra:reforma_cabana"
+_clean = [[dx, dy] for dx in range(0, 8) for dy in range(-5, 1)]
+for _o in objects:
+    if _o["id"] in ("ruina", "vcerca"):
+        continue
+    for _b in _o["bloqueia"]:
+        _c = (_o["x"] + _b[0], _o["y"] + _b[1])
+        assert not (43 <= _c[0] <= 50 and 3 <= _c[1] <= 8), ("objeto na pegada da cabana", _o["id"], _c)
+for _y in range(3, 9):
+    for _x in range(43, 51):
+        assert rows[_y][_x] in "g", (_x, _y, rows[_y][_x])
+obj("cabana", "cabana", 43, 8, _clean, [{"dx": 2, "dy": 1, "tipo": "beneficio"}, {"dx": 3, "dy": 1, "tipo": "beneficio"}])
+objects[-1]["cond"] = "obra:reforma_cabana"
+obj("canteiro_cabana_a", "lenha", 47, 9, [[0, 0], [1, 0]], [])
+objects[-1]["cond"] = "andamento:reforma_cabana"
+obj("canteiro_cabana_b", "lenha", 49, 7, [[0, 0], [1, 0]], [])
+objects[-1]["cond"] = "andamento:reforma_cabana"
+# --- materiais de coleta: pedras soltas (removidas para sempre) e galhadas (rebrotam); as 4 pedras antigas passam a ser coletaveis
+for _o in objects:
+    if _o["tipo"] == "pedra":
+        _o["recurso"] = {"item": "pedra", "qtd": 1, "rebrota": 0}
+        _o["cond"] = f"recurso:{_o['id']}"
+_rr = random.Random(41201)
+def _recursos(prefixo, tipo, cands, n, rec):
+    ach = 0
+    for (x, y) in cands:
+        if ach >= n:
+            break
+        if _livre(x, y):
+            obj(f"{prefixo}{ach}", tipo, x, y, [[0, 0]])
+            objects[-1]["recurso"] = dict(rec)
+            objects[-1]["cond"] = f"recurso:{prefixo}{ach}"
+            ach += 1
+    assert ach == n, (prefixo, ach)
+_P_PEDRA = {"item": "pedra", "qtd": 1, "rebrota": 0}
+_P_GALHO = {"item": "madeira", "qtd": 2, "rebrota": 5}
+_recursos("pedra_s", "pedra", [(8, 23), (12, 24), (18, 22), (21, 24), (31, 23), (34, 24), (37, 22), (40, 24), (12, 27), (12, 30), (22, 28), (22, 31), (28, 27), (28, 30), (38, 28), (39, 31), (1, 28), (1, 31)], 14, _P_PEDRA)
+_recursos("galho_s", "galhada", [(6, 22), (10, 23), (16, 24), (20, 23), (30, 22), (33, 23), (38, 24), (41, 23), (2, 27), (38, 30), (40, 28), (12, 29)], 10, _P_GALHO)
+_recursos("galho_f", "galhada", [(1, 12), (24, 11), (24, 2), (38, 6), (10, 1), (2, 15)], 3, _P_GALHO)
+# --- vegetacao e cenario das Terras do Sul (gerador proprio: nao altera nada do que ja existia)
+_rs = random.Random(9917)
+def _borda(prefixo, tipo, cands, n):
+    ach = 0
+    for (x, y) in cands:
+        if ach >= n:
+            break
+        if _livre(x, y) and not any(x0 - 1 <= x <= x0 + 9 and 25 <= y <= 34 for x0 in (d["x0"] for d in LOTES.values())) and not (23 <= x <= 28):
+            obj(f"{prefixo}{ach}", tipo, x, y, [[0, 0]])
+            ach += 1
+    return ach
+_c_pin = [(x, y) for y in (36, 37) for x in range(0, 42, 2)] + [(0, y) for y in range(26, 36, 2)] + [(41, y) for y in range(26, 36, 3)]
+_borda("sul_pin", "pinheiro", _c_pin[1::4], 6)             # poucas coniferas: a ilha e tropical (mm14 exige que nao dominem)
+_borda("sul_man", "mangueira", _c_pin[0::4], 8)
+_borda("sul_bnn", "bananeira", [(x, 36) for x in range(4, 40, 6)] + [(1, 28), (40, 31)], 6)
+_borda("sul_aca", "acacia", [(x, 36) for x in range(1, 41, 5)] + [(40, 27), (40, 30)], 8)
+_borda("sul_ale", "aloe", [(x, 35 if x % 2 else 36) for x in range(3, 40, 4)], 8)
+_borda("sul_arb", "arbusto", [(2, 27), (2, 30), (39, 28), (39, 32), (12, 26), (22, 26), (28, 26)], 6)
+_borda("sul_cap", "capim_alto", [(_rs.randrange(1, 40), _rs.randrange(22, 26)) for _ in range(60)], 14)
+_borda("sul_cap2", "capim_alto", [(_rs.randrange(1, 40), _rs.randrange(26, 36)) for _ in range(80)], 16)
+for _i in range(26):
+    _x, _y = _rs.randrange(1, 40), _rs.choice([22, 23, 24, 25, 26, 27, 28, 29, 30, 35, 36])
+    if _livre(_x, _y) and not any(x0 - 1 <= _x <= x0 + 9 and 25 <= _y <= 34 for x0 in (d["x0"] for d in LOTES.values())) and not (23 <= _x <= 28):
+        obj(f"sul_flor{_i}", "flor" if _i % 2 else "flor2", _x, _y, [])
+# --- costa leste (baia): coqueiros, pandanos e aloe na orla (grama que toca a agua)
+_orla = [(x, y) for y in range(26, H) for x in range(42, W) if rows[y][x] == "g" and any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "w" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+_rs2 = random.Random(5521)
+_rs2.shuffle(_orla)
+_cn = 0
+for (_x, _y) in _orla:
+    if _cn >= 12:
+        break
+    if _livre(_x, _y) and all(abs(_x - o["x"]) + abs(_y - o["y"]) > 4 for o in objects if o["id"].startswith("costa_")):
+        obj(f"costa_{_cn}", ("coqueiro", "pandano", "aloe")[_cn % 3], _x, _y, [[0, 0]])
+        _cn += 1
+for _i in range(30):
+    _x, _y = _rs2.randrange(42, 79), _rs2.randrange(26, 32)
+    if _livre(_x, _y):
+        obj(f"costa_g{_i}", "capim_alto" if _i % 3 else ("flor" if _i % 2 else "flor2"), _x, _y, [])
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
-out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
+out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies, "lotes": lotes_out}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
 print("layout", W, H, len(objects), "objetos")

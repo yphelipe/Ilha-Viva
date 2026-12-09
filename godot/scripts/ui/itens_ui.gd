@@ -4,16 +4,17 @@ extends RefCounted
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
-const ORDEM_TIPO: Array[String] = ["semente", "racao", "insumo", "cultura", "animal", "coleta", "peixe", "prato"]
-const NOMES_TIPO := {"semente": "Semente", "racao": "Ração", "insumo": "Insumo", "cultura": "Cultura", "animal": "Produto animal", "coleta": "Coleta", "peixe": "Peixe", "prato": "Prato"}
+const ORDEM_TIPO: Array[String] = ["semente", "racao", "insumo", "cultura", "animal", "coleta", "material", "processado", "peixe", "prato"]
+const NOMES_TIPO := {"semente": "Semente", "racao": "Ração", "insumo": "Insumo", "cultura": "Cultura", "animal": "Produto animal", "coleta": "Coleta", "material": "Material", "processado": "Beneficiado", "peixe": "Peixe", "prato": "Prato"}
 const CORES_TIPO := {"semente": Color(0.40, 0.58, 0.28), "racao": Color(0.62, 0.50, 0.30), "insumo": Color(0.48, 0.42, 0.36), "cultura": Color(0.78, 0.48, 0.22),
-	"animal": Color(0.86, 0.80, 0.62), "coleta": Color(0.74, 0.40, 0.55), "peixe": Color(0.30, 0.50, 0.68), "prato": Color(0.66, 0.30, 0.24)}
+	"animal": Color(0.86, 0.80, 0.62), "coleta": Color(0.74, 0.40, 0.55), "material": Color(0.55, 0.42, 0.28), "processado": Color(0.80, 0.66, 0.38), "peixe": Color(0.30, 0.50, 0.68), "prato": Color(0.66, 0.30, 0.24)}
 const SIGLAS := {"semente_nabo": "SNb", "semente_tomate": "STm", "racao": "Raç", "nabo": "Nab", "tomate": "Tom", "ovo": "Ovo", "flor": "Flr", "semente_milho": "SMl", "semente_abobora": "SAb", "semente_mandioca": "SMd", "mandioca": "Mnd", "milho": "Mil", "abobora": "Abo", "laranja": "Lrj", "carpa": "Crp", "truta": "Trt",
 	"bagre": "Bag", "omelete": "Oml", "ensopado": "Ens", "salada": "Sal", "truta_ervas": "TrE", "caldo_peixe": "Cld", "bolinho_bagre": "Bol", "sopa_tomate": "Sop",
-	"molho_peixe": "TrM", "adubo": "Adb"}
+	"molho_peixe": "TrM", "adubo": "Adb", "madeira": "Mad", "pedra": "Ped", "farinha": "Far", "fuba": "Fub", "achard": "Ach"}
 const AJUDA := {"semente": "Plante em solo arado na estação certa.", "racao": "Alimente as galinhas junto ao galinheiro.",
 	"insumo": "Adube plantas em crescimento. Regue para ativar.", "cultura": "Venda, cozinhe ou guarde para usar depois.",
-	"animal": "Venda, cozinhe ou use no ninho.", "coleta": "Flores rebrotam após alguns dias.",
+	"animal": "Venda, cozinhe ou use no ninho.", "coleta": "Flores rebrotam após alguns dias.", "material": "Para obras e reformas. Junte galhos e pedras ou compre do Bento.",
+	"processado": "Feito na Casa de Beneficiamento. Vale mais que a colheita crua.",
 	"peixe": "Pesca limitada por dia. Venda ou prepare um prato.", "prato": "Recupera energia. Compare os preços na cozinha."}
 
 static func ids_ordenados(inv: Dictionary) -> Array:

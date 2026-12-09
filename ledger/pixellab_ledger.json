@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1029.400000000001,
- "balance_verified_at": "2026-12-09T19:30:46.234790+00:00",
+ "balance_verified": 1027.400000000001,
+ "balance_verified_at": "2026-12-09T20:33:23.501436+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -4860,6 +4860,38 @@
    "actual": 1.0,
    "balance_after": 1029.400000000001,
    "resultado": "candidato_integrado_mm17"
+  },
+  {
+   "id": "H1_galhada_f1",
+   "lot": "H1",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a small pile of fallen dry tree branches and twigs with a few thin grey brown sticks crossed, lying low on the ground, p",
+   "balance_before": 1029.400000000001,
+   "created": "2026-12-09T20:32:28.221462+00:00",
+   "job_id": "H1_galhada_f1:sync",
+   "actual": 1.0,
+   "balance_after": 1028.400000000001
+  },
+  {
+   "id": "H1_galhada_f2",
+   "lot": "H1",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "two fallen tree branches with forked twigs and a few dry brown leaves, a thick brown branch lying diagonally over a thin",
+   "balance_before": 1028.400000000001,
+   "created": "2026-12-09T20:32:58.588832+00:00",
+   "job_id": "H1_galhada_f2:sync",
+   "actual": 1.0,
+   "balance_after": 1027.400000000001
   }
  ]
 }

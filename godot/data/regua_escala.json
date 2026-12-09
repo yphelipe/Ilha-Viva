@@ -236,6 +236,16 @@
     32
    ]
   },
+  "galhada": {
+   "h": [
+    20,
+    28
+   ],
+   "w": [
+    20,
+    32
+   ]
+  },
   "varal": {
    "h": [
     26,
@@ -730,6 +740,7 @@
   "sprites/rack_peixe_f1": "rack_peixe",
   "sprites/barco_f1": "barco",
   "sprites/lenha_f1": "lenha",
+  "sprites/galhada_f2": "galhada",
   "sprites/remessa_f1": "remessa",
   "sprites/varal_f1": "varal",
   "sprites/mesa_feira_f1": "mesa_feira",

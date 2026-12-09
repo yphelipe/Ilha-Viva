@@ -1,0 +1,204 @@
+extends SceneTree
+## MM17-H1 | Obras da propriedade: encomenda atomica, prazo, troca ruina->cabana, celeiro em lote, silo, beneficiamento, coleta de materiais, save v12.
+const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
+const Defs = preload("res://scripts/sim/defs.gd")
+var checks: int = 0
+var falhas: int = 0
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func check(ok: bool, msg: String) -> void:
+	checks += 1
+	if not ok:
+		falhas += 1
+		push_error("FALHA: " + msg)
+
+func ficar(s: Object, c: Vector2i, dir: String) -> void:
+	s.loc = "fazenda"
+	s.pos = FarmSim._centro(c)
+	s.facing = dir
+
+func novo() -> Object:
+	var s = FarmSim.new()
+	s.clima_forcado = "sol"
+	return s
+
+func rodar() -> void:
+	root.content_scale_size = Vector2i(480, 270)
+	root.size = Vector2i(480, 270)
+	await process_frame
+	var s = novo()
+	check(s.obras.is_empty() and s.silo == 0 and s.beneficio.is_empty(), "estado inicial sem obras")
+	check(s.lay.ativo("ruina") and not s.lay.ativo("cabana"), "inicio: ruina presente, cabana ausente")
+	check(s.lay.ativo("placa_lote_a") and not s.lay.ativo("placa_obra_a") and not s.lay.ativo("celeiro_sul_a"), "inicio: lote livre com placa de venda")
+	# ---- recusas sem efeito (atomicidade)
+	var antes: Dictionary = s.para_dict().duplicate(true)
+	check(String(ObrasProp.encomendar(s, "reforma_cabana").motivo) == "longe_da_obra", "longe da ruina: recusa")
+	ficar(s, Vector2i(46, 9), "cima")
+	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "obra", "gatilho da ruina existe em (46,8)")
+	check(String(ObrasProp.encomendar(s, "reforma_cabana").motivo) == "pre_dia", "dia 1: recusa pre_dia")
+	s.day = 3
+	s.gold = 100
+	check(String(ObrasProp.encomendar(s, "reforma_cabana").motivo) == "sem_moedas", "sem moedas")
+	s.gold = 480
+	check(String(ObrasProp.encomendar(s, "reforma_cabana").motivo) == "sem_madeira", "sem madeira")
+	s.inv.madeira = 10
+	check(String(ObrasProp.encomendar(s, "reforma_cabana").motivo) == "sem_pedra", "sem pedra")
+	check(String(ObrasProp.encomendar(s, "inexistente").motivo) == "projeto_desconhecido", "projeto desconhecido")
+	check(String(ObrasProp.encomendar(s, "reforma_cabana", "sul_a").motivo) == "lote_invalido", "obra fixa nao aceita lote")
+	check(s.gold == 480 and int(s.inv.madeira) == 10 and s.obras.is_empty(), "recusas nao cobram nada")
+	# ---- encomenda valida
+	s.inv.pedra = 6
+	var r: Dictionary = ObrasProp.encomendar(s, "reforma_cabana")
+	check(r.ok, "encomenda reforma da cabana")
+	check(s.gold == 0 and int(s.inv.madeira) == 0 and int(s.inv.pedra) == 0, "cobra moedas e materiais")
+	check(ObrasProp.em_andamento(s.obras, "reforma_cabana") and not ObrasProp.pronta(s.obras, "reforma_cabana"), "obra em andamento")
+	check(String(ObrasProp.encomendar(s, "reforma_cabana").motivo) == "ja_encomendada", "nao encomenda duas vezes")
+	check(s.lay.ativo("ruina") and s.lay.ativo("canteiro_cabana_b") and not s.lay.ativo("cabana"), "durante a obra: ruina + canteiro, sem cabana")
+	# ---- save no meio da obra (v12) e recarga
+	var d: Dictionary = s.para_dict()
+	check(int(d.versao) == Defs.SAVE_VERSION_OBRAS, "save com obra usa versao 12")
+	check(FarmSim.validar(d) == "", "save v12 valido: " + FarmSim.validar(d))
+	var s2 = novo()
+	check(s2.de_dict(d) == "", "recarrega save v12")
+	check(ObrasProp.em_andamento(s2.obras, "reforma_cabana") and int(s2.obras.reforma_cabana.pronta) == 3 + 3, "obra em andamento sobrevive ao save")
+	check(s2.gold == 0, "moedas preservadas")
+	# ---- prazo: 3 dias
+	s.dormir(false)
+	check(not ObrasProp.pronta(s.obras, "reforma_cabana"), "dia +1: ainda em obra")
+	s.dormir(false)
+	check(not ObrasProp.pronta(s.obras, "reforma_cabana"), "dia +2: ainda em obra")
+	s.dormir(false)
+	check(ObrasProp.pronta(s.obras, "reforma_cabana"), "dia +3: obra pronta")
+	check(s.lay.ativo("cabana") and not s.lay.ativo("ruina") and not s.lay.ativo("canteiro_cabana_b"), "pronta: cabana substitui ruina e canteiro")
+	check(s.bloqueada(Vector2i(43, 4)) and s.bloqueada(Vector2i(43, 8 - 3)), "cabana bloqueia a propria pegada")
+	var s3 = novo()
+	check(s3.de_dict(s.para_dict()) == "" and ObrasProp.pronta(s3.obras, "reforma_cabana") and s3.lay.ativo("cabana"), "obra pronta sobrevive ao save e reconstroi a cena")
+	# ---- seguranca: obra que termina sobre o jogador o realoca para um pe livre (sem prender)
+	var sp = novo()
+	sp.day = 3
+	sp.gold = 480
+	sp.inv.madeira = 10
+	sp.inv.pedra = 6
+	ficar(sp, Vector2i(46, 9), "cima")
+	check(ObrasProp.encomendar(sp, "reforma_cabana").ok, "encomenda para teste de realocacao")
+	sp.pos = FarmSim._centro(Vector2i(49, 7))     # celula que so vira solida com a cabana pronta (canteiro nao a cobre em colisao... o jogador esta dentro dela ao fim)
+	sp.loc = "fazenda"
+	for i in range(3):
+		sp.dormir(false)
+	check(ObrasProp.pronta(sp.obras, "reforma_cabana"), "obra do teste de realocacao concluiu")
+	check(sp._pe_livre(sp.pos) and not sp.bloqueada(sp.celula()), "jogador dentro da nova pegada e realocado para pe livre")
+	# ---- Casa de Beneficiamento
+	ficar(s, Vector2i(45, 10), "cima")
+	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "beneficio", "gatilho da maquina")
+	check(String(ObrasProp.ben_iniciar(s, "farinha").motivo) == "faltam_ingredientes", "sem mandioca: recusa")
+	s.inv.mandioca = 7
+	var ben_antes: Dictionary = s.para_dict().duplicate(true)
+	check(ObrasProp.ben_iniciar(s, "farinha").ok, "inicia farinha (3 mandioca)")
+	check(int(s.inv.mandioca) == 4 and s.beneficio.size() == 1, "consome ingredientes, ocupa a fila")
+	check(String(ObrasProp.ben_iniciar(s, "farinha").motivo) == "maquina_cheia" or ObrasProp.capacidade_beneficio() > 1, "capacidade da maquina respeitada")
+	if ObrasProp.capacidade_beneficio() > 1:
+		ObrasProp.ben_iniciar(s, "farinha")
+	check(String(ObrasProp.ben_recolher(s).motivo) == "nada_pronto", "antes do prazo nao recolhe")
+	s.dormir(false)
+	var qtd0: int = int(s.inv.get("farinha", 0))
+	var rr: Dictionary = ObrasProp.ben_recolher(s)
+	check(rr.ok and int(s.inv.farinha) > qtd0, "dia seguinte: recolhe farinha")
+	check(s.beneficio.is_empty(), "fila esvazia ao recolher")
+	check(ben_antes != s.para_dict(), "estado mudou")
+	# ---- celeiro em lote
+	ficar(s, Vector2i(6, 33), "cima")
+	check(String(s.lay.gatilho(s.alvo()).get("lote", "")) == "sul_a", "placa do lote sul_a")
+	s.gold = 2000
+	s.inv.madeira = 40
+	s.inv.pedra = 30
+	s.vagas_galinheiro = 4
+	check(String(ObrasProp.encomendar(s, "celeiro", "sul_a").motivo) == "pre_vagas", "celeiro exige vagas do galinheiro")
+	s.vagas_galinheiro = 6
+	check(String(ObrasProp.encomendar(s, "celeiro", "sul_z").motivo) == "lote_invalido", "lote inexistente")
+	s.soil[Vector2i(5, 28)] = {"lavrado": true, "molhado": false}
+	check(String(ObrasProp.encomendar(s, "celeiro", "sul_a").motivo) == "terreno_ocupado", "lote lavrado nao recebe obra")
+	s.soil.erase(Vector2i(5, 28))
+	ficar(s, Vector2i(6, 29), "baixo")
+	s.pos = FarmSim._centro(Vector2i(6, 31))
+	var gj: Dictionary = s.lay.gatilho(Vector2i(6, 32))
+	check(String(gj.get("tipo", "")) == "obra_lote", "gatilho obra_lote")
+	s.pos = FarmSim._centro(Vector2i(6, 33))
+	s.facing = "cima"
+	var ouro0: int = s.gold
+	check(ObrasProp.encomendar(s, "celeiro", "sul_a").ok, "encomenda o celeiro no lote sul_a")
+	check(s.gold == ouro0 - 900 and int(s.inv.madeira) == 24 and int(s.inv.pedra) == 20, "cobra 900 / 16 madeira / 10 pedra")
+	check(s.lay.ativo("placa_obra_a") and not s.lay.ativo("placa_lote_a") and s.lay.ativo("canteiro_sul_a"), "lote vira canteiro com placa de obra")
+	check(String(ObrasProp.encomendar(s, "celeiro", "sul_b").motivo) == "ja_encomendada", "so um celeiro")
+	for i in range(4):
+		s.dormir(false)
+	check(ObrasProp.pronta(s.obras, "celeiro", "sul_a") and s.lay.ativo("celeiro_sul_a") and not s.lay.ativo("canteiro_sul_a"), "celeiro pronto em 4 dias")
+	# ---- silo
+	ficar(s, Vector2i(8, 33), "cima")
+	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "silo", "gatilho do silo")
+	s.inv.racao = 0
+	check(String(ObrasProp.silo_abastecer(s).motivo) == "sem_racao", "silo sem racao no inventario")
+	s.inv.racao = 100
+	var sv: Dictionary = ObrasProp.silo_abastecer(s)
+	check(sv.ok and s.silo == ObrasProp.silo_cap() and int(s.inv.racao) == 100 - ObrasProp.silo_cap(), "silo enche ate a capacidade")
+	check(String(ObrasProp.silo_abastecer(s).motivo) == "silo_cheio", "silo cheio recusa")
+	var silo0: int = s.silo
+	s.dormir(false)
+	check(s.silo <= silo0, "silo alimenta o bando ao amanhecer (nunca aumenta sozinho)")
+	# ---- save final e rejeicao de corrupcao
+	var df: Dictionary = s.para_dict()
+	check(FarmSim.validar(df) == "", "save final valido")
+	var ruim: Dictionary = df.duplicate(true)
+	ruim.obras.celeiro.estado = "voando"
+	check(FarmSim.validar(ruim) != "", "estado invalido rejeitado")
+	ruim = df.duplicate(true)
+	ruim.obras.celeiro.lote = "lote_que_nao_existe"
+	check(FarmSim.validar(ruim) != "", "lote invalido rejeitado")
+	ruim = df.duplicate(true)
+	ruim.obras.fantasma = {"estado": "pronta", "lote": "", "pedido": 1, "pronta": 2}
+	check(FarmSim.validar(ruim) != "", "obra desconhecida rejeitada")
+	ruim = df.duplicate(true)
+	ruim.silo = 100000
+	check(FarmSim.validar(ruim) != "", "silo acima da capacidade rejeitado")
+	# ---- coleta de materiais: pedra some (nao rebrota), galhada rebrota
+	var s4 = novo()
+	var achou_pedra: bool = false
+	var achou_galho: bool = false
+	for o in s4.lay.objects:
+		if o.has("recurso") and not achou_pedra and String(o.tipo) == "pedra":
+			achou_pedra = true
+			var c: Vector2i = Vector2i(int(o.x), int(o.y))
+			ficar(s4, c + Vector2i(0, 1), "cima")
+			s4.tool_idx = 3
+			var m0: int = int(s4.inv.get("pedra", 0))
+			var ru: Dictionary = s4.usar() if s4.recurso_disponivel(String(o.id)) else {"ok": false}
+			check(ru.ok and int(s4.inv.get("pedra", 0)) > m0, "coleta pedra solta: " + String(o.id))
+			check(not s4.recurso_disponivel(String(o.id)) and not s4.bloqueada(c), "pedra coletada some do mapa e da colisao")
+		if o.has("recurso") and not achou_galho and String(o.tipo) == "galhada":
+			achou_galho = true
+			check(int(o.recurso.get("rebrota", 0)) > 0, "galhada tem prazo de rebrota")
+	check(achou_pedra and achou_galho, "layout tem pedras e galhadas coletaveis")
+	# ---- balanceamento: beneficiar compensa (+25%..+60% sobre vender cru), mas nao domina a economia
+	for rid in ObrasProp.receitas().keys():
+		var rc: Dictionary = ObrasProp.receitas()[rid]
+		var cru: int = 0
+		for k in rc.ing.keys():
+			cru += int(Defs.ITENS[k].venda) * int(rc.ing[k])
+		var pronto: int = int(Defs.ITENS[rid].venda) * int(rc.qtd)
+		var margem: float = float(pronto) / float(cru) - 1.0
+		check(margem >= 0.25 and margem <= 0.60, "margem de beneficiar %s fica entre +25%% e +60%% (%.0f%%)" % [rid, margem * 100.0])
+		check(int(rc.dias) >= 1, "receita %s leva ao menos um dia" % rid)
+	var ganho_dia: int = 0
+	for rid in ObrasProp.receitas().keys():
+		var rc2: Dictionary = ObrasProp.receitas()[rid]
+		var cru2: int = 0
+		for k in rc2.ing.keys():
+			cru2 += int(Defs.ITENS[k].venda) * int(rc2.ing[k])
+		ganho_dia = maxi(ganho_dia, int(Defs.ITENS[rid].venda) * int(rc2.qtd) - cru2)
+	check(ganho_dia * ObrasProp.capacidade_beneficio() <= 220, "ganho extra maximo por dia (%d) nao passa de 220 moedas" % (ganho_dia * ObrasProp.capacidade_beneficio()))
+	print("OBRAS_PROP checks=", checks, " falhas=", falhas)
+	if falhas == 0:
+		print("OBRAS_PROP_OK")
+	quit(1 if falhas > 0 else 0)

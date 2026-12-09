@@ -13,6 +13,7 @@ const SalaSave = preload("res://scripts/sim/sala_save.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
+const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
 
 var lay: Object
 var day: int = 1
@@ -59,6 +60,11 @@ var fazenda: String = "Minha Fazenda"
 var carreira: Dictionary = {}              # vazio = comportamento legado; definido somente ao criar/carregar
 var inicio: String = "classico"             # MM16-E: abertura da carreira (Defs.INICIOS); saves antigos nao tem o campo e valem "classico"
 var mercado: Dictionary = {}               # MM17 (so carreiras novas, save v11): item -> unidades vendidas recentes (saturacao); decai pela metade a cada noite
+var obras: Dictionary = {}                 # MM17-H1 (save v12): id do projeto -> {estado, lote, pedido, pronta}; ver obras_prop.gd
+var recursos_colhidos: Dictionary = {}     # MM17-H1 (save v12): id do recurso de coleta (pedra, galhada) -> dia da coleta
+var beneficio: Array = []                  # MM17-H1 (save v12): fila da Casa de Beneficiamento [{r, pronto}]
+var previa_obra: Dictionary = {}           # MM17-H1: {arte, x, y, ox} da obra em previa (so visual; nada vai ao save)
+var silo: int = 0                          # MM17-H1 (save v12): racao no silo do celeiro (alimenta o bando todas as manhas)
 var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
 
 func _init(layout: Object = null) -> void:
@@ -120,7 +126,18 @@ func aplicar_inicio(id: String) -> bool:
 
 ## Objetos condicionais do layout (MM11): o reservatorio so existe depois de comprar a rede de gotejo.
 func _cond_layout(c: String) -> bool:
-	return c == "irrigacao" and prog.nivel_mel("irrigacao") > 0
+	if c == "irrigacao":
+		return prog.nivel_mel("irrigacao") > 0
+	if c.begins_with("recurso:"):
+		return recurso_disponivel(c.substr(8))
+	return ObrasProp.cond(obras, c)
+
+## Recurso de coleta (pedra solta, galhada): some ao ser colhido; `rebrota` > 0 dias o devolve (galhada); 0 = removido para sempre (pedra).
+func recurso_disponivel(id: String) -> bool:
+	if not recursos_colhidos.has(id):
+		return true
+	var reb: int = int(lay.recurso_de(id).get("rebrota", 0))
+	return reb > 0 and day - int(recursos_colhidos[id]) >= reb
 
 ## Aparencia do reservatorio fisico: derivada de irrigacao.agua (save v9), sem campo novo.
 func estado_reservatorio() -> String:
@@ -188,6 +205,23 @@ func _celulas_do_pe() -> Array:
 	return r
 
 ## caixa do pé: 10 px de largura x 6 px de altura (centrada em pos); bloqueia se algum canto cair numa célula bloqueada.
+## H1: uma obra que termina cria solidos novos; se o jogador estiver dentro da nova pegada (ex.: desmaiou ao ar livre ao lado do canteiro),
+## ele vai para a celula livre mais proxima (busca em aneis crescentes). Nunca teletransporta quem ja esta em pe livre.
+func _garantir_pe_livre() -> void:
+	if loc != "fazenda" or _pe_livre(pos):
+		return
+	var c0: Vector2i = celula()
+	for r in range(1, 12):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue
+				var c: Vector2i = c0 + Vector2i(dx, dy)
+				if not bloqueada(c) and _pe_livre(_centro(c)):
+					pos = _centro(c)
+					log.append("pe_realocado")
+					return
+
 func _pe_livre(p: Vector2) -> bool:
 	for dx in [-5.0, 4.99]:
 		for dy in [-5.0, -0.01]:
@@ -394,6 +428,8 @@ func capacidade_agua() -> int:
 	return prog.capacidade_regador()
 
 func custo_energia(tipo: String) -> int:
+	if tipo == "coletar_recurso":
+		return _energia_perfil(1)
 	var base: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tipo in ["lavrar", "regar", "plantar"] else 0
 	if base <= 1:
 		return _energia_perfil(base)
@@ -694,6 +730,17 @@ func contexto() -> Dictionary:
 		if not chocando.is_empty() or not pintos.is_empty():
 			extra = " - %d chocando, %d pintinhos" % [chocando.size(), pintos.size()]
 		return {"tipo": "ovos", "rotulo": "Galinhas satisfeitas" + extra, "ok": false}
+	if g.get("tipo", "") == "obra" or g.get("tipo", "") == "obra_lote":
+		return _ctx_obra(String(g.get("projeto", "")), String(g.get("lote", "")))
+	if g.get("tipo", "") == "beneficio":
+		var pr: int = ObrasProp.ben_prontos(self)
+		if pr > 0:
+			return {"tipo": "ben_recolher", "rotulo": "Recolher do beneficiamento (%d)" % pr, "ok": true}
+		return {"tipo": "beneficio", "rotulo": "Casa de Beneficiamento (%d/%d em curso)" % [beneficio.size(), ObrasProp.capacidade_beneficio()], "ok": true}
+	if g.get("tipo", "") == "silo":
+		if ObrasProp.silo_motivo(self) == "":
+			return {"tipo": "silo", "rotulo": "Abastecer silo (%d/%d)" % [silo, ObrasProp.silo_cap()], "ok": true}
+		return {"tipo": "silo_info", "rotulo": "Silo: %d/%d de ração" % [silo, ObrasProp.silo_cap()], "ok": false}
 	if g.get("tipo", "") == "catalogo":
 		return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
 	if g.get("tipo", "") == "ler":
@@ -731,6 +778,11 @@ func contexto() -> Dictionary:
 				if pescas_hoje >= prog.limite_pesca():
 					return {"tipo": "pescar", "rotulo": "A lagoa está quieta hoje", "ok": false}
 				return {"tipo": "pescar", "rotulo": "Pescar", "ok": energy >= custo_pesca()}
+			var oid: String = lay.objeto_em(c)
+			if oid != "":
+				var rec: Dictionary = lay.recurso_de(oid)
+				if not rec.is_empty():
+					return {"tipo": "coletar_recurso", "rotulo": "Juntar %s" % String(Defs.ITENS[String(rec.item)].nome).to_lower(), "ok": true, "recurso": oid}
 			var fid: String = lay.flor_em(c)
 			if fid != "" and flor_disponivel(fid):
 				return {"tipo": "colher_flor", "rotulo": "Colher flor", "ok": true, "flor": fid}
@@ -754,6 +806,26 @@ func contexto() -> Dictionary:
 				var livre: bool = int(perfil.ultimo_cuidado) != day
 				return {"tipo": "carinho_ave", "rotulo": "Cuidar de " + nome_ave if livre else nome_ave + " já recebeu carinho", "ok": livre, "ave": ave_id, "nome_ave": nome_ave}
 	return {"tipo": "nada", "rotulo": "", "ok": false}
+
+## Obra da propriedade no gatilho (ruina ou placa de lote): dialogo de encomenda (ok) ou informacao do andamento.
+func _ctx_obra(pid: String, lote: String) -> Dictionary:
+	if pid == "" and lote != "":
+		var ocupa: String = ObrasProp.lote_ocupado_por(obras, lote)
+		if ocupa != "":
+			return _ctx_obra(ocupa, lote)
+		var cand: Array = ObrasProp.projetos_do_lote(lote)
+		if cand.is_empty():
+			return {"tipo": "nada", "rotulo": "", "ok": false}
+		pid = String(cand[0])
+	var p: Dictionary = ObrasProp.projeto(pid)
+	if p.is_empty():
+		return {"tipo": "nada", "rotulo": "", "ok": false}
+	if ObrasProp.pronta(obras, pid):
+		return {"tipo": "obra_info", "rotulo": "%s: pronta" % String(p.nome), "ok": false}
+	if ObrasProp.em_andamento(obras, pid):
+		var falta: int = maxi(0, int(obras[pid].pronta) - day)
+		return {"tipo": "obra_info", "rotulo": "Obra em andamento: %s" % ("pronta amanhã" if falta <= 1 else "faltam %d dias" % falta), "ok": false}
+	return {"tipo": "obra", "rotulo": String(p.nome), "ok": true, "projeto": pid, "lote": lote}
 
 ## Usa a ferramenta/interação no alvo. Devolve {ok, tipo, motivo}. Nunca muda o estado quando falha.
 func usar() -> Dictionary:
@@ -831,6 +903,21 @@ func usar() -> Dictionary:
 			inv.flor = int(inv.get("flor", 0)) + qtd
 			flores_colhidas[ctx.flor] = day
 			ganha_xp("coleta", 2)
+		"coletar_recurso":
+			var rr: Dictionary = lay.recurso_de(String(ctx.recurso))
+			var it: String = String(rr.item)
+			inv[it] = int(inv.get(it, 0)) + int(rr.qtd) + nivel("coleta") / 6
+			recursos_colhidos[String(ctx.recurso)] = day
+			ganha_xp("coleta", 2)
+			prog.somar("coletou_" + it, int(rr.qtd))
+		"silo":
+			var rs: Dictionary = ObrasProp.silo_abastecer(self)
+			rs["tipo"] = tipo
+			return rs
+		"ben_recolher":
+			var rb: Dictionary = ObrasProp.ben_recolher(self)
+			rb["tipo"] = tipo
+			return rb
 		"colher_fruta":
 			var qf: int = 2 + nivel("coleta") / 4
 			inv.laranja = int(inv.get("laranja", 0)) + qf
@@ -843,7 +930,7 @@ func usar() -> Dictionary:
 			Compostagem.iniciar(composto)
 		"recolher_adubo":
 			inv.adubo = int(inv.get("adubo", 0)) + Compostagem.recolher(composto)
-		"despensa", "quadro":
+		"despensa", "quadro", "obra", "beneficio":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -1372,7 +1459,7 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 
 ## Oficina tem um catalogo de obras, distinto da loja. Mesma fila de entrega,
 ## preco, progressao e validacao: nao criar um segundo sistema economico.
-const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel_cozinha"]
+const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel_cozinha", "madeira", "pedra"]
 
 func catalogo_oficina() -> Array:
 	var out: Array = []
@@ -1484,6 +1571,8 @@ func _motivo(tipo: String) -> String:
 		"composteira_info": return "composteira_ocupada"
 		"reservatorio_info": return "composteira_ocupada"
 		"oficina", "catalogo": return "loja_fechada"
+		"obra_info": return "obra_em_curso"
+		"silo_info": return ObrasProp.silo_motivo(self)
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia
@@ -1579,6 +1668,14 @@ func dormir(tarde: bool) -> void:
 			_: inv[k] = int(inv.get(k, 0)) + q
 	aves = Aves.ajustar(aves, galinhas)
 	bando.sync(galinhas)
+	var concluiu: bool = false
+	for oid in ObrasProp.avancar(obras, day):
+		_ev("obra_pronta")
+		log.append("obra_pronta:" + String(oid))
+		concluiu = true
+	if concluiu:
+		_garantir_pe_livre()
+	ObrasProp.silo_amanhecer(self)
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	if not feira_do_dia().is_empty():
@@ -1614,6 +1711,13 @@ func para_dict() -> Dictionary:
 		d.mercado = mercado.duplicate()
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	# MM17-H1: obras, recursos coletados, beneficiamento e silo so existem no save quando usados; presenca eleva a versao (builds antigos recusam em vez de perder a obra).
+	if not obras.is_empty() or not recursos_colhidos.is_empty() or not beneficio.is_empty() or silo > 0:
+		d.versao = Defs.SAVE_VERSION_OBRAS
+		d.obras = ObrasProp.normalizar(obras)
+		d.recursos_colhidos = recursos_colhidos.duplicate()
+		d.beneficio = beneficio.duplicate(true)
+		d.silo = silo
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -1623,17 +1727,17 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("inicio") and not Defs.INICIOS.has(String(d.inicio)):
 		return "inicio desconhecido"
-	if int(d.versao) == Defs.SAVE_VERSION_CARREIRA:
+	if int(d.versao) >= Defs.SAVE_VERSION_CARREIRA and (d.has("carreira") or int(d.versao) == Defs.SAVE_VERSION_CARREIRA):
 		if not Perfis.valido(d.get("carreira", null)) or d.get("inicio", "") != Defs.INICIO_NOVA_CARREIRA:
 			return "perfil de carreira invalido"
 	elif d.has("carreira"):
 		return "perfil de carreira em save legado"
 	if d.has("mercado"):
-		if int(d.versao) != Defs.SAVE_VERSION_CARREIRA or not d.mercado is Dictionary:
+		if int(d.versao) < Defs.SAVE_VERSION_CARREIRA or not d.get("carreira", null) is Dictionary or not d.mercado is Dictionary:
 			return "mercado invalido"
 		for k in d.mercado:
 			var q: Variant = d.mercado[k]
@@ -1740,6 +1844,25 @@ static func validar(d: Variant) -> String:
 	for k in ent.keys():
 		if int(ent[k]) < 0:
 			return "entrega negativa"
+	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("silo")):
+		return "obras em versao antiga"
+	if d.has("obras"):
+		var eo: String = ObrasProp.validar(d.obras)
+		if eo != "":
+			return eo
+	if d.has("recursos_colhidos"):
+		if not d.recursos_colhidos is Dictionary:
+			return "recursos invalidos"
+		for k in d.recursos_colhidos.keys():
+			var vr: Variant = d.recursos_colhidos[k]
+			if not k is String or not (vr is int or vr is float) or int(vr) < 1 or int(vr) > 100000:
+				return "recurso coletado invalido"
+	if d.has("beneficio"):
+		var eb: String = ObrasProp.ben_validar(d.beneficio)
+		if eb != "":
+			return eb
+	if d.has("silo") and (not (d.silo is int or d.silo is float) or int(d.silo) < 0 or int(d.silo) > ObrasProp.silo_cap()):
+		return "silo fora de faixa"
 	for s in d.solo:
 		if not s is Array or (s.size() != 6 and s.size() != 7):
 			return "linha de solo malformada"
@@ -1836,6 +1959,14 @@ func de_dict(d: Variant) -> String:
 	entregas = {}
 	for k in d.get("entregas", {}).keys():
 		entregas[k] = int(d.entregas[k])
+	obras = ObrasProp.normalizar(d.get("obras", {}))
+	recursos_colhidos = {}
+	for k in d.get("recursos_colhidos", {}).keys():
+		recursos_colhidos[String(k)] = int(d.recursos_colhidos[k])
+	beneficio = []
+	for e in d.get("beneficio", []):
+		beneficio.append({"r": String(e.r), "pronto": int(e.pronto)})
+	silo = int(d.get("silo", 0))
 	clima = clima_do_dia(int(d.dia))
 	ovos_prontos = int(d.ovos); galinhas = int(d.galinhas); loc = String(d.loc); facing = String(d.facing)
 	pos = Vector2(ajuste.pos)

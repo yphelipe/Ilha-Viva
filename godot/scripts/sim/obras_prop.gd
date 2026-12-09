@@ -1,0 +1,285 @@
+extends RefCounted
+## MM17-H1 | Obras da propriedade (dados em data/projetos_propriedade.json). Um projeto tem custo unico (moedas + materiais do
+## inventario), prazo em dias, local fixo ou lote reservado no layout e uma funcao que so existe depois de pronto.
+## Estado persistente: `obras` = {id: {estado: "andamento"|"pronta", lote, pedido, pronta}}. A encomenda e atomica: toda a validacao
+## vem antes de cobrar; recusa nunca altera moedas, inventario ou mapa. Estruturas e colisoes sao reconstruidas do estado (condicoes do layout).
+const Defs = preload("res://scripts/sim/defs.gd")
+const CAMINHO := "res://data/projetos_propriedade.json"
+const ESTADOS := ["andamento", "pronta"]
+const MATERIAIS := ["madeira", "pedra"]
+static var _cache: Dictionary = {}
+
+static func dados() -> Dictionary:
+	if _cache.is_empty():
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMINHO))
+		_cache = d if d is Dictionary else {}
+	return _cache
+
+static func ids() -> Array:
+	return dados().get("projetos", {}).keys()
+
+static func projeto(id: String) -> Dictionary:
+	return dados().get("projetos", {}).get(id, {})
+
+static func projetos_do_lote(lote: String) -> Array:
+	var out: Array = []
+	for id in ids():
+		if String(projeto(id).get("local", "")) == "lote" and lote in projeto(id).get("lotes", []):
+			out.append(id)
+	return out
+
+static func pronta(obras: Dictionary, id: String, lote: String = "") -> bool:
+	var o: Variant = obras.get(id, null)
+	return o is Dictionary and String(o.estado) == "pronta" and (lote == "" or String(o.lote) == lote)
+
+static func em_andamento(obras: Dictionary, id: String, lote: String = "") -> bool:
+	var o: Variant = obras.get(id, null)
+	return o is Dictionary and String(o.estado) == "andamento" and (lote == "" or String(o.lote) == lote)
+
+## Lote usado por alguma obra (qualquer estado); "" se livre.
+static func lote_ocupado_por(obras: Dictionary, lote: String) -> String:
+	for id in obras.keys():
+		if String(obras[id].lote) == lote:
+			return String(id)
+	return ""
+
+## Condicao de objeto do layout: "obra:ID[@LOTE]" (pronta), "!obra:ID" (nao pronta), "andamento:ID[@LOTE]", "livre:LOTE" (lote sem obra).
+static func cond(obras: Dictionary, c: String) -> bool:
+	var neg: bool = c.begins_with("!")
+	var s: String = c.substr(1) if neg else c
+	var partes: PackedStringArray = s.split(":", false, 1)
+	if partes.size() != 2:
+		return false
+	var alvo: PackedStringArray = partes[1].split("@", false, 1)
+	var id: String = alvo[0]
+	var lote: String = alvo[1] if alvo.size() > 1 else ""
+	var v: bool = false
+	if partes[0] == "livre":
+		v = lote_ocupado_por(obras, id) == ""
+	elif partes[0] == "obra":
+		v = pronta(obras, id, lote)
+	elif partes[0] == "andamento":
+		v = em_andamento(obras, id, lote)
+	return not v if neg else v
+
+static func custo_texto(id: String) -> String:
+	var c: Dictionary = projeto(id).get("custo", {})
+	var t: Array = ["%d moedas" % int(c.get("ouro", 0))]
+	for m in MATERIAIS:
+		if int(c.get(m, 0)) > 0:
+			t.append("%d %s" % [int(c[m]), m])
+	return ", ".join(t)
+
+## Motivo que impede a encomenda ("" = pode). Ordem fixa: o primeiro motivo vence, sem efeito colateral.
+static func bloqueio(s: Object, id: String, lote: String) -> String:
+	var p: Dictionary = projeto(id)
+	if p.is_empty():
+		return "projeto_desconhecido"
+	if s.obras.has(id):
+		return "ja_encomendada"
+	var local: String = String(p.local)
+	if local == "fixo":
+		if lote != "":
+			return "lote_invalido"
+	else:
+		if not lote in p.get("lotes", []) or not s.lay.lotes.has(lote):
+			return "lote_invalido"
+		if lote_ocupado_por(s.obras, lote) != "":
+			return "lote_ocupado"
+	var pre: Dictionary = p.get("pre", {})
+	if s.day < int(pre.get("dia_min", 0)):
+		return "pre_dia"
+	if s.vagas_galinheiro < int(pre.get("vagas_min", 0)):
+		return "pre_vagas"
+	if local == "lote":
+		var r: Array = s.lay.lotes[lote].rect
+		for c in s.soil.keys():
+			if c.x >= int(r[0]) and c.x <= int(r[2]) and c.y >= int(r[1]) and c.y <= int(r[3]) and (bool(s.soil[c].get("lavrado", false)) or String(s.soil[c].get("cultura", "")) != ""):
+				return "terreno_ocupado"
+		for mid in s.vizinhos.estado.keys():
+			if s.vizinhos.presente(mid):
+				var cm: Vector2i = s.vizinhos.celula(mid)
+				if cm.x >= int(r[0]) and cm.x <= int(r[2]) and cm.y >= int(r[1]) and cm.y <= int(r[3]):
+					return "morador_no_terreno"
+		var pe: Vector2i = s.celula()
+		if s.loc == "fazenda" and pe.x >= int(r[0]) and pe.x <= int(r[2]) and pe.y >= int(r[1]) and pe.y <= int(r[3]) - 2:
+			return "jogador_no_terreno"      # as 2 ultimas linhas do lote sao a calcada de acesso: ficar nelas nao bloqueia
+	var c: Dictionary = p.get("custo", {})
+	if s.gold < int(c.get("ouro", 0)):
+		return "sem_moedas"
+	for m in MATERIAIS:
+		if int(s.inv.get(m, 0)) < int(c.get(m, 0)):
+			return "sem_" + m
+	return ""
+
+static func encomendar(s: Object, id: String, lote: String = "") -> Dictionary:
+	var g: Dictionary = s.lay.gatilho(s.alvo())
+	if s.loc != "fazenda" or not String(g.get("tipo", "")) in ["obra", "obra_lote"]:
+		return {"ok": false, "motivo": "longe_da_obra"}
+	var m: String = bloqueio(s, id, lote)
+	if m != "":
+		return {"ok": false, "motivo": m}
+	var p: Dictionary = projeto(id)
+	var c: Dictionary = p.custo
+	s.gold -= int(c.get("ouro", 0))
+	for mat in MATERIAIS:
+		if int(c.get(mat, 0)) > 0:
+			s.inv[mat] = int(s.inv.get(mat, 0)) - int(c[mat])
+	s.prog.somar("gasto_obra", int(c.get("ouro", 0)))
+	s.obras[id] = {"estado": "andamento", "lote": lote, "pedido": s.day, "pronta": s.day + int(p.prazo)}
+	s._ev("obra_encomendada")
+	return {"ok": true, "motivo": ""}
+
+## Chamado ao virar o dia (depois de day += 1): conclui o que venceu. Devolve os ids concluidos.
+static func avancar(obras: Dictionary, dia: int) -> Array:
+	var prontos: Array = []
+	for id in obras.keys():
+		var o: Dictionary = obras[id]
+		if String(o.estado) == "andamento" and dia >= int(o.pronta):
+			o.estado = "pronta"
+			prontos.append(String(id))
+	return prontos
+
+## Validacao do bloco `obras` do save (tipos, estados, prazo, lote unico, projeto existente). "" = ok.
+static func validar(o: Variant) -> String:
+	if not o is Dictionary:
+		return "obras invalido"
+	var usados: Dictionary = {}
+	for id in o.keys():
+		var p: Dictionary = projeto(String(id))
+		if p.is_empty():
+			return "obra desconhecida: " + str(id)
+		var e: Variant = o[id]
+		if not e is Dictionary or not e.has("estado") or not e.has("lote") or not e.has("pedido") or not e.has("pronta"):
+			return "obra incompleta: " + str(id)
+		if not String(e.estado) in ESTADOS or not e.lote is String:
+			return "obra com estado invalido: " + str(id)
+		if not (e.pedido is int or e.pedido is float) or not (e.pronta is int or e.pronta is float):
+			return "obra com prazo invalido: " + str(id)
+		if int(e.pedido) < 1 or int(e.pronta) < int(e.pedido) or int(e.pronta) > int(e.pedido) + 400:
+			return "obra com prazo fora de faixa: " + str(id)
+		if String(p.local) == "fixo" and String(e.lote) != "":
+			return "obra fixa com lote: " + str(id)
+		if String(p.local) == "lote":
+			if not String(e.lote) in p.get("lotes", []):
+				return "lote invalido na obra: " + str(id)
+			if usados.has(String(e.lote)):
+				return "lote duplicado: " + String(e.lote)
+			usados[String(e.lote)] = true
+	return ""
+
+static func normalizar(o: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for id in o.keys():
+		var e: Dictionary = o[id]
+		out[String(id)] = {"estado": String(e.estado), "lote": String(e.lote), "pedido": int(e.pedido), "pronta": int(e.pronta)}
+	return out
+
+# ---------------------------------------------------------------- Casa de Beneficiamento (maquina generica: entrada, tempo, saida, capacidade)
+static func receitas() -> Dictionary:
+	return dados().get("beneficio", {}).get("receitas", {})
+
+static func capacidade_beneficio() -> int:
+	return int(dados().get("beneficio", {}).get("capacidade", 1))
+
+static func ben_motivo(s: Object, rid: String) -> String:
+	var r: Dictionary = receitas().get(rid, {})
+	if r.is_empty():
+		return "receita_desconhecida"
+	if not pronta(s.obras, "reforma_cabana"):
+		return "casa_fechada"
+	var g: Dictionary = s.lay.gatilho(s.alvo())
+	if s.loc != "fazenda" or String(g.get("tipo", "")) != "beneficio":
+		return "longe_da_maquina"
+	if s.beneficio.size() >= capacidade_beneficio():
+		return "maquina_cheia"
+	for k in r.ing.keys():
+		if int(s.inv.get(k, 0)) < int(r.ing[k]):
+			return "faltam_ingredientes"
+	return ""
+
+static func ben_iniciar(s: Object, rid: String) -> Dictionary:
+	var m: String = ben_motivo(s, rid)
+	if m != "":
+		return {"ok": false, "motivo": m}
+	var r: Dictionary = receitas()[rid]
+	for k in r.ing.keys():
+		s.inv[k] = int(s.inv.get(k, 0)) - int(r.ing[k])
+	s.beneficio.append({"r": rid, "pronto": s.day + int(r.dias)})
+	s._ev("beneficio_iniciado")
+	return {"ok": true, "motivo": ""}
+
+static func ben_prontos(s: Object) -> int:
+	var n: int = 0
+	for e in s.beneficio:
+		if int(e.pronto) <= s.day:
+			n += int(receitas()[String(e.r)].qtd)
+	return n
+
+static func ben_recolher(s: Object) -> Dictionary:
+	var g: Dictionary = s.lay.gatilho(s.alvo())
+	if s.loc != "fazenda" or String(g.get("tipo", "")) != "beneficio":
+		return {"ok": false, "motivo": "longe_da_maquina"}
+	var resto: Array = []
+	var total: Dictionary = {}
+	for e in s.beneficio:
+		if int(e.pronto) <= s.day:
+			var r: Dictionary = receitas()[String(e.r)]
+			total[String(e.r)] = int(total.get(String(e.r), 0)) + int(r.qtd)
+		else:
+			resto.append(e)
+	if total.is_empty():
+		return {"ok": false, "motivo": "nada_pronto"}
+	for k in total.keys():
+		s.inv[k] = int(s.inv.get(k, 0)) + int(total[k])
+	s.beneficio = resto
+	s._ev("beneficio_recolhido")
+	return {"ok": true, "motivo": "", "itens": total}
+
+static func ben_validar(b: Variant) -> String:
+	if not b is Array:
+		return "beneficio invalido"
+	if b.size() > capacidade_beneficio():
+		return "beneficio acima da capacidade"
+	for e in b:
+		if not e is Dictionary or not e.has("r") or not e.has("pronto") or not receitas().has(String(e.r)):
+			return "beneficio: entrada invalida"
+		if not (e.pronto is int or e.pronto is float) or int(e.pronto) < 1 or int(e.pronto) > 100000:
+			return "beneficio: prazo invalido"
+	return ""
+
+# ---------------------------------------------------------------- Silo do celeiro
+static func silo_cap() -> int:
+	return int(dados().get("silo", {}).get("capacidade", 0))
+
+static func silo_motivo(s: Object) -> String:
+	if not pronta(s.obras, "celeiro"):
+		return "sem_celeiro"
+	var g: Dictionary = s.lay.gatilho(s.alvo())
+	if s.loc != "fazenda" or String(g.get("tipo", "")) != "silo":
+		return "longe_do_silo"
+	if int(s.inv.get("racao", 0)) <= 0:
+		return "sem_racao"
+	if s.silo >= silo_cap():
+		return "silo_cheio"
+	return ""
+
+static func silo_abastecer(s: Object) -> Dictionary:
+	var m: String = silo_motivo(s)
+	if m != "":
+		return {"ok": false, "motivo": m}
+	var n: int = mini(int(s.inv.racao), silo_cap() - s.silo)
+	s.inv.racao = int(s.inv.racao) - n
+	s.silo += n
+	s._ev("silo_abastecido")
+	return {"ok": true, "motivo": "", "qtd": n}
+
+## Todas as manhas: o silo alimenta o bando. Devolve quantas galinhas foram alimentadas.
+static func silo_amanhecer(s: Object) -> int:
+	if not pronta(s.obras, "celeiro") or s.silo <= 0 or s.galinhas <= 0:
+		return 0
+	var por: int = maxi(1, Defs.RACAO_POR_GALINHA)
+	var n: int = mini(s.silo / por, s.galinhas)
+	s.silo -= n * por
+	s.alimentadas = maxi(s.alimentadas, n)
+	return n

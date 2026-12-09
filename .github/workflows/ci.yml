@@ -80,6 +80,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/perfis_carreira_tests.gd 2>&1 | tee perfis_carreira.log
           grep -qx PERFIS_CARREIRA_OK perfis_carreira.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' perfis_carreira.log; then exit 1; fi
+      - name: "MM17-H1 - obras da propriedade: encomenda atomica, prazo, save v12, silo, beneficiamento, coleta"
+        run: |
+          timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee obras_prop.log
+          grep -qx OBRAS_PROP_OK obras_prop.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' obras_prop.log; then exit 1; fi
       - name: Testes da simulacao (positivos e negativos)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log
