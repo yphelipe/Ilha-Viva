@@ -1,0 +1,121 @@
+{
+  "versao": 1,
+  "status": "proposta_nao_autorizada",
+  "base": "534b4abe36b1b19bc89ed3e42be2729b9bd5270a",
+  "nota": "Cores selecionadas de pixels opacos dos ativos internos e da paleta autoral existente. Seleção offline para avaliar coerência; não libera nenhum sprite como referência de API, não muda o registro de ativos e não autoriza geração. Exige confirmação de Yan antes de entrar em paletas.objeto.",
+  "fontes": [
+    {
+      "path": "godot/art/sprites/arvore_a.png",
+      "git_blob": "a760a5f48dcc64ba99aab9604a0ce9f0e4becc57"
+    },
+    {
+      "path": "godot/art/sprites/pinheiro_a.png",
+      "git_blob": "926e7bf6ced8fe1e32063636a4f961674b9089d8"
+    },
+    {
+      "path": "godot/art/sprites/arbusto_c.png",
+      "git_blob": "cdb07cd87ba49771ba62e1fdba804b7a26bb6eac"
+    },
+    {
+      "path": "godot/art/sprites/flor_b.png",
+      "git_blob": "2c337d60ed912bc7259a5f40b45bc9879849c4a9"
+    },
+    {
+      "path": "godot/art/terrain/grama_c/uuuu.png",
+      "git_blob": "75851e84db6d6ed39e2fb626762fb23fcf116deb"
+    },
+    {
+      "path": "tools/paletas/arquitetura_autoral_v1.png",
+      "git_blob": "e441eb13ea4dbfe4d3b1b6cd31adecdb52dcfce0"
+    }
+  ],
+  "rampas": [
+    {
+      "nome": "contorno",
+      "cores": [
+        "#2c2327",
+        "#21283b",
+        "#223840",
+        "#391a34"
+      ],
+      "uso": "Contornos seletivos, sombras de contato; não usar preto puro."
+    },
+    {
+      "nome": "vegetacao",
+      "cores": [
+        "#2c4747",
+        "#315348",
+        "#39654f",
+        "#407556",
+        "#588048",
+        "#5d894f",
+        "#6c9450",
+        "#80a656",
+        "#92a553",
+        "#d4d198"
+      ],
+      "uso": "Folhas, juncos, arbustos, musgo; rampas de sombra fria a luz quente."
+    },
+    {
+      "nome": "madeira",
+      "cores": [
+        "#482136",
+        "#6c373d",
+        "#ad6648",
+        "#452821",
+        "#66402e",
+        "#8a5e3f",
+        "#b08458",
+        "#d6b17c"
+      ],
+      "uso": "Troncos, tábuas, reservatórios de madeira; escolher uma sub-rampa por material."
+    },
+    {
+      "nome": "pedra_metal",
+      "cores": [
+        "#4a434c",
+        "#706369",
+        "#948781",
+        "#b8ad9e",
+        "#dbd2bd"
+      ],
+      "uso": "Pedra e ferragens; volume e leitura em relação à casa."
+    },
+    {
+      "nome": "palha_luz",
+      "cores": [
+        "#8f6336",
+        "#b2894b",
+        "#d6b46b",
+        "#f0da95",
+        "#e7e4c7",
+        "#f8f7ec"
+      ],
+      "uso": "Palha, composto seco e pequenos reflexos."
+    },
+    {
+      "nome": "acentos",
+      "cores": [
+        "#65742e",
+        "#aca94d",
+        "#ed932c",
+        "#ffcd77",
+        "#964a3c",
+        "#bd6f57",
+        "#de9d7c"
+      ],
+      "uso": "Flores, frutos, terracota; uso localizado, não aumentar saturação geral."
+    },
+    {
+      "nome": "agua_metal_frio",
+      "cores": [
+        "#364764",
+        "#4f738e",
+        "#6895b2",
+        "#93c2d6"
+      ],
+      "uso": "Água em recipientes, reflexos frios e ferragens; acentos da paleta autoral de arquitetura, não substituir a lagoa."
+    }
+  ],
+  "arquivo": "tools/paletas/objetos_vegetacao_proposta_v1.png"
+}

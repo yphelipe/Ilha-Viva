@@ -482,6 +482,32 @@ func _itens_e_slots() -> void:
 	await process_frame
 	check(h.slot_em(h._rect_slot(1, h.raiz.size).get_center()) == 1 and h.slot_em(h._rect_slot(2, h.raiz.size).get_center() + Vector2(0, -3)) == 2, "HUD: toque no slot seleciona (o selecionado sobe 3 px)")
 	h.queue_free()
+	# MM10-A: informacao curta e fiel a regra economica, com folga dentro da moldura.
+	var info = FarmSim.new()
+	info.energy = 20
+	for id in Defs.ITENS:
+		info.inv[id] = 1
+	var mi: CanvasLayer = MenuJogo.new()
+	root.add_child(mi)
+	mi.abrir(info, fonte, {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8})
+	await process_frame
+	for id in Defs.ITENS:
+		var b: Node = _achar(mi, "slot_" + String(id))
+		check(b != null, "item acessivel: " + String(id))
+		if b == null:
+			continue
+		_clica(b)
+		await process_frame
+		var desc: Label = _achar(mi, "info_descricao") as Label
+		check(desc != null and desc.get_line_count() <= 2 and desc.position.y + desc.size.y <= 196.0, "descricao dentro da caixa: " + String(id))
+	check(not ItensUi.descricao("sopa_tomate").contains("vale mais"), "descricao nao promete lucro culinario")
+	info.day = 71 # feira da colheita: pratos +30%
+	mi._ir("mochila")
+	await process_frame
+	_clica(_achar(mi, "slot_sopa_tomate"))
+	await process_frame
+	check(_textos(mi).contains("vale 260 (feira)") and not _textos(mi).contains("vale 200"), "mochila mostra cotacao da feira, igual a remessa")
+	mi.queue_free()
 	# catalogo paginado: 8 por pagina, anterior/seguinte, compra preserva a pagina
 	var k = FarmSim.new()
 	k.gold = 99999

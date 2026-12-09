@@ -151,16 +151,19 @@ func _info_item() -> void:
 	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 6), "%s  x%d" % [it.nome, int(sim.inv[sel_item])], Color(1, 0.86, 0.45))
 	var linha: Array = [String(ItensUi.NOMES_TIPO.get(it.tipo, ""))]
 	if int(it.get("venda", 0)) > 0:
-		linha.append("vale %d" % int(it.venda))
+		var preco: int = sim.preco_venda(sel_item)
+		linha.append("vale %d%s" % [preco, " (feira)" if preco > int(it.venda) else ""])
 	var e: int = sim.energia_do_item(sel_item)
 	if e > 0:
 		linha.append("energia +%d" % e)
 	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 18), "  ·  ".join(linha), Color(0.9, 0.84, 0.7))
-	var d: Label = Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 30), ItensUi.descricao(sel_item), Color(0.8, 0.74, 0.6))
+	var d: Label = Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 29), ItensUi.descricao(sel_item), Color(0.8, 0.74, 0.6))
+	d.name = "info_descricao"
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	d.custom_minimum_size = Vector2(corpo.size.x - 56 - 80, 0)
-	d.size = Vector2(corpo.size.x - 56 - 80, 24)
-	d.max_lines_visible = 3
+	var largura: float = corpo.size.x - 56.0 - (80.0 if e > 0 else 10.0)
+	d.custom_minimum_size = Vector2(largura, 0)
+	d.size = Vector2(largura, 22)
+	d.max_lines_visible = 2
 	if e > 0:
 		var item: String = sel_item
 		var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 74, y0 + 34), Vector2(66, 20), "Comer +%d" % e, func() -> void: _comer(item), false)
