@@ -48,7 +48,8 @@ def publicar(arquivos, destino_rel, verifica, entradas, source, lid, nota="", mo
         (stag / nome).write_bytes(dados)
     falhas = verifica(arquivos)
     ruins = {k: v for k, v in falhas.items() if v}
-    por_arquivo = entradas if isinstance(entradas, dict) else {n: entradas for n in arquivos}
+    unica = not isinstance(entradas, dict) or ("id" in entradas and "lot" in entradas)      # uma entrada do ledger e um dict: nao confundir com {arquivo: entrada}
+    por_arquivo = {n: entradas for n in arquivos} if unica else entradas
     pngs = [n for n in arquivos if n.endswith(".png")]
     if ruins:
         rej = _novo_dir(destino_rel, lid)

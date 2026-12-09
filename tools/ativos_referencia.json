@@ -25,7 +25,7 @@
  "nota_templates": "template_animation_id so e aceito aqui depois de confirmado por uma chamada autorizada (o OpenAPI trunca a lista: 'angry, attack, ..., crouched-walking, ...'; so 'walking-4-frames' aparece como exemplo). Para caminhada use template_action='walking' com mode='v3' (enum oficial, 8 quadros).",
  "paletas_autorais": {
   "arquitetura": {
-   "arquivo": "godot/art/paletas/arquitetura_autoral_v1.png",
+   "arquivo": "tools/paletas/arquitetura_autoral_v1.png",
    "proposta": "Obsidian/paleta_arquitetura_proposta.json",
    "status": "proposta",
    "validada_por": null,

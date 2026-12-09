@@ -340,6 +340,8 @@ with ambiente() as (T, api), mudo():
     m = {k: v for k, v in manifesto(T).items() if k.startswith("characters/novo_c")}
     n_png, tem_json = len(list(d.glob("*.png"))), (d / "character.json").exists()
 check("personagem: zip aprovado publica a pasta e registra todas as imagens", r.get("ok") and n_png == 4 and len(m) == 4 and tem_json, (r, m.keys(), n_png))
+check("personagem: TODO quadro registrado tem job e ledger_id (entrada unica do ledger nao e mapa por arquivo; CI barrou isso no MM07)",
+      all(v.get("pixellab_job") and v.get("ledger_id") and v.get("cost") is not None for v in m.values()), {k: (v.get("pixellab_job"), v.get("ledger_id")) for k, v in m.items()})
 with ambiente() as (T, api), mudo():
     teo = (REAL / "godot/art/characters/teo/Idle_rotations_south.png").read_bytes()
     ruim = dict(ROT); ruim["rotations/east.png"] = teo
@@ -349,6 +351,8 @@ with ambiente() as (T, api), mudo():
     m = manifesto(T); snap = snapshot(ativa)
 check("personagem: 1 imagem ruim (Teo atual: contorno preto/escala) reprova o conjunto e a pasta ativa fica intacta", not r.get("ok") and snap == {"aprovado.png": hashlib.sha256(b"ANTERIOR").hexdigest()} and
       len(m) == 4 and all(v["status"] == "rejeitado" for v in m.values()), (r, snap, len(m)))
+check("personagem: quadros REJEITADOS tambem levam job e ledger_id (procedencia/custo nao se perdem)",
+      all(v.get("pixellab_job") and v.get("ledger_id") for v in m.values()), {k: (v.get("pixellab_job"), v.get("ledger_id")) for k, v in m.items()})
 
 # ============================================================================================ 9) template 'walking' e custos
 with ambiente() as (T, _), mudo():

@@ -2,7 +2,7 @@
  "nome": "arquitetura_autoral_v1",
  "status": "proposta",
  "validada_por": null,
- "arquivo": "godot/art/paletas/arquitetura_autoral_v1.png",
+ "arquivo": "tools/paletas/arquitetura_autoral_v1.png",
  "sha256": "ec1509508880b5cec1fdace149b1f6fe6c320c58d9e145dd0e87a8e21508491c",
  "cores": [
   {

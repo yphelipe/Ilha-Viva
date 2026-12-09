@@ -2,7 +2,7 @@
 
 Origem: estudo das referencias Stardew SO LOCAIS (logica de rampas: madeira quente, telhado em vermelho terroso, pedra neutra-quente, contorno ameixa escuro,
 sombra fria e luz quente) + paleta aprovada da protagonista. Nenhum hex de referencia e usado: o gerador MEDE a distancia a cada cor Stardew local e reprova copia.
-Gera: godot/art/paletas/arquitetura_autoral_v1.png (1 cor por pixel), Obsidian/paleta_arquitetura_proposta.json, prancha em Obsidian/evidencias/mm07/.
+Gera: tools/paletas/arquitetura_autoral_v1.png (1 cor por pixel), Obsidian/paleta_arquitetura_proposta.json, prancha em Obsidian/evidencias/mm07/.
 Uso: python tools/paleta_arquitetura.py            (gera + valida; imprime relatorio; falha se algum criterio nao fecha)
      python tools/paleta_arquitetura.py --validar-yan "<nome de quem validou>"   (SO apos decisao do Yan: libera paletas.construcao)"""
 import colorsys, hashlib, json, sys
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 STARDEW = Path("/home/user/Ilha-Viva/referencias/stardew_valley")     # so leitura local; nunca vai ao repositorio nem ao gerador
-SAIDA_PNG = "godot/art/paletas/arquitetura_autoral_v1.png"
+SAIDA_PNG = "tools/paletas/arquitetura_autoral_v1.png"
 SAIDA_JSON = "Obsidian/paleta_arquitetura_proposta.json"
 PRANCHA = "Obsidian/evidencias/mm07/paleta_arquitetura_proposta.png"
 PROT = "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
