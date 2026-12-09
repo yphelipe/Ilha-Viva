@@ -2,11 +2,11 @@
   "schema": 1,
   "familias": {
     "praca": {
-      "status": "pendente",
+      "status": "candidato_em_cena",
       "tileset": "praca_f1"
     },
     "servico": {
-      "status": "pendente",
+      "status": "candidato_em_cena",
       "tileset": "servico_f1"
     }
   }

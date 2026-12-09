@@ -161,7 +161,7 @@ func _init() -> void:
 	casos["energia"].energia = 1000
 	casos["loc"].loc = "lua"
 	casos["solo"].solo = [[1, 2, 3]]
-	casos["cultura"].solo = [[8, 13, 1, 1, "abobora", 0]]
+	casos["cultura"].solo = [[8, 13, 1, 1, "mandioca_inventada", 0]]
 	casos["campo"].erase("ouro")
 	casos["pos"].pos = [1.0]
 	for k in casos.keys():

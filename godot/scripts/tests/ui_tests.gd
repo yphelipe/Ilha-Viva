@@ -25,6 +25,20 @@ func _init() -> void:
 func _achar(no: Node, nome: String) -> Node:
 	return no.find_child(nome, true, false)
 
+## Catalogo paginado (8 por pagina): procura o item na pagina atual e, se nao estiver, percorre as paginas (MM14: 2 sementes novas empurram melhorias para a pagina 2).
+func _vai(cat: CanvasLayer, nome: String) -> Node:
+	var n: Node = _achar(cat, nome)
+	if n != null:
+		return n
+	var paginas: int = maxi(1, ceili(float(cat.sim.catalogo().size()) / 8.0))
+	for p in range(paginas):
+		cat.pagina = p
+		cat._monta("")
+		n = _achar(cat, nome)
+		if n != null:
+			return n
+	return null
+
 func _clica(b: Node) -> void:
 	b.emit_signal("pressed")
 
@@ -409,14 +423,15 @@ func _diario_historia_catalogo() -> void:
 	cat.abrir(k, fonte)
 	await process_frame
 	_layout_ok(cat, cat.painel, "catalogo")
-	check(_achar(cat, "item_mel_regador") != null and _achar(cat, "item_mel_enxada") != null and _achar(cat, "item_mel_vara") != null, "catalogo mostra as 3 melhorias")
-	check((_achar(cat, "item_mel_enxada") as Button).disabled == (500 < 400) and not (_achar(cat, "item_mel_regador") as Button).disabled, "botao habilita conforme as moedas")
-	_clica(_achar(cat, "item_mel_regador"))
+	check(_vai(cat, "item_mel_regador") != null and _vai(cat, "item_mel_enxada") != null and _vai(cat, "item_mel_vara") != null, "catalogo mostra as 3 melhorias")
+	check((_vai(cat, "item_mel_enxada") as Button).disabled == (500 < 400) and not (_vai(cat, "item_mel_regador") as Button).disabled, "botao habilita conforme as moedas")
+	_clica(_vai(cat, "item_mel_regador"))
 	await process_frame
 	check(k.gold == 150 and int(k.entregas.mel_regador) == 1, "comprar pelo botao cobra e agenda a entrega")
-	check(_achar(cat, "item_mel_regador") == null and _textos(cat).contains("Comprado"), "apos comprar a melhoria some e a tela confirma")
+	var confirma: bool = _textos(cat).contains("Comprado")     # antes de _vai(): paginar remonta a tela e limpa a mensagem
+	check(_vai(cat, "item_mel_regador") == null and confirma, "apos comprar a melhoria some e a tela confirma")
 	_layout_ok(cat, cat.painel, "catalogo_apos_compra")
-	check((_achar(cat, "item_mel_enxada") as Button).disabled, "150 moedas: enxada (400) desabilitada")
+	check((_vai(cat, "item_mel_enxada") as Button).disabled, "150 moedas: enxada (400) desabilitada")
 	cat.queue_free()
 	# degrau com exigencia de nivel: botao desabilitado e texto explica
 	var k2 = FarmSim.new()
@@ -426,7 +441,7 @@ func _diario_historia_catalogo() -> void:
 	root.add_child(cat2)
 	cat2.abrir(k2, fonte)
 	await process_frame
-	var trava: Button = _achar(cat2, "item_mel_regador") as Button
+	var trava: Button = _vai(cat2, "item_mel_regador") as Button
 	check(trava != null and trava.disabled and trava.text.contains("exige agricultura 3"), "regador de aco: desabilitado e mostra a exigencia")
 	_layout_ok(cat2, cat2.painel, "catalogo_trava")
 	cat2._comprar("mel_regador")

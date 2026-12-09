@@ -336,14 +336,17 @@ func _tomate() -> void:
 	check(r.de_dict(j) == "" and r.soil[c].cultura == "tomate" and int(r.soil[c].idade) == 2, "save com tomate no solo recarrega")
 	var ruim = JSON.parse_string(JSON.stringify(v.para_dict()))
 	for lin in ruim.solo:
-		lin[4] = "abobora"
+		lin[4] = "mandioca_inventada"
 	check(_novo().de_dict(ruim) != "", "cultura inventada: recusada")
 
 func _sementes() -> void:
 	var s = _novo()
 	check(s.semente_sel == "nabo", "semente padrao: nabo")
 	var ids: Array = Defs.CROPS.keys()
-	check(s.proxima_semente() == ids[1 % ids.size()] and s.proxima_semente() == ids[0], "alternar sementes e ciclico")
+	var ciclo_ok: bool = true
+	for i in range(1, ids.size() + 1):
+		ciclo_ok = ciclo_ok and s.proxima_semente() == ids[i % ids.size()]
+	check(ciclo_ok, "alternar sementes e ciclico (%d culturas)" % ids.size())
 	s.semente_sel = "invalida"
 	check(s.cultura_para_plantar() == "nabo", "escolha invalida cai no nabo")
 	# catalogo oferece sementes de tomate; compra e entrega

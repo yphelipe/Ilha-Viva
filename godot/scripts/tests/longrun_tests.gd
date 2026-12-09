@@ -93,7 +93,7 @@ class Bot:
 		# investimentos (o que um jogador razoavel faria): melhorias de ferramenta, galinhas, ampliacao do galinheiro
 		for item in s.catalogo():
 			var id: String = String(item.id)
-			if id == "semente_nabo" or id == "semente_tomate" or id == "racao" or (id == "mel_irrigacao" and not cultiva):
+			if id.begins_with("semente_") or id == "racao" or (id == "mel_irrigacao" and not cultiva):
 				continue
 			if s.gold >= int(item.preco) + 300:
 				var r: Dictionary = s.comprar(id)
