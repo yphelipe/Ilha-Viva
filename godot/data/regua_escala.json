@@ -683,6 +683,28 @@
     24
    ],
    "exemplo": "muda de cultura alta/espalhada (mandioca estagio 0): maior que o broto do nabo, menor que a planta adulta"
+  },
+  "celeiro": {
+   "h": [
+    76,
+    100
+   ],
+   "w": [
+    110,
+    150
+   ],
+   "exemplo": "celeiro de madeira com anexo: 142x86 (MM17). Maior que a casa em largura, mas nao em altura. Candidata, nao aprovada."
+  },
+  "estufa": {
+   "h": [
+    48,
+    72
+   ],
+   "w": [
+    60,
+    90
+   ],
+   "exemplo": "estufa de mudas 70x56 (MM17). Candidata, nao aprovada."
   }
  },
  "ativos": {
@@ -806,7 +828,13 @@
   "sprites/icone32_semente_batata_doce": "icone_item32",
   "sprites/icone32_galinha": "icone_item32",
   "sprites/icone32_racao__H1_icone32_racao": "icone_item32",
-  "sprites/icone32_semente_nabo__H1_icone32_semente_nabo": "icone_item32"
+  "sprites/icone32_semente_nabo__H1_icone32_semente_nabo": "icone_item32",
+  "sprites/tamarindo_f1": "arvore",
+  "sprites/jacaranda_f1": "arvore",
+  "sprites/palmeira_rafia_f1": "coqueiro",
+  "sprites/casa_vila_b_f4": "casa",
+  "sprites/celeiro_f3": "celeiro",
+  "sprites/estufa_f2": "estufa"
  },
  "regras": {
   "crescimento_monotonico": [

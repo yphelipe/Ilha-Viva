@@ -1,0 +1,52 @@
+# MM17 | Resultado cumulativo do Claude (09/12/2026)
+
+Registro honesto da continuação MM17 (produção massiva). Atualizado a cada marco. Nada aqui declara paridade com Stardew Valley: o alvo permanece "Stardew melhorado", sempre medido pelo Teste do Jogador (IV-21). CI verde não é aprovação artística; a arte nova é **candidata** até Yan aprovar.
+
+## 1. Integração da branch do Jarbas (9a4abd4)
+- Merge `ed71f4a` preserva as alterações locais (mercado, pesca pelo Teo, mandioca, eventos narrativos). Modos História/Vida livre, dificuldades Tranquilo/Clássico/Desafio, criação com seleção, introdução opcional e save **v11** são os do Jarbas; `FarmSim.nova_carreira_configurada(cfg)` é a única porta de uma carreira nova (retorna `null` para perfil inválido).
+- `perf_tests.gd` corrigido sem remover a proteção de saves: a introdução só é marcada como vista ao **concluir ou pular**; o teste agora prova abrir, fechar sem concluir (não marca), interromper e retomar (reabre), e concluir (marca e persiste).
+- `mm17_carreira_tests.gd` (122 verificações) + `carreira_integracao_tests.gd` (80, Jarbas) + suíte completa local: ver §7.
+
+## 2. Pesca introduzida pelo Teo e loja de pesca
+- Nova carreira começa **sem vara**: a pesca só é liberada quando o Teo a entrega (dia ≥ 2, cena `teo_pesca` de 4 páginas, `vara_entregue`), uma única vez, sem recompensa duplicada, persistida no save. Partidas legadas continuam com a vara (nada muda em saves existentes).
+- Teo passa a ter **comércio especializado de equipamento de pesca** (vara melhor e viveiro da lagoa): botão "Pesca" no diálogo (só depois de a vara ser entregue) → catálogo "Equipamento do Teo". A compra só vale **conversando com ele** (`comprar_servico(id, "teo")` valida contexto), só aceita as duas obras de pesca e usa a mesma fila de entrega/validação das demais compras (chega na manhã seguinte).
+- Testes: catálogo só com equipamento de pesca; longe do Teo recusa; obra fora do serviço recusa; compra conversando; sem repetir; botão ausente sem vara e presente com vara; botão emite o pedido uma vez e fecha o diálogo.
+
+## 3. Economia: mercado único, saturação e simulações de 336 dias
+- Uma função (`valor_item`) cota e liquida (remessa e dormir), com demanda diária cheia por categoria (cultura 10, animal 12, peixe 5, coleta 6, prato 6), queda de 6% por unidade excedente com piso de 50% e recuperação de 50%/dia; a UI da remessa mostra "preço cheio até N" e "mercado saturado". Só carreiras novas (save v11) usam o mercado v2; saves antigos só mudam por migração/decisão explícita.
+- Simulações (bot determinístico, Clássico salvo indicação, 336 dias = 3 temporadas+; ouro final = depois de reinvestir):
+
+| perfil / estratégia (acerto) | receita total | gastos | ouro final | detalhe |
+| --- | ---: | ---: | ---: | --- |
+| Clássico agricultor (100%) | 87 304 | 87 268 | 2 646 | cultura 64 280 + animal 23 024; insumos 44 418; melhorias 41 650; 8 galinhas, 20 missões |
+| Clássico novato (12 sementes, 100%) | 60 270 | 59 412 | 3 068 | 1ª colheita dia 5, 1ª venda dia 6, 1ª reforma dia 18, 1º animal dia 11 |
+| Clássico misto (70%) | 139 174 | 117 626 | 24 338 | cultura 66 336 + animal 23 398 + peixe 49 404 (2 074 lançamentos) |
+| Clássico pescador (90%) | 120 877 | 44 574 | 76 573 | peixe 97 361 (3 588 lançamentos) + animal 23 516 |
+| Tranquilo agricultor (112 d, 90%) | 31 810 | 30 026 | 3 694 | — |
+| Desafio agricultor (112 d, 90%) | 23 113 | 23 154 | 1 569 | 1ª reforma só no dia 41 |
+| Desafio pescador (112 d, 90%) | 27 871 | 21 150 | 6 891 | — |
+
+  Primeiros 28 dias (novato 12 sementes): 3 469 de receita, mínimo de ouro 96, nenhum dia abaixo de 30 → o início não trava. Novato com 6 sementes chega ao dia 28 com 682 de ouro (mais lento, não bloqueia).
+- **Achado aberto (prioridade de balanceamento):** o pescador puro rende ~2,5× o patrimônio líquido do agricultor puro (ouro final 76 573 contra 2 646, mais melhorias 35 250 contra 41 650). O mercado de peixe (5/dia cheio) amortece, mas não equilibra: ~290 de renda/dia em 10,7 lançamentos/dia, com custo de insumo ~6× menor. **Não foi aplicado nerf arbitrário**; a correção planejada é *estoque real da lagoa* (H3 do plano MM17: população de peixes que se esgota com sobrepesca e se recupera com descanso/viveiro, coerente com a ecologia do jogo) e diversidade sazonal de espécies, medidos de novo pelas mesmas simulações. Enquanto isso o ganho do pescador é registrado como risco, não como equilíbrio.
+- Não verificado: simulações de acerto 50/70/100% do pescador, estratégia pecuarista/coletor/social, 3 anos completos; carreira com humano real (S23).
+
+## 4. Narrativa e cenas
+- 12 cenas ligadas a objetivos (`hist_<id>`), **somente** em carreiras novas no modo História, uma única vez, sem recompensa extra; Vida livre e saves legados não recebem texto obrigatório. Cada texto cabe na caixa (≤330 caracteres), testado. A carta de abertura e a do Teo têm botão **Pular**.
+- Ainda abaixo do alvo: cenas dirigidas por dados com movimento de atores/câmera (cutscenes reais) e orçamento de arte de cutscene (5/5/5/15) permanecem pendentes.
+
+## 5. Arte PixelLab (H1: 22 de 170 créditos no momento da leitura inicial; saldo verificado no ledger)
+Integradas e verificadas em cena real: **mandioca** (4 estágios + ícones + semente, nova cultura de campo com classe `cultura_grande_inicial`), **tamarindo**, **jacarandá** e **palmeira-ráfia** (17 árvores no mapa: 6 genéricas convertidas + 11 novas por habitat; colisão de 1 célula; sombras e variação por id). Evidência: `Obsidian/evidencias/mm17/arvores_novas_povoado.png`, `arvores_novas_fazenda.png`, `culturas_campo_com_mandioca.png`. Leitura honesta: o jacarandá lê como árvore azul-lilás de copa em bola (boa variação de cor, silhueta ainda simples); a palmeira-ráfia lê bem na lagoa; o tamarindo combina com o conjunto. Yan decide a aprovação.
+
+Reprovadas por **escala** (arte boa, tamanho errado, motivo no manifesto e no ledger): batata-doce (estágios incoerentes, refazer com canvas graduado), casa_vila_b_f1/f2, celeiro_f1/f2, estufa_f1, lemure_f1/f2, pato_f2, cafeeiro_f2 (ver diagnósticos).
+
+### Diagnósticos de método (comprovados no ledger/saídas)
+1. **O conteúdo gerado não preenche o canvas.** Pixflux devolve o sujeito recortado: pedido 112×96 → 82×77; 144×120 → 128×108 (razão não linear, depende da cena). Canvas de construção precisa ser iterado até o *conteúdo* entrar na classe da régua (casa_empena 88–116 × 78–100). Os pilotos 64×64 foram erro meu de canvas (62×55 de conteúdo = cabana).
+2. **Pixflux tem mínimo 32×32 e o sujeito ocupa o canvas**; lêmure/pato "tiny" saem com 24–29 px (altura do protagonista = 28), inúteis. Solução implementada em `tools/pl_fluxo.py`: `MOTOR=pixen` (quadrado 16–512, múltiplo de 4, sem paleta/init/shading/isometric; custo observado 1,0) — só para fauna e plantas pequenas. Validado em dry-run; resultados das gerações reais abaixo.
+3. O verificador de método barrou `single color black outline` em objetos (exige `selective outline`) **sem gastar crédito** — a trava funcionou como projetada (3 falhas com custo zero).
+
+## 6. Pendências cumulativas (não encerradas)
+- Q4 (pixen: lêmure 20, pato 16, camaleão 16; casa 124×104) e integração dos aprovados; celeiro/estufa precisam de classe de régua e lote no mapa.
+- Lúcia andando (canvas 48×40 vs 32), batata-doce graduada, ícone da galinha no catálogo, novos moradores, interiores próprios das quatro salas, fauna ambiente, sub-bosque/mato, tomate estágio 1.
+- Cutscenes dirigidas por dados e arte própria; 25–40 eventos.
+- Estoque real da lagoa (balanceamento da pesca) — §3.
+- APK/CI da rodada, teste no S23 (humano), aprovação artística de Yan, auditoria independente do Jarbas.

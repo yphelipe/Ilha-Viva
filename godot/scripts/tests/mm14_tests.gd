@@ -27,7 +27,7 @@ func _init() -> void:
 	var s = FarmSim.new()
 	var L = s.lay
 	# ---------- flora: diversidade por habitat, arte real, colisao e terreno
-	var flora: Array = ["arvore", "pinheiro", "ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro", "pomar"]
+	var flora: Array = ["arvore", "pinheiro", "ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro", "pomar", "tamarindo", "jacaranda", "palmeira_rafia"]
 	var cont: Dictionary = {}
 	for o in L.objects:
 		cont[String(o.tipo)] = int(cont.get(String(o.tipo), 0)) + 1
@@ -38,10 +38,10 @@ func _init() -> void:
 		var spec: Dictionary = WorldView.SPRITES.get(f, {})
 		check(not spec.is_empty() and load("res://art/" + String(spec.arte) + ".png") != null, "flora '%s' tem arte PixelLab registrada e carregavel" % f)
 		check(WorldView.SOMBRAS.has(f), "flora '%s' tem sombra de contato" % f)
-	check(distintas >= 11, "o mundo tem 11 especies/formas vegetais distintas (%d)" % distintas)
-	for f in ["ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro"]:
+	check(distintas >= 13, "o mundo tem 13 especies/formas vegetais distintas, contando tamarindo, jacaranda e ráfia da MM17 (%d)" % distintas)
+	for f in ["ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro", "tamarindo", "jacaranda", "palmeira_rafia"]:
 		check(int(cont.get(f, 0)) >= 2, "'%s' aparece em mais de um ponto (nao e peca unica): %d" % [f, int(cont.get(f, 0))])
-	check(int(cont.get("arvore", 0)) < 30 and int(cont.get("arvore", 0)) >= 4, "a carvalho generico deixou de dominar a paisagem (%d)" % int(cont.get("arvore", 0)))
+	check(int(cont.get("arvore", 0)) < 30, "a carvalho generico deixou de dominar a paisagem (%d)" % int(cont.get("arvore", 0)))
 	var base: int = int(cont.get("arvore", 0)) + int(cont.get("pinheiro", 0)) + int(cont.get("mangueira", 0)) + int(cont.get("ravenala", 0))
 	check(int(cont.get("pinheiro", 0)) * 2 < base, "conifera nao e mais da metade da massa arborea")
 	for o in L.objects:

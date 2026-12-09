@@ -6,6 +6,7 @@ const Moradores = preload("res://scripts/sim/moradores.gd")
 const Art = preload("res://scripts/art.gd")
 const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 signal fechado
+signal loja(modo: String)          # MM17: pede a main para abrir o catalogo do morador (Teo: equipamento de pesca)
 var sim: Object
 var fonte: Font
 var id: String = ""
@@ -91,17 +92,23 @@ func _menu_principal() -> void:
 	_digita()
 	_limpa()
 	_altura(ALT, ALT - 26.0)
-	Estilo.botao(opcoes, fonte, Vector2(0, 0), Vector2(80, 18), "Presentear", _menu_presentes, false).name = "presentear"
-	Estilo.botao(opcoes, fonte, Vector2(86, 0), Vector2(80, 18), "Despedir", fechar_menu, false).name = "despedir"
+	Estilo.botao(opcoes, fonte, Vector2(0, 0), Vector2(66, 18), "Presentear", _menu_presentes, false).name = "presentear"
+	Estilo.botao(opcoes, fonte, Vector2(70, 0), Vector2(66, 18), "Despedir", fechar_menu, false).name = "despedir"
 	var p_atual: Dictionary = sim.pedido_ativo()
 	if id == "teo" or (not p_atual.is_empty() and sim.dono_pedido(p_atual) == id):
 		var p: Dictionary = p_atual
 		var rot: String = "Pedido"
 		if not p.is_empty() and sim.dono_pedido(p) == id and int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
 			rot = "Entregar"
-		Estilo.botao(opcoes, fonte, Vector2(172, 0), Vector2(80, 18), rot, _pedido, false).name = "pedido"
+		Estilo.botao(opcoes, fonte, Vector2(140, 0), Vector2(66, 18), rot, _pedido, false).name = "pedido"
+	if id == "teo" and sim.pesca_liberada():
+		Estilo.botao(opcoes, fonte, Vector2(210, 0), Vector2(66, 18), "Pesca", _abrir_loja_teo, false).name = "pesca"
 	if sim.feira_aberta() and not Moradores.barraca_de(id, sim.feira_evento()).is_empty():
-		Estilo.botao(opcoes, fonte, Vector2(258, 0), Vector2(80, 18), "Concurso", _menu_concurso, false).name = "concurso"
+		Estilo.botao(opcoes, fonte, Vector2(280, 0), Vector2(66, 18), "Concurso", _menu_concurso, false).name = "concurso"
+
+func _abrir_loja_teo() -> void:
+	loja.emit("teo")
+	fechar_menu()
 
 ## Concurso da feira (MM07): grade com os itens da mochila que o concurso aceita; tocar inscreve. Uma inscricao por feira.
 func _menu_concurso() -> void:

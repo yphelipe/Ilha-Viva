@@ -60,6 +60,47 @@ const HISTORIAS := {
 		{"quem": "Carta do tio Almir", "texto": "Lúcia, na mercearia, tem sementes e ração. Bento faz as obras. Teo, da estrada, sabe da lagoa e de tudo por aqui. Vá no seu tempo."},
 		{"quem": "Dica", "texto": "O botão de menu (canto superior) abre o Diário com os objetivos. Comece entrando em casa pela porta."},
 	],
+	## MM17: cenas ligadas a objetivos concluidos (modo Historia de carreiras novas; "hist_<id da missao>"). Cada uma e unica, pulavel e sem recompensa extra.
+	"hist_chegada": [
+		{"quem": "Almir", "texto": "Na gaveta da cozinha, sob um molho de chaves enferrujadas, havia um bilhete: \"Se estiver lendo isto, a casa te aceitou. O telhado sua quando chove; o fogão não reclama.\""},
+		{"quem": "Dica", "texto": "O Diário (menu) guarda os próximos objetivos. Sem pressa: a fazenda espera."},
+	],
+	"hist_plantar": [
+		{"quem": "Almir", "texto": "Primeira semente na terra. Meu pai dizia que a gente planta três coisas: o grão, a paciência e a vontade de voltar amanhã."},
+	],
+	"hist_colheita": [
+		{"quem": "Almir", "texto": "Quando colher o primeiro nabo, segure um instante. É pouco, mas é seu. A caixa de remessa, perto da casa, transforma o que sobra em moedas."},
+	],
+	"hist_vender": [
+		{"quem": "Almir", "texto": "Dinheiro de lavoura chega devagar e sai depressa. Guarde para as sementes antes de pensar em reformas."},
+		{"quem": "Dica", "texto": "Quanto mais você vende de uma mesma coisa no mesmo dia, menos o mercado paga pelas últimas unidades. Variar o que se produz rende mais."},
+	],
+	"hist_vizinho": [
+		{"quem": "Teo", "texto": "Então é você a nova da fazenda. Seu tio falava de você, pouco, mas falava."},
+		{"quem": "Teo", "texto": "Eu fico por aqui, entre a estrada e a lagoa. Se precisar de peixe, de conversa ou de um favor, é só aparecer."},
+	],
+	"hist_galinheiro": [
+		{"quem": "Almir", "texto": "Primeiro ovo. O galinheiro volta a ter dono. Ovo bom se come, se vende e, de vez em quando, vira pintinho."},
+	],
+	"hist_pescar": [
+		{"quem": "Teo", "texto": "Fisgou! A lagoa gosta de quem espera. Pesque o que vai usar e devolva o resto ao tempo."},
+	],
+	"hist_cozinhar": [
+		{"quem": "Almir", "texto": "Prato feito em casa rende mais energia do que a fruta crua. Uma panela quente resolve metade dos problemas do dia."},
+	],
+	"hist_bando": [
+		{"quem": "Almir", "texto": "Quatro galinhas! Agora é preciso ração, abrigo e carinho, nessa ordem. Bicho bem tratado é mais feliz e mais produtivo."},
+	],
+	"hist_pedido1": [
+		{"quem": "Teo", "texto": "Obrigado pela entrega. Aqui ninguém esquece quem ajuda. O quadro da praça sempre tem mais um pedido."},
+	],
+	"hist_feira1": [
+		{"quem": "Teo", "texto": "Dia de feira é dia de vender com bônus e de ver todo mundo na praça. A barraca do Teo aceita concurso, se quiser participar."},
+	],
+	"hist_ano_um": [
+		{"quem": "Almir", "texto": "Um ano inteiro. As quatro estações passaram por esta terra e a terra passou por você. A {fazenda} agora tem a sua cara."},
+		{"quem": "Dica", "texto": "Obrigado por jogar este primeiro ano. Novos objetivos continuam no Diário."},
+	],
 	"teo_pesca": [
 		{"quem": "Teo", "texto": "Você tem cara de quem ainda não pescou aqui. A lagoa guarda carpa, bagre e, de vez em quando, uma truta que não gosta de pressa."},
 		{"quem": "Teo", "texto": "Esta vara era do seu tio. Fica com ela. Fique de frente para a água, com a mão livre, e espere a linha tremer: aí é só acertar a hora."},

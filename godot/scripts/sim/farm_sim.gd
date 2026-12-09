@@ -137,6 +137,15 @@ func _ev(e: String) -> void:
 	prog.contar(e)
 	for id in prog.avaliar(self):
 		log.append("missao:" + id)
+		_historia_da_missao(id)
+
+## MM17: cena ligada ao objetivo ("hist_<id>") so em carreiras novas no modo Historia; Vida livre e saves antigos nunca recebem texto obrigatorio. Uma vez por marco.
+func _historia_da_missao(id: String) -> void:
+	var chave: String = "hist_" + id
+	if carreira.is_empty() or not Perfis.historia_guiada(carreira) or not Progresso.HISTORIAS.has(chave) or chave in prog.historia_vista:
+		return
+	prog.historia_vista.append(chave)
+	log.append("evento:" + chave)
 
 static func _centro(c: Vector2i) -> Vector2:
 	return Vector2(c.x * Defs.TILE + Defs.TILE * 0.5, c.y * Defs.TILE + Defs.TILE - 2)
@@ -581,6 +590,13 @@ const MERCADO_DECAI: float = 0.5
 func fator_mercado(item: String, saturacao: int) -> float:
 	var livre: int = int(MERCADO_LIVRE.get(String(Defs.ITENS.get(item, {}).get("tipo", "")), 8))
 	return maxf(MERCADO_PISO, 1.0 - MERCADO_QUEDA * float(maxi(0, saturacao - livre)))
+
+## Unidades que ainda vendem a preco cheio hoje (-1 = sem saturacao: partida legada). A caixa de remessa mostra isto ao jogador.
+func demanda_cheia(item: String) -> int:
+	if carreira.is_empty():
+		return -1
+	var livre: int = int(MERCADO_LIVRE.get(String(Defs.ITENS.get(item, {}).get("tipo", "")), 8))
+	return maxi(0, livre - int(mercado.get(item, 0)))
 
 func valor_item(item: String, qtd: int) -> int:
 	var p: int = preco_venda(item)
@@ -1389,7 +1405,27 @@ func catalogo_mercearia() -> Array:
 ## Compra feita em um estabelecimento fisico precisa de local, ponto de
 ## atendimento, horario e capacidade real de interagir, mesmo se a UI estiver aberta.
 ## O catalogo de estrada original continua disponivel por compatibilidade.
+## MM17: Teo vende o equipamento de pesca (vara melhor, viveiro da lagoa): so durante a conversa com ele; mesma fila de entrega e validacao.
+const OBRAS_TEO := ["mel_vara", "mel_lagoa"]
+
+func catalogo_teo() -> Array:
+	var out: Array = []
+	for e in catalogo():
+		if String(e.id) in OBRAS_TEO:
+			out.append(e)
+	return out
+
+func _falando_com_teo() -> bool:
+	var c: Dictionary = contexto()
+	return String(c.get("tipo", "")) == "conversar" and String(c.get("morador", "")) == "teo" and bool(c.get("ok", false))
+
 func comprar_servico(id: String, modo: String) -> Dictionary:
+	if modo == "teo":
+		if not _falando_com_teo():
+			return {"ok": false, "motivo": "longe_do_atendimento"}
+		if not id in OBRAS_TEO:
+			return {"ok": false, "motivo": "fora_do_servico"}
+		return comprar(id)
 	if modo not in ["oficina", "mercearia"] or loc != modo or not _pe_livre(pos):
 		return {"ok": false, "motivo": "longe_do_atendimento"}
 	var ponto: bool = lay.sala_encomendas(alvo(), loc) if modo == "oficina" else lay.sala_balcao(alvo(), loc)

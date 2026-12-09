@@ -261,6 +261,9 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     if motor == "pixflux" and style_ref:
         print("BLOQUEADO (nada foi pago): pixflux nao aceita style_image; use INIT_REF (ativo aprovado) ou MOTOR=bitforge (custo nao verificado)")
         return {"ok": False, "bloqueado": "pixflux_sem_style_image"}
+    if motor == "pixen" and (style_ref or init_ref):
+        print("BLOQUEADO (nada foi pago): pixen nao aceita style_image nem init_image")
+        return {"ok": False, "bloqueado": "pixen_sem_referencia"}
     origens = {}
     body = {"description": M.ESTILO[fam] + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": "low top-down", "outline": M.OUTLINE,
             "shading": M.SHADING, "detail": M.DETAIL, "isometric": False}
@@ -280,8 +283,17 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
         body["oblique_projection"] = bool(obliquo)
     if seed is not None:
         body["seed"] = seed
-    body["color_image"] = M.b64(M.paleta_png(fontes, f".pl_tmp/paleta/{rid}.png"))
-    origens["/color_image"] = fontes
+    if motor == "pixen":
+        # MM17: pixen aceita quadrados de 16 a 28 px (multiplos de 4): unico caminho para fauna/vegetacao pequena (pixflux tem minimo 32x32 e o sujeito ocupa o canvas todo).
+        # Sem color_image/init_image/shading/isometric (schema CreateImagePixenRequest); a paleta so entra na verificacao pos-geracao.
+        for k in ("shading", "isometric", "negative_description", "oblique_projection"):
+            body.pop(k, None)
+        if w != h or w % 4 or not (16 <= w <= 512):
+            print(f"BLOQUEADO (nada foi pago): pixen exige quadrado multiplo de 4 entre 16 e 512 (abaixo de 32 largura == altura); recebido {w}x{h}")
+            return {"ok": False, "bloqueado": "pixen_tamanho"}
+    else:
+        body["color_image"] = M.b64(M.paleta_png(fontes, f".pl_tmp/paleta/{rid}.png"))
+        origens["/color_image"] = fontes
     if style_ref:
         body["style_image"] = M.b64(style_ref); body["style_strength"] = style_strength; origens["/style_image"] = style_ref
     if init_ref:

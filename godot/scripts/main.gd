@@ -382,6 +382,7 @@ func _abrir_dialogo(id: String) -> void:
 	var d: CanvasLayer = Dialogo.new()
 	_abrir_tela(d)
 	d.abrir(sim, fonte, id)
+	d.loja.connect(func(modo: String) -> void: call_deferred("_abrir_catalogo", modo))
 
 func _abrir_cozinha() -> void:
 	var c: CanvasLayer = Cozinha.new()

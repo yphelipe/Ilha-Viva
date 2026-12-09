@@ -447,6 +447,9 @@ _conv = {"baoba": ["arv46", "varv27", "vleste3", "varv16"],
          "bambu": ["arv28", "arv32", "varv19", "arv9", "arv21"],
          "flamboyant": ["arv16", "varv8", "vleste2"],
          "coqueiro": ["varv14"],
+         "tamarindo": ["arv10", "arv20", "vleste6"],         # MM17: sobra das 6 arvores genericas vira especie de personalidade (borda oeste e leste)
+         "jacaranda": ["arv14", "varv1"],
+         "palmeira_rafia": ["arv17"],
          "mangueira": ["varv17", "varv15", "varv0", "varv2", "varv3", "varv6", "varv10", "varv23", "varv25", "varv26", "arv39", "arv8", "arv25", "arv23"]}
 for _t, _ids in _conv.items():
     for _o in objects:
@@ -484,6 +487,11 @@ _mata("banana_q", "bananeira", [(15, 4), (2, 9), (10, 10), (14, 10), (20, 11)], 
 _mata("banana_v", "bananeira", [(55, 12), (60, 14), (63, 16), (57, 12), (55, 14)], 3)               # quintais do povoado
 _mata("hibisco_q", "hibisco", [(10, 8), (12, 8), (2, 8), (16, 10), (5, 8)], 4)                      # sebe florida da casa
 _mata("hibisco_v", "hibisco", [(43, 19), (47, 19), (55, 16), (59, 14), (62, 13), (66, 14), (50, 7), (45, 14), (49, 15), (61, 15), (69, 15), (42, 14), (48, 13)], 6)   # frentes e quintais do povoado
+_mata("tamarindo_v", "tamarindo", [(53, 11), (53, 15), (42, 15), (42, 11), (60, 15), (73, 15)], 3)                     # sombra de rua do povoado (MM17)
+_mata("jacaranda_v", "jacaranda", [(51, 9), (55, 9), (53, 12), (67, 11), (75, 11), (69, 11), (73, 11), (76, 11), (52, 10), (56, 9)], 3)            # floracao azul na rua principal e na entrada leste (MM17)
+_mata("jacaranda_q", "jacaranda", [(20, 9), (21, 11), (4, 8), (1, 7)], 1)                          # um marco florido perto da casa (MM17)
+_mata("rafia_a", "palmeira_rafia", [(35, 11), (39, 11), (22, 10), (41, 10), (37, 9)], 2)           # margem da lagoa da fazenda (MM17)
+_mata("rafia_v", "palmeira_rafia", [(74, 5), (76, 8), (73, 9), (74, 10), (71, 9)], 2)              # margem da lagoa do povoado (MM17)
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))

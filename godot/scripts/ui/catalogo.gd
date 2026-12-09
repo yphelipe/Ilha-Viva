@@ -24,7 +24,7 @@ func abrir(s: Object, f: Font, servico: String = "geral") -> void:
 	modo = servico
 	layer = 20
 	Estilo.fundo(self, 0.45)
-	_monta({"mercearia": "Sementes e ração: na mochila na hora. Galinha: encomenda, chega amanhã.", "oficina": "Obras: entrega na manhã seguinte."}.get(modo, "Entrega na manhã seguinte."))
+	_monta({"mercearia": "Sementes e ração: na mochila na hora. Galinha: encomenda, chega amanhã.", "oficina": "Obras: entrega na manhã seguinte.", "teo": "Equipamento de pesca: entrega na manhã seguinte."}.get(modo, "Entrega na manhã seguinte."))
 	Estilo.entrada(painel)
 
 ## (Re)constroi o painel: depois de uma compra a melhoria some da lista ate chegar.
@@ -33,7 +33,7 @@ func _monta(msg: String) -> void:
 		remove_child(painel)
 		painel.queue_free()
 	botoes.clear()
-	entradas = sim.catalogo_oficina() if modo == "oficina" else (sim.catalogo_mercearia() if modo == "mercearia" else sim.catalogo())
+	entradas = sim.catalogo_oficina() if modo == "oficina" else sim.catalogo_teo() if modo == "teo" else (sim.catalogo_mercearia() if modo == "mercearia" else sim.catalogo())
 	var paginas: int = maxi(1, ceili(float(entradas.size()) / POR_PAG))
 	pagina = clampi(pagina, 0, paginas - 1)
 	var todas: Array = entradas
@@ -41,7 +41,7 @@ func _monta(msg: String) -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	var alt: float = 48.0 + 23.0 * entradas.size() + 26.0
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
-	var titulo: String = {"oficina": "Encomendas de Bento", "mercearia": "Mercearia da Lúcia"}.get(modo, "Catálogo da estrada")
+	var titulo: String = {"oficina": "Encomendas de Bento", "mercearia": "Mercearia da Lúcia", "teo": "Equipamento do Teo"}.get(modo, "Catálogo da estrada")
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), titulo)
 	ouro = Estilo.rotulo(painel, fonte, Vector2(LARG - 84, 10), "", Color(1, 0.86, 0.45))
 	var y: float = 26.0
@@ -90,7 +90,7 @@ func _comprar(id: String) -> void:
 	var r: Dictionary = sim.comprar(id) if modo == "geral" else sim.comprar_servico(id, modo)
 	if r.ok:
 		var no_balcao: bool = modo == "mercearia" and id in sim.INSUMOS_MERCEARIA
-		_monta("Encomendado! Chega amanhã." if modo == "oficina" else ("Comprado! Já está na sua mochila." if no_balcao else "Comprado! Chega amanhã."))
+		_monta("Encomendado! Chega amanhã." if modo in ["oficina", "teo"] else ("Comprado! Já está na sua mochila." if no_balcao else "Comprado! Chega amanhã."))
 		return
 	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço.", "fora_de_epoca": "Fora de época: a Lúcia não tem estas sementes agora."}.get(String(r.motivo), "Não foi possível.")
 	_atualiza()

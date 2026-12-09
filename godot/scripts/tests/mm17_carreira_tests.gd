@@ -113,6 +113,53 @@ func _cena_pular() -> void:
 	check(h1.find_child("pular_intro", true, false) == null, "cenas comuns (sem pode_pular) nao oferecem o botao da carta")
 	h1.queue_free()
 
+## Dialogo do Teo: botao "Pesca" so depois da vara; abre o catalogo do Teo uma unica vez e fecha o dialogo.
+func _cena_loja_teo() -> void:
+	var sem_vara: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("vida_livre", "classico"))
+	var d0: CanvasLayer = load("res://scripts/ui/dialogo.gd").new()
+	root.add_child(d0)
+	d0.abrir(sem_vara, ThemeDB.fallback_font, "teo")
+	await process_frame
+	check(d0.find_child("pesca", true, false) == null, "Teo sem a vara entregue: sem botao Pesca")
+	d0.queue_free()
+	var com_vara: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("vida_livre", "classico"))
+	com_vara.prog.somar("vara_entregue", 1)
+	var d1: CanvasLayer = load("res://scripts/ui/dialogo.gd").new()
+	root.add_child(d1)
+	d1.abrir(com_vara, ThemeDB.fallback_font, "teo")
+	await process_frame
+	var b: Node = d1.find_child("pesca", true, false)
+	check(b != null, "Teo com a vara entregue: botao Pesca aparece")
+	var aberto: Array = []
+	d1.loja.connect(func(m: String) -> void: aberto.append(m))
+	var fechou: Array = [0]
+	d1.fechado.connect(func() -> void: fechou[0] += 1)
+	if b != null:
+		b.emit_signal("pressed")
+	await process_frame
+	check(aberto == ["teo"] and fechou[0] == 1, "Pesca pede o catalogo do Teo e fecha o dialogo uma vez")
+
+## Cenas ligadas a objetivos: so Historia de carreira nova, uma vez, sem recompensa extra; Vida livre e legado nao recebem texto obrigatorio.
+func _narrativa() -> void:
+	var h: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("historia", "classico"))
+	h._ev("entrou_casa")
+	check("missao:chegada" in h.log and "evento:hist_chegada" in h.log and "hist_chegada" in h.prog.historia_vista, "Historia: concluir o objetivo dispara a cena ligada")
+	var ouro: int = h.gold
+	h._ev("entrou_casa")
+	check(h.log.count("evento:hist_chegada") == 1 and h.gold == ouro, "cena unica, sem recompensa nem repeticao")
+	var v: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("vida_livre", "classico"))
+	v._ev("entrou_casa")
+	check("missao:chegada" in v.log and not ("evento:hist_chegada" in v.log), "Vida livre: objetivo cumprido sem cena obrigatoria")
+	var l: RefCounted = FarmSim.new()
+	l._ev("entrou_casa")
+	check(not ("evento:hist_chegada" in l.log), "partida legada: nenhuma cena nova")
+	var Progresso = load("res://scripts/sim/progresso.gd")
+	for k in Progresso.HISTORIAS:
+		if String(k).begins_with("hist_"):
+			check(Progresso.missao(String(k).substr(5)).size() > 0, "cena %s ligada a um objetivo real" % k)
+			for p in Progresso.HISTORIAS[k]:
+				check(String(p.texto).length() > 10 and String(p.texto).length() < 330, "texto da cena %s cabe na caixa" % k)
+
 func rodar() -> void:
 	# ---------- perfis aplicados
 	var dados: Dictionary = {}
@@ -151,6 +198,31 @@ func rodar() -> void:
 	s.conversar_com("teo")
 	check(s.log.count("evento:teo_pesca") == n_ev and int(s.prog.stats.vara_entregue) == 1, "cena unica: sem repetir nem recompensar duas vezes")
 	check(s.contexto().ok and s.usar().ok, "pesca liberada funciona")
+	# ---------- loja de pesca do Teo: so conversando com ele, mesma fila/validacao da compra comum
+	var lj: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("vida_livre", "classico"))
+	lj.day = 2
+	lj.gold = 5000
+	var ids_teo: Array = []
+	for e in lj.catalogo_teo():
+		ids_teo.append(String(e.id))
+	check("mel_vara" in ids_teo and "mel_lagoa" in ids_teo and ids_teo.size() == 2, "catalogo do Teo: so equipamento de pesca (%s)" % str(ids_teo))
+	var longe: Dictionary = lj.comprar_servico("mel_vara", "teo")
+	check(not longe.ok and longe.motivo == "longe_do_atendimento" and lj.gold == 5000, "longe do Teo nao compra nada")
+	var cel0: Vector2i = Vector2i(int(floorf(lj.pos.x / 16.0)), int(floorf((lj.pos.y - 1.0) / 16.0)))
+	var cel_teo: Vector2i = cel0 + Vector2i(1, 0)
+	lj.vizinhos.estado["teo"].presente = true
+	lj.vizinhos.estado["teo"].pos = Vector2(cel_teo.x * 16 + 8, cel_teo.y * 16 + 8)
+	lj.facing = "dir"
+	var cx: Dictionary = lj.contexto()
+	check(cx.tipo == "conversar" and cx.get("morador", "") == "teo", "ao lado do Teo o contexto e conversar (%s)" % str(cx))
+	var fora: Dictionary = lj.comprar_servico("cerca", "teo")
+	check(not fora.ok and fora.motivo == "fora_do_servico" and lj.gold == 5000, "a loja do Teo nao vende o que nao e pesca")
+	var oc: Dictionary = lj.comprar_servico("mel_vara", "teo")
+	check(oc.ok and lj.gold < 5000, "conversando com o Teo a vara melhor e encomendada")
+	check(lj.comprar_servico("mel_vara", "teo").ok == false, "a mesma obra nao e encomendada duas vezes")
+	lj.vizinhos.estado["teo"].presente = false
+	var sem: Dictionary = lj.comprar_servico("mel_lagoa", "teo")
+	check(not sem.ok and sem.motivo == "longe_do_atendimento", "sem o Teo ao lado a compra e recusada")
 	# ---------- save/load preserva vara, carreira e mercado
 	s.mercado = {"nabo": 7}
 	var d1: Dictionary = s.para_dict()
@@ -187,9 +259,12 @@ func rodar() -> void:
 	var ouro0: int = m1.gold
 	m1.dormir(false)
 	check(m1.gold - ouro0 == cot, "liquidacao paga exatamente o cotado")
+	check(m1.demanda_cheia("nabo") == 0 and leg.demanda_cheia("nabo") == -1, "demanda cheia: carreira saturada 0; legado -1 (sem saturacao)")
 	check(int(m1.mercado.get("nabo", 0)) == 15, "saturacao persiste e decai pela metade a noite")
 	check(int(m1.prog.stats.get("receita_cultura", 0)) > 0, "receita por fonte registrada")
+	_narrativa()
 	await _cena_pular()
+	await _cena_loja_teo()
 	await _cena_criacao()
 	print("MM17_CARREIRA checks=%d falhas=%d" % [checks, falhas])
 	if falhas == 0:
