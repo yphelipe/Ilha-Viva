@@ -1,6 +1,7 @@
 extends Node
 ## Raiz do jogo: carrega a simulação, monta a visão/HUD/controles, roda o laço (movimento, relógio, ferramenta, salvamento).
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const WorldView = preload("res://scripts/world/world_view.gd")
 const Hud = preload("res://scripts/ui/hud.gd")
@@ -143,6 +144,19 @@ func _comecar_carreira() -> void:
 	hud.sim = sim
 	_log_visto = 0
 
+## MM17: troca a carreira provisoria (abertura MM16-E) pela escolhida na criacao (modo x dificuldade), preservando nome/roupa ja editados.
+func _aplicar_perfil(cfg: Dictionary) -> void:
+	var nome: String = sim.nome
+	var fazenda: String = sim.fazenda
+	var roupa: int = sim.roupa
+	sim = FarmSim.nova_carreira_perfil(cfg)
+	sim.nome = nome
+	sim.fazenda = fazenda
+	sim.roupa = roupa
+	world.sim = sim
+	hud.sim = sim
+	_log_visto = 0
+
 func _escolher_titulo(continuar: bool) -> bool:
 	if not pausado or not is_instance_valid(titulo):
 		return false
@@ -182,7 +196,7 @@ func _process(dt: float) -> void:
 	var se_moveu: bool = sim.mover(v, dt)
 	_se_moveu = se_moveu
 	world.marcar_andando(se_moveu)
-	sim.avancar_minutos(dt * Defs.MIN_PER_SECOND)
+	sim.avancar_minutos(dt * sim.min_por_segundo())
 	sim.tick_mundo(dt)
 	audio.atualizar(dt, sim, se_moveu)
 	if sim.day != dia_antes:
@@ -281,6 +295,9 @@ func _abrir_criacao() -> void:
 	add_child(c)
 	c.abrir(fonte, sim.nome, sim.fazenda, world.textura_previa(), sim.roupa)
 	c.concluido.connect(func(n: String, f: String) -> void:
+		var cfg: Dictionary = c.perfil()
+		if not cfg.is_empty():
+			_aplicar_perfil(cfg)
 		sim.nome = n
 		sim.fazenda = f
 		sim.roupa = c.roupa
@@ -290,7 +307,10 @@ func _abrir_criacao() -> void:
 		_sessao_pronta = true
 		touch.definir_ativo(true)
 		_salvar_sessao()
-		_contar_historia("intro"))
+		if sim.carreira.is_empty() or Perfis.introducao(sim.carreira):
+			_contar_historia("intro")
+		else:
+			sim.prog.historia_vista.append("intro"))
 
 func _abrir_tela(tela: CanvasLayer) -> void:
 	hud.rotulo_ctx.visible = false              # o rotulo de contexto nao fica flutuando sobre a tela aberta

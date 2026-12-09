@@ -56,9 +56,15 @@ const HISTORIAS := {
 	## MM16-E: carreira "recuperacao*": o galinheiro esta vazio e a mercearia vende o necessario. Voz do tio Almir mantida.
 	"intro_recuperacao": [
 		{"quem": "Carta do tio Almir", "texto": "Para {nome}: a chave da casa vai junto. Esta terra me deu tudo o que tive, e agora ela é sua. Está cansada, eu sei, mas está viva."},
-		{"quem": "Carta do tio Almir", "texto": "Deixei doze sementes de nabo e algumas moedas na gaveta. O galinheiro está vazio desde o inverno; as galinhas voltam quando você puder cuidar delas."},
+		{"quem": "Carta do tio Almir", "texto": "Deixei sementes de nabo e algumas moedas na gaveta. O galinheiro está vazio desde o inverno; as galinhas voltam quando você puder cuidar delas."},
 		{"quem": "Carta do tio Almir", "texto": "Lúcia, na mercearia, tem sementes e ração. Bento faz as obras. Teo, da estrada, sabe da lagoa e de tudo por aqui. Vá no seu tempo."},
 		{"quem": "Dica", "texto": "O botão de menu (canto superior) abre o Diário com os objetivos. Comece entrando em casa pela porta."},
+	],
+	"teo_pesca": [
+		{"quem": "Teo", "texto": "Você tem cara de quem ainda não pescou aqui. A lagoa guarda carpa, bagre e, de vez em quando, uma truta que não gosta de pressa."},
+		{"quem": "Teo", "texto": "Esta vara era do seu tio. Fica com ela. Fique de frente para a água, com a mão livre, e espere a linha tremer: aí é só acertar a hora."},
+		{"quem": "Teo", "texto": "A lagoa repõe os peixes enquanto a gente dorme, mas não é poço sem fundo. Pesque o que precisa e deixe o resto crescer."},
+		{"quem": "Dica", "texto": "Vara simples recebida. A pesca está liberada: fique de frente para a lagoa com a mão livre."},
 	],
 	"teo_conhecido": [
 		{"quem": "Teo", "texto": "Eu ia passar direto, mas... você sempre cumprimenta. Toma. Pesquei cedo hoje."},
@@ -133,6 +139,8 @@ func ativas(sim: Object) -> Array:
 	for m in MISSOES:
 		if disponivel(m):
 			var texto: String = String(m.texto)
+			if m.id == "pescar" and not sim.pesca_liberada():
+				texto = "Fale com o Teo a partir do dia 2: ele entrega a vara e ensina a lagoa."
 			if m.id == "galinheiro" and sim.galinhas + int(sim.entregas.get("galinha", 0)) + sim.pintos.size() + sim.chocando.size() == 0:
 				texto = "Galinheiro vazio: encomende uma galinha na mercearia da Lúcia e colha o primeiro ovo."
 			out.append({"id": m.id, "titulo": m.titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})

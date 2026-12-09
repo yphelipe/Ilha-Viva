@@ -236,6 +236,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/inicio_carreira_tests.gd 2>&1 | tee inicio.log
           grep -qx INICIO_CARREIRA_OK inicio.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' inicio.log; then exit 1; fi
+      - name: Carreira MM17 (modos, dificuldades, pesca pelo Teo, mercado, criacao em cena)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm17_carreira_tests.gd 2>&1 | tee mm17.log
+          grep -qx MM17_CARREIRA_OK mm17.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm17.log; then exit 1; fi
       - name: Agenda e contratos comunitarios (rotacao, acesso e save)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/agenda_povoado_tests.gd 2>&1 | tee agenda.log

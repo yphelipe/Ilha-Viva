@@ -4,6 +4,7 @@ extends CanvasLayer
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 signal concluido(nome: String, fazenda: String)
 var fonte: Font
 var campo_nome: LineEdit
@@ -13,7 +14,15 @@ var roupa: int = 0
 var previa: TextureRect
 var _amostras: Array = []
 const LARG: float = 250.0
-const ALT: float = 188.0
+const ALT: float = 244.0
+## MM17: modo, dificuldade e introducao da nova carreira (perfis_carreira.gd). Criativo nao aparece: so entra quando for funcional.
+var modo: String = "historia"
+var dificuldade: String = "classico"
+var pular_intro: bool = false
+var _bt_modo: Dictionary = {}
+var _bt_dif: Dictionary = {}
+var _bt_intro: Button
+var _desc: Label
 
 func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null, roupa_ini: int = 0) -> void:
 	fonte = f
@@ -45,8 +54,53 @@ func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null,
 	previa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	np.add_child(previa)
 	Estilo.rotulo(np, fonte, Vector2(14, 140), "Cabelo e rosto: em breve (aguardam arte).", Color(0.8, 0.74, 0.6))
+	Estilo.rotulo(np, fonte, Vector2(14, 156), "Modo")
+	var x: float = 56.0
+	for id in ["historia", "vida_livre"]:
+		var b: Button = Estilo.botao(np, fonte, Vector2(x, 153), Vector2(86, 16), String(Perfis.MODOS[id].nome), func() -> void: escolher_modo(id), false)
+		b.name = "modo_" + id
+		_bt_modo[id] = b
+		x += 90.0
+	Estilo.rotulo(np, fonte, Vector2(14, 176), "Ritmo")
+	x = 56.0
+	for id in ["tranquilo", "classico", "desafio"]:
+		var b: Button = Estilo.botao(np, fonte, Vector2(x, 173), Vector2(58, 16), String(Perfis.DIFICULDADES[id].nome), func() -> void: escolher_dificuldade(id), false)
+		b.name = "dif_" + id
+		_bt_dif[id] = b
+		x += 62.0
+	_desc = Estilo.rotulo(np, fonte, Vector2(14, 194), "", Color(0.8, 0.74, 0.6))
+	_bt_intro = Estilo.botao(np, fonte, Vector2(14, 210), Vector2(110, 16), "", alternar_intro, false)
+	_bt_intro.name = "intro"
+	_atualizar_perfil()
 	escolher_roupa(roupa)
 	Estilo.botao(np, fonte, Vector2(LARG - 84, ALT - 28), Vector2(72, 18), "Começar", confirmar, false).name = "comecar"
+
+func escolher_modo(id: String) -> void:
+	if Perfis.MODOS.has(id):
+		modo = id
+		pular_intro = id == "vida_livre"          # Vida livre comeca sem texto obrigatorio; o jogador pode reativar a introducao
+		_atualizar_perfil()
+
+func escolher_dificuldade(id: String) -> void:
+	if Perfis.DIFICULDADES.has(id):
+		dificuldade = id
+		_atualizar_perfil()
+
+func alternar_intro() -> void:
+	pular_intro = not pular_intro
+	_atualizar_perfil()
+
+func perfil() -> Dictionary:
+	return Perfis.criar(modo, dificuldade, pular_intro)
+
+func _atualizar_perfil() -> void:
+	for id in _bt_modo:
+		_bt_modo[id].text = ("• " if id == modo else "") + String(Perfis.MODOS[id].nome)
+	for id in _bt_dif:
+		_bt_dif[id].text = ("• " if id == dificuldade else "") + String(Perfis.DIFICULDADES[id].nome)
+	var d: Dictionary = Perfis.DIFICULDADES[dificuldade]
+	_desc.text = "%d moedas, %d sementes, sem galinhas. Dia: %s." % [int(d.ouro), int(d.sementes), "mais longo" if float(d.min_por_segundo) < 5.0 else "normal"]
+	_bt_intro.text = "Introdução: " + ("pular" if pular_intro else "ver")
 
 func escolher_roupa(i: int) -> void:
 	if not Aparencia.valida(i):
