@@ -109,7 +109,9 @@ def ambiente(paleta_construcao=False, go=True, nao_verificado=True):
         if (REAL / rel).exists():
             (T / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(REAL / rel, T / rel)
     led = json.loads(json.dumps(LEDGER_REAL)); led["entries"] = []
-    led["lots"]["B"].update({"authorized": True, "aceite_yan": True, "cap": 25.0})
+    led["lots"]["B"].update({"authorized": True, "aceite_yan": True, "cap": 25.0,
+                             "categories": {"teo": 12.0, "personagem": 12.0, "galinheiro": 5.0},
+                             "calibracoes": {"bitforge": {"autorizada": True, "categoria": "galinheiro", "reserva_maxima": 5.0}}})
     (T / "ledger/pixellab_ledger.json").write_text(json.dumps(led))
     (T / "godot/art").mkdir(exist_ok=True)
     (T / "godot/art/MANIFEST.json").write_text(json.dumps({"schema": 1, "assets": {}}))
@@ -404,6 +406,72 @@ try:
 except SystemExit:
     falhou = True
 check("state: estado sem os 8 giros nao publica nada", falhou)
+
+# ============================================================================================ 10) orçamento real, calibração única e interrupção
+def ajustar_ledger(T, mudar):
+    l = ledger(T)
+    mudar(l)
+    pl.save_ledger(l)
+
+def pedido_teste(id, categoria="galinheiro"):
+    b = {"description": M.ESTILO["construcao"] + "coop", "image_size": {"width": 40, "height": 40},
+         "outline": M.OUTLINE, "isometric": False, "color_image": M.b64("godot/art/characters/fazendeira_b/Idle_rotations_south.png")}
+    return pl.paid(id, "B", categoria, 1.0, "/create-image-bitforge", b, familia="construcao",
+                   origens={"/color_image": "godot/art/characters/fazendeira_b/Idle_rotations_south.png"}, custo_chave="bitforge")
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    ajustar_ledger(T, lambda l: l["lots"]["B"].pop("calibracoes"))
+    r = pedido_teste("B_sem_reserva")
+    n = len(api.chamadas)
+check("orcamento: flag PL_CUSTO_NAO_VERIFICADO sozinha nao libera chamada", not r[0] and n == 0)
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    ajustar_ledger(T, lambda l: l["lots"]["B"]["categories"].update({"galinheiro": 3.0}))
+    r = pedido_teste("B_reserva_cara")
+    n = len(api.chamadas)
+check("orcamento: reserva de calibracao 5 bloqueada por categoria 3 mesmo com estimativa 1", not r[0] and n == 0)
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    api.sprite = sprite_bom()
+    r = pedido_teste("B_calibracao")
+    r2 = pedido_teste("B_calibracao2")
+    l = ledger(T)
+    n = len([c for c in api.chamadas if c[0] == "POST"])
+check("orcamento: calibra uma unica chamada, reserva 5 e liquida custo real 1", r[0] and not r2[0] and n == 1 and l["entries"][0]["estimate"] == 5.0 and l["entries"][0]["actual"] == 1.0)
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    api.sprite = sprite_bom()
+    api.custo = 10.0
+    r = pedido_teste("B_surpresa")
+    r2 = pedido_teste("B_depois_incidente")
+    l = ledger(T)
+    n = len([c for c in api.chamadas if c[0] == "POST"])
+check("orcamento: cobra 10 inesperadamente, preserva resultado/ledger e trava todas as chamadas seguintes", r[0] and not r2[0] and n == 1 and l["entries"][0]["actual"] == 10.0 and l["lots"]["B"]["encerrado"] and l["bloqueio_financeiro"]["entry_id"] == "B_surpresa")
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    ajustar_ledger(T, lambda l: l["lots"]["B"].update({"encerrado": True}))
+    r = pedido_teste("B_encerrado")
+    n = len(api.chamadas)
+check("orcamento: lote encerrado nao reabre pelo saldo restante", not r[0] and n == 0)
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    r = pedido_teste("B_sem_categoria", "nao_autorizada")
+    n = len(api.chamadas)
+check("orcamento: categoria nao listada nao contorna o teto", not r[0] and n == 0)
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    ajustar_ledger(T, lambda l: l["entries"].append({"id": "pendente", "status": "submitted", "lot": "A", "estimate": 1, "category": "personagem"}))
+    r = pedido_teste("B_com_pendencia")
+    n = len(api.chamadas)
+check("orcamento: job pendente de qualquer lote bloqueia nova cobranca", not r[0] and n == 0)
+
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    lock = pl.LEDGER.with_name(pl.LEDGER.name + ".paid.lock")
+    lock.write_text("outro processo")
+    r = pedido_teste("B_paralela")
+    n = len(api.chamadas)
+    fica = lock.exists()
+check("orcamento: lock interprocesso impede POST concorrente e nao apaga lock alheio", not r[0] and n == 0 and fica)
 
 print("FLUXO_API_OK" if not fails else f"FLUXO_API_FALHAS {fails}")
 sys.exit(1 if fails else 0)
