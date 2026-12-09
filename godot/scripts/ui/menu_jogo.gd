@@ -16,13 +16,14 @@ var cfg: Dictionary = {}
 var aba: String = "mochila"
 var mochila_pagina: int = 0
 var planejamento_pagina: int = 0
+var aves_pagina: int = 0
 const PLANEJAMENTO_CAP: int = 3
 const MOCHILA_COLS: int = 12
 const MOCHILA_CAP: int = 36                  # 12 x 3 slots por pagina
 var sel_item: String = ""
 var corpo: Control
 var status: Label
-const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
+const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["aves", "Animais"], ["opcoes", "Opções"]]
 const LARG: float = 440.0
 const ALT: float = 260.0
 const NOMES_PERICIA := {"agricultura": "Agricultura", "pesca": "Pesca", "coleta": "Coleta", "culinaria": "Culinária"}
@@ -39,9 +40,9 @@ func abrir(s: Object, f: Font, config: Dictionary) -> void:
 	var x: float = 12.0
 	for a in ABAS:
 		var id: String = a[0]
-		var b: Button = Estilo.botao(np, fonte, Vector2(x, 8), Vector2(54, 16), a[1], func() -> void: _ir(id), false)
+		var b: Button = Estilo.botao(np, fonte, Vector2(x, 8), Vector2(48, 16), a[1], func() -> void: _ir(id), false)
 		b.name = "aba_" + id
-		x += 57.0
+		x += 52.0
 	Estilo.botao(np, fonte, Vector2(LARG - 52, 8), Vector2(40, 16), "Fechar", fechar_menu, false).name = "fechar"
 	corpo = Control.new()
 	corpo.position = Vector2(12, 30)
@@ -68,6 +69,7 @@ func _ir(id: String) -> void:
 		"irrigacao": _irrigacao()
 		"pericias": _pericias()
 		"amigos": _amigos()
+		"aves": _aves()
 		"opcoes": _opcoes()
 
 ## Mochila: barra de ferramentas (a mesma do HUD) + grade 12x3 de slots + painel de informacao do item selecionado (Stardew melhorado).
@@ -258,6 +260,39 @@ func _planejar() -> void:
 
 	Estilo.botao(corpo, fonte, Vector2(213, 181), Vector2(73, 18), "Irrigação", func() -> void: _ir("irrigacao"), false).name = "abrir_irrigacao"
 	Estilo.botao(corpo, fonte, Vector2(290, 181), Vector2(116, 18), "Compostagem", func() -> void: _ir("composto"), false).name = "abrir_composto"
+
+## Ficha do bando, sem substituir o manejo coletivo.
+func _aves() -> void:
+	var lista: Array = sim.status_aves()
+	var paginas: int = maxi(1, ceili(float(lista.size()) / 4.0))
+	aves_pagina = clampi(aves_pagina, 0, paginas - 1)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Galinheiro: %d / %d aves adultas | Alimentadas hoje: %d" % [sim.galinhas, sim.vagas_galinheiro, sim.alimentadas], Color(1, 0.86, 0.45))
+	Estilo.rotulo(corpo, fonte, Vector2(0, 13), "Cuidado opcional; aproxime-se do galinheiro para interagir.")
+	var inicio: int = aves_pagina * 4
+	for i in range(inicio, mini(inicio + 4, lista.size())):
+		var a: Dictionary = lista[i]
+		var id: int = int(a.id)
+		var y: float = 31.0 + (i - inicio) * 34.0
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | %s | %d dia(s) adulta registrada" % [a.nome, a.perfil, a.dias], Color(1, 0.86, 0.45))
+		Estilo.rotulo(corpo, fonte, Vector2(0, y + 13), "%s | Bem-estar %d/100 | Vínculo %d/100" % ["Alimentada" if a.alimentada else "Aguarda ração", a.bem_estar, a.vinculo])
+		var bt: Button = Estilo.botao(corpo, fonte, Vector2(316, y + 3), Vector2(94, 20), "Cuidar", func() -> void: _cuidar_ave(id), false)
+		bt.name = "cuidar_ave_%d" % id
+		bt.disabled = not bool(a.pode_cuidar)
+	if paginas > 1:
+		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(0, 176), Vector2(68, 18), "Anterior", func() -> void: _pagina_aves(-1), false)
+		anterior.disabled = aves_pagina == 0
+		Estilo.rotulo(corpo, fonte, Vector2(80, 179), "%d / %d" % [aves_pagina + 1, paginas])
+		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 176), Vector2(68, 18), "Próxima", func() -> void: _pagina_aves(1), false)
+		proxima.disabled = aves_pagina + 1 >= paginas
+
+func _pagina_aves(delta: int) -> void:
+	aves_pagina += delta
+	_ir("aves")
+
+func _cuidar_ave(id: int) -> void:
+	var r: Dictionary = sim.cuidar_ave(id)
+	_ir("aves")
+	status.text = "Vínculo fortalecido." if r.ok else "Cuidado indisponível."
 
 ## Configuracao localizada, sem agua magica ou rega instantanea.
 func _irrigacao() -> void:

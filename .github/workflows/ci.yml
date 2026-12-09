@@ -108,6 +108,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/irrigacao_tests.gd 2>&1 | tee irrigacao.log
           grep -qx IRRIGACAO_OK irrigacao.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' irrigacao.log; then exit 1; fi
+      - name: MM09-E aves individuais, cuidado e save v9
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/aves_tests.gd 2>&1 | tee aves.log
+          grep -qx AVES_OK aves.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' aves.log; then exit 1; fi
       - name: Partida longa (3 anos, economia, bloqueios de progressao, save no meio)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/longrun_tests.gd 2>&1 | tee longrun.log

@@ -19,3 +19,7 @@ Prioridades propostas por Jarbas; não representam nova autorização financeira
 
 ## Adendo MM09-D
 Candidato em novo-rpg/mm09d-irrigacao (dependente MM09-C), rede localizada 3×3/5×5, reservatório e integração com solo/clima. Priorizar representação física autoral coerente com a lagoa/roça, não criar tubulação ou objeto invisível como entrega final. Preços e regras candidatos; testar em cena, CI, Android e validar com Yan. Não gastar créditos fora de teto.
+
+
+## Adendo MM09-E
+Aves individuais candidatas na branch novo-rpg/mm09e-aves: ID/perfil e dados de cuidado, UI e variação da circulação. Priorizar animações PixelLab de andar, ciscar, descansar e demais comportamentos com coerência física; não prometer sprites existentes. A futura IA deve associar necessidades e locais reais do mapa, sem tornar o jogador escravo de cliques diários.

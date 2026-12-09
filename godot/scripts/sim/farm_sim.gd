@@ -4,6 +4,7 @@ extends RefCounted
 const Defs = preload("res://scripts/sim/defs.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
+const Aves = preload("res://scripts/sim/aves.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
@@ -25,6 +26,7 @@ var composto: Dictionary = Compostagem.novo()
 var irrigacao: Dictionary = Irrigacao.novo()
 var ovos_prontos: int = 0
 var galinhas: int = 2
+var aves: Array = Aves.ajustar([], 2)
 var loc: String = "fazenda"               # fazenda | casa
 var pos: Vector2 = Vector2.ZERO          # px do PÉ do jogador (centro da base), no espaço da localização atual
 var facing: String = "baixo"
@@ -845,6 +847,27 @@ func abastecer_irrigacao() -> Dictionary:
 	energy -= Irrigacao.CUSTO_ENERGIA
 	return {"ok": true, "qtd": qtd}
 
+## Ficha individual; idade contabilizada desde o registro adulto, nao idade biologica.
+func status_aves() -> Array:
+	var r: Array = Aves.ajustar(aves, galinhas)
+	for a in r:
+		var id: int = int(a.id)
+		a["nome"] = String(Aves.NOMES[id])
+		a["perfil"] = Aves.perfil(id)
+		a["alimentada"] = Aves.alimentada(id, galinhas, alimentadas, day)
+		a["pode_cuidar"] = perto_composto() and int(a.ultimo_cuidado) != day
+	return r
+
+func cuidar_ave(id: int) -> Dictionary:
+	if not perto_composto() or id < 0 or id >= galinhas:
+		return {"ok": false, "motivo": "indisponivel"}
+	var r: Array = Aves.ajustar(aves, galinhas)
+	if not Aves.cuidar(r[id], day):
+		return {"ok": false, "motivo": "ja_cuidada"}
+	aves = r
+	_ev("carinho_ave")
+	return {"ok": true}
+
 func perto_composto() -> bool:
 	return loc == "fazenda" and String(lay.gatilho(alvo()).get("tipo", "")) == "galinheiro"
 
@@ -1027,6 +1050,7 @@ func dormir(tarde: bool) -> void:
 	var extra: int = galinhas / 4 if felicidade >= 8 and alimentadas >= galinhas else 0
 	ovos_prontos = mini(ovos_prontos + alimentadas + extra, vagas_galinheiro * 2)
 	Compostagem.noite(composto, alimentadas)
+	aves = Aves.noite(aves, galinhas, alimentadas, day)
 	alimentadas = 0
 	# pintinhos crescem; ovos no ninho chocam
 	var novos_pintos: Array = []
@@ -1080,6 +1104,7 @@ func dormir(tarde: bool) -> void:
 			"galinha": galinhas = mini(galinhas + q, vagas_galinheiro)
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
+	aves = Aves.ajustar(aves, galinhas)
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	if not feira_do_dia().is_empty():
@@ -1103,7 +1128,7 @@ func para_dict() -> Dictionary:
 		sl.append([c.x, c.y, 1 if s.lavrado else 0, 1 if s.molhado else 0, String(s.cultura), int(s.idade), 1 if bool(s.get("adubado", false)) else 0])
 		manejo.append(ManejoSolo.linha(c, s))
 	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
-			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "despensa": despensa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
+			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "despensa": despensa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "aves": Aves.ajustar(aves, galinhas), "loc": loc,
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(), "irrigacao": irrigacao.duplicate(true),
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
@@ -1116,7 +1141,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, Defs.SAVE_VERSION]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
@@ -1244,6 +1269,10 @@ static func validar(d: Variant) -> String:
 		var erro_ir: String = Irrigacao.validar(d.get("irrigacao", null), _nivel_no_save(d, "irrigacao"), _nivel_no_save(d, "roca"))
 		if erro_ir != "":
 			return erro_ir
+	if int(d.versao) >= 9:
+		var erro_aves: String = Aves.validar(d.get("aves", null), int(d.galinhas), int(d.dia))
+		if erro_aves != "":
+			return erro_aves
 	return ""
 
 ## Carrega de um dicionário já validado. Devolve "" ou o motivo; em caso de erro o estado atual não é alterado.
@@ -1309,6 +1338,7 @@ func de_dict(d: Variant) -> String:
 		ManejoSolo.carregar(soil, d.manejo_solo)
 	composto = Compostagem.carregar(d.compostagem) if int(d.versao) >= 7 else Compostagem.novo()
 	irrigacao = Irrigacao.carregar(d.irrigacao) if int(d.versao) >= 8 else Irrigacao.novo()
+	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	return ""
 
 const SAVE_PATH: String = "user://save_slot1.json"

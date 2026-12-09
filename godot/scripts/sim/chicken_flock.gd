@@ -3,6 +3,7 @@ extends RefCounted
 ## Posições são de apresentação, reconstruídas no carregamento; produção e
 ## alimentação continuam na FarmSim. Nenhuma animação ou arte é gerada aqui.
 const Defs = preload("res://scripts/sim/defs.gd")
+const Aves = preload("res://scripts/sim/aves.gd")
 const T: int = Defs.TILE
 const SEP: float = 10.0
 const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
@@ -160,7 +161,8 @@ func tick(dt: float, minuto: float, clima: String) -> void:
 				continue
 		var destino: Vector2 = b.rota[0]
 		var anterior: Vector2 = b.pos
-		var proximo: Vector2 = anterior.move_toward(destino, velocidade * dt)
+		var fator: float = 1.10 if Aves.perfil(int(b.id)) == "Curiosa" else (0.85 if Aves.perfil(int(b.id)) == "Tranquila" else 1.0)
+		var proximo: Vector2 = anterior.move_toward(destino, velocidade * fator * dt)
 		if not pe_livre(proximo) or not separado(proximo, int(b.id)):
 			b.rota.clear()
 			b.espera = 0.35 + float(b.id) * 0.07
@@ -173,4 +175,4 @@ func tick(dt: float, minuto: float, clima: String) -> void:
 		if proximo.distance_to(destino) < 0.01:
 			b.rota.pop_front()
 			if b.rota.is_empty():
-				b.espera = 0.7 + float(posmod(int(b.id) + int(b.ciclo), 5)) * 0.28
+				b.espera = (0.7 + float(posmod(int(b.id) + int(b.ciclo), 5)) * 0.28) / fator

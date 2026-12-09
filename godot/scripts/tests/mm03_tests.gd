@@ -529,7 +529,7 @@ func _save_v3() -> void:
 	var a5: Dictionary = j.duplicate(true); a5.chocando = "oi"; invalidos.append(a5)
 	var a6: Dictionary = j.duplicate(true); a6.amizades = {"fantasma": {"pontos": 1, "presentes_semana": 0, "conversas": 0}}; invalidos.append(a6)
 	var a7: Dictionary = j.duplicate(true); a7.amizades.teo.pontos = 5000; invalidos.append(a7)
-	var a8: Dictionary = j.duplicate(true); a8.versao = 9; invalidos.append(a8)
+	var a8: Dictionary = j.duplicate(true); a8.versao = Defs.SAVE_VERSION + 1; invalidos.append(a8)
 	var a9: Dictionary = j.duplicate(true); a9.galinhas = 4; a9.pintos = [1, 1, 1]; a9.chocando = [1]; invalidos.append(a9)
 	var a10: Dictionary = j.duplicate(true); a10.amizades.teo.pontos = 1.5; invalidos.append(a10)
 	var i: int = 0
