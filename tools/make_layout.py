@@ -429,6 +429,18 @@ for i_, (x, y) in enumerate([(75, 22), (77, 21), (78, 17), (77, 15)]):
 for i_, (x, y) in enumerate([(74, 23), (78, 20), (76, 14)]):
     if rows[y][x] == "g":
         obj(f"capim_c{i_}", "capim_alto", x, y, [])
+# MM14-V2: candidato de composicao, reaplicado DEPOIS do pomar/quintal/campina MM14.
+superficies["praca"] = [[x,y] for y,a,b in [[17,56,58],[18,53,58],[19,54,60],[20,53,61],[21,54,59],[22,55,57]] for x in range(a,b+1)]
+assert all(rows[y][x]=="p" for x,y in superficies["praca"])
+objects[:] = [o for o in objects if o["id"] not in ["varv23","varv24","varv26","varv19"]]
+# Dois grupos de girassol em gramado, em vez de corredor ornamental na via de carga.
+# Mantem IDs e interacoes, sem bloqueio novo nem modificar PNG/escala.
+for _id,_x,_y in [["girassol_c2",74,11],["girassol_c3",75,10]]:
+    _ob = next(o for o in objects if o["id"] == _id)
+    assert _ob["tipo"] == "girassol" and not _ob["bloqueia"]
+    assert rows[_y][_x] == "g" and not any(o["x"] == _x and o["y"] == _y for o in objects)
+    assert not any((o["x"]+b[0],o["y"]+b[1])==(_x,_y) for o in objects for b in o["bloqueia"])
+    _ob["x"],_ob["y"] = _x,_y
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
