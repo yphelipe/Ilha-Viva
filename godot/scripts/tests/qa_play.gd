@@ -218,6 +218,11 @@ func rodar(m: Node) -> void:
 	for i in sim.catalogo().size():
 		if String(sim.catalogo()[i].id) == "racao":
 			i_racao = i
+	var pag_racao: int = i_racao / int(cat.POR_PAG)      # o catalogo pagina (5 por pagina): vai ate a pagina da racao pelo botao real
+	for _p in pag_racao:
+		cat._pag(1)
+	await quadros(1)
+	i_racao = i_racao % int(cat.POR_PAG)
 	cat.botoes[i_racao].gui_input.emit(ev)      # racao pelo caminho de TOQUE nativo
 	await quadros(2)
 	ok(sim.gold == ouro0 - 24 and int(sim.entregas.get("racao", 0)) == 6, "toque comprou racao: -24 moedas, entrega pendente")
