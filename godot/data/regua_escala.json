@@ -705,6 +705,17 @@
     90
    ],
    "exemplo": "estufa de mudas 70x56 (MM17). Candidata, nao aprovada."
+  },
+  "arvore_pequena": {
+   "h": [
+    44,
+    56
+   ],
+   "w": [
+    28,
+    48
+   ],
+   "exemplo": "arvores menores (acacia de copa plana, frangipani, pandano) ~1,7-2x PROT; MM17. Candidatas, nao aprovadas."
   }
  },
  "ativos": {
@@ -835,7 +846,14 @@
   "sprites/casa_vila_b_f4": "casa",
   "sprites/celeiro_f3": "celeiro",
   "sprites/estufa_f2": "estufa",
-  "sprites/cafeeiro_f2": "arbusto_florido"
+  "sprites/cafeeiro_f2": "arbusto_florido",
+  "sprites/acacia_f1": "arvore_pequena",
+  "sprites/frangipani_f1": "arvore_pequena",
+  "sprites/pandano_f1": "arvore_pequena",
+  "sprites/buganvilia_f1": "arbusto_florido",
+  "sprites/aloe_f1": "arbusto_florido",
+  "sprites/pervinca_f1": "arbusto_florido",
+  "sprites/samambaia_f1": "capim_alto"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -11761,6 +11761,103 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "a village cottage in Madagascar style, whitewashed walls, orange terracotta tile roof with chimney, wooden door and shut"
+  },
+  "sprites/acacia_f1": {
+   "file": "godot/art/sprites/acacia_f1.png",
+   "w": 43,
+   "h": 50,
+   "sha256": "b175491aa84257a865f69b5896e610e7fd97578d4bd7506c00c9bc8897f64adb",
+   "pixellab_job": "H1_acacia_f1:sync",
+   "ledger_id": "H1_acacia_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a flat-topped umbrella acacia tree of the savanna with a thin curved trunk and a wide flat layered canopy, pixel art, or"
+  },
+  "sprites/frangipani_f1": {
+   "file": "godot/art/sprites/frangipani_f1.png",
+   "w": 40,
+   "h": 51,
+   "sha256": "94d2e651e1d3a4921db64963208db4cdb9c127f7a2752c161d27d0ab0d706d02",
+   "pixellab_job": "H1_frangipani_f1:sync",
+   "ledger_id": "H1_frangipani_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a frangipani plumeria tree with a gnarled grey trunk and short thick branches ending in clusters of white and yellow flo"
+  },
+  "sprites/tulipa_africana_f1": {
+   "file": "godot/art/sprites/tulipa_africana_f1.png",
+   "w": 39,
+   "h": 58,
+   "sha256": "bce48307e76901ea4b7283798321c0240084896ea2940689e63de0c5dcc9cdfe",
+   "pixellab_job": "H1_tulipa_africana_f1:sync",
+   "ledger_id": "H1_tulipa_africana_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "an african tulip tree with a straight trunk and a dense round canopy of dark green leaves covered in bright orange red t",
+   "motivo": "disco de terra rosa sob a arvore apesar de \"no ground, no shadow disc\": cortaria o tile; refazer com negativo explicito ou outra semente"
+  },
+  "sprites/buganvilia_f1": {
+   "file": "godot/art/sprites/buganvilia_f1.png",
+   "w": 26,
+   "h": 28,
+   "sha256": "35ebc6592fa3fcf075a11f872918bca5b8fd8fb011a1c6a545ff969e167e0adb",
+   "pixellab_job": "H1_buganvilia_f1:sync",
+   "ledger_id": "H1_buganvilia_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a bougainvillea shrub covered in bright magenta pink papery flowers over green leaves, pixel art, orthogonal three-quart"
+  },
+  "sprites/aloe_f1": {
+   "file": "godot/art/sprites/aloe_f1.png",
+   "w": 22,
+   "h": 30,
+   "sha256": "d62e2b4d8ccc11443b90f3fcf0e309329b31a70bb6cca7a442c286cb410500da",
+   "pixellab_job": "H1_aloe_f1:sync",
+   "ledger_id": "H1_aloe_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "an aloe plant rosette of thick pointed succulent green leaves with a tall orange flower spike, pixel art, orthogonal thr"
+  },
+  "sprites/pervinca_f1": {
+   "file": "godot/art/sprites/pervinca_f1.png",
+   "w": 25,
+   "h": 27,
+   "sha256": "a00fc3f34715e4209f7ce52a80885dc9a947e376ca94d19224e9c1907a15a43e",
+   "pixellab_job": "H1_pervinca_f1:sync",
+   "ledger_id": "H1_pervinca_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a madagascar periwinkle bush with glossy green leaves and many pink five petal flowers, pixel art, orthogonal three-quar"
+  },
+  "sprites/samambaia_f1": {
+   "file": "godot/art/sprites/samambaia_f1.png",
+   "w": 30,
+   "h": 29,
+   "sha256": "242cdd899edf4ce9f08336e5909c87ffd1ad89dbc35a3880de4ae3f96c9c0c40",
+   "pixellab_job": "H1_samambaia_f1:sync",
+   "ledger_id": "H1_samambaia_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a lush green fern clump with arching feathery fronds, pixel art, orthogonal three-quarter view, transparent background, "
+  },
+  "sprites/pandano_f1": {
+   "file": "godot/art/sprites/pandano_f1.png",
+   "w": 30,
+   "h": 49,
+   "sha256": "e3a64141c88f4d33a6176c97b04a3aa2badc89a6dc64807ab2f90ae05da26594",
+   "pixellab_job": "H1_pandano_f1:sync",
+   "ledger_id": "H1_pandano_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a screw pine pandanus tree with prop roots, a thin trunk and spiral tufts of long sword shaped leaves, tropical, pixel a"
   }
  }
 }

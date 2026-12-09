@@ -34,7 +34,7 @@ Registro honesto da continuação MM17 (produção massiva). Atualizado a cada m
 - 12 cenas ligadas a objetivos (`hist_<id>`), **somente** em carreiras novas no modo História, uma única vez, sem recompensa extra; Vida livre e saves legados não recebem texto obrigatório. Cada texto cabe na caixa (≤330 caracteres), testado. A carta de abertura e a do Teo têm botão **Pular**.
 - Ainda abaixo do alvo: cenas dirigidas por dados com movimento de atores/câmera (cutscenes reais) e orçamento de arte de cutscene (5/5/5/15) permanecem pendentes.
 
-## 5. Arte PixelLab (H1: 34 de 170 créditos gastos — arquitetura 9, vegetação/terreno 4, culturas 12, fauna 6, objetos/UI 3; saldo verificado 1037,4; reserva 300 intacta)
+## 5. Arte PixelLab (H1: 42 de 170 créditos gastos — arquitetura 9, vegetação/terreno 12 (Q5: 8), culturas 12, fauna 6, objetos/UI 3; saldo ≈1029,4; reserva 300 intacta)
 Integradas e verificadas em cena real: **mandioca** (4 estágios + ícones + semente, nova cultura de campo com classe `cultura_grande_inicial`), **tamarindo**, **jacarandá**, **palmeira-ráfia** (17 árvores no mapa: 6 genéricas convertidas + 11 novas por habitat) e **cafeeiro** (6 arbustos de quintal, classe `arbusto_florido`); colisão de 1 célula, sombras e variação por id. Evidência: `Obsidian/evidencias/mm17/cafeeiros_quintal_povoado.png`, `arvores_novas_povoado.png`, `arvores_novas_fazenda.png`, `culturas_campo_com_mandioca.png`. Leitura honesta: o jacarandá lê como árvore azul-lilás de copa em bola (boa variação de cor, silhueta ainda simples); a palmeira-ráfia lê bem na lagoa; o tamarindo combina com o conjunto. Yan decide a aprovação.
 
 Reprovadas por **escala** (arte boa, tamanho errado, motivo no manifesto e no ledger): batata-doce (estágios incoerentes, refazer com canvas graduado), casa_vila_b_f1/f2, celeiro_f1/f2, estufa_f1, lemure_f1/f2 e pato_f2 (ver diagnósticos); o cafeeiro_f2 foi reprovado por engano (comparado com a classe errada) e reabilitado na revisão — erro registrado no ledger.
@@ -50,3 +50,7 @@ Reprovadas por **escala** (arte boa, tamanho errado, motivo no manifesto e no le
 - Cutscenes dirigidas por dados e arte própria; 25–40 eventos.
 - Estoque real da lagoa (balanceamento da pesca) — §3.
 - APK/CI da rodada, teste no S23 (humano), aprovação artística de Yan, auditoria independente do Jarbas.
+
+
+## Q5 | Vegetação tropical/sul (09/12/2026)
+8 pixflux (8 créditos): acácia, frangipani, pandano, buganvília, aloe, pervinca, samambaia integrados (324 objetos no layout; régua `arvore_pequena` nova; terreno mato≥40, rural_state e check_implantacao verdes após realocação). Tulipa-africana reprovada (disco rosa no chão). Capturas: `evidencias/mm17/vegetacao_q5_*.png` (sul_oeste, sul_leste, povoado_quintal). Limitação: avaliação visual é minha; aprovação artística é do Yan e auditoria do Jarbas.
