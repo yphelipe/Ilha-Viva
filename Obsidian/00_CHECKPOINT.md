@@ -258,3 +258,7 @@ Reaplicadas mudanças MM10-A com CI anterior verde, sem reverter os novos ícone
 ### MM11 — CI do head integrado (comprovado)
 - Actions run 48278960540 (commit 2cad27d, merge da branch QA do Jarbas + povoado): `testes` success, `apk` success; artefatos `Fazenda-APK-debug` (29,4 MB) e `qa-capturas`. Run 48278621315 (c51a2fb) também success.
 - CI verde não é aprovação artística. APK **não** foi testado em aparelho (S23) por mim; MM10-A (Jarbas) pode ser integrado agora que o head está verde, mas aceite do Yan segue pendente.
+
+
+## MM12-V | Adendo permanente de direção visual (09/12/2026)
+Por determinação de Yan, a geometria inteira deve comunicar um mundo com volume, não figuras deitadas sobre tapete. Diretriz em Obsidian/DIRETRIZ_PERMANENTE_VOLUME_PERSPECTIVA.md, incorporada às duas skills, GDD, régua, checklist, instruções de agentes e missão MM12. Evidências e critérios eliminatórios para fachadas, âncoras, pés, oclusão, terreno, ambientes e interiores. Documentação apenas: nenhuma alteração de arte/código, nenhuma geração, nenhum crédito gasto. Base 56ad318 (Claude trabalhando em MM12); publicação em branch isolada para não interferir na execução. Integrar os documentos à branch ativa depois de sincronizar o trabalho de Claude, sem sobrescrever alterações dele. Não afirmar que o adendo já foi aplicado aos assets ou que a CI validou a geometria.

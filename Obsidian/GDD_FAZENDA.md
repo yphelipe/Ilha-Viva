@@ -150,3 +150,7 @@ Yan respondeu **Sim** à proposta de lote F de 120 créditos. Ledger registra ar
 
 ## MM11-I | Revisão de composição e consistência
 Caixa de remessa em área de serviço à esquerda da casa; nenhuma sobreposição intencional de sólidos sem regra específica. A implantação de novos objetos exige gate estático, testes de interação e inspeção da cena. Descrições e cotações de itens devem corresponder à simulação, inclusive nas feiras. Preservar identidade e assets originais; nenhuma aprovação artística automática.
+
+
+## Gate permanente de volumetria e perspectiva (Yan, 09/12/2026)
+Aplicar integralmente `Obsidian/DIRETRIZ_PERMANENTE_VOLUME_PERSPECTIVA.md` em toda criação e revisão, inclusive das artes antigas. A cena não pode parecer deitada, achatada ou um tapete ilustrado. Manter top-down frontal 3/4 ortogonal: fachadas e volumes verticais legíveis, bases físicas distintas da altura projetada, pés/patas apoiados no chão, oclusão por âncora, iluminação e sombras coerentes, geometria e transições naturais. Casas, quintais e interiores devem ter forma e função próprias. Validar em escala e movimento, no Godot, frente/lateral/atrás e quatro direções, antes de multiplicar a família. Reprovar perspectivas incompatíveis e corrigir a causa; não disfarçar por zoom, estiramento, inclinação ou sombra. Respeitar câmera, PixelLab, orçamento e regras de aceitação existentes.

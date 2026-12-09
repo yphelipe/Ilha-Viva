@@ -45,3 +45,11 @@ Fonte de verdade executável: `godot/data/regua_escala.json` · teste: `python t
 - [ ] interior: circulação (piso livre 55–85 %, sem bolsões, saída só pelo capacho — testado)
 - [ ] animações: pés sem deslizar, ferramenta visível, ciclo sem pulo; checadas em cena nas 4 direções
 - [ ] comparar com a referência de estudo (presskit Stardew, sem cópia) e listar o que ainda é inferior
+
+
+## Gate permanente de volumetria e perspectiva (Yan, 09/12/2026)
+Aplicar integralmente `Obsidian/DIRETRIZ_PERMANENTE_VOLUME_PERSPECTIVA.md` em toda criação e revisão, inclusive das artes antigas. A cena não pode parecer deitada, achatada ou um tapete ilustrado. Manter top-down frontal 3/4 ortogonal: fachadas e volumes verticais legíveis, bases físicas distintas da altura projetada, pés/patas apoiados no chão, oclusão por âncora, iluminação e sombras coerentes, geometria e transições naturais. Casas, quintais e interiores devem ter forma e função próprias. Validar em escala e movimento, no Godot, frente/lateral/atrás e quatro direções, antes de multiplicar a família. Reprovar perspectivas incompatíveis e corrigir a causa; não disfarçar por zoom, estiramento, inclinação ou sombra. Respeitar câmera, PixelLab, orçamento e regras de aceitação existentes.
+
+- [ ] base física, volume vertical e altura projetada separados; fachada/porta e mobiliário em pé.
+- [ ] pés/patas em contato com o chão; oclusão em frente, lateral e atrás coerente.
+- [ ] não há sensação de tapete, personagens deitados ou construções achatadas; verificar todas as cenas do lote e as quatro direções de movimento.
