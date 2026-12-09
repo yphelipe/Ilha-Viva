@@ -3,7 +3,7 @@
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
  "balance_verified": 1071.400000000001,
- "balance_verified_at": "2026-12-09T16:43:50.340055+00:00",
+ "balance_verified_at": "2026-12-09T17:20:37.093196+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -119,6 +119,74 @@
    },
    "scope": "MM16: personagens/animacoes 14 (Lucia parada validada ANTES de animar; atividades de Bento/Teo/Lucia), arquitetura/interiores 12 (plantas proprias separadas: Teo, mercearia, oficina, casa), fauna 8 (metodo de animal pequeno: galinhas, lemures, aquaticos), vegetacao/terreno 4, objetos/interface 2. Teto por categoria; o teto nao e obrigacao de consumo.",
    "nota_aceite": "09/12/2026: Yan autorizou na MACROMISSAO 16 o lote G com teto maximo de 40 creditos (personagens/animacoes 14, arquitetura/interiores 12, fauna 8, vegetacao/terreno 4, objetos/interface 2) e o uso dos saldos das categorias dos lotes anteriores dentro dos seus escopos. Saldo registrado 1075.4; reserva de 300 intocavel. Validar custos antes das chamadas, registrar tudo no ledger, interromper metodos comprovadamente inadequados, sem realocacao automatica. Autorizacao financeira nao e aceite artistico."
+  },
+  "H1": {
+   "cap": 170,
+   "authorized": true,
+   "aceite_yan": true,
+   "categories": {
+    "arquitetura": 40,
+    "personagens": 40,
+    "fauna": 20,
+    "vegetacao_terreno": 35,
+    "culturas": 15,
+    "objetos_ui": 15,
+    "cutscenes": 5
+   },
+   "scope": "MM17 Fundação jogável e padrão visual: Abertura, comércio, modos e dificuldade; 4 interiores próprios; protagonista e moradores existentes; fauna pequena; terreno e UI",
+   "nota_aceite": "09/12/2026: Yan solicitou expressamente produção em massa, aceleração, uso amplo do saldo e implementação do jogo completo, incluindo modos, dificuldade e cutscenes. Jarbas alocou tetos conservando a reserva de 300. Somente custos observados, gates vigentes, sem realocacao automatica. Teto nao obriga consumo. Piloto de cada familia antes de variantes; registrar provas e conciliar saldo.",
+   "plano_mm17": "ledger/plano_mm17_lote_h.json"
+  },
+  "H2": {
+   "cap": 185,
+   "authorized": true,
+   "aceite_yan": true,
+   "categories": {
+    "arquitetura": 45,
+    "personagens": 40,
+    "fauna": 25,
+    "vegetacao_terreno": 30,
+    "culturas": 20,
+    "objetos_ui": 20,
+    "cutscenes": 5
+   },
+   "scope": "MM17 Povoado, propriedade e diversidade: Expansão regional, comércio e serviços, moradores e famílias, reformas, pecuária, calendário agrícola e oficinas",
+   "nota_aceite": "09/12/2026: Yan solicitou expressamente produção em massa, aceleração, uso amplo do saldo e implementação do jogo completo, incluindo modos, dificuldade e cutscenes. Jarbas alocou tetos conservando a reserva de 300. Somente custos observados, gates vigentes, sem realocacao automatica. Teto nao obriga consumo. Piloto de cada familia antes de variantes; registrar provas e conciliar saldo.",
+   "plano_mm17": "ledger/plano_mm17_lote_h.json"
+  },
+  "H3": {
+   "cap": 180,
+   "authorized": true,
+   "aceite_yan": true,
+   "categories": {
+    "arquitetura": 40,
+    "personagens": 40,
+    "fauna": 30,
+    "vegetacao_terreno": 30,
+    "culturas": 20,
+    "objetos_ui": 15,
+    "cutscenes": 5
+   },
+   "scope": "MM17 Ecossistemas, regiões e relações: Biomas conectados, fauna e pesca, cadeia ecológica, histórias e relações, festivais, artesanato e exploração",
+   "nota_aceite": "09/12/2026: Yan solicitou expressamente produção em massa, aceleração, uso amplo do saldo e implementação do jogo completo, incluindo modos, dificuldade e cutscenes. Jarbas alocou tetos conservando a reserva de 300. Somente custos observados, gates vigentes, sem realocacao automatica. Teto nao obriga consumo. Piloto de cada familia antes de variantes; registrar provas e conciliar saldo.",
+   "plano_mm17": "ledger/plano_mm17_lote_h.json"
+  },
+  "H4": {
+   "cap": 145,
+   "authorized": true,
+   "aceite_yan": true,
+   "categories": {
+    "arquitetura": 25,
+    "personagens": 30,
+    "fauna": 25,
+    "vegetacao_terreno": 15,
+    "culturas": 15,
+    "objetos_ui": 20,
+    "cutscenes": 15
+   },
+   "scope": "MM17 Longevidade, acabamento e lançamento: Conteúdo tardio, família, coleções, eventos, melhorias, UI, animações faltantes, revisão de qualidade e Android",
+   "nota_aceite": "09/12/2026: Yan solicitou expressamente produção em massa, aceleração, uso amplo do saldo e implementação do jogo completo, incluindo modos, dificuldade e cutscenes. Jarbas alocou tetos conservando a reserva de 300. Somente custos observados, gates vigentes, sem realocacao automatica. Teto nao obriga consumo. Piloto de cada familia antes de variantes; registrar provas e conciliar saldo.",
+   "plano_mm17": "ledger/plano_mm17_lote_h.json"
   }
  },
  "entries": [
