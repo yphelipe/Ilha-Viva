@@ -74,6 +74,11 @@ jobs:
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/terreno_tests.gd 2>&1 | tee terreno.log
           grep -qx TERRENO_OK terreno.log
+      - name: MM11 - presenca fisica dos sistemas (composteira: layout, colisao, estados, uso, save)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm11_tests.gd 2>&1 | tee mm11.log
+          grep -qx MM11_OK mm11.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm11.log; then exit 1; fi
       - name: Regressao de movimento e publicacao de save
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/continuity_tests.gd 2>&1 | tee continuity.log

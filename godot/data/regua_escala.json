@@ -110,6 +110,11 @@
    ],
    "exemplo": "~2,3x PROT"
   },
+  "composteira": {
+   "h": [24, 32],
+   "w": [22, 28],
+   "exemplo": "composteira de 2 celulas: ~1,6 m de largura, ate o peito da protagonista (MM11, 3 estados 26x27/24x30/24x29)"
+  },
   "caixa_remessa": {
    "h": [
     16,
@@ -252,6 +257,9 @@
   "sprites/pedra_c": "pedra",
   "sprites/arvore_a": "arvore",
   "sprites/caixa_a": "caixa_remessa",
+  "sprites/composteira_vazia": "composteira",
+  "sprites/composteira_ativa": "composteira",
+  "sprites/composteira_pronta": "composteira",
   "sprites/placa_a": "placa",
   "sprites/casa_d": "casa",
   "sprites/interior_casa_d": "interior_casa",

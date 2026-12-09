@@ -47,6 +47,12 @@ func rodar() -> void:
 			for t in a.substr(9).split(";"):
 				var q: PackedStringArray = t.split(":")
 				pontos.append([q[0], Vector2(float(q[1]) * 16.0, float(q[2]) * 16.0)])
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--composto="):            # MM11: vazia | ativa | pronta (estado persistente da compostagem)
+			var est: String = a.substr(11)
+			s.composto = {"cama": 0, "residuos": 0, "noites": 2 if est == "ativa" else 0, "pronto": 2 if est == "pronta" else 0}
+		if a.begins_with("--zoom="):
+			main.world.camera.zoom = Vector2(float(a.substr(7)), float(a.substr(7)))
 	for par in pontos:
 		for i in range(4):
 			s.pos = par[1]

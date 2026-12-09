@@ -1,0 +1,92 @@
+extends SceneTree
+## MM11 | presenca fisica dos sistemas: composteira (layout, colisao, gatilho, estados, uso, save). godot --headless --path godot -s res://scripts/tests/mm11_tests.gd
+const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Compostagem = preload("res://scripts/sim/compostagem.gd")
+var checks: int = 0
+var falhas: int = 0
+
+func check(c: bool, m: String) -> void:
+	checks += 1
+	if not c:
+		falhas += 1
+		push_error("FALHA: " + m)
+
+func diante(s: Object, x: int, y: int) -> void:
+	s.loc = "fazenda"
+	s.pos = FarmSim._centro(Vector2i(x, y))
+	s.facing = "cima"
+	s.tool_idx = 3
+
+func _init() -> void:
+	var s = FarmSim.new()
+	var L = s.lay
+	var comp: Dictionary = {}
+	for o in L.objects:
+		if String(o.tipo) == "composteira":
+			comp = o
+	check(not comp.is_empty(), "composteira existe no layout")
+	# colisao: tampo e corpo bloqueiam; a fileira de baixo (gatilhos) e livre
+	for dx in [0, 1]:
+		check(s.bloqueada(Vector2i(int(comp.x) + dx, int(comp.y))), "corpo da composteira bloqueia (%d,0)" % dx)
+		check(s.bloqueada(Vector2i(int(comp.x) + dx, int(comp.y) - 1)), "tampo da composteira bloqueia (%d,-1)" % dx)
+		check(not s.bloqueada(Vector2i(int(comp.x) + dx, int(comp.y) + 1)), "fileira de uso livre (%d,+1)" % dx)
+		check(L.gatilho(Vector2i(int(comp.x) + dx, int(comp.y) + 1)).get("tipo", "") == "composteira", "gatilho 'composteira' em (%d,+1)" % dx)
+	var cx: int = int(comp.x)
+	var cy: int = int(comp.y)
+	# nao sobrepoe galinheiro, casa, caixa nem canteiro
+	for o in L.objects:
+		if String(o.tipo) in ["casa", "galinheiro", "caixa"]:
+			for b in o.bloqueia:
+				var q: Vector2i = Vector2i(int(o.x) + int(b[0]), int(o.y) + int(b[1]))
+				check(not (q.x in [cx, cx + 1] and q.y in [cy - 1, cy]), "composteira nao sobrepoe %s" % String(o.tipo))
+	for y in range(cy - 1, cy + 2):
+		for x in range(cx, cx + 2):
+			check(L.terreno(Vector2i(x, y)) in ["g", "p"], "terreno sob a composteira e grama/caminho (%d,%d)" % [x, y])
+	# estados visuais derivados do estado persistente
+	check(s.estado_composteira() == "vazia", "estado inicial: vazia")
+	s.composto = {"cama": 3, "residuos": 3, "noites": 0, "pronto": 0}
+	diante(s, cx, cy + 2)
+	var ctx: Dictionary = s.contexto()
+	check(ctx.tipo == "iniciar_composto" and ctx.ok, "com 3+3 o contexto oferece iniciar (%s)" % str(ctx))
+	var en: int = s.energy
+	var r: Dictionary = s.usar()
+	check(r.ok and s.estado_composteira() == "ativa", "usar inicia: estado visual 'ativa'")
+	check(int(s.composto.cama) == 0 and int(s.composto.residuos) == 0 and int(s.composto.noites) == Compostagem.NOITES, "custo 3+3 e 3 noites preservados")
+	check(s.energy == en, "iniciar nao gasta energia (economia preservada)")
+	ctx = s.contexto()
+	check(ctx.tipo == "composteira_info" and not ctx.ok and "faltam 3 noites" in String(ctx.rotulo), "ativa: informa noites restantes sem acao")
+	check(not s.usar().ok, "nao da para reiniciar um lote ativo")
+	# passa as noites -> pronta
+	for i in range(Compostagem.NOITES):
+		Compostagem.noite(s.composto, 0)
+	check(s.estado_composteira() == "pronta", "apos 3 noites: estado visual 'pronta'")
+	ctx = s.contexto()
+	check(ctx.tipo == "recolher_adubo" and ctx.ok, "pronta: contexto oferece recolher")
+	var adubo: int = int(s.inv.get("adubo", 0))
+	r = s.usar()
+	check(r.ok and int(s.inv.adubo) == adubo + Compostagem.RENDIMENTO and s.estado_composteira() == "vazia", "recolher entrega 2 adubos e volta a 'vazia'")
+	# insumos insuficientes: informa o que falta
+	s.composto = {"cama": 1, "residuos": 2, "noites": 0, "pronto": 0}
+	ctx = s.contexto()
+	check(ctx.tipo == "composteira_info" and not ctx.ok and "cama 1/3" in String(ctx.rotulo), "sem insumos: mostra o que falta")
+	# de longe nao funciona (mesma regra do menu): a celula do tampo nao e gatilho
+	diante(s, cx, cy + 3)
+	check(s.contexto().tipo != "iniciar_composto" and s.contexto().tipo != "recolher_adubo", "de longe nao ha acao da composteira")
+	check(not s.iniciar_composto().ok and not s.recolher_composto().ok, "API do menu continua recusando de longe")
+	s.composto = {"cama": 3, "residuos": 3, "noites": 0, "pronto": 0}
+	diante(s, cx + 1, cy + 2)
+	check(s.contexto().tipo == "iniciar_composto", "segunda celula de uso tambem funciona")
+	# o menu (perto do galinheiro) continua funcionando
+	diante(s, 18, 8)
+	check(s.perto_composto() and s.status_composto().pode_iniciar, "menu perto do galinheiro preservado")
+	# save v9 round-trip preserva o estado e a derivacao visual
+	s.composto = {"cama": 0, "residuos": 0, "noites": 2, "pronto": 0}
+	var caminho: String = "user://mm11_comp.json"
+	check(s.salvar(caminho), "salva")
+	var t = FarmSim.new()
+	check(t.carregar(caminho) == "", "carrega")
+	check(t.estado_composteira() == "ativa" and int(t.composto.noites) == 2, "save/reload: composteira 'ativa' com 2 noites")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
+	print("MM11 checks=%d falhas=%d" % [checks, falhas])
+	print("MM11_OK" if falhas == 0 else "MM11_FALHA")
+	quit(1 if falhas > 0 else 0)

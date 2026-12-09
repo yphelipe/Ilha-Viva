@@ -135,6 +135,14 @@ for x in range(5, 38):
         obj(f"cerca_{x}", "cerca", x, 18, [[0, 0]])
 # placa da estrada
 obj("placa", "placa", 38, 18, [[0, 0]], [{"dx": 0, "dy": 0, "tipo": "catalogo"}])   # catalogo da estrada: compra aqui, entrega na manha seguinte
+# COMPOSTEIRA fisica (MM11-A): ao lado do galinheiro, 2 celulas de largura (sprites/composteira_*, ~26x28 px), colide em 2x2 (tampo + corpo); o jogador usa pela fileira de baixo.
+# Estados visuais vazia/ativa/pronta derivam de farm_sim.composto (save v9). Entra DEPOIS de toda a geracao aleatoria: nao desloca nenhuma arvore/flor existente.
+COMP = (14, 7)
+_fp = {(COMP[0] + dx, COMP[1] + dy) for dx in (0, 1) for dy in (-1, 0, 1)}
+objects[:] = [o for o in objects if not ((o["x"], o["y"]) in _fp and o["tipo"] in ("flor", "flor2"))]
+assert all(rows[y][x] in "gp" for (x, y) in _fp) and not any((o["x"] + b[0], o["y"] + b[1]) in _fp for o in objects for b in o["bloqueia"])
+obj("composteira", "composteira", COMP[0], COMP[1], [[0, -1], [1, -1], [0, 0], [1, 0]],
+    [{"dx": 0, "dy": 1, "tipo": "composteira"}, {"dx": 1, "dy": 1, "tipo": "composteira"}])
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)

@@ -452,6 +452,14 @@ func contexto() -> Dictionary:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
 	var g: Dictionary = lay.gatilho(c)
+	if g.get("tipo", "") == "composteira":
+		if int(composto.pronto) > 0:
+			return {"tipo": "recolher_adubo", "rotulo": "Recolher adubo (%d)" % int(composto.pronto), "ok": true}
+		if Compostagem.pode_iniciar(composto):
+			return {"tipo": "iniciar_composto", "rotulo": "Iniciar compostagem (-%d cama, -%d resíduos)" % [Compostagem.CUSTO, Compostagem.CUSTO], "ok": true}
+		if int(composto.noites) > 0:
+			return {"tipo": "composteira_info", "rotulo": "Decompondo: faltam %d noites" % int(composto.noites), "ok": false}
+		return {"tipo": "composteira_info", "rotulo": "Faltam cama %d/%d e resíduos %d/%d" % [int(composto.cama), Compostagem.CUSTO, int(composto.residuos), Compostagem.CUSTO], "ok": false}
 	if g.get("tipo", "") == "galinheiro":
 		if ovos_prontos > 0:
 			return {"tipo": "ovos", "rotulo": "Pegar ovos (%d)" % ovos_prontos, "ok": true}
@@ -592,6 +600,10 @@ func usar() -> Dictionary:
 		"chocar":
 			inv.ovo = int(inv.ovo) - 1
 			chocando.append(Defs.DIAS_CHOCAR)
+		"iniciar_composto":
+			Compostagem.iniciar(composto)
+		"recolher_adubo":
+			inv.adubo = int(inv.get("adubo", 0)) + Compostagem.recolher(composto)
 		"despensa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
@@ -906,7 +918,15 @@ func cuidar_ave(id: int) -> Dictionary:
 	return {"ok": true}
 
 func perto_composto() -> bool:
-	return loc == "fazenda" and String(lay.gatilho(alvo()).get("tipo", "")) == "galinheiro"
+	return loc == "fazenda" and String(lay.gatilho(alvo()).get("tipo", "")) in ["galinheiro", "composteira"]
+
+## Estado visual da composteira fisica (MM11): derivado do estado persistente (save v9), nunca guardado a parte.
+func estado_composteira() -> String:
+	if int(composto.pronto) > 0:
+		return "pronta"
+	if int(composto.noites) > 0:
+		return "ativa"
+	return "vazia"
 
 func status_composto() -> Dictionary:
 	var r: Dictionary = composto.duplicate()
@@ -1058,6 +1078,7 @@ func _motivo(tipo: String) -> String:
 		"pescar": return "lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else "sem_energia"
 		"lavrar": return "solo_congelado"
 		"carinho_ave": return "ja_cuidada"
+		"composteira_info": return "composteira_ocupada"
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia

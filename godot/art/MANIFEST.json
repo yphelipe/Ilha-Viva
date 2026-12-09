@@ -8353,6 +8353,54 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "reprovado",
    "note": "single rainbow trout fish seen from the side, silver body with a pink stripe, inventory item icon, centered | MM10 regua_escala: 22x10 fora da classe icone_item32 (altura minima 14) e fino demais para o slot; regerar so com autorizacao"
+  },
+  "sprites/composteira_vazia": {
+   "file": "godot/art/sprites/composteira_vazia.png",
+   "w": 26,
+   "h": 27,
+   "sha256": "9ee12391b850fb4ef59fa333431c483d9936956a53355d449228f87683f8576f",
+   "pixellab_job": "E_composteira_vazia:sync",
+   "ledger_id": "E_composteira_vazia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small compact wooden slatted compost bin made of weathered horizontal planks, open top showing flat dark soil inside, se"
+  },
+  "sprites/composteira_ativa": {
+   "file": "godot/art/sprites/composteira_ativa.png",
+   "w": 24,
+   "h": 30,
+   "sha256": "215a19d1c55753a8b965c4de0f272dfe5c721be92740f72ad60d76ca7f3bf679",
+   "pixellab_job": "E_composteira_ativa:sync",
+   "ledger_id": "E_composteira_ativa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small compact wooden slatted compost bin made of weathered horizontal planks, open top overflowing with a heap of green "
+  },
+  "sprites/composteira_pronta": {
+   "file": "godot/art/sprites/composteira_pronta.png",
+   "w": 24,
+   "h": 29,
+   "sha256": "81da77190a53ac88d6690d66227ac6dbd536122797bee30840c29a009a1d66ed",
+   "pixellab_job": "E_composteira_pronta:sync",
+   "ledger_id": "E_composteira_pronta",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small compact wooden slatted compost bin made of weathered horizontal planks, open top heaped with rich dark crumbly fin"
+  },
+  "rejeitados/composteira_a": {
+   "file": "art_rejeitados/composteira_a.png",
+   "w": 40,
+   "h": 32,
+   "sha256": "d9ac92cd0bff6c285948a268200650f443696f4e3446d6a779695ecf86815564",
+   "pixellab_job": "E_composteira_a:sync",
+   "ledger_id": "E_composteira_a",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "reprovado",
+   "note": "small wooden slatted compost bin made of weathered horizontal planks, open top showing dark soil inside, seen straight f | MM11: amostra 40x32 grande demais (~2,5 m de largura; caixa de remessa 26x23); refeita em canvas 32x32 (composteira_vazia/ativa/pronta)"
   }
  }
 }

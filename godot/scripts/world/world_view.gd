@@ -45,6 +45,7 @@ const SPRITES := {
 	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
 	"flor2": {"arte": "sprites/flor_c", "ancora": "pe"},
 	"placa": {"arte": "sprites/placa_a", "ancora": "pe"},
+	"composteira": {"arte": "sprites/composteira_vazia", "ancora": "canto"},   # MM11: 3 estados (vazia/ativa/pronta) trocados por _atualiza_composteira, derivados do save v9
 }
 
 # sombras suaves sob os objetos (iluminacao): raio x/y, opacidade, deslocamento para cima do pe
@@ -57,6 +58,7 @@ const SOMBRAS := {
 	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
+	"composteira": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 }
 
 func iniciar(s: Object) -> void:
@@ -107,6 +109,10 @@ func iniciar(s: Object) -> void:
 		no.add_child(sp)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
+		if String(o.tipo) == "composteira":
+			_comp_sp = sp
+			_comp_x = float(int(o.x) * T)
+			_comp_estado = ""
 		if String(o.tipo) in ["flor", "flor2"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
@@ -452,6 +458,24 @@ func tocar_acao(nome: String) -> void:
 	_anim_acao = nome
 	_anim_t = 0.0
 
+var _comp_sp: Sprite2D = null
+var _comp_x: float = 0.0
+var _comp_estado: String = ""
+
+## Composteira fisica: textura conforme o estado persistente; base alinhada ao pe e centrada nas 2 celulas.
+func _atualiza_composteira() -> void:
+	if _comp_sp == null:
+		return
+	var est: String = sim.estado_composteira()
+	if est == _comp_estado:
+		return
+	_comp_estado = est
+	var tx: Texture2D = Art.tex("sprites/composteira_" + est)
+	if tx == null:
+		return
+	_comp_sp.texture = tx
+	_comp_sp.position = Vector2(_comp_x + float(int((2 * T - tx.get_width()) / 2)), -float(tx.get_height()))
+
 func acao_ativa() -> bool:
 	return _anim_acao != ""
 
@@ -471,6 +495,7 @@ func atualizar(dt: float) -> void:
 	jogador.position = sim.pos.round()
 	_atualiza_galinhas(dt)
 	_atualiza_moradores(dt)
+	_atualiza_composteira()
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = sim.pos.round()
