@@ -631,6 +631,12 @@ func h1_obras(sim: RefCounted) -> void:
 	await h1_usar_mao()
 	tela = tela_com("_construir")
 	ok(tela != null, "tela da obra do lote abriu")
+	ok(tela != null and tela.find_child("proj_estufa", true, false) != null and tela.find_child("proj_celeiro", true, false) != null, "lote livre oferece escolha celeiro/estufa")
+	if tela != null:
+		h1_pressiona(tela, "proj_estufa")
+		await quadros(2)
+		h1_pressiona(tela, "proj_celeiro")
+		await quadros(2)
 	await foto("h1_obra_dialogo_lote")
 	ok(h1_pressiona(tela, "construir") and ObrasProp_em_andamento(sim, "celeiro"), "Construir encomenda o celeiro no lote")
 	await quadros(3)
@@ -652,6 +658,63 @@ func h1_obras(sim: RefCounted) -> void:
 	await virar("cima")
 	await h1_usar_mao()
 	ok(sim.silo > 0, "mao abastece o silo (%d)" % sim.silo)
+	# ---- estufa de mudas no lote sul_b: obra, plantio no inverno pela tela, colheita fora de estacao
+	sim.gold += 2000
+	sim.inv.madeira = int(sim.inv.get("madeira", 0)) + 20
+	sim.inv.pedra = int(sim.inv.get("pedra", 0)) + 12
+	ok(await caminhar(Vector2i(16, 33), "fazenda"), "caminha ate a placa do lote do Meio")
+	await virar("cima")
+	await h1_usar_mao()
+	tela = tela_com("_construir")
+	ok(tela != null, "tela da obra da estufa abriu (lote livre)")
+	if tela != null:
+		var bsel: Node = tela.find_child("construir", true, false)
+		ok(bsel != null, "ha botao Construir")
+		ok(tela.find_child("proj_celeiro", true, false) == null, "celeiro ja construido: so a estufa resta neste lote")
+	await foto("h1_obra_dialogo_estufa")
+	var ouro_e: int = sim.gold
+	ok(h1_pressiona(tela, "construir") and ObrasProp_em_andamento(sim, "estufa") and sim.gold == ouro_e - 1400, "Construir encomenda a estufa (1400)")
+	await quadros(3)
+	if is_instance_valid(tela):
+		h1_pressiona(tela, "fechar")
+	await quadros(3)
+	for i in range(5):
+		sim.dormir(false)
+		sim.loc = "fazenda"
+	sim.minute = 10.0 * 60.0
+	await quadros(4)
+	ok(ObrasProp_pronta(sim, "estufa"), "estufa pronta apos o prazo")
+	main.world.camera.zoom = Vector2(0.9, 0.9)
+	await foto("h1_estufa_pronta")
+	main.world.camera.zoom = Vector2.ONE
+	sim.day = 100                               # inverno: o campo recusa tomate, a estufa nao
+	sim.clima_forcado = "sol"; sim.clima = "sol"
+	sim.minute = 10.0 * 60.0
+	sim.inv.semente_tomate = 6
+	ok(not sim.planta_em_epoca("tomate"), "inverno: tomate fora de epoca no campo")
+	ok(await caminhar(Vector2i(16, 33), "fazenda"), "caminha ate a porta da estufa")
+	await virar("cima")
+	await h1_usar_mao()
+	var est: Node = tela_com("_plantar")
+	ok(est != null and main.pausado, "tela da estufa abriu")
+	if est != null:
+		ok(h1_pressiona(est, "plantar_tomate"), "botao Plantar planta o tomate no vaso")
+		for i in range(5):
+			h1_pressiona(est, "plantar_tomate")
+		await quadros(2)
+		await foto("h1_estufa_vasos")
+		ok(sim.estufa.size() == 6, "6 vasos plantados em pleno inverno (%d)" % sim.estufa.size())
+		h1_pressiona(est, "fechar")
+	await quadros(3)
+	for i in range(6):
+		sim.dormir(false)
+		sim.loc = "fazenda"
+	sim.day = 100 + 6
+	await quadros(3)
+	await virar("cima")
+	var tm0: int = int(sim.inv.get("tomate", 0))
+	await h1_usar_mao()
+	ok(int(sim.inv.get("tomate", 0)) >= tm0 + 6 and sim.estufa.is_empty(), "mao colhe os tomates de inverno da estufa")
 	# ---- save/recarga com tudo pronto
 	var arq: String = "user://qa_h1.json"
 	ok(sim.salvar(arq), "salva com obras prontas (v12)")

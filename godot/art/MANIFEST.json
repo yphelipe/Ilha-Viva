@@ -11640,7 +11640,7 @@
    "motivo": "escala: conteudo 104x74, baixo para celeiro; substituido por f3 (142x86)"
   },
   "sprites/estufa_f2": {
-   "file": "godot/art/sprites/estufa_f2.png",
+   "file": "art_rejeitados/estufa_f2.png",
    "w": 70,
    "h": 56,
    "sha256": "bd0fc74d38c296ebe03f3fea9d027f30f3fa34959d9badde90fcf01e26e11812",
@@ -11648,8 +11648,8 @@
    "ledger_id": "H1_estufa_f2",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "a garden greenhouse with a wooden frame and glass panes, green plants visible inside, a wooden door, front facade, pixel"
+   "status": "rejeitado",
+   "note": "a garden greenhouse with a wooden frame and glass panes, green plants visible inside, a wooden door, front facade, pixel | REJEITADO (H1): perspectiva isometrica (base em losango) incompativel com a elevacao frontal do celeiro e da casa; substituida por estufa_f3"
   },
   "sprites/casa_vila_b_f3": {
    "file": "godot/art/sprites/casa_vila_b_f3.png",
@@ -11954,6 +11954,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "a bundle of four pale yellow sawn wooden boards tied with a rope, wood grain lines, boards slightly fanned out, inventor | REJEITADO: le como fardo de feno, nao como madeira serrada"
+  },
+  "sprites/estufa_f3": {
+   "file": "godot/art/sprites/estufa_f3.png",
+   "w": 90,
+   "h": 68,
+   "sha256": "6f3d0daec6e6ba3588658ad224018a2419e767a1800972c4021d2fd0e54c4998",
+   "pixellab_job": "H1_estufa_f3:sync",
+   "ledger_id": "H1_estufa_f3",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a small garden greenhouse with white wooden frame, glass panel walls and a pitched glass roof, a wooden double door in t | NAO aprovado por Yan; elevacao frontal coerente com celeiro_f3/casa_vila_b_f4"
   }
  }
 }

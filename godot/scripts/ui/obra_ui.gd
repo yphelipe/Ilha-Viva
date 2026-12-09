@@ -34,10 +34,39 @@ func abrir(s: Object, f: Font, pid: String, lt: String) -> void:
 	projeto = pid
 	lote = lt
 	layer = 20
-	var p: Dictionary = ObrasProp.projeto(pid)
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, Vector2(((vp.x - LARG) * 0.5), vp.y - ALT - 8.0).round(), Vector2(LARG, ALT))
+	_monta()
+
+## Projetos ainda encomendaveis neste lote (um projeto ja encomendado em outro lote some da lista).
+func _candidatos() -> Array:
+	var out: Array = []
+	if lote == "":
+		return [projeto]
+	for id in ObrasProp.projetos_do_lote(lote):
+		if not sim.obras.has(id):
+			out.append(String(id))
+	if out.is_empty():
+		out.append(projeto)
+	return out
+
+func _monta() -> void:
+	for c in painel.get_children():
+		painel.remove_child(c)
+		c.queue_free()
+	var p: Dictionary = ObrasProp.projeto(projeto)
+	var s: Object = sim
+	var cand: Array = _candidatos()
 	Estilo.rotulo(painel, fonte, Vector2(14, 8), String(p.nome))
+	if cand.size() > 1:                                      # lote com varias opcoes: seletor pelo nome curto
+		var bx: float = LARG - 14.0
+		for i in range(cand.size() - 1, -1, -1):
+			var cid: String = String(cand[i])
+			var bw: float = 56.0
+			bx -= bw
+			var sel: Button = Estilo.botao(painel, fonte, Vector2(bx, 5), Vector2(bw - 4, 14), String(ObrasProp.projeto(cid).get("curto", cid)), func() -> void: _trocar(cid), false)
+			sel.name = "proj_" + cid
+			sel.disabled = cid == projeto
 	var res: Label = Estilo.rotulo(painel, fonte, Vector2(14, 22), String(p.resumo), Color(0.8, 0.74, 0.6))
 	res.size = Vector2(LARG - 28, 22)
 	res.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -60,6 +89,11 @@ func abrir(s: Object, f: Font, pid: String, lt: String) -> void:
 	Estilo.botao(painel, fonte, Vector2(LARG - 70, ALT - 22), Vector2(56, 16), "Fechar", fechar_menu, false).name = "fechar"
 	_previa(p)
 	_atualiza()
+
+func _trocar(pid: String) -> void:
+	projeto = pid
+	sim.previa_obra = {}
+	_monta()
 
 func _previa(p: Dictionary) -> void:
 	var pv: Dictionary = p.get("previa", {})

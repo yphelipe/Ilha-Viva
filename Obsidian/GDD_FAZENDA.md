@@ -254,6 +254,7 @@ Yan pediu preservar o levantamento de todo o jogo para novos chats. Ler primeiro
 - **Obras** (`data/projetos_propriedade.json`): custo único (moedas + madeira/pedra do inventário), prazo em dias, local fixo ou lote reservado, pré-requisitos (dia, vagas do galinheiro), prévia fantasma, recusa sem efeito. Estados: nenhuma → andamento (canteiro) → pronta. Mundo reconstruído do estado por condições do layout (`obra:`, `!obra:`, `andamento:`, `livre:`).
 - **Cabana da estrada** → Casa de Beneficiamento: máquina genérica (entrada, tempo, saída, 2 bancadas). Receitas: farinha de mandioca, fubá de milho, achard de tomate (+33/+43/+33% sobre vender cru; teto de ganho extra/dia testado).
 - **Celeiro** em lote do Sul → silo de ração (60) que alimenta o bando todas as manhãs.
+- **Estufa de mudas** em lote do Sul (1400 moedas, 18 madeira, 10 pedra, 5 dias): 6 vasos; qualquer cultura em qualquer estação, sem regar; colhe-se com a mão. A placa do lote oferece escolha entre os projetos ainda não encomendados.
 - **Materiais:** madeira e pedra por coleta (pedra some, galhada rebrota) ou compra no Bento; sem combate e sem destruição de fauna.
 - **Mapa:** Terras do Sul (3 lotes), costa/baía; o mundo cresce só para baixo, preservando coordenadas.
 - **Meta Stardew melhorado:** a progressão de obras (fazenda que muda de verdade) é o diferencial; **a identidade visual dos lotes ainda é inferior** e segue pendente. Não declarar paridade.

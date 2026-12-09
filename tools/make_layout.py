@@ -555,17 +555,20 @@ for _id, _d in LOTES.items():
     obj(f"placa_lote_{_id[-1]}", "placa", _sx, 32, [[0, 0]], [{"dx": 0, "dy": 0, "tipo": "obra_lote", "lote": _id}])
     objects[-1]["cond"] = f"livre:{_id}"
     obj(f"placa_obra_{_id[-1]}", "placa", _sx, 32, [[0, 0]], [{"dx": 0, "dy": 0, "tipo": "obra_lote", "lote": _id}])
-    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    objects[-1]["cond"] = f"andamento:*@{_id}"
     # canteiro (em andamento): pegada inteira bloqueada + pilhas de lenha visiveis
     obj(f"canteiro_{_id}", "obra_bloqueio", _x0, 31, _bl)
-    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    objects[-1]["cond"] = f"andamento:*@{_id}"
     obj(f"canteiro_lenha_{_id}a", "lenha", _x0 + 1, 31, [], [])
-    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    objects[-1]["cond"] = f"andamento:*@{_id}"
     obj(f"canteiro_lenha_{_id}b", "lenha", _x0 + 6, 30, [], [])
-    objects[-1]["cond"] = f"andamento:celeiro@{_id}"
+    objects[-1]["cond"] = f"andamento:*@{_id}"
     # celeiro pronto: pegada de 9x6, silo na porta grande (dx 5..6, linha da calcada)
     obj(f"celeiro_{_id}", "celeiro", _x0, 31, _bl, [{"dx": 5, "dy": 1, "tipo": "silo"}, {"dx": 6, "dy": 1, "tipo": "silo"}])
     objects[-1]["cond"] = f"obra:celeiro@{_id}"
+    # estufa pronta (MM17-H1): 6x4 de pegada centrada no lote, vasos acessados pela porta (dx 2..3, linha da calcada)
+    obj(f"estufa_{_id}", "estufa", _x0 + 1, 31, [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1)], [{"dx": 2, "dy": 1, "tipo": "estufa"}, {"dx": 3, "dy": 1, "tipo": "estufa"}])
+    objects[-1]["cond"] = f"obra:estufa@{_id}"
 # --- cabana reformada (povoado): 8x6 sobre a ruina (6x5); a ruina e a cerca quebrada somem quando a reforma termina
 _ru = [o for o in objects if o["id"] == "ruina"][0]
 _ru["cond"] = "!obra:reforma_cabana"

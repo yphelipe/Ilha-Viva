@@ -62,6 +62,7 @@ var inicio: String = "classico"             # MM16-E: abertura da carreira (Defs
 var mercado: Dictionary = {}               # MM17 (so carreiras novas, save v11): item -> unidades vendidas recentes (saturacao); decai pela metade a cada noite
 var obras: Dictionary = {}                 # MM17-H1 (save v12): id do projeto -> {estado, lote, pedido, pronta}; ver obras_prop.gd
 var recursos_colhidos: Dictionary = {}     # MM17-H1 (save v12): id do recurso de coleta (pedra, galhada) -> dia da coleta
+var estufa: Array = []                      # MM17-H1 (save v12): vasos da Estufa de mudas [{c, pronto}]
 var beneficio: Array = []                  # MM17-H1 (save v12): fila da Casa de Beneficiamento [{r, pronto}]
 var previa_obra: Dictionary = {}           # MM17-H1: {arte, x, y, ox} da obra em previa (so visual; nada vai ao save)
 var silo: int = 0                          # MM17-H1 (save v12): racao no silo do celeiro (alimenta o bando todas as manhas)
@@ -737,6 +738,11 @@ func contexto() -> Dictionary:
 		if pr > 0:
 			return {"tipo": "ben_recolher", "rotulo": "Recolher do beneficiamento (%d)" % pr, "ok": true}
 		return {"tipo": "beneficio", "rotulo": "Casa de Beneficiamento (%d/%d em curso)" % [beneficio.size(), ObrasProp.capacidade_beneficio()], "ok": true}
+	if g.get("tipo", "") == "estufa":
+		var pe_: int = ObrasProp.est_prontos(self)
+		if pe_ > 0:
+			return {"tipo": "estufa_colher", "rotulo": "Colher da estufa (%d)" % pe_, "ok": true}
+		return {"tipo": "estufa", "rotulo": "Estufa de mudas (%d/%d vasos)" % [estufa.size(), ObrasProp.est_cap()], "ok": true}
 	if g.get("tipo", "") == "silo":
 		if ObrasProp.silo_motivo(self) == "":
 			return {"tipo": "silo", "rotulo": "Abastecer silo (%d/%d)" % [silo, ObrasProp.silo_cap()], "ok": true}
@@ -813,10 +819,15 @@ func _ctx_obra(pid: String, lote: String) -> Dictionary:
 		var ocupa: String = ObrasProp.lote_ocupado_por(obras, lote)
 		if ocupa != "":
 			return _ctx_obra(ocupa, lote)
-		var cand: Array = ObrasProp.projetos_do_lote(lote)
+		var cand: Array = []
+		for cid in ObrasProp.projetos_do_lote(lote):
+			if not obras.has(cid):                       # um projeto ja encomendado em outro lote nao e mais opcao aqui
+				cand.append(cid)
 		if cand.is_empty():
 			return {"tipo": "nada", "rotulo": "", "ok": false}
 		pid = String(cand[0])
+		if cand.size() > 1:
+			return {"tipo": "obra", "rotulo": "Obras do lote (%d opcoes)" % cand.size(), "ok": true, "projeto": pid, "lote": lote}
 	var p: Dictionary = ObrasProp.projeto(pid)
 	if p.is_empty():
 		return {"tipo": "nada", "rotulo": "", "ok": false}
@@ -918,6 +929,10 @@ func usar() -> Dictionary:
 			var rb: Dictionary = ObrasProp.ben_recolher(self)
 			rb["tipo"] = tipo
 			return rb
+		"estufa_colher":
+			var re_: Dictionary = ObrasProp.est_colher(self)
+			re_["tipo"] = tipo
+			return re_
 		"colher_fruta":
 			var qf: int = 2 + nivel("coleta") / 4
 			inv.laranja = int(inv.get("laranja", 0)) + qf
@@ -930,7 +945,7 @@ func usar() -> Dictionary:
 			Compostagem.iniciar(composto)
 		"recolher_adubo":
 			inv.adubo = int(inv.get("adubo", 0)) + Compostagem.recolher(composto)
-		"despensa", "quadro", "obra", "beneficio":
+		"despensa", "quadro", "obra", "beneficio", "estufa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -1712,11 +1727,12 @@ func para_dict() -> Dictionary:
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
 	# MM17-H1: obras, recursos coletados, beneficiamento e silo so existem no save quando usados; presenca eleva a versao (builds antigos recusam em vez de perder a obra).
-	if not obras.is_empty() or not recursos_colhidos.is_empty() or not beneficio.is_empty() or silo > 0:
+	if not obras.is_empty() or not recursos_colhidos.is_empty() or not beneficio.is_empty() or not estufa.is_empty() or silo > 0:
 		d.versao = Defs.SAVE_VERSION_OBRAS
 		d.obras = ObrasProp.normalizar(obras)
 		d.recursos_colhidos = recursos_colhidos.duplicate()
 		d.beneficio = beneficio.duplicate(true)
+		d.estufa = estufa.duplicate(true)
 		d.silo = silo
 	return d
 
@@ -1844,7 +1860,7 @@ static func validar(d: Variant) -> String:
 	for k in ent.keys():
 		if int(ent[k]) < 0:
 			return "entrega negativa"
-	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("silo")):
+	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("estufa") or d.has("silo")):
 		return "obras em versao antiga"
 	if d.has("obras"):
 		var eo: String = ObrasProp.validar(d.obras)
@@ -1861,6 +1877,10 @@ static func validar(d: Variant) -> String:
 		var eb: String = ObrasProp.ben_validar(d.beneficio)
 		if eb != "":
 			return eb
+	if d.has("estufa"):
+		var ee: String = ObrasProp.est_validar(d.estufa)
+		if ee != "":
+			return ee
 	if d.has("silo") and (not (d.silo is int or d.silo is float) or int(d.silo) < 0 or int(d.silo) > ObrasProp.silo_cap()):
 		return "silo fora de faixa"
 	for s in d.solo:
@@ -1966,6 +1986,9 @@ func de_dict(d: Variant) -> String:
 	beneficio = []
 	for e in d.get("beneficio", []):
 		beneficio.append({"r": String(e.r), "pronto": int(e.pronto)})
+	estufa = []
+	for e in d.get("estufa", []):
+		estufa.append({"c": String(e.c), "pronto": int(e.pronto)})
 	silo = int(d.get("silo", 0))
 	clima = clima_do_dia(int(d.dia))
 	ovos_prontos = int(d.ovos); galinhas = int(d.galinhas); loc = String(d.loc); facing = String(d.facing)

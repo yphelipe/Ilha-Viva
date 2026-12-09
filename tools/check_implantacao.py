@@ -16,11 +16,13 @@ def _exclusivos(a, b):
     def par(c):
         neg = c.startswith("!")
         tipo, _, alvo = c.lstrip("!").partition(":")
-        return neg, tipo, alvo.split("@")[-1]
-    na, ta, aa = par(ca)
-    nb, tb, ab = par(cb)
+        return neg, tipo, alvo.split("@")[-1], alvo.split("@")[0]
+    na, ta, aa, pa = par(ca)
+    nb, tb, ab, pb = par(cb)
     if aa != ab:
         return False
+    if ta == tb == "obra" and not na and not nb and pa != pb:
+        return True          # dois projetos de lote diferentes no mesmo lote: o lote comporta uma obra so
     if ta == tb == "obra" and na != nb:
         return True
     return not na and not nb and ta != tb and {ta, tb} <= {"obra", "andamento", "livre"}

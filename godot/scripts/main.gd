@@ -257,6 +257,9 @@ func _agir() -> void:
 		if String(r.tipo) == "beneficio":
 			_abrir_beneficio()
 			return
+		if String(r.tipo) == "estufa":
+			_abrir_estufa()
+			return
 		if String(r.tipo) == "conversar":
 			_abrir_dialogo(String(ctx.morador))
 			return
@@ -369,6 +372,11 @@ func _abrir_obra(pid: String, lt: String) -> void:
 	var o: CanvasLayer = preload("res://scripts/ui/obra_ui.gd").new()
 	_abrir_tela(o)
 	o.abrir(sim, fonte, pid, lt)
+
+func _abrir_estufa() -> void:
+	var e: CanvasLayer = preload("res://scripts/ui/estufa_ui.gd").new()
+	_abrir_tela(e)
+	e.abrir(sim, fonte)
 
 func _abrir_beneficio() -> void:
 	var b: CanvasLayer = preload("res://scripts/ui/beneficio_ui.gd").new()
@@ -487,7 +495,7 @@ func _novo_dia() -> void:
 		hud.aviso("%s: +%d%% em %s" % [feira.nome, int(feira.bonus), feira.premia], Vector2(120, 154))
 
 func _texto_ok(t: String) -> String:
-	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "colher_fruta": "+laranjas", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido", "coletar_recurso": "Material recolhido", "silo": "Silo abastecido", "ben_recolher": "Recolhido"}.get(t, "ok")
+	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "colher_fruta": "+laranjas", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido", "coletar_recurso": "Material recolhido", "silo": "Silo abastecido", "ben_recolher": "Recolhido", "estufa_colher": "Colhido da estufa"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
 	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso", "loja_fechada": "Atendimento fechado", "obra_em_curso": "Obra em andamento", "silo_cheio": "Silo cheio", "longe_do_silo": "Chegue mais perto do silo"}.get(m, "Nao da")

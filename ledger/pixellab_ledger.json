@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1021.400000000001,
- "balance_verified_at": "2026-12-09T20:49:12.079664+00:00",
+ "balance_verified": 1020.400000000001,
+ "balance_verified_at": "2026-12-09T21:13:56.927492+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -4988,6 +4988,22 @@
    "job_id": "H1_icone32_madeira_b:sync",
    "actual": 1.0,
    "balance_after": 1021.400000000001
+  },
+  {
+   "id": "H1_estufa_f3",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a small garden greenhouse with white wooden frame, glass panel walls and a pitched glass roof, a wooden double door in t",
+   "balance_before": 1021.400000000001,
+   "created": "2026-12-09T21:13:33.099711+00:00",
+   "job_id": "H1_estufa_f3:sync",
+   "actual": 1.0,
+   "balance_after": 1020.400000000001
   }
  ]
 }

@@ -48,6 +48,7 @@ const SPRITES := {
 	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
 	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_f3", "ancora": "canto"},               # MM17-H1: celeiro 142x86 na caixa 9x6; silo na porta grande
+	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
 	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
 	"poco": {"arte": "sprites/poco_f1", "ancora": "canto"},
@@ -138,6 +139,7 @@ const SOMBRAS := {
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
 	"cabana": {"rx": 52.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
 	"celeiro": {"rx": 62.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
+	"estufa": {"rx": 40.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
 	"galhada": {"rx": 9.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
 	"poco": {"rx": 14.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"banco": {"rx": 14.0, "ry": 3.0, "a": 0.16, "dy": 1.0},

@@ -59,8 +59,15 @@ static func cond(obras: Dictionary, c: String) -> bool:
 	elif partes[0] == "obra":
 		v = pronta(obras, id, lote)
 	elif partes[0] == "andamento":
-		v = em_andamento(obras, id, lote)
+		v = _andamento_no_lote(obras, lote) if id == "*" else em_andamento(obras, id, lote)
 	return not v if neg else v
+
+## "andamento:*@LOTE": qualquer projeto em obra naquele lote (canteiro e placa de obra servem a todos os projetos de lote).
+static func _andamento_no_lote(obras: Dictionary, lote: String) -> bool:
+	for id in obras.keys():
+		if String(obras[id].estado) == "andamento" and String(obras[id].lote) == lote:
+			return true
+	return false
 
 static func custo_texto(id: String) -> String:
 	var c: Dictionary = projeto(id).get("custo", {})
@@ -283,3 +290,72 @@ static func silo_amanhecer(s: Object) -> int:
 	s.silo -= n * por
 	s.alimentadas = maxi(s.alimentadas, n)
 	return n
+
+
+# ---------------------------------------------------------------- Estufa de mudas (lote): vasos independentes de estacao, sem regar
+static func est_cap() -> int:
+	return int(dados().get("estufa", {}).get("capacidade", 0))
+
+static func est_motivo(s: Object, cultura: String) -> String:
+	if not pronta(s.obras, "estufa"):
+		return "estufa_fechada"
+	if not Defs.CROPS.has(cultura):
+		return "cultura_desconhecida"
+	var g: Dictionary = s.lay.gatilho(s.alvo())
+	if s.loc != "fazenda" or String(g.get("tipo", "")) != "estufa":
+		return "longe_da_estufa"
+	if s.estufa.size() >= est_cap():
+		return "estufa_cheia"
+	if int(s.inv.get(String(Defs.CROPS[cultura].semente_item), 0)) <= 0:
+		return "sem_sementes"
+	return ""
+
+static func est_plantar(s: Object, cultura: String) -> Dictionary:
+	var m: String = est_motivo(s, cultura)
+	if m != "":
+		return {"ok": false, "motivo": m}
+	var sid: String = String(Defs.CROPS[cultura].semente_item)
+	s.inv[sid] = int(s.inv.get(sid, 0)) - 1
+	s.estufa.append({"c": cultura, "pronto": s.day + int(Defs.CROPS[cultura].dias)})
+	s.ganha_xp("agricultura", 1)
+	s._ev("estufa_plantada")
+	return {"ok": true, "motivo": ""}
+
+static func est_prontos(s: Object) -> int:
+	var n: int = 0
+	for e in s.estufa:
+		if int(e.pronto) <= s.day:
+			n += 1
+	return n
+
+static func est_colher(s: Object) -> Dictionary:
+	var g: Dictionary = s.lay.gatilho(s.alvo())
+	if s.loc != "fazenda" or String(g.get("tipo", "")) != "estufa":
+		return {"ok": false, "motivo": "longe_da_estufa"}
+	var resto: Array = []
+	var total: Dictionary = {}
+	for e in s.estufa:
+		if int(e.pronto) <= s.day:
+			var it: String = String(Defs.CROPS[String(e.c)].item)
+			s.inv[it] = int(s.inv.get(it, 0)) + 1
+			total[it] = int(total.get(it, 0)) + 1
+			s.ganha_xp("agricultura", 3)
+		else:
+			resto.append(e)
+	if total.is_empty():
+		return {"ok": false, "motivo": "nada_pronto"}
+	s.estufa = resto
+	s._ev("estufa_colhida")
+	return {"ok": true, "motivo": "", "itens": total}
+
+static func est_validar(b: Variant) -> String:
+	if not b is Array:
+		return "estufa invalida"
+	if b.size() > est_cap():
+		return "estufa acima da capacidade"
+	for e in b:
+		if not e is Dictionary or not e.has("c") or not e.has("pronto") or not Defs.CROPS.has(String(e.c)):
+			return "estufa: vaso invalido"
+		if not (e.pronto is int or e.pronto is float) or int(e.pronto) < 1 or int(e.pronto) > 100000:
+			return "estufa: prazo invalido"
+	return ""

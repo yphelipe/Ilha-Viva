@@ -147,6 +147,60 @@ func rodar() -> void:
 	var silo0: int = s.silo
 	s.dormir(false)
 	check(s.silo <= silo0, "silo alimenta o bando ao amanhecer (nunca aumenta sozinho)")
+	# ---- estufa de mudas (lote sul_b): vasos fora de estacao, sem regar
+	var sq = novo()
+	sq.day = 5
+	sq.gold = 3000
+	sq.inv.madeira = 40
+	sq.inv.pedra = 30
+	ficar(sq, Vector2i(16, 33), "cima")
+	check(String(ObrasProp.encomendar(sq, "estufa", "sul_b").motivo) == "pre_dia", "estufa exige dia 8")
+	check(sq.gold == 3000, "recusa da estufa nao cobra")
+	s.gold = 3000
+	s.inv.madeira = 40
+	s.inv.pedra = 30
+	ficar(s, Vector2i(16, 33), "cima")
+	check(String(ObrasProp.encomendar(s, "estufa", "sul_a").motivo) == "lote_ocupado", "lote do celeiro nao recebe a estufa")
+	check(String(s.lay.gatilho(s.alvo()).get("lote", "")) == "sul_b", "placa do lote sul_b")
+	var ouro_e: int = s.gold
+	check(ObrasProp.encomendar(s, "estufa", "sul_b").ok, "encomenda a estufa no lote sul_b")
+	check(s.gold == ouro_e - 1400 and int(s.inv.madeira) == 22 and int(s.inv.pedra) == 20, "cobra 1400 / 18 madeira / 10 pedra")
+	check(s.lay.ativo("placa_obra_b") and s.lay.ativo("canteiro_sul_b") and not s.lay.ativo("estufa_sul_b"), "lote sul_b vira canteiro (qualquer projeto)")
+	for i in range(5):
+		s.dormir(false)
+	check(ObrasProp.pronta(s.obras, "estufa", "sul_b") and s.lay.ativo("estufa_sul_b") and not s.lay.ativo("canteiro_sul_b"), "estufa pronta em 5 dias")
+	ficar(s, Vector2i(16, 33), "cima")
+	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "estufa", "gatilho da estufa")
+	s.day = 100          # inverno: nada pode ser plantado no campo
+	s.estufa = []
+	check(s.estacao() == 3 and not s.planta_em_epoca("tomate"), "inverno: campo recusa tomate")
+	s.inv.semente_tomate = 0
+	check(String(ObrasProp.est_plantar(s, "tomate").motivo) == "sem_sementes", "estufa sem semente recusa")
+	s.inv.semente_tomate = 9
+	for i in range(ObrasProp.est_cap()):
+		check(ObrasProp.est_plantar(s, "tomate").ok, "vaso %d plantado no inverno" % (i + 1))
+	check(String(ObrasProp.est_plantar(s, "tomate").motivo) == "estufa_cheia" and int(s.inv.semente_tomate) == 9 - ObrasProp.est_cap(), "7o vaso recusado sem consumir semente")
+	var antes_est: Dictionary = s.para_dict().duplicate(true)
+	check(String(ObrasProp.est_colher(s).motivo) == "nada_pronto" and s.para_dict() == antes_est, "antes do prazo nada a colher (sem efeito)")
+	var s5 = novo()
+	check(s5.de_dict(s.para_dict()) == "" and s5.estufa.size() == ObrasProp.est_cap(), "estufa com vasos sobrevive ao save v12")
+	for i in range(6):
+		s.dormir(false)
+	check(ObrasProp.est_prontos(s) == ObrasProp.est_cap(), "6 dias depois todos prontos")
+	var t0: int = int(s.inv.get("tomate", 0))
+	check(s.contexto().get("tipo", "") == "estufa_colher", "contexto da mao e colher")
+	check(s.usar().ok and int(s.inv.tomate) == t0 + ObrasProp.est_cap() and s.estufa.is_empty(), "colhe os 6 tomates de inverno")
+	var rv: Dictionary = s.para_dict().duplicate(true)
+	rv.estufa = [{"c": "cultura_falsa", "pronto": 5}]
+	check(FarmSim.validar(rv) != "", "vaso com cultura invalida rejeitado")
+	rv = s.para_dict().duplicate(true)
+	rv.estufa = [{"c": "nabo", "pronto": 5}, {"c": "nabo", "pronto": 5}, {"c": "nabo", "pronto": 5}, {"c": "nabo", "pronto": 5}, {"c": "nabo", "pronto": 5}, {"c": "nabo", "pronto": 5}, {"c": "nabo", "pronto": 5}]
+	check(FarmSim.validar(rv) != "", "estufa acima da capacidade rejeitada")
+	var lucro_dia: float = 0.0
+	for cid in Defs.CROPS.keys():
+		var cr2: Dictionary = Defs.CROPS[cid]
+		lucro_dia = maxf(lucro_dia, float(int(cr2.venda) - int(cr2.semente)) / float(cr2.dias) * float(ObrasProp.est_cap()))
+	check(lucro_dia <= 80.0, "lucro maximo da estufa (%.0f/dia) nao passa de 80 moedas/dia" % lucro_dia)
 	# ---- save final e rejeicao de corrupcao
 	var df: Dictionary = s.para_dict()
 	check(FarmSim.validar(df) == "", "save final valido")
@@ -180,6 +234,15 @@ func rodar() -> void:
 			achou_galho = true
 			check(int(o.recurso.get("rebrota", 0)) > 0, "galhada tem prazo de rebrota")
 	check(achou_pedra and achou_galho, "layout tem pedras e galhadas coletaveis")
+	# ---- placa do lote: com varios projetos oferece escolha; projeto ja encomendado em outro lote sai da lista
+	var s7 = novo()
+	var c7: Dictionary = s7._ctx_obra("", "sul_c")
+	check(String(c7.get("tipo", "")) == "obra" and String(c7.rotulo).begins_with("Obras do lote"), "lote livre com 2 projetos oferece escolha")
+	s7.obras["celeiro"] = {"estado": "andamento", "lote": "sul_a", "pedido": 1, "pronta": 99}
+	var c8: Dictionary = s7._ctx_obra("", "sul_c")
+	check(String(c8.get("projeto", "")) == "estufa" and String(c8.rotulo) == "Construir a estufa de mudas", "celeiro ja existe em outro lote: a placa passa a oferecer so a estufa (%s)" % String(c8.get("rotulo", "")))
+	s7.obras["estufa"] = {"estado": "andamento", "lote": "sul_b", "pedido": 1, "pronta": 99}
+	check(String(s7._ctx_obra("", "sul_c").get("tipo", "")) == "nada", "lote livre sem projeto restante: nada a oferecer")
 	# ---- balanceamento: beneficiar compensa (+25%..+60% sobre vender cru), mas nao domina a economia
 	for rid in ObrasProp.receitas().keys():
 		var rc: Dictionary = ObrasProp.receitas()[rid]
