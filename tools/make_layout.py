@@ -404,6 +404,14 @@ salas["oficina"]["encomendas"] = [[12,4]]
 superficies = {}
 for _nome, (_x0, _y0, _x1, _y1) in {"praca": (54,17,60,22), "servico": (72,13,76,20)}.items():
     superficies[_nome] = [[x,y] for y in range(_y0,_y1+1) for x in range(_x0,_x1+1) if rows[y][x]=="p"]
+# MM14-V: composicao candidata apos revisao da captura de Yan.
+# As pedras ocupam a area de convivencia/feira, nao uma caixa retangular.
+# Entrada norte estreita e abertura mais larga no eixo da rua principal.
+superficies["praca"] = [[x,y] for y,a,b in [[17,56,58],[18,53,58],[19,54,60],[20,53,61],[21,54,59],[22,55,57]] for x in range(a,b+1)]
+assert all(rows[y][x] == "p" for x,y in superficies["praca"])
+# Abrir visada ao banco/praca e quebrar a fileira de copas clonadas no sul.
+# Apenas remover solidos existentes: nao prender saves antigos.
+objects[:] = [o for o in objects if o["id"] not in ["varv23","varv24","varv26","varv19"]]
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
