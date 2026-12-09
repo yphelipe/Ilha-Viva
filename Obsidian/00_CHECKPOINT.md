@@ -247,3 +247,10 @@ Yan respondeu **Sim** à proposta de lote F de 120 créditos. Ledger registra ar
 - **CI:** os runs desde 765057f falharam por YAML inválido do `ci.yml` (corrigido, comprovado com `yaml.safe_load`). Equivalente local de cada etapa reexecutado (inclui QA em cena e perf sob xvfb). O run do Actions pós-correção é a prova final; não declarar CI verde sem ele.
 - Ledger: saldo 1173,4; D 46/60, E 12/22; reserva 300 intacta; F (MM12, 120) autorizado, nada gasto de F por mim.
 - Pendências: cobertura/emissor do gotejo (sem arte), ícone semente_nabo, galinhas animadas (fluxo animal bloqueado; ver METODO), identidade própria da mercearia/casa do Teo (primeira fatia F), merge consciente do branch QA `novo-rpg/mm11-integracao-qa` 643fa79, MM10-A aguarda APK, APK/S23 não testados, nenhum aceite do Yan.
+
+## MM11-I | QA espacial em paralelo (candidato)
+Base 276e8ac. Reaplicado reposicionamento da remessa (4,9), acesso (4,11), migração e testes; corrigido arbusto1 sobre cerca_29 em (29,18), agora (28,22). Auditoria equivalente dos dados executada nesta edição: 3 ocorrências antes, zero depois, reservatório ativo/inativo; duas mutações históricas detectadas. Gate Python integrado à CI; Godot/renderer/APK ainda pendentes. CI anterior sem jobs; retry 403; causa não determinada. Não sobrescrever branch Claude ativa. Zero créditos gastos.
+
+
+## MM11-I2 | Consistência de inventário e skills (candidato)
+Reaplicadas mudanças MM10-A com CI anterior verde, sem reverter os novos ícones MM11. Cotação sazonal e descrições coerentes, regressão dos 19 itens. Gate espacial obrigatório em ambas as skills e checklist. Branch QA isolada; CI atual pendente, não aprovada para merge. Nenhum crédito gasto.

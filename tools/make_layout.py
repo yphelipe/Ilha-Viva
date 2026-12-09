@@ -67,8 +67,6 @@ obj("casa", "casa", 4, 7, bl, [{"dx": 3, "dy": 0, "tipo": "entrar_casa"}, {"dx":
 # Pegada como a da casa: corpo inteiro (telhado+parede) bloqueado dx 0..5, dy -3..0 (a linha dy=-4 tem so 5 px de beiral), exceto a soleira da porta (1,0), que e o gatilho.
 bl = [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1) if not (dy == 0 and dx == 1)]
 obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinheiro"}])
-# caixa de remessa (32x24)
-obj("caixa", "caixa", 12, 9, [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}])
 # floresta de borda com PROFUNDIDADE VARIAVEL (ruido) + clareiras, arvores soltas e bosquetes. Tronco = 1 celula; estrada leste e area da casa livres
 rnd = random.Random(1207)
 # ROCA DO LESTE (MM06): reserva de 5x4 canteiros a leste da trilha da porteira (fora do terreiro das galinhas), liberada por melhoria (2 degraus de 10 canteiros). Fica gramada ate la; nada nasce dentro nem na copa vizinha.
@@ -165,6 +163,20 @@ for (x, y) in _marg:
 for i, (x, y) in enumerate(_tab):
     objects[:] = [o for o in objects if not ((o["x"], o["y"]) == (x, y) and o["tipo"] in ("flor", "flor2"))]
     obj(f"taboa{i}", "taboa" if _h(x, y, 71) < 0.5 else "junco", x, y, [])
+# Area de servico: caixa fora da trilha, sem mudar a geracao da decoracao.
+rem_foot = {(4, 9), (5, 9)}
+rem_access = {(x, y) for x in (4, 5) for y in (10, 11)}
+assert all(rows[y][x] == "g" for x, y in rem_foot)
+assert not any((o["x"] + b[0], o["y"] + b[1]) in rem_foot | rem_access for o in objects for b in o["bloqueia"])
+assert not any((o["x"], o["y"]) in rem_foot | rem_access for o in objects)
+objects.insert(2, {"id": "caixa", "tipo": "caixa", "x": 4, "y": 9, "bloqueia": [[0, 0], [1, 0]],
+                   "gatilhos": [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}]})
+# Separar arbusto e cerca, preservando o ID.
+_b = next(o for o in objects if o["id"] == "arbusto1")
+assert (_b["x"], _b["y"]) == (29, 18)
+assert rows[22][28] == "g"
+assert not any((o["x"], o["y"]) == (28, 22) or any((o["x"] + b[0], o["y"] + b[1]) == (28, 22) for b in o["bloqueia"]) for o in objects if o is not _b)
+_b["x"], _b["y"] = 28, 22
 # POVOADO (MM11-6): o mapa continua a LESTE da fazenda (x 40..71), ligado pela estrada que ja saia em (39,20): ligacao 100% a pe, sem portal nem teleporte, camera e colisao continuos.
 # Entra DEPOIS de toda a geracao aleatoria da fazenda (gerador proprio): nenhuma arvore/flor/objeto das celulas x<40 muda. Nada vai ao save (posicao e em px; layout nao e save).
 W0 = W

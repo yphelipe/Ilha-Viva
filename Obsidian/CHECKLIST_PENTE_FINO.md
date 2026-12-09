@@ -27,3 +27,7 @@
 - [ ] Ler skill global, ficha de feature e corpus atual; comparar experiência desejada, regras, incentivos e resultado real.
 - [ ] Investigar estratégias dominantes, grind, economia, causalidade, feedback e integração; validar alternativas, não apenas sucesso do fluxo ideal.
 - [ ] Registrar fonte, evidência, hipótese/teste, limites e aprendizado no registro cumulativo. Manter requisitos de Yan e testes técnicos/visuais/humanos separados.
+
+
+## Gate obrigatório de implantação espacial
+Cada objeto deve ter propósito, posição lógica, pegada física, silhueta, acesso e vizinhança coerentes. Inspecionar toda a cena, inclusive objetos antigos, no zoom efetivo; comparar antes/depois em mesmo enquadramento. Caixas, composteiras e reservatórios fora da rota e dos canteiros, acessos livres. Testar sobreposição de sólidos, estados condicionais, circulação de jogador/NPC/fauna e recuperação de saves quando uma pegada muda. Executar `tools/check_implantacao.py` e testes Godot; gate estático não substitui revisão visual. Não gerar arte antes de definir escala, posição, orientação e função. Obrigatório para todos os agentes.

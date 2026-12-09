@@ -147,3 +147,6 @@ Yan respondeu **Sim** à proposta de lote F de 120 créditos. Ledger registra ar
 - **Lagoa:** taboas/juncos só em grama que toca a água (6 objetos, sem colisão, espaçados) e ninfeias só em água interior (decoração de chão).
 - **Composteira e reservatório físicos:** composteira junto ao galinheiro (3 estados derivados do save); reservatório existe só com a rede de gotejo (condicional em tempo de execução).
 - **Inferior/pendente:** construções do povoado repetem a `casa_d`; sem interiores nem segundo morador; galinhas sem frames próprios.
+
+## MM11-I | Revisão de composição e consistência
+Caixa de remessa em área de serviço à esquerda da casa; nenhuma sobreposição intencional de sólidos sem regra específica. A implantação de novos objetos exige gate estático, testes de interação e inspeção da cena. Descrições e cotações de itens devem corresponder à simulação, inclusive nas feiras. Preservar identidade e assets originais; nenhuma aprovação artística automática.

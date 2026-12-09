@@ -70,3 +70,9 @@ Yan reiterou em 08/12/2026 (Brasília): Stardew Valley melhorado é meta mínima
 - **Desempenho:** camadas estáticas assadas numa textura (recomposta por hash do layout); medir sob xvfb (headless reporta 0 draw calls).
 - **CI:** validar `ci.yml` com `yaml.safe_load` antes de empurrar (`: ` sem aspas em `name:` derruba o workflow sem jobs).
 - **Fauna:** não renomear a categoria humana; o fluxo animal precisa de verificador próprio e custo observado antes de gastar (ver METODO).
+
+- Família `objeto` segue bloqueada até paleta aprovada pelo Yan; ver `Obsidian/MM10_STARDEW_MELHORADO.md` (lote E).
+
+
+## Gate obrigatório de implantação espacial
+Cada objeto deve ter propósito, posição lógica, pegada física, silhueta, acesso e vizinhança coerentes. Inspecionar toda a cena, inclusive objetos antigos, no zoom efetivo; comparar antes/depois em mesmo enquadramento. Caixas, composteiras e reservatórios fora da rota e dos canteiros, acessos livres. Testar sobreposição de sólidos, estados condicionais, circulação de jogador/NPC/fauna e recuperação de saves quando uma pegada muda. Executar `tools/check_implantacao.py` e testes Godot; gate estático não substitui revisão visual. Não gerar arte antes de definir escala, posição, orientação e função. Obrigatório para todos os agentes.

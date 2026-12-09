@@ -198,7 +198,7 @@ func rodar() -> void:
 	face(Vector2.UP)
 	acao("ovos")
 	check(m.sim.inv.ovo == 2, "dois ovos no inventario")
-	check(andar_ate(Vector2i(12,11), "fazenda"), "chega a remessa")
+	check(andar_ate(Vector2i(4,11), "fazenda"), "chega a remessa fora da trilha")
 	face(Vector2.UP)
 	m.touch._layout()
 	clicar(m.touch.rect_a.get_center())

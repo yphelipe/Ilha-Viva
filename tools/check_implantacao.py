@@ -1,0 +1,68 @@
+"""Gate estatico de implantacao. Complementa Godot e revisao visual."""
+import copy
+import json
+from collections import deque
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SERVICOS = {"caixa", "composteira", "reservatorio"}
+DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
+
+def auditar(d, ativos=True):
+    erros, ocupadas = [], {}
+    objetos = [o for o in d["objects"] if not o.get("cond") or ativos]
+    def terreno(x,y):
+        return d["rows"][y][x] if 0 <= x < d["w"] and 0 <= y < d["h"] else "#"
+    def bloqueada(x,y):
+        return terreno(x,y) in ("#", "w") or (x,y) in ocupadas
+    for o in objetos:
+        for dx,dy in o["bloqueia"]:
+            c = o["x"]+dx,o["y"]+dy
+            if terreno(*c) in ("#", "w"):
+                erros.append(f"solido fora de solo: {o['id']} {c}")
+            if c in ocupadas:
+                erros.append(f"sobreposicao: {ocupadas[c]} / {o['id']} {c}")
+            ocupadas[c] = o["id"]
+    spawn = tuple(d["spawn"])
+    if bloqueada(*spawn):
+        erros.append("spawn bloqueado")
+    fila, vistos = deque([spawn]), {spawn}
+    while fila:
+        x,y = fila.popleft()
+        for dx,dy in DIRS:
+            c=x+dx,y+dy
+            if not bloqueada(*c) and c not in vistos:
+                vistos.add(c)
+                fila.append(c)
+    for o in objetos:
+        if o["tipo"] not in SERVICOS:
+            continue
+        for dx,dy in o["bloqueia"]:
+            if terreno(o["x"]+dx,o["y"]+dy) != "g":
+                erros.append(f"servico em caminho/cultivo: {o['id']}")
+        for g in o["gatilhos"]:
+            x,y=o["x"]+g["dx"],o["y"]+g["dy"]
+            if bloqueada(x,y) or bloqueada(x,y+1) or (x,y+1) not in vistos:
+                erros.append(f"acesso frontal bloqueado: {o['id']}")
+    for y in range(d["h"]):
+        for x in range(d["w"]):
+            if terreno(x,y)=="f" and (x,y) not in vistos:
+                erros.append(f"canteiro inalcancavel: {(x,y)}")
+    return erros
+
+def main():
+    d=json.loads((ROOT/"godot/data/farm_layout.json").read_text())
+    for ativo in [False, True]:
+        erros=auditar(d,ativo)
+        if erros:
+            raise SystemExit("\n".join(erros))
+    a=copy.deepcopy(d)
+    next(o for o in a["objects"] if o["id"]=="caixa")["x"]=12
+    assert any("servico em caminho" in e for e in auditar(a))
+    b=copy.deepcopy(d)
+    next(o for o in b["objects"] if o["id"]=="arbusto1").update(x=29,y=18)
+    assert any("sobreposicao" in e for e in auditar(b))
+    print(f"IMPLANTACAO_OK: {len(d['objects'])} objetos, rede ativa/inativa, 2 mutacoes detectadas")
+
+if __name__=="__main__":
+    main()

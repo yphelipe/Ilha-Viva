@@ -66,8 +66,7 @@ func _init() -> void:
 	s.tool_idx = 3
 	check(s.usar().ok and s.inv.nabo == 1 and s.soil[plot].cultura == "", "colher madura: nabo no inventario, canteiro livre")
 	# remessa e venda
-	_por(s, Vector2i(12, 10), "baixo")                      # gatilho da caixa em (12,10)?? alvo = (12,11)
-	s.pos = FarmSim._centro(Vector2i(12, 11)); s.facing = "cima"   # alvo = (12,10)
+	_por(s, Vector2i(4, 11), "cima")                       # alvo (4,10): caixa na area de servico
 	check(s.contexto().tipo == "remessa" and s.contexto().ok, "contexto: remessa com item")
 	check(s.usar().ok and s.inv.nabo == 1 and s.remessa.is_empty(), "abrir caixa nao despacha")
 	check(s.configurar_remessa({"nabo": 1}).ok and s.inv.nabo == 0 and s.remessa.nabo == 1, "confirmar move nabo para remessa")
