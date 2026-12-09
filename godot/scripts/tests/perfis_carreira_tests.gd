@@ -17,7 +17,7 @@ func _init() -> void:
 				check(Perfis.valido(cfg),"perfil valido "+str(cfg))
 				var r: Dictionary = Perfis.inicio(cfg)
 				check(r.galinhas==0 and r.inv.racao==0 and r.dia==1 and r.minuto==360.0,"nova carreira sem animais gratuitos")
-				check(Perfis.introducao(cfg)==not pular,"preferencia de intro")
+				check(Perfis.introducao(cfg)==(not pular),"preferencia de intro")
 				check(Perfis.historia_guiada(cfg)==(modo=="historia"),"modos separados da dificuldade")
 				var copia: Variant = JSON.parse_string(JSON.stringify(cfg))
 				check(Perfis.valido(copia) and Perfis.inicio(copia)==r,"configuracao serializavel")
