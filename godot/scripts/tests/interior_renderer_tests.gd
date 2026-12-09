@@ -50,6 +50,7 @@ func rodar() -> void:
 		_peca("frente_esq","parede",[16,112],[-16,-16],[32,16],Color.GREEN),
 		_peca("frente_dir","parede",[80,112],[-32,-16],[64,16],Color.GREEN)]
 	l.salas.teo.arte_continua = {"piso":"piso","pecas":pecas}
+	await _prova_pixel(p,l.salas.teo)
 	var w = WorldView.new()
 	w._carregar_arte_continua = Callable(self,"_textura")
 	root.add_child(w)
@@ -124,3 +125,61 @@ func rodar() -> void:
 	if falhas == 0:
 		print("INTERIOR_RENDER_OK")
 	quit(0 if falhas == 0 else 1)
+
+## Prova de pixels da própria montagem, sem gradação global ou câmera de jogo.
+## A mesa deve ocluir quem está atrás dela, e ser ocluída por quem está à frente.
+func _prova_pixel(portal: Dictionary, sala: Dictionary) -> void:
+	var vp := SubViewport.new()
+	vp.size = Vector2i(128,128)
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(vp)
+	var raiz := Node2D.new()
+	vp.add_child(raiz)
+	var mundo := Node2D.new()
+	mundo.y_sort_enabled = true
+	raiz.add_child(mundo)
+	var p: Dictionary = portal.duplicate(true)
+	p.origem = Vector2(8,8)
+	p.projecao = Rect2i(8,8,112,112)
+	var lote: Dictionary = InteriorContinuo.montar(p,sala,raiz,mundo,Callable(self,"_textura"))
+	check(not lote.is_empty(),"montagem da prova de pixels")
+	if lote.is_empty():
+		vp.queue_free()
+		await process_frame
+		return
+	InteriorContinuo.exibir(lote,true)
+	_criar("ator_fixture",Vector2i(16,32),Color.BLUE)
+	var no := Node2D.new()
+	no.position = Vector2(8+24,8+70)
+	no.y_sort_enabled = false
+	var sp := Sprite2D.new()
+	sp.centered = false
+	sp.position = Vector2(0,-32)
+	sp.texture = texturas.ator_fixture
+	no.add_child(sp)
+	mundo.add_child(no)
+	for i in range(3):
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var img: Image = vp.get_texture().get_image()
+	if img == null or img.is_empty():
+		check(false,"renderer produziu imagem")
+		vp.queue_free()
+		await process_frame
+		return
+	var c: Color = img.get_pixel(38,73)
+	check(c.r > 0.8 and c.b < 0.2,"pixel: mesa a frente do ator")
+	var piso: Color = img.get_pixel(106,90)
+	check(piso.r > 0.6 and piso.g > 0.3 and piso.b < 0.2,"pixel: piso realmente renderizado")
+	no.position.y = 8+90
+	for i in range(3):
+		await process_frame
+	await RenderingServer.frame_post_draw
+	img = vp.get_texture().get_image()
+	if img == null or img.is_empty():
+		check(false,"renderer produziu segunda imagem")
+	else:
+		c = img.get_pixel(38,73)
+		check(c.b > 0.8 and c.r < 0.2,"pixel: ator a frente da mesa")
+	vp.queue_free()
+	await process_frame

@@ -179,7 +179,6 @@ func _process(dt: float) -> void:
 	world.marcar_andando(se_moveu)
 	sim.avancar_minutos(dt * Defs.MIN_PER_SECOND)
 	sim.tick_mundo(dt)
-	_eventos_do_log()
 	audio.atualizar(dt, sim, se_moveu)
 	if sim.day != dia_antes:
 		_novo_dia()
@@ -187,6 +186,7 @@ func _process(dt: float) -> void:
 		_loc_vista = sim.loc
 		world.mostrar_local(sim.loc)
 	world.atualizar(dt)
+	_eventos_do_log()
 	var ctx: Dictionary = sim.contexto()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	hud.atualizar(ctx, tela)
