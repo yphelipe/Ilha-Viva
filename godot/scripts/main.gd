@@ -176,6 +176,7 @@ func _entrada_dir() -> Vector2:
 
 func _process(dt: float) -> void:
 	if pausado:
+		world.atualizar_previa()          # H1: a previa da obra aparece no mundo enquanto a tela de obra pausa o jogo
 		return
 	if acao_bloqueio > 0.0:
 		acao_bloqueio -= dt

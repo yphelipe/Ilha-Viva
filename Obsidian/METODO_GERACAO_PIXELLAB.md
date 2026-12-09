@@ -136,3 +136,10 @@ Lote C encerrou com 12/12 e categoria Teo excedida por cobrança desconhecida. N
 - Móveis: nunca um prompt por peça (construção→edifício; objeto→prop isométrico com laje). Usar **folha única** com as peças lado a lado, gabarito de guia e `INIT_STRENGTH` ≈100; strength ≥300 copia o gabarito chapado (4 créditos perdidos no fogão).
 - Integração por recorte puro (`tools/integrar_teo_continuo.py`), base = fórmula da pegada, gate `check_interiores_continuos.py`.
 - Luz/clima de interior com exterior visível: shader de reforço no material das peças/ator (CanvasModulate é por canvas) + máscara de chuva em tela.
+
+
+## H1 (09/12/2026) — aprendizados comprovados: objetos pequenos e ícones
+- Descrição de **forma** vence descrição de **conjunto**: "a small pile of fallen dry branches ... lying low" gerou um disco chato (galhada_f1, rejeitada); "two fallen branches with forked twigs and a few dry leaves, one lying diagonally over the other" gerou galhos legíveis (galhada_f2). Evite "pile/bundle/heap" quando o objeto precisa ter silhueta.
+- "a bundle of four pale boards tied with a rope" gerou fardo de feno (rejeitado); "a small stack of three sawn planks" gerou pilha listrada legível porém fraca (candidata com limitação). Madeira serrada pede um sujeito mais distintivo (ex.: tábua com serra ou viga com entalhe) em próxima tentativa.
+- Ícones de itens: sacos de pano (farinha/fubá), vidro com rolha (achard) e blocos de pedra funcionaram de primeira em pixflux 32×32 com "inventory item icon, centered" (1 crédito cada, custo observado).
+- Resposta bruta de rejeitados deve ser preservada em `art_rejeitados/` com manifesto `rejeitado` (sha do arquivo arquivado).

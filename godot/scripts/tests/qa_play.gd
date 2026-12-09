@@ -124,6 +124,11 @@ func rodar(m: Node) -> void:
 	main = m
 	saida = _arg("--qa-out=", "/tmp/qa")
 	DirAccess.make_dir_recursive_absolute(saida)
+	# Watchdog (H1): erro de script/loop preso nunca vira travamento silencioso; sai com QA_TIMEOUT explicito e codigo 2.
+	var limite: float = float(_arg("--qa-limite=", "420"))
+	get_tree().create_timer(limite).timeout.connect(func() -> void:
+		print("QA_TIMEOUT falhas=", falhas + 1, " limite_s=", limite)
+		get_tree().quit(2))
 	var sim: RefCounted = main.sim
 	sim.clima_forcado = "sol"
 	await quadros(5)
@@ -274,6 +279,7 @@ func rodar(m: Node) -> void:
 			await get_tree().create_timer(0.22).timeout
 			await foto("anim_%s_%s" % [a, dirn])
 			await get_tree().create_timer(0.5).timeout
+	await h1_obras(sim)
 	var salvou: bool = sim.salvar("user://qa_save.json")
 	ok(salvou, "salvou")
 	var s2: RefCounted = FarmSim.new()
@@ -531,3 +537,129 @@ func mm03(sim: RefCounted) -> void:
 
 func meio_dia_nao_pausa() -> void:
 	pass
+
+
+# ---------------------------------------------------------------- MM17-H1: obras da propriedade em cena real (caminhando, telas e botoes de verdade)
+func h1_pressiona(tela: Node, nome: String) -> bool:
+	var b: Node = tela.find_child(nome, true, false) if tela != null else null
+	if b is Button and not (b as Button).disabled:
+		(b as Button).pressed.emit()
+		return true
+	return false
+
+func h1_usar_mao() -> Dictionary:
+	return await usar_ferramenta(3, 0.5)
+
+func h1_obras(sim: RefCounted) -> void:
+	print("--- H1 obras")
+	sim.clima_forcado = "sol"; sim.clima = "sol"
+	sim.loc = "fazenda"
+	main.world.mostrar_local("fazenda")
+	meio_dia()
+	sim.gold += 3000
+	sim.inv.madeira = int(sim.inv.get("madeira", 0)) + 40
+	sim.inv.pedra = int(sim.inv.get("pedra", 0)) + 30
+	sim.vagas_galinheiro = maxi(sim.vagas_galinheiro, 6)
+	sim.day = maxi(sim.day, 3)
+	# ---- coleta de pedra solta andando ate ela
+	var pedra: Dictionary = {}
+	for o in sim.lay.objects:
+		if o.has("recurso") and String(o.tipo) == "pedra" and not vizinha_livre(Vector2i(int(o.x), int(o.y))).is_empty() and sim.recurso_disponivel(String(o.id)):
+			pedra = o
+			break
+	ok(not pedra.is_empty(), "ha pedra coletavel alcancavel andando")
+	if not pedra.is_empty():
+		var pv: Array = vizinha_livre(Vector2i(int(pedra.x), int(pedra.y)))
+		ok(await caminhar(pv[0], "fazenda"), "caminha ate a pedra solta")
+		await virar(String(pv[1]))
+		var p0: int = int(sim.inv.get("pedra", 0))
+		await h1_usar_mao()
+		ok(int(sim.inv.get("pedra", 0)) > p0 and not sim.recurso_disponivel(String(pedra.id)), "mao junta a pedra e ela some do mapa")
+	# ---- reforma da cabana: ruina -> canteiro -> cabana
+	ok(await caminhar(Vector2i(46, 9), "fazenda"), "caminha ate a ruina")
+	await virar("cima")
+	var ctx: Dictionary = sim.contexto()
+	ok(String(ctx.get("tipo", "")) == "obra", "contexto da ruina oferece a reforma (%s)" % String(ctx.get("tipo", "")))
+	await h1_usar_mao()
+	var tela: Node = tela_com("_construir")
+	ok(tela != null and main.pausado, "tela da obra abriu e pausou o jogo")
+	await foto("h1_obra_dialogo_cabana")
+	var ouro: int = sim.gold
+	ok(h1_pressiona(tela, "construir") and sim.obras.has("reforma_cabana") and sim.gold == ouro - 480, "botao Construir cobra e registra a obra")
+	await quadros(3)
+	if is_instance_valid(tela):
+		h1_pressiona(tela, "fechar")
+	await quadros(3)
+	ok(not main.pausado, "fechar a tela devolve o jogo")
+	main.world.camera.zoom = Vector2(0.9, 0.9)
+	await foto("h1_canteiro_cabana")
+	main.world.camera.zoom = Vector2.ONE
+	for i in range(3):
+		sim.dormir(false)
+		sim.loc = "fazenda"
+	sim.minute = 10.0 * 60.0
+	await quadros(4)
+	ok(ObrasProp_pronta(sim, "reforma_cabana"), "reforma concluida apos o prazo (dormindo)")
+	main.world.camera.zoom = Vector2(0.9, 0.9)
+	await foto("h1_cabana_pronta")
+	main.world.camera.zoom = Vector2.ONE
+	# ---- Casa de Beneficiamento: processa e recolhe pela tela
+	sim.inv.mandioca = int(sim.inv.get("mandioca", 0)) + 6
+	ok(await caminhar(Vector2i(45, 10), "fazenda"), "caminha ate a Casa de Beneficiamento")
+	await virar("cima")
+	await h1_usar_mao()
+	var ben: Node = tela_com("_iniciar")
+	ok(ben != null and main.pausado, "tela do beneficiamento abriu")
+	await foto("h1_beneficiamento")
+	ok(h1_pressiona(ben, "proc_farinha") and sim.beneficio.size() == 1, "botao Processar inicia a farinha")
+	await quadros(2)
+	if is_instance_valid(ben):
+		h1_pressiona(ben, "fechar")
+	await quadros(3)
+	sim.dormir(false)
+	sim.loc = "fazenda"
+	await quadros(3)
+	await virar("cima")
+	var f0: int = int(sim.inv.get("farinha", 0))
+	ok(sim.contexto().get("tipo", "") == "ben_recolher", "com produto pronto o contexto da mao e recolher (%s)" % str(sim.contexto().get("tipo", "")))
+	await h1_usar_mao()
+	ok(int(sim.inv.get("farinha", 0)) > f0 and sim.beneficio.is_empty(), "mao recolhe a farinha pronta direto, sem abrir a tela")
+	await quadros(3)
+	# ---- celeiro no lote sul_a (andando ate a placa)
+	ok(await caminhar(Vector2i(6, 33), "fazenda"), "caminha ate a placa do lote da Nascente")
+	await virar("cima")
+	await h1_usar_mao()
+	tela = tela_com("_construir")
+	ok(tela != null, "tela da obra do lote abriu")
+	await foto("h1_obra_dialogo_lote")
+	ok(h1_pressiona(tela, "construir") and ObrasProp_em_andamento(sim, "celeiro"), "Construir encomenda o celeiro no lote")
+	await quadros(3)
+	if is_instance_valid(tela):
+		h1_pressiona(tela, "fechar")
+	await quadros(3)
+	await foto("h1_canteiro_celeiro")
+	for i in range(4):
+		sim.dormir(false)
+		sim.loc = "fazenda"
+	sim.minute = 10.0 * 60.0
+	await quadros(4)
+	ok(ObrasProp_pronta(sim, "celeiro"), "celeiro pronto apos o prazo")
+	main.world.camera.zoom = Vector2(0.9, 0.9)
+	await foto("h1_celeiro_pronto")
+	main.world.camera.zoom = Vector2.ONE
+	sim.inv.racao = 20
+	ok(await caminhar(Vector2i(8, 33), "fazenda"), "caminha ate o silo")
+	await virar("cima")
+	await h1_usar_mao()
+	ok(sim.silo > 0, "mao abastece o silo (%d)" % sim.silo)
+	# ---- save/recarga com tudo pronto
+	var arq: String = "user://qa_h1.json"
+	ok(sim.salvar(arq), "salva com obras prontas (v12)")
+	var s3: RefCounted = FarmSim.new()
+	ok(s3.carregar(arq) == "" and s3.obras == sim.obras and s3.silo == sim.silo and s3.lay.ativo("cabana") and s3.lay.ativo("celeiro_sul_a"), "recarrega obras, silo e cena reconstruida")
+
+func ObrasProp_pronta(sim: RefCounted, id: String) -> bool:
+	return preload("res://scripts/sim/obras_prop.gd").pronta(sim.obras, id)
+
+func ObrasProp_em_andamento(sim: RefCounted, id: String) -> bool:
+	return preload("res://scripts/sim/obras_prop.gd").em_andamento(sim.obras, id)

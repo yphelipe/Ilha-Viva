@@ -59,3 +59,34 @@ Reprovadas por **escala** (arte boa, tamanho errado, motivo no manifesto e no le
 - `371f7e0` falhou no CI (passo "Testes da simulacao"): cafeeiros de quintal em (4,8)/(5,8) bloqueavam o spawn do teste de movimento; corrigido em `cc3a639` (cafeeiros realocados).
 - `cc3a639` travou >25 min no passo "QA em cena real" (cancelado): o catálogo paginado de 5 em 5 (`370eef2`) quebrou `qa_play.gd`, que indexava a ração na 1ª página; o erro de script deixa o QA pendurado em vez de falhar. Reproduzido localmente (rc=124), corrigido em `3e984ca` (navega até a página da ração). Lição: ao mudar paginação/UI, rodar `--qa` local antes do push; erro de script no QA aparece como timeout.
 - `3e984ca`: CI completo **success**. Suíte local verde, `QA_FIM falhas=0`. Isso não é aprovação artística (Yan) nem auditoria (Jarbas).
+
+
+## H1-B | Propriedade transformável: obras, materiais, beneficiamento e silo (09/12/2026)
+**Estado: CANDIDATO. Não aprovado por Yan; não auditado por Jarbas; sem teste humano no S23.**
+
+### O que entrou (jogável, persistente)
+- **Mapa 80×26 → 80×38**, só para baixo (nenhuma coordenada existente muda; saves e solos preservados): *Terras do Sul* (3 lotes de obra com placa, alameda ligada à estrada principal, vegetação tropical de borda, costa/baía a leste).
+- **Reforma da cabana da estrada** (a ruína do povoado): encomenda na própria ruína (480 moedas + 10 madeira + 6 pedra, prazo 3 dias, a partir do dia 3). Durante a obra a ruína fica com canteiro (pilhas de lenha, rótulo "Obra em andamento: faltam N dias"); pronta, vira a casa reformada (`casa_vila_b`) com função real: **Casa de Beneficiamento** (máquina genérica entrada→tempo→saída, 2 bancadas: farinha de mandioca, fubá de milho, achard de tomate; 1 dia; margens +33%/+43%/+33% sobre vender cru, guarda-corpo no teste).
+- **Celeiro em lote** (900 moedas + 16 madeira + 10 pedra, prazo 4 dias, exige 6 vagas no galinheiro): escolhe-se o lote pela placa; vira silo (60 de ração) que alimenta o bando toda manhã.
+- **Prévia fantasma** da obra sobre o terreno enquanto a tela de obra está aberta (o mundo atualiza mesmo com o jogo pausado).
+- **Materiais**: pedras soltas (somem ao juntar) e galhadas (rebrotam em 5 dias) rendem pedra/madeira com a mão; Bento também vende madeira e pedra.
+- **Ícones PixelLab** de madeira, pedra, farinha, fubá e achard (1:1 nos slots e na tela do beneficiamento).
+- **Segurança**: se uma obra termina sobre a célula do jogador (ex.: desmaio ao ar livre), ele é realocado ao pé livre mais próximo; save v12 só é gravado quando há obras/silo/beneficiamento/recursos (saves antigos continuam v9–v11 e carregam).
+
+### Provas
+- `obras_prop_tests.gd`: 71 verificações (recusas sem efeito/atomicidade, prazo, troca ruína→cabana, save v12 + recarga, lote, silo, beneficiamento, coleta, validação de save corrompido, realocação, balanceamento). Mutações comprovadas: prazo 3→2, cobrança de moedas zerada e remoção da realocação **reprovam** o teste.
+- QA em cena real (`qa_play.gd`, `h1_obras`): caminha de verdade até a pedra, a ruína, a casa, o lote e o silo, abre as telas e aperta os botões; `QA_FIM falhas=0`. Watchdog novo: `QA_TIMEOUT` explícito (exit 2) após `--qa-limite=` (420 s), em vez de travamento silencioso.
+- Suíte local completa verde; gates `check_art`, `check_escala`, `check_implantacao` (agora reconhece objetos mutuamente exclusivos), `check_mapa_estrutura` (80×38).
+- Evidências: `Obsidian/evidencias/mm17/h1/` (diálogo com prévia, canteiro, cabana pronta, beneficiamento, lote, celeiro pronto).
+
+### Arte e custos observados (lote H1)
+- galhada_f1 **rejeitada** (disco chato de gravetos; resposta bruta arquivada em `art_rejeitados/`); **galhada_f2** candidata (classe de régua nova `galhada`); icone32_madeira_b **rejeitado** (lia como fardo de feno); `icone32_madeira` candidato fraco (pequeno, listrado — limitação registrada). 7 créditos no total desta rodada (galhada ×2, ícones ×5) + 1 da regeração rejeitada = 8; saldo verificado **1021,4**, reserva de 300 intacta. H1: 50/170 gastos — objetos_ui 11/15, arquitetura 9/40, personagens 0/40, fauna 6/20, vegetação 12/35, culturas 12/15, cutscenes 0/5.
+
+### Limites honestos (pente-fino)
+- Os três lotes do Sul leem como campos ainda ralos (placa, pedras, galhadas, pinheiros/mangueiras): falta identidade própria (cercas de lote, caminhos de acesso, mais props) para superar Stardew. **Inferior até prova em contrário.**
+- Ferramentas machado/picareta não entram: o template de animação do PixelLab não tem corte; coleta é feita com a mão.
+- Canteiro usa pilhas de lenha existentes; não há arte própria de andaime/obra.
+- Estufa, lagoa com estoque, pequeno animal (teste pixen), cutscene dirigida por dados e novos moradores seguem pendentes (ver §Pendências).
+
+### Pendências cumulativas (H1)
+Arte de canteiro/andaime; identidade visual dos lotes; mais projetos de lote (estufa, depósito, galinheiro 2); lagoa com estoque finito; pequeno animal controlado; cutscene dirigida por dados (Teo); Lúcia andando; simulações econômicas 7/28/112/336 dias com beneficiamento; teste no S23; aprovação de Yan; auditoria de Jarbas.

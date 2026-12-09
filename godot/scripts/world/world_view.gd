@@ -711,6 +711,10 @@ func _atualiza_condicionais() -> void:
 			e[1].visible = v
 
 ## Previa da obra: o sprite do projeto, translucido, na posicao do lote/ruina quando o dialogo de obra esta aberto (sim.previa_obra).
+func atualizar_previa() -> void:
+	if sim != null:
+		_atualiza_previa()
+
 func _atualiza_previa() -> void:
 	var pv: Dictionary = sim.previa_obra
 	if pv.is_empty() or not _exterior_visivel():

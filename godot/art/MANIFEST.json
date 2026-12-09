@@ -11882,6 +11882,78 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "two fallen tree branches with forked twigs and a few dry brown leaves, a thick brown branch lying diagonally over a thin | NAO aprovado por Yan; f2 escolhida sobre f1 por volume e leitura de galhos; sombra no proprio PNG"
+  },
+  "sprites/icone32_madeira": {
+   "file": "godot/art/sprites/icone32_madeira.png",
+   "w": 19,
+   "h": 16,
+   "sha256": "457eac4a769c9635fe6ac322259a7d0b2f313ed06c285e95ba13e762c6a1b5f9",
+   "pixellab_job": "H1_icone32_madeira:sync",
+   "ledger_id": "H1_icone32_madeira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a small stack of three sawn wooden planks with visible pale wood grain and darker bark edges, inventory item icon, cente | LIMITACAO: pilha de tabuas pequena (19x16) e um pouco listrada; legivel mas fraca vs. pedra/farinha; Yan nao aprovou"
+  },
+  "sprites/icone32_pedra": {
+   "file": "godot/art/sprites/icone32_pedra.png",
+   "w": 25,
+   "h": 22,
+   "sha256": "122c9402e17a06ebe0555526e9fd927f8e61fd80cb20c5039d46b708cdcbec17",
+   "pixellab_job": "H1_icone32_pedra:sync",
+   "ledger_id": "H1_icone32_pedra",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "two chiseled grey cut stone blocks stacked with rough edges and light highlights, inventory item icon, centered"
+  },
+  "sprites/icone32_farinha": {
+   "file": "godot/art/sprites/icone32_farinha.png",
+   "w": 22,
+   "h": 24,
+   "sha256": "7e1ba6bc89b1542fd383021b54f7b7b8370ce8deef139a2cf8d6b2efd70ad60a",
+   "pixellab_job": "H1_icone32_farinha:sync",
+   "ledger_id": "H1_icone32_farinha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a small cloth sack tied at the top spilling fine white cassava flour powder, inventory item icon, centered"
+  },
+  "sprites/icone32_fuba": {
+   "file": "godot/art/sprites/icone32_fuba.png",
+   "w": 19,
+   "h": 23,
+   "sha256": "21e26424277f853b0d3f9809cd9ee8418f0b9c1e6c7f9017806c235d30d4f6de",
+   "pixellab_job": "H1_icone32_fuba:sync",
+   "ledger_id": "H1_icone32_fuba",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a small cloth sack tied at the top spilling fine yellow cornmeal powder, inventory item icon, centered"
+  },
+  "sprites/icone32_achard": {
+   "file": "godot/art/sprites/icone32_achard.png",
+   "w": 17,
+   "h": 26,
+   "sha256": "1f6313cd9b08a158da3f3742599ef0cd1039a36a1de424441bb68b92a1303d63",
+   "pixellab_job": "H1_icone32_achard:sync",
+   "ledger_id": "H1_icone32_achard",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a small glass jar with a cork lid full of red orange pickled tomato relish, inventory item icon, centered"
+  },
+  "sprites/icone32_madeira_b": {
+   "file": "art_rejeitados/icone32_madeira_b.png",
+   "w": 26,
+   "h": 27,
+   "sha256": "623f660c47046276cfd5065dee799cf7a6f3db193a8bd07e94b0167217301c63",
+   "pixellab_job": "H1_icone32_madeira_b:sync",
+   "ledger_id": "H1_icone32_madeira_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "a bundle of four pale yellow sawn wooden boards tied with a rope, wood grain lines, boards slightly fanned out, inventor | REJEITADO: le como fardo de feno, nao como madeira serrada"
   }
  }
 }
