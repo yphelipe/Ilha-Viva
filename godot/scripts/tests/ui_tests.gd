@@ -452,6 +452,15 @@ func _itens_e_slots() -> void:
 	check(ItensUi.ids_ordenados(inv) == ["semente_nabo", "nabo", "carpa", "sopa_tomate"], "ordem da grade: categoria e depois a ordem do catalogo; itens zerados/desconhecidos fora")
 	var d: Dictionary = ItensUi.dados_slot("carpa", 3)
 	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
+	# MM10-4: icones PixelLab 32 por item - os aprovados cabem no slot em 1:1; os reprovados continuam com sigla (nunca arte ruim integrada)
+	var com_icone: Array = ["nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate"]
+	var sem_icone: Array = ["semente_nabo", "adubo", "truta", "caldo_peixe", "molho_peixe"]
+	for iid in com_icone:
+		var di: Dictionary = ItensUi.dados_slot(iid, 1)
+		check(di.icone != null and di.sigla == "", "icone PixelLab de %s cabe no slot (1:1)" % iid)
+	for iid in sem_icone:
+		check(ItensUi.dados_slot(iid, 1).icone == null and ItensUi.sigla(iid) != "", "%s segue no fallback tipografico (icone reprovado nao entra)" % iid)
+	check(com_icone.size() + sem_icone.size() == Defs.ITENS.size(), "todo item do jogo esta classificado quanto ao icone (%d de %d)" % [com_icone.size() + sem_icone.size(), Defs.ITENS.size()])
 	var compacto: Dictionary = ItensUi.dados_slot("carpa", 3, false, Estilo.SLOT_COMPACTO)
 	check(compacto.icone == null and compacto.sigla == "Crp", "catalogo compacto conserva fallback sem reamostrar")
 	var r: Rect2 = Rect2(10, 12, Estilo.SLOT_ITEM, Estilo.SLOT_ITEM)
