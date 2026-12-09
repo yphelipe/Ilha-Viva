@@ -22,3 +22,7 @@ Aplicar integralmente `Obsidian/DIRETRIZ_PERMANENTE_VOLUME_PERSPECTIVA.md` a tod
 
 ## MM17 | Produção em escala (Yan, 09/12/2026)
 Ler e executar `Obsidian/MM17_PRODUCAO_MASSIVA_JOGO_COMPLETO.md` em toda retomada. Teto H de 680 em quatro ondas, além de lotes anteriores aceitos, reserva 300. Registrar H1-H4 via script seguro na sessão autenticada, não substituir ledger. Integrar perfis de carreira ao código MM16-E (campo inicio=classico é legado, não dificuldade nova). Preparar famílias em paralelo, serializar chamadas pagas, validar amostra em cena e multiplicar candidatas adequadas sem pedir autorização por imagem dentro dos tetos. Preservar gates, aprovação Yan e custos observados. Desenvolver o jogo inteiro, não limitar a uma casa. Ver MM17_AUDITORIA_INICIO_E_ECONOMIA.md para cautelas de balanceamento.
+
+
+## Retomada MM17 (09/12/2026)
+Ler `Obsidian/00_RETOMADA_PROJETO.md`, `Obsidian/MM17_AUDITORIA_PARIDADE_STARDEW.md` e `Obsidian/MM17_H1_PROXIMA_MISSAO.md` se presentes. O snapshot está em novo-rpg/mm17-retomada-h1; conferir head e CI do Claude antes de integrar. A próxima prioridade é construção e reforma persistentes com geografia/composição, produção artística em famílias, agricultura/pecuária, fauna e narrativa, sem perder nenhuma frente. Não iniciar do zero nem confundir avaliação de maturidade com aprovação. Atualizar o checkpoint mestre ao fechar cada entrega.
