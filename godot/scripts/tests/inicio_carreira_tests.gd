@@ -108,16 +108,16 @@ func rodar() -> void:
 			obras = true
 	check(not obras, "mercearia nao vende obras da oficina")
 	# Estoque sazonal de compra IMEDIATA acompanha a data de hoje.
-	for d in [1,28,29,56,57,84,85,112,113]:
+	for dia_t in [1,28,29,56,57,84,85,112,113]:
 		var fim = FarmSim.nova_carreira("recuperacao")
-		fim.day = d
+		fim.day = dia_t
 		var estoque: Array = []
 		for e in fim.catalogo_mercearia():
 			estoque.append(String(e.id))
 		for cu in Defs.CROPS:
 			var dados: Dictionary = Defs.CROPS[cu]
-			check(estoque.has(String(dados.semente_item)) == (fim.estacao() in dados.estacoes), "estoque da data atual dia=%d cultura=%s" % [d,cu])
-		check(estoque.has("racao") and estoque.has("galinha"),"insumos nao sazonais dia=%d" % d)
+			check(estoque.has(String(dados.semente_item)) == (fim.estacao() in dados.estacoes), "estoque da data atual dia=%d cultura=%s" % [dia_t,cu])
+		check(estoque.has("racao") and estoque.has("galinha"),"insumos nao sazonais dia=%d" % dia_t)
 	var virada = FarmSim.nova_carreira("recuperacao")
 	virada.day = 28
 	virada.minute = 600.0
