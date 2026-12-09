@@ -336,8 +336,8 @@ ROT = {f"rotations/{d}.png": (PROTA / f"Idle_rotations_{d}.png").read_bytes() fo
 with ambiente() as (T, api), mudo():
     api.zip = zip_de(ROT)
     r = pl_fluxo.personagem("scratch", "novo_c", ["shy slim young man fisherman"])
-    d = T / "godot/art/characters/novo_c"
-    m = {k: v for k, v in manifesto(T).items() if k.startswith("characters/novo_c")}
+    d = T / "art_candidatos/novo_c"
+    m = {k: v for k, v in manifesto(T).items() if k.startswith("candidatos/novo_c")}
     n_png, tem_json = len(list(d.glob("*.png"))), (d / "character.json").exists()
 check("personagem: zip aprovado publica a pasta e registra todas as imagens", r.get("ok") and n_png == 4 and len(m) == 4 and tem_json, (r, m.keys(), n_png))
 check("personagem: TODO quadro registrado tem job e ledger_id (entrada unica do ledger nao e mapa por arquivo; CI barrou isso no MM07)",
@@ -346,7 +346,7 @@ with ambiente() as (T, api), mudo():
     teo = (REAL / "godot/art/characters/teo/Idle_rotations_south.png").read_bytes()
     ruim = dict(ROT); ruim["rotations/east.png"] = teo
     api.zip = zip_de(ruim)
-    ativa = T / "godot/art/characters/novo_c"; ativa.mkdir(parents=True); (ativa / "aprovado.png").write_bytes(b"ANTERIOR")
+    ativa = T / "art_candidatos/novo_c"; ativa.mkdir(parents=True); (ativa / "aprovado.png").write_bytes(b"ANTERIOR")
     r = pl_fluxo.personagem("scratch", "novo_c", ["shy slim young man fisherman"])
     m = manifesto(T); snap = snapshot(ativa)
 check("personagem: 1 imagem ruim (Teo atual: contorno preto/escala) reprova o conjunto e a pasta ativa fica intacta", not r.get("ok") and snap == {"aprovado.png": hashlib.sha256(b"ANTERIOR").hexdigest()} and
@@ -354,6 +354,18 @@ check("personagem: 1 imagem ruim (Teo atual: contorno preto/escala) reprova o co
 check("personagem: quadros REJEITADOS tambem levam job e ledger_id (procedencia/custo nao se perdem)",
       all(v.get("pixellab_job") and v.get("ledger_id") for v in m.values()), {k: (v.get("pixellab_job"), v.get("ledger_id")) for k, v in m.items()})
 
+# candidato incompleto fica fora do jogo; promover exige 8 giros + caminhada e reescreve o manifesto
+with ambiente() as (T, api), mudo():
+    api.zip = zip_de({f"rotations/{d}.png": (PROTA / f"Idle_rotations_{d}.png").read_bytes() for d in pl_fluxo.DIRS8})
+    r = pl_fluxo.personagem("scratch", "novo_p", ["shy slim young man fisherman"])
+    sem_caminhada = pl_fluxo.promover("novo_p")
+    no_jogo = (T / "godot/art/characters/novo_p").exists()
+    fica = (T / "art_candidatos/novo_p").exists()                   # medir DENTRO do contexto: a pasta temporaria some ao sair
+    man0 = manifesto(T)
+    novo_man, nmov = pl_fluxo.reescrever_manifesto({k: v for k, v in man0.items()}, "novo_p")
+check("candidato com 8 giros mas SEM caminhada: promover recusa e nada vai para godot/art (nem para o APK)", r.get("ok") and not sem_caminhada["ok"] and "caminhada" in sem_caminhada["motivo"] and not no_jogo and fica, (r.get("ok"), sem_caminhada, no_jogo, fica))
+check("reescrever_manifesto: ids candidatos/ -> characters/ e file -> godot/art/characters, so do personagem pedido",
+      nmov == 8 and all(k.startswith("characters/novo_p/") and v["file"].startswith("godot/art/characters/novo_p/") for k, v in novo_man.items() if "novo_p" in k) and len(novo_man) == len(man0), (nmov, list(novo_man)[:2]))
 # ============================================================================================ 9) template 'walking' e custos
 with ambiente() as (T, _), mudo():
     base = {"character_id": str(uuid.uuid4()), "mode": "template", "animation_name": "walk", "directions": ["south"], "template_animation_id": "walking",

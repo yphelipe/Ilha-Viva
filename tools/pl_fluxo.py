@@ -15,6 +15,31 @@ import pl, pl_metodo as M
 from PIL import Image
 
 
+CANDIDATOS = "art_candidatos"                 # personagem incompleto (sem idle+caminhada) NAO entra em godot/art (nem no APK): mora aqui ate ser promovido
+
+
+def dir_personagem(cid):
+    """Pasta (relativa a raiz) do personagem: o jogo (godot/art/characters) ou a de candidatos. Levanta se nao existe."""
+    for base in ("godot/art/characters", CANDIDATOS):
+        if (pl.ROOT / base / cid / "character.json").exists():
+            return f"{base}/{cid}"
+    raise SystemExit(f"personagem '{cid}' nao encontrado em godot/art/characters nem em {CANDIDATOS}")
+
+
+def reescrever_manifesto(assets, cid):
+    """Pura: ids 'candidatos/<cid>/...' -> 'characters/<cid>/...' e file art_candidatos/<cid>/ -> godot/art/characters/<cid>/. Devolve (novo_dict, n)."""
+    novo, n = {}, 0
+    for k, a in assets.items():
+        if k.startswith(f"candidatos/{cid}/"):
+            k2 = "characters/" + k[len("candidatos/"):]
+            a = dict(a, file=a["file"].replace(f"{CANDIDATOS}/{cid}/", f"godot/art/characters/{cid}/", 1))
+            n += 1
+        else:
+            k2 = k
+        novo[k2] = a
+    return novo, n
+
+
 def _rel_art(rel):
     """Id de manifesto: caminho relativo a godot/art sem extensao; fora dali (art_rejeitados) vira 'rejeitados/...'."""
     rel = rel.replace("\\", "/")
@@ -22,6 +47,8 @@ def _rel_art(rel):
         rel = rel[len("godot/art/"):]
     elif rel.startswith("art_rejeitados/"):
         rel = "rejeitados/" + rel[len("art_rejeitados/"):]
+    elif rel.startswith("art_candidatos/"):
+        rel = "candidatos/" + rel[len("art_candidatos/"):]
     return rel.rsplit(".", 1)[0] if "." in rel.rsplit("/", 1)[-1] else rel
 
 
@@ -138,11 +165,11 @@ def corpo_animacao(ch, cid, act, d, modo, template=None, acao_txt=None, enhance=
 
 def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=None, enhance=False, descricao=None):
     """Gera UMA animacao (todas as direcoes pedidas) com publicacao tudo-ou-nada. Devolve {dry_run|ok, ...}. Para na 1a direcao reprovada (nao paga as outras)."""
-    ch = json.loads((pl.ROOT / "godot/art/characters" / cid / "character.json").read_text())["character_id"]
+    ch = json.loads((pl.ROOT / dir_personagem(cid) / "character.json").read_text())["character_id"]
     modo = modo or "v3"
     cal = M.calibracao(act)                       # altura/pe/canvas dos quadros aprovados da protagonista (inclui walk)
     hexes, cfg_pal = cal["paleta"], cal["paleta_cfg"]
-    destino = f"godot/art/characters/{cid}/anim_{act}{suf}"
+    destino = f"{dir_personagem(cid)}/anim_{act}{suf}"
     lid = f"{lot}_anim_{cid}_{act}{suf}"
     quadros, entradas, feitas = {}, {}, []
 
@@ -267,7 +294,7 @@ def personagem(modo, rid, args, lot="B"):
         ok, r, e = pl.paid(f"{lot}_char_{rid}", lot, cat, M.custo("personagem_ref32"), "/create-character-v3", body, note=desc[:120], origens=origens)
     elif modo == "state":
         base, edit = args[0], args[1]
-        base_cid = json.loads((pl.ROOT / "godot/art/characters" / base / "character.json").read_text())["character_id"]
+        base_cid = json.loads((pl.ROOT / dir_personagem(base) / "character.json").read_text())["character_id"]
         body = {"character_id": base_cid, "edit_description": edit, "state_name": (args[2] if len(args) > 2 else rid)[:100], "no_background": True,
                 "target_palette": M.target_palette()}   # a API recusa (422) target_palette.colors + use_color_palette_from_reference juntos (MM07)
         ok, r, e = pl.paid(f"{lot}_char_{rid}", lot, cat, M.custo("estado_personagem"), "/create-character-state", body, note=edit[:120], custo_chave="estado_personagem")
@@ -302,7 +329,7 @@ def _publicar_personagem(arqs, rid, lot, e, cid, modo):
             if n.endswith(".png"):
                 out[n] = M.verificar_saida(Image.open(io.BytesIO(b)).convert("RGBA"), "personagem", hexes, ref_h, None, None, M.PALETA_FORCADA)
         return out
-    res = publicar(arqs, f"godot/art/characters/{rid}", verifica, e, f"PixelLab {modo} character_id={cid}", f"{lot}_char_{rid}", f"{modo}")
+    res = publicar(arqs, f"{CANDIDATOS}/{rid}", verifica, e, f"PixelLab {modo} character_id={cid}", f"{lot}_char_{rid}", f"{modo}")
     if res["ok"]:
         (pl.ROOT / "ledger/verificacao").mkdir(parents=True, exist_ok=True)
         (pl.ROOT / "ledger/verificacao" / f"{rid}.json").write_text(json.dumps({n: [] for n in arqs if n.endswith(".png")}, indent=1))
@@ -320,3 +347,32 @@ def republicar_estado(rej_rel, state_name, rid, lot, ledger_id):
     arqs["character.json"] = json.dumps({"character_id": cid, "ledger": ledger_id, "metodo": "state", "origem": rej_rel}).encode()
     e = next(x for x in pl.load_ledger()["entries"] if x["id"] == ledger_id)
     return _publicar_personagem(arqs, rid, lot, e, cid, "state")
+
+
+def promover(cid):
+    """Move art_candidatos/<cid> para godot/art/characters/<cid> SE idle(8 direcoes)+caminhada existem e os verificadores (check_art, check_escala, check_personagens) passam;
+    senao desfaz tudo. O manifesto e reescrito atomicamente. Nao paga nada. Devolve {ok, motivo}."""
+    import subprocess, sys
+    orig, dest = pl.ROOT / CANDIDATOS / cid, pl.ROOT / "godot/art/characters" / cid
+    if not orig.exists():
+        return {"ok": False, "motivo": f"{CANDIDATOS}/{cid} nao existe"}
+    if dest.exists():
+        return {"ok": False, "motivo": f"godot/art/characters/{cid} ja existe (nada sobrescrito)"}
+    if len(list(orig.glob("Idle_rotations_*.png"))) < 8 or not any(orig.glob("anim_walk*/*.png")):
+        return {"ok": False, "motivo": "personagem incompleto: exige 8 giros parado e caminhada (nao entra no jogo nem no APK sem isso)"}
+    man_p = pl.MANIFEST
+    antes = man_p.read_text()
+    m = json.loads(antes)
+    m["assets"], n = reescrever_manifesto(m["assets"], cid)
+    os.replace(orig, dest)
+    man_p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    falhas = []
+    for c in ("check_art.py", "check_escala.py", "check_personagens.py"):
+        r = subprocess.run([sys.executable, str(pl.ROOT / "tools" / c)], capture_output=True, text=True, cwd=pl.ROOT)
+        if r.returncode != 0:
+            falhas.append(c + ": " + " | ".join(x for x in r.stdout.splitlines() if x.startswith("DEFEITO"))[:300])
+    if falhas:
+        os.replace(dest, orig)
+        man_p.write_text(antes)
+        return {"ok": False, "motivo": "reprovado pelos verificadores; desfeito: " + "; ".join(falhas)}
+    return {"ok": True, "movidos": n}

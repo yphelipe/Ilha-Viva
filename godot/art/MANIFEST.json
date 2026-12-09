@@ -7322,8 +7322,8 @@
    "status": "rejeitado",
    "note": "REJEITADO pelo verificador (170 item(ns) com falha): conjunto reprovado: Idle_rotations_south-east.png: 3.9% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_east.png: 2.2% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_north-east.png: 14.1% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_north-west.png: 13.0% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_south-west.png: 3.5% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_animations_hoe_west_frame_000.png: 2.4% dos pixels fora da paleta da familia (t"
   },
-  "characters/teo_d/Idle_rotations_east": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_east.png",
+  "candidatos/teo_d/Idle_rotations_east": {
+   "file": "art_candidatos/teo_d/Idle_rotations_east.png",
    "w": 32,
    "h": 32,
    "sha256": "a44c36124d47a3638bdea2bd52992166379a7a3756a09fbeb9534c1e9f6158d3",
@@ -7334,8 +7334,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "characters/teo_d/Idle_rotations_west": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_west.png",
+  "candidatos/teo_d/Idle_rotations_west": {
+   "file": "art_candidatos/teo_d/Idle_rotations_west.png",
    "w": 32,
    "h": 32,
    "sha256": "53961c92cf37a6ac5725a7f7c842db85d8e9a9a2a99b8282d590760b62440803",
@@ -7346,8 +7346,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "characters/teo_d/Idle_rotations_south-west": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_south-west.png",
+  "candidatos/teo_d/Idle_rotations_south-west": {
+   "file": "art_candidatos/teo_d/Idle_rotations_south-west.png",
    "w": 32,
    "h": 32,
    "sha256": "9b67ed54d9ce17e97288f14d38baacee6899b3759b1df34b48c40cb3c46cde85",
@@ -7358,8 +7358,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "characters/teo_d/Idle_rotations_north": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_north.png",
+  "candidatos/teo_d/Idle_rotations_north": {
+   "file": "art_candidatos/teo_d/Idle_rotations_north.png",
    "w": 32,
    "h": 32,
    "sha256": "35c5944c1cf105f3a4b0062ee03edfb450c25eeb3bd7a60c7e8f63e6f30a793d",
@@ -7370,8 +7370,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "characters/teo_d/Idle_rotations_south": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_south.png",
+  "candidatos/teo_d/Idle_rotations_south": {
+   "file": "art_candidatos/teo_d/Idle_rotations_south.png",
    "w": 32,
    "h": 32,
    "sha256": "901dd64a18c296bf35d1d2e34c803089be6c447a567d7a8cd4454ff34457a3f5",
@@ -7382,8 +7382,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "characters/teo_d/Idle_rotations_north-east": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_north-east.png",
+  "candidatos/teo_d/Idle_rotations_north-east": {
+   "file": "art_candidatos/teo_d/Idle_rotations_north-east.png",
    "w": 32,
    "h": 32,
    "sha256": "763c5c83a08cc804c30e3a0b218ebb7219972e15b06eba0479baaf1f0f2f244b",
@@ -7394,8 +7394,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "characters/teo_d/Idle_rotations_north-west": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_north-west.png",
+  "candidatos/teo_d/Idle_rotations_north-west": {
+   "file": "art_candidatos/teo_d/Idle_rotations_north-west.png",
    "w": 32,
    "h": 32,
    "sha256": "3a33cc3b27f36d7c798e22fcd7195d5e75d8886d55f24e53a4f280f845f02784",
@@ -7406,8 +7406,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "characters/teo_d/Idle_rotations_south-east": {
-   "file": "godot/art/characters/teo_d/Idle_rotations_south-east.png",
+  "candidatos/teo_d/Idle_rotations_south-east": {
+   "file": "art_candidatos/teo_d/Idle_rotations_south-east.png",
    "w": 32,
    "h": 32,
    "sha256": "c61f9cbbf344e14b9850049949b7ec6497405e305783d3adee5b0da0fc9c3529",
