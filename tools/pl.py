@@ -2,7 +2,7 @@
 Toda chamada paga passa por paid(): saldo real -> trava (reserva 300 + teto do lote) -> reserva no ledger -> chamada -> custo REAL = delta de saldo.
 Ledger unico (so este arquivo escreve): ledger/pixellab_ledger.json. Manifesto de procedencia: godot/art/MANIFEST.json (job, fonte, dimensoes, sha256, custo, status).
 Resposta crua e gravada ANTES de decodificar (licao do projeto anterior: a imagem pode vir no topo da resposta, como dict base64)."""
-import base64, datetime, hashlib, json, os, struct, sys, time, urllib.request, urllib.error, zlib
+import base64, datetime, hashlib, json, math, os, struct, sys, tempfile, time, urllib.request, urllib.error, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +39,18 @@ def load_ledger():
 
 
 def save_ledger(l):
-    LEDGER.write_text(json.dumps(l, indent=1, ensure_ascii=False) + "\n")
+    # O arquivo anterior permanece válido mesmo se a gravação falhar.
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=LEDGER.name + ".", dir=LEDGER.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(json.dumps(l, indent=1, ensure_ascii=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, LEDGER)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 def lot_spent(l, lot):
@@ -92,14 +103,63 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
         fonte = f" fonte_custo={pl_metodo.CUSTOS[custo_chave]['fonte']}" if custo_chave else ""
         print(f"DRY-RUN [{entry_id}] {path} estimativa={estimate}{fonte} (defina PL_GO=1 SO apos autorizacao explicita do Yan)\n  corpo validado:", json.dumps(resumo, ensure_ascii=False)[:900])
         return False, {"dry_run": True}, None
+    # Exclusão entre processos: não medir o delta de saldo de duas chamadas ao mesmo tempo.
+    lock = LEDGER.with_name(LEDGER.name + ".paid.lock")
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError:
+        return False, {"trava": ["outra chamada paga em andamento; se interrompida, reconciliar antes de remover o lock"]}, None
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(str(os.getpid()))
+        return _paid_serial(entry_id, lot, category, estimate, path, body, note, custo_chave)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _paid_serial(entry_id, lot, category, estimate, path, body, note, custo_chave):
+    import pl_metodo
     l = load_ledger()
+    regras = l["lots"].get(lot)
+    erros = []
+    if not regras or not regras.get("authorized") or not regras.get("aceite_yan") or regras.get("encerrado"):
+        return False, {"trava": ["lote inexistente, encerrado ou sem aceite explícito"]}, None
+    if l.get("bloqueio_financeiro"):
+        return False, {"trava": ["incidente financeiro não reconciliado"]}, None
+    if any(e.get("status") in ("reserved", "submitted") for e in l["entries"]):
+        return False, {"trava": ["chamada pendente: reconciliar job e saldo antes de nova cobrança"]}, None
+    if category not in regras.get("categories", {}):
+        return False, {"trava": ["categoria sem orçamento explícito: " + category]}, None
+    cap = float(regras["cap"])
+    cat_cap = float(regras["categories"][category])
+    nominal = float(estimate)
+    if not math.isfinite(nominal) or nominal <= 0:
+        return False, {"trava": ["estimativa inválida"]}, None
+    # Não confiar em uma estimativa menor que o custo já observado.
+    ch = custo_chave
+    if path == "/create-character-state":
+        ch = "estado_personagem"
+    elif path == "/create-image-bitforge":
+        ch = "bitforge"
+    reserva_chamada = max(nominal, float(pl_metodo.CUSTOS[ch]["valor"])) if ch else nominal
+    desconhecido = bool(ch and not pl_metodo.custo_verificado(ch))
+    if desconhecido:
+        cal = regras.get("calibracoes", {}).get(ch, {})
+        limite = cal.get("reserva_maxima")
+        if (not cal.get("autorizada") or cal.get("categoria") != category
+                or not isinstance(limite, (int, float)) or isinstance(limite, bool)
+                or not math.isfinite(limite) or limite < reserva_chamada
+                or os.environ.get("PL_CUSTO_NAO_VERIFICADO") != "1"):
+            return False, {"trava": ["custo desconhecido: exige autorização explícita de UMA calibração com reserva máxima no ledger"]}, None
+        if any(e.get("lot") == lot and e.get("custo_chave") == ch for e in l["entries"]):
+            return False, {"trava": ["calibração única já utilizada; revisar custo e autorização"]}, None
+        reserva_chamada = float(limite)
+    estimate = reserva_chamada
     bal = balance()
     l["balance_verified"], l["balance_verified_at"] = bal, datetime.datetime.now(datetime.timezone.utc).isoformat()
-    cap = l["lots"][lot]["cap"]
-    cat_cap = l["lots"][lot]["categories"].get(category)
     spent = lot_spent(l, lot)
     cat_spent = sum(float(e.get("actual") if e.get("actual") is not None else e.get("estimate", 0)) for e in l["entries"] if e["lot"] == lot and e["category"] == category)
-    erros = []
+
     if any(e["id"] == entry_id and not (e.get("status") == "failed" and float(e.get("actual") or 0) == 0.0) for e in l["entries"]):   # repetir so apos falha de validacao NAO cobrada (diagnosticada)
         erros.append("id duplicado (nada de gerar de novo sem diagnostico: use outro id deliberado)")
     if bal - estimate < l["reserve"]:
@@ -114,7 +174,8 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
         save_ledger(l)
         print("TRAVA:", "; ".join(erros))
         return False, {"trava": erros}, None
-    e = {"id": entry_id, "lot": lot, "category": category, "estimate": estimate, "status": "reserved", "endpoint": path, "note": note, "balance_before": bal,
+    e = {"id": entry_id, "lot": lot, "category": category, "estimate": estimate, "estimate_nominal": nominal,
+         "custo_chave": ch, "status": "reserved", "endpoint": path, "note": note, "balance_before": bal,
          "created": l["balance_verified_at"]}
     l["entries"].append(e)
     save_ledger(l)
@@ -125,8 +186,8 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
     jobs = resp.get("background_job_ids") or []
     job = resp.get("background_job_id") or (resp.get("data") or {}).get("background_job_id") or resp.get("job_id") or ("+".join(jobs) if jobs else None)
     if st >= 300:
-        e.update({"status": "failed", "job_id": f"{entry_id}:http{st}", "actual": round(max(bal - balance(), 0), 3), "error": json.dumps(resp)[:300]})
-        save_ledger(l)
+        e.update({"status": "failed", "job_id": f"{entry_id}:http{st}", "error": json.dumps(resp)[:300]})
+        _liquidar(l, e, balance(), False)
         print("HTTP", st, json.dumps(resp)[:400])
         return False, resp, e
     e.update({"status": "submitted", "job_id": job or f"{entry_id}:sync"})
@@ -134,25 +195,61 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
     result = resp
     if jobs or (job and not images_in(resp, [])):
         for j in (jobs or [job]):
+            terminal = False
             for _ in range(120):
                 s2, r2 = call("GET", f"/background-jobs/{j}")
                 if s2 == 200 and str(r2.get("status")).lower() in ("completed", "failed"):
                     result = r2
+                    terminal = True
                     break
                 time.sleep(6)
+            if not terminal:
+                # Não transformar timeout em sucesso nem perder a reserva.
+                e["pendencia"] = "job sem estado terminal; reconciliar antes de novas chamadas"
+                e["jobs"] = jobs or [job]
+                save_ledger(l)
+                return False, {"pendente": True, "job_id": j}, e
         (raw_dir / f"{entry_id}.json").write_text(json.dumps(result)[:6_000_000])
     time.sleep(8)  # o saldo atualiza com atraso
     after = balance()
     ok = str((result or {}).get("status", "completed")).lower() in ("completed", "complete", "done", "succeeded")
-    e.update({"status": "settled" if ok else "failed", "actual": round(max(bal - after, 0), 3), "balance_after": after})
-    l = load_ledger()
-    for i, x in enumerate(l["entries"]):
-        if x["id"] == entry_id and x.get("created") == e["created"]:   # so a propria entrada (retentativa apos falha nao duplica)
-            l["entries"][i] = e
-    l["balance_verified"] = after
-    save_ledger(l)
+    _liquidar(l, e, after, ok)
     print(f"[{entry_id}] {e['status']} custo={e['actual']} saldo {bal} -> {after}")
     return ok, result, e
+
+
+def _liquidar(l, e, after, ok):
+    # Uma API externa pode cobrar acima do reservado. Não há como prometer um
+    # limite remoto absoluto sem uma cotação/teto do fornecedor. Se ocorrer,
+    # registrar o delta real, bloquear todos os lotes e exigir reconciliação.
+    e.update({"status": "settled" if ok else "failed",
+              "actual": round(max(float(e["balance_before"]) - after, 0), 3),
+              "balance_after": after})
+    for i, x in enumerate(l["entries"]):
+        if x["id"] == e["id"] and x.get("created") == e["created"]:
+            l["entries"][i] = e
+    l["balance_verified"] = after
+    l["balance_verified_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    regras = l["lots"][e["lot"]]
+    categoria = e["category"]
+    gasto_cat = sum(float(x.get("actual") if x.get("actual") is not None else x.get("estimate", 0))
+                    for x in l["entries"] if x["lot"] == e["lot"] and x["category"] == categoria)
+    motivos = []
+    if e["actual"] > e["estimate"] + 1e-6:
+        motivos.append("cobrança acima da reserva da chamada")
+    if lot_spent(l, e["lot"]) > regras["cap"] + 1e-6:
+        motivos.append("teto do lote ultrapassado")
+    if gasto_cat > regras["categories"][categoria] + 1e-6:
+        motivos.append("teto da categoria ultrapassado")
+    if after < l["reserve"] - 1e-6:
+        motivos.append("reserva protegida violada")
+    if motivos:
+        regras["encerrado"] = True
+        l["bloqueio_financeiro"] = {"entry_id": e["id"], "lot": e["lot"], "motivos": motivos,
+                                    "actual": e["actual"], "reservado": e["estimate"],
+                                    "data": l["balance_verified_at"]}
+        print("BLOQUEIO FINANCEIRO:", "; ".join(motivos), "- nenhuma chamada nova até reconciliação.")
+    save_ledger(l)
 
 
 def register(asset_id, path, entry, source, note="", status="candidato"):

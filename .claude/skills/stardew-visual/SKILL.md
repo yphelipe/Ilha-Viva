@@ -43,3 +43,6 @@ Ler `Obsidian/METODO_GERACAO_PIXELLAB.md`. Resumo: contorno só `selective outli
 - Cor fora da paleta da protagonista (gorro teal) vira azul: é decisão de paleta, não de prompt.
 - **Arquitetura**: nenhuma geração de construção sem paleta autoral VALIDADA pelo Yan (`paletas_autorais.arquitetura`, `python tools/paleta_arquitetura.py --validar-yan`). A proposta de 31 cores está em `Obsidian/paleta_arquitetura_proposta.json`. Não aprovar construção inferior para destravar.
 - Teo D é **candidato** (parado 8 direções); caminhada pendente de nova autorização.
+
+## Orçamento após o incidente MM07
+Não confundir estimativa com teto remoto. Lotes encerrados e categorias sem autorização explícita não pagam. Custo desconhecido exige calibração única, reserva explícita no ledger e aceite de Yan para a exposição máxima; a API pode cobrar acima da estimativa. Incidente de cobrança ou job sem terminal interrompe novas chamadas até reconciliação. Nunca apagar lock/pendência para prosseguir. Aumentar orçamento não reduz o rigor artístico.
