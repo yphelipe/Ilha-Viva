@@ -14,6 +14,8 @@ var _block: Dictionary = {}
 var _cond_de: Dictionary = {}     # id de objeto -> condicao (MM11: reservatorio so existe com a rede de gotejo; decidido em tempo de execucao, nada vai ao save)
 var cond_fn: Callable = Callable()
 var _rows_base: Array = []
+var superficies: Dictionary = {} # classes de acabamento, independentes da colisao e cultivo
+var _superficie_em: Dictionary = {}
 
 static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 	var l = load("res://scripts/sim/layout.gd").new()
@@ -30,6 +32,10 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 	l.interior = d.get("interior", {})
 	l.salas = d.get("salas", {})
 	l.expansoes = d.get("expansoes", [])
+	l.superficies = d.get("superficies", {})
+	for id in l.superficies:
+		for xy in l.superficies[id]:
+			l._superficie_em[Vector2i(int(xy[0]), int(xy[1]))] = String(id)
 	l._indexar()
 	return l
 
@@ -71,6 +77,12 @@ func terreno(c: Vector2i) -> String:
 		return ""
 	return String(rows[c.y]).substr(c.x, 1)
 
+## Acabamento visual de caminho; nunca transforma solo cultivavel em pavimento.
+func material_terreno(c: Vector2i) -> String:
+	if terreno(c) != "p":
+		return terreno(c)
+	return String(_superficie_em.get(c, "caminho"))
+
 func dentro(c: Vector2i) -> bool:
 	return c.x >= 0 and c.y >= 0 and c.x < w and c.y < h
 
@@ -98,7 +110,10 @@ func gatilho(c: Vector2i) -> Dictionary:
 			continue
 		for g in o.get("gatilhos", []):
 			if Vector2i(int(o.x) + int(g.dx), int(o.y) + int(g.dy)) == c:
-				return {"obj": o.id, "tipo": g.tipo, "texto": String(g.get("texto", ""))}
+				var r: Dictionary = {"obj": o.id, "tipo": g.tipo, "texto": String(g.get("texto", ""))}
+				if g.has("servico"):
+					r["servico"] = String(g.servico)
+				return r
 	return {}
 
 ## Dados da sala por id: "casa" = interior original; outros ids vem de `salas` (MM12-1).
@@ -141,6 +156,12 @@ func sala_balcao(c: Vector2i, loc: String) -> bool:
 	return false
 
 ## Celulas do balcao diante da atendente: interagir ali e conversar com ela (o resto do balcao abre o catalogo).
+func sala_encomendas(c: Vector2i, loc: String) -> bool:
+	for q in sala_dados(loc).get("encomendas", []):
+		if Vector2i(int(q[0]), int(q[1])) == c:
+			return true
+	return false
+
 func sala_conversar(c: Vector2i, loc: String) -> bool:
 	for q in sala_dados(loc).get("conversar", []):
 		if Vector2i(int(q[0]), int(q[1])) == c:

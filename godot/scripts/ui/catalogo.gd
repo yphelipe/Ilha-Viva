@@ -13,13 +13,15 @@ var botoes: Array = []
 var painel: NinePatchRect
 var entradas: Array = []
 var pagina: int = 0
+var modo: String = "geral"
 const POR_PAG: int = 8                       # 8 linhas por pagina: o painel cabe nos 270 px de altura
 const LARG: float = 340.0
 const SIGLAS_EXTRA := {"galinha": "Gal", "ampliacao": "Amp", "mel_vara": "Var", "mel_casa": "Cas", "mel_vigor": "Vig", "mel_lagoa": "Lag", "mel_cozinha": "Coz"}
 
-func abrir(s: Object, f: Font) -> void:
+func abrir(s: Object, f: Font, servico: String = "geral") -> void:
 	sim = s
 	fonte = f
+	modo = servico
 	layer = 20
 	Estilo.fundo(self, 0.45)
 	_monta("Entrega na manhã seguinte.")
@@ -31,7 +33,7 @@ func _monta(msg: String) -> void:
 		remove_child(painel)
 		painel.queue_free()
 	botoes.clear()
-	entradas = sim.catalogo()
+	entradas = sim.catalogo_oficina() if modo == "oficina" else sim.catalogo()
 	var paginas: int = maxi(1, ceili(float(entradas.size()) / POR_PAG))
 	pagina = clampi(pagina, 0, paginas - 1)
 	var todas: Array = entradas
@@ -39,7 +41,8 @@ func _monta(msg: String) -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	var alt: float = 48.0 + 23.0 * entradas.size() + 26.0
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
-	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Catálogo da estrada")
+	var titulo: String = {"oficina": "Encomendas de Bento", "mercearia": "Mercearia da Lúcia"}.get(modo, "Catálogo da estrada")
+	Estilo.rotulo(painel, fonte, Vector2(14, 10), titulo)
 	ouro = Estilo.rotulo(painel, fonte, Vector2(LARG - 84, 10), "", Color(1, 0.86, 0.45))
 	var y: float = 26.0
 	for e in entradas:
@@ -84,11 +87,11 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 	return {"sigla": String(SIGLAS_EXTRA.get(id, id.substr(0, 3))), "cor": ItensUi.CORES_TIPO["insumo"] if id.begins_with("mel_") or id == "ampliacao" else ItensUi.CORES_TIPO["animal"]}
 
 func _comprar(id: String) -> void:
-	var r: Dictionary = sim.comprar(id)
+	var r: Dictionary = sim.comprar(id) if modo == "geral" else sim.comprar_servico(id, modo)
 	if r.ok:
-		_monta("Comprado! Chega amanhã.")
+		_monta("Encomendado! Chega amanhã." if modo == "oficina" else "Comprado! Chega amanhã.")
 		return
-	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria."}.get(String(r.motivo), "Não foi possível.")
+	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço."}.get(String(r.motivo), "Não foi possível.")
 	_atualiza()
 
 func _atualiza() -> void:

@@ -93,10 +93,11 @@ func _menu_principal() -> void:
 	_altura(ALT, ALT - 26.0)
 	Estilo.botao(opcoes, fonte, Vector2(0, 0), Vector2(80, 18), "Presentear", _menu_presentes, false).name = "presentear"
 	Estilo.botao(opcoes, fonte, Vector2(86, 0), Vector2(80, 18), "Despedir", fechar_menu, false).name = "despedir"
-	if id == "teo":
-		var p: Dictionary = sim.pedido_ativo()
+	var p_atual: Dictionary = sim.pedido_ativo()
+	if id == "teo" or (not p_atual.is_empty() and sim.dono_pedido(p_atual) == id):
+		var p: Dictionary = p_atual
 		var rot: String = "Pedido"
-		if not p.is_empty() and int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
+		if not p.is_empty() and sim.dono_pedido(p) == id and int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
 			rot = "Entregar"
 		Estilo.botao(opcoes, fonte, Vector2(172, 0), Vector2(80, 18), rot, _pedido, false).name = "pedido"
 	if sim.feira_aberta() and not Moradores.barraca_de(id, sim.feira_evento()).is_empty():
@@ -139,20 +140,21 @@ func _inscrever(item: String) -> void:
 ## Pedido semanal do Teo: mostra o que ele precisa e, com os itens na mochila, entrega pela recompensa.
 func _pedido() -> void:
 	var p: Dictionary = sim.pedido_ativo()
-	if p.is_empty():
-		texto.text = "Teo: Por enquanto não preciso de nada. Passe por aqui na semana que vem."
+	var n: String = String(Moradores.DADOS[id].nome)
+	if p.is_empty() or sim.dono_pedido(p) != id:
+		texto.text = n + ": Não tenho pedido para você nesta semana."
 		_digita()
 		return
 	var nome_item: String = String(Defs.ITENS[String(p.item)].nome).to_lower()
 	if int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
-		var r: Dictionary = sim.entregar_pedido()
+		var r: Dictionary = sim.entregar_pedido(id)
 		if r.ok:
-			texto.text = "Teo: Era disso mesmo. Obrigado!   +%d ouro, +%d amizade" % [int(r.ouro), int(r.pontos)]
+			texto.text = "%s: Obrigado!   +%d ouro, +%d amizade" % [n, int(r.ouro), int(r.pontos)]
 		else:
-			texto.text = "Teo: Hoje não dá."
+			texto.text = n + ": Hoje não dá. Volte ao atendimento."
 		_menu_principal()
 		return
-	texto.text = "Teo: Preciso de %d %s até o dia %d. Pago %d de ouro. (você tem %d)" % [int(p.qtd), nome_item, int(p.prazo), sim.recompensa_pedido(p), int(sim.inv.get(String(p.item), 0))]
+	texto.text = "%s: Preciso de %d %s até o dia %d. Pago %d de ouro. (você tem %d)" % [n, int(p.qtd), nome_item, int(p.prazo), sim.recompensa_pedido(p), int(sim.inv.get(String(p.item), 0))]
 	_digita()
 
 ## Presentes: grade de slots (10 por linha) com os itens da mochila que servem de presente; tocar entrega. O nome vem na dica (mouse) e na fala depois de dar.

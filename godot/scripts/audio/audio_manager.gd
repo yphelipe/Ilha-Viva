@@ -121,7 +121,7 @@ func evento(e: String) -> String:
 func _superficie(sim: Object) -> String:
 	if sim.loc != "fazenda":
 		return "passo_madeira"
-	return "passo_terra" if sim.lay.terreno(sim.celula()) in ["p", "c"] else "passo_grama"
+	return "passo_terra" if sim.lay.terreno(sim.celula()) == "p" else "passo_grama"
 
 func hora(sim: Object) -> float:
 	return fposmod(sim.minute / 60.0, 24.0)

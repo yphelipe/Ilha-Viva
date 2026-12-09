@@ -197,9 +197,23 @@ func _init() -> void:
 	var mob: int = 0
 	for id in ["vpoco", "vmesa", "vquadro", "vbanco1"]:
 		var po: Dictionary = _obj(L, id)
-		if not po.is_empty() and (L.terreno(Vector2i(int(po.x), int(po.y) + 1)) in ["p", "c"] or L.terreno(Vector2i(int(po.x), int(po.y) - 1)) in ["p", "c"]):
+		if not po.is_empty() and (L.terreno(Vector2i(int(po.x), int(po.y) + 1)) == "p" or L.terreno(Vector2i(int(po.x), int(po.y) - 1)) == "p"):
 			mob += 1
-	check(mob == 4, "praca com poco, barraca, quadro de avisos e banco assentes na terra batida ou calcada (%d/4)" % mob)
+	check(mob == 4, "praca com poco, barraca, quadro de avisos e banco assentes na terra batida (%d/4)" % mob)
+	# MM13-M: acesso de servico distinto do percurso publico, oficina afastada da borda.
+	var ofi: Dictionary = _obj(L, "oficina")
+	var maior_x: int = 0
+	for b in ofi.bloqueia:
+		maior_x = maxi(maior_x, int(ofi.x) + int(b[0]))
+	check(L.w - 1 - maior_x >= 8, "oficina com pelo menos 8 celulas de folga leste")
+	for pid in ["vlenha1", "vcaixote2", "vbarril3", "vlenha2"]:
+		var peca: Dictionary = _obj(L, pid)
+		check(int(peca.x) >= 72, "peca de oficio no patio lateral: " + pid)
+	check(_obj(L, "vcaixote2").tipo == "lenha", "madeira da oficina nao usa sprite de frutas")
+	check(_obj(L, "placa_mercearia").is_empty(), "placa repetida sem funcao removida")
+	var origem := Vector2i(int(L.spawn.x), int(L.spawn.y))
+	check(_alcanca(s, origem, Vector2i(75, 16)), "patio de servico alcancavel a pe")
+	check(_alcanca(s, origem, Vector2i(3, 18)), "porteira oeste alcancavel pela nova trilha")
 	# cada peca de cenario legivel tem micro-historia (texto curto)
 	var com_texto: int = 0
 	var longos: int = 0

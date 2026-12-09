@@ -408,6 +408,10 @@ func _pedidos() -> void:
 	var r: Dictionary = s.entregar_pedido()
 	check(not r.ok and r.motivo in ["teo_ausente", "faltam_itens"] and s.gold == ouro0, "recusa sem presenca/itens nao muda nada")
 	s.vizinhos.estado["teo"].presente = true
+	s.vizinhos.estado["teo"].pos = FarmSim._centro(Vector2i(7,10))
+	s.loc = "fazenda"
+	s.pos = FarmSim._centro(Vector2i(7,11))
+	s.facing = "cima"
 	r = s.entregar_pedido()
 	check(not r.ok and r.motivo == "faltam_itens" and s.gold == ouro0 and not bool(s.pedido.feito), "faltam itens: recusa e pedido segue ativo")
 	for k in ["entrou_casa", "lavrar", "plantar", "regar", "colher", "ouro_vendido"]:      # cadeia inicial ate "vender" cumprida pelas estatisticas reais

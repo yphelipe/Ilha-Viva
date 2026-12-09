@@ -3,6 +3,7 @@ extends Node2D
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
+const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
@@ -265,35 +266,6 @@ func _tile_lagoa(chave: String) -> Texture2D:
 	_cache_lagoa[chave] = out
 	return out
 
-## MM13: calcada de pedra da praca (tileset PixelLab proprio). Mesma tecnica da lagoa: a grama do proprio tileset (paleta de llll) vira transparente
-## e a grama-base com variacao aparece por baixo; sobram so as pedras e a borda. Derivacao em tempo de carga, sem tocar o arquivo.
-var _cache_calcada: Dictionary = {}
-var _paleta_calcada: Dictionary = {}
-func _tile_calcada(chave: String) -> Image:
-	if _cache_calcada.has(chave):
-		return _cache_calcada[chave]
-	var tx: Texture2D = Art.tex("terrain/calcada/" + chave)
-	if tx == null:
-		_cache_calcada[chave] = null
-		return null
-	if _paleta_calcada.is_empty():
-		var base: Texture2D = Art.tex("terrain/calcada/llll")
-		if base != null:
-			var bi: Image = base.get_image()
-			bi.convert(Image.FORMAT_RGBA8)
-			for y in range(bi.get_height()):
-				for x in range(bi.get_width()):
-					_paleta_calcada[bi.get_pixel(x, y).to_rgba32()] = true
-	var img: Image = tx.get_image()
-	img.convert(Image.FORMAT_RGBA8)
-	if chave != "uuuu":
-		for y in range(img.get_height()):
-			for x in range(img.get_width()):
-				if _paleta_calcada.has(img.get_pixel(x, y).to_rgba32()):
-					img.set_pixel(x, y, Color(0, 0, 0, 0))
-	_cache_calcada[chave] = img
-	return img
-
 func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 	var k: String = ""
 	for c in [Vector2i(i - 1, j - 1), Vector2i(i, j - 1), Vector2i(i - 1, j), Vector2i(i, j)]:
@@ -307,6 +279,8 @@ const COR_AGUA := Color(0.56, 0.74, 0.88)   # esfria o azul do tileset para a pa
 
 ## 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos).
 func _compoe_grama(L: Object) -> ImageTexture:
+	# O layout muda quando a roca cresce. Nunca reutilizar mascara antiga.
+	_mato_cache.clear()
 	var imgs: Array = []
 	for v in ["terrain/grass_dirt/llll", "terrain/grama_b/llll", "terrain/grama_b/uuuu"]:
 		var tx: Texture2D = Art.tex(v)
@@ -332,15 +306,30 @@ func _compoe_grama(L: Object) -> ImageTexture:
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
 	_assa_mato(L, base)
 	_assa_terra_agua(L, base)
+	_assa_materiais(L, base)
 	return ImageTexture.create_from_image(base)
+
+## Acabamentos distintos da terra comum. A base inferior transparente preserva
+## o PixelLab original entre as regioes. Com familia pendente, nada e desenhado.
+func _assa_materiais(L: Object, base: Image) -> void:
+	var familias: Dictionary = MateriaisTerreno.carregar()
+	for classe in familias:
+		var mats: Dictionary = familias[classe]
+		var upper: Callable = func(c: Vector2i) -> bool: return L.material_terreno(c) == classe
+		for j in range(L.h + 1):
+			for i in range(L.w + 1):
+				var k: String = _chave_tile({},i,j,upper)
+				if k == "llll":
+					continue
+				var im: Image = mats[k]
+				base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),Vector2i(i*T-T/2,j*T-T/2))
 
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
-		return t == "p" or t == "f" or t == "c"      # canteiro = terra nua (le como lavoura antes de lavrar)
+		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
-	var calc: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "c"
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
 			var pos := Vector2i(i * T - T / 2, j * T - T / 2)
@@ -351,11 +340,6 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					var imd: Image = td.get_image()
 					imd.convert(Image.FORMAT_RGBA8)
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
-			var kc: String = _chave_tile({}, i, j, calc)
-			if kc != "llll":
-				var imc: Image = _tile_calcada(kc)
-				if imc != null:
-					base.blend_rect(imc, Rect2i(Vector2i.ZERO, imc.get_size()), pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
 				if not _agua_img.has(kw):
@@ -454,7 +438,7 @@ func _desenha_terreno() -> void:
 	var L = sim.lay
 	# grama + mato + terra (caminho/canteiro) + agua sao estaticos: compostos UMA vez numa textura (orcamento de draw calls; o povoado dobrou o numero de tiles soltos).
 	# Recompoe so quando o terreno muda (melhoria 'roca' converte gramado em canteiro) -> chave = hash das linhas do layout.
-	var chave_terreno: int = L.rows.hash()
+	var chave_terreno: int = [L.rows, L.superficies].hash()
 	if _grama_tex == null or chave_terreno != _grama_chave:
 		_grama_tex = _compoe_grama(L)
 		_grama_chave = chave_terreno
@@ -865,13 +849,15 @@ func _atualiza_galinhas(dt: float) -> void:
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
 func _atualiza_moradores(dt: float) -> void:
 	_atualiza_atendente()
+	var residente: Dictionary = sim.vizinhos.residente(sim.loc)
 	for id in _moradores.keys():
 		var m: Dictionary = _moradores[id]
-		var st: Dictionary = sim.vizinhos.estado[id]
-		m.no.visible = sim.loc == "fazenda" and bool(st.presente)
+		var interno: bool = not residente.is_empty() and String(residente.id) == String(id)
+		var st: Dictionary = residente if interno else sim.vizinhos.estado[id]
+		m.no.visible = interno or (sim.loc == "fazenda" and bool(st.get("presente",false)))
 		if not m.no.visible:
 			continue
-		var anda: bool = sim.vizinhos.andando(id)
+		var anda: bool = bool(st.andando) if interno else sim.vizinhos.andando(id)
 		m.t = (float(m.t) + dt) if anda else 0.0
 		var proprio: bool = String(id) in ARTE_PROPRIA
 		var tx: Texture2D = _tex_morador(String(id), "walk" if anda else "", String(st.facing), float(m.t)) if proprio \

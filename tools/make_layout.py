@@ -229,7 +229,11 @@ obj("placa_mercearia", "placa", 51, 19, [[0, 0]])                               
 # PRACA: barraca (noroeste), poco (centro), quadro (nordeste), banco (sul). Sem retangulo de mobiliario: cada peca tem funcao e texto.
 _ler("vmesa", "mesa_feira", 53, 18, [[0, 0], [1, 0], [2, 0]], "Barraca da praca: dia de feira, cada morador monta a sua.", 1)
 _ler("vpoco", "poco", 56, 19, [[0, -1], [1, -1], [0, 0], [1, 0]], "Poco da praca: agua fria e doce. A corda e nova, o balde nao.")
+# MM13-S: o poco fornece agua ao regador; observacao continua com outras ferramentas.
+objects[-1]["gatilhos"][0]["servico"] = "agua"
+objects[-1]["gatilhos"].append(dict(objects[-1]["gatilhos"][0], dx=1))
 _ler("vquadro", "placa", 60, 18, [[0, 0]], "Quadro: encomendas na oficina, feira de estacao na praca.")
+objects[-1]["gatilhos"][0]["servico"] = "agenda"
 _ler("vbanco1", "banco", 53, 22, [[0, 0], [1, 0]], "Banco gasto no meio: Teo almoca aqui em silencio.")
 # MERCEARIA (comercio): caixotes de produto e banco de prosa diante da vitrine
 _ler("vcaixote1", "caixote", 44, 17, [[0, 0], [1, 0]], "Caixotes da Lucia: 'so um por freguês', diz o bilhete.")
@@ -305,6 +309,37 @@ for i_, (x, y) in enumerate(_tj):
 for i_, (x, y) in enumerate([(42, 8), (48, 10), (44, 11), (47, 12), (43, 12), (49, 11), (45, 9), (48, 9)]):
     if _livre_v(x, y) and not any((o["x"], o["y"]) == (x, y) for o in objects):
         obj(f"vruflor{i_}", "flor" if i_ % 2 == 0 else "flor2", x, y, [])
+# MM13-M: hierarquia espacial, acessos e patio de trabalho (sem arte nova).
+# Post-step apos o RNG original: preserva IDs, cultivos e coordenadas de predios.
+assert W == 72 and H == 26
+W = 80
+for _r in rows:
+    _r.extend("g" * 8)
+# A estrada de entrada e os corredores tem largura contida; a praca e o
+# alargamento central. O piso segue PixelLab grass_dirt ate nova familia propria.
+for _y in range(17, 23):
+    for _x in range(44, 72):
+        if rows[_y][_x] == "p":
+            rows[_y][_x] = "g"
+for _y, _a, _b in [[10,3,7],[11,3,4],[12,3,4],[13,2,3],[14,2,3],[15,2,3],[16,3,4],[17,3,4],[18,3,4],[17,49,50],[17,56,58],[18,49,50],[18,53,61],[18,69,70],[19,49,50],[19,52,68],[19,69,76],[20,44,76],[21,44,61],[22,55,59],[13,75,76],[14,75,76],[15,75,76],[16,75,76],[17,75,76],[18,75,76]]:
+    for _x in range(_a, _b + 1):
+        assert rows[_y][_x] in "gp", (_x, _y)
+        rows[_y][_x] = "p"
+# O patio da oficina passa para a lateral leste, fora da rota dos clientes.
+# Nenhum novo solido dentro de x<72: saves antigos nao ganham novas paredes.
+for _id, _x, _y in [["vlenha1",73,14],["vcaixote2",73,16],["vbarril3",73,18],["vlenha2",73,12],["flor101_4",2,10]]:
+    _ob = next(o for o in objects if o["id"] == _id)
+    _ob["x"], _ob["y"] = _x, _y
+_ob = next(o for o in objects if o["id"] == "vcaixote2")
+_ob["tipo"] = "lenha"
+_ob["gatilhos"][0]["texto"] = "Madeira seca para a proxima encomenda de Bento."
+next(o for o in objects if o["id"] == "vbarril3")["gatilhos"][0]["texto"] = "Barril de agua para a oficina e limpeza das ferramentas."
+next(o for o in objects if o["id"] == "vlenha2")["gatilhos"][0]["texto"] = "Madeira estocada, separada do caminho dos clientes."
+# Placa redundante sem interacao: a entrada e o quadro de avisos permanecem.
+objects[:] = [o for o in objects if o["id"] != "placa_mercearia"]
+for _id, _tipo, _x, _y in [["vleste0","arvore",76,3],["vleste1","pinheiro",79,1],["vleste2","arvore",78,5],["vleste3","arvore",77,9],["vleste4","pinheiro",79,11],["vleste5","arvore",78,22],["vleste6","arvore",75,24],["vleste7","pinheiro",79,25]]:
+    obj(_id, _tipo, _x, _y, [[0, 0]])
+
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)
@@ -357,19 +392,21 @@ salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "
                  {"cells": _bl(1, 6, 1, 8), "texto": "Caixa de pregos separados por tamanho."},
                  {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
     "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
-# ===================== MM13: estrutura (perspectiva/profundidade/composicao). Entra DEPOIS de toda a geracao anterior (ids e posicoes anteriores preservados) =====================
-# (1) PRACA CALCADA: miolo da praca vira calcada de pedra ('c', tileset PixelLab proprio); sobra um aro de terra batida (o desgaste da borda) e as vias continuam 'p'.
-#     Resolve a "grande mancha de terra" e da a praca um chao proprio (leitura de lugar de encontro, nao de clareira).
-for yy in range(H):
-    for xx in range(40, W):
-        ang_ = math.atan2((yy + 0.5 - 20.2) / 3.0, (xx + 0.5 - 57.5) / 4.7)
-        k_ = 0.92 + 0.08 * math.sin(3 * ang_ + 0.4) + 0.05 * math.sin(5 * ang_ + 1.3)
-        if ((xx + 0.5 - 57.5) / 4.7) ** 2 + ((yy + 0.5 - 20.2) / 3.0) ** 2 <= k_ * k_ and rows[yy][xx] == "p":
-            rows[yy][xx] = "c"
-# (2) menos sinalizacao repetida: a placa da mercearia some (a fachada ja tem letreiro); ficam a placa da estrada e o quadro da praca.
-objects[:] = [o for o in objects if o["id"] != "placa_mercearia"]
-# (3) POMAR da fazenda (nordeste, x22..38): 6 laranjeiras colhiveis (safra verao/outono, rebrota 4 dias) em fileiras irregulares, com trilha de terra batida ate o galinheiro,
-#     toco+lenha de poda, capim alto nas bordas e uma pedra grande de divisa. Limpa so o que ja estava nessa caixa (arvores aleatorias, flores, arbustos, pedras).
+# MM13-R: Teo ocupa de verdade a sua casa quando nao esta circulando no exterior.
+# Lugares de atividade medidos no piso livre; entrada/saida e spawn do jogador preservados.
+salas["teo"]["residente"] = {"id": "teo", "entrada": [3,8], "lugares": [[8,4],[7,5],[8,6],[2,4],[5,7]],
+    "rotina": [{"de":360,"cell":[8,4]},{"de":600,"cell":[7,5]},{"de":840,"cell":[8,6]},{"de":1080,"cell":[8,4]}]}
+# MM13-S: mesa do escritorio de Bento, separada da conversa na bancada.
+salas["oficina"]["encomendas"] = [[12,4]]
+# MM13-T: materiais por finalidade, sobre a mesma camada de terreno 'p'.
+# Nenhuma mudanca de colisao, cultivos, rotas ou save. A arte so entra apos
+# tileset PixelLab completo, manifesto e gate de procedencia.
+superficies = {}
+for _nome, (_x0, _y0, _x1, _y1) in {"praca": (54,17,60,22), "servico": (72,13,76,20)}.items():
+    superficies[_nome] = [[x,y] for y in range(_y0,_y1+1) for x in range(_x0,_x1+1) if rows[y][x]=="p"]
+# ===================== MM14: pomar, quintal e capim (sobre a base MM13-M do Jarbas; ids e posicoes anteriores preservados) =====================
+# (1) POMAR da fazenda (nordeste, x22..38): 6 laranjeiras colhiveis (safra verao/outono, rebrota 4 dias) em fileiras irregulares, com trilha de colheita,
+#     toco de poda, capim alto nas bordas e uma pedra grande de divisa. Limpa so o que ja estava nessa caixa.
 _P = (22, 1, 38, 10)
 objects[:] = [o for o in objects if not (_P[0] <= o["x"] <= _P[2] and _P[1] <= o["y"] <= _P[3] and o["tipo"] in ("arvore", "pinheiro", "arbusto", "pedra", "flor", "flor2"))]
 brush([(26.9, 9.4), (28.0, 8.2), (29.6, 7.2), (31.4, 6.4), (33.0, 6.0)], 0.8)           # trilha de colheita (nao corta o terreiro das galinhas, x18..25)
@@ -379,45 +416,20 @@ for i_, (x, y) in enumerate([(23, 4), (26, 3), (29, 4), (32, 3), (27, 10), (31, 
 obj("pedra_grande_pomar", "pedra_grande", 36, 2, [[-1, 0], [0, 0], [1, 0], [0, -1]], [{"dx": 0, "dy": 0, "tipo": "ler", "texto": "Afloramento de pedra: a divisa do pomar, mais velha que a cerca."}])
 _ler("toco_pomar", "toco", 34, 6, [[0, 0]], "Toco de uma arvore velha: a lenha de poda do pomar vem daqui.")
 obj("capim_p1", "capim_alto", 24, 7, []); obj("capim_p2", "capim_alto", 33, 8, []); obj("capim_p3", "capim_alto", 21, 5, []); obj("capim_p4", "capim_alto", 36, 5, [])
-# (4) QUINTAL DA FAZENDA com identidade: girassois no oitao da casa (colhiveis como flor), toco de cortar lenha, capim alto na divisa oeste.
+# (2) QUINTAL DA FAZENDA com identidade: girassois no oitao da casa (colhiveis como flor), toco de cortar lenha, capim alto.
 _limpa_flores({(12, 3), (13, 5), (12, 7), (3, 4)})
 obj("girassol_q1", "girassol", 12, 3, []); obj("girassol_q2", "girassol", 13, 5, []); obj("girassol_q3", "girassol", 12, 7, [])
 _ler("toco_quintal", "toco", 1, 5, [[0, 0]], "Toco de cortar lenha: a marca do machado ainda esta fresca.")
 obj("capim_q1", "capim_alto", 3, 4, []); obj("capim_q2", "capim_alto", 9, 11, [])
-# (5) FOLGA LESTE: o povoado ganha 8 colunas a leste (a oficina deixa de encostar na borda do mapa). As arvores da faixa de borda antiga (x>=70) saem; nova mata de borda com
-#     gerador proprio; uma CAMPINA (clareira) ao fim da estrada de carga, com girassois, afloramento, toco e capim alto - gradiente do povoado para o mato.
-W_ANT = W
-W = 80
-for _r in rows:
-    _r.extend("g" * (W - W_ANT))
-objects[:] = [o for o in objects if not (o["tipo"] in ("arvore", "pinheiro", "arbusto") and o["x"] >= 70 and o["id"].startswith(("varv", "varb")))]
-brush([(69.6, 18.7), (72.2, 19.5), (75.0, 19.9), (77.2, 19.0)], 0.9)
-_rx = random.Random(9917)
-def _arv_e(x, y):
-    global vt
-    if (rows[y][x] != "g") or any(rows[y + dy][x + dx] == "p" for dx in (-1, 0, 1) for dy in (-1, 0, 1) if 0 <= y + dy < H and 0 <= x + dx < W):
-        return
-    if ((x - 76.0) / 5.2) ** 2 + ((y - 18.0) / 4.8) ** 2 <= 1.0:
-        return
-    if any((o["x"] + b[0], o["y"] + b[1]) == (x, y) for o in objects for b in o["bloqueia"]) or any(o["tipo"] in ("arvore", "pinheiro") and abs(o["x"] - x) + abs(o["y"] - y) < 3 for o in objects):
-        return
-    obj(f"varv{vt}", "pinheiro" if _rx.random() < 0.34 else "arvore", x, y, [[0, 0]]); vt += 1
-for yy in range(H):
-    for xx in range(70, W):
-        d_ = min(yy, W - 1 - xx, H - 1 - yy)
-        prof_ = 1.2 + 1.8 * _rx.random() + 0.5 * math.sin(xx * 0.5 + yy * 0.3)
-        if (d_ <= prof_ or xx < 72) and _rx.random() < 0.62 - 0.1 * d_:
-            _arv_e(xx, yy)
-for i_, (x, y) in enumerate([(74, 16), (76, 15), (78, 17), (75, 21), (77, 22)]):
-    _limpa_flores({(x, y)}) if any((o["x"], o["y"]) == (x, y) for o in objects) else None
-    if rows[y][x] == "g":
+# (3) CAMPINA no fim da estrada de servico (leste, x74..79): girassois, afloramento, toco e capim alto.
+for i_, (x, y) in enumerate([(75, 22), (77, 21), (78, 17), (77, 15)]):
+    if rows[y][x] == "g" and not any((o["x"] + b[0], o["y"] + b[1]) == (x, y) for o in objects for b in o["bloqueia"]):
+        objects[:] = [o for o in objects if not ((o["x"], o["y"]) == (x, y) and o["tipo"] in ("flor", "flor2"))]
         obj(f"girassol_c{i_}", "girassol", x, y, [])
-obj("pedra_grande_campina", "pedra_grande", 78, 13, [[-1, 0], [0, 0], [1, 0], [0, -1]], [{"dx": 0, "dy": 0, "tipo": "ler", "texto": "Afloramento da campina: o vento daqui nao pede licenca."}])
-_ler("toco_campina", "toco", 73, 23, [[0, 0]], "Toco coberto de musgo: o Bento diz que deu as tabuas do balcao.")
-for i_, (x, y) in enumerate([(72, 16), (73, 21), (77, 24), (75, 14), (78, 20)]):
-    obj(f"capim_c{i_}", "capim_alto", x, y, [])
-_ler("vbanco3", "banco", 76, 21, [[0, 0], [1, 0]], "Banco da campina: de la se ve a lagoa e o telhado da oficina.")
+for i_, (x, y) in enumerate([(74, 23), (78, 20), (76, 14)]):
+    if rows[y][x] == "g":
+        obj(f"capim_c{i_}", "capim_alto", x, y, [])
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
-out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES}
+out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
 print("layout", W, H, len(objects), "objetos")
