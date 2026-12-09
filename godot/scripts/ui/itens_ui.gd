@@ -1,7 +1,6 @@
 extends RefCounted
-## Apresentacao dos itens na interface (grade da mochila, despensa, informacoes): ordem por categoria, sigla, cor da categoria, texto de ajuda.
-## Os icones 16x16 por item ainda NAO existem em arte PixelLab (a amostra 16x16 foi reprovada; a 32x32 aprovada cobre so a carpa): ate a autorizacao da familia de icones
-## o espaco do slot mostra a SIGLA do item sobre a cor da categoria. Isto e tipografia da interface, nao arte provisoria disfarcada: o PNG so entra quando existir e passar no gate.
+## MM11: 18 icones PixelLab candidatos integrados; semente de nabo segue com sigla.
+## A grade preserva pixels originais e usa sigla quando nao existe icone valido.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
@@ -12,10 +11,10 @@ const CORES_TIPO := {"semente": Color(0.40, 0.58, 0.28), "racao": Color(0.62, 0.
 const SIGLAS := {"semente_nabo": "SNb", "semente_tomate": "STm", "racao": "Raç", "nabo": "Nab", "tomate": "Tom", "ovo": "Ovo", "flor": "Flr", "carpa": "Crp", "truta": "Trt",
 	"bagre": "Bag", "omelete": "Oml", "ensopado": "Ens", "salada": "Sal", "truta_ervas": "TrE", "caldo_peixe": "Cld", "bolinho_bagre": "Bol", "sopa_tomate": "Sop",
 	"molho_peixe": "TrM", "adubo": "Adb"}
-const AJUDA := {"semente": "Plante em solo arado e regue todo dia. Cada cultura tem as suas estações.", "racao": "Alimento das galinhas. Reponha no cocho do galinheiro.",
-	"insumo": "Melhora o solo. Espalhe nos canteiros antes de plantar.", "cultura": "Colhida na fazenda. Vende bem na caixa de remessa ou vira prato.",
-	"animal": "Produto das galinhas, cuidadas com carinho. Vende ou vira prato.", "coleta": "Colhida na natureza, sem esgotar: a flor rebrota em poucos dias.",
-	"peixe": "Pescado na lagoa, que tem peixes limitados por dia. Vende ou vira prato.", "prato": "Feito na cozinha. Restaura muita energia e vale mais que os ingredientes."}
+const AJUDA := {"semente": "Plante em solo arado na estação certa.", "racao": "Alimente as galinhas junto ao galinheiro.",
+	"insumo": "Adube plantas em crescimento. Regue para ativar.", "cultura": "Venda, cozinhe ou guarde para usar depois.",
+	"animal": "Venda, cozinhe ou use no ninho.", "coleta": "Flores rebrotam após alguns dias.",
+	"peixe": "Pesca limitada por dia. Venda ou prepare um prato.", "prato": "Recupera energia. Compare os preços na cozinha."}
 
 static func ids_ordenados(inv: Dictionary) -> Array:
 	var itens: Array = []

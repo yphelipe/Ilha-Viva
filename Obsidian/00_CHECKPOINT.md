@@ -241,3 +241,7 @@ Yan respondeu **Sim** à autorização da paleta experimental de objetos/vegeta�
 
 ## MM11-I | QA espacial em paralelo (candidato)
 Base 276e8ac. Reaplicado reposicionamento da remessa (4,9), acesso (4,11), migração e testes; corrigido arbusto1 sobre cerca_29 em (29,18), agora (28,22). Auditoria equivalente dos dados executada nesta edição: 3 ocorrências antes, zero depois, reservatório ativo/inativo; duas mutações históricas detectadas. Gate Python integrado à CI; Godot/renderer/APK ainda pendentes. CI anterior sem jobs; retry 403; causa não determinada. Não sobrescrever branch Claude ativa. Zero créditos gastos.
+
+
+## MM11-I2 | Consistência de inventário e skills (candidato)
+Reaplicadas mudanças MM10-A com CI anterior verde, sem reverter os novos ícones MM11. Cotação sazonal e descrições coerentes, regressão dos 19 itens. Gate espacial obrigatório em ambas as skills e checklist. Branch QA isolada; CI atual pendente, não aprovada para merge. Nenhum crédito gasto.

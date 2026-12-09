@@ -63,3 +63,7 @@ Yan reiterou em 08/12/2026 (Brasília): Stardew Valley melhorado é meta mínima
 - **Terreno:** `/create-tileset` com `lower_base_tile_id` não preserva a paleta do tileset-base: remapear por luminância para a família da grama, manter o original e reconciliar o hash no manifesto. Medir a máscara de manchas antes de capturar (1ª versão rendeu 0 células). Margem de lagoa mais densa lê como ecótono.
 - **Ícones 32 px:** 1 amostra no slot real, depois lote; testar item a item (4/17 ambíguos). Prompt com um único objeto de silhueta distinta; peixe fino sai da régua (altura mín. 14). Itens sem ícone aprovado ficam em sigla até nova autorização; nunca integrar arte duvidosa.
 - Família `objeto` segue bloqueada até paleta aprovada pelo Yan; ver `Obsidian/MM10_STARDEW_MELHORADO.md` (lote E).
+
+
+## Gate obrigatório de implantação espacial
+Cada objeto deve ter propósito, posição lógica, pegada física, silhueta, acesso e vizinhança coerentes. Inspecionar toda a cena, inclusive objetos antigos, no zoom efetivo; comparar antes/depois em mesmo enquadramento. Caixas, composteiras e reservatórios fora da rota e dos canteiros, acessos livres. Testar sobreposição de sólidos, estados condicionais, circulação de jogador/NPC/fauna e recuperação de saves quando uma pegada muda. Executar `tools/check_implantacao.py` e testes Godot; gate estático não substitui revisão visual. Não gerar arte antes de definir escala, posição, orientação e função. Obrigatório para todos os agentes.

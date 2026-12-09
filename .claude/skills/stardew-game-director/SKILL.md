@@ -95,3 +95,7 @@ Gates: nenhuma perda de save; nenhuma regressão crítica; nenhuma arte reprovad
 - Ao receber resultado científico: transformar apenas processos percebidos em mecânicas, documentar simplificação e medir diversão/desempenho; não alegar fidelidade sem fontes.
 
 Esses cenários são casos de avaliação propostos, não uma suíte já executada. O primeiro diagnóstico real está em Obsidian/AUDITORIA_GAME_DESIGN_MM09.md.
+
+
+## Gate obrigatório de implantação espacial
+Cada objeto deve ter propósito, posição lógica, pegada física, silhueta, acesso e vizinhança coerentes. Inspecionar toda a cena, inclusive objetos antigos, no zoom efetivo; comparar antes/depois em mesmo enquadramento. Caixas, composteiras e reservatórios fora da rota e dos canteiros, acessos livres. Testar sobreposição de sólidos, estados condicionais, circulação de jogador/NPC/fauna e recuperação de saves quando uma pegada muda. Executar `tools/check_implantacao.py` e testes Godot; gate estático não substitui revisão visual. Não gerar arte antes de definir escala, posição, orientação e função. Obrigatório para todos os agentes.
