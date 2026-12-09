@@ -33,3 +33,9 @@ Lote B: 24,0/25 gastos (galinheiro_d 1,0 rejeitado), **1,0 restante**, saldo 124
 - **Teo C (do zero):** reprovado (contorno 100 % preto, 31 px). **Teo D (estado):** candidato; antigo permanece reprovado e é o que roda no jogo até o Yan validar o D e a caminhada existir.
 - **Galinheiro/arquitetura:** nada gerado. Paleta autoral **proposta** (`Obsidian/paleta_arquitetura_proposta.json`, prancha `evidencias/mm07/paleta_arquitetura_proposta.png`); `gen_sprite` bloqueado até validação do Yan. Lote C não tem mais saldo para o galinheiro: precisa de **novo lote autorizado**.
 - **Comparativo local (não commitado):** `qa_local_stardew/teo_d_vs_stardew.png` (corpo do fazendeiro Stardew do press kit ao lado). O corpo Stardew é ~32 px com chapéu; o nosso 28 px, na régua aprovada da protagonista. Conclusão honesta: **mesma família, ainda sem a riqueza de sombreamento da referência**.
+
+
+## MM08-B — veredito de arquitetura (09/12/2026, adendo do Jarbas)
+- **`casa_d`: melhor referência interna de arquitetura** (ficha em `FICHAS_FAMILIAS_VISUAIS.md`); não vira referência de API por política vigente.
+- **Galinheiro F6: reprovado pelo Jarbas** (vista de canto, acabamento plano) e aposentado. **G8: candidato**, mesma linguagem da casa (fachada longitudinal, toras, contorno escuro, telhado-faixa, 0,85× a largura da casa); ressalvas: abertura das aves igual à porta humana, telhado mais escuro/plano que o da casa. Veredito vs casa: **comparável em perspectiva/acabamento/escala; inferior em reconhecimento da função e no telhado**; vs Coop do Stardew: **inferior** (sem palheiro/balde/volume do telhado). Linha da matriz acima (galinheiro `c3` ELIMINATÓRIO) está **superada** por este veredito.
+- **Mesmo rigor nas outras famílias:** `FICHAS_FAMILIAS_VISUAIS.md` §2 (personagens, animais, vegetação, terreno, interiores, interface) com referência interna, o que medir e a situação honesta.

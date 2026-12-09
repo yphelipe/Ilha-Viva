@@ -46,3 +46,10 @@ Ler `Obsidian/METODO_GERACAO_PIXELLAB.md`. Resumo: contorno só `selective outli
 
 ## Orçamento após o incidente MM07
 Não confundir estimativa com teto remoto. Lotes encerrados e categorias sem autorização explícita não pagam. Custo desconhecido exige calibração única, reserva explícita no ledger e aceite de Yan para a exposição máxima; a API pode cobrar acima da estimativa. Incidente de cobrança ou job sem terminal interrompe novas chamadas até reconciliação. Nunca apagar lock/pendência para prosseguir. Aumentar orçamento não reduz o rigor artístico.
+
+
+## Arquitetura (MM08-B, adendo do Jarbas) | aprendizados comprovados
+- A `casa_d` é a referência interna: **fachada longitudinal frontal** (cumeeira/beiral horizontais, telhado como faixa de telhas, toras, contorno escuro único, sombreado detalhado). Ficha e receita em `Obsidian/FICHAS_FAMILIAS_VISUAIS.md`; método em `METODO_GERACAO_PIXELLAB.md` §MM08-B.
+- **Não repetir (comprovadamente inadequado):** `view:"low top-down"` em construção; prompts de "proporção quadrada", "telhado alto/íngreme" ou "empena frontal" (viés de canto/isométrico); `init_image` com força 120+ (devolve o gabarito plano) ou 60 (perde o layout); gabarito sem detalhe; escalar/reamostrar para acertar o tamanho; `pixen` para a rota com paleta; pedir "tiny" para a abertura das aves (quebra a porta).
+- **Usar:** `view=side` + `direction=south`, vocabulário da casa, canvas largo, gabarito autoral por escala (`tools/guia_galinheiro_v2.py <escala>`) com porta/abertura decididas antes, init ≈ 90, acabamento da casa, **medir a largura relativa à casa antes de integrar**, `arquitetura_tests.gd` (porta desenhada × gatilho × pegada por pixels × sombra × terreiro).
+- Reprovação do Jarbas é **artística**; só o Yan aprova. Candidato nunca vira aprovado por CI verde.
