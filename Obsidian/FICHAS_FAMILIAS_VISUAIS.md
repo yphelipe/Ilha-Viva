@@ -26,3 +26,7 @@ Decisão do Yan (09/12/2026): a `casa_d` é a **melhor referência arquitetônic
 
 ## 3. Regra para as próximas construções (celeiro, depósito, casa melhorada)
 Mesma ficha, mesmo gabarito por escala, mesma bateria de testes; **uma amostra por construção** (nenhum lote antes de a primeira vencer a comparação com a casa e com a referência local) e **nunca repetir** os métodos já reprovados abaixo.
+
+
+## Adendo MM08-C | Régua técnica da interface (candidato)
+Slots de inventário e HUD 32×32, passo 34, área útil até 28×28 com margem de 2 px; catálogo compacto 21×21 com fallback textual. Nenhum PNG alterado. A carpa é amostra de encaixe 1:1; a família completa permanece inferior até comparação visual e aceite do Yan. Validação por CI/cena e celular pendentes.

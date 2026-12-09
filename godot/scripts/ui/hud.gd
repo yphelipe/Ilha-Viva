@@ -75,7 +75,7 @@ func _painel(p: Vector2, sz: Vector2) -> Control:
 	raiz.add_child(np)
 	return np
 
-const SLOT: int = 24
+const SLOT: int = Estilo.SLOT_ITEM
 func _rect_slot(i: int, vp: Vector2) -> Rect2:
 	var n: int = Defs.TOOLS.size()
 	var total: float = n * (SLOT + 2) - 2

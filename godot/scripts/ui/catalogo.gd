@@ -44,7 +44,7 @@ func _monta(msg: String) -> void:
 	var y: float = 26.0
 	for e in entradas:
 		var id: String = String(e.id)
-		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y - 1), Vector2(21, 21), "tile_" + id, func() -> void: pass)
+		var tile: Button = Estilo.slot(painel, fonte, Vector2(12, y - 1), Vector2(Estilo.SLOT_COMPACTO, Estilo.SLOT_COMPACTO), "tile_" + id, func() -> void: pass)
 		tile.disabled = true
 		tile.mostrar(_dados_tile(e))
 		var b: Button = Estilo.botao(painel, fonte, Vector2(36, y), Vector2(LARG - 48, 19), String(e.rotulo), func() -> void: _comprar(id))
@@ -76,9 +76,11 @@ func _pag(d: int) -> void:
 func _dados_tile(e: Dictionary) -> Dictionary:
 	var id: String = String(e.id)
 	if Defs.ITENS.has(id):
-		return ItensUi.dados_slot(id, -1)
+		return ItensUi.dados_slot(id, -1, false, Estilo.SLOT_COMPACTO)
 	if e.has("melhoria") and Art.existe("ui/icone_" + String(e.melhoria)):
-		return {"icone": Art.tex("ui/icone_" + String(e.melhoria))}
+		var ic: Texture2D = Art.tex("ui/icone_" + String(e.melhoria))
+		if Estilo.cabe_icone(ic, Vector2(Estilo.SLOT_COMPACTO, Estilo.SLOT_COMPACTO)):
+			return {"icone": ic}
 	return {"sigla": String(SIGLAS_EXTRA.get(id, id.substr(0, 3))), "cor": ItensUi.CORES_TIPO["insumo"] if id.begins_with("mel_") or id == "ampliacao" else ItensUi.CORES_TIPO["animal"]}
 
 func _comprar(id: String) -> void:

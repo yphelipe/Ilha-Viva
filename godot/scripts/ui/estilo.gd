@@ -3,6 +3,18 @@ extends RefCounted
 const Art = preload("res://scripts/art.gd")
 static var som_clique: Callable = Callable()
 
+# Régua de UI (pixels lógicos, sem redimensionar os PNGs).
+const SLOT_ITEM: int = 32
+const PASSO_SLOT: int = SLOT_ITEM + 2
+const SLOT_COMPACTO: int = 21
+const MARGEM_ICONE: int = 2
+
+static func cabe_icone(ic: Texture2D, tam: Vector2) -> bool:
+	return ic != null and ic.get_width() <= tam.x - MARGEM_ICONE * 2 and ic.get_height() <= tam.y - MARGEM_ICONE * 2
+
+static func pos_icone(ic: Texture2D, r: Rect2) -> Vector2:
+	return r.position + ((r.size - ic.get_size()) * 0.5).floor()
+
 static func painel(pai: Node, pos: Vector2, tam: Vector2) -> NinePatchRect:
 	var np: NinePatchRect = NinePatchRect.new()
 	np.texture = Art.tex("ui/painel")
@@ -90,8 +102,8 @@ static func desenha_slot(ci: CanvasItem, fonte: Font, r: Rect2, p: Dictionary) -
 	if cor.a > 0.0:
 		ci.draw_rect(Rect2(r.position + Vector2(4, 4), r.size - Vector2(8, 8)), cor)
 	var ic: Texture2D = p.get("icone", null)
-	if ic != null:
-		ci.draw_texture(ic, r.position + ((r.size - ic.get_size()) * 0.5).round())
+	if cabe_icone(ic, r.size):
+		ci.draw_texture(ic, pos_icone(ic, r))
 	var sg: String = String(p.get("sigla", ""))
 	if sg != "" and fonte != null:
 		var y: float = r.position.y + r.size.y * 0.5 + 3.0

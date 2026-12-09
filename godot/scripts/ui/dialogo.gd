@@ -13,7 +13,8 @@ var caixa: NinePatchRect
 var texto: Label
 var nome: Label
 var opcoes: Control
-const LARG: float = 360.0
+const LARG: float = 366.0
+const COLS_ITENS: int = 10
 const RETRATO_X: float = 66.0                # espaco reservado ao retrato (quando o morador tem arte de retrato)
 const ALT: float = 92.0
 
@@ -114,7 +115,7 @@ func _menu_concurso() -> void:
 		for k in ItensUi.ids_ordenados(sim.inv):
 			if String(Defs.ITENS[k].tipo) in c.tipos and int(sim.inv[k]) > 0:
 				var item: String = k
-				var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % 12) * 26, (n / 12) * 26), Vector2(24, 24), "concurso_" + k, func() -> void: _inscrever(item))
+				var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % COLS_ITENS) * Estilo.PASSO_SLOT, (n / COLS_ITENS) * Estilo.PASSO_SLOT), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "concurso_" + k, func() -> void: _inscrever(item))
 				sl.mostrar(ItensUi.dados_slot(k, int(sim.inv[k])))
 				sl.tooltip_text = String(Defs.ITENS[k].nome)
 				n += 1
@@ -127,8 +128,7 @@ func _menu_concurso() -> void:
 	else:
 		texto.text = "%s. Toque no que quer inscrever. Prêmios: %d / %d / %d." % [c.rotulo, int(c.premios[0]), int(c.premios[1]), int(c.premios[2])]
 	_digita()
-	_altura(ALT + (26.0 if n > 12 else 0.0) + (0.0 if n > 0 else -20.0), 40.0)
-	Estilo.botao(opcoes, fonte, Vector2(0, (26 * (2 if n > 12 else 1) + 2) if n > 0 else 0), Vector2(46, 16), "Voltar", _menu_principal, false).name = "voltar"
+	_fecha_grade_itens(n)
 
 func _inscrever(item: String) -> void:
 	var r: Dictionary = sim.concurso_inscrever(item)
@@ -157,7 +157,7 @@ func _pedido() -> void:
 	texto.text = "Teo: Preciso de %d %s até o dia %d. Pago %d de ouro. (você tem %d)" % [int(p.qtd), nome_item, int(p.prazo), sim.recompensa_pedido(p), int(sim.inv.get(String(p.item), 0))]
 	_digita()
 
-## Presentes: grade de slots (12 por linha) com os itens da mochila que servem de presente; tocar entrega. O nome vem na dica (mouse) e na fala depois de dar.
+## Presentes: grade de slots (10 por linha) com os itens da mochila que servem de presente; tocar entrega. O nome vem na dica (mouse) e na fala depois de dar.
 func _menu_presentes() -> void:
 	_limpa()
 	var n: int = 0
@@ -165,7 +165,7 @@ func _menu_presentes() -> void:
 		if String(Defs.ITENS[k].tipo) in ["semente", "racao"]:
 			continue
 		var item: String = k
-		var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % 12) * 26, (n / 12) * 26), Vector2(24, 24), "dar_" + k, func() -> void: _dar(item))
+		var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % COLS_ITENS) * Estilo.PASSO_SLOT, (n / COLS_ITENS) * Estilo.PASSO_SLOT), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "dar_" + k, func() -> void: _dar(item))
 		sl.mostrar(ItensUi.dados_slot(k, int(sim.inv[k])))
 		sl.tooltip_text = String(Defs.ITENS[k].nome)
 		n += 1
@@ -173,9 +173,14 @@ func _menu_presentes() -> void:
 			break
 	texto.text = "Toque num item para presentear." if n > 0 else "Você não tem nada para dar."
 	_digita()
-	var linhas: int = 2 if n > 12 else 1
-	_altura(ALT + 26.0 * (linhas - 1) + (0.0 if n > 0 else -20.0), 40.0)
-	Estilo.botao(opcoes, fonte, Vector2(0, 26 * linhas + 2 if n > 0 else 0), Vector2(46, 16), "Voltar", _menu_principal, false).name = "voltar"
+	_fecha_grade_itens(n)
+
+## Espaço calculado pelo número de linhas; não encobre o texto nem a borda inferior.
+func _fecha_grade_itens(n: int) -> void:
+	var linhas: int = ceili(float(n) / COLS_ITENS)
+	var fim: float = linhas * Estilo.PASSO_SLOT
+	_altura(maxf(ALT, 58.0 + fim + 26.0), 58.0)
+	Estilo.botao(opcoes, fonte, Vector2(0, fim + 2.0), Vector2(46, 16), "Voltar", _menu_principal, false).name = "voltar"
 
 func _dar(item: String) -> void:
 	var r: Dictionary = sim.presentear(id, item)

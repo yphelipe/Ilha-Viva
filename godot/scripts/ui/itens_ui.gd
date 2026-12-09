@@ -4,6 +4,7 @@ extends RefCounted
 ## o espaco do slot mostra a SIGLA do item sobre a cor da categoria. Isto e tipografia da interface, nao arte provisoria disfarcada: o PNG so entra quando existir e passar no gate.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
+const Estilo = preload("res://scripts/ui/estilo.gd")
 const ORDEM_TIPO: Array[String] = ["semente", "racao", "insumo", "cultura", "animal", "coleta", "peixe", "prato"]
 const NOMES_TIPO := {"semente": "Semente", "racao": "Ração", "insumo": "Insumo", "cultura": "Cultura", "animal": "Produto animal", "coleta": "Coleta", "peixe": "Peixe", "prato": "Prato"}
 const CORES_TIPO := {"semente": Color(0.40, 0.58, 0.28), "racao": Color(0.62, 0.50, 0.30), "insumo": Color(0.48, 0.42, 0.36), "cultura": Color(0.78, 0.48, 0.22),
@@ -41,10 +42,10 @@ static func icone(id: String) -> Texture2D:
 	return null
 
 ## Dados para Estilo.desenha_slot a partir de um item e quantidade.
-static func dados_slot(id: String, qtd: int, sel: bool = false) -> Dictionary:
+static func dados_slot(id: String, qtd: int, sel: bool = false, tam: int = Estilo.SLOT_ITEM) -> Dictionary:
 	var ic: Texture2D = icone(id)
-	if ic != null and (ic.get_width() > 20 or ic.get_height() > 20):
-		ic = null                                  # nunca reduzir pixel art por razao nao inteira: o icone grande aparece so no painel de informacao
+	if not Estilo.cabe_icone(ic, Vector2(tam, tam)):
+		ic = null                                  # fallback tipografico; nunca comprimir, cortar ou deformar o PNG
 	return {"id": id, "qtd": qtd, "sel": sel, "icone": ic, "sigla": "" if ic != null else sigla(id), "cor": cor(id) if ic == null else Color(0, 0, 0, 0)}
 
 static func descricao(id: String) -> String:

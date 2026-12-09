@@ -21,8 +21,8 @@ var sel_item: String = ""
 var corpo: Control
 var status: Label
 const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
-const LARG: float = 350.0
-const ALT: float = 236.0
+const LARG: float = 440.0
+const ALT: float = 260.0
 const NOMES_PERICIA := {"agricultura": "Agricultura", "pesca": "Pesca", "coleta": "Coleta", "culinaria": "Culinária"}
 const NOMES_TIER := {"desconhecido": "Desconhecido", "conhecido": "Conhecido", "amigo": "Amigo", "proximo": "Próximo"}
 
@@ -70,10 +70,12 @@ func _mochila() -> void:
 	# --- barra de ferramentas integrada: tocar equipa (igual ao HUD)
 	for i in range(Defs.TOOLS.size()):
 		var idx: int = i
-		var t: Button = Estilo.slot(corpo, fonte, Vector2(i * 26, 0), Vector2(24, 24), "ferr_" + Defs.TOOLS[i], func() -> void: _equipar(idx))
+		var t: Button = Estilo.slot(corpo, fonte, Vector2(i * Estilo.PASSO_SLOT, 0), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "ferr_" + Defs.TOOLS[i], func() -> void: _equipar(idx))
 		t.mostrar(_dados_ferramenta(i))
-	Estilo.rotulo(corpo, fonte, Vector2(112, 0), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
-	Estilo.rotulo(corpo, fonte, Vector2(112, 12), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
+	var identidade: Label = Estilo.rotulo(corpo, fonte, Vector2(144, 0), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
+	identidade.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	identidade.size.x = corpo.size.x - 144.0
+	Estilo.rotulo(corpo, fonte, Vector2(144, 15), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
 	# --- grade de itens
 	var itens: Array = ItensUi.ids_ordenados(sim.inv)
 	var paginas: int = maxi(1, ceili(float(itens.size()) / MOCHILA_CAP))
@@ -82,21 +84,22 @@ func _mochila() -> void:
 		sel_item = String(itens[mochila_pagina * MOCHILA_CAP]) if not itens.is_empty() else ""
 	for n in range(MOCHILA_CAP):
 		var gi: int = mochila_pagina * MOCHILA_CAP + n
-		var pos: Vector2 = Vector2((n % MOCHILA_COLS) * 26, 30 + (n / MOCHILA_COLS) * 26)
+		var pos: Vector2 = Vector2((n % MOCHILA_COLS) * Estilo.PASSO_SLOT, 38 + (n / MOCHILA_COLS) * Estilo.PASSO_SLOT)
 		if gi < itens.size():
 			var id: String = String(itens[gi])
-			var sl: Button = Estilo.slot(corpo, fonte, pos, Vector2(24, 24), "slot_" + id, func() -> void: _selecionar(id))
+			var sl: Button = Estilo.slot(corpo, fonte, pos, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "slot_" + id, func() -> void: _selecionar(id))
 			sl.mostrar(ItensUi.dados_slot(id, int(sim.inv[id]), id == sel_item))
 			sl.tooltip_text = String(Defs.ITENS[id].nome)
 		else:
-			var vz: Button = Estilo.slot(corpo, fonte, pos, Vector2(24, 24), "vazio_%d" % n, func() -> void: pass)
+			var vz: Button = Estilo.slot(corpo, fonte, pos, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "vazio_%d" % n, func() -> void: pass)
 			vz.mostrar({"vazio": true})
 			vz.disabled = true
 	if paginas > 1:
-		var prev: Button = Estilo.botao(corpo, fonte, Vector2(230, 0), Vector2(46, 16), "Anterior", func() -> void: _mudar_mochila(-1), false)
+		identidade.size.x = 166.0
+		var prev: Button = Estilo.botao(corpo, fonte, Vector2(318, 0), Vector2(46, 16), "Anterior", func() -> void: _mudar_mochila(-1), false)
 		prev.name = "mochila_anterior"
 		prev.disabled = mochila_pagina == 0
-		var next: Button = Estilo.botao(corpo, fonte, Vector2(278, 0), Vector2(46, 16), "Próxima", func() -> void: _mudar_mochila(1), false)
+		var next: Button = Estilo.botao(corpo, fonte, Vector2(368, 0), Vector2(46, 16), "Próxima", func() -> void: _mudar_mochila(1), false)
 		next.name = "mochila_seguinte"
 		next.disabled = mochila_pagina + 1 >= paginas
 	_info_item()
@@ -118,13 +121,13 @@ func _selecionar(id: String) -> void:
 
 ## Painel de informacao: icone/sigla grande, nome, categoria, valores e o botao de comer do item SELECIONADO.
 func _info_item() -> void:
-	var y0: float = 112.0
+	var y0: float = 142.0
 	var caixa: NinePatchRect = NinePatchRect.new()
 	caixa.texture = Art.tex("ui/painel")
 	for lado in ["left", "right", "top", "bottom"]:
 		caixa.set("patch_margin_" + lado, 11)
 	caixa.position = Vector2(0, y0)
-	caixa.size = Vector2(corpo.size.x, 66)
+	caixa.size = Vector2(corpo.size.x, 60)
 	caixa.modulate = Color(0.8, 0.72, 0.62)
 	caixa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -153,7 +156,7 @@ func _info_item() -> void:
 	d.max_lines_visible = 3
 	if e > 0:
 		var item: String = sel_item
-		var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 74, y0 + 40), Vector2(66, 20), "Comer +%d" % e, func() -> void: _comer(item), false)
+		var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 74, y0 + 34), Vector2(66, 20), "Comer +%d" % e, func() -> void: _comer(item), false)
 		b.disabled = sim.energy >= sim.energia_max()
 		b.name = "comer_" + item
 

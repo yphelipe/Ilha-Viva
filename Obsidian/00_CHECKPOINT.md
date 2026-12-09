@@ -154,3 +154,9 @@ Geração de arte (aceite do lote A, teto 150) e proposta de lote B (≈ 55 cré
 
 ## Próxima ação
 1. Conferir CI/APK do commit atual. 2. Sem arte: eventos de amizade do Teo (diálogos contextuais), criação de personagem com variação provisória (recolor), sumidouros de longo prazo que não dependam de arte, polimento de UI/inventário. 3. Com aceite do Yan: lote B conforme `PLANO_LOTE_B_PIXELLAB.md` (P1: ícones, Teo, duelo de pesca).
+
+
+## MM08-C | Retomada Jarbas (branch isolada; Claude atingiu limite)
+Base `70f7322`. - Grade principal de mochila, despensa, presentes/concursos e HUD usa slot 32×32 com passo 34 e área útil 28×28; 12×3 na mochila, 12×2 por seção da despensa, 10 colunas no diálogo. O painel da mochila passa a 440×260 dentro do viewport lógico 480×270. Catálogo conserva slot compacto 21×21 e 8 entradas por página, com fallback tipográfico explícito. PNGs permanecem originais, sem redimensionamento e sem arte nova; carpa 28×16 cabe, amostras até 28×28 cabem apenas se forem liberadas pelo gate de arte. Ícones maiores ou ausentes não são comprimidos: exibem sigla. Sem alteração de tiles, câmera, simulação ou save.
+- Novos checks cobrem encaixe 1:1, margem de 2 px, rejeição de 29×29, fallback compacto, grade completa do diálogo e alvos da mochila. Execução Godot/CI e captura no S23 ainda pendentes no momento do commit. Não equivale a aprovação visual; comparação de acabamento da interface com Stardew e leitura no aparelho ainda exigidas. Nenhum crédito PixelLab gasto.
+Saldo anterior registrado: 1208,4; lote D 23/60; não consultado novamente, sem chamadas pagas nesta etapa. CI da branch `novo-rpg/mm08c-interface-nativa` deve comprovar o código antes de integrar. Não aprovar Teo, G8, paleta, ícones nem mudar as autorizações.

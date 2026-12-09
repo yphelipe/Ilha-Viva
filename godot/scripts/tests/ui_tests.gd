@@ -99,6 +99,7 @@ func _menu() -> void:
 	check(sn != null and st != null and ss != null and sn.dados.qtd == 2 and st.dados.qtd == 1 and ss.dados.qtd == 3, "mochila: grade com um slot por item e a quantidade")
 	var ocupados: int = m.corpo.find_children("slot_*", "Button", true, false).size()
 	var vazios: int = m.corpo.find_children("vazio_*", "Button", true, false).size()
+	check(sn.size == Vector2(32, 32), "mochila: slot 32 px com alvo de toque ampliado")
 	check(ocupados == 4 and ocupados + vazios == 36, "grade 12x3: 36 slots, 4 ocupados (3 + racao inicial), o resto vazio (%d+%d)" % [ocupados, vazios])
 	check(m.sel_item == "semente_nabo" and _textos(m).contains("Semente de nabo  x3") and _textos(m).contains("Plante em solo arado"), "painel de informacao mostra o item selecionado")
 	_clica(_achar(m, "ferr_regador"))
@@ -444,7 +445,17 @@ func _itens_e_slots() -> void:
 	var inv: Dictionary = {"prato_x": 1, "sopa_tomate": 1, "nabo": 2, "semente_nabo": 3, "carpa": 1, "ovo": 0}
 	check(ItensUi.ids_ordenados(inv) == ["semente_nabo", "nabo", "carpa", "sopa_tomate"], "ordem da grade: categoria e depois a ordem do catalogo; itens zerados/desconhecidos fora")
 	var d: Dictionary = ItensUi.dados_slot("carpa", 3)
-	check(d.icone == null and d.sigla == "Crp", "icone maior que o slot (carpa 28x16) nao e reduzido para o slot 24 (pixel art so em escala inteira): vira sigla")
+	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
+	var compacto: Dictionary = ItensUi.dados_slot("carpa", 3, false, Estilo.SLOT_COMPACTO)
+	check(compacto.icone == null and compacto.sigla == "Crp", "catalogo compacto conserva fallback sem reamostrar")
+	var r: Rect2 = Rect2(10, 12, Estilo.SLOT_ITEM, Estilo.SLOT_ITEM)
+	var ic: Texture2D = ItensUi.icone("carpa")
+	if ic != null:
+		var ir: Rect2 = Rect2(Estilo.pos_icone(ic, r), ic.get_size())
+		check(r.grow(-2).encloses(ir), "icone original centralizado sem invadir a moldura")
+	var img: Image = Image.create(29, 29, false, Image.FORMAT_RGBA8)
+	var grande: Texture2D = ImageTexture.create_from_image(img)
+	check(not Estilo.cabe_icone(grande, r.size), "icone acima da area util 28x28 rejeitado")
 	check(ItensUi.icone("carpa") != null and ItensUi.icone("carpa").get_width() > 20, "icone grande real aparece no painel de informacao")
 	# HUD: slots integrados desenham os mesmos dados da mochila
 	var sim = FarmSim.new()
@@ -489,9 +500,10 @@ func _itens_e_slots() -> void:
 	dlg._menu_presentes()
 	await process_frame
 	var slots: Array = dlg.opcoes.find_children("dar_*", "Button", true, false)
+	_layout_ok(dlg, dlg.caixa, "dialogo/presentes_completos")
 	check(slots.size() >= 13 and dlg.caixa.size.y > altura0, "presentes: grade com todos os itens presenteaveis (%d) e caixa cresce para cima" % slots.size())
 	var bottom: float = dlg.caixa.position.y + dlg.caixa.size.y
-	check(bottom <= 270.0 or dlg.caixa.get_viewport() != null, "caixa de presentes ancorada embaixo")
+	check(bottom <= dlg.get_viewport().get_visible_rect().size.y and dlg.caixa.position.y >= 0.0, "caixa de presentes cabe inteira no viewport")
 	dlg._menu_principal()
 	check(is_equal_approx(dlg.caixa.size.y, altura0), "voltar restaura a altura da caixa")
 	dlg.queue_free()
