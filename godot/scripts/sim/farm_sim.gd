@@ -29,6 +29,7 @@ var ovos_prontos: int = 0
 var galinhas: int = 2
 var aves: Array = Aves.ajustar([], 2)
 var bando: RefCounted
+var rebanho: RefCounted                    # MM14-C: fauna ambiente (zebus da campina leste); nao entra no save
 var loc: String = "fazenda"               # fazenda | casa
 var pos: Vector2 = Vector2.ZERO          # px do PÉ do jogador (centro da base), no espaço da localização atual
 var facing: String = "baixo"
@@ -72,6 +73,7 @@ func estado_reservatorio() -> String:
 	return "cheio" if int(irrigacao.agua) > 0 else "vazio"
 
 func _reconstruir_bando() -> void:
+	rebanho = preload("res://scripts/sim/rebanho.gd").new(lay)
 	bando = Bando.new(lay)
 	bando.sync(galinhas)
 
@@ -250,6 +252,8 @@ func tick_mundo(dt: float) -> void:
 	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
 	bando.sync(galinhas)
 	bando.tick(dt, minute, clima)
+	if rebanho != null:
+		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0))
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:

@@ -572,6 +572,18 @@
     42
    ],
    "exemplo": "coqueiro ~2,1x PROT"
+  },
+  "bovino_zebu": {
+   "h": [
+    23,
+    30
+   ],
+   "w": [
+    16,
+    34
+   ],
+   "variacao_h": 6,
+   "exemplo": "zebu adulto ~1,3 m na cernelha / hump; ~0,9x a protagonista em altura util (animal grande de fazenda)"
   }
  },
  "ativos": {
@@ -699,6 +711,7 @@
  },
  "personagens": {
   "fazendeira_b": "protagonista",
-  "teo": "morador_adulto"
+  "teo": "morador_adulto",
+  "zebu_f1": "bovino_zebu"
  }
 }

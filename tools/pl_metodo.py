@@ -248,6 +248,8 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
             continue
         erros += _checar_origem(ptr, obj, org)
     for ptr, org in origens.items():          # origem declarada de imagem que nao esta no corpo: tambem barrada se for Stardew/reprovada
+        if familia == "animal" and ptr == "/target_palette":
+            continue                          # MM14: a paleta do animal sai das rotacoes do PROPRIO animal; validada na regra 6 (nada de arte humana/terceiros)
         if ptr not in no_corpo:
             for arq in ([org] if isinstance(org, (str, Path)) else org):
                 ok, motivo = origem_status(ptr, arq)
@@ -255,7 +257,24 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
                     erros.append(f"imagem {ptr}: {motivo}")
     # 6) cores da paleta forcada: so cores dos ativos aprovados
     tp = corpo.get("target_palette") or {}
-    if tp.get("colors"):
+    if tp.get("colors") and familia == "animal":
+        # MM14 (fauna): a paleta forcada de um animal e a do PROPRIO animal (rotacoes da base ja gerada, declaradas em origens['/target_palette']); nunca de arte humana/terceiros
+        fontes_an = (origens or {}).get("/target_palette")
+        if not fontes_an:
+            erros.append("animal: target_palette exige origem declarada (rotacoes da propria base em origens['/target_palette'])")
+        else:
+            import io as _io
+            cores_an = set()
+            for arq in ([fontes_an] if isinstance(fontes_an, (str, Path)) else list(fontes_an)):
+                if not str(arq).replace("\\", "/").startswith(("art_candidatos/fauna", "godot/art/animals/", "godot/art/characters/")) or "stardew" in str(arq).lower():
+                    erros.append(f"target_palette: '{arq}' nao e rotacao do proprio animal (art_candidatos/fauna*, godot/art/animals, godot/art/characters)")
+                    continue
+                aa = np.array(Image.open(ROOT / arq).convert("RGBA"))
+                cores_an |= {"#%02x%02x%02x" % tuple(int(v) for v in c) for c in aa[aa[..., 3] > 25][:, :3]}
+            estr = [c for c in tp["colors"] if c.lower() not in cores_an]
+            if estr:
+                erros.append(f"animal: target_palette tem {len(estr)} cor(es) que nao vem das rotacoes da propria base (ex.: {estr[0]})")
+    elif tp.get("colors"):
         permitidas = cores_aprovadas()
         estranhas = [c for c in tp["colors"] if c.lower() not in permitidas]
         if estranhas:

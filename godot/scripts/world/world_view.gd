@@ -214,6 +214,7 @@ func iniciar(s: Object) -> void:
 	clima_view = ClimaView.new()
 	add_child(clima_view)
 	_inicia_galinhas()
+	_inicia_rebanho()
 	camera = Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_top = 0
@@ -674,6 +675,7 @@ func atualizar(dt: float) -> void:
 		jogador.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
 	jogador.position = sim.pos.round()
 	_atualiza_galinhas(dt)
+	_atualiza_rebanho()
 	_atualiza_moradores(dt)
 	_atualiza_composteira()
 	_atualiza_reservatorio()
@@ -864,6 +866,38 @@ func _atualiza_galinhas(dt: float) -> void:
 				dy = 1 if fmod(_hen_t + float(i) * 1.7, 3.1) < 0.26 else 0
 		var tx_g: Texture2D = g.sp.texture
 		g.sp.position = Vector2(-tx_g.get_width() * 0.5, 2 - tx_g.get_height() + dy).round()
+
+## MM14-C | Zebus da campina: quadros PixelLab reais (repouso + caminhada de 8 quadros por direcao), 48x48 com o pe na linha 44. Quadro da caminhada = distancia percorrida / CICLO_PX.
+var _zebus: Array = []
+func _inicia_rebanho() -> void:
+	if sim.rebanho == null:
+		return
+	for a in sim.rebanho.animais:
+		var no: Node2D = Node2D.new()
+		no.y_sort_enabled = false
+		var sp: Sprite2D = Sprite2D.new()
+		sp.centered = false
+		sp.position = Vector2(-24, -44)
+		no.add_child(Sombra.new(12.0, 3.5, 0.22))
+		no.add_child(sp)
+		mundo.add_child(no)
+		_zebus.append({"no": no, "sp": sp})
+
+func _atualiza_rebanho() -> void:
+	if sim.rebanho == null:
+		return
+	for i in range(_zebus.size()):
+		var a: Dictionary = sim.rebanho.animais[i]
+		var z: Dictionary = _zebus[i]
+		z.no.visible = sim.loc == "fazenda"
+		if not z.no.visible:
+			continue
+		var q: int = sim.rebanho.quadro(a)
+		var nome: String = "animals/zebu_f1/Idle_rotations_%s" % String(a.facing) if q < 0 else "animals/zebu_f1/anim_walk/%s_%02d" % [String(a.facing), q]
+		var tx: Texture2D = Art.tex(nome)
+		if tx != null:
+			z.sp.texture = tx
+		z.no.position = Vector2(a.pos).round()
 
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
 func _atualiza_moradores(dt: float) -> void:

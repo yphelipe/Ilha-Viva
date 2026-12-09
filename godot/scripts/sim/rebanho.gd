@@ -1,0 +1,153 @@
+extends RefCounted
+## MM14-C | Fauna ambiente da campina leste: dois zebus (animal de fazenda malgaxe) pastando, andando e se afastando com calma de quem chega perto.
+## Sem combate, sem dano, sem captura: o jogador nunca e obstaculo nem ameaca. Estado ambiente (nao entra no save: nasce deterministico a cada carga).
+## Locomocao ligada a DISTANCIA percorrida (1 ciclo de 8 quadros a cada CICLO_PX), entao os pes nao deslizam. Parado = quadro de repouso (arte PixelLab), nunca estatico deslocado.
+const Defs = preload("res://scripts/sim/defs.gd")
+const T: int = Defs.TILE
+const REGIAO := Rect2i(60, 21, 19, 3)           # campina sul da estrada de servico (x 60..78, y 21..23): sem arvores na frente
+const VEL_ANDAR: float = 14.0
+const VEL_AFASTAR: float = 24.0
+const CICLO_PX: float = 16.0                    # px por ciclo de 8 quadros de caminhada
+const DIST_OLHAR: float = 56.0
+const DIST_AFASTAR: float = 28.0
+const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
+var lay: Object
+var cells: Dictionary = {}
+var animais: Array[Dictionary] = []
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+func _init(layout: Object, n: int = 2) -> void:
+	lay = layout
+	_rng.seed = 424242
+	var cand: Dictionary = {}
+	for y in range(REGIAO.position.y, REGIAO.end.y):
+		for x in range(REGIAO.position.x, REGIAO.end.x):
+			var c := Vector2i(x, y)
+			if _livre_celula(c):
+				cand[c] = true
+	# maior componente conexa, ordem estavel
+	var melhor: Array[Vector2i] = []
+	var vistos: Dictionary = {}
+	for c in cand:
+		if vistos.has(c):
+			continue
+		var fila: Array[Vector2i] = [c]
+		vistos[c] = true
+		var i: int = 0
+		while i < fila.size():
+			var a: Vector2i = fila[i]
+			i += 1
+			for d in DIRS:
+				var nb: Vector2i = a + d
+				if cand.has(nb) and not vistos.has(nb):
+					vistos[nb] = true
+					fila.append(nb)
+		if fila.size() > melhor.size():
+			melhor = fila
+	for c in melhor:
+		cells[c] = true
+	var lista: Array = cells.keys()
+	lista.sort_custom(func(a, b): return a.y < b.y or (a.y == b.y and a.x < b.x))
+	var livres: Array = []
+	for c in lista:
+		if pe_livre(Vector2(c * T) + Vector2(8, 8)):
+			livres.append(c)
+	for k in range(n):
+		var c0: Vector2i = livres[(livres.size() * (2 * k + 1)) / (2 * n)] if not livres.is_empty() else Vector2i.ZERO
+		var pe := Vector2(c0 * T) + Vector2(8, 8)
+		animais.append({"id": "zebu%d" % k, "pos": pe, "facing": "south" if k % 2 == 0 else "east", "estado": "pastar", "t": 3.0 + 2.0 * k, "alvo": pe, "dist": 0.0})
+
+func _livre_celula(c: Vector2i) -> bool:
+	return lay.terreno(c) == "g" and not lay.bloqueada(c)
+
+## O corpo ocupa ~2 celulas de largura: o pe so e livre se as 4 quinas (+-12 px, +-3 px) estao na campina e fora de obstaculos.
+func pe_livre(p: Vector2) -> bool:
+	for dx in [-12.0, 12.0]:
+		for dy in [-3.0, 3.0]:
+			var c := Vector2i(floori((p.x + dx) / T), floori((p.y + dy) / T))
+			if not cells.has(c):
+				return false
+	return true
+
+static func direcao_de(v: Vector2, atual: String) -> String:
+	if v.length() < 0.001:
+		return atual
+	if absf(v.x) > absf(v.y):
+		return "east" if v.x > 0.0 else "west"
+	return "south" if v.y > 0.0 else "north"
+
+func _novo_alvo(a: Dictionary) -> void:
+	for tentativa in range(12):
+		var c0: Vector2i = cells.keys()[_rng.randi() % cells.size()]
+		var alvo := Vector2(c0 * T) + Vector2(8, 8)
+		if pe_livre(alvo) and alvo.distance_to(a.pos) > 20.0 and _caminho_livre(a.pos, alvo):
+			a.alvo = alvo
+			a.estado = "andar"
+			return
+	a.estado = "pastar"
+	a.t = 3.0
+
+func _caminho_livre(de: Vector2, ate: Vector2) -> bool:
+	var n: int = int(de.distance_to(ate) / 4.0) + 1
+	for i in range(n + 1):
+		if not pe_livre(de.lerp(ate, float(i) / float(n))):
+			return false
+	return true
+
+## Avanca o rebanho. `jogador` e o pe do jogador na fazenda (ou Vector2(-9999, -9999) se estiver em outro local); `minuto` = hora do dia (0..1439).
+func tick(dt: float, minuto: float, jogador: Vector2) -> void:
+	var noite: bool = minuto >= 1230.0 or minuto < 330.0
+	for a in animais:
+		var d: float = a.pos.distance_to(jogador)
+		if noite:
+			a.estado = "pastar"                      # dorme em pe, parado (quadro de repouso)
+			a.t = 1.0
+			continue
+		if d < DIST_AFASTAR:
+			a.estado = "afastar"
+		elif d < DIST_OLHAR and a.estado != "afastar":
+			a.estado = "olhar"
+		elif a.estado in ["olhar", "afastar"]:
+			a.estado = "pastar"
+			a.t = 2.0 + _rng.randf() * 3.0
+		match String(a.estado):
+			"pastar":
+				a.t -= dt
+				if a.t <= 0.0:
+					_novo_alvo(a)
+			"olhar":
+				a.facing = direcao_de(jogador - a.pos, a.facing)
+			"afastar":
+				var fuga: Vector2 = (a.pos - jogador).normalized()
+				_mover(a, fuga, VEL_AFASTAR * dt, true)
+			"andar":
+				var v: Vector2 = a.alvo - a.pos
+				if v.length() <= VEL_ANDAR * dt:
+					a.pos = a.alvo
+					a.estado = "pastar"
+					a.t = 4.0 + _rng.randf() * 5.0
+				else:
+					_mover(a, v.normalized(), VEL_ANDAR * dt, false)
+
+func _mover(a: Dictionary, dir: Vector2, passo: float, fugindo: bool) -> void:
+	var tent: Array = [dir, Vector2(dir.x, 0.0).normalized(), Vector2(0.0, dir.y).normalized()]
+	for v in tent:
+		if v == Vector2.ZERO or is_nan(v.x):
+			continue
+		var novo: Vector2 = a.pos + v * passo
+		if pe_livre(novo):
+			a.pos = novo
+			a.facing = direcao_de(v, a.facing)
+			a.dist += passo
+			return
+	if not fugindo:
+		_novo_alvo(a)         # trancado: escolhe outro destino
+	else:
+		a.estado = "pastar"    # encurralado contra a cerca: fica parado (ninguem e perseguido)
+		a.t = 1.0
+
+## Quadro 0..7 da caminhada em funcao da distancia percorrida (pes sem deslizar) ou -1 se parado (usa o quadro de repouso).
+func quadro(a: Dictionary) -> int:
+	if a.estado in ["andar", "afastar"]:
+		return int(float(a.dist) / (CICLO_PX / 8.0)) % 8
+	return -1

@@ -55,8 +55,9 @@ for raiz in ("characters", "animals"):
                 grupos.setdefault(f.parent.name + "/" + f.stem.split("_")[0], []).append(folga)
         if loco:
             medianas[d.name] = sorted(loco)[len(loco) // 2]
-            if max(loco) - min(loco) > QR["variacao_altura_locomocao_max"]:
-                erros.append(f"{raiz}/{d.name}: altura util varia {min(loco)}-{max(loco)} entre quadros parado/caminhada (max {QR['variacao_altura_locomocao_max']})")
+            lim_var = c.get("variacao_h", QR["variacao_altura_locomocao_max"])      # quadrupede: a altura projetada muda legitimamente entre vistas (N/S x lado); a classe declara o limite
+            if max(loco) - min(loco) > lim_var:
+                erros.append(f"{raiz}/{d.name}: altura util varia {min(loco)}-{max(loco)} entre quadros parado/caminhada (max {lim_var})")
         for g, v in grupos.items():
             if max(v) - min(v) > QR["variacao_pe_max"]:
                 erros.append(f"{raiz}/{d.name}/{g}: pes oscilam {max(v) - min(v)} px entre quadros (max {QR['variacao_pe_max']}): posicao dos pes inconsistente")
