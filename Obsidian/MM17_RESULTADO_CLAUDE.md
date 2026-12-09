@@ -54,3 +54,8 @@ Reprovadas por **escala** (arte boa, tamanho errado, motivo no manifesto e no le
 
 ## Q5 | Vegetação tropical/sul (09/12/2026)
 8 pixflux (8 créditos): acácia, frangipani, pandano, buganvília, aloe, pervinca, samambaia integrados (324 objetos no layout; régua `arvore_pequena` nova; terreno mato≥40, rural_state e check_implantacao verdes após realocação). Tulipa-africana reprovada (disco rosa no chão). Capturas: `evidencias/mm17/vegetacao_q5_*.png` (sul_oeste, sul_leste, povoado_quintal). Limitação: avaliação visual é minha; aprovação artística é do Yan e auditoria do Jarbas.
+
+## CI após Q5 (09/12/2026)
+- `371f7e0` falhou no CI (passo "Testes da simulacao"): cafeeiros de quintal em (4,8)/(5,8) bloqueavam o spawn do teste de movimento; corrigido em `cc3a639` (cafeeiros realocados).
+- `cc3a639` travou >25 min no passo "QA em cena real" (cancelado): o catálogo paginado de 5 em 5 (`370eef2`) quebrou `qa_play.gd`, que indexava a ração na 1ª página; o erro de script deixa o QA pendurado em vez de falhar. Reproduzido localmente (rc=124), corrigido em `3e984ca` (navega até a página da ração). Lição: ao mudar paginação/UI, rodar `--qa` local antes do push; erro de script no QA aparece como timeout.
+- `3e984ca`: CI completo **success**. Suíte local verde, `QA_FIM falhas=0`. Isso não é aprovação artística (Yan) nem auditoria (Jarbas).
