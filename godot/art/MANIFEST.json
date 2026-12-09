@@ -8437,6 +8437,30 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "reprovado",
    "note": "short straight piece of black drip irrigation hose lying flat on the ground with small blue drip emitters along it, seen | MM11: tubo diagonal 24x16 lê como galho com folhas, nao como linha de gotejo; nao ladrilhavel e maior que a celula de 16 px; cobertura segue sem arte de emissor (pendente)"
+  },
+  "sprites/taboa_a": {
+   "file": "godot/art/sprites/taboa_a.png",
+   "w": 26,
+   "h": 28,
+   "sha256": "275f110d073cac465644907efb6ae539876eafcd534f87545184d604bdc28c8c",
+   "pixellab_job": "D_taboa_a:sync",
+   "ledger_id": "D_taboa_a",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "clump of tall green cattail reeds with slender blade leaves and brown cylindrical seed heads, wetland pond edge plant, s"
+  },
+  "sprites/ninfeia_a": {
+   "file": "godot/art/sprites/ninfeia_a.png",
+   "w": 28,
+   "h": 20,
+   "sha256": "8d8349944edb4ebb8d4187d11ed020bbcb2500b91296e1dca4f5b167801af530",
+   "pixellab_job": "D_ninfeia_a:sync",
+   "ledger_id": "D_ninfeia_a",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "two round green water lily pads floating on water with one small pink lotus flower, seen from above, flat"
   }
  }
 }

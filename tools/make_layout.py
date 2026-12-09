@@ -151,6 +151,20 @@ objects[:] = [o for o in objects if not ((o["x"], o["y"]) in _fp2 and o["tipo"] 
 assert all(rows[y][x] == "g" for (x, y) in _fp2) and not any((o["x"] + b[0], o["y"] + b[1]) in _fp2 for o in objects for b in o["bloqueia"])
 obj("reservatorio", "reservatorio", RES[0], RES[1], [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "reservatorio"}, {"dx": 1, "dy": 1, "tipo": "reservatorio"}])
 objects[-1]["cond"] = "irrigacao"
+# TABOAS da lagoa (MM11-C): juncos de margem, objeto decorativo sem colisao (como flor). Entra DEPOIS de toda a aleatoriedade e usa gerador proprio: nao desloca arvore/flor.
+# Regra de composicao: so em grama que toca a agua (4-vizinhanca), em tufos de 1-3 que seguem a margem (ruido por 'trecho'), com folga entre tufos; nunca em caminho/cerca/objeto bloqueante.
+_rt = random.Random(5511)
+_marg = [(x, y) for y in range(H) for x in range(W) if rows[y][x] == "g" and any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "w" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+_ocup = {(o["x"] + b[0], o["y"] + b[1]) for o in objects for b in o["bloqueia"]}
+_tab = []
+for (x, y) in _marg:
+    if (x, y) in _ocup or any(abs(x - a) + abs(y - b) < 3 for a, b in _tab):
+        continue
+    if _h(x // 2, y // 2, 61) < 0.72 and _rt.random() < 0.8:
+        _tab.append((x, y))
+for i, (x, y) in enumerate(_tab):
+    objects[:] = [o for o in objects if not ((o["x"], o["y"]) == (x, y) and o["tipo"] in ("flor", "flor2"))]
+    obj(f"taboa{i}", "taboa", x, y, [])
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)

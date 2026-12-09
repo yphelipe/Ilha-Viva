@@ -44,6 +44,7 @@ const SPRITES := {
 	"pedra": {"arte": "sprites/pedra_c", "ancora": "pe"},
 	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
 	"flor2": {"arte": "sprites/flor_c", "ancora": "pe"},
+	"taboa": {"arte": "sprites/taboa_a", "ancora": "pe"},   # MM11-C: junco de margem da lagoa (decoracao sem colisao)
 	"placa": {"arte": "sprites/placa_a", "ancora": "pe"},
 	"composteira": {"arte": "sprites/composteira_vazia", "ancora": "canto"},
 	"reservatorio": {"arte": "sprites/reservatorio_vazio", "ancora": "canto"},   # MM11: so visivel com a rede de gotejo; cheio/vazio derivado de irrigacao.agua   # MM11: 3 estados (vazia/ativa/pronta) trocados por _atualiza_composteira, derivados do save v9
@@ -55,6 +56,7 @@ const SOMBRAS := {
 	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
 	"arbusto": {"rx": 13.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"pedra": {"rx": 14.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
+	"taboa": {"rx": 8.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
@@ -159,7 +161,7 @@ func iniciar(s: Object) -> void:
 ## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
 func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	var tipo: String = String(o.tipo)
-	if not tipo in ["arvore", "pinheiro", "arbusto", "pedra", "flor", "flor2"]:
+	if not tipo in ["arvore", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa"]:
 		return
 	var h: int = absi(String(o.id).hash())
 	var h1: float = float(h & 255) / 255.0
@@ -344,6 +346,7 @@ func _desenha_terreno() -> void:
 				var tw: Texture2D = _tile_lagoa(kw)
 				if tw != null:
 					terreno.draw_texture(tw, Vector2(i * T - T / 2, j * T - T / 2), COR_AGUA)
+	_desenha_ninfeias(L)
 	# solo lavrado / molhado (dual-grid, tilesets PixelLab solo_seco / solo_molhado) e cultivos
 	var lav: Callable = func(c: Vector2i) -> bool:
 		return sim.soil.has(c) and bool(sim.soil[c].lavrado)
@@ -361,6 +364,35 @@ func _desenha_terreno() -> void:
 		if mol.call(c) and tmo != null:
 			terreno.draw_texture(tmo, Vector2(c.x * T, c.y * T))
 	_sincroniza_cultivos()
+
+## MM11-C | Ninfeias (PixelLab): so sobre agua com 4 vizinhas de agua (nunca na margem), esparsas e por trechos (ruido), com folga entre elas. Decoracao de chao: sem colisao nem efeito na pesca.
+func _desenha_ninfeias(L: Object) -> void:
+	var tx: Texture2D = Art.tex("sprites/ninfeia_a")
+	if tx == null:
+		return
+	var postas: Array = []
+	for y in range(1, L.h - 1):
+		for x in range(1, L.w - 1):
+			var c := Vector2i(x, y)
+			if L.terreno(c) != "w":
+				continue
+			var interior: bool = true
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
+				if L.terreno(c + d) != "w":
+					interior = false
+			if not interior or _hash01(int(x / 2), int(y / 2), 83) > 0.5 or _hash01(x, y, 29) > 0.55:
+				continue
+			var perto: bool = false
+			for p in postas:
+				if absi(p.x - x) + absi(p.y - y) < 3:
+					perto = true
+			if perto:
+				continue
+			postas.append(c)
+			var h1: float = _hash01(x, y, 5)
+			var ox: int = int(h1 * 5.0) - 2
+			var oy: int = int(_hash01(x, y, 6) * 3.0) - 1
+			terreno.draw_texture(tx, Vector2(x * T + (T - tx.get_width()) / 2 + ox, y * T + (T - tx.get_height()) / 2 + oy))
 
 var cultivos_nodes: Dictionary = {}
 ## Culturas viram nos ordenados por Y (a copa da planta cobre os pes de quem esta atras e fica sob quem esta na frente).

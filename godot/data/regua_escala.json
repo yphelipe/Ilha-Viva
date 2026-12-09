@@ -110,6 +110,16 @@
    ],
    "exemplo": "~2,3x PROT"
   },
+  "junco": {
+   "h": [20, 32],
+   "w": [20, 30],
+   "exemplo": "taboa/junco de margem de lagoa (MM11-C): 1,3-1,7 m, acima da cintura da protagonista"
+  },
+  "ninfeia": {
+   "h": [12, 24],
+   "w": [18, 32],
+   "exemplo": "folhas e flor de ninfeia sobre a agua (MM11-C), decoracao de chao"
+  },
   "composteira": {
    "h": [24, 32],
    "w": [22, 28],
@@ -259,6 +269,8 @@
   "sprites/flor_b": "flor",
   "sprites/flor_c": "flor",
   "sprites/arbusto_c": "arbusto",
+  "sprites/taboa_a": "junco",
+  "sprites/ninfeia_a": "ninfeia",
   "sprites/pedra_c": "pedra",
   "sprites/arvore_a": "arvore",
   "sprites/caixa_a": "caixa_remessa",

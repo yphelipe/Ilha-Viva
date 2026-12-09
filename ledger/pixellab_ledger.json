@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1182.400000000001,
- "balance_verified_at": "2026-12-09T09:29:54.150482+00:00",
+ "balance_verified": 1180.400000000001,
+ "balance_verified_at": "2026-12-09T09:32:36.003101+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -2490,6 +2490,38 @@
    "job_id": "E_reservatorio_vazio:sync",
    "actual": 1.0,
    "balance_after": 1182.400000000001
+  },
+  {
+   "id": "D_taboa_a",
+   "lot": "D",
+   "category": "vegetacao",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "clump of tall green cattail reeds with slender blade leaves and brown cylindrical seed heads, wetland pond edge plant, s",
+   "balance_before": 1182.400000000001,
+   "created": "2026-12-09T09:31:49.322935+00:00",
+   "job_id": "D_taboa_a:sync",
+   "actual": 1.0,
+   "balance_after": 1181.400000000001
+  },
+  {
+   "id": "D_ninfeia_a",
+   "lot": "D",
+   "category": "vegetacao",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "two round green water lily pads floating on water with one small pink lotus flower, seen from above, flat",
+   "balance_before": 1181.400000000001,
+   "created": "2026-12-09T09:32:17.177549+00:00",
+   "job_id": "D_ninfeia_a:sync",
+   "actual": 1.0,
+   "balance_after": 1180.400000000001
   }
  ]
 }
