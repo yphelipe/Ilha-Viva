@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "projeto": "Ilha Viva - YNOVIQ",
+  "decisao": "09/12/2026: Yan solicitou expressamente produção em massa, aceleração, uso amplo do saldo e implementação do jogo completo, incluindo modos, dificuldade e cutscenes. Jarbas alocou tetos conservando a reserva de 300.",
+  "snapshot": {
+    "saldo": 1071.4,
+    "reserva": 300,
+    "base": "c9387c004484c86a682461ac963dd9ff595a65e8",
+    "saldos_lotes_anteriores_aceitos_maximo": 83
+  },
+  "teto_novo": 680,
+  "reserva_minima": 300,
+  "totais_por_categoria": {
+    "arquitetura": 150,
+    "personagens": 150,
+    "fauna": 100,
+    "vegetacao_terreno": 110,
+    "culturas": 70,
+    "objetos_ui": 70,
+    "cutscenes": 30
+  },
+  "ondas": [
+    {
+      "id": "H1",
+      "nome": "Fundação jogável e padrão visual",
+      "cap": 170,
+      "categories": {
+        "arquitetura": 40,
+        "personagens": 40,
+        "fauna": 20,
+        "vegetacao_terreno": 35,
+        "culturas": 15,
+        "objetos_ui": 15,
+        "cutscenes": 5
+      },
+      "scope": "Abertura, comércio, modos e dificuldade; 4 interiores próprios; protagonista e moradores existentes; fauna pequena; terreno e UI"
+    },
+    {
+      "id": "H2",
+      "nome": "Povoado, propriedade e diversidade",
+      "cap": 185,
+      "categories": {
+        "arquitetura": 45,
+        "personagens": 40,
+        "fauna": 25,
+        "vegetacao_terreno": 30,
+        "culturas": 20,
+        "objetos_ui": 20,
+        "cutscenes": 5
+      },
+      "scope": "Expansão regional, comércio e serviços, moradores e famílias, reformas, pecuária, calendário agrícola e oficinas"
+    },
+    {
+      "id": "H3",
+      "nome": "Ecossistemas, regiões e relações",
+      "cap": 180,
+      "categories": {
+        "arquitetura": 40,
+        "personagens": 40,
+        "fauna": 30,
+        "vegetacao_terreno": 30,
+        "culturas": 20,
+        "objetos_ui": 15,
+        "cutscenes": 5
+      },
+      "scope": "Biomas conectados, fauna e pesca, cadeia ecológica, histórias e relações, festivais, artesanato e exploração"
+    },
+    {
+      "id": "H4",
+      "nome": "Longevidade, acabamento e lançamento",
+      "cap": 145,
+      "categories": {
+        "arquitetura": 25,
+        "personagens": 30,
+        "fauna": 25,
+        "vegetacao_terreno": 15,
+        "culturas": 15,
+        "objetos_ui": 20,
+        "cutscenes": 15
+      },
+      "scope": "Conteúdo tardio, família, coleções, eventos, melhorias, UI, animações faltantes, revisão de qualidade e Android"
+    }
+  ]
+}
