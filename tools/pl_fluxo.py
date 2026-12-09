@@ -238,7 +238,7 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
         body["view"] = view                   # 'side' = elevacao frontal (low top-down tende a vista de canto/isometrica em construcoes)
     if fam == "construcao":
         body["direction"] = "south"           # fachada voltada ao jogador (elevacao frontal; a visao de canto/isometrica e eliminatoria)
-    if fam == "retrato":
+    if fam in ("retrato", "icone"):
         body.pop("view")                      # busto frontal: a camera 3/4 de cima nao se aplica ao retrato
     if motor == "bitforge":
         body["oblique_projection"] = bool(obliquo)

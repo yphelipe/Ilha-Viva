@@ -7813,6 +7813,30 @@
    "source": "PixelLab /create-image-pixen",
    "status": "rejeitado",
    "note": "small rustic wooden chicken coop, strictly flat orthographic FRONT elevation, symmetrical gable end facing the viewer, n | MM08: sprite antigo sem uso (75x50), fora do jogo/APK"
+  },
+  "candidatos/ui_icones/icone_nabo_b": {
+   "file": "art_candidatos/ui_icones/icone_nabo_b.png",
+   "w": 18,
+   "h": 28,
+   "sha256": "17ca8b950306c42430de10b38131d65e9fa335130d67429b5672c2a092dc8f8e",
+   "pixellab_job": "D_icone_nabo_b:sync",
+   "ledger_id": "D_icone_nabo_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a single white and purple turnip with green leaves on top, very chunky large pixels, simple shapes, centered"
+  },
+  "candidatos/ui_icones/icone_nabo_c": {
+   "file": "art_candidatos/ui_icones/icone_nabo_c.png",
+   "w": 17,
+   "h": 26,
+   "sha256": "eec57eaa953daf222b9f2d6918a2ba925c6196c006220f235291beb79cf0d0b0",
+   "pixellab_job": "D_icone_nabo_c:sync",
+   "ledger_id": "D_icone_nabo_c",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "tiny turnip, only about 14 pixels tall in the middle of a mostly empty canvas, white and purple bulb with two small gree"
   }
  }
 }

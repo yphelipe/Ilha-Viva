@@ -20,6 +20,9 @@
   "objeto": [],
   "retrato": [
    "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
+  ],
+  "icone": [
+   "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
   ]
  },
  "nota_paletas": "Fontes de paleta POR FAMILIA (so ativos aprovados). 'construcao' e 'objeto' estao VAZIAS de proposito: medido em 09/12/2026, 33-62% dos pixels de casa/arvore/caixa ficam a mais de 32 de distancia da paleta de 37 cores da protagonista; nenhuma construcao esta aprovada. Enquanto vazias, gen_sprite NAO paga (nada a comparar). Desbloqueio = decisao do Yan: aprovar um ativo de referencia da familia (ou uma paleta autoral) e listar aqui. MM07: proposta autoral em paletas_autorais.arquitetura (status proposta, aguardando validacao do Yan).",

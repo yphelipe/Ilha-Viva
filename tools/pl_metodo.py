@@ -36,6 +36,8 @@ ESTILO = {
                   "soft muted warm palette, top-left light, crisp pixels, ",
     "retrato": "cozy farm-sim pixel art character portrait, bust chest-up, front view facing viewer, selective dark-tinted outline (never pure black), soft muted warm palette, "
                "top-left light, gentle expressive eyes, crisp pixels, ",
+    "icone": "cozy farm-sim pixel art inventory item icon, one single object centered, tilted slightly toward the viewer, bold dark-tinted outline (never pure black), "
+             "soft muted warm palette, top-left light, clean readable silhouette, crisp pixels, ",
     "objeto": "cozy farm-sim pixel art object, front 3/4 orthogonal view, selective dark-tinted outline, soft muted warm palette, top-left light, crisp pixels, ",
 }
 CANVAS_PERSONAGEM = 32       # a protagonista aprovada e 32x32 (corpo 28 px de altura util)
@@ -458,7 +460,7 @@ CUSTOS = {
     "estado_personagem": {"valor": 10.0, "fonte": "ledger", "endpoint": "/create-character-state", "base": "OBSERVADO 10.0 (MM07, C_char_teo_d): o estado regenera a linhagem da base (giros + animacoes); NAO e 2.0 como a estimativa supunha"},
     "pixflux": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixflux", "base": "OBSERVADO 1.0 em 19 chamadas (<=128x128, com/sem color_image)"},
     "pixen": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixen", "base": "OBSERVADO 1.0 em 44 chamadas"},
-    "bitforge": {"valor": 1.0, "fonte": "nao_verificado", "base": "create-image-bitforge: custo nao documentado e nunca usado no ledger (pixen/pixflux = 1.0)"},
+    "bitforge": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-bitforge", "base": "OBSERVADO 1.0 em 1 chamada (D_galinheiro_f5, MM08, 96x104); pixen/pixflux tambem 1.0"},
 }
 
 

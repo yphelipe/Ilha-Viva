@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300.0,
- "balance_verified": 1219.400000000001,
- "balance_verified_at": "2026-12-09T01:00:17.135969+00:00",
+ "balance_verified": 1217.400000000001,
+ "balance_verified_at": "2026-12-09T01:04:09.932317+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -1866,6 +1866,55 @@
    "job_id": "D_galinheiro_f6:sync",
    "actual": 1.0,
    "balance_after": 1219.400000000001
+  },
+  {
+   "id": "D_icone_nabo_a",
+   "lot": "D",
+   "category": "interface",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "failed",
+   "endpoint": "/create-image-pixflux",
+   "note": "a single white and purple turnip with green leaves on top",
+   "balance_before": 1219.400000000001,
+   "created": "2026-12-09T01:02:47.332206+00:00",
+   "job_id": "D_icone_nabo_a:http422",
+   "error": "{\"detail\": \"Canvas must be size 32x32 area or larger\"}",
+   "actual": 0.0,
+   "balance_after": 1219.400000000001
+  },
+  {
+   "id": "D_icone_nabo_b",
+   "lot": "D",
+   "category": "interface",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a single white and purple turnip with green leaves on top, very chunky large pixels, simple shapes, centered",
+   "balance_before": 1219.400000000001,
+   "created": "2026-12-09T01:02:59.176209+00:00",
+   "job_id": "D_icone_nabo_b:sync",
+   "actual": 1.0,
+   "balance_after": 1218.400000000001
+  },
+  {
+   "id": "D_icone_nabo_c",
+   "lot": "D",
+   "category": "interface",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "tiny turnip, only about 14 pixels tall in the middle of a mostly empty canvas, white and purple bulb with two small gree",
+   "balance_before": 1218.400000000001,
+   "created": "2026-12-09T01:03:52.714173+00:00",
+   "job_id": "D_icone_nabo_c:sync",
+   "actual": 1.0,
+   "balance_after": 1217.400000000001
   }
  ]
 }

@@ -432,10 +432,16 @@ reais = [float(e["actual"]) for e in LEDGER_REAL["entries"] if e["endpoint"] == 
 check("custos: animar_v3 (sem enhance) cobre o maximo OBSERVADO sem enhance; animar_v3_enhance cobre o com enhance",
       M.custo("animar_v3") >= max(x for x in reais if x <= 1.0) and M.custo("animar_v3_enhance") >= max(reais) and M.custo("personagem_zero32") >= obs["/create-character-v3"][1], (reais[:3], obs))
 check("custos: caminhada real = 1.0/direcao (nao 2.0); 34 chamadas observadas", max(reais) <= 1.05 and len(reais) >= 34, obs["/characters/animations"])
-with ambiente(paleta_construcao=True, nao_verificado=False) as (T, api), mudo():
-    r = pl_fluxo.sprite("coop_ok", 40, 40, "construcao", "galinheiro", "coop", motor="bitforge")
-    n = len(api.chamadas)
-check("custos: endpoint com custo NAO verificado (bitforge) exige confirmacao explicita; sem ela nada e pago", not r.get("ok") and n == 0, (r, n))
+_fonte_bf = M.CUSTOS["bitforge"]["fonte"]
+M.CUSTOS["bitforge"]["fonte"] = "nao_verificado"  # simula endpoint ainda nao calibrado (o real passou a OBSERVADO em MM08)
+try:
+    with ambiente(paleta_construcao=True, nao_verificado=False) as (T, api), mudo():
+        r = pl_fluxo.sprite("coop_ok", 40, 40, "construcao", "galinheiro", "coop", motor="bitforge")
+        n = len(api.chamadas)
+finally:
+    M.CUSTOS["bitforge"]["fonte"] = _fonte_bf
+check("custos: endpoint com custo NAO verificado exige confirmacao explicita; sem ela nada e pago", not r.get("ok") and n == 0, (r, n))
+check("custos: bitforge OBSERVADO 1.0 (MM08, D_galinheiro_f5) = fonte ledger", M.CUSTOS["bitforge"]["fonte"] == "ledger" and M.custo("bitforge") == 1.0, M.CUSTOS["bitforge"])
 check("custos: create-character-state passou a custo OBSERVADO 10.0 (MM07), nao a estimativa 2.0", M.custo("estado_personagem") >= 10.0 and M.CUSTOS["estado_personagem"]["fonte"] == "ledger", M.CUSTOS["estado_personagem"])
 
 # so_estado: o zip do state traz a linhagem da base; so o estado novo e do personagem (MM07, Teo D)
@@ -456,6 +462,9 @@ def ajustar_ledger(T, mudar):
     l = ledger(T)
     mudar(l)
     pl.save_ledger(l)
+
+# Os testes de orcamento simulam um endpoint ainda NAO calibrado; o bitforge real ja e OBSERVADO (MM08), entao simulamos so aqui.
+_fonte_bf2 = M.CUSTOS["bitforge"]["fonte"]; M.CUSTOS["bitforge"]["fonte"] = "nao_verificado"
 
 def pedido_teste(id, categoria="galinheiro"):
     b = {"description": M.ESTILO["construcao"] + "coop", "image_size": {"width": 40, "height": 40},
@@ -543,5 +552,6 @@ check("MM08 experimental: pixflux pago UMA vez com paleta autoral em color_image
       r_sem.get("ok") and chamadas == [("POST", "/create-image-pixflux")] and m["sprites/arq_x"]["status"] == "candidato" and not ref_ok
       and r_style.get("bloqueado") == "referencia_nao_aprovada" and not r_prop.get("ok"), (r_sem, chamadas, r_style, r_prop))
 
+M.CUSTOS["bitforge"]["fonte"] = _fonte_bf2
 print("FLUXO_API_OK" if not fails else f"FLUXO_API_FALHAS {fails}")
 sys.exit(1 if fails else 0)
