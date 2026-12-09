@@ -1,0 +1,1984 @@
+{
+  "schema": 1,
+  "status": "Gabaritos técnicos candidatos; não são arte nem estão ativos. Tile 16px; dimensões e permissões são propostas. Conferir fachadas, escala, colisão do pé e migrações antes de ativar.",
+  "legenda": {
+    "#": "parede física",
+    "+": "porta interna",
+    "E": "soleira exterior",
+    "X": "pegada de móvel",
+    "a": "primeiro cômodo; b,c,d... demais",
+    " ": "vazio externo"
+  },
+  "plantas": [
+    {
+      "id": "casa_inicial",
+      "edificio": "casa",
+      "nome": "Casa inicial",
+      "w": 16,
+      "h": 12,
+      "uso": "Moradia modesta, cozinha integrada e quarto resguardado; preservar funções existentes.",
+      "comodos": [
+        {
+          "id": "sala_cozinha",
+          "rect": [
+            1,
+            1,
+            8,
+            9
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "quarto",
+          "rect": [
+            10,
+            3,
+            14,
+            9
+          ],
+          "acesso": "morador"
+        }
+      ],
+      "portas": [
+        {
+          "id": "sala_cozinha_quarto",
+          "liga": [
+            "sala_cozinha",
+            "quarto"
+          ],
+          "cells": [
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              7
+            ]
+          ],
+          "acesso": "morador"
+        }
+      ],
+      "saida": [
+        [
+          4,
+          10
+        ]
+      ],
+      "spawn": [
+        4,
+        9
+      ],
+      "moveis": [
+        {
+          "id": "fogao",
+          "comodo": "sala_cozinha",
+          "rect": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "acessos": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "mesa",
+          "comodo": "sala_cozinha",
+          "rect": [
+            2,
+            4,
+            3,
+            5
+          ],
+          "acessos": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "caixa",
+          "comodo": "sala_cozinha",
+          "rect": [
+            7,
+            1,
+            7,
+            2
+          ],
+          "acessos": [
+            [
+              6,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "cama",
+          "comodo": "quarto",
+          "rect": [
+            12,
+            4,
+            13,
+            6
+          ],
+          "acessos": [
+            [
+              11,
+              6
+            ]
+          ]
+        }
+      ],
+      "postos": [],
+      "acabamento": "Cal envelhecida, madeira modesta, cozinha simples e quarto privado. Evitar mobília luxuosa.",
+      "rows": [
+        "##########      ",
+        "#XXaaaaXa#      ",
+        "#aaaaaaXa#######",
+        "#aaaaaaaa#bbbbb#",
+        "#aXXaaaaa#bbXXb#",
+        "#aXXaaaaa#bbXXb#",
+        "#aaaaaaaa+bbXXb#",
+        "#aaaaaaaa+bbbbb#",
+        "#aaaaaaaa#bbbbb#",
+        "#aaaaaaaa#bbbbb#",
+        "####E###########",
+        "                "
+      ],
+      "medicao": {
+        "comodos": 2,
+        "portas_internas": 1,
+        "piso": 107,
+        "celulas_livres": 96,
+        "alcancaveis": 96,
+        "publicas": 65
+      }
+    },
+    {
+      "id": "casa_reforma",
+      "edificio": "casa",
+      "nome": "Casa reformada",
+      "w": 22,
+      "h": 16,
+      "uso": "Reforma posterior, sala, quarto, cozinha e despensa com paredes reais.",
+      "comodos": [
+        {
+          "id": "sala",
+          "rect": [
+            1,
+            7,
+            10,
+            14
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "cozinha",
+          "rect": [
+            1,
+            1,
+            10,
+            5
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "quarto",
+          "rect": [
+            12,
+            1,
+            20,
+            9
+          ],
+          "acesso": "morador"
+        },
+        {
+          "id": "despensa",
+          "rect": [
+            12,
+            11,
+            18,
+            14
+          ],
+          "acesso": "morador"
+        }
+      ],
+      "portas": [
+        {
+          "id": "sala_cozinha",
+          "liga": [
+            "sala",
+            "cozinha"
+          ],
+          "cells": [
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "sala_quarto",
+          "liga": [
+            "sala",
+            "quarto"
+          ],
+          "cells": [
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "acesso": "morador"
+        },
+        {
+          "id": "sala_despensa",
+          "liga": [
+            "sala",
+            "despensa"
+          ],
+          "cells": [
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "acesso": "morador"
+        }
+      ],
+      "saida": [
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          15
+        ]
+      ],
+      "spawn": [
+        5,
+        14
+      ],
+      "moveis": [
+        {
+          "id": "sofa",
+          "comodo": "sala",
+          "rect": [
+            2,
+            8,
+            4,
+            8
+          ],
+          "acessos": [
+            [
+              3,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "mesa_sala",
+          "comodo": "sala",
+          "rect": [
+            6,
+            10,
+            7,
+            11
+          ],
+          "acessos": [
+            [
+              8,
+              11
+            ]
+          ]
+        },
+        {
+          "id": "fogao",
+          "comodo": "cozinha",
+          "rect": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "acessos": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "mesa_cozinha",
+          "comodo": "cozinha",
+          "rect": [
+            4,
+            3,
+            5,
+            4
+          ],
+          "acessos": [
+            [
+              6,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "cama",
+          "comodo": "quarto",
+          "rect": [
+            17,
+            2,
+            19,
+            4
+          ],
+          "acessos": [
+            [
+              16,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "armario",
+          "comodo": "quarto",
+          "rect": [
+            12,
+            1,
+            14,
+            1
+          ],
+          "acessos": [
+            [
+              13,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "baus",
+          "comodo": "despensa",
+          "rect": [
+            13,
+            11,
+            16,
+            11
+          ],
+          "acessos": [
+            [
+              14,
+              12
+            ]
+          ]
+        }
+      ],
+      "postos": [],
+      "acabamento": "Piso de cozinha lavável, sala de convivência, quarto próprio e armazenamento; futuras ampliações familiares.",
+      "rows": [
+        "######################",
+        "#XXXbbbbbbb#XXXcccccc#",
+        "#bbbbbbbbbb#cccccXXXc#",
+        "#bbbXXbbbbb#cccccXXXc#",
+        "#bbbXXbbbbb#cccccXXXc#",
+        "#bbbbbbbbbb#ccccccccc#",
+        "#######++###ccccccccc#",
+        "#aaaaaaaaaa#ccccccccc#",
+        "#aXXXaaaaaa+ccccccccc#",
+        "#aaaaaaaaaa+ccccccccc#",
+        "#aaaaaXXaaa###########",
+        "#aaaaaXXaaa#dXXXXdd#  ",
+        "#aaaaaaaaaa+ddddddd#  ",
+        "#aaaaaaaaaa+ddddddd#  ",
+        "#aaaaaaaaaa#ddddddd#  ",
+        "#####EE#############  "
+      ],
+      "medicao": {
+        "comodos": 4,
+        "portas_internas": 3,
+        "piso": 239,
+        "celulas_livres": 217,
+        "alcancaveis": 217,
+        "publicas": 120
+      }
+    },
+    {
+      "id": "mercearia",
+      "edificio": "mercearia",
+      "nome": "Mercearia da Lúcia",
+      "w": 23,
+      "h": 18,
+      "uso": "Exposição de produtos, corredor atrás do balcão, estoque e escritório separados.",
+      "comodos": [
+        {
+          "id": "loja",
+          "rect": [
+            1,
+            5,
+            13,
+            16
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "estoque",
+          "rect": [
+            2,
+            1,
+            10,
+            3
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "escritorio",
+          "rect": [
+            15,
+            8,
+            21,
+            13
+          ],
+          "acesso": "equipe"
+        }
+      ],
+      "portas": [
+        {
+          "id": "loja_estoque",
+          "liga": [
+            "loja",
+            "estoque"
+          ],
+          "cells": [
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "loja_escritorio",
+          "liga": [
+            "loja",
+            "escritorio"
+          ],
+          "cells": [
+            [
+              14,
+              11
+            ],
+            [
+              14,
+              12
+            ]
+          ],
+          "acesso": "equipe"
+        }
+      ],
+      "saida": [
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          17
+        ]
+      ],
+      "spawn": [
+        7,
+        16
+      ],
+      "moveis": [
+        {
+          "id": "balcao",
+          "comodo": "loja",
+          "rect": [
+            3,
+            6,
+            10,
+            6
+          ],
+          "acessos": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "prateleira_a",
+          "comodo": "loja",
+          "rect": [
+            3,
+            9,
+            4,
+            13
+          ],
+          "acessos": [
+            [
+              2,
+              10
+            ],
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        {
+          "id": "prateleira_b",
+          "comodo": "loja",
+          "rect": [
+            8,
+            9,
+            9,
+            13
+          ],
+          "acessos": [
+            [
+              7,
+              10
+            ],
+            [
+              10,
+              10
+            ]
+          ]
+        },
+        {
+          "id": "caixas",
+          "comodo": "loja",
+          "rect": [
+            11,
+            14,
+            11,
+            15
+          ],
+          "acessos": [
+            [
+              10,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "estantes",
+          "comodo": "estoque",
+          "rect": [
+            2,
+            1,
+            5,
+            1
+          ],
+          "acessos": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "sacos",
+          "comodo": "estoque",
+          "rect": [
+            9,
+            1,
+            9,
+            2
+          ],
+          "acessos": [
+            [
+              8,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "mesa_escritorio",
+          "comodo": "escritorio",
+          "rect": [
+            17,
+            8,
+            19,
+            9
+          ],
+          "acessos": [
+            [
+              18,
+              10
+            ]
+          ]
+        }
+      ],
+      "postos": [
+        {
+          "id": "lucia_balcao",
+          "cell": [
+            5,
+            5
+          ],
+          "comodo": "loja"
+        },
+        {
+          "id": "lucia_estoque",
+          "cell": [
+            7,
+            2
+          ],
+          "comodo": "estoque"
+        },
+        {
+          "id": "lucia_escritorio",
+          "cell": [
+            18,
+            11
+          ],
+          "comodo": "escritorio"
+        }
+      ],
+      "acabamento": "Pisos distintos, mercadorias sazonais, área de trabalho real atrás do balcão. Não presumir que Lúcia resida na loja.",
+      "rows": [
+        " ###########           ",
+        " #XXXXbbbXb#           ",
+        " #bbbbbbbXb#           ",
+        " #bbbbbbbbb#           ",
+        "########++#####        ",
+        "#aaaaaaaaaaaaa#        ",
+        "#aaXXXXXXXXaaa#        ",
+        "#aaaaaaaaaaaaa#########",
+        "#aaaaaaaaaaaaa#ccXXXcc#",
+        "#aaXXaaaXXaaaa#ccXXXcc#",
+        "#aaXXaaaXXaaaa#ccccccc#",
+        "#aaXXaaaXXaaaa+ccccccc#",
+        "#aaXXaaaXXaaaa+ccccccc#",
+        "#aaXXaaaXXaaaa#ccccccc#",
+        "#aaaaaaaaaaXaa#########",
+        "#aaaaaaaaaaXaa#        ",
+        "#aaaaaaaaaaaaa#        ",
+        "######EE#######        "
+      ],
+      "medicao": {
+        "comodos": 3,
+        "portas_internas": 2,
+        "piso": 225,
+        "celulas_livres": 189,
+        "alcancaveis": 189,
+        "publicas": 128
+      }
+    },
+    {
+      "id": "oficina",
+      "edificio": "oficina",
+      "nome": "Oficina do Bento",
+      "w": 22,
+      "h": 15,
+      "uso": "Recepção de pedidos, oficina, depósito de madeira e escritório.",
+      "comodos": [
+        {
+          "id": "trabalho",
+          "rect": [
+            1,
+            1,
+            13,
+            8
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "recepcao",
+          "rect": [
+            1,
+            10,
+            8,
+            13
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "deposito",
+          "rect": [
+            15,
+            2,
+            20,
+            7
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "escritorio",
+          "rect": [
+            10,
+            10,
+            16,
+            13
+          ],
+          "acesso": "equipe"
+        }
+      ],
+      "portas": [
+        {
+          "id": "recepcao_trabalho",
+          "liga": [
+            "recepcao",
+            "trabalho"
+          ],
+          "cells": [
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "trabalho_deposito",
+          "liga": [
+            "trabalho",
+            "deposito"
+          ],
+          "cells": [
+            [
+              14,
+              4
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "recepcao_escritorio",
+          "liga": [
+            "recepcao",
+            "escritorio"
+          ],
+          "cells": [
+            [
+              9,
+              11
+            ]
+          ],
+          "acesso": "equipe"
+        }
+      ],
+      "saida": [
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          14
+        ]
+      ],
+      "spawn": [
+        4,
+        13
+      ],
+      "moveis": [
+        {
+          "id": "balcao",
+          "comodo": "recepcao",
+          "rect": [
+            2,
+            11,
+            4,
+            11
+          ],
+          "acessos": [
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              10
+            ]
+          ]
+        },
+        {
+          "id": "bancada",
+          "comodo": "trabalho",
+          "rect": [
+            5,
+            4,
+            8,
+            5
+          ],
+          "acessos": [
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "torno",
+          "comodo": "trabalho",
+          "rect": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "acessos": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "ferramentas",
+          "comodo": "trabalho",
+          "rect": [
+            10,
+            2,
+            12,
+            2
+          ],
+          "acessos": [
+            [
+              11,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "madeira",
+          "comodo": "deposito",
+          "rect": [
+            16,
+            2,
+            19,
+            2
+          ],
+          "acessos": [
+            [
+              18,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "mesa",
+          "comodo": "escritorio",
+          "rect": [
+            11,
+            10,
+            13,
+            10
+          ],
+          "acessos": [
+            [
+              12,
+              11
+            ]
+          ]
+        }
+      ],
+      "postos": [
+        {
+          "id": "bento_balcao",
+          "cell": [
+            3,
+            10
+          ],
+          "comodo": "recepcao"
+        },
+        {
+          "id": "bento_bancada",
+          "cell": [
+            6,
+            6
+          ],
+          "comodo": "trabalho"
+        },
+        {
+          "id": "bento_deposito",
+          "cell": [
+            18,
+            3
+          ],
+          "comodo": "deposito"
+        }
+      ],
+      "acabamento": "Recepção limpa, oficina com ferramentas, bancada e luz de trabalho; piso resistente e circulação profissional.",
+      "rows": [
+        "###############       ",
+        "#XXXaaaaaaaaaa########",
+        "#aaaaaaaaaXXXa#cXXXXc#",
+        "#aaaaaaaaaaaaa#cccccc#",
+        "#aaaaXXXXaaaaa+cccccc#",
+        "#aaaaXXXXaaaaa+cccccc#",
+        "#aaaaaaaaaaaaa#cccccc#",
+        "#aaaaaaaaaaaaa#cccccc#",
+        "#aaaaaaaaaaaaa########",
+        "####++############    ",
+        "#bbbbbbbb#dXXXddd#    ",
+        "#bXXXbbbb+ddddddd#    ",
+        "#bbbbbbbb#ddddddd#    ",
+        "#bbbbbbbb#ddddddd#    ",
+        "####EE############    "
+      ],
+      "medicao": {
+        "comodos": 4,
+        "portas_internas": 3,
+        "piso": 200,
+        "celulas_livres": 183,
+        "alcancaveis": 183,
+        "publicas": 31
+      }
+    },
+    {
+      "id": "teo",
+      "edificio": "teo",
+      "nome": "Casa do Teo",
+      "w": 15,
+      "h": 13,
+      "uso": "Casa compacta de pescador com trabalho úmido separado do repouso.",
+      "comodos": [
+        {
+          "id": "sala_cozinha",
+          "rect": [
+            1,
+            5,
+            8,
+            11
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "equipamento",
+          "rect": [
+            1,
+            1,
+            6,
+            3
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "quarto",
+          "rect": [
+            10,
+            5,
+            13,
+            10
+          ],
+          "acesso": "morador"
+        }
+      ],
+      "portas": [
+        {
+          "id": "sala_cozinha_equipamento",
+          "liga": [
+            "sala_cozinha",
+            "equipamento"
+          ],
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "acesso": "equipe"
+        },
+        {
+          "id": "sala_cozinha_quarto",
+          "liga": [
+            "sala_cozinha",
+            "quarto"
+          ],
+          "cells": [
+            [
+              9,
+              7
+            ]
+          ],
+          "acesso": "morador"
+        }
+      ],
+      "saida": [
+        [
+          4,
+          12
+        ]
+      ],
+      "spawn": [
+        4,
+        11
+      ],
+      "moveis": [
+        {
+          "id": "redes",
+          "comodo": "equipamento",
+          "rect": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "acessos": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "mesa_peixe",
+          "comodo": "equipamento",
+          "rect": [
+            5,
+            1,
+            6,
+            1
+          ],
+          "acessos": [
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "fogao",
+          "comodo": "sala_cozinha",
+          "rect": [
+            1,
+            5,
+            2,
+            5
+          ],
+          "acessos": [
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "mesa",
+          "comodo": "sala_cozinha",
+          "rect": [
+            3,
+            8,
+            4,
+            9
+          ],
+          "acessos": [
+            [
+              5,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "cama",
+          "comodo": "quarto",
+          "rect": [
+            12,
+            5,
+            13,
+            7
+          ],
+          "acessos": [
+            [
+              11,
+              7
+            ]
+          ]
+        }
+      ],
+      "postos": [
+        {
+          "id": "teo_repouso",
+          "cell": [
+            11,
+            8
+          ],
+          "comodo": "quarto"
+        },
+        {
+          "id": "teo_trabalho",
+          "cell": [
+            5,
+            2
+          ],
+          "comodo": "equipamento"
+        },
+        {
+          "id": "teo_visita",
+          "cell": [
+            6,
+            7
+          ],
+          "comodo": "sala_cozinha"
+        }
+      ],
+      "acabamento": "Madeira naval envelhecida e equipamentos próprios. Piso de trabalho lavável; remover ou ligar porta falsa.",
+      "rows": [
+        "########       ",
+        "#XXXbXX#       ",
+        "#bbbbbb#       ",
+        "#bbbbbb#       ",
+        "###++##########",
+        "#XXaaaaaa#ccXX#",
+        "#aaaaaaaa#ccXX#",
+        "#aaaaaaaa+ccXX#",
+        "#aaXXaaaa#cccc#",
+        "#aaXXaaaa#cccc#",
+        "#aaaaaaaa#cccc#",
+        "#aaaaaaaa######",
+        "####E#####     "
+      ],
+      "medicao": {
+        "comodos": 3,
+        "portas_internas": 2,
+        "piso": 98,
+        "celulas_livres": 85,
+        "alcancaveis": 85,
+        "publicas": 51
+      }
+    },
+    {
+      "id": "beneficiamento",
+      "edificio": "beneficiamento",
+      "nome": "Casa de Beneficiamento",
+      "w": 22,
+      "h": 16,
+      "uso": "Recepção e pesagem, duas estações existentes, retirada e estoque.",
+      "comodos": [
+        {
+          "id": "recebimento",
+          "rect": [
+            1,
+            5,
+            6,
+            12
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "processo",
+          "rect": [
+            8,
+            2,
+            20,
+            9
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "estoque",
+          "rect": [
+            14,
+            11,
+            20,
+            14
+          ],
+          "acesso": "equipe"
+        }
+      ],
+      "portas": [
+        {
+          "id": "recebimento_processo",
+          "liga": [
+            "recebimento",
+            "processo"
+          ],
+          "cells": [
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "processo_estoque",
+          "liga": [
+            "processo",
+            "estoque"
+          ],
+          "cells": [
+            [
+              16,
+              10
+            ],
+            [
+              17,
+              10
+            ]
+          ],
+          "acesso": "equipe"
+        }
+      ],
+      "saida": [
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          13
+        ]
+      ],
+      "spawn": [
+        3,
+        12
+      ],
+      "moveis": [
+        {
+          "id": "mesa",
+          "comodo": "recebimento",
+          "rect": [
+            2,
+            6,
+            4,
+            6
+          ],
+          "acessos": [
+            [
+              3,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "maquina_1",
+          "comodo": "processo",
+          "rect": [
+            10,
+            3,
+            12,
+            4
+          ],
+          "acessos": [
+            [
+              11,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "maquina_2",
+          "comodo": "processo",
+          "rect": [
+            16,
+            3,
+            18,
+            4
+          ],
+          "acessos": [
+            [
+              17,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "retirada",
+          "comodo": "processo",
+          "rect": [
+            18,
+            7,
+            20,
+            7
+          ],
+          "acessos": [
+            [
+              19,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "caixas",
+          "comodo": "estoque",
+          "rect": [
+            15,
+            14,
+            18,
+            14
+          ],
+          "acessos": [
+            [
+              17,
+              13
+            ]
+          ]
+        }
+      ],
+      "postos": [],
+      "acabamento": "Materiais de serviço laváveis e fluxo lógico de insumos/produtos. Não adicionar máquinas além da capacidade implementada.",
+      "rows": [
+        "                      ",
+        "       ###############",
+        "       #bbbbbbbbbbbbb#",
+        "       #bbXXXbbbXXXbb#",
+        "########bbXXXbbbXXXbb#",
+        "#aaaaaa#bbbbbbbbbbbbb#",
+        "#aXXXaa#bbbbbbbbbbbbb#",
+        "#aaaaaa+bbbbbbbbbbXXX#",
+        "#aaaaaa+bbbbbbbbbbbbb#",
+        "#aaaaaa#bbbbbbbbbbbbb#",
+        "#aaaaaa#########++####",
+        "#aaaaaa#     #ccccccc#",
+        "#aaaaaa#     #ccccccc#",
+        "###EE###     #ccccccc#",
+        "             #cXXXXcc#",
+        "             #########"
+      ],
+      "medicao": {
+        "comodos": 3,
+        "portas_internas": 2,
+        "piso": 180,
+        "celulas_livres": 164,
+        "alcancaveis": 164,
+        "publicas": 138
+      }
+    },
+    {
+      "id": "estufa",
+      "edificio": "estufa",
+      "nome": "Estufa de mudas",
+      "w": 14,
+      "h": 12,
+      "uso": "Seis vasos físicos em área de cultivo com pequeno nicho de manutenção.",
+      "comodos": [
+        {
+          "id": "cultivo",
+          "rect": [
+            1,
+            4,
+            12,
+            10
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "manutencao",
+          "rect": [
+            9,
+            1,
+            12,
+            2
+          ],
+          "acesso": "livre"
+        }
+      ],
+      "portas": [
+        {
+          "id": "cultivo_manutencao",
+          "liga": [
+            "cultivo",
+            "manutencao"
+          ],
+          "cells": [
+            [
+              10,
+              3
+            ],
+            [
+              11,
+              3
+            ]
+          ],
+          "acesso": "livre"
+        }
+      ],
+      "saida": [
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "spawn": [
+        6,
+        10
+      ],
+      "moveis": [
+        {
+          "id": "vaso_1",
+          "comodo": "cultivo",
+          "rect": [
+            3,
+            5,
+            3,
+            5
+          ],
+          "acessos": [
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "vaso_2",
+          "comodo": "cultivo",
+          "rect": [
+            6,
+            5,
+            6,
+            5
+          ],
+          "acessos": [
+            [
+              6,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "vaso_3",
+          "comodo": "cultivo",
+          "rect": [
+            9,
+            5,
+            9,
+            5
+          ],
+          "acessos": [
+            [
+              9,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "vaso_4",
+          "comodo": "cultivo",
+          "rect": [
+            3,
+            8,
+            3,
+            8
+          ],
+          "acessos": [
+            [
+              3,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "vaso_5",
+          "comodo": "cultivo",
+          "rect": [
+            6,
+            8,
+            6,
+            8
+          ],
+          "acessos": [
+            [
+              6,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "vaso_6",
+          "comodo": "cultivo",
+          "rect": [
+            9,
+            8,
+            9,
+            8
+          ],
+          "acessos": [
+            [
+              9,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "bancada",
+          "comodo": "manutencao",
+          "rect": [
+            9,
+            1,
+            11,
+            1
+          ],
+          "acessos": [
+            [
+              10,
+              2
+            ]
+          ]
+        }
+      ],
+      "postos": [],
+      "acabamento": "Vidro com volume, luz própria, vasos visíveis e acesso de manutenção. Preservar seis vasos e cultivo protegido até novo balanceamento.",
+      "rows": [
+        "        ######",
+        "        #XXXb#",
+        "        #bbbb#",
+        "##########++##",
+        "#aaaaaaaaaaaa#",
+        "#aaXaaXaaXaaa#",
+        "#aaaaaaaaaaaa#",
+        "#aaaaaaaaaaaa#",
+        "#aaXaaXaaXaaa#",
+        "#aaaaaaaaaaaa#",
+        "#aaaaaaaaaaaa#",
+        "######EE######"
+      ],
+      "medicao": {
+        "comodos": 2,
+        "portas_internas": 1,
+        "piso": 92,
+        "celulas_livres": 87,
+        "alcancaveis": 87,
+        "publicas": 87
+      }
+    },
+    {
+      "id": "celeiro",
+      "edificio": "celeiro",
+      "nome": "Celeiro e silo",
+      "w": 20,
+      "h": 15,
+      "uso": "Silo existente, corredor de manejo e baias futuras. Não declarar gado implementado.",
+      "comodos": [
+        {
+          "id": "manejo",
+          "rect": [
+            1,
+            7,
+            12,
+            13
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "baia_a",
+          "rect": [
+            1,
+            2,
+            5,
+            5
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "baia_b",
+          "rect": [
+            7,
+            1,
+            12,
+            5
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "silo",
+          "rect": [
+            14,
+            7,
+            18,
+            11
+          ],
+          "acesso": "livre"
+        }
+      ],
+      "portas": [
+        {
+          "id": "manejo_baia_a",
+          "liga": [
+            "manejo",
+            "baia_a"
+          ],
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "manejo_baia_b",
+          "liga": [
+            "manejo",
+            "baia_b"
+          ],
+          "cells": [
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "manejo_silo",
+          "liga": [
+            "manejo",
+            "silo"
+          ],
+          "cells": [
+            [
+              13,
+              9
+            ],
+            [
+              13,
+              10
+            ]
+          ],
+          "acesso": "livre"
+        }
+      ],
+      "saida": [
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "spawn": [
+        6,
+        13
+      ],
+      "moveis": [
+        {
+          "id": "comedouro_a",
+          "comodo": "baia_a",
+          "rect": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "acessos": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "comedouro_b",
+          "comodo": "baia_b",
+          "rect": [
+            10,
+            1,
+            12,
+            1
+          ],
+          "acessos": [
+            [
+              11,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "silo",
+          "comodo": "silo",
+          "rect": [
+            15,
+            7,
+            17,
+            8
+          ],
+          "acessos": [
+            [
+              16,
+              9
+            ]
+          ]
+        }
+      ],
+      "postos": [],
+      "acabamento": "Piso resistente, divisões e portões de manejo; baias e animais só com escala/colisão/rotina testadas.",
+      "rows": [
+        "      ########      ",
+        "#######cccXXX#      ",
+        "#XXXbb#cccccc#      ",
+        "#bbbbb#cccccc#      ",
+        "#bbbbb#cccccc#      ",
+        "#bbbbb#cccccc#      ",
+        "###++####++#########",
+        "#aaaaaaaaaaaa#dXXXd#",
+        "#aaaaaaaaaaaa#dXXXd#",
+        "#aaaaaaaaaaaa+ddddd#",
+        "#aaaaaaaaaaaa+ddddd#",
+        "#aaaaaaaaaaaa#ddddd#",
+        "#aaaaaaaaaaaa#######",
+        "#aaaaaaaaaaaa#      ",
+        "######EE######      "
+      ],
+      "medicao": {
+        "comodos": 4,
+        "portas_internas": 3,
+        "piso": 159,
+        "celulas_livres": 155,
+        "alcancaveis": 155,
+        "publicas": 155
+      }
+    },
+    {
+      "id": "galinheiro",
+      "edificio": "galinheiro",
+      "nome": "Galinheiro",
+      "w": 15,
+      "h": 12,
+      "uso": "Manejo, ninhos e depósito. Medir portinhola para conexão real ao terreiro.",
+      "comodos": [
+        {
+          "id": "manejo",
+          "rect": [
+            1,
+            5,
+            12,
+            10
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "ninhos",
+          "rect": [
+            1,
+            1,
+            7,
+            3
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "deposito",
+          "rect": [
+            9,
+            1,
+            12,
+            3
+          ],
+          "acesso": "livre"
+        }
+      ],
+      "portas": [
+        {
+          "id": "manejo_ninhos",
+          "liga": [
+            "manejo",
+            "ninhos"
+          ],
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "acesso": "livre"
+        },
+        {
+          "id": "manejo_deposito",
+          "liga": [
+            "manejo",
+            "deposito"
+          ],
+          "cells": [
+            [
+              10,
+              4
+            ]
+          ],
+          "acesso": "livre"
+        }
+      ],
+      "saida": [
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "spawn": [
+        6,
+        10
+      ],
+      "moveis": [
+        {
+          "id": "ninho_a",
+          "comodo": "ninhos",
+          "rect": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "acessos": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "ninho_b",
+          "comodo": "ninhos",
+          "rect": [
+            5,
+            1,
+            6,
+            1
+          ],
+          "acessos": [
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "comedouro",
+          "comodo": "manejo",
+          "rect": [
+            2,
+            6,
+            4,
+            6
+          ],
+          "acessos": [
+            [
+              3,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "bebedouro",
+          "comodo": "manejo",
+          "rect": [
+            9,
+            6,
+            10,
+            6
+          ],
+          "acessos": [
+            [
+              9,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "sacos",
+          "comodo": "deposito",
+          "rect": [
+            9,
+            1,
+            11,
+            1
+          ],
+          "acessos": [
+            [
+              10,
+              2
+            ]
+          ]
+        }
+      ],
+      "postos": [],
+      "acabamento": "Ninhos, poleiros, alimentação, ventilação e manutenção. Portinhola animal ainda requer levantamento de fachada.",
+      "rows": [
+        "############## ",
+        "#XXbbXXb#XXXc# ",
+        "#bbbbbbb#cccc# ",
+        "#bbbbbbb#cccc# ",
+        "###++#####+### ",
+        "#aaaaaaaaaaaa# ",
+        "#aXXXaaaaXXaa# ",
+        "#aaaaaaaaaaaa# ",
+        "#aaaaaaaaaaaa# ",
+        "#aaaaaaaaaaaa# ",
+        "#aaaaaaaaaaaa# ",
+        "######EE###### "
+      ],
+      "medicao": {
+        "comodos": 3,
+        "portas_internas": 2,
+        "piso": 105,
+        "celulas_livres": 98,
+        "alcancaveis": 98,
+        "publicas": 98
+      }
+    }
+  ]
+}
