@@ -63,6 +63,10 @@ jobs:
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/layout_tests.gd | tee layout.log
           grep -q LAYOUT_TESTES_OK layout.log
+      - name: Arquitetura - porta desenhada, pegada por pixels, sombra, terreiro (MM08-B)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/arquitetura_tests.gd 2>&1 | tee arq.log
+          grep -qx ARQUITETURA_OK arq.log
       - name: Regressao de movimento e publicacao de save
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/continuity_tests.gd 2>&1 | tee continuity.log

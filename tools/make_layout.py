@@ -63,8 +63,9 @@ def obj(i, tipo, x, y, bloqueia, gatilhos=None):
 # casa 128x104: sprite ocupa x 4..11, base na linha 7. Bloqueia x4..11,y2..7 (relativo ao canto x=4,y=7) exceto a soleira (7,7)(8,7) que e porta
 bl = [[dx, dy] for dx in range(0, 8) for dy in range(-5, 1) if not (dy == 0 and dx in (3, 4))]
 obj("casa", "casa", 4, 7, bl, [{"dx": 3, "dy": 0, "tipo": "entrar_casa"}, {"dx": 4, "dy": 0, "tipo": "entrar_casa"}])
-# galinheiro (86x54 px -> x 17..22, base linha 7): bloqueia o corpo; a porta esta na coluna 1 da arte
-bl = [[dx, dy] for dx in range(0, 6) for dy in range(-2, 1) if not (dy == 0 and dx == 1)]
+# galinheiro G8 (90x69 px = 5,6 celulas de largura, base na linha 7): a PORTA desenhada ocupa px 14..32 da arte = celula dx=1 (MM08-B, medido); a portinhola das aves px 58..76 = dx=4.
+# Pegada como a da casa: corpo inteiro (telhado+parede) bloqueado dx 0..5, dy -3..0 (a linha dy=-4 tem so 5 px de beiral), exceto a soleira da porta (1,0), que e o gatilho.
+bl = [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1) if not (dy == 0 and dx == 1)]
 obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinheiro"}])
 # caixa de remessa (32x24)
 obj("caixa", "caixa", 12, 9, [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}])

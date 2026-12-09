@@ -33,7 +33,9 @@ led = json.load(open("ledger/pixellab_ledger.json"))
 check("nenhuma entrada de teo_c/teo_d/galinheiro_e no ledger", not any(e["id"] in ("B_char_teo_c", "B_char_teo_d", "B_galinheiro_e") for e in led["entries"]))
 bad = {"description": "x", "image_size": {"width": 200, "height": 200}, "outline": "single color black outline", "isometric": True, "color_image": M.b64("art_rejeitados/galinheiro_c3.png")}
 e = M.validar("/create-image-bitforge", bad, "construcao", {"/color_image": "referencias/stardew_valley/coop.png"})
-check("bitforge com preto/isometrico/Stardew barrado", len(e) >= 3, e)
+check("bitforge com isometrico/Stardew barrado (e preto barrado fora de construcao)", len(e) >= 2 and not any("outline" in x for x in e), e)
+e_p = M.validar("/create-image-pixflux", dict(bad, isometric=False), "personagem", {})
+check("MM08-B: contorno preto unico so e aceito para construcao (casa_d); personagem continua exigindo selective", any("outline" in x for x in e_p) and not any("outline" in x for x in M.validar("/create-image-pixflux", dict(bad, isometric=False), "construcao", {})), e_p)
 st = {"character_id": "x", "edit_description": "y", "state_name": "z", "no_background": True, "use_color_palette_from_reference": True, "target_palette": M.target_palette()}
 check("state com target_palette.colors + use_color_palette_from_reference barrado (422 real da API, MM07)", any("422" in x for x in M.validar("/create-character-state", st, "personagem")), M.validar("/create-character-state", st, "personagem"))
 st.pop("use_color_palette_from_reference")

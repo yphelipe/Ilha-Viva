@@ -132,14 +132,14 @@
   },
   "galinheiro": {
    "h": [
-    70,
-    110
-   ],
-   "w": [
     64,
     100
    ],
-   "nota_mm08": "MM08: faixa antiga (h 40-56, w 64-88) vinha do galinheiro reprovado 86x54. Medicao local do coop de referencia (so leitura; nada copiado): 96x109 px nativos = 3,9x a altura util do fazendeiro (28 px). Faixa nova h 70-110 (2,5x a 3,9x). F6 = 81x82 (2,9x). Candidato; Yan aprova."
+   "w": [
+    72,
+    100
+   ],
+   "nota_mm08b": "MM08-B (adendo Jarbas): o galinheiro agora segue a linguagem da casa_d (fachada longitudinal). Faixa relativa a casa_d (util 106x87): largura 0,68-0,95x, altura 0,75-1,15x. G8 = 90x69 (0,85x e 0,79x). O coop de referencia local (96x109 px nativos, empena frontal; so leitura) tem proporcao mais alta que uma fachada longitudinal; por isso a altura nao e forcada a 109. A regua NAO certifica perspectiva: ver a comparacao lado a lado e Obsidian/AUDITORIA_ARQUITETURA_MM08.md."
   },
   "casa": {
    "h": [
@@ -265,7 +265,7 @@
   "ui/icone_mao": "icone_ui",
   "ui/painel": "painel_ui",
   "sprites/cerca_h": "cerca",
-  "sprites/galinheiro_f6": "galinheiro",
+  "sprites/galinheiro_g8": "galinheiro",
   "sprites/pinheiro_a": "pinheiro",
   "sprites/cultura_tomate_0": "cultura_estagio0",
   "sprites/cultura_tomate_2": "cultura_estagio2",

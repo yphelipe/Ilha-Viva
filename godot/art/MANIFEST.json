@@ -7730,18 +7730,6 @@
     "evidencia": "qa_local_stardew/galinheiro_stardew_vs_nosso.png"
    }
   },
-  "sprites/galinheiro_f6": {
-   "file": "godot/art/sprites/galinheiro_f6.png",
-   "w": 81,
-   "h": 82,
-   "sha256": "538e50f74191ce5f0cdacc9852bcb1011885b06b2635046731a7e73d4e54a239",
-   "pixellab_job": "D_galinheiro_f6:sync",
-   "ledger_id": "D_galinheiro_f6",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "small wooden chicken coop, front gable end facing the viewer, steep gabled roof of terracotta red shingles, wall of vert"
-  },
   "rejeitados/galinheiro_tentativas_mm08/galinheiro_f1": {
    "file": "art_rejeitados/galinheiro_tentativas_mm08/galinheiro_f1.png",
    "w": 86,
@@ -7837,6 +7825,126 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "tiny turnip, only about 14 pixels tall in the middle of a mostly empty canvas, white and purple bulb with two small gree"
+  },
+  "rejeitados/galinheiro_f6_reprovado_jarbas": {
+   "file": "art_rejeitados/galinheiro_f6_reprovado_jarbas.png",
+   "w": 81,
+   "h": 82,
+   "sha256": "538e50f74191ce5f0cdacc9852bcb1011885b06b2635046731a7e73d4e54a239",
+   "pixellab_job": "D_galinheiro_f6:sync",
+   "ledger_id": "D_galinheiro_f6",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small wooden chicken coop, front gable end facing the viewer, steep gabled roof of terracotta red shingles, wall of vert | MM08: reprovado pelo Jarbas (a15259c): vista de extremidade/canto, beiral inclinado, acabamento plano, porta dominante; difere da casa_d. Reprovacao artistica; o Yan ainda nao viu."
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g1": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g1.png",
+   "w": 90,
+   "h": 48,
+   "sha256": "c235ffe8c681b48d9471271a8e5d134206fe658f8e46cc45cdbb62dcc798d034",
+   "pixellab_job": "D_galinheiro_g1:sync",
+   "ledger_id": "D_galinheiro_g1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic wooden chicken coop, long wall facing the viewer straight on in orthographic front elevation, roof ridge ru | G1: fachada frontal e acabamento da casa, mas galpao baixo 90x48 com telhado que le como plano"
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g2": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g2.png",
+   "w": 78,
+   "h": 85,
+   "sha256": "aec33c3e0597c53b3bdd30117694fe2442ca80593fff25a3ec228922d2b4d0cc",
+   "pixellab_job": "D_galinheiro_g2:sync",
+   "ledger_id": "D_galinheiro_g2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small compact rustic wooden chicken coop, nearly square proportions, long wall facing the viewer straight on in orthogra | G2: proporcao 'quadrada' provoca vista de canto/isometrica (eliminatoria)"
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g3": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g3.png",
+   "w": 110,
+   "h": 79,
+   "sha256": "f863d9d0a5361f890917e89d8fe5e3b68a3b18f916f4d1b9d20d968c6a2ca788",
+   "pixellab_job": "D_galinheiro_g3:sync",
+   "ledger_id": "D_galinheiro_g3",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic wooden chicken coop, long wall facing the viewer straight on in orthographic front elevation, roof ridge ru | G3: 'telhado alto' provoca vista de canto (empena a esquerda, agua lateral)"
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g4": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g4.png",
+   "w": 117,
+   "h": 95,
+   "sha256": "a00740e861b7150b93e9acf025834f2bff567ded00c18a1dc011857a1a58d11b",
+   "pixellab_job": "D_galinheiro_g4:sync",
+   "ledger_id": "D_galinheiro_g4",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic wooden chicken coop, long wall facing the viewer straight on in orthographic front elevation, wide overhang | G4: init forca 120 devolve o gabarito quase intacto (plano, sem textura); bicho escuro no lugar da portinhola"
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g5": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g5.png",
+   "w": 120,
+   "h": 91,
+   "sha256": "713d1b2f48271854a0cf417d772ebda761e79187645735262808754602e28df7",
+   "pixellab_job": "D_galinheiro_g5:sync",
+   "ledger_id": "D_galinheiro_g5",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic wooden chicken coop, long wall facing the viewer straight on in orthographic front elevation, wide overhang | G5: init 40, frontal e bom acabamento, mas telhado vermelho tipo tijolo e sem portinhola das aves"
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g6": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g6.png",
+   "w": 119,
+   "h": 91,
+   "sha256": "7bd21e0d4409061931809e4f63d236eff242c557dc25ae59f74adf073ef8d721",
+   "pixellab_job": "D_galinheiro_g6:sync",
+   "ledger_id": "D_galinheiro_g6",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic log chicken coop like a log farmhouse, long wall facing the viewer straight on in orthographic front elevat | G6: init 60, telhado marrom coerente, mas escamas grandes (escala distinta da casa), porta no centro e sem portinhola"
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g7": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g7.png",
+   "w": 117,
+   "h": 97,
+   "sha256": "a804291e731873d005ae6a1bdef4de96d5ece3117a5b579ee6557b43a5259e98",
+   "pixellab_job": "D_galinheiro_g7:sync",
+   "ledger_id": "D_galinheiro_g7",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic log chicken coop like a log farmhouse, long wall facing the viewer straight on in orthographic front elevat | MM08-B: fachada longitudinal (gabarito v2 init 90 + paleta autoral experimental + contorno/sombreado/detalhe da casa_d); CANDIDATO, nao aprovado. | G7: gabarito 128x104 init 90; melhor acabamento/layout, mas 117x97 = mais largo que a casa_d (106x87) e porta de 29 px ~ altura da protagonista (28): proporcao errada (coop do Stardew ~0.9 da casa)"
+  },
+  "sprites/galinheiro_g8": {
+   "file": "godot/art/sprites/galinheiro_g8.png",
+   "w": 90,
+   "h": 69,
+   "sha256": "75ddfda9ee3c05840192d57c7dbeaa75bd97838213871818aa96306effc1ca9a",
+   "pixellab_job": "D_galinheiro_g8:sync",
+   "ledger_id": "D_galinheiro_g8",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small rustic log chicken coop like a log farmhouse, long wall facing the viewer straight on in orthographic front elevat | MM08-B: fachada longitudinal; gabarito v2 escala 0.75 (96x78) init 90 + paleta autoral experimental + contorno/sombreado/detalhe da casa_d; 90x69 (0.85 da casa); CANDIDATO, nao aprovado"
+  },
+  "rejeitados/galinheiro_tentativas_mm08b/galinheiro_g9": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08b/galinheiro_g9.png",
+   "w": 89,
+   "h": 68,
+   "sha256": "3e42ed482ecb8cb9ce763b9fdec3a841d67a1deb1bd91d439eabc54cbd913eff",
+   "pixellab_job": "D_galinheiro_g9:sync",
+   "ledger_id": "D_galinheiro_g9",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small rustic log chicken coop like a log farmhouse, long wall facing the viewer straight on in orthographic front elevat | G9: portinhola pequena funcionou, mas a porta humana virou arco de caverna e o telhado uma grade regular (menos denso que a casa_d); G8 segue como candidato"
   }
  }
 }

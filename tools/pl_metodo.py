@@ -26,13 +26,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "tools/pixellab_schema.json").read_text())
 
 # ---------------------------------------------------------------- estilo unico (um so lugar; texto e parametros NUNCA divergem)
+OUTLINE_CONSTRUCAO = "single color black outline"   # so familia construcao (paleta forcada remapeia o preto para o escuro da paleta); casa_d = contorno escuro unico
 OUTLINE = "selective outline"          # enum EXATO da API (Outline); contorno escuro-tingido, sem preto puro fechado
 SHADING = "basic shading"
 DETAIL = "medium detail"
 ESTILO = {
     "personagem": "cozy farm-sim pixel art character in the style of classic top-down 3/4 farming RPG, front 3/4 view, orthogonal projection, "
                   "selective dark-tinted outline (never pure black), soft muted warm palette, top-left light, simple readable shapes, large head, small body, ",
-    "construcao": "cozy farm-sim pixel art building, front 3/4 orthogonal view (roof and front wall visible), selective dark-tinted outline, "
+    "construcao": "cozy farm-sim pixel art building, front 3/4 orthogonal view (roof and front wall visible), strong dark outline, "
                   "soft muted warm palette, top-left light, crisp pixels, ",
     "retrato": "cozy farm-sim pixel art character portrait, bust chest-up, front view facing viewer, selective dark-tinted outline (never pure black), soft muted warm palette, "
                "top-left light, gentle expressive eyes, crisp pixels, ",
@@ -201,8 +202,9 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
     # 1) texto e parametro nao podem divergir (a causa raiz do Jarbas)
     if "selective" in desc.lower() and out is not None and out != OUTLINE:
         erros.append(f"outline '{out}' contradiz o texto 'selective outline' (parametro vence o texto)")
-    if out is not None and out != OUTLINE and endpoint not in ("/create-character-state",):
-        erros.append(f"outline deve ser '{OUTLINE}' (enum exato) em todo pedido; recebido '{out}'")
+    permitido = {OUTLINE} | ({OUTLINE_CONSTRUCAO} if familia == "construcao" else set())   # MM08-B: a casa_d (melhor referencia interna) tem contorno escuro unico denso
+    if out is not None and out not in permitido and endpoint not in ("/create-character-state",):
+        erros.append(f"outline deve ser '{OUTLINE}' (enum exato) em todo pedido (construcao tambem aceita '{OUTLINE_CONSTRUCAO}'); recebido '{out}'")
     if endpoint == "/create-character-v3" and corpo.get("reference_image") is None and out is None:
         erros.append("modo do zero sem outline explicito: o default da API e 'single color black outline' (proibido)")
     # 2) perspectiva

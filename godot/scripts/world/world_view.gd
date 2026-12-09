@@ -36,7 +36,7 @@ var animais: Array = []
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
 const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/galinheiro_f6", "ancora": "canto"},
+	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/caixa_a", "ancora": "canto"},
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
 	"pinheiro": {"arte": "sprites/pinheiro_a", "ancora": "pe"},          # conifera perene: sem tinta sazonal
@@ -54,7 +54,7 @@ const SOMBRAS := {
 	"arbusto": {"rx": 13.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"pedra": {"rx": 14.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
-	"galinheiro": {"rx": 34.0, "ry": 4.0, "a": 0.16, "dy": 0.0},
+	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
 }
@@ -87,7 +87,7 @@ func iniciar(s: Object) -> void:
 		if spec.ancora == "pe":
 			sp.position = Vector2(float(int(o.x) * T) + T * 0.5 - w * 0.5, base_y - h)
 		else:
-			sp.position = Vector2(float(int(o.x) * T), base_y - h)
+			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h)
 		sp.y_sort_enabled = true
 		_variar(sp, o, w)
 		if String(o.tipo) in ["arvore", "arbusto"]:

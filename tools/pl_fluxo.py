@@ -210,7 +210,7 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
 
 
 # ----------------------------------------------------------------------------------------------------------------------------- construcao / objeto
-def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites", view=None):
+def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites", view=None, outline=None, shading=None, detail=None, negativo=None):
     """motor 'pixflux' (padrao; custo OBSERVADO 1.0; color_image = paleta forcada, init_image opcional) ou 'bitforge' (custo nao verificado; style_image). Paleta = ativos APROVADOS ou paleta autoral
     liberada (experimental/validada); vazia => nao paga. style/init so de ativo APROVADO. Verificacao de paleta REAL. Resultado e SEMPRE candidato."""
     fontes = paleta if paleta else M.paleta_fontes(fam)
@@ -234,6 +234,10 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     origens = {}
     body = {"description": M.ESTILO[fam] + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": "low top-down", "outline": M.OUTLINE,
             "shading": M.SHADING, "detail": M.DETAIL, "isometric": False}
+    if outline: body["outline"] = outline     # acabamento da familia (MM08-B): construcoes seguem a casa_d = contorno preto unico + sombreado/detalhe altos
+    if shading: body["shading"] = shading
+    if detail: body["detail"] = detail
+    if negativo: body["negative_description"] = negativo
     if view:
         body["view"] = view                   # 'side' = elevacao frontal (low top-down tende a vista de canto/isometrica em construcoes)
     if fam == "construcao":
