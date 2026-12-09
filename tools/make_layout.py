@@ -354,7 +354,7 @@ interior = {"w": 16, "h": 12, "rows": _rows,
                         {"id": "bancos", "tipo": "bancos", "x": 0, "y": 0, "bloqueia": _bl(3, 7, 4, 9)},
                         {"id": "caixa_pedra", "tipo": "caixa_pedra", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
             "cama": _bl(1, 4, 5, 5), "cama_pe": [3, 6],
-            "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 9], "fogao": [[12, 5], [13, 5]]}
+            "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 9], "fogao": [[12, 5], [13, 5]], "fora": [7, 9]}
 # MM12-1: sala da mercearia = arte sprites/interior_mercearia_f1 (256x192, 1:1), implantacao medida sobre a arte (grade de 16 px):
 # balcao (linha 6, colunas 1-14: o vao nas pontas e vedado por colisao, o lojista fica atras), pilha/saco (14,4), sacos (1,9-10), barris (13-14, 8-10); saida pelo tapete (7-9, 11).
 _rows2 = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 7 + ["#" * 7 + "fff" + "#" * 6]

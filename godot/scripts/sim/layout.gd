@@ -125,6 +125,91 @@ func sala_dados(loc: String) -> Dictionary:
 func eh_sala(loc: String) -> bool:
 	return loc == "casa" or salas.has(loc)
 
+## MM15-I: ligação porta/sala derivada dos gatilhos reais. O envelope projetado
+## de colisão NÃO é a planta física. Ainda não habilita recorte de cobertura.
+func portal_sala(loc: String) -> Dictionary:
+	var sd: Dictionary = sala_dados(loc)
+	if sd.is_empty() or not sd.has("fora") or not sd.has("spawn") or not sd.has("saida"):
+		return {}
+	var tipo: String = "entrar_casa" if loc == "casa" else "sala:" + loc
+	var portas: Array[Vector2i] = []
+	var edificio: Dictionary = {}
+	for o in objects:
+		for g in o.get("gatilhos", []):
+			if String(g.tipo) != tipo:
+				continue
+			if not edificio.is_empty() and String(edificio.id) != String(o.id):
+				return {}
+			edificio = o
+			var c := Vector2i(int(o.x) + int(g.dx), int(o.y) + int(g.dy))
+			if c in portas or bloqueada(c):
+				return {}
+			portas.append(c)
+	var saidas: Array[Vector2i] = []
+	for a in sd.saida:
+		var c := Vector2i(int(a[0]), int(a[1]))
+		if c in saidas or sala_bloqueada(c, loc):
+			return {}
+		saidas.append(c)
+	if edificio.is_empty() or not _faixa_soleira(portas) or not _faixa_soleira(saidas):
+		return {}
+	var entrada := Vector2i(int(sd.spawn[0]), int(sd.spawn[1]))
+	var retorno := Vector2i(int(sd.fora[0]), int(sd.fora[1]))
+	if sala_bloqueada(entrada, loc) or entrada in saidas or bloqueada(retorno) or not gatilho(retorno).is_empty():
+		return {}
+	var ancora_externa: Vector2 = _centro_soleira(portas)
+	var ancora_interna: Vector2 = _centro_soleira(saidas)
+	var origem: Vector2 = ancora_externa - ancora_interna
+	var minimo: Vector2i = portas[0]
+	var maximo: Vector2i = portas[0]
+	var celulas: Array[Vector2i] = portas.duplicate()
+	for b in edificio.get("bloqueia", []):
+		celulas.append(Vector2i(int(edificio.x) + int(b[0]), int(edificio.y) + int(b[1])))
+	for c in celulas:
+		minimo.x = mini(minimo.x, c.x)
+		minimo.y = mini(minimo.y, c.y)
+		maximo.x = maxi(maximo.x, c.x)
+		maximo.y = maxi(maximo.y, c.y)
+	var envelope := Rect2i(minimo * Defs.TILE, (maximo - minimo + Vector2i.ONE) * Defs.TILE)
+	var projecao := Rect2i(Vector2i(origem), Vector2i(int(sd.w), int(sd.h)) * Defs.TILE)
+	var pendencias: Array[String] = []
+	if portas.size() != saidas.size():
+		pendencias.append("largura_soleira")
+	if posmod(int(origem.x), Defs.TILE) != 0 or posmod(int(origem.y), Defs.TILE) != 0:
+		pendencias.append("grade_desalinhada")
+	if not envelope.encloses(projecao):
+		pendencias.append("sala_excede_envelope")
+	return {"id": loc, "obj": String(edificio.id), "portas": portas, "saidas": saidas,
+		"entrada": entrada, "retorno": retorno, "ancora_externa": ancora_externa,
+		"ancora_interna": ancora_interna, "origem": origem, "envelope": envelope,
+		"projecao": projecao, "pendencias": pendencias}
+
+static func _faixa_soleira(celulas: Array[Vector2i]) -> bool:
+	if celulas.is_empty():
+		return false
+	var y: int = celulas[0].y
+	var x0: int = celulas[0].x
+	var x1: int = x0
+	for c in celulas:
+		if c.y != y:
+			return false
+		x0 = mini(x0, c.x)
+		x1 = maxi(x1, c.x)
+	return x1 - x0 + 1 == celulas.size()
+
+static func _centro_soleira(celulas: Array[Vector2i]) -> Vector2:
+	var soma := Vector2.ZERO
+	for c in celulas:
+		soma += Vector2(c) * Defs.TILE + Vector2(Defs.TILE * 0.5, Defs.TILE)
+	return soma / float(celulas.size())
+
+## Transformações inversas em pixels nativos. Nenhuma escala ou novo campo no save.
+static func portal_para_mundo(portal: Dictionary, pos_local: Vector2) -> Vector2:
+	return pos_local + Vector2(portal.origem)
+
+static func portal_para_sala(portal: Dictionary, pos_mundo: Vector2) -> Vector2:
+	return pos_mundo - Vector2(portal.origem)
+
 ## Sala interior: terreno 'f' = piso livre, '#' parede, objetos com bloqueio próprio.
 func sala_bloqueada(c: Vector2i, loc: String = "casa") -> bool:
 	var sd: Dictionary = sala_dados(loc)

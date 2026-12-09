@@ -189,8 +189,11 @@ func _gatilhos_de_passo() -> void:
 		var g: Dictionary = lay.gatilho(c)
 		var tipo: String = String(g.get("tipo", ""))
 		if tipo == "entrar_casa":
+			var portal: Dictionary = lay.portal_sala("casa")
+			if portal.is_empty():
+				return
 			loc = "casa"
-			pos = _centro(Vector2i(int(lay.interior.spawn[0]), int(lay.interior.spawn[1])))
+			pos = _centro(portal.entrada)
 			facing = "cima"
 			_ev("entrou_casa")
 		elif tipo.begins_with("sala:"):
@@ -202,7 +205,10 @@ func _gatilhos_de_passo() -> void:
 					_ultimo_gatilho = c
 					_ev("aviso:%s fechada: abre às %dh" % [String(lay.salas[id].nome), int(int(lay.salas[id].abre) / 60)])
 				return
-			var spawn_sala := Vector2i(int(lay.salas[id].spawn[0]), int(lay.salas[id].spawn[1]))
+			var portal: Dictionary = lay.portal_sala(id)
+			if portal.is_empty():
+				return
+			var spawn_sala: Vector2i = portal.entrada
 			var r: Dictionary = vizinhos.residente(id)
 			if not r.is_empty() and r.cell == spawn_sala:
 				if c != _ultimo_gatilho:
@@ -219,11 +225,10 @@ func _gatilhos_de_passo() -> void:
 	else:
 		if lay.sala_saida(c, loc):
 			var de: String = loc
-			if de == "casa":
-				pos = _centro(Vector2i(7, 9))
-			else:
-				var f: Array = lay.sala_dados(de).fora
-				pos = _centro(Vector2i(int(f[0]), int(f[1])))
+			var portal: Dictionary = lay.portal_sala(de)
+			if portal.is_empty():
+				return
+			pos = _centro(portal.retorno)
 			loc = "fazenda"
 			facing = "baixo"
 			_ev("saiu_casa" if de == "casa" else "saiu_" + de)

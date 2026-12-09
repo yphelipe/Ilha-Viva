@@ -92,6 +92,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm12_tests.gd 2>&1 | tee mm12.log
           grep -qx MM12_OK mm12.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm12.log; then exit 1; fi
+      - name: "MM15 - contrato espacial dos portais (coordenadas, entradas, retornos, rejeicoes)"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/portal_tests.gd 2>&1 | tee portais.log
+          grep -qx PORTAIS_OK portais.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' portais.log; then exit 1; fi
       - name: "MM14 - flora tropical por habitat, culturas milho/abobora (compra, epoca, crescimento, estacao)"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm14_tests.gd 2>&1 | tee mm14.log
