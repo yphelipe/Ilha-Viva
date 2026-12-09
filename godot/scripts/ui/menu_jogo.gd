@@ -64,6 +64,7 @@ func _ir(id: String) -> void:
 		"mochila": _mochila()
 		"diario": _diario()
 		"planejar": _planejar()
+		"composto": _compostagem()
 		"pericias": _pericias()
 		"amigos": _amigos()
 		"opcoes": _opcoes()
@@ -253,6 +254,37 @@ func _planejar() -> void:
 		Estilo.rotulo(corpo, fonte, Vector2(80, 184), "%d / %d" % [planejamento_pagina + 1, paginas])
 		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 181), Vector2(68, 16), "Próxima", func() -> void: _mudar_planejamento(1), false)
 		proxima.disabled = planejamento_pagina + 1 >= paginas
+
+	Estilo.botao(corpo, fonte, Vector2(290, 181), Vector2(116, 18), "Compostagem", func() -> void: _ir("composto"), false).name = "abrir_composto"
+
+## Consulta em qualquer lugar; botoes ativos somente diante da porta do galinheiro.
+func _compostagem() -> void:
+	var r: Dictionary = sim.status_composto()
+	var ouro := Color(1, 0.86, 0.45)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Compostagem da fazenda", ouro)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 16), "Transforme resíduos da colheita e cama das galinhas em adubo.")
+	Estilo.rotulo(corpo, fonte, Vector2(0, 36), "Cama do galinheiro: %d / %d" % [r.cama, r.cap])
+	Estilo.rotulo(corpo, fonte, Vector2(0, 50), "Resíduos de plantas: %d / %d" % [r.residuos, r.cap])
+	Estilo.rotulo(corpo, fonte, Vector2(0, 70), "Cada lote: %d de cada material | %d noites | %d adubos" % [r.custo, r.duracao, r.rendimento], ouro)
+	var msg: String = "Nenhum lote em preparo."
+	if int(r.noites) > 0:
+		msg = "Em decomposição: %d noite(s) restante(s)." % int(r.noites)
+	elif int(r.pronto) > 0:
+		msg = "Composto pronto: %d adubos." % int(r.pronto)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 91), msg, Color(0.65, 0.95, 0.65))
+	var iniciar: Button = Estilo.botao(corpo, fonte, Vector2(0, 112), Vector2(116, 24), "Iniciar lote", func() -> void: _acao_composto(false), false)
+	iniciar.name = "iniciar_composto"
+	iniciar.disabled = not bool(r.pode_iniciar)
+	var recolher: Button = Estilo.botao(corpo, fonte, Vector2(126, 112), Vector2(116, 24), "Recolher adubo", func() -> void: _acao_composto(true), false)
+	recolher.name = "recolher_composto"
+	recolher.disabled = not bool(r.pode_recolher)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 144), "Manejo disponível aqui." if r.perto else "Vá até a porta do galinheiro para iniciar ou recolher.")
+	Estilo.botao(corpo, fonte, Vector2(0, 175), Vector2(70, 20), "Voltar", func() -> void: _ir("planejar"), false).name = "voltar_planejar"
+
+func _acao_composto(recolher: bool) -> void:
+	var r: Dictionary = sim.recolher_composto() if recolher else sim.iniciar_composto()
+	_ir("composto")
+	status.text = ("Adubo recolhido!" if recolher else "Lote iniciado!") if r.ok else "Ação indisponível."
 
 func _mudar_planejamento(delta: int) -> void:
 	planejamento_pagina += delta

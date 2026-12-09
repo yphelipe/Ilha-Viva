@@ -3,6 +3,7 @@ extends RefCounted
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
+const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
@@ -19,6 +20,7 @@ var inv: Dictionary = {"semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 6}
 var soil: Dictionary = {}                 # Vector2i -> {"lavrado":bool,"molhado":bool,"cultura":String,"idade":int}
 var remessa: Dictionary = {}              # item -> quantidade (vendida ao dormir)
 var despensa: Dictionary = {}             # estoque da casa, separado da mochila e da remessa
+var composto: Dictionary = Compostagem.novo()
 var ovos_prontos: int = 0
 var galinhas: int = 2
 var loc: String = "fazenda"               # fazenda | casa
@@ -534,6 +536,7 @@ func usar() -> Dictionary:
 			var cu: String = String(s.cultura)
 			inv[Defs.CROPS[cu].item] = int(inv.get(Defs.CROPS[cu].item, 0)) + 1
 			ManejoSolo.colher(s, cu)
+			Compostagem.colher(composto)
 			s.cultura = ""
 			s.idade = 0
 			soil[c] = s
@@ -808,6 +811,39 @@ func cotacao_receita(id: String) -> Dictionary:
 		return {"insumos": insumos, "venda": venda, "delta": venda - insumos, "energia": energia_do_item(id), "energia_insumos": energia_insumos}
 	return {}
 
+## Manejo da composteira junto ao galinheiro: consulta remota, acao somente no local.
+func perto_composto() -> bool:
+	return loc == "fazenda" and String(lay.gatilho(alvo()).get("tipo", "")) == "galinheiro"
+
+func status_composto() -> Dictionary:
+	var r: Dictionary = composto.duplicate()
+	r["perto"] = perto_composto()
+	r["pode_iniciar"] = Compostagem.pode_iniciar(composto) and bool(r.perto)
+	r["pode_recolher"] = int(composto.pronto) > 0 and bool(r.perto)
+	r["cap"] = Compostagem.CAP
+	r["custo"] = Compostagem.CUSTO
+	r["duracao"] = Compostagem.NOITES
+	r["rendimento"] = Compostagem.RENDIMENTO
+	return r
+
+func iniciar_composto() -> Dictionary:
+	if not perto_composto():
+		return {"ok": false, "motivo": "longe"}
+	if not Compostagem.iniciar(composto):
+		return {"ok": false, "motivo": "indisponivel"}
+	_ev("iniciou_composto")
+	return {"ok": true}
+
+func recolher_composto() -> Dictionary:
+	if not perto_composto():
+		return {"ok": false, "motivo": "longe"}
+	if int(composto.pronto) <= 0:
+		return {"ok": false, "motivo": "nao_pronto"}
+	var qtd: int = Compostagem.recolher(composto)
+	inv.adubo = int(inv.get("adubo", 0)) + qtd
+	_ev("fabricou_adubo")
+	return {"ok": true, "qtd": qtd}
+
 func pode_cozinhar(id: String) -> bool:
 	for r in Defs.RECEITAS:
 		if String(r.id) == id:
@@ -956,6 +992,7 @@ func dormir(tarde: bool) -> void:
 	# so as galinhas alimentadas botam (+1 ovo a cada 4 galinhas com humor >= 8); ovos nao coletados se acumulam (limite: 2 por vaga)
 	var extra: int = galinhas / 4 if felicidade >= 8 and alimentadas >= galinhas else 0
 	ovos_prontos = mini(ovos_prontos + alimentadas + extra, vagas_galinheiro * 2)
+	Compostagem.noite(composto, alimentadas)
 	alimentadas = 0
 	# pintinhos crescem; ovos no ninho chocam
 	var novos_pintos: Array = []
@@ -1032,7 +1069,7 @@ func para_dict() -> Dictionary:
 		manejo.append(ManejoSolo.linha(c, s))
 	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
 			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "despensa": despensa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
-			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo,
+			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(),
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
 			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
@@ -1044,7 +1081,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, Defs.SAVE_VERSION]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, Defs.SAVE_VERSION]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
@@ -1164,6 +1201,10 @@ static func validar(d: Variant) -> String:
 		var erro_manejo: String = ManejoSolo.validar(d.solo, d.get("manejo_solo", null))
 		if erro_manejo != "":
 			return erro_manejo
+	if int(d.versao) >= 7:
+		var erro_composto: String = Compostagem.validar(d.get("compostagem", null))
+		if erro_composto != "":
+			return erro_composto
 	return ""
 
 ## Carrega de um dicionário já validado. Devolve "" ou o motivo; em caso de erro o estado atual não é alterado.
@@ -1227,6 +1268,7 @@ func de_dict(d: Variant) -> String:
 		soil[Vector2i(int(s[0]), int(s[1]))] = {"lavrado": int(s[2]) == 1, "molhado": int(s[3]) == 1, "cultura": cultura, "idade": idade, "adubado": s.size() == 7 and int(s[6]) == 1 and cultura != ""}
 	if int(d.versao) >= 6:
 		ManejoSolo.carregar(soil, d.manejo_solo)
+	composto = Compostagem.carregar(d.compostagem) if int(d.versao) >= 7 else Compostagem.novo()
 	return ""
 
 const SAVE_PATH: String = "user://save_slot1.json"

@@ -1,0 +1,17 @@
+# Retomada Claude | próximos trabalhos após MM09-C
+
+Base técnica mais recente: MM09-B `3caa3da` e candidata MM09-C, branch `novo-rpg/mm09c-compostagem`. Consultar Actions e 00_CHECKPOINT antes de integrar; só fast-forward depois dos gates, se a branch principal não tiver divergido. Ler stardew-game-director e stardew-visual integralmente.
+
+## Foco de produção visual (dentro dos tetos já autorizados)
+- Interface: agora slots 32 px, área útil 28 px. Validar amostra original na cena. Não reduzir pixel art por razão não inteira. Verificar carpa e outros ícones existentes primeiro; não gerar lotes antes de vencer comparação.
+- Ambiente: priorizar densidade, transições orgânicas, água/margens, variações de vegetação e composição na mesma família visual da casa. Conferir saldo e autorizações por categoria, não presumir crédito extra.
+- Galinheiro G8 e Teo D continuam candidatos; preservar comparações e aceite Yan. Corrigir abertura de aves/telhado se houver margem autorizada; testar acesso/colisões e silhueta.
+- Composteira física é dependência de arte futura; estudar dimensão, material e localização junto ao galinheiro, integração com estado pronto/em maturação e acesso real. Não gerar fora de teto ou usar placeholder como final. Atualmente a interação é por menu localizado, sem objeto físico.
+
+## Foco paralelo de programação
+- Integrar apenas versões comprovadas e verificar v6/v7, sem downgrade; registrar logs e APK.
+- Dar leitura do solo por canteiro, estudar irrigador como construção/equipamento com arte autorizada, prova de água/cobertura e economia de ações.
+- Expandir diversidade de culturas, NPCs e mundo com fatias jogáveis completas. Evitar acumular sistemas textuais sem integração visual e revisão em cena.
+- Ampliar bots de produção e testar incentivo real da compostagem; cesta anual de culinária não substitui esse teste.
+
+Prioridades propostas por Jarbas; não representam nova autorização financeira, aceite artístico ou ordem irreversível. Meta obrigatória: Stardew Valley melhorado no jogo inteiro.
