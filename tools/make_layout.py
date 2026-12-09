@@ -233,6 +233,7 @@ _ler("vpoco", "poco", 56, 19, [[0, -1], [1, -1], [0, 0], [1, 0]], "Poco da praca
 objects[-1]["gatilhos"][0]["servico"] = "agua"
 objects[-1]["gatilhos"].append(dict(objects[-1]["gatilhos"][0], dx=1))
 _ler("vquadro", "placa", 60, 18, [[0, 0]], "Quadro: encomendas na oficina, feira de estacao na praca.")
+objects[-1]["gatilhos"][0]["servico"] = "agenda"
 _ler("vbanco1", "banco", 53, 22, [[0, 0], [1, 0]], "Banco gasto no meio: Teo almoca aqui em silencio.")
 # MERCEARIA (comercio): caixotes de produto e banco de prosa diante da vitrine
 _ler("vcaixote1", "caixote", 44, 17, [[0, 0], [1, 0]], "Caixotes da Lucia: 'so um por freguês', diz o bilhete.")

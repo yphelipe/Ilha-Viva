@@ -234,6 +234,9 @@ func _agir() -> void:
 		if String(r.tipo) == "oficina":
 			_abrir_catalogo("oficina")
 			return
+		if String(r.tipo) == "quadro":
+			_abrir_quadro()
+			return
 		if String(r.tipo) == "remessa":
 			_abrir_remessa()
 			return
@@ -314,6 +317,11 @@ func _mostrar_historia(marco: String) -> void:
 	h.abrir(fonte, pags)
 	sim.prog.historia_vista.append(marco)
 	h.fechado.connect(_salvar_sessao)
+
+func _abrir_quadro() -> void:
+	var q: CanvasLayer = preload("res://scripts/ui/quadro_povoado.gd").new()
+	_abrir_tela(q)
+	q.abrir(sim, fonte)
 
 func _abrir_catalogo(modo: String = "geral") -> void:
 	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()

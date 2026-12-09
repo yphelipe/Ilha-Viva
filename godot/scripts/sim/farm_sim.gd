@@ -498,6 +498,8 @@ func contexto() -> Dictionary:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
 	var g: Dictionary = lay.gatilho(c)
+	if g.get("servico", "") == "agenda":
+		return {"tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true}
 	if g.get("servico", "") == "agua" and tool_name() == "regador":
 		return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
 	if g.get("tipo", "") == "reservatorio":
@@ -660,7 +662,7 @@ func usar() -> Dictionary:
 			Compostagem.iniciar(composto)
 		"recolher_adubo":
 			inv.adubo = int(inv.get("adubo", 0)) + Compostagem.recolher(composto)
-		"despensa":
+		"despensa", "quadro":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -816,45 +818,108 @@ func pedido_ativo() -> Dictionary:
 static func recompensa_pedido(p: Dictionary) -> int:
 	return int(round(float(p.qtd) * float(Defs.ITENS[String(p.item)].venda) * Defs.PEDIDO_BONUS))
 
-func _gera_pedido() -> Dictionary:
+## Pedidos distintos por oficio, sem multiplicar o numero de contratos por semana.
+## Teo preserva sua tabela anterior. Lucia compra produtos da fazenda para a loja;
+## Bento encomenda comida para a oficina e flores para as mesas que restaura.
+const PEDIDOS_COMUNIDADE := {
+	"lucia": [
+		{"item": "nabo", "qtd": 4, "estacoes": [0,1,2]},
+		{"item": "tomate", "qtd": 3, "estacoes": [1,2]},
+		{"item": "ovo", "qtd": 4},
+		{"item": "flor", "qtd": 3, "estacoes": [0,1,2]},
+		{"item": "sopa_tomate", "qtd": 1, "estacoes": [1,2], "pericia": ["culinaria",2]},
+	],
+	"bento": [
+		{"item": "ovo", "qtd": 4},
+		{"item": "nabo", "qtd": 3, "estacoes": [0,1,2]},
+		{"item": "omelete", "qtd": 2, "pericia": ["culinaria",1]},
+		{"item": "ensopado", "qtd": 1, "pericia": ["culinaria",2]},
+		{"item": "caldo_peixe", "qtd": 1, "pericia": ["culinaria",3]},
+	],
+}
+const MORADORES_PEDIDOS := ["teo", "lucia", "bento"]
+
+func _gera_pedido(morador: String = "teo") -> Dictionary:
+	var tabela: Array = Defs.PEDIDOS if morador == "teo" else PEDIDOS_COMUNIDADE.get(morador, [])
 	var el: Array = []
-	for e in Defs.PEDIDOS:
+	for e in tabela:
 		if e.has("estacoes") and not estacao() in e.estacoes:
 			continue
 		if e.has("pericia") and nivel(String(e.pericia[0])) < int(e.pericia[1]):
+			continue
+		# Flores nao podem ser colhidas no inverno.
+		if String(e.item) == "flor" and estacao() == 3:
 			continue
 		el.append(e)
 	if el.is_empty():
 		return {}
 	var e: Dictionary = el[(day * 7919 + 13) % el.size()]
-	return {"item": String(e.item), "qtd": int(e.qtd), "dia": day, "prazo": day + Defs.PEDIDO_PRAZO_DIAS, "feito": false}
+	var p: Dictionary = {"item": String(e.item), "qtd": int(e.qtd), "dia": day, "prazo": day + Defs.PEDIDO_PRAZO_DIAS, "feito": false}
+	# Campo opcional: saves v9 anteriores sem dono continuam sendo pedidos do Teo.
+	if morador != "teo":
+		p["morador"] = morador
+	return p
 
-## Chamado ao amanhecer: na segunda-feira (ou na primeira vez) o Teo, se ja conhece a fazenda, faz um pedido novo.
+## Uma oportunidade semanal, rotacionada entre moradores conhecidos.
+## Nao substitui um contrato ativo por visitar outro estabelecimento.
 func _atualiza_pedido() -> void:
-	if not vizinhos.amizades.has("teo") or int(vizinhos.amizades.teo.pontos) < 100:
+	var conhecidos: Array = []
+	for id in MORADORES_PEDIDOS:
+		if vizinhos.amizades.has(id) and int(vizinhos.amizades[id].pontos) >= 100:
+			conhecidos.append(id)
+	if conhecidos.is_empty():
 		return
 	var segunda: bool = (day - 1) % 7 == 0
 	if pedido.is_empty() or (segunda and (bool(pedido.feito) or day > int(pedido.prazo) or day - int(pedido.dia) >= 7)):
-		pedido = _gera_pedido()
+		var indice: int = floori(float(day - 1) / 7.0) % conhecidos.size()
+		pedido = _gera_pedido(String(conhecidos[indice]))
 		if not pedido.is_empty():
 			log.append("pedido_novo")
 
-func entregar_pedido() -> Dictionary:
+func dono_pedido(p: Dictionary) -> String:
+	return String(p.get("morador", "teo"))
+
+func _perto_do_morador(id: String) -> bool:
+	if not Moradores.DADOS.has(id) or not _pe_livre(pos):
+		return false
+	if loc == "fazenda":
+		return vizinhos.presente(id) and vizinhos.celula(id) == alvo()
+	var at: Dictionary = lay.sala_dados(loc).get("atendente", {})
+	return not at.is_empty() and String(at.id) == id and lay.sala_aberta(loc, minute) and lay.sala_conversar(alvo(), loc)
+
+func entregar_pedido(morador: String = "") -> Dictionary:
 	var p: Dictionary = pedido_ativo()
 	if p.is_empty():
 		return {"ok": false, "motivo": "sem_pedido"}
-	if not vizinhos.presente("teo"):
-		return {"ok": false, "motivo": "teo_ausente"}
+	var id: String = dono_pedido(p)
+	if morador != "" and morador != id:
+		return {"ok": false, "motivo": "morador_errado"}
+	if not _perto_do_morador(id):
+		return {"ok": false, "motivo": "teo_ausente" if id == "teo" else "morador_ausente"}
 	if int(inv.get(String(p.item), 0)) < int(p.qtd):
 		return {"ok": false, "motivo": "faltam_itens"}
 	inv[String(p.item)] = int(inv[String(p.item)]) - int(p.qtd)
 	var ouro: int = recompensa_pedido(p)
 	gold += ouro
-	vizinhos._ganha("teo", Defs.PEDIDO_AMIZADE)
+	vizinhos._ganha(id, Defs.PEDIDO_AMIZADE)
 	pedido.feito = true
 	_ev("pedido_entregue")
 	_eventos_amizade()
 	return {"ok": true, "ouro": ouro, "pontos": Defs.PEDIDO_AMIZADE}
+
+## Consulta pura para o quadro da praca. Nao aceita, entrega ou cria pedidos.
+func agenda_povoado() -> Dictionary:
+	var p: Dictionary = pedido_ativo().duplicate(true)
+	if not p.is_empty():
+		var id: String = dono_pedido(p)
+		p["morador"] = id
+		p["nome_morador"] = String(Moradores.DADOS[id].nome)
+		p["nome_item"] = String(Defs.ITENS[String(p.item)].nome)
+		p["tem"] = int(inv.get(String(p.item), 0))
+		p["ouro"] = recompensa_pedido(p)
+		p["dias_restantes"] = maxi(0, int(p.prazo) - day)
+		p["destino"] = {"teo": "Procure Teo no povoado ou na lagoa.", "lucia": "Entregue a Lucia no balcao (8h-20h).", "bento": "Entregue a Bento na bancada (7h-18h)."}[id]
+	return {"pedido": p, "feira": proxima_feira(), "feira_aberta": feira_aberta(), "mercearia_aberta": lay.sala_aberta("mercearia",minute), "oficina_aberta": lay.sala_aberta("oficina",minute)}
 
 static func valida_pedido(v: Variant) -> String:
 	if not v is Dictionary:
@@ -873,6 +938,8 @@ static func valida_pedido(v: Variant) -> String:
 		return "pedido fora de faixa"
 	if not v.feito is bool:
 		return "flag de pedido invalida"
+	if v.has("morador") and (not v.morador is String or not v.morador in MORADORES_PEDIDOS):
+		return "morador de pedido invalido"
 	return ""
 
 func comer(item: String) -> Dictionary:
@@ -1447,6 +1514,8 @@ func de_dict(d: Variant) -> String:
 	pedido = {}
 	if d.has("pedido") and not d.pedido.is_empty():
 		pedido = {"item": String(d.pedido.item), "qtd": int(d.pedido.qtd), "dia": int(d.pedido.dia), "prazo": int(d.pedido.prazo), "feito": bool(d.pedido.feito)}
+		if d.pedido.has("morador"):
+			pedido["morador"] = String(d.pedido.morador)
 	feira_feitas = {}
 	for k in d.get("feira_feitas", {}).keys():
 		var fv: Dictionary = d.feira_feitas[k]
