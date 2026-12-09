@@ -110,8 +110,9 @@ def auditar(mapa,dados):
 def testar(mapa,dados):
     _,erros=auditar(mapa,dados)
     assert not erros,erros
-    a=copy.deepcopy(mapa);a["interior"]["spawn"]=[0,0]
-    assert any("sem contrato" in e for e in auditar(a,dados)[1])
+    a=copy.deepcopy(mapa);a["interior"]["spawn"]=[-1,-1]
+    sem_ficha=copy.deepcopy(dados);sem_ficha["contratos"].pop("casa",None)
+    assert any("sem contrato" in e for e in auditar(a,sem_ficha)[1])
     # Controle positivo sintético apenas para teste do contrato.
     s={"w":5,"h":5,"rows":["#####","#fff#","#fff#","#fff#","##f##"],"objetos":[],"spawn":[2,3],"saida":[[2,4]]}
     c={"funcao":"casa teste","implantacao":"fixture","relacao_fachada":"fixture","expansao":"fixture","evidencia_projeto":"fixture","zonas":[{"id":"entrada","uso":"circulacao","acessos":[[2,3]]},{"id":"repouso","uso":"habitar","acessos":[[1,1]]}]}
