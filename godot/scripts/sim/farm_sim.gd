@@ -8,6 +8,7 @@ const Aves = preload("res://scripts/sim/aves.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
+const SalaSave = preload("res://scripts/sim/sala_save.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
@@ -1437,12 +1438,14 @@ func para_dict() -> Dictionary:
 		var s: Dictionary = soil[c]
 		sl.append([c.x, c.y, 1 if s.lavrado else 0, 1 if s.molhado else 0, String(s.cultura), int(s.idade), 1 if bool(s.get("adubado", false)) else 0])
 		manejo.append(ManejoSolo.linha(c, s))
-	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
+	var d: Dictionary = {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
 			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "despensa": despensa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "aves": Aves.ajustar(aves, galinhas), "loc": loc,
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(), "irrigacao": irrigacao.duplicate(true),
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
 			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
+	SalaSave.registrar(lay, d)
+	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -1451,7 +1454,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
@@ -1463,6 +1466,9 @@ static func validar(d: Variant) -> String:
 		return "localizacao/direcao invalida"
 	if not d.pos is Array or d.pos.size() != 2 or not is_finite(float(d.pos[0])) or not is_finite(float(d.pos[1])):
 		return "posicao invalida"
+	var erro_planta: String = SalaSave.validar_metadados(d)
+	if erro_planta != "":
+		return erro_planta
 	if not d.inv is Dictionary or not d.remessa is Dictionary or not d.solo is Array:
 		return "tipos invalidos"
 	for k in d.inv.keys():
@@ -1590,6 +1596,10 @@ func de_dict(d: Variant) -> String:
 	var motivo: String = validar(d)
 	if motivo != "":
 		return motivo
+	# Preflight espacial antes de qualquer mutação do estado atual.
+	var ajuste: Dictionary = SalaSave.preparar(lay, d)
+	if String(ajuste.erro) != "":
+		return String(ajuste.erro)
 	day = int(d.dia); minute = float(d.minuto); gold = int(d.ouro); energy = int(d.energia); water = int(d.agua); tool_idx = int(d.ferramenta)
 	inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0, "racao": 0}
 	for k in d.inv.keys():
@@ -1640,7 +1650,7 @@ func de_dict(d: Variant) -> String:
 		entregas[k] = int(d.entregas[k])
 	clima = clima_do_dia(int(d.dia))
 	ovos_prontos = int(d.ovos); galinhas = int(d.galinhas); loc = String(d.loc); facing = String(d.facing)
-	pos = Vector2(float(d.pos[0]), float(d.pos[1]))
+	pos = Vector2(ajuste.pos)
 	soil = {}
 	for s in d.solo:
 		var cultura: String = String(s[4])

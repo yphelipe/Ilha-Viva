@@ -2,6 +2,9 @@ extends RefCounted
 ## Constantes e definições do jogo (dados puros). Tile de 16 px (hipótese de piloto do contrato), mapa pequeno da fazenda.
 const TILE: int = 16
 const SAVE_VERSION: int = 9
+## MM15-S: somente mapas com plantas revisadas escrevem v10; executáveis antigos
+## recusam esse save em vez de interpretar coordenadas compactas como antigas.
+const SAVE_VERSION_PLANTAS: int = 10
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)
