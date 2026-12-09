@@ -14,3 +14,10 @@
 - [ ] Todos os repousos/caminhadas passam `tools/check_personagens.py`; ações com ferramentas inspecionadas quadro a quadro, corpo separado do envelope da ferramenta.
 - [ ] Lado a lado no mesmo plano, zoom e câmera: protagonista, NPC, portas, animais e construções. Comparar proporções, âncoras e movimento, não só tamanho do canvas.
 - [ ] Referência Stardew específica, amostra PixelLab original e evidência de revisão. Aprovação artística não inferida de CI ou relatório do produtor.
+
+
+## Gate global (obrigatório em todo lote)
+- [ ] Aplicar [diretriz global e matriz de qualidade](DIRETRIZ_GLOBAL_QUALIDADE.md), inclusive em tarefas sem arte.
+- [ ] Comparar referência específica do sistema, lacuna anterior, experiência em jogo, integração com outros sistemas e profundidade real.
+- [ ] Provar regressões positivas e negativas, save, uso real e validação qualitativa; identificar lacunas ainda impeditivas.
+- [ ] Atualizar GDD, checkpoint, matriz de qualidade e evidências. Não declarar equivalente/superior, diversão ou aprovação do Yan com base apenas em CI.

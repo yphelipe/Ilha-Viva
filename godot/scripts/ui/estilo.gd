@@ -143,13 +143,11 @@ static func slot(pai: Node, fonte: Font, pos: Vector2, tam: Vector2, nome: Strin
 	pai.add_child(b)
 	return b
 
-## Entrada suave de tela: so transparencia e 6 px de deslocamento (nao bloqueia clique nem altera a geometria relativa).
+## Entrada suave sem alterar a geometria interativa. O painel pode mudar de altura
+## enquanto o fade roda (presentes/concurso); um tween de position:y brigava com a ancora.
 static func entrada(no: Control) -> void:
 	if not no.is_inside_tree():
 		return
-	var y0: float = no.position.y
 	no.modulate.a = 0.0
-	no.position.y = y0 + 6.0
-	var tw: Tween = no.create_tween().set_parallel(true)
+	var tw: Tween = no.create_tween()
 	tw.tween_property(no, "modulate:a", 1.0, 0.12)
-	tw.tween_property(no, "position:y", y0, 0.12)

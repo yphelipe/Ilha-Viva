@@ -504,6 +504,10 @@ func _itens_e_slots() -> void:
 	check(slots.size() >= 13 and dlg.caixa.size.y > altura0, "presentes: grade com todos os itens presenteaveis (%d) e caixa cresce para cima" % slots.size())
 	var bottom: float = dlg.caixa.position.y + dlg.caixa.size.y
 	check(bottom <= dlg.get_viewport().get_visible_rect().size.y and dlg.caixa.position.y >= 0.0, "caixa de presentes cabe inteira no viewport")
+	var y_aberto: float = dlg.caixa.position.y
+	await create_timer(0.16).timeout
+	check(is_equal_approx(dlg.caixa.position.y, y_aberto), "fade nao sobrescreve a ancora da grade aberta imediatamente")
+	check(is_equal_approx(dlg.caixa.position.y + dlg.caixa.size.y, roundf(dlg.get_viewport().get_visible_rect().size.y - 10.0)), "borda inferior ancorada 10 px do viewport apos a animacao")
 	dlg._menu_principal()
 	check(is_equal_approx(dlg.caixa.size.y, altura0), "voltar restaura a altura da caixa")
 	dlg.queue_free()

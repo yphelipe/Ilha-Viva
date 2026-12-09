@@ -1,0 +1,49 @@
+# Diretriz global de qualidade | Stardew Valley melhorado
+
+## Decisão obrigatória de Yan, 08/12/2026 (horário de Brasília)
+
+O nível de qualidade de Stardew Valley, melhorado, é requisito do **jogo completo**: jogabilidade, direção artística, conteúdo, sistemas, narrativa, áudio, controles, estabilidade, profundidade, progressão e experiência a longo prazo. Não é apenas uma meta gráfica e não é opcional. Vale para Claude, Jarbas, Codex e qualquer agente, em toda retomada.
+
+Preservar identidade autoral, arte final 100% PixelLab, perspectiva/régua vigentes, Android paisagem offline e ausência de combate do jogador. A equivalência é de qualidade, não de reprodução literal de assets, mapas, personagens, nomes, textos ou minijogos. Multiplayer não entra automaticamente no escopo offline; mudança de escopo exige decisão do Yan. Ecologia e manejo não violento, exploração, relações e decisões rurais devem ocupar a profundidade de gameplay de sistemas que não serão copiados.
+
+## Referências de estudo (consultadas em 08/12/2026)
+
+- https://www.stardewvalley.net/about/ — agricultura, ofícios, comunidade, histórias pessoais, calendário, exploração, projetos comunitários, família, pesca, fabricação, decoração e música.
+- https://www.stardewvalley.net/press/ — amplitude da experiência e adaptação de interface/controles para mobile.
+- https://stardewvalleywiki.com/Perfection — variedade de objetivos de longo prazo e acompanhamento de coleção/progresso; não copiar requisitos nem percentuais.
+- https://www.stardewvalley.net/media/ — estudo visual obrigatório, sem redistribuição de assets.
+
+Usar referências atuais para investigar cada sistema antes de projetar ou concluir. Não converter números de conteúdo da referência em alegações de implementação nossa.
+
+## Matriz de entrega global (estado inicial: checkpoint MM08-B; qualidade ainda NÃO aprovada)
+
+| Frente | Evidência existente registrada | Lacuna que impede paridade | Critério de conclusão observável |
+|---|---|---|---|
+| Arte/cena | casa_d, galinheiro G8 e Teo D candidatos | acabamento, vegetação repetitiva, água/solo, densidade, famílias incompletas | comparativos em cena à mesma escala, arte original, todas as categorias coerentes; aceite Yan |
+| Movimento/controle | deslocamento contínuo, toque nativo, testes de fluxo | animações/interações específicas, leitura e sensação no celular | caminho, ação, contato, interrupção, feedback e uso real em Android sem regressões |
+| Agricultura | nabo, tomate, ferramentas, estações | variedade, calendário, solo, irrigação, processamento, inverno e decisões de cultivo | ciclo completo de cada cultura, etapas visuais, restrições climáticas, estratégias rentáveis variadas, save |
+| Pecuária | galinhas, ovos, humor do bando, reprodução | variedade, abrigos, ações/animações, dieta, saúde, crescimento e manejo | animais com estados e necessidades próprios, interação, circulação, consequências e recuperação; sem combate |
+| Ecologia/clima | clima por estação, chuva/neve, rebrote e limite de pesca | biodiversidade, habitats, causalidade e simulação perceptível | cadeias causais verificáveis entre água, solo, clima, alimentação, fauna e flora; simulação com orçamento de desempenho, sem tarefas maçantes |
+| Comunidade | Teo, rotina, presentes, amizade, pedidos | povoado habitado, NPCs distintos, relações, diálogos e histórias | rotinas por horário/clima, trajetos e encontros, personalidade, mudanças relacionais, eventos com consequências e persistência |
+| Família | nenhuma implementação comprovada neste checkpoint | romance, casamento, filhos, dinâmica doméstica | arco próprio de relacionamento, escolhas e vida familiar, sem copiar personagens/histórias |
+| Propriedade | casa, galinheiro, roça, melhorias | reforma visual progressiva, construções adicionais, interiores e decoração | comprar/construir/reformar, usar acessos reais, colocar móveis, conservar objetos no save e verificar colisões/oclusão |
+| Economia/progressão | catálogo, remessa, perícias, missões e melhorias | caminhos alternativos de progresso, sumidouros significativos e equilíbrio multianual | bots com estratégias diferentes, testes de anos/estações/save, sessões humanas de início/meio/fim, decisões econômicas não dominadas por uma atividade |
+| Exploração/coleções | mapa inicial 40×26 | mundo conectado, lugares, descobertas e objetivos próprios | regiões distintas acessíveis por caminhos lógicos, descobertas e coleções com recompensas, retorno persistente |
+| Pesca/ofícios | duelo de pesca, cozinha, fabricação | espécies/habitats, ferramentas, animações, máquinas e variedade | mecânicas completas com feedback, dificuldade calibrada, escolhas de produção e receitas úteis |
+| Festivais/narrativa | feiras, concursos, cenas Teo, diário | eventos habitados, cenário festivo, histórias e arcos próprios | eventos sazonais jogáveis, rotinas especiais, consequências, cenas/diálogos/áudio e recompensas integrados |
+| UI/acessibilidade | grade, catálogo, diálogos, HUD, controles | ícones, acabamento, legibilidade, feedback e fluxos mobile | toque, navegação, estados vazios/cheios, textos, interrupção e tamanhos de tela sem transbordo; comparação visual e aparelho |
+| Áudio | sons sintéticos provisórios | trilha e efeitos de qualidade profissional, mixagem | audição humana, música/ambiência coerentes por local/estação/hora e controle de volume |
+| Engenharia/Android | CI, testes, APK ARM64, save versionado | teste em S23, desempenho real, estabilidade e recuperação | APK de release validável, boot/frametime/memória em aparelho, toque, sessões longas, suspensão/retorno, save/carga e recuperação |
+| Experiência completa | fatia vertical inicial | começo, meio e fim integrados, longevidade, diversão | sessões reais com caminhos de jogo variados e avaliação do Yan; ausência de bloqueios críticos e sistemas centrais aprovados |
+
+## Gate obrigatório em todos os checkpoints
+
+Para cada frente alterada, documentar: referência concreta, lacuna anterior, decisão de design, implementação, prova técnica, evidência de cena/uso, avaliação qualitativa comparativa e pendências. Usar estados: não iniciado, protótipo, integrado, tecnicamente validado, candidato de qualidade, aprovado por Yan. CI verde não muda automaticamente o estado artístico nem comprova diversão, riqueza, acabamento ou qualidade final.
+
+Critérios eliminatórios: regressão funcional, perda/corrupção de save, ação/colisão incoerente, interface inacessível, arte de outra família, sistemas centrais sem profundidade, ausência de evidência ou aprovação fabricada. Corrigir antes de promover; não esconder pendência nem baixar testes para passar.
+
+A entrega final não se declara equivalente/superior enquanto as frentes centrais tiverem lacunas impeditivas. Não inventar percentuais de progresso sem métricas e evidências; contagem de testes, PNGs e commits não substitui qualidade. O tamanho de cada lote deve priorizar fatias jogáveis completas, não expansão de conteúdo sobre uma base reprovada.
+
+## Orçamento e continuidade
+
+Manter ledger e tetos autorizados por categoria, reserva de 300 e fluxo PixelLab. A autorização geral de objetivo não libera gastos fora do lote aprovado. Atualizar GDD, Obsidian, skill, checkpoint e matriz em cada integração; manter a branch principal protegida de trabalho experimental. Validação e aceite de Yan permanecem necessários.

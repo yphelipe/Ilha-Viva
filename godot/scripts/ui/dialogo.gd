@@ -41,7 +41,6 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 		ret.position = Vector2(11, 14)
 		ret.name = "retrato"
 		caixa.add_child(ret)
-	_base_y = caixa.position.y
 	caixa.mouse_filter = Control.MOUSE_FILTER_STOP
 	caixa.gui_input.connect(_pular)
 	nome = Estilo.rotulo(caixa, fonte, Vector2(14 + dx, 8), "", Color(1, 0.86, 0.45))
@@ -66,11 +65,10 @@ func _limpa() -> void:
 		c.queue_free()
 
 var _tw: Tween
-var _base_y: float = 0.0
 ## Cresce a caixa para cima (ancora embaixo) e posiciona as opcoes; _menu_principal volta ao tamanho normal.
 func _altura(alt: float, y_opcoes: float) -> void:
 	caixa.size.y = alt
-	caixa.position.y = _base_y + ALT - alt
+	caixa.position.y = (get_viewport().get_visible_rect().size.y - alt - 10.0).round()
 	opcoes.position.y = y_opcoes
 
 

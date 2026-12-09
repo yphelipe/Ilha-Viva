@@ -74,6 +74,12 @@ Interação no móvel caixa_pedra existente, sem gerar arte; substituir por móv
 Toda construção segue a linguagem da `casa_d` (fachada longitudinal, cumeeira/beiral horizontais, telhado-faixa, toras/tábuas, contorno escuro único, sombreado detalhado, luz no canto superior esquerdo), em tamanho relativo à casa. **Porta desenhada = célula-gatilho = acesso real** (o jogador atua sobre a porta que vê); pegada de colisão derivada dos pixels; sombra proporcional; terreiro dos animais começa na abertura desenhada. Teste `arquitetura_tests.gd`. Galinheiro: G8 candidato (ver `AUDITORIA_ARQUITETURA_MM08.md`). Celeiro, depósito e casa melhorada seguem a mesma ficha, uma amostra por vez.
 
 
+## Direção global obrigatória (Yan, 08/12/2026, Brasília)
+**Stardew Valley melhorado no jogo completo.** A [matriz global de qualidade](DIRETRIZ_GLOBAL_QUALIDADE.md) passa a reger design e entregas de todos os sistemas, além da diretriz artística já vigente. Ecologia, manejo não violento e identidade própria preservados. Exigir provas de qualidade, integração, profundidade, jogabilidade e validação no Android. Não inferir aceite do Yan nem equivalência pela CI. As lacunas da matriz são pendências, não recursos já implementados.
+
+
 ## MM08-C | Interface: slots nativos (candidato técnico, Jarbas)
 - Grade principal de mochila, despensa, presentes/concursos e HUD usa slot 32×32 com passo 34 e área útil 28×28; 12×3 na mochila, 12×2 por seção da despensa, 10 colunas no diálogo. O painel da mochila passa a 440×260 dentro do viewport lógico 480×270. Catálogo conserva slot compacto 21×21 e 8 entradas por página, com fallback tipográfico explícito. PNGs permanecem originais, sem redimensionamento e sem arte nova; carpa 28×16 cabe, amostras até 28×28 cabem apenas se forem liberadas pelo gate de arte. Ícones maiores ou ausentes não são comprimidos: exibem sigla. Sem alteração de tiles, câmera, simulação ou save.
 - Novos checks cobrem encaixe 1:1, margem de 2 px, rejeição de 29×29, fallback compacto, grade completa do diálogo e alvos da mochila. Execução Godot/CI e captura no S23 ainda pendentes no momento do commit. Não equivale a aprovação visual; comparação de acabamento da interface com Stardew e leitura no aparelho ainda exigidas. Nenhum crédito PixelLab gasto.
+
+- Correção candidata de UI MM08-C: animação de entrada por opacidade, sem deslocar a caixa interativa; diálogo ancorado ao viewport ao expandir/contrair. Regressores verificam a âncora antes e após o fade.

@@ -53,3 +53,7 @@ Não confundir estimativa com teto remoto. Lotes encerrados e categorias sem aut
 - **Não repetir (comprovadamente inadequado):** `view:"low top-down"` em construção; prompts de "proporção quadrada", "telhado alto/íngreme" ou "empena frontal" (viés de canto/isométrico); `init_image` com força 120+ (devolve o gabarito plano) ou 60 (perde o layout); gabarito sem detalhe; escalar/reamostrar para acertar o tamanho; `pixen` para a rota com paleta; pedir "tiny" para a abertura das aves (quebra a porta).
 - **Usar:** `view=side` + `direction=south`, vocabulário da casa, canvas largo, gabarito autoral por escala (`tools/guia_galinheiro_v2.py <escala>`) com porta/abertura decididas antes, init ≈ 90, acabamento da casa, **medir a largura relativa à casa antes de integrar**, `arquitetura_tests.gd` (porta desenhada × gatilho × pegada por pixels × sombra × terreiro).
 - Reprovação do Jarbas é **artística**; só o Yan aprova. Candidato nunca vira aprovado por CI verde.
+
+
+## Escopo global obrigatório
+Yan reiterou em 08/12/2026 (Brasília): Stardew Valley melhorado é meta mínima do **jogo completo**, não somente da arte. Ler `Obsidian/DIRETRIZ_GLOBAL_QUALIDADE.md` em toda retomada e aplicar seus gates inclusive à programação, conteúdo, simulação, progressão e experiência no Android. Esta skill complementa a matriz global; não substitui suas provas. Não copiar assets nem conteúdo literal, não relaxar orçamento, escopo offline ou ausência de combate.
