@@ -103,6 +103,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/feira_tests.gd 2>&1 | tee feira.log
           grep -qx FEIRA_TESTES_OK feira.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' feira.log; then exit 1; fi
+      - name: Feira como acontecimento (Teo na praca no horario, barraca, concurso, premios, save, missao, botao do dialogo)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/feira_evento_tests.gd 2>&1 | tee feira_evento.log
+          grep -qx FEIRA_EVENTO_TESTES_OK feira_evento.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' feira_evento.log; then exit 1; fi
       - name: MM03 pericias, culinaria, pesca, pecuaria, moradores e save v3
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm03_tests.gd 2>&1 | tee mm03.log

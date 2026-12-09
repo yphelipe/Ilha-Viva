@@ -14,7 +14,8 @@ Decisão do Yan (09/12/2026). Está também em `CLAUDE.md` (raiz). **Direção f
 | Família | Situação no jogo | Veredito vs Stardew | Ação |
 |---|---|---|---|
 | **Galinheiro** (`galinheiro_c3`) | 86×54 px, parede clara e telhado fino, frontal | **ELIMINATÓRIO** (construção em outra família: proporção e telhado) vs Coop 96×109 com telhado dominante, parede verde, palheiro e balde | Regerar em 3/4 de cima **frontal** (não isométrico). Tentativa `galinheiro_d` (1,0 crédito) saiu **isométrica**: rejeitada. Estimativa 3–5 créditos → **requer autorização** (restam 1,0 do lote B) |
-| **Teo** (parado + caminhada) | Escala corrigida (28 px = protagonista, régua + lado a lado no jogo); acabamento ainda inferior (reamostragem, contorno preto grosso vs contorno tingido da protagonista) | **ELIMINATÓRIO** (parece de outro acabamento) até regerar | Regerar canvas 32 + caminhada 3 direções ≈ 5 créditos → **requer autorização** |
+| **Teo antigo** (parado + caminhada, `characters/teo`) | Escala corrigida (28 px = protagonista, régua + lado a lado no jogo); acabamento ainda inferior (reamostragem, contorno preto grosso vs contorno tingido da protagonista) | **ELIMINATÓRIO** (parece de outro acabamento) até regerar | Regerar canvas 32 + caminhada 3 direções ≈ 5 créditos → **requer autorização** |
+| **Teo D** (MM07, `characters/teo_d`, parado 8 direções) | 28 px = protagonista, contorno tingido, paleta da família, jovem pescador de gorro dobrado/colete; verificador sem falhas; lado a lado em `evidencias/mm07/teo_d_vs_protagonista.png`. **Ressalvas:** gorro azul (a paleta da protagonista não tem o teal pedido); **sem caminhada** (lote C encerrado); não integrado ao jogo | **CANDIDATO** (comparável em escala/contorno; aprovação é do Yan) | Validar o parado; autorizar 3 × 1,0 para a caminhada |
 | Retrato do Teo | 50×62, sombreamento plano | inferior | refazer junto com o Teo (~1 crédito) |
 | Fazendeira (protagonista) | rig 28 px, contorno tingido | referência interna do projeto; comparável | manter como régua |
 | Casa (`casa_d`) | cabana escura, elevação frontal | **não verificada em detalhe nesta rodada**; visualmente mais austera que a casa do press kit (telhado laranja, varanda, detalhes) | auditar na próxima rodada (candidata a eliminatória) |
@@ -26,3 +27,9 @@ Decisão do Yan (09/12/2026). Está também em `CLAUDE.md` (raiz). **Direção f
 
 ## Situação financeira da correção
 Lote B: 24,0/25 gastos (galinheiro_d 1,0 rejeitado), **1,0 restante**, saldo 1243,4, reserva 300 intacta. Correções pendentes: Teo (~5) + galinheiro (3–5) + UI/ícones + vegetação/culturas: **depende de nova autorização do Yan**; o que depende só de programação (UI em grade) segue sem crédito.
+
+
+## MM07 — veredito (09/12/2026)
+- **Teo C (do zero):** reprovado (contorno 100 % preto, 31 px). **Teo D (estado):** candidato; antigo permanece reprovado e é o que roda no jogo até o Yan validar o D e a caminhada existir.
+- **Galinheiro/arquitetura:** nada gerado. Paleta autoral **proposta** (`Obsidian/paleta_arquitetura_proposta.json`, prancha `evidencias/mm07/paleta_arquitetura_proposta.png`); `gen_sprite` bloqueado até validação do Yan. Lote C não tem mais saldo para o galinheiro: precisa de **novo lote autorizado**.
+- **Comparativo local (não commitado):** `qa_local_stardew/teo_d_vs_stardew.png` (corpo do fazendeiro Stardew do press kit ao lado). O corpo Stardew é ~32 px com chapéu; o nosso 28 px, na régua aprovada da protagonista. Conclusão honesta: **mesma família, ainda sem a riqueza de sombreamento da referência**.

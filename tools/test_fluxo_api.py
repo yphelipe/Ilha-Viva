@@ -335,7 +335,7 @@ def zip_de(imgs):
 ROT = {f"rotations/{d}.png": (PROTA / f"Idle_rotations_{d}.png").read_bytes() for d in ("south", "north", "east", "west")}
 with ambiente() as (T, api), mudo():
     api.zip = zip_de(ROT)
-    r = pl_fluxo.personagem("scratch", "novo_c", ["older farmer"])
+    r = pl_fluxo.personagem("scratch", "novo_c", ["shy slim young man fisherman"])
     d = T / "godot/art/characters/novo_c"
     m = {k: v for k, v in manifesto(T).items() if k.startswith("characters/novo_c")}
     n_png, tem_json = len(list(d.glob("*.png"))), (d / "character.json").exists()
@@ -345,7 +345,7 @@ with ambiente() as (T, api), mudo():
     ruim = dict(ROT); ruim["rotations/east.png"] = teo
     api.zip = zip_de(ruim)
     ativa = T / "godot/art/characters/novo_c"; ativa.mkdir(parents=True); (ativa / "aprovado.png").write_bytes(b"ANTERIOR")
-    r = pl_fluxo.personagem("scratch", "novo_c", ["older farmer"])
+    r = pl_fluxo.personagem("scratch", "novo_c", ["shy slim young man fisherman"])
     m = manifesto(T); snap = snapshot(ativa)
 check("personagem: 1 imagem ruim (Teo atual: contorno preto/escala) reprova o conjunto e a pasta ativa fica intacta", not r.get("ok") and snap == {"aprovado.png": hashlib.sha256(b"ANTERIOR").hexdigest()} and
       len(m) == 4 and all(v["status"] == "rejeitado" for v in m.values()), (r, snap, len(m)))

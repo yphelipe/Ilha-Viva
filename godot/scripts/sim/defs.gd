@@ -42,10 +42,22 @@ const CATALOGO := [
 ]
 ## Feiras sazonais (uma por estacao, dia fixo do calendario): na caixa de remessa o mercado paga `bonus` % a mais pelas categorias (`tipo` de ITENS) premiadas. Sem arte nova.
 const FEIRAS := [
-	{"id": "sementes", "nome": "Feira das Sementes", "estacao": 0, "dia": 13, "bonus": 25, "tipos": ["cultura", "coleta"], "premia": "culturas e flores"},
-	{"id": "pesca", "nome": "Festa da Pescaria", "estacao": 1, "dia": 14, "bonus": 25, "tipos": ["peixe"], "premia": "peixes"},
-	{"id": "colheita", "nome": "Feira da Colheita", "estacao": 2, "dia": 15, "bonus": 30, "tipos": ["cultura", "prato"], "premia": "culturas e pratos"},
-	{"id": "inverno", "nome": "Mercado de Inverno", "estacao": 3, "dia": 12, "bonus": 25, "tipos": ["prato", "animal"], "premia": "pratos e ovos"},
+	{"id": "sementes", "nome": "Feira das Sementes", "estacao": 0, "dia": 13, "bonus": 25, "tipos": ["cultura", "coleta"], "premia": "culturas e flores",
+		"evento": {"abre": 600, "fecha": 1020, "praca": [38, 20], "ambientacao": {"bandeirolas": "verde", "musica": "feira_primavera"},
+			"barracas": [{"dono": "teo", "vende": "peixe", "fala": "Peixe fresco do dia. A lagoa acordou generosa."}],
+			"concurso": {"id": "cesta", "rotulo": "Concurso da Cesta Bonita", "tipos": ["cultura", "coleta"], "premios": [300, 150, 75], "rivais": ["teo", "vila"]}}},
+	{"id": "pesca", "nome": "Festa da Pescaria", "estacao": 1, "dia": 14, "bonus": 25, "tipos": ["peixe"], "premia": "peixes",
+		"evento": {"abre": 600, "fecha": 1080, "praca": [38, 20], "ambientacao": {"bandeirolas": "azul", "musica": "feira_verao"},
+			"barracas": [{"dono": "teo", "vende": "peixe", "fala": "Hoje a lagoa é de todo mundo. Até eu falo mais."}],
+			"concurso": {"id": "maior_peixe", "rotulo": "Concurso do Maior Peixe", "tipos": ["peixe"], "premios": [400, 200, 100], "rivais": ["teo", "vila"]}}},
+	{"id": "colheita", "nome": "Feira da Colheita", "estacao": 2, "dia": 15, "bonus": 30, "tipos": ["cultura", "prato"], "premia": "culturas e pratos",
+		"evento": {"abre": 600, "fecha": 1020, "praca": [38, 20], "ambientacao": {"bandeirolas": "laranja", "musica": "feira_outono"},
+			"barracas": [{"dono": "teo", "vende": "peixe", "fala": "No outono a carpa engorda. Levei as melhores."}],
+			"concurso": {"id": "prato", "rotulo": "Concurso do Prato da Colheita", "tipos": ["prato", "cultura"], "premios": [450, 225, 110], "rivais": ["teo", "vila"]}}},
+	{"id": "inverno", "nome": "Mercado de Inverno", "estacao": 3, "dia": 12, "bonus": 25, "tipos": ["prato", "animal"], "premia": "pratos e ovos",
+		"evento": {"abre": 660, "fecha": 960, "praca": [38, 20], "ambientacao": {"bandeirolas": "branca", "musica": "feira_inverno"},
+			"barracas": [{"dono": "teo", "vende": "peixe", "fala": "Só a truta aguenta o frio. Trouxe as que sobraram."}],
+			"concurso": {"id": "caldo", "rotulo": "Concurso do Caldo Quente", "tipos": ["prato", "animal"], "premios": [350, 175, 90], "rivais": ["teo", "vila"]}}},
 ]
 static func feira_em(est: int, dia_est: int) -> Dictionary:
 	for f in FEIRAS:

@@ -100,6 +100,43 @@ func _menu_principal() -> void:
 		if not p.is_empty() and int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
 			rot = "Entregar"
 		Estilo.botao(opcoes, fonte, Vector2(172, 0), Vector2(80, 18), rot, _pedido, false).name = "pedido"
+	if sim.feira_aberta() and not Moradores.barraca_de(id, sim.feira_evento()).is_empty():
+		Estilo.botao(opcoes, fonte, Vector2(258, 0), Vector2(80, 18), "Concurso", _menu_concurso, false).name = "concurso"
+
+## Concurso da feira (MM07): grade com os itens da mochila que o concurso aceita; tocar inscreve. Uma inscricao por feira.
+func _menu_concurso() -> void:
+	_limpa()
+	var ev: Dictionary = sim.feira_evento()
+	var c: Dictionary = ev.concurso
+	var ja: bool = sim.feira_feitas.has(sim._chave_concurso())
+	var n: int = 0
+	if not ja:
+		for k in ItensUi.ids_ordenados(sim.inv):
+			if String(Defs.ITENS[k].tipo) in c.tipos and int(sim.inv[k]) > 0:
+				var item: String = k
+				var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % 12) * 26, (n / 12) * 26), Vector2(24, 24), "concurso_" + k, func() -> void: _inscrever(item))
+				sl.mostrar(ItensUi.dados_slot(k, int(sim.inv[k])))
+				sl.tooltip_text = String(Defs.ITENS[k].nome)
+				n += 1
+				if n >= 24:
+					break
+	if ja:
+		texto.text = "%s: você já se inscreveu neste ano." % c.rotulo
+	elif n == 0:
+		texto.text = "%s: traga um produto seu (%s). Prêmios: %d / %d / %d de ouro." % [c.rotulo, ", ".join(c.tipos), int(c.premios[0]), int(c.premios[1]), int(c.premios[2])]
+	else:
+		texto.text = "%s. Toque no que quer inscrever. Prêmios: %d / %d / %d." % [c.rotulo, int(c.premios[0]), int(c.premios[1]), int(c.premios[2])]
+	_digita()
+	_altura(ALT + (26.0 if n > 12 else 0.0) + (0.0 if n > 0 else -20.0), 40.0)
+	Estilo.botao(opcoes, fonte, Vector2(0, (26 * (2 if n > 12 else 1) + 2) if n > 0 else 0), Vector2(46, 16), "Voltar", _menu_principal, false).name = "voltar"
+
+func _inscrever(item: String) -> void:
+	var r: Dictionary = sim.concurso_inscrever(item)
+	if r.ok:
+		texto.text = "%s: %dº lugar (%d pontos). %s   +%d ouro" % [r.rotulo, int(r.posicao), int(r.pontos), r.fala, int(r.ouro)]
+	else:
+		texto.text = {"fechada": "A feira já fechou.", "ja_inscrito": "Você já se inscreveu.", "item_invalido": "Isso não entra no concurso."}.get(String(r.motivo), "Não deu.")
+	_menu_principal()
 
 ## Pedido semanal do Teo: mostra o que ele precisa e, com os itens na mochila, entrega pela recompensa.
 func _pedido() -> void:

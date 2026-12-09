@@ -48,11 +48,27 @@ func tipo_de_dia(dia_semana_idx: int, clima: String) -> String:
 		return "abrigo"
 	return "fim" if dia_semana_idx >= 5 else "util"
 
-func _entradas(id: String, tipo: String) -> Array:
+## Barraca do morador na feira de hoje: {dono, vende, fala} ou {} (so quem tem barraca vai a feira).
+static func barraca_de(id: String, feira_ev: Dictionary) -> Dictionary:
+	for b in feira_ev.get("barracas", []):
+		if String(b.dono) == id:
+			return b
+	return {}
+
+## Rotina do dia de feira: sai de casa meia hora antes de abrir, fica na barraca da praca ate fechar, volta para casa (entrada) e some.
+func rotina_feira(id: String, feira_ev: Dictionary) -> Array:
+	var pc: Array = feira_ev.praca
+	var d: Dictionary = DADOS[id]
+	return [{"de": 360, "cell": null}, {"de": int(feira_ev.abre) - 30, "cell": [int(pc[0]), int(pc[1])]},
+			{"de": int(feira_ev.fecha), "cell": [int(d.entrada[0]) - 1, int(d.entrada[1])]}, {"de": int(feira_ev.fecha) + 60, "cell": null}]
+
+func _entradas(id: String, tipo: String, feira_ev: Dictionary = {}) -> Array:
+	if tipo == "feira":
+		return rotina_feira(id, feira_ev)
 	return DADOS[id].rotina[tipo]
 
-func _alvo_wp(id: String, tipo: String, minuto: float) -> int:
-	var r: Array = _entradas(id, tipo)
+func _alvo_wp(id: String, tipo: String, minuto: float, feira_ev: Dictionary = {}) -> int:
+	var r: Array = _entradas(id, tipo, feira_ev)
 	var idx: int = 0
 	for i in range(r.size()):
 		if float(r[i].de) <= minuto:
@@ -104,12 +120,14 @@ func presente(id: String) -> bool:
 
 ## Avanca a rotina em tempo real (dt segundos). `dia_semana_idx`: 0=Seg..6=Dom.
 ## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
-func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = []) -> void:
+func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}) -> void:
 	for id in DADOS.keys():
 		var e: Dictionary = estado[id]
 		var tipo: String = tipo_de_dia(dia_semana_idx, clima)
-		var wp: int = _alvo_wp(id, tipo, minuto)
-		var entrada: Dictionary = _entradas(id, tipo)[wp]
+		if not feira_ev.is_empty() and not barraca_de(id, feira_ev).is_empty():
+			tipo = "feira"                       # dia de feira: quem tem barraca vai a praca, mesmo com mau tempo (barraca coberta)
+		var wp: int = _alvo_wp(id, tipo, minuto, feira_ev)
+		var entrada: Dictionary = _entradas(id, tipo, feira_ev)[wp]
 		if wp != int(e.wp):
 			e.wp = wp
 			var destino: Variant = entrada.cell
@@ -178,15 +196,18 @@ func _ganha(id: String, n: int) -> void:
 	amizades[id].pontos = clampi(int(amizades[id].pontos) + n, 0, PONTOS_MAX)
 
 ## Conversa: 1a do dia rende +20. A fala depende de amizade, clima e estacao (determinista por dia, sem repetir a anterior de forma obvia).
-func conversar(id: String, dia: int, estacao_idx: int, clima: String) -> Dictionary:
+func conversar(id: String, dia: int, estacao_idx: int, clima: String, feira_ev: Dictionary = {}) -> Dictionary:
 	var a: Dictionary = amizades[id]
 	var d: Dictionary = DADOS[id]
 	var rodada: int = int(a.get("conversas", 0))
+	var bar: Dictionary = barraca_de(id, feira_ev) if not feira_ev.is_empty() else {}
 	# 3 de cada 5 falas vem do nivel de amizade; as outras comentam o clima e a estacao (determinista por dia/rodada)
 	var roll: int = (dia * 7 + rodada * 3) % 5
 	var linhas: Array = d.falas[tier(id)]
 	var texto: String = ""
-	if roll <= 2:
+	if not bar.is_empty() and bool(estado[id].presente) and rodada % 2 == 0:
+		texto = String(bar.fala)                 # na barraca, a primeira fala e a da feira
+	elif roll <= 2:
 		texto = linhas[(dia + rodada + roll) % linhas.size()]
 	elif roll == 3 and d.falas_clima.has(clima):
 		texto = d.falas_clima[clima][0]

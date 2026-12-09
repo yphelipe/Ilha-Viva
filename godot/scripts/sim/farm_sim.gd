@@ -189,7 +189,7 @@ static func nome_valido(t: String) -> String:
 
 ## Avanca os moradores em tempo real (chamado pelo laco do jogo e pelos testes).
 func tick_mundo(dt: float) -> void:
-	vizinhos.tick(dt, minute, clima, (day - 1) % 7, _celulas_do_pe() if loc == "fazenda" else [])
+	vizinhos.tick(dt, minute, clima, (day - 1) % 7, _celulas_do_pe() if loc == "fazenda" else [], feira_evento())
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:
@@ -264,6 +264,69 @@ func previsao() -> String:
 ## Feira do dia (Defs.FEIRAS) ou {}. `d` = dia absoluto (padrao: hoje).
 func feira_do_dia(d: int = -1) -> Dictionary:
 	return Defs.feira_em(estacao(d), dia_da_estacao(d))
+
+## Evento da feira de hoje (Defs.FEIRAS[].evento + id/nome) ou {}: horario, praca, barracas dos moradores, concurso, ambientacao.
+func feira_evento() -> Dictionary:
+	var f: Dictionary = feira_do_dia()
+	if f.is_empty() or not f.has("evento"):
+		return {}
+	var ev: Dictionary = f.evento.duplicate(true)
+	ev["feira"] = f.id
+	ev["nome"] = f.nome
+	return ev
+
+func feira_aberta() -> bool:
+	var ev: Dictionary = feira_evento()
+	return not ev.is_empty() and minute >= float(ev.abre) and minute < float(ev.fecha)
+
+## Registro de participacao: uma por feira por ano ("ano_feira"). Salvo no save (opcional: saves antigos nao tem).
+var feira_feitas: Dictionary = {}
+
+func _chave_concurso() -> String:
+	return "%d_%s" % [(day - 1) / (Defs.DIAS_ESTACAO * 4), String(feira_do_dia().get("id", ""))]
+
+## Pontuacao DETERMINISTA de um rival no concurso de hoje (mesmo ano/feira = mesmo resultado; sem sorteio escondido).
+func _pontos_rival(rival: String) -> int:
+	var h: int = hash("%s|%s" % [rival, _chave_concurso()])
+	return 40 + (absi(h) % 80)
+
+## Inscreve um item no concurso da feira de hoje. Exige: feira aberta, na fazenda, ainda nao inscrito neste ano, item do tipo do concurso na mochila.
+## Pontos do jogador = valor base do item (a feira mede capricho, nao bonus). Posicao = 1 + rivais com mais pontos (empate favorece quem se inscreveu).
+## Premio em ouro por posicao (3 premios); amizade com o rival "teo" sobe se o jogador foi ao podio. Devolve {ok, motivo | posicao, pontos, rivais, ouro, fala}.
+func concurso_inscrever(item: String) -> Dictionary:
+	var ev: Dictionary = feira_evento()
+	if ev.is_empty() or not ev.has("concurso"):
+		return {"ok": false, "motivo": "sem_feira"}
+	if not feira_aberta():
+		return {"ok": false, "motivo": "fechada"}
+	if loc != "fazenda":
+		return {"ok": false, "motivo": "fora_da_praca"}
+	var c: Dictionary = ev.concurso
+	var k: String = _chave_concurso()
+	if feira_feitas.has(k):
+		return {"ok": false, "motivo": "ja_inscrito"}
+	if int(inv.get(item, 0)) <= 0 or not String(Defs.ITENS.get(item, {}).get("tipo", "")) in c.tipos:
+		return {"ok": false, "motivo": "item_invalido"}
+	inv[item] = int(inv[item]) - 1
+	var pontos: int = int(Defs.ITENS[item].get("venda", 0)) / 2 + 20
+	var rivais: Array = []
+	var pos: int = 1
+	for r in c.rivais:
+		var pr: int = _pontos_rival(String(r))
+		rivais.append({"id": r, "pontos": pr})
+		if pr > pontos:
+			pos += 1
+	var ouro: int = int(c.premios[pos - 1]) if pos <= c.premios.size() else 0
+	gold += ouro
+	feira_feitas[k] = {"item": item, "posicao": pos, "pontos": pontos, "ouro": ouro}
+	prog.somar("feira_concursos", 1)
+	_ev("feira_concurso")
+	if pos <= 3:
+		_ev("feira_podio")
+	if pos <= 2 and vizinhos.amizades.has("teo"):
+		vizinhos._ganha("teo", 15)
+	var fala: String = "Participar já é bonito. Da próxima vez vai mais longe." if pos > 3 else ("Primeiro lugar. Eu... gostei de perder pra você." if pos == 1 else "Foi por pouco. Mereceu o pódio.")
+	return {"ok": true, "posicao": pos, "pontos": pontos, "rivais": rivais, "ouro": ouro, "fala": fala, "rotulo": c.rotulo}
 
 ## Proxima feira a partir de hoje (inclusive): {feira, dias} (dias 0 = hoje). Sempre existe uma (ha uma por estacao).
 func proxima_feira() -> Dictionary:
@@ -710,7 +773,7 @@ func cozinhar(id: String) -> Dictionary:
 
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
-	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima)
+	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima, feira_evento() if feira_aberta() else {})
 	_ev("conversou_" + id)
 	_eventos_amizade()
 	return r
@@ -900,7 +963,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl,
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict()}
+			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
 static func validar(d: Variant) -> String:
@@ -977,6 +1040,13 @@ static func validar(d: Variant) -> String:
 		return "flores invalidas"
 	if d.has("roupa") and not Aparencia.valida(d.roupa):
 		return "roupa invalida"
+	if d.has("feira_feitas"):
+		if not d.feira_feitas is Dictionary:
+			return "feira_feitas invalido"
+		for k in d.feira_feitas.keys():
+			var v: Variant = d.feira_feitas[k]
+			if not k is String or not v is Dictionary or not v.has("posicao") or int(v.posicao) < 1 or int(v.posicao) > 9 or not v.has("ouro") or int(v.ouro) < 0:
+				return "feira_feitas: entrada invalida"
 	if d.has("pedido"):
 		var pe: String = valida_pedido(d.pedido)
 		if pe != "":
@@ -1048,6 +1118,10 @@ func de_dict(d: Variant) -> String:
 	pedido = {}
 	if d.has("pedido") and not d.pedido.is_empty():
 		pedido = {"item": String(d.pedido.item), "qtd": int(d.pedido.qtd), "dia": int(d.pedido.dia), "prazo": int(d.pedido.prazo), "feito": bool(d.pedido.feito)}
+	feira_feitas = {}
+	for k in d.get("feira_feitas", {}).keys():
+		var fv: Dictionary = d.feira_feitas[k]
+		feira_feitas[String(k)] = {"item": String(fv.get("item", "")), "posicao": int(fv.posicao), "pontos": int(fv.get("pontos", 0)), "ouro": int(fv.ouro)}
 	roupa = int(d.get("roupa", 0)); nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
 	chocando = []; pintos = []
 	for v in d.get("chocando", []):

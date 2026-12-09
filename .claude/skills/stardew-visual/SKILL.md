@@ -34,3 +34,12 @@ Yan reprovou a escala/proporções do Teo e a divergência de linguagem do galin
 
 ## Método de geração corrigido (MM06) — obrigatório antes de qualquer chamada paga
 Ler `Obsidian/METODO_GERACAO_PIXELLAB.md`. Resumo: contorno só `selective outline` (enum exato; texto e parâmetro nunca divergem); personagem em 32×32 por referência/estado/do zero, nunca 48; paleta forçada da família; construção por `bitforge`, `isometric=false`, **só com referência/paleta APROVADA** (`tools/ativos_referencia.json`, nega por padrão: galinheiro, Teo, `art_rejeitados`, culturas e casa_d são reprovados como referência; hoje nenhuma construção está aprovada → `gen_sprite` BLOQUEADO até decisão do Yan); caminhada = `mode=v3` + `template_action=walking` (nunca `template_animation_id` não confirmado); publicação tudo-ou-nada em staging (`tools/pl_fluxo.py`, testada com API simulada em `tools/test_fluxo_api.py`): reprovou um quadro = conjunto inteiro em `art_rejeitados/`, pasta ativa intacta, direções seguintes não pagas, todo quadro no manifesto; altura útil/pé/canvas/paleta calibrados nos quadros aprovados da protagonista (sem exceção para caminhada); dry-run por padrão (`PL_GO=1` só com aceite do Yan); verificar saída (`tools/pl_metodo.py`) e comparar lado a lado no jogo antes de aprovar. Não repetir o mesmo método esperando resultado diferente. Pixels de Stardew nunca entram no gerador.
+
+
+## Aprendizados comprovados do lote C (MM07) — ler antes de qualquer chamada paga
+- **Personagem novo da família = `create-character-state` a partir da protagonista** (custo REAL 10,0; herda escala 28 px, contorno tingido e paleta). `create-character-v3` do zero ignora `outline` ("soft guidance") e não aceita `target_palette`: contorno preto e 31 px (Teo C, 2,0 perdidos). Não repetir.
+- **Nunca levar custo `nao_verificado` como real ao aceite do Yan**: o `state` custou 5× a estimativa. Pedir autorização pelo pior caso ou calibrar antes com uma chamada que caiba no teto.
+- O zip do `state` traz a linhagem da base: publicar só `<state_name>_rotations_*` (`pl_fluxo.so_estado`).
+- Cor fora da paleta da protagonista (gorro teal) vira azul: é decisão de paleta, não de prompt.
+- **Arquitetura**: nenhuma geração de construção sem paleta autoral VALIDADA pelo Yan (`paletas_autorais.arquitetura`, `python tools/paleta_arquitetura.py --validar-yan`). A proposta de 31 cores está em `Obsidian/paleta_arquitetura_proposta.json`. Não aprovar construção inferior para destravar.
+- Teo D é **candidato** (parado 8 direções); caminhada pendente de nova autorização.

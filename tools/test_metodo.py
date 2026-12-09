@@ -13,9 +13,9 @@ def check(nome, cond, info=""):
     global fails
     print(("OK   " if cond else "FAIL ") + nome, "" if cond else info)
     fails += 0 if cond else 1
-rc, o = dry(["tools/gen_char.py", "state", "teo_c", "fazendeira_b", "older male farmer with grey hair and a straw hat"])
+rc, o = dry(["tools/gen_char.py", "state", "teo_c", "fazendeira_b", "shy slim young man fisherman with a folded beanie"])
 check("plano Teo via estado: dry-run validado", "DRY-RUN" in o and "validado" in o and rc == 0, o)
-rc, o = dry(["tools/gen_char.py", "scratch", "teo_d", "older male farmer"])
+rc, o = dry(["tools/gen_char.py", "scratch", "teo_d", "shy slim young man fisherman"])
 check("plano Teo do zero 32x32 com contorno seletivo", "DRY-RUN" in o and "selective outline" in o, o)
 rc, o = dry(["tools/gen_sprite.py", "galinheiro_e", "96", "109", "construcao", "galinheiro", "small chicken coop"])
 check("galinheiro: BLOQUEADO enquanto nao houver paleta/referencia de construcao APROVADA (nada e pago nem simulado)", "BLOQUEADO" in o and rc == 2 and "paleta" in o, o)
