@@ -313,3 +313,7 @@ Gate Python: rejeitar ocupação das áreas reservadas em qualquer lote; control
 
 ## MM14-Q2 | Fonte única de layout
 CI 48318760194 falhou antes do Godot: make_layout.py regenerava as coordenadas antigas. A correção anterior alterou o JSON mas omitiu o gerador. Sincronizados os dois candidatos no gerador (coco_a0 34,11 e bambu_a1 26,11), mantendo os demais IDs e o gate de regeneração byte a byte. Sem flexibilizar testes. CI nova ainda pendente; a revisão visual e S23 continuam pendentes. Nenhum gasto. MM14-A agrícola, run 48317484478, concluído com sucesso.
+
+
+## MM14-Q3 | Regeneração exata
+Run 48320566662: após sincronizar as duas árvores no gerador, a única diferença foi o retorno da flor não sólida flor200_0 em (33,17), anteriormente removida pelo coqueiro. Adotado o JSON efetivamente produzido na CI, verificando igualdade do anterior e alteração exclusiva dessa flor. Total 283 objetos, a flor não bloqueia circulação nem expansão. CI nova pendente; não relaxar gate. Sem gasto nem revisão visual/S23.
