@@ -70,6 +70,16 @@ func _init() -> void:
 	var d10: Dictionary = correto.para_dict()
 	var r10 = FarmSim.new(_piloto())
 	check(r10.de_dict(d10) == "" and r10.pos == correto.pos,"preserva posicao subpixel da mesma revisao")
+	# Publicação real no disco, incluindo o save legado e a reabertura v10.
+	var caminho: String = "user://qa_mm15_sala_save.json"
+	antigo.pos = FarmSim._centro(Vector2i(8,6))
+	check(antigo.salvar(caminho), "grava v9 no disco")
+	var disco = FarmSim.new(_piloto())
+	check(disco.carregar(caminho) == "" and disco.celula() == Vector2i(4,4), "carrega e migra v9 do disco")
+	check(disco.salvar(caminho), "publica v10 atomicamente")
+	var reabre = FarmSim.new(_piloto())
+	check(reabre.carregar(caminho) == "" and reabre.para_dict() == disco.para_dict(), "reabre v10 real")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
 	var base: Dictionary = r10.para_dict()
 	for meta in [{},{"teo":2},{"teo":1,"oficina":1},{"teo":1.5},{"teo":"1"},{"x":1},{"teo":-1}]:
 		var ruim: Dictionary = d10.duplicate(true)
