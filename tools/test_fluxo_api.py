@@ -104,7 +104,7 @@ def ambiente(paleta_construcao=False, go=True, nao_verificado=True):
     reg["paletas"]["construcao"] = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"] if paleta_construcao else []
     (T / "tools/ativos_referencia.json").write_text(json.dumps(reg))
     shutil.copytree(PROTA, T / "godot/art/characters/fazendeira_b", ignore=shutil.ignore_patterns("*.import"))
-    for rel in ("godot/art/sprites/galinheiro_c3.png", "art_rejeitados/galinheiro_c1.png", "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png"):   # ativos REPROVADOS reais (para tentar usa-los)
+    for rel in ("art_rejeitados/galinheiro_c3.png", "art_rejeitados/galinheiro_c1.png", "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png"):   # ativos REPROVADOS reais (para tentar usa-los)
         if (REAL / rel).exists():
             (T / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(REAL / rel, T / rel)
     led = json.loads(json.dumps(LEDGER_REAL)); led["entries"] = []
@@ -294,15 +294,15 @@ with ambiente(paleta_construcao=True) as (T, api), mudo():
 check("sprite: arquivo existente NUNCA e sobrescrito (novo vai para <id>__<ledger_id>.png)", conteudo == b"APROVADO-ANTERIOR" and len(novos) == 1 and r.get("ok"), (conteudo[:12], novos))
 with ambiente(paleta_construcao=True) as (T, api), mudo():
     api.sprite = sprite_bom()
-    r1 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", style_ref="godot/art/sprites/galinheiro_c3.png")
+    r1 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", style_ref="art_rejeitados/galinheiro_c3.png")
     r2 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", style_ref="art_rejeitados/galinheiro_c1.png")
     r3 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", init_ref="art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png")
-    r4 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", paleta=["godot/art/sprites/galinheiro_c3.png"]) if False else None
+    r4 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", paleta=["art_rejeitados/galinheiro_c3.png"]) if False else None
     n = len(api.chamadas)
 check("referencia: galinheiro_c3 (reprovado), art_rejeitados e Teo (reprovado) como style/init NAO passam e nada e pago", all(not r.get("ok") for r in (r1, r2, r3)) and n == 0, (r1, r2, r3, n))
 with ambiente(paleta_construcao=True) as (T, _), mudo():
     try:
-        M.paleta_png(["godot/art/sprites/galinheiro_c3.png"], ".pl_tmp/x.png"); levantou = False
+        M.paleta_png(["art_rejeitados/galinheiro_c3.png"], ".pl_tmp/x.png"); levantou = False
     except ValueError:
         levantou = True
     try:

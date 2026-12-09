@@ -1,10 +1,10 @@
 {
  "nota": "Fonte unica de quais ativos NOSSOS podem servir de referencia/paleta para o gerador PixelLab (MM06, auditoria do Jarbas). Politica: nega por padrao. Um ativo so entra em 'aprovados' com veredito comparavel/superior ao Stardew registrado no manifesto (comparacao_stardew) e aprovacao do Yan. 'reprovados' (prefixos de caminho) vence sempre 'aprovados'.",
  "aprovados": [
-  "godot/art/characters/fazendeira_b/"
+  "godot/art/characters/fazendeira_b/",
+  "tools/guias/"
  ],
  "reprovados": {
-  "godot/art/sprites/galinheiro_": "ELIMINATORIO (diretriz Stardew melhorado): construcao em outra familia, proporcao/telhado errados",
   "art_rejeitados/": "arte rejeitada pelo verificador ou pela revisao: nunca serve de referencia (inclui Teo B reamostrado e Teo C: ELIMINATORIOS; o Teo atual em godot/art/characters/teo e o Teo D, CANDIDATO MM08 ainda nao aprovado como referencia)",
   "godot/art/sprites/cultura_tomate": "culturas inferiores ao Stardew, ainda nao aprovadas como referencia de estilo",
   "godot/art/sprites/icone32_carpa": "amostra de icone nao expandida (qualidade insuficiente)",

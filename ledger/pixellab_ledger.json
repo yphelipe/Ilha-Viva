@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300.0,
- "balance_verified": 1225.400000000001,
- "balance_verified_at": "2026-12-09T00:51:53.479157+00:00",
+ "balance_verified": 1219.400000000001,
+ "balance_verified_at": "2026-12-09T01:00:17.135969+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -64,7 +64,15 @@
     "vegetacao": 8.0
    },
    "scope": "MACROMISSAO 08: Teo (caminhada + retrato), arquitetura (galinheiro e geral), interface (icones e paineis), vegetacao/terreno/agua. Cada familia validada DENTRO do jogo antes de multiplicar geracoes.",
-   "nota_aceite": "09/12/2026 (MM08): Yan autorizou 'o lote D com teto de 60 creditos PixelLab: Teo 12, arquitetura 20, interface 20 e vegetacao/terreno 8. Reserva de 300 intocavel.' e a paleta autoral de arquitetura 'experimentalmente (nao e aprovacao automatica das construcoes resultantes)'. Condicoes: so custos OBSERVADOS nas travas (pixen/pixflux 1.0, animacao v3 1.0/direcao, tileset 1.0); custo desconhecido (bitforge, pro-flash, create-character-pro/state novo) so com calibracao unica e reserva maxima declarada no ledger; nao repetir erro conhecido; validar cada familia no jogo antes de multiplicar."
+   "nota_aceite": "09/12/2026 (MM08): Yan autorizou 'o lote D com teto de 60 creditos PixelLab: Teo 12, arquitetura 20, interface 20 e vegetacao/terreno 8. Reserva de 300 intocavel.' e a paleta autoral de arquitetura 'experimentalmente (nao e aprovacao automatica das construcoes resultantes)'. Condicoes: so custos OBSERVADOS nas travas (pixen/pixflux 1.0, animacao v3 1.0/direcao, tileset 1.0); custo desconhecido (bitforge, pro-flash, create-character-pro/state novo) so com calibracao unica e reserva maxima declarada no ledger; nao repetir erro conhecido; validar cada familia no jogo antes de multiplicar.",
+   "calibracoes": {
+    "bitforge": {
+     "autorizada": true,
+     "categoria": "arquitetura",
+     "reserva_maxima": 2.0,
+     "nota": "MM08: custo do bitforge nunca observado. Uso unico para testar oblique_projection (perspectiva frontal que o pixflux nao entrega: f1/f2 saíram em visao de canto). Exposicao maxima declarada 2.0 (<=0.2% do saldo; dentro dos 20 de arquitetura). Se cobrar mais, bloqueio_financeiro."
+    }
+   }
   }
  },
  "entries": [
@@ -1762,6 +1770,102 @@
    "job_id": "D_retrato_teo_b3:sync",
    "actual": 1.0,
    "balance_after": 1225.400000000001
+  },
+  {
+   "id": "D_galinheiro_f1",
+   "lot": "D",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small wooden chicken coop, front gable facing the viewer, steep gabled roof of terracotta red shingles covering the top ",
+   "balance_before": 1225.400000000001,
+   "created": "2026-12-09T00:54:58.080848+00:00",
+   "job_id": "D_galinheiro_f1:sync",
+   "actual": 1.0,
+   "balance_after": 1224.400000000001
+  },
+  {
+   "id": "D_galinheiro_f2",
+   "lot": "D",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small wooden chicken coop seen straight from the front, flat front facade facing the viewer, symmetric, the roof ridge r",
+   "balance_before": 1224.400000000001,
+   "created": "2026-12-09T00:55:59.302860+00:00",
+   "job_id": "D_galinheiro_f2:sync",
+   "actual": 1.0,
+   "balance_after": 1223.400000000001
+  },
+  {
+   "id": "D_galinheiro_f3",
+   "lot": "D",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small wooden chicken coop, steep gabled roof of terracotta red shingles, wall of vertical brown wooden planks, one four-",
+   "balance_before": 1223.400000000001,
+   "created": "2026-12-09T00:57:14.680929+00:00",
+   "job_id": "D_galinheiro_f3:sync",
+   "actual": 1.0,
+   "balance_after": 1222.400000000001
+  },
+  {
+   "id": "D_galinheiro_f4",
+   "lot": "D",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small wooden chicken coop, steep gabled roof of terracotta red shingles with visible rows of tiles, wall of vertical bro",
+   "balance_before": 1222.400000000001,
+   "created": "2026-12-09T00:57:44.901688+00:00",
+   "job_id": "D_galinheiro_f4:sync",
+   "actual": 1.0,
+   "balance_after": 1221.400000000001
+  },
+  {
+   "id": "D_galinheiro_f5",
+   "lot": "D",
+   "category": "arquitetura",
+   "estimate": 2.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "bitforge",
+   "status": "settled",
+   "endpoint": "/create-image-bitforge",
+   "note": "small wooden chicken coop, front gable end facing the viewer, steep gabled roof of terracotta red shingles, wall of vert",
+   "balance_before": 1221.400000000001,
+   "created": "2026-12-09T00:58:40.872298+00:00",
+   "job_id": "D_galinheiro_f5:sync",
+   "actual": 1.0,
+   "balance_after": 1220.400000000001
+  },
+  {
+   "id": "D_galinheiro_f6",
+   "lot": "D",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small wooden chicken coop, front gable end facing the viewer, steep gabled roof of terracotta red shingles, wall of vert",
+   "balance_before": 1220.400000000001,
+   "created": "2026-12-09T00:59:52.237135+00:00",
+   "job_id": "D_galinheiro_f6:sync",
+   "actual": 1.0,
+   "balance_after": 1219.400000000001
   }
  ]
 }

@@ -3,7 +3,7 @@ python tools/gen_sprite.py <id> <w> <h> <familia:construcao|objeto> <categoria_l
 Motor padrao = pixflux (custo OBSERVADO 1.0; color_image = paleta forcada; init_image aprovado). MOTOR=bitforge so com calibracao no ledger (custo nao verificado). Variaveis:
   STYLE_REF=<png>  INIT_REF=<png> INIT_STRENGTH=300   so ativos APROVADOS em tools/ativos_referencia.json (arte reprovada, art_rejeitados e Stardew sao barrados; hash conferido)
   PALETA="a.png,b.png"  fontes da paleta (aprovadas); padrao = paletas[familia] do registro. Registro vazio (construcao/objeto hoje) = BLOQUEADO, nada e pago.
-  OBLIQUE=1       oblique_projection (3/4 frontal ortogonal); isometric fica SEMPRE false
+  VIEW=side|low top-down|high top-down  (side = fachada frontal)  OBLIQUE=1       oblique_projection (3/4 frontal ortogonal); isometric fica SEMPRE false
 Saida: verificada (contorno, cores, PALETA REAL com tolerancia PALETA_GUIA), tudo-ou-nada em staging, nunca sobrescreve, registrada no manifesto (candidato ou rejeitado)."""
 import os, sys
 sys.path.insert(0, "tools")
@@ -15,5 +15,5 @@ seed = int(sys.argv[7]) if len(sys.argv) > 7 else None
 res = pl_fluxo.sprite(rid, w, h, fam, cat, desc, seed, lot=os.environ.get("LOT", "B"), style_ref=os.environ.get("STYLE_REF"), init_ref=os.environ.get("INIT_REF"),
                       paleta=[p for p in os.environ.get("PALETA", "").split(",") if p] or None, obliquo=os.environ.get("OBLIQUE", "1") == "1",
                       style_strength=int(os.environ.get("STYLE_STRENGTH", "60")), init_strength=int(os.environ.get("INIT_STRENGTH", "300")), motor=os.environ.get("MOTOR", "pixflux"),
-                      destino=os.environ.get("DESTINO", "godot/art/sprites"))
+                      destino=os.environ.get("DESTINO", "godot/art/sprites"), view=os.environ.get("VIEW") or None)
 sys.exit(0 if res.get("ok") or res.get("dry_run") else 2)

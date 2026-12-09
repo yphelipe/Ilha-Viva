@@ -25,13 +25,13 @@ check("plano caminhada: v3 + template_action=walking (enum oficial) + paleta for
       "DRY-RUN" in o and '"template_action": "walking"' in o and "target_palette" in o and "template_animation_id" not in o, o)
 check("walk com template_action nao envia keep_first_frame (422 real MM08)", "keep_first_frame" not in o.split("corpo validado:")[-1] if "corpo validado:" in o else False, o[-400:])
 rc, o = dry(["tools/gen_sprite.py", "x_ref", "96", "109", "construcao", "galinheiro", "coop"])
-env_ref = dict(env, STYLE_REF="godot/art/sprites/galinheiro_c3.png", PALETA="godot/art/characters/fazendeira_b/Idle_rotations_south.png")
+env_ref = dict(env, STYLE_REF="art_rejeitados/galinheiro_c3.png", PALETA="godot/art/characters/fazendeira_b/Idle_rotations_south.png")
 r = subprocess.run([sys.executable, "tools/gen_sprite.py", "x_ref", "96", "109", "construcao", "galinheiro", "coop"], capture_output=True, text=True, env=env_ref)
 check("galinheiro_c3 (reprovado) nao serve de style_image", r.returncode == 2 and "REPROVADO" in r.stdout + r.stderr or "BLOQUEADO" in r.stdout + r.stderr, r.stdout + r.stderr)
 check("dry-run nao grava resposta crua nem ledger", not os.path.exists("godot/art/_respostas/B_char_teo_c.json"))
 led = json.load(open("ledger/pixellab_ledger.json"))
 check("nenhuma entrada de teo_c/teo_d/galinheiro_e no ledger", not any(e["id"] in ("B_char_teo_c", "B_char_teo_d", "B_galinheiro_e") for e in led["entries"]))
-bad = {"description": "x", "image_size": {"width": 200, "height": 200}, "outline": "single color black outline", "isometric": True, "color_image": M.b64("godot/art/sprites/galinheiro_c3.png")}
+bad = {"description": "x", "image_size": {"width": 200, "height": 200}, "outline": "single color black outline", "isometric": True, "color_image": M.b64("art_rejeitados/galinheiro_c3.png")}
 e = M.validar("/create-image-bitforge", bad, "construcao", {"/color_image": "referencias/stardew_valley/coop.png"})
 check("bitforge com preto/isometrico/Stardew barrado", len(e) >= 3, e)
 st = {"character_id": "x", "edit_description": "y", "state_name": "z", "no_background": True, "use_color_palette_from_reference": True, "target_palette": M.target_palette()}

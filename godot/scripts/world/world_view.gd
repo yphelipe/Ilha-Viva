@@ -36,7 +36,7 @@ var animais: Array = []
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
 const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
-	"galinheiro": {"arte": "sprites/galinheiro_c3", "ancora": "canto"},
+	"galinheiro": {"arte": "sprites/galinheiro_f6", "ancora": "canto"},
 	"caixa": {"arte": "sprites/caixa_a", "ancora": "canto"},
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
 	"pinheiro": {"arte": "sprites/pinheiro_a", "ancora": "pe"},          # conifera perene: sem tinta sazonal

@@ -507,7 +507,7 @@ def _cli_custos():
 # ---------------------------------------------------------------- CLI
 def _cli_perfil():
     for rot, c in [("protagonista S", "godot/art/characters/fazendeira_b/Idle_rotations_south.png"), ("teo S (atual)", "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png"),
-                   ("galinheiro_c3", "godot/art/sprites/galinheiro_c3.png"), ("galinha_b", "godot/art/animals/galinha_b/Idle_rotations_south.png")]:
+                   ("galinheiro_c3", "art_rejeitados/galinheiro_c3.png"), ("galinha_b", "godot/art/animals/galinha_b/Idle_rotations_south.png")]:
         p = ROOT / c
         if p.exists():
             print(f"{rot:16s}", perfil(Image.open(p)), verificar_saida(Image.open(p), "personagem" if "galin" not in rot else "objeto"))

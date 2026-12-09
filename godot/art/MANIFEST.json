@@ -1321,18 +1321,6 @@
    "status": "candidato",
    "note": "front elevation view straight on, NOT isometric, NOT diamond-shaped, game object sprite, single leafy deciduous tree, ro"
   },
-  "sprites/galinheiro_b": {
-   "file": "godot/art/sprites/galinheiro_b.png",
-   "w": 75,
-   "h": 50,
-   "sha256": "ec0a75f85d6c0064eec435da701b6c8734a270e336f748854141882e801e99d2",
-   "pixellab_job": "A_galinheiro_b:sync",
-   "ledger_id": "A_galinheiro_b",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixen",
-   "status": "candidato",
-   "note": "small rustic wooden chicken coop, strictly flat orthographic FRONT elevation, symmetrical gable end facing the viewer, n"
-  },
   "sprites/placa_a": {
    "file": "godot/art/sprites/placa_a.png",
    "w": 22,
@@ -3067,25 +3055,6 @@
    "source": "PixelLab /create-image-pixen",
    "status": "rejeitado",
    "note": "small rustic wooden chicken coop with attached hay yard, strictly flat orthographic FRONT elevation, symmetrical gable e | REJEITADO: vista isometrica, incompativel com a elevacao frontal da casa"
-  },
-  "sprites/galinheiro_c3": {
-   "file": "godot/art/sprites/galinheiro_c3.png",
-   "w": 86,
-   "h": 54,
-   "sha256": "f644ee5088bafc09f2ece966386cb2b0b0641c6ed474f413e285017c0b75629a",
-   "pixellab_job": "B_galinheiro_c3:sync",
-   "ledger_id": "B_galinheiro_c3",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixen",
-   "status": "em_revisao_diretriz",
-   "note": "small rustic wooden chicken coop, flat orthographic FRONT elevation like a side-scroller building, symmetrical gable fac",
-   "comparacao_stardew": {
-    "referencia": "construcoes_externas/Coop.png (96x109 px nativos)",
-    "veredito": "eliminatorio",
-    "analise": "Pequeno (86x54 vs 96x109), parede clara de tabuas e telhado fino; no Stardew o telhado de telhas domina ~55% da altura, parede verde vertical, palheiro e balde ao lado, contorno marrom quente grosso. Outra familia visual (construcao pequena generica).",
-    "plano": "Regerar em 3/4 de cima frontal (NAO isometrico: tentativa galinheiro_d falhou), ~96x100, telhado dominante, palheiro/cocho integrados; estimativa 3 a 5 creditos; precisa de autorizacao (restam 1,0 do lote B).",
-    "evidencia": "qa_local_stardew/galinheiro_stardew_vs_nosso.png"
-   }
   },
   "sprites/pinheiro_a": {
    "file": "godot/art/sprites/pinheiro_a.png",
@@ -7741,6 +7710,109 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "shy slim young man fisherman, blue knitted beanie with folded brim, short black hair fringe over forehead, light skin wi | MM08 descartado: tentativa 2: tronco sujo e faixa verde"
+  },
+  "rejeitados/galinheiro_c3": {
+   "file": "art_rejeitados/galinheiro_c3.png",
+   "w": 86,
+   "h": 54,
+   "sha256": "f644ee5088bafc09f2ece966386cb2b0b0641c6ed474f413e285017c0b75629a",
+   "pixellab_job": "B_galinheiro_c3:sync",
+   "ledger_id": "B_galinheiro_c3",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen",
+   "status": "rejeitado",
+   "note": "small rustic wooden chicken coop, flat orthographic FRONT elevation like a side-scroller building, symmetrical gable fac | MM08: substituido pelo galinheiro_f6 (c3: perspectiva/volume inferiores)",
+   "comparacao_stardew": {
+    "referencia": "construcoes_externas/Coop.png (96x109 px nativos)",
+    "veredito": "eliminatorio",
+    "analise": "Pequeno (86x54 vs 96x109), parede clara de tabuas e telhado fino; no Stardew o telhado de telhas domina ~55% da altura, parede verde vertical, palheiro e balde ao lado, contorno marrom quente grosso. Outra familia visual (construcao pequena generica).",
+    "plano": "Regerar em 3/4 de cima frontal (NAO isometrico: tentativa galinheiro_d falhou), ~96x100, telhado dominante, palheiro/cocho integrados; estimativa 3 a 5 creditos; precisa de autorizacao (restam 1,0 do lote B).",
+    "evidencia": "qa_local_stardew/galinheiro_stardew_vs_nosso.png"
+   }
+  },
+  "sprites/galinheiro_f6": {
+   "file": "godot/art/sprites/galinheiro_f6.png",
+   "w": 81,
+   "h": 82,
+   "sha256": "538e50f74191ce5f0cdacc9852bcb1011885b06b2635046731a7e73d4e54a239",
+   "pixellab_job": "D_galinheiro_f6:sync",
+   "ledger_id": "D_galinheiro_f6",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small wooden chicken coop, front gable end facing the viewer, steep gabled roof of terracotta red shingles, wall of vert"
+  },
+  "rejeitados/galinheiro_tentativas_mm08/galinheiro_f1": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08/galinheiro_f1.png",
+   "w": 86,
+   "h": 79,
+   "sha256": "48c2f67ef8cc56f1403b0905b3013e3c1f2fdd97a6a02ec11d944920f18e486a",
+   "pixellab_job": "D_galinheiro_f1:sync",
+   "ledger_id": "D_galinheiro_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small wooden chicken coop, front gable facing the viewer, steep gabled roof of terracotta red shingles covering the top  | MM08 descartado: vista de canto (isometrica) e chao embutido"
+  },
+  "rejeitados/galinheiro_tentativas_mm08/galinheiro_f2": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08/galinheiro_f2.png",
+   "w": 80,
+   "h": 85,
+   "sha256": "88bee074f229581b8dda9b34c6ca3cf3029b0c67cf39f9e9d88bfd51c9d58464",
+   "pixellab_job": "D_galinheiro_f2:sync",
+   "ledger_id": "D_galinheiro_f2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small wooden chicken coop seen straight from the front, flat front facade facing the viewer, symmetric, the roof ridge r | MM08 descartado: vista de canto (isometrica)"
+  },
+  "rejeitados/galinheiro_tentativas_mm08/galinheiro_f3": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08/galinheiro_f3.png",
+   "w": 93,
+   "h": 102,
+   "sha256": "430b8d85bf918197b8478971bdde8ab4b759e128625a43dc0e4dac4f86c3970c",
+   "pixellab_job": "D_galinheiro_f3:sync",
+   "ledger_id": "D_galinheiro_f3",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small wooden chicken coop, steep gabled roof of terracotta red shingles, wall of vertical brown wooden planks, one four- | MM08 descartado: copia chapada do gabarito (init 400)"
+  },
+  "rejeitados/galinheiro_tentativas_mm08/galinheiro_f4": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08/galinheiro_f4.png",
+   "w": 91,
+   "h": 102,
+   "sha256": "3daf23b8e781041748f203bb21e4c51e2e39018ac3c104d01548cb43a6a360e1",
+   "pixellab_job": "D_galinheiro_f4:sync",
+   "ledger_id": "D_galinheiro_f4",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small wooden chicken coop, steep gabled roof of terracotta red shingles with visible rows of tiles, wall of vertical bro | MM08 descartado: copia chapada do gabarito (init 200)"
+  },
+  "rejeitados/galinheiro_tentativas_mm08/galinheiro_f5": {
+   "file": "art_rejeitados/galinheiro_tentativas_mm08/galinheiro_f5.png",
+   "w": 71,
+   "h": 83,
+   "sha256": "196f84887f5025b02ec80840995aabcfc7c8fb282a58da55dbcce8039111faf4",
+   "pixellab_job": "D_galinheiro_f5:sync",
+   "ledger_id": "D_galinheiro_f5",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-bitforge (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small wooden chicken coop, front gable end facing the viewer, steep gabled roof of terracotta red shingles, wall of vert | MM08 descartado: bitforge: isometrica, ignorou a paleta, chao embutido"
+  },
+  "rejeitados/galinheiro_b": {
+   "file": "art_rejeitados/galinheiro_b.png",
+   "w": 75,
+   "h": 50,
+   "sha256": "ec0a75f85d6c0064eec435da701b6c8734a270e336f748854141882e801e99d2",
+   "pixellab_job": "A_galinheiro_b:sync",
+   "ledger_id": "A_galinheiro_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen",
+   "status": "rejeitado",
+   "note": "small rustic wooden chicken coop, strictly flat orthographic FRONT elevation, symmetrical gable end facing the viewer, n | MM08: sprite antigo sem uso (75x50), fora do jogo/APK"
   }
  }
 }
