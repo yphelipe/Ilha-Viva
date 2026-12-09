@@ -57,3 +57,9 @@ Não confundir estimativa com teto remoto. Lotes encerrados e categorias sem aut
 
 ## Escopo global obrigatório
 Yan reiterou em 08/12/2026 (Brasília): Stardew Valley melhorado é meta mínima do **jogo completo**, não somente da arte. Ler `Obsidian/DIRETRIZ_GLOBAL_QUALIDADE.md` em toda retomada e aplicar seus gates inclusive à programação, conteúdo, simulação, progressão e experiência no Android. Esta skill complementa a matriz global; não substitui suas provas. Não copiar assets nem conteúdo literal, não relaxar orçamento, escopo offline ou ausência de combate.
+
+
+## Aprendizados MM10 (comprovados, 09/12/2026)
+- **Terreno:** `/create-tileset` com `lower_base_tile_id` não preserva a paleta do tileset-base: remapear por luminância para a família da grama, manter o original e reconciliar o hash no manifesto. Medir a máscara de manchas antes de capturar (1ª versão rendeu 0 células). Margem de lagoa mais densa lê como ecótono.
+- **Ícones 32 px:** 1 amostra no slot real, depois lote; testar item a item (4/17 ambíguos). Prompt com um único objeto de silhueta distinta; peixe fino sai da régua (altura mín. 14). Itens sem ícone aprovado ficam em sigla até nova autorização; nunca integrar arte duvidosa.
+- Família `objeto` segue bloqueada até paleta aprovada pelo Yan; ver `Obsidian/MM10_STARDEW_MELHORADO.md` (lote E).

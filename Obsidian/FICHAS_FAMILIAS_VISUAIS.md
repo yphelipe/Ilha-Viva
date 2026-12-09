@@ -30,3 +30,7 @@ Mesma ficha, mesmo gabarito por escala, mesma bateria de testes; **uma amostra p
 
 ## Adendo MM08-C | Régua técnica da interface (candidato)
 Slots de inventário e HUD 32×32, passo 34, área útil até 28×28 com margem de 2 px; catálogo compacto 21×21 com fallback textual. Nenhum PNG alterado. A carpa é amostra de encaixe 1:1; a família completa permanece inferior até comparação visual e aceite do Yan. Validação por CI/cena e celular pendentes.
+
+
+## Ícones de item 32 px (MM10, candidato)
+Família `icone`: pixflux 32×32, paleta da protagonista, contorno seletivo escuro-tingido, ~1 objeto de silhueta distinta, visto levemente de cima; classe `icone_item32` (14–32 px, usável 28 no slot de 32). Referência interna: carpa e tomate. Aprovados em cena: 14 itens; reprovados: caldo_peixe, adubo, semente_nabo, molho_peixe, truta. Evidência: `evidencias/mm10/prancha_icones_32.png`.

@@ -265,7 +265,12 @@ func _mato_celulas(L: Object) -> Dictionary:
 	for y in range(L.h):
 		for x in range(L.w):
 			var c: Vector2i = Vector2i(x, y)
-			if _ruido_mato(float(x), float(y)) < MATO_LIMIAR:
+			var limiar: float = MATO_LIMIAR
+			for dy in range(-3, 4):
+				for dx in range(-3, 4):
+					if L.terreno(c + Vector2i(dx, dy)) == "w":
+						limiar = MATO_LIMIAR_MARGEM      # margem de lagoa: vegetacao mais densa junto da agua (ecotono), nunca encostando nela
+			if _ruido_mato(float(x), float(y)) < limiar:
 				continue
 			var livre: bool = true
 			for dy in range(-1, 2):
@@ -277,7 +282,9 @@ func _mato_celulas(L: Object) -> Dictionary:
 				m[c] = true
 	return m
 
+var _mato_cache: Dictionary = {}
 const MATO_LIMIAR := 0.52
+const MATO_LIMIAR_MARGEM := 0.34
 
 func _desenha_terreno() -> void:
 	if sim == null:
@@ -288,7 +295,9 @@ func _desenha_terreno() -> void:
 		_grama_tex = _compoe_grama(L)
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
-	var mato: Dictionary = _mato_celulas(L)
+	if _mato_cache.is_empty():
+		_mato_cache = _mato_celulas(L)      # a mascara e estatica (depende so do mapa base): calcula uma vez, nao a cada redesenho do solo
+	var mato: Dictionary = _mato_cache
 	if not mato.is_empty():
 		var mato_f: Callable = func(c: Vector2i) -> bool: return mato.has(c)
 		for j in range(L.h + 1):
