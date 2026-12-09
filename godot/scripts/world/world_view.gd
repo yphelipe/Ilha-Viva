@@ -617,7 +617,7 @@ func atualizar(dt: float) -> void:
 	# luz do dia
 	var h: float = fposmod(sim.minute / 60.0, 24.0)
 	var c: Color
-	if sim.loc == "casa":
+	if sim.loc != "fazenda":
 		c = Color(1.0, 0.97, 0.92)
 	elif h < 5.5:
 		c = Color(0.45, 0.5, 0.75)
@@ -669,38 +669,51 @@ func _cercas() -> void:
 				px += 26
 			i = j + 1
 
-## Troca entre a fazenda e o interior da casa (interior = um quadro com a sala; a colisão vem do layout).
+## Troca entre a fazenda e uma sala interior (casa ou salas extras: cada uma = um quadro com a sala; a colisão vem do layout).
 var interior_node: Node2D
+var _salas_nodes: Dictionary = {}     # loc -> Node2D (criado sob demanda, com a arte da sala)
+func _no_sala(loc: String) -> Node2D:
+	if _salas_nodes.has(loc):
+		return _salas_nodes[loc]
+	var no: Node2D = Node2D.new()
+	no.z_index = -9
+	add_child(no)
+	var fundo: ColorRect = ColorRect.new()                    # fora da sala: escuro (a arte tem borda escura propria)
+	fundo.color = Color(0.06, 0.045, 0.04)
+	fundo.position = Vector2(-1200, -1200)
+	fundo.size = Vector2(2600, 2600)
+	no.add_child(fundo)
+	var arte: String = "sprites/interior_casa_d" if loc == "casa" else String(sim.lay.sala_dados(loc).get("arte", ""))
+	var tx: Texture2D = Art.tex(arte) if arte != "" else null
+	if tx != null:
+		var sp: Sprite2D = Sprite2D.new()
+		sp.texture = tx
+		sp.centered = false
+		sp.position = Vector2.ZERO
+		no.add_child(sp)
+	no.visible = false
+	_salas_nodes[loc] = no
+	return no
+
 func mostrar_local(loc: String) -> void:
-	var casa: bool = loc == "casa"
-	terreno.visible = not casa
+	var sala: bool = loc != "fazenda"
+	terreno.visible = not sala
 	mundo.visible = true
 	for k in objetos_nodes.keys():
-		objetos_nodes[k].visible = not casa
+		objetos_nodes[k].visible = not sala
 	for c in cultivos_nodes.keys():
-		cultivos_nodes[c].visible = not casa
-	if interior_node == null:
-		interior_node = Node2D.new()
-		interior_node.z_index = -9
-		add_child(interior_node)
-		var fundo: ColorRect = ColorRect.new()                    # fora da sala: escuro (a arte tem borda escura propria)
-		fundo.color = Color(0.06, 0.045, 0.04)
-		fundo.position = Vector2(-1200, -1200)
-		fundo.size = Vector2(2600, 2600)
-		interior_node.add_child(fundo)
-		var tx: Texture2D = Art.tex("sprites/interior_casa_d")
-		if tx != null:
-			var sp: Sprite2D = Sprite2D.new()
-			sp.texture = tx
-			sp.centered = false
-			sp.position = Vector2.ZERO
-			interior_node.add_child(sp)
-	interior_node.visible = casa
+		cultivos_nodes[c].visible = not sala
+	for k in _salas_nodes.keys():
+		_salas_nodes[k].visible = false
+	if sala:
+		_no_sala(loc).visible = true
+	interior_node = _salas_nodes.get("casa", null)
 	if camera != null:
-		if casa:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
+		if sala:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
 			var vp: Vector2 = Vector2(480, 270)
-			var sw: float = float(int(sim.lay.interior.w) * T)
-			var sh: float = float(int(sim.lay.interior.h) * T)
+			var sd: Dictionary = sim.lay.sala_dados(loc)
+			var sw: float = float(int(sd.w) * T)
+			var sh: float = float(int(sd.h) * T)
 			camera.limit_left = int(-(vp.x - sw) * 0.5)
 			camera.limit_top = int(-(vp.y - sh) * 0.5)
 			camera.limit_right = int(sw + (vp.x - sw) * 0.5)

@@ -182,19 +182,13 @@ func _init() -> void:
 		check(v.bloqueada(Vector2i(int(merc.x) + dx, int(merc.y))), "mercearia bloqueia a base (%d)" % dx)
 	for dx in range(0, 6):
 		check(v.bloqueada(Vector2i(int(casa_teo.x) + dx, int(casa_teo.y))), "casa do Teo bloqueia a base (%d)" % dx)
-	check(not v.bloqueada(balcao) and VL.gatilho(balcao).get("tipo", "") == "catalogo", "balcao da mercearia: celula livre com gatilho de catalogo")
+	check(not v.bloqueada(balcao) and String(VL.gatilho(balcao).get("tipo", "")) == "sala:mercearia", "porta da mercearia: celula livre com gatilho que leva a sala (MM12-1; o catalogo fica no balcao interno)")
 	check(not v.bloqueada(porta_teo) and not v.bloqueada(Vector2i(porta_teo.x - 1, porta_teo.y)), "entrada do Teo e celula de retorno da feira livres")
 	var sobre_agua: bool = false
 	for o in VL.objects:
 		if int(o.x) >= 40 and VL.terreno(Vector2i(int(o.x), int(o.y))) == "w":
 			sobre_agua = true
 	check(not sobre_agua, "nenhum objeto do povoado sobre a agua")
-	# atividade util: a compra no catalogo funciona no balcao do povoado (mesmo servico da placa da estrada)
-	v.loc = "fazenda"
-	v.pos = FarmSim._centro(Vector2i(balcao.x, balcao.y + 1))
-	v.facing = "cima"
-	var ctx_b: Dictionary = v.contexto()
-	check(String(ctx_b.get("tipo", "")) == "catalogo" and bool(ctx_b.get("ok", false)), "interagir de frente ao balcao abre o catalogo")
 	# Teo mora no povoado: sai pela porta, anda pela estrada sem teleporte e chega a lagoa; volta andando
 	var tt = FarmSim.new()
 	tt.clima = "sol"

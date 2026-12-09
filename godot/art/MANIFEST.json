@@ -8581,6 +8581,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "small cozy village cottage like a log farmhouse, long wall facing the viewer straight on in orthographic front elevation | MM12-1 integrado em cena como candidato (nao aprovado)"
+  },
+  "sprites/interior_mercearia_f1": {
+   "file": "godot/art/sprites/interior_mercearia_f1.png",
+   "w": 256,
+   "h": 192,
+   "sha256": "e637c3b8ced268e499ea677ccf246437b57694bed1c3c8e21fac348b2f3d8661",
+   "pixellab_job": "F_interior_mercearia_f1:sync",
+   "ledger_id": "F_interior_mercearia_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "interior of a cozy rustic village general store, cutaway room seen straight from the front, wooden plank floor, cream pl | MM12-1 interior integrado como candidato (nao aprovado); margem transparente = fundo escuro do motor"
   }
  }
 }

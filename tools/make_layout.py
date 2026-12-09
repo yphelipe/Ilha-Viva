@@ -197,7 +197,7 @@ def _casa_povo(i, tipo, x0, y0, cols, linhas, gat=None):
     """MM12-1: construcoes do povoado com arte PROPRIA (mercearia 122x94 = 8x6 celulas, casa do Teo 88x76 = 6x5). Pegada = todas as celulas da caixa da arte."""
     bl_ = [[dx, dy] for dx in range(0, cols) for dy in range(-(linhas - 1), 1)]
     obj(i, tipo, x0, y0, bl_, gat or [])
-_casa_povo("mercearia", "mercearia", 44, 16, 8, 6, [{"dx": 5, "dy": 1, "tipo": "catalogo"}, {"dx": 6, "dy": 1, "tipo": "catalogo"}])    # porta/balcao da mercearia (arte propria, porta desenhada em dx 5..6)
+_casa_povo("mercearia", "mercearia", 44, 16, 8, 6, [{"dx": 5, "dy": 1, "tipo": "sala:mercearia"}, {"dx": 6, "dy": 1, "tipo": "sala:mercearia"}])    # porta da mercearia (arte propria, porta desenhada em dx 5..6): entra na sala; o balcao com o catalogo fica DENTRO
 _casa_povo("casa_teo", "casa_teo", 56, 12, 6, 5)                                                                                       # casa do Teo: porta em dx=1 (entrada = celula 57,13)
 obj("placa_povoado", "placa", 41, 19, [[0, 0]])
 obj("placa_mercearia", "placa", 52, 17, [[0, 0]])                # indica a mercearia ao lado da trilha da porta (nao tapa a vitrine)
@@ -257,7 +257,16 @@ interior = {"w": 16, "h": 12, "rows": _rows,
                         {"id": "caixa_pedra", "tipo": "caixa_pedra", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
             "cama": _bl(1, 4, 5, 5), "cama_pe": [3, 6],
             "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 9], "fogao": [[12, 5], [13, 5]]}
+# MM12-1: sala da mercearia = arte sprites/interior_mercearia_f1 (256x192, 1:1), implantacao medida sobre a arte (grade de 16 px):
+# balcao (linha 6, colunas 1-14: o vao nas pontas e vedado por colisao, o lojista fica atras), pilha/saco (14,4), sacos (1,9-10), barris (13-14, 8-10); saida pelo tapete (7-9, 11).
+_rows2 = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 7 + ["#" * 7 + "fff" + "#" * 6]
+salas = {"mercearia": {"nome": "Mercearia", "w": 16, "h": 12, "rows": _rows2, "arte": "sprites/interior_mercearia_f1",
+         "objetos": [{"id": "balcao", "tipo": "balcao", "x": 0, "y": 0, "bloqueia": _bl(1, 6, 14, 6) + _bl(1, 4, 14, 5)},
+                     {"id": "saco_alto", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(14, 4, 14, 4)},
+                     {"id": "sacos", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(1, 9, 1, 10)},
+                     {"id": "barris", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
+         "balcao": _bl(2, 6, 13, 6), "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 10], "fora": [50, 18], "abre": 480, "fecha": 1200}}
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
-out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "expansoes": EXPANSOES}
+out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
 print("layout", W, H, len(objects), "objetos")

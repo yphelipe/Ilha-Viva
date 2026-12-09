@@ -401,6 +401,8 @@ func _eventos_do_log() -> void:
 			_avisos_missao = (_avisos_missao + 1) % 3
 		elif e.begins_with("evento:"):
 			_fila_historias.append(e.substr(7))
+		elif e.begins_with("aviso:"):
+			hud.aviso(e.substr(6), tela + Vector2(-60, -52))
 		elif e == "pinto_nasceu":
 			hud.aviso("Um pintinho nasceu!", Vector2(190, 154))
 		elif e == "pinto_cresceu":

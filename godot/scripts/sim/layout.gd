@@ -9,6 +9,7 @@ var objects: Array = []          # {id, tipo, x, y, bloqueia:[[dx,dy]...], gatil
 var spawn: Vector2i = Vector2i.ZERO
 var expansoes: Array = []        # [{id, nivel, rect:[x0,y0,x1,y1]}]: gramado reservado que vira canteiro ('f') com a melhoria 'roca'
 var interior: Dictionary = {}    # sala "casa": {w,h,rows,objetos,cama:[x,y],porta:[x,y]}
+var salas: Dictionary = {}       # MM12-1: salas extras (id -> {nome,w,h,rows,arte,objetos,saida,spawn,fora,balcao,abre,fecha}); "casa" continua em `interior`
 var _block: Dictionary = {}
 var _cond_de: Dictionary = {}     # id de objeto -> condicao (MM11: reservatorio so existe com a rede de gotejo; decidido em tempo de execucao, nada vai ao save)
 var cond_fn: Callable = Callable()
@@ -27,6 +28,7 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 	l.objects = d.objects
 	l.spawn = Vector2i(int(d.spawn[0]), int(d.spawn[1]))
 	l.interior = d.get("interior", {})
+	l.salas = d.get("salas", {})
 	l.expansoes = d.get("expansoes", [])
 	l._indexar()
 	return l
@@ -99,25 +101,49 @@ func gatilho(c: Vector2i) -> Dictionary:
 				return {"obj": o.id, "tipo": g.tipo}
 	return {}
 
-## Sala interior (casa): terreno 'f' = piso livre, '#' parede, objetos com bloqueio próprio.
-func sala_bloqueada(c: Vector2i) -> bool:
-	var iw: int = int(interior.w)
-	var ih: int = int(interior.h)
+## Dados da sala por id: "casa" = interior original; outros ids vem de `salas` (MM12-1).
+func sala_dados(loc: String) -> Dictionary:
+	if loc == "casa":
+		return interior
+	return salas.get(loc, {})
+
+func eh_sala(loc: String) -> bool:
+	return loc == "casa" or salas.has(loc)
+
+## Sala interior: terreno 'f' = piso livre, '#' parede, objetos com bloqueio próprio.
+func sala_bloqueada(c: Vector2i, loc: String = "casa") -> bool:
+	var sd: Dictionary = sala_dados(loc)
+	if sd.is_empty():
+		return true
+	var iw: int = int(sd.w)
+	var ih: int = int(sd.h)
 	if c.x < 0 or c.y < 0 or c.x >= iw or c.y >= ih:
 		return true
-	if String(interior.rows[c.y]).substr(c.x, 1) == "#":
+	if String(sd.rows[c.y]).substr(c.x, 1) == "#":
 		return true
-	for o in interior.objetos:
+	for o in sd.objetos:
 		for b in o.bloqueia:
 			if Vector2i(int(o.x) + int(b[0]), int(o.y) + int(b[1])) == c:
 				return true
 	return false
 
-func sala_saida(c: Vector2i) -> bool:
-	for q in interior.saida:
+func sala_saida(c: Vector2i, loc: String = "casa") -> bool:
+	for q in sala_dados(loc).get("saida", []):
 		if Vector2i(int(q[0]), int(q[1])) == c:
 			return true
 	return false
+
+## Balcao de atendimento (catalogo) da sala: celulas bloqueadas que o jogador interage de frente.
+func sala_balcao(c: Vector2i, loc: String) -> bool:
+	for q in sala_dados(loc).get("balcao", []):
+		if Vector2i(int(q[0]), int(q[1])) == c:
+			return true
+	return false
+
+## Horario de funcionamento (minutos do dia): sem `abre` a sala esta sempre aberta.
+func sala_aberta(loc: String, minuto: float) -> bool:
+	var sd: Dictionary = sala_dados(loc)
+	return minuto >= float(sd.get("abre", 0)) and minuto < float(sd.get("fecha", 100000))
 
 func sala_cama(c: Vector2i) -> bool:
 	for q in interior.cama:

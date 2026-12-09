@@ -97,7 +97,7 @@ func next_tool() -> void:
 # ---------------------------------------------------------------- movimento
 func bloqueada(c: Vector2i) -> bool:
 	if loc != "fazenda":
-		return lay.sala_bloqueada(c)
+		return lay.sala_bloqueada(c, loc)
 	if lay.bloqueada(c):
 		return true
 	for id in vizinhos.estado.keys():
@@ -176,21 +176,44 @@ func celula() -> Vector2i:
 func alvo() -> Vector2i:
 	return celula() + Defs.DIRS[facing]
 
+var _ultimo_gatilho: Vector2i = Vector2i(-99, -99)    # celula do ultimo aviso de porta (evita repetir o aviso a cada passo)
+
 func _gatilhos_de_passo() -> void:
 	var c: Vector2i = celula()
 	if loc == "fazenda":
 		var g: Dictionary = lay.gatilho(c)
-		if g.get("tipo", "") == "entrar_casa":
+		var tipo: String = String(g.get("tipo", ""))
+		if tipo == "entrar_casa":
 			loc = "casa"
 			pos = _centro(Vector2i(int(lay.interior.spawn[0]), int(lay.interior.spawn[1])))
 			facing = "cima"
 			_ev("entrou_casa")
+		elif tipo.begins_with("sala:"):
+			var id: String = tipo.substr(5)
+			if not lay.salas.has(id):
+				return
+			if not lay.sala_aberta(id, minute):
+				if c != _ultimo_gatilho:
+					_ultimo_gatilho = c
+					_ev("aviso:%s fechada: abre às %dh" % [String(lay.salas[id].nome), int(int(lay.salas[id].abre) / 60)])
+				return
+			loc = id
+			pos = _centro(Vector2i(int(lay.salas[id].spawn[0]), int(lay.salas[id].spawn[1])))
+			facing = "cima"
+			_ev("entrou_" + id)
+		else:
+			_ultimo_gatilho = Vector2i(-99, -99)
 	else:
-		if lay.sala_saida(c):
+		if lay.sala_saida(c, loc):
+			var de: String = loc
+			if de == "casa":
+				pos = _centro(Vector2i(7, 9))
+			else:
+				var f: Array = lay.sala_dados(de).fora
+				pos = _centro(Vector2i(int(f[0]), int(f[1])))
 			loc = "fazenda"
-			pos = _centro(Vector2i(7, 9))
 			facing = "baixo"
-			_ev("saiu_casa")
+			_ev("saiu_casa" if de == "casa" else "saiu_" + de)
 
 # ---------------------------------------------------------------- tempo
 func avancar_minutos(m: float) -> void:
@@ -449,6 +472,10 @@ func planta_em_epoca(cultura: String) -> bool:
 ## O que acontece se o jogador usar a ferramenta atual / interagir na célula alvo. {tipo, rotulo, ok}
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
+	if loc != "fazenda" and loc != "casa":
+		if lay.sala_balcao(c, loc):
+			return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
+		return {"tipo": "nada", "rotulo": "", "ok": false}
 	if loc == "casa":
 		if lay.sala_cama(c):
 			return {"tipo": "dormir", "rotulo": "Dormir", "ok": true}
@@ -1223,7 +1250,7 @@ static func validar(d: Variant) -> String:
 		return "recursos fora de faixa"
 	if int(d.ferramenta) < 0 or int(d.ferramenta) >= Defs.TOOLS.size():
 		return "ferramenta invalida"
-	if not (d.loc in ["fazenda", "casa"]) or not (d.facing in Defs.DIRS.keys()):
+	if not (d.loc in ["fazenda", "casa"] or d.loc in Defs.SALAS_EXTRAS) or not (d.facing in Defs.DIRS.keys()):
 		return "localizacao/direcao invalida"
 	if not d.pos is Array or d.pos.size() != 2 or not is_finite(float(d.pos[0])) or not is_finite(float(d.pos[1])):
 		return "posicao invalida"
