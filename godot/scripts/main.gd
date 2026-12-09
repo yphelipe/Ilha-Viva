@@ -229,7 +229,10 @@ func _agir() -> void:
 			world.tocar_acao(anim)
 			acao_bloqueio = 0.57
 		if String(r.tipo) == "catalogo":
-			_abrir_catalogo()
+			_abrir_catalogo("mercearia" if sim.loc == "mercearia" else "geral")
+			return
+		if String(r.tipo) == "oficina":
+			_abrir_catalogo("oficina")
 			return
 		if String(r.tipo) == "remessa":
 			_abrir_remessa()
@@ -312,10 +315,10 @@ func _mostrar_historia(marco: String) -> void:
 	sim.prog.historia_vista.append(marco)
 	h.fechado.connect(_salvar_sessao)
 
-func _abrir_catalogo() -> void:
+func _abrir_catalogo(modo: String = "geral") -> void:
 	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()
 	_abrir_tela(cat)
-	cat.abrir(sim, fonte)
+	cat.abrir(sim, fonte, modo)
 
 func _abrir_remessa() -> void:
 	var caixa: CanvasLayer = preload("res://scripts/ui/remessa.gd").new()
@@ -436,4 +439,4 @@ func _texto_ok(t: String) -> String:
 	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
-	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso"}.get(m, "Nao da")
+	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso", "loja_fechada": "Atendimento fechado"}.get(m, "Nao da")

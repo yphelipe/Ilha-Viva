@@ -229,6 +229,9 @@ obj("placa_mercearia", "placa", 51, 19, [[0, 0]])                               
 # PRACA: barraca (noroeste), poco (centro), quadro (nordeste), banco (sul). Sem retangulo de mobiliario: cada peca tem funcao e texto.
 _ler("vmesa", "mesa_feira", 53, 18, [[0, 0], [1, 0], [2, 0]], "Barraca da praca: dia de feira, cada morador monta a sua.", 1)
 _ler("vpoco", "poco", 56, 19, [[0, -1], [1, -1], [0, 0], [1, 0]], "Poco da praca: agua fria e doce. A corda e nova, o balde nao.")
+# MM13-S: o poco fornece agua ao regador; observacao continua com outras ferramentas.
+objects[-1]["gatilhos"][0]["servico"] = "agua"
+objects[-1]["gatilhos"].append(dict(objects[-1]["gatilhos"][0], dx=1))
 _ler("vquadro", "placa", 60, 18, [[0, 0]], "Quadro: encomendas na oficina, feira de estacao na praca.")
 _ler("vbanco1", "banco", 53, 22, [[0, 0], [1, 0]], "Banco gasto no meio: Teo almoca aqui em silencio.")
 # MERCEARIA (comercio): caixotes de produto e banco de prosa diante da vitrine
@@ -388,6 +391,8 @@ salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "
                  {"cells": _bl(1, 6, 1, 8), "texto": "Caixa de pregos separados por tamanho."},
                  {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
     "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
+# MM13-S: mesa do escritorio de Bento, separada da conversa na bancada.
+salas["oficina"]["encomendas"] = [[12,4]]
 # MM13-T: materiais por finalidade, sobre a mesma camada de terreno 'p'.
 # Nenhuma mudanca de colisao, cultivos, rotas ou save. A arte so entra apos
 # tileset PixelLab completo, manifesto e gate de procedencia.

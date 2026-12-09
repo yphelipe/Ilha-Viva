@@ -110,7 +110,10 @@ func gatilho(c: Vector2i) -> Dictionary:
 			continue
 		for g in o.get("gatilhos", []):
 			if Vector2i(int(o.x) + int(g.dx), int(o.y) + int(g.dy)) == c:
-				return {"obj": o.id, "tipo": g.tipo, "texto": String(g.get("texto", ""))}
+				var r: Dictionary = {"obj": o.id, "tipo": g.tipo, "texto": String(g.get("texto", ""))}
+				if g.has("servico"):
+					r["servico"] = String(g.servico)
+				return r
 	return {}
 
 ## Dados da sala por id: "casa" = interior original; outros ids vem de `salas` (MM12-1).
@@ -153,6 +156,12 @@ func sala_balcao(c: Vector2i, loc: String) -> bool:
 	return false
 
 ## Celulas do balcao diante da atendente: interagir ali e conversar com ela (o resto do balcao abre o catalogo).
+func sala_encomendas(c: Vector2i, loc: String) -> bool:
+	for q in sala_dados(loc).get("encomendas", []):
+		if Vector2i(int(q[0]), int(q[1])) == c:
+			return true
+	return false
+
 func sala_conversar(c: Vector2i, loc: String) -> bool:
 	for q in sala_dados(loc).get("conversar", []):
 		if Vector2i(int(q[0]), int(q[1])) == c:

@@ -476,8 +476,12 @@ func contexto() -> Dictionary:
 		var atend: Dictionary = lay.sala_dados(loc).get("atendente", {})
 		if not atend.is_empty() and lay.sala_conversar(c, loc) and lay.sala_aberta(loc, minute):
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(atend.id)].nome, "ok": true, "morador": String(atend.id)}
+		if loc == "oficina" and lay.sala_encomendas(c, loc):
+			var aberta: bool = lay.sala_aberta(loc, minute)
+			return {"tipo": "oficina", "rotulo": "Encomendas de Bento" if aberta else "Oficina fechada", "ok": aberta}
 		if lay.sala_balcao(c, loc):
-			return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
+			var aberta: bool = lay.sala_aberta(loc, minute)
+			return {"tipo": "catalogo", "rotulo": "Catálogo" if aberta else "Mercearia fechada", "ok": aberta}
 		var leit: String = lay.sala_leitura(c, loc)
 		if leit != "":
 			return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": leit}
@@ -494,6 +498,8 @@ func contexto() -> Dictionary:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
 	var g: Dictionary = lay.gatilho(c)
+	if g.get("servico", "") == "agua" and tool_name() == "regador":
+		return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
 	if g.get("tipo", "") == "reservatorio":
 		var di: Dictionary = Irrigacao.degrau(prog.nivel_mel("irrigacao"))
 		var ac: int = Irrigacao.cobertura(lay, Irrigacao.centro(irrigacao), prog.nivel_mel("irrigacao")).size()
@@ -634,7 +640,7 @@ func usar() -> Dictionary:
 			var n: int = mini(int(inv.racao), galinhas - alimentadas)
 			inv.racao = int(inv.racao) - n * Defs.RACAO_POR_GALINHA
 			alimentadas += n
-		"catalogo", "cozinhar", "conversar":
+		"catalogo", "oficina", "cozinhar", "conversar":
 			pass
 		"ler":
 			_ev("aviso:" + String(ctx.texto))
@@ -1096,6 +1102,32 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 		"cozinha": return "pratos +%d%% de energia%s" % [int(deg.prato), ", fabricação rende +%d" % int(deg.extra) if int(deg.extra) > 0 else ""]
 	return ""
 
+## Oficina tem um catalogo de obras, distinto da loja. Mesma fila de entrega,
+## preco, progressao e validacao: nao criar um segundo sistema economico.
+const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel_cozinha"]
+
+func catalogo_oficina() -> Array:
+	var out: Array = []
+	for e in catalogo():
+		if String(e.id) in OBRAS_BENTO:
+			out.append(e)
+	return out
+
+## Compra feita em um estabelecimento fisico precisa de local, ponto de
+## atendimento, horario e capacidade real de interagir, mesmo se a UI estiver aberta.
+## O catalogo de estrada original continua disponivel por compatibilidade.
+func comprar_servico(id: String, modo: String) -> Dictionary:
+	if modo not in ["oficina", "mercearia"] or loc != modo or not _pe_livre(pos):
+		return {"ok": false, "motivo": "longe_do_atendimento"}
+	var ponto: bool = lay.sala_encomendas(alvo(), loc) if modo == "oficina" else lay.sala_balcao(alvo(), loc)
+	if not ponto:
+		return {"ok": false, "motivo": "longe_do_atendimento"}
+	if not lay.sala_aberta(loc, minute):
+		return {"ok": false, "motivo": "loja_fechada"}
+	if modo == "oficina" and not id in OBRAS_BENTO:
+		return {"ok": false, "motivo": "fora_do_servico"}
+	return comprar(id)
+
 func comprar(id: String) -> Dictionary:
 	var item: Dictionary = {}
 	for e in catalogo():
@@ -1130,6 +1162,7 @@ func _motivo(tipo: String) -> String:
 		"carinho_ave": return "ja_cuidada"
 		"composteira_info": return "composteira_ocupada"
 		"reservatorio_info": return "composteira_ocupada"
+		"oficina", "catalogo": return "loja_fechada"
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia

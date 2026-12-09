@@ -192,6 +192,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/storage_tests.gd 2>&1 | tee storage.log
           grep -qx DESPENSA_TESTES_OK storage.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' storage.log; then exit 1; fi
+      - name: Servicos do povoado (poco, oficina, horario, compras e save)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/servicos_povoado_tests.gd 2>&1 | tee servicos.log
+          grep -qx SERVICOS_POVOADO_OK servicos.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' servicos.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
