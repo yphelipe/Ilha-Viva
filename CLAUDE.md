@@ -44,3 +44,7 @@ Ler e executar `Obsidian/MM17_PRODUCAO_MASSIVA_JOGO_COMPLETO.md` em toda retomad
 
 ## Retomada MM17 (09/12/2026)
 Ler `Obsidian/00_RETOMADA_PROJETO.md`, `Obsidian/MM17_AUDITORIA_PARIDADE_STARDEW.md` e `Obsidian/MM17_H1_PROXIMA_MISSAO.md` se presentes. O snapshot está em novo-rpg/mm17-retomada-h1; conferir head e CI do Claude antes de integrar. A próxima prioridade é construção e reforma persistentes com geografia/composição, produção artística em famílias, agricultura/pecuária, fauna e narrativa, sem perder nenhuma frente. Não iniciar do zero nem confundir avaliação de maturidade com aprovação. Atualizar o checkpoint mestre ao fechar cada entrega.
+
+
+## Arquitetura e melhorias obrigatórias (MM17, decisão de Yan 09/12/2026)
+Ler Obsidian/DIRETRIZ_PERMANENTE_ARQUITETURA_ESPACIAL.md, MM17_PROGRESSAO_MELHORIAS.md e MM17_H1_MISSAO_ARQUITETURA_PROGRESSAO.md. Região/lote/função/planta/circulação antes da produção de arte. Interiores separados, mobiliário, ambientes de trabalho e privacidade coerentes. Validar check_plantas_funcionais e gates exteriores. Legado pendente, não aprovado. Preservar obras e níveis, aprimorar ferramentas com ações reais, melhorias físicas e benefícios, sem duplicar sistemas. Não aprovar estufa e celeiro atuais como arte definitiva. Retomada mestre atualizada na branch novo-rpg/mm17-h1-arquitetura-progressao.
