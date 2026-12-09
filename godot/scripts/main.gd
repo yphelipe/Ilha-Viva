@@ -188,7 +188,7 @@ func _process(dt: float) -> void:
 		world.mostrar_local(sim.loc)
 	world.atualizar(dt)
 	var ctx: Dictionary = sim.contexto()
-	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	hud.atualizar(ctx, tela)
 	if pesca != null:
 		pesca.segurar(touch.segurando_a or Input.is_action_pressed("agir"))
@@ -210,7 +210,7 @@ func _selecionar_ferramenta(i: int) -> void:
 	if not pausado and acao_bloqueio <= 0.0 and i >= 0 and i < Defs.TOOLS.size():
 		if i == sim.tool_idx and Defs.TOOLS[i] == "sementes":
 			var c: String = sim.proxima_semente()            # tocar de novo no slot de sementes alterna a cultura
-			var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+			var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 			hud.aviso("Sementes: %s" % String(Defs.CROPS[c].nome), tela + Vector2(-26, -40))
 		sim.tool_idx = i
 
@@ -222,7 +222,7 @@ func _agir() -> void:
 		return
 	var ctx: Dictionary = sim.contexto()
 	var r: Dictionary = sim.usar()
-	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	if r.ok:
 		var anim: String = {"lavrar": "hoe", "regar": "water", "colher": "harvest"}.get(r.tipo, "")
 		if anim != "":
@@ -374,7 +374,7 @@ func _iniciar_pesca() -> void:
 
 func _fim_pesca(res: Dictionary) -> void:
 	pesca = null
-	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	if res.ok:
 		hud.aviso("+1 %s" % String(Defs.ITENS[res.peixe].nome).to_lower(), tela + Vector2(-14, -40))
 	else:
@@ -401,7 +401,7 @@ func _salvar_cfg() -> void:
 
 ## Eventos da simulacao viram avisos na tela (subiu de nivel, nasceu pintinho...); o log e aparado para nao crescer sem limite.
 func _eventos_do_log() -> void:
-	var tela: Vector2 = get_viewport().get_canvas_transform() * sim.pos
+	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	while _log_visto < sim.log.size():
 		var e: String = String(sim.log[_log_visto])
 		_log_visto += 1

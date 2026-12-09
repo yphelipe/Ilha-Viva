@@ -11,6 +11,7 @@ const Gradacao = preload("res://scripts/world/gradacao.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
+const InteriorContinuo = preload("res://scripts/world/interior_continuo.gd")
 const T: int = 16
 var sim: Object
 var terreno: Node2D
@@ -650,7 +651,7 @@ var _res_estado: String = ""
 func _atualiza_reservatorio() -> void:
 	if _res_no == null:
 		return
-	var vis: bool = sim.prog.nivel_mel("irrigacao") > 0 and sim.loc == "fazenda"
+	var vis: bool = sim.prog.nivel_mel("irrigacao") > 0 and _exterior_visivel()
 	_res_no.visible = vis
 	if not vis:
 		return
@@ -680,7 +681,7 @@ func atualizar(dt: float) -> void:
 	jogador.texture = tx
 	if tx != null:
 		jogador.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
-	jogador.position = sim.pos.round()
+	jogador.position = pos_visual(sim.pos).round()
 	_atualiza_galinhas(dt)
 	_atualiza_rebanho()
 	_atualiza_moradores(dt)
@@ -688,7 +689,7 @@ func atualizar(dt: float) -> void:
 	_atualiza_reservatorio()
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
-		camera.position = sim.pos.round()
+		camera.position = pos_visual(sim.pos).round()
 	# estacao e clima (paleta sazonal provisoria, flores so fora do inverno, chuva/neve so ao ar livre)
 	if sim.estacao() != _est_vista:
 		_est_vista = sim.estacao()
@@ -699,7 +700,7 @@ func atualizar(dt: float) -> void:
 		_loc_clima = sim.loc
 		clima_view.definir(sim.clima if sim.loc == "fazenda" else "")
 	# flores: ficam escondidas no inverno e enquanto rebrotam depois de colhidas (so ao ar livre)
-	if sim.loc == "fazenda":
+	if _exterior_visivel():
 		for i in range(_flores.size()):
 			_flores[i].visible = sim.flor_disponivel(_flores_ids[i])
 		for pm in _pomares:
@@ -710,7 +711,7 @@ func atualizar(dt: float) -> void:
 	# luz do dia
 	var h: float = fposmod(sim.minute / 60.0, 24.0)
 	var c: Color
-	if sim.loc != "fazenda":
+	if not _exterior_visivel():
 		c = Color(1.0, 0.97, 0.92)
 	elif h < 5.5:
 		c = Color(0.45, 0.5, 0.75)
@@ -722,7 +723,7 @@ func atualizar(dt: float) -> void:
 		c = Color(1, 1, 1).lerp(Color(0.95, 0.72, 0.6), (h - 17.0) / 3.0)
 	else:
 		c = Color(0.95, 0.72, 0.6).lerp(Color(0.42, 0.48, 0.78), clampf((h - 20.0) / 2.5, 0.0, 1.0))
-	if sim.loc == "fazenda":
+	if _exterior_visivel():
 		c *= {"sol": Color(1, 1, 1), "nublado": Color(0.88, 0.9, 0.97), "chuva": Color(0.72, 0.79, 0.92), "neve": Color(0.9, 0.94, 1.0)}.get(sim.clima, Color(1, 1, 1))
 	luz.color = c
 
@@ -764,6 +765,19 @@ func _cercas() -> void:
 
 ## Troca entre a fazenda e uma sala interior (casa ou salas extras: cada uma = um quadro com a sala; a colisão vem do layout).
 var interior_node: Node2D
+var _continuos_nodes: Dictionary = {}
+var _continuo_visivel: Dictionary = {}
+# Callable injetavel exclusivamente para testes de renderer com texturas em memoria.
+var _carregar_arte_continua: Callable
+func _tex_continua(id: String) -> Texture2D:
+	return Art.tex(id)
+
+func _exterior_visivel() -> bool:
+	return sim.loc == "fazenda" or not _continuo_visivel.is_empty()
+
+func pos_visual(local: Vector2) -> Vector2:
+	return local if _continuo_visivel.is_empty() else local + Vector2(_continuo_visivel.portal.origem)
+
 var _salas_nodes: Dictionary = {}     # loc -> Node2D (criado sob demanda, com a arte da sala)
 func _no_sala(loc: String) -> Node2D:
 	if _salas_nodes.has(loc):
@@ -790,19 +804,36 @@ func _no_sala(loc: String) -> Node2D:
 
 func mostrar_local(loc: String) -> void:
 	var sala: bool = loc != "fazenda"
-	terreno.visible = not sala
+	for k in _continuos_nodes:
+		InteriorContinuo.exibir(_continuos_nodes[k], false)
+	_continuo_visivel = {}
+	var portal: Dictionary = sim.lay.portal_continuo(loc)
+	if sala and not portal.is_empty():
+		if not _continuos_nodes.has(loc):
+			var carregar: Callable = _carregar_arte_continua if _carregar_arte_continua.is_valid() else Callable(self, "_tex_continua")
+			var lote: Dictionary = InteriorContinuo.montar(portal, sim.lay.sala_dados(loc), self, mundo, carregar)
+			if not lote.is_empty():
+				_continuos_nodes[loc] = lote
+		_continuo_visivel = _continuos_nodes.get(loc, {})
+		if _continuo_visivel.is_empty():
+			push_error("Interior continuo sem componentes validos: " + loc)
+	var continuo: bool = not _continuo_visivel.is_empty()
+	var exterior: bool = not sala or continuo
+	terreno.visible = exterior
 	mundo.visible = true
 	for k in objetos_nodes.keys():
-		objetos_nodes[k].visible = not sala
+		objetos_nodes[k].visible = exterior and (not continuo or k != portal.obj)
 	for c in cultivos_nodes.keys():
-		cultivos_nodes[c].visible = not sala
+		cultivos_nodes[c].visible = exterior
 	for k in _salas_nodes.keys():
 		_salas_nodes[k].visible = false
-	if sala:
+	if continuo:
+		InteriorContinuo.exibir(_continuo_visivel, true)
+	elif sala:
 		_no_sala(loc).visible = true
 	interior_node = _salas_nodes.get("casa", null)
 	if camera != null:
-		if sala:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
+		if sala and not continuo:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
 			var vp: Vector2 = Vector2(480, 270)
 			var sd: Dictionary = sim.lay.sala_dados(loc)
 			var sw: float = float(int(sd.w) * T)
@@ -855,7 +886,7 @@ func _atualiza_galinhas(dt: float) -> void:
 	# O relogio e a circulacao avancam uma unica vez, na FarmSim.
 	for i in range(_galinhas.size()):
 		var g: Dictionary = _galinhas[i]
-		g.no.visible = sim.loc == "fazenda" and i < _bando.birds.size()
+		g.no.visible = _exterior_visivel() and i < _bando.birds.size()
 		if i >= _bando.birds.size():
 			continue
 		var ave: Dictionary = _bando.birds[i]
@@ -896,7 +927,7 @@ func _atualiza_rebanho() -> void:
 	for i in range(_zebus.size()):
 		var a: Dictionary = sim.rebanho.animais[i]
 		var z: Dictionary = _zebus[i]
-		z.no.visible = sim.loc == "fazenda"
+		z.no.visible = _exterior_visivel()
 		if not z.no.visible:
 			continue
 		var q: int = sim.rebanho.quadro(a)
@@ -914,7 +945,7 @@ func _atualiza_moradores(dt: float) -> void:
 		var m: Dictionary = _moradores[id]
 		var interno: bool = not residente.is_empty() and String(residente.id) == String(id)
 		var st: Dictionary = residente if interno else sim.vizinhos.estado[id]
-		m.no.visible = interno or (sim.loc == "fazenda" and bool(st.get("presente",false)))
+		m.no.visible = interno or (_exterior_visivel() and bool(st.get("presente",false)))
 		if not m.no.visible:
 			continue
 		var anda: bool = bool(st.andando) if interno else sim.vizinhos.andando(id)
@@ -929,7 +960,7 @@ func _atualiza_moradores(dt: float) -> void:
 				m.sp.offset = _ancora_propria(tx, anda)
 			else:
 				m.sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
-		m.no.position = Vector2(st.pos).round()
+		m.no.position = (pos_visual(Vector2(st.pos)) if interno else Vector2(st.pos)).round()
 
 ## Atendente fixa da sala (MM12-1): arte propria (quadro SUL do candidato), parada atras do balcao dentro do horario; sem caminhada.
 var _atendentes: Dictionary = {}     # id -> Node2D
@@ -958,7 +989,7 @@ func _atualiza_atendente() -> void:
 		mundo.add_child(no)
 		_atendentes[aid] = no
 	var cel: Array = at.cell
-	_atendentes[aid].position = Vector2(int(cel[0]) * T + T * 0.5, int(cel[1]) * T + T - 2)
+	_atendentes[aid].position = pos_visual(Vector2(int(cel[0]) * T + T * 0.5, int(cel[1]) * T + T - 2)).round()
 	_atendentes[aid].visible = true
 
 func marcar_andando(a: bool) -> void:
