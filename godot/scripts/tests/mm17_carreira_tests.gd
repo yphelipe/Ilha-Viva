@@ -18,9 +18,16 @@ func check(ok: bool, msg: String) -> void:
 		falhas += 1
 		push_error("FALHA: " + msg)
 
+func _botoes(no: Node, rotulo: String) -> int:
+	var n: int = 0
+	for b in no.find_children("*", "Button", true, false):
+		if String(b.text).strip_edges().trim_prefix("* ").begins_with(rotulo):
+			n += 1
+	return n
+
 func _criacao(mn: Node) -> Node:
 	for c in mn.get_children():
-		if c.has_method("perfil") and c.has_signal("concluido"):
+		if c.has_method("selecionar_dificuldade"):
 			return c
 	return null
 
@@ -43,10 +50,10 @@ func _cena_criacao() -> void:
 		if cr == null:
 			mn.queue_free()
 			continue
-		check(cr.find_child("modo_historia", true, false) != null and cr.find_child("dif_desafio", true, false) != null and cr.find_child("modo_criativo", true, false) == null, "criacao oferece Historia/Vida livre e 3 ritmos; Criativo nao e exposto")
-		cr.escolher_modo(caso[0])
-		cr.escolher_dificuldade(caso[1])
-		if bool(caso[2]) != cr.pular_intro:
+		check(_botoes(cr, "Criativo") == 0 and _botoes(cr, "Desafio") == 1 and _botoes(cr, "Vida livre") == 1, "criacao oferece Historia/Vida livre e 3 ritmos; Criativo nao e exposto")
+		cr.selecionar_modo(caso[0])
+		cr.selecionar_dificuldade(caso[1])
+		if bool(caso[2]) != cr.perfil.pular_intro:
 			cr.alternar_intro()
 		cr.confirmar()
 		await process_frame
@@ -59,7 +66,24 @@ func _cena_criacao() -> void:
 			if c.get_script() != null and String(c.get_script().resource_path).ends_with("historia.gd"):
 				tem_historia = true
 		check(tem_historia == (not bool(caso[2])), "introducao so abre se nao foi pulada " + str(caso))
-		check("intro" in mn.sim.prog.historia_vista and mn.pausado == (not bool(caso[2])), "intro marcada como vista (cena aberta pausa; pulada nao)")
+		if bool(caso[2]):
+			check("intro" in mn.sim.prog.historia_vista and not mn.pausado, "intro pulada na criacao: ja marcada e jogo livre " + str(caso))
+		else:
+			check(not ("intro" in mn.sim.prog.historia_vista) and mn.pausado, "carta aberta: ainda nao marcada como vista e jogo pausado " + str(caso))
+			# interrupcao: app fechado com a carta aberta => o save reabre a carta (nunca perde a introducao)
+			check(mn._salvar_sessao(), "salva com a carta aberta")
+			var interrompido: RefCounted = FarmSim.new()
+			check(interrompido.carregar(caminho) == "" and not ("intro" in interrompido.prog.historia_vista), "retomada apos interrupcao: carta ainda pendente")
+			var h: Node = null
+			for c in mn.get_children():
+				if c.get_script() != null and String(c.get_script().resource_path).ends_with("historia.gd"):
+					h = c
+			h.encerrar()
+			await process_frame
+			check("intro" in mn.sim.prog.historia_vista and not mn.pausado, "ao concluir/pular a carta marca uma unica vez e libera o jogo")
+			check(mn.sim.prog.historia_vista.count("intro") == 1, "marco unico")
+			var concluido: RefCounted = FarmSim.new()
+			check(concluido.carregar(caminho) == "" and "intro" in concluido.prog.historia_vista, "save apos fechar guarda a carta como vista")
 		check(FileAccess.file_exists(caminho) and FarmSim.validar(JSON.parse_string(FileAccess.get_file_as_string(caminho))) == "", "save da criacao valido")
 		var re: RefCounted = FarmSim.new()
 		check(re.carregar(caminho) == "" and re.carreira == mn.sim.carreira, "recarregar preserva o perfil " + str(caso))
@@ -68,44 +92,44 @@ func _cena_criacao() -> void:
 		for suf in ["", ".tmp"]:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho + suf))
 
-## Cenas narrativas sao pulaveis em qualquer pagina e fecham normalmente (sinal `fechado`).
+## A carta de abertura e pulavel em qualquer pagina; fechar (concluir ou pular) emite `fechado` uma unica vez.
 func _cena_pular() -> void:
 	root.content_scale_size = Vector2i(480, 270)
 	root.size = Vector2i(480, 270)
 	var h: CanvasLayer = load("res://scripts/ui/historia.gd").new()
 	root.add_child(h)
-	h.abrir(ThemeDB.fallback_font, [{"quem": "Teo", "texto": "a"}, {"quem": "Teo", "texto": "b"}, {"quem": "Dica", "texto": "c"}])
-	check(h.find_child("pular", true, false) != null, "cena de varias paginas oferece Pular")
-	var fechou: Array = [false]
-	h.fechado.connect(func() -> void: fechou[0] = true)
+	h.abrir(ThemeDB.fallback_font, [{"quem": "Teo", "texto": "a"}, {"quem": "Teo", "texto": "b"}, {"quem": "Dica", "texto": "c"}], true)
+	check(h.find_child("pular_intro", true, false) != null, "carta de varias paginas oferece Pular")
+	var fechou: Array = [0]
+	h.fechado.connect(func() -> void: fechou[0] += 1)
 	h.avancar()
-	h.find_child("pular", true, false).emit_signal("pressed")
+	h.find_child("pular_intro", true, false).emit_signal("pressed")
+	h.encerrar()
 	await process_frame
-	check(fechou[0] and not is_instance_valid(h), "Pular na pagina 2 fecha a cena e emite fechado")
+	check(fechou[0] == 1 and not is_instance_valid(h), "Pular na pagina 2 fecha e emite fechado uma unica vez")
 	var h1: CanvasLayer = load("res://scripts/ui/historia.gd").new()
 	root.add_child(h1)
-	h1.abrir(ThemeDB.fallback_font, [{"quem": "Dica", "texto": "so uma"}])
-	check(h1.find_child("pular", true, false) == null, "cena de uma pagina nao precisa de Pular")
+	h1.abrir(ThemeDB.fallback_font, [{"quem": "Teo", "texto": "so uma"}])
+	check(h1.find_child("pular_intro", true, false) == null, "cenas comuns (sem pode_pular) nao oferecem o botao da carta")
 	h1.queue_free()
 
 func rodar() -> void:
 	# ---------- perfis aplicados
 	var dados: Dictionary = {}
 	for dif in ["tranquilo", "classico", "desafio"]:
-		var s: RefCounted = FarmSim.nova_carreira_perfil(Perfis.criar("historia", dif))
+		var s: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("historia", dif))
 		dados[dif] = s
 		var d: Dictionary = Perfis.DIFICULDADES[dif]
 		check(s.gold == int(d.ouro) and int(s.inv.semente_nabo) == int(d.sementes), "capital/sementes do perfil " + dif)
 		check(s.galinhas == 0 and int(s.inv.get("racao", 0)) == 0 and s.day == 1, "galinheiro vazio, sem racao " + dif)
-		check(is_equal_approx(s.min_por_segundo(), float(d.min_por_segundo)), "ritmo do perfil " + dif)
+		check(is_equal_approx(s.minutos_por_segundo(), float(d.min_por_segundo)), "ritmo do perfil " + dif)
 		check(s.carreira.dificuldade == dif and s.carreira.modo == "historia", "carreira registrada " + dif)
 	check(dados.tranquilo.custo_energia("enxada") <= dados.classico.custo_energia("enxada") and dados.classico.custo_energia("enxada") <= dados.desafio.custo_energia("enxada"), "esforco cresce com a dificuldade")
 	check(dados.tranquilo.preco_venda("nabo") > dados.classico.preco_venda("nabo") and dados.classico.preco_venda("nabo") > dados.desafio.preco_venda("nabo"), "preco de venda por dificuldade")
-	var invalido: RefCounted = FarmSim.nova_carreira_perfil({"modo": "criativo", "dificuldade": "classico", "pular_intro": false})
-	check(invalido.carreira.is_empty() and invalido.gold == 100, "perfil invalido nao vira carreira (fica no baseline legado)")
+	check(FarmSim.nova_carreira_configurada({"modo": "criativo", "dificuldade": "classico", "pular_intro": false}) == null, "perfil invalido e recusado (Criativo nao existe)")
 	# ---------- legado inalterado
 	var leg: RefCounted = FarmSim.new()
-	check(leg.carreira.is_empty() and leg.pesca_liberada() and is_equal_approx(leg.min_por_segundo(), Defs.MIN_PER_SECOND), "partida legada: vara, ritmo e economia de sempre")
+	check(leg.carreira.is_empty() and leg.pesca_liberada() and is_equal_approx(leg.minutos_por_segundo(), Defs.MIN_PER_SECOND), "partida legada: vara, ritmo e economia de sempre")
 	leg.inv["nabo"] = 40
 	check(leg.valor_item("nabo", 40) == 40 * leg.preco_venda("nabo"), "legado: preco fixo, sem saturacao")
 	# ---------- pesca so depois do Teo
@@ -138,7 +162,7 @@ func rodar() -> void:
 	var s2: RefCounted = FarmSim.new()
 	check(s2.carregar(caminho) == "", "carrega")
 	check(s2.carreira == s.carreira and s2.mercado == s.mercado and s2.pesca_liberada() and s2.gold == s.gold, "carreira, mercado e vara sobrevivem ao save")
-	check(is_equal_approx(s2.min_por_segundo(), s.min_por_segundo()), "ritmo preservado")
+	check(is_equal_approx(s2.minutos_por_segundo(), s.minutos_por_segundo()), "ritmo preservado")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
 	for ruim in [["carreira", {"modo": "x", "dificuldade": "classico", "pular_intro": false}], ["carreira", 5], ["mercado", {"nabo": -1}], ["mercado", {"nabo": "a"}], ["mercado", 3]]:
 		var m: Variant = JSON.parse_string(JSON.stringify(d1))
@@ -147,7 +171,7 @@ func rodar() -> void:
 	var legd: Dictionary = leg.para_dict()
 	check(FarmSim.validar(legd) == "", "save legado continua valido")
 	# ---------- mercado: UMA funcao cota e liquida
-	var m1: RefCounted = FarmSim.nova_carreira_perfil(Perfis.criar("vida_livre", "classico"))
+	var m1: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("vida_livre", "classico"))
 	var base: int = m1.preco_venda("nabo")
 	check(m1.valor_item("nabo", 10) == 10 * base, "ate a demanda diaria: preco cheio")
 	check(m1.valor_item("nabo", 30) < 30 * base and m1.valor_item("nabo", 30) >= int(30 * base * 0.5), "excesso: queda gradual com piso de 50%")

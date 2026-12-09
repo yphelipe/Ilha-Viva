@@ -35,7 +35,7 @@ func rodar() -> void:
 	var s
 	if ":" in perfil:                                      # MM17: "modo:dificuldade" = carreira por perfil (mercado com saturacao, pesca pelo Teo)
 		var pp: PackedStringArray = perfil.split(":")
-		s = FarmSim.nova_carreira_perfil(Perfis.criar(pp[0], pp[1]))
+		s = FarmSim.nova_carreira_configurada(Perfis.criar(pp[0], pp[1]))
 	else:
 		s = FarmSim.nova_carreira(perfil)
 	var bot = Bot.new(s, bool(e.pesca), bool(e.cultiva), int(e.canteiros), int(e.reserva))

@@ -145,7 +145,7 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	lbl_hora.text = "%s  %s" % [sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]
 	lbl_ouro.text = "%d moedas" % sim.gold
 	var ativas: Array = sim.prog.ativas(sim)
-	lbl_obj.text = ("> %s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)]) if not ativas.is_empty() else ""
+	lbl_obj.text = ("> %s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)]) if sim.historia_guiada() and not ativas.is_empty() else ""
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.rotulo) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")

@@ -49,13 +49,19 @@ func rodar() -> void:
 	for c in main.get_children():                      # a introducao (carta do tio) abre apos a criacao e pausa o jogo
 		if c.has_method("avancar"):
 			intro = c
-	check(intro != null and main.pausado and "intro" in main.sim.prog.historia_vista, "apos a criacao abre a introducao jogavel, pausada e marcada como vista")
+	check(intro != null and main.pausado and not ("intro" in main.sim.prog.historia_vista), "apos a criacao abre a introducao, pausada e AINDA NAO marcada como vista")
+	# interrupcao: o app fecha com a carta aberta; o save no disco reabre a carta (a protecao do save nao some)
+	var interrompido: RefCounted = main.sim.get_script().new()
+	check(interrompido.carregar("user://perf_save.json") == "" and not ("intro" in interrompido.prog.historia_vista), "retomada apos interrupcao: a carta ainda esta pendente no save")
 	var paginas: int = 0
 	while intro != null and is_instance_valid(intro) and not intro.is_queued_for_deletion() and paginas < 10:
 		intro.avancar()
 		paginas += 1
 	await process_frame
 	check(paginas == 4, "introducao tem 4 paginas e fecha na ultima (%d)" % paginas)
+	check("intro" in main.sim.prog.historia_vista and main.sim.prog.historia_vista.count("intro") == 1, "ao fechar a carta o marco e gravado uma unica vez")
+	var concluido: RefCounted = main.sim.get_script().new()
+	check(concluido.carregar("user://perf_save.json") == "" and "intro" in concluido.prog.historia_vista, "o save apos fechar guarda a introducao como vista")
 	check(main._sessao_pronta and not main.pausado, "apos a criacao o jogo esta em andamento")
 	var boot_ms: float = float(Time.get_ticks_msec() - t_boot)
 	main.sim.clima_forcado = "sol"

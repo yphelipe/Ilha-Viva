@@ -7,6 +7,7 @@ signal fechado
 var fonte: Font
 var paginas: Array = []
 var idx: int = 0
+var _encerrada: bool = false
 var quem: Label
 var texto: Label
 var botao: Button
@@ -19,7 +20,7 @@ const LARG: float = 380.0
 const ALT: float = 100.0
 
 ## paginas: [{quem, texto}]
-func abrir(f: Font, pags: Array) -> void:
+func abrir(f: Font, pags: Array, pode_pular: bool = false) -> void:
 	fonte = f
 	paginas = pags
 	layer = 30
@@ -46,8 +47,8 @@ func abrir(f: Font, pags: Array) -> void:
 	contador = Estilo.rotulo(caixa, fonte, Vector2(14, ALT - 14), "", Color(0.8, 0.74, 0.6))
 	botao = Estilo.botao(caixa, fonte, Vector2(larg - 88, ALT - 28), Vector2(76, 18), "Continuar", avancar, false)
 	botao.name = "continuar"
-	if paginas.size() > 1:
-		Estilo.botao(caixa, fonte, Vector2(larg - 150, ALT - 28), Vector2(56, 18), "Pular", pular, false).name = "pular"   # MM17: toda cena e pulavel; o marco ja conta como visto
+	if pode_pular:
+		Estilo.botao(caixa, fonte, Vector2(larg - 158, ALT - 28), Vector2(64, 18), "Pular", encerrar, false).name = "pular_intro"
 	_mostra()
 
 func _mostra() -> void:
@@ -70,10 +71,12 @@ func avancar() -> void:
 		idx += 1
 		_mostra()
 	else:
-		fechado.emit()
-		queue_free()
+		encerrar()
 
-func pular() -> void:
+func encerrar() -> void:
+	if _encerrada:
+		return
+	_encerrada = true
 	fechado.emit()
 	queue_free()
 

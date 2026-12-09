@@ -1,7 +1,7 @@
 extends RefCounted
-## MM17 | Núcleo candidato de configuração de NOVA carreira.
-## Não altera automaticamente a FarmSim nem saves legados. Integrar ao fluxo
-## Nova Fazenda após validar a economia com o jogo real.
+## MM17 | Configuração de NOVA carreira. Valores candidatos; FarmSim
+## aplica somente no nascimento da partida e persiste v11. Legados intactos.
+const Defs = preload("res://scripts/sim/defs.gd")
 const MODOS := {
 	"historia": {"nome":"História","guiada":true},
 	"vida_livre": {"nome":"Vida livre","guiada":false}
@@ -27,7 +27,10 @@ static func inicio(cfg: Dictionary) -> Dictionary:
 	if not valido(cfg):
 		return {}
 	var d: Dictionary = DIFICULDADES[cfg.dificuldade]
-	return {"ouro":int(d.ouro),"inv":{"semente_nabo":int(d.sementes),"nabo":0,"ovo":0,"racao":0},"galinhas":0,"dia":1,"minuto":360.0}
+	var base: Dictionary = Defs.INICIOS[Defs.INICIO_NOVA_CARREIRA]
+	var ouro: int = int(base.ouro) if cfg.dificuldade == "classico" else int(d.ouro)
+	var sementes: int = int(base.sementes) if cfg.dificuldade == "classico" else int(d.sementes)
+	return {"ouro":ouro,"inv":{"semente_nabo":sementes,"nabo":0,"ovo":0,"racao":0},"galinhas":0,"dia":1,"minuto":float(Defs.DAY_START_MIN)}
 
 static func minutos_por_segundo(cfg: Dictionary) -> float:
 	return float(DIFICULDADES[cfg.dificuldade].min_por_segundo) if valido(cfg) else -1.0

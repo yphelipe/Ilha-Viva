@@ -5,6 +5,9 @@ const SAVE_VERSION: int = 9
 ## MM15-S: somente mapas com plantas revisadas escrevem v10; executáveis antigos
 ## recusam esse save em vez de interpretar coordenadas compactas como antigas.
 const SAVE_VERSION_PLANTAS: int = 10
+# MM17: somente carreiras configuradas escrevem v11; builds anteriores recusam
+# em vez de perder silenciosamente modo e dificuldade.
+const SAVE_VERSION_CARREIRA: int = 11
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)

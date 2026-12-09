@@ -1,7 +1,6 @@
 extends Node
 ## Raiz do jogo: carrega a simulação, monta a visão/HUD/controles, roda o laço (movimento, relógio, ferramenta, salvamento).
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
-const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const WorldView = preload("res://scripts/world/world_view.gd")
 const Hud = preload("res://scripts/ui/hud.gd")
@@ -144,19 +143,6 @@ func _comecar_carreira() -> void:
 	hud.sim = sim
 	_log_visto = 0
 
-## MM17: troca a carreira provisoria (abertura MM16-E) pela escolhida na criacao (modo x dificuldade), preservando nome/roupa ja editados.
-func _aplicar_perfil(cfg: Dictionary) -> void:
-	var nome: String = sim.nome
-	var fazenda: String = sim.fazenda
-	var roupa: int = sim.roupa
-	sim = FarmSim.nova_carreira_perfil(cfg)
-	sim.nome = nome
-	sim.fazenda = fazenda
-	sim.roupa = roupa
-	world.sim = sim
-	hud.sim = sim
-	_log_visto = 0
-
 func _escolher_titulo(continuar: bool) -> bool:
 	if not pausado or not is_instance_valid(titulo):
 		return false
@@ -177,6 +163,8 @@ func _escolher_titulo(continuar: bool) -> bool:
 	pausado = false
 	_sessao_pronta = true
 	touch.definir_ativo(true)
+	if not sim.carreira.is_empty():
+		_contar_historia("intro")
 	return true
 
 # ---------------------------------------------------------------- laço
@@ -196,7 +184,7 @@ func _process(dt: float) -> void:
 	var se_moveu: bool = sim.mover(v, dt)
 	_se_moveu = se_moveu
 	world.marcar_andando(se_moveu)
-	sim.avancar_minutos(dt * sim.min_por_segundo())
+	sim.avancar_minutos(dt * sim.minutos_por_segundo())
 	sim.tick_mundo(dt)
 	audio.atualizar(dt, sim, se_moveu)
 	if sim.day != dia_antes:
@@ -295,9 +283,14 @@ func _abrir_criacao() -> void:
 	add_child(c)
 	c.abrir(fonte, sim.nome, sim.fazenda, world.textura_previa(), sim.roupa)
 	c.concluido.connect(func(n: String, f: String) -> void:
-		var cfg: Dictionary = c.perfil()
-		if not cfg.is_empty():
-			_aplicar_perfil(cfg)
+		var nova: RefCounted = FarmSim.nova_carreira_configurada(c.perfil)
+		if nova == null:
+			return
+		sim = nova
+		world.sim = sim
+		hud.sim = sim
+		_log_visto = 0
+		_fila_historias.clear()
 		sim.nome = n
 		sim.fazenda = f
 		sim.roupa = c.roupa
@@ -307,10 +300,7 @@ func _abrir_criacao() -> void:
 		_sessao_pronta = true
 		touch.definir_ativo(true)
 		_salvar_sessao()
-		if sim.carreira.is_empty() or Perfis.introducao(sim.carreira):
-			_contar_historia("intro")
-		else:
-			sim.prog.historia_vista.append("intro"))
+		_contar_historia("intro"))
 
 func _abrir_tela(tela: CanvasLayer) -> void:
 	hud.rotulo_ctx.visible = false              # o rotulo de contexto nao fica flutuando sobre a tela aberta
@@ -340,9 +330,18 @@ func _mostrar_historia(marco: String) -> void:
 		pags.append({"quem": p.quem, "texto": String(p.texto).replace("{nome}", sim.nome).replace("{fazenda}", sim.fazenda)})
 	var h: CanvasLayer = Historia.new()
 	_abrir_tela(h)
-	h.abrir(fonte, pags)
-	sim.prog.historia_vista.append(marco)
-	h.fechado.connect(_salvar_sessao)
+	h.abrir(fonte, pags, marco == "intro")
+	# A carta nao tem recompensa; concluir ou pular marca uma unica vez.
+	# Se o app fechar antes disso, o save configurado reabre a carta.
+	if marco == "intro":
+		h.fechado.connect(func() -> void:
+			if not marco in sim.prog.historia_vista:
+				sim.prog.historia_vista.append(marco)
+			_salvar_sessao())
+	else:
+		if not marco in sim.prog.historia_vista:
+			sim.prog.historia_vista.append(marco)
+		h.fechado.connect(_salvar_sessao)
 
 func _abrir_quadro() -> void:
 	var q: CanvasLayer = preload("res://scripts/ui/quadro_povoado.gd").new()
@@ -434,7 +433,7 @@ func _eventos_do_log() -> void:
 		audio.evento(e)
 		if e.begins_with("nivel_"):
 			hud.aviso("Perícia subiu: %s" % e.substr(6), tela + Vector2(-30, -52))
-		elif e.begins_with("missao:"):
+		elif e.begins_with("missao:") and sim.historia_guiada():
 			var m: Dictionary = Progresso.missao(e.substr(7))
 			hud.aviso("Objetivo cumprido: %s" % String(m.titulo), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
