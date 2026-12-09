@@ -398,6 +398,11 @@ salas["teo"]["residente"] = {"id": "teo", "entrada": [3,8], "lugares": [[8,4],[7
     "rotina": [{"de":360,"cell":[8,4]},{"de":600,"cell":[7,5]},{"de":840,"cell":[8,6]},{"de":1080,"cell":[8,4]}]}
 # MM13-S: mesa do escritorio de Bento, separada da conversa na bancada.
 salas["oficina"]["encomendas"] = [[12,4]]
+# MM14-D: Bento deixa de ser figura estatica; anda atras da bancada (torno -> bancada -> escritorio) com a caminhada PixelLab propria.
+# Todos os lugares ficam na faixa livre y=4 (x 6..11), a 2-3 celulas dos pontos de conversa (x 7..9, y 6): o atendimento continua valido.
+salas["oficina"]["residente"] = {"id": "bento", "entrada": [11,9], "lugares": [[8,4],[6,4],[7,4],[10,4],[11,4]],
+    "rotina": [{"de":360,"cell":[8,4]},{"de":450,"cell":[6,4]},{"de":570,"cell":[8,4]},{"de":690,"cell":[11,4]},{"de":780,"cell":[10,4]},
+               {"de":900,"cell":[7,4]},{"de":1020,"cell":[8,4]}]}
 # MM13-T: materiais por finalidade, sobre a mesma camada de terreno 'p'.
 # Nenhuma mudanca de colisao, cultivos, rotas ou save. A arte so entra apos
 # tileset PixelLab completo, manifesto e gate de procedencia.
@@ -464,9 +469,9 @@ def _mata(prefixo, tipo, candidatos, n):
             achou += 1
     assert achou == n, (prefixo, achou)
 _mata("flamb_v", "flamboyant", [(42, 13), (46, 19), (65, 21), (50, 22)], 2)                                     # sombra da praca e da estrada de servico
-_mata("coco_a", "coqueiro", [(29, 17), (33, 17), (36, 17), (27, 11)], 2)                                       # costa sul da lagoa da fazenda
+_mata("coco_a", "coqueiro", [(27, 11), (37, 11), (38, 14), (36, 17)], 2)                                       # costa sul da lagoa da fazenda
 _mata("coco_v", "coqueiro", [(62, 5), (73, 6), (65, 9), (69, 9), (63, 3)], 2)                                  # margem da lagoa do povoado
-_mata("bambu_a", "bambu", [(26, 12), (26, 15), (27, 17), (37, 16), (38, 12), (28, 10)], 4)                     # lagoa da fazenda (margens oeste/leste)
+_mata("bambu_a", "bambu", [(26, 12), (27, 17), (37, 16), (38, 12), (28, 10), (39, 15)], 4)                     # lagoa da fazenda (margens oeste/leste)
 _mata("bambu_v", "bambu", [(63, 4), (63, 7), (72, 5), (72, 8), (64, 9), (70, 9)], 3)                          # lagoa do povoado
 _mata("ravenala_f", "ravenala", [(27, 9), (35, 10), (38, 16), (24, 12), (9, 14)], 3)                          # fundo do pomar / lagoa
 _mata("ravenala_v", "ravenala", [(61, 3), (73, 3), (60, 8), (74, 8), (48, 8), (51, 11), (57, 4), (75, 6), (60, 6)], 4)                   # borda do povoado

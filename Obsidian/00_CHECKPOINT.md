@@ -2,6 +2,9 @@
 
 **Última atualização:** 09/12/2026 (MM06: método PixelLab corrigido, interface em grade, Roça do leste; antes MM05/MM04: integração Jarbas `5eccaff`, missões/história inicial, melhorias, fabricação, duelo de pesca, partida longa; antes MM03) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
 
+## MM14 (09/12/2026) — flora por habitat, zebus animados, Bento andando (CANDIDATO, não aprovado)
+Resumo em `Obsidian/MM14_RESULTADO_CLAUDE.md` (entregas, falhas, créditos, comparação Stardew) e evidências em `Obsidian/evidencias/mm14/`. Pendências acumuladas: Lúcia estática, galinhas sem animação real (canvas mínimo 32), transição exterior↔interior contínua sem base de engenharia, mercearia/fachadas, "tapete" sob alguns sprites, tomate est. 1 / semente_nabo, balanceamento do bot ativo, teste S23, aceite Jarbas/Yan.
+
 ## Decisões vigentes
 - Base limpa em branch órfã do mesmo repositório (Ilha Viva intacto). Pode migrar para repositório próprio sem perda. **Aguarda confirmação do Yan sobre a branch.**
 - Estilo: top-down frontal 3/4, tile 16 px, viewport 480×270, protagonista ~28 px úteis; régua em `REGUA_ESCALA_E_CHECKLIST_PERMANENTE.md` (teste `check_escala.py` na CI).

@@ -566,11 +566,14 @@ func aplicar_aparencia(roupa: int) -> void:
 	jogador.material = Aparencia.material(roupa)
 
 ## Moradores com arte PixelLab propria (personagem + caminhada); os demais usam o rig recolorido provisorio.
-const ARTE_PROPRIA: Array = ["teo"]
+const ARTE_PROPRIA: Array = ["teo", "bento"]
+## Lado em que a arte propria foi gerada: o lado oposto e o mesmo quadro espelhado (flip_h). Teo: leste; Bento: oeste (o leste gerado saiu virado para a esquerda).
+const LADO_BASE: Dictionary = {"teo": "east", "bento": "west"}
 var _pad_base: Dictionary = {}   # caminho -> linhas transparentes abaixo dos pes
 
 func _tex_morador(id: String, estado: String, dir: String, t: float) -> Texture2D:
-	var d: String = {"baixo": "south", "cima": "north", "esq": "east", "dir": "east"}[dir]   # oeste = leste espelhado
+	var lado: String = String(LADO_BASE.get(id, "east"))
+	var d: String = {"baixo": "south", "cima": "north", "esq": lado, "dir": lado}[dir]   # lado oposto = quadro espelhado
 	if estado == "walk":
 		var n: int = 0
 		while ResourceLoader.exists("res://art/characters/%s/anim_walk/%s_%02d.png" % [id, d, n]):
@@ -580,6 +583,10 @@ func _tex_morador(id: String, estado: String, dir: String, t: float) -> Texture2
 			if tx != null:
 				return tx
 	return Art.tex("characters/%s/Idle_rotations_%s" % [id, d])
+
+func _espelha_proprio(id: String, facing: String) -> bool:
+	var base: String = String(LADO_BASE.get(id, "east"))
+	return (facing == "esq" and base == "east") or (facing == "dir" and base == "west")
 
 ## Mantem os pes do morador no mesmo ponto do jogador: parado pousa em 0, andando 4 px acima (como o rig da fazendeira).
 func _ancora_propria(tx: Texture2D, andando: bool) -> Vector2:
@@ -916,7 +923,7 @@ func _atualiza_moradores(dt: float) -> void:
 		var tx: Texture2D = _tex_morador(String(id), "walk" if anda else "", String(st.facing), float(m.t)) if proprio \
 			else _tex_jogador("walk" if anda else "", String(st.facing), float(m.t))
 		m.sp.texture = tx
-		m.sp.flip_h = proprio and String(st.facing) == "esq"
+		m.sp.flip_h = proprio and _espelha_proprio(String(id), String(st.facing))
 		if tx != null:
 			if proprio:
 				m.sp.offset = _ancora_propria(tx, anda)
@@ -934,6 +941,9 @@ func _atualiza_atendente() -> void:
 	if at.is_empty() or not sim.lay.sala_aberta(sim.loc, sim.minute):
 		return
 	var aid: String = String(at.id)
+	var res: Dictionary = sim.vizinhos.residente(sim.loc)
+	if not res.is_empty() and String(res.id) == aid:
+		return   # MM14-D: o atendente tambem e residente e anda com arte propria (_atualiza_moradores); sem figura estatica duplicada
 	if not _atendentes.has(aid):
 		var no: Node2D = Node2D.new()
 		no.y_sort_enabled = false

@@ -165,6 +165,35 @@ def corpo_animacao(ch, cid, act, d, modo, template=None, acao_txt=None, enhance=
     return body, origens, chave
 
 
+def normaliza_canvas(frames_png, canvas, pe_y):
+    """MM14 | Recoloca (SO translacao inteira, nenhum pixel escalado, espelhado ou redesenhado) os quadros de UMA direcao no canvas calibrado da protagonista, com a mediana dos pes
+    na linha mediana da banda de pe (pe_y = (min, max)). Preserva a oscilacao natural da marcha (o deslocamento e constante por direcao). Se a figura nao cabe, devolve os bytes originais
+    (o verificador reprova pelo canvas, nunca se esconde um defeito)."""
+    if not canvas or not frames_png:
+        return frames_png
+    ims = [Image.open(io.BytesIO(b)).convert("RGBA") for b in frames_png]
+    if all(im.size == tuple(canvas) for im in ims):
+        return frames_png
+    caixas = [im.getbbox() for im in ims]
+    if any(c is None for c in caixas):
+        return frames_png
+    base = sorted(c[3] for c in caixas)[len(caixas) // 2]
+    alvo = (pe_y[0] + pe_y[1]) // 2 if isinstance(pe_y, (tuple, list)) else int(pe_y)
+    saida = []
+    for im, bb in zip(ims, caixas):
+        cx = (bb[0] + bb[2]) // 2
+        dx, dy = canvas[0] // 2 - cx, alvo - base
+        # translacao constante em y (mediana) e centralizacao em x por quadro: x oscila pouco; sem recorte de pixels opacos
+        if bb[0] + dx < 0 or bb[2] + dx > canvas[0] or bb[1] + dy < 0 or bb[3] + dy > canvas[1]:
+            return frames_png
+        out = Image.new("RGBA", tuple(canvas), (0, 0, 0, 0))
+        out.alpha_composite(im, (dx, dy))
+        b = io.BytesIO()
+        out.save(b, "PNG")
+        saida.append(b.getvalue())
+    return saida
+
+
 def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=None, enhance=False, descricao=None):
     """Gera UMA animacao (todas as direcoes pedidas) com publicacao tudo-ou-nada. Devolve {dry_run|ok, ...}. Para na 1a direcao reprovada (nao paga as outras)."""
     ch = json.loads((pl.ROOT / dir_personagem(cid) / "character.json").read_text())["character_id"]
@@ -193,6 +222,7 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
             print("falhou", d, "- parando (nao paga as direcoes seguintes)")
             break
         novos = _quadros_da_resposta(r)
+        novos = normaliza_canvas(novos, cal["canvas"], cal["pe_y"])      # MM14: so TRANSLACAO para o canvas/pe calibrados (a API devolve 48x48 para alguns personagens)
         for i, b in enumerate(novos):
             quadros[f"{d}_{i:02}.png"] = b
             entradas[f"{d}_{i:02}.png"] = e

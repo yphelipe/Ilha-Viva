@@ -120,3 +120,10 @@ Lote C encerrou com 12/12 e categoria Teo excedida por cobrança desconhecida. N
 - **Texto indesejado:** "text" no negativo não impede letras ("SHOP" na placa). Pedir explicitamente "blank sign, no writing" e conferir em cena.
 - **Palavra literal de objeto:** "sawhorse/cavalete" gerou um cavalo; descrever forma e material ("wooden trestle bench, two A-frame legs") e rejeitar logo; categoria objetos_ui em teto = sem segunda chance.
 - **Pipeline:** uma amostra por família comparada em cena; chamadas pagas em série; teto por categoria aplicado em `pl.paid`; `--import` do Godot depois de adicionar PNGs; capturas por teletransporte ignoram colisão (conferir coordenadas).
+
+## Aprendizados MM14 (comprovados, 09/12/2026)
+- **Animal quadrúpede:** `create-character-v3` com `template_id` `horse`/`cat`/`dog`/`bear`/`lion` (2 créditos, canvas mínimo 32, a figura preenche o canvas) + `animate v3 template_action:"walking"` (1 crédito/direção) funciona e entrega 8 quadros; canvas de resposta 40/48 px. Verificador próprio: família `animal` em `pl_metodo` (paleta-alvo vem das rotações próprias, sem origem humana). Régua: classe `bovino_zebu` em `regua_escala.json`.
+- **Animal pequeno (<32 px):** bloqueado — o endpoint recusa canvas < 32; galinha (11×12) não pode ser animada fielmente. Não fingir animação por deslocamento/espelho.
+- **`normaliza_canvas` (pl_fluxo):** recoloca quadros numa tela uniforme por TRANSLAÇÃO (pés na mediana); nunca escala. Não corrige altura do corpo.
+- **Estado de personagem (create-character-state):** conferir o LADO de cada rotação antes de animar — o Bento saiu com leste e oeste virados para a esquerda (1 crédito perdido na animação "east"). Regra: ver as 4 rotações lado a lado antes de pagar as animações; usar um lado real e espelhar o oposto em runtime (`LADO_BASE` no `world_view`).
+- **Régua de largura:** quadros com braços abertos (23 px > 22) saem do ciclo em vez de afrouxar o limite.
