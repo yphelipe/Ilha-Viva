@@ -698,7 +698,9 @@ func _inicia_galinhas() -> void:
 		mundo.add_child(no)
 		_galinhas.append({"no": no, "sp": sp})
 
-func _atualiza_galinhas(_dt: float) -> void:
+var _hen_t: float = 0.0
+func _atualiza_galinhas(dt: float) -> void:
+	_hen_t += dt
 	_bando = sim.bando
 	if _bando == null:
 		return
@@ -717,6 +719,18 @@ func _atualiza_galinhas(_dt: float) -> void:
 		var ave: Dictionary = _bando.birds[i]
 		g.no.position = ave.pos.round()
 		g.sp.flip_h = ave.flip
+		# Apresentacao PROVISORIA sem arte nova (frames PixelLab de caminhada/bicar nao gerados): pulinho de 1 px inteiro ao andar, 1 px abaixo ao
+		# descansar e uma bicada (1 px) periodica quando parada. Nenhum pixel e escalado; a arte final do fluxo animal substitui isto.
+		var dy: int = 0
+		match String(ave.estado):
+			"andando":
+				dy = -1 if (int(_hen_t * 8.0) + i) % 2 == 0 else 0
+			"descansando":
+				dy = 1
+			_:
+				dy = 1 if fmod(_hen_t + float(i) * 1.7, 3.1) < 0.26 else 0
+		var tx_g: Texture2D = g.sp.texture
+		g.sp.position = Vector2(-tx_g.get_width() * 0.5, 2 - tx_g.get_height() + dy).round()
 
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
 func _atualiza_moradores(dt: float) -> void:
