@@ -827,13 +827,15 @@ func _atualiza_galinhas(dt: float) -> void:
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
 func _atualiza_moradores(dt: float) -> void:
 	_atualiza_atendente()
+	var residente: Dictionary = sim.vizinhos.residente(sim.loc)
 	for id in _moradores.keys():
 		var m: Dictionary = _moradores[id]
-		var st: Dictionary = sim.vizinhos.estado[id]
-		m.no.visible = sim.loc == "fazenda" and bool(st.presente)
+		var interno: bool = not residente.is_empty() and String(residente.id) == String(id)
+		var st: Dictionary = residente if interno else sim.vizinhos.estado[id]
+		m.no.visible = interno or (sim.loc == "fazenda" and bool(st.get("presente",false)))
 		if not m.no.visible:
 			continue
-		var anda: bool = sim.vizinhos.andando(id)
+		var anda: bool = bool(st.andando) if interno else sim.vizinhos.andando(id)
 		m.t = (float(m.t) + dt) if anda else 0.0
 		var proprio: bool = String(id) in ARTE_PROPRIA
 		var tx: Texture2D = _tex_morador(String(id), "walk" if anda else "", String(st.facing), float(m.t)) if proprio \

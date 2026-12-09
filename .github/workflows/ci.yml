@@ -202,6 +202,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/agenda_povoado_tests.gd 2>&1 | tee agenda.log
           grep -qx AGENDA_POVOADO_OK agenda.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' agenda.log; then exit 1; fi
+      - name: Residencia e rotina interna (NPC, colisao, save e renderer)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/residencia_tests.gd 2>&1 | tee residencia.log
+          grep -qx RESIDENCIA_OK residencia.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' residencia.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri

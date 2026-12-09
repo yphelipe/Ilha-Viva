@@ -97,7 +97,10 @@ func next_tool() -> void:
 # ---------------------------------------------------------------- movimento
 func bloqueada(c: Vector2i) -> bool:
 	if loc != "fazenda":
-		return lay.sala_bloqueada(c, loc)
+		if lay.sala_bloqueada(c, loc):
+			return true
+		var r: Dictionary = vizinhos.residente(loc)
+		return not r.is_empty() and r.cell == c
 	if lay.bloqueada(c):
 		return true
 	for id in vizinhos.estado.keys():
@@ -197,8 +200,16 @@ func _gatilhos_de_passo() -> void:
 					_ultimo_gatilho = c
 					_ev("aviso:%s fechada: abre às %dh" % [String(lay.salas[id].nome), int(int(lay.salas[id].abre) / 60)])
 				return
+			var spawn_sala := Vector2i(int(lay.salas[id].spawn[0]), int(lay.salas[id].spawn[1]))
+			var r: Dictionary = vizinhos.residente(id)
+			if not r.is_empty() and r.cell == spawn_sala:
+				if c != _ultimo_gatilho:
+					_ultimo_gatilho = c
+					_ev("aviso:Aguarde a passagem do morador.")
+				return
 			loc = id
-			pos = _centro(Vector2i(int(lay.salas[id].spawn[0]), int(lay.salas[id].spawn[1])))
+			pos = _centro(spawn_sala)
+			vizinhos.preparar_residencia(loc, _celulas_do_pe())
 			facing = "cima"
 			_ev("entrou_" + id)
 		else:
@@ -236,6 +247,7 @@ static func nome_valido(t: String) -> String:
 ## Avanca os moradores em tempo real (chamado pelo laco do jogo e pelos testes).
 func tick_mundo(dt: float) -> void:
 	vizinhos.tick(dt, minute, clima, (day - 1) % 7, _celulas_do_pe() if loc == "fazenda" else [], feira_evento())
+	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
 	bando.sync(galinhas)
 	bando.tick(dt, minute, clima)
 
@@ -473,6 +485,9 @@ func planta_em_epoca(cultura: String) -> bool:
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
 	if loc != "fazenda" and loc != "casa":
+		var r: Dictionary = vizinhos.residente(loc)
+		if not r.is_empty() and r.cell == c:
+			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(r.id)].nome, "ok": true, "morador": String(r.id)}
 		var atend: Dictionary = lay.sala_dados(loc).get("atendente", {})
 		if not atend.is_empty() and lay.sala_conversar(c, loc) and lay.sala_aberta(loc, minute):
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(atend.id)].nome, "ok": true, "morador": String(atend.id)}
@@ -884,6 +899,9 @@ func _perto_do_morador(id: String) -> bool:
 		return false
 	if loc == "fazenda":
 		return vizinhos.presente(id) and vizinhos.celula(id) == alvo()
+	var r: Dictionary = vizinhos.residente(loc)
+	if not r.is_empty() and String(r.id) == id and r.cell == alvo():
+		return true
 	var at: Dictionary = lay.sala_dados(loc).get("atendente", {})
 	return not at.is_empty() and String(at.id) == id and lay.sala_aberta(loc, minute) and lay.sala_conversar(alvo(), loc)
 
@@ -1554,6 +1572,7 @@ func de_dict(d: Variant) -> String:
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
 	_reposicionar_remessa_se_necessario()
+	vizinhos.preparar_residencia(loc, _celulas_do_pe() if loc != "fazenda" else [])
 	return ""
 
 ## Layout mudou a caixa de remessa, sem alterar schema. Saves com os pes na

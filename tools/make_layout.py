@@ -392,6 +392,10 @@ salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "
                  {"cells": _bl(1, 6, 1, 8), "texto": "Caixa de pregos separados por tamanho."},
                  {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
     "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
+# MM13-R: Teo ocupa de verdade a sua casa quando nao esta circulando no exterior.
+# Lugares de atividade medidos no piso livre; entrada/saida e spawn do jogador preservados.
+salas["teo"]["residente"] = {"id": "teo", "entrada": [3,8], "lugares": [[8,4],[7,5],[8,6],[2,4],[5,7]],
+    "rotina": [{"de":360,"cell":[8,4]},{"de":600,"cell":[7,5]},{"de":840,"cell":[8,6]},{"de":1080,"cell":[8,4]}]}
 # MM13-S: mesa do escritorio de Bento, separada da conversa na bancada.
 salas["oficina"]["encomendas"] = [[12,4]]
 # MM13-T: materiais por finalidade, sobre a mesma camada de terreno 'p'.

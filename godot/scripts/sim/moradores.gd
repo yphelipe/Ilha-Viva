@@ -112,6 +112,10 @@ func novo_dia(dia: int) -> void:
 		e.presente = false
 		e.caminho = []
 		e.wp = -1
+		e.saindo = false
+		e.espera = 0.0
+		e.erase("tipo_rotina")
+		e.erase("casa")
 		amizades[id].falou_hoje = false
 		amizades[id].presenteou_hoje = false
 		if (dia - 1) % 7 == 0:
@@ -164,8 +168,9 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 			tipo = "feira"                       # dia de feira: quem tem barraca vai a praca, mesmo com mau tempo (barraca coberta)
 		var wp: int = _alvo_wp(id, tipo, minuto, feira_ev)
 		var entrada: Dictionary = _entradas(id, tipo, feira_ev)[wp]
-		if wp != int(e.wp):
+		if wp != int(e.wp) or String(e.get("tipo_rotina", "")) != tipo:
 			e.wp = wp
+			e.tipo_rotina = tipo
 			var destino: Variant = entrada.cell
 			if destino == null:
 				if bool(e.presente):
@@ -177,7 +182,12 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 				var alvo: Vector2i = Vector2i(int(destino[0]), int(destino[1]))
 				if not bool(e.presente):
 					var en: Vector2i = Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1])
+					# Nao materializar o morador na celula ocupada pelos pes do jogador.
+					if en in ocupadas or lay.bloqueada(en):
+						e.wp = -1
+						continue
 					e.presente = true
+					e.erase("casa")
 					e.pos = _centro(en)
 					e.saindo = false
 				e.saindo = false
@@ -211,8 +221,132 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 				e.pos = novo
 				resto = 0.0
 		if e.get("saindo", false) and e.caminho.is_empty() and bool(e.presente):
-			e.presente = false
-			e.saindo = false
+			var porta := Vector2i(int(DADOS[id].entrada[0]), int(DADOS[id].entrada[1]))
+			if Vector2(e.pos).distance_to(_centro(porta)) < 0.05:
+				e.presente = false
+				e.saindo = false
+				e.erase("casa")
+			else:
+				# BFS sem rota nao significa que chegou em casa.
+				e.wp = -1
+
+## Presenca interior e exterior sao mutuamente exclusivas. A posicao interna
+## e transitoria (como a externa), e o renderer usa exatamente este estado.
+func residente(loc: String) -> Dictionary:
+	if loc == "fazenda" or loc == "casa":
+		return {}
+	var spec: Dictionary = lay.sala_dados(loc).get("residente", {})
+	if spec.is_empty():
+		return {}
+	var id: String = String(spec.id)
+	if not estado.has(id) or presente(id):
+		return {}
+	var inicial: Array = spec.lugares[0]
+	var base := Vector2i(int(inicial[0]), int(inicial[1]))
+	var st: Dictionary = estado[id].get("casa", {})
+	var posicao: Vector2 = st.get("pos", _centro(base))
+	return {"id": id, "pos": posicao, "cell": _cell_pos(posicao), "facing": String(st.get("facing","baixo")), "andando": not st.get("caminho",[]).is_empty()}
+
+static func _cell_pos(p: Vector2) -> Vector2i:
+	return Vector2i(int(floorf(p.x / T)), int(floorf((p.y - 1.0) / T)))
+
+## Escolha segura SOMENTE na inicializacao/retorno ou ao carregar um save
+## antigo. Durante a caminhada o morador espera/replaneja, nao teleporta.
+func preparar_residencia(loc: String, ocupadas: Array = []) -> void:
+	var r: Dictionary = residente(loc)
+	if r.is_empty():
+		return
+	var id: String = String(r.id)
+	var spec: Dictionary = lay.sala_dados(loc).residente
+	var st: Dictionary = estado[id].get("casa", {})
+	if not st.is_empty() and not (r.cell in ocupadas) and not lay.sala_bloqueada(r.cell,loc):
+		return
+	for xy in spec.lugares:
+		var c := Vector2i(int(xy[0]),int(xy[1]))
+		if c in ocupadas or lay.sala_bloqueada(c,loc):
+			continue
+		estado[id].casa = {"pos": _centro(c), "facing": "baixo", "caminho": [], "alvo": Vector2i(-1,-1), "espera": 0.0}
+		return
+
+func _bfs_sala(loc: String, de: Vector2i, para: Vector2i, evitar: Array) -> Array:
+	if lay.sala_bloqueada(para,loc) or para in evitar:
+		return []
+	var pais: Dictionary = {de: de}
+	var fila: Array[Vector2i] = [de]
+	var i: int = 0
+	while i < fila.size() and not pais.has(para):
+		var c: Vector2i = fila[i]
+		i += 1
+		for dir in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			var v: Vector2i = c + dir
+			if pais.has(v) or lay.sala_bloqueada(v,loc) or v in evitar or lay.sala_saida(v,loc):
+				continue
+			pais[v] = c
+			fila.append(v)
+	if not pais.has(para):
+		return []
+	var caminho: Array = []
+	var cur: Vector2i = para
+	while cur != de:
+		caminho.push_front(cur)
+		cur = pais[cur]
+	return caminho
+
+## Rotina simples no interior: ocupa locais de atividade e anda entre eles
+## usando os mesmos frames e velocidade da caminhada exterior. Quando a sala
+## nao esta sendo vista, a simulacao continua a mesma (sem custo de desenho).
+func tick_residencias(dt: float, minuto: float, loc_jogador: String, ocupadas: Array = []) -> void:
+	for loc in lay.salas:
+		var spec: Dictionary = lay.salas[loc].get("residente", {})
+		if spec.is_empty():
+			continue
+		var id: String = String(spec.id)
+		if presente(id):
+			estado[id].erase("casa")
+			continue
+		var evitar: Array = ocupadas if loc_jogador == loc else []
+		preparar_residencia(String(loc), evitar)
+		var st: Dictionary = estado[id].get("casa", {})
+		if st.is_empty():
+			continue
+		var xy: Array = spec.rotina[0].cell
+		for a in spec.rotina:
+			if float(a.de) <= minuto:
+				xy = a.cell
+		var alvo := Vector2i(int(xy[0]),int(xy[1]))
+		var de: Vector2i = _cell_pos(Vector2(st.pos))
+		if st.alvo != alvo:
+			st.alvo = alvo
+			st.caminho = _bfs_sala(String(loc),de,alvo,evitar)
+			st.espera = 0.0
+		elif st.caminho.is_empty() and de != alvo:
+			st.espera = float(st.espera) + dt
+			if float(st.espera) >= 0.6:
+				st.espera = 0.0
+				st.caminho = _bfs_sala(String(loc),de,alvo,evitar)
+		var resto: float = VEL * maxf(0.0,dt)
+		while resto > 0.0 and not st.caminho.is_empty():
+			var prox: Vector2 = _centro(st.caminho[0])
+			var delta: Vector2 = prox - Vector2(st.pos)
+			var novo: Vector2 = prox if delta.length() <= resto else Vector2(st.pos) + delta.normalized() * resto
+			var cel: Vector2i = _cell_pos(novo)
+			if cel != _cell_pos(Vector2(st.pos)) and cel in evitar:
+				st.caminho = []
+				st.espera = 0.0
+				break
+			if lay.sala_bloqueada(cel,String(loc)):
+				st.caminho = []
+				break
+			if absf(delta.x) > absf(delta.y):
+				st.facing = "dir" if delta.x > 0 else "esq"
+			elif delta.length() > 0.01:
+				st.facing = "baixo" if delta.y > 0 else "cima"
+			st.pos = novo
+			if delta.length() <= resto:
+				resto -= delta.length()
+				st.caminho.pop_front()
+			else:
+				resto = 0.0
 
 func andando(id: String) -> bool:
 	return bool(estado[id].presente) and not estado[id].caminho.is_empty()
