@@ -165,6 +165,72 @@ for (x, y) in _marg:
 for i, (x, y) in enumerate(_tab):
     objects[:] = [o for o in objects if not ((o["x"], o["y"]) == (x, y) and o["tipo"] in ("flor", "flor2"))]
     obj(f"taboa{i}", "taboa" if _h(x, y, 71) < 0.5 else "junco", x, y, [])
+# POVOADO (MM11-6): o mapa continua a LESTE da fazenda (x 40..71), ligado pela estrada que ja saia em (39,20): ligacao 100% a pe, sem portal nem teleporte, camera e colisao continuos.
+# Entra DEPOIS de toda a geracao aleatoria da fazenda (gerador proprio): nenhuma arvore/flor/objeto das celulas x<40 muda. Nada vai ao save (posicao e em px; layout nao e save).
+W0 = W
+W = 72
+for _r in rows:
+    _r.extend("g" * (W - W0))
+def _via(x0, x1, y0, y1):
+    for yy in range(y0, y1 + 1):
+        for xx in range(x0, x1 + 1):
+            rows[yy][xx] = "p"
+_via(40, 51, 20, 21)            # estrada (continua a que saia da fazenda)
+_via(53, 61, 18, 22)            # praca (9x5, com mobiliario: caixotes, barris e quadro de avisos)
+_via(47, 48, 17, 19)            # trilha ate a mercearia
+_via(57, 61, 13, 13)            # quintal da casa do Teo
+_via(59, 60, 14, 17)            # trilha ate a praca
+rv = random.Random(7712)
+def _casa_povo(i, x0, y0, flip, tom, gat=None):
+    bl_ = [[dx, dy] for dx in range(0, 8) for dy in range(-5, 1)]
+    obj(i, "casa_povo", x0, y0, bl_, gat or [])
+    objects[-1]["flip"] = flip
+    objects[-1]["tom"] = tom
+_casa_povo("mercearia", 44, 16, False, [1.06, 0.98, 0.90], [{"dx": 3, "dy": 1, "tipo": "catalogo"}, {"dx": 4, "dy": 1, "tipo": "catalogo"}])    # balcao do catalogo (compra, entrega na manha seguinte)
+_casa_povo("casa_teo", 56, 12, True, [0.90, 0.96, 1.06])                                                                                           # casa do Teo: ele sai pela porta (entrada = celula 59,13)
+obj("placa_povoado", "placa", 41, 19, [[0, 0]])
+obj("placa_mercearia", "placa", 46, 17, [[0, 0]])                # indica a mercearia ao lado da porta
+# mobiliario da praca (arte original ja existente: caixa_a e o barril do reservatorio; sem arte nova)
+obj("vcaixote1", "caixote", 54, 18, [[0, 0], [1, 0]])
+obj("vbarril1", "barril", 57, 18, [[0, 0], [1, 0]])
+obj("vquadro", "placa", 60, 18, [[0, 0]])
+obj("vcaixote2", "caixote", 55, 22, [[0, 0], [1, 0]])
+obj("vbarril2", "barril", 59, 22, [[0, 0], [1, 0]])                                                                                                      # placa de boas-vindas, sem gatilho
+def _livre_v(x, y):
+    if not (40 <= x < W and 0 <= y < H) or rows[y][x] != "g":
+        return False
+    if any(rows[y + dy][x + dx] == "p" for dx in (-1, 0, 1) for dy in (-1, 0, 1) if 0 <= y + dy < H and 0 <= x + dx < W):
+        return False
+    return not any((o["x"] + b[0], o["y"] + b[1]) == (x, y) for o in objects for b in o["bloqueia"])
+vt = 0
+def _arv_v(x, y):
+    global vt
+    perto_via = any(rows[y + dy][x + dx] == "p" for dx in range(-2, 3) for dy in range(-2, 3) if 0 <= y + dy < H and 0 <= x + dx < W)
+    perto_obj = any(o["tipo"] in ("caixote", "barril", "placa", "casa_povo") and abs(o["x"] - x) <= 3 and abs(o["y"] - y) <= 2 for o in objects)
+    if _livre_v(x, y) and not perto_via and not perto_obj and not any(o["tipo"] in ("arvore", "pinheiro") and abs(o["x"] - x) + abs(o["y"] - y) < 3 for o in objects):
+        obj(f"varv{vt}", "pinheiro" if rv.random() < 0.34 else "arvore", x, y, [[0, 0]]); vt += 1
+for yy in range(H):
+    for xx in range(40, W):
+        d_ = min(yy, xx - 40 if xx < 44 else 99, W - 1 - xx, H - 1 - yy)
+        prof_ = 1.0 + 1.6 * rv.random() + 0.5 * math.sin(xx * 0.5 + yy * 0.3)
+        if d_ <= prof_ and rv.random() < 0.58 - 0.12 * d_:
+            if 17 <= yy <= 23 and xx <= 43:
+                continue
+            _arv_v(xx, yy)
+for (cx, cy, n) in [(68, 6, 3), (66, 20, 3), (50, 4, 3), (49, 24, 2), (70, 14, 2)]:
+    for _ in range(n):
+        _arv_v(cx + rv.randrange(-2, 3), cy + rv.randrange(-2, 3))
+for k in range(5):
+    for _ in range(40):
+        x, y = rv.randrange(41, W - 2), rv.randrange(3, H - 3)
+        if _livre_v(x, y) and not any(abs(o["x"] - x) + abs(o["y"] - y) < 3 and o["tipo"] in ("arbusto",) for o in objects):
+            obj(f"varb{k}", "arbusto", x, y, [[0, 0]]); break
+for k in range(8):
+    cx, cy = rv.randrange(42, W - 3), rv.randrange(3, H - 3)
+    for j in range(rv.randrange(3, 6)):
+        x, y = cx + int(round(rv.gauss(0, 1.1))), cy + int(round(rv.gauss(0, 0.9)))
+        if _livre_v(x, y) and not any(o["x"] == x and o["y"] == y for o in objects):
+            obj(f"vflor{k}_{j}", "flor" if rv.random() < 0.55 else "flor2", x, y, [])
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)

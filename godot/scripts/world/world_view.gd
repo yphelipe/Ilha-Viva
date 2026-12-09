@@ -36,6 +36,9 @@ var animais: Array = []
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
 const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
+	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
+	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
+	"casa_povo": {"arte": "sprites/casa_d", "ancora": "canto"},   # MM11-6: construcoes do povoado reaproveitam a casa_d (arte original aprovada), variadas por espelho e tom (objeto: flip/tom); sem interior
 	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/caixa_a", "ancora": "canto"},
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
@@ -60,6 +63,9 @@ const SOMBRAS := {
 	"taboa": {"rx": 8.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
 	"junco": {"rx": 8.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"caixote": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"barril": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"casa_povo": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
@@ -98,6 +104,10 @@ func iniciar(s: Object) -> void:
 			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h)
 		sp.y_sort_enabled = true
 		_variar(sp, o, w)
+		if o.has("flip"):
+			sp.flip_h = bool(o.flip)
+		if o.has("tom"):
+			sp.modulate = Color(float(o.tom[0]), float(o.tom[1]), float(o.tom[2]))
 		if String(o.tipo) in ["arvore", "arbusto"]:
 			sp.material = Estacao.material(1)
 		sp.position = sp.position.round()
@@ -219,6 +229,8 @@ func _chave_tile(t: Dictionary, i: int, j: int, upper: Callable) -> String:
 	return k
 
 var _grama_tex: ImageTexture = null
+var _grama_chave: int = 0
+var _agua_img: Dictionary = {}   # chave de tile -> Image da lagoa ja tingida com COR_AGUA
 const COR_AGUA := Color(0.56, 0.74, 0.88)   # esfria o azul do tileset para a paleta quente da fazenda
 
 ## 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos).
@@ -247,7 +259,42 @@ func _compoe_grama(L: Object) -> ImageTexture:
 					im.flip_y()
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
 	_assa_mato(L, base)
+	_assa_terra_agua(L, base)
 	return ImageTexture.create_from_image(base)
+
+## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
+func _assa_terra_agua(L: Object, base: Image) -> void:
+	var dirt: Callable = func(c: Vector2i) -> bool:
+		var t: String = L.terreno(c)
+		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)
+	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
+	for j in range(L.h + 1):
+		for i in range(L.w + 1):
+			var pos := Vector2i(i * T - T / 2, j * T - T / 2)
+			var kd: String = _chave_tile({}, i, j, dirt)
+			if kd != "llll":
+				var td: Texture2D = Art.tex("terrain/grass_dirt/" + kd)
+				if td != null:
+					var imd: Image = td.get_image()
+					imd.convert(Image.FORMAT_RGBA8)
+					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
+			var kw: String = _chave_tile({}, i, j, agua)
+			if kw != "llll":
+				if not _agua_img.has(kw):
+					var tw: Texture2D = _tile_lagoa(kw)
+					if tw == null:
+						_agua_img[kw] = null
+					else:
+						var iw: Image = tw.get_image()
+						iw.convert(Image.FORMAT_RGBA8)
+						for y in range(iw.get_height()):
+							for x in range(iw.get_width()):
+								var c: Color = iw.get_pixel(x, y)
+								iw.set_pixel(x, y, Color(c.r * COR_AGUA.r, c.g * COR_AGUA.g, c.b * COR_AGUA.b, c.a))
+						_agua_img[kw] = iw
+				var iwt: Variant = _agua_img[kw]
+				if iwt != null:
+					base.blend_rect(iwt, Rect2i(Vector2i.ZERO, iwt.get_size()), pos)
 
 ## Mato alto assado na MESMA textura estatica da grama (dual-grid): zero chamadas de desenho extras (o orcamento de 450 foi estourado quando eram tiles soltos).
 func _assa_mato(L: Object, base: Image) -> void:
@@ -327,27 +374,14 @@ func _desenha_terreno() -> void:
 	if sim == null:
 		return
 	var L = sim.lay
-	# grama base: estatica, entao e composta UMA vez numa textura (antes: ~1040 desenhos com 3 texturas intercaladas)
-	if _grama_tex == null:
+	# grama + mato + terra (caminho/canteiro) + agua sao estaticos: compostos UMA vez numa textura (orcamento de draw calls; o povoado dobrou o numero de tiles soltos).
+	# Recompoe so quando o terreno muda (melhoria 'roca' converte gramado em canteiro) -> chave = hash das linhas do layout.
+	var chave_terreno: int = L.rows.hash()
+	if _grama_tex == null or chave_terreno != _grama_chave:
 		_grama_tex = _compoe_grama(L)
+		_grama_chave = chave_terreno
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
-	var dirt: Callable = func(c: Vector2i) -> bool:
-		var t: String = L.terreno(c)
-		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)
-	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
-	for j in range(L.h + 1):
-		for i in range(L.w + 1):
-			var kd: String = _chave_tile({}, i, j, dirt)
-			if kd != "llll":
-				var td: Texture2D = Art.tex("terrain/grass_dirt/" + kd)
-				if td != null:
-					terreno.draw_texture(td, Vector2(i * T - T / 2, j * T - T / 2))
-			var kw: String = _chave_tile({}, i, j, agua)
-			if kw != "llll":
-				var tw: Texture2D = _tile_lagoa(kw)
-				if tw != null:
-					terreno.draw_texture(tw, Vector2(i * T - T / 2, j * T - T / 2), COR_AGUA)
 	_desenha_ninfeias(L)
 	# solo lavrado / molhado (dual-grid, tilesets PixelLab solo_seco / solo_molhado) e cultivos
 	var lav: Callable = func(c: Vector2i) -> bool:

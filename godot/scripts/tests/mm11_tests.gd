@@ -3,6 +3,7 @@ extends SceneTree
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
+const Moradores = preload("res://scripts/sim/moradores.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -149,6 +150,79 @@ func _init() -> void:
 	check(livre_ok, "taboas nao bloqueiam passagem (decoracao como a flor)")
 	check(espaco_ok, "taboas espacadas (sem manchas repetidas coladas)")
 	check(load("res://art/sprites/taboa_a.png") != null and load("res://art/sprites/ninfeia_a.png") != null and load("res://art/sprites/junco_b.png") != null and load("res://art/sprites/ninfeia_b.png") != null, "arte PixelLab da taboa e da ninfeia presente")
+	# MM11-6 povoado: mapa continuo a leste, ligado pela estrada, sem portal/teleporte
+	var v = FarmSim.new()
+	var VL = v.lay
+	check(VL.w == 72 and VL.h == 26, "mapa estendido a leste (72x26): fazenda + povoado no mesmo mundo continuo")
+	var porta_teo := Vector2i(Moradores.DADOS.teo.entrada[0], Moradores.DADOS.teo.entrada[1])
+	var merc: Dictionary = {}
+	var casa_teo: Dictionary = {}
+	for o in VL.objects:
+		if String(o.id) == "mercearia":
+			merc = o
+		if String(o.id) == "casa_teo":
+			casa_teo = o
+	check(not merc.is_empty() and not casa_teo.is_empty(), "mercearia e casa do Teo existem no layout")
+	# ligacao navegavel da porta da casa da protagonista ate a casa do Teo e o balcao da mercearia, a pe (BFS na grade real, sem gatilhos de porta)
+	var m = Moradores.new(VL)
+	var origem := Vector2i(7, 9)
+	var cam_teo: Array = m._bfs(origem, porta_teo)
+	check(not cam_teo.is_empty(), "caminho a pe da fazenda ate a porta da casa do Teo existe (%d celulas)" % cam_teo.size())
+	var balcao := Vector2i(int(merc.x) + 3, int(merc.y) + 1)
+	check(not m._bfs(origem, balcao).is_empty(), "caminho a pe da fazenda ate o balcao da mercearia existe")
+	var passa_estrada: bool = false
+	for c in cam_teo:
+		if c.x == 39:      # o antigo limite leste do mapa agora e so mais uma coluna: a travessia e a pe, sem portal
+			passa_estrada = true
+	check(passa_estrada, "o caminho ate o povoado cruza o antigo limite leste (x=39) a pe, sem portal")
+	# o povoado nao muda a fazenda: construcoes e canteiros originais continuam onde estavam
+	check(VL.bloqueada(Vector2i(4, 7)) and not VL.bloqueada(Vector2i(7, 8)) and VL.terreno(Vector2i(12, 14)) in ["f", "g"], "fazenda original intacta (casa, trilha)")
+	# colisao do povoado: casas bloqueiam, soleiras/estrada/praca livres, nada sobre a agua
+	for dx in range(0, 8):
+		check(v.bloqueada(Vector2i(int(merc.x) + dx, int(merc.y))), "mercearia bloqueia a base (%d)" % dx)
+		check(v.bloqueada(Vector2i(int(casa_teo.x) + dx, int(casa_teo.y))), "casa do Teo bloqueia a base (%d)" % dx)
+	check(not v.bloqueada(balcao) and VL.gatilho(balcao).get("tipo", "") == "catalogo", "balcao da mercearia: celula livre com gatilho de catalogo")
+	check(not v.bloqueada(porta_teo) and not v.bloqueada(Vector2i(porta_teo.x - 1, porta_teo.y)), "entrada do Teo e celula de retorno da feira livres")
+	var sobre_agua: bool = false
+	for o in VL.objects:
+		if int(o.x) >= 40 and VL.terreno(Vector2i(int(o.x), int(o.y))) == "w":
+			sobre_agua = true
+	check(not sobre_agua, "nenhum objeto do povoado sobre a agua")
+	# atividade util: a compra no catalogo funciona no balcao do povoado (mesmo servico da placa da estrada)
+	v.loc = "fazenda"
+	v.pos = FarmSim._centro(Vector2i(balcao.x, balcao.y + 1))
+	v.facing = "cima"
+	var ctx_b: Dictionary = v.contexto()
+	check(String(ctx_b.get("tipo", "")) == "catalogo" and bool(ctx_b.get("ok", false)), "interagir de frente ao balcao abre o catalogo")
+	# Teo mora no povoado: sai pela porta, anda pela estrada sem teleporte e chega a lagoa; volta andando
+	var tt = FarmSim.new()
+	tt.clima = "sol"
+	tt.day = 3
+	tt.loc = "fazenda"
+	tt.pos = FarmSim._centro(Vector2i(20, 12))
+	var passos: int = 0
+	var maior_salto: float = 0.0
+	var anterior := Vector2.ZERO
+	var viu_porta: bool = false
+	var chegou_lagoa: bool = false
+	tt.minute = 418.0
+	while tt.minute < 700.0 and passos < 20000:
+		tt.minute += 0.05
+		tt.vizinhos.tick(0.1, tt.minute, "sol", (tt.day - 1) % 7, [], {})
+		passos += 1
+		if tt.vizinhos.presente("teo"):
+			var p: Vector2 = tt.vizinhos.estado.teo.pos
+			if not viu_porta:
+				viu_porta = tt.vizinhos.celula("teo") == porta_teo
+				anterior = p
+			else:
+				maior_salto = maxf(maior_salto, p.distance_to(anterior))
+				anterior = p
+			if tt.vizinhos.celula("teo").distance_to(Vector2(30, 17)) <= 1.5:
+				chegou_lagoa = true
+	check(viu_porta, "Teo surge na porta da propria casa (celula %s), nao na borda do mapa" % str(porta_teo))
+	check(maior_salto <= 4.0, "Teo anda de verdade pela estrada (maior passo %.2f px por tick, sem teleporte)" % maior_salto)
+	check(chegou_lagoa, "Teo caminha do povoado ate a lagoa da fazenda ate as 11h")
 	print("MM11 checks=%d falhas=%d" % [checks, falhas])
 	print("MM11_OK" if falhas == 0 else "MM11_FALHA")
 	quit(1 if falhas > 0 else 0)
