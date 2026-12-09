@@ -32,6 +32,7 @@ func _init() -> void:
 	_metas()
 	_vigor_lagoa_ferramentas()
 	_tomate()
+	_novas_culturas()
 	_sementes()
 	_estagio_visual()
 	_dados_novos()
@@ -473,3 +474,66 @@ func _pedidos() -> void:
 	var s3 = _novo()
 	var erro_sem: String = s3.de_dict(sem)
 	check(erro_sem == "" and s3.pedido.is_empty(), "save antigo sem pedido carrega (%s)" % erro_sem)
+
+## MM14-A: as novas culturas precisam provar o ciclo completo, nao apenas a existencia de PNGs.
+func _novas_culturas() -> void:
+	var c := Vector2i(10, 12)
+	for id in ["milho", "abobora"]:
+		var dados: Dictionary = Defs.CROPS[id]
+		var seed: String = String(dados.semente_item)
+		var dias: int = int(dados.dias)
+		var s = _novo()
+		s.day = 1 + int(dados.estacoes[0]) * Defs.DIAS_ESTACAO
+		s.gold = 5000
+		var antes: int = s.gold
+		check(s.comprar(seed).ok and s.gold == antes - 5 * int(dados.semente), id + ": compra de cinco sementes")
+		check(int(s.inv.get(seed, 0)) == 0, id + ": nao recebe semente antecipada")
+		s.dormir(false)
+		check(int(s.inv.get(seed, 0)) == 5, id + ": entrega real")
+		s.semente_sel = id
+		_prepara_solo(s, c)
+		check(s.previsao_plantio(id).estado == "seguro", id + ": previsao na epoca")
+		check(s.contexto().cultura == id and s.usar().ok, id + ": planta cultura selecionada")
+		check(int(s.inv.get(seed, 0)) == 4 and s.soil[c].cultura == id, id + ": consome uma semente")
+		# Uma noite seca nao adianta o crescimento.
+		s.dormir(false)
+		check(int(s.soil[c].idade) == 0, id + ": nao cresce sem agua")
+		for i in range(dias):
+			s.pos = FarmSim._centro(c + Vector2i.DOWN)
+			s.facing = "cima"
+			s.tool_idx = Defs.TOOLS.find("mao")
+			var imaturo: Dictionary = s.contexto()
+			check(not (imaturo.ok and imaturo.tipo == "colher"), "%s: nao colhe antes do dia %d" % [id, i])
+			s.tool_idx = Defs.TOOLS.find("regador")
+			check(s.usar().ok, "%s: rega %d" % [id, i + 1])
+			s.dormir(false)
+			check(int(s.soil[c].idade) == i + 1, "%s: crescimento %d" % [id, i + 1])
+			if i == 1:
+				var r = _novo()
+				var copia: Dictionary = JSON.parse_string(JSON.stringify(s.para_dict()))
+				var erro: String = r.de_dict(copia)
+				check(erro == "" and r.soil.get(c, {}).get("cultura", "") == id and int(r.soil.get(c, {}).get("idade", -1)) == 2 and int(r.inv.get(seed, 0)) == 4, id + ": save no meio do ciclo")
+				if erro == "":
+					r.clima_forcado = "sol"
+					s = r
+		s.pos = FarmSim._centro(c + Vector2i.DOWN)
+		s.facing = "cima"
+		s.tool_idx = Defs.TOOLS.find("mao")
+		var h: Dictionary = s.contexto()
+		check(h.ok and h.tipo == "colher" and h.cultura_colhida == id, id + ": colheita disponivel")
+		check(s.usar().ok and int(s.inv.get(id, 0)) == 1 and s.soil[c].cultura == "", id + ": colheita unica")
+		check(int(s.prog.stats.get("colheu_" + id, 0)) == 1, id + ": progresso contabilizado")
+		s.pos = FarmSim._centro(Vector2i(4, 11))
+		s.facing = "cima"
+		var venda: int = s.preco_venda(id)
+		check(s.configurar_remessa({id: 1}).ok and int(s.inv.get(id, 0)) == 0, id + ": remessa fisica")
+		antes = s.gold
+		s.dormir(false)
+		check(s.gold >= antes + venda and s.remessa.is_empty(), id + ": recebe na manha seguinte")
+		var fim: int = (int(dados.estacoes.back()) + 1) * Defs.DIAS_ESTACAO
+		check(s.previsao_plantio(id, fim - dias).estado == "seguro" and s.previsao_plantio(id, fim - dias + 1).estado == "risco_estacao", id + ": limite real de plantio")
+		var perda = _novo()
+		perda.day = fim
+		perda.soil[c] = {"lavrado": true, "molhado": true, "cultura": id, "idade": dias - 1}
+		perda.dormir(false)
+		check(perda.soil[c].cultura == "" and perda.perdas_estacao == 1, id + ": nao sobrevive fora da estacao")

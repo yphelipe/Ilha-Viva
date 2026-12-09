@@ -69,3 +69,8 @@ CI 48218241193 concluída com sucesso, jobs testes e apk. Culinária 3367/0, sol
 - **Implantação antes da arte:** praça central + trilhas por lote + relação trabalho–moradia (Teo perto da água) decididas no gerador determinístico, depois a arte.
 - **Efeito colateral de mudar rotina:** `mm03_tests` assumia destinos fixos do Teo; testes devem derivar destino da rotina, não de constantes antigas.
 - **Limite do mapa:** a oficina encosta na borda leste (x=72); a próxima expansão deve abrir espaço a leste.
+
+
+## MM14-A | Identidade botânica e cobertura real (09/12/2026)
+- PNG da ravenala não corresponde ao leque foliar descrito por Kew; PNG do baobá não apresenta tronco maciço. Não multiplicar essas silhuetas. MBG demonstra que os biomas de Madagascar são distintos; transformar isso em massas vegetais e implantação por habitat, não coleção aleatória de espécies. Ver MM14_AUDITORIA_FLORA_E_CULTURAS.md, fontes e inspeção.
+- Teste de partida longa verde não prova culturas que o bot nunca plantou. Inspeção do código confirmou que o bot só plantava nabo/tomate; terceiro perfil e testes específicos adicionados nesta branch, execução ainda pendente. Preservar cenários de referência anteriores.
