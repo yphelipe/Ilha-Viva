@@ -35,6 +35,30 @@ func _init() -> void:
 				if vis.has(gc + d) or vis.has(gc):
 					ok = true
 			check(ok, "gatilho %s/%s alcancavel" % [o.id, g.tipo])
+	# Auditoria espacial: remessa e equipamento de servico, nao obstaculo na trilha.
+	var caixa: Dictionary = {}
+	for o in L.objects:
+		if String(o.id) == "caixa":
+			caixa = o
+	check(not caixa.is_empty(), "caixa de remessa existe")
+	if not caixa.is_empty():
+		var base := Vector2i(int(caixa.x), int(caixa.y))
+		for b in caixa.bloqueia:
+			var c: Vector2i = base + Vector2i(int(b[0]), int(b[1]))
+			check(L.terreno(c) == "g" and L.bloqueada(c), "pegada da remessa na area de servico, nao em caminho ou cultivo")
+		for g in caixa.gatilhos:
+			var c: Vector2i = base + Vector2i(int(g.dx), int(g.dy))
+			check(not L.bloqueada(c) and vis.has(c + Vector2i.DOWN), "acesso frontal da remessa sem obstrucao")
+		check(base == Vector2i(4, 9), "remessa na frente esquerda da casa")
+		check(not L.bloqueada(Vector2i(12,9)) and not L.bloqueada(Vector2i(13,9)), "antiga trilha desobstruida")
+		var antes = FarmSim.new()
+		antes.pos = FarmSim._centro(base)
+		antes.inv.nabo = 3
+		antes.remessa = {"ovo": 2}
+		var salvo: Dictionary = antes.para_dict()
+		var depois = FarmSim.new()
+		check(depois.de_dict(salvo) == "" and depois._pe_livre(depois.pos), "save anterior na nova pegada recuperado")
+		check(depois.inv == antes.inv and depois.remessa == antes.remessa and depois.gold == antes.gold, "mudanca espacial preserva recursos e remessa")
 	var canteiro: int = 0
 	var inalcancavel: int = 0
 	for y in range(L.h):

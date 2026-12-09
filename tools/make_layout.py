@@ -67,8 +67,6 @@ obj("casa", "casa", 4, 7, bl, [{"dx": 3, "dy": 0, "tipo": "entrar_casa"}, {"dx":
 # Pegada como a da casa: corpo inteiro (telhado+parede) bloqueado dx 0..5, dy -3..0 (a linha dy=-4 tem so 5 px de beiral), exceto a soleira da porta (1,0), que e o gatilho.
 bl = [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1) if not (dy == 0 and dx == 1)]
 obj("galinheiro", "galinheiro", 17, 7, bl, [{"dx": 1, "dy": 0, "tipo": "galinheiro"}])
-# caixa de remessa (32x24)
-obj("caixa", "caixa", 12, 9, [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}])
 # floresta de borda com PROFUNDIDADE VARIAVEL (ruido) + clareiras, arvores soltas e bosquetes. Tronco = 1 celula; estrada leste e area da casa livres
 rnd = random.Random(1207)
 # ROCA DO LESTE (MM06): reserva de 5x4 canteiros a leste da trilha da porteira (fora do terreiro das galinhas), liberada por melhoria (2 degraus de 10 canteiros). Fica gramada ate la; nada nasce dentro nem na copa vizinha.
@@ -151,6 +149,17 @@ objects[:] = [o for o in objects if not ((o["x"], o["y"]) in _fp2 and o["tipo"] 
 assert all(rows[y][x] == "g" for (x, y) in _fp2) and not any((o["x"] + b[0], o["y"] + b[1]) in _fp2 for o in objects for b in o["bloqueia"])
 obj("reservatorio", "reservatorio", RES[0], RES[1], [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "reservatorio"}, {"dx": 1, "dy": 1, "tipo": "reservatorio"}])
 objects[-1]["cond"] = "irrigacao"
+# REMESSA: area de servico na frente esquerda da casa, fora da trilha principal.
+# Inserida depois da decoracao para preservar a distribuicao e IDs dos demais objetos.
+REM = (4, 9)
+rem_foot = {(REM[0] + dx, REM[1]) for dx in (0, 1)}
+rem_access = {(REM[0] + dx, REM[1] + dy) for dx in (0, 1) for dy in (1, 2)}
+rem_area = rem_foot | rem_access
+assert all(rows[y][x] == "g" for x, y in rem_foot)
+assert not any((o["x"] + b[0], o["y"] + b[1]) in rem_area for o in objects for b in o["bloqueia"])
+assert not any((o["x"], o["y"]) in rem_area for o in objects)
+objects.insert(2, {"id": "caixa", "tipo": "caixa", "x": REM[0], "y": REM[1],
+                   "bloqueia": [[0, 0], [1, 0]], "gatilhos": [{"dx": 0, "dy": 1, "tipo": "remessa"}, {"dx": 1, "dy": 1, "tipo": "remessa"}]})
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)
