@@ -319,7 +319,7 @@ func _tomate() -> void:
 	s.loc = "casa"
 	s.inv.tomate = 2; s.inv.nabo = 1
 	check(s.cozinhar("sopa_tomate").ok and int(s.inv.sopa_tomate) == 1 and int(s.inv.tomate) == 0, "sopa de tomate: 2 tomates + 1 nabo")
-	check(Defs.ITENS.sopa_tomate.venda > 2 * Defs.ITENS.tomate.venda + Defs.ITENS.nabo.venda - 100, "cozinhar vale o esforco")
+	check(Defs.ITENS.sopa_tomate.venda <= 2 * Defs.ITENS.tomate.venda + Defs.ITENS.nabo.venda and Defs.ITENS.sopa_tomate.comer > 2 * Defs.ITENS.tomate.comer + Defs.ITENS.nabo.comer, "sopa vale pela energia, nao pelo lucro automatico")
 	# virada de estacao: tomate morre no inverno (verao e outono ok)
 	var w = _novo()
 	w.day = 85   # outono -> inverno no dia 85 (28*3+1)

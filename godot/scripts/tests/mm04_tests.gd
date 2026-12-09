@@ -302,8 +302,8 @@ func _fabricacao() -> void:
 	s.inv.flor = 1
 	check(s.cozinhar("truta_ervas").ok and int(s.inv.truta_ervas) == 1 and int(s.xp.culinaria) == 5, "prato novo da XP de culinaria")
 	check(not s.cozinhar("inexistente").ok and s.cozinhar("inexistente").motivo == "receita_desconhecida", "receita inexistente")
-	check(Defs.ITENS.truta_ervas.venda > Defs.ITENS.truta.venda, "cozinhar a truta vale mais que vende-la crua")
-	check(Defs.ITENS.caldo_peixe.venda > Defs.ITENS.carpa.venda and Defs.ITENS.bolinho_bagre.venda > Defs.ITENS.bagre.venda, "idem para carpa e bagre")
+	check(Defs.ITENS.truta_ervas.venda <= Defs.ITENS.truta.venda + Defs.ITENS.flor.venda, "prato nao torna processamento de toda truta obrigatorio")
+	check(Defs.ITENS.caldo_peixe.venda <= Defs.ITENS.carpa.venda + Defs.ITENS.nabo.venda and Defs.ITENS.bolinho_bagre.venda <= Defs.ITENS.bagre.venda + Defs.ITENS.ovo.venda, "pratos de carpa e bagre respeitam custo de oportunidade total")
 	for rc in Defs.RECEITAS:
 		check(Defs.ITENS.has(rc.id), "item da receita existe: " + String(rc.id))
 		for k in rc.ing.keys():

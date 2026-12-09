@@ -88,6 +88,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm04_tests.gd 2>&1 | tee mm04.log
           grep -qx MM04_TESTES_OK mm04.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm04.log; then exit 1; fi
+      - name: MM09-A culinaria e incentivos (112 dias, 8 receitas, cotacao e pagamento)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/culinaria_economia_tests.gd 2>&1 | tee culinaria_economia.log
+          grep -qx CULINARIA_ECONOMIA_OK culinaria_economia.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' culinaria_economia.log; then exit 1; fi
       - name: Partida longa (3 anos, economia, bloqueios de progressao, save no meio)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/longrun_tests.gd 2>&1 | tee longrun.log

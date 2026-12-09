@@ -55,3 +55,7 @@ Agricultura/UI: planejamento de sete dias e risco sazonal propostos em código; 
 
 ### MM09 | Direção de jogo
 MM08-C2 tecnicamente validada (CI 48206822789, UI 120 checks, APK debug exportado). Não há validação S23 nem aceite visual. Aplicar `.claude/skills/stardew-game-director/SKILL.md` a todas as frentes. Primeira auditoria de culinária aponta 7/8 receitas com margem positiva sobre os insumos e falta de bot cozinheiro; não demonstra ainda dominância. Lacunas da matriz seguem abertas; verificar `AUDITORIA_GAME_DESIGN_MM09.md`.
+
+
+### MM09-A (candidato)
+Culinária: novos preços-base e cotação contextual propostos; teste anual de cesta idêntica e vendas reais incorporados à CI. Ainda não validado no Godot/aparelho neste commit. Estratégias de produção completas e processamento com máquinas continuam pendentes.

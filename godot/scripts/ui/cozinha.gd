@@ -10,7 +10,7 @@ var botoes: Dictionary = {}
 var aba: String = "cozinhar"
 var painel: NinePatchRect
 var lista: Control
-const LARG: float = 290.0
+const LARG: float = 424.0
 const PASSO: float = 20.0                    # altura de cada receita
 static func linhas() -> int:                 # altura fixa: o maior grupo de receitas define o painel (nada pula ao trocar de aba)
 	var n: Dictionary = {}
@@ -31,6 +31,7 @@ func abrir(s: Object, f: Font) -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Fogão e bancada")
+	Estilo.rotulo(painel, fonte, Vector2(205, 25), "Energia e cotação de hoje", Color(1, 0.86, 0.45))
 	Estilo.botao(painel, fonte, Vector2(14, 22), Vector2(64, 16), "Cozinhar", func() -> void: _ir("cozinhar"), false).name = "cat_cozinhar"
 	Estilo.botao(painel, fonte, Vector2(82, 22), Vector2(64, 16), "Fabricar", func() -> void: _ir("fabricar"), false).name = "cat_fabricar"
 	lista = Control.new()
@@ -58,6 +59,10 @@ func _ir(cat: String) -> void:
 		var qtd: String = " (x%d)" % int(r.qtd) if int(r.get("qtd", 1)) > 1 else ""
 		Estilo.rotulo(lista, fonte, Vector2(14, y), String(r.rotulo) + qtd)
 		Estilo.rotulo(lista, fonte, Vector2(14, y + 9), ", ".join(ing), Color(0.8, 0.74, 0.6))
+		if cat == "cozinhar":
+			var q: Dictionary = sim.cotacao_receita(id)
+			Estilo.rotulo(lista, fonte, Vector2(205, y), "Energia +%d" % int(q.energia), Color(0.75, 0.95, 0.65))
+			Estilo.rotulo(lista, fonte, Vector2(205, y + 9), "Prato %d | insumos %d" % [int(q.venda), int(q.insumos)], Color(0.98, 0.93, 0.78))
 		botoes[id] = Estilo.botao(lista, fonte, Vector2(LARG - 74, y + 1), Vector2(62, 18), "Cozinhar" if cat == "cozinhar" else "Fabricar", func() -> void: _cozinhar(id), false)
 		botoes[id].name = "cozinhar_" + id
 		y += PASSO
@@ -69,7 +74,8 @@ func _cozinhar(id: String) -> void:
 		status.text = ("Pronto: %s (+%d energia ao comer)" % [String(Defs.ITENS[id].nome), sim.energia_do_item(id)]) if String(Defs.ITENS[id].tipo) == "prato" else "Fabricado: %s x%d" % [String(Defs.ITENS[id].nome), int(r.qtd)]
 	else:
 		status.text = {"faltam_ingredientes": "Faltam ingredientes.", "longe_do_fogao": "Só dá para cozinhar em casa."}.get(String(r.motivo), "Não deu.")
-	_atualiza()
+	# XP culinaria pode mudar a energia mostrada; reconstruir sem perder a aba.
+	_ir(aba)
 
 func _atualiza() -> void:
 	for id in botoes.keys():

@@ -62,14 +62,14 @@ func rodar() -> void:
 	# --- preco: bonus so nas categorias premiadas, so no dia
 	s.day = 13
 	check(s.preco_venda("nabo") == 50 and s.preco_venda("flor") == 23, "sementes: nabo 40->50, flor 18->23 (arredonda)")
-	check(s.preco_venda("ovo") == 12 and s.preco_venda("truta") == 45 and s.preco_venda("omelete") == 50, "sementes: ovo, truta e omelete sem bonus")
+	check(s.preco_venda("ovo") == 12 and s.preco_venda("truta") == 45 and s.preco_venda("omelete") == 22, "sementes: ovo, truta e omelete sem bonus")
 	check(s.preco_venda("semente_nabo") == 0 and s.preco_venda("inexistente") == 0, "sem preco de venda continua 0")
 	s.day = 42
 	check(s.preco_venda("carpa") == 35 and s.preco_venda("truta") == 56 and s.preco_venda("nabo") == 40, "pescaria: carpa 28->35, truta 45->56, nabo sem bonus")
 	s.day = 71
-	check(s.preco_venda("nabo") == 52 and s.preco_venda("sopa_tomate") == 286 and s.preco_venda("truta") == 45, "colheita (+30%): nabo 52, sopa 286, truta sem bonus")
+	check(s.preco_venda("nabo") == 52 and s.preco_venda("sopa_tomate") == 260 and s.preco_venda("truta") == 45, "colheita (+30%): nabo 52, sopa 260, truta sem bonus")
 	s.day = 96
-	check(s.preco_venda("ovo") == 15 and s.preco_venda("ensopado") == 138, "inverno: ovo 12->15, ensopado 110->138")
+	check(s.preco_venda("ovo") == 15 and s.preco_venda("ensopado") == 103, "inverno: ovo 12->15, ensopado 82->103")
 	s.day = 12
 	check(s.preco_venda("nabo") == 40, "dia anterior sem bonus")
 	# --- cotacao e pagamento coincidem; extra registrado; eventos

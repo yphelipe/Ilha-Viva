@@ -126,7 +126,7 @@ func rodar() -> void:
 	var a: Dictionary = d1.concurso_inscrever("nabo")
 	var b: Dictionary = d2.concurso_inscrever("nabo")
 	check(a.posicao == b.posicao and a.rivais == b.rivais and a.ouro == b.ouro, "resultado determinista (sem sorteio escondido)")
-	# extremos: sopa de tomate (220 -> 130 pontos > maximo dos rivais 119) = 1o; ovo no inverno (12 -> 26 < 40) = 3o
+	# extremos: sopa de tomate (200 -> 120 pontos > maximo dos rivais 119) = 1o; ovo no inverno (12 -> 26 < 40) = 3o
 	var topo = _novo(71, 700.0); topo.inv.sopa_tomate = 1
 	var rt: Dictionary = topo.concurso_inscrever("sopa_tomate")
 	check(rt.ok and rt.posicao == 1 and rt.ouro == 450, "prato forte na colheita: 1o lugar, 450 de ouro")

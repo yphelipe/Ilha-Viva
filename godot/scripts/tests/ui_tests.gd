@@ -218,6 +218,7 @@ func _cozinha() -> void:
 	c.abrir(s, fonte)
 	await process_frame
 	_layout_ok(c, _painel_de(c), "cozinha")
+	check(_textos(c).contains("Prato 22 | insumos 24") and _textos(c).contains("Energia +35"), "cozinha explica energia e cotacao dos insumos e prato")
 	check(not (_achar(c, "cozinhar_omelete") as Button).disabled and (_achar(c, "cozinhar_ensopado") as Button).disabled and (_achar(c, "cozinhar_salada") as Button).disabled, "so a receita com ingredientes suficientes fica habilitada")
 	_clica(_achar(c, "cozinhar_omelete"))
 	await process_frame

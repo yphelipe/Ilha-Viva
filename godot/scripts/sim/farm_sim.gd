@@ -784,6 +784,22 @@ func comer(item: String) -> Dictionary:
 	_ev("comeu_" + item)
 	return {"ok": true, "ganho": energy - antes}
 
+## Consulta pura para decidir entre consumir, vender os ingredientes ou preparar um prato.
+## Usa a cotacao de hoje, inclusive feira; nao pressupoe ingredientes disponiveis.
+func cotacao_receita(id: String) -> Dictionary:
+	for r in Defs.RECEITAS:
+		if String(r.id) != id or String(r.get("cat", "cozinhar")) != "cozinhar":
+			continue
+		var insumos: int = 0
+		var energia_insumos: int = 0
+		for k in r.ing.keys():
+			insumos += preco_venda(String(k)) * int(r.ing[k])
+			energia_insumos += energia_do_item(String(k)) * int(r.ing[k])
+		var qtd: int = int(r.get("qtd", 1))
+		var venda: int = preco_venda(id) * qtd
+		return {"insumos": insumos, "venda": venda, "delta": venda - insumos, "energia": energia_do_item(id), "energia_insumos": energia_insumos}
+	return {}
+
 func pode_cozinhar(id: String) -> bool:
 	for r in Defs.RECEITAS:
 		if String(r.id) == id:
