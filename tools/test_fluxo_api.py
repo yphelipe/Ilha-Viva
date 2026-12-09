@@ -55,7 +55,9 @@ def d_contorno(b):
 
 
 def d_canvas(b):
-    im = Image.open(io.BytesIO(b)).convert("RGBA"); out = Image.new("RGBA", (44, 44)); out.paste(im, (2, 2)); return png(out)
+    # MM14: canvas simplesmente deslocado (44x44) e RECUPERAVEL por translacao (normaliza_canvas); o defeito irrecuperavel e a figura que NAO cabe no canvas calibrado
+    # (aqui ampliada 2x: 80x80, corpo ~56 px > 40) - a normalizacao devolve os bytes originais e o verificador reprova pelo canvas.
+    im = Image.open(io.BytesIO(b)).convert("RGBA"); return png(im.resize((im.width * 2, im.height * 2), Image.NEAREST))
 
 
 def d_paleta(b):
@@ -553,5 +555,19 @@ check("MM08 experimental: pixflux pago UMA vez com paleta autoral em color_image
       and r_style.get("bloqueado") == "referencia_nao_aprovada" and not r_prop.get("ok"), (r_sem, chamadas, r_style, r_prop))
 
 M.CUSTOS["bitforge"]["fonte"] = _fonte_bf2
+
+# ============================================================================================ MM14) normaliza_canvas: so translacao, recupera canvas deslocado, nunca esconde defeito
+def _fig(canvas, base_y, cx):
+    im = Image.new("RGBA", canvas, (0, 0, 0, 0)); im.paste(Image.new("RGBA", (12, 28), (200, 80, 60, 255)), (cx - 6, base_y - 28)); return png(im)
+orig = [_fig((48, 48), 44 + (i % 2), 24) for i in range(8)]
+nov = pl_fluxo.normaliza_canvas(orig, (40, 40), (33, 35))
+tam = {Image.open(io.BytesIO(b)).size for b in nov}
+check("normaliza_canvas: canvas 48 vira 40x40 por translacao", tam == {(40, 40)}, tam)
+px_a = sum(int((np.array(Image.open(io.BytesIO(b)).convert("RGBA"))[..., 3] > 0).sum()) for b in orig)
+px_b = sum(int((np.array(Image.open(io.BytesIO(b)).convert("RGBA"))[..., 3] > 0).sum()) for b in nov)
+check("normaliza_canvas: nenhum pixel criado/removido/escalado", px_a == px_b, (px_a, px_b))
+gigante = [png(Image.new("RGBA", (80, 80), (200, 80, 60, 255))) for _ in range(8)]
+check("normaliza_canvas: figura que nao cabe devolve os originais (defeito nao e escondido)", pl_fluxo.normaliza_canvas(gigante, (40, 40), (33, 35)) == gigante)
+
 print("FLUXO_API_OK" if not fails else f"FLUXO_API_FALHAS {fails}")
 sys.exit(1 if fails else 0)
