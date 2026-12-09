@@ -70,7 +70,94 @@ func _init() -> void:
 	l._indexar()
 	check(l.portal_sala("casa").is_empty(), "recusa duas construcoes para a mesma sala")
 	check(s.lay.portal_sala("inexistente").is_empty(), "recusa sala inexistente")
+	_piloto_teo()
 	print("PORTAIS checks=%d falhas=%d" % [checks, falhas])
 	if falhas == 0:
 		print("PORTAIS_OK")
 	quit(0 if falhas == 0 else 1)
+
+## Usa a implantação REAL da casa do Teo, mas troca a sala somente nesta fixture.
+## Não é um novo mapa publicado e não introduz nenhum PNG provisório.
+func _piloto_teo() -> void:
+	var l = Layout.carregar()
+	check(l.portal_continuo("teo").is_empty(), "sala publicada continua em modo legado")
+	var plano: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/pilotos/teo_continuo.json"))
+	l.salas.teo = plano.room.duplicate(true)
+	var s = FarmSim.new(l)
+	var p: Dictionary = l.portal_continuo("teo")
+	check(not p.is_empty(), "planta piloto alinhada ao lote atual")
+	if p.is_empty():
+		return
+	check(p.origem == Vector2(928,80) and p.projecao == p.envelope, "planta nativa 112x112 coincide com envelope")
+	var conflitos: int = 0
+	for o in l.objects:
+		if String(o.id) == String(p.obj):
+			continue
+		for b in o.bloqueia:
+			var c := Vector2i(int(o.x) + int(b[0]), int(o.y) + int(b[1]))
+			if p.projecao.has_point(c * 16):
+				conflitos += 1
+	check(conflitos == 0, "projecao sem solidos vizinhos")
+	for y in range(5,12):
+		for x in range(58,65):
+			check(l.terreno(Vector2i(x,y)) not in ["w","f"], "planta nao invade agua ou cultivo")
+	var sd: Dictionary = l.sala_dados("teo")
+	var inicio := Vector2i(2,5)
+	var livres: Dictionary = _alcance(l, inicio, Vector2i(-1,-1))
+	check(livres.size() >= 16, "planta compacta conserva area util")
+	for o in sd.objetos:
+		var acessivel: bool = false
+		for b in o.bloqueia:
+			for dir in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+				if livres.has(Vector2i(int(b[0]),int(b[1])) + dir):
+					acessivel = true
+		check(acessivel, "acesso a " + String(o.id))
+	for xy in sd.residente.lugares:
+		var ocupado := Vector2i(int(xy[0]),int(xy[1]))
+		check(livres.has(ocupado), "posto do Teo acessivel " + str(ocupado))
+		check(_alcance(l,inicio,ocupado).has(Vector2i(2,6)), "NPC nao bloqueia a saida " + str(ocupado))
+	s.minute = 600.0
+	s.pos = FarmSim._centro(Vector2i(60,12))
+	var maior: float = 0.0
+	for i in range(100):
+		var antes: Vector2 = s.pos_no_mundo()
+		s.mover(Vector2.UP, 0.02)
+		maior = maxf(maior, antes.distance_to(s.pos_no_mundo()))
+		if s.loc == "teo" and s.celula() == inicio:
+			break
+	check(s.loc == "teo" and s.celula() == inicio, "entra andando ate piso interno")
+	check(s.log.count("entrou_teo") == 1, "evento de entrada unico")
+	check(s.bloqueada(Vector2i(1,7)) and not s.bloqueada(Vector2i(2,7)), "apenas faixa da porta permite atravessar parede sul")
+	for i in range(100):
+		var antes: Vector2 = s.pos_no_mundo()
+		s.mover(Vector2.DOWN, 0.02)
+		maior = maxf(maior, antes.distance_to(s.pos_no_mundo()))
+		if s.loc == "fazenda":
+			break
+	check(s.loc == "fazenda" and s.celula() == Vector2i(60,12), "retorno pelo mesmo limiar")
+	check(s.log.count("saiu_teo") == 1, "evento de saida unico")
+	check(maior <= 1.41, "sem teletransporte em coordenadas globais: %.4f px" % maior)
+	var z = FarmSim.new(l)
+	z.minute = 600.0
+	z.pos = FarmSim._centro(Vector2i(60,12))
+	z.vizinhos.estado.teo.casa = {"pos":FarmSim._centro(Vector2i(2,6))}
+	for i in range(100):
+		z.mover(Vector2.UP,0.02)
+	check(z.loc == "fazenda" and not z.log.has("entrou_teo"), "NPC na soleira impede entrada sem sobreposicao")
+	# Colocar uma porta interior lateralmente deslocada não pode ativar o piloto.
+	l.salas.teo.saida = [[3,6]]
+	check(l.portal_continuo("teo").is_empty(), "recusa soleira desalinhada")
+
+func _alcance(l: Object, de: Vector2i, evitar: Vector2i) -> Dictionary:
+	var vistos: Dictionary = {de:true}
+	var fila: Array[Vector2i] = [de]
+	var i: int = 0
+	while i < fila.size():
+		var c: Vector2i = fila[i]
+		i += 1
+		for dir in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+			var v: Vector2i = c + dir
+			if v != evitar and not vistos.has(v) and not l.sala_bloqueada(v,"teo"):
+				vistos[v] = true
+				fila.append(v)
+	return vistos

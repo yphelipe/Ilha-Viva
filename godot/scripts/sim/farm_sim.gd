@@ -100,9 +100,13 @@ func next_tool() -> void:
 func bloqueada(c: Vector2i) -> bool:
 	if loc != "fazenda":
 		if lay.sala_bloqueada(c, loc):
-			return true
+			var fora: Vector2i = lay.exterior_da_soleira(loc, c)
+			return fora.x < 0 or _bloqueada_exterior(fora)
 		var r: Dictionary = vizinhos.residente(loc)
 		return not r.is_empty() and r.cell == c
+	return _bloqueada_exterior(c)
+
+func _bloqueada_exterior(c: Vector2i) -> bool:
 	if lay.bloqueada(c):
 		return true
 	for id in vizinhos.estado.keys():
@@ -165,12 +169,13 @@ func mover(dir: Vector2, dt: float, vel: float = 70.0) -> bool:
 	var movido: bool = false
 	var local_inicial: String = loc
 	for i in range(n):
+		var antes: Vector2 = pos
 		var mx: bool = _mover_eixo(Vector2(delta.x, 0.0))
 		var my: bool = _mover_eixo(Vector2(0.0, delta.y))
 		if not mx and not my:
 			break
-		movido = true
-		_gatilhos_de_passo()
+		_gatilhos_de_passo(antes)
+		movido = movido or pos != antes or loc != local_inicial
 		if loc != local_inicial:
 			break
 	return movido
@@ -183,7 +188,29 @@ func alvo() -> Vector2i:
 
 var _ultimo_gatilho: Vector2i = Vector2i(-99, -99)    # celula do ultimo aviso de porta (evita repetir o aviso a cada passo)
 
-func _gatilhos_de_passo() -> void:
+## Coordenada física da entidade, mesmo quando a sala usa coordenadas locais.
+## Nas salas legadas permanece local; o renderer futuro deve consultar o portal.
+func pos_no_mundo() -> Vector2:
+	var p: Dictionary = lay.portal_continuo(loc)
+	return pos if p.is_empty() else Layout.portal_para_mundo(p, pos)
+
+## Entrada contínua: mesma posição global antes/depois, nunca centralizar no spawn.
+## Se a soleira interna está ocupada, desfaz só o subpasso e mantém o exterior.
+func _entrar_continuo(id: String, portal: Dictionary, antes: Vector2) -> void:
+	if pos.y >= antes.y:
+		return
+	var externa: Vector2 = pos
+	loc = id
+	pos = Layout.portal_para_sala(portal, externa)
+	if not _pe_livre(pos):
+		loc = "fazenda"
+		pos = antes
+		return
+	vizinhos.preparar_residencia(loc, _celulas_do_pe())
+	_ultimo_gatilho = Vector2i(-99, -99)
+	_ev("entrou_" + id)
+
+func _gatilhos_de_passo(antes: Vector2) -> void:
 	var c: Vector2i = celula()
 	if loc == "fazenda":
 		var g: Dictionary = lay.gatilho(c)
@@ -191,6 +218,10 @@ func _gatilhos_de_passo() -> void:
 		if tipo == "entrar_casa":
 			var portal: Dictionary = lay.portal_sala("casa")
 			if portal.is_empty():
+				return
+			var continuo: Dictionary = lay.portal_continuo("casa")
+			if not continuo.is_empty():
+				_entrar_continuo("casa", continuo, antes)
 				return
 			loc = "casa"
 			pos = _centro(portal.entrada)
@@ -208,6 +239,10 @@ func _gatilhos_de_passo() -> void:
 			var portal: Dictionary = lay.portal_sala(id)
 			if portal.is_empty():
 				return
+			var continuo: Dictionary = lay.portal_continuo(id)
+			if not continuo.is_empty():
+				_entrar_continuo(id, continuo, antes)
+				return
 			var spawn_sala: Vector2i = portal.entrada
 			var r: Dictionary = vizinhos.residente(id)
 			if not r.is_empty() and r.cell == spawn_sala:
@@ -223,6 +258,21 @@ func _gatilhos_de_passo() -> void:
 		else:
 			_ultimo_gatilho = Vector2i(-99, -99)
 	else:
+		var continuo: Dictionary = lay.portal_continuo(loc)
+		if not continuo.is_empty():
+			var fora: Vector2i = lay.exterior_da_soleira(loc, c)
+			if fora.x >= 0 and pos.y > antes.y:
+				var de: String = loc
+				var externa: Vector2 = Layout.portal_para_mundo(continuo, pos)
+				loc = "fazenda"
+				pos = externa
+				if not _pe_livre(pos):
+					loc = de
+					pos = antes
+					return
+				_ultimo_gatilho = Vector2i(-99, -99)
+				_ev("saiu_" + de)
+			return
 		if lay.sala_saida(c, loc):
 			var de: String = loc
 			var portal: Dictionary = lay.portal_sala(de)

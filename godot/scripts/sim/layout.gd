@@ -210,6 +210,34 @@ static func portal_para_mundo(portal: Dictionary, pos_local: Vector2) -> Vector2
 static func portal_para_sala(portal: Dictionary, pos_mundo: Vector2) -> Vector2:
 	return pos_mundo - Vector2(portal.origem)
 
+## MM15-P: só um projeto explicitamente habilitado e alinhado pode usar a
+## travessia contínua. Salas legadas permanecem com seu comportamento atual.
+func portal_continuo(loc: String) -> Dictionary:
+	var sd: Dictionary = sala_dados(loc)
+	if not bool(sd.get("continua", false)):
+		return {}
+	var p: Dictionary = portal_sala(loc)
+	if p.is_empty() or not p.pendencias.is_empty():
+		return {}
+	var deslocamento := Vector2i(Vector2(p.origem) / float(Defs.TILE))
+	for c in p.saidas:
+		if c.y != int(sd.h) - 1 or not (c + deslocamento in p.portas):
+			return {}
+		var frente: Vector2i = c + deslocamento + Vector2i.DOWN
+		if bloqueada(frente) or not gatilho(frente).is_empty():
+			return {}
+	return p
+
+## O único vizinho exterior permitido ao pé que atravessa a soleira sul.
+func exterior_da_soleira(loc: String, c: Vector2i) -> Vector2i:
+	var sd: Dictionary = sala_dados(loc)
+	if sd.is_empty() or c.y != int(sd.h) or not sala_saida(c + Vector2i.UP, loc):
+		return Vector2i(-1, -1)
+	var p: Dictionary = portal_continuo(loc)
+	if p.is_empty():
+		return Vector2i(-1, -1)
+	return c + Vector2i(Vector2(p.origem) / float(Defs.TILE))
+
 ## Sala interior: terreno 'f' = piso livre, '#' parede, objetos com bloqueio próprio.
 func sala_bloqueada(c: Vector2i, loc: String = "casa") -> bool:
 	var sd: Dictionary = sala_dados(loc)

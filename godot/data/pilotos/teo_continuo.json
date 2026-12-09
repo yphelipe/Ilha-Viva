@@ -1,0 +1,165 @@
+{
+  "estado": "fixture de engenharia, sem arte e sem ativacao no mapa publicado",
+  "origem": [
+    58,
+    5
+  ],
+  "room": {
+    "nome": "Casa do Teo (piloto de planta)",
+    "w": 7,
+    "h": 7,
+    "rows": [
+      "#######",
+      "#fffff#",
+      "#fffff#",
+      "#fffff#",
+      "#fffff#",
+      "#fffff#",
+      "##f####"
+    ],
+    "objetos": [
+      {
+        "id": "fogao",
+        "tipo": "fogao",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "cesto",
+        "tipo": "cesto",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "cama",
+        "tipo": "cama",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "mesa",
+        "tipo": "mesa",
+        "x": 0,
+        "y": 0,
+        "bloqueia": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      }
+    ],
+    "saida": [
+      [
+        2,
+        6
+      ]
+    ],
+    "spawn": [
+      2,
+      5
+    ],
+    "fora": [
+      60,
+      12
+    ],
+    "continua": true,
+    "residente": {
+      "id": "teo",
+      "entrada": [
+        2,
+        6
+      ],
+      "lugares": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "rotina": [
+        {
+          "de": 360,
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "de": 600,
+          "cell": [
+            3,
+            3
+          ]
+        },
+        {
+          "de": 840,
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "de": 1080,
+          "cell": [
+            4,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}
