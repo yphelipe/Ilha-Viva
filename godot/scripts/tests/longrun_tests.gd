@@ -22,6 +22,7 @@ class Bot:
 	var caixa: Array = []
 	var pesca: bool = true
 	var cultiva: bool = true
+	var diversificado: bool = false
 	var compras: Array = []
 	var gasto: float = 0.0        # minutos de jogo gastos hoje (acao ~5 min = 1 s; andar ~1,2 min por tile; lancar a linha ~65 min); o dia tem 1200
 	var _ultimo: Vector2i = Vector2i(-1, -1)
@@ -80,12 +81,22 @@ class Bot:
 			s._ev("entrou_casa")
 		var est: int = s.estacao()
 		# compras (pagas na hora, entregues amanha)
-		if cultiva and est != 3:
+		var cultura_dia: String = ("abobora" if est == 2 else "milho") if diversificado else ("tomate" if (est == 1 or est == 2) else "nabo")
+		var pode_plantar: bool = not diversificado or s.previsao_plantio(cultura_dia).estado == "seguro"
+		if diversificado and cultiva and est != 3 and s.previsao_plantio(cultura_dia, s.day + 1).estado == "seguro":
+			var sid: String = String(Defs.CROPS[cultura_dia].semente_item)
+			var preco: int = 5 * int(Defs.CROPS[cultura_dia].semente)
+			var faltam: int = plots.size() - int(s.inv.get(sid, 0)) - int(s.entregas.get(sid, 0))
+			while faltam > 0 and s.gold >= preco + 24:
+				if not s.comprar(sid).ok:
+					break
+				faltam -= 5
+		if not diversificado and cultiva and est != 3:
 			var falta: int = plots.size() - int(s.inv.semente_nabo) - int(s.entregas.get("semente_nabo", 0))
 			while falta > 0 and s.gold >= 90 + 24:
 				s.comprar("semente_nabo")
 				falta -= 5
-		if cultiva and (est == 1 or est == 2):         # verao/outono: tomate (mais lucrativo; um jogador razoavel troca)
+		if not diversificado and cultiva and (est == 1 or est == 2):         # verao/outono: tomate (mais lucrativo; um jogador razoavel troca)
 			var tom: int = int(s.inv.get("semente_tomate", 0)) + int(s.entregas.get("semente_tomate", 0))
 			while tom < plots.size() and s.gold >= 190 + 300:
 				s.comprar("semente_tomate")
@@ -118,7 +129,7 @@ class Bot:
 				if s.abastecer_irrigacao().ok:
 					gasto += 5.0
 		# lavoura
-		s.semente_sel = "tomate" if (est == 1 or est == 2) else "nabo"
+		s.semente_sel = cultura_dia
 		if cultiva and est != 3:
 			for p in plots:
 				ir(p[0], p[1], "mao")
@@ -126,8 +137,9 @@ class Bot:
 			for p in plots:
 				ir(p[0], p[1], "enxada")
 				fazer()
-				ir(p[0], p[1], "sementes")
-				fazer()
+				if pode_plantar and (not diversificado or int(s.inv.get(Defs.CROPS[cultura_dia].semente_item, 0)) > 0):
+					ir(p[0], p[1], "sementes")
+					fazer()
 				ir(p[0], p[1], "regador")
 				if int(s.water) <= 0:
 					ir(agua[0], agua[1], "regador")
@@ -173,9 +185,10 @@ func rodar() -> void:
 	var total: int = ANOS * 4 * Defs.DIAS_ESTACAO
 	# ---- bot ativo (lavoura + pesca) e bot preguicoso (so galinhas): ambos jogam 3 anos
 	var resultados: Dictionary = {}
-	for nome in ["ativo", "preguicoso"]:
+	for nome in ["ativo", "preguicoso", "diversificado"]:
 		var s = FarmSim.new()
-		var bot = Bot.new(s, nome == "ativo", nome == "ativo")
+		var bot = Bot.new(s, nome != "preguicoso", nome != "preguicoso")
+		bot.diversificado = nome == "diversificado"
 		check(bot.plots.size() >= 12 and not bot.agua.is_empty() and not bot.galinheiro.is_empty() and not bot.caixa.is_empty(), nome + ": layout tem canteiros, agua, galinheiro e caixa alcancaveis (%d canteiros)" % bot.plots.size())
 		var ouro_estacao: Array = []
 		var minimo: int = 99999
@@ -190,6 +203,10 @@ func rodar() -> void:
 			if s.day % Defs.DIAS_ESTACAO == 0:
 				_sao(s, "%s dia %d" % [nome, s.day])
 		_sao(s, nome + " final")
+		if bot.diversificado:
+			for cultura in ["milho", "abobora"]:
+				var colhidas: int = int(s.prog.stats.get("colheu_" + cultura, 0))
+				check(colhidas > 0, "%s colhidas na partida longa: %d" % [cultura, colhidas])
 		resultados[nome] = {"ouro": s.gold, "estacoes": ouro_estacao, "missoes": s.prog.missoes_ok.size(), "galinhas": s.galinhas, "minimo": minimo, "nivel_agri": s.nivel("agricultura"), "nivel_pesca": s.nivel("pesca"), "sem_saida": primavera_sem_saida, "dia": s.day, "melhorias": s.prog.melhorias.duplicate()}
 		print("LONGRUN %s: dia %d ouro=%d missoes=%d galinhas=%d agri=%d pesca=%d melhorias=%s min=%d sem_saida=%d" % [nome, s.day, s.gold, s.prog.missoes_ok.size(), s.galinhas, s.nivel("agricultura"), s.nivel("pesca"), str(s.prog.melhorias), minimo, primavera_sem_saida])
 		print("   ouro no inicio de cada estacao: ", ouro_estacao)

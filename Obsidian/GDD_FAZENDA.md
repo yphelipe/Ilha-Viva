@@ -194,3 +194,7 @@ MM13-M/T/S/A/R concluídas tecnicamente: geometria 80×26, classes de materiais 
 
 ## MM14 — mundo vivo (candidato)
 Flora por habitat (baobá, mangueira, flamboyant, coqueiro, bambu, ravenala, bananeira, hibisco), culturas milho/abóbora, zebus animados (`sim/rebanho.gd`) e Bento residente da oficina com caminhada própria. Detalhes, limites e comparação com Stardew: `MM14_RESULTADO_CLAUDE.md`. Seasons inalteradas; save v9 inalterado.
+
+
+## MM15-I | Continuidade espacial
+Objetivo: mundo único sem troca de tela. A ligação entre sala e exterior passa a usar contrato de portas, entrada/retorno e translação em pixels nativos, derivado do layout. Todos os interiores existentes excedem os envelopes exteriores; não confundir dimensão projetada com planta real. Próxima fase: casar plantas, recortes PixelLab, câmera, parede/soleira e colisão em uma residência piloto antes de replicar. Não alterar escala nem formato do save para mascarar incompatibilidade. Candidato, sem aceite artístico. Ver MM15_CONTINUIDADE_ESPACIAL.md.

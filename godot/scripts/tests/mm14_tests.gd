@@ -4,6 +4,7 @@ extends SceneTree
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const WorldView = preload("res://scripts/world/world_view.gd")
+const Moradores = preload("res://scripts/sim/moradores.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -22,6 +23,7 @@ func _rega_dia(s: Object, plot: Vector2i) -> void:
 	s.dormir(false)
 
 func _init() -> void:
+	_rotas_e_expansoes()
 	var s = FarmSim.new()
 	var L = s.lay
 	# ---------- flora: diversidade por habitat, arte real, colisao e terreno
@@ -107,3 +109,31 @@ func _init() -> void:
 	if falhas == 0:
 		print("MM14_OK")
 	quit(1 if falhas > 0 else 0)
+
+## MM14-Q: qualquer planta futura deve preservar as rotas reais e a area de expansao.
+func _rotas_e_expansoes() -> void:
+	for irrigacao in range(2):
+		var s = FarmSim.new()
+		s.prog.melhorias["irrigacao"] = irrigacao
+		for nivel in range(3):
+			s.prog.melhorias["roca"] = nivel
+			var n: int = s.lay.aplicar_expansoes(nivel)
+			check(n == s.lay.canteiros_extra(nivel), "expansao nivel %d rede %d: todos os canteiros (%d)" % [nivel, irrigacao, n])
+			for id in Moradores.DADOS:
+				var dados: Dictionary = Moradores.DADOS[id]
+				if dados.has("fixo"):
+					continue
+				var casa := Vector2i(int(dados.entrada[0]), int(dados.entrada[1]))
+				check(not s.lay.bloqueada(casa), "%s: entrada exterior livre" % id)
+				for tipo in dados.rotina:
+					var anterior := casa
+					for etapa in dados.rotina[tipo]:
+						var cel: Variant = etapa.cell
+						if cel == null:
+							continue
+						var destino := Vector2i(int(cel[0]), int(cel[1]))
+						var rota: Array = s.vizinhos._bfs(anterior, destino)
+						check(not s.lay.bloqueada(destino) and (anterior == destino or not rota.is_empty()), "%s %s: rota %s -> %s (roca %d rede %d)" % [id, tipo, str(anterior), str(destino), nivel, irrigacao])
+						anterior = destino
+					var volta: Array = s.vizinhos._bfs(anterior, casa)
+					check(anterior == casa or not volta.is_empty(), "%s %s: volta a casa" % [id, tipo])

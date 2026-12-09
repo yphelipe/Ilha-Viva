@@ -23,6 +23,13 @@ def auditar(d, ativos=True):
             if c in ocupadas:
                 erros.append(f"sobreposicao: {ocupadas[c]} / {o['id']} {c}")
             ocupadas[c] = o["id"]
+    # Uma plantacao futura nao pode perder area para decoracao de hoje.
+    for e in d.get("expansoes", []):
+        x0,y0,x1,y1 = e["rect"]
+        for y in range(y0,y1+1):
+            for x in range(x0,x1+1):
+                if terreno(x,y) != "g" or (x,y) in ocupadas:
+                    erros.append(f"expansao reservada bloqueada: {e['id']} {(x,y)} {ocupadas.get((x,y), 'terreno')}")
     spawn = tuple(d["spawn"])
     if bloqueada(*spawn):
         erros.append("spawn bloqueado")
@@ -62,7 +69,12 @@ def main():
     b=copy.deepcopy(d)
     next(o for o in b["objects"] if o["id"]=="arbusto1").update(x=29,y=18)
     assert any("sobreposicao" in e for e in auditar(b))
-    print(f"IMPLANTACAO_OK: {len(d['objects'])} objetos, rede ativa/inativa, 2 mutacoes detectadas")
+    # Controle negativo independente de uma especie ou coordenada futura.
+    c=copy.deepcopy(d)
+    x,y,*_=c["expansoes"][0]["rect"]
+    c["objects"].append({"id":"fixture_expansao","tipo":"arvore","x":x,"y":y,"bloqueia":[[0,0]],"gatilhos":[]})
+    assert any("expansao reservada bloqueada" in e for e in auditar(c))
+    print(f"IMPLANTACAO_OK: {len(d['objects'])} objetos, rede ativa/inativa, 3 mutacoes detectadas")
 
 if __name__=="__main__":
     main()

@@ -69,3 +69,7 @@ CI 48218241193 concluída com sucesso, jobs testes e apk. Culinária 3367/0, sol
 - **Implantação antes da arte:** praça central + trilhas por lote + relação trabalho–moradia (Teo perto da água) decididas no gerador determinístico, depois a arte.
 - **Efeito colateral de mudar rotina:** `mm03_tests` assumia destinos fixos do Teo; testes devem derivar destino da rotina, não de constantes antigas.
 - **Limite do mapa:** a oficina encosta na borda leste (x=72); a próxima expansão deve abrir espaço a leste.
+
+
+## MM15-I | Geometria interior/exterior (09/12/2026)
+A inspeção do código confirmou origem isolada e troca de visibilidade/câmera. Os interiores excedem o envelope externo, invalidando a hipótese de que remover o fundo preto seja suficiente. Novo contrato unifica portais e mede incompatibilidades em escala 1:1; teste candidato ainda pendente. Medir piso, paredes, cobertura e soleira antes de gerar família, não usar colisão projetada como planta física. Reintegração de testes MM14-A/Q sem alterar correção espacial do Claude. Ver MM15_CONTINUIDADE_ESPACIAL.md.
