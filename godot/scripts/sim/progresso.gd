@@ -56,7 +56,7 @@ const HISTORIAS := {
 	## MM16-E: carreira "recuperacao*": o galinheiro esta vazio e a mercearia vende o necessario. Voz do tio Almir mantida.
 	"intro_recuperacao": [
 		{"quem": "Carta do tio Almir", "texto": "Para {nome}: a chave da casa vai junto. Esta terra me deu tudo o que tive, e agora ela é sua. Está cansada, eu sei, mas está viva."},
-		{"quem": "Carta do tio Almir", "texto": "Deixei doze sementes de nabo e algumas moedas na gaveta. O galinheiro está vazio desde o inverno; as galinhas voltam quando você puder cuidar delas."},
+		{"quem": "Carta do tio Almir", "texto": "Deixei sementes de nabo e algumas moedas na gaveta. O galinheiro está vazio desde o inverno; as galinhas voltam quando você puder cuidar delas."},
 		{"quem": "Carta do tio Almir", "texto": "Lúcia, na mercearia, tem sementes e ração. Bento faz as obras. Teo, da estrada, sabe da lagoa e de tudo por aqui. Vá no seu tempo."},
 		{"quem": "Dica", "texto": "O botão de menu (canto superior) abre o Diário com os objetivos. Comece entrando em casa pela porta."},
 	],

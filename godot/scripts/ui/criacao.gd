@@ -4,6 +4,7 @@ extends CanvasLayer
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 signal concluido(nome: String, fazenda: String)
 var fonte: Font
 var campo_nome: LineEdit
@@ -12,8 +13,15 @@ var aviso: Label
 var roupa: int = 0
 var previa: TextureRect
 var _amostras: Array = []
-const LARG: float = 250.0
-const ALT: float = 188.0
+const LARG: float = 440.0
+const ALT: float = 220.0
+var perfil: Dictionary = Perfis.criar("historia", "classico")
+var _modos: Dictionary = {}
+var _dificuldades: Dictionary = {}
+var _descricao_modo: Label
+var _resumo_dificuldade: Label
+var _botao_intro: Button
+
 
 func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null, roupa_ini: int = 0) -> void:
 	fonte = f
@@ -39,14 +47,65 @@ func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null,
 		_amostras.append(b)
 	previa = TextureRect.new()
 	previa.texture = tex_previa
-	previa.position = Vector2(LARG - 62, 96)
+	previa.position = Vector2(188, 96)
 	previa.stretch_mode = TextureRect.STRETCH_KEEP
 	previa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	previa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	np.add_child(previa)
-	Estilo.rotulo(np, fonte, Vector2(14, 140), "Cabelo e rosto: em breve (aguardam arte).", Color(0.8, 0.74, 0.6))
+	Estilo.rotulo(np, fonte, Vector2(14, 146), "Escolha o nome e a roupa.", Color(0.8, 0.74, 0.6))
 	escolher_roupa(roupa)
-	Estilo.botao(np, fonte, Vector2(LARG - 84, ALT - 28), Vector2(72, 18), "Começar", confirmar, false).name = "comecar"
+	_montar_perfil(np)
+	Estilo.botao(np, fonte, Vector2(LARG - 112, ALT - 32), Vector2(98, 22), "Começar", confirmar, false).name = "comecar"
+
+func _montar_perfil(np: Control) -> void:
+	Estilo.rotulo(np, fonte, Vector2(250,10), "Modo de jogo", Color(1,0.86,0.45))
+	for i in range(2):
+		var id: String = ["historia","vida_livre"][i]
+		var b: Button = Estilo.botao(np, fonte, Vector2(250+i*88,27), Vector2(84,20), "", func() -> void: selecionar_modo(id), false)
+		b.name = "modo_" + id
+		_modos[id] = b
+	_descricao_modo = Estilo.rotulo(np,fonte,Vector2(250,51),"")
+	_descricao_modo.size = Vector2(176,26)
+	_descricao_modo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Estilo.rotulo(np,fonte,Vector2(250,82),"Dificuldade",Color(1,0.86,0.45))
+	for i in range(3):
+		var id: String = ["tranquilo","classico","desafio"][i]
+		var b: Button = Estilo.botao(np,fonte,Vector2(250+i*59,98),Vector2(56,20),"",func() -> void: selecionar_dificuldade(id),false)
+		b.name = "dificuldade_" + id
+		_dificuldades[id] = b
+	_resumo_dificuldade = Estilo.rotulo(np,fonte,Vector2(250,122),"")
+	_resumo_dificuldade.size = Vector2(176,35)
+	_botao_intro = Estilo.botao(np,fonte,Vector2(250,161),Vector2(176,20),"",alternar_intro,false)
+	_botao_intro.name = "opcao_intro"
+	_atualizar_perfil()
+
+func selecionar_modo(id: String) -> void:
+	if Perfis.MODOS.has(id):
+		perfil.modo = id
+		_atualizar_perfil()
+
+func selecionar_dificuldade(id: String) -> void:
+	if Perfis.DIFICULDADES.has(id):
+		perfil.dificuldade = id
+		_atualizar_perfil()
+
+func alternar_intro() -> void:
+	perfil.pular_intro = not bool(perfil.pular_intro)
+	_atualizar_perfil()
+
+func _atualizar_perfil() -> void:
+	if not is_instance_valid(_descricao_modo):
+		return
+	for id in _modos:
+		_modos[id].text = ("* " if perfil.modo == id else "") + String(Perfis.MODOS[id].nome)
+	for id in _dificuldades:
+		_dificuldades[id].text = ("* " if perfil.dificuldade == id else "") + String(Perfis.DIFICULDADES[id].nome)
+	_descricao_modo.text = "Objetivos no HUD e diário de progresso." if Perfis.historia_guiada(perfil) else "Explore no seu ritmo. Objetivos no diário."
+	var d: Dictionary = Perfis.DIFICULDADES[perfil.dificuldade]
+	var r: Dictionary = Perfis.inicio(perfil)
+	_resumo_dificuldade.text = "%d moedas | %d sementes\nEnergia ferramentas/pesca: %d%%\nVendas: %d%% | Dia: %d s" % [int(r.ouro),int(r.inv.semente_nabo),int(d.energia_pct),int(d.venda_pct),int(1200.0/float(d.min_por_segundo))]
+	_botao_intro.text = "Introdução: pular" if perfil.pular_intro else "Introdução: assistir"
+
 
 func escolher_roupa(i: int) -> void:
 	if not Aparencia.valida(i):
@@ -90,6 +149,9 @@ func confirmar() -> void:
 		return
 	if f == "":
 		aviso.text = "O nome da fazenda não é válido."
+		return
+	if not Perfis.valido(perfil):
+		aviso.text = "Selecione um perfil válido."
 		return
 	concluido.emit(n, f)
 	queue_free()

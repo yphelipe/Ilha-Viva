@@ -2,6 +2,7 @@ extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
+const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
 const Aves = preload("res://scripts/sim/aves.gd")
@@ -55,6 +56,7 @@ var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, ma
 var nome: String = "Fazendeira"
 var roupa: int = 0                         # indice da paleta de roupa da protagonista (criacao de personagem; ver world/aparencia.gd)
 var fazenda: String = "Minha Fazenda"
+var carreira: Dictionary = {}              # vazio = comportamento legado; definido somente ao criar/carregar
 var inicio: String = "classico"             # MM16-E: abertura da carreira (Defs.INICIOS); saves antigos nao tem o campo e valem "classico"
 var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
 
@@ -72,8 +74,34 @@ static func nova_carreira(id: String, layout: Object = null) -> RefCounted:
 	s.aplicar_inicio(id)
 	return s
 
+## A abertura MM16-E permanece a base. O perfil modifica apenas a nova
+## instancia; nunca reconfigura uma partida em andamento.
+static func nova_carreira_configurada(cfg: Dictionary, layout: Object = null) -> RefCounted:
+	if not Perfis.valido(cfg):
+		return null
+	var s: RefCounted = nova_carreira(Defs.INICIO_NOVA_CARREIRA, layout)
+	var recursos: Dictionary = Perfis.inicio(cfg)
+	s.carreira = cfg.duplicate(true)
+	s.gold = int(recursos.ouro)
+	s.inv = recursos.inv.duplicate(true)
+	if not Perfis.introducao(cfg):
+		s.prog.historia_vista.append("intro")
+	return s
+
+func minutos_por_segundo() -> float:
+	return Defs.MIN_PER_SECOND if carreira.is_empty() else Perfis.minutos_por_segundo(carreira)
+
+func historia_guiada() -> bool:
+	return carreira.is_empty() or Perfis.historia_guiada(carreira)
+
+func _energia_perfil(base: int) -> int:
+	return base if carreira.is_empty() else Perfis.custo_energia(carreira, base)
+
+func custo_pesca() -> int:
+	return _energia_perfil(Defs.PESCA_CUSTO)
+
 func aplicar_inicio(id: String) -> bool:
-	if not Defs.INICIOS.has(id):
+	if not carreira.is_empty() or not Defs.INICIOS.has(id):
 		return false
 	var p: Dictionary = Defs.INICIOS[id]
 	inicio = id
@@ -354,9 +382,9 @@ func capacidade_agua() -> int:
 func custo_energia(tipo: String) -> int:
 	var base: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tipo in ["lavrar", "regar", "plantar"] else 0
 	if base <= 1:
-		return base
+		return _energia_perfil(base)
 	var red: int = nivel("agricultura") / 3 + (prog.reducao_enxada() if tool_name() == "enxada" else 0)
-	return maxi(1, base - red)
+	return _energia_perfil(maxi(1, base - red))
 
 func hora_texto() -> String:
 	var t: int = int(minute) % (24 * 60)
@@ -527,8 +555,12 @@ func proxima_feira() -> Dictionary:
 	return {}
 
 ## Preco de venda na remessa de HOJE: base do item, com o bonus da feira se o tipo for premiado (arredonda ao inteiro mais proximo).
-func preco_venda(item: String) -> int:
+func preco_base_venda(item: String) -> int:
 	var base: int = int(Defs.ITENS.get(item, {}).get("venda", 0))
+	return base if carreira.is_empty() else Perfis.preco_venda(carreira, base)
+
+func preco_venda(item: String) -> int:
+	var base: int = preco_base_venda(item)
 	var f: Dictionary = feira_do_dia()
 	if base > 0 and not f.is_empty() and String(Defs.ITENS[item].get("tipo", "")) in f.tipos:
 		return int(round(float(base) * float(100 + int(f.bonus)) / 100.0))
@@ -654,7 +686,7 @@ func contexto() -> Dictionary:
 			if terr == "w":
 				if pescas_hoje >= prog.limite_pesca():
 					return {"tipo": "pescar", "rotulo": "A lagoa está quieta hoje", "ok": false}
-				return {"tipo": "pescar", "rotulo": "Pescar", "ok": energy >= Defs.PESCA_CUSTO}
+				return {"tipo": "pescar", "rotulo": "Pescar", "ok": energy >= custo_pesca()}
 			var fid: String = lay.flor_em(c)
 			if fid != "" and flor_disponivel(fid):
 				return {"tipo": "colher_flor", "rotulo": "Colher flor", "ok": true, "flor": fid}
@@ -695,7 +727,7 @@ func usar() -> Dictionary:
 		return cuidado
 	var custo: int = custo_energia(tipo)
 	if tipo == "pescar":
-		custo = Defs.PESCA_CUSTO
+		custo = custo_pesca()
 	if custo > energy:
 		return {"ok": false, "tipo": tipo, "motivo": "sem_energia"}
 	var c: Vector2i = alvo()
@@ -1398,7 +1430,7 @@ func dormir(tarde: bool) -> void:
 	var extra_feira: int = 0
 	for k in remessa.keys():
 		venda += int(remessa[k]) * preco_venda(String(k))
-		extra_feira += int(remessa[k]) * (preco_venda(String(k)) - int(Defs.ITENS.get(k, {}).get("venda", 0)))
+		extra_feira += int(remessa[k]) * (preco_venda(String(k)) - preco_base_venda(String(k)))
 	gold += venda
 	prog.somar("ouro_vendido", venda)
 	if extra_feira > 0:
@@ -1497,6 +1529,11 @@ func para_dict() -> Dictionary:
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
 			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "inicio": inicio, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
 	SalaSave.registrar(lay, d)
+	if not carreira.is_empty():
+		d.versao = Defs.SAVE_VERSION_CARREIRA
+		d.carreira = carreira.duplicate(true)
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -1506,10 +1543,15 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("inicio") and not Defs.INICIOS.has(String(d.inicio)):
 		return "inicio desconhecido"
+	if int(d.versao) == Defs.SAVE_VERSION_CARREIRA:
+		if not Perfis.valido(d.get("carreira", null)) or d.get("inicio", "") != Defs.INICIO_NOVA_CARREIRA:
+			return "perfil de carreira invalido"
+	elif d.has("carreira"):
+		return "perfil de carreira em save legado"
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
 	if int(d.energia) < 0 or int(d.energia) > int(Defs.MELHORIAS.vigor.niveis[clampi(_nivel_no_save(d, "vigor"), 0, Defs.MELHORIAS.vigor.niveis.size() - 1)].max) or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX or int(d.ouro) < 0:
@@ -1655,6 +1697,7 @@ func de_dict(d: Variant) -> String:
 	if String(ajuste.erro) != "":
 		return String(ajuste.erro)
 	inicio = String(d.get("inicio", "classico"))
+	carreira = d.get("carreira", {}).duplicate(true)
 	day = int(d.dia); minute = float(d.minuto); gold = int(d.ouro); energy = int(d.energia); water = int(d.agua); tool_idx = int(d.ferramenta)
 	inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0, "racao": 0}
 	for k in d.inv.keys():

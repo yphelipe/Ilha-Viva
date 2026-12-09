@@ -70,6 +70,11 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM17 - modos e dificuldades integrados, save v11 e criacao"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/carreira_integracao_tests.gd 2>&1 | tee carreira_integracao.log
+          grep -qx CARREIRA_INTEGRACAO_OK carreira_integracao.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' carreira_integracao.log; then exit 1; fi
       - name: "MM17 - perfis candidatos de carreira e dificuldade"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/perfis_carreira_tests.gd 2>&1 | tee perfis_carreira.log

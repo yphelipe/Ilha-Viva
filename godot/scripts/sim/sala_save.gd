@@ -27,7 +27,7 @@ static func validar_metadados(d: Dictionary) -> String:
 	if int(d.versao) < Defs.SAVE_VERSION_PLANTAS:
 		return "revisoes_salas em versao antiga" if d.has("revisoes_salas") else ""
 	var r: Variant = d.get("revisoes_salas", null)
-	if not r is Dictionary or r.is_empty():
+	if not r is Dictionary or (r.is_empty() and int(d.versao) == Defs.SAVE_VERSION_PLANTAS):
 		return "revisoes_salas ausentes ou invalidas"
 	for id in r:
 		if not id is String or not (id == "casa" or id in Defs.SALAS_EXTRAS):

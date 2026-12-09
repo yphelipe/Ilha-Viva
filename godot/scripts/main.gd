@@ -163,6 +163,8 @@ func _escolher_titulo(continuar: bool) -> bool:
 	pausado = false
 	_sessao_pronta = true
 	touch.definir_ativo(true)
+	if not sim.carreira.is_empty():
+		_contar_historia("intro")
 	return true
 
 # ---------------------------------------------------------------- laço
@@ -182,7 +184,7 @@ func _process(dt: float) -> void:
 	var se_moveu: bool = sim.mover(v, dt)
 	_se_moveu = se_moveu
 	world.marcar_andando(se_moveu)
-	sim.avancar_minutos(dt * Defs.MIN_PER_SECOND)
+	sim.avancar_minutos(dt * sim.minutos_por_segundo())
 	sim.tick_mundo(dt)
 	audio.atualizar(dt, sim, se_moveu)
 	if sim.day != dia_antes:
@@ -281,6 +283,14 @@ func _abrir_criacao() -> void:
 	add_child(c)
 	c.abrir(fonte, sim.nome, sim.fazenda, world.textura_previa(), sim.roupa)
 	c.concluido.connect(func(n: String, f: String) -> void:
+		var nova: RefCounted = FarmSim.nova_carreira_configurada(c.perfil)
+		if nova == null:
+			return
+		sim = nova
+		world.sim = sim
+		hud.sim = sim
+		_log_visto = 0
+		_fila_historias.clear()
 		sim.nome = n
 		sim.fazenda = f
 		sim.roupa = c.roupa
@@ -320,9 +330,18 @@ func _mostrar_historia(marco: String) -> void:
 		pags.append({"quem": p.quem, "texto": String(p.texto).replace("{nome}", sim.nome).replace("{fazenda}", sim.fazenda)})
 	var h: CanvasLayer = Historia.new()
 	_abrir_tela(h)
-	h.abrir(fonte, pags)
-	sim.prog.historia_vista.append(marco)
-	h.fechado.connect(_salvar_sessao)
+	h.abrir(fonte, pags, marco == "intro")
+	# A carta nao tem recompensa; concluir ou pular marca uma unica vez.
+	# Se o app fechar antes disso, o save configurado reabre a carta.
+	if marco == "intro":
+		h.fechado.connect(func() -> void:
+			if not marco in sim.prog.historia_vista:
+				sim.prog.historia_vista.append(marco)
+			_salvar_sessao())
+	else:
+		if not marco in sim.prog.historia_vista:
+			sim.prog.historia_vista.append(marco)
+		h.fechado.connect(_salvar_sessao)
 
 func _abrir_quadro() -> void:
 	var q: CanvasLayer = preload("res://scripts/ui/quadro_povoado.gd").new()
@@ -414,7 +433,7 @@ func _eventos_do_log() -> void:
 		audio.evento(e)
 		if e.begins_with("nivel_"):
 			hud.aviso("Perícia subiu: %s" % e.substr(6), tela + Vector2(-30, -52))
-		elif e.begins_with("missao:"):
+		elif e.begins_with("missao:") and sim.historia_guiada():
 			var m: Dictionary = Progresso.missao(e.substr(7))
 			hud.aviso("Objetivo cumprido: %s" % String(m.titulo), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
