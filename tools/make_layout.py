@@ -305,6 +305,37 @@ for i_, (x, y) in enumerate(_tj):
 for i_, (x, y) in enumerate([(42, 8), (48, 10), (44, 11), (47, 12), (43, 12), (49, 11), (45, 9), (48, 9)]):
     if _livre_v(x, y) and not any((o["x"], o["y"]) == (x, y) for o in objects):
         obj(f"vruflor{i_}", "flor" if i_ % 2 == 0 else "flor2", x, y, [])
+# MM13-M: hierarquia espacial, acessos e patio de trabalho (sem arte nova).
+# Post-step apos o RNG original: preserva IDs, cultivos e coordenadas de predios.
+assert W == 72 and H == 26
+W = 80
+for _r in rows:
+    _r.extend("g" * 8)
+# A estrada de entrada e os corredores tem largura contida; a praca e o
+# alargamento central. O piso segue PixelLab grass_dirt ate nova familia propria.
+for _y in range(17, 23):
+    for _x in range(44, 72):
+        if rows[_y][_x] == "p":
+            rows[_y][_x] = "g"
+for _y, _a, _b in [[10,3,7],[11,3,4],[12,3,4],[13,2,3],[14,2,3],[15,2,3],[16,3,4],[17,3,4],[18,3,4],[17,49,50],[17,56,58],[18,49,50],[18,53,61],[18,69,70],[19,49,50],[19,52,68],[19,69,76],[20,44,76],[21,44,61],[22,55,59],[13,75,76],[14,75,76],[15,75,76],[16,75,76],[17,75,76],[18,75,76]]:
+    for _x in range(_a, _b + 1):
+        assert rows[_y][_x] in "gp", (_x, _y)
+        rows[_y][_x] = "p"
+# O patio da oficina passa para a lateral leste, fora da rota dos clientes.
+# Nenhum novo solido dentro de x<72: saves antigos nao ganham novas paredes.
+for _id, _x, _y in [["vlenha1",73,14],["vcaixote2",73,16],["vbarril3",73,18],["vlenha2",73,12],["flor101_4",2,10]]:
+    _ob = next(o for o in objects if o["id"] == _id)
+    _ob["x"], _ob["y"] = _x, _y
+_ob = next(o for o in objects if o["id"] == "vcaixote2")
+_ob["tipo"] = "lenha"
+_ob["gatilhos"][0]["texto"] = "Madeira seca para a proxima encomenda de Bento."
+next(o for o in objects if o["id"] == "vbarril3")["gatilhos"][0]["texto"] = "Barril de agua para a oficina e limpeza das ferramentas."
+next(o for o in objects if o["id"] == "vlenha2")["gatilhos"][0]["texto"] = "Madeira estocada, separada do caminho dos clientes."
+# Placa redundante sem interacao: a entrada e o quadro de avisos permanecem.
+objects[:] = [o for o in objects if o["id"] != "placa_mercearia"]
+for _id, _tipo, _x, _y in [["vleste0","arvore",76,3],["vleste1","pinheiro",79,1],["vleste2","arvore",78,5],["vleste3","arvore",77,9],["vleste4","pinheiro",79,11],["vleste5","arvore",78,22],["vleste6","arvore",75,24],["vleste7","pinheiro",79,25]]:
+    obj(_id, _tipo, _x, _y, [[0, 0]])
+
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)
