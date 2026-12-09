@@ -26,6 +26,8 @@ jobs:
         run: python tools/check_implantacao.py
       - name: Procedencia da arte (manifesto, hash, ledger, reserva)
         run: python tools/check_art.py
+      - name: Procedencia de composicoes locais (reproduz e confere hash)
+        run: python tools/check_composicao.py
       - name: Regua de escala (faixas por classe, crescimento das culturas)
         run: python tools/check_escala.py
       - name: Barreira de escala dos personagens (idle e caminhada; envelopes de acao)

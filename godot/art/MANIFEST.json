@@ -9163,12 +9163,23 @@
    "w": 240,
    "h": 159,
    "sha256": "d5ee30cf787734b43230d27c848449e81c4027b254ab468c8fe056e46fef0f52",
-   "pixellab_job": "F_interior_oficina_f3:sync",
-   "ledger_id": "F_interior_oficina_f3",
+   "pixellab_job": "F_interior_oficina_f1:sync",
+   "ledger_id": "F_interior_oficina_f1",
    "cost": 0.0,
-   "source": "derivado localmente de candidatos/povoado/interior_oficina_f3 (custo ja registrado na origem)",
+   "source": "composicao local reproduzivel de candidatos/povoado/interior_oficina_f1 (base PixelLab, job F_interior_oficina_f1:sync) + recortes de candidatos/povoado/interior_teo_f1 (piso/parede); custo ja registrado nas origens",
    "status": "candidato",
-   "note": "MM12-ID interior da oficina integrado como candidato (nao aprovado): COMPOSICAO LOCAL (tools/compor_interior.py) que preenche piso/parede transparentes do f3 com recortes do interior do Teo; 3 geracoes pagas devolveram piso/parede transparentes. Aceitar ou regerar fica com o Yan"
+   "note": "MM12-ID interior da oficina integrado como candidato (NAO aprovado): composicao local (so preenche pixels transparentes internos de piso/parede com recortes do interior do Teo; nenhum pixel inventado). Corrigido em MM13: origem era f3 no manifesto, a base real e o f1. Aceitar ou regerar fica com o Yan",
+   "origens": {
+    "base": {
+     "file": "art_candidatos/povoado/interior_oficina_f1.png",
+     "sha256": "b9b618047381bdd3101019cb06d381fc2db000190a2dc2f5007e2d18cdbf3d90"
+    },
+    "recortes": {
+     "file": "art_candidatos/povoado/interior_teo_f1.png",
+     "sha256": "e086d92f3e8b9b154fd8d7ce5f8b7349fedb82bc40cd438ca2b18ef304197309"
+    }
+   },
+   "reproducao": "python tools/compor_interior.py -> art_candidatos/povoado/interior_oficina_comp.png (sha256 identico ao deste arquivo; tools/check_composicao.py confere)"
   }
  }
 }
