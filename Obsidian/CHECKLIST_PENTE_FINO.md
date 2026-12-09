@@ -31,3 +31,7 @@
 
 ## Gate obrigatório de implantação espacial
 Cada objeto deve ter propósito, posição lógica, pegada física, silhueta, acesso e vizinhança coerentes. Inspecionar toda a cena, inclusive objetos antigos, no zoom efetivo; comparar antes/depois em mesmo enquadramento. Caixas, composteiras e reservatórios fora da rota e dos canteiros, acessos livres. Testar sobreposição de sólidos, estados condicionais, circulação de jogador/NPC/fauna e recuperação de saves quando uma pegada muda. Executar `tools/check_implantacao.py` e testes Godot; gate estático não substitui revisão visual. Não gerar arte antes de definir escala, posição, orientação e função. Obrigatório para todos os agentes.
+
+
+## Gate permanente de volume e perspectiva (Yan, 09/12/2026)
+Aplicar integralmente `Obsidian/DIRETRIZ_PERMANENTE_VOLUME_PERSPECTIVA.md` a toda criação e revisão, inclusive artes antigas. A cena não pode parecer deitada, achatada ou um tapete ilustrado. Manter top-down frontal 3/4 ortogonal, fachada/volume vertical legível, bases físicas distintas da altura projetada, pés/patas apoiados, sombras de contato e oclusão por âncora, geometria natural. Validar em escala, no Godot e em movimento frente/lateral/atrás. Não multiplicar família inferior. Não disfarçar com zoom, estiramento ou inclinação global. Interiores distintos com continuidade espacial. Gate técnico complementa, não substitui revisão visual; respeitar orçamento, PixelLab e aceite do Yan. A correção MM12-V2 agrupa corpo e sombra pelo ponto de apoio; verificar o renderer real antes de promover.

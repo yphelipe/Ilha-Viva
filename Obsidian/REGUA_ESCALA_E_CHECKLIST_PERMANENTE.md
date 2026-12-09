@@ -45,3 +45,7 @@ Fonte de verdade executável: `godot/data/regua_escala.json` · teste: `python t
 - [ ] interior: circulação (piso livre 55–85 %, sem bolsões, saída só pelo capacho — testado)
 - [ ] animações: pés sem deslizar, ferramenta visível, ciclo sem pulo; checadas em cena nas 4 direções
 - [ ] comparar com a referência de estudo (presskit Stardew, sem cópia) e listar o que ainda é inferior
+
+
+## Gate permanente de volume e perspectiva (Yan, 09/12/2026)
+Aplicar integralmente `Obsidian/DIRETRIZ_PERMANENTE_VOLUME_PERSPECTIVA.md` a toda criação e revisão, inclusive artes antigas. A cena não pode parecer deitada, achatada ou um tapete ilustrado. Manter top-down frontal 3/4 ortogonal, fachada/volume vertical legível, bases físicas distintas da altura projetada, pés/patas apoiados, sombras de contato e oclusão por âncora, geometria natural. Validar em escala, no Godot e em movimento frente/lateral/atrás. Não multiplicar família inferior. Não disfarçar com zoom, estiramento ou inclinação global. Interiores distintos com continuidade espacial. Gate técnico complementa, não substitui revisão visual; respeitar orçamento, PixelLab e aceite do Yan. A correção MM12-V2 agrupa corpo e sombra pelo ponto de apoio; verificar o renderer real antes de promover.
