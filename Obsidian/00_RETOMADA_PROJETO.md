@@ -50,3 +50,7 @@ Próxima missão detalhada: MM17_H1_PROXIMA_MISSAO.md. A ordem de implementaçã
 
 ## 6. Frase de retomada para um chat novo
 "Continue Ilha Viva/RPG Madagascar pelo arquivo Obsidian/00_RETOMADA_PROJETO.md da branch novo-rpg/mm17-retomada-h1 em yphelipe/Ilha-Viva. Confira a branch atual do Claude, leia o checkpoint e execute a próxima etapa da MM17."
+
+
+## MM17 | Melhoria e progressão obrigatórias (Yan, 09/12/2026)
+Yan reforçou que ferramentas, construções e demais sistemas precisam de evolução progressiva como fundamento da experiência. Auditoria a0519ac: nove famílias Defs.MELHORIAS + ampliação de galinheiro, níveis persistidos em Progresso, entrega no dia seguinte; novas obras têm dinheiro/materiais/prazo. O renderer da casa permanece fixo, portanto não confundir bônus de sono com reforma física. Novo adendo `Obsidian/MM17_PROGRESSAO_MELHORIAS.md`: integrar melhorias e obras existentes, níveis sequenciais, custos/prazos e materiais, serviço físico, UI de benefícios, efeitos reais e variantes PixelLab, reformas e ferramentas com ações, automação e progressão comunitária. Preservar níveis, pedidos, migrações e saves v12; balancear em 7/28/112/336 dias. Sem alterar preços, runtime, ledger ou autorizar crédito adicional. Próxima prioridade: primeira reforma física da casa + evolução funcional das ferramentas atuais, depois machado/picareta/foice e ampliação de instalações. Verificar head e CI do Claude. Branch `novo-rpg/mm17-progressao-melhorias`.

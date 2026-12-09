@@ -44,3 +44,7 @@ Ler e executar `Obsidian/MM17_PRODUCAO_MASSIVA_JOGO_COMPLETO.md` em toda retomad
 
 ## Retomada MM17 (09/12/2026)
 Ler `Obsidian/00_RETOMADA_PROJETO.md`, `Obsidian/MM17_AUDITORIA_PARIDADE_STARDEW.md` e `Obsidian/MM17_H1_PROXIMA_MISSAO.md` se presentes. O snapshot está em novo-rpg/mm17-retomada-h1; conferir head e CI do Claude antes de integrar. A próxima prioridade é construção e reforma persistentes com geografia/composição, produção artística em famílias, agricultura/pecuária, fauna e narrativa, sem perder nenhuma frente. Não iniciar do zero nem confundir avaliação de maturidade com aprovação. Atualizar o checkpoint mestre ao fechar cada entrega.
+
+
+## Progressão de melhorias (Yan, 09/12/2026)
+Ler `Obsidian/MM17_PROGRESSAO_MELHORIAS.md` em toda tarefa de ferramentas, obras, máquinas, economia ou desenvolvimento da propriedade. Preservar Defs.MELHORIAS e ObrasProp; evoluir níveis com benefício perceptível, custos, materiais, prazo, serviço, feedback e arte/colisão quando pertinente. Não limitar melhorias a atributos; não duplicar sistemas nem cobrar novamente por progresso salvo. Integrar o adendo à MM17 sem abandonar as outras frentes ou aumentar o orçamento.
