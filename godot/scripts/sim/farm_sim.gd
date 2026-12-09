@@ -1414,7 +1414,37 @@ func de_dict(d: Variant) -> String:
 	irrigacao = Irrigacao.carregar(d.irrigacao) if int(d.versao) >= 8 else Irrigacao.novo()
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
+	_reposicionar_remessa_se_necessario()
 	return ""
+
+## Layout mudou a caixa de remessa, sem alterar schema. Saves com os pes na
+## nova pegada sao recuperados para uma celula livre do lado do acesso.
+func _reposicionar_remessa_se_necessario() -> void:
+	if loc != "fazenda" or _pe_livre(pos):
+		return
+	for o in lay.objects:
+		if String(o.id) != "caixa":
+			continue
+		var base := Vector2i(int(o.x), int(o.y))
+		var toca: bool = false
+		for b in o.bloqueia:
+			if base + Vector2i(int(b[0]), int(b[1])) in _celulas_do_pe():
+				toca = true
+		if not toca:
+			return
+		var melhor: Vector2 = pos
+		var dist: float = INF
+		for dy in range(1, 3):
+			for dx in range(-1, 3):
+				var c: Vector2i = base + Vector2i(dx, dy)
+				var p: Vector2 = _centro(c)
+				if _pe_livre(p) and not lay.gatilho(c).get("tipo", "") == "entrar_casa":
+					var d: float = pos.distance_squared_to(p)
+					if d < dist:
+						melhor = p
+						dist = d
+		pos = melhor
+		return
 
 const SAVE_PATH: String = "user://save_slot1.json"
 

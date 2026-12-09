@@ -39,7 +39,7 @@ func rodar() -> void:
 	s.inv.truta = 1
 	var original: Dictionary = s.para_dict()
 	check(not s.configurar_remessa({"nabo": 1}).ok and s.para_dict() == original, "recusa remessa remota")
-	s.pos = FarmSim._centro(Vector2i(12,11))
+	s.pos = FarmSim._centro(Vector2i(4,11))
 	s.facing = "cima"
 	var base: Dictionary = s.para_dict()
 	for plano in [{"nabo":4}, {"nabo":-1}, {"nabo":1.5}, {"nabo":"1"}, {"racao":1}, {"desconhecido":0}, {"nabo":1,"ovo":3}]:
