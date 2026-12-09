@@ -62,4 +62,11 @@ Yan reiterou em 08/12/2026 (Brasília): Stardew Valley melhorado é meta mínima
 ## Aprendizados MM10 (comprovados, 09/12/2026)
 - **Terreno:** `/create-tileset` com `lower_base_tile_id` não preserva a paleta do tileset-base: remapear por luminância para a família da grama, manter o original e reconciliar o hash no manifesto. Medir a máscara de manchas antes de capturar (1ª versão rendeu 0 células). Margem de lagoa mais densa lê como ecótono.
 - **Ícones 32 px:** 1 amostra no slot real, depois lote; testar item a item (4/17 ambíguos). Prompt com um único objeto de silhueta distinta; peixe fino sai da régua (altura mín. 14). Itens sem ícone aprovado ficam em sigla até nova autorização; nunca integrar arte duvidosa.
-- Família `objeto` segue bloqueada até paleta aprovada pelo Yan; ver `Obsidian/MM10_STARDEW_MELHORADO.md` (lote E).
+- Família `objeto`: paleta EXPERIMENTAL autorizada pelo Yan em 09/12/2026 (não é aprovação de arte); usar `tools/paletas/objetos_vegetacao_proposta_v1.png`. Ver `Obsidian/MM11_RESULTADO_CLAUDE.md`.
+
+## Aprendizados MM11 (comprovados, 10/12/2026)
+- **Vegetação de água:** taboa/junco com `VIEW=side` (em pé), ninfeia com `VIEW="high top-down"`; taboas só em grama que toca a água, espaçadas, sem colisão; ninfeias só em água interior, esparsas por ruído. Uma variante baixa (junco) e uma variante de folhas quebram a repetição. Canvas mínimo 32x32 (pixflux recusa menos).
+- **Mundo contínuo:** estender o mapa por post-step determinístico, sem portal e sem mexer no save; o morador mora no povoado e sai pela porta (nada de nascer na borda).
+- **Desempenho:** camadas estáticas assadas numa textura (recomposta por hash do layout); medir sob xvfb (headless reporta 0 draw calls).
+- **CI:** validar `ci.yml` com `yaml.safe_load` antes de empurrar (`: ` sem aspas em `name:` derruba o workflow sem jobs).
+- **Fauna:** não renomear a categoria humana; o fluxo animal precisa de verificador próprio e custo observado antes de gastar (ver METODO).

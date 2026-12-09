@@ -72,7 +72,8 @@
           "reserva_maxima": 2,
           "nota": "MM08: custo do bitforge nunca observado. Uso unico para testar oblique_projection (perspectiva frontal que o pixflux nao entrega: f1/f2 saíram em visao de canto). Exposicao maxima declarada 2.0 (<=0.2% do saldo; dentro dos 20 de arquitetura). Se cobrar mais, bloqueio_financeiro."
         }
-      }
+      },
+      "nota_mm11_resultado": "10/12/2026 (Claude, MM11): D vegetacao 5.0/8 (mato 1 + lagoa 4: taboa_a, ninfeia_a, junco_b, ninfeia_b, uma amostra por familia comparada em cena antes de multiplicar). D total 46.0/60: teo 6/12, arquitetura 15/20, interface 20/20, vegetacao 5/8. Restam D: teo 6, arquitetura 5, vegetacao 3. G8 revisado sem novo gasto (ver MM11_RESULTADO_CLAUDE.md)."
     },
     "E": {
       "cap": 22,
@@ -87,7 +88,8 @@
         "correcao": 1
       },
       "scope": "MM11: composteira (3), irrigacao (3), vegetacao de lagoa (4), cinco icones pendentes (5), animacoes de galinha (6), margem de correcao (1) somente para uma dessas familias. Sem ampliacao de escopo, realocacao automatica ou custos desconhecidos.",
-      "nota_aceite": "09/12/2026: apos proposta explicita de paleta experimental e lote E de 22 creditos, Yan respondeu 'Sim'. Reserva 300 intocavel. Uma amostra por familia, comparar em cena antes de multiplicar; nenhuma arte aprovada automaticamente. Usar apenas custos conhecidos e confirmar saldo real. Sem bitforge/pro-flash ou novas calibracoes neste lote; animacao de galinhas depende de metodo especifico validado (nao reutilizar calibracao humana)."
+      "nota_aceite": "09/12/2026: apos proposta explicita de paleta experimental e lote E de 22 creditos, Yan respondeu 'Sim'. Reserva 300 intocavel. Uma amostra por familia, comparar em cena antes de multiplicar; nenhuma arte aprovada automaticamente. Usar apenas custos conhecidos e confirmar saldo real. Sem bitforge/pro-flash ou novas calibracoes neste lote; animacao de galinhas depende de metodo especifico validado (nao reutilizar calibracao humana).",
+      "nota_mm11_resultado": "10/12/2026 (Claude, MM11): gasto real E = 12.0/22 (composteira 3.0, irrigacao 3.0, interface 5.0, correcao 1.0). Composteira: 3 estados (a 3a saiu na categoria 'correcao', unica correcao do lote ja consumida). Irrigacao: reservatorio cheio/vazio (2) + 1 emissor de gotejo REJEITADO (diagonal, nao repete em tile) = 3; sem credito restante na categoria. Interface: 5 icones, 4 integrados (adubo, caldo_peixe, molho_peixe, truta) e semente_nabo reprovada (22x31 > area util 28x28) - nenhuma geracao extra (correcao ja usada). Vegetacao 4 e animais 6 NAO usados (lagoa foi paga na D; fluxo animal bloqueado, ver METODO). Restam E: vegetacao 4, animais 6. Nenhuma arte aprovada pelo Yan."
     },
     "F": {
       "cap": 120,

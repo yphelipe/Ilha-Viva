@@ -34,3 +34,13 @@ Slots de inventário e HUD 32×32, passo 34, área útil até 28×28 com margem 
 
 ## Ícones de item 32 px (MM10, candidato)
 Família `icone`: pixflux 32×32, paleta da protagonista, contorno seletivo escuro-tingido, ~1 objeto de silhueta distinta, visto levemente de cima; classe `icone_item32` (14–32 px, usável 28 no slot de 32). Referência interna: carpa e tomate. Aprovados em cena: 14 itens; reprovados: caldo_peixe, adubo, semente_nabo, molho_peixe, truta. Evidência: `evidencias/mm10/prancha_icones_32.png`.
+
+## MM11 | Fichas de arte (candidatas; paleta experimental de objetos/vegetação; NÃO aprovadas)
+| Família | Ativos | Tamanho útil | Prompt-base / vista | Cena | Situação |
+|---|---|---|---|---|---|
+| Composteira | composteira_{vazia,ativa,pronta} | 26x27 / 24x30 / 24x29 | tábuas horizontais, terra/folhas/composto, vista frontal | junto ao galinheiro | candidata; 3,0 E + correção 1,0 |
+| Reservatório | reservatorio_{cheio,vazio} | 25x28 / 25x27 | barril com aros e torneira, água/seco | ao lado do canteiro, condicional | candidata; emissor rejeitado |
+| Junco/taboa | taboa_a 26x28, junco_b 26x26 | altura 1,3-1,7 m | `VIEW=side`, touceira com ou sem espigas | margem da lagoa (6 objetos) | candidata; D vegetação |
+| Ninfeia | ninfeia_a 28x20 (flor), ninfeia_b 27x17 (só folhas) | achatado | `high top-down` | água interior | candidata; ninfeia_b lê mais como mancha verde, a refinar |
+| Ícones 32 px | adubo 26x22, caldo_peixe 24x22, molho_peixe 20x28, truta 28x14 | <=28x28 | silhueta única centrada | mochila | candidatos; semente_nabo rejeitada (22x31) |
+Comparação local com Stardew foi feita só visualmente em `qa_local_stardew/` (nunca enviada ao gerador); nenhuma família é declarada comparável sem o aceite do Yan.
