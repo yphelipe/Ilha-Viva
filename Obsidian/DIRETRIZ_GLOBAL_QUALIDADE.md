@@ -51,3 +51,7 @@ Manter ledger e tetos autorizados por categoria, reserva de 300 e fluxo PixelLab
 
 ### MM08-C2 (candidato)
 Agricultura/UI: planejamento de sete dias e risco sazonal propostos em código; comprovar CI, leitura em cena e S23 antes de promover. As lacunas de variedade, arte, economia e profundidade continuam abertas.
+
+
+### MM09 | Direção de jogo
+MM08-C2 tecnicamente validada (CI 48206822789, UI 120 checks, APK debug exportado). Não há validação S23 nem aceite visual. Aplicar `.claude/skills/stardew-game-director/SKILL.md` a todas as frentes. Primeira auditoria de culinária aponta 7/8 receitas com margem positiva sobre os insumos e falta de bot cozinheiro; não demonstra ainda dominância. Lacunas da matriz seguem abertas; verificar `AUDITORIA_GAME_DESIGN_MM09.md`.

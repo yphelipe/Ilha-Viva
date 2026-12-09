@@ -21,3 +21,9 @@
 - [ ] Comparar referência específica do sistema, lacuna anterior, experiência em jogo, integração com outros sistemas e profundidade real.
 - [ ] Provar regressões positivas e negativas, save, uso real e validação qualitativa; identificar lacunas ainda impeditivas.
 - [ ] Atualizar GDD, checkpoint, matriz de qualidade e evidências. Não declarar equivalente/superior, diversão ou aprovação do Yan com base apenas em CI.
+
+
+## Gate Stardew Game Director
+- [ ] Ler skill global, ficha de feature e corpus atual; comparar experiência desejada, regras, incentivos e resultado real.
+- [ ] Investigar estratégias dominantes, grind, economia, causalidade, feedback e integração; validar alternativas, não apenas sucesso do fluxo ideal.
+- [ ] Registrar fonte, evidência, hipótese/teste, limites e aprendizado no registro cumulativo. Manter requisitos de Yan e testes técnicos/visuais/humanos separados.

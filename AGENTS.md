@@ -7,3 +7,7 @@ Ler também [GDD](Obsidian/GDD_FAZENDA.md), [régua](Obsidian/REGUA_ESCALA_E_CHE
 
 ## REGRA GLOBAL OBRIGATÓRIA | Qualidade de jogo completo
 Por determinação explícita de Yan (08/12/2026, Brasília), **Stardew Valley melhorado é requisito do jogo inteiro, não só dos gráficos**. Aplicar [diretriz global](Obsidian/DIRETRIZ_GLOBAL_QUALIDADE.md) e sua matriz a toda tarefa, inclusive programação, simulação, conteúdo, narrativa, controles, economia, áudio e estabilidade. Cada checkpoint deve demonstrar a qualidade de cada sistema alterado, não apenas que funciona. Sem combate, arte autoral PixelLab, Android paisagem offline e orçamento vigente permanecem. Não copiar conteúdo nem aprovar por CI. Todas as lacunas impeditivas devem estar resolvidas e a experiência validada pelo Yan antes de declarar o objetivo atingido.
+
+
+## Skill global de direção de jogo (obrigatória, Yan 08/12/2026)
+Leia e aplique integralmente `.claude/skills/stardew-game-director/SKILL.md` em **toda** retomada, programação, arte, auditoria, conteúdo, pesquisa ou comando curto de continuidade. A skill inclui corpus, ficha de feature e cenários de avaliação. Claude pode invocar `/stardew-game-director`; Jarbas/ChatGPT/Codex usam o arquivo canônico no GitHub (alias em `.agents/skills/stardew-game-director/SKILL.md`). Ela complementa `stardew-visual` e a matriz global, não revoga decisões, orçamento ou gates. Atualize `Obsidian/REGISTRO_APRENDIZADO_GAME_DESIGN.md` com achados comprovados e hipóteses testadas. Primeira auditoria em `Obsidian/AUDITORIA_GAME_DESIGN_MM09.md`.
