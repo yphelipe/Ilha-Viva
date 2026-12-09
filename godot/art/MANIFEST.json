@@ -8485,6 +8485,66 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "three small green lily pads floating on water, plain, no flower, seen from above, flat"
+  },
+  "sprites/icone32_adubo": {
+   "file": "godot/art/sprites/icone32_adubo.png",
+   "w": 26,
+   "h": 22,
+   "sha256": "622be71420f6e97907266f7ddc58c0465b3cb7c6b1f9e552e8da08715125a249",
+   "pixellab_job": "E_icone32_adubo:sync",
+   "ledger_id": "E_icone32_adubo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "round heap of dark brown crumbly compost soil with two small green leaves on top, inventory item icon, centered"
+  },
+  "sprites/icone32_caldo_peixe": {
+   "file": "godot/art/sprites/icone32_caldo_peixe.png",
+   "w": 24,
+   "h": 22,
+   "sha256": "8898952f72afc2ab4ca7d6b67c428e40abcacd63e91b345d686d90487a1f98df",
+   "pixellab_job": "E_icone32_caldo_peixe:sync",
+   "ledger_id": "E_icone32_caldo_peixe",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "round wooden bowl full of clear golden fish broth with a small fish head and tail sticking out above the broth, inventor"
+  },
+  "sprites/icone32_molho_peixe": {
+   "file": "godot/art/sprites/icone32_molho_peixe.png",
+   "w": 20,
+   "h": 28,
+   "sha256": "70ed4a2c273fcc4cea8c9466d33f9ccdf7b43ffba8d58c2a587d08a708db5136",
+   "pixellab_job": "E_icone32_molho_peixe:sync",
+   "ledger_id": "E_icone32_molho_peixe",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small round glass jar of thick red tomato sauce with a cork lid and a tiny fish drawn on the label, inventory item icon,"
+  },
+  "sprites/icone32_truta": {
+   "file": "godot/art/sprites/icone32_truta.png",
+   "w": 28,
+   "h": 14,
+   "sha256": "7fc4478605c57101d2bb8f8f14896d97e4dd35edadd66b8c83fa56dafdc1dc84",
+   "pixellab_job": "E_icone32_truta:sync",
+   "ledger_id": "E_icone32_truta",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "single rainbow trout fish seen from the side, plump tall rounded body filling the canvas, silver with a pink stripe, inv"
+  },
+  "rejeitados/icone32_semente_nabo_b": {
+   "file": "art_rejeitados/icone32_semente_nabo_b.png",
+   "w": 22,
+   "h": 31,
+   "sha256": "6e8207d05d38e3b4892910c51311b88c3e7387c033da17858c28350bc4947813",
+   "pixellab_job": "E_icone32_semente_nabo:sync",
+   "ledger_id": "E_icone32_semente_nabo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "small brown paper seed packet tied with string with a big white and purple turnip printed on the front, inventory item i | MM11 lote E: 22x31 acima da area util 28x28 do slot; folhas do nabo para fora do pacote."
   }
  }
 }
