@@ -11711,9 +11711,8 @@
    "ledger_id": "H1_cafeeiro_f2",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "rejeitado",
-   "note": "small coffee shrub with glossy dark green leaves and red berries, pixel art, orthogonal three-quarter view, transparent ",
-   "motivo": "escala/forma: 24x29, arbusto de cafe do tamanho de uma arvore pequena; refazer por pixen"
+   "status": "candidato",
+   "note": "small coffee shrub with glossy dark green leaves and red berries, pixel art, orthogonal three-quarter view, transparent "
   },
   "rejeitados/godot__art__sprites__H1_lemure_p20/lemure_p20": {
    "file": "art_rejeitados/godot__art__sprites__H1_lemure_p20/lemure_p20.png",

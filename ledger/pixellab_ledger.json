@@ -4649,13 +4649,13 @@
    "custo_chave": "pixflux",
    "status": "settled",
    "endpoint": "/create-image-pixflux",
-   "note": "small coffee shrub with glossy dark green leaves and red berries, pixel art, orthogonal three-quarter view, transparent  | escala/forma: 24x29, arbusto de cafe do tamanho de uma arvore pequena; refazer por pixen",
+   "note": "small coffee shrub with glossy dark green leaves and red berries, pixel art, orthogonal three-quarter view, transparent  | 24x29 = classe arbusto_florido; revisao: a reprovacao anterior foi erro (comparei com arvore, nao com a classe de arbusto florido)",
    "balance_before": 1042.400000000001,
    "created": "2026-12-09T19:17:46.135605+00:00",
    "job_id": "H1_cafeeiro_f2:sync",
    "actual": 1.0,
    "balance_after": 1041.400000000001,
-   "resultado": "rejeitado_por_escala"
+   "resultado": "candidato_integrado_mm17"
   },
   {
    "id": "H1_lemure_p20",

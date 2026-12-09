@@ -492,6 +492,8 @@ _mata("jacaranda_v", "jacaranda", [(51, 9), (55, 9), (53, 12), (67, 11), (75, 11
 _mata("jacaranda_q", "jacaranda", [(20, 9), (21, 11), (4, 8), (1, 7)], 1)                          # um marco florido perto da casa (MM17)
 _mata("rafia_a", "palmeira_rafia", [(35, 11), (39, 11), (22, 10), (41, 10), (37, 9)], 2)           # margem da lagoa da fazenda (MM17)
 _mata("rafia_v", "palmeira_rafia", [(74, 5), (76, 8), (73, 9), (74, 10), (71, 9)], 2)              # margem da lagoa do povoado (MM17)
+_mata("cafe_v", "cafeeiro", [(60, 15), (61, 15), (62, 15), (60, 16), (61, 16), (73, 13), (73, 15), (73, 17), (62, 14)], 4)   # quintais do povoado (MM17)
+_mata("cafe_q", "cafeeiro", [(4, 8), (5, 8), (2, 7)], 2)                                  # quintal da casa (MM17)
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))

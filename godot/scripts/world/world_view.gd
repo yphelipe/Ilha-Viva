@@ -70,6 +70,7 @@ const SPRITES := {
 	"flamboyant": {"arte": "sprites/flamboyant_f1", "ancora": "pe"},
 	"mangueira": {"arte": "sprites/mangueira_f1", "ancora": "pe"},
 	"coqueiro": {"arte": "sprites/coqueiro_f1", "ancora": "pe"},
+	"cafeeiro": {"arte": "sprites/cafeeiro_f2", "ancora": "pe"},          # MM17: arbusto de cafe de quintal (PixelLab H1)
 	"tamarindo": {"arte": "sprites/tamarindo_f1", "ancora": "pe"},        # MM17: arvore de sombra de personalidade (PixelLab H1)
 	"jacaranda": {"arte": "sprites/jacaranda_f1", "ancora": "pe"},
 	"palmeira_rafia": {"arte": "sprites/palmeira_rafia_f1", "ancora": "pe"},
@@ -96,6 +97,7 @@ const SOMBRAS := {
 	"flamboyant": {"rx": 16.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"mangueira": {"rx": 15.0, "ry": 5.0, "a": 0.22, "dy": 1.0},
 	"coqueiro": {"rx": 8.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"cafeeiro": {"rx": 8.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"tamarindo": {"rx": 15.0, "ry": 5.0, "a": 0.22, "dy": 1.0},
 	"jacaranda": {"rx": 14.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"palmeira_rafia": {"rx": 12.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
@@ -237,7 +239,7 @@ func iniciar(s: Object) -> void:
 ## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
 func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	var tipo: String = String(o.tipo)
-	if not tipo in ["arvore", "pomar", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa", "junco", "girassol", "capim_alto", "toco", "ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro", "tamarindo", "jacaranda", "palmeira_rafia"]:
+	if not tipo in ["arvore", "pomar", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa", "junco", "girassol", "capim_alto", "toco", "ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro", "tamarindo", "jacaranda", "palmeira_rafia", "cafeeiro"]:
 		return
 	var h: int = absi(String(o.id).hash())
 	var h1: float = float(h & 255) / 255.0
@@ -252,7 +254,7 @@ func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	elif tipo == "arvore":
 		sp.modulate = Color(0.90 + 0.14 * h1, 0.93 + 0.10 * h2, 0.88 + 0.14 * h3)
 		sp.position.x += float(int(h2 * 7.0) - 3)
-	elif tipo in ["ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro", "tamarindo", "jacaranda", "palmeira_rafia"]:
+	elif tipo in ["ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro", "tamarindo", "jacaranda", "palmeira_rafia", "cafeeiro"]:
 		sp.modulate = Color(0.94 + 0.08 * h1, 0.95 + 0.07 * h2, 0.93 + 0.08 * h3)
 		sp.position.x += float(int(h2 * 3.0) - 1)
 	elif tipo == "arbusto":
