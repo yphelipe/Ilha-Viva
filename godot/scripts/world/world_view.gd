@@ -404,7 +404,7 @@ func _ruido_mato(x: float, y: float) -> float:
 	var s: float = 0.0
 	var amp: float = 1.0
 	var tot: float = 0.0
-	var f: float = 1.0 / 4.5
+	var f: float = 1.0 / 2.6
 	for o in range(2):
 		var gx: float = floor(x * f)
 		var gy: float = floor(y * f)
@@ -450,8 +450,8 @@ func _mato_celulas(L: Object) -> Dictionary:
 	return m
 
 var _mato_cache: Dictionary = {}
-const MATO_LIMIAR := 0.52
-const MATO_LIMIAR_MARGEM := 0.34
+const MATO_LIMIAR := 0.63
+const MATO_LIMIAR_MARGEM := 0.55
 
 func _desenha_terreno() -> void:
 	if sim == null:

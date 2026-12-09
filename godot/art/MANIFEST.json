@@ -11220,6 +11220,126 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "an indoor kitchen cooking stove made of white stone blocks seen straight from the front, flat front elevation, black iro"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_south": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_south.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "8279da8558e61297613dd61bfb0621c973f898e1c6101aba69df1aca5f1584e4",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 100% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_south-east": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_south-east.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "1d7288d0391ae28b2f6d52f024e482d112ec80fa48d5eae96e2a55a5718fd6e5",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 96% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_east": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_east.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "de221653eb2c7cf5436effeab4135868e75358e1a1ec6a2e3edc49525bd79dc6",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 99% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_north-east": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_north-east.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "b9c9017d3e7cfe4d8576e0e32fdff90c42f725e193a02d1b2420b3fe6f50fb77",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 92% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_north": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_north.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "c29d294fa432e9710c1ba164641ef34f28d53b258e580fc9d9a10f1293a07baa",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 100% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_north-west": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_north-west.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "be27664763e18dda7f3167737468ee71dfaa53ae262aa8836b99f13bef86e668",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 100% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_west": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_west.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "70c77ad6831ae3446648a008247e34a56dad99596f5a26ddae8ce776c47b2dc8",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 100% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_south-west": {
+   "file": "art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2/Idle_rotations_south-west.png",
+   "w": 32,
+   "h": 32,
+   "sha256": "a5c033fe06bc37344de756f499cc856d3b14016def258d334810eaa49ab4013d",
+   "pixellab_job": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "ledger_id": "G_char_lucia_v2",
+   "cost": 2.0,
+   "source": "PixelLab scratch character_id=ae3db99d-f820-4041-afb5-75793a7aeb22 [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (8 item(ns) com falha): contorno preto fechado: 96% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
+  },
+  "candidatos/veg_mm16/ravenala_f2": {
+   "file": "art_candidatos/veg_mm16/ravenala_f2.png",
+   "w": 39,
+   "h": 44,
+   "sha256": "a5f71f31c538186ec409ee131e24be1937ff8d03d7f0f37f7ad73bcd54489ecb",
+   "pixellab_job": "F_ravenala_f2:sync",
+   "ledger_id": "F_ravenala_f2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "single traveler's palm ravenala seen straight from the front, a short slender grey brown trunk topped by one huge flat v"
+  },
+  "candidatos/veg_mm16/subbosque_folha_f1": {
+   "file": "art_candidatos/veg_mm16/subbosque_folha_f1.png",
+   "w": 118,
+   "h": 22,
+   "sha256": "3b3a163769aa433f87577327c5a9accbdc5bb6444be5ce57812651d63ca378fe",
+   "pixellab_job": "F_subbosque_folha_f1:sync",
+   "ledger_id": "F_subbosque_folha_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "sheet of five separate small wild undergrowth plants seen from the front, side by side in a row with empty transparent s"
   }
  }
 }

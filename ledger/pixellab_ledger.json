@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1075.400000000001,
- "balance_verified_at": "2026-12-09T15:44:24.302806+00:00",
+ "balance_verified": 1071.400000000001,
+ "balance_verified_at": "2026-12-09T16:43:50.340055+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -105,6 +105,20 @@
    },
    "scope": "MM12: produção em famílias para região fazenda-povoado, arquitetura e interiores, vegetação/terreno/água, moradores/animações, culturas completas, fauna/comportamentos, objetos e UI. Teto por categoria; sem realocação automática.",
    "nota_aceite": "09/12/2026: Yan respondeu 'Sim' à proposta explícita do lote F de 120 créditos, distribuídos em arquitetura/interiores 22, vegetação/terreno/água 25, moradores/animações 28, culturas 20, fauna 15, objetos/UI 10. Reserva intocável de 300. Conciliar lotes D/E antes de iniciar F; uma amostra por família validada tecnicamente e em cena, depois produzir variantes planejadas. Não confundir autorização financeira com aceite artístico. Somente custos conhecidos e previamente verificados, sem calibração de custo desconhecido, sem contornar trava de origem ou reutilizar ativo reprovado. Chamadas pagas serializadas. Preparação de mapa, prompts, testes e gabaritos pode ocorrer em paralelo. Não repetir erro sem diagnóstico."
+  },
+  "G": {
+   "cap": 40,
+   "authorized": true,
+   "aceite_yan": true,
+   "categories": {
+    "personagens": 14,
+    "arquitetura": 12,
+    "fauna": 8,
+    "vegetacao_terreno": 4,
+    "objetos_ui": 2
+   },
+   "scope": "MM16: personagens/animacoes 14 (Lucia parada validada ANTES de animar; atividades de Bento/Teo/Lucia), arquitetura/interiores 12 (plantas proprias separadas: Teo, mercearia, oficina, casa), fauna 8 (metodo de animal pequeno: galinhas, lemures, aquaticos), vegetacao/terreno 4, objetos/interface 2. Teto por categoria; o teto nao e obrigacao de consumo.",
+   "nota_aceite": "09/12/2026: Yan autorizou na MACROMISSAO 16 o lote G com teto maximo de 40 creditos (personagens/animacoes 14, arquitetura/interiores 12, fauna 8, vegetacao/terreno 4, objetos/interface 2) e o uso dos saldos das categorias dos lotes anteriores dentro dos seus escopos. Saldo registrado 1075.4; reserva de 300 intocavel. Validar custos antes das chamadas, registrar tudo no ledger, interromper metodos comprovadamente inadequados, sem realocacao automatica. Autorizacao financeira nao e aceite artistico."
   }
  },
  "entries": [
@@ -3962,6 +3976,60 @@
    "actual": 1.0,
    "balance_after": 1075.400000000001,
    "resultado": "candidato_integrado_em_cena_mm15"
+  },
+  {
+   "id": "G_char_lucia_v2",
+   "lot": "G",
+   "category": "personagens",
+   "estimate": 2.0,
+   "estimate_nominal": 2.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-character-v3",
+   "note": "middle-aged woman shopkeeper, dark brown hair in a low soft bun at the nape of her neck with no tall hair on top of the ",
+   "balance_before": 1075.400000000001,
+   "created": "2026-12-09T16:38:43.241774+00:00",
+   "job_id": "45f13e35-c947-406f-a669-fe498c8e19b7",
+   "actual": 2.0,
+   "balance_after": 1073.400000000001,
+   "resultado": "rejeitado",
+   "motivo": "create-character-v3 do zero (32x32, outline \"selective outline\") devolveu contorno PRETO fechado em 8/8 rotacoes (verificador 92-100% de borda preta, limite 35%) e ignorou o pedido de coque baixo (coque no topo; altura 31). Metodo scratch nao serve para esta linhagem; conjunto em art_rejeitados/art_candidatos__lucia_v2__G_char_lucia_v2. 2 creditos gastos."
+  },
+  {
+   "id": "F_ravenala_f2",
+   "lot": "F",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "single traveler's palm ravenala seen straight from the front, a short slender grey brown trunk topped by one huge flat v",
+   "balance_before": 1073.400000000001,
+   "created": "2026-12-09T16:42:41.563024+00:00",
+   "job_id": "F_ravenala_f2:sync",
+   "actual": 1.0,
+   "balance_after": 1072.400000000001,
+   "resultado": "rejeitado",
+   "motivo": "Sem disco de terra (prompt \"no ground patch\" funcionou), mas o pixflux devolveu de novo palmeira comum inclinada, sem o leque plano da ravenala. Prompt textual nao basta; proxima tentativa so com gabarito de leque (init) ou fica adiada."
+  },
+  {
+   "id": "F_subbosque_folha_f1",
+   "lot": "F",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "sheet of five separate small wild undergrowth plants seen from the front, side by side in a row with empty transparent s",
+   "balance_before": 1072.400000000001,
+   "created": "2026-12-09T16:43:29.199369+00:00",
+   "job_id": "F_subbosque_folha_f1:sync",
+   "actual": 1.0,
+   "balance_after": 1071.400000000001,
+   "resultado": "rejeitado",
+   "motivo": "Folha de 5 plantas separadas (118x22, sem escala), mas cada planta nasce sobre disco de terra marrom apesar de \"no ground/dirt/shadow\" no prompt e no negativo; 2 das 5 viram manchas sem silhueta de samambaia/arbusto. Reproduz o defeito de disco que o MM16 quer eliminar. Nao integrar. Licao: em pixflux \"objeto\" (view side) o modelo ancora o objeto num patch de terra mesmo com negativos explicitos; \"ravenala_f2\" sem disco ocorreu com tronco alto/copa, nao com plantas rasteiras."
   }
  ]
 }
