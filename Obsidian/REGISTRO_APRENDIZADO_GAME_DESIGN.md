@@ -69,3 +69,7 @@ CI 48218241193 concluída com sucesso, jobs testes e apk. Culinária 3367/0, sol
 - **Implantação antes da arte:** praça central + trilhas por lote + relação trabalho–moradia (Teo perto da água) decididas no gerador determinístico, depois a arte.
 - **Efeito colateral de mudar rotina:** `mm03_tests` assumia destinos fixos do Teo; testes devem derivar destino da rotina, não de constantes antigas.
 - **Limite do mapa:** a oficina encosta na borda leste (x=72); a próxima expansão deve abrir espaço a leste.
+
+
+## MM14-Q | Implantação e regressão (09/12/2026)
+Uma decoração de um tile pode cortar a única passagem ou ocupar terreno reservado para uma melhoria futura. CI 48317140123 acusou Teo; BFS dos dados reproduziu a falha e isolou coco_a0. A auditoria das expansões identificou bambu_a1. Novos gates derivados das rotinas e expansão real; não substituir testes em movimento por BFS estático. Ver MM14_PROTECAO_ROTAS.md.

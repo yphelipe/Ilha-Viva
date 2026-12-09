@@ -190,3 +190,7 @@ Base 94c8233 (agenda comunitária, CI 48310227126 ainda em execução na ediçã
 
 ## MM13 | Encerramento técnico e retomada Claude (09/12/2026, Brasília)
 MM13-M/T/S/A/R concluídas tecnicamente: geometria 80×26, classes de materiais (praça 36/pátio 22, texturas ainda pendentes), serviços físicos, agenda/contratos comunitários e presença residencial do Teo. Runs 48304054807, 48305433683, 48308631580, 48310227126 e 48311765270 concluídos com sucesso (testes e APK). Serviços 27/0, agenda 126/0, residência 45/0, QA_FIM falhas=0. Última medição Linux/xvfb: p95 andando 15,82 ms, memória estática 38,4 MB, texturas 11,7 MB, 207 draw calls, 699 nós, boot 504 ms. Sem validação S23 e sem aprovação artística. Save v9 preservado (campo opcional de dono de pedido). Lote F 46/120, saldo registrado 1127,4, 74 restantes; reserva 300. Nenhum crédito consumido por Jarbas na MM13. D/E ainda limitados por categoria e sujeitos à conciliação. Próxima macromissão: Obsidian/MM14_PRODUCAO_VISUAL_E_MUNDO.md. Não refazer as entregas validadas; partir da geometria atual e avançar famílias gráficas e profundidade de jogo.
+
+
+## MM14-Q | Integridade da implantação tropical
+Preservar rotas reais de moradores e toda a área de expansão agrícola em qualquer mudança de vegetação. Correção candidata coco_a0 (34,11), bambu_a1 (26,11), IDs e escala intactos. Ver MM14_PROTECAO_ROTAS.md. Testes de rotas, retorno e capacidade da expansão nos estados de rede e roça; nenhuma mudança de mecânica/save ou aprovação visual.
