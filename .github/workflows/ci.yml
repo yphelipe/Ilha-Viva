@@ -74,7 +74,7 @@ jobs:
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/terreno_tests.gd 2>&1 | tee terreno.log
           grep -qx TERRENO_OK terreno.log
-      - name: MM11 - presenca fisica dos sistemas (composteira: layout, colisao, estados, uso, save)
+      - name: "MM11 - presenca fisica: composteira, reservatorio, lagoa e povoado (layout, colisao, estados, uso, save)"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm11_tests.gd 2>&1 | tee mm11.log
           grep -qx MM11_OK mm11.log

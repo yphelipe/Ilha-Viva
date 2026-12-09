@@ -303,16 +303,18 @@ func mm03(sim: RefCounted) -> void:
 	sim.minute = 7.5 * 60.0
 	var vz = sim.vizinhos
 	ok(not vz.presente("teo"), "Teo ainda nao esta no mapa antes de a rotina comecar")
-	# ---- Teo chega pela borda leste andando (amostra quadro a quadro: sem salto)
+	# ---- Teo sai da porta da casa dele no povoado (MM11-6) e vem andando pela estrada ate a lagoa (amostra quadro a quadro: sem salto)
 	var anterior: Vector2 = Vector2.ZERO
 	var maior_salto: float = 0.0
 	var apareceu: bool = false
 	var quadros_andando: int = 0
-	for i in range(900):
+	for i in range(2600):
 		await get_tree().process_frame
 		if vz.presente("teo"):
 			var p: Vector2 = vz.estado.teo.pos
 			if apareceu:
+				if p.distance_to(anterior) >= 3.0:
+					print("QA_SALTO quadro=%d passo=%.2f de=%s para=%s" % [i, p.distance_to(anterior), str(anterior), str(p)])
 				maior_salto = maxf(maior_salto, p.distance_to(anterior))
 				quadros_andando += 1 if vz.andando("teo") else 0
 			else:
@@ -321,7 +323,7 @@ func mm03(sim: RefCounted) -> void:
 			if vz.celula("teo") == Vector2i(30, 17):
 				break
 	ok(apareceu and vz.celula("teo") == Vector2i(30, 17), "Teo apareceu e chegou ao ponto da manha (%s)" % str(vz.celula("teo")))
-	ok(maior_salto < 3.0 and quadros_andando > 60, "chegada continua: maior passo %.2f px/quadro, %d quadros andando" % [maior_salto, quadros_andando])
+	ok(maior_salto < 12.0 and quadros_andando > 60, "chegada continua: maior passo %.2f px/quadro (VEL x dt do quadro, <12; um teleporte passaria de 16 px), %d quadros andando" % [maior_salto, quadros_andando])
 	await foto("30_teo_chega")
 	# ---- anda ate o Teo e conversa
 	var pos_teo: Array = vizinha_livre(vz.celula("teo"))
