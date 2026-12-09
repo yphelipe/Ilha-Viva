@@ -1,0 +1,1292 @@
+{
+  "schema": 1,
+  "nota": "MM17: legado congelado somente para identificar plantas antigas ainda não aprovadas. Nunca atualizar legado para contornar o gate. Para nova planta ou alteração, criar contrato tecnico com zonas e pontos de circulação conforme DIRETRIZ_PERMANENTE_ARQUITETURA_ESPACIAL.md. Gate não certifica arte.",
+  "legado": {
+    "casa": {
+      "w": 16,
+      "h": 12,
+      "rows": [
+        "################",
+        "################",
+        "################",
+        "################",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#######fff######"
+      ],
+      "objetos": [
+        {
+          "id": "cama",
+          "tipo": "cama",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "balde",
+          "tipo": "balde",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              10,
+              4
+            ],
+            [
+              11,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "fogao",
+          "tipo": "fogao",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "mesa",
+          "tipo": "mesa",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "bancos",
+          "tipo": "bancos",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "caixa_pedra",
+          "tipo": "caixa_pedra",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              13,
+              8
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              13,
+              10
+            ],
+            [
+              14,
+              10
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        8,
+        9
+      ],
+      "saida": [
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "fora": [
+        7,
+        9
+      ],
+      "cama": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "cama_pe": [
+        3,
+        6
+      ],
+      "fogao": [
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          5
+        ]
+      ]
+    },
+    "mercearia": {
+      "w": 16,
+      "h": 12,
+      "rows": [
+        "################",
+        "################",
+        "################",
+        "################",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#ffffffffffffff#",
+        "#######fff######"
+      ],
+      "objetos": [
+        {
+          "id": "balcao",
+          "tipo": "balcao",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              13,
+              6
+            ],
+            [
+              14,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              13,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "saco_alto",
+          "tipo": "saco",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              14,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "sacos",
+          "tipo": "saco",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              10
+            ]
+          ]
+        },
+        {
+          "id": "barris",
+          "tipo": "barril",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              13,
+              8
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              13,
+              10
+            ],
+            [
+              14,
+              10
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        8,
+        10
+      ],
+      "saida": [
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "fora": [
+        50,
+        18
+      ],
+      "arte": "sprites/interior_mercearia_f1",
+      "atendente": {
+        "id": "lucia",
+        "cell": [
+          4,
+          5
+        ]
+      },
+      "balcao": [
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          13,
+          6
+        ]
+      ],
+      "conversar": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    "teo": {
+      "w": 11,
+      "h": 9,
+      "rows": [
+        "###########",
+        "###########",
+        "###########",
+        "#fffffffff#",
+        "#fffffffff#",
+        "#fffffffff#",
+        "#fffffffff#",
+        "#fffffffff#",
+        "###ff######"
+      ],
+      "objetos": [
+        {
+          "id": "fogao",
+          "tipo": "fogao",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "cesto",
+          "tipo": "cesto",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              6,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "cama",
+          "tipo": "cama",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "mesa",
+          "tipo": "mesa",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        4,
+        7
+      ],
+      "saida": [
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "fora": [
+        60,
+        12
+      ],
+      "arte": "sprites/interior_teo_f1",
+      "residente": {
+        "id": "teo",
+        "entrada": [
+          3,
+          8
+        ],
+        "lugares": [
+          [
+            8,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "rotina": [
+          {
+            "de": 360,
+            "cell": [
+              8,
+              4
+            ]
+          },
+          {
+            "de": 600,
+            "cell": [
+              7,
+              5
+            ]
+          },
+          {
+            "de": 840,
+            "cell": [
+              8,
+              6
+            ]
+          },
+          {
+            "de": 1080,
+            "cell": [
+              8,
+              4
+            ]
+          }
+        ]
+      },
+      "leituras": [
+        {
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "texto": "O caldeirao ferve sempre: Teo so come o que pesca."
+        },
+        {
+          "cells": [
+            [
+              6,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "texto": "Isca, sal e anzol. Cada coisa na sua caixa."
+        },
+        {
+          "cells": [
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          "texto": "Cama arrumada. Uma vara de pesca espera ao lado."
+        },
+        {
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "texto": "Mesa de limpar peixe. As espinhas vao para o adubo."
+        }
+      ]
+    },
+    "oficina": {
+      "w": 15,
+      "h": 10,
+      "rows": [
+        "###############",
+        "###############",
+        "###############",
+        "###############",
+        "#fffffffffffff#",
+        "#fffffffffffff#",
+        "#fffffffffffff#",
+        "#fffffffffffff#",
+        "#fffffffffffff#",
+        "###########ff##"
+      ],
+      "objetos": [
+        {
+          "id": "torno",
+          "tipo": "torno",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "escritorio",
+          "tipo": "escritorio",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "bancada",
+          "tipo": "bancada",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              10,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "balde",
+          "tipo": "balde",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              13,
+              6
+            ],
+            [
+              14,
+              6
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "caixa",
+          "tipo": "caixa",
+          "x": 0,
+          "y": 0,
+          "bloqueia": [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ]
+          ]
+        }
+      ],
+      "spawn": [
+        11,
+        8
+      ],
+      "saida": [
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ]
+      ],
+      "fora": [
+        69,
+        19
+      ],
+      "arte": "sprites/interior_oficina_f1",
+      "atendente": {
+        "id": "bento",
+        "cell": [
+          8,
+          4
+        ],
+        "arte": "sprites/bento_oficina"
+      },
+      "residente": {
+        "id": "bento",
+        "entrada": [
+          11,
+          9
+        ],
+        "lugares": [
+          [
+            8,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            4
+          ]
+        ],
+        "rotina": [
+          {
+            "de": 360,
+            "cell": [
+              8,
+              4
+            ]
+          },
+          {
+            "de": 450,
+            "cell": [
+              6,
+              4
+            ]
+          },
+          {
+            "de": 570,
+            "cell": [
+              8,
+              4
+            ]
+          },
+          {
+            "de": 690,
+            "cell": [
+              11,
+              4
+            ]
+          },
+          {
+            "de": 780,
+            "cell": [
+              10,
+              4
+            ]
+          },
+          {
+            "de": 900,
+            "cell": [
+              7,
+              4
+            ]
+          },
+          {
+            "de": 1020,
+            "cell": [
+              8,
+              4
+            ]
+          }
+        ]
+      },
+      "conversar": [
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "encomendas": [
+        [
+          12,
+          4
+        ]
+      ],
+      "leituras": [
+        {
+          "cells": [
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "texto": "Bancada de Bento: cada tabua marcada a lapis."
+        },
+        {
+          "cells": [
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ]
+          ],
+          "texto": "Caderno de encomendas: o telhado da cabana velha, tres portas."
+        },
+        {
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "texto": "Torno e serra: o barulho que a vila reconhece ao amanhecer."
+        },
+        {
+          "cells": [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "texto": "Caixa de pregos separados por tamanho."
+        },
+        {
+          "cells": [
+            [
+              13,
+              6
+            ],
+            [
+              14,
+              6
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              7
+            ]
+          ],
+          "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."
+        }
+      ]
+    }
+  },
+  "contratos": {}
+}

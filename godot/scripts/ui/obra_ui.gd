@@ -26,6 +26,7 @@ const MOTIVOS := {
 	"jogador_no_terreno": "Saia do terreno para marcar a obra.",
 	"ja_encomendada": "Obra já encomendada.",
 	"longe_da_obra": "Fique de frente para a placa ou a obra.",
+	"obra_local_incorreto": "Use a placa do lote ou da obra escolhida.",
 }
 
 func abrir(s: Object, f: Font, pid: String, lt: String) -> void:

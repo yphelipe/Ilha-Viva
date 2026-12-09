@@ -234,6 +234,23 @@ func rodar() -> void:
 			achou_galho = true
 			check(int(o.recurso.get("rebrota", 0)) > 0, "galhada tem prazo de rebrota")
 	check(achou_pedra and achou_galho, "layout tem pedras e galhadas coletaveis")
+	# ---- segurança do contexto físico: uma placa não autoriza encomenda em outro lote.
+	var contexto = novo()
+	contexto.day = 10
+	contexto.gold = 5000
+	contexto.inv.madeira = 100
+	contexto.inv.pedra = 100
+	contexto.vagas_galinheiro = 6
+	ficar(contexto, Vector2i(6,33), "cima")
+	var estado0: Dictionary = contexto.para_dict().duplicate(true)
+	check(ObrasProp.encomendar(contexto,"estufa","sul_b").motivo=="obra_local_incorreto" and contexto.para_dict()==estado0,"placa A nao autoriza estufa B; recusa atomica")
+	check(ObrasProp.encomendar(contexto,"celeiro","sul_c").motivo=="obra_local_incorreto" and contexto.para_dict()==estado0,"placa A nao autoriza celeiro C")
+	check(ObrasProp.encomendar(contexto,"reforma_cabana").motivo=="obra_local_incorreto" and contexto.para_dict()==estado0,"placa de lote nao autoriza reforma fixa")
+	ficar(contexto,Vector2i(46,9),"cima")
+	estado0=contexto.para_dict().duplicate(true)
+	check(ObrasProp.encomendar(contexto,"estufa","sul_a").motivo=="obra_local_incorreto" and contexto.para_dict()==estado0,"ruina nao autoriza obra de lote")
+	ficar(contexto,Vector2i(16,33),"cima")
+	check(ObrasProp.encomendar(contexto,"estufa","sul_b").ok and String(contexto.obras.estufa.lote)=="sul_b","placa correta autoriza a obra")
 	# ---- placa do lote: com varios projetos oferece escolha; projeto ja encomendado em outro lote sai da lista
 	var s7 = novo()
 	var c7: Dictionary = s7._ctx_obra("", "sul_c")

@@ -127,6 +127,15 @@ static func encomendar(s: Object, id: String, lote: String = "") -> Dictionary:
 	if m != "":
 		return {"ok": false, "motivo": m}
 	var p: Dictionary = projeto(id)
+	# O pedido precisa corresponder ao ponto físico de atendimento que o
+	# jogador está usando, não apenas a qualquer placa de obra do mapa.
+	var local: String = String(p.local)
+	if local == "fixo":
+		if String(g.get("tipo", "")) != "obra" or String(g.get("projeto", "")) != id:
+			return {"ok": false, "motivo": "obra_local_incorreto"}
+	else:
+		if String(g.get("tipo", "")) != "obra_lote" or String(g.get("lote", "")) != lote:
+			return {"ok": false, "motivo": "obra_local_incorreto"}
 	var c: Dictionary = p.custo
 	s.gold -= int(c.get("ouro", 0))
 	for mat in MATERIAIS:
