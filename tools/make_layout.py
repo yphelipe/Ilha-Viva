@@ -464,9 +464,9 @@ def _mata(prefixo, tipo, candidatos, n):
             achou += 1
     assert achou == n, (prefixo, achou)
 _mata("flamb_v", "flamboyant", [(42, 13), (46, 19), (65, 21), (50, 22)], 2)                                     # sombra da praca e da estrada de servico
-_mata("coco_a", "coqueiro", [(29, 17), (33, 17), (36, 17), (27, 11)], 2)                                       # costa sul da lagoa da fazenda
+_mata("coco_a", "coqueiro", [(34, 11), (36, 17), (27, 11)], 2)                                                 # margens norte/sul da lagoa; corredor sul livre
 _mata("coco_v", "coqueiro", [(62, 5), (73, 6), (65, 9), (69, 9), (63, 3)], 2)                                  # margem da lagoa do povoado
-_mata("bambu_a", "bambu", [(26, 12), (26, 15), (27, 17), (37, 16), (38, 12), (28, 10)], 4)                     # lagoa da fazenda (margens oeste/leste)
+_mata("bambu_a", "bambu", [(26, 12), (26, 11), (27, 17), (37, 16), (38, 12), (28, 10)], 4)                     # lagoa da fazenda (margens oeste/leste)
 _mata("bambu_v", "bambu", [(63, 4), (63, 7), (72, 5), (72, 8), (64, 9), (70, 9)], 3)                          # lagoa do povoado
 _mata("ravenala_f", "ravenala", [(27, 9), (35, 10), (38, 16), (24, 12), (9, 14)], 3)                          # fundo do pomar / lagoa
 _mata("ravenala_v", "ravenala", [(61, 3), (73, 3), (60, 8), (74, 8), (48, 8), (51, 11), (57, 4), (75, 6), (60, 6)], 4)                   # borda do povoado
