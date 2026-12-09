@@ -72,3 +72,7 @@ Interação no móvel caixa_pedra existente, sem gerar arte; substituir por móv
 
 ## MM08-B | Direção de arquitetura (Yan + Jarbas, 09/12/2026)
 Toda construção segue a linguagem da `casa_d` (fachada longitudinal, cumeeira/beiral horizontais, telhado-faixa, toras/tábuas, contorno escuro único, sombreado detalhado, luz no canto superior esquerdo), em tamanho relativo à casa. **Porta desenhada = célula-gatilho = acesso real** (o jogador atua sobre a porta que vê); pegada de colisão derivada dos pixels; sombra proporcional; terreiro dos animais começa na abertura desenhada. Teste `arquitetura_tests.gd`. Galinheiro: G8 candidato (ver `AUDITORIA_ARQUITETURA_MM08.md`). Celeiro, depósito e casa melhorada seguem a mesma ficha, uma amostra por vez.
+
+
+## Direção global obrigatória (Yan, 08/12/2026, Brasília)
+**Stardew Valley melhorado no jogo completo.** A [matriz global de qualidade](DIRETRIZ_GLOBAL_QUALIDADE.md) passa a reger design e entregas de todos os sistemas, além da diretriz artística já vigente. Ecologia, manejo não violento e identidade própria preservados. Exigir provas de qualidade, integração, profundidade, jogabilidade e validação no Android. Não inferir aceite do Yan nem equivalência pela CI. As lacunas da matriz são pendências, não recursos já implementados.

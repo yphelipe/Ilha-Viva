@@ -154,3 +154,7 @@ Geração de arte (aceite do lote A, teto 150) e proposta de lote B (≈ 55 cré
 
 ## Próxima ação
 1. Conferir CI/APK do commit atual. 2. Sem arte: eventos de amizade do Teo (diálogos contextuais), criação de personagem com variação provisória (recolor), sumidouros de longo prazo que não dependam de arte, polimento de UI/inventário. 3. Com aceite do Yan: lote B conforme `PLANO_LOTE_B_PIXELLAB.md` (P1: ícones, Teo, duelo de pesca).
+
+
+## Diretriz global reiterada pelo Yan (08/12/2026, Brasília)
+**Obrigatório chegar ao nível de Stardew Valley melhorado como jogo completo, não apenas gráfico.** Registrado em `AGENTS.md`, `CLAUDE.md`, skill artística, GDD, checklist e `Obsidian/DIRETRIZ_GLOBAL_QUALIDADE.md` (matriz por sistema, fontes, lacunas e evidências exigidas). A fatia vertical ainda é inferior em múltiplas frentes; não declarar aprovação por número de testes ou commits. Mantidos todos os limites de arte, escopo offline, ausência de combate e orçamento. Nenhuma geração PixelLab realizada neste adendo.

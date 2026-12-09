@@ -21,3 +21,7 @@ Direção artística **fechada**. Não existe outra direção, não se misturam 
 - Gate de qualidade (pente-fino): reproduzir, corrigir a causa, provar regressão, validar em cena/aparelho, relatar evidências; nunca declarar conclusão sem prova; pendências cumulativas honestas.
 - Não gastar créditos PixelLab sem autorização; registrar tudo no ledger; nunca declarar arte aprovada sem captura real no jogo.
 - Commits terminam com os trailers de atribuição da sessão; não criar PR sem pedido.
+
+
+## REGRA GLOBAL OBRIGATÓRIA | Qualidade de jogo completo
+Por determinação explícita de Yan (08/12/2026, Brasília), **Stardew Valley melhorado é requisito do jogo inteiro, não só dos gráficos**. Aplicar [diretriz global](Obsidian/DIRETRIZ_GLOBAL_QUALIDADE.md) e sua matriz a toda tarefa, inclusive programação, simulação, conteúdo, narrativa, controles, economia, áudio e estabilidade. Cada checkpoint deve demonstrar a qualidade de cada sistema alterado, não apenas que funciona. Sem combate, arte autoral PixelLab, Android paisagem offline e orçamento vigente permanecem. Não copiar conteúdo nem aprovar por CI. Todas as lacunas impeditivas devem estar resolvidas e a experiência validada pelo Yan antes de declarar o objetivo atingido.
