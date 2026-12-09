@@ -92,6 +92,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm12_tests.gd 2>&1 | tee mm12.log
           grep -qx MM12_OK mm12.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm12.log; then exit 1; fi
+      - name: "MM14 - flora tropical por habitat, culturas milho/abobora (compra, epoca, crescimento, estacao)"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm14_tests.gd 2>&1 | tee mm14.log
+          grep -qx MM14_OK mm14.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm14.log; then exit 1; fi
       - name: "MM12-ID - identidade do povoado: silhuetas, telhados, quintais, interiores, micro-historias, circulacao"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm12_id_tests.gd 2>&1 | tee mm12_id.log

@@ -429,6 +429,51 @@ for i_, (x, y) in enumerate([(75, 22), (77, 21), (78, 17), (77, 15)]):
 for i_, (x, y) in enumerate([(74, 23), (78, 20), (76, 14)]):
     if rows[y][x] == "g":
         obj(f"capim_c{i_}", "capim_alto", x, y, [])
+# (4) FLORA TROPICAL por habitat (MM14; ilha de inspiracao malgaxe, ficcional): converte arvores/pinheiros ja existentes (mesma celula, mesma colisao) e acrescenta touceiras novas.
+#     baoba = marco isolado de savana/campina; ravenala = borda de mata e quintais; bananeira = quintal umido; bambu = margem de agua; hibisco = sebe florida dos quintais.
+_conv = {"baoba": ["arv46", "varv27", "vleste3", "varv16"],
+         "ravenala": ["varv12", "arv19", "varv21", "varv24", "varv9", "varv5", "arv36", "arv3", "arv7", "varv11", "vleste5", "vleste0", "varv4", "arv13"],
+         "bananeira": ["varv18", "varv22", "arv47", "varv7", "arv26", "varv20"],
+         "bambu": ["arv28", "arv32", "varv19", "arv9", "arv21"],
+         "flamboyant": ["arv16", "varv8", "vleste2"],
+         "coqueiro": ["varv14"],
+         "mangueira": ["varv17", "varv15", "varv0", "varv2", "varv3", "varv6", "varv10", "varv23", "varv25", "varv26", "arv39", "arv8", "arv25", "arv23"]}
+for _t, _ids in _conv.items():
+    for _o in objects:
+        if _o["id"] in _ids:
+            _o["tipo"] = _t
+assert sum(1 for o in objects if o["tipo"] in _conv) == sum(len(v) for v in _conv.values()), "id de conversao inexistente"
+def _livre(x, y):
+    if not (0 <= x < W and 0 <= y < H) or rows[y][x] != "g":
+        return False
+    if any((o["x"] + b[0], o["y"] + b[1]) == (x, y) for o in objects for b in o["bloqueia"]):
+        return False
+    if any(o["x"] == x and o["y"] == y and o["tipo"] not in ("flor", "flor2") for o in objects):
+        return False
+    if any(abs(o["x"] + g["dx"] - x) <= 1 and abs(o["y"] + g["dy"] - y) <= 1 for o in objects for g in o["gatilhos"]):
+        return False
+    return not any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "f" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+def _mata(prefixo, tipo, candidatos, n):
+    achou = 0
+    for (x, y) in candidatos:
+        if achou >= n:
+            break
+        if _livre(x, y):
+            _limpa_flores({(x, y)}) if any((o["x"], o["y"]) == (x, y) for o in objects) else None
+            obj(f"{prefixo}{achou}", tipo, x, y, [[0, 0]])
+            achou += 1
+    assert achou == n, (prefixo, achou)
+_mata("flamb_v", "flamboyant", [(42, 13), (46, 19), (65, 21), (50, 22)], 2)                                     # sombra da praca e da estrada de servico
+_mata("coco_a", "coqueiro", [(29, 17), (33, 17), (36, 17), (27, 11)], 2)                                       # costa sul da lagoa da fazenda
+_mata("coco_v", "coqueiro", [(62, 5), (73, 6), (65, 9), (69, 9), (63, 3)], 2)                                  # margem da lagoa do povoado
+_mata("bambu_a", "bambu", [(26, 12), (26, 15), (27, 17), (37, 16), (38, 12), (28, 10)], 4)                     # lagoa da fazenda (margens oeste/leste)
+_mata("bambu_v", "bambu", [(63, 4), (63, 7), (72, 5), (72, 8), (64, 9), (70, 9)], 3)                          # lagoa do povoado
+_mata("ravenala_f", "ravenala", [(27, 9), (35, 10), (38, 16), (24, 12), (9, 14)], 3)                          # fundo do pomar / lagoa
+_mata("ravenala_v", "ravenala", [(61, 3), (73, 3), (60, 8), (74, 8), (48, 8), (51, 11), (57, 4), (75, 6), (60, 6)], 4)                   # borda do povoado
+_mata("banana_q", "bananeira", [(15, 4), (2, 9), (10, 10), (14, 10), (20, 11)], 2)                            # quintal da casa
+_mata("banana_v", "bananeira", [(55, 12), (60, 14), (63, 16), (57, 12), (55, 14)], 3)               # quintais do povoado
+_mata("hibisco_q", "hibisco", [(10, 8), (12, 8), (2, 8), (16, 10), (5, 8)], 4)                      # sebe florida da casa
+_mata("hibisco_v", "hibisco", [(43, 19), (47, 19), (55, 16), (59, 14), (62, 13), (66, 14), (50, 7), (45, 14), (49, 15), (61, 15), (69, 15), (42, 14), (48, 13)], 6)   # frentes e quintais do povoado
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))

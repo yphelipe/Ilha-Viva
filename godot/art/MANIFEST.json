@@ -9817,8 +9817,8 @@
    "status": "candidato",
    "note": "small brown paper seed packet tied with string with a yellow corn cob drawn on the front and a few seeds, inventory item"
   },
-  "candidatos/veg_mm14/ravenala_f1": {
-   "file": "art_candidatos/veg_mm14/ravenala_f1.png",
+  "sprites/ravenala_f1": {
+   "file": "godot/art/sprites/ravenala_f1.png",
    "w": 44,
    "h": 52,
    "sha256": "9df9f3c7937eb0be8de72d130ee90c773ead411b56eb21c0cf7fa72578dd3c44",
@@ -9829,8 +9829,8 @@
    "status": "candidato",
    "note": "orthogonal front 3/4 view, single traveler's palm ravenala, short thick brown trunk base on the ground, a huge flat vert"
   },
-  "candidatos/veg_mm14/bananeira_f1": {
-   "file": "art_candidatos/veg_mm14/bananeira_f1.png",
+  "sprites/bananeira_f1": {
+   "file": "godot/art/sprites/bananeira_f1.png",
    "w": 36,
    "h": 49,
    "sha256": "69f13894bde48f19e9549ce2a0bd8b539407c99e1cea2a4ea5d86ae0cfe0fc65",
@@ -9841,8 +9841,8 @@
    "status": "candidato",
    "note": "orthogonal front 3/4 view, single banana plant, thick pale green pseudo trunk with a base on the ground, huge broad brig"
   },
-  "candidatos/veg_mm14/baoba_f1": {
-   "file": "art_candidatos/veg_mm14/baoba_f1.png",
+  "sprites/baoba_f1": {
+   "file": "godot/art/sprites/baoba_f1.png",
    "w": 44,
    "h": 56,
    "sha256": "e51367b73272c048baaeb46512c6722c716acf294cea348a751063dbea6be0eb",
@@ -9853,8 +9853,8 @@
    "status": "candidato",
    "note": "orthogonal front 3/4 view, single baobab tree, very thick bottle shaped grey brown trunk with a base on the ground, shor"
   },
-  "candidatos/veg_mm14/bambu_f1": {
-   "file": "art_candidatos/veg_mm14/bambu_f1.png",
+  "sprites/bambu_f1": {
+   "file": "godot/art/sprites/bambu_f1.png",
    "w": 32,
    "h": 52,
    "sha256": "bb184735830f32f6233862be78cb3e85e34e59a3dd1cacc95e9f7ef1e98f0806",
@@ -9865,20 +9865,8 @@
    "status": "candidato",
    "note": "orthogonal front 3/4 view, clump of green bamboo canes growing from the ground, segmented tall stalks of different heigh"
   },
-  "candidatos/veg_mm14/samambaia_f1": {
-   "file": "art_candidatos/veg_mm14/samambaia_f1.png",
-   "w": 27,
-   "h": 24,
-   "sha256": "13f8aa830a4656db1224db566f5640cb0e7397bbce5e369f017c18878eb14b8f",
-   "pixellab_job": "F_samambaia_f1:sync",
-   "ledger_id": "F_samambaia_f1",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "orthogonal front 3/4 view, lush fern clump, many arching feathery bright green fronds radiating from the center near the"
-  },
-  "candidatos/veg_mm14/hibisco_f1": {
-   "file": "art_candidatos/veg_mm14/hibisco_f1.png",
+  "sprites/hibisco_f1": {
+   "file": "godot/art/sprites/hibisco_f1.png",
    "w": 27,
    "h": 27,
    "sha256": "c354e131a411869c536a90034865f3f7cfbf2aec111473184c3e7786c8df527a",
@@ -9888,6 +9876,54 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "orthogonal front 3/4 view, round flowering hibiscus shrub, dense dark green leaves covered with bright red and pink flow"
+  },
+  "rejeitados/veg_mm14/samambaia_f1": {
+   "file": "art_rejeitados/veg_mm14/samambaia_f1.png",
+   "w": 27,
+   "h": 24,
+   "sha256": "13f8aa830a4656db1224db566f5640cb0e7397bbce5e369f017c18878eb14b8f",
+   "pixellab_job": "F_samambaia_f1:sync",
+   "ledger_id": "F_samambaia_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "orthogonal front 3/4 view, lush fern clump, many arching feathery bright green fronds radiating from the center near the | rejeitada: le-se como mato escuro espetado, nao como samambaia"
+  },
+  "sprites/flamboyant_f1": {
+   "file": "godot/art/sprites/flamboyant_f1.png",
+   "w": 49,
+   "h": 55,
+   "sha256": "415137f566749019e541022f52fc0ba1ef8cd6bdfdeb83ef719607ca8e71ad21",
+   "pixellab_job": "F_flamboyant_f1:sync",
+   "ledger_id": "F_flamboyant_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "orthogonal front 3/4 view, single royal poinciana flamboyant tree, wide flat umbrella shaped crown covered with bright r"
+  },
+  "sprites/mangueira_f1": {
+   "file": "godot/art/sprites/mangueira_f1.png",
+   "w": 42,
+   "h": 54,
+   "sha256": "25785c2aa31ca406359b44db05f39c31035a4916e5b93156c97545f8e9992b26",
+   "pixellab_job": "F_mangueira_f1:sync",
+   "ledger_id": "F_mangueira_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "orthogonal front 3/4 view, single mango tree, very dense dark green oval crown with lighter green highlights, short thic"
+  },
+  "sprites/coqueiro_f1": {
+   "file": "godot/art/sprites/coqueiro_f1.png",
+   "w": 36,
+   "h": 56,
+   "sha256": "c6ca5c24296d9a210a1b04893bd57e957e2e251010db2a6e6cfaaf20bd941855",
+   "pixellab_job": "F_coqueiro_f1:sync",
+   "ledger_id": "F_coqueiro_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "orthogonal front 3/4 view, single coconut palm tree, tall slightly curved slender trunk with rings, crown of long droopi"
   }
  }
 }

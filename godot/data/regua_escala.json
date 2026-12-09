@@ -517,6 +517,61 @@
     28
    ],
    "exemplo": "cultura alta/espalhada (milho, abobora): excede a celula de 16 px de proposito; ordena por Y com as vizinhas"
+  },
+  "ravenala": {
+   "h": [
+    46,
+    60
+   ],
+   "w": [
+    38,
+    50
+   ],
+   "exemplo": "palmeira-do-viajante ~2x PROT"
+  },
+  "bananeira": {
+   "h": [
+    42,
+    56
+   ],
+   "w": [
+    30,
+    42
+   ],
+   "exemplo": "bananeira ~1,7x PROT"
+  },
+  "bambu": {
+   "h": [
+    46,
+    60
+   ],
+   "w": [
+    26,
+    38
+   ],
+   "exemplo": "touceira de bambu ~1,8x PROT"
+  },
+  "arbusto_florido": {
+   "h": [
+    22,
+    32
+   ],
+   "w": [
+    22,
+    32
+   ],
+   "exemplo": "hibisco: arbusto florido ate a cintura/peito"
+  },
+  "coqueiro": {
+   "h": [
+    50,
+    64
+   ],
+   "w": [
+    30,
+    42
+   ],
+   "exemplo": "coqueiro ~2,1x PROT"
   }
  },
  "ativos": {
@@ -613,7 +668,15 @@
   "sprites/icone32_abobora": "icone_item32",
   "sprites/icone32_laranja": "icone_item32",
   "sprites/icone32_semente_milho": "icone_item32",
-  "sprites/icone32_semente_abobora": "icone_item32"
+  "sprites/icone32_semente_abobora": "icone_item32",
+  "sprites/ravenala_f1": "ravenala",
+  "sprites/bananeira_f1": "bananeira",
+  "sprites/baoba_f1": "arvore",
+  "sprites/bambu_f1": "bambu",
+  "sprites/hibisco_f1": "arbusto_florido",
+  "sprites/flamboyant_f1": "arvore",
+  "sprites/mangueira_f1": "arvore",
+  "sprites/coqueiro_f1": "coqueiro"
  },
  "regras": {
   "crescimento_monotonico": [

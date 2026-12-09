@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1098.400000000001,
- "balance_verified_at": "2026-12-09T13:42:29.037877+00:00",
+ "balance_verified": 1095.400000000001,
+ "balance_verified_at": "2026-12-09T13:47:10.474565+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -3614,6 +3614,54 @@
    "job_id": "F_hibisco_f1:sync",
    "actual": 1.0,
    "balance_after": 1098.400000000001
+  },
+  {
+   "id": "F_flamboyant_f1",
+   "lot": "F",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "orthogonal front 3/4 view, single royal poinciana flamboyant tree, wide flat umbrella shaped crown covered with bright r",
+   "balance_before": 1098.400000000001,
+   "created": "2026-12-09T13:45:04.211543+00:00",
+   "job_id": "F_flamboyant_f1:sync",
+   "actual": 1.0,
+   "balance_after": 1097.400000000001
+  },
+  {
+   "id": "F_mangueira_f1",
+   "lot": "F",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "orthogonal front 3/4 view, single mango tree, very dense dark green oval crown with lighter green highlights, short thic",
+   "balance_before": 1097.400000000001,
+   "created": "2026-12-09T13:45:26.250488+00:00",
+   "job_id": "F_mangueira_f1:sync",
+   "actual": 1.0,
+   "balance_after": 1096.400000000001
+  },
+  {
+   "id": "F_coqueiro_f1",
+   "lot": "F",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "orthogonal front 3/4 view, single coconut palm tree, tall slightly curved slender trunk with rings, crown of long droopi",
+   "balance_before": 1096.400000000001,
+   "created": "2026-12-09T13:46:00.179182+00:00",
+   "job_id": "F_coqueiro_f1:sync",
+   "actual": 1.0,
+   "balance_after": 1095.400000000001
   }
  ]
 }

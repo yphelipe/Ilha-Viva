@@ -61,6 +61,14 @@ const SPRITES := {
 	"toco": {"arte": "sprites/toco_f1", "ancora": "pe"},
 	"pedra_grande": {"arte": "sprites/pedra_grande_f1", "ancora": "pe"},
 	"pinheiro": {"arte": "sprites/pinheiro_a", "ancora": "pe"},          # conifera perene: sem tinta sazonal
+	"ravenala": {"arte": "sprites/ravenala_f1", "ancora": "pe"},          # MM14: flora tropical perene (ilha inspirada em Madagascar): sem tinta sazonal
+	"bananeira": {"arte": "sprites/bananeira_f1", "ancora": "pe"},
+	"baoba": {"arte": "sprites/baoba_f1", "ancora": "pe"},
+	"bambu": {"arte": "sprites/bambu_f1", "ancora": "pe"},
+	"hibisco": {"arte": "sprites/hibisco_f1", "ancora": "pe"},
+	"flamboyant": {"arte": "sprites/flamboyant_f1", "ancora": "pe"},
+	"mangueira": {"arte": "sprites/mangueira_f1", "ancora": "pe"},
+	"coqueiro": {"arte": "sprites/coqueiro_f1", "ancora": "pe"},
 	"arbusto": {"arte": "sprites/arbusto_c", "ancora": "pe"},
 	"pedra": {"arte": "sprites/pedra_c", "ancora": "pe"},
 	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
@@ -76,6 +84,14 @@ const SPRITES := {
 const SOMBRAS := {
 	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
+	"ravenala": {"rx": 13.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
+	"bananeira": {"rx": 11.0, "ry": 3.5, "a": 0.2, "dy": 1.0},
+	"baoba": {"rx": 17.0, "ry": 5.0, "a": 0.22, "dy": 1.0},
+	"bambu": {"rx": 10.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"hibisco": {"rx": 9.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"flamboyant": {"rx": 16.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
+	"mangueira": {"rx": 15.0, "ry": 5.0, "a": 0.22, "dy": 1.0},
+	"coqueiro": {"rx": 8.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"pomar": {"rx": 14.0, "ry": 4.5, "a": 0.2, "dy": 1.0},
 	"girassol": {"rx": 6.0, "ry": 2.0, "a": 0.16, "dy": 1.0},
 	"capim_alto": {"rx": 10.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
@@ -213,7 +229,7 @@ func iniciar(s: Object) -> void:
 ## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
 func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	var tipo: String = String(o.tipo)
-	if not tipo in ["arvore", "pomar", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa", "junco", "girassol", "capim_alto", "toco"]:
+	if not tipo in ["arvore", "pomar", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa", "junco", "girassol", "capim_alto", "toco", "ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro"]:
 		return
 	var h: int = absi(String(o.id).hash())
 	var h1: float = float(h & 255) / 255.0
@@ -228,6 +244,9 @@ func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	elif tipo == "arvore":
 		sp.modulate = Color(0.90 + 0.14 * h1, 0.93 + 0.10 * h2, 0.88 + 0.14 * h3)
 		sp.position.x += float(int(h2 * 7.0) - 3)
+	elif tipo in ["ravenala", "bananeira", "baoba", "bambu", "hibisco", "flamboyant", "mangueira", "coqueiro"]:
+		sp.modulate = Color(0.94 + 0.08 * h1, 0.95 + 0.07 * h2, 0.93 + 0.08 * h3)
+		sp.position.x += float(int(h2 * 3.0) - 1)
 	elif tipo == "arbusto":
 		sp.modulate = Color(0.93 + 0.10 * h1, 0.95 + 0.08 * h2, 0.92 + 0.10 * h3)
 		sp.position.x += float(int(h1 * 5.0) - 2)
