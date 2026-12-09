@@ -15,3 +15,7 @@ Base técnica mais recente: MM09-B `3caa3da` e candidata MM09-C, branch `novo-rp
 - Ampliar bots de produção e testar incentivo real da compostagem; cesta anual de culinária não substitui esse teste.
 
 Prioridades propostas por Jarbas; não representam nova autorização financeira, aceite artístico ou ordem irreversível. Meta obrigatória: Stardew Valley melhorado no jogo inteiro.
+
+
+## Adendo MM09-D
+Candidato em novo-rpg/mm09d-irrigacao (dependente MM09-C), rede localizada 3×3/5×5, reservatório e integração com solo/clima. Priorizar representação física autoral coerente com a lagoa/roça, não criar tubulação ou objeto invisível como entrega final. Preços e regras candidatos; testar em cena, CI, Android e validar com Yan. Não gastar créditos fora de teto.

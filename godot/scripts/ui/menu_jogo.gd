@@ -65,6 +65,7 @@ func _ir(id: String) -> void:
 		"diario": _diario()
 		"planejar": _planejar()
 		"composto": _compostagem()
+		"irrigacao": _irrigacao()
 		"pericias": _pericias()
 		"amigos": _amigos()
 		"opcoes": _opcoes()
@@ -255,7 +256,37 @@ func _planejar() -> void:
 		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 181), Vector2(68, 16), "Próxima", func() -> void: _mudar_planejamento(1), false)
 		proxima.disabled = planejamento_pagina + 1 >= paginas
 
+	Estilo.botao(corpo, fonte, Vector2(213, 181), Vector2(73, 18), "Irrigação", func() -> void: _ir("irrigacao"), false).name = "abrir_irrigacao"
 	Estilo.botao(corpo, fonte, Vector2(290, 181), Vector2(116, 18), "Compostagem", func() -> void: _ir("composto"), false).name = "abrir_composto"
+
+## Configuracao localizada, sem agua magica ou rega instantanea.
+func _irrigacao() -> void:
+	var r: Dictionary = sim.status_irrigacao()
+	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Irrigação da fazenda", Color(1, 0.86, 0.45))
+	if int(r.nivel) == 0:
+		Estilo.rotulo(corpo, fonte, Vector2(0, 24), "Compre a rede de gotejo no catálogo (agricultura 3).")
+	else:
+		Estilo.rotulo(corpo, fonte, Vector2(0, 20), "Reservatório: %d / %d unidades de água" % [r.agua, r.cap])
+		Estilo.rotulo(corpo, fonte, Vector2(0, 34), "Área: %d x %d | até %d regas ao amanhecer" % [r.lado, r.lado, r.limite])
+		var area: String = "Nenhum centro definido." if int(r.centro[0]) < 0 else "Centro (%d, %d) | %d canteiros na área" % [int(r.centro[0]) + 1, int(r.centro[1]) + 1, int(r.cobertura)]
+		Estilo.rotulo(corpo, fonte, Vector2(0, 48), area)
+		Estilo.rotulo(corpo, fonte, Vector2(0, 62), "Regadas hoje: %d" % int(r.regadas), Color(0.65, 0.95, 0.65))
+		Estilo.rotulo(corpo, fonte, Vector2(0, 82), "Molha somente culturas em crescimento que precisam de água.")
+		Estilo.rotulo(corpo, fonte, Vector2(0, 96), "Pausa na chuva, neve ou inverno; não usa água do regador.")
+		Estilo.rotulo(corpo, fonte, Vector2(0, 112), "Olhe para um canteiro para definir o centro da área.")
+		var marcar: Button = Estilo.botao(corpo, fonte, Vector2(0, 126), Vector2(118, 20), "Definir centro", func() -> void: _acao_irrigacao(false), false)
+		marcar.name = "marcar_irrigacao"
+		marcar.disabled = not bool(r.pode_marcar)
+		var abastecer: Button = Estilo.botao(corpo, fonte, Vector2(126, 126), Vector2(162, 20), "Abastecer (-%d energia)" % int(r.custo_energia), func() -> void: _acao_irrigacao(true), false)
+		abastecer.name = "abastecer_irrigacao"
+		abastecer.disabled = not bool(r.pode_abastecer)
+		Estilo.rotulo(corpo, fonte, Vector2(0, 151), "Para abastecer, fique diante da água da lagoa.")
+	Estilo.botao(corpo, fonte, Vector2(0, 175), Vector2(70, 20), "Voltar", func() -> void: _ir("planejar"), false).name = "voltar_planejar"
+
+func _acao_irrigacao(abastecer: bool) -> void:
+	var r: Dictionary = sim.abastecer_irrigacao() if abastecer else sim.definir_area_irrigacao()
+	_ir("irrigacao")
+	status.text = ("Reservatório abastecido." if abastecer else "Área definida para amanhã.") if r.ok else "Ação indisponível."
 
 ## Consulta em qualquer lugar; botoes ativos somente diante da porta do galinheiro.
 func _compostagem() -> void:

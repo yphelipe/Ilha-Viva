@@ -103,6 +103,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/compostagem_tests.gd 2>&1 | tee compostagem.log
           grep -qx COMPOSTAGEM_OK compostagem.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' compostagem.log; then exit 1; fi
+      - name: MM09-D irrigacao localizada, agua finita e save v8
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/irrigacao_tests.gd 2>&1 | tee irrigacao.log
+          grep -qx IRRIGACAO_OK irrigacao.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' irrigacao.log; then exit 1; fi
       - name: Partida longa (3 anos, economia, bloqueios de progressao, save no meio)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/longrun_tests.gd 2>&1 | tee longrun.log

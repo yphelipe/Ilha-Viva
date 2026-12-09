@@ -3,6 +3,7 @@ extends RefCounted
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
+const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
@@ -21,6 +22,7 @@ var soil: Dictionary = {}                 # Vector2i -> {"lavrado":bool,"molhado
 var remessa: Dictionary = {}              # item -> quantidade (vendida ao dormir)
 var despensa: Dictionary = {}             # estoque da casa, separado da mochila e da remessa
 var composto: Dictionary = Compostagem.novo()
+var irrigacao: Dictionary = Irrigacao.novo()
 var ovos_prontos: int = 0
 var galinhas: int = 2
 var loc: String = "fazenda"               # fazenda | casa
@@ -812,6 +814,37 @@ func cotacao_receita(id: String) -> Dictionary:
 	return {}
 
 ## Manejo da composteira junto ao galinheiro: consulta remota, acao somente no local.
+func status_irrigacao() -> Dictionary:
+	var nivel_ir: int = prog.nivel_mel("irrigacao")
+	var deg: Dictionary = Irrigacao.degrau(nivel_ir)
+	var r: Dictionary = irrigacao.duplicate(true)
+	r["nivel"] = nivel_ir
+	r["cap"] = int(deg.cap)
+	r["limite"] = int(deg.limite)
+	r["lado"] = 2 * int(deg.raio) + 1 if nivel_ir > 0 else 0
+	r["cobertura"] = Irrigacao.cobertura(lay, Irrigacao.centro(irrigacao), nivel_ir).size()
+	r["pode_marcar"] = nivel_ir > 0 and loc == "fazenda" and lay.terreno(alvo()) == "f" and lay.objeto_em(alvo()) == "" and not lay.bloqueada(alvo())
+	r["pode_abastecer"] = nivel_ir > 0 and loc == "fazenda" and lay.terreno(alvo()) == "w" and int(irrigacao.agua) < int(deg.cap) and energy >= Irrigacao.CUSTO_ENERGIA
+	r["custo_energia"] = Irrigacao.CUSTO_ENERGIA
+	return r
+
+func definir_area_irrigacao() -> Dictionary:
+	if not status_irrigacao().pode_marcar:
+		return {"ok": false, "motivo": "alvo_invalido"}
+	var c: Vector2i = alvo()
+	irrigacao.centro = [c.x, c.y]
+	# Apenas configura para a manha seguinte; nao rega instantaneamente.
+	return {"ok": true}
+
+func abastecer_irrigacao() -> Dictionary:
+	var r: Dictionary = status_irrigacao()
+	if not r.pode_abastecer:
+		return {"ok": false, "motivo": "indisponivel"}
+	var qtd: int = int(r.cap) - int(irrigacao.agua)
+	irrigacao.agua = int(r.cap)
+	energy -= Irrigacao.CUSTO_ENERGIA
+	return {"ok": true, "qtd": qtd}
+
 func perto_composto() -> bool:
 	return loc == "fazenda" and String(lay.gatilho(alvo()).get("tipo", "")) == "galinheiro"
 
@@ -929,6 +962,7 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 		"vigor": return "energia máxima %d" % int(deg.max)
 		"lagoa": return "até %d lançamentos por dia" % int(deg.limite)
 		"roca": return "+10 canteiros a leste da trilha"
+		"irrigacao": return "até %d regas por dia" % int(deg.limite)
 		"cozinha": return "pratos +%d%% de energia%s" % [int(deg.prato), ", fabricação rende +%d" % int(deg.extra) if int(deg.extra) > 0 else ""]
 	return ""
 
@@ -1047,6 +1081,7 @@ func dormir(tarde: bool) -> void:
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
+	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	if not feira_do_dia().is_empty():
 		_ev("feira")
 	if not entregas.is_empty():
@@ -1069,7 +1104,7 @@ func para_dict() -> Dictionary:
 		manejo.append(ManejoSolo.linha(c, s))
 	return {"versao": Defs.SAVE_VERSION, "dia": day, "minuto": minute, "ouro": gold, "energia": energy, "agua": water, "ferramenta": tool_idx,
 			"inv": inv.duplicate(), "remessa": remessa.duplicate(), "despensa": despensa.duplicate(), "ovos": ovos_prontos, "galinhas": galinhas, "loc": loc,
-			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(),
+			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(), "irrigacao": irrigacao.duplicate(true),
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
 			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
@@ -1081,7 +1116,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, Defs.SAVE_VERSION]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, Defs.SAVE_VERSION]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
@@ -1205,6 +1240,10 @@ static func validar(d: Variant) -> String:
 		var erro_composto: String = Compostagem.validar(d.get("compostagem", null))
 		if erro_composto != "":
 			return erro_composto
+	if int(d.versao) >= 8:
+		var erro_ir: String = Irrigacao.validar(d.get("irrigacao", null), _nivel_no_save(d, "irrigacao"), _nivel_no_save(d, "roca"))
+		if erro_ir != "":
+			return erro_ir
 	return ""
 
 ## Carrega de um dicionário já validado. Devolve "" ou o motivo; em caso de erro o estado atual não é alterado.
@@ -1269,6 +1308,7 @@ func de_dict(d: Variant) -> String:
 	if int(d.versao) >= 6:
 		ManejoSolo.carregar(soil, d.manejo_solo)
 	composto = Compostagem.carregar(d.compostagem) if int(d.versao) >= 7 else Compostagem.novo()
+	irrigacao = Irrigacao.carregar(d.irrigacao) if int(d.versao) >= 8 else Irrigacao.novo()
 	return ""
 
 const SAVE_PATH: String = "user://save_slot1.json"

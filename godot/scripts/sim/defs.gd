@@ -1,7 +1,7 @@
 extends RefCounted
 ## Constantes e definições do jogo (dados puros). Tile de 16 px (hipótese de piloto do contrato), mapa pequeno da fazenda.
 const TILE: int = 16
-const SAVE_VERSION: int = 7
+const SAVE_VERSION: int = 8
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)
@@ -154,6 +154,11 @@ const MELHORIAS := {
 		{"limite": 8, "nome": "Viveiro pequeno", "preco": 1500, "pericia": "pesca", "nivel": 3},
 		{"limite": 10, "nome": "Viveiro com tanque", "preco": 4000, "pericia": "pesca", "nivel": 6},
 		{"limite": 12, "nome": "Piscicultura", "preco": 18000, "pericia": "pesca", "nivel": 9}]},
+	# irrigacao: reservatorio abastecido pelo jogador, area localizada, limite diario.
+	"irrigacao": {"nome": "Irrigação", "niveis": [
+		{"cap": 0, "raio": 0, "limite": 0, "nome": "Rega manual"},
+		{"cap": 24, "raio": 1, "limite": 8, "nome": "Rede de gotejo", "preco": 1800, "pericia": "agricultura", "nivel": 3},
+		{"cap": 60, "raio": 2, "limite": 20, "nome": "Rede ampliada", "preco": 5500, "pericia": "agricultura", "nivel": 6}]},
 	# prato = % extra de energia dos pratos; extra = unidades a mais ao fabricar insumos na bancada.
 	"cozinha": {"nome": "Cozinha", "niveis": [
 		{"prato": 0, "extra": 0, "nome": "Fogão simples"},

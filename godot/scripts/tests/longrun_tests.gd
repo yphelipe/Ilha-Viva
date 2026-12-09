@@ -93,7 +93,7 @@ class Bot:
 		# investimentos (o que um jogador razoavel faria): melhorias de ferramenta, galinhas, ampliacao do galinheiro
 		for item in s.catalogo():
 			var id: String = String(item.id)
-			if id == "semente_nabo" or id == "semente_tomate" or id == "racao":
+			if id == "semente_nabo" or id == "semente_tomate" or id == "racao" or (id == "mel_irrigacao" and not cultiva):
 				continue
 			if s.gold >= int(item.preco) + 300:
 				var r: Dictionary = s.comprar(id)
@@ -106,6 +106,17 @@ class Bot:
 		for i in range(6):
 			if not fazer():
 				break
+		# Rede localizada: configura uma vez, abastece quando a reserva cai.
+		if cultiva and s.prog.nivel_mel("irrigacao") > 0 and est != 3 and not plots.is_empty():
+			var ri: Dictionary = s.status_irrigacao()
+			if int(ri.centro[0]) < 0:
+				var meio: Array = plots[plots.size() / 2]
+				ir(meio[0], meio[1], "regador")
+				s.definir_area_irrigacao()
+			if int(ri.agua) <= int(ri.limite) and s.energy >= int(ri.custo_energia):
+				ir(agua[0], agua[1], "regador")
+				if s.abastecer_irrigacao().ok:
+					gasto += 5.0
 		# lavoura
 		s.semente_sel = "tomate" if (est == 1 or est == 2) else "nabo"
 		if cultiva and est != 3:
