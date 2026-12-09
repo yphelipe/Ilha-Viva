@@ -30,3 +30,7 @@ Ler `Obsidian/00_RETOMADA_PROJETO.md`, `Obsidian/MM17_AUDITORIA_PARIDADE_STARDEW
 
 ## Progressão de melhorias (Yan, 09/12/2026)
 Ler `Obsidian/MM17_PROGRESSAO_MELHORIAS.md` em toda tarefa de ferramentas, obras, máquinas, economia ou desenvolvimento da propriedade. Preservar Defs.MELHORIAS e ObrasProp; evoluir níveis com benefício perceptível, custos, materiais, prazo, serviço, feedback e arte/colisão quando pertinente. Não limitar melhorias a atributos; não duplicar sistemas nem cobrar novamente por progresso salvo. Integrar o adendo à MM17 sem abandonar as outras frentes ou aumentar o orçamento.
+
+
+## Arquitetura espacial obrigatória (Yan, 09/12/2026)
+Ler `Obsidian/DIRETRIZ_PERMANENTE_ARQUITETURA_ESPACIAL.md` em toda tarefa de mapa, construção, interior, mobiliário ou reforma. Projetar região, lote, função, vizinhança e planta antes de PixelLab. Cada construção terá ambientes e circulação próprios; exigir ficha, planta e evidência em cena. Executar check_plantas_funcionais e gates exteriores, preservar legado como pendência, nunca atualizar snapshot para esconder deficiência. Não replicar caixas genéricas, não aprovar por CI. Integração cumulativa com MM17_PROGRESSAO_MELHORIAS.md; demais frentes seguem.
