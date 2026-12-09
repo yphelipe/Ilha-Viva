@@ -1,5 +1,7 @@
 # MM15 | Handoff de produção PixelLab da residência do Teo
 
+> **Registro histórico, não é tarefa vigente.** Em 09/12/2026 Yan escolheu áreas internas separadas para construções fechadas. A engenharia aqui descrita é preservada, mas não deve ser multiplicada como padrão. Seguir [MM15_DECISAO_INTERIORES_SEPARADOS.md](MM15_DECISAO_INTERIORES_SEPARADOS.md) para as próximas alterações.
+
 Base técnica integrada: 8ab018c. Ler MM15_CONTINUIDADE_ESPACIAL.md e data/pilotos/teo_continuo.json. A fachada atual casa_teo_v2 e o interior_teo_f1 foram inspecionados. O interior legado (176×144) tem móveis fundidos ao piso; não reutilizar como textura única ou redimensionar. A fachada é candidata, não aprovada. Preservar ambas as origens.
 
 ## Geometria da família (não arte)

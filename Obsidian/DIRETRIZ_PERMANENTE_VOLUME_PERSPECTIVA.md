@@ -1,5 +1,8 @@
 # Diretriz permanente | Volume, perspectiva e leitura espacial
 
+## Decisão vigente | Interiores separados (Yan, 09/12/2026)
+Interiores de residências, lojas, oficinas e construções fechadas em áreas separadas, com transição breve e suave pela porta, conforme decisão do Yan de 09/12/2026. O exterior permanece contínuo. A engenharia de continuidade fica preservada para estruturas abertas ou exceções futuras explicitamente autorizadas. A nova direção revoga a obrigatoriedade anterior de manter o exterior visível dentro de casas. Priorizar plantas próprias, riqueza visual, circulação, mobiliário em escala nativa, reformas e decoração. Sem reduzir interior para caber no envelope projetado da fachada; manter coerência arquitetônica e de portas. Não apagar a MM15 nem voltar a APK/save antigo. Ver `Obsidian/MM15_DECISAO_INTERIORES_SEPARADOS.md` para a migração v10 e critérios de aceite. Não gerar novos ativos de interiores contínuos nem replicar o piloto 7×7 em outras casas. Esta decisão prevalece sobre notas históricas e prompts anteriores da MM15.
+
 **Decisão de Yan, 09/12/2026.** O jogo inteiro deve parecer um mundo habitável visto em perspectiva top-down frontal 3/4 ortogonal, não uma coleção de figuras deitadas sobre um tapete. A referência continua sendo Stardew Valley melhorado, com arte final original PixelLab, sem copiar seus sprites. A exigência vale para toda cena, não apenas personagem ou construção nova. "Aerodinâmica", no contexto deste adendo, é interpretada como geometria, volumetria, perspectiva e coerência espacial, não como simulação de fluidos nem mudança de câmera.
 
 ## 1. Modelo espacial comum
@@ -9,7 +12,7 @@
 
 ## 2. Arquitetura, mobiliário e interiores
 - Construções com base assentada, fachada vertical legível, parede e telhado com profundidade, beirais, portas e janelas orientadas de modo compatível. Variar planta, silhueta, materiais, anexos, pé-direito, quintal e interiores por função e morador; recolorir a mesma forma não é identidade.
-- Portas, degraus e soleiras ligam o piso externo ao interno em coordenadas coerentes. Paredes, móveis, teto/recorte de cobertura, corredores e pontos de ação precisam expressar um espaço que se possa habitar. Interiores devem respeitar a direção já definida de continuidade espacial, sem introduzir uma transição de tela como solução automática.
+- Portas, degraus e soleiras conectam o piso externo ao destino interno de forma coerente, ainda que sejam áreas separadas. Paredes, móveis, corredores e pontos de ação precisam expressar um espaço habitável. Casas, lojas e oficinas usam transição breve pela porta e enquadramento próprio, sem imposição de caber na projeção 1:1 da fachada. A continuidade de tela não é requisito para construções fechadas; preservar como possibilidade técnica para estruturas abertas, mediante decisão explícita do Yan.
 - Separar pegada física de altura projetada: oclusão sob copa/beiral não equivale automaticamente a colisão de todo pixel opaco. Definir por família as partes sólidas reais, área acessível, ponto de contato e camada de sobreposição; reconciliar a régua/testes existentes com a geometria comprovada antes de mudar colisões, jamais abrir atravessamento de parede ou liberar por conveniência.
 - Não usar telhado zenital colado ao piso, fachada ausente, mobiliário deitado, portas desenhadas sem acesso, sombras desconectadas ou planta genérica como entrega definitiva.
 

@@ -1,5 +1,7 @@
 # MM15-I | Continuidade espacial: contrato de portais e auditoria MM14
 
+> **Registro histórico, não é tarefa vigente.** Em 09/12/2026 Yan escolheu áreas internas separadas para construções fechadas. A engenharia aqui descrita é preservada, mas não deve ser multiplicada como padrão. Seguir [MM15_DECISAO_INTERIORES_SEPARADOS.md](MM15_DECISAO_INTERIORES_SEPARADOS.md) para as próximas alterações.
+
 Base 3dcd7b7, CI Claude 48326785637 success (testes e APK); sem S23 e sem aceite artístico. Inspeção das três pranchas antes/depois, povoado, sequência de Bento e sequência do zebu em Obsidian/evidencias/mm14. Avanço de diversidade e leitura real, mas não sustenta superioridade gráfica sobre Stardew. Discos de terra assados, ravenala com copa radial, baobá de tronco fino (representações botânicas insuficientes), pouca estratificação de vegetação, bordas rígidas, piso de praça repetitivo, caminhos largos, oficina frontal com pouco volume, interiores sobre fundo escuro. Sequências demonstram posições diferentes de Bento e zebus, não inspeção de todos os quadros em vídeo. Manter tudo candidato. Não multiplicar famílias problemáticas.
 
 ## Diagnóstico dimensional (tiles nativos de 16 px)
