@@ -11,7 +11,7 @@ const TIERS := [[0, "desconhecido"], [100, "conhecido"], [300, "amigo"], [600, "
 const DADOS := {
 	"teo": {
 		"nome": "Teo", "descricao": "Vizinho tímido que vive da pesca; fala pouco e observa tudo.",
-		"entrada": [59, 13], "aniversario": [1, 12],
+		"entrada": [57, 13], "aniversario": [1, 12],
 		"gosta": ["truta", "carpa", "ensopado"], "adora": ["truta"], "nao_gosta": ["nabo"],
 		"rotina": {
 			"util": [{"de": 360, "cell": null}, {"de": 420, "cell": [30, 17]}, {"de": 660, "cell": [20, 19]}, {"de": 780, "cell": [38, 20]}, {"de": 1080, "cell": null}],

@@ -168,7 +168,7 @@ func _init() -> void:
 	var origem := Vector2i(7, 9)
 	var cam_teo: Array = m._bfs(origem, porta_teo)
 	check(not cam_teo.is_empty(), "caminho a pe da fazenda ate a porta da casa do Teo existe (%d celulas)" % cam_teo.size())
-	var balcao := Vector2i(int(merc.x) + 3, int(merc.y) + 1)
+	var balcao := Vector2i(int(merc.x) + 5, int(merc.y) + 1)       # MM12-1: porta desenhada da mercearia em dx 5..6
 	check(not m._bfs(origem, balcao).is_empty(), "caminho a pe da fazenda ate o balcao da mercearia existe")
 	var passa_estrada: bool = false
 	for c in cam_teo:
@@ -180,6 +180,7 @@ func _init() -> void:
 	# colisao do povoado: casas bloqueiam, soleiras/estrada/praca livres, nada sobre a agua
 	for dx in range(0, 8):
 		check(v.bloqueada(Vector2i(int(merc.x) + dx, int(merc.y))), "mercearia bloqueia a base (%d)" % dx)
+	for dx in range(0, 6):
 		check(v.bloqueada(Vector2i(int(casa_teo.x) + dx, int(casa_teo.y))), "casa do Teo bloqueia a base (%d)" % dx)
 	check(not v.bloqueada(balcao) and VL.gatilho(balcao).get("tipo", "") == "catalogo", "balcao da mercearia: celula livre com gatilho de catalogo")
 	check(not v.bloqueada(porta_teo) and not v.bloqueada(Vector2i(porta_teo.x - 1, porta_teo.y)), "entrada do Teo e celula de retorno da feira livres")

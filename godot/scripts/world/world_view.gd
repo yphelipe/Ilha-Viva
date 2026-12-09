@@ -38,7 +38,8 @@ const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
-	"casa_povo": {"arte": "sprites/casa_d", "ancora": "canto"},   # MM11-6: construcoes do povoado reaproveitam a casa_d (arte original aprovada), variadas por espelho e tom (objeto: flip/tom); sem interior
+	"mercearia": {"arte": "sprites/mercearia_f1", "ancora": "canto"},   # MM12-1: arte propria (candidata): toldo, vitrine, letreiro, porta com vidro
+	"casa_teo": {"arte": "sprites/casa_teo_f1", "ancora": "canto"},     # MM12-1: arte propria (candidata): chale de reboco com telhas, janela com venezianas
 	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/caixa_a", "ancora": "canto"},
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
@@ -65,7 +66,8 @@ const SOMBRAS := {
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixote": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"barril": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
-	"casa_povo": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"mercearia": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"casa_teo": {"rx": 40.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},

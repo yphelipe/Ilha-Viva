@@ -8545,6 +8545,42 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "small brown paper seed packet tied with string with a big white and purple turnip printed on the front, inventory item i | MM11 lote E: 22x31 acima da area util 28x28 do slot; folhas do nabo para fora do pacote."
+  },
+  "candidatos/povoado/mercearia_f2": {
+   "file": "art_candidatos/povoado/mercearia_f2.png",
+   "w": 122,
+   "h": 100,
+   "sha256": "5ce3d1e1aef6444ba4e912c0a7f70bba785d18adbe1738eefcc335881d7987ff",
+   "pixellab_job": "F_mercearia_f2:sync",
+   "ledger_id": "F_mercearia_f2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small rustic village general store like a log farmhouse, long wall facing the viewer straight on in orthographic front e"
+  },
+  "sprites/mercearia_f1": {
+   "file": "godot/art/sprites/mercearia_f1.png",
+   "w": 122,
+   "h": 94,
+   "sha256": "c5f71b3d0d606d353d7c2a5567458d0fc85e85c50032f0ae877efc5a3101df4e",
+   "pixellab_job": "F_mercearia_f1:sync",
+   "ledger_id": "F_mercearia_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small rustic village general store like a log farmhouse, long wall facing the viewer straight on in orthographic front e | MM12-1 integrado em cena como candidato (nao aprovado)"
+  },
+  "sprites/casa_teo_f1": {
+   "file": "godot/art/sprites/casa_teo_f1.png",
+   "w": 88,
+   "h": 76,
+   "sha256": "6a98abd8bc6bd25a5d3b9d9503cac03698502899827b2850b72e1daf36db15fb",
+   "pixellab_job": "F_casa_teo_f1:sync",
+   "ledger_id": "F_casa_teo_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small cozy village cottage like a log farmhouse, long wall facing the viewer straight on in orthographic front elevation | MM12-1 integrado em cena como candidato (nao aprovado)"
   }
  }
 }

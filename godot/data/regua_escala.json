@@ -161,6 +161,36 @@
    ],
    "nota_mm08b": "MM08-B (adendo Jarbas): o galinheiro agora segue a linguagem da casa_d (fachada longitudinal). Faixa relativa a casa_d (util 106x87): largura 0,68-0,95x, altura 0,75-1,15x. G8 = 90x69 (0,85x e 0,79x). O coop de referencia local (96x109 px nativos, empena frontal; so leitura) tem proporcao mais alta que uma fachada longitudinal; por isso a altura nao e forcada a 109. A regua NAO certifica perspectiva: ver a comparacao lado a lado e Obsidian/AUDITORIA_ARQUITETURA_MM08.md."
   },
+  "loja": {
+   "h": [
+    86,
+    108
+   ],
+   "w": [
+    108,
+    136
+   ],
+   "porta_h": [
+    26,
+    34
+   ],
+   "nota_mm12": "MM12-1: mercearia do povoado (122x94 = 1,15x a largura e 1,08x a altura da casa_d 106x87); comercio pode exceder levemente a casa da protagonista. Candidata, nao aprovada."
+  },
+  "chale": {
+   "h": [
+    64,
+    84
+   ],
+   "w": [
+    76,
+    100
+   ],
+   "porta_h": [
+    24,
+    32
+   ],
+   "nota_mm12": "MM12-1: casa de morador (Teo) menor que a casa da protagonista (88x76 = 0,83x e 0,87x da casa_d). Candidata, nao aprovada."
+  },
   "casa": {
    "h": [
     80,
@@ -283,6 +313,8 @@
   "sprites/reservatorio_vazio": "reservatorio",
   "sprites/placa_a": "placa",
   "sprites/casa_d": "casa",
+  "sprites/mercearia_f1": "loja",
+  "sprites/casa_teo_f1": "chale",
   "sprites/interior_casa_d": "interior_casa",
   "sprites/cultura_nabo_0": "cultura_estagio0",
   "sprites/cultura_nabo_1": "cultura_estagio1",

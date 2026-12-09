@@ -189,19 +189,18 @@ def _via(x0, x1, y0, y1):
             rows[yy][xx] = "p"
 _via(40, 51, 20, 21)            # estrada (continua a que saia da fazenda)
 _via(53, 61, 18, 22)            # praca (9x5, com mobiliario: caixotes, barris e quadro de avisos)
-_via(47, 48, 17, 19)            # trilha ate a mercearia
-_via(57, 61, 13, 13)            # quintal da casa do Teo
-_via(59, 60, 14, 17)            # trilha ate a praca
+_via(49, 50, 17, 19)            # trilha ate a porta da mercearia (porta desenhada em dx 5..6)
+_via(56, 59, 13, 13)            # quintal da casa do Teo
+_via(57, 58, 14, 17)            # trilha da porta do Teo ate a praca
 rv = random.Random(7712)
-def _casa_povo(i, x0, y0, flip, tom, gat=None):
-    bl_ = [[dx, dy] for dx in range(0, 8) for dy in range(-5, 1)]
-    obj(i, "casa_povo", x0, y0, bl_, gat or [])
-    objects[-1]["flip"] = flip
-    objects[-1]["tom"] = tom
-_casa_povo("mercearia", 44, 16, False, [1.06, 0.98, 0.90], [{"dx": 3, "dy": 1, "tipo": "catalogo"}, {"dx": 4, "dy": 1, "tipo": "catalogo"}])    # balcao do catalogo (compra, entrega na manha seguinte)
-_casa_povo("casa_teo", 56, 12, True, [0.90, 0.96, 1.06])                                                                                           # casa do Teo: ele sai pela porta (entrada = celula 59,13)
+def _casa_povo(i, tipo, x0, y0, cols, linhas, gat=None):
+    """MM12-1: construcoes do povoado com arte PROPRIA (mercearia 122x94 = 8x6 celulas, casa do Teo 88x76 = 6x5). Pegada = todas as celulas da caixa da arte."""
+    bl_ = [[dx, dy] for dx in range(0, cols) for dy in range(-(linhas - 1), 1)]
+    obj(i, tipo, x0, y0, bl_, gat or [])
+_casa_povo("mercearia", "mercearia", 44, 16, 8, 6, [{"dx": 5, "dy": 1, "tipo": "catalogo"}, {"dx": 6, "dy": 1, "tipo": "catalogo"}])    # porta/balcao da mercearia (arte propria, porta desenhada em dx 5..6)
+_casa_povo("casa_teo", "casa_teo", 56, 12, 6, 5)                                                                                       # casa do Teo: porta em dx=1 (entrada = celula 57,13)
 obj("placa_povoado", "placa", 41, 19, [[0, 0]])
-obj("placa_mercearia", "placa", 46, 17, [[0, 0]])                # indica a mercearia ao lado da porta
+obj("placa_mercearia", "placa", 52, 17, [[0, 0]])                # indica a mercearia ao lado da trilha da porta (nao tapa a vitrine)
 # mobiliario da praca (arte original ja existente: caixa_a e o barril do reservatorio; sem arte nova)
 obj("vcaixote1", "caixote", 54, 18, [[0, 0], [1, 0]])
 obj("vbarril1", "barril", 57, 18, [[0, 0], [1, 0]])
@@ -218,7 +217,7 @@ vt = 0
 def _arv_v(x, y):
     global vt
     perto_via = any(rows[y + dy][x + dx] == "p" for dx in range(-2, 3) for dy in range(-2, 3) if 0 <= y + dy < H and 0 <= x + dx < W)
-    perto_obj = any(o["tipo"] in ("caixote", "barril", "placa", "casa_povo") and abs(o["x"] - x) <= 3 and abs(o["y"] - y) <= 2 for o in objects)
+    perto_obj = any(o["tipo"] in ("caixote", "barril", "placa", "mercearia", "casa_teo") and abs(o["x"] - x) <= 3 and abs(o["y"] - y) <= 2 for o in objects)
     if _livre_v(x, y) and not perto_via and not perto_obj and not any(o["tipo"] in ("arvore", "pinheiro") and abs(o["x"] - x) + abs(o["y"] - y) < 3 for o in objects):
         obj(f"varv{vt}", "pinheiro" if rv.random() < 0.34 else "arvore", x, y, [[0, 0]]); vt += 1
 for yy in range(H):
