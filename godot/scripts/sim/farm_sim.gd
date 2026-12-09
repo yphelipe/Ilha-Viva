@@ -688,6 +688,11 @@ func contexto() -> Dictionary:
 		if lay.sala_balcao(c, loc):
 			var aberta: bool = lay.sala_aberta(loc, minute)
 			return {"tipo": "catalogo", "rotulo": "Catálogo" if aberta else "Mercearia fechada", "ok": aberta}
+		var gs: String = lay.sala_gatilho(c, loc)
+		if gs == "estufa":
+			return _ctx_estufa()
+		if gs == "silo":
+			return _ctx_silo()
 		var leit: String = lay.sala_leitura(c, loc)
 		if leit != "":
 			return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": leit}
@@ -739,14 +744,9 @@ func contexto() -> Dictionary:
 			return {"tipo": "ben_recolher", "rotulo": "Recolher do beneficiamento (%d)" % pr, "ok": true}
 		return {"tipo": "beneficio", "rotulo": "Casa de Beneficiamento (%d/%d em curso)" % [beneficio.size(), ObrasProp.capacidade_beneficio()], "ok": true}
 	if g.get("tipo", "") == "estufa":
-		var pe_: int = ObrasProp.est_prontos(self)
-		if pe_ > 0:
-			return {"tipo": "estufa_colher", "rotulo": "Colher da estufa (%d)" % pe_, "ok": true}
-		return {"tipo": "estufa", "rotulo": "Estufa de mudas (%d/%d vasos)" % [estufa.size(), ObrasProp.est_cap()], "ok": true}
+		return _ctx_estufa()
 	if g.get("tipo", "") == "silo":
-		if ObrasProp.silo_motivo(self) == "":
-			return {"tipo": "silo", "rotulo": "Abastecer silo (%d/%d)" % [silo, ObrasProp.silo_cap()], "ok": true}
-		return {"tipo": "silo_info", "rotulo": "Silo: %d/%d de ração" % [silo, ObrasProp.silo_cap()], "ok": false}
+		return _ctx_silo()
 	if g.get("tipo", "") == "catalogo":
 		return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
 	if g.get("tipo", "") == "ler":
@@ -814,6 +814,17 @@ func contexto() -> Dictionary:
 	return {"tipo": "nada", "rotulo": "", "ok": false}
 
 ## Obra da propriedade no gatilho (ruina ou placa de lote): dialogo de encomenda (ok) ou informacao do andamento.
+func _ctx_estufa() -> Dictionary:
+	var pe_: int = ObrasProp.est_prontos(self)
+	if pe_ > 0:
+		return {"tipo": "estufa_colher", "rotulo": "Colher da estufa (%d)" % pe_, "ok": true}
+	return {"tipo": "estufa", "rotulo": "Estufa de mudas (%d/%d vasos)" % [estufa.size(), ObrasProp.est_cap()], "ok": true}
+
+func _ctx_silo() -> Dictionary:
+	if ObrasProp.silo_motivo(self) == "":
+		return {"tipo": "silo", "rotulo": "Abastecer silo (%d/%d)" % [silo, ObrasProp.silo_cap()], "ok": true}
+	return {"tipo": "silo_info", "rotulo": "Silo: %d/%d de ração" % [silo, ObrasProp.silo_cap()], "ok": false}
+
 func _ctx_obra(pid: String, lote: String) -> Dictionary:
 	if pid == "" and lote != "":
 		var ocupa: String = ObrasProp.lote_ocupado_por(obras, lote)

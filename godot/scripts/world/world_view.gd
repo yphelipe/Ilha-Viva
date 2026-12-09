@@ -581,6 +581,39 @@ func _sincroniza_cultivos() -> void:
 			cultivos_nodes[c].queue_free()
 			cultivos_nodes.erase(c)
 
+## Interior da estufa: cada vaso plantado (sim.estufa) aparece como a cultura no ponto de plantio da planta, no estagio real de crescimento.
+var _estufa_nos: Array = []
+func _atualiza_estufa_sala() -> void:
+	var visivel: bool = sim.loc == "estufa"
+	var pontos: Array = sim.lay.sala_dados("estufa").get("vasos", [])
+	if _estufa_nos.is_empty() and visivel:
+		for i in range(pontos.size()):
+			var no: Node2D = Node2D.new()
+			no.y_sort_enabled = false
+			var sp: Sprite2D = Sprite2D.new()
+			sp.centered = false
+			no.add_child(sp)
+			mundo.add_child(no)
+			_estufa_nos.append(no)
+	for i in range(_estufa_nos.size()):
+		var no: Node2D = _estufa_nos[i]
+		var plantado: bool = visivel and i < sim.estufa.size() and i < pontos.size()
+		no.visible = plantado
+		if not plantado:
+			continue
+		var e: Dictionary = sim.estufa[i]
+		var cu: String = String(e.c)
+		var dias: int = int(Defs.CROPS[cu].dias)
+		var idade: int = clampi(dias - (int(e.pronto) - sim.day), 0, dias)
+		var tx: Texture2D = Art.tex("sprites/cultura_%s_%d" % [cu, int(Defs.CROPS[cu].arte[Defs.estagio_visual(idade, dias)])])
+		if tx == null:
+			no.visible = false
+			continue
+		no.get_child(0).texture = tx
+		var c: Array = pontos[i]
+		no.position = Vector2(int(c[0]) * T, (int(c[1]) + 1) * T)
+		no.get_child(0).position = Vector2(T * 0.5 - tx.get_width() * 0.5, 2 - tx.get_height()).round()
+
 var _n_quadros: Dictionary = {}
 ## Numero de quadros existentes de uma animacao (a API pode devolver 8 ou 9): conta os arquivos presentes, uma vez.
 func _quadros(estado: String, d: String) -> int:
@@ -765,6 +798,7 @@ func atualizar(dt: float) -> void:
 	_atualiza_reservatorio()
 	_atualiza_condicionais()
 	_atualiza_previa()
+	_atualiza_estufa_sala()
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = pos_visual(sim.pos).round()

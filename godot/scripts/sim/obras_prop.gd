@@ -271,8 +271,7 @@ static func silo_cap() -> int:
 static func silo_motivo(s: Object) -> String:
 	if not pronta(s.obras, "celeiro"):
 		return "sem_celeiro"
-	var g: Dictionary = s.lay.gatilho(s.alvo())
-	if s.loc != "fazenda" or String(g.get("tipo", "")) != "silo":
+	if tipo_alvo(s) != "silo":
 		return "longe_do_silo"
 	if int(s.inv.get("racao", 0)) <= 0:
 		return "sem_racao"
@@ -301,6 +300,12 @@ static func silo_amanhecer(s: Object) -> int:
 	return n
 
 
+## Tipo funcional da celula visada: no exterior vem dos gatilhos do layout, nas salas (estufa/celeiro) dos gatilhos da propria planta.
+static func tipo_alvo(s: Object) -> String:
+	if s.loc == "fazenda":
+		return String(s.lay.gatilho(s.alvo()).get("tipo", ""))
+	return s.lay.sala_gatilho(s.alvo(), s.loc)
+
 # ---------------------------------------------------------------- Estufa de mudas (lote): vasos independentes de estacao, sem regar
 static func est_cap() -> int:
 	return int(dados().get("estufa", {}).get("capacidade", 0))
@@ -310,8 +315,7 @@ static func est_motivo(s: Object, cultura: String) -> String:
 		return "estufa_fechada"
 	if not Defs.CROPS.has(cultura):
 		return "cultura_desconhecida"
-	var g: Dictionary = s.lay.gatilho(s.alvo())
-	if s.loc != "fazenda" or String(g.get("tipo", "")) != "estufa":
+	if tipo_alvo(s) != "estufa":
 		return "longe_da_estufa"
 	if s.estufa.size() >= est_cap():
 		return "estufa_cheia"
@@ -338,8 +342,7 @@ static func est_prontos(s: Object) -> int:
 	return n
 
 static func est_colher(s: Object) -> Dictionary:
-	var g: Dictionary = s.lay.gatilho(s.alvo())
-	if s.loc != "fazenda" or String(g.get("tipo", "")) != "estufa":
+	if tipo_alvo(s) != "estufa":
 		return {"ok": false, "motivo": "longe_da_estufa"}
 	var resto: Array = []
 	var total: Dictionary = {}

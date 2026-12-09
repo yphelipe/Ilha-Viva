@@ -1288,5 +1288,351 @@
       ]
     }
   },
-  "contratos": {}
+  "contratos": {
+    "mercearia": {
+      "funcao": "Comercio da Lucia: exposicao e balcao publicos, corredor de trabalho atras do balcao e estoque; atendimento diurno (abre 08h, fecha 20h).",
+      "implantacao": "Fachada para a praca do povoado (porta em 50,18); cliente entra pelo tapete, fica na linha 8 de frente para o balcao; a lojista circula nas linhas 4-5 atras do balcao, com acesso lateral pelas colunas 1 e 14.",
+      "relacao_fachada": "Toldo e vitrine da fachada correspondem a area de exposicao; a porta unica da fachada leva ao tapete da sala. A residencia da Lucia (andar superior) continua fora de cena: nenhuma porta interna decorativa foi criada.",
+      "expansao": "Estoque ampliavel pelas colunas 8-13 da linha 4; futura porta de servico/residencia a leste so entra com planta e arte novas.",
+      "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/mercearia.png",
+      "zonas": [
+        {
+          "id": "entrada",
+          "uso": "circulacao publica pelo tapete",
+          "acessos": [
+            [
+              8,
+              10
+            ]
+          ]
+        },
+        {
+          "id": "cliente",
+          "uso": "atendimento: cliente de frente para o balcao",
+          "acessos": [
+            [
+              4,
+              8
+            ],
+            [
+              10,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "posto_lucia",
+          "uso": "posto de trabalho da lojista atras do balcao",
+          "acessos": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "estoque",
+          "uso": "corredor de estoque (sacos e prateleiras)",
+          "acessos": [
+            [
+              11,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "acesso_servico",
+          "uso": "passagem lateral ao corredor de trabalho",
+          "acessos": [
+            [
+              1,
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    "casa": {
+      "funcao": "Moradia inicial simples da fazendeira: repouso, cozinha, refeicao e armazenamento num ambiente integrado.",
+      "implantacao": "Frente para o caminho curto da roca; soleira unica (colunas 7-9); quintal e girassois no oitao; area reservada a reforma na lateral.",
+      "relacao_fachada": "Uma porta, janelas laterais e chamine correspondem ao fogao e a cama; sem porta interna decorativa.",
+      "expansao": "Reforma da casa (H1-C3) amplia o interior por revisao de planta com migracao de save; esta ficha descreve a revisao 0.",
+      "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/casa.png",
+      "zonas": [
+        {
+          "id": "entrada",
+          "uso": "circulacao da soleira",
+          "acessos": [
+            [
+              8,
+              10
+            ]
+          ]
+        },
+        {
+          "id": "repouso",
+          "uso": "dormir (pe da cama)",
+          "acessos": [
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "cozinha",
+          "uso": "fogao e preparo",
+          "acessos": [
+            [
+              12,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "refeicao",
+          "uso": "mesa e bancos",
+          "acessos": [
+            [
+              5,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "armazenamento",
+          "uso": "caixa de pedra e despensa",
+          "acessos": [
+            [
+              12,
+              9
+            ]
+          ]
+        }
+      ]
+    },
+    "teo": {
+      "funcao": "Casa-estudio compacta de pescador: limpeza de peixe, cozinha, equipamento e repouso num unico ambiente.",
+      "implantacao": "Perto da lagoa do povoado; porta unica sul; quintal de secagem e rack no exterior.",
+      "relacao_fachada": "Fachada com galpao de redes a oeste; a porta norte da arte interna e decorativa (pendencia visual registrada, nao e cômodo).",
+      "expansao": "Uma planta maior so apos nova medicao e arte; migracoes de planta preservam o residente.",
+      "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/teo.png",
+      "zonas": [
+        {
+          "id": "entrada",
+          "uso": "circulacao da soleira",
+          "acessos": [
+            [
+              4,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "cozinha",
+          "uso": "fogao e caldeirao",
+          "acessos": [
+            [
+              6,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "trabalho",
+          "uso": "mesa de limpar peixe",
+          "acessos": [
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "equipamento",
+          "uso": "cesto de isca, sal e anzol",
+          "acessos": [
+            [
+              7,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "repouso",
+          "uso": "cama",
+          "acessos": [
+            [
+              8,
+              6
+            ]
+          ]
+        }
+      ]
+    },
+    "oficina": {
+      "funcao": "Oficina de marcenaria: recepcao de encomendas, bancada central de trabalho, torno e ferramentas.",
+      "implantacao": "Patio de madeira no exterior; porta unica sul a direita; anel de circulacao em torno da bancada.",
+      "relacao_fachada": "Porta e janela alta da fachada correspondem a sala unica; sem residencia interna.",
+      "expansao": "Deposito de materiais e residencia do marceneiro previstos para revisao futura com arte nova.",
+      "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/oficina.png",
+      "zonas": [
+        {
+          "id": "entrada",
+          "uso": "circulacao da soleira",
+          "acessos": [
+            [
+              11,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "atendimento",
+          "uso": "cliente diante da bancada",
+          "acessos": [
+            [
+              8,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "escritorio",
+          "uso": "caderno de encomendas",
+          "acessos": [
+            [
+              12,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "torno",
+          "uso": "serra e torno",
+          "acessos": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "id": "operacao",
+          "uso": "posto do marceneiro atras da bancada",
+          "acessos": [
+            [
+              8,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "estufa": {
+      "funcao": "Estufa de mudas: seis pontos de plantio em dois canteiros elevados, independentes de estacao e de rega; colheita pela mao no canteiro.",
+      "implantacao": "Construida em lote do Sul (celeiro/estufa disputam os mesmos lotes); porta dupla sul alinhada ao corredor central; retorno ao exterior pela celula em frente a porta.",
+      "relacao_fachada": "Fachada envidracada (estufa_f3, candidata) corresponde a parede de vidro do fundo da sala; a porta dupla da fachada e a unica entrada.",
+      "expansao": "Nivel futuro de irrigacao/ampliacao acrescenta canteiros por revisao de planta com migracao de save; sala unica por ora.",
+      "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/estufa.png",
+      "zonas": [
+        {
+          "id": "entrada",
+          "uso": "circulacao da porta ao corredor",
+          "acessos": [
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "plantio_esq",
+          "uso": "cultivo: canteiro esquerdo",
+          "acessos": [
+            [
+              3,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "plantio_dir",
+          "uso": "cultivo: canteiro direito",
+          "acessos": [
+            [
+              10,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "agua",
+          "uso": "barril de agua dos canteiros",
+          "acessos": [
+            [
+              7,
+              4
+            ]
+          ]
+        }
+      ],
+      "decoracao_sem_acesso": {
+        "bancada_vasos": "estante de vasos encostada na parede de vidro, atras do canteiro esquerdo; sem funcao"
+      }
+    },
+    "celeiro": {
+      "funcao": "Celeiro-silo: armazenamento de racao (cocho abastecido pela mao), palha e barris; a racao do silo alimenta o bando toda manha. Sem animais de grande porte: nao ha leite nem baias.",
+      "implantacao": "Em lote do Sul; portao duplo sul alinhado ao corredor central; retorno ao exterior pela celula em frente ao portao.",
+      "relacao_fachada": "Portao duplo da fachada (celeiro_f3, candidata) corresponde ao portao da sala; fardos e barris cobrem a leitura do volume interno.",
+      "expansao": "Baias, agua e laticinios so com sistema de pecuaria correspondente (revisao de planta futura).",
+      "evidencia_projeto": "Obsidian/evidencias/mm17/h1/plantas/celeiro.png",
+      "zonas": [
+        {
+          "id": "entrada",
+          "uso": "circulacao do portao ao corredor",
+          "acessos": [
+            [
+              7,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "silo_cocho",
+          "uso": "abastecer racao no cocho",
+          "acessos": [
+            [
+              2,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "armazenamento",
+          "uso": "palha, fardos e barris",
+          "acessos": [
+            [
+              11,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "corredor_trabalho",
+          "uso": "corredor central entre cocho e fardos",
+          "acessos": [
+            [
+              6,
+              5
+            ]
+          ]
+        }
+      ],
+      "decoracao_sem_acesso": {
+        "caixa_racao": "reserva de graos encostada na parede; o ponto funcional e o cocho a frente",
+        "pilar_sacos": "pilha de sacos encostada na parede, sem funcao"
+      }
+    }
+  }
 }

@@ -76,7 +76,7 @@ func rodar() -> void:
 	check(t.de_dict(ruim)!="" and t.para_dict()==base,"solicitante invalido recusado atomicamente")
 	frente(t,Vector2i(8,7),"oficina")
 	check(not t.entregar_pedido("bento").ok,"morador errado nao recebe pedido")
-	frente(t,Vector2i(4,7),"mercearia")
+	frente(t,Vector2i(4,8),"mercearia")
 	t.minute=1200.0
 	check(not t.entregar_pedido("lucia").ok,"mercearia fechada nao recebe")
 	t.minute=600.0

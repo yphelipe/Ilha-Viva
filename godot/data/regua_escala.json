@@ -735,6 +735,8 @@
   "sprites/ruina_f2": "ruina",
   "sprites/interior_teo_f1": "interior_sala",
   "sprites/interior_oficina_f1": "interior_sala",
+  "sprites/interior_estufa_f1": "interior_sala",
+  "sprites/interior_celeiro_f1": "interior_sala",
   "sprites/poco_f1": "poco",
   "sprites/banco_f1": "banco",
   "sprites/rack_peixe_f1": "rack_peixe",

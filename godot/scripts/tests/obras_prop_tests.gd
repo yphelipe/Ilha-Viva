@@ -20,6 +20,12 @@ func ficar(s: Object, c: Vector2i, dir: String) -> void:
 	s.pos = FarmSim._centro(c)
 	s.facing = dir
 
+## Coloca o jogador DENTRO de uma sala (celeiro/estufa) numa celula local, de frente para `dir`.
+func dentro(s: Object, sala: String, c: Vector2i, dir: String) -> void:
+	s.loc = sala
+	s.pos = FarmSim._centro(c)
+	s.facing = dir
+
 func novo() -> Object:
 	var s = FarmSim.new()
 	s.clima_forcado = "sol"
@@ -137,7 +143,11 @@ func rodar() -> void:
 	check(ObrasProp.pronta(s.obras, "celeiro", "sul_a") and s.lay.ativo("celeiro_sul_a") and not s.lay.ativo("canteiro_sul_a"), "celeiro pronto em 4 dias")
 	# ---- silo
 	ficar(s, Vector2i(8, 33), "cima")
-	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "silo", "gatilho do silo")
+	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "sala:celeiro", "a porta do celeiro leva ao interior")
+	var portal_c: Dictionary = s.lay.portal_sala("celeiro")
+	check(not portal_c.is_empty() and portal_c.retorno == Vector2i(8, 33), "portal do celeiro derivado do edificio erguido (retorno %s)" % str(portal_c.get("retorno", "")))
+	dentro(s, "celeiro", Vector2i(2, 7), "cima")
+	check(s.lay.sala_gatilho(s.alvo(), "celeiro") == "silo" and String(s.contexto().get("tipo", "")) in ["silo", "silo_info"], "dentro do celeiro o cocho e o silo")
 	s.inv.racao = 0
 	check(String(ObrasProp.silo_abastecer(s).motivo) == "sem_racao", "silo sem racao no inventario")
 	s.inv.racao = 100
@@ -170,7 +180,27 @@ func rodar() -> void:
 		s.dormir(false)
 	check(ObrasProp.pronta(s.obras, "estufa", "sul_b") and s.lay.ativo("estufa_sul_b") and not s.lay.ativo("canteiro_sul_b"), "estufa pronta em 5 dias")
 	ficar(s, Vector2i(16, 33), "cima")
-	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "estufa", "gatilho da estufa")
+	check(String(s.lay.gatilho(s.alvo()).get("tipo", "")) == "sala:estufa" and not s.lay.portal_sala("estufa").is_empty(), "a porta da estufa leva ao interior")
+	# travessia real pela porta (movimento, sem teleporte): entra, vaso visivel no layout, sai pelo mesmo limiar
+	var pt = novo()
+	pt.de_dict(s.para_dict())
+	pt.minute = 600.0
+	pt.loc = "fazenda"
+	pt.pos = FarmSim._centro(Vector2i(16, 33))
+	for i in range(180):
+		pt.mover(Vector2.UP, 0.02)
+		if pt.loc != "fazenda":
+			break
+	check(pt.loc == "estufa" and pt.celula() == Vector2i(6, 8), "entra na estufa andando pela porta (%s %s)" % [pt.loc, str(pt.celula())])
+	for i in range(180):
+		pt.mover(Vector2.DOWN, 0.02)
+		if pt.loc == "fazenda":
+			break
+	check(pt.loc == "fazenda" and pt.celula() == Vector2i(16, 33), "sai da estufa andando e volta ao lote")
+	# colisao interna: canteiro e barril bloqueiam, corredor livre
+	check(pt.lay.sala_bloqueada(Vector2i(3, 6), "estufa") and pt.lay.sala_bloqueada(Vector2i(5, 4), "estufa") and not pt.lay.sala_bloqueada(Vector2i(7, 6), "estufa"), "canteiros/barril bloqueiam; corredor livre")
+	dentro(s, "estufa", Vector2i(3, 8), "cima")
+	check(s.lay.sala_gatilho(s.alvo(), "estufa") == "estufa", "dentro da estufa o canteiro e o ponto de plantio")
 	s.day = 100          # inverno: nada pode ser plantado no campo
 	s.estufa = []
 	check(s.estacao() == 3 and not s.planta_em_epoca("tomate"), "inverno: campo recusa tomate")

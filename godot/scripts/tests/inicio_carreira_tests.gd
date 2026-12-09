@@ -121,7 +121,7 @@ func rodar() -> void:
 	var virada = FarmSim.nova_carreira("recuperacao")
 	virada.day = 28
 	virada.minute = 600.0
-	frente(virada,Vector2i(6,7),"mercearia")
+	frente(virada,Vector2i(6,8),"mercearia")
 	var pre: Dictionary = virada.para_dict()
 	check(virada.comprar_servico("semente_tomate","mercearia").motivo=="fora_de_epoca" and virada.para_dict()==pre,"tomate de verao nao antecipado para ultimo dia de primavera")
 	check(virada.comprar_servico("semente_nabo","mercearia").ok and virada.gold==160 and int(virada.inv.semente_nabo)==17,"nabo comprado no ultimo dia da primavera")
@@ -130,7 +130,7 @@ func rodar() -> void:
 	check(virada.previsao_plantio("milho").estado=="risco_estacao","estoque nao equivale a previsao de colheita segura")
 	virada.day = 112
 	check(not virada.semente_de_epoca("semente_nabo"),"ultimo dia de inverno nao antecipa sementes de primavera")
-	frente(m, Vector2i(6, 7), "mercearia")
+	frente(m, Vector2i(6, 8), "mercearia")
 	m.minute = 600.0
 	var base: Dictionary = m.para_dict()
 	check(not m.comprar_servico("mel_casa", "mercearia").ok and m.para_dict() == base, "obra pela mercearia: recusada, sem mutar")
@@ -150,15 +150,15 @@ func rodar() -> void:
 	m.gold = 5000
 	m.entregas["galinha"] = 0
 	m.galinhas = 4
-	frente(m, Vector2i(6, 7), "mercearia")
+	frente(m, Vector2i(6, 8), "mercearia")
 	m.minute = 600.0
 	check(m.comprar_servico("galinha", "mercearia").motivo == "galinheiro_cheio" and m.gold == 5000, "abrigo cheio: encomenda recusada sem cobrar")
 	var fe = FarmSim.nova_carreira("recuperacao")
-	frente(fe, Vector2i(6, 7), "mercearia")
+	frente(fe, Vector2i(6, 8), "mercearia")
 	fe.minute = 1260.0
 	check(fe.comprar_servico("racao", "mercearia").motivo == "loja_fechada" and fe.gold == 250, "mercearia fechada: sem compra")
 	fe.minute = 600.0
-	fe.pos = FarmSim._centro(Vector2i(8, 10))
+	fe.pos = FarmSim._centro(Vector2i(8, 11))
 	check(fe.comprar_servico("racao", "mercearia").motivo == "longe_do_atendimento", "longe do balcao: sem compra")
 	# estrada continua como fallback (obras/ferramentas ainda nao tem outro ponto de venda)
 	var est = FarmSim.nova_carreira("recuperacao")
@@ -190,7 +190,7 @@ func rodar() -> void:
 		maior_salto = maxf(maior_salto, (j.pos - ant).length())
 	check(chegou and j.loc == "mercearia", "entrou na mercearia andando pelo portal (loc=%s %s)" % [j.loc, travou])
 	check(maior_salto < 40.0, "nenhum salto de posicao na travessia (%.1f px)" % maior_salto)
-	var ok_balcao: bool = andar_a(j, Vector2i(6, 7))
+	var ok_balcao: bool = andar_a(j, Vector2i(6, 8))
 	j.facing = "cima"
 	check(ok_balcao and j.contexto().tipo == "catalogo" and j.contexto().ok, "no balcao da mercearia o contexto abre o catalogo")
 	var ouro0: int = j.gold

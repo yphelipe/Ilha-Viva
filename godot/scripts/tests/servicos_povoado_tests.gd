@@ -97,7 +97,7 @@ func rodar() -> void:
 	# Regressao: mercearia fechada nao deve continuar abrindo catalogo apos horario.
 	var m = FarmSim.new()
 	m.gold = 1000
-	frente(m,Vector2i(6,7),"mercearia")
+	frente(m,Vector2i(6,8),"mercearia")
 	m.minute = 1200.0
 	b = m.para_dict()
 	check(m._pe_livre(m.pos) and m.contexto().tipo=="catalogo" and not m.contexto().ok, "mercearia fechada as 20h")

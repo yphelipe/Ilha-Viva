@@ -18,7 +18,7 @@ const CAN_CAPACITY: int = 16                 # base; melhorias do regador aument
 const AGUA_MAX: int = 48
 const TOOLS: Array[String] = ["enxada", "regador", "sementes", "mao"]
 const ENERGY_COST := {"enxada": 4, "regador": 2, "sementes": 1, "mao": 0}
-const SALAS_EXTRAS := ["mercearia", "teo", "oficina"]    # MM12-1: ids de salas alem da casa (validacao de save; os dados vem de farm_layout.json -> salas)
+const SALAS_EXTRAS := ["mercearia", "teo", "oficina", "estufa", "celeiro"]    # MM12-1: ids de salas alem da casa (validacao de save; os dados vem de farm_layout.json -> salas)
 const DIRS := {"baixo": Vector2i(0, 1), "cima": Vector2i(0, -1), "esq": Vector2i(-1, 0), "dir": Vector2i(1, 0)}
 ## culturas: dias para amadurecer (estágios 0..dias), preço de venda, preço da semente
 ## estacoes: indices em ESTACOES onde a cultura pode ser plantada; ao virar para uma estacao fora da lista as plantas morrem (geada/calor).

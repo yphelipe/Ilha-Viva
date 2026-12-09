@@ -654,10 +654,14 @@ func h1_obras(sim: RefCounted) -> void:
 	await foto("h1_celeiro_pronto")
 	main.world.camera.zoom = Vector2.ONE
 	sim.inv.racao = 20
-	ok(await caminhar(Vector2i(8, 33), "fazenda"), "caminha ate o silo")
+	ok(await caminhar(Vector2i(8, 32), "celeiro"), "entra no celeiro andando pela porta")
+	await foto("h1_celeiro_interior")
+	ok(await caminhar(Vector2i(2, 7), "celeiro"), "caminha ate o cocho de racao")
 	await virar("cima")
 	await h1_usar_mao()
-	ok(sim.silo > 0, "mao abastece o silo (%d)" % sim.silo)
+	ok(sim.silo > 0, "mao abastece o silo dentro do celeiro (%d)" % sim.silo)
+	await foto("h1_celeiro_cocho")
+	ok(await caminhar(Vector2i(7, 9), "fazenda"), "sai do celeiro pelo portao")
 	# ---- estufa de mudas no lote sul_b: obra, plantio no inverno pela tela, colheita fora de estacao
 	sim.gold += 2000
 	sim.inv.madeira = int(sim.inv.get("madeira", 0)) + 20
@@ -692,7 +696,9 @@ func h1_obras(sim: RefCounted) -> void:
 	sim.minute = 10.0 * 60.0
 	sim.inv.semente_tomate = 6
 	ok(not sim.planta_em_epoca("tomate"), "inverno: tomate fora de epoca no campo")
-	ok(await caminhar(Vector2i(16, 33), "fazenda"), "caminha ate a porta da estufa")
+	ok(await caminhar(Vector2i(16, 32), "estufa"), "entra na estufa andando pela porta")
+	await foto("h1_estufa_interior_vazia")
+	ok(await caminhar(Vector2i(3, 8), "estufa"), "caminha ate o canteiro esquerdo")
 	await virar("cima")
 	await h1_usar_mao()
 	var est: Node = tela_com("_plantar")
@@ -706,15 +712,18 @@ func h1_obras(sim: RefCounted) -> void:
 		ok(sim.estufa.size() == 6, "6 vasos plantados em pleno inverno (%d)" % sim.estufa.size())
 		h1_pressiona(est, "fechar")
 	await quadros(3)
+	var pos_e: Vector2 = sim.pos
 	for i in range(6):
 		sim.dormir(false)
-		sim.loc = "fazenda"
+	sim.loc = "estufa"; sim.pos = pos_e; sim.facing = "cima"
 	sim.day = 100 + 6
+	sim.minute = 10.0 * 60.0
 	await quadros(3)
-	await virar("cima")
+	await foto("h1_estufa_vasos_prontos")
 	var tm0: int = int(sim.inv.get("tomate", 0))
 	await h1_usar_mao()
 	ok(int(sim.inv.get("tomate", 0)) >= tm0 + 6 and sim.estufa.is_empty(), "mao colhe os tomates de inverno da estufa")
+	ok(await caminhar(Vector2i(6, 9), "fazenda"), "sai da estufa pela porta")
 	# ---- save/recarga com tudo pronto
 	var arq: String = "user://qa_h1.json"
 	ok(sim.salvar(arq), "salva com obras prontas (v12)")

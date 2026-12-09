@@ -76,22 +76,23 @@ func _init() -> void:
 				fila.append(v)
 	var atras: bool = false
 	for c in livres.keys():
-		if c.y <= 6:
+		if c.y in [6, 7] and c.x >= 2 and c.x <= 13:
 			atras = true
-	check(not atras, "area atras do balcao (y<=6) inalcancavel pelo cliente")
-	check(livres.has(Vector2i(8, 11)) and livres.has(Vector2i(8, 7)) and livres.has(Vector2i(2, 8)) and livres.has(Vector2i(13, 7)), "salao da frente, tapete e cantos alcancaveis")
+	check(not atras, "balcao (linhas 6-7, colunas 2-13) bloqueado: cliente nao o atravessa")
+	check(livres.has(Vector2i(4, 5)), "corredor da atendente alcancavel pela lateral (contrato da planta)")
+	check(livres.has(Vector2i(8, 11)) and livres.has(Vector2i(8, 8)) and livres.has(Vector2i(2, 8)) and livres.has(Vector2i(12, 8)), "salao da frente, tapete e cantos alcancaveis")
 	check(livres.size() >= 48, "salao com area util (>= 48 celulas): %d" % livres.size())
 	# balcao: interagir de frente abre o catalogo; fora do balcao nada
-	a.pos = FarmSim._centro(Vector2i(8, 7))
+	a.pos = FarmSim._centro(Vector2i(6, 8))
 	a.facing = "cima"
 	var ctx: Dictionary = a.contexto()
 	check(String(ctx.tipo) == "catalogo" and bool(ctx.ok), "de frente ao balcao: Catalogo")
-	a.pos = FarmSim._centro(Vector2i(8, 9))
+	a.pos = FarmSim._centro(Vector2i(8, 10))
 	check(String(a.contexto().tipo) == "nada", "longe do balcao: nada")
 	# atendente: Lucia fica atras do balcao (so existe na sala, dentro do horario); conversar diante dela, catalogo no resto do balcao
 	check(a.vizinhos.fixo_na_sala("lucia", "mercearia") and not a.vizinhos.fixo_na_sala("teo", "mercearia"), "Lucia pertence a mercearia; Teo nao")
 	a.minute = 600.0
-	a.pos = FarmSim._centro(Vector2i(4, 7))
+	a.pos = FarmSim._centro(Vector2i(4, 8))
 	a.facing = "cima"
 	var cl: Dictionary = a.contexto()
 	check(String(cl.tipo) == "conversar" and String(cl.morador) == "lucia", "diante da atendente: Conversar com Lucia")

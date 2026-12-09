@@ -11966,6 +11966,54 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "a small garden greenhouse with white wooden frame, glass panel walls and a pitched glass roof, a wooden double door in t | NAO aprovado por Yan; elevacao frontal coerente com celeiro_f3/casa_vila_b_f4"
+  },
+  "sprites/interior_estufa_f1": {
+   "file": "godot/art/sprites/interior_estufa_f1.png",
+   "w": 224,
+   "h": 160,
+   "sha256": "006cd229f0bf5063e1b84d2877de7cdb2157d896fa54a99de3895c769bd17ad7",
+   "pixellab_job": "H1_interior_estufa_f1:sync",
+   "ledger_id": "H1_interior_estufa_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "interior of a small garden greenhouse, cutaway room seen straight from the front, back wall made of white framed glass p"
+  },
+  "sprites/interior_celeiro_f1": {
+   "file": "godot/art/sprites/interior_celeiro_f1.png",
+   "w": 240,
+   "h": 160,
+   "sha256": "14f2860642d0379a196f0ea8658565f3ce6b748c278f7d84e5660bf8fc406330",
+   "pixellab_job": "H1_interior_celeiro_f1:sync",
+   "ledger_id": "H1_interior_celeiro_f1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "interior of a rustic farm barn, cutaway room seen straight from the front, wooden plank back wall with a small high wind"
+  },
+  "sprites/celeiro_f4": {
+   "file": "art_rejeitados/celeiro_f4.png",
+   "w": 114,
+   "h": 79,
+   "sha256": "772a66117d44b4dca9cb56f20667132ad7126da153e80e9f441f863781b66577",
+   "pixellab_job": "H1_celeiro_f4:sync",
+   "ledger_id": "H1_celeiro_f4",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "a rustic red wooden farm barn with a symmetrical gambrel roof of dark shingles, big double doors with white cross braces | REJEITADO (H1): comparado lado a lado com celeiro_f3: fachada chapada, sem volume/anexo, vermelho+branco fora da paleta rustica da fazenda; celeiro_f3 permanece como candidato"
+  },
+  "sprites/estufa_f4": {
+   "file": "art_rejeitados/estufa_f4.png",
+   "w": 75,
+   "h": 59,
+   "sha256": "fd141c39fbe979f116c85bb4c775a6e795d85d3f464e4b58fcb21e593327e17d",
+   "pixellab_job": "H1_estufa_f4:sync",
+   "ledger_id": "H1_estufa_f4",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "a garden greenhouse with a white painted wood frame, tall glass walls, a pitched glass roof with white rafters and a vis | REJEITADO (H1): perspectiva isometrica (base em losango) de novo, apesar do prompt de elevacao frontal; 59px de altura, menor que a estufa_f3; estufa_f3 permanece"
   }
  }
 }

@@ -148,12 +148,14 @@ func eh_sala(loc: String) -> bool:
 ## de colisão NÃO é a planta física. Ainda não habilita recorte de cobertura.
 func portal_sala(loc: String) -> Dictionary:
 	var sd: Dictionary = sala_dados(loc)
-	if sd.is_empty() or not sd.has("fora") or not sd.has("spawn") or not sd.has("saida"):
+	if sd.is_empty() or not (sd.has("fora") or bool(sd.get("fora_dinamico", false))) or not sd.has("spawn") or not sd.has("saida"):
 		return {}
 	var tipo: String = "entrar_casa" if loc == "casa" else "sala:" + loc
 	var portas: Array[Vector2i] = []
 	var edificio: Dictionary = {}
 	for o in objects:
+		if not ativo(String(o.id)):                  # salas de obras: so o edificio erguido (cond ativa) forma o portal
+			continue
 		for g in o.get("gatilhos", []):
 			if String(g.tipo) != tipo:
 				continue
@@ -173,7 +175,7 @@ func portal_sala(loc: String) -> Dictionary:
 	if edificio.is_empty() or not _faixa_soleira(portas) or not _faixa_soleira(saidas):
 		return {}
 	var entrada := Vector2i(int(sd.spawn[0]), int(sd.spawn[1]))
-	var retorno := Vector2i(int(sd.fora[0]), int(sd.fora[1]))
+	var retorno := Vector2i(portas[0].x, portas[0].y + 1) if bool(sd.get("fora_dinamico", false)) else Vector2i(int(sd.fora[0]), int(sd.fora[1]))
 	if sala_bloqueada(entrada, loc) or entrada in saidas or bloqueada(retorno) or not gatilho(retorno).is_empty():
 		return {}
 	var ancora_externa: Vector2 = _centro_soleira(portas)
@@ -279,6 +281,14 @@ func sala_saida(c: Vector2i, loc: String = "casa") -> bool:
 		if Vector2i(int(q[0]), int(q[1])) == c:
 			return true
 	return false
+
+## Gatilho funcional dentro da sala (`gatilhos`: [{cells, tipo}]): "estufa" (canteiros), "silo" (cocho de racao). "" = nenhum.
+func sala_gatilho(c: Vector2i, loc: String) -> String:
+	for g in sala_dados(loc).get("gatilhos", []):
+		for q in g.cells:
+			if Vector2i(int(q[0]), int(q[1])) == c:
+				return String(g.tipo)
+	return ""
 
 ## Balcao de atendimento (catalogo) da sala: celulas bloqueadas que o jogador interage de frente.
 func sala_balcao(c: Vector2i, loc: String) -> bool:

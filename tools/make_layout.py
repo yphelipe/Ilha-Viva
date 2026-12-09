@@ -358,12 +358,19 @@ interior = {"w": 16, "h": 12, "rows": _rows,
 # MM12-1: sala da mercearia = arte sprites/interior_mercearia_f1 (256x192, 1:1), implantacao medida sobre a arte (grade de 16 px):
 # balcao (linha 6, colunas 1-14: o vao nas pontas e vedado por colisao, o lojista fica atras), pilha/saco (14,4), sacos (1,9-10), barris (13-14, 8-10); saida pelo tapete (7-9, 11).
 _rows2 = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 7 + ["#" * 7 + "fff" + "#" * 6]
+# MM17-H1 (replanejamento): a implantacao anterior bloqueava as linhas 4-6 inteiras (a Lucia ficava num posto sem acesso e sem corredor de trabalho).
+# Medicao sobre a arte (grade 16 px): prateleiras = parede (linhas 0-3); BALCAO = linhas 6-7, colunas 2-13 (o barril da coluna 8 fica no meio do balcao);
+# CORREDOR DE TRABALHO = linhas 4-5 (atras do balcao), com acesso lateral livre pelas colunas 1 e 14; saco (7,4), pilha (14,4), sacos (1,9-10), barris (13-14, 8-10).
+# O cliente fica na linha 8, de frente para o balcao (alvo = linha 7).
+_rows2 = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 7 + ["#" * 7 + "fff" + "#" * 6]
 salas = {"mercearia": {"nome": "Mercearia", "w": 16, "h": 12, "rows": _rows2, "arte": "sprites/interior_mercearia_f1",
-         "objetos": [{"id": "balcao", "tipo": "balcao", "x": 0, "y": 0, "bloqueia": _bl(1, 6, 14, 6) + _bl(1, 4, 14, 5)},
+         "objetos": [{"id": "balcao", "tipo": "balcao", "x": 0, "y": 0, "bloqueia": _bl(2, 6, 13, 7)},
+                     {"id": "saco_baixo", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(7, 4, 7, 4)},
                      {"id": "saco_alto", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(14, 4, 14, 4)},
                      {"id": "sacos", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(1, 9, 1, 10)},
                      {"id": "barris", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
-         "balcao": _bl(2, 6, 2, 6) + _bl(6, 6, 13, 6), "conversar": _bl(3, 6, 5, 6), "atendente": {"id": "lucia", "cell": [4, 5]}, "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 10], "fora": [50, 18], "abre": 480, "fecha": 1200}}
+         "balcao": _bl(2, 7, 2, 7) + _bl(6, 7, 7, 7) + _bl(9, 7, 13, 7), "conversar": _bl(3, 7, 5, 7), "atendente": {"id": "lucia", "cell": [4, 5]},
+         "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 10], "fora": [50, 18], "abre": 480, "fecha": 1200}}
 # MM12-ID: salas com PLANTA PROPRIA (tamanho, porta e circulacao diferentes). Implantacao medida sobre a arte (celulas de 16 px).
 # MM16-A: Teo volta a SALA SEPARADA (decisao Yan, MM15_DECISAO_INTERIORES_SEPARADOS). Revisao 2 = retorno tecnico a planta 11x9 legada
 # (arte sprites/interior_teo_f1, ainda NAO aprovada; uma planta maior pode substituir apos medicao). A engenharia continua (rev 1, 7x7) segue
@@ -398,6 +405,34 @@ salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "
                  {"cells": _bl(1, 6, 1, 8), "texto": "Caixa de pregos separados por tamanho."},
                  {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
     "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
+# MM17-H1: INTERIORES CAMINHAVEIS das obras de lote (salas separadas, portal derivado do edificio erguido: fora_dinamico).
+# ESTUFA 14x10 (arte interior_estufa_f1 224x160, candidata): parede envidracada (linhas 0-3), bancada de vasos (1-4,4), barril de agua (5-6,4-5),
+# canteiros elevados de terra a esquerda (1-4,5-7) e a direita (9-12,5-7), corredor de tijolo (6-7) ate a porta (6-7,9). Seis pontos de plantio (linha 6).
+_re = ["#" * 14] * 4 + ["#" + "f" * 12 + "#"] * 5 + ["#" * 6 + "ff" + "#" * 6]
+_ca_e = _bl(1, 5, 4, 7) + _bl(9, 5, 12, 7)
+salas["estufa"] = {"nome": "Estufa de mudas", "w": 14, "h": 10, "rows": _re, "arte": "sprites/interior_estufa_f1", "condicional": True, "fora_dinamico": True,
+    "objetos": [{"id": "bancada_vasos", "tipo": "estante", "x": 0, "y": 0, "bloqueia": _bl(1, 4, 4, 4)},
+                {"id": "barril_agua", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(5, 4, 6, 5)},
+                {"id": "canteiro_esq", "tipo": "canteiro", "x": 0, "y": 0, "bloqueia": _bl(1, 5, 4, 7)},
+                {"id": "canteiro_dir", "tipo": "canteiro", "x": 0, "y": 0, "bloqueia": _bl(9, 5, 12, 7)}],
+    "gatilhos": [{"cells": _ca_e, "tipo": "estufa"}],
+    "vasos": [[2, 6], [3, 6], [4, 6], [9, 6], [10, 6], [11, 6]],
+    "saida": [[6, 9], [7, 9]], "spawn": [6, 8]}
+# CELEIRO 15x10 (arte interior_celeiro_f1 240x160, candidata): corredor central livre (5-8); caixa de racao a esquerda (1-2,4-5), pilar de sacos (3,4-5), balde (4,4-5);
+# cocho de racao (1-3,6) = ponto do SILO; barril (9,4-5), fardos (10-13,4-5), barril de canto (13,7-8); portao duplo (7-8,9).
+_rc = ["#" * 15] * 4 + ["#" + "f" * 13 + "#"] * 5 + ["#" * 7 + "ff" + "#" * 6]
+salas["celeiro"] = {"nome": "Celeiro", "w": 15, "h": 10, "rows": _rc, "arte": "sprites/interior_celeiro_f1", "condicional": True, "fora_dinamico": True,
+    "objetos": [{"id": "caixa_racao", "tipo": "caixa_racao", "x": 0, "y": 0, "bloqueia": _bl(1, 4, 2, 5)},
+                {"id": "pilar_sacos", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(3, 4, 3, 5)},
+                {"id": "balde", "tipo": "balde", "x": 0, "y": 0, "bloqueia": _bl(4, 4, 4, 5)},
+                {"id": "cocho", "tipo": "cocho", "x": 0, "y": 0, "bloqueia": _bl(1, 6, 3, 6)},
+                {"id": "barril", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(9, 4, 9, 5)},
+                {"id": "fardos", "tipo": "fardo", "x": 0, "y": 0, "bloqueia": _bl(10, 4, 13, 5)},
+                {"id": "barril_canto", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(13, 7, 13, 8)}],
+    "gatilhos": [{"cells": _bl(1, 6, 3, 6), "tipo": "silo"}],
+    "leituras": [{"cells": _bl(9, 4, 13, 5), "texto": "Fardos de palha e barris: o celeiro guarda o que a roca e o galinheiro pedem no inverno."},
+                 {"cells": _bl(1, 4, 4, 5), "texto": "A caixa de racao fica ao lado do cocho: o bando come dali toda manha."}],
+    "saida": [[7, 9], [8, 9]], "spawn": [7, 8]}
 # MM13-R/MM16-A: Teo ocupa de verdade a sua casa (planta 11x9); lugares medidos no piso livre e a saida nunca fica bloqueada.
 salas["teo"]["residente"] = {"id": "teo", "entrada": [3, 8], "lugares": [[8, 4], [7, 5], [8, 6], [2, 4], [5, 7]],
     "rotina": [{"de": 360, "cell": [8, 4]}, {"de": 600, "cell": [7, 5]}, {"de": 840, "cell": [8, 6]}, {"de": 1080, "cell": [8, 4]}]}
@@ -564,10 +599,10 @@ for _id, _d in LOTES.items():
     obj(f"canteiro_lenha_{_id}b", "lenha", _x0 + 6, 30, [], [])
     objects[-1]["cond"] = f"andamento:*@{_id}"
     # celeiro pronto: pegada de 9x6, silo na porta grande (dx 5..6, linha da calcada)
-    obj(f"celeiro_{_id}", "celeiro", _x0, 31, _bl, [{"dx": 5, "dy": 1, "tipo": "silo"}, {"dx": 6, "dy": 1, "tipo": "silo"}])
+    obj(f"celeiro_{_id}", "celeiro", _x0, 31, _bl, [{"dx": 5, "dy": 1, "tipo": "sala:celeiro"}, {"dx": 6, "dy": 1, "tipo": "sala:celeiro"}])
     objects[-1]["cond"] = f"obra:celeiro@{_id}"
     # estufa pronta (MM17-H1): 6x4 de pegada centrada no lote, vasos acessados pela porta (dx 2..3, linha da calcada)
-    obj(f"estufa_{_id}", "estufa", _x0 + 1, 31, [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1)], [{"dx": 2, "dy": 1, "tipo": "estufa"}, {"dx": 3, "dy": 1, "tipo": "estufa"}])
+    obj(f"estufa_{_id}", "estufa", _x0 + 1, 31, [[dx, dy] for dx in range(0, 6) for dy in range(-3, 1)], [{"dx": 2, "dy": 1, "tipo": "sala:estufa"}, {"dx": 3, "dy": 1, "tipo": "sala:estufa"}])
     objects[-1]["cond"] = f"obra:estufa@{_id}"
 # --- cabana reformada (povoado): 8x6 sobre a ruina (6x5); a ruina e a cerca quebrada somem quando a reforma termina
 _ru = [o for o in objects if o["id"] == "ruina"][0]
