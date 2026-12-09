@@ -301,7 +301,7 @@ func _moradores_rotina() -> void:
 	check(teo.presente("teo"), "as 07:00 o Teo aparece pela borda")
 	var ent := Vector2i(Moradores.DADOS.teo.entrada[0], Moradores.DADOS.teo.entrada[1])
 	check(teo.celula("teo").distance_to(Vector2(ent)) <= 1.5, "aparece na entrada leste, nao no meio da fazenda")
-	var destino := Vector2i(30, 17)
+	var destino := Vector2i(65, 9)
 	var anterior: Vector2 = teo.estado.teo.pos
 	var maior_salto: float = 0.0
 	var andou: bool = false
@@ -336,31 +336,31 @@ func _moradores_rotina() -> void:
 	# convivencia: o morador nunca entra numa celula que o pe do jogador toca (nao pode prender o jogador no colisor)
 	var j = _novo()
 	j.day = 2; j.vizinhos.novo_dia(2)
-	j.minute = 430.0
+	j.minute = 845.0                                          # tarde: ponto (30,17) na estrada da fazenda
 	j.tick_mundo(0.016)
 	var presos: int = 0
 	j.pos = FarmSim._centro(Vector2i(30, 17))
 	# o jogador fica parado no meio do caminho do Teo (corredor de 1 celula) e o relogio congela
 	for i in range(1500):
-		j.minute = 480.0
+		j.minute = 845.0
 		j.tick_mundo(0.05)
 		if j.bloqueada(j.celula()) or not j._pe_livre(j.pos):
 			presos += 1
 	check(presos == 0, "Teo nunca entra na celula do jogador parado no corredor (%d quadros presos)" % presos)
 	check(j.vizinhos.presente("teo") and j.vizinhos.celula("teo") != j.celula(), "o Teo esperou fora da celula do jogador")
 	j.pos = FarmSim._centro(Vector2i(31, 19))                # jogador sai da frente (estrada ao sul da cerca)
-	for i in range(800):
-		j.minute = 480.0
+	for i in range(2400):
+		j.minute = 845.0
 		j.tick_mundo(0.05)
 	check(j.vizinhos.celula("teo") == Vector2i(30, 17), "livre o caminho, o Teo segue e chega ao ponto")
 	# contorno: numa estrada de 2 celulas, o jogador parado na frente nao impede o Teo de passar
 	var k = _novo()
-	k.day = 2; k.vizinhos.novo_dia(2)
-	k.minute = 700.0                                          # rotina util: ponto do meio-dia (20,19)
+	k.day = 6; k.vizinhos.novo_dia(6)
+	k.minute = 970.0                                          # fim de semana: ponto da tarde (20,19), lagoa da fazenda
 	k.pos = FarmSim._centro(Vector2i(24, 20))
 	var contornou: bool = false
 	for i in range(4000):
-		k.minute = 700.0
+		k.minute = 970.0
 		k.tick_mundo(0.05)
 		if k.vizinhos.celula("teo") == Vector2i(20, 19):
 			contornou = true

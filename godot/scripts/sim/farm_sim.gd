@@ -478,6 +478,9 @@ func contexto() -> Dictionary:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(atend.id)].nome, "ok": true, "morador": String(atend.id)}
 		if lay.sala_balcao(c, loc):
 			return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
+		var leit: String = lay.sala_leitura(c, loc)
+		if leit != "":
+			return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": leit}
 		return {"tipo": "nada", "rotulo": "", "ok": false}
 	if loc == "casa":
 		if lay.sala_cama(c):
@@ -516,6 +519,8 @@ func contexto() -> Dictionary:
 		return {"tipo": "ovos", "rotulo": "Galinhas satisfeitas" + extra, "ok": false}
 	if g.get("tipo", "") == "catalogo":
 		return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
+	if g.get("tipo", "") == "ler":
+		return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": String(g.get("texto", ""))}
 	if g.get("tipo", "") == "remessa":
 		var n: int = 0
 		for q in remessa_disponiveis().values():
@@ -631,6 +636,8 @@ func usar() -> Dictionary:
 			alimentadas += n
 		"catalogo", "cozinhar", "conversar":
 			pass
+		"ler":
+			_ev("aviso:" + String(ctx.texto))
 		"pescar":
 			pescas += 1
 			pescas_hoje += 1

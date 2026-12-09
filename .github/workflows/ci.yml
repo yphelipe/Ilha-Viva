@@ -86,6 +86,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm12_tests.gd 2>&1 | tee mm12.log
           grep -qx MM12_OK mm12.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm12.log; then exit 1; fi
+      - name: "MM12-ID - identidade do povoado: silhuetas, telhados, quintais, interiores, micro-historias, circulacao"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm12_id_tests.gd 2>&1 | tee mm12_id.log
+          grep -qx MM12_ID_OK mm12_id.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm12_id.log; then exit 1; fi
       - name: Regressao de movimento e publicacao de save
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/continuity_tests.gd 2>&1 | tee continuity.log

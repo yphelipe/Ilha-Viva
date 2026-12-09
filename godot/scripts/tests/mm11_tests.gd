@@ -127,7 +127,7 @@ func _init() -> void:
 	# MM11-C lagoa: taboas so na margem (grama tocando a agua), sem colisao, com arte e em quantidade natural (>=4, espacadas)
 	var tabs: Array = []
 	for o in u.lay.objects:
-		if String(o.tipo) in ["taboa", "junco"]:
+		if String(o.tipo) in ["taboa", "junco"] and int(o.x) < 40:      # lagoa da fazenda; a lagoa do povoado (MM12-ID) tem a sua contagem no mm12
 			tabs.append(o)
 	check(tabs.size() >= 4 and tabs.size() <= 12, "taboas da lagoa em quantidade natural (%d)" % tabs.size())
 	var margem_ok: bool = true
@@ -201,7 +201,7 @@ func _init() -> void:
 	var viu_porta: bool = false
 	var chegou_lagoa: bool = false
 	tt.minute = 418.0
-	while tt.minute < 700.0 and passos < 20000:
+	while tt.minute < 1000.0 and passos < 60000:
 		tt.minute += 0.05
 		tt.vizinhos.tick(0.1, tt.minute, "sol", (tt.day - 1) % 7, [], {})
 		passos += 1
@@ -217,7 +217,7 @@ func _init() -> void:
 				chegou_lagoa = true
 	check(viu_porta, "Teo surge na porta da propria casa (celula %s), nao na borda do mapa" % str(porta_teo))
 	check(maior_salto <= 4.0, "Teo anda de verdade pela estrada (maior passo %.2f px por tick, sem teleporte)" % maior_salto)
-	check(chegou_lagoa, "Teo caminha do povoado ate a lagoa da fazenda ate as 11h")
+	check(chegou_lagoa, "Teo caminha do povoado ate a lagoa da fazenda (rotina MM12-ID: pesca na lagoa do povoado de manha, almoca na praca, vai a lagoa da fazenda a tarde)")
 	print("MM11 checks=%d falhas=%d" % [checks, falhas])
 	print("MM11_OK" if falhas == 0 else "MM11_FALHA")
 	quit(1 if falhas > 0 else 0)

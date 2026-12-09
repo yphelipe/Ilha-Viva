@@ -38,10 +38,20 @@ const SPRITES := {
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
-	"mercearia": {"arte": "sprites/mercearia_f1", "ancora": "canto"},   # MM12-1: arte propria (candidata): toldo, vitrine, letreiro, porta com vidro
-	"casa_teo": {"arte": "sprites/casa_teo_f1", "ancora": "canto"},     # MM12-1: arte propria (candidata): chale de reboco com telhas, janela com venezianas
+	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
+	"casa_teo": {"arte": "sprites/casa_teo_v2", "ancora": "canto"},     # MM12-ID: empena de ardosia + galpao de redes (substitui o chale f1, parecido demais com as outras casas)
+	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
+	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
+	"poco": {"arte": "sprites/poco_f1", "ancora": "canto"},
+	"banco": {"arte": "sprites/banco_f1", "ancora": "canto"},
+	"rack_peixe": {"arte": "sprites/rack_peixe_f1", "ancora": "canto"},
+	"barco": {"arte": "sprites/barco_f1", "ancora": "canto"},
+	"lenha": {"arte": "sprites/lenha_f1", "ancora": "canto"},
+	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
+	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto"},
+	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
 	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
-	"caixa": {"arte": "sprites/caixa_a", "ancora": "canto"},
+	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
 	"arvore": {"arte": "sprites/arvore_a", "ancora": "pe"},
 	"pinheiro": {"arte": "sprites/pinheiro_a", "ancora": "pe"},          # conifera perene: sem tinta sazonal
 	"arbusto": {"arte": "sprites/arbusto_c", "ancora": "pe"},
@@ -67,7 +77,17 @@ const SOMBRAS := {
 	"caixote": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"barril": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"mercearia": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
-	"casa_teo": {"rx": 40.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"casa_teo": {"rx": 44.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
+	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
+	"poco": {"rx": 14.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"banco": {"rx": 14.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
+	"rack_peixe": {"rx": 20.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
+	"barco": {"rx": 18.0, "ry": 3.0, "a": 0.16, "dy": 1.0},
+	"lenha": {"rx": 11.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
+	"varal": {"rx": 20.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
+	"mesa_feira": {"rx": 18.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"cerca_quebrada": {"rx": 17.0, "ry": 2.5, "a": 0.12, "dy": 1.0},
 	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
@@ -820,7 +840,7 @@ func _atualiza_atendente() -> void:
 		no.add_child(Sombra.new(7.0, 2.5, 0.22))
 		var sp: Sprite2D = Sprite2D.new()
 		sp.centered = false
-		var tx: Texture2D = Art.tex("sprites/%s_balcao" % ("lojista" if aid == "lucia" else aid))
+		var tx: Texture2D = Art.tex(String(at.get("arte", "sprites/%s_balcao" % ("lojista" if aid == "lucia" else aid))))
 		sp.texture = tx
 		if tx != null:
 			sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()

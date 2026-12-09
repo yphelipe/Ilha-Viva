@@ -62,3 +62,10 @@ CI 48218241193 concluída com sucesso, jobs testes e apk. Culinária 3367/0, sol
 - **Mapa maior sem mexer no resto:** estender por post-step determinístico (gerador próprio, depois de toda a aleatoriedade) preserva árvores/flores da fazenda; sem portal, o save não muda.
 - **Sempre reproduzir antes de declarar:** a CI vermelha de 7 commits era um YAML inválido, não teste; só apareceu ao ler a execução e validar o arquivo. Etapas que nunca rodaram escondem regressões reais (QA em cena acusou o novo trajeto do Teo).
 - **Anti-falso-verde de desempenho:** o ganho veio de baquear camadas estáticas, medido sob renderer real (427 -> 193 draw calls), não de afrouxar o orçamento.
+
+## MM12-ID | aprendizados de level design (09/12/2026)
+- **Diversidade se mede, não se declara:** silhueta (distância de máscara), matiz do telhado, conjunto de props do quintal (Jaccard) e planta do interior viram testes; o gate achou duas cópias (mercearia≈galinheiro, ruína≈galinheiro) que o olho tinha aceitado por "ficou bonito".
+- **O quintal conta o ofício:** peça própria por lote (rack e barco do pescador, lenha do marceneiro, varal da comerciante); o "Observar" torna o objeto uma micro-história sem custo de energia.
+- **Implantação antes da arte:** praça central + trilhas por lote + relação trabalho–moradia (Teo perto da água) decididas no gerador determinístico, depois a arte.
+- **Efeito colateral de mudar rotina:** `mm03_tests` assumia destinos fixos do Teo; testes devem derivar destino da rotina, não de constantes antigas.
+- **Limite do mapa:** a oficina encosta na borda leste (x=72); a próxima expansão deve abrir espaço a leste.

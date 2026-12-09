@@ -11,11 +11,11 @@ const TIERS := [[0, "desconhecido"], [100, "conhecido"], [300, "amigo"], [600, "
 const DADOS := {
 	"teo": {
 		"nome": "Teo", "descricao": "Vizinho tímido que vive da pesca; fala pouco e observa tudo.",
-		"entrada": [57, 13], "aniversario": [1, 12],
+		"entrada": [60, 11], "aniversario": [1, 12],
 		"gosta": ["truta", "carpa", "ensopado"], "adora": ["truta"], "nao_gosta": ["nabo"],
 		"rotina": {
-			"util": [{"de": 360, "cell": null}, {"de": 420, "cell": [30, 17]}, {"de": 660, "cell": [20, 19]}, {"de": 780, "cell": [38, 20]}, {"de": 1080, "cell": null}],
-			"fim": [{"de": 360, "cell": null}, {"de": 480, "cell": [20, 19]}, {"de": 720, "cell": [30, 17]}, {"de": 1020, "cell": [38, 20]}, {"de": 1140, "cell": null}],
+			"util": [{"de": 360, "cell": null}, {"de": 420, "cell": [65, 9]}, {"de": 660, "cell": [58, 21]}, {"de": 750, "cell": [60, 12]}, {"de": 840, "cell": [30, 17]}, {"de": 1080, "cell": null}],
+			"fim": [{"de": 360, "cell": null}, {"de": 480, "cell": [65, 9]}, {"de": 720, "cell": [58, 21]}, {"de": 960, "cell": [20, 19]}, {"de": 1140, "cell": null}],
 			"abrigo": [{"de": 360, "cell": null}],
 		},
 		"falas": {
@@ -27,6 +27,21 @@ const DADOS := {
 		"falas_clima": {"chuva": ["Com chuva a truta aparece. Mas eu fico em casa."], "neve": ["Frio demais. A lagoa quase congela."], "sol": ["Dia bom pra pescar."]},
 		"falas_estacao": {0: ["Na primavera os peixes voltam."], 1: ["No verão o bagre morde qualquer coisa."], 2: ["No outono a carpa engorda."], 3: ["No inverno só a truta aguenta."]},
 		"reacao_presente": {"adora": "Isso... é perfeito. Obrigado!", "gosta": "Que gentileza. Gostei.", "neutro": "Ah. Obrigado.", "nao_gosta": "Hm. Não é bem pra mim."},
+	},
+	"bento": {
+		"nome": "Bento", "descricao": "Marceneiro da vila: mede duas vezes, corta uma, e conhece cada viga da região.",
+		"entrada": [69, 19], "aniversario": [3, 20], "fixo": {"sala": "oficina"},
+		"gosta": ["ensopado", "caldo_peixe"], "adora": ["bolinho_bagre"], "nao_gosta": ["tomate"],
+		"rotina": {"util": [{"de": 360, "cell": null}], "fim": [{"de": 360, "cell": null}], "abrigo": [{"de": 360, "cell": null}]},
+		"falas": {
+			"desconhecido": ["Cuidado com a serragem. Gruda em tudo.", "Você é a da fazenda? O galinheiro é obra minha, sabia?", "Preciso de madeira boa e de silêncio. O resto eu resolvo."],
+			"conhecido": ["O telhado da cabana velha cedeu no inverno. Tenho as tábuas, falta o ânimo.", "Teo me paga em peixe. Eu aceito, ele pesca melhor do que paga.", "Madeira boa não se apressa. Ela avisa quando está pronta."],
+			"amigo": ["Se quiser, um dia eu ensino a medir sem régua.", "A cabana abandonada tem boa estrutura. Só precisa de braços e de tempo.", "Lúcia vende o prego, eu faço o resto. Funciona há anos."],
+			"proximo": ["Pode contar com uma viga minha onde precisar.", "Você me lembrou por que comecei a trabalhar com madeira.", "Quando a cabana for reformada, a primeira cadeira é sua."],
+		},
+		"falas_clima": {"chuva": ["Chuva faz o telhado cantar. E eu conto as goteiras."], "neve": ["Neve: a lenha dura mais e a prosa também."], "sol": ["Dia de sol é dia de serrar de porta aberta."]},
+		"falas_estacao": {0: ["Primavera: todo mundo lembra que tem cerca para consertar."], 1: ["No verão a madeira seca depressa. Eu agradeço."], 2: ["Outono é tempo de empilhar lenha para o inverno."], 3: ["No inverno eu faço os móveis. A oficina é quente."]},
+		"reacao_presente": {"adora": "Isso... é o melhor que me deram em anos.", "gosta": "Ora, obrigado. Vai bem com a tarde.", "neutro": "Hum. Obrigado.", "nao_gosta": "Obrigado, mas isso eu deixo para outro."},
 	},
 	"lucia": {
 		"nome": "Lúcia", "descricao": "Dona da mercearia: atende no balcão, anota tudo no caderno e sabe a vida de todo mundo.",

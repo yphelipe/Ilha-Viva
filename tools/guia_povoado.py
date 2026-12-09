@@ -30,10 +30,11 @@ def toras(d, x0, y0, x1, y1, passo=6):
     for y in range(y0 + 5, y1, passo):
         d.line([(x0 + 1, y), (x1 - 1, y)], fill=m(1)); d.line([(x0 + 1, y + 1), (x1 - 1, y + 1)], fill=m(3))
 
-def mercearia():
+def mercearia(verde=False):
     W, H = 128, 104
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    escamas(d, 4, 12, 123, 46, lambda i: m(i), lw=5, lh=3)                                   # telhado largo de madeira escura
+    ramp = (lambda i: ["#2f4f3e", "#376b53", "#497e61", "#78a568"][i]) if verde else (lambda i: m(i))   # MM12-ID: verde-musgo = identidade propria da mercearia (as demais casas sao marrons)
+    escamas(d, 4, 12, 123, 46, ramp, lw=5, lh=3)                                   # telhado largo
     d.rectangle([4, 8, 123, 12], fill=m(2), outline=D)                          # cumeeira
     d.rectangle([3, 44, 124, 49], fill=m(0), outline=D)                         # beiral
     d.rectangle([8, 50, 119, 97], fill=rb(1), outline=D)                        # parede de reboco claro
@@ -83,8 +84,126 @@ def casa_teo():
     d.rectangle([6, 73, 89, 77], fill=pe(2), outline=D)                         # alicerce
     return im
 
+def _clip_arcs(im, poly, fn):
+    """desenha as telhas em camada propria e so mantem o que cai dentro do poligono do telhado"""
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); fn(ImageDraw.Draw(lay))
+    mask = Image.new("L", im.size, 0); ImageDraw.Draw(mask).polygon(poly, fill=255)
+    im.paste(lay, (0, 0), Image.composite(lay.split()[3], Image.new("L", im.size, 0), mask))
+
+def casa_teo_v2():
+    """MM12-ID: casa do Teo (pescador) = EMPENA frontal (frontao triangular), telhado de ardosia azul-acinzentada, tabuas verticais desgastadas, varanda estreita
+    e GALPAO de redes de aguas baixas a direita. Silhueta propria (pentagono + anexo), nada de cumeeira horizontal longa. 112x96."""
+    W, H = 112, 96
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    S = lambda i: [AZUL2, AZUL, "#6895b2", AZUL3][i]
+    d.polygon([(6, 46), (40, 4), (74, 46)], fill=S(1), outline=D)               # frontao/telhado em empena
+    def _tl(dd):
+        for k, y in enumerate(range(12, 46, 4)):
+            for x in range(0, 80, 5):
+                dd.arc([x + (k % 2) * 2, y - 3, x + 6 + (k % 2) * 2, y + 3], 0, 180, fill=S(0))
+    _clip_arcs(im, [(8, 45), (40, 6), (72, 45)], _tl)
+    d.line([(40, 6), (8, 45)], fill=S(2)); d.line([(41, 6), (73, 45)], fill=S(0))
+    d.rectangle([34, 0, 46, 6], fill=m(1), outline=D)                           # remate da cumeeira
+    d.rectangle([10, 46, 70, 90], fill=pe(2), outline=D)                        # parede de tabuas verticais desgastadas
+    for x in range(14, 70, 6):
+        d.line([(x, 47), (x, 89)], fill=pe(1))
+    d.rectangle([10, 46, 70, 50], fill=m(1), outline=D)                         # frechal
+    d.rectangle([34, 56, 46, 90], fill=m(1), outline=D); d.rectangle([37, 59, 43, 87], outline=m(3))   # porta central
+    d.rectangle([30, 88, 50, 92], fill=m(2), outline=D)                         # degrau/varanda
+    d.rectangle([34, 26, 46, 38], fill=AZUL3, outline=D); d.line([(40, 26), (40, 38)], fill=m(3))   # janela do sotao na empena
+    d.rectangle([16, 60, 28, 74], fill=AZUL3, outline=D); d.rectangle([52, 60, 64, 74], fill=AZUL3, outline=D)   # janelas laterais
+    d.line([(22, 60), (22, 74)], fill=m(3)); d.line([(58, 60), (58, 74)], fill=m(3))
+    d.rectangle([72, 56, 108, 92], fill=m(2), outline=D)                        # galpao de redes (anexo baixo, aberto)
+    d.polygon([(70, 56), (110, 56), (110, 50), (70, 40)], fill=m(1), outline=D)  # aguas do anexo
+    d.rectangle([76, 62, 104, 88], fill=m(0), outline=D)                        # vao escuro do galpao
+    for x in range(78, 104, 5):                                                  # rede pendurada
+        d.line([(x, 62), (x, 80)], fill=pa(1))
+    d.line([(76, 70), (104, 70)], fill=pa(1)); d.line([(76, 78), (104, 78)], fill=pa(1))
+    d.rectangle([8, 90, 108, 94], fill=pe(1), outline=D)                        # alicerce de pedra
+    return im
+
+def oficina():
+    """MM12-ID: oficina da marceneira = telhado de UMA AGUA (shed) em telha vermelha, grande vao aberto com bancada e pilhas de tabuas, escritorio pequeno
+    fechado a direita, beiral sobre postes. Silhueta propria (cunha), cor de telhado propria. 128x96."""
+    W, H = 128, 96
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(4, 30), (124, 6), (124, 40), (4, 44)], fill=te(2), outline=D)  # uma agua, mais alta a direita
+    def _tl2(dd):
+        for k, y in enumerate(range(14, 40, 4)):
+            for x in range(8 + (k % 2) * 4, 120, 8):
+                yy = y + (6 - x * 6 // 120)
+                dd.arc([x, yy - 3, x + 8, yy + 3], 0, 180, fill=te(1)); dd.line([(x + 1, yy - 1), (x + 4, yy - 1)], fill=te(3))
+    _clip_arcs(im, [(5, 31), (123, 8), (123, 39), (5, 43)], _tl2)
+    d.rectangle([3, 42, 125, 47], fill=te(0), outline=D)                        # beiral
+    d.rectangle([8, 48, 124, 90], fill=m(2), outline=D)                         # parede de tabuas
+    d.rectangle([14, 52, 76, 90], fill=m(0), outline=D)                         # vao aberto da oficina
+    d.rectangle([20, 74, 52, 80], fill=m(3), outline=D); d.rectangle([22, 80, 26, 90], fill=m(1)); d.rectangle([46, 80, 50, 90], fill=m(1))   # bancada
+    for i, y in enumerate((84, 78, 72)):                                         # pilha de tabuas encostada
+        d.rectangle([58, y, 74, y + 5], fill=m(4 - i % 2), outline=D)
+    for x in (8, 76, 118):                                                       # postes do beiral
+        d.rectangle([x, 48, x + 5, 90], fill=m(1), outline=D)
+    d.rectangle([88, 56, 106, 90], fill=m(1), outline=D); d.rectangle([91, 59, 103, 87], outline=m(3))   # porta do escritorio
+    d.rectangle([108, 58, 120, 72], fill=AZUL3, outline=D); d.line([(114, 58), (114, 72)], fill=m(3))
+    d.rectangle([86, 88, 108, 93], fill=pe(2), outline=D)
+    d.rectangle([4, 90, 124, 94], fill=pe(1), outline=D)
+    return im
+
+def ruina():
+    """MM12-ID: cabana ABANDONADA = telhado de palha desabado ao meio, parede inclinada com tabuas faltando, vegetacao tomando a fachada. Gancho de restauracao. 96x80."""
+    W, H = 96, 80
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(4, 36), (20, 12), (76, 10), (92, 36)], fill=pa(1), outline=D)   # palha
+    for y in range(16, 36, 4):
+        d.line([(10 + (36 - y) // 3, y), (86 - (36 - y) // 3, y)], fill=pa(0))
+    d.polygon([(34, 14), (58, 12), (60, 30), (40, 26), (32, 32)], fill=m(0), outline=D)   # buraco do telhado (vigas a mostra)
+    d.line([(36, 14), (50, 30)], fill=m(2)); d.line([(56, 12), (46, 28)], fill=m(2))
+    d.rectangle([10, 36, 86, 72], fill=m(2), outline=D)
+    for x in range(16, 86, 7):
+        d.line([(x, 37), (x, 71)], fill=m(1))
+    d.rectangle([60, 48, 76, 72], fill=m(0), outline=D)                          # porta sem folha
+    d.rectangle([20, 48, 36, 62], fill=m(0), outline=D); d.line([(20, 48), (36, 62)], fill=m(3))   # janela quebrada
+    for (x, y) in [(12, 38), (14, 50), (16, 60), (80, 40), (84, 56), (30, 36), (52, 36)]:       # trepadeira e musgo
+        d.rectangle([x, y, x + 6, y + 12], fill=VERDE, outline=None)
+    d.rectangle([8, 72, 88, 76], fill=pe(1), outline=D)
+    return im
+
+def mercearia_v4():
+    """MM12-ID: mercearia com FRONTAO ESCALONADO (platibanda central com tabuleta) e chamine de pedra: silhueta propria (o corpo largo e baixo era identico ao do galinheiro). Telhado verde-musgo.
+    128x116: o corpo da v3 desce 12 px; portas/vitrine mantem x. Portas e vitrine decididas aqui."""
+    base = mercearia(True)
+    im = Image.new("RGBA", (128, 116), (0, 0, 0, 0)); im.paste(base, (0, 12))
+    d = ImageDraw.Draw(im)
+    G = lambda i: ["#2f4f3e", "#376b53", "#497e61", "#78a568"][i]
+    d.polygon([(34, 22), (44, 6), (84, 6), (94, 22)], fill=G(1), outline=D)    # platibanda central
+    for y in range(9, 22, 4):
+        for x in range(38, 92, 6):
+            d.arc([x, y - 3, x + 6, y + 3], 0, 180, fill=G(0))
+    d.rectangle([50, 10, 78, 19], fill=pa(2), outline=D); d.ellipse([58, 11, 70, 18], fill=m(2), outline=m(0))   # tabuleta com cesto
+    d.rectangle([104, 2, 116, 26], fill=pe(2), outline=D); d.rectangle([102, 0, 118, 5], fill=pe(1), outline=D)  # chamine de pedra
+    return im
+
+def ruina_v2():
+    """MM12-ID: cabana abandonada v2 = telhado de palha ROMPIDO ao meio (cume afundado em V), chamine de pedra torta que sobrevive ao desabamento, parede lateral caida. 96x80."""
+    W, H = 96, 80
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([66, 2, 80, 40], fill=pe(2), outline=D); d.rectangle([64, 0, 82, 5], fill=pe(1), outline=D)   # chamine de pedra
+    d.polygon([(4, 40), (18, 16), (38, 14), (48, 30), (58, 14), (72, 16), (92, 40)], fill=pa(1), outline=D)   # cume afundado em V
+    for y in range(20, 40, 4):
+        d.line([(10 + (40 - y) // 3, y), (86 - (40 - y) // 3, y)], fill=pa(0))
+    d.polygon([(38, 14), (48, 30), (58, 14), (54, 12), (48, 22), (42, 12)], fill=m(0), outline=D)             # vigas a mostra
+    d.rectangle([10, 40, 86, 72], fill=m(2), outline=D)
+    for x in range(16, 86, 7):
+        d.line([(x, 41), (x, 71)], fill=m(1))
+    d.polygon([(60, 40), (86, 40), (86, 72), (60, 72), (62, 56)], fill=m(0), outline=D)                        # parede caida/porta aberta
+    d.rectangle([20, 50, 36, 64], fill=m(0), outline=D); d.line([(20, 50), (36, 64)], fill=m(3))
+    for (x, y) in [(12, 40), (14, 52), (16, 62), (80, 42), (84, 58), (30, 40), (52, 40)]:
+        d.rectangle([x, y, x + 6, y + 12], fill=VERDE)
+    d.rectangle([8, 72, 88, 76], fill=pe(1), outline=D)
+    return im
+
 if __name__ == "__main__":
     out = ROOT / "tools/guias"
     mercearia().save(out / "mercearia_gabarito_v2.png"); casa_teo().save(out / "casa_teo_gabarito_v1.png")
+    mercearia(True).save(out / "mercearia_gabarito_v3.png"); mercearia_v4().save(out / "mercearia_gabarito_v4.png"); ruina_v2().save(out / "ruina_gabarito_v2.png"); casa_teo_v2().save(out / "casa_teo_v2_gabarito.png"); oficina().save(out / "oficina_gabarito.png"); ruina().save(out / "ruina_gabarito.png")
     print("mercearia 128x104: vitrine x16..56, porta x84..104 y66..97, letreiro x84..104 y52..61")
     print("casa_teo 96x80: porta x16..32 y46..73, janela x44..74")

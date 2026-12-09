@@ -140,6 +140,20 @@
     28
    ]
   },
+    "poco": {"h": [28, 44], "w": [22, 36], "exemplo": "poco de praca ate a cintura da protagonista com telhadinho"},
+    "banco": {"h": [14, 30], "w": [24, 40]},
+    "rack_peixe": {"h": [22, 36], "w": [26, 52]},
+    "barco": {"h": [14, 34], "w": [36, 56]},
+    "remessa": {"h": [30, 40], "w": [32, 42], "exemplo": "caixa de remessa com bandeira (MM12-ID): ate a cintura"},
+    "cavalete": {"h": [18, 32], "w": [36, 56]},
+    "lenha": {"h": [14, 24], "w": [18, 32]},
+    "varal": {"h": [26, 40], "w": [36, 56]},
+    "mesa_feira": {"h": [30, 46], "w": [36, 56]},
+    "cerca_quebrada": {"h": [10, 30], "w": [24, 44]},
+    "casa_empena": {"h": [78, 100], "w": [88, 116], "exemplo": "casa de pescador em empena (MM12-ID)"},
+    "oficina": {"h": [80, 96], "w": [110, 130], "exemplo": "oficina de uma agua (MM12-ID)"},
+    "ruina": {"h": [60, 76], "w": [80, 96], "exemplo": "cabana abandonada (MM12-ID)"},
+    "interior_sala": {"h": [120, 200], "w": [160, 260], "exemplo": "interior com planta propria (MM12-ID)"},
   "placa": {
    "h": [
     20,
@@ -164,7 +178,7 @@
   "loja": {
    "h": [
     86,
-    108
+    116
    ],
    "w": [
     108,
@@ -295,6 +309,21 @@
   }
  },
  "ativos": {
+    "sprites/casa_teo_v2": "casa_empena",
+    "sprites/oficina_f1": "oficina",
+    "sprites/ruina_f1": "ruina",
+    "sprites/ruina_f2": "ruina",
+    "sprites/interior_teo_f1": "interior_sala",
+    "sprites/interior_oficina_f1": "interior_sala",
+    "sprites/poco_f1": "poco",
+    "sprites/banco_f1": "banco",
+    "sprites/rack_peixe_f1": "rack_peixe",
+    "sprites/barco_f1": "barco",
+    "sprites/lenha_f1": "lenha",
+    "sprites/remessa_f1": "remessa",
+    "sprites/varal_f1": "varal",
+    "sprites/mesa_feira_f1": "mesa_feira",
+    "sprites/cerca_quebrada_f1": "cerca_quebrada",
   "sprites/galinha_b": "galinha",
   "sprites/flor_b": "flor",
   "sprites/flor_c": "flor",
@@ -314,7 +343,10 @@
   "sprites/placa_a": "placa",
   "sprites/casa_d": "casa",
   "sprites/mercearia_f1": "loja",
+    "sprites/mercearia_f3": "loja",
+    "sprites/mercearia_f5": "loja",
   "sprites/lojista_balcao": "morador_adulto",
+    "sprites/bento_oficina": "morador_adulto",
   "sprites/interior_mercearia_f1": "interior_casa",
   "sprites/casa_teo_f1": "chale",
   "sprites/interior_casa_d": "interior_casa",

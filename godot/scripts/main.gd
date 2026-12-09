@@ -240,6 +240,8 @@ func _agir() -> void:
 		if String(r.tipo) == "conversar":
 			_abrir_dialogo(String(ctx.morador))
 			return
+		if String(r.tipo) == "ler":
+			return                       # o texto chega como evento "aviso:" (micro-historia ambiental)
 		if String(r.tipo) == "cozinhar":
 			_abrir_cozinha()
 			return

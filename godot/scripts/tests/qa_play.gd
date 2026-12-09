@@ -47,7 +47,7 @@ func rota(alvo: Vector2i) -> Array:
 			var v: Vector2i = c + d
 			if pais.has(v) or s.bloqueada(v):
 				continue
-			if v != alvo and s.loc == "fazenda" and s.lay.gatilho(v).get("tipo", "") == "entrar_casa":
+			if v != alvo and s.loc == "fazenda" and (s.lay.gatilho(v).get("tipo", "") == "entrar_casa" or str(s.lay.gatilho(v).get("tipo", "")).begins_with("sala:")):
 				continue
 			if v != alvo and s.loc == "casa" and s.lay.sala_saida(v):
 				continue
@@ -320,9 +320,9 @@ func mm03(sim: RefCounted) -> void:
 			else:
 				apareceu = true
 			anterior = p
-			if vz.celula("teo") == Vector2i(30, 17):
+			if vz.celula("teo") == Vector2i(65, 9):
 				break
-	ok(apareceu and vz.celula("teo") == Vector2i(30, 17), "Teo apareceu e chegou ao ponto da manha (%s)" % str(vz.celula("teo")))
+	ok(apareceu and vz.celula("teo") == Vector2i(65, 9), "Teo apareceu e chegou ao ponto da manha (lagoa do povoado) (%s)" % str(vz.celula("teo")))
 	ok(maior_salto < 12.0 and quadros_andando > 60, "chegada continua: maior passo %.2f px/quadro (VEL x dt do quadro, <12; um teleporte passaria de 16 px), %d quadros andando" % [maior_salto, quadros_andando])
 	await foto("30_teo_chega")
 	# ---- anda ate o Teo e conversa
@@ -425,9 +425,9 @@ func mm03(sim: RefCounted) -> void:
 	for i in range(3000):                                  # relogio congelado so durante a espera (a QA roda com poucos quadros/s)
 		sim.minute = 11.5 * 60.0
 		await get_tree().process_frame
-		if vz.presente("teo") and vz.celula("teo") == Vector2i(20, 19) and not vz.andando("teo"):
+		if vz.presente("teo") and vz.celula("teo") == Vector2i(58, 21) and not vz.andando("teo"):
 			break
-	ok(vz.celula("teo") == Vector2i(20, 19), "Teo chegou a margem pelo caminho (porteira) e parou")
+	ok(vz.celula("teo") == Vector2i(58, 21), "Teo chegou ao almoco na praca e parou")
 	ok(vz.presente("teo"), "Teo continua no mapa durante o dia (%s)" % str(vz.celula("teo")))
 	var peixe: String = ""
 	for k in ["truta", "carpa", "bagre"]:

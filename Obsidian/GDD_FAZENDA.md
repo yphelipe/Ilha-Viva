@@ -150,3 +150,11 @@ Yan respondeu **Sim** à proposta de lote F de 120 créditos. Ledger registra ar
 
 ## MM11-I | Revisão de composição e consistência
 Caixa de remessa em área de serviço à esquerda da casa; nenhuma sobreposição intencional de sólidos sem regra específica. A implantação de novos objetos exige gate estático, testes de interação e inspeção da cena. Descrições e cotações de itens devem corresponder à simulação, inclusive nas feiras. Preservar identidade e assets originais; nenhuma aprovação artística automática.
+
+## MM12-ID | Identidade do povoado e profundidade ambiental (candidato, 09/12/2026)
+Resposta à direção de arte do Yan (casas/quintais/interiores parecidos, geometria fraca, pouca profundidade). Detalhes, diagnóstico medido e tabela de aceitação em `MM12_AUDITORIA_CASAS_QUINTAIS.md`.
+- **Povoado reorganizado ao redor da praça** (poço, barraca, quadro de avisos, banco; a feira ocorre aqui). Estrada ondulada, trilhas por lote, lagoa nova a NE com juncos. Quatro lotes com silhueta/material próprios: mercearia da Lúcia (frontão escalonado, telhado verde, chaminé de pedra), casa do Teo (empena em ardosia azul, galpão de redes sobre a lagoa, rack de peixe, barco), oficina do Bento (telhado de uma água, vão aberto, pátio de lenha), cabana abandonada (palha afundada, cerca caída).
+- **Interiores distintos:** Teo 11x9 (porta à esquerda, circulação em L), oficina 15x10 (bancada-ilha com anel de circulação), mercearia 16x12 (ainda com a saída da casa; pendência).
+- **Profundidade:** mecânica **Observar** (`ler`, 0 energia) com micro-histórias ambientais; Bento como atendente fixo (7h-18h); rotina do Teo ligada ao ofício (lagoa do povoado → praça → quintal → lagoa da fazenda).
+- **Regra permanente nova:** gate `mm12_id_tests` (160 checagens) barra casas diferenciadas só por cor: silhueta, famílias de telhado, quintal com peças próprias, interior com planta própria, circulação a pé.
+- Estado: CANDIDATO. Nada aprovado artisticamente (Yan decide, Jarbas audita). Pendente: interior da mercearia com planta própria, moradores caminhantes, vegetação/terreno, culturas, fauna, reorganização estrutural da fazenda (x<40).

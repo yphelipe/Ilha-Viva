@@ -187,26 +187,66 @@ def _via(x0, x1, y0, y1):
     for yy in range(y0, y1 + 1):
         for xx in range(x0, x1 + 1):
             rows[yy][xx] = "p"
-_via(40, 51, 20, 21)            # estrada (continua a que saia da fazenda)
-_via(53, 61, 18, 22)            # praca (9x5, com mobiliario: caixotes, barris e quadro de avisos)
-_via(49, 50, 17, 19)            # trilha ate a porta da mercearia (porta desenhada em dx 5..6)
-_via(56, 59, 13, 13)            # quintal da casa do Teo
-_via(57, 58, 14, 17)            # trilha da porta do Teo ate a praca
+# --- POVOADO v2 (MM12-ID): reorganizacao ESTRUTURAL. Principio: a vida do povoado gira em torno da PRACA (centro), a estrada da fazenda entra por ela, e cada lote fica
+# ligado a ela por uma trilha propria e com FUNCAO: mercearia a noroeste (fachada para a praca), casa do Teo (pescador) no NORTE junto a LAGOA DO POVOADO (ele pesca da porta do galpao),
+# oficina do Bento a LESTE (patio de lenha, estrada de carga), cabana abandonada a noroeste (fora do circuito, natureza retomando). Terreno: g/p/w; construcao nunca sobre 'p'/'w'.
+brush([(38.5, 20.6), (42.0, 21.3), (46.0, 21.9), (50.0, 21.2), (53.5, 20.3)], 1.3)        # estrada da fazenda: onda suave ate a praca
+for yy in range(H):                                                                        # praca ORGANICA (elipse deformada), nao um retangulo
+    for xx in range(40, W):
+        ang_ = math.atan2((yy + 0.5 - 20.2) / 3.0, (xx + 0.5 - 57.5) / 4.7)
+        k_ = 1.0 + 0.10 * math.sin(3 * ang_ + 0.4) + 0.07 * math.sin(5 * ang_ + 1.3)
+        if ((xx + 0.5 - 57.5) / 4.7) ** 2 + ((yy + 0.5 - 20.2) / 3.0) ** 2 <= k_ * k_:
+            rows[yy][xx] = "p"
+for yy in range(H):                                                                        # lagoa do povoado (nordeste): fonte de pesca do Teo e habitat de juncos
+    for xx in range(40, W):
+        ang_ = math.atan2((yy + 0.5 - 5.6) / 3.6, (xx + 0.5 - 68.3) / 3.2)
+        k_ = 1.0 + 0.13 * math.sin(3 * ang_ + 0.5) + 0.09 * math.sin(5 * ang_ + 2.0)
+        if ((xx + 0.5 - 68.3) / 3.2) ** 2 + ((yy + 0.5 - 5.6) / 3.6) ** 2 <= k_ * k_:
+            rows[yy][xx] = "w"
+brush([(57.4, 17.6), (57.0, 15.4), (58.4, 13.4), (60.2, 12.2)], 0.95)                       # praca -> porta do Teo
+brush([(58.6, 12.4), (63.4, 12.0), (65.0, 11.0), (65.4, 10.0)], 0.8)                        # quintal do Teo -> margem da lagoa (galpao de redes)
+brush([(49.8, 17.4), (49.8, 19.2), (50.6, 20.8)], 0.95)                                    # porta da mercearia -> estrada
+brush([(61.3, 20.2), (64.5, 19.7), (68.0, 19.2), (69.6, 18.7)], 1.0)                        # praca -> porta da oficina (estrada de carga)
 rv = random.Random(7712)
 def _casa_povo(i, tipo, x0, y0, cols, linhas, gat=None):
-    """MM12-1: construcoes do povoado com arte PROPRIA (mercearia 122x94 = 8x6 celulas, casa do Teo 88x76 = 6x5). Pegada = todas as celulas da caixa da arte."""
+    """Construcoes do povoado com arte PROPRIA. Pegada = todas as celulas da caixa da arte; as portas desenhadas ficam DENTRO da pegada e o gatilho `sala:` fica na celula logo abaixo."""
     bl_ = [[dx, dy] for dx in range(0, cols) for dy in range(-(linhas - 1), 1)]
+    for dx in range(0, cols):
+        for dy in range(-(linhas - 1), 1):
+            if 0 <= y0 + dy < H and x0 + dx < W:
+                rows[y0 + dy][x0 + dx] = "g"
     obj(i, tipo, x0, y0, bl_, gat or [])
-_casa_povo("mercearia", "mercearia", 44, 16, 8, 6, [{"dx": 5, "dy": 1, "tipo": "sala:mercearia"}, {"dx": 6, "dy": 1, "tipo": "sala:mercearia"}])    # porta da mercearia (arte propria, porta desenhada em dx 5..6): entra na sala; o balcao com o catalogo fica DENTRO
-_casa_povo("casa_teo", "casa_teo", 56, 12, 6, 5)                                                                                       # casa do Teo: porta em dx=1 (entrada = celula 57,13)
+def _ler(i, tipo, x, y, bl, texto, dx=0):
+    """Objeto de cenario com micro-historia: o jogador observa de frente (gatilho 'ler' na celula bloqueada)."""
+    obj(i, tipo, x, y, bl, [{"dx": dx, "dy": 0, "tipo": "ler", "texto": texto}])
+_casa_povo("mercearia", "mercearia", 44, 16, 8, 6, [{"dx": 5, "dy": 1, "tipo": "sala:mercearia"}, {"dx": 6, "dy": 1, "tipo": "sala:mercearia"}])    # Lucia: comercio, fachada para a praca (toldo, vitrine)
+_casa_povo("casa_teo", "casa_teo", 58, 10, 7, 6, [{"dx": 2, "dy": 1, "tipo": "sala:teo"}])                                                    # Teo: empena de ardosia + galpao de redes voltado para a lagoa; porta em dx=2
+_casa_povo("oficina", "oficina", 64, 17, 8, 6, [{"dx": 5, "dy": 1, "tipo": "sala:oficina"}, {"dx": 6, "dy": 1, "tipo": "sala:oficina"}])      # Bento: uma agua, vao aberto da bancada; porta do escritorio em dx 5..6
+_casa_povo("ruina", "ruina", 43, 8, 6, 5, [])                                                                                              # cabana abandonada (gancho de restauracao); sem entrada
+objects[-1]["gatilhos"] = [{"dx": 3, "dy": 0, "tipo": "ler", "texto": "Cabana abandonada: o telhado cedeu, a lareira ainda e de pedra."}, {"dx": 4, "dy": 0, "tipo": "ler", "texto": "Cabana abandonada: o telhado cedeu, a lareira ainda e de pedra."}]
 obj("placa_povoado", "placa", 41, 19, [[0, 0]])
-obj("placa_mercearia", "placa", 52, 17, [[0, 0]])                # indica a mercearia ao lado da trilha da porta (nao tapa a vitrine)
-# mobiliario da praca (arte original ja existente: caixa_a e o barril do reservatorio; sem arte nova)
-obj("vcaixote1", "caixote", 54, 18, [[0, 0], [1, 0]])
-obj("vbarril1", "barril", 57, 18, [[0, 0], [1, 0]])
-obj("vquadro", "placa", 60, 18, [[0, 0]])
-obj("vcaixote2", "caixote", 55, 22, [[0, 0], [1, 0]])
-obj("vbarril2", "barril", 59, 22, [[0, 0], [1, 0]])                                                                                                      # placa de boas-vindas, sem gatilho
+obj("placa_mercearia", "placa", 51, 19, [[0, 0]])                                          # ao lado da trilha da porta da mercearia
+# PRACA: barraca (noroeste), poco (centro), quadro (nordeste), banco (sul). Sem retangulo de mobiliario: cada peca tem funcao e texto.
+_ler("vmesa", "mesa_feira", 53, 18, [[0, 0], [1, 0], [2, 0]], "Barraca da praca: dia de feira, cada morador monta a sua.", 1)
+_ler("vpoco", "poco", 56, 19, [[0, -1], [1, -1], [0, 0], [1, 0]], "Poco da praca: agua fria e doce. A corda e nova, o balde nao.")
+_ler("vquadro", "placa", 60, 18, [[0, 0]], "Quadro: encomendas na oficina, feira de estacao na praca.")
+_ler("vbanco1", "banco", 53, 22, [[0, 0], [1, 0]], "Banco gasto no meio: Teo almoca aqui em silencio.")
+# MERCEARIA (comercio): caixotes de produto e banco de prosa diante da vitrine
+_ler("vcaixote1", "caixote", 44, 17, [[0, 0], [1, 0]], "Caixotes da Lucia: 'so um por freguês', diz o bilhete.")
+_ler("vbanco2", "banco", 51, 17, [[0, 0], [1, 0]], "Banco da porta: freguês cansado, prosa garantida.")
+# QUINTAL DO TEO (pescador, tímido): peixe secando, barco encalhado, juncos na margem. Tudo ligado ao oficio e a lagoa.
+_ler("vrack", "rack_peixe", 54, 8, [[0, 0], [1, 0], [2, 0]], "Peixe secando: Teo salga so o que sobrou da feira.", 1)
+_ler("vbarco", "barco", 66, 10, [[0, 0], [1, 0], [2, 0]], "Barco remendado: mais tabua nova que casco velho.", 1)
+# OFICINA (Bento, marceneiro): patio de lenha de pinho e barris de resina
+_ler("vlenha1", "lenha", 62, 16, [[0, 0], [1, 0]], "Lenha de pinho para o fogareiro. Cheiro de resina.")
+_ler("vcaixote2", "caixote", 62, 17, [[0, 0], [1, 0]], "Tabuas serradas aguardando a encomenda do telhado.")
+_ler("vbarril3", "barril", 69, 21, [[0, 0], [1, 0]], "Barril de resina de pinheiro: a cola da oficina.")
+_ler("vlenha2", "lenha", 66, 21, [[0, 0], [1, 0]], "Lenha cortada por tamanho; Bento nao mistura.")
+# Varal da Lucia (mora sobre a mercearia): toalhas de balcao e aventais, na lateral leste da loja
+_ler("vvaral", "varal", 52, 13, [[0, 0], [1, 0], [2, 0]], "Aventais e toalhas de balcao da Lucia, sempre limpos.", 1)
+# CABANA ABANDONADA: cerca caida, arbustos e pedras retomando o terreno
+_ler("vcerca", "cerca_quebrada", 43, 9, [[0, 0], [1, 0], [2, 0]], "Cerca caida: ninguem repoe tabua aqui ha anos.", 2)
+obj("vruarb1", "arbusto", 42, 9, [[0, 0]]); obj("vruarb2", "arbusto", 49, 9, [[0, 0]]); obj("vruped", "pedra", 47, 10, [[0, 0]])
 def _livre_v(x, y):
     if not (40 <= x < W and 0 <= y < H) or rows[y][x] != "g":
         return False
@@ -217,7 +257,7 @@ vt = 0
 def _arv_v(x, y):
     global vt
     perto_via = any(rows[y + dy][x + dx] == "p" for dx in range(-2, 3) for dy in range(-2, 3) if 0 <= y + dy < H and 0 <= x + dx < W)
-    perto_obj = any(o["tipo"] in ("caixote", "barril", "placa", "mercearia", "casa_teo") and abs(o["x"] - x) <= 3 and abs(o["y"] - y) <= 2 for o in objects)
+    perto_obj = any(o["tipo"] in ("caixote", "barril", "placa", "mercearia", "casa_teo", "oficina", "ruina", "poco", "mesa_feira", "banco", "lenha", "rack_peixe", "barco", "cerca_quebrada") and abs(o["x"] - x) <= 3 and abs(o["y"] - y) <= 2 for o in objects)
     if _livre_v(x, y) and not perto_via and not perto_obj and not any(o["tipo"] in ("arvore", "pinheiro") and abs(o["x"] - x) + abs(o["y"] - y) < 3 for o in objects):
         obj(f"varv{vt}", "pinheiro" if rv.random() < 0.34 else "arvore", x, y, [[0, 0]]); vt += 1
 for yy in range(H):
@@ -242,6 +282,29 @@ for k in range(8):
         x, y = cx + int(round(rv.gauss(0, 1.1))), cy + int(round(rv.gauss(0, 0.9)))
         if _livre_v(x, y) and not any(o["x"] == x and o["y"] == y for o in objects):
             obj(f"vflor{k}_{j}", "flor" if rv.random() < 0.55 else "flor2", x, y, [])
+# QUINTAL DA FAZENDA (protagonista: quem cultiva, cria galinhas e despacha a colheita): lenha cortada do lado da casa e caixa de remessa com bandeira; entram DEPOIS da aleatoriedade.
+def _limpa_flores(cells):
+    objects[:] = [o for o in objects if not ((o["x"], o["y"]) in cells and o["tipo"] in ("flor", "flor2"))]
+    assert all(rows[y][x] in "gp" for (x, y) in cells) and not any((o["x"] + b[0], o["y"] + b[1]) in cells for o in objects for b in o["bloqueia"]), cells
+_c1 = {(2, 6), (3, 6)}; _limpa_flores(_c1)
+_ler("flenha", "lenha", 2, 6, [[0, 0], [1, 0]], "Lenha cortada com o machado, empilhada por tamanho.")
+# Juncos e taboas na margem da lagoa do povoado (habitat da pesca do Teo); gerador proprio, so em grama que toca a agua.
+_rj = random.Random(8803)
+_mj = [(x, y) for y in range(H) for x in range(40, W) if rows[y][x] == "g" and any(0 <= y + dy < H and 0 <= x + dx < W and rows[y + dy][x + dx] == "w" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+_oc = {(o["x"] + b[0], o["y"] + b[1]) for o in objects for b in o["bloqueia"]}
+_tj = []
+for (x, y) in _mj:
+    if (x, y) in _oc or (x, y) == (65, 10) or any(abs(x - a) + abs(y - b) < 3 for a, b in _tj):
+        continue
+    if _rj.random() < 0.8:
+        _tj.append((x, y))
+for i_, (x, y) in enumerate(_tj):
+    objects[:] = [o for o in objects if not ((o["x"], o["y"]) == (x, y) and o["tipo"] in ("flor", "flor2"))]
+    obj(f"vtaboa{i_}", "taboa" if _h(x, y, 71) < 0.5 else "junco", x, y, [])
+# Flores silvestres retomando a cabana abandonada (sem colisao).
+for i_, (x, y) in enumerate([(42, 8), (48, 10), (44, 11), (47, 12), (43, 12), (49, 11), (45, 9), (48, 9)]):
+    if _livre_v(x, y) and not any((o["x"], o["y"]) == (x, y) for o in objects):
+        obj(f"vruflor{i_}", "flor" if i_ % 2 == 0 else "flor2", x, y, [])
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)
@@ -266,6 +329,34 @@ salas = {"mercearia": {"nome": "Mercearia", "w": 16, "h": 12, "rows": _rows2, "a
                      {"id": "sacos", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(1, 9, 1, 10)},
                      {"id": "barris", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
          "balcao": _bl(2, 6, 2, 6) + _bl(6, 6, 13, 6), "conversar": _bl(3, 6, 5, 6), "atendente": {"id": "lucia", "cell": [4, 5]}, "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 10], "fora": [50, 18], "abre": 480, "fecha": 1200}}
+# MM12-ID: salas com PLANTA PROPRIA (tamanho, porta e circulacao diferentes). Implantacao medida sobre a arte (celulas de 16 px).
+# TEO 11x9 (176x144): porta embaixo a esquerda (3..4), fogao+cesto na parede de fundo, cama a direita, mesa de peixe no centro-esquerda. Circulacao em L pelas laterais.
+_rt = ["#" * 11] * 3 + ["#" + "f" * 9 + "#"] * 5 + ["###ff######"]
+salas["teo"] = {"nome": "Casa do Teo", "w": 11, "h": 9, "rows": _rt, "arte": "sprites/interior_teo_f1",
+    "objetos": [{"id": "fogao", "tipo": "fogao", "x": 0, "y": 0, "bloqueia": _bl(3, 3, 5, 4)},
+                {"id": "cesto", "tipo": "cesto", "x": 0, "y": 0, "bloqueia": _bl(6, 3, 8, 3)},
+                {"id": "cama", "tipo": "cama", "x": 0, "y": 0, "bloqueia": _bl(9, 3, 9, 6)},
+                {"id": "mesa", "tipo": "mesa", "x": 0, "y": 0, "bloqueia": _bl(3, 5, 6, 6)}],
+    "leituras": [{"cells": _bl(3, 4, 5, 4), "texto": "O caldeirao ferve sempre: Teo so come o que pesca."},
+                 {"cells": _bl(6, 3, 8, 3), "texto": "Isca, sal e anzol. Cada coisa na sua caixa."},
+                 {"cells": _bl(9, 4, 9, 6), "texto": "Cama arrumada. Uma vara de pesca espera ao lado."},
+                 {"cells": _bl(3, 6, 6, 6), "texto": "Mesa de limpar peixe. As espinhas vao para o adubo."}],
+    "saida": [[3, 8], [4, 8]], "spawn": [4, 7], "fora": [60, 12]}
+# OFICINA 15x10 (240x160): porta embaixo a DIREITA (11..12), bancada-ilha central (anel de circulacao), torno a esquerda, fogareiro e escritorio a direita. Bento fica atras da bancada.
+_ro = ["#" * 15] * 4 + ["#" + "f" * 13 + "#"] * 5 + ["#" * 11 + "ff" + "##"]
+salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "arte": "sprites/interior_oficina_f1",
+    "objetos": [{"id": "torno", "tipo": "torno", "x": 0, "y": 0, "bloqueia": _bl(1, 4, 3, 4)},
+                {"id": "escritorio", "tipo": "escritorio", "x": 0, "y": 0, "bloqueia": _bl(12, 4, 14, 4)},
+                {"id": "bancada", "tipo": "bancada", "x": 0, "y": 0, "bloqueia": _bl(5, 5, 10, 6)},
+                {"id": "balde", "tipo": "balde", "x": 0, "y": 0, "bloqueia": _bl(13, 6, 14, 7)},
+                {"id": "caixa", "tipo": "caixa", "x": 0, "y": 0, "bloqueia": _bl(1, 6, 1, 8)}],
+    "conversar": _bl(7, 6, 9, 6), "atendente": {"id": "bento", "cell": [8, 4], "arte": "sprites/bento_oficina"},
+    "leituras": [{"cells": _bl(5, 6, 6, 6) + _bl(10, 6, 10, 6), "texto": "Bancada de Bento: cada tabua marcada a lapis."},
+                 {"cells": _bl(12, 4, 13, 4), "texto": "Caderno de encomendas: o telhado da cabana velha, tres portas."},
+                 {"cells": _bl(1, 4, 3, 4), "texto": "Torno e serra: o barulho que a vila reconhece ao amanhecer."},
+                 {"cells": _bl(1, 6, 1, 8), "texto": "Caixa de pregos separados por tamanho."},
+                 {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
+    "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))

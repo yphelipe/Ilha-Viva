@@ -98,7 +98,7 @@ func gatilho(c: Vector2i) -> Dictionary:
 			continue
 		for g in o.get("gatilhos", []):
 			if Vector2i(int(o.x) + int(g.dx), int(o.y) + int(g.dy)) == c:
-				return {"obj": o.id, "tipo": g.tipo}
+				return {"obj": o.id, "tipo": g.tipo, "texto": String(g.get("texto", ""))}
 	return {}
 
 ## Dados da sala por id: "casa" = interior original; outros ids vem de `salas` (MM12-1).
@@ -146,6 +146,14 @@ func sala_conversar(c: Vector2i, loc: String) -> bool:
 		if Vector2i(int(q[0]), int(q[1])) == c:
 			return true
 	return false
+
+## Micro-historia da sala (MM12-ID): objetos com `leituras` [{cells, texto}] mostram um texto curto ao serem observados de frente. "" = nada a ler.
+func sala_leitura(c: Vector2i, loc: String) -> String:
+	for l in sala_dados(loc).get("leituras", []):
+		for q in l.cells:
+			if Vector2i(int(q[0]), int(q[1])) == c:
+				return String(l.texto)
+	return ""
 
 ## Horario de funcionamento (minutos do dia): sem `abre` a sala esta sempre aberta.
 func sala_aberta(loc: String, minuto: float) -> bool:
