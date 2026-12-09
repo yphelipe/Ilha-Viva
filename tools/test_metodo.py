@@ -18,7 +18,8 @@ check("plano Teo via estado: dry-run validado", "DRY-RUN" in o and "validado" in
 rc, o = dry(["tools/gen_char.py", "scratch", "teo_d", "shy slim young man fisherman"])
 check("plano Teo do zero 32x32 com contorno seletivo", "DRY-RUN" in o and "selective outline" in o, o)
 rc, o = dry(["tools/gen_sprite.py", "galinheiro_e", "96", "109", "construcao", "galinheiro", "small chicken coop"])
-check("galinheiro: BLOQUEADO enquanto nao houver paleta/referencia de construcao APROVADA (nada e pago nem simulado)", "BLOQUEADO" in o and rc == 2 and "paleta" in o, o)
+check("galinheiro: com a paleta autoral EXPERIMENTAL o dry-run valida (pixflux, color_image forcado, nada e pago); sem lote autorizado nao ha pagamento",
+      "DRY-RUN" in o and "/create-image-pixflux" in o and rc == 0, o)
 rc, o = dry(["tools/gen_anim.py", "teo", "walk", "south"])
 check("plano caminhada: v3 + template_action=walking (enum oficial) + paleta forcada da acao, sem template_animation_id nao confirmado",
       "DRY-RUN" in o and '"template_action": "walking"' in o and "target_palette" in o and "template_animation_id" not in o, o)
@@ -44,11 +45,13 @@ import paleta_arquitetura as PA
 doc = json.load(open("Obsidian/paleta_arquitetura_proposta.json"))
 atv = json.load(open("tools/ativos_referencia.json"))
 check("paleta de arquitetura: proposta com status 'proposta', sem validador, PNG com o sha registrado",
-      doc["status"] == "proposta" and doc["validada_por"] is None and hashlib.sha256(open(PA.SAIDA_PNG, "rb").read()).hexdigest() == doc["sha256"], doc["status"])
+      doc["status"] in ("proposta", "experimental_autorizada") and doc["validada_por"] is None and hashlib.sha256(open(PA.SAIDA_PNG, "rb").read()).hexdigest() == doc["sha256"], doc["status"])
 check("paleta de arquitetura: <=64 cores, contorno nunca preto, verificacao automatica sem falhas",
       len(doc["cores"]) <= 64 and PA.verificar(doc["cores"])[0] == [], PA.verificar(doc["cores"])[0])
-check("paleta de arquitetura PROPOSTA nao libera a familia: paletas.construcao segue vazia e paletas_autorais.arquitetura=proposta",
-      atv["paletas"]["construcao"] == [] and atv["paletas_autorais"]["arquitetura"]["status"] == "proposta", atv["paletas"])
+check("paleta de arquitetura em uso EXPERIMENTAL (MM08): libera so como fonte de cores; NAO entra em aprovados; resultados seguem candidatos",
+      atv["paletas"]["construcao"] == [PA.SAIDA_PNG] and atv["paletas_autorais"]["arquitetura"]["status"] in ("experimental_autorizada", "validada_yan")
+      and PA.SAIDA_PNG not in (atv["aprovados"] if isinstance(atv["aprovados"], list) else list(atv["aprovados"])) and not M.referencia_status(PA.SAIDA_PNG)[0]
+      and M.paleta_autoral_permitida(PA.SAIDA_PNG), atv["paletas"])
 tmp = Path(tempfile.mkdtemp())
 for rel in (PA.SAIDA_PNG, PA.SAIDA_JSON, "tools/ativos_referencia.json"):
     (tmp / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(rel, tmp / rel)
@@ -67,5 +70,5 @@ finally:
     PA.ROOT = raiz0
 check("validacao do Yan: PNG adulterado apos a proposta e recusado; PNG intacto libera paletas.construcao e registra o validador",
       adulterada and a2["paletas"]["construcao"] == [PA.SAIDA_PNG] and d2["status"] == "validada_yan" and d2["validada_por"] == "Yan", (adulterada, a2["paletas"]))
-check("o repositorio real continua com a paleta so PROPOSTA depois do teste (nada foi liberado)", json.load(open("tools/ativos_referencia.json"))["paletas"]["construcao"] == [])
+check("o teste nao alterou o repositorio real: paleta segue EXPERIMENTAL (nunca validada_yan por teste)", json.load(open("tools/ativos_referencia.json"))["paletas_autorais"]["arquitetura"]["status"] == "experimental_autorizada")
 sys.exit(1 if fails else 0)

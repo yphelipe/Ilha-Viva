@@ -1,6 +1,6 @@
 {
  "nome": "arquitetura_autoral_v1",
- "status": "proposta",
+ "status": "experimental_autorizada",
  "validada_por": null,
  "arquivo": "tools/paletas/arquitetura_autoral_v1.png",
  "sha256": "ec1509508880b5cec1fdace149b1f6fe6c320c58d9e145dd0e87a8e21508491c",
@@ -281,5 +281,6 @@
   "nao_copia": "menor distancia a uma cor dominante Stardew local: 3.3 (minimo exigido 2: nenhum hex identico); mediana 8.1; 1103 cores dominantes comparadas"
  },
  "uso": "familia 'construcao' (casa, galinheiro, celeiro, deposito, poco, cercas): bitforge/pixflux com color_image desta paleta (forcada)",
- "nota": "PROPOSTA. Nada pago usa esta paleta ate o Yan validar. Desbloqueio: python tools/paleta_arquitetura.py --validar-yan '<nome>'"
+ "nota": "PROPOSTA. Nada pago usa esta paleta ate o Yan validar. Desbloqueio: python tools/paleta_arquitetura.py --validar-yan '<nome>'",
+ "autorizada_por": "Yan (MM08, 09/12/2026)"
 }

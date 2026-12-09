@@ -87,6 +87,21 @@ def cores_aprovadas():
     return _CACHE_CORES[chave]
 
 
+def paleta_autoral_permitida(caminho):
+    """Paleta autoral liberada SO como fonte de cores (color_image): status experimental_autorizada ou validada_yan. NAO torna aprovado nenhum resultado e nao serve de style/init."""
+    rel = _rel(caminho)
+    for nome, d in _ativos().get("paletas_autorais", {}).items():
+        if d.get("arquivo") == rel and d.get("status") in ("experimental_autorizada", "validada_yan"):
+            return True
+    return False
+
+
+def exigir_fonte_paleta(caminho):
+    if paleta_autoral_permitida(caminho):
+        return caminho
+    return exigir_aprovado(caminho)
+
+
 def paleta_fontes(familia):
     """Ativos aprovados que definem a paleta da familia ('personagem', 'construcao', 'objeto'). Lista vazia = familia SEM referencia aprovada: nao se paga geracao."""
     return list(_ativos().get("paletas", {}).get(familia, []))
@@ -118,7 +133,7 @@ def paleta_familia(caminhos=None, max_cores=48):
     """Cores (hex) mais usadas dos ativos aprovados da familia. Deterministico (ordem por frequencia, depois valor)."""
     cont = collections.Counter()
     for c in caminhos or APROVADOS_PALETA:
-        exigir_aprovado(c)
+        exigir_fonte_paleta(c)
         a = np.array(Image.open(ROOT / c).convert("RGBA"))
         for px in a[a[..., 3] > 25][:, :3]:
             cont[tuple(int(v) for v in px)] += 1
@@ -134,7 +149,7 @@ def paleta_png(caminhos, destino, max_cores=64):
     """Imagem-amostra das cores da familia (uma cor por pixel, 1 linha) para color_image (paleta forcada). So ativos APROVADOS nossos."""
     cont = collections.Counter()
     for c in caminhos:
-        exigir_aprovado(c)
+        exigir_fonte_paleta(c)
         a = np.array(Image.open(ROOT / c).convert("RGBA"))
         for px in a[a[..., 3] > 25][:, :3]:
             cont[tuple(int(v) for v in px)] += 1
@@ -229,7 +244,7 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
     for ptr, org in origens.items():          # origem declarada de imagem que nao esta no corpo: tambem barrada se for Stardew/reprovada
         if ptr not in no_corpo:
             for arq in ([org] if isinstance(org, (str, Path)) else org):
-                ok, motivo = referencia_status(arq)
+                ok, motivo = origem_status(ptr, arq)
                 if not ok:
                     erros.append(f"imagem {ptr}: {motivo}")
     # 6) cores da paleta forcada: so cores dos ativos aprovados
@@ -253,12 +268,19 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
     return erros
 
 
+def origem_status(ptr, arq):
+    """Como referencia_status, mas a paleta autoral em uso experimental/validada vale SO para a imagem de paleta (/color_image); nunca para style/init."""
+    if ptr.endswith("color_image") and paleta_autoral_permitida(arq):
+        return True, ""
+    return referencia_status(arq)
+
+
 def _checar_origem(ptr, obj, org):
     """Origem de uma imagem do corpo: arquivo unico (hash do arquivo == hash dos bytes enviados) ou lista (imagem derivada: paleta_png, cores contidas nas fontes)."""
     erros = []
     fontes = [org] if isinstance(org, (str, Path)) else list(org)
     for arq in fontes:
-        ok, motivo = referencia_status(arq)
+        ok, motivo = origem_status(ptr, arq)
         if not ok:
             erros.append(f"imagem {ptr}: {motivo}")
     if erros:
@@ -430,6 +452,8 @@ CUSTOS = {
     "animar_skeleton_v3": {"valor": 4.0, "fonte": "doc", "base": "2-4 geracoes por direcao (teto)"},
     "animar_pixminimax": {"valor": 1.0, "fonte": "doc", "base": "64x64 com 8 quadros = 1 geracao por direcao"},
     "estado_personagem": {"valor": 10.0, "fonte": "ledger", "endpoint": "/create-character-state", "base": "OBSERVADO 10.0 (MM07, C_char_teo_d): o estado regenera a linhagem da base (giros + animacoes); NAO e 2.0 como a estimativa supunha"},
+    "pixflux": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixflux", "base": "OBSERVADO 1.0 em 19 chamadas (<=128x128, com/sem color_image)"},
+    "pixen": {"valor": 1.0, "fonte": "ledger", "endpoint": "/create-image-pixen", "base": "OBSERVADO 1.0 em 44 chamadas"},
     "bitforge": {"valor": 1.0, "fonte": "nao_verificado", "base": "create-image-bitforge: custo nao documentado e nunca usado no ledger (pixen/pixflux = 1.0)"},
 }
 

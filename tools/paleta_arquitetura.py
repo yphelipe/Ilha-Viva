@@ -190,7 +190,30 @@ def validar_yan(quem):
     print("paleta validada por", quem, "-> paletas.construcao liberada")
 
 
+def uso_experimental(quem):
+    """MM08: Yan autorizou a paleta como fonte de cores EXPERIMENTAL. Nao e aprovacao: nao entra em 'aprovados' (nem como style/init) e nenhuma construcao gerada fica aprovada."""
+    doc = json.loads((ROOT / SAIDA_JSON).read_text())
+    p = ROOT / SAIDA_PNG
+    if hashlib.sha256(p.read_bytes()).hexdigest() != doc["sha256"]:
+        raise SystemExit("o PNG da paleta mudou desde a proposta (sha256): gere e apresente de novo")
+    if doc["status"] == "validada_yan":
+        raise SystemExit("ja validada pelo Yan; nada a fazer")
+    doc["status"], doc["autorizada_por"] = "experimental_autorizada", quem
+    (ROOT / SAIDA_JSON).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    a = json.loads((ROOT / "tools/ativos_referencia.json").read_text())
+    pa = a["paletas_autorais"]["arquitetura"]
+    pa["status"], pa["autorizada_por"] = "experimental_autorizada", quem
+    pa["nota"] = ("MM08: Yan autorizou o uso EXPERIMENTAL como paleta forcada (color_image). NAO e aprovacao automatica das construcoes resultantes: "
+                  "cada construcao segue candidata ate o Yan aprovar; a paleta nao entra em 'aprovados' (nao serve de style/init). "
+                  "Validacao definitiva: python tools/paleta_arquitetura.py --validar-yan '<nome>'")
+    a["paletas"]["construcao"] = [SAIDA_PNG]
+    (ROOT / "tools/ativos_referencia.json").write_text(json.dumps(a, indent=1, ensure_ascii=False) + "\n")
+    print("paleta de arquitetura em uso EXPERIMENTAL (autorizada por", quem + "): paletas.construcao liberada como fonte de cores; construcoes seguem candidatas")
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--uso-experimental":
+        return uso_experimental(sys.argv[2])
     if len(sys.argv) > 2 and sys.argv[1] == "--validar-yan":
         return validar_yan(sys.argv[2])
     cores = montar()

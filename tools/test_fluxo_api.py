@@ -81,7 +81,7 @@ class Api:
         if metodo == "POST":
             if path == "/characters/animations":
                 j = f"job{len(s.jobs)}"; s.jobs[j] = ("anim", body); s.saldo -= s.custo; return 200, {"background_job_id": j}
-            if path == "/create-image-bitforge":
+            if path in ("/create-image-bitforge", "/create-image-pixflux"):
                 s.saldo -= s.custo; return 200, {"image": {"type": "base64", "base64": base64.b64encode(s.sprite).decode()}}
             if path in ("/create-character-v3", "/create-character-state"):
                 j = f"job{len(s.jobs)}"; s.jobs[j] = ("char", body); s.saldo -= s.custo * 2; return 200, {"background_job_id": j}
@@ -101,8 +101,7 @@ def ambiente(paleta_construcao=False, go=True, nao_verificado=True):
     T = Path(tempfile.mkdtemp(prefix="plfluxo_"))
     (T / "tools").mkdir(); (T / "godot/art/characters").mkdir(parents=True); (T / "ledger").mkdir()
     reg = json.loads((REAL / "tools/ativos_referencia.json").read_text())
-    if paleta_construcao:
-        reg["paletas"]["construcao"] = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"]
+    reg["paletas"]["construcao"] = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"] if paleta_construcao else []
     (T / "tools/ativos_referencia.json").write_text(json.dumps(reg))
     shutil.copytree(PROTA, T / "godot/art/characters/fazendeira_b", ignore=shutil.ignore_patterns("*.import"))
     for rel in ("godot/art/sprites/galinheiro_c3.png", "art_rejeitados/galinheiro_c1.png", "godot/art/characters/teo/Idle_rotations_south.png"):   # ativos REPROVADOS reais (para tentar usa-los)
@@ -389,7 +388,7 @@ check("custos: animar_v3 (sem enhance) cobre o maximo OBSERVADO sem enhance; ani
       M.custo("animar_v3") >= max(x for x in reais if x <= 1.0) and M.custo("animar_v3_enhance") >= max(reais) and M.custo("personagem_zero32") >= obs["/create-character-v3"][1], (reais[:3], obs))
 check("custos: caminhada real = 1.0/direcao (nao 2.0); 34 chamadas observadas", max(reais) <= 1.05 and len(reais) >= 34, obs["/characters/animations"])
 with ambiente(paleta_construcao=True, nao_verificado=False) as (T, api), mudo():
-    r = pl_fluxo.sprite("coop_ok", 40, 40, "construcao", "galinheiro", "coop")
+    r = pl_fluxo.sprite("coop_ok", 40, 40, "construcao", "galinheiro", "coop", motor="bitforge")
     n = len(api.chamadas)
 check("custos: endpoint com custo NAO verificado (bitforge) exige confirmacao explicita; sem ela nada e pago", not r.get("ok") and n == 0, (r, n))
 check("custos: create-character-state passou a custo OBSERVADO 10.0 (MM07), nao a estimativa 2.0", M.custo("estado_personagem") >= 10.0 and M.CUSTOS["estado_personagem"]["fonte"] == "ledger", M.CUSTOS["estado_personagem"])
@@ -472,6 +471,32 @@ with ambiente(paleta_construcao=True) as (T, api), mudo():
     n = len(api.chamadas)
     fica = lock.exists()
 check("orcamento: lock interprocesso impede POST concorrente e nao apaga lock alheio", not r[0] and n == 0 and fica)
+
+
+# ---- MM08: pixflux + paleta autoral EXPERIMENTAL (nao aprova nada)
+with ambiente() as (T, api), mudo():
+    (T / "tools/paletas").mkdir(parents=True); shutil.copy(REAL / "tools/paletas/arquitetura_autoral_v1.png", T / "tools/paletas/arquitetura_autoral_v1.png")
+    reg = json.loads((T / "tools/ativos_referencia.json").read_text())
+    reg["paletas"]["construcao"] = ["tools/paletas/arquitetura_autoral_v1.png"]
+    reg["paletas_autorais"]["arquitetura"]["status"] = "experimental_autorizada"
+    (T / "tools/ativos_referencia.json").write_text(json.dumps(reg))
+    pal = np.array(Image.open(T / "tools/paletas/arquitetura_autoral_v1.png").convert("RGBA"))[0]
+    a = np.zeros((40, 40, 4), np.uint8)
+    for yy in range(8, 40):
+        for xx in range(4, 36):
+            a[yy, xx] = pal[(xx // 4 + yy // 4) % len(pal)]
+    api.sprite = png(Image.fromarray(a))
+    r_sem = pl_fluxo.sprite("arq_x", 40, 40, "construcao", "galinheiro", "coop")
+    ref_ok, _ = M.referencia_status("tools/paletas/arquitetura_autoral_v1.png")
+    r_style = pl_fluxo.sprite("arq_y", 40, 40, "construcao", "galinheiro", "coop", init_ref="tools/paletas/arquitetura_autoral_v1.png")
+    reg["paletas_autorais"]["arquitetura"]["status"] = "proposta"
+    (T / "tools/ativos_referencia.json").write_text(json.dumps(reg))
+    r_prop = pl_fluxo.sprite("arq_z", 40, 40, "construcao", "galinheiro", "coop")
+    chamadas = [c for c in api.chamadas if c[0] == "POST"]
+    m = manifesto(T)
+check("MM08 experimental: pixflux pago UMA vez com paleta autoral em color_image; resultado e CANDIDATO (nao aprovado); paleta nao e referencia aprovada nem serve de init; status 'proposta' bloqueia",
+      r_sem.get("ok") and chamadas == [("POST", "/create-image-pixflux")] and m["sprites/arq_x"]["status"] == "candidato" and not ref_ok
+      and r_style.get("bloqueado") == "referencia_nao_aprovada" and not r_prop.get("ok"), (r_sem, chamadas, r_style, r_prop))
 
 print("FLUXO_API_OK" if not fails else f"FLUXO_API_FALHAS {fails}")
 sys.exit(1 if fails else 0)

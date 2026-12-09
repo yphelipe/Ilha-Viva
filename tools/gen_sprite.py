@@ -1,6 +1,6 @@
 """CONSTRUCAO/OBJETO (metodo MM06). DRY-RUN por padrao (PL_GO=1 so apos autorizacao do Yan). Logica em tools/pl_fluxo.py (testada com API simulada).
 python tools/gen_sprite.py <id> <w> <h> <familia:construcao|objeto> <categoria_ledger> "<descricao>" [seed]
-Motor = bitforge (aceita style_image/init_image/color_image). Variaveis:
+Motor padrao = pixflux (custo OBSERVADO 1.0; color_image = paleta forcada; init_image aprovado). MOTOR=bitforge so com calibracao no ledger (custo nao verificado). Variaveis:
   STYLE_REF=<png>  INIT_REF=<png> INIT_STRENGTH=300   so ativos APROVADOS em tools/ativos_referencia.json (arte reprovada, art_rejeitados e Stardew sao barrados; hash conferido)
   PALETA="a.png,b.png"  fontes da paleta (aprovadas); padrao = paletas[familia] do registro. Registro vazio (construcao/objeto hoje) = BLOQUEADO, nada e pago.
   OBLIQUE=1       oblique_projection (3/4 frontal ortogonal); isometric fica SEMPRE false
@@ -14,5 +14,6 @@ rid, w, h, fam, cat, desc = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys
 seed = int(sys.argv[7]) if len(sys.argv) > 7 else None
 res = pl_fluxo.sprite(rid, w, h, fam, cat, desc, seed, lot=os.environ.get("LOT", "B"), style_ref=os.environ.get("STYLE_REF"), init_ref=os.environ.get("INIT_REF"),
                       paleta=[p for p in os.environ.get("PALETA", "").split(",") if p] or None, obliquo=os.environ.get("OBLIQUE", "1") == "1",
-                      style_strength=int(os.environ.get("STYLE_STRENGTH", "60")), init_strength=int(os.environ.get("INIT_STRENGTH", "300")))
+                      style_strength=int(os.environ.get("STYLE_STRENGTH", "60")), init_strength=int(os.environ.get("INIT_STRENGTH", "300")), motor=os.environ.get("MOTOR", "pixflux"),
+                      destino=os.environ.get("DESTINO", "godot/art/sprites"))
 sys.exit(0 if res.get("ok") or res.get("dry_run") else 2)

@@ -208,20 +208,32 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
 
 
 # ----------------------------------------------------------------------------------------------------------------------------- construcao / objeto
-def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300):
-    """Bitforge. Paleta = so de ativos APROVADOS da familia (vazia => nao paga); style/init de ativo aprovado; verificacao de paleta REAL (nao desligada)."""
+def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites"):
+    """motor 'pixflux' (padrao; custo OBSERVADO 1.0; color_image = paleta forcada, init_image opcional) ou 'bitforge' (custo nao verificado; style_image). Paleta = ativos APROVADOS ou paleta autoral
+    liberada (experimental/validada); vazia => nao paga. style/init so de ativo APROVADO. Verificacao de paleta REAL. Resultado e SEMPRE candidato."""
     fontes = paleta if paleta else M.paleta_fontes(fam)
     if not fontes:
         print(f"BLOQUEADO (nada foi pago): a familia '{fam}' nao tem ativo/paleta APROVADO em tools/ativos_referencia.json (ver nota_paletas); decisao do Yan necessaria")
         return {"ok": False, "bloqueado": "sem_paleta_aprovada", "familia": fam}
+    for f in fontes:
+        try:
+            M.exigir_fonte_paleta(f)
+        except ValueError as ex:
+            print(f"BLOQUEADO (nada foi pago): fonte de paleta nao liberada: {ex}")
+            return {"ok": False, "bloqueado": "paleta_nao_liberada", "motivo": str(ex)}
     for rotulo, arq in (("style_ref", style_ref), ("init_ref", init_ref)):
         ok_ref, motivo = M.referencia_status(arq) if arq else (True, "")
         if not ok_ref:
             print(f"BLOQUEADO (nada foi pago): {rotulo}: {motivo}")
             return {"ok": False, "bloqueado": "referencia_nao_aprovada", "motivo": motivo}
+    if motor == "pixflux" and style_ref:
+        print("BLOQUEADO (nada foi pago): pixflux nao aceita style_image; use INIT_REF (ativo aprovado) ou MOTOR=bitforge (custo nao verificado)")
+        return {"ok": False, "bloqueado": "pixflux_sem_style_image"}
     origens = {}
     body = {"description": M.ESTILO[fam] + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": "low top-down", "outline": M.OUTLINE,
-            "shading": M.SHADING, "detail": M.DETAIL, "isometric": False, "oblique_projection": bool(obliquo)}
+            "shading": M.SHADING, "detail": M.DETAIL, "isometric": False}
+    if motor == "bitforge":
+        body["oblique_projection"] = bool(obliquo)
     if seed is not None:
         body["seed"] = seed
     body["color_image"] = M.b64(M.paleta_png(fontes, f".pl_tmp/paleta/{rid}.png"))
@@ -230,7 +242,8 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
         body["style_image"] = M.b64(style_ref); body["style_strength"] = style_strength; origens["/style_image"] = style_ref
     if init_ref:
         body["init_image"] = M.b64(init_ref); body["init_image_strength"] = init_strength; origens["/init_image"] = init_ref
-    ok, r, e = pl.paid(f"{lot}_{rid}", lot, cat, M.custo("bitforge"), "/create-image-bitforge", body, note=desc[:120], familia=fam, origens=origens, custo_chave="bitforge")
+    ep = "/create-image-" + motor
+    ok, r, e = pl.paid(f"{lot}_{rid}", lot, cat, M.custo(motor), ep, body, note=desc[:120], familia=fam, origens=origens, custo_chave=motor)
     if not ok:
         return {"ok": False, "dry_run": bool((r or {}).get("dry_run")), "resposta": r}
     imgs = pl.images_in(r, [])
@@ -246,7 +259,7 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     def verifica(arqs):
         return {n: M.verificar_saida(Image.open(io.BytesIO(b)).convert("RGBA"), fam, hexes, None, None, None, M.PALETA_GUIA) for n, b in arqs.items()}
     buf = io.BytesIO(); im.save(buf, "PNG")
-    res = publicar({f"{rid}.png": buf.getvalue()}, "godot/art/sprites", verifica, e, "PixelLab /create-image-bitforge (metodo MM06)", e["id"], desc[:120], modo="arquivos")
+    res = publicar({f"{rid}.png": buf.getvalue()}, destino, verifica, e, f"PixelLab {ep} (metodo MM06/MM08)", e["id"], desc[:120], modo="arquivos")
     if res["ok"]:
         print("salvo", list(res["arquivos"].values()), im.size, "| NAO aprovado: comparar lado a lado no jogo e com Stardew (perspectiva 3/4 ortogonal) antes de integrar")
     return res
