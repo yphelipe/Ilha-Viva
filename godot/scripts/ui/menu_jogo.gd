@@ -15,12 +15,14 @@ var fonte: Font
 var cfg: Dictionary = {}
 var aba: String = "mochila"
 var mochila_pagina: int = 0
+var planejamento_pagina: int = 0
+const PLANEJAMENTO_CAP: int = 3
 const MOCHILA_COLS: int = 12
 const MOCHILA_CAP: int = 36                  # 12 x 3 slots por pagina
 var sel_item: String = ""
 var corpo: Control
 var status: Label
-const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
+const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["opcoes", "Opções"]]
 const LARG: float = 440.0
 const ALT: float = 260.0
 const NOMES_PERICIA := {"agricultura": "Agricultura", "pesca": "Pesca", "coleta": "Coleta", "culinaria": "Culinária"}
@@ -61,6 +63,7 @@ func _ir(id: String) -> void:
 	match id:
 		"mochila": _mochila()
 		"diario": _diario()
+		"planejar": _planejar()
 		"pericias": _pericias()
 		"amigos": _amigos()
 		"opcoes": _opcoes()
@@ -203,6 +206,56 @@ func _diario() -> void:
 	var quando: String = "hoje" if int(pf.dias) == 0 else ("em %d dia%s" % [int(pf.dias), "" if int(pf.dias) == 1 else "s"])
 	Estilo.rotulo(corpo, fonte, Vector2(0, ALT - 56 - 36), "%s %s: +%d%% em %s" % [pf.feira.nome, quando, int(pf.feira.bonus), pf.feira.premia], Color(1, 0.86, 0.45))
 	_dica(Vector2(0, ALT - 56 - 24), "Equipamento: " + ", ".join(mel))
+
+## Calendario agricola, previsao de sete dias e risco sazonal de cada cultura.
+func _planejar() -> void:
+	var destaque := Color(1, 0.86, 0.45)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Previsão: próximos 7 dias", destaque)
+	var semana: Array = sim.previsao_semana()
+	var climas := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}
+	for i in range(semana.size()):
+		var d: Dictionary = semana[i]
+		var x: float = i * 59.0
+		Estilo.rotulo(corpo, fonte, Vector2(x, 14), "%s %d %s" % [d.semana, int(d.dia_estacao), String(Defs.ESTACOES[int(d.estacao)]).substr(0, 3)])
+		var cor: Color = Color(0.65, 0.85, 1.0) if d.clima == "chuva" or d.clima == "neve" else Color.WHITE
+		Estilo.rotulo(corpo, fonte, Vector2(x, 27), String(climas.get(d.clima, d.clima)), cor)
+	var r: Dictionary = sim.resumo_lavoura()
+	Estilo.rotulo(corpo, fonte, Vector2(0, 44), "Hoje: %s | %d dia(s) após hoje nesta estação" % [sim.data_texto(), Defs.DIAS_ESTACAO - sim.dia_da_estacao()], destaque)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 57), "Plantadas: %d  |  Maduras: %d  |  Regar: %d  |  Livres: %d" % [r.plantadas, r.maduras, r.regar, r.livres])
+	Estilo.rotulo(corpo, fonte, Vector2(0, 75), "Plantio hoje: estimativa com rega diária, sem adubo", destaque)
+	var culturas: Array = Defs.CROPS.keys()
+	var paginas: int = maxi(1, ceili(float(culturas.size()) / PLANEJAMENTO_CAP))
+	planejamento_pagina = clampi(planejamento_pagina, 0, paginas - 1)
+	var inicio: int = planejamento_pagina * PLANEJAMENTO_CAP
+	for i in range(inicio, mini(inicio + PLANEJAMENTO_CAP, culturas.size())):
+		var id: String = String(culturas[i])
+		var plano: Dictionary = sim.previsao_plantio(id)
+		var y: float = 91.0 + (i - inicio) * 27.0
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | %d noites | sementes: %d" % [Defs.CROPS[id].nome, plano.noites, plano.sementes])
+		var msg: String
+		var cor: Color
+		match String(plano.estado):
+			"seguro":
+				var dia: int = int(plano.colheita_dia)
+				msg = "Colheita a partir de %s %d, ano %d" % [Defs.ESTACOES[sim.estacao(dia)], sim.dia_da_estacao(dia), sim.ano(dia)]
+				cor = Color(0.65, 0.95, 0.65)
+			"risco_estacao":
+				msg = "Risco: não amadurece antes da mudança de estação."
+				cor = Color(1.0, 0.72, 0.55)
+			_:
+				msg = "Fora de época para plantar."
+				cor = Color(1.0, 0.72, 0.55)
+		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), msg, cor)
+	if paginas > 1:
+		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(0, 181), Vector2(68, 16), "Anterior", func() -> void: _mudar_planejamento(-1), false)
+		anterior.disabled = planejamento_pagina == 0
+		Estilo.rotulo(corpo, fonte, Vector2(80, 184), "%d / %d" % [planejamento_pagina + 1, paginas])
+		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 181), Vector2(68, 16), "Próxima", func() -> void: _mudar_planejamento(1), false)
+		proxima.disabled = planejamento_pagina + 1 >= paginas
+
+func _mudar_planejamento(delta: int) -> void:
+	planejamento_pagina += delta
+	_ir("planejar")
 
 func _pericias() -> void:
 	var y: float = 0.0

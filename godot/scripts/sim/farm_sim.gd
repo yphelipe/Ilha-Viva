@@ -261,6 +261,52 @@ static func clima_do_dia(d: int) -> String:
 func previsao() -> String:
 	return clima_do_dia(day + 1)
 
+## Planejamento: consultas puras, sem alterar RNG, inventario, relogio ou save.
+func previsao_semana() -> Array[Dictionary]:
+	var dias: Array[Dictionary] = []
+	for i in range(1, 8):
+		var d: int = day + i
+		dias.append({"dia": d, "dia_estacao": dia_da_estacao(d), "estacao": estacao(d), "semana": dia_semana(d), "clima": clima_do_dia(d)})
+	return dias
+
+## Colheita mais cedo SEM adubo, com solo regado todas as noites.
+## A cultura precisa sobreviver inclusive na manha da colheita.
+func previsao_plantio(cultura: String, d: int = -1) -> Dictionary:
+	var inicio: int = day if d == -1 else d
+	if inicio < 1 or not Defs.CROPS.has(cultura):
+		return {"estado": "invalida"}
+	var dados: Dictionary = Defs.CROPS[cultura]
+	var noites: int = int(dados.dias)
+	var colheita: int = inicio + noites
+	var estado: String = "seguro"
+	if not estacao(inicio) in dados.estacoes:
+		estado = "fora_epoca"
+	else:
+		for dia in range(inicio + 1, colheita + 1):
+			if not estacao(dia) in dados.estacoes:
+				estado = "risco_estacao"
+				break
+	return {"estado": estado, "noites": noites, "colheita_dia": colheita, "sementes": int(inv.get(dados.semente_item, 0))}
+
+## Resumo dos canteiros existentes; plantas maduras nao precisam crescer.
+func resumo_lavoura() -> Dictionary:
+	var r: Dictionary = {"plantadas": 0, "maduras": 0, "regar": 0, "livres": 0}
+	for c in soil.keys():
+		var s: Dictionary = soil[c]
+		var cultura: String = String(s.get("cultura", ""))
+		if cultura == "":
+			if bool(s.get("lavrado", false)):
+				r.livres += 1
+			continue
+		if not Defs.CROPS.has(cultura):
+			continue
+		r.plantadas += 1
+		if int(s.get("idade", 0)) >= int(Defs.CROPS[cultura].dias):
+			r.maduras += 1
+		elif not bool(s.get("molhado", false)):
+			r.regar += 1
+	return r
+
 ## Feira do dia (Defs.FEIRAS) ou {}. `d` = dia absoluto (padrao: hoje).
 func feira_do_dia(d: int = -1) -> Dictionary:
 	return Defs.feira_em(estacao(d), dia_da_estacao(d))

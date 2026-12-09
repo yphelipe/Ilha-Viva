@@ -47,3 +47,7 @@ A entrega final não se declara equivalente/superior enquanto as frentes centrai
 ## Orçamento e continuidade
 
 Manter ledger e tetos autorizados por categoria, reserva de 300 e fluxo PixelLab. A autorização geral de objetivo não libera gastos fora do lote aprovado. Atualizar GDD, Obsidian, skill, checkpoint e matriz em cada integração; manter a branch principal protegida de trabalho experimental. Validação e aceite de Yan permanecem necessários.
+
+
+### MM08-C2 (candidato)
+Agricultura/UI: planejamento de sete dias e risco sazonal propostos em código; comprovar CI, leitura em cena e S23 antes de promover. As lacunas de variedade, arte, economia e profundidade continuam abertas.

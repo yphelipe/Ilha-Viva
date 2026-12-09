@@ -54,7 +54,8 @@ jobs:
           echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
       - name: Importar
         run: |
-          "$GODOT" --headless --path godot --import
+          "$GODOT" --headless --path godot --import 2>&1 | tee import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
       - name: Testes da simulacao (positivos e negativos)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log

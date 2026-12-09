@@ -83,3 +83,9 @@ Toda construção segue a linguagem da `casa_d` (fachada longitudinal, cumeeira/
 - Novos checks cobrem encaixe 1:1, margem de 2 px, rejeição de 29×29, fallback compacto, grade completa do diálogo e alvos da mochila. Execução Godot/CI e captura no S23 ainda pendentes no momento do commit. Não equivale a aprovação visual; comparação de acabamento da interface com Stardew e leitura no aparelho ainda exigidas. Nenhum crédito PixelLab gasto.
 
 - Correção candidata de UI MM08-C: animação de entrada por opacidade, sem deslocar a caixa interativa; diálogo ancorado ao viewport ao expandir/contrair. Regressores verificam a âncora antes e após o fade.
+
+
+## MM08-C2 | Planejamento agrícola e barreira de compilação (candidato)
+- Nova aba Planejar: previsão determinística dos próximos sete dias, contagem de lavoura (plantadas, maduras, precisam de rega e canteiros livres), data mais cedo de colheita por cultura, sementes disponíveis e alerta de incompatibilidade sazonal; consulta sem mutar simulação ou save. A estimativa supõe rega diária e nenhum adubo, não garante colheita. Paginação para expansão do catálogo de culturas.
+- Corrigido erro de compilação da rodada ce7de7b (uso de .round() num float; função global roundf), teste de UI fixa viewport lógico 480×270, diagnóstico de limites do diálogo reforçado. Importação da CI passa a falhar diante de erros de script/compilação. Testes novos: calendário cruzando estação, último plantio seguro, risco de perda, culturas inválidas, leitura sem mutação, abertura real da aba e layout.
+- Estado: código candidato até CI, evidência em cena e Android. Sem mudanças de save, geração PixelLab ou aprovação artística. A previsão aproveita clima já simulado; não é sistema climático novo. Não representa paridade global com Stardew Valley.

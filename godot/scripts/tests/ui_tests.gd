@@ -37,6 +37,10 @@ func _textos(no: Node) -> String:
 	return t
 
 func rodar() -> void:
+	# Headless: fixa o viewport logico do projeto, nao o tamanho residual do driver dummy.
+	root.content_scale_size = Vector2i(480, 270)
+	root.size = Vector2i(480, 270)
+	await process_frame
 	fonte = ThemeDB.fallback_font
 	await _menu()
 	await _itens_e_slots()
@@ -46,6 +50,7 @@ func rodar() -> void:
 	await _touch()
 	await _criacao()
 	await _diario_historia_catalogo()
+	await _planejamento_agricola()
 	print("UI_CHECKS=%d" % checks)
 	if falhas > 0:
 		print("UI_FALHAS=%d" % falhas)
@@ -503,7 +508,7 @@ func _itens_e_slots() -> void:
 	_layout_ok(dlg, dlg.caixa, "dialogo/presentes_completos")
 	check(slots.size() >= 13 and dlg.caixa.size.y > altura0, "presentes: grade com todos os itens presenteaveis (%d) e caixa cresce para cima" % slots.size())
 	var bottom: float = dlg.caixa.position.y + dlg.caixa.size.y
-	check(bottom <= dlg.get_viewport().get_visible_rect().size.y and dlg.caixa.position.y >= 0.0, "caixa de presentes cabe inteira no viewport")
+	check(bottom <= dlg.get_viewport().get_visible_rect().size.y and dlg.caixa.position.y >= 0.0, "caixa de presentes cabe inteira no viewport (y=%s, fim=%s, viewport=%s)" % [dlg.caixa.position.y, bottom, dlg.get_viewport().get_visible_rect().size])
 	var y_aberto: float = dlg.caixa.position.y
 	await create_timer(0.16).timeout
 	check(is_equal_approx(dlg.caixa.position.y, y_aberto), "fade nao sobrescreve a ancora da grade aberta imediatamente")
@@ -511,3 +516,34 @@ func _itens_e_slots() -> void:
 	dlg._menu_principal()
 	check(is_equal_approx(dlg.caixa.size.y, altura0), "voltar restaura a altura da caixa")
 	dlg.queue_free()
+
+
+func _planejamento_agricola() -> void:
+	var s = FarmSim.new()
+	s.day = 80 # outono 24: nabo pode amadurecer na manha do dia 28
+	var antes: Dictionary = s.para_dict().duplicate(true)
+	var previsao: Array = s.previsao_semana()
+	check(previsao.size() == 7 and previsao[0].dia == 81 and previsao[6].dia == 87, "previsao: sete dias futuros consecutivos")
+	check(previsao[0].clima == s.previsao() and previsao[4].estacao == 3 and previsao[4].dia_estacao == 1, "previsao atravessa virada de estacao")
+	check(s.previsao_plantio("nabo").estado == "seguro" and s.previsao_plantio("nabo").colheita_dia == 84, "plantio: ultimo dia seguro do nabo")
+	check(s.previsao_plantio("nabo", 81).estado == "risco_estacao", "plantio: perde cultura se amanhece no inverno")
+	check(s.previsao_plantio("tomate", 1).estado == "fora_epoca", "plantio: tomate fora da primavera")
+	check(s.previsao_plantio("nabo", 28).estado == "seguro", "plantio: atravessa estacoes ambas permitidas")
+	check(s.previsao_plantio("inexistente").estado == "invalida" and s.previsao_plantio("nabo", 0).estado == "invalida", "plantio: consulta invalida segura")
+	var r: Dictionary = s.resumo_lavoura()
+	check(r.plantadas == 0 and r.maduras == 0 and r.regar == 0, "resumo inicial da lavoura")
+	check(s.para_dict() == antes, "planejamento nao altera estado salvo")
+	var m: CanvasLayer = MenuJogo.new()
+	root.add_child(m)
+	m.abrir(s, fonte, {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8})
+	await process_frame
+	var aba: Node = _achar(m, "aba_planejar")
+	check(aba != null, "planejamento acessivel pelo menu")
+	if aba != null:
+		_clica(aba)
+		await process_frame
+		var txt: String = _textos(m)
+		check(txt.contains("próximos 7 dias") and txt.contains("Outono 28") and txt.contains("Risco:"), "planejamento: clima, colheita e aviso visiveis")
+		_layout_ok(m, _painel_de(m), "menu/planejar")
+	check(s.para_dict() == antes, "abrir planejamento nao altera estado")
+	m.queue_free()

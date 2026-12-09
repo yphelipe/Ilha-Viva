@@ -68,7 +68,7 @@ var _tw: Tween
 ## Cresce a caixa para cima (ancora embaixo) e posiciona as opcoes; _menu_principal volta ao tamanho normal.
 func _altura(alt: float, y_opcoes: float) -> void:
 	caixa.size.y = alt
-	caixa.position.y = (get_viewport().get_visible_rect().size.y - alt - 10.0).round()
+	caixa.position.y = roundf(get_viewport().get_visible_rect().size.y - alt - 10.0)
 	opcoes.position.y = y_opcoes
 
 

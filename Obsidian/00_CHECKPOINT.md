@@ -168,3 +168,9 @@ Saldo anterior registrado: 1208,4; lote D 23/60; não consultado novamente, sem 
 
 ## MM08-C | Regressão de diálogo detectada pela CI e correção candidata
 Run 48205135390 do commit `c98db59`: 105 checks UI, 1 falha (caixa de presentes fora do viewport), APK não exportado. Causa provável pelo código: tween de `position:y` concorrendo com `_altura()` no diálogo enquanto o painel é redimensionado. Entrada agora anima só opacidade (preserva interação e geometria); posição do diálogo calculada pela altura atual do viewport. Novo teste verifica âncora também após o fade. Gate não relaxado. Nova CI obrigatória para confirmar diagnóstico/correção. Nenhum crédito gasto.
+
+
+## MM08-C2 | Planejamento agrícola e barreira de compilação (candidato)
+- Nova aba Planejar: previsão determinística dos próximos sete dias, contagem de lavoura (plantadas, maduras, precisam de rega e canteiros livres), data mais cedo de colheita por cultura, sementes disponíveis e alerta de incompatibilidade sazonal; consulta sem mutar simulação ou save. A estimativa supõe rega diária e nenhum adubo, não garante colheita. Paginação para expansão do catálogo de culturas.
+- Corrigido erro de compilação da rodada ce7de7b (uso de .round() num float; função global roundf), teste de UI fixa viewport lógico 480×270, diagnóstico de limites do diálogo reforçado. Importação da CI passa a falhar diante de erros de script/compilação. Testes novos: calendário cruzando estação, último plantio seguro, risco de perda, culturas inválidas, leitura sem mutação, abertura real da aba e layout.
+- Estado: código candidato até CI, evidência em cena e Android. Sem mudanças de save, geração PixelLab ou aprovação artística. A previsão aproveita clima já simulado; não é sistema climático novo. Não representa paridade global com Stardew Valley.
