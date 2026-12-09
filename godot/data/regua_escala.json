@@ -225,10 +225,11 @@
     64
    ],
    "w": [
-    44,
+    40,
     56
    ],
-   "exemplo": "retrato de dialogo (busto) de 64x64 de canvas"
+   "exemplo": "retrato de dialogo (busto) de 64x64 de canvas",
+   "nota_mm08": "MM08: largura minima 44->40. A faixa original vinha de UMA amostra (retrato antigo 50x62, reprovado). O slot do dialogo (RETRATO_X=66) comporta 40-56 px; busto de 40x63 e legivel. Altura segue 56-64."
   },
   "morador_adulto": {
    "h": [
@@ -270,7 +271,7 @@
   "sprites/cultura_tomate_2": "cultura_estagio2",
   "sprites/cultura_tomate_3": "cultura_estagio3",
   "sprites/icone32_carpa": "icone_item32",
-  "sprites/retrato_teo_a": "retrato"
+  "sprites/retrato_teo_b": "retrato"
  },
  "regras": {
   "crescimento_monotonico": [

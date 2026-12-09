@@ -3631,8 +3631,8 @@
    "status": "rejeitado",
    "note": "Teo v1 (cabelo igual ao da protagonista, gorro lia como capacete): substituido pelo Teo v2 em 09/12"
   },
-  "characters/teo/Idle_rotations_west": {
-   "file": "godot/art/characters/teo/Idle_rotations_west.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_west": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_west.png",
    "w": 30,
    "h": 30,
    "sha256": "acd991aa040c56e952b51df5370aa243510b0b47302f5c92899ec8f16c27e25f",
@@ -3640,8 +3640,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "candidato",
-   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3650,8 +3650,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/Idle_rotations_north-east": {
-   "file": "godot/art/characters/teo/Idle_rotations_north-east.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_north-east": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_north-east.png",
    "w": 30,
    "h": 30,
    "sha256": "a901e7a8ebd54d413ad129e65d03f0aa9936419179d78681cc353ccbdaadee93",
@@ -3659,8 +3659,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "candidato",
-   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3669,8 +3669,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/Idle_rotations_north": {
-   "file": "godot/art/characters/teo/Idle_rotations_north.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_north": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_north.png",
    "w": 30,
    "h": 30,
    "sha256": "74a3630550568c24d4bb8fd0bb8b79b7ef8ec9f8c9621bb998ceb58838286cab",
@@ -3678,8 +3678,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3688,8 +3688,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/Idle_rotations_south-west": {
-   "file": "godot/art/characters/teo/Idle_rotations_south-west.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south-west": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south-west.png",
    "w": 30,
    "h": 30,
    "sha256": "931cf2546c2f86d01b2d5e08c841e233f6cfbea45b7596d68bf5028b00a54863",
@@ -3697,8 +3697,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "candidato",
-   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3707,8 +3707,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/Idle_rotations_north-west": {
-   "file": "godot/art/characters/teo/Idle_rotations_north-west.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_north-west": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_north-west.png",
    "w": 30,
    "h": 30,
    "sha256": "1d73f432f9b2af2bef827341e26adbdb01d7632f178ccccf8c9e3028247c0cdd",
@@ -3716,8 +3716,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "candidato",
-   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3726,8 +3726,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/Idle_rotations_south-east": {
-   "file": "godot/art/characters/teo/Idle_rotations_south-east.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south-east": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south-east.png",
    "w": 30,
    "h": 30,
    "sha256": "4450017cf9f3ce56dc1e0115f3c6bea98eb7e68c70520f8bfdcdf320d2ef3bdb",
@@ -3735,8 +3735,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "candidato",
-   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3745,8 +3745,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/Idle_rotations_east": {
-   "file": "godot/art/characters/teo/Idle_rotations_east.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_east": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_east.png",
    "w": 30,
    "h": 30,
    "sha256": "83311372b8fc08be55e9475b4e6669623b3aa7790638af7c6aa3387fc8823d0e",
@@ -3754,8 +3754,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3764,8 +3764,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/Idle_rotations_south": {
-   "file": "godot/art/characters/teo/Idle_rotations_south.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png",
    "w": 30,
    "h": 30,
    "sha256": "973ecbf11edaca6d87394010508d65e3b4a621bad99274a45382e22df9f1ad04",
@@ -3773,8 +3773,8 @@
    "ledger_id": "B_char_teo_b",
    "cost": 2.0,
    "source": "PixelLab /create-character-v3 character_id=a88d3577-6705-45e7-9a87-1e92d020d44c",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3783,8 +3783,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_00": {
-   "file": "godot/art/characters/teo/anim_walk/south_00.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_00": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_00.png",
    "w": 43,
    "h": 43,
    "sha256": "974bfe7a8c97eb427b6b4047dd81820e2e0ec27c8004ab0f0e6cea64613db5c8",
@@ -3792,8 +3792,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3802,8 +3802,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_01": {
-   "file": "godot/art/characters/teo/anim_walk/south_01.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_01": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_01.png",
    "w": 43,
    "h": 43,
    "sha256": "bc5cba3c329bb4aea9f1617a12dcb19a3dc448a8afc0a5b8577fc1e42db731c9",
@@ -3811,8 +3811,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3821,8 +3821,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_02": {
-   "file": "godot/art/characters/teo/anim_walk/south_02.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_02": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_02.png",
    "w": 43,
    "h": 43,
    "sha256": "dee7cd1584cae6f5d161a2f58a6a761ca8d11a6009aae289e83ad0d6e0d66503",
@@ -3830,8 +3830,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3840,8 +3840,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_03": {
-   "file": "godot/art/characters/teo/anim_walk/south_03.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_03": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_03.png",
    "w": 43,
    "h": 43,
    "sha256": "a5baae9c60b4341e6884aa2970b5d6902d00eaf6600b27b06d7ac34c393fe4c0",
@@ -3849,8 +3849,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3859,8 +3859,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_04": {
-   "file": "godot/art/characters/teo/anim_walk/south_04.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_04": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_04.png",
    "w": 43,
    "h": 43,
    "sha256": "859e55f566217d07e614291f69765baf6fac728660ede120c79d01ebe8b34f60",
@@ -3868,8 +3868,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3878,8 +3878,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_05": {
-   "file": "godot/art/characters/teo/anim_walk/south_05.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_05": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_05.png",
    "w": 43,
    "h": 43,
    "sha256": "24352047ea8c853b8aa801d3028b6b6c69945ea2938bf6763b64a3baba8acef0",
@@ -3887,8 +3887,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3897,8 +3897,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_06": {
-   "file": "godot/art/characters/teo/anim_walk/south_06.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_06": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_06.png",
    "w": 43,
    "h": 43,
    "sha256": "df7b5b8cb290a525a646933a4fbed6c7342c24ab47cf206028b8acadeeb37070",
@@ -3906,8 +3906,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3916,8 +3916,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_07": {
-   "file": "godot/art/characters/teo/anim_walk/south_07.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_07": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_07.png",
    "w": 43,
    "h": 43,
    "sha256": "643a6121ab8ee501de08333c023cf415a951bf39d2de7b021ab3402f34e979b2",
@@ -3925,8 +3925,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3935,8 +3935,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/south_08": {
-   "file": "godot/art/characters/teo/anim_walk/south_08.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_08": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/south_08.png",
    "w": 43,
    "h": 43,
    "sha256": "35795d10902ab07de294a34fede2582425a63473dc9ac130dd6ff5857cca096b",
@@ -3944,8 +3944,8 @@
    "ledger_id": "B_anim_teo_b_walk_south",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk south",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3954,8 +3954,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_00": {
-   "file": "godot/art/characters/teo/anim_walk/north_00.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_00": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_00.png",
    "w": 40,
    "h": 40,
    "sha256": "0f3cad68d9bb8f0bee3ed31e885143ffd51f67c0fa611b55ce158014e9250c84",
@@ -3963,8 +3963,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3973,8 +3973,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_01": {
-   "file": "godot/art/characters/teo/anim_walk/north_01.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_01": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_01.png",
    "w": 40,
    "h": 40,
    "sha256": "1322485ff63729ff277fb68657f5ba31d01299f9f22b777eaefc4e2cdd7eb56e",
@@ -3982,8 +3982,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -3992,8 +3992,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_02": {
-   "file": "godot/art/characters/teo/anim_walk/north_02.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_02": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_02.png",
    "w": 40,
    "h": 40,
    "sha256": "0a53257746bccbe001329f45bb6400aabfcf28c62c2ad51648cf216f5bdbd919",
@@ -4001,8 +4001,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4011,8 +4011,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_03": {
-   "file": "godot/art/characters/teo/anim_walk/north_03.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_03": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_03.png",
    "w": 40,
    "h": 40,
    "sha256": "1d34b6e9e01bc637f3b22d8e5445b6c4cd88bfe51a541bcb1fc3948ba96b1a63",
@@ -4020,8 +4020,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4030,8 +4030,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_04": {
-   "file": "godot/art/characters/teo/anim_walk/north_04.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_04": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_04.png",
    "w": 40,
    "h": 40,
    "sha256": "91d40ef2edd340c146a8cf197fe6c8f2f4776b77fd78844d4bc0fe340ae1d354",
@@ -4039,8 +4039,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4049,8 +4049,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_05": {
-   "file": "godot/art/characters/teo/anim_walk/north_05.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_05": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_05.png",
    "w": 40,
    "h": 40,
    "sha256": "bf0d9d2fce46804814e48fff0a2a55a9c1091ecdd5ae2bb5c0a3bb498a78d757",
@@ -4058,8 +4058,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4068,8 +4068,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_06": {
-   "file": "godot/art/characters/teo/anim_walk/north_06.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_06": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_06.png",
    "w": 40,
    "h": 40,
    "sha256": "c3762321277f7e27787818dc2bae6e363a68551819ca7ced898259ac31cebfe5",
@@ -4077,8 +4077,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4087,8 +4087,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_07": {
-   "file": "godot/art/characters/teo/anim_walk/north_07.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_07": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_07.png",
    "w": 40,
    "h": 40,
    "sha256": "de364a3e0e857b4e9bc4f8e83ced46ee341c84f816d98073a4c75f3000766605",
@@ -4096,8 +4096,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4106,8 +4106,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/north_08": {
-   "file": "godot/art/characters/teo/anim_walk/north_08.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_08": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/north_08.png",
    "w": 40,
    "h": 40,
    "sha256": "a878daca88a07457a52aee443ba65409fed7f5eba61f3b87fb9ee535681b672c",
@@ -4115,8 +4115,8 @@
    "ledger_id": "B_anim_teo_b_walk_north",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk north",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4125,8 +4125,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_00": {
-   "file": "godot/art/characters/teo/anim_walk/east_00.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_00": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_00.png",
    "w": 43,
    "h": 43,
    "sha256": "351675c23d9aeac08131432b85eba06f93c4646b3ca1a72a425e24c51ef4a739",
@@ -4134,8 +4134,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4144,8 +4144,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_01": {
-   "file": "godot/art/characters/teo/anim_walk/east_01.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_01": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_01.png",
    "w": 43,
    "h": 43,
    "sha256": "7632ff8cbec0c4d1b0d6e43f8258113a6ea8550c41260e04126d08b8d4e7e7c0",
@@ -4153,8 +4153,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4163,8 +4163,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_02": {
-   "file": "godot/art/characters/teo/anim_walk/east_02.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_02": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_02.png",
    "w": 43,
    "h": 43,
    "sha256": "6561625ef031be2a2b23fe4f8a7677c19493eb004d2429b0a35f10282c528662",
@@ -4172,8 +4172,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4182,8 +4182,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_03": {
-   "file": "godot/art/characters/teo/anim_walk/east_03.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_03": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_03.png",
    "w": 43,
    "h": 43,
    "sha256": "878751f7976403055d00dc89748459adea8ec74c66fec22e731ee391578034ac",
@@ -4191,8 +4191,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4201,8 +4201,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_04": {
-   "file": "godot/art/characters/teo/anim_walk/east_04.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_04": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_04.png",
    "w": 43,
    "h": 43,
    "sha256": "fdc70257845a586d43d7daaee693fb69918a544d1861f1731f53e6ce7119c9ff",
@@ -4210,8 +4210,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4220,8 +4220,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_05": {
-   "file": "godot/art/characters/teo/anim_walk/east_05.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_05": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_05.png",
    "w": 43,
    "h": 43,
    "sha256": "f5bf4f9080cd55c92d26106289decfd8af4f5a5c60695e379d1a8249d0da9e7e",
@@ -4229,8 +4229,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4239,8 +4239,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_06": {
-   "file": "godot/art/characters/teo/anim_walk/east_06.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_06": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_06.png",
    "w": 43,
    "h": 43,
    "sha256": "a0162d0d7a18a802ababf4ddfe4fa50404aa10da2e687d969d3b1ea4db9ee19e",
@@ -4248,8 +4248,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4258,8 +4258,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_07": {
-   "file": "godot/art/characters/teo/anim_walk/east_07.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_07": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_07.png",
    "w": 43,
    "h": 43,
    "sha256": "2211edf18f4bf8c4284e09bb47c6ec4e557c096a8e1af6e269eb7f328e4bfcc3",
@@ -4267,8 +4267,8 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
@@ -4277,8 +4277,8 @@
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
    }
   },
-  "characters/teo/anim_walk/east_08": {
-   "file": "godot/art/characters/teo/anim_walk/east_08.png",
+  "rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_08": {
+   "file": "art_rejeitados/teo_b_reamostrado_eliminatorio/anim_walk/east_08.png",
    "w": 43,
    "h": 43,
    "sha256": "957fc88270c902ecb24d3549ef95e81c7d264c313fabaf342071d7c4493264dc",
@@ -4286,33 +4286,14 @@
    "ledger_id": "B_anim_teo_b_walk_east",
    "cost": 1.0,
    "source": "PixelLab /characters/animations walk east",
-   "status": "em_revisao_diretriz",
-   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/",
+   "status": "rejeitado",
+   "note": "Teo v2: cabelo castanho-escuro com franja sob gorro canelado; comparado ao v1 em tela; usado em cena (captura_teo.gd) | 09/12: reamostrado 29/46 (pooling por cor dominante, 0 credito) apos reprovacao de escala: altura util 46->28 px; original 46 px em art_rejeitados/teo_b_46px/ | APOSENTADO: MM08: Teo B reamostrado reprovado (ELIMINATORIO: contorno preto grosso, acabamento de outra familia); substituido pelo Teo D (candidato)",
    "comparacao_stardew": {
     "referencia": "personagens/ NPCs do press kit + retratos",
     "veredito": "eliminatorio",
     "analise": "Escala corrigida (28 px = protagonista) e comparada lado a lado no jogo, mas a reamostragem 0,63x deixou rosto e pernas em perfil irregulares e o contorno e preto grosso, diferente do contorno escuro tingido da protagonista: o Teo ainda parece de outro acabamento. Reprovado pelo Yan na escala; acabamento ainda abaixo da protagonista.",
     "plano": "Regerar o Teo em canvas 32 (referencia de proporcao da protagonista) + caminhada 3 direcoes: ~5 creditos; precisa de autorizacao (restam 1,0 do lote B).",
     "evidencia": "Obsidian/evidencias/rodada8/escala_teo_vs_protagonista.png"
-   }
-  },
-  "sprites/retrato_teo_a": {
-   "file": "godot/art/sprites/retrato_teo_a.png",
-   "w": 50,
-   "h": 62,
-   "sha256": "66df1f1e2b55208f969510cf9db1ba7bb95127a27f32ac698d2f69733152bc16",
-   "pixellab_job": "B_retrato_teo_a:sync",
-   "ledger_id": "B_retrato_teo_a",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixen",
-   "status": "em_revisao_diretriz",
-   "note": "head and shoulders bust portrait of a shy slim young man fisherman, dark brown messy hair fringe under a folded teal kni",
-   "comparacao_stardew": {
-    "referencia": "personagens_npcs/*.png (64x64 nativos, 128 no wiki)",
-    "veredito": "inferior",
-    "analise": "Escala ok (50x62), mas sombreamento plano e paleta fria; Stardew usa luz/volume ricos e contorno quente. Legivel e coerente com o Teo, porem abaixo da riqueza do Stardew.",
-    "plano": "Reavaliar junto da regeracao do Teo (retrato com o mesmo estilo de luz); ~1 credito.",
-    "evidencia": "qa_local_stardew/retrato_teo_vs_stardew.png"
    }
   },
   "sprites/icone32_carpa": {
@@ -7322,8 +7303,8 @@
    "status": "rejeitado",
    "note": "REJEITADO pelo verificador (170 item(ns) com falha): conjunto reprovado: Idle_rotations_south-east.png: 3.9% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_east.png: 2.2% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_north-east.png: 14.1% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_north-west.png: 13.0% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_rotations_south-west.png: 3.5% dos pixels fora da paleta da familia (tolerancia 6, maximo 2%); Idle_animations_hoe_west_frame_000.png: 2.4% dos pixels fora da paleta da familia (t"
   },
-  "candidatos/teo_d/Idle_rotations_east": {
-   "file": "art_candidatos/teo_d/Idle_rotations_east.png",
+  "characters/teo/Idle_rotations_east": {
+   "file": "godot/art/characters/teo/Idle_rotations_east.png",
    "w": 32,
    "h": 32,
    "sha256": "a44c36124d47a3638bdea2bd52992166379a7a3756a09fbeb9534c1e9f6158d3",
@@ -7334,8 +7315,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "candidatos/teo_d/Idle_rotations_west": {
-   "file": "art_candidatos/teo_d/Idle_rotations_west.png",
+  "characters/teo/Idle_rotations_west": {
+   "file": "godot/art/characters/teo/Idle_rotations_west.png",
    "w": 32,
    "h": 32,
    "sha256": "53961c92cf37a6ac5725a7f7c842db85d8e9a9a2a99b8282d590760b62440803",
@@ -7346,8 +7327,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "candidatos/teo_d/Idle_rotations_south-west": {
-   "file": "art_candidatos/teo_d/Idle_rotations_south-west.png",
+  "characters/teo/Idle_rotations_south-west": {
+   "file": "godot/art/characters/teo/Idle_rotations_south-west.png",
    "w": 32,
    "h": 32,
    "sha256": "9b67ed54d9ce17e97288f14d38baacee6899b3759b1df34b48c40cb3c46cde85",
@@ -7358,8 +7339,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "candidatos/teo_d/Idle_rotations_north": {
-   "file": "art_candidatos/teo_d/Idle_rotations_north.png",
+  "characters/teo/Idle_rotations_north": {
+   "file": "godot/art/characters/teo/Idle_rotations_north.png",
    "w": 32,
    "h": 32,
    "sha256": "35c5944c1cf105f3a4b0062ee03edfb450c25eeb3bd7a60c7e8f63e6f30a793d",
@@ -7370,8 +7351,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "candidatos/teo_d/Idle_rotations_south": {
-   "file": "art_candidatos/teo_d/Idle_rotations_south.png",
+  "characters/teo/Idle_rotations_south": {
+   "file": "godot/art/characters/teo/Idle_rotations_south.png",
    "w": 32,
    "h": 32,
    "sha256": "901dd64a18c296bf35d1d2e34c803089be6c447a567d7a8cd4454ff34457a3f5",
@@ -7382,8 +7363,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "candidatos/teo_d/Idle_rotations_north-east": {
-   "file": "art_candidatos/teo_d/Idle_rotations_north-east.png",
+  "characters/teo/Idle_rotations_north-east": {
+   "file": "godot/art/characters/teo/Idle_rotations_north-east.png",
    "w": 32,
    "h": 32,
    "sha256": "763c5c83a08cc804c30e3a0b218ebb7219972e15b06eba0479baaf1f0f2f244b",
@@ -7394,8 +7375,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "candidatos/teo_d/Idle_rotations_north-west": {
-   "file": "art_candidatos/teo_d/Idle_rotations_north-west.png",
+  "characters/teo/Idle_rotations_north-west": {
+   "file": "godot/art/characters/teo/Idle_rotations_north-west.png",
    "w": 32,
    "h": 32,
    "sha256": "3a33cc3b27f36d7c798e22fcd7195d5e75d8886d55f24e53a4f280f845f02784",
@@ -7406,8 +7387,8 @@
    "status": "candidato",
    "note": "state"
   },
-  "candidatos/teo_d/Idle_rotations_south-east": {
-   "file": "art_candidatos/teo_d/Idle_rotations_south-east.png",
+  "characters/teo/Idle_rotations_south-east": {
+   "file": "godot/art/characters/teo/Idle_rotations_south-east.png",
    "w": 32,
    "h": 32,
    "sha256": "c61f9cbbf344e14b9850049949b7ec6497405e305783d3adee5b0da0fc9c3529",
@@ -7417,6 +7398,349 @@
    "source": "PixelLab state character_id=e798c531-01af-4771-9765-84ada5d1c89c",
    "status": "candidato",
    "note": "state"
+  },
+  "characters/teo/anim_walk/south_00": {
+   "file": "godot/art/characters/teo/anim_walk/south_00.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "a8df8e73f5a7c63ef2664c407691a9183cb47bee52bc3ec2023e5d0bd4395110",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/south_01": {
+   "file": "godot/art/characters/teo/anim_walk/south_01.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "bc938f346f41e3abd9ff59d2662c4af4a69022bd9b257053f93e222fe70f0e52",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/south_02": {
+   "file": "godot/art/characters/teo/anim_walk/south_02.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "2a1b61937dc23ef29fbaa38dfe48ac9f4da684db29e520112242369ca4741619",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/south_03": {
+   "file": "godot/art/characters/teo/anim_walk/south_03.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "e35a748ef98d3bb2212645f704816a9f4642c82afad2d2c65c4d2a69beeffaf5",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/south_04": {
+   "file": "godot/art/characters/teo/anim_walk/south_04.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "65dd980b67e67f692c877410fd8a7952bb22f8f237d889817f3a301e9e517f5f",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/south_05": {
+   "file": "godot/art/characters/teo/anim_walk/south_05.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "d6cb709350e8ddbfb6f209c61c8a9ee677bd20d78d97ae0244ccc09185ad4fb5",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/south_06": {
+   "file": "godot/art/characters/teo/anim_walk/south_06.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "5d17f95e9a062952c39eaf266723d959ea35c38afa88720c834e3ab445a0212d",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/south_07": {
+   "file": "godot/art/characters/teo/anim_walk/south_07.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "d266ae7773e186fee722953d5c10f199fac5c61daaf281f64b25ecb979170f5b",
+   "pixellab_job": "4308cc95-3e97-408c-9231-27805ef478f3",
+   "ledger_id": "D_anim_teo_d_walk_south",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_00": {
+   "file": "godot/art/characters/teo/anim_walk/east_00.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "3cef01019cfc3dfa5808038ec3dde3242e4a98c1cfb4230aabfea36a4f6f8352",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_01": {
+   "file": "godot/art/characters/teo/anim_walk/east_01.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "0473d4a4e08f6c3637df0f6131c5ebc7270523401738130e745c5904f4ffd25d",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_02": {
+   "file": "godot/art/characters/teo/anim_walk/east_02.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "283ce18bdfecdb83c34ac3365ae0e47ea801f54ffa1bf14e13c14064f64459cd",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_03": {
+   "file": "godot/art/characters/teo/anim_walk/east_03.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "f38e02c534487fa856ff3ddb62f1f0c4cbcff0ffa6f629415c9a0a144927786e",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_04": {
+   "file": "godot/art/characters/teo/anim_walk/east_04.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "6c9fbd9489a51bb35551baed82ed1c63e97cb49ac88c481e812d0bb54f24c069",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_05": {
+   "file": "godot/art/characters/teo/anim_walk/east_05.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "3fd3f3a2b3f1a481a40f155335957434e07497beac147d8755c03151efa15872",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_06": {
+   "file": "godot/art/characters/teo/anim_walk/east_06.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "74620b26a1c8143cb5819041eb7c43ebc6eed169494c82998645c1dc02ba6c44",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/east_07": {
+   "file": "godot/art/characters/teo/anim_walk/east_07.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "7f1c9227fc5880737008d178ea1ea86d8b6c9658d70184be590fd77738c0867f",
+   "pixellab_job": "552d57b9-9f9a-4280-97a1-17444bfb0b92",
+   "ledger_id": "D_anim_teo_d_walk_east",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_00": {
+   "file": "godot/art/characters/teo/anim_walk/north_00.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "4b56ffff9095a7abcf1cb976f22ecfa2cde1de14fc31bd0197444221fe70f22e",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_01": {
+   "file": "godot/art/characters/teo/anim_walk/north_01.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "75d91bffddac4ce28ede1a8d892cf8b7d4ae28f472c035bfe8c0b14ceca3d57b",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_02": {
+   "file": "godot/art/characters/teo/anim_walk/north_02.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "62b20437f1ff8c4f4cfd4dc9a6b571d1a058ecdab7d6e5afbbf4a053323bcd98",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_03": {
+   "file": "godot/art/characters/teo/anim_walk/north_03.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "b2350478aab42607939ddb317705b0bf228dec63adb3de452cfd32289e725ae2",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_04": {
+   "file": "godot/art/characters/teo/anim_walk/north_04.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "c8f80a0656358bef0ec7a468bf4b70ce7741adc972b86c8a256e94992cdab54e",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_05": {
+   "file": "godot/art/characters/teo/anim_walk/north_05.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "c73bb5d0235a4e93e7926f43a1bc66f6e7288d378b8bd747e88d8632a7a233fe",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_06": {
+   "file": "godot/art/characters/teo/anim_walk/north_06.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "6ff653c43bdedaf3778c545fb1ba06fa4587a45cacce5aca4780c29129bbcfa7",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "characters/teo/anim_walk/north_07": {
+   "file": "godot/art/characters/teo/anim_walk/north_07.png",
+   "w": 40,
+   "h": 40,
+   "sha256": "2bdd467fb7a6c73aa0df0a8e5cdf89a6353c847b55bdc74ab342154c1a77357d",
+   "pixellab_job": "1a4adbed-a3d2-4045-a083-5963a3909eb8",
+   "ledger_id": "D_anim_teo_d_walk_north",
+   "cost": 1.0,
+   "source": "PixelLab /characters/animations walk",
+   "status": "candidato",
+   "note": "teo_d walk"
+  },
+  "rejeitados/retrato_teo_a": {
+   "file": "art_rejeitados/retrato_teo_a.png",
+   "w": 50,
+   "h": 62,
+   "sha256": "66df1f1e2b55208f969510cf9db1ba7bb95127a27f32ac698d2f69733152bc16",
+   "pixellab_job": "B_retrato_teo_a:sync",
+   "ledger_id": "B_retrato_teo_a",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen",
+   "status": "rejeitado",
+   "note": "head and shoulders bust portrait of a shy slim young man fisherman, dark brown messy hair fringe under a folded teal kni | MM08: retrato antigo substituido (nao combinava com o Teo D: gorro verde/cabelo castanho)",
+   "comparacao_stardew": {
+    "referencia": "personagens_npcs/*.png (64x64 nativos, 128 no wiki)",
+    "veredito": "inferior",
+    "analise": "Escala ok (50x62), mas sombreamento plano e paleta fria; Stardew usa luz/volume ricos e contorno quente. Legivel e coerente com o Teo, porem abaixo da riqueza do Stardew.",
+    "plano": "Reavaliar junto da regeracao do Teo (retrato com o mesmo estilo de luz); ~1 credito.",
+    "evidencia": "qa_local_stardew/retrato_teo_vs_stardew.png"
+   }
+  },
+  "sprites/retrato_teo_b": {
+   "file": "godot/art/sprites/retrato_teo_b.png",
+   "w": 40,
+   "h": 63,
+   "sha256": "dc367d925c3e8cd0b2aff5e01970e058aab164a969d325f8aa73b4bc3a556fad",
+   "pixellab_job": "D_retrato_teo_b3:sync",
+   "ledger_id": "D_retrato_teo_b3",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "shy slim young man fisherman, blue knitted beanie with folded brim, short black hair fringe, light skin, soft brown eyes"
+  },
+  "rejeitados/retratos_teo_tentativas/retrato_teo_b": {
+   "file": "art_rejeitados/retratos_teo_tentativas/retrato_teo_b.png",
+   "w": 44,
+   "h": 61,
+   "sha256": "09b8bf707ceea9ccc61d1d772131952a4fed0436bc4fb76db719024d4735cb28",
+   "pixellab_job": "D_retrato_teo_b:sync",
+   "ledger_id": "D_retrato_teo_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "shy slim young man fisherman, blue knitted beanie with folded brim, short black hair fringe, light skin, soft brown eyes | MM08 descartado: tentativa 1: franjas verdes nas bordas"
+  },
+  "rejeitados/retratos_teo_tentativas/retrato_teo_b2": {
+   "file": "art_rejeitados/retratos_teo_tentativas/retrato_teo_b2.png",
+   "w": 40,
+   "h": 62,
+   "sha256": "0edc1133bf2717564fe94af007c80c7419e52c91386361ad49ce7fb6ada52a42",
+   "pixellab_job": "D_retrato_teo_b2:sync",
+   "ledger_id": "D_retrato_teo_b2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "shy slim young man fisherman, blue knitted beanie with folded brim, short black hair fringe over forehead, light skin wi | MM08 descartado: tentativa 2: tronco sujo e faixa verde"
   }
  }
 }

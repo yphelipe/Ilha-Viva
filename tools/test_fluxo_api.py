@@ -104,7 +104,7 @@ def ambiente(paleta_construcao=False, go=True, nao_verificado=True):
     reg["paletas"]["construcao"] = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"] if paleta_construcao else []
     (T / "tools/ativos_referencia.json").write_text(json.dumps(reg))
     shutil.copytree(PROTA, T / "godot/art/characters/fazendeira_b", ignore=shutil.ignore_patterns("*.import"))
-    for rel in ("godot/art/sprites/galinheiro_c3.png", "art_rejeitados/galinheiro_c1.png", "godot/art/characters/teo/Idle_rotations_south.png"):   # ativos REPROVADOS reais (para tentar usa-los)
+    for rel in ("godot/art/sprites/galinheiro_c3.png", "art_rejeitados/galinheiro_c1.png", "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png"):   # ativos REPROVADOS reais (para tentar usa-los)
         if (REAL / rel).exists():
             (T / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(REAL / rel, T / rel)
     led = json.loads(json.dumps(LEDGER_REAL)); led["entries"] = []
@@ -190,7 +190,7 @@ for defeito, esperado in [("altura", "altura util"), ("pe", "pe (linha"), ("cont
             ativa = T / f"godot/art/characters/novo/anim_{act}"
             m = manifesto(T); rej = {k: v for k, v in m.items() if k.startswith("rejeitados/")}
             posts = [c for c in api.chamadas if c[0] == "POST"]
-            rdir = [q for q in (T / "art_rejeitados").glob("*") if q.is_dir()]
+            rdir = [q for q in (T / "art_rejeitados").glob("*novo*") if q.is_dir()]
             nrej = len(list(rdir[0].glob("*.png"))) if rdir else 0
             notas = " ".join(v["note"] for v in rej.values())
         check(f"rejeicao [{act}/{defeito}]: reprovado e NADA na pasta ativa", not r.get("ok") and not ativa.exists(), r)
@@ -205,7 +205,7 @@ with ambiente() as (T, api), mudo():
     api.gerador = lambda body: [d_altura(b) if i == 0 else b for i, b in enumerate(bom(body["directions"][0]))] if body["directions"][0] == "east" else bom(body["directions"][0])
     r = pl_fluxo.animar("novo", "walk", DIRS)
     posts = [c for c in api.chamadas if c[0] == "POST"]
-    rdir = [q for q in (T / "art_rejeitados").glob("*") if q.is_dir()]; n = len(list(rdir[0].glob("*.png"))) if rdir else 0
+    rdir = [q for q in (T / "art_rejeitados").glob("*novo*") if q.is_dir()]; n = len(list(rdir[0].glob("*.png"))) if rdir else 0
     ativa_existe = (T / "godot/art/characters/novo/anim_walk").exists()
 check("tudo-ou-nada: south/north OK mas east reprovado -> NENHUM quadro publicado (nem os bons)", not r.get("ok") and not ativa_existe, r)
 check("tudo-ou-nada: 3 chamadas pagas (parou em east) e 24 quadros guardados para revisao", len(posts) == 3 and n == 24, (len(posts), n))
@@ -251,7 +251,7 @@ with ambiente() as (T, _), mudo():
 check("calibracao: altura da caminhada tirada dos quadros aprovados (27-29 +-2) e canvas 40x40", cw["altura"] == (25, 31) and cw["canvas"] == (40, 40) and cw["n_quadros"] >= 36, cw)
 check("calibracao: enxada tem banda propria mais larga (braco levantado)", ch_["altura"][0] < cw["altura"][0], (ch_["altura"], cw["altura"]))
 with ambiente() as (T, _), mudo():
-    teo = Image.open(REAL / "godot/art/characters/teo/Idle_rotations_south.png") if (REAL / "godot/art/characters/teo/Idle_rotations_south.png").exists() else None
+    teo = Image.open(REAL / "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png") if (REAL / "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png").exists() else None
     f = M.verificar_quadros([("south_00.png", Image.open(io.BytesIO(d_altura(bom("south")[0]))).convert("RGBA"))] * 8, "walk")
 check("verificar_quadros: caminhada com altura 1.5x reprova (nao ha excecao para 'walk')", any("altura util" in x for v in f.values() for x in v), f)
 
@@ -296,7 +296,7 @@ with ambiente(paleta_construcao=True) as (T, api), mudo():
     api.sprite = sprite_bom()
     r1 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", style_ref="godot/art/sprites/galinheiro_c3.png")
     r2 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", style_ref="art_rejeitados/galinheiro_c1.png")
-    r3 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", init_ref="godot/art/characters/teo/Idle_rotations_south.png")
+    r3 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", init_ref="art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png")
     r4 = pl_fluxo.sprite("coop_s", 40, 40, "construcao", "galinheiro", "coop", paleta=["godot/art/sprites/galinheiro_c3.png"]) if False else None
     n = len(api.chamadas)
 check("referencia: galinheiro_c3 (reprovado), art_rejeitados e Teo (reprovado) como style/init NAO passam e nada e pago", all(not r.get("ok") for r in (r1, r2, r3)) and n == 0, (r1, r2, r3, n))
@@ -306,7 +306,7 @@ with ambiente(paleta_construcao=True) as (T, _), mudo():
     except ValueError:
         levantou = True
     try:
-        M.paleta_familia(["godot/art/characters/teo/Idle_rotations_south.png"]); levantou2 = False
+        M.paleta_familia(["art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png"]); levantou2 = False
     except ValueError:
         levantou2 = True
 check("paleta: paleta_png/paleta_familia recusam ativos reprovados (galinheiro, Teo)", levantou and levantou2)
@@ -344,7 +344,7 @@ check("personagem: zip aprovado publica a pasta e registra todas as imagens", r.
 check("personagem: TODO quadro registrado tem job e ledger_id (entrada unica do ledger nao e mapa por arquivo; CI barrou isso no MM07)",
       all(v.get("pixellab_job") and v.get("ledger_id") and v.get("cost") is not None for v in m.values()), {k: (v.get("pixellab_job"), v.get("ledger_id")) for k, v in m.items()})
 with ambiente() as (T, api), mudo():
-    teo = (REAL / "godot/art/characters/teo/Idle_rotations_south.png").read_bytes()
+    teo = (REAL / "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png").read_bytes()
     ruim = dict(ROT); ruim["rotations/east.png"] = teo
     api.zip = zip_de(ruim)
     ativa = T / "art_candidatos/novo_c"; ativa.mkdir(parents=True); (ativa / "aprovado.png").write_bytes(b"ANTERIOR")
@@ -367,6 +367,51 @@ with ambiente() as (T, api), mudo():
 check("candidato com 8 giros mas SEM caminhada: promover recusa e nada vai para godot/art (nem para o APK)", r.get("ok") and not sem_caminhada["ok"] and "caminhada" in sem_caminhada["motivo"] and not no_jogo and fica, (r.get("ok"), sem_caminhada, no_jogo, fica))
 check("reescrever_manifesto: ids candidatos/ -> characters/ e file -> godot/art/characters, so do personagem pedido",
       nmov == 8 and all(k.startswith("characters/novo_p/") and v["file"].startswith("godot/art/characters/novo_p/") for k, v in novo_man.items() if "novo_p" in k) and len(novo_man) == len(man0), (nmov, list(novo_man)[:2]))
+# unir direcoes geradas em chamadas separadas (a publicacao nunca sobrescreve): merge sem colisao, manifesto coerente
+with ambiente() as (T, api), mudo():
+    personagem_fake(T, "novo")
+    r1 = pl_fluxo.animar("novo", "walk", ["south"]); r2 = pl_fluxo.animar("novo", "walk", ["north", "east"])
+    d0 = T / "godot/art/characters/novo"
+    extras0 = [x.name for x in d0.glob("anim_walk__*")]
+    u = pl_fluxo.unir_animacao("novo", "walk")
+    nomes = sorted(x.name for x in (d0 / "anim_walk").glob("*.png")); extras1 = [x.name for x in d0.glob("anim_walk__*")]
+    m = manifesto(T)
+    ok_man = all((T / v["file"]).exists() for k, v in m.items() if k.startswith("characters/novo/anim_walk/")) and not any("__" in k for k in m)
+    u2 = pl_fluxo.unir_animacao("novo", "walk")
+check("unir_animacao: south + north/east viram anim_walk/ com 24 quadros; pasta com sufixo some; manifesto aponta para arquivos existentes; segunda uniao = nada a unir",
+      r1.get("ok") and r2.get("ok") and len(extras0) == 1 and u["ok"] and u["movidos"] == 16 and len(nomes) == 24 and not extras1 and ok_man and not u2["ok"], (r1.get("ok"), r2.get("ok"), extras0, u, len(nomes), extras1, ok_man))
+# aposentar personagem (preserva em art_rejeitados, manifesto 'rejeitado') + promover(como=) com outro id
+with ambiente() as (T, api), mudo():
+    api.zip = zip_de({f"rotations/{d}.png": (PROTA / f"Idle_rotations_{d}.png").read_bytes() for d in pl_fluxo.DIRS8})
+    pl_fluxo.personagem("scratch", "velho", ["old guy"])
+    pl_fluxo.animar("velho", "walk", ["south"])
+    shutil.move(str(T / "art_candidatos/velho"), str(T / "godot/art/characters/velho"))       # simula personagem ja no jogo
+    man = json.loads((T / "godot/art/MANIFEST.json").read_text())
+    man["assets"] = {k.replace("candidatos/velho/", "characters/velho/"): dict(v, file=v["file"].replace("art_candidatos/velho/", "godot/art/characters/velho/")) for k, v in man["assets"].items()}
+    (T / "godot/art/MANIFEST.json").write_text(json.dumps(man))
+    a1 = pl_fluxo.aposentar_personagem("velho", "velho_aposentado", "teste")
+    a2 = pl_fluxo.aposentar_personagem("velho", "velho_aposentado", "teste")
+    mm = manifesto(T)
+    fora = not (T / "godot/art/characters/velho").exists(); dentro = any((T / "art_rejeitados/velho_aposentado").rglob("*.png"))
+    rej = [v for k, v in mm.items() if k.startswith("rejeitados/velho_aposentado/")]
+    ok_rej = bool(rej) and all(v["status"] == "rejeitado" and (T / v["file"]).exists() and "APOSENTADO" in v["note"] for v in rej)
+check("aposentar_personagem: sai do jogo/APK, fica preservado em art_rejeitados, manifesto 'rejeitado' aponta para arquivos existentes; repetir nao sobrescreve",
+      a1["ok"] and not a2["ok"] and fora and dentro and ok_rej, (a1, a2, fora, dentro, len(rej)))
+novo_man, nm = pl_fluxo.reescrever_manifesto({"candidatos/x/anim_walk/south_00": {"file": "art_candidatos/x/anim_walk/south_00.png"}}, "x", "teo")
+check("reescrever_manifesto(como=): promocao com outro id de pasta (x -> teo)", list(novo_man) == ["characters/teo/anim_walk/south_00"] and novo_man["characters/teo/anim_walk/south_00"]["file"] == "godot/art/characters/teo/anim_walk/south_00.png", novo_man)
+# mover_ativo: candidato -> jogo e ativo antigo -> art_rejeitados, com manifesto coerente e sem sobrescrever
+with ambiente(paleta_construcao=True) as (T, api), mudo():
+    api.sprite = sprite_bom()
+    pl_fluxo.sprite("ret_x", 40, 40, "construcao", "galinheiro", "retrato x", destino="art_candidatos/retratos")
+    (T / "godot/art/sprites").mkdir(parents=True, exist_ok=True); (T / "godot/art/sprites/ret_a.png").write_bytes(b"ANTIGO")
+    m0 = manifesto(T)
+    r1 = pl_fluxo.mover_ativo("art_candidatos/retratos/ret_x.png", "godot/art/sprites/ret_b.png")
+    r2 = pl_fluxo.mover_ativo("godot/art/sprites/ret_a.png", "art_rejeitados/ret_a.png", status="rejeitado", nota="inferior")
+    r3 = pl_fluxo.mover_ativo("art_candidatos/retratos/ret_x.png", "godot/art/sprites/ret_b.png")
+    mm = manifesto(T); st_ok = mm["sprites/ret_b"]["status"]; f_ok = mm["sprites/ret_b"]["file"]; ex_rej = (T / "art_rejeitados/ret_a.png").exists(); sumiu = not (T / "godot/art/sprites/ret_a.png").exists()
+check("mover_ativo: candidato vai ao jogo (manifesto: id sprites/ret_b, file novo, ainda 'candidato'); antigo vai a art_rejeitados; repetir nao sobrescreve",
+      "candidatos/retratos/ret_x" in m0 and r1["ok"] and r1["id"] == "sprites/ret_b" and mm["sprites/ret_b"]["file"] == "godot/art/sprites/ret_b.png" and mm["sprites/ret_b"]["status"] == "candidato"
+      and r2["ok"] and not r3["ok"] and "candidatos/retratos/ret_x" not in mm and ex_rej and sumiu, (st_ok, f_ok, ex_rej, r1, r2, r3, list(mm)))
 # ============================================================================================ 9) template 'walking' e custos
 with ambiente() as (T, _), mudo():
     base = {"character_id": str(uuid.uuid4()), "mode": "template", "animation_name": "walk", "directions": ["south"], "template_animation_id": "walking",

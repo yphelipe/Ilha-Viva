@@ -71,8 +71,8 @@ func avancar() -> void:
 		fechado.emit()
 		queue_free()
 
-## Retrato PixelLab do falante (por nome: "Teo" -> sprites/retrato_teo_a); "" se nao ha (cartas e dicas ficam sem retrato).
+## Retrato PixelLab do falante (por nome: "Teo" -> sprites/retrato_teo_b); "" se nao ha (cartas e dicas ficam sem retrato).
 func _arq_retrato(nome: String) -> String:
 	var id: String = nome.to_lower().strip_edges()
-	var arq: String = "sprites/retrato_%s_a" % id
+	var arq: String = "sprites/retrato_%s_b" % id
 	return arq if ResourceLoader.exists("res://art/%s.png" % arq) else ""

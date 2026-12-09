@@ -23,6 +23,7 @@ check("galinheiro: com a paleta autoral EXPERIMENTAL o dry-run valida (pixflux, 
 rc, o = dry(["tools/gen_anim.py", "teo", "walk", "south"])
 check("plano caminhada: v3 + template_action=walking (enum oficial) + paleta forcada da acao, sem template_animation_id nao confirmado",
       "DRY-RUN" in o and '"template_action": "walking"' in o and "target_palette" in o and "template_animation_id" not in o, o)
+check("walk com template_action nao envia keep_first_frame (422 real MM08)", "keep_first_frame" not in o.split("corpo validado:")[-1] if "corpo validado:" in o else False, o[-400:])
 rc, o = dry(["tools/gen_sprite.py", "x_ref", "96", "109", "construcao", "galinheiro", "coop"])
 env_ref = dict(env, STYLE_REF="godot/art/sprites/galinheiro_c3.png", PALETA="godot/art/characters/fazendeira_b/Idle_rotations_south.png")
 r = subprocess.run([sys.executable, "tools/gen_sprite.py", "x_ref", "96", "109", "construcao", "galinheiro", "coop"], capture_output=True, text=True, env=env_ref)

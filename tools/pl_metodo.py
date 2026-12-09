@@ -34,6 +34,8 @@ ESTILO = {
                   "selective dark-tinted outline (never pure black), soft muted warm palette, top-left light, simple readable shapes, large head, small body, ",
     "construcao": "cozy farm-sim pixel art building, front 3/4 orthogonal view (roof and front wall visible), selective dark-tinted outline, "
                   "soft muted warm palette, top-left light, crisp pixels, ",
+    "retrato": "cozy farm-sim pixel art character portrait, bust chest-up, front view facing viewer, selective dark-tinted outline (never pure black), soft muted warm palette, "
+               "top-left light, gentle expressive eyes, crisp pixels, ",
     "objeto": "cozy farm-sim pixel art object, front 3/4 orthogonal view, selective dark-tinted outline, soft muted warm palette, top-left light, crisp pixels, ",
 }
 CANVAS_PERSONAGEM = 32       # a protagonista aprovada e 32x32 (corpo 28 px de altura util)
@@ -254,6 +256,8 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
         estranhas = [c for c in tp["colors"] if c.lower() not in permitidas]
         if estranhas:
             erros.append(f"target_palette tem {len(estranhas)} cor(es) fora da paleta dos ativos aprovados (ex.: {estranhas[0]})")
+    if endpoint == "/animate-character" and corpo.get("template_action") and "keep_first_frame" in corpo:
+        erros.append("keep_first_frame com template_action: a API recusa (422 real, MM08); omita o campo")
     # 7) animacao: template_animation_id so confirmado; template_action so nos modos documentados
     if endpoint == "/animate-character":
         tid = corpo.get("template_animation_id")
@@ -502,7 +506,7 @@ def _cli_custos():
 
 # ---------------------------------------------------------------- CLI
 def _cli_perfil():
-    for rot, c in [("protagonista S", "godot/art/characters/fazendeira_b/Idle_rotations_south.png"), ("teo S (atual)", "godot/art/characters/teo/Idle_rotations_south.png"),
+    for rot, c in [("protagonista S", "godot/art/characters/fazendeira_b/Idle_rotations_south.png"), ("teo S (atual)", "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png"),
                    ("galinheiro_c3", "godot/art/sprites/galinheiro_c3.png"), ("galinha_b", "godot/art/animals/galinha_b/Idle_rotations_south.png")]:
         p = ROOT / c
         if p.exists():
@@ -529,7 +533,7 @@ def _selftest():
     ok += 1
     assert any("Stardew" in x for x in validar("/create-character-v3", bom, origens={"/reference_image": "referencias/stardew_valley/x.png"}))
     ok += 1
-    teo = ROOT / "godot/art/characters/teo/Idle_rotations_south.png"
+    teo = ROOT / "art_rejeitados/teo_b_reamostrado_eliminatorio/Idle_rotations_south.png"
     if teo.exists():
         assert verificar_saida(Image.open(teo)) != [], "Teo atual tem contorno preto: o verificador tem de reprovar"
         ok += 1

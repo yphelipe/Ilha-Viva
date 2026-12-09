@@ -26,13 +26,14 @@ def dir_personagem(cid):
     raise SystemExit(f"personagem '{cid}' nao encontrado em godot/art/characters nem em {CANDIDATOS}")
 
 
-def reescrever_manifesto(assets, cid):
-    """Pura: ids 'candidatos/<cid>/...' -> 'characters/<cid>/...' e file art_candidatos/<cid>/ -> godot/art/characters/<cid>/. Devolve (novo_dict, n)."""
+def reescrever_manifesto(assets, cid, como=None):
+    """Pura: ids 'candidatos/<cid>/...' -> 'characters/<como or cid>/...' e file art_candidatos/<cid>/ -> godot/art/characters/<como or cid>/. Devolve (novo_dict, n)."""
     novo, n = {}, 0
+    como = como or cid
     for k, a in assets.items():
         if k.startswith(f"candidatos/{cid}/"):
-            k2 = "characters/" + k[len("candidatos/"):]
-            a = dict(a, file=a["file"].replace(f"{CANDIDATOS}/{cid}/", f"godot/art/characters/{cid}/", 1))
+            k2 = f"characters/{como}/" + k[len(f"candidatos/{cid}/"):]
+            a = dict(a, file=a["file"].replace(f"{CANDIDATOS}/{cid}/", f"godot/art/characters/{como}/", 1))
             n += 1
         else:
             k2 = k
@@ -150,6 +151,7 @@ def corpo_animacao(ch, cid, act, d, modo, template=None, acao_txt=None, enhance=
         body["target_palette"] = M.target_palette_acao(act)
         if act == "walk" and not acao_txt:
             body["template_action"] = "walking"
+            body.pop("keep_first_frame", None)      # 422 real (MM08): keep_first_frame=false nao vale com template_action (a API anima a rotacao e escreve o proprio prompt)
         else:
             body["action_description"] = acao_txt or ACOES[act]
             body["frame_count"] = 8
@@ -232,6 +234,8 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     origens = {}
     body = {"description": M.ESTILO[fam] + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": "low top-down", "outline": M.OUTLINE,
             "shading": M.SHADING, "detail": M.DETAIL, "isometric": False}
+    if fam == "retrato":
+        body.pop("view")                      # busto frontal: a camera 3/4 de cima nao se aplica ao retrato
     if motor == "bitforge":
         body["oblique_projection"] = bool(obliquo)
     if seed is not None:
@@ -362,11 +366,95 @@ def republicar_estado(rej_rel, state_name, rid, lot, ledger_id):
     return _publicar_personagem(arqs, rid, lot, e, cid, "state")
 
 
-def promover(cid):
+def unir_animacao(cid, acao):
+    """Une pastas anim_<acao>__<ledger> (direcoes geradas depois; a publicacao nunca sobrescreve) em anim_<acao> do personagem (jogo ou art_candidatos). Recusa colisao de nomes.
+    Manifesto reescrito (id/file) com o arquivo ja no destino. Devolve {ok, movidos}."""
+    rel = dir_personagem(cid)
+    base, idp = pl.ROOT / rel, _rel_art(rel)
+    alvo = base / f"anim_{acao}"
+    extras = sorted(d for d in base.glob(f"anim_{acao}__*") if d.is_dir())
+    if not alvo.exists() or not extras:
+        return {"ok": False, "motivo": "nada a unir"}
+    plano = []
+    for d in extras:
+        for f in sorted(d.glob("*.png")):
+            if (alvo / f.name).exists() or any(f.name == q[1].name for q in plano):
+                return {"ok": False, "motivo": f"colisao de nome {f.name}: nada foi movido"}
+            plano.append((f, alvo / f.name, d))
+    man_p = pl.MANIFEST
+    m = json.loads(man_p.read_text())
+    for f, dst, d in plano:
+        velho = f"{idp}/{d.name}/{f.stem}"
+        novo = f"{idp}/anim_{acao}/{f.stem}"
+        if velho in m["assets"]:
+            a = m["assets"].pop(velho)
+            a["file"] = a["file"].replace(f"{rel}/{d.name}/", f"{rel}/anim_{acao}/", 1)
+            m["assets"][novo] = a
+    for f, dst, d in plano:
+        os.replace(f, dst)
+    for d in extras:
+        for resto in d.glob("*"):
+            if resto.is_file() and resto.suffix == ".import":
+                resto.unlink()
+        if not any(d.iterdir()):
+            d.rmdir()
+    man_p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    return {"ok": True, "movidos": len(plano)}
+
+
+def mover_ativo(origem_rel, destino_rel, status=None, nota=None):
+    """Move UM arquivo de arte (relativo a raiz) atualizando o manifesto (id e file). Nunca sobrescreve. Ex.: candidato -> godot/art/sprites; ativo reprovado -> art_rejeitados."""
+    o, d = pl.ROOT / origem_rel, pl.ROOT / destino_rel
+    if not o.exists():
+        return {"ok": False, "motivo": f"{origem_rel} nao existe"}
+    if d.exists():
+        return {"ok": False, "motivo": f"{destino_rel} ja existe (nada sobrescrito)"}
+    man_p = pl.MANIFEST
+    m = json.loads(man_p.read_text())
+    k_o, k_d = _rel_art(origem_rel).removesuffix(".png"), _rel_art(destino_rel).removesuffix(".png")
+    d.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(o, d)
+    if k_o in m["assets"]:
+        a = dict(m["assets"].pop(k_o), file=destino_rel)
+        if status:
+            a["status"] = status
+        if nota:
+            a["note"] = (a.get("note", "") + " | " + nota)[:900]
+        m["assets"][k_d] = a
+    man_p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    return {"ok": True, "id": k_d}
+
+
+def aposentar_personagem(cid, destino_rel, motivo):
+    """Move godot/art/characters/<cid> para art_rejeitados/<destino_rel> (preservado, fora do jogo/APK) e marca o manifesto como rejeitado. Nunca apaga. Devolve {ok, movidos}."""
+    orig, dest = pl.ROOT / "godot/art/characters" / cid, pl.ROOT / "art_rejeitados" / destino_rel
+    if not orig.exists():
+        return {"ok": False, "motivo": f"godot/art/characters/{cid} nao existe"}
+    if dest.exists():
+        return {"ok": False, "motivo": f"art_rejeitados/{destino_rel} ja existe (nada sobrescrito)"}
+    man_p = pl.MANIFEST
+    m = json.loads(man_p.read_text()); novo, n = {}, 0
+    for k, a in m["assets"].items():
+        if k.startswith(f"characters/{cid}/"):
+            k = f"rejeitados/{destino_rel}/" + k[len(f"characters/{cid}/"):]
+            a = dict(a, file=a["file"].replace(f"godot/art/characters/{cid}/", f"art_rejeitados/{destino_rel}/", 1), status="rejeitado",
+                     note=(a.get("note", "") + " | APOSENTADO: " + motivo)[:900])
+            n += 1
+        novo[k] = a
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(orig, dest)
+    for imp in dest.rglob("*.import"):
+        imp.unlink()
+    m["assets"] = novo
+    man_p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    return {"ok": True, "movidos": n}
+
+
+def promover(cid, como=None):
     """Move art_candidatos/<cid> para godot/art/characters/<cid> SE idle(8 direcoes)+caminhada existem e os verificadores (check_art, check_escala, check_personagens) passam;
     senao desfaz tudo. O manifesto e reescrito atomicamente. Nao paga nada. Devolve {ok, motivo}."""
     import subprocess, sys
-    orig, dest = pl.ROOT / CANDIDATOS / cid, pl.ROOT / "godot/art/characters" / cid
+    orig, dest = pl.ROOT / CANDIDATOS / cid, pl.ROOT / "godot/art/characters" / (como or cid)
     if not orig.exists():
         return {"ok": False, "motivo": f"{CANDIDATOS}/{cid} nao existe"}
     if dest.exists():
@@ -376,7 +464,7 @@ def promover(cid):
     man_p = pl.MANIFEST
     antes = man_p.read_text()
     m = json.loads(antes)
-    m["assets"], n = reescrever_manifesto(m["assets"], cid)
+    m["assets"], n = reescrever_manifesto(m["assets"], cid, como)
     os.replace(orig, dest)
     man_p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
     falhas = []

@@ -23,7 +23,7 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	id = morador
 	layer = 20
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var arq: String = "sprites/retrato_%s_a" % id
+	var arq: String = "sprites/retrato_%s_b" % id
 	var tem: bool = ResourceLoader.exists("res://art/%s.png" % arq)    # so Teo tem retrato PixelLab; os demais ficam sem (nada de placeholder)
 	var larg: float = LARG + (RETRATO_X if tem else 0.0)
 	var dx: float = RETRATO_X if tem else 0.0
