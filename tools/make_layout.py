@@ -388,7 +388,13 @@ salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "
                  {"cells": _bl(1, 6, 1, 8), "texto": "Caixa de pregos separados por tamanho."},
                  {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
     "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
+# MM13-T: materiais por finalidade, sobre a mesma camada de terreno 'p'.
+# Nenhuma mudanca de colisao, cultivos, rotas ou save. A arte so entra apos
+# tileset PixelLab completo, manifesto e gate de procedencia.
+superficies = {}
+for _nome, (_x0, _y0, _x1, _y1) in {"praca": (54,17,60,22), "servico": (72,13,76,20)}.items():
+    superficies[_nome] = [[x,y] for y in range(_y0,_y1+1) for x in range(_x0,_x1+1) if rows[y][x]=="p"]
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
-out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES}
+out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
 print("layout", W, H, len(objects), "objetos")

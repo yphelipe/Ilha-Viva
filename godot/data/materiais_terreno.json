@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "familias": {
+    "praca": {
+      "status": "pendente",
+      "tileset": "praca_f1"
+    },
+    "servico": {
+      "status": "pendente",
+      "tileset": "servico_f1"
+    }
+  }
+}

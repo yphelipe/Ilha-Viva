@@ -3,6 +3,7 @@ extends Node2D
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
+const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
@@ -261,6 +262,8 @@ const COR_AGUA := Color(0.56, 0.74, 0.88)   # esfria o azul do tileset para a pa
 
 ## 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos).
 func _compoe_grama(L: Object) -> ImageTexture:
+	# O layout muda quando a roca cresce. Nunca reutilizar mascara antiga.
+	_mato_cache.clear()
 	var imgs: Array = []
 	for v in ["terrain/grass_dirt/llll", "terrain/grama_b/llll", "terrain/grama_b/uuuu"]:
 		var tx: Texture2D = Art.tex(v)
@@ -286,7 +289,23 @@ func _compoe_grama(L: Object) -> ImageTexture:
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
 	_assa_mato(L, base)
 	_assa_terra_agua(L, base)
+	_assa_materiais(L, base)
 	return ImageTexture.create_from_image(base)
+
+## Acabamentos distintos da terra comum. A base inferior transparente preserva
+## o PixelLab original entre as regioes. Com familia pendente, nada e desenhado.
+func _assa_materiais(L: Object, base: Image) -> void:
+	var familias: Dictionary = MateriaisTerreno.carregar()
+	for classe in familias:
+		var mats: Dictionary = familias[classe]
+		var upper: Callable = func(c: Vector2i) -> bool: return L.material_terreno(c) == classe
+		for j in range(L.h + 1):
+			for i in range(L.w + 1):
+				var k: String = _chave_tile({},i,j,upper)
+				if k == "llll":
+					continue
+				var im: Image = mats[k]
+				base.blend_rect(im,Rect2i(Vector2i.ZERO,im.get_size()),Vector2i(i*T-T/2,j*T-T/2))
 
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:
@@ -402,7 +421,7 @@ func _desenha_terreno() -> void:
 	var L = sim.lay
 	# grama + mato + terra (caminho/canteiro) + agua sao estaticos: compostos UMA vez numa textura (orcamento de draw calls; o povoado dobrou o numero de tiles soltos).
 	# Recompoe so quando o terreno muda (melhoria 'roca' converte gramado em canteiro) -> chave = hash das linhas do layout.
-	var chave_terreno: int = L.rows.hash()
+	var chave_terreno: int = [L.rows, L.superficies].hash()
 	if _grama_tex == null or chave_terreno != _grama_chave:
 		_grama_tex = _compoe_grama(L)
 		_grama_chave = chave_terreno
