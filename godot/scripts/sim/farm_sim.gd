@@ -473,6 +473,9 @@ func planta_em_epoca(cultura: String) -> bool:
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
 	if loc != "fazenda" and loc != "casa":
+		var atend: Dictionary = lay.sala_dados(loc).get("atendente", {})
+		if not atend.is_empty() and lay.sala_conversar(c, loc) and lay.sala_aberta(loc, minute):
+			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(atend.id)].nome, "ok": true, "morador": String(atend.id)}
 		if lay.sala_balcao(c, loc):
 			return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
 		return {"tipo": "nada", "rotulo": "", "ok": false}

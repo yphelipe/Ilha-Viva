@@ -783,6 +783,7 @@ func _atualiza_galinhas(dt: float) -> void:
 
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
 func _atualiza_moradores(dt: float) -> void:
+	_atualiza_atendente()
 	for id in _moradores.keys():
 		var m: Dictionary = _moradores[id]
 		var st: Dictionary = sim.vizinhos.estado[id]
@@ -802,6 +803,33 @@ func _atualiza_moradores(dt: float) -> void:
 			else:
 				m.sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
 		m.no.position = Vector2(st.pos).round()
+
+## Atendente fixa da sala (MM12-1): arte propria (quadro SUL do candidato), parada atras do balcao dentro do horario; sem caminhada.
+var _atendentes: Dictionary = {}     # id -> Node2D
+func _atualiza_atendente() -> void:
+	var sd: Dictionary = sim.lay.sala_dados(sim.loc) if sim.loc != "fazenda" else {}
+	var at: Dictionary = sd.get("atendente", {})
+	for id in _atendentes.keys():
+		_atendentes[id].visible = false
+	if at.is_empty() or not sim.lay.sala_aberta(sim.loc, sim.minute):
+		return
+	var aid: String = String(at.id)
+	if not _atendentes.has(aid):
+		var no: Node2D = Node2D.new()
+		no.y_sort_enabled = true
+		no.add_child(Sombra.new(7.0, 2.5, 0.22))
+		var sp: Sprite2D = Sprite2D.new()
+		sp.centered = false
+		var tx: Texture2D = Art.tex("sprites/%s_balcao" % ("lojista" if aid == "lucia" else aid))
+		sp.texture = tx
+		if tx != null:
+			sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
+		no.add_child(sp)
+		mundo.add_child(no)
+		_atendentes[aid] = no
+	var cel: Array = at.cell
+	_atendentes[aid].position = Vector2(int(cel[0]) * T + T * 0.5, int(cel[1]) * T + T - 2)
+	_atendentes[aid].visible = true
 
 func marcar_andando(a: bool) -> void:
 	if a and not _andando:

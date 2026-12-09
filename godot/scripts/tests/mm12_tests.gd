@@ -88,6 +88,19 @@ func _init() -> void:
 	check(String(ctx.tipo) == "catalogo" and bool(ctx.ok), "de frente ao balcao: Catalogo")
 	a.pos = FarmSim._centro(Vector2i(8, 9))
 	check(String(a.contexto().tipo) == "nada", "longe do balcao: nada")
+	# atendente: Lucia fica atras do balcao (so existe na sala, dentro do horario); conversar diante dela, catalogo no resto do balcao
+	check(a.vizinhos.fixo_na_sala("lucia", "mercearia") and not a.vizinhos.fixo_na_sala("teo", "mercearia"), "Lucia pertence a mercearia; Teo nao")
+	a.minute = 600.0
+	a.pos = FarmSim._centro(Vector2i(4, 7))
+	a.facing = "cima"
+	var cl: Dictionary = a.contexto()
+	check(String(cl.tipo) == "conversar" and String(cl.morador) == "lucia", "diante da atendente: Conversar com Lucia")
+	var cv: Dictionary = a.vizinhos.conversar("lucia", 1, 0, "sol")
+	check(String(cv.nome) == "Lúcia" and String(cv.texto) != "" and int(cv.pontos) == 20, "conversa com a Lucia rende amizade e fala")
+	a.minute = 1300.0
+	check(String(a.contexto().tipo) != "conversar", "fora do horario ela nao atende")
+	a.minute = 600.0
+	check(load("res://art/sprites/lojista_balcao.png") != null, "arte da atendente presente")
 	# o catalogo funciona de fato (compra paga hoje, entrega amanha)
 	a.gold = 500
 	var cat: Array = a.catalogo()

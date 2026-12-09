@@ -123,12 +123,16 @@ def _paid_serial(entry_id, lot, category, estimate, path, body, note, custo_chav
     regras = l["lots"].get(lot)
     erros = []
     if not regras or not regras.get("authorized") or not regras.get("aceite_yan") or regras.get("encerrado"):
+        print("TRAVA: lote inexistente, encerrado ou sem aceite explícito")
         return False, {"trava": ["lote inexistente, encerrado ou sem aceite explícito"]}, None
     if l.get("bloqueio_financeiro"):
+        print("TRAVA: incidente financeiro não reconciliado")
         return False, {"trava": ["incidente financeiro não reconciliado"]}, None
     if any(e.get("status") in ("reserved", "submitted") for e in l["entries"]):
+        print("TRAVA: chamada pendente: reconciliar job e saldo antes de nova cobrança")
         return False, {"trava": ["chamada pendente: reconciliar job e saldo antes de nova cobrança"]}, None
     if category not in regras.get("categories", {}):
+        print("TRAVA: categoria sem orçamento explícito:", category)
         return False, {"trava": ["categoria sem orçamento explícito: " + category]}, None
     cap = float(regras["cap"])
     cat_cap = float(regras["categories"][category])

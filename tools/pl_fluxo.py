@@ -185,7 +185,7 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
 
     for d in dirs:
         body, origens, chave = corpo_animacao(ch, cid, act, d, modo, template, acao_txt, enhance, descricao)
-        ok, r, e = pl.paid(f"{lid}_{d}", lot, "teo" if cid.startswith("teo") else "personagem", M.custo(chave), "/characters/animations", body, note=f"{cid} {act} {d}", origens=origens, custo_chave=chave)
+        ok, r, e = pl.paid(f"{lid}_{d}", lot, _cat_pers(lot, cid), M.custo(chave), "/characters/animations", body, note=f"{cid} {act} {d}", origens=origens, custo_chave=chave)
         if not ok:
             if (r or {}).get("dry_run"):
                 print(d, "dry-run")
@@ -305,9 +305,21 @@ def so_estado(arqs, state_name):
     return novos
 
 
+def _cat_pers(lot, cid):
+    """Categoria de orcamento do personagem/animacao: 'teo' (lotes que a tem), 'personagem' ou, no lote F, 'personagens' (MM12: mesmo orcamento, nada e realocado)."""
+    cats = (pl.load_ledger()["lots"].get(lot) or {}).get("categories", {})
+    if cid.startswith("teo") and "teo" in cats:
+        return "teo"
+    if "personagem" in cats:
+        return "personagem"
+    if "personagens" in cats:
+        return "personagens"
+    return "teo" if cid.startswith("teo") else "personagem"
+
+
 def personagem(modo, rid, args, lot="B"):
     """modo 'ref' (args: png_sul, descricao, [seed]), 'state' (base, edicao, [nome]) ou 'scratch' (descricao, [seed]). Baixa o zip, verifica CADA imagem e publica tudo-ou-nada."""
-    cat = "teo" if rid.startswith("teo") else "personagem"
+    cat = _cat_pers(lot, rid)
     base_cid = None
     origens = {}
     if modo == "ref":

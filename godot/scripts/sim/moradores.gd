@@ -28,6 +28,21 @@ const DADOS := {
 		"falas_estacao": {0: ["Na primavera os peixes voltam."], 1: ["No verão o bagre morde qualquer coisa."], 2: ["No outono a carpa engorda."], 3: ["No inverno só a truta aguenta."]},
 		"reacao_presente": {"adora": "Isso... é perfeito. Obrigado!", "gosta": "Que gentileza. Gostei.", "neutro": "Ah. Obrigado.", "nao_gosta": "Hm. Não é bem pra mim."},
 	},
+	"lucia": {
+		"nome": "Lúcia", "descricao": "Dona da mercearia: atende no balcão, anota tudo no caderno e sabe a vida de todo mundo.",
+		"entrada": [50, 18], "aniversario": [2, 5], "fixo": {"sala": "mercearia"},
+		"gosta": ["tomate", "omelete", "salada"], "adora": ["sopa_tomate"], "nao_gosta": ["bagre"],
+		"rotina": {"util": [{"de": 360, "cell": null}], "fim": [{"de": 360, "cell": null}], "abrigo": [{"de": 360, "cell": null}]},
+		"falas": {
+			"desconhecido": ["Bem-vinda à mercearia! Olhe o catálogo à vontade.", "Você é a nova da fazenda? Teo comentou. Pouco, mas comentou.", "Aqui o pedido chega na manhã seguinte. Sem pressa, sem sumiço."],
+			"conhecido": ["Seus nabos estão chegando bem na feira, hein?", "Anotei suas compras no caderno. Pode confiar.", "A manhã é a melhor hora: o pão ainda está quente."],
+			"amigo": ["Sabe o que mais vende por aqui? Semente na primavera. Todo mundo se anima.", "Guardei o melhor tomate para você. Não conta pra ninguém.", "Você trouxe vida pra esse povoado, sabia?"],
+			"proximo": ["Se um dia quiser trocar de ramo, o balcão tem lugar pra você.", "Minha mercearia é também sua casa. Venha sempre.", "Obrigada por ficar. De verdade."],
+		},
+		"falas_clima": {"chuva": ["Dia de chuva vende prosa. Hoje, só prosa."], "neve": ["Com neve ninguém sai. Mas o catálogo continua aberto."], "sol": ["Dia de sol pede janela aberta e cliente."]},
+		"falas_estacao": {0: ["Primavera: semente, semente, semente."], 1: ["No verão, tudo que é fresco vai embora cedo."], 2: ["Outono é tempo de conservar. Pergunte-me como."], 3: ["No inverno, o fogão é o ponto de encontro."]},
+		"reacao_presente": {"adora": "Que coisa mais linda! Vou guardar com carinho.", "gosta": "Ah, que cuidado. Obrigada!", "neutro": "Obrigada, querida.", "nao_gosta": "Hum... vou guardar para alguém que goste."},
+	},
 }
 
 var lay: Object
@@ -115,6 +130,10 @@ func celula(id: String) -> Vector2i:
 	var p: Vector2 = estado[id].pos
 	return Vector2i(int(floorf(p.x / T)), int(floorf((p.y - 1.0) / T)))
 
+## Atendente fixa: o morador pertence a uma sala (ex.: Lucia na mercearia) e so existe la, dentro do horario da sala.
+func fixo_na_sala(id: String, loc: String) -> bool:
+	return DADOS.has(id) and DADOS[id].has("fixo") and String(DADOS[id].fixo.sala) == loc
+
 func presente(id: String) -> bool:
 	return bool(estado[id].presente)
 
@@ -122,6 +141,8 @@ func presente(id: String) -> bool:
 ## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
 func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}) -> void:
 	for id in DADOS.keys():
+		if DADOS[id].has("fixo"):
+			continue                    # atendente fixa de uma sala (MM12-1): nao anda pela fazenda
 		var e: Dictionary = estado[id]
 		var tipo: String = tipo_de_dia(dia_semana_idx, clima)
 		if not feira_ev.is_empty() and not barraca_de(id, feira_ev).is_empty():

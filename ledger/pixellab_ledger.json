@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1169.400000000001,
- "balance_verified_at": "2026-12-09T10:35:35.770542+00:00",
+ "balance_verified": 1158.400000000001,
+ "balance_verified_at": "2026-12-09T10:58:09.953078+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -2749,6 +2749,38 @@
    "job_id": "F_interior_mercearia_f1:sync",
    "actual": 1.0,
    "balance_after": 1169.400000000001
+  },
+  {
+   "id": "F_char_lojista",
+   "lot": "F",
+   "category": "personagens",
+   "estimate": 10.0,
+   "estimate_nominal": 10.0,
+   "custo_chave": "estado_personagem",
+   "status": "settled",
+   "endpoint": "/create-character-state",
+   "note": "middle-aged woman shopkeeper, dark brown hair in a neat bun, small round glasses, cream long-sleeve blouse with rolled s",
+   "balance_before": 1169.400000000001,
+   "created": "2026-12-09T10:53:25.716063+00:00",
+   "job_id": "cff94c31-ec00-423b-8547-4cbecfcef4a1",
+   "actual": 10.0,
+   "balance_after": 1159.400000000001
+  },
+  {
+   "id": "F_anim_lojista_walk_south",
+   "lot": "F",
+   "category": "personagens",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "animar_v3",
+   "status": "settled",
+   "endpoint": "/characters/animations",
+   "note": "lojista walk south",
+   "balance_before": 1159.400000000001,
+   "created": "2026-12-09T10:55:36.461277+00:00",
+   "job_id": "c97c81ef-9d6c-4de1-a03c-a6aade18028d",
+   "actual": 1.0,
+   "balance_after": 1158.400000000001
   }
  ]
 }

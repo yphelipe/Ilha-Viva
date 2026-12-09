@@ -314,6 +314,8 @@
   "sprites/placa_a": "placa",
   "sprites/casa_d": "casa",
   "sprites/mercearia_f1": "loja",
+  "sprites/lojista_balcao": "morador_adulto",
+  "sprites/interior_mercearia_f1": "interior_casa",
   "sprites/casa_teo_f1": "chale",
   "sprites/interior_casa_d": "interior_casa",
   "sprites/cultura_nabo_0": "cultura_estagio0",

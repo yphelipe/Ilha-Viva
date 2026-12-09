@@ -265,7 +265,7 @@ salas = {"mercearia": {"nome": "Mercearia", "w": 16, "h": 12, "rows": _rows2, "a
                      {"id": "saco_alto", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(14, 4, 14, 4)},
                      {"id": "sacos", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(1, 9, 1, 10)},
                      {"id": "barris", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
-         "balcao": _bl(2, 6, 13, 6), "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 10], "fora": [50, 18], "abre": 480, "fecha": 1200}}
+         "balcao": _bl(2, 6, 2, 6) + _bl(6, 6, 13, 6), "conversar": _bl(3, 6, 5, 6), "atendente": {"id": "lucia", "cell": [4, 5]}, "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 10], "fora": [50, 18], "abre": 480, "fecha": 1200}}
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
