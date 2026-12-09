@@ -453,8 +453,8 @@ func _itens_e_slots() -> void:
 	var d: Dictionary = ItensUi.dados_slot("carpa", 3)
 	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
 	# MM10-4: icones PixelLab 32 por item - os aprovados cabem no slot em 1:1; os reprovados continuam com sigla (nunca arte ruim integrada)
-	var com_icone: Array = ["nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe"]
-	var sem_icone: Array = ["semente_nabo", "laranja"]   # MM13: laranja usa sigla "Lrj" ate o icone ser gerado/aprovado
+	var com_icone: Array = ["milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe"]
+	var sem_icone: Array = ["semente_nabo"]
 	for iid in com_icone:
 		var di: Dictionary = ItensUi.dados_slot(iid, 1)
 		check(di.icone != null and di.sigla == "", "icone PixelLab de %s cabe no slot (1:1)" % iid)

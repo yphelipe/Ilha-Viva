@@ -506,6 +506,17 @@
     48
    ],
    "exemplo": "afloramento ate a altura do ombro, bloqueia"
+  },
+  "cultura_grande": {
+   "h": [
+    18,
+    34
+   ],
+   "w": [
+    14,
+    28
+   ],
+   "exemplo": "cultura alta/espalhada (milho, abobora): excede a celula de 16 px de proposito; ordena por Y com as vizinhas"
   }
  },
  "ativos": {
@@ -589,7 +600,20 @@
   "sprites/capim_alto_f1": "capim_alto",
   "sprites/toco_f1": "toco",
   "sprites/pedra_grande_f1": "pedra_grande",
-  "sprites/arvore_fruta_f2": "arvore"
+  "sprites/arvore_fruta_f2": "arvore",
+  "sprites/cultura_milho_0": "cultura_grande",
+  "sprites/cultura_milho_1": "cultura_grande",
+  "sprites/cultura_milho_2": "cultura_grande",
+  "sprites/cultura_milho_3": "cultura_grande",
+  "sprites/cultura_abobora_0": "cultura_grande",
+  "sprites/cultura_abobora_1": "cultura_grande",
+  "sprites/cultura_abobora_2": "cultura_grande",
+  "sprites/cultura_abobora_3": "cultura_grande",
+  "sprites/icone32_milho": "icone_item32",
+  "sprites/icone32_abobora": "icone_item32",
+  "sprites/icone32_laranja": "icone_item32",
+  "sprites/icone32_semente_milho": "icone_item32",
+  "sprites/icone32_semente_abobora": "icone_item32"
  },
  "regras": {
   "crescimento_monotonico": [
