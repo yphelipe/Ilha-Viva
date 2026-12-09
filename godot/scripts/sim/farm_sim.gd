@@ -57,10 +57,19 @@ var perdas_estacao: int = 0                # culturas perdidas na virada de esta
 
 func _init(layout: Object = null) -> void:
 	lay = layout if layout != null else Layout.carregar()
+	lay.cond_fn = Callable(self, "_cond_layout")
 	pos = _centro(lay.spawn)
 	clima = clima_do_dia(day)
 	vizinhos = Moradores.new(lay)
 	_reconstruir_bando()
+
+## Objetos condicionais do layout (MM11): o reservatorio so existe depois de comprar a rede de gotejo.
+func _cond_layout(c: String) -> bool:
+	return c == "irrigacao" and prog.nivel_mel("irrigacao") > 0
+
+## Aparencia do reservatorio fisico: derivada de irrigacao.agua (save v9), sem campo novo.
+func estado_reservatorio() -> String:
+	return "cheio" if int(irrigacao.agua) > 0 else "vazio"
 
 func _reconstruir_bando() -> void:
 	bando = Bando.new(lay)
@@ -452,6 +461,10 @@ func contexto() -> Dictionary:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
 	var g: Dictionary = lay.gatilho(c)
+	if g.get("tipo", "") == "reservatorio":
+		var di: Dictionary = Irrigacao.degrau(prog.nivel_mel("irrigacao"))
+		var ac: int = Irrigacao.cobertura(lay, Irrigacao.centro(irrigacao), prog.nivel_mel("irrigacao")).size()
+		return {"tipo": "reservatorio_info", "rotulo": "Reservatório %d/%d regas - %d canteiros" % [int(irrigacao.agua), int(di.cap), ac], "ok": false}
 	if g.get("tipo", "") == "composteira":
 		if int(composto.pronto) > 0:
 			return {"tipo": "recolher_adubo", "rotulo": "Recolher adubo (%d)" % int(composto.pronto), "ok": true}
@@ -1079,6 +1092,7 @@ func _motivo(tipo: String) -> String:
 		"lavrar": return "solo_congelado"
 		"carinho_ave": return "ja_cuidada"
 		"composteira_info": return "composteira_ocupada"
+		"reservatorio_info": return "composteira_ocupada"
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia

@@ -45,7 +45,8 @@ const SPRITES := {
 	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
 	"flor2": {"arte": "sprites/flor_c", "ancora": "pe"},
 	"placa": {"arte": "sprites/placa_a", "ancora": "pe"},
-	"composteira": {"arte": "sprites/composteira_vazia", "ancora": "canto"},   # MM11: 3 estados (vazia/ativa/pronta) trocados por _atualiza_composteira, derivados do save v9
+	"composteira": {"arte": "sprites/composteira_vazia", "ancora": "canto"},
+	"reservatorio": {"arte": "sprites/reservatorio_vazio", "ancora": "canto"},   # MM11: so visivel com a rede de gotejo; cheio/vazio derivado de irrigacao.agua   # MM11: 3 estados (vazia/ativa/pronta) trocados por _atualiza_composteira, derivados do save v9
 }
 
 # sombras suaves sob os objetos (iluminacao): raio x/y, opacidade, deslocamento para cima do pe
@@ -59,6 +60,7 @@ const SOMBRAS := {
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"placa": {"rx": 8.0, "ry": 2.5, "a": 0.18, "dy": 0.0},
 	"composteira": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
+	"reservatorio": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 }
 
 func iniciar(s: Object) -> void:
@@ -113,6 +115,11 @@ func iniciar(s: Object) -> void:
 			_comp_sp = sp
 			_comp_x = float(int(o.x) * T)
 			_comp_estado = ""
+		if String(o.tipo) == "reservatorio":
+			_res_no = no
+			_res_sp = sp
+			_res_x = float(int(o.x) * T)
+			_res_estado = ""
 		if String(o.tipo) in ["flor", "flor2"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
@@ -476,6 +483,29 @@ func _atualiza_composteira() -> void:
 	_comp_sp.texture = tx
 	_comp_sp.position = Vector2(_comp_x + float(int((2 * T - tx.get_width()) / 2)), -float(tx.get_height()))
 
+var _res_no: Node2D = null
+var _res_sp: Sprite2D = null
+var _res_x: float = 0.0
+var _res_estado: String = ""
+
+## Reservatorio fisico: aparece so com a rede de gotejo comprada; textura cheia/vazia conforme a agua restante.
+func _atualiza_reservatorio() -> void:
+	if _res_no == null:
+		return
+	var vis: bool = sim.prog.nivel_mel("irrigacao") > 0 and sim.loc == "fazenda"
+	_res_no.visible = vis
+	if not vis:
+		return
+	var est: String = sim.estado_reservatorio()
+	if est == _res_estado:
+		return
+	_res_estado = est
+	var tx: Texture2D = Art.tex("sprites/reservatorio_" + est)
+	if tx == null:
+		return
+	_res_sp.texture = tx
+	_res_sp.position = Vector2(_res_x + float(int((2 * T - tx.get_width()) / 2)), -float(tx.get_height()))
+
 func acao_ativa() -> bool:
 	return _anim_acao != ""
 
@@ -496,6 +526,7 @@ func atualizar(dt: float) -> void:
 	_atualiza_galinhas(dt)
 	_atualiza_moradores(dt)
 	_atualiza_composteira()
+	_atualiza_reservatorio()
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = sim.pos.round()

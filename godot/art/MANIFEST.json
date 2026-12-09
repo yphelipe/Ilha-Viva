@@ -8401,6 +8401,42 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "reprovado",
    "note": "small wooden slatted compost bin made of weathered horizontal planks, open top showing dark soil inside, seen straight f | MM11: amostra 40x32 grande demais (~2,5 m de largura; caixa de remessa 26x23); refeita em canvas 32x32 (composteira_vazia/ativa/pronta)"
+  },
+  "sprites/reservatorio_cheio": {
+   "file": "godot/art/sprites/reservatorio_cheio.png",
+   "w": 25,
+   "h": 28,
+   "sha256": "00e698a8fe1a39113f9a06bd8e1fa69d532d1720d15ccf9421e494ffd5e522d3",
+   "pixellab_job": "E_reservatorio_cheio:sync",
+   "ledger_id": "E_reservatorio_cheio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small round wooden rain barrel with dark metal hoops, open top filled with clear blue water, a small brass tap near the "
+  },
+  "sprites/reservatorio_vazio": {
+   "file": "godot/art/sprites/reservatorio_vazio.png",
+   "w": 25,
+   "h": 27,
+   "sha256": "125c3b06fe8db2d9afb8761d8f420e1627d570a41400a33d604adf5ee6fb6a2c",
+   "pixellab_job": "E_reservatorio_vazio:sync",
+   "ledger_id": "E_reservatorio_vazio",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small round wooden rain barrel with dark metal hoops, open top empty and dry showing dark wooden bottom inside, a small "
+  },
+  "rejeitados/emissor_gotejo_a": {
+   "file": "art_rejeitados/emissor_gotejo_a.png",
+   "w": 24,
+   "h": 16,
+   "sha256": "d910a19f7be1ae2c04cf4a955f2c34674eb87f2f33724c10de041e5395985b42",
+   "pixellab_job": "E_emissor_gotejo:sync",
+   "ledger_id": "E_emissor_gotejo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "reprovado",
+   "note": "short straight piece of black drip irrigation hose lying flat on the ground with small blue drip emitters along it, seen | MM11: tubo diagonal 24x16 lê como galho com folhas, nao como linha de gotejo; nao ladrilhavel e maior que a celula de 16 px; cobertura segue sem arte de emissor (pendente)"
   }
  }
 }

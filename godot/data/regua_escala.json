@@ -115,6 +115,11 @@
    "w": [22, 28],
    "exemplo": "composteira de 2 celulas: ~1,6 m de largura, ate o peito da protagonista (MM11, 3 estados 26x27/24x30/24x29)"
   },
+  "reservatorio": {
+   "h": [24, 32],
+   "w": [22, 28],
+   "exemplo": "barril/reservatorio de irrigacao (MM11): ate a altura da protagonista, torneira para o campo"
+  },
   "caixa_remessa": {
    "h": [
     16,
@@ -260,6 +265,8 @@
   "sprites/composteira_vazia": "composteira",
   "sprites/composteira_ativa": "composteira",
   "sprites/composteira_pronta": "composteira",
+  "sprites/reservatorio_cheio": "reservatorio",
+  "sprites/reservatorio_vazio": "reservatorio",
   "sprites/placa_a": "placa",
   "sprites/casa_d": "casa",
   "sprites/interior_casa_d": "interior_casa",

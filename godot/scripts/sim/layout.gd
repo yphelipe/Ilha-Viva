@@ -10,6 +10,8 @@ var spawn: Vector2i = Vector2i.ZERO
 var expansoes: Array = []        # [{id, nivel, rect:[x0,y0,x1,y1]}]: gramado reservado que vira canteiro ('f') com a melhoria 'roca'
 var interior: Dictionary = {}    # sala "casa": {w,h,rows,objetos,cama:[x,y],porta:[x,y]}
 var _block: Dictionary = {}
+var _cond_de: Dictionary = {}     # id de objeto -> condicao (MM11: reservatorio so existe com a rede de gotejo; decidido em tempo de execucao, nada vai ao save)
+var cond_fn: Callable = Callable()
 var _rows_base: Array = []
 
 static func carregar(path: String = "res://data/farm_layout.json") -> Object:
@@ -31,7 +33,10 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 
 func _indexar() -> void:
 	_block.clear()
+	_cond_de.clear()
 	for o in objects:
+		if o.has("cond"):
+			_cond_de[String(o.id)] = String(o.cond)
 		for c in o.get("bloqueia", []):
 			_block[Vector2i(int(o.x) + int(c[0]), int(o.y) + int(c[1]))] = o.id
 
@@ -47,7 +52,7 @@ func aplicar_expansoes(nivel: int) -> int:
 		for y in range(int(r[1]), int(r[3]) + 1):
 			for x in range(int(r[0]), int(r[2]) + 1):
 				var c: Vector2i = Vector2i(x, y)
-				if terreno(c) == "g" and not _block.has(c):
+				if terreno(c) == "g" and objeto_em(c) == "":
 					rows[y] = String(rows[y]).substr(0, x) + "f" + String(rows[y]).substr(x + 1)
 					n += 1
 	return n
@@ -73,13 +78,22 @@ func bloqueada(c: Vector2i) -> bool:
 		return true
 	if terreno(c) == "w":
 		return true
-	return _block.has(c)
+	return objeto_em(c) != ""
+
+## Objeto condicional (ex.: reservatorio) so conta quando a condicao vale; sem cond_fn ele esta ausente.
+func ativo(id: String) -> bool:
+	if not _cond_de.has(id):
+		return true
+	return cond_fn.is_valid() and bool(cond_fn.call(String(_cond_de[id])))
 
 func objeto_em(c: Vector2i) -> String:
-	return String(_block.get(c, ""))
+	var id: String = String(_block.get(c, ""))
+	return id if id != "" and ativo(id) else ""
 
 func gatilho(c: Vector2i) -> Dictionary:
 	for o in objects:
+		if not ativo(String(o.id)):
+			continue
 		for g in o.get("gatilhos", []):
 			if Vector2i(int(o.x) + int(g.dx), int(o.y) + int(g.dy)) == c:
 				return {"obj": o.id, "tipo": g.tipo}

@@ -51,6 +51,9 @@ func rodar() -> void:
 		if a.begins_with("--composto="):            # MM11: vazia | ativa | pronta (estado persistente da compostagem)
 			var est: String = a.substr(11)
 			s.composto = {"cama": 0, "residuos": 0, "noites": 2 if est == "ativa" else 0, "pronto": 2 if est == "pronta" else 0}
+		if a.begins_with("--irrig="):               # MM11: cheio | vazio (rede de gotejo comprada)
+			s.prog.melhorias.irrigacao = 1
+			s.irrigacao.agua = 24 if a.substr(8) == "cheio" else 0
 		if a.begins_with("--zoom="):
 			main.world.camera.zoom = Vector2(float(a.substr(7)), float(a.substr(7)))
 	for par in pontos:

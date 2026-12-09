@@ -143,6 +143,14 @@ objects[:] = [o for o in objects if not ((o["x"], o["y"]) in _fp and o["tipo"] i
 assert all(rows[y][x] in "gp" for (x, y) in _fp) and not any((o["x"] + b[0], o["y"] + b[1]) in _fp for o in objects for b in o["bloqueia"])
 obj("composteira", "composteira", COMP[0], COMP[1], [[0, -1], [1, -1], [0, 0], [1, 0]],
     [{"dx": 0, "dy": 1, "tipo": "composteira"}, {"dx": 1, "dy": 1, "tipo": "composteira"}])
+# RESERVATORIO de irrigacao (MM11-B): barril de 2 celulas ao lado do canteiro (torneira para o campo), CONDICIONAL: so existe (colisao, gatilho, desenho) apos comprar a rede de gotejo.
+# Layout nao e save: o jogo decide em tempo de execucao (layout.cond_fn) -> nenhum campo novo no save v9.
+RES = (16, 13)
+_fp2 = {(RES[0] + dx, RES[1] + dy) for dx in (0, 1) for dy in (0, 1)}
+objects[:] = [o for o in objects if not ((o["x"], o["y"]) in _fp2 and o["tipo"] in ("flor", "flor2"))]
+assert all(rows[y][x] == "g" for (x, y) in _fp2) and not any((o["x"] + b[0], o["y"] + b[1]) in _fp2 for o in objects for b in o["bloqueia"])
+obj("reservatorio", "reservatorio", RES[0], RES[1], [[0, 0], [1, 0]], [{"dx": 0, "dy": 1, "tipo": "reservatorio"}, {"dx": 1, "dy": 1, "tipo": "reservatorio"}])
+objects[-1]["cond"] = "irrigacao"
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)

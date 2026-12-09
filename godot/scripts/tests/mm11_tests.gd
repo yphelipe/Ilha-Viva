@@ -2,6 +2,7 @@ extends SceneTree
 ## MM11 | presenca fisica dos sistemas: composteira (layout, colisao, gatilho, estados, uso, save). godot --headless --path godot -s res://scripts/tests/mm11_tests.gd
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
+const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -87,6 +88,41 @@ func _init() -> void:
 	check(t.carregar(caminho) == "", "carrega")
 	check(t.estado_composteira() == "ativa" and int(t.composto.noites) == 2, "save/reload: composteira 'ativa' com 2 noites")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
+	# ---- reservatorio fisico condicional (MM11-B)
+	var u = FarmSim.new()
+	var res: Dictionary = {}
+	for o in u.lay.objects:
+		if String(o.tipo) == "reservatorio":
+			res = o
+	check(not res.is_empty() and String(res.get("cond", "")) == "irrigacao", "reservatorio existe no layout como objeto condicional")
+	var rx: int = int(res.x)
+	var ry: int = int(res.y)
+	check(not u.bloqueada(Vector2i(rx, ry)) and u.lay.gatilho(Vector2i(rx, ry + 1)).is_empty(), "sem a rede de gotejo: sem colisao nem gatilho (nao existe)")
+	check(u.estado_reservatorio() == "vazio", "sem agua: aparencia 'vazio'")
+	u.prog.melhorias.irrigacao = 1
+	for dx in [0, 1]:
+		check(u.bloqueada(Vector2i(rx + dx, ry)), "com a rede: reservatorio bloqueia (%d)" % dx)
+		check(not u.bloqueada(Vector2i(rx + dx, ry + 1)) and u.lay.gatilho(Vector2i(rx + dx, ry + 1)).get("tipo", "") == "reservatorio", "com a rede: gatilho livre abaixo (%d)" % dx)
+	for y in range(ry, ry + 2):
+		for x in range(rx, rx + 2):
+			check(u.lay.terreno(Vector2i(x, y)) == "g", "reservatorio fora de canteiro/caminho (%d,%d)" % [x, y])
+	diante(u, rx, ry + 2)
+	var cr: Dictionary = u.contexto()
+	check(cr.tipo == "reservatorio_info" and not cr.ok and "0/24" in String(cr.rotulo), "interagir informa o nivel da agua (%s)" % String(cr.rotulo))
+	u.irrigacao.agua = 24
+	check(u.estado_reservatorio() == "cheio" and "24/24" in String(u.contexto().rotulo), "cheio derivado de irrigacao.agua; informa 24/24")
+	check(not u.usar().ok, "reservatorio nao gera agua nem recurso ao interagir")
+	# nenhum canteiro e coberto/bloqueado pelo reservatorio; a cobertura segue so em celulas 'f' livres
+	var vazio: bool = true
+	for c in Irrigacao.cobertura(u.lay, Vector2i(10, 14), 1):
+		if u.lay.terreno(c) != "f" or c.x in [rx, rx + 1] and c.y == ry:
+			vazio = false
+	check(vazio, "cobertura nunca inclui o reservatorio")
+	# save: sem campo novo; estado visual volta do save
+	check(u.salvar("user://mm11_res.json"), "salva com rede")
+	var w = FarmSim.new()
+	check(w.carregar("user://mm11_res.json") == "" and w.estado_reservatorio() == "cheio" and w.bloqueada(Vector2i(rx, ry)), "save/reload: reservatorio ativo e cheio, colisao restaurada")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://mm11_res.json"))
 	print("MM11 checks=%d falhas=%d" % [checks, falhas])
 	print("MM11_OK" if falhas == 0 else "MM11_FALHA")
 	quit(1 if falhas > 0 else 0)
