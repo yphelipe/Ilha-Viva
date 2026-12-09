@@ -37,18 +37,42 @@ def auditar(sala, ativos, medir):
         return False
     rev=sala.get("revisao_planta")
     if type(rev) is not int or rev < 1: erro("revisao_planta ausente/invalida")
-    mig=sala.get("migracoes_planta",{}).get("0",{})
-    if not seguro(mig.get("fallback")): erro("fallback de migracao inseguro")
-    for z in mig.get("zonas",[]):
-        r=z.get("rect")
-        if not isinstance(r,list) or len(r)!=4 or not all(type(n) is int for n in r) or r[0]>r[2] or r[1]>r[3] or not seguro(z.get("destino")):
-            erro("zona de migracao invalida")
+    migs=sala.get("migracoes_planta",{})
+    if isinstance(rev,int) and rev>=1:
+        for r in range(rev):
+            mig=migs.get(str(r))
+            if not isinstance(mig,dict): erro(f"migracao ausente da revisao {r}"); continue
+            if not seguro(mig.get("fallback")): erro(f"fallback de migracao inseguro (rev {r})")
+            for z in mig.get("zonas",[]):
+                rc=z.get("rect")
+                if not isinstance(rc,list) or len(rc)!=4 or not all(type(n) is int for n in rc) or rc[0]>rc[2] or rc[1]>rc[3] or not seguro(z.get("destino")):
+                    erro(f"zona de migracao invalida (rev {r})")
+        for k in migs:
+            if not k.isdigit() or int(k)>=rev: erro(f"migracao de revisao futura/invalida: {k}")
+    if not sala.get("continua"):
+        for k in ("spawn",):
+            if not seguro(sala.get(k)): erro(f"{k} inseguro")
+        res=sala.get("residente")
+        if res:
+            for c in res.get("lugares",[]):
+                if not seguro(c): erro("lugar de residente inseguro")
+        if len(sala["rows"])!=h or any(len(r)!=w for r in sala["rows"]): erro("rows incompativeis com w/h")
+        for c in saidas:
+            if not (0<=c[0]<w and 0<=c[1]<h and sala["rows"][c[1]][c[0]]=="f"): erro("saida fora do piso")
     def arte(id, tamanho):
         a=ativos.get(id) if isinstance(id,str) else None
         if not a or a.get("file") != f"godot/art/{id}.png" or not a.get("pixellab_job") or not a.get("ledger_id") or a.get("status") not in ("candidato","aprovado_em_cena","em_revisao_diretriz"):
             erro(f"arte sem procedencia ativa: {id}")
             return
         if medir(id) != tuple(tamanho): erro(f"dimensao nativa incorreta: {id}")
+    if not sala.get("continua"):
+        # Sala separada revisionada: uma arte unica 1:1 com a planta (16 px/celula), com procedencia ativa.
+        a=sala.get("arte")
+        ap=ativos.get(a) if isinstance(a,str) else None
+        if not ap or not ap.get("pixellab_job") or not ap.get("ledger_id") or ap.get("status") not in ("candidato","aprovado_em_cena","em_revisao_diretriz"):
+            erro(f"arte sem procedencia ativa: {a}")
+        elif medir(a) != area: erro(f"dimensao nativa incorreta: {a}")
+        return erros
     spec=sala.get("arte_continua",{})
     arte(spec.get("piso"),area)
     moveis={o["id"]:o for o in sala["objetos"]}
@@ -92,7 +116,8 @@ def main():
             ativos_count+=1
             erros += [f"{id}: {e}" for e in auditar(sd,ativos,medir)]
         elif sd.get("revisao_planta",0)>0:
-            erros.append(f"{id}: revisao de planta ativa sem modo continuo")
+            ativos_count+=1
+            erros += [f"{id}: {e}" for e in auditar(sd,ativos,medir)]
     # Controle positivo/negativo exclusivamente em memoria, sem criar PNG.
     piloto=json.loads((ROOT/"godot/data/pilotos/teo_continuo.json").read_text())["room"]
     assert auditar(piloto,{},lambda _:None), "piloto incompleto nao pode entrar"
@@ -117,8 +142,24 @@ def main():
     assert any("fallback" in e for e in auditar(q,fake,dimensoes.get))
     q=copy.deepcopy(fake); del q["fixture/mesa"]
     assert any("procedencia" in e for e in auditar(p,q,dimensoes.get))
+    # MM16-A: controles da sala separada revisionada (publicada) em memoria.
+    sep=salas.get("teo")
+    if sep and not sep.get("continua"):
+        assert not auditar(sep,ativos,medir), auditar(sep,ativos,medir)
+        q=copy.deepcopy(sep); del q["migracoes_planta"]["1"]
+        assert any("migracao ausente da revisao 1" in e for e in auditar(q,ativos,medir))
+        q=copy.deepcopy(sep); q["migracoes_planta"]["2"]=q["migracoes_planta"]["1"]
+        assert any("futura" in e for e in auditar(q,ativos,medir))
+        q=copy.deepcopy(sep); q["migracoes_planta"]["1"]["fallback"]=[0,0]
+        assert any("fallback" in e for e in auditar(q,ativos,medir))
+        q=copy.deepcopy(sep); q["w"]=12; q["rows"]=[r+"#" for r in q["rows"]]
+        assert any("dimensao nativa" in e for e in auditar(q,ativos,medir))
+        q=copy.deepcopy(sep); q["arte"]="sprites/inexistente"
+        assert any("procedencia" in e for e in auditar(q,ativos,medir))
+        q=copy.deepcopy(sep); q["spawn"]=[3,3]
+        assert any("spawn" in e for e in auditar(q,ativos,medir))
     if erros: raise SystemExit("\n".join(erros))
-    print(f"INTERIORES_ATIVACAO_OK: {ativos_count} salas ativas; fixture positiva e 4 recusas verificadas")
+    print(f"INTERIORES_ATIVACAO_OK: {ativos_count} salas ativas; continuo: fixture positiva e 4 recusas; separada: positiva e 6 recusas")
 
 if __name__=="__main__":
     main()

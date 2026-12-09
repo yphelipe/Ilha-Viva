@@ -84,28 +84,50 @@ static func _destino_seguro(lay: Object, loc: String, xy: Variant) -> bool:
 				fila.append(v)
 	return false
 
+## Revisão salva de cada sala com planta revisionada no mapa atual (ausente = 0: v9 e anteriores). Devolve {"erro": String, "revs": Dictionary}.
+## Recusa ANTES de qualquer mutação: sala desconhecida/sem revisão atual e revisão futura (maior que a do mapa).
+static func _revisoes_salvas(atual: Dictionary, d: Dictionary) -> Dictionary:
+	var salvas: Dictionary = {}
+	if int(d.versao) >= Defs.SAVE_VERSION_PLANTAS:
+		var bruto: Dictionary = d.revisoes_salas
+		for id in bruto:
+			if not atual.has(id):
+				return {"erro":"plantas do save incompativeis com este mapa: " + String(id)}
+			if int(bruto[id]) > int(atual[id]):
+				return {"erro":"revisao de planta futura ou desconhecida: " + String(id)}
+			salvas[id] = int(bruto[id])
+	for id in atual:
+		if not salvas.has(id):
+			salvas[id] = 0
+	return {"erro":"","revs":salvas}
+
 static func preparar(lay: Object, d: Dictionary) -> Dictionary:
 	var atual: Dictionary = revisoes(lay)
 	var loc: String = String(d.loc)
 	var posicao := Vector2(float(d.pos[0]),float(d.pos[1]))
-	if int(d.versao) == Defs.SAVE_VERSION_PLANTAS:
-		var salvas: Dictionary = d.revisoes_salas
-		if salvas.size() != atual.size():
-			return {"erro":"plantas do save incompativeis com este mapa"}
-		for id in salvas:
-			if not atual.has(id) or int(salvas[id]) != int(atual[id]):
-				return {"erro":"revisao de planta incompativel: " + String(id)}
-		if atual.has(loc) and not _pe_livre(lay,loc,posicao):
-			return {"erro":"posicao invalida na planta revisada"}
-		return {"erro":"","pos":posicao}
-	# O mapa atual sem revisão mantém v9 e não muda nenhuma posição legada.
+	var salvas_r: Dictionary = _revisoes_salvas(atual, d)
+	if String(salvas_r.erro) != "":
+		return {"erro":String(salvas_r.erro)}
+	# Sem revisão na sala atual (ou fora das salas revisionadas): nada muda, a posição legada/exterior vale como está.
 	if not atual.has(loc):
 		return {"erro":"","pos":posicao}
+	var salva: int = int(salvas_r.revs[loc])
+	if salva == int(atual[loc]):
+		if not _pe_livre(lay,loc,posicao):
+			return {"erro":"posicao invalida na planta revisada"}
+		return {"erro":"","pos":posicao}
+	return _migrar(lay, loc, salva, posicao)
+
+## Migração explícita da revisão salva -> revisão atual da sala. Mantém a posição quando a geometria coincide e ela é válida;
+## senão leva a região funcional (retângulo da planta antiga) para uma célula de piso acessível da planta nova.
+static func _migrar(lay: Object, loc: String, salva: int, posicao: Vector2) -> Dictionary:
 	var sd: Dictionary = lay.sala_dados(loc)
-	var migracao: Dictionary = sd.get("migracoes_planta",{}).get("0",{})
+	var migracao: Dictionary = sd.get("migracoes_planta",{}).get(str(salva),{})
 	var fallback: Variant = migracao.get("fallback",[])
 	if not _destino_seguro(lay,loc,fallback):
-		return {"erro":"planta sem migracao legada segura: " + loc}
+		return {"erro":"planta sem migracao segura da revisao %d: %s" % [salva, loc]}
+	if bool(migracao.get("identica",false)) and _pe_livre(lay,loc,posicao):
+		return {"erro":"","pos":posicao}
 	var alvo: Array = fallback
 	var anterior: Vector2i = _celula(posicao)
 	for zona in migracao.get("zonas",[]):

@@ -164,10 +164,7 @@ func rodar() -> void:
 	check(w.mundo.get_child_count() == total and w.objetos_nodes.casa_teo.modulate.a > 0.99,"saida: sem fantasmas e fachada opaca")
 	w.queue_free()
 	await process_frame
-	print("INTERIOR_RENDER checks=%d falhas=%d" % [checks,falhas])
-	if falhas == 0:
-		print("INTERIOR_RENDER_OK")
-	quit(0 if falhas == 0 else 1)
+	await _sala_separada()
 
 ## Prova de pixels da própria montagem, sem gradação global ou câmera de jogo.
 ## A mesa deve ocluir quem está atrás dela, e ser ocluída por quem está à frente.
@@ -226,3 +223,43 @@ func _prova_pixel(portal: Dictionary, sala: Dictionary) -> void:
 		check(c.b > 0.8 and c.r < 0.2,"pixel: ator a frente da mesa")
 	vp.queue_free()
 	await process_frame
+
+## MM16-A: mapa PUBLICADO (Teo separado, rev 2): so a sala aparece, fade curto de entrada/saida, sem chuva dentro, sem nos vazados.
+func _sala_separada() -> void:
+	var s = FarmSim.new()
+	check(s.lay.portal_continuo("teo").is_empty() and not s.lay.sala_dados("teo").has("arte_continua"), "publicado: Teo e sala separada")
+	var w = WorldView.new()
+	w.fade_s = 0.0
+	root.add_child(w)
+	w.iniciar(s)
+	s.clima = "chuva"
+	w.mostrar_local("teo")
+	check(w._veu == null, "fade_s=0 nao cria veu")
+	w.mostrar_local("fazenda")
+	var nm: int = w.mundo.get_child_count()
+	var nf: int = w.get_child_count()
+	w.fade_s = 0.2
+	s.loc = "teo"
+	s.pos = FarmSim._centro(Vector2i(4,7))
+	w.mostrar_local("teo")
+	check(w._veu != null and w._veu.modulate.a > 0.9, "entrada: comeca no preto")
+	check(not w.terreno.visible and not w.objetos_nodes.casa_teo.visible and w._salas_nodes.teo.visible, "so a sala aparece (terreno e fachada ocultos)")
+	check(w.camera.limit_left == int(-(480 - 11 * 16) * 0.5) and w.camera.limit_right == int(176 + (480 - 176) * 0.5), "camera fixa centraliza a sala 11x9")
+	w.atualizar(0.0)
+	check(w.clima_view.modo != "chuva", "sem chuva dentro da sala separada")
+	await create_timer(0.3).timeout
+	check(w._veu.modulate.a < 0.01, "entrada: fade termina em <= 0.3 s")
+	w.mostrar_local("fazenda")
+	check(w._veu.modulate.a > 0.9 and w.terreno.visible and w.objetos_nodes.casa_teo.visible, "saida: preto e exterior de volta")
+	await create_timer(0.3).timeout
+	check(w._veu.modulate.a < 0.01 and w.mundo.get_child_count() == nm and w.get_child_count() <= nf + 1, "saida: sem nos vazados")
+	for i in range(4):
+		w.mostrar_local("teo")
+		w.mostrar_local("fazenda")
+	check(w.mundo.get_child_count() == nm, "reentradas nao multiplicam nos no mundo")
+	w.queue_free()
+	await process_frame
+	print("INTERIOR_RENDER_SEPARADA checks=%d falhas=%d" % [checks,falhas])
+	if falhas == 0:
+		print("INTERIOR_RENDER_OK")
+	quit(0 if falhas == 0 else 1)

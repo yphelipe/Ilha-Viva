@@ -5,6 +5,9 @@ Interiores de residências, lojas, oficinas e construções fechadas em áreas s
 
 **Última atualização:** 09/12/2026 (MM06: método PixelLab corrigido, interface em grade, Roça do leste; antes MM05/MM04: integração Jarbas `5eccaff`, missões/história inicial, melhorias, fabricação, duelo de pesca, partida longa; antes MM03) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
 
+## MM16-A (09/12/2026) — Teo volta a sala separada (rev 2) + migração v10 (CANDIDATO)
+Resumo e testes em `Obsidian/MM16_RESULTADO_CLAUDE.md`; evidência em `Obsidian/evidencias/mm16/teo_separado/`. Save v10 com revisão 2 do Teo; migrações explícitas rev 0 e rev 1; fade 0,22 s; gate generalizado; engenharia contínua preservada na fixture. Próximos: lote G no ledger, plantas próprias (mercearia/oficina/casa/Teo maior), Lúcia (idle primeiro), mundo/vegetação, fauna, agricultura/economia.
+
 ## MM15 (09/12/2026) — residência do Teo contínua (CANDIDATO, não aprovado; MM15 em andamento)
 Resumo em `Obsidian/MM15_RESULTADO_CLAUDE.md`; evidências em `Obsidian/evidencias/mm15/teo_continuo/`. Entregue: Teo 7×7 contínua ativa (arte PixelLab F, luz própria, chuva mascarada, crossfade), contrato de parede alta (48 px), testes portal/save/renderer/QA verdes. Saldo 1075,4 (reserva 300). Pendências: B mundo, C fauna pequena, D Lúcia/Bento/agricultura, expansão do método (F arquitetura esgotada), aceite Jarbas/Yan, S23.
 

@@ -365,28 +365,24 @@ salas = {"mercearia": {"nome": "Mercearia", "w": 16, "h": 12, "rows": _rows2, "a
                      {"id": "barris", "tipo": "barril", "x": 0, "y": 0, "bloqueia": _bl(13, 8, 14, 10)}],
          "balcao": _bl(2, 6, 2, 6) + _bl(6, 6, 13, 6), "conversar": _bl(3, 6, 5, 6), "atendente": {"id": "lucia", "cell": [4, 5]}, "saida": [[7, 11], [8, 11], [9, 11]], "spawn": [8, 10], "fora": [50, 18], "abre": 480, "fecha": 1200}}
 # MM12-ID: salas com PLANTA PROPRIA (tamanho, porta e circulacao diferentes). Implantacao medida sobre a arte (celulas de 16 px).
-# MM15-A: TEO 7x7 CONTINUO (112x112, mesmo canvas do exterior). Planta de Jarbas (godot/data/pilotos/teo_continuo.json) + arte PixelLab propria
-# (F_teo_casca_f2 + F_teo_moveis_folha_f1, tools/integrar_teo_continuo.py). Origem (58,5) = ancora da soleira da fachada; porta na linha 6, x=2.
-_rt = ["#" * 7, "#fffff#", "#fffff#", "#fffff#", "#fffff#", "#fffff#", "##f####"]
-salas["teo"] = {"nome": "Casa do Teo", "w": 7, "h": 7, "rows": _rt,
-    "objetos": [{"id": "fogao", "tipo": "fogao", "x": 0, "y": 0, "bloqueia": _bl(1, 1, 2, 1)},
-                {"id": "cesto", "tipo": "cesto", "x": 0, "y": 0, "bloqueia": _bl(4, 1, 4, 1)},
-                {"id": "cama", "tipo": "cama", "x": 0, "y": 0, "bloqueia": _bl(5, 1, 5, 3)},
-                {"id": "mesa", "tipo": "mesa", "x": 0, "y": 0, "bloqueia": _bl(1, 3, 2, 4)}],
-    "leituras": [{"cells": _bl(1, 1, 2, 1), "texto": "O caldeirao ferve sempre: Teo so come o que pesca."},
-                 {"cells": _bl(4, 1, 4, 1), "texto": "Isca, sal e anzol. Cada coisa na sua caixa."},
-                 {"cells": _bl(5, 1, 5, 3), "texto": "Cama arrumada. Uma vara de pesca espera ao lado."},
-                 {"cells": _bl(1, 3, 2, 4), "texto": "Mesa de limpar peixe. As espinhas vao para o adubo."}],
-    "saida": [[2, 6]], "spawn": [2, 5], "fora": [60, 12], "continua": True, "revisao_planta": 1,
-    "migracoes_planta": {"0": {"fallback": [2, 5], "zonas": [{"rect": [1, 3, 2, 6], "destino": [3, 2]}, {"rect": [7, 3, 9, 4], "destino": [4, 2]}, {"rect": [7, 5, 9, 6], "destino": [4, 4]}]}},
-    "arte_continua": {"piso": "sprites/teo_int_piso", "pecas": [
-        {"id": "parede_fundo", "papel": "parede", "arte": "sprites/teo_int_parede_fundo", "base": [56, 16], "offset": [-56, -48], "tamanho": [112, 48]},
-        {"id": "fogao", "papel": "movel", "arte": "sprites/teo_int_fogao", "base": [32, 32], "offset": [-16, -47], "tamanho": [32, 47]},
-        {"id": "cesto", "papel": "movel", "arte": "sprites/teo_int_cesto", "base": [72, 32], "offset": [-9, -19], "tamanho": [19, 19]},
-        {"id": "cama", "papel": "movel", "arte": "sprites/teo_int_cama", "base": [88, 64], "offset": [-13, -52], "tamanho": [21, 52]},
-        {"id": "mesa", "papel": "movel", "arte": "sprites/teo_int_mesa", "base": [32, 80], "offset": [-16, -27], "tamanho": [33, 27]},
-        {"id": "frente_esq", "papel": "parede", "arte": "sprites/teo_int_parede_frente_esq", "base": [16, 112], "offset": [-16, -16], "tamanho": [32, 16]},
-        {"id": "frente_dir", "papel": "parede", "arte": "sprites/teo_int_parede_frente_dir", "base": [80, 112], "offset": [-32, -16], "tamanho": [64, 16]}]}}
+# MM16-A: Teo volta a SALA SEPARADA (decisao Yan, MM15_DECISAO_INTERIORES_SEPARADOS). Revisao 2 = retorno tecnico a planta 11x9 legada
+# (arte sprites/interior_teo_f1, ainda NAO aprovada; uma planta maior pode substituir apos medicao). A engenharia continua (rev 1, 7x7) segue
+# como fixture em godot/data/pilotos/teo_continuo.json e como recurso futuro (Layout.portal_continuo / InteriorContinuo).
+# Migracoes por revisao de origem: "0" (v9 e anteriores) e "1" (piloto continuo 7x7 v10). "identica": geometria igual, posicao valida e mantida.
+_rt = ["#" * 11] * 3 + ["#" + "f" * 9 + "#"] * 5 + ["###ff######"]
+salas["teo"] = {"nome": "Casa do Teo", "w": 11, "h": 9, "rows": _rt, "arte": "sprites/interior_teo_f1",
+    "objetos": [{"id": "fogao", "tipo": "fogao", "x": 0, "y": 0, "bloqueia": _bl(3, 3, 5, 4)},
+                {"id": "cesto", "tipo": "cesto", "x": 0, "y": 0, "bloqueia": _bl(6, 3, 8, 3)},
+                {"id": "cama", "tipo": "cama", "x": 0, "y": 0, "bloqueia": _bl(9, 3, 9, 6)},
+                {"id": "mesa", "tipo": "mesa", "x": 0, "y": 0, "bloqueia": _bl(3, 5, 6, 6)}],
+    "leituras": [{"cells": _bl(3, 4, 5, 4), "texto": "O caldeirao ferve sempre: Teo so come o que pesca."},
+                 {"cells": _bl(6, 3, 8, 3), "texto": "Isca, sal e anzol. Cada coisa na sua caixa."},
+                 {"cells": _bl(9, 4, 9, 6), "texto": "Cama arrumada. Uma vara de pesca espera ao lado."},
+                 {"cells": _bl(3, 6, 6, 6), "texto": "Mesa de limpar peixe. As espinhas vao para o adubo."}],
+    "saida": [[3, 8], [4, 8]], "spawn": [4, 7], "fora": [60, 12], "revisao_planta": 2,
+    "migracoes_planta": {
+        "0": {"identica": True, "fallback": [4, 7], "zonas": []},
+        "1": {"fallback": [4, 7], "zonas": [{"rect": [4, 1, 5, 4], "destino": [8, 5]}, {"rect": [1, 1, 3, 2], "destino": [2, 4]}, {"rect": [1, 3, 3, 5], "destino": [2, 6]}]}}}
 # OFICINA 15x10 (240x160): porta embaixo a DIREITA (11..12), bancada-ilha central (anel de circulacao), torno a esquerda, fogareiro e escritorio a direita. Bento fica atras da bancada.
 _ro = ["#" * 15] * 4 + ["#" + "f" * 13 + "#"] * 5 + ["#" * 11 + "ff" + "##"]
 salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "arte": "sprites/interior_oficina_f1",
@@ -402,9 +398,9 @@ salas["oficina"] = {"nome": "Oficina do Bento", "w": 15, "h": 10, "rows": _ro, "
                  {"cells": _bl(1, 6, 1, 8), "texto": "Caixa de pregos separados por tamanho."},
                  {"cells": _bl(13, 6, 14, 7), "texto": "Fogareiro de cola: o cheiro de resina nao sai da roupa."}],
     "saida": [[11, 9], [12, 9]], "spawn": [11, 8], "fora": [69, 19], "abre": 420, "fecha": 1080}
-# MM13-R/MM15-A: Teo ocupa de verdade a sua casa (planta 7x7); lugares medidos no piso livre e a saida nunca fica bloqueada.
-salas["teo"]["residente"] = {"id": "teo", "entrada": [2, 6], "lugares": [[2, 2], [4, 2], [3, 3], [4, 4]],
-    "rotina": [{"de": 360, "cell": [2, 2]}, {"de": 600, "cell": [3, 3]}, {"de": 840, "cell": [4, 4]}, {"de": 1080, "cell": [4, 2]}]}
+# MM13-R/MM16-A: Teo ocupa de verdade a sua casa (planta 11x9); lugares medidos no piso livre e a saida nunca fica bloqueada.
+salas["teo"]["residente"] = {"id": "teo", "entrada": [3, 8], "lugares": [[8, 4], [7, 5], [8, 6], [2, 4], [5, 7]],
+    "rotina": [{"de": 360, "cell": [8, 4]}, {"de": 600, "cell": [7, 5]}, {"de": 840, "cell": [8, 6]}, {"de": 1080, "cell": [8, 4]}]}
 # MM13-S: mesa do escritorio de Bento, separada da conversa na bancada.
 salas["oficina"]["encomendas"] = [[12,4]]
 # MM14-D: Bento deixa de ser figura estatica; anda atras da bancada (torno -> bancada -> escritorio) com a caminhada PixelLab propria.

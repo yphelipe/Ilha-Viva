@@ -751,6 +751,25 @@ func _fade_transicao(antes: Dictionary, agora: Dictionary) -> void:
 		for no in [antes.piso] + antes.pecas:
 			_fantasma(no)
 
+## MM16-A: troca de area (fazenda <-> sala separada): entra a partir do preto em fade_s (0.22 s). A troca de estado e imediata; o fade e so apresentacao.
+var _separada_ativa: bool = false
+var _veu: ColorRect
+func _fade_preto() -> void:
+	if fade_s <= 0.0 or not is_inside_tree():
+		return
+	if _veu == null:
+		var cl: CanvasLayer = CanvasLayer.new()
+		cl.layer = 90
+		_veu = ColorRect.new()
+		_veu.color = Color(0.03, 0.02, 0.02, 1.0)
+		_veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_veu.set_anchors_preset(Control.PRESET_FULL_RECT)
+		cl.add_child(_veu)
+		add_child(cl)
+	_veu.modulate.a = 1.0
+	var tw: Tween = _veu.create_tween()
+	tw.tween_property(_veu, "modulate:a", 0.0, fade_s)
+
 func _fantasma(orig: Node2D) -> void:
 	var g: Node2D = orig.duplicate()
 	g.visible = true
@@ -899,6 +918,10 @@ func mostrar_local(loc: String) -> void:
 		_no_sala(loc).visible = true
 	interior_node = _salas_nodes.get("casa", null)
 	_fade_transicao(lote_antes, _continuo_visivel)
+	var separada: bool = sala and not continuo
+	if separada != _separada_ativa:
+		_separada_ativa = separada
+		_fade_preto()
 	if camera != null:
 		if sala and not continuo:      # camera fixa com a sala centrada na tela (a sala e menor que o viewport 480x270)
 			var vp: Vector2 = Vector2(480, 270)

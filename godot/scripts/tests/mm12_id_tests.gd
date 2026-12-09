@@ -230,8 +230,7 @@ func _init() -> void:
 	for id in ["mercearia", "teo", "oficina"]:
 		var sd: Dictionary = L.salas.get(id, {})
 		check(not sd.is_empty(), "sala %s existe" % id)
-		var arte_sala: String = String(sd.arte) if sd.has("arte") else String(sd.arte_continua.piso)   # MM15-A: sala continua = piso da planta
-		var tex: Texture2D = load("res://art/" + arte_sala + ".png")
+		var tex: Texture2D = load("res://art/" + String(sd.arte) + ".png")
 		check(tex != null and tex.get_width() >= int(sd.w) * 16 - 2 and tex.get_height() >= int(sd.h) * 16 - 16, "arte da sala %s cobre a grade (%dx%d)" % [id, int(sd.w), int(sd.h)])
 		var k: String = "%d_%d_%s" % [int(sd.w), int(sd.h), str(sd.saida)]
 		check(not chaves.has(k), "sala %s tem planta/porta diferentes das outras salas (%s)" % [id, k])
@@ -308,11 +307,12 @@ func _init() -> void:
 	while a.loc == "fazenda" and tent < 20:
 		a.mover(Vector2(0, -1), 0.05)
 		tent += 1
-	check(a.loc == "teo" and a.celula().x == 2 and a.celula().y in [5, 6], "pisar na porta do Teo entra andando na planta continua 'teo' (%s %s)" % [a.loc, str(a.celula())])   # MM15-A: sem teleporte para um spawn
-	a.pos = FarmSim._centro(Vector2i(2, 2))
+	check(a.loc == "teo" and a.celula() == Vector2i(4, 7), "pisar na porta do Teo entra na sala 'teo' (%s %s)" % [a.loc, str(a.celula())])
+	a.pos = FarmSim._centro(Vector2i(4, 7))
 	a.facing = "cima"
-	var ctx: Dictionary = a.contexto()      # alvo = (2,1) = fogao/caldeirao
-	check(String(ctx.tipo) == "ler" and String(ctx.texto).length() > 8, "diante do fogao do Teo: 'Observar' com micro-historia (%s)" % str(ctx.get("tipo", "")))
+	a.pos = FarmSim._centro(Vector2i(4, 7))
+	var ctx: Dictionary = a.contexto()      # alvo = (4,6) = mesa de limpar peixe
+	check(String(ctx.tipo) == "ler" and String(ctx.texto).length() > 8, "diante da mesa do Teo: 'Observar' com micro-historia (%s)" % str(ctx.get("tipo", "")))
 	var lg: int = a.log.size()
 	var r: Dictionary = a.usar()
 	var emitiu: bool = false
@@ -324,7 +324,7 @@ func _init() -> void:
 	a.usar()
 	check(float(a.energy) == en0, "observar nao gasta energia")
 	var out_ok: bool = true
-	a.pos = FarmSim._centro(Vector2i(2, 5))
+	a.pos = FarmSim._centro(Vector2i(3, 7))
 	a.facing = "baixo"
 	var t2: int = 0
 	while a.loc == "teo" and t2 < 30:
