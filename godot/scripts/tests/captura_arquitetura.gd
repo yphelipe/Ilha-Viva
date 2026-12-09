@@ -40,7 +40,14 @@ func rodar() -> void:
 	s.minute = 600.0
 	main.pausado = true
 	# 1) diante da porta do galinheiro; 2) entre casa e galinheiro (as duas construcoes no mesmo quadro); 3) o terreiro das galinhas
-	for par in [["porta_galinheiro", Vector2(18 * 16 + 8, 9 * 16 + 4)], ["casa_e_galinheiro", Vector2(12 * 16, 10 * 16)], ["terreiro", Vector2(22 * 16, 10 * 16)]]:
+	var pontos: Array = [["porta_galinheiro", Vector2(18 * 16 + 8, 9 * 16 + 4)], ["casa_e_galinheiro", Vector2(12 * 16, 10 * 16)], ["terreiro", Vector2(22 * 16, 10 * 16)]]
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--pontos="):              # nome:x:y;nome:x:y (celulas)
+			pontos = []
+			for t in a.substr(9).split(";"):
+				var q: PackedStringArray = t.split(":")
+				pontos.append([q[0], Vector2(float(q[1]) * 16.0, float(q[2]) * 16.0)])
+	for par in pontos:
 		for i in range(4):
 			s.pos = par[1]
 			s.facing = "cima"

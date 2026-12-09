@@ -202,7 +202,7 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
     # 1) texto e parametro nao podem divergir (a causa raiz do Jarbas)
     if "selective" in desc.lower() and out is not None and out != OUTLINE:
         erros.append(f"outline '{out}' contradiz o texto 'selective outline' (parametro vence o texto)")
-    permitido = {OUTLINE} | ({OUTLINE_CONSTRUCAO} if familia == "construcao" else set())   # MM08-B: a casa_d (melhor referencia interna) tem contorno escuro unico denso
+    permitido = {OUTLINE} | ({OUTLINE_CONSTRUCAO} if familia == "construcao" else set()) | ({"lineless"} if endpoint == "/create-tileset" else set())   # MM10: terreno continuo (tileset) nao leva contorno; os 5 tilesets aprovados do lote A sao lineless   # MM08-B: a casa_d (melhor referencia interna) tem contorno escuro unico denso
     if out is not None and out not in permitido and endpoint not in ("/create-character-state",):
         erros.append(f"outline deve ser '{OUTLINE}' (enum exato) em todo pedido (construcao tambem aceita '{OUTLINE_CONSTRUCAO}'); recebido '{out}'")
     if endpoint == "/create-character-v3" and corpo.get("reference_image") is None and out is None:

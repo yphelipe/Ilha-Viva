@@ -11,7 +11,8 @@ if os.environ.get("LOWER_REF"):   # PNG de referencia do terreno base (grama apr
     body["lower_reference_image"] = {"type": "base64", "base64": base64.b64encode(open(os.environ["LOWER_REF"], "rb").read()).decode()}
 if os.environ.get("LOWER_ID"):   # reaproveita o terreno BASE (grama) de outro tileset -> mesma textura em todos os tilesets
     body["lower_base_tile_id"] = os.environ["LOWER_ID"]
-ok, r, e = pl.paid(f"A_tileset_{rid}", "A", "terreno", 1, "/create-tileset", body, note=f"tileset {low} / {up} {ts}px")
+LOT, CAT = os.environ.get("LOT", "A"), os.environ.get("CATEGORIA", "terreno")   # MM10: lote/categoria do ledger (lote D = vegetacao)
+ok, r, e = pl.paid(f"{LOT}_tileset_{rid}", LOT, CAT, 1, "/create-tileset", body, note=f"tileset {low} / {up} {ts}px")
 tid = (r.get("last_response") or {}).get("tileset_id") if isinstance(r, dict) else None
 print("ok", ok, "tileset_id", tid, list(r.keys())[:8] if isinstance(r, dict) else None)
 if ok and tid:

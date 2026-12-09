@@ -74,4 +74,10 @@ finally:
 check("validacao do Yan: PNG adulterado apos a proposta e recusado; PNG intacto libera paletas.construcao e registra o validador",
       adulterada and a2["paletas"]["construcao"] == [PA.SAIDA_PNG] and d2["status"] == "validada_yan" and d2["validada_por"] == "Yan", (adulterada, a2["paletas"]))
 check("o teste nao alterou o repositorio real: paleta segue EXPERIMENTAL (nunca validada_yan por teste)", json.load(open("tools/ativos_referencia.json"))["paletas_autorais"]["arquitetura"]["status"] == "experimental_autorizada")
+# MM10: /create-tileset entra no schema sincronizado; terreno continuo e lineless, mas o contorno preto segue proibido
+corpo_ts = {"lower_description": "meadow grass", "upper_description": "tall grass", "tile_size": {"width": 16, "height": 16}, "mode": "standard",
+            "view": "high top-down", "transition_size": 0.0, "outline": "lineless", "shading": "basic shading"}
+check("tileset de terreno lineless valida no schema sincronizado", M.validar("/create-tileset", corpo_ts, familia="terreno") == [], M.validar("/create-tileset", corpo_ts, familia="terreno"))
+check("tileset com contorno preto e barrado", any("outline" in e for e in M.validar("/create-tileset", dict(corpo_ts, outline="single color black outline"), familia="terreno")))
+check("lineless continua proibido fora do tileset (personagem)", any("outline" in e for e in M.validar("/create-image-pixflux", {"description": "x", "image_size": {"width": 32, "height": 32}, "outline": "lineless"}, familia="objeto")))
 sys.exit(1 if fails else 0)

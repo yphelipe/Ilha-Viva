@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300.0,
- "balance_verified": 1208.400000000001,
- "balance_verified_at": "2026-12-09T01:20:07.276015+00:00",
+ "balance_verified": 1207.400000000001,
+ "balance_verified_at": "2026-12-09T08:37:53.884518+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -2059,6 +2059,22 @@
    "job_id": "D_galinheiro_g9:sync",
    "actual": 1.0,
    "balance_after": 1208.400000000001
+  },
+  {
+   "id": "D_tileset_grama_c",
+   "lot": "D",
+   "category": "vegetacao",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset lush spring meadow grass with soft two-tone green blades and sparse simple tufts, featuring basic two-tone light and shadow / tall wild grass in thick clumps, clearly darker deep green with lighter blade tips and a few small dark gaps, noticeably taller and denser than the short lawn 16px",
+   "balance_before": 1208.400000000001,
+   "created": "2026-12-09T08:37:20.054452+00:00",
+   "job_id": "5d4a9554-0444-4e37-a2d7-bcddfdd345af",
+   "actual": 1.0,
+   "balance_after": 1207.400000000001
   }
  ]
 }

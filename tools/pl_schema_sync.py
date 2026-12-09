@@ -5,7 +5,7 @@ import json, sys, urllib.request
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINTS = ["/create-character-v3", "/create-character-state", "/create-character-pro-flash", "/animate-character", "/create-image-pixen", "/create-image-bitforge",
-             "/create-image-pixflux", "/generate-8-rotations-v3", "/animate-with-text-v3", "/create-image-pro-flash", "/edit-image-pro-flash", "/create-character-with-8-directions"]
+             "/create-image-pixflux", "/generate-8-rotations-v3", "/animate-with-text-v3", "/create-image-pro-flash", "/edit-image-pro-flash", "/create-character-with-8-directions", "/create-tileset"]
 req = urllib.request.Request("https://api.pixellab.ai/v2/openapi.json", headers={"Authorization": "Bearer proxy"})
 spec = json.loads(urllib.request.urlopen(req, timeout=120).read())
 S = spec["components"]["schemas"]

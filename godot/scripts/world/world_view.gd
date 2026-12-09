@@ -231,6 +231,54 @@ func _compoe_grama(L: Object) -> ImageTexture:
 			base.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(x * T, y * T))
 	return ImageTexture.create_from_image(base)
 
+## MM10-2 | Mato alto: manchas organicas (ruido de valor suavizado) sobre gramado livre, longe de caminho/agua/lavoura/objetos. Decoracao de chao (sem colisao).
+## Tileset PixelLab `grama_c` (superior = mato alto mais escuro e denso, inferior = a propria grama). Dual-grid, desenhado entre a grama e a terra.
+func _ruido_mato(x: float, y: float) -> float:
+	var s: float = 0.0
+	var amp: float = 1.0
+	var tot: float = 0.0
+	var f: float = 1.0 / 4.5
+	for o in range(2):
+		var gx: float = floor(x * f)
+		var gy: float = floor(y * f)
+		var fx: float = x * f - gx
+		var fy: float = y * f - gy
+		fx = fx * fx * (3.0 - 2.0 * fx)
+		fy = fy * fy * (3.0 - 2.0 * fy)
+		var v00: float = _hash01(int(gx), int(gy), o)
+		var v10: float = _hash01(int(gx) + 1, int(gy), o)
+		var v01: float = _hash01(int(gx), int(gy) + 1, o)
+		var v11: float = _hash01(int(gx) + 1, int(gy) + 1, o)
+		s += amp * lerpf(lerpf(v00, v10, fx), lerpf(v01, v11, fx), fy)
+		tot += amp
+		amp *= 0.5
+		f *= 2.1
+	return s / tot
+
+func _hash01(i: int, j: int, o: int) -> float:
+	var h: int = (i * 374761393 + j * 668265263 + o * 2147483647 + 1013904223) & 0x7fffffff
+	h = ((h ^ (h >> 13)) * 1274126177) & 0x7fffffff
+	return float((h ^ (h >> 16)) & 0xffff) / 65535.0
+
+func _mato_celulas(L: Object) -> Dictionary:
+	var m: Dictionary = {}
+	for y in range(L.h):
+		for x in range(L.w):
+			var c: Vector2i = Vector2i(x, y)
+			if _ruido_mato(float(x), float(y)) < MATO_LIMIAR:
+				continue
+			var livre: bool = true
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					var q: Vector2i = c + Vector2i(dx, dy)
+					if L.terreno(q) != "g" or L.bloqueada(q):
+						livre = false
+			if livre and Vector2i(x, y).distance_to(Vector2(L.spawn)) > 4.0:
+				m[c] = true
+	return m
+
+const MATO_LIMIAR := 0.52
+
 func _desenha_terreno() -> void:
 	if sim == null:
 		return
@@ -240,6 +288,16 @@ func _desenha_terreno() -> void:
 		_grama_tex = _compoe_grama(L)
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
+	var mato: Dictionary = _mato_celulas(L)
+	if not mato.is_empty():
+		var mato_f: Callable = func(c: Vector2i) -> bool: return mato.has(c)
+		for j in range(L.h + 1):
+			for i in range(L.w + 1):
+				var km: String = _chave_tile({}, i, j, mato_f)
+				if km != "llll":
+					var tm: Texture2D = Art.tex("terrain/grama_c/" + km)
+					if tm != null:
+						terreno.draw_texture(tm, Vector2(i * T - T / 2, j * T - T / 2))
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
 		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)

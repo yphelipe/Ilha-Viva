@@ -68,6 +68,10 @@ jobs:
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/arquitetura_tests.gd 2>&1 | tee arq.log
           grep -qx ARQUITETURA_OK arq.log
+      - name: Terreno - mato alto (mascara segura, deterministica, tileset completo) (MM10-2)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/terreno_tests.gd 2>&1 | tee terreno.log
+          grep -qx TERRENO_OK terreno.log
       - name: Regressao de movimento e publicacao de save
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/continuity_tests.gd 2>&1 | tee continuity.log
