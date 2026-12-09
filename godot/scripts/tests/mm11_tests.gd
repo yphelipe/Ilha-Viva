@@ -126,7 +126,7 @@ func _init() -> void:
 	# MM11-C lagoa: taboas so na margem (grama tocando a agua), sem colisao, com arte e em quantidade natural (>=4, espacadas)
 	var tabs: Array = []
 	for o in u.lay.objects:
-		if String(o.tipo) == "taboa":
+		if String(o.tipo) in ["taboa", "junco"]:
 			tabs.append(o)
 	check(tabs.size() >= 4 and tabs.size() <= 12, "taboas da lagoa em quantidade natural (%d)" % tabs.size())
 	var margem_ok: bool = true
@@ -148,7 +148,7 @@ func _init() -> void:
 	check(margem_ok, "taboas ficam so em grama encostada na agua")
 	check(livre_ok, "taboas nao bloqueiam passagem (decoracao como a flor)")
 	check(espaco_ok, "taboas espacadas (sem manchas repetidas coladas)")
-	check(load("res://art/sprites/taboa_a.png") != null and load("res://art/sprites/ninfeia_a.png") != null, "arte PixelLab da taboa e da ninfeia presente")
+	check(load("res://art/sprites/taboa_a.png") != null and load("res://art/sprites/ninfeia_a.png") != null and load("res://art/sprites/junco_b.png") != null and load("res://art/sprites/ninfeia_b.png") != null, "arte PixelLab da taboa e da ninfeia presente")
 	print("MM11 checks=%d falhas=%d" % [checks, falhas])
 	print("MM11_OK" if falhas == 0 else "MM11_FALHA")
 	quit(1 if falhas > 0 else 0)

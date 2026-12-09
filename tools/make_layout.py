@@ -164,7 +164,7 @@ for (x, y) in _marg:
         _tab.append((x, y))
 for i, (x, y) in enumerate(_tab):
     objects[:] = [o for o in objects if not ((o["x"], o["y"]) == (x, y) and o["tipo"] in ("flor", "flor2"))]
-    obj(f"taboa{i}", "taboa", x, y, [])
+    obj(f"taboa{i}", "taboa" if _h(x, y, 71) < 0.5 else "junco", x, y, [])
 # interior da casa: sala 16x12 celulas = arte sprites/interior_casa_d (256x192 px, 1:1). Bloqueios MEDIDOS sobre a arte (px/16):
 # parede de fundo = linhas 0-3; piso = linhas 4-10, colunas 1-14; linha 11 = soleira, so colunas 7-9 (sob o capacho): saida pela porta.
 # cama (1-5, 4-5) | balde (10-11, 4) | fogao (12-13, 4-5) | mesa lateral (1-2, 6-9) | banquinhos (3-4, 7-9) | caixa de pedra (13-14, 8-10)

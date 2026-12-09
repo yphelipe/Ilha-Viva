@@ -8461,6 +8461,30 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "two round green water lily pads floating on water with one small pink lotus flower, seen from above, flat"
+  },
+  "sprites/junco_b": {
+   "file": "godot/art/sprites/junco_b.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "3c947246d40c95fb16be3615cb6eaaae7f5f578afce9ff50f2ef552b0b128c83",
+   "pixellab_job": "D_junco_b:sync",
+   "ledger_id": "D_junco_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "small low clump of green marsh sedge grass blades fanning out, no flowers, short wetland pond edge tuft, seen straight f"
+  },
+  "sprites/ninfeia_b": {
+   "file": "godot/art/sprites/ninfeia_b.png",
+   "w": 27,
+   "h": 17,
+   "sha256": "0007a96b74b6cac096adf564fc893177f89f03824f14cfe8867ad556fad7da05",
+   "pixellab_job": "D_ninfeia_b:sync",
+   "ledger_id": "D_ninfeia_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "three small green lily pads floating on water, plain, no flower, seen from above, flat"
   }
  }
 }

@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1180.400000000001,
- "balance_verified_at": "2026-12-09T09:32:36.003101+00:00",
+ "balance_verified": 1178.400000000001,
+ "balance_verified_at": "2026-12-09T09:42:18.407942+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -2522,6 +2522,72 @@
    "job_id": "D_ninfeia_a:sync",
    "actual": 1.0,
    "balance_after": 1180.400000000001
+  },
+  {
+   "id": "D_junco_b",
+   "lot": "D",
+   "category": "vegetacao",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "failed",
+   "endpoint": "/create-image-pixflux",
+   "note": "small low clump of green marsh sedge grass blades fanning out, no flowers, short wetland pond edge tuft, seen straight f",
+   "balance_before": 1180.400000000001,
+   "created": "2026-12-09T09:41:21.915888+00:00",
+   "job_id": "D_junco_b:http422",
+   "error": "{\"detail\": \"Canvas must be size 32x32 area or larger\"}",
+   "actual": 0.0,
+   "balance_after": 1180.400000000001
+  },
+  {
+   "id": "D_ninfeia_b",
+   "lot": "D",
+   "category": "vegetacao",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "failed",
+   "endpoint": "/create-image-pixflux",
+   "note": "three small green lily pads floating on water, plain, no flower, seen from above, flat",
+   "balance_before": 1180.400000000001,
+   "created": "2026-12-09T09:41:22.651953+00:00",
+   "job_id": "D_ninfeia_b:http422",
+   "error": "{\"detail\": \"Canvas must be size 32x32 area or larger\"}",
+   "actual": 0.0,
+   "balance_after": 1180.400000000001
+  },
+  {
+   "id": "D_junco_b",
+   "lot": "D",
+   "category": "vegetacao",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "small low clump of green marsh sedge grass blades fanning out, no flowers, short wetland pond edge tuft, seen straight f",
+   "balance_before": 1180.400000000001,
+   "created": "2026-12-09T09:41:31.236495+00:00",
+   "job_id": "D_junco_b:sync",
+   "actual": 1.0,
+   "balance_after": 1179.400000000001
+  },
+  {
+   "id": "D_ninfeia_b",
+   "lot": "D",
+   "category": "vegetacao",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "three small green lily pads floating on water, plain, no flower, seen from above, flat",
+   "balance_before": 1179.400000000001,
+   "created": "2026-12-09T09:41:56.037950+00:00",
+   "job_id": "D_ninfeia_b:sync",
+   "actual": 1.0,
+   "balance_after": 1178.400000000001
   }
  ]
 }

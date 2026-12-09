@@ -44,7 +44,8 @@ const SPRITES := {
 	"pedra": {"arte": "sprites/pedra_c", "ancora": "pe"},
 	"flor": {"arte": "sprites/flor_b", "ancora": "pe"},
 	"flor2": {"arte": "sprites/flor_c", "ancora": "pe"},
-	"taboa": {"arte": "sprites/taboa_a", "ancora": "pe"},   # MM11-C: junco de margem da lagoa (decoracao sem colisao)
+	"taboa": {"arte": "sprites/taboa_a", "ancora": "pe"},
+	"junco": {"arte": "sprites/junco_b", "ancora": "pe"},   # MM11-C: variante baixa (capim de brejo) para quebrar a repeticao das taboas   # MM11-C: junco de margem da lagoa (decoracao sem colisao)
 	"placa": {"arte": "sprites/placa_a", "ancora": "pe"},
 	"composteira": {"arte": "sprites/composteira_vazia", "ancora": "canto"},
 	"reservatorio": {"arte": "sprites/reservatorio_vazio", "ancora": "canto"},   # MM11: so visivel com a rede de gotejo; cheio/vazio derivado de irrigacao.agua   # MM11: 3 estados (vazia/ativa/pronta) trocados por _atualiza_composteira, derivados do save v9
@@ -57,6 +58,7 @@ const SOMBRAS := {
 	"arbusto": {"rx": 13.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"pedra": {"rx": 14.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
 	"taboa": {"rx": 8.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
+	"junco": {"rx": 8.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
 	"casa": {"rx": 50.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"galinheiro": {"rx": 36.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"caixa": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
@@ -161,7 +163,7 @@ func iniciar(s: Object) -> void:
 ## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
 func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 	var tipo: String = String(o.tipo)
-	if not tipo in ["arvore", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa"]:
+	if not tipo in ["arvore", "pinheiro", "arbusto", "pedra", "flor", "flor2", "taboa", "junco"]:
 		return
 	var h: int = absi(String(o.id).hash())
 	var h1: float = float(h & 255) / 255.0
@@ -367,8 +369,8 @@ func _desenha_terreno() -> void:
 
 ## MM11-C | Ninfeias (PixelLab): so sobre agua com 4 vizinhas de agua (nunca na margem), esparsas e por trechos (ruido), com folga entre elas. Decoracao de chao: sem colisao nem efeito na pesca.
 func _desenha_ninfeias(L: Object) -> void:
-	var tx: Texture2D = Art.tex("sprites/ninfeia_a")
-	if tx == null:
+	var txs: Array = [Art.tex("sprites/ninfeia_a"), Art.tex("sprites/ninfeia_b")]
+	if txs[0] == null or txs[1] == null:
 		return
 	var postas: Array = []
 	for y in range(1, L.h - 1):
@@ -389,6 +391,7 @@ func _desenha_ninfeias(L: Object) -> void:
 			if perto:
 				continue
 			postas.append(c)
+			var tx: Texture2D = txs[0] if _hash01(x, y, 17) < 0.6 else txs[1]   # flor e so folhas, alternadas
 			var h1: float = _hash01(x, y, 5)
 			var ox: int = int(h1 * 5.0) - 2
 			var oy: int = int(_hash01(x, y, 6) * 3.0) - 1
