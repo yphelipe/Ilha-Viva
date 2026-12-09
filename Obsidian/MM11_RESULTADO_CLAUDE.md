@@ -49,3 +49,6 @@ Todos os runs desde 765057f falharam **sem nenhum job**: o `ci.yml` ficou com YA
 5. Caixa de remessa reconhecível e revisão espacial do branch QA `novo-rpg/mm11-integracao-qa` 643fa79 (remessa reposicionada, arbusto/cerca): merge consciente pendente (conflito provável em layout/ledger); MM10-A (Jarbas) segue aguardando APK.
 6. APK não foi gerado nem testado em aparelho nesta rodada (S23 não testado).
 7. Nenhum aceite do Yan; nenhum ativo novo é aprovado.
+
+## CI final do head integrado
+Run 48278960540 (2cad27d): jobs `testes` e `apk` = success; artefatos Fazenda-APK-debug e qa-capturas. Sem teste em aparelho; sem aprovação artística declarada.

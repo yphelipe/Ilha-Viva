@@ -254,3 +254,7 @@ Base 276e8ac. Reaplicado reposicionamento da remessa (4,9), acesso (4,11), migra
 
 ## MM11-I2 | Consistência de inventário e skills (candidato)
 Reaplicadas mudanças MM10-A com CI anterior verde, sem reverter os novos ícones MM11. Cotação sazonal e descrições coerentes, regressão dos 19 itens. Gate espacial obrigatório em ambas as skills e checklist. Branch QA isolada; CI atual pendente, não aprovada para merge. Nenhum crédito gasto.
+
+### MM11 — CI do head integrado (comprovado)
+- Actions run 48278960540 (commit 2cad27d, merge da branch QA do Jarbas + povoado): `testes` success, `apk` success; artefatos `Fazenda-APK-debug` (29,4 MB) e `qa-capturas`. Run 48278621315 (c51a2fb) também success.
+- CI verde não é aprovação artística. APK **não** foi testado em aparelho (S23) por mim; MM10-A (Jarbas) pode ser integrado agora que o head está verde, mas aceite do Yan segue pendente.
