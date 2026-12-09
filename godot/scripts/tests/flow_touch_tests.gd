@@ -120,6 +120,21 @@ func dormir_na_cama() -> bool:
 func sair() -> bool:
 	return andar_ate(Vector2i(8,11), "fazenda")
 
+## Encontra uma ave no terreiro e chega ao lado dela por movimento real.
+func aproximar_ave() -> bool:
+	for ave in m.sim.bando.birds:
+		var alvo_c: Vector2i = m.sim.bando.cell(ave.pos)
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var pe: Vector2i = alvo_c - d
+			if m.sim.bloqueada(pe) or not m.sim.lay.gatilho(pe).is_empty():
+				continue
+			if not andar_ate(pe, "fazenda"):
+				continue
+			face(Vector2(d))
+			if m.sim.contexto().tipo == "carinho_ave":
+				return true
+	return false
+
 func rodar() -> void:
 	for p in [PATH, PATH + ".tmp"]:
 		if FileAccess.file_exists(p):
@@ -211,6 +226,22 @@ func rodar() -> void:
 	check(m._salvar_sessao(), "salva ciclo completo")
 	var loaded = FarmSim.new()
 	check(loaded.carregar(PATH) == "" and JSON.stringify(loaded.para_dict()) == JSON.stringify(m.sim.para_dict()), "reabre estado completo")
+	check(sair(), "retorna a fazenda para visitar as aves")
+	ferramenta(3)
+	check(m.world._bando == m.sim.bando, "cena e simulacao compartilham as mesmas aves")
+	var encontrou: bool = aproximar_ave()
+	check(encontrou, "caminha ate uma ave real")
+	if encontrou:
+		var id: int = int(m.sim.contexto().ave)
+		var vinculo: int = int(m.sim.aves[id].vinculo)
+		var energia: int = m.sim.energy
+		m.touch._layout()
+		clicar(m.touch.rect_a.get_center())
+		check(int(m.sim.aves[id].vinculo) > vinculo and m.sim.energy == energia, "carinho por toque fortalece vinculo sem energia")
+		check(float(m.sim.bando.birds[id].espera) >= 1.2, "ave pausa no local em resposta ao carinho")
+		var snap: Dictionary = m.sim.para_dict().duplicate(true)
+		clicar(m.touch.rect_a.get_center())
+		check(m.sim.para_dict() == snap, "carinho repetido no dia nao duplica")
 	m.queue_free()
 	await process_frame
 	await create_timer(0.3).timeout   # a thread de audio solta os playbacks de forma assincrona; frames headless sao rapidos demais

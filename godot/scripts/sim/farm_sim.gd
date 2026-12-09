@@ -5,6 +5,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
 const Aves = preload("res://scripts/sim/aves.gd")
+const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
@@ -27,6 +28,7 @@ var irrigacao: Dictionary = Irrigacao.novo()
 var ovos_prontos: int = 0
 var galinhas: int = 2
 var aves: Array = Aves.ajustar([], 2)
+var bando: RefCounted
 var loc: String = "fazenda"               # fazenda | casa
 var pos: Vector2 = Vector2.ZERO          # px do PÉ do jogador (centro da base), no espaço da localização atual
 var facing: String = "baixo"
@@ -58,6 +60,11 @@ func _init(layout: Object = null) -> void:
 	pos = _centro(lay.spawn)
 	clima = clima_do_dia(day)
 	vizinhos = Moradores.new(lay)
+	_reconstruir_bando()
+
+func _reconstruir_bando() -> void:
+	bando = Bando.new(lay)
+	bando.sync(galinhas)
 
 ## Toda mudanca relevante passa por aqui: entra no log (feedback), conta nas estatisticas e avalia missoes (que tambem entram no log como "missao:<id>").
 func _ev(e: String) -> void:
@@ -197,6 +204,8 @@ static func nome_valido(t: String) -> String:
 ## Avanca os moradores em tempo real (chamado pelo laco do jogo e pelos testes).
 func tick_mundo(dt: float) -> void:
 	vizinhos.tick(dt, minute, clima, (day - 1) % 7, _celulas_do_pe() if loc == "fazenda" else [], feira_evento())
+	bando.sync(galinhas)
+	bando.tick(dt, minute, clima)
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:
@@ -498,6 +507,12 @@ func contexto() -> Dictionary:
 				if not madura and bool(s.get("adubado", false)):
 					return {"tipo": "colher", "rotulo": "Crescendo (adubado)", "ok": false}
 				return {"tipo": "colher", "rotulo": "Colher" if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
+			var ave_id: int = ave_no_alvo()
+			if ave_id >= 0:
+				var perfil: Dictionary = aves[ave_id] if ave_id < aves.size() else Aves.nova(ave_id)
+				var nome_ave: String = String(Aves.NOMES[ave_id])
+				var livre: bool = int(perfil.ultimo_cuidado) != day
+				return {"tipo": "carinho_ave", "rotulo": "Cuidar de " + nome_ave if livre else nome_ave + " já recebeu carinho", "ok": livre, "ave": ave_id, "nome_ave": nome_ave}
 	return {"tipo": "nada", "rotulo": "", "ok": false}
 
 ## Usa a ferramenta/interação no alvo. Devolve {ok, tipo, motivo}. Nunca muda o estado quando falha.
@@ -508,6 +523,12 @@ func usar() -> Dictionary:
 		return {"ok": false, "tipo": "nada", "motivo": "nada_aqui"}
 	if not ctx.ok:
 		return {"ok": false, "tipo": tipo, "motivo": _motivo(tipo)}
+	if tipo == "carinho_ave":
+		var cuidado: Dictionary = cuidar_ave(int(ctx.ave))
+		if cuidado.ok:
+			bando.receber_carinho(int(ctx.ave))
+		cuidado["tipo"] = tipo
+		return cuidado
 	var custo: int = custo_energia(tipo)
 	if tipo == "pescar":
 		custo = Defs.PESCA_CUSTO
@@ -847,6 +868,22 @@ func abastecer_irrigacao() -> Dictionary:
 	energy -= Irrigacao.CUSTO_ENERGIA
 	return {"ok": true, "qtd": qtd}
 
+## A interacao usa a posicao real da ave na celula a frente, nunca o sprite ou uma lista remota.
+func ave_no_alvo() -> int:
+	if loc != "fazenda" or tool_name() != "mao" or bando == null:
+		return -1
+	var alvo_c: Vector2i = alvo()
+	var melhor: int = -1
+	var distancia: float = 28.0
+	for a in bando.birds:
+		if int(a.id) >= galinhas or Bando.cell(a.pos) != alvo_c:
+			continue
+		var d: float = pos.distance_to(a.pos)
+		if d < distancia:
+			distancia = d
+			melhor = int(a.id)
+	return melhor
+
 ## Ficha individual; idade contabilizada desde o registro adulto, nao idade biologica.
 func status_aves() -> Array:
 	var r: Array = Aves.ajustar(aves, galinhas)
@@ -855,11 +892,11 @@ func status_aves() -> Array:
 		a["nome"] = String(Aves.NOMES[id])
 		a["perfil"] = Aves.perfil(id)
 		a["alimentada"] = Aves.alimentada(id, galinhas, alimentadas, day)
-		a["pode_cuidar"] = perto_composto() and int(a.ultimo_cuidado) != day
+		a["pode_cuidar"] = (perto_composto() or ave_no_alvo() == id) and int(a.ultimo_cuidado) != day
 	return r
 
 func cuidar_ave(id: int) -> Dictionary:
-	if not perto_composto() or id < 0 or id >= galinhas:
+	if id < 0 or id >= galinhas or not (perto_composto() or ave_no_alvo() == id):
 		return {"ok": false, "motivo": "indisponivel"}
 	var r: Array = Aves.ajustar(aves, galinhas)
 	if not Aves.cuidar(r[id], day):
@@ -1020,6 +1057,7 @@ func _motivo(tipo: String) -> String:
 		"alimentar": return "sem_racao"
 		"pescar": return "lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else "sem_energia"
 		"lavrar": return "solo_congelado"
+		"carinho_ave": return "ja_cuidada"
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia
@@ -1105,6 +1143,7 @@ func dormir(tarde: bool) -> void:
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
 	aves = Aves.ajustar(aves, galinhas)
+	bando.sync(galinhas)
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	if not feira_do_dia().is_empty():
@@ -1339,6 +1378,7 @@ func de_dict(d: Variant) -> String:
 	composto = Compostagem.carregar(d.compostagem) if int(d.versao) >= 7 else Compostagem.novo()
 	irrigacao = Irrigacao.carregar(d.irrigacao) if int(d.versao) >= 8 else Irrigacao.novo()
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
+	_reconstruir_bando()
 	return ""
 
 const SAVE_PATH: String = "user://save_slot1.json"

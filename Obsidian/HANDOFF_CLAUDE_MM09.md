@@ -23,3 +23,8 @@ Candidato em novo-rpg/mm09d-irrigacao (dependente MM09-C), rede localizada 3×3/
 
 ## Adendo MM09-E
 Aves individuais candidatas na branch novo-rpg/mm09e-aves: ID/perfil e dados de cuidado, UI e variação da circulação. Priorizar animações PixelLab de andar, ciscar, descansar e demais comportamentos com coerência física; não prometer sprites existentes. A futura IA deve associar necessidades e locais reais do mapa, sem tornar o jogador escravo de cliques diários.
+
+
+## MM09-F | Interação direta com aves (candidato)
+- Circulação passa a pertencer à FarmSim, com posição compartilhada pela visão e pelo contexto de ação; o relógio avança as aves apenas uma vez. Posição é transitória, reconstruída no carregamento; identidade/vínculo continuam persistidos no save v9, sem novo schema. Mão + ave na célula à frente e distância inferior a 28 px permite carinho individual; prioridade anterior de NPC, gatilho, água, flor e cultura preservada. A ação usa a mesma trava diária do menu, sem energia/recurso extra, e causa pausa curta no local. Feedback com nome da ave; correção do aviso de colheita que dizia nabo mesmo ao colher outra cultura.
+- Estendido o teste integrado de toque para caminhar até uma ave real, verificar a mesma referência da cena, interagir e impedir duplicação. Gate de CI obrigatório; ainda sem teste de aparelho, animação PixelLab de carinho, colisão jogador/ave ou comportamento de aprendizagem. Sem créditos consumidos. Branch novo-rpg/mm09f-interacao-aves depende de MM09-E e sua própria CI.

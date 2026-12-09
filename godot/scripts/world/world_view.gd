@@ -515,7 +515,7 @@ var _galinhas: Array = []
 var _bando: RefCounted
 var _falha_bando_reportada: bool = false
 func _inicia_galinhas() -> void:
-	_bando = Bando.new(sim.lay)
+	_bando = sim.bando
 	var tx: Texture2D = Art.tex("sprites/galinha_b")
 	if tx == null:
 		return
@@ -532,16 +532,17 @@ func _inicia_galinhas() -> void:
 		mundo.add_child(no)
 		_galinhas.append({"no": no, "sp": sp})
 
-func _atualiza_galinhas(dt: float) -> void:
+func _atualiza_galinhas(_dt: float) -> void:
+	_bando = sim.bando
 	if _bando == null:
 		return
-	var completo: bool = _bando.sync(sim.galinhas)
+	var completo: bool = _bando.birds.size() == sim.galinhas
 	if not completo and not _falha_bando_reportada:
 		push_error("Terreiro sem capacidade para o bando real")
 		_falha_bando_reportada = true
 	if completo:
 		_falha_bando_reportada = false
-	_bando.tick(dt, sim.minute, sim.clima)
+	# O relogio e a circulacao avancam uma unica vez, na FarmSim.
 	for i in range(_galinhas.size()):
 		var g: Dictionary = _galinhas[i]
 		g.no.visible = sim.loc == "fazenda" and i < _bando.birds.size()

@@ -1,7 +1,7 @@
 extends RefCounted
 ## Modelo leve da circulação do galinheiro. Usa a mesma geometria do mapa.
-## Posições são de apresentação, reconstruídas no carregamento; produção e
-## alimentação continuam na FarmSim. Nenhuma animação ou arte é gerada aqui.
+## Posições de circulação pertencem à FarmSim e são reconstruídas no carregamento.
+## Nenhuma animação ou arte é gerada aqui.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Aves = preload("res://scripts/sim/aves.gd")
 const T: int = Defs.TILE
@@ -92,6 +92,15 @@ func sync(n: int) -> bool:
 		if not achou:
 			return false
 	return true
+
+## Reacao imediata ao cuidado direto: pausa curta, sem teleporte nem ganho de recurso.
+func receber_carinho(id: int) -> void:
+	if id < 0 or id >= birds.size():
+		return
+	var a: Dictionary = birds[id]
+	a.rota.clear()
+	a.espera = maxf(float(a.espera), 1.2)
+	a.estado = "parada"
 
 func _rota(ini: Vector2i, fim: Vector2i, id: int) -> Array:
 	if not allowed.has(ini) or not allowed.has(fim):

@@ -246,7 +246,12 @@ func _agir() -> void:
 		if String(r.tipo) == "pescar":
 			_iniciar_pesca()
 			return
-		hud.aviso(_texto_ok(String(r.tipo)), tela + Vector2(-14, -40))
+		var msg: String = _texto_ok(String(r.tipo))
+		if String(r.tipo) == "carinho_ave":
+			msg = "%s: vínculo fortalecido" % String(ctx.nome_ave)
+		elif String(r.tipo) == "colher":
+			msg = "+1 " + String(Defs.CROPS[String(ctx.cultura_colhida)].nome).to_lower()
+		hud.aviso(msg, tela + Vector2(-14, -40))
 		world.redesenhar()
 		if String(r.tipo) == "dormir":
 			_novo_dia()
@@ -427,4 +432,4 @@ func _texto_ok(t: String) -> String:
 	return {"lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "chocar": "Ovo no ninho"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
-	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração"}.get(m, "Nao da")
+	return {"sem_energia": "Sem energia", "regador_vazio": "Regador vazio", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "ja_cuidada": "Já recebeu carinho hoje"}.get(m, "Nao da")
