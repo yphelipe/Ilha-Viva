@@ -1,0 +1,16 @@
+perfil estrategia | ouro d7 d28 d112 d336 | venda colheita animal reforma | min | <30d | semEnt | agri pesca
+classico     agricultor| 552 1022 2779 14182 | 3 5 1 13 | 36 | 0 | -1 | 10 0 gal=8 sv=True
+recuperacao  agricultor| 416 508 2760 14466 | 6 5 8 17 | 32 | 0 | -1 | 10 0 gal=8 sv=True
+recuperacao_ agricultor| 456 814 2773 14176 | 6 5 8 15 | 56 | 0 | -1 | 10 0 gal=8 sv=True
+classico     mista     | 405 1325 4097 63131 | 3 5 1 12 | 36 | 0 | -1 | 10 10 gal=8 sv=True
+recuperacao  mista     | 569 1215 3382 62946 | 3 5 8 8 | 80 | 0 | -1 | 10 10 gal=8 sv=True
+recuperacao_ mista     | 399 1289 3456 63020 | 3 5 7 8 | 56 | 0 | -1 | 10 10 gal=8 sv=True
+classico     novato12  | 412 436 2676 4085 | 3 5 1 11 | 48 | 0 | -1 | 10 0 gal=8 sv=True
+recuperacao  novato12  | 376 420 1540 3169 | 6 5 11 18 | 96 | 0 | -1 | 10 0 gal=8 sv=True
+recuperacao_ novato12  | 426 466 1834 3463 | 6 5 11 15 | 56 | 0 | -1 | 10 0 gal=8 sv=True
+classico     novato6   | 352 676 1682 1574 | 3 5 1 22 | 126 | 0 | -1 | 10 0 gal=8 sv=True
+recuperacao  novato6   | 406 682 2060 6152 | 6 5 15 23 | 276 | 0 | -1 | 10 0 gal=8 sv=True
+recuperacao_ novato6   | 456 576 2278 370 | 6 5 11 20 | 282 | 0 | -1 | 10 0 gal=8 sv=True
+classico     pescador  | 797 1955 3809 110587 | 2 -1 1 7 | 288 | 0 | -1 | 0 10 gal=8 sv=True
+recuperacao  pescador  | 589 1253 2549 108233 | 2 -1 5 10 | 438 | 0 | -1 | 0 10 gal=8 sv=True
+recuperacao_ pescador  | 651 1339 2694 108535 | 2 -1 4 9 | 483 | 0 | -1 | 0 10 gal=8 sv=True

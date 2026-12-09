@@ -35,6 +35,15 @@ const SEMANA: Array[String] = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
 const CLIMAS: Array[String] = ["sol", "nublado", "chuva", "neve"]
 ## pesos (%) por estacao, na ordem de CLIMAS. Neve so no inverno; chuva rega o canteiro sozinha.
 const PESOS_CLIMA := [[55, 15, 30, 0], [70, 10, 20, 0], [45, 25, 30, 0], [35, 30, 0, 35]]
+## MM16-E | Aberturas de carreira. O padrao de FarmSim.new() e `classico` (baseline que todos os saves e testes antigos assumem);
+## so uma NOVA carreira escolhe outro perfil (FarmSim.nova_carreira). Valores candidatos, validados por simulacao (inicio_sim.gd) e pendentes de revisao do Yan.
+const INICIOS := {
+	"classico": {"rotulo": "Herança clássica", "ouro": 100, "sementes": 12, "racao": 6, "galinhas": 2},
+	"recuperacao": {"rotulo": "Propriedade em recuperação", "ouro": 250, "sementes": 12, "racao": 0, "galinhas": 0},
+	"recuperacao_folgada": {"rotulo": "Recuperação com folga", "ouro": 300, "sementes": 12, "racao": 0, "galinhas": 0},
+}
+## Abertura de NOVAS carreiras (candidato A = recuperacao; saves existentes nunca mudam). Revisao do Yan pendente.
+const INICIO_NOVA_CARREIRA: String = "recuperacao"
 const RACAO_POR_GALINHA: int = 1
 const VAGAS_GALINHEIRO_BASE: int = 4
 const VAGAS_GALINHEIRO_MAX: int = 8

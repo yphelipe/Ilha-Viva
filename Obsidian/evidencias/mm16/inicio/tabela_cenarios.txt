@@ -1,0 +1,13 @@
+12
+perde_colheita agricultorclassico    | d7=552 d28=1022 d112=2779 d336=14182 | venda=3 colh=5 animal=1 min=36 <30=0 semSem=-1
+perde_colheita agricultorrecuperacao | d7=416 d28=508 d112=2760 d336=14466 | venda=6 colh=5 animal=8 min=32 <30=0 semSem=-1
+perde_colheita agricultorrecuperacao_| d7=456 d28=720 d112=2503 d336=13906 | venda=6 colh=5 animal=8 min=56 <30=0 semSem=-1
+perde_colheita novato12  classico    | d7=412 d28=816 d112=2258 d336=3667 | venda=3 colh=5 animal=1 min=48 <30=0 semSem=-1
+perde_colheita novato12  recuperacao | d7=376 d28=344 d112=1096 d336=2725 | venda=6 colh=5 animal=17 min=96 <30=0 semSem=-1
+perde_colheita novato12  recuperacao_| d7=426 d28=604 d112=1048 d336=2487 | venda=6 colh=5 animal=17 min=56 <30=0 semSem=-1
+tardio         agricultorclassico    | d7=592 d28=952 d112=2831 d336=14234 | venda=3 colh=7 animal=1 min=42 <30=0 semSem=-1
+tardio         agricultorrecuperacao | d7=646 d28=588 d112=2148 d336=13764 | venda=8 colh=7 animal=10 min=32 <30=0 semSem=-1
+tardio         agricultorrecuperacao_| d7=606 d28=430 d112=2287 d336=13993 | venda=8 colh=7 animal=10 min=56 <30=0 semSem=-1
+tardio         novato12  classico    | d7=592 d28=914 d112=2230 d336=3639 | venda=3 colh=7 animal=1 min=42 <30=0 semSem=-1
+tardio         novato12  recuperacao | d7=646 d28=588 d112=1300 d336=2739 | venda=8 colh=7 animal=13 min=96 <30=0 semSem=-1
+tardio         novato12  recuperacao_| d7=606 d28=618 d112=1648 d336=3087 | venda=8 colh=7 animal=13 min=56 <30=0 semSem=-1

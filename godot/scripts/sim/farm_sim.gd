@@ -55,6 +55,7 @@ var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, ma
 var nome: String = "Fazendeira"
 var roupa: int = 0                         # indice da paleta de roupa da protagonista (criacao de personagem; ver world/aparencia.gd)
 var fazenda: String = "Minha Fazenda"
+var inicio: String = "classico"             # MM16-E: abertura da carreira (Defs.INICIOS); saves antigos nao tem o campo e valem "classico"
 var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
 
 func _init(layout: Object = null) -> void:
@@ -64,6 +65,25 @@ func _init(layout: Object = null) -> void:
 	clima = clima_do_dia(day)
 	vizinhos = Moradores.new(lay)
 	_reconstruir_bando()
+
+## MM16-E | Nova carreira com abertura escolhida. NUNCA usada ao carregar save: o save traz tudo (ouro, estoque, aves) e o campo `inicio`.
+static func nova_carreira(id: String, layout: Object = null) -> RefCounted:
+	var s: RefCounted = load("res://scripts/sim/farm_sim.gd").new(layout)
+	s.aplicar_inicio(id)
+	return s
+
+func aplicar_inicio(id: String) -> bool:
+	if not Defs.INICIOS.has(id):
+		return false
+	var p: Dictionary = Defs.INICIOS[id]
+	inicio = id
+	gold = int(p.ouro)
+	inv = {"semente_nabo": int(p.sementes), "nabo": 0, "ovo": 0, "racao": int(p.racao)}
+	galinhas = int(p.galinhas)
+	aves = Aves.ajustar([], galinhas)
+	alimentadas = galinhas
+	_reconstruir_bando()
+	return true
 
 ## Objetos condicionais do layout (MM11): o reservatorio so existe depois de comprar a rede de gotejo.
 func _cond_layout(c: String) -> bool:
@@ -1280,6 +1300,27 @@ func catalogo_oficina() -> Array:
 			out.append(e)
 	return out
 
+## MM16-E | Mercearia da Lucia: insumos comuns (sementes da estacao, racao) entregues NO BALCAO; animal por encomenda (chega na manha seguinte,
+## com a mesma validacao de abrigo). Obras e melhorias estruturais nao passam por aqui (Bento) e o catalogo da estrada segue como fallback.
+const INSUMOS_MERCEARIA := ["semente_nabo", "semente_tomate", "semente_milho", "semente_abobora", "racao"]
+const ENCOMENDAS_MERCEARIA := ["galinha"]
+
+func semente_de_epoca(id: String) -> bool:
+	for c in Defs.CROPS.keys():
+		if String(Defs.CROPS[c].semente_item) == id:
+			return estacao(day + 1) in Defs.CROPS[c].estacoes   # a entrega e imediata, mas o plantio e no dia seguinte, no minimo
+	return true
+
+func catalogo_mercearia() -> Array:
+	var out: Array = []
+	for e in Defs.CATALOGO:
+		var id: String = String(e.id)
+		if id in ENCOMENDAS_MERCEARIA or (id in INSUMOS_MERCEARIA and semente_de_epoca(id)):
+			var x: Dictionary = e.duplicate()
+			x["entrega"] = "encomenda" if id in ENCOMENDAS_MERCEARIA else "balcao"
+			out.append(x)
+	return out
+
 ## Compra feita em um estabelecimento fisico precisa de local, ponto de
 ## atendimento, horario e capacidade real de interagir, mesmo se a UI estiver aberta.
 ## O catalogo de estrada original continua disponivel por compatibilidade.
@@ -1293,9 +1334,17 @@ func comprar_servico(id: String, modo: String) -> Dictionary:
 		return {"ok": false, "motivo": "loja_fechada"}
 	if modo == "oficina" and not id in OBRAS_BENTO:
 		return {"ok": false, "motivo": "fora_do_servico"}
+	if modo == "mercearia":
+		var no_estoque: bool = false
+		for e in catalogo_mercearia():
+			if String(e.id) == id:
+				no_estoque = true
+		if not no_estoque:
+			return {"ok": false, "motivo": "fora_de_epoca" if id in INSUMOS_MERCEARIA else "fora_do_servico"}
+		return comprar(id, id in INSUMOS_MERCEARIA)
 	return comprar(id)
 
-func comprar(id: String) -> Dictionary:
+func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 	var item: Dictionary = {}
 	for e in catalogo():
 		if String(e.id) == id:
@@ -1311,7 +1360,10 @@ func comprar(id: String) -> Dictionary:
 	if id == "ampliacao" and vagas_galinheiro + 2 * (1 + int(entregas.get("ampliacao", 0))) > Defs.VAGAS_GALINHEIRO_MAX:
 		return {"ok": false, "motivo": "ampliacao_maxima"}
 	gold -= int(item.preco)
-	entregas[id] = int(entregas.get(id, 0)) + int(item.qtd)
+	if no_balcao:
+		inv[id] = int(inv.get(id, 0)) + int(item.qtd)
+	else:
+		entregas[id] = int(entregas.get(id, 0)) + int(item.qtd)
 	_ev("comprou_" + id)
 	return {"ok": true, "motivo": ""}
 
@@ -1443,7 +1495,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(), "irrigacao": irrigacao.duplicate(true),
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
+			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "inicio": inicio, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
 	SalaSave.registrar(lay, d)
 	return d
 
@@ -1456,6 +1508,8 @@ static func validar(d: Variant) -> String:
 			return "campo ausente: " + k
 	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS]:
 		return "versao desconhecida: %s" % str(d.versao)
+	if d.has("inicio") and not Defs.INICIOS.has(String(d.inicio)):
+		return "inicio desconhecido"
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
 	if int(d.energia) < 0 or int(d.energia) > int(Defs.MELHORIAS.vigor.niveis[clampi(_nivel_no_save(d, "vigor"), 0, Defs.MELHORIAS.vigor.niveis.size() - 1)].max) or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX or int(d.ouro) < 0:
@@ -1600,6 +1654,7 @@ func de_dict(d: Variant) -> String:
 	var ajuste: Dictionary = SalaSave.preparar(lay, d)
 	if String(ajuste.erro) != "":
 		return String(ajuste.erro)
+	inicio = String(d.get("inicio", "classico"))
 	day = int(d.dia); minute = float(d.minuto); gold = int(d.ouro); energy = int(d.energia); water = int(d.agua); tool_idx = int(d.ferramenta)
 	inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0, "racao": 0}
 	for k in d.inv.keys():

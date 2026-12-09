@@ -53,6 +53,13 @@ const HISTORIAS := {
 		{"quem": "Carta do tio Almir", "texto": "Conheça os vizinhos: Teo, da estrada, sabe tudo por aqui. E não se esqueça de comer, o trabalho pesa."},
 		{"quem": "Dica", "texto": "O botão de menu (canto superior) abre o Diário com os objetivos. Comece entrando em casa pela porta."},
 	],
+	## MM16-E: carreira "recuperacao*": o galinheiro esta vazio e a mercearia vende o necessario. Voz do tio Almir mantida.
+	"intro_recuperacao": [
+		{"quem": "Carta do tio Almir", "texto": "Para {nome}: a chave da casa vai junto. Esta terra me deu tudo o que tive, e agora ela é sua. Está cansada, eu sei, mas está viva."},
+		{"quem": "Carta do tio Almir", "texto": "Deixei doze sementes de nabo e algumas moedas na gaveta. O galinheiro está vazio desde o inverno; as galinhas voltam quando você puder cuidar delas."},
+		{"quem": "Carta do tio Almir", "texto": "Lúcia, na mercearia, tem sementes e ração. Bento faz as obras. Teo, da estrada, sabe da lagoa e de tudo por aqui. Vá no seu tempo."},
+		{"quem": "Dica", "texto": "O botão de menu (canto superior) abre o Diário com os objetivos. Comece entrando em casa pela porta."},
+	],
 	"teo_conhecido": [
 		{"quem": "Teo", "texto": "Eu ia passar direto, mas... você sempre cumprimenta. Toma. Pesquei cedo hoje."},
 		{"quem": "Teo", "texto": "A lagoa não tem pressa. Quem tem pressa volta de mão vazia."},
@@ -125,7 +132,10 @@ func ativas(sim: Object) -> Array:
 	var out: Array = []
 	for m in MISSOES:
 		if disponivel(m):
-			out.append({"id": m.id, "titulo": m.titulo, "texto": m.texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
+			var texto: String = String(m.texto)
+			if m.id == "galinheiro" and sim.galinhas + int(sim.entregas.get("galinha", 0)) + sim.pintos.size() + sim.chocando.size() == 0:
+				texto = "Galinheiro vazio: encomende uma galinha na mercearia da Lúcia e colha o primeiro ovo."
+			out.append({"id": m.id, "titulo": m.titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
 			if out.size() >= ATIVAS_MAX:
 				break
 	return out

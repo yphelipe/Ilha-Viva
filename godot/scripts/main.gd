@@ -63,6 +63,7 @@ func _ready() -> void:
 	if FileAccess.file_exists(save_path) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
 		_mostrar_titulo()
 	elif not _modo_captura() and not ("--novo" in OS.get_cmdline_user_args()):
+		_comecar_carreira()        # primeira execucao (sem save): tambem recebe a abertura de nova carreira, nao o baseline
 		_abrir_criacao()
 	else:
 		_sessao_pronta = true
@@ -135,6 +136,13 @@ func _mostrar_titulo() -> void:
 	_titulo_aviso.add_theme_font_size_override("font_size", 8)
 	box.add_child(_titulo_aviso)
 
+## MM16-E: a carreira nova usa a abertura Defs.INICIO_NOVA_CARREIRA (nunca altera um save carregado).
+func _comecar_carreira() -> void:
+	sim = FarmSim.nova_carreira(Defs.INICIO_NOVA_CARREIRA)
+	world.sim = sim
+	hud.sim = sim
+	_log_visto = 0
+
 func _escolher_titulo(continuar: bool) -> bool:
 	if not pausado or not is_instance_valid(titulo):
 		return false
@@ -144,10 +152,7 @@ func _escolher_titulo(continuar: bool) -> bool:
 			_titulo_aviso.text = "Save inválido. Nenhum dado foi apagado."
 			return false
 	else:
-		sim = FarmSim.new()
-		world.sim = sim
-		hud.sim = sim
-		_log_visto = 0
+		_comecar_carreira()
 		titulo.queue_free()
 		_abrir_criacao()
 		return true
@@ -307,10 +312,11 @@ func _contar_historia(marco: String) -> void:
 	_mostrar_historia(marco)
 
 func _mostrar_historia(marco: String) -> void:
-	if _modo_captura() or not Progresso.HISTORIAS.has(marco):
+	var chave: String = "intro_recuperacao" if marco == "intro" and sim.inicio != "classico" else marco
+	if _modo_captura() or not Progresso.HISTORIAS.has(chave):
 		return
 	var pags: Array = []
-	for p in Progresso.HISTORIAS[marco]:
+	for p in Progresso.HISTORIAS[chave]:
 		pags.append({"quem": p.quem, "texto": String(p.texto).replace("{nome}", sim.nome).replace("{fazenda}", sim.fazenda)})
 	var h: CanvasLayer = Historia.new()
 	_abrir_tela(h)

@@ -96,3 +96,11 @@ Gate offline check_interiores_continuos: bloqueia ativação de sala sem revisã
 
 ## MM16-E | Início e comércio (proposta, 09/12/2026)
 Yan pediu estudar a abertura e o comércio de Stardew Valley. Auditoria e08a81a: 100 moedas, 12 nabos-semente, 6 rações, 2 galinhas, catálogo geral compartilhado e toda compra entregue no dia seguinte. Proposta A: 250 moedas, 12 sementes, sem aves/ração, casa simples e galinheiro vazio; comparar baseline e alternativa 300. Valores não aprovados nem implementados. Comércio por ofício, consumíveis imediatos como hipótese, obras/animais encomendados, remessa e economia sem arbitragem. Diário e narrativa autoral do tio Almir preservados, primeira semana com autonomia, saves existentes intactos. Estudo, critérios e fontes em MM16_INICIO_COMERCIO_ECONOMIA.md. Zero créditos; registrar em branch isolada para não interferir no Claude.
+
+
+## MM16-E | Aprendizados comprovados (09/12/2026)
+1. A abertura (100 × 250 × 300) quase não altera a economia de longo prazo: só o primeiro mês. Escolher por experiência (galinha como conquista, primeira venda = primeira colheita), não por ouro médio.
+2. Campo de save aditivo com padrão explícito (`inicio`, ausente = clássico) dispensa nova versão e protege saves existentes; testar com save real sem o campo.
+3. Loja por ofício precisa de uma única fonte de preço/entrega; só a **forma de entrega** muda (balcão × encomenda). Manter o canal antigo como fallback até haver substituto físico.
+4. O bot é teto de habilidade: comparar estratégias (novato/agricultor/pescador/mista), nunca só a média de ouro. A pesca perfeita domina a economia (~7× a lavoura): rebalancear com teste contra saves longos.
+5. Teste de primeiro dia sem teleporte exige passo proporcional ao alvo (sem ultrapassar), senão o jogador oscila ao redor do centro da célula.
