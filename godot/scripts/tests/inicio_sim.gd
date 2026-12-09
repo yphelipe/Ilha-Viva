@@ -4,6 +4,7 @@ extends SceneTree
 ## Saida: uma linha "INICIO_SIM {json}" com marcos (dia 7, 28, 112, 336), primeira venda/colheita/animal/reforma, minimo de ouro, energia e estoque.
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
+const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const Bot = preload("res://scripts/tests/bot_jogador.gd")
 const ESTRATEGIAS := {
 	"novato6": {"pesca": false, "cultiva": true, "canteiros": 6, "reserva": 300},
@@ -22,14 +23,24 @@ func _arg(nome: String, padrao: String) -> String:
 			return a.substr(nome.length() + 3)
 	return padrao
 
+var m_acerto: float = 1.0
+
 func rodar() -> void:
 	var perfil: String = _arg("perfil", "classico")
 	var estr: String = _arg("estrategia", "mista")
 	var dias: int = int(_arg("dias", "336"))
 	var cenario: String = _arg("cenario", "")          # "tardio": so comeca a plantar no dia 3 | "perde_colheita": toda a lavoura some no dia 7 (chuva de granizo, descuido)
 	var e: Dictionary = ESTRATEGIAS[estr]
-	var s = FarmSim.nova_carreira(perfil)
+	var acerto: float = float(_arg("acerto", "1.0"))
+	var s
+	if ":" in perfil:                                      # MM17: "modo:dificuldade" = carreira por perfil (mercado com saturacao, pesca pelo Teo)
+		var pp: PackedStringArray = perfil.split(":")
+		s = FarmSim.nova_carreira_perfil(Perfis.criar(pp[0], pp[1]))
+	else:
+		s = FarmSim.nova_carreira(perfil)
 	var bot = Bot.new(s, bool(e.pesca), bool(e.cultiva), int(e.canteiros), int(e.reserva))
+	bot.acerto = acerto
+	m_acerto = acerto
 	var m: Dictionary = {"perfil": perfil, "estrategia": estr, "ouro": {}, "dia_primeira_venda": -1, "dia_primeira_colheita": -1, "dia_primeiro_animal": -1,
 		"dia_primeira_reforma": -1, "dia_primeira_galinha_comprada": -1, "minimo_ouro": 999999, "dias_ouro_abaixo_30": 0, "dia_ouro_zero_sem_sementes": -1}
 	if s.galinhas > 0:
@@ -78,6 +89,12 @@ func rodar() -> void:
 	m.melhorias = s.prog.melhorias.duplicate()
 	m.colhidas = int(s.prog.stats.get("colher", 0))
 	m.ouro_vendido = int(s.prog.stats.get("ouro_vendido", 0))
+	m.acerto = m_acerto
+	m.receita = {}
+	for k in s.prog.stats.keys():
+		if String(k).begins_with("receita_") or String(k).begins_with("gasto_"):
+			m.receita[k] = int(s.prog.stats[k])
+	m.pescas = int(s.prog.stats.get("pescar", 0))
 	m.save_valido = FarmSim.validar(s.para_dict()) == ""
 	print("INICIO_SIM " + JSON.stringify(m))
 	quit(0)

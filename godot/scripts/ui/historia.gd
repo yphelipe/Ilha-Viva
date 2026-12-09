@@ -46,6 +46,8 @@ func abrir(f: Font, pags: Array) -> void:
 	contador = Estilo.rotulo(caixa, fonte, Vector2(14, ALT - 14), "", Color(0.8, 0.74, 0.6))
 	botao = Estilo.botao(caixa, fonte, Vector2(larg - 88, ALT - 28), Vector2(76, 18), "Continuar", avancar, false)
 	botao.name = "continuar"
+	if paginas.size() > 1:
+		Estilo.botao(caixa, fonte, Vector2(larg - 150, ALT - 28), Vector2(56, 18), "Pular", pular, false).name = "pular"   # MM17: toda cena e pulavel; o marco ja conta como visto
 	_mostra()
 
 func _mostra() -> void:
@@ -70,6 +72,10 @@ func avancar() -> void:
 	else:
 		fechado.emit()
 		queue_free()
+
+func pular() -> void:
+	fechado.emit()
+	queue_free()
 
 ## Retrato PixelLab do falante (por nome: "Teo" -> sprites/retrato_teo_b); "" se nao ha (cartas e dicas ficam sem retrato).
 func _arq_retrato(nome: String) -> String:

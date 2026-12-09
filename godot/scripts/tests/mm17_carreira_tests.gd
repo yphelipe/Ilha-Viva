@@ -68,6 +68,26 @@ func _cena_criacao() -> void:
 		for suf in ["", ".tmp"]:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho + suf))
 
+## Cenas narrativas sao pulaveis em qualquer pagina e fecham normalmente (sinal `fechado`).
+func _cena_pular() -> void:
+	root.content_scale_size = Vector2i(480, 270)
+	root.size = Vector2i(480, 270)
+	var h: CanvasLayer = load("res://scripts/ui/historia.gd").new()
+	root.add_child(h)
+	h.abrir(ThemeDB.fallback_font, [{"quem": "Teo", "texto": "a"}, {"quem": "Teo", "texto": "b"}, {"quem": "Dica", "texto": "c"}])
+	check(h.find_child("pular", true, false) != null, "cena de varias paginas oferece Pular")
+	var fechou: Array = [false]
+	h.fechado.connect(func() -> void: fechou[0] = true)
+	h.avancar()
+	h.find_child("pular", true, false).emit_signal("pressed")
+	await process_frame
+	check(fechou[0] and not is_instance_valid(h), "Pular na pagina 2 fecha a cena e emite fechado")
+	var h1: CanvasLayer = load("res://scripts/ui/historia.gd").new()
+	root.add_child(h1)
+	h1.abrir(ThemeDB.fallback_font, [{"quem": "Dica", "texto": "so uma"}])
+	check(h1.find_child("pular", true, false) == null, "cena de uma pagina nao precisa de Pular")
+	h1.queue_free()
+
 func rodar() -> void:
 	# ---------- perfis aplicados
 	var dados: Dictionary = {}
@@ -145,6 +165,7 @@ func rodar() -> void:
 	check(m1.gold - ouro0 == cot, "liquidacao paga exatamente o cotado")
 	check(int(m1.mercado.get("nabo", 0)) == 15, "saturacao persiste e decai pela metade a noite")
 	check(int(m1.prog.stats.get("receita_cultura", 0)) > 0, "receita por fonte registrada")
+	await _cena_pular()
 	await _cena_criacao()
 	print("MM17_CARREIRA checks=%d falhas=%d" % [checks, falhas])
 	if falhas == 0:

@@ -21,6 +21,7 @@ const CROPS := {
 	"nabo": {"nome": "Nabo", "dias": 4, "venda": 40, "semente": 20, "item": "nabo", "semente_item": "semente_nabo", "estacoes": [0, 1, 2], "arte": [0, 1, 2, 3]},
 	"tomate": {"nome": "Tomate", "dias": 6, "venda": 85, "semente": 38, "item": "tomate", "semente_item": "semente_tomate", "estacoes": [1, 2], "arte": [0, 2, 2, 3]},   # tomate: sem arte aprovada do 2o estagio (rejeitada): reaproveita o 3o
 	"milho": {"nome": "Milho", "dias": 6, "venda": 70, "semente": 28, "item": "milho", "semente_item": "semente_milho", "estacoes": [0, 1], "arte": [0, 1, 2, 3]},          # MM13 (arte F cultura_milho_*): cultura ALTA de primavera/verao
+	"mandioca": {"nome": "Mandioca", "dias": 6, "venda": 95, "semente": 40, "item": "mandioca", "semente_item": "semente_mandioca", "estacoes": [0, 1, 2], "arte": [0, 1, 2, 3]},   # MM17 (arte H1 cultura_mandioca_*): raiz de ciclo medio, resiste a tres estacoes
 	"abobora": {"nome": "Abóbora", "dias": 8, "venda": 150, "semente": 55, "item": "abobora", "semente_item": "semente_abobora", "estacoes": [2], "arte": [0, 1, 2, 3]},   # MM13 (arte F cultura_abobora_*): cultura de outono, ciclo longo
 }
 ## Estagio visual (0..3): a arte "madura" so aparece quando a planta pode ser colhida (idade >= dias).
@@ -53,6 +54,7 @@ const CATALOGO := [
 	{"id": "semente_tomate", "rotulo": "Sementes de tomate x5", "preco": 190, "qtd": 5},
 	{"id": "semente_milho", "rotulo": "Sementes de milho x5", "preco": 140, "qtd": 5},
 	{"id": "semente_abobora", "rotulo": "Sementes de abóbora x5", "preco": 275, "qtd": 5},
+	{"id": "semente_mandioca", "rotulo": "Sementes de mandioca x5", "preco": 200, "qtd": 5},
 	{"id": "racao", "rotulo": "Ração x6", "preco": 24, "qtd": 6},
 	{"id": "galinha", "rotulo": "Galinha", "preco": 300, "qtd": 1},
 	{"id": "ampliacao", "rotulo": "Ampliar galinheiro (+2 vagas)", "preco": 600, "qtd": 1},
@@ -90,11 +92,13 @@ const ITENS := {
 	"semente_tomate": {"nome": "Semente de tomate", "tipo": "semente"},
 	"semente_milho": {"nome": "Semente de milho", "tipo": "semente"},
 	"semente_abobora": {"nome": "Semente de abóbora", "tipo": "semente"},
+	"semente_mandioca": {"nome": "Semente de mandioca", "tipo": "semente"},
 	"racao": {"nome": "Ração", "tipo": "racao"},
 	"nabo": {"nome": "Nabo", "tipo": "cultura", "venda": 40, "comer": 12},
 	"tomate": {"nome": "Tomate", "tipo": "cultura", "venda": 85, "comer": 15},
 	"milho": {"nome": "Milho", "tipo": "cultura", "venda": 70, "comer": 16},
 	"abobora": {"nome": "Abóbora", "tipo": "cultura", "venda": 150, "comer": 22},
+	"mandioca": {"nome": "Mandioca", "tipo": "cultura", "venda": 95, "comer": 18},
 	"ovo": {"nome": "Ovo", "tipo": "animal", "venda": 12, "comer": 6},
 	"flor": {"nome": "Flor silvestre", "tipo": "coleta", "venda": 18},
 	"laranja": {"nome": "Laranja", "tipo": "coleta", "venda": 30, "comer": 14},   # MM13: fruta do pomar (safra verao/outono)
@@ -204,6 +208,7 @@ const PEDIDOS := [
 	{"item": "tomate", "qtd": 3, "estacoes": [1, 2]},
 	{"item": "milho", "qtd": 3, "estacoes": [0, 1]},
 	{"item": "abobora", "qtd": 2, "estacoes": [2]},
+	{"item": "mandioca", "qtd": 3, "estacoes": [0, 1, 2]},
 	{"item": "laranja", "qtd": 4, "estacoes": [1, 2]},
 	{"item": "ovo", "qtd": 5},
 	{"item": "flor", "qtd": 4},

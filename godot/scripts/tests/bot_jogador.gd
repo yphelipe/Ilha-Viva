@@ -17,6 +17,9 @@ var _ultimo: Vector2i = Vector2i(-1, -1)
 const ORCAMENTO: float = 1100.0
 var reserva: int = 300         # ouro que o bot mantem antes de investir (galinha, reformas)
 var max_plots: int = 24
+var acerto: float = 1.0        # chance de acertar a janela da pesca (1,0 = teto perfeito; 0,5-0,9 = jogador comum)
+var _rng := RandomNumberGenerator.new()
+var _viu_teo: bool = false
 
 func _init(sim: Object, pescar: bool, cultivar: bool, limite_canteiros: int = 24, reserva_ouro: int = 300) -> void:
 	s = sim
@@ -24,6 +27,7 @@ func _init(sim: Object, pescar: bool, cultivar: bool, limite_canteiros: int = 24
 	reserva = reserva_ouro
 	pesca = pescar
 	cultiva = cultivar
+	_rng.seed = 17
 	var lay: Object = s.lay
 	for y in range(lay.h):
 		for x in range(lay.w):
@@ -142,15 +146,19 @@ func dia() -> void:
 		for p in plots:                              # inverno: ainda colhe o que sobrou
 			ir(p[0], p[1], "mao")
 			fazer()
-	# pesca com energia restante (sempre acerta a janela: tecto do que um jogador atento faz)
-	if pesca:
+	# carreira nova: a vara vem do Teo (a partir do dia 2); a ida ao povoado custa ~2 h de jogo
+	if pesca and not s.pesca_liberada() and s.day >= 2:
+		gasto += 120.0
+		s.conversar_com("teo")
+	# pesca com energia restante (acerta a janela com a probabilidade `acerto`; 1,0 = teto de quem joga atento)
+	if pesca and s.pesca_liberada():
 		ir(agua[0], agua[1], "mao")
 		var n: int = 0
 		while gasto + 65.0 < ORCAMENTO and s.contexto().ok and s.contexto().tipo == "pescar":
 			if not fazer():
 				break
 			gasto += 57.0
-			s.pescar_resolver(true)
+			s.pescar_resolver(acerto >= 1.0 or _rng.randf() < acerto)
 			n += 1
 	# vende tudo (menos 1 ovo para chocar nao e preciso aqui)
 	ir(caixa[0], caixa[1], "mao")
