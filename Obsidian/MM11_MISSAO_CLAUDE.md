@@ -1,0 +1,18 @@
+# MM11 | Presença física, paisagem e expansão jogável
+
+Base: branch claude/novo-rpg-base-limpa. Conferir HEAD atual antes de trabalhar, ler AGENTS/CLAUDE, stardew-game-director, stardew-visual, GDD, checkpoint e auditoria MM10. O Yan autorizou paleta experimental de objetos/vegetação e lote E (22 créditos), conforme ledger. Não aprovou automaticamente G8, Teo D, paleta de arquitetura definitiva ou novos ativos.
+
+## Entrega exigida
+1. Integrar composteira no cenário junto ao galinheiro com estados vazio/em decomposição/pronto e interação local real. Derivar apresentação do estado persistente existente; preservar migração e economia.
+2. Integrar reservatório e irrigadores no cenário, cobertura legível, sem água infinita, ocupação e colisão coerentes. Resolver deslocamento/configuração sem teleporte ou sobreposição com planta. Não inventar esquema que quebra saves.
+3. Lagoa: juncos, plantas aquáticas e bordas orgânicas; pesquisar espécies compatíveis com a ambientação já escolhida. Usar vegetação como composição natural, não manchas repetidas. Aproveitar apenas as categorias autorizadas (D vegetação/terreno 7 restantes, E vegetacao 4).
+4. Corrigir cinco ícones pendentes: caldo_peixe, adubo, semente_nabo, molho_peixe e truta. Uma amostra legível em slot 32/área 28, sem redimensionamento fracionário ou flexibilizar régua para passar arte ruim.
+5. Galinhas: bicar, andar/descansar e carinho conforme necessidade visual e teto 6. Antes de gastar, desenvolver e testar fluxo animal próprio com anatomia, dimensões, âncora de pé e frames coerentes. API de animação atual mede protagonista e categoria humana; NÃO alterar só o nome da categoria para contornar. Confirmar endpoint, campos, base permitida e custo observado; se bloqueado, registrar e executar outras famílias. Não gerar um novo character_id fora do escopo/teto.
+6. Povoado: implementar topologia e ligação navegável real a partir da fazenda, atividade útil e pelo menos um marco/interior/NPC quando houver ativos autorizados. Reutilizar ativos originais já existentes coerentes; não pagar construções ou personagens novos fora de autorização. Não chamar área vazia ou arte de protótipo de entrega definitiva. Resolver mapa, portais, continuidade de estado/colisão, câmera e save antes de promover.
+7. G8: abertura das aves e telhado ainda abaixo da casa; revisar diagnóstico e usar até 5 restantes de arquitetura D se justificável. Teo D segue candidato. Não promover nem expandir automaticamente.
+
+## Controle financeiro
+E = composteira 3 + irrigacao 3 + vegetacao 4 + interface 5 + animais 6 + correcao 1 = 22. A última categoria cobre apenas uma correção das famílias já listadas, não escopo novo. D remanescente não autoriza outras famílias. Conferir saldo e ledger antes de cada chamada, PL_GO=1 só após dry-run e pré-validação; apenas custos conhecidos, sem bitforge/pro-flash ou calibração desconhecida no E. Uma amostra por família, comparar e testar na cena antes de multiplicar; parar se inferior. Reserva 300. Não confundir autorização de orçamento com obrigação de gastar.
+
+## Evidência
+Capturas antes/depois no mesmo zoom e posição, comparação em escala com a casa/protagonista e referência local, CI incluindo renderer real (headless sem vídeo não prova draw calls), APK, validação do save v9 ou migração segura, testes de acesso e toque. GDD/Obsidian, ficha de arte, ledger, manifesto, registro de aprendizado e checkpoint atualizados. Aceite de Yan continua obrigatório. MM10-A contém correções da descrição de itens/cotação da feira, já passou testes e aguarda APK; integrar sem perder este registro de autorização, apenas após CI verde. Fazer a maior fatia coerente possível e reportar bloqueios honestamente.
