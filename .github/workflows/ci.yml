@@ -196,6 +196,11 @@ jobs:
         run: |
           xvfb-run -a "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/estacao_tests.gd 2>&1 | tee estacao.log
           grep -qx ESTACAO_TESTES_OK estacao.log
+      - name: Oclusao por base fisica (renderer real, controle negativo)
+        run: |
+          xvfb-run -a "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/oclusao_tests.gd 2>&1 | tee oclusao.log
+          grep -qx OCLUSAO_OK oclusao.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' oclusao.log; then exit 1; fi
       - name: Desempenho (linha de base Linux/xvfb) e vazamento de nos ao abrir/fechar telas
         run: |
           xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/perf_tests.gd 2>&1 | tee perf.log

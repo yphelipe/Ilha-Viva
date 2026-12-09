@@ -104,6 +104,9 @@ func iniciar(s: Object) -> void:
 	terreno.draw.connect(_desenha_terreno)
 	add_child(terreno)
 	mundo = Node2D.new()
+	# Somente o plano mundo ordena por Y. Grupos de corpo+sombra ficam atomicos:
+	# se habilitar Y-sort nos grupos, o Godot ordena o topo dos sprites deslocados
+	# (e nao a base/pe) no mesmo espaco, causando oclusao incorreta.
 	mundo.y_sort_enabled = true
 	add_child(mundo)
 	_cercas()
@@ -124,7 +127,7 @@ func iniciar(s: Object) -> void:
 			sp.position = Vector2(float(int(o.x) * T) + T * 0.5 - w * 0.5, base_y - h)
 		else:
 			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h)
-		sp.y_sort_enabled = true
+		sp.y_sort_enabled = false
 		_variar(sp, o, w)
 		if o.has("flip"):
 			sp.flip_h = bool(o.flip)
@@ -137,7 +140,7 @@ func iniciar(s: Object) -> void:
 		sp.set_meta("tipo", String(o.tipo))
 		var no: Node2D = Node2D.new()
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
-		no.y_sort_enabled = true
+		no.y_sort_enabled = false
 		sp.position -= no.position
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
@@ -161,12 +164,13 @@ func iniciar(s: Object) -> void:
 			_flores_ids.append(String(o.id))
 	jogador = Sprite2D.new()
 	jogador.centered = false
+	jogador.y_sort_enabled = false
 	var sj: Node2D = Sombra.new(7.0, 2.5, 0.22)
 	jogador.add_child(sj)
 	mundo.add_child(jogador)
 	for id in Moradores.DADOS.keys():
 		var nm: Node2D = Node2D.new()
-		nm.y_sort_enabled = true
+		nm.y_sort_enabled = false
 		nm.visible = false
 		nm.add_child(Sombra.new(7.0, 2.5, 0.22))
 		var sm: Sprite2D = Sprite2D.new()
@@ -471,7 +475,7 @@ func _sincroniza_cultivos() -> void:
 		var no: Node2D = cultivos_nodes.get(c)
 		if no == null:
 			no = Node2D.new()
-			no.y_sort_enabled = true
+			no.y_sort_enabled = false
 			var sp: Sprite2D = Sprite2D.new()
 			sp.centered = false
 			no.add_child(sp)
@@ -677,7 +681,7 @@ func _cercas() -> void:
 			var px: int = x0
 			while px < x1:
 				var no: Node2D = Node2D.new()
-				no.y_sort_enabled = true
+				no.y_sort_enabled = false
 				no.position = Vector2(px, (y + 1) * T)
 				var sp: Sprite2D = Sprite2D.new()
 				sp.texture = tx
@@ -756,7 +760,7 @@ func _inicia_galinhas() -> void:
 		return
 	for i in range(Defs.VAGAS_GALINHEIRO_MAX):
 		var no: Node2D = Node2D.new()
-		no.y_sort_enabled = true
+		no.y_sort_enabled = false
 		no.visible = false
 		var sp: Sprite2D = Sprite2D.new()
 		sp.texture = tx
@@ -836,7 +840,7 @@ func _atualiza_atendente() -> void:
 	var aid: String = String(at.id)
 	if not _atendentes.has(aid):
 		var no: Node2D = Node2D.new()
-		no.y_sort_enabled = true
+		no.y_sort_enabled = false
 		no.add_child(Sombra.new(7.0, 2.5, 0.22))
 		var sp: Sprite2D = Sprite2D.new()
 		sp.centered = false

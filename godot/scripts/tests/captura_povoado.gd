@@ -5,6 +5,8 @@ extends SceneTree
 var saida: String = "/tmp/povo"
 var lista: String = "praca:57:20:baixo,mercearia:50:23:cima,casa_teo:58:15:cima,estrada:36:20:dir"
 var hora: float = 600.0
+var falhas: int = 0
+var permitir_invalida: bool = false
 var main: Node
 
 func foto(nome: String) -> void:
@@ -25,6 +27,8 @@ func rodar() -> void:
 			lista = a.substr(8)
 		if a.begins_with("--hora="):
 			hora = float(a.substr(7))
+		if a == "--permitir-posicao-invalida":
+			permitir_invalida = true
 	DirAccess.make_dir_recursive_absolute(saida)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://captura_povoado.json"))   # sempre partir de jogo novo
 	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
@@ -51,7 +55,15 @@ func rodar() -> void:
 			main.sim.loc = String(p[4])
 		else:
 			main.sim.loc = "fazenda"
-		main.sim.pos = preload("res://scripts/sim/farm_sim.gd")._centro(Vector2i(int(p[1]), int(p[2])))
+		var cel := Vector2i(int(p[1]), int(p[2]))
+		if main.sim.bloqueada(cel):
+			print("CAPTURA_POSICAO_INVALIDA ", p[0], " ", cel, " loc=", main.sim.loc)
+			if not permitir_invalida:
+				falhas += 1
+				continue
+			# Captura de depuracao invalida nunca se confunde com evidencia de gameplay.
+			p[0] = "DEBUG_INVALIDA_" + p[0]
+		main.sim.pos = preload("res://scripts/sim/farm_sim.gd")._centro(cel)
 		main.sim.facing = String(p[3])
 		await foto(String(p[0]))
-	quit()
+	quit(1 if falhas > 0 else 0)
