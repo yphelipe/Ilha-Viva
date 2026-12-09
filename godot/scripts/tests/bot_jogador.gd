@@ -100,7 +100,7 @@ func dia() -> void:
 	# investimentos (o que um jogador razoavel faria): melhorias de ferramenta, galinhas, ampliacao do galinheiro
 	for item in s.catalogo():
 		var id: String = String(item.id)
-		if id.begins_with("semente_") or id == "racao" or (id == "mel_irrigacao" and not cultiva):
+		if id.begins_with("semente_") or id == "racao" or id == "madeira" or id == "pedra" or (id == "mel_irrigacao" and not cultiva):    # H1: materiais de obra nao sao compra cega do bot
 			continue
 		if s.gold >= int(item.preco) + reserva:
 			var r: Dictionary = s.comprar(id)

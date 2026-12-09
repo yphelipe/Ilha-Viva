@@ -90,3 +90,9 @@ Reprovadas por **escala** (arte boa, tamanho errado, motivo no manifesto e no le
 
 ### Pendências cumulativas (H1)
 Arte de canteiro/andaime; identidade visual dos lotes; mais projetos de lote (estufa, depósito, galinheiro 2); lagoa com estoque finito; pequeno animal controlado; cutscene dirigida por dados (Teo); Lúcia andando; simulações econômicas 7/28/112/336 dias com beneficiamento; teste no S23; aprovação de Yan; auditoria de Jarbas.
+
+### H1-B | Economia (09/12/2026, simulação pura 336 dias, `inicio_sim.gd`, perfil clássico)
+- **Achado e correção:** o catálogo ganhou madeira/pedra e o bot comprava tudo cegamente (gasto_insumo 85.868 vs 44.496; agricultor terminava com 909 em vez de 14.182). Materiais de obra agora ficam fora da compra cega do bot (`bot_jogador.gd`); um jogador real só compra para obra.
+- **Resultado com a correção = baseline pré-H1, byte a byte:** agricultor ouro 7/28/112/224/336 = 552/1022/2779/3624/**14.182**; mista = 405/1325/4097/16526/**63.131**; mínimo de ouro 36 nos dois. A H1 é aditiva: não altera a economia existente.
+- Pescador (estratégia só pesca, sem correção do bot na época) terminou em 46.536 — a **dominância da pesca sobre a lavoura segue aberta** (mista 63.131 e pesca 46.536 vs agricultor 14.182). Estoque finito da lagoa continua pendente.
+- **Ganho do beneficiamento é limite analítico, não simulação:** 2 bancadas × (+85…+95 moedas por lote, 1 dia) ≤ 190/dia; com 24 canteiros em ciclo de 6 dias ≈ 4 colheitas/dia ≈ 1,3 lotes/dia ≈ +110/dia (≈ +50% sobre a receita de cultura do agricultor, ~223/dia) **apenas** para mandioca/milho/tomate. Custo de entrada ≈ 864 moedas (480 + 10 madeira a 72/4 + 6 pedra a 84/3). Retorno estimado em ~8 dias de uso. Teste guarda margem +25…+60% e ganho/dia ≤ 220. **Falta** simular o jogador que processa (bot com política de beneficiamento) — pendente.
