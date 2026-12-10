@@ -52,9 +52,10 @@ func rodar() -> void:
 	s.gold = 9999
 	check(not s.pedido_viavel("abobora", 2), "ciclo de oito dias não cabe no pedido")
 	check(not s.pedido_viavel("nabo", 4), "plantio tardio não atravessa inverno")
-	s.soil[Vector2i(7,12)] = {"lavrado":true, "cultura":"abobora", "idade":8}
-	s.soil[Vector2i(8,12)] = {"lavrado":true, "cultura":"abobora", "idade":8}
+	s.soil[Vector2i(7,12)] = {"lavrado":true, "molhado":false, "cultura":"abobora", "idade":8}
+	s.soil[Vector2i(8,12)] = {"lavrado":true, "molhado":false, "cultura":"abobora", "idade":8}
 	check(s.pedido_viavel("abobora", 2), "plantas já maduras viabilizam o pedido")
+	s.soil.clear()
 	s.day = 15
 	s.inv.mandioca = 3
 	check(not tem(P.ofertas(s, "lucia"), "farinha"), "obra ainda não construída")
