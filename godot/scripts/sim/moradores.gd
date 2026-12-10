@@ -45,9 +45,12 @@ const DADOS := {
 	},
 	"lucia": {
 		"nome": "Lúcia", "descricao": "Dona da mercearia: atende no balcão, anota tudo no caderno e sabe a vida de todo mundo.",
-		"entrada": [50, 18], "aniversario": [2, 5], "fixo": {"sala": "mercearia"},
+		"entrada": [50, 18], "aniversario": [2, 5], "fixo": {"sala": "mercearia", "sai_fora_do_horario": true},
 		"gosta": ["tomate", "omelete", "salada"], "adora": ["sopa_tomate"], "nao_gosta": ["bagre"],
-		"rotina": {"util": [{"de": 360, "cell": null}], "fim": [{"de": 360, "cell": null}], "abrigo": [{"de": 360, "cell": null}]},
+		# H1: no horario da loja (08h-20h) ela e do balcao (cell null = fora do mapa); ao fechar, sai pela porta e passeia pela praca; com chuva/neve fica dentro.
+		"rotina": {"util": [{"de": 360, "cell": null}, {"de": 1200, "cell": [58, 19]}, {"de": 1260, "cell": null}],
+			"fim": [{"de": 360, "cell": null}, {"de": 1200, "cell": [54, 19]}, {"de": 1320, "cell": null}],
+			"abrigo": [{"de": 360, "cell": null}]},
 		"falas": {
 			"desconhecido": ["Bem-vinda à mercearia! Olhe o catálogo à vontade.", "Você é a nova da fazenda? Teo comentou. Pouco, mas comentou.", "Aqui o pedido chega na manhã seguinte. Sem pressa, sem sumiço."],
 			"conhecido": ["Seus nabos estão chegando bem na feira, hein?", "Anotei suas compras no caderno. Pode confiar.", "A manhã é a melhor hora: o pão ainda está quente."],
@@ -160,8 +163,8 @@ func presente(id: String) -> bool:
 ## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
 func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}) -> void:
 	for id in DADOS.keys():
-		if DADOS[id].has("fixo"):
-			continue                    # atendente fixa de uma sala (MM12-1): nao anda pela fazenda
+		if DADOS[id].has("fixo") and not bool(DADOS[id].fixo.get("sai_fora_do_horario", false)):
+			continue                    # atendente fixa de uma sala (MM12-1): nao anda pela fazenda (H1: a Lucia sai ao fechar a loja)
 		var e: Dictionary = estado[id]
 		var tipo: String = tipo_de_dia(dia_semana_idx, clima)
 		if not feira_ev.is_empty() and not barraca_de(id, feira_ev).is_empty():

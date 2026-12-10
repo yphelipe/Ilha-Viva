@@ -154,6 +154,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/bento_tests.gd 2>&1 | tee bento.log
           grep -qx BENTO_OK bento.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' bento.log; then exit 1; fi
+      - name: "H1 - Lucia: balcao no horario da loja, passeio pela praca ao fechar, sem teletransporte"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/lucia_rotina_tests.gd 2>&1 | tee lucia_rotina.log
+          grep -qx LUCIA_ROTINA_OK lucia_rotina.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' lucia_rotina.log; then exit 1; fi
       - name: "MM12-ID - identidade do povoado: silhuetas, telhados, quintais, interiores, micro-historias, circulacao"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm12_id_tests.gd 2>&1 | tee mm12_id.log

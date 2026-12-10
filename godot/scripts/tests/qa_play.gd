@@ -296,6 +296,7 @@ func rodar(m: Node) -> void:
 			await get_tree().create_timer(0.5).timeout
 	await h1_obras(sim)
 	await h1_ferramentas(sim)
+	await h1_lucia(sim)
 	var salvou: bool = sim.salvar("user://qa_save.json")
 	ok(salvou, "salvou")
 	var s2: RefCounted = FarmSim.new()
@@ -661,6 +662,50 @@ func h1_ferramentas(sim: RefCounted) -> void:
 		ok(int(sim.inv.get(String(cs[2]), 0)) > q0 and sim.energy < e0 and not sim.recurso_disponivel(String(alvo.id)), "%s: rende %s, gasta energia e o alvo some do mapa" % [String(cs[0]), String(cs[2])])
 		await foto("h1_ferr_%s_depois" % String(cs[0]))
 	main._selecionar_ferramenta(Defs.TOOLS.find("mao"))
+
+func h1_lucia(sim: RefCounted) -> void:
+	print("--- H1 Lucia: ao fechar a loja sai pela porta e anda ate a praca (arte PixelLab propria)")
+	sim.clima_forcado = "sol"; sim.clima = "sol"
+	sim.loc = "fazenda"
+	main.world.mostrar_local("fazenda")
+	ok(await caminhar(Vector2i(60, 21), "fazenda"), "Lucia: jogadora chega a praca")
+	sim.vizinhos.estado["lucia"].presente = false
+	sim.vizinhos.estado["lucia"].caminho = []
+	sim.vizinhos.estado["lucia"].wp = -1
+	sim.minute = 1000.0
+	await get_tree().create_timer(0.3).timeout
+	ok(not sim.vizinhos.presente("lucia"), "Lucia: com a loja aberta (16:40) ela esta no balcao, nao na rua")
+	sim.minute = 1205.0
+	var t: float = 0.0
+	var andou: bool = false
+	var tex_ok: bool = false
+	var chegou: bool = false
+	var primeira: bool = true
+	while t < 40.0 and not chegou:
+		await get_tree().create_timer(0.25).timeout
+		t += 0.25
+		sim.minute = 1205.0
+		if sim.vizinhos.presente("lucia"):
+			var sp: Sprite2D = main.world._moradores["lucia"].sp
+			if sim.vizinhos.andando("lucia"):
+				andou = true
+				if sp.texture != null and String(sp.texture.resource_path).contains("characters/lucia/anim_walk"):
+					tex_ok = true
+				if primeira and t > 2.0:
+					primeira = false
+					await foto("h1_lucia_andando")
+			elif andou:
+				chegou = true
+	ok(andou, "Lucia: sai e anda pela rua apos o fechamento (%.1f s)" % t)
+	ok(tex_ok, "Lucia: usa os quadros PixelLab characters/lucia/anim_walk")
+	ok(chegou, "Lucia: chega ao destino na praca")
+	if chegou:
+		await foto("h1_lucia_na_praca")
+		ok(not sim.lay.bloqueada(sim.vizinhos.celula("lucia")), "Lucia: parou numa celula livre")
+	sim.vizinhos.estado["lucia"].presente = false
+	sim.vizinhos.estado["lucia"].caminho = []
+	sim.vizinhos.estado["lucia"].wp = -1
+	meio_dia()
 
 func h1_obras(sim: RefCounted) -> void:
 	print("--- H1 obras")

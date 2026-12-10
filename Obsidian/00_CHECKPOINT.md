@@ -14,6 +14,9 @@ Interiores de residências, lojas, oficinas e construções fechadas em áreas s
 - **Limites**: arte/animações candidatas sem revisão humana em movimento; ícones novos (15–26×28) convivem com antigos de 12–14 px; animações só no corpo `fazendeira_b`; teto objetos_ui H1 esgotado (15/15); reforma da casa e fachadas seguem bloqueadas pela trava de interiores/arte; sem teste em S23.
 - Saldo PixelLab ≈ 985,8 (reserva 300 intacta); H1 personagens ≈ 12,6/40.
 
+## MM17-H1-C6 (10/12/2026) — Lúcia andando e rotina pós-expediente (CANDIDATO, não aprovado)
+- Arte `state` + caminhada PixelLab (`characters/lucia`, 14,0 créditos, saldo 971,8, reserva 300), integração com quadros reais (south_01/05 descartados por 31 px); rotina: balcão 08–20h, depois porta → praça; `lucia_rotina_tests` 41/0 + QA em cena `QA_FIM falhas=0`; suíte 55 passos limpa. Fauna pequena segue bloqueada (pixen sem paleta). Detalhes em `Obsidian/MM17_RESULTADO_CLAUDE.md` §H1-C6.
+
 ## MM17-H1-C5 (10/12/2026) — cutscene dirigida por dados: núcleo (CANDIDATO)
 - `cena_dirigida.gd` + `data/cenas/chegada_teo.json` + `cenas_vistas` no save (opcional); `cena_dirigida_tests` na CI; suíte 52/52 verde. Integrada ao mundo (CenaView: atores andam, câmera, caixa de fala, Pular, gatilho após a carta da carreira nova; QA em cena 0 falhas com capturas em `evidencias/mm17/cena_dirigida/`). Pendente: retrato do Teo na caixa, mais cenas, teste no S23, aprovação de Yan.
 

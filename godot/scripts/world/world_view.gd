@@ -640,7 +640,7 @@ func aplicar_aparencia(roupa: int) -> void:
 	jogador.material = Aparencia.material(roupa)
 
 ## Moradores com arte PixelLab propria (personagem + caminhada); os demais usam o rig recolorido provisorio.
-const ARTE_PROPRIA: Array = ["teo", "bento"]
+const ARTE_PROPRIA: Array = ["teo", "bento", "lucia"]
 ## Lado em que a arte propria foi gerada: o lado oposto e o mesmo quadro espelhado (flip_h). Teo: leste; Bento: oeste (o leste gerado saiu virado para a esquerda).
 const LADO_BASE: Dictionary = {"teo": "east", "bento": "west"}
 var _pad_base: Dictionary = {}   # caminho -> linhas transparentes abaixo dos pes
