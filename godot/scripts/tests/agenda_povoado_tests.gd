@@ -2,6 +2,7 @@ extends SceneTree
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Quadro = preload("res://scripts/ui/quadro_povoado.gd")
+const Agenda = preload("res://scripts/sim/agenda_npc.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -94,6 +95,44 @@ func rodar() -> void:
 	legado.pedido.erase("morador")
 	var antigo=FarmSim.new()
 	check(antigo.de_dict(legado)=="" and antigo.dono_pedido(antigo.pedido)=="teo" and not antigo.pedido.has("morador"),"pedido legado preservado")
+	# Agenda por condições: calendário absoluto, clima e prioridade explícita.
+	var ags = FarmSim.new()
+	var regras: Dictionary = ags.vizinhos.agendas
+	check(regras.size()==2, "agendas especiais carregadas dos dados")
+	check(Agenda.selecionar(regras,"teo",40,"sol")=="teo_aniversario","aniversário no verão")
+	check(Agenda.selecionar(regras,"teo",152,"sol")=="teo_aniversario","aniversário recorrente no segundo ano")
+	check(Agenda.selecionar(regras,"teo",40,"chuva")=="","chuva usa rotina de abrigo")
+	check(Agenda.selecionar(regras,"teo",39,"sol")=="","véspera usa rotina normal")
+	check(Agenda.selecionar(regras,"teo",91,"sol")=="teo_domingo_inverno","domingo de inverno")
+	check(Agenda.selecionar(regras,"teo",90,"sol")=="","sábado não usa rota de domingo")
+	check(Agenda.selecionar(regras,"lucia",40,"sol")=="","não altera horário da loja")
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Agenda.ARQUIVO))
+	check(Agenda.validar(d,["teo","lucia","bento"]), "catálogo de agenda válido")
+	var invalido: Dictionary = d.duplicate(true)
+	invalido.variantes[0].rota[1].de = 359
+	check(not Agenda.validar(invalido,["teo","lucia","bento"]),"horário inválido recusado")
+	invalido = d.duplicate(true)
+	invalido.variantes[1].prioridade = invalido.variantes[0].prioridade
+	check(not Agenda.validar(invalido,["teo","lucia","bento"]),"empate de prioridade recusado")
+	invalido = d.duplicate(true)
+	invalido.variantes[0].climas = ["desconhecido"]
+	check(not Agenda.validar(invalido,["teo","lucia","bento"]),"clima desconhecido recusado")
+	for regra in regras.values():
+		for etapa in regra.rota:
+			if etapa.cell != null:
+				var destino := Vector2i(int(etapa.cell[0]), int(etapa.cell[1]))
+				check(not ags.lay.bloqueada(destino), "destino físico válido: " + String(regra.id))
+	ags.day = 40
+	ags.clima = "sol"
+	ags.minute = 600
+	ags.vizinhos.tick(0.1,600.0,"sol",4,[],{},ags.day)
+	check(ags.vizinhos.estado.teo.tipo_rotina=="especial:teo_aniversario","rotina selecionada no movimento real")
+	check(ags.vizinhos._entradas("teo","especial:teo_aniversario")[2].cell==[58,21],"rota real vem do catálogo")
+	var feira := {"praca":[58,21],"abre":600,"fecha":900,"barracas":[{"dono":"teo"}]}
+	ags.vizinhos.tick(0.1,600.0,"sol",4,[],feira,ags.day)
+	check(ags.vizinhos.estado.teo.tipo_rotina=="feira","feira tem precedência sobre agenda especial")
+	ags.vizinhos.tick(0.1,600.0,"chuva",4,[],{},ags.day)
+	check(ags.vizinhos.estado.teo.tipo_rotina=="abrigo","retorno a abrigo quando não há feira")
 	print("AGENDA_POVOADO checks=%d falhas=%d" % [checks,falhas])
 	print("AGENDA_POVOADO_OK" if falhas==0 else "AGENDA_POVOADO_FALHA")
 	quit(1 if falhas>0 else 0)
