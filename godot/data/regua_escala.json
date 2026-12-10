@@ -726,6 +726,39 @@
     48
    ],
    "exemplo": "arvores menores (acacia de copa plana, frangipani, pandano) ~1,7-2x PROT; MM17. Candidatas, nao aprovadas."
+  },
+  "kit_modulo_32": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "peça modular de interior (piso/parede/porta) = 2x2 tiles de 16 px; CANDIDATA, sem aprovação do Yan"
+  },
+  "kit_soleira": {
+   "h": [
+    16,
+    16
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "soleira/rodapé modular 32x16; CANDIDATA"
+  },
+  "interior_movel": {
+   "h": [
+    12,
+    72
+   ],
+   "w": [
+    14,
+    130
+   ],
+   "exemplo": "móvel de interior (vaso 14x12 ... bancada 128x70); CANDIDATO, sem aprovação do Yan"
   }
  },
  "ativos": {
@@ -871,7 +904,87 @@
   "sprites/buganvilia_f1": "arbusto_florido",
   "sprites/aloe_f1": "arbusto_florido",
   "sprites/pervinca_f1": "arbusto_florido",
-  "sprites/samambaia_f1": "capim_alto"
+  "sprites/samambaia_f1": "capim_alto",
+  "sprites/kit_loja_pisoA": "kit_modulo_32",
+  "sprites/kit_loja_pisoB": "kit_modulo_32",
+  "sprites/kit_loja_rosto": "kit_modulo_32",
+  "sprites/kit_loja_porta": "kit_modulo_32",
+  "sprites/kit_loja_soleira": "kit_soleira",
+  "sprites/mov_loja_balcao": "interior_movel",
+  "sprites/mov_loja_estantes": "interior_movel",
+  "sprites/mov_loja_escritorio": "interior_movel",
+  "sprites/mov_loja_gondola": "interior_movel",
+  "sprites/mov_loja_caixas": "interior_movel",
+  "sprites/mov_loja_sacos": "interior_movel",
+  "sprites/mov_loja_vitrine": "interior_movel",
+  "sprites/mov_loja_tapete": "interior_movel",
+  "sprites/kit_casa_pisoA": "kit_modulo_32",
+  "sprites/kit_casa_pisoB": "kit_modulo_32",
+  "sprites/kit_casa_rosto": "kit_modulo_32",
+  "sprites/kit_casa_porta": "kit_modulo_32",
+  "sprites/kit_casa_soleira": "kit_soleira",
+  "sprites/kit_naval_pisoA": "kit_modulo_32",
+  "sprites/kit_naval_pisoB": "kit_modulo_32",
+  "sprites/kit_naval_rosto": "kit_modulo_32",
+  "sprites/kit_naval_porta": "kit_modulo_32",
+  "sprites/kit_naval_soleira": "kit_soleira",
+  "sprites/kit_oficina_pisoA": "kit_modulo_32",
+  "sprites/kit_oficina_pisoB": "kit_modulo_32",
+  "sprites/kit_oficina_rosto": "kit_modulo_32",
+  "sprites/kit_oficina_porta": "kit_modulo_32",
+  "sprites/kit_oficina_soleira": "kit_soleira",
+  "sprites/kit_vidro_pisoA": "kit_modulo_32",
+  "sprites/kit_vidro_pisoB": "kit_modulo_32",
+  "sprites/kit_vidro_rosto": "kit_modulo_32",
+  "sprites/kit_vidro_porta": "kit_modulo_32",
+  "sprites/kit_vidro_soleira": "kit_soleira",
+  "sprites/kit_celeiro_pisoA": "kit_modulo_32",
+  "sprites/kit_celeiro_pisoB": "kit_modulo_32",
+  "sprites/kit_celeiro_rosto": "kit_modulo_32",
+  "sprites/kit_celeiro_porta": "kit_modulo_32",
+  "sprites/kit_celeiro_soleira": "kit_soleira",
+  "sprites/kit_benef_pisoA": "kit_modulo_32",
+  "sprites/kit_benef_pisoB": "kit_modulo_32",
+  "sprites/kit_benef_rosto": "kit_modulo_32",
+  "sprites/kit_benef_porta": "kit_modulo_32",
+  "sprites/kit_benef_soleira": "kit_soleira",
+  "sprites/mov_casa_cama": "interior_movel",
+  "sprites/mov_casa_mesa": "interior_movel",
+  "sprites/mov_casa_comoda": "interior_movel",
+  "sprites/mov_casa_fogao": "interior_movel",
+  "sprites/mov_casa_armario": "interior_movel",
+  "sprites/mov_casa_janela": "interior_movel",
+  "sprites/mov_casa_tapete": "interior_movel",
+  "sprites/mov_casa_planta": "interior_movel",
+  "sprites/mov_naval_balcao_peixe": "interior_movel",
+  "sprites/mov_naval_mesa_peixe": "interior_movel",
+  "sprites/mov_naval_fogao": "interior_movel",
+  "sprites/mov_naval_mesa": "interior_movel",
+  "sprites/mov_naval_cama": "interior_movel",
+  "sprites/mov_naval_barril": "interior_movel",
+  "sprites/mov_naval_rede": "interior_movel",
+  "sprites/mov_oficina_balcao": "interior_movel",
+  "sprites/mov_oficina_prateleira": "interior_movel",
+  "sprites/mov_oficina_bancada": "interior_movel",
+  "sprites/mov_oficina_painel_serra": "interior_movel",
+  "sprites/mov_oficina_painel_ferramentas": "interior_movel",
+  "sprites/mov_oficina_mesa_trabalho": "interior_movel",
+  "sprites/mov_oficina_escrivaninha": "interior_movel",
+  "sprites/mov_oficina_janela": "interior_movel",
+  "sprites/mov_benef_mesa_preparo": "interior_movel",
+  "sprites/mov_benef_prensa": "interior_movel",
+  "sprites/mov_benef_bancada_balanca": "interior_movel",
+  "sprites/mov_benef_caixas_balcao": "interior_movel",
+  "sprites/mov_benef_banco": "interior_movel",
+  "sprites/mov_benef_janela": "interior_movel",
+  "sprites/mov_benef_barril": "interior_movel",
+  "sprites/mov_rural_vaso": "interior_movel",
+  "sprites/mov_rural_bancada_vasos": "interior_movel",
+  "sprites/mov_rural_fardo": "interior_movel",
+  "sprites/mov_rural_cavalete": "interior_movel",
+  "sprites/mov_rural_silo": "interior_movel",
+  "sprites/mov_rural_balde": "interior_movel",
+  "sprites/mov_rural_cocho": "interior_movel"
  },
  "regras": {
   "crescimento_monotonico": [
