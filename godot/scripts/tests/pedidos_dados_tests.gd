@@ -3,6 +3,7 @@ extends SceneTree
 const F = preload("res://scripts/sim/farm_sim.gd")
 const P = preload("res://scripts/sim/pedidos_catalogo.gd")
 const C = preload("res://scripts/sim/condicoes_mundo.gd")
+const O = preload("res://scripts/sim/obras_prop.gd")
 const D = preload("res://scripts/sim/defs.gd")
 const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 var checks: int = 0
@@ -61,6 +62,34 @@ func rodar() -> void:
 	check(not tem(P.ofertas(s, "lucia"), "farinha"), "obra ainda não construída")
 	s.obras["reforma_cabana"] = {"estado":"pronta","lote":"","pedido":3,"pronta":6}
 	check(tem(P.ofertas(s, "lucia"), "farinha"), "produto de oficina aparece após desbloqueio")
+	# Máquina: capacidade é temporal, não apenas os slots vazios neste instante.
+	var cat: Dictionary = O.dados().beneficio.duplicate(true)
+	check(O.ben_validar_catalogo(cat) == "", "catálogo de produção válido")
+	var cat_ruim: Dictionary = cat.duplicate(true)
+	cat_ruim.receitas.farinha.dias = 0
+	check(O.ben_validar_catalogo(cat_ruim) != "", "produção instantânea inválida")
+	cat_ruim = cat.duplicate(true)
+	cat_ruim.receitas.farinha.ing = {"fuba": 1}
+	cat_ruim.receitas.fuba.ing = {"farinha": 1}
+	check(O.ben_validar_catalogo(cat_ruim) != "", "dependência cíclica recusada")
+	cat_ruim = cat.duplicate(true)
+	cat_ruim.receitas.farinha.ing = {"mandioca": -1}
+	check(O.ben_validar_catalogo(cat_ruim) != "", "ingrediente negativo recusado")
+	check(O.ben_validar([{"r": "farinha", "pronto": 15.5}]) != "", "save não trunca prazo fracionário")
+	s.inv.mandioca = 9
+	check(s.pedido_viavel("farinha", 6, 2), "três lotes em dois dias com dois slots")
+	check(not s.pedido_viavel("farinha", 6, 1), "três lotes não cabem em um dia")
+	s.beneficio = [{"r":"fuba","pronto":s.day}, {"r":"achard","pronto":s.day+1}]
+	var fila_antes: Array = s.beneficio.duplicate(true)
+	check(s.pedido_viavel("farinha", 4, 2), "slots liberados por coleta entram no planejamento")
+	check(not s.pedido_viavel("farinha", 4, 1), "slot ocupado além do início impede promessa")
+	check(s.beneficio == fila_antes and int(s.inv.mandioca) == 9, "planejamento não coleta nem consome")
+	s.beneficio = [{"r":"farinha","pronto":s.day}]
+	check(s.pedido_viavel("farinha", 2, 0), "produto pronto pode ser entregue hoje")
+	s.beneficio = [{"r":"farinha","pronto":s.day+1}]
+	check(not s.pedido_viavel("farinha", 2, 0), "produto futuro não pode ser entregue hoje")
+	s.beneficio.clear()
+	s.inv.mandioca = 3
 	var antes: Dictionary = s.para_dict().duplicate(true)
 	P.ofertas(s, "lucia")
 	check(s.para_dict() == antes, "consulta de ofertas não altera estado")
