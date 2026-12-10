@@ -62,7 +62,11 @@ func rodar() -> void:
 	check("intro" in main.sim.prog.historia_vista and main.sim.prog.historia_vista.count("intro") == 1, "ao fechar a carta o marco e gravado uma unica vez")
 	var concluido: RefCounted = main.sim.get_script().new()
 	check(concluido.carregar("user://perf_save.json") == "" and "intro" in concluido.prog.historia_vista, "o save apos fechar guarda a introducao como vista")
-	check(main._sessao_pronta and not main.pausado, "apos a criacao o jogo esta em andamento")
+	await process_frame
+	check(main.cena != null and main.pausado, "H1-C5: depois da carta entra a cena animada da chegada (jogo congelado)")
+	main.cena.pular()
+	await process_frame
+	check(main._sessao_pronta and not main.pausado and main.cena == null, "apos a criacao o jogo esta em andamento")
 	var boot_ms: float = float(Time.get_ticks_msec() - t_boot)
 	main.sim.clima_forcado = "sol"
 	for i in range(30):
