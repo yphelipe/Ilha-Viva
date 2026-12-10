@@ -731,7 +731,7 @@ func h1_cena_social(sim: RefCounted) -> void:
 	await quadros(3)
 	ok(sim.pos == p0 and (sim.vizinhos.estado["lucia"].pos as Vector2) == l0, "ninguem teleportou ao iniciar (jogadora %s, Lucia %s)" % [str(sim.pos), str(sim.vizinhos.estado["lucia"].pos)])
 	var falas: int = 0
-	var sem_retrato: bool = true
+	var com_retrato: int = 0
 	for i in range(3000):
 		await get_tree().process_frame
 		if main.cena == null:
@@ -739,7 +739,7 @@ func h1_cena_social(sim: RefCounted) -> void:
 		if main.cena._aguarda_fala:
 			falas += 1
 			if main.cena.retrato.visible:
-				sem_retrato = false
+				com_retrato += 1
 			if falas == 1:
 				await foto("h1_lucia_cena_fala")
 			while main.cena != null and main.cena._tempo_fala < 0.3:
@@ -747,7 +747,7 @@ func h1_cena_social(sim: RefCounted) -> void:
 			main.cena.confirmar()
 			await get_tree().process_frame
 	ok(falas == 4 and main.cena == null and not main.pausado, "4 falas confirmadas e o jogo voltou (%d)" % falas)
-	ok(sem_retrato, "Lucia e a jogadora falam sem retrato (lacuna registrada, sem placeholder)")
+	ok(com_retrato >= 1 and com_retrato < falas, "H1: so a Lucia fala com o retrato PixelLab (H1_retrato_lucia_b); a jogadora segue sem retrato, sem placeholder (%d de %d falas)" % [com_retrato, falas])
 	ok(sim.pos == p0, "a jogadora termina onde comecou")
 	ok(sim.cena_vista("lucia_praca") and int(sim.vizinhos.amizades["lucia"].pontos) - antes == 15, "cena marcada e amizade +15 (%d -> %d)" % [antes, int(sim.vizinhos.amizades["lucia"].pontos)])
 	ok(sim.cena_social_pronta() == "", "nao dispara de novo")
