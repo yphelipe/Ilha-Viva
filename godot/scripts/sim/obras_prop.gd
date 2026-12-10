@@ -12,7 +12,12 @@ static var _cache: Dictionary = {}
 static func dados() -> Dictionary:
 	if _cache.is_empty():
 		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMINHO))
-		_cache = d if d is Dictionary else {}
+		if d is Dictionary:
+			var erro: String = ben_validar_catalogo(d.get("beneficio"))
+			if erro == "":
+				_cache = d
+			else:
+				push_error("Beneficiamento: " + erro)
 	return _cache
 
 static func ids() -> Array:
@@ -192,6 +197,90 @@ static func normalizar(o: Dictionary) -> Dictionary:
 	return out
 
 # ---------------------------------------------------------------- Casa de Beneficiamento (maquina generica: entrada, tempo, saida, capacidade)
+## Contrato de produção: catálogo verificável, sem código arbitrário, com dependências acíclicas.
+static func ben_inteiro(v: Variant, minimo: int, maximo: int) -> bool:
+	return (v is int or v is float) and is_finite(float(v)) and float(v) == floorf(float(v)) and float(v) >= minimo and float(v) <= maximo
+
+static func _ben_ciclo(rs: Dictionary, id: String, visitando: Dictionary, vistos: Dictionary) -> bool:
+	if visitando.has(id):
+		return true
+	if vistos.has(id):
+		return false
+	visitando[id] = true
+	for k in rs[id].ing:
+		if rs.has(k) and _ben_ciclo(rs, String(k), visitando, vistos):
+			return true
+	visitando.erase(id)
+	vistos[id] = true
+	return false
+
+static func ben_validar_catalogo(d: Variant) -> String:
+	if not d is Dictionary or not ben_inteiro(d.get("capacidade"), 1, 32) or not d.get("receitas") is Dictionary or d.receitas.is_empty():
+		return "catálogo de produção inválido"
+	var rs: Dictionary = d.receitas
+	for id in rs:
+		if not id is String or not Defs.ITENS.has(id) or String(Defs.ITENS[id].tipo) != "processado":
+			return "saída desconhecida: " + str(id)
+		var r: Variant = rs[id]
+		if not r is Dictionary or not r.get("rotulo") is String or String(r.rotulo).strip_edges().is_empty():
+			return "receita inválida: " + String(id)
+		if not ben_inteiro(r.get("qtd"), 1, 100) or not ben_inteiro(r.get("dias"), 1, 28) or not r.get("ing") is Dictionary or r.ing.is_empty():
+			return "quantidade, duração ou ingredientes inválidos: " + String(id)
+		for k in r.ing:
+			if not k is String or not Defs.ITENS.has(k) or not ben_inteiro(r.ing[k], 1, 100):
+				return "ingrediente inválido: " + str(k)
+			if String(Defs.ITENS[k].tipo) == "processado" and not rs.has(k):
+				return "dependência sem receita: " + String(k)
+	var vistos: Dictionary = {}
+	for id in rs:
+		if _ben_ciclo(rs, String(id), {}, vistos):
+			return "ciclo de produção: " + String(id)
+	return ""
+
+## Planejamento puro de lotes para pedidos. Um slot ocupado pode ser liberado
+## no dia em que fica pronto. Produtos acabados na fila contam antes de
+## iniciar novos lotes. Aloca novos lotes o mais tarde possível para maximizar
+## o prazo de obtenção de ingredientes; não promete que o jogador os coletará.
+static func ben_planejar(fila: Array, rid: String, falta: int, dia: int, prazo: int) -> Dictionary:
+	var nao := {"viavel": false}
+	var r: Dictionary = receitas().get(rid, {})
+	if r.is_empty() or falta < 0 or prazo < 0 or prazo > 100000 or dia < 1 or ben_validar(fila) != "":
+		return nao
+	var limite: int = dia + prazo
+	var dias: int = int(r.dias)
+	var qtd: int = int(r.qtd)
+	var disponivel: Array[int] = []
+	for e in fila:
+		var pronto: int = int(e.pronto)
+		disponivel.append(maxi(dia, pronto))
+		if String(e.r) == rid and pronto <= limite:
+			falta -= qtd
+	if falta <= 0:
+		return {"viavel": true, "lotes": 0, "ingredientes": {}, "prazo_ingredientes": prazo}
+	while disponivel.size() < capacidade_beneficio():
+		disponivel.append(dia)
+	var lotes: int = ceili(float(falta) / float(qtd))
+	# Evita laços desnecessários quando nem a capacidade teórica é suficiente.
+	if lotes > capacidade_beneficio() * (prazo / dias):
+		return nao
+	var ultimos: Array[int] = []
+	for _i in disponivel:
+		ultimos.append(limite - dias)
+	var primeiro: int = limite
+	for _lote in range(lotes):
+		var melhor: int = -1
+		for i in range(disponivel.size()):
+			if ultimos[i] >= disponivel[i] and (melhor == -1 or ultimos[i] > ultimos[melhor]):
+				melhor = i
+		if melhor == -1:
+			return nao
+		primeiro = mini(primeiro, ultimos[melhor])
+		ultimos[melhor] -= dias
+	var ing: Dictionary = {}
+	for k in r.ing:
+		ing[k] = int(r.ing[k]) * lotes
+	return {"viavel": true, "lotes": lotes, "ingredientes": ing, "prazo_ingredientes": primeiro - dia}
+
 static func receitas() -> Dictionary:
 	return dados().get("beneficio", {}).get("receitas", {})
 
@@ -233,6 +322,8 @@ static func ben_prontos(s: Object) -> int:
 	return n
 
 static func ben_recolher(s: Object) -> Dictionary:
+	if not pronta(s.obras, "reforma_cabana"):
+		return {"ok": false, "motivo": "casa_fechada"}
 	var g: Dictionary = s.lay.gatilho(s.alvo())
 	if s.loc != "fazenda" or String(g.get("tipo", "")) != "beneficio":
 		return {"ok": false, "motivo": "longe_da_maquina"}
@@ -259,9 +350,9 @@ static func ben_validar(b: Variant) -> String:
 	if b.size() > capacidade_beneficio():
 		return "beneficio acima da capacidade"
 	for e in b:
-		if not e is Dictionary or not e.has("r") or not e.has("pronto") or not receitas().has(String(e.r)):
+		if not e is Dictionary or not e.get("r") is String or not receitas().has(e.r):
 			return "beneficio: entrada invalida"
-		if not (e.pronto is int or e.pronto is float) or int(e.pronto) < 1 or int(e.pronto) > 100000:
+		if not ben_inteiro(e.get("pronto"), 1, 100000):
 			return "beneficio: prazo invalido"
 	return ""
 
