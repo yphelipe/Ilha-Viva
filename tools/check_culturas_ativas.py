@@ -1,8 +1,9 @@
 """Auditoria estrita das artes referenciadas pelas culturas ativas.
 Não altera o jogo, não gera arte e não confunde presença no MANIFEST com qualidade.
-Uso: python tools/check_culturas_ativas.py [--relatorio|--test]
+Uso: python tools/check_culturas_ativas.py [--relatorio|--test|--baseline-temporaria]
 Sem flags: retorna 1 ao encontrar qualquer arte ausente/rejeitada/placeholder.
 --relatorio: imprime a mesma dívida, sem bloquear uma execução de diagnóstico.
+--baseline-temporaria: aceita apenas dívida já registrada por chave/hash, sem novos defeitos.
 """
 import argparse
 import json
@@ -52,6 +53,25 @@ def auditar(culturas, assets):
     return erros, pendencias, total
 
 
+def comparar_baseline(erros, assets, baseline, culturas):
+    """Nao deixa crescer a divida e detecta simples troca de status dos mesmos bytes."""
+    novos, existentes = [], []
+    ativos = {f"sprites/cultura_{cid}_{i}" for cid, crop in culturas.items()
+              for i in crop.get("arte", []) if type(i) is int}
+    for erro in erros:
+        k = erro.split(":", 1)[0]
+        a = assets.get(k, {})
+        if k in baseline and a.get("sha256") == baseline[k] and a.get("status") == "rejeitado":
+            existentes.append(erro)
+        else:
+            novos.append(erro)
+    for k in ativos & baseline.keys():
+        a = assets.get(k, {})
+        if a.get("sha256") == baseline[k] and a.get("status") != "rejeitado":
+            novos.append(f"{k}: bytes rejeitados reclassificados sem substituicao; revisar a serie")
+    return novos, existentes
+
+
 def selftest():
     crops = carregar_culturas('const CROPS := {\n "nabo": {"arte": [0,2,2,3]}, # comentario\n}\n')
     asset = {"status": "candidato", "file": "a.png", "sha256": "a", "ledger_id": "id"}
@@ -62,6 +82,13 @@ def selftest():
     del man["sprites/cultura_nabo_0"]
     ausente = auditar(crops, man)
     invalido = auditar({"nabo": {"arte": [0,1]}}, man)
+    baseline = {"sprites/cultura_nabo_2": "a"}
+    novos, existentes = comparar_baseline(ausente[0], man, baseline, crops)
+    assert len(novos) == 1 and len(existentes) == 1
+    man["sprites/cultura_nabo_2"]["sha256"] = "b"
+    assert len(comparar_baseline(ausente[0], man, baseline, crops)[0]) == 2
+    man["sprites/cultura_nabo_2"].update(sha256="a", status="candidato")
+    assert any("reclassificados" in e for e in comparar_baseline(auditar(crops, man)[0], man, baseline, crops)[0])
     return (not ok[0] and ok[2] == 3 and len(ok[1]) == 3 and len(ruim[0]) == 1
             and "rejeitado" in ruim[0][0] and len(ausente[0]) == 2 and bool(invalido[0]))
 
@@ -70,6 +97,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--test", action="store_true")
     p.add_argument("--relatorio", action="store_true")
+    p.add_argument("--baseline-temporaria", action="store_true")
     args = p.parse_args()
     if args.test:
         ok = selftest()
@@ -83,6 +111,15 @@ def main():
         print("DEFEITO", e)
     for e in pendencias:
         print("PENDENCIA", e)
+    if args.baseline_temporaria:
+        base = json.loads((ROOT / "godot/data/divida_arte_culturas.json").read_text(encoding="utf-8"))
+        if base.get("schema") != 1 or not isinstance(base.get("ativos"), dict):
+            raise ValueError("baseline de divida invalida")
+        novos, existentes = comparar_baseline(erros, a, base["ativos"], d)
+        for e in novos:
+            print("REGRESSAO", e)
+        print(f"DIVIDA_TEMPORARIA {len(existentes)} existentes; {len(novos)} novas regressões")
+        return 1 if novos else 0
     return 0 if args.relatorio or not erros else 1
 
 

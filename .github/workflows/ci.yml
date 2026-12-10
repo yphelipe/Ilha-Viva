@@ -41,10 +41,10 @@ jobs:
       - name: "MM17 - auditoria de culturas ativas (divida conhecida e teste do gate)"
         run: |
           python tools/check_culturas_ativas.py --test
-          python tools/check_culturas_ativas.py --relatorio | tee culturas_ativas.log
-          # A batata-doce ja ativa no head de Claude usa 4 sprites rejeitados.
-          # Relatorio durante correcao concorrente; antes de liberar a cultura,
-          # trocar para gate estrito (sem --relatorio), sem excecoes permanentes.
+          python tools/check_culturas_ativas.py --baseline-temporaria | tee culturas_ativas.log
+          # Excecao temporaria apenas para as 4 chaves/hashes ja reprovadas.
+          # Bloqueia novas regressoes e reclassificacao dos mesmos bytes.
+          # Ao corrigir a serie, remover baseline e rodar gate estrito sem flag.
       - name: "MM15 - ativacao de interiores: planta, migracao e arte rastreavel"
         run: python tools/check_interiores_continuos.py
       - name: Procedencia de composicoes locais (reproduz e confere hash)
