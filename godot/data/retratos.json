@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "quadro": 64,
+  "nota": "Somente assets PixelLab do projeto. Expressões ausentes usam neutro do próprio ator, sem inventar imagem ou alterar pixels. Candidatos não equivalem a aprovação artística.",
+  "atores": {
+    "teo": {
+      "neutro": "sprites/retrato_teo_b"
+    },
+    "lucia": {
+      "neutro": "sprites/retrato_lucia_b"
+    }
+  }
+}

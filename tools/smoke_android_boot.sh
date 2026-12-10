@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Somente emulador CI descartavel: nao opera no telefone de Yan.
+set -euo pipefail
+APK="$1"
+OUT="$2"
+PKG=com.ynoviq.fazenda.fatia
+mkdir -p "$OUT"
+adb wait-for-device
+adb shell getprop ro.product.cpu.abilist | tee "$OUT/abi.txt"
+adb shell getprop ro.build.version.release | tee "$OUT/android.txt"
+adb install -r "$APK" | tee "$OUT/install.txt"
+adb logcat -c
+adb shell am force-stop "$PKG"
+ACT="$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$PKG" | tr -d '\r' | tail -1)"
+case "$ACT" in "$PKG/"*) ;; *) echo "Activity invalida: $ACT"; exit 1;; esac
+adb shell am start -W -n "$ACT" | tee "$OUT/start.txt"
+OK=0
+for i in $(seq 1 45); do
+  adb logcat -d -v brief > "$OUT/logcat.txt"
+  if grep -F 'ILHA_VIVA_BOOT_FRAME' "$OUT/logcat.txt" && grep -F 'ILHA_VIVA_BOOT_READY|criacao' "$OUT/logcat.txt"; then
+    OK=1
+    break
+  fi
+  sleep 2
+done
+# Evidencias mesmo em falha.
+adb shell dumpsys activity activities > "$OUT/activities.txt"
+adb exec-out screencap -p > "$OUT/android-boot.png"
+adb logcat -d -v brief > "$OUT/logcat.txt"
+test "$OK" = 1
+adb shell pidof "$PKG" | tee "$OUT/pid.txt" | grep -E '[0-9]+'
+grep -E "(mResumedActivity|topResumedActivity).*$PKG" "$OUT/activities.txt"
+if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat.txt"; then exit 1; fi
+python tools/check_boot_imagem.py "$OUT/android-boot.png"
+echo ANDROID_BOOT_OK

@@ -1,0 +1,88 @@
+{
+  "versao": "1.6.15.3",
+  "codigo": 245,
+  "arquivo_bytes": 419940074,
+  "partes_bytes": {
+    "base.apk": 4858693,
+    "split_config.arm64_v8a.apk": 53857797,
+    "split_content.apk": 361158047
+  },
+  "xnb": 3550,
+  "arquivos_content_apk": 3561,
+  "grupos": {
+    "Characters": [
+      872,
+      4751067
+    ],
+    "Data": [
+      851,
+      4525915
+    ],
+    "Strings": [
+      732,
+      3427044
+    ],
+    "Maps": [
+      563,
+      33739722
+    ],
+    "LooseSprites": [
+      156,
+      12283473
+    ],
+    "Portraits": [
+      101,
+      535410
+    ],
+    "Minigames": [
+      53,
+      5291683
+    ],
+    "Fonts": [
+      50,
+      23670281
+    ],
+    "Buildings": [
+      47,
+      266065
+    ],
+    "Animals": [
+      43,
+      149763
+    ],
+    "TileSheets": [
+      41,
+      1842267
+    ],
+    "TerrainFeatures": [
+      38,
+      214222
+    ],
+    "XACT": [
+      5,
+      269609182
+    ],
+    "Effects": [
+      3,
+      2202
+    ],
+    "VolcanoLayouts": [
+      1,
+      51456
+    ]
+  },
+  "subgrupos": {
+    "dialogos": 624,
+    "eventos": 529,
+    "festivais": 108,
+    "horarios_personagens": 33,
+    "strings_horarios": 360
+  },
+  "texturas_medidas": 945,
+  "mapas_xTile": 259,
+  "texturas_Mapas": 304,
+  "retratos_multiplos64": 101,
+  "retratos_total": 101,
+  "music_wavebank_bytes": 258574094,
+  "nota": "Métricas agregadas da inspeção ZIP/XNB do arquivo enviado por Yan; nenhum asset, texto, código, mapa ou imagem comercial foi copiado."
+}

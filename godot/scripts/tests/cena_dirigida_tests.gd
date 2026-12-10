@@ -55,6 +55,17 @@ func _init() -> void:
 	m.passos[1].ator = "lucia"
 	ok(Cena.validar(m, ATORES) != "", "mover ator que nao esta na cena recusado")
 	ok(Cena.validar("x", ATORES) != "" and Cena.validar({}, ATORES) != "", "dados de tipo errado recusados")
+	# Expressao opcional por fala, preservada na emissao e recusada se desconhecida.
+	var exp: Dictionary = {"id": "expressao", "atores": {"teo": [1, 1]}, "passos": [{"t": "fala", "ator": "teo", "texto": "Olá!", "expressao": "feliz"}, {"t": "fim"}]}
+	ok(Cena.validar(exp, ATORES) == "", "expressao conhecida valida")
+	var ce: Cena = Cena.new()
+	ce.iniciar(exp)
+	var ee: Array = ce.avancar(0.1)
+	ok(ee.size() == 1 and ee[0].get("expressao", "") == "feliz", "expressao chega ao renderer")
+	exp.passos[0].expressao = "../outro"
+	ok(Cena.validar(exp, ATORES) != "", "expressao desconhecida recusada")
+	exp.passos[0].expressao = 3
+	ok(Cena.validar(exp, ATORES) != "", "expressao nao textual recusada")
 	# execucao completa: 3 falas, termina, ator chega ao destino final
 	var a: Cena = Cena.new()
 	a.iniciar(d)

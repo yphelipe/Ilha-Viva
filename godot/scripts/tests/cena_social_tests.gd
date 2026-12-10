@@ -4,6 +4,7 @@ extends SceneTree
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const CenaDirigida = preload("res://scripts/sim/cena_dirigida.gd")
 const CenaView = preload("res://scripts/ui/cena_view.gd")
+const Retratos = preload("res://scripts/ui/retratos.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -68,6 +69,11 @@ func rodar() -> void:
 	# ---------- retrato: so quem tem arte PixelLab (Teo sim; Lucia/jogadora nao => nada de placeholder)
 	check(ResourceLoader.exists("res://art/sprites/retrato_teo_b.png"), "Teo tem retrato PixelLab")
 	check(ResourceLoader.exists("res://art/sprites/retrato_lucia_b.png"), "Lucia tem retrato PixelLab (H1_retrato_lucia_b, candidato nao aprovado)")
+	var rt: Texture2D = Retratos.textura("teo")
+	var rl: Texture2D = Retratos.textura("lucia")
+	check(rt != null and rl != null and rt != rl, "catalogo de retratos distingue os moradores")
+	check(Retratos.textura("lucia", "feliz") == rl, "expressao ainda sem arte usa o neutro da propria Lucia")
+	check(Retratos.textura("bento") == null and Retratos.textura("jogador") == null, "nenhum placeholder ou retrato de outro ator")
 	# ---------- regras de disparo
 	s = FarmSim.new()
 	_cenario(s, 3)

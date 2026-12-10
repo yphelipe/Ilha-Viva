@@ -4,6 +4,7 @@ extends RefCounted
 ## Passos (campo "t"): camera{foco,dur} | mover{ator,para,vel?,paralelo?} | fala{ator,texto} | esperar{s} | fim.
 ## `mover` bloqueia ate o ator chegar (salvo "paralelo": true); `fala` espera `confirmar()`; `pular()` aplica o estado final sem falas nem esperas.
 ## `para_dict`/`de_dict` serializam o progresso (retomar apos pausa/save). Nada aqui toca arte; a integracao visual e da cena de mundo.
+const Expressoes = preload("res://scripts/sim/expressoes.gd")
 const PASSO: float = 1.0 / 60.0
 const VEL_PADRAO: float = 2.5          # celulas por segundo
 const TIPOS: Array = ["camera", "mover", "fala", "esperar", "fim"]
@@ -58,6 +59,8 @@ static func validar(d: Variant, atores_validos: Array) -> String:
 			"fala":
 				if not d.atores.has(String(p.get("ator", ""))) or String(p.get("texto", "")).strip_edges() == "" or String(p.texto).length() > 240:
 					return "fala invalida"
+				if p.has("expressao") and not Expressoes.valida(p.expressao):
+					return "expressao de fala invalida"
 			"esperar":
 				if float(p.get("s", -1.0)) < 0.0 or float(p.get("s", 0.0)) > 30.0:
 					return "esperar fora de faixa"
@@ -169,7 +172,10 @@ var _evento_fala_emitido: int = -1
 func _coleta_eventos(ev: Array) -> void:
 	if aguarda_fala and _evento_fala_emitido != idx:
 		var p: Dictionary = passos[idx]
-		ev.append({"tipo": "fala", "ator": String(p.ator), "texto": String(p.texto)})
+		var fala: Dictionary = {"tipo": "fala", "ator": String(p.ator), "texto": String(p.texto)}
+		if p.has("expressao"):
+			fala["expressao"] = String(p.expressao)
+		ev.append(fala)
 		_evento_fala_emitido = idx
 	if fim and not _fim_emitido:
 		_fim_emitido = true

@@ -4,6 +4,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Art = preload("res://scripts/art.gd")
+const Retratos = preload("res://scripts/ui/retratos.gd")
 const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 signal fechado
 signal loja(modo: String)          # MM17: pede a main para abrir o catalogo do morador (Teo: equipamento de pesca)
@@ -14,9 +15,10 @@ var caixa: NinePatchRect
 var texto: Label
 var nome: Label
 var opcoes: Control
+var retrato: TextureRect
 const LARG: float = 366.0
 const COLS_ITENS: int = 10
-const RETRATO_X: float = 66.0                # espaco reservado ao retrato (quando o morador tem arte de retrato)
+const RETRATO_X: float = 74.0                # espaco reservado ao retrato (quando o morador tem arte de retrato)
 const ALT: float = 92.0
 
 func abrir(s: Object, f: Font, morador: String) -> void:
@@ -25,23 +27,24 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	id = morador
 	layer = 20
 	var vp: Vector2 = get_viewport().get_visible_rect().size
-	var arq: String = "sprites/retrato_%s_b" % id
-	var tem: bool = ResourceLoader.exists("res://art/%s.png" % arq)    # so Teo tem retrato PixelLab; os demais ficam sem (nada de placeholder)
+	var tex: Texture2D = Retratos.textura(id)
+	var tem: bool = tex != null
 	var larg: float = LARG + (RETRATO_X if tem else 0.0)
 	var dx: float = RETRATO_X if tem else 0.0
 	caixa = Estilo.painel(self, Vector2((vp.x - larg) * 0.5, vp.y - ALT - 10).round(), Vector2(larg, ALT))
 	if tem:
 		var moldura: ColorRect = ColorRect.new()
 		moldura.color = Color(0.17, 0.10, 0.06)
-		moldura.position = Vector2(9, 10)
-		moldura.size = Vector2(54, 70)
+		moldura.position = Vector2(8, 10)
+		moldura.size = Vector2(68, 68)
+		moldura.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		caixa.add_child(moldura)
-		var ret: TextureRect = TextureRect.new()
-		ret.texture = Art.tex(arq)
-		ret.stretch_mode = TextureRect.STRETCH_KEEP
-		ret.position = Vector2(11, 14)
-		ret.name = "retrato"
-		caixa.add_child(ret)
+		retrato = TextureRect.new()
+		retrato.texture = tex
+		Retratos.configurar(retrato)
+		retrato.position = Vector2(10, 12)
+		retrato.name = "retrato"
+		caixa.add_child(retrato)
 	caixa.mouse_filter = Control.MOUSE_FILTER_STOP
 	caixa.gui_input.connect(_pular)
 	nome = Estilo.rotulo(caixa, fonte, Vector2(14 + dx, 8), "", Color(1, 0.86, 0.45))
@@ -56,6 +59,10 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	nome.text = "%s  (%s)" % [r.nome, _tier_txt(r.tier)]
 	texto.text = String(r.texto) + ("   +%d amizade" % int(r.pontos) if int(r.pontos) > 0 else "")
 	_menu_principal()
+
+func _expressao(e: String) -> void:
+	if is_instance_valid(retrato):
+		retrato.texture = Retratos.textura(id, e)
 
 func _tier_txt(t: String) -> String:
 	return {"desconhecido": "desconhecido", "conhecido": "conhecido", "amigo": "amigo", "proximo": "próximo"}.get(t, t)
@@ -193,6 +200,7 @@ func _dar(item: String) -> void:
 	var r: Dictionary = sim.presentear(id, item)
 	if r.ok:
 		texto.text = "%s   (%+d amizade%s)" % [r.texto, int(r.pontos), ", aniversário!" if r.aniversario else ""]
+		_expressao("feliz" if int(r.pontos) > 0 else ("triste" if int(r.pontos) < 0 else "neutro"))
 	else:
 		texto.text = {"ja_presenteou_hoje": "Já dei um presente hoje. Volte amanhã.", "limite_semanal": "Muitos presentes esta semana.", "sem_item": "Você não tem isso.", "item_invalido": "Isso não serve de presente."}.get(String(r.motivo), "Não deu.")
 		texto.text = String(Moradores.DADOS[id].nome) + ": " + texto.text if r.motivo in ["ja_presenteou_hoje", "limite_semanal"] else texto.text

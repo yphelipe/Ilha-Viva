@@ -5,6 +5,7 @@ extends CanvasLayer
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Art = preload("res://scripts/art.gd")
+const Retratos = preload("res://scripts/ui/retratos.gd")
 const CenaDirigida = preload("res://scripts/sim/cena_dirigida.gd")
 signal fechado(pulada: bool)
 signal fala_iniciada(ator: String)     # H1: o jogo toca o som de fala (a apresentacao so avisa)
@@ -86,14 +87,15 @@ func _montar_ui() -> void:
 	texto.size = Vector2(338, 30)
 	moldura = ColorRect.new()                         # H1: mesmo retrato PixelLab do dialogo (so quem tem arte; sem placeholder), ao lado da caixa
 	moldura.color = Color(0.17, 0.10, 0.06)
-	moldura.position = Vector2(-52, -17)
-	moldura.size = Vector2(44, 69)
+	moldura.position = Vector2(-72, -17)
+	moldura.size = Vector2(68, 68)
+	moldura.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	moldura.visible = false
 	caixa.add_child(moldura)
 	retrato = TextureRect.new()
 	retrato.name = "retrato"
-	retrato.stretch_mode = TextureRect.STRETCH_KEEP
-	retrato.position = Vector2(-50, -14)
+	Retratos.configurar(retrato)
+	retrato.position = Vector2(-70, -15)
 	retrato.visible = false
 	caixa.add_child(retrato)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -134,7 +136,7 @@ func atualizar(dt: float) -> void:
 				var quem: String = String(ev.ator)
 				nome.text = String(sim.nome) if quem == "jogador" else _nome_de(quem)
 				texto.text = String(ev.texto).replace("{nome}", String(sim.nome))
-				_mostrar_retrato(quem)
+				_mostrar_retrato(quem, String(ev.get("expressao", "neutro")))
 				caixa.visible = true
 				fala_iniciada.emit(quem)
 			"fim":
@@ -149,13 +151,15 @@ func pular() -> void:
 	cena.pular()
 	_encerrar()
 
-func _mostrar_retrato(quem: String) -> void:
-	var arq: String = "sprites/retrato_%s_b" % quem
-	var tem: bool = quem != "jogador" and ResourceLoader.exists("res://art/%s.png" % arq)
+func _mostrar_retrato(quem: String, expressao: String = "neutro") -> void:
+	var tex: Texture2D = Retratos.textura(quem, expressao)
+	var tem: bool = tex != null
+	retrato.texture = tex
 	retrato.visible = tem
 	moldura.visible = tem
-	if tem:
-		retrato.texture = Art.tex(arq)
+	# Center the entire portrait+dialogue composition on the viewport.
+	var extra: float = 74.0 if tem else 0.0
+	caixa.position.x = roundf((get_viewport().get_visible_rect().size.x - caixa.size.x + extra) * 0.5)
 
 func _nome_de(id: String) -> String:
 	var Moradores = preload("res://scripts/sim/moradores.gd")
