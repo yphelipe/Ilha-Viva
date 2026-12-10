@@ -28,3 +28,8 @@ Fonte: [Media oficial](https://www.stardewvalley.net/media/). Observação visua
 ## Pacote oficial
 
 O [site de imprensa](https://www.stardewvalley.net/press/#images) anuncia um ZIP de imagens de 15 MB. [Link oficial direto](https://www.stardewvalley.net/presskit/Stardew%20Valley/images/images.zip). A tentativa de download no ambiente Jarbas não foi concluída. O script baixar_midias.py permite tentar baixar a captura oficial e o pacote em ambiente com acesso HTTP, somente na pasta local ignorada pelo Git. Não declarar que o ZIP está armazenado ou que seu conteúdo foi inspecionado até confirmar o download.
+
+
+## Ampliação visual
+
+[Abrir índice de 36 galerias por família](13_INDICE_IMAGENS.md). Inclui galerias de construções (140 arquivos listados), construções rurais (97), interiores (101) e interiores rurais (65), além de ambientes, NPCs, animações, árvores, culturas, animais, ferramentas, menus, mobile e clima. Contagens da fonte, não arquivos baixados nem necessariamente distintos.

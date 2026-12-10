@@ -949,5 +949,331 @@
       "status": "link_publicado_pelo_site; download_nao_validado",
       "estudar": "Screenshots e fotografias públicas anunciadas no press kit; baixar somente para estudo local."
     }
+  ],
+  "galerias": [
+    {
+      "id": "G01",
+      "titulo": "Arquivo geral de imagens",
+      "url": "https://stardewvalleywiki.com/Category:Images",
+      "estudar": "Todas as famílias visuais; 54 subcategorias listadas na consulta.",
+      "consulta": "2026-12-10",
+      "status": "categoria_consultada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G02",
+      "titulo": "Arquitetura externa",
+      "url": "https://stardewvalleywiki.com/Category:Building_images",
+      "estudar": "Fachadas urbanas e comerciais; 140 arquivos listados.",
+      "consulta": "2026-12-10",
+      "status": "categoria_consultada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G03",
+      "titulo": "Edificações rurais",
+      "url": "https://stardewvalleywiki.com/Category:Farm_building_images",
+      "estudar": "Variantes e posicionamento das construções; 97 arquivos listados.",
+      "consulta": "2026-12-10",
+      "status": "categoria_consultada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G04",
+      "titulo": "Interiores de edificações",
+      "url": "https://stardewvalleywiki.com/Category:Interior_images",
+      "estudar": "Casas, lojas, espaços sociais; 101 arquivos listados.",
+      "consulta": "2026-12-10",
+      "status": "categoria_consultada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G05",
+      "titulo": "Interiores rurais",
+      "url": "https://stardewvalleywiki.com/Category:Farm_interiors",
+      "estudar": "Casas e reformas, celeiros, galinheiros, estufas; 65 arquivos listados.",
+      "consulta": "2026-12-10",
+      "status": "categoria_consultada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G06",
+      "titulo": "Localizações",
+      "url": "https://stardewvalleywiki.com/Category:Location_images",
+      "estudar": "Topologia e ambientes; 16 subcategorias na consulta.",
+      "consulta": "2026-12-10",
+      "status": "categoria_consultada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G07",
+      "titulo": "Povoado",
+      "url": "https://stardewvalleywiki.com/Category:Pelican_Town_images",
+      "estudar": "Implantação, ruas, comércio e espaços públicos.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G08",
+      "titulo": "Fazendas",
+      "url": "https://stardewvalleywiki.com/Category:Farm_images",
+      "estudar": "Áreas produtivas, escala de propriedades, cercas e caminhos.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G09",
+      "titulo": "Floresta",
+      "url": "https://stardewvalleywiki.com/Category:Images_in_the_Forest",
+      "estudar": "Estratos, terreno, trilhas e margens.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G10",
+      "titulo": "Bosques",
+      "url": "https://stardewvalleywiki.com/Category:Images_in_the_Woods",
+      "estudar": "Clareiras e bordas de vegetação.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G11",
+      "titulo": "Praias",
+      "url": "https://stardewvalleywiki.com/Category:Images_on_the_Beach",
+      "estudar": "Areia, mar, cais e transições.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G12",
+      "titulo": "Montanhas",
+      "url": "https://stardewvalleywiki.com/Category:Images_on_the_Mountains",
+      "estudar": "Relevo, limites e pontos de interesse.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G13",
+      "titulo": "Ilha",
+      "url": "https://stardewvalleywiki.com/Category:Images_on_the_Island",
+      "estudar": "Exploração, vegetação e regiões tropicais.",
+      "consulta": "2026-12-10",
+      "status": "categoria_consultada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G14",
+      "titulo": "Centro comunitário",
+      "url": "https://stardewvalleywiki.com/Category:Community_Center_images",
+      "estudar": "Estados de reforma e espaços coletivos.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G15",
+      "titulo": "Personagens e NPCs",
+      "url": "https://stardewvalleywiki.com/Category:NPC_images",
+      "estudar": "Identidade e leitura de personagens; estudo, nunca importação de sprites.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G16",
+      "titulo": "Animações",
+      "url": "https://stardewvalleywiki.com/Category:Animations",
+      "estudar": "Ritmo, silhuetas, poses e feedback; assistir ao ciclo.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G17",
+      "titulo": "Roupas",
+      "url": "https://stardewvalleywiki.com/Category:Clothing_images",
+      "estudar": "Variação visual da identidade.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G18",
+      "titulo": "Animais",
+      "url": "https://stardewvalleywiki.com/Category:Animal_images",
+      "estudar": "Proporções e legibilidade de espécies.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G19",
+      "titulo": "Produtos animais",
+      "url": "https://stardewvalleywiki.com/Category:Animal_product_images",
+      "estudar": "Silhueta dos produtos e ícones.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G20",
+      "titulo": "Culturas",
+      "url": "https://stardewvalleywiki.com/Category:Crop_images",
+      "estudar": "Estados e variedade vegetal.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G21",
+      "titulo": "Árvores",
+      "url": "https://stardewvalleywiki.com/Category:Tree_images",
+      "estudar": "Copa, tronco, sombra e diversidade.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G22",
+      "titulo": "Coleta",
+      "url": "https://stardewvalleywiki.com/Category:Foraging_images",
+      "estudar": "Itens naturais, descoberta e leitura no chão.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G23",
+      "titulo": "Pesca",
+      "url": "https://stardewvalleywiki.com/Category:Fishing_images",
+      "estudar": "Interface, atividade e feedback.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G24",
+      "titulo": "Móveis",
+      "url": "https://stardewvalleywiki.com/Category:Furniture_images",
+      "estudar": "Escala, função e variedade de mobiliário.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G25",
+      "titulo": "Pisos",
+      "url": "https://stardewvalleywiki.com/Category:Flooring_images",
+      "estudar": "Materiais e divisões visuais; não copiar padrões.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G26",
+      "titulo": "Ferramentas",
+      "url": "https://stardewvalleywiki.com/Category:Tool_images",
+      "estudar": "Silhueta e diferenciação de equipamento.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G27",
+      "titulo": "Objetos fabricáveis",
+      "url": "https://stardewvalleywiki.com/Category:Craftable_item_images",
+      "estudar": "Leitura de utilidade, estados e equipamentos.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G28",
+      "titulo": "Produtos artesanais",
+      "url": "https://stardewvalleywiki.com/Category:Artisan_good_images",
+      "estudar": "Ícones, distinção de produtos e cadeia produtiva.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G29",
+      "titulo": "Receitas",
+      "url": "https://stardewvalleywiki.com/Category:Recipe_images",
+      "estudar": "Identidade visual dos pratos e produtos.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G30",
+      "titulo": "Menus",
+      "url": "https://stardewvalleywiki.com/Category:Menu_images",
+      "estudar": "Hierarquia, organização, feedback e leitura.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G31",
+      "titulo": "Interface mobile",
+      "url": "https://stardewvalleywiki.com/Category:Mobile_images",
+      "estudar": "Toque, densidade visual e controles.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G32",
+      "titulo": "Festivais",
+      "url": "https://stardewvalleywiki.com/Category:Festival_images",
+      "estudar": "Composição, cenografia e comunidade.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G33",
+      "titulo": "Clima",
+      "url": "https://stardewvalleywiki.com/Category:Weather_images",
+      "estudar": "Efeitos e atmosfera.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G34",
+      "titulo": "Missões",
+      "url": "https://stardewvalleywiki.com/Category:Quest_images",
+      "estudar": "Objetivos e apresentação de progresso.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G35",
+      "titulo": "Recursos",
+      "url": "https://stardewvalleywiki.com/Category:Resource_images",
+      "estudar": "Materiais e leitura de coleta.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    },
+    {
+      "id": "G36",
+      "titulo": "Rochas",
+      "url": "https://stardewvalleywiki.com/Category:Rock_images",
+      "estudar": "Silhueta, volume e integração ao terreno.",
+      "consulta": "2026-12-10",
+      "status": "subcategoria_indexada",
+      "uso": "somente_estudo_visual"
+    }
   ]
 }

@@ -29,3 +29,8 @@ Pedido de Yan em 10/12/2026: centralizar estudo visual e de desenvolvimento para
 A galeria contém uma captura oficial incorporada via link e páginas de galerias por categoria. O ZIP oficial anunciado pelo site de imprensa não pôde ser baixado neste ambiente. Para tentar em outro ambiente com rede, execute dentro da pasta: `python baixar_midias.py --baixar`. Cache local em midias_locais/, ignorado pelo Git, ZIP não é extraído automaticamente. Verifique direitos de uso e mantenha fora da produção. Nenhuma nova arte foi gerada, nenhum crédito PixelLab foi gasto e nenhuma trava foi alterada.
 
 Checagem offline: `python check_catalogo.py`. O catálogo não substitui a leitura das fontes. Obsidian/MM17_BIBLIOTECA_REFERENCIAS.md contém o ponto de entrada para integração.
+
+
+## Ampliação visual
+
+[Abrir índice de 36 galerias por família](13_INDICE_IMAGENS.md). Inclui galerias de construções (140 arquivos listados), construções rurais (97), interiores (101) e interiores rurais (65), além de ambientes, NPCs, animações, árvores, culturas, animais, ferramentas, menus, mobile e clima. Contagens da fonte, não arquivos baixados nem necessariamente distintos.
