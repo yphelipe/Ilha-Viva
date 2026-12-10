@@ -80,7 +80,12 @@ func _cena_criacao() -> void:
 					h = c
 			h.encerrar()
 			await process_frame
-			check("intro" in mn.sim.prog.historia_vista and not mn.pausado, "ao concluir/pular a carta marca uma unica vez e libera o jogo")
+			await process_frame
+			# H1-C5: depois da carta entra a cena animada da chegada (jogo congelado) e pular a encerra liberando o jogo
+			check("intro" in mn.sim.prog.historia_vista and mn.cena != null and mn.pausado, "ao concluir/pular a carta marca uma unica vez e abre a cena de chegada")
+			mn.cena.pular()
+			await process_frame
+			check("intro" in mn.sim.prog.historia_vista and mn.cena == null and not mn.pausado and mn.sim.cena_vista("chegada_teo"), "pular a cena marca como vista e libera o jogo")
 			check(mn.sim.prog.historia_vista.count("intro") == 1, "marco unico")
 			var concluido: RefCounted = FarmSim.new()
 			check(concluido.carregar(caminho) == "" and "intro" in concluido.prog.historia_vista, "save apos fechar guarda a carta como vista")

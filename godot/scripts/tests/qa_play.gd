@@ -151,6 +151,7 @@ func rodar(m: Node) -> void:
 	main.world.camera.zoom = Vector2(0.72, 0.72)
 	await foto("00_mapa_geral")
 	main.world.camera.zoom = Vector2.ONE
+	await h1_cena(sim)
 	# ---- dia 1 jogado de verdade: lavrar 3x2 no canteiro, plantar, regar (cada celula: anda ate ao lado, vira, usa a ferramenta com anim)
 	var lavrados: int = 0
 	var celulas: Array = []
@@ -552,6 +553,62 @@ func mm03(sim: RefCounted) -> void:
 func meio_dia_nao_pausa() -> void:
 	pass
 
+
+# ---------------------------------------------------------------- MM17-H1-C5: cena dirigida em cena real (atores andam, camera segue, falas, pular, estado restaurado)
+func h1_cena(sim: RefCounted) -> void:
+	var p0: Vector2 = sim.pos
+	var teo0: Dictionary = sim.vizinhos.estado.teo.duplicate(true)
+	var cam0: Vector2 = main.world.camera.position
+	ok(not sim.cena_vista("chegada_teo"), "cena inedita (Teo presente no inicio: %s)" % str(teo0.presente))
+	var r: String = main.tocar_cena("chegada_teo")
+	ok(r == "" and main.cena != null and main.pausado, "cena iniciou e congelou o jogo (%s)" % r)
+	ok(main.tocar_cena("chegada_teo") == "ja ha cena", "nao inicia duas cenas ao mesmo tempo")
+	await quadros(3)
+	ok(bool(sim.vizinhos.estado.teo.presente), "Teo aparece na cena")
+	ok(not main.hud.visible and not main.touch.visible, "HUD e controles escondidos durante a cena (cinema)")
+	await foto("c5_01_inicio")
+	var falas: int = 0
+	var passo_max: float = 0.0
+	var teo_ant: Vector2 = sim.vizinhos.estado.teo.pos
+	var jog_ant: Vector2 = sim.pos
+	var cam_max: float = 0.0
+	var menor_x_teo: float = 9999.0
+	for i in range(6000):
+		await get_tree().process_frame
+		if main.cena == null:
+			break
+		var t: Vector2 = sim.vizinhos.estado.teo.pos
+		passo_max = maxf(passo_max, maxf(t.distance_to(teo_ant), sim.pos.distance_to(jog_ant)))
+		teo_ant = t
+		jog_ant = sim.pos
+		menor_x_teo = minf(menor_x_teo, t.x)
+		cam_max = maxf(cam_max, absf(main.world.camera.position.x - cam0.x))
+		if main.cena._aguarda_fala:
+			falas += 1
+			if falas == 1:
+				await foto("c5_02_fala")
+			while main.cena != null and main.cena._tempo_fala < 0.3:
+				await get_tree().process_frame
+			main.cena.confirmar()
+			await get_tree().process_frame
+	ok(main.cena == null and not main.pausado and main.hud.visible and main.touch.visible, "a cena terminou e devolveu o jogo (HUD de volta)")
+	ok(falas == 3, "3 falas exibidas e confirmadas (%d)" % falas)
+	ok(passo_max < 16.0, "atores andam sem teleporte (maior passo por quadro %.1f px)" % passo_max)
+	ok(menor_x_teo < 11.0 * 16.0 and cam_max > 16.0, "Teo andou ate perto do jogador (x %.0f) e a camera acompanhou (%.0f px)" % [menor_x_teo, cam_max])
+	ok(sim.cena_vista("chegada_teo") and main.tocar_cena("chegada_teo") == "ja vista", "cena marcada como vista: nao repete")
+	var t1: Dictionary = sim.vizinhos.estado.teo
+	ok(sim.pos == p0 and t1.pos == teo0.pos and t1.presente == teo0.presente and t1.facing == teo0.facing and (t1.caminho as Array).size() == (teo0.caminho as Array).size() and main.world.foco_camera == null, "estado restaurado (jogador %s/%s, Teo %s/%s presente %s/%s, camera %s)" % [str(sim.pos), str(p0), str(t1.pos), str(teo0.pos), str(t1.presente), str(teo0.presente), str(main.world.foco_camera)])
+	# pular: vai ao fim sem passar pelas falas e restaura igual (o Teo continua a rotina entre as duas execucoes: compara com o instante anterior)
+	await quadros(2)
+	teo0 = (sim.vizinhos.estado.teo as Dictionary).duplicate(true)
+	p0 = sim.pos
+	ok(main.tocar_cena("chegada_teo", true) == "" and main.cena != null, "reproducao forcada inicia")
+	await quadros(2)
+	main.cena.pular()
+	await quadros(2)
+	var t2: Dictionary = sim.vizinhos.estado.teo
+	ok(main.cena == null and not main.pausado and sim.pos == p0 and (t2.pos as Vector2).distance_to(teo0.pos) < 8.0 and t2.presente == teo0.presente, "pular encerra na hora e restaura o estado (jogador %s/%s, Teo %s/%s)" % [str(sim.pos), str(p0), str(t2.pos), str(teo0.pos)])
+	await foto("c5_03_depois")
 
 # ---------------------------------------------------------------- MM17-H1: obras da propriedade em cena real (caminhando, telas e botoes de verdade)
 func h1_pressiona(tela: Node, nome: String) -> bool:

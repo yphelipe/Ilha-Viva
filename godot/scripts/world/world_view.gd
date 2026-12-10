@@ -19,6 +19,7 @@ var terreno: Node2D
 var mundo: Node2D                 # filhos ordenados por Y (objetos, jogador, animais)
 var jogador: Sprite2D
 var camera: Camera2D
+var foco_camera: Variant = null     # H1-C5: cena dirigida assume a camera (Vector2 em pixels do mapa) ou null = segue o jogador
 var luz: CanvasModulate
 var objetos_nodes: Dictionary = {}
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
@@ -802,7 +803,7 @@ func atualizar(dt: float) -> void:
 	_atualiza_estufa_sala()
 	if camera != null:
 		var vp: Vector2 = get_viewport_rect().size
-		camera.position = pos_visual(sim.pos).round()
+		camera.position = (Vector2(foco_camera) if foco_camera != null else pos_visual(sim.pos)).round()
 	# estacao e clima (paleta sazonal provisoria, flores so fora do inverno, chuva/neve so ao ar livre)
 	if sim.estacao() != _est_vista:
 		_est_vista = sim.estacao()

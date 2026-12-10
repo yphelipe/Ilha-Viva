@@ -120,5 +120,30 @@ func _init() -> void:
 	var ruim: Dictionary = sd.duplicate(true)
 	ruim.cenas_vistas = [123]
 	ok(FarmSim.validar(ruim) != "", "save com cena vista adulterada e recusado")
+	# a cena toca na fazenda real: todo ator inicial/destino e todo trecho entre eles precisa estar livre (nada de atravessar cerca, casa ou arvore)
+	var fz: FarmSim = FarmSim.new()
+	ok(fz.loc == "fazenda", "partida nova comeca ao ar livre")
+	var ultimo: Dictionary = {}
+	for k in d.atores.keys():
+		ultimo[k] = Vector2(d.atores[k][0], d.atores[k][1])
+	var pontos: Array = []
+	for k in ultimo.keys():
+		pontos.append([k, ultimo[k], ultimo[k]])
+	for ps in d.passos:
+		if ps.t == "mover":
+			var de: Vector2 = ultimo[ps.ator]
+			var para: Vector2 = Vector2(ps.para[0], ps.para[1])
+			pontos.append([ps.ator, de, para])
+			ultimo[ps.ator] = para
+	for t in pontos:
+		var pa: Vector2 = t[1]
+		var pb: Vector2 = t[2]
+		var n: int = int(maxf(1.0, ceilf(pa.distance_to(pb) * 4.0)))
+		var livre := true
+		for i in range(n + 1):
+			var q: Vector2 = pa.lerp(pb, float(i) / float(n))
+			if fz.lay.bloqueada(Vector2i(int(floorf(q.x)), int(floorf(q.y)))):
+				livre = false
+		ok(livre, "trecho da cena livre de obstaculos: %s %s -> %s" % [t[0], str(pa), str(pb)])
 	print("cena_dirigida: falhas=%d" % falhas)
 	quit(1 if falhas > 0 else 0)

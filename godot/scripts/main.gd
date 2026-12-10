@@ -14,6 +14,7 @@ const AudioManager = preload("res://scripts/audio/audio_manager.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Criacao = preload("res://scripts/ui/criacao.gd")
 const Historia = preload("res://scripts/ui/historia.gd")
+const CenaView = preload("res://scripts/ui/cena_view.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const CFG_PATH: String = "user://config.json"
 var sim: RefCounted
@@ -29,6 +30,7 @@ var _loc_vista: String = ""
 var save_path: String = FarmSim.SAVE_PATH
 var _sessao_pronta: bool = false
 var _titulo_aviso: Label
+var cena: CanvasLayer = null               # H1-C5: cena dirigida em andamento (o jogo fica congelado e nao salva)
 var pesca: CanvasLayer = null            # mini-jogo ativo (bloqueia movimento; A fisga)
 var tela_aberta: bool = false            # menu/dialogo/cozinha/catalogo abertos
 var cfg: Dictionary = {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8}
@@ -89,7 +91,7 @@ func _carregar_fonte() -> Font:
 
 func _salvar_sessao() -> bool:
 	# No menu de escolha, a simulação inicial não representa a partida salva.
-	if not _sessao_pronta or sim == null or _modo_captura():
+	if not _sessao_pronta or sim == null or _modo_captura() or cena != null:
 		return false
 	return sim.salvar(save_path)
 
@@ -175,6 +177,10 @@ func _entrada_dir() -> Vector2:
 	return v
 
 func _process(dt: float) -> void:
+	if cena != null and is_instance_valid(cena):
+		cena.atualizar(dt)
+		world.atualizar(dt)
+		return
 	if pausado:
 		world.atualizar_previa()          # H1: a previa da obra aparece no mundo enquanto a tela de obra pausa o jogo
 		return
@@ -347,11 +353,45 @@ func _mostrar_historia(marco: String) -> void:
 		h.fechado.connect(func() -> void:
 			if not marco in sim.prog.historia_vista:
 				sim.prog.historia_vista.append(marco)
-			_salvar_sessao())
+			_salvar_sessao()
+			if not _modo_captura():
+				call_deferred("tocar_cena", "chegada_teo"))
 	else:
 		if not marco in sim.prog.historia_vista:
 			sim.prog.historia_vista.append(marco)
 		h.fechado.connect(_salvar_sessao)
+
+## H1-C5: toca uma cena dirigida (uma vez por partida; "" = iniciou ou ja vista, senao o motivo). O jogo congela enquanto ela roda.
+func tocar_cena(id: String, forcar: bool = false) -> String:
+	if cena != null or sim == null:
+		return "ja ha cena"
+	if sim.cena_vista(id) and not forcar:
+		return "ja vista"
+	var dados: Dictionary = CenaView.carregar(id)
+	if dados.is_empty():
+		return "cena inexistente"
+	var c: CanvasLayer = CenaView.new()
+	add_child(c)
+	var erro: String = c.iniciar(sim, world, fonte, dados)
+	if erro != "":
+		c.queue_free()
+		return erro
+	cena = c
+	pausado = true
+	hud.rotulo_ctx.visible = false
+	touch.limpar_entrada()
+	touch.definir_ativo(false)
+	hud.visible = false            # cinema: sem hotbar/relogio/joystick por cima da cena
+	touch.visible = false
+	c.fechado.connect(func(_pulada: bool) -> void:
+		cena = null
+		pausado = false
+		hud.visible = true
+		touch.visible = true
+		touch.definir_ativo(true)
+		world.redesenhar()
+		_salvar_sessao())
+	return ""
 
 func _abrir_quadro() -> void:
 	var q: CanvasLayer = preload("res://scripts/ui/quadro_povoado.gd").new()
