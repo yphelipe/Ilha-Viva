@@ -28,6 +28,8 @@ func _roda(c: Cena, atraso: float, dt: float, limite: float = 120.0) -> Dictiona
 		if c.aguarda_fala and fala_desde >= 0.0 and tempo - fala_desde >= atraso:
 			c.confirmar()
 			fala_desde = -1.0
+	# O fim pode ficar pendente quando confirmar() termina a ultima fala.
+	eventos.append_array(c.avancar(0.0))
 	return {"eventos": eventos, "atores": c.atores.duplicate(), "camera": c.camera, "tempo": tempo}
 
 func _init() -> void:
@@ -102,6 +104,46 @@ func _init() -> void:
 	ok(JSON.stringify(cont_g.eventos) == JSON.stringify(cont_h.eventos) and cont_g.atores.teo == cont_h.atores.teo and g.fim and h.fim, "cena retomada termina igual (eventos e posicoes)")
 	var h2: Cena = Cena.new()
 	ok(h2.de_dict(d, {"id": "outra", "idx": 0}) != "" and h2.de_dict(d, {"id": "chegada_teo", "idx": 999}) != "" and h2.de_dict(d, "x") != "", "progresso de outra cena/indice invalido recusado")
+	# Jarbas: encerramento de cenas curtas e reutilizacao do motor.
+	var curta: Dictionary = {"id": "curta", "atores": {"teo": [1, 1]}, "passos": [{"t": "fala", "ator": "teo", "texto": "Ate logo!"}, {"t": "fim"}]}
+	var lifecycle: Cena = Cena.new()
+	ok(Cena.validar(curta, ATORES) == "", "cena curta valida")
+	lifecycle.iniciar(curta)
+	var primeira: Array = lifecycle.avancar(0.1)
+	ok(primeira.size() == 1 and primeira[0].tipo == "fala", "fala inicial emitida")
+	lifecycle.confirmar()
+	var terminal: Array = lifecycle.avancar(0.0)
+	ok(lifecycle.fim and terminal.size() == 1 and terminal[0].tipo == "fim", "fala final libera a cena no frame seguinte")
+	ok(lifecycle.avancar(0.1).is_empty() and lifecycle.pular().is_empty(), "fim emitido exatamente uma vez")
+	lifecycle.iniciar(curta)
+	var repetida: Array = lifecycle.avancar(0.1)
+	ok(repetida.size() == 1 and repetida[0].tipo == "fala", "motor reutilizado emite nova fala")
+	lifecycle.confirmar()
+	terminal = lifecycle.avancar(0.1)
+	ok(terminal.size() == 1 and terminal[0].tipo == "fim", "motor reutilizado emite novo fim")
+	var vazia: Dictionary = {"id": "vazia", "atores": {}, "passos": [{"t": "fim"}]}
+	lifecycle.iniciar(vazia)
+	terminal = lifecycle.avancar(0.0)
+	ok(terminal.size() == 1 and terminal[0].tipo == "fim", "cena instantanea nao prende jogador")
+	var paralela: Dictionary = {"id": "paralela", "atores": {"teo": [1, 1]}, "passos": [{"t": "mover", "ator": "teo", "para": [3, 1], "vel": 2, "paralelo": true}, {"t": "fim"}]}
+	lifecycle.iniciar(paralela)
+	ok(not lifecycle.fim, "fim aguarda movimento paralelo")
+	lifecycle.avancar(0.25)
+	ok(not lifecycle.fim and lifecycle.atores.teo.x > 1.0 and lifecycle.atores.teo.x < 3.0, "movimento paralelo nao e cortado")
+	var rp: Dictionary = _roda(lifecycle, 0.0, 0.1)
+	ok(lifecycle.fim and rp.atores.teo == Vector2(3, 1), "movimento paralelo chega antes de fim")
+	lifecycle.iniciar(paralela)
+	lifecycle.avancar(0.25)
+	var pulou: Array = lifecycle.pular()
+	ok(lifecycle.fim and lifecycle.atores.teo == rp.atores.teo and pulou.size() == 1 and pulou[0].pulada, "pular movimento paralelo preserva destino")
+	var retomado: Cena = Cena.new()
+	ok(retomado.de_dict(paralela, JSON.parse_string(JSON.stringify(lifecycle.para_dict()))) == "" and retomado.fim, "snapshot terminal de pular pode ser lido")
+	m = curta.duplicate(true)
+	m.camera_inicial = "invalida"
+	ok(Cena.validar(m, ATORES) != "", "camera inicial malformada recusada")
+	m = curta.duplicate(true)
+	m.passos.push_front({"t": "fim"})
+	ok(Cena.validar(m, ATORES) != "", "fim prematuro com passos mortos recusado")
 	# save: cenas vistas (uma vez por jogo), round-trip, validacao, saves antigos
 	var s: FarmSim = FarmSim.new()
 	ok(not s.cena_vista("chegada_teo"), "cena inedita")

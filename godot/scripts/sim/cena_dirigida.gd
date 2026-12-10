@@ -37,8 +37,12 @@ static func validar(d: Variant, atores_validos: Array) -> String:
 			return "ator desconhecido: " + String(k)
 		if not _celula_ok(d.atores[k]):
 			return "posicao inicial invalida: " + String(k)
+	if d.has("camera_inicial") and not _celula_ok(d.camera_inicial):
+		return "camera inicial invalida"
 	var tem_fim: bool = false
 	for p in d.passos:
+		if tem_fim:
+			return "passo apos fim"
 		if not p is Dictionary or not String(p.get("t", "")) in TIPOS:
 			return "passo desconhecido"
 		match String(p.t):
@@ -86,6 +90,8 @@ func iniciar(d: Dictionary) -> void:
 	fim = false
 	pulada = false
 	falas_vistas = 0
+	_evento_fala_emitido = -1
+	_fim_emitido = false
 	_entrar_passo()
 
 func _entrar_passo() -> void:
@@ -115,7 +121,8 @@ func _entrar_passo() -> void:
 			"esperar":
 				return
 			"fim":
-				fim = true
+				# Movimentos paralelos ainda em curso precisam chegar antes de encerrar.
+				fim = movimentos.is_empty()
 				return
 		idx += 1
 
@@ -123,6 +130,8 @@ func _entrar_passo() -> void:
 func avancar(dt: float) -> Array:
 	var ev: Array = []
 	if fim:
+		# confirmar() pode ter entrado no ultimo passo entre dois frames.
+		_coleta_eventos(ev)
 		return ev
 	var restante: float = dt
 	while restante > 0.0 and not fim:
@@ -150,6 +159,8 @@ func avancar(dt: float) -> Array:
 				if t_passo >= float(p.s):
 					idx += 1
 					_entrar_passo()
+			"fim":
+				fim = movimentos.is_empty()
 		_coleta_eventos(ev)
 	_coleta_eventos(ev)
 	return ev
@@ -197,6 +208,7 @@ func confirmar() -> void:
 func pular() -> Array:
 	var ev: Array = []
 	if fim:
+		_coleta_eventos(ev)
 		return ev
 	pulada = true
 	aguarda_fala = false
@@ -212,9 +224,9 @@ func pular() -> Array:
 				atores[String(p.ator)] = _v(p.para)
 			"fim":
 				fim = true
-		idx += 1
 		if fim:
 			break
+		idx += 1
 	fim = true
 	_coleta_eventos(ev)
 	return ev
