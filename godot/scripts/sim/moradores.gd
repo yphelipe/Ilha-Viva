@@ -31,7 +31,7 @@ const DADOS := {
 	"bento": {
 		"nome": "Bento", "descricao": "Marceneiro da vila: mede duas vezes, corta uma, e conhece cada viga da região.",
 		"entrada": [69, 19], "aniversario": [3, 20], "fixo": {"sala": "oficina"},
-		"gosta": ["ensopado", "caldo_peixe"], "adora": ["bolinho_bagre"], "nao_gosta": ["tomate"],
+		"gosta": ["ensopado", "caldo_peixe", "batata_doce"], "adora": ["bolinho_bagre"], "nao_gosta": ["tomate"],
 		"rotina": {"util": [{"de": 360, "cell": null}], "fim": [{"de": 360, "cell": null}], "abrigo": [{"de": 360, "cell": null}]},
 		"falas": {
 			"desconhecido": ["Cuidado com a serragem. Gruda em tudo.", "Você é a da fazenda? O galinheiro é obra minha, sabia?", "Preciso de madeira boa e de silêncio. O resto eu resolvo."],
@@ -46,7 +46,7 @@ const DADOS := {
 	"lucia": {
 		"nome": "Lúcia", "descricao": "Dona da mercearia: atende no balcão, anota tudo no caderno e sabe a vida de todo mundo.",
 		"entrada": [50, 18], "aniversario": [2, 5], "fixo": {"sala": "mercearia", "sai_fora_do_horario": true},
-		"gosta": ["tomate", "omelete", "salada"], "adora": ["sopa_tomate"], "nao_gosta": ["bagre"],
+		"gosta": ["tomate", "omelete", "salada", "batata_doce"], "adora": ["sopa_tomate"], "nao_gosta": ["bagre"],
 		# H1: no horario da loja (08h-20h) ela e do balcao (cell null = fora do mapa); ao fechar, sai pela porta e passeia pela praca; com chuva/neve fica dentro.
 		"rotina": {"util": [{"de": 360, "cell": null}, {"de": 1200, "cell": [58, 19]}, {"de": 1260, "cell": null}],
 			"fim": [{"de": 360, "cell": null}, {"de": 1200, "cell": [54, 19]}, {"de": 1320, "cell": null}],

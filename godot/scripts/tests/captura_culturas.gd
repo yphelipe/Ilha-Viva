@@ -35,7 +35,7 @@ func rodar() -> void:
 		var cu: String = culturas[i]
 		var dias: int = int(Defs.CROPS[cu].dias)
 		for est in range(4):
-			var c := Vector2i(x0 + est * 2, y0 + i * 2)
+			var c := Vector2i(x0 + est * 2 + (i / 3) * 9, y0 + (i % 3) * 2)   # duas colunas de 3 culturas: tudo no enquadramento
 			var idade: int = [0, dias / 3 + 1, dias * 2 / 3 + 1, dias][est]
 			s.soil[c] = {"lavrado": true, "molhado": true, "cultura": cu, "idade": idade}
 	s.pos = s._centro(Vector2i(x0 - 2, y0 + 2))

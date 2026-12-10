@@ -65,6 +65,7 @@ func _init() -> void:
 	for e in v.catalogo_mercearia():
 		vids.append(String(e.id))
 	check(not vids.has("semente_batata_doce"), "verao: a mercearia nao oferece a semente")
+	check(s.vizinhos.reacao_de("lucia", "batata_doce") == "gosta" and s.vizinhos.reacao_de("bento", "batata_doce") == "gosta" and s.vizinhos.reacao_de("teo", "batata_doce") == "neutro", "presente: Lucia e Bento gostam; Teo e neutro")
 	print("BATATA_DOCE checks=%d falhas=%d" % [checks, falhas])
 	print("BATATA_DOCE_OK" if falhas == 0 else "BATATA_DOCE_FALHA")
 	quit(1 if falhas > 0 else 0)
