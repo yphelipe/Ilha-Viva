@@ -3,6 +3,7 @@ extends RefCounted
 ## Posições de circulação pertencem à FarmSim e são reconstruídas no carregamento.
 ## Nenhuma animação ou arte é gerada aqui.
 const Defs = preload("res://scripts/sim/defs.gd")
+const Pegada = preload("res://scripts/sim/pegada.gd")
 const Aves = preload("res://scripts/sim/aves.gd")
 const T: int = Defs.TILE
 const SEP: float = 10.0
@@ -68,7 +69,7 @@ func separado(p: Vector2, id: int) -> bool:
 	return true
 
 ## O número de animais apresentados acompanha compras, entregas e carregamento.
-func sync(n: int) -> bool:
+func sync(n: int, ocupadas: Array = []) -> bool:
 	if n < 0 or n > Defs.VAGAS_GALINHEIRO_MAX:
 		return false
 	while birds.size() > n:
@@ -83,7 +84,7 @@ func sync(n: int) -> bool:
 					reservada = true
 					break
 			var p: Vector2 = centro(c)
-			if reservada or not pe_livre(p) or not separado(p, id):
+			if reservada or not pe_livre(p) or not separado(p, id) or Pegada.conflita(Pegada.ave(p), ocupadas):
 				continue
 			birds.append({"id": id, "home": c, "pos": p, "rota": [], "espera": 0.3 + float(id) * 0.22,
 				"ciclo": 0, "flip": false, "repouso": false, "estado": "parada"})
@@ -143,7 +144,7 @@ func _planejar(b: Dictionary, noite: bool) -> void:
 			b.rota = caminho
 			return
 
-func tick(dt: float, minuto: float, clima: String) -> void:
+func tick(dt: float, minuto: float, clima: String, ocupadas: Array = []) -> void:
 	if not is_finite(dt) or dt <= 0.0 or cells.is_empty():
 		return
 	dt = minf(dt, 0.25)
@@ -172,7 +173,7 @@ func tick(dt: float, minuto: float, clima: String) -> void:
 		var anterior: Vector2 = b.pos
 		var fator: float = 1.10 if Aves.perfil(int(b.id)) == "Curiosa" else (0.85 if Aves.perfil(int(b.id)) == "Tranquila" else 1.0)
 		var proximo: Vector2 = anterior.move_toward(destino, velocidade * fator * dt)
-		if not pe_livre(proximo) or not separado(proximo, int(b.id)):
+		if not pe_livre(proximo) or not separado(proximo, int(b.id)) or Pegada.conflita(Pegada.ave(proximo), ocupadas):
 			b.rota.clear()
 			b.espera = 0.35 + float(b.id) * 0.07
 			b.estado = "parada"

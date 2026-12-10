@@ -2,6 +2,7 @@ extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
+const Pegada = preload("res://scripts/sim/pegada.gd")
 const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
@@ -152,9 +153,9 @@ func estado_reservatorio() -> String:
 	return "cheio" if int(irrigacao.agua) > 0 else "vazio"
 
 func _reconstruir_bando() -> void:
-	rebanho = preload("res://scripts/sim/rebanho.gd").new(lay)
+	rebanho = preload("res://scripts/sim/rebanho.gd").new(lay, 2, _ocupadas_humanos_exterior())
 	bando = Bando.new(lay)
-	bando.sync(galinhas)
+	bando.sync(galinhas, _ocupadas_humanos_exterior() + _ocupadas_zebus())
 	_sincroniza_gado()
 
 ## Toda mudanca relevante passa por aqui: entra no log (feedback), conta nas estatisticas e avalia missoes (que tambem entram no log como "missao:<id>").
@@ -186,32 +187,75 @@ func next_tool() -> void:
 	tool_idx = (tool_idx + 1) % Defs.TOOLS.size()
 
 # ---------------------------------------------------------------- movimento
+func _bloqueada_fixa(c: Vector2i) -> bool:
+	if loc == "fazenda":
+		return lay.bloqueada(c)
+	if not lay.sala_bloqueada(c, loc):
+		return false
+	var fora: Vector2i = lay.exterior_da_soleira(loc, c)
+	return fora.x < 0 or _bloqueada_exterior(fora)
+
+func _corpos_exteriores() -> Array:
+	var corpos: Array = []
+	for id in vizinhos.estado.keys():
+		if vizinhos.presente(id):
+			corpos.append(Pegada.humano(Vector2(vizinhos.estado[id].pos)))
+	if bando != null:
+		for a in bando.birds:
+			corpos.append(Pegada.ave(Vector2(a.pos)))
+	if rebanho != null:
+		for a in rebanho.animais + rebanho.donos:
+			if bool(a.get("ativo", true)):
+				corpos.append(Pegada.zebu(Vector2(a.pos)))
+	return corpos
+
+func _corpos_locais() -> Array:
+	if loc == "fazenda":
+		return _corpos_exteriores()
+	var r: Dictionary = vizinhos.residente(loc)
+	return [] if r.is_empty() else [Pegada.humano(Vector2(r.pos))]
+
+## Grade conservadora para planejar rotas. Movimento usa interseção das pegadas.
 func bloqueada(c: Vector2i) -> bool:
-	if loc != "fazenda":
-		if lay.sala_bloqueada(c, loc):
-			var fora: Vector2i = lay.exterior_da_soleira(loc, c)
-			return fora.x < 0 or _bloqueada_exterior(fora)
-		var r: Dictionary = vizinhos.residente(loc)
-		return not r.is_empty() and r.cell == c
-	return _bloqueada_exterior(c)
+	if _bloqueada_fixa(c):
+		return true
+	for r in _corpos_locais():
+		if Pegada.toca_celula(r, c):
+			return true
+	return false
 
 func _bloqueada_exterior(c: Vector2i) -> bool:
 	if lay.bloqueada(c):
 		return true
-	for id in vizinhos.estado.keys():
-		if vizinhos.presente(id) and vizinhos.celula(id) == c:
+	for r in _corpos_exteriores():
+		if Pegada.toca_celula(r, c):
 			return true
 	return false
 
-## celulas que a caixa do pe toca (1 a 4)
 func _celulas_do_pe() -> Array:
-	var r: Array = []
-	for dx in [-5.0, 4.99]:
-		for dy in [-5.0, -0.01]:
-			var c: Vector2i = cell_of(pos + Vector2(dx, dy + 1.0))
-			if not c in r:
-				r.append(c)
-	return r
+	return Pegada.celulas(Pegada.humano(pos))
+
+func _ocupadas_humanos_exterior() -> Array:
+	var out: Array = _celulas_do_pe() if loc == "fazenda" else []
+	for id in vizinhos.estado.keys():
+		if vizinhos.presente(id):
+			out.append_array(Pegada.celulas(Pegada.humano(Vector2(vizinhos.estado[id].pos))))
+	return out
+
+func _ocupadas_aves() -> Array:
+	var out: Array = []
+	if bando != null:
+		for a in bando.birds:
+			out.append_array(Pegada.celulas(Pegada.ave(Vector2(a.pos))))
+	return out
+
+func _ocupadas_zebus() -> Array:
+	var out: Array = []
+	if rebanho != null:
+		for a in rebanho.animais + rebanho.donos:
+			if bool(a.get("ativo", true)):
+				out.append_array(Pegada.celulas(Pegada.zebu(Vector2(a.pos))))
+	return out
 
 ## caixa do pé: 10 px de largura x 6 px de altura (centrada em pos); bloqueia se algum canto cair numa célula bloqueada.
 ## H1: uma obra que termina cria solidos novos; se o jogador estiver dentro da nova pegada (ex.: desmaiou ao ar livre ao lado do canteiro),
@@ -232,10 +276,15 @@ func _garantir_pe_livre() -> void:
 					return
 
 func _pe_livre(p: Vector2) -> bool:
-	for dx in [-5.0, 4.99]:
-		for dy in [-5.0, -0.01]:
-			if bloqueada(cell_of(p + Vector2(dx, dy + 1.0))):
-				return false
+	if not p.is_finite():
+		return false
+	var corpo: Rect2 = Pegada.humano(p)
+	for c in Pegada.celulas(corpo):
+		if _bloqueada_fixa(c):
+			return false
+	for r in _corpos_locais():
+		if corpo.intersects(r):
+			return false
 	return true
 
 ## Passos de no máximo 1 px por eixo impedem saltar uma célula bloqueada.
@@ -409,12 +458,19 @@ static func nome_valido(t: String) -> String:
 
 ## Avanca os moradores em tempo real (chamado pelo laco do jogo e pelos testes).
 func tick_mundo(dt: float) -> void:
-	vizinhos.tick(dt, minute, clima, (day - 1) % 7, _celulas_do_pe() if loc == "fazenda" else [], feira_evento())
+	if not is_finite(dt) or dt <= 0.0:
+		return
+	dt = minf(dt, 0.25)
+	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
+	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento())
 	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
-	bando.sync(galinhas)
-	bando.tick(dt, minute, clima)
+	var humanos: Array = _ocupadas_humanos_exterior()
+	var evitar_aves: Array = humanos + _ocupadas_zebus()
+	bando.sync(galinhas, evitar_aves)
+	bando.tick(dt, minute, clima, evitar_aves)
 	if rebanho != null:
-		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0))
+		_sincroniza_gado()
+		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0), humanos + _ocupadas_aves())
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:
@@ -881,7 +937,7 @@ func _gado_tem_id(id: int) -> bool:
 
 func _sincroniza_gado() -> void:
 	if rebanho != null:
-		rebanho.sync_donos(gado)
+		rebanho.sync_donos(gado, _ocupadas_humanos_exterior() + _ocupadas_aves())
 
 ## Ficha consultavel em qualquer lugar: nao alimenta, nao ordenha e nao modifica o save.
 func status_gado() -> Dictionary:
@@ -1982,7 +2038,7 @@ func dormir(tarde: bool) -> void:
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
 	aves = Aves.ajustar(aves, galinhas)
-	bando.sync(galinhas)
+	bando.sync(galinhas, _ocupadas_humanos_exterior() + _ocupadas_zebus())
 	for tool in prog.servicos.keys():                 # H1: servico de ferramenta pronto -> avisa uma vez (a retirada e no balcao)
 		if day >= int(prog.servicos[tool].pronto) and not bool(prog.servicos[tool].avisado):
 			prog.servicos[tool].avisado = true

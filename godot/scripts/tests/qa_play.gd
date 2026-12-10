@@ -3,6 +3,7 @@ extends Node
 ## captura telas e imprime PASS/FAIL. Uso: godot --path godot -- --qa --qa-out=<pasta>
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Art = preload("res://scripts/art.gd")
+const Apoio = preload("res://scripts/world/apoio_solo.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 var main: Node
 var saida: String = "/tmp/qa"
@@ -26,9 +27,29 @@ func quadros(n: int) -> void:
 func foto(nome: String) -> void:
 	await quadros(3)
 	await RenderingServer.frame_post_draw
+	_verificar_apoio_cena(nome)
 	var img: Image = get_viewport().get_texture().get_image()
 	img.save_png("%s/%s.png" % [saida, nome])
 	print("FOTO ", nome, " ", img.get_size())
+
+## Testa o apoio do renderer efetivo em cada captura de jogo.
+func _verificar_apoio_cena(nome: String) -> void:
+	var w: Node2D = main.world
+	if w == null or w.jogador == null or w.jogador.texture == null:
+		return
+	var firme: bool = true
+	if not w.acao_ativa():
+		firme = absf(w.jogador.offset.y + float(Apoio.linha(w.jogador.texture))) <= 0.01
+	for m in w._moradores.values():
+		var sp: Sprite2D = m.sp
+		if m.no.visible and sp.texture != null:
+			firme = firme and absf(sp.offset.y + float(Apoio.linha(sp.texture))) <= 0.01
+	for grupo in [w._galinhas, w._zebus]:
+		for a in grupo:
+			var sp: Sprite2D = a.sp
+			if a.no.visible and sp.texture != null:
+				firme = firme and absf(sp.position.y + float(Apoio.linha(sp.texture))) <= 0.01
+	ok(firme, "apoio no plano físico da cena: " + nome)
 
 func ir(c: Vector2i) -> void:
 	# SOMENTE para fotos de animacao/ambiente em posicao fixa; a circulacao e provada por caminhar().

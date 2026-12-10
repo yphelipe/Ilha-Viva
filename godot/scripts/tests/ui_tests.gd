@@ -391,7 +391,7 @@ func _criacao() -> void:
 	await process_frame
 	_layout_ok(c, _painel_de(c), "criacao")
 	check(_achar(c, "avatar_feminino") != null and _achar(c, "avatar_masculino") != null, "seletor de avatar existe")
-	check(not (_achar(c, "avatar_feminino") as Button).disabled and (_achar(c, "avatar_masculino") as Button).disabled == not Avatares.disponivel("masculino"), "masculino so habilita com rig completo")
+	check(not (_achar(c, "avatar_feminino") as Button).disabled and (_achar(c, "avatar_masculino") as Button).disabled == (not Avatares.disponivel("masculino")), "masculino so habilita com rig completo")
 	if not Avatares.disponivel("masculino"):
 		c.escolher_avatar("masculino")
 		check(c.avatar == "feminino", "sem rig masculino nao inventa substituto")

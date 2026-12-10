@@ -2,6 +2,7 @@ extends RefCounted
 ## Moradores: rotina por horario (anda de verdade pela grade, sem teleporte), dialogos por amizade/estacao/clima, presentes e amizade.
 ## Dados puros + simulacao; a cena so desenha. Um morador implementado (Teo, vizinho pescador); o sistema e orientado a dados para mais.
 const Defs = preload("res://scripts/sim/defs.gd")
+const Pegada = preload("res://scripts/sim/pegada.gd")
 const T: int = Defs.TILE
 const VEL: float = 34.0                      # px/s (o jogador anda a 70)
 const PONTOS_MAX: int = 1000
@@ -159,6 +160,32 @@ func fixo_na_sala(id: String, loc: String) -> bool:
 func presente(id: String) -> bool:
 	return bool(estado[id].presente)
 
+func _livre_exterior(p: Vector2, evitar: Array) -> bool:
+	for c in Pegada.celulas(Pegada.humano(p)):
+		if lay.bloqueada(c) or c in evitar:
+			return false
+	return true
+
+func _livre_sala(loc: String, p: Vector2, evitar: Array) -> bool:
+	for c in Pegada.celulas(Pegada.humano(p)):
+		if lay.sala_bloqueada(c, loc) or c in evitar:
+			return false
+	return true
+
+func _ocupadas_outros(id: String, externas: Array) -> Array:
+	var out: Array = externas.duplicate()
+	for outro in estado:
+		if outro != id and presente(String(outro)):
+			out.append_array(Pegada.celulas(Pegada.humano(Vector2(estado[outro].pos))))
+	return out
+
+func _caminho_exterior(p: Vector2, destino: Vector2i, evitar: Array) -> Array:
+	var de: Vector2i = _cell_pos(p)
+	var cam: Array = _bfs(de, destino, evitar)
+	if not cam.is_empty() and p.distance_to(_centro(de)) > 0.01:
+		cam.push_front(de)
+	return cam
+
 ## Avanca a rotina em tempo real (dt segundos). `dia_semana_idx`: 0=Seg..6=Dom.
 ## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
 func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}) -> void:
@@ -166,6 +193,7 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 		if DADOS[id].has("fixo") and not bool(DADOS[id].fixo.get("sai_fora_do_horario", false)):
 			continue                    # atendente fixa de uma sala (MM12-1): nao anda pela fazenda (H1: a Lucia sai ao fechar a loja)
 		var e: Dictionary = estado[id]
+		var evitar: Array = _ocupadas_outros(String(id), ocupadas)
 		var tipo: String = tipo_de_dia(dia_semana_idx, clima)
 		if not feira_ev.is_empty() and not barraca_de(id, feira_ev).is_empty():
 			tipo = "feira"                       # dia de feira: quem tem barraca vai a praca, mesmo com mau tempo (barraca coberta)
@@ -177,7 +205,7 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 			var destino: Variant = entrada.cell
 			if destino == null:
 				if bool(e.presente):
-					e.caminho = _bfs(celula(id), Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1]))
+					e.caminho = _caminho_exterior(Vector2(e.pos), Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1]), evitar)
 					e.saindo = true
 				else:
 					e.caminho = []
@@ -186,7 +214,7 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 				if not bool(e.presente):
 					var en: Vector2i = Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1])
 					# Nao materializar o morador na celula ocupada pelos pes do jogador.
-					if en in ocupadas or lay.bloqueada(en):
+					if not _livre_exterior(_centro(en), evitar):
 						e.wp = -1
 						continue
 					e.presente = true
@@ -194,35 +222,41 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 					e.pos = _centro(en)
 					e.saindo = false
 				e.saindo = false
-				e.caminho = _bfs(celula(id), alvo)
-		# anda um pouco pelo caminho; ao terminar um trajeto de saida some (saiu do mapa)
-		var resto: float = VEL * dt
-		while resto > 0.0 and not e.caminho.is_empty():
-			var prox: Vector2 = _centro(e.caminho[0])
-			var d: Vector2 = prox - e.pos
-			if absf(d.x) > absf(d.y):
-				e.facing = "dir" if d.x > 0 else "esq"
-			elif d.length() > 0.01:
-				e.facing = "baixo" if d.y > 0 else "cima"
-			var novo: Vector2 = prox if d.length() <= resto else e.pos + d.normalized() * resto
-			var cel_nova: Vector2i = Vector2i(int(floorf(novo.x / T)), int(floorf((novo.y - 1.0) / T)))
-			if cel_nova != celula(id) and cel_nova in ocupadas:
-				# o jogador esta nessa celula: espera um instante e, se continuar la, contorna por outro caminho (se existir)
+				e.caminho = _caminho_exterior(Vector2(e.pos), alvo, evitar)
+		# Subpassos de até 1px: testa a pegada completa, não só a célula central.
+		if bool(e.presente) and e.caminho.is_empty() and entrada.cell != null:
+			var dest := Vector2i(int(entrada.cell[0]), int(entrada.cell[1]))
+			if Vector2(e.pos).distance_to(_centro(dest)) > 0.05:
 				e.espera = float(e.get("espera", 0.0)) + dt
-				if float(e.espera) > 0.6:
+				if float(e.espera) >= 0.6:
 					e.espera = 0.0
-					var alt: Array = _bfs(celula(id), e.caminho[e.caminho.size() - 1], ocupadas)
+					e.caminho = _caminho_exterior(Vector2(e.pos), dest, evitar)
+		var resto: float = VEL * clampf(dt, 0.0, 0.25)
+		while resto > 0.0001 and not e.caminho.is_empty():
+			var prox: Vector2 = _centro(e.caminho[0])
+			var d: Vector2 = prox - Vector2(e.pos)
+			if d.length() <= 0.0001:
+				e.caminho.pop_front()
+				continue
+			var passo: float = minf(minf(resto, 1.0), d.length())
+			var novo: Vector2 = Vector2(e.pos).move_toward(prox, passo)
+			if not _livre_exterior(novo, evitar):
+				e.espera = float(e.get("espera", 0.0)) + dt
+				if float(e.espera) >= 0.6:
+					e.espera = 0.0
+					var alt: Array = _caminho_exterior(Vector2(e.pos), e.caminho.back(), evitar)
 					if not alt.is_empty():
 						e.caminho = alt
 				break
-			e.espera = 0.0
-			if d.length() <= resto:
-				e.pos = prox
-				resto -= d.length()
-				e.caminho.pop_front()
+			if absf(d.x) > absf(d.y):
+				e.facing = "dir" if d.x > 0 else "esq"
 			else:
-				e.pos = novo
-				resto = 0.0
+				e.facing = "baixo" if d.y > 0 else "cima"
+			e.espera = 0.0
+			e.pos = novo
+			resto -= passo
+			if novo.distance_to(prox) < 0.0001:
+				e.caminho.pop_front()
 		if e.get("saindo", false) and e.caminho.is_empty() and bool(e.presente):
 			var porta := Vector2i(int(DADOS[id].entrada[0]), int(DADOS[id].entrada[1]))
 			if Vector2(e.pos).distance_to(_centro(porta)) < 0.05:
@@ -262,11 +296,11 @@ func preparar_residencia(loc: String, ocupadas: Array = []) -> void:
 	var id: String = String(r.id)
 	var spec: Dictionary = lay.sala_dados(loc).residente
 	var st: Dictionary = estado[id].get("casa", {})
-	if not st.is_empty() and not (r.cell in ocupadas) and not lay.sala_bloqueada(r.cell,loc):
+	if not st.is_empty() and _livre_sala(loc, Vector2(st.pos), ocupadas):
 		return
 	for xy in spec.lugares:
 		var c := Vector2i(int(xy[0]),int(xy[1]))
-		if c in ocupadas or lay.sala_bloqueada(c,loc):
+		if not _livre_sala(loc, _centro(c), ocupadas):
 			continue
 		estado[id].casa = {"pos": _centro(c), "facing": "baixo", "caminho": [], "alvo": Vector2i(-1,-1), "espera": 0.0}
 		return
@@ -327,29 +361,27 @@ func tick_residencias(dt: float, minuto: float, loc_jogador: String, ocupadas: A
 			if float(st.espera) >= 0.6:
 				st.espera = 0.0
 				st.caminho = _bfs_sala(String(loc),de,alvo,evitar)
-		var resto: float = VEL * maxf(0.0,dt)
-		while resto > 0.0 and not st.caminho.is_empty():
+		var resto: float = VEL * clampf(dt, 0.0, 0.25)
+		while resto > 0.0001 and not st.caminho.is_empty():
 			var prox: Vector2 = _centro(st.caminho[0])
 			var delta: Vector2 = prox - Vector2(st.pos)
-			var novo: Vector2 = prox if delta.length() <= resto else Vector2(st.pos) + delta.normalized() * resto
-			var cel: Vector2i = _cell_pos(novo)
-			if cel != _cell_pos(Vector2(st.pos)) and cel in evitar:
+			if delta.length() <= 0.0001:
+				st.caminho.pop_front()
+				continue
+			var passo: float = minf(minf(resto, 1.0), delta.length())
+			var novo: Vector2 = Vector2(st.pos).move_toward(prox, passo)
+			if not _livre_sala(String(loc), novo, evitar):
 				st.caminho = []
 				st.espera = 0.0
 				break
-			if lay.sala_bloqueada(cel,String(loc)):
-				st.caminho = []
-				break
 			if absf(delta.x) > absf(delta.y):
 				st.facing = "dir" if delta.x > 0 else "esq"
-			elif delta.length() > 0.01:
+			else:
 				st.facing = "baixo" if delta.y > 0 else "cima"
 			st.pos = novo
-			if delta.length() <= resto:
-				resto -= delta.length()
+			resto -= passo
+			if novo.distance_to(prox) < 0.0001:
 				st.caminho.pop_front()
-			else:
-				resto = 0.0
 
 func andando(id: String) -> bool:
 	return bool(estado[id].presente) and not estado[id].caminho.is_empty()

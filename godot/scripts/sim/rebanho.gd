@@ -1,8 +1,9 @@
 extends RefCounted
 ## MM14-C | Fauna ambiente da campina leste: dois zebus (animal de fazenda malgaxe) pastando, andando e se afastando com calma de quem chega perto.
-## Sem combate, sem dano, sem captura: o jogador nunca e obstaculo nem ameaca. Estado ambiente (nao entra no save: nasce deterministico a cada carga).
+## Sem combate, sem dano, sem captura: o jogador não é ameaça; a pegada física evita sobreposição. Estado ambiente (nao entra no save: nasce deterministico a cada carga).
 ## Locomocao ligada a DISTANCIA percorrida (1 ciclo de 8 quadros a cada CICLO_PX), entao os pes nao deslizam. Parado = quadro de repouso (arte PixelLab), nunca estatico deslocado.
 const Defs = preload("res://scripts/sim/defs.gd")
+const Pegada = preload("res://scripts/sim/pegada.gd")
 const T: int = Defs.TILE
 const REGIAO := Rect2i(60, 21, 19, 3)           # campina sul da estrada de servico (x 60..78, y 21..23): sem arvores na frente
 const VEL_ANDAR: float = 14.0
@@ -17,9 +18,11 @@ var cells: Dictionary = {}
 var animais: Array[Dictionary] = []          # fauna ambiente (so estes entram nos testes de ambiente)
 var donos: Array[Dictionary] = []            # MM17-H1: zebus comprados (baias do celeiro); inativos ate a compra
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _ocupadas: Array = []
 
-func _init(layout: Object, n: int = 2) -> void:
+func _init(layout: Object, n: int = 2, ocupadas: Array = []) -> void:
 	lay = layout
+	_ocupadas = ocupadas.duplicate()
 	_rng.seed = 424242
 	var cand: Dictionary = {}
 	for y in range(REGIAO.position.y, REGIAO.end.y):
@@ -57,32 +60,60 @@ func _init(layout: Object, n: int = 2) -> void:
 	for k in range(n):
 		var c0: Vector2i = livres[(livres.size() * (2 * k + 1)) / (2 * n)] if not livres.is_empty() else Vector2i.ZERO
 		var pe := Vector2(c0 * T) + Vector2(8, 8)
-		animais.append({"id": "zebu%d" % k, "pos": pe, "facing": "south" if k % 2 == 0 else "east", "estado": "pastar", "t": 3.0 + 2.0 * k, "alvo": pe, "dist": 0.0})
-
-	# MM17-H1: baias dos zebus do celeiro (donos). Inativos ate a compra; mesmo corpo/arte; mansos (nao fogem do jogador).
+		var a: Dictionary = {"id": "zebu%d" % k, "pos": pe, "facing": "south" if k % 2 == 0 else "east", "estado": "pastar", "t": 3.0 + 2.0 * k, "alvo": pe, "dist": 0.0, "ativo": false}
+		ativar_em_livre(a, pe)
+		animais.append(a)
 	for k in range(MAX_DONOS):
-		var c1: Vector2i = livres[(livres.size() * (k + 1)) / (MAX_DONOS + 1) + 3] if livres.size() > 8 else Vector2i.ZERO
+		var indice: int = mini(maxi(livres.size() - 1, 0), (livres.size() * (k + 1)) / (MAX_DONOS + 1) + 3)
+		var c1: Vector2i = livres[indice] if not livres.is_empty() else Vector2i.ZERO
 		var pe1 := Vector2(c1 * T) + Vector2(8, 8)
 		donos.append({"id": "meu%d" % k, "slot": k, "dono": true, "ativo": false, "pos": pe1, "facing": "south", "estado": "pastar", "t": 2.0 + 1.5 * k, "alvo": pe1, "dist": 0.0})
 
-## Ativa um animal-dono por zebu comprado (gado = Array de {id,...}); os demais ficam ocultos e parados.
-func sync_donos(gado: Array) -> void:
+func ativar_em_livre(a: Dictionary, preferido: Vector2) -> bool:
+	var pontos: Array = [preferido]
+	var cs: Array = cells.keys()
+	cs.sort_custom(func(x, y): return x.y < y.y or (x.y == y.y and x.x < y.x))
+	for c in cs:
+		pontos.append(Vector2(c * T) + Vector2(8, 8))
+	for p in pontos:
+		if _mov_livre(a, p):
+			a.pos = p
+			a.alvo = p
+			a.estado = "pastar"
+			a.ativo = true
+			return true
+	return false
+
+## Somente a entrega/ativação inicial busca outro lugar; caminhada nunca teleporta.
+func sync_donos(gado: Array, ocupadas: Array = []) -> void:
+	_ocupadas = ocupadas.duplicate()
 	var ativos: Dictionary = {}
 	for z in gado:
 		ativos[int(z.id)] = true
 	for a in donos:
-		a.ativo = ativos.has(int(a.slot))
+		if not ativos.has(int(a.slot)):
+			a.ativo = false
+	for a in donos:
+		if ativos.has(int(a.slot)) and not bool(a.ativo):
+			ativar_em_livre(a, Vector2(a.pos))
 
 func _livre_celula(c: Vector2i) -> bool:
 	return lay.terreno(c) == "g" and not lay.bloqueada(c)
 
 ## O corpo ocupa ~2 celulas de largura: o pe so e livre se as 4 quinas (+-12 px, +-3 px) estao na campina e fora de obstaculos.
 func pe_livre(p: Vector2) -> bool:
-	for dx in [-12.0, 12.0]:
-		for dy in [-3.0, 3.0]:
-			var c := Vector2i(floori((p.x + dx) / T), floori((p.y + dy) / T))
-			if not cells.has(c):
-				return false
+	for c in Pegada.celulas(Pegada.zebu(p)):
+		if not cells.has(c) or lay.bloqueada(c):
+			return false
+	return true
+
+func _mov_livre(a: Dictionary, p: Vector2) -> bool:
+	var corpo: Rect2 = Pegada.zebu(p)
+	if not pe_livre(p) or Pegada.conflita(corpo, _ocupadas):
+		return false
+	for outro in animais + donos:
+		if String(outro.id) != String(a.id) and bool(outro.get("ativo", true)) and corpo.intersects(Pegada.zebu(Vector2(outro.pos))):
+			return false
 	return true
 
 static func direcao_de(v: Vector2, atual: String) -> String:
@@ -93,10 +124,13 @@ static func direcao_de(v: Vector2, atual: String) -> String:
 	return "south" if v.y > 0.0 else "north"
 
 func _novo_alvo(a: Dictionary) -> void:
+	if cells.is_empty():
+		a.estado = "pastar"
+		return
 	for tentativa in range(12):
 		var c0: Vector2i = cells.keys()[_rng.randi() % cells.size()]
 		var alvo := Vector2(c0 * T) + Vector2(8, 8)
-		if pe_livre(alvo) and alvo.distance_to(a.pos) > 20.0 and _caminho_livre(a.pos, alvo):
+		if _mov_livre(a, alvo) and alvo.distance_to(a.pos) > 20.0 and _caminho_livre(a.pos, alvo):
 			a.alvo = alvo
 			a.estado = "andar"
 			return
@@ -111,9 +145,17 @@ func _caminho_livre(de: Vector2, ate: Vector2) -> bool:
 	return true
 
 ## Avanca o rebanho. `jogador` e o pe do jogador na fazenda (ou Vector2(-9999, -9999) se estiver em outro local); `minuto` = hora do dia (0..1439).
-func tick(dt: float, minuto: float, jogador: Vector2) -> void:
+func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = []) -> void:
+	if not is_finite(dt) or dt <= 0.0:
+		return
+	dt = minf(dt, 0.25)
+	_ocupadas = ocupadas.duplicate()
+	if jogador.x >= 0.0 and jogador.y >= 0.0:
+		_ocupadas.append_array(Pegada.celulas(Pegada.humano(jogador)))
 	var noite: bool = minuto >= 1230.0 or minuto < 330.0
 	for a in animais:
+		if not bool(a.get("ativo", true)) and not ativar_em_livre(a, Vector2(a.pos)):
+			continue
 		var d: float = a.pos.distance_to(jogador)
 		if noite:
 			a.estado = "pastar"                      # dorme em pe, parado (quadro de repouso)
@@ -160,21 +202,29 @@ func _passo(a: Dictionary, dt: float, jogador: Vector2) -> void:
 			_mover(a, fuga, VEL_AFASTAR * dt, true)
 		"andar":
 			var v: Vector2 = a.alvo - a.pos
-			if v.length() <= VEL_ANDAR * dt:
-				a.pos = a.alvo
+			if v.length() <= 0.001:
 				a.estado = "pastar"
 				a.t = 4.0 + _rng.randf() * 5.0
 			else:
-				_mover(a, v.normalized(), VEL_ANDAR * dt, false)
+				_mover(a, v.normalized(), minf(v.length(), VEL_ANDAR * dt), false)
+				if Vector2(a.pos).distance_to(Vector2(a.alvo)) <= 0.001:
+					a.estado = "pastar"
+					a.t = 4.0 + _rng.randf() * 5.0
 
 func _mover(a: Dictionary, dir: Vector2, passo: float, fugindo: bool) -> void:
 	var tent: Array = [dir, Vector2(dir.x, 0.0).normalized(), Vector2(0.0, dir.y).normalized()]
 	for v in tent:
 		if v == Vector2.ZERO or is_nan(v.x):
 			continue
-		var novo: Vector2 = a.pos + v * passo
-		if pe_livre(novo):
-			a.pos = novo
+		var inicio: Vector2 = a.pos
+		var n: int = maxi(1, ceili(passo))
+		var livre: bool = true
+		for i in range(1, n + 1):
+			if not _mov_livre(a, inicio + v * passo * float(i) / float(n)):
+				livre = false
+				break
+		if livre:
+			a.pos = inicio + v * passo
 			a.facing = direcao_de(v, a.facing)
 			a.dist += passo
 			return
