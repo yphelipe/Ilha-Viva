@@ -58,6 +58,7 @@ func rodar() -> void:
 	await process_frame
 	fonte = ThemeDB.fallback_font
 	await _menu()
+	await _manejo_leiteiro()
 	await _itens_e_slots()
 	await _dialogo()
 	await _cozinha()
@@ -110,6 +111,42 @@ func _painel_de(layer: Node) -> Control:
 		if ch is NinePatchRect:
 			return ch
 	return null
+
+func _manejo_leiteiro() -> void:
+	var s = FarmSim.new()
+	var m: CanvasLayer = MenuJogo.new()
+	root.add_child(m)
+	m.abrir(s, fonte, {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8})
+	await process_frame
+	_clica(_achar(m, "aba_aves"))
+	await process_frame
+	_layout_ok(m, _painel_de(m), "animais/galinhas")
+	_clica(_achar(m, "abrir_gado"))
+	await process_frame
+	check(m.aba == "gado" and _textos(m).contains("Construa o celeiro"), "ficha sem celeiro explica desbloqueio")
+	_layout_ok(m, _painel_de(m), "animais/sem_celeiro")
+	s.obras["celeiro"] = {"estado": "pronta", "lote": "sul_a", "pedido": 1, "pronta": 1}
+	m._ir("gado")
+	await process_frame
+	_layout_ok(m, _painel_de(m), "animais/celeiro_vazio")
+	s.gold = 5000
+	s.inv.racao = 20
+	s.comprar("zebu")
+	s.comprar("zebu")
+	s.dormir(false)
+	m._ir("gado")
+	await process_frame
+	var antes: Dictionary = s.para_dict().duplicate(true)
+	check(_textos(m).contains("Mimosa") and _textos(m).contains("Baunilha") and _textos(m).contains("Ração:"), "ficha mostra as duas zebus e o estoque")
+	var b: Button = _achar(m, "manejar_zebu_0") as Button
+	check(b != null and b.disabled, "manejo a distancia desabilitado")
+	_layout_ok(m, _painel_de(m), "animais/duas_zebus")
+	check(s.para_dict() == antes, "consultar animais nao altera save")
+	_clica(_achar(m, "voltar_aves"))
+	await process_frame
+	check(m.aba == "aves", "retorna ao bando")
+	m.queue_free()
+	await process_frame
 
 func _menu() -> void:
 	var s = FarmSim.new()
@@ -532,7 +569,7 @@ func _itens_e_slots() -> void:
 	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
 	# MM10-4: icones PixelLab 32 por item - os aprovados cabem no slot em 1:1; os reprovados continuam com sigla (nunca arte ruim integrada)
 	var com_icone: Array = ["milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe", "mandioca", "semente_mandioca", "madeira", "pedra", "farinha", "fuba", "achard", "batata_doce", "semente_batata_doce"]    # H1: 5 icones PixelLab candidatos + batata-doce (MM17)
-	var sem_icone: Array = ["semente_nabo", "leite"]
+	var sem_icone: Array = ["semente_nabo", "leite", "queijo_fresco"]
 	for iid in com_icone:
 		var di: Dictionary = ItensUi.dados_slot(iid, 1)
 		check(di.icone != null and di.sigla == "", "icone PixelLab de %s cabe no slot (1:1)" % iid)

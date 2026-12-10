@@ -3,7 +3,7 @@ extends RefCounted
 ## Reaproveita as estatisticas persistidas do Progresso. Sem novo schema ou recompensa.
 const Defs = preload("res://scripts/sim/defs.gd")
 const GRUPOS := ["Fazenda", "Natureza", "Pesca", "Cozinha", "Ofícios"]
-const DICAS := ["Colha suas culturas e recolha ovos do galinheiro.",
+const DICAS := ["Colha culturas, ovos e leite.",
 	"Colha flores e frutas e junte recursos no terreno.",
 	"Fisgue os peixes na lagoa, respeitando o estoque.",
 	"Prepare os pratos no fogão da sua casa.",
@@ -16,6 +16,7 @@ static func entradas(grupo: int, stats: Dictionary) -> Array:
 			for cid in Defs.CROPS.keys():
 				_add(out, String(Defs.CROPS[cid].item), stats, ["colheu_" + String(cid), "colheu_estufa_" + String(cid)])
 			_add(out, "ovo", stats, ["ovos"])
+			_add(out, "leite", stats, ["coletou_leite"])
 		1:
 			_add(out, "flor", stats, ["colher_flor"])
 			_add(out, "laranja", stats, ["colher_fruta"])

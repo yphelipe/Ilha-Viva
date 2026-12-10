@@ -27,7 +27,7 @@
 		},
 		"celeiro": {
 			"nome": "Construir o celeiro",
-			"resumo": "Silo de racao que alimenta o bando toda manha e abriga o estoque da propriedade.",
+			"resumo": "Duas baias para zebus leiteiros e silo de ração para os animais da propriedade.",
 			"custo": {
 				"ouro": 900,
 				"madeira": 16,
@@ -44,7 +44,7 @@
 				"vagas_min": 6
 			},
 			"funcao": "silo",
-			"pronto": "O celeiro esta de pe. O silo ja recebe racao.",
+			"pronto": "O celeiro está de pé. Abasteça o silo e encomende zebus na mercearia.",
 			"previa": {
 				"arte": "sprites/celeiro_f3",
 				"ox": 0
@@ -103,6 +103,14 @@
 					"tomate": 3
 				},
 				"qtd": 2,
+				"dias": 1
+			},
+			"queijo_fresco": {
+				"rotulo": "Queijo fresco",
+				"ing": {
+					"leite": 2
+				},
+				"qtd": 1,
 				"dias": 1
 			}
 		}

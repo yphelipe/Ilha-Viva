@@ -881,6 +881,46 @@ func _sincroniza_gado() -> void:
 	if rebanho != null:
 		rebanho.sync_donos(gado)
 
+## Ficha consultavel em qualquer lugar: nao alimenta, nao ordenha e nao modifica o save.
+func status_gado() -> Dictionary:
+	var lista: Array = []
+	var falta: int = 0
+	var leite_pronto: int = 0
+	for z in gado:
+		var alimentada: bool = Gado.alimentada(z, day)
+		var n: int = int(z.leite)
+		if not alimentada:
+			falta += Gado.RACAO_POR_ZEBU
+		# A previsao reflete a regra real de ordenha, inclusive o bonus de afeto.
+		var rendimento: int = n + (1 if n > 0 and int(z.afeto) >= Gado.AFETO_GENEROSA else 0)
+		leite_pronto += rendimento
+		var cel := Vector2i(-1, -1)
+		if rebanho != null:
+			for a in rebanho.donos:
+				if int(a.slot) == int(z.id) and bool(a.ativo):
+					cel = Vector2i(floori(float(a.pos.x) / Defs.TILE), floori(float(a.pos.y) / Defs.TILE))
+					break
+		lista.append({"id": int(z.id), "nome": Gado.nome(int(z.id)), "afeto": int(z.afeto),
+			"alimentada": alimentada, "escovada": not Gado.pode_escovar(z, day),
+			"leite": rendimento, "celula": cel})
+	var vagas: int = Gado.vagas(obras)
+	var pendentes: int = int(entregas.get("zebu", 0))
+	var diario: int = galinhas * Defs.RACAO_POR_GALINHA + gado.size() * Gado.RACAO_POR_ZEBU
+	var total: int = maxi(0, int(inv.get("racao", 0))) + silo
+	return {"animais": lista, "vagas": vagas, "encomendados": pendentes, "faltam_racao": falta,
+		"leite_pronto": leite_pronto, "racao_mochila": int(inv.get("racao", 0)),
+		"silo": silo, "silo_cap": ObrasProp.silo_cap() if vagas > 0 else 0,
+		"racao_diaria": diario, "dias_racao": int(floor(float(total) / float(diario))) if diario > 0 else -1}
+
+## O botao contextual e o mesmo comando fisico; nenhuma acao a distancia.
+func manejar_zebu(slot: int) -> Dictionary:
+	var ctx: Dictionary = contexto()
+	if int(ctx.get("zebu", -1)) != slot or not bool(ctx.get("ok", false)):
+		return {"ok": false, "motivo": "indisponivel"}
+	if String(ctx.get("tipo", "")) not in ["alimentar_zebu", "escovar_zebu", "ordenhar_zebu"]:
+		return {"ok": false, "motivo": "indisponivel"}
+	return usar()
+
 func _ctx_zebu(slot: int) -> Dictionary:
 	var z: Dictionary = _zebu_de_slot(slot)
 	if z.is_empty():

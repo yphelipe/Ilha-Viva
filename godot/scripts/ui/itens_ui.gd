@@ -10,11 +10,11 @@ const CORES_TIPO := {"semente": Color(0.40, 0.58, 0.28), "racao": Color(0.62, 0.
 	"animal": Color(0.86, 0.80, 0.62), "coleta": Color(0.74, 0.40, 0.55), "material": Color(0.55, 0.42, 0.28), "processado": Color(0.80, 0.66, 0.38), "peixe": Color(0.30, 0.50, 0.68), "prato": Color(0.66, 0.30, 0.24)}
 const SIGLAS := {"semente_nabo": "SNb", "semente_tomate": "STm", "racao": "Raç", "nabo": "Nab", "tomate": "Tom", "ovo": "Ovo", "leite": "Lei", "flor": "Flr", "semente_milho": "SMl", "semente_abobora": "SAb", "semente_mandioca": "SMd", "semente_batata_doce": "SBd", "batata_doce": "Bat", "mandioca": "Mnd", "milho": "Mil", "abobora": "Abo", "laranja": "Lrj", "carpa": "Crp", "truta": "Trt",
 	"bagre": "Bag", "omelete": "Oml", "ensopado": "Ens", "salada": "Sal", "truta_ervas": "TrE", "caldo_peixe": "Cld", "bolinho_bagre": "Bol", "sopa_tomate": "Sop",
-	"molho_peixe": "TrM", "adubo": "Adb", "madeira": "Mad", "pedra": "Ped", "farinha": "Far", "fuba": "Fub", "achard": "Ach"}
+	"molho_peixe": "TrM", "adubo": "Adb", "madeira": "Mad", "pedra": "Ped", "farinha": "Far", "fuba": "Fub", "achard": "Ach", "queijo_fresco": "Qjo"}
 const AJUDA := {"semente": "Plante em solo arado na estação certa.", "racao": "Alimente as galinhas junto ao galinheiro.",
 	"insumo": "Adube plantas em crescimento. Regue para ativar.", "cultura": "Venda, cozinhe ou guarde para usar depois.",
 	"animal": "Venda, cozinhe ou use no ninho.", "coleta": "Flores rebrotam após alguns dias.", "material": "Para obras e reformas. Junte galhos e pedras ou compre do Bento.",
-	"processado": "Feito na Casa de Beneficiamento. Vale mais que a colheita crua.",
+	"processado": "Feito na Casa de Beneficiamento. Agrega valor ao produto.",
 	"peixe": "Pesca limitada por dia. Venda ou prepare um prato.", "prato": "Recupera energia. Compare os preços na cozinha."}
 
 static func ids_ordenados(inv: Dictionary) -> Array:
@@ -49,4 +49,8 @@ static func dados_slot(id: String, qtd: int, sel: bool = false, tam: int = Estil
 	return {"id": id, "qtd": qtd, "sel": sel, "icone": ic, "sigla": "" if ic != null else sigla(id), "cor": cor(id) if ic == null else Color(0, 0, 0, 0)}
 
 static func descricao(id: String) -> String:
+	if id == "leite":
+		return "Ordenhe um zebu. Venda ou transforme em queijo."
+	if id == "queijo_fresco":
+		return "Dois leites e um dia na Casa de Beneficiamento."
 	return String(AJUDA.get(String(Defs.ITENS.get(id, {}).get("tipo", "")), ""))

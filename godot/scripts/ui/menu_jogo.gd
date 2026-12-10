@@ -75,6 +75,7 @@ func _ir(id: String) -> void:
 		"pericias": _pericias()
 		"amigos": _amigos()
 		"aves": _aves()
+		"gado": _gado()
 		"opcoes": _opcoes()
 
 ## Mochila: barra de ferramentas (a mesma do HUD) + grade 12x3 de slots + painel de informacao do item selecionado (Stardew melhorado).
@@ -326,10 +327,11 @@ func _planejar() -> void:
 
 ## Ficha do bando, sem substituir o manejo coletivo.
 func _aves() -> void:
+	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver zebus", func() -> void: _ir("gado"), false).name = "abrir_gado"
 	var lista: Array = sim.status_aves()
 	var paginas: int = maxi(1, ceili(float(lista.size()) / 4.0))
 	aves_pagina = clampi(aves_pagina, 0, paginas - 1)
-	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Galinheiro: %d / %d aves adultas | Alimentadas hoje: %d" % [sim.galinhas, sim.vagas_galinheiro, sim.alimentadas], Color(1, 0.86, 0.45))
+	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Galinhas: %d/%d | Alimentadas: %d" % [sim.galinhas, sim.vagas_galinheiro, sim.alimentadas], Color(1, 0.86, 0.45))
 	Estilo.rotulo(corpo, fonte, Vector2(0, 13), "Cuidado opcional; aproxime-se do galinheiro para interagir.")
 	var inicio: int = aves_pagina * 4
 	for i in range(inicio, mini(inicio + 4, lista.size())):
@@ -347,6 +349,46 @@ func _aves() -> void:
 		Estilo.rotulo(corpo, fonte, Vector2(80, 179), "%d / %d" % [aves_pagina + 1, paginas])
 		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 176), Vector2(68, 18), "Próxima", func() -> void: _pagina_aves(1), false)
 		proxima.disabled = aves_pagina + 1 >= paginas
+
+## Manejo leiteiro: consulta e acao fisica explicitamente separadas.
+func _gado() -> void:
+	var r: Dictionary = sim.status_gado()
+	var ouro := Color(1, 0.86, 0.45)
+	var verde := Color(0.65, 0.95, 0.65)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Zebus: %d/%d | Encomendados: %d" % [r.animais.size(), r.vagas, r.encomendados], ouro)
+	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver galinhas", func() -> void: _ir("aves"), false).name = "voltar_aves"
+	if int(r.vagas) == 0:
+		Estilo.rotulo(corpo, fonte, Vector2(0, 26), "Construa o celeiro em um dos lotes do sul.")
+		Estilo.rotulo(corpo, fonte, Vector2(0, 42), "Depois encomende zebus leiteiros na mercearia.")
+		return
+	Estilo.rotulo(corpo, fonte, Vector2(0, 25), "Ração: %d na mochila | Silo: %d/%d" % [r.racao_mochila, r.silo, r.silo_cap])
+	Estilo.rotulo(corpo, fonte, Vector2(0, 40), "Consumo do rebanho e aves: %d/dia | Estoque: %s" % [r.racao_diaria, ("%d dias" % int(r.dias_racao)) if int(r.dias_racao) >= 0 else "sem consumo"])
+	Estilo.rotulo(corpo, fonte, Vector2(0, 55), "Leite pronto: %d | Ração ainda necessária hoje: %d" % [r.leite_pronto, r.faltam_racao], verde)
+	if r.animais.is_empty():
+		Estilo.rotulo(corpo, fonte, Vector2(0, 78), "Encomende na mercearia; a entrega ocorre amanhã.")
+		return
+	for i in range(r.animais.size()):
+		var a: Dictionary = r.animais[i]
+		var id: int = int(a.id)
+		var y: float = 76.0 + float(i) * 44.0
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | Afeto %d/10 | Leite %d" % [a.nome, a.afeto, a.leite], ouro)
+		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), "%s | %s" % ["Alimentada" if a.alimentada else "Precisa de ração", "Escovada" if a.escovada else "Sem escovação"])
+		var c: Vector2i = a.celula
+		var local: String = "Campina leste (%d, %d)" % [c.x + 1, c.y + 1] if c.x >= 0 else "Local não identificado"
+		Estilo.rotulo(corpo, fonte, Vector2(0, y + 24), local)
+		var ctx: Dictionary = sim.contexto()
+		var alvo: bool = int(ctx.get("zebu", -1)) == id
+		var rot: String = {"alimentar_zebu": "Alimentar", "escovar_zebu": "Escovar", "ordenhar_zebu": "Ordenhar"}.get(String(ctx.get("tipo", "")), "Cuidar") if alvo else "Aproxime-se"
+		var b: Button = Estilo.botao(corpo, fonte, Vector2(310, y + 4), Vector2(104, 20), rot, func() -> void: _manejar_zebu(id), false)
+		b.name = "manejar_zebu_%d" % id
+		b.disabled = not alvo or not bool(ctx.get("ok", false))
+	Estilo.rotulo(corpo, fonte, Vector2(0, 172), "Use a mão livre diante do animal para cuidar.")
+	Estilo.rotulo(corpo, fonte, Vector2(0, 186), "2 leites + 1 dia na Casa de Beneficiamento = queijo.")
+
+func _manejar_zebu(id: int) -> void:
+	var r: Dictionary = sim.manejar_zebu(id)
+	_ir("gado")
+	status.text = "Manejo realizado." if r.ok else "Aproxime-se do animal."
 
 func _pagina_aves(delta: int) -> void:
 	aves_pagina += delta

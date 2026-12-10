@@ -117,6 +117,16 @@ func rodar() -> void:
 	check(s.beneficio.is_empty(), "fila esvazia ao recolher")
 	check(Colecoes.descoberto(s.prog.stats, "farinha") and int(s.prog.stats.get("beneficiou_farinha", 0)) == int(s.inv.farinha) - qtd0, "caderno: somente produtos efetivamente recolhidos contam")
 	check(ben_antes != s.para_dict(), "estado mudou")
+	# Cadeia leiteira: compra/ordenha registradas no gado_tests; bancada real transforma leite.
+	s.inv.leite = 2
+	var d_queijo: Dictionary = s.para_dict().duplicate(true)
+	check(ObrasProp.ben_iniciar(s, "queijo_fresco").ok and int(s.inv.leite) == 0, "queijo consome dois leites")
+	check(ObrasProp.ben_recolher(s).motivo == "nada_pronto" and not Colecoes.descoberto(s.prog.stats, "queijo_fresco"), "queijo exige esperar e recolher")
+	var sq = novo()
+	check(sq.de_dict(s.para_dict()) == "" and sq.beneficio.size() == 1 and sq.beneficio[0].r == "queijo_fresco", "fila de queijo persiste no save")
+	s.dormir(false)
+	check(ObrasProp.ben_recolher(s).ok and int(s.inv.queijo_fresco) == 1 and Colecoes.descoberto(s.prog.stats, "queijo_fresco"), "recolher registra queijo")
+	check(s.para_dict() != d_queijo and s.preco_venda("queijo_fresco") >= 185, "produto vendavel com valor agregado")
 	# ---- celeiro em lote
 	ficar(s, Vector2i(6, 33), "cima")
 	check(String(s.lay.gatilho(s.alvo()).get("lote", "")) == "sul_a", "placa do lote sul_a")

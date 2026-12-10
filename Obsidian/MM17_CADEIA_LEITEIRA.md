@@ -1,0 +1,11 @@
+# MM17 | Cadeia leiteira e manejo diário
+
+Base 692c02c (catálogo de animações candidato). Continuação da direção pela experiência do jogador: sistemas agrícolas, pecuária e ofícios conectados; estudo já versionado da referência Stardew (N01/F05, sem reproduzir assets ou preços). A pecuária de zebus do Claude era funcional, mas a interface Animais só exibia galinhas. O leite era vendável/comestível, sem registro no caderno nem processamento.
+
+## Entrega candidata
+- Animais > Ver zebus: fichas de cada animal com afeto, alimentação, escovação, rendimento de leite pronto (inclui bônus), localização atual na campina, capacidade e encomendas. Estoque de ração mochila/silo e consumo diário combinado de aves adultas + zebus, projeção inteira de dias sem novas compras (não considera futuras entregas/nascimentos). Ações só diante do animal, com mão livre, pelo mesmo contexto e método usar(); consulta não altera estado.
+- Leite registrado no Caderno de Descobertas somente na ordenha real (stat coletou_leite já gravada pela base). Preserva histórico.
+- Casa de Beneficiamento: novo queijo fresco, 2 leites (140 moedas base) -> 1 queijo (185), 1 dia, uma das duas bancadas existentes. Margem bruta adicional 45 / 140 = 32,14%, compatível com regras de receitas (25-60%) e capacidade. Não é simulação de lucratividade de carreira; saturação/preços da feira continuam válidos. Novo item mantém esquema v12; builds anteriores podem não reconhecer o novo ID, não reverter save após usar a feature.
+- Validação do gado rejeita números fracionários/não finitos e datas fora de [-1,dia]; estado válido antigo permanece.
+- Interface usa a sigla existente "Lei" e nova "Qjo" até gerar os ícones PixelLab; nenhum sprite novo nem placeholder desenhado. Não afirmar arte pronta. Produção/seleção de baia física própria próxima ao celeiro, abrigo climático, cria, animações de ordenha e revisão do mapa continuam pendentes: os animais comprados permanecem na campina leste como no sistema original, não inventar que já pastam no lote.
+- Testes ampliados: consulta sem alteração, ação física, leite no caderno, quantidade de ração, save, processamento, layout nas três situações e retorno a galinhas. CI candidata pendente. Nenhum crédito consumido, nenhum ledger/PNG modificado, não mexer no head Claude até validar e conferir divergências.

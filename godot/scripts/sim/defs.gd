@@ -143,6 +143,7 @@ const ITENS := {
 	"farinha": {"nome": "Farinha de mandioca", "tipo": "processado", "venda": 190},   # MM17-H1: Casa de Beneficiamento (ver data/projetos_propriedade.json)
 	"fuba": {"nome": "Fubá de milho", "tipo": "processado", "venda": 150},
 	"achard": {"nome": "Achard de tomate", "tipo": "processado", "venda": 170},
+	"queijo_fresco": {"nome": "Queijo fresco", "tipo": "processado", "venda": 185},
 }
 ## Pratos: valor base <= venda dos ingredientes; feiras permitem oportunidade sazonal limitada (MM09-A).
 const RECEITAS := [

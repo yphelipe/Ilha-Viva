@@ -72,7 +72,7 @@ static func silo_amanhecer(rebanho: Array, silo: int, dia: int) -> Dictionary:
 static func validar(d: Variant, dia: int, vagas_celeiro: int) -> String:
 	if not d is Array:
 		return "gado invalido"
-	if d.size() > VAGAS_CELEIRO:
+	if d.size() > VAGAS_CELEIRO or (vagas_celeiro > 0 and d.size() > vagas_celeiro):
 		return "gado acima das baias"
 	if d.size() > 0 and vagas_celeiro <= 0:
 		return "gado sem celeiro"
@@ -83,13 +83,15 @@ static func validar(d: Variant, dia: int, vagas_celeiro: int) -> String:
 		for k in ["id", "afeto", "alim", "carinho", "leite"]:
 			if not z.has(k) or not (z[k] is int or z[k] is float):
 				return "zebu sem campo " + k
+			if not is_finite(float(z[k])) or float(z[k]) != floorf(float(z[k])):
+				return "zebu com valor nao inteiro " + k
 		if int(z.id) < 0 or int(z.id) >= VAGAS_CELEIRO or vistos.has(int(z.id)):
 			return "zebu com id invalido"
 		vistos[int(z.id)] = true
 		if int(z.afeto) < 0 or int(z.afeto) > AFETO_MAX or int(z.leite) < 0 or int(z.leite) > LEITE_MAX:
 			return "zebu fora de faixa"
-		if int(z.alim) > dia or int(z.carinho) > dia:
-			return "zebu no futuro"
+		if int(z.alim) < -1 or int(z.carinho) < -1 or int(z.alim) > dia or int(z.carinho) > dia:
+			return "zebu com data invalida"
 	return ""
 
 static func normalizar(d: Array) -> Array:

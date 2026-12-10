@@ -5,6 +5,8 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Rebanho = preload("res://scripts/sim/rebanho.gd")
+const Colecoes = preload("res://scripts/sim/colecoes.gd")
+const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
 var falhas: int = 0
 var checks: int = 0
 
@@ -45,6 +47,11 @@ func rodar() -> void:
 	s.dormir(false)
 	check(s.gado.size() == 2 and s.entregas.is_empty(), "duas zebus chegaram")
 	check(int(s.gado[0].alim) == s.day and int(s.gado[0].leite) == 0, "chega alimentada e sem leite")
+	var antes_ficha: Dictionary = s.para_dict().duplicate(true)
+	var ficha: Dictionary = s.status_gado()
+	check(ficha.animais.size() == 2 and ficha.vagas == 2 and ficha.encomendados == 0, "ficha mostra os animais comprados")
+	check(ficha.racao_diaria == s.galinhas + 4 and ficha.dias_racao == int(floor(float(s.inv.racao + s.silo) / float(ficha.racao_diaria))), "previsao de racao inclui aves e zebus")
+	check(not s.manejar_zebu(0).ok and s.para_dict() == antes_ficha, "consulta e manejo remoto nao mudam estado")
 	# --- rebanho: donos ativos, mansos
 	var ativos: int = 0
 	for a in s.rebanho.donos:
@@ -68,8 +75,8 @@ func rodar() -> void:
 	_zebu_perto(s2, 0)
 	var c1: Dictionary = s2.contexto()
 	check(c1.tipo == "escovar_zebu" and c1.ok, "zebu alimentada de manha: oferece escovar")
-	var u: Dictionary = s2.usar()
-	check(u.ok and int(s2.gado[0].afeto) == afeto0 + 1, "escovar sobe o afeto")
+	var u: Dictionary = s2.manejar_zebu(0)
+	check(u.ok and int(s2.gado[0].afeto) == afeto0 + 1, "manejo fisico escova e sobe o afeto")
 	check(s2.contexto().tipo == "zebu_info" and not s2.usar().ok, "so escova uma vez por dia (negativo)")
 	s2.dormir(false)       # alimentada na chegada (dia anterior), so produz se alimentada HOJE
 	check(int(s2.gado[0].leite) == 1, "noite: alimentada hoje -> 1 leite")
@@ -77,7 +84,9 @@ func rodar() -> void:
 	var c2: Dictionary = s2.contexto()
 	check(c2.tipo == "ordenhar_zebu" and c2.ok, "ordenhar disponivel")
 	var l0: int = int(s2.inv.get("leite", 0))
+	check(not Colecoes.descoberto(s2.prog.stats, "leite"), "estoque no animal ainda nao registra descoberta")
 	check(s2.usar().ok and int(s2.inv.leite) == l0 + 1 and int(s2.gado[0].leite) == 0, "ordenhar coloca leite no inventario")
+	check(Colecoes.descoberto(s2.prog.stats, "leite"), "caderno registra leite efetivamente ordenhado")
 	var c3: Dictionary = s2.contexto()
 	check(c3.tipo == "alimentar_zebu" and c3.ok, "novo dia sem ração dada: pede ração")
 	var rac: int = int(s2.inv.racao)
@@ -122,6 +131,12 @@ func rodar() -> void:
 	var ruim: Dictionary = d.duplicate(true)
 	ruim.gado[0].afeto = 99
 	check(FarmSim.validar(ruim) != "", "afeto fora de faixa recusado")
+	var fracao: Dictionary = d.duplicate(true)
+	fracao.gado[0].afeto = 1.5
+	check(FarmSim.validar(fracao) != "", "afeto fracionario nao pode ser truncado")
+	fracao = d.duplicate(true)
+	fracao.gado[0].alim = -99
+	check(FarmSim.validar(fracao) != "", "data de alimentacao invalida recusada")
 	var ruim2: Dictionary = d.duplicate(true)
 	ruim2.obras = {}
 	check(FarmSim.validar(ruim2) != "", "gado sem celeiro recusado")

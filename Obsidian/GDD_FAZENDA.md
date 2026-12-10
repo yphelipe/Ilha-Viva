@@ -309,3 +309,7 @@ Arquivo APKS fornecido por Yan: 419.940.074 bytes, v1.6.15.3 (245), três APKs, 
 
 ## MM17 | Continuação estudo APKS: animações e correções visíveis
 Reaberta a cópia do APKS: truncada no fim do banco de música, mas 3.550 XNB recuperados antes da interrupção. Métricas visuais agregadas e limites em `Obsidian/MM17_ANIMACOES_CATALOGO.md`. Catálogo de 5 atores e 391 arquivos próprios PixelLab, estado/direção/quadros reais. Corrige Bento deslizando parado ao sul (sequência 01..06, procura anterior exigia 00). Bloqueio de ações usa duração real de 9/14 s, antes 0,57 s; preserva FPS, escala, espelhamento e caminhada por distância do zebu. Gate regenerável e testes em CI, JSON obrigatório no APK. Nenhuma nova arte ou crédito, save intacto. Base b750419, branch candidata novo-rpg/mm17-estudo-animacoes. Não afirmar ganho de performance ou S23 aprovado sem medição.
+
+
+## MM17 | Cadeia leiteira e manejo por animal (candidato Jarbas)
+Sobre 692c02c: Animais > Ver zebus, ficha e previsão de ração diária para aves e zebus, ações físicas pelo contexto, leite no caderno, queijo fresco (2 leites -> 1 queijo, 1 dia, 185 moedas, margem base +32,14%). Validação de save de gado mais estrita, testes de UI/simulação e processamento. Sem nova arte; leite/queijo usam sigla provisória, ícones PixelLab pendentes. Localização dos animais ainda campina leste; abrigo real, baias no mapa e animações próprias pendentes. Preservados saves válidos, regras de orçamento e aparência. Ver Obsidian/MM17_CADEIA_LEITEIRA.md. Branch novo-rpg/mm17-cadeia-leiteira, CI pendente.
