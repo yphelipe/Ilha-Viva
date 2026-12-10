@@ -1,0 +1,42 @@
+name: Ilha Viva MCP - smoke
+on:
+  push:
+    branches: ['novo-rpg/mm17-mcp-*', 'claude/novo-rpg-**']
+    paths: ['tools/mcp_ilha_viva.py', 'tools/test_mcp_ilha_viva.py', 'tools/requirements-mcp.txt', '.mcp.json', '.github/workflows/mcp-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  protocolo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install -r tools/requirements-mcp.txt
+      - run: python tools/test_mcp_ilha_viva.py
+  godot-captura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.6.3-stable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install -r tools/requirements-mcp.txt
+      - name: Instalar Godot e display virtual
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Importar projeto
+        run: |
+          "$GODOT" --headless --path godot --import 2>&1 | tee mcp-import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' mcp-import.log; then exit 1; fi
+      - name: Captura e teste por MCP real
+        run: python tools/test_mcp_ilha_viva.py --captura

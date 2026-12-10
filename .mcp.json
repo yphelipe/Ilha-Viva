@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ilha-viva": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "tools/mcp_ilha_viva.py"
+      ],
+      "timeout": 130000
+    }
+  }
+}
