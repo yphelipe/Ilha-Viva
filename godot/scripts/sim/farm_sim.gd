@@ -1437,20 +1437,11 @@ func pedido_viavel(item: String, qtd: int, prazo: int = Defs.PEDIDO_PRAZO_DIAS) 
 	if tipo == "processado":
 		if not ObrasProp.pronta(obras, "reforma_cabana"):
 			return false
-		var receita: Dictionary = ObrasProp.receitas().get(item, {})
-		if receita.is_empty() or int(receita.dias) > prazo:
+		var plano: Dictionary = ObrasProp.ben_planejar(beneficio, item, falta, day, prazo)
+		if not plano.viavel:
 			return false
-		var prontos: int = 0
-		for e in beneficio:
-			if String(e.r) == item and int(e.pronto) <= day + prazo:
-				prontos += int(receita.qtd)
-		if prontos >= falta:
-			return true
-		var lotes: int = ceili(float(falta - prontos) / float(int(receita.qtd)))
-		if lotes > ObrasProp.capacidade_beneficio() - beneficio.size():
-			return false
-		for k in receita.ing:
-			if not pedido_viavel(String(k), int(receita.ing[k]) * lotes, prazo - int(receita.dias)):
+		for k in plano.ingredientes:
+			if not pedido_viavel(String(k), int(plano.ingredientes[k]), int(plano.prazo_ingredientes)):
 				return false
 		return true
 	if tipo == "prato":
