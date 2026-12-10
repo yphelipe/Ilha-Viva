@@ -463,7 +463,7 @@ func tick_mundo(dt: float) -> void:
 		return
 	dt = minf(dt, 0.25)
 	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
-	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento())
+	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento(), day)
 	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
 	var humanos: Array = _ocupadas_humanos_exterior()
 	var evitar_aves: Array = humanos + _ocupadas_zebus()
