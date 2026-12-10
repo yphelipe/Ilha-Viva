@@ -360,6 +360,8 @@ jobs:
       GODOT_SILENCE_ROOT_WARNING: '1'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: android-actions/setup-android@v3
@@ -393,7 +395,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
-          python3 -m pip install --user Pillow
+          python -m pip install Pillow
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out"
       - uses: actions/upload-artifact@v4
         if: always()

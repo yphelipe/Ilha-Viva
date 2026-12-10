@@ -29,7 +29,7 @@ adb exec-out screencap -p > "$OUT/android-boot.png"
 adb logcat -d -v brief > "$OUT/logcat.txt"
 test "$OK" = 1
 adb shell pidof "$PKG" | tee "$OUT/pid.txt" | grep -E '[0-9]+'
-grep -E "(mResumedActivity|topResumedActivity).*$PKG" "$OUT/activities.txt" || grep -F "$PKG" "$OUT/activities.txt"
+grep -E "(mResumedActivity|topResumedActivity).*$PKG" "$OUT/activities.txt"
 if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat.txt"; then exit 1; fi
 python tools/check_boot_imagem.py "$OUT/android-boot.png"
 echo ANDROID_BOOT_OK
