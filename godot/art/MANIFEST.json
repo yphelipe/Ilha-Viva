@@ -15614,6 +15614,42 @@
    "source": "PixelLab create-character-state + /characters/animations v3 walking (tools/integrar_lucia.py)",
    "status": "candidato",
    "note": "lucia caminhada west quadro gerado 7"
+  },
+  "sprites/fachada_casad_p2": {
+   "file": "godot/art/sprites/fachada_casad_p2.png",
+   "w": 104,
+   "h": 82,
+   "sha256": "c6fe7f4be9f8f6f73f00be8f9eba2940d7d8d51018ca6b3af3174cb56d351456",
+   "pixellab_job": "H1_fachada_casad_p2:sync",
+   "ledger_id": "H1_fachada_casad_p2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "front elevation of a small rural general store, warm timber frame and plaster walls, planked wooden door with glass wind"
+  },
+  "sprites/fachada_casad_p3": {
+   "file": "godot/art/sprites/fachada_casad_p3.png",
+   "w": 96,
+   "h": 81,
+   "sha256": "b75c154fbe07f1f4ef96bd40d735ea8125976ece2e96173e928c4dfdcf6340a4",
+   "pixellab_job": "H1_fachada_casad_p3:sync",
+   "ledger_id": "H1_fachada_casad_p3",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "perfectly symmetrical straight-on front elevation of a small timber and plaster cottage with warm brown shingle roof, ga"
+  },
+  "sprites/retrato_lucia_b": {
+   "file": "godot/art/sprites/retrato_lucia_b.png",
+   "w": 48,
+   "h": 61,
+   "sha256": "32d81af4fc016c5f3cb549ec51512225c73fe6fb9652df67000715166ea78d32",
+   "pixellab_job": "H1_retrato_lucia_b:sync",
+   "ledger_id": "H1_retrato_lucia_b",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "dialogue bust portrait of a friendly middle-aged woman shopkeeper, brown hair in a low bun, round glasses, warm smile, w"
   }
  }
 }

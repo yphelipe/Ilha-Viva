@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 971.8,
- "balance_verified_at": "2026-12-10T02:49:41.019957+00:00",
+ "balance_verified": 968.8,
+ "balance_verified_at": "2026-12-10T13:48:58.908078+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -5698,6 +5698,71 @@
    "job_id": "8e54922d-a0e3-4f95-b03c-dd4c5c062f63",
    "actual": 1.0,
    "balance_after": 971.8
+  },
+  {
+   "id": "H1_fachada_casad_p1",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "bitforge",
+   "status": "failed",
+   "endpoint": "/create-image-bitforge",
+   "note": "front elevation of a small rural general store, warm timber frame and plaster walls, planked wooden door with glass wind",
+   "balance_before": 971.8,
+   "created": "2026-12-10T13:47:05.134277+00:00",
+   "job_id": "H1_fachada_casad_p1:http422",
+   "error": "{\"detail\": \"style_image must be exactly the canvas size: expected 112x96, got 256x192. Regenerate or pad the style image to 112x96, or set the canvas to 256x192.\"}",
+   "actual": 0.0,
+   "balance_after": 971.8
+  },
+  {
+   "id": "H1_fachada_casad_p2",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "front elevation of a small rural general store, warm timber frame and plaster walls, planked wooden door with glass wind",
+   "balance_before": 971.8,
+   "created": "2026-12-10T13:47:16.792052+00:00",
+   "job_id": "H1_fachada_casad_p2:sync",
+   "actual": 1.0,
+   "balance_after": 970.8
+  },
+  {
+   "id": "H1_fachada_casad_p3",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "perfectly symmetrical straight-on front elevation of a small timber and plaster cottage with warm brown shingle roof, ga",
+   "balance_before": 970.8,
+   "created": "2026-12-10T13:48:01.740537+00:00",
+   "job_id": "H1_fachada_casad_p3:sync",
+   "actual": 1.0,
+   "balance_after": 969.8
+  },
+  {
+   "id": "H1_retrato_lucia_b",
+   "lot": "H1",
+   "category": "personagens",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "dialogue bust portrait of a friendly middle-aged woman shopkeeper, brown hair in a low bun, round glasses, warm smile, w",
+   "balance_before": 969.8,
+   "created": "2026-12-10T13:48:40.538916+00:00",
+   "job_id": "H1_retrato_lucia_b:sync",
+   "actual": 1.0,
+   "balance_after": 968.8
   }
  ]
 }

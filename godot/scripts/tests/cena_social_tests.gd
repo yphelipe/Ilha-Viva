@@ -1,5 +1,5 @@
 extends SceneTree
-## H1: acontecimento social da Lucia na praca: regras de disparo (so quando faz sentido), cena em dados sem teleporte ("atual"), amizade UMA vez, retrato so de quem tem arte.
+## H1: acontecimento social da Lucia na praca: regras de disparo (so quando faz sentido), cena em dados sem teleporte ("atual"), amizade UMA vez, retrato so de quem tem arte (jogadora nao => nada de placeholder).
 ## godot --headless --path godot -s res://scripts/tests/cena_social_tests.gd
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const CenaDirigida = preload("res://scripts/sim/cena_dirigida.gd")
@@ -67,7 +67,7 @@ func rodar() -> void:
 	check(vistos.has("jogador") and vistos.has("lucia"), "as duas falam")
 	# ---------- retrato: so quem tem arte PixelLab (Teo sim; Lucia/jogadora nao => nada de placeholder)
 	check(ResourceLoader.exists("res://art/sprites/retrato_teo_b.png"), "Teo tem retrato PixelLab")
-	check(not ResourceLoader.exists("res://art/sprites/retrato_lucia_b.png"), "Lucia ainda NAO tem retrato (lacuna registrada, sem placeholder)")
+	check(ResourceLoader.exists("res://art/sprites/retrato_lucia_b.png"), "Lucia tem retrato PixelLab (H1_retrato_lucia_b, candidato nao aprovado)")
 	# ---------- regras de disparo
 	s = FarmSim.new()
 	_cenario(s, 3)

@@ -1,0 +1,1 @@
+{"detail": "style_image must be exactly the canvas size: expected 112x96, got 256x192. Regenerate or pad the style image to 112x96, or set the canvas to 256x192."}
