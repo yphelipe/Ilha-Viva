@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "source": {
+    "session_bytes": 275038208,
+    "session_sha256": "af3e4aff2a2acf00f4bb27e5172ac633b04492e449da2e52ca1a277230feedd5",
+    "complete_archive": false,
+    "complete_splits": [
+      "base.apk",
+      "split_config.arm64_v8a.apk"
+    ],
+    "partial_split_content_bytes": 216279563,
+    "xnb_members_recovered": 3550,
+    "map_tbin_read": 259,
+    "map_property_errors": 0
+  },
+  "lighting": {
+    "AmbientLight": {
+      "maps": 43,
+      "valid_rgb_triplets": 43,
+      "distinct_triplets": 25
+    },
+    "AmbientNightLight": {
+      "maps": 6
+    },
+    "Light": {
+      "maps": 35,
+      "numeric_triplets": 311
+    },
+    "DayTiles": {
+      "maps": 40,
+      "groups_of_4": 336
+    },
+    "NightTiles": {
+      "maps": 40,
+      "groups_of_4": 338
+    },
+    "day_night_paired_maps": 40,
+    "identical_layer_coordinate_sets": 39,
+    "paired_layer_coordinate_count": 336,
+    "IgnoreLightingTiles": 5,
+    "forceLoadPathLayerLights": 4
+  },
+  "decoration": {
+    "FloorIDs": 19,
+    "WallIDs": 18,
+    "SeasonOverride": 18,
+    "Spring_Objects": 42,
+    "Summer_Objects": 42,
+    "Fall_Objects": 42,
+    "Winter_Objects": 41
+  },
+  "method": "Raw ZIP local entries and deflate recovery, XNB LZ4, tBIN10 map-level typed properties; syntactic groups only, no copying values or tiles. Counts are not runtime proof."
+}
