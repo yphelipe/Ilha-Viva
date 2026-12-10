@@ -731,15 +731,30 @@ func h1_cena_social(sim: RefCounted) -> void:
 	await quadros(3)
 	ok(sim.pos == p0 and (sim.vizinhos.estado["lucia"].pos as Vector2) == l0, "ninguem teleportou ao iniciar (jogadora %s, Lucia %s)" % [str(sim.pos), str(sim.vizinhos.estado["lucia"].pos)])
 	var falas: int = 0
-	var sem_retrato: bool = true
+	var retratos_lucia: int = 0
+	var falas_jogadora_sem_retrato: int = 0
+	# O roteiro lucia_praca possui tres falas da Lucia e uma da jogadora.
+	# Conferir o ator e a textura efetivamente renderizada, nao apenas a visibilidade.
+	var atores: Array[String] = ["lucia", "jogador", "lucia", "lucia"]
 	for i in range(3000):
 		await get_tree().process_frame
 		if main.cena == null:
 			break
 		if main.cena._aguarda_fala:
 			falas += 1
-			if main.cena.retrato.visible:
-				sem_retrato = false
+			if falas <= atores.size():
+				var ator: String = atores[falas - 1]
+				var retrato_visivel: bool = main.cena.retrato.visible
+				var moldura_visivel: bool = main.cena.moldura.visible
+				if ator == "lucia":
+					var correto: bool = retrato_visivel and moldura_visivel and main.cena.retrato.texture == Art.tex("sprites/retrato_lucia_b") and main.cena.retrato.texture != null
+					ok(main.cena.nome.text == "Lúcia" and correto, "Lucia: fala %d exibe o proprio retrato PixelLab" % falas)
+					if correto:
+						retratos_lucia += 1
+				else:
+					ok(main.cena.nome.text == String(sim.nome) and not retrato_visivel and not moldura_visivel, "Jogadora: fala sem retrato ou moldura de outro personagem")
+					if not retrato_visivel and not moldura_visivel:
+						falas_jogadora_sem_retrato += 1
 			if falas == 1:
 				await foto("h1_lucia_cena_fala")
 			while main.cena != null and main.cena._tempo_fala < 0.3:
@@ -747,7 +762,7 @@ func h1_cena_social(sim: RefCounted) -> void:
 			main.cena.confirmar()
 			await get_tree().process_frame
 	ok(falas == 4 and main.cena == null and not main.pausado, "4 falas confirmadas e o jogo voltou (%d)" % falas)
-	ok(sem_retrato, "Lucia e a jogadora falam sem retrato (lacuna registrada, sem placeholder)")
+	ok(retratos_lucia == 3 and falas_jogadora_sem_retrato == 1, "3 retratos corretos da Lucia e 1 fala da jogadora sem placeholder")
 	ok(sim.pos == p0, "a jogadora termina onde comecou")
 	ok(sim.cena_vista("lucia_praca") and int(sim.vizinhos.amizades["lucia"].pontos) - antes == 15, "cena marcada e amizade +15 (%d -> %d)" % [antes, int(sim.vizinhos.amizades["lucia"].pontos)])
 	ok(sim.cena_social_pronta() == "", "nao dispara de novo")

@@ -65,7 +65,7 @@ func rodar() -> void:
 	check(c.fim and falas == 4, "a cena termina com 4 falas (%d)" % falas)
 	check(c.atores.jogador == Vector2(58, 22), "a jogadora fica onde estava (nao andou nem teleportou)")
 	check(vistos.has("jogador") and vistos.has("lucia"), "as duas falam")
-	# ---------- retrato: so quem tem arte PixelLab (Teo sim; Lucia/jogadora nao => nada de placeholder)
+	# ---------- retrato: Teo e Lucia tem arte PixelLab; jogadora ainda sem retrato proprio
 	check(ResourceLoader.exists("res://art/sprites/retrato_teo_b.png"), "Teo tem retrato PixelLab")
 	check(ResourceLoader.exists("res://art/sprites/retrato_lucia_b.png"), "Lucia tem retrato PixelLab (H1_retrato_lucia_b, candidato nao aprovado)")
 	# ---------- regras de disparo
