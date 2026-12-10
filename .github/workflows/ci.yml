@@ -87,6 +87,11 @@ jobs:
           timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee obras_prop.log
           grep -qx OBRAS_PROP_OK obras_prop.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' obras_prop.log; then exit 1; fi
+      - name: "MM17 - economia de obras, beneficiamento e estufa (bot opt-in)"
+        run: |
+          timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/economia_obras_tests.gd 2>&1 | tee economia_obras.log
+          grep -qx ECONOMIA_OBRAS_OK economia_obras.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' economia_obras.log; then exit 1; fi
       - name: Testes da simulacao (positivos e negativos)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log

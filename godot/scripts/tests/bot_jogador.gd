@@ -70,6 +70,16 @@ func fazer() -> bool:
 	var r: Dictionary = s.usar()
 	return bool(r.ok)
 
+# Hooks opt-in: baseline histórico continua exatamente com a política anterior.
+func _planejar_obras() -> void:
+	pass
+
+func _investimento_permitido(_item: Dictionary) -> bool:
+	return true
+
+func _operar_obras() -> void:
+	pass
+
 func dia() -> void:
 	gasto = 0.0
 	_ultimo = Vector2i(-1, -1)
@@ -97,12 +107,13 @@ func dia() -> void:
 		while tom < plots.size() and s.gold >= 190 + 300:
 			s.comprar("semente_tomate")
 			tom += 5
+	_planejar_obras()
 	# investimentos (o que um jogador razoavel faria): melhorias de ferramenta, galinhas, ampliacao do galinheiro
 	for item in s.catalogo():
 		var id: String = String(item.id)
 		if id.begins_with("semente_") or id == "racao" or id == "madeira" or id == "pedra" or (id == "mel_irrigacao" and not cultiva):    # H1: materiais de obra nao sao compra cega do bot
 			continue
-		if s.gold >= int(item.preco) + reserva:
+		if _investimento_permitido(item) and s.gold >= int(item.preco) + reserva:
 			var r: Dictionary = s.comprar(id)
 			if bool(r.ok) and not compras.has(id + "@" + str(s.day)):
 				compras.append(id + "@" + str(s.day))
@@ -146,6 +157,7 @@ func dia() -> void:
 		for p in plots:                              # inverno: ainda colhe o que sobrou
 			ir(p[0], p[1], "mao")
 			fazer()
+	_operar_obras()
 	# carreira nova: a vara vem do Teo (a partir do dia 2); a ida ao povoado custa ~2 h de jogo
 	if pesca and not s.pesca_liberada() and s.day >= 2:
 		gasto += 120.0
