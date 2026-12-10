@@ -1,0 +1,17 @@
+# MM17 | APKS completo: agendas, eventos e arquitetura de conteúdo
+
+## Fonte e integridade
+Nova cópia disponibilizada por Yan em 10/12/2026: Stardew Valley 1.6.15.3 (version_code 245), 419.940.074 bytes, SHA-256 36339b68b29f150bb1381ebddc2de3aecd0c60691265ef87af5521307673ef4a. Os três APKs internos conferem em tamanho e SHA-256 com manifest.json, e todos os membros ZIP internos passaram em testzip(). A limitação de truncamento do banco de música da sessão anterior foi resolvida nesta cópia. Não foi feita validação criptográfica das assinaturas Android ou execução do jogo. A integridade não implica origem oficial ou licença. Ver metricas_apks_completo.json.
+
+## Novos resultados por leitura direta
+- 3.550 XNB. Em 375 arquivos neutros de Maps, 259 usam xTile.Pipeline.TideReader (tBIN), 116 Texture2DReader. Não confundir arquivos de mapa com áreas únicas, e não copiar suas plantas.
+- 45 arquivos de eventos neutros, 258 entradas string-string integralmente decodificadas, 656 segmentos condicionais nas chaves. Segmentação heurística das sequências encontrou 15.530 segmentos, com comandos de pausa, fala, movimento, orientação, viewport, som, animação, expressão e outros. Não é uma contagem de cenas executadas; semântica de condições/comandos ainda não verificada.
+- 33 arquivos de agendas, 421 entradas integralmente decodificadas, 1.592 segmentos iniciados por horário (até 15 numa entrada). Há seletores sazonais, dias da semana, chuva, situações especiais e 71 diretivas GOTO, 15 NOT, 12 MAIL, 12 marcadores de horário de chegada. A contagem é lexical e não prova resolução de prioridade do jogo de referência.
+- 52 arquivos de diálogo, 3.301 entradas string-string lidas. Texto não armazenado no repositório.
+- Banco de música inteiro, 258.574.094 bytes; dois bancos de efeitos adicionais. Não reproduzir áudio nem importar binários.
+
+## Aplicação autoral desta rodada
+O Ilha Viva já tinha rotinas fixas útil/fim/abrigo e exceção feira. A nova camada agenda_npc.gd lê agendas_npc.json e seleciona regras por morador, prioridade, estação, dia do mês rural, dia da semana e clima. Rotinas especiais têm IDs estáveis, horários estritamente crescentes, entrada/retorno ausentes e destinos físicos existentes. A feira mantém precedência; padrões antigos continuam fallback. O Teo tem duas variações candidatas: aniversário (verão, dia 12, sol) e domingo de inverno ensolarado. A seleção é aplicada no tick real de Moradores, preservando a busca de caminhos, contato físico, ausência de teletransporte e comportamento interno/externo. Não muda horários de comércio, formato de save, regras de amizade, paleta, arte ou ledger. Testes de seleção e destinos foram adicionados à suite agenda_povoado_tests; o gate do APK exige novo catálogo. Base f96a7a0; CI nova pendente. Sem PixelLab, sem validação S23.
+
+## Próximos estudos
+Verificar contratos semânticos de condições e ações, precedência e remissão de agenda sem importar tabelas de terceiros. Ampliar seletor por relacionamentos/estado de obra, horários de chegada e coordenação por portais, agenda residencial e comércio coerente. Expandir eventos por orientação do ator, som, emotes e animações existentes, validação temporal e finalização. Estudar camadas e propriedades tBIN de forma independente para aplicar em mapas originais; preservar GDD e perspectiva. Os 259 mapas, 421 agendas e 258 eventos não são metas de contagem nem prova de paridade. Nenhum XNB, código decompilado, diálogo, mapa, sprite ou áudio comercial é versionado.
