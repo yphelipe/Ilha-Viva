@@ -167,6 +167,17 @@ Arte de canteiro/andaime; identidade visual dos lotes; mais projetos de lote (de
 - **Provas:** `cena_social_tests` 21 checks `CENA_SOCIAL_OK` (mutações detectadas: remover pré-condição da chegada, permitir andando, amizade a cada vez, arredondar posição); QA em cena xvfb `QA_FIM falhas=0` (`h1_cena_social`: 4 falas, sem teleporte ao iniciar, sem retrato para Lúcia/jogadora, +15 uma vez, sem re-disparo; `h1_cena`: retrato do Teo visível na fala 1, oculto na fala da jogadora, ≥3 sons de fala). Fotos em `Obsidian/evidencias/mm17/h1/cena_social/`. Passo de CI com nome entre aspas e validado por `check_ci_yaml`.
 - **Limites:** arte e animações da Lúcia continuam candidatas sem aprovação do Yan; falta retrato da Lúcia; só um evento social; som de fala é o existente (sem voz/blips por personagem); sem teste em aparelho S23.
 
+## MM17-H1-C3c | Melhoria de machado, picareta e foice no Bento (10/12/2026) — CANDIDATO, sem arte nova
+- **O que é:** as três ferramentas de recurso ganham 2 degraus pagos cada (`Defs.MELHORIAS`), comprados no balcão do Bento como serviço físico (prazo 1–2 dias, preço 15% menor, ferramenta emprestada no nível base — sem softlock, retirada, aviso, save). Efeito real: `reducao` de energia por golpe e `extra` de rendimento por coleta (degrau final: machado/picareta +1 unidade; foice +1). Degrau 1 exige coleta 1–2, degrau 2 coleta 4–5; piso de energia 1.
+- **Provas:** `ferramentas_melhoria_tests` 30 checks `FERRAMENTAS_MELHORIA_OK`; mutações detectadas: remover redução (3 falhas), remover rendimento extra (1), remover empréstimo (1). QA em cena (`h1_oficina_melhorias`): páginas 1–3 do balcão com as três melhorias, pedido pelo balcão.
+- **Defeito visual achado na foto (e corrigido):** o rótulo “… - servico do Bento: 1 dia(s)” colidia com o preço (340/255/298/213). Já existia para enxada/regador (H1-C3); causa = rótulo longo na linha de 340 px. Rótulo agora “… - 1 dia/2 dias”, efeito “-N energia/golpe”; QA ganhou checagem de largura (`get_minimum_size`) para todas as linhas.
+- **Limites:** não há arte nova por nível (o ícone é o mesmo em todos os degraus: o nível aparece só no nome); sem teste em aparelho S23; equilíbrio numérico (preços, energia) por simulação de fórmulas, não por partida longa.
+
+## Pente-fino | CI vermelha por aviso de saída do engine (b0a15f3) — corrigida e prevenida (10/12/2026)
+- **Falha:** CI do `b0a15f3` (cena social) caiu no próprio passo novo: `ERROR: 7 resources still in use at exit`, apanhado pela guarda `grep 'ERROR:'` do passo. Local: eu só olhava `rc`/`falhas`, então “verde local” não era “verde CI”.
+- **Causa:** `cena_social_tests.gd` criava `CenaView.new()` (nó solto) e nunca o liberava. **Correção:** `v.free()`.
+- **Prevenção:** `tools/ci_espelho.py` executa os blocos `run:` do `ci.yml` com Godot (mesmas guardas); mutação sem `v.free()` → `ESPELHO_FALHA` com a linha exata do ERROR; com a correção → `ESPELHO_OK`. Regra: rodar o espelho nos passos novos (ou todos) antes de empurrar.
+
 ## Pente-fino | Lição de verificação (10/12/2026)
 - Meus commits a0d488c e 3c0cbc1 falharam no CI em `perf_tests` (esperava o jogo livre logo após a criação; agora a cena de chegada entra). Causa de processo: a suíte local que eu rodava **excluía** os testes que exigem display (`perf`, `estacao`, `oclusao`, `interior_renderer`). Corrigido em 875cf0a (teste valida a cena e pula antes de medir; vazamento de nós 1335→1335) e esses 4 testes passam a ser rodados com xvfb antes de cada push. CI 875cf0a: **verde (testes + APK)**; 939a3dc (correção do flake do QA) também verde.
 

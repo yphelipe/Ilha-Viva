@@ -14,6 +14,11 @@ Interiores de residências, lojas, oficinas e construções fechadas em áreas s
 - **Limites**: arte/animações candidatas sem revisão humana em movimento; ícones novos (15–26×28) convivem com antigos de 12–14 px; animações só no corpo `fazendeira_b`; teto objetos_ui H1 esgotado (15/15); reforma da casa e fachadas seguem bloqueadas pela trava de interiores/arte; sem teste em S23.
 - Saldo PixelLab ≈ 985,8 (reserva 300 intacta); H1 personagens ≈ 12,6/40.
 
+## MM17-H1-C3c (10/12/2026) — machado/picareta/foice melhoráveis no Bento + espelho local da CI (CANDIDATO)
+- 2 degraus pagos por ferramenta (energia/golpe e +1 de rendimento no topo), serviço físico com prazo/empréstimo/retirada/save; `ferramentas_melhoria_tests` 30/0 (3 mutações detectadas). Defeito visual achado na foto (rótulo colidia com o preço, inclusive o de enxada/regador já existente) corrigido + checagem de largura no QA (mutação: 5 falhas).
+- **CI vermelha em b0a15f3** (cena social): `CenaView.new()` sem `free()` → `ERROR: 7 resources still in use at exit` pego pela guarda do passo. Corrigido; criado `tools/ci_espelho.py` (executa os blocos `run:` do ci.yml localmente; 48/48 passos Godot OK; APK só na CI). O espelho ainda achou uma regressão de ordem do catálogo (`ui_tests`), corrigida.
+- QA em cena `QA_FIM falhas=0` (inclui balcão do Bento paginado); suíte local 58 `rc=0`. Evidência: `evidencias/mm17/h1/oficina_melhorias/`. Sem arte nova por nível; sem aparelho S23.
+
 ## MM17-H1-C7 (10/12/2026) — cena social da Lúcia: retrato, áudio, amizade (CANDIDATO, não aprovado)
 - Gatilho pelo mundo (`cena_social_pronta`) após `chegada_teo` quando a Lúcia passeia na praça; 4 falas; +15 de amizade uma vez; retrato PixelLab só onde existe (Teo) e som `fala` por linha; Lúcia/jogadora sem retrato e sem placeholder (lacuna de arte). Corrigido salto de meio tile ao iniciar (posição exata). `cena_social_tests` 21/0, QA em cena `QA_FIM falhas=0`, CI das commits 81a0b2d/241543b verde com jobs testes+apk. Evidência: `evidencias/mm17/h1/cena_social/`.
 

@@ -135,7 +135,7 @@ var missoes_ok: Array = []
 var melhorias: Dictionary = _padrao()
 ## H1: servicos fisicos de ferramenta no Bento: tool -> {nivel (alvo), pronto (dia absoluto), avisado}. Enquanto ha servico a ferramenta de uso e a EMPRESTADA (nivel base): nunca indisponivel (sem softlock).
 var servicos: Dictionary = {}
-const FERRAMENTAS_SERVICO: Array = ["enxada", "regador"]
+const FERRAMENTAS_SERVICO: Array = ["enxada", "regador", "machado", "picareta", "foice"]
 var historia_vista: Array = []            # marcos de historia ja exibidos ("intro", "teo_1"...)
 
 static func missao(id: String) -> Dictionary:
@@ -252,6 +252,13 @@ func capacidade_regador() -> int:
 
 func reducao_enxada() -> int:
 	return int(Defs.MELHORIAS.enxada.niveis[nivel_efetivo("enxada")].reducao)
+
+## H1: machado/picareta/foice. Servico em curso = ferramenta emprestada (nivel base), como enxada e regador.
+func reducao_ferramenta(tool: String) -> int:
+	return int(Defs.MELHORIAS[tool].niveis[nivel_efetivo(tool)].get("reducao", 0)) if Defs.MELHORIAS.has(tool) else 0
+
+func extra_ferramenta(tool: String) -> int:
+	return int(Defs.MELHORIAS[tool].niveis[nivel_efetivo(tool)].get("extra", 0)) if Defs.MELHORIAS.has(tool) else 0
 
 func bonus_vara() -> int:
 	return int(Defs.MELHORIAS.vara.niveis[nivel_mel("vara")].bonus)

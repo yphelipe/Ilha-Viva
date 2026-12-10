@@ -207,6 +207,19 @@ const MELHORIAS := {
 		{"prato": 0, "extra": 0, "nome": "Fogão simples"},
 		{"prato": 10, "extra": 0, "nome": "Bancada de pedra", "preco": 900, "pericia": "culinaria", "nivel": 2},
 		{"prato": 20, "extra": 1, "nome": "Cozinha completa", "preco": 5000, "pericia": "culinaria", "nivel": 5}]},
+	# H1: ferramentas de recurso (sem combate). reducao = energia a menos por golpe; extra = unidades a mais por coleta. Servico fisico do Bento.
+	"machado": {"nome": "Machado", "niveis": [
+		{"reducao": 0, "extra": 0, "nome": "Machado de mão"},
+		{"reducao": 1, "extra": 0, "nome": "Machado afiado", "preco": 300, "pericia": "coleta", "nivel": 2},
+		{"reducao": 2, "extra": 1, "nome": "Machado de aço", "preco": 900, "pericia": "coleta", "nivel": 5}]},
+	"picareta": {"nome": "Picareta", "niveis": [
+		{"reducao": 0, "extra": 0, "nome": "Picareta de ferro velho"},
+		{"reducao": 1, "extra": 0, "nome": "Picareta reforçada", "preco": 350, "pericia": "coleta", "nivel": 2},
+		{"reducao": 2, "extra": 1, "nome": "Picareta de aço", "preco": 1000, "pericia": "coleta", "nivel": 5}]},
+	"foice": {"nome": "Foice", "niveis": [
+		{"reducao": 0, "extra": 0, "nome": "Foice de mão"},
+		{"reducao": 1, "extra": 0, "nome": "Foice amolada", "preco": 250, "pericia": "coleta", "nivel": 1},
+		{"reducao": 1, "extra": 1, "nome": "Foice de aço", "preco": 700, "pericia": "coleta", "nivel": 4}]},
 }
 
 ## Maior energia possivel (topo do Vigor): teto de validacao de saves.

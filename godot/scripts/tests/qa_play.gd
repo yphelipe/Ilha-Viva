@@ -297,6 +297,7 @@ func rodar(m: Node) -> void:
 	await h1_obras(sim)
 	await h1_ferramentas(sim)
 	await h1_lucia(sim)
+	await h1_oficina_melhorias(sim)
 	var salvou: bool = sim.salvar("user://qa_save.json")
 	ok(salvou, "salvou")
 	var s2: RefCounted = FarmSim.new()
@@ -936,3 +937,52 @@ func ObrasProp_pronta(sim: RefCounted, id: String) -> bool:
 
 func ObrasProp_em_andamento(sim: RefCounted, id: String) -> bool:
 	return preload("res://scripts/sim/obras_prop.gd").em_andamento(sim.obras, id)
+
+
+## H1: balcao do Bento em cena real com as melhorias das tres ferramentas de recurso (paginas, rotulos cabendo, pedido pelo botao).
+func h1_oficina_melhorias(sim: RefCounted) -> void:
+	print("--- H1 oficina: melhorias de machado/picareta/foice")
+	sim.loc = "oficina"
+	main.world.mostrar_local("oficina")
+	sim.pos = sim._centro(Vector2i(12, 5))
+	sim.facing = "cima"
+	sim.minute = 600.0
+	sim.gold = 5000
+	sim.xp["coleta"] = int(Defs.XP_NIVEL[5])
+	await quadros(3)
+	main._abrir_catalogo("oficina")
+	await quadros(4)
+	var cat: Node = null
+	for ch in main.get_children():
+		if ch.has_method("fechar_menu"):
+			cat = ch
+	ok(cat != null, "balcao da oficina abriu o catalogo")
+	if cat == null:
+		return
+	var ids: Array = []
+	for e in sim.catalogo_oficina():
+		ids.append(String(e.id))
+	var visto: Array = []
+	var paginas: int = maxi(1, ceili(float(ids.size()) / float(cat.POR_PAG)))
+	for p in paginas:
+		for b in cat.botoes:
+			visto.append(String(b.text))
+			var preco_vis: bool = (b.get_node("preco") as Label).visible
+			ok(not preco_vis or b.get_minimum_size().x <= b.size.x - 46.0, "rotulo nao colide com o preco: '%s' (%.0f de %.0f px uteis)" % [String(b.text), b.get_minimum_size().x, b.size.x - 46.0])
+		await foto("h1_oficina_pag%d" % (p + 1))
+		if p + 1 < paginas:
+			cat._pag(1)
+			await quadros(2)
+	var achou: int = 0
+	for t in ["Machado", "Picareta", "Foice"]:
+		for v in visto:
+			if v.find(t) >= 0:
+				achou += 1
+				break
+	ok(achou == 3, "as tres melhorias aparecem nas paginas do balcao (%d/3; %d paginas)" % [achou, paginas])
+	cat.fechar_menu()
+	await quadros(3)
+	var ouro0: int = sim.gold
+	var r: Dictionary = sim.comprar_servico("mel_machado", "oficina")
+	ok(r.ok and sim.gold == ouro0 - 255 and sim.prog.servicos.has("machado"), "pedido do machado pelo balcao: -255 e servico em curso")
+	ok(not main.pausado, "fechar devolve o jogo")

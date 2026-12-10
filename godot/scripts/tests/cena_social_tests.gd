@@ -43,6 +43,7 @@ func rodar() -> void:
 	var d2: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/cenas/lucia_praca.json"))
 	v._resolver_atuais(d2)
 	check(CenaView.posicao_de_celula(Vector2(d2.atores.jogador[0], d2.atores.jogador[1])) == s.pos, "posicao fora do centro da celula volta EXATA (%s)" % str(CenaView.posicao_de_celula(Vector2(d2.atores.jogador[0], d2.atores.jogador[1]))))
+	v.free()      # CenaView e um no solto: sem liberar, o engine acusa recursos em uso na saida (derrubou a CI)
 	_cenario(s, 3)
 	var validos: Array = ["jogador"] + (s.vizinhos.estado.keys() as Array)
 	check(CenaDirigida.validar(d, validos) == "", "cena valida pelo motor de cutscenes")

@@ -451,7 +451,7 @@ func _ctx_recurso_ferramenta(c: Vector2i) -> Dictionary:
 func custo_energia(tipo: String) -> int:
 	if tipo == "coletar_recurso":
 		var base_t: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tool_name() in Defs.FERRAMENTAS_RECURSO else 1
-		return _energia_perfil(maxi(1, base_t - nivel("coleta") / 3) if base_t > 1 else 1)
+		return _energia_perfil(maxi(1, base_t - nivel("coleta") / 3 - prog.reducao_ferramenta(tool_name())) if base_t > 1 else 1)
 	var base: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tipo in ["lavrar", "regar", "plantar"] else 0
 	if base <= 1:
 		return _energia_perfil(base)
@@ -954,7 +954,7 @@ func usar() -> Dictionary:
 		"coletar_recurso":
 			var rr: Dictionary = lay.recurso_de(String(ctx.recurso))
 			var it: String = String(rr.item)
-			inv[it] = int(inv.get(it, 0)) + int(rr.qtd) + nivel("coleta") / 6
+			inv[it] = int(inv.get(it, 0)) + int(rr.qtd) + nivel("coleta") / 6 + prog.extra_ferramenta(String(rr.get("ferramenta", "")))
 			recursos_colhidos[String(ctx.recurso)] = day
 			ganha_xp("coleta", 2)
 			prog.somar("coletou_" + it, int(rr.qtd))
@@ -1552,6 +1552,7 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 	match id:
 		"regador": return "cabe %d de água" % int(deg.cap)
 		"enxada": return "-%d de energia ao lavrar" % int(deg.reducao)
+		"machado", "picareta", "foice": return "-%d energia/golpe%s" % [int(deg.reducao), ", +%d por coleta" % int(deg.extra) if int(deg.extra) > 0 else ""]
 		"vara": return "peixe morde mais rápido, janela maior"
 		"casa": return "dormir tarde restaura %d%% da energia" % int(deg.sono)
 		"vigor": return "energia máxima %d" % int(deg.max)
@@ -1564,7 +1565,7 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 ## Oficina tem um catalogo de obras, distinto da loja. Mesma fila de entrega,
 ## preco, progressao e validacao: nao criar um segundo sistema economico.
 ## H1-C3: as melhorias de enxada e regador tambem sao servico fisico do Bento (balcao da oficina, horario da loja); vara/viveiro seguem com o Teo.
-const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel_cozinha", "mel_enxada", "mel_regador", "madeira", "pedra"]
+const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel_cozinha", "mel_enxada", "mel_regador", "mel_machado", "mel_picareta", "mel_foice", "madeira", "pedra"]
 
 func catalogo_oficina() -> Array:
 	var out: Array = []
@@ -1578,7 +1579,8 @@ func catalogo_oficina() -> Array:
 				if tool in prog.FERRAMENTAS_SERVICO:
 					e = e.duplicate()
 					e["preco"] = servico_preco(int(e.preco))
-					e["rotulo"] = "%s - servico do Bento: %d dia(s)" % [String(e.rotulo), SERVICO_PRAZO[prog.nivel_mel(tool) + 1]]
+					var dias: int = SERVICO_PRAZO[prog.nivel_mel(tool) + 1]      # curto de proposito: o rotulo divide a linha do balcao com o preco (36 px de linha, 340 de largura)
+					e["rotulo"] = "%s - %d dia%s" % [String(e.rotulo), dias, "" if dias == 1 else "s"]
 					e["servico"] = "pedido"
 				out.append(e)
 	return out
@@ -1689,7 +1691,7 @@ func comprar_servico(id: String, modo: String) -> Dictionary:
 		return {"ok": false, "motivo": "loja_fechada"}
 	if modo == "oficina" and id.begins_with("retirar_"):
 		return _servico_retirar(id)
-	if modo == "oficina" and id in ["mel_enxada", "mel_regador"]:
+	if modo == "oficina" and id.begins_with("mel_") and id.substr(4) in prog.FERRAMENTAS_SERVICO:
 		return _servico_pedir(id)
 	if modo == "oficina" and not id in OBRAS_BENTO:
 		return {"ok": false, "motivo": "fora_do_servico"}
