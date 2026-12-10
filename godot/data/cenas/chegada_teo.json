@@ -1,0 +1,14 @@
+{"id": "chegada_teo", "camera_inicial": [7, 9],
+ "atores": {"jogador": [7, 9], "teo": [16, 9]},
+ "passos": [
+  {"t": "camera", "foco": [11, 9], "dur": 1.2},
+  {"t": "mover", "ator": "teo", "para": [10, 9], "vel": 2.0},
+  {"t": "fala", "ator": "teo", "texto": "Bom dia, vizinha. Vi a fumaça do seu fogão e vim ver quem tinha acordado a velha casa."},
+  {"t": "mover", "ator": "jogador", "para": [8, 9], "vel": 1.5, "paralelo": true},
+  {"t": "fala", "ator": "jogador", "texto": "Cheguei ontem. A terra está cansada, mas tem jeito."},
+  {"t": "esperar", "s": 0.6},
+  {"t": "fala", "ator": "teo", "texto": "Tem jeito. A lagoa também guarda peixe para quem pesca com calma. Passe lá quando quiser a vara."},
+  {"t": "camera", "foco": [7, 9], "dur": 1.0},
+  {"t": "mover", "ator": "teo", "para": [14, 9], "vel": 2.0},
+  {"t": "fim"}
+ ]}

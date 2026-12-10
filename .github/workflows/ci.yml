@@ -94,6 +94,10 @@ jobs:
         run: |
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/lagoa_estoque_tests.gd 2>&1 | tee lagoa_estoque.log
           ! grep -q "FALHA" lagoa_estoque.log
+      - name: "MM17-H1 - cena dirigida por dados (passos, determinismo, pular, retomada, save de cenas vistas)"
+        run: |
+          timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/cena_dirigida_tests.gd 2>&1 | tee cena_dirigida.log
+          ! grep -q "FALHA" cena_dirigida.log
       - name: "MM17-H1 - obras da propriedade: encomenda atomica, prazo, save v12, silo, beneficiamento, coleta"
         run: |
           timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee obras_prop.log

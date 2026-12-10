@@ -53,6 +53,7 @@ var pintos: Array = []                     # idade (dias) de cada pintinho; vira
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
 var _pesca_seed: int = 0
 var pescas_hoje: int = 0                   # lancamentos hoje: a lagoa tem peixes limitados (ecologia), repoe ao dormir
+var cenas_vistas: Array = []               # MM17-H1-C5: ids das cutscenes ja exibidas/puladas (uma vez por jogo)
 var lagoa_estoque: Dictionary = {}         # MM17-H1: estoque finito por especie (LagoaPeixes); vazio = cheio (saves antigos)
 var vizinhos: RefCounted
 var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, marcos de historia
@@ -1076,6 +1077,13 @@ func _lagoa() -> Dictionary:
 		lagoa_estoque = LagoaPeixes.novo(prog.nivel_mel("lagoa"))
 	return lagoa_estoque
 
+func cena_vista(id: String) -> bool:
+	return id in cenas_vistas
+
+func cena_marcar(id: String) -> void:
+	if not (id in cenas_vistas) and cenas_vistas.size() < 64:
+		cenas_vistas.append(id)
+
 func lagoa_pescavel() -> int:
 	return LagoaPeixes.total_pescavel(_lagoa())
 
@@ -1754,7 +1762,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(), "irrigacao": irrigacao.duplicate(true),
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "pescas_hoje": pescas_hoje, "lagoa_estoque": _lagoa().duplicate(), "amizades": vizinhos.para_dict(), "nome": nome, "inicio": inicio, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
+			"pescas": pescas, "pescas_hoje": pescas_hoje, "lagoa_estoque": _lagoa().duplicate(), "cenas_vistas": cenas_vistas.duplicate(), "amizades": vizinhos.para_dict(), "nome": nome, "inicio": inicio, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
 	SalaSave.registrar(lay, d)
 	if not carreira.is_empty():
 		d.versao = Defs.SAVE_VERSION_CARREIRA
@@ -1851,6 +1859,12 @@ static func validar(d: Variant) -> String:
 			return "xp fora de faixa: " + str(k)
 	if int(d.get("felicidade", 5)) < 0 or int(d.get("felicidade", 5)) > Defs.FELICIDADE_MAX or int(d.get("pescas", 0)) < 0 or int(d.get("pescas_hoje", 0)) < 0 or int(d.get("pescas_hoje", 0)) > int(Defs.MELHORIAS.lagoa.niveis[clampi(_nivel_no_save(d, "lagoa"), 0, Defs.MELHORIAS.lagoa.niveis.size() - 1)].limite):
 		return "pecuaria/pesca fora de faixa"
+	if d.has("cenas_vistas"):
+		if not d.cenas_vistas is Array or (d.cenas_vistas as Array).size() > 64:
+			return "cenas vistas invalidas"
+		for cv in d.cenas_vistas:
+			if not cv is String or String(cv) == "" or String(cv).length() > 40:
+				return "cena vista invalida"
 	if d.has("lagoa_estoque"):
 		var erro_lagoa: String = LagoaPeixes.validar(d.lagoa_estoque, Defs.MELHORIAS.lagoa.niveis.size() - 1)
 		if erro_lagoa != "":
@@ -1991,6 +2005,9 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("flores", {}).keys():
 		flores_colhidas[String(k)] = int(d.flores[k])
 	felicidade = int(d.get("felicidade", 5)); pescas = int(d.get("pescas", 0)); pescas_hoje = int(d.get("pescas_hoje", 0))
+	cenas_vistas = []
+	for cv in d.get("cenas_vistas", []):
+		cenas_vistas.append(String(cv))
 	lagoa_estoque = {}
 	if d.has("lagoa_estoque"):
 		for k in d.lagoa_estoque.keys():

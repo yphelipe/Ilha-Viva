@@ -5,6 +5,9 @@ Interiores de residências, lojas, oficinas e construções fechadas em áreas s
 
 **Última atualização:** 09/12/2026 (MM06: método PixelLab corrigido, interface em grade, Roça do leste; antes MM05/MM04: integração Jarbas `5eccaff`, missões/história inicial, melhorias, fabricação, duelo de pesca, partida longa; antes MM03) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
 
+## MM17-H1-C5 (10/12/2026) — cutscene dirigida por dados: núcleo (CANDIDATO)
+- `cena_dirigida.gd` + `data/cenas/chegada_teo.json` + `cenas_vistas` no save (opcional); `cena_dirigida_tests` na CI; suíte 52/52 verde. Integração visual (atores/câmera/caixa de fala/pular/gatilho) PENDENTE.
+
 ## MM17-H1-C4 (10/12/2026) — lagoa com estoque finito (CANDIDATO)
 Estoque por espécie com rebrota logística + imigração; 3 lançamentos/dia sustentáveis, 6/dia colapsa (2,3 peixes/dia, 213 dias esgotados em 336). Save com campo opcional. Detalhes em `Obsidian/MM17_RESULTADO_CLAUDE.md`.
 
