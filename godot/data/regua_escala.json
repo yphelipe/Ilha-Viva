@@ -891,6 +891,8 @@
   "sprites/teo_int_cesto": "cesto_interior",
   "sprites/teo_int_cama": "cama_interior",
   "sprites/teo_int_mesa": "mesa_interior",
+  "sprites/cultura_batata_doce_5": "cultura_grande",
+  "sprites/cultura_batata_doce_6": "cultura_grande",
   "sprites/cultura_mandioca_0": "cultura_grande_inicial",
   "sprites/cultura_mandioca_1": "cultura_grande",
   "sprites/cultura_mandioca_2": "cultura_grande",

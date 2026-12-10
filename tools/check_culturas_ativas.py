@@ -1,6 +1,6 @@
 """Auditoria estrita das artes referenciadas pelas culturas ativas.
 Não altera o jogo, não gera arte e não confunde presença no MANIFEST com qualidade.
-Uso: python tools/check_culturas_ativas.py [--relatorio|--test|--baseline-temporaria]
+Uso: python tools/check_culturas_ativas.py [--relatorio|--test|--baseline-temporaria (legado, sem baseline ativo)]
 Sem flags: retorna 1 ao encontrar qualquer arte ausente/rejeitada/placeholder.
 --relatorio: imprime a mesma dívida, sem bloquear uma execução de diagnóstico.
 --baseline-temporaria: aceita apenas dívida já registrada por chave/hash, sem novos defeitos.
@@ -35,11 +35,12 @@ def auditar(culturas, assets):
     erros, pendencias, total = [], [], 0
     for cid, crop in culturas.items():
         frames = crop.get("arte")
-        if not isinstance(frames, list) or len(frames) != 4 or any(type(n) is not int or n < 0 for n in frames):
+        if not isinstance(frames, list) or len(frames) != 4 or any(not (type(n) is int and n >= 0) and not (type(n) is str and re.fullmatch(r"[a-z_]+_\d+", n)) for n in frames):
             erros.append(f"{cid}: mapa de estagios invalido")
             continue
-        for i in sorted(set(frames)):
-            k = f"sprites/cultura_{cid}_{i}"
+        # int = quadro proprio (cultura_<cid>_<n>); str = quadro de outra cultura ("nabo_0", broto generico), auditado como ativo da mesma forma.
+        for i in sorted(set(frames), key=str):
+            k = f"sprites/cultura_{cid}_{i}" if type(i) is int else f"sprites/cultura_{i}"
             a = assets.get(k)
             total += 1
             if not a or not a.get("file") or not a.get("sha256") or not a.get("ledger_id"):
@@ -82,6 +83,11 @@ def selftest():
     del man["sprites/cultura_nabo_0"]
     ausente = auditar(crops, man)
     invalido = auditar({"nabo": {"arte": [0,1]}}, man)
+    # quadro de outra cultura (broto generico): auditado pela chave real, nao pela cultura que o usa
+    mist = auditar({"batata": {"arte": ["nabo_0", "nabo_0", 5, 6]}}, {f"sprites/cultura_{n}": dict(asset) for n in ("nabo_0", "batata_5", "batata_6")})
+    assert not mist[0] and mist[2] == 3
+    man2 = {"sprites/cultura_batata_5": dict(asset), "sprites/cultura_batata_6": dict(asset)}
+    assert any("cultura_nabo_0" in e for e in auditar({"batata": {"arte": ["nabo_0", "nabo_0", 5, 6]}}, man2)[0])
     baseline = {"sprites/cultura_nabo_2": "a"}
     novos, existentes = comparar_baseline(ausente[0], man, baseline, crops)
     assert len(novos) == 1 and len(existentes) == 1

@@ -560,8 +560,7 @@ func _sincroniza_cultivos() -> void:
 		if cu == "":
 			continue
 		var dias: int = int(Defs.CROPS[cu].dias)
-		var est: int = int(Defs.CROPS[cu].arte[Defs.estagio_visual(int(st.idade), dias)])
-		var tx: Texture2D = Art.tex("sprites/cultura_%s_%d" % [cu, est])
+		var tx: Texture2D = Art.tex(Defs.arte_estagio(cu, Defs.estagio_visual(int(st.idade), dias)))
 		if tx == null:
 			continue
 		vivos[c] = true
@@ -607,7 +606,7 @@ func _atualiza_estufa_sala() -> void:
 		var cu: String = String(e.c)
 		var dias: int = int(Defs.CROPS[cu].dias)
 		var idade: int = clampi(dias - (int(e.pronto) - sim.day), 0, dias)
-		var tx: Texture2D = Art.tex("sprites/cultura_%s_%d" % [cu, int(Defs.CROPS[cu].arte[Defs.estagio_visual(idade, dias)])])
+		var tx: Texture2D = Art.tex(Defs.arte_estagio(cu, Defs.estagio_visual(idade, dias)))
 		if tx == null:
 			no.visible = false
 			continue

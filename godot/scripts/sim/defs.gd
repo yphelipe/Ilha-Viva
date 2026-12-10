@@ -30,7 +30,7 @@ const CROPS := {
 	"tomate": {"nome": "Tomate", "dias": 6, "venda": 85, "semente": 38, "item": "tomate", "semente_item": "semente_tomate", "estacoes": [1, 2], "arte": [0, 2, 2, 3]},   # tomate: sem arte aprovada do 2o estagio (rejeitada): reaproveita o 3o
 	"milho": {"nome": "Milho", "dias": 6, "venda": 70, "semente": 28, "item": "milho", "semente_item": "semente_milho", "estacoes": [0, 1], "arte": [0, 1, 2, 3]},          # MM13 (arte F cultura_milho_*): cultura ALTA de primavera/verao
 	"mandioca": {"nome": "Mandioca", "dias": 6, "venda": 95, "semente": 40, "item": "mandioca", "semente_item": "semente_mandioca", "estacoes": [0, 1, 2], "arte": [0, 1, 2, 3]},   # MM17 (arte H1 cultura_mandioca_*): raiz de ciclo medio, resiste a tres estacoes
-	"batata_doce": {"nome": "Batata-doce", "dias": 5, "venda": 110, "semente": 45, "item": "batata_doce", "semente_item": "semente_batata_doce", "estacoes": [0, 2], "arte": [0, 1, 2, 3]},   # MM17 (arte H1 cultura_batata_doce_*, ja existia sem uso): raiz doce de primavera/outono, fecha o hiato do verao para o milho/tomate
+	"batata_doce": {"nome": "Batata-doce", "dias": 5, "venda": 110, "semente": 45, "item": "batata_doce", "semente_item": "semente_batata_doce", "estacoes": [0, 2], "arte": ["nabo_0", "nabo_0", 5, 6]},   # MM17 (arte H1 cultura_batata_doce_5/6, refeitas apos rejeicao da serie 0-3): broto generico do nabo nos 2 primeiros estagios; raiz doce de primavera/outono, fecha o hiato do verao
 	"abobora": {"nome": "Abóbora", "dias": 8, "venda": 150, "semente": 55, "item": "abobora", "semente_item": "semente_abobora", "estacoes": [2], "arte": [0, 1, 2, 3]},   # MM13 (arte F cultura_abobora_*): cultura de outono, ciclo longo
 }
 ## Estagio visual (0..3): a arte "madura" so aparece quando a planta pode ser colhida (idade >= dias).
@@ -38,6 +38,14 @@ static func estagio_visual(idade: int, dias: int) -> int:
 	if idade >= dias:
 		return 3
 	return mini(idade * 3 / maxi(dias, 1), 2)
+
+## MM17: caminho da arte de um estagio. Entrada int = quadro proprio da cultura (cultura_<id>_<n>); String = quadro de outra
+## cultura ("nabo_0"), usado pelo broto generico quando a cultura nao tem broto proprio aprovado (ex.: batata-doce).
+static func arte_estagio(cu: String, visual: int) -> String:
+	var q: Variant = CROPS[cu].arte[visual]
+	if q is String:
+		return "sprites/cultura_" + String(q)
+	return "sprites/cultura_%s_%d" % [cu, int(q)]
 
 const DIAS_ESTACAO: int = 28
 const ESTACOES: Array[String] = ["Primavera", "Verão", "Outono", "Inverno"]

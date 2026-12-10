@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 966.8,
- "balance_verified_at": "2026-12-10T13:54:03.310656+00:00",
+ "balance_verified": 963.8,
+ "balance_verified_at": "2026-12-10T14:38:32.576635+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -5812,6 +5812,54 @@
    "job_id": "H1_fachada_casad_p6:sync",
    "actual": 1.0,
    "balance_after": 966.8
+  },
+  {
+   "id": "H1_cultura_batata_doce_4",
+   "lot": "H1",
+   "category": "culturas",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixen",
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "a tiny sweet potato sprout, two small heart shaped green leaves on a thin short stem, small mound of brown soil, very sm",
+   "balance_before": 966.8,
+   "created": "2026-12-10T14:36:30.845473+00:00",
+   "job_id": "H1_cultura_batata_doce_4:sync",
+   "actual": 1.0,
+   "balance_after": 965.8
+  },
+  {
+   "id": "H1_cultura_batata_doce_5",
+   "lot": "H1",
+   "category": "culturas",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a young sweet potato vine plant, a short green stem with a few small heart shaped green leaves, small mound of brown soi",
+   "balance_before": 965.8,
+   "created": "2026-12-10T14:37:28.843756+00:00",
+   "job_id": "H1_cultura_batata_doce_5:sync",
+   "actual": 1.0,
+   "balance_after": 964.8
+  },
+  {
+   "id": "H1_cultura_batata_doce_6",
+   "lot": "H1",
+   "category": "culturas",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a big ripe sweet potato plant filling the frame, a bushy mass of many heart shaped green leaves with three fat reddish p",
+   "balance_before": 964.8,
+   "created": "2026-12-10T14:38:06.211650+00:00",
+   "job_id": "H1_cultura_batata_doce_6:sync",
+   "actual": 1.0,
+   "balance_after": 963.8
   }
  ]
 }

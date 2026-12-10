@@ -20,7 +20,7 @@ func _init() -> void:
 	var cd: Dictionary = Defs.CROPS.batata_doce
 	check(int(cd.venda) > int(cd.semente) * 2 and int(cd.dias) == 5 and cd.estacoes == [0, 2], "dados: ciclo 5 dias, primavera/outono, margem de lucro")
 	for e in range(4):
-		check(load("res://art/sprites/cultura_batata_doce_%d.png" % e) != null, "arte do estagio %d" % e)
+		check(load("res://art/" + Defs.arte_estagio("batata_doce", e) + ".png") != null, "arte do estagio %d" % e)
 	check(load("res://art/sprites/icone32_batata_doce.png") != null and load("res://art/sprites/icone32_semente_batata_doce.png") != null, "icones PixelLab 32")
 	check(Defs.ITENS.has("batata_doce") and Defs.ITENS.has("semente_batata_doce") and Defs.PEDIDOS.any(func(p): return p.item == "batata_doce"), "itens e pedido do Teo")
 	var s = FarmSim.new()

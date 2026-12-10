@@ -15674,6 +15674,42 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "front elevation of a fisherman's timber cottage, warm brown wooden log and plank walls with dark timber trim, steep shin"
+  },
+  "rejeitados/godot__art__sprites__H1_cultura_batata_doce_4/cultura_batata_doce_4": {
+   "file": "art_rejeitados/godot__art__sprites__H1_cultura_batata_doce_4/cultura_batata_doce_4.png",
+   "w": 12,
+   "h": 14,
+   "sha256": "37c51a20d5de3927d4d0685a90ee826aabcf40ec5b7d93a2a316d4fc78778c69",
+   "pixellab_job": "H1_cultura_batata_doce_4:sync",
+   "ledger_id": "H1_cultura_batata_doce_4",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen (metodo MM06/MM08) [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (1 item(ns) com falha): 19.2% dos pixels fora da paleta da familia (tolerancia 32, maximo 15%)"
+  },
+  "sprites/cultura_batata_doce_5": {
+   "file": "godot/art/sprites/cultura_batata_doce_5.png",
+   "w": 24,
+   "h": 26,
+   "sha256": "6c52c390cdb00c7b7de26dca36847c424432a576b4aca3c1b156f8e6f64066ec",
+   "pixellab_job": "H1_cultura_batata_doce_5:sync",
+   "ledger_id": "H1_cultura_batata_doce_5",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a young sweet potato vine plant, a short green stem with a few small heart shaped green leaves, small mound of brown soi"
+  },
+  "sprites/cultura_batata_doce_6": {
+   "file": "godot/art/sprites/cultura_batata_doce_6.png",
+   "w": 26,
+   "h": 27,
+   "sha256": "64b04a17717b7ca2e4b9ac47390bd9167d3e032b16553f0b56f8180b36c3e740",
+   "pixellab_job": "H1_cultura_batata_doce_6:sync",
+   "ledger_id": "H1_cultura_batata_doce_6",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a big ripe sweet potato plant filling the frame, a bushy mass of many heart shaped green leaves with three fat reddish p"
   }
  }
 }

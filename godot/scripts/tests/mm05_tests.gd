@@ -370,8 +370,8 @@ func _estagio_visual() -> void:
 		check(Defs.estagio_visual(dias, dias) == 3 and Defs.estagio_visual(0, dias) == 0, "%s: comeca em 0 e termina em 3" % c)
 		var arte: Array = Defs.CROPS[c].arte
 		check(arte.size() == 4, "4 estagios de arte para " + c)
-		for a in arte:
-			check(ResourceLoader.exists("res://art/sprites/cultura_%s_%d.png" % [c, int(a)]), "arte existe: %s_%d" % [c, int(a)])
+		for v in range(4):
+			check(ResourceLoader.exists("res://art/" + Defs.arte_estagio(c, v) + ".png"), "arte existe: %s estagio %d" % [c, v])
 
 func _dados_novos() -> void:
 	for id in ["vigor", "lagoa"]:
