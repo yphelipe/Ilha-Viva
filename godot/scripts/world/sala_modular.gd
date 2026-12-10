@@ -71,7 +71,9 @@ static func _profundidade(g: Array, x: int, y: int, altura: int) -> int:
 		return 0
 	for d in range(1, altura + 1):
 		if _chao(g, x, y + d):
-			return d
+			# A porta de uma divisoria vertical nao define uma face de fundo.
+			var ch: String = String(g[y + d])[x]
+			return 0 if ch == "+" or ch == "E" else d
 		if not _parede(g, x, y + d):
 			break
 	return 0

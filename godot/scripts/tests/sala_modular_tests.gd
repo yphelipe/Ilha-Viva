@@ -53,7 +53,7 @@ func _piloto(arq: String, c1: Vector2i, c2: Vector2i) -> int:
 	ok(im.get_size() == Vector2i(int(sd.w) * 16, int(sd.h) * 16), "tamanho da casca = grade x 16 px")
 	if arq == "casa_casad_modular":
 		ok(int(sd.modular.get("altura_parede", 0)) == 4 and int(sd.h) == 18, "casa: planta candidata de 4 celulas de parede")
-		var face: Image = SalaModular._rosto_alto(Art.tex("sprites/kit_casad_rosto").get_image())
+		var face: Image = SalaModular._rosto_alto(SalaModular._img(Art.tex, "sprites/kit_casad_rosto"))
 		# x=2 na parede de fundo da sala/cozinha; x=12 no fundo do quarto.
 		# Verifica cada pixel real da parede, inclusive que a faixa do rodape
 		# aparece somente junto ao piso. Nao aceita somente dimensao de PNG.
