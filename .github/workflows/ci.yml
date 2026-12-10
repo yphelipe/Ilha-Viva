@@ -269,7 +269,7 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/servico_ferramenta_tests.gd 2>&1 | tee servico_ferr.log
           grep -qx SERVICO_FERRAMENTA_OK servico_ferr.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' servico_ferr.log; then exit 1; fi
-      - name: Ferramentas de recurso (machado, picareta, foice: sem combate, rebrota, save)
+      - name: "Ferramentas de recurso (machado, picareta, foice) - sem combate, rebrota, save"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/ferramentas_recurso_tests.gd 2>&1 | tee ferr_rec.log
           grep -qx FERRAMENTAS_RECURSO_OK ferr_rec.log
