@@ -1,0 +1,90 @@
+"""Auditoria estrita das artes referenciadas pelas culturas ativas.
+Não altera o jogo, não gera arte e não confunde presença no MANIFEST com qualidade.
+Uso: python tools/check_culturas_ativas.py [--relatorio|--test]
+Sem flags: retorna 1 ao encontrar qualquer arte ausente/rejeitada/placeholder.
+--relatorio: imprime a mesma dívida, sem bloquear uma execução de diagnóstico.
+"""
+import argparse
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def carregar_culturas(texto):
+    # A tabela Defs.CROPS é uma estrutura de dados literal, compatível com JSON
+    # após remover os comentários de fim de linha e a vírgula final.
+    match = re.search(r"(?m)^const CROPS\s*:=\s*\{\s*\n(.*?)^\}", texto, re.S | re.M)
+    if not match:
+        raise ValueError("Defs.CROPS nao encontrado")
+    linhas = []
+    for linha in match.group(1).splitlines():
+        # Os comentários atuais começam fora das strings; '#...' em strings
+        # exigiria atualizar este parser. Em caso de erro, falhar fechado.
+        linhas.append(linha.split("#", 1)[0])
+    bloco = re.sub(r",\s*([}\]])", r"\1", "{\n" + "\n".join(linhas) + "\n}")
+    tabela = json.loads(bloco)
+    if not isinstance(tabela, dict) or not tabela:
+        raise ValueError("tabela de culturas vazia ou invalida")
+    return tabela
+
+
+def auditar(culturas, assets):
+    erros, pendencias, total = [], [], 0
+    for cid, crop in culturas.items():
+        frames = crop.get("arte")
+        if not isinstance(frames, list) or len(frames) != 4 or any(type(n) is not int or n < 0 for n in frames):
+            erros.append(f"{cid}: mapa de estagios invalido")
+            continue
+        for i in sorted(set(frames)):
+            k = f"sprites/cultura_{cid}_{i}"
+            a = assets.get(k)
+            total += 1
+            if not a or not a.get("file") or not a.get("sha256") or not a.get("ledger_id"):
+                erros.append(f"{k}: arte ativa ausente ou sem procedencia")
+            elif a.get("status") in ("rejeitado", "placeholder"):
+                erros.append(f"{k}: arte ativa {a['status']} ({a.get('motivo', 'sem motivo registrado')})")
+            elif a.get("status") not in ("candidato", "aprovado_em_cena", "em_revisao_diretriz"):
+                erros.append(f"{k}: status de arte desconhecido ({a.get('status')})")
+            elif a.get("status") != "aprovado_em_cena":
+                pendencias.append(f"{k}: {a['status']} (nao implica aceite visual)")
+    return erros, pendencias, total
+
+
+def selftest():
+    crops = carregar_culturas('const CROPS := {\n "nabo": {"arte": [0,2,2,3]}, # comentario\n}\n')
+    asset = {"status": "candidato", "file": "a.png", "sha256": "a", "ledger_id": "id"}
+    man = {f"sprites/cultura_nabo_{i}": dict(asset) for i in (0,2,3)}
+    ok = auditar(crops, man)
+    man["sprites/cultura_nabo_2"]["status"] = "rejeitado"
+    ruim = auditar(crops, man)
+    del man["sprites/cultura_nabo_0"]
+    ausente = auditar(crops, man)
+    invalido = auditar({"nabo": {"arte": [0,1]}}, man)
+    return (not ok[0] and ok[2] == 3 and len(ok[1]) == 3 and len(ruim[0]) == 1
+            and "rejeitado" in ruim[0][0] and len(ausente[0]) == 2 and bool(invalido[0]))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--test", action="store_true")
+    p.add_argument("--relatorio", action="store_true")
+    args = p.parse_args()
+    if args.test:
+        ok = selftest()
+        print("CULTURAS_GATE_TESTE_OK" if ok else "CULTURAS_GATE_TESTE_FALHA")
+        return 0 if ok else 1
+    d = carregar_culturas((ROOT / "godot/scripts/sim/defs.gd").read_text(encoding="utf-8"))
+    a = json.loads((ROOT / "godot/art/MANIFEST.json").read_text(encoding="utf-8"))["assets"]
+    erros, pendencias, total = auditar(d, a)
+    print(f"CULTURAS_ATIVAS {len(d)} culturas, {total} sprites de estagio, {len(erros)} defeitos, {len(pendencias)} pendencias visuais")
+    for e in erros:
+        print("DEFEITO", e)
+    for e in pendencias:
+        print("PENDENCIA", e)
+    return 0 if args.relatorio or not erros else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

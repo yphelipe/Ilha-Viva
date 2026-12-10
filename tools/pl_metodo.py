@@ -185,6 +185,37 @@ def _png_wh(d):
     return Image.open(io.BytesIO(base64.b64decode(d["base64"]))).size
 
 
+# MM17: restricoes observadas em 422 reais, nao expressas no JSON Schema.
+# /color_image e paleta (faixa 1xN), nao deve ter tamanho do canvas.
+# Nunca redimensionar uma referencia para contornar este teste.
+CAMPOS_CANVAS_IGUAL = {
+    "/create-image-bitforge": ("style_image",),
+    "/create-image-pixflux": ("init_image",),
+}
+
+
+def validar_dimensoes_referencia(endpoint, corpo):
+    erros = []
+    sz = corpo.get("image_size")
+    if not isinstance(sz, dict) or any(type(sz.get(k)) is not int or sz[k] <= 0 for k in ("width", "height")):
+        return erros  # JSON Schema diagnostica image_size malformado
+    esperado = (sz["width"], sz["height"])
+    for campo in CAMPOS_CANVAS_IGUAL.get(endpoint, ()):
+        ref = corpo.get(campo)
+        if ref is None:
+            continue
+        if not isinstance(ref, dict) or ref.get("type") != "base64":
+            continue  # contrato atual de imagem e proveniencia continua valendo
+        try:
+            real = _png_wh(ref)
+        except Exception:
+            erros.append(f"{campo}: imagem invalida, nao foi possivel medir o canvas")
+            continue
+        if real != esperado:
+            erros.append(f"{campo}: canvas incompativel ({real[0]}x{real[1]}; esperado {esperado[0]}x{esperado[1]}), 422 conhecido. Nao redimensionar a referencia.")
+    return erros
+
+
 ALIAS = {"/characters/animations": "/animate-character"}      # mesmo corpo de requisicao
 
 
@@ -200,6 +231,7 @@ def validar(endpoint, corpo, familia="personagem", origens=None, contexto=None):
     v = jsonschema.Draft202012Validator(_schema(endpoint))
     for e in sorted(v.iter_errors(corpo), key=lambda e: list(map(str, e.path))):
         erros.append("schema: " + "/".join(map(str, e.path)) + ": " + e.message[:160])
+    erros += validar_dimensoes_referencia(endpoint, corpo)
     desc = (corpo.get("description") or "") + " " + (corpo.get("edit_description") or "") + " " + (corpo.get("action_description") or "")
     out = corpo.get("outline")
     # 1) texto e parametro nao podem divergir (a causa raiz do Jarbas)

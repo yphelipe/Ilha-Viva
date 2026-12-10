@@ -38,6 +38,13 @@ jobs:
         run: python tools/check_materiais_terreno.py
       - name: Procedencia da arte (manifesto, hash, ledger, reserva)
         run: python tools/check_art.py
+      - name: "MM17 - auditoria de culturas ativas (divida conhecida e teste do gate)"
+        run: |
+          python tools/check_culturas_ativas.py --test
+          python tools/check_culturas_ativas.py --relatorio | tee culturas_ativas.log
+          # A batata-doce ja ativa no head de Claude usa 4 sprites rejeitados.
+          # Relatorio durante correcao concorrente; antes de liberar a cultura,
+          # trocar para gate estrito (sem --relatorio), sem excecoes permanentes.
       - name: "MM15 - ativacao de interiores: planta, migracao e arte rastreavel"
         run: python tools/check_interiores_continuos.py
       - name: Procedencia de composicoes locais (reproduz e confere hash)
