@@ -366,6 +366,18 @@ func _entrar_continuo(id: String, portal: Dictionary, antes: Vector2) -> void:
 	_ultimo_gatilho = Vector2i(-99, -99)
 	_ev("entrou_" + id)
 
+## Transição de mapas separados: reservar o destino pelo corpo real antes
+## de emitir a troca de cena. Uma porta livre não garante chegada livre.
+func _transicao_separada(destino: String, chegada: Vector2, antes: Vector2) -> bool:
+	var origem: String = loc
+	loc = destino
+	pos = chegada
+	if not _pe_livre(pos):
+		loc = origem
+		pos = antes
+		return false
+	return true
+
 func _gatilhos_de_passo(antes: Vector2) -> void:
 	var c: Vector2i = celula()
 	if loc == "fazenda":
@@ -379,8 +391,9 @@ func _gatilhos_de_passo(antes: Vector2) -> void:
 			if not continuo.is_empty():
 				_entrar_continuo("casa", continuo, antes)
 				return
-			loc = "casa"
-			pos = _centro(portal.entrada)
+			if not _transicao_separada("casa", _centro(portal.entrada), antes):
+				return
+			_ultimo_gatilho = Vector2i(-99, -99)
 			facing = "cima"
 			_ev("entrou_casa")
 		elif tipo.begins_with("sala:"):
@@ -400,14 +413,12 @@ func _gatilhos_de_passo(antes: Vector2) -> void:
 				_entrar_continuo(id, continuo, antes)
 				return
 			var spawn_sala: Vector2i = portal.entrada
-			var r: Dictionary = vizinhos.residente(id)
-			if not r.is_empty() and r.cell == spawn_sala:
+			if not _transicao_separada(id, _centro(spawn_sala), antes):
 				if c != _ultimo_gatilho:
 					_ultimo_gatilho = c
 					_ev("aviso:Aguarde a passagem do morador.")
 				return
-			loc = id
-			pos = _centro(spawn_sala)
+			_ultimo_gatilho = Vector2i(-99, -99)
 			vizinhos.preparar_residencia(loc, _celulas_do_pe())
 			facing = "cima"
 			_ev("entrou_" + id)
@@ -434,8 +445,9 @@ func _gatilhos_de_passo(antes: Vector2) -> void:
 			var portal: Dictionary = lay.portal_sala(de)
 			if portal.is_empty():
 				return
-			pos = _centro(portal.retorno)
-			loc = "fazenda"
+			if not _transicao_separada("fazenda", _centro(portal.retorno), antes):
+				return
+			_ultimo_gatilho = Vector2i(-99, -99)
 			facing = "baixo"
 			_ev("saiu_casa" if de == "casa" else "saiu_" + de)
 
