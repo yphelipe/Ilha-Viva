@@ -90,6 +90,10 @@ jobs:
         run: |
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/sala_modular_tests.gd 2>&1 | tee sala_modular.log
           ! grep -q "FALHA" sala_modular.log
+      - name: "MM17-H1 - estoque finito de peixes da lagoa (rebrota, esgotamento, save, saves antigos)"
+        run: |
+          timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/lagoa_estoque_tests.gd 2>&1 | tee lagoa_estoque.log
+          ! grep -q "FALHA" lagoa_estoque.log
       - name: "MM17-H1 - obras da propriedade: encomenda atomica, prazo, save v12, silo, beneficiamento, coleta"
         run: |
           timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee obras_prop.log

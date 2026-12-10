@@ -5,6 +5,9 @@ Interiores de residências, lojas, oficinas e construções fechadas em áreas s
 
 **Última atualização:** 09/12/2026 (MM06: método PixelLab corrigido, interface em grade, Roça do leste; antes MM05/MM04: integração Jarbas `5eccaff`, missões/história inicial, melhorias, fabricação, duelo de pesca, partida longa; antes MM03) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
 
+## MM17-H1-C4 (10/12/2026) — lagoa com estoque finito (CANDIDATO)
+Estoque por espécie com rebrota logística + imigração; 3 lançamentos/dia sustentáveis, 6/dia colapsa (2,3 peixes/dia, 213 dias esgotados em 336). Save com campo opcional. Detalhes em `Obsidian/MM17_RESULTADO_CLAUDE.md`.
+
 ## MM17-INT (10/12/2026) — padrão casa_d: piloto modular a custo 0 (CANDIDATO, não aprovado)
 Direção definitiva do Yan: `interior_casa_d` é o acabamento de todo o jogo. Piloto `casa_inicial` montada pelo motor modular com 16 componentes extraídos da casa_d (`tools/extrair_casa_d.py`; custo 0; original intacto) — evidência em `Obsidian/evidencias/mm17/padrao_casa_d/COMPARATIVO.md`. Pisos/móveis equivalentes; paredes (altura) e composição ainda inferiores; interiores `*_f1` atuais em outra linguagem (a corrigir por família). Fachada piloto: teste pixen (1 crédito) reprovado por projeção isométrica (saldo 1002.4); fachada NÃO validada. Engenharia (plantas, divisórias, trava de geração, gates) preservada; mercearia com divisória física no layout; 1 crédito gasto no teste de fachada reprovado; saldo 1002.4.
 

@@ -14,6 +14,7 @@ const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
 const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
+const LagoaPeixes = preload("res://scripts/sim/lagoa_peixes.gd")
 
 var lay: Object
 var day: int = 1
@@ -52,6 +53,7 @@ var pintos: Array = []                     # idade (dias) de cada pintinho; vira
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
 var _pesca_seed: int = 0
 var pescas_hoje: int = 0                   # lancamentos hoje: a lagoa tem peixes limitados (ecologia), repoe ao dormir
+var lagoa_estoque: Dictionary = {}         # MM17-H1: estoque finito por especie (LagoaPeixes); vazio = cheio (saves antigos)
 var vizinhos: RefCounted
 var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, marcos de historia
 var nome: String = "Fazendeira"
@@ -783,6 +785,8 @@ func contexto() -> Dictionary:
 					return {"tipo": "pescar", "rotulo": "Sem vara: fale com o Teo", "ok": false}
 				if pescas_hoje >= prog.limite_pesca():
 					return {"tipo": "pescar", "rotulo": "A lagoa está quieta hoje", "ok": false}
+				if lagoa_pescavel() <= 0:
+					return {"tipo": "pescar", "rotulo": "A lagoa está sem peixes: deixe repovoar", "ok": false}
 				return {"tipo": "pescar", "rotulo": "Pescar", "ok": energy >= custo_pesca()}
 			var oid: String = lay.objeto_em(c)
 			if oid != "":
@@ -1066,13 +1070,30 @@ func pesca_espera() -> float:
 func pesca_janela() -> float:
 	return 0.7 + 0.08 * float(nivel("pesca")) + 0.15 * float(prog.bonus_vara())
 
+## Estoque da lagoa (lazy: vazio = cheio no nivel de manejo atual, que cobre saves anteriores a MM17-H1).
+func _lagoa() -> Dictionary:
+	if lagoa_estoque.is_empty():
+		lagoa_estoque = LagoaPeixes.novo(prog.nivel_mel("lagoa"))
+	return lagoa_estoque
+
+func lagoa_pescavel() -> int:
+	return LagoaPeixes.total_pescavel(_lagoa())
+
+func lagoa_peixes(especie: String) -> float:
+	return float(_lagoa().get(especie, 0.0))
+
 func peixe_sorteado(seed: int) -> String:
 	var w: Array = Defs.PESCA_PESOS[estacao()].duplicate()
 	if clima == "chuva":
 		w[1] = int(w[1] * 1.5)
 	if int(w[1]) > 0:
 		w[1] = int(w[1]) + 4 * nivel("pesca")
+	# estoque finito: lagoa cheia = sorteio identico ao anterior; abaixo disso pesos ponderados pelo que resta (0 = especie esgotada)
+	if not LagoaPeixes.cheio(_lagoa(), prog.nivel_mel("lagoa")):
+		w = LagoaPeixes.pesos(w, _lagoa(), prog.nivel_mel("lagoa"))
 	var total: int = int(w[0]) + int(w[1]) + int(w[2])
+	if total <= 0:
+		return ""
 	var r: int = (seed >> 3) % total
 	var especies: Array = ["carpa", "truta", "bagre"]
 	for i in range(3):
@@ -1090,6 +1111,9 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 		ganha_xp("pesca", 1)
 		return {"ok": false, "motivo": "escapou"}
 	var peixe: String = peixe_sorteado(_pesca_seed)
+	if peixe == "":
+		return {"ok": false, "motivo": "lagoa_vazia"}
+	LagoaPeixes.retira(_lagoa(), peixe)
 	inv[peixe] = int(inv.get(peixe, 0)) + 1
 	ganha_xp("pesca", 4)
 	_ev("pescou_" + peixe)
@@ -1591,7 +1615,7 @@ func _motivo(tipo: String) -> String:
 		"remessa": return "nada_para_despachar"
 		"encher": return "regador_cheio"
 		"alimentar": return "sem_racao"
-		"pescar": return "sem_vara" if not pesca_liberada() else ("lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else "sem_energia")
+		"pescar": return "sem_vara" if not pesca_liberada() else ("lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else ("lagoa_vazia" if lagoa_pescavel() <= 0 else "sem_energia"))
 		"lavrar": return "solo_congelado"
 		"carinho_ave": return "ja_cuidada"
 		"composteira_info": return "composteira_ocupada"
@@ -1605,6 +1629,7 @@ func _motivo(tipo: String) -> String:
 ## Dormir: cultivos regados crescem 1 dia, solo seca, ovos novos, remessa é vendida, energia volta. `tarde` = desmaiou às 02:00.
 func dormir(tarde: bool) -> void:
 	pescas_hoje = 0
+	LagoaPeixes.noite(_lagoa(), prog.nivel_mel("lagoa"))
 	var proximo_clima: String = clima_forcado if clima_forcado != "" else clima_do_dia(day + 1)
 	var proxima_estacao: int = estacao(day + 1)
 	for c in soil.keys():
@@ -1729,7 +1754,7 @@ func para_dict() -> Dictionary:
 			"pos": [pos.x, pos.y], "facing": facing, "solo": sl, "manejo_solo": manejo, "compostagem": composto.duplicate(), "irrigacao": irrigacao.duplicate(true),
 			"alimentadas": alimentadas, "vagas": vagas_galinheiro, "entregas": entregas.duplicate(),
 			"xp": xp.duplicate(), "flores": flores_colhidas.duplicate(), "felicidade": felicidade, "chocando": chocando.duplicate(), "pintos": pintos.duplicate(),
-			"pescas": pescas, "pescas_hoje": pescas_hoje, "amizades": vizinhos.para_dict(), "nome": nome, "inicio": inicio, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
+			"pescas": pescas, "pescas_hoje": pescas_hoje, "lagoa_estoque": _lagoa().duplicate(), "amizades": vizinhos.para_dict(), "nome": nome, "inicio": inicio, "fazenda": fazenda, "roupa": roupa, "pedido": pedido.duplicate(), "progresso": prog.para_dict(), "feira_feitas": feira_feitas.duplicate(true)}
 	SalaSave.registrar(lay, d)
 	if not carreira.is_empty():
 		d.versao = Defs.SAVE_VERSION_CARREIRA
@@ -1826,6 +1851,10 @@ static func validar(d: Variant) -> String:
 			return "xp fora de faixa: " + str(k)
 	if int(d.get("felicidade", 5)) < 0 or int(d.get("felicidade", 5)) > Defs.FELICIDADE_MAX or int(d.get("pescas", 0)) < 0 or int(d.get("pescas_hoje", 0)) < 0 or int(d.get("pescas_hoje", 0)) > int(Defs.MELHORIAS.lagoa.niveis[clampi(_nivel_no_save(d, "lagoa"), 0, Defs.MELHORIAS.lagoa.niveis.size() - 1)].limite):
 		return "pecuaria/pesca fora de faixa"
+	if d.has("lagoa_estoque"):
+		var erro_lagoa: String = LagoaPeixes.validar(d.lagoa_estoque, Defs.MELHORIAS.lagoa.niveis.size() - 1)
+		if erro_lagoa != "":
+			return erro_lagoa
 	for lista in ["chocando", "pintos"]:
 		var l: Variant = d.get(lista, [])
 		if not l is Array:
@@ -1962,6 +1991,10 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("flores", {}).keys():
 		flores_colhidas[String(k)] = int(d.flores[k])
 	felicidade = int(d.get("felicidade", 5)); pescas = int(d.get("pescas", 0)); pescas_hoje = int(d.get("pescas_hoje", 0))
+	lagoa_estoque = {}
+	if d.has("lagoa_estoque"):
+		for k in d.lagoa_estoque.keys():
+			lagoa_estoque[String(k)] = float(d.lagoa_estoque[k])
 	pedido = {}
 	if d.has("pedido") and not d.pedido.is_empty():
 		pedido = {"item": String(d.pedido.item), "qtd": int(d.pedido.qtd), "dia": int(d.pedido.dia), "prazo": int(d.pedido.prazo), "feito": bool(d.pedido.feito)}
