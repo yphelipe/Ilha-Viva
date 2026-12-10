@@ -73,9 +73,9 @@ func _montar_perfil(np: Control) -> void:
 		var b: Button = Estilo.botao(np,fonte,Vector2(250+i*59,98),Vector2(56,20),"",func() -> void: selecionar_dificuldade(id),false)
 		b.name = "dificuldade_" + id
 		_dificuldades[id] = b
-	_resumo_dificuldade = Estilo.rotulo(np,fonte,Vector2(250,122),"")
+	_resumo_dificuldade = Estilo.rotulo(np,fonte,Vector2(250,120),"")
 	_resumo_dificuldade.size = Vector2(176,35)
-	_botao_intro = Estilo.botao(np,fonte,Vector2(250,161),Vector2(176,20),"",alternar_intro,false)
+	_botao_intro = Estilo.botao(np,fonte,Vector2(250,164),Vector2(176,20),"",alternar_intro,false)
 	_botao_intro.name = "opcao_intro"
 	_atualizar_perfil()
 

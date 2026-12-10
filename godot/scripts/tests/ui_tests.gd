@@ -94,6 +94,13 @@ func _layout_ok(raiz: Node, painel: Control, rotulo: String) -> void:
 			continue
 		var larg: float = lab.size.x if lab.autowrap_mode != TextServer.AUTOWRAP_OFF else lab.get_minimum_size().x
 		var dir: float = lab.global_position.x + larg - (painel.global_position.x + painel.size.x)
+		var rl: Rect2 = Rect2(lab.global_position, Vector2(larg, lab.get_minimum_size().y))
+		for bt in botoes:
+			if bt.is_ancestor_of(lab) or not (bt as Control).is_visible_in_tree():
+				continue
+			if rl.intersects(Rect2(bt.global_position, bt.size).grow(-1.0)):      # texto solto por cima de um botao/slot (hotbar x cabecalho da mochila)
+				ruins.append("texto '%s' sobre o botao '%s'" % [lab.text.substr(0, 24), bt.name])
+				break
 		if dir > 0.5:
 			ruins.append("texto '%s' passa %.0f px da borda (pos %s tam %s)" % [lab.text.substr(0, 24), dir, str(lab.global_position), str(lab.size)])
 	check(ruins.is_empty(), "layout %s: %s" % [rotulo, str(ruins)])

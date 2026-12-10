@@ -84,10 +84,13 @@ func _mochila() -> void:
 		var idx: int = i
 		var t: Button = Estilo.slot(corpo, fonte, Vector2(i * Estilo.PASSO_SLOT, 0), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "ferr_" + Defs.TOOLS[i], func() -> void: _equipar(idx))
 		t.mostrar(_dados_ferramenta(i))
-	var identidade: Label = Estilo.rotulo(corpo, fonte, Vector2(144, 0), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
+	var x_txt: float = Defs.TOOLS.size() * Estilo.PASSO_SLOT + 6.0      # depois do ULTIMO slot (eram 4 slots fixos em 144 px: 5-7 colidiam com o texto)
+	var identidade: Label = Estilo.rotulo(corpo, fonte, Vector2(x_txt, 0), "%s - %s" % [sim.nome, sim.fazenda], Color(1, 0.86, 0.45))
 	identidade.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	identidade.size.x = corpo.size.x - 144.0
-	Estilo.rotulo(corpo, fonte, Vector2(144, 15), "%d moedas   energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
+	identidade.size.x = corpo.size.x - x_txt
+	var estado: Label = Estilo.rotulo(corpo, fonte, Vector2(x_txt, 15), "%d moedas  energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
+	estado.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	estado.size.x = corpo.size.x - x_txt
 	# --- grade de itens
 	var itens: Array = ItensUi.ids_ordenados(sim.inv)
 	var paginas: int = maxi(1, ceili(float(itens.size()) / MOCHILA_CAP))
