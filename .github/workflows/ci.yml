@@ -389,5 +389,14 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/Fazenda.apk
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump xmltree --file AndroidManifest.xml dist/Fazenda.apk | tee "$RUNNER_TEMP/manifest.txt" | grep -i screenOrientation
           grep -E "screenOrientation.*=((\(type 0x1[0-9a-f]\)0x(6|0|8|b))|(0|6|8|11))$" "$RUNNER_TEMP/manifest.txt"
+      - name: "Gate do APK exportado: boot isolado e frame real"
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
+          python3 -m pip install --user Pillow
+          bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apk-boot-evidencias, path: boot_out/ }
       - uses: actions/upload-artifact@v4
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }

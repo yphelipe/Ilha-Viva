@@ -70,16 +70,54 @@ func _ready() -> void:
 	else:
 		_sessao_pronta = true
 	get_tree().auto_accept_quit = false
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--qa-captura=") or a.begins_with("--qa-mover="):
-			var cap: Node = preload("res://scripts/tests/qa_captura.gd").new()
-			add_child(cap)
-			cap.rodar.call_deferred(self)
-			break
-	if "--qa" in OS.get_cmdline_user_args():
-		var qa: Node = preload("res://scripts/tests/qa_play.gd").new()
-		add_child(qa)
-		qa.rodar.call_deferred(self)
+	# O APK exclui scripts/tests/*. preload() os tornava dependencias de compilacao
+	# da cena principal mesmo sem argumentos QA. Carregar somente quando solicitado.
+	if not OS.has_feature("android"):
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--qa-captura=") or a.begins_with("--qa-mover="):
+				_iniciar_qa("res://scripts/tests/qa_captura.gd")
+				break
+		if "--qa" in OS.get_cmdline_user_args():
+			_iniciar_qa("res://scripts/tests/qa_play.gd")
+	if OS.has_feature("android") or "--boot-smoke" in OS.get_cmdline_user_args():
+		print("ILHA_VIVA_BOOT_READY|", "titulo" if is_instance_valid(titulo) else "criacao")
+		_confirmar_frame_boot.call_deferred()
+
+
+func _iniciar_qa(caminho: String) -> void:
+	if not ResourceLoader.exists(caminho):
+		push_error("QA solicitado, script ausente: " + caminho)
+		get_tree().quit(1)
+		return
+	var script: Script = load(caminho) as Script
+	if script == null or not script.can_instantiate():
+		push_error("QA nao pode ser carregado: " + caminho)
+		get_tree().quit(1)
+		return
+	var teste: Node = script.new()
+	add_child(teste)
+	teste.rodar.call_deferred(self)
+
+
+func _confirmar_frame_boot() -> void:
+	# Somente Android ou smoke explicito. Nenhum save, input ou estado e alterado.
+	await get_tree().process_frame
+	if DisplayServer.get_name() == "headless":
+		print("ILHA_VIVA_BOOT_HEADLESS")
+		return
+	await RenderingServer.frame_post_draw
+	print("ILHA_VIVA_BOOT_FRAME")
+	if "--boot-smoke" in OS.get_cmdline_user_args() and not OS.has_feature("android"):
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--boot-smoke-out="):
+				var img: Image = get_viewport().get_texture().get_image()
+				var err: int = img.save_png(arg.trim_prefix("--boot-smoke-out="))
+				if err != OK:
+					push_error("Falha ao salvar evidencia de boot: %s" % err)
+					get_tree().quit(1)
+					return
+		get_tree().quit()
+
 
 func _exit_tree() -> void:
 	Estilo.som_clique = Callable()             # variavel estatica nao pode sobreviver ao no (corrompia a memoria no encerramento)
