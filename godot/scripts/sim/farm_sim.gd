@@ -1639,7 +1639,7 @@ func _servico_retirar(id: String) -> Dictionary:
 
 ## MM16-E | Mercearia da Lucia: insumos comuns (sementes da estacao, racao) entregues NO BALCAO; animal por encomenda (chega na manha seguinte,
 ## com a mesma validacao de abrigo). Obras e melhorias estruturais nao passam por aqui (Bento) e o catalogo da estrada segue como fallback.
-const INSUMOS_MERCEARIA := ["semente_nabo", "semente_tomate", "semente_milho", "semente_abobora", "semente_mandioca", "racao"]
+const INSUMOS_MERCEARIA := ["semente_nabo", "semente_tomate", "semente_milho", "semente_abobora", "semente_mandioca", "semente_batata_doce", "racao"]
 const ENCOMENDAS_MERCEARIA := ["galinha"]
 
 func semente_de_epoca(id: String) -> bool:

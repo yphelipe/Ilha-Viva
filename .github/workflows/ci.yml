@@ -150,6 +150,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm14_tests.gd 2>&1 | tee mm14.log
           grep -qx MM14_OK mm14.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm14.log; then exit 1; fi
+      - name: "MM17 - cultura batata-doce (arte H1 integrada): dados, mercearia, epoca, ciclo, colheita"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/batata_doce_tests.gd 2>&1 | tee batata.log
+          grep -qx BATATA_DOCE_OK batata.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' batata.log; then exit 1; fi
       - name: "MM14 - fauna ambiente (zebus): arte, circulacao, reacao ao jogador, sem teletransporte"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/rebanho_tests.gd 2>&1 | tee rebanho.log
