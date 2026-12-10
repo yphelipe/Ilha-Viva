@@ -207,6 +207,7 @@ func _process(dt: float) -> void:
 		world.mostrar_local(sim.loc)
 	world.atualizar(dt)
 	_eventos_do_log()
+	_checar_cena_social(dt)
 	var ctx: Dictionary = sim.contexto()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	hud.atualizar(ctx, tela)
@@ -369,6 +370,20 @@ func _mostrar_historia(marco: String) -> void:
 			sim.prog.historia_vista.append(marco)
 		h.fechado.connect(_salvar_sessao)
 
+var _t_social: float = 0.0
+
+## H1: acontecimentos sociais disparados pelo mundo (ex.: Lucia na praca depois do expediente). 1x por segundo; nunca durante pesca, acao ou captura de QA.
+func _checar_cena_social(dt: float) -> void:
+	_t_social += dt
+	if _t_social < 1.0:
+		return
+	_t_social = 0.0
+	if cena != null or pausado or pesca != null or acao_bloqueio > 0.0 or _modo_captura():
+		return
+	var id: String = sim.cena_social_pronta()
+	if id != "":
+		tocar_cena(id)
+
 ## H1-C5: toca uma cena dirigida (uma vez por partida; "" = iniciou ou ja vista, senao o motivo). O jogo congela enquanto ela roda.
 func tocar_cena(id: String, forcar: bool = false) -> String:
 	if cena != null or sim == null:
@@ -385,6 +400,7 @@ func tocar_cena(id: String, forcar: bool = false) -> String:
 		c.queue_free()
 		return erro
 	cena = c
+	c.fala_iniciada.connect(func(_ator: String) -> void: audio.tocar("fala", -9.0))
 	pausado = true
 	hud.rotulo_ctx.visible = false
 	touch.limpar_entrada()

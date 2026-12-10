@@ -4,8 +4,10 @@ extends CanvasLayer
 ## Nada do estado de jogo e perdido: posicao do jogador, presenca/posicao dos moradores sao restauradas ao terminar (a cena nao e salva pela metade).
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
+const Art = preload("res://scripts/art.gd")
 const CenaDirigida = preload("res://scripts/sim/cena_dirigida.gd")
 signal fechado(pulada: bool)
+signal fala_iniciada(ator: String)     # H1: o jogo toca o som de fala (a apresentacao so avisa)
 
 var sim: Object
 var world: Node
@@ -14,6 +16,8 @@ var cena: RefCounted
 var ativa: bool = false
 var pulada: bool = false
 var caixa: NinePatchRect
+var retrato: TextureRect
+var moldura: ColorRect
 var nome: Label
 var texto: Label
 var dica: Label
@@ -42,6 +46,7 @@ func iniciar(s: Object, w: Node, f: Font, dados: Dictionary) -> String:
 	if String(sim.loc) != "fazenda":
 		return "so toca ao ar livre na fazenda"
 	var validos: Array = ["jogador"] + (sim.vizinhos.estado.keys() as Array)
+	_resolver_atuais(dados)
 	var erro: String = CenaDirigida.validar(dados, validos)
 	if erro != "":
 		return erro
@@ -61,6 +66,16 @@ func iniciar(s: Object, w: Node, f: Font, dados: Dictionary) -> String:
 	_aplicar(true)
 	return ""
 
+## H1: "atual" no lugar da celula inicial = onde o ator ESTA agora (cena social no meio do dia: ninguem teleporta para comecar).
+func _resolver_atuais(dados: Dictionary) -> void:
+	if not dados.get("atores", null) is Dictionary:
+		return
+	for k in (dados.atores as Dictionary).keys():
+		if dados.atores[k] is String and String(dados.atores[k]) == "atual":
+			var p: Vector2 = sim.pos if String(k) == "jogador" else Vector2(sim.vizinhos.estado[k].pos) if sim.vizinhos.estado.has(k) else Vector2.ZERO
+			# inverso EXATO de posicao_de_celula (celula fracionaria): comecar a cena nao move ninguem nem meio tile
+			dados.atores[k] = [p.x / Defs.TILE - 0.5, (p.y + 2.0) / Defs.TILE - 1.0]
+
 func _montar_ui() -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	caixa = Estilo.painel(self, Vector2(roundf((vp.x - 366.0) * 0.5), vp.y - 62.0), Vector2(366, 52))
@@ -69,6 +84,18 @@ func _montar_ui() -> void:
 	nome = Estilo.rotulo(caixa, fonte, Vector2(14, 6), "", Color(1, 0.86, 0.45))
 	texto = Estilo.rotulo(caixa, fonte, Vector2(14, 18), "")
 	texto.size = Vector2(338, 30)
+	moldura = ColorRect.new()                         # H1: mesmo retrato PixelLab do dialogo (so quem tem arte; sem placeholder), ao lado da caixa
+	moldura.color = Color(0.17, 0.10, 0.06)
+	moldura.position = Vector2(-52, -17)
+	moldura.size = Vector2(44, 69)
+	moldura.visible = false
+	caixa.add_child(moldura)
+	retrato = TextureRect.new()
+	retrato.name = "retrato"
+	retrato.stretch_mode = TextureRect.STRETCH_KEEP
+	retrato.position = Vector2(-50, -14)
+	retrato.visible = false
+	caixa.add_child(retrato)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dica = Estilo.rotulo(caixa, fonte, Vector2(330, 38), "▶", Color(1, 0.86, 0.45))
 	caixa.visible = false
@@ -107,7 +134,9 @@ func atualizar(dt: float) -> void:
 				var quem: String = String(ev.ator)
 				nome.text = String(sim.nome) if quem == "jogador" else _nome_de(quem)
 				texto.text = String(ev.texto).replace("{nome}", String(sim.nome))
+				_mostrar_retrato(quem)
 				caixa.visible = true
+				fala_iniciada.emit(quem)
 			"fim":
 				_encerrar()
 				return
@@ -119,6 +148,14 @@ func pular() -> void:
 	pulada = true
 	cena.pular()
 	_encerrar()
+
+func _mostrar_retrato(quem: String) -> void:
+	var arq: String = "sprites/retrato_%s_b" % quem
+	var tem: bool = quem != "jogador" and ResourceLoader.exists("res://art/%s.png" % arq)
+	retrato.visible = tem
+	moldura.visible = tem
+	if tem:
+		retrato.texture = Art.tex(arq)
 
 func _nome_de(id: String) -> String:
 	var Moradores = preload("res://scripts/sim/moradores.gd")

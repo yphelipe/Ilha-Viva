@@ -159,6 +159,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/lucia_rotina_tests.gd 2>&1 | tee lucia_rotina.log
           grep -qx LUCIA_ROTINA_OK lucia_rotina.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' lucia_rotina.log; then exit 1; fi
+      - name: "H1 - Cena social da Lucia: gatilho, posicao exata, amizade uma vez, save"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/cena_social_tests.gd 2>&1 | tee cena_social.log
+          grep -qx CENA_SOCIAL_OK cena_social.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' cena_social.log; then exit 1; fi
       - name: "MM12-ID - identidade do povoado: silhuetas, telhados, quintais, interiores, micro-historias, circulacao"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mm12_id_tests.gd 2>&1 | tee mm12_id.log

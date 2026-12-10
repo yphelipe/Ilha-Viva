@@ -1,0 +1,11 @@
+{"id": "lucia_praca",
+ "atores": {"jogador": "atual", "lucia": "atual"},
+ "passos": [
+  {"t": "camera", "foco": [57, 19], "dur": 1.0},
+  {"t": "fala", "ator": "lucia", "texto": "Fechei o balcão e vim ler o caderno aqui, junto ao poço. É o único lugar do povoado onde ninguém pede troco."},
+  {"t": "fala", "ator": "jogador", "texto": "A loja fica tão quieta à noite?"},
+  {"t": "fala", "ator": "lucia", "texto": "Fica. Mas de manhã o pedido que você faz hoje já chega na porta da fazenda. Esse é o meu trabalho favorito: ninguém espera à toa."},
+  {"t": "esperar", "s": 0.5},
+  {"t": "fala", "ator": "lucia", "texto": "Passe no balcão quando quiser, {nome}. E se sobrar tomate na sua horta, eu aceito de presente. É o meu fraco."},
+  {"t": "fim"}
+ ]}

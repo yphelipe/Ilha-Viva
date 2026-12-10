@@ -1104,6 +1104,31 @@ func cena_vista(id: String) -> bool:
 func cena_marcar(id: String) -> void:
 	if not (id in cenas_vistas) and cenas_vistas.size() < 64:
 		cenas_vistas.append(id)
+		# H1: acontecimento social rende amizade UMA vez (so quando a cena e marcada pela 1a vez)
+		var r: Dictionary = CENAS_SOCIAIS.get(id, {})
+		if not r.is_empty() and vizinhos.amizades.has(String(r.morador)):
+			vizinhos._ganha(String(r.morador), int(r.pontos))
+
+## H1: cenas sociais disparadas pelo mundo (nao pela historia). morador = quem fala; dist = alcance em celulas; exige a intro/chegada ja vista.
+const CENAS_SOCIAIS := {"lucia_praca": {"morador": "lucia", "pontos": 15, "dist": 7.0}}
+
+## id da cena social pronta para tocar agora ou "". Regras: ao ar livre na fazenda, sem cena ja vista, chegada do Teo ja vista (a intro nao e atropelada),
+## o morador esta presente, PARADO (nao no meio do trajeto) e perto da jogadora.
+func cena_social_pronta() -> String:
+	if loc != "fazenda" or not cena_vista("chegada_teo"):
+		return ""
+	var c: Vector2i = cell_of(pos)
+	for id in CENAS_SOCIAIS.keys():
+		if cena_vista(String(id)):
+			continue
+		var r: Dictionary = CENAS_SOCIAIS[id]
+		var m: String = String(r.morador)
+		if not vizinhos.presente(m) or vizinhos.andando(m):
+			continue
+		var mc: Vector2i = vizinhos.celula(m)
+		if Vector2(mc - c).length() <= float(r.dist):
+			return String(id)
+	return ""
 
 func lagoa_pescavel() -> int:
 	return LagoaPeixes.total_pescavel(_lagoa())
