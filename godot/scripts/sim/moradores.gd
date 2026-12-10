@@ -3,6 +3,7 @@ extends RefCounted
 ## Dados puros + simulacao; a cena so desenha. Um morador implementado (Teo, vizinho pescador); o sistema e orientado a dados para mais.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Pegada = preload("res://scripts/sim/pegada.gd")
+const Agenda = preload("res://scripts/sim/agenda_npc.gd")
 const T: int = Defs.TILE
 const VEL: float = 34.0                      # px/s (o jogador anda a 70)
 const PONTOS_MAX: int = 1000
@@ -65,11 +66,13 @@ const DADOS := {
 }
 
 var lay: Object
+var agendas: Dictionary = {}
 var estado: Dictionary = {}       # id -> {pos: Vector2, presente: bool, caminho: Array[Vector2i], alvo_idx: int, wp: int, facing: String}
 var amizades: Dictionary = {}     # id -> {pontos:int, falou_hoje:bool, presenteou_hoje:bool, presentes_semana:int}
 
 func _init(layout: Object) -> void:
 	lay = layout
+	agendas = Agenda.carregar(DADOS.keys())
 	for id in DADOS.keys():
 		estado[id] = {"pos": Vector2.ZERO, "presente": false, "caminho": [], "wp": -1, "facing": "baixo"}
 		amizades[id] = {"pontos": 0, "falou_hoje": false, "presenteou_hoje": false, "presentes_semana": 0}
@@ -99,6 +102,8 @@ func rotina_feira(id: String, feira_ev: Dictionary) -> Array:
 func _entradas(id: String, tipo: String, feira_ev: Dictionary = {}) -> Array:
 	if tipo == "feira":
 		return rotina_feira(id, feira_ev)
+	if tipo.begins_with("especial:"):
+		return agendas[tipo.substr(9)].rota
 	return DADOS[id].rotina[tipo]
 
 func _alvo_wp(id: String, tipo: String, minuto: float, feira_ev: Dictionary = {}) -> int:
@@ -188,7 +193,7 @@ func _caminho_exterior(p: Vector2, destino: Vector2i, evitar: Array) -> Array:
 
 ## Avanca a rotina em tempo real (dt segundos). `dia_semana_idx`: 0=Seg..6=Dom.
 ## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
-func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}) -> void:
+func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}, dia: int = 0) -> void:
 	for id in DADOS.keys():
 		if DADOS[id].has("fixo") and not bool(DADOS[id].fixo.get("sai_fora_do_horario", false)):
 			continue                    # atendente fixa de uma sala (MM12-1): nao anda pela fazenda (H1: a Lucia sai ao fechar a loja)
@@ -197,6 +202,10 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 		var tipo: String = tipo_de_dia(dia_semana_idx, clima)
 		if not feira_ev.is_empty() and not barraca_de(id, feira_ev).is_empty():
 			tipo = "feira"                       # dia de feira: quem tem barraca vai a praca, mesmo com mau tempo (barraca coberta)
+		else:
+			var variante: String = Agenda.selecionar(agendas, String(id), dia, clima)
+			if variante != "":
+				tipo = "especial:" + variante
 		var wp: int = _alvo_wp(id, tipo, minuto, feira_ev)
 		var entrada: Dictionary = _entradas(id, tipo, feira_ev)[wp]
 		if wp != int(e.wp) or String(e.get("tipo_rotina", "")) != tipo:
