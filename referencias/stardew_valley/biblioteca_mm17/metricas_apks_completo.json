@@ -14,7 +14,7 @@
       {
         "nome": "split_config.arm64_v8a.apk",
         "bytes": 53857797,
-        "sha256": "efa488b4ba5d5bead3924276a565eb9921a484612eeb3"
+        "sha256": "efa488b4ba5d5bead3924276a565eb992f022e11e03c7688b6921a484612eeb3"
       },
       {
         "nome": "split_content.apk",
