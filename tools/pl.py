@@ -89,7 +89,8 @@ def paid(entry_id, lot, category, estimate, path, body, note="", familia="person
     MM06: (1) o corpo e VALIDADO (schema oficial + regras de familia, pl_metodo.validar) antes de qualquer outra coisa: erro = nada e pago;
     (2) DRY-RUN POR PADRAO: sem PL_GO=1 so mostra o corpo validado e o custo estimado (nenhuma chamada, nenhum gasto)."""
     import pl_metodo
-    erros_metodo = pl_metodo.validar(path, body, familia, origens)
+    contexto = pl_metodo.contexto_geracao(entry_id, lot, category, path, familia)
+    erros_metodo = pl_metodo.validar(path, body, familia, origens, contexto=contexto)
     if erros_metodo:
         print("METODO REPROVADO (nada foi pago):"); [print("  -", x) for x in erros_metodo]
         return False, {"metodo": erros_metodo}, None

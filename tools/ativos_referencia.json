@@ -47,5 +47,52 @@
       "autorizada_por": "Yan (MM11, 09/12/2026, resposta 'Sim' a paleta experimental e lote E 22)",
       "nota": "Somente fonte de cores color_image; nao style/init. Nenhum ativo analisado foi aprovado. Nenhuma aprovacao de G8, Teo D ou paleta de arquitetura definitiva. Paleta candidata comprovada offline em 44 cores de 6 fontes."
     }
-  }
+  },
+  "referencias_restritas": {
+    "godot/art/sprites/interior_casa_d.png": {
+      "sha256": "64bc2b94b449d0502f5dcc1d21575128d8c117ab874e7c3057045ee62ac717f1",
+      "familia": "construcao",
+      "categoria": "arquitetura",
+      "prefixo_id": "fachada_casad_",
+      "campos": [
+        "/color_image",
+        "/style_image"
+      ],
+      "endpoints": [
+        "/create-image-pixflux",
+        "/create-image-bitforge"
+      ],
+      "lotes": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
+      "nota": "Somente acabamento de fachadas novas; paleta ou style Bitforge. Nao init, nao interiores, nao aprovacao artistica."
+    },
+    "godot/art/characters/lucia/Idle_rotations_south.png": {
+      "sha256": "b6b64e061dda642e4b1f1a99cf4c3331925275fd357cc9b8da47513060e0f530",
+      "familia": "retrato",
+      "categoria": "personagens",
+      "prefixo_id": "retrato_lucia_",
+      "campos": [
+        "/color_image",
+        "/style_image"
+      ],
+      "endpoints": [
+        "/create-image-pixflux",
+        "/create-image-bitforge"
+      ],
+      "lotes": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
+      "nota": "Somente retratos da propria Lucia; paleta ou style Bitforge. Nao outros personagens, nao init, nao aprovacao artistica."
+    }
+  },
+  "nota_referencias_restritas": "Excecoes explicitas por arquivo/hash, finalidade, familia, categoria, lote, ID e campo da API. Nao entram em aprovados nem em paletas padrao; negadas sem contexto de chamada. Rejeicoes e pastas proibidas prevalecem. Nao libera a trava de interiores."
 }

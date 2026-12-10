@@ -94,4 +94,31 @@ corpo_ts = {"lower_description": "meadow grass", "upper_description": "tall gras
 check("tileset de terreno lineless valida no schema sincronizado", M.validar("/create-tileset", corpo_ts, familia="terreno") == [], M.validar("/create-tileset", corpo_ts, familia="terreno"))
 check("tileset com contorno preto e barrado", any("outline" in e for e in M.validar("/create-tileset", dict(corpo_ts, outline="single color black outline"), familia="terreno")))
 check("lineless continua proibido fora do tileset (personagem)", any("outline" in e for e in M.validar("/create-image-pixflux", {"description": "x", "image_size": {"width": 32, "height": 32}, "outline": "lineless"}, familia="objeto")))
+# MM17 | autorização expressa de Yan, sem promover candidatos.
+casa = "godot/art/sprites/interior_casa_d.png"
+lucia = "godot/art/characters/lucia/Idle_rotations_south.png"
+ctx_c = M.contexto_geracao("H1_fachada_casad_p1", "H1", "arquitetura", "/create-image-bitforge", "construcao")
+ctx_l = M.contexto_geracao("H1_retrato_lucia_b", "H1", "personagens", "/create-image-pixflux", "retrato")
+check("casa_d: referencia restrita para fachada, sem aprovacao global",
+      not M.referencia_status(casa)[0] and M.origem_status("/style_image", casa, ctx_c)[0]
+      and M.origem_status("/color_image", casa, ctx_c)[0] and not M.origem_status("/init_image", casa, ctx_c)[0])
+check("Lucia: referencia restrita para o proprio retrato", not M.referencia_status(lucia)[0] and M.origem_status("/color_image", lucia, ctx_l)[0])
+for arq, ctx in ((casa, ctx_c), (lucia, ctx_l)):
+    for mudanca in ({"id": "H1_outro"}, {"lote": "B"}, {"familia": "objeto"}, {"categoria": "fauna"}, {"endpoint": "/create-image-pixen"}):
+        check("referencia restrita recusa contexto " + str(mudanca), not M.origem_status("/color_image", arq, dict(ctx, **mudanca))[0])
+    check("referencia restrita sem contexto ou como init negada", not M.origem_status("/color_image", arq)[0] and not M.origem_status("/init_image", arq, ctx)[0])
+    try:
+        M.paleta_familia([arq])
+        sem_ctx = False
+    except ValueError:
+        sem_ctx = True
+    check("paleta restrita nao vira paleta global", sem_ctx)
+for arq, ctx, motor, rid, w, h in ((casa, ctx_c, "bitforge", "fachada_casad_p1", 96, 104), (lucia, ctx_l, "pixflux", "retrato_lucia_b", 64, 64)):
+    # Apenas dry-run. Não altera manifesto, saldo nem autoriza custo novo.
+    ev = dict(env, LOT=ctx["lote"], MOTOR=motor, PALETA=arq, STYLE_REF=casa if arq == casa else "", INIT_REF="", VIEW="side" if arq == casa else "")
+    rr = subprocess.run([sys.executable, "tools/gen_sprite.py", rid, str(w), str(h), ctx["familia"], ctx["categoria"], "front facing wooden farmhouse" if arq == casa else "shopkeeper portrait with glasses and low bun"], capture_output=True, text=True, env=ev)
+    check("dry-run referencia autorizada: " + rid, rr.returncode == 0 and "DRY-RUN" in rr.stdout, rr.stdout + rr.stderr)
+    corpo = {"description": M.ESTILO[ctx["familia"]] + "test", "image_size": {"width": w, "height": h}, "outline": M.OUTLINE, "isometric": False, "color_image": M.b64(arq)}
+    check("PNG inteiro nao pode fingir ser paleta restrita", any("paleta derivada" in e for e in M.validar(ctx["endpoint"], corpo, ctx["familia"], {"/color_image": arq}, contexto=ctx)))
+check("trava de interiores preservada", json.load(open("tools/bloqueio_interiores.json"))["ativo"])
 sys.exit(1 if fails else 0)

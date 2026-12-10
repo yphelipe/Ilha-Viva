@@ -1,7 +1,7 @@
 """CONSTRUCAO/OBJETO (metodo MM06). DRY-RUN por padrao (PL_GO=1 so apos autorizacao do Yan). Logica em tools/pl_fluxo.py (testada com API simulada).
 python tools/gen_sprite.py <id> <w> <h> <familia:construcao|objeto> <categoria_ledger> "<descricao>" [seed]
 Motor padrao = pixflux (custo OBSERVADO 1.0; color_image = paleta forcada; init_image aprovado). MOTOR=bitforge (1.0 observado em D_galinheiro_f5 96x104; confirmar teto/dimensoes no ledger). Variaveis:
-  STYLE_REF=<png>  INIT_REF=<png> INIT_STRENGTH=300   so ativos APROVADOS em tools/ativos_referencia.json (arte reprovada, art_rejeitados e Stardew sao barrados; hash conferido)
+  STYLE_REF=<png>  INIT_REF=<png> INIT_STRENGTH=300   ativos aprovados ou excecoes restritas por finalidade/hash (apenas STYLE_REF, nunca INIT_REF para excecoes MM17). Arte reprovada e Stardew barrados.
   PALETA="a.png,b.png"  fontes da paleta (aprovadas); padrao = paletas[familia] do registro. Registro vazio (construcao/objeto hoje) = BLOQUEADO, nada e pago.
   OUTLINE/SHADING/DETAIL/NEGATIVO = acabamento (enums da API); construcoes seguem a casa_d: OUTLINE="single color black outline" SHADING="detailed shading" DETAIL="highly detailed"
   Pixen nao aceita NEGATIVO ou SHADING: pedido explicito bloqueado antes de pagar.\n  VIEW=side|low top-down|high top-down  (side = fachada frontal)  OBLIQUE=1       oblique_projection (3/4 frontal ortogonal); isometric fica SEMPRE false
