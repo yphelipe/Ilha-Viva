@@ -3,6 +3,7 @@ extends SceneTree
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
+const Colecoes = preload("res://scripts/sim/colecoes.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -108,11 +109,13 @@ func rodar() -> void:
 	if ObrasProp.capacidade_beneficio() > 1:
 		ObrasProp.ben_iniciar(s, "farinha")
 	check(String(ObrasProp.ben_recolher(s).motivo) == "nada_pronto", "antes do prazo nao recolhe")
+	check(not Colecoes.descoberto(s.prog.stats, "farinha"), "caderno: encomendar ou esperar nao registra produto")
 	s.dormir(false)
 	var qtd0: int = int(s.inv.get("farinha", 0))
 	var rr: Dictionary = ObrasProp.ben_recolher(s)
 	check(rr.ok and int(s.inv.farinha) > qtd0, "dia seguinte: recolhe farinha")
 	check(s.beneficio.is_empty(), "fila esvazia ao recolher")
+	check(Colecoes.descoberto(s.prog.stats, "farinha") and int(s.prog.stats.get("beneficiou_farinha", 0)) == int(s.inv.farinha) - qtd0, "caderno: somente produtos efetivamente recolhidos contam")
 	check(ben_antes != s.para_dict(), "estado mudou")
 	# ---- celeiro em lote
 	ficar(s, Vector2i(6, 33), "cima")
@@ -220,6 +223,7 @@ func rodar() -> void:
 	var t0: int = int(s.inv.get("tomate", 0))
 	check(s.contexto().get("tipo", "") == "estufa_colher", "contexto da mao e colher")
 	check(s.usar().ok and int(s.inv.tomate) == t0 + ObrasProp.est_cap() and s.estufa.is_empty(), "colhe os 6 tomates de inverno")
+	check(Colecoes.descoberto(s.prog.stats, "tomate") and int(s.prog.stats.get("colheu_estufa_tomate", 0)) == ObrasProp.est_cap(), "caderno: estufa registra cultura sem alterar o contador legado de colheita")
 	var rv: Dictionary = s.para_dict().duplicate(true)
 	rv.estufa = [{"c": "cultura_falsa", "pronto": 5}]
 	check(FarmSim.validar(rv) != "", "vaso com cultura invalida rejeitado")

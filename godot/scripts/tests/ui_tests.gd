@@ -9,6 +9,7 @@ const PescaView = preload("res://scripts/ui/pesca_view.gd")
 const Touch = preload("res://scripts/ui/touch.gd")
 const Criacao = preload("res://scripts/ui/criacao.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
+const Colecoes = preload("res://scripts/sim/colecoes.gd")
 var checks: int = 0
 var falhas: int = 0
 var fonte: Font
@@ -64,6 +65,7 @@ func rodar() -> void:
 	await _touch()
 	await _criacao()
 	await _diario_historia_catalogo()
+	await _caderno_descobertas()
 	await _planejamento_agricola()
 	print("UI_CHECKS=%d" % checks)
 	if falhas > 0:
@@ -363,6 +365,60 @@ func _criacao() -> void:
 	check(c.campo_nome.max_length == 14, "campo limita o tamanho digitado")
 	await process_frame
 	check(not is_instance_valid(c) or c.is_queued_for_deletion(), "tela liberada")
+
+func _caderno_descobertas() -> void:
+	var s = FarmSim.new()
+	var base: Vector2i = Colecoes.progresso(s.prog.stats)
+	check(base.x == 0 and base.y >= 24, "caderno: novo jogo sem descobertas, catalogo inicial completo")
+	var ids: Array = []
+	for g in range(Colecoes.GRUPOS.size()):
+		for e in Colecoes.entradas(g, s.prog.stats):
+			check(not ids.has(e.id) and Defs.ITENS.has(e.id), "catalogo de descoberta unico e real: " + String(e.id))
+			ids.append(e.id)
+	# Um presente/compra nao comprova a atividade; dinheiro e inventario nao definem descobertas.
+	s.inv.carpa = 10
+	s.inv.madeira = 10
+	s.prog.contar("comprou_madeira")
+	check(not Colecoes.descoberto(s.prog.stats, "carpa") and not Colecoes.descoberto(s.prog.stats, "madeira"), "posse e compra nao contam como coleta/pesca")
+	# Estatisticas de uma carreira anterior: as evidencias ja salvas continuam valendo.
+	s.prog.contar("colheu_nabo")
+	s.prog.contar("colheu_nabo")
+	s.prog.contar("pescou_truta")
+	s.prog.contar("colher_flor")
+	check(Colecoes.progresso(s.prog.stats).x == 3, "repetir colheita nao duplica descoberta")
+	s.loc = "casa"
+	s.inv.ovo = 2
+	var pre: Dictionary = s.para_dict().duplicate(true)
+	check(not s.cozinhar("receita_falsa").ok and s.para_dict() == pre, "receita invalida nao cria descoberta")
+	check(s.cozinhar("omelete").ok and Colecoes.descoberto(s.prog.stats, "omelete"), "cozinha real registra a descoberta")
+	var save: Dictionary = JSON.parse_string(JSON.stringify(s.para_dict()))
+	var loaded = FarmSim.new()
+	check(loaded.de_dict(save) == "" and Colecoes.progresso(loaded.prog.stats).x == 4, "descobertas persistem usando stats existentes")
+	var m: CanvasLayer = MenuJogo.new()
+	root.add_child(m)
+	m.abrir(loaded, fonte, {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8})
+	await process_frame
+	_clica(_achar(m, "aba_diario"))
+	await process_frame
+	var antes: Dictionary = loaded.para_dict().duplicate(true)
+	_clica(_achar(m, "abrir_colecoes"))
+	await process_frame
+	check(m.aba == "colecoes" and _textos(m).contains("4/%d registradas" % base.y), "caderno acessivel pelo diario com progresso")
+	for g in range(Colecoes.GRUPOS.size()):
+		var b: Button = _achar(m, "colecao_grupo_" + str(g)) as Button
+		if not b.disabled:
+			_clica(b)
+		await process_frame
+		check(m.colecao_grupo == g, "troca de grupo pelo botao")
+		_layout_ok(m, _painel_de(m), "colecoes/" + str(g))
+		for n in range(mini(Colecoes.entradas(g, loaded.prog.stats).size(), 8)):
+			var e: Dictionary = Colecoes.entradas(g, loaded.prog.stats)[n]
+			check(_achar(m, "descoberta_" + String(e.id)) != null, "entrada visivel: " + String(e.id))
+	_clica(_achar(m, "colecoes_voltar"))
+	await process_frame
+	check(m.aba == "diario" and loaded.para_dict() == antes, "consulta de colecoes nao altera save, itens ou moedas")
+	m.queue_free()
+	await process_frame
 
 func _diario_historia_catalogo() -> void:
 	# ---- Diario: objetivos ativos com progresso, total e equipamento

@@ -248,6 +248,7 @@ static func ben_recolher(s: Object) -> Dictionary:
 		return {"ok": false, "motivo": "nada_pronto"}
 	for k in total.keys():
 		s.inv[k] = int(s.inv.get(k, 0)) + int(total[k])
+		s.prog.somar("beneficiou_" + String(k), int(total[k]))
 	s.beneficio = resto
 	s._ev("beneficio_recolhido")
 	return {"ok": true, "motivo": "", "itens": total}
@@ -351,6 +352,7 @@ static func est_colher(s: Object) -> Dictionary:
 			var it: String = String(Defs.CROPS[String(e.c)].item)
 			s.inv[it] = int(s.inv.get(it, 0)) + 1
 			total[it] = int(total.get(it, 0)) + 1
+			s.prog.somar("colheu_estufa_" + String(e.c), 1)
 			s.ganha_xp("agricultura", 3)
 		else:
 			resto.append(e)

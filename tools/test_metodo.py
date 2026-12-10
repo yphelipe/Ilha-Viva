@@ -20,6 +20,20 @@ check("plano Teo do zero 32x32 com contorno seletivo", "DRY-RUN" in o and "selec
 rc, o = dry(["tools/gen_sprite.py", "galinheiro_e", "96", "109", "construcao", "galinheiro", "small chicken coop"])
 check("galinheiro: com a paleta autoral EXPERIMENTAL o dry-run valida (pixflux, color_image forcado, nada e pago); sem lote autorizado nao ha pagamento",
       "DRY-RUN" in o and "/create-image-pixflux" in o and rc == 0, o)
+# MM17: nenhuma restricao explicita pode desaparecer antes da geracao.
+for opt in ({"NEGATIVO": "isometric, diamond"}, {"SHADING": "detailed shading"}):
+    ev = dict(env, MOTOR="pixen", **opt)
+    r = subprocess.run([sys.executable, "tools/gen_sprite.py", "teste_pixen_controle", "128", "128", "construcao", "arquitetura", "front facing farmhouse"], capture_output=True, text=True, env=ev)
+    msg = r.stdout + r.stderr
+    check("pixen recusa controle nao suportado: " + str(opt), r.returncode == 2 and "pixen nao aceita" in msg and "DRY-RUN" not in msg, msg)
+for motor in ("pixflux", "bitforge"):
+    ev = dict(env, MOTOR=motor, VIEW="side", NEGATIVO="isometric, diamond")
+    r = subprocess.run([sys.executable, "tools/gen_sprite.py", "teste_fachada_controle", "96", "104", "construcao", "arquitetura", "long front facing farmhouse"], capture_output=True, text=True, env=ev)
+    msg = r.stdout + r.stderr
+    check(motor + " preserva o controle negativo no pedido", r.returncode == 0 and "DRY-RUN" in msg and '"negative_description": "isometric, diamond"' in msg, msg)
+check("bitforge ja possui custo observado, nao requer nova calibracao da mesma faixa", M.custo_verificado("bitforge") and M.custo("bitforge") == 1.0)
+import relatorio_producao as RP
+check("relatorio de orcamento: falhas sem custo, reservas e gastos reais", RP.selftest())
 rc, o = dry(["tools/gen_anim.py", "teo", "walk", "south"])
 check("plano caminhada: v3 + template_action=walking (enum oficial) + paleta forcada da acao, sem template_animation_id nao confirmado",
       "DRY-RUN" in o and '"template_action": "walking"' in o and "target_palette" in o and "template_animation_id" not in o, o)

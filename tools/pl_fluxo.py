@@ -241,8 +241,12 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
 
 # ----------------------------------------------------------------------------------------------------------------------------- construcao / objeto
 def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites", view=None, outline=None, shading=None, detail=None, negativo=None):
-    """motor 'pixflux' (padrao; custo OBSERVADO 1.0; color_image = paleta forcada, init_image opcional) ou 'bitforge' (custo nao verificado; style_image). Paleta = ativos APROVADOS ou paleta autoral
+    """motor 'pixflux' (padrao; custo OBSERVADO 1.0; color_image = paleta forcada, init_image opcional) ou 'bitforge' (1.0 observado em D_galinheiro_f5, 96x104; style_image). Paleta = ativos APROVADOS ou paleta autoral
     liberada (experimental/validada); vazia => nao paga. style/init so de ativo APROVADO. Verificacao de paleta REAL. Resultado e SEMPRE candidato."""
+    # Pixen nao tem estes campos no schema: nunca descartar uma restricao explicita silenciosamente.
+    if motor == "pixen" and (negativo or shading):
+        print("BLOQUEADO (nada foi pago): pixen nao aceita NEGATIVO nem SHADING; use pixflux ou bitforge para controlar estes parametros.")
+        return {"ok": False, "bloqueado": "pixen_controle_nao_suportado"}
     fontes = paleta if paleta else M.paleta_fontes(fam)
     if not fontes:
         print(f"BLOQUEADO (nada foi pago): a familia '{fam}' nao tem ativo/paleta APROVADO em tools/ativos_referencia.json (ver nota_paletas); decisao do Yan necessaria")
