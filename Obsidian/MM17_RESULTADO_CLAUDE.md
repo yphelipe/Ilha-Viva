@@ -112,3 +112,9 @@ Arte de canteiro/andaime; identidade visual dos lotes; mais projetos de lote (de
 - **Causa provavel da deriva (hipotese a testar):** a arte aprovada `interior_casa_d` foi gerada pelo endpoint **pixen** (texto -> cena, sem paleta forcada); os kits usaram **pixflux + paleta autoral de arquitetura + gabarito**, que puxa para salmao/terracota e perde contorno/sombra.
 - **Mercearia (arte anterior):** o balcao virou DIVISORIA FISICA (linhas 6-7) com portinhola em (1,6)-(1,7): comodos `loja` e `servico` (gate de plantas passa com contrato estrutural). Casa/estufa/celeiro: ambiente unico justificado; Teo/oficina: legado pendente (contratos H1-C retidos em `contratos_retidos`).
 - **Direcao definitiva (Yan, 10/12):** `interior_casa_d` = padrao global (`Obsidian/MM17_PADRAO_VISUAL_DEFINITIVO.md`). Proximo passo: UMA sala modular + UMA fachada em cena nesse padrao antes de multiplicar.
+
+## MM17-INT | Retomada com direção definitiva (padrão casa_d) — piloto modular a custo 0
+- Integrado 0dea7c2 (controle de identidade visual) e lido `MM17_PADRAO_VISUAL_DEFINITIVO.md`. Estado: 1f388a0 + commits seguintes na branch de produção.
+- Piloto de sala: `casa_inicial` (planta autoral) montada pelo motor modular com **componentes extraídos da `interior_casa_d`** (`tools/extrair_casa_d.py`, 16 peças `candidato`, custo 0, original intacto). Evidência: `Obsidian/evidencias/mm17/padrao_casa_d/` (comparativo 3x + COMPARATIVO.md). Veredito honesto: pisos/móveis equivalentes à casa_d; paredes (altura) e composição ainda inferiores; interiores `*_f1` em produção estão em outra linguagem.
+- Gates: `check_escala` agora classifica kit/móvel candidatos (régua `kit_modulo_32`, `kit_soleira`, `kit_padieira`, `interior_movel`); `check_interiores_modulares` valida 2 pilotos; `sala_modular_tests.gd` cobre 2 pilotos.
+- Sem créditos gastos nesta etapa (saldo 1003.4, reserva 300 intacta). Fachada representativa: pendente (ver checkpoint).

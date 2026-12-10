@@ -759,6 +759,17 @@
     130
    ],
    "exemplo": "móvel de interior (vaso 14x12 ... bancada 128x70); CANDIDATO, sem aprovação do Yan"
+  },
+  "kit_padieira": {
+   "h": [
+    8,
+    32
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "viga-padieira de porta interna (32x11); CANDIDATA"
   }
  },
  "ativos": {
@@ -984,7 +995,23 @@
   "sprites/mov_rural_cavalete": "interior_movel",
   "sprites/mov_rural_silo": "interior_movel",
   "sprites/mov_rural_balde": "interior_movel",
-  "sprites/mov_rural_cocho": "interior_movel"
+  "sprites/mov_rural_cocho": "interior_movel",
+  "sprites/mov_casad_cama": "interior_movel",
+  "sprites/mov_casad_mesa_lampada": "interior_movel",
+  "sprites/mov_casad_banqueta_a": "interior_movel",
+  "sprites/mov_casad_banqueta_b": "interior_movel",
+  "sprites/mov_casad_barril_agua": "interior_movel",
+  "sprites/mov_casad_lareira": "interior_movel",
+  "sprites/mov_casad_prateleira_potes": "interior_movel",
+  "sprites/mov_casad_bancada_pedra": "interior_movel",
+  "sprites/mov_casad_janela": "interior_movel",
+  "sprites/mov_casad_quadro": "interior_movel",
+  "sprites/kit_casad_pisoA": "kit_modulo_32",
+  "sprites/kit_casad_pisoB": "kit_modulo_32",
+  "sprites/kit_casad_rosto": "kit_modulo_32",
+  "sprites/kit_casad_porta": "kit_padieira",
+  "sprites/kit_casad_lateral": "kit_modulo_32",
+  "sprites/kit_casad_soleira": "kit_soleira"
  },
  "regras": {
   "crescimento_monotonico": [

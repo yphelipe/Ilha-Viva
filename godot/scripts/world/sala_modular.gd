@@ -61,7 +61,7 @@ static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 	var out: Image = Image.create(w * T, h * T, false, Image.FORMAT_RGBA8)
 	out.fill(COR_VAZIO)
 	var cache: Dictionary = {}
-	for k in ["pisos", "paredes", "portas"]:
+	for k in ["pisos", "paredes", "portas", "laterais"]:
 		for letra in mod.get(k, {}).keys():
 			var cam: String = String(mod[k][letra])
 			if not cache.has(cam):
@@ -109,6 +109,10 @@ static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 			var src: Image = cache[cam]
 			var sx: int = (x % 2) * T
 			var sy: int = T if tipo == "baixo" else 0
+			# parede VERTICAL (empena/divisoria vista de lado): peca propria (viga vertical) quando o kit a tem; senao o topo do rosto
+			if tipo == "topo" and not h_ao_lado and mod.get("laterais", {}).has(letra) and cache.has(String(mod.laterais[letra])):
+				src = cache[String(mod.laterais[letra])]
+				sy = (y % 2) * T
 			out.blit_rect(src, Rect2i(sx, sy, T, T), Vector2i(x * T, y * T))
 	# 3) portas internas em parede horizontal (2 de largura x 2 de profundidade): moldura 32x32 com o miolo transparente
 	var vistos: Dictionary = {}

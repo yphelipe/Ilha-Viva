@@ -1,0 +1,373 @@
+{
+ "schema": 1,
+ "estado": "piloto_candidato_nao_aprovado",
+ "sala": {
+  "nome": "Casa inicial (piloto casa_d)",
+  "w": 16,
+  "h": 14,
+  "rows": [
+   "################",
+   "################",
+   "#ffffffff#######",
+   "#ffffffff#######",
+   "#ffffffff#######",
+   "#ffffffff#fffff#",
+   "#ffffffff#fffff#",
+   "#ffffffff#fffff#",
+   "#ffffffffffffff#",
+   "#ffffffffffffff#",
+   "#ffffffff#fffff#",
+   "#ffffffff#fffff#",
+   "####f###########",
+   "################"
+  ],
+  "arte": "",
+  "modular": {
+   "grade": [
+    "##########      ",
+    "##########      ",
+    "#aaaaaaaa#      ",
+    "#aaaaaaaa#######",
+    "#aaaaaaaa#######",
+    "#aaaaaaaa#bbbbb#",
+    "#aaaaaaaa#bbbbb#",
+    "#aaaaaaaa#bbbbb#",
+    "#aaaaaaaa+bbbbb#",
+    "#aaaaaaaa+bbbbb#",
+    "#aaaaaaaa#bbbbb#",
+    "#aaaaaaaa#bbbbb#",
+    "####E###########",
+    "                "
+   ],
+   "pisos": {
+    "a": "sprites/kit_casad_pisoA",
+    "b": "sprites/kit_casad_pisoB"
+   },
+   "paredes": {
+    "a": "sprites/kit_casad_rosto",
+    "b": "sprites/kit_casad_rosto"
+   },
+   "portas": {
+    "a": "sprites/kit_casad_porta",
+    "b": "sprites/kit_casad_porta"
+   },
+   "soleira": "sprites/kit_casad_soleira",
+   "laterais": {
+    "a": "sprites/kit_casad_lateral",
+    "b": "sprites/kit_casad_lateral"
+   }
+  },
+  "moveis": [
+   {
+    "id": "fogao",
+    "sprite": "sprites/mov_casad_lareira",
+    "x": 1,
+    "y": 2,
+    "w": 2,
+    "h": 1
+   },
+   {
+    "id": "prateleira",
+    "sprite": "sprites/mov_casad_prateleira_potes",
+    "x": 4,
+    "y": 1,
+    "w": 3,
+    "h": 1,
+    "dy": 2,
+    "chao": true
+   },
+   {
+    "id": "barril",
+    "sprite": "sprites/mov_casad_barril_agua",
+    "x": 3,
+    "y": 2,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "id": "bancada",
+    "sprite": "sprites/mov_casad_bancada_pedra",
+    "x": 7,
+    "y": 3,
+    "w": 2,
+    "h": 2
+   },
+   {
+    "id": "mesa",
+    "sprite": "sprites/mov_casad_mesa_lampada",
+    "x": 2,
+    "y": 6,
+    "w": 2,
+    "h": 2
+   },
+   {
+    "id": "banqueta_a",
+    "sprite": "sprites/mov_casad_banqueta_a",
+    "x": 4,
+    "y": 6,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "id": "banqueta_b",
+    "sprite": "sprites/mov_casad_banqueta_b",
+    "x": 4,
+    "y": 7,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "id": "cama",
+    "sprite": "sprites/mov_casad_cama",
+    "x": 10,
+    "y": 5,
+    "w": 5,
+    "h": 3
+   },
+   {
+    "id": "quadro",
+    "sprite": "sprites/mov_casad_quadro",
+    "x": 10,
+    "y": 3,
+    "w": 2,
+    "h": 1,
+    "dy": 4,
+    "chao": true
+   },
+   {
+    "id": "janela",
+    "sprite": "sprites/mov_casad_janela",
+    "x": 12,
+    "y": 3,
+    "w": 2,
+    "h": 1,
+    "dx": 9,
+    "dy": 16,
+    "chao": true
+   }
+  ],
+  "objetos": [
+   {
+    "id": "fogao",
+    "tipo": "fogao",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "barril",
+    "tipo": "barril",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      3,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "bancada",
+    "tipo": "caixa",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      8,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "mesa",
+    "tipo": "mesa",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "banqueta_a",
+    "tipo": "banco",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "banqueta_b",
+    "tipo": "banco",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "cama",
+    "tipo": "cama",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      10,
+      5
+     ],
+     [
+      11,
+      5
+     ],
+     [
+      12,
+      5
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      14,
+      5
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      13,
+      6
+     ],
+     [
+      14,
+      6
+     ],
+     [
+      10,
+      7
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      12,
+      7
+     ],
+     [
+      13,
+      7
+     ],
+     [
+      14,
+      7
+     ]
+    ]
+   }
+  ],
+  "saida": [
+   [
+    4,
+    12
+   ]
+  ],
+  "spawn": [
+   4,
+   11
+  ],
+  "fora": [
+   50,
+   18
+  ]
+ },
+ "estrutura": {
+  "comodos": [
+   {
+    "id": "sala_cozinha",
+    "uso": "cozinha, refeicao e estar",
+    "seed": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "quarto",
+    "uso": "descanso privado",
+    "seed": [
+     10,
+     5
+    ]
+   }
+  ],
+  "portas_internas": [
+   {
+    "id": "sala_cozinha_quarto",
+    "liga": [
+     "sala_cozinha",
+     "quarto"
+    ],
+    "cells": [
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ]
+    ]
+   }
+  ]
+ }
+}

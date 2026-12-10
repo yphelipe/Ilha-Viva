@@ -41,7 +41,7 @@ def bloqueia(rect):
     return [[x, y] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
 
 
-def montar(id_planta, nome, pisos, paredes, portas, soleira, moveis_visuais, moveis=None, **extras):
+def montar(id_planta, nome, pisos, paredes, portas, soleira, moveis_visuais, moveis=None, laterais=None, **extras):
     """moveis_visuais: {id_movel: {"sprite": "sprites/...", "tipo": "balcao"}} (id da planta); o resto do movel (retangulo) vem da planta."""
     prod = pp.produzir(id_planta)
     g = grade(prod)
@@ -57,7 +57,7 @@ def montar(id_planta, nome, pisos, paredes, portas, soleira, moveis_visuais, mov
             x0, y0, x1, y1 = m["rect"]
             vis.append({"id": m["id"], "sprite": v["sprite"], "x": x0, "y": y0, "w": x1 - x0 + 1, "h": y1 - y0 + 1, **{k: v[k] for k in ("dx", "dy", "chao") if k in v}})
     sala = {"nome": nome, "w": prod["w"], "h": prod["h"], "rows": mascara(g), "arte": "",
-            "modular": {"grade": g, "pisos": pisos, "paredes": paredes, "portas": portas, "soleira": soleira},
+            "modular": {"grade": g, "pisos": pisos, "paredes": paredes, "portas": portas, "soleira": soleira, **({"laterais": laterais} if laterais else {})},
             "moveis": vis, "objetos": objetos, "saida": prod["saida"], "spawn": prod["spawn"]}
     sala.update(extras)
     return sala, prod
