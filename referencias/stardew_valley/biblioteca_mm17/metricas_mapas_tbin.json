@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source_sha256": "36339b68b29f150bb1381ebddc2de3aecd0c60691265ef87af5521307673ef4a",
+  "method": "Decodificação direta XNB/LZ4 e propriedades tBIN10; reconhecimento de cabeçalhos de camada com nomes e dimensões compatíveis, sem deserialização integral de cada tile.",
+  "map_xnb": 259,
+  "top_level_parse_errors": 0,
+  "layer_headers": {
+    "Back": 259,
+    "Buildings": 259,
+    "Front": 259,
+    "Paths": 134,
+    "AlwaysFront": 104
+  },
+  "layer_combinations": {
+    "Back_Buildings_Front": 110,
+    "Back_Buildings_Paths_Front_AlwaysFront": 89,
+    "Back_Buildings_Paths_Front": 45,
+    "Back_Buildings_Front_AlwaysFront": 15
+  },
+  "warp": {
+    "maps": 164,
+    "entries": 863,
+    "method": "Propriedade Warp; grupos de cinco tokens com quatro coordenadas inteiras e nome de destino. Não implica conexão jogável validada."
+  },
+  "properties": {
+    "Warp": 164,
+    "Outdoors": 71,
+    "AmbientLight": 43,
+    "Fall_Objects": 42,
+    "Spring_Objects": 42,
+    "Summer_Objects": 42,
+    "Winter_Objects": 41,
+    "DayTiles": 40,
+    "NightTiles": 40,
+    "Light": 35,
+    "ViewportFollowPlayer": 25,
+    "LocationContext": 23,
+    "FloorIDs": 19,
+    "SeasonOverride": 18,
+    "WallIDs": 18,
+    "BrookSounds": 16,
+    "Doors": 14,
+    "NPCWarp": 4
+  },
+  "asset_policy": "Somente contagens e nomes técnicos de propriedades. Nenhum mapa, coordenada, diálogo ou asset de Stardew distribuído."
+}
