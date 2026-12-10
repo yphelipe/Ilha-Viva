@@ -247,6 +247,17 @@ func _sala_separada() -> void:
 	check(w.camera.limit_left == int(-(480 - 11 * 16) * 0.5) and w.camera.limit_right == int(176 + (480 - 176) * 0.5), "camera fixa centraliza a sala 11x9")
 	w.atualizar(0.0)
 	check(w.clima_view.modo != "chuva", "sem chuva dentro da sala separada")
+	s.minute = 720.0
+	w.atualizar(0.0)
+	var luz_dia: Color = w.luz.color
+	s.minute = 1380.0
+	w.atualizar(0.0)
+	var luz_noite: Color = w.luz.color
+	check(not luz_dia.is_equal_approx(luz_noite), "renderer: sala separada reage à hora")
+	s.clima = "sol"
+	w.atualizar(0.0)
+	check(w.luz.color.is_equal_approx(luz_noite), "renderer: clima exterior não altera a luz da sala")
+	s.clima = "chuva"
 	await create_timer(0.3).timeout
 	check(w._veu.modulate.a < 0.01, "entrada: fade termina em <= 0.3 s")
 	w.mostrar_local("fazenda")
