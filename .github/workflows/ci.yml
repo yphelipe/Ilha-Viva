@@ -349,6 +349,11 @@ jobs:
           mkdir -p qa_out
           timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
+      - name: "MM17 - iluminação por localização e ciclo sem saltos"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/ambiente_luz_tests.gd 2>&1 | tee ambiente_luz.log
+          grep -qx AMBIENTE_LUZ_OK ambiente_luz.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ambiente_luz.log; then exit 1; fi
       - name: Paleta sazonal (shader renderizado, regressao do COLOR duplicado)
         run: |
           xvfb-run -a "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/estacao_tests.gd 2>&1 | tee estacao.log
