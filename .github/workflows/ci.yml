@@ -159,6 +159,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/batata_doce_tests.gd 2>&1 | tee batata.log
           grep -qx BATATA_DOCE_OK batata.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' batata.log; then exit 1; fi
+      - name: "MM17 - pecuaria de zebus leiteiros: compra por encomenda, alimentar, escovar, ordenhar, afeto, silo, save"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/gado_tests.gd 2>&1 | tee gado.log
+          grep -qx GADO_OK gado.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' gado.log; then exit 1; fi
       - name: "MM14 - fauna ambiente (zebus): arte, circulacao, reacao ao jogador, sem teletransporte"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/rebanho_tests.gd 2>&1 | tee rebanho.log

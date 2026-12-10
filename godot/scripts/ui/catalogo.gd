@@ -105,7 +105,7 @@ func _comprar(id: String) -> void:
 			return
 		_monta("Encomendado! Chega amanhã." if modo in ["oficina", "teo"] else ("Comprado! Já está na sua mochila." if no_balcao else "Comprado! Chega amanhã."))
 		return
-	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço.", "fora_de_epoca": "Fora de época: a Lúcia não tem estas sementes agora.", "servico_em_curso": "Essa ferramenta já está na oficina.", "servico_nao_pronto": "Ainda não ficou pronta."}.get(String(r.motivo), "Não foi possível.")
+	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "sem_celeiro": "Sem celeiro pronto não há baia para o zebu.", "baias_cheias": "As baias do celeiro estão cheias.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço.", "fora_de_epoca": "Fora de época: a Lúcia não tem estas sementes agora.", "servico_em_curso": "Essa ferramenta já está na oficina.", "servico_nao_pronto": "Ainda não ficou pronta."}.get(String(r.motivo), "Não foi possível.")
 	_atualiza()
 
 func _atualiza() -> void:

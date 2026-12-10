@@ -10,10 +10,12 @@ const VEL_AFASTAR: float = 24.0
 const CICLO_PX: float = 16.0                    # px por ciclo de 8 quadros de caminhada
 const DIST_OLHAR: float = 56.0
 const DIST_AFASTAR: float = 28.0
+const MAX_DONOS: int = 2
 const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
 var lay: Object
 var cells: Dictionary = {}
-var animais: Array[Dictionary] = []
+var animais: Array[Dictionary] = []          # fauna ambiente (so estes entram nos testes de ambiente)
+var donos: Array[Dictionary] = []            # MM17-H1: zebus comprados (baias do celeiro); inativos ate a compra
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _init(layout: Object, n: int = 2) -> void:
@@ -56,6 +58,20 @@ func _init(layout: Object, n: int = 2) -> void:
 		var c0: Vector2i = livres[(livres.size() * (2 * k + 1)) / (2 * n)] if not livres.is_empty() else Vector2i.ZERO
 		var pe := Vector2(c0 * T) + Vector2(8, 8)
 		animais.append({"id": "zebu%d" % k, "pos": pe, "facing": "south" if k % 2 == 0 else "east", "estado": "pastar", "t": 3.0 + 2.0 * k, "alvo": pe, "dist": 0.0})
+
+	# MM17-H1: baias dos zebus do celeiro (donos). Inativos ate a compra; mesmo corpo/arte; mansos (nao fogem do jogador).
+	for k in range(MAX_DONOS):
+		var c1: Vector2i = livres[(livres.size() * (k + 1)) / (MAX_DONOS + 1) + 3] if livres.size() > 8 else Vector2i.ZERO
+		var pe1 := Vector2(c1 * T) + Vector2(8, 8)
+		donos.append({"id": "meu%d" % k, "slot": k, "dono": true, "ativo": false, "pos": pe1, "facing": "south", "estado": "pastar", "t": 2.0 + 1.5 * k, "alvo": pe1, "dist": 0.0})
+
+## Ativa um animal-dono por zebu comprado (gado = Array de {id,...}); os demais ficam ocultos e parados.
+func sync_donos(gado: Array) -> void:
+	var ativos: Dictionary = {}
+	for z in gado:
+		ativos[int(z.id)] = true
+	for a in donos:
+		a.ativo = ativos.has(int(a.slot))
 
 func _livre_celula(c: Vector2i) -> bool:
 	return lay.terreno(c) == "g" and not lay.bloqueada(c)
@@ -110,24 +126,46 @@ func tick(dt: float, minuto: float, jogador: Vector2) -> void:
 		elif a.estado in ["olhar", "afastar"]:
 			a.estado = "pastar"
 			a.t = 2.0 + _rng.randf() * 3.0
-		match String(a.estado):
-			"pastar":
-				a.t -= dt
-				if a.t <= 0.0:
-					_novo_alvo(a)
-			"olhar":
-				a.facing = direcao_de(jogador - a.pos, a.facing)
-			"afastar":
-				var fuga: Vector2 = (a.pos - jogador).normalized()
-				_mover(a, fuga, VEL_AFASTAR * dt, true)
-			"andar":
-				var v: Vector2 = a.alvo - a.pos
-				if v.length() <= VEL_ANDAR * dt:
-					a.pos = a.alvo
-					a.estado = "pastar"
-					a.t = 4.0 + _rng.randf() * 5.0
-				else:
-					_mover(a, v.normalized(), VEL_ANDAR * dt, false)
+		_passo(a, dt, jogador)
+	for a in donos:
+		if bool(a.ativo):
+			_tick_dono(a, dt, noite, jogador)
+
+## Zebu comprado: manso. Observa de longe, deixa o jogador chegar (fica parado a < DIST_AFASTAR) e nunca foge.
+func _tick_dono(a: Dictionary, dt: float, noite: bool, jogador: Vector2) -> void:
+	var d: float = a.pos.distance_to(jogador)
+	if noite or d < DIST_AFASTAR:
+		a.estado = "pastar"
+		a.t = 1.0
+		if d < DIST_OLHAR:
+			a.facing = direcao_de(jogador - a.pos, a.facing)
+		return
+	if d < DIST_OLHAR:
+		a.estado = "olhar"
+	elif a.estado == "olhar":
+		a.estado = "pastar"
+		a.t = 2.0 + _rng.randf() * 3.0
+	_passo(a, dt, jogador)
+
+func _passo(a: Dictionary, dt: float, jogador: Vector2) -> void:
+	match String(a.estado):
+		"pastar":
+			a.t -= dt
+			if a.t <= 0.0:
+				_novo_alvo(a)
+		"olhar":
+			a.facing = direcao_de(jogador - a.pos, a.facing)
+		"afastar":
+			var fuga: Vector2 = (a.pos - jogador).normalized()
+			_mover(a, fuga, VEL_AFASTAR * dt, true)
+		"andar":
+			var v: Vector2 = a.alvo - a.pos
+			if v.length() <= VEL_ANDAR * dt:
+				a.pos = a.alvo
+				a.estado = "pastar"
+				a.t = 4.0 + _rng.randf() * 5.0
+			else:
+				_mover(a, v.normalized(), VEL_ANDAR * dt, false)
 
 func _mover(a: Dictionary, dir: Vector2, passo: float, fugindo: bool) -> void:
 	var tent: Array = [dir, Vector2(dir.x, 0.0).normalized(), Vector2(0.0, dir.y).normalized()]

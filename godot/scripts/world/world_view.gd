@@ -1145,7 +1145,7 @@ var _zebus: Array = []
 func _inicia_rebanho() -> void:
 	if sim.rebanho == null:
 		return
-	for a in sim.rebanho.animais:
+	for a in sim.rebanho.animais + sim.rebanho.donos:
 		var no: Node2D = Node2D.new()
 		no.y_sort_enabled = false
 		var sp: Sprite2D = Sprite2D.new()
@@ -1159,10 +1159,11 @@ func _inicia_rebanho() -> void:
 func _atualiza_rebanho() -> void:
 	if sim.rebanho == null:
 		return
+	var todos: Array = sim.rebanho.animais + sim.rebanho.donos
 	for i in range(_zebus.size()):
-		var a: Dictionary = sim.rebanho.animais[i]
+		var a: Dictionary = todos[i]
 		var z: Dictionary = _zebus[i]
-		z.no.visible = _exterior_visivel()
+		z.no.visible = _exterior_visivel() and bool(a.get("ativo", true))
 		if not z.no.visible:
 			continue
 		var q: int = sim.rebanho.quadro(a)

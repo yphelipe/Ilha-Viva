@@ -15710,6 +15710,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "a big ripe sweet potato plant filling the frame, a bushy mass of many heart shaped green leaves with three fat reddish p"
+  },
+  "rejeitados/godot__art__sprites__H1_fachada_casad_p7/fachada_casad_p7": {
+   "file": "art_rejeitados/godot__art__sprites__H1_fachada_casad_p7/fachada_casad_p7.png",
+   "w": 112,
+   "h": 96,
+   "sha256": "cb0e41b6aefc3f400bebe10fb758aeba254054275a43a0f78276a11243131bed",
+   "pixellab_job": "H1_fachada_casad_p7:sync",
+   "ledger_id": "H1_fachada_casad_p7",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-bitforge (metodo MM06/MM08) [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (1 item(ns) com falha): contorno preto fechado: 38% da borda e preto (limite 35%); a familia usa contorno escuro-tingido"
   }
  }
 }

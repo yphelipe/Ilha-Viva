@@ -7,6 +7,7 @@ const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
 const Aves = preload("res://scripts/sim/aves.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
+const Gado = preload("res://scripts/sim/gado.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const SalaSave = preload("res://scripts/sim/sala_save.gd")
@@ -68,6 +69,7 @@ var recursos_colhidos: Dictionary = {}     # MM17-H1 (save v12): id do recurso d
 var estufa: Array = []                      # MM17-H1 (save v12): vasos da Estufa de mudas [{c, pronto}]
 var beneficio: Array = []                  # MM17-H1 (save v12): fila da Casa de Beneficiamento [{r, pronto}]
 var previa_obra: Dictionary = {}           # MM17-H1: {arte, x, y, ox} da obra em previa (so visual; nada vai ao save)
+var gado: Array = []                       # MM17-H1: zebus leiteiros do celeiro (so entra no save quando existe; eleva a versao para 12)
 var silo: int = 0                          # MM17-H1 (save v12): racao no silo do celeiro (alimenta o bando todas as manhas)
 var perdas_estacao: int = 0                # culturas perdidas na virada de estacao mais recente (feedback)
 
@@ -151,6 +153,7 @@ func _reconstruir_bando() -> void:
 	rebanho = preload("res://scripts/sim/rebanho.gd").new(lay)
 	bando = Bando.new(lay)
 	bando.sync(galinhas)
+	_sincroniza_gado()
 
 ## Toda mudanca relevante passa por aqui: entra no log (feedback), conta nas estatisticas e avalia missoes (que tambem entram no log como "missao:<id>").
 func _ev(e: String) -> void:
@@ -732,6 +735,9 @@ func contexto() -> Dictionary:
 	var cf: Dictionary = _ctx_recurso_ferramenta(c)
 	if not cf.is_empty():
 		return cf
+	var zi: int = zebu_no_alvo()
+	if zi >= 0:
+		return _ctx_zebu(zi)
 	var g: Dictionary = lay.gatilho(c)
 	if g.get("servico", "") == "agenda":
 		return {"tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true}
@@ -846,6 +852,75 @@ func _ctx_estufa() -> Dictionary:
 		return {"tipo": "estufa_colher", "rotulo": "Colher da estufa (%d)" % pe_, "ok": true}
 	return {"tipo": "estufa", "rotulo": "Estufa de mudas (%d/%d vasos)" % [estufa.size(), ObrasProp.est_cap()], "ok": true}
 
+## MM17-H1 | Pecuaria: o zebu e abordado pela celula a frente (mao livre), nunca por lista remota. So os zebus do celeiro (donos) deixam o jogador chegar perto.
+func zebu_no_alvo() -> int:
+	if loc != "fazenda" or gado.is_empty() or tool_name() != "mao" or rebanho == null:
+		return -1
+	var centro: Vector2 = Vector2(alvo() * Defs.TILE) + Vector2(8, 8)
+	var melhor: int = -1
+	var dist: float = 26.0
+	for a in rebanho.donos:
+		if not bool(a.get("ativo", false)):
+			continue
+		var d: float = centro.distance_to(a.pos)
+		if d < dist:
+			dist = d
+			melhor = int(a.slot)
+	return melhor
+
+func _zebu_de_slot(slot: int) -> Dictionary:
+	for z in gado:
+		if int(z.id) == slot:
+			return z
+	return {}
+
+func _gado_tem_id(id: int) -> bool:
+	return not _zebu_de_slot(id).is_empty()
+
+func _sincroniza_gado() -> void:
+	if rebanho != null:
+		rebanho.sync_donos(gado)
+
+func _ctx_zebu(slot: int) -> Dictionary:
+	var z: Dictionary = _zebu_de_slot(slot)
+	if z.is_empty():
+		return {"tipo": "nada", "rotulo": "", "ok": false}
+	var nm: String = Gado.nome(slot)
+	var base: Dictionary = {"zebu": slot, "nome_zebu": nm}
+	if int(z.leite) > 0:
+		base.merge({"tipo": "ordenhar_zebu", "rotulo": "Ordenhar %s (%d)" % [nm, int(z.leite)], "ok": true})
+	elif not Gado.alimentada(z, day):
+		base.merge({"tipo": "alimentar_zebu", "rotulo": "Dar ração a %s (%d)" % [nm, int(inv.get("racao", 0))], "ok": int(inv.get("racao", 0)) >= Gado.RACAO_POR_ZEBU})
+	elif Gado.pode_escovar(z, day):
+		base.merge({"tipo": "escovar_zebu", "rotulo": "Escovar %s (afeto %d/%d)" % [nm, int(z.afeto), Gado.AFETO_MAX], "ok": true})
+	else:
+		base.merge({"tipo": "zebu_info", "rotulo": "%s: satisfeita (afeto %d/%d)" % [nm, int(z.afeto), Gado.AFETO_MAX], "ok": false})
+	return base
+
+func _usar_zebu(tipo: String, ctx: Dictionary) -> Dictionary:
+	var z: Dictionary = _zebu_de_slot(int(ctx.zebu))
+	if z.is_empty():
+		return {"ok": false, "tipo": tipo, "motivo": "nada_aqui"}
+	match tipo:
+		"alimentar_zebu":
+			inv.racao = int(inv.racao) - Gado.RACAO_POR_ZEBU
+			Gado.alimentar(z, day)
+			_ev("alimentou_zebu")
+		"escovar_zebu":
+			if not Gado.escovar(z, day):
+				return {"ok": false, "tipo": tipo, "motivo": "ja_cuidada"}
+			ganha_xp("coleta", 1)
+			_ev("carinho_zebu")
+		"ordenhar_zebu":
+			var n: int = Gado.ordenhar(z)
+			if n <= 0:
+				return {"ok": false, "tipo": tipo, "motivo": "sem_leite"}
+			inv.leite = int(inv.get("leite", 0)) + n
+			prog.somar("coletou_leite", n)
+			ganha_xp("coleta", 2)
+			_ev("ordenhou_zebu")
+	return {"ok": true, "tipo": tipo, "motivo": ""}
+
 func _ctx_silo() -> Dictionary:
 	if ObrasProp.silo_motivo(self) == "":
 		return {"tipo": "silo", "rotulo": "Abastecer silo (%d/%d)" % [silo, ObrasProp.silo_cap()], "ok": true}
@@ -889,6 +964,8 @@ func usar() -> Dictionary:
 			bando.receber_carinho(int(ctx.ave))
 		cuidado["tipo"] = tipo
 		return cuidado
+	if tipo in ["alimentar_zebu", "escovar_zebu", "ordenhar_zebu"]:
+		return _usar_zebu(tipo, ctx)
 	var custo: int = custo_energia(tipo)
 	if tipo == "pescar":
 		custo = custo_pesca()
@@ -1640,7 +1717,7 @@ func _servico_retirar(id: String) -> Dictionary:
 ## MM16-E | Mercearia da Lucia: insumos comuns (sementes da estacao, racao) entregues NO BALCAO; animal por encomenda (chega na manha seguinte,
 ## com a mesma validacao de abrigo). Obras e melhorias estruturais nao passam por aqui (Bento) e o catalogo da estrada segue como fallback.
 const INSUMOS_MERCEARIA := ["semente_nabo", "semente_tomate", "semente_milho", "semente_abobora", "semente_mandioca", "semente_batata_doce", "racao"]
-const ENCOMENDAS_MERCEARIA := ["galinha"]
+const ENCOMENDAS_MERCEARIA := ["galinha", "zebu"]
 
 func semente_de_epoca(id: String) -> bool:
 	for c in Defs.CROPS.keys():
@@ -1718,10 +1795,15 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 		return {"ok": false, "motivo": "sem_moedas"}
 	if id == "galinha" and galinhas + pintos.size() + chocando.size() + int(entregas.get("galinha", 0)) >= vagas_galinheiro:
 		return {"ok": false, "motivo": "galinheiro_cheio"}
+	if id == "zebu":
+		if Gado.vagas(obras) <= 0:
+			return {"ok": false, "motivo": "sem_celeiro"}
+		if gado.size() + int(entregas.get("zebu", 0)) >= Gado.vagas(obras):
+			return {"ok": false, "motivo": "baias_cheias"}
 	if id == "ampliacao" and vagas_galinheiro + 2 * (1 + int(entregas.get("ampliacao", 0))) > Defs.VAGAS_GALINHEIRO_MAX:
 		return {"ok": false, "motivo": "ampliacao_maxima"}
 	gold -= int(item.preco)
-	prog.somar("gasto_" + ("melhoria" if item.has("melhoria") or id == "ampliacao" else ("animal" if id == "galinha" else "insumo")), int(item.preco))
+	prog.somar("gasto_" + ("melhoria" if item.has("melhoria") or id == "ampliacao" else ("animal" if id in ["galinha", "zebu"] else "insumo")), int(item.preco))
 	if no_balcao:
 		inv[id] = int(inv.get(id, 0)) + int(item.qtd)
 	else:
@@ -1747,6 +1829,10 @@ func _motivo(tipo: String) -> String:
 		"oficina", "catalogo": return "loja_fechada"
 		"obra_info": return "obra_em_curso"
 		"silo_info": return ObrasProp.silo_motivo(self)
+		"alimentar_zebu": return "sem_racao"
+		"escovar_zebu": return "ja_cuidada"
+		"ordenhar_zebu": return "sem_leite"
+		"zebu_info": return "ja_cuidada"
 	return "invalido"
 
 # ---------------------------------------------------------------- fim do dia
@@ -1788,6 +1874,10 @@ func dormir(tarde: bool) -> void:
 	ovos_prontos = mini(ovos_prontos + alimentadas + extra, vagas_galinheiro * 2)
 	Compostagem.noite(composto, alimentadas)
 	aves = Aves.noite(aves, galinhas, alimentadas, day)
+	if not gado.is_empty():
+		var rg: Dictionary = Gado.noite(gado, day)
+		if int(rg.leite) > 0:
+			_ev("leite_pronto")
 	alimentadas = 0
 	# pintinhos crescem; ovos no ninho chocam
 	var novos_pintos: Array = []
@@ -1839,6 +1929,14 @@ func dormir(tarde: bool) -> void:
 			continue
 		match String(k):
 			"galinha": galinhas = mini(galinhas + q, vagas_galinheiro)
+			"zebu":
+				for _i in range(q):
+					if gado.size() < Gado.vagas(obras):
+						var livre: int = 0
+						while _gado_tem_id(livre):
+							livre += 1
+						gado.append(Gado.novo(livre, day))
+				_sincroniza_gado()
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
 	aves = Aves.ajustar(aves, galinhas)
@@ -1855,6 +1953,8 @@ func dormir(tarde: bool) -> void:
 	if concluiu:
 		_garantir_pe_livre()
 	ObrasProp.silo_amanhecer(self)
+	if not gado.is_empty() and silo > 0:
+		silo -= int(Gado.silo_amanhecer(gado, silo, day).gasto)
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	if not feira_do_dia().is_empty():
@@ -1891,13 +1991,15 @@ func para_dict() -> Dictionary:
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
 	# MM17-H1: obras, recursos coletados, beneficiamento e silo so existem no save quando usados; presenca eleva a versao (builds antigos recusam em vez de perder a obra).
-	if not obras.is_empty() or not recursos_colhidos.is_empty() or not beneficio.is_empty() or not estufa.is_empty() or silo > 0:
+	if not obras.is_empty() or not recursos_colhidos.is_empty() or not beneficio.is_empty() or not estufa.is_empty() or silo > 0 or not gado.is_empty():
 		d.versao = Defs.SAVE_VERSION_OBRAS
 		d.obras = ObrasProp.normalizar(obras)
 		d.recursos_colhidos = recursos_colhidos.duplicate()
 		d.beneficio = beneficio.duplicate(true)
 		d.estufa = estufa.duplicate(true)
 		d.silo = silo
+		if not gado.is_empty():
+			d.gado = Gado.normalizar(gado)
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2034,8 +2136,12 @@ static func validar(d: Variant) -> String:
 	for k in ent.keys():
 		if int(ent[k]) < 0:
 			return "entrega negativa"
-	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("estufa") or d.has("silo")):
+	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("estufa") or d.has("silo") or d.has("gado")):
 		return "obras em versao antiga"
+	if d.has("gado"):
+		var eg: String = Gado.validar(d.gado, int(d.dia), Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))))
+		if eg != "":
+			return eg
 	if d.has("obras"):
 		var eo: String = ObrasProp.validar(d.obras)
 		if eo != "":
@@ -2171,6 +2277,7 @@ func de_dict(d: Variant) -> String:
 	for e in d.get("estufa", []):
 		estufa.append({"c": String(e.c), "pronto": int(e.pronto)})
 	silo = int(d.get("silo", 0))
+	gado = Gado.normalizar(d.gado) if d.has("gado") else []
 	clima = clima_do_dia(int(d.dia))
 	ovos_prontos = int(d.ovos); galinhas = int(d.galinhas); loc = String(d.loc); facing = String(d.facing)
 	pos = Vector2(ajuste.pos)

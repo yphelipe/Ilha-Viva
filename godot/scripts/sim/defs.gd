@@ -75,6 +75,7 @@ const CATALOGO := [
 	{"id": "semente_batata_doce", "rotulo": "Sementes de batata-doce x5", "preco": 225, "qtd": 5},
 	{"id": "racao", "rotulo": "Ração x6", "preco": 24, "qtd": 6},
 	{"id": "galinha", "rotulo": "Galinha", "preco": 300, "qtd": 1},
+	{"id": "zebu", "rotulo": "Zebu leiteiro (precisa de baia no celeiro)", "preco": 1100, "qtd": 1},
 	{"id": "ampliacao", "rotulo": "Ampliar galinheiro (+2 vagas)", "preco": 600, "qtd": 1},
 	{"id": "madeira", "rotulo": "Madeira serrada x4", "preco": 72, "qtd": 4},
 	{"id": "pedra", "rotulo": "Pedra de cantaria x3", "preco": 84, "qtd": 3},
@@ -122,6 +123,7 @@ const ITENS := {
 	"mandioca": {"nome": "Mandioca", "tipo": "cultura", "venda": 95, "comer": 18},
 	"batata_doce": {"nome": "Batata-doce", "tipo": "cultura", "venda": 110, "comer": 20},
 	"ovo": {"nome": "Ovo", "tipo": "animal", "venda": 12, "comer": 6},
+	"leite": {"nome": "Leite de zebu", "tipo": "animal", "venda": 70, "comer": 14},   # MM17-H1: ordenha do zebu do celeiro
 	"flor": {"nome": "Flor silvestre", "tipo": "coleta", "venda": 18},
 	"laranja": {"nome": "Laranja", "tipo": "coleta", "venda": 30, "comer": 14},   # MM13: fruta do pomar (safra verao/outono)
 	"carpa": {"nome": "Carpa", "tipo": "peixe", "venda": 28, "comer": 10},
