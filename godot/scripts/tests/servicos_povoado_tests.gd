@@ -54,7 +54,7 @@ func rodar() -> void:
 	var ids: Array = []
 	for e in s.catalogo_oficina():
 		ids.append(String(e.id))
-	check(ids.size() == 7 and not ids.has("semente_nabo") and ids.has("mel_casa") and ids.has("madeira") and ids.has("pedra"), "lista de obras distinta do comercio (H1: Bento tambem vende madeira e pedra)")
+	check(ids.size() == 9 and not ids.has("semente_nabo") and not ids.has("mel_vara") and ids.has("mel_casa") and ids.has("madeira") and ids.has("pedra") and ids.has("mel_enxada") and ids.has("mel_regador"), "lista de obras distinta do comercio (Bento vende obras, madeira, pedra e as ferramentas de lavoura; a vara e do Teo)")
 	s.gold = 0
 	var b: Dictionary = s.para_dict()
 	check(not s.comprar_servico("mel_casa","oficina").ok and s.para_dict()==b, "sem moedas: recusa atomica")
@@ -94,6 +94,25 @@ func rodar() -> void:
 	check(Defs.SAVE_VERSION == 9 and rec.de_dict(salvo)=="" and rec.entregas==s.entregas and rec.loc=="oficina", "save v9 preserva pedido e local")
 	rec.dormir(true)
 	check(rec.prog.nivel_mel("casa")==1 and rec.entregas.is_empty() and rec.gold==300, "obra aplicada na manha seguinte, sem cobranca dupla")
+	# H1-C3: enxada e regador sao servico do Bento (balcao, horario); longe do balcao a mesma compra e recusada sem efeito
+	var f: FarmSim = FarmSim.new()
+	f.gold = 2000
+	f.minute = 600.0
+	frente(f, Vector2i(7, 9), "fazenda")
+	var bf: Dictionary = f.para_dict()
+	check(not f.comprar_servico("mel_enxada", "oficina").ok and f.para_dict() == bf, "enxada nao se compra longe do balcao do Bento")
+	frente(f, Vector2i(12, 5), "oficina")
+	var r1: Dictionary = f.comprar_servico("mel_enxada", "oficina")
+	check(r1.ok and f.gold == 1600 and int(f.entregas.get("mel_enxada", 0)) == 1 and f.prog.nivel_mel("enxada") == 0, "enxada reforcada: cobra 400 no balcao, chega amanha")
+	var r2: Dictionary = f.comprar_servico("mel_regador", "oficina")
+	check(r2.ok and f.gold == 1250 and int(f.entregas.get("mel_regador", 0)) == 1, "regador de cobre: cobra 350 no balcao")
+	f.dormir(true)
+	check(f.prog.nivel_mel("enxada") == 1 and f.prog.nivel_mel("regador") == 1 and f.entregas.is_empty(), "ferramentas melhoradas chegam na manha seguinte")
+	var fv: FarmSim = FarmSim.new()
+	fv.gold = 5000
+	frente(fv, Vector2i(12, 5), "oficina")
+	var bv: Dictionary = fv.para_dict()
+	check(not fv.comprar_servico("mel_vara", "oficina").ok and fv.para_dict() == bv, "vara continua fora do balcao do Bento (e do Teo)")
 	# Regressao: mercearia fechada nao deve continuar abrindo catalogo apos horario.
 	var m = FarmSim.new()
 	m.gold = 1000

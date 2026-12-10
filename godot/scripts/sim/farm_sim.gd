@@ -1517,13 +1517,15 @@ static func _efeito_melhoria(id: String, deg: Dictionary) -> String:
 
 ## Oficina tem um catalogo de obras, distinto da loja. Mesma fila de entrega,
 ## preco, progressao e validacao: nao criar um segundo sistema economico.
-const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel_cozinha", "madeira", "pedra"]
+## H1-C3: as melhorias de enxada e regador tambem sao servico fisico do Bento (balcao da oficina, horario da loja); vara/viveiro seguem com o Teo.
+const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel_cozinha", "mel_enxada", "mel_regador", "madeira", "pedra"]
 
 func catalogo_oficina() -> Array:
 	var out: Array = []
-	for e in catalogo():
-		if String(e.id) in OBRAS_BENTO:
-			out.append(e)
+	for id in OBRAS_BENTO:                  # ordem declarada: obras da propriedade primeiro, depois ferramentas e materiais
+		for e in catalogo():
+			if String(e.id) == id:
+				out.append(e)
 	return out
 
 ## MM16-E | Mercearia da Lucia: insumos comuns (sementes da estacao, racao) entregues NO BALCAO; animal por encomenda (chega na manha seguinte,
