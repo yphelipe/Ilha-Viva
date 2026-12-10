@@ -13322,6 +13322,18 @@
    "source": "montagem de recortes: viga vertical esquerda (89,16,16,32) + direita (150,16,16,32); custo registrado na origem (A_interior_casa_d); tools/extrair_casa_d.py",
    "status": "candidato",
    "note": "MM17-INT padrao definitivo: componente extraido do interior_casa_d (acabamento escolhido pelo Yan) para o motor modular; recorte/montagem sem escalar, recolorir ou espelhar; original intacto. NAO aprovado: aceite visual e do Yan."
+  },
+  "rejeitados/art_candidatos__fachada__H1_fachada_casa_p1/fachada_casa_p1": {
+   "file": "art_rejeitados/art_candidatos__fachada__H1_fachada_casa_p1/fachada_casa_p1.png",
+   "w": 119,
+   "h": 116,
+   "sha256": "a7272d19ad9a5066a63ba5a811bc7cbc2cc2866a2c4e962f59563e1a177d2612",
+   "pixellab_job": "H1_fachada_casa_p1:sync",
+   "ledger_id": "H1_fachada_casa_p1",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen (metodo MM06/MM08) [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (1 item(ns) com falha): contorno preto fechado: 98% da borda e preto (limite 35%); a familia usa contorno escuro-tingido; 67 cores unicas (> 64): ruido; use paleta forcada; 23.3% dos pixels fora da paleta da familia (tolerancia 32, maximo 15%)"
   }
  }
 }

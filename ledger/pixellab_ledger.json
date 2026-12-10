@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 1003.400000000001,
- "balance_verified_at": "2026-12-09T22:36:56.145647+00:00",
+ "balance_verified": 1002.400000000001,
+ "balance_verified_at": "2026-12-10T00:23:55.427712+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -5331,6 +5331,22 @@
    "job_id": "H1_moveis_rural_f1:sync",
    "actual": 1.0,
    "balance_after": 1003.400000000001
+  },
+  {
+   "id": "H1_fachada_casa_p1",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixen",
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "rustic farmhouse seen from the front in a top-down three-quarter view, plank wood walls with dark timber beams and plast",
+   "balance_before": 1003.400000000001,
+   "created": "2026-12-10T00:23:07.581638+00:00",
+   "job_id": "H1_fachada_casa_p1:sync",
+   "actual": 1.0,
+   "balance_after": 1002.400000000001
   }
  ]
 }
