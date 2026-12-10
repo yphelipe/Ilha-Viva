@@ -15650,6 +15650,30 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "dialogue bust portrait of a friendly middle-aged woman shopkeeper, brown hair in a low bun, round glasses, warm smile, w"
+  },
+  "sprites/fachada_casad_p5": {
+   "file": "godot/art/sprites/fachada_casad_p5.png",
+   "w": 105,
+   "h": 95,
+   "sha256": "3b43c221f1072b1971834c48d674215e19d0747742656d785d53c1871d62bf2b",
+   "pixellab_job": "H1_fachada_casad_p5:sync",
+   "ledger_id": "H1_fachada_casad_p5",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "front elevation of a fisherman's timber cottage, warm brown wooden plank walls with dark timber trim, steep shingle gabl"
+  },
+  "sprites/fachada_casad_p6": {
+   "file": "godot/art/sprites/fachada_casad_p6.png",
+   "w": 106,
+   "h": 94,
+   "sha256": "6831b67d60fc5171b63f1f0e4b6c03d84a2816f2deb9c09cacbf9a9b5004102e",
+   "pixellab_job": "H1_fachada_casad_p6:sync",
+   "ledger_id": "H1_fachada_casad_p6",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "front elevation of a fisherman's timber cottage, warm brown wooden log and plank walls with dark timber trim, steep shin"
   }
  }
 }

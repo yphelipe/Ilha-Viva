@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 968.8,
- "balance_verified_at": "2026-12-10T13:48:58.908078+00:00",
+ "balance_verified": 966.8,
+ "balance_verified_at": "2026-12-10T13:54:03.310656+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -5763,6 +5763,55 @@
    "job_id": "H1_retrato_lucia_b:sync",
    "actual": 1.0,
    "balance_after": 968.8
+  },
+  {
+   "id": "H1_fachada_casad_p4",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "failed",
+   "endpoint": "/create-image-pixflux",
+   "note": "front elevation of a fisherman's timber cottage, warm brown wooden plank walls with dark timber trim, steep shingle gabl",
+   "balance_before": 968.8,
+   "created": "2026-12-10T13:52:59.000818+00:00",
+   "job_id": "H1_fachada_casad_p4:http422",
+   "error": "{\"detail\": \"init_image size (112x96) must match image_size (104x96)\"}",
+   "actual": 0.0,
+   "balance_after": 968.8
+  },
+  {
+   "id": "H1_fachada_casad_p5",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "front elevation of a fisherman's timber cottage, warm brown wooden plank walls with dark timber trim, steep shingle gabl",
+   "balance_before": 968.8,
+   "created": "2026-12-10T13:53:04.127676+00:00",
+   "job_id": "H1_fachada_casad_p5:sync",
+   "actual": 1.0,
+   "balance_after": 967.8
+  },
+  {
+   "id": "H1_fachada_casad_p6",
+   "lot": "H1",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "front elevation of a fisherman's timber cottage, warm brown wooden log and plank walls with dark timber trim, steep shin",
+   "balance_before": 967.8,
+   "created": "2026-12-10T13:53:35.535425+00:00",
+   "job_id": "H1_fachada_casad_p6:sync",
+   "actual": 1.0,
+   "balance_after": 966.8
   }
  ]
 }

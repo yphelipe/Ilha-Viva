@@ -8,7 +8,7 @@ OK: a cena termina com 4 falas (4)
 OK: a jogadora fica onde estava (nao andou nem teleportou)
 OK: as duas falam
 OK: Teo tem retrato PixelLab
-OK: Lucia ainda NAO tem retrato (lacuna registrada, sem placeholder)
+OK: Lucia tem retrato PixelLab (H1_retrato_lucia_b, candidato nao aprovado)
 OK: antes da chegada do Teo a cena social nao toca (a intro nao e atropelada)
 OK: com a chegada vista e a Lucia parada perto: toca
 OK: jogadora longe (12 celulas): nao toca

@@ -1,98 +1,100 @@
 {
-  "nota": "Fonte unica de quais ativos NOSSOS podem servir de referencia/paleta para o gerador PixelLab (MM06, auditoria do Jarbas). Politica: nega por padrao. Um ativo so entra em 'aprovados' com veredito comparavel/superior ao Stardew registrado no manifesto (comparacao_stardew) e aprovacao do Yan. 'reprovados' (prefixos de caminho) vence sempre 'aprovados'.",
-  "aprovados": [
-    "godot/art/characters/fazendeira_b/",
-    "tools/guias/"
+ "nota": "Fonte unica de quais ativos NOSSOS podem servir de referencia/paleta para o gerador PixelLab (MM06, auditoria do Jarbas). Politica: nega por padrao. Um ativo so entra em 'aprovados' com veredito comparavel/superior ao Stardew registrado no manifesto (comparacao_stardew) e aprovacao do Yan. 'reprovados' (prefixos de caminho) vence sempre 'aprovados'.",
+ "aprovados": [
+  "godot/art/characters/fazendeira_b/",
+  "tools/guias/"
+ ],
+ "reprovados": {
+  "art_rejeitados/": "arte rejeitada pelo verificador ou pela revisao: nunca serve de referencia (inclui Teo B reamostrado e Teo C: ELIMINATORIOS; o Teo atual em godot/art/characters/teo e o Teo D, CANDIDATO MM08 ainda nao aprovado como referencia)",
+  "godot/art/sprites/cultura_tomate": "culturas inferiores ao Stardew, ainda nao aprovadas como referencia de estilo",
+  "godot/art/sprites/icone32_carpa": "amostra de icone nao expandida (qualidade insuficiente)",
+  "godot/art/sprites/casa_d": "casa: candidata a eliminatoria, nao auditada",
+  "godot/art/sprites/fachada_casad_p5": "REPROVADA MM17 (H1_fachada_casad_p5): gabarito (init 300) so repete o gabarito: cores chapadas, ignora paleta e descricao; pior que casa_teo_v2",
+  "godot/art/sprites/fachada_casad_p6": "REPROVADA MM17 (H1_fachada_casad_p6): gabarito (init 110) ainda chapado, telhado cinza e paredes lisas; nao herda o acabamento da casa_d"
+ },
+ "paletas": {
+  "personagem": [
+   "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
   ],
-  "reprovados": {
-    "art_rejeitados/": "arte rejeitada pelo verificador ou pela revisao: nunca serve de referencia (inclui Teo B reamostrado e Teo C: ELIMINATORIOS; o Teo atual em godot/art/characters/teo e o Teo D, CANDIDATO MM08 ainda nao aprovado como referencia)",
-    "godot/art/sprites/cultura_tomate": "culturas inferiores ao Stardew, ainda nao aprovadas como referencia de estilo",
-    "godot/art/sprites/icone32_carpa": "amostra de icone nao expandida (qualidade insuficiente)",
-    "godot/art/sprites/casa_d": "casa: candidata a eliminatoria, nao auditada"
+  "construcao": [
+   "tools/paletas/arquitetura_autoral_v1.png"
+  ],
+  "objeto": [
+   "tools/paletas/objetos_vegetacao_proposta_v1.png"
+  ],
+  "retrato": [
+   "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
+  ],
+  "icone": [
+   "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
+  ]
+ },
+ "nota_paletas": "Fontes por familia: ativo aprovado ou paleta autoral experimental autorizada exclusivamente para extracao de cores. Arquitetura e objetos/vegetacao em uso experimental autorizado por Yan. Nenhuma autorizacao transforma ativos ou resultado em aprovados; style/init seguem politica de referencia restrita.",
+ "templates_confirmados": [],
+ "nota_templates": "template_animation_id so e aceito aqui depois de confirmado por uma chamada autorizada (o OpenAPI trunca a lista: 'angry, attack, ..., crouched-walking, ...'; so 'walking-4-frames' aparece como exemplo). Para caminhada use template_action='walking' com mode='v3' (enum oficial, 8 quadros).",
+ "paletas_autorais": {
+  "arquitetura": {
+   "arquivo": "tools/paletas/arquitetura_autoral_v1.png",
+   "proposta": "Obsidian/paleta_arquitetura_proposta.json",
+   "status": "experimental_autorizada",
+   "validada_por": null,
+   "nota": "MM08: Yan autorizou o uso EXPERIMENTAL como paleta forcada (color_image). NAO e aprovacao automatica das construcoes resultantes: cada construcao segue candidata ate o Yan aprovar; a paleta nao entra em 'aprovados' (nao serve de style/init). Validacao definitiva: python tools/paleta_arquitetura.py --validar-yan '<nome>'",
+   "autorizada_por": "Yan (MM08, 09/12/2026)"
   },
-  "paletas": {
-    "personagem": [
-      "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
-    ],
-    "construcao": [
-      "tools/paletas/arquitetura_autoral_v1.png"
-    ],
-    "objeto": [
-      "tools/paletas/objetos_vegetacao_proposta_v1.png"
-    ],
-    "retrato": [
-      "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
-    ],
-    "icone": [
-      "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
-    ]
+  "objetos_vegetacao": {
+   "arquivo": "tools/paletas/objetos_vegetacao_proposta_v1.png",
+   "proposta": "Obsidian/paleta_objetos_vegetacao_proposta.json",
+   "status": "experimental_autorizada",
+   "validada_por": null,
+   "autorizada_por": "Yan (MM11, 09/12/2026, resposta 'Sim' a paleta experimental e lote E 22)",
+   "nota": "Somente fonte de cores color_image; nao style/init. Nenhum ativo analisado foi aprovado. Nenhuma aprovacao de G8, Teo D ou paleta de arquitetura definitiva. Paleta candidata comprovada offline em 44 cores de 6 fontes."
+  }
+ },
+ "referencias_restritas": {
+  "godot/art/sprites/interior_casa_d.png": {
+   "sha256": "64bc2b94b449d0502f5dcc1d21575128d8c117ab874e7c3057045ee62ac717f1",
+   "familia": "construcao",
+   "categoria": "arquitetura",
+   "prefixo_id": "fachada_casad_",
+   "campos": [
+    "/color_image",
+    "/style_image"
+   ],
+   "endpoints": [
+    "/create-image-pixflux",
+    "/create-image-bitforge"
+   ],
+   "lotes": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ],
+   "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
+   "nota": "Somente acabamento de fachadas novas; paleta ou style Bitforge. Nao init, nao interiores, nao aprovacao artistica."
   },
-  "nota_paletas": "Fontes por familia: ativo aprovado ou paleta autoral experimental autorizada exclusivamente para extracao de cores. Arquitetura e objetos/vegetacao em uso experimental autorizado por Yan. Nenhuma autorizacao transforma ativos ou resultado em aprovados; style/init seguem politica de referencia restrita.",
-  "templates_confirmados": [],
-  "nota_templates": "template_animation_id so e aceito aqui depois de confirmado por uma chamada autorizada (o OpenAPI trunca a lista: 'angry, attack, ..., crouched-walking, ...'; so 'walking-4-frames' aparece como exemplo). Para caminhada use template_action='walking' com mode='v3' (enum oficial, 8 quadros).",
-  "paletas_autorais": {
-    "arquitetura": {
-      "arquivo": "tools/paletas/arquitetura_autoral_v1.png",
-      "proposta": "Obsidian/paleta_arquitetura_proposta.json",
-      "status": "experimental_autorizada",
-      "validada_por": null,
-      "nota": "MM08: Yan autorizou o uso EXPERIMENTAL como paleta forcada (color_image). NAO e aprovacao automatica das construcoes resultantes: cada construcao segue candidata ate o Yan aprovar; a paleta nao entra em 'aprovados' (nao serve de style/init). Validacao definitiva: python tools/paleta_arquitetura.py --validar-yan '<nome>'",
-      "autorizada_por": "Yan (MM08, 09/12/2026)"
-    },
-    "objetos_vegetacao": {
-      "arquivo": "tools/paletas/objetos_vegetacao_proposta_v1.png",
-      "proposta": "Obsidian/paleta_objetos_vegetacao_proposta.json",
-      "status": "experimental_autorizada",
-      "validada_por": null,
-      "autorizada_por": "Yan (MM11, 09/12/2026, resposta 'Sim' a paleta experimental e lote E 22)",
-      "nota": "Somente fonte de cores color_image; nao style/init. Nenhum ativo analisado foi aprovado. Nenhuma aprovacao de G8, Teo D ou paleta de arquitetura definitiva. Paleta candidata comprovada offline em 44 cores de 6 fontes."
-    }
-  },
-  "referencias_restritas": {
-    "godot/art/sprites/interior_casa_d.png": {
-      "sha256": "64bc2b94b449d0502f5dcc1d21575128d8c117ab874e7c3057045ee62ac717f1",
-      "familia": "construcao",
-      "categoria": "arquitetura",
-      "prefixo_id": "fachada_casad_",
-      "campos": [
-        "/color_image",
-        "/style_image"
-      ],
-      "endpoints": [
-        "/create-image-pixflux",
-        "/create-image-bitforge"
-      ],
-      "lotes": [
-        "H1",
-        "H2",
-        "H3",
-        "H4"
-      ],
-      "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
-      "nota": "Somente acabamento de fachadas novas; paleta ou style Bitforge. Nao init, nao interiores, nao aprovacao artistica."
-    },
-    "godot/art/characters/lucia/Idle_rotations_south.png": {
-      "sha256": "b6b64e061dda642e4b1f1a99cf4c3331925275fd357cc9b8da47513060e0f530",
-      "familia": "retrato",
-      "categoria": "personagens",
-      "prefixo_id": "retrato_lucia_",
-      "campos": [
-        "/color_image",
-        "/style_image"
-      ],
-      "endpoints": [
-        "/create-image-pixflux",
-        "/create-image-bitforge"
-      ],
-      "lotes": [
-        "H1",
-        "H2",
-        "H3",
-        "H4"
-      ],
-      "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
-      "nota": "Somente retratos da propria Lucia; paleta ou style Bitforge. Nao outros personagens, nao init, nao aprovacao artistica."
-    }
-  },
-  "nota_referencias_restritas": "Excecoes explicitas por arquivo/hash, finalidade, familia, categoria, lote, ID e campo da API. Nao entram em aprovados nem em paletas padrao; negadas sem contexto de chamada. Rejeicoes e pastas proibidas prevalecem. Nao libera a trava de interiores."
+  "godot/art/characters/lucia/Idle_rotations_south.png": {
+   "sha256": "b6b64e061dda642e4b1f1a99cf4c3331925275fd357cc9b8da47513060e0f530",
+   "familia": "retrato",
+   "categoria": "personagens",
+   "prefixo_id": "retrato_lucia_",
+   "campos": [
+    "/color_image",
+    "/style_image"
+   ],
+   "endpoints": [
+    "/create-image-pixflux",
+    "/create-image-bitforge"
+   ],
+   "lotes": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ],
+   "autorizada_por": "Yan, 10/12/2026: Eu autorizo vamos na sua",
+   "nota": "Somente retratos da propria Lucia; paleta ou style Bitforge. Nao outros personagens, nao init, nao aprovacao artistica."
+  }
+ },
+ "nota_referencias_restritas": "Excecoes explicitas por arquivo/hash, finalidade, familia, categoria, lote, ID e campo da API. Nao entram em aprovados nem em paletas padrao; negadas sem contexto de chamada. Rejeicoes e pastas proibidas prevalecem. Nao libera a trava de interiores."
 }
