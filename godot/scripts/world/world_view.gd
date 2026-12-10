@@ -12,6 +12,7 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
 const Gradacao = preload("res://scripts/world/gradacao.gd")
+const AmbienteLuz = preload("res://scripts/world/ambiente_luz.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
@@ -24,6 +25,7 @@ var jogador: Sprite2D
 var camera: Camera2D
 var foco_camera: Variant = null     # H1-C5: cena dirigida assume a camera (Vector2 em pixels do mapa) ou null = segue o jogador
 var luz: CanvasModulate
+var _ambiente_luz: Dictionary = {}
 var objetos_nodes: Dictionary = {}
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
 var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lote escolhido
@@ -263,6 +265,7 @@ func iniciar(s: Object) -> void:
 	camera.position_smoothing_enabled = false
 	add_child(camera)
 	camera.make_current()
+	_ambiente_luz = AmbienteLuz.carregar()
 	luz = CanvasModulate.new()
 	add_child(luz)
 	atualizar(0.0)
@@ -785,23 +788,8 @@ func atualizar(dt: float) -> void:
 			var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
 			if pm.sp.texture != alvo_tx:
 				pm.sp.texture = alvo_tx
-	# luz do dia
-	var h: float = fposmod(sim.minute / 60.0, 24.0)
-	var c: Color
-	if not _exterior_visivel():
-		c = Color(1.0, 0.97, 0.92)
-	elif h < 5.5:
-		c = Color(0.45, 0.5, 0.75)
-	elif h < 7.5:
-		c = Color(0.68, 0.72, 0.9).lerp(Color(1, 1, 1), (h - 5.5) / 2.0)
-	elif h < 17.0:
-		c = Color(1, 1, 1)
-	elif h < 20.0:
-		c = Color(1, 1, 1).lerp(Color(0.95, 0.72, 0.6), (h - 17.0) / 3.0)
-	else:
-		c = Color(0.95, 0.72, 0.6).lerp(Color(0.42, 0.48, 0.78), clampf((h - 20.0) / 2.5, 0.0, 1.0))
-	if _exterior_visivel():
-		c *= {"sol": Color(1, 1, 1), "nublado": Color(0.88, 0.9, 0.97), "chuva": Color(0.72, 0.79, 0.92), "neve": Color(0.9, 0.94, 1.0)}.get(sim.clima, Color(1, 1, 1))
+	# Iluminação por localização, desacoplada de arte e colisão.
+	var c: Color = AmbienteLuz.exterior(_ambiente_luz, sim.minute, sim.clima) if _exterior_visivel() else AmbienteLuz.interior(_ambiente_luz, sim.loc, sim.minute)
 	luz.color = c
 	_luz_interior_continua(c)
 
@@ -857,7 +845,7 @@ func _aparece(no: Node2D) -> void:
 	var tw: Tween = no.create_tween()
 	tw.tween_property(no, "modulate:a", 1.0, fade_s)
 
-## MM15-A: dentro da planta continua a luz e a da propria casa (morna, constante); o tom do exterior (noite/chuva) so vale para fora.
+## MM15-A: dentro da planta continua a luz é a do perfil da sala; o tom do exterior (noite/chuva) só vale para fora.
 ## O reforco cancela o CanvasModulate nos nos do interior, no jogador e no morador interno; a chuva e mascarada na area coberta.
 func _luz_interior_continua(luz_ext: Color) -> void:
 	var lote: Dictionary = _continuo_visivel
@@ -867,7 +855,7 @@ func _luz_interior_continua(luz_ext: Color) -> void:
 			jogador.material = Aparencia.material(_roupa_atual)
 		clima_view.mascara = Rect2()
 		return
-	var base := Color(1.0, 0.97, 0.92)
+	var base: Color = AmbienteLuz.interior(_ambiente_luz, sim.loc, sim.minute)
 	var reforco := Color(minf(base.r / maxf(luz_ext.r, 0.05), 4.0), minf(base.g / maxf(luz_ext.g, 0.05), 4.0), minf(base.b / maxf(luz_ext.b, 0.05), 4.0))
 	InteriorContinuo.iluminar(lote, reforco)
 	if _mat_jogador_luz == null:
