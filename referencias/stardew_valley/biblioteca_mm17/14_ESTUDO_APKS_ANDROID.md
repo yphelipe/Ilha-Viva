@@ -17,3 +17,6 @@ Fonte local fornecida por Yan em 10/12/2026: Stardew Valley_1.6.15.3_245.apks, 4
 3. **Direção permanente**: adicionar dados por domínio (mapas, rotinas, diálogos, eventos, festivais, animais, construções e culturas) e arte por família. Usar estrutura modular e ampliar conteúdo real, não número de arquivos ou cópia de classes. Portais e regiões próprias, animações por estado, expressões sem deformar escalas.
 
 Nenhum crédito gasto. Preservados Godot, arte PixelLab, save, identidade Madagascar, perspectiva e reserva. O estudo inteiro é referência diagnóstica, não licença de redistribuição.
+
+
+Continuação verificada: a cópia reaberta na sessão seguinte está truncada no banco de música, mas os 3.550 XNB precedentes foram recuperados; as novas métricas de folhas visuais e a implementação autoral de animações constam em `Obsidian/MM17_ANIMACOES_CATALOGO.md`. O tamanho completo anterior não pôde ser reconfirmado nesta cópia.

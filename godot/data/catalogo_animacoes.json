@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "atores": {
+    "zebu_f1": {
+      "familia": "animals",
+      "lado_base": "",
+      "idle": {
+        "east": "animals/zebu_f1/Idle_rotations_east",
+        "north": "animals/zebu_f1/Idle_rotations_north",
+        "south": "animals/zebu_f1/Idle_rotations_south",
+        "west": "animals/zebu_f1/Idle_rotations_west"
+      },
+      "clips": {
+        "walk": {
+          "fps": 10,
+          "loop": true,
+          "modo": "distancia",
+          "direcoes": {
+            "east": [
+              "animals/zebu_f1/anim_walk/east_00",
+              "animals/zebu_f1/anim_walk/east_01",
+              "animals/zebu_f1/anim_walk/east_02",
+              "animals/zebu_f1/anim_walk/east_03",
+              "animals/zebu_f1/anim_walk/east_04",
+              "animals/zebu_f1/anim_walk/east_05",
+              "animals/zebu_f1/anim_walk/east_06",
+              "animals/zebu_f1/anim_walk/east_07"
+            ],
+            "north": [
+              "animals/zebu_f1/anim_walk/north_00",
+              "animals/zebu_f1/anim_walk/north_01",
+              "animals/zebu_f1/anim_walk/north_02",
+              "animals/zebu_f1/anim_walk/north_03",
+              "animals/zebu_f1/anim_walk/north_04",
+              "animals/zebu_f1/anim_walk/north_05",
+              "animals/zebu_f1/anim_walk/north_06",
+              "animals/zebu_f1/anim_walk/north_07"
+            ],
+            "south": [
+              "animals/zebu_f1/anim_walk/south_00",
+              "animals/zebu_f1/anim_walk/south_01",
+              "animals/zebu_f1/anim_walk/south_02",
+              "animals/zebu_f1/anim_walk/south_03",
+              "animals/zebu_f1/anim_walk/south_04",
+              "animals/zebu_f1/anim_walk/south_05",
+              "animals/zebu_f1/anim_walk/south_06",
+              "animals/zebu_f1/anim_walk/south_07"
+            ],
+            "west": [
+              "animals/zebu_f1/anim_walk/west_00",
+              "animals/zebu_f1/anim_walk/west_01",
+              "animals/zebu_f1/anim_walk/west_02",
+              "animals/zebu_f1/anim_walk/west_03",
+              "animals/zebu_f1/anim_walk/west_04",
+              "animals/zebu_f1/anim_walk/west_05",
+              "animals/zebu_f1/anim_walk/west_06",
+              "animals/zebu_f1/anim_walk/west_07"
+            ]
+          }
+        }
+      }
+    },
+    "bento": {
+      "familia": "characters",
+      "lado_base": "west",
+      "idle": {
+        "north": "characters/bento/Idle_rotations_north",
+        "south": "characters/bento/Idle_rotations_south",
+        "west": "characters/bento/Idle_rotations_west"
+      },
+      "clips": {
+        "walk": {
+          "fps": 10,
+          "loop": true,
+          "modo": "tempo",
+          "direcoes": {
+            "north": [
+              "characters/bento/anim_walk/north_00",
+              "characters/bento/anim_walk/north_01",
+              "characters/bento/anim_walk/north_02",
+              "characters/bento/anim_walk/north_03",
+              "characters/bento/anim_walk/north_04",
+              "characters/bento/anim_walk/north_05",
+              "characters/bento/anim_walk/north_06",
+              "characters/bento/anim_walk/north_07"
+            ],
+            "south": [
+              "characters/bento/anim_walk/south_01",
+              "characters/bento/anim_walk/south_02",
+              "characters/bento/anim_walk/south_03",
+              "characters/bento/anim_walk/south_04",
+              "characters/bento/anim_walk/south_05",
+              "characters/bento/anim_walk/south_06"
+            ],
+            "west": [
+              "characters/bento/anim_walk/west_00",
+              "characters/bento/anim_walk/west_01",
+              "characters/bento/anim_walk/west_02",
+              "characters/bento/anim_walk/west_03",
+              "characters/bento/anim_walk/west_04",
+              "characters/bento/anim_walk/west_05",
+              "characters/bento/anim_walk/west_06",
+              "characters/bento/anim_walk/west_07"
+            ]
+          }
+        }
+      }
+    },
+    "fazendeira_b": {
+      "familia": "characters",
+      "lado_base": "",
+      "idle": {
+        "east": "characters/fazendeira_b/Idle_rotations_east",
+        "north": "characters/fazendeira_b/Idle_rotations_north",
+        "north-east": "characters/fazendeira_b/Idle_rotations_north-east",
+        "north-west": "characters/fazendeira_b/Idle_rotations_north-west",
+        "south": "characters/fazendeira_b/Idle_rotations_south",
+        "south-east": "characters/fazendeira_b/Idle_rotations_south-east",
+        "south-west": "characters/fazendeira_b/Idle_rotations_south-west",
+        "west": "characters/fazendeira_b/Idle_rotations_west"
+      },
+      "clips": {
+        "chop_v2": {
+          "fps": 14,
+          "loop": false,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/fazendeira_b/anim_chop_v2/east_00",
+              "characters/fazendeira_b/anim_chop_v2/east_01",
+              "characters/fazendeira_b/anim_chop_v2/east_02",
+              "characters/fazendeira_b/anim_chop_v2/east_03",
+              "characters/fazendeira_b/anim_chop_v2/east_04",
+              "characters/fazendeira_b/anim_chop_v2/east_05",
+              "characters/fazendeira_b/anim_chop_v2/east_06",
+              "characters/fazendeira_b/anim_chop_v2/east_07",
+              "characters/fazendeira_b/anim_chop_v2/east_08"
+            ],
+            "north": [
+              "characters/fazendeira_b/anim_chop_v2/north_00",
+              "characters/fazendeira_b/anim_chop_v2/north_01",
+              "characters/fazendeira_b/anim_chop_v2/north_02",
+              "characters/fazendeira_b/anim_chop_v2/north_03",
+              "characters/fazendeira_b/anim_chop_v2/north_04",
+              "characters/fazendeira_b/anim_chop_v2/north_05",
+              "characters/fazendeira_b/anim_chop_v2/north_06",
+              "characters/fazendeira_b/anim_chop_v2/north_07",
+              "characters/fazendeira_b/anim_chop_v2/north_08"
+            ],
+            "south": [
+              "characters/fazendeira_b/anim_chop_v2/south_00",
+              "characters/fazendeira_b/anim_chop_v2/south_01",
+              "characters/fazendeira_b/anim_chop_v2/south_02",
+              "characters/fazendeira_b/anim_chop_v2/south_03",
+              "characters/fazendeira_b/anim_chop_v2/south_04",
+              "characters/fazendeira_b/anim_chop_v2/south_05",
+              "characters/fazendeira_b/anim_chop_v2/south_06",
+              "characters/fazendeira_b/anim_chop_v2/south_07",
+              "characters/fazendeira_b/anim_chop_v2/south_08"
+            ],
+            "west": [
+              "characters/fazendeira_b/anim_chop_v2/west_00",
+              "characters/fazendeira_b/anim_chop_v2/west_01",
+              "characters/fazendeira_b/anim_chop_v2/west_02",
+              "characters/fazendeira_b/anim_chop_v2/west_03",
+              "characters/fazendeira_b/anim_chop_v2/west_04",
+              "characters/fazendeira_b/anim_chop_v2/west_05",
+              "characters/fazendeira_b/anim_chop_v2/west_06",
+              "characters/fazendeira_b/anim_chop_v2/west_07",
+              "characters/fazendeira_b/anim_chop_v2/west_08"
+            ]
+          }
+        },
+        "harvest_v2": {
+          "fps": 14,
+          "loop": false,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/fazendeira_b/anim_harvest_v2/east_00",
+              "characters/fazendeira_b/anim_harvest_v2/east_01",
+              "characters/fazendeira_b/anim_harvest_v2/east_02",
+              "characters/fazendeira_b/anim_harvest_v2/east_03",
+              "characters/fazendeira_b/anim_harvest_v2/east_04",
+              "characters/fazendeira_b/anim_harvest_v2/east_05",
+              "characters/fazendeira_b/anim_harvest_v2/east_06",
+              "characters/fazendeira_b/anim_harvest_v2/east_07",
+              "characters/fazendeira_b/anim_harvest_v2/east_08"
+            ],
+            "north": [
+              "characters/fazendeira_b/anim_harvest_v2/north_00",
+              "characters/fazendeira_b/anim_harvest_v2/north_01",
+              "characters/fazendeira_b/anim_harvest_v2/north_02",
+              "characters/fazendeira_b/anim_harvest_v2/north_03",
+              "characters/fazendeira_b/anim_harvest_v2/north_04",
+              "characters/fazendeira_b/anim_harvest_v2/north_05",
+              "characters/fazendeira_b/anim_harvest_v2/north_06",
+              "characters/fazendeira_b/anim_harvest_v2/north_07",
+              "characters/fazendeira_b/anim_harvest_v2/north_08"
+            ],
+            "south": [
+              "characters/fazendeira_b/anim_harvest_v2/south_00",
+              "characters/fazendeira_b/anim_harvest_v2/south_01",
+              "characters/fazendeira_b/anim_harvest_v2/south_02",
+              "characters/fazendeira_b/anim_harvest_v2/south_03",
+              "characters/fazendeira_b/anim_harvest_v2/south_04",
+              "characters/fazendeira_b/anim_harvest_v2/south_05",
+              "characters/fazendeira_b/anim_harvest_v2/south_06",
+              "characters/fazendeira_b/anim_harvest_v2/south_07",
+              "characters/fazendeira_b/anim_harvest_v2/south_08"
+            ],
+            "west": [
+              "characters/fazendeira_b/anim_harvest_v2/west_00",
+              "characters/fazendeira_b/anim_harvest_v2/west_01",
+              "characters/fazendeira_b/anim_harvest_v2/west_02",
+              "characters/fazendeira_b/anim_harvest_v2/west_03",
+              "characters/fazendeira_b/anim_harvest_v2/west_04",
+              "characters/fazendeira_b/anim_harvest_v2/west_05",
+              "characters/fazendeira_b/anim_harvest_v2/west_06",
+              "characters/fazendeira_b/anim_harvest_v2/west_07",
+              "characters/fazendeira_b/anim_harvest_v2/west_08"
+            ]
+          }
+        },
+        "hoe_v2": {
+          "fps": 14,
+          "loop": false,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/fazendeira_b/anim_hoe_v2/east_00",
+              "characters/fazendeira_b/anim_hoe_v2/east_01",
+              "characters/fazendeira_b/anim_hoe_v2/east_02",
+              "characters/fazendeira_b/anim_hoe_v2/east_03",
+              "characters/fazendeira_b/anim_hoe_v2/east_04",
+              "characters/fazendeira_b/anim_hoe_v2/east_05",
+              "characters/fazendeira_b/anim_hoe_v2/east_06",
+              "characters/fazendeira_b/anim_hoe_v2/east_07",
+              "characters/fazendeira_b/anim_hoe_v2/east_08"
+            ],
+            "north": [
+              "characters/fazendeira_b/anim_hoe_v2/north_00",
+              "characters/fazendeira_b/anim_hoe_v2/north_01",
+              "characters/fazendeira_b/anim_hoe_v2/north_02",
+              "characters/fazendeira_b/anim_hoe_v2/north_03",
+              "characters/fazendeira_b/anim_hoe_v2/north_04",
+              "characters/fazendeira_b/anim_hoe_v2/north_05",
+              "characters/fazendeira_b/anim_hoe_v2/north_06",
+              "characters/fazendeira_b/anim_hoe_v2/north_07",
+              "characters/fazendeira_b/anim_hoe_v2/north_08"
+            ],
+            "south": [
+              "characters/fazendeira_b/anim_hoe_v2/south_00",
+              "characters/fazendeira_b/anim_hoe_v2/south_01",
+              "characters/fazendeira_b/anim_hoe_v2/south_02",
+              "characters/fazendeira_b/anim_hoe_v2/south_03",
+              "characters/fazendeira_b/anim_hoe_v2/south_04",
+              "characters/fazendeira_b/anim_hoe_v2/south_05",
+              "characters/fazendeira_b/anim_hoe_v2/south_06",
+              "characters/fazendeira_b/anim_hoe_v2/south_07",
+              "characters/fazendeira_b/anim_hoe_v2/south_08"
+            ],
+            "west": [
+              "characters/fazendeira_b/anim_hoe_v2/west_00",
+              "characters/fazendeira_b/anim_hoe_v2/west_01",
+              "characters/fazendeira_b/anim_hoe_v2/west_02",
+              "characters/fazendeira_b/anim_hoe_v2/west_03",
+              "characters/fazendeira_b/anim_hoe_v2/west_04",
+              "characters/fazendeira_b/anim_hoe_v2/west_05",
+              "characters/fazendeira_b/anim_hoe_v2/west_06",
+              "characters/fazendeira_b/anim_hoe_v2/west_07",
+              "characters/fazendeira_b/anim_hoe_v2/west_08"
+            ]
+          }
+        },
+        "mine_v2": {
+          "fps": 14,
+          "loop": false,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/fazendeira_b/anim_mine_v2/east_00",
+              "characters/fazendeira_b/anim_mine_v2/east_01",
+              "characters/fazendeira_b/anim_mine_v2/east_02",
+              "characters/fazendeira_b/anim_mine_v2/east_03",
+              "characters/fazendeira_b/anim_mine_v2/east_04",
+              "characters/fazendeira_b/anim_mine_v2/east_05",
+              "characters/fazendeira_b/anim_mine_v2/east_06",
+              "characters/fazendeira_b/anim_mine_v2/east_07",
+              "characters/fazendeira_b/anim_mine_v2/east_08"
+            ],
+            "north": [
+              "characters/fazendeira_b/anim_mine_v2/north_00",
+              "characters/fazendeira_b/anim_mine_v2/north_01",
+              "characters/fazendeira_b/anim_mine_v2/north_02",
+              "characters/fazendeira_b/anim_mine_v2/north_03",
+              "characters/fazendeira_b/anim_mine_v2/north_04",
+              "characters/fazendeira_b/anim_mine_v2/north_05",
+              "characters/fazendeira_b/anim_mine_v2/north_06",
+              "characters/fazendeira_b/anim_mine_v2/north_07",
+              "characters/fazendeira_b/anim_mine_v2/north_08"
+            ],
+            "south": [
+              "characters/fazendeira_b/anim_mine_v2/south_00",
+              "characters/fazendeira_b/anim_mine_v2/south_01",
+              "characters/fazendeira_b/anim_mine_v2/south_02",
+              "characters/fazendeira_b/anim_mine_v2/south_03",
+              "characters/fazendeira_b/anim_mine_v2/south_04",
+              "characters/fazendeira_b/anim_mine_v2/south_05",
+              "characters/fazendeira_b/anim_mine_v2/south_06",
+              "characters/fazendeira_b/anim_mine_v2/south_07",
+              "characters/fazendeira_b/anim_mine_v2/south_08"
+            ],
+            "west": [
+              "characters/fazendeira_b/anim_mine_v2/west_00",
+              "characters/fazendeira_b/anim_mine_v2/west_01",
+              "characters/fazendeira_b/anim_mine_v2/west_02",
+              "characters/fazendeira_b/anim_mine_v2/west_03",
+              "characters/fazendeira_b/anim_mine_v2/west_04",
+              "characters/fazendeira_b/anim_mine_v2/west_05",
+              "characters/fazendeira_b/anim_mine_v2/west_06",
+              "characters/fazendeira_b/anim_mine_v2/west_07",
+              "characters/fazendeira_b/anim_mine_v2/west_08"
+            ]
+          }
+        },
+        "scythe_v2": {
+          "fps": 14,
+          "loop": false,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/fazendeira_b/anim_scythe_v2/east_00",
+              "characters/fazendeira_b/anim_scythe_v2/east_01",
+              "characters/fazendeira_b/anim_scythe_v2/east_02",
+              "characters/fazendeira_b/anim_scythe_v2/east_03",
+              "characters/fazendeira_b/anim_scythe_v2/east_04",
+              "characters/fazendeira_b/anim_scythe_v2/east_05",
+              "characters/fazendeira_b/anim_scythe_v2/east_06",
+              "characters/fazendeira_b/anim_scythe_v2/east_07",
+              "characters/fazendeira_b/anim_scythe_v2/east_08"
+            ],
+            "north": [
+              "characters/fazendeira_b/anim_scythe_v2/north_00",
+              "characters/fazendeira_b/anim_scythe_v2/north_01",
+              "characters/fazendeira_b/anim_scythe_v2/north_02",
+              "characters/fazendeira_b/anim_scythe_v2/north_03",
+              "characters/fazendeira_b/anim_scythe_v2/north_04",
+              "characters/fazendeira_b/anim_scythe_v2/north_05",
+              "characters/fazendeira_b/anim_scythe_v2/north_06",
+              "characters/fazendeira_b/anim_scythe_v2/north_07",
+              "characters/fazendeira_b/anim_scythe_v2/north_08"
+            ],
+            "south": [
+              "characters/fazendeira_b/anim_scythe_v2/south_00",
+              "characters/fazendeira_b/anim_scythe_v2/south_01",
+              "characters/fazendeira_b/anim_scythe_v2/south_02",
+              "characters/fazendeira_b/anim_scythe_v2/south_03",
+              "characters/fazendeira_b/anim_scythe_v2/south_04",
+              "characters/fazendeira_b/anim_scythe_v2/south_05",
+              "characters/fazendeira_b/anim_scythe_v2/south_06",
+              "characters/fazendeira_b/anim_scythe_v2/south_07",
+              "characters/fazendeira_b/anim_scythe_v2/south_08"
+            ],
+            "west": [
+              "characters/fazendeira_b/anim_scythe_v2/west_00",
+              "characters/fazendeira_b/anim_scythe_v2/west_01",
+              "characters/fazendeira_b/anim_scythe_v2/west_02",
+              "characters/fazendeira_b/anim_scythe_v2/west_03",
+              "characters/fazendeira_b/anim_scythe_v2/west_04",
+              "characters/fazendeira_b/anim_scythe_v2/west_05",
+              "characters/fazendeira_b/anim_scythe_v2/west_06",
+              "characters/fazendeira_b/anim_scythe_v2/west_07",
+              "characters/fazendeira_b/anim_scythe_v2/west_08"
+            ]
+          }
+        },
+        "walk": {
+          "fps": 10,
+          "loop": true,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/fazendeira_b/anim_walk/east_00",
+              "characters/fazendeira_b/anim_walk/east_01",
+              "characters/fazendeira_b/anim_walk/east_02",
+              "characters/fazendeira_b/anim_walk/east_03",
+              "characters/fazendeira_b/anim_walk/east_04",
+              "characters/fazendeira_b/anim_walk/east_05",
+              "characters/fazendeira_b/anim_walk/east_06",
+              "characters/fazendeira_b/anim_walk/east_07",
+              "characters/fazendeira_b/anim_walk/east_08"
+            ],
+            "north": [
+              "characters/fazendeira_b/anim_walk/north_00",
+              "characters/fazendeira_b/anim_walk/north_01",
+              "characters/fazendeira_b/anim_walk/north_02",
+              "characters/fazendeira_b/anim_walk/north_03",
+              "characters/fazendeira_b/anim_walk/north_04",
+              "characters/fazendeira_b/anim_walk/north_05",
+              "characters/fazendeira_b/anim_walk/north_06",
+              "characters/fazendeira_b/anim_walk/north_07",
+              "characters/fazendeira_b/anim_walk/north_08"
+            ],
+            "south": [
+              "characters/fazendeira_b/anim_walk/south_00",
+              "characters/fazendeira_b/anim_walk/south_01",
+              "characters/fazendeira_b/anim_walk/south_02",
+              "characters/fazendeira_b/anim_walk/south_03",
+              "characters/fazendeira_b/anim_walk/south_04",
+              "characters/fazendeira_b/anim_walk/south_05",
+              "characters/fazendeira_b/anim_walk/south_06",
+              "characters/fazendeira_b/anim_walk/south_07",
+              "characters/fazendeira_b/anim_walk/south_08"
+            ],
+            "west": [
+              "characters/fazendeira_b/anim_walk/west_00",
+              "characters/fazendeira_b/anim_walk/west_01",
+              "characters/fazendeira_b/anim_walk/west_02",
+              "characters/fazendeira_b/anim_walk/west_03",
+              "characters/fazendeira_b/anim_walk/west_04",
+              "characters/fazendeira_b/anim_walk/west_05",
+              "characters/fazendeira_b/anim_walk/west_06",
+              "characters/fazendeira_b/anim_walk/west_07",
+              "characters/fazendeira_b/anim_walk/west_08"
+            ]
+          }
+        },
+        "water_v2": {
+          "fps": 14,
+          "loop": false,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/fazendeira_b/anim_water_v2/east_00",
+              "characters/fazendeira_b/anim_water_v2/east_01",
+              "characters/fazendeira_b/anim_water_v2/east_02",
+              "characters/fazendeira_b/anim_water_v2/east_03",
+              "characters/fazendeira_b/anim_water_v2/east_04",
+              "characters/fazendeira_b/anim_water_v2/east_05",
+              "characters/fazendeira_b/anim_water_v2/east_06",
+              "characters/fazendeira_b/anim_water_v2/east_07",
+              "characters/fazendeira_b/anim_water_v2/east_08"
+            ],
+            "north": [
+              "characters/fazendeira_b/anim_water_v2/north_00",
+              "characters/fazendeira_b/anim_water_v2/north_01",
+              "characters/fazendeira_b/anim_water_v2/north_02",
+              "characters/fazendeira_b/anim_water_v2/north_03",
+              "characters/fazendeira_b/anim_water_v2/north_04",
+              "characters/fazendeira_b/anim_water_v2/north_05",
+              "characters/fazendeira_b/anim_water_v2/north_06",
+              "characters/fazendeira_b/anim_water_v2/north_07",
+              "characters/fazendeira_b/anim_water_v2/north_08"
+            ],
+            "south": [
+              "characters/fazendeira_b/anim_water_v2/south_00",
+              "characters/fazendeira_b/anim_water_v2/south_01",
+              "characters/fazendeira_b/anim_water_v2/south_02",
+              "characters/fazendeira_b/anim_water_v2/south_03",
+              "characters/fazendeira_b/anim_water_v2/south_04",
+              "characters/fazendeira_b/anim_water_v2/south_05",
+              "characters/fazendeira_b/anim_water_v2/south_06",
+              "characters/fazendeira_b/anim_water_v2/south_07",
+              "characters/fazendeira_b/anim_water_v2/south_08"
+            ],
+            "west": [
+              "characters/fazendeira_b/anim_water_v2/west_00",
+              "characters/fazendeira_b/anim_water_v2/west_01",
+              "characters/fazendeira_b/anim_water_v2/west_02",
+              "characters/fazendeira_b/anim_water_v2/west_03",
+              "characters/fazendeira_b/anim_water_v2/west_04",
+              "characters/fazendeira_b/anim_water_v2/west_05",
+              "characters/fazendeira_b/anim_water_v2/west_06",
+              "characters/fazendeira_b/anim_water_v2/west_07",
+              "characters/fazendeira_b/anim_water_v2/west_08"
+            ]
+          }
+        }
+      }
+    },
+    "lucia": {
+      "familia": "characters",
+      "lado_base": "east",
+      "idle": {
+        "east": "characters/lucia/Idle_rotations_east",
+        "north": "characters/lucia/Idle_rotations_north",
+        "north-east": "characters/lucia/Idle_rotations_north-east",
+        "north-west": "characters/lucia/Idle_rotations_north-west",
+        "south": "characters/lucia/Idle_rotations_south",
+        "south-east": "characters/lucia/Idle_rotations_south-east",
+        "south-west": "characters/lucia/Idle_rotations_south-west",
+        "west": "characters/lucia/Idle_rotations_west"
+      },
+      "clips": {
+        "walk": {
+          "fps": 10,
+          "loop": true,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/lucia/anim_walk/east_00",
+              "characters/lucia/anim_walk/east_01",
+              "characters/lucia/anim_walk/east_02",
+              "characters/lucia/anim_walk/east_03",
+              "characters/lucia/anim_walk/east_04",
+              "characters/lucia/anim_walk/east_05",
+              "characters/lucia/anim_walk/east_06",
+              "characters/lucia/anim_walk/east_07"
+            ],
+            "north": [
+              "characters/lucia/anim_walk/north_00",
+              "characters/lucia/anim_walk/north_01",
+              "characters/lucia/anim_walk/north_02",
+              "characters/lucia/anim_walk/north_03",
+              "characters/lucia/anim_walk/north_04",
+              "characters/lucia/anim_walk/north_05",
+              "characters/lucia/anim_walk/north_06",
+              "characters/lucia/anim_walk/north_07"
+            ],
+            "south": [
+              "characters/lucia/anim_walk/south_00",
+              "characters/lucia/anim_walk/south_01",
+              "characters/lucia/anim_walk/south_02",
+              "characters/lucia/anim_walk/south_03",
+              "characters/lucia/anim_walk/south_04",
+              "characters/lucia/anim_walk/south_05"
+            ],
+            "west": [
+              "characters/lucia/anim_walk/west_00",
+              "characters/lucia/anim_walk/west_01",
+              "characters/lucia/anim_walk/west_02",
+              "characters/lucia/anim_walk/west_03",
+              "characters/lucia/anim_walk/west_04",
+              "characters/lucia/anim_walk/west_05",
+              "characters/lucia/anim_walk/west_06",
+              "characters/lucia/anim_walk/west_07"
+            ]
+          }
+        }
+      }
+    },
+    "teo": {
+      "familia": "characters",
+      "lado_base": "east",
+      "idle": {
+        "east": "characters/teo/Idle_rotations_east",
+        "north": "characters/teo/Idle_rotations_north",
+        "north-east": "characters/teo/Idle_rotations_north-east",
+        "north-west": "characters/teo/Idle_rotations_north-west",
+        "south": "characters/teo/Idle_rotations_south",
+        "south-east": "characters/teo/Idle_rotations_south-east",
+        "south-west": "characters/teo/Idle_rotations_south-west",
+        "west": "characters/teo/Idle_rotations_west"
+      },
+      "clips": {
+        "walk": {
+          "fps": 10,
+          "loop": true,
+          "modo": "tempo",
+          "direcoes": {
+            "east": [
+              "characters/teo/anim_walk/east_00",
+              "characters/teo/anim_walk/east_01",
+              "characters/teo/anim_walk/east_02",
+              "characters/teo/anim_walk/east_03",
+              "characters/teo/anim_walk/east_04",
+              "characters/teo/anim_walk/east_05",
+              "characters/teo/anim_walk/east_06",
+              "characters/teo/anim_walk/east_07"
+            ],
+            "north": [
+              "characters/teo/anim_walk/north_00",
+              "characters/teo/anim_walk/north_01",
+              "characters/teo/anim_walk/north_02",
+              "characters/teo/anim_walk/north_03",
+              "characters/teo/anim_walk/north_04",
+              "characters/teo/anim_walk/north_05",
+              "characters/teo/anim_walk/north_06",
+              "characters/teo/anim_walk/north_07"
+            ],
+            "south": [
+              "characters/teo/anim_walk/south_00",
+              "characters/teo/anim_walk/south_01",
+              "characters/teo/anim_walk/south_02",
+              "characters/teo/anim_walk/south_03",
+              "characters/teo/anim_walk/south_04",
+              "characters/teo/anim_walk/south_05",
+              "characters/teo/anim_walk/south_06",
+              "characters/teo/anim_walk/south_07"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

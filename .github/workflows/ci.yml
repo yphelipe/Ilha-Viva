@@ -40,6 +40,8 @@ jobs:
         run: python tools/check_art.py
       - name: "MM17 - catálogo de retratos por ator e expressão"
         run: python tools/check_retratos.py
+      - name: "MM17 - catálogo de animações PixelLab por estado/direção"
+        run: python tools/catalogo_animacoes.py
       - name: "MM17 - auditoria estrita de culturas ativas (sem divida temporaria)"
         run: |
           python tools/check_culturas_ativas.py --test
@@ -110,6 +112,11 @@ jobs:
         run: |
           timeout 200 "$GODOT" --headless --path godot -s res://scripts/tests/cena_dirigida_tests.gd 2>&1 | tee cena_dirigida.log
           ! grep -q "FALHA" cena_dirigida.log
+      - name: "MM17 - reprodução de animações, Bento e duração das ferramentas"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/animacoes_tests.gd 2>&1 | tee animacoes.log
+          grep -qx ANIMACOES_OK animacoes.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' animacoes.log; then exit 1; fi
       - name: "MM17-H1 - obras da propriedade: encomenda atomica, prazo, save v12, silo, beneficiamento, coleta"
         run: |
           timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee obras_prop.log

@@ -3,6 +3,7 @@ extends Node2D
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
+const Animacoes = preload("res://scripts/world/catalogo_animacoes.gd")
 const SalaModular = preload("res://scripts/world/sala_modular.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
@@ -615,16 +616,9 @@ func _atualiza_estufa_sala() -> void:
 		no.position = Vector2(int(c[0]) * T, (int(c[1]) + 1) * T)
 		no.get_child(0).position = Vector2(T * 0.5 - tx.get_width() * 0.5, 2 - tx.get_height()).round()
 
-var _n_quadros: Dictionary = {}
-## Numero de quadros existentes de uma animacao (a API pode devolver 8 ou 9): conta os arquivos presentes, uma vez.
+## Contagem sem varrer arquivos; a fonte é o catálogo versionado.
 func _quadros(estado: String, d: String) -> int:
-	var k: String = estado + "/" + d
-	if not _n_quadros.has(k):
-		var n: int = 0
-		while ResourceLoader.exists("res://art/characters/fazendeira_b/anim_%s/%s_%02d.png" % [estado, d, n]):
-			n += 1
-		_n_quadros[k] = n
-	return int(_n_quadros[k])
+	return Animacoes.quadros("fazendeira_b", estado, d).size()
 
 ## Quadro parado de frente da protagonista (previa na criacao de personagem).
 func textura_previa() -> Texture2D:
@@ -640,26 +634,13 @@ func aplicar_aparencia(roupa: int) -> void:
 
 ## Moradores com arte PixelLab propria (personagem + caminhada); os demais usam o rig recolorido provisorio.
 const ARTE_PROPRIA: Array = ["teo", "bento", "lucia"]
-## Lado em que a arte propria foi gerada: o lado oposto e o mesmo quadro espelhado (flip_h). Teo: leste; Bento: oeste (o leste gerado saiu virado para a esquerda).
-const LADO_BASE: Dictionary = {"teo": "east", "bento": "west"}
 var _pad_base: Dictionary = {}   # caminho -> linhas transparentes abaixo dos pes
 
 func _tex_morador(id: String, estado: String, dir: String, t: float) -> Texture2D:
-	var lado: String = String(LADO_BASE.get(id, "east"))
-	var d: String = {"baixo": "south", "cima": "north", "esq": lado, "dir": lado}[dir]   # lado oposto = quadro espelhado
-	if estado == "walk":
-		var n: int = 0
-		while ResourceLoader.exists("res://art/characters/%s/anim_walk/%s_%02d.png" % [id, d, n]):
-			n += 1
-		if n > 0:
-			var tx: Texture2D = Art.tex("characters/%s/anim_walk/%s_%02d" % [id, d, int(t * 10.0) % n])
-			if tx != null:
-				return tx
-	return Art.tex("characters/%s/Idle_rotations_%s" % [id, d])
+	return Animacoes.por_tempo(id, estado, dir, t)
 
 func _espelha_proprio(id: String, facing: String) -> bool:
-	var base: String = String(LADO_BASE.get(id, "east"))
-	return (facing == "esq" and base == "east") or (facing == "dir" and base == "west")
+	return Animacoes.espelha(id, facing)
 
 ## Mantem os pes do morador no mesmo ponto do jogador: parado pousa em 0, andando 4 px acima (como o rig da fazendeira).
 func _ancora_propria(tx: Texture2D, andando: bool) -> Vector2:
@@ -680,21 +661,15 @@ func _ancora_propria(tx: Texture2D, andando: bool) -> Vector2:
 	return Vector2(-tx.get_width() * 0.5, pouso - int(_pad_base[k])).round()
 
 func _tex_jogador(estado: String, dir: String, t: float) -> Texture2D:
-	var d: String = {"baixo": "south", "cima": "north", "esq": "west", "dir": "east"}[dir]
-	if estado != "":
-		var nome: String = estado + "_v2" if _quadros(estado + "_v2", d) > 0 else estado   # versao melhorada tem prioridade
-		var n: int = _quadros(nome, d)
-		if n > 0:
-			var f: int = int(t * 10.0) % n if estado == "walk" else mini(int(t * 14.0), n - 1)
-			var tx: Texture2D = Art.tex("characters/fazendeira_b/anim_%s/%s_%02d" % [nome, d, f])
-			if tx != null:
-				return tx
-	return Art.tex("characters/fazendeira_b/Idle_rotations_%s" % d)
+	return Animacoes.por_tempo("fazendeira_b", estado, dir, t)
 
-## Toca a animação de ferramenta ("hoe"/"water"/"harvest"); termina sozinha.
-func tocar_acao(nome: String) -> void:
-	_anim_acao = nome
+## Uma única duração para a animação e o bloqueio de input.
+var _anim_duracao: float = 0.0
+func tocar_acao(nome: String) -> float:
+	_anim_duracao = Animacoes.duracao("fazendeira_b", nome, String(sim.facing))
 	_anim_t = 0.0
+	_anim_acao = nome if _anim_duracao > 0.0 else ""
+	return _anim_duracao if _anim_duracao > 0.0 else 0.57
 
 var _comp_sp: Sprite2D = null
 var _comp_x: float = 0.0
@@ -784,7 +759,7 @@ func atualizar(dt: float) -> void:
 	_frame_t += dt
 	if _anim_acao != "":
 		_anim_t += dt
-		if _anim_t > 9.0 / 14.0:
+		if _anim_t >= _anim_duracao:
 			_anim_acao = ""
 	var estado: String = _anim_acao if _anim_acao != "" else ("walk" if _andando else "")
 	var tx: Texture2D = _tex_jogador(estado, sim.facing, _anim_t if _anim_acao != "" else _frame_t)
@@ -1167,8 +1142,7 @@ func _atualiza_rebanho() -> void:
 		if not z.no.visible:
 			continue
 		var q: int = sim.rebanho.quadro(a)
-		var nome: String = "animals/zebu_f1/Idle_rotations_%s" % String(a.facing) if q < 0 else "animals/zebu_f1/anim_walk/%s_%02d" % [String(a.facing), q]
-		var tx: Texture2D = Art.tex(nome)
+		var tx: Texture2D = Animacoes.por_indice("zebu_f1", "walk", String(a.facing), q)
 		if tx != null:
 			z.sp.texture = tx
 		z.no.position = Vector2(a.pos).round()

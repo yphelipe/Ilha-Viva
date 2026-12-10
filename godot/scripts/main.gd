@@ -287,8 +287,7 @@ func _agir() -> void:
 		if String(r.tipo) == "coletar_recurso" and sim.tool_name() in Defs.FERRAMENTAS_RECURSO:
 			anim = {"machado": "chop", "picareta": "mine", "foice": "scythe"}[sim.tool_name()]
 		if anim != "":
-			world.tocar_acao(anim)
-			acao_bloqueio = 0.57
+			acao_bloqueio = world.tocar_acao(anim)
 		if String(r.tipo) == "catalogo":
 			_abrir_catalogo("mercearia" if sim.loc == "mercearia" else "geral")
 			return
