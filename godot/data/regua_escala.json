@@ -1011,7 +1011,10 @@
   "sprites/kit_casad_rosto": "kit_modulo_32",
   "sprites/kit_casad_porta": "kit_padieira",
   "sprites/kit_casad_lateral": "kit_modulo_32",
-  "sprites/kit_casad_soleira": "kit_soleira"
+  "sprites/kit_casad_soleira": "kit_soleira",
+  "ui/icone_machado": "icone_item32",
+  "ui/icone_picareta": "icone_item32",
+  "ui/icone_foice": "icone_item32"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -16,8 +16,11 @@ const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,
 const ENERGY_MAX: int = 100                 # energia base; o Vigor (melhorias) a aumenta ate energia_teto()
 const CAN_CAPACITY: int = 16                 # base; melhorias do regador aumentam (ver MELHORIAS)
 const AGUA_MAX: int = 48
-const TOOLS: Array[String] = ["enxada", "regador", "sementes", "mao"]
-const ENERGY_COST := {"enxada": 4, "regador": 2, "sementes": 1, "mao": 0}
+## H1: machado/picareta/foice entram DEPOIS da mao: o indice salvo de saves antigos continua apontando para a mesma ferramenta.
+const TOOLS: Array[String] = ["enxada", "regador", "sementes", "mao", "machado", "picareta", "foice"]
+## Ferramentas de recurso: o que cada uma pode colher (nenhuma ataca; so toco de arvore ja caida, afloramento solto, capim que rebrota).
+const FERRAMENTAS_RECURSO := {"machado": "toco", "picareta": "pedra_grande", "foice": "capim_alto"}
+const ENERGY_COST := {"enxada": 4, "regador": 2, "sementes": 1, "mao": 0, "machado": 4, "picareta": 5, "foice": 2}
 const SALAS_EXTRAS := ["mercearia", "teo", "oficina", "estufa", "celeiro"]    # MM12-1: ids de salas alem da casa (validacao de save; os dados vem de farm_layout.json -> salas)
 const DIRS := {"baixo": Vector2i(0, 1), "cima": Vector2i(0, -1), "esq": Vector2i(-1, 0), "dir": Vector2i(1, 0)}
 ## culturas: dias para amadurecer (estágios 0..dias), preço de venda, preço da semente

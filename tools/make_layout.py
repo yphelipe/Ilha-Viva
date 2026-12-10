@@ -705,6 +705,39 @@ for _i in range(30):
     _x, _y = _rs2.randrange(42, 79), _rs2.randrange(26, 32)
     if _livre(_x, _y):
         obj(f"costa_g{_i}", "capim_alto" if _i % 3 else ("flor" if _i % 2 else "flor2"), _x, _y, [])
+# --- H1: recursos que exigem FERRAMENTA (machado: toco/lenha caida; picareta: afloramento; foice: capim alto). Gerador proprio (RNG separado):
+# nao altera ids, posicoes nem RNG de nada que ja existia. Nenhum ser vivo e derrubado: so tocos de arvores ja caidas, rocha solta e capim que rebrota.
+_rt = random.Random(70311)
+def _aberto(x, y, bloqueia):
+    """Todas as celulas da pegada livres (grama, sem objeto), fora dos lotes e do corredor central."""
+    for b in bloqueia:
+        cx, cy = x + b[0], y + b[1]
+        if not _livre(cx, cy):
+            return False
+        if any(x0 - 1 <= cx <= x0 + 9 and 25 <= cy <= 34 for x0 in (d["x0"] for d in LOTES.values())) or 23 <= cx <= 28:
+            return False
+    return True
+def _ferr(prefixo, tipo, bloqueia, n, rec, ymin, ymax, xmin=3, xmax=38, dist=5):
+    ach = 0
+    for _t in range(4000):
+        if ach >= n:
+            break
+        x, y = _rt.randrange(xmin, xmax), _rt.randrange(ymin, ymax)
+        if not _aberto(x, y, bloqueia):
+            continue
+        if any(o["id"].startswith(("toco_s", "pedra_gr")) and abs(o["x"] - x) + abs(o["y"] - y) < dist for o in objects):
+            continue
+        obj(f"{prefixo}{ach}", tipo, x, y, bloqueia)
+        objects[-1]["recurso"] = dict(rec)
+        objects[-1]["cond"] = f"recurso:{prefixo}{ach}"
+        ach += 1
+    assert ach == n, (prefixo, ach)
+_ferr("pedra_gr", "pedra_grande", [[-1, 0], [0, 0], [1, 0], [0, -1]], 3, {"item": "pedra", "qtd": 4, "rebrota": 0, "ferramenta": "picareta"}, 22, 36, dist=6)
+_ferr("toco_s", "toco", [[0, 0]], 5, {"item": "madeira", "qtd": 3, "rebrota": 0, "ferramenta": "machado"}, 21, 36, dist=4)
+for _o in objects:
+    if _o["tipo"] == "capim_alto":
+        _o["recurso"] = {"item": "racao", "qtd": 1, "rebrota": 6, "ferramenta": "foice"}
+        _o["cond"] = f"recurso:{_o['id']}"
 # MM17-E: ligação da cabana à via pública e continuidade da calçada do Sul.
 # Correção localizada de legibilidade; não é o redesenho artístico do povoado.
 # Aplicar depois da decoração para preservar IDs, RNG e posições dos recursos.

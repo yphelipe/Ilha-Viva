@@ -120,7 +120,7 @@ func _dados_ferramenta(i: int) -> Dictionary:
 func _equipar(i: int) -> void:
 	sim.tool_idx = i
 	_ir("mochila")
-	status.text = {"enxada": "Enxada: ara a terra.", "regador": "Regador: rega os canteiros.", "sementes": "Sementes: planta no solo arado.", "mao": "Mão: colhe, coleta e interage."}.get(Defs.TOOLS[i], "")
+	status.text = {"enxada": "Enxada: ara a terra.", "regador": "Regador: rega os canteiros.", "sementes": "Sementes: planta no solo arado.", "mao": "Mão: colhe, coleta e interage.", "machado": "Machado: arranca tocos de árvores já caídas.", "picareta": "Picareta: quebra afloramentos soltos.", "foice": "Foice: ceifa capim alto, que rebrota."}.get(Defs.TOOLS[i], "")
 
 func _selecionar(id: String) -> void:
 	sel_item = id

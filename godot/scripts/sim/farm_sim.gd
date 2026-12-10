@@ -431,9 +431,27 @@ func ganha_xp(p: String, q: int) -> bool:
 func capacidade_agua() -> int:
 	return prog.capacidade_regador()
 
+## H1: machado (toco de arvore ja caida), picareta (afloramento solto) e foice (capim que rebrota). Ferramenta errada so informa; nada e destruido nem atacado.
+const ROTULO_RECURSO := {"toco": "Arrancar toco", "pedra_grande": "Quebrar afloramento", "capim_alto": "Ceifar capim"}
+const NOME_FERRAMENTA := {"machado": "o machado", "picareta": "a picareta", "foice": "a foice"}
+func _ctx_recurso_ferramenta(c: Vector2i) -> Dictionary:
+	var oid: String = lay.recurso_ferramenta_em(c)
+	if oid == "" or not recurso_disponivel(oid):
+		return {}
+	var rec: Dictionary = lay.recurso_de(oid)
+	var need: String = String(rec.ferramenta)
+	if tool_name() == need:
+		var nome: String = String(Defs.ITENS[String(rec.item)].nome).to_lower()
+		var ro: String = String(ROTULO_RECURSO.get(String(Defs.FERRAMENTAS_RECURSO.get(need, "")), "Colher"))
+		return {"tipo": "coletar_recurso", "rotulo": "%s (+%s)" % [ro, nome], "ok": true, "recurso": oid, "ferramenta": need}
+	if tool_name() == "mao" and lay.gatilho(c).is_empty():
+		return {"tipo": "dica_ferramenta", "rotulo": "Precisa d%s" % String(NOME_FERRAMENTA.get(need, "uma ferramenta")), "ok": false, "ferramenta": need}
+	return {}
+
 func custo_energia(tipo: String) -> int:
 	if tipo == "coletar_recurso":
-		return _energia_perfil(1)
+		var base_t: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tool_name() in Defs.FERRAMENTAS_RECURSO else 1
+		return _energia_perfil(maxi(1, base_t - nivel("coleta") / 3) if base_t > 1 else 1)
 	var base: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tipo in ["lavrar", "regar", "plantar"] else 0
 	if base <= 1:
 		return _energia_perfil(base)
@@ -711,6 +729,9 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	var cf: Dictionary = _ctx_recurso_ferramenta(c)
+	if not cf.is_empty():
+		return cf
 	var g: Dictionary = lay.gatilho(c)
 	if g.get("servico", "") == "agenda":
 		return {"tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true}
@@ -792,7 +813,7 @@ func contexto() -> Dictionary:
 			var oid: String = lay.objeto_em(c)
 			if oid != "":
 				var rec: Dictionary = lay.recurso_de(oid)
-				if not rec.is_empty():
+				if not rec.is_empty() and String(rec.get("ferramenta", "")) == "":
 					return {"tipo": "coletar_recurso", "rotulo": "Juntar %s" % String(Defs.ITENS[String(rec.item)].nome).to_lower(), "ok": true, "recurso": oid}
 			var fid: String = lay.flor_em(c)
 			if fid != "" and flor_disponivel(fid):
@@ -1693,6 +1714,7 @@ func _motivo(tipo: String) -> String:
 		"pescar": return "sem_vara" if not pesca_liberada() else ("lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else ("lagoa_vazia" if lagoa_pescavel() <= 0 else "sem_energia"))
 		"lavrar": return "solo_congelado"
 		"carinho_ave": return "ja_cuidada"
+		"dica_ferramenta": return "ferramenta_necessaria"
 		"composteira_info": return "composteira_ocupada"
 		"reservatorio_info": return "composteira_ocupada"
 		"oficina", "catalogo": return "loja_fechada"

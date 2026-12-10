@@ -93,7 +93,7 @@ func _caixa(r: Rect2, tom: Color = Color(1, 1, 1)) -> void:
 	sb.modulate_color = tom
 	barra.draw_style_box(sb, r)
 
-const NOMES_TOOL := {"enxada": "Enxada", "regador": "Regador", "sementes": "Sementes", "mao": "Mão"}
+const NOMES_TOOL := {"enxada": "Enxada", "regador": "Regador", "sementes": "Sementes", "mao": "Mão", "machado": "Machado", "picareta": "Picareta", "foice": "Foice"}
 
 ## Barra de ferramentas integrada: slots do mesmo estilo da Mochila (caixa 9 fatias, selecao dourada que sobe, numero da tecla, quantidade das sementes) + nome da ferramenta em maos.
 func _desenha_barra() -> void:

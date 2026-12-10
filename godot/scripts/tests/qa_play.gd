@@ -295,6 +295,7 @@ func rodar(m: Node) -> void:
 			await foto("anim_%s_%s" % [a, dirn])
 			await get_tree().create_timer(0.5).timeout
 	await h1_obras(sim)
+	await h1_ferramentas(sim)
 	var salvou: bool = sim.salvar("user://qa_save.json")
 	ok(salvou, "salvou")
 	var s2: RefCounted = FarmSim.new()
@@ -620,6 +621,46 @@ func h1_pressiona(tela: Node, nome: String) -> bool:
 
 func h1_usar_mao() -> Dictionary:
 	return await usar_ferramenta(3, 0.5)
+
+## H1: machado/picareta/foice em cena real: anda ate o recurso, equipa, age pela entrada real, confere animacao, ganho e remocao do mapa.
+func h1_ferramentas(sim: RefCounted) -> void:
+	print("--- H1 ferramentas de recurso")
+	sim.clima_forcado = "sol"; sim.clima = "sol"
+	sim.loc = "fazenda"
+	main.world.mostrar_local("fazenda")
+	meio_dia()
+	sim.energy = sim.energia_max()
+	var casos := [["machado", "chop", "madeira", "toco_s"], ["picareta", "mine", "pedra", "pedra_gr"], ["foice", "scythe", "racao", "capim"]]
+	for cs in casos:
+		var alvo: Dictionary = {}
+		for o in sim.lay.objects:
+			var id: String = String(o.id)
+			var casa: bool = id.begins_with(String(cs[3])) and o.has("recurso") and String(o.recurso.get("ferramenta", "")) == String(cs[0])
+			if cs[3] == "capim":
+				casa = String(o.tipo) == "capim_alto" and o.has("recurso") and not id.begins_with("costa_")
+			if casa and sim.recurso_disponivel(id) and not vizinha_livre(Vector2i(int(o.x), int(o.y))).is_empty():
+				alvo = o
+				break
+		ok(not alvo.is_empty(), "%s: ha alvo alcancavel andando" % String(cs[0]))
+		if alvo.is_empty():
+			continue
+		var pv: Array = vizinha_livre(Vector2i(int(alvo.x), int(alvo.y)))
+		ok(await caminhar(pv[0], "fazenda"), "%s: caminha ate o alvo" % String(cs[0]))
+		await virar(String(pv[1]))
+		var i_t: int = Defs.TOOLS.find(String(cs[0]))
+		main._selecionar_ferramenta(i_t)
+		var ctx: Dictionary = sim.contexto()
+		ok(String(ctx.get("tipo", "")) == "coletar_recurso" and String(ctx.get("ferramenta", "")) == String(cs[0]), "%s: o contexto oferece a acao (%s)" % [String(cs[0]), String(ctx.get("rotulo", ""))])
+		var q0: int = int(sim.inv.get(String(cs[2]), 0))
+		var e0: int = sim.energy
+		main._agir()
+		await get_tree().create_timer(0.2).timeout
+		ok(main.world.acao_ativa() and main.world._anim_acao == String(cs[1]), "%s: toca a animacao %s" % [String(cs[0]), String(cs[1])])
+		await foto("h1_ferr_%s_acao" % String(cs[0]))
+		await get_tree().create_timer(0.6).timeout
+		ok(int(sim.inv.get(String(cs[2]), 0)) > q0 and sim.energy < e0 and not sim.recurso_disponivel(String(alvo.id)), "%s: rende %s, gasta energia e o alvo some do mapa" % [String(cs[0]), String(cs[2])])
+		await foto("h1_ferr_%s_depois" % String(cs[0]))
+	main._selecionar_ferramenta(Defs.TOOLS.find("mao"))
 
 func h1_obras(sim: RefCounted) -> void:
 	print("--- H1 obras")

@@ -372,3 +372,15 @@ func recurso_de(id: String) -> Dictionary:
 				_recursos[String(o.id)] = o.recurso
 	return _recursos.get(id, {})
 var _recursos: Dictionary = {}
+
+## H1: recurso que exige ferramenta ocupando a celula (pegada ou origem, mesmo sem colisao como o capim): id do objeto ou "".
+func recurso_ferramenta_em(c: Vector2i) -> String:
+	if _rec_cel.is_empty():
+		for o in objects:
+			if o.has("recurso") and String(o.recurso.get("ferramenta", "")) != "":
+				_rec_cel[Vector2i(int(o.x), int(o.y))] = String(o.id)
+				for b in o.get("bloqueia", []):
+					_rec_cel[Vector2i(int(o.x) + int(b[0]), int(o.y) + int(b[1]))] = String(o.id)
+	var id: String = String(_rec_cel.get(c, ""))
+	return id if id != "" and ativo(id) else ""
+var _rec_cel: Dictionary = {}
