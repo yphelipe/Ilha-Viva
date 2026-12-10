@@ -1,0 +1,14 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+OK: oficina tem Bento como residente com rotina
+OK: Bento fixo na sala: nunca presente na fazenda
+OK: Bento percorre a oficina ao longo do dia (192 px)
+OK: sem teletransporte: maior passo 3.40 px/tick
+OK: estado 'andando' ativo durante o trajeto (54 ticks)
+OK: usa pelo menos 4 lugares de trabalho (6)
+OK: caminha para os dois lados (espelho do oeste real)
+OK: conversa com Bento pela bancada segue valida
+OK: caminhada de Bento oeste/norte/sul presente
+OK: leste gerado virado para a esquerda: descartado (direita = oeste espelhado)
+BENTO_TESTS checks=10 falhas=0
+BENTO_OK

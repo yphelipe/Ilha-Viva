@@ -1,0 +1,14 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+OK   world_view usa a arte medida (sprites/galinheiro_g8)
+OK   centro do gatilho (x=24.0 da arte) dentro da porta desenhada [13.0, 32.0]
+OK   celula do gatilho (porta) livre
+OK   celula diante da porta livre
+OK   linha da base: unica celula livre e a da porta, livres=[1]
+OK   pegada sem buracos: celulas >=50% opacas bloqueadas, falhas=[]
+OK   pegada sem parede fantasma: celulas <25% opacas livres, falhas=[]
+OK   sombra cobre 80% da largura da construcao
+OK   terreiro permite a celula diante da portinhola (21, 8)
+OK   terreiro com espaco (>=12 celulas): 31
+OK   escala relativa a casa_d: largura 0.85x altura 0.79x
+ARQUITETURA_OK

@@ -663,7 +663,7 @@ def _recursos(prefixo, tipo, cands, n, rec):
     assert ach == n, (prefixo, ach)
 _P_PEDRA = {"item": "pedra", "qtd": 1, "rebrota": 0}
 _P_GALHO = {"item": "madeira", "qtd": 2, "rebrota": 5}
-_recursos("pedra_s", "pedra", [(8, 23), (12, 24), (18, 22), (21, 24), (31, 23), (34, 24), (37, 22), (40, 24), (12, 27), (12, 30), (22, 28), (22, 31), (28, 27), (28, 30), (38, 28), (39, 31), (1, 28), (1, 31)], 14, _P_PEDRA)
+_recursos("pedra_s", "pedra", [(7, 22), (13, 25), (17, 23), (20, 26), (30, 22), (35, 25), (37, 23), (41, 26), (11, 27), (14, 31), (21, 28), (24, 30), (29, 28), (27, 31), (37, 28), (41, 29), (2, 28), (1, 31), (8, 23), (12, 24), (18, 22), (21, 24), (31, 23), (34, 24), (40, 24), (12, 30), (22, 31), (28, 30), (39, 31)], 14, _P_PEDRA)      # H2: antes uma grade regular (pares no mesmo x, 3 de y); agora espalhadas em manchas (as coordenadas antigas ficam so de reserva se a nova estiver ocupada)
 _recursos("galho_s", "galhada", [(6, 22), (10, 23), (16, 24), (20, 23), (30, 22), (33, 23), (38, 24), (41, 23), (2, 27), (38, 30), (40, 28), (12, 29)], 10, _P_GALHO)
 _recursos("galho_f", "galhada", [(1, 12), (24, 11), (24, 2), (38, 6), (10, 1), (2, 15)], 3, _P_GALHO)
 # --- vegetacao e cenario das Terras do Sul (gerador proprio: nao altera nada do que ja existia)
@@ -748,5 +748,15 @@ for _x, _y in _ACESSOS_MM17_E:
     rows[_y][_x] = "p"
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies, "lotes": lotes_out}
+# H2 naturalizacao: as 6 mangueiras/ravenalas/bananeiras do limite sul estavam TODAS em y=25 (fileira reta ao sul da praca). Alterna a profundidade, sem mudar ids/contagem.
+for _id, (_nx, _ny) in {"varv21": (42, 26), "varv22": (47, 24), "varv23": (50, 27), "varv24": (54, 25), "varv25": (58, 26), "varv26": (60, 23)}.items():
+    _o = next(o for o in objects if o["id"] == _id)
+    _ox, _oy = _o["x"], _o["y"]
+    _o["x"], _o["y"] = -99, -99                      # sai do caminho para o teste de celula livre
+    if _livre(_nx, _ny) and rows[_ny][_nx] == "g":
+        _o["x"], _o["y"] = _nx, _ny
+    else:
+        _o["x"], _o["y"] = _ox, _oy
+        print("AVISO naturalizacao: celula ocupada para", _id, (_nx, _ny))
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
 print("layout", W, H, len(objects), "objetos")

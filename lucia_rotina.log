@@ -1,0 +1,45 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+OK: Lucia declara sair fora do horario da loja
+OK: continua atendente da mercearia
+OK: porta exterior livre
+OK: util: destino (58, 19) livre
+OK: util: rota da porta ao destino existe
+OK: util: rota de volta existe
+OK: util: so sai depois de fechar a loja (1200)
+OK: fim: destino (54, 19) livre
+OK: fim: rota da porta ao destino existe
+OK: fim: rota de volta existe
+OK: fim: so sai depois de fechar a loja (1200)
+OK: dia util: ela aparece na rua
+OK: dia util: so aparece depois do fechamento (1200)
+OK: nunca esta na rua com a loja aberta (sem duplicata balcao/rua)
+OK: sem teletransporte: maior passo 3.40 px por tick (limite VEL*dt = 3.40)
+OK: ela anda de fato (caminho nao vazio)
+OK: percorre varias celulas (18)
+OK: volta e some antes de 22h (1290)
+OK: celula (50, 18) percorrida e livre
+OK: celula (51, 18) percorrida e livre
+OK: celula (52, 18) percorrida e livre
+OK: celula (52, 19) percorrida e livre
+OK: celula (53, 19) percorrida e livre
+OK: celula (54, 19) percorrida e livre
+OK: celula (55, 19) percorrida e livre
+OK: celula (55, 20) percorrida e livre
+OK: celula (56, 20) percorrida e livre
+OK: celula (57, 20) percorrida e livre
+OK: celula (58, 20) percorrida e livre
+OK: celula (58, 19) percorrida e livre
+OK: celula (54, 20) percorrida e livre
+OK: celula (53, 20) percorrida e livre
+OK: celula (52, 20) percorrida e livre
+OK: celula (51, 20) percorrida e livre
+OK: celula (50, 20) percorrida e livre
+OK: celula (50, 19) percorrida e livre
+OK: fim de semana passeia por mais tempo (223 > 151 ticks)
+OK: chuva: ela nao sai da loja
+OK: neve: ela nao sai da loja
+OK: loja aberta 10:00
+OK: loja fechada 20:30
+41 checks, 0 falhas
+LUCIA_ROTINA_OK

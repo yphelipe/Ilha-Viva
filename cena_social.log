@@ -1,0 +1,25 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+OK: cena declara os atores na posicao ATUAL (sem teleporte)
+OK: 'atual' resolve para as celulas reais: [58.0, 22.0] / [58.0, 19.0]
+OK: posicao fora do centro da celula volta EXATA ((931.0, 363.0))
+OK: cena valida pelo motor de cutscenes
+OK: a cena termina com 4 falas (4)
+OK: a jogadora fica onde estava (nao andou nem teleportou)
+OK: as duas falam
+OK: Teo tem retrato PixelLab
+OK: Lucia ainda NAO tem retrato (lacuna registrada, sem placeholder)
+OK: antes da chegada do Teo a cena social nao toca (a intro nao e atropelada)
+OK: com a chegada vista e a Lucia parada perto: toca
+OK: jogadora longe (12 celulas): nao toca
+OK: Lucia no meio do trajeto: nao toca
+OK: Lucia ausente (no balcao): nao toca
+OK: dentro de uma sala: nao toca
+OK: a cena rende +15 de amizade (0 -> 15)
+OK: marcar de novo nao rende de novo
+OK: depois de vista, nunca mais dispara
+OK: save carrega sem erro ()
+OK: save/load preserva a cena vista e a amizade
+OK: e continua sem disparar de novo
+21 checks, 0 falhas
+CENA_SOCIAL_OK

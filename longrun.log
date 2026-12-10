@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LONGRUN ativo: dia 337 ouro=41311 missoes=23 galinhas=8 agri=10 pesca=10 melhorias={ "regador": 3, "enxada": 3, "vara": 3, "casa": 3, "roca": 2, "vigor": 1, "lagoa": 3, "irrigacao": 2, "cozinha": 0, "machado": 0, "picareta": 0, "foice": 0 } min=36 sem_saida=0
+   ouro no inicio de cada estacao: [100, 879, 2937, 1393, 3916, 6449, 8892, 12368, 1509, 9773, 19787, 31976]
+   compras (id@dia): ["galinha@6", "mel_regador@7", "mel_enxada@10", "mel_vara@11", "ampliacao@12", "galinha@13", "ampliacao@15", "galinha@16", "galinha@17", "mel_regador@19", "mel_vara@21", "mel_casa@23", "mel_enxada@26", "mel_roca@28", "mel_casa@38", "mel_lagoa@42", "mel_irrigacao@46", "mel_roca@52", "mel_vigor@58", "mel_lagoa@69", "mel_vara@82", "mel_irrigacao@96", "mel_regador@125", "mel_enxada@147", "mel_casa@170", "mel_lagoa@213"]
+   missoes nao cumpridas pelo bot: ["vizinho", "cozinhar", "fabricar", "adubar", "amigo_teo", "chef", "molho", "pedido1", "pedido5", "bancada", "feira_concurso"]
+LONGRUN preguicoso: dia 337 ouro=10324 missoes=1 galinhas=8 agri=0 pesca=0 melhorias={ "regador": 1, "enxada": 1, "vara": 1, "casa": 1, "roca": 0, "vigor": 1, "lagoa": 0, "irrigacao": 0, "cozinha": 0, "machado": 0, "picareta": 0, "foice": 0 } min=96 sem_saida=0
+   ouro no inicio de cada estacao: [100, 600, 462, 674, 2036, 880, 2224, 3568, 4930, 6274, 7618, 8962]
+   compras (id@dia): ["mel_vara@22", "mel_regador@31", "mel_enxada@40", "ampliacao@53", "ampliacao@67", "mel_casa@79", "mel_vigor@129"]
+   missoes nao cumpridas pelo bot: ["lavrar", "plantar", "regar", "galinheiro", "colheita", "vender", "vizinho", "cozinhar", "fabricar", "adubar", "pescar", "bando", "regador", "maos", "amigo_teo", "chef", "pescador", "celeiro", "tomates", "molho", "descanso", "viveiro", "pedido1", "pedido5", "colchao", "bancada", "roca", "roca2", "feira1", "feira_concurso", "feira4", "lar", "ano_um"]
+LONGRUN diversificado: dia 337 ouro=50642 missoes=22 galinhas=8 agri=10 pesca=10 melhorias={ "regador": 3, "enxada": 3, "vara": 3, "casa": 3, "roca": 2, "vigor": 1, "lagoa": 3, "irrigacao": 2, "cozinha": 0, "machado": 0, "picareta": 0, "foice": 0 } min=106 sem_saida=0
+   ouro no inicio de cada estacao: [100, 1144, 1624, 3467, 4557, 1100, 4620, 18328, 8113, 15863, 27981, 41650]
+   compras (id@dia): ["mel_vara@12", "ampliacao@13", "galinha@14", "mel_regador@16", "mel_enxada@17", "ampliacao@19", "galinha@20", "mel_casa@20", "mel_regador@23", "mel_enxada@25", "mel_vara@27", "mel_roca@30", "mel_lagoa@34", "mel_casa@38", "mel_irrigacao@43", "mel_roca@50", "mel_vigor@55", "mel_lagoa@73", "mel_regador@83", "mel_vara@92", "mel_irrigacao@120", "mel_enxada@138", "mel_casa@162", "mel_lagoa@197"]
+   missoes nao cumpridas pelo bot: ["vizinho", "cozinhar", "fabricar", "adubar", "amigo_teo", "chef", "tomates", "molho", "pedido1", "pedido5", "bancada", "feira_concurso"]
+LONGRUN checks=94 falhas=0
+LONGRUN_OK

@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+   menor distancia de silhueta: 0.081 (mercearia x oficina)
+   quintal mercearia: ["mesa_feira", "poco", "banco", "caixote", "varal"]
+   quintal casa_teo: ["rack_peixe", "barco"]
+   quintal oficina: ["lenha"]
+   quintal ruina: ["cerca_quebrada"]
+MM12-ID checks=169 falhas=0
+MM12_ID_OK

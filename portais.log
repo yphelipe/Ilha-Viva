@@ -1,0 +1,8 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PORTAL casa envelope=(128, 96) interior=(256, 192) pendencias=["largura_soleira", "grade_desalinhada", "sala_excede_envelope"]
+PORTAL mercearia envelope=(128, 112) interior=(256, 192) pendencias=["largura_soleira", "grade_desalinhada", "sala_excede_envelope"]
+PORTAL teo envelope=(112, 112) interior=(176, 144) pendencias=["largura_soleira", "grade_desalinhada", "sala_excede_envelope"]
+PORTAL oficina envelope=(128, 112) interior=(240, 160) pendencias=["sala_excede_envelope"]
+PORTAIS checks=150 falhas=0
+PORTAIS_OK
