@@ -8,8 +8,8 @@ permissions:
   actions: read
 jobs:
   boot:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     env:
       GODOT_VERSION: 4.6.3-stable
       GODOT_SILENCE_ROOT_WARNING: '1'
@@ -36,29 +36,6 @@ jobs:
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" "$HOME/.android/debug.keystore" > "$HOME/.config/godot/editor_settings-4.6.tres"
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
-      - name: Recuperar APK anterior para diagnóstico
-        uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: Fazenda-APK-debug
-          run-id: 48569499438
-          github-token: ${{ github.token }}
-          path: old_apk
-      - name: Inspecionar e tentar abrir recursos antigos
-        run: |
-          if test -f old_apk/Fazenda.apk; then
-            python tools/check_apk_boot.py old_apk/Fazenda.apk --diagnostico --pack "$RUNNER_TEMP/old.zip" | tee boot_out/old-assets.json
-            mkdir -p "$RUNNER_TEMP/old-empty" "$RUNNER_TEMP/old-data"
-            cd "$RUNNER_TEMP/old-empty"
-            set +e
-            XDG_DATA_HOME="$RUNNER_TEMP/old-data" timeout 25 "$GODOT" --main-pack "$RUNNER_TEMP/old.zip" --headless --quit-after 120 > "$GITHUB_WORKSPACE/boot_out/old-boot.log" 2>&1
-            rc=$?
-            set -e
-            echo "OLD_BOOT_RC=$rc"
-            tail -n 50 "$GITHUB_WORKSPACE/boot_out/old-boot.log"
-          else
-            echo "APK anterior indisponivel; diagnostico nao executado"
-          fi
       - name: Exportar candidato ARM64
         env:
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
@@ -70,12 +47,22 @@ jobs:
           "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
-      - name: Permitir KVM no runner
+      # KVM indisponivel nao deve abortar antes do teste Android.
+      # O emulator-runner detecta acesso a KVM e usa -accel off quando necessario.
+      - name: Detectar aceleracao e registrar hash do APK exato
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
+          sha256sum dist/Fazenda.apk | tee boot_out/apk-sha256.txt
+          uname -a | tee boot_out/runner.txt
+          if test -c /dev/kvm; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+          fi
+          if test -r /dev/kvm && test -w /dev/kvm; then
+            echo KVM_DISPONIVEL
+          else
+            echo KVM_INDISPONIVEL_TESTE_SOFTWARE
+          fi | tee boot_out/kvm.txt
       - name: "Boot em Android API 35: APK ARM64 exato"
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -87,7 +74,12 @@ jobs:
           ram-size: 3072M
           emulator-options: -no-snapshot-load -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
-          script: bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+          disable-linux-hw-accel: auto
+          emulator-boot-timeout: 1200
+          script: |
+            adb shell getprop ro.product.cpu.abilist | tee boot_out/emulator-abis.txt
+            grep -q arm64-v8a boot_out/emulator-abis.txt
+            bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android-boot-evidencias, path: boot_out/ }
