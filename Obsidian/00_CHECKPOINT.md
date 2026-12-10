@@ -5,6 +5,15 @@ Interiores de residências, lojas, oficinas e construções fechadas em áreas s
 
 **Última atualização:** 09/12/2026 (MM06: método PixelLab corrigido, interface em grade, Roça do leste; antes MM05/MM04: integração Jarbas `5eccaff`, missões/história inicial, melhorias, fabricação, duelo de pesca, partida longa; antes MM03) · branch `claude/novo-rpg-base-limpa` (órfã) · estado: **fatia vertical em construção, NÃO aprovada** (nenhuma aprovação de Jarbas ou do Yan é alegada).
 
+## MM17-H1 consolidação (10/12/2026) — serviço físico de ferramentas, machado/picareta/foice, praça orgânica (CANDIDATO, não aprovado)
+- Sincronizado com 024322e (Jarbas preservado). Commits `6b07b6d` (CI verde: testes + APK) e `e5a7ae4` (CI em execução na escrita).
+- **Serviço físico de melhoria** (enxada/regador): pedido na oficina do Bento com prazo 1–3 dias, ferramenta emprestada em nível base enquanto em serviço (sem softlock), retirada, aviso, persistência no save. `servico_ferramenta_tests` 43 checks (mutação detectada).
+- **Machado/picareta/foice**: recursos do layout exigem a ferramenta certa (5 tocos, 3 pedras, 44 capins com rebrota de 6 dias); mão sem ferramenta recebe dica; animações `chop/mine/scythe` PixelLab ×4 direções; 3 ícones. `ferramentas_recurso_tests` 80 checks; QA em cena real `QA_FIM falhas=0` com seção `h1_ferramentas` e fotos em `/tmp/qa_h1` (barra de 7 slots conferida visualmente).
+- Praça com superfície de paralelepípedo irregular (elipse gasta), `qa_captura.gd` para capturas dirigidas.
+- **Plano de expansão por regiões**: `Obsidian/MM17_PLANO_EXPANSAO_REGIOES.md` (plano, nada construído).
+- **Limites**: arte/animações candidatas sem revisão humana em movimento; ícones novos (15–26×28) convivem com antigos de 12–14 px; animações só no corpo `fazendeira_b`; teto objetos_ui H1 esgotado (15/15); reforma da casa e fachadas seguem bloqueadas pela trava de interiores/arte; sem teste em S23.
+- Saldo PixelLab ≈ 985,8 (reserva 300 intacta); H1 personagens ≈ 12,6/40.
+
 ## MM17-H1-C5 (10/12/2026) — cutscene dirigida por dados: núcleo (CANDIDATO)
 - `cena_dirigida.gd` + `data/cenas/chegada_teo.json` + `cenas_vistas` no save (opcional); `cena_dirigida_tests` na CI; suíte 52/52 verde. Integrada ao mundo (CenaView: atores andam, câmera, caixa de fala, Pular, gatilho após a carta da carreira nova; QA em cena 0 falhas com capturas em `evidencias/mm17/cena_dirigida/`). Pendente: retrato do Teo na caixa, mais cenas, teste no S23, aprovação de Yan.
 
