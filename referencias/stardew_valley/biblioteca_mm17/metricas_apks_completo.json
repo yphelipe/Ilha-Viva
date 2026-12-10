@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "versao": "1.6.15.3",
+  "version_code": 245,
+  "apks": {
+    "bytes": 419940074,
+    "sha256": "36339b68b29f150bb1381ebddc2de3aecd0c60691265ef87af5521307673ef4a",
+    "splits": [
+      {
+        "nome": "base.apk",
+        "bytes": 4858693,
+        "sha256": "763c2dc5681ec8f079d0b8be590b77d12c76027769ccef957f3ae4357c120837"
+      },
+      {
+        "nome": "split_config.arm64_v8a.apk",
+        "bytes": 53857797,
+        "sha256": "efa488b4ba5d5bead3924276a565eb9921a484612eeb3"
+      },
+      {
+        "nome": "split_content.apk",
+        "bytes": 361158047,
+        "sha256": "a90797b428249e040ecfc724168ba1310858855990136b5f813da6d456872d25"
+      }
+    ],
+    "hashes_manifesto_ok": true,
+    "crc_internos_ok": true
+  },
+  "xnb": {
+    "total": 3550,
+    "categorias": {
+      "Characters": 872,
+      "Data": 851,
+      "Strings": 732,
+      "Maps": 563,
+      "LooseSprites": 156,
+      "Portraits": 101,
+      "Minigames": 53,
+      "Fonts": 50,
+      "Buildings": 47,
+      "Animals": 43,
+      "TileSheets": 41,
+      "TerrainFeatures": 38,
+      "Effects": 2,
+      "VolcanoLayouts": 1
+    }
+  },
+  "catalogos_neutros_decodificados": {
+    "eventos": {
+      "arquivos": 45,
+      "entradas": 258,
+      "erros": 0,
+      "condicoes_segmentadas": 656,
+      "segmentos_comandos_heuristica": 15530
+    },
+    "agendas": {
+      "arquivos": 33,
+      "entradas": 421,
+      "erros": 0,
+      "etapas_com_horario": 1592,
+      "max_etapas_por_entrada": 15,
+      "referencias_goto": 71,
+      "diretivas_not": 15,
+      "diretivas_mail": 12,
+      "prazos_chegada": 12
+    },
+    "dialogos": {
+      "arquivos": 52,
+      "entradas": 3301,
+      "erros": 0
+    }
+  },
+  "mapas": {
+    "arquivos_neutros_em_Maps": 375,
+    "leitor_xTile_TideReader": 259,
+    "leitor_Texture2DReader": 116
+  },
+  "audio": {
+    "music_xwb_bytes": 258574094,
+    "wavebank_xwb_bytes": 10552376,
+    "wavebank_14_xwb_bytes": 449182
+  },
+  "metodo": "ZIP interno e SHA256; XNB Android LZ4; cabeçalhos e leitores; dicionários string-string lidos integralmente, sem armazenar chaves e valores comerciais. Agendas e eventos: contagem heurística dos segmentos e tokens, não execução semântica. Localizações neutras filtradas pelo sufixo de idioma; números não representam conteúdo jogável único."
+}
