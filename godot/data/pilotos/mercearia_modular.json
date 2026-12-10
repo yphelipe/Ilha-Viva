@@ -1,0 +1,860 @@
+{
+ "schema": 1,
+ "estado": "piloto_candidato_nao_aprovado",
+ "sala": {
+  "nome": "Mercearia",
+  "w": 23,
+  "h": 21,
+  "rows": [
+   "#######################",
+   "#######################",
+   "##fffffffff############",
+   "##fffffffff############",
+   "##fffffffff############",
+   "########ff#############",
+   "########ff#############",
+   "#fffffffffffff#########",
+   "#fffffffffffff#########",
+   "#fffffffffffff#########",
+   "#fffffffffffff#########",
+   "#fffffffffffff#fffffff#",
+   "#fffffffffffff#fffffff#",
+   "#fffffffffffff#fffffff#",
+   "#fffffffffffffffffffff#",
+   "#fffffffffffffffffffff#",
+   "#fffffffffffff#fffffff#",
+   "#fffffffffffff#########",
+   "#fffffffffffff#########",
+   "#fffffffffffff#########",
+   "######ff###############"
+  ],
+  "arte": "",
+  "modular": {
+   "grade": [
+    " ###########           ",
+    " ###########           ",
+    " #bbbbbbbbb#           ",
+    " #bbbbbbbbb#           ",
+    " #bbbbbbbbb#           ",
+    "########++#####        ",
+    "########++#####        ",
+    "#aaaaaaaaaaaaa#        ",
+    "#aaaaaaaaaaaaa#        ",
+    "#aaaaaaaaaaaaa#########",
+    "#aaaaaaaaaaaaa#########",
+    "#aaaaaaaaaaaaa#ccccccc#",
+    "#aaaaaaaaaaaaa#ccccccc#",
+    "#aaaaaaaaaaaaa#ccccccc#",
+    "#aaaaaaaaaaaaa+ccccccc#",
+    "#aaaaaaaaaaaaa+ccccccc#",
+    "#aaaaaaaaaaaaa#ccccccc#",
+    "#aaaaaaaaaaaaa#########",
+    "#aaaaaaaaaaaaa#        ",
+    "#aaaaaaaaaaaaa#        ",
+    "######EE#######        "
+   ],
+   "pisos": {
+    "a": "sprites/kit_loja_pisoA",
+    "b": "sprites/kit_loja_pisoB",
+    "c": "sprites/kit_loja_pisoA"
+   },
+   "paredes": {
+    "a": "sprites/kit_loja_rosto",
+    "b": "sprites/kit_loja_rosto",
+    "c": "sprites/kit_loja_rosto"
+   },
+   "portas": {
+    "a": "sprites/kit_loja_porta",
+    "b": "sprites/kit_loja_porta",
+    "c": "sprites/kit_loja_porta"
+   },
+   "soleira": "sprites/kit_loja_soleira"
+  },
+  "moveis": [
+   {
+    "id": "balcao",
+    "sprite": "sprites/mov_loja_balcao",
+    "x": 3,
+    "y": 9,
+    "w": 8,
+    "h": 1
+   },
+   {
+    "id": "estante_a",
+    "sprite": "sprites/mov_loja_estantes",
+    "x": 2,
+    "y": 2,
+    "w": 4,
+    "h": 1,
+    "dx": 1
+   },
+   {
+    "id": "estante_b",
+    "sprite": "sprites/mov_loja_estantes",
+    "x": 6,
+    "y": 2,
+    "w": 4,
+    "h": 1,
+    "dx": 1
+   },
+   {
+    "id": "caixas_a",
+    "sprite": "sprites/mov_loja_caixas",
+    "x": 2,
+    "y": 4,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "id": "caixas_b",
+    "sprite": "sprites/mov_loja_caixas",
+    "x": 3,
+    "y": 4,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "id": "sacos",
+    "sprite": "sprites/mov_loja_sacos",
+    "x": 10,
+    "y": 4,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "id": "gondola_a",
+    "sprite": "sprites/mov_loja_gondola",
+    "x": 3,
+    "y": 12,
+    "w": 2,
+    "h": 2
+   },
+   {
+    "id": "gondola_b",
+    "sprite": "sprites/mov_loja_gondola",
+    "x": 7,
+    "y": 12,
+    "w": 2,
+    "h": 2
+   },
+   {
+    "id": "gondola_c",
+    "sprite": "sprites/mov_loja_gondola",
+    "x": 3,
+    "y": 16,
+    "w": 2,
+    "h": 2
+   },
+   {
+    "id": "gondola_d",
+    "sprite": "sprites/mov_loja_gondola",
+    "x": 7,
+    "y": 16,
+    "w": 2,
+    "h": 2
+   },
+   {
+    "id": "vitrine",
+    "sprite": "sprites/mov_loja_vitrine",
+    "x": 11,
+    "y": 10,
+    "w": 3,
+    "h": 2
+   },
+   {
+    "id": "estante_e",
+    "sprite": "sprites/mov_loja_estantes",
+    "x": 15,
+    "y": 11,
+    "w": 4,
+    "h": 1,
+    "dx": 1
+   },
+   {
+    "id": "escritorio",
+    "sprite": "sprites/mov_loja_escritorio",
+    "x": 18,
+    "y": 13,
+    "w": 3,
+    "h": 2
+   },
+   {
+    "id": "caixas_c",
+    "sprite": "sprites/mov_loja_caixas",
+    "x": 21,
+    "y": 11,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "id": "tapete_a",
+    "sprite": "sprites/mov_loja_tapete",
+    "x": 6,
+    "y": 18,
+    "w": 2,
+    "h": 2,
+    "chao": true
+   },
+   {
+    "id": "tapete_b",
+    "sprite": "sprites/mov_loja_tapete",
+    "x": 5,
+    "y": 10,
+    "w": 2,
+    "h": 2,
+    "chao": true
+   }
+  ],
+  "objetos": [
+   {
+    "id": "balcao",
+    "tipo": "balcao",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      10,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "estante_a",
+    "tipo": "estante",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "estante_b",
+    "tipo": "estante",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "caixas_a",
+    "tipo": "caixa_loja",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "caixas_b",
+    "tipo": "caixa_loja",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "sacos",
+    "tipo": "saco",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      10,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "gondola_a",
+    "tipo": "prateleira",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      4,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "gondola_b",
+    "tipo": "prateleira",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "gondola_c",
+    "tipo": "prateleira",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "gondola_d",
+    "tipo": "prateleira",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      7,
+      16
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "vitrine",
+    "tipo": "vitrine",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      13,
+      11
+     ]
+    ]
+   },
+   {
+    "id": "estante_e",
+    "tipo": "estante",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      15,
+      11
+     ],
+     [
+      16,
+      11
+     ],
+     [
+      17,
+      11
+     ],
+     [
+      18,
+      11
+     ]
+    ]
+   },
+   {
+    "id": "escritorio",
+    "tipo": "escritorio",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      18,
+      13
+     ],
+     [
+      19,
+      13
+     ],
+     [
+      20,
+      13
+     ],
+     [
+      18,
+      14
+     ],
+     [
+      19,
+      14
+     ],
+     [
+      20,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "caixas_c",
+    "tipo": "caixa_loja",
+    "x": 0,
+    "y": 0,
+    "bloqueia": [
+     [
+      21,
+      11
+     ]
+    ]
+   }
+  ],
+  "saida": [
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    20
+   ]
+  ],
+  "spawn": [
+   7,
+   19
+  ],
+  "balcao": [
+   [
+    3,
+    9
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    10,
+    9
+   ]
+  ],
+  "conversar": [
+   [
+    4,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    9
+   ]
+  ],
+  "atendente": {
+   "id": "lucia",
+   "cell": [
+    5,
+    7
+   ]
+  },
+  "leituras": [
+   {
+    "cells": [
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ]
+    ],
+    "texto": "Gondolas da estacao: sementes, conservas e racao arrumadas por tipo."
+   },
+   {
+    "cells": [
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      13,
+      11
+     ]
+    ],
+    "texto": "Vitrine: o que a Lucia guarda para clientes que pedem com calma."
+   },
+   {
+    "cells": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      10,
+      4
+     ]
+    ],
+    "texto": "Estoque: o que a Lucia nao expoe fica aqui, etiquetado."
+   },
+   {
+    "cells": [
+     [
+      15,
+      11
+     ],
+     [
+      16,
+      11
+     ],
+     [
+      17,
+      11
+     ],
+     [
+      18,
+      11
+     ],
+     [
+      18,
+      13
+     ],
+     [
+      19,
+      13
+     ],
+     [
+      20,
+      13
+     ],
+     [
+      18,
+      14
+     ],
+     [
+      19,
+      14
+     ],
+     [
+      20,
+      14
+     ]
+    ],
+    "texto": "Escritorio da loja: livro-caixa e lista de encomendas."
+   }
+  ],
+  "fora": [
+   50,
+   18
+  ],
+  "abre": 480,
+  "fecha": 1200
+ },
+ "estrutura": {
+  "comodos": [
+   {
+    "id": "loja",
+    "uso": "venda e atendimento publico",
+    "seed": [
+     1,
+     7
+    ]
+   },
+   {
+    "id": "estoque",
+    "uso": "estoque e recebimento",
+    "seed": [
+     2,
+     2
+    ]
+   },
+   {
+    "id": "escritorio",
+    "uso": "livro-caixa e encomendas",
+    "seed": [
+     15,
+     11
+    ]
+   }
+  ],
+  "portas_internas": [
+   {
+    "id": "loja_estoque",
+    "liga": [
+     "loja",
+     "estoque"
+    ],
+    "cells": [
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      9,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "loja_escritorio",
+    "liga": [
+     "loja",
+     "escritorio"
+    ],
+    "cells": [
+     [
+      14,
+      14
+     ],
+     [
+      14,
+      15
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -3,6 +3,7 @@ extends Node2D
 ## Só LÊ a simulação (FarmSim); a entrada e o relógio ficam em main.gd.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
+const SalaModular = preload("res://scripts/world/sala_modular.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
@@ -982,8 +983,15 @@ func _no_sala(loc: String) -> Node2D:
 	fundo.position = Vector2(-1200, -1200)
 	fundo.size = Vector2(2600, 2600)
 	no.add_child(fundo)
-	var arte: String = "sprites/interior_casa_d" if loc == "casa" else String(sim.lay.sala_dados(loc).get("arte", ""))
+	var sdm: Dictionary = sim.lay.sala_dados(loc)
+	var arte: String = "sprites/interior_casa_d" if (loc == "casa" and not sdm.has("modular")) else String(sdm.get("arte", ""))
 	var tx: Texture2D = Art.tex(arte) if arte != "" else null
+	if sdm.has("modular"):
+		# MM17-INT: casca montada de componentes independentes (kits PixelLab); moveis sao sprites proprios ordenados por Y com o jogador
+		var casca: Image = SalaModular.compor(sdm, Art.tex)
+		if casca != null:
+			tx = ImageTexture.create_from_image(casca)
+		_cria_moveis(loc, sdm)
 	if tx != null:
 		var sp: Sprite2D = Sprite2D.new()
 		sp.texture = tx
@@ -993,6 +1001,30 @@ func _no_sala(loc: String) -> Node2D:
 	no.visible = false
 	_salas_nodes[loc] = no
 	return no
+
+var _moveis_nodes: Dictionary = {}     # loc -> Array[Node2D] (moveis independentes da sala, no plano ordenado por Y)
+func _cria_moveis(loc: String, sd: Dictionary) -> void:
+	if _moveis_nodes.has(loc):
+		return
+	var lista: Array = []
+	for m in sd.get("moveis", []):
+		var tx: Texture2D = Art.tex(String(m.sprite))
+		if tx == null:
+			continue
+		var sp: Sprite2D = Sprite2D.new()
+		sp.texture = tx
+		sp.centered = false
+		var base_y: float = float((int(m.y) + int(m.h)) * T) + float(m.get("dy", 0))
+		var cx: float = float(int(m.x) * T) + float(int(m.w) * T) * 0.5
+		var no: Node2D = Node2D.new()
+		no.position = Vector2(0, base_y)
+		no.y_sort_enabled = false
+		sp.position = Vector2(cx - tx.get_width() * 0.5 + float(m.get("dx", 0)), -tx.get_height()).round()
+		no.add_child(sp)
+		no.visible = false
+		mundo.add_child(no)
+		lista.append(no)
+	_moveis_nodes[loc] = lista
 
 func mostrar_local(loc: String) -> void:
 	var sala: bool = loc != "fazenda"
@@ -1020,6 +1052,11 @@ func mostrar_local(loc: String) -> void:
 		cultivos_nodes[c].visible = exterior
 	for k in _salas_nodes.keys():
 		_salas_nodes[k].visible = false
+	if sala and not continuo:
+		_no_sala(loc)     # garante a casca e os moveis modulares antes de decidir a visibilidade
+	for k in _moveis_nodes.keys():
+		for no_m in _moveis_nodes[k]:
+			no_m.visible = (k == loc)
 	if continuo:
 		InteriorContinuo.exibir(_continuo_visivel, true)
 	elif sala:
@@ -1036,10 +1073,10 @@ func mostrar_local(loc: String) -> void:
 			var sd: Dictionary = sim.lay.sala_dados(loc)
 			var sw: float = float(int(sd.w) * T)
 			var sh: float = float(int(sd.h) * T)
-			camera.limit_left = int(-(vp.x - sw) * 0.5)
-			camera.limit_top = int(-(vp.y - sh) * 0.5)
-			camera.limit_right = int(sw + (vp.x - sw) * 0.5)
-			camera.limit_bottom = int(sh + (vp.y - sh) * 0.5)
+			camera.limit_left = int(minf(0.0, -(vp.x - sw) * 0.5))
+			camera.limit_top = int(minf(0.0, -(vp.y - sh) * 0.5))
+			camera.limit_right = int(maxf(sw, sw + (vp.x - sw) * 0.5))
+			camera.limit_bottom = int(maxf(sh, sh + (vp.y - sh) * 0.5))
 		else:
 			camera.limit_left = 0
 			camera.limit_top = 0

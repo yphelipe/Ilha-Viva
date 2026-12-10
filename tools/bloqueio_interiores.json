@@ -1,0 +1,8 @@
+{
+ "ativo": true,
+ "desde": "2026-12-09",
+ "decisao": "Yan: parar novas geracoes de interiores (kits de material e folhas de moveis). A identidade grafica dos candidatos MM17-INT nao foi autorizada e e inferior a linguagem anterior (interior_casa_d, interior_mercearia_f1, interior_oficina_f1).",
+ "prefixos_bloqueados": ["kit_", "moveis_", "interior_"],
+ "liberar_quando": "Yan aprovar por escrito a direcao grafica (paleta, contorno, textura, iluminacao, perspectiva, acabamento) com comparativo no jogo, mesma escala, contra a linguagem anterior e Stardew Valley.",
+ "nota": "Arquivo de trava, nao altere sem decisao do Yan. Lido por tools/gen_sprite.py e conferido por tools/check_interiores_modulares.py."
+}

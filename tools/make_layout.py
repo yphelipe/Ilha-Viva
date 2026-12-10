@@ -362,7 +362,9 @@ _rows2 = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 7 + ["#" * 7 + "fff" + "#" * 
 # Medicao sobre a arte (grade 16 px): prateleiras = parede (linhas 0-3); BALCAO = linhas 6-7, colunas 2-13 (o barril da coluna 8 fica no meio do balcao);
 # CORREDOR DE TRABALHO = linhas 4-5 (atras do balcao), com acesso lateral livre pelas colunas 1 e 14; saco (7,4), pilha (14,4), sacos (1,9-10), barris (13-14, 8-10).
 # O cliente fica na linha 8, de frente para o balcao (alvo = linha 7).
-_rows2 = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 7 + ["#" * 7 + "fff" + "#" * 6]
+# MM17-INT (gate de compartimentacao, arte anterior preservada): o balcao passa a ser DIVISORIA FISICA (linhas 6-7, colunas 2-14 = '#'; a coluna 14 e a ponta do balcao);
+# unica passagem = portinhola do balcao nas celulas (1,6)-(1,7). Comodos: LOJA (linhas 8-10, clientes) e SERVICO (linhas 4-5: lojista, sacos, pilha de estoque).
+_rows2 = ["#" * 16] * 4 + ["#" + "f" * 14 + "#"] * 2 + ["#f" + "#" * 14] * 2 + ["#" + "f" * 14 + "#"] * 3 + ["#" * 7 + "fff" + "#" * 6]
 salas = {"mercearia": {"nome": "Mercearia", "w": 16, "h": 12, "rows": _rows2, "arte": "sprites/interior_mercearia_f1",
          "objetos": [{"id": "balcao", "tipo": "balcao", "x": 0, "y": 0, "bloqueia": _bl(2, 6, 13, 7)},
                      {"id": "saco_baixo", "tipo": "saco", "x": 0, "y": 0, "bloqueia": _bl(7, 4, 7, 4)},

@@ -12,6 +12,12 @@ import pl_fluxo
 if len(sys.argv) < 7:
     sys.exit(__doc__)
 rid, w, h, fam, cat, desc = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6]
+# MM17-INT: trava de decisao do Yan (parar novas geracoes de interiores ate corrigir a identidade grafica). Vale tambem no dry-run.
+import json as _json
+from pathlib import Path as _P
+_b = _json.loads((_P(__file__).resolve().parent / "bloqueio_interiores.json").read_text())
+if _b.get("ativo") and any(rid.startswith(p) for p in _b["prefixos_bloqueados"]):
+    sys.exit("BLOQUEADO (tools/bloqueio_interiores.json): " + _b["decisao"] + " Liberar quando: " + _b["liberar_quando"])
 seed = int(sys.argv[7]) if len(sys.argv) > 7 else None
 res = pl_fluxo.sprite(rid, w, h, fam, cat, desc, seed, lot=os.environ.get("LOT", "B"), style_ref=os.environ.get("STYLE_REF"), init_ref=os.environ.get("INIT_REF"),
                       paleta=[p for p in os.environ.get("PALETA", "").split(",") if p] or None, obliquo=os.environ.get("OBLIQUE", "1") == "1",
