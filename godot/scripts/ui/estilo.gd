@@ -115,6 +115,12 @@ static func desenha_slot(ci: CanvasItem, fonte: Font, r: Rect2, p: Dictionary) -
 		var pos: Vector2 = Vector2(r.position.x, r.position.y + r.size.y - 3.0)
 		ci.draw_string_outline(fonte, pos, t, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 3.0, 8, 2, Color(0.18, 0.1, 0.06))
 		ci.draw_string(fonte, pos, t, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 3.0, 8, Color(1, 1, 1))
+	var nv: int = int(p.get("nivel", 0))                       # H1: ferramenta melhorada mostra "+N" (a arte do icone e a mesma em todos os niveis)
+	if nv > 0 and fonte != null:
+		var tn: String = "+%d" % nv
+		var pn: Vector2 = Vector2(r.position.x, r.position.y + 9.0)
+		ci.draw_string_outline(fonte, pn, tn, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 3.0, 8, 2, Color(0.18, 0.1, 0.06))
+		ci.draw_string(fonte, pn, tn, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 3.0, 8, Color(0.55, 0.95, 0.5))
 	var tecla: String = String(p.get("tecla", ""))
 	if tecla != "" and fonte != null:
 		var pt: Vector2 = Vector2(r.position.x + 3.0, r.position.y + 9.0)

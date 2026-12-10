@@ -569,6 +569,14 @@ func _itens_e_slots() -> void:
 	root.add_child(mi)
 	mi.abrir(info, fonte, {"vol_musica": 0.8, "vol_ambiente": 0.8, "vol_efeitos": 0.8})
 	await process_frame
+	# H1: ferramenta melhorada mostra "+N" no slot (o icone e o mesmo em todos os niveis); a base e o servico no Bento (nivel emprestado) nao mostram
+	check(not mi._dados_ferramenta(Defs.TOOLS.find("machado")).has("nivel") or int(mi._dados_ferramenta(Defs.TOOLS.find("machado")).nivel) == 0, "machado base: sem etiqueta de nivel")
+	info.prog.melhorias["machado"] = 2
+	check(int(mi._dados_ferramenta(Defs.TOOLS.find("machado")).get("nivel", 0)) == 2, "machado nivel 2: etiqueta +2")
+	info.prog.servicos["machado"] = {"dias": 2}
+	check(int(mi._dados_ferramenta(Defs.TOOLS.find("machado")).get("nivel", 0)) == 0, "machado no servico do Bento (emprestado): sem etiqueta")
+	info.prog.servicos.erase("machado")
+	info.prog.melhorias.erase("machado")
 	for id in Defs.ITENS:
 		var b: Node = _achar(mi, "slot_" + String(id))
 		check(b != null, "item acessivel: " + String(id))

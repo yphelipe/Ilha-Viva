@@ -121,6 +121,8 @@ func _mochila() -> void:
 
 func _dados_ferramenta(i: int) -> Dictionary:
 	var d: Dictionary = {"sel": i == sim.tool_idx, "icone": Art.tex("ui/icone_" + Defs.TOOLS[i]), "tecla": str(i + 1)}
+	if Defs.MELHORIAS.has(Defs.TOOLS[i]):
+		d["nivel"] = sim.prog.nivel_efetivo(Defs.TOOLS[i])
 	if Defs.TOOLS[i] == "sementes":
 		d["qtd"] = int(sim.inv.get("semente_" + sim.semente_sel, 0))
 	return d
