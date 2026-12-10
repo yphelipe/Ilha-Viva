@@ -64,11 +64,19 @@ func rota(alvo: Vector2i) -> Array:
 
 ## Caminha de verdade pelo MESMO canal do joystick (touch.vetor): o jogo (main._process) move, anima e atualiza camera. Devolve true se chegou.
 var passos_reais: int = 0
+var espera_morador: int = 0
+func _morador_em(c: Vector2i) -> bool:
+	var v = main.sim.vizinhos
+	for id in v.estado.keys():
+		if v.presente(id) and v.celula(id) == c:
+			return true
+	return false
 var distancia_andada: float = 0.0
 func caminhar(c: Vector2i, local_final: String = "") -> bool:
 	var s: RefCounted = main.sim
 	var origem: String = s.loc
 	var trajeto: Array = rota(c)
+	espera_morador = 0
 	if trajeto.is_empty() and s.celula() != c:
 		main.touch.vetor = Vector2.ZERO
 		return false
@@ -92,10 +100,16 @@ func caminhar(c: Vector2i, local_final: String = "") -> bool:
 			if not s._pe_livre(s.pos):
 				falhas += 1
 				print("FAIL pe dentro de colisor em ", s.pos)
-			parado = parado + 1 if s.pos.distance_to(antes) < 0.01 else 0
+			var imovel: bool = s.pos.distance_to(antes) < 0.01
+			# Morador andando pode ocupar a celula-alvo por instantes (corredor de 1 celula): espera ele passar, com teto (bloqueio permanente continua falhando).
+			if imovel and _morador_em(etapa) and espera_morador < 900:
+				espera_morador += 1
+				parado = 0
+				continue
+			parado = parado + 1 if imovel else 0
 			if parado > 20:
 				main.touch.vetor = Vector2.ZERO
-				print("FAIL travado a caminho de ", etapa, " em ", s.pos)
+				print("FAIL travado a caminho de ", etapa, " em ", s.pos, " (morador na celula: ", _morador_em(etapa), ", espera ", espera_morador, ")")
 				return false
 	main.touch.vetor = Vector2.ZERO
 	await quadros(2)
