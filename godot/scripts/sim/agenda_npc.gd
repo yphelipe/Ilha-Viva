@@ -15,9 +15,9 @@ static func lista_inteiros(v: Variant, minimo: int, maximo: int) -> bool:
 		return false
 	var vistos: Array = []
 	for n in v:
-		if not inteiro(n, minimo, maximo) or n in vistos:
+		if not inteiro(n, minimo, maximo) or int(n) in vistos:
 			return false
-		vistos.append(n)
+		vistos.append(int(n))
 	return true
 
 static func validar(d: Variant, moradores: Array) -> bool:
@@ -48,7 +48,7 @@ static func validar(d: Variant, moradores: Array) -> bool:
 			if not r.climas is Array or r.climas.is_empty():
 				return false
 			for clima in r.climas:
-				if not clima in ["sol", "chuva", "neve", "nublado", "vento", "tempestade"]:
+				if not clima in Defs.CLIMAS:
 					return false
 		var rota: Variant = r.get("rota")
 		if not rota is Array or rota.size() < 2:
@@ -73,8 +73,28 @@ static func carregar(moradores: Array) -> Dictionary:
 		return {}
 	var out := {}
 	for r in d.variantes:
-		out[r.id] = r
+		# JSON do Godot representa números como float. Normalizar uma vez
+		# evita divergência no Array.has e nas coordenadas do catálogo.
+		var regra: Dictionary = r.duplicate(true)
+		regra.prioridade = int(regra.prioridade)
+		for k in ["estacoes", "dias_estacao", "dias_semana"]:
+			if regra.has(k):
+				var ns: Array[int] = []
+				for v in regra[k]:
+					ns.append(int(v))
+				regra[k] = ns
+		for etapa in regra.rota:
+			etapa.de = int(etapa.de)
+			if etapa.cell != null:
+				etapa.cell = [int(etapa.cell[0]), int(etapa.cell[1])]
+		out[String(regra.id)] = regra
 	return out
+
+static func _contem_numero(lista: Array, n: int) -> bool:
+	for v in lista:
+		if inteiro(v, n, n):
+			return true
+	return false
 
 static func selecionar(regras: Dictionary, morador: String, dia: int, clima: String) -> String:
 	if dia < 1:
@@ -88,11 +108,11 @@ static func selecionar(regras: Dictionary, morador: String, dia: int, clima: Str
 		var r: Dictionary = regras[id]
 		if r.morador != morador or int(r.prioridade) <= prioridade:
 			continue
-		if r.has("estacoes") and not estacao in r.estacoes:
+		if r.has("estacoes") and not _contem_numero(r.estacoes, estacao):
 			continue
-		if r.has("dias_estacao") and not dia_estacao in r.dias_estacao:
+		if r.has("dias_estacao") and not _contem_numero(r.dias_estacao, dia_estacao):
 			continue
-		if r.has("dias_semana") and not dia_semana in r.dias_semana:
+		if r.has("dias_semana") and not _contem_numero(r.dias_semana, dia_semana):
 			continue
 		if r.has("climas") and not clima in r.climas:
 			continue
