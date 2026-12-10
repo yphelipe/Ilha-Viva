@@ -247,18 +247,21 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     if motor == "pixen" and (negativo or shading):
         print("BLOQUEADO (nada foi pago): pixen nao aceita NEGATIVO nem SHADING; use pixflux ou bitforge para controlar estes parametros.")
         return {"ok": False, "bloqueado": "pixen_controle_nao_suportado"}
+    ep = "/create-image-" + motor
+    contexto = M.contexto_geracao(f"{lot}_{rid}", lot, cat, ep, fam)
     fontes = paleta if paleta else M.paleta_fontes(fam)
     if not fontes:
         print(f"BLOQUEADO (nada foi pago): a familia '{fam}' nao tem ativo/paleta APROVADO em tools/ativos_referencia.json (ver nota_paletas); decisao do Yan necessaria")
         return {"ok": False, "bloqueado": "sem_paleta_aprovada", "familia": fam}
     for f in fontes:
         try:
-            M.exigir_fonte_paleta(f)
+            M.exigir_fonte_paleta(f, contexto)
         except ValueError as ex:
             print(f"BLOQUEADO (nada foi pago): fonte de paleta nao liberada: {ex}")
             return {"ok": False, "bloqueado": "paleta_nao_liberada", "motivo": str(ex)}
     for rotulo, arq in (("style_ref", style_ref), ("init_ref", init_ref)):
-        ok_ref, motivo = M.referencia_status(arq) if arq else (True, "")
+        campo = "/style_image" if rotulo == "style_ref" else "/init_image"
+        ok_ref, motivo = M.origem_status(campo, arq, contexto) if arq else (True, "")
         if not ok_ref:
             print(f"BLOQUEADO (nada foi pago): {rotulo}: {motivo}")
             return {"ok": False, "bloqueado": "referencia_nao_aprovada", "motivo": motivo}
@@ -296,13 +299,12 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
             print(f"BLOQUEADO (nada foi pago): pixen exige quadrado multiplo de 4 entre 16 e 512 (abaixo de 32 largura == altura); recebido {w}x{h}")
             return {"ok": False, "bloqueado": "pixen_tamanho"}
     else:
-        body["color_image"] = M.b64(M.paleta_png(fontes, f".pl_tmp/paleta/{rid}.png"))
+        body["color_image"] = M.b64(M.paleta_png(fontes, f".pl_tmp/paleta/{rid}.png", contexto=contexto))
         origens["/color_image"] = fontes
     if style_ref:
         body["style_image"] = M.b64(style_ref); body["style_strength"] = style_strength; origens["/style_image"] = style_ref
     if init_ref:
         body["init_image"] = M.b64(init_ref); body["init_image_strength"] = init_strength; origens["/init_image"] = init_ref
-    ep = "/create-image-" + motor
     ok, r, e = pl.paid(f"{lot}_{rid}", lot, cat, M.custo(motor), ep, body, note=desc[:120], familia=fam, origens=origens, custo_chave=motor)
     if not ok:
         return {"ok": False, "dry_run": bool((r or {}).get("dry_run")), "resposta": r}
@@ -314,7 +316,7 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     bb = im.getbbox()
     if bb:
         im = im.crop(bb)
-    hexes = M.paleta_familia(fontes, 64)
+    hexes = M.paleta_familia(fontes, 64, contexto=contexto)
 
     def verifica(arqs):
         return {n: M.verificar_saida(Image.open(io.BytesIO(b)).convert("RGBA"), fam, hexes, None, None, None, M.PALETA_GUIA) for n, b in arqs.items()}

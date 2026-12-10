@@ -101,10 +101,11 @@ def paleta_autoral_permitida(caminho):
     return False
 
 
-def exigir_fonte_paleta(caminho):
-    if paleta_autoral_permitida(caminho):
-        return caminho
-    return exigir_aprovado(caminho)
+def exigir_fonte_paleta(caminho, contexto=None):
+    ok, motivo = origem_status("/color_image", caminho, contexto)
+    if not ok:
+        raise ValueError(motivo)
+    return caminho
 
 
 def paleta_fontes(familia):
@@ -134,11 +135,11 @@ def b64(path):
 
 
 # ---------------------------------------------------------------- paleta compartilhada
-def paleta_familia(caminhos=None, max_cores=48):
+def paleta_familia(caminhos=None, max_cores=48, contexto=None):
     """Cores (hex) mais usadas dos ativos aprovados da familia. Deterministico (ordem por frequencia, depois valor)."""
     cont = collections.Counter()
     for c in caminhos or APROVADOS_PALETA:
-        exigir_fonte_paleta(c)
+        exigir_fonte_paleta(c, contexto)
         a = np.array(Image.open(ROOT / c).convert("RGBA"))
         for px in a[a[..., 3] > 25][:, :3]:
             cont[tuple(int(v) for v in px)] += 1
@@ -150,11 +151,11 @@ def target_palette(caminhos=None, max_cores=48):
     return {"colors": paleta_familia(caminhos, max_cores), "name": "ilha-viva-familia", "max_colors": max_cores}
 
 
-def paleta_png(caminhos, destino, max_cores=64):
+def paleta_png(caminhos, destino, max_cores=64, contexto=None):
     """Imagem-amostra das cores da familia (uma cor por pixel, 1 linha) para color_image (paleta forcada). So ativos APROVADOS nossos."""
     cont = collections.Counter()
     for c in caminhos:
-        exigir_fonte_paleta(c)
+        exigir_fonte_paleta(c, contexto)
         a = np.array(Image.open(ROOT / c).convert("RGBA"))
         for px in a[a[..., 3] > 25][:, :3]:
             cont[tuple(int(v) for v in px)] += 1
@@ -187,10 +188,12 @@ def _png_wh(d):
 ALIAS = {"/characters/animations": "/animate-character"}      # mesmo corpo de requisicao
 
 
-def validar(endpoint, corpo, familia="personagem", origens=None):
+def validar(endpoint, corpo, familia="personagem", origens=None, contexto=None):
     """Lista de erros (vazia = pode pagar). 'origens' = {caminho_json_da_imagem: arquivo} para barrar pixels de Stardew."""
     import jsonschema
     endpoint = ALIAS.get(endpoint, endpoint)
+    # Familia/endpoint do contexto nao podem divergir da chamada efetiva.
+    contexto = dict(contexto or {}, familia=familia, endpoint=endpoint)
     erros = []
     if endpoint not in SCHEMA["endpoints"]:
         return [f"endpoint {endpoint} fora do schema sincronizado (rode tools/pl_schema_sync.py)"]
@@ -246,13 +249,13 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
         if org is None:
             erros.append(f"imagem {ptr} sem origem declarada: nao e possivel provar que vem de ativo aprovado")
             continue
-        erros += _checar_origem(ptr, obj, org)
+        erros += _checar_origem(ptr, obj, org, contexto)
     for ptr, org in origens.items():          # origem declarada de imagem que nao esta no corpo: tambem barrada se for Stardew/reprovada
         if familia == "animal" and ptr == "/target_palette":
             continue                          # MM14: a paleta do animal sai das rotacoes do PROPRIO animal; validada na regra 6 (nada de arte humana/terceiros)
         if ptr not in no_corpo:
             for arq in ([org] if isinstance(org, (str, Path)) else org):
-                ok, motivo = origem_status(ptr, arq)
+                ok, motivo = origem_status(ptr, arq, contexto)
                 if not ok:
                     erros.append(f"imagem {ptr}: {motivo}")
     # 6) cores da paleta forcada: so cores dos ativos aprovados
@@ -295,21 +298,54 @@ def validar(endpoint, corpo, familia="personagem", origens=None):
     return erros
 
 
-def origem_status(ptr, arq):
-    """Como referencia_status, mas a paleta autoral em uso experimental/validada vale SO para a imagem de paleta (/color_image); nunca para style/init."""
+def contexto_geracao(entry_id, lote, categoria, endpoint, familia):
+    """Contexto derivado da chamada real (pl.paid), nunca amplia o orçamento."""
+    return {"id": entry_id, "lote": lote, "categoria": categoria, "endpoint": endpoint, "familia": familia}
+
+
+def origem_status(ptr, arq, contexto=None):
+    """Referências gerais ou exceção explícita, por arquivo/hash e finalidade."""
+    rel, a = _rel(arq), _ativos()
+    bruto = str(arq).lower().replace("\\", "/")
+    for pref, motivo in a["reprovados"].items():
+        if rel.startswith(pref):
+            return False, f"ativo REPROVADO ({rel}): {motivo}"
+    if any(x in rel.lower() or x in bruto for x in PASTAS_PROIBIDAS):
+        return False, f"{arq} vem de pasta de referencia Stardew: copia proibida"
+    regra = a.get("referencias_restritas", {}).get(rel)
+    if regra is not None:
+        ctx = contexto or {}
+        lote = ctx.get("lote", "")
+        prefixo = lote + "_" + regra["prefixo_id"]
+        if (not regra.get("autorizada_por") or lote not in regra["lotes"] or
+                ctx.get("categoria") != regra["categoria"] or ctx.get("familia") != regra["familia"] or
+                ctx.get("endpoint") not in regra["endpoints"] or ptr not in regra["campos"] or
+                not ctx.get("id", "").startswith(prefixo)):
+            return False, f"{rel}: referencia restrita, finalidade/campo/ID/lote nao autorizado"
+        arquivo = ROOT / rel
+        if not arquivo.is_file() or hashlib.sha256(arquivo.read_bytes()).hexdigest() != regra["sha256"]:
+            return False, f"{rel}: hash da referencia restrita difere (sha256)"
+        return True, ""
     if ptr.endswith("color_image") and paleta_autoral_permitida(arq):
         return True, ""
     return referencia_status(arq)
 
 
-def _checar_origem(ptr, obj, org):
+def _checar_origem(ptr, obj, org, contexto=None):
     """Origem de uma imagem do corpo: arquivo unico (hash do arquivo == hash dos bytes enviados) ou lista (imagem derivada: paleta_png, cores contidas nas fontes)."""
     erros = []
     fontes = [org] if isinstance(org, (str, Path)) else list(org)
+    restritas = _ativos().get("referencias_restritas", {})
+    usa_restrita = any(_rel(arq) in restritas for arq in fontes)
     for arq in fontes:
-        ok, motivo = origem_status(ptr, arq)
+        ok, motivo = origem_status(ptr, arq, contexto)
         if not ok:
             erros.append(f"imagem {ptr}: {motivo}")
+    if usa_restrita:
+        if ptr == "/color_image" and isinstance(org, (str, Path)):
+            erros.append("referencia restrita: color_image exige paleta derivada, nao PNG inteiro")
+        if ptr == "/style_image" and not isinstance(org, (str, Path)):
+            erros.append("referencia restrita: style_image exige arquivo exato com hash conferido")
     if erros:
         return erros
     enviados = base64.b64decode(obj["base64"])
@@ -323,7 +359,10 @@ def _checar_origem(ptr, obj, org):
         for arq in fontes:
             a = np.array(Image.open(ROOT / arq).convert("RGBA"))
             cores_src |= {tuple(int(v) for v in c) for c in a[a[..., 3] > 25][:, :3]}
-        a = np.array(Image.open(io.BytesIO(enviados)).convert("RGBA"))
+        imagem = Image.open(io.BytesIO(enviados)).convert("RGBA")
+        if usa_restrita and ptr == "/color_image" and (imagem.height != 1 or not 1 <= imagem.width <= 64):
+            erros.append("referencia restrita: color_image precisa ser faixa de ate 64 cores")
+        a = np.array(imagem)
         fora = {tuple(int(v) for v in c) for c in a[a[..., 3] > 25][:, :3]} - cores_src
         if fora:
             erros.append(f"imagem {ptr}: {len(fora)} cor(es) que nao existem nas fontes declaradas {fontes}: nao e derivada de ativos aprovados")
