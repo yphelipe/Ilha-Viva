@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "variantes": [
+    {
+      "id": "teo_aniversario",
+      "morador": "teo",
+      "prioridade": 100,
+      "estacoes": [
+        1
+      ],
+      "dias_estacao": [
+        12
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            65,
+            9
+          ]
+        },
+        {
+          "de": 600,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 870,
+          "cell": [
+            60,
+            12
+          ]
+        },
+        {
+          "de": 960,
+          "cell": [
+            30,
+            17
+          ]
+        },
+        {
+          "de": 1140,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "id": "teo_domingo_inverno",
+      "morador": "teo",
+      "prioridade": 50,
+      "estacoes": [
+        3
+      ],
+      "dias_semana": [
+        6
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 540,
+          "cell": [
+            65,
+            9
+          ]
+        },
+        {
+          "de": 720,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 900,
+          "cell": [
+            60,
+            12
+          ]
+        },
+        {
+          "de": 1020,
+          "cell": null
+        }
+      ]
+    }
+  ]
+}
