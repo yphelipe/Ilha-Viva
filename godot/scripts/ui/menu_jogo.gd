@@ -6,6 +6,7 @@ const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 const Art = preload("res://scripts/art.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
+const Colecoes = preload("res://scripts/sim/colecoes.gd")
 signal fechado
 signal volume_mudou(bus: String, valor: float)
 signal salvar_pedido
@@ -17,6 +18,9 @@ var aba: String = "mochila"
 var mochila_pagina: int = 0
 var planejamento_pagina: int = 0
 var aves_pagina: int = 0
+var colecao_grupo: int = 0
+var colecao_pagina: int = 0
+const COLECAO_CAP: int = 8
 const PLANEJAMENTO_CAP: int = 3
 const MOCHILA_COLS: int = 12
 const MOCHILA_CAP: int = 36                  # 12 x 3 slots por pagina
@@ -64,6 +68,7 @@ func _ir(id: String) -> void:
 	match id:
 		"mochila": _mochila()
 		"diario": _diario()
+		"colecoes": _colecoes()
 		"planejar": _planejar()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
@@ -186,7 +191,8 @@ func _diario() -> void:
 	var ativas: Array = sim.prog.ativas(sim)
 	var feitas: int = sim.prog.missoes_ok.size()
 	Estilo.rotulo(corpo, fonte, Vector2(0, y), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
-	y += 14.0
+	Estilo.botao(corpo, fonte, Vector2(306, 0), Vector2(108, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
+	y += 18.0
 	if ativas.is_empty():
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "Sem objetivos no momento. Continue cuidando da fazenda.")
 		y += 14.0
@@ -213,6 +219,55 @@ func _diario() -> void:
 	var quando: String = "hoje" if int(pf.dias) == 0 else ("em %d dia%s" % [int(pf.dias), "" if int(pf.dias) == 1 else "s"])
 	Estilo.rotulo(corpo, fonte, Vector2(0, ALT - 56 - 36), "%s %s: +%d%% em %s" % [pf.feira.nome, quando, int(pf.feira.bonus), pf.feira.premia], Color(1, 0.86, 0.45))
 	_dica(Vector2(0, ALT - 56 - 24), "Equipamento: " + ", ".join(mel))
+
+## Caderno opcional de descobertas, com grupos e paginas; sem acoes economicas.
+func _colecoes() -> void:
+	var st: Dictionary = sim.prog.stats
+	var total: Vector2i = Colecoes.progresso(st)
+	var grupo: Vector2i = Colecoes.progresso(st, colecao_grupo)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 2), "Descobertas   %d/%d registradas" % [total.x, total.y], Color(1, 0.86, 0.45))
+	Estilo.botao(corpo, fonte, Vector2(326, 0), Vector2(88, 16), "Voltar", func() -> void: _ir("diario"), false).name = "colecoes_voltar"
+	for i in range(Colecoes.GRUPOS.size()):
+		var g: int = i
+		var b: Button = Estilo.botao(corpo, fonte, Vector2(i * 83, 22), Vector2(79, 18), String(Colecoes.GRUPOS[i]), func() -> void: _grupo_colecao(g), false)
+		b.name = "colecao_grupo_" + str(i)
+		b.disabled = i == colecao_grupo
+	var entradas: Array = Colecoes.entradas(colecao_grupo, st)
+	var paginas: int = maxi(1, ceili(float(entradas.size()) / COLECAO_CAP))
+	colecao_pagina = clampi(colecao_pagina, 0, paginas - 1)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 43), "%d/%d  %s" % [grupo.x, grupo.y, Colecoes.DICAS[colecao_grupo]])
+	for n in range(COLECAO_CAP):
+		var idx: int = colecao_pagina * COLECAO_CAP + n
+		if idx >= entradas.size():
+			break
+		var e: Dictionary = entradas[idx]
+		var id: String = String(e.id)
+		var p := Vector2((n % 2) * 208, 55 + floori(float(n) / 2.0) * 35)
+		var slot: Button = Estilo.slot(corpo, fonte, p, Vector2(34, 34), "descoberta_" + id, func() -> void: pass)
+		var dados: Dictionary = ItensUi.dados_slot(id, 0, false, 34) if e.visto else {"sigla": "?", "cor": Color(0.32, 0.27, 0.22)}
+		slot.mostrar(dados)
+		slot.disabled = true
+		var nome: Label = Estilo.rotulo(corpo, fonte, p + Vector2(39, 3), String(e.nome))
+		nome.size.x = 164
+		nome.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		Estilo.rotulo(corpo, fonte, p + Vector2(39, 16), "Registrado" if e.visto else "Não registrado", Color(0.73, 0.92, 0.59) if e.visto else Color(0.8, 0.74, 0.6))
+	if paginas > 1:
+		var ant: Button = Estilo.botao(corpo, fonte, Vector2(0, 193), Vector2(74, 16), "Anterior", func() -> void: _pagina_colecao(-1), false)
+		ant.name = "colecoes_anterior"
+		ant.disabled = colecao_pagina == 0
+		var prox: Button = Estilo.botao(corpo, fonte, Vector2(340, 193), Vector2(74, 16), "Próxima", func() -> void: _pagina_colecao(1), false)
+		prox.name = "colecoes_proxima"
+		prox.disabled = colecao_pagina + 1 >= paginas
+		Estilo.rotulo(corpo, fonte, Vector2(175, 196), "%d/%d" % [colecao_pagina + 1, paginas])
+
+func _grupo_colecao(id: int) -> void:
+	colecao_grupo = clampi(id, 0, Colecoes.GRUPOS.size() - 1)
+	colecao_pagina = 0
+	_ir("colecoes")
+
+func _pagina_colecao(delta: int) -> void:
+	colecao_pagina += delta
+	_ir("colecoes")
 
 ## Calendario agricola, previsao de sete dias e risco sazonal de cada cultura.
 func _planejar() -> void:
