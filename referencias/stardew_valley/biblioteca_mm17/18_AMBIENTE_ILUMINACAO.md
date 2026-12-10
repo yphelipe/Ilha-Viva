@@ -1,0 +1,16 @@
+# MM17 | Ambiente por localização e iluminação diurna/noturna
+
+## Evidência desta sessão
+A cópia montada do APKS tinha 275.038.208 bytes e não possuía diretório central ZIP completo. Recuperados base.apk e split ARM64 integrais, mais 216.279.563 bytes do split_content até o truncamento em music.xwb. Todos os 3.550 XNB anteriores ao banco foram acessíveis. A leitura de propriedades tBIN10 em 259 mapas terminou com 0 erros. Isso não contradiz a integridade da cópia anterior, mas não a reconfirma nesta sessão. Ver metricas_iluminacao_ambiente.json.
+
+AmbientLight: 43 mapas com 43 triplas RGB válidas, 25 combinações distintas; AmbientNightLight em 6 mapas; Light em 35 mapas, 311 triplas numéricas. DayTiles/NightTiles em 40 mapas, 336/338 grupos respectivamente; 39 mapas têm conjuntos idênticos de pares camada/coordenada, e 336 posições pareadas no total. FloorIDs em 19, WallIDs em 18. Objetos sazonais declarados em 42 mapas de primavera/verão/outono e 41 de inverno. A leitura foi sintática das propriedades, sem executar o jogo ou reproduzir seu algoritmo.
+
+A documentação comunitária https://stardewvalleywiki.com/Modding:Maps explica que AmbientLight/AmbientNightLight expressam subtração de branco no jogo de referência, e DayTiles/NightTiles alteram tiles por horário. Não copiar seus valores ou presumir que a mesma interpretação vale no Godot. A documentação https://docs.godotengine.org/en/stable/classes/class_canvasmodulate.html define CanvasModulate como uma modulação de cor do canvas; só uma instância por canvas.
+
+## Aplicação autoral
+O renderer anterior tinha cores fixas para todas as salas e dois saltos entre fases da madrugada. Novo ambiente_luz.json define oito pontos da curva de 24h, quatro multiplicadores meteorológicos e seis perfis de interiores, mais fallback. ambiente_luz.gd valida schema, faixas, ordem temporal, igualdade dos extremos, climas e salas; converte em Color uma vez por construção do WorldView. Interpolação smoothstep fecha o ciclo à meia-noite e respeita relógio até 26h. Perfis próprios da casa, Teo, mercearia, oficina, estufa e celeiro, com transição diurna/noturna e sem herdar chuva do exterior. O piloto contínuo utiliza o mesmo perfil e cancela o tom exterior como antes. Um único CanvasModulate existente, nenhuma textura ou sprite novo, nenhum nó por tile, sem novos saves.
+
+Teste independente em Python da curva proposta: delta máximo por minuto 0,0064975926; não é execução Godot. Nova suíte ambiente_luz_tests.gd e verificações no renderer interior; gate do APK exige catálogo. CI candidata pendente, sem aceite artístico ou S23. Antes desta entrega, CI 48663260325 da base e4b920b passou (PORTAIS 156/0, AGENDA_POVOADO 152/0, PEDIDOS_DADOS 29/0, QA_FIM 0, PERF_TESTES_OK, APK 16465275358). Boot em Android emulado pertence ao marco anterior 7056c88, não a este novo build.
+
+## Próxima aplicação
+Pontos de luz locais vinculados a fontes físicas e horários, janelas e lâmpadas com variantes PixelLab aprovadas, camadas de piso/parede por ambiente e decoração persistente. Não desenhar substitutos provisórios, não copiar mapas, não gastar créditos. A nova modulação é candidata visual: avaliar em capturas de dia/noite das seis salas e exterior, além de FPS real Android.
