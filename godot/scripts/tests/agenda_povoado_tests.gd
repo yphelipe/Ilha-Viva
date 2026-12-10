@@ -108,6 +108,13 @@ func rodar() -> void:
 	check(Agenda.selecionar(regras,"lucia",40,"sol")=="","não altera horário da loja")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Agenda.ARQUIVO))
 	check(Agenda.validar(d,["teo","lucia","bento"]), "catálogo de agenda válido")
+	var brutas: Dictionary = {}
+	for regra in d.variantes:
+		brutas[regra.id] = regra
+	check(Agenda.selecionar(brutas,"teo",40,"sol")=="teo_aniversario", "JSON bruto: inteiros de calendário equivalem a float integral")
+	check(typeof(regras.teo_aniversario.rota[2].cell[0]) == TYPE_INT, "coordenadas normalizadas após leitura JSON")
+	check(not Agenda.lista_inteiros([1,1.0],0,3), "duplicata numérica detectada independentemente do tipo")
+
 	var invalido: Dictionary = d.duplicate(true)
 	invalido.variantes[0].rota[1].de = 359
 	check(not Agenda.validar(invalido,["teo","lucia","bento"]),"horário inválido recusado")
