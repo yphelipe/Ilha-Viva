@@ -2,6 +2,7 @@ extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
+const PedidosCatalogo = preload("res://scripts/sim/pedidos_catalogo.gd")
 const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
@@ -1279,44 +1280,101 @@ func pedido_ativo() -> Dictionary:
 static func recompensa_pedido(p: Dictionary) -> int:
 	return int(round(float(p.qtd) * float(Defs.ITENS[String(p.item)].venda) * Defs.PEDIDO_BONUS))
 
-## Pedidos distintos por oficio, sem multiplicar o numero de contratos por semana.
-## Teo preserva sua tabela anterior. Lucia compra produtos da fazenda para a loja;
-## Bento encomenda comida para a oficina e flores para as mesas que restaura.
-const PEDIDOS_COMUNIDADE := {
-	"lucia": [
-		{"item": "nabo", "qtd": 4, "estacoes": [0,1,2]},
-		{"item": "tomate", "qtd": 3, "estacoes": [1,2]},
-		{"item": "ovo", "qtd": 4},
-		{"item": "flor", "qtd": 3, "estacoes": [0,1,2]},
-		{"item": "sopa_tomate", "qtd": 1, "estacoes": [1,2], "pericia": ["culinaria",2]},
-	],
-	"bento": [
-		{"item": "ovo", "qtd": 4},
-		{"item": "nabo", "qtd": 3, "estacoes": [0,1,2]},
-		{"item": "omelete", "qtd": 2, "pericia": ["culinaria",1]},
-		{"item": "ensopado", "qtd": 1, "pericia": ["culinaria",2]},
-		{"item": "caldo_peixe", "qtd": 1, "pericia": ["culinaria",3]},
-	],
-}
+## Catálogo de pedidos autoral, com condições e viabilidade conservadora.
 const MORADORES_PEDIDOS := ["teo", "lucia", "bento"]
 
+## Não promete que o jogador conseguirá o item: recusa as ofertas claramente
+## impossíveis pela estação, duração, falta de instalações ou falta de acesso.
+func pedido_viavel(item: String, qtd: int, prazo: int = Defs.PEDIDO_PRAZO_DIAS) -> bool:
+	if prazo < 0 or qtd < 1 or not Defs.ITENS.has(item):
+		return false
+	var falta: int = qtd - int(inv.get(item, 0))
+	if falta <= 0:
+		return true
+	if item == "ovo":
+		return galinhas > 0 and ovos_prontos + galinhas * prazo >= falta
+	if item == "leite":
+		return not gado.is_empty() and ObrasProp.pronta(obras, "celeiro") and gado.size() * (prazo + 1) * 2 >= falta
+	var tipo: String = String(Defs.ITENS[item].tipo)
+	if tipo == "peixe":
+		return prazo > 0 and pesca_liberada()
+	if tipo == "cultura":
+		for cid in Defs.CROPS:
+			var c: Dictionary = Defs.CROPS[cid]
+			if String(c.item) != item:
+				continue
+			var em_campo: int = 0
+			for cel in soil:
+				var planta: Dictionary = soil[cel]
+				if String(planta.get("cultura", "")) != cid:
+					continue
+				var noites: int = maxi(0, int(c.dias) - int(planta.get("idade", 0)))
+				if noites > prazo:
+					continue
+				var viva: bool = true
+				for dia in range(day, day + noites + 1):
+					if not estacao(dia) in c.estacoes:
+						viva = false
+						break
+				if viva:
+					em_campo += 1
+			if ObrasProp.pronta(obras, "estufa"):
+				for vaso in estufa:
+					if String(vaso.c) == cid and int(vaso.pronto) <= day + prazo:
+						em_campo += 1
+			if em_campo >= falta:
+				return true
+			var previsao: Dictionary = previsao_plantio(String(cid))
+			var ciclo: int = int(c.dias)
+			var sementes: int = int(inv.get(String(c.semente_item), 0))
+			# Um canteiro leva pelo menos o ciclo previsto; compra de sementes
+			# ainda depende da loja/horário e dinheiro. Não usar o preço de Stardew.
+			var pode_semear: bool = sementes + int(gold / maxi(1, int(c.semente))) >= falta - em_campo
+			if not pode_semear or ciclo > prazo:
+				return false
+			if String(previsao.estado) == "seguro":
+				return true
+			return ObrasProp.pronta(obras, "estufa") and ObrasProp.est_cap() - estufa.size() >= falta - em_campo
+		return false
+	if tipo == "processado":
+		if not ObrasProp.pronta(obras, "reforma_cabana"):
+			return false
+		var receita: Dictionary = ObrasProp.receitas().get(item, {})
+		if receita.is_empty() or int(receita.dias) > prazo:
+			return false
+		var prontos: int = 0
+		for e in beneficio:
+			if String(e.r) == item and int(e.pronto) <= day + prazo:
+				prontos += int(receita.qtd)
+		if prontos >= falta:
+			return true
+		var lotes: int = ceili(float(falta - prontos) / float(int(receita.qtd)))
+		if lotes > ObrasProp.capacidade_beneficio() - beneficio.size():
+			return false
+		for k in receita.ing:
+			if not pedido_viavel(String(k), int(receita.ing[k]) * lotes, prazo - int(receita.dias)):
+				return false
+		return true
+	if tipo == "prato":
+		for rec in Defs.RECEITAS:
+			if String(rec.id) == item and String(rec.get("cat", "cozinhar")) == "cozinhar":
+				for k in rec.ing:
+					if not pedido_viavel(String(k), int(rec.ing[k]) * falta, prazo):
+						return false
+				return true
+		return false
+	if item == "flor":
+		return estacao() != 3 and prazo > 0
+	if item == "laranja":
+		return estacao() in [1,2] and prazo > 0
+	return false
+
 func _gera_pedido(morador: String = "teo") -> Dictionary:
-	var tabela: Array = Defs.PEDIDOS if morador == "teo" else PEDIDOS_COMUNIDADE.get(morador, [])
-	var el: Array = []
-	for e in tabela:
-		if e.has("estacoes") and not estacao() in e.estacoes:
-			continue
-		if e.has("pericia") and nivel(String(e.pericia[0])) < int(e.pericia[1]):
-			continue
-		# Flores nao podem ser colhidas no inverno.
-		if String(e.item) == "flor" and estacao() == 3:
-			continue
-		el.append(e)
+	var el: Array = PedidosCatalogo.ofertas(self, morador)
 	if el.is_empty():
 		return {}
 	var e: Dictionary = el[(day * 7919 + 13) % el.size()]
 	var p: Dictionary = {"item": String(e.item), "qtd": int(e.qtd), "dia": day, "prazo": day + Defs.PEDIDO_PRAZO_DIAS, "feito": false}
-	# Campo opcional: saves v9 anteriores sem dono continuam sendo pedidos do Teo.
 	if morador != "teo":
 		p["morador"] = morador
 	return p
@@ -1333,9 +1391,14 @@ func _atualiza_pedido() -> void:
 	var segunda: bool = (day - 1) % 7 == 0
 	if pedido.is_empty() or (segunda and (bool(pedido.feito) or day > int(pedido.prazo) or day - int(pedido.dia) >= 7)):
 		var indice: int = floori(float(day - 1) / 7.0) % conhecidos.size()
-		pedido = _gera_pedido(String(conhecidos[indice]))
-		if not pedido.is_empty():
-			log.append("pedido_novo")
+		# Se o primeiro morador não tem oferta viável, tentar os outros.
+		# Nunca substituir um pedido ativo nem aumentar o limite semanal.
+		for i in range(conhecidos.size()):
+			var candidato: Dictionary = _gera_pedido(String(conhecidos[(indice + i) % conhecidos.size()]))
+			if not candidato.is_empty():
+				pedido = candidato
+				log.append("pedido_novo")
+				break
 
 func dono_pedido(p: Dictionary) -> String:
 	return String(p.get("morador", "teo"))

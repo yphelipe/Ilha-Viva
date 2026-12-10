@@ -22,7 +22,7 @@ def inspect(apk, pack=None, diagnostico=False):
         faltam = [s for s in ("scripts/main", "scripts/sim/farm_sim", "scripts/world/world_view",
                                "scripts/ui/criacao", "scripts/ui/hud") if not script_presente(s)]
         cenas = [p.relative_to(ROOT / "godot").as_posix() for p in (ROOT / "godot/data/cenas").glob("*.json")]
-        dados = ["data/farm_layout.json", "data/projetos_propriedade.json", "data/retratos.json"] + cenas
+        dados = ["data/farm_layout.json", "data/projetos_propriedade.json", "data/retratos.json", "data/pedidos_comunidade.json"] + cenas
         faltam += [p for p in dados if p not in assets]
         if not any(p in assets for p in ("scenes/main.tscn", "scenes/main.tscn.remap", "scenes/main.scn")):
             faltam.append("scenes/main.tscn")

@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "nota": "Pedidos autorais do Ilha Viva; 26 originais migrados sem trocar seus IDs de item ou quantidades, 10 ofertas novas condicionais. Não contém dados comerciais importados.",
+  "moradores": {
+    "teo": [
+      {
+        "id": "teo_legado_01",
+        "item": "nabo",
+        "qtd": 4,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_02",
+        "item": "tomate",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_03",
+        "item": "milho",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_04",
+        "item": "abobora",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_05",
+        "item": "mandioca",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_06",
+        "item": "batata_doce",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_07",
+        "item": "laranja",
+        "qtd": 4,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_08",
+        "item": "ovo",
+        "qtd": 5,
+        "condicoes": []
+      },
+      {
+        "id": "teo_legado_09",
+        "item": "flor",
+        "qtd": 4,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_10",
+        "item": "carpa",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "pesca",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_11",
+        "item": "truta",
+        "qtd": 1,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "pesca",
+            "min": 3
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_12",
+        "item": "bagre",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "tipo": "pericia",
+            "id": "pesca",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_13",
+        "item": "omelete",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_14",
+        "item": "ensopado",
+        "qtd": 1,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_15",
+        "item": "sopa_tomate",
+        "qtd": 1,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              1,
+              2
+            ]
+          },
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "id": "teo_legado_16",
+        "item": "caldo_peixe",
+        "qtd": 1,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 3
+          }
+        ]
+      },
+      {
+        "id": "teo_farinha",
+        "item": "farinha",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "obra",
+            "id": "reforma_cabana"
+          }
+        ],
+        "producao": true
+      }
+    ],
+    "lucia": [
+      {
+        "id": "lucia_legado_01",
+        "item": "nabo",
+        "qtd": 4,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lucia_legado_02",
+        "item": "tomate",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lucia_legado_03",
+        "item": "ovo",
+        "qtd": 4,
+        "condicoes": []
+      },
+      {
+        "id": "lucia_legado_04",
+        "item": "flor",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lucia_legado_05",
+        "item": "sopa_tomate",
+        "qtd": 1,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              1,
+              2
+            ]
+          },
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "id": "lucia_raizes",
+        "item": "mandioca",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "tipo": "dia",
+            "min": 8
+          }
+        ],
+        "producao": true
+      },
+      {
+        "id": "lucia_batatas",
+        "item": "batata_doce",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              2
+            ]
+          },
+          {
+            "tipo": "dia",
+            "min": 8
+          }
+        ],
+        "producao": true
+      },
+      {
+        "id": "lucia_farinha",
+        "item": "farinha",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "obra",
+            "id": "reforma_cabana"
+          }
+        ],
+        "producao": true
+      },
+      {
+        "id": "lucia_fuba",
+        "item": "fuba",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "obra",
+            "id": "reforma_cabana"
+          }
+        ],
+        "producao": true
+      },
+      {
+        "id": "lucia_conserva",
+        "item": "achard",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "obra",
+            "id": "reforma_cabana"
+          }
+        ],
+        "producao": true
+      },
+      {
+        "id": "lucia_leite",
+        "item": "leite",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "obra",
+            "id": "celeiro"
+          },
+          {
+            "tipo": "gado",
+            "min": 1
+          }
+        ],
+        "producao": true
+      }
+    ],
+    "bento": [
+      {
+        "id": "bento_legado_01",
+        "item": "ovo",
+        "qtd": 4,
+        "condicoes": []
+      },
+      {
+        "id": "bento_legado_02",
+        "item": "nabo",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bento_legado_03",
+        "item": "omelete",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "bento_legado_04",
+        "item": "ensopado",
+        "qtd": 1,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 2
+          }
+        ]
+      },
+      {
+        "id": "bento_legado_05",
+        "item": "caldo_peixe",
+        "qtd": 1,
+        "condicoes": [
+          {
+            "tipo": "pericia",
+            "id": "culinaria",
+            "min": 3
+          }
+        ]
+      },
+      {
+        "id": "bento_lanche",
+        "item": "milho",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0,
+              1
+            ]
+          },
+          {
+            "tipo": "dia",
+            "min": 8
+          }
+        ],
+        "producao": true
+      },
+      {
+        "id": "bento_pomar",
+        "item": "laranja",
+        "qtd": 3,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              1,
+              2
+            ]
+          }
+        ],
+        "producao": true
+      },
+      {
+        "id": "bento_leite",
+        "item": "leite",
+        "qtd": 2,
+        "condicoes": [
+          {
+            "tipo": "obra",
+            "id": "celeiro"
+          },
+          {
+            "tipo": "gado",
+            "min": 1
+          }
+        ],
+        "producao": true
+      }
+    ]
+  }
+}

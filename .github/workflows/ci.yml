@@ -321,6 +321,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/agenda_povoado_tests.gd 2>&1 | tee agenda.log
           grep -qx AGENDA_POVOADO_OK agenda.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' agenda.log; then exit 1; fi
+      - name: "MM17 - condições de mundo e pedidos por dados"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/pedidos_dados_tests.gd 2>&1 | tee pedidos_dados.log
+          grep -qx PEDIDOS_DADOS_OK pedidos_dados.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' pedidos_dados.log; then exit 1; fi
       - name: Residencia e rotina interna (NPC, colisao, save e renderer)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/residencia_tests.gd 2>&1 | tee residencia.log
