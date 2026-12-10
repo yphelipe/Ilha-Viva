@@ -215,7 +215,7 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' continuity.log; then exit 1; fi
       - name: Fluxo rural integrado e controles nativos
         run: |
-          "$GODOT" --headless --path godot -s res://scripts/tests/flow_touch_tests.gd 2>&1 | tee flow.log
+          timeout 180 "$GODOT" --headless --path godot -s res://scripts/tests/flow_touch_tests.gd 2>&1 | tee flow.log
           grep -qx FLUXO_CONTROLES_OK flow.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' flow.log; then exit 1; fi
       - name: Manejo animal e regressao de culturas
@@ -333,6 +333,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/agenda_povoado_tests.gd 2>&1 | tee agenda.log
           grep -qx AGENDA_POVOADO_OK agenda.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' agenda.log; then exit 1; fi
+      - name: "MM17 - condições de mundo e pedidos por dados"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/pedidos_dados_tests.gd 2>&1 | tee pedidos_dados.log
+          grep -qx PEDIDOS_DADOS_OK pedidos_dados.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' pedidos_dados.log; then exit 1; fi
       - name: Residencia e rotina interna (NPC, colisao, save e renderer)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/residencia_tests.gd 2>&1 | tee residencia.log
@@ -342,7 +347,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
           mkdir -p qa_out
-          xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" | tee qa.log
+          timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
       - name: Paleta sazonal (shader renderizado, regressao do COLOR duplicado)
         run: |

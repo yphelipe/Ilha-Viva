@@ -48,7 +48,22 @@ func acao(tipo: String) -> void:
 	check(m.sim.contexto().tipo == tipo, "contexto " + tipo)
 	clicar(m.touch.rect_a.get_center())
 	check(m.sim.log.size() > n and tipo in m.sim.log.slice(n), "acao por toque " + tipo)    # o log pode ter eventos derivados depois (plantou_<cultura>, missao:...)
-	m._process(0.60)
+	# O tempo agora vem do clip real (9/14s para as ferramentas atuais).
+	# Verifica o bloqueio durante a animação e avança em quadros limitados.
+	if m.acao_bloqueio > 0.0:
+		var log_antes: int = m.sim.log.size()
+		var ferramenta_antes: int = m.sim.tool_idx
+		var outra: int = (ferramenta_antes + 1) % Defs.TOOLS.size()
+		clicar(m.hud._rect_slot(outra, m.hud.raiz.size).get_center())
+		clicar(m.touch.rect_a.get_center())
+		check(m.sim.log.size() == log_antes and m.sim.tool_idx == ferramenta_antes, "bloqueio impede ação dupla e troca antes do fim: " + tipo)
+	var quadros: int = 0
+	while (m.acao_bloqueio > 0.0 or m.world.acao_ativa()) and quadros < 120:
+		m._process(1.0 / 60.0)
+		quadros += 1
+	check(m.acao_bloqueio <= 0.0 and not m.world.acao_ativa(), "ação termina e libera controles: " + tipo)
+	if quadros == 0:
+		m._process(0.0)
 
 ## BFS sobre células transitáveis, excluindo portais intermediários.
 ## Caminha por mover(), não escreve pos, loc ou inventário.
@@ -194,6 +209,10 @@ func rodar() -> void:
 	check(int(m.sim.soil.get(plot, {}).get("idade", 0)) == 4, "quatro dias de cultivo")
 	ferramenta(3); acao("colher")
 	check(m.sim.inv.nabo == 1, "colheita no inventario")
+	if falhas > 0:
+		print("FLUXO_INTERROMPIDO: cultivo ou entrada falhou; não acessar menu inexistente.")
+		quit(1)
+		return
 	check(andar_ate(Vector2i(18,8), "fazenda"), "chega ao galinheiro")
 	face(Vector2.UP)
 	acao("ovos")
@@ -213,11 +232,21 @@ func rodar() -> void:
 		var ev := InputEventScreenTouch.new()
 		ev.pressed = true
 		ev.index = 0
-		caixa.find_child("tudo_" + id, true, false).gui_input.emit(ev)
+		var botao: Node = caixa.find_child("tudo_" + id, true, false)
+		check(botao != null, "remessa oferece produto colhido: " + id)
+		if botao == null:
+			quit(1)
+			return
+		botao.gui_input.emit(ev)
 	var ev_confirm := InputEventScreenTouch.new()
 	ev_confirm.pressed = true
 	ev_confirm.index = 0
-	caixa.find_child("confirmar", true, false).gui_input.emit(ev_confirm)
+	var confirmar: Node = caixa.find_child("confirmar", true, false)
+	check(confirmar != null, "botão confirmar remessa")
+	if confirmar == null:
+		quit(1)
+		return
+	confirmar.gui_input.emit(ev_confirm)
 	check(not m.pausado and m.sim.remessa.get("nabo", 0) == 1 and m.sim.remessa.get("ovo", 0) == 2, "confirmacao por toque seleciona produtos")
 	var ouro: int = m.sim.gold
 	check(dormir_na_cama(), "dorme para vender")
