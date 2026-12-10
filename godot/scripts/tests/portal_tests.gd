@@ -46,6 +46,38 @@ func _init() -> void:
 					break
 			check(b.loc == "fazenda" and b.celula() == p.retorno and b._pe_livre(b.pos), id + ": saida por movimento " + str(saida))
 			check(b.log.count("saiu_" + id) == 1, id + ": evento unico de saida")
+	# Não basta a porta ser livre: um corpo pode ocupar o destino da troca.
+	var ob = FarmSim.new()
+	var p_ob: Dictionary = ob.lay.portal_sala("casa")
+	ob.loc = "casa"
+	ob.pos = FarmSim._centro(p_ob.saidas[0] + Vector2i.UP)
+	var bento: Dictionary = ob.vizinhos.estado.bento
+	bento.presente = true
+	bento.pos = FarmSim._centro(p_ob.retorno)
+	for i in range(80):
+		ob.mover(Vector2.DOWN, 0.02)
+	check(ob.loc == "casa" and ob._pe_livre(ob.pos) and ob.log.count("saiu_casa") == 0, "saída ocupada mantém jogador seguro dentro da casa")
+	bento.presente = false
+	for i in range(80):
+		ob.mover(Vector2.DOWN, 0.02)
+		if ob.loc == "fazenda":
+			break
+	check(ob.loc == "fazenda" and ob.celula() == p_ob.retorno and ob._pe_livre(ob.pos), "liberar retorno permite atravessar")
+	check(ob.log.count("saiu_casa") == 1, "transição de saída confirmada uma única vez")
+	var en = FarmSim.new()
+	var p_en: Dictionary = en.lay.portal_sala("teo")
+	en.minute = 600.0
+	en.pos = FarmSim._centro(p_en.portas[0] + Vector2i.DOWN)
+	en.vizinhos.estado.teo.casa = {"pos": FarmSim._centro(p_en.entrada)}
+	for i in range(80):
+		en.mover(Vector2.UP, 0.02)
+	check(en.loc == "fazenda" and en._pe_livre(en.pos) and en.log.count("entrou_teo") == 0, "entrada ocupada não atravessa o morador")
+	en.vizinhos.estado.teo.casa = {"pos": FarmSim._centro(Vector2i(8,4))}
+	for i in range(80):
+		en.mover(Vector2.UP, 0.02)
+		if en.loc == "teo":
+			break
+	check(en.loc == "teo" and en._pe_livre(en.pos) and en.log.count("entrou_teo") == 1, "liberar entrada confirma transição segura")
 	# Fixture geométrica, não é arte nem mapa jogável.
 	var l = Layout.new()
 	l.w = 8
@@ -60,6 +92,10 @@ func _init() -> void:
 	l._indexar()
 	var valido: Dictionary = l.portal_sala("casa")
 	check(not valido.is_empty() and valido.pendencias.is_empty(), "fixture 1:1 passa as precondicoes")
+	# Piso de chegada e porta livres, mas separados por uma parede.
+	l.interior = {"w":3,"h":4,"rows":["fff","fff","###","#f#"],"objetos":[],"saida":[[1,3]],"spawn":[1,1],"fora":[3,5]}
+	check(l.portal_sala("casa").is_empty(), "recusa interior com chegada isolada da saída")
+	l.interior = {"w":3,"h":3,"rows":["fff","fff","#f#"],"objetos":[],"saida":[[1,2]],"spawn":[1,1],"fora":[3,5]}
 	l.interior.saida = [[0,2],[1,2]]
 	check(l.portal_sala("casa").is_empty(), "recusa soleira bloqueada")
 	l.interior.saida = [[1,2]]
