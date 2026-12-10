@@ -178,6 +178,10 @@ func portal_sala(loc: String) -> Dictionary:
 	var retorno := Vector2i(portas[0].x, portas[0].y + 1) if bool(sd.get("fora_dinamico", false)) else Vector2i(int(sd.fora[0]), int(sd.fora[1]))
 	if sala_bloqueada(entrada, loc) or entrada in saidas or bloqueada(retorno) or not gatilho(retorno).is_empty():
 		return {}
+	# Uma planta pode ter portas livres e mesmo assim não possuir passagem.
+	# Valida a conexão de cada soleira com o piso de chegada.
+	if not _saidas_alcancaveis(loc, entrada, saidas):
+		return {}
 	var ancora_externa: Vector2 = _centro_soleira(portas)
 	var ancora_interna: Vector2 = _centro_soleira(saidas)
 	var origem: Vector2 = ancora_externa - ancora_interna
@@ -204,6 +208,26 @@ func portal_sala(loc: String) -> Dictionary:
 		"entrada": entrada, "retorno": retorno, "ancora_externa": ancora_externa,
 		"ancora_interna": ancora_interna, "origem": origem, "envelope": envelope,
 		"projecao": projecao, "pendencias": pendencias}
+
+func _saidas_alcancaveis(loc: String, entrada: Vector2i, saidas: Array[Vector2i]) -> bool:
+	var vistos: Dictionary = {entrada: true}
+	var fila: Array[Vector2i] = [entrada]
+	var faltam: int = saidas.size()
+	var i: int = 0
+	while i < fila.size():
+		var atual: Vector2i = fila[i]
+		i += 1
+		if atual in saidas:
+			faltam -= 1
+			if faltam == 0:
+				return true
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var prox: Vector2i = atual + d
+			if vistos.has(prox) or sala_bloqueada(prox, loc):
+				continue
+			vistos[prox] = true
+			fila.append(prox)
+	return false
 
 static func _faixa_soleira(celulas: Array[Vector2i]) -> bool:
 	if celulas.is_empty():
