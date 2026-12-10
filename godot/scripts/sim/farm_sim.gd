@@ -1497,7 +1497,7 @@ func catalogo() -> Array:
 	var out: Array = Defs.CATALOGO.duplicate()
 	for id in Defs.MELHORIAS.keys():
 		var deg: Dictionary = prog.proximo_degrau(id)
-		if deg.is_empty() or int(entregas.get("mel_" + id, 0)) > 0:
+		if deg.is_empty() or int(entregas.get("mel_" + id, 0)) > 0 or prog.servicos.has(id):
 			continue
 		out.append({"id": "mel_" + id, "rotulo": "%s (%s)" % [deg.nome, _efeito_melhoria(id, deg)], "preco": int(deg.preco), "qtd": 1, "melhoria": id, "pericia": String(deg.get("pericia", "")), "nivel": int(deg.get("nivel", 0))})
 	return out
@@ -1523,10 +1523,71 @@ const OBRAS_BENTO := ["ampliacao", "mel_casa", "mel_roca", "mel_irrigacao", "mel
 func catalogo_oficina() -> Array:
 	var out: Array = []
 	for id in OBRAS_BENTO:                  # ordem declarada: obras da propriedade primeiro, depois ferramentas e materiais
+		var tool: String = String(id).substr(4) if String(id).begins_with("mel_") else ""
+		if tool in prog.FERRAMENTAS_SERVICO and prog.servicos.has(tool):
+			out.append(_entrada_servico(tool))
+			continue
 		for e in catalogo():
 			if String(e.id) == id:
+				if tool in prog.FERRAMENTAS_SERVICO:
+					e = e.duplicate()
+					e["preco"] = servico_preco(int(e.preco))
+					e["rotulo"] = "%s - servico do Bento: %d dia(s)" % [String(e.rotulo), SERVICO_PRAZO[prog.nivel_mel(tool) + 1]]
+					e["servico"] = "pedido"
 				out.append(e)
 	return out
+
+# ---------------------------------------------------------------- H1: servico fisico de ferramenta (Bento)
+## Preco no balcao do Bento: 15% menos que a encomenda da estrada, em troca de prazo e de usar a ferramenta emprestada (nivel base) ate a retirada.
+const SERVICO_PRAZO := [0, 1, 2, 3]       # dias por degrau alvo (1..3)
+static func servico_preco(preco: int) -> int:
+	return int(roundf(float(preco) * 0.85))
+
+func servico_pronto(tool: String) -> bool:
+	return prog.servicos.has(tool) and day >= int(prog.servicos[tool].pronto)
+
+func _entrada_servico(tool: String) -> Dictionary:
+	var s: Dictionary = prog.servicos[tool]
+	var nome: String = String(Defs.MELHORIAS[tool].niveis[int(s.nivel)].nome)
+	if servico_pronto(tool):
+		return {"id": "retirar_" + tool, "rotulo": "Retirar: %s (pronta)" % nome, "preco": 0, "qtd": 1, "servico": "retirar", "icone_de": tool}
+	return {"id": "aguarda_" + tool, "rotulo": "%s: pronta no dia %d (faltam %d)" % [nome, int(s.pronto), int(s.pronto) - day], "preco": 0, "qtd": 1, "servico": "aguarda", "desabilitado": true, "icone_de": tool}
+
+func _servico_pedir(mid: String) -> Dictionary:
+	var tool: String = mid.substr(4)
+	if not tool in prog.FERRAMENTAS_SERVICO:
+		return {"ok": false, "motivo": "fora_do_servico"}
+	if prog.servicos.has(tool):
+		return {"ok": false, "motivo": "servico_em_curso"}
+	var item: Dictionary = {}
+	for e in catalogo():
+		if String(e.id) == mid:
+			item = e
+	if item.is_empty():
+		return {"ok": false, "motivo": "item_desconhecido"}
+	if String(item.pericia) != "" and nivel(String(item.pericia)) < int(item.nivel):
+		return {"ok": false, "motivo": "nivel_insuficiente"}
+	var preco: int = servico_preco(int(item.preco))
+	if gold < preco:
+		return {"ok": false, "motivo": "sem_moedas"}
+	var alvo: int = prog.nivel_mel(tool) + 1
+	gold -= preco
+	prog.somar("gasto_melhoria", preco)
+	prog.servicos[tool] = {"nivel": alvo, "pronto": day + int(SERVICO_PRAZO[alvo]), "avisado": false}
+	water = mini(water, capacidade_agua())      # a ferramenta emprestada pode ser menor: o excesso nao fica "de graca"
+	_ev("servico_pedido")
+	return {"ok": true, "motivo": "", "pronto": int(prog.servicos[tool].pronto), "prazo": int(SERVICO_PRAZO[alvo])}
+
+func _servico_retirar(id: String) -> Dictionary:
+	var tool: String = id.substr(8)
+	if not prog.servicos.has(tool):
+		return {"ok": false, "motivo": "item_desconhecido"}
+	if not servico_pronto(tool):
+		return {"ok": false, "motivo": "servico_nao_pronto"}
+	prog.melhorias[tool] = int(prog.servicos[tool].nivel)
+	prog.servicos.erase(tool)
+	_ev("servico_retirado")
+	return {"ok": true, "motivo": "", "retirada": tool}
 
 ## MM16-E | Mercearia da Lucia: insumos comuns (sementes da estacao, racao) entregues NO BALCAO; animal por encomenda (chega na manha seguinte,
 ## com a mesma validacao de abrigo). Obras e melhorias estruturais nao passam por aqui (Bento) e o catalogo da estrada segue como fallback.
@@ -1580,6 +1641,10 @@ func comprar_servico(id: String, modo: String) -> Dictionary:
 		return {"ok": false, "motivo": "longe_do_atendimento"}
 	if not lay.sala_aberta(loc, minute):
 		return {"ok": false, "motivo": "loja_fechada"}
+	if modo == "oficina" and id.begins_with("retirar_"):
+		return _servico_retirar(id)
+	if modo == "oficina" and id in ["mel_enxada", "mel_regador"]:
+		return _servico_pedir(id)
 	if modo == "oficina" and not id in OBRAS_BENTO:
 		return {"ok": false, "motivo": "fora_do_servico"}
 	if modo == "mercearia":
@@ -1729,6 +1794,10 @@ func dormir(tarde: bool) -> void:
 			_: inv[k] = int(inv.get(k, 0)) + q
 	aves = Aves.ajustar(aves, galinhas)
 	bando.sync(galinhas)
+	for tool in prog.servicos.keys():                 # H1: servico de ferramenta pronto -> avisa uma vez (a retirada e no balcao)
+		if day >= int(prog.servicos[tool].pronto) and not bool(prog.servicos[tool].avisado):
+			prog.servicos[tool].avisado = true
+			log.append("aviso:Sua %s esta pronta: retire na oficina do Bento" % String(Defs.MELHORIAS[tool].nome).to_lower())
 	var concluiu: bool = false
 	for oid in ObrasProp.avancar(obras, day):
 		_ev("obra_pronta")

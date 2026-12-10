@@ -449,8 +449,23 @@ salas["oficina"]["residente"] = {"id": "bento", "entrada": [11,9], "lugares": [[
 # Nenhuma mudanca de colisao, cultivos, rotas ou save. A arte so entra apos
 # tileset PixelLab completo, manifesto e gate de procedencia.
 superficies = {}
-for _nome, (_x0, _y0, _x1, _y1) in {"praca": (54,17,60,22), "servico": (72,13,76,20)}.items():
+for _nome, (_x0, _y0, _x1, _y1) in {"servico": (72,13,76,20)}.items():
     superficies[_nome] = [[x,y] for y in range(_y0,_y1+1) for x in range(_x0,_x1+1) if rows[y][x]=="p"]
+# H1 (consolidacao): a pedra da praca segue a ELIPSE deformada da propria praca (nao o retangulo que a recortava em quinas retas) e a borda e DESGASTADA:
+# na faixa externa algumas celulas ficam de terra batida (hash fixo, deterministico). Nenhuma colisao/rota muda (so a camada de acabamento sobre 'p').
+_rp = random.Random(5521)
+_pr = []
+for _yy in range(14, 26):
+    for _xx in range(50, 66):
+        if rows[_yy][_xx] != "p":
+            continue
+        _ang = math.atan2((_yy + 0.5 - 20.2) / 3.0, (_xx + 0.5 - 57.5) / 4.7)
+        _k = 1.0 + 0.10 * math.sin(3 * _ang + 0.4) + 0.07 * math.sin(5 * _ang + 1.3)
+        _d = math.sqrt(((_xx + 0.5 - 57.5) / 4.7) ** 2 + ((_yy + 0.5 - 20.2) / 3.0) ** 2) / _k
+        _r = _rp.random()
+        if _d <= 0.62 or (_d <= 0.80 and _r > 0.30) or (_d <= 0.92 and _r > 0.72):
+            _pr.append([_xx, _yy])
+superficies["praca"] = _pr
 # ===================== MM14: pomar, quintal e capim (sobre a base MM13-M do Jarbas; ids e posicoes anteriores preservados) =====================
 # (1) POMAR da fazenda (nordeste, x22..38): 6 laranjeiras colhiveis (safra verao/outono, rebrota 4 dias) em fileiras irregulares, com trilha de colheita,
 #     toco de poda, capim alto nas bordas e uma pedra grande de divisa. Limpa so o que ja estava nessa caixa.

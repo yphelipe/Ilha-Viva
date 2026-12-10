@@ -70,6 +70,12 @@ func _ready() -> void:
 	else:
 		_sessao_pronta = true
 	get_tree().auto_accept_quit = false
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--qa-captura=") or a.begins_with("--qa-mover="):
+			var cap: Node = preload("res://scripts/tests/qa_captura.gd").new()
+			add_child(cap)
+			cap.rodar.call_deferred(self)
+			break
 	if "--qa" in OS.get_cmdline_user_args():
 		var qa: Node = preload("res://scripts/tests/qa_play.gd").new()
 		add_child(qa)

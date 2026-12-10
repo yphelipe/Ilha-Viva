@@ -55,6 +55,7 @@ func _monta(msg: String) -> void:
 		b.name = "item_" + id
 		var preco: Label = Estilo.rotulo(b, fonte, Vector2(LARG - 60 - 46, 7), "%d" % int(e.preco), Color(1, 0.86, 0.45))
 		preco.name = "preco"
+		preco.visible = int(e.preco) > 0 or not e.has("servico")      # retirada/prazo nao mostram "0"
 		preco.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		preco.size = Vector2(40, 10)
 		botoes.append(b)
@@ -81,8 +82,9 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 	var id: String = String(e.id)
 	if Defs.ITENS.has(id):
 		return ItensUi.dados_slot(id, -1, false, Estilo.SLOT_ITEM)
-	if e.has("melhoria") and Art.existe("ui/icone_" + String(e.melhoria)):
-		var ic: Texture2D = Art.tex("ui/icone_" + String(e.melhoria))
+	var ferr: String = String(e.get("icone_de", e.get("melhoria", "")))      # servico do Bento (pedido/retirada/prazo) usa o icone da ferramenta
+	if ferr != "" and Art.existe("ui/icone_" + ferr):
+		var ic: Texture2D = Art.tex("ui/icone_" + ferr)
 		if Estilo.cabe_icone(ic, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM)):
 			return {"icone": ic}
 	if Art.existe("sprites/icone32_" + id):                # animal (galinha): icone PixelLab do proprio catalogo
@@ -95,9 +97,15 @@ func _comprar(id: String) -> void:
 	var r: Dictionary = sim.comprar(id) if modo == "geral" else sim.comprar_servico(id, modo)
 	if r.ok:
 		var no_balcao: bool = modo == "mercearia" and id in sim.INSUMOS_MERCEARIA
+		if modo == "oficina" and id.begins_with("retirar_"):
+			_monta("Retirada! Já está nas suas mãos.")
+			return
+		if modo == "oficina" and r.has("prazo"):
+			_monta("Combinado! Fica pronta em %d dia(s); até lá o Bento empresta uma ferramenta simples." % int(r.prazo))
+			return
 		_monta("Encomendado! Chega amanhã." if modo in ["oficina", "teo"] else ("Comprado! Já está na sua mochila." if no_balcao else "Comprado! Chega amanhã."))
 		return
-	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço.", "fora_de_epoca": "Fora de época: a Lúcia não tem estas sementes agora."}.get(String(r.motivo), "Não foi possível.")
+	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço.", "fora_de_epoca": "Fora de época: a Lúcia não tem estas sementes agora.", "servico_em_curso": "Essa ferramenta já está na oficina.", "servico_nao_pronto": "Ainda não ficou pronta."}.get(String(r.motivo), "Não foi possível.")
 	_atualiza()
 
 func _atualiza() -> void:
@@ -105,7 +113,7 @@ func _atualiza() -> void:
 	for i in range(botoes.size()):
 		var e: Dictionary = entradas[i]
 		var trava: bool = e.has("melhoria") and String(e.pericia) != "" and sim.nivel(String(e.pericia)) < int(e.nivel)
-		botoes[i].disabled = sim.gold < int(e.preco) or trava
+		botoes[i].disabled = sim.gold < int(e.preco) or trava or bool(e.get("desabilitado", false))
 		if trava:
 			botoes[i].text = "%s (exige %s %d)" % [e.rotulo, String(e.pericia), int(e.nivel)]
 			(botoes[i].get_node("preco") as Label).visible = false

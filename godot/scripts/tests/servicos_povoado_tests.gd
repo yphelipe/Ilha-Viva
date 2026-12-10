@@ -103,11 +103,15 @@ func rodar() -> void:
 	check(not f.comprar_servico("mel_enxada", "oficina").ok and f.para_dict() == bf, "enxada nao se compra longe do balcao do Bento")
 	frente(f, Vector2i(12, 5), "oficina")
 	var r1: Dictionary = f.comprar_servico("mel_enxada", "oficina")
-	check(r1.ok and f.gold == 1600 and int(f.entregas.get("mel_enxada", 0)) == 1 and f.prog.nivel_mel("enxada") == 0, "enxada reforcada: cobra 400 no balcao, chega amanha")
+	check(r1.ok and f.gold == 1660 and f.prog.servicos.has("enxada") and f.prog.nivel_mel("enxada") == 0, "enxada reforcada: servico do Bento cobra 340 (15% menos), com prazo")
 	var r2: Dictionary = f.comprar_servico("mel_regador", "oficina")
-	check(r2.ok and f.gold == 1250 and int(f.entregas.get("mel_regador", 0)) == 1, "regador de cobre: cobra 350 no balcao")
+	check(r2.ok and f.gold == 1362 and f.prog.servicos.has("regador"), "regador de cobre: servico cobra 298")
 	f.dormir(true)
-	check(f.prog.nivel_mel("enxada") == 1 and f.prog.nivel_mel("regador") == 1 and f.entregas.is_empty(), "ferramentas melhoradas chegam na manha seguinte")
+	frente(f, Vector2i(12, 5), "oficina")
+	f.minute = 600.0
+	check(f.servico_pronto("enxada") and f.servico_pronto("regador") and f.prog.nivel_mel("enxada") == 0, "no dia seguinte estao prontas, mas so valem apos a retirada")
+	check(f.comprar_servico("retirar_enxada", "oficina").ok and f.comprar_servico("retirar_regador", "oficina").ok, "retirada no balcao")
+	check(f.prog.nivel_mel("enxada") == 1 and f.prog.nivel_mel("regador") == 1 and f.prog.servicos.is_empty() and f.entregas.is_empty(), "ferramentas melhoradas depois da retirada (detalhes em servico_ferramenta_tests)")
 	var fv: FarmSim = FarmSim.new()
 	fv.gold = 5000
 	frente(fv, Vector2i(12, 5), "oficina")

@@ -259,6 +259,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/servicos_povoado_tests.gd 2>&1 | tee servicos.log
           grep -qx SERVICOS_POVOADO_OK servicos.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' servicos.log; then exit 1; fi
+      - name: Servico fisico de ferramenta (prazo, emprestimo sem softlock, retirada, save)
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/servico_ferramenta_tests.gd 2>&1 | tee servico_ferr.log
+          grep -qx SERVICO_FERRAMENTA_OK servico_ferr.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' servico_ferr.log; then exit 1; fi
       - name: Nova carreira MM16-E (abertura, saves antigos, comercio por oficio, primeira compra a pe)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/inicio_carreira_tests.gd 2>&1 | tee inicio.log

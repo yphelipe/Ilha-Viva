@@ -133,6 +133,9 @@ const TUTORIAL := ["chegada", "lavrar", "plantar", "regar", "galinheiro", "colhe
 var stats: Dictionary = {}
 var missoes_ok: Array = []
 var melhorias: Dictionary = _padrao()
+## H1: servicos fisicos de ferramenta no Bento: tool -> {nivel (alvo), pronto (dia absoluto), avisado}. Enquanto ha servico a ferramenta de uso e a EMPRESTADA (nivel base): nunca indisponivel (sem softlock).
+var servicos: Dictionary = {}
+const FERRAMENTAS_SERVICO: Array = ["enxada", "regador"]
 var historia_vista: Array = []            # marcos de historia ja exibidos ("intro", "teo_1"...)
 
 static func missao(id: String) -> Dictionary:
@@ -240,18 +243,25 @@ func proximo_degrau(id: String) -> Dictionary:
 	var n: int = nivel_mel(id)
 	return niveis[n + 1] if n + 1 < niveis.size() else {}
 
+## Nivel que vale para o USO: ferramenta no servico do Bento = a emprestada (base). O nivel real (nivel_mel) so sobe na retirada.
+func nivel_efetivo(id: String) -> int:
+	return 0 if servicos.has(id) else nivel_mel(id)
+
 func capacidade_regador() -> int:
-	return int(Defs.MELHORIAS.regador.niveis[nivel_mel("regador")].cap)
+	return int(Defs.MELHORIAS.regador.niveis[nivel_efetivo("regador")].cap)
 
 func reducao_enxada() -> int:
-	return int(Defs.MELHORIAS.enxada.niveis[nivel_mel("enxada")].reducao)
+	return int(Defs.MELHORIAS.enxada.niveis[nivel_efetivo("enxada")].reducao)
 
 func bonus_vara() -> int:
 	return int(Defs.MELHORIAS.vara.niveis[nivel_mel("vara")].bonus)
 
 # ---------------------------------------------------------------- save
 func para_dict() -> Dictionary:
-	return {"stats": stats.duplicate(), "missoes": missoes_ok.duplicate(), "melhorias": melhorias.duplicate(), "historia": historia_vista.duplicate()}
+	var d: Dictionary = {"stats": stats.duplicate(), "missoes": missoes_ok.duplicate(), "melhorias": melhorias.duplicate(), "historia": historia_vista.duplicate()}
+	if not servicos.is_empty():
+		d["servicos"] = servicos.duplicate(true)       # campo opcional: saves antigos nao o tem
+	return d
 
 static func validar(d: Variant) -> String:
 	if not d is Dictionary:
@@ -283,6 +293,20 @@ static func validar(d: Variant) -> String:
 			return "melhoria desconhecida: " + str(k)
 		if float(me[k]) < 0.0 or float(me[k]) >= float(Defs.MELHORIAS[k].niveis.size()) or float(me[k]) != floorf(float(me[k])):
 			return "nivel de melhoria fora de faixa: " + str(k)
+	var sv: Variant = d.get("servicos", {})
+	if not sv is Dictionary:
+		return "servicos invalidos"
+	for k in sv.keys():
+		var e: Variant = sv[k]
+		if not k is String or not k in FERRAMENTAS_SERVICO or not e is Dictionary:
+			return "servico desconhecido: " + str(k)
+		if not (e.get("nivel", null) is int or e.get("nivel", null) is float) or not (e.get("pronto", null) is int or e.get("pronto", null) is float):
+			return "servico malformado: " + str(k)
+		var alvo: float = float(e.nivel)
+		if alvo != floorf(alvo) or alvo != float(me.get(k, 0)) + 1.0 or alvo >= float(Defs.MELHORIAS[k].niveis.size()):
+			return "servico fora de sequencia: " + str(k)
+		if float(e.pronto) < 0.0 or float(e.pronto) > 1.0e7 or float(e.pronto) != floorf(float(e.pronto)):
+			return "prazo de servico invalido: " + str(k)
 	var hv: Variant = d.get("historia", [])
 	if not hv is Array:
 		return "historia invalida"
@@ -301,6 +325,10 @@ func de_dict(d: Dictionary) -> void:
 	melhorias = _padrao()
 	for k in d.get("melhorias", {}).keys():
 		melhorias[String(k)] = int(d.melhorias[k])
+	servicos = {}
+	for k in d.get("servicos", {}).keys():
+		var e: Dictionary = d.servicos[k]
+		servicos[String(k)] = {"nivel": int(e.nivel), "pronto": int(e.pronto), "avisado": bool(e.get("avisado", false))}
 	historia_vista = []
 	for h in d.get("historia", []):
 		historia_vista.append(String(h))
