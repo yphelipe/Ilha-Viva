@@ -117,8 +117,29 @@ for arq, ctx, motor, rid, w, h in ((casa, ctx_c, "bitforge", "fachada_casad_p1",
     # Apenas dry-run. Não altera manifesto, saldo nem autoriza custo novo.
     ev = dict(env, LOT=ctx["lote"], MOTOR=motor, PALETA=arq, STYLE_REF=casa if arq == casa else "", INIT_REF="", VIEW="side" if arq == casa else "")
     rr = subprocess.run([sys.executable, "tools/gen_sprite.py", rid, str(w), str(h), ctx["familia"], ctx["categoria"], "front facing wooden farmhouse" if arq == casa else "shopkeeper portrait with glasses and low bun"], capture_output=True, text=True, env=ev)
-    check("dry-run referencia autorizada: " + rid, rr.returncode == 0 and "DRY-RUN" in rr.stdout, rr.stdout + rr.stderr)
+    if arq == casa:
+        check("Bitforge: casa_d 256x192 nao cabe em 96x104; recusa local antes de pagar", rr.returncode == 2 and "style_image: canvas incompativel" in rr.stdout and "DRY-RUN" not in rr.stdout, rr.stdout + rr.stderr)
+        ev = dict(ev, MOTOR="pixflux", STYLE_REF="")
+        rr = subprocess.run([sys.executable, "tools/gen_sprite.py", rid, str(w), str(h), ctx["familia"], ctx["categoria"], "front facing wooden farmhouse"], capture_output=True, text=True, env=ev)
+    check("dry-run paleta restrita autorizada: " + rid, rr.returncode == 0 and "DRY-RUN" in rr.stdout, rr.stdout + rr.stderr)
     corpo = {"description": M.ESTILO[ctx["familia"]] + "test", "image_size": {"width": w, "height": h}, "outline": M.OUTLINE, "isometric": False, "color_image": M.b64(arq)}
     check("PNG inteiro nao pode fingir ser paleta restrita", any("paleta derivada" in e for e in M.validar(ctx["endpoint"], corpo, ctx["familia"], {"/color_image": arq}, contexto=ctx)))
 check("trava de interiores preservada", json.load(open("tools/bloqueio_interiores.json"))["ativo"])
+# MM17 | 422 real: style 256x192 vs 112x96; init 112x96 vs 104x96.
+# Prova positiva com a propria referencia de 32px aprovada, sem pagar.
+prot = "godot/art/characters/fazendeira_b/Idle_rotations_south.png"
+for endpoint, campo in (("/create-image-bitforge", "style_image"), ("/create-image-pixflux", "init_image")):
+    corpo = {"description": M.ESTILO["objeto"] + "test", "image_size": {"width": 32, "height": 32},
+             "outline": M.OUTLINE, "isometric": False, "color_image": M.b64(prot), campo: M.b64(prot)}
+    origens = {"/color_image": prot, "/" + campo: prot}
+    check("canvas correto permitido: " + campo, M.validar(endpoint, corpo, "objeto", origens) == [], M.validar(endpoint, corpo, "objeto", origens))
+    maior = dict(corpo, image_size={"width": 64, "height": 32})
+    check("canvas divergente recusado: " + campo, any(campo + ": canvas incompativel" in e for e in M.validar(endpoint, maior, "objeto", origens)))
+    # Paleta derivada pode ser 1xN: não deve entrar na restrição de canvas.
+    p = M.paleta_png([prot], ".pl_tmp/paleta/test_canvas.png")
+    cp = dict(corpo, color_image=M.b64(p))
+    check("faixa de paleta continua independente do canvas", not M.validar_dimensoes_referencia(endpoint, cp))
+    check("bytes invalidos nao estouram o preflight", any("imagem invalida" in e for e in M.validar_dimensoes_referencia(endpoint, dict(corpo, **{campo: {"type": "base64", "base64": "!"}}))))
+import check_culturas_ativas as CCA
+check("gate de culturas ativas, controles positivo e negativo", CCA.selftest())
 sys.exit(1 if fails else 0)

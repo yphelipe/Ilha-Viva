@@ -38,6 +38,13 @@ jobs:
         run: python tools/check_materiais_terreno.py
       - name: Procedencia da arte (manifesto, hash, ledger, reserva)
         run: python tools/check_art.py
+      - name: "MM17 - auditoria de culturas ativas (divida conhecida e teste do gate)"
+        run: |
+          python tools/check_culturas_ativas.py --test
+          python tools/check_culturas_ativas.py --baseline-temporaria | tee culturas_ativas.log
+          # Excecao temporaria apenas para as 4 chaves/hashes ja reprovadas.
+          # Bloqueia novas regressoes e reclassificacao dos mesmos bytes.
+          # Ao corrigir a serie, remover baseline e rodar gate estrito sem flag.
       - name: "MM15 - ativacao de interiores: planta, migracao e arte rastreavel"
         run: python tools/check_interiores_continuos.py
       - name: Procedencia de composicoes locais (reproduz e confere hash)
