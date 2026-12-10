@@ -356,6 +356,7 @@ func _abrir_criacao() -> void:
 		sim.nome = n
 		sim.fazenda = f
 		sim.roupa = c.roupa
+		sim.avatar = c.avatar
 		world.redesenhar()
 		_loc_vista = ""
 		pausado = false

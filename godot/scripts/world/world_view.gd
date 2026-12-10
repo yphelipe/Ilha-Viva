@@ -4,6 +4,8 @@ extends Node2D
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Animacoes = preload("res://scripts/world/catalogo_animacoes.gd")
+const Apoio = preload("res://scripts/world/apoio_solo.gd")
+const Avatares = preload("res://scripts/sim/avatares.gd")
 const SalaModular = preload("res://scripts/world/sala_modular.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
@@ -618,7 +620,7 @@ func _atualiza_estufa_sala() -> void:
 
 ## Contagem sem varrer arquivos; a fonte é o catálogo versionado.
 func _quadros(estado: String, d: String) -> int:
-	return Animacoes.quadros("fazendeira_b", estado, d).size()
+	return Animacoes.quadros(_rig_jogador(), estado, d).size()
 
 ## Quadro parado de frente da protagonista (previa na criacao de personagem).
 func textura_previa() -> Texture2D:
@@ -634,39 +636,26 @@ func aplicar_aparencia(roupa: int) -> void:
 
 ## Moradores com arte PixelLab propria (personagem + caminhada); os demais usam o rig recolorido provisorio.
 const ARTE_PROPRIA: Array = ["teo", "bento", "lucia"]
-var _pad_base: Dictionary = {}   # caminho -> linhas transparentes abaixo dos pes
-
 func _tex_morador(id: String, estado: String, dir: String, t: float) -> Texture2D:
 	return Animacoes.por_tempo(id, estado, dir, t)
 
 func _espelha_proprio(id: String, facing: String) -> bool:
 	return Animacoes.espelha(id, facing)
 
-## Mantem os pes do morador no mesmo ponto do jogador: parado pousa em 0, andando 4 px acima (como o rig da fazendeira).
-func _ancora_propria(tx: Texture2D, andando: bool) -> Vector2:
-	var k: String = tx.resource_path
-	if not _pad_base.has(k):
-		var im: Image = tx.get_image()
-		var b: int = im.get_height()
-		var achou: bool = false
-		while b > 0 and not achou:
-			for x in range(im.get_width()):
-				if im.get_pixel(x, b - 1).a > 0.1:
-					achou = true
-					break
-			if not achou:
-				b -= 1
-		_pad_base[k] = b
-	var pouso: int = -4 if andando else 0
-	return Vector2(-tx.get_width() * 0.5, pouso - int(_pad_base[k])).round()
+## Repouso e caminhada terminam no mesmo ponto de apoio físico.
+func _ancora_propria(tx: Texture2D, _andando_agora: bool) -> Vector2:
+	return Apoio.deslocamento(tx)
+
+func _rig_jogador() -> String:
+	return Avatares.rig(String(sim.avatar)) if sim != null else Avatares.rig(Avatares.PADRAO)
 
 func _tex_jogador(estado: String, dir: String, t: float) -> Texture2D:
-	return Animacoes.por_tempo("fazendeira_b", estado, dir, t)
+	return Animacoes.por_tempo(_rig_jogador(), estado, dir, t)
 
 ## Uma única duração para a animação e o bloqueio de input.
 var _anim_duracao: float = 0.0
 func tocar_acao(nome: String) -> float:
-	_anim_duracao = Animacoes.duracao("fazendeira_b", nome, String(sim.facing))
+	_anim_duracao = Animacoes.duracao(_rig_jogador(), nome, String(sim.facing))
 	_anim_t = 0.0
 	_anim_acao = nome if _anim_duracao > 0.0 else ""
 	return _anim_duracao if _anim_duracao > 0.0 else 0.57
@@ -765,7 +754,7 @@ func atualizar(dt: float) -> void:
 	var tx: Texture2D = _tex_jogador(estado, sim.facing, _anim_t if _anim_acao != "" else _frame_t)
 	jogador.texture = tx
 	if tx != null:
-		jogador.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
+		jogador.offset = Apoio.deslocamento_acao(tx, _rig_jogador(), String(sim.facing)) if _anim_acao != "" else Apoio.deslocamento(tx)
 	jogador.position = pos_visual(sim.pos).round()
 	_atualiza_galinhas(dt)
 	_atualiza_rebanho()
@@ -1075,7 +1064,7 @@ func _inicia_galinhas() -> void:
 		var sp: Sprite2D = Sprite2D.new()
 		sp.texture = tx
 		sp.centered = false
-		sp.position = Vector2(-tx.get_width() * 0.5, 2 - tx.get_height()).round()
+		sp.position = Apoio.deslocamento(tx)
 		no.add_child(Sombra.new(5.0, 2.0, 0.2))
 		no.add_child(sp)
 		mundo.add_child(no)
@@ -1102,18 +1091,10 @@ func _atualiza_galinhas(dt: float) -> void:
 		var ave: Dictionary = _bando.birds[i]
 		g.no.position = ave.pos.round()
 		g.sp.flip_h = ave.flip
-		# Apresentacao PROVISORIA sem arte nova (frames PixelLab de caminhada/bicar nao gerados): pulinho de 1 px inteiro ao andar, 1 px abaixo ao
-		# descansar e uma bicada (1 px) periodica quando parada. Nenhum pixel e escalado; a arte final do fluxo animal substitui isto.
-		var dy: int = 0
-		match String(ave.estado):
-			"andando":
-				dy = -1 if (int(_hen_t * 8.0) + i) % 2 == 0 else 0
-			"descansando":
-				dy = 1
-			_:
-				dy = 1 if fmod(_hen_t + float(i) * 1.7, 3.1) < 0.26 else 0
+		# Sem quadros próprios de caminhada/bicar: manter contato com solo.
+		# Não simular salto de 1px para esconder ausência de animação.
 		var tx_g: Texture2D = g.sp.texture
-		g.sp.position = Vector2(-tx_g.get_width() * 0.5, 2 - tx_g.get_height() + dy).round()
+		g.sp.position = Apoio.deslocamento(tx_g)
 
 ## MM14-C | Zebus da campina: quadros PixelLab reais (repouso + caminhada de 8 quadros por direcao), 48x48 com o pe na linha 44. Quadro da caminhada = distancia percorrida / CICLO_PX.
 var _zebus: Array = []
@@ -1145,6 +1126,7 @@ func _atualiza_rebanho() -> void:
 		var tx: Texture2D = Animacoes.por_indice("zebu_f1", "walk", String(a.facing), q)
 		if tx != null:
 			z.sp.texture = tx
+			z.sp.position = Apoio.deslocamento(tx)
 		z.no.position = Vector2(a.pos).round()
 
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
@@ -1157,19 +1139,23 @@ func _atualiza_moradores(dt: float) -> void:
 		var st: Dictionary = residente if interno else sim.vizinhos.estado[id]
 		m.no.visible = interno or (_exterior_visivel() and bool(st.get("presente",false)))
 		if not m.no.visible:
+			m.erase("ultima_pos")
+			m.erase("ultimo_local")
 			continue
-		var anda: bool = bool(st.andando) if interno else sim.vizinhos.andando(id)
+		var posicao: Vector2 = Vector2(st.pos)
+		var local_ator: String = sim.loc if interno else "fazenda"
+		var caminho_ativo: bool = bool(st.andando) if interno else sim.vizinhos.andando(id)
+		var anda: bool = caminho_ativo and String(m.get("ultimo_local", "")) == local_ator and posicao.distance_to(Vector2(m.get("ultima_pos", posicao))) > 0.001
+		m.ultima_pos = posicao
+		m.ultimo_local = local_ator
 		m.t = (float(m.t) + dt) if anda else 0.0
 		var proprio: bool = String(id) in ARTE_PROPRIA
 		var tx: Texture2D = _tex_morador(String(id), "walk" if anda else "", String(st.facing), float(m.t)) if proprio \
-			else _tex_jogador("walk" if anda else "", String(st.facing), float(m.t))
+			else Animacoes.por_tempo(Avatares.rig(Avatares.PADRAO), "walk" if anda else "", String(st.facing), float(m.t))
 		m.sp.texture = tx
 		m.sp.flip_h = proprio and _espelha_proprio(String(id), String(st.facing))
 		if tx != null:
-			if proprio:
-				m.sp.offset = _ancora_propria(tx, anda)
-			else:
-				m.sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
+			m.sp.offset = Apoio.deslocamento(tx)
 		m.no.position = (pos_visual(Vector2(st.pos)) if interno else Vector2(st.pos)).round()
 
 ## Atendente fixa da sala (MM12-1): arte propria (quadro SUL do candidato), parada atras do balcao dentro do horario; sem caminhada.
@@ -1194,7 +1180,7 @@ func _atualiza_atendente() -> void:
 		var tx: Texture2D = Art.tex(String(at.get("arte", "sprites/%s_balcao" % ("lojista" if aid == "lucia" else aid))))
 		sp.texture = tx
 		if tx != null:
-			sp.offset = Vector2(-tx.get_width() * 0.5, -tx.get_height() + 2).round()
+			sp.offset = Apoio.deslocamento(tx)
 		no.add_child(sp)
 		mundo.add_child(no)
 		_atendentes[aid] = no

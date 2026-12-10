@@ -10,6 +10,7 @@ const Touch = preload("res://scripts/ui/touch.gd")
 const Criacao = preload("res://scripts/ui/criacao.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
+const Avatares = preload("res://scripts/sim/avatares.gd")
 var checks: int = 0
 var falhas: int = 0
 var fonte: Font
@@ -389,6 +390,11 @@ func _criacao() -> void:
 	c.abrir(fonte, "Fazendeira", "Minha Fazenda")
 	await process_frame
 	_layout_ok(c, _painel_de(c), "criacao")
+	check(_achar(c, "avatar_feminino") != null and _achar(c, "avatar_masculino") != null, "seletor de avatar existe")
+	check(not (_achar(c, "avatar_feminino") as Button).disabled and (_achar(c, "avatar_masculino") as Button).disabled == not Avatares.disponivel("masculino"), "masculino so habilita com rig completo")
+	if not Avatares.disponivel("masculino"):
+		c.escolher_avatar("masculino")
+		check(c.avatar == "feminino", "sem rig masculino nao inventa substituto")
 	var res: Array = []
 	c.concluido.connect(func(n: String, f: String) -> void: res.append([n, f]))
 	c.campo_nome.text = "   "

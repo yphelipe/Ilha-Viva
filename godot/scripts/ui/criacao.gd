@@ -5,12 +5,15 @@ const Estilo = preload("res://scripts/ui/estilo.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
+const Avatares = preload("res://scripts/sim/avatares.gd")
 signal concluido(nome: String, fazenda: String)
 var fonte: Font
 var campo_nome: LineEdit
 var campo_fazenda: LineEdit
 var aviso: Label
 var roupa: int = 0
+var avatar: String = Avatares.PADRAO
+var _botoes_avatar: Dictionary = {}
 var previa: TextureRect
 var _amostras: Array = []
 const LARG: float = 440.0
@@ -52,7 +55,15 @@ func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null,
 	previa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	previa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	np.add_child(previa)
-	Estilo.rotulo(np, fonte, Vector2(14, 146), "Escolha o nome e a roupa.", Color(0.8, 0.74, 0.6))
+	Estilo.rotulo(np, fonte, Vector2(14, 146), "Personagem", Color(1, 0.86, 0.45))
+	for i in range(2):
+		var id: String = ["feminino", "masculino"][i]
+		var b: Button = Estilo.botao(np, fonte, Vector2(14 + i * 104, 160), Vector2(100, 20), "", func() -> void: escolher_avatar(id), false)
+		b.name = "avatar_" + id
+		_botoes_avatar[id] = b
+	if not Avatares.disponivel("masculino"):
+		Estilo.rotulo(np, fonte, Vector2(14, 183), "Masculino: arte em produção.", Color(0.8, 0.74, 0.6))
+	_atualizar_avatar()
 	escolher_roupa(roupa)
 	_montar_perfil(np)
 	Estilo.botao(np, fonte, Vector2(LARG - 112, ALT - 32), Vector2(98, 22), "Começar", confirmar, false).name = "comecar"
@@ -107,6 +118,22 @@ func _atualizar_perfil() -> void:
 	_botao_intro.text = "Introdução: pular" if perfil.pular_intro else "Introdução: assistir"
 
 
+func escolher_avatar(id: String) -> void:
+	if not Avatares.disponivel(id):
+		return
+	avatar = id
+	if campo_nome.text in ["Fazendeira", "Fazendeiro"]:
+		campo_nome.text = "Fazendeiro" if avatar == "masculino" else "Fazendeira"
+	_atualizar_avatar()
+
+func _atualizar_avatar() -> void:
+	for id in _botoes_avatar:
+		var b: Button = _botoes_avatar[id]
+		b.text = ("* " if avatar == id else "") + ("Feminino" if id == "feminino" else "Masculino")
+		b.disabled = not Avatares.disponivel(String(id))
+	if previa != null:
+		previa.texture = Avatares.previa(avatar)
+
 func escolher_roupa(i: int) -> void:
 	if not Aparencia.valida(i):
 		return
@@ -149,6 +176,9 @@ func confirmar() -> void:
 		return
 	if f == "":
 		aviso.text = "O nome da fazenda não é válido."
+		return
+	if not Avatares.disponivel(avatar):
+		aviso.text = "Personagem ainda indisponível."
 		return
 	if not Perfis.valido(perfil):
 		aviso.text = "Selecione um perfil válido."

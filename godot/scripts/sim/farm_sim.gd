@@ -14,6 +14,7 @@ const SalaSave = preload("res://scripts/sim/sala_save.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
+const Avatares = preload("res://scripts/sim/avatares.gd")
 const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
 const LagoaPeixes = preload("res://scripts/sim/lagoa_peixes.gd")
 
@@ -58,6 +59,7 @@ var cenas_vistas: Array = []               # MM17-H1-C5: ids das cutscenes ja ex
 var lagoa_estoque: Dictionary = {}         # MM17-H1: estoque finito por especie (LagoaPeixes); vazio = cheio (saves antigos)
 var vizinhos: RefCounted
 var prog: RefCounted = Progresso.new()    # estatisticas, missoes, melhorias, marcos de historia
+var avatar: String = Avatares.PADRAO
 var nome: String = "Fazendeira"
 var roupa: int = 0                         # indice da paleta de roupa da protagonista (criacao de personagem; ver world/aparencia.gd)
 var fazenda: String = "Minha Fazenda"
@@ -2040,6 +2042,11 @@ func para_dict() -> Dictionary:
 		d.silo = silo
 		if not gado.is_empty():
 			d.gado = Gado.normalizar(gado)
+	if avatar != Avatares.PADRAO:
+		d.versao = Defs.SAVE_VERSION_AVATAR
+		d.avatar = avatar
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2049,8 +2056,11 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR]:
 		return "versao desconhecida: %s" % str(d.versao)
+	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
+		if int(d.versao) != Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
+			return "avatar indisponivel ou invalido"
 	if d.has("inicio") and not Defs.INICIOS.has(String(d.inicio)):
 		return "inicio desconhecido"
 	if int(d.versao) >= Defs.SAVE_VERSION_CARREIRA and (d.has("carreira") or int(d.versao) == Defs.SAVE_VERSION_CARREIRA):
@@ -2287,6 +2297,7 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("feira_feitas", {}).keys():
 		var fv: Dictionary = d.feira_feitas[k]
 		feira_feitas[String(k)] = {"item": String(fv.get("item", "")), "posicao": int(fv.posicao), "pontos": int(fv.get("pontos", 0)), "ouro": int(fv.ouro)}
+	avatar = String(d.get("avatar", Avatares.PADRAO))
 	roupa = int(d.get("roupa", 0)); nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
 	chocando = []; pintos = []
 	for v in d.get("chocando", []):
