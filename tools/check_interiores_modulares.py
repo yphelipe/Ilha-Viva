@@ -23,6 +23,13 @@ def checar(arq, mod, cid, erros, man, led):
     if doc.get("estado") != "piloto_candidato_nao_aprovado":
         erros.append(f"piloto {arq} nao pode declarar aprovacao")
     sala = doc["sala"]
+    if arq == "casa_casad_modular":
+        if sala["modular"].get("altura_parede") != 4 or sala["h"] != 18:
+            erros.append("piloto casa_d: altura de parede precisa ser 64 px")
+        g = sala["modular"]["grade"]
+        for x, y in ((2, 0), (12, 5)):
+            if not all(g[y + d][x] == "#" for d in range(4)) or g[y + 4][x] in "# ":
+                erros.append("piloto casa_d: parede alta sem piso na base")
     r = gate.relatorio(sala)
     erros += [f"{arq} circulacao: " + e for e in r["erros"]]
     erros += [f"{arq} estrutura: " + e for e in gate.validar_estrutura(cid, sala, doc["estrutura"])]

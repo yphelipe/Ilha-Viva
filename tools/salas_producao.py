@@ -41,9 +41,9 @@ def bloqueia(rect):
     return [[x, y] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
 
 
-def montar(id_planta, nome, pisos, paredes, portas, soleira, moveis_visuais, moveis=None, laterais=None, **extras):
+def montar(id_planta, nome, pisos, paredes, portas, soleira, moveis_visuais, moveis=None, laterais=None, altura_parede=2, **extras):
     """moveis_visuais: {id_movel: {"sprite": "sprites/...", "tipo": "balcao"}} (id da planta); o resto do movel (retangulo) vem da planta."""
-    prod = pp.produzir(id_planta)
+    prod = pp.produzir(id_planta, altura_parede)
     g = grade(prod)
     objetos, vis = [], []
     # `moveis` (opcional) substitui os retangulos da planta do Jarbas: a pegada passa a ser medida sobre os sprites reais (planta ajustada a arte).
@@ -59,6 +59,8 @@ def montar(id_planta, nome, pisos, paredes, portas, soleira, moveis_visuais, mov
     sala = {"nome": nome, "w": prod["w"], "h": prod["h"], "rows": mascara(g), "arte": "",
             "modular": {"grade": g, "pisos": pisos, "paredes": paredes, "portas": portas, "soleira": soleira, **({"laterais": laterais} if laterais else {})},
             "moveis": vis, "objetos": objetos, "saida": prod["saida"], "spawn": prod["spawn"]}
+    if altura_parede != 2:
+        sala["modular"]["altura_parede"] = altura_parede
     sala.update(extras)
     return sala, prod
 

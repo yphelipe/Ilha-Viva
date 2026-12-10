@@ -13,10 +13,34 @@ func ok(c: bool, m: String) -> void:
 func _init() -> void:
 	# (arquivo, celula de piso do 1o comodo, celula de piso do 2o comodo): comodos com identidade propria nao podem ter o mesmo pixel de piso
 	var total := 0
-	for cfg in [["mercearia_modular", Vector2i(2, 10), Vector2i(3, 3)], ["casa_casad_modular", Vector2i(2, 4), Vector2i(11, 10)]]:
+	_testar_rosto_alto()
+	for cfg in [["mercearia_modular", Vector2i(2, 10), Vector2i(3, 3)], ["casa_casad_modular", Vector2i(2, 6), Vector2i(11, 14)]]:
 		total += _piloto(String(cfg[0]), cfg[1], cfg[2])
 	print("sala_modular TOTAL: celulas de piso=%d, falhas=%d" % [total, falhas])
 	quit(1 if falhas > 0 else 0)
+
+## Prova de altura real e pixels nativos: topo e rodape originais, sem vigas
+## repetidas no miolo. Uma mutacao que volta a parede para 32px deve falhar.
+func _testar_rosto_alto() -> void:
+	var tx: Texture2D = Art.tex("sprites/kit_casad_rosto")
+	if tx == null:
+		ok(false, "kit de rosto ausente")
+		return
+	var src: Image = tx.get_image()
+	if src.is_compressed():
+		src.decompress()
+	src.convert(Image.FORMAT_RGBA8)
+	var im: Image = SalaModular._rosto_alto(src)
+	ok(im != null and im.get_size() == Vector2i(32, 64), "rosto de 64px nativos")
+	if im == null or im.get_size() != Vector2i(32, 64):
+		return
+	var iguais: bool = true
+	for y in range(64):
+		var sy: int = y if y < 8 else (21 + y - 53 if y >= 53 else 8 + (y - 8) % 13)
+		for x in range(32):
+			if im.get_pixel(x, y) != src.get_pixel(x, sy):
+				iguais = false
+	ok(iguais, "todo pixel da parede de 64px vem do kit original; viga e rodape nao se repetem")
 
 func _piloto(arq: String, c1: Vector2i, c2: Vector2i) -> int:
 	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/pilotos/%s.json" % arq))
@@ -27,6 +51,23 @@ func _piloto(arq: String, c1: Vector2i, c2: Vector2i) -> int:
 	if im == null:
 		return 0
 	ok(im.get_size() == Vector2i(int(sd.w) * 16, int(sd.h) * 16), "tamanho da casca = grade x 16 px")
+	if arq == "casa_casad_modular":
+		ok(int(sd.modular.get("altura_parede", 0)) == 4 and int(sd.h) == 18, "casa: planta candidata de 4 celulas de parede")
+		var face: Image = SalaModular._rosto_alto(Art.tex("sprites/kit_casad_rosto").get_image())
+		# x=2 na parede de fundo da sala/cozinha; x=12 no fundo do quarto.
+		# Verifica cada pixel real da parede, inclusive que a faixa do rodape
+		# aparece somente junto ao piso. Nao aceita somente dimensao de PNG.
+		if face != null:
+			for ponto in [Vector2i(2, 0), Vector2i(12, 5)]:
+				var igual: bool = true
+				for yy in range(64):
+					for xx in range(16):
+						if im.get_pixel(ponto.x * 16 + xx, ponto.y * 16 + yy) != face.get_pixel(xx, yy):
+							igual = false
+				ok(igual, "parede real 64px sem rodape intermediario em " + str(ponto))
+		var invalida: Dictionary = sd.duplicate(true)
+		invalida.modular.altura_parede = 3
+		ok(SalaModular.compor(invalida, Art.tex) == null, "altura nao suportada recusada")
 	var g: Array = sd.modular.grade
 	# 1) cada celula de piso tem pixel opaco; vazio externo mantem a cor de vazio
 	var vazias := 0

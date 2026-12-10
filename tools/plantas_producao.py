@@ -3,7 +3,8 @@ Ajuste unico, documentado (a arte e produzida por componentes, nao por uma ilust
   - toda parede com piso imediatamente ao sul (parede de fundo e divisorias horizontais) ganha 2 celulas de espessura: o rosto da parede tem 32 px
     (altura projetada) e a PEGADA fisica continua sendo as celulas '#'. Paredes verticais e muros sul ficam com 1 celula (topo/corte).
   - portas internas em parede horizontal passam a ter 2 celulas de profundidade (a abertura atravessa a parede espessada).
-Nada mais muda: comodos, moveis, saidas e spawn sao deslocados pelo mesmo mapa de linhas. Sem I/O de arte, sem API.
+O piloto casa_d pode pedir 4 celulas (64 px), sem mudar as outras plantas. Linhas mistas ganham piso adicional no comodo vizinho;
+moveis, saidas e spawn sao deslocados pelo mesmo mapa de linhas. Sem I/O de arte, sem API.
 """
 import json
 from pathlib import Path
@@ -21,8 +22,10 @@ def _norm(rows, w):
     return [r.ljust(w) for r in rows]
 
 
-def espessar(p):
+def espessar(p, altura_parede=2):
     """Retorna dict de producao: rows (str por linha), mapa_y (linha original -> lista de linhas novas), w, h."""
+    if type(altura_parede) is not int or altura_parede not in (2, 4):
+        raise ValueError("altura de parede suportada: 2 ou 4 celulas")
     w = p["w"]
     rows = _norm(p["rows"], w)
     saida, mapa = [], {}
@@ -33,14 +36,15 @@ def espessar(p):
         mapa[y] = [len(saida)]
         saida.append(r)
         if face:
-            saida.append(r)
-            mapa[y].append(len(saida) - 1)
+            for _ in range(altura_parede - 1):
+                saida.append(r)
+                mapa[y].append(len(saida) - 1)
     return {"w": w, "h": len(saida), "rows": saida, "mapa": mapa}
 
 
-def produzir(id_planta):
+def produzir(id_planta, altura_parede=2):
     p = _carregar()[id_planta]
-    e = espessar(p)
+    e = espessar(p, altura_parede)
     mapa = e["mapa"]
     def y0(y): return mapa[y][0]
     def y1(y): return mapa[y][-1]

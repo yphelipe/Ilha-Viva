@@ -1,7 +1,7 @@
 extends RefCounted
 ## MM17-INT | Monta a CASCA de uma sala (pisos por comodo, rostos de parede, divisorias, portas, soleira) a partir de COMPONENTES independentes
 ## (kits PixelLab em art/sprites/kit_*) e da grade da planta (`modular.grade`). Nao desenha nada: so cola pixels dos componentes (sem escalar,
-## sem recolorir). A altura projetada da parede (32 px) e dada pela espessura de 2 celulas na planta; a PEGADA fisica continua sendo o '#'.
+## sem recolorir). Parede padrao 32 px; piloto casa_d pode declarar 64 px (4 celulas). A PEGADA fisica continua sendo o '#'.
 ## Moveis NAO entram aqui: sao sprites independentes ordenados por Y com o jogador (world_view).
 ##
 ## grade (uma string por linha, 1 caractere por celula de 16 px): '#' parede fisica | ' ' vazio externo | letra = piso do comodo (pisos[letra])
@@ -50,12 +50,52 @@ static func _img(tex_de: Callable, caminho: String) -> Image:
 	im.convert(Image.FORMAT_RGBA8)
 	return im
 
+## Estende a parede por COPIA de pixels, sem resize: viga original de 8 px, reboco
+## nativo de 13 px repetido somente no miolo, rodape original de 11 px uma unica vez.
+static func _rosto_alto(src: Image) -> Image:
+	if src.get_size() != Vector2i(32, 32):
+		return null
+	var im: Image = Image.create(32, 64, false, Image.FORMAT_RGBA8)
+	im.blit_rect(src, Rect2i(0, 0, 32, 8), Vector2i.ZERO)
+	var y: int = 8
+	while y < 53:
+		var n: int = mini(13, 53 - y)
+		im.blit_rect(src, Rect2i(0, 8, 32, n), Vector2i(0, y))
+		y += n
+	im.blit_rect(src, Rect2i(0, 21, 32, 11), Vector2i(0, 53))
+	return im
+
+## Distancia ate o piso ao sul, apenas atraves de parede. Zero = nao e rosto.
+static func _profundidade(g: Array, x: int, y: int, altura: int) -> int:
+	if not _parede(g, x, y):
+		return 0
+	for d in range(1, altura + 1):
+		if _chao(g, x, y + d):
+			return d
+		if not _parede(g, x, y + d):
+			break
+	return 0
+
+## Coluna de canto com viga nativa. Mantem viga horizontal e rodape do rosto,
+## sem pintar o piso nem alterar a colisao. So usada no piloto de 64 px.
+static func _canto_alto(out: Image, lat: Image, x: int, y: int, sy: int, lado: int) -> void:
+	if lat == null or lat.get_size() != Vector2i(32, 32):
+		return
+	var de: int = maxi(sy, 8)
+	var ate: int = mini(sy + T, 53)
+	for ry in range(de, ate):
+		var sx: int = 4 if lado < 0 else 20
+		out.blit_rect(lat, Rect2i(sx, (ry - 8) % 32, 8, 1), Vector2i(x * T + 4, y * T + ry - sy))
+
 ## Retorna a imagem da casca (largura*16 x altura*16) ou null se a sala nao for modular / faltar componente.
 static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 	var mod: Dictionary = sd.get("modular", {})
 	if mod.is_empty():
 		return null
 	var g: Array = mod.grade
+	var altura: int = int(mod.get("altura_parede", 2))
+	if altura != 2 and altura != 4:
+		return null
 	var w: int = int(sd.w)
 	var h: int = int(sd.h)
 	var out: Image = Image.create(w * T, h * T, false, Image.FORMAT_RGBA8)
@@ -70,6 +110,13 @@ static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 					push_error("SalaModular: componente ausente " + cam)
 					return null
 				cache[cam] = im
+	var altos: Dictionary = {}
+	if altura == 4:
+		for cam in mod.paredes.values():
+			var face: Image = _rosto_alto(cache[String(cam)])
+			if face == null:
+				return null
+			altos[String(cam)] = face
 	var sol: Image = _img(tex_de, String(mod.get("soleira", ""))) if String(mod.get("soleira", "")) != "" else null
 	# 1) pisos (celulas de chao, inclusive portas e soleira): 32x32 repetido a partir do canto da celula 2x2 (periodo 2 celulas)
 	for y in range(h):
@@ -90,6 +137,30 @@ static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 			var letra: String = ""
 			var tipo: String = "topo"
 			var h_ao_lado: bool = _parede(g, x - 1, y) or _parede(g, x + 1, y)
+			# No modo alto, apenas faces horizontais completas e seus cantos usam
+			# o rosto 64 px. Divisorias laterais e salas legadas preservam a regra antiga.
+			if altura == 4 and h_ao_lado:
+				var prof: int = _profundidade(g, x, y, altura)
+				var fx: int = x
+				var canto: int = 0
+				if prof == 0:
+					for dx in [-1, 1]:
+						var viz: int = _profundidade(g, x + dx, y, altura)
+						if viz > 0:
+							prof = viz
+							fx = x + dx
+							canto = -dx
+							break
+				if prof > 0:
+					letra = _letra(g, fx, y + prof)
+					var caminho: String = String(mod.paredes.get(letra, ""))
+					if altos.has(caminho):
+						var src_alto: Image = altos[caminho]
+						var sy_alto: int = (altura - prof) * T
+						out.blit_rect(src_alto, Rect2i((x % 2) * T, sy_alto, T, T), Vector2i(x * T, y * T))
+						if canto != 0 and mod.get("laterais", {}).has(letra):
+							_canto_alto(out, cache[String(mod.laterais[letra])], x, y, sy_alto, canto)
+						continue
 			if _chao(g, x, y + 1) and h_ao_lado:
 				tipo = "baixo"
 				letra = _letra(g, x, y + 1)

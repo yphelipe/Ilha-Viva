@@ -4,10 +4,14 @@
  "sala": {
   "nome": "Casa inicial (piloto casa_d)",
   "w": 16,
-  "h": 14,
+  "h": 18,
   "rows": [
    "################",
    "################",
+   "################",
+   "################",
+   "#ffffffff#######",
+   "#ffffffff#######",
    "#ffffffff#######",
    "#ffffffff#######",
    "#ffffffff#######",
@@ -26,7 +30,11 @@
    "grade": [
     "##########      ",
     "##########      ",
+    "##########      ",
+    "##########      ",
     "#aaaaaaaa#      ",
+    "#aaaaaaaa#######",
+    "#aaaaaaaa#######",
     "#aaaaaaaa#######",
     "#aaaaaaaa#######",
     "#aaaaaaaa#bbbbb#",
@@ -55,14 +63,15 @@
    "laterais": {
     "a": "sprites/kit_casad_lateral",
     "b": "sprites/kit_casad_lateral"
-   }
+   },
+   "altura_parede": 4
   },
   "moveis": [
    {
     "id": "fogao",
     "sprite": "sprites/mov_casad_lareira",
     "x": 1,
-    "y": 2,
+    "y": 4,
     "w": 2,
     "h": 1
    },
@@ -80,7 +89,7 @@
     "id": "barril",
     "sprite": "sprites/mov_casad_barril_agua",
     "x": 3,
-    "y": 2,
+    "y": 4,
     "w": 1,
     "h": 1
    },
@@ -88,7 +97,7 @@
     "id": "bancada",
     "sprite": "sprites/mov_casad_bancada_pedra",
     "x": 7,
-    "y": 3,
+    "y": 5,
     "w": 2,
     "h": 2
    },
@@ -96,7 +105,7 @@
     "id": "mesa",
     "sprite": "sprites/mov_casad_mesa_lampada",
     "x": 2,
-    "y": 6,
+    "y": 10,
     "w": 2,
     "h": 2
    },
@@ -104,7 +113,7 @@
     "id": "banqueta_a",
     "sprite": "sprites/mov_casad_banqueta_a",
     "x": 4,
-    "y": 6,
+    "y": 10,
     "w": 1,
     "h": 1
    },
@@ -112,7 +121,7 @@
     "id": "banqueta_b",
     "sprite": "sprites/mov_casad_banqueta_b",
     "x": 4,
-    "y": 7,
+    "y": 11,
     "w": 1,
     "h": 1
    },
@@ -120,7 +129,7 @@
     "id": "cama",
     "sprite": "sprites/mov_casad_cama",
     "x": 10,
-    "y": 5,
+    "y": 9,
     "w": 5,
     "h": 3
    },
@@ -128,7 +137,7 @@
     "id": "quadro",
     "sprite": "sprites/mov_casad_quadro",
     "x": 10,
-    "y": 3,
+    "y": 6,
     "w": 2,
     "h": 1,
     "dy": 4,
@@ -138,7 +147,7 @@
     "id": "janela",
     "sprite": "sprites/mov_casad_janela",
     "x": 12,
-    "y": 3,
+    "y": 6,
     "w": 2,
     "h": 1,
     "dx": 9,
@@ -155,11 +164,11 @@
     "bloqueia": [
      [
       1,
-      2
+      4
      ],
      [
       2,
-      2
+      4
      ]
     ]
    },
@@ -171,7 +180,7 @@
     "bloqueia": [
      [
       3,
-      2
+      4
      ]
     ]
    },
@@ -183,19 +192,19 @@
     "bloqueia": [
      [
       7,
-      3
+      5
      ],
      [
       8,
-      3
+      5
      ],
      [
       7,
-      4
+      6
      ],
      [
       8,
-      4
+      6
      ]
     ]
    },
@@ -207,19 +216,19 @@
     "bloqueia": [
      [
       2,
-      6
+      10
      ],
      [
       3,
-      6
+      10
      ],
      [
       2,
-      7
+      11
      ],
      [
       3,
-      7
+      11
      ]
     ]
    },
@@ -231,7 +240,7 @@
     "bloqueia": [
      [
       4,
-      6
+      10
      ]
     ]
    },
@@ -243,7 +252,7 @@
     "bloqueia": [
      [
       4,
-      7
+      11
      ]
     ]
    },
@@ -255,63 +264,63 @@
     "bloqueia": [
      [
       10,
-      5
+      9
      ],
      [
       11,
-      5
+      9
      ],
      [
       12,
-      5
+      9
      ],
      [
       13,
-      5
+      9
      ],
      [
       14,
-      5
+      9
      ],
      [
       10,
-      6
+      10
      ],
      [
       11,
-      6
+      10
      ],
      [
       12,
-      6
+      10
      ],
      [
       13,
-      6
+      10
      ],
      [
       14,
-      6
+      10
      ],
      [
       10,
-      7
+      11
      ],
      [
       11,
-      7
+      11
      ],
      [
       12,
-      7
+      11
      ],
      [
       13,
-      7
+      11
      ],
      [
       14,
-      7
+      11
      ]
     ]
    }
@@ -319,12 +328,12 @@
   "saida": [
    [
     4,
-    12
+    16
    ]
   ],
   "spawn": [
    4,
-   11
+   15
   ],
   "fora": [
    50,
@@ -338,7 +347,7 @@
     "uso": "cozinha, refeicao e estar",
     "seed": [
      1,
-     2
+     4
     ]
    },
    {
@@ -346,7 +355,7 @@
     "uso": "descanso privado",
     "seed": [
      10,
-     5
+     9
     ]
    }
   ],
@@ -360,11 +369,11 @@
     "cells": [
      [
       9,
-      8
+      12
      ],
      [
       9,
-      9
+      13
      ]
     ]
    }
