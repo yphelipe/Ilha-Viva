@@ -30,6 +30,8 @@ jobs:
         run: python tools/check_plantas_funcionais.py
       - name: "MM17-INT - engenharia modular de interiores (piloto candidato, trava de geracao)"
         run: python tools/check_interiores_modulares.py
+      - name: MM17 - acessos de edifícios em estados de obras
+        run: python tools/check_acessos_edificios.py
       - name: Geometria do povoado e acessos de servico
         run: python tools/check_mapa_estrutura.py
       - name: Materiais de terreno por finalidade e procedencia

@@ -624,7 +624,8 @@ for _y in range(3, 9):
         assert rows[_y][_x] in "g", (_x, _y, rows[_y][_x])
 obj("cabana", "cabana", 43, 8, _clean, [{"dx": 2, "dy": 1, "tipo": "beneficio"}, {"dx": 3, "dy": 1, "tipo": "beneficio"}])
 objects[-1]["cond"] = "obra:reforma_cabana"
-obj("canteiro_cabana_a", "lenha", 47, 9, [[0, 0], [1, 0]], [])
+# Materiais ficam na lateral da obra, sem fechar a soleira da ruina.
+obj("canteiro_cabana_a", "lenha", 49, 8, [[0, 0], [1, 0]], [])
 objects[-1]["cond"] = "andamento:reforma_cabana"
 obj("canteiro_cabana_b", "lenha", 49, 7, [[0, 0], [1, 0]], [])
 objects[-1]["cond"] = "andamento:reforma_cabana"
@@ -689,6 +690,14 @@ for _i in range(30):
     _x, _y = _rs2.randrange(42, 79), _rs2.randrange(26, 32)
     if _livre(_x, _y):
         obj(f"costa_g{_i}", "capim_alto" if _i % 3 else ("flor" if _i % 2 else "flor2"), _x, _y, [])
+# MM17-E: ligação da cabana à via pública e continuidade da calçada do Sul.
+# Correção localizada de legibilidade; não é o redesenho artístico do povoado.
+# Aplicar depois da decoração para preservar IDs, RNG e posições dos recursos.
+_ACESSOS_MM17_E = [[46,9],[47,9],[48,9],[48,10],[49,10],[50,10],[51,10],[52,10],[53,10],[54,10],[55,10],[56,10],[57,10],[57,11],[58,11],[45,10],[46,10],[6,33],[8,33],[9,33],[7,33]]
+for _x, _y in _ACESSOS_MM17_E:
+    assert rows[_y][_x] == "g", ("acesso sobre outro terreno", _x, _y)
+    assert not any([_x-o["x"],_y-o["y"]] in o["bloqueia"] for o in objects), ("acesso sobre solido",_x,_y)
+    rows[_y][_x] = "p"
 spawn = [7, 9]          # enquadra a casa inteira, a trilha e o canteiro na primeira tela
 out = {"schema": 1, "w": W, "h": H, "rows": ["".join(r) for r in rows], "objects": objects, "spawn": spawn, "interior": interior, "salas": salas, "expansoes": EXPANSOES, "superficies": superficies, "lotes": lotes_out}
 json.dump(out, open("godot/data/farm_layout.json", "w"), separators=(",", ":"))
