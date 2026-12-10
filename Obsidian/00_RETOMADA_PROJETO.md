@@ -51,3 +51,7 @@ Próxima missão detalhada: MM17_H1_MISSAO_ARQUITETURA_PROGRESSAO.md. Leitura ad
 
 ## 6. Frase de retomada para um chat novo
 "Continue Ilha Viva/RPG Madagascar pelo arquivo Obsidian/00_RETOMADA_PROJETO.md da branch novo-rpg/mm17-h1-arquitetura-progressao em yphelipe/Ilha-Viva. Confira a branch atual do Claude, leia o checkpoint e execute a próxima etapa da MM17."
+
+
+## MM17 | Simulação econômica de obras (09/12/2026)
+Yan informou 76% do limite semanal Claude utilizado e solicitou maximizar avanço correto. Jarbas separou frente de economia da produção artística. Base 0aed611, CI verde; branch novo-rpg/mm17-economia-obras, commit 3686261: hooks opt-in no bot histórico, BotEmpreendedor (compra de material com reserva, obra, processamento, sementes/estufa, portal e movimento local real), regressão baseline/recusas/save e 4 políticas por 112 dias. Runner parametrizado até 336 dias no commit seguinte. Ler Obsidian/MM17_ECONOMIA_OBRAS_SIMULACAO.md. CI pendente; números finais ainda não apurados. Não altera preços, assets, save do jogo, ledger ou branch Claude. Não confundir teste sintético com partida humana; tempo/deslocamento exterior seguem aproximados. Pendentes lagoa ecológica e outras frentes MM17. Zero créditos gastos.

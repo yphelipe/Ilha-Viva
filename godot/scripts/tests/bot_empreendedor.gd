@@ -7,6 +7,9 @@ const Obras = preload("res://scripts/sim/obras_prop.gd")
 var alvos: Array[String] = []
 var indicadores: Dictionary = {"pedidos":{},"materiais_gasto":0,"obras_gasto":0,"sementes_estufa_gasto":0,"lotes_processados":0,"processados_recolhidos":0,"vasos_plantados":0,"vasos_colhidos":0,"tempo_servicos":0.0,"dias_fila_cheia":0,"dias_estufa_cheia":0,"falhas_rotas":0,"margem_cotada_processamento":0,"colheitas_estufa":{}}
 
+func _init(sim: Object, pescar: bool, cultivar: bool, limite_canteiros: int = 24, reserva_ouro: int = 300) -> void:
+	super(sim,pescar,cultivar,limite_canteiros,reserva_ouro)
+
 func _pendente() -> String:
 	for id in alvos:
 		if not s.obras.has(id):

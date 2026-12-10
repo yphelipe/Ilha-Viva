@@ -373,3 +373,7 @@ Yan pediu preservar o levantamento de todo o jogo para novos chats. Ler primeiro
 
 ## MM17-H1-C | Interiores caminháveis e plantas (09/12/2026)
 Integrado b19a75b (CI success). Estufa e celeiro viraram salas caminháveis com arte própria (1 crédito cada), contratos de planta para as seis salas, mercearia remedida com corredor da atendente, `estufa_f4`/`celeiro_f4` rejeitadas. Suíte completa verde, QA em cena sem falhas. Próximo: lagoa com estoque finito, reforma da casa/melhorias de ferramentas, cutscene animada, Lúcia/fauna pequena. Detalhes em `MM17_RESULTADO_CLAUDE.md` §H1-C.
+
+
+## MM17 | Simulação econômica de obras (09/12/2026)
+Yan informou 76% do limite semanal Claude utilizado e solicitou maximizar avanço correto. Jarbas separou frente de economia da produção artística. Base 0aed611, CI verde; branch novo-rpg/mm17-economia-obras, commit 3686261: hooks opt-in no bot histórico, BotEmpreendedor (compra de material com reserva, obra, processamento, sementes/estufa, portal e movimento local real), regressão baseline/recusas/save e 4 políticas por 112 dias. Runner parametrizado até 336 dias no commit seguinte. Ler Obsidian/MM17_ECONOMIA_OBRAS_SIMULACAO.md. CI pendente; números finais ainda não apurados. Não altera preços, assets, save do jogo, ledger ou branch Claude. Não confundir teste sintético com partida humana; tempo/deslocamento exterior seguem aproximados. Pendentes lagoa ecológica e outras frentes MM17. Zero créditos gastos.

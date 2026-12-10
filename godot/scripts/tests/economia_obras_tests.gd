@@ -40,7 +40,8 @@ func rodar() -> void:
 	s.inv.madeira=40
 	s.inv.pedra=30
 	var e = Emp.new(s,false,true)
-	e.alvos=["reforma_cabana","estufa"]
+	e.alvos.append("reforma_cabana")
+	e.alvos.append("estufa")
 	e._planejar_obras()
 	check(Obras.em_andamento(s.obras,"reforma_cabana") and s.gold==4520,"ordem física da reforma, cobrança única")
 	e._planejar_obras()
@@ -72,7 +73,7 @@ func rodar() -> void:
 	var pobre = novo()
 	pobre.day=3
 	var ep = Emp.new(pobre,false,true)
-	ep.alvos=["reforma_cabana"]
+	ep.alvos.append("reforma_cabana")
 	var antes: Dictionary = pobre.para_dict()
 	ep._planejar_obras()
 	check(pobre.para_dict()==antes,"sem recursos não compra material às cegas")
