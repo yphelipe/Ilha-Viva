@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "limites_diarios": {
+    "madeira": 8,
+    "pedra": 8
+  },
+  "nota": "Limites em lotes de compra, compartilhados entre oficina e estrada. Somente carreiras configuradas; sementes e ração continuam ilimitadas. Valores autorais candidatos."
+}
