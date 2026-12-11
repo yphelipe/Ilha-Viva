@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "reference": "Stardew Valley Android 1.6.15.3 (245)",
+  "source": {
+    "library_reported_bytes": 419940074,
+    "actual_mounted_bytes": 309657600,
+    "actual_sha256": "745d9f69a40e04147b2376ff2c5f3cd94f7e768edc239c80053f3b22cbf92ea3",
+    "outer_zip_complete": false,
+    "base": {
+      "bytes": 4858693,
+      "sha256": "763c2dc5681ec8f079d0b8be590b77d12c76027769ccef957f3ae4357c120837",
+      "zip_crc_ok": true
+    },
+    "arm64": {
+      "bytes": 53857797,
+      "sha256": "efa488b4ba5d5bead3924276a565eb992f022e11e03c7688b6921a484612eeb3",
+      "zip_crc_ok": true
+    },
+    "partial_content_bytes": 250893675,
+    "complete_local_members": 3554,
+    "truncated_entry": "assets/Content/XACT/music.xwb"
+  },
+  "xnb": {
+    "crc_valid": 3550,
+    "header_root_read": 3533,
+    "lzx_pending": 17,
+    "root_readers": {
+      "DictionaryReader": 2213,
+      "Texture2DReader": 1019,
+      "TideReader": 259,
+      "ListReader": 25,
+      "SpriteFontReader": 8,
+      "BmFont.XmlSourceReader": 5,
+      "ReflectiveReader": 2,
+      "EffectReader": 2
+    },
+    "header_errors": 0
+  },
+  "maps": {
+    "fully_parsed": 259,
+    "parse_errors": 0,
+    "trailing_bytes": 0,
+    "layers": 1196,
+    "tilesheets": 663,
+    "tile_size": [
+      16,
+      16
+    ],
+    "tile_slots": 3907844,
+    "static_tiles": 791109,
+    "animated_tiles": 14478,
+    "empty_slots": 3102257,
+    "animation_frames": 128520,
+    "invalid_tilesheet_refs": 0,
+    "invalid_tile_indices": 0,
+    "map_property_entries": 790,
+    "tile_and_frame_property_entries": 6317,
+    "layer_counts": {
+      "Back": 259,
+      "Buildings": 259,
+      "Front": 259,
+      "Paths": 134,
+      "AlwaysFront": 104,
+      "Back2": 48,
+      "Buildings2": 41,
+      "Front2": 22,
+      "Set-Up": 16,
+      "AlwaysFront2": 15,
+      "Back3": 14,
+      "Front3": 11,
+      "MainEvent": 8,
+      "AlwaysFront3": 2,
+      "Main-Event": 2,
+      "Buildings3": 2
+    },
+    "tile_property_counts": {
+      "FloorID": 3175,
+      "Action": 1067,
+      "NoSpawn": 539,
+      "NoFishing": 341,
+      "WallID": 332,
+      "Buildable": 200,
+      "NPCBarrier": 180,
+      "Order": 112,
+      "Spawnable": 104,
+      "NoFurniture": 96,
+      "TouchAction": 35,
+      "WaterSource": 19,
+      "Passable": 17,
+      "Diggable": 11
+    },
+    "animation_interval_ms_counts": {
+      "100": 3059,
+      "200": 30,
+      "250": 2427,
+      "400": 31,
+      "450": 66,
+      "500": 164,
+      "600": 59,
+      "950": 236,
+      "995": 28,
+      "1000": 8226
+    },
+    "note": "Not unique locations; includes map variants. Tile properties include animation-frame occurrences, not unique interactions. Tile index bounds and byte exhaustion do not prove gameplay collision or portal reachability."
+  },
+  "textures": {
+    "parsed": 1019,
+    "format_zero": 1019,
+    "one_mip": 1019,
+    "packed_dimensions_nonzero_high_words": 824,
+    "zero_high_words": 195,
+    "stored_geometry_and_length_valid": 1019,
+    "total_rgba_payload_bytes": 1440493060,
+    "max_stored_dimension": 4096,
+    "note": "Raw payload sum across assets including language variants; not simultaneous RAM/VRAM usage. High words consistent with useful dimensions, not independently proven runtime interpretation."
+  },
+  "assemblies": {
+    "store_entries": 65,
+    "main_sha256": "09a67870cbc4a31fa255b534012f3f55809725c5588892c2431eadfcd71cfbee",
+    "main": {
+      "types": 2876,
+      "fields": 18884,
+      "methods": 30126,
+      "rva_zero": 6457,
+      "il_headers": 23669,
+      "invalid_nonzero_headers": 0,
+      "il_bytes": 5441825,
+      "tiny": 12290,
+      "fat": 11379
+    },
+    "gamedata": {
+      "types": 170,
+      "fields": 1354,
+      "methods": 539,
+      "rva_zero": 34,
+      "il_headers": 505,
+      "il_bytes": 8548
+    },
+    "xtile": {
+      "types": 35,
+      "fields": 97,
+      "methods": 382,
+      "rva_zero": 24,
+      "il_headers": 358,
+      "il_bytes": 17549
+    },
+    "monogame": {
+      "types": 912,
+      "fields": 4395,
+      "methods": 6719,
+      "rva_zero": 835,
+      "il_headers": 5884,
+      "il_bytes": 398527
+    },
+    "selected_classes": [
+      [
+        "Farmer",
+        423,
+        423
+      ],
+      [
+        "NPC",
+        233,
+        233
+      ],
+      [
+        "GameLocation",
+        533,
+        533
+      ],
+      [
+        "Game1",
+        561,
+        561
+      ],
+      [
+        "Crop",
+        45,
+        45
+      ],
+      [
+        "Object",
+        222,
+        222
+      ],
+      [
+        "FarmAnimal",
+        85,
+        85
+      ],
+      [
+        "Building",
+        114,
+        114
+      ],
+      [
+        "SaveGame",
+        39,
+        39
+      ],
+      [
+        "PathFindController",
+        19,
+        19
+      ],
+      [
+        "Event",
+        158,
+        150
+      ],
+      [
+        "FarmerRenderer",
+        35,
+        35
+      ],
+      [
+        "GameStateQuery",
+        13,
+        13
+      ],
+      [
+        "ItemRegistry",
+        26,
+        26
+      ],
+      [
+        "ItemQueryResolver",
+        11,
+        11
+      ],
+      [
+        "SpecialOrder",
+        55,
+        55
+      ],
+      [
+        "GameMenu",
+        30,
+        30
+      ],
+      [
+        "InventoryMenu",
+        53,
+        53
+      ],
+      [
+        "ShopMenu",
+        62,
+        62
+      ],
+      [
+        "FishingRod",
+        57,
+        57
+      ]
+    ],
+    "note": "Rows: short class name, declared methods, structurally identified IL bodies; Event matches two types. Valid body header and byte length do not prove semantic understanding, instruction decoding, or execution."
+  },
+  "ci": {
+    "integrated_commit": "c69c5461e9e864ca998ca100647b2b3b61eb392d",
+    "run": 48822507860,
+    "result": "failure",
+    "failed_step": "MM17 - modos e dificuldades integrados, save v11 e criacao",
+    "test_result": "CARREIRA_INTEGRACAO checks=164 falhas=0",
+    "error": "1 resources still in use at exit",
+    "apk": "skipped"
+  }
+}
