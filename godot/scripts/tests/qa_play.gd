@@ -83,6 +83,65 @@ func rota(alvo: Vector2i) -> Array:
 		q = pais[q]
 	return cam
 
+## Rota de recuperação a partir do pé REAL, não do centro presumido.
+## Só executada após uma tentativa falhar. A grade grossa é conservadora
+## para planejar, mas dois corpos não se intersectam só por partilhar tile.
+func _segmento_livre(s: Object, de: Vector2, ate: Vector2) -> bool:
+	var d: Vector2 = ate - de
+	var n: int = maxi(1, ceili(maxf(absf(d.x),absf(d.y))))
+	var delta: Vector2 = d / float(n)
+	var p: Vector2 = de
+	for i in range(n):
+		if not s._pe_livre(p + Vector2(delta.x,0)):
+			return false
+		p += delta
+		if not s._pe_livre(p):
+			return false
+	return true
+
+func _porta_intermediaria(s: Object, c: Vector2i, alvo: Vector2i) -> bool:
+	if c == alvo:
+		return false
+	if s.loc != "fazenda":
+		return s.lay.sala_saida(c,s.loc)
+	var tipo: String = String(s.lay.gatilho(c).get("tipo",""))
+	return tipo == "entrar_casa" or tipo.begins_with("sala:")
+
+func rota_recuperacao(alvo: Vector2i, evitadas: Dictionary) -> Array:
+	var s: Object = main.sim
+	var ini: Vector2i = s.celula()
+	var fila: Array[Vector2i] = []
+	var pais: Dictionary = {}
+	for d in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+		var v: Vector2i = ini + d
+		if _porta_intermediaria(s,v,alvo) or evitadas.has(Vector4i(ini.x,ini.y,v.x,v.y)):
+			continue
+		if _segmento_livre(s,s.pos,FarmSim._centro(v)):
+			fila.append(v)
+			pais[v] = v
+	var cursor: int = 0
+	while cursor < fila.size() and not pais.has(alvo):
+		var c: Vector2i = fila[cursor]
+		cursor += 1
+		for d in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+			var v: Vector2i = c + d
+			if pais.has(v) or _porta_intermediaria(s,v,alvo) or evitadas.has(Vector4i(c.x,c.y,v.x,v.y)):
+				continue
+			if s._bloqueada_fixa(v):
+				continue
+			if (s.bloqueada(c) or s.bloqueada(v)) and not _segmento_livre(s,FarmSim._centro(c),FarmSim._centro(v)):
+				continue
+			pais[v] = c
+			fila.append(v)
+	if not pais.has(alvo):
+		return []
+	var cam: Array = [alvo]
+	var q: Vector2i = alvo
+	while q != pais[q]:
+		q = pais[q]
+		cam.push_front(q)
+	return cam
+
 ## Caminha de verdade pelo MESMO canal do joystick (touch.vetor): o jogo (main._process) move, anima e atualiza camera. Devolve true se chegou.
 var passos_reais: int = 0
 var espera_morador: int = 0
@@ -97,6 +156,7 @@ func caminhar(c: Vector2i, local_final: String = "") -> bool:
 	var s: RefCounted = main.sim
 	var origem: String = s.loc
 	espera_morador = 0
+	var evitadas: Dictionary = {}
 	# A grade inclui pegadas de humanos e animais. Uma rota é um snapshot:
 	# se um animal entrar nela, recalcular pelo estado atual em vez de forçar
 	# o joystick contra o colisor. Limites impedem espera infinita.
@@ -109,9 +169,12 @@ func caminhar(c: Vector2i, local_final: String = "") -> bool:
 			main.touch.vetor = Vector2.ZERO
 			await quadros(2)
 			return local_final == "" or s.loc == local_final
-		var trajeto: Array = rota(c)
+		var trajeto: Array = rota(c) if tentativa == 0 else rota_recuperacao(c, evitadas)
+		if trajeto.is_empty() and tentativa > 0:
+			evitadas.clear()
+			trajeto = rota_recuperacao(c, evitadas)
 		# Recupera o alinhamento físico do pé antes de mudar de direção.
-		if s.celula() == c or (not trajeto.is_empty() and s.pos.distance_to(FarmSim._centro(s.celula())) >= 0.8 and s._pe_livre(FarmSim._centro(s.celula()))):
+		if tentativa == 0 and (s.celula() == c or (not trajeto.is_empty() and s.pos.distance_to(FarmSim._centro(s.celula())) >= 0.8 and s._pe_livre(FarmSim._centro(s.celula())))):
 			trajeto.push_front(s.celula())
 		var replanejar: bool = trajeto.is_empty()
 		for etapa in trajeto:
@@ -152,6 +215,9 @@ func caminhar(c: Vector2i, local_final: String = "") -> bool:
 			if s.pos.distance_to(fim) >= 0.8:
 				replanejar = true
 			if replanejar:
+				var atual: Vector2i = s.celula()
+				evitadas[Vector4i(atual.x,atual.y,etapa.x,etapa.y)] = true
+				print("QA_ARESTA_BLOQUEADA ", atual, " -> ", etapa, " pos=", s.pos, " pausa=", main.pausado, " corpos=", s._corpos_locais())
 				break
 		main.touch.vetor = Vector2.ZERO
 		if not replanejar and s.celula() == c:
