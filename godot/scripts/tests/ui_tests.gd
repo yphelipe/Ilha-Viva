@@ -575,7 +575,7 @@ func _itens_e_slots() -> void:
 	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
 	# MM10-4: icones PixelLab 32 por item - os aprovados cabem no slot em 1:1; os reprovados continuam com sigla (nunca arte ruim integrada)
 	var com_icone: Array = ["milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe", "mandioca", "semente_mandioca", "madeira", "pedra", "farinha", "fuba", "achard", "batata_doce", "semente_batata_doce"]    # H1: 5 icones PixelLab candidatos + batata-doce (MM17)
-	var sem_icone: Array = ["semente_nabo", "leite", "queijo_fresco"]
+	var sem_icone: Array = ["semente_nabo", "leite", "queijo_fresco", "aloe", "fibra_junco", "broto_samambaia"]
 	for iid in com_icone:
 		var di: Dictionary = ItensUi.dados_slot(iid, 1)
 		check(di.icone != null and di.sigla == "", "icone PixelLab de %s cabe no slot (1:1)" % iid)
@@ -620,7 +620,14 @@ func _itens_e_slots() -> void:
 	check(int(mi._dados_ferramenta(Defs.TOOLS.find("machado")).get("nivel", 0)) == 0, "machado no servico do Bento (emprestado): sem etiqueta")
 	info.prog.servicos.erase("machado")
 	info.prog.melhorias.erase("machado")
-	for id in Defs.ITENS:
+	var ordem_ui: Array = ItensUi.ids_ordenados(info.inv)
+	for id in ordem_ui:
+		var pg_alvo: int = ordem_ui.find(id) / 36   # MM21: a mochila pagina de 36 em 36; o teste percorre as paginas
+		if mi.mochila_pagina != pg_alvo:
+			mi.mochila_pagina = pg_alvo
+			mi.sel_item = ""
+			mi._ir("mochila")
+			await process_frame
 		var b: Node = _achar(mi, "slot_" + String(id))
 		check(b != null, "item acessivel: " + String(id))
 		if b == null:

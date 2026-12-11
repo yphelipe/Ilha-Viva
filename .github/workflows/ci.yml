@@ -178,6 +178,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/gado_tests.gd 2>&1 | tee gado.log
           grep -qx GADO_OK gado.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' gado.log; then exit 1; fi
+      - name: "MM21 - Mata dos Baobas (regiao leste): mapa 128x38, trilhas, coleta, caminhada de entrada e retorno, save, Teo, sem fileiras"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mata_baobas_tests.gd 2>&1 | tee mata.log
+          grep -qx MATA_BAOBAS_OK mata.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mata.log; then exit 1; fi
       - name: "MM14 - fauna ambiente (zebus): arte, circulacao, reacao ao jogador, sem teletransporte"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/rebanho_tests.gd 2>&1 | tee rebanho.log

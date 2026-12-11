@@ -97,6 +97,99 @@
           "cell": null
         }
       ]
+    },
+    {
+      "id": "teo_enseada_mata",
+      "morador": "teo",
+      "prioridade": 20,
+      "dias_semana": [
+        1,
+        5
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            93,
+            27
+          ]
+        },
+        {
+          "de": 720,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 840,
+          "cell": [
+            93,
+            27
+          ]
+        },
+        {
+          "de": 1020,
+          "cell": null
+        }
+      ],
+      "estacoes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "teo_lago_mata",
+      "morador": "teo",
+      "prioridade": 15,
+      "dias_semana": [
+        4
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 450,
+          "cell": [
+            108,
+            10
+          ]
+        },
+        {
+          "de": 780,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 900,
+          "cell": [
+            108,
+            10
+          ]
+        },
+        {
+          "de": 1020,
+          "cell": null
+        }
+      ],
+      "estacoes": [
+        0,
+        3
+      ]
     }
   ]
 }

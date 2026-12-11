@@ -1,0 +1,258 @@
+extends SceneTree
+## MM21: Mata dos Baobas (regiao leste). Mapa 128x38, trilhas/clareira/lago/enseada/acampamento, coleta real, movimento de entrada e retorno,
+## persistencia no save, agenda do Teo na regiao e ausencia de arvores em fileira. Sem arte nova (so ativos ja aprovados).
+const FarmSim = preload("res://scripts/sim/farm_sim.gd")
+const Defs = preload("res://scripts/sim/defs.gd")
+const Agenda = preload("res://scripts/sim/agenda_npc.gd")
+const Colecoes = preload("res://scripts/sim/colecoes.gd")
+var checks: int = 0
+var falhas: int = 0
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func check(ok: bool, msg: String) -> void:
+	checks += 1
+	if not ok:
+		falhas += 1
+		push_error("FALHA: " + msg)
+	else:
+		print("OK: " + msg)
+
+func frente_de(s: Object, o: Dictionary, dx: int = 0, dy: int = 1, face: String = "cima") -> void:
+	s.loc = "fazenda"
+	s.pos = FarmSim._centro(Vector2i(int(o.x) + dx, int(o.y) + dy))
+	s.facing = face
+	s.energy = 100
+
+func da_mata(s: Object, tipo: String, com_recurso: String = "") -> Array:
+	var out: Array = []
+	for o in s.lay.objects:
+		if String(o.id).begins_with("mb_") and String(o.tipo) == tipo and (com_recurso == "" or String(o.get("recurso", {}).get("item", "")) == com_recurso):
+			out.append(o)
+	return out
+
+## BFS 4-vizinhos pelas celulas andaveis do mapa (agua e pegadas bloqueiam).
+func caminho(s: Object, de: Vector2i, para: Vector2i) -> Array:
+	var prev: Dictionary = {de: de}
+	var fila: Array = [de]
+	var i: int = 0
+	while i < fila.size():
+		var c: Vector2i = fila[i]
+		i += 1
+		if c == para:
+			break
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if prev.has(n) or not s.lay.dentro(n) or s.lay.terreno(n) == "w" or s.lay.bloqueada(n):
+				continue
+			prev[n] = c
+			fila.append(n)
+	if not prev.has(para):
+		return []
+	var rota: Array = [para]
+	while rota[0] != de:
+		rota.push_front(prev[rota[0]])
+	return rota
+
+## Anda de verdade (mover/colisao do jogo) pelas celulas da rota; devolve false se travar.
+func andar(s: Object, rota: Array) -> bool:
+	var maior: float = 0.0
+	for k in range(1, rota.size()):
+		var alvo: Vector2 = FarmSim._centro(rota[k])
+		var tent: int = 0
+		while s.pos.distance_to(alvo) > 1.5 and tent < 400:
+			var antes: Vector2 = s.pos
+			s.mover((alvo - s.pos).normalized(), minf(0.05, maxf(0.002, s.pos.distance_to(alvo) / 70.0)))   # nunca passa do alvo
+			maior = maxf(maior, s.pos.distance_to(antes))
+			tent += 1
+			if s.lay.bloqueada(s.celula()):
+				print("DEBUG bloqueada em ", s.celula(), " rota k=", k)
+				return false
+		if s.pos.distance_to(alvo) > 1.5:
+			print("DEBUG travou k=%d/%d pos=%s alvo=%s cel=%s prox=%s" % [k, rota.size(), str(s.pos), str(alvo), str(rota[k - 1]), str(rota[k])])
+			return false
+	return maior <= 4.0
+
+func rodar() -> void:
+	root.content_scale_size = Vector2i(480, 270)
+	root.size = Vector2i(480, 270)
+	await process_frame
+	var s = FarmSim.new()
+	var L: Object = s.lay
+	# ---- estrutura: mapa estendido, regiao declarada, identidade e densidade
+	check(L.w == 128 and L.h == 38 and L.rows.size() == 38 and String(L.rows[0]).length() == 128, "mapa 128x38 (80 colunas antigas + 48 da Mata dos Baobas)")
+	var novos: Array = []
+	for o in L.objects:
+		if String(o.id).begins_with("mb_"):
+			novos.append(o)
+	check(novos.size() >= 250, "regiao com densidade ambiental (%d objetos)" % novos.size())
+	var tipos: Dictionary = {}
+	for o in novos:
+		tipos[String(o.tipo)] = true
+	for t in ["baoba", "tamarindo", "pandano", "ravenala", "palmeira_rafia", "coqueiro", "aloe", "taboa", "junco", "samambaia", "acacia", "pedra", "placa", "lenha", "barril", "varal"]:
+		check(tipos.has(t), "familia presente na mata: " + t)
+	check(tipos.size() >= 22, "variedade de especies na regiao (%d tipos)" % tipos.size())
+	var vazio: bool = false
+	for o in novos:
+		if not Defs.ITENS.has(String(o.get("recurso", {}).get("item", "racao"))):
+			vazio = true
+		if int(o.x) < 80 or int(o.x) >= 128 or int(o.y) < 0 or int(o.y) >= 38 or L.terreno(Vector2i(int(o.x), int(o.y))) == "w":
+			vazio = true
+	check(not vazio, "todo objeto da mata esta no bloco novo, em terra e com item valido")
+	# ---- pegadas: nenhuma arvore sobre trilha; nenhum objeto sobre agua
+	var sobre_trilha: int = 0
+	for o in novos:
+		if String(o.tipo) in ["baoba", "tamarindo", "pandano", "ravenala", "coqueiro", "mangueira"] and L.terreno(Vector2i(int(o.x), int(o.y))) == "p":
+			sobre_trilha += 1
+	check(sobre_trilha == 0, "nenhuma arvore plantada em cima da trilha")
+	# ---- sem arvores em fileira (4 em linha com passo regular)
+	var arv: Dictionary = {}
+	for o in novos:
+		if String(o.tipo) in ["baoba", "tamarindo", "pandano", "ravenala", "bambu", "palmeira_rafia", "mangueira", "bananeira", "coqueiro", "acacia", "jacaranda", "hibisco"]:
+			arv[Vector2i(int(o.x), int(o.y))] = true
+	var fileiras: int = 0
+	for c in arv.keys():
+		for d in [Vector2i(1, 0), Vector2i(0, 1)]:
+			for passo in [1, 2, 3]:
+				if arv.has(c + d * passo) and arv.has(c + d * passo * 2) and arv.has(c + d * passo * 3):
+					fileiras += 1
+	check(fileiras == 0, "nenhuma fileira de 4 arvores com passo regular (%d)" % fileiras)
+	# ---- terreno: lago interno, riacho que nasce na borda e termina nele, enseada ligada ao mar, 3+ trilhas
+	var agua_lago: int = 0
+	var trilha: int = 0
+	for y in range(0, 20):
+		for x in range(80, 128):
+			var t: String = L.terreno(Vector2i(x, y))
+			agua_lago += 1 if t == "w" else 0
+	for y in range(0, 34):
+		for x in range(80, 128):
+			trilha += 1 if L.terreno(Vector2i(x, y)) == "p" else 0
+	check(agua_lago >= 70 and trilha >= 150, "lago/riacho (%d celulas) e trilhas de terra (%d) existem" % [agua_lago, trilha])
+	# ---- alcance: toda a regiao a partir da estrada da vila, por caminhada real
+	var estrada := Vector2i(77, 19)
+	var alvos: Dictionary = {"acampamento": Vector2i(116, 23), "clareira": Vector2i(99, 11), "enseada": Vector2i(93, 27), "margem do lago": Vector2i(108, 10), "pedral": Vector2i(121, 15)}
+	s.loc = "fazenda"
+	s.pos = FarmSim._centro(estrada)
+	var inicio: Vector2 = s.pos
+	for nome in alvos.keys():
+		s.loc = "fazenda"
+		s.pos = FarmSim._centro(estrada)
+		var rota: Array = caminho(s, estrada, alvos[nome])
+		check(rota.size() > 0, "rota existe da estrada da vila ate " + String(nome) + " (%d celulas)" % rota.size())
+		if rota.size() > 0:
+			check(andar(s, rota) and s.celula() == alvos[nome] and s.loc == "fazenda", "caminhada real ate " + String(nome) + ", sem salto nem celula bloqueada")
+			var volta: Array = caminho(s, alvos[nome], estrada)
+			check(andar(s, volta) and s.celula() == estrada, "retorno a estrada da vila a partir de " + String(nome))
+	# ---- entrada pela vila: a trilha continua a estrada existente e o jogador cruza a antiga borda (x 79 -> 80)
+	var rota_borda: Array = caminho(s, Vector2i(70, 19), Vector2i(90, 19))
+	s.loc = "fazenda"
+	s.pos = FarmSim._centro(Vector2i(70, 19))
+	check(rota_borda.size() > 0 and andar(s, rota_borda) and s.celula() == Vector2i(90, 19), "cruza a antiga borda leste (x=79) caminhando")
+	# ---- pontos de interesse: placas de descoberta
+	var placas: Array = da_mata(s, "placa")
+	check(placas.size() >= 5, "placas de descoberta ao longo das trilhas (%d)" % placas.size())
+	var lidas: int = 0
+	for p in placas:
+		frente_de(s, p)
+		var c: Dictionary = s.contexto()
+		if String(c.get("tipo", "")) == "ler" and String(c.get("texto", "")).length() > 30:
+			lidas += 1
+	check(lidas == placas.size(), "toda placa abre um texto de descoberta (%d/%d)" % [lidas, placas.size()])
+	# ---- coleta com a mao: aloe, fibra de junco, broto de samambaia (rebrotam); ferramenta nao e exigida
+	for item in ["aloe", "fibra_junco", "broto_samambaia"]:
+		var cand: Array = []
+		for o in L.objects:
+			if String(o.id).begins_with("mb_") and String(o.get("recurso", {}).get("item", "")) == item:
+				cand.append(o)
+		check(cand.size() >= 5, "recursos de %s na mata (%d)" % [item, cand.size()])
+		if cand.is_empty():
+			continue
+		var o: Dictionary = cand[0]
+		var rota_r: Array = []
+		var base := Vector2i(int(o.x), int(o.y))
+		var parado: Vector2i = Vector2i(-1, -1)
+		var face: String = ""
+		for d in [["cima", Vector2i(0, 1)], ["baixo", Vector2i(0, -1)], ["esq", Vector2i(1, 0)], ["dir", Vector2i(-1, 0)]]:
+			var cp: Vector2i = base + d[1]
+			if L.dentro(cp) and L.terreno(cp) != "w" and not L.bloqueada(cp):
+				parado = cp
+				face = String(d[0])
+				rota_r = caminho(s, estrada, cp)
+				if not rota_r.is_empty():
+					break
+		check(not rota_r.is_empty(), "ha celula de acesso para " + String(o.id))
+		s.loc = "fazenda"
+		s.pos = FarmSim._centro(estrada)
+		check(andar(s, rota_r), "o jogador anda ate o recurso " + String(o.id))
+		s.facing = face
+		s.energy = 100
+		s.tool_idx = Defs.TOOLS.find("mao")
+		var ctx: Dictionary = s.contexto()
+		check(ctx.tipo == "coletar_recurso" and ctx.ok and String(ctx.rotulo).begins_with("Juntar"), "mao oferece juntar %s (%s)" % [item, String(ctx.get("rotulo", ""))])
+		var n0: int = int(s.inv.get(item, 0))
+		var xp0: int = int(s.xp.get("coleta", 0))
+		var e0: int = s.energy
+		check(s.usar().ok and int(s.inv.get(item, 0)) >= n0 + 1 and int(s.xp.get("coleta", 0)) > xp0 and s.energy < e0, "juntar %s: item, XP e energia" % item)
+		check(not s.recurso_disponivel(String(o.id)) and int(s.prog.stats.get("coletou_" + item, 0)) >= 1, "recurso colhido some e a estatistica da colecao sobe (%s)" % item)
+		var reb: int = int(o.recurso.rebrota)
+		s.day += reb - 1
+		check(not s.recurso_disponivel(String(o.id)), "antes de %d dias ainda nao rebrotou" % reb)
+		s.day += 1
+		check(s.recurso_disponivel(String(o.id)), "apos %d dias rebrotou (%s)" % [reb, item])
+		s.day += 0
+		var d2: Dictionary = s.para_dict()
+		var s2 = FarmSim.new()
+		check(s2.de_dict(JSON.parse_string(JSON.stringify(d2))) == "" and s2.recurso_disponivel(String(o.id)) and int(s2.inv.get(item, 0)) == int(s.inv.get(item, 0)), "save/load preserva estoque e estado do recurso (%s)" % item)
+	# ---- colecao: itens novos aparecem em "Natureza" e ficam vistos depois da primeira coleta
+	var ent: Array = Colecoes.entradas(1, s.prog.stats)
+	var vistos: int = 0
+	var ids: Array = []
+	for e in ent:
+		ids.append(String(e.id))
+		if String(e.id) in ["aloe", "fibra_junco", "broto_samambaia"] and bool(e.visto):
+			vistos += 1
+	check(ids.has("aloe") and ids.has("fibra_junco") and ids.has("broto_samambaia") and vistos == 3, "colecao Natureza lista os 3 itens da mata e marca como vistos")
+	# ---- raçao do capim da mata (foice) e madeira das galhadas: mesma regra das terras da fazenda
+	var capim: Array = da_mata(s, "capim_alto")
+	var gal: Array = da_mata(s, "galhada")
+	check(capim.size() >= 8 and gal.size() >= 5, "capim de foice (%d) e galhadas de madeira (%d) na mata" % [capim.size(), gal.size()])
+	# ---- agenda do Teo: variantes verao/outono (enseada) e primavera/inverno (lago) levam o morador de fato ate la, andando
+	var regras: Dictionary = s.vizinhos.agendas
+	var dia_enseada: int = 0
+	var dia_lago: int = 0
+	for d in range(1, 113):
+		var v: String = Agenda.selecionar(regras, "teo", d, "sol")
+		if v == "teo_enseada_mata" and dia_enseada == 0:
+			dia_enseada = d
+		if v == "teo_lago_mata" and dia_lago == 0:
+			dia_lago = d
+	check(dia_enseada > 0 and dia_lago > 0, "agenda do Teo seleciona as visitas a mata (dias %d e %d)" % [dia_enseada, dia_lago])
+	for par in [[dia_enseada, Vector2i(93, 27), 421.0], [dia_lago, Vector2i(108, 10), 451.0]]:
+		var s3 = FarmSim.new()
+		s3.day = int(par[0])
+		s3.vizinhos.novo_dia(int(par[0]))
+		s3.loc = "fazenda"
+		s3.pos = FarmSim._centro(Vector2i(2, 2))
+		s3.minute = float(par[2])
+		var anterior: Vector2 = Vector2.ZERO
+		var salto: float = 0.0
+		var chegou: bool = false
+		var t: float = 0.0
+		while t < 260.0 and not chegou:
+			s3.tick_mundo(0.1)
+			t += 0.1
+			if s3.vizinhos.presente("teo"):
+				var p: Vector2 = s3.vizinhos.estado.teo.pos
+				if anterior != Vector2.ZERO:
+					salto = maxf(salto, p.distance_to(anterior))
+				anterior = p
+				chegou = s3.vizinhos.celula("teo") == Vector2i(par[1])
+		check(chegou, "Teo caminha ate a mata no dia %d: celula %s em %.0f s (sem teleporte, salto max %.1f px)" % [int(par[0]), str(par[1]), t, salto])
+		check(salto <= 3.6, "Teo nao teleporta no percurso longo (salto max %.2f px)" % salto)
+	# ---- rebanho e pasto da fazenda intactos (regiao nova nao os afeta)
+	var gs = FarmSim.new()
+	check(gs.rebanho.cells.size() > 0 and Vector2i(gs.rebanho.cells.keys()[0]).x < 80, "pasto do rebanho permanece na fazenda (celulas %d)" % gs.rebanho.cells.size())
+	print("MATA_BAOBAS checks=%d falhas=%d" % [checks, falhas])
+	print("MATA_BAOBAS_OK" if falhas == 0 else "MATA_BAOBAS_FALHA")
+	quit(1 if falhas > 0 else 0)

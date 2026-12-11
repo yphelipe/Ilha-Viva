@@ -20,6 +20,8 @@ static func entradas(grupo: int, stats: Dictionary) -> Array:
 		1:
 			_add(out, "flor", stats, ["colher_flor"])
 			_add(out, "laranja", stats, ["colher_fruta"])
+			for iid in ["aloe", "fibra_junco", "broto_samambaia"]:   # MM21: Mata dos Baobas
+				_add(out, iid, stats, ["coletou_" + iid])
 			_add(out, "madeira", stats, ["coletou_madeira"])
 			_add(out, "pedra", stats, ["coletou_pedra"])
 		2:

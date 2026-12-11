@@ -1,0 +1,72 @@
+extends SceneTree
+## MM21: capturas reais em cena da Mata dos Baobas (jogador posicionado em pontos da regiao). Uso (xvfb):
+## godot --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_mata.gd -- --saida=/tmp/mata
+const Defs = preload("res://scripts/sim/defs.gd")
+var saida: String = "/tmp/mata"
+var main: Node
+const PONTOS := [
+	["01_borda_leste_antiga", Vector2i(77, 19), "dir"],
+	["02_trilha_entrada", Vector2i(84, 19), "dir"],
+	["03_clareira", Vector2i(99, 13), "cima"],
+	["04_savana_baobas", Vector2i(100, 23), "dir"],
+	["05_acampamento", Vector2i(115, 24), "dir"],
+	["06_margem_lago", Vector2i(108, 11), "dir"],
+	["07_enseada", Vector2i(93, 26), "baixo"],
+	["08_floresta_norte", Vector2i(92, 8), "cima"],
+	["09_pedral", Vector2i(121, 16), "cima"],
+	["10_costa_leste", Vector2i(112, 30), "baixo"],
+]
+var cam: String = ""
+
+func foto(nome: String) -> void:
+	for i in range(4):
+		await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_viewport().get_texture().get_image().save_png("%s/%s.png" % [saida, nome])
+	print("FOTO ", nome)
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func rodar() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--saida="):
+			saida = a.substr(8)
+	DirAccess.make_dir_recursive_absolute(saida)
+	for suf in ["", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://captura_mata.json" + suf))
+	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	main.save_path = "user://captura_mata.json"
+	root.add_child(main)
+	await process_frame
+	await process_frame
+	for c in main.get_children():
+		if c.has_method("confirmar"):
+			c.confirmar()
+	await process_frame
+	for c in main.get_children():
+		if c.has_method("avancar"):
+			while is_instance_valid(c) and not c.is_queued_for_deletion():
+				c.avancar()
+	await process_frame
+	var s = main.sim
+	s.clima_forcado = "sol"
+	for c in main.get_children():
+		if c.has_method("pular"):
+			c.pular()
+	for i in range(20):
+		await process_frame
+	s.loc = "fazenda"
+	s.tool_idx = Defs.TOOLS.find("mao")
+	s.minute = 600.0
+	for p in PONTOS:
+		s.loc = "fazenda"
+		s.pos = s._centro(p[1])
+		s.facing = p[2]
+		s.minute = 600.0
+		for i in range(6):
+			s.tick_mundo(0.1)
+			await process_frame
+		await foto(String(p[0]))
+	print("MATA_CAPTURA_OK")
+	quit()

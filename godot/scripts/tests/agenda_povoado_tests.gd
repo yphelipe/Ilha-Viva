@@ -98,7 +98,7 @@ func rodar() -> void:
 	# Agenda por condições: calendário absoluto, clima e prioridade explícita.
 	var ags = FarmSim.new()
 	var regras: Dictionary = ags.vizinhos.agendas
-	check(regras.size()==2, "agendas especiais carregadas dos dados")
+	check(regras.size()==4, "agendas especiais carregadas dos dados (2 do povoado + 2 da Mata dos Baobas, MM21)")
 	check(Agenda.selecionar(regras,"teo",40,"sol")=="teo_aniversario","aniversário no verão")
 	check(Agenda.selecionar(regras,"teo",152,"sol")=="teo_aniversario","aniversário recorrente no segundo ano")
 	check(Agenda.selecionar(regras,"teo",40,"chuva")=="","chuva usa rotina de abrigo")
