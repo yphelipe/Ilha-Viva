@@ -363,6 +363,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/crias_tests.gd 2>&1 | tee crias.log
           grep -qx CRIAS_OK crias.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' crias.log; then exit 1; fi
+      - name: "MM18 - correspondência, condições, anexos e persistência"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/correio_tests.gd 2>&1 | tee correio.log
+          grep -qx CORREIO_OK correio.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' correio.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
