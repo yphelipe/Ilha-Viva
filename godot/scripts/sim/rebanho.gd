@@ -4,6 +4,7 @@ extends RefCounted
 ## Locomocao ligada a DISTANCIA percorrida (1 ciclo de 8 quadros a cada CICLO_PX), entao os pes nao deslizam. Parado = quadro de repouso (arte PixelLab), nunca estatico deslocado.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Pegada = preload("res://scripts/sim/pegada.gd")
+const Rotina = preload("res://scripts/sim/rotina_animais.gd")
 const T: int = Defs.TILE
 const REGIAO := Rect2i(60, 21, 19, 3)           # campina sul da estrada de servico (x 60..78, y 21..23): sem arvores na frente
 const VEL_ANDAR: float = 14.0
@@ -19,6 +20,7 @@ var animais: Array[Dictionary] = []          # fauna ambiente (so estes entram n
 var donos: Array[Dictionary] = []            # MM17-H1: zebus comprados (baias do celeiro); inativos ate a compra
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _ocupadas: Array = []
+var pontos_descanso: Array[Vector2i] = []
 
 func _init(layout: Object, n: int = 2, ocupadas: Array = []) -> void:
 	lay = layout
@@ -53,6 +55,18 @@ func _init(layout: Object, n: int = 2, ocupadas: Array = []) -> void:
 		cells[c] = true
 	var lista: Array = cells.keys()
 	lista.sort_custom(func(a, b): return a.y < b.y or (a.y == b.y and a.x < b.x))
+	# Descanso perto de vegetação arbórea existente, não um abrigo fechado.
+	# Não presume máscara de copa ou cobertura que o mapa ainda não possui.
+	for c in lista:
+		var p: Vector2 = Vector2(c * T) + Vector2(8,8)
+		if not pe_livre(p):
+			continue
+		for o in lay.objects:
+			if not String(o.tipo) in ["mangueira", "tamarindo", "acacia", "bananeira", "ravenala", "bambu", "pinheiro"]:
+				continue
+			if lay.ativo(String(o.id)) and Vector2(c).distance_to(Vector2(float(o.x), float(o.y))) <= 2.0:
+				pontos_descanso.append(c)
+				break
 	var livres: Array = []
 	for c in lista:
 		if pe_livre(Vector2(c * T) + Vector2(8, 8)):
@@ -144,19 +158,133 @@ func _caminho_livre(de: Vector2, ate: Vector2) -> bool:
 			return false
 	return true
 
+## Busca física e limitada a uma campina pequena. Um objetivo reservado
+## por outro animal não pode ser escolhido, mesmo antes de ele chegar.
+func _reservado(a: Dictionary, p: Vector2) -> bool:
+	for outro in animais + donos:
+		if String(outro.id) == String(a.id) or not bool(outro.get("ativo", true)):
+			continue
+		if outro.has("alvo_descanso") and Pegada.zebu(p).intersects(Pegada.zebu(Vector2(outro.alvo_descanso))):
+			return true
+	return false
+
+func _rota_descanso(a: Dictionary) -> Array:
+	var ini := Vector2i(floori(float(a.pos.x) / T), floori(float(a.pos.y) / T))
+	if not cells.has(ini):
+		return []
+	var fila: Array[Vector2i] = [ini]
+	var pais: Dictionary = {ini: ini}
+	var cursor: int = 0
+	while cursor < fila.size():
+		var c: Vector2i = fila[cursor]
+		cursor += 1
+		for d in DIRS:
+			var v: Vector2i = c + d
+			if pais.has(v) or not cells.has(v):
+				continue
+			var p: Vector2 = Vector2(v * T) + Vector2(8,8)
+			if not _mov_livre(a, p):
+				continue
+			pais[v] = c
+			fila.append(v)
+	var melhor: Vector2i = Vector2i(-1,-1)
+	var dist: float = INF
+	for c in pontos_descanso:
+		if not pais.has(c):
+			continue
+		var p: Vector2 = Vector2(c * T) + Vector2(8,8)
+		if not _mov_livre(a,p) or _reservado(a,p):
+			continue
+		var dd: float = Vector2(a.pos).distance_squared_to(p)
+		if dd < dist:
+			dist = dd
+			melhor = c
+	if melhor.x < 0:
+		return []
+	var rota: Array = []
+	var cur: Vector2i = melhor
+	while cur != ini:
+		rota.push_front(Vector2(cur * T) + Vector2(8,8))
+		cur = pais[cur]
+	rota.push_front(Vector2(ini * T) + Vector2(8,8))
+	a.alvo_descanso = Vector2(melhor * T) + Vector2(8,8)
+	return rota
+
+func _fase(a: Dictionary, fase: String) -> void:
+	if String(a.get("fase","pasto")) == fase:
+		return
+	a.fase = fase
+	a.erase("alvo_descanso")
+	a.rota_descanso = []
+	a.replanejar_em = 0.0
+	a.estado = "pastar"
+	a.t = 0.5
+
+## Retorna a uma área próxima de árvores, com velocidade normal e sem
+## teleporte. Se não houver caminho, espera e tenta de novo, sem desaparecer.
+func _descansar(a: Dictionary, dt: float) -> void:
+	if a.has("alvo_descanso") and Vector2(a.pos).distance_to(Vector2(a.alvo_descanso)) <= 0.01:
+		a.estado = "pastar"
+		a.rota_descanso = []
+		return
+	a.replanejar_em = maxf(0.0, float(a.get("replanejar_em",0.0)) - dt)
+	if a.get("rota_descanso", []).is_empty():
+		if float(a.replanejar_em) > 0:
+			a.estado = "pastar"
+			return
+		a.erase("alvo_descanso")
+		a.rota_descanso = _rota_descanso(a)
+		a.replanejar_em = 0.8
+		if a.rota_descanso.is_empty():
+			a.estado = "pastar"
+			return
+	var destino: Vector2 = a.rota_descanso[0]
+	var anterior: Vector2 = a.pos
+	var novo: Vector2 = anterior.move_toward(destino, VEL_ANDAR * dt)
+	var n: int = maxi(1, ceili(anterior.distance_to(novo)))
+	for i in range(1,n+1):
+		if not _mov_livre(a, anterior.lerp(novo, float(i)/float(n))):
+			a.rota_descanso = []
+			a.erase("alvo_descanso")
+			a.estado = "pastar"
+			a.replanejar_em = 0.8
+			return
+	a.pos = novo
+	var mov: Vector2 = novo - anterior
+	a.dist += mov.length()
+	a.facing = direcao_de(mov, a.facing)
+	a.estado = "andar" if mov.length() > 0.001 else "pastar"
+	if novo.distance_to(destino) <= 0.01:
+		a.rota_descanso.pop_front()
+
+func estado_rotina(a: Dictionary) -> String:
+	var fase: String = String(a.get("fase","pasto"))
+	if fase == "pasto":
+		return "Pasto"
+	if fase == "noite" and String(a.estado) == "pastar":
+		return "Descanso"
+	if a.has("alvo_descanso") and Vector2(a.pos).distance_to(Vector2(a.alvo_descanso)) <= 0.01:
+		return "Descanso"
+	return "Busca descanso" if String(a.estado) == "andar" else "Aguarda passagem"
+
 ## Avanca o rebanho. `jogador` e o pe do jogador na fazenda (ou Vector2(-9999, -9999) se estiver em outro local); `minuto` = hora do dia (0..1439).
-func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = []) -> void:
+func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = [], clima: String = "sol", estacao: int = -1) -> void:
 	if not is_finite(dt) or dt <= 0.0:
 		return
 	dt = minf(dt, 0.25)
 	_ocupadas = ocupadas.duplicate()
 	if jogador.x >= 0.0 and jogador.y >= 0.0:
 		_ocupadas.append_array(Pegada.celulas(Pegada.humano(jogador)))
-	var noite: bool = minuto >= 1230.0 or minuto < 330.0
+	var fase: String = Rotina.zebus(minuto, clima, estacao)
+	var noite: bool = fase == "noite"
 	for a in animais:
 		if not bool(a.get("ativo", true)) and not ativar_em_livre(a, Vector2(a.pos)):
 			continue
+		_fase(a, fase)
 		var d: float = a.pos.distance_to(jogador)
+		if fase != "pasto" and not noite and d >= DIST_OLHAR:
+			_descansar(a, dt)
+			continue
 		if noite:
 			a.estado = "pastar"                      # dorme em pe, parado (quadro de repouso)
 			a.t = 1.0
@@ -171,7 +299,11 @@ func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = []) -> v
 		_passo(a, dt, jogador)
 	for a in donos:
 		if bool(a.ativo):
-			_tick_dono(a, dt, noite, jogador)
+			_fase(a, fase)
+			if fase != "pasto" and a.pos.distance_to(jogador) >= DIST_OLHAR:
+				_descansar(a, dt)
+			else:
+				_tick_dono(a, dt, noite, jogador)
 
 ## Zebu comprado: manso. Observa de longe, deixa o jogador chegar (fica parado a < DIST_AFASTAR) e nunca foge.
 func _tick_dono(a: Dictionary, dt: float, noite: bool, jogador: Vector2) -> void:
