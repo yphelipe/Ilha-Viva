@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "cartas": [
+    {
+      "id": "lucia_vizinhanca",
+      "remetente": "Lúcia",
+      "titulo": "A mercearia e a estrada",
+      "texto": "Quando precisar de sementes, passe pela mercearia. Guardo as da estação no balcão e posso encomendar animais. O catálogo da estrada continua disponível quando a loja estiver fechada.",
+      "condicoes": [
+        {
+          "tipo": "dia",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "id": "teo_vara",
+      "remetente": "Teo",
+      "titulo": "Uma manhã na lagoa",
+      "texto": "Se ainda não veio me procurar, venha quando eu estiver na estrada ou perto da lagoa. Tenho uma vara simples para lhe entregar. A pesca é mais tranquila quando a gente respeita o ritmo da água.",
+      "condicoes": [
+        {
+          "tipo": "dia",
+          "min": 3
+        }
+      ]
+    },
+    {
+      "id": "lucia_colheita",
+      "remetente": "Lúcia",
+      "titulo": "A primeira colheita",
+      "texto": "Já ouvi dizer que sua terra voltou a produzir. Deixo um pouco de adubo para você experimentar. Cuidar do solo hoje é deixar trabalho mais fácil para amanhã.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "colher",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "adubo": 1
+      }
+    },
+    {
+      "id": "teo_pescaria",
+      "remetente": "Teo",
+      "titulo": "O ritmo da água",
+      "texto": "A lagoa não é um poço sem fundo. Depois de pescar, deixe os peixes se reporem. Se quiser variar a renda, alterne a pesca com os cuidados da propriedade.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "pescou",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "lucia_aves",
+      "remetente": "Lúcia",
+      "titulo": "O galinheiro acordou",
+      "texto": "Agora que há galinhas na propriedade, lembre-se da ração diária. Os pintinhos precisam de alimento para crescer. Mandei três porções para os primeiros cuidados.",
+      "condicoes": [
+        {
+          "tipo": "galinhas",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "racao": 3
+      }
+    },
+    {
+      "id": "bento_celeiro",
+      "remetente": "Bento",
+      "titulo": "Um lugar para o rebanho",
+      "texto": "O celeiro está pronto. Você já pode encomendar zebus; confira as baias livres antes de comprar. O silo facilita a alimentação, mas é preciso mantê-lo abastecido.",
+      "condicoes": [
+        {
+          "tipo": "obra",
+          "id": "celeiro"
+        }
+      ]
+    },
+    {
+      "id": "lucia_amizade",
+      "remetente": "Lúcia",
+      "titulo": "Conversas da vizinhança",
+      "texto": "É bom saber que a propriedade tem gente de novo. Não precisa trazer presentes toda vez que aparecer. Uma conversa já alegra o balcão.",
+      "condicoes": [
+        {
+          "tipo": "amizade",
+          "id": "lucia",
+          "min": 100
+        }
+      ],
+      "anexo": {
+        "flor": 1
+      }
+    },
+    {
+      "id": "bento_leite",
+      "remetente": "Bento",
+      "titulo": "Do leite ao queijo",
+      "texto": "Com a Casa de Beneficiamento pronta, dois leites podem virar queijo fresco. Escolha entre vender o leite ou esperar o processamento. O tempo também faz parte do trabalho.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "coletou_leite",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "lucia_inverno",
+      "remetente": "Lúcia",
+      "titulo": "Preparar os dias frios",
+      "texto": "O frio muda o que cresce na roça. Consulte o planejamento de plantio antes de semear. Ainda há trabalho na cozinha, no galinheiro e nas oficinas.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bento_ano",
+      "remetente": "Bento",
+      "titulo": "Uma propriedade transformada",
+      "texto": "Já passou um ano desde que você chegou. Olhe para o que construiu e escolha o que quer melhorar a seguir. A fazenda não precisa seguir um único caminho.",
+      "condicoes": [
+        {
+          "tipo": "dia",
+          "min": 113
+        }
+      ]
+    }
+  ]
+}
