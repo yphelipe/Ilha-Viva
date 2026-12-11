@@ -4,6 +4,7 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
+const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -111,6 +112,19 @@ func rodar() -> void:
 	check(String(ObrasProp.ben_recolher(s).motivo) == "nada_pronto", "antes do prazo nao recolhe")
 	check(not Colecoes.descoberto(s.prog.stats, "farinha"), "caderno: encomendar ou esperar nao registra produto")
 	s.dormir(false)
+	# Dois produtos prontos: recusa total quando só um não cabe.
+	var lotes_mistos = novo()
+	check(lotes_mistos.de_dict(s.para_dict())=="","fixture de máquina real")
+	lotes_mistos.beneficio=[{"r":"farinha","pronto":lotes_mistos.day},{"r":"queijo_fresco","pronto":lotes_mistos.day}]
+	lotes_mistos.inv.queijo_fresco=EstoqueTx.MAX_PILHA
+	var estoque_antes: Dictionary=lotes_mistos.para_dict().duplicate(true)
+	check(ObrasProp.ben_recolher(lotes_mistos).motivo=="limite_quantidade" and lotes_mistos.para_dict()==estoque_antes,"máquina cheia preserva os dois lotes, XP e descobertas")
+	var reaberto_lotes=novo()
+	check(reaberto_lotes.de_dict(JSON.parse_string(JSON.stringify(estoque_antes)))=="" and reaberto_lotes.beneficio.size()==2,"fila recusada sobrevive ao save")
+	reaberto_lotes.inv.queijo_fresco=0
+	var recebidos: Dictionary=ObrasProp.ben_recolher(reaberto_lotes)
+	check(recebidos.ok and reaberto_lotes.beneficio.is_empty() and int(reaberto_lotes.inv.queijo_fresco)==int(recebidos.itens.queijo_fresco) and int(reaberto_lotes.inv.farinha)==int(estoque_antes.inv.get("farinha",0))+int(recebidos.itens.farinha),"recolhe os dois produtos após liberar espaço")
+	check(ObrasProp.ben_recolher(reaberto_lotes).motivo=="nada_pronto","lotes recolhidos não se repetem")
 	var qtd0: int = int(s.inv.get("farinha", 0))
 	var rr: Dictionary = ObrasProp.ben_recolher(s)
 	check(rr.ok and int(s.inv.farinha) > qtd0, "dia seguinte: recolhe farinha")
@@ -231,6 +245,13 @@ func rodar() -> void:
 		s.dormir(false)
 	check(ObrasProp.est_prontos(s) == ObrasProp.est_cap(), "6 dias depois todos prontos")
 	var t0: int = int(s.inv.get("tomate", 0))
+	var estufa_erro=novo()
+	check(estufa_erro.de_dict(s.para_dict())=="","fixture de estufa pronta")
+	estufa_erro.inv.tomate=EstoqueTx.MAX_PILHA
+	var estufa_antes: Dictionary=estufa_erro.para_dict().duplicate(true)
+	check(ObrasProp.est_colher(estufa_erro).motivo=="limite_quantidade" and estufa_erro.para_dict()==estufa_antes,"estufa não perde cultivos ou concede XP se não couber")
+	estufa_erro.inv.tomate=0
+	check(ObrasProp.est_colher(estufa_erro).ok and int(estufa_erro.inv.tomate)==ObrasProp.est_cap() and estufa_erro.estufa.is_empty(),"estufa recolhe todos quando cabe")
 	check(s.contexto().get("tipo", "") == "estufa_colher", "contexto da mao e colher")
 	check(s.usar().ok and int(s.inv.tomate) == t0 + ObrasProp.est_cap() and s.estufa.is_empty(), "colhe os 6 tomates de inverno")
 	check(Colecoes.descoberto(s.prog.stats, "tomate") and int(s.prog.stats.get("colheu_estufa_tomate", 0)) == ObrasProp.est_cap(), "caderno: estufa registra cultura sem alterar o contador legado de colheita")

@@ -131,6 +131,39 @@ func rodar() -> void:
 	ui.abrir(u,ThemeDB.fallback_font)
 	await process_frame
 	check(ui.lotes == 1 and not ui.usar_despensa, "UI começa no modo unitário seguro")
+	var ids_cozinha: Array = []
+	for receita in D.RECEITAS:
+		if receita.get("cat","cozinhar") == "cozinhar":
+			ids_cozinha.append(String(receita.id))
+	var todos_botoes: Array = []
+	var estado_ui: Dictionary = u.para_dict().duplicate(true)
+	var total_paginas: int = maxi(1,ceili(float(ids_cozinha.size())/Cozinha.POR_PAG))
+	for pg in range(total_paginas):
+		check(ui.pagina == pg and ui.botoes.size() <= Cozinha.POR_PAG,"página com capacidade fixa")
+		todos_botoes.append_array(ui.botoes.keys())
+		check(ui.seguinte.disabled == (pg+1==total_paginas),"controle seguinte respeita limite")
+		if pg+1<total_paginas:
+			ui.seguinte.emit_signal("pressed")
+			await process_frame
+	check(todos_botoes == ids_cozinha and u.para_dict()==estado_ui,"todas as receitas acessíveis sem consumir")
+	if total_paginas>1:
+		var ultima_pagina: int = ui.pagina
+		ui.find_child("cozinha_lotes",true,false).emit_signal("pressed")
+		await process_frame
+		ui.find_child("cozinha_despensa",true,false).emit_signal("pressed")
+		await process_frame
+		check(ui.pagina==ultima_pagina and ui.lotes==5 and ui.usar_despensa and u.para_dict()==estado_ui,"alterar lote e despensa preserva página e estoque")
+		ui.find_child("cat_fabricar",true,false).emit_signal("pressed")
+		await process_frame
+		check(ui.pagina==0 and ui.aba=="fabricar","trocar aba reinicia página")
+		ui.find_child("cat_cozinhar",true,false).emit_signal("pressed")
+		await process_frame
+		check(ui.pagina==0 and ui.find_child("cozinhar_omelete",true,false)!=null,"volta à primeira receita")
+		# Restaura modo inicial usando controles, para a regressão preexistente.
+		for i in range(3):
+			ui.find_child("cozinha_lotes",true,false).emit_signal("pressed")
+		ui.find_child("cozinha_despensa",true,false).emit_signal("pressed")
+		await process_frame
 	ui.find_child("cozinha_lotes",true,false).emit_signal("pressed")
 	await process_frame
 	check(ui.lotes == 5 and ui.find_child("cozinhar_omelete",true,false).disabled,"lote sem estoque suficiente desabilitado")

@@ -4,6 +4,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const Caixa = preload("res://scripts/ui/remessa.gd")
 const Menu = preload("res://scripts/ui/menu_jogo.gd")
 const ItensUi = preload("res://scripts/ui/itens_ui.gd")
+const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -32,7 +33,44 @@ func abrir(s: Object) -> CanvasLayer:
 	c.abrir(s, ThemeDB.fallback_font)
 	return c
 
+func _transacoes() -> void:
+	var a: Dictionary = {"nabo": 4}
+	var b: Dictionary = {"ovo": EstoqueTx.MAX_PILHA}
+	var antes_a: Dictionary = a.duplicate()
+	var antes_b: Dictionary = b.duplicate()
+	var p: Dictionary = EstoqueTx.planejar([a,b], [{"nabo":2},{}], [{},{"nabo":2}])
+	check(p.ok and a == antes_a and b == antes_b and p.valores[0].nabo == 2 and p.valores[1].nabo == 2,"planejamento puro entre estoques")
+	check(not EstoqueTx.aplicar([a,b],[{"nabo":2},{}],[{},{"ovo":1}],[false,true]).ok and a == antes_a and b == antes_b,"última saída cheia cancela toda a transação")
+	check(not EstoqueTx.aplicar([a,a],[{"nabo":1},{}],[{},{"nabo":1}],[false,true]).ok and a == antes_a,"alias de estoque recusado")
+	check(not EstoqueTx.aplicar([a],[{"nabo":5}],[{"nabo":5}],[false]).ok and a == antes_a,"entrada do mesmo lote não financia retirada")
+	for q in [-1,1.5,"2",NAN,INF,2147483648]:
+		check(not EstoqueTx.aplicar([a],[{"nabo":q}],[{}],[false]).ok and a == antes_a,"quantidade inválida não altera estoque")
+	check(not EstoqueTx.aplicar([a],[{}],[{"inexistente":1}],[false]).ok and a == antes_a,"ID desconhecido não entra")
+	check(EstoqueTx.aplicar([a,b],[{"nabo":4},{}],[{},{"nabo":4}],[false,true]).ok and a.nabo == 0 and b.nabo == 4,"transferência conserva itens e zeros da mochila")
+	check(EstoqueTx.aplicar([a,b],[{},{"nabo":4}],[{"nabo":4},{}],[false,true]).ok and a == antes_a and b == antes_b,"retorno conserva quantidade e remove zero da despensa")
+	# Verifica todas as distribuições de duas pilhas pequenas. Sem estado global ou RNG.
+	for origem in range(5):
+		for destino in range(5):
+			for q in range(6):
+				var esq: Dictionary = {"nabo":origem}
+				var dir: Dictionary = {"nabo":destino}
+				var r: Dictionary = EstoqueTx.aplicar([esq,dir],[{"nabo":q},{}],[{},{"nabo":q}],[false,false])
+				check(bool(r.ok) == (q <= origem) and int(esq.nabo)+int(dir.nabo)==origem+destino and int(esq.nabo)==(origem-q if q<=origem else origem),"conservação em distribuição %d/%d/%d" % [origem,destino,q])
+	var cheia = FarmSim.new()
+	cheia.pos=FarmSim._centro(Vector2i(4,11))
+	cheia.facing="cima"
+	cheia.inv.nabo=EstoqueTx.MAX_PILHA
+	cheia.remessa.nabo=1
+	var snap: Dictionary=cheia.para_dict().duplicate(true)
+	check(cheia.cotar_remessa({}) == -1 and not cheia.configurar_remessa({}).ok and cheia.para_dict()==snap,"remessa: retirar tudo não pode exceder pilha")
+	check(cheia.cotar_remessa({"nabo":EstoqueTx.MAX_PILHA+1}) == -1,"remessa: plano acima de limite")
+	var cotacao: int=cheia.cotar_remessa({"nabo":EstoqueTx.MAX_PILHA})
+	check(cotacao>=0 and cheia.configurar_remessa({"nabo":EstoqueTx.MAX_PILHA}).ok and int(cheia.inv.nabo)==1 and int(cheia.remessa.nabo)==EstoqueTx.MAX_PILHA,"remessa: distribuição válida de estoque combinado grande")
+	var reaberto=FarmSim.new()
+	check(reaberto.de_dict(JSON.parse_string(JSON.stringify(cheia.para_dict())))=="" and reaberto.inv==cheia.inv and reaberto.remessa==cheia.remessa,"remessa grande continua válida no save")
+
 func rodar() -> void:
+	_transacoes()
 	var s = FarmSim.new()
 	s.clima_forcado = "sol"
 	s.inv.nabo = 3

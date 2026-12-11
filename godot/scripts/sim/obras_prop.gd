@@ -4,6 +4,7 @@ extends RefCounted
 ## Estado persistente: `obras` = {id: {estado: "andamento"|"pronta", lote, pedido, pronta}}. A encomenda e atomica: toda a validacao
 ## vem antes de cobrar; recusa nunca altera moedas, inventario ou mapa. Estruturas e colisoes sao reconstruidas do estado (condicoes do layout).
 const Defs = preload("res://scripts/sim/defs.gd")
+const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 const CAMINHO := "res://data/projetos_propriedade.json"
 const ESTADOS := ["andamento", "pronta"]
 const MATERIAIS := ["madeira", "pedra"]
@@ -308,8 +309,9 @@ static func ben_iniciar(s: Object, rid: String) -> Dictionary:
 	if m != "":
 		return {"ok": false, "motivo": m}
 	var r: Dictionary = receitas()[rid]
-	for k in r.ing.keys():
-		s.inv[k] = int(s.inv.get(k, 0)) - int(r.ing[k])
+	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [r.ing], [{}], [false])
+	if not tx.ok:
+		return tx
 	s.beneficio.append({"r": rid, "pronto": s.day + int(r.dias)})
 	s._ev("beneficio_iniciado")
 	return {"ok": true, "motivo": ""}
@@ -337,8 +339,11 @@ static func ben_recolher(s: Object) -> Dictionary:
 			resto.append(e)
 	if total.is_empty():
 		return {"ok": false, "motivo": "nada_pronto"}
+	# Se uma única saída não couber, todos os lotes continuam prontos na fila.
+	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [{}], [total], [false])
+	if not tx.ok:
+		return tx
 	for k in total.keys():
-		s.inv[k] = int(s.inv.get(k, 0)) + int(total[k])
 		s.prog.somar("beneficiou_" + String(k), int(total[k]))
 	s.beneficio = resto
 	s._ev("beneficio_recolhido")
@@ -436,19 +441,24 @@ static func est_colher(s: Object) -> Dictionary:
 	if tipo_alvo(s) != "estufa":
 		return {"ok": false, "motivo": "longe_da_estufa"}
 	var resto: Array = []
+	var prontos: Array = []
 	var total: Dictionary = {}
 	for e in s.estufa:
 		if int(e.pronto) <= s.day:
 			var it: String = String(Defs.CROPS[String(e.c)].item)
-			s.inv[it] = int(s.inv.get(it, 0)) + 1
 			total[it] = int(total.get(it, 0)) + 1
-			s.prog.somar("colheu_estufa_" + String(e.c), 1)
-			s.ganha_xp("agricultura", 3)
+			prontos.append(e)
 		else:
 			resto.append(e)
 	if total.is_empty():
 		return {"ok": false, "motivo": "nada_pronto"}
+	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [{}], [total], [false])
+	if not tx.ok:
+		return tx
 	s.estufa = resto
+	for e in prontos:
+		s.prog.somar("colheu_estufa_" + String(e.c), 1)
+		s.ganha_xp("agricultura", 3)
 	s._ev("estufa_colhida")
 	return {"ok": true, "motivo": "", "itens": total}
 

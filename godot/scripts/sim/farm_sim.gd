@@ -3,6 +3,7 @@ extends RefCounted
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
 const Receitas = preload("res://scripts/sim/receitas.gd")
+const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 const Profissoes = preload("res://scripts/sim/profissoes.gd")
 const Correio = preload("res://scripts/sim/correio.gd")
 const PedidosCatalogo = preload("res://scripts/sim/pedidos_catalogo.gd")
@@ -1276,37 +1277,54 @@ func remessa_disponiveis() -> Dictionary:
 				total[k] = n
 	return total
 
-func cotar_remessa(plano: Dictionary) -> int:
+## O plano de venda e o plano de movimento compartilham a validação.
+## A cotação também recusa uma distribuição que transborde qualquer pilha.
+func _plano_remessa(plano: Dictionary) -> Dictionary:
 	var total: int = 0
 	var disponiveis: Dictionary = remessa_disponiveis()
 	for k in plano:
 		if not Defs.ITENS.has(k) or int(Defs.ITENS[k].get("venda", 0)) <= 0:
-			return -1
-		var q: Variant = plano[k]
-		if not (q is int or q is float):
-			return -1
-		var v: float = float(q)
-		if not is_finite(v) or v != floorf(v) or v < 0.0 or v > float(disponiveis.get(k, 0)):
-			return -1
-		total += valor_item(String(k), int(v))
-	return total
+			return {"ok": false, "motivo": "quantidade_invalida"}
+		if not EstoqueTx.quantidade_valida(plano[k]) or int(plano[k]) > int(disponiveis.get(k, 0)):
+			return {"ok": false, "motivo": "quantidade_invalida"}
+		total += valor_item(String(k), int(plano[k]))
+	var sai_m: Dictionary = {}
+	var entra_m: Dictionary = {}
+	var sai_r: Dictionary = {}
+	var entra_r: Dictionary = {}
+	for k in disponiveis:
+		var delta: int = int(plano.get(k, 0)) - int(remessa.get(k, 0))
+		if delta > 0:
+			sai_m[k] = delta
+			entra_r[k] = delta
+		elif delta < 0:
+			sai_r[k] = -delta
+			entra_m[k] = -delta
+	var retiradas: Array = [sai_m, sai_r]
+	var entradas: Array = [entra_m, entra_r]
+	var tx: Dictionary = EstoqueTx.planejar([inv, remessa], retiradas, entradas)
+	if not tx.ok:
+		return tx
+	return {"ok": true, "valor": total, "retiradas": retiradas, "entradas": entradas}
+
+func cotar_remessa(plano: Dictionary) -> int:
+	var p: Dictionary = _plano_remessa(plano)
+	return int(p.valor) if p.ok else -1
 
 func configurar_remessa(plano: Dictionary) -> Dictionary:
 	if loc != "fazenda" or lay.gatilho(alvo()).get("tipo", "") != "remessa":
 		return {"ok": false, "motivo": "longe_da_caixa"}
-	var valor: int = cotar_remessa(plano)
-	if valor < 0:
+	var p: Dictionary = _plano_remessa(plano)
+	if not p.ok:
 		return {"ok": false, "motivo": "quantidade_invalida"}
-	var total: Dictionary = remessa_disponiveis()
-	var nova: Dictionary = {}
-	for k in total:
-		var q: int = int(plano.get(k, 0))
-		inv[k] = int(total[k]) - q
-		if q > 0:
-			nova[k] = q
-	remessa = nova
+	var tx: Dictionary = EstoqueTx.aplicar([inv, remessa], p.retiradas, p.entradas, [false, true])
+	if not tx.ok:
+		return {"ok": false, "motivo": "quantidade_invalida"}
+	for k in remessa.keys():
+		if int(remessa[k]) == 0:
+			remessa.erase(k)
 	_ev("remessa")
-	return {"ok": true, "valor": valor}
+	return {"ok": true, "valor": int(p.valor)}
 
 ## Guarda ou retira uma quantidade inteira. Sem venda, XP, recompensa ou custo.
 ## O modelo, não a tela, valida alcance, procedência do item e disponibilidade.
@@ -1321,18 +1339,11 @@ func transferir_despensa(item: String, quantidade: Variant, guardar: bool) -> Di
 	if not is_finite(v) or v < 1.0 or v != floorf(v) or v > 2147483647.0:
 		return {"ok": false, "motivo": "quantidade_invalida"}
 	var q: int = int(v)
-	var origem: Dictionary = inv if guardar else despensa
-	var destino: Dictionary = despensa if guardar else inv
-	var atual: int = int(origem.get(item, 0))
-	var recebido: int = int(destino.get(item, 0))
-	if atual < q:
-		return {"ok": false, "motivo": "sem_item"}
-	if recebido < 0 or recebido + q > 2147483647:
-		return {"ok": false, "motivo": "limite_quantidade"}
-	origem[item] = atual - q
-	destino[item] = recebido + q
-	if int(despensa.get(item, 0)) == 0:
-		despensa.erase(item)
+	var retiradas: Array = [{item: q}, {}] if guardar else [{}, {item: q}]
+	var entradas: Array = [{}, {item: q}] if guardar else [{item: q}, {}]
+	var tx: Dictionary = EstoqueTx.aplicar([inv, despensa], retiradas, entradas, [false, true])
+	if not tx.ok:
+		return tx
 	return {"ok": true, "quantidade": q, "motivo": ""}
 
 func flor_disponivel(id: String) -> bool:
@@ -1852,17 +1863,11 @@ func cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Di
 	var plano: Dictionary = plano_receita(id,lotes,usar_despensa)
 	if not plano.ok:
 		return {"ok":false,"motivo":plano.motivo}
-	# Todos os insumos foram reservados antes de tocar no inventário.
-	for k in plano.mochila:
-		inv[k] = int(inv[k]) - int(plano.mochila[k])
-	for k in plano.despensa:
-		var sobra: int = int(despensa[k]) - int(plano.despensa[k])
-		if sobra == 0:
-			despensa.erase(k)
-		else:
-			despensa[k] = sobra
+	# Valida novamente todos os insumos e a saída antes de qualquer mutação.
 	var saida: String = String(plano.saida)
-	inv[saida] = int(inv.get(saida,0)) + int(plano.qtd)
+	var tx: Dictionary = EstoqueTx.aplicar([inv, despensa], [plano.mochila, plano.despensa], [{saida: int(plano.qtd)}, {}], [false, true])
+	if not tx.ok:
+		return tx
 	# Cada lote mantém a mesma XP e os mesmos eventos da receita unitária.
 	# Nenhuma recompensa intermediária entra no plano de consumo já fechado.
 	for _i in range(int(plano.lotes)):

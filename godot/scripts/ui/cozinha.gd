@@ -3,6 +3,7 @@ extends CanvasLayer
 const Defs = preload("res://scripts/sim/defs.gd")
 const Receitas = preload("res://scripts/sim/receitas.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
+const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 signal fechado
 var sim: Object
 var fonte: Font
@@ -17,30 +18,31 @@ var botao_lotes: Button
 var botao_despensa: Button
 const LARG: float = 424.0
 const PASSO: float = 20.0                    # altura de cada receita
-static func linhas() -> int:                 # altura fixa: o maior grupo de receitas define o painel (nada pula ao trocar de aba)
-	var n: Dictionary = {}
-	for r in Defs.RECEITAS:
-		var c: String = String(r.get("cat", "cozinhar"))
-		n[c] = int(n.get(c, 0)) + 1
-	var m: int = 0
-	for c in n.keys():
-		m = maxi(m, int(n[c]))
-	return m
+const POR_PAG: int = 6
+const ALT: float = 240.0
+var pagina: int = 0
+var anterior: Button
+var seguinte: Button
+var contador: Label
+
+# Mantém contrato de consulta do tamanho da área visível.
+static func linhas() -> int:
+	return POR_PAG
 
 func abrir(s: Object, f: Font) -> void:
 	sim = s
 	fonte = f
 	layer = 20
 	Estilo.fundo(self, 0.5)
-	var alt: float = 100.0 + PASSO * linhas()
+	var alt: float = ALT
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Fogão e bancada")
 	Estilo.rotulo(painel, fonte, Vector2(205, 25), "Energia e venda simulada", Color(1, 0.86, 0.45))
-	Estilo.botao(painel, fonte, Vector2(14, 22), Vector2(64, 16), "Cozinhar", func() -> void: _ir("cozinhar"), false).name = "cat_cozinhar"
-	Estilo.botao(painel, fonte, Vector2(82, 22), Vector2(64, 16), "Fabricar", func() -> void: _ir("fabricar"), false).name = "cat_fabricar"
+	Estilo.botao(painel, fonte, Vector2(14, 22), Vector2(64, 16), "Cozinhar", func() -> void: _trocar_aba("cozinhar"), false).name = "cat_cozinhar"
+	Estilo.botao(painel, fonte, Vector2(82, 22), Vector2(64, 16), "Fabricar", func() -> void: _trocar_aba("fabricar"), false).name = "cat_fabricar"
 	if not sim.carreira.is_empty():
-		Estilo.botao(painel, fonte, Vector2(150,22), Vector2(51,16), "Técnicas", func() -> void: _ir("variantes"), false).name = "cat_variantes"
+		Estilo.botao(painel, fonte, Vector2(150,22), Vector2(51,16), "Técnicas", func() -> void: _trocar_aba("variantes"), false).name = "cat_variantes"
 	botao_lotes = Estilo.botao(painel, fonte, Vector2(14,42), Vector2(100,18), "Lotes: 1", _alternar_lotes, false)
 	botao_lotes.name = "cozinha_lotes"
 	botao_despensa = Estilo.botao(painel, fonte, Vector2(120,42), Vector2(140,18), "Despensa: não", _alternar_despensa, false)
@@ -49,6 +51,12 @@ func abrir(s: Object, f: Font) -> void:
 	lista = Control.new()
 	lista.position = Vector2(0, 64)
 	painel.add_child(lista)
+	anterior = Estilo.botao(painel, fonte, Vector2(14, 188), Vector2(76, 18), "Anterior", func() -> void: _mudar_pagina(-1), false)
+	anterior.name = "receitas_anterior"
+	seguinte = Estilo.botao(painel, fonte, Vector2(334, 188), Vector2(76, 18), "Próxima", func() -> void: _mudar_pagina(1), false)
+	seguinte.name = "receitas_seguinte"
+	contador = Estilo.rotulo(painel, fonte, Vector2(180, 192), "")
+	contador.name = "receitas_contador"
 	status = Estilo.rotulo(painel, fonte, Vector2(14, alt - 20), "")
 	status.size = Vector2(LARG - 80, 16)
 	Estilo.botao(painel, fonte, Vector2(LARG - 58, alt - 24), Vector2(46, 18), "Fechar", fechar_menu, false).name = "fechar"
@@ -65,7 +73,19 @@ func _alternar_despensa() -> void:
 	botao_despensa.text = "Despensa: sim" if usar_despensa else "Despensa: não"
 	_ir(aba)
 
+func _trocar_aba(cat: String) -> void:
+	pagina = 0
+	status.text = ""
+	_ir(cat)
+
+func _mudar_pagina(delta: int) -> void:
+	pagina += delta
+	status.text = ""
+	_ir(aba)
+
 func _ir(cat: String) -> void:
+	if cat != aba:
+		pagina = 0
 	aba = cat
 	for c in lista.get_children():
 		lista.remove_child(c)          # sai da arvore na hora: nomes dos botoes novos nao colidem
@@ -73,10 +93,17 @@ func _ir(cat: String) -> void:
 	botoes.clear()
 	var y: float = 0.0
 	var catalogo: Array = Receitas.variantes() if cat == "variantes" else Defs.RECEITAS
+	var elegiveis: Array = []
 	for r in catalogo:
-		var tipo: String = String(r.get("cat","cozinhar"))
-		if cat != "variantes" and tipo != cat:
-			continue
+		if cat == "variantes" or String(r.get("cat", "cozinhar")) == cat:
+			elegiveis.append(r)
+	var recorte: Dictionary = ItensUi.recorte_pagina(elegiveis, pagina, POR_PAG)
+	pagina = int(recorte.pagina)
+	anterior.disabled = pagina == 0
+	seguinte.disabled = pagina + 1 >= int(recorte.total)
+	contador.text = "%d / %d" % [pagina + 1, int(recorte.total)]
+	for r in recorte.ids:
+		var tipo: String = String(r.get("cat", "cozinhar"))
 		var id: String = String(r.id)
 		var ing: Array = []
 		for k in r.ing.keys():

@@ -285,6 +285,14 @@ func _cozinha() -> void:
 	await process_frame
 	check(s.inv.omelete == 1 and s.inv.ovo == 0 and _textos(c).contains("Pronto: Omelete"), "cozinhar pelo botao produz o prato e consome os ovos")
 	check((_achar(c, "cozinhar_omelete") as Button).disabled, "sem ovos, o botao desabilita")
+	# Segunda página: mantém layout e acesso ao final do catálogo.
+	if not c.seguinte.disabled:
+		_clica(c.seguinte)
+		await process_frame
+		check(c.pagina == 1 and _achar(c,"cozinhar_sopa_tomate")!=null,"cozinha: próxima página mostra receitas adicionais")
+		_layout_ok(c,_painel_de(c),"cozinha/pagina_2")
+		_clica(c.anterior)
+		await process_frame
 	# fora de casa a FarmSim recusa mesmo com o botao forcado
 	s.loc = "fazenda"; s.inv.ovo = 2
 	c._cozinhar("omelete")
