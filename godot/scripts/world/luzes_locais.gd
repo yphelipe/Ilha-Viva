@@ -31,7 +31,7 @@ static func ancora(lay: Object, sala: String, objeto: String, tipo: String) -> V
 		return (soma / float(cells.size())).round()
 	return null
 
-static func validar(d: Variant, lay: Object) -> bool:
+static func validar(d: Variant, lay: Object = null) -> bool:
 	if not d is Dictionary or d.get("schema", 0) != 1 or d.get("limite_visiveis") != LIMITE:
 		return false
 	if not d.get("fontes") is Array or d.fontes.size() > 32:
@@ -48,7 +48,7 @@ static func validar(d: Variant, lay: Object) -> bool:
 		if ids.has(f.id) or not f.tipo in ["fogao", "lareira", "lampada"]:
 			return false
 		var chave: String = "%s/%s" % [f.sala, f.objeto]
-		if objetos.has(chave) or ancora(lay, f.sala, f.objeto, f.tipo) == null:
+		if objetos.has(chave) or (lay != null and ancora(lay, f.sala, f.objeto, f.tipo) == null):
 			return false
 		ids[f.id] = true
 		objetos[chave] = true
@@ -79,17 +79,21 @@ static func textura() -> GradientTexture2D:
 
 static func montar(pai: Node2D, lay: Object) -> Dictionary:
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO))
-	if not validar(d, lay):
+	if not validar(d):
 		push_error("Luzes locais: catálogo ou âncora inválida")
 		return {}
 	var resultado: Dictionary = {}
 	var tx: GradientTexture2D = textura()
 	for f in d.fontes:
+		# Plantas alternativas e reformas podem não conter o objeto: não criar luz fantasma.
+		var pos: Variant = ancora(lay, f.sala, f.objeto, f.tipo)
+		if pos == null:
+			continue
 		var l := PointLight2D.new()
 		l.name = String(f.id)
 		l.texture = tx
 		l.texture_scale = float(f.raio) / 64.0
-		l.position = Vector2(ancora(lay, f.sala, f.objeto, f.tipo))
+		l.position = Vector2(pos)
 		l.color = Color(float(f.cor[0]), float(f.cor[1]), float(f.cor[2]))
 		l.shadow_enabled = false
 		l.enabled = false
