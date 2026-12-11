@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "reference_version": "1.6.15.3",
+  "date": "2026-12-11",
+  "source": {
+    "mounted_apks_bytes": 294453248,
+    "outer_archive_valid": false,
+    "content_split_bytes": 361158047,
+    "content_split_sha256": "a90797b428249e040ecfc724168ba1310858855990136b5f813da6d456872d25",
+    "zip_members": 3561,
+    "method": "Read verified retained split_content.apk; XNB LZ4; reflective record parser following local type reader indices; verified unique keys, type markers and end of payload. No game execution or external signature verification."
+  },
+  "fully_decoded": {
+    "Crops": {
+      "records": 50,
+      "reader_count": 18,
+      "compressed_bytes": 2114,
+      "decoded_bytes": 8689,
+      "sha256": "35b8034d48d4b8ba056dc78640ef30cda9d5460b661830d0971fbbfbb25e6fae",
+      "unconsumed_bytes": 0,
+      "phase_count": {
+        "2": 4,
+        "3": 1,
+        "4": 20,
+        "5": 25
+      },
+      "days_to_first_harvest": {
+        "3": 1,
+        "4": 5,
+        "5": 2,
+        "6": 6,
+        "7": 10,
+        "8": 6,
+        "9": 1,
+        "10": 5,
+        "11": 2,
+        "12": 4,
+        "13": 4,
+        "14": 2,
+        "24": 1,
+        "28": 1
+      },
+      "days_min": 3,
+      "days_median": 8,
+      "days_max": 28,
+      "regrowth": {
+        "single_harvest": 34,
+        "regrowing": 16,
+        "days_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 5,
+          "4": 5,
+          "5": 2,
+          "7": 2
+        }
+      },
+      "seasons_per_crop": {
+        "1": 42,
+        "2": 4,
+        "3": 1,
+        "4": 3
+      },
+      "season_enum_counts": {
+        "0": 18,
+        "1": 22,
+        "2": 20,
+        "3": 5
+      },
+      "requires_water": 49,
+      "raised": 3,
+      "paddy": 2,
+      "harvest_method_enum": {
+        "0": 45,
+        "1": 5
+      },
+      "positive_extra_harvest_chance": 10,
+      "positive_harvest_stack_increase_per_level": 1,
+      "raw_min_stack_greater_than_max_stack": 2,
+      "raw_stack_fields_allow_multiple": 4,
+      "harvest_min_quality_zero": 50,
+      "harvest_max_quality_null": 48,
+      "harvest_max_quality_zero": 2,
+      "records_with_plantable_location_rules": 2,
+      "plantable_location_rule_count": 2,
+      "records_with_tints": 5
+    },
+    "FruitTrees": {
+      "records": 8,
+      "reader_count": 25,
+      "compressed_bytes": 939,
+      "decoded_bytes": 5286,
+      "sha256": "a16e77674d37558eade738326cfe41787845d980384ea3e5bed9542d30385f1a",
+      "unconsumed_bytes": 0,
+      "one_season_records": 8,
+      "one_output_rule_records": 8,
+      "output_rules": 8,
+      "output_rules_with_condition": 0,
+      "output_rules_with_season_override": 0,
+      "output_rules_with_chance_one": 8,
+      "plantable_location_rules": 0
+    },
+    "GiantCrops": {
+      "records": 5,
+      "reader_count": 20,
+      "compressed_bytes": 833,
+      "decoded_bytes": 3854,
+      "sha256": "768613a9a1055fca45fa6968a48b2be4439a79891384e493753e5d544d1319a0",
+      "unconsumed_bytes": 0,
+      "footprints_3x3": 5,
+      "harvest_rules": 5,
+      "records_with_condition": 0,
+      "chance_approximately_0_01": 5
+    }
+  },
+  "headers_only": {
+    "WildTrees": {
+      "records": 11,
+      "readers": 35,
+      "decoded_bytes": 10311
+    },
+    "Objects": {
+      "records": 807,
+      "readers": 23,
+      "decoded_bytes": 167952
+    },
+    "Machines": {
+      "records": 39,
+      "readers": 39,
+      "decoded_bytes": 30790
+    },
+    "Buffs": {
+      "records": 29,
+      "readers": 9,
+      "decoded_bytes": 6352
+    },
+    "FloorsAndPaths": {
+      "records": 13,
+      "readers": 8,
+      "decoded_bytes": 2809
+    },
+    "Tools": {
+      "records": 37,
+      "readers": 8,
+      "decoded_bytes": 8448
+    }
+  },
+  "limits": "63 new fully decoded reflective records. Field interpretation cross-checked against public modding docs and byte boundaries. Two raw crop records have min > max; cannot infer effective yield without runtime. Not a full dump of object or machine models. No source asset, record key or commercial script exported."
+}
