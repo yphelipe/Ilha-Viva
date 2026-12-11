@@ -376,3 +376,7 @@ Dois avatares jogáveis (feminino/masculino) com rigs próprios completos: 8 gir
 
 ## MM21 - Mata dos Baobás (região leste)
 A estrada da vila continua para leste até uma mata seca de baobás, tamarindos e coqueiros: trilhas sinuosas, clareira com flores, lago alimentado por riacho, enseada ligada ao mar e acampamento do coletor. Jogador colhe folhas de aloé com a mão (rebrotam), junta madeira/ração/pedra como na fazenda e lê placas de descoberta. O Teo visita a enseada e o lago por agenda. Sem combate, sem predação; fauna maior (lêmures) pendente de arte aprovada.
+
+
+### MM21-F (11/12/2026)
+Icones PixelLab de leite e aloe; aloe colhido mostra sprite proprio (rebrota em 7 dias) em vez de sumir; sombras de contato da Mata dos Baobas reforcadas. Detalhes e pendencias em `HANDOFF_CLAUDE_MM21.md`.
