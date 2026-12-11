@@ -351,7 +351,11 @@ func tick_residencias(dt: float, minuto: float, loc_jogador: String, ocupadas: A
 			estado[id].erase("casa")
 			continue
 		var evitar: Array = ocupadas if loc_jogador == loc else []
-		preparar_residencia(String(loc), evitar)
+		# A grade conservadora pode compartilhar uma célula entre duas pegadas
+		# fisicamente separadas. Não reaplicar o spawn a um residente ativo.
+		# Recuperação explícita continua nos portais e no carregamento do save.
+		if estado[id].get("casa", {}).is_empty():
+			preparar_residencia(String(loc), evitar)
 		var st: Dictionary = estado[id].get("casa", {})
 		if st.is_empty():
 			continue

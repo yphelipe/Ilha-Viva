@@ -3,6 +3,8 @@ extends SceneTree
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const WorldView = preload("res://scripts/world/world_view.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
+const Pegada = preload("res://scripts/sim/pegada.gd")
+const Moradores = preload("res://scripts/sim/moradores.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -15,7 +17,71 @@ func check(ok: bool, msg: String) -> void:
 		falhas += 1
 		push_error("FALHA: " + msg)
 
+## MM20: contato de borda em célula compartilhada não é sobreposição física.
+## Exercita todos os lugares de atividade das duas residências reais.
+func _contato_sem_reposicionar() -> void:
+	var casos: int = 0
+	var s=FarmSim.new()
+	s.clima="chuva"
+	s.minute=360.0
+	for sala in ["teo", "oficina"]:
+		s.loc=sala
+		var spec: Dictionary=s.lay.sala_dados(sala).residente
+		var id: String=String(spec.id)
+		for xy in spec.lugares:
+			var c:=Vector2i(int(xy[0]),int(xy[1]))
+			var np: Vector2=FarmSim._centro(c)
+			for dir in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+				s.vizinhos.estado[id].presente=false
+				s.vizinhos.estado[id].casa={"pos":np,"facing":"baixo","caminho":[],"alvo":Vector2i(-1,-1),"espera":0.0}
+				var origem: Vector2=FarmSim._centro(c+dir)
+				var distancia: float=10.25 if dir.x!=0 else 5.25
+				var alvo: Vector2=np+Vector2(dir)*distancia
+				var livre: bool=true
+				for k in range(65):
+					if not s._pe_livre(origem.lerp(alvo,float(k)/64.0)):
+						livre=false
+						break
+				if not livre:
+					continue
+				s.pos=alvo
+				var ocupadas: Array=s._celulas_do_pe()
+				if not Pegada.conflita(Pegada.humano(np),ocupadas):
+					continue
+				casos+=1
+				check(s._pe_livre(s.pos) and not Pegada.humano(s.pos).intersects(Pegada.humano(np)), "aproximação sem contato físico "+sala)
+				s.tick_mundo(0.1)
+				var r: Dictionary=s.vizinhos.residente(sala)
+				check(not r.is_empty() and np.distance_to(Vector2(r.pos))<=Moradores.VEL*0.1+0.01, "tick não reaplica spawn "+sala+" "+str(c)+" "+str(dir))
+				check(s._pe_livre(s.pos), "não sobrepõe jogador depois do tick")
+	check(casos>=23,"exercita no mínimo os 23 casos geométricos diagnosticados")
+
+	# A espera por ocupação conservadora não pode virar desaparecimento ou
+	# impedir o morador de retomar o trajeto quando a passagem fica livre.
+	s=FarmSim.new()
+	s.clima="chuva"
+	s.loc="teo"
+	s.minute=600.0
+	var np: Vector2=FarmSim._centro(Vector2i(8,4))
+	s.vizinhos.estado.teo.casa={"pos":np,"facing":"baixo","caminho":[],"alvo":Vector2i(-1,-1),"espera":0.0}
+	s.pos=np+Vector2(-10.25,0)
+	var anterior: Vector2=np
+	for i in range(10):
+		s.tick_mundo(0.1)
+		var p: Vector2=s.vizinhos.residente("teo").pos
+		check(anterior.distance_to(p)<=Moradores.VEL*0.1+0.01 and s._pe_livre(s.pos), "espera sem salto ou colisão")
+		anterior=p
+	s.pos=FarmSim._centro(Vector2i(4,7))
+	for i in range(40):
+		s.tick_mundo(0.1)
+		var p: Vector2=s.vizinhos.residente("teo").pos
+		check(anterior.distance_to(p)<=Moradores.VEL*0.1+0.01, "retoma rota sem salto")
+		anterior=p
+	check(s.vizinhos.residente("teo").cell==Vector2i(7,5),"passagem liberada: retoma atividade prevista")
+
+
 func rodar() -> void:
+	_contato_sem_reposicionar()
 	var s=FarmSim.new()
 	s.clima="chuva"
 	s.minute=360.0
