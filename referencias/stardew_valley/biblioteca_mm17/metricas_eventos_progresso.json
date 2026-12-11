@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "source": "Stardew Valley 1.6.15.3 (APKS fornecido pelo Yan)",
+  "date": "2026-12-11",
+  "archive_bytes": 419940074,
+  "archive_sha256": "36339b68b29f150bb1381ebddc2de3aecd0c60691265ef87af5521307673ef4a",
+  "method": "ZIP interno split_content.apk, XNB LZ4, tabela de leitores, dicionários primitivos completos e tokenização por barras fora de aspas, com escapes. Apenas métricas agregadas.",
+  "events": {
+    "neutral_files": 45,
+    "dictionaries_fully_consumed": 45,
+    "entries": 258,
+    "keys_with_slash": 178,
+    "keys_without_slash": 80,
+    "distinct_root_ids": 176,
+    "unbalanced_quotes": 0,
+    "condition_groups": 656,
+    "condition_tokens_distinct": 39,
+    "script_command_segments_after_setup": 14995,
+    "distinct_command_tokens": 111,
+    "root_scripts_median_segments": 60,
+    "root_scripts_max_segments": 293,
+    "root_scripts_with_friendship": 107,
+    "root_scripts_skippable": 153,
+    "records_with_question_or_quickQuestion": 64,
+    "commands": {
+      "pause": 4375,
+      "faceDirection": 1643,
+      "speak": 1573,
+      "move": 1046,
+      "playSound": 794,
+      "showFrame": 672,
+      "positionOffset": 669,
+      "emote": 499,
+      "viewport": 347,
+      "animate": 341,
+      "playMusic": 175,
+      "skippable": 156,
+      "fork": 58,
+      "question": 46,
+      "quickQuestion": 33,
+      "switchEvent": 27,
+      "addConversationTopic": 20,
+      "addQuest": 10,
+      "removeQuest": 7
+    },
+    "positive_seen_event_condition_groups": 61,
+    "negative_seen_event_condition_groups": 8,
+    "unique_positive_reference_edges": 61,
+    "local_edges": 56,
+    "external_or_unresolved_reference_ids": 5,
+    "toposort_nodes": 176,
+    "syntactic_max_depth": 6,
+    "fork_simple_target_lookup": {
+      "total": 58,
+      "same_file": 50,
+      "not_resolved": 8
+    }
+  },
+  "quests": {
+    "fully_decoded": 66,
+    "types": {
+      "Basic": 24,
+      "ItemDelivery": 24,
+      "Location": 3,
+      "ItemHarvest": 3,
+      "LostItem": 3,
+      "Building": 2,
+      "Crafting": 2,
+      "SecretLostItem": 2,
+      "Social": 1,
+      "Monster": 1,
+      "Fishing": 1
+    },
+    "cancellable": 46,
+    "noncancellable": 20,
+    "next_quest_edges": 9,
+    "quests_with_successors": 7,
+    "successor_ids_missing": 0,
+    "toposort_nodes": 66,
+    "syntactic_max_depth": 2
+  },
+  "bundles": {
+    "fully_decoded": 31,
+    "group_ids": 7,
+    "requirement_triples": 135,
+    "required_slots_including_currency": 115,
+    "groups_allowing_subset": 7,
+    "currency_bundles": 4,
+    "minimum_quality_for_non_currency_slots": {
+      "0": 124,
+      "1": 1,
+      "2": 6
+    }
+  },
+  "complex_catalogs": {
+    "RandomBundles": {
+      "root_count": 5,
+      "readers": 8,
+      "body_decoded": false
+    },
+    "TriggerActions": {
+      "root_count": 31,
+      "readers": 6,
+      "body_decoded": false
+    },
+    "SpecialOrders": {
+      "root_count": 33,
+      "readers": 15,
+      "body_decoded": false
+    },
+    "Locations": {
+      "root_count": 91,
+      "readers": 36,
+      "body_decoded": false
+    },
+    "Weddings": {
+      "root_count": null,
+      "readers": 6,
+      "body_decoded": false
+    }
+  },
+  "limitations": "Tokenização estrutural, não execução do interpretador comercial. 80 chaves sem barra não provam 80 forks alcançáveis. Relações SawEvent podem expressar OR; grafo sintático não prova elegibilidade. Contagem não inclui scripts hardcoded nem conteúdo de traduções. Nenhum texto, ID ou coordenada original exportado. Não mede percentual de domínio do jogo."
+}
