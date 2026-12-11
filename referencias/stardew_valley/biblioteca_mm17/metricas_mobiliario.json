@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "source": {
+    "file": "Stardew Valley_1.6.15.3_245.apks",
+    "bytes": 419940074,
+    "sha256": "36339b68b29f150bb1381ebddc2de3aecd0c60691265ef87af5521307673ef4a",
+    "zip_members": 4,
+    "content_xnb": 3550
+  },
+  "furniture": {
+    "entries": 645,
+    "unread_bytes": 0,
+    "types": {
+      "decor": 181,
+      "painting": 177,
+      "rug": 82,
+      "table": 44,
+      "chair": 37,
+      "bed double": 17,
+      "lamp": 14,
+      "couch": 13,
+      "bookcase": 13,
+      "fireplace": 11,
+      "dresser": 9,
+      "sconce": 8,
+      "window": 7,
+      "fishtank": 7,
+      "bench": 5,
+      "armchair": 5,
+      "long table": 5,
+      "bed": 4,
+      "torch": 3,
+      "other": 1,
+      "bed child": 1,
+      "randomized_plant": 1
+    },
+    "field_count": {
+      "8": 245,
+      "10": 31,
+      "11": 173,
+      "12": 196
+    },
+    "rotations": {
+      "1": 544,
+      "2": 40,
+      "4": 61
+    },
+    "explicit_visual_and_hitbox": 474,
+    "different_explicit_dimensions": 204,
+    "placement": {
+      "default": 624,
+      "indoors_or_outdoors": 16,
+      "outdoors": 5
+    }
+  },
+  "other_catalog_root_counts": {
+    "AdditionalWallpaperFlooring": 2,
+    "FloorsAndPaths": 13,
+    "Locations": 91,
+    "Shops": 77
+  },
+  "method": "Leitura ZIP aninhado, cabeçalhos XNB 1.6.15.3, descompressão LZ4, leitores de tipos e dicionário string-string Furniture. Só contagens; demais catálogos tiveram apenas contagem inicial lida, sem decodificação integral."
+}
