@@ -261,7 +261,7 @@ func estado_rotina(a: Dictionary) -> String:
 	var fase: String = String(a.get("fase","pasto"))
 	if fase == "pasto":
 		return "Pasto"
-	if fase == "noite" and String(a.estado) == "pastar":
+	if fase == "noite" and not bool(a.get("dono",false)) and String(a.estado) == "pastar":
 		return "Descanso"
 	if a.has("alvo_descanso") and Vector2(a.pos).distance_to(Vector2(a.alvo_descanso)) <= 0.01:
 		return "Descanso"
