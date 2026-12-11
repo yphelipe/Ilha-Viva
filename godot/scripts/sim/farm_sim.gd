@@ -2181,7 +2181,7 @@ func dormir(tarde: bool) -> void:
 		_garantir_pe_livre()
 	ObrasProp.silo_amanhecer(self)
 	if not gado.is_empty() and silo > 0:
-		silo -= int(Gado.silo_amanhecer(gado, silo, day).gasto)
+		silo -= int(Gado.silo_amanhecer(gado, silo, day, not carreira.is_empty()).gasto)
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	if not feira_do_dia().is_empty():
