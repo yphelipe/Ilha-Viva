@@ -774,7 +774,9 @@ func demanda_cheia(item: String) -> int:
 	if carreira.is_empty():
 		return -1
 	var livre: int = int(MERCADO_LIVRE.get(String(Defs.ITENS.get(item, {}).get("tipo", "")), 8))
-	return maxi(0, livre - int(mercado.get(item, 0)))
+	# valor_item considera saturacao == livre ainda a preco cheio.
+	# A UI deve informar a quantidade efetiva, sem mudar o preco de venda.
+	return maxi(0, livre + 1 - int(mercado.get(item, 0)))
 
 func valor_item(item: String, qtd: int) -> int:
 	var p: int = preco_venda(item)

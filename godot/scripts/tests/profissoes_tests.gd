@@ -110,6 +110,17 @@ func rodar() -> void:
 		if colheu:
 			break
 	check(colheu,"coletor recebe bônus ao usar ferramenta no recurso real")
+
+	# A demanda exibida deve concordar com a cotação marginal real.
+	var mercado_original: Dictionary = s.mercado.duplicate()
+	var preco_cheio: int = s.preco_venda("nabo")
+	for sat in [0, 9, 10, 11, 19]:
+		s.mercado.nabo = sat
+		var n_cheias: int = s.demanda_cheia("nabo")
+		check(n_cheias == maxi(0,11-sat),"demanda cheia inclui limite real "+str(sat))
+		check(s.valor_item("nabo",n_cheias) == n_cheias*preco_cheio,"quantidade anunciada a preço cheio")
+		check(s.valor_item("nabo",n_cheias+1) < (n_cheias+1)*preco_cheio,"próxima unidade recebe desconto")
+	s.mercado = mercado_original
 	# Teste de cotação antiga por força bruta versus cálculo limitado.
 	for id in ["nabo","ovo","truta","flor","omelete"]:
 		for sat in [0,1,5,10,18,50,100000]:
