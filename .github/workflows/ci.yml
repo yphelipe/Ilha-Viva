@@ -349,6 +349,11 @@ jobs:
           mkdir -p qa_out
           timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
+      - name: "MM17 - decoração: máscaras, instalação e circulação"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/decoracao_planejador_tests.gd 2>&1 | tee decoracao.log
+          grep -qx DECORACAO_PLANEJADOR_OK decoracao.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' decoracao.log; then exit 1; fi
       - name: "MM17 - iluminação por localização e ciclo sem saltos"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/ambiente_luz_tests.gd 2>&1 | tee ambiente_luz.log
