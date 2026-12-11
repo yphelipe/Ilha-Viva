@@ -17,6 +17,9 @@ func check(ok: bool, msg: String) -> void:
 
 func _init() -> void:
 	call_deferred("rodar")
+	create_timer(90.0).timeout.connect(func() -> void:
+		push_error("PROFISSOES_TIMEOUT: teste não encerrou")
+		quit(2))
 
 func nova() -> Object:
 	var s = F.nova_carreira_configurada(P.criar("vida_livre","classico"))
@@ -84,7 +87,8 @@ func rodar() -> void:
 	var colheu: bool = false
 	for o in coletor.lay.objects:
 		var rec: Dictionary = o.get("recurso",{})
-		if not rec.get("item","") in ["madeira","pedra"]:
+		# Esta fixture exercita recursos que exigem ferramenta, não pedras ou galhos soltos.
+		if not rec.get("item","") in ["madeira","pedra"] or not rec.get("ferramenta","") in ["machado","picareta"]:
 			continue
 		var alvo := Vector2i(int(o.x),int(o.y))
 		for dir in D.DIRS:
