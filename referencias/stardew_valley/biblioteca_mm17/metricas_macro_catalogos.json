@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "version": "1.6.15.3",
+  "archive_bytes": 419940074,
+  "archive_sha256": "36339b68b29f150bb1381ebddc2de3aecd0c60691265ef87af5521307673ef4a",
+  "splits_verified": 3,
+  "xnb_total": 3550,
+  "headers_decoded": 3533,
+  "compression": {
+    "LZ4": 3524,
+    "plain": 9,
+    "LZX": 17
+  },
+  "root_reader_types": {
+    "Texture2DReader": 1019,
+    "DictionaryReader": 2213,
+    "ListReader": 25,
+    "ReflectiveReader": 2,
+    "EffectReader": 2,
+    "XmlSourceReader": 5,
+    "SpriteFontReader": 8,
+    "TideReader": 259
+  },
+  "primitive_files_by_category": {
+    "Characters": 657,
+    "Data": 802,
+    "Strings": 720
+  },
+  "primitive_records_by_category": {
+    "Characters": 40033,
+    "Data": 23458,
+    "Strings": 99402
+  },
+  "primitive_neutral_records_by_category": {
+    "Characters": 3722,
+    "Data": 3075,
+    "Strings": 8268
+  },
+  "primitive_files_total": 2179,
+  "primitive_records_total": 162893,
+  "neutral_top_level_catalogs": 69,
+  "fully_decoded_primitive_catalogs": 20,
+  "fully_decoded_primitive_records": 1978,
+  "mail_attachment_marker_messages": 107,
+  "cooking_ingredient_pairs": {
+    "1": 12,
+    "2": 25,
+    "3": 36,
+    "4": 8
+  },
+  "crafting_ingredient_pairs": {
+    "1": 37,
+    "2": 42,
+    "3": 56,
+    "4": 14,
+    "5": 1
+  },
+  "catalogs": {
+    "Achievements": {
+      "records": 39,
+      "readers": 3,
+      "fully_decoded": true
+    },
+    "AdditionalFarms": {
+      "records": 1,
+      "readers": 5,
+      "fully_decoded": false
+    },
+    "AdditionalLanguages": {
+      "records": 0,
+      "readers": 7,
+      "fully_decoded": false
+    },
+    "AdditionalWallpaperFlooring": {
+      "records": 2,
+      "readers": 5,
+      "fully_decoded": false
+    },
+    "AquariumFish": {
+      "records": 72,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "AudioChanges": {
+      "records": 0,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "BigCraftables": {
+      "records": 182,
+      "readers": 7,
+      "fully_decoded": false
+    },
+    "Boots": {
+      "records": 18,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "Buffs": {
+      "records": 29,
+      "readers": 9,
+      "fully_decoded": false
+    },
+    "Buildings": {
+      "records": 25,
+      "readers": 41,
+      "fully_decoded": false
+    },
+    "Bundles": {
+      "records": 31,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "ChairTiles": {
+      "records": 60,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "Characters": {
+      "records": 48,
+      "readers": 43,
+      "fully_decoded": false
+    },
+    "ConcessionTastes": {
+      "records": 34,
+      "readers": 4,
+      "fully_decoded": false
+    },
+    "Concessions": {
+      "records": 24,
+      "readers": 5,
+      "fully_decoded": false
+    },
+    "CookingRecipes": {
+      "records": 81,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "CraftingRecipes": {
+      "records": 150,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "Crops": {
+      "records": 50,
+      "readers": 18,
+      "fully_decoded": false
+    },
+    "EngagementDialogue": {
+      "records": 26,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "ExtraDialogue": {
+      "records": 147,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "FarmAnimals": {
+      "records": 14,
+      "readers": 24,
+      "fully_decoded": false
+    },
+    "Fences": {
+      "records": 5,
+      "readers": 7,
+      "fully_decoded": false
+    },
+    "Fish": {
+      "records": 74,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "FishPondData": {
+      "records": 36,
+      "readers": 21,
+      "fully_decoded": false
+    },
+    "FloorsAndPaths": {
+      "records": 13,
+      "readers": 8,
+      "fully_decoded": false
+    },
+    "FruitTrees": {
+      "records": 8,
+      "readers": 25,
+      "fully_decoded": false
+    },
+    "Furniture": {
+      "records": 645,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "GarbageCans": {
+      "records": null,
+      "readers": 19,
+      "fully_decoded": false
+    },
+    "GiantCrops": {
+      "records": 5,
+      "readers": 20,
+      "fully_decoded": false
+    },
+    "HairData": {
+      "records": 23,
+      "readers": 3,
+      "fully_decoded": true
+    },
+    "HomeRenovations": {
+      "records": 18,
+      "readers": 12,
+      "fully_decoded": false
+    },
+    "IncomingPhoneCalls": {
+      "records": 8,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "JukeboxTracks": {
+      "records": 111,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "LocationContexts": {
+      "records": 3,
+      "readers": 17,
+      "fully_decoded": false
+    },
+    "Locations": {
+      "records": 91,
+      "readers": 36,
+      "fully_decoded": false
+    },
+    "LostItemsShop": {
+      "records": 37,
+      "readers": 3,
+      "fully_decoded": false
+    },
+    "Machines": {
+      "records": 39,
+      "readers": 39,
+      "fully_decoded": false
+    },
+    "MakeoverOutfits": {
+      "records": 61,
+      "readers": 8,
+      "fully_decoded": false
+    },
+    "Mannequins": {
+      "records": 4,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "Minecarts": {
+      "records": 1,
+      "readers": 8,
+      "fully_decoded": false
+    },
+    "MonsterSlayerQuests": {
+      "records": 12,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "Monsters": {
+      "records": 51,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "Movies": {
+      "records": 8,
+      "readers": 23,
+      "fully_decoded": false
+    },
+    "MoviesReactions": {
+      "records": 34,
+      "readers": 8,
+      "fully_decoded": false
+    },
+    "MuseumRewards": {
+      "records": 31,
+      "readers": 9,
+      "fully_decoded": false
+    },
+    "NPCGiftTastes": {
+      "records": 39,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "Objects": {
+      "records": 807,
+      "readers": 23,
+      "fully_decoded": false
+    },
+    "PaintData": {
+      "records": 12,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "Pants": {
+      "records": 18,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "PassiveFestivals": {
+      "records": 4,
+      "readers": 7,
+      "fully_decoded": false
+    },
+    "Pets": {
+      "records": 3,
+      "readers": 31,
+      "fully_decoded": false
+    },
+    "Powers": {
+      "records": 36,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "Quests": {
+      "records": 66,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "RandomBundles": {
+      "records": 5,
+      "readers": 8,
+      "fully_decoded": false
+    },
+    "SecretNotes": {
+      "records": 38,
+      "readers": 3,
+      "fully_decoded": true
+    },
+    "Shirts": {
+      "records": 303,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "Shops": {
+      "records": 77,
+      "readers": 30,
+      "fully_decoded": false
+    },
+    "SpecialOrders": {
+      "records": 33,
+      "readers": 15,
+      "fully_decoded": false
+    },
+    "TailoringRecipes": {
+      "records": 322,
+      "readers": 5,
+      "fully_decoded": false
+    },
+    "Tools": {
+      "records": 37,
+      "readers": 8,
+      "fully_decoded": false
+    },
+    "TriggerActions": {
+      "records": 31,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "Trinkets": {
+      "records": 8,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "Weapons": {
+      "records": 67,
+      "readers": 17,
+      "fully_decoded": false
+    },
+    "Weddings": {
+      "records": null,
+      "readers": 6,
+      "fully_decoded": false
+    },
+    "WildTrees": {
+      "records": 11,
+      "readers": 35,
+      "fully_decoded": false
+    },
+    "WorldMap": {
+      "records": 2,
+      "readers": 17,
+      "fully_decoded": false
+    },
+    "animationDescriptions": {
+      "records": 105,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "hats": {
+      "records": 122,
+      "readers": 2,
+      "fully_decoded": true
+    },
+    "mail": {
+      "records": 179,
+      "readers": 2,
+      "fully_decoded": true
+    }
+  },
+  "limits": "17 fontes LZX não decodificadas. Catálogos refletivos só cabeçalhos e contagem raiz; sem execução do jogo. Traduções contabilizadas separadamente; registros não equivalem a mecânicas distintas. Somente métricas, sem conteúdo comercial."
+}
