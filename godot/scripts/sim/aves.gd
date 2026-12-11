@@ -32,6 +32,23 @@ static func noite(aves: Array, n: int, qtd: int, dia: int) -> Array:
 		a.bem_estar = clampi(int(a.bem_estar) + (3 if alimentada(i, n, qtd, dia) else -8), 0, 100)
 	return r
 
+## Crescimento de pintinhos por noites alimentadas, não idade de calendário.
+## Prioridade rotativa evita que o mesmo jovem fique sempre sem ração.
+## Não toca na lista original; a promoção a adulto ocorre uma vez, no chamador.
+static func crescer_pintos(pintos: Array, alimentados: int, dia: int, nutricao_ativa: bool) -> Dictionary:
+	var jovens: Array = []
+	var adultos: int = 0
+	var n: int = pintos.size()
+	for i in range(n):
+		var idade: int = int(pintos[i])
+		if not nutricao_ativa or alimentada(i, n, alimentados, dia):
+			idade += 1
+		if idade >= Defs.DIAS_PINTO:
+			adultos += 1
+		else:
+			jovens.append(idade)
+	return {"jovens": jovens, "adultos": adultos}
+
 static func cuidar(a: Dictionary, dia: int) -> bool:
 	if int(a.ultimo_cuidado) == dia:
 		return false
