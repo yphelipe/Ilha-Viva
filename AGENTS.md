@@ -60,3 +60,7 @@ A indisponibilidade relatada nas rodadas anteriores foi resolvida nesta sessão.
 
 ## MM21 | Entrada para Codex
 Leia `Obsidian/HANDOFF_CODEX_MM21.md` antes de qualquer continuidade. A nova candidata integra a Mata dos Baobás e as correções e estudos cumulativos. CI conjunta e aprovação artística/S23 continuam obrigatórias. Não promover branches sem evidência nem sobrescrever a branch Claude.
+
+
+## MM21-F | Base para a próxima sessão
+A última tarefa Claude foi concluída; consultar a seção final de Obsidian/HANDOFF_CODEX_MM21.md e CI da candidata novo-rpg/mm21f-base-codex. Não usar a branch antiga sem reconciliar a MM21-F. Manter todas as regras permanentes e gates.

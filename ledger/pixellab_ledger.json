@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 921.5999999999999,
- "balance_verified_at": "2026-12-11T14:54:06.551360+00:00",
+ "balance_verified": 918.5999999999999,
+ "balance_verified_at": "2026-12-11T19:39:28.837400+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -6356,6 +6356,54 @@
    "job_id": "e6a29022-dae8-4a09-b4e3-55104f1c760e",
    "actual": 1.05,
    "balance_after": 921.5999999999999
+  },
+  {
+   "id": "H2_icone32_leite",
+   "lot": "H2",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a small glass milk bottle filled with white milk with a cork stopper, inventory item icon, centered",
+   "balance_before": 921.5999999999999,
+   "created": "2026-12-11T19:36:36.139217+00:00",
+   "job_id": "H2_icone32_leite:sync",
+   "actual": 1.0,
+   "balance_after": 920.5999999999999
+  },
+  {
+   "id": "H2_icone32_aloe",
+   "lot": "H2",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a single thick green aloe vera leaf with small spiky edges and pale spots, inventory item icon, centered",
+   "balance_before": 920.5999999999999,
+   "created": "2026-12-11T19:37:02.454564+00:00",
+   "job_id": "H2_icone32_aloe:sync",
+   "actual": 1.0,
+   "balance_after": 919.5999999999999
+  },
+  {
+   "id": "H2_aloe_f2",
+   "lot": "H2",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "a cut aloe vera plant with only short green stumps left, harvested, small rosette of short broken stubs on dry soil, top",
+   "balance_before": 919.5999999999999,
+   "created": "2026-12-11T19:39:11.038193+00:00",
+   "job_id": "H2_aloe_f2:sync",
+   "actual": 1.0,
+   "balance_after": 918.5999999999999
   }
  ]
 }
