@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """MM21 | Expansao do mundo vivo: acrescenta a regiao leste "Mata dos Baobas" ao mapa (80x38 -> 128x38).
 
-Aplica um remendo DETERMINISTICO sobre godot/data/farm_layout.json (fonte de verdade do mapa; tools/make_layout.py e legado de 40x26).
+Aplica um remendo DETERMINISTICO sobre godot/data/farm_layout.json. Encadeado ao final de tools/make_layout.py (que gera o layout base 80x38):
+no CI `make_layout.py` regenera tudo e `git diff --exit-code` exige o JSON identico ao versionado.
 - Coordenadas ja existentes (x < 80) ficam estaveis: so a trilha da vila continua pela borda leste e 1 capim foi deslocado do caminho.
 - Idempotente: se w ja for >= 128 nao faz nada. `--verificar` apenas recalcula e compara com o arquivo.
 - Terreno organico (trilhas sinuosas, clareira, riacho que termina em lago, enseada), vegetacao por manchas (ruido de valor + amostragem

@@ -8,7 +8,7 @@ Base: branch `claude/novo-rpg-base-limpa`. Leia primeiro `AGENTS.md`, `Obsidian/
 - Testes: `mata_baobas_tests.gd` (59/0, no CI), `captura_mata.gd` (capturas em cena). Contrato atualizado: `check_mapa_estrutura.py` e `mm11_tests.gd` agora 128×38.
 
 ## Cuidados para quem continuar
-- Não regenerar o mapa por `make_layout.py` (legado 40×26). O JSON `godot/data/farm_layout.json` é a fonte de verdade; ambos os patches ficam bloqueados por guarda (`w>=128`, `mm21_fileiras`).
+- `tools/make_layout.py` gera o layout base 80×38 e **encadeia** `expandir_mundo_mm21.py` e `quebrar_fileiras_mm21.py` no final; o CI roda `make_layout.py` + `git diff --exit-code godot/data/farm_layout.json`. Mude o mapa sempre pela ferramenta (ou novo remendo encadeado) e commite o JSON regenerado; cada remendo tem guarda de idempotência (`w>=128`, `mm21_fileiras`).
 - A mochila comporta 36 itens sem páginas e `economy_tests` exige isso: novo item de coleta/produto exige ampliar a grade (ex.: 12×4) antes.
 - Sem lêmures: `lemure_f1/f2` rejeitados por escala. Qualquer fauna da mata exige nova produção PixelLab com lote/autorização; manter trava de interiores ativa e reserva 300.
 - Não integrar ramos experimentais (MM20 lab-fluxo-il) — só foram consultados como referência de contratos.
