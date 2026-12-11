@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "data": "2026-12-11",
+  "referencia": "Stardew Valley Android 1.6.15.3 (245)",
+  "assembly_main_sha256": "09a67870cbc4a31fa255b534012f3f55809725c5588892c2431eadfcd71cfbee",
+  "structural": {
+    "declared_methods": 30126,
+    "zero_rva": 6457,
+    "available_il_bodies": 23669,
+    "decoded_il_bodies": 23669,
+    "il_bytes": 5441825,
+    "instructions": 1827243,
+    "validated_branch_targets": 180198,
+    "method_operand_sites": 423307,
+    "call_callvirt_newobj_sites": 420976,
+    "ldftn_ldvirtftn_sites": 2331,
+    "distinct_method_tokens": 25998,
+    "resolved_metadata_operand_sites": 423307,
+    "local_direct_caller_callee_pairs": 74130,
+    "local_cross_type_pairs": 13700,
+    "local_cross_type_sites": 96220
+  },
+  "focus": {
+    "reviewed_dependency_signatures": 54,
+    "instructions": 27140,
+    "branch_targets": 3161,
+    "method_operand_sites": 5661,
+    "scope": "direct metadata references and method roles, not full dataflow or execution"
+  },
+  "mobile": {
+    "methods": 395,
+    "instructions": 26792,
+    "method_operand_sites": 5619,
+    "class_counts": {
+      "TapToMoveUtils": 84,
+      "VirtualJoypad": 80,
+      "TapToMove": 67,
+      "AStarNode": 64,
+      "AStarGraph": 35,
+      "MobileDisplay": 23,
+      "MobileKeyStates": 15,
+      "PinchZoom": 14,
+      "AStarPath": 9,
+      "MobileDebug": 3,
+      "TapQueueItem": 1
+    }
+  },
+  "domains": {
+    "mapped": 27,
+    "applicable": 26,
+    "previously_semantic_partial_or_better": 24,
+    "runtime_verified": 0
+  },
+  "limitations": [
+    "No complete control flow or exception-clause verification, stack/dataflow analysis or runtime observation.",
+    "Call operands resolve metadata, not necessarily runtime dispatch targets.",
+    "No copying of proprietary instructions, art or code.",
+    "No global completion percentage inferred."
+  ]
+}

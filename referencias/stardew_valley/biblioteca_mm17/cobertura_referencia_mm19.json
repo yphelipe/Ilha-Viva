@@ -12,12 +12,12 @@
   "domains": [
     {
       "id": "inventario_binario",
-      "evidencia": "3.550 XNB; 65 entradas XABA; inventário TypeDef/MethodDef",
-      "dados": "parcial",
+      "evidencia": "3550 XNB CRC; 3533 cabeçalhos; 23669 corpos IL decodificados, 423307 operandos resolvidos",
+      "dados": "avancado",
       "semantica": "parcial",
       "runtime": "pendente",
       "base_autoral": "lab_xnb_catalogos_refletivos.py",
-      "gate": "classificar todos leitores e corpos disponíveis; distinguir cabeçalho de semântica"
+      "gate": "17 LZX, restante dos conteúdos, pilha/exceções e semântica priorizada"
     },
     {
       "id": "cultivo",
@@ -84,8 +84,8 @@
     },
     {
       "id": "mapas_portais",
-      "evidencia": "259 cabeçalhos tBIN; 863 warps sintáticos",
-      "dados": "parcial",
+      "evidencia": "259/259 tBIN completos; dependências de colisão e warp",
+      "dados": "avancado",
       "semantica": "parcial",
       "runtime": "pendente",
       "base_autoral": "Layout/Portal",
@@ -120,8 +120,8 @@
     },
     {
       "id": "render_animacao",
-      "evidencia": "metadados de texturas e rig; estudo 14",
-      "dados": "parcial",
+      "evidencia": "1019 texturas com estrutura validada; metadados de renderizador",
+      "dados": "avancado",
       "semantica": "parcial",
       "runtime": "pendente",
       "base_autoral": "WorldView/Apoio/Animacoes",
@@ -192,8 +192,8 @@
     },
     {
       "id": "controle_mobile",
-      "evidencia": "documentação de toque/joystick e auditoria própria",
-      "dados": "documental",
+      "evidencia": "395 corpos mobile, 12 rotinas com análise de referências; documentação",
+      "dados": "avancado",
       "semantica": "parcial",
       "runtime": "pendente",
       "base_autoral": "Touch",
@@ -254,5 +254,8 @@
       "gate": "não implementar nem exigir paridade literal"
     }
   ],
-  "completion_rule": "Encerrar cada domínio aplicável com dados, semântica verificável, cenários executados e requisito/teste autoral; não inferir 100% de métodos ou qualidade por contagem."
+  "completion_rule": "Encerrar cada domínio aplicável com dados, semântica verificável, cenários executados e requisito/teste autoral; não inferir 100% de métodos ou qualidade por contagem.",
+  "last_review": "2026-12-11",
+  "latest_structural_evidence": "metricas_dependencias_il_mm20.json",
+  "status_note": "Progressos estruturais específicos em mapas, XNB e IL. Sem execução observada do original; estados semânticos anteriores são parciais."
 }
