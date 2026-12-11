@@ -54,7 +54,8 @@ var xp: Dictionary = {"agricultura": 0, "pesca": 0, "coleta": 0, "culinaria": 0}
 var flores_colhidas: Dictionary = {}       # id da flor -> dia da colheita (rebrota em FLOR_REBROTA_DIAS; nao ha flores no inverno)
 var felicidade: int = 5                    # humor do bando 0..10: sobe com todas alimentadas, cai com fome; >=8 rende ovos extras
 var chocando: Array = []                   # dias restantes de cada ovo no ninho
-var pintos: Array = []                     # idade (dias) de cada pintinho; vira galinha em DIAS_PINTO
+var pintos: Array = []                     # noites de crescimento; vira galinha em DIAS_PINTO
+var pintos_alimentados: int = 0             # porções de ração dadas às crias hoje
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
 var _pesca_seed: int = 0
 var pescas_hoje: int = 0                   # lancamentos hoje: a lagoa tem peixes limitados (ecologia), repoe ao dormir
@@ -831,8 +832,11 @@ func contexto() -> Dictionary:
 	if g.get("tipo", "") == "galinheiro":
 		if ovos_prontos > 0:
 			return {"tipo": "ovos", "rotulo": "Pegar ovos (%d)" % ovos_prontos, "ok": true}
-		if alimentadas < galinhas:
-			return {"tipo": "alimentar", "rotulo": "Dar ração (%d)" % int(inv.get("racao", 0)), "ok": int(inv.get("racao", 0)) > 0}
+		if racao_pendente_aves() > 0:
+			var rotulo_racao: String = "Dar ração (%d)" % int(inv.get("racao", 0))
+			if not carreira.is_empty() and not pintos.is_empty():
+				rotulo_racao = "Ração: %d aves, %d crias" % [galinhas - alimentadas, pintos.size() - pintos_alimentados]
+			return {"tipo": "alimentar", "rotulo": rotulo_racao, "ok": int(inv.get("racao", 0)) >= Defs.RACAO_POR_GALINHA}
 		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and galinhas + pintos.size() + int(entregas.get("galinha", 0)) < vagas_galinheiro:
 			return {"tipo": "chocar", "rotulo": "Chocar ovo (%d)" % int(inv.ovo), "ok": true}
 		var extra: String = ""
@@ -978,9 +982,9 @@ func status_gado() -> Dictionary:
 			"leite": rendimento, "celula": cel})
 	var vagas: int = Gado.vagas(obras)
 	var pendentes: int = int(entregas.get("zebu", 0))
-	var diario: int = galinhas * Defs.RACAO_POR_GALINHA + gado.size() * Gado.RACAO_POR_ZEBU
+	var diario: int = (galinhas + (pintos.size() if not carreira.is_empty() else 0)) * Defs.RACAO_POR_GALINHA + gado.size() * Gado.RACAO_POR_ZEBU
 	var total: int = maxi(0, int(inv.get("racao", 0))) + silo
-	return {"animais": lista, "vagas": vagas, "encomendados": pendentes, "faltam_racao": falta,
+	return {"animais": lista, "vagas": vagas, "encomendados": pendentes, "faltam_racao": falta + racao_pendente_aves(),
 		"leite_pronto": leite_pronto, "racao_mochila": int(inv.get("racao", 0)),
 		"silo": silo, "silo_cap": ObrasProp.silo_cap() if vagas > 0 else 0,
 		"racao_diaria": diario, "dias_racao": int(floor(float(total) / float(diario))) if diario > 0 else -1}
@@ -1125,9 +1129,7 @@ func usar() -> Dictionary:
 			inv.ovo = int(inv.ovo) + ovos_prontos
 			ovos_prontos = 0
 		"alimentar":
-			var n: int = mini(int(inv.racao), galinhas - alimentadas)
-			inv.racao = int(inv.racao) - n * Defs.RACAO_POR_GALINHA
-			alimentadas += n
+			inv.racao = int(inv.racao) - alimentar_bando(int(inv.racao))
 		"catalogo", "oficina", "cozinhar", "conversar":
 			pass
 		"ler":
@@ -1649,6 +1651,36 @@ func ave_no_alvo() -> int:
 			melhor = int(a.id)
 	return melhor
 
+## Ração por porção: adultos primeiro, depois crias; uma porção por animal.
+func racao_pendente_aves() -> int:
+	var n: int = maxi(0, galinhas - alimentadas)
+	if not carreira.is_empty():
+		n += maxi(0, pintos.size() - pintos_alimentados)
+	return n * Defs.RACAO_POR_GALINHA
+
+## Devolve a quantidade consumida; o chamador desconta uma única vez.
+func alimentar_bando(disponivel: int) -> int:
+	var por: int = Defs.RACAO_POR_GALINHA
+	var n: int = maxi(0, disponivel) / por
+	var a: int = mini(n, maxi(0, galinhas - alimentadas))
+	alimentadas += a
+	n -= a
+	var p: int = 0
+	if not carreira.is_empty():
+		p = mini(n, maxi(0, pintos.size() - pintos_alimentados))
+		pintos_alimentados += p
+	return (a + p) * por
+
+## Consulta de progresso sem mutação de estado.
+func status_crias() -> Dictionary:
+	var mais_perto: int = Defs.DIAS_PINTO
+	for idade in pintos:
+		mais_perto = mini(mais_perto, maxi(1, Defs.DIAS_PINTO - int(idade)))
+	return {"chocando": chocando.size(), "pintos": pintos.size(),
+		"alimentados": pintos_alimentados, "racao_necessaria": racao_pendente_aves(),
+		"noites_ate_adulto": mais_perto if not pintos.is_empty() else -1,
+		"nutricao_ativa": not carreira.is_empty()}
+
 ## Ficha individual; idade contabilizada desde o registro adulto, nao idade biologica.
 func status_aves() -> Array:
 	var r: Array = Aves.ajustar(aves, galinhas)
@@ -2072,14 +2104,14 @@ func dormir(tarde: bool) -> void:
 			_ev("leite_pronto")
 	alimentadas = 0
 	# pintinhos crescem; ovos no ninho chocam
-	var novos_pintos: Array = []
-	for idade in pintos:
-		if int(idade) + 1 >= Defs.DIAS_PINTO:
-			galinhas += 1
-			_ev("pinto_cresceu")
-		else:
-			novos_pintos.append(int(idade) + 1)
-	pintos = novos_pintos
+	var crescimento: Dictionary = Aves.crescer_pintos(pintos, pintos_alimentados, day, not carreira.is_empty())
+	if not carreira.is_empty() and pintos_alimentados < pintos.size():
+		_ev("crias_sem_racao")
+	galinhas += int(crescimento.adultos)
+	for i in range(int(crescimento.adultos)):
+		_ev("pinto_cresceu")
+	pintos = crescimento.jovens
+	pintos_alimentados = 0
 	var ainda: Array = []
 	for d in chocando:
 		if int(d) - 1 <= 0:
@@ -2203,6 +2235,11 @@ func para_dict() -> Dictionary:
 		d.compras_lojas = compras_lojas.duplicate()
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if pintos_alimentados > 0:
+		d.versao = Defs.SAVE_VERSION_CRIAS
+		d.pintos_alimentados = pintos_alimentados
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2212,7 +2249,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2232,7 +2269,7 @@ static func validar(d: Variant) -> String:
 			if not Defs.ITENS.has(k) or not (q is int or q is float) or not is_finite(float(q)) or float(q) < 0.0 or float(q) > 100000.0 or float(q) != floorf(float(q)):
 				return "mercado invalido"
 	if d.has("compras_lojas") or int(d.versao) == Defs.SAVE_VERSION_ESTOQUE:
-		if int(d.versao) != Defs.SAVE_VERSION_ESTOQUE or not Perfis.valido(d.get("carreira", null)):
+		if int(d.versao) < Defs.SAVE_VERSION_ESTOQUE or not Perfis.valido(d.get("carreira", null)):
 			return "estoque em save incompatível"
 		var erro_estoque: String = EstoquesLojas.validar_save(d.get("compras_lojas", null))
 		if erro_estoque != "":
@@ -2310,6 +2347,11 @@ static func validar(d: Variant) -> String:
 		for v in l:
 			if float(v) < 0.0 or float(v) > 30.0:
 				return lista + " fora de faixa"
+	if d.has("pintos_alimentados") or int(d.versao) == Defs.SAVE_VERSION_CRIAS:
+		if int(d.versao) < Defs.SAVE_VERSION_CRIAS or not Perfis.valido(d.get("carreira", null)):
+			return "crias alimentadas em save incompatível"
+		if not ManejoSolo.inteiro(d.get("pintos_alimentados", null), 1, d.get("pintos", []).size()):
+			return "quantidade de crias alimentadas inválida"
 	if int(d.get("galinhas", 0)) + d.get("pintos", []).size() + d.get("chocando", []).size() > int(d.get("vagas", Defs.VAGAS_GALINHEIRO_BASE)) and int(d.versao) >= 3:
 		return "bando acima das vagas"
 	if not d.get("flores", {}) is Dictionary:
@@ -2463,6 +2505,7 @@ func de_dict(d: Variant) -> String:
 	avatar = String(d.get("avatar", Avatares.PADRAO))
 	roupa = int(d.get("roupa", 0)); nome = String(d.get("nome", "Fazendeira")); fazenda = String(d.get("fazenda", "Minha Fazenda"))
 	chocando = []; pintos = []
+	pintos_alimentados = int(d.get("pintos_alimentados", 0))
 	for v in d.get("chocando", []):
 		chocando.append(int(v))
 	for v in d.get("pintos", []):
