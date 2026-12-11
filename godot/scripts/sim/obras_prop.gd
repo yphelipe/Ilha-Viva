@@ -381,15 +381,14 @@ static func silo_abastecer(s: Object) -> Dictionary:
 	s._ev("silo_abastecido")
 	return {"ok": true, "motivo": "", "qtd": n}
 
-## Todas as manhas: o silo alimenta o bando. Devolve quantas galinhas foram alimentadas.
+## Todas as manhãs: o silo usa a mesma regra do galinheiro.
+## Retorna porções consumidas (adultos e, nas novas carreiras, crias).
 static func silo_amanhecer(s: Object) -> int:
-	if not pronta(s.obras, "celeiro") or s.silo <= 0 or s.galinhas <= 0:
+	if not pronta(s.obras, "celeiro") or s.silo <= 0:
 		return 0
-	var por: int = maxi(1, Defs.RACAO_POR_GALINHA)
-	var n: int = mini(s.silo / por, s.galinhas)
-	s.silo -= n * por
-	s.alimentadas = maxi(s.alimentadas, n)
-	return n
+	var gasto: int = s.alimentar_bando(s.silo)
+	s.silo -= gasto
+	return gasto / Defs.RACAO_POR_GALINHA
 
 
 ## Tipo funcional da celula visada: no exterior vem dos gatilhos do layout, nas salas (estufa/celeiro) dos gatilhos da propria planta.
