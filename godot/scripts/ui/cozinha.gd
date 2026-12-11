@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## Fogao e bancada da casa: duas abas (Cozinhar = pratos que dao energia/venda e XP de culinaria; Fabricar = insumos: racao caseira, adubo). Tudo passa pela FarmSim.
 const Defs = preload("res://scripts/sim/defs.gd")
+const Receitas = preload("res://scripts/sim/receitas.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 signal fechado
 var sim: Object
@@ -38,6 +39,8 @@ func abrir(s: Object, f: Font) -> void:
 	Estilo.rotulo(painel, fonte, Vector2(205, 25), "Energia e venda simulada", Color(1, 0.86, 0.45))
 	Estilo.botao(painel, fonte, Vector2(14, 22), Vector2(64, 16), "Cozinhar", func() -> void: _ir("cozinhar"), false).name = "cat_cozinhar"
 	Estilo.botao(painel, fonte, Vector2(82, 22), Vector2(64, 16), "Fabricar", func() -> void: _ir("fabricar"), false).name = "cat_fabricar"
+	if not sim.carreira.is_empty():
+		Estilo.botao(painel, fonte, Vector2(150,22), Vector2(51,16), "Técnicas", func() -> void: _ir("variantes"), false).name = "cat_variantes"
 	botao_lotes = Estilo.botao(painel, fonte, Vector2(14,42), Vector2(100,18), "Lotes: 1", _alternar_lotes, false)
 	botao_lotes.name = "cozinha_lotes"
 	botao_despensa = Estilo.botao(painel, fonte, Vector2(120,42), Vector2(140,18), "Despensa: não", _alternar_despensa, false)
@@ -69,8 +72,10 @@ func _ir(cat: String) -> void:
 		c.queue_free()
 	botoes.clear()
 	var y: float = 0.0
-	for r in Defs.RECEITAS:
-		if String(r.get("cat", "cozinhar")) != cat:
+	var catalogo: Array = Receitas.variantes() if cat == "variantes" else Defs.RECEITAS
+	for r in catalogo:
+		var tipo: String = String(r.get("cat","cozinhar"))
+		if cat != "variantes" and tipo != cat:
 			continue
 		var id: String = String(r.id)
 		var ing: Array = []
@@ -80,16 +85,20 @@ func _ir(cat: String) -> void:
 		var quantidade: int = int(plano.get("qtd",1))
 		var qtd: String = " (x%d)" % quantidade if quantidade > 1 else ""
 		Estilo.rotulo(lista, fonte, Vector2(14, y), String(r.rotulo) + qtd)
-		var ing_label: Label = Estilo.rotulo(lista, fonte, Vector2(14, y + 9), ", ".join(ing), Color(0.8,0.74,0.6) if bool(plano.ok) else Color(1.0,0.65,0.55))
+		var bloqueada: bool = plano.get("motivo","") == "receita_bloqueada"
+		var detalhe: String = String(r.get("dica","")) if bloqueada else ", ".join(ing)
+		var ing_label: Label = Estilo.rotulo(lista, fonte, Vector2(14, y + 9), detalhe, Color(0.8,0.74,0.6) if bool(plano.ok) else Color(1.0,0.65,0.55))
 		ing_label.size.x = 187
 		ing_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		if cat == "cozinhar":
+		if tipo == "cozinhar":
 			var q: Dictionary = sim.cotacao_receita(id,lotes)
 			Estilo.rotulo(lista, fonte, Vector2(205, y), "Energia +%d" % int(q.energia), Color(0.75, 0.95, 0.65))
 			Estilo.rotulo(lista, fonte, Vector2(205, y + 9), "Prato %d | insumos %d" % [int(q.venda), int(q.insumos)], Color(0.98, 0.93, 0.78))
-		var acao: String = "Cozinhar" if cat == "cozinhar" else "Fabricar"
+		var acao: String = "Cozinhar" if tipo == "cozinhar" else "Fabricar"
 		if lotes > 1:
 			acao = "Fazer x%d" % lotes
+		if bloqueada:
+			acao = "Aprender"
 		botoes[id] = Estilo.botao(lista, fonte, Vector2(LARG - 74, y + 1), Vector2(62, 18), acao, func() -> void: _cozinhar(id), false)
 		botoes[id].tooltip_text = "Disponível: até %d lote(s)" % int(plano.get("maximo",0))
 		botoes[id].name = "cozinhar_" + id
@@ -99,13 +108,14 @@ func _ir(cat: String) -> void:
 func _cozinhar(id: String) -> void:
 	var r: Dictionary = sim.cozinhar(id,lotes,usar_despensa)
 	if r.ok:
-		status.text = ("Pronto: %s (+%d energia ao comer)" % [String(Defs.ITENS[id].nome), sim.energia_do_item(id)]) if String(Defs.ITENS[id].tipo) == "prato" else "Fabricado: %s x%d" % [String(Defs.ITENS[id].nome), int(r.qtd)]
+		var saida: String = String(r.saida)
+		status.text = ("Pronto: %s (+%d energia ao comer)" % [String(Defs.ITENS[saida].nome), sim.energia_do_item(saida)]) if String(Defs.ITENS[saida].tipo) == "prato" else "Fabricado: %s x%d" % [String(Defs.ITENS[saida].nome), int(r.qtd)]
 		if lotes > 1:
-			status.text = "Produzido: %s x%d" % [String(Defs.ITENS[id].nome), int(r.qtd)]
+			status.text = "Produzido: %s x%d" % [String(Defs.ITENS[saida].nome), int(r.qtd)]
 		if not r.get("despensa",{}).is_empty():
 			status.text += " | Usou despensa"
 	else:
-		status.text = {"faltam_ingredientes": "Faltam ingredientes.", "longe_do_fogao": "Só dá para cozinhar em casa, junto ao fogão para lotes e despensa.", "limite_quantidade":"Mochila cheia para essa produção."}.get(String(r.motivo), "Não deu.")
+		status.text = {"faltam_ingredientes": "Faltam ingredientes.", "longe_do_fogao": "Só dá para cozinhar em casa, junto ao fogão para lotes e despensa.", "limite_quantidade":"Mochila cheia para essa produção.", "receita_bloqueada":"Aprenda esta técnica primeiro."}.get(String(r.motivo), "Não deu.")
 	# XP culinaria pode mudar a energia mostrada; reconstruir sem perder a aba.
 	_ir(aba)
 
