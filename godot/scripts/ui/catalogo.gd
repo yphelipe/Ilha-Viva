@@ -53,6 +53,9 @@ func _monta(msg: String) -> void:
 		tile.mostrar(_dados_tile(e))
 		var b: Button = Estilo.botao(painel, fonte, Vector2(48, y + 4), Vector2(LARG - 60, 24), String(e.rotulo), func() -> void: _comprar(id))
 		b.name = "item_" + id
+		if e.has("estoque_restante"):
+			var restantes: int = int(e.estoque_restante)
+			b.text = "%s (%d lotes)" % [String(e.rotulo), restantes] if restantes > 0 else "%s (esgotado)" % String(e.rotulo)
 		var preco: Label = Estilo.rotulo(b, fonte, Vector2(LARG - 60 - 46, 7), "%d" % int(e.preco), Color(1, 0.86, 0.45))
 		preco.name = "preco"
 		preco.visible = int(e.preco) > 0 or not e.has("servico")      # retirada/prazo nao mostram "0"
@@ -105,7 +108,7 @@ func _comprar(id: String) -> void:
 			return
 		_monta("Encomendado! Chega amanhã." if modo in ["oficina", "teo"] else ("Comprado! Já está na sua mochila." if no_balcao else "Comprado! Chega amanhã."))
 		return
-	status.text = {"sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "sem_celeiro": "Sem celeiro pronto não há baia para o zebu.", "baias_cheias": "As baias do celeiro estão cheias.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço.", "fora_de_epoca": "Fora de época: a Lúcia não tem estas sementes agora.", "servico_em_curso": "Essa ferramenta já está na oficina.", "servico_nao_pronto": "Ainda não ficou pronta."}.get(String(r.motivo), "Não foi possível.")
+	status.text = {"estoque_esgotado": "Estoque esgotado. Reposição amanhã.", "sem_moedas": "Moedas insuficientes.", "galinheiro_cheio": "O galinheiro está cheio.", "sem_celeiro": "Sem celeiro pronto não há baia para o zebu.", "baias_cheias": "As baias do celeiro estão cheias.", "ampliacao_maxima": "Galinheiro já está no tamanho máximo.", "nivel_insuficiente": "Falta nível de perícia para esta melhoria.", "loja_fechada": "Atendimento fechado.", "longe_do_atendimento": "Aproxime-se do balcão.", "fora_do_servico": "Item fora deste serviço.", "fora_de_epoca": "Fora de época: a Lúcia não tem estas sementes agora.", "servico_em_curso": "Essa ferramenta já está na oficina.", "servico_nao_pronto": "Ainda não ficou pronta."}.get(String(r.motivo), "Não foi possível.")
 	_atualiza()
 
 func _atualiza() -> void:
