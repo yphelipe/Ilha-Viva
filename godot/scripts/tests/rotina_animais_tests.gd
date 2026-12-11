@@ -56,9 +56,16 @@ func rodar() -> void:
 		if ave.estado == "descansando":
 			break
 	check(seguro and andou and ave.estado == "descansando" and ave.pos.distance_to(home) < 0.01,"liberar destino permite voltar andando")
+	andou = false
 	for i in range(300):
+		var antes: Vector2 = ave.pos
 		b.tick(0.1,720,"sol",[],0)
-	check(ave.fase == "pasto" and ave.pos.distance_to(home) > 0.01,"sol retoma circulação")
+		andou = andou or antes.distance_to(ave.pos) > 0.01
+	check(ave.fase == "pasto" and andou,"sol retoma circulação")
+	var pe := Vector2(20,24)
+	var humano: Rect2 = P.humano(Vector2(31,27))
+	check(P.conflita(P.ave(pe),P.celulas(humano)) and b._livre_dinamico(pe,[],[humano]),"mesmo tile sem contato físico não congela ave")
+	check(not b._livre_dinamico(pe,[],[P.humano(Vector2(26,27))]),"contato físico continua bloqueado")
 
 	# Um proprietário isolado permite observar retorno físico sem a interferência
 	# de outro animal, usando a mesma campina publicada (sem novo mapa).
