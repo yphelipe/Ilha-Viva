@@ -603,6 +603,11 @@ func _profissoes() -> void:
 		b.name = "profissao_" + id
 		b.disabled = escolhida != "" or nivel < 5
 	if profissao_confirmar != "":
+		var nome: String = ""
+		for e in opcoes:
+			if e.id == profissao_confirmar:
+				nome = String(e.nome)
+		Estilo.rotulo(corpo, fonte, Vector2(0,151), "Escolha: " + nome, Color(1,0.86,0.45))
 		Estilo.rotulo(corpo, fonte, Vector2(0,166), "Confirmar? Não é possível trocar nesta versão.")
 		Estilo.botao(corpo, fonte, Vector2(0,184), Vector2(96,19), "Confirmar", _confirmar_profissao, false).name = "profissao_confirmar"
 		Estilo.botao(corpo, fonte, Vector2(104,184), Vector2(90,19), "Cancelar", func() -> void: _abrir_profissoes(pericia_profissional), false).name = "profissao_cancelar"
