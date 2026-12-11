@@ -80,6 +80,41 @@ func rodar() -> void:
 	var cot: Dictionary = e.cotacao_receita("omelete",20)
 	check(cot.insumos == e.valor_item("ovo",40) and cot.venda == e.valor_item("omelete",20),"cotação respeita demanda e saturação")
 	check(e.para_dict() == antes and e.cotacao_receita("omelete",21).is_empty(),"cotação pura e limitada")
+	# Aprendizado via carta ou perícia, sem bloquear nenhuma receita antiga.
+	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(R.ARQUIVO))
+	check(R.validar_variantes(raw) == "" and R.variantes().size() == 4,"quatro técnicas autorais válidas")
+	var bad: Dictionary = raw.duplicate(true)
+	bad.receitas[0].saida = "item_inexistente"
+	check(R.validar_variantes(bad) != "","saída desconhecida recusada")
+	bad = raw.duplicate(true)
+	bad.receitas[0].condicoes = [{"tipo":"climas","valores":["sol"]}]
+	check(R.validar_variantes(bad) != "","técnica aprendida não pode depender de condição transitória")
+	var v = nova()
+	v.inv.bagre = 2
+	v.inv.nabo = 1
+	antes = v.para_dict()
+	check(not v.cozinhar("caldo_bagre").ok and v.cozinhar("caldo_bagre").motivo == "receita_bloqueada" and v.para_dict() == antes,"receita por carta bloqueada antes de ler")
+	v.prog.somar("pescou",1)
+	v.dormir(false)
+	check(v.ler_carta("teo_pescaria").ok,"carta efetivamente recebida e lida")
+	v.loc = "casa"
+	v.pos = F._centro(Vector2i(12,6))
+	v.facing = "cima"
+	check(v.cozinhar("caldo_bagre").ok and int(v.inv.get("caldo_peixe",0)) == 1 and not v.inv.has("caldo_bagre"),"técnica gera prato existente, sem item fantasma")
+	check(int(v.prog.stats.get("cozinhou_caldo_peixe",0)) == 1 and int(v.prog.stats.get("variacao_caldo_bagre",0)) == 1,"registro de produção e técnica")
+	v.inv.milho = 1
+	check(not v.pode_cozinhar("racao_milho"),"ração alternativa exige perícia")
+	v.xp.agricultura = D.XP_NIVEL[3]
+	var racao_antes: int = int(v.inv.get("racao",0))
+	check(v.cozinhar("racao_milho").ok and int(v.inv.racao) == racao_antes+16+v.prog.extra_fabricacao() and int(v.inv.milho) == 0,"perícia libera técnica de produção")
+	var v2 = F.new()
+	check(v2.de_dict(JSON.parse_string(JSON.stringify(v.para_dict()))) == "" and R.disponivel(v2,"caldo_bagre") and R.disponivel(v2,"racao_milho"),"aprendizado preservado ao reabrir")
+	for dia in range(1,113):
+		v2.day = dia
+		for id in ["caldo_bagre","salada_pomar"]:
+			var q: Dictionary = v2.cotacao_receita(id)
+			var feira: bool = not v2.feira_do_dia().is_empty()
+			check(q.venda <= q.insumos if not feira else q.venda*100 <= q.insumos*125,"alternativas culinárias respeitam margem nominal")
 	# Compatibilidade e UI.
 	var leg = F.new()
 	leg.loc = "casa"
@@ -108,6 +143,14 @@ func rodar() -> void:
 	await process_frame
 	check(int(u.inv.get("omelete",0)) == 5 and u.despensa.is_empty(),"UI produz lote real")
 	check(ui.painel.size.y <= 270 and ui.painel.size.x <= 480,"painel cabe na resolução base")
+	ui.find_child("cat_variantes",true,false).emit_signal("pressed")
+	await process_frame
+	check(ui.aba == "variantes" and ui.find_child("cozinhar_caldo_bagre",true,false).disabled,"aba mostra técnicas ainda não aprendidas")
+	u.xp.agricultura = D.XP_NIVEL[3]
+	u.inv.milho = 5
+	ui._ir("variantes")
+	await process_frame
+	check(not ui.find_child("cozinhar_racao_milho",true,false).disabled,"técnica aprendida aparece disponível")
 	ui.queue_free()
 	await process_frame
 	print("RECEITAS_LOTES checks=%d falhas=%d" % [checks,falhas])
