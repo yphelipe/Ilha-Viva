@@ -193,3 +193,7 @@ Base 05618ca, CI 48749079218 success (CORREIO 27/0, QA_FIM 0, PERF_TESTES_OK, AP
 2. Um ator novo exige texto de ação por clipe em `pl_fluxo.ACOES`; a falha ocorre antes da cobrança.
 3. Abrigo de animal só é "funcional" quando existe rota física: medir o mapa (aqui pasto e celeiro estavam a ~50 células, separados por estrada) antes de prometer conexão.
 4. Regra de "parar perto do jogador" não pode valer durante deslocamento de rotina, senão o animal congela no meio da estrada.
+
+
+## MM21 - Aprendizado de expansão de mundo
+1) Região nova só vale se tiver função: cada trecho (clareira, lago, enseada, acampamento, pedral) entrega coleta, descoberta ou circulação de morador. 2) Densidade orgânica vem de manchas (ruído de valor + disco de Poisson + dominância por mancha), nunca de grade; validar com detector de fileiras e BFS de alcance. 3) Largura de trilha precisa ≥2,3 células no desenho para sobrar ≥2 após a borda irregular. 4) O catálogo de itens está no limite da mochila 12×3 (36): `economy_tests` exige que caiba sem páginas; novo item só com grade maior. 5) Agenda por dados escala: variantes por estação/dia da semana não quebram testes de rotina base se restritas por estação.

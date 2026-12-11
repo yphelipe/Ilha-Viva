@@ -286,12 +286,8 @@ def construir_pontos(m, ter, clareira, acampamento):
         if o["tipo"] == "aloe" and "recurso" not in o:
             o["recurso"] = {"item": "aloe", "qtd": 1, "rebrota": 7}
             o["cond"] = "recurso:" + o["id"]
-    # samambaias de sub-bosque (sombra da floresta norte)
-    sam = amostrar(m, 10, (W0 + 2, 1, 112, 9), lambda x, y: 0.7 * vn(x / 2.4, y / 2.4, 82) if fora_floresta(x, y, clareira) else 0, lambda x, y: "samambaia", 2.2, folga_trilha=1, folga_agua=1, rng=rng)
-    for o in m.obj:
-        if o["tipo"] == "samambaia" and o["id"].startswith(PREFIXO) and "recurso" not in o and o["y"] <= 9:
-            o["recurso"] = {"item": "broto_samambaia", "qtd": 1, "rebrota": 5}
-            o["cond"] = "recurso:" + o["id"]
+    # samambaias de sub-bosque (sombra da floresta norte): decoracao (o catalogo de itens cabe na mochila 12x3 sem paginas: so o aloe e item novo)
+    amostrar(m, 10, (W0 + 2, 1, 112, 9), lambda x, y: 0.7 * vn(x / 2.4, y / 2.4, 82) if fora_floresta(x, y, clareira) else 0, lambda x, y: "samambaia", 2.2, folga_trilha=1, folga_agua=1, rng=rng)
     # margem do lago/riacho: juncos e taboas em tufos (alguns colhiveis: fibra)
     margem = []
     for y in range(m.h):
@@ -299,7 +295,6 @@ def construir_pontos(m, ter, clareira, acampamento):
             if m.livre(x, y) and m.vizinhos_terreno(x, y, "w", 1) and ter["lago_pred"](x, y) is False and y < 20:
                 margem.append((x, y))
     rng.shuffle(margem)
-    fibras = 0
     colocados = []
     for x, y in margem:
         if rng.random() > 0.55 * (0.3 + vn(x / 2.2, y / 2.2, 91)):
@@ -308,11 +303,7 @@ def construir_pontos(m, ter, clareira, acampamento):
             continue
         colocados.append((x, y))
         tipo = "taboa" if rng.random() < 0.5 else "junco"
-        if fibras < 9 and rng.random() < 0.45:
-            m.pe(tipo, x, y, bloqueia=[[0, 0]], recurso={"item": "fibra_junco", "qtd": 1, "rebrota": 6}, nome="fibra")
-            fibras += 1
-        else:
-            m.pe(tipo, x, y, bloqueia=[])
+        m.pe(tipo, x, y, bloqueia=[])
     # galhadas ao longo das trilhas e na mata (madeira que rebrota)
     gal = 0
     cand = [(x, y) for y in range(0, 30) for x in range(W0 + 3, W1 - 2) if m.livre(x, y, folga_trilha=0) and ((x, y) in ter["principal"] or m.vizinhos_terreno(x, y, "p", 2))]
@@ -359,11 +350,11 @@ def construir_acampamento(m, ter):
         return all(m.t(x + i, y) in "gp" and (x + i, y) not in m.ocup and (x + i, y) not in m.visual for i in range(w))
     colocados = []
     plano = [
-        ("lenha", 113, 20, 2, [ler(0, 0, "Lenha de tamarindo e baoba seca: queima devagar e deixa brasa boa para o cozido do coletor.")]),
-        ("barril", 118, 21, 2, [ler(0, 0, "Barril de agua da chuva. O coletor enche a cada visita ao lago.")]),
-        ("banco", 114, 25, 2, [ler(0, 0, "Banco de tronco, liso de tanto uso. Dali se ve o caminho dos baobas.")]),
-        ("varal", 118, 25, 3, [ler(1, 0, "Fibra de junco e folha de aloe secando ao sol: o que se colhe na mata aqui vira corda e unguento.")]),
-        ("caixote", 120, 23, 1, [ler(0, 0, "Caixote de coleta: aloe, fibra e broto de samambaia separados por dia de colheita.")]),
+        ("lenha", 113, 20, 2, [ler(0, 0, "Lenha de tamarindo seca: queima devagar e deixa brasa boa.")]),
+        ("barril", 118, 21, 2, [ler(0, 0, "Barril de agua da chuva, enchido a cada visita ao lago.")]),
+        ("banco", 114, 25, 2, [ler(0, 0, "Banco de tronco liso de tanto uso. Daqui se ve a trilha.")]),
+        ("varal", 118, 25, 3, [ler(1, 0, "Folha de aloe secando ao sol: vira unguento do coletor.")]),
+        ("caixote", 120, 23, 1, [ler(0, 0, "Caixote de coleta: aloe e graveto separados por dia.")]),
     ]
     for tipo, x, y, w, g in plano:
         if not liv(x, y, w):
@@ -393,12 +384,12 @@ def construir_placas(m, ter):
                         return cx, cy
         return None
     textos = [
-        (80, 21, "Trilha da Mata dos Baobas: depois da ultima casa o chao seco guarda agua nos troncos grossos."),
-        (95, 22, "Entroncamento: ao norte a clareira, ao sul a enseada, a leste o acampamento do coletor."),
-        (97, 14, "Clareira da manha: os lemures descem aqui para tomar sol. Nao se aproxime; eles voltam se ficar quieto."),
-        (91, 27, "Enseada rasa: a agua entra pelo canal e o peixe procura a sombra das raizes."),
-        (122, 16, "Pedral seco: pedra solta, aloe e graveto. Cuidado com o chao quente ao meio-dia."),
-        (104, 12, "Banco da clareira: a gente espera quieta e a mata se mostra."),
+        (80, 21, "Mata dos Baobas: o chao seco guarda agua nos troncos grossos."),
+        (95, 22, "Entroncamento: norte clareira, sul enseada, leste acampamento."),
+        (97, 14, "Clareira da manha: os lemures descem aqui para tomar sol."),
+        (91, 27, "Enseada rasa: o peixe procura a sombra das raizes."),
+        (122, 16, "Pedral seco: pedra solta, aloe e graveto. Chao quente."),
+        (104, 12, "Banco da clareira: quem espera quieto ve a mata se mostrar."),
     ]
     for x, y, tx in textos:
         p = ponto_livre(x, y)
@@ -408,7 +399,7 @@ def construir_placas(m, ter):
     # banco simples na clareira (descanso), junto da trilha que desce ao lago
     p = ponto_livre(101, 12)
     if p and m.t(p[0] + 1, p[1]) in "gp" and (p[0] + 1, p[1]) not in m.ocup:
-        m.pe("banco", p[0], p[1], gatilhos=[ler(0, 0, "Banco de tronco na clareira: da aqui o canto dos passaros e o vulto dos lemures.")], nome="banco_clareira")
+        m.pe("banco", p[0], p[1], gatilhos=[ler(0, 0, "Banco de tronco: daqui se ouve a mata e se espera os lemures.")], nome="banco_clareira")
 
 
 # ------------------------------------------------------------------ validacao
@@ -433,6 +424,10 @@ def validar(m):
     d = {"w": W1, "h": m.h}
     vis = alcancavel(m, (77, 19))
     erros = []
+    for o in m.obj:
+        for g in o.get("gatilhos", []):
+            if len(g.get("texto", "")) > 64:
+                erros.append("texto de observacao longo (%d): %s" % (len(g["texto"]), o["id"]))
     podados = 0
     # pontos de interesse alcancaveis (celula adjacente a pegada/gatilho)
     for o in m.obj:

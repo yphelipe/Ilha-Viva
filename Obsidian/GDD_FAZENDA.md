@@ -372,3 +372,7 @@ Base 05618ca, CI 48749079218 success (CORREIO 27/0, QA_FIM 0, PERF_TESTES_OK, AP
 
 ## MM18 - Avatares e pecuária (11/12/2026)
 Dois avatares jogáveis (feminino/masculino) com rigs próprios completos: 8 giros, caminhada e enxada, regador, colheita, machado, picareta, foice nas 4 direções; sem espelhamento lateral. Zebus comprados dormem à noite ao lado do portão do celeiro, indo e voltando por um corredor de manejo a pé (nunca teleportam nem desaparecem). Sem combate; manejo não violento.
+
+
+## MM21 - Mata dos Baobás (região leste)
+A estrada da vila continua para leste até uma mata seca de baobás, tamarindos e coqueiros: trilhas sinuosas, clareira com flores, lago alimentado por riacho, enseada ligada ao mar e acampamento do coletor. Jogador colhe folhas de aloé com a mão (rebrotam), junta madeira/ração/pedra como na fazenda e lê placas de descoberta. O Teo visita a enseada e o lago por agenda. Sem combate, sem predação; fauna maior (lêmures) pendente de arte aprovada.

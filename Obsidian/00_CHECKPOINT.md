@@ -552,3 +552,7 @@ Base 05618ca, CI 48749079218 success (CORREIO 27/0, QA_FIM 0, PERF_TESTES_OK, AP
 
 ## MM18 | Integração, rig masculino e abrigo (11/12/2026)
 Fast-forward de 4a99741 (mm18-cozinha) sem perda do trabalho local. Rig `fazendeiro_b` completo via PixelLab (idle x8, caminhada e 6 ações x 4 direções; 41,2 créditos, 2,0 perdidos com método do zero já catalogado como inválido; saldo 921,6, reserva 300 intacta), catálogo 647 arquivos, `animacoes_tests` 498/0, seleção masculina habilitada, candidato sem aprovação artística. Abrigo físico: corredor de manejo pasto->celeiro para zebus comprados (BFS no mapa real), noite no portão do celeiro, volta ao pasto de dia, sem teleporte (`gado_tests` 51/0). Detalhes e limitações em `MM18_INTEGRACAO_MASCULINO_ABRIGO.md`. CI/APK e S23 pendentes até confirmação remota.
+
+
+## MM21 | Mata dos Baobás (11/12/2026)
+Região leste jogável sem crédito PixelLab: mapa 128×38 (`tools/expandir_mundo_mm21.py`), trilhas, clareira, lago/riacho, enseada, savana, floresta norte, acampamento, coleta de aloé, visitas do Teo, quebra de fileiras do mapa antigo (`tools/quebrar_fileiras_mm21.py`: 18→2 cadeias). Testes `mata_baobas_tests` 59/0, ui 334/0. Commit 79d510f + continuação. Detalhes e pendências em `MM21_MATA_DOS_BAOBAS.md`.

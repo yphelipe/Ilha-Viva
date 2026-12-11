@@ -159,8 +159,8 @@ func rodar() -> void:
 		if String(c.get("tipo", "")) == "ler" and String(c.get("texto", "")).length() > 30:
 			lidas += 1
 	check(lidas == placas.size(), "toda placa abre um texto de descoberta (%d/%d)" % [lidas, placas.size()])
-	# ---- coleta com a mao: aloe, fibra de junco, broto de samambaia (rebrotam); ferramenta nao e exigida
-	for item in ["aloe", "fibra_junco", "broto_samambaia"]:
+	# ---- coleta com a mao: folha de aloe (rebrota); ferramenta nao e exigida
+	for item in ["aloe"]:
 		var cand: Array = []
 		for o in L.objects:
 			if String(o.id).begins_with("mb_") and String(o.get("recurso", {}).get("item", "")) == item:
@@ -210,9 +210,10 @@ func rodar() -> void:
 	var ids: Array = []
 	for e in ent:
 		ids.append(String(e.id))
-		if String(e.id) in ["aloe", "fibra_junco", "broto_samambaia"] and bool(e.visto):
+		if String(e.id) == "aloe" and bool(e.visto):
 			vistos += 1
-	check(ids.has("aloe") and ids.has("fibra_junco") and ids.has("broto_samambaia") and vistos == 3, "colecao Natureza lista os 3 itens da mata e marca como vistos")
+	check(ids.has("aloe") and vistos == 1, "colecao Natureza lista o aloe da mata e marca como visto depois da coleta")
+	check(Defs.ITENS.size() <= 36, "o catalogo inteiro continua cabendo na mochila 12x3 sem paginas (%d itens)" % Defs.ITENS.size())
 	# ---- raçao do capim da mata (foice) e madeira das galhadas: mesma regra das terras da fazenda
 	var capim: Array = da_mata(s, "capim_alto")
 	var gal: Array = da_mata(s, "galhada")

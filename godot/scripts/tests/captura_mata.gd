@@ -16,6 +16,12 @@ const PONTOS := [
 	["09_pedral", Vector2i(121, 16), "cima"],
 	["10_costa_leste", Vector2i(112, 30), "baixo"],
 ]
+const PONTOS_BORDA := [   # comparativo antes/depois da quebra de fileiras (cinturoes de borda do mapa original)
+	["b1_borda_oeste", Vector2i(5, 8), "esq"],
+	["b2_borda_norte", Vector2i(16, 4), "cima"],
+	["b3_borda_sul", Vector2i(6, 34), "baixo"],
+	["b4_costa_vila", Vector2i(68, 22), "baixo"],
+]
 var cam: String = ""
 
 func foto(nome: String) -> void:
@@ -59,7 +65,8 @@ func rodar() -> void:
 	s.loc = "fazenda"
 	s.tool_idx = Defs.TOOLS.find("mao")
 	s.minute = 600.0
-	for p in PONTOS:
+	var lista: Array = PONTOS_BORDA if saida.contains("borda") else PONTOS
+	for p in lista:
 		s.loc = "fazenda"
 		s.pos = s._centro(p[1])
 		s.facing = p[2]

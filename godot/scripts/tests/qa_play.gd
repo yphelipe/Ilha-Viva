@@ -521,9 +521,9 @@ func mm03(sim: RefCounted) -> void:
 			for d in {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}.keys():
 				var dv: Vector2i = {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}[d]
 				var de: Vector2i = c - dv
-				if not sim.bloqueada(de) and sim.lay.terreno(de) != "w" and not rota(de).is_empty():
+				if not sim.bloqueada(de) and sim.lay.terreno(de) != "w":
 					var dist: float = Vector2(de - sim.celula()).length()
-					if dist < melhor_d:
+					if dist < melhor_d and not rota(de).is_empty():   # MM21: a rota (BFS) so e calculada para candidatos mais proximos (o mapa tem 3x mais margem de agua)
 						melhor_d = dist; margem = [de, d]
 	ok(not margem.is_empty(), "ha margem de lagoa alcancavel")
 	ok(await caminhar(margem[0], "fazenda"), "anda ate a margem da lagoa")

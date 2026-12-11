@@ -169,3 +169,7 @@ Base 05618ca, CI 48749079218 success (CORREIO 27/0, QA_FIM 0, PERF_TESTES_OK, AP
 
 ## MM18 (11/12/2026)
 Integrado 4a99741; rig masculino fazendeiro_b completo (candidato; Yan aprova); abrigo físico de zebus comprados (corredor pasto->celeiro). Ver `MM18_INTEGRACAO_MASCULINO_ABRIGO.md`. Profissões não integradas (CI). Próximo: sala animal/baias (trava de interiores), fachadas, S23.
+
+
+## MM21 | Retomada (11/12/2026)
+Leia `Obsidian/MM21_MATA_DOS_BAOBAS.md`. O mapa agora tem 128 colunas: qualquer teste/ferramenta com 80×38 deve usar 128×38 (já atualizados `check_mapa_estrutura.py`, `mm11_tests.gd`). Para regenerar a mata a partir de um layout w=80 use `python3 tools/expandir_mundo_mm21.py` (idempotente). Próximos passos sugeridos: fauna da mata (lêmures) via PixelLab com autorização, marco vertical (baobá gigante), ponte/travessia, acabamento masculino (rosto/ferramentas), mais regiões ao norte/oeste.

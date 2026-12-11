@@ -129,9 +129,7 @@ const ITENS := {
 	"ovo": {"nome": "Ovo", "tipo": "animal", "venda": 12, "comer": 6},
 	"leite": {"nome": "Leite de zebu", "tipo": "animal", "venda": 70, "comer": 14},   # MM17-H1: ordenha do zebu do celeiro
 	"flor": {"nome": "Flor silvestre", "tipo": "coleta", "venda": 18},
-	"aloe": {"nome": "Folha de aloé", "tipo": "coleta", "venda": 26},                       # MM21: Mata dos Baobas (rebrota 7 dias)
-	"fibra_junco": {"nome": "Fibra de junco", "tipo": "coleta", "venda": 12},              # MM21: margem do lago da mata (rebrota 6 dias)
-	"broto_samambaia": {"nome": "Broto de samambaia", "tipo": "coleta", "venda": 20, "comer": 8},   # MM21: sub-bosque da mata (rebrota 5 dias)
+	"aloe": {"nome": "Folha de aloé", "tipo": "coleta", "venda": 26},                       # MM21: Mata dos Baobas (rebrota 7 dias); unico item novo: o catalogo inteiro cabe na mochila 12x3 sem paginas (teste economy)
 	"laranja": {"nome": "Laranja", "tipo": "coleta", "venda": 30, "comer": 14},   # MM13: fruta do pomar (safra verao/outono)
 	"carpa": {"nome": "Carpa", "tipo": "peixe", "venda": 28, "comer": 10},
 	"truta": {"nome": "Truta", "tipo": "peixe", "venda": 45, "comer": 14},
