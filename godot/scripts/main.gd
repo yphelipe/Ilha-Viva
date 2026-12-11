@@ -575,6 +575,8 @@ func _eventos_do_log() -> void:
 			hud.aviso("Um pintinho cresceu", Vector2(190, 154))
 		elif e == "crias_sem_racao":
 			hud.aviso("Crias sem ração: crescimento pausado", Vector2(150, 168))
+		elif e == "gado_sem_racao":
+			hud.aviso("Zebus sem ração: bem-estar diminuiu", Vector2(150, 180))
 	if not _fila_historias.is_empty() and not tela_aberta and pesca == null:
 		_mostrar_historia(String(_fila_historias.pop_front()))
 	if sim.log.size() > 400:
