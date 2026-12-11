@@ -48,3 +48,7 @@ Yan também reforçou pensar como jogador: comparar o início, primeira semana, 
 
 ## Engenharia reversa orientada à aplicação (Yan)
 Consultar o [laboratório binário](referencias/stardew_valley/biblioteca_mm17/15_LABORATORIO_ENGENHARIA_REVERSA.md) por sistema antes de implementar. Acumular achados verificáveis e soluções autorais, preservar as decisões vigentes. Não copiar conteúdo comercial, não substituir teste por contagens, não reabrir sistemas funcionais sem diagnóstico. P0 de colisões/apoio/avatar/Android antes de lançamento.
+
+
+## MM19 | Entrada atual de retomada (11/12/2026)
+Consultar primeiro `Obsidian/00_HANDOFF_CODEX_MM18.md`, seção MM19, e a última seção de `Obsidian/00_CHECKPOINT.md`. A base unificada é `novo-rpg/mm19-consolidado` (8b5b37f); conferir head e CI atuais antes de editar. Candidatas isoladas não substituem a base verde. As referências antigas no documento são históricas. Preservar todas as decisões, branches e gates anteriores. A aprovação de arte e o teste Android real continuam independentes da CI.

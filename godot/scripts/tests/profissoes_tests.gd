@@ -4,6 +4,7 @@ const D = preload("res://scripts/sim/defs.gd")
 const P = preload("res://scripts/sim/perfis_carreira.gd")
 const Prof = preload("res://scripts/sim/profissoes.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
+const Avatares = preload("res://scripts/sim/avatares.gd")
 const Menu = preload("res://scripts/ui/menu_jogo.gd")
 const Prog = preload("res://scripts/sim/progresso.gd")
 var checks: int = 0
@@ -120,7 +121,9 @@ func rodar() -> void:
 				check(s.valor_item(id,n) == soma,"mercado equivalente "+id)
 	s.mercado.nabo = 100000
 	check(s.valor_item("nabo",2147483647) == 2147483647*maxi(1,int(floor(float(s.preco_venda("nabo"))*0.5))),"pilha máxima usa preço de piso sem loop")
-	# Coexistência do novo formato com os sistemas anteriores.
+	# Coexistência do novo formato com os sistemas anteriores e o rig MM19.
+	check(Avatares.disponivel("masculino"),"rig masculino completo disponível")
+	s.avatar = "masculino"
 	s.mercado.clear()
 	s.obras["celeiro"] = {"estado":"pronta","lote":"sul_a","pedido":1,"pronta":1}
 	s.gado = [Gado.novo(0,s.day,true)]
@@ -130,9 +133,21 @@ func rodar() -> void:
 	check(s.comprar("madeira").ok,"estoque comercial coexistente")
 	var d: Dictionary = s.para_dict()
 	check(d.versao == D.SAVE_VERSION_PROFISSOES and d.has("gado") and d.has("compras_lojas") and d.has("pintos_alimentados"),"v17 preserva v14-v16")
+	check(d.get("avatar","") == "masculino","v17 preserva escolha v13")
 	var l = F.new()
 	check(l.de_dict(JSON.parse_string(JSON.stringify(d))) == "" and l.para_dict() == d,"roundtrip de profissões e subsistemas")
+	check(l.avatar == "masculino","avatar masculino recuperado junto de profissões, gado, estoque e crias")
 	antes = l.para_dict()
+	for id in ["inexistente", 123, null]:
+		var avatar_ruim: Dictionary = d.duplicate(true)
+		avatar_ruim.avatar = id
+		check(l.de_dict(avatar_ruim) != "" and l.para_dict() == antes,"avatar inválido não altera carreira v17")
+	var feminino: Dictionary = d.duplicate(true)
+	feminino.erase("avatar")
+	var outra = F.new()
+	check(outra.de_dict(feminino) == "" and outra.avatar == Avatares.PADRAO and outra.para_dict() == feminino,"v17 sem avatar mantém padrão e outros sistemas")
+	var legado = F.new().para_dict()
+	check(outra.de_dict(legado) == "" and outra.avatar == Avatares.PADRAO and outra.profissoes.is_empty(),"save legado não herda especialização ou avatar")
 	for caso in [{"agricultura":"inexistente"},{"pesca":"horticultor"},{}]:
 		var ruim: Dictionary = d.duplicate(true)
 		ruim.profissoes = caso
