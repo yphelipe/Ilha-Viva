@@ -11,6 +11,7 @@ const SAVE_VERSION_CARREIRA: int = 11
 # MM17-H1: obras, recursos coletados, beneficiamento e silo (so quando usados); builds anteriores recusam em vez de perder a obra.
 const SAVE_VERSION_OBRAS: int = 12
 const SAVE_VERSION_AVATAR: int = 13            # somente avatar diferente do legado
+const SAVE_VERSION_ESTOQUE: int = 14           # compras diárias de materiais em carreiras configuradas
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)
