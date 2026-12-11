@@ -12,12 +12,12 @@
   "domains": [
     {
       "id": "inventario_binario",
-      "evidencia": "3550 XNB CRC; 3533 cabeçalhos; 23669 corpos IL decodificados, 423307 operandos resolvidos",
+      "evidencia": "3550/3550 cabeçalhos XNB incluindo 17 LZX; 23669 corpos IL decodificados",
       "dados": "avancado",
       "semantica": "parcial",
       "runtime": "pendente",
       "base_autoral": "lab_xnb_catalogos_refletivos.py",
-      "gate": "17 LZX, restante dos conteúdos, pilha/exceções e semântica priorizada"
+      "gate": "recursos especializados restantes, pilha/exceções, semântica priorizada"
     },
     {
       "id": "cultivo",
@@ -201,8 +201,8 @@
     },
     {
       "id": "hud_acessibilidade",
-      "evidencia": "documentação e arquivos de UI inventariados",
-      "dados": "parcial",
+      "evidencia": "25 SpriteFont completos, 45626 registros de caracteres, comparação de localização em 11 idiomas",
+      "dados": "avancado",
       "semantica": "parcial",
       "runtime": "pendente",
       "base_autoral": "Hud/MenuJogo",
@@ -210,12 +210,12 @@
     },
     {
       "id": "audio",
-      "evidencia": "bancos XWB inventariados; documentação de cues",
+      "evidencia": "137 registros de WBND; 73 intervalos completos na cópia parcial, discrepância de tamanho",
       "dados": "parcial",
       "semantica": "parcial",
       "runtime": "pendente",
       "base_autoral": "AudioManager",
-      "gate": "cue/ambiente/música e mixagem"
+      "gate": "metadados de cues, loops, categorias, áudio completo e verificação de comportamento"
     },
     {
       "id": "save_android",
@@ -256,6 +256,6 @@
   ],
   "completion_rule": "Encerrar cada domínio aplicável com dados, semântica verificável, cenários executados e requisito/teste autoral; não inferir 100% de métodos ou qualidade por contagem.",
   "last_review": "2026-12-11",
-  "latest_structural_evidence": "metricas_dependencias_il_mm20.json",
-  "status_note": "Progressos estruturais específicos em mapas, XNB e IL. Sem execução observada do original; estados semânticos anteriores são parciais."
+  "latest_structural_evidence": "metricas_fontes_localizacao_mm20.json",
+  "status_note": "3550/3550 cabeçalhos XNB; LZX concluído; 25 fontes decodificadas; análise semântica e execução da referência continuam distintas."
 }
