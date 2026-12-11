@@ -1782,6 +1782,14 @@ func _eventos_amizade() -> void:
 
 ## Compra no catalogo: paga agora, entrega na manha seguinte. Nunca muda o estado quando falha.
 ## Catalogo atual: itens fixos + o proximo degrau de cada melhoria (some enquanto a compra anterior nao chegou ou no degrau maximo).
+func _anotar_desbloqueio(e: Dictionary) -> void:
+	if carreira.is_empty():
+		return
+	var bloqueio: Dictionary = EstoquesLojas.bloqueio(self, String(e.id))
+	if not bloqueio.is_empty():
+		e["bloqueio_rotulo"] = bloqueio.rotulo
+		e["desabilitado"] = true
+
 func estoque_restante(id: String) -> int:
 	return EstoquesLojas.restante(compras_lojas, id, not carreira.is_empty())
 
@@ -1792,6 +1800,7 @@ func catalogo() -> Array:
 		if restante >= 0:
 			e["estoque_restante"] = restante
 			e["desabilitado"] = restante == 0
+		_anotar_desbloqueio(e)
 	for id in Defs.MELHORIAS.keys():
 		var deg: Dictionary = prog.proximo_degrau(id)
 		if deg.is_empty() or int(entregas.get("mel_" + id, 0)) > 0 or prog.servicos.has(id):
@@ -1906,6 +1915,7 @@ func catalogo_mercearia() -> Array:
 		if id in ENCOMENDAS_MERCEARIA or (id in INSUMOS_MERCEARIA and semente_de_epoca(id)):
 			var x: Dictionary = e.duplicate()
 			x["entrega"] = "encomenda" if id in ENCOMENDAS_MERCEARIA else "balcao"
+			_anotar_desbloqueio(x)
 			out.append(x)
 	return out
 
@@ -1969,6 +1979,9 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 		return {"ok": false, "motivo": "sem_moedas"}
 	if id == "galinha" and galinhas + pintos.size() + chocando.size() + int(entregas.get("galinha", 0)) >= vagas_galinheiro:
 		return {"ok": false, "motivo": "galinheiro_cheio"}
+	var bloqueio: Dictionary = EstoquesLojas.bloqueio(self, id)
+	if not bloqueio.is_empty():
+		return {"ok": false, "motivo": bloqueio.motivo}
 	if id == "zebu":
 		if Gado.vagas(obras) <= 0:
 			return {"ok": false, "motivo": "sem_celeiro"}
