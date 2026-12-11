@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "source": {
+    "arm64_bytes": 53857797,
+    "arm64_sha256": "efa488b4ba5d5bead3924276a565eb992f022e11e03c7688b6921a484612eeb3",
+    "assembly_sha256": "09a67870cbc4a31fa255b534012f3f55809725c5588892c2431eadfcd71cfbee",
+    "zip_crc_valid": true
+  },
+  "cfg": {
+    "methods": 23669,
+    "declared_methods": 30126,
+    "instructions": 1827243,
+    "blocks": 259925,
+    "edges": 346421,
+    "branch_targets": 180198,
+    "backward_targets": 12819,
+    "methods_with_backward_branch": 3573,
+    "methods_with_graph_cycle": 3555,
+    "blocks_unreachable_from_entry_or_handler": 0,
+    "exception_sections": 2085,
+    "methods_with_eh": 2085,
+    "exception_clauses": 3064,
+    "catch": 367,
+    "finally": 2678,
+    "fault": 19,
+    "filter": 0,
+    "structural_errors": 0
+  },
+  "focused_analysis": {
+    "methods": 22,
+    "instructions": 9110,
+    "blocks": 1429,
+    "edges": 2047,
+    "exception_clauses": 26,
+    "methods_with_cycle": 11
+  },
+  "residence_model": {
+    "own_base": "337370cd257d8ccfbdc603719e6ddb489d9cc4c9",
+    "approaches": 23,
+    "teo": 13,
+    "oficina": 10,
+    "shared_cells_without_overlap": 23,
+    "predicted_instant_relocations": 23,
+    "max_relocation_px": 96,
+    "edge_gap_px": 0.25,
+    "samples_per_approach": 65,
+    "godot_execution": false,
+    "candidate": "6dae8d925d8e15c20f2bec4da853e5571bffd152",
+    "candidate_base": "ff5592a85a03efc6dc0913b96c2e629d937cf59f",
+    "candidate_ci": 48830266947
+  },
+  "reproduction": {
+    "script": "tools/lab_cfg_mm20.py",
+    "bytes": 12894,
+    "sha256": "58ec53bc02d4984c72f609de977c8caf40f2ccc1b90867cc4d353dbf9057a7e3",
+    "git_blob": "ab90516333f4be4cf554c807c02ec1fb61d3afe9",
+    "standalone_python_exit": 0
+  },
+  "limitations": [
+    "Normal control-flow edges plus independently seeded handlers; actual exception dispatch/unwinding not modeled.",
+    "No stack/type/dataflow verification or full semantic proof.",
+    "Focused calls resolved statically, not dynamic dispatch.",
+    "Own geometry model uses real layout and sampled straight segments; Godot regression pending."
+  ]
+}
