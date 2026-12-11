@@ -331,8 +331,15 @@ func _aves() -> void:
 	var lista: Array = sim.status_aves()
 	var paginas: int = maxi(1, ceili(float(lista.size()) / 4.0))
 	aves_pagina = clampi(aves_pagina, 0, paginas - 1)
-	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Galinhas: %d/%d | Alimentadas: %d" % [sim.galinhas, sim.vagas_galinheiro, sim.alimentadas], Color(1, 0.86, 0.45))
-	Estilo.rotulo(corpo, fonte, Vector2(0, 13), "Cuidado opcional; aproxime-se do galinheiro para interagir.")
+	var crias: Dictionary = sim.status_crias()
+	var ocupadas: int = sim.galinhas + int(crias.pintos) + int(crias.chocando) + int(sim.entregas.get("galinha", 0))
+	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Aves: %d/%d vagas | Adultas: %d/%d alimentadas" % [ocupadas, sim.vagas_galinheiro, sim.alimentadas, sim.galinhas], Color(1, 0.86, 0.45))
+	var resumo: String = "Cuidado opcional; aproxime-se do galinheiro para interagir."
+	if int(crias.pintos) > 0 or int(crias.chocando) > 0:
+		resumo = "Chocando: %d | Pintos: %d" % [crias.chocando, crias.pintos]
+		if bool(crias.nutricao_ativa) and int(crias.pintos) > 0:
+			resumo += " (%d alimentados), crescem em %d noite(s) com ração" % [crias.alimentados, crias.noites_ate_adulto]
+	Estilo.rotulo(corpo, fonte, Vector2(0, 13), resumo)
 	var inicio: int = aves_pagina * 4
 	for i in range(inicio, mini(inicio + 4, lista.size())):
 		var a: Dictionary = lista[i]
