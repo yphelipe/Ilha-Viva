@@ -32,8 +32,10 @@ func _init() -> void:
 	check(P.planejar(fixture,"casa",Vector2i(3,2),[Vector2i.ZERO],[]).ok,"tapete conserva corredor")
 	var bloqueio: Dictionary = P.planejar(fixture,"casa",Vector2i(3,2),[Vector2i.ZERO],[Vector2i.ZERO])
 	check(not bloqueio.ok and bloqueio.motivo == "circulacao_bloqueada","sólido não isola outro ambiente")
-	var porta: Dictionary = P.planejar(fixture,"casa",Vector2i(2,2),[Vector2i.ZERO],[Vector2i.ZERO])
-	check(porta.ok or porta.motivo == "circulacao_bloqueada","planejamento mantém saídas e regiões alcançáveis")
+	var outra = Layout.new()
+	outra.interior = {"w":7,"h":5,"rows":["#######","#ff#ff#","#fffff#","#ff#ff#","#####f#"],"objetos":[],"spawn":[2,3],"saida":[[5,4]]}
+	var porta: Dictionary = P.planejar(outra,"casa",Vector2i(3,2),[Vector2i.ZERO],[Vector2i.ZERO])
+	check(not porta.ok and porta.motivo == "saida_bloqueada","não isolar a única saída")
 	var canto: Dictionary = P.planejar(fixture,"casa",Vector2i(1,1),[Vector2i.ZERO],[Vector2i.ZERO])
 	check(canto.ok and canto.colisao == [Vector2i(1,1)],"móvel sólido válido em canto livre")
 	print("DECORACAO_PLANEJADOR checks=%d falhas=%d" % [checks,falhas])
