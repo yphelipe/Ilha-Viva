@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "limite_visiveis": 2,
+  "fontes": [
+    {
+      "id": "casa_fogao",
+      "sala": "casa",
+      "objeto": "fogao",
+      "tipo": "fogao",
+      "raio": 44,
+      "cor": [
+        1,
+        0.74,
+        0.43
+      ],
+      "energia": 0.12
+    },
+    {
+      "id": "teo_fogao",
+      "sala": "teo",
+      "objeto": "fogao",
+      "tipo": "fogao",
+      "raio": 36,
+      "cor": [
+        1,
+        0.78,
+        0.49
+      ],
+      "energia": 0.1
+    }
+  ]
+}
