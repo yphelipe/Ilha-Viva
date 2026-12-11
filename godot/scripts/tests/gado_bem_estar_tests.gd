@@ -53,6 +53,12 @@ func rodar() -> void:
 	G.noite([leg], 1)
 	check(not leg.has("bem_estar") and G.ordenhar(leg) == 2, "carreira legada mantém regra antiga")
 
+	var dois: Array = [G.novo(0,1,true), G.novo(1,1,true)]
+	var dia2: Dictionary = G.silo_amanhecer(dois, 2, 2, true)
+	check(dia2.gasto == 2 and G.alimentada(dois[1],2) and not G.alimentada(dois[0],2), "silo escasso prioriza segundo animal no dia 2")
+	var dia3: Dictionary = G.silo_amanhecer(dois, 2, 3, true)
+	check(dia3.gasto == 2 and G.alimentada(dois[0],3) and not G.alimentada(dois[1],3), "silo alterna prioridade sem dupla cobrança")
+
 	var s = F.nova_carreira_configurada(P.criar("vida_livre", "classico"))
 	s.gold = 5000
 	s.obras["celeiro"] = {"estado":"pronta","lote":"sul_a","pedido":1,"pronta":1}
@@ -75,6 +81,19 @@ func rodar() -> void:
 	var t = F.new()
 	var j: Variant = JSON.parse_string(JSON.stringify(d))
 	check(t.de_dict(j) == "" and t.para_dict() == d, "roundtrip JSON preserva bem-estar e leite produzido")
+	var u = F.new()
+	check(u.de_dict(d) == "", "carrega cópia para interação física")
+	u.loc = "fazenda"
+	for a in u.rebanho.donos:
+		if int(a.slot) == 0 and bool(a.ativo):
+			var cel: Vector2i = Vector2i(int(a.pos.x) / D.TILE, int(a.pos.y) / D.TILE)
+			u.pos = F._centro(cel + Vector2i.DOWN)
+			u.facing = "cima"
+	u.tool_idx = D.TOOLS.find("mao")
+	var ctx: Dictionary = u.contexto()
+	check(ctx.get("tipo","") == "ordenhar_zebu" and String(ctx.get("rotulo","")).contains("(2)"), "contexto físico exibe rendimento correto")
+	var leite0: int = int(u.inv.get("leite",0))
+	check(u.usar().ok and int(u.inv.get("leite",0)) == leite0 + 2 and G.rendimento(u.gado[0]) == 0, "ordenha física transfere o leite fixado")
 	var salvo: Dictionary = t.para_dict()
 	for caso in [["bem_estar",-1],["bem_estar",101],["bem_estar",4.5],["leite_extra",3],["leite_extra",0.5]]:
 		var ruim: Dictionary = d.duplicate(true)
