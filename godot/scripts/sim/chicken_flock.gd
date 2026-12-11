@@ -104,7 +104,18 @@ func receber_carinho(id: int) -> void:
 	a.espera = maxf(float(a.espera), 1.2)
 	a.estado = "parada"
 
-func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = []) -> Array:
+## Na simulação real, testar retângulos físicos dos outros atores.
+## Células reservadas continuam disponíveis para fixtures e reservas estáticas.
+func _livre_dinamico(p: Vector2, ocupadas: Array, corpos: Array) -> bool:
+	var pe: Rect2 = Pegada.ave(p)
+	if Pegada.conflita(pe, ocupadas):
+		return false
+	for corpo in corpos:
+		if pe.intersects(corpo):
+			return false
+	return true
+
+func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = [], corpos: Array = []) -> Array:
 	if not allowed.has(ini) or not allowed.has(fim):
 		return []
 	var fila: Array[Vector2i] = [ini]
@@ -115,7 +126,7 @@ func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = []) -> Array
 		cursor += 1
 		for d in DIRS:
 			var n: Vector2i = c + d
-			if not allowed.has(n) or pais.has(n) or not pe_livre(centro(n)) or not separado(centro(n), id) or Pegada.conflita(Pegada.ave(centro(n)), ocupadas):
+			if not allowed.has(n) or pais.has(n) or not pe_livre(centro(n)) or not separado(centro(n), id) or not _livre_dinamico(centro(n), ocupadas, corpos):
 				continue
 			pais[n] = c
 			fila.append(n)
@@ -130,9 +141,9 @@ func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = []) -> Array
 	caminho.push_front(centro(ini))
 	return caminho
 
-func _planejar(b: Dictionary, repouso: bool, ocupadas: Array) -> void:
+func _planejar(b: Dictionary, repouso: bool, ocupadas: Array, corpos: Array) -> void:
 	if repouso:
-		b.rota = _rota(cell(b.pos), b.home, int(b.id), ocupadas)
+		b.rota = _rota(cell(b.pos), b.home, int(b.id), ocupadas, corpos)
 		return
 	for i in range(cells.size()):
 		b.ciclo += 1
@@ -140,12 +151,12 @@ func _planejar(b: Dictionary, repouso: bool, ocupadas: Array) -> void:
 		var c: Vector2i = cells[k]
 		if c == cell(b.pos):
 			continue
-		var caminho: Array = _rota(cell(b.pos), c, int(b.id), ocupadas)
+		var caminho: Array = _rota(cell(b.pos), c, int(b.id), ocupadas, corpos)
 		if not caminho.is_empty():
 			b.rota = caminho
 			return
 
-func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao: int = -1) -> void:
+func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao: int = -1, corpos: Array = []) -> void:
 	if not is_finite(dt) or dt <= 0.0 or cells.is_empty():
 		return
 	dt = minf(dt, 0.25)
@@ -166,7 +177,7 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao
 			b.estado = "parada"
 			continue
 		if b.rota.is_empty():
-			_planejar(b, repouso, ocupadas)
+			_planejar(b, repouso, ocupadas, corpos)
 			if b.rota.is_empty():
 				b.espera = 0.4 + float(b.id) * 0.06
 				b.estado = "parada"
@@ -180,7 +191,7 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao
 		var n: int = maxi(1, ceili(anterior.distance_to(proximo)))
 		for i in range(1, n + 1):
 			var p: Vector2 = anterior.lerp(proximo, float(i) / float(n))
-			if not pe_livre(p) or not separado(p, int(b.id)) or Pegada.conflita(Pegada.ave(p), ocupadas):
+			if not pe_livre(p) or not separado(p, int(b.id)) or not _livre_dinamico(p, ocupadas, corpos):
 				livre = false
 				break
 		if not livre:
