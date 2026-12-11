@@ -16,6 +16,7 @@ var fonte: Font
 var cfg: Dictionary = {}
 var aba: String = "mochila"
 var mochila_pagina: int = 0
+var mochila_grupo: int = 0
 var planejamento_pagina: int = 0
 var aves_pagina: int = 0
 var colecao_grupo: int = 0
@@ -27,7 +28,15 @@ var profissao_confirmar: String = ""
 const COLECAO_CAP: int = 8
 const PLANEJAMENTO_CAP: int = 3
 const MOCHILA_COLS: int = 12
-const MOCHILA_CAP: int = 36                  # 12 x 3 slots por pagina
+const MOCHILA_CAP: int = 24                  # 12 x 2; apresentação, NÃO limite de estoque
+const MOCHILA_GRUPOS := [
+	["Todos", []],
+	["Insumos", ["semente", "racao", "insumo"]],
+	["Fazenda", ["cultura", "animal"]],
+	["Coleta", ["coleta", "material"]],
+	["Pesca", ["peixe"]],
+	["Ofícios", ["processado", "prato"]]
+]
 var sel_item: String = ""
 var corpo: Control
 var status: Label
@@ -84,7 +93,7 @@ func _ir(id: String) -> void:
 		"gado": _gado()
 		"opcoes": _opcoes()
 
-## Mochila: barra de ferramentas (a mesma do HUD) + grade 12x3 de slots + painel de informacao do item selecionado (Stardew melhorado).
+## Mochila: barra de ferramentas (a mesma do HUD) + grade paginada 12x2 de slots + painel de informacao do item selecionado (Stardew melhorado).
 func _mochila() -> void:
 	# --- barra de ferramentas integrada: tocar equipa (igual ao HUD)
 	for i in range(Defs.TOOLS.size()):
@@ -98,17 +107,36 @@ func _mochila() -> void:
 	var estado: Label = Estilo.rotulo(corpo, fonte, Vector2(x_txt, 15), "%d moedas  energia %d/%d" % [sim.gold, sim.energy, sim.energia_max()])
 	estado.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	estado.size.x = corpo.size.x - x_txt
-	# --- grade de itens
-	var itens: Array = ItensUi.ids_ordenados(sim.inv)
-	var paginas: int = maxi(1, ceili(float(itens.size()) / MOCHILA_CAP))
-	mochila_pagina = clampi(mochila_pagina, 0, paginas - 1)
-	if not itens.has(sel_item):
-		sel_item = String(itens[mochila_pagina * MOCHILA_CAP]) if not itens.is_empty() else ""
+	# Filtros e páginas não alteram o estoque. Seleção acompanha o item se a lista mudar.
+	mochila_grupo = clampi(mochila_grupo, 0, MOCHILA_GRUPOS.size() - 1)
+	var itens: Array = ItensUi.ids_filtrados(sim.inv, MOCHILA_GRUPOS[mochila_grupo][1])
+	var idx_sel: int = itens.find(sel_item)
+	if idx_sel >= 0:
+		mochila_pagina = idx_sel / MOCHILA_CAP
+	var recorte: Dictionary = ItensUi.recorte_pagina(itens, mochila_pagina, MOCHILA_CAP)
+	mochila_pagina = int(recorte.pagina)
+	var visiveis: Array = recorte.ids
+	if not sel_item in visiveis:
+		sel_item = String(visiveis[0]) if not visiveis.is_empty() else ""
+	for i in range(MOCHILA_GRUPOS.size()):
+		var g: int = i
+		var filtro: Button = Estilo.botao(corpo, fonte, Vector2(i * 52, 38), Vector2(50, 18), String(MOCHILA_GRUPOS[i][0]), func() -> void: _filtrar_mochila(g), false)
+		filtro.name = "mochila_grupo_%d" % i
+		filtro.disabled = i == mochila_grupo
+		if i == mochila_grupo:
+			filtro.add_theme_color_override("font_disabled_color", Color(1, 0.86, 0.45))
+	var prev: Button = Estilo.botao(corpo, fonte, Vector2(316, 38), Vector2(26, 18), "<", func() -> void: _mudar_mochila(-1), false)
+	prev.name = "mochila_anterior"
+	prev.disabled = mochila_pagina == 0
+	var contador: Label = Estilo.rotulo(corpo, fonte, Vector2(345, 42), "%d/%d" % [mochila_pagina + 1, int(recorte.total)])
+	contador.name = "mochila_contador"
+	var next: Button = Estilo.botao(corpo, fonte, Vector2(388, 38), Vector2(26, 18), ">", func() -> void: _mudar_mochila(1), false)
+	next.name = "mochila_seguinte"
+	next.disabled = mochila_pagina + 1 >= int(recorte.total)
 	for n in range(MOCHILA_CAP):
-		var gi: int = mochila_pagina * MOCHILA_CAP + n
-		var pos: Vector2 = Vector2((n % MOCHILA_COLS) * Estilo.PASSO_SLOT, 38 + (n / MOCHILA_COLS) * Estilo.PASSO_SLOT)
-		if gi < itens.size():
-			var id: String = String(itens[gi])
+		var pos: Vector2 = Vector2((n % MOCHILA_COLS) * Estilo.PASSO_SLOT, 62 + (n / MOCHILA_COLS) * Estilo.PASSO_SLOT)
+		if n < visiveis.size():
+			var id: String = String(visiveis[n])
 			var sl: Button = Estilo.slot(corpo, fonte, pos, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "slot_" + id, func() -> void: _selecionar(id))
 			sl.mostrar(ItensUi.dados_slot(id, int(sim.inv[id]), id == sel_item))
 			sl.tooltip_text = String(Defs.ITENS[id].nome)
@@ -116,14 +144,6 @@ func _mochila() -> void:
 			var vz: Button = Estilo.slot(corpo, fonte, pos, Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "vazio_%d" % n, func() -> void: pass)
 			vz.mostrar({"vazio": true})
 			vz.disabled = true
-	if paginas > 1:
-		identidade.size.x = 166.0
-		var prev: Button = Estilo.botao(corpo, fonte, Vector2(318, 0), Vector2(46, 16), "Anterior", func() -> void: _mudar_mochila(-1), false)
-		prev.name = "mochila_anterior"
-		prev.disabled = mochila_pagina == 0
-		var next: Button = Estilo.botao(corpo, fonte, Vector2(368, 0), Vector2(46, 16), "Próxima", func() -> void: _mudar_mochila(1), false)
-		next.name = "mochila_seguinte"
-		next.disabled = mochila_pagina + 1 >= paginas
 	_info_item()
 
 func _dados_ferramenta(i: int) -> Dictionary:
@@ -157,8 +177,8 @@ func _info_item() -> void:
 	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	corpo.add_child(caixa)
 	if sel_item == "":
-		Estilo.rotulo(corpo, fonte, Vector2(10, y0 + 8), "A mochila está vazia.")
-		Estilo.rotulo(corpo, fonte, Vector2(10, y0 + 22), "Colha, pesque ou compre para encher.", Color(0.8, 0.74, 0.6))
+		Estilo.rotulo(corpo, fonte, Vector2(10, y0 + 8), "A mochila está vazia." if mochila_grupo == 0 else "Nenhum item neste grupo.")
+		Estilo.rotulo(corpo, fonte, Vector2(10, y0 + 22), "Colha, pesque ou compre para encher." if mochila_grupo == 0 else "Escolha Todos para ver os outros itens.", Color(0.8, 0.74, 0.6))
 		return
 	var it: Dictionary = Defs.ITENS[sel_item]
 	var grande: Button = Estilo.slot(corpo, fonte, Vector2(8, y0 + 8), Vector2(40, 40), "info_icone", func() -> void: pass)
@@ -186,6 +206,12 @@ func _info_item() -> void:
 		var b: Button = Estilo.botao(corpo, fonte, Vector2(corpo.size.x - 74, y0 + 34), Vector2(66, 20), "Comer +%d" % e, func() -> void: _comer(item), false)
 		b.disabled = sim.energy >= sim.energia_max()
 		b.name = "comer_" + item
+
+func _filtrar_mochila(grupo: int) -> void:
+	mochila_grupo = clampi(grupo, 0, MOCHILA_GRUPOS.size() - 1)
+	mochila_pagina = 0
+	sel_item = ""
+	_ir("mochila")
 
 func _mudar_mochila(delta: int) -> void:
 	mochila_pagina += delta

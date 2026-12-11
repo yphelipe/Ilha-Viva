@@ -18,6 +18,8 @@ var opcoes: Control
 var retrato: TextureRect
 const LARG: float = 366.0
 const COLS_ITENS: int = 10
+const CAP_ITENS: int = 24
+var itens_pagina: int = 0
 const RETRATO_X: float = 74.0                # espaco reservado ao retrato (quando o morador tem arte de retrato)
 const ALT: float = 92.0
 
@@ -96,6 +98,7 @@ func _pular(ev: InputEvent) -> void:
 		texto.visible_ratio = 1.0
 
 func _menu_principal() -> void:
+	itens_pagina = 0
 	_digita()
 	_limpa()
 	_altura(ALT, ALT - 26.0)
@@ -123,17 +126,16 @@ func _menu_concurso() -> void:
 	var ev: Dictionary = sim.feira_evento()
 	var c: Dictionary = ev.concurso
 	var ja: bool = sim.feira_feitas.has(sim._chave_concurso())
+	var elegiveis: Array = [] if ja else ItensUi.ids_filtrados(sim.inv, c.tipos)
+	var recorte: Dictionary = ItensUi.recorte_pagina(elegiveis, itens_pagina, CAP_ITENS)
+	itens_pagina = int(recorte.pagina)
 	var n: int = 0
-	if not ja:
-		for k in ItensUi.ids_ordenados(sim.inv):
-			if String(Defs.ITENS[k].tipo) in c.tipos and int(sim.inv[k]) > 0:
-				var item: String = k
-				var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % COLS_ITENS) * Estilo.PASSO_SLOT, (n / COLS_ITENS) * Estilo.PASSO_SLOT), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "concurso_" + k, func() -> void: _inscrever(item))
-				sl.mostrar(ItensUi.dados_slot(k, int(sim.inv[k])))
-				sl.tooltip_text = String(Defs.ITENS[k].nome)
-				n += 1
-				if n >= 24:
-					break
+	for k in recorte.ids:
+		var item: String = String(k)
+		var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % COLS_ITENS) * Estilo.PASSO_SLOT, (n / COLS_ITENS) * Estilo.PASSO_SLOT), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "concurso_" + item, func() -> void: _inscrever(item))
+		sl.mostrar(ItensUi.dados_slot(item, int(sim.inv[item])))
+		sl.tooltip_text = String(Defs.ITENS[item].nome)
+		n += 1
 	if ja:
 		texto.text = "%s: você já se inscreveu neste ano." % c.rotulo
 	elif n == 0:
@@ -141,7 +143,7 @@ func _menu_concurso() -> void:
 	else:
 		texto.text = "%s. Toque no que quer inscrever. Prêmios: %d / %d / %d." % [c.rotulo, int(c.premios[0]), int(c.premios[1]), int(c.premios[2])]
 	_digita()
-	_fecha_grade_itens(n)
+	_fecha_grade_itens(n, int(recorte.total), true)
 
 func _inscrever(item: String) -> void:
 	var r: Dictionary = sim.concurso_inscrever(item)
@@ -174,27 +176,45 @@ func _pedido() -> void:
 ## Presentes: grade de slots (10 por linha) com os itens da mochila que servem de presente; tocar entrega. O nome vem na dica (mouse) e na fala depois de dar.
 func _menu_presentes() -> void:
 	_limpa()
-	var n: int = 0
+	var elegiveis: Array = []
 	for k in ItensUi.ids_ordenados(sim.inv):
-		if String(Defs.ITENS[k].tipo) in ["semente", "racao"]:
-			continue
-		var item: String = k
-		var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % COLS_ITENS) * Estilo.PASSO_SLOT, (n / COLS_ITENS) * Estilo.PASSO_SLOT), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "dar_" + k, func() -> void: _dar(item))
-		sl.mostrar(ItensUi.dados_slot(k, int(sim.inv[k])))
-		sl.tooltip_text = String(Defs.ITENS[k].nome)
+		if not String(Defs.ITENS[k].tipo) in ["semente", "racao"]:
+			elegiveis.append(k)
+	var recorte: Dictionary = ItensUi.recorte_pagina(elegiveis, itens_pagina, CAP_ITENS)
+	itens_pagina = int(recorte.pagina)
+	var n: int = 0
+	for k in recorte.ids:
+		var item: String = String(k)
+		var sl: Button = Estilo.slot(opcoes, fonte, Vector2((n % COLS_ITENS) * Estilo.PASSO_SLOT, (n / COLS_ITENS) * Estilo.PASSO_SLOT), Vector2(Estilo.SLOT_ITEM, Estilo.SLOT_ITEM), "dar_" + item, func() -> void: _dar(item))
+		sl.mostrar(ItensUi.dados_slot(item, int(sim.inv[item])))
+		sl.tooltip_text = String(Defs.ITENS[item].nome)
 		n += 1
-		if n >= 24:
-			break
 	texto.text = "Toque num item para presentear." if n > 0 else "Você não tem nada para dar."
 	_digita()
-	_fecha_grade_itens(n)
+	_fecha_grade_itens(n, int(recorte.total), false)
 
 ## Espaço calculado pelo número de linhas; não encobre o texto nem a borda inferior.
-func _fecha_grade_itens(n: int) -> void:
-	var linhas: int = ceili(float(n) / COLS_ITENS)
+func _fecha_grade_itens(n: int, paginas: int, concurso: bool) -> void:
+	var linhas: int = ceili(float(n if paginas <= 1 else CAP_ITENS) / COLS_ITENS)
 	var fim: float = linhas * Estilo.PASSO_SLOT
 	_altura(maxf(ALT, 58.0 + fim + 26.0), 58.0)
 	Estilo.botao(opcoes, fonte, Vector2(0, fim + 2.0), Vector2(46, 16), "Voltar", _menu_principal, false).name = "voltar"
+	if paginas > 1:
+		var prev: Button = Estilo.botao(opcoes, fonte, Vector2(64, fim + 2.0), Vector2(62, 16), "Anterior", func() -> void: _pagina_itens(-1, concurso), false)
+		prev.name = "itens_anterior"
+		prev.disabled = itens_pagina == 0
+		var contador: Label = Estilo.rotulo(opcoes, fonte, Vector2(138, fim + 5.0), "%d/%d" % [itens_pagina + 1, paginas])
+		contador.name = "itens_contador"
+		var prox: Button = Estilo.botao(opcoes, fonte, Vector2(196, fim + 2.0), Vector2(62, 16), "Próxima", func() -> void: _pagina_itens(1, concurso), false)
+		prox.name = "itens_seguinte"
+		prox.disabled = itens_pagina + 1 >= paginas
+
+func _pagina_itens(delta: int, concurso: bool) -> void:
+	itens_pagina += delta
+	if concurso:
+		_menu_concurso()
+	else:
+		_menu_presentes()
 
 func _dar(item: String) -> void:
 	var r: Dictionary = sim.presentear(id, item)

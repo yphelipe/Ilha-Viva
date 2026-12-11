@@ -29,6 +29,23 @@ static func ids_ordenados(inv: Dictionary) -> Array:
 		return ta < tb if ta != tb else base.find(a) < base.find(b))
 	return itens
 
+## Apenas apresentação: recorte estável sem limite de catálogo ou mutação da lista.
+static func recorte_pagina(ids: Array, pagina: int, capacidade: int) -> Dictionary:
+	var cap: int = maxi(1, capacidade)
+	var total: int = maxi(1, ceili(float(ids.size()) / cap))
+	var atual: int = clampi(pagina, 0, total - 1)
+	return {"pagina": atual, "total": total, "ids": ids.slice(atual * cap, mini(ids.size(), (atual + 1) * cap))}
+
+static func ids_filtrados(inv: Dictionary, tipos: Array) -> Array:
+	var ids: Array = ids_ordenados(inv)
+	if tipos.is_empty():
+		return ids
+	var resultado: Array = []
+	for id in ids:
+		if String(Defs.ITENS[id].tipo) in tipos:
+			resultado.append(id)
+	return resultado
+
 static func sigla(id: String) -> String:
 	return String(SIGLAS.get(id, String(Defs.ITENS.get(id, {}).get("nome", id)).substr(0, 3)))
 

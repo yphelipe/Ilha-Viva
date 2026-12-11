@@ -1,0 +1,12 @@
+# MM22-A | Inventário sem teto de catálogo
+11/12/2026. Base 8b81c87 (CI 48872804747 verde, APK 16568343322). Alterações autorais apoiadas nos contratos de inventário da biblioteca de estudos (31, 33, 34, 37), sem copiar código ou interface de Stardew. A expansão da MM21 atingiu 36 IDs; o problema não era a capacidade de armazenamento da simulação, mas gates desatualizados e listas truncadas.
+
+## Diagnóstico e mudanças
+- MenuJogo possuía páginas de 36, mas economy_tests exigia que o botão de próxima não existisse; mata_baobas_tests limitava Defs.ITENS.size() a 36. Além disso, os botões de página dividiam espaço com o cabeçalho. Agora grade 12x2, slots nativos 32px, filtros que particionam os dez tipos existentes e pager separado. Todos é padrão. O limite visual é 24 slots, não 24 IDs ou unidades de estoque. Nenhuma alteração no modelo de capacidade.
+- ItensUi.recorte_pagina retorna página normalizada, total e fatia ordenada; vazio = 1/1. ids_filtrados preserva a ordem existente. Seleção permanece vinculada ao ID, acompanha deslocamento da lista, e é reinicializada na mudança explícita de filtro/página ou quando o item deixa de existir.
+- Dialogo._menu_presentes e _menu_concurso tinham break em 24; agora navegam por páginas. Não alterar regra de presente ou prêmio. Não consumir item durante consulta.
+- Remessa e despensa já possuem páginas. Cozinha ainda dimensiona a altura pelo número de receitas; é uma pendência antes de ampliar o catálogo culinário.
+- Testes UI/economia verificam navegação por toque em todo o catálogo real, filtros sem perda/duplicação, consumo e seleção, paginação genérica de 97 entradas de teste, todos os presentes e layout. O teste de região continua verificando o novo recurso aloe, sem teto artificial. Não substituir testes de conservação existentes.
+
+## Limites
+Não se trata de inventário com lotes/qualidade, peso, capacidade física, ordenação manual ou novas receitas. A interface usa os painéis PixelLab existentes; não produz arte nova. Não altera save, saldo, preços ou catálogo. A paginação de concursos foi implementada, mas com os itens reais atuais não há prova de concurso que alcance mais de 24 elegíveis; helper genérico e presentes cobrem a fronteira. CI candidata precisa confirmar compilação, testes, QA e APK. Sem Godot local, S23 ou aceite visual. Próxima etapa: paginação de receitas, transações comuns e conservação cruzada antes de qualidade.

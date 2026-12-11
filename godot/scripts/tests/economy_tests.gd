@@ -3,6 +3,7 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Caixa = preload("res://scripts/ui/remessa.gd")
 const Menu = preload("res://scripts/ui/menu_jogo.gd")
+const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -91,13 +92,67 @@ func rodar() -> void:
 	root.add_child(m)
 	m.abrir(full, ThemeDB.fallback_font, {})
 	await process_frame
-	check(m.find_child("mochila_seguinte", true, false) == null, "mochila 12x3 comporta o catalogo inteiro sem paginas")
-	check(m.find_child("slot_salada", true, false) != null and m.find_child("slot_adubo", true, false) != null, "todas as categorias visiveis na grade")
+	var antes_ui: Dictionary = full.para_dict().duplicate(true)
+	var ordem: Array = ItensUi.ids_ordenados(full.inv)
+	var encontrados: Array = []
+	var paginas: int = maxi(1, ceili(float(ordem.size()) / Menu.MOCHILA_CAP))
+	for pg in range(paginas):
+		check(m.mochila_pagina == pg, "página real da mochila %d" % pg)
+		for btn in m.corpo.find_children("slot_*", "Button", true, false):
+			encontrados.append(String(btn.dados.id))
+		check(m.find_child("mochila_seguinte",true,false).disabled == (pg+1==paginas), "limite da próxima página")
+		if pg+1<paginas:
+			toque(m,"mochila_seguinte")
+			await process_frame
+	check(encontrados == ordem and encontrados.size() == Defs.ITENS.size(),"todos os IDs acessíveis uma vez por navegação real")
+	for pg in range(paginas-1):
+		toque(m,"mochila_anterior")
+		await process_frame
+	check(m.mochila_pagina == 0 and m.find_child("mochila_anterior",true,false).disabled,"retorna à primeira página")
+	var grupos: Array = []
+	for g in range(1,Menu.MOCHILA_GRUPOS.size()):
+		toque(m,"mochila_grupo_%d" % g)
+		await process_frame
+		var ids_grupo: Array = ItensUi.ids_filtrados(full.inv,Menu.MOCHILA_GRUPOS[g][1])
+		var pg_grupo: int = maxi(1,ceili(float(ids_grupo.size())/Menu.MOCHILA_CAP))
+		for pg in range(pg_grupo):
+			for btn in m.corpo.find_children("slot_*","Button",true,false):
+				grupos.append(String(btn.dados.id))
+			if pg+1<pg_grupo:
+				toque(m,"mochila_seguinte")
+				await process_frame
+	grupos.sort()
+	var ordenada: Array = ordem.duplicate()
+	ordenada.sort()
+	check(grupos == ordenada,"filtros particionam catálogo sem esconder nem duplicar IDs")
+	check(full.para_dict() == antes_ui,"navegar e filtrar não altera save")
+	# Ensaio genérico com 97 IDs sintéticos, sem adicioná-los ao catálogo jogável.
+	var fixture: Array = []
+	for i in range(97):
+		fixture.append("teste_%d" % i)
+	var unido: Array = []
+	for p in range(5):
+		var recorte: Dictionary = ItensUi.recorte_pagina(fixture,p,24)
+		unido.append_array(recorte.ids)
+	check(unido == fixture and ItensUi.recorte_pagina(fixture,99,24).pagina==4,"97 IDs: sem truncar, limite de página")
+	check(ItensUi.recorte_pagina([],-1,24)=={"pagina":0,"total":1,"ids":[]},"coleção vazia")
+	# Último grupo contém os pratos; encontrar salada por páginas se crescer.
+	while m.find_child("slot_salada",true,false)==null and not m.find_child("mochila_anterior",true,false).disabled:
+		toque(m,"mochila_anterior")
+		await process_frame
+	while m.find_child("slot_salada",true,false)==null and not m.find_child("mochila_seguinte",true,false).disabled:
+		toque(m,"mochila_seguinte")
+		await process_frame
 	toque(m, "slot_salada")
 	await process_frame
 	check(m.sel_item == "salada" and m.find_child("comer_salada", true, false) != null, "selecionar mostra o botao de comer")
 	toque(m, "comer_salada")
 	check(full.inv.salada == 1 and m.sel_item == "salada", "comer preserva a selecao")
+	full.energy = 0
+	m._ir("mochila")
+	toque(m,"comer_salada")
+	await process_frame
+	check(full.inv.salada == 0 and m.sel_item != "salada" and m.find_child("comer_salada",true,false)==null,"consumir último item corrige seleção")
 	m.queue_free()
 	await process_frame
 	print("ECONOMIA_TESTES checks=", checks, " falhas=", falhas)

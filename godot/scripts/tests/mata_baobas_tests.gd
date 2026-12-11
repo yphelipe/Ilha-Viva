@@ -213,7 +213,7 @@ func rodar() -> void:
 		if String(e.id) == "aloe" and bool(e.visto):
 			vistos += 1
 	check(ids.has("aloe") and vistos == 1, "colecao Natureza lista o aloe da mata e marca como visto depois da coleta")
-	check(Defs.ITENS.size() <= 36, "o catalogo inteiro continua cabendo na mochila 12x3 sem paginas (%d itens)" % Defs.ITENS.size())
+	check(Defs.ITENS.has("aloe") and int(Defs.ITENS.aloe.venda) > 0, "novo recurso tem ID comercial no catálogo, independente da quantidade de páginas")
 	# ---- raçao do capim da mata (foice) e madeira das galhadas: mesma regra das terras da fazenda
 	var capim: Array = da_mata(s, "capim_alto")
 	var gal: Array = da_mata(s, "galhada")

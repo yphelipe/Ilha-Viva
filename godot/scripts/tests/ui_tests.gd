@@ -166,7 +166,7 @@ func _menu() -> void:
 	var ocupados: int = m.corpo.find_children("slot_*", "Button", true, false).size()
 	var vazios: int = m.corpo.find_children("vazio_*", "Button", true, false).size()
 	check(sn.size == Vector2(32, 32), "mochila: slot 32 px com alvo de toque ampliado")
-	check(ocupados == 4 and ocupados + vazios == 36, "grade 12x3: 36 slots, 4 ocupados (3 + racao inicial), o resto vazio (%d+%d)" % [ocupados, vazios])
+	check(ocupados == 4 and ocupados + vazios == MenuJogo.MOCHILA_CAP, "grade 12x2: 24 slots, 4 ocupados, o resto vazio (%d+%d)" % [ocupados, vazios])
 	check(m.sel_item == "semente_nabo" and _textos(m).contains("Semente de nabo  x3") and _textos(m).contains("Plante em solo arado"), "painel de informacao mostra o item selecionado")
 	_clica(_achar(m, "ferr_regador"))
 	await process_frame
@@ -622,12 +622,13 @@ func _itens_e_slots() -> void:
 	info.prog.melhorias.erase("machado")
 	var ordem_ui: Array = ItensUi.ids_ordenados(info.inv)
 	for id in ordem_ui:
-		var pg_alvo: int = ordem_ui.find(id) / 36   # MM21: a mochila pagina de 36 em 36; o teste percorre as paginas
+		var pg_alvo: int = ordem_ui.find(id) / MenuJogo.MOCHILA_CAP
 		if mi.mochila_pagina != pg_alvo:
 			mi.mochila_pagina = pg_alvo
 			mi.sel_item = ""
 			mi._ir("mochila")
 			await process_frame
+			_layout_ok(mi, _painel_de(mi), "mochila/pagina_%d" % pg_alvo)
 		var b: Node = _achar(mi, "slot_" + String(id))
 		check(b != null, "item acessivel: " + String(id))
 		if b == null:
@@ -638,6 +639,9 @@ func _itens_e_slots() -> void:
 		check(desc != null and desc.get_line_count() <= 2 and desc.position.y + desc.size.y <= 196.0, "descricao dentro da caixa: " + String(id))
 	check(not ItensUi.descricao("sopa_tomate").contains("vale mais"), "descricao nao promete lucro culinario")
 	info.day = 71 # feira da colheita: pratos +30%
+	mi._ir("mochila")
+	await process_frame
+	mi.sel_item = "sopa_tomate"
 	mi._ir("mochila")
 	await process_frame
 	_clica(_achar(mi, "slot_sopa_tomate"))
@@ -678,7 +682,23 @@ func _itens_e_slots() -> void:
 	await process_frame
 	var slots: Array = dlg.opcoes.find_children("dar_*", "Button", true, false)
 	_layout_ok(dlg, dlg.caixa, "dialogo/presentes_completos")
-	check(slots.size() >= 13 and dlg.caixa.size.y > altura0, "presentes: grade com todos os itens presenteaveis (%d) e caixa cresce para cima" % slots.size())
+	check(slots.size() >= 13 and slots.size() <= Dialogo.CAP_ITENS and dlg.caixa.size.y > altura0, "presentes: grade paginada e caixa cresce para cima")
+	var lista_presentes: Array = []
+	for iid in ItensUi.ids_ordenados(g.inv):
+		if not Defs.ITENS[iid].tipo in ["semente","racao"]:
+			lista_presentes.append(iid)
+	var vistos_presentes: Array = []
+	var antes_presentes: Dictionary = g.para_dict().duplicate(true)
+	for pg in range(ceili(float(lista_presentes.size())/Dialogo.CAP_ITENS)):
+		for btn in dlg.opcoes.find_children("dar_*","Button",true,false):
+			vistos_presentes.append(String(btn.dados.id))
+		var prox: Button = _achar(dlg,"itens_seguinte") as Button
+		if prox != null and not prox.disabled:
+			_clica(prox)
+			await process_frame
+			_layout_ok(dlg,dlg.caixa,"presentes/pagina_%d" % (pg+1))
+	check(vistos_presentes==lista_presentes,"todos os presentes acessíveis, inclusive além de 24")
+	check(g.para_dict()==antes_presentes,"paginar presentes não consome itens nem amizade")
 	var bottom: float = dlg.caixa.position.y + dlg.caixa.size.y
 	check(bottom <= dlg.get_viewport().get_visible_rect().size.y and dlg.caixa.position.y >= 0.0, "caixa de presentes cabe inteira no viewport (y=%s, fim=%s, viewport=%s)" % [dlg.caixa.position.y, bottom, dlg.get_viewport().get_visible_rect().size])
 	var y_aberto: float = dlg.caixa.position.y
