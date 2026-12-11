@@ -13,6 +13,7 @@ const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
 const Gradacao = preload("res://scripts/world/gradacao.gd")
 const AmbienteLuz = preload("res://scripts/world/ambiente_luz.gd")
+const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
@@ -26,6 +27,7 @@ var camera: Camera2D
 var foco_camera: Variant = null     # H1-C5: cena dirigida assume a camera (Vector2 em pixels do mapa) ou null = segue o jogador
 var luz: CanvasModulate
 var _ambiente_luz: Dictionary = {}
+var _luzes_locais: Dictionary = {}
 var objetos_nodes: Dictionary = {}
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
 var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lote escolhido
@@ -268,6 +270,7 @@ func iniciar(s: Object) -> void:
 	_ambiente_luz = AmbienteLuz.carregar()
 	luz = CanvasModulate.new()
 	add_child(luz)
+	_luzes_locais = LuzesLocais.montar(self, sim.lay)
 	atualizar(0.0)
 
 ## Variação natural SEM nova arte e sem escalar pixels: espelhamento, tom levemente diferente e deslocamento de px inteiros (quebra a grade).
@@ -792,6 +795,7 @@ func atualizar(dt: float) -> void:
 	var c: Color = AmbienteLuz.exterior(_ambiente_luz, sim.minute, sim.clima) if _exterior_visivel() else AmbienteLuz.interior(_ambiente_luz, sim.loc, sim.minute)
 	luz.color = c
 	_luz_interior_continua(c)
+	LuzesLocais.atualizar(_luzes_locais, sim.loc, _exterior_visivel(), sim.minute)
 
 ## MM15-A: crossfade fachada <-> interior ao cruzar a soleira (as flags de visibilidade ja valem de imediato; o fade e so apresentacao
 ## sobre copias temporarias, entao colisao/estado nao dependem dele). fade_s = 0 desliga (testes de estado).
@@ -1013,6 +1017,7 @@ func mostrar_local(loc: String) -> void:
 		InteriorContinuo.exibir(_continuo_visivel, true)
 	elif sala:
 		_no_sala(loc).visible = true
+	LuzesLocais.atualizar(_luzes_locais, loc, exterior, sim.minute)
 	interior_node = _salas_nodes.get("casa", null)
 	_fade_transicao(lote_antes, _continuo_visivel)
 	var separada: bool = sala and not continuo
