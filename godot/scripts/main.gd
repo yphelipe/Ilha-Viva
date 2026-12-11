@@ -38,7 +38,6 @@ var _log_visto: int = 0
 var audio: Node
 var _se_moveu: bool = false
 var _avisos_missao: int = 0
-var _fila_historias: Array = []          # cenas de amizade pendentes (uma por vez)
 
 func _ready() -> void:
 	fonte = _carregar_fonte()
@@ -211,6 +210,8 @@ func _escolher_titulo(continuar: bool) -> bool:
 	touch.definir_ativo(true)
 	if not sim.carreira.is_empty():
 		_contar_historia("intro")
+		if sim.prog.chegada_pendente():
+			call_deferred("_tentar_chegada_pendente")
 	return true
 
 # ---------------------------------------------------------------- laço
@@ -352,7 +353,6 @@ func _abrir_criacao() -> void:
 		world.sim = sim
 		hud.sim = sim
 		_log_visto = 0
-		_fila_historias.clear()
 		sim.nome = n
 		sim.fazenda = f
 		sim.roupa = c.roupa
@@ -388,6 +388,13 @@ func _mostrar_historia(marco: String) -> void:
 	var chave: String = "intro_recuperacao" if marco == "intro" and sim.inicio != "classico" else marco
 	if _modo_captura() or not Progresso.HISTORIAS.has(chave):
 		return
+	if marco != "intro":
+		if not sim.prog.historia_pendente(marco):
+			return
+		# Persiste o efeito e a apresentação pendente ANTES de abrir o diálogo.
+		# Se a escrita falhar, a sessão continua utilizável, sem prometer recuperação.
+		if not _salvar_sessao():
+			hud.aviso("Falha ao salvar. Tente salvar pelo menu.", Vector2(150, 70))
 	var pags: Array = []
 	for p in Progresso.HISTORIAS[chave]:
 		pags.append({"quem": p.quem, "texto": String(p.texto).replace("{nome}", sim.nome).replace("{fazenda}", sim.fazenda)})
@@ -400,13 +407,24 @@ func _mostrar_historia(marco: String) -> void:
 		h.fechado.connect(func() -> void:
 			if not marco in sim.prog.historia_vista:
 				sim.prog.historia_vista.append(marco)
+			if not sim.cena_vista("chegada_teo"):
+				sim.prog.stats[Progresso.CHEGADA_PENDENTE] = 1
 			_salvar_sessao()
-			if not _modo_captura():
-				call_deferred("tocar_cena", "chegada_teo"))
+			call_deferred("_tentar_chegada_pendente"))
 	else:
-		if not marco in sim.prog.historia_vista:
-			sim.prog.historia_vista.append(marco)
-		h.fechado.connect(_salvar_sessao)
+		# O efeito econômico já ocorreu na simulação. Encerrar só confirma a apresentação.
+		h.fechado.connect(func() -> void:
+			sim.prog.concluir_historia(marco)
+			_salvar_sessao())
+
+## Se o app fechou durante a chegada, recomeça do save anterior à encenação,
+## nunca das coordenadas temporárias do ator. Intro pulada não cria o marcador.
+func _tentar_chegada_pendente() -> bool:
+	if _modo_captura() or not _sessao_pronta or pausado or tela_aberta or pesca != null or cena != null or acao_bloqueio > 0.0:
+		return false
+	if not sim.prog.chegada_pendente() or sim.loc != "fazenda":
+		return false
+	return tocar_cena("chegada_teo") == ""
 
 var _t_social: float = 0.0
 
@@ -417,6 +435,8 @@ func _checar_cena_social(dt: float) -> void:
 		return
 	_t_social = 0.0
 	if cena != null or pausado or pesca != null or acao_bloqueio > 0.0 or _modo_captura():
+		return
+	if _tentar_chegada_pendente():
 		return
 	var id: String = sim.cena_social_pronta()
 	if id != "":
@@ -565,8 +585,6 @@ func _eventos_do_log() -> void:
 			var m: Dictionary = Progresso.missao(e.substr(7))
 			hud.aviso("Objetivo cumprido: %s" % String(m.titulo), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
-		elif e.begins_with("evento:"):
-			_fila_historias.append(e.substr(7))
 		elif e.begins_with("aviso:"):
 			hud.aviso(e.substr(6), tela + Vector2(-60, -52))
 		elif e == "pinto_nasceu":
@@ -579,8 +597,11 @@ func _eventos_do_log() -> void:
 			hud.aviso("Zebus sem ração: bem-estar diminuiu", Vector2(150, 180))
 		elif e == "correio_novo":
 			hud.aviso("Nova correspondência no Diário", Vector2(150, 196))
-	if not _fila_historias.is_empty() and not tela_aberta and pesca == null:
-		_mostrar_historia(String(_fila_historias.pop_front()))
+	if not _modo_captura() and not pausado and not tela_aberta and pesca == null and cena == null and acao_bloqueio <= 0.0:
+		if not _tentar_chegada_pendente():
+			var pendente: String = sim.prog.proxima_historia()
+			if pendente != "":
+				_mostrar_historia(pendente)
 	if sim.log.size() > 400:
 		sim.log = sim.log.slice(-100)
 		_log_visto = sim.log.size()

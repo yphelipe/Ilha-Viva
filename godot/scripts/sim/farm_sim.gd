@@ -189,8 +189,8 @@ func _historia_da_missao(id: String) -> void:
 	var chave: String = "hist_" + id
 	if carreira.is_empty() or not Perfis.historia_guiada(carreira) or not Progresso.HISTORIAS.has(chave) or chave in prog.historia_vista:
 		return
-	prog.historia_vista.append(chave)
-	log.append("evento:" + chave)
+	if prog.enfileirar_historia(chave):
+		log.append("evento:" + chave)
 
 static func _centro(c: Vector2i) -> Vector2:
 	return Vector2(c.x * Defs.TILE + Defs.TILE * 0.5, c.y * Defs.TILE + Defs.TILE - 2)
@@ -1373,6 +1373,8 @@ func cena_marcar(id: String) -> void:
 		var r: Dictionary = CENAS_SOCIAIS.get(id, {})
 		if not r.is_empty() and vizinhos.amizades.has(String(r.morador)):
 			vizinhos._ganha(String(r.morador), int(r.pontos))
+	if id == "chegada_teo" and cena_vista(id):
+		prog.stats.erase(Progresso.CHEGADA_PENDENTE)
 
 ## H1: cenas sociais disparadas pelo mundo (nao pela historia). morador = quem fala; dist = alcance em celulas; exige a intro/chegada ja vista.
 const CENAS_SOCIAIS := {"lucia_praca": {"morador": "lucia", "pontos": 15, "dist": 7.0}}
@@ -1877,9 +1879,9 @@ func conversar_com(id: String) -> Dictionary:
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
-		prog.historia_vista.append("teo_pesca")
-		prog.somar("vara_entregue", 1)
-		log.append("evento:teo_pesca")
+		if prog.enfileirar_historia("teo_pesca"):
+			prog.somar("vara_entregue", 1)
+			log.append("evento:teo_pesca")
 	_eventos_amizade()
 	return r
 
@@ -1904,9 +1906,9 @@ func _eventos_amizade() -> void:
 			if String(q[1]) == String(e.tier):
 				minimo = int(q[0])
 		if int(vizinhos.amizades[e.morador].pontos) >= minimo:
-			prog.historia_vista.append(id)
-			prog._recompensa(self, e.rec)
-			log.append("evento:" + id)
+			if prog.enfileirar_historia(id):
+				prog._recompensa(self, e.rec)
+				log.append("evento:" + id)
 
 ## Compra no catalogo: paga agora, entrega na manha seguinte. Nunca muda o estado quando falha.
 ## Catalogo atual: itens fixos + o proximo degrau de cada melhoria (some enquanto a compra anterior nao chegou ou no degrau maximo).
@@ -2484,6 +2486,9 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if d.get("progresso", {}).get("stats", {}).has(Progresso.CHEGADA_PENDENTE):
+		if not Perfis.valido(d.get("carreira", null)) or not Perfis.introducao(d.carreira) or "chegada_teo" in d.get("cenas_vistas", []):
+			return "chegada pendente em carreira incompativel"
 	var correio_ok: String = Correio.validar_estado(d.get("progresso", {}).get("stats", {}), int(d.dia), not d.get("carreira", {}).is_empty())
 	if correio_ok != "":
 		return correio_ok
