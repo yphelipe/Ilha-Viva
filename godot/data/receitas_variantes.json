@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "receitas": [
+    {
+      "id": "caldo_bagre",
+      "saida": "caldo_peixe",
+      "rotulo": "Caldo de peixe (bagre)",
+      "cat": "cozinhar",
+      "ing": {
+        "bagre": 2,
+        "nabo": 1
+      },
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "correio_lida_teo_pescaria",
+          "min": 1
+        }
+      ],
+      "dica": "Leia a carta O ritmo da água"
+    },
+    {
+      "id": "salada_pomar",
+      "saida": "salada",
+      "rotulo": "Salada com laranja",
+      "cat": "cozinhar",
+      "ing": {
+        "flor": 3,
+        "laranja": 1
+      },
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "culinaria",
+          "min": 2
+        }
+      ],
+      "dica": "Culinária nível 2"
+    },
+    {
+      "id": "racao_milho",
+      "saida": "racao",
+      "rotulo": "Ração de milho",
+      "cat": "fabricar",
+      "ing": {
+        "milho": 1
+      },
+      "qtd": 16,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "agricultura",
+          "min": 3
+        }
+      ],
+      "dica": "Agricultura nível 3"
+    },
+    {
+      "id": "adubo_vegetal",
+      "saida": "adubo",
+      "rotulo": "Adubo vegetal",
+      "cat": "fabricar",
+      "ing": {
+        "flor": 2,
+        "nabo": 1
+      },
+      "qtd": 2,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "agricultura",
+          "min": 2
+        }
+      ],
+      "dica": "Agricultura nível 2"
+    }
+  ]
+}
