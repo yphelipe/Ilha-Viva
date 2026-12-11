@@ -5,6 +5,7 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const WorldView = preload("res://scripts/world/world_view.gd")
 const InteriorContinuo = preload("res://scripts/world/interior_continuo.gd")
+const Luzes = preload("res://scripts/world/luzes_locais.gd")
 var checks: int = 0
 var falhas: int = 0
 var texturas: Dictionary = {}
@@ -164,6 +165,7 @@ func rodar() -> void:
 	check(w.mundo.get_child_count() == total and w.objetos_nodes.casa_teo.modulate.a > 0.99,"saida: sem fantasmas e fachada opaca")
 	w.queue_free()
 	await process_frame
+	await _prova_luz_local()
 	await _sala_separada()
 
 ## Prova de pixels da própria montagem, sem gradação global ou câmera de jogo.
@@ -224,6 +226,42 @@ func _prova_pixel(portal: Dictionary, sala: Dictionary) -> void:
 	vp.queue_free()
 	await process_frame
 
+## Prova de rasterização: luz localizada muda pixels da cena, sem iluminar o canto distante.
+func _prova_luz_local() -> void:
+	var vp := SubViewport.new()
+	vp.size = Vector2i(128,128)
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(vp)
+	var fundo := ColorRect.new()
+	fundo.size = Vector2(128,128)
+	fundo.color = Color(0.5,0.5,0.5)
+	vp.add_child(fundo)
+	var ambiente := CanvasModulate.new()
+	ambiente.color = Color(0.4,0.4,0.4)
+	vp.add_child(ambiente)
+	var l := PointLight2D.new()
+	l.position = Vector2(64,64)
+	l.texture = Luzes.textura()
+	l.texture_scale = 0.5
+	l.energy = 0.2
+	l.enabled = false
+	vp.add_child(l)
+	for i in range(3):
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var antes: Image = vp.get_texture().get_image()
+	l.enabled = true
+	for i in range(3):
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var depois: Image = vp.get_texture().get_image()
+	check(antes != null and depois != null and not antes.is_empty() and not depois.is_empty(), "luz local: imagens renderizadas")
+	if antes != null and depois != null and not antes.is_empty() and not depois.is_empty():
+		check(depois.get_pixel(64,64).r > antes.get_pixel(64,64).r + 0.02, "luz local: centro clareia")
+		check(absf(depois.get_pixel(2,2).r - antes.get_pixel(2,2).r) < 0.015, "luz local: canto distante preservado")
+	vp.queue_free()
+	await process_frame
+
 ## MM16-A: mapa PUBLICADO (Teo separado, rev 2): so a sala aparece, fade curto de entrada/saida, sem chuva dentro, sem nos vazados.
 func _sala_separada() -> void:
 	var s = FarmSim.new()
@@ -250,9 +288,12 @@ func _sala_separada() -> void:
 	s.minute = 720.0
 	w.atualizar(0.0)
 	var luz_dia: Color = w.luz.color
+	check(w._luzes_locais.size() == 2 and not w._luzes_locais.teo_fogao.no.enabled, "fontes físicas únicas e desligadas de dia")
 	s.minute = 1380.0
 	w.atualizar(0.0)
 	var luz_noite: Color = w.luz.color
+	check(w._luzes_locais.teo_fogao.no.enabled and not w._luzes_locais.casa_fogao.no.enabled, "somente fogão da sala visitada acende")
+	check(w._luzes_locais.teo_fogao.no.position == Vector2(72,64), "luz ancorada na pegada do fogão")
 	check(not luz_dia.is_equal_approx(luz_noite), "renderer: sala separada reage à hora")
 	s.clima = "sol"
 	w.atualizar(0.0)
@@ -262,6 +303,7 @@ func _sala_separada() -> void:
 	check(w._veu.modulate.a < 0.01, "entrada: fade termina em <= 0.3 s")
 	w.mostrar_local("fazenda")
 	check(w._veu.modulate.a > 0.9 and w.terreno.visible and w.objetos_nodes.casa_teo.visible, "saida: preto e exterior de volta")
+	check(not w._luzes_locais.teo_fogao.no.enabled, "transição desliga a fonte da sala")
 	await create_timer(0.3).timeout
 	check(w._veu.modulate.a < 0.01 and w.mundo.get_child_count() == nm and w.get_child_count() <= nf + 1, "saida: sem nos vazados")
 	for i in range(4):
