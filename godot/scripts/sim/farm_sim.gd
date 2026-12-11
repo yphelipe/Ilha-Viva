@@ -2,6 +2,7 @@ extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
+const Correio = preload("res://scripts/sim/correio.gd")
 const PedidosCatalogo = preload("res://scripts/sim/pedidos_catalogo.gd")
 const EstoquesLojas = preload("res://scripts/sim/estoques_lojas.gd")
 const Pegada = preload("res://scripts/sim/pegada.gd")
@@ -162,6 +163,15 @@ func _reconstruir_bando() -> void:
 	bando = Bando.new(lay)
 	bando.sync(galinhas, _ocupadas_humanos_exterior() + _ocupadas_zebus())
 	_sincroniza_gado()
+
+func correspondencias() -> Array:
+	return Correio.listar(prog.stats)
+
+func cartas_novas() -> int:
+	return Correio.nao_lidas(prog.stats)
+
+func ler_carta(id: String) -> Dictionary:
+	return Correio.ler(self,id)
 
 ## Toda mudanca relevante passa por aqui: entra no log (feedback), conta nas estatisticas e avalia missoes (que tambem entram no log como "missao:<id>").
 func _ev(e: String) -> void:
@@ -2212,6 +2222,8 @@ func dormir(tarde: bool) -> void:
 		pos = _centro(Vector2i(int(lay.interior.cama_pe[0]), int(lay.interior.cama_pe[1])))
 		facing = "baixo"
 	_ev("dormiu_tarde" if tarde else "dormiu")
+	if Correio.amanhecer(self) > 0:
+		log.append("correio_novo")
 
 # ---------------------------------------------------------------- salvamento
 func para_dict() -> Dictionary:
@@ -2398,6 +2410,9 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	var correio_ok: String = Correio.validar_estado(d.get("progresso", {}).get("stats", {}), int(d.dia), not d.get("carreira", {}).is_empty())
+	if correio_ok != "":
+		return correio_ok
 	if d.has("progresso"):
 		var capmax: int = int(Defs.MELHORIAS.regador.niveis[int(d.progresso.get("melhorias", {}).get("regador", 0))].cap)
 		if int(d.agua) > capmax:
