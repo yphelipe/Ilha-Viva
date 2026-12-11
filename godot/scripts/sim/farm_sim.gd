@@ -484,7 +484,17 @@ func tick_mundo(dt: float) -> void:
 	var humanos: Array = _ocupadas_humanos_exterior()
 	var evitar_aves: Array = humanos + _ocupadas_zebus()
 	bando.sync(galinhas, evitar_aves)
-	bando.tick(dt, minute, clima, evitar_aves, estacao())
+	var corpos_aves: Array = []
+	if loc == "fazenda":
+		corpos_aves.append(Pegada.humano(pos))
+	for id in vizinhos.estado.keys():
+		if vizinhos.presente(id):
+			corpos_aves.append(Pegada.humano(Vector2(vizinhos.estado[id].pos)))
+	if rebanho != null:
+		for animal in rebanho.animais + rebanho.donos:
+			if bool(animal.get("ativo", true)):
+				corpos_aves.append(Pegada.zebu(Vector2(animal.pos)))
+	bando.tick(dt, minute, clima, [], estacao(), corpos_aves)
 	if rebanho != null:
 		_sincroniza_gado()
 		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0), humanos + _ocupadas_aves(), clima, estacao())
