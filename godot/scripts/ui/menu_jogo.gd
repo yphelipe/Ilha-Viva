@@ -22,6 +22,8 @@ var colecao_grupo: int = 0
 var colecao_pagina: int = 0
 var correio_pagina: int = 0
 var carta_selecionada: String = ""
+var pericia_profissional: String = "agricultura"
+var profissao_confirmar: String = ""
 const COLECAO_CAP: int = 8
 const PLANEJAMENTO_CAP: int = 3
 const MOCHILA_COLS: int = 12
@@ -76,6 +78,7 @@ func _ir(id: String) -> void:
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
 		"pericias": _pericias()
+		"profissoes": _profissoes()
 		"amigos": _amigos()
 		"aves": _aves()
 		"gado": _gado()
@@ -562,6 +565,63 @@ func _pericias() -> void:
 		corpo.add_child(cheia)
 		y += 26.0
 	_dica(Vector2(0, y), "Agricultura: ferramentas gastam menos energia. Pesca: janela maior e mais truta. Coleta: mais flores por colheita. Culinária: pratos rendem mais energia.")
+	if not sim.carreira.is_empty():
+		Estilo.botao(corpo, fonte, Vector2(0,165), Vector2(150,22), "Especializações", func() -> void: _abrir_profissoes("agricultura"), false).name = "abrir_profissoes"
+
+func _abrir_profissoes(p: String) -> void:
+	pericia_profissional = p
+	profissao_confirmar = ""
+	_ir("profissoes")
+
+func _profissoes() -> void:
+	Estilo.rotulo(corpo, fonte, Vector2(0,0), "Especializações profissionais", Color(1,0.86,0.45))
+	Estilo.botao(corpo, fonte, Vector2(326,0), Vector2(88,18), "Perícias", func() -> void: _ir("pericias"), false).name = "profissoes_voltar"
+	for i in range(Defs.PERICIAS.size()):
+		var p: String = Defs.PERICIAS[i]
+		var bt: Button = Estilo.botao(corpo, fonte, Vector2(i*104,24), Vector2(100,20), String(NOMES_PERICIA[p]), func() -> void: _abrir_profissoes(p), false)
+		bt.name = "profissao_pericia_" + p
+		bt.disabled = p == pericia_profissional
+	var nivel: int = sim.nivel(pericia_profissional)
+	var escolhida: String = String(sim.profissoes.get(pericia_profissional,""))
+	var resumo: String = "Nível %d | Escolha disponível no nível 5." % nivel
+	if escolhida != "":
+		resumo = "Nível %d | %s" % [nivel, "Especialista mestre" if nivel >= 10 else "Especialista"]
+	elif nivel >= 5:
+		resumo = "Nível %d | Escolha uma especialização." % nivel
+	Estilo.rotulo(corpo, fonte, Vector2(0,51), resumo)
+	var opcoes: Array = sim.opcoes_profissionais(pericia_profissional)
+	for i in range(opcoes.size()):
+		var e: Dictionary = opcoes[i]
+		var id: String = String(e.id)
+		var y: float = 70 + i*47
+		Estilo.rotulo(corpo, fonte, Vector2(0,y), String(e.nome), Color(1,0.86,0.45))
+		var l: Label = Estilo.rotulo(corpo, fonte, Vector2(0,y+15), String(e.descricao))
+		l.size = Vector2(300,30)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var txt: String = "Ativa" if escolhida == id else ("Bloqueada" if nivel < 5 or escolhida != "" else "Escolher")
+		var b: Button = Estilo.botao(corpo, fonte, Vector2(312,y+3), Vector2(102,20), txt, func() -> void: _preparar_profissao(id), false)
+		b.name = "profissao_" + id
+		b.disabled = escolhida != "" or nivel < 5
+	if profissao_confirmar != "":
+		Estilo.rotulo(corpo, fonte, Vector2(0,166), "Confirmar? Não é possível trocar nesta versão.")
+		Estilo.botao(corpo, fonte, Vector2(0,184), Vector2(96,19), "Confirmar", _confirmar_profissao, false).name = "profissao_confirmar"
+		Estilo.botao(corpo, fonte, Vector2(104,184), Vector2(90,19), "Cancelar", func() -> void: _abrir_profissoes(pericia_profissional), false).name = "profissao_cancelar"
+	else:
+		Estilo.rotulo(corpo, fonte, Vector2(0,181), "O nível 10 melhora o benefício escolhido.")
+
+func _preparar_profissao(id: String) -> void:
+	profissao_confirmar = id
+	_ir("profissoes")
+
+func _confirmar_profissao() -> void:
+	var r: Dictionary = sim.escolher_profissao(pericia_profissional,profissao_confirmar)
+	profissao_confirmar = ""
+	_ir("profissoes")
+	if r.ok:
+		salvar_pedido.emit()
+	else:
+		status.text = "Especialização indisponível."
+
 
 func _dica(p: Vector2, t: String) -> void:
 	var l: Label = Estilo.rotulo(corpo, fonte, p, t, Color(0.8, 0.74, 0.6))
