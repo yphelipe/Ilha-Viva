@@ -1627,9 +1627,10 @@ func cotacao_receita(id: String, lotes: Variant = 1) -> Dictionary:
 		insumos += valor_item(String(k), unidades)
 		energia_insumos += energia_do_item(String(k)) * unidades
 	var qtd: int = int(r.get("qtd",1)) * int(lotes)
-	var venda: int = valor_item(id,qtd)
+	var saida: String = String(r.get("saida",id))
+	var venda: int = valor_item(saida,qtd)
 	return {"insumos":insumos,"venda":venda,"delta":venda-insumos,
-		"energia":energia_do_item(id),"energia_insumos":energia_insumos,"qtd":qtd,"lotes":int(lotes)}
+		"energia":energia_do_item(saida),"energia_insumos":energia_insumos,"qtd":qtd,"lotes":int(lotes)}
 
 ## Manejo da composteira junto ao galinheiro: consulta remota, acao somente no local.
 func status_irrigacao() -> Dictionary:
@@ -1778,7 +1779,11 @@ func recolher_composto() -> Dictionary:
 ## despensa da casa participa. A remessa nunca é fonte de ingredientes.
 func plano_receita(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Dictionary:
 	var plano: Dictionary = Receitas.planejar(id,lotes,inv,despensa,usar_despensa,prog.extra_fabricacao())
-	if plano.has("lotes") and (usar_despensa or int(plano.lotes) > 1):
+	if plano.has("lotes") and not Receitas.disponivel(self,id):
+		plano.ok = false
+		plano.motivo = "receita_bloqueada"
+		return plano
+	if plano.has("lotes") and (usar_despensa or int(plano.lotes) > 1 or bool(plano.variante)):
 		if loc != "casa" or not lay.sala_fogao(alvo()) or not _pe_livre(pos):
 			plano.ok = false
 			plano.motivo = "longe_do_fogao"
@@ -1802,16 +1807,19 @@ func cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Di
 			despensa.erase(k)
 		else:
 			despensa[k] = sobra
-	inv[id] = int(inv.get(id,0)) + int(plano.qtd)
+	var saida: String = String(plano.saida)
+	inv[saida] = int(inv.get(saida,0)) + int(plano.qtd)
 	# Cada lote mantém a mesma XP e os mesmos eventos da receita unitária.
 	# Nenhuma recompensa intermediária entra no plano de consumo já fechado.
 	for _i in range(int(plano.lotes)):
 		if plano.cat == "fabricar":
-			_ev("fabricou_" + id)
+			_ev("fabricou_" + saida)
 		else:
 			ganha_xp("culinaria",5)
-			_ev("cozinhou_" + id)
-	return {"ok":true,"qtd":int(plano.qtd),"lotes":int(plano.lotes),"despensa":plano.despensa}
+			_ev("cozinhou_" + saida)
+	if bool(plano.variante):
+		prog.somar("variacao_" + id,int(plano.lotes))
+	return {"ok":true,"qtd":int(plano.qtd),"lotes":int(plano.lotes),"despensa":plano.despensa,"saida":saida}
 
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
