@@ -5,6 +5,7 @@ extends RefCounted
 const Defs = preload("res://scripts/sim/defs.gd")
 const Pegada = preload("res://scripts/sim/pegada.gd")
 const Aves = preload("res://scripts/sim/aves.gd")
+const Rotina = preload("res://scripts/sim/rotina_animais.gd")
 const T: int = Defs.TILE
 const SEP: float = 10.0
 const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
@@ -87,7 +88,7 @@ func sync(n: int, ocupadas: Array = []) -> bool:
 			if reservada or not pe_livre(p) or not separado(p, id) or Pegada.conflita(Pegada.ave(p), ocupadas):
 				continue
 			birds.append({"id": id, "home": c, "pos": p, "rota": [], "espera": 0.3 + float(id) * 0.22,
-				"ciclo": 0, "flip": false, "repouso": false, "estado": "parada"})
+				"ciclo": 0, "flip": false, "repouso": false, "estado": "parada", "fase": "pasto"})
 			achou = true
 			break
 		if not achou:
@@ -103,7 +104,7 @@ func receber_carinho(id: int) -> void:
 	a.espera = maxf(float(a.espera), 1.2)
 	a.estado = "parada"
 
-func _rota(ini: Vector2i, fim: Vector2i, id: int) -> Array:
+func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = []) -> Array:
 	if not allowed.has(ini) or not allowed.has(fim):
 		return []
 	var fila: Array[Vector2i] = [ini]
@@ -114,7 +115,7 @@ func _rota(ini: Vector2i, fim: Vector2i, id: int) -> Array:
 		cursor += 1
 		for d in DIRS:
 			var n: Vector2i = c + d
-			if not allowed.has(n) or pais.has(n) or not separado(centro(n), id):
+			if not allowed.has(n) or pais.has(n) or not pe_livre(centro(n)) or not separado(centro(n), id) or Pegada.conflita(Pegada.ave(centro(n)), ocupadas):
 				continue
 			pais[n] = c
 			fila.append(n)
@@ -129,9 +130,9 @@ func _rota(ini: Vector2i, fim: Vector2i, id: int) -> Array:
 	caminho.push_front(centro(ini))
 	return caminho
 
-func _planejar(b: Dictionary, noite: bool) -> void:
-	if noite:
-		b.rota = _rota(cell(b.pos), b.home, int(b.id))
+func _planejar(b: Dictionary, repouso: bool, ocupadas: Array) -> void:
+	if repouso:
+		b.rota = _rota(cell(b.pos), b.home, int(b.id), ocupadas)
 		return
 	for i in range(cells.size()):
 		b.ciclo += 1
@@ -139,24 +140,25 @@ func _planejar(b: Dictionary, noite: bool) -> void:
 		var c: Vector2i = cells[k]
 		if c == cell(b.pos):
 			continue
-		var caminho: Array = _rota(cell(b.pos), c, int(b.id))
+		var caminho: Array = _rota(cell(b.pos), c, int(b.id), ocupadas)
 		if not caminho.is_empty():
 			b.rota = caminho
 			return
 
-func tick(dt: float, minuto: float, clima: String, ocupadas: Array = []) -> void:
+func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao: int = -1) -> void:
 	if not is_finite(dt) or dt <= 0.0 or cells.is_empty():
 		return
 	dt = minf(dt, 0.25)
-	var hora: float = fposmod(minuto, 1440.0)
-	var noite: bool = hora < 360.0 or hora >= 1140.0
+	var fase: String = Rotina.aves(minuto, clima, estacao)
+	var repouso: bool = fase != "pasto"
 	var velocidade: float = 12.0 if clima in ["chuva", "neve"] else 18.0
 	for b in birds:
-		if bool(b.repouso) != noite:
-			b.repouso = noite
+		b.fase = fase
+		if bool(b.repouso) != repouso:
+			b.repouso = repouso
 			b.rota.clear()
 			b.espera = 0.0
-		if noite and b.pos.distance_to(centro(b.home)) < 0.01:
+		if repouso and b.pos.distance_to(centro(b.home)) < 0.01:
 			b.estado = "descansando"
 			continue
 		if float(b.espera) > 0.0:
@@ -164,7 +166,7 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = []) -> void
 			b.estado = "parada"
 			continue
 		if b.rota.is_empty():
-			_planejar(b, noite)
+			_planejar(b, repouso, ocupadas)
 			if b.rota.is_empty():
 				b.espera = 0.4 + float(b.id) * 0.06
 				b.estado = "parada"
@@ -173,7 +175,15 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = []) -> void
 		var anterior: Vector2 = b.pos
 		var fator: float = 1.10 if Aves.perfil(int(b.id)) == "Curiosa" else (0.85 if Aves.perfil(int(b.id)) == "Tranquila" else 1.0)
 		var proximo: Vector2 = anterior.move_toward(destino, velocidade * fator * dt)
-		if not pe_livre(proximo) or not separado(proximo, int(b.id)) or Pegada.conflita(Pegada.ave(proximo), ocupadas):
+		# Testa subpassos de até 1 px para não atravessar uma pegada móvel.
+		var livre: bool = true
+		var n: int = maxi(1, ceili(anterior.distance_to(proximo)))
+		for i in range(1, n + 1):
+			var p: Vector2 = anterior.lerp(proximo, float(i) / float(n))
+			if not pe_livre(p) or not separado(p, int(b.id)) or Pegada.conflita(Pegada.ave(p), ocupadas):
+				livre = false
+				break
+		if not livre:
 			b.rota.clear()
 			b.espera = 0.35 + float(b.id) * 0.07
 			b.estado = "parada"
