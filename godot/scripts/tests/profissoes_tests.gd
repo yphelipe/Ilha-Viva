@@ -4,6 +4,7 @@ const D = preload("res://scripts/sim/defs.gd")
 const P = preload("res://scripts/sim/perfis_carreira.gd")
 const Prof = preload("res://scripts/sim/profissoes.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
+const Avatares = preload("res://scripts/sim/avatares.gd")
 const Menu = preload("res://scripts/ui/menu_jogo.gd")
 const Prog = preload("res://scripts/sim/progresso.gd")
 var checks: int = 0
@@ -124,6 +125,9 @@ func rodar() -> void:
 	s.mercado.clear()
 	s.obras["celeiro"] = {"estado":"pronta","lote":"sul_a","pedido":1,"pronta":1}
 	s.gado = [Gado.novo(0,s.day,true)]
+	check(Avatares.disponivel("masculino"),"rig masculino integrado antes de salvar profissões")
+	s.avatar = "masculino"
+	s._sincroniza_gado()
 	s.pintos = [0]
 	s.alimentar_bando(1)
 	s.gold = 5000
@@ -132,6 +136,9 @@ func rodar() -> void:
 	check(d.versao == D.SAVE_VERSION_PROFISSOES and d.has("gado") and d.has("compras_lojas") and d.has("pintos_alimentados"),"v17 preserva v14-v16")
 	var l = F.new()
 	check(l.de_dict(JSON.parse_string(JSON.stringify(d))) == "" and l.para_dict() == d,"roundtrip de profissões e subsistemas")
+	check(d.get("avatar","") == "masculino" and l.avatar == "masculino","save v17 preserva o avatar v13")
+	check(l.rebanho.pontos_abrigo.size() == 2 and not l.rebanho.corredor.is_empty(),"save v17 recupera o corredor físico do celeiro")
+	check(l.preco_base_venda("nabo") == s.preco_base_venda("nabo"),"profissão mantém o efeito econômico após reabrir com avatar masculino")
 	antes = l.para_dict()
 	for caso in [{"agricultura":"inexistente"},{"pesca":"horticultor"},{}]:
 		var ruim: Dictionary = d.duplicate(true)
