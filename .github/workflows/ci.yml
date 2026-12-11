@@ -370,7 +370,7 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' correio.log; then exit 1; fi
       - name: "MM18 - especializações, progressão e save"
         run: |
-          "$GODOT" --headless --path godot -s res://scripts/tests/profissoes_tests.gd 2>&1 | tee profissoes.log
+          timeout 180s "$GODOT" --headless --path godot -s res://scripts/tests/profissoes_tests.gd 2>&1 | tee profissoes.log
           grep -qx PROFISSOES_OK profissoes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' profissoes.log; then exit 1; fi
       - name: "MM18 - cozinha, despensa e produção por lote"
