@@ -2,6 +2,10 @@ extends RefCounted
 ## Planejador de produção independente de UI, preço e salvamento.
 ## Uma transação usa somente estoque pré-existente, nunca o próprio produto.
 const Defs = preload("res://scripts/sim/defs.gd")
+const Condicoes = preload("res://scripts/sim/condicoes_mundo.gd")
+const ARQUIVO := "res://data/receitas_variantes.json"
+static var _variantes: Dictionary = {}
+static var _lido: bool = false
 const MAX_LOTES: int = 20
 const MAX_PILHA: int = 2147483647
 
@@ -12,12 +16,54 @@ static func receita(id: String) -> Dictionary:
 	for r in Defs.RECEITAS:
 		if String(r.id) == id:
 			return r.duplicate(true)
-	return {}
+	_carregar_variantes()
+	return _variantes.get(id,{}).duplicate(true)
+
+static func validar_variantes(d: Variant) -> String:
+	if not d is Dictionary or d.get("schema",0) != 1 or not d.get("receitas") is Array or d.receitas.is_empty() or d.receitas.size() > 8:
+		return "variantes: catálogo inválido"
+	var todos: Array = Defs.RECEITAS.duplicate(true)
+	todos.append_array(d.receitas)
+	var erro: String = validar_catalogo(todos)
+	if erro != "":
+		return erro
+	for r in d.receitas:
+		if not r.has("saida") or not r.get("condicoes") is Array or r.condicoes.is_empty() or r.condicoes.size() > 4 or not r.get("dica") is String or String(r.dica).is_empty() or String(r.dica).length() > 64:
+			return "variante: desbloqueio inválido"
+		if not r.get("rotulo") is String or String(r.rotulo).length() > 45:
+			return "variante: rótulo inválido"
+		for cond in r.condicoes:
+			# Só progresso monotônico; a técnica aprendida não desaparece.
+			if Condicoes.validar(cond) != "" or not cond.tipo in ["pericia","estatistica"]:
+				return "variante: condição inválida"
+	return ""
+
+static func _carregar_variantes() -> void:
+	if _lido:
+		return
+	_lido = true
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO))
+	var erro: String = validar_variantes(d)
+	if erro != "":
+		push_error(erro)
+		return
+	for r in d.receitas:
+		_variantes[String(r.id)] = r
+
+static func variantes() -> Array:
+	_carregar_variantes()
+	return _variantes.values().duplicate(true)
+
+static func disponivel(s: Object, id: String) -> bool:
+	var r: Dictionary = receita(id)
+	if r.is_empty():
+		return false
+	return not r.has("condicoes") or (not s.carreira.is_empty() and Condicoes.atende(s,r.condicoes))
 
 static func validar_catalogo(catalogo: Array) -> String:
 	var ids: Dictionary = {}
 	for r in catalogo:
-		if not r is Dictionary or not r.get("id") is String or not Defs.ITENS.has(r.id) or ids.has(r.id):
+		if not r is Dictionary or not r.get("id") is String or not String(r.id).is_valid_identifier() or ids.has(r.id) or not r.get("saida",r.id) is String or not Defs.ITENS.has(r.get("saida",r.id)):
 			return "receita inválida ou duplicada"
 		ids[r.id] = true
 		if not r.get("ing") is Dictionary or r.ing.is_empty() or r.ing.size() > 8:
@@ -25,7 +71,7 @@ static func validar_catalogo(catalogo: Array) -> String:
 		if not r.get("cat","cozinhar") in ["cozinhar","fabricar"] or not inteiro(r.get("qtd",1),1,100):
 			return "rendimento inválido"
 		for k in r.ing:
-			if not Defs.ITENS.has(k) or k == r.id or not inteiro(r.ing[k],1,100):
+			if not Defs.ITENS.has(k) or k == r.get("saida",r.id) or not inteiro(r.ing[k],1,100):
 				return "ingrediente inválido ou autorreferente"
 	return ""
 
@@ -42,7 +88,8 @@ static func planejar(id: String, lotes: Variant, mochila: Dictionary, despensa: 
 		return _falha("receita_desconhecida")
 	var q: int = int(lotes)
 	var por: int = int(r.get("qtd",1)) + (maxi(0,bonus) if r.get("cat","cozinhar") == "fabricar" else 0)
-	var maximo: int = mini(MAX_LOTES, maxi(0, MAX_PILHA - int(mochila.get(id,0))) / por)
+	var saida: String = String(r.get("saida",id))
+	var maximo: int = mini(MAX_LOTES, maxi(0, MAX_PILHA - int(mochila.get(saida,0))) / por)
 	var m: Dictionary = {}
 	var d: Dictionary = {}
 	var faltam: Dictionary = {}
@@ -65,4 +112,4 @@ static func planejar(id: String, lotes: Variant, mochila: Dictionary, despensa: 
 	elif maximo < q:
 		motivo = "limite_quantidade"
 	return {"ok":motivo=="","motivo":motivo,"mochila":m,"despensa":d,"faltam":faltam,
-		"maximo":maximo,"qtd":q*por,"lotes":q,"cat":String(r.get("cat","cozinhar"))}
+		"maximo":maximo,"qtd":q*por,"lotes":q,"saida":saida,"cat":String(r.get("cat","cozinhar")),"variante":r.has("condicoes")}
