@@ -20,6 +20,8 @@ var planejamento_pagina: int = 0
 var aves_pagina: int = 0
 var colecao_grupo: int = 0
 var colecao_pagina: int = 0
+var correio_pagina: int = 0
+var carta_selecionada: String = ""
 const COLECAO_CAP: int = 8
 const PLANEJAMENTO_CAP: int = 3
 const MOCHILA_COLS: int = 12
@@ -69,6 +71,7 @@ func _ir(id: String) -> void:
 		"mochila": _mochila()
 		"diario": _diario()
 		"colecoes": _colecoes()
+		"correio": _correio()
 		"planejar": _planejar()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
@@ -197,6 +200,8 @@ func _diario() -> void:
 	var ativas: Array = sim.prog.ativas(sim)
 	var feitas: int = sim.prog.missoes_ok.size()
 	Estilo.rotulo(corpo, fonte, Vector2(0, y), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
+	if not sim.carreira.is_empty():
+		Estilo.botao(corpo, fonte, Vector2(198, 0), Vector2(104, 16), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false).name = "abrir_correio"
 	Estilo.botao(corpo, fonte, Vector2(306, 0), Vector2(108, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
 	y += 18.0
 	if ativas.is_empty():
@@ -225,6 +230,68 @@ func _diario() -> void:
 	var quando: String = "hoje" if int(pf.dias) == 0 else ("em %d dia%s" % [int(pf.dias), "" if int(pf.dias) == 1 else "s"])
 	Estilo.rotulo(corpo, fonte, Vector2(0, ALT - 56 - 36), "%s %s: +%d%% em %s" % [pf.feira.nome, quando, int(pf.feira.bonus), pf.feira.premia], Color(1, 0.86, 0.45))
 	_dica(Vector2(0, ALT - 56 - 24), "Equipamento: " + ", ".join(mel))
+
+func _abrir_correio() -> void:
+	carta_selecionada = ""
+	_ir("correio")
+
+func _correio() -> void:
+	var cartas: Array = sim.correspondencias()
+	Estilo.rotulo(corpo, fonte, Vector2(0,0), "Correspondência | %d nova(s)" % sim.cartas_novas(), Color(1,0.86,0.45))
+	Estilo.botao(corpo, fonte, Vector2(326,0), Vector2(88,18), "Diário", func() -> void: _ir("diario"), false).name = "correio_voltar"
+	if carta_selecionada != "":
+		for carta in cartas:
+			if String(carta.id) != carta_selecionada:
+				continue
+			Estilo.rotulo(corpo, fonte, Vector2(0,25), String(carta.titulo), Color(1,0.86,0.45))
+			Estilo.rotulo(corpo, fonte, Vector2(0,39), "%s | Dia %d" % [carta.remetente, int(carta.dia)])
+			var texto: Label = Estilo.rotulo(corpo, fonte, Vector2(0,60), String(carta.texto))
+			texto.name = "carta_texto"
+			texto.size = Vector2(410,100)
+			texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			var itens: Array[String] = []
+			for k in carta.get("anexo", {}):
+				itens.append("%s x%d" % [Defs.ITENS[k].nome,int(carta.anexo[k])])
+			if not itens.is_empty():
+				Estilo.rotulo(corpo, fonte, Vector2(0,165), "Anexo recebido: " + ", ".join(itens), Color(0.65,0.95,0.65))
+			Estilo.botao(corpo, fonte, Vector2(0,185), Vector2(105,18), "Todas as cartas", func() -> void: _abrir_correio(), false).name = "correio_lista"
+			return
+		carta_selecionada = ""
+	if cartas.is_empty():
+		Estilo.rotulo(corpo, fonte, Vector2(0,32), "Ainda não há correspondência. Confira após o amanhecer.")
+		return
+	var paginas: int = maxi(1, ceili(float(cartas.size())/5.0))
+	correio_pagina = clampi(correio_pagina,0,paginas-1)
+	for i in range(5):
+		var idx: int = correio_pagina*5+i
+		if idx >= cartas.size():
+			break
+		var carta: Dictionary = cartas[idx]
+		var id: String = String(carta.id)
+		var y: float = 27.0 + i*29.0
+		Estilo.rotulo(corpo, fonte, Vector2(0,y), "%s | %s" % [carta.remetente,carta.titulo], Color(1,0.86,0.45) if not carta.lida else Color.WHITE)
+		Estilo.rotulo(corpo, fonte, Vector2(0,y+12), "%s | Dia %d" % ["Lida" if carta.lida else "Nova",int(carta.dia)])
+		Estilo.botao(corpo, fonte, Vector2(330,y+2), Vector2(84,20), "Reler" if carta.lida else "Ler", func() -> void: _ler_carta(id), false).name = "carta_" + id
+	if paginas > 1:
+		var ant: Button = Estilo.botao(corpo, fonte, Vector2(0,185), Vector2(76,18), "Anterior", func() -> void: _pagina_correio(-1), false)
+		ant.disabled = correio_pagina == 0
+		var prox: Button = Estilo.botao(corpo, fonte, Vector2(330,185), Vector2(84,18), "Próxima", func() -> void: _pagina_correio(1), false)
+		prox.disabled = correio_pagina+1 >= paginas
+		Estilo.rotulo(corpo, fonte, Vector2(180,188), "%d/%d" % [correio_pagina+1,paginas])
+
+func _pagina_correio(delta: int) -> void:
+	correio_pagina += delta
+	_ir("correio")
+
+func _ler_carta(id: String) -> void:
+	var r: Dictionary = sim.ler_carta(id)
+	if not r.ok:
+		status.text = "Correspondência indisponível."
+		return
+	carta_selecionada = id
+	_ir("correio")
+	if bool(r.nova):
+		salvar_pedido.emit()
 
 ## Caderno opcional de descobertas, com grupos e paginas; sem acoes economicas.
 func _colecoes() -> void:
