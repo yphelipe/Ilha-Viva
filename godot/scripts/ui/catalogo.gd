@@ -56,6 +56,8 @@ func _monta(msg: String) -> void:
 		if e.has("estoque_restante"):
 			var restantes: int = int(e.estoque_restante)
 			b.text = "%s (%d lotes)" % [String(e.rotulo), restantes] if restantes > 0 else "%s (esgotado)" % String(e.rotulo)
+		if e.has("bloqueio_rotulo"):
+			b.text = "Zebu: " + String(e.bloqueio_rotulo) if id == "zebu" else String(e.bloqueio_rotulo)
 		var preco: Label = Estilo.rotulo(b, fonte, Vector2(LARG - 60 - 46, 7), "%d" % int(e.preco), Color(1, 0.86, 0.45))
 		preco.name = "preco"
 		preco.visible = int(e.preco) > 0 or not e.has("servico")      # retirada/prazo nao mostram "0"
