@@ -106,9 +106,12 @@ func _input(e: InputEvent) -> void:
 			selecionar.emit(slot)
 		elif rect_a.has_point(p):
 			_pressoes[idx] = true
-			_idx_a = idx
-			segurando_a = true
-			agir.emit()
+			# Um único dedo possui A até soltar/cancelar. O segundo é consumido,
+			# mas não rouba a pressão da pesca nem emite uma segunda ação.
+			if _idx_a == -99:
+				_idx_a = idx
+				segurando_a = true
+				agir.emit()
 		elif rect_b.has_point(p):
 			_pressoes[idx] = true
 			trocar.emit()

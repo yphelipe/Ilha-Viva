@@ -3,6 +3,7 @@ extends SceneTree
 const Main = preload("res://scripts/main.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
+const Touch = preload("res://scripts/ui/touch.gd")
 var falhas: int = 0
 var checks: int = 0
 var m: Node
@@ -150,7 +151,51 @@ func aproximar_ave() -> bool:
 				return true
 	return false
 
+## Testa a propriedade exclusiva de A fora do mundo (sem gastar recursos nem
+## depender de ação bloqueada, animação ou estado da pesca para mascarar duplicação).
+func _toque_a(t: Node, i: int, pressionado: bool, cancelado: bool = false) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = i
+	e.position = t.rect_a.get_center()
+	e.pressed = pressionado
+	e.canceled = cancelado
+	t._input(e)
+
+func _propriedade_a() -> void:
+	var t = Touch.new()
+	root.add_child(t)
+	t.iniciar(ThemeDB.fallback_font)
+	await process_frame
+	t._layout()
+	var acoes: Array = [0]
+	t.agir.connect(func() -> void: acoes[0] += 1)
+	_toque_a(t, 11, true)
+	_toque_a(t, 12, true)
+	check(acoes[0] == 1 and t.segurando_a and t._idx_a == 11, "segundo dedo em A não duplica nem rouba dono")
+	_toque_a(t, 12, false)
+	check(t.segurando_a and t._idx_a == 11, "soltar dedo secundário não interrompe pesca")
+	_toque_a(t, 12, true)
+	_toque_a(t, 11, false)
+	check(not t.segurando_a and t._idx_a == -99, "soltar dono encerra pressão sem promoção de outro dedo")
+	_toque_a(t, 12, true)
+	check(acoes[0] == 1 and not t.segurando_a, "dedo secundário precisa soltar para iniciar nova ação")
+	_toque_a(t, 12, false)
+	_toque_a(t, 12, true)
+	check(acoes[0] == 2 and t.segurando_a, "nova pressão após soltar funciona")
+	_toque_a(t, 12, false, true)
+	check(not t.segurando_a and t._idx_a == -99, "cancelar dono limpa A")
+	_toque_a(t, 13, true)
+	t.definir_ativo(false)
+	check(not t.segurando_a and t._idx_a == -99 and t._pressoes.is_empty(), "abrir menu cancela todos os dedos")
+	t.definir_ativo(true)
+	_toque_a(t, 13, false)
+	check(acoes[0] == 3 and not t.segurando_a, "release antigo não gera ação depois de menu")
+	t.queue_free()
+	await process_frame
+
+
 func rodar() -> void:
+	await _propriedade_a()
 	for p in [PATH, PATH + ".tmp"]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(p)
