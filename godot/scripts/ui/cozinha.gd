@@ -35,7 +35,7 @@ func abrir(s: Object, f: Font) -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Fogão e bancada")
-	Estilo.rotulo(painel, fonte, Vector2(205, 25), "Energia e cotação de hoje", Color(1, 0.86, 0.45))
+	Estilo.rotulo(painel, fonte, Vector2(205, 25), "Energia e venda simulada", Color(1, 0.86, 0.45))
 	Estilo.botao(painel, fonte, Vector2(14, 22), Vector2(64, 16), "Cozinhar", func() -> void: _ir("cozinhar"), false).name = "cat_cozinhar"
 	Estilo.botao(painel, fonte, Vector2(82, 22), Vector2(64, 16), "Fabricar", func() -> void: _ir("fabricar"), false).name = "cat_fabricar"
 	botao_lotes = Estilo.botao(painel, fonte, Vector2(14,42), Vector2(100,18), "Lotes: 1", _alternar_lotes, false)
@@ -84,9 +84,9 @@ func _ir(cat: String) -> void:
 		ing_label.size.x = 187
 		ing_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		if cat == "cozinhar":
-			var q: Dictionary = sim.cotacao_receita(id)
+			var q: Dictionary = sim.cotacao_receita(id,lotes)
 			Estilo.rotulo(lista, fonte, Vector2(205, y), "Energia +%d" % int(q.energia), Color(0.75, 0.95, 0.65))
-			Estilo.rotulo(lista, fonte, Vector2(205, y + 9), "Prato %d | insumos %d" % [int(q.venda) * lotes, int(q.insumos) * lotes], Color(0.98, 0.93, 0.78))
+			Estilo.rotulo(lista, fonte, Vector2(205, y + 9), "Prato %d | insumos %d" % [int(q.venda), int(q.insumos)], Color(0.98, 0.93, 0.78))
 		var acao: String = "Cozinhar" if cat == "cozinhar" else "Fabricar"
 		if lotes > 1:
 			acao = "Fazer x%d" % lotes
