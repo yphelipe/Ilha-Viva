@@ -3,6 +3,7 @@ extends RefCounted
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
 const PedidosCatalogo = preload("res://scripts/sim/pedidos_catalogo.gd")
+const EstoquesLojas = preload("res://scripts/sim/estoques_lojas.gd")
 const Pegada = preload("res://scripts/sim/pegada.gd")
 const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
@@ -67,6 +68,7 @@ var roupa: int = 0                         # indice da paleta de roupa da protag
 var fazenda: String = "Minha Fazenda"
 var carreira: Dictionary = {}              # vazio = comportamento legado; definido somente ao criar/carregar
 var inicio: String = "classico"             # MM16-E: abertura da carreira (Defs.INICIOS); saves antigos nao tem o campo e valem "classico"
+var compras_lojas: Dictionary = {}          # lotes de materiais comprados hoje, fornecedor compartilhado
 var mercado: Dictionary = {}               # MM17 (so carreiras novas, save v11): item -> unidades vendidas recentes (saturacao); decai pela metade a cada noite
 var obras: Dictionary = {}                 # MM17-H1 (save v12): id do projeto -> {estado, lote, pedido, pronta}; ver obras_prop.gd
 var recursos_colhidos: Dictionary = {}     # MM17-H1 (save v12): id do recurso de coleta (pedra, galhada) -> dia da coleta
@@ -1780,8 +1782,16 @@ func _eventos_amizade() -> void:
 
 ## Compra no catalogo: paga agora, entrega na manha seguinte. Nunca muda o estado quando falha.
 ## Catalogo atual: itens fixos + o proximo degrau de cada melhoria (some enquanto a compra anterior nao chegou ou no degrau maximo).
+func estoque_restante(id: String) -> int:
+	return EstoquesLojas.restante(compras_lojas, id, not carreira.is_empty())
+
 func catalogo() -> Array:
-	var out: Array = Defs.CATALOGO.duplicate()
+	var out: Array = Defs.CATALOGO.duplicate(true)
+	for e in out:
+		var restante: int = estoque_restante(String(e.id))
+		if restante >= 0:
+			e["estoque_restante"] = restante
+			e["desabilitado"] = restante == 0
 	for id in Defs.MELHORIAS.keys():
 		var deg: Dictionary = prog.proximo_degrau(id)
 		if deg.is_empty() or int(entregas.get("mel_" + id, 0)) > 0 or prog.servicos.has(id):
@@ -1966,7 +1976,12 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 			return {"ok": false, "motivo": "baias_cheias"}
 	if id == "ampliacao" and vagas_galinheiro + 2 * (1 + int(entregas.get("ampliacao", 0))) > Defs.VAGAS_GALINHEIRO_MAX:
 		return {"ok": false, "motivo": "ampliacao_maxima"}
+	var estoque: int = estoque_restante(id)
+	if estoque == 0:
+		return {"ok": false, "motivo": "estoque_esgotado"}
 	gold -= int(item.preco)
+	if estoque > 0:
+		compras_lojas[id] = int(compras_lojas.get(id, 0)) + 1
 	prog.somar("gasto_" + ("melhoria" if item.has("melhoria") or id == "ampliacao" else ("animal" if id in ["galinha", "zebu"] else "insumo")), int(item.preco))
 	if no_balcao:
 		inv[id] = int(inv.get(id, 0)) + int(item.qtd)
@@ -2062,6 +2077,7 @@ func dormir(tarde: bool) -> void:
 	chocando = ainda
 	var est_antes: int = estacao()
 	day += 1
+	compras_lojas.clear()
 	minute = float(Defs.DAY_START_MIN)
 	energy = energia_max() * prog.sono_tarde() / 100 if tarde else energia_max()
 	water = capacidade_agua()
@@ -2169,6 +2185,11 @@ func para_dict() -> Dictionary:
 		d.avatar = avatar
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if not compras_lojas.is_empty():
+		d.versao = Defs.SAVE_VERSION_ESTOQUE
+		d.compras_lojas = compras_lojas.duplicate()
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2178,10 +2199,10 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
-		if int(d.versao) != Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
+		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
 			return "avatar indisponivel ou invalido"
 	if d.has("inicio") and not Defs.INICIOS.has(String(d.inicio)):
 		return "inicio desconhecido"
@@ -2197,6 +2218,12 @@ static func validar(d: Variant) -> String:
 			var q: Variant = d.mercado[k]
 			if not Defs.ITENS.has(k) or not (q is int or q is float) or not is_finite(float(q)) or float(q) < 0.0 or float(q) > 100000.0 or float(q) != floorf(float(q)):
 				return "mercado invalido"
+	if d.has("compras_lojas") or int(d.versao) == Defs.SAVE_VERSION_ESTOQUE:
+		if int(d.versao) != Defs.SAVE_VERSION_ESTOQUE or not Perfis.valido(d.get("carreira", null)):
+			return "estoque em save incompatível"
+		var erro_estoque: String = EstoquesLojas.validar_save(d.get("compras_lojas", null))
+		if erro_estoque != "":
+			return erro_estoque
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
 	if int(d.energia) < 0 or int(d.energia) > int(Defs.MELHORIAS.vigor.niveis[clampi(_nivel_no_save(d, "vigor"), 0, Defs.MELHORIAS.vigor.niveis.size() - 1)].max) or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX or int(d.ouro) < 0:
@@ -2380,6 +2407,7 @@ func de_dict(d: Variant) -> String:
 		return String(ajuste.erro)
 	inicio = String(d.get("inicio", "classico"))
 	carreira = d.get("carreira", {}).duplicate(true)
+	compras_lojas = EstoquesLojas.normalizar(d.get("compras_lojas", {}))
 	mercado = {}
 	for k in d.get("mercado", {}):
 		mercado[String(k)] = int(d.mercado[k])
