@@ -1613,19 +1613,23 @@ func comer(item: String) -> Dictionary:
 
 ## Consulta pura para decidir entre consumir, vender os ingredientes ou preparar um prato.
 ## Usa a cotacao de hoje, inclusive feira; nao pressupoe ingredientes disponiveis.
-func cotacao_receita(id: String) -> Dictionary:
-	for r in Defs.RECEITAS:
-		if String(r.id) != id or String(r.get("cat", "cozinhar")) != "cozinhar":
-			continue
-		var insumos: int = 0
-		var energia_insumos: int = 0
-		for k in r.ing.keys():
-			insumos += preco_venda(String(k)) * int(r.ing[k])
-			energia_insumos += energia_do_item(String(k)) * int(r.ing[k])
-		var qtd: int = int(r.get("qtd", 1))
-		var venda: int = preco_venda(id) * qtd
-		return {"insumos": insumos, "venda": venda, "delta": venda - insumos, "energia": energia_do_item(id), "energia_insumos": energia_insumos}
-	return {}
+func cotacao_receita(id: String, lotes: Variant = 1) -> Dictionary:
+	if not Receitas.inteiro(lotes,1,Receitas.MAX_LOTES):
+		return {}
+	var r: Dictionary = Receitas.receita(id)
+	if r.is_empty() or String(r.get("cat","cozinhar")) != "cozinhar":
+		return {}
+	var insumos: int = 0
+	var energia_insumos: int = 0
+	for k in r.ing:
+		var unidades: int = int(r.ing[k]) * int(lotes)
+		# Cotação independente de uma remessa hipotética, com saturação e feira.
+		insumos += valor_item(String(k), unidades)
+		energia_insumos += energia_do_item(String(k)) * unidades
+	var qtd: int = int(r.get("qtd",1)) * int(lotes)
+	var venda: int = valor_item(id,qtd)
+	return {"insumos":insumos,"venda":venda,"delta":venda-insumos,
+		"energia":energia_do_item(id),"energia_insumos":energia_insumos,"qtd":qtd,"lotes":int(lotes)}
 
 ## Manejo da composteira junto ao galinheiro: consulta remota, acao somente no local.
 func status_irrigacao() -> Dictionary:
