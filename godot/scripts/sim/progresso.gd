@@ -136,7 +136,33 @@ var melhorias: Dictionary = _padrao()
 ## H1: servicos fisicos de ferramenta no Bento: tool -> {nivel (alvo), pronto (dia absoluto), avisado}. Enquanto ha servico a ferramenta de uso e a EMPRESTADA (nivel base): nunca indisponivel (sem softlock).
 var servicos: Dictionary = {}
 const FERRAMENTAS_SERVICO: Array = ["enxada", "regador", "machado", "picareta", "foice"]
-var historia_vista: Array = []            # marcos de historia ja exibidos ("intro", "teo_1"...)
+var historia_vista: Array = []            # marcos consumidos pela lógica (efeitos únicos); apresentação pode estar pendente
+# Marcadores em stats, já persistidos em todas as versões atuais. A ordem é a dos marcos;
+# saves antigos sem marcador não reexibem conteúdo nem recebem novamente recompensas.
+const HISTORIA_PENDENTE := "narrativa_pendente:"
+const CHEGADA_PENDENTE := "narrativa_chegada_pendente"
+
+func enfileirar_historia(id: String) -> bool:
+	if id in historia_vista or not HISTORIAS.has(id) or id in ["intro", "intro_recuperacao"]:
+		return false
+	historia_vista.append(id)
+	stats[HISTORIA_PENDENTE + id] = 1
+	return true
+
+func historia_pendente(id: String) -> bool:
+	return int(stats.get(HISTORIA_PENDENTE + id, 0)) == 1
+
+func proxima_historia() -> String:
+	for id in historia_vista:
+		if historia_pendente(String(id)):
+			return String(id)
+	return ""
+
+func concluir_historia(id: String) -> bool:
+	return stats.erase(HISTORIA_PENDENTE + id)
+
+func chegada_pendente() -> bool:
+	return int(stats.get(CHEGADA_PENDENTE, 0)) == 1
 
 static func missao(id: String) -> Dictionary:
 	for m in MISSOES:
@@ -320,6 +346,13 @@ static func validar(d: Variant) -> String:
 	for h in hv:
 		if not h is String or h.length() > 32:
 			return "marco de historia invalido"
+	for k in st:
+		if String(k).begins_with(HISTORIA_PENDENTE):
+			var id: String = String(k).trim_prefix(HISTORIA_PENDENTE)
+			if int(st[k]) != 1 or not HISTORIAS.has(id) or id in ["intro", "intro_recuperacao"] or not id in hv:
+				return "historia pendente invalida: " + id
+	if st.has(CHEGADA_PENDENTE) and (int(st[CHEGADA_PENDENTE]) != 1 or not "intro" in hv):
+		return "chegada pendente invalida"
 	return ""
 
 func de_dict(d: Dictionary) -> void:

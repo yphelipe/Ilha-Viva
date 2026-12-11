@@ -6,6 +6,7 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const Main = preload("res://scripts/main.gd")
+const ProgressoDados = preload("res://scripts/sim/progresso.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -83,12 +84,28 @@ func _cena_criacao() -> void:
 			await process_frame
 			# H1-C5: depois da carta entra a cena animada da chegada (jogo congelado) e pular a encerra liberando o jogo
 			check("intro" in mn.sim.prog.historia_vista and mn.cena != null and mn.pausado, "ao concluir/pular a carta marca uma unica vez e abre a cena de chegada")
-			mn.cena.pular()
+			var antes_cena: RefCounted = FarmSim.new()
+			check(antes_cena.carregar(caminho) == "" and antes_cena.prog.chegada_pendente() and not antes_cena.cena_vista("chegada_teo"), "save anterior à encenação conserva chegada pendente")
+			check(not mn._salvar_sessao(), "não salva coordenadas temporárias durante cena")
+			# Fecha a raiz sem concluir a cena e reabre pelo título, usando o mesmo arquivo.
+			mn.queue_free()
 			await process_frame
+			mn = Main.new()
+			mn.save_path = caminho
+			root.add_child(mn)
+			mn.set_process(false)
+			check(mn._escolher_titulo(true), "retoma save durante chegada")
+			await process_frame
+			await process_frame
+			check(mn.cena != null and mn.pausado, "chegada pendente volta ao continuar")
+			if mn.cena != null:
+				mn.cena.pular()
+			await process_frame
+			check(not mn.sim.prog.chegada_pendente(), "conclusão limpa marcador da chegada")
 			check("intro" in mn.sim.prog.historia_vista and mn.cena == null and not mn.pausado and mn.sim.cena_vista("chegada_teo"), "pular a cena marca como vista e libera o jogo")
 			check(mn.sim.prog.historia_vista.count("intro") == 1, "marco unico")
 			var concluido: RefCounted = FarmSim.new()
-			check(concluido.carregar(caminho) == "" and "intro" in concluido.prog.historia_vista, "save apos fechar guarda a carta como vista")
+			check(concluido.carregar(caminho) == "" and "intro" in concluido.prog.historia_vista and concluido.cena_vista("chegada_teo") and not concluido.prog.chegada_pendente(), "save apos fechar guarda carta e chegada concluídas")
 		check(FileAccess.file_exists(caminho) and FarmSim.validar(JSON.parse_string(FileAccess.get_file_as_string(caminho))) == "", "save da criacao valido")
 		var re: RefCounted = FarmSim.new()
 		check(re.carregar(caminho) == "" and re.carreira == mn.sim.carreira, "recarregar preserva o perfil " + str(caso))
@@ -164,6 +181,75 @@ func _narrativa() -> void:
 			check(Progresso.missao(String(k).substr(5)).size() > 0, "cena %s ligada a um objetivo real" % k)
 			for p in Progresso.HISTORIAS[k]:
 				check(String(p.texto).length() > 10 and String(p.texto).length() < 330, "texto da cena %s cabe na caixa" % k)
+
+## MM19: recupera apresentação sem usar o log e sem repetir recompensas.
+func _recuperar_narrativa() -> void:
+	var s: RefCounted = FarmSim.nova_carreira_configurada(Perfis.criar("historia", "classico", true))
+	s._ev("entrou_casa")
+	s.day = 2
+	s.conversar_com("teo")
+	s.vizinhos.amizades["teo"].pontos = 300
+	s._eventos_amizade()
+	check(s.prog.proxima_historia() == "hist_chegada", "ordem de apresentação segue a ordem de aquisição")
+	for id in ["hist_chegada", "teo_pesca", "teo_conhecido", "teo_amigo"]:
+		check(s.prog.historia_pendente(id), "evento persistente "+id)
+	var ouro: int = s.gold
+	var itens: Dictionary = s.inv.duplicate()
+	var d: Dictionary = s.para_dict()
+	var r: RefCounted = FarmSim.new()
+	check(r.de_dict(JSON.parse_string(JSON.stringify(d))) == "" and r.prog.proxima_historia() == "hist_chegada", "pendência sobrevive ao JSON sem log")
+	r._eventos_amizade()
+	r.conversar_com("teo")
+	check(r.gold == ouro and r.inv == itens and int(r.prog.stats.vara_entregue) == 1, "recuperação não duplica prêmio nem vara")
+	for valor in [0, 2, "1"]:
+		var ruim: Dictionary = d.duplicate(true)
+		ruim.progresso.stats[ProgressoDados.HISTORIA_PENDENTE + "hist_chegada"] = valor
+		check(FarmSim.validar(ruim) != "", "marcador de apresentação inválido")
+	var ruim: Dictionary = d.duplicate(true)
+	ruim.progresso.stats[ProgressoDados.HISTORIA_PENDENTE + "inexistente"] = 1
+	check(FarmSim.validar(ruim) != "", "id pendente desconhecido")
+	ruim = d.duplicate(true)
+	ruim.progresso.historia.erase("hist_chegada")
+	check(FarmSim.validar(ruim) != "", "pendência sem marco de efeito recusada")
+	ruim = d.duplicate(true)
+	ruim.progresso.stats[ProgressoDados.CHEGADA_PENDENTE] = 1
+	check(FarmSim.validar(ruim) != "", "intro pulada não pode ter chegada pendente")
+	var velho: Dictionary = d.duplicate(true)
+	for k in velho.progresso.stats.keys():
+		if String(k).begins_with(ProgressoDados.HISTORIA_PENDENTE):
+			velho.progresso.stats.erase(k)
+	var leg: RefCounted = FarmSim.new()
+	check(leg.de_dict(velho) == "" and leg.prog.proxima_historia() == "", "save antigo não reexibe histórias consumidas")
+	# Fluxo da UI: fechamento antes de confirmar -> reabre; confirmação -> avança a fila.
+	var caminho: String = "user://mm19_narrativa_teste.json"
+	for suf in ["", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho + suf))
+	check(s.salvar(caminho), "salva fila antes de abrir diálogo")
+	for tentativa in range(2):
+		var m = Main.new()
+		m.save_path = caminho
+		root.add_child(m)
+		m.set_process(false)
+		check(m._escolher_titulo(true), "continua carreira pendente")
+		await process_frame
+		m._eventos_do_log()
+		var h: Node = null
+		for c in m.get_children():
+			if c.get_script() != null and String(c.get_script().resource_path).ends_with("/historia.gd"):
+				h = c
+		check(h != null and m.pausado and m.sim.prog.proxima_historia() == "hist_chegada", "abre a mesma apresentação até confirmar")
+		if h != null and tentativa == 1:
+			h.encerrar()
+			await process_frame
+			check(not m.pausado and not m.sim.prog.historia_pendente("hist_chegada") and m.sim.prog.proxima_historia() != "", "confirmação remove só a apresentação atual")
+			check(m.sim.gold == ouro and m.sim.inv == itens, "apresentação não modifica recompensas")
+		m.queue_free()
+		await process_frame
+	var final: RefCounted = FarmSim.new()
+	check(final.carregar(caminho) == "" and not final.prog.historia_pendente("hist_chegada") and final.prog.historia_pendente("teo_amigo"), "save depois de confirmar conserva restante da fila")
+	for suf in ["", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho + suf))
+
 
 func rodar() -> void:
 	# ---------- perfis aplicados
@@ -271,6 +357,7 @@ func rodar() -> void:
 	await _cena_pular()
 	await _cena_loja_teo()
 	await _cena_criacao()
+	await _recuperar_narrativa()
 	print("MM17_CARREIRA checks=%d falhas=%d" % [checks, falhas])
 	if falhas == 0:
 		print("MM17_CARREIRA_OK")
