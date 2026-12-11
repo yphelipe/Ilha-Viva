@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "source": "Ilha Viva Defs.CROPS/ITENS + FarmSim market, no Stardew values",
+  "assumptions": [
+    "perfect watering",
+    "no capital/stock/energy constraints",
+    "seed cost from CROPS",
+    "single unit per harvest",
+    "no profession/fair/soil/fertilizer",
+    "sell harvest immediately, same base demand",
+    "premium fixed 25% of each harvest at +20%, rounded down in unit count, not game mechanic",
+    "regrowth candidates do not replace current behavior"
+  ],
+  "market": {
+    "livre": 10,
+    "queda": 0.06,
+    "piso": 0.5,
+    "decai": 0.5
+  },
+  "crops": {
+    "nabo": {
+      "nome": "Nabo",
+      "dias": 4,
+      "venda": 40,
+      "semente": 20,
+      "item": "nabo",
+      "semente_item": "semente_nabo",
+      "estacoes": [
+        0,
+        1,
+        2
+      ],
+      "arte": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "tomate": {
+      "nome": "Tomate",
+      "dias": 6,
+      "venda": 85,
+      "semente": 38,
+      "item": "tomate",
+      "semente_item": "semente_tomate",
+      "estacoes": [
+        1,
+        2
+      ],
+      "arte": [
+        0,
+        2,
+        2,
+        3
+      ]
+    },
+    "milho": {
+      "nome": "Milho",
+      "dias": 6,
+      "venda": 70,
+      "semente": 28,
+      "item": "milho",
+      "semente_item": "semente_milho",
+      "estacoes": [
+        0,
+        1
+      ],
+      "arte": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "mandioca": {
+      "nome": "Mandioca",
+      "dias": 6,
+      "venda": 95,
+      "semente": 40,
+      "item": "mandioca",
+      "semente_item": "semente_mandioca",
+      "estacoes": [
+        0,
+        1,
+        2
+      ],
+      "arte": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "batata_doce": {
+      "nome": "Batata-doce",
+      "dias": 5,
+      "venda": 110,
+      "semente": 45,
+      "item": "batata_doce",
+      "semente_item": "semente_batata_doce",
+      "estacoes": [
+        0,
+        2
+      ],
+      "arte": [
+        "nabo_0",
+        "nabo_0",
+        5,
+        6
+      ]
+    },
+    "abobora": {
+      "nome": "Abóbora",
+      "dias": 8,
+      "venda": 150,
+      "semente": 55,
+      "item": "abobora",
+      "semente_item": "semente_abobora",
+      "estacoes": [
+        2
+      ],
+      "arte": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "baseline_count": 216,
+  "scenario_count": 1080,
+  "annual_12_plots": [
+    {
+      "id": "mandioca",
+      "margin": 8502,
+      "harvest_units": 156,
+      "watering_tile_days": 936
+    },
+    {
+      "id": "batata_doce",
+      "margin": 7730,
+      "harvest_units": 120,
+      "watering_tile_days": 600
+    },
+    {
+      "id": "tomate",
+      "margin": 5022,
+      "harvest_units": 108,
+      "watering_tile_days": 648
+    },
+    {
+      "id": "nabo",
+      "margin": 4740,
+      "harvest_units": 240,
+      "watering_tile_days": 960
+    },
+    {
+      "id": "milho",
+      "margin": 4491,
+      "harvest_units": 108,
+      "watering_tile_days": 648
+    },
+    {
+      "id": "abobora",
+      "margin": 3393,
+      "harvest_units": 36,
+      "watering_tile_days": 288
+    }
+  ],
+  "tomato_regrowth_12_plots": [
+    {
+      "regrow": 3,
+      "margin": 16606,
+      "harvest_units": 204,
+      "seed_units": 12,
+      "watering_tile_days": 648
+    },
+    {
+      "regrow": 5,
+      "margin": 9684,
+      "harvest_units": 120,
+      "seed_units": 12,
+      "watering_tile_days": 612
+    },
+    {
+      "regrow": 7,
+      "margin": 7656,
+      "harvest_units": 96,
+      "seed_units": 12,
+      "watering_tile_days": 660
+    },
+    {
+      "regrow": 10,
+      "margin": 5172,
+      "harvest_units": 72,
+      "seed_units": 24,
+      "watering_tile_days": 624
+    }
+  ],
+  "quality_12_plots": [
+    {
+      "id": "nabo",
+      "base": 4740,
+      "scenario": 5220,
+      "delta": 480
+    },
+    {
+      "id": "tomate",
+      "base": 5022,
+      "scenario": 5472,
+      "delta": 450
+    },
+    {
+      "id": "milho",
+      "base": 4491,
+      "scenario": 4860,
+      "delta": 369
+    },
+    {
+      "id": "mandioca",
+      "base": 8502,
+      "scenario": 9230,
+      "delta": 728
+    },
+    {
+      "id": "batata_doce",
+      "base": 7730,
+      "scenario": 8380,
+      "delta": 650
+    },
+    {
+      "id": "abobora",
+      "base": 3393,
+      "scenario": 3657,
+      "delta": 264
+    }
+  ]
+}

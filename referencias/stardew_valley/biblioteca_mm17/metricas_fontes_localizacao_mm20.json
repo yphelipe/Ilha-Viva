@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "reference": "Stardew Valley Android 1.6.15.3 (245)",
+  "source": {
+    "current_outer_bytes": 358039552,
+    "outer_complete": false,
+    "base": {
+      "bytes": 4858693,
+      "sha256": "763c2dc5681ec8f079d0b8be590b77d12c76027769ccef957f3ae4357c120837",
+      "descriptor_crc_ok": true
+    },
+    "arm64": {
+      "bytes": 53857797,
+      "sha256": "efa488b4ba5d5bead3924276a565eb992f022e11e03c7688b6921a484612eeb3",
+      "descriptor_crc_ok": true
+    },
+    "retained_content_bytes_used_for_xnb": 250893675,
+    "new_partial_content_bytes": 299268247,
+    "new_partial_content_sha256": "6e21891524cda9c630088436d418f7eec78eb0c1ca290ef76ab30d8d2c2b873d",
+    "note": "Both partial content copies truncate in music.xwb. XNB analysis used older retained partial; new copy expanded available music byte ranges, not complete audio verification."
+  },
+  "xnb": {
+    "root_headers": 3550,
+    "errors": 0,
+    "lzx_files": 17,
+    "lzx_decoded": 17,
+    "lzx_compressed_xnb_bytes": 7304922,
+    "lzx_decoded_bytes": 67052357,
+    "root_reader_counts": {
+      "DictionaryReader": 2213,
+      "Texture2DReader": 1019,
+      "TideReader": 259,
+      "ListReader": 25,
+      "SpriteFontReader": 25,
+      "XmlSourceReader": 5,
+      "ReflectiveReader": 2,
+      "EffectReader": 2
+    }
+  },
+  "primitive_dictionaries": {
+    "files": 2179,
+    "records": 162893,
+    "errors": 0,
+    "families": 221,
+    "neutral_families": 221,
+    "localized_families": 178,
+    "additional_languages": 11,
+    "groups": {
+      "Characters": {
+        "files": 657,
+        "records": 40033,
+        "decoded_bytes": 5363460
+      },
+      "Data": {
+        "files": 802,
+        "records": 23458,
+        "decoded_bytes": 9705182
+      },
+      "Strings": {
+        "files": 720,
+        "records": 99402,
+        "decoded_bytes": 7135871
+      }
+    },
+    "locale_key_audit": {
+      "de-DE": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13417,
+        "missing_keys": 5,
+        "extra_keys": 0,
+        "identical_keysets": 176,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 29
+      },
+      "es-ES": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13416,
+        "missing_keys": 6,
+        "extra_keys": 0,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 841,
+        "different_numeric_placeholder_multisets": 30
+      },
+      "fr-FR": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13417,
+        "missing_keys": 5,
+        "extra_keys": 25,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 54
+      },
+      "hu-HU": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13417,
+        "missing_keys": 5,
+        "extra_keys": 24,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 46
+      },
+      "it-IT": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13418,
+        "missing_keys": 4,
+        "extra_keys": 0,
+        "identical_keysets": 176,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 40
+      },
+      "ja-JP": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13416,
+        "missing_keys": 6,
+        "extra_keys": 0,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 842,
+        "different_numeric_placeholder_multisets": 30
+      },
+      "ko-KR": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13418,
+        "missing_keys": 4,
+        "extra_keys": 1,
+        "identical_keysets": 176,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 42
+      },
+      "pt-BR": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13412,
+        "missing_keys": 10,
+        "extra_keys": 1,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 32
+      },
+      "ru-RU": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13420,
+        "missing_keys": 2,
+        "extra_keys": 192,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 39
+      },
+      "tr-TR": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13418,
+        "missing_keys": 4,
+        "extra_keys": 3,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 840,
+        "different_numeric_placeholder_multisets": 35
+      },
+      "zh-CN": {
+        "files": 178,
+        "neutral_records": 13422,
+        "matching_keys": 13413,
+        "missing_keys": 9,
+        "extra_keys": 0,
+        "identical_keysets": 175,
+        "numeric_placeholder_comparisons": 839,
+        "different_numeric_placeholder_multisets": 33
+      }
+    },
+    "note": "Key and placeholder counts, not translation quality or runtime bug certification. Regex compares only numeric brace placeholders, not all game script/interpolation syntax."
+  },
+  "primitive_string_lists": {
+    "files": 12,
+    "records": 937,
+    "decoded_bytes": 25915
+  },
+  "sprite_fonts": {
+    "files": 25,
+    "lzx": 17,
+    "errors": 0,
+    "glyph_records": 45626,
+    "texture_payload_bytes": 67054592,
+    "formats": {
+      "0": 2,
+      "5": 23
+    },
+    "default_character_present": 25,
+    "finite_kerning": 25,
+    "full_tested_pt_accent_set": 21,
+    "note": "Glyph records include duplicate characters across fonts. Font coverage does not prove layout or localization quality."
+  },
+  "music_wavebank": {
+    "version": 46,
+    "header_version": 44,
+    "entries": 137,
+    "metadata_record_bytes": 24,
+    "declared_zip_entry_bytes": 258574094,
+    "available_new_partial_bytes": 208210623,
+    "complete_spans_in_old_partial": 42,
+    "complete_spans_in_new_partial": 73,
+    "spans_within_declared_zip_entry": 137,
+    "sum_play_bytes": 258570658,
+    "declared_wave_segment_bytes": 1741948268,
+    "actual_audio_decode": false,
+    "warning": "Wavebank header segment-length disagrees with ZIP entry length; not resolved. Spans checked against local metadata, not decoded or CRC-validated audio. Do not equate all entries with distinct compositions."
+  }
+}

@@ -48,3 +48,15 @@ Yan também reforçou pensar como jogador: comparar o início, primeira semana, 
 
 ## Engenharia reversa orientada à aplicação (Yan)
 Consultar o [laboratório binário](referencias/stardew_valley/biblioteca_mm17/15_LABORATORIO_ENGENHARIA_REVERSA.md) por sistema antes de implementar. Acumular achados verificáveis e soluções autorais, preservar as decisões vigentes. Não copiar conteúdo comercial, não substituir teste por contagens, não reabrir sistemas funcionais sem diagnóstico. P0 de colisões/apoio/avatar/Android antes de lançamento.
+
+
+## MM19 | Entrada atual de retomada (11/12/2026)
+Consultar primeiro `Obsidian/00_HANDOFF_CODEX_MM18.md`, seção MM19, e a última seção de `Obsidian/00_CHECKPOINT.md`. A base unificada é `novo-rpg/mm19-consolidado` (8b5b37f); conferir head e CI atuais antes de editar. Candidatas isoladas não substituem a base verde. As referências antigas no documento são históricas. Preservar todas as decisões, branches e gates anteriores. A aprovação de arte e o teste Android real continuam independentes da CI.
+
+
+## MM20 | Recuperação do APKS original sem novo envio (11/12/2026)
+A indisponibilidade relatada nas rodadas anteriores foi resolvida nesta sessão. O arquivo está na Biblioteca de arquivos do usuário, não necessariamente anexado ao chat atual. Busca textual/por título pode não localizar binários; listar metadados da Biblioteca por nome/data e, se necessário, paginar. Existem duas cópias: `Stardew Valley_1.6.15.3_245.apks` e `Stardew Valley_1.6.15.3_245(1).apks`, ambas anunciadas com 419940074 bytes. Recuperar bytes da cópia `(1)` por identificador real retornado pela listagem; conferir tamanho, SHA-256 `36339b68b29f150bb1381ebddc2de3aecd0c60691265ef87af5521307673ef4a` e ZIP antes de analisar. Nesta sessão a cópia `(1)` foi materializada e verificada em Python: tamanho/hash exatos, ZIP legível, membros base.apk 4858693, split_config.arm64_v8a.apk 53857797, split_content.apk 361158047 e manifest.json 882 bytes. Caminhos do contêiner são temporários; não presumir persistência. Consultar `referencias/stardew_valley/biblioteca_mm17/35_RECUPERAR_REFERENCIA.md`. Não exigir novo upload enquanto a Biblioteca permitir recuperação. Não publicar APK/splits/assemblies/assets comerciais no GitHub, não contornar licença, não afirmar execução do jogo. Zero alteração runtime/arte/ledger, zero créditos. Branch documental candidata sobre c69c546; conferir CI antes de integrar. A retomada binária já é viável nesta sessão; as próximas sessões devem recuperar e verificar novamente.
+
+
+## MM21 | Entrada para Codex
+Leia `Obsidian/HANDOFF_CODEX_MM21.md` antes de qualquer continuidade. A nova candidata integra a Mata dos Baobás e as correções e estudos cumulativos. CI conjunta e aprovação artística/S23 continuam obrigatórias. Não promover branches sem evidência nem sobrescrever a branch Claude.

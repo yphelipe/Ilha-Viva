@@ -1,0 +1,637 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "reference": "Android 1.6.15.3",
+  "source": {
+    "outer_bytes": 276824064,
+    "outer_zip_valid": false,
+    "retained_content_bytes": 361158047,
+    "retained_content_sha256": "a90797b428249e040ecfc724168ba1310858855990136b5f813da6d456872d25",
+    "gamedata_assembly_bytes": 97280,
+    "gamedata_assembly_sha256": "045d6695f0af29f07cc1efd961316eb11f35cda6528f9c871acf413afd73653c",
+    "gamedata_metadata_types": 170,
+    "gamedata_metadata_fields": 1354
+  },
+  "decoder": {
+    "path": "tools/lab_xnb_catalogos_refletivos.py",
+    "sha256": "78306d71656c203f11d2edb7655ab557ec7f998f55f046388795b9eede57bb12",
+    "git_blob": "e7a20f0ff0a5434d8842c3b85eb5c3f5a65c140f",
+    "tested_in_python": true,
+    "errors": 0
+  },
+  "totals": {
+    "catalogs": 69,
+    "structured": 49,
+    "primitive": 20,
+    "records_and_root_objects": 4678,
+    "decoded_bytes": 1068534
+  },
+  "catalogs": {
+    "Achievements": {
+      "records_or_root_objects": 39,
+      "kind": "primitive_dictionary",
+      "readers": 3,
+      "decoded_bytes": 2589,
+      "unconsumed_bytes": 0
+    },
+    "AdditionalFarms": {
+      "records_or_root_objects": 1,
+      "kind": "structured_collection",
+      "readers": 5,
+      "decoded_bytes": 865,
+      "unconsumed_bytes": 0
+    },
+    "AdditionalLanguages": {
+      "records_or_root_objects": 0,
+      "kind": "structured_collection",
+      "readers": 7,
+      "decoded_bytes": 814,
+      "unconsumed_bytes": 0
+    },
+    "AdditionalWallpaperFlooring": {
+      "records_or_root_objects": 2,
+      "kind": "structured_collection",
+      "readers": 5,
+      "decoded_bytes": 585,
+      "unconsumed_bytes": 0
+    },
+    "AquariumFish": {
+      "records_or_root_objects": 72,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 1508,
+      "unconsumed_bytes": 0
+    },
+    "AudioChanges": {
+      "records_or_root_objects": 0,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 990,
+      "unconsumed_bytes": 0
+    },
+    "BigCraftables": {
+      "records_or_root_objects": 182,
+      "kind": "structured_collection",
+      "readers": 7,
+      "decoded_bytes": 30017,
+      "unconsumed_bytes": 0
+    },
+    "Boots": {
+      "records_or_root_objects": 18,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 1845,
+      "unconsumed_bytes": 0
+    },
+    "Buffs": {
+      "records_or_root_objects": 29,
+      "kind": "structured_collection",
+      "readers": 9,
+      "decoded_bytes": 6352,
+      "unconsumed_bytes": 0
+    },
+    "Buildings": {
+      "records_or_root_objects": 25,
+      "kind": "structured_collection",
+      "readers": 41,
+      "decoded_bytes": 23047,
+      "unconsumed_bytes": 0
+    },
+    "Bundles": {
+      "records_or_root_objects": 31,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 2989,
+      "unconsumed_bytes": 0
+    },
+    "ChairTiles": {
+      "records_or_root_objects": 60,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 3250,
+      "unconsumed_bytes": 0
+    },
+    "Characters": {
+      "records_or_root_objects": 48,
+      "kind": "structured_collection",
+      "readers": 43,
+      "decoded_bytes": 27971,
+      "unconsumed_bytes": 0
+    },
+    "ConcessionTastes": {
+      "records_or_root_objects": 34,
+      "kind": "structured_collection",
+      "readers": 4,
+      "decoded_bytes": 2957,
+      "unconsumed_bytes": 0
+    },
+    "Concessions": {
+      "records_or_root_objects": 24,
+      "kind": "structured_collection",
+      "readers": 5,
+      "decoded_bytes": 5385,
+      "unconsumed_bytes": 0
+    },
+    "CookingRecipes": {
+      "records_or_root_objects": 81,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 4130,
+      "unconsumed_bytes": 0
+    },
+    "CraftingRecipes": {
+      "records_or_root_objects": 150,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 9053,
+      "unconsumed_bytes": 0
+    },
+    "Crops": {
+      "records_or_root_objects": 50,
+      "kind": "structured_collection",
+      "readers": 18,
+      "decoded_bytes": 8689,
+      "unconsumed_bytes": 0
+    },
+    "EngagementDialogue": {
+      "records_or_root_objects": 26,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 2915,
+      "unconsumed_bytes": 0
+    },
+    "ExtraDialogue": {
+      "records_or_root_objects": 147,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 28745,
+      "unconsumed_bytes": 0
+    },
+    "FarmAnimals": {
+      "records_or_root_objects": 14,
+      "kind": "structured_collection",
+      "readers": 24,
+      "decoded_bytes": 12009,
+      "unconsumed_bytes": 0
+    },
+    "Fences": {
+      "records_or_root_objects": 5,
+      "kind": "structured_collection",
+      "readers": 7,
+      "decoded_bytes": 1405,
+      "unconsumed_bytes": 0
+    },
+    "Fish": {
+      "records_or_root_objects": 74,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 6504,
+      "unconsumed_bytes": 0
+    },
+    "FishPondData": {
+      "records_or_root_objects": 36,
+      "kind": "structured_collection",
+      "readers": 21,
+      "decoded_bytes": 19197,
+      "unconsumed_bytes": 0
+    },
+    "FloorsAndPaths": {
+      "records_or_root_objects": 13,
+      "kind": "structured_collection",
+      "readers": 8,
+      "decoded_bytes": 2809,
+      "unconsumed_bytes": 0
+    },
+    "FruitTrees": {
+      "records_or_root_objects": 8,
+      "kind": "structured_collection",
+      "readers": 25,
+      "decoded_bytes": 5286,
+      "unconsumed_bytes": 0
+    },
+    "Furniture": {
+      "records_or_root_objects": 645,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 76564,
+      "unconsumed_bytes": 0
+    },
+    "GarbageCans": {
+      "records_or_root_objects": 1,
+      "kind": "singleton",
+      "readers": 19,
+      "decoded_bytes": 5158,
+      "unconsumed_bytes": 0
+    },
+    "GiantCrops": {
+      "records_or_root_objects": 5,
+      "kind": "structured_collection",
+      "readers": 20,
+      "decoded_bytes": 3854,
+      "unconsumed_bytes": 0
+    },
+    "HairData": {
+      "records_or_root_objects": 23,
+      "kind": "primitive_dictionary",
+      "readers": 3,
+      "decoded_bytes": 1203,
+      "unconsumed_bytes": 0
+    },
+    "HomeRenovations": {
+      "records_or_root_objects": 18,
+      "kind": "structured_collection",
+      "readers": 12,
+      "decoded_bytes": 6049,
+      "unconsumed_bytes": 0
+    },
+    "IncomingPhoneCalls": {
+      "records_or_root_objects": 8,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 1686,
+      "unconsumed_bytes": 0
+    },
+    "JukeboxTracks": {
+      "records_or_root_objects": 111,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 9315,
+      "unconsumed_bytes": 0
+    },
+    "LocationContexts": {
+      "records_or_root_objects": 3,
+      "kind": "structured_collection",
+      "readers": 17,
+      "decoded_bytes": 5138,
+      "unconsumed_bytes": 0
+    },
+    "Locations": {
+      "records_or_root_objects": 91,
+      "kind": "structured_collection",
+      "readers": 36,
+      "decoded_bytes": 65891,
+      "unconsumed_bytes": 0
+    },
+    "LostItemsShop": {
+      "records_or_root_objects": 37,
+      "kind": "structured_collection",
+      "readers": 3,
+      "decoded_bytes": 1966,
+      "unconsumed_bytes": 0
+    },
+    "Machines": {
+      "records_or_root_objects": 39,
+      "kind": "structured_collection",
+      "readers": 39,
+      "decoded_bytes": 30790,
+      "unconsumed_bytes": 0
+    },
+    "MakeoverOutfits": {
+      "records_or_root_objects": 61,
+      "kind": "structured_collection",
+      "readers": 8,
+      "decoded_bytes": 8167,
+      "unconsumed_bytes": 0
+    },
+    "Mannequins": {
+      "records_or_root_objects": 4,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 1748,
+      "unconsumed_bytes": 0
+    },
+    "Minecarts": {
+      "records_or_root_objects": 1,
+      "kind": "structured_collection",
+      "readers": 8,
+      "decoded_bytes": 1822,
+      "unconsumed_bytes": 0
+    },
+    "MonsterSlayerQuests": {
+      "records_or_root_objects": 12,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 2687,
+      "unconsumed_bytes": 0
+    },
+    "Monsters": {
+      "records_or_root_objects": 51,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 5804,
+      "unconsumed_bytes": 0
+    },
+    "Movies": {
+      "records_or_root_objects": 8,
+      "kind": "structured_collection",
+      "readers": 23,
+      "decoded_bytes": 17178,
+      "unconsumed_bytes": 0
+    },
+    "MoviesReactions": {
+      "records_or_root_objects": 34,
+      "kind": "structured_collection",
+      "readers": 8,
+      "decoded_bytes": 27202,
+      "unconsumed_bytes": 0
+    },
+    "MuseumRewards": {
+      "records_or_root_objects": 31,
+      "kind": "structured_collection",
+      "readers": 9,
+      "decoded_bytes": 3125,
+      "unconsumed_bytes": 0
+    },
+    "NPCGiftTastes": {
+      "records_or_root_objects": 39,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 10733,
+      "unconsumed_bytes": 0
+    },
+    "Objects": {
+      "records_or_root_objects": 807,
+      "kind": "structured_collection",
+      "readers": 23,
+      "decoded_bytes": 167952,
+      "unconsumed_bytes": 0
+    },
+    "PaintData": {
+      "records_or_root_objects": 12,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 932,
+      "unconsumed_bytes": 0
+    },
+    "Pants": {
+      "records_or_root_objects": 18,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 3575,
+      "unconsumed_bytes": 0
+    },
+    "PassiveFestivals": {
+      "records_or_root_objects": 4,
+      "kind": "structured_collection",
+      "readers": 7,
+      "decoded_bytes": 1761,
+      "unconsumed_bytes": 0
+    },
+    "Pets": {
+      "records_or_root_objects": 3,
+      "kind": "structured_collection",
+      "readers": 31,
+      "decoded_bytes": 13872,
+      "unconsumed_bytes": 0
+    },
+    "Powers": {
+      "records_or_root_objects": 36,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 7634,
+      "unconsumed_bytes": 0
+    },
+    "Quests": {
+      "records_or_root_objects": 66,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 16120,
+      "unconsumed_bytes": 0
+    },
+    "RandomBundles": {
+      "records_or_root_objects": 5,
+      "kind": "structured_collection",
+      "readers": 8,
+      "decoded_bytes": 6683,
+      "unconsumed_bytes": 0
+    },
+    "SecretNotes": {
+      "records_or_root_objects": 38,
+      "kind": "primitive_dictionary",
+      "readers": 3,
+      "decoded_bytes": 10417,
+      "unconsumed_bytes": 0
+    },
+    "Shirts": {
+      "records_or_root_objects": 303,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 44280,
+      "unconsumed_bytes": 0
+    },
+    "Shops": {
+      "records_or_root_objects": 77,
+      "kind": "structured_collection",
+      "readers": 30,
+      "decoded_bytes": 121665,
+      "unconsumed_bytes": 0
+    },
+    "SpecialOrders": {
+      "records_or_root_objects": 33,
+      "kind": "structured_collection",
+      "readers": 15,
+      "decoded_bytes": 16603,
+      "unconsumed_bytes": 0
+    },
+    "TailoringRecipes": {
+      "records_or_root_objects": 322,
+      "kind": "structured_collection",
+      "readers": 5,
+      "decoded_bytes": 20846,
+      "unconsumed_bytes": 0
+    },
+    "Tools": {
+      "records_or_root_objects": 37,
+      "kind": "structured_collection",
+      "readers": 8,
+      "decoded_bytes": 8448,
+      "unconsumed_bytes": 0
+    },
+    "TriggerActions": {
+      "records_or_root_objects": 31,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 5482,
+      "unconsumed_bytes": 0
+    },
+    "Trinkets": {
+      "records_or_root_objects": 8,
+      "kind": "structured_collection",
+      "readers": 6,
+      "decoded_bytes": 2589,
+      "unconsumed_bytes": 0
+    },
+    "Weapons": {
+      "records_or_root_objects": 67,
+      "kind": "structured_collection",
+      "readers": 17,
+      "decoded_bytes": 16196,
+      "unconsumed_bytes": 0
+    },
+    "Weddings": {
+      "records_or_root_objects": 1,
+      "kind": "singleton",
+      "readers": 6,
+      "decoded_bytes": 4792,
+      "unconsumed_bytes": 0
+    },
+    "WildTrees": {
+      "records_or_root_objects": 11,
+      "kind": "structured_collection",
+      "readers": 35,
+      "decoded_bytes": 10311,
+      "unconsumed_bytes": 0
+    },
+    "WorldMap": {
+      "records_or_root_objects": 2,
+      "kind": "structured_collection",
+      "readers": 17,
+      "decoded_bytes": 26244,
+      "unconsumed_bytes": 0
+    },
+    "animationDescriptions": {
+      "records_or_root_objects": 105,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 8474,
+      "unconsumed_bytes": 0
+    },
+    "hats": {
+      "records_or_root_objects": 122,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 10759,
+      "unconsumed_bytes": 0
+    },
+    "mail": {
+      "records_or_root_objects": 179,
+      "kind": "primitive_dictionary",
+      "readers": 2,
+      "decoded_bytes": 44913,
+      "unconsumed_bytes": 0
+    }
+  },
+  "observations": {
+    "farm_animals": {
+      "maturity_days_raw": {
+        "0": 1,
+        "3": 5,
+        "4": 1,
+        "5": 4,
+        "6": 1,
+        "7": 1,
+        "10": 1
+      },
+      "production_interval_days": {
+        "1": 8,
+        "2": 2,
+        "3": 1,
+        "4": 1,
+        "7": 2
+      },
+      "pregnancy_enabled": 5,
+      "babies_follow_adults": 6,
+      "swim_enabled": 1,
+      "normal_output_rules": 14,
+      "deluxe_output_rules": 8
+    },
+    "machines": {
+      "rules": 85,
+      "trigger_rules": 94,
+      "output_rules": 102,
+      "additional_consumed_items_models": 4,
+      "overnight_only_models": 3,
+      "prevent_time_pass_models": 2,
+      "load_effect_models": 24,
+      "working_effect_models": 6,
+      "recalculate_on_collect_rules": 1,
+      "copy_quality_output_rules": 1
+    },
+    "objects": {
+      "categories_raw": 29,
+      "positive_price": 669,
+      "nonnegative_edibility": 259,
+      "drink_flag": 33,
+      "buff_list_nonempty": 51,
+      "context_tags_nonempty": 566
+    },
+    "tools": {
+      "conventional_upgrade": 19,
+      "explicit_upgrade": 4,
+      "positive_attachment_slots": 3,
+      "upgrade_level_raw": {
+        "0": 5,
+        "1": 7,
+        "2": 7,
+        "3": 7,
+        "4": 7,
+        "-1": 4
+      }
+    },
+    "buildings": {
+      "indoor_map_nonempty": 11,
+      "noninstanced_indoor_location": 2,
+      "construction_materials": 21,
+      "upgrade_predecessor": 5,
+      "build_condition": 3,
+      "collision_map_nonempty": 4,
+      "draw_layers": 9,
+      "valid_occupant_types": 7,
+      "pregnancy_enabled": 2
+    },
+    "characters": {
+      "romance_flag": 12,
+      "friends_family_nonempty": 27,
+      "home_nonempty": 43,
+      "home_rules": 45,
+      "appearance_nonempty": 31,
+      "appearance_rules": 34,
+      "spouse_room_nonempty": 13,
+      "spouse_patio_nonempty": 12
+    },
+    "locations": {
+      "create_on_load_nonempty": 79,
+      "fish_areas": 11,
+      "fish_rule_locations": 33,
+      "fish_rules": 213,
+      "forage_rule_locations": 10,
+      "forage_rules": 84,
+      "music_default_nonempty": 39
+    },
+    "shops": {
+      "item_entries": 897,
+      "owner_entries": 89,
+      "trade_item_nonempty": 242,
+      "condition_nonempty": 357,
+      "stock_minus_one_raw": 729,
+      "other_stock_values": 168
+    },
+    "special_orders": {
+      "repeatable": 22,
+      "objectives": 60,
+      "rewards": 55
+    },
+    "pets": {
+      "behavior_entries": 36,
+      "breeds": 12,
+      "gift_entries": 26
+    },
+    "ponds": {
+      "population_gates_nonempty": 32,
+      "output_rules": 153
+    },
+    "trigger_actions": {
+      "day_ending": 24,
+      "day_started": 7,
+      "mark_applied": 31,
+      "condition_nonempty": 31
+    },
+    "buffs": {
+      "effect_nonempty": 11,
+      "debuff_flag": 9,
+      "duration_ms_raw_min": -2,
+      "duration_ms_raw_max": 600000
+    }
+  },
+  "limits": "All top-level neutral Data XNB consumed to end, marker and duplicate dictionary keys checked; reflective member mapping inferred from metadata and version-specific serialization exceptions. No runtime behavior, authenticity, all assets, all scripts or IL method bodies verified. Counts include two singleton objects and non-relevant combat data at aggregate level only. No commercial payload exported."
+}

@@ -4,6 +4,9 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Main = preload("res://scripts/main.gd")
+const Avatares = preload("res://scripts/sim/avatares.gd")
+const Animacoes = preload("res://scripts/world/catalogo_animacoes.gd")
+const Apoio = preload("res://scripts/world/apoio_solo.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -74,6 +77,11 @@ func rodar() -> void:
 		criacao.selecionar_modo("vida_livre")
 		criacao.selecionar_dificuldade("desafio")
 		criacao.alternar_intro()
+		var masculino: Button = criacao.find_child("avatar_masculino", true, false) as Button
+		check(masculino != null and not masculino.disabled,"botão masculino ativo na criação real")
+		if masculino != null and not masculino.disabled:
+			masculino.emit_signal("pressed")
+		check(criacao.avatar == "masculino" and criacao.previa.texture == Avatares.previa("masculino"),"seleção e prévia masculinas próprias")
 		criacao.confirmar()
 		await process_frame
 		check(m.sim.carreira==Perfis.criar("vida_livre","desafio",true) and m.sim.gold==150,"confirmacao aplica perfil")
@@ -81,6 +89,26 @@ func rodar() -> void:
 		check(not m.pausado and m._sessao_pronta,"carreira jogavel sem carta opcional")
 		var rec = FarmSim.new()
 		check(rec.carregar(caminho)=="" and rec.carreira==m.sim.carreira and rec.gold==150,"save real de nova carreira")
+		check(m.sim.avatar == "masculino" and rec.avatar == "masculino","seleção chega ao mundo e ao arquivo de save")
+		check(rec.para_dict().versao == Defs.SAVE_VERSION_AVATAR,"save real preserva versão do avatar")
+		# Exercita o renderer efetivo, sem simular input Android ou declarar revisão visual.
+		for dir in ["baixo","cima","esq","dir"]:
+			m.sim.facing = dir
+			m.world.atualizar(0.0)
+			var tx: Texture2D = m.world.jogador.texture
+			var esperado: Texture2D = Animacoes.repouso("fazendeiro_b",dir)
+			check(tx != null and tx == esperado and tx != Animacoes.repouso("fazendeira_b",dir),"repouso masculino próprio "+dir)
+			if tx != null:
+				check(m.world.jogador.offset == Apoio.deslocamento(tx),"apoio físico em repouso "+dir)
+			for acao in Avatares.ACOES:
+				var duracao: float = m.world.tocar_acao(acao)
+				var clip: Dictionary = Animacoes.clip("fazendeiro_b",acao,dir)
+				check(not clip.is_empty() and is_equal_approx(duracao, Animacoes.duracao("fazendeiro_b",acao,dir)),"duração do rig masculino "+acao+"/"+dir)
+				if not clip.is_empty():
+					m.world.atualizar(0.0)
+					check(m.world.jogador.texture != null and m.world.jogador.texture == Animacoes.por_indice("fazendeiro_b",acao,dir,0),"quadro inicial masculino "+acao+"/"+dir)
+					m.world.atualizar(duracao + 0.01)
+					check(not m.world.acao_ativa() and m.world.jogador.texture == esperado,"retorno ao repouso "+acao+"/"+dir)
 	m.queue_free()
 	await process_frame
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))

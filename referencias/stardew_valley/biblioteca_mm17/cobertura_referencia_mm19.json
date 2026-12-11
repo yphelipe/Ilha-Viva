@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "data": "2026-12-11",
+  "reference": "Stardew Valley Android 1.6.15.3 (245)",
+  "meaning": "Dados/semântica/execução são dimensões separadas; nenhum percentual de jogo conhecido inferido. A matriz é evidência histórica e auditada documentalmente, não nova execução.",
+  "original_available_this_session": false,
+  "source_metrics": [
+    "metricas_apks_completo.json",
+    "metricas_mapas_tbin.json",
+    "metricas_catalogos_refletivos_completos.json"
+  ],
+  "domains": [
+    {
+      "id": "inventario_binario",
+      "evidencia": "3550/3550 cabeçalhos XNB incluindo 17 LZX; 23669 corpos IL decodificados",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "lab_xnb_catalogos_refletivos.py",
+      "gate": "recursos especializados restantes, pilha/exceções, semântica priorizada"
+    },
+    {
+      "id": "cultivo",
+      "evidencia": "69 catálogos; Crops, FruitTrees, GiantCrops",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "FarmSim/ManejoSolo/Irrigacao",
+      "gate": "qualidade, rebrota, estufa e balanço por estação"
+    },
+    {
+      "id": "solo_clima",
+      "evidencia": "catálogos de terreno e contexto; estudo 30",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "ManejoSolo/AmbienteLuz",
+      "gate": "clima, umidade, tempo e transformação regional"
+    },
+    {
+      "id": "economia",
+      "evidencia": "Objects/Shops/Tools; estudos 20/31",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "EstoquesLojas/Profissoes",
+      "gate": "estoque, preço e conservação por lote"
+    },
+    {
+      "id": "inventario",
+      "evidencia": "Objects/receitas/qualidade; Mobile Controls",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "inv/despensa/remessa",
+      "gate": "pilhas, qualidade, gesto, conservação"
+    },
+    {
+      "id": "maquinas",
+      "evidencia": "Machines 39 modelos/85 regras; estudo 31",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "ObrasProp",
+      "gate": "máquina física, estado, entrada e saída"
+    },
+    {
+      "id": "animais",
+      "evidencia": "FarmAnimals/Pets; estudos 21–23/31",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Gado/Aves/Rebanho",
+      "gate": "abrigo, idade, bem-estar, reprodução"
+    },
+    {
+      "id": "pesca",
+      "evidencia": "Fish/FishPondData; estudo 30",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "LagoaPeixes",
+      "gate": "habitat, estoque, técnica"
+    },
+    {
+      "id": "mapas_portais",
+      "evidencia": "259/259 tBIN completos; dependências de colisão e warp",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Layout/Portal",
+      "gate": "tiles completos, grafo e destino físico"
+    },
+    {
+      "id": "mapa_menu",
+      "evidencia": "WorldMap; documentação",
+      "dados": "parcial",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "layout de mundo",
+      "gate": "marcador regional, descoberta, retorno"
+    },
+    {
+      "id": "arquitetura",
+      "evidencia": "Buildings/HomeRenovations; 25/18",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "ObrasProp/plantas",
+      "gate": "lotes, porta, expansão, interiores"
+    },
+    {
+      "id": "decoracao",
+      "evidencia": "Furniture 645; estudos 19/27",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "decoração e circulação",
+      "gate": "máscara, rotação, iluminação"
+    },
+    {
+      "id": "render_animacao",
+      "evidencia": "1019 texturas com estrutura validada; metadados de renderizador",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "WorldView/Apoio/Animacoes",
+      "gate": "quadros, pé, sombra, camadas, performance"
+    },
+    {
+      "id": "avatar",
+      "evidencia": "cabelo, roupa, aparência; estudo 27/31",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Avatares",
+      "gate": "camadas, 4 direções e ações, identidade"
+    },
+    {
+      "id": "npcs_agendas",
+      "evidencia": "33 arquivos, 421 entradas; estudo 16",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Agenda/Moradores",
+      "gate": "prioridade, chegada, regiões, bloqueios"
+    },
+    {
+      "id": "dialogo_relacoes",
+      "evidencia": "52 arquivos, 3301 entradas; Characters",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Moradores/Progresso",
+      "gate": "precedência, escolhas, memória, família"
+    },
+    {
+      "id": "eventos",
+      "evidencia": "45 arquivos, 258 entradas; estudo 28",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "CenaDirigida",
+      "gate": "efeitos únicos, escolha, retomada"
+    },
+    {
+      "id": "festivais",
+      "evidencia": "PassiveFestivals; formatos documentados",
+      "dados": "parcial",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "feiras",
+      "gate": "abertura, ocorrência, recorrência, recompensa"
+    },
+    {
+      "id": "progresso_comunidade",
+      "evidencia": "Quests/Bundles/SpecialOrders",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Pedidos/Progresso",
+      "gate": "alternativas, objetivos, efeito comunitário"
+    },
+    {
+      "id": "exploracao_colecoes",
+      "evidencia": "Locations/SecretNotes/MuseumRewards",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Colecoes",
+      "gate": "segredos autorais e descoberta"
+    },
+    {
+      "id": "controle_mobile",
+      "evidencia": "395 corpos mobile, 12 rotinas com análise de referências; documentação",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Touch",
+      "gate": "alvo estável, multitoque, cancelamento"
+    },
+    {
+      "id": "hud_acessibilidade",
+      "evidencia": "25 SpriteFont completos, 45626 registros de caracteres, comparação de localização em 11 idiomas",
+      "dados": "avancado",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "Hud/MenuJogo",
+      "gate": "legibilidade, foco, zoom, alvo de toque"
+    },
+    {
+      "id": "audio",
+      "evidencia": "137 registros de WBND; 73 intervalos completos na cópia parcial, discrepância de tamanho",
+      "dados": "parcial",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "AudioManager",
+      "gate": "metadados de cues, loops, categorias, áudio completo e verificação de comportamento"
+    },
+    {
+      "id": "save_android",
+      "evidencia": "documentação de save e backup móvel",
+      "dados": "documental",
+      "semantica": "parcial",
+      "runtime": "pendente",
+      "base_autoral": "FarmSim/Main",
+      "gate": "atomicidade, migração, interrupção e restauração"
+    },
+    {
+      "id": "minijogos",
+      "evidencia": "53 XNB da categoria Minigames inventariados",
+      "dados": "parcial",
+      "semantica": "pendente",
+      "runtime": "pendente",
+      "base_autoral": "pesca e feiras",
+      "gate": "atividades pertinentes sem combate"
+    },
+    {
+      "id": "desempenho",
+      "evidencia": "sem perfil runtime da referência",
+      "dados": "parcial",
+      "semantica": "pendente",
+      "runtime": "pendente",
+      "base_autoral": "perf tests/CI",
+      "gate": "memória, carga, frame pacing, Android"
+    },
+    {
+      "id": "combate_multiplayer",
+      "evidencia": "dados de combate identificados; fora do escopo autoral",
+      "dados": "parcial",
+      "semantica": "fora_escopo",
+      "runtime": "fora_escopo",
+      "base_autoral": "nenhum",
+      "gate": "não implementar nem exigir paridade literal"
+    }
+  ],
+  "completion_rule": "Encerrar cada domínio aplicável com dados, semântica verificável, cenários executados e requisito/teste autoral; não inferir 100% de métodos ou qualidade por contagem.",
+  "last_review": "2026-12-11",
+  "latest_structural_evidence": "metricas_fontes_localizacao_mm20.json",
+  "status_note": "3550/3550 cabeçalhos XNB; LZX concluído; 25 fontes decodificadas; análise semântica e execução da referência continuam distintas."
+}
