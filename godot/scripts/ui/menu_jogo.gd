@@ -345,7 +345,7 @@ func _aves() -> void:
 		var a: Dictionary = lista[i]
 		var id: int = int(a.id)
 		var y: float = 31.0 + (i - inicio) * 34.0
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | %s | %d dia(s) adulta registrada" % [a.nome, a.perfil, a.dias], Color(1, 0.86, 0.45))
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | %s | %d d. adulta | %s" % [a.nome, a.perfil, a.dias, a.rotina], Color(1, 0.86, 0.45))
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 13), "%s | Bem-estar %d/100 | Vínculo %d/100" % ["Alimentada" if a.alimentada else "Aguarda ração", a.bem_estar, a.vinculo])
 		var bt: Button = Estilo.botao(corpo, fonte, Vector2(316, y + 3), Vector2(94, 20), "Cuidar", func() -> void: _cuidar_ave(id), false)
 		bt.name = "cuidar_ave_%d" % id
@@ -379,7 +379,7 @@ func _gado() -> void:
 		var id: int = int(a.id)
 		var y: float = 76.0 + float(i) * 44.0
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s | Afeto %d/10 | Leite %d" % [a.nome, a.afeto, a.leite], ouro)
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), "%s | %s" % ["Alimentada" if a.alimentada else "Precisa de ração", "Escovada" if a.escovada else "Sem escovação"])
+		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), "%s | %s | %s" % ["Alimentada" if a.alimentada else "Precisa de ração", "Escovada" if a.escovada else "Sem escovação", a.rotina])
 		var c: Vector2i = a.celula
 		var local: String = "Campina leste (%d, %d)" % [c.x + 1, c.y + 1] if c.x >= 0 else "Local não identificado"
 		if int(a.bem_estar) >= 0:
