@@ -70,7 +70,7 @@ func rota(alvo: Vector2i) -> Array:
 				continue
 			if v != alvo and s.loc == "fazenda" and (s.lay.gatilho(v).get("tipo", "") == "entrar_casa" or str(s.lay.gatilho(v).get("tipo", "")).begins_with("sala:")):
 				continue
-			if v != alvo and s.loc == "casa" and s.lay.sala_saida(v):
+			if v != alvo and s.loc != "fazenda" and s.lay.sala_saida(v, s.loc):
 				continue
 			pais[v] = c
 			fila.append(v)
@@ -96,45 +96,71 @@ var distancia_andada: float = 0.0
 func caminhar(c: Vector2i, local_final: String = "") -> bool:
 	var s: RefCounted = main.sim
 	var origem: String = s.loc
-	var trajeto: Array = rota(c)
 	espera_morador = 0
-	if trajeto.is_empty() and s.celula() != c:
-		main.touch.vetor = Vector2.ZERO
-		return false
-	for etapa in trajeto:
-		var fim: Vector2 = FarmSim._centro(etapa)
-		var parado: int = 0
-		for i in range(240):
+	# A grade inclui pegadas de humanos e animais. Uma rota é um snapshot:
+	# se um animal entrar nela, recalcular pelo estado atual em vez de forçar
+	# o joystick contra o colisor. Limites impedem espera infinita.
+	for tentativa in range(8):
+		if s.loc != origem:
+			main.touch.vetor = Vector2.ZERO
+			await quadros(2)
+			return local_final == "" or s.loc == local_final
+		if s.celula() == c and s.pos.distance_to(FarmSim._centro(c)) < 0.8:
+			main.touch.vetor = Vector2.ZERO
+			await quadros(2)
+			return local_final == "" or s.loc == local_final
+		var trajeto: Array = rota(c)
+		# Recupera o alinhamento físico do pé antes de mudar de direção.
+		if s.celula() == c or (not trajeto.is_empty() and s.pos.distance_to(FarmSim._centro(s.celula())) >= 0.8 and s._pe_livre(FarmSim._centro(s.celula()))):
+			trajeto.push_front(s.celula())
+		var replanejar: bool = trajeto.is_empty()
+		for etapa in trajeto:
+			var fim: Vector2 = FarmSim._centro(etapa)
+			var parado: int = 0
+			for i in range(240):
+				if s.loc != origem:
+					main.touch.vetor = Vector2.ZERO
+					await quadros(2)
+					return local_final == "" or s.loc == local_final
+				var d: Vector2 = fim - s.pos
+				if d.length() < 0.8:
+					break
+				var antes: Vector2 = s.pos
+				var dt: float = maxf(get_process_delta_time(), 0.001)
+				main.touch.vetor = d.normalized() * minf(1.0, d.length() / (70.0 * dt))
+				await get_tree().process_frame
+				distancia_andada += antes.distance_to(s.pos)
+				passos_reais += 1
+				if not s._pe_livre(s.pos):
+					falhas += 1
+					print("FAIL pe dentro de colisor em ", s.pos)
+					main.touch.vetor = Vector2.ZERO
+					return false
+				var imovel: bool = s.pos.distance_to(antes) < 0.01
+				if imovel and _morador_em(etapa) and espera_morador < 900:
+					espera_morador += 1
+					parado = 0
+					continue
+				parado = parado + 1 if imovel else 0
+				if parado > 20:
+					replanejar = true
+					break
 			if s.loc != origem:
 				main.touch.vetor = Vector2.ZERO
 				await quadros(2)
 				return local_final == "" or s.loc == local_final
-			var d: Vector2 = fim - s.pos
-			if d.length() < 0.8:
+			if s.pos.distance_to(fim) >= 0.8:
+				replanejar = true
+			if replanejar:
 				break
-			var antes: Vector2 = s.pos
-			var dt: float = maxf(get_process_delta_time(), 0.001)
-			main.touch.vetor = d.normalized() * minf(1.0, d.length() / (70.0 * dt))
-			await get_tree().process_frame
-			distancia_andada += antes.distance_to(s.pos)
-			passos_reais += 1
-			if not s._pe_livre(s.pos):
-				falhas += 1
-				print("FAIL pe dentro de colisor em ", s.pos)
-			var imovel: bool = s.pos.distance_to(antes) < 0.01
-			# Morador andando pode ocupar a celula-alvo por instantes (corredor de 1 celula): espera ele passar, com teto (bloqueio permanente continua falhando).
-			if imovel and _morador_em(etapa) and espera_morador < 900:
-				espera_morador += 1
-				parado = 0
-				continue
-			parado = parado + 1 if imovel else 0
-			if parado > 20:
-				main.touch.vetor = Vector2.ZERO
-				print("FAIL travado a caminho de ", etapa, " em ", s.pos, " (morador na celula: ", _morador_em(etapa), ", espera ", espera_morador, ")")
-				return false
-	main.touch.vetor = Vector2.ZERO
-	await quadros(2)
-	return local_final == "" or s.loc == local_final
+		main.touch.vetor = Vector2.ZERO
+		if not replanejar and s.celula() == c:
+			await quadros(2)
+			return local_final == "" or s.loc == local_final
+		print("QA_REPLANEJAR ", tentativa + 1, " alvo=", c, " pos=", s.pos, " bloqueada=", s.bloqueada(c))
+		await quadros(8)
+	print("FAIL rota esgotou replanejamentos para ", c, " em ", s.pos)
+	return false
 
 ## Vira para a direcao como o jogador faria: empurra o joystick por um quadro na direcao (o motor so conta movimento se andou).
 func virar(d: String) -> void:
@@ -512,6 +538,11 @@ func mm03(sim: RefCounted) -> void:
 	await quadros(4)
 	var coz: Node = tela_com("_cozinhar")
 	ok(coz != null, "tela de cozinha abriu")
+	if coz == null:
+		main.touch.vetor = Vector2.ZERO
+		print("QA_FIM falhas=", falhas)
+		get_tree().quit(1)
+		return
 	var ovos0: int = int(sim.inv.get("ovo", 0))
 	var receita: String = "omelete" if sim.pode_cozinhar("omelete") else ""
 	await foto("40_cozinha")
