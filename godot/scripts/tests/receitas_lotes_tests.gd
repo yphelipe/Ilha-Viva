@@ -1,0 +1,116 @@
+extends SceneTree
+## MM18: produção em lote, despensa explícita e cotação por quantidade.
+const F = preload("res://scripts/sim/farm_sim.gd")
+const D = preload("res://scripts/sim/defs.gd")
+const R = preload("res://scripts/sim/receitas.gd")
+const P = preload("res://scripts/sim/perfis_carreira.gd")
+const Prog = preload("res://scripts/sim/progresso.gd")
+const Cozinha = preload("res://scripts/ui/cozinha.gd")
+var checks: int = 0
+var falhas: int = 0
+
+func check(ok: bool, msg: String) -> void:
+	checks += 1
+	if not ok:
+		falhas += 1
+		push_error("FALHA: " + msg)
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func nova() -> Object:
+	var s = F.nova_carreira_configurada(P.criar("vida_livre","classico"))
+	s.loc = "casa"
+	s.pos = F._centro(Vector2i(12,6))
+	s.facing = "cima"
+	s.tool_idx = D.TOOLS.find("mao")
+	for m in Prog.MISSOES:
+		s.prog.missoes_ok.append(String(m.id))
+	return s
+
+func rodar() -> void:
+	check(R.validar_catalogo(D.RECEITAS) == "", "receitas conhecidas com ingredientes e saídas válidas")
+	var mal: Array = D.RECEITAS.duplicate(true)
+	mal[0].ing.omelete = 1
+	check(R.validar_catalogo(mal) != "", "receita não pode consumir seu próprio produto")
+	var s = nova()
+	s.inv.ovo = 3
+	s.despensa.ovo = 7
+	s.remessa.ovo = 4
+	check(s.lay.sala_fogao(s.alvo()) and s._pe_livre(s.pos), "fixture no acesso físico do fogão")
+	var antes: Dictionary = s.para_dict()
+	var plano: Dictionary = s.plano_receita("omelete",5,true)
+	check(plano.ok and plano.maximo == 5 and plano.mochila.ovo == 3 and plano.despensa.ovo == 7 and plano.qtd == 5, "planejamento divide insumos entre fontes")
+	check(s.para_dict() == antes, "consulta não consome ingredientes")
+	check(not s.pode_cozinhar("omelete",5,false), "despensa nunca usada sem autorização")
+	check(not s.cozinhar("omelete",6,true).ok and s.para_dict() == antes, "remessa não conta e lote insuficiente não altera recursos")
+	for q in [0,-1,1.5,21,"5"]:
+		check(not s.cozinhar("omelete",q,true).ok and s.para_dict() == antes,"quantidade inválida sem alteração")
+	s.loc = "fazenda"
+	check(not s.cozinhar("omelete",5,true).ok and int(s.inv.ovo) == 3, "não cozinha à distância")
+	s.loc = "casa"
+	s.facing = "baixo"
+	check(not s.cozinhar("omelete",5,true).ok and int(s.inv.ovo) == 3, "lote exige fogão físico")
+	s.facing = "cima"
+	var prod: Dictionary = s.cozinhar("omelete",5,true)
+	check(prod.ok and prod.qtd == 5 and int(s.inv.omelete) == 5, "lote produz quantidade exata")
+	check(int(s.inv.ovo) == 0 and not s.despensa.has("ovo") and int(s.remessa.ovo) == 4, "consumo sem duplicar ou tocar remessa")
+	check(int(s.xp.culinaria) == 25 and int(s.prog.stats.cozinhou_omelete) == 5, "XP e contadores equivalem a cinco lotes")
+	check(not s.cozinhar("omelete",1,true).ok, "não repete sem ingredientes")
+	# Fabricar conserva bônus de bancada por lote e não gera XP de cozinha.
+	var t = nova()
+	t.prog.melhorias.cozinha = 1
+	t.inv.nabo = 2
+	t.despensa.flor = 2
+	var esperado: int = 2*(5+t.prog.extra_fabricacao())
+	var p: Dictionary = t.cozinhar("racao",2,true)
+	check(p.ok and int(t.inv.racao) == esperado and int(t.xp.culinaria) == 0 and int(t.prog.stats.fabricou_racao) == 2,"fabricação respeita rendimento e eventos")
+	var salvo: Dictionary = t.para_dict()
+	var l = F.new()
+	check(l.de_dict(JSON.parse_string(JSON.stringify(salvo))) == "" and l.para_dict() == salvo, "save conserva produção, mochila e despensa")
+	# Limite de saída, sem consumo parcial.
+	t.inv.ovo = 2
+	t.inv.omelete = R.MAX_PILHA
+	antes = t.para_dict()
+	check(not t.cozinhar("omelete").ok and t.para_dict() == antes,"pilha cheia recusa atomicamente")
+	# Cotação usa a mesma função do mercado para o volume total.
+	var e = nova()
+	e.mercado = {"ovo":12,"omelete":7}
+	antes = e.para_dict()
+	var cot: Dictionary = e.cotacao_receita("omelete",20)
+	check(cot.insumos == e.valor_item("ovo",40) and cot.venda == e.valor_item("omelete",20),"cotação respeita demanda e saturação")
+	check(e.para_dict() == antes and e.cotacao_receita("omelete",21).is_empty(),"cotação pura e limitada")
+	# Compatibilidade e UI.
+	var leg = F.new()
+	leg.loc = "casa"
+	leg.inv.ovo = 1
+	leg.despensa.ovo = 1
+	check(not leg.pode_cozinhar("omelete") and not leg.cozinhar("omelete").ok,"chamada legada continua sem usar despensa")
+	root.content_scale_size = Vector2i(480,270)
+	root.size = Vector2i(480,270)
+	var u = nova()
+	u.inv.ovo = 2
+	u.despensa.ovo = 8
+	var ui = Cozinha.new()
+	root.add_child(ui)
+	ui.abrir(u,ThemeDB.fallback_font)
+	await process_frame
+	check(ui.lotes == 1 and not ui.usar_despensa, "UI começa no modo unitário seguro")
+	ui.find_child("cozinha_lotes",true,false).emit_signal("pressed")
+	await process_frame
+	check(ui.lotes == 5 and ui.find_child("cozinhar_omelete",true,false).disabled,"lote sem estoque suficiente desabilitado")
+	ui.find_child("cozinha_despensa",true,false).emit_signal("pressed")
+	await process_frame
+	var botao: Node = ui.find_child("cozinhar_omelete",true,false)
+	check(botao != null and not botao.disabled, "opt-in habilita lote com estoque doméstico")
+	if botao != null:
+		botao.emit_signal("pressed")
+	await process_frame
+	check(int(u.inv.get("omelete",0)) == 5 and u.despensa.is_empty(),"UI produz lote real")
+	check(ui.painel.size.y <= 270 and ui.painel.size.x <= 480,"painel cabe na resolução base")
+	ui.queue_free()
+	await process_frame
+	print("RECEITAS_LOTES checks=%d falhas=%d" % [checks,falhas])
+	if falhas == 0:
+		print("RECEITAS_LOTES_OK")
+	quit(0 if falhas == 0 else 1)
