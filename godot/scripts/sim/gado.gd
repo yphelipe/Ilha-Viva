@@ -6,7 +6,7 @@ const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
 const VAGAS_CELEIRO: int = 2                       # baias do celeiro pronto
 const RACAO_POR_ZEBU: int = 2                      # por dia
 const AFETO_MAX: int = 10
-const AFETO_GENEROSA: int = 8                      # a partir daqui a ordenha rende +1 leite
+const AFETO_GENEROSA: int = 8                      # vínculo mínimo para benefício de produção
 const LEITE_MAX: int = 2                           # lotes de produção regular armazenados
 const BEM_ESTAR_INICIAL: int = 60
 const BEM_ESTAR_BONUS: int = 75
@@ -106,10 +106,12 @@ static func previsao(z: Dictionary, dia: int, manejo: bool) -> Dictionary:
 		"bem_estar": int(copia.get("bem_estar", -1))}
 
 ## O silo (ração estocada) alimenta a baia de manha, depois do bando. Retorna zebus alimentadas.
-static func silo_amanhecer(rebanho: Array, silo: int, dia: int) -> Dictionary:
+static func silo_amanhecer(rebanho: Array, silo: int, dia: int, alternar: bool = false) -> Dictionary:
 	var n: int = 0
 	var gasto: int = 0
-	for z in rebanho:
+	for i in range(rebanho.size()):
+		var indice: int = posmod(i + dia - 1, rebanho.size()) if alternar else i
+		var z: Dictionary = rebanho[indice]
 		if int(z.alim) == dia or silo - gasto < RACAO_POR_ZEBU:
 			continue
 		gasto += RACAO_POR_ZEBU
