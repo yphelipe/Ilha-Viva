@@ -1,5 +1,7 @@
 extends SceneTree
 const A = preload("res://scripts/world/ambiente_luz.gd")
+const L = preload("res://scripts/world/luzes_locais.gd")
+const Layout = preload("res://scripts/sim/layout.gd")
 var checks: int = 0
 var falhas: int = 0
 
@@ -44,6 +46,22 @@ func _init() -> void:
 		maior = maxf(maior, maxf(absf(c.r-anterior.r),maxf(absf(c.g-anterior.g),absf(c.b-anterior.b))))
 		anterior = c
 	check(maior < 0.02,"sem salto de cor no ciclo completo")
+	var lay: Object = Layout.carregar()
+	var local: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(L.ARQUIVO))
+	check(L.validar(local,lay),"fontes locais existem no mapa")
+	check(L.ancora(lay,"casa","fogao","fogao") == Vector2(208,80),"centro físico do fogão da casa")
+	check(L.ancora(lay,"teo","fogao","fogao") == Vector2(72,64),"centro físico do fogão do Teo")
+	var alterado: Dictionary = local.duplicate(true)
+	alterado.fontes[0].objeto = "inexistente"
+	check(not L.validar(alterado,lay),"recusa fonte sem objeto real")
+	alterado = local.duplicate(true)
+	alterado.fontes[0].raio = 200
+	check(not L.validar(alterado,lay),"limite de raio")
+	alterado = local.duplicate(true)
+	alterado.fontes.append(alterado.fontes[0].duplicate(true))
+	check(not L.validar(alterado,lay),"recusa fontes duplicadas")
+	check(is_zero_approx(L.intensidade(720.0)) and is_equal_approx(L.intensidade(1380.0),1.0),"fontes locais variam com hora")
+	check(is_equal_approx(L.intensidade(1500.0),L.intensidade(60.0)),"continuidade após meia-noite")
 	print("AMBIENTE_LUZ checks=%d falhas=%d delta_max=%.5f" % [checks,falhas,maior])
 	if falhas == 0:
 		print("AMBIENTE_LUZ_OK")
