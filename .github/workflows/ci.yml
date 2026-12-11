@@ -348,6 +348,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/estoques_lojas_tests.gd 2>&1 | tee estoques_lojas.log
           grep -qx ESTOQUES_LOJAS_OK estoques_lojas.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' estoques_lojas.log; then exit 1; fi
+      - name: "MM17 - bem-estar animal e produção de leite persistente"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/gado_bem_estar_tests.gd 2>&1 | tee gado_bem_estar.log
+          grep -qx GADO_BEM_ESTAR_OK gado_bem_estar.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' gado_bem_estar.log; then exit 1; fi
       - name: "MM17 - reprodução e crescimento de crias com ração"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/crias_tests.gd 2>&1 | tee crias.log
