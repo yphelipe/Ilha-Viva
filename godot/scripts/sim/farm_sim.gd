@@ -749,7 +749,7 @@ func preco_base_venda(item: String) -> int:
 		return base
 	var ajustado: int = Perfis.preco_venda(carreira,base)
 	var bonus: int = beneficio_profissional("venda_" + String(Defs.ITENS.get(item,{}).get("tipo","")))
-	return floori(float(ajustado) * (100.0+float(bonus))/100.0)
+	return roundi(float(ajustado) * (100.0+float(bonus))/100.0)
 
 func preco_venda(item: String) -> int:
 	var base: int = preco_base_venda(item)
@@ -781,10 +781,17 @@ func valor_item(item: String, qtd: int) -> int:
 	if carreira.is_empty() or p <= 0:
 		return qtd * p
 	var sat: int = int(mercado.get(item, 0))
-	var total: int = 0
-	for i in range(qtd):
-		total += maxi(1, int(floor(float(p) * fator_mercado(item, sat + i))))
-	return total
+	# A partir do piso todas as unidades têm exatamente o mesmo preço.
+	# Somar o trecho constante em O(1) evita travar com grandes pilhas.
+	var livre: int = int(MERCADO_LIVRE.get(String(Defs.ITENS.get(item,{}).get("tipo","")),8))
+	var inicio_piso: int = livre + ceili((1.0-MERCADO_PISO)/MERCADO_QUEDA)
+	var n: int = maxi(0,qtd)
+	var cheias: int = clampi(livre-sat+1,0,n)
+	var total: int = cheias*p
+	var trecho: int = mini(n-cheias,maxi(0,inicio_piso-sat-cheias))
+	for i in range(trecho):
+		total += maxi(1,int(floor(float(p)*fator_mercado(item,sat+cheias+i))))
+	return total + (n-cheias-trecho)*maxi(1,int(floor(float(p)*MERCADO_PISO)))
 
 ## Semente escolhida pelo jogador (toque no slot de sementes alterna). Se a escolhida esta fora de epoca, planta-se a primeira em epoca com sementes.
 var semente_sel: String = "nabo"
