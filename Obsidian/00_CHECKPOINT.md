@@ -556,3 +556,4 @@ Fast-forward de 4a99741 (mm18-cozinha) sem perda do trabalho local. Rig `fazende
 
 ## MM21 | Mata dos Baobás (11/12/2026)
 Região leste jogável sem crédito PixelLab: mapa 128×38 (`tools/expandir_mundo_mm21.py`), trilhas, clareira, lago/riacho, enseada, savana, floresta norte, acampamento, coleta de aloé, visitas do Teo, quebra de fileiras do mapa antigo (`tools/quebrar_fileiras_mm21.py`: 18→2 cadeias). Testes `mata_baobas_tests` 59/0, ui 334/0. Commit 79d510f + continuação. Detalhes e pendências em `MM21_MATA_DOS_BAOBAS.md`.
+Base f9fc026, CI 48844944564 success (testes + APK). Espelho local 62/0, QA em cena `QA_FIM falhas=0`.

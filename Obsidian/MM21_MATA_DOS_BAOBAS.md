@@ -22,3 +22,6 @@ Branch `claude/novo-rpg-base-limpa`. Primeira região nova funcional do mundo, *
 - Sem ponte (riacho termina no lago; não há travessia), sem NPC residente novo, sem edifício novo; a enseada pesca com a mesma regra da lagoa.
 - Não testado em aparelho S23. APK: ver CI.
 - Acabamento masculino (rosto/ferramentas) **não iniciado** nesta macromissão (exige geração paga PixelLab; permanece pendente).
+
+## CI remoto
+Run 48844944564 (commit f9fc026): `testes` success, `apk` success (artefato `Fazenda-APK-debug`). Um run anterior (48844676027, 649f5eb) falhou no passo `Layout do mapa` porque o CI regenera o mapa por `tools/make_layout.py` e exige `git diff --exit-code`; causa corrigida encadeando os remendos MM21 ao final de `make_layout.py`. Também o QA em cena estourava o tempo (busca de margem de lagoa com BFS por célula de água); otimizado em `qa_play.gd`. Sem teste em aparelho S23.
