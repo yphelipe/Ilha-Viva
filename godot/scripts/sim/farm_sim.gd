@@ -2,6 +2,7 @@ extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
+const Receitas = preload("res://scripts/sim/receitas.gd")
 const Correio = preload("res://scripts/sim/correio.gd")
 const PedidosCatalogo = preload("res://scripts/sim/pedidos_catalogo.gd")
 const EstoquesLojas = preload("res://scripts/sim/estoques_lojas.gd")
@@ -1769,38 +1770,44 @@ func recolher_composto() -> Dictionary:
 	_ev("fabricou_adubo")
 	return {"ok": true, "qtd": qtd}
 
-func pode_cozinhar(id: String) -> bool:
-	for r in Defs.RECEITAS:
-		if String(r.id) == id:
-			for k in r.ing.keys():
-				if int(inv.get(k, 0)) < int(r.ing[k]):
-					return false
-			return true
-	return false
+## Planejamento puro de consumo e rendimento; o jogador escolhe se a
+## despensa da casa participa. A remessa nunca é fonte de ingredientes.
+func plano_receita(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Dictionary:
+	var plano: Dictionary = Receitas.planejar(id,lotes,inv,despensa,usar_despensa,prog.extra_fabricacao())
+	if plano.has("lotes") and (usar_despensa or int(plano.lotes) > 1):
+		if loc != "casa" or not lay.sala_fogao(alvo()) or not _pe_livre(pos):
+			plano.ok = false
+			plano.motivo = "longe_do_fogao"
+	return plano
 
-func cozinhar(id: String) -> Dictionary:
+func pode_cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> bool:
+	return bool(plano_receita(id,lotes,usar_despensa).ok)
+
+func cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Dictionary:
 	if loc != "casa":
 		return {"ok": false, "motivo": "longe_do_fogao"}
-	var rec: Dictionary = {}
-	for r in Defs.RECEITAS:
-		if String(r.id) == id:
-			rec = r
-	if rec.is_empty():
-		return {"ok": false, "motivo": "receita_desconhecida"}
-	if not pode_cozinhar(id):
-		return {"ok": false, "motivo": "faltam_ingredientes"}
-	for k in rec.ing.keys():
-		inv[k] = int(inv[k]) - int(rec.ing[k])
-	var qtd: int = int(rec.get("qtd", 1))
-	if String(rec.get("cat", "cozinhar")) == "fabricar":
-		qtd += prog.extra_fabricacao()
-	inv[id] = int(inv.get(id, 0)) + qtd
-	if String(rec.get("cat", "cozinhar")) == "fabricar":
-		_ev("fabricou_" + id)
-	else:
-		ganha_xp("culinaria", 5)
-		_ev("cozinhou_" + id)
-	return {"ok": true, "qtd": qtd}
+	var plano: Dictionary = plano_receita(id,lotes,usar_despensa)
+	if not plano.ok:
+		return {"ok":false,"motivo":plano.motivo}
+	# Todos os insumos foram reservados antes de tocar no inventário.
+	for k in plano.mochila:
+		inv[k] = int(inv[k]) - int(plano.mochila[k])
+	for k in plano.despensa:
+		var sobra: int = int(despensa[k]) - int(plano.despensa[k])
+		if sobra == 0:
+			despensa.erase(k)
+		else:
+			despensa[k] = sobra
+	inv[id] = int(inv.get(id,0)) + int(plano.qtd)
+	# Cada lote mantém a mesma XP e os mesmos eventos da receita unitária.
+	# Nenhuma recompensa intermediária entra no plano de consumo já fechado.
+	for _i in range(int(plano.lotes)):
+		if plano.cat == "fabricar":
+			_ev("fabricou_" + id)
+		else:
+			ganha_xp("culinaria",5)
+			_ev("cozinhou_" + id)
+	return {"ok":true,"qtd":int(plano.qtd),"lotes":int(plano.lotes),"despensa":plano.despensa}
 
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
