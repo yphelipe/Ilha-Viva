@@ -3,6 +3,7 @@ extends RefCounted
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Defs = preload("res://scripts/sim/defs.gd")
 const Receitas = preload("res://scripts/sim/receitas.gd")
+const Profissoes = preload("res://scripts/sim/profissoes.gd")
 const Correio = preload("res://scripts/sim/correio.gd")
 const PedidosCatalogo = preload("res://scripts/sim/pedidos_catalogo.gd")
 const EstoquesLojas = preload("res://scripts/sim/estoques_lojas.gd")
@@ -54,6 +55,7 @@ var clima: String = "sol"
 var clima_forcado: String = ""               # gancho de teste (nao salvo): fixa o clima para isolar ciclos agricolas
 var ultima_entrega: Dictionary = {}           # o que chegou na manha atual (feedback)
 var xp: Dictionary = {"agricultura": 0, "pesca": 0, "coleta": 0, "culinaria": 0}
+var profissoes: Dictionary = {}
 var flores_colhidas: Dictionary = {}       # id da flor -> dia da colheita (rebrota em FLOR_REBROTA_DIAS; nao ha flores no inverno)
 var felicidade: int = 5                    # humor do bando 0..10: sobe com todas alimentadas, cai com fome; >=8 rende ovos extras
 var chocando: Array = []                   # dias restantes de cada ovo no ninho
@@ -512,15 +514,30 @@ func tick_mundo(dt: float) -> void:
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:
-	var n: int = 0
-	for i in range(1, Defs.XP_NIVEL.size()):
-		if int(xp.get(p, 0)) >= Defs.XP_NIVEL[i]:
-			n = i
-	return n
+	return Profissoes.nivel_xp(int(xp.get(p,0)))
+
+func beneficio_profissional(efeito: String) -> int:
+	return 0 if carreira.is_empty() else Profissoes.beneficio(profissoes,xp,efeito)
+
+func opcoes_profissionais(p: String) -> Array:
+	return Profissoes.opcoes(p)
+
+func escolher_profissao(p: String, id: String) -> Dictionary:
+	if carreira.is_empty():
+		return {"ok":false,"motivo":"carreira_legada"}
+	if Profissoes.entrada(p,id).is_empty():
+		return {"ok":false,"motivo":"profissao_desconhecida"}
+	if nivel(p) < Profissoes.NIVEL_ESCOLHA:
+		return {"ok":false,"motivo":"nivel_insuficiente"}
+	if profissoes.has(p):
+		return {"ok":false,"motivo":"profissao_ja_escolhida"}
+	profissoes[p] = id
+	_ev("profissao_" + id)
+	return {"ok":true}
 
 func ganha_xp(p: String, q: int) -> bool:
 	var antes: int = nivel(p)
-	xp[p] = int(xp.get(p, 0)) + q
+	xp[p] = clampi(int(xp.get(p, 0)) + q,0,100000)
 	if nivel(p) > antes:
 		_ev("nivel_" + p)
 		return true
@@ -728,7 +745,11 @@ func proxima_feira() -> Dictionary:
 ## Preco de venda na remessa de HOJE: base do item, com o bonus da feira se o tipo for premiado (arredonda ao inteiro mais proximo).
 func preco_base_venda(item: String) -> int:
 	var base: int = int(Defs.ITENS.get(item, {}).get("venda", 0))
-	return base if carreira.is_empty() else Perfis.preco_venda(carreira, base)
+	if carreira.is_empty():
+		return base
+	var ajustado: int = Perfis.preco_venda(carreira,base)
+	var bonus: int = beneficio_profissional("venda_" + String(Defs.ITENS.get(item,{}).get("tipo","")))
+	return floori(float(ajustado) * (100.0+float(bonus))/100.0)
 
 func preco_venda(item: String) -> int:
 	var base: int = preco_base_venda(item)
@@ -1170,7 +1191,8 @@ func usar() -> Dictionary:
 		"coletar_recurso":
 			var rr: Dictionary = lay.recurso_de(String(ctx.recurso))
 			var it: String = String(rr.item)
-			inv[it] = int(inv.get(it, 0)) + int(rr.qtd) + nivel("coleta") / 6 + prog.extra_ferramenta(String(rr.get("ferramenta", "")))
+			var bonus_material: int = beneficio_profissional("material_extra") if it in ["madeira","pedra"] else 0
+			inv[it] = int(inv.get(it, 0)) + int(rr.qtd) + nivel("coleta") / 6 + prog.extra_ferramenta(String(rr.get("ferramenta", ""))) + bonus_material
 			recursos_colhidos[String(ctx.recurso)] = day
 			ganha_xp("coleta", 2)
 			prog.somar("coletou_" + it, int(rr.qtd))
@@ -1306,7 +1328,7 @@ func pesca_espera() -> float:
 	return maxf(0.8, 1.5 + float(_pesca_seed % 250) / 100.0 - 0.4 * float(prog.bonus_vara()))
 
 func pesca_janela() -> float:
-	return 0.7 + 0.08 * float(nivel("pesca")) + 0.15 * float(prog.bonus_vara())
+	return 0.7 + 0.08 * float(nivel("pesca")) + 0.15 * float(prog.bonus_vara()) + float(beneficio_profissional("janela_pesca_ms")) / 1000.0
 
 ## Estoque da lagoa (lazy: vazio = cheio no nivel de manejo atual, que cobre saves anteriores a MM17-H1).
 func _lagoa() -> Dictionary:
@@ -1394,6 +1416,7 @@ func energia_do_item(item: String) -> int:
 	var base: int = int(Defs.ITENS.get(item, {}).get("comer", 0))
 	if String(Defs.ITENS.get(item, {}).get("tipo", "")) == "prato":
 		base = int(round(float(base) * (1.0 + 0.05 * float(nivel("culinaria")) + 0.01 * float(prog.bonus_prato()))))
+		base = int(round(float(base) * (100.0 + float(beneficio_profissional("energia_prato"))) / 100.0))
 	return base
 
 ## Nivel de uma melhoria como o save declara (0 se ausente/malformado; a validacao de progresso recusa o resto).
@@ -1778,7 +1801,7 @@ func recolher_composto() -> Dictionary:
 ## Planejamento puro de consumo e rendimento; o jogador escolhe se a
 ## despensa da casa participa. A remessa nunca é fonte de ingredientes.
 func plano_receita(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Dictionary:
-	var plano: Dictionary = Receitas.planejar(id,lotes,inv,despensa,usar_despensa,prog.extra_fabricacao())
+	var plano: Dictionary = Receitas.planejar(id,lotes,inv,despensa,usar_despensa,prog.extra_fabricacao()+beneficio_profissional("fabricacao_extra"))
 	if plano.has("lotes") and not Receitas.disponivel(self,id):
 		plano.ok = false
 		plano.motivo = "receita_bloqueada"
@@ -2294,6 +2317,11 @@ func para_dict() -> Dictionary:
 		d.versao = Defs.SAVE_VERSION_MANEJO
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if not profissoes.is_empty():
+		d.versao = Defs.SAVE_VERSION_PROFISSOES
+		d.profissoes = profissoes.duplicate()
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2303,7 +2331,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2450,8 +2478,19 @@ static func validar(d: Variant) -> String:
 	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("estufa") or d.has("silo") or d.has("gado")):
 		return "obras em versao antiga"
 	var manejo: bool = int(d.versao) == Defs.SAVE_VERSION_MANEJO
+	if int(d.versao) > Defs.SAVE_VERSION_MANEJO and d.get("gado") is Array:
+		for z in d.gado:
+			if z is Dictionary and (z.has("bem_estar") or z.has("leite_extra")):
+				manejo = true
+				break
 	if manejo and (not d.has("gado") or not Perfis.valido(d.get("carreira", null))):
 		return "manejo de gado em save incompatível"
+	if d.has("profissoes") or int(d.versao) == Defs.SAVE_VERSION_PROFISSOES:
+		if int(d.versao) < Defs.SAVE_VERSION_PROFISSOES or not Perfis.valido(d.get("carreira",null)):
+			return "profissões em save incompatível"
+		var erro_prof: String = Profissoes.validar_estado(d.get("profissoes",null), d.get("xp",{}))
+		if erro_prof != "":
+			return erro_prof
 	if d.has("gado"):
 		var eg: String = Gado.validar(d.gado, int(d.dia), Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))), manejo)
 		if eg != "":
@@ -2522,6 +2561,7 @@ func de_dict(d: Variant) -> String:
 		return String(ajuste.erro)
 	inicio = String(d.get("inicio", "classico"))
 	carreira = d.get("carreira", {}).duplicate(true)
+	profissoes = d.get("profissoes", {}).duplicate()
 	compras_lojas = EstoquesLojas.normalizar(d.get("compras_lojas", {}))
 	mercado = {}
 	for k in d.get("mercado", {}):
