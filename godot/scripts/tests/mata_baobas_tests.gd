@@ -251,6 +251,12 @@ func rodar() -> void:
 				chegou = s3.vizinhos.celula("teo") == Vector2i(par[1])
 		check(chegou, "Teo caminha ate a mata no dia %d: celula %s em %.0f s (sem teleporte, salto max %.1f px)" % [int(par[0]), str(par[1]), t, salto])
 		check(salto <= 3.6, "Teo nao teleporta no percurso longo (salto max %.2f px)" % salto)
+	# ---- MM21-F: aloe colhido nao some - mostra sprite f2 (sem espiga) com mesma base; objeto segue condicionado ao recurso
+	var f1: Texture2D = load("res://art/sprites/aloe_f1.png")
+	var f2: Texture2D = load("res://art/sprites/aloe_f2.png")
+	check(f1 != null and f2 != null and absi(f1.get_width() - f2.get_width()) <= 6 and absi(f1.get_height() - f2.get_height()) <= 8, "aloe_f2 (colhido) existe e tem escala compativel com aloe_f1 (%s x %s)" % [str(f2.get_size()) if f2 else "-", str(f1.get_size()) if f1 else "-"])
+	var wv_src: String = FileAccess.get_file_as_string("res://scripts/world/world_view.gd")
+	check(wv_src.contains("_aloes") and wv_src.contains("sprites/aloe_f2"), "world_view troca a textura do aloe pelo estado de recurso (sem sumir)")
 	# ---- rebanho e pasto da fazenda intactos (regiao nova nao os afeta)
 	var gs = FarmSim.new()
 	check(gs.rebanho.cells.size() > 0 and Vector2i(gs.rebanho.cells.keys()[0]).x < 80, "pasto do rebanho permanece na fazenda (celulas %d)" % gs.rebanho.cells.size())

@@ -19010,6 +19010,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "a single thick green aloe vera leaf with small spiky edges and pale spots, inventory item icon, centered"
+  },
+  "sprites/aloe_f2": {
+   "file": "godot/art/sprites/aloe_f2.png",
+   "w": 26,
+   "h": 25,
+   "sha256": "6fd22617a0203468b8d82dfa5a63b17bcd56da2a711fa37ab7b7a6feb657e697",
+   "pixellab_job": "H2_aloe_f2:sync",
+   "ledger_id": "H2_aloe_f2",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "a cut aloe vera plant with only short green stumps left, harvested, small rosette of short broken stubs on dry soil, top"
   }
  }
 }

@@ -42,6 +42,7 @@ var _clima_vista: String = ""
 var _loc_clima: String = ""
 var _flores: Array = []
 var _flores_ids: Array = []
+var _aloes: Array = []   # MM21-F: {no, sp, id, f1, f2} - aloe colhido mostra sprite f2 (sem espiga) em vez de sumir
 var _pomares: Array = []   # MM13: {sp, id, f1, f2} - troca com/sem fruta conforme a safra
 var _moradores: Dictionary = {}   # id -> {no, sp, t}
 var _anim_t: float = 0.0
@@ -111,25 +112,25 @@ const SPRITES := {
 const SOMBRAS := {
 	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
-	"ravenala": {"rx": 13.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
+	"ravenala": {"rx": 13.0, "ry": 4.0, "a": 0.28, "dy": 1.0},
 	"bananeira": {"rx": 11.0, "ry": 3.5, "a": 0.2, "dy": 1.0},
-	"baoba": {"rx": 17.0, "ry": 5.0, "a": 0.22, "dy": 1.0},
+	"baoba": {"rx": 17.0, "ry": 5.0, "a": 0.30, "dy": 1.0},
 	"bambu": {"rx": 10.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"hibisco": {"rx": 9.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 	"flamboyant": {"rx": 16.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"mangueira": {"rx": 15.0, "ry": 5.0, "a": 0.22, "dy": 1.0},
-	"coqueiro": {"rx": 8.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
-	"acacia": {"rx": 14.0, "ry": 4.5, "a": 0.2, "dy": 1.0},
+	"coqueiro": {"rx": 8.0, "ry": 3.0, "a": 0.26, "dy": 1.0},
+	"acacia": {"rx": 14.0, "ry": 4.5, "a": 0.28, "dy": 1.0},
 	"frangipani": {"rx": 11.0, "ry": 4, "a": 0.2, "dy": 1.0},
-	"pandano": {"rx": 9.0, "ry": 3, "a": 0.18, "dy": 1.0},
+	"pandano": {"rx": 9.0, "ry": 3, "a": 0.26, "dy": 1.0},
 	"buganvilia": {"rx": 8.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
-	"aloe": {"rx": 6.0, "ry": 2, "a": 0.16, "dy": 1.0},
+	"aloe": {"rx": 6.0, "ry": 2, "a": 0.22, "dy": 1.0},
 	"pervinca": {"rx": 7.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
 	"samambaia": {"rx": 9.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
 	"cafeeiro": {"rx": 8.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
-	"tamarindo": {"rx": 15.0, "ry": 5.0, "a": 0.22, "dy": 1.0},
+	"tamarindo": {"rx": 14.0, "ry": 5.0, "a": 0.30, "dy": 1.0},
 	"jacaranda": {"rx": 14.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
-	"palmeira_rafia": {"rx": 12.0, "ry": 4.0, "a": 0.18, "dy": 1.0},
+	"palmeira_rafia": {"rx": 12.0, "ry": 4.0, "a": 0.26, "dy": 1.0},
 	"pomar": {"rx": 14.0, "ry": 4.5, "a": 0.2, "dy": 1.0},
 	"girassol": {"rx": 6.0, "ry": 2.0, "a": 0.16, "dy": 1.0},
 	"capim_alto": {"rx": 10.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
@@ -220,7 +221,10 @@ func iniciar(s: Object) -> void:
 		no.add_child(sp)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
-		if o.has("cond") and not String(o.tipo) in ["composteira", "reservatorio"]:
+		var f2_aloe: Texture2D = Art.tex("sprites/aloe_f2") if String(o.tipo) == "aloe" and o.has("cond") else null
+		if f2_aloe != null:
+			_aloes.append({"no": no, "sp": sp, "id": String(o.id), "f1": tx, "f2": f2_aloe, "pe": sp.position + Vector2(w * 0.5, h)})
+		elif o.has("cond") and not String(o.tipo) in ["composteira", "reservatorio"]:
 			_cond_nodes.append([String(o.id), no])
 		if String(o.tipo) == "composteira":
 			_comp_sp = sp
@@ -715,6 +719,11 @@ func _atualiza_condicionais() -> void:
 		var v: bool = sim.lay.ativo(String(e[0]))
 		if e[1].visible != v:
 			e[1].visible = v
+	for al in _aloes:
+		var alvo: Texture2D = al.f1 if sim.lay.ativo(String(al.id)) else al.f2
+		if al.sp.texture != alvo:
+			al.sp.texture = alvo
+			al.sp.position = al.pe - Vector2(alvo.get_width() * 0.5, alvo.get_height())   # mesma base/centro do pe nos dois estados
 
 ## Previa da obra: o sprite do projeto, translucido, na posicao do lote/ruina quando o dialogo de obra esta aberto (sim.previa_obra).
 func atualizar_previa() -> void:
