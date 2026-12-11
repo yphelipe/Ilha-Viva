@@ -10,6 +10,7 @@ const ManejoSolo = preload("res://scripts/sim/manejo_solo.gd")
 const Irrigacao = preload("res://scripts/sim/irrigacao.gd")
 const Aves = preload("res://scripts/sim/aves.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
+const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
@@ -483,10 +484,10 @@ func tick_mundo(dt: float) -> void:
 	var humanos: Array = _ocupadas_humanos_exterior()
 	var evitar_aves: Array = humanos + _ocupadas_zebus()
 	bando.sync(galinhas, evitar_aves)
-	bando.tick(dt, minute, clima, evitar_aves)
+	bando.tick(dt, minute, clima, evitar_aves, estacao())
 	if rebanho != null:
 		_sincroniza_gado()
-		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0), humanos + _ocupadas_aves())
+		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0), humanos + _ocupadas_aves(), clima, estacao())
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:
@@ -972,14 +973,16 @@ func status_gado() -> Dictionary:
 		var previsao: Dictionary = Gado.previsao(z, day, not carreira.is_empty())
 		leite_pronto += rendimento
 		var cel := Vector2i(-1, -1)
+		var rotina: String = "Aguarda espaço"
 		if rebanho != null:
 			for a in rebanho.donos:
 				if int(a.slot) == int(z.id) and bool(a.ativo):
 					cel = Vector2i(floori(float(a.pos.x) / Defs.TILE), floori(float(a.pos.y) / Defs.TILE))
+					rotina = rebanho.estado_rotina(a)
 					break
 		lista.append({"id": int(z.id), "nome": Gado.nome(int(z.id)), "afeto": int(z.afeto),
 			"alimentada": alimentada, "escovada": not Gado.pode_escovar(z, day),
-			"leite": rendimento, "celula": cel, "bem_estar": int(z.get("bem_estar", -1)), "novo_leite": int(previsao.novo_leite)})
+			"leite": rendimento, "celula": cel, "rotina": rotina, "bem_estar": int(z.get("bem_estar", -1)), "novo_leite": int(previsao.novo_leite)})
 	var vagas: int = Gado.vagas(obras)
 	var pendentes: int = int(entregas.get("zebu", 0))
 	var diario: int = (galinhas + (pintos.size() if not carreira.is_empty() else 0)) * Defs.RACAO_POR_GALINHA + gado.size() * Gado.RACAO_POR_ZEBU
@@ -1689,6 +1692,10 @@ func status_aves() -> Array:
 		a["nome"] = String(Aves.NOMES[id])
 		a["perfil"] = Aves.perfil(id)
 		a["alimentada"] = Aves.alimentada(id, galinhas, alimentadas, day)
+		a["rotina"] = "Aguarda espaço"
+		if bando != null and id < bando.birds.size():
+			var ave: Dictionary = bando.birds[id]
+			a["rotina"] = RotinaAnimais.rotulo(String(ave.get("fase","pasto")), String(ave.estado) == "descansando")
 		a["pode_cuidar"] = (perto_composto() or ave_no_alvo() == id) and int(a.ultimo_cuidado) != day
 	return r
 
