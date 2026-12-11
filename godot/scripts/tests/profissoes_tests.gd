@@ -72,6 +72,39 @@ func rodar() -> void:
 	cozinheiro.xp.culinaria = D.XP_NIVEL[5]
 	var energia: int = cozinheiro.energia_do_item("omelete")
 	check(cozinheiro.escolher_profissao("culinaria","cozinheiro").ok and cozinheiro.energia_do_item("omelete") == roundi(float(energia)*1.1),"energia maior sem alterar preço")
+	# Exercita os efeitos restantes nas operações reais.
+	for caso in [["agricultura","criador","ovo"],["pesca","comerciante_peixe","truta"],["coleta","feirante","laranja"]]:
+		var mercador = nova()
+		mercador.xp[caso[0]] = D.XP_NIVEL[5]
+		var preco: int = mercador.preco_base_venda(caso[2])
+		check(mercador.escolher_profissao(caso[0],caso[1]).ok and mercador.preco_base_venda(caso[2]) == roundi(float(preco)*1.08),"benefício real de venda "+String(caso[1]))
+	var coletor = nova()
+	coletor.xp.coleta = D.XP_NIVEL[5]
+	check(coletor.escolher_profissao("coleta","extrativista").ok,"coletor especializado")
+	var colheu: bool = false
+	for o in coletor.lay.objects:
+		var rec: Dictionary = o.get("recurso",{})
+		if not rec.get("item","") in ["madeira","pedra"]:
+			continue
+		var alvo := Vector2i(int(o.x),int(o.y))
+		for dir in D.DIRS:
+			var pe: Vector2i = alvo-Vector2i(D.DIRS[dir])
+			coletor.pos = F._centro(pe)
+			coletor.facing = dir
+			coletor.tool_idx = D.TOOLS.find(rec.ferramenta)
+			if not coletor._pe_livre(coletor.pos):
+				continue
+			var ctx: Dictionary = coletor.contexto()
+			if ctx.get("tipo","") != "coletar_recurso" or ctx.get("recurso","") != o.id or not ctx.ok:
+				continue
+			var id: String = String(rec.item)
+			var qtd0: int = int(coletor.inv.get(id,0))
+			var qtd: int = int(rec.qtd) + coletor.nivel("coleta")/6 + coletor.prog.extra_ferramenta(String(rec.ferramenta)) + 1
+			colheu = coletor.usar().ok and int(coletor.inv.get(id,0)) == qtd0+qtd
+			break
+		if colheu:
+			break
+	check(colheu,"coletor recebe bônus ao usar ferramenta no recurso real")
 	# Teste de cotação antiga por força bruta versus cálculo limitado.
 	for id in ["nabo","ovo","truta","flor","omelete"]:
 		for sat in [0,1,5,10,18,50,100000]:
