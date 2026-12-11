@@ -965,11 +965,11 @@ func status_gado() -> Dictionary:
 	var leite_pronto: int = 0
 	for z in gado:
 		var alimentada: bool = Gado.alimentada(z, day)
-		var n: int = int(z.leite)
 		if not alimentada:
 			falta += Gado.RACAO_POR_ZEBU
 		# A previsao reflete a regra real de ordenha, inclusive o bonus de afeto.
-		var rendimento: int = n + (1 if n > 0 and int(z.afeto) >= Gado.AFETO_GENEROSA else 0)
+		var rendimento: int = Gado.rendimento(z)
+		var previsao: Dictionary = Gado.previsao(z, day, not carreira.is_empty())
 		leite_pronto += rendimento
 		var cel := Vector2i(-1, -1)
 		if rebanho != null:
@@ -979,7 +979,7 @@ func status_gado() -> Dictionary:
 					break
 		lista.append({"id": int(z.id), "nome": Gado.nome(int(z.id)), "afeto": int(z.afeto),
 			"alimentada": alimentada, "escovada": not Gado.pode_escovar(z, day),
-			"leite": rendimento, "celula": cel})
+			"leite": rendimento, "celula": cel, "bem_estar": int(z.get("bem_estar", -1)), "novo_leite": int(previsao.novo_leite)})
 	var vagas: int = Gado.vagas(obras)
 	var pendentes: int = int(entregas.get("zebu", 0))
 	var diario: int = (galinhas + (pintos.size() if not carreira.is_empty() else 0)) * Defs.RACAO_POR_GALINHA + gado.size() * Gado.RACAO_POR_ZEBU
@@ -1005,7 +1005,7 @@ func _ctx_zebu(slot: int) -> Dictionary:
 	var nm: String = Gado.nome(slot)
 	var base: Dictionary = {"zebu": slot, "nome_zebu": nm}
 	if int(z.leite) > 0:
-		base.merge({"tipo": "ordenhar_zebu", "rotulo": "Ordenhar %s (%d)" % [nm, int(z.leite)], "ok": true})
+		base.merge({"tipo": "ordenhar_zebu", "rotulo": "Ordenhar %s (%d)" % [nm, Gado.rendimento(z)], "ok": true})
 	elif not Gado.alimentada(z, day):
 		base.merge({"tipo": "alimentar_zebu", "rotulo": "Dar ração a %s (%d)" % [nm, int(inv.get("racao", 0))], "ok": int(inv.get("racao", 0)) >= Gado.RACAO_POR_ZEBU})
 	elif Gado.pode_escovar(z, day):
@@ -2099,9 +2099,11 @@ func dormir(tarde: bool) -> void:
 	Compostagem.noite(composto, alimentadas)
 	aves = Aves.noite(aves, galinhas, alimentadas, day)
 	if not gado.is_empty():
-		var rg: Dictionary = Gado.noite(gado, day)
+		var rg: Dictionary = Gado.noite(gado, day, not carreira.is_empty())
 		if int(rg.leite) > 0:
 			_ev("leite_pronto")
+		if not carreira.is_empty() and int(rg.fome) > 0:
+			_ev("gado_sem_racao")
 	alimentadas = 0
 	# pintinhos crescem; ovos no ninho chocam
 	var crescimento: Dictionary = Aves.crescer_pintos(pintos, pintos_alimentados, day, not carreira.is_empty())
@@ -2160,7 +2162,7 @@ func dormir(tarde: bool) -> void:
 						var livre: int = 0
 						while _gado_tem_id(livre):
 							livre += 1
-						gado.append(Gado.novo(livre, day))
+						gado.append(Gado.novo(livre, day, not carreira.is_empty()))
 				_sincroniza_gado()
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
 			_: inv[k] = int(inv.get(k, 0)) + q
@@ -2240,6 +2242,10 @@ func para_dict() -> Dictionary:
 		d.pintos_alimentados = pintos_alimentados
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if Gado.manejo_ativo(gado):
+		d.versao = Defs.SAVE_VERSION_MANEJO
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2249,7 +2255,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS]:
+	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2392,8 +2398,11 @@ static func validar(d: Variant) -> String:
 			return "entrega negativa"
 	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("estufa") or d.has("silo") or d.has("gado")):
 		return "obras em versao antiga"
+	var manejo: bool = int(d.versao) == Defs.SAVE_VERSION_MANEJO
+	if manejo and (not d.has("gado") or not Perfis.valido(d.get("carreira", null))):
+		return "manejo de gado em save incompatível"
 	if d.has("gado"):
-		var eg: String = Gado.validar(d.gado, int(d.dia), Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))))
+		var eg: String = Gado.validar(d.gado, int(d.dia), Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))), manejo)
 		if eg != "":
 			return eg
 	if d.has("obras"):
