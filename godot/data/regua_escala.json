@@ -1044,6 +1044,7 @@
  },
  "personagens": {
   "fazendeira_b": "protagonista",
+  "fazendeiro_b": "protagonista",
   "teo": "morador_adulto",
   "zebu_f1": "bovino_zebu",
   "bento": "morador_adulto",

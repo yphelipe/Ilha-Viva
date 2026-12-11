@@ -45,16 +45,17 @@ def gerar(assets):
 
 def validar(d, assets):
     atores = d["atores"]
-    for id_ in ("fazendeira_b", "teo", "bento", "lucia", "zebu_f1"):
+    for id_ in ("fazendeira_b", "fazendeiro_b", "teo", "bento", "lucia", "zebu_f1"):
         a = atores[id_]
         dirs = ["north", "south", a["lado_base"]] if a["lado_base"] else CARD
         for dr in dirs:
             assert dr in a["idle"], (id_, "idle", dr)
             assert a["clips"]["walk"]["direcoes"].get(dr), (id_, "walk", dr)
-    for nome in ("hoe", "water", "harvest", "chop", "mine", "scythe"):
-        c = atores["fazendeira_b"]["clips"][nome + "_v2"]
-        assert not c["loop"] and c["fps"] > 0
-        assert all(c["direcoes"].get(dr) for dr in CARD), nome
+    for rig in ("fazendeira_b", "fazendeiro_b"):
+        for nome in ("hoe", "water", "harvest", "chop", "mine", "scythe"):
+            c = atores[rig]["clips"][nome + "_v2"]
+            assert not c["loop"] and c["fps"] > 0
+            assert all(c["direcoes"].get(dr) for dr in CARD), (rig, nome)
     usados = []
     for a in atores.values():
         usados.extend(a["idle"].values())

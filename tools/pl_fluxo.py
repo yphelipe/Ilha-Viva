@@ -125,6 +125,9 @@ ACOES = {
     "hoe": "tilling soil: raises a small garden hoe over the shoulder with both hands, swings it down in front of the feet to dig into the ground, then lifts it back to ready",
     "water": "watering plants: holds a small metal watering can with one hand out in front, tilts it down so water pours for a moment, then returns it upright",
     "harvest": "harvesting a plant: crouches slightly, reaches down in front with one hand to pull a vegetable, then stands and holds it up briefly",
+    "chop": "chopping wood: raises a small hand axe over the shoulder with both hands, swings it down in front of the feet to strike a log, then lifts it back to ready",
+    "mine": "breaking rock: raises a small pickaxe over the shoulder with both hands, swings it down in front of the feet to strike a stone, then lifts it back to ready",
+    "scythe": "cutting grass: holds a small curved scythe with both hands out to one side, sweeps it across in front of the feet in a wide arc, then returns it to ready",
 }
 
 

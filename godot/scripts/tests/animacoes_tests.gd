@@ -34,6 +34,8 @@ func _init() -> void:
 		w.sim.facing = dir
 		for estado in ["hoe", "water", "harvest", "chop", "mine", "scythe"]:
 			var fs: Array = A.quadros("fazendeira_b", estado, dir)
+			var fm: Array = A.quadros("fazendeiro_b", estado, dir)
+			check(fm.size() == fs.size() and String(fm[0]).contains("fazendeiro_b/anim_" + estado + "_v2/"), "rig masculino: mesmas acoes e quadros: " + estado + "/" + dir)
 			check(fs.size() == 9 and String(fs[0]).contains("_v2/"), "ação prioriza versão nova: " + estado + "/" + dir)
 			var t: float = w.tocar_acao(estado)
 			check(is_equal_approx(t, 9.0 / 14.0) and w.acao_ativa(), "duração compartilhada: " + estado + "/" + dir)
@@ -53,8 +55,17 @@ func _init() -> void:
 	ruim.versao = Defs.SAVE_VERSION_AVATAR
 	ruim.avatar = "teo"
 	check(S.validar(ruim) != "", "NPC nao vira avatar")
+	check(Avatares.disponivel("masculino"), "rig masculino completo (idle, walk e seis acoes em quatro direcoes)")
+	check(Avatares.previa("masculino") != null and Avatares.previa("masculino") != Avatares.previa("feminino"), "previa masculina propria, distinta da feminina")
 	if Avatares.disponivel("masculino"):
 		w.sim.avatar = "masculino"
+		for dir2 in ["baixo", "cima", "esq", "dir"]:
+			w.sim.facing = dir2
+			for estado2 in ["hoe", "water", "harvest", "chop", "mine", "scythe"]:
+				var t2: float = w.tocar_acao(estado2)
+				var ult2: Texture2D = w._tex_jogador(estado2, dir2, t2 + 10.0)
+				var fm2: Array = A.quadros("fazendeiro_b", estado2, dir2)
+				check(ult2 != null and ult2 == Art.tex(String(fm2.back())), "avatar masculino usa o proprio rig na acao: " + estado2 + "/" + dir2)
 		var novo: Dictionary = w.sim.para_dict()
 		var carregado = S.new()
 		check(novo.versao == Defs.SAVE_VERSION_AVATAR and carregado.de_dict(novo) == "" and carregado.avatar == "masculino", "avatar masculino persiste no v13")
