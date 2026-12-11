@@ -84,14 +84,16 @@ func rodar() -> void:
 	var colheu: bool = false
 	for o in coletor.lay.objects:
 		var rec: Dictionary = o.get("recurso",{})
-		if not rec.get("item","") in ["madeira","pedra"]:
+		# Recursos antigos coletados à mão não possuem o campo ferramenta.
+		var ferramenta: String = String(rec.get("ferramenta",""))
+		if not rec.get("item","") in ["madeira","pedra"] or not ferramenta in D.FERRAMENTAS_RECURSO:
 			continue
 		var alvo := Vector2i(int(o.x),int(o.y))
 		for dir in D.DIRS:
 			var pe: Vector2i = alvo-Vector2i(D.DIRS[dir])
 			coletor.pos = F._centro(pe)
 			coletor.facing = dir
-			coletor.tool_idx = D.TOOLS.find(rec.ferramenta)
+			coletor.tool_idx = D.TOOLS.find(ferramenta)
 			if not coletor._pe_livre(coletor.pos):
 				continue
 			var ctx: Dictionary = coletor.contexto()
@@ -99,7 +101,7 @@ func rodar() -> void:
 				continue
 			var id: String = String(rec.item)
 			var qtd0: int = int(coletor.inv.get(id,0))
-			var qtd: int = int(rec.qtd) + coletor.nivel("coleta")/6 + coletor.prog.extra_ferramenta(String(rec.ferramenta)) + 1
+			var qtd: int = int(rec.qtd) + coletor.nivel("coleta")/6 + coletor.prog.extra_ferramenta(ferramenta) + 1
 			colheu = coletor.usar().ok and int(coletor.inv.get(id,0)) == qtd0+qtd
 			break
 		if colheu:
