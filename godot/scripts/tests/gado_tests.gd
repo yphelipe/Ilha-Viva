@@ -157,6 +157,68 @@ func rodar() -> void:
 	for i in range(60):
 		rb.tick(0.1, 600.0, p0 + Vector2(10, 0))
 	check(dono.pos == p0 and dono.estado == "pastar", "perto do jogador o dono fica parado, nao foge")
+	# --- MM18-P2: abrigo fisico. A noite o zebu comprado CAMINHA ate ao lado do portao do celeiro: sem teleporte, sem sumir, portao humano livre.
+	var sa = FarmSim.new()
+	sa.gold = 5000
+	check(sa._celulas_abrigo_celeiro().is_empty(), "sem celeiro pronto nao ha abrigo")
+	_celeiro(sa)
+	var abr: Array = sa._celulas_abrigo_celeiro()
+	var portao: Array = []
+	for o in sa.lay.objects:
+		if String(o.id) == "celeiro_sul_a":
+			for g in o.gatilhos:
+				portao.append(Vector2i(int(o.x) + int(g.dx), int(o.y) + int(g.dy)))
+	check(abr.size() == 2 and portao.size() == 2, "duas celulas de abrigo e dois gatilhos de portao")
+	var cobertas: Array = []
+	for c in abr:
+		check(not portao.has(c) and sa.lay.terreno(c) == "g" and not sa.lay.bloqueada(c), "abrigo em campina livre e fora do portao humano: %s" % [c])
+	sa.comprar("zebu")
+	sa.dormir(false)
+	check(sa.gado.size() == 1, "zebu comprado")
+	var rb2 = sa.rebanho
+	check(rb2.pontos_abrigo.size() == 2, "rebanho recebeu as celulas de abrigo")
+	var dono2: Dictionary = {}
+	for a in rb2.donos:
+		if bool(a.ativo):
+			dono2 = a
+	check(not dono2.is_empty(), "zebu-dono ativo no pasto")
+	var anterior: Vector2 = dono2.pos
+	var maior_salto: float = 0.0
+	var chegou: bool = false
+	var sempre_ativo: bool = true
+	var passos_ida: int = 0
+	for i in range(9000):
+		passos_ida += 1
+		rb2.tick(0.25, 1380.0, Vector2(-9999.0, -9999.0))
+		maior_salto = maxf(maior_salto, anterior.distance_to(dono2.pos))
+		anterior = dono2.pos
+		sempre_ativo = sempre_ativo and bool(dono2.ativo)
+		var cel: Vector2i = Vector2i(floori(float(dono2.pos.x) / 16.0), floori(float(dono2.pos.y) / 16.0))
+		if abr.has(cel):
+			chegou = true
+			break
+	check(sempre_ativo, "o zebu nunca desaparece no trajeto")
+	check(maior_salto <= Rebanho.VEL_ANDAR * 0.25 + 0.01, "nenhum teleporte: maior passo %.2f px" % maior_salto)
+	check(chegou, "ao anoitecer o zebu chegou caminhando ao abrigo do celeiro")
+	# amanhecer: volta ao pasto normal (sem ficar preso ao abrigo)
+	var tempo_ida: float = float(passos_ida) * 0.25
+	var voltou: bool = false
+	anterior = dono2.pos
+	maior_salto = 0.0
+	for i in range(9000):
+		rb2.tick(0.25, 600.0, Vector2(-9999.0, -9999.0))
+		maior_salto = maxf(maior_salto, anterior.distance_to(dono2.pos))
+		anterior = dono2.pos
+		sempre_ativo = sempre_ativo and bool(dono2.ativo)
+		if rb2.cells.has(Vector2i(floori(float(dono2.pos.x) / 16.0), floori(float(dono2.pos.y) / 16.0))):
+			voltou = true
+			break
+	check(String(dono2.fase) == "pasto" and bool(dono2.ativo) and sempre_ativo, "de dia volta ao pasto, ainda ativo")
+	check(voltou and maior_salto <= Rebanho.VEL_ANDAR * 0.25 + 0.01, "volta ao pasto caminhando, sem teleporte (maior passo %.2f px)" % maior_salto)
+	print("GADO_ABRIGO ida=%.0fs corredor=%d celulas" % [tempo_ida, rb2.corredor.size()])
+	var salvo: Dictionary = JSON.parse_string(JSON.stringify(sa.para_dict()))
+	var rec = FarmSim.new()
+	check(rec.de_dict(salvo) == "" and rec.rebanho.pontos_abrigo.size() == 2 and rec.gado.size() == 1, "save/carga restaura gado e abrigo")
 	print("GADO checks=%d falhas=%d" % [checks, falhas])
 	print("GADO_OK" if falhas == 0 else "GADO_FALHA")
 	quit(1 if falhas > 0 else 0)

@@ -21,6 +21,8 @@ var donos: Array[Dictionary] = []            # MM17-H1: zebus comprados (baias d
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _ocupadas: Array = []
 var pontos_descanso: Array[Vector2i] = []
+var corredor: Dictionary = {}                # MM18-P2: celulas extras (campina/estrada) que ligam o pasto ao abrigo; so zebus comprados as usam
+var pontos_abrigo: Array[Vector2i] = []      # MM18-P2: celulas de campina ao lado do portao do celeiro (so zebus comprados, a noite); portao humano fica livre
 
 func _init(layout: Object, n: int = 2, ocupadas: Array = []) -> void:
 	lay = layout
@@ -90,7 +92,7 @@ func ativar_em_livre(a: Dictionary, preferido: Vector2) -> bool:
 	for c in cs:
 		pontos.append(Vector2(c * T) + Vector2(8, 8))
 	for p in pontos:
-		if _mov_livre(a, p):
+		if _mov_livre(a, p, true):                 # ativacao: sempre dentro do pasto (o corredor so serve ao trajeto)
 			a.pos = p
 			a.alvo = p
 			a.estado = "pastar"
@@ -99,6 +101,67 @@ func ativar_em_livre(a: Dictionary, preferido: Vector2) -> bool:
 	return false
 
 ## Somente a entrega/ativação inicial busca outro lugar; caminhada nunca teleporta.
+## Abrigo fisico: os zebus comprados recolhem-se a noite ao lado do portao do celeiro, caminhando por um corredor real
+## (campina ou estrada livre, 3 celulas de largura) que parte do pasto. Sem corredor alcancavel nao ha abrigo (e nada some).
+func definir_abrigo(celulas: Array) -> void:
+	var pedido: Array[Vector2i] = []
+	for c in celulas:
+		pedido.append(Vector2i(c))
+	if pedido == _abrigo_pedido:
+		return
+	_abrigo_pedido = pedido
+	pontos_abrigo = []
+	corredor = {}
+	if not pedido.is_empty():
+		_calcular_corredor(pedido)
+	for a in donos:
+		a.erase("alvo_descanso")
+		a.rota_descanso = []
+
+var _abrigo_pedido: Array[Vector2i] = []
+
+func _centro_corredor_livre(c: Vector2i) -> bool:
+	if c.x < 0 or c.y < 0 or c.x >= lay.w or c.y >= lay.h:
+		return false
+	for v in Pegada.celulas(Pegada.zebu(Vector2(c * T) + Vector2(8, 8))):
+		if v.x < 0 or v.y < 0 or v.x >= lay.w or v.y >= lay.h or lay.bloqueada(v):
+			return false
+		if not String(lay.terreno(v)) in ["g", "p"]:
+			return false
+	return true
+
+func _calcular_corredor(alvos: Array[Vector2i]) -> void:
+	var pais: Dictionary = {}
+	var fila: Array[Vector2i] = []
+	for c in cells.keys():
+		pais[c] = c
+		fila.append(c)
+	var i: int = 0
+	while i < fila.size():
+		var c: Vector2i = fila[i]
+		i += 1
+		for d in DIRS:
+			var v: Vector2i = c + d
+			if pais.has(v) or not _centro_corredor_livre(v):
+				continue
+			pais[v] = c
+			fila.append(v)
+	for t in alvos:
+		if not pais.has(t) or not _centro_corredor_livre(t):
+			continue
+		pontos_abrigo.append(t)
+		var cur: Vector2i = t
+		while true:
+			for v in Pegada.celulas(Pegada.zebu(Vector2(cur * T) + Vector2(8, 8))):
+				if not cells.has(v):
+					corredor[v] = true
+			if pais[cur] == cur:
+				break
+			cur = pais[cur]
+
+func _regiao_tem(c: Vector2i, dono: bool) -> bool:
+	return cells.has(c) or (dono and corredor.has(c))
+
 func sync_donos(gado: Array, ocupadas: Array = []) -> void:
 	_ocupadas = ocupadas.duplicate()
 	var ativos: Dictionary = {}
@@ -115,15 +178,15 @@ func _livre_celula(c: Vector2i) -> bool:
 	return lay.terreno(c) == "g" and not lay.bloqueada(c)
 
 ## O corpo ocupa ~2 celulas de largura: o pe so e livre se as 4 quinas (+-12 px, +-3 px) estao na campina e fora de obstaculos.
-func pe_livre(p: Vector2) -> bool:
+func pe_livre(p: Vector2, dono: bool = false) -> bool:
 	for c in Pegada.celulas(Pegada.zebu(p)):
-		if not cells.has(c) or lay.bloqueada(c):
+		if not _regiao_tem(c, dono) or lay.bloqueada(c):
 			return false
 	return true
 
-func _mov_livre(a: Dictionary, p: Vector2) -> bool:
+func _mov_livre(a: Dictionary, p: Vector2, so_pasto: bool = false) -> bool:
 	var corpo: Rect2 = Pegada.zebu(p)
-	if not pe_livre(p) or Pegada.conflita(corpo, _ocupadas):
+	if not pe_livre(p, bool(a.get("dono", false)) and not so_pasto) or Pegada.conflita(corpo, _ocupadas):
 		return false
 	for outro in animais + donos:
 		if String(outro.id) != String(a.id) and bool(outro.get("ativo", true)) and corpo.intersects(Pegada.zebu(Vector2(outro.pos))):
@@ -170,7 +233,8 @@ func _reservado(a: Dictionary, p: Vector2) -> bool:
 
 func _rota_descanso(a: Dictionary) -> Array:
 	var ini := Vector2i(floori(float(a.pos.x) / T), floori(float(a.pos.y) / T))
-	if not cells.has(ini):
+	var dono: bool = bool(a.get("dono", false))
+	if not _regiao_tem(ini, dono):
 		return []
 	var fila: Array[Vector2i] = [ini]
 	var pais: Dictionary = {ini: ini}
@@ -180,7 +244,7 @@ func _rota_descanso(a: Dictionary) -> Array:
 		cursor += 1
 		for d in DIRS:
 			var v: Vector2i = c + d
-			if pais.has(v) or not cells.has(v):
+			if pais.has(v) or not _regiao_tem(v, dono):
 				continue
 			var p: Vector2 = Vector2(v * T) + Vector2(8,8)
 			if not _mov_livre(a, p):
@@ -189,7 +253,14 @@ func _rota_descanso(a: Dictionary) -> Array:
 			fila.append(v)
 	var melhor: Vector2i = Vector2i(-1,-1)
 	var dist: float = INF
-	for c in pontos_descanso:
+	var alvos: Array[Vector2i] = pontos_descanso
+	if dono and String(a.get("fase", "pasto")) == "noite" and not pontos_abrigo.is_empty():
+		alvos = pontos_abrigo
+	elif dono and not cells.has(ini):
+		alvos = []                                # fora do pasto (abrigo): volta a campina por rota real
+		for c in cells.keys():
+			alvos.append(c)
+	for c in alvos:
 		if not pais.has(c):
 			continue
 		var p: Vector2 = Vector2(c * T) + Vector2(8,8)
@@ -300,7 +371,8 @@ func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = [], clim
 	for a in donos:
 		if bool(a.ativo):
 			_fase(a, fase)
-			if fase != "pasto" and a.pos.distance_to(jogador) >= DIST_OLHAR:
+			var fora_do_pasto: bool = not cells.has(Vector2i(floori(float(a.pos.x) / T), floori(float(a.pos.y) / T)))
+			if (fase != "pasto" or fora_do_pasto) and a.pos.distance_to(jogador) >= DIST_AFASTAR:
 				_descansar(a, dt)
 			else:
 				_tick_dono(a, dt, noite, jogador)

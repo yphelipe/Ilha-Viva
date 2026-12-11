@@ -9,6 +9,9 @@ OK: a jogadora fica onde estava (nao andou nem teleportou)
 OK: as duas falam
 OK: Teo tem retrato PixelLab
 OK: Lucia tem retrato PixelLab (H1_retrato_lucia_b, candidato nao aprovado)
+OK: catalogo de retratos distingue os moradores
+OK: expressao ainda sem arte usa o neutro da propria Lucia
+OK: nenhum placeholder ou retrato de outro ator
 OK: antes da chegada do Teo a cena social nao toca (a intro nao e atropelada)
 OK: com a chegada vista e a Lucia parada perto: toca
 OK: jogadora longe (12 celulas): nao toca
@@ -21,5 +24,5 @@ OK: depois de vista, nunca mais dispara
 OK: save carrega sem erro ()
 OK: save/load preserva a cena vista e a amizade
 OK: e continua sem disparar de novo
-21 checks, 0 falhas
+24 checks, 0 falhas
 CENA_SOCIAL_OK

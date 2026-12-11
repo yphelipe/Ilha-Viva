@@ -69,7 +69,7 @@ func rodar() -> void:
 				problemas += 1
 				continue
 			var corpo: Rect2 = P.zebu(Vector2(a.pos))
-			if not s.rebanho.pe_livre(Vector2(a.pos)):
+			if not s.rebanho.pe_livre(Vector2(a.pos), bool(a.get("dono", false))):   # MM18-P2: zebu comprado pode usar o corredor de manejo
 				problemas += 1
 			for b in rr:
 				if corpo.intersects(b):

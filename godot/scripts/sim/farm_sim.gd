@@ -978,7 +978,27 @@ func _gado_tem_id(id: int) -> bool:
 
 func _sincroniza_gado() -> void:
 	if rebanho != null:
+		rebanho.definir_abrigo(_celulas_abrigo_celeiro())
 		rebanho.sync_donos(gado, _ocupadas_humanos_exterior() + _ocupadas_aves())
+
+## Celulas de campina a esquerda e a direita do portao do celeiro construido (nunca as do portao humano). Vazio sem celeiro pronto.
+func _celulas_abrigo_celeiro() -> Array:
+	if not ObrasProp.pronta(obras, "celeiro"):
+		return []
+	var lote: String = String(obras.get("celeiro", {}).get("lote", ""))
+	for o in lay.objects:
+		if String(o.tipo) != "celeiro" or not String(o.id).ends_with(lote):
+			continue
+		var xs: Array = []
+		var y: int = 0
+		for g in o.get("gatilhos", []):
+			if String(g.tipo) == "sala:celeiro":
+				xs.append(int(o.x) + int(g.dx))
+				y = int(o.y) + int(g.dy)
+		if xs.is_empty():
+			return []
+		return [Vector2i(int(xs.min()) - 2, y), Vector2i(int(xs.max()) + 2, y)]
+	return []
 
 ## Ficha consultavel em qualquer lugar: nao alimenta, nao ordenha e nao modifica o save.
 func status_gado() -> Dictionary:
