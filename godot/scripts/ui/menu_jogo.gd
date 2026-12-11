@@ -382,7 +382,12 @@ func _gado() -> void:
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), "%s | %s" % ["Alimentada" if a.alimentada else "Precisa de ração", "Escovada" if a.escovada else "Sem escovação"])
 		var c: Vector2i = a.celula
 		var local: String = "Campina leste (%d, %d)" % [c.x + 1, c.y + 1] if c.x >= 0 else "Local não identificado"
+		if int(a.bem_estar) >= 0:
+			local = "%s | Bem-estar %d/100" % [local, a.bem_estar]
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 24), local)
+		if int(a.bem_estar) >= 0:
+			# Previsão considera o estado de cuidado atual e espaço de armazenamento.
+			Estilo.rotulo(corpo, fonte, Vector2(220, y), "Amanhã +%d" % int(a.novo_leite), verde)
 		var ctx: Dictionary = sim.contexto()
 		var alvo: bool = int(ctx.get("zebu", -1)) == id
 		var rot: String = {"alimentar_zebu": "Alimentar", "escovar_zebu": "Escovar", "ordenhar_zebu": "Ordenhar"}.get(String(ctx.get("tipo", "")), "Cuidar") if alvo else "Aproxime-se"
