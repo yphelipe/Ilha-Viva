@@ -369,6 +369,7 @@ jobs:
           grep -qx CORREIO_OK correio.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' correio.log; then exit 1; fi
       - name: "MM18 - especializações, progressão e save"
+        timeout-minutes: 3
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/profissoes_tests.gd 2>&1 | tee profissoes.log
           grep -qx PROFISSOES_OK profissoes.log
