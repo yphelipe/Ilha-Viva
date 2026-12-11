@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "nivel_escolha": 5,
+  "nivel_mestre": 10,
+  "pericias": {
+    "agricultura": [
+      {
+        "id": "horticultor",
+        "nome": "Horticultor",
+        "efeito": "venda_cultura",
+        "graus": [
+          8,
+          12
+        ],
+        "descricao": "Culturas: +8% na venda; +12% no nível 10."
+      },
+      {
+        "id": "criador",
+        "nome": "Criador rural",
+        "efeito": "venda_animal",
+        "graus": [
+          8,
+          12
+        ],
+        "descricao": "Ovos e leite: +8% na venda; +12% no nível 10."
+      }
+    ],
+    "pesca": [
+      {
+        "id": "comerciante_peixe",
+        "nome": "Mercador de pescado",
+        "efeito": "venda_peixe",
+        "graus": [
+          8,
+          12
+        ],
+        "descricao": "Peixes: +8% na venda; +12% no nível 10."
+      },
+      {
+        "id": "pescador_calmo",
+        "nome": "Pescador paciente",
+        "efeito": "janela_pesca_ms",
+        "graus": [
+          200,
+          350
+        ],
+        "descricao": "Fisgada: +0,20 s de janela; +0,35 s no nível 10."
+      }
+    ],
+    "coleta": [
+      {
+        "id": "feirante",
+        "nome": "Feirante",
+        "efeito": "venda_coleta",
+        "graus": [
+          8,
+          12
+        ],
+        "descricao": "Frutas e flores: +8% na venda; +12% no nível 10."
+      },
+      {
+        "id": "extrativista",
+        "nome": "Coletor de materiais",
+        "efeito": "material_extra",
+        "graus": [
+          1,
+          2
+        ],
+        "descricao": "Madeira e pedra: +1 por coleta; +2 no nível 10."
+      }
+    ],
+    "culinaria": [
+      {
+        "id": "cozinheiro",
+        "nome": "Cozinheiro de campo",
+        "efeito": "energia_prato",
+        "graus": [
+          10,
+          15
+        ],
+        "descricao": "Pratos: +10% de energia; +15% no nível 10."
+      },
+      {
+        "id": "artesao_insumos",
+        "nome": "Artesão de insumos",
+        "efeito": "fabricacao_extra",
+        "graus": [
+          1,
+          2
+        ],
+        "descricao": "Ração e adubo: +1 por lote; +2 no nível 10."
+      }
+    ]
+  }
+}
