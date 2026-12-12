@@ -747,3 +747,7 @@ Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_el
 ## Identidade cromática e variedade controlada (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_CROMATICA.md e godot/data/identidade_regioes.json. Diferenciar regiões, edifícios, interiores, objetos, elenco e UI por material, forma, função e cores coerentes, sem saturação excessiva ou filtros que substituam a arte. Paleta base comum com acentos locais contidos. Comparar cenas fixas no zoom real; revisão humana obrigatória. Toda arte de produção PixelLab, com reserva, tetos, procedência e aprovação vigentes. A iluminação regional é candidata, não aprovação de novas famílias. Preservar o trabalho concorrente e executar regioes_visuais_tests.gd.
+
+
+## MM32-J3a | Retomada da identidade cromática
+Candidata e439995: CI 49022466601 falhou por inferência de tipo em regioes_visuais_tests.gd, corrigida sem reduzir critérios. Ver DIRETRIZ_PERMANENTE_IDENTIDADE_CROMATICA.md. Nova CI e inspeção visual obrigatórias; branch Codex preservada.

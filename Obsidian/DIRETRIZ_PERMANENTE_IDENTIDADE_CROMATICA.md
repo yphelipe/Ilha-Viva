@@ -45,3 +45,8 @@ Antes de lotes pagos: conferir saldo, tetos e autorizações; aprovar amostra no
 ## Continuidade
 
 Esta branch parte de 9c242cb e não inclui receitas flexíveis/beneficiamento de Jarbas, que aguardam consolidação com o desconto de Vola no trabalho do Codex. Não sobrescrever arquivos concorrentes. Zero créditos e nenhuma promoção de artes nesta entrega. A CI da candidata, análise visual e teste físico Android permanecem necessários.
+
+
+## Retomada MM32-J3a | 12/12/2026
+
+CI 49022466601 de e439995 falhou na etapa QA em cena real, ao carregar regioes_visuais_tests.gd: Godot 4.6.3 não infere o tipo de q quando o deslocamento vem de um Array sem tipo. Correção: declarar q como Vector2i e converter explicitamente off. Não foram relaxadas as verificações de limites, transições, save ou comparações visuais. A nova CI deve ser conferida antes de integrar. Zero créditos PixelLab; nenhuma arte promovida.

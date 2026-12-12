@@ -53,7 +53,7 @@ func rodar() -> void:
 			valores[campo.get_pixel(x,y).to_rgba32()]=true
 			check(c.x>=L.MINIMO.x-0.00001 and c.x<=L.MAXIMO.x+0.00001 and c.y>=L.MINIMO.y-0.00001 and c.y<=L.MAXIMO.y+0.00001 and c.z>=L.MINIMO.z-0.00001 and c.z<=L.MAXIMO.z+0.00001,"ajuste limitado")
 			for off in [Vector2i.RIGHT,Vector2i.DOWN]:
-				var q:=Vector2i(x,y)+off
+				var q: Vector2i = Vector2i(x,y)+Vector2i(off)
 				if q.x>=campo.get_width() or q.y>=campo.get_height():
 					continue
 				var viz: Vector3 = L.decodificar(campo.get_pixelv(q))
