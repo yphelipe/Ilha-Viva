@@ -430,11 +430,14 @@ func tela_com(metodo: String) -> Node:
 			return ch
 	return null
 
-func vizinha_livre(alvo: Vector2i) -> Array:
+func vizinha_livre(alvo: Vector2i, evitar_terreiro: bool = false) -> Array:
 	var s: RefCounted = main.sim
 	var dirs := {"cima": Vector2i.UP, "baixo": Vector2i.DOWN, "esq": Vector2i.LEFT, "dir": Vector2i.RIGHT}
 	for d in dirs.keys():
 		var c: Vector2i = alvo - dirs[d]          # celula de onde se olha "d" para o alvo
+		# Aves podem ocupar o ponto entre o cálculo da rota e a chegada.
+		if evitar_terreiro and s.bando.allowed.has(c):
+			continue
 		if not s.bloqueada(c) and s.lay.terreno(c) != "w" and not rota(c).is_empty():
 			return [c, d]
 	return []
@@ -766,13 +769,13 @@ func h1_ferramentas(sim: RefCounted) -> void:
 			var casa: bool = id.begins_with(String(cs[3])) and o.has("recurso") and String(o.recurso.get("ferramenta", "")) == String(cs[0])
 			if cs[3] == "capim":
 				casa = String(o.tipo) == "capim_alto" and o.has("recurso") and not id.begins_with("costa_")
-			if casa and sim.recurso_disponivel(id) and not vizinha_livre(Vector2i(int(o.x), int(o.y))).is_empty():
+			if casa and sim.recurso_disponivel(id) and not vizinha_livre(Vector2i(int(o.x), int(o.y)), true).is_empty():
 				alvo = o
 				break
 		ok(not alvo.is_empty(), "%s: ha alvo alcancavel andando" % String(cs[0]))
 		if alvo.is_empty():
 			continue
-		var pv: Array = vizinha_livre(Vector2i(int(alvo.x), int(alvo.y)))
+		var pv: Array = vizinha_livre(Vector2i(int(alvo.x), int(alvo.y)), true)
 		ok(await caminhar(pv[0], "fazenda"), "%s: caminha ate o alvo" % String(cs[0]))
 		await virar(String(pv[1]))
 		var i_t: int = Defs.TOOLS.find(String(cs[0]))
