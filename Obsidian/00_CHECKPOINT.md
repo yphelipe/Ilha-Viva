@@ -763,3 +763,7 @@ Base 200586b. [Estudo e implementação](MM32_BENEFICIO_MISTO.md). Planejamento 
 
 ## MM32-J4 | Consolidação candidata
 Base 698c5fa (identidade cromática corrigida) + 4bc7111 (receitas flexíveis e beneficiamento). Integração isolada, sem atualizar a branch do Codex; verificar CI conjunta, boot e aprovação visual antes de incorporar. Ver MM32_CONSOLIDACAO.md.
+
+
+## MM33-J | Agenda de safra
+Base 4f56368, CI 49023350298 verde (testes + APK). Nova leitura integral do catálogo de culturas do APKS (50 registros) e de móveis (645). Candidata de previsão real de colheitas e produção, sem alterar saves. Ver MM33_PREVISAO_SAFRA.md; CI e avaliação de UI pendentes.

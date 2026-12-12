@@ -563,3 +563,7 @@ Três novas técnicas culinárias/de fabricação aceitam grupos de alternativas
 ## MM32-J2 | Gestão de beneficiamento
 
 Candidata: lotes mistos, débitos agregados, gerenciamento e coleta por bancada, previsão de saídas no calendário. Preservar receitas, rendimentos, capacidade e coleta conjunta. [Estudo e regras](MM32_BENEFICIO_MISTO.md).
+
+
+## MM33-J | Previsão de colheitas
+Planejar > Prever colheitas: hoje e sete dias, dois cenários de rega, previsão de maturidade real, perdas sazonais, vasos, eclosões e produtos. Consulta derivada do estado e sem mutação. Candidata sujeita a CI e revisão. Ver MM33_PREVISAO_SAFRA.md.

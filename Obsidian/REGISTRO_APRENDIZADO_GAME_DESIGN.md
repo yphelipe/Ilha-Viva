@@ -305,3 +305,7 @@ Separar habitat e acesso evitou fechar toda a pesca da vila. O primeiro corte ve
 A lembrança de uma refeição pode atravessar a estação. O teste integrado confirmou que a segunda conversa entrega o presente uma única vez. A circulação de visitantes nos pilotos exige bloquear as duas metades da porta.
 
 MM27 · A rua ao sul da oficina ocupava cinco células da campina em b5b91c1. A troca de grama por estrada preservou a passagem humana e impediu o zebu de chegar ao abrigo. Restauradas as cinco células, gado_tests passou 51 verificações, com ida de 78 segundos no relógio da simulação. Ao alterar vias, testar também rebanho e abrigo.
+
+
+## MM33-J | [Cultivos e produção](MM33_PREVISAO_SAFRA.md)
+Leitura integral do catálogo CropData (50 registros, 8689 bytes), móveis 645 registros. Distinguir dias de fase, rebrota, irrigação, colheita e restrições locais. Aplicação: previsão comparativa de plantas reais com mesmas funções de manejo e irrigação da simulação, sem duplicar economia ou salvar estado. Teste contra noites reais, CI pendente.
