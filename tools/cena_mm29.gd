@@ -10,6 +10,8 @@ func foto(nome: String) -> void:
 	var l = main.sim.lay
 	var gelo := nome.ends_with("inverno")
 	var pasta := "escarcha_mm29" if gelo else "barro_mm29"
+	if gelo and OS.get_environment("AMOSTRAS") == "mm30":
+		pasta = "cristal_mm30"
 	var imgs := {}
 	for arquivo in DirAccess.get_files_at(raiz+pasta):
 		if arquivo.ends_with(".png"):

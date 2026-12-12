@@ -10,7 +10,10 @@ versao=${AMOSTRAS:-mm28}
 for fase in base ensaio; do
     if [ "$fase" = ensaio ]; then
         cp art_candidatos/mm28/icone_queijo_fresco_mm28.png "$projeto/art/sprites/icone32_queijo_fresco.png"
-        if [ "$versao" = mm29 ]; then
+        if [ "$versao" = mm30 ]; then
+            cp art_candidatos/mm30/baoba_avenida_mm30.png "$projeto/art/sprites/baoba_f1.png"
+            cp art_candidatos/mm30/semente_nabo_mm30.png "$projeto/art/sprites/icone32_semente_nabo.png"
+        elif [ "$versao" = mm29 ]; then
             cp art_candidatos/mm29/baoba_barril_mm29.png "$projeto/art/sprites/baoba_f1.png"
         else
             cp art_candidatos/mm28/baoba_marco_mm28.png "$projeto/art/sprites/baoba_f1.png"
