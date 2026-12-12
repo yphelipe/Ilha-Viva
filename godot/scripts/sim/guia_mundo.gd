@@ -86,7 +86,11 @@ func _contornar(s: Object, inicio: Vector2i, passos: int, corpos: Array) -> void
 	var pais := {inicio:inicio}
 	var fila: Array[Vector2i] = [inicio]
 	var i := 0
-	while i<fila.size() and i<96:
+	# O corredor da nascente fica ocupado por Teo. A volta pela vila
+	# exige examinar 345 células no mapa atual. Perto do alvo bloqueado
+	# é preferível esperar a procurar uma volta que termina no mesmo lugar.
+	var limite := 480 if passos>8 else 96
+	while i<fila.size() and i<limite:
 		var c := fila[i]
 		i += 1
 		if distancias[c]<passos:

@@ -495,6 +495,9 @@ jobs:
             test -s "qa_out/regioes_visuais/${id}_antes.png"
             test -s "qa_out/regioes_visuais/${id}_depois.png"
           done
+          timeout 100 "$GODOT" --headless --path godot -s res://scripts/tests/percurso_mm33_tests.gd 2>&1 | tee percurso_mm33.log
+          grep -qx PERCURSO_MM33_OK percurso_mm33.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' percurso_mm33.log; then exit 1; fi
           mkdir -p qa_out/mm33
           export MM33_OUT="$GITHUB_WORKSPACE/qa_out/mm33"
           timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/mm33_tests.gd 2>&1 | tee mm33.log

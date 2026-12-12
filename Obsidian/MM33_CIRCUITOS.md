@@ -44,3 +44,7 @@ Vola mede as coisas com as mãos e reconhece o moinho pelo som. Conferir cabelo 
 ## Reproduzir
 
 Godot 4.6.3. A CI executa scripts/tests/mm33_tests.gd com MM33_OUT, verificando as dez áreas, cartas, custos, etapas e recarga. Localmente 426 verificações gráficas. Para repetir os pares, usar as capturas congeladas em evidencias/mm33/antes e a mesma pasta de saída com MM33_RAIZ apontando para a raiz do repositório. Executar tools/revisao_mm33.gd com caminho absoluto e --path godot. O ensaio de ferralita foi retirado após a rejeição. O teste de oclusão verificou 1010 grupos. Os resultados de procedência e automação não concedem aprovação artística. Conferir CI e boot Android do checkpoint.
+
+## Regressão do corredor da nascente
+
+Após 498c4f8, o percurso físico adicional reproduziu quatro bloqueios com horário mantido às 10h nos dias 1 e 85. Teo ocupa a célula (65,9). O guia de 96 células não encontrava o desvio até (71,19), que exige visitar 345 células. O limite passa a 480 quando faltam mais de oito passos. A busca curta permanece junto ao destino. Nenhuma posição de morador, colisão ou porta foi alterada. O teste percurso_mm33_tests.gd percorreu as dez paradas em quatro estações com o relógio avançando e com a hora mantida. Foram 948 e 1004 passos respectivamente, sem falha ou entrada involuntária. Usar o APK do commit da correção.
