@@ -18,6 +18,7 @@ var lay: Object
 var cells: Dictionary = {}
 var animais: Array[Dictionary] = []          # fauna ambiente (so estes entram nos testes de ambiente)
 var donos: Array[Dictionary] = []            # MM17-H1: zebus comprados (baias do celeiro); inativos ate a compra
+var forragem: Dictionary = {} # destinos transitórios por slot, apenas de donos
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _ocupadas: Array = []
 var pontos_descanso: Array[Vector2i] = []
@@ -170,6 +171,7 @@ func sync_donos(gado: Array, ocupadas: Array = []) -> void:
 	for a in donos:
 		if not ativos.has(int(a.slot)):
 			a.ativo = false
+			_limpar_forragem(a)
 	for a in donos:
 		if ativos.has(int(a.slot)) and not bool(a.ativo):
 			ativar_em_livre(a, Vector2(a.pos))
@@ -281,10 +283,105 @@ func _rota_descanso(a: Dictionary) -> Array:
 	a.alvo_descanso = Vector2(melhor * T) + Vector2(8,8)
 	return rota
 
+## Busca de forragem é restrita à campina e respeita a pegada inteira.
+func _limpar_forragem(a: Dictionary) -> void:
+	a.erase("alvo_forragem")
+	a.erase("rota_forragem")
+	a.erase("replanejar_forragem")
+
+func definir_forragem(novos: Dictionary) -> void:
+	for a in donos:
+		var alvos: Array=novos.get(int(a.slot),[])
+		if alvos.is_empty() or (a.has("alvo_forragem") and not a.alvo_forragem in alvos):
+			_limpar_forragem(a)
+	forragem=novos
+
+func _forragem_reservada(a: Dictionary, p: Vector2) -> bool:
+	for outro in donos:
+		if String(outro.id)==String(a.id) or not bool(outro.ativo) or not outro.has("alvo_forragem"):
+			continue
+		var q: Vector2=Vector2(Vector2i(outro.alvo_forragem)*T)+Vector2(8,8)
+		if Pegada.zebu(p).intersects(Pegada.zebu(q)):
+			return true
+	return false
+
+func _rota_forragem(a: Dictionary) -> Array:
+	var ini:=Vector2i(floori(float(a.pos.x)/T),floori(float(a.pos.y)/T))
+	var alvos: Array=forragem.get(int(a.slot),[])
+	if alvos.is_empty() or not cells.has(ini):
+		return []
+	var fila: Array[Vector2i]=[ini]
+	var pais: Dictionary={ini:ini}
+	var i: int=0
+	while i<fila.size():
+		var c: Vector2i=fila[i]
+		i+=1
+		var p: Vector2=Vector2(c*T)+Vector2(8,8)
+		if c in alvos and _mov_livre(a,p,true) and not _forragem_reservada(a,p):
+			var rota: Array=[]
+			var cur: Vector2i=c
+			while cur!=ini:
+				rota.push_front(Vector2(cur*T)+Vector2(8,8))
+				cur=pais[cur]
+			rota.push_front(Vector2(ini*T)+Vector2(8,8))
+			a.alvo_forragem=c
+			return rota
+		for off in DIRS:
+			var v: Vector2i=c+Vector2i(off)
+			if pais.has(v) or not cells.has(v):
+				continue
+			var q: Vector2=Vector2(v*T)+Vector2(8,8)
+			if not _mov_livre(a,q,true):
+				continue
+			pais[v]=c
+			fila.append(v)
+	return []
+
+## Usa subpassos físicos, a mesma velocidade e distância de animação.
+## Se o alvo ficou bloqueado, volta à rotina normal e tenta mais tarde.
+func _seguir_forragem(a: Dictionary, dt: float) -> bool:
+	if a.has("alvo_forragem"):
+		var destino: Vector2=Vector2(Vector2i(a.alvo_forragem)*T)+Vector2(8,8)
+		if Vector2(a.pos).distance_to(destino)<=0.01:
+			a.estado="pastar"
+			a.rota_forragem=[]
+			return true
+	if a.get("rota_forragem",[]).is_empty():
+		a.replanejar_forragem=maxf(0.0,float(a.get("replanejar_forragem",0.0))-dt)
+		if float(a.replanejar_forragem)>0.0:
+			return false
+		a.erase("alvo_forragem")
+		a.rota_forragem=_rota_forragem(a)
+		a.replanejar_forragem=0.8
+		if a.rota_forragem.is_empty():
+			return false
+	var alvo: Vector2=a.rota_forragem[0]
+	var antes: Vector2=a.pos
+	var novo: Vector2=antes.move_toward(alvo,VEL_ANDAR*dt)
+	var passos: int=maxi(1,ceili(antes.distance_to(novo)))
+	for i in range(1,passos+1):
+		if not _mov_livre(a,antes.lerp(novo,float(i)/float(passos)),true):
+			_limpar_forragem(a)
+			a.replanejar_forragem=0.8
+			a.estado="pastar"
+			a.t=0.8
+			return false
+	a.pos=novo
+	var mov: Vector2=novo-antes
+	a.dist+=mov.length()
+	a.facing=direcao_de(mov,a.facing)
+	a.estado="andar" if mov.length()>0.001 else "pastar"
+	if novo.distance_to(alvo)<=0.01:
+		a.rota_forragem.pop_front()
+		if a.rota_forragem.is_empty():
+			a.estado="pastar"
+	return true
+
 func _fase(a: Dictionary, fase: String) -> void:
 	if String(a.get("fase","pasto")) == fase:
 		return
 	a.fase = fase
+	_limpar_forragem(a)
 	a.erase("alvo_descanso")
 	a.rota_descanso = []
 	a.replanejar_em = 0.0
@@ -374,6 +471,8 @@ func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = [], clim
 			var fora_do_pasto: bool = not cells.has(Vector2i(floori(float(a.pos.x) / T), floori(float(a.pos.y) / T)))
 			if (fase != "pasto" or fora_do_pasto) and a.pos.distance_to(jogador) >= DIST_AFASTAR:
 				_descansar(a, dt)
+			elif fase=="pasto" and not fora_do_pasto and a.pos.distance_to(jogador)>=DIST_OLHAR and forragem.has(int(a.slot)) and _seguir_forragem(a,dt):
+				continue
 			else:
 				_tick_dono(a, dt, noite, jogador)
 

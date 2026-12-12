@@ -152,6 +152,11 @@ jobs:
           grep -qx PASTAGEM_OK pastagem.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' pastagem.log; then exit 1; fi
           test -s qa_out/mm33_pasto/pastagem.png
+      - name: "MM34-J - autonomia animal em movimento"
+        run: |
+          timeout 100 "$GODOT" --headless --path godot -s res://scripts/tests/autonomia_animal_tests.gd 2>&1 | tee autonomia_animal.log
+          grep -qx AUTONOMIA_ANIMAL_OK autonomia_animal.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' autonomia_animal.log; then exit 1; fi
       - name: Testes da simulacao (positivos e negativos)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log

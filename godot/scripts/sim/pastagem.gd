@@ -20,6 +20,7 @@ static func alternar(s: Object) -> bool:
 		return false
 	if ativa(s):
 		s.prog.stats.erase(CHAVE)
+		limpar_rotas(s)
 	else:
 		s.prog.stats[CHAVE]=1
 	return true
@@ -129,6 +130,48 @@ static func tick(s: Object) -> Dictionary:
 	r.aves=int(alimentar_ave(s))
 	r.zebus=alimentar_zebus(s)
 	return r
+
+## Nenhuma rota fica ativa durante descanso, chuva, inverno ou suspensão.
+static func limpar_rotas(s: Object) -> void:
+	if s.bando!=null and not s.bando.forragem.is_empty():
+		s.bando.definir_forragem({})
+	if s.rebanho!=null and not s.rebanho.forragem.is_empty():
+		s.rebanho.definir_forragem({})
+
+## Calcula destinos possíveis sem consumir. Para o zebu, só oferece centros
+## com pegada livre e duas touceiras alcançáveis no mesmo local.
+static func orientar(s: Object) -> void:
+	if not ativa(s) or s.estacao()==3 or s.clima in ["chuva","neve"]:
+		limpar_rotas(s)
+		return
+	var aves: Dictionary={}
+	if s.bando!=null and s.galinhas>0 and s.alimentadas<s.galinhas and Rotina.aves(s.minute,s.clima,s.estacao())=="pasto":
+		var alvos: Array[Vector2i]=[]
+		for c in s.bando.cells:
+			var id: String=s.lay.recurso_ferramenta_em(c)
+			if id.begins_with("pastagem_aves_") and s.recurso_disponivel(id):
+				alvos.append(c)
+		if not alvos.is_empty():
+			aves[posmod(s.alimentadas+s.day-1,s.galinhas)]=alvos
+	if s.bando!=null:
+		s.bando.definir_forragem(aves)
+	var zebus: Dictionary={}
+	if s.rebanho!=null and Rotina.zebus(s.minute,s.clima,s.estacao())=="pasto":
+		var famintos: Array[int]=[]
+		for z in s.gado:
+			if not G.alimentada(z,s.day):
+				famintos.append(int(z.id))
+		if not famintos.is_empty():
+			var alvos: Array[Vector2i]=[]
+			for c in s.rebanho.cells:
+				var p: Vector2=Vector2(Vector2i(c)*D.TILE)+Vector2(8,8)
+				if s.rebanho.pe_livre(p) and candidatas(s,s.rebanho.cells,p,"pastagem_zebu_",36.0).size()>=G.RACAO_POR_ZEBU:
+					alvos.append(Vector2i(c))
+			if not alvos.is_empty():
+				for id in famintos:
+					zebus[id]=alvos
+	if s.rebanho!=null:
+		s.rebanho.definir_forragem(zebus)
 
 static func ficha(s: Object) -> Dictionary:
 	var r: Dictionary={"liberada":liberada(s),"ativa":ativa(s),"aves":0,"zebu":0,"total_aves":0,"total_zebu":0,"pendentes":C.racoes(s),"consumidas":int(s.prog.stats.get("pasto_porcoes",0))}

@@ -547,8 +547,10 @@ func tick_mundo(dt: float) -> void:
 		if _pasto_espera>=0.5:
 			_pasto_espera=0.0
 			Pastagem.tick(self)
+			Pastagem.orientar(self)
 	else:
 		_pasto_espera=0.0
+		Pastagem.limpar_rotas(self)
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:

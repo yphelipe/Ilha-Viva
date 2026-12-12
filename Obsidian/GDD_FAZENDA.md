@@ -574,3 +574,7 @@ Planejar > Prever colheitas: dois cenários, horizonte de sete dias, maturidade 
 
 ## MM33-J3 | Pastagem
 Depois do circuito de Vola, oito touceiras no terreiro e doze na campina. O jogador permite ou suspende pastagem, que consome recursos próximos ao animal durante a rotina de pasto. Sem criação de ração, sem alterar manejo de crias. Rebrota em seis dias. Candidata sujeita a CI e revisão.
+
+
+## MM34-J | Busca de forragem
+Galinhas adultas e zebus famintos procuram capim finito por rotas físicas. Destino invalidado por clima, alimentação, coleta ou suspensão é descartado. Ações de comer ainda usam arte de repouso. Candidata sujeita a CI. Ver MM34_AUTONOMIA_ANIMAL.md.

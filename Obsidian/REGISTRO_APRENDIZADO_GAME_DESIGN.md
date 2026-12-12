@@ -313,3 +313,7 @@ Consulta da lavoura real com funções de manejo e irrigação, testada contra n
 
 ## MM33-J3 | [Animais e abrigos](MM33_PASTAGEM.md)
 Leitura XNB direta de seis catálogos e tabelas de leitores completas, sem deserialização integral dos modelos. A aplicação separa circulação, disponibilidade de alimento e proximidade; usa recurso finito compartilhado com foice. Testes e revisão pendentes.
+
+
+## MM34-J | [Autonomia animal](MM34_AUTONOMIA_ANIMAL.md)
+43 texturas XNB percorridas até fim do payload; 40 dimensões auxiliares concordam com a área alfa. Separar buffer, recorte e âncora. Consulta de destinos finitos e busca por caminhos reais; teste de alimento distante e cancelamento. CI pendente.

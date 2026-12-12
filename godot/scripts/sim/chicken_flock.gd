@@ -13,6 +13,7 @@ var lay: Object
 var cells: Array[Vector2i] = []
 var allowed: Dictionary = {}
 var birds: Array[Dictionary] = []
+var forragem: Dictionary = {} # alvos transitórios, nunca serializados
 
 func _init(layout: Object) -> void:
 	lay = layout
@@ -141,10 +142,47 @@ func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = [], corpos: 
 	caminho.push_front(centro(ini))
 	return caminho
 
+## A intenção alimentar não substitui a rota física nem reserva alimento.
+func definir_forragem(novos: Dictionary) -> void:
+	for b in birds:
+		var id: int=int(b.id)
+		var alvos: Array=novos.get(id,[])
+		if b.has("destino_forragem") and not b.destino_forragem in alvos:
+			b.erase("destino_forragem")
+			b.rota.clear()
+		elif not alvos.is_empty() and not forragem.has(id) and not bool(b.repouso):
+			b.rota.clear()
+	forragem=novos
+
+func _rota_forragem(b: Dictionary, ocupadas: Array, corpos: Array) -> Array:
+	var alvos: Array=forragem.get(int(b.id),[]).duplicate()
+	alvos.sort_custom(func(a, z):
+		var da: float=centro(Vector2i(a)).distance_squared_to(Vector2(b.pos))
+		var dz: float=centro(Vector2i(z)).distance_squared_to(Vector2(b.pos))
+		return da<dz if da!=dz else (a.y<z.y or (a.y==z.y and a.x<z.x)))
+	for v in alvos:
+		var c: Vector2i=Vector2i(v)
+		var p: Vector2=centro(c)
+		if not pe_livre(p) or not separado(p,int(b.id)) or not _livre_dinamico(p,ocupadas,corpos):
+			continue
+		var rota: Array=_rota(cell(b.pos),c,int(b.id),ocupadas,corpos)
+		if not rota.is_empty():
+			b.destino_forragem=c
+			return rota
+	b.erase("destino_forragem")
+	return []
+
 func _planejar(b: Dictionary, repouso: bool, ocupadas: Array, corpos: Array) -> void:
 	if repouso:
+		b.erase("destino_forragem")
 		b.rota = _rota(cell(b.pos), b.home, int(b.id), ocupadas, corpos)
 		return
+	if forragem.has(int(b.id)):
+		var preferida: Array=_rota_forragem(b,ocupadas,corpos)
+		if not preferida.is_empty():
+			b.rota=preferida
+			return
+	b.erase("destino_forragem")
 	for i in range(cells.size()):
 		b.ciclo += 1
 		var k: int = posmod(int(b.id) * 11 + int(b.ciclo) * 7 + i, cells.size())
@@ -167,6 +205,7 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao
 		b.fase = fase
 		if bool(b.repouso) != repouso:
 			b.repouso = repouso
+			b.erase("destino_forragem")
 			b.rota.clear()
 			b.espera = 0.0
 		if repouso and b.pos.distance_to(centro(b.home)) < 0.01:

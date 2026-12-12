@@ -778,3 +778,7 @@ Candidata de capim finito, 20 touceiras em áreas físicas, opção após Vola, 
 
 ## MM33-J3a | Correção de interface
 CI 49029782194: pastagem 51/51; UI geral falhou por sobreposição. Corrigido posicionamento do botão de pastagem na ficha das aves. Revalidar suíte completa.
+
+
+## MM34-J | Autonomia animal
+Base bbaf704. CI consolidada MM33-J2 verde. [Estudo de 43 texturas e busca dirigida](MM34_AUTONOMIA_ANIMAL.md). Candidata independente, novos testes de caminhada e alimentação, zero créditos; CI e revisão pendentes.
