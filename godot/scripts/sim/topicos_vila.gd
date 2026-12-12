@@ -79,7 +79,7 @@ static func aplicar(stats: Dictionary, morador: String, dia: int, fala: Dictiona
 static func validar(stats: Dictionary, dia: int) -> bool:
 	var chaves := {}
 	for evento in TOPICOS:
-		var inicio_key := INICIO + evento
+		var inicio_key: String = INICIO + String(evento)
 		chaves[inicio_key] = true
 		var inicio := int(stats.get(inicio_key,0))
 		if stats.has(inicio_key) and (inicio < 1 or inicio > dia or int(stats.get(evento,0)) < 1):
