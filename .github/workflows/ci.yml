@@ -431,6 +431,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mesa_praca_tests.gd 2>&1 | tee mesa.log
           grep -qx MESA_PRACA_OK mesa.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mesa.log; then exit 1; fi
+      - name: Caderno de família e receitas presenciais
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/caderno_tests.gd 2>&1 | tee caderno.log
+          grep -Eq '^CADERNO checks=[1-9][0-9]* falhas=0$' caderno.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' caderno.log; then exit 1; fi
       - name: Gelo, coleta, agenda e degelo
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/estacoes_mundo_tests.gd 2>&1 | tee ciclo.log

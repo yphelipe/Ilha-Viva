@@ -75,6 +75,63 @@
         }
       ],
       "dica": "Agricultura nível 2"
+    },
+    {
+      "id": "familia_lucia",
+      "saida": "racao",
+      "rotulo": "Ração da horta",
+      "cat": "fabricar",
+      "ing": {
+        "nabo": 1,
+        "milho": 1
+      },
+      "qtd": 25,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "caderno_lucia",
+          "min": 1
+        }
+      ],
+      "dica": "Caderno na cozinha da praça"
+    },
+    {
+      "id": "familia_bento",
+      "saida": "ensopado",
+      "rotulo": "Ensopado de milho",
+      "cat": "cozinhar",
+      "ing": {
+        "milho": 1,
+        "ovo": 2
+      },
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "caderno_bento",
+          "min": 1
+        }
+      ],
+      "dica": "Caderno na cozinha da praça"
+    },
+    {
+      "id": "familia_teo",
+      "saida": "caldo_peixe",
+      "rotulo": "Caldo da foz",
+      "cat": "cozinhar",
+      "ing": {
+        "bagre": 2,
+        "flor": 2
+      },
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "caderno_teo",
+          "min": 1
+        }
+      ],
+      "dica": "Caderno na cozinha da praça"
     }
   ]
 }

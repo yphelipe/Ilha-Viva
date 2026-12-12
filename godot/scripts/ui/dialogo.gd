@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Caderno = preload("res://scripts/sim/caderno.gd")
 const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Dialogo com morador: fala (clima/estacao/amizade), "Presentear" (escolhe item da mochila) e "Despedir". A regra vive na FarmSim/Moradores.
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
@@ -123,6 +124,30 @@ func _menu_principal() -> void:
 		Estilo.botao(opcoes, fonte, Vector2(210, 0), Vector2(66, 18), "Pesca", _abrir_loja_teo, false).name = "pesca"
 	if sim.feira_aberta() and not Moradores.barraca_de(id, sim.feira_evento()).is_empty():
 		Estilo.botao(opcoes, fonte, Vector2(280, 0), Vector2(66, 18), "Concurso", _menu_concurso, false).name = "concurso"
+
+	if Caderno.disponivel(sim,id):
+		_altura(ALT+23, ALT-26)
+		Estilo.botao(opcoes,fonte,Vector2(0,22),Vector2(130,18),"Receita de família",_pagina,false).name = "pagina"
+
+func _pagina() -> void:
+	_limpa()
+	var pagina: Array = Caderno.PAGINAS[id]
+	var item: String = pagina[0]
+	texto.text = "%s · Traga 1 %s para aprender. Na mochila: %d." % [pagina[2],Defs.ITENS[item].nome,sim.inv.get(item,0)]
+	_digita()
+	var b := Estilo.botao(opcoes,fonte,Vector2.ZERO,Vector2(140,20),"Entregar e aprender",_aprender,false)
+	b.name = "aprender"
+	b.disabled = sim.inv.get(item,0) < 1
+	Estilo.botao(opcoes,fonte,Vector2(150,0),Vector2(70,20),"Voltar",_menu_principal,false)
+
+func _aprender() -> void:
+	if Caderno.aprender(sim,id):
+		texto.text = Caderno.PAGINAS[id][1]+" Veja Técnicas no fogão."
+		_expressao("feliz")
+		nome.text = "%s  (%s)" % [Moradores.DADOS[id].nome,_tier_txt(sim.vizinhos.tier(id))]
+	else:
+		texto.text = "Confira a mochila e fale comigo pessoalmente."
+	_menu_principal()
 
 func _cocho() -> void:
 	_limpa()

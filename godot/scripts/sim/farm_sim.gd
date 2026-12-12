@@ -2,6 +2,7 @@ extends RefCounted
 const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
+const Caderno = preload("res://scripts/sim/caderno.gd")
 const Mesa = preload("res://scripts/sim/mesa_praca.gd")
 const Vale = preload("res://scripts/sim/vale_sul.gd")
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
@@ -864,6 +865,8 @@ func contexto() -> Dictionary:
 		if loc == "oficina" and gs == "torno" and lay.sala_aberta(loc,minute) and _pe_livre(pos):
 			if Voltas.selos(prog.stats) == 4 and not prog.stats.has(Voltas.MEDIDA):
 				return {"tipo":"medida","rotulo":"Tornear medida da praça","ok":true}
+			if prog.stats.has(Caderno.INICIO) and not prog.stats.has(Caderno.CAPA):
+				return {"tipo":"capa","rotulo":"Tornear a capa do caderno","ok":true}
 		var leit: String = lay.sala_leitura(c, loc)
 		if leit != "":
 			return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": leit}
@@ -1285,6 +1288,9 @@ func usar() -> Dictionary:
 			alimentar_bando(gasto)
 		"catalogo", "oficina", "cozinhar", "conversar":
 			pass
+		"capa":
+			prog.stats[Caderno.CAPA] = day
+			log.append("aviso:Capa pronta! Leve nabo a Lúcia, ovo a Bento e bagre a Teo.")
 		"medida":
 			prog.stats[Voltas.MEDIDA] = day
 			log.append("aviso:Medida pronta! A praça agora rende 7 rações.")
@@ -2741,6 +2747,8 @@ static func validar(d: Variant) -> String:
 		return "volta sazonal inválida"
 	if not Mesa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "cozinha da praça inválida"
+	if not Caderno.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
+		return "caderno de família inválido"
 	if not Divisoria.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "divisória inválida"
 	if not Vale.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):

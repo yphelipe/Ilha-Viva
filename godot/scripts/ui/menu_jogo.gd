@@ -93,6 +93,7 @@ func _ir(id: String) -> void:
 		"pericias": _pericias()
 		"profissoes": _profissoes()
 		"amigos": _amigos()
+		"familia": _familia()
 		"aves": _aves()
 		"gado": _gado()
 		"opcoes": _opcoes()
@@ -764,6 +765,46 @@ func _amigos() -> void:
 				msg = "Refeição partilhada nesta estação"
 			Estilo.rotulo(corpo,fonte,Vector2(0,y+37),msg,Color(1,0.86,0.45))
 		y += 57.0
+
+	if not sim.carreira.is_empty():
+		Estilo.botao(corpo,fonte,Vector2(0,174),Vector2(170,22),"Caderno de família",func() -> void: _ir("familia"),false).name = "ver_caderno"
+
+func _familia() -> void:
+	const C = preload("res://scripts/sim/caderno.gd")
+	const Ouro := Color(1,0.86,0.45)
+	var st: Dictionary = sim.prog.stats
+	var n := C.total(st)
+	var dica := "Reserve 3 madeiras na cozinha da praça, das 8h às 18h, fora da feira."
+	var destino := "cozinha"
+	if st.has(C.FIM):
+		dica = "Caderno partilhado! Abra Técnicas no fogão para produzir em lotes."
+		destino = "casa"
+	elif n == 3:
+		dica = "Volte à cozinha da praça e escolha entre adubo e ração."
+	elif st.has(C.CAPA):
+		dica = "Leve os ingredientes aos vizinhos. Escolha Receita de família na conversa."
+	elif st.has(C.INICIO):
+		dica = "Use o torno à esquerda na oficina do Bento durante o expediente."
+		destino = "oficina"
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Caderno de família   ·   %d/3" % n,Ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,16),dica)
+	var y := 42
+	for id in C.PAGINAS:
+		var item: String = C.PAGINAS[id][0]
+		var pronta := st.has("caderno_"+id)
+		var local: String = {"lucia":"mercearia","bento":"oficina","teo":"teo"}[id]
+		var nota := "Em casa" if local == "teo" else "Fora do expediente"
+		if sim.vizinhos.presente(id):
+			nota = sim.lay.regiao(sim.vizinhos.celula(id)).get("nome","Na rua")
+		elif local != "teo" and sim.lay.sala_aberta(local,sim.minute):
+			nota = "No balcão"
+		var tarefa := "Aprendi" if pronta else "%s   %d/1" % [Defs.ITENS[item].nome,sim.inv.get(item,0)]
+		Estilo.rotulo(corpo,fonte,Vector2(0,y),Moradores.DADOS[id].nome+"   ·   "+nota,Ouro)
+		Estilo.rotulo(corpo,fonte,Vector2(0,y+14),C.PAGINAS[id][2]+"    ·    "+tarefa)
+		Estilo.botao(corpo,fonte,Vector2(266,y),Vector2(140,24),sim.guia.NOMES[local],_guiar.bind(local),false).name = "visita_"+id
+		y += 41
+	Estilo.botao(corpo,fonte,Vector2(0,174),Vector2(172,22),"Rota · "+sim.guia.NOMES[destino],_guiar.bind(destino),false).name = "rumo_caderno"
+	Estilo.botao(corpo,fonte,Vector2(298,174),Vector2(108,22),"Amigos",func() -> void: _ir("amigos"),false)
 
 func _opcoes() -> void:
 	var y: float = 0.0
