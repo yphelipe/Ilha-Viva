@@ -9,6 +9,7 @@ const Art = preload("res://scripts/art.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
+const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 signal fechado
 signal volume_mudou(bus: String, valor: float)
 signal salvar_pedido
@@ -97,6 +98,7 @@ func _ir(id: String) -> void:
 		"pericias": _pericias()
 		"profissoes": _profissoes()
 		"amigos": _amigos()
+		"presentes_mem": _presentes_mem()
 		"ria": _ria()
 		"visitas": _visitas()
 		"familia": _familia()
@@ -774,10 +776,8 @@ func _amigos() -> void:
 		var conversa := "Conversaram" if laco.falou_hoje else "Por conversar"
 		Estilo.rotulo(corpo,fonte,Vector2(180,y),conversa+" · "+presente,Color(0.73,0.94,0.84))
 		_dica(Vector2(0, y + 11), String(d.descricao))
-		var gosta: Array = []
-		for g in d.gosta:
-			gosta.append(String(Defs.ITENS[g].nome))
-		_dica(Vector2(0, y + 24), "Aniversário: %s %d. Gosta de: %s" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), ", ".join(gosta)])
+		_dica(Vector2(0, y + 24), "Aniversário: %s %d · Gostos: %d" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), MemoriaPresentes.conhecidos(sim.prog.stats,id)])
+		Estilo.botao(corpo,fonte,Vector2(322,y+20),Vector2(90,19),"Presentes",_abrir_presentes.bind(String(id)),false).name = "presentes_"+String(id)
 		if Mesa.MENU.has(id):
 			var servido := int(sim.prog.stats.get(Mesa.SERVIDO+id,0))
 			var msg := "Cozinha da praça · "+String(Defs.ITENS[Mesa.MENU[id][sim.estacao()]].nome)
@@ -793,6 +793,61 @@ func _amigos() -> void:
 
 		var titulo := "2/2   Ria · campo %d/3" % Campo.total(sim)
 		Estilo.botao(corpo,fonte,Vector2(232,174),Vector2(180,22),titulo,func() -> void: _ir("ria"),false).name = "abrir_ria"
+
+## Caderno de gostos: consulta pura; nenhum presente é consumido ao navegar.
+var presente_morador := "teo"
+var presente_pagina := 0
+
+func _abrir_presentes(id: String) -> void:
+	if not Moradores.DADOS.has(id):
+		return
+	presente_morador = id
+	presente_pagina = 0
+	_ir("presentes_mem")
+
+func _mudar_presentes(delta: int) -> void:
+	presente_pagina += delta
+	_ir("presentes_mem")
+
+func _presentes_mem() -> void:
+	var id := presente_morador
+	var d: Dictionary = Moradores.DADOS[id]
+	var st: Dictionary = sim.prog.stats
+	var itens: Array = MemoriaPresentes.linhas(st,id)
+	var recorte: Dictionary = ItensUi.recorte_pagina(itens,presente_pagina,4)
+	presente_pagina = int(recorte.pagina)
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Caderno de gostos · "+String(d.nome),ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,15),"%d presentes distintos descobertos · Dicas não são entregas." % MemoriaPresentes.conhecidos(st,id))
+	var y := 34
+	for row in recorte.ids:
+		var item: String = String(row.item)
+		var qtd: int = int(sim.inv.get(item,0))
+		var sl := Estilo.slot(corpo,fonte,Vector2(0,y),Vector2(30,30),"mem_presente_"+item,func() -> void: pass)
+		sl.mostrar(ItensUi.dados_slot(item,qtd,false,30))
+		sl.disabled = true
+		var dado := String(Defs.ITENS[item].nome)
+		if int(row.n)>0:
+			dado += " · "+String(MemoriaPresentes.NOMES[row.reacao])
+		else:
+			dado += " · Dica conhecida"
+		Estilo.rotulo(corpo,fonte,Vector2(36,y+2),dado,verde if int(row.n)>0 else ouro)
+		var linha := "Costuma gostar · Na mochila: %d" % qtd
+		if int(row.n)>0:
+			linha = "Entregas: %d · Último dia: %d · Na mochila: %d" % [row.n,row.dia,qtd]
+		Estilo.rotulo(corpo,fonte,Vector2(36,y+16),linha)
+		y += 34
+	if itens.is_empty():
+		Estilo.rotulo(corpo,fonte,Vector2(0,53),"Ainda não há gostos anotados. Conheça o morador.")
+	Estilo.botao(corpo,fonte,Vector2(0,174),Vector2(116,22),"Voltar",func() -> void: _ir("ria" if id=="ria" else "amigos"),false).name = "voltar_presentes"
+	var anterior := Estilo.botao(corpo,fonte,Vector2(232,174),Vector2(48,22),"<",_mudar_presentes.bind(-1),false)
+	anterior.name = "presentes_anterior"
+	anterior.disabled = presente_pagina==0
+	Estilo.rotulo(corpo,fonte,Vector2(303,180),"%d/%d" % [presente_pagina+1,recorte.total])
+	var proximo := Estilo.botao(corpo,fonte,Vector2(364,174),Vector2(48,22),">",_mudar_presentes.bind(1),false)
+	proximo.name = "presentes_seguinte"
+	proximo.disabled = presente_pagina+1>=int(recorte.total)
 
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
@@ -837,7 +892,8 @@ func _ria() -> void:
 	Estilo.botao(corpo,fonte,Vector2(258,148),Vector2(154,22),"Enviar 1 flor" if confirmar_flor == false else "Confirmar 1 flor",_flor_ria,false).name = "flor_ria"
 	Estilo.botao(corpo,fonte,Vector2(0,175),Vector2(122,22),"Escrever a Ria",_escrever_ria,false).name = "escrever_ria"
 	var proxima: Dictionary = sim.proxima_feira()
-	Estilo.rotulo(corpo,fonte,Vector2(130,180),"%s · em %d dia(s)" % [proxima.feira.nome,proxima.dias])
+	Estilo.botao(corpo,fonte,Vector2(128,175),Vector2(106,22),"Presentes",_abrir_presentes.bind("ria"),false).name = "presentes_ria"
+	Estilo.rotulo(corpo,fonte,Vector2(242,180),"Feira em %d dia(s)" % proxima.dias)
 
 var confirmar_flor := false
 
