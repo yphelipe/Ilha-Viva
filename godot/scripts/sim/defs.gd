@@ -15,6 +15,7 @@ const SAVE_VERSION_ESTOQUE: int = 14           # compras diárias de materiais e
 const SAVE_VERSION_CRIAS: int = 15           # ração diária das crias em carreiras configuradas
 const SAVE_VERSION_MANEJO: int = 16           # bem-estar e produção fixada dos zebus
 const SAVE_VERSION_PROFISSOES: int = 17      # especializações escolhidas pelo jogador
+const SAVE_VERSION_PREMIOS: int = 18
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)

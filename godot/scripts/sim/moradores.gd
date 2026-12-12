@@ -1,4 +1,5 @@
 extends RefCounted
+const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 ## Moradores: rotina por horario (anda de verdade pela grade, sem teleporte), dialogos por amizade/estacao/clima, presentes e amizade.
 ## Dados puros + simulacao; a cena so desenha. Um morador implementado (Teo, vizinho pescador); o sistema e orientado a dados para mais.
 const Defs = preload("res://scripts/sim/defs.gd")
@@ -483,8 +484,11 @@ static func validar(d: Variant) -> String:
 			return "morador desconhecido: " + str(id)
 		var a: Dictionary = d[id]
 		for k in ["pontos", "presentes_semana", "conversas"]:
-			if not a.has(k) or not (a[k] is int or a[k] is float) or float(a[k]) < 0.0 or float(a[k]) != floorf(float(a[k])):
+			if not a.has(k) or not EstoqueTx.quantidade_valida(a[k]):
 				return "campo de amizade invalido: " + k
+		for flag in ["falou_hoje", "presenteou_hoje"]:
+			if a.has(flag) and not a[flag] is bool:
+				return "flag de amizade invalida"
 		if int(a.pontos) > PONTOS_MAX or int(a.presentes_semana) > 7:
 			return "amizade fora de faixa"
 	return ""

@@ -89,6 +89,8 @@ func _resolver(acertou: bool, txt: String) -> void:
 	resultado = sim.pescar_resolver(acertou)
 	var nomes := {"carpa": "uma carpa", "truta": "uma truta", "bagre": "um bagre"}
 	msg = ("Pescou %s!" % nomes.get(String(resultado.get("peixe", "")), "um peixe")) if resultado.ok else txt
+	if resultado.get("motivo") == "limite_quantidade":
+		msg = "Sem espaço. Peixe devolvido à lagoa."
 	fase = Fase.FIM
 	_fim_t = 1.1
 

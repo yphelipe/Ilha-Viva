@@ -143,10 +143,14 @@ static func encomendar(s: Object, id: String, lote: String = "") -> Dictionary:
 		if String(g.get("tipo", "")) != "obra_lote" or String(g.get("lote", "")) != lote:
 			return {"ok": false, "motivo": "obra_local_incorreto"}
 	var c: Dictionary = p.custo
-	s.gold -= int(c.get("ouro", 0))
+	var custo: Dictionary = {}
 	for mat in MATERIAIS:
 		if int(c.get(mat, 0)) > 0:
-			s.inv[mat] = int(s.inv.get(mat, 0)) - int(c[mat])
+			custo[mat] = c[mat]
+	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [custo], [{}], [false])
+	if not tx.ok:
+		return tx
+	s.gold -= int(c.get("ouro", 0))
 	s.prog.somar("gasto_obra", int(c.get("ouro", 0)))
 	s.obras[id] = {"estado": "andamento", "lote": lote, "pedido": s.day, "pronta": s.day + int(p.prazo)}
 	s._ev("obra_encomendada")
@@ -381,7 +385,8 @@ static func silo_abastecer(s: Object) -> Dictionary:
 	if m != "":
 		return {"ok": false, "motivo": m}
 	var n: int = mini(int(s.inv.racao), silo_cap() - s.silo)
-	s.inv.racao = int(s.inv.racao) - n
+	if not s._gastar("racao", n):
+		return {"ok": false, "motivo": "sem_item"}
 	s.silo += n
 	s._ev("silo_abastecido")
 	return {"ok": true, "motivo": "", "qtd": n}
@@ -424,7 +429,8 @@ static func est_plantar(s: Object, cultura: String) -> Dictionary:
 	if m != "":
 		return {"ok": false, "motivo": m}
 	var sid: String = String(Defs.CROPS[cultura].semente_item)
-	s.inv[sid] = int(s.inv.get(sid, 0)) - 1
+	if not s._gastar(sid):
+		return {"ok": false, "motivo": "sem_item"}
 	s.estufa.append({"c": cultura, "pronto": s.day + int(Defs.CROPS[cultura].dias)})
 	s.ganha_xp("agricultura", 1)
 	s._ev("estufa_plantada")
@@ -470,6 +476,6 @@ static func est_validar(b: Variant) -> String:
 	for e in b:
 		if not e is Dictionary or not e.has("c") or not e.has("pronto") or not Defs.CROPS.has(String(e.c)):
 			return "estufa: vaso invalido"
-		if not (e.pronto is int or e.pronto is float) or int(e.pronto) < 1 or int(e.pronto) > 100000:
+		if not EstoqueTx.quantidade_valida(e.pronto) or int(e.pronto) < 1 or int(e.pronto) > 100000:
 			return "estufa: prazo invalido"
 	return ""

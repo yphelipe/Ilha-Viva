@@ -1,4 +1,5 @@
 extends RefCounted
+const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 ## Progresso do jogador: estatisticas de eventos, missoes (historia inicial + metas), melhorias de ferramentas e marcos de historia vistos.
 ## Tudo e dado + regra pura (sem UI): a FarmSim chama `contar`/`avaliar` a cada evento e salva `para_dict`.
 const Defs = preload("res://scripts/sim/defs.gd")
@@ -227,16 +228,55 @@ func avaliar(sim: Object) -> Array:
 		for m in MISSOES:
 			if disponivel(m) and valor(sim, String(m.chave)) >= int(m.min):
 				missoes_ok.append(String(m.id))
-				_recompensa(sim, m.rec)
+				premiar(sim, m.id, m.rec)
 				novas.append(String(m.id))
 				mudou = true
 	return novas
 
-func _recompensa(sim: Object, rec: Dictionary) -> void:
-	sim.gold += int(rec.get("ouro", 0))
-	var it: Dictionary = rec.get("itens", {})
-	for k in it.keys():
-		sim.inv[k] = int(sim.inv.get(k, 0)) + int(it[k])
+# A conquista e a cena têm vida própria. A fila guarda só IDs do catálogo,
+# uma vez por marco, sem quantidades ou preços controlados pelo save.
+var premios: Array = []
+
+static func _premio(id: String) -> Dictionary:
+	for e in EVENTOS_AMIZADE:
+		if e.id == id:
+			return e.rec
+	return missao(id).get("rec", {})
+
+static func premios_validos(ids: Variant, progresso: Dictionary) -> bool:
+	if not ids is Array or ids.is_empty() or ids.size() > MISSOES.size() + EVENTOS_AMIZADE.size():
+		return false
+	var vistos := {}
+	for id in ids:
+		if not id is String or vistos.has(id) or _premio(id).is_empty():
+			return false
+		var campo := "historia" if missao(id).is_empty() else "missoes"
+		if not id in progresso.get(campo, []):
+			return false
+		vistos[id] = true
+	return true
+
+func _pagar(sim: Object, rec: Dictionary) -> bool:
+	var ouro: int = int(rec.get("ouro", 0))
+	if not sim._cabe_ouro(ouro):
+		return false
+	if not EstoqueTx.aplicar([sim.inv], [{}], [rec.get("itens", {})], [false]).ok:
+		return false
+	sim.gold += ouro
+	return true
+
+func premiar(sim: Object, id: String, rec: Dictionary) -> void:
+	if not _pagar(sim, rec):
+		premios.append(id)
+		sim.log.append("aviso:Prêmio reservado. Libere espaço até amanhã.")
+
+func retomar_premios(sim: Object) -> void:
+	for id in premios.duplicate():
+		if _pagar(sim, _premio(id)):
+			premios.erase(id)
+			sim.log.append("aviso:Prêmio reservado recebido!")
+		else:
+			sim.log.append("aviso:Prêmio guardado. Libere espaço.")
 
 # ---------------------------------------------------------------- melhorias
 static func _padrao() -> Dictionary:
@@ -304,7 +344,7 @@ static func validar(d: Variant) -> String:
 		return "stats invalidas"
 	for k in st.keys():
 		var v: Variant = st[k]
-		if not k is String or not (v is int or v is float) or float(v) < 0.0 or float(v) > 1.0e9 or float(v) != floorf(float(v)):
+		if not k is String or not (v is int or v is float) or float(v) < 0.0 or float(v) > (9007199254740991.0 if k.begins_with("receita_") or k.begins_with("ouro_") or k.begins_with("gasto_") else 1.0e9) or float(v) != floorf(float(v)):
 			return "stat invalida: " + str(k)
 	var mo: Variant = d.get("missoes", [])
 	if not mo is Array:

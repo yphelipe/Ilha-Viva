@@ -315,7 +315,7 @@ func _pagina_correio(delta: int) -> void:
 func _ler_carta(id: String) -> void:
 	var r: Dictionary = sim.ler_carta(id)
 	if not r.ok:
-		status.text = "Correspondência indisponível."
+		status.text = "Libere espaço e releia para receber o anexo." if r.motivo == "limite_quantidade" else "Correspondência indisponível."
 		return
 	carta_selecionada = id
 	_ir("correio")

@@ -1,4 +1,5 @@
 extends RefCounted
+const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 ## Correio autoral: acontecimento -> condições -> registro de chegada -> leitura.
 ## Reusa stats persistidas; nenhum script, eval ou ação arbitrária nos dados.
 const Defs = preload("res://scripts/sim/defs.gd")
@@ -103,8 +104,9 @@ static func ler(s: Object, id: String) -> Dictionary:
 	if s.prog.stats.has(LIDA + id):
 		return {"ok":true,"nova":false,"anexo":{}}
 	var anexo: Dictionary = d[id].get("anexo", {})
-	for k in anexo:
-		s.inv[k] = int(s.inv.get(k,0)) + int(anexo[k])
+	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [{}], [anexo], [false])
+	if not tx.ok:
+		return tx
 	s.prog.stats[LIDA + id] = s.day
 	return {"ok":true,"nova":true,"anexo":anexo.duplicate()}
 

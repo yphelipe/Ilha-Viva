@@ -714,7 +714,6 @@ func concurso_inscrever(item: String) -> Dictionary:
 		return {"ok": false, "motivo": "ja_inscrito"}
 	if int(inv.get(item, 0)) <= 0 or not String(Defs.ITENS.get(item, {}).get("tipo", "")) in c.tipos:
 		return {"ok": false, "motivo": "item_invalido"}
-	inv[item] = int(inv[item]) - 1
 	var pontos: int = int(Defs.ITENS[item].get("venda", 0)) / 2 + 20
 	var rivais: Array = []
 	var pos: int = 1
@@ -724,6 +723,8 @@ func concurso_inscrever(item: String) -> Dictionary:
 		if pr > pontos:
 			pos += 1
 	var ouro: int = int(c.premios[pos - 1]) if pos <= c.premios.size() else 0
+	if not _cabe_ouro(ouro) or not _gastar(item):
+		return {"ok": false, "motivo": "limite_quantidade"}
 	gold += ouro
 	feira_feitas[k] = {"item": item, "posicao": pos, "pontos": pontos, "ouro": ouro}
 	prog.somar("feira_concursos", 1)
@@ -1095,7 +1096,8 @@ func _usar_zebu(tipo: String, ctx: Dictionary) -> Dictionary:
 		return {"ok": false, "tipo": tipo, "motivo": "nada_aqui"}
 	match tipo:
 		"alimentar_zebu":
-			inv.racao = int(inv.racao) - Gado.RACAO_POR_ZEBU
+			if not _gastar("racao", Gado.RACAO_POR_ZEBU):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			Gado.alimentar(z, day)
 			_ev("alimentou_zebu")
 		"escovar_zebu":
@@ -1104,10 +1106,12 @@ func _usar_zebu(tipo: String, ctx: Dictionary) -> Dictionary:
 			ganha_xp("coleta", 1)
 			_ev("carinho_zebu")
 		"ordenhar_zebu":
-			var n: int = Gado.ordenhar(z)
+			var n: int = Gado.rendimento(z)
 			if n <= 0:
 				return {"ok": false, "tipo": tipo, "motivo": "sem_leite"}
-			inv.leite = int(inv.get("leite", 0)) + n
+			if not _receber("leite", n):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
+			Gado.ordenhar(z)
 			prog.somar("coletou_leite", n)
 			ganha_xp("coleta", 2)
 			_ev("ordenhou_zebu")
@@ -1141,6 +1145,19 @@ func _ctx_obra(pid: String, lote: String) -> Dictionary:
 		var falta: int = maxi(0, int(obras[pid].pronta) - day)
 		return {"tipo": "obra_info", "rotulo": "Obra em andamento: %s" % ("pronta amanhã" if falta <= 1 else "faltam %d dias" % falta), "ok": false}
 	return {"tipo": "obra", "rotulo": String(p.nome), "ok": true, "projeto": pid, "lote": lote}
+
+# Inteiros representáveis sem arredondamento no JSON do save.
+const MAX_OURO: int = 9007199254740991
+
+func _cabe_ouro(qtd: int) -> bool:
+	return gold >= 0 and qtd >= 0 and qtd <= MAX_OURO - gold
+
+## A pilha deve caber inteira antes de tocar no mundo ou conceder XP.
+func _receber(id: String, n: int) -> bool:
+	return n > 0 and EstoqueTx.aplicar([inv], [{}], [{id: n}], [false]).ok
+
+func _gastar(id: String, n: int = 1) -> bool:
+	return n > 0 and EstoqueTx.aplicar([inv], [{id: n}], [{}], [false]).ok
 
 ## Usa a ferramenta/interação no alvo. Devolve {ok, tipo, motivo}. Nunca muda o estado quando falha.
 func usar() -> Dictionary:
@@ -1181,14 +1198,16 @@ func usar() -> Dictionary:
 			water -= 1
 		"plantar":
 			var cp: String = String(ctx.cultura)
+			if not _gastar(Defs.CROPS[cp].semente_item):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			s.cultura = cp
 			s.idade = 0
 			soil[c] = s
-			inv[Defs.CROPS[cp].semente_item] = int(inv[Defs.CROPS[cp].semente_item]) - 1
 			ganha_xp("agricultura", 1)
 		"colher":
 			var cu: String = String(s.cultura)
-			inv[Defs.CROPS[cu].item] = int(inv.get(Defs.CROPS[cu].item, 0)) + 1
+			if not _receber(Defs.CROPS[cu].item, 1):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			ManejoSolo.colher(s, cu)
 			Compostagem.colher(composto)
 			s.cultura = ""
@@ -1196,15 +1215,21 @@ func usar() -> Dictionary:
 			soil[c] = s
 			ganha_xp("agricultura", 3)
 		"adubar":
+			if not _gastar("adubo"):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			s.adubado = true
 			soil[c] = s
-			inv.adubo = int(inv.adubo) - 1
 			ganha_xp("agricultura", 1)
 		"ovos":
-			inv.ovo = int(inv.ovo) + ovos_prontos
+			if not _receber("ovo", ovos_prontos):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			ovos_prontos = 0
 		"alimentar":
-			inv.racao = int(inv.racao) - alimentar_bando(int(inv.racao))
+			var por: int = Defs.RACAO_POR_GALINHA
+			var gasto: int = mini(int(inv.racao) / por * por, racao_pendente_aves())
+			if not _gastar("racao", gasto):
+				return {"ok": false, "tipo": tipo, "motivo": "sem_racao"}
+			alimentar_bando(gasto)
 		"catalogo", "oficina", "cozinhar", "conversar":
 			pass
 		"ler":
@@ -1215,14 +1240,16 @@ func usar() -> Dictionary:
 			_pesca_seed = (day * 7919 + int(minute) * 31 + pescas * 104729) & 0x7fffffff
 		"colher_flor":
 			var qtd: int = 1 + nivel("coleta") / 4
-			inv.flor = int(inv.get("flor", 0)) + qtd
+			if not _receber("flor", qtd):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			flores_colhidas[ctx.flor] = day
 			ganha_xp("coleta", 2)
 		"coletar_recurso":
 			var rr: Dictionary = lay.recurso_de(String(ctx.recurso))
 			var it: String = String(rr.item)
 			var bonus_material: int = beneficio_profissional("material_extra") if it in ["madeira","pedra"] else 0
-			inv[it] = int(inv.get(it, 0)) + int(rr.qtd) + nivel("coleta") / 6 + prog.extra_ferramenta(String(rr.get("ferramenta", ""))) + bonus_material
+			if not _receber(it, int(rr.qtd) + nivel("coleta") / 6 + prog.extra_ferramenta(String(rr.get("ferramenta", ""))) + bonus_material):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			recursos_colhidos[String(ctx.recurso)] = day
 			ganha_xp("coleta", 2)
 			prog.somar("coletou_" + it, int(rr.qtd))
@@ -1240,16 +1267,20 @@ func usar() -> Dictionary:
 			return re_
 		"colher_fruta":
 			var qf: int = 2 + nivel("coleta") / 4
-			inv.laranja = int(inv.get("laranja", 0)) + qf
+			if not _receber("laranja", qf):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			flores_colhidas[ctx.fruta] = day   # reaproveita o dicionario do save v9 (ids "pomar_*" nao colidem com flores)
 			ganha_xp("coleta", 3)
 		"chocar":
-			inv.ovo = int(inv.ovo) - 1
+			if not _gastar("ovo"):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			chocando.append(Defs.DIAS_CHOCAR)
 		"iniciar_composto":
 			Compostagem.iniciar(composto)
 		"recolher_adubo":
-			inv.adubo = int(inv.get("adubo", 0)) + Compostagem.recolher(composto)
+			if not _receber("adubo", int(composto.pronto)):
+				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
+			Compostagem.recolher(composto)
 		"despensa", "quadro", "obra", "beneficio", "estufa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
@@ -1447,8 +1478,9 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 	var peixe: String = peixe_sorteado(_pesca_seed)
 	if peixe == "":
 		return {"ok": false, "motivo": "lagoa_vazia"}
+	if not _receber(peixe, 1):
+		return {"ok": false, "motivo": "limite_quantidade"}
 	LagoaPeixes.retira(_lagoa(), peixe)
-	inv[peixe] = int(inv.get(peixe, 0)) + 1
 	ganha_xp("pesca", 4)
 	_ev("pescou_" + peixe)
 	return {"ok": true, "peixe": peixe}
@@ -1609,6 +1641,8 @@ func _perto_do_morador(id: String) -> bool:
 	return not at.is_empty() and String(at.id) == id and lay.sala_aberta(loc, minute) and lay.sala_conversar(alvo(), loc)
 
 func entregar_pedido(morador: String = "") -> Dictionary:
+	if valida_pedido(pedido) != "":
+		return {"ok": false, "motivo": "pedido_invalido"}
 	var p: Dictionary = pedido_ativo()
 	if p.is_empty():
 		return {"ok": false, "motivo": "sem_pedido"}
@@ -1619,8 +1653,9 @@ func entregar_pedido(morador: String = "") -> Dictionary:
 		return {"ok": false, "motivo": "teo_ausente" if id == "teo" else "morador_ausente"}
 	if int(inv.get(String(p.item), 0)) < int(p.qtd):
 		return {"ok": false, "motivo": "faltam_itens"}
-	inv[String(p.item)] = int(inv[String(p.item)]) - int(p.qtd)
 	var ouro: int = recompensa_pedido(p)
+	if not vizinhos.amizades.has(id) or not _cabe_ouro(ouro) or not _gastar(p.item, int(p.qtd)):
+		return {"ok": false, "motivo": "limite_quantidade"}
 	gold += ouro
 	vizinhos._ganha(id, Defs.PEDIDO_AMIZADE)
 	pedido.feito = true
@@ -1670,7 +1705,8 @@ func comer(item: String) -> Dictionary:
 		return {"ok": false, "motivo": "sem_item"}
 	if energy >= energia_max():
 		return {"ok": false, "motivo": "energia_cheia"}
-	inv[item] = int(inv[item]) - 1
+	if not _gastar(item):
+		return {"ok": false, "motivo": "sem_item"}
 	var antes: int = energy
 	energy = mini(energia_max(), energy + energia_do_item(item))
 	_ev("comeu_" + item)
@@ -1835,8 +1871,9 @@ func recolher_composto() -> Dictionary:
 		return {"ok": false, "motivo": "longe"}
 	if int(composto.pronto) <= 0:
 		return {"ok": false, "motivo": "nao_pronto"}
+	if not _receber("adubo", int(composto.pronto)):
+		return {"ok": false, "motivo": "limite_quantidade"}
 	var qtd: int = Compostagem.recolher(composto)
-	inv.adubo = int(inv.get("adubo", 0)) + qtd
 	_ev("fabricou_adubo")
 	return {"ok": true, "qtd": qtd}
 
@@ -1895,9 +1932,11 @@ func conversar_com(id: String) -> Dictionary:
 func presentear(id: String, item: String) -> Dictionary:
 	if int(inv.get(item, 0)) <= 0:
 		return {"ok": false, "motivo": "sem_item"}
+	if not vizinhos.amizades.has(id) or not EstoqueTx.planejar([inv], [{item: 1}], [{}]).ok:
+		return {"ok": false, "motivo": "item_invalido"}
 	var r: Dictionary = vizinhos.presentear(id, item, day, estacao(), dia_da_estacao())
 	if r.ok:
-		inv[item] = int(inv[item]) - 1
+		_gastar(item)
 		_ev("presenteou_" + id)
 		_eventos_amizade()
 	return r
@@ -1914,7 +1953,7 @@ func _eventos_amizade() -> void:
 				minimo = int(q[0])
 		if int(vizinhos.amizades[e.morador].pontos) >= minimo:
 			if prog.enfileirar_historia(id):
-				prog._recompensa(self, e.rec)
+				prog.premiar(self, id, e.rec)
 				log.append("evento:" + id)
 
 ## Compra no catalogo: paga agora, entrega na manha seguinte. Nunca muda o estado quando falha.
@@ -2129,14 +2168,18 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 	var estoque: int = estoque_restante(id)
 	if estoque == 0:
 		return {"ok": false, "motivo": "estoque_esgotado"}
+	if no_balcao:
+		if not _receber(id, int(item.qtd)):
+			return {"ok": false, "motivo": "limite_quantidade"}
+	else:
+		var anterior: Variant = entregas.get(id, 0)
+		if not EstoqueTx.quantidade_valida(anterior) or int(anterior) + int(item.qtd) > EstoqueTx.MAX_PILHA:
+			return {"ok": false, "motivo": "limite_quantidade"}
+		entregas[id] = int(anterior) + int(item.qtd)
 	gold -= int(item.preco)
 	if estoque > 0:
 		compras_lojas[id] = int(compras_lojas.get(id, 0)) + 1
 	prog.somar("gasto_" + ("melhoria" if item.has("melhoria") or id == "ampliacao" else ("animal" if id in ["galinha", "zebu"] else "insumo")), int(item.preco))
-	if no_balcao:
-		inv[id] = int(inv.get(id, 0)) + int(item.qtd)
-	else:
-		entregas[id] = int(entregas.get(id, 0)) + int(item.qtd)
 	_ev("comprou_" + id)
 	return {"ok": true, "motivo": ""}
 
@@ -2177,13 +2220,17 @@ func dormir(tarde: bool) -> void:
 		soil[c] = s
 	var venda: int = 0
 	var extra_feira: int = 0
-	for k in remessa.keys():
+	var vender: bool = _cabe_ouro(cotar_remessa(remessa))
+	if not vender:
+		log.append("aviso:Sem espaço para ouro. Remessa mantida.")
+	var vendidos: Dictionary = remessa if vender else {}
+	for k in vendidos.keys():
 		var v_item: int = valor_item(String(k), int(remessa[k]))
 		venda += v_item
 		prog.somar("receita_" + String(Defs.ITENS.get(k, {}).get("tipo", "outro")), v_item)
 		extra_feira += maxi(0, v_item - int(remessa[k]) * preco_base_venda(String(k)))   # bonus de feira real (a saturacao nunca vira "bonus")
 	if not carreira.is_empty():
-		for k in remessa.keys():
+		for k in vendidos.keys():
 			mercado[k] = int(mercado.get(k, 0)) + int(remessa[k])
 		for k in mercado.keys():
 			mercado[k] = int(floor(float(mercado[k]) * MERCADO_DECAI))
@@ -2194,13 +2241,14 @@ func dormir(tarde: bool) -> void:
 	if extra_feira > 0:
 		prog.somar("ouro_feira", extra_feira)
 		_ev("feira_venda")
-	remessa.clear()
+	if vender:
+		remessa.clear()
 	# humor do bando: todas alimentadas +1, fome -2
 	if galinhas > 0:
 		felicidade = clampi(felicidade + (1 if alimentadas >= galinhas else -2), 0, Defs.FELICIDADE_MAX)
 	# so as galinhas alimentadas botam (+1 ovo a cada 4 galinhas com humor >= 8); ovos nao coletados se acumulam (limite: 2 por vaga)
 	var extra: int = galinhas / 4 if felicidade >= 8 and alimentadas >= galinhas else 0
-	ovos_prontos = mini(ovos_prontos + alimentadas + extra, vagas_galinheiro * 2)
+	ovos_prontos += mini(alimentadas + extra, maxi(0, vagas_galinheiro * 2 - ovos_prontos))
 	Compostagem.noite(composto, alimentadas)
 	aves = Aves.noite(aves, galinhas, alimentadas, day)
 	if not gado.is_empty():
@@ -2253,11 +2301,14 @@ func dormir(tarde: bool) -> void:
 		for c in soil.keys():
 			if soil[c].lavrado:
 				ManejoSolo.regar(soil[c])
+	ultima_entrega = {}
 	for k in entregas.keys():
+		ultima_entrega[k] = entregas[k]
 		var q: int = int(entregas[k])
 		if String(k).begins_with("mel_"):
 			var mid: String = String(k).substr(4)
 			prog.melhorias[mid] = mini(prog.nivel_mel(mid) + q, Defs.MELHORIAS[mid].niveis.size() - 1)
+			entregas.erase(k)
 			continue
 		match String(k):
 			"galinha": galinhas = mini(galinhas + q, vagas_galinheiro)
@@ -2270,7 +2321,12 @@ func dormir(tarde: bool) -> void:
 						gado.append(Gado.novo(livre, day, not carreira.is_empty()))
 				_sincroniza_gado()
 			"ampliacao": vagas_galinheiro = mini(vagas_galinheiro + 2 * q, Defs.VAGAS_GALINHEIRO_MAX)
-			_: inv[k] = int(inv.get(k, 0)) + q
+			_:
+				if not _receber(k, q):
+					ultima_entrega.erase(k)
+					log.append("aviso:Libere espaço para %s. Nova entrega amanhã." % Defs.ITENS[k].nome)
+					continue
+		entregas.erase(k)
 	aves = Aves.ajustar(aves, galinhas)
 	bando.sync(galinhas, _ocupadas_humanos_exterior() + _ocupadas_zebus())
 	for tool in prog.servicos.keys():                 # H1: servico de ferramenta pronto -> avisa uma vez (a retirada e no balcao)
@@ -2291,10 +2347,9 @@ func dormir(tarde: bool) -> void:
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	if not feira_do_dia().is_empty():
 		_ev("feira")
-	if not entregas.is_empty():
+	if not ultima_entrega.is_empty():
 		_ev("entrega")
-	ultima_entrega = entregas.duplicate()
-	entregas.clear()
+	prog.retomar_premios(self)
 	if loc == "casa" or tarde:
 		loc = "casa"
 		pos = _centro(Vector2i(int(lay.interior.cama_pe[0]), int(lay.interior.cama_pe[1])))
@@ -2358,6 +2413,11 @@ func para_dict() -> Dictionary:
 		d.profissoes = profissoes.duplicate()
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if not prog.premios.is_empty():
+		d.versao = Defs.SAVE_VERSION_PREMIOS
+		d.premios = prog.premios.duplicate()
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2367,7 +2427,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES]:
+	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2384,7 +2444,7 @@ static func validar(d: Variant) -> String:
 			return "mercado invalido"
 		for k in d.mercado:
 			var q: Variant = d.mercado[k]
-			if not Defs.ITENS.has(k) or not (q is int or q is float) or not is_finite(float(q)) or float(q) < 0.0 or float(q) > 100000.0 or float(q) != floorf(float(q)):
+			if not Defs.ITENS.has(k) or not (q is int or q is float) or not is_finite(float(q)) or float(q) < 0.0 or float(q) > EstoqueTx.MAX_PILHA or float(q) != floorf(float(q)):
 				return "mercado invalido"
 	if d.has("compras_lojas") or int(d.versao) == Defs.SAVE_VERSION_ESTOQUE:
 		if int(d.versao) < Defs.SAVE_VERSION_ESTOQUE or not Perfis.valido(d.get("carreira", null)):
@@ -2394,7 +2454,9 @@ static func validar(d: Variant) -> String:
 			return erro_estoque
 	if int(d.dia) < 1 or float(d.minuto) < 0.0 or float(d.minuto) > float(Defs.DAY_END_MIN) + 1.0:
 		return "tempo fora de faixa"
-	if int(d.energia) < 0 or int(d.energia) > int(Defs.MELHORIAS.vigor.niveis[clampi(_nivel_no_save(d, "vigor"), 0, Defs.MELHORIAS.vigor.niveis.size() - 1)].max) or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX or int(d.ouro) < 0:
+	if not (d.ouro is int or d.ouro is float) or not is_finite(float(d.ouro)) or float(d.ouro) != floorf(float(d.ouro)) or d.ouro > MAX_OURO or d.ouro < 0:
+		return "ouro invalido"
+	if int(d.energia) < 0 or int(d.energia) > int(Defs.MELHORIAS.vigor.niveis[clampi(_nivel_no_save(d, "vigor"), 0, Defs.MELHORIAS.vigor.niveis.size() - 1)].max) or int(d.agua) < 0 or int(d.agua) > Defs.AGUA_MAX:
 		return "recursos fora de faixa"
 	if int(d.ferramenta) < 0 or int(d.ferramenta) >= Defs.TOOLS.size():
 		return "ferramenta invalida"
@@ -2408,8 +2470,8 @@ static func validar(d: Variant) -> String:
 	if not d.inv is Dictionary or not d.remessa is Dictionary or not d.solo is Array:
 		return "tipos invalidos"
 	for k in d.inv.keys():
-		if int(d.inv[k]) < 0:
-			return "inventario negativo"
+		if not k is String or not Defs.ITENS.has(k) or not EstoqueTx.quantidade_valida(d.inv[k]):
+			return "inventario invalido: " + str(k)
 	if int(d.versao) >= 5 and not d.has("despensa"):
 		return "despensa ausente"
 	var arm: Variant = d.get("despensa", {})
@@ -2433,6 +2495,8 @@ static func validar(d: Variant) -> String:
 		var v: float = float(q)
 		if not is_finite(v) or v < 0.0 or v != floorf(v) or v > 2147483647.0:
 			return "quantidade de remessa invalida"
+	if not EstoqueTx.quantidade_valida(d.ovos) or not EstoqueTx.quantidade_valida(d.galinhas) or not EstoqueTx.quantidade_valida(d.get("vagas", 0)):
+		return "plantel invalido"
 	if int(d.galinhas) < 0 or int(d.galinhas) > Defs.VAGAS_GALINHEIRO_MAX:
 		return "galinhas fora de faixa"
 	var vg: int = int(d.get("vagas", Defs.VAGAS_GALINHEIRO_BASE))
@@ -2493,6 +2557,9 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if d.has("premios") or int(d.versao) == Defs.SAVE_VERSION_PREMIOS:
+		if int(d.versao) < Defs.SAVE_VERSION_PREMIOS or not Progresso.premios_validos(d.get("premios"), d.get("progresso", {})):
+			return "premios invalidos"
 	if d.get("progresso", {}).get("stats", {}).has(Progresso.CHEGADA_PENDENTE):
 		if not Perfis.valido(d.get("carreira", null)) or not Perfis.introducao(d.carreira) or "chegada_teo" in d.get("cenas_vistas", []):
 			return "chegada pendente em carreira incompativel"
@@ -2511,9 +2578,19 @@ static func validar(d: Variant) -> String:
 	var ent: Variant = d.get("entregas", {})
 	if not ent is Dictionary:
 		return "entregas invalidas"
-	for k in ent.keys():
-		if int(ent[k]) < 0:
-			return "entrega negativa"
+	for k in ent:
+		if not k is String or not EstoqueTx.quantidade_valida(ent[k]) or int(ent[k]) == 0:
+			return "entrega invalida"
+		if k.begins_with("mel_"):
+			var mid: String = k.substr(4)
+			if not Defs.MELHORIAS.has(mid) or int(ent[k]) != 1 or _nivel_no_save(d, mid) + 1 >= Defs.MELHORIAS[mid].niveis.size() or d.get("progresso", {}).get("servicos", {}).has(mid):
+				return "melhoria invalida"
+		elif not Defs.CATALOGO.any(func(e): return e.id == k):
+			return "entrega desconhecida"
+	if vg + 2 * int(ent.get("ampliacao", 0)) > Defs.VAGAS_GALINHEIRO_MAX:
+		return "ampliacao invalida"
+	if int(ent.get("galinha", 0)) + int(d.galinhas) + d.get("pintos", []).size() + d.get("chocando", []).size() > vg and ent.has("galinha"):
+		return "entrega sem vaga"
 	if int(d.versao) < Defs.SAVE_VERSION_OBRAS and (d.has("obras") or d.has("recursos_colhidos") or d.has("beneficio") or d.has("estufa") or d.has("silo") or d.has("gado")):
 		return "obras em versao antiga"
 	var manejo: bool = int(d.versao) == Defs.SAVE_VERSION_MANEJO
@@ -2538,6 +2615,8 @@ static func validar(d: Variant) -> String:
 		var eo: String = ObrasProp.validar(d.obras)
 		if eo != "":
 			return eo
+	if ent.has("zebu") and int(ent.zebu) + d.get("gado", []).size() > Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))):
+		return "entrega sem baia"
 	if d.has("recursos_colhidos"):
 		if not d.recursos_colhidos is Dictionary:
 			return "recursos invalidos"
@@ -2553,7 +2632,7 @@ static func validar(d: Variant) -> String:
 		var ee: String = ObrasProp.est_validar(d.estufa)
 		if ee != "":
 			return ee
-	if d.has("silo") and (not (d.silo is int or d.silo is float) or int(d.silo) < 0 or int(d.silo) > ObrasProp.silo_cap()):
+	if d.has("silo") and (not EstoqueTx.quantidade_valida(d.silo) or int(d.silo) > ObrasProp.silo_cap()):
 		return "silo fora de faixa"
 	for s in d.solo:
 		if not s is Array or (s.size() != 6 and s.size() != 7):
@@ -2652,6 +2731,7 @@ func de_dict(d: Variant) -> String:
 	prog = Progresso.new()
 	if d.has("progresso"):
 		prog.de_dict(d.progresso)
+		prog.premios = d.get("premios", []).duplicate()
 	elif int(d.dia) > 1:
 		prog.missoes_ok = Progresso.TUTORIAL.duplicate()
 		prog.historia_vista = ["intro"]
