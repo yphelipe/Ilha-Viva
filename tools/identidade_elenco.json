@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "direcao": "Contratos propostos, não aprovação de arte; preservar identidade já aceita e pedir aprovação para mudanças.",
+  "atores": [
+    {
+      "id": "fazendeiro_b",
+      "nome": "Protagonista masculino",
+      "situacao": "rig em uso",
+      "prefixo": "characters/fazendeiro_b",
+      "retrato": "",
+      "papel": "Fazendeiro configurável",
+      "silhueta": "Definir cabelo e volume próprios, distinguir rosto e ombros do outro protagonista.",
+      "roupa": "Roupa rural personalizável; não depender da cor para distinguir.",
+      "personalidade": "Expressa escolhas do jogador; preservar todas as ferramentas.",
+      "expressoes": []
+    },
+    {
+      "id": "fazendeira_b",
+      "nome": "Protagonista feminina",
+      "situacao": "rig em uso",
+      "prefixo": "characters/fazendeira_b",
+      "retrato": "",
+      "papel": "Fazendeira configurável",
+      "silhueta": "Preservar trança reconhecível, dar contorno de cabelo e rosto próprios, sem impor formato corporal por gênero.",
+      "roupa": "Roupa rural personalizável; diferenciar detalhes de corte e acessórios.",
+      "personalidade": "Expressa escolhas do jogador; preservar todas as ferramentas.",
+      "expressoes": []
+    },
+    {
+      "id": "teo",
+      "nome": "Teo",
+      "situacao": "morador em uso",
+      "prefixo": "characters/teo",
+      "retrato": "sprites/retrato_teo_b",
+      "papel": "Pescador",
+      "silhueta": "Jovem esguio, gorro de pescador, cabelo escuro reconhecível; proporções e cabeça coerentes com o retrato.",
+      "roupa": "Vestuário de pesca funcional, azul e acentos discretos.",
+      "personalidade": "Reservado, observador, gestos contidos, interesse pela água.",
+      "expressoes": [
+        "neutro",
+        "timido",
+        "feliz",
+        "preocupado",
+        "rindo",
+        "triste"
+      ]
+    },
+    {
+      "id": "bento",
+      "nome": "Bento",
+      "situacao": "morador em uso; retrato candidato",
+      "prefixo": "characters/bento",
+      "retrato": "candidatos/mm28/retrato_bento_mm28",
+      "papel": "Marceneiro",
+      "silhueta": "Adulto mais velho; ombros mais largos, rosto e bigode próprios; alinhar sprite com retrato candidato antes de promover.",
+      "roupa": "Avental ou colete de trabalho, materiais terrosos e utensílios coerentes.",
+      "personalidade": "Metódico, fala prática, orgulho do ofício, gestos de trabalho.",
+      "expressoes": [
+        "neutro",
+        "feliz",
+        "preocupado",
+        "irritado",
+        "rindo",
+        "surpreso"
+      ]
+    },
+    {
+      "id": "lucia",
+      "nome": "Lúcia",
+      "situacao": "moradora em uso",
+      "prefixo": "characters/lucia",
+      "retrato": "sprites/retrato_lucia_b",
+      "papel": "Mercearia e cozinha",
+      "silhueta": "Penteado preso e óculos do retrato, volume próprio; distinguir das demais comerciantes.",
+      "roupa": "Vestuário comercial e de atendimento com detalhes pessoais, não copiar avental de Soa.",
+      "personalidade": "Comunicativa, pragmática, anfitriã; ações de balcão e organização.",
+      "expressoes": [
+        "neutro",
+        "feliz",
+        "rindo",
+        "surpreso",
+        "preocupado",
+        "triste"
+      ]
+    },
+    {
+      "id": "ria",
+      "nome": "Ria",
+      "situacao": "candidata; presença física bloqueada",
+      "prefixo": "candidatos/ria_mm29",
+      "retrato": "candidatos/mm29/retrato_ria_mm29",
+      "papel": "Botânica",
+      "silhueta": "Cabelo afro curto e arredondado, rosto próprio e postura curiosa; manter leitura em todas as direções.",
+      "roupa": "Casaco de campo azul, lenço e caderno de amostras como sinais de identidade.",
+      "personalidade": "Investigativa, observação meticulosa, gestos de anotar e estudar plantas.",
+      "expressoes": [
+        "neutro",
+        "feliz",
+        "surpreso",
+        "preocupado",
+        "rindo",
+        "triste"
+      ]
+    },
+    {
+      "id": "soa",
+      "nome": "Soa",
+      "situacao": "candidata; presença física bloqueada",
+      "prefixo": "candidatos/soa_mm31",
+      "retrato": "candidatos/mm31/retrato_soa_mm31",
+      "papel": "Guardadora de sementes e apicultura",
+      "silhueta": "Mulher madura com rosto, cabelo, proporções e cobertura de cabeça próprios. Proposta de experimentar lenço ou aba de formato distintivo; não repetir a silhueta dos protagonistas.",
+      "roupa": "Vestuário de viveiro, detalhes de sementes e bolsos, distinto do macacão de fazendeiro.",
+      "personalidade": "Experiente, fala baseada em estações e sementes; ações de selecionar e preparar mudas.",
+      "expressoes": [
+        "neutro",
+        "feliz",
+        "preocupado",
+        "rindo",
+        "surpreso",
+        "triste"
+      ]
+    }
+  ]
+}

@@ -44,6 +44,8 @@ jobs:
         run: python tools/check_art.py
       - name: "MM17 - catálogo de retratos por ator e expressão"
         run: python tools/check_retratos.py
+      - name: "MM32 - identidade individual do elenco (triagem offline)"
+        run: python tools/check_identidade_elenco.py
       - name: "MM17 - catálogo de animações PixelLab por estado/direção"
         run: python tools/catalogo_animacoes.py
       - name: "MM17 - auditoria estrita de culturas ativas (sem divida temporaria)"

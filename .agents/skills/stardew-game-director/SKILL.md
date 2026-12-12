@@ -35,3 +35,7 @@ Consultar Obsidian/MM31_VILA.md. Preservar Topicos da vila, Guia de campo, o lad
 ### MM31-J3 · Contribuições e trocas comunitárias
 
 Consultar Obsidian/MM31_COOPERATIVA.md. Separar descoberta, entrega consumida e serviço desbloqueado. Validar a escolha de uma alternativa por espaço, datas, limites e transação atômica com EstoqueTx, confirmação de toque e salvamento. Executar cooperativa_vila_tests.gd; não confundir valores candidatos com economia balanceada.
+
+## MM32 | Identidade individual do elenco (Yan)
+
+Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.

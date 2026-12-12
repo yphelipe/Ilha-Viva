@@ -90,3 +90,7 @@ Ler e aplicar `Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_ARQUITETONICA.md` antes d
 
 ## MM31 | Encontros e implantação
 Consultar Obsidian/MM31_VILA.md. Preservar Topicos da vila, Guia de campo, o lado de leitura do banco e do caixote e os contratos arquitetônicos MM30. Validar a agenda e a chegada do ator. Repetir saída durante a câmera, interrupção da confirmação e recarga após débito. Provar acesso até a porta com a pegada bloqueada antes de alterar o mapa. Comparar a cena inteira com e sem fachada. A área livre na grade pode esconder copa, trilha, mobília ou personagens. Ria física, Soa física, fachadas, retrato e fauna dependem de Yan. O ensaio externo não libera interiores nem materiais. Usar o ledger vigente e consultar cada UUID antes de qualquer repetição.
+
+## MM32 | Identidade individual do elenco (Yan)
+
+Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.

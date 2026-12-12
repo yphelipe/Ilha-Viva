@@ -543,3 +543,7 @@ Diário → Descobertas → Memórias registra oito observações presenciais em
 ## MM31-J3 | Cooperativa da vila
 
 Candidata: no quadro da praça, três projetos de contribuições alternativas e persistentes desbloqueiam trocas semanais de recursos. Entregas atômicas e confirmadas, sem dinheiro ou amizade artificial. [Regras, estudo e limites](MM31_COOPERATIVA.md). Sem novo edifício; valores sujeitos a balanceamento.
+
+## MM32 | Identidade individual do elenco (Yan)
+
+Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.
