@@ -18,7 +18,7 @@ func _init() -> void:
 
 func rodar() -> void:
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(C.ARQUIVO))
-	check(C.validar_catalogo(raw) == "" and raw.cartas.size() == 10,"catálogo de dez cartas válidas")
+	check(C.validar_catalogo(raw) == "" and raw.cartas.size() == 13,"catálogo de treze cartas válidas")
 	var ruim: Dictionary = raw.duplicate(true)
 	ruim.cartas[0].anexo = {"item_inexistente":1}
 	check(C.validar_catalogo(ruim) != "","anexo inexistente recusado")
@@ -89,6 +89,23 @@ func rodar() -> void:
 		b.emit_signal("pressed")
 	await process_frame
 	check(menu.find_child("carta_texto",true,false) != null and int(u.inv.get("flor",0)) == flor+1,"UI lê e recolhe anexo")
+	u.prog.stats.colher = 5
+	u.prog.stats.pescou = 2
+	u.galinhas = 2
+	u.vizinhos.amizades.lucia.pontos = 100
+	C.amanhecer(u)
+	var rotas := {"ria_margens":"pesqueiros","ria_ninho":"aves","ria_horta":"planejar"}
+	for id in rotas:
+		menu._ler_carta(id)
+		await process_frame
+		var bt = menu.find_child("ria_abrir",true,false)
+		check(bt != null and menu.find_child("ria_hoje",true,false) != null,"nota de campo "+id)
+		if bt != null:
+			bt.emit_signal("pressed")
+			check(menu.aba == rotas[id],"atalho "+id)
+		var itens: Dictionary = u.inv.duplicate()
+		menu._ler_carta(id)
+		check(itens == u.inv,"releitura não duplica "+id)
 	menu.queue_free()
 	await process_frame
 	print("CORREIO checks=%d falhas=%d" % [checks,falhas])

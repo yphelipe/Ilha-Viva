@@ -135,6 +135,68 @@
           "min": 113
         }
       ]
+    },
+    {
+      "id": "ria_margens",
+      "remetente": "Ria",
+      "titulo": "Uma folha na rede",
+      "texto": "Sou Ria. Estudo as plantas daqui. Teo me trouxe uma folha presa na rede. Onde o junco volta a crescer, os filhotes encontram abrigo. Deixei no rodapé uma conta para escolher onde descansar a água.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "pescou",
+          "min": 2
+        },
+        {
+          "tipo": "estatistica",
+          "id": "colher",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "flor": 1
+      }
+    },
+    {
+      "id": "ria_horta",
+      "remetente": "Ria",
+      "titulo": "Sementes na dobra",
+      "texto": "Ontem contei seis amanheceres entre a semeadura e o primeiro tomate. Guarde estas sementes se o frio estiver perto. Meus registros de campo acompanham a estação cada vez que você abrir a carta.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "colher",
+          "min": 5
+        },
+        {
+          "tipo": "amizade",
+          "id": "lucia",
+          "min": 100
+        }
+      ],
+      "anexo": {
+        "semente_tomate": 2
+      }
+    },
+    {
+      "id": "ria_ninho",
+      "remetente": "Ria",
+      "titulo": "Pegadas no viveiro",
+      "texto": "Encontrei pegadas miúdas junto às mudas. Lúcia diz que agora há uma família de aves na fazenda. Separei um pouco de ração. Conte também os pintinhos, que só crescem nas noites em que comem.",
+      "condicoes": [
+        {
+          "tipo": "galinhas",
+          "min": 2
+        },
+        {
+          "tipo": "estatistica",
+          "id": "colher",
+          "min": 3
+        }
+      ],
+      "anexo": {
+        "racao": 2
+      }
     }
   ]
 }

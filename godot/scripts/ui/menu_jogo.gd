@@ -288,6 +288,8 @@ func _correio() -> void:
 			texto.name = "carta_texto"
 			texto.size = Vector2(410,100)
 			texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if carta.remetente == "Ria":
+				_campo_ria(carta.id)
 			var itens: Array[String] = []
 			for k in carta.get("anexo", {}):
 				itens.append("%s x%d" % [Defs.ITENS[k].nome,int(carta.anexo[k])])
@@ -890,3 +892,36 @@ func _rotas() -> void:
 func _guiar(id: String) -> void:
 	sim.guia.definir(sim,id)
 	fechar_menu()
+
+## Relê as condições de hoje. A carta e o anexo continuam sendo históricos.
+func _campo_ria(id: String) -> void:
+	var resumo := ""
+	var destino := ""
+	var acao := ""
+	match id:
+		"ria_margens":
+			destino = "pesqueiros"
+			acao = "Comparar margens"
+			var maior := -1
+			for local in ["lagoa","mata","enseada"]:
+				var p: Dictionary = sim.previsao_pesca(local)
+				var ganho := int(p.amanha)-int(p.hoje)
+				if ganho > maior:
+					maior = ganho
+					resumo = "%s · mais %d peixes amanhã se descansar hoje" % [p.nome,ganho]
+			if maior <= 0:
+				resumo = "Nenhum aumento previsto nas três margens amanhã."
+		"ria_horta":
+			destino = "planejar"
+			acao = "Planejar plantio"
+			var previsao: Dictionary = sim.previsao_plantio("tomate")
+			resumo = "Tomate · %d noites com rega diária" % previsao.noites if previsao.estado == "seguro" else "Guarde as sementes de tomate até o verão."
+		"ria_ninho":
+			destino = "aves"
+			acao = "Conferir aves"
+			var n: int = sim.racao_pendente_aves()
+			resumo = "Faltam %d porções no cocho · %d na mochila" % [n,sim.inv.get("racao",0)] if n > 0 else "Nenhuma ave espera ração hoje."
+		_:
+			return
+	Estilo.rotulo(corpo,fonte,Vector2(0,139),resumo,Color(0.73,0.94,0.84)).name = "ria_hoje"
+	Estilo.botao(corpo,fonte,Vector2(255,183),Vector2(155,20),acao,func() -> void: _ir(destino),false).name = "ria_abrir"
