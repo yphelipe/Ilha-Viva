@@ -1,0 +1,76 @@
+"""Compila máscaras do mapa mestre sobre o layout final, sem alterar terreno ou objetos."""
+from collections import deque
+import json
+from pathlib import Path
+
+MAPA = Path(__file__).resolve().parents[1] / 'godot/data/farm_layout.json'
+DIRECOES = ((1,0),(-1,0),(0,1),(0,-1))
+# Símbolos apenas no arquivo compilado. Identidade pública sempre textual.
+ZONAS = {
+    'F': ('fazenda','Fazenda','Lavoura e criação',[(7,8),(18,10),(28,17),(37,12)],['jogador']),
+    'P': ('pasto','Terras do sul','Obras e pasto',[(8,28),(19,30),(35,30)],['jogador']),
+    'V': ('vila','Povoado','Praça e comércio',[(49,18),(60,19),(69,19),(46,9),(60,12),(75,19)],['lucia','bento','teo']),
+    'N': ('nascente','Nascente','Pesca do povoado',[(66,9),(75,4)],['teo']),
+    'M': ('mata_baobas','Mata dos Baobás','Trilhas e coleta',[(83,19),(94,9),(99,11),(97,22)],['teo']),
+    'R': ('riacho','Alto do riacho','Lago da mata',[(108,10),(123,5)],['teo']),
+    'A': ('acampamento','Acampamento','Pedral e repouso',[(116,23),(121,15)],[]),
+    'C': ('costa','Costa','Pesca costeira',[(52,30),(70,30),(93,27),(106,30),(123,32),(100,33),(101,32)],['teo']),
+}
+# O corpo inteiro pertence ao mesmo estoque, mesmo se passar de uma região a outra.
+AGUAS = {
+    'L': ('lagoa_fazenda','lagoa',(30,11),'F','lagoa fechada'),
+    'N': ('olho_agua','lagoa',(68,1),'N','nascente do povoado'),
+    'R': ('riacho_mata','mata',(127,3),'R','da cabeceira nordeste ao lago'),
+    'S': ('mar_sul','enseada',(93,28),'C','enseada aberta ao mar'),
+}
+DESTINOS = {
+    'casa':[7,8], 'mercearia':[50,18], 'oficina':[69,19], 'teo':[60,12], 'praca':[60,19],
+    'nascente':[66,9], 'pasto':[24,29], 'estrada':[77,19], 'clareira':[99,11],
+    'lago':[108,10], 'enseada':[93,27], 'acampamento':[116,23], 'pedral':[121,15], 'barril':[118,22],
+}
+
+def compilar(d):
+    zonas, aguas = {}, {}
+    terra = {(x,y) for y,r in enumerate(d['rows']) for x,t in enumerate(r) if t != 'w'}
+    agua = {(x,y) for y,r in enumerate(d['rows']) for x,t in enumerate(r) if t == 'w'}
+    def preencher(sementes, permitidas):
+        fila = deque(sementes)
+        vistos = {}
+        while fila:
+            c, chave = fila.popleft()
+            if c not in permitidas or c in vistos:
+                continue
+            vistos[c] = chave
+            for dx,dy in DIRECOES:
+                fila.append(((c[0]+dx,c[1]+dy),chave))
+        return vistos
+    for chave,(id_,estoque,origem,zona,fluxo) in AGUAS.items():
+        corpo = preencher([(origem,chave)],agua)
+        if not corpo or corpo.keys() & aguas.keys():
+            raise ValueError('Origem inválida ou corpos unidos: '+id_)
+        aguas.update(corpo)
+        zonas.update(dict.fromkeys(corpo,zona))
+    if aguas.keys() != agua:
+        raise ValueError('Água sem corpo cadastrado')
+    sementes = [(c,k) for k,z in ZONAS.items() for c in z[3]]
+    if any(c not in terra for c,k in sementes):
+        raise ValueError('Marco em água')
+    zonas.update(preencher(sementes,terra))
+    if len(zonas) != d['w']*d['h']:
+        raise ValueError(terra - zonas.keys())
+    def linhas(m):
+        return [''.join(m.get((x,y),'.') for x in range(d['w'])) for y in range(d['h'])]
+    regioes = {}
+    for k,(id_,nome,uso,_,pessoas) in ZONAS.items():
+        vizinhas = {zonas[(x+dx,y+dy)] for x,y in terra if zonas[x,y]==k
+                    for dx,dy in DIRECOES if (x+dx,y+dy) in terra}
+        regioes[k] = dict(id=id_,nome=nome,uso=uso,moradores=pessoas,
+                          conexoes=sorted(ZONAS[v][0] for v in vizinhas-{k}),
+                          destinos=[n for n,c in DESTINOS.items() if zonas[tuple(c)]==k])
+    return dict(regioes=regioes,zonas=linhas(zonas),agua=linhas(aguas),destinos=DESTINOS,
+                corpos={k:dict(id=i,habitat=h,origem=c,fluxo=f) for k,(i,h,c,_,f) in AGUAS.items()})
+
+if __name__ == '__main__':
+    mapa = json.loads(MAPA.read_text())
+    mapa['mundo'] = compilar(mapa)
+    MAPA.write_text(json.dumps(mapa,separators=(',',':')))

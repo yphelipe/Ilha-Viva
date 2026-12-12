@@ -70,15 +70,10 @@ static func validar(d: Variant, nivel_manejo_max: int) -> String:
 			return "estoque fora de faixa: " + String(k)
 	return ""
 
-## Os dois corpos d'água da expansão leste estão separados por terra seca.
+## Quatro corpos físicos. A lagoa e a nascente do povoado compartilham manejo.
 ## Os pesos são relativos aos da estação. A cota de lançamentos é compartilhada.
-const NOMES := {"lagoa":"Lagoa", "mata":"Lago da mata", "enseada":"Enseada"}
+const NOMES := {"lagoa":"Lagoa e nascente", "mata":"Lago da mata", "enseada":"Enseada"}
 const PERFIS := {"mata":[1,3,1], "enseada":[1,1,3]}
-
-static func habitat(agua: Vector2i) -> String:
-	if agua.x < 80:
-		return "lagoa"
-	return "mata" if agua.y < 20 else "enseada"
 
 static func validar_habitats(d: Variant) -> bool:
 	if not d is Dictionary or d.is_empty():

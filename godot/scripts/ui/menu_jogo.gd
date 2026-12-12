@@ -731,7 +731,7 @@ func _pesqueiros() -> void:
 	var y := 34
 	for local in ["lagoa","mata","enseada"]:
 		var p: Dictionary = sim.previsao_pesca(local)
-		var onde: String = {"lagoa":"Fazenda","mata":"Nordeste da mata","enseada":"Sul da mata"}[local]
+		var onde: String = {"lagoa":"Fazenda e vila","mata":"Nordeste da mata","enseada":"Costa sul"}[local]
 		Estilo.rotulo(corpo,fonte,Vector2(0,y),"%s · %s" % [p.nome,onde],Color(0.65,0.85,1))
 		var detalhe := "Sem capturas previstas"
 		if p.comum != "":

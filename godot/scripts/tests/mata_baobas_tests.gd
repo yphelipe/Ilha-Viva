@@ -260,6 +260,7 @@ func rodar() -> void:
 	# ---- rebanho e pasto da fazenda intactos (regiao nova nao os afeta)
 	var gs = FarmSim.new()
 	check(gs.rebanho.cells.size() > 0 and Vector2i(gs.rebanho.cells.keys()[0]).x < 80, "pasto do rebanho permanece na fazenda (celulas %d)" % gs.rebanho.cells.size())
+	mundo()
 	pesqueiros()
 	print("MATA_BAOBAS checks=%d falhas=%d" % [checks, falhas])
 	print("MATA_BAOBAS_OK" if falhas == 0 else "MATA_BAOBAS_FALHA")
@@ -301,3 +302,25 @@ func pesqueiros() -> void:
 		s.dormir(false)
 		check(s.previsao_pesca("enseada").hoje == prev,"recuperação prevista")
 	check(s.previsao_pesca("enseada").hoje > 0 and s.previsao_pesca("mata").hoje >= 53,"recuperação independente")
+
+func mundo() -> void:
+	var s = FarmSim.new()
+	var contagem := {}
+	for y in s.lay.h:
+		for x in s.lay.w:
+			var c := Vector2i(x,y)
+			var corpo: Dictionary = s.lay.corpo_agua(c)
+			if not corpo.is_empty():
+				contagem[corpo.id] = contagem.get(corpo.id,0)+1
+	check(contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":526},"máscaras da hidrografia")
+	check(s.lay.habitat(Vector2i(56,30)) == "enseada" and s.lay.habitat(Vector2i(68,1)) == "lagoa","costa oeste e nascente")
+	check(s.lay.habitat(s.lay.spawn) == "" and s.lay.regiao(Vector2i(-1,0)).is_empty(),"fora da água e do mundo")
+	for clima in ["chuva","neve"]:
+		s.day = 85 if clima == "neve" else 2
+		s.clima = clima
+		s.pos = FarmSim._centro(Vector2i(77,19))
+		for nome in ["clareira","lago","pedral","barril","enseada","estrada"]:
+			var xy: Array = s.lay.mundo.destinos[nome]
+			var fim := Vector2i(xy[0],xy[1])
+			var rota := caminho(s,s.celula(),fim)
+			check(not rota.is_empty() and andar(s,rota) and s.celula() == fim,"percurso "+nome+" em "+clima)

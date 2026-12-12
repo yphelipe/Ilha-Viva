@@ -182,6 +182,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/gado_tests.gd 2>&1 | tee gado.log
           grep -qx GADO_OK gado.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' gado.log; then exit 1; fi
+      - name: MM24 | Máscaras, rotas, água e planta técnica
+        run: |
+          mkdir -p qa_out
+          python tools/check_mundo_mm24.py qa_out/planta_mm24.svg
+          node tools/auditar_mundo_mm24.mjs > qa_out/mundo_mm24.json
       - name: "MM21 - Mata dos Baobas (regiao leste): mapa 128x38, trilhas, coleta, caminhada de entrada e retorno, save, Teo, sem fileiras"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mata_baobas_tests.gd 2>&1 | tee mata.log

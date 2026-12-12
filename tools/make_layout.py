@@ -763,5 +763,5 @@ print("layout", W, H, len(objects), "objetos")
 # MM21: remendos deterministicos sobre o layout base 80x38 recem-gravado (regiao leste "Mata dos Baobas" 128x38 e quebra das fileiras de borda).
 # Rodam sempre nesta ordem; cada um e idempotente e trabalha sobre o arquivo acima. O CI exige `make_layout.py` + `git diff --exit-code`.
 import os, subprocess, sys
-for _t in ("expandir_mundo_mm21.py", "quebrar_fileiras_mm21.py"):
+for _t in ("expandir_mundo_mm21.py", "quebrar_fileiras_mm21.py", "mundo_mm24.py"):
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), _t)], check=True)

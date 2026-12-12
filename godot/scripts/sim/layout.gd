@@ -4,6 +4,7 @@ extends RefCounted
 const Defs = preload("res://scripts/sim/defs.gd")
 var w: int = 0
 var h: int = 0
+var mundo: Dictionary = {}
 var rows: Array = []
 var objects: Array = []          # {id, tipo, x, y, bloqueia:[[dx,dy]...], gatilhos:{...}}
 var spawn: Vector2i = Vector2i.ZERO
@@ -28,6 +29,7 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 		return l
 	l.w = int(d.w); l.h = int(d.h)
 	l.rows = d.rows
+	l.mundo = d.get("mundo", {})
 	l._rows_base = d.rows.duplicate()
 	l.objects = d.objects
 	l.spawn = Vector2i(int(d.spawn[0]), int(d.spawn[1]))
@@ -41,6 +43,19 @@ static func carregar(path: String = "res://data/farm_layout.json") -> Object:
 			l._superficie_em[Vector2i(int(xy[0]), int(xy[1]))] = String(id)
 	l._indexar()
 	return l
+
+func regiao(c: Vector2i) -> Dictionary:
+	if not dentro(c) or mundo.is_empty():
+		return {}
+	return mundo.regioes[mundo.zonas[c.y][c.x]]
+
+func corpo_agua(c: Vector2i) -> Dictionary:
+	if terreno(c) != "w" or mundo.is_empty():
+		return {}
+	return mundo.corpos[mundo.agua[c.y][c.x]]
+
+func habitat(c: Vector2i) -> String:
+	return corpo_agua(c).get("habitat","")
 
 func _indexar() -> void:
 	_block.clear()
