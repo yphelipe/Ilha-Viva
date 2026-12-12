@@ -305,67 +305,84 @@ func _forragem_reservada(a: Dictionary, p: Vector2) -> bool:
 			return true
 	return false
 
+static func centro_forragem(c: Vector2i) -> Vector2:
+	return Vector2(c*T)+Vector2(8,8)
+
+func _trecho_forragem_livre(a: Dictionary, de: Vector2, ate: Vector2) -> bool:
+	var passos: int=maxi(1,ceili(de.distance_to(ate)))
+	for i in range(1,passos+1):
+		if not _mov_livre(a,de.lerp(ate,float(i)/float(passos)),true):
+			return false
+	return true
+
 func _rota_forragem(a: Dictionary) -> Array:
-	var ini:=Vector2i(floori(float(a.pos.x)/T),floori(float(a.pos.y)/T))
+	var pos: Vector2=a.pos
+	var ini:=Vector2i(floori(pos.x/T),floori(pos.y/T))
 	var alvos: Array=forragem.get(int(a.slot),[])
 	if alvos.is_empty() or not cells.has(ini):
 		return []
-	var fila: Array[Vector2i]=[ini]
-	var pais: Dictionary={ini:ini}
+	# Pode estar entre dois centros após uma pausa ou colisão dinâmica.
+	# Só entra no grafo por um segmento que a pegada percorre de verdade.
+	var sementes: Array[Vector2i]=[ini]
+	for off in DIRS:
+		sementes.append(ini+Vector2i(off))
+	sementes.sort_custom(func(x,y):
+		return pos.distance_squared_to(centro_forragem(Vector2i(x))) < pos.distance_squared_to(centro_forragem(Vector2i(y))))
+	var fila: Array[Vector2i]=[]
+	var pais: Dictionary={}
+	for v in sementes:
+		if cells.has(v) and not pais.has(v) and _trecho_forragem_livre(a,pos,centro_forragem(v)):
+			fila.append(v)
+			pais[v]=v
 	var i: int=0
 	while i<fila.size():
 		var c: Vector2i=fila[i]
 		i+=1
-		var p: Vector2=Vector2(c*T)+Vector2(8,8)
+		var p: Vector2=centro_forragem(c)
 		if c in alvos and _mov_livre(a,p,true) and not _forragem_reservada(a,p):
 			var rota: Array=[]
 			var cur: Vector2i=c
-			while cur!=ini:
-				rota.push_front(Vector2(cur*T)+Vector2(8,8))
+			while pais[cur]!=cur:
+				rota.push_front(centro_forragem(cur))
 				cur=pais[cur]
-			rota.push_front(Vector2(ini*T)+Vector2(8,8))
+			rota.push_front(centro_forragem(cur))
 			a.alvo_forragem=c
 			return rota
 		for off in DIRS:
 			var v: Vector2i=c+Vector2i(off)
-			if pais.has(v) or not cells.has(v):
-				continue
-			var q: Vector2=Vector2(v*T)+Vector2(8,8)
-			if not _mov_livre(a,q,true):
+			if pais.has(v) or not cells.has(v) or not _trecho_forragem_livre(a,p,centro_forragem(v)):
 				continue
 			pais[v]=c
 			fila.append(v)
 	return []
 
-## Usa subpassos físicos, a mesma velocidade e distância de animação.
-## Se o alvo ficou bloqueado, volta à rotina normal e tenta mais tarde.
+## A espera de replanejamento não pode chamar a caminhada aleatória:
+## isso trocaria a posição inicial e o objetivo no meio da busca.
 func _seguir_forragem(a: Dictionary, dt: float) -> bool:
 	if a.has("alvo_forragem"):
-		var destino: Vector2=Vector2(Vector2i(a.alvo_forragem)*T)+Vector2(8,8)
+		var destino: Vector2=centro_forragem(Vector2i(a.alvo_forragem))
 		if Vector2(a.pos).distance_to(destino)<=0.01:
 			a.estado="pastar"
 			a.rota_forragem=[]
 			return true
 	if a.get("rota_forragem",[]).is_empty():
 		a.replanejar_forragem=maxf(0.0,float(a.get("replanejar_forragem",0.0))-dt)
+		a.estado="pastar"
 		if float(a.replanejar_forragem)>0.0:
-			return false
+			return true
 		a.erase("alvo_forragem")
 		a.rota_forragem=_rota_forragem(a)
 		a.replanejar_forragem=0.8
 		if a.rota_forragem.is_empty():
-			return false
+			return true
 	var alvo: Vector2=a.rota_forragem[0]
 	var antes: Vector2=a.pos
 	var novo: Vector2=antes.move_toward(alvo,VEL_ANDAR*dt)
-	var passos: int=maxi(1,ceili(antes.distance_to(novo)))
-	for i in range(1,passos+1):
-		if not _mov_livre(a,antes.lerp(novo,float(i)/float(passos)),true):
-			_limpar_forragem(a)
-			a.replanejar_forragem=0.8
-			a.estado="pastar"
-			a.t=0.8
-			return false
+	if not _trecho_forragem_livre(a,antes,novo):
+		_limpar_forragem(a)
+		a.replanejar_forragem=0.8
+		a.estado="pastar"
+		return true
 	a.pos=novo
 	var mov: Vector2=novo-antes
 	a.dist+=mov.length()
@@ -474,6 +491,10 @@ func tick(dt: float, minuto: float, jogador: Vector2, ocupadas: Array = [], clim
 			elif fase=="pasto" and not fora_do_pasto and a.pos.distance_to(jogador)>=DIST_OLHAR and forragem.has(int(a.slot)) and _seguir_forragem(a,dt):
 				continue
 			else:
+				# A aproximação humana tem prioridade. Ao retomar, calcular
+				# uma rota nova a partir da posição real, não de um waypoint antigo.
+				if a.has("alvo_forragem"):
+					_limpar_forragem(a)
 				_tick_dono(a, dt, noite, jogador)
 
 ## Zebu comprado: manso. Observa de longe, deixa o jogador chegar (fica parado a < DIST_AFASTAR) e nunca foge.

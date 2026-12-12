@@ -120,14 +120,14 @@ func rodar() -> void:
 	while i<fila.size():
 		var cel: Vector2i=fila[i]
 		i+=1
-		var pe: Vector2=F._centro(cel)
+		var pe: Vector2=z.rebanho.centro_forragem(cel)
 		var ids: Array[String]=M.candidatas(z,z.rebanho.cells,pe,"pastagem_zebu_",36.0)
 		if ids.size()>=2 and not (ids[0] in perto and ids[1] in perto) and pe.distance_to(origem)>melhor:
 			melhor=pe.distance_to(origem)
 			par=[ids[0],ids[1]]
 		for off in M.DIRS:
 			var v: Vector2i=cel+Vector2i(off)
-			if vistos.has(v) or not z.rebanho.cells.has(v) or not z.rebanho._mov_livre(dono,F._centro(v),true):
+			if vistos.has(v) or not z.rebanho.cells.has(v) or not z.rebanho._trecho_forragem_livre(dono,pe,z.rebanho.centro_forragem(v)):
 				continue
 			vistos[v]=true
 			fila.append(v)
@@ -153,6 +153,8 @@ func rodar() -> void:
 		if G.alimentada(z.gado[0],z.day):
 			break
 	check(viu_rota and max_dist>1.0,"zebu procura alimento pelo mapa")
+	if not G.alimentada(z.gado[0],z.day):
+		print("FORRAGEM_DIAG origem=",origem," pos=",dono.pos," estado=",dono.estado," par=",par," alvo=",dono.get("alvo_forragem",null)," rota=",dono.get("rota_forragem",[])," destinos=",z.rebanho.forragem.get(0,[])," capim_local=",M.candidatas(z,z.rebanho.cells,Vector2(dono.pos),"pastagem_zebu_",36.0)," ocupadas=",z.rebanho._ocupadas)
 	check(G.alimentada(z.gado[0],z.day) and not z.recurso_disponivel(par[0]) and not z.recurso_disponivel(par[1]),"refeição completa depois de caminhar")
 	check(salto<=3.51 and z.rebanho.pe_livre(Vector2(dono.pos),true),"sem salto ou saída da área")
 	check(z.inv==original.inv,"sem criar ração na busca")

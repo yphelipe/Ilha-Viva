@@ -317,3 +317,7 @@ Leitura XNB direta de seis catálogos e tabelas de leitores completas, sem deser
 
 ## MM34-J | [Autonomia animal](MM34_AUTONOMIA_ANIMAL.md)
 43 texturas XNB percorridas até fim do payload; 40 dimensões auxiliares concordam com a área alfa. Separar buffer, recorte e âncora. Consulta de destinos finitos e busca por caminhos reais; teste de alimento distante e cancelamento. CI pendente.
+
+
+## MM34-J2 | [Reformas](MM34_REFORMAS_ESTUDO.md)
+18/18 registros completos, 16 verificações de obstrução ativas, 24 requisitos, 20 ações e 22 retângulos. Aplicar planejamento por áreas e execução segura; distinção entre dados e comportamento.

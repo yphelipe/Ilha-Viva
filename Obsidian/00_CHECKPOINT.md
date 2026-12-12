@@ -782,3 +782,11 @@ CI 49029782194: pastagem 51/51; UI geral falhou por sobreposição. Corrigido po
 
 ## MM34-J | Autonomia animal
 Base bbaf704. CI consolidada MM33-J2 verde. [Estudo de 43 texturas e busca dirigida](MM34_AUTONOMIA_ANIMAL.md). Candidata independente, novos testes de caminhada e alimentação, zero créditos; CI e revisão pendentes.
+
+
+## MM34-J1a | Diagnóstico e correção candidata
+CI 49030873975: AUTONOMIA_ANIMAL checks=21 falhas=2, ambas na alimentação/saciedade do zebu. CI de bbaf704 (49030076163) verde. Inspeção identificou que F._centro usa âncora humana y+14, enquanto os zebus usam y+8; a escolha de par do teste não usava o mesmo centro da navegação. Também foi encontrada possibilidade de movimento aleatório durante espera de replanejamento. A correção usa centro animal único, valida subpassos em todas as arestas da busca, admite sementes de rota alcançáveis da posição real, espera sem caminhada aleatória quando bloqueado e cancela caminho antigo ao interagir com jogador. Mantém as 21 asserções e registra diagnóstico em caso de falha. Causa final do cenário ainda não comprovada por execução; CI nova obrigatória. Sem alterar mapa, rendimento ou custos.
+
+
+## MM34-J2 | Estudo integral de reformas
+18/18 registros de HomeRenovations, 6.049/6.049 bytes, CRC conferido. [Achados e direção](MM34_REFORMAS_ESTUDO.md). [Handoff Codex](MM34_C_MISSAO.md). Nova CI de autonomia pendente.

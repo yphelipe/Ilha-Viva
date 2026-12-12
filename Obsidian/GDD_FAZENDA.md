@@ -578,3 +578,7 @@ Depois do circuito de Vola, oito touceiras no terreiro e doze na campina. O joga
 
 ## MM34-J | Busca de forragem
 Galinhas adultas e zebus famintos procuram capim finito por rotas físicas. Destino invalidado por clima, alimentação, coleta ou suspensão é descartado. Ações de comer ainda usam arte de repouso. Candidata sujeita a CI. Ver MM34_AUTONOMIA_ANIMAL.md.
+
+
+## MM34-J2 | Reforma segura
+Separar requisitos, área, obstrução por atores/objetos, débito e ações. Preservar circulação e validar migração. Ver MM34_REFORMAS_ESTUDO.md. Diretriz, ainda não reforma ativa.

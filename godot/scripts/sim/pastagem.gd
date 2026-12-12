@@ -164,7 +164,7 @@ static func orientar(s: Object) -> void:
 		if not famintos.is_empty():
 			var alvos: Array[Vector2i]=[]
 			for c in s.rebanho.cells:
-				var p: Vector2=Vector2(Vector2i(c)*D.TILE)+Vector2(8,8)
+				var p: Vector2=s.rebanho.centro_forragem(Vector2i(c))
 				if s.rebanho.pe_livre(p) and candidatas(s,s.rebanho.cells,p,"pastagem_zebu_",36.0).size()>=G.RACAO_POR_ZEBU:
 					alvos.append(Vector2i(c))
 			if not alvos.is_empty():
