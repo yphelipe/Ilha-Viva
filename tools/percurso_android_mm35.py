@@ -1,6 +1,8 @@
 """Percurso por toques no emulador descartável da CI, com o próprio APK de debug."""
 import json
 import os
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import subprocess
 import sys
@@ -8,16 +10,43 @@ import time
 
 from PIL import Image
 
-PACOTE = "com.ynoviq.fazenda.fatia"
+PACOTE = sys.argv[2]
 
 
 def adb(*args):
     return subprocess.check_output(["adb", *map(str, args)], timeout=30)
 
 
+def preparar(pasta):
+    for i in range(4):
+        janela = adb("shell", "dumpsys", "window", "windows").decode(errors="replace")
+        foco = [l for l in janela.splitlines() if "mCurrentFocus" in l or "mFocusedApp" in l]
+        print("JANELA", foco, flush=True)
+        (pasta / f"janela-{i}.txt").write_text(janela)
+        # Somente o aviso de imersão e o botão Aguardar do launcher do emulador.
+        try:
+            adb("shell", "uiautomator", "dump", "/sdcard/tela.xml")
+            raiz = ET.fromstring(adb("exec-out", "cat", "/sdcard/tela.xml"))
+        except (subprocess.SubprocessError, ET.ParseError):
+            time.sleep(2)
+            continue
+        aviso = next((n for n in raiz.iter("node") if
+                      (n.get("text") == "Got it" and n.get("package") in ("android","com.android.systemui"))
+                      or (n.get("resource-id") == "android:id/aerr_wait" and "Application Not Responding: com.google.android.apps.nexuslauncher" in janela)), None)
+        if aviso is None:
+            break
+        x,y,r,b = map(int, re.findall(r"\d+", aviso.get("bounds")))
+        print("AVISO_DO_EMULADOR", aviso.get("text"), flush=True)
+        adb("shell", "input", "tap", (x+r)//2, (y+b)//2)
+        time.sleep(2)
+
+
 def ensaiar(pasta):
     if os.environ.get("GITHUB_ACTIONS") != "true" or adb("shell", "getprop", "ro.kernel.qemu").strip() != b"1":
         raise RuntimeError("Percurso reservado ao emulador de CI")
+    if "--preparar" in sys.argv:
+        preparar(pasta)
+        return
     with Image.open(pasta / "android-boot.png") as im:
         w, h = im.size
     k = h / 270
@@ -59,12 +88,17 @@ def ensaiar(pasta):
     # O jogo grava ao perder a tela. Ler somente o slot de teste gerado nesse emulador.
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(2)
-    dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", "files/save_slot1.json"))
+    arquivos = adb("exec-out", "run-as", PACOTE, "find", "files", "-name", "save_slot1.json").decode().splitlines()
+    print("SLOT_EMULADOR", arquivos, flush=True)
+    assert len(arquivos) == 1 and arquivos[0].startswith("files/") and arquivos[0].endswith("/save_slot1.json")
+    dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", arquivos[0]))
     registro = {c: dados.get(c) for c in ["avatar", "carreira", "pos", "energia", "agua", "solo"]}
     (pasta / "percurso.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2))
     print("ANDROID_PERCURSO", registro, flush=True)
     assert dados["avatar"] == "masculino" and dados["carreira"]["modo"] == "vida_livre"
     assert len(dados["solo"]) == 1 and dados["solo"][0][2:5] == [1, 1, "nabo"]
+    for etapa in ("perfil", "fazenda", "mapa", "guia", "lavrar", "plantar", "regar"):
+        assert (pasta / (etapa+".png")).read_bytes() != (pasta / "android-boot.png").read_bytes(), etapa
     print("ANDROID_CULTIVO_OK")
 
 

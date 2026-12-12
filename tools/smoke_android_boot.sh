@@ -3,11 +3,19 @@
 set -euo pipefail
 APK="$1"
 OUT="$2"
-PKG=com.ynoviq.fazenda.fatia
+PKG="$(sed -n 's/^package\/unique_name="\(.*\)"/\1/p' godot/export_presets.cfg)"
+[[ "$PKG" =~ ^com\.ynoviq\.fazenda\.[a-z0-9]+$ ]]
 mkdir -p "$OUT"
 adb wait-for-device
 adb shell getprop ro.product.cpu.abilist | tee "$OUT/abi.txt"
 adb shell getprop ro.build.version.release | tee "$OUT/android.txt"
+CI_QEMU=0
+if test "${GITHUB_ACTIONS:-}" = true && test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1; then
+  CI_QEMU=1
+  # O tutorial do SO cobre o jogo na primeira abertura de um emulador limpo.
+  adb shell settings put secure immersive_mode_confirmations confirmed
+  sleep 8
+fi
 adb install -r "$APK" | tee "$OUT/install.txt"
 adb logcat -c
 adb shell am force-stop "$PKG"
@@ -36,6 +44,10 @@ if test "$OK" = 1; then
   adb shell dumpsys meminfo "$PKG" > "$OUT/memoria.txt"
   adb shell dumpsys gfxinfo "$PKG" framestats > "$OUT/gfxinfo.txt"
 fi
+# A tela de criação precisa estar exposta. Janela do launcher travada não é jogo.
+if test "$CI_QEMU" = 1 && test "$OK" = 1; then
+  python tools/percurso_android_mm35.py "$OUT" "$PKG" --preparar
+fi
 # Evidencias mesmo em falha.
 adb shell dumpsys activity activities > "$OUT/activities.txt"
 adb exec-out screencap -p > "$OUT/android-boot.png"
@@ -47,9 +59,11 @@ if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat.txt"; then e
 python tools/check_boot_imagem.py "$OUT/android-boot.png"
 echo ANDROID_BOOT_OK
 
-# Prova adicional, executada apenas no emulador descartável da CI.
-if test "${GITHUB_ACTIONS:-}" = "true" && test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1; then
-  python tools/percurso_android_mm35.py "$OUT" 2>&1 | tee "$OUT/percurso.log"
+# A prova interativa preserva os logs inclusive quando a leitura do save falha.
+if test "$CI_QEMU" = 1; then
+  estado=0
+  python tools/percurso_android_mm35.py "$OUT" "$PKG" 2>&1 | tee "$OUT/percurso.log" || estado=$?
   adb logcat -d -v brief > "$OUT/logcat-percurso.txt"
   if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat-percurso.txt"; then exit 1; fi
+  exit "$estado"
 fi
