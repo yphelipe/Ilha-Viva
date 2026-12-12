@@ -12,14 +12,19 @@ if os.environ.get("LOWER_REF"):   # PNG de referencia do terreno base (grama apr
 if os.environ.get("LOWER_ID"):   # reaproveita o terreno BASE (grama) de outro tileset -> mesma textura em todos os tilesets
     body["lower_base_tile_id"] = os.environ["LOWER_ID"]
 LOT, CAT = os.environ.get("LOT", "A"), os.environ.get("CATEGORIA", "terreno")   # MM10: lote/categoria do ledger (lote D = vegetacao)
+candidato = os.getenv("CANDIDATO") == "1"
+base = "art_candidatos/terrain" if candidato else "godot/art/terrain"
+d = pl.ROOT / base / rid
+if d.exists():
+    sys.exit("Destino existente, preserve o original.")
 ok, r, e = pl.paid(f"{LOT}_tileset_{rid}", LOT, CAT, 1, "/create-tileset", body, note=f"tileset {low} / {up} {ts}px")
 tid = (r.get("last_response") or {}).get("tileset_id") if isinstance(r, dict) else None
 print("ok", ok, "tileset_id", tid, list(r.keys())[:8] if isinstance(r, dict) else None)
 if ok and tid:
     st, t = pl.call("GET", f"/tilesets/{tid}")
-    d = pl.ROOT / "godot/art/terrain" / rid
+    prefixo = "candidatos/terrain" if candidato else "terrain"
     d.mkdir(parents=True, exist_ok=True)
-    (d / "tileset.json").write_text(json.dumps(t)[:6_000_000])
+    if not candidato: (d / "tileset.json").write_text(json.dumps(t)[:6_000_000])
     n = 0
     for tl in t["tileset"]["tiles"]:
         im = tl["image"]; b = im.get("base64") if isinstance(im, dict) else im
@@ -27,7 +32,7 @@ if ok and tid:
         key = "".join(c[k][0] for k in ("NW", "NE", "SW", "SE"))   # rotulo bruto da API; normalizado por conteudo logo abaixo (l = base/grama, u = especial)
         (d / f"{key}.png").write_bytes(base64.b64decode(b)); n += 1
     import norm_tileset
-    print("normalizacao", norm_tileset.normalizar(d))
+    if not candidato: print("normalizacao", norm_tileset.normalizar(d))
     print("tiles", n, sorted(p.name for p in d.glob("*.png")))
     for p in d.glob("*.png"):
-        pl.register(f"terrain/{rid}/{p.stem}", str(p.relative_to(pl.ROOT)), e, f"PixelLab /create-tileset tileset_id={tid}")
+        pl.register(f"{prefixo}/{rid}/{p.stem}", str(p.relative_to(pl.ROOT)), e, f"PixelLab /create-tileset tileset_id={tid}")
