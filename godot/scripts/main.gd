@@ -330,7 +330,14 @@ func _contato(anim: String) -> void:
 	_aplicar(ctx)
 
 func _aplicar(ctx: Dictionary) -> void:
+	# Múltiplas bancadas prontas podem ser gerenciadas; um lote mantém coleta rápida.
+	if ctx.get("tipo","")=="ben_recolher" and ctx.get("ok",false) and sim.beneficio.size()>1:
+		_abrir_beneficio(true)
+		return
 	var r: Dictionary = sim.usar()
+	if not r.ok and r.get("tipo","")=="ben_recolher" and r.get("motivo","")=="limite_quantidade":
+		_abrir_beneficio(true)
+		return
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	if r.ok:
 		if String(r.tipo) == "catalogo":
@@ -563,10 +570,15 @@ func _abrir_estufa() -> void:
 	_abrir_tela(e)
 	e.abrir(sim, fonte)
 
-func _abrir_beneficio() -> void:
+func _abrir_beneficio(gerenciar: bool = false) -> void:
 	var b: CanvasLayer = preload("res://scripts/ui/beneficio_ui.gd").new()
 	_abrir_tela(b)
 	b.abrir(sim, fonte)
+	b.salvar_pedido.connect(func() -> void:
+		if not _salvar_sessao():
+			b.status.text="Falha ao salvar. Salve pelo menu.")
+	if gerenciar:
+		b._gerenciar()
 
 func _abrir_despensa() -> void:
 	var arm: CanvasLayer = preload("res://scripts/ui/despensa.gd").new()

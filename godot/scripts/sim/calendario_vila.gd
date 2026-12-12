@@ -3,6 +3,7 @@ extends RefCounted
 ## Não avança o relógio, não entrega presentes nem reserva insumos.
 const D = preload("res://scripts/sim/defs.gd")
 const M = preload("res://scripts/sim/moradores.gd")
+const Obras = preload("res://scripts/sim/obras_prop.gd")
 
 static func absoluto(ano: int, estacao: int, dia: int) -> int:
 	if ano < 1 or estacao < 0 or estacao >= D.ESTACOES.size() or dia < 1 or dia > D.DIAS_ESTACAO:
@@ -31,6 +32,11 @@ static func info(s: Object, data: int) -> Dictionary:
 		var servico: Dictionary = s.prog.servicos[id]
 		if int(servico.pronto) == data:
 			oficina.append(String(D.MELHORIAS[id].niveis[int(servico.nivel)].nome))
+	var producao: Dictionary = {}
+	for e in s.beneficio:
+		# Produtos que ficaram prontos antes e ainda não foram recolhidos aparecem hoje.
+		if maxi(s.day,int(e.pronto))==data:
+			producao[e.r]=int(producao.get(e.r,0))+Obras.ben_saida(e)
 	var seguras: Array[String] = []
 	for id in D.CROPS:
 		var p: Dictionary = s.previsao_plantio(String(id),data)
@@ -38,7 +44,7 @@ static func info(s: Object, data: int) -> Dictionary:
 			seguras.append(String(D.CROPS[id].nome))
 	return {"data":data,"estacao":est,"dia":dia,"ano":s.ano(data),"semana":s.dia_semana(data),"hoje":data==s.day,
 		"feira":s.feira_do_dia(data).duplicate(true),"aniversarios":aniversarios,
-		"prazo":prazo,"oficina":oficina,"seguras":seguras}
+		"prazo":prazo,"oficina":oficina,"seguras":seguras,"producao":producao}
 
 static func marcas(d: Dictionary) -> String:
 	var tags := ""
@@ -50,6 +56,8 @@ static func marcas(d: Dictionary) -> String:
 		tags += "P"
 	if not d.oficina.is_empty():
 		tags += "O"
+	if not d.get("producao",{}).is_empty():
+		tags += "B"
 	return tags
 
 static func hora(minuto: int) -> String:

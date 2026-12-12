@@ -1908,8 +1908,23 @@ func cotacao_receita(id: String, lotes: Variant = 1, usar_despensa: bool = false
 		return {}
 	var insumos: int = 0
 	var energia_insumos: int = 0
-	for k in r.ing:
-		var unidades: int = int(r.ing[k]) * int(lotes)
+	var flex: bool = not r.get("grupos",[]).is_empty()
+	var necessidades: Dictionary = {}
+	if flex:
+		var plano: Dictionary = Receitas.planejar(id,lotes,inv,despensa,usar_despensa)
+		if not plano.faltam.is_empty():
+			# Sem composição concreta não existe preço exato dos ingredientes.
+			var saida_flex: String = String(r.get("saida",id))
+			var n_flex: int = int(r.get("qtd",1))*int(lotes)
+			return {"cotavel":false,"venda":valor_item(saida_flex,n_flex),"energia":energia_do_item(saida_flex),"qtd":n_flex,"lotes":int(lotes)}
+		for fonte in [plano.mochila,plano.despensa]:
+			for k in fonte:
+				necessidades[k]=int(necessidades.get(k,0))+int(fonte[k])
+	else:
+		for k in r.ing:
+			necessidades[k]=int(r.ing[k])*int(lotes)
+	for k in necessidades:
+		var unidades: int = int(necessidades[k])
 		# Cotação independente de uma remessa hipotética, com saturação e feira.
 		var especiais := 0
 		if EstoqueTx.cultura(k) and not selecionados.is_empty():
@@ -1924,7 +1939,7 @@ func cotacao_receita(id: String, lotes: Variant = 1, usar_despensa: bool = false
 	var qtd: int = int(r.get("qtd",1)) * int(lotes)
 	var saida: String = String(r.get("saida",id))
 	var venda: int = valor_item(saida,qtd)
-	return {"insumos":insumos,"venda":venda,"delta":venda-insumos,
+	return {"cotavel":true,"insumos":insumos,"venda":venda,"delta":venda-insumos,
 		"energia":energia_do_item(saida),"energia_insumos":energia_insumos,"qtd":qtd,"lotes":int(lotes)}
 
 ## Manejo da composteira junto ao galinheiro: consulta remota, acao somente no local.

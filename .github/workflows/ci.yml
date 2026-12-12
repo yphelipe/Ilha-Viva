@@ -133,6 +133,11 @@ jobs:
           timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee obras_prop.log
           grep -qx OBRAS_PROP_OK obras_prop.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' obras_prop.log; then exit 1; fi
+      - name: "MM32-J2 - planejamento e coleta seletiva do beneficiamento"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/beneficio_misto_tests.gd 2>&1 | tee beneficio_misto.log
+          grep -qx BENEFICIO_MISTO_OK beneficio_misto.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' beneficio_misto.log; then exit 1; fi
       - name: Testes da simulacao (positivos e negativos)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log
@@ -428,6 +433,9 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/receitas_lotes_tests.gd 2>&1 | tee receitas_lotes.log
           grep -qx RECEITAS_LOTES_OK receitas_lotes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' receitas_lotes.log; then exit 1; fi
+          "$GODOT" --headless --path godot -s res://scripts/tests/receitas_flexiveis_tests.gd 2>&1 | tee receitas_flexiveis.log
+          grep -qx RECEITAS_FLEXIVEIS_OK receitas_flexiveis.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' receitas_flexiveis.log; then exit 1; fi
       - name: MM25 | Cozinha comunitária, divisória, contabilidade e 336 dias
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mesa_praca_tests.gd 2>&1 | tee mesa.log

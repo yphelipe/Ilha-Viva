@@ -20,7 +20,7 @@ static func receita(id: String) -> Dictionary:
 	return _variantes.get(id,{}).duplicate(true)
 
 static func validar_variantes(d: Variant) -> String:
-	if not d is Dictionary or d.get("schema",0) != 1 or not d.get("receitas") is Array or d.receitas.is_empty() or d.receitas.size() > 8:
+	if not d is Dictionary or d.get("schema",0) != 1 or not d.get("receitas") is Array or d.receitas.is_empty() or d.receitas.size() > 12:
 		return "variantes: catálogo inválido"
 	var todos: Array = Defs.RECEITAS.duplicate(true)
 	todos.append_array(d.receitas)
@@ -73,6 +73,20 @@ static func validar_catalogo(catalogo: Array) -> String:
 		for k in r.ing:
 			if not Defs.ITENS.has(k) or k == r.get("saida",r.id) or not inteiro(r.ing[k],1,100):
 				return "ingrediente inválido ou autorreferente"
+		# Grupos explícitos disjuntos tornam a alocação exata, sem disputar o mesmo estoque.
+		var grupos: Variant = r.get("grupos",[])
+		if not grupos is Array or grupos.size()>2 or (not grupos.is_empty() and not r.has("condicoes")):
+			return "grupos de ingredientes inválidos"
+		var vistos: Array = r.ing.keys()
+		for grupo in grupos:
+			if not grupo is Dictionary or not grupo.get("nome") is String or String(grupo.nome).strip_edges().is_empty() or String(grupo.nome).length()>24 or not inteiro(grupo.get("qtd"),1,100) or not grupo.get("opcoes") is Array or grupo.opcoes.size()<2 or grupo.opcoes.size()>4:
+				return "alternativas inválidas"
+			for item in grupo.opcoes:
+				if not item is String or not Defs.ITENS.has(item) or item==r.get("saida",r.id) or item in vistos:
+					return "alternativa repetida, inválida ou autorreferente"
+				vistos.append(item)
+		if not grupos.is_empty() and vistos.size()>5:
+			return "alternativas: no máximo cinco ingredientes visíveis"
 	return ""
 
 static func _falha(motivo: String) -> Dictionary:
@@ -106,10 +120,35 @@ static func planejar(id: String, lotes: Variant, mochila: Dictionary, despensa: 
 			d[k] = guardado
 		if na_mochila + guardado < necessidade:
 			faltam[k] = necessidade-na_mochila-guardado
+	# Grupo: pode combinar espécies/insumos. Prioridade de fontes igual à receita fixa;
+	# dentro da fonte, ordem explícita do catálogo, exibida antes da confirmação.
+	var grupos: Array = r.get("grupos",[])
+	for i in range(grupos.size()):
+		var g: Dictionary = grupos[i]
+		var total: int = 0
+		for item in g.opcoes:
+			total += maxi(0,int(mochila.get(item,0)))
+			if usar_despensa:
+				total += maxi(0,int(despensa.get(item,0)))
+		maximo = mini(maximo,total/int(g.qtd))
+		var falta: int = int(g.qtd)*q
+		for item in g.opcoes:
+			var n: int = mini(falta,maxi(0,int(mochila.get(item,0))))
+			if n>0:
+				m[item]=n
+				falta-=n
+		if usar_despensa:
+			for item in g.opcoes:
+				var n: int = mini(falta,maxi(0,int(despensa.get(item,0))))
+				if n>0:
+					d[item]=n
+					falta-=n
+		if falta>0:
+			faltam["grupo_"+str(i)]=falta
 	var motivo: String = ""
 	if not faltam.is_empty():
 		motivo = "faltam_ingredientes"
 	elif maximo < q:
 		motivo = "limite_quantidade"
 	return {"ok":motivo=="","motivo":motivo,"mochila":m,"despensa":d,"faltam":faltam,
-		"maximo":maximo,"qtd":q*por,"lotes":q,"saida":saida,"cat":String(r.get("cat","cozinhar")),"variante":r.has("condicoes")}
+		"maximo":maximo,"qtd":q*por,"lotes":q,"saida":saida,"cat":String(r.get("cat","cozinhar")),"variante":r.has("condicoes"),"flexivel":not grupos.is_empty()}

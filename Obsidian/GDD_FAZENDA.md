@@ -554,3 +554,12 @@ Consultar Obsidian/MM32_LAR_E_TRILHAS.md. Testar votos, convite de moradia e ado
 ## Identidade cromática e variedade controlada (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_CROMATICA.md e godot/data/identidade_regioes.json. Diferenciar regiões, edifícios, interiores, objetos, elenco e UI por material, forma, função e cores coerentes, sem saturação excessiva ou filtros que substituam a arte. Paleta base comum com acentos locais contidos. Comparar cenas fixas no zoom real; revisão humana obrigatória. Toda arte de produção PixelLab, com reserva, tetos, procedência e aprovação vigentes. A iluminação regional é candidata, não aprovação de novas famílias. Preservar o trabalho concorrente e executar regioes_visuais_tests.gd.
+
+
+## MM32-J | Produção flexível
+
+Três novas técnicas culinárias/de fabricação aceitam grupos de alternativas e mostram débitos reais antes da confirmação. Preservar desbloqueios, fontes de estoque, qualidade, economia e saves. [Estudo e regras](MM32_RECEITAS_FLEXIVEIS.md). Candidata até CI.
+
+## MM32-J2 | Gestão de beneficiamento
+
+Candidata: lotes mistos, débitos agregados, gerenciamento e coleta por bancada, previsão de saídas no calendário. Preservar receitas, rendimentos, capacidade e coleta conjunta. [Estudo e regras](MM32_BENEFICIO_MISTO.md).
