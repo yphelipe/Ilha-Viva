@@ -118,7 +118,7 @@ func _ir(cat: String) -> void:
 		ing_label.size.x = 187
 		ing_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		if tipo == "cozinhar":
-			var q: Dictionary = sim.cotacao_receita(id,lotes)
+			var q: Dictionary = sim.cotacao_receita(id,lotes,usar_despensa)
 			Estilo.rotulo(lista, fonte, Vector2(205, y), "Energia +%d" % int(q.energia), Color(0.75, 0.95, 0.65))
 			Estilo.rotulo(lista, fonte, Vector2(205, y + 9), "Prato %d | insumos %d" % [int(q.venda), int(q.insumos)], Color(0.98, 0.93, 0.78))
 		var acao: String = "Cozinhar" if tipo == "cozinhar" else "Fabricar"

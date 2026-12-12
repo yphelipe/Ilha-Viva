@@ -33,6 +33,7 @@ var gold: int = 100
 var energy: int = Defs.ENERGY_MAX
 var water: int = Defs.CAN_CAPACITY
 var tool_idx: int = 0
+var selecionados: Dictionary = {}  # nabo selecionado por compartimento
 var inv: Dictionary = {"semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 6}
 var soil: Dictionary = {}                 # Vector2i -> {"lavrado":bool,"molhado":bool,"cultura":String,"idade":int}
 var remessa: Dictionary = {}              # item -> quantidade (vendida ao dormir)
@@ -967,7 +968,7 @@ func contexto() -> Dictionary:
 					return {"tipo": "adubar", "rotulo": "Adubar (%d)" % int(inv.adubo), "ok": true}
 				if not madura and bool(s.get("adubado", false)):
 					return {"tipo": "colher", "rotulo": "Crescendo (adubado)", "ok": false}
-				return {"tipo": "colher", "rotulo": "Colher" if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
+				return {"tipo": "colher", "rotulo": ("Colher nabo selecionado" if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
 			var ave_id: int = ave_no_alvo()
 			if ave_id >= 0:
 				var perfil: Dictionary = aves[ave_id] if ave_id < aves.size() else Aves.nova(ave_id)
@@ -1152,12 +1153,18 @@ const MAX_OURO: int = 9007199254740991
 func _cabe_ouro(qtd: int) -> bool:
 	return gold >= 0 and qtd >= 0 and qtd <= MAX_OURO - gold
 
+func _selecao(s: Dictionary) -> bool:
+	return s.cultura == EstoqueTx.PRODUTO and ManejoSolo.saude(s) >= ManejoSolo.LIMIAR_RETENCAO
+
+func selecionados_em(fonte: String, item: String) -> int:
+	return int(selecionados.get(fonte, 0)) if item == EstoqueTx.PRODUTO else 0
+
 ## A pilha deve caber inteira antes de tocar no mundo ou conceder XP.
-func _receber(id: String, n: int) -> bool:
-	return n > 0 and EstoqueTx.aplicar([inv], [{}], [{id: n}], [false]).ok
+func _receber(id: String, n: int, selecionado: bool = false) -> bool:
+	return n > 0 and EstoqueTx.lotes(self, ["inv"], [{}], [{id: n}], false, selecionado).ok
 
 func _gastar(id: String, n: int = 1) -> bool:
-	return n > 0 and EstoqueTx.aplicar([inv], [{id: n}], [{}], [false]).ok
+	return n > 0 and EstoqueTx.lotes(self, ["inv"], [{id: n}], [{}]).ok
 
 ## Usa a ferramenta/interação no alvo. Devolve {ok, tipo, motivo}. Nunca muda o estado quando falha.
 func usar() -> Dictionary:
@@ -1206,8 +1213,11 @@ func usar() -> Dictionary:
 			ganha_xp("agricultura", 1)
 		"colher":
 			var cu: String = String(s.cultura)
-			if not _receber(Defs.CROPS[cu].item, 1):
+			var especial := _selecao(s)
+			if not _receber(Defs.CROPS[cu].item, 1, especial):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
+			if especial:
+				log.append("aviso:Nabo selecionado! +10% na remessa.")
 			ManejoSolo.colher(s, cu)
 			Compostagem.colher(composto)
 			s.cultura = ""
@@ -1318,7 +1328,6 @@ func _plano_remessa(plano: Dictionary) -> Dictionary:
 			return {"ok": false, "motivo": "quantidade_invalida"}
 		if not EstoqueTx.quantidade_valida(plano[k]) or int(plano[k]) > int(disponiveis.get(k, 0)):
 			return {"ok": false, "motivo": "quantidade_invalida"}
-		total += valor_item(String(k), int(plano[k]))
 	var sai_m: Dictionary = {}
 	var entra_m: Dictionary = {}
 	var sai_r: Dictionary = {}
@@ -1333,10 +1342,23 @@ func _plano_remessa(plano: Dictionary) -> Dictionary:
 			entra_m[k] = -delta
 	var retiradas: Array = [sai_m, sai_r]
 	var entradas: Array = [entra_m, entra_r]
-	var tx: Dictionary = EstoqueTx.planejar([inv, remessa], retiradas, entradas)
+	var tx: Dictionary = EstoqueTx.lotes(self, ["inv", "remessa"], retiradas, entradas, true, false, false)
 	if not tx.ok:
 		return tx
-	return {"ok": true, "valor": total, "retiradas": retiradas, "entradas": entradas}
+	for k in plano:
+		total += _valor_lotes(k, int(plano[k]), int(tx.graus.get("remessa", 0)))
+	return {"ok": true, "valor": total, "retiradas": retiradas, "entradas": entradas, "graus": tx.graus}
+
+## O trecho selecionado ocupa as últimas posições da mesma curva de demanda.
+func _valor_lotes(id: String, qtd: int, especiais: int) -> int:
+	var total := valor_item(id, qtd)
+	if id != EstoqueTx.PRODUTO or especiais == 0:
+		return total
+	var trecho := total - valor_item(id, qtd - especiais)
+	return total + trecho / 10
+
+func selecao_prevista(plano: Dictionary) -> int:
+	return int(_plano_remessa(plano).get("graus", {}).get("remessa", 0))
 
 func cotar_remessa(plano: Dictionary) -> int:
 	var p: Dictionary = _plano_remessa(plano)
@@ -1348,7 +1370,7 @@ func configurar_remessa(plano: Dictionary) -> Dictionary:
 	var p: Dictionary = _plano_remessa(plano)
 	if not p.ok:
 		return {"ok": false, "motivo": "quantidade_invalida"}
-	var tx: Dictionary = EstoqueTx.aplicar([inv, remessa], p.retiradas, p.entradas, [false, true])
+	var tx: Dictionary = EstoqueTx.lotes(self, ["inv", "remessa"], p.retiradas, p.entradas, true)
 	if not tx.ok:
 		return {"ok": false, "motivo": "quantidade_invalida"}
 	for k in remessa.keys():
@@ -1372,7 +1394,7 @@ func transferir_despensa(item: String, quantidade: Variant, guardar: bool) -> Di
 	var q: int = int(v)
 	var retiradas: Array = [{item: q}, {}] if guardar else [{}, {item: q}]
 	var entradas: Array = [{}, {item: q}] if guardar else [{item: q}, {}]
-	var tx: Dictionary = EstoqueTx.aplicar([inv, despensa], retiradas, entradas, [false, true])
+	var tx: Dictionary = EstoqueTx.lotes(self, ["inv", "despensa"], retiradas, entradas, true)
 	if not tx.ok:
 		return tx
 	return {"ok": true, "quantidade": q, "motivo": ""}
@@ -1714,7 +1736,7 @@ func comer(item: String) -> Dictionary:
 
 ## Consulta pura para decidir entre consumir, vender os ingredientes ou preparar um prato.
 ## Usa a cotacao de hoje, inclusive feira; nao pressupoe ingredientes disponiveis.
-func cotacao_receita(id: String, lotes: Variant = 1) -> Dictionary:
+func cotacao_receita(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Dictionary:
 	if not Receitas.inteiro(lotes,1,Receitas.MAX_LOTES):
 		return {}
 	var r: Dictionary = Receitas.receita(id)
@@ -1725,7 +1747,15 @@ func cotacao_receita(id: String, lotes: Variant = 1) -> Dictionary:
 	for k in r.ing:
 		var unidades: int = int(r.ing[k]) * int(lotes)
 		# Cotação independente de uma remessa hipotética, com saturação e feira.
-		insumos += valor_item(String(k), unidades)
+		var especiais := 0
+		if k == EstoqueTx.PRODUTO and not selecionados.is_empty():
+			var restante := unidades
+			for fonte in (["inv", "despensa"] if usar_despensa else ["inv"]):
+				var total := int(get(fonte).get(k, 0))
+				var retirar := mini(total, restante)
+				especiais += maxi(0, retirar - (total - selecionados_em(fonte, k)))
+				restante -= retirar
+		insumos += _valor_lotes(k, unidades, especiais)
 		energia_insumos += energia_do_item(String(k)) * unidades
 	var qtd: int = int(r.get("qtd",1)) * int(lotes)
 	var saida: String = String(r.get("saida",id))
@@ -1902,7 +1932,7 @@ func cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Di
 		return {"ok":false,"motivo":plano.motivo}
 	# Valida novamente todos os insumos e a saída antes de qualquer mutação.
 	var saida: String = String(plano.saida)
-	var tx: Dictionary = EstoqueTx.aplicar([inv, despensa], [plano.mochila, plano.despensa], [{saida: int(plano.qtd)}, {}], [false, true])
+	var tx: Dictionary = EstoqueTx.lotes(self, ["inv", "despensa"], [plano.mochila, plano.despensa], [{saida: int(plano.qtd)}, {}])
 	if not tx.ok:
 		return tx
 	# Cada lote mantém a mesma XP e os mesmos eventos da receita unitária.
@@ -1932,7 +1962,7 @@ func conversar_com(id: String) -> Dictionary:
 func presentear(id: String, item: String) -> Dictionary:
 	if int(inv.get(item, 0)) <= 0:
 		return {"ok": false, "motivo": "sem_item"}
-	if not vizinhos.amizades.has(id) or not EstoqueTx.planejar([inv], [{item: 1}], [{}]).ok:
+	if not vizinhos.amizades.has(id) or not EstoqueTx.lotes(self, ["inv"], [{item: 1}], [{}], false, false, false).ok:
 		return {"ok": false, "motivo": "item_invalido"}
 	var r: Dictionary = vizinhos.presentear(id, item, day, estacao(), dia_da_estacao())
 	if r.ok:
@@ -2225,10 +2255,10 @@ func dormir(tarde: bool) -> void:
 		log.append("aviso:Sem espaço para ouro. Remessa mantida.")
 	var vendidos: Dictionary = remessa if vender else {}
 	for k in vendidos.keys():
-		var v_item: int = valor_item(String(k), int(remessa[k]))
+		var v_item: int = _valor_lotes(k, int(remessa[k]), selecionados_em("remessa", k))
 		venda += v_item
 		prog.somar("receita_" + String(Defs.ITENS.get(k, {}).get("tipo", "outro")), v_item)
-		extra_feira += maxi(0, v_item - int(remessa[k]) * preco_base_venda(String(k)))   # bonus de feira real (a saturacao nunca vira "bonus")
+		extra_feira += maxi(0, valor_item(k, int(remessa[k])) - int(remessa[k]) * preco_base_venda(String(k)))   # bonus de feira real (a saturacao nunca vira "bonus")
 	if not carreira.is_empty():
 		for k in vendidos.keys():
 			mercado[k] = int(mercado.get(k, 0)) + int(remessa[k])
@@ -2243,6 +2273,7 @@ func dormir(tarde: bool) -> void:
 		_ev("feira_venda")
 	if vender:
 		remessa.clear()
+		selecionados.erase("remessa")
 	# humor do bando: todas alimentadas +1, fome -2
 	if galinhas > 0:
 		felicidade = clampi(felicidade + (1 if alimentadas >= galinhas else -2), 0, Defs.FELICIDADE_MAX)
@@ -2418,6 +2449,11 @@ func para_dict() -> Dictionary:
 		d.premios = prog.premios.duplicate()
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if not selecionados.is_empty():
+		d.versao = Defs.SAVE_VERSION_QUALIDADE
+		d.nabo_selecionado = selecionados.duplicate()
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2427,7 +2463,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS]:
+	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS, Defs.SAVE_VERSION_QUALIDADE]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2557,6 +2593,9 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if d.has("nabo_selecionado") or int(d.versao) == Defs.SAVE_VERSION_QUALIDADE:
+		if int(d.versao) < Defs.SAVE_VERSION_QUALIDADE or not EstoqueTx.graus_validos(d.get("nabo_selecionado"), d) or d.nabo_selecionado.is_empty():
+			return "qualidade invalida"
 	if d.has("premios") or int(d.versao) == Defs.SAVE_VERSION_PREMIOS:
 		if int(d.versao) < Defs.SAVE_VERSION_PREMIOS or not Progresso.premios_validos(d.get("premios"), d.get("progresso", {})):
 			return "premios invalidos"
@@ -2685,6 +2724,9 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("mercado", {}):
 		mercado[String(k)] = int(d.mercado[k])
 	day = int(d.dia); minute = float(d.minuto); gold = int(d.ouro); energy = int(d.energia); water = int(d.agua); tool_idx = int(d.ferramenta)
+	selecionados = {}
+	for fonte in d.get("nabo_selecionado", {}):
+		selecionados[fonte] = int(d.nabo_selecionado[fonte])
 	inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0, "racao": 0}
 	for k in d.inv.keys():
 		inv[k] = int(d.inv[k])

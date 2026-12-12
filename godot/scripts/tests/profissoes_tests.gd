@@ -148,6 +148,14 @@ func rodar() -> void:
 	var l = F.new()
 	check(l.de_dict(JSON.parse_string(JSON.stringify(d))) == "" and l.para_dict() == d,"roundtrip de profissões e subsistemas")
 	check(l.avatar == "masculino","avatar masculino recuperado junto de profissões, gado, estoque e crias")
+	var combinado = F.new()
+	check(combinado.de_dict(d) == "" and combinado._receber("nabo",1,true), "lote após v17")
+	combinado.inv.truta = 2147483647
+	combinado.vizinhos.amizades.teo.pontos = 300
+	combinado._eventos_amizade()
+	var completo: Dictionary = combinado.para_dict()
+	var retomado = F.new()
+	check(completo.versao == 19 and completo.premios.has("teo_amigo") and retomado.de_dict(JSON.parse_string(JSON.stringify(completo))) == "" and retomado.para_dict() == completo, "v19 preserva prêmio, narrativa e subsistemas de v17")
 	antes = l.para_dict()
 	for id in ["inexistente", 123, null]:
 		var avatar_ruim: Dictionary = d.duplicate(true)

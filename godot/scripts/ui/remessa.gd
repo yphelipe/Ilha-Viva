@@ -61,8 +61,17 @@ func _refazer() -> void:
 		var id: String = String(ids[i])
 		var maximo: int = int(disp.get(id, 0))
 		var q: int = int(plano.get(id, 0))
-		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s: %d / %d" % [Defs.ITENS[id].nome, q, maximo])
-		Estilo.rotulo(corpo, fonte, Vector2(0, y + 11), "%d moedas por unidade%s%s" % [sim.preco_venda(id), "  (feira)" if sim.preco_venda(id) > int(Defs.ITENS[id].venda) else "", "" if sim.demanda_cheia(id) < 0 else ("  (preço cheio até %d)" % sim.demanda_cheia(id) if sim.demanda_cheia(id) > 0 else "  (mercado saturado)")])
+		var nome := "%s: %d / %d" % [Defs.ITENS[id].nome, q, maximo]
+		if sim.selecionados_em("inv", id) + sim.selecionados_em("remessa", id) > 0:
+			nome += " · %d sel. (+10%%)" % sim.selecao_prevista(plano)
+		Estilo.rotulo(corpo, fonte, Vector2(0, y), nome)
+		var preco: int = sim.preco_venda(id)
+		var feira := "  (feira)" if preco > int(Defs.ITENS[id].venda) else ""
+		var livre: int = sim.demanda_cheia(id)
+		var detalhe := "%d moedas por unidade%s" % [preco, feira]
+		if livre >= 0:
+			detalhe = "%d/un.%s · %s" % [preco, feira, "preço cheio até %d" % livre if livre > 0 else "mercado saturado"]
+		Estilo.rotulo(corpo, fonte, Vector2(0, y + 11), detalhe)
 		var menos: Button = Estilo.botao(corpo, fonte, Vector2(192, y + 1), Vector2(24, 20), "-", func() -> void: _ajustar(id, -1), false)
 		menos.name = "menos_" + id
 		menos.disabled = q <= 0

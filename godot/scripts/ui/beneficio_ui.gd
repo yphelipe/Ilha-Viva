@@ -81,7 +81,7 @@ func _recolher() -> void:
 			t.append("%d %s" % [int(r.itens[k]), String(Defs.ITENS[k].nome).to_lower()])
 		status.text = "Recolhido: " + ", ".join(t)
 	else:
-		status.text = "Nada pronto."
+		status.text = "Libere espaço para todo o lote." if r.motivo == "limite_quantidade" else "Nada pronto."
 	_monta()
 
 func fechar_menu() -> void:

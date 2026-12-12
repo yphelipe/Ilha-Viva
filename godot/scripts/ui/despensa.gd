@@ -73,7 +73,10 @@ func _refazer() -> void:
 	if bolso.is_empty() and casa.is_empty():
 		Estilo.rotulo(corpo, fonte, Vector2(0, 164), "Mochila e despensa vazias.")
 	elif sel_id != "":
-		Estilo.rotulo(corpo, fonte, Vector2(0, 164), "%s   Mochila: %d   Casa: %d" % [Defs.ITENS[sel_id].nome, int(sim.inv.get(sel_id, 0)), int(sim.despensa.get(sel_id, 0))], Color(1, 0.86, 0.45))
+		var resumo := "%s   Mochila: %d   Casa: %d" % [Defs.ITENS[sel_id].nome, int(sim.inv.get(sel_id, 0)), int(sim.despensa.get(sel_id, 0))]
+		if sim.selecionados_em("inv", sel_id) + sim.selecionados_em("despensa", sel_id) > 0:
+			resumo += "   Selecionados: %d / %d" % [sim.selecionados_em("inv", sel_id), sim.selecionados_em("despensa", sel_id)]
+		Estilo.rotulo(corpo, fonte, Vector2(0, 164), resumo, Color(1, 0.86, 0.45))
 
 func _grade(titulo: String, ids: Array, origem: Dictionary, y0: float, guardar: bool) -> void:
 	Estilo.rotulo(corpo, fonte, Vector2(0, y0), titulo, Color(0.9, 0.84, 0.7))

@@ -147,7 +147,7 @@ static func encomendar(s: Object, id: String, lote: String = "") -> Dictionary:
 	for mat in MATERIAIS:
 		if int(c.get(mat, 0)) > 0:
 			custo[mat] = c[mat]
-	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [custo], [{}], [false])
+	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [custo], [{}])
 	if not tx.ok:
 		return tx
 	s.gold -= int(c.get("ouro", 0))
@@ -313,7 +313,7 @@ static func ben_iniciar(s: Object, rid: String) -> Dictionary:
 	if m != "":
 		return {"ok": false, "motivo": m}
 	var r: Dictionary = receitas()[rid]
-	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [r.ing], [{}], [false])
+	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [r.ing], [{}])
 	if not tx.ok:
 		return tx
 	s.beneficio.append({"r": rid, "pronto": s.day + int(r.dias)})
@@ -344,7 +344,7 @@ static func ben_recolher(s: Object) -> Dictionary:
 	if total.is_empty():
 		return {"ok": false, "motivo": "nada_pronto"}
 	# Se uma única saída não couber, todos os lotes continuam prontos na fila.
-	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [{}], [total], [false])
+	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [{}], [total])
 	if not tx.ok:
 		return tx
 	for k in total.keys():
@@ -458,7 +458,7 @@ static func est_colher(s: Object) -> Dictionary:
 			resto.append(e)
 	if total.is_empty():
 		return {"ok": false, "motivo": "nada_pronto"}
-	var tx: Dictionary = EstoqueTx.aplicar([s.inv], [{}], [total], [false])
+	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [{}], [total])
 	if not tx.ok:
 		return tx
 	s.estufa = resto

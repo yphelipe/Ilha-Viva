@@ -298,6 +298,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/ui_tests.gd 2>&1 | tee ui.log
           grep -qx UI_TESTES_OK ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ui.log; then exit 1; fi
+      - name: MM22-C qualidade da colheita e lotes
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/qualidade_tests.gd 2>&1 | tee qualidade.log
+          grep -qx QUALIDADE_OK qualidade.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' qualidade.log; then exit 1; fi
       - name: MM22-C conservação e retomada de prêmios
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/conservacao_tests.gd 2>&1 | tee conservacao.log
@@ -393,6 +398,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
           mkdir -p qa_out
+          MM22C_OUT="$GITHUB_WORKSPACE/qa_out" xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/qualidade_tests.gd 2>&1 | tee qualidade_ui.log
+          grep -qx QUALIDADE_OK qualidade_ui.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' qualidade_ui.log; then exit 1; fi
+          test -s qa_out/qualidade.png
           timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
       - name: "MM17 - decoração: máscaras, instalação e circulação"

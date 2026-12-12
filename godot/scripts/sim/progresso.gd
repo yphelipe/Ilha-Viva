@@ -260,7 +260,7 @@ func _pagar(sim: Object, rec: Dictionary) -> bool:
 	var ouro: int = int(rec.get("ouro", 0))
 	if not sim._cabe_ouro(ouro):
 		return false
-	if not EstoqueTx.aplicar([sim.inv], [{}], [rec.get("itens", {})], [false]).ok:
+	if not EstoqueTx.lotes(sim, ["inv"], [{}], [rec.get("itens", {})]).ok:
 		return false
 	sim.gold += ouro
 	return true
