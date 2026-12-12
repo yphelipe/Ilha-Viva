@@ -156,3 +156,7 @@ Base 4a99741, CI 48751673494 ainda em execução no QA ao fechar; última base v
 | Visual | [auditoria de 516 quadros e controles negativos](MM23_ARTE_FILA.md) | inspeção parcial, sem aceite de família |
 
 Comparar as capturas abertura_mm23, manejo_mm23, pesca_mm23, qualidade, oferta_mm23 e bancadas do artefato qa-capturas. A produção de tomateiro adulto colhido continua condicionada ao preflight autenticado e à revisão da amostra em escala e em cena. Preservar as travas de interiores e famílias reprovadas.
+
+## MM24 · Circulação e serviços
+
+Exigir correspondência entre água e máscara, conectividade dos 15 destinos nos 444 estados, percurso físico sob chuva e neve, acesso do morador e saída de visitante em save antigo. Conferir transações, atraso, limite diário, reabastecimento, retomada e orientação no HUD. Evidências em [MM24](MM24_MUNDO_E_MUTIRAO.md) e qa-capturas. A planta SVG não substitui capturas no zoom do jogador. Aceite de arte, uso físico no S23 e playtest permanecem independentes.

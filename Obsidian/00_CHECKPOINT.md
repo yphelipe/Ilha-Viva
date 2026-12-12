@@ -673,3 +673,7 @@ Sobre 35e49a2, commits fd87cc4, 0aa4495, 939f3e8, d5c22de, 6085dff e 1861e3a. [H
 
 ## MM24 | Continuidade após MM23 final (12/12/2026)
 CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex reportou HTTP 401 PixelLab, zero créditos. Auditoria e missão de mundo completo incorporadas da branch documental b96b53f por descendência; próxima tarefa MM24_MISSAO_MUNDO_COMPLETO.md. Diagnóstico concreto REST: pl.py/pl_schema_sync.py usavam Bearer proxy do Claude. Candidata lê PIXELLAB_API_TOKEN via ambiente seguro e preserva fallback legado; testes mock offline na CI. Configuração de HTTP secret e publicação do ambiente Codex dependem do usuário, ver MM24_PIXELLAB_AUTH_CLOUD.md. Não alegar conexão live, MCP ou arte gerada. Saldo histórico 918,6, reserva 300; sem alteração ledger ou runtime do jogo, mapa intacto. Sem aprovação S23. Branch compartilhada novo-rpg/mm22c-codex, sem force push.
+
+## MM24 · Candidata do mundo e mutirão
+
+Base 9a68387. [Implementação, evidências e limites](MM24_MUNDO_E_MUTIRAO.md). Cliente 637d9fb e 39fa615, mundo 0e32646, serviços b5ffe51 e rotas e9ead34. Conferir a CI do HEAD compartilhado antes de promover. Sem alterações no saldo, arte, manifesto ou ledger. A chave HTTP nova ainda precisa de vínculo seguro para a consulta de saldo.

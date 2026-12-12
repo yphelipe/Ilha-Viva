@@ -282,3 +282,7 @@ A hipótese de inviabilidade das aves baseada em -24 não se sustentou. O contro
 Em 336 dias a diferença de 973–1171 moedas entre estratégias de lavoura no Clássico supera o prêmio isolado de 639–668. Antecipar a colheita também altera ciclos, gasto em sementes e regas. No campo o jogador pode comparar doses, rotação e ganho da remessa. A simulação usa minutos estimados. A cena prova que se consegue abrir carreira e plantar andando. Falta observar se a informação é compreendida sem instrução.
 
 Próximo teste humano no S23, com uma sessão por perfil. Registrar quando o jogador decide comprar a primeira ave, se antecipa o custo de ração e se troca de canteiro ou margem após ler a previsão. Medir tempo real até o lago da mata. A vantagem prevista por captura é condicional ao acerto e pode desaparecer com o deslocamento ou a dificuldade do duelo.
+
+## MM24 · Um marco precisa justificar a viagem
+
+A auditoria mostrou 227 células de mar ligadas à lagoa por um corte de coordenadas. Marcar componentes de água eliminou essa divisão sem ampliar a economia com novos estoques. O projeto do acampamento dá um uso ao trajeto de volta à vila. Hipótese a observar em playtest no S23: a recuperação de até 72 de energia em três visitas justifica reservar milho e ovo e fazer o retorno? Medir visitas, desvios do guia, refeições perdidas por esquecimento e escolha de vender. A simulação econômica da MM23 não toma essa decisão.

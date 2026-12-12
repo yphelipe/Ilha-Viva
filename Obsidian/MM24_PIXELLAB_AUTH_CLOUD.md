@@ -15,3 +15,9 @@ No Codex web/desktop: Settings > Codex Cloud > Environments. Criar/editar ambien
 
 ## Entrega
 CI nova candidata obrigatória. Sem nova geração, segredo, alteração de mapa ou arte por Jarbas. Teste real no S23 e julgamento visual seguem pendentes.
+
+## Procedimento atualizado após a troca de chave
+
+Cadastrar exclusivamente PIXELLAB_HTTP_TOKEN como segredo HTTP do domínio exato api.pixellab.ai pelo formulário de credenciais nas configurações do Codex Cloud. A variável antiga não é lida pelo cliente. O exemplo TOML continua inativo. O cliente de produção, o download e a sincronização do esquema usam a mesma autenticação. Sem segredo não há fallback.
+
+Executar `python tools/test_pixellab_auth.py` para testes simulados. Após aplicar o vínculo de rede e verificar o ambiente, executar `python tools/pixellab_saldo.py`. O script faz uma consulta gratuita GET /v2/balance, compara com o registro local e informa o número de pendências locais. Não busca jobs remotos, não grava no ledger e não autoriza geração. Código 2 indica chave ausente, 3–5 falha de consulta e 6 divergência, reserva insuficiente ou pendência. Em 401/403 interromper e revisar no formulário seguro. Na execução inicial desta candidata, código 2, zero conexões e zero créditos.

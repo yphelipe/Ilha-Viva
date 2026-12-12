@@ -60,3 +60,7 @@ Base integrada 35e49a2, descendente de 820d846. Na branch novo-rpg/mm22c-codex, 
 
 ## MM24 | Continuidade após MM23 final (12/12/2026)
 CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex reportou HTTP 401 PixelLab, zero créditos. Auditoria e missão de mundo completo incorporadas da branch documental b96b53f por descendência; próxima tarefa MM24_MISSAO_MUNDO_COMPLETO.md. Diagnóstico concreto REST: pl.py/pl_schema_sync.py usavam Bearer proxy do Claude. Candidata lê PIXELLAB_API_TOKEN via ambiente seguro e preserva fallback legado; testes mock offline na CI. Configuração de HTTP secret e publicação do ambiente Codex dependem do usuário, ver MM24_PIXELLAB_AUTH_CLOUD.md. Não alegar conexão live, MCP ou arte gerada. Saldo histórico 918,6, reserva 300; sem alteração ledger ou runtime do jogo, mapa intacto. Sem aprovação S23. Branch compartilhada novo-rpg/mm22c-codex, sem force push.
+
+## MM24 · Continuidade
+
+Ler [mundo e mutirão](MM24_MUNDO_E_MUTIRAO.md) e [autenticação](MM24_PIXELLAB_AUTH_CLOUD.md). A candidata parte de 9a68387. Jarbas deve comparar o HEAD verde da branch compartilhada com o trabalho do Claude antes da integração. A edição da chave exige formulário seguro do ambiente. Revalidar apenas o saldo quando o vínculo existir. Próximos estudos da vila incluem planta compartimentada da oficina e cozinha comunitária com função e responsável próprios. Preservar a fila de arte e a trava de interiores.

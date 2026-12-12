@@ -478,3 +478,7 @@ Em Planejar → Pesca, cada margem mostra população inteira, recuperação sem
 
 ## MM24 | Continuidade após MM23 final (12/12/2026)
 CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex reportou HTTP 401 PixelLab, zero créditos. Auditoria e missão de mundo completo incorporadas da branch documental b96b53f por descendência; próxima tarefa MM24_MISSAO_MUNDO_COMPLETO.md. Diagnóstico concreto REST: pl.py/pl_schema_sync.py usavam Bearer proxy do Claude. Candidata lê PIXELLAB_API_TOKEN via ambiente seguro e preserva fallback legado; testes mock offline na CI. Configuração de HTTP secret e publicação do ambiente Codex dependem do usuário, ver MM24_PIXELLAB_AUTH_CLOUD.md. Não alegar conexão live, MCP ou arte gerada. Saldo histórico 918,6, reserva 300; sem alteração ledger ou runtime do jogo, mapa intacto. Sem aprovação S23. Branch compartilhada novo-rpg/mm22c-codex, sem force push.
+
+## MM24 · Uma viagem preparada na vila
+
+O quadro da praça orienta um mutirão de apoio à coleta. O jogador decide entre vender insumos e financiar refeições para três dias na mata. O barril serve ao regador após instalar o suporte de Bento. A mercearia separa o salão do estoque de Lúcia. Planejar → Rotas oferece orientação opcional a pé. O mar usa um único estoque costeiro. Ver [planta, regras e roteiro](MM24_MUNDO_E_MUTIRAO.md).
