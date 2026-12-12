@@ -20,6 +20,7 @@ const Aves = preload("res://scripts/sim/aves.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
+const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const SalaSave = preload("res://scripts/sim/sala_save.gd")
@@ -941,6 +942,11 @@ func contexto() -> Dictionary:
 			n += int(q)
 		return {"tipo": "remessa", "rotulo": "Caixa de remessa (%d)" % n, "ok": n > 0}
 	var terr: String = lay.terreno(c)
+	if terr == "w" and estacao() == 3 and lay.congela(c) and tool_name() in ["mao","regador"]:
+		return {"tipo":"gelo","rotulo":"Gelo · vá à fonte da vila","ok":false}
+	if tool_name() == "mao" and folhas_em(c):
+		var cabe := int(composto.residuos) < Compostagem.CAP
+		return {"tipo":"folhas","rotulo":"Juntar folhas" if cabe else "Resíduos no limite","ok":cabe}
 	var s: Dictionary = soil.get(c, {})
 	match tool_name():
 		"enxada":
@@ -1192,6 +1198,15 @@ func _gastar(id: String, n: int = 1) -> bool:
 	return n > 0 and EstoqueTx.lotes(self, ["inv"], [{id: n}], [{}]).ok
 
 ## Usa a ferramenta/interação no alvo. Devolve {ok, tipo, motivo}. Nunca muda o estado quando falha.
+## Bolsões de folhas na beira da estrada, sob o tamarindo e no pomar.
+const FOLHAS := {Vector2i(16,21):"pasto",Vector2i(54,16):"vila",Vector2i(17,41):"pomar"}
+const REPOSICAO := 5
+
+func folhas_em(c: Vector2i) -> bool:
+	if estacao() != 2 or not FOLHAS.has(c):
+		return false
+	return day - int(prog.stats.get("folhas_"+FOLHAS[c],0)) >= REPOSICAO
+
 func usar() -> Dictionary:
 	var ctx: Dictionary = contexto()
 	var tipo: String = String(ctx.tipo)
@@ -1329,6 +1344,9 @@ func usar() -> Dictionary:
 			if not _gastar("ovo"):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			chocando.append(Defs.DIAS_CHOCAR)
+		"folhas":
+			Compostagem.colher(composto)
+			prog.stats["folhas_"+FOLHAS[c]] = day
 		"iniciar_composto":
 			Compostagem.iniciar(composto)
 		"recolher_adubo":
@@ -1588,6 +1606,8 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 		lagoa_estoque = estoque
 	else:
 		habitats[_origem_linha] = estoque
+	if estacao() == 3:
+		prog.stats["frio_"+_origem_linha] = day
 	ganha_xp("pesca", 4)
 	_ev("pescou_" + peixe)
 	return {"ok": true, "peixe": peixe}
@@ -2036,7 +2056,12 @@ func conversar_com(id: String) -> Dictionary:
 	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima, feira_evento() if feira_aberta() else {})
 	if id == "teo" and loc == "fazenda" and _perto_do_morador(id) and lay.regiao(alvo()).get("id") in ["vale_sul","rancho"]:
 		r.texto = "Olhe a água entre os juncos. Viu os filhotes? A gente fez bem em cuidar daqui." if Vale.total(prog.stats,day) == 3 else "Ali no varal deixei mudas de junco. É onde os peixes pequenos se escondem."
+	elif id == "teo" and estacao() == 3 and dia_da_estacao() % 7 == 3 and clima == "sol":
+		r.texto = "Nem pise no gelo fino! A fonte da vila ainda corre. Na Mata, siga até a correnteza a nordeste."
+	elif id == "teo" and estacao() == 2 and dia_da_estacao() % 7 == 3 and clima == "sol":
+		r.texto = "Junto folhas perto da cerca do pasto, do tamarindo da vila e do pomar. Com a cama das galinhas, dão um ótimo adubo."
 	Mesa.conversar(self,id,r)
+	Voltas.conversar(self,id,r)
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -2302,6 +2327,8 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 
 func _motivo(tipo: String) -> String:
 	match tipo:
+		"gelo": return "lago_congelado"
+		"folhas": return "residuos_cheios"
 		"recuperar_margem": return "solo_congelado" if estacao() == 3 else ("sem_madeira" if int(inv.get("madeira",0)) < 2 else "regador_vazio")
 		"regar": return "regador_vazio"
 		"plantar": return "fora_de_epoca" if not planta_em_epoca(cultura_para_plantar()) else "sem_sementes"
@@ -2699,6 +2726,8 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Voltas.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "volta sazonal inválida"
 	if not Mesa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "cozinha da praça inválida"
 	if not Divisoria.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):

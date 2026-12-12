@@ -1,6 +1,6 @@
 extends RefCounted
 ## Informação de luz por célula para o shader. Nenhum pixel de sprite é gerado.
-## R = profundidade, G = sombra da copa, B = influência da mata úmida.
+## R = profundidade, G = sombra da copa, B = influência da mata úmida, A = bacia congelável.
 const COPAS := ["arvore","pomar","pinheiro","baoba","mangueira","tamarindo","acacia",
 	"ravenala","coqueiro","jacaranda","palmeira_rafia","bananeira","flamboyant",
 	"bambu","pandano","frangipani"]
@@ -9,7 +9,7 @@ var setores := {}
 var atenuadas := {}
 
 static func luz(l: Object) -> Image:
-	var dados := Image.create(l.w,l.h,false,Image.FORMAT_RGB8)
+	var dados := Image.create(l.w,l.h,false,Image.FORMAT_RGBA8)
 	var fila: Array[Vector2i] = []
 	var dist := {}
 	for y in l.h:
@@ -43,6 +43,18 @@ static func luz(l: Object) -> Image:
 					var peso := maxf(0.0,1.0-Vector2(x-0.45,y+0.15).length()/2.1)
 					valor.g = minf(1,valor.g+peso)
 					dados.set_pixelv(p,valor)
+	# Incluir a franja do Wang na terra, sem contaminar água corrente.
+	for y in l.h:
+		for x in l.w:
+			var c := Vector2i(x,y)
+			var valor := dados.get_pixelv(c)
+			valor.a = 1.0 if l.congela(c) else 0.0
+			if l.terreno(c) != "w":
+				for d in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+					if l.congela(c+d):
+						valor.a = 1.0
+						break
+			dados.set_pixelv(c,valor)
 	return dados
 
 ## Só consultar copas no setor dos pés. A sombra de contato fica no chão.

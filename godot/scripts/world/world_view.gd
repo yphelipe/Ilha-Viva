@@ -39,6 +39,7 @@ var paisagem := Paisagem.new()
 const Estacao = preload("res://scripts/world/estacao.gd")
 const ClimaView = preload("res://scripts/world/clima_view.gd")
 var clima_view: CanvasLayer
+var _dia_folhas := -1
 var _est_vista: int = -1
 var _clima_vista: String = ""
 var _loc_clima: String = ""
@@ -208,8 +209,10 @@ func iniciar(s: Object) -> void:
 			sp.flip_h = bool(o.flip)
 		if o.has("tom"):
 			sp.modulate = Color(float(o.tom[0]), float(o.tom[1]), float(o.tom[2]))
-		if String(o.tipo) in Paisagem.SAZONAIS:
+		if String(o.tipo) in Paisagem.SAZONAIS or o.tipo in ["taboa","junco","capim_alto","samambaia"]:
 			sp.material = Estacao.material(1)
+		elif o.tipo in Paisagem.COPAS or o.tipo in ["hibisco","aloe","cafeeiro","pervinca"]:
+			sp.material = Estacao.material(2)
 		sp.position = sp.position.round()
 		# a ordenação usa a base do sprite: origem de ordenação = (0, altura) relativo ao nó
 		sp.set_meta("tipo", String(o.tipo))
@@ -521,6 +524,8 @@ func _desenha_terreno() -> void:
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
 	_desenha_ninfeias(L)
+	if sim.estacao() == 2:
+		_desenha_folhas(L)
 	# solo lavrado / molhado (dual-grid, tilesets PixelLab solo_seco / solo_molhado) e cultivos
 	var lav: Callable = func(c: Vector2i) -> bool:
 		return sim.soil.has(c) and bool(sim.soil[c].lavrado)
@@ -540,6 +545,29 @@ func _desenha_terreno() -> void:
 	_sincroniza_cultivos()
 
 ## MM11-C | Ninfeias (PixelLab): só em água doce com 8 vizinhas de água (nunca na margem), esparsas e por trechos (ruido), com folga entre elas. Decoracao de chao: sem colisao nem efeito na pesca.
+## Reuso da serapilheira na base da samambaia PixelLab, sem gerar sprite.
+func _desenha_folhas(L: Object) -> void:
+	var tx: Texture2D = Art.tex("sprites/samambaia_f1")
+	if tx == null:
+		return
+	var base := Rect2(3,19,24,10)
+	for o in L.objects:
+		if not o.tipo in Paisagem.SAZONAIS or o.has("cond"):
+			continue
+		for i in 3:
+			var dx := _hash01(o.x,o.y,120+i)*64.0-24.0
+			var dy := _hash01(o.x,o.y,130+i)*26.0-8.0
+			var p := (Vector2(o.x+0.5,o.y+1)*T+Vector2(dx,dy)).round()
+			var c := Vector2i(p/T)
+			if L.terreno(c) not in ["g","p"] or sim.FOLHAS.has(c):
+				continue
+			terreno.draw_texture_rect_region(tx,Rect2(p-Vector2(5,2),Vector2(10,4)),base,Color(1,0.84,0.68,0.62))
+	for c in sim.FOLHAS:
+		if sim.folhas_em(c):
+			var p := Vector2(c)*T
+			terreno.draw_texture_rect_region(tx,Rect2(p+Vector2(-2,1),Vector2(18,8)),base)
+			terreno.draw_texture_rect_region(tx,Rect2(p+Vector2(1,5),Vector2(18,8)),base,Color(1,0.81,0.62))
+
 func _desenha_ninfeias(L: Object) -> void:
 	var txs: Array = [Art.tex("sprites/ninfeia_a"), Art.tex("sprites/ninfeia_b")]
 	if txs[0] == null or txs[1] == null:
@@ -548,7 +576,7 @@ func _desenha_ninfeias(L: Object) -> void:
 	for y in range(1, L.h - 1):
 		for x in range(1, L.w - 1):
 			var c := Vector2i(x, y)
-			if L.terreno(c) != "w" or L.habitat(c) == "enseada":
+			if L.terreno(c) != "w" or L.habitat(c) == "enseada" or (sim.estacao() == 3 and L.congela(c)):
 				continue
 			var interior: bool = true
 			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
@@ -790,6 +818,9 @@ func atualizar(dt: float) -> void:
 		var vp: Vector2 = get_viewport_rect().size
 		camera.position = (Vector2(foco_camera) if foco_camera != null else pos_visual(sim.pos)).round()
 	# estacao e clima (paleta sazonal provisoria, flores so fora do inverno, chuva/neve so ao ar livre)
+	if sim.estacao() == 2 and sim.day != _dia_folhas:
+		_dia_folhas = sim.day
+		terreno.queue_redraw()
 	if sim.estacao() != _est_vista:
 		_est_vista = sim.estacao()
 		Estacao.definir(_est_vista)

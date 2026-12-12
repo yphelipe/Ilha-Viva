@@ -1,5 +1,5 @@
 extends RefCounted
-## Paleta sazonal PROVISORIA (tratamento do motor, nao arte): so troca os VERDES do terreno e da vegetacao por ocre/ferrugem (outono) ou neve azulada
+## Paleta sazonal PROVISORIA (tratamento do motor, nao arte): ajusta os tons do terreno e da vegetacao por ocre/ferrugem (outono) ou neve azulada
 ## (inverno) e da mais vico ao verao. Culturas, animais, construcoes e personagem nao sao tocados. Arte sazonal definitiva (PixelLab) segue pendente.
 const CODIGO := """
 shader_type canvas_item;
@@ -30,7 +30,14 @@ void fragment() {
 	vec3 hsv = rgb2hsv(t.rgb);
 	float verde = smoothstep(0.16, 0.22, hsv.x) * (1.0 - smoothstep(0.46, 0.52, hsv.x)) * smoothstep(0.10, 0.22, hsv.y);
 	vec3 o = t.rgb;
-	if (estacao == 0 || estacao == 1) {
+	if (folhagem == 2) {
+		// Perenes conservam sua silhueta verde mesmo com geada.
+		if (estacao == 2) {
+			o = mix(t.rgb, hsv2rgb(vec3(hsv.x*0.82,hsv.y*0.84,hsv.z*0.94)),verde);
+		} else if (estacao == 3) {
+			o = mix(t.rgb,vec3(0.58,0.72,0.80)*hsv.z+0.18,verde*(0.38+0.55*hsv.z));
+		}
+	} else if (estacao == 0 || estacao == 1) {
 		// correcao de paleta medida contra a referencia: grama H+0.05/S x1.15 ; folhagem H+0.018/S x1.24 (nossa arte e mais clara e dessaturada)
 		float k = float(estacao);
 		vec3 h2 = (folhagem == 0)
@@ -39,7 +46,7 @@ void fragment() {
 		o = mix(t.rgb, hsv2rgb(h2), verde);
 	} else if (estacao == 2) {
 		vec3 h2 = (folhagem == 0)
-			? vec3(mix(0.12, 0.17, clamp((hsv.z - 0.4) * 2.0, 0.0, 1.0)), min(hsv.y * 1.1 + 0.05, 1.0), hsv.z * 0.98)
+			? vec3(mix(0.085, 0.127, clamp((hsv.z - 0.4) * 2.0, 0.0, 1.0)), min(hsv.y * 0.94 + 0.09, 1.0), hsv.z * 0.98)
 			: vec3(mix(0.02, 0.09, clamp((hsv.z - 0.25) * 1.8, 0.0, 1.0)), min(hsv.y * 1.8 + 0.1, 1.0), min(hsv.z * 1.05, 1.0));
 		o = mix(t.rgb, hsv2rgb(h2), verde);
 	} else if (estacao == 3) {
@@ -47,13 +54,28 @@ void fragment() {
 		o = mix(t.rgb, neve, verde * 0.92);
 	}
 	if (dimensoes.x > 0.0 && folhagem == 0) {
-		vec3 luz = texture(luz_local, pos_mundo / dimensoes).rgb;
+		vec4 mapa = texture(luz_local, pos_mundo / dimensoes);
+		vec3 luz = mapa.rgb;
+		float terra = (1.0-smoothstep(0.13,0.165,hsv.x))*smoothstep(0.08,0.28,hsv.y);
+		if (estacao == 2) {
+			o = mix(o,t.rgb*vec3(1.09,0.91,0.82),terra);
+			o *= mix(vec3(1.0),vec3(0.91,0.79,0.83),verde*luz.b);
+		} else if (estacao == 3) {
+			o = mix(o,vec3(0.75,0.79,0.86)*hsv.z+0.10,terra*0.48);
+		}
 		// Água rasa turquesa, mar aberto mais escuro. Preserva o desenho das ondas.
 		if (hsv.x > 0.49 && hsv.x < 0.70 && hsv.y > 0.27) {
-			// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
-			float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);
-			o *= 1.0 + reflexo * brilho * sin(pos_mundo.x*0.05+pos_mundo.y*0.08+floor(TIME*6.0)*0.45);
-			o *= mix(vec3(0.68,1.07,0.87),vec3(0.44,0.62,0.81),smoothstep(0.05,1.0,luz.r));
+			if (estacao == 3 && mapa.a >= 0.5) {
+				// Cristas da arte original imóveis sob uma camada leitosa.
+				float borda = 1.0-smoothstep(0.05,0.24,luz.r);
+				o = mix(vec3(0.40,0.68,0.82),vec3(0.87,0.96,1.0),
+					clamp(0.22+0.45*borda+0.34*smoothstep(0.52,0.77,t.g),0.0,1.0));
+			} else {
+				// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
+				float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);
+				o *= 1.0 + reflexo * brilho * sin(pos_mundo.x*0.05+pos_mundo.y*0.08+floor(TIME*6.0)*0.45);
+				o *= mix(vec3(0.68,1.07,0.87),vec3(0.44,0.62,0.81),smoothstep(0.05,1.0,luz.r));
+			}
 		} else {
 			o *= mix(vec3(1.0),vec3(0.68,0.78,0.90),luz.g);
 			if (estacao < 2) {
@@ -64,9 +86,9 @@ void fragment() {
 	COLOR = vec4(o, t.a);
 }
 """
-static var _mats: Array = [null, null]
+static var _mats: Array = [null, null, null]
 
-## tipo 0 = terreno (grama), 1 = folhagem (arvores/arbustos). Os dois compartilham o shader e a estacao.
+## tipo 0 = terreno (grama), 1 = folhagem (arvores/arbustos). 2 = perenes. Compartilham o shader e a estacao.
 static func material(tipo: int = 0) -> ShaderMaterial:
 	if _mats[tipo] == null:
 		var sh: Shader = Shader.new()
@@ -78,5 +100,5 @@ static func material(tipo: int = 0) -> ShaderMaterial:
 	return _mats[tipo]
 
 static func definir(est: int) -> void:
-	for t in range(2):
+	for t in _mats.size():
 		material(t).set_shader_parameter("estacao", est)

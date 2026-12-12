@@ -23,6 +23,7 @@ var _passo_t: float = 0.0
 var _ave_t: float = 6.0
 var _galo_t: float = 12.0
 var _distancias: Dictionary = {}  # água estática do mapa, uma consulta por célula visitada
+var _inverno := false
 var _agua: Array = []                   # celulas de agua para o som da lagoa
 var _coop: Vector2 = Vector2(-999, -999)
 var ambiente_alvo: Dictionary = {}      # nome -> volume linear alvo (0..1), exposto para testes
@@ -131,10 +132,15 @@ func hora(sim: Object) -> float:
 
 func _dist_agua(sim: Object) -> float:
 	var c: Vector2i = sim.celula()
+	if _inverno != (sim.estacao() == 3):
+		_inverno = sim.estacao() == 3
+		_distancias.clear()
 	if _distancias.has(c):
 		return _distancias[c]
 	var melhor: float = 999.0
 	for a in _agua:
+		if _inverno and sim.lay.congela(a):
+			continue
 		var d: float = Vector2(a - c).length()
 		if d < melhor:
 			melhor = d

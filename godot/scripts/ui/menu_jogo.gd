@@ -584,7 +584,14 @@ func _compostagem() -> void:
 	var r: Dictionary = sim.status_composto()
 	var ouro := Color(1, 0.86, 0.45)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Compostagem da fazenda", ouro)
-	Estilo.rotulo(corpo, fonte, Vector2(0, 16), "Transforme resíduos da colheita e cama das galinhas em adubo.")
+	Estilo.rotulo(corpo, fonte, Vector2(0, 16), "Folhas do outono também viram adubo. Voltam em cinco dias." if sim.estacao()==2 else "Transforme resíduos da colheita e cama das galinhas em adubo.")
+	if sim.estacao() == 2:
+		Estilo.rotulo(corpo,fonte,Vector2(80,180),sim.Voltas.progresso(sim),ouro)
+		var locais := PackedStringArray()
+		for c in sim.FOLHAS:
+			if sim.folhas_em(c):
+				locais.append(sim.FOLHAS[c])
+		Estilo.rotulo(corpo, fonte, Vector2(0,160), "Folhas: "+", ".join(locais) if locais.size() else "Folhas recolhidas.",ouro)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 36), "Cama do galinheiro: %d / %d" % [r.cama, r.cap])
 	Estilo.rotulo(corpo, fonte, Vector2(0, 50), "Resíduos de plantas: %d / %d" % [r.residuos, r.cap])
 	Estilo.rotulo(corpo, fonte, Vector2(0, 70), "Cada lote: %d de cada material | %d noites | %d adubos" % [r.custo, r.duracao, r.rendimento], ouro)
@@ -758,10 +765,16 @@ func _pesqueiros() -> void:
 	var cota: int = sim.prog.limite_pesca() - sim.pescas_hoje
 	var aviso := "%d lançamentos restantes entre as três margens" % cota if sim.pesca_liberada() else "Fale com Teo para receber a vara."
 	Estilo.rotulo(corpo,fonte,Vector2(0,4),aviso,Color(1,0.86,0.45))
+	if sim.estacao() == 3:
+		Estilo.rotulo(corpo,fonte,Vector2(0,18),sim.Voltas.progresso(sim),Color(0.73,0.94,0.84))
 	var y := 34
 	for local in ["lagoa","mata","enseada"]:
 		var p: Dictionary = sim.previsao_pesca(local)
 		var onde: String = {"lagoa":"Fazenda e vila","mata":"Nordeste da mata","enseada":"Costa sul"}[local]
+		if sim.estacao() == 3:
+			onde = {"lagoa":"Só na fonte da vila","mata":"Só na correnteza a nordeste","enseada":"Costa sul"}[local]
+			if sim.Voltas.mesma(int(sim.prog.stats.get("frio_"+local,0)),sim.day):
+				onde += " · feito"
 		Estilo.rotulo(corpo,fonte,Vector2(0,y),"%s · %s" % [p.nome,onde],Color(0.65,0.85,1))
 		var detalhe := "Sem capturas previstas"
 		if p.comum != "":

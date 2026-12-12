@@ -55,6 +55,14 @@ func corpo_agua(c: Vector2i) -> Dictionary:
 		return {}
 	return mundo.corpos[mundo.agua[c.y][c.x]]
 
+## A bacia da Mata termina no estreitamento da cabeceira a nordeste.
+## Não inferir pelo habitat: a fonte da vila compartilha os peixes da lagoa.
+func congela(c: Vector2i) -> bool:
+	match corpo_agua(c).get("id", ""):
+		"lagoa_fazenda": return true
+		"riacho_mata": return c.y >= 6 or c.x < 119
+	return false
+
 func habitat(c: Vector2i) -> String:
 	return corpo_agua(c).get("habitat","")
 

@@ -186,6 +186,7 @@ jobs:
         run: |
           mkdir -p qa_out
           python tools/check_mundo_mm24.py qa_out/planta_mm24.svg
+          python tools/auditar_estacoes_mm26.py
           "$GODOT" --headless --path godot -s res://scripts/tests/mutirao_tests.gd 2>&1 | tee mutirao.log
           grep -qx MUTIRAO_OK mutirao.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mutirao.log; then exit 1; fi
@@ -427,6 +428,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mesa_praca_tests.gd 2>&1 | tee mesa.log
           grep -qx MESA_PRACA_OK mesa.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mesa.log; then exit 1; fi
+      - name: Gelo, coleta, agenda e degelo
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/estacoes_mundo_tests.gd 2>&1 | tee ciclo.log
+          grep -qx ESTACOES_MUNDO_OK ciclo.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ciclo.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
@@ -444,6 +450,13 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mesa_ui.log; then exit 1; fi
           timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_mata.gd -- --saida="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee regioes.log
           grep -qx MATA_CAPTURA_OK regioes.log
+          timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_estacoes.gd -- --saida="$GITHUB_WORKSPACE/qa_out/mm26" 2>&1 | tee estacoes.log
+          grep -qx ESTACOES_CAPTURA_OK estacoes.log
+          python tools/check_capturas_mm26.py qa_out/mm26
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' estacoes.log; then exit 1; fi
+          for foto in composto pesqueiros folhas_outono pomar_outono campo_outono lagoa_inverno lago_inverno fonte_inverno lago_degelo; do
+            test -s "qa_out/mm26/$foto.png"
+          done
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mutirao_ui.log regioes.log; then exit 1; fi
           for foto in mutirao_quadro mutirao_bento mutirao_lucia mm24_fazenda mm24_pasto mm24_vila mm24_nascente 03_clareira 05_acampamento 06_margem_lago 07_enseada vale_fonte vale_rancho vale_foz vale_pomar vale_curva vale_restaurado cozinha_exterior cozinha_cardapio cozinha_servido pomar_outono pomar_inverno oficina_divisoria cocho_pintos; do
             test -s "qa_out/$foto.png"

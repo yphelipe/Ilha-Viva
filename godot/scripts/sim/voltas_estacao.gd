@@ -1,0 +1,58 @@
+extends RefCounted
+## Marcas de data em progresso.stats, sem histórico ilimitado ou novo inventário.
+const D = preload("res://scripts/sim/defs.gd")
+const VOLTAS := {
+	2: {"pontos":["folhas_pasto","folhas_vila","folhas_pomar"],"local":"mercearia","id":"lucia",
+		"item":"semente_batata_doce","qtd":2,"marca":"volta_folhas",
+		"fala":"Você juntou folhas nos três cantos! Guarde estas duas sementes de batata-doce para a primavera."},
+	3: {"pontos":["frio_lagoa","frio_mata","frio_enseada"],"local":"oficina","id":"bento",
+		"item":"madeira","qtd":4,"marca":"volta_aguas",
+		"fala":"Peixe de três águas em pleno inverno! Leve quatro madeiras da oficina para os reparos da fazenda."}
+}
+
+static func mesma(data: int, dia: int) -> bool:
+	return data > 0 and (data-1)/D.DIAS_ESTACAO == (dia-1)/D.DIAS_ESTACAO
+
+static func progresso(s: Object) -> String:
+	var v: Dictionary = VOLTAS.get(s.estacao(),{})
+	if v.is_empty():
+		return ""
+	if mesma(int(s.prog.stats.get(v.marca,0)),s.day):
+		return "Volta completa · presente recebido"
+	var n := 0
+	for k in v.pontos:
+		if mesma(int(s.prog.stats.get(k,0)),s.day):
+			n += 1
+	return ("Folhas %d/3 · fale com Lúcia na mercearia" if s.estacao()==2 else "Pesque em cada região %d/3 · fale com Bento na oficina") % n
+
+static func conversar(s: Object, id: String, fala: Dictionary) -> void:
+	var v: Dictionary = VOLTAS.get(s.estacao(),{})
+	if v.is_empty() or id != v.id or s.loc != v.local or fala.get("mesa",false):
+		return
+	if not s.lay.sala_aberta(s.loc,s.minute) or not s._perto_do_morador(id):
+		return
+	var stats: Dictionary = s.prog.stats
+	if mesma(int(stats.get(v.marca,0)),s.day):
+		return
+	for k in v.pontos:
+		if not mesma(int(stats.get(k,0)),s.day):
+			return
+	if not s._receber(v.item,v.qtd):
+		fala.texto = "Guardei seu presente. Abra espaço e volte antes da troca da estação."
+		return
+	stats[v.marca] = s.day
+	fala.texto = v.fala
+
+static func validar(stats: Dictionary, dia: int) -> bool:
+	for e in VOLTAS:
+		var v: Dictionary = VOLTAS[e]
+		for k in v.pontos + [v.marca]:
+			if not stats.has(k):
+				continue
+			var d := int(stats[k])
+			if d < 1 or d > dia or ((d-1)/D.DIAS_ESTACAO)%4 != e:
+				return false
+		for k in v.pontos:
+			if int(stats.get(k,0)) < int(stats.get(v.marca,0)) and not mesma(int(stats.get(k,0)),int(stats.get(v.marca,0))):
+				return false
+	return true

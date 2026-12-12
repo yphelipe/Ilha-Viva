@@ -233,6 +233,102 @@
           "cell": null
         }
       ]
+    },
+    {
+      "id": "teo_folhas",
+      "morador": "teo",
+      "prioridade": 56,
+      "estacoes": [
+        2
+      ],
+      "dias_estacao": [
+        3,
+        10,
+        17,
+        24
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            54,
+            17
+          ]
+        },
+        {
+          "de": 660,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 870,
+          "cell": [
+            16,
+            21
+          ]
+        },
+        {
+          "de": 1140,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "id": "teo_correnteza",
+      "morador": "teo",
+      "prioridade": 57,
+      "estacoes": [
+        3
+      ],
+      "dias_estacao": [
+        3,
+        10,
+        17,
+        24
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            65,
+            9
+          ]
+        },
+        {
+          "de": 660,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 870,
+          "cell": [
+            93,
+            27
+          ]
+        },
+        {
+          "de": 1140,
+          "cell": null
+        }
+      ]
     }
   ]
 }
