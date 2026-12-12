@@ -11,6 +11,7 @@ const Progresso = preload("res://scripts/sim/progresso.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
 const Calendario = preload("res://scripts/sim/calendario_vila.gd")
 const Safra = preload("res://scripts/sim/previsao_safra.gd")
+const Pastagem = preload("res://scripts/sim/pastagem.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 signal fechado
@@ -114,6 +115,7 @@ func _ir(id: String) -> void:
 		"visitas": _visitas()
 		"familia": _familia()
 		"aves": _aves()
+		"pastagem": _pastagem()
 		"gado": _gado()
 		"opcoes": _opcoes()
 
@@ -665,6 +667,7 @@ func _safra() -> void:
 
 ## Ficha do bando, sem substituir o manejo coletivo.
 func _aves() -> void:
+	Estilo.botao(corpo,fonte,Vector2(216,0),Vector2(94,18),"Pastagem",_ir.bind("pastagem"),false).name="abrir_pastagem"
 	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver zebus", func() -> void: _ir("gado"), false).name = "abrir_gado"
 	var lista: Array = sim.status_aves()
 	var paginas: int = maxi(1, ceili(float(lista.size()) / 4.0))
@@ -714,6 +717,36 @@ func _aves() -> void:
 			bt.disabled = not pode
 			bt.name = "ajustar_cocho"
 
+## A tela escolhe o regime de manejo, não alimenta animais remotamente.
+func _pastagem() -> void:
+	var r: Dictionary=Pastagem.ficha(sim)
+	var ouro:=Color(1,0.86,0.45)
+	var verde:=Color(0.73,0.94,0.84)
+	Estilo.rotulo(corpo,fonte,Vector2(0,0),"Pastagem da propriedade",ouro)
+	Estilo.botao(corpo,fonte,Vector2(228,0),Vector2(88,18),"Galinhas",_ir.bind("aves"),false)
+	Estilo.botao(corpo,fonte,Vector2(322,0),Vector2(90,18),"Zebus",_ir.bind("gado"),false)
+	if not r.liberada:
+		_cal_linha(31,"Vola ensina a recuperar o capim após a ronda de cinco postos.",ouro)
+		_cal_linha(48,"Conclua o circuito em Planejar > Rotas > Vola e Tovo.")
+		Estilo.botao(corpo,fonte,Vector2(0,79),Vector2(145,22),"Ver rotas",_ir.bind("rotas"),false)
+		return
+	_cal_linha(30,"Terreiro das galinhas: %d/%d touceiras disponíveis." % [r.aves,r.total_aves],verde)
+	_cal_linha(45,"Campina dos zebus: %d/%d touceiras disponíveis." % [r.zebu,r.total_zebu],verde)
+	_cal_linha(60,"Rações ainda necessárias hoje: %d | Mochila: %d | Silo: %d" % [r.pendentes,sim.inv.get("racao",0),sim.silo])
+	_cal_linha(75,"Uma porção por touceira. Galinha adulta: 1. Zebu: 2.")
+	_cal_linha(90,"A foice disputa o mesmo capim. Rebrota em seis dias.")
+	_cal_linha(105,"Animais só comem perto do capim, durante a rotina de pasto.")
+	_cal_linha(120,"Sem pastagem no inverno, chuva, neve, noite ou calor forte do zebu.")
+	_cal_linha(135,"Pintos e bezerra ainda exigem seu manejo próprio.")
+	_cal_linha(150,"Porções comidas no pasto desde a liberação: %d" % r.consumidas)
+	Estilo.botao(corpo,fonte,Vector2(0,172),Vector2(166,23),"Suspender pastagem" if r.ativa else "Permitir pastagem",_alternar_pastagem,false).name="alternar_pastagem"
+	Estilo.rotulo(corpo,fonte,Vector2(181,179),"Ativa" if r.ativa else "Suspensa",verde if r.ativa else ouro)
+
+func _alternar_pastagem() -> void:
+	if Pastagem.alternar(sim):
+		_ir("pastagem")
+		salvar_pedido.emit()
+
 func _ajustar_cocho() -> void:
 	var ok := Divisoria.ajustar(sim)
 	_ir("aves")
@@ -722,6 +755,7 @@ func _ajustar_cocho() -> void:
 ## Manejo leiteiro: consulta e acao fisica explicitamente separadas.
 const Bercario = preload("res://scripts/sim/bercario.gd")
 func _gado() -> void:
+	Estilo.botao(corpo,fonte,Vector2(216,0),Vector2(94,18),"Pastagem",_ir.bind("pastagem"),false).name="gado_pastagem"
 	var r: Dictionary = sim.status_gado()
 	var ouro := Color(1, 0.86, 0.45)
 	var verde := Color(0.65, 0.95, 0.65)

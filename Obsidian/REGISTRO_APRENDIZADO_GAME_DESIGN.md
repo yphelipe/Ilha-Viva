@@ -309,3 +309,7 @@ MM27 · A rua ao sul da oficina ocupava cinco células da campina em b5b91c1. A 
 
 ## MM33-J | [Cultivos e produção](MM33_PREVISAO_SAFRA.md)
 Consulta da lavoura real com funções de manejo e irrigação, testada contra noites da simulação. CI 49025137182 aprovada.
+
+
+## MM33-J3 | [Animais e abrigos](MM33_PASTAGEM.md)
+Leitura XNB direta de seis catálogos e tabelas de leitores completas, sem deserialização integral dos modelos. A aplicação separa circulação, disponibilidade de alimento e proximidade; usa recurso finito compartilhado com foice. Testes e revisão pendentes.

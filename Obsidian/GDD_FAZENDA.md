@@ -570,3 +570,7 @@ Consultar Obsidian/MM33_CIRCUITOS.md. Preservar dez perfis de vegetação, solei
 
 ## MM33-J | Previsão rural
 Planejar > Prever colheitas: dois cenários, horizonte de sete dias, maturidade real, perdas sazonais, estufa, eclosões e produtos. Consulta sem mutação. CI isolada 49025137182 verde; candidata conjunta a validar.
+
+
+## MM33-J3 | Pastagem
+Depois do circuito de Vola, oito touceiras no terreiro e doze na campina. O jogador permite ou suspende pastagem, que consome recursos próximos ao animal durante a rotina de pasto. Sem criação de ração, sem alterar manejo de crias. Rebrota em seis dias. Candidata sujeita a CI e revisão.

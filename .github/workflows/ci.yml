@@ -145,6 +145,13 @@ jobs:
           grep -qx PREVISAO_SAFRA_OK previsao_safra.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' previsao_safra.log; then exit 1; fi
           test -s qa_out/mm33_safra/safra.png
+      - name: "MM33-J3 - pastagem física e manejo"
+        run: |
+          mkdir -p qa_out/mm33_pasto
+          MM33_PASTO_OUT="$GITHUB_WORKSPACE/qa_out/mm33_pasto" timeout 100 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/pastagem_tests.gd 2>&1 | tee pastagem.log
+          grep -qx PASTAGEM_OK pastagem.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' pastagem.log; then exit 1; fi
+          test -s qa_out/mm33_pasto/pastagem.png
       - name: Testes da simulacao (positivos e negativos)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log

@@ -770,3 +770,7 @@ Base 698c5fa (identidade cromática corrigida) + 4bc7111 (receitas flexíveis e 
 
 ## MM33-J | Integração da previsão de safra
 Commit 86d936c aprovado em CI 49025137182 (testes e APK). Incorporado sobre d7ed59b (Codex: CI 49027253653 e boot 49027253662 verdes). Mantidos circuitos, rotas, paisagem, animação por deslocamento, artes candidatas, ledger e todos os testes. Validação conjunta obrigatória.
+
+
+## MM33-J3 | Pastagem
+Candidata de capim finito, 20 touceiras em áreas físicas, opção após Vola, alimentação local no tick e rebrota compartilhada com a foice. [Estudo e limites](MM33_PASTAGEM.md). CI conjunta, boot e revisão pendentes.

@@ -25,6 +25,8 @@ const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
 const Lar = preload("res://scripts/sim/lar.gd")
 const Circuitos = preload("res://scripts/sim/circuitos.gd")
+const Pastagem = preload("res://scripts/sim/pastagem.gd")
+var _pasto_espera: float = 0.0
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
@@ -175,6 +177,8 @@ func _cond_layout(c: String) -> bool:
 
 ## Recurso de coleta (pedra solta, galhada): some ao ser colhido; `rebrota` > 0 dias o devolve (galhada); 0 = removido para sempre (pedra).
 func recurso_disponivel(id: String) -> bool:
+	if id.begins_with(Pastagem.PREFIXO) and not Pastagem.liberada(self):
+		return false
 	if not recursos_colhidos.has(id):
 		return true
 	var reb: int = int(lay.recurso_de(id).get("rebrota", 0))
@@ -538,6 +542,13 @@ func tick_mundo(dt: float) -> void:
 	if rebanho != null:
 		_sincroniza_gado()
 		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0), humanos + _ocupadas_aves(), clima, estacao())
+	if Pastagem.ativa(self):
+		_pasto_espera+=dt
+		if _pasto_espera>=0.5:
+			_pasto_espera=0.0
+			Pastagem.tick(self)
+	else:
+		_pasto_espera=0.0
 
 # ---------------------------------------------------------------- perícias
 func nivel(p: String) -> int:
@@ -2842,6 +2853,8 @@ static func validar(d: Variant) -> String:
 		return "estaca inválida"
 	if not Circuitos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "circuito inválido"
+	if not Pastagem.validar(d.get("progresso",{}).get("stats",{}),d.has("carreira")):
+		return "pastagem inválida"
 	if not Lar.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "convivência doméstica inválida"
 	if not Encontros.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
