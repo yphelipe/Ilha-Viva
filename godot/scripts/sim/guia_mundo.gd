@@ -9,19 +9,28 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}
 const MARCA := "@marcacao"
 var marca := Vector2i(-1,-1)
+var nome_marca := "Marcação"
+var ao_chegar := ""
 var destino := ""
 var caderno := ""
 var distancias := {}
 var dia := 0
 var desvio: Array[Vector2i] = []
 
-func marcar(s: Object, c: Vector2i) -> void:
+func nome() -> String:
+	return String(NOMES.get(destino, nome_marca))
+
+func marcar(s: Object, c: Vector2i, titulo: String = "Marcação", chegada: String = "") -> void:
 	marca = c
+	nome_marca = titulo
+	ao_chegar = chegada
 	definir(s, MARCA)
 
 func definir(s: Object, id: String, horta: bool = false) -> void:
 	if id != MARCA:
 		marca = Vector2i(-1,-1)
+		nome_marca = "Marcação"
+		ao_chegar = ""
 	caderno = "horta" if horta and s.Hortas.LOCAIS.has(id) else ""
 	destino = id
 	dia = s.day
@@ -72,7 +81,9 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 			var ferramenta := "regador" if f.etapa=="Regar" else "mão"
 			return "Horta · "+RUMOS[f.c-c]+" · "+ferramenta
 	if passos == 0:
-		return "Chegou · Mão para cima" if PARADAS.has(destino) else "Chegou · " + String(NOMES.get(destino,"Marcação"))
+		if destino == MARCA and ao_chegar != "":
+			return ao_chegar
+		return "Chegou · Mão para cima" if PARADAS.has(destino) else "Chegou · " + nome()
 	if passos<0:
 		return "Volte à trilha"
 	var corpos: Array = s._corpos_exteriores() if considerar_atores else []
@@ -82,12 +93,12 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 		desvio.clear()
 		for d in RUMOS:
 			if distancias.get(c+d,-1)==passos-1 and _livre(s,c,c+d,corpos):
-				return "%s · %s · %d" % [String(NOMES.get(destino,"Marcação")),RUMOS[d],passos]
+				return "%s · %s · %d" % [nome(),RUMOS[d],passos]
 		_contornar(s,c,passos,corpos)
 	if desvio.size()<2:
 		return "Espere a passagem liberar"
 	var falta := desvio.size()-1+int(distancias[desvio.back()])
-	return "%s · %s · %d" % [String(NOMES.get(destino,"Marcação")),RUMOS[desvio[1]-c],falta]
+	return "%s · %s · %d" % [nome(),RUMOS[desvio[1]-c],falta]
 
 const Pegada = preload("res://scripts/sim/pegada.gd")
 

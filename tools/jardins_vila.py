@@ -1,4 +1,4 @@
-"""Substituições reversíveis de plantas ornamentais da vila, sem mover pegadas."""
+"""Ajustes reversíveis de vegetação e circulação no mapa de origem."""
 
 # id: x, y, espécie original e espécie de exposição. Os IDs persistem.
 JARDINS = {
@@ -40,4 +40,38 @@ def jardins(objetos, desfazer=False):
     saida = objetos.copy()
     for i, destino in indices.values():
         saida[i] = dict(objetos[i], tipo=destino)
-    return saida
+    return _passagens(saida, desfazer)
+
+
+def _passagens(objetos, desfazer):
+    """A foice usa o ID na origem. A pedra solta do Pedral pode ser recolhida."""
+    # Executar após distribuir os recursos evita mudar o sorteio de pedras e tocos.
+    sul = {f"sul_cap{i}" for i in [*range(14), *range(20, 25)]}
+    pendentes = sul | {"capim_p3", "mb_pedra_199"}
+    origem, destino = (25, 21) if desfazer else (21, 25)
+    for i, planta in enumerate(objetos):
+        chave = planta["id"]
+        if chave not in pendentes:
+            continue
+        pendentes.remove(chave)
+        if chave == "mb_pedra_199":
+            # Única entrada do chão entre a acácia e o afloramento.
+            pedra = dict(id=chave, tipo="pedra", x=126, y=15, bloqueia=[[0, 0]], gatilhos=[])
+            coletavel = dict(pedra, cond="recurso:" + chave, recurso=dict(item="pedra", qtd=1, rebrota=0))
+            assert planta == (coletavel if desfazer else pedra)
+            objetos[i] = pedra if desfazer else coletavel
+            continue
+        assert planta["tipo"] == "capim_alto" and not planta["gatilhos"]
+        assert planta["cond"] == "recurso:" + chave and planta["recurso"]["ferramenta"] == "foice"
+        if chave in sul:
+            assert planta["bloqueia"] == ([] if desfazer else [[0, 0]])
+            objetos[i] = dict(planta, bloqueia=[[0, 0]] if desfazer else [])
+        else:
+            # A posição antiga ficava dentro da base sólida do galinheiro.
+            assert (planta["x"], planta["y"]) == (origem, 5) and not planta["bloqueia"]
+            if not desfazer:
+                assert not any((o["x"], o["y"]) == (destino, 5)
+                               or [destino - o["x"], 5 - o["y"]] in o["bloqueia"] for o in objetos)
+            objetos[i] = dict(planta, x=destino)
+    assert not pendentes, ("Objetos ausentes", pendentes)
+    return objetos

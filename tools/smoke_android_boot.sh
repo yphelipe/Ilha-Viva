@@ -46,3 +46,10 @@ grep -E "(mResumedActivity|topResumedActivity).*$PKG" "$OUT/activities.txt"
 if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat.txt"; then exit 1; fi
 python tools/check_boot_imagem.py "$OUT/android-boot.png"
 echo ANDROID_BOOT_OK
+
+# Prova adicional, executada apenas no emulador descartável da CI.
+if test "${GITHUB_ACTIONS:-}" = "true" && test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1; then
+  python tools/percurso_android_mm35.py "$OUT" 2>&1 | tee "$OUT/percurso.log"
+  adb logcat -d -v brief > "$OUT/logcat-percurso.txt"
+  if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat-percurso.txt"; then exit 1; fi
+fi

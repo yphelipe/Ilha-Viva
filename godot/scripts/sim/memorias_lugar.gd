@@ -37,14 +37,19 @@ static func registrar(s: Object, c: Vector2i) -> bool:
 		return false
 	var g: Dictionary = s.lay.gatilho(c)
 	var id: String = String(g.get("obj",""))
-	if g.get("tipo","") != "ler" or not pendente(s.prog.stats,id):
+	if g.get("tipo","") != "ler" or not NOTAS.has(id):
 		return false
 	if s.contexto().get("tipo","") != "ler":
 		return false
-	s.prog.stats[PREFIXO+id] = s.day
-	if Origens.guiada(s) and id == Origens.PISTAS[s.avatar]:
-		s.prog.enfileirar_historia("lembranca_origem")
-	return true
+	var nova := pendente(s.prog.stats,id)
+	if nova:
+		s.prog.stats[PREFIXO+id] = s.day
+	if Origens.guiada(s) and id == Origens.PISTAS[s.avatar] and s.prog.cumprida("chegada"):
+		if s.prog.stats.has(s.Correio.LIDA + Origens.CARTAS[s.avatar] + "fim"):
+			s.prog.enfileirar_historia("epilogo_origem")
+		elif nova:
+			s.prog.enfileirar_historia("lembranca_origem")
+	return nova
 
 static func validar(stats: Dictionary, dia: int) -> bool:
 	var n := 0

@@ -217,6 +217,15 @@ func rodar() -> void:
 	check(m._escolher_titulo(true) and m.sim.gold == 777, "Continuar restaura a partida")
 	m.sim.clima_forcado = "sol"   # o ciclo agricola por toque e isolado do clima (chuva/neve tem testes proprios em sim_tests)
 	check(not m.pausado and m.touch.ativo, "menu libera entrada somente apos carga")
+	m.touch._layout()
+	check(not m.touch.rect_menu.intersects(m.touch.rect_mapa) and not m.hud.painel_relogio.get_rect().intersects(m.touch.rect_mapa), "Mapa fora do relógio e do menu")
+	clicar(m.touch.rect_mapa.get_center())
+	var menus := m.get_children().filter(func(n: Node): return n.has_method("_mochila"))
+	check(m.pausado and not m.touch.ativo and menus.size()==1 and menus[0].aba=="mapa","botão tátil abre o mapa sem andar")
+	if not menus.is_empty():
+		menus[0].fechar_menu()
+	await process_frame
+	check(m.touch.ativo and not m.pausado and m.touch._pressoes.is_empty(),"Fechar mapa devolve os controles")
 	# Joystick e comandos simultâneos, cancelamento e repetição de press.
 	var p0 := Vector2(35, 100)
 	dedo(0, p0, true)
@@ -242,6 +251,11 @@ func rodar() -> void:
 	check(andar_ate(Vector2i(8,12), "fazenda"), "chega ao canteiro")
 	face(Vector2.DOWN)
 	ferramenta(0)
+	m._process(0.0)
+	m.world.camera.force_update_scroll()
+	var alvo_tela: Vector2 = m.world.get_global_transform_with_canvas()*Vector2(m.sim.alvo()*Defs.TILE)
+	var alvo_rect := Rect2(alvo_tela, Vector2.ONE*Defs.TILE)
+	check(m.hud.rotulo_ctx.visible and not alvo_rect.intersects(m.hud.rotulo_ctx.get_rect()),"Lavrar não cobre a mira")
 	var energia_contato: int = m.sim.energy
 	m._agir()
 	m._process(0.3)
@@ -265,6 +279,8 @@ func rodar() -> void:
 	check(m.sim.energy == energia_contato,"evento repetido sem débito")
 	ferramenta(2); acao("plantar")
 	ferramenta(1); acao("regar")
+	check(m.hud.confirmacao.visible and m.hud.confirmacao.text=="Regado","Uma confirmação para três ações seguidas")
+	check(not alvo_rect.intersects(m.hud.confirmacao.get_rect()) and not m.hud.confirmacao.get_rect().intersects(m.hud.rotulo_ctx.get_rect()),"Aviso não encobre o solo nem a instrução")
 	var plot := Vector2i(8,13)
 	for dia in range(4):
 		check(dormir_na_cama(), "entra, dorme dia %d" % (dia + 1))

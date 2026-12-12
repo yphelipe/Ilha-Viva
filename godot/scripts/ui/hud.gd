@@ -13,7 +13,8 @@ var lbl_ouro: Label
 var lbl_obj: Label
 var lbl_guia: Label
 var barra: Control
-var avisos: Array = []
+var confirmacao: Label
+var _fade_campo: Tween
 var fonte: Font
 const NOMES_CLIMA := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}
 signal ferramenta_escolhida(i: int)
@@ -42,7 +43,10 @@ func iniciar(s: Object, f: Font) -> void:
 	fundo.set_corner_radius_all(2)
 	fundo.content_margin_left = 3
 	fundo.content_margin_right = 3
-	for aviso_hud in [rotulo_ctx,lbl_guia,lbl_obj]:
+	confirmacao = _label(raiz, Vector2.ZERO, "")
+	confirmacao.visible = false
+	confirmacao.add_theme_color_override("font_color", Color("fff1ae"))
+	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao]:
 		aviso_hud.add_theme_stylebox_override("normal",fundo)
 	rotulo_ctx.visible = false
 	barra = Control.new()
@@ -145,6 +149,20 @@ func slot_em(p: Vector2) -> int:
 			return i
 	return -1
 
+## Um único retorno das ferramentas. Em sequência, o último toque substitui
+## o anterior, sem empilhar texto sobre a muda nem ocultar avisos de missão.
+func retorno_campo(txt: String) -> void:
+	if _fade_campo != null and _fade_campo.is_valid():
+		_fade_campo.kill()
+	confirmacao.text = txt
+	confirmacao.reset_size()
+	confirmacao.position = Vector2((raiz.size.x - confirmacao.size.x) * 0.5, raiz.size.y - 88).round()
+	confirmacao.modulate.a = 1.0
+	confirmacao.visible = true
+	_fade_campo = create_tween()
+	_fade_campo.tween_property(confirmacao, "modulate:a", 0.0, 0.3).set_delay(0.7)
+	_fade_campo.tween_callback(confirmacao.hide)
+
 func aviso(txt: String, p: Vector2) -> void:
 	var l: Label = _label(raiz, p, txt)
 	var tw: Tween = create_tween()
@@ -189,7 +207,12 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		rotulo_ctx.self_modulate = Color.WHITE if ctx.ok and sim.energy >= custo else Color(1,0.87,0.66)
 		rotulo_ctx.reset_size()
 		var w := rotulo_ctx.size.x
-		rotulo_ctx.position = Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
+		# Ancorar a instrução à barra, não à câmera que pode se deslocar
+		# entre o processamento e o desenho. A mira e os pés ficam livres.
+		if sim.loc == "fazenda" and (ctx.tipo in ["lavrar","plantar","regar","colher","encher"] or sim.lay.terreno(sim.alvo()) == "f"):
+			rotulo_ctx.position = Vector2((raiz.size.x - w) * 0.5, raiz.size.y - 72).round()
+		else:
+			rotulo_ctx.position = Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
 	else:
 		rotulo_ctx.visible = false
 	barra.queue_redraw()

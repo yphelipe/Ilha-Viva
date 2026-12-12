@@ -61,6 +61,7 @@ func _ready() -> void:
 	touch.agir.connect(_agir)
 	touch.trocar.connect(_trocar_ferramenta)
 	touch.menu.connect(_abrir_menu)
+	touch.mapa.connect(_abrir_menu.bind("mapa"))
 	touch.selecionar.connect(_selecionar_ferramenta)
 	touch.seletor_slot = hud.slot_em
 	touch.toque_solo = _mirar_solo
@@ -291,14 +292,13 @@ func _selecionar_ferramenta(i: int) -> void:
 	if not pausado and acao_bloqueio <= 0.0 and i >= 0 and i < Defs.TOOLS.size():
 		if i == sim.tool_idx and Defs.TOOLS[i] == "sementes":
 			var c: String = sim.proxima_semente()            # tocar de novo no slot de sementes alterna a cultura
-			var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
-			hud.aviso("Sementes: %s" % String(Defs.CROPS[c].nome), tela + Vector2(-26, -40))
+			hud.retorno_campo("Sementes de %s" % String(Defs.CROPS[c].nome).to_lower())
 		sim.tool_idx = i
 
 func _pode_mirar_solo() -> bool:
 	return _sessao_pronta and not pausado and not tela_aberta and cena == null and pesca == null \
 		and acao_bloqueio <= 0.0 and _entrada_dir() == Vector2.ZERO and sim.loc == "fazenda" \
-		and sim.tool_name() in ["enxada", "sementes", "regador"]
+		and sim.tool_name() in ["enxada", "sementes", "regador", "mao"]
 
 func _mirar_solo(p: Vector2) -> Callable:
 	if not _pode_mirar_solo():
@@ -306,27 +306,32 @@ func _mirar_solo(p: Vector2) -> Callable:
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
-	if not Defs.DIRS.values().has(c - sim.celula()) or sim.lay.terreno(c) != "f":
+	if not sim.alvo_agricola(c):
 		return Callable()
-	return _usar_solo.bind(c, sim.tool_idx, sim.celula())
+	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day)
 
-func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i) -> void:
-	if not _pode_mirar_solo() or sim.celula() != origem or ferramenta != sim.tool_idx:
+func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int) -> void:
+	if not _pode_mirar_solo() or sim.celula() != origem or ferramenta != sim.tool_idx or dia != sim.day or not sim.alvo_agricola(c):
 		return
 	sim.facing = Defs.DIRS.find_key(c - origem)
 	var ctx: Dictionary = sim.contexto()
-	if ctx.tipo in ["lavrar", "plantar", "regar"]:
+	if ctx.tipo in ["lavrar", "plantar", "regar", "colher", "encher", "gelo"]:
 		_agir()
+		return
+	# O toque na muda não consome adubo, nem aciona pessoas, animais ou serviços.
+	if ctx.tipo != "nada":
+		var msg := "Use A para adubar" if ctx.tipo == "adubar" else "Espaço ocupado"
+		hud.retorno_campo(msg)
 		return
 	var estado: Dictionary = sim.soil.get(c, {})
 	var dica := "Use a enxada primeiro"
 	if estado.get("lavrado", false):
 		dica = "Solo já lavrado" if sim.tool_name() == "enxada" else "Já está plantado"
 		if sim.tool_name() == "regador":
-			dica = "Solo já úmido"
+			dica = ctx.rotulo if ctx.rotulo != "" else "Solo já úmido"
 	elif sim.tool_name() == "enxada":
 		dica = "Espaço ocupado"
-	hud.aviso(dica, world.get_global_transform_with_canvas() * sim.pos + Vector2(-26, -40))
+	hud.retorno_campo(dica)
 
 func _agir() -> void:
 	if pausado or acao_bloqueio > 0.0:
@@ -442,13 +447,20 @@ func _aplicar(ctx: Dictionary) -> void:
 			msg=ctx.nome_zebu+" · escovação concluída"
 		elif String(r.tipo) == "colher":
 			msg = "+1 " + String(Defs.CROPS[String(ctx.cultura_colhida)].nome).to_lower()
-		hud.aviso(msg, tela + Vector2(-14, -40))
+		if r.tipo in ["lavrar", "plantar", "regar", "colher", "encher"]:
+			hud.retorno_campo(msg)
+		else:
+			hud.aviso(msg, tela + Vector2(-14, -40))
 		world.redesenhar()
 		if String(r.tipo) == "dormir":
 			_novo_dia()
 	elif r.motivo != "nada_aqui":
 		audio.tocar("nao", -6.0, false)
-		hud.aviso(String(ctx.rotulo) if String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo)), tela + Vector2(-24, -40))
+		var erro := String(ctx.rotulo) if String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
+		if ctx.tipo in ["lavrar", "plantar", "regar", "colher", "encher", "gelo"]:
+			hud.retorno_campo(erro)
+		else:
+			hud.aviso(erro, tela + Vector2(-24, -40))
 
 ## Tela de nova fazenda: o jogo so comeca (e so salva) depois de confirmar nomes validos.
 func _abrir_criacao() -> void:
@@ -632,7 +644,7 @@ func _abrir_despensa() -> void:
 	arm.abrir(sim, fonte)
 
 func _abrir_menu(pagina: String = "") -> void:
-	if pausado or pesca != null or not _sessao_pronta:
+	if pausado or pesca != null or not _sessao_pronta or (pagina == "mapa" and acao_bloqueio > 0.0):
 		return
 	var m: CanvasLayer = MenuJogo.new()
 	_abrir_tela(m)

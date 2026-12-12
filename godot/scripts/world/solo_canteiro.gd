@@ -9,7 +9,12 @@ const ATLAS := ["terrain/solo_seco/", "terrain/solo_molhado/"]
 const TRANSICAO := 0.13
 var vertices: Dictionary = {}
 var _anterior: Dictionary = {}
-var _entrada: Dictionary = {}
+# O sulco original permanece visível quando a água escurece a terra.
+# O atlas úmido contribui com detalhe, sem substituir a textura por faixas.
+const TERRA_UMIDA := Color(0.68, 0.69, 0.68)
+const DETALHE_UMIDO := Color(1.0, 1.0, 1.0, 0.22)
+var _partida := {}
+var _fase := 1.0
 var _iniciado := false
 
 func _init() -> void:
@@ -40,55 +45,74 @@ static func mascaras(celulas: Dictionary) -> Dictionary:
 			saida[v] = bits
 	return saida
 
+## Os cantos de dois canteiros em diagonal são independentes. No atlas,
+## as variantes 6 e 9 fecham o vértice mesmo sem um vizinho lateral.
+static func chave_canto(mascara: int, i: int) -> int:
+	var bit := 1 << i
+	if (mascara & bit) == 0:
+		return 0
+	return bit if mascara == 6 or mascara == 9 else mascara
+
 func sincronizar(celulas: Dictionary) -> void:
 	if _iniciado and celulas == _anterior:
 		return
-	_entrada.clear()
-	if _iniciado:
-		for c in celulas:
-			if not _anterior.has(c) or (celulas[c] and not _anterior[c]):
-				_entrada[c] = 0.0 if not _anterior.has(c) else 1.0
+	_partida = vertices
+	_fase = 0.0 if _iniciado else 1.0
 	_iniciado = true
-	_anterior = celulas
+	_anterior = celulas.duplicate()
 	vertices = mascaras(celulas)
 	queue_redraw()
 
 func atualizar(dt: float) -> void:
-	if _entrada.is_empty():
+	if _fase >= 1.0:
 		return
-	for c in _entrada.keys():
-		var valor: float = _entrada[c]
-		var novo := valor + dt / TRANSICAO
-		if novo >= floorf(valor) + 1.0:
-			_entrada.erase(c)
-		else:
-			_entrada[c] = novo
+	_fase = minf(1.0, _fase + dt / TRANSICAO)
+	if _fase >= 1.0:
+		_partida = {}
 	queue_redraw()
 
+func _quadrante(camada: int, chave: int, p: Vector2, recorte: Rect2, cor: Color) -> void:
+	if chave == 0 or cor.a <= 0.0:
+		return
+	var tx := Art.tex(ATLAS[camada] + Materiais.CHAVES[chave])
+	if tx != null:
+		draw_texture_rect_region(tx, Rect2(p + recorte.position, recorte.size), recorte, cor)
+
 func _draw() -> void:
+	var t := smoothstep(0.0, 1.0, _fase)
+	var tamanho := Vector2.ONE * (T / 2.0)
 	for camada in 2:
 		for v: Vector2i in vertices:
-			var chave: int = vertices[v][camada]
+			var bits: Vector2i = vertices[v]
+			var chave := bits[camada]
 			if chave == 0:
 				continue
-			var tx := Art.tex(ATLAS[camada] + Materiais.CHAVES[chave])
-			if tx == null:
+			var p := Vector2(v * T) - tamanho
+			var antes: Vector2i = _partida.get(v, Vector2i.ZERO) if _fase < 1.0 else bits
+			if antes == bits and chave == 15 and bits.y in [0, 15]:
+				var tx := Art.tex(ATLAS[camada] + Materiais.CHAVES[chave])
+				if tx != null:
+					var cor := TERRA_UMIDA if bits.y == 15 else Color.WHITE
+					draw_texture(tx, p, DETALHE_UMIDO if camada == 1 else cor)
 				continue
-			var p := Vector2(v * T) - Vector2.ONE * (T / 2.0)
-			if chave == 15 and _entrada.is_empty():
-				draw_texture(tx, p)
-				continue
-			# O recorte 1:1 impede que a franja do tile Wang de 16 px
-			# invada o quadrante de um vizinho ainda intocado.
+			# Recorte nativo de 8 px, limitado à célula que recebeu a ação.
 			for i in 4:
-				if (chave & (1 << i)) == 0:
+				var atual := chave_canto(chave, i)
+				if atual == 0:
 					continue
-				var q := Vector2(CANTOS[3 - i]) * (T / 2.0)
-				var tamanho := Vector2.ONE * (T / 2.0)
-				var cor := Color.WHITE
-				var c: Vector2i = v - CANTOS[i]
-				if _entrada.has(c):
-					var fase: float = _entrada[c]
-					if camada >= floori(fase):
-						cor.a = smoothstep(0.0, 1.0, fase - floorf(fase))
-				draw_texture_rect_region(tx, Rect2(p + q, tamanho), Rect2(q, tamanho), cor)
+				var anterior := chave_canto(antes[camada], i)
+				var recorte := Rect2(Vector2(CANTOS[3 - i]) * tamanho, tamanho)
+				var cor := DETALHE_UMIDO
+				if camada == 0:
+					var inicio := TERRA_UMIDA if antes.y & (1 << i) else Color.WHITE
+					var fim := TERRA_UMIDA if bits.y & (1 << i) else Color.WHITE
+					cor = inicio.lerp(fim, t)
+				# Ao estender a fileira, a junta muda junto com a enxadada.
+				# O quadrante vizinho não troca de textura antes do contato.
+				if atual != anterior:
+					var velha := cor
+					if camada == 1:
+						velha.a *= 1.0 - t
+					_quadrante(camada, anterior, p, recorte, velha)
+					cor.a *= t
+				_quadrante(camada, atual, p, recorte, cor)

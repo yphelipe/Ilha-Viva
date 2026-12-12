@@ -39,7 +39,7 @@ func rodar():
 	menu.find_child("aba_mapa",true,false).pressed.emit()
 	var m:=menu.corpo.get_node("MapaIlha")
 	await create_timer(0.25).timeout
-	conferir(m.alvos.size()==21,"Todos os destinos presentes")
+	conferir(m.alvos.size()==23 and m.alvos.size()==G.NOMES.size(),"21 destinos e as duas paradas de leitura")
 	conferir(m.jogador==s.celula() and m.base!=null,"posição real")
 	var espacos: Array[Rect2]=[]
 	for aba in UI.ABAS:
@@ -48,6 +48,11 @@ func rodar():
 			conferir(not b.get_global_rect().intersects(r),"abas sobrepostas "+aba[0])
 		espacos.append(b.get_global_rect())
 	await foto("ilha")
+	conferir(m.pista.x<0 and menu.find_child("mapa_pista",true,false)==null,"sem pista antes da história")
+	for f in m.fachadas:
+		toque(m, f.rect.get_center()*m.escala-m.origem)
+		conferir(m.alvo==f.c and not m.selecionar.disabled and not s.lay.bloqueada(m.alvo),"Fachada acessível "+str(f))
+	conferir(m.fachadas.size()>=6,"Casa, galinheiro, ruína e três fachadas da vila")
 	var de:Vector2=s.pos
 	for id in m.alvos:
 		toque(m,m.tela(m.alvos[id]))
@@ -62,6 +67,27 @@ func rodar():
 	m.aproximar.pressed.emit()
 	conferir(m.escala==6 and Rect2(Vector2.ZERO,m.size).has_point(m.tela(m.alvos.mercearia)),"zoom no destino")
 	await foto("detalhe")
+	var anterior: Vector2i=m.alvo
+	var inicio: Vector2=m.origem
+	var down:=InputEventScreenTouch.new()
+	down.index=3
+	down.position=Vector2(100,70)
+	down.pressed=true
+	m._gui_input(down)
+	var mover:=InputEventScreenDrag.new()
+	mover.index=3
+	mover.position=Vector2(58,70)
+	m._gui_input(mover)
+	down.position=mover.position
+	down.pressed=false
+	m._gui_input(down)
+	conferir(m.alvo==anterior and m.origem!=inicio,"Arraste não dispara marcação")
+	down.pressed=true
+	m._gui_input(down)
+	m._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	down.pressed=false
+	m._gui_input(down)
+	conferir(m.alvo==anterior and m.dedo == -2,"Perda de foco cancela o gesto")
 	m.centrar()
 	conferir(Rect2(Vector2.ZERO,m.size).has_point(m.tela(s.celula())),"localizar jogador")
 	m.zoom(0.5)
@@ -82,10 +108,50 @@ func rodar():
 	conferir(m.jogador==s.lay.portal_sala("casa").retorno,"posição externa da casa")
 	m.parar()
 	conferir(s.guia.destino=="" and m.caminho.is_empty(),"cancelar")
+	menu.find_child("mapa_lista",true,false).pressed.emit()
+	var botoes: Array[Rect2] = []
+	for id in G.NOMES:
+		var b: Button = menu.find_child("rota_"+id,true,false)
+		var r := b.get_rect()
+		conferir(not b.disabled and Rect2(Vector2.ZERO,menu.corpo.size).encloses(r),"Botão de destino "+id)
+		for outro in botoes:
+			conferir(not r.intersects(outro),"Sem sobreposição na lista "+id)
+		botoes.append(r)
+	await foto("lista")
+	menu.find_child("voltar_rotas",true,false).pressed.emit()
+	conferir(menu.aba=="mapa","Lista volta ao mapa")
 	menu._ir("rotas")
 	menu.find_child("rota_oficina",true,false).pressed.emit()
 	conferir(s.guia.destino=="oficina","lista de rotas preservada")
 	await process_frame
+	const O=preload("res://scripts/sim/origens.gd")
+	const Perfis=preload("res://scripts/sim/perfis_carreira.gd")
+	for avatar in O.PISTAS:
+		var j=F.nova_carreira_configurada(Perfis.criar("historia","classico"))
+		j.avatar=avatar
+		j._ev("entrou_casa")
+		j.prog.concluir_historia("hist_chegada")
+		menu=UI.new()
+		root.add_child(menu)
+		menu.abrir(j,ThemeDB.fallback_font,{})
+		menu._ir("mapa")
+		m=menu.corpo.get_node("MapaIlha")
+		var botao: Button=menu.find_child("mapa_pista",true,false)
+		conferir(botao!=null,"Atalho da pista "+avatar)
+		if botao==null:
+			continue
+		botao.pressed.emit()
+		conferir(not m.caminho.is_empty() and j.guia.destino=="","prévia da pista "+avatar)
+		var pe: Vector2i=m.alvo
+		conferir(j.lay.gatilho(pe+Vector2i.UP).get("obj","")==O.PISTAS[avatar],"Chega ao lado de leitura "+avatar)
+		await create_timer(0.2).timeout
+		await foto("pista_"+avatar)
+		m.selecionar.pressed.emit()
+		j.pos=F._centro(pe)
+		j.facing="cima"
+		j.tool_idx=j.Defs.TOOLS.find("mao")
+		conferir(j.guia.indicar(j,false)=="Chegou · Mão para cima" and j.contexto().tipo=="ler","Leitura disponível com a guia "+avatar)
+		await process_frame
 	print("MAPA_ILHA checks=",testes," falhas=",erros)
 	if erros==0:
 		print("MAPA_ILHA_OK")

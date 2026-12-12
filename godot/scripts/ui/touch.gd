@@ -4,6 +4,7 @@ signal agir
 signal trocar
 signal selecionar(i: int)
 signal menu
+signal mapa
 var seletor_slot: Callable
 var toque_solo: Callable
 var _alvo_solo := Callable()
@@ -23,6 +24,7 @@ const RAIO: float = 26.0
 var rect_a: Rect2
 var rect_b: Rect2
 var rect_menu: Rect2
+var rect_mapa: Rect2
 var _fonte: Font
 
 func iniciar(f: Font) -> void:
@@ -40,6 +42,7 @@ func _layout() -> void:
 	rect_a = Rect2(vp.x - 62, vp.y - 62, 44, 44)
 	rect_b = Rect2(vp.x - 100, vp.y - 36, 30, 30)
 	rect_menu = Rect2(vp.x - 28, 6, 22, 18)
+	rect_mapa = Rect2(vp.x - 30, 27, 26, 19)
 
 func _desenha() -> void:
 	_layout()
@@ -49,6 +52,9 @@ func _desenha() -> void:
 	ctl.draw_circle(c, RAIO, base)
 	ctl.draw_arc(c, RAIO, 0, TAU, 32, aro, 1.0)
 	ctl.draw_circle(c + vetor * (RAIO * 0.6), 8.0, Color(0.98, 0.93, 0.78, 0.7))
+	ctl.draw_rect(rect_mapa, Color(0.16, 0.09, 0.05, 0.88))
+	ctl.draw_rect(rect_mapa, aro, false, 1.0)
+	ctl.draw_string(_fonte, rect_mapa.position + Vector2(0, 12), "Mapa", HORIZONTAL_ALIGNMENT_CENTER, rect_mapa.size.x, 8, aro)
 	ctl.draw_rect(rect_menu, base)
 	ctl.draw_rect(rect_menu, aro, false, 1.0)
 	for i in range(3):                                      # icone de menu: tres barras
@@ -129,6 +135,9 @@ func _input(e: InputEvent) -> void:
 		elif rect_b.has_point(p):
 			_pressoes[idx] = true
 			trocar.emit()
+		elif rect_mapa.has_point(p):
+			_pressoes[idx] = true
+			mapa.emit()
 		elif rect_menu.has_point(p):
 			_pressoes[idx] = true
 			menu.emit()

@@ -50,6 +50,7 @@ const MISSOES := [
 ## Cenas de historia (marco -> paginas). O texto usa {nome} (nome da fazendeira) e {fazenda}.
 const HISTORIAS := {
 	"lembranca_origem": [{"quem":"Diário","texto":"Uma lembrança de família ficou guardada aqui."}],
+	"epilogo_origem": [{"quem":"Diário","texto":"Hoje você voltou ao lugar da sua infância."}],
 	"intro": [
 		{"quem": "Carta do tio Almir", "texto": "Para {nome}: a chave da casa vai junto. Esta terra me deu tudo o que tive, e agora ela é sua."},
 		{"quem": "Carta do tio Almir", "texto": "A terra devolve o que se dá a ela, com paciência. Cuide do solo, dos bichos e da água, e a {fazenda} vai se firmar."},
@@ -230,6 +231,13 @@ func ativas(sim: Object) -> Array:
 			out.append({"id": m.id, "titulo": titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
 			if out.size() >= ATIVAS_MAX:
 				break
+	var trilha := Origens.trilha(sim)
+	if not trilha.is_empty():
+		# O tutorial segue em primeiro lugar no HUD. O Diário reserva uma
+		# linha à história para a pista não desaparecer entre metas rurais.
+		out.insert(mini(1, out.size()), trilha)
+		if out.size() > ATIVAS_MAX:
+			out.pop_back()
 	return out
 
 ## Cumpre as missoes cujas condicoes estao satisfeitas e entrega a recompensa UMA vez. Devolve os ids novos (em cascata: uma pode liberar a proxima).

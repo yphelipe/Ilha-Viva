@@ -938,12 +938,12 @@ func _desenha_mira_solo() -> void:
 
 func _atualizar_mira_solo() -> void:
 	var c: Vector2i = sim.alvo()
-	mira_solo.visible = sim.loc == "fazenda" and foco_camera == null and sim.tool_name() in ["enxada", "regador", "sementes"] and sim.lay.terreno(c) == "f"
+	mira_solo.visible = foco_camera == null and sim.alvo_agricola(c)
 	if not mira_solo.visible:
 		return
 	mira_solo.position = Vector2(c * T)
 	var ctx: Dictionary = sim.contexto()
-	var disponivel: bool = ctx.tipo in ["lavrar", "plantar", "regar"] and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo)
+	var disponivel: bool = ctx.tipo in ["lavrar", "plantar", "regar", "colher", "encher"] and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo)
 	mira_solo.modulate = Color(1.35, 1.4, 1.45, 0.95) if disponivel else Color(1, 1, 1, 0.42)
 
 func atualizar(dt: float) -> void:
@@ -1090,13 +1090,55 @@ func _luz_interior_continua(luz_ext: Color) -> void:
 			sp.material = null
 	clima_view.mascara = get_viewport().get_canvas_transform() * InteriorContinuo.cobertura(lote)
 
-## Cercas: corridas horizontais de celulas viram segmentos de arte (30 px, postes nas pontas) a cada 26 px (postes se sobrepoem).
+## Cerca PixelLab de 30 × 16. Cada poste mede 4 px. Recortar somente
+## as travessas para que o último poste termine no limite sólido do lote.
+const POSTE := 4
+
+func _peca_cerca(grupo: Node2D, tx: Texture2D, p: Vector2i, largura: int) -> void:
+	var sp := Sprite2D.new()
+	sp.texture = tx
+	sp.centered = false
+	sp.region_enabled = true
+	sp.region_rect = Rect2(0, 0, largura, tx.get_height())
+	sp.position = p
+	grupo.add_child(sp)
+
+func _linha_cerca(grupo: Node2D, tx: Texture2D, y: int, largura: int) -> void:
+	var vao := largura - POSTE
+	var n := ceili(float(vao) / (tx.get_width() - POSTE))
+	var x := 0
+	for i in n:
+		var proximo := roundi(float(vao) * (i + 1) / n)
+		_peca_cerca(grupo, tx, Vector2i(x, y), proximo - x)
+		x = proximo
+	_peca_cerca(grupo, tx, Vector2i(vao, y), POSTE)
+
+## As pilhas de lenha e a placa já existem, mas ocupam só a frente da obra.
+## O perímetro acompanha a mesma condição de obra e a mesma pegada retangular.
+func _cercar_obra(o: Dictionary, tx: Texture2D) -> void:
+	var area := Rect2i(int(o.x), int(o.y), 1, 1)
+	for b in o.bloqueia:
+		area = area.merge(Rect2i(int(o.x + b[0]), int(o.y + b[1]), 1, 1))
+	var grupo := Node2D.new()
+	grupo.position = Vector2i(area.position.x, area.end.y) * T
+	var largura := area.size.x * T
+	_linha_cerca(grupo, tx, -area.size.y * T, largura)
+	for linha in range(2, area.size.y):
+		for x in [0, largura - POSTE]:
+			_peca_cerca(grupo, tx, Vector2i(x, -linha * T), POSTE)
+	_linha_cerca(grupo, tx, -T, largura)
+	mundo.add_child(grupo)
+	objetos_nodes[String(o.id)] = grupo
+	_cond_nodes.append([String(o.id), grupo])
+
 func _cercas() -> void:
 	var tx: Texture2D = Art.tex("sprites/cerca_h")
 	if tx == null:
 		return
 	var linhas: Dictionary = {}
 	for o in sim.lay.objects:
+		if o.tipo == "obra_bloqueio":
+			_cercar_obra(o, tx)
 		if String(o.tipo) == "cerca":
 			if not linhas.has(int(o.y)):
 				linhas[int(o.y)] = []
@@ -1111,19 +1153,11 @@ func _cercas() -> void:
 				j += 1
 			var x0: int = int(xs[i]) * T
 			var x1: int = (int(xs[j]) + 1) * T
-			var px: int = x0
-			while px < x1:
-				var no: Node2D = Node2D.new()
-				no.y_sort_enabled = false
-				no.position = Vector2(px, (y + 1) * T)
-				var sp: Sprite2D = Sprite2D.new()
-				sp.texture = tx
-				sp.centered = false
-				sp.position = Vector2(0, -tx.get_height())
-				no.add_child(sp)
-				mundo.add_child(no)
-				objetos_nodes["cerca_%d_%d" % [y, px]] = no
-				px += 26
+			var no := Node2D.new()
+			no.position = Vector2(x0, (y + 1) * T)
+			_linha_cerca(no, tx, -tx.get_height(), x1 - x0)
+			mundo.add_child(no)
+			objetos_nodes["cerca_%d_%d" % [y, x0]] = no
 			i = j + 1
 
 ## Troca entre a fazenda e uma sala interior (casa ou salas extras: cada uma = um quadro com a sala; a colisão vem do layout).

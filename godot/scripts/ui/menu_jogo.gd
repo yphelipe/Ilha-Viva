@@ -49,6 +49,7 @@ var corpo: Control
 var status: Label
 const MapaIlha = preload("res://scripts/ui/mapa_ilha.gd")
 var mapa_base: Texture2D
+var _origem_rotas := "planejar"
 const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["mapa", "Mapa"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["aves", "Animais"], ["opcoes", "Opções"]]
 const LARG: float = 440.0
 const ALT: float = 260.0
@@ -91,6 +92,8 @@ func _limpa() -> void:
 func _ir(id: String) -> void:
 	if id != "ria":
 		confirmar_flor = false
+	if id == "rotas":
+		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
 	_limpa()
 	status.text = ""
@@ -1301,13 +1304,13 @@ func _rotas() -> void:
 	Estilo.rotulo(corpo,fonte,Vector2(0,14),"Escolha um destino. Siga a direção e a distância em casas abaixo do relógio.")
 	var i := 0
 	for id in Guia.NOMES:
-		var pos := Vector2((i%4)*104,33+(i/4)*27) if id != "cozinha" else Vector2(155,175)
-		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,22),Guia.NOMES[id],func() -> void: _guiar(id),false)
+		var pos := Vector2((i%4)*104,32+(i/4)*23)
+		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,21),Guia.NOMES[id],func() -> void: _guiar(id),false)
 		b.name = "rota_" + id
-		b.disabled = not sim.lay.mundo.get("destinos",{}).has(id)
+		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
 		i += 1
 	Estilo.botao(corpo,fonte,Vector2(0,176),Vector2(132,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
-	Estilo.botao(corpo,fonte,Vector2(278,176),Vector2(132,20),"Voltar",func() -> void: _ir("planejar"),false).name = "voltar_rotas"
+	Estilo.botao(corpo,fonte,Vector2(278,176),Vector2(132,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
 
 func _guiar(id: String) -> void:
 	sim.guia.definir(sim,id)

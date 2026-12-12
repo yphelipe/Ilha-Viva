@@ -58,7 +58,9 @@ func rodar() -> void:
 		intro.avancar()
 		paginas += 1
 	await process_frame
-	check(paginas == 4, "introducao tem 4 paginas e fecha na ultima (%d)" % paginas)
+	# Na recuperação há uma página extra que explica o galinheiro vazio.
+	var esperadas := 4 if main.sim.inicio == "classico" else 5
+	check(paginas == esperadas, "introdução fecha na última página (%d de %d)" % [paginas, esperadas])
 	check("intro" in main.sim.prog.historia_vista and main.sim.prog.historia_vista.count("intro") == 1, "ao fechar a carta o marco e gravado uma unica vez")
 	var concluido: RefCounted = main.sim.get_script().new()
 	check(concluido.carregar("user://perf_save.json") == "" and "intro" in concluido.prog.historia_vista, "o save apos fechar guarda a introducao como vista")
@@ -96,7 +98,7 @@ func rodar() -> void:
 		main._abrir_menu()
 		await process_frame
 		var m: Node = main.get_children().filter(func(c: Node) -> bool: return c.has_method("_mochila"))[0]
-		for aba in ["pericias", "amigos", "opcoes", "mochila"]:
+		for aba in ["mapa", "pericias", "amigos", "opcoes", "mochila"]:
 			m._ir(aba)
 			await process_frame
 		m.fechar_menu()

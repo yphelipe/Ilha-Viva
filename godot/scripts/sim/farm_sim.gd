@@ -220,6 +220,10 @@ func _historia_da_missao(id: String) -> void:
 		return
 	if prog.enfileirar_historia(chave):
 		log.append("evento:" + chave)
+		# Quem explorou a vila antes de entrar em casa reconhece a pista
+		# só depois de encontrar o desenho ou o livro na gaveta.
+		if id == "chegada" and Progresso.Origens.descobriu(self):
+			prog.enfileirar_historia("lembranca_origem")
 
 static func _centro(c: Vector2i) -> Vector2:
 	return Vector2(c.x * Defs.TILE + Defs.TILE * 0.5, c.y * Defs.TILE + Defs.TILE - 2)
@@ -390,6 +394,20 @@ func celula() -> Vector2i:
 
 func alvo() -> Vector2i:
 	return celula() + Defs.DIRS[facing]
+
+## Alcance compartilhado pela mira e pelo toque. A ação continua sujeita
+## ao contexto no contato, inclusive gelo, falta de energia e ocupação.
+func alvo_agricola(c: Vector2i) -> bool:
+	if loc != "fazenda" or not Defs.DIRS.values().has(c - celula()):
+		return false
+	var ferramenta := tool_name()
+	if ferramenta == "regador" and (lay.terreno(c) == "w" or lay.gatilho(c).get("servico", "") == "agua"):
+		return true
+	if lay.terreno(c) != "f":
+		return false
+	if ferramenta == "mao":
+		return soil.has(c) and soil[c].cultura != ""
+	return ferramenta in ["enxada", "sementes", "regador"]
 
 var _ultimo_gatilho: Vector2i = Vector2i(-99, -99)    # celula do ultimo aviso de porta (evita repetir o aviso a cada passo)
 
@@ -2911,7 +2929,7 @@ static func validar(d: Variant) -> String:
 	if d.get("progresso", {}).get("stats", {}).has(Progresso.CHEGADA_PENDENTE):
 		if not Perfis.valido(d.get("carreira", null)) or not Perfis.introducao(d.carreira) or "chegada_teo" in d.get("cenas_vistas", []):
 			return "chegada pendente em carreira incompativel"
-	var correio_ok: String = Correio.validar_estado(d.get("progresso", {}).get("stats", {}), int(d.dia), not d.get("carreira", {}).is_empty())
+	var correio_ok: String = Correio.validar_estado(d.get("progresso", {}), int(d.dia), d.get("carreira", {}), d.get("avatar", Avatares.PADRAO))
 	if correio_ok != "":
 		return correio_ok
 	if d.has("progresso"):
@@ -3133,6 +3151,13 @@ func de_dict(d: Variant) -> String:
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
 	_reposicionar_remessa_se_necessario()
+	# MM35: a ponta do rancho recebeu o pandano que antes fechava o acesso.
+	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
+	if loc == "fazenda":
+		for c in _celulas_do_pe():
+			if lay.objeto_em(c) == "vs_copa_52_43":
+				_garantir_pe_livre()
+				break
 	vizinhos.morar(Lar.juntos(self))
 	vizinhos.preparar_residencia(loc, _celulas_do_pe() if loc != "fazenda" else [])
 	return ""

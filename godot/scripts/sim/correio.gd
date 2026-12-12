@@ -3,6 +3,8 @@ const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 ## Correio autoral: acontecimento -> condições -> registro de chegada -> leitura.
 ## Reusa stats persistidas; nenhum script, eval ou ação arbitrária nos dados.
 const Origens = preload("res://scripts/sim/origens.gd")
+const Perfis = preload("res://scripts/sim/perfis_carreira.gd")
+const Memorias = preload("res://scripts/sim/memorias_lugar.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Cond = preload("res://scripts/sim/condicoes_mundo.gd")
 const ARQUIVO := "res://data/correio.json"
@@ -68,7 +70,7 @@ static func amanhecer(s: Object) -> int:
 		if s.prog.stats.has(CHEGOU + id) or not Cond.atende(s,d[id].condicoes):
 			continue
 		if d[id].has("origem"):
-			if not Origens.guiada(s) or d[id].origem != s.avatar:
+			if not Origens.guiada(s) or d[id].origem != s.avatar or not s.prog.cumprida("chegada"):
 				continue
 			# O desfecho só chega numa manhã posterior à leitura da pista.
 			# Ações feitas antes da descoberta continuam valendo.
@@ -124,22 +126,37 @@ static func ler(s: Object, id: String) -> Dictionary:
 
 ## Marcadores permanecem no formato de stats que versões anteriores já conservam.
 ## Validar antes de FarmSim alterar qualquer estado do slot.
-static func validar_estado(stats: Dictionary, dia: int, carreira: bool) -> String:
+static func validar_estado(progresso: Dictionary, dia: int, carreira: Dictionary, avatar: String) -> String:
+	var stats: Dictionary = progresso.get("stats", {})
+	var historia: Array = progresso.get("historia", [])
+	var guiada := Perfis.historia_guiada(carreira) and Origens.PISTAS.has(avatar)
+	var memoria := int(stats.get(Memorias.PREFIXO + Origens.PISTAS[avatar], 0)) if guiada else 0
+	if ("lembranca_origem" in historia or "epilogo_origem" in historia) and memoria < 1:
+		return "origem: lembrança sem a memória da personagem"
+	if "epilogo_origem" in historia and not stats.has(LIDA + Origens.CARTAS[avatar] + "fim"):
+		return "origem: retorno antes da resposta"
 	for k in stats:
 		if not k is String:
 			continue
 		if not k.begins_with(CHEGOU) and not k.begins_with(LIDA):
 			continue
-		if not carreira:
+		if carreira.is_empty():
 			return "correio em partida legada"
 		var leitura: bool = k.begins_with(LIDA)
 		var id: String = k.substr(LIDA.length() if leitura else CHEGOU.length())
 		if not _dados().has(id) or not Cond.inteiro(stats[k],1,dia):
 			return "correio: data ou id inválido"
-		if _dados()[id].has("origem") and id.ends_with("_fim") and not leitura:
-			var lida := LIDA+id.trim_suffix("_fim")+"_pista"
-			if not Cond.inteiro(stats.get(lida),1,int(stats[k])-1):
-				return "correio: desfecho sem leitura anterior"
+		var carta: Dictionary = _dados()[id]
+		if carta.has("origem") and not leitura:
+			if not guiada or carta.origem != avatar or memoria < 1 or memoria > int(stats[k]):
+				return "correio: carta de outra origem ou anterior à descoberta"
+			if id.ends_with("_fim"):
+				var lida := LIDA+id.trim_suffix("_fim")+"_pista"
+				if not Cond.inteiro(stats.get(lida),1,int(stats[k])-1):
+					return "correio: desfecho sem leitura anterior"
+				for regra in carta.condicoes:
+					if regra.tipo == "estatistica" and int(stats.get(regra.id, 0)) < int(regra.min):
+						return "correio: desfecho sem atividade"
 		if leitura and (not stats.has(CHEGOU+id) or not Cond.inteiro(stats[CHEGOU+id],1,int(stats[k]))):
 			return "correio: leitura antes da entrega"
 	return ""

@@ -85,6 +85,11 @@ def aplicar(d):
             continue
         tipo = rng.choice(['samambaia','arbusto','hibisco','pervinca','cafeeiro'])
         obj(f'baixo_{x}_{y}',tipo,x,y)
+    # O pandano na única entrada da ponta fechava duas células junto ao barco.
+    # Mover o tronco após o sorteio preserva IDs e o resto do mapa.
+    pandano = next(o for o in d['objects'] if o['id'] == 'vs_copa_52_43')
+    assert pandano['tipo'] == 'pandano' and (53, 43) not in reservadas and g[43][53] == 'g'
+    pandano['x'] = 53
     d['rows'] = [''.join(r) for r in g]
     d['h'] = len(g)
 

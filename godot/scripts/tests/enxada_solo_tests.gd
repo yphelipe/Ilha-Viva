@@ -1,5 +1,6 @@
 extends SceneTree
-## Headless valida comandos e geometria. Com vídeo, ENXADA_OUT recebe cinco PNGs.
+## Headless valida comandos e geometria. Com vídeo, mede os pixels do solo
+## em uma cena isolada e registra o ciclo de cultivo da fazenda em ENXADA_OUT.
 const Main = preload("res://scripts/main.gd")
 const F = preload("res://scripts/sim/farm_sim.gd")
 const D = preload("res://scripts/sim/defs.gd")
@@ -56,7 +57,77 @@ func posicionar(c: Vector2i) -> void:
 	m._process(0.0)
 	m.world.camera.force_update_scroll()
 
+func verificar_cantos() -> void:
+	# Todas as combinações de seco, úmido e intocado em torno de um vértice.
+	for n in 81:
+		var celulas := {}
+		var codigo := n
+		for i in 4:
+			if codigo % 3:
+				celulas[C - Solo.CANTOS[i]] = codigo % 3 == 2
+			codigo = floori(codigo / 3.0)
+		var bits: Vector2i = Solo.mascaras(celulas).get(C, Vector2i.ZERO)
+		for i in 4:
+			var posicao: Vector2i = C - Solo.CANTOS[i]
+			for camada in 2:
+				var esperado := celulas.has(posicao) and (camada == 0 or bool(celulas[posicao]))
+				var chave := Solo.chave_canto(bits[camada], i)
+				checar(bool(chave & (1 << i)) == esperado, "recorte no proprietário %d/%d" % [n, i])
+				if esperado and (bits[camada] & ((1 << (i ^ 1)) | (1 << (i ^ 2)))) == 0:
+					checar(chave == (1 << i), "diagonal independente %d/%d" % [n, i])
+
+func pixel_solo() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var quadro := SubViewport.new()
+	quadro.size = Vector2i(64, 64)
+	quadro.world_2d = World2D.new()
+	quadro.transparent_bg = true
+	quadro.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(quadro)
+	var solo := Solo.new()
+	quadro.add_child(solo)
+	var a := Vector2i(1, 1)
+	var b := Vector2i(2, 2)
+	var celulas := {a: false}
+	var alvo := Rect2i(16, 16, 16, 16)
+	var diagonal := Rect2i(32, 32, 16, 16)
+	solo.sincronizar(celulas)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var antes := quadro.get_texture().get_image()
+	checar(antes.get_used_rect().has_area() and alvo.encloses(antes.get_used_rect()), "lavrar ocupa apenas o alvo")
+	celulas[b] = false
+	solo.sincronizar(celulas)
+	solo.atualizar(0.16)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var seco := quadro.get_texture().get_image()
+	checar(seco.get_region(alvo).get_data() == antes.get_region(alvo).get_data(), "vizinho diagonal não redesenha o solo anterior")
+	checar(seco.get_region(diagonal).get_used_rect().has_area(), "a segunda enxadada aparece")
+	celulas[a] = true
+	solo.sincronizar(celulas)
+	solo.atualizar(0.16)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var molhado := quadro.get_texture().get_image()
+	checar(molhado.get_region(diagonal).get_data() == seco.get_region(diagonal).get_data(), "rega não se estende à diagonal")
+	var escuros := 0
+	var contorno := true
+	for y in 64:
+		for x in 64:
+			var p := seco.get_pixel(x, y)
+			var q := molhado.get_pixel(x, y)
+			if p.a != q.a or (not alvo.has_point(Vector2i(x, y)) and p != q):
+				contorno = false
+			if q.get_luminance() < p.get_luminance():
+				escuros += 1
+	checar(contorno and escuros > 128, "umidade escurece a terra sem trocar a silhueta ou a vizinhança")
+	quadro.queue_free()
+
 func rodar() -> void:
+	verificar_cantos()
+	await pixel_solo()
 	if not saida.is_empty():
 		checar(DirAccess.make_dir_recursive_absolute(saida) == OK, "diretório das fotos")
 	var inicial := F.new()
@@ -89,6 +160,14 @@ func rodar() -> void:
 	tocar(ponto(C + Vector2i.RIGHT))
 	tocar(ponto(C + Vector2i.DOWN))
 	checar(s.soil.is_empty() and not m.world.acao_ativa(), "cancelar, arrastar, diagonal e distante não lavram")
+	dedo(p, true)
+	m.touch._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	dedo(p, false)
+	checar(s.soil.is_empty() and not m.world.acao_ativa(), "suspensão cancela um toque sobre o canteiro")
+	s.energy = 0
+	tocar(p)
+	checar(s.soil.is_empty() and not m.world.acao_ativa() and s.energy == 0, "enxada sem energia não altera o chão")
+	s.energy = energia
 	s.facing = "esq"
 	tocar(p)
 	checar(s.alvo() == C and m.world.acao_ativa() and s.energy == energia and not s.soil.has(C), "virar sem cobrar antes do contato")
@@ -132,6 +211,43 @@ func rodar() -> void:
 	var copia := F.new()
 	var resultado := copia.de_dict(JSON.parse_string(JSON.stringify(s.para_dict())))
 	checar(resultado == "" and copia.para_dict().solo == s.para_dict().solo and copia.para_dict().manejo_solo == s.para_dict().manejo_solo, "lavrar, semear e regar sobrevivem ao save")
+	# Mão livre distingue consultar uma muda de colher um fruto.
+	posicionar(C + Vector2i.LEFT)
+	s.tool_idx = D.TOOLS.find("mao")
+	s.inv.adubo = 1
+	var quantidade: int = s.inv.get("nabo", 0)
+	tocar(ponto(C))
+	checar(s.alvo() == C and not m.world.acao_ativa() and s.inv.adubo == 1 and not s.soil[C].get("adubado", false), "toque não gasta adubo por engano")
+	s.soil[C].idade = D.CROPS.nabo.dias
+	m.world.redesenhar()
+	m._process(0.0)
+	await foto("maduro")
+	tocar(ponto(C))
+	checar(m.world.acao_ativa() and s.inv.get("nabo", 0) == quantidade, "aguarda o contato da colheita")
+	tocar(ponto(C))
+	passar()
+	checar(s.inv.get("nabo", 0) == quantidade + 1 and s.soil[C].cultura == "" and s.soil[C].molhado, "colhe uma vez e mantém a umidade")
+	await foto("colhido")
+	var margem := Vector2i(27, 14)
+	posicionar(margem)
+	var agua_perto := ponto(margem + Vector2i.RIGHT)
+	checar(not m._mirar_solo(agua_perto).is_valid(), "mão livre não pesca no toque de cultivo")
+	s.tool_idx = D.TOOLS.find("regador")
+	s.water = 0
+	var pedido: Callable = m._mirar_solo(agua_perto)
+	s.day += 1
+	if pedido.is_valid():
+		pedido.call()
+	checar(pedido.is_valid() and s.water == 0, "a virada do dia cancela um toque pendente")
+	tocar(agua_perto)
+	checar(s.alvo() == margem + Vector2i.RIGHT and s.water == s.capacidade_agua(), "reabastece na margem por toque")
+	s.water = 0
+	s.day = D.DIAS_ESTACAO * 3 + 1
+	tocar(agua_perto)
+	checar(s.water == 0 and not m.world.acao_ativa(), "não coleta água através do gelo")
+	posicionar(Vector2i(56, 20))
+	tocar(ponto(Vector2i(56, 19)))
+	checar(s.water == s.capacidade_agua() and s.facing == "cima", "poço disponível por toque no inverno")
 	m.queue_free()
 	await process_frame
 	await create_timer(0.3).timeout

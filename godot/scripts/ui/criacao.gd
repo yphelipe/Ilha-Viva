@@ -110,7 +110,7 @@ func alternar_intro() -> void:
 
 func _mostrar_origem() -> void:
 	if is_instance_valid(_origem):
-		_origem.text = "História · " + Origens.TITULOS[avatar]
+		_origem.text = "História · " + Origens.TITULOS[avatar] + "\n" + Origens.ROTAS[avatar].resumo
 		_origem.visible = Perfis.historia_guiada(perfil) and Avatares.disponivel("masculino")
 
 func _atualizar_perfil() -> void:
