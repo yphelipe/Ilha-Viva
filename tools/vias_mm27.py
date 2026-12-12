@@ -1,7 +1,8 @@
 """Alterações de pavimento reversíveis para validar o legado da MM24."""
+# Preservar toda a campina x 60–78, y 21–23. O abrigo dos zebus depende da máscara de grama.
 vias = {
     12:[17], 15:[20,55], 16:[54], 17:[21,53,54],
-    19:[14,15,21,22,23,31,32,39,40,42], 21:[8,9,10,64,65,66,71,72],
+    19:[14,15,21,22,23,31,32,39,40,42], 21:[8,9,10],
     22:[35,36,44,46,47], 23:[27], 24:[26,27], 25:[27], 26:[27],
 }
 recuos = {
@@ -18,6 +19,7 @@ def pavimentar(rows, desfazer=False):
         for y, xs in trechos.items():
             linha = list(saida[y])
             for x in xs:
+                assert not (60 <= x <= 78 and 21 <= y <= 23), ("campina do rebanho", x, y)
                 assert linha[x] == origem, (x,y,origem)
                 linha[x] = destino
             saida[y] = "".join(linha)
