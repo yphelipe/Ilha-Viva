@@ -290,3 +290,7 @@ A auditoria mostrou 227 células de mar ligadas à lagoa por um corte de coorden
 ## MM24 · Pressão de pesca no estuário
 
 Teste determinístico com estoque cheio, retirada diária de até dois indivíduos inteiros por espécie, três trechos ativos e capacidade básica. Com 4% por trecho, 2.016 retiradas em 336 noites sustentavam toda a demanda. Com 1% por trecho, o resultado sem/com projeto foi 149/164 em 28 dias, 426/526 em 112 e 1.168/1.435 em 336. Adotamos 1% para manter o efeito da pressão. Uma captura adicional pode deixar menos peixes naquela noite. Comparar totais acumulados e limites físicos. Este ensaio isola a população e não mede renda, probabilidade da vara ou esforço humano.
+
+## MM25 · A mesa como ponte para a oficina
+
+O mesmo prato pode virar venda, energia ou uma história. No cenário controlado o custo de oportunidade das três refeições da primavera foi de 187 moedas. O prêmio de ração tem de caber antes do consumo. O jogador ainda precisa encontrar quem recebeu o prato. Guardar a data original evita que a resposta mude ao atravessar a estação. A primeira captura mostrou um buraco no cardápio de Bento por falta de retrato. A versão integrada usa os três sprites de repouso em escala nativa. Na mata, a opacidade contextual recuperou a silhueta sem alterar a colisão. Falta observar se o jogador descobre o circuito sem instruções.

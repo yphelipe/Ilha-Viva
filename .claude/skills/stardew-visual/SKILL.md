@@ -103,3 +103,6 @@ Yan também reforçou pensar como jogador: comparar o início, primeira semana, 
 
 ### MM24 · Leitura de margem
 Comparar a mesma câmera, estação e hora antes e depois do plantio. Aguardar o fim dos avisos e verificar a visibilidade em cena. Conferir habitat, contato com a água, espaçamento, pegadas e passagem do jogador. Ninfeias são de água doce. Não espalhá-las por todo tile de água.
+
+### MM25 · Copas e fichas
+Examinar a silhueta atrás da árvore no mesmo ponto de câmera da base. Restaurar opacidade ao passar à frente e manter sombra e pegada. Para um conjunto de fichas sem retratos completos, usar as poses originais de repouso em escala nativa e verificar a composição no Godot. Ver Obsidian/MM25_PRACA_E_PAISAGEM.md.

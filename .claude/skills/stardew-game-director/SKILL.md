@@ -118,3 +118,6 @@ Yan também reforçou pensar como jogador: comparar o início, primeira semana, 
 
 ### MM24 · Expansões com recurso compartilhado
 Ao ligar um braço de água à costa, conferir a máscara do habitat, o estoque salvo e a previsão após dormir. Comparar pressão idêntica com e sem restauração em 28, 112 e 336 dias. Separar o teste de população da economia jogada. Ver Obsidian/MM24_MUNDO_E_MUTIRAO.md.
+
+### MM25 · Serviços entre regiões
+Ao testar um benefício comunitário, contabilizar o destino do prato, o espaço para o prêmio, o retorno presencial e a passagem de estação. Em escolhas de manejo, provar que a ordem da mochila e do silo concorda e que trocar a prioridade preserva o alimento já consumido. Exercitar a ida e volta pelo JSON real.

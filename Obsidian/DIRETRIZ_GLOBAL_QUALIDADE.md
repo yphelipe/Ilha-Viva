@@ -160,3 +160,6 @@ Comparar as capturas abertura_mm23, manejo_mm23, pesca_mm23, qualidade, oferta_m
 ## MM24 · Circulação e serviços
 
 Exigir correspondência entre água e máscara, conectividade dos 20 destinos nos 444 estados, percurso físico sob chuva e neve, acesso do morador e saída de visitante em save antigo. Conferir transações, atraso, limite diário, reabastecimento, retomada e orientação no HUD. Evidências em [MM24](MM24_MUNDO_E_MUTIRAO.md) e qa-capturas. A planta SVG não substitui capturas no zoom do jogador. Aceite de arte, uso físico no S23 e playtest permanecem independentes.
+
+## MM25 · Testes de integração
+Conferir o percurso da cozinha entre os 21 destinos, o toque com confirmação, o cardápio nas quatro estações, o reencontro após a virada do mês e a prioridade de alimentação após recarregar JSON. Comparar as mesmas cenas [antes e depois](MM25_PRACA_E_PAISAGEM.md). Distinguir renderização por software, tradução de ABI em emulador e aparelho físico.

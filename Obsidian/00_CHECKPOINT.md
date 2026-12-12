@@ -681,3 +681,7 @@ Base 9a68387. [Implementação, evidências e limites](MM24_MUNDO_E_MUTIRAO.md).
 ## MM24 · Vale do Sul, e963420
 
 [Mapa, roteiro, desempenho e limites](MM24_MUNDO_E_MUTIRAO.md). 128 × 56, 10 regiões, 20 destinos, 444 estados. Regerar com make_layout.py. Conferir CI do HEAD e baixar qa-capturas e APK dessa execução. Retomar [vínculo PixelLab](MM24_PIXELLAB_AUTH_CLOUD.md) antes de arte nova. Nenhum gasto, ledger e manifesto preservados, reserva 300. Pendentes famílias novas, interiores, fauna, rebrota, S23 e revisão de Yan. Manter a mesma branch e sincronizar antes de editar.
+
+## MM25 · Continuidade de 5e32b65 sobre a831033
+
+[Praça, luz, memórias, cocho, evidências e limitações](MM25_PRACA_E_PAISAGEM.md). Branch novo-rpg/mm22c-codex. Conferir os dois fluxos no SHA publicado. Não substituir a CI comum pelo boot Android nem confundir emulador com S23. Dados de produção inalterados. Nenhum crédito consumido. Conferir referência de ambiente, saldo e pendências antes da etapa de arte. Manter restrições dos lotes e dos interiores. Sincronizar antes de editar.

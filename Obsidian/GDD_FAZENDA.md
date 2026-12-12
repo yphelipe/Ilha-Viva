@@ -486,3 +486,7 @@ O quadro da praça orienta um mutirão de apoio à coleta. O jogador decide entr
 ## MM24 · A pesca depois das chuvas
 
 Ao sul dos lotes, duas trilhas levam ao pomar e ao Rancho da Foz. O varal inicia a restauração. A chuva economiza água no plantio, o inverno impede o início de novos trechos e o jogador decide quando empregar madeira. A vegetação aparece após dormir e acelera a reposição costeira em até 3% do déficit restante por noite. Teo visita o rancho e a foz nos dias ensolarados 9 e 23, salvo eventos prioritários. A previsão no menu acompanha o projeto. [Roteiro e custos](MM24_MUNDO_E_MUTIRAO.md).
+
+## MM25 · Cozinhar para os vizinhos
+
+A barraca oferece o cardápio sazonal das 8h às 18h em dias sem feira. Partilhar os ingredientes rende XP e uma conversa pessoal. Servir os três na estação dá cinco rações. Após a primeira refeição de Bento, a oficina oferece uma divisória do comedouro nas carreiras com alimentação das crias. O jogador escolhe entre a postura das adultas e o crescimento dos pintos quando falta ração. [Regras, telas e custos](MM25_PRACA_E_PAISAGEM.md).
