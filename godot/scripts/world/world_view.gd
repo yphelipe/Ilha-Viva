@@ -4,6 +4,7 @@ extends Node2D
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Animacoes = preload("res://scripts/world/catalogo_animacoes.gd")
+const Mobiliario = preload("res://scripts/world/mobiliario_vila.gd")
 const Apoio = preload("res://scripts/world/apoio_solo.gd")
 const Avatares = preload("res://scripts/sim/avatares.gd")
 const SalaModular = preload("res://scripts/world/sala_modular.gd")
@@ -81,13 +82,13 @@ const SPRITES := {
 	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
 	"galhada": {"arte": "sprites/galhada_f2", "ancora": "pe"},                  # MM17-H1: galhos caidos (madeira coletavel que rebrota)
 	"ruina": {"arte": "sprites/ruina_f2", "ancora": "canto"},           # MM12-ID: cabana abandonada (palha desabada, trepadeira)
-	"poco": {"arte": "sprites/poco_f1", "ancora": "canto"},
+	"poco": {"arte": "sprites/poco_f1", "ancora": "canto", "montagem": true},
 	"banco": {"arte": "sprites/banco_f1", "ancora": "canto"},
 	"rack_peixe": {"arte": "sprites/rack_peixe_f1", "ancora": "canto"},
 	"barco": {"arte": "sprites/barco_f1", "ancora": "canto"},
 	"lenha": {"arte": "sprites/lenha_f1", "ancora": "canto"},
 	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
-	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3},
+	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3, "montagem": true},
 	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
 	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
@@ -230,7 +231,7 @@ func iniciar(s: Object) -> void:
 		var spec: Dictionary = SPRITES.get(String(o.tipo), {})
 		if spec.is_empty():
 			continue
-		var tx: Texture2D = Art.tex(String(spec.arte))
+		var tx: Texture2D = Mobiliario.textura(o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
 		if tx == null:
 			continue
 		var sp: Sprite2D = Sprite2D.new()

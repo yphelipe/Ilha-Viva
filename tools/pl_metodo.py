@@ -46,6 +46,22 @@ PRETO_PURO = 24              # canal max < 24 = "preto" (protagonista: borda min
 APROVADOS_PALETA = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"]   # fonte da paleta compartilhada da familia de personagens
 PASTAS_PROIBIDAS = ("referencias", "qa_local_stardew", "stardew")                    # nunca enviar pixels de Stardew ao gerador (sem copia)
 
+# Identificar pelo tipo do sprite, nunca por palavras soltas no prompt (ex.: "gato no banco").
+MOBILIARIO_VILA = ("poco", "mesa_feira", "barraca", "banco", "placa", "caixote",
+                   "barril", "varal", "rack_peixe", "cerca_quebrada")
+FRENTE_VILA = ("Straight-on south-facing orthogonal elevation, no horizontal rotation, "
+               "horizontal front edges, vertical supports, shallow visible top above the front face, "
+               "isolated silhouette ending at the contact points, transparent surroundings, ")
+NEGATIVO_VILA = ("corner view, diagonal projection, diamond tile, ground patch, floor, "
+                 "grass, attached platform, plinth, tray, cast shadow, drop shadow")
+
+
+def frente_vila(familia, rid):
+    if familia == "construcao":
+        return True
+    nome = rid.lower().replace("-", "_").removeprefix("vila_")
+    return familia == "objeto" and any(nome == tipo or nome.startswith(tipo + "_") for tipo in MOBILIARIO_VILA)
+
 
 # ---------------------------------------------------------------- ativos de referencia (aprovados x reprovados)
 def _ativos():
@@ -247,6 +263,12 @@ def validar(endpoint, corpo, familia="personagem", origens=None, contexto=None):
         erros.append("isometric=true proibido (familia 3/4 ortogonal)")
     if "isometric" in desc.lower() or "isometrico" in desc.lower():
         erros.append("descricao cita 'isometric' (negar no texto induz o modelo): use 'orthogonal front 3/4 view' e isometric=false")
+    rid = contexto.get("id", "").removeprefix(str(contexto.get("lote", "")) + "_")
+    if endpoint.startswith("/create-image-") and frente_vila(familia, rid):
+        # Rejeitar opções contraditórias inclusive quando a chamada não passa pelo CLI.
+        for campo, valor in (("view", "side"), ("direction", "south"), ("oblique_projection", True), ("no_background", True)):
+            if campo in corpo and corpo[campo] != valor:
+                erros.append(f"projecao da vila exige {campo}={valor}")
     # 3) escala de personagem
     if familia == "personagem":
         if endpoint == "/create-character-v3":

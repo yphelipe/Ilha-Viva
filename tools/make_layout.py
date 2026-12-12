@@ -762,7 +762,9 @@ from pathlib import Path
 arquivo = Path("godot/data/farm_layout.json")
 mapa = json.loads(arquivo.read_text())
 from vias_mm27 import pavimentar
+from jardins_vila import jardins
 mapa["rows"] = pavimentar(mapa["rows"])
+mapa["objects"] = jardins(mapa["objects"])
 oficina = mapa["salas"]["oficina"]
 torno = next(o for o in oficina["objetos"] if o["id"] == "torno")
 oficina.setdefault("gatilhos", []).append({"tipo":"torno", "cells":torno["bloqueia"]})

@@ -90,6 +90,8 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM34-H | Projeção de fachada e mobília sem chamadas externas"
+        run: python tools/test_projecao_vila.py
       - name: "MM34-H | Apoio, composição e comparação na mesma câmera"
         run: |
           mkdir -p qa_out/vila qa_out/mm34

@@ -84,6 +84,40 @@ func cenario() -> void:
 					opacos += 1
 		exigir(opacos == 0, "Barraca cobre %d pixels opacos do banco da loja" % opacos)
 
+## Cada pixel visível precisa existir em uma fonte autorizada do projeto.
+## Verificar também a linha da cumeeira, os pés e o vão entre os esteios.
+func montagens() -> void:
+	var m = World.Mobiliario
+	var cores := {}
+	for origem in [m.LOJA,m.OFICINA,m.POCO,m.MOSTRUARIO]:
+		var base: Image = World.Art.tex(origem).get_image()
+		for y in base.get_height():
+			for x in base.get_width():
+				cores[base.get_pixel(x,y).to_rgba32()] = true
+	for id in ["vmesa","vpoco"]:
+		var tx: Texture2D = pecas[id].texture
+		var tipo := "mesa_feira" if id == "vmesa" else "poco"
+		exigir(tx == m.textura(tipo), "Uso da montagem frontal de " + id)
+		var im := tx.get_image()
+		var topo := 0
+		var novas := 0
+		for y in im.get_height():
+			for x in im.get_width():
+				var cor := im.get_pixel(x,y)
+				if cor.a > 0.1:
+					if y==0:
+						topo+=1
+					if not cores.has(cor.to_rgba32()):
+						novas+=1
+		exigir(novas==0, "Cores alheias às fontes PixelLab em " + id)
+		exigir(topo>=im.get_width()-5, "Cumeeira horizontal de " + id)
+		exigir(im.get_pixel(im.get_width()/2,12 if id=="vmesa" else 18).a < 0.1, "Vão de " + id)
+		exigir(World.Apoio.linha(tx)==im.get_height(), "Contato com o piso de " + id)
+		if id=="vmesa":
+			exigir(im.get_pixel(8,39).a>0.9 and im.get_pixel(34,39).a>0.9 and im.get_pixel(20,39).a==0, "Mesa apoiada em dois pés sem tablado")
+		else:
+			exigir(im.get_pixel(16,37).a>0.9, "Base da alvenaria do poço")
+
 func enquadrar(id: String) -> void:
 	# A imagem vila.png da MM33 usa o destino cozinha, defronte à barraca.
 	var p: Array = s.lay.mundo.destinos[CAMERAS[id]]
@@ -116,6 +150,7 @@ func rodar() -> void:
 	w.atualizar(0.01)
 	piso()
 	cenario()
+	montagens()
 	for id in CAMERAS:
 		await enquadrar(id)
 	print("COMPOSICAO_VILA checks=", n, " falhas=", falhas)

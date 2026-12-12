@@ -243,13 +243,22 @@ def animar(cid, act, dirs, lot="B", suf="", modo=None, template=None, acao_txt=N
 
 
 # ----------------------------------------------------------------------------------------------------------------------------- construcao / objeto
-def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites", view=None, outline=None, shading=None, detail=None, negativo=None):
+def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_ref=None, paleta=None, obliquo=True, style_strength=60, init_strength=300, motor="pixflux", destino="godot/art/sprites", view=None, outline=None, shading=None, detail=None, negativo=None, mobiliario_vila=False):
     """motor 'pixflux' (padrao; custo OBSERVADO 1.0; color_image = paleta forcada, init_image opcional) ou 'bitforge' (1.0 observado em D_galinheiro_f5, 96x104; style_image). Paleta = ativos APROVADOS ou paleta autoral
     liberada (experimental/validada); vazia => nao paga. style/init so de ativo APROVADO. Verificacao de paleta REAL. Resultado e SEMPRE candidato."""
     # Pixen nao tem estes campos no schema: nunca descartar uma restricao explicita silenciosamente.
     if motor == "pixen" and (negativo or shading):
         print("BLOQUEADO (nada foi pago): pixen nao aceita NEGATIVO nem SHADING; use pixflux ou bitforge para controlar estes parametros.")
         return {"ok": False, "bloqueado": "pixen_controle_nao_suportado"}
+    frontal = M.frente_vila(fam, rid) or (fam == "objeto" and mobiliario_vila)
+    if frontal:
+        if view not in (None, "side") or not obliquo or os.environ.get("MANTER_FUNDO") == "1":
+            print("BLOQUEADO (nada foi pago): fachada ou mobiliario da vila exige VIEW=side, OBLIQUE=1 e fundo transparente.")
+            return {"ok": False, "bloqueado": "projecao_vila"}
+        view = "side"
+        # O Pixen não recebe negative_description. Uma opção explícita de outro motor é preservada.
+        if not negativo and motor != "pixen":
+            negativo = M.NEGATIVO_VILA
     ep = "/create-image-" + motor
     contexto = M.contexto_geracao(f"{lot}_{rid}", lot, cat, ep, fam)
     fontes = paleta if paleta else M.paleta_fontes(fam)
@@ -275,7 +284,7 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
         print("BLOQUEADO (nada foi pago): pixen nao aceita style_image nem init_image")
         return {"ok": False, "bloqueado": "pixen_sem_referencia"}
     origens = {}
-    body = {"description": M.ESTILO[fam] + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": "low top-down", "outline": M.OUTLINE,
+    body = {"description": M.ESTILO[fam] + (M.FRENTE_VILA if frontal else "") + desc, "image_size": {"width": w, "height": h}, "no_background": True, "view": view or "low top-down", "outline": M.OUTLINE,
             "shading": M.SHADING, "detail": M.DETAIL, "isometric": False}
     if os.environ.get("MANTER_FUNDO") == "1":
         body["no_background"] = False         # MM15: cenario retangular opaco (casca de interior): o recorte de fundo apagou piso e laterais chapados (F_teo_casca_f1, 1 credito perdido)
@@ -283,9 +292,7 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     if shading: body["shading"] = shading
     if detail: body["detail"] = detail
     if negativo: body["negative_description"] = negativo
-    if view:
-        body["view"] = view                   # 'side' = elevacao frontal (low top-down tende a vista de canto/isometrica em construcoes)
-    if fam == "construcao":
+    if frontal:
         body["direction"] = "south"           # fachada voltada ao jogador (elevacao frontal; a visao de canto/isometrica e eliminatoria)
     if fam in ("retrato", "icone"):
         body.pop("view")                      # busto frontal: a camera 3/4 de cima nao se aplica ao retrato

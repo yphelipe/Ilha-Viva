@@ -34,7 +34,11 @@ static func _assentar_pedra(tile: Image) -> void:
 	for y in tile.get_height():
 		for x in tile.get_width():
 			var cor := tile.get_pixel(x,y)
-			if cor.a > 0.0:
+			# O atlas original transita para grama, mas o largo termina na terra.
+			# Retirar também os verdes intermediários que não existem em llll.
+			if cor.g > maxf(cor.r,cor.b) + 0.035:
+				tile.set_pixel(x,y,Color.TRANSPARENT)
+			elif cor.a > 0.0:
 				# A junta escura recebe mais terra que a face da pedra.
 				cor.a *= lerpf(0.36, 0.64, smoothstep(0.28, 0.50, cor.v))
 				tile.set_pixel(x,y,cor)
