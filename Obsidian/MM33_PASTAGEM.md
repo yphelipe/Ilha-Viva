@@ -27,3 +27,7 @@ Antes: dois capins de recurso na campina dos zebus, nenhum na área física do g
 - Testes de geometria, desbloqueio, clima, ordem de alimentação, transação inteira, produção, save/load, rebrota, tick e UI. Há fixtures de posição: não comprovam que a navegação autônoma encontra todas as touceiras em uma jornada. Movimento dirigido à forragem e animação de bicar/comer ficam pendentes. CI e S23 não testados neste momento. Nenhum crédito PixelLab ou PNG novo.
 
 Próximas lacunas: animais domésticos, outros tipos de pecuária, portas e abrigos físicos, consumo animado e comportamento por espécie. Manter produção original, regras da direção visual e reserva de créditos.
+
+
+## MM33-J3a | Revisão de CI
+Run 49029782194: PASTAGEM checks=51 falhas=0, porém UI geral reprovou por sobreposição entre o texto de cuidado opcional e abrir_pastagem na aba Animais. Botão reposicionado em y159, entre a última linha da ficha e os controles de paginação, sem retirar testes. Nova CI obrigatória.

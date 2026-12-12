@@ -667,7 +667,7 @@ func _safra() -> void:
 
 ## Ficha do bando, sem substituir o manejo coletivo.
 func _aves() -> void:
-	Estilo.botao(corpo,fonte,Vector2(216,0),Vector2(94,18),"Pastagem",_ir.bind("pastagem"),false).name="abrir_pastagem"
+	Estilo.botao(corpo,fonte,Vector2(0,159),Vector2(94,16),"Pastagem",_ir.bind("pastagem"),false).name="abrir_pastagem"
 	Estilo.botao(corpo, fonte, Vector2(314, 0), Vector2(100, 18), "Ver zebus", func() -> void: _ir("gado"), false).name = "abrir_gado"
 	var lista: Array = sim.status_aves()
 	var paginas: int = maxi(1, ceili(float(lista.size()) / 4.0))

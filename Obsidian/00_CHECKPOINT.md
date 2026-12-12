@@ -774,3 +774,7 @@ Commit 86d936c aprovado em CI 49025137182 (testes e APK). Incorporado sobre d7ed
 
 ## MM33-J3 | Pastagem
 Candidata de capim finito, 20 touceiras em áreas físicas, opção após Vola, alimentação local no tick e rebrota compartilhada com a foice. [Estudo e limites](MM33_PASTAGEM.md). CI conjunta, boot e revisão pendentes.
+
+
+## MM33-J3a | Correção de interface
+CI 49029782194: pastagem 51/51; UI geral falhou por sobreposição. Corrigido posicionamento do botão de pastagem na ficha das aves. Revalidar suíte completa.
