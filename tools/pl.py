@@ -1,4 +1,4 @@
-"""Cliente PixelLab do NOVO RPG (base limpa, 08/12/2026). Auth: PIXELLAB_API_TOKEN via ambiente seguro; fallback legado proxy da sessao (Claude).
+"""Cliente PixelLab do NOVO RPG (base limpa, 08/12/2026). Auth: PIXELLAB_HTTP_TOKEN via ambiente seguro.
 Toda chamada paga passa por paid(): saldo real -> trava (reserva 300 + teto do lote) -> reserva no ledger -> chamada -> custo REAL = delta de saldo.
 Ledger unico (so este arquivo escreve): ledger/pixellab_ledger.json. Manifesto de procedencia: godot/art/MANIFEST.json (job, fonte, dimensoes, sha256, custo, status).
 Resposta crua e gravada ANTES de decodificar (licao do projeto anterior: a imagem pode vir no topo da resposta, como dict base64)."""
@@ -13,17 +13,14 @@ BASE = "https://api.pixellab.ai/v2"
 RESERVA = 300.0
 
 
-# Codex Cloud: configurar PIXELLAB_API_TOKEN como segredo HTTP para
+# Codex Cloud: configurar PIXELLAB_HTTP_TOKEN como segredo HTTP para
 # api.pixellab.ai. O proxy da plataforma substitui o marcador no HTTPS.
-# Claude legado: o proxy autenticado aceita Bearer proxy. Nunca ler token do Git.
 def _request(path, data=None, method=None, json_body=False):
     if not path.startswith("/") or path.startswith("//"):
         raise ValueError("Endpoint PixelLab deve ser relativo a /v2")
-    token = os.environ.get("PIXELLAB_API_TOKEN")
-    if token is None:
-        token = "proxy"
-    if not token or any(c.isspace() for c in token):
-        raise ValueError("PIXELLAB_API_TOKEN vazio ou invalido; revisar segredo HTTP")
+    token = os.environ.get("PIXELLAB_HTTP_TOKEN")
+    if not token or not token.isascii() or not token.isprintable() or " " in token:
+        raise ValueError("PIXELLAB_HTTP_TOKEN vazio ou invalido; revisar segredo HTTP")
     headers = {"Content-Type": "application/json"} if json_body else {}
     req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
     # Nao encaminhar Authorization a um host de redirect/CDN.
@@ -50,8 +47,13 @@ def call(method, path, body=None, timeout=180):
 
 def balance():
     st, b = call("GET", "/balance")
-    assert st == 200, (st, b)
-    return float(b.get("subscription", {}).get("generations", 0.0))
+    if st != 200:
+        raise RuntimeError(f"PixelLab HTTP {st}")
+    subscription = b.get("subscription") if isinstance(b, dict) else None
+    value = subscription.get("generations") if isinstance(subscription, dict) else None
+    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+        raise ValueError("Saldo PixelLab inesperado")
+    return float(value)
 
 
 def load_ledger():

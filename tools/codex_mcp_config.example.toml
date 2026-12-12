@@ -4,7 +4,7 @@
 # Nunca grave o valor do token neste arquivo ou no Git.
 [mcp_servers.pixellab]
 url = "https://api.pixellab.ai/mcp"
-bearer_token_env_var = "PIXELLAB_API_TOKEN"
+bearer_token_env_var = "PIXELLAB_HTTP_TOKEN"
 required = false
 startup_timeout_sec = 30
 tool_timeout_sec = 120

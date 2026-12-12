@@ -20,7 +20,7 @@ def check(cond, msg):
     checks += 1
 
 # Todos os casos usam valores sinteticos; nunca examinar/imprimir segredo real.
-with patch.dict(os.environ, {"PIXELLAB_API_TOKEN": "fixture-codex-only"}, clear=True):
+with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN": "fixture-codex-only", "PIXELLAB_API_TOKEN": "fixture-obsoleta"}, clear=True):
     req = pl._request("/balance", method="GET", json_body=True)
     check(req.get_header("Authorization") == "Bearer fixture-codex-only", "segredo Codex")
     check(req.full_url == "https://api.pixellab.ai/v2/balance", "host fixo")
@@ -40,10 +40,25 @@ with patch.dict(os.environ, {"PIXELLAB_API_TOKEN": "fixture-codex-only"}, clear=
             status, body = pl.call("GET", "/balance")
             check(status == code and "fixture-codex-only" not in str(body), "erro de auth sem corpo sensivel")
             check(mock.call_count == 1, "sem retry")
-with patch.dict(os.environ, {}, clear=True):
-    check(pl._request("/balance").get_header("Authorization") == "Bearer proxy", "compatibilidade Claude")
+    for payload in (b'{}', b'{"subscription":null}', b'{"subscription":{"generations":true}}',
+                    b'{"subscription":{"generations":-1}}', b'{"subscription":{"generations":NaN}}'):
+        with patch.object(pl.urllib.request, "urlopen", return_value=Response(payload)):
+            try:
+                pl.balance()
+            except ValueError:
+                check(True, "saldo inesperado rejeitado")
+            else:
+                raise AssertionError("saldo invalido aceito")
+for env in ({}, {"PIXELLAB_API_TOKEN": "fixture-obsoleta"}):
+    with patch.dict(os.environ, env, clear=True), patch.object(pl.urllib.request, "urlopen") as mock:
+        try:
+            pl.balance()
+        except ValueError:
+            check(not mock.called, "sem fallback ou credencial antiga")
+        else:
+            raise AssertionError("ausencia da chave aceita")
 for bad in ("", "invalid token", "x\ny"):
-    with patch.dict(os.environ, {"PIXELLAB_API_TOKEN": bad}, clear=True):
+    with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN": bad}, clear=True):
         with patch.object(pl.urllib.request, "urlopen") as mock:
             try:
                 pl.call("GET", "/balance")
