@@ -5,6 +5,7 @@ import urllib.error
 import urllib.request
 from unittest.mock import patch
 import pl
+import pixellab_saldo
 
 class Response:
     status = 200
@@ -73,4 +74,16 @@ for bad in ("https://example.invalid", "//example.invalid"):
         check(True, "endpoint invalido recusado")
     else:
         raise AssertionError("endpoint invalido aceito")
+with patch.dict(os.environ, {"PIXELLAB_API_TOKEN":"obsoleto"}, clear=True), patch.object(pl, "balance") as get:
+    check(pixellab_saldo.consultar()[0] == 2 and not get.called, "sem a nova chave não conecta")
+with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN":"fixture"}, clear=True):
+    ledger = {"balance_verified":918.6,"reserve":300,"entries":[]}
+    for valor, esperado in [(918.6,0),(800,6),(299,6)]:
+        with patch.object(pl, "balance", return_value=valor) as get, patch.object(pl, "load_ledger", return_value=ledger):
+            check(pixellab_saldo.consultar()[0] == esperado and get.call_count == 1, "somente uma consulta")
+    ledger["entries"].append({"status":"reserved"})
+    with patch.object(pl, "balance", return_value=918.6), patch.object(pl, "load_ledger", return_value=ledger):
+        check(pixellab_saldo.consultar()[0] == 6, "pendência local")
+    with patch.object(pl, "balance", side_effect=RuntimeError("fixture")):
+        check("fixture" not in pixellab_saldo.consultar()[1], "erro inesperado sanitizado")
 print("PIXELLAB_AUTH_OK", checks)
