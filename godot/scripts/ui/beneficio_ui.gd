@@ -60,8 +60,8 @@ func _monta() -> void:
 		for k in r.ing.keys():
 			var precisa := int(r.ing[k]) * lotes
 			var falta := maxi(0, precisa - int(sim.inv.get(k,0)))
-			var texto := "%d %s" % [precisa,String(Defs.ITENS[k].nome).to_lower()]
-			ing.append(texto + (" (faltam %d)" % falta if falta else " disponível"))
+			var texto := "%s ×%d" % [Defs.ITENS[k].nome,precisa]
+			ing.append(texto + (" · faltam %d" % falta if falta > 1 else (" · falta 1" if falta else " disponível")))
 		var ic: Texture2D = ItensUi.icone(String(rid))
 		if ic != null:                                  # icone PixelLab em 1:1, centrado numa celula 32x32 (nunca escalado)
 			var tr: TextureRect = TextureRect.new()
@@ -70,11 +70,18 @@ func _monta() -> void:
 			tr.size = Vector2(32, 32)
 			tr.position = Vector2(12, y)
 			lista.add_child(tr)
-		Estilo.rotulo(lista, fonte, Vector2(50, y + 4), "%s x%d" % [String(r.rotulo), int(r.qtd) * lotes])
-		Estilo.rotulo(lista, fonte, Vector2(50, y + 14), ", ".join(ing) + " | Pronto dia %d" % (sim.day + int(r.dias)), Color(0.8, 0.74, 0.6))
+		var titulo := "%s x%d" % [String(r.rotulo), int(r.qtd) * lotes]
+		var motivo := ObrasProp.ben_motivo(sim,String(rid),lotes)
+		if motivo.is_empty():
+			var saldo: int = sim.valor_item(rid,int(r.qtd)*lotes)
+			for k in r.ing:
+				saldo -= sim.valor_na_mochila(k,int(r.ing[k])*lotes)
+			titulo += " · Dif. hoje: %+d" % saldo
+		Estilo.rotulo(lista, fonte, Vector2(50, y + 4), titulo)
+		Estilo.rotulo(lista, fonte, Vector2(50, y + 14), ", ".join(ing) + (" | Dia %d" % (sim.day + int(r.dias)) if motivo.is_empty() else " | %d dia(s)" % int(r.dias)), Color(0.8, 0.74, 0.6))
 		var b: Button = Estilo.botao(lista, fonte, Vector2(LARG - 78, y + 7), Vector2(66, 18), "Processar", func() -> void: _iniciar(String(rid)), false)
 		b.name = "proc_" + String(rid)
-		b.disabled = ObrasProp.ben_motivo(sim, String(rid), lotes) != ""
+		b.disabled = not motivo.is_empty()
 		botoes[String(rid)] = b
 		y += PASSO
 	var fila: Array = []

@@ -87,6 +87,7 @@ func rodar() -> void:
 			check(linha.size.x < 192, "preço e graus não sobrepõem botões")
 		if linha is Label and linha.text.contains("5 sel. (+10%)"):
 			visivel = linha.size.x <= 192
+	check(caixa.total_lbl.text.contains("+%d de seleção" % (oferta-base)),"diferença do grau em moedas")
 	check(visivel and caixa.total_lbl.text.contains(str(oferta)) and s.para_dict() == antes, "rascunho mostra selecionados e valor sem mutação")
 	if OS.get_environment("MM22C_OUT") != "" and DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw

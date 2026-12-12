@@ -66,7 +66,7 @@ func _refazer() -> void:
 			nome += " · %d sel. (+10%%)" % sim.selecao_prevista(plano, id)
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), nome)
 		var preco: int = sim.preco_venda(id)
-		var feira := "  (feira)" if preco > int(Defs.ITENS[id].venda) else ""
+		var feira := "  (feira)" if preco > sim.preco_base_venda(id) else ""
 		var livre: int = sim.demanda_cheia(id)
 		var detalhe := "%d moedas por unidade%s" % [preco, feira]
 		if livre >= 0:
@@ -86,6 +86,11 @@ func _refazer() -> void:
 		Estilo.rotulo(corpo, fonte, Vector2.ZERO, "Nenhum produto vendável.")
 	var valor: int = sim.cotar_remessa(plano)
 	total_lbl.text = "Previsão da venda: %d moedas" % maxi(0, valor)
+	var base := 0
+	for id in plano:
+		base += sim.valor_item(id,plano[id])
+	if valor > base:
+		total_lbl.text += " (inclui +%d de seleção)" % (valor - base)
 	var paginas: int = maxi(1, ceili(float(ids.size()) / POR_PAG))
 	pag_lbl.text = "%d / %d" % [pagina + 1, paginas]
 	anterior.disabled = pagina == 0

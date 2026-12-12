@@ -112,6 +112,9 @@ func rodar() -> void:
 	dupla.inv.mandioca = 5
 	var sem_insumos: Dictionary = dupla.para_dict()
 	check(not ObrasProp.ben_iniciar(dupla,"farinha",2).ok and dupla.para_dict() == sem_insumos, "não inicia metade da encomenda")
+	var amostra := novo()
+	check(amostra.de_dict(sem_insumos) == "", "reabre para comparar venda")
+	check(amostra._receber("mandioca",1,true) and amostra.valor_na_mochila("mandioca",6) == amostra.valor_item("mandioca",6) + 9,"alternativa inclui seleção")
 	dupla.inv.mandioca = 7
 	var tela = preload("res://scripts/ui/beneficio_ui.gd").new()
 	root.add_child(tela)
@@ -122,6 +125,14 @@ func rodar() -> void:
 	await process_frame
 	check(tela.lotes == 2 and not tela.botoes.farinha.disabled, "duas bancadas por toque")
 	check(tela.seletor.text.contains("2 livres"), "mostra capacidade antes da reserva")
+	var comparou := false
+	for linha in tela.lista.get_children():
+		if linha is Label and linha.text.contains("Dif. hoje: +190"):
+			comparou = true
+	check(comparou, "mostra diferença entre vender seis raízes e quatro farinhas")
+	if OS.get_environment("MM22C_OUT") != "" and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(OS.get_environment("MM22C_OUT") + "/oferta_mm23.png")
 	tela.botoes.farinha.gui_input.emit(toque)
 	await process_frame
 	check(dupla.beneficio.size() == 2 and dupla.inv.mandioca == 1 and tela.botoes.farinha.disabled, "reserva seis raízes e ocupa duas bancadas")

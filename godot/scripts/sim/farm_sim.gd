@@ -1361,6 +1361,11 @@ func _valor_lotes(id: String, qtd: int, especiais: int) -> int:
 	var trecho := total - valor_item(id, qtd - especiais)
 	return total + trecho / 10
 
+## Valor da alternativa de vender os mesmos insumos agora, normais primeiro.
+func valor_na_mochila(id: String, qtd: int) -> int:
+	var normais := int(inv.get(id,0)) - selecionados_em("inv",id)
+	return _valor_lotes(id,qtd,maxi(0,qtd-normais))
+
 func selecao_prevista(plano: Dictionary, id: String) -> int:
 	return EstoqueTx.quantidade(_plano_remessa(plano).get("graus", {}), "remessa", id)
 
