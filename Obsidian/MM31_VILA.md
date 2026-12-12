@@ -68,4 +68,10 @@ Ledger conciliado de 884,6 para 864,6. Reserva 300. Seis imagens síncronas, per
 |---|---|---|---|
 | [Leste](evidencias/mm31/soa_east.png) | [Sul](evidencias/mm31/soa_south.png) | [Oeste](evidencias/mm31/soa_west.png) | [Norte](evidencias/mm31/soa_north.png) |
 
-A suíte gráfica MM31 terminou com 102 verificações sem falhas. A partida automatizada registrou 288 PASS, 74 capturas e zero arte faltante. Interiores exigem tela gráfica e passaram com 63 verificações em OpenGL. Também passaram colisões, animações, ferramentas, economia, animais, carga de salas, correio, tópicos da vila, menus, estações e MM30. Em Mesa llvmpipe, início em 2.115 ms e p95 de 26,68 ms andando e 36,43 ms parado. O ensaio mede o ambiente de nuvem. Aferição no celular ainda necessária.
+A suíte gráfica MM31 terminou com 106 verificações sem falhas. A partida automatizada registrou 288 PASS, 74 capturas e zero arte faltante. Interiores exigem tela gráfica e passaram com 63 verificações em OpenGL. Também passaram colisões, animações, ferramentas, economia, animais, carga de salas, correio, tópicos da vila, menus, estações e MM30. Em Mesa llvmpipe, início em 2.115 ms e p95 de 26,68 ms andando e 36,43 ms parado. O ensaio mede o ambiente de nuvem. Aferição no celular ainda necessária.
+
+### Caminhada e desvio
+
+Na primeira volta do acampamento um zebu bloqueou a célula (66,22). O guia agora verifica o segmento de movimento contra os corpos e sugere um contorno curto. Se o trecho ficar fechado, orienta esperar. A prova de caminho mínimo do mutirão usa apenas o mapa fixo. A MM31 percorre com movimento e atores ativos, desde o ponto inicial até o banco, o caixote e de volta, terminando no caixote. Foram 61, 74, 78 e 74 passos. O desvio na volta acrescentou quatro passos. O teste também confirma interação com a mão em cada parada.
+
+Na simulação de 28 dias com recargas semanais, os perfis aves e misto registraram atividade todos os dias. Coleta teve três dias sem ação e oficina, sete. São estratégias automáticas que ainda não visitam os novos pontos. O efeito sobre o ritmo de jogo humano precisa de playtest.

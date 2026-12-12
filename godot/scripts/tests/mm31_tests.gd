@@ -62,7 +62,37 @@ func abrir() -> CanvasLayer:
 	ui.abrir(s,ThemeDB.fallback_font,mundo.camera)
 	return ui
 
+func percurso() -> void:
+	var partida = F.nova_carreira_configurada(P.criar("vida_livre","classico"))
+	partida.tool_idx = F.Defs.TOOLS.find("mao")
+	for rota in ["banco_teo","sementes_soa","banco_teo","sementes_soa"]:
+		partida.guia.definir(partida,rota)
+		var dist: Dictionary = partida.guia.distancias
+		var minimo: int = dist.get(partida.celula(),-1)
+		var passos := 0
+		for i in minimo+30:
+			var c: Vector2i = partida.celula()
+			if dist.get(c)==0:
+				break
+			var dica: String = partida.guia.indicar(partida)
+			var d: Variant = partida.guia.RUMOS.find_key(dica.get_slice(" · ",1))
+			if d==null:
+				partida.tick_mundo(0.2)
+				continue
+			var delta: Vector2 = F._centro(c+d)-partida.pos
+			for j in 8:
+				partida.tick_mundo(0.03125)
+				partida.mover(delta.normalized(),0.03125,delta.length()*4)
+			passos += 1
+			if partida.loc!="fazenda" or not partida._pe_livre(partida.pos):
+				check(false,"colisão ou entrada involuntária")
+				return
+		partida.mover(Vector2.UP,0.015625,64)
+		check(partida.contexto().tipo=="encontro" and dist.get(partida.celula())==0,"caminhada "+rota)
+		print("ROTA ",rota," mínimo=",minimo," passos=",passos)
+
 func rodar() -> void:
+	percurso()
 	root.content_scale_size = Vector2i(480,270)
 	root.size = Vector2i(960,540)
 	s.clima = "sol"

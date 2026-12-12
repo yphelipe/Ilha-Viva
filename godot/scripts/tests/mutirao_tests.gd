@@ -143,7 +143,8 @@ func rotas() -> void:
 		var n: int = s.guia.distancias.get(c,-1)
 		check(n > 0,"rota disponível "+id)
 		while n > 0:
-			var rumo: String = s.guia.indicar(s).get_slice(" · ",1)
+			# Prova do caminho mínimo sem atores. A circulação real com desvios é testada na MM31.
+			var rumo: String = s.guia.indicar(s,false).get_slice(" · ",1)
 			var passo = Guia.RUMOS.find_key(rumo)
 			if passo == null:
 				check(false,"sem passo "+id)
