@@ -132,6 +132,92 @@
         }
       ],
       "dica": "Caderno na cozinha da praça"
+    },
+    {
+      "id": "caldo_da_mare",
+      "saida": "caldo_peixe",
+      "rotulo": "Caldo da maré (flexível)",
+      "cat": "cozinhar",
+      "ing": {
+        "nabo": 1
+      },
+      "grupos": [
+        {
+          "nome": "Peixes",
+          "qtd": 2,
+          "opcoes": [
+            "bagre",
+            "carpa",
+            "truta"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "culinaria",
+          "min": 3
+        }
+      ],
+      "dica": "Culinária nível 3"
+    },
+    {
+      "id": "ensopado_raizes",
+      "saida": "ensopado",
+      "rotulo": "Ensopado de raízes",
+      "cat": "cozinhar",
+      "ing": {
+        "ovo": 1
+      },
+      "grupos": [
+        {
+          "nome": "Raízes",
+          "qtd": 2,
+          "opcoes": [
+            "nabo",
+            "mandioca",
+            "batata_doce"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "culinaria",
+          "min": 4
+        }
+      ],
+      "dica": "Culinária nível 4"
+    },
+    {
+      "id": "adubo_da_mata",
+      "saida": "adubo",
+      "rotulo": "Adubo de folhas da mata",
+      "cat": "fabricar",
+      "ing": {
+        "ovo": 1
+      },
+      "grupos": [
+        {
+          "nome": "Folhas e flores",
+          "qtd": 2,
+          "opcoes": [
+            "flor",
+            "aloe"
+          ]
+        }
+      ],
+      "qtd": 2,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "coleta",
+          "min": 3
+        }
+      ],
+      "dica": "Coleta nível 3"
     }
   ]
 }

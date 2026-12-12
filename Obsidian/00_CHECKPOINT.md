@@ -740,3 +740,7 @@ Ver [consolidação e estudo](MM31_CONSOLIDACAO.md). Candidata independente sobr
 ## MM32 | Identidade individual do elenco (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.
+
+## MM32-J | Receitas flexíveis candidatas
+
+Base fcd01a2, CI da identidade 49017177020 aprovada. [Receitas flexíveis](MM32_RECEITAS_FLEXIVEIS.md) integra estudo de CookingRecipes e CraftingRecipes, três técnicas, confirmação e teste combinatório. Zero créditos. Manter branch do Codex e conciliar antes de promoção.

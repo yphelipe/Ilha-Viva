@@ -547,3 +547,7 @@ Candidata: no quadro da praça, três projetos de contribuições alternativas e
 ## MM32 | Identidade individual do elenco (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.
+
+## MM32-J | Produção flexível
+
+Três novas técnicas culinárias/de fabricação aceitam grupos de alternativas e mostram débitos reais antes da confirmação. Preservar desbloqueios, fontes de estoque, qualidade, economia e saves. [Estudo e regras](MM32_RECEITAS_FLEXIVEIS.md). Candidata até CI.

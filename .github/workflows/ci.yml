@@ -428,6 +428,9 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/receitas_lotes_tests.gd 2>&1 | tee receitas_lotes.log
           grep -qx RECEITAS_LOTES_OK receitas_lotes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' receitas_lotes.log; then exit 1; fi
+          "$GODOT" --headless --path godot -s res://scripts/tests/receitas_flexiveis_tests.gd 2>&1 | tee receitas_flexiveis.log
+          grep -qx RECEITAS_FLEXIVEIS_OK receitas_flexiveis.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' receitas_flexiveis.log; then exit 1; fi
       - name: MM25 | Cozinha comunitária, divisória, contabilidade e 336 dias
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mesa_praca_tests.gd 2>&1 | tee mesa.log

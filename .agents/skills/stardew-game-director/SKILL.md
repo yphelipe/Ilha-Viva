@@ -39,3 +39,7 @@ Consultar Obsidian/MM31_COOPERATIVA.md. Separar descoberta, entrega consumida e 
 ## MM32 | Identidade individual do elenco (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.
+
+### MM32-J | Ingredientes por alternativas
+
+Ler Obsidian/MM32_RECEITAS_FLEXIVEIS.md. Grupos explícitos e disjuntos, planejamento de lotes e débitos reais, cotação da composição e confirmação de mudanças. Não usar remessa ou despensa sem autorização. Não copiar receitas da referência nem prometer economia balanceada sem testes. Executar receitas_lotes_tests.gd e receitas_flexiveis_tests.gd.
