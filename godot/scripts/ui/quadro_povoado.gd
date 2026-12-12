@@ -121,7 +121,7 @@ func _cooperativa(msg: String = "") -> void:
 		x+=101
 	var p: Dictionary = Cooperativa.PROJETOS[projeto]
 	for i in p.slots.size():
-		var y := 53+i*38
+		var y: int = 53+int(i)*38
 		var feita := Cooperativa.escolha(sim.prog.stats,projeto,i)
 		Estilo.rotulo(painel,f,Vector2(14,y),"Entrega %d · escolha uma opção" % (i+1) if feita<0 else "Entrega %d · concluída" % (i+1),verde if feita>=0 else destaque)
 		if feita>=0:
