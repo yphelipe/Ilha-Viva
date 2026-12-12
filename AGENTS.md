@@ -76,3 +76,7 @@ CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex report
 
 ## MM28 · Continuidade
 Consultar Obsidian/MM28_CADERNO.md e o fim de Obsidian/00_CHECKPOINT.md. O jogo de 0eb336d passou CI e boot em emulador. Os ambientes de tools/turnos_mm28.gd e os ensaios com arte candidata não estão no APK. O saldo registrado é histórico. Consultar o remoto antes de gastar.
+
+## MM29 · Continuidade
+
+Começar por Obsidian/MM29_CAMPO.md e o fim do checkpoint. Usar a9e7d13 ou posterior. Separar a correspondência ativa de Ria do ensaio de presença física. Reconciliar UUIDs individuais. Manter candidatas externas até aprovação de Yan.

@@ -131,3 +131,7 @@ MM27 · A rua ao sul da oficina ocupava cinco células da campina em b5b91c1. A 
 ### MM28 · Técnicas de família
 
 Ao testar um serviço em várias regiões, verificar cada encontro fora de alcance, com estoque insuficiente e após retomar. Distinguir a rota do edifício da posição do morador. Validar a escolha final com inventário cheio e tentativa de segundo resgate. Nos turnos de salas modulares, recalcular os postos após espessar paredes e simular a espera pelo destino ocupado. Ver Obsidian/MM28_CADERNO.md.
+
+### MM29 · Contato e revisão
+
+Consultar Obsidian/MM29_CAMPO.md. Testar mm29_tests, flow_touch_tests, correio_tests e abertura_mm23. Conferir o evento no limiar em segundos e a linha dos pés dos dois rigs nas quatro direções. Validar o texto já renderizado dentro da moldura. Repetir os turnos com postos ocupados e verificar as rotas externas com tools/ria_mm29.py. O resultado técnico não libera promoção. Não reutilizar candidatos como referência sem autorização. Consultar apenas UUIDs reais em /background-jobs/{job_id} e manter o saldo conciliado.

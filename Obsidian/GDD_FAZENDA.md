@@ -503,3 +503,7 @@ Planejar → Voltas mostra tarefas e presentes. Quatro selos entre anos liberam 
 ## MM28 · [Caderno de família](MM28_CADERNO.md)
 
 A cozinha da praça recebe 3 madeiras na carreira. A capa é feita no torno. Em ordem livre, Lúcia pede um nabo, Bento um ovo e Teo um bagre. Cada encontro presencial libera uma técnica permanente no fogão e até 15 de amizade. A praça oferece uma única escolha de 3 adubos ou 12 rações quando o caderno está completo. Amigos mostra os ingredientes, a situação do morador e as rotas para os prédios. Sem prazo ou perda de página ao mudar de estação. Rotinas de equipe das duas plantas e 35 PNGs novos seguem candidatos externos.
+
+## MM29 · A botânica das margens
+
+Ria conversa com a comunidade por cartas opcionais desbloqueadas pela combinação de duas atividades. O rodapé é um conselho vivo e o anexo é único. A pesca ensina por movimento e por pistas no planejamento. A carpa desacelera, o bagre prefere o fundo e a truta pausa antes de disparar. Ferramentas passam a custar energia no contato. Amigos informa o que já aconteceu hoje. Ver [regras, evidências e pendências](MM29_CAMPO.md). Ria em pessoa, novos terrenos, ícone, retratos, árvores e dois interiores continuam em avaliação separada.

@@ -700,3 +700,7 @@ MM27 · O boot API 35 de d2ce97d passou e o QA da jogada completa detectou confl
 ## MM28 · 12/12/2026 · [Caderno e comparações](MM28_CADERNO.md)
 
 Branch novo-rpg/mm22c-codex. MM27 3f8affc → d5b033c (produção REST) → 0eb336d (jogo). CI 48994393875 e boot API 35 48994393881 passaram em 0eb336d. APK validado 16625266896. Este registro posterior acrescenta estudos, pilotos externos, capturas e documentação. Saldo verificado 912,6 após 6 créditos, nenhuma pendência local, reserva 300. Não reexecutar os seis IDs MM28. Conferir saldo live e último SHA antes de prosseguir. Arte e salas aguardam revisão, S23 físico pendente.
+
+## MM29 · 12/12/2026 · [Cartas de campo](MM29_CAMPO.md)
+
+Branch novo-rpg/mm22c-codex. Origem 3719cd8, jogo 2699030 e 8a87ac9, produção 9f8cfb8, correções 1a873c7 e a9e7d13. Usar o conjunto a partir de a9e7d13. Conferir CI e Android boot do mesmo SHA na entrega. Saldo histórico 889,6 após 23 créditos, reserva 300. Nenhuma pendência. Antes de retomar, reconciliar por UUID e obter avaliação de Yan para cada família. Não promover plantas, retratos ou o quarto morador automaticamente. Preservar trava de interiores e de rebrota.

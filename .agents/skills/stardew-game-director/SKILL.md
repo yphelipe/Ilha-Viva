@@ -14,3 +14,7 @@ MM27 · Ver Obsidian/MM27_VOLTAS.md. Regerar o mapa com make_layout.py e validar
 MM27 · A rua ao sul da oficina ocupava cinco células da campina em b5b91c1. A troca de grama por estrada preservou a passagem humana e impediu o zebu de chegar ao abrigo. Restauradas as cinco células, gado_tests passou 51 verificações, com ida de 78 segundos no relógio da simulação. Ao alterar vias, testar também rebanho e abrigo.
 
 MM28 · Consultar Obsidian/MM28_CADERNO.md. Rodar caderno_tests, receitas_lotes, mesa_praca e estacoes_mundo. Exigir presença, confirmação, estoque atômico e recarga entre serviços. Verificar o SHA do APK com boot. Nunca ativar capturas externas como se fossem assets aprovados.
+
+### MM29 · Contato e revisão
+
+Consultar Obsidian/MM29_CAMPO.md. Testar mm29_tests, flow_touch_tests, correio_tests e abertura_mm23. Conferir o evento no limiar em segundos e a linha dos pés dos dois rigs nas quatro direções. Validar o texto já renderizado dentro da moldura. Repetir os turnos com postos ocupados e verificar as rotas externas com tools/ria_mm29.py. O resultado técnico não libera promoção. Não reutilizar candidatos como referência sem autorização. Consultar apenas UUIDs reais em /background-jobs/{job_id} e manter o saldo conciliado.

@@ -114,3 +114,7 @@ MM27 · Ver Obsidian/MM27_VOLTAS.md. Regerar o mapa com make_layout.py e validar
 ### MM28 · Inspeção de materiais
 
 Confirmar visualmente llll e uuuu por conjunto antes de compor. A métrica de verde não identifica gelo e água. Preservar a margem, o piso de serviço e a praça nas transições. Comparar também com o jogador atrás da copa e o atendente atrás do móvel. Não aprovar o pós-colheita por silhueta apenas. A amostra de IoU 0,70 trouxe um fruto inteiro. Conferir originais, custos por ID único e ensaios em Obsidian/MM28_CADERNO.md.
+
+### MM29 · Contato e revisão
+
+Consultar Obsidian/MM29_CAMPO.md. Testar mm29_tests, flow_touch_tests, correio_tests e abertura_mm23. Conferir o evento no limiar em segundos e a linha dos pés dos dois rigs nas quatro direções. Validar o texto já renderizado dentro da moldura. Repetir os turnos com postos ocupados e verificar as rotas externas com tools/ria_mm29.py. O resultado técnico não libera promoção. Não reutilizar candidatos como referência sem autorização. Consultar apenas UUIDs reais em /background-jobs/{job_id} e manter o saldo conciliado.
