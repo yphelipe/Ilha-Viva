@@ -1,5 +1,8 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM32 | Lar e trilhas
+Base integrada 82322f6 + identidade fcd01a2, PixelLab 7f4424d e jogo 268b1d3. [Roteiro, comparações e limites](MM32_LAR_E_TRILHAS.md). Saldo 856,6, reserva 300, zero pendências de processamento. Yan avalia Lúcia e Mialy. Ver CI e boot deste checkpoint. As notas MM31 abaixo são históricas.
+
 ## MM31 | Vila e criação, 12/12/2026
 Branch `novo-rpg/mm22c-codex`. Base `07cdf04`, jogo `49609fe`, PixelLab `1e4744e`. [Evidências e limites](MM31_VILA.md). Começar por Diário → Hoje → Vila e Animais → Zebus. Saldo 864,6 conciliado. Reserva 300. Não reenviar os onze pedidos. Aguardar avaliação de Yan antes de qualquer promoção. Manter calendário e caderno de Jarbas separados. Para APK e boot conferir as execuções associadas ao commit desta atualização.
 

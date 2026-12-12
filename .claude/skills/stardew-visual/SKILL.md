@@ -135,3 +135,6 @@ Consultar Obsidian/MM31_VILA.md. Preservar Topicos da vila, Guia de campo, o lad
 ## MM32 | Identidade individual do elenco (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.
+
+## MM32 | Convivência e continuidade visual
+Consultar Obsidian/MM32_LAR_E_TRILHAS.md. Testar votos, convite de moradia e adoção como escolhas independentes. Conferir um único Teo em cada horário, inclusive após salvar e separar. Preservar a filha após separação. Validar estaca, trilhas e moagem com scripts/tests/mm32_tests.gd no projeto Godot. Rodar tools/check_identidade_elenco.py e o ensaio externo tools/elenco_mm32.gd sem etiquetas em quatro direções, parado e em movimento. Conferir rosto e acessórios antes de animar variantes. Lúcia sorrindo e Mialy continuam candidatas. Manter imagens rejeitadas fora do jogo.
