@@ -424,6 +424,12 @@ func rodar(m: Node) -> void:
 	var faltando: Array = Art.faltando
 	print("ARTE_FALTANDO ", faltando.size(), " ", faltando.slice(0, 40))
 	ok(faltando.is_empty(), "nenhuma arte faltando")
+	# A cena ainda toca os sons da última ação. Interromper os loops antes
+	# do quit e dar à thread de mixagem a mesma janela do teste de desempenho.
+	main.set_process(false)
+	for player in main.audio.find_children("*","AudioStreamPlayer",true,false):
+		player.stop()
+	await get_tree().create_timer(0.3).timeout
 	print("QA_FIM falhas=", falhas)
 	get_tree().quit(1 if falhas > 0 else 0)
 
