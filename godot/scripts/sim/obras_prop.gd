@@ -259,7 +259,7 @@ static func ben_planejar(fila: Array, rid: String, falta: int, dia: int, prazo: 
 		var pronto: int = int(e.pronto)
 		disponivel.append(maxi(dia, pronto))
 		if String(e.r) == rid and pronto <= limite:
-			falta -= qtd
+			falta -= ben_saida(e)
 	if falta <= 0:
 		return {"viavel": true, "lotes": 0, "ingredientes": {}, "prazo_ingredientes": prazo}
 	while disponivel.size() < capacidade_beneficio():
@@ -292,7 +292,13 @@ static func receitas() -> Dictionary:
 static func capacidade_beneficio() -> int:
 	return int(dados().get("beneficio", {}).get("capacidade", 1))
 
-static func ben_motivo(s: Object, rid: String) -> String:
+## Lotes anteriores à v20 têm o rendimento original do catálogo.
+static func ben_saida(lote: Dictionary) -> int:
+	return int(lote.get("qtd", receitas()[String(lote.r)].qtd))
+
+static func ben_motivo(s: Object, rid: String, lotes: Variant = 1) -> String:
+	if not ben_inteiro(lotes, 1, capacidade_beneficio()):
+		return "quantidade_invalida"
 	var r: Dictionary = receitas().get(rid, {})
 	if r.is_empty():
 		return "receita_desconhecida"
@@ -301,30 +307,36 @@ static func ben_motivo(s: Object, rid: String) -> String:
 	var g: Dictionary = s.lay.gatilho(s.alvo())
 	if s.loc != "fazenda" or String(g.get("tipo", "")) != "beneficio":
 		return "longe_da_maquina"
-	if s.beneficio.size() >= capacidade_beneficio():
+	if s.beneficio.size() + int(lotes) > capacidade_beneficio():
 		return "maquina_cheia"
 	for k in r.ing.keys():
-		if int(s.inv.get(k, 0)) < int(r.ing[k]):
+		if int(s.inv.get(k, 0)) < int(r.ing[k]) * int(lotes):
 			return "faltam_ingredientes"
 	return ""
 
-static func ben_iniciar(s: Object, rid: String) -> Dictionary:
-	var m: String = ben_motivo(s, rid)
+static func ben_iniciar(s: Object, rid: String, lotes: Variant = 1) -> Dictionary:
+	var m: String = ben_motivo(s, rid, lotes)
 	if m != "":
 		return {"ok": false, "motivo": m}
 	var r: Dictionary = receitas()[rid]
-	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [r.ing], [{}])
+	var reserva := {}
+	for item in r.ing:
+		reserva[item] = int(r.ing[item]) * int(lotes)
+	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [reserva], [{}])
 	if not tx.ok:
 		return tx
-	s.beneficio.append({"r": rid, "pronto": s.day + int(r.dias)})
-	s._ev("beneficio_iniciado")
-	return {"ok": true, "motivo": ""}
+	var pronto: int = s.day + int(r.dias)
+	for i in int(lotes):
+		s.beneficio.append({"r": rid, "pronto": pronto, "qtd": int(r.qtd)})
+	for i in int(lotes):
+		s._ev("beneficio_iniciado")
+	return {"ok": true, "motivo": "", "qtd": int(r.qtd) * int(lotes), "pronto": pronto}
 
 static func ben_prontos(s: Object) -> int:
 	var n: int = 0
 	for e in s.beneficio:
 		if int(e.pronto) <= s.day:
-			n += int(receitas()[String(e.r)].qtd)
+			n += ben_saida(e)
 	return n
 
 static func ben_recolher(s: Object) -> Dictionary:
@@ -337,8 +349,7 @@ static func ben_recolher(s: Object) -> Dictionary:
 	var total: Dictionary = {}
 	for e in s.beneficio:
 		if int(e.pronto) <= s.day:
-			var r: Dictionary = receitas()[String(e.r)]
-			total[String(e.r)] = int(total.get(String(e.r), 0)) + int(r.qtd)
+			total[String(e.r)] = int(total.get(String(e.r), 0)) + ben_saida(e)
 		else:
 			resto.append(e)
 	if total.is_empty():
@@ -361,6 +372,8 @@ static func ben_validar(b: Variant) -> String:
 	for e in b:
 		if not e is Dictionary or not e.get("r") is String or not receitas().has(e.r):
 			return "beneficio: entrada invalida"
+		if e.has("qtd") and (not ben_inteiro(e.qtd, 1, 100) or int(e.qtd) != int(receitas()[e.r].qtd)):
+			return "beneficio: rendimento invalido"
 		if not ben_inteiro(e.get("pronto"), 1, 100000):
 			return "beneficio: prazo invalido"
 	return ""

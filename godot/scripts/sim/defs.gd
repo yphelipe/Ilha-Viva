@@ -17,6 +17,7 @@ const SAVE_VERSION_MANEJO: int = 16           # bem-estar e produção fixada do
 const SAVE_VERSION_PROFISSOES: int = 17      # especializações escolhidas pelo jogador
 const SAVE_VERSION_PREMIOS: int = 18
 const SAVE_VERSION_QUALIDADE: int = 19
+const SAVE_VERSION_BANCADAS: int = 20
 const DAY_START_MIN: int = 6 * 60
 const DAY_END_MIN: int = 26 * 60            # 02:00: desmaia
 const MIN_PER_SECOND: float = 0.5 * 10.0    # 1 s real = 5 min de jogo (dia ~ 2,7 min reais de 06h às 02h = 1200 min / 5 = 240 s)

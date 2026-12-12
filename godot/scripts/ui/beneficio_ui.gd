@@ -10,6 +10,8 @@ var fonte: Font
 var status: Label
 var painel: NinePatchRect
 var lista: Control
+var lotes := 1
+var seletor: Button
 var botoes: Dictionary = {}
 const LARG: float = 360.0
 const PASSO: float = 34.0       # linha com icone 32 em 1:1
@@ -25,12 +27,20 @@ func abrir(s: Object, f: Font) -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, alt)) * 0.5).round(), Vector2(LARG, alt))
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Casa de Beneficiamento")
+	seletor = Estilo.botao(painel, fonte, Vector2(LARG - 118, 6), Vector2(106, 18), "Lotes: 1", _alternar, false)
+	seletor.name = "bancadas_lotes"
 	lista = Control.new()
 	lista.position = Vector2(0, 30)
 	painel.add_child(lista)
 	status = Estilo.rotulo(painel, fonte, Vector2(14, alt - 22), "")
 	status.size = Vector2(LARG - 90, 16)
 	Estilo.botao(painel, fonte, Vector2(LARG - 62, alt - 24), Vector2(50, 18), "Fechar", fechar_menu, false).name = "fechar"
+	_monta()
+
+func _alternar() -> void:
+	lotes = 1 + lotes % ObrasProp.capacidade_beneficio()
+	seletor.text = "Lotes: %d" % lotes
+	status.text = ""
 	_monta()
 
 func _monta() -> void:
@@ -44,7 +54,7 @@ func _monta() -> void:
 		var r: Dictionary = rec[rid]
 		var ing: Array = []
 		for k in r.ing.keys():
-			ing.append("%d/%d %s" % [int(sim.inv.get(k, 0)), int(r.ing[k]), String(Defs.ITENS[k].nome).to_lower()])
+			ing.append("%d/%d %s" % [int(sim.inv.get(k, 0)), int(r.ing[k]) * lotes, String(Defs.ITENS[k].nome).to_lower()])
 		var ic: Texture2D = ItensUi.icone(String(rid))
 		if ic != null:                                  # icone PixelLab em 1:1, centrado numa celula 32x32 (nunca escalado)
 			var tr: TextureRect = TextureRect.new()
@@ -53,24 +63,24 @@ func _monta() -> void:
 			tr.size = Vector2(32, 32)
 			tr.position = Vector2(12, y)
 			lista.add_child(tr)
-		Estilo.rotulo(lista, fonte, Vector2(50, y + 4), "%s x%d" % [String(r.rotulo), int(r.qtd)])
+		Estilo.rotulo(lista, fonte, Vector2(50, y + 4), "%s x%d" % [String(r.rotulo), int(r.qtd) * lotes])
 		Estilo.rotulo(lista, fonte, Vector2(50, y + 14), ", ".join(ing) + " | %d dia(s)" % int(r.dias), Color(0.8, 0.74, 0.6))
 		var b: Button = Estilo.botao(lista, fonte, Vector2(LARG - 78, y + 7), Vector2(66, 18), "Processar", func() -> void: _iniciar(String(rid)), false)
 		b.name = "proc_" + String(rid)
-		b.disabled = ObrasProp.ben_motivo(sim, String(rid)) != ""
+		b.disabled = ObrasProp.ben_motivo(sim, String(rid), lotes) != ""
 		botoes[String(rid)] = b
 		y += PASSO
 	var fila: Array = []
 	for e in sim.beneficio:
-		fila.append("%s (%s)" % [String(ObrasProp.receitas()[String(e.r)].rotulo), "pronto" if int(e.pronto) <= sim.day else "dia %d" % int(e.pronto)])
+		fila.append("%d %s (%s)" % [ObrasProp.ben_saida(e), String(Defs.ITENS[e.r].nome), "pronto" if int(e.pronto) <= sim.day else "dia %d" % int(e.pronto)])
 	Estilo.rotulo(lista, fonte, Vector2(14, y + 6), "Bancadas %d/%d: %s" % [sim.beneficio.size(), ObrasProp.capacidade_beneficio(), ", ".join(fila) if not fila.is_empty() else "livres"], Color(0.98, 0.93, 0.78))
 	if ObrasProp.ben_prontos(sim) > 0:
 		var rb: Button = Estilo.botao(lista, fonte, Vector2(14, y + 20), Vector2(96, 16), "Recolher", _recolher, false)
 		rb.name = "recolher"
 
 func _iniciar(rid: String) -> void:
-	var r: Dictionary = ObrasProp.ben_iniciar(sim, rid)
-	status.text = "Na bancada." if r.ok else String(MOTIVOS.get(String(r.motivo), "Não deu."))
+	var r: Dictionary = ObrasProp.ben_iniciar(sim, rid, lotes)
+	status.text = "Na bancada: %d un. para o dia %d." % [r.qtd, r.pronto] if r.ok else String(MOTIVOS.get(String(r.motivo), "Não deu."))
 	_monta()
 
 func _recolher() -> void:

@@ -104,6 +104,48 @@ func rodar() -> void:
 	check(String(ObrasProp.ben_iniciar(s, "farinha").motivo) == "faltam_ingredientes", "sem mandioca: recusa")
 	s.inv.mandioca = 7
 	var ben_antes: Dictionary = s.para_dict().duplicate(true)
+	# Duas bancadas, um comando. A saída fica reservada até caber inteira.
+	var dupla := novo()
+	check(dupla.de_dict(ben_antes) == "", "reabre na máquina")
+	for invalido in [false, "2", 1.5, 0, 3, INF]:
+		check(not ObrasProp.ben_iniciar(dupla,"farinha",invalido).ok and dupla.para_dict() == ben_antes, "quantidade de lotes inválida")
+	dupla.inv.mandioca = 5
+	var sem_insumos: Dictionary = dupla.para_dict()
+	check(not ObrasProp.ben_iniciar(dupla,"farinha",2).ok and dupla.para_dict() == sem_insumos, "não inicia metade da encomenda")
+	dupla.inv.mandioca = 7
+	var tela = preload("res://scripts/ui/beneficio_ui.gd").new()
+	root.add_child(tela)
+	tela.abrir(dupla,ThemeDB.fallback_font)
+	var toque := InputEventScreenTouch.new()
+	toque.pressed = true
+	tela.seletor.gui_input.emit(toque)
+	await process_frame
+	check(tela.lotes == 2 and not tela.botoes.farinha.disabled, "duas bancadas por toque")
+	tela.botoes.farinha.gui_input.emit(toque)
+	await process_frame
+	check(dupla.beneficio.size() == 2 and dupla.inv.mandioca == 1 and tela.botoes.farinha.disabled, "reserva seis raízes e ocupa duas bancadas")
+	if OS.get_environment("MM22C_OUT") != "" and DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(OS.get_environment("MM22C_OUT") + "/bancadas.png")
+	tela.fechar_menu()
+	var fila_dupla: Dictionary = dupla.para_dict()
+	check(fila_dupla.versao == 20 and fila_dupla.beneficio[0].qtd == 2, "saída registrada na contratação")
+	var migrar := fila_dupla.duplicate(true)
+	migrar.versao = 12
+	for lote in migrar.beneficio:
+		lote.erase("qtd")
+	check(dupla.de_dict(migrar) == "" and dupla.para_dict() == fila_dupla, "migra lotes v12 sem cobrar")
+	for q in [0, 1.5, 3, "2", true]:
+		var ruim := fila_dupla.duplicate(true)
+		ruim.beneficio[0].qtd = q
+		check(dupla.de_dict(ruim) != "" and dupla.para_dict() == fila_dupla, "recusa rendimento adulterado")
+	check(not ObrasProp.ben_recolher(dupla).ok and dupla.para_dict() == fila_dupla, "sem coleta antecipada")
+	dupla.dormir(false)
+	dupla.inv.farinha = EstoqueTx.MAX_PILHA-3
+	var cheia: Dictionary = dupla.para_dict()
+	check(dupla.de_dict(JSON.parse_string(JSON.stringify(cheia))) == "" and not ObrasProp.ben_recolher(dupla).ok and dupla.para_dict() == cheia, "salva e conserva quatro saídas")
+	dupla.inv.farinha -= 1
+	check(ObrasProp.ben_recolher(dupla).ok and dupla.inv.farinha == EstoqueTx.MAX_PILHA and not ObrasProp.ben_recolher(dupla).ok, "recolhe as duas bancadas uma vez")
 	check(ObrasProp.ben_iniciar(s, "farinha").ok, "inicia farinha (3 mandioca)")
 	check(int(s.inv.mandioca) == 4 and s.beneficio.size() == 1, "consome ingredientes, ocupa a fila")
 	check(String(ObrasProp.ben_iniciar(s, "farinha").motivo) == "maquina_cheia" or ObrasProp.capacidade_beneficio() > 1, "capacidade da maquina respeitada")

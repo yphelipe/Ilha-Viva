@@ -2454,6 +2454,12 @@ func para_dict() -> Dictionary:
 		d.nabo_selecionado = selecionados.duplicate()
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if not beneficio.is_empty():
+		d.versao = Defs.SAVE_VERSION_BANCADAS
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
+		for lote in d.beneficio:
+			lote.qtd = ObrasProp.ben_saida(lote)
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2463,7 +2469,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS, Defs.SAVE_VERSION_QUALIDADE]:
+	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS, Defs.SAVE_VERSION_QUALIDADE, Defs.SAVE_VERSION_BANCADAS]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2663,10 +2669,16 @@ static func validar(d: Variant) -> String:
 			var vr: Variant = d.recursos_colhidos[k]
 			if not k is String or not (vr is int or vr is float) or int(vr) < 1 or int(vr) > 100000:
 				return "recurso coletado invalido"
+	if int(d.versao) == Defs.SAVE_VERSION_BANCADAS:
+		if not d.get("beneficio") is Array or d.beneficio.is_empty() or not ObrasProp.pronta(d.get("obras", {}), "reforma_cabana"):
+			return "bancadas sem casa de beneficiamento"
 	if d.has("beneficio"):
 		var eb: String = ObrasProp.ben_validar(d.beneficio)
 		if eb != "":
 			return eb
+		for lote in d.beneficio:
+			if lote.has("qtd") != (int(d.versao) >= Defs.SAVE_VERSION_BANCADAS):
+				return "rendimento incompatível com a versão"
 	if d.has("estufa"):
 		var ee: String = ObrasProp.est_validar(d.estufa)
 		if ee != "":
@@ -2790,7 +2802,7 @@ func de_dict(d: Variant) -> String:
 		recursos_colhidos[String(k)] = int(d.recursos_colhidos[k])
 	beneficio = []
 	for e in d.get("beneficio", []):
-		beneficio.append({"r": String(e.r), "pronto": int(e.pronto)})
+		beneficio.append({"r": String(e.r), "pronto": int(e.pronto), "qtd": ObrasProp.ben_saida(e)})
 	estufa = []
 	for e in d.get("estufa", []):
 		estufa.append({"c": String(e.c), "pronto": int(e.pronto)})
