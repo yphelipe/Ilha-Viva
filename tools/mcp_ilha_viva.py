@@ -41,6 +41,8 @@ GATES = {
     "culturas": "check_culturas_ativas.py",
 }
 GODOT_TESTS = {
+    "qualidade": "qualidade_tests.gd",
+    "conservacao": "conservacao_tests.gd",
     "sala_modular": "sala_modular_tests.gd",
     "obras": "obras_prop_tests.gd",
     "cena_social": "cena_social_tests.gd",
@@ -273,7 +275,7 @@ def auditar(gate: str) -> dict:
 
 @mcp.tool()
 def testar_godot(teste: str) -> dict:
-    """Roda um teste Godot existente e isolado: sala_modular, obras, cena_social, ferramentas, lagoa, batata_doce, interface."""
+    """Roda um teste Godot existente e isolado: sala_modular, obras, cena_social, ferramentas, lagoa, batata_doce, interface, qualidade, conservacao."""
     if teste not in GODOT_TESTS:
         raise ValueError("teste fora da lista")
     nome = GODOT_TESTS[teste]

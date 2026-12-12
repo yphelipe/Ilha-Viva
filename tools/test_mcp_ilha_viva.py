@@ -51,8 +51,9 @@ async def main():
             assert a["ok"], a
             if "--captura" in sys.argv:
                 imagem(await s.call_tool("capturar_cena", {"x": 8, "y": 14, "zoom": 2, "hora": 10}))
-                t = dado(await s.call_tool("testar_godot", {"teste": "sala_modular"}))
-                assert t["ok"], t
+                for teste in ("sala_modular", "conservacao", "qualidade"):
+                    t = dado(await s.call_tool("testar_godot", {"teste": teste}))
+                    assert t["ok"], t
                 print("MCP_GODOT_CAPTURA_OK")
     print("MCP_ILHA_VIVA_OK: handshake, 8 ferramentas, catalogo, medidas, imagens, gate e recusas")
 
