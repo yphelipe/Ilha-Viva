@@ -514,3 +514,7 @@ Ria conversa com a comunidade por cartas opcionais desbloqueadas pela combinaç�
 ## Identidade permanente de cada lugar e personagem
 
 Aplicar a [diretriz de identidade arquitetônica e ambiental](DIRETRIZ_PERMANENTE_IDENTIDADE_ARQUITETONICA.md) em toda construção, exterior, reforma, móvel, decoração, personagem e bioma. Manter perspectiva, escala, legibilidade, acabamento e coerência dos pixels. Cada lugar traduz ofício, história, recursos locais, clima e vida de quem o ocupa em silhueta, materiais, luz, objetos e circulação. A casa_d é referência de qualidade. Definir separadamente a identidade de cada cômodo. Justificar reuso pela função. Comparar sem legenda no zoom do jogo e exigir aprovação de Yan antes de promover arte PixelLab. [Prova e contratos MM30](MM30_IDENTIDADE.md).
+
+## MM31-J | Calendário sazonal
+
+Candidata: Diário → Calendário consulta os 28 dias da estação, feiras, aniversários, prazos de pedidos e serviços, além de plantio seguro segundo a previsão existente. Navegação sem alteração de save. [Estudo e limites](MM31_CALENDARIO_E_ESTUDO.md).
