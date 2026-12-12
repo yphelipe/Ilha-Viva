@@ -63,13 +63,23 @@ void fragment() {
 		} else if (estacao == 3) {
 			o = mix(o,vec3(0.75,0.79,0.86)*hsv.z+0.10,terra*0.48);
 		}
+		// Contraste do barro por estação. Mantém as transições dos tiles originais.
+		vec3 barro = t.rgb*vec3(0.96,0.88,0.94);
+		if (estacao == 1) {
+			barro *= vec3(0.96,0.95,0.92);
+		} else if (estacao == 2) {
+			barro *= vec3(1.04,0.96,0.93);
+		} else if (estacao == 3) {
+			barro = mix(barro,vec3(0.78,0.80,0.86)*hsv.z+0.08,0.55);
+		}
+		o = mix(o,barro,terra*0.72);
 		// Água rasa turquesa, mar aberto mais escuro. Preserva o desenho das ondas.
 		if (hsv.x > 0.49 && hsv.x < 0.70 && hsv.y > 0.27) {
 			if (estacao == 3 && mapa.a >= 0.5) {
 				// Cristas da arte original imóveis sob uma camada leitosa.
 				float borda = 1.0-smoothstep(0.05,0.24,luz.r);
-				o = mix(vec3(0.40,0.68,0.82),vec3(0.87,0.96,1.0),
-					clamp(0.22+0.45*borda+0.34*smoothstep(0.52,0.77,t.g),0.0,1.0));
+				o = mix(vec3(0.65,0.68,0.76),vec3(0.94,0.95,0.99),
+					clamp(0.18+0.49*borda+0.24*smoothstep(0.52,0.77,t.g)-0.17*luz.g,0.0,1.0));
 			} else {
 				// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
 				float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);

@@ -439,6 +439,9 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/mm29_tests.gd 2>&1 | tee mm29.log
           grep -qx "MM29 erros=0" mm29.log
           if grep -E "SCRIPT ERROR|Parse Error|ERROR:" mm29.log; then exit 1; fi
+          "$GODOT" --headless --path godot -s res://scripts/tests/mm30_tests.gd 2>&1 | tee mm30.log
+          grep -Eq "^MM30 checks=[1-9][0-9]* falhas=0$" mm30.log
+          if grep -E "SCRIPT ERROR|Parse Error|ERROR:" mm30.log; then exit 1; fi
       - name: Gelo, coleta, agenda e degelo
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/estacoes_mundo_tests.gd 2>&1 | tee ciclo.log

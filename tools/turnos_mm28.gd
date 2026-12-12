@@ -31,6 +31,22 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 	v.preparar_residencia(s.loc)
 	var cliente := s.celula()
 	verificar(s._pe_livre(s.pos),"cliente")
+	if p.has("migracoes_planta"):
+		var migracao = preload("res://scripts/sim/sala_save.gd")._migrar(s.lay,s.loc,1,Farm._centro(Vector2i(3,4)))
+		verificar(migracao.erro=="" and migracao.pos==s.pos,"migração ao lado público")
+		var oficina: bool = p.id=="oficina"
+		s.minute = p.fecha
+		verificar(not s.contexto().ok,"fim do atendimento")
+		s.minute = p.abre
+		verificar(s.contexto().ok and s.contexto().tipo==("oficina" if oficina else "mesa_praca"),"início do atendimento")
+		if oficina:
+			s.gold = 500
+			verificar(s.comprar_servico("madeira","oficina").ok and s.gold < 500,"venda")
+		else:
+			s.inv.ovo = 4
+			verificar(Farm.Mesa.servir(s,"lucia") and s.inv.ovo==2,"prato")
+			verificar(not Farm.Mesa.servir(s,"lucia") and s.inv.ovo==2,"não duplicar prato")
+		s.minute = 600
 	for porta in p.estrutura.portas_internas:
 		var de := Vector2i(porta.frente[0],porta.frente[1])
 		var destino := Vector2i(porta.cells[-1][0],porta.cells[-1][1])

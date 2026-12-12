@@ -21,7 +21,7 @@ func foto(nome: String) -> void:
 func rodar() -> void:
 	root.content_scale_size = Vector2i(480,270)
 	root.size = Vector2i(960,540)
-	for tipo in ["util","fim","abrigo"]:
+	for tipo in ["util","fim","abrigo","feira"]:
 		var s := Farm.new()
 		s.clima = "chuva" if tipo=="abrigo" else "sol"
 		var v = s.vizinhos
@@ -30,13 +30,17 @@ func rodar() -> void:
 		mundo.iniciar(s)
 		var e: Dictionary = v.estado.ria
 		var percurso := 0.0
-		for a in M.DADOS.ria.rotina[tipo]:
+		if tipo=="feira":
+			s.day = 13
+		var evento: Dictionary = s.feira_evento() if tipo=="feira" else {}
+		var agenda: Array = v.rotina_feira("ria",evento) if tipo=="feira" else M.DADOS.ria.rotina[tipo]
+		for a in agenda:
 			s.minute = a.de
 			var destino := Vector2i(a.cell[0],a.cell[1]) if a.cell != null else Vector2i.ZERO
 			for i in 700:
 				var antes := Vector2(e.pos)
 				var presente := bool(e.presente)
-				v.tick(0.08,a.de,s.clima,5 if tipo=="fim" else 1)
+				v.tick(0.08,a.de,s.clima,5 if tipo=="fim" else 1,[],evento)
 				if presente and e.presente:
 					var passo := antes.distance_to(e.pos)
 					exigir(passo<=M.VEL*0.08+0.01 and v._livre_exterior(e.pos,[]),"salto ou colisão")

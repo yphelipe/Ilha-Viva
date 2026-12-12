@@ -42,6 +42,14 @@ def equipar(planta):
             mov(f"assento{i}","casad_banqueta_"+("a" if i%2 else "b"),x,y)
         mov("lamparina","casad_mesa_lampada",10,17)
         p["luzes"]=["fogao","lamparina"]
+    bancada = next(o["bloqueia"] for o in p["objetos"] if o["id"]=="balcao")
+    p.update(abre=420 if p["id"]=="oficina" else 480, fecha=1080,
+             migracoes_planta={"1":{"fallback":p["spawn"],"zonas":[
+                 {"rect":[1,1,8,7],"destino":p["cliente"]}]}})
+    if p["id"]=="oficina":
+        p["encomendas"]=bancada
+    else:
+        p["gatilhos"]=[dict(tipo="mesa_praca",cells=bancada)]
     return p
 
 

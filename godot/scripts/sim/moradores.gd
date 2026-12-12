@@ -11,7 +11,136 @@ const PONTOS_MAX: int = 1000
 const TIERS := [[0, "desconhecido"], [100, "conhecido"], [300, "amigo"], [600, "proximo"]]
 
 ## rotina: [{de: minuto, cell: [x,y] | null (ausente/fora do mapa)}] por tipo de dia. Dia de semana: "util" (Seg-Sex), "fim" (Sab-Dom). Chuva/neve: "abrigo".
+const RIA_EM_CENA := false
 const DADOS := {
+	"ria": {
+		"nome": "Ria",
+		"descricao": "Botânica da foz, investiga a recuperação dos juncos.",
+		"entrada": [
+			116,
+			23
+		],
+		"aniversario": [
+			2,
+			8
+		],
+		"gosta": [
+			"flor",
+			"tomate"
+		],
+		"adora": [
+			"flor"
+		],
+		"nao_gosta": [
+			"pedra"
+		],
+		"rotina": {
+			"util": [
+				{
+					"de": 360,
+					"cell": null
+				},
+				{
+					"de": 440,
+					"cell": [
+						64,
+						11
+					]
+				},
+				{
+					"de": 750,
+					"cell": [
+						57,
+						21
+					]
+				},
+				{
+					"de": 940,
+					"cell": [
+						30,
+						19
+					]
+				},
+				{
+					"de": 1090,
+					"cell": null
+				}
+			],
+			"fim": [
+				{
+					"de": 360,
+					"cell": null
+				},
+				{
+					"de": 520,
+					"cell": [
+						57,
+						21
+					]
+				},
+				{
+					"de": 960,
+					"cell": [
+						20,
+						19
+					]
+				},
+				{
+					"de": 1080,
+					"cell": null
+				}
+			],
+			"abrigo": [
+				{
+					"de": 360,
+					"cell": null
+				},
+				{
+					"de": 560,
+					"cell": [
+						114,
+						26
+					]
+				},
+				{
+					"de": 700,
+					"cell": null
+				}
+			]
+		},
+		"falas": {
+			"desconhecido": [
+				"Sou Ria. Guardo uma folha de cada margem. Quer ver a de hoje?"
+			],
+			"conhecido": [
+				"Aquele teu tomate virou uma página inteira no meu caderno."
+			],
+			"amigo": [
+				"Teo ri quando digo que o junco pesca antes dele. Já viu quantos ovos ficam presos no talo?"
+			],
+			"proximo": [
+				"Minha avó secava folhas entre as páginas. Ainda acho uma ou outra quando volto pra casa."
+			]
+		},
+		"falas_clima": {
+			"chuva": [
+				"As gotas ficam na ponta da folha por um segundo. Olha!"
+			],
+			"sol": [
+				"Vou secar umas amostras antes que o vento mude."
+			],
+			"neve": [
+				"O gelo esconde a margem. Hoje vou desenhar de memória."
+			]
+		},
+		"reacao_presente": {
+			"adora": "Posso prensar e escrever seu nome ao lado?",
+			"gosta": "Que cor linda!",
+			"neutro": "Obrigada!",
+			"nao_gosta": "Já tenho uma coleção dessas."
+		},
+		"residencia": "acampamento",
+		"falas_estacao":{0:["Primeira folha da primavera!"],1:["Uma tarde quente pede uma sombra larga."],2:["As folhas caem, mas o solo guarda a cor."],3:["No frio acompanho as águas abertas."]}},
 	"teo": {
 		"nome": "Teo", "descricao": "Vizinho tímido que vive da pesca; fala pouco e observa tudo.",
 		"entrada": [60, 11], "aniversario": [1, 12],
@@ -95,10 +224,10 @@ static func barraca_de(id: String, feira_ev: Dictionary) -> Dictionary:
 
 ## Rotina do dia de feira: sai de casa meia hora antes de abrir, fica na barraca da praca ate fechar, volta para casa (entrada) e some.
 func rotina_feira(id: String, feira_ev: Dictionary) -> Array:
-	var pc: Array = feira_ev.praca
+	var pc: Array = [55,21] if id == "ria" else feira_ev.praca
 	var d: Dictionary = DADOS[id]
 	return [{"de": 360, "cell": null}, {"de": int(feira_ev.abre) - 30, "cell": [int(pc[0]), int(pc[1])]},
-			{"de": int(feira_ev.fecha), "cell": [int(d.entrada[0]) - 1, int(d.entrada[1])]}, {"de": int(feira_ev.fecha) + 60, "cell": null}]
+			{"de": int(feira_ev.fecha), "cell": [int(d.entrada[0]) - (0 if id == "ria" else 1), int(d.entrada[1])]}, {"de": int(feira_ev.fecha) + 60, "cell": null}]
 
 func _entradas(id: String, tipo: String, feira_ev: Dictionary = {}) -> Array:
 	if tipo == "feira":
@@ -196,6 +325,8 @@ func _caminho_exterior(p: Vector2, destino: Vector2i, evitar: Array) -> Array:
 ## `ocupadas`: celulas tocadas pelo pe do jogador. O morador nunca entra numa delas (evita prender o jogador dentro do colisor).
 func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas: Array = [], feira_ev: Dictionary = {}, dia: int = 0) -> void:
 	for id in DADOS.keys():
+		if id == "ria" and not RIA_EM_CENA:
+			continue
 		if DADOS[id].has("fixo") and not bool(DADOS[id].fixo.get("sai_fora_do_horario", false)):
 			continue                    # atendente fixa de uma sala (MM12-1): nao anda pela fazenda (H1: a Lucia sai ao fechar a loja)
 		var e: Dictionary = estado[id]
@@ -207,6 +338,8 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 			var variante: String = Agenda.selecionar(agendas, String(id), dia, clima)
 			if variante != "":
 				tipo = "especial:" + variante
+		if id == "ria" and not feira_ev.is_empty():
+			tipo = "feira"
 		var wp: int = _alvo_wp(id, tipo, minuto, feira_ev)
 		var entrada: Dictionary = _entradas(id, tipo, feira_ev)[wp]
 		if wp != int(e.wp) or String(e.get("tipo_rotina", "")) != tipo:

@@ -21,6 +21,8 @@ const Aves = preload("res://scripts/sim/aves.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
+const Casa = preload("res://scripts/sim/convivencia.gd")
+const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
@@ -858,6 +860,9 @@ func contexto() -> Dictionary:
 			var aberta: bool = lay.sala_aberta(loc, minute)
 			return {"tipo": "catalogo", "rotulo": "Catálogo" if aberta else "Mercearia fechada", "ok": aberta}
 		var gs: String = lay.sala_gatilho(c, loc)
+		if loc == "cozinha_comunitaria" and gs == "mesa_praca":
+			var atende: bool = lay.sala_aberta(loc,minute) and feira_do_dia().is_empty()
+			return {"tipo":"mesa_praca","rotulo":"Servir à vila" if atende else "Cozinha fechada","ok":atende}
 		if gs == "estufa":
 			return _ctx_estufa()
 		if gs == "silo":
@@ -882,6 +887,10 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if tool_name() == "mao" and guia.destino != "":
+		var observacao := Campo.contexto(self)
+		if not observacao.is_empty():
+			return observacao
 	var cf: Dictionary = _ctx_recurso_ferramenta(c)
 	if not cf.is_empty():
 		return cf
@@ -922,7 +931,7 @@ func contexto() -> Dictionary:
 				rotulo_racao = "Ração: %d aves, %d crias" % [galinhas - alimentadas, pintos.size() - pintos_alimentados]
 			return {"tipo": "alimentar", "rotulo": rotulo_racao, "ok": int(inv.get("racao", 0)) >= Defs.RACAO_POR_GALINHA}
 		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and galinhas + pintos.size() + int(entregas.get("galinha", 0)) < vagas_galinheiro:
-			return {"tipo": "chocar", "rotulo": "Chocar ovo (%d)" % int(inv.ovo), "ok": true}
+			return {"tipo": "chocar", "rotulo": "Chocar ovo · %d noites" % incubacao(), "ok": true}
 		var extra: String = ""
 		if not chocando.is_empty() or not pintos.is_empty():
 			extra = " - %d chocando, %d pintinhos" % [chocando.size(), pintos.size()]
@@ -1003,8 +1012,10 @@ func contexto() -> Dictionary:
 				var madura: bool = int(s.idade) >= int(Defs.CROPS[cu].dias)
 				if not madura and int(inv.get("adubo", 0)) > 0 and not bool(s.get("adubado", false)):
 					return {"tipo": "adubar", "rotulo": "Adubar: solo %d a %d" % [ManejoSolo.saude(s), mini(100,ManejoSolo.saude(s)+ManejoSolo.ADUBO_GANHO)], "ok": true}
-				if not madura and bool(s.get("adubado", false)):
-					return {"tipo": "colher", "rotulo": "Crescendo (adubado)", "ok": false}
+				if not madura:
+					var noites := maxi(1,int(Defs.CROPS[cu].dias)-int(s.idade)-int(bool(s.get("adubado",false))))
+					var dica := "Regue hoje" if not s.molhado else "Adubado" if s.get("adubado",false) else "Úmido"
+					return {"tipo":"colher","rotulo":"%s · %d noite(s) · %s" % [Defs.CROPS[cu].nome,noites,dica],"ok":false}
 				return {"tipo": "colher", "rotulo": ("Colher %s (+10%%)" % String(Defs.CROPS[cu].nome).to_lower() if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
 			var ave_id: int = ave_no_alvo()
 			if ave_id >= 0:
@@ -1220,6 +1231,11 @@ func usar() -> Dictionary:
 		return {"ok": false, "tipo": "nada", "motivo": "nada_aqui"}
 	if not ctx.ok:
 		return {"ok": false, "tipo": tipo, "motivo": _motivo(tipo)}
+	if tipo == "observar_ria":
+		var feito := Campo.observar(self,ctx.habitat)
+		if feito:
+			log.append("aviso:"+Campo.PONTOS[ctx.habitat][3])
+		return {"tipo":tipo,"ok":feito,"motivo":"" if feito else "nada_aqui"}
 	if tipo == "carinho_ave":
 		var cuidado: Dictionary = cuidar_ave(int(ctx.ave))
 		if cuidado.ok:
@@ -1264,7 +1280,11 @@ func usar() -> Dictionary:
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			if especial:
 				log.append("aviso:%s de seleção! +10%% na remessa." % Defs.CROPS[cu].nome)
-			ManejoSolo.colher(s, cu)
+			var rotacao: bool = prog.stats.has(Campo.ROTACAO)
+			var preserva := ManejoSolo.desgaste(s,cu,rotacao)==0
+			ManejoSolo.colher(s,cu,rotacao)
+			if preserva:
+				log.append("aviso:Rotação de culturas · solo preservado")
 			Compostagem.colher(composto)
 			s.cultura = ""
 			s.idade = 0
@@ -1355,7 +1375,7 @@ func usar() -> Dictionary:
 		"chocar":
 			if not _gastar("ovo"):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
-			chocando.append(Defs.DIAS_CHOCAR)
+			chocando.append(incubacao())
 		"folhas":
 			Compostagem.colher(composto)
 			prog.stats["folhas_"+FOLHAS[c]] = day
@@ -1951,6 +1971,13 @@ func alimentar_bando(disponivel: int) -> int:
 	return (a + p) * por
 
 ## Consulta de progresso sem mutação de estado.
+func incubacao() -> int:
+	if not carreira.is_empty() and alimentadas >= galinhas:
+		for a in aves:
+			if a.ultimo_cuidado == day and a.vinculo >= 12 and a.bem_estar >= 50:
+				return Defs.DIAS_CHOCAR-1
+	return Defs.DIAS_CHOCAR
+
 func status_crias() -> Dictionary:
 	var mais_perto: int = Defs.DIAS_PINTO
 	for idade in pintos:
@@ -2525,6 +2552,7 @@ func dormir(tarde: bool) -> void:
 		silo -= int(Gado.silo_amanhecer(gado, silo, day, not carreira.is_empty()).gasto)
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
+	Casa.amanhecer(self)
 	if not feira_do_dia().is_empty():
 		_ev("feira")
 	if not ultima_entrega.is_empty():
@@ -2756,6 +2784,10 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Campo.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "datas de campo inválidas"
+	if not Casa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
+		return "acordo de visita inválido"
 	if not Voltas.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "volta sazonal inválida"
 	if not Mesa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):

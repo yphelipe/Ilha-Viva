@@ -35,12 +35,13 @@ static func luz(l: Object) -> Image:
 		if not o.tipo in COPAS or o.has("cond"):
 			continue
 		var pe := Vector2i(o.x,o.y)
-		for y in range(-1,2):
-			for x in range(-1,3):
+		var raio := 2.8 if o.tipo in ["baoba","tamarindo","mangueira"] else 2.1
+		for y in range(-2,3):
+			for x in range(-2,4):
 				var p := pe+Vector2i(x,y)
 				if l.dentro(p):
 					var valor := dados.get_pixelv(p)
-					var peso := maxf(0.0,1.0-Vector2(x-0.45,y+0.15).length()/2.1)
+					var peso := maxf(0.0,1.0-Vector2(x-0.65,(y+0.15)*1.18).length()/raio)
 					valor.g = minf(1,valor.g+peso)
 					dados.set_pixelv(p,valor)
 	# Incluir a franja do Wang na terra, sem contaminar água corrente.

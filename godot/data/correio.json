@@ -197,6 +197,38 @@
       "anexo": {
         "racao": 2
       }
+    },
+    {
+      "id": "ria_folha",
+      "remetente": "Ria",
+      "titulo": "A folha que ficou",
+      "texto": "O vento espalhou minhas anotações pela horta. Quando voltei com o regador, uma folha tinha ficado presa no caderno. Guardei para você. Experimente a mandioca onde acabou de colher nabo.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "convivencia_ria_primeira",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "semente_mandioca": 2
+      }
+    },
+    {
+      "id": "bento_margem",
+      "remetente": "Bento",
+      "titulo": "Um banco na sombra",
+      "texto": "Vi seus desenhos na feira. Eu ia abrir a trilha entre as raízes. Agora vou deixar aquele canto para os alevinos e pôr o banco mais acima. Sobrou madeira para a sua próxima obra.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "campo_ria_feira",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "madeira": 2
+      }
     }
   ]
 }

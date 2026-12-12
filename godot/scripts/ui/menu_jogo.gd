@@ -77,12 +77,15 @@ func _limpa() -> void:
 		c.queue_free()
 
 func _ir(id: String) -> void:
+	if id != "ria":
+		confirmar_flor = false
 	aba = id
 	_limpa()
 	status.text = ""
 	match id:
 		"mochila": _mochila()
 		"diario": _diario()
+		"hoje": _hoje()
 		"colecoes": _colecoes()
 		"correio": _correio()
 		"planejar": _planejar()
@@ -94,6 +97,8 @@ func _ir(id: String) -> void:
 		"pericias": _pericias()
 		"profissoes": _profissoes()
 		"amigos": _amigos()
+		"ria": _ria()
+		"visitas": _visitas()
 		"familia": _familia()
 		"aves": _aves()
 		"gado": _gado()
@@ -240,6 +245,7 @@ func _diario() -> void:
 	var feitas: int = sim.prog.missoes_ok.size()
 	Estilo.rotulo(corpo, fonte, Vector2(0, y), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
 	if not sim.carreira.is_empty():
+		Estilo.botao(corpo,fonte,Vector2(132,0),Vector2(62,16),"Hoje",func() -> void: _ir("hoje"),false).name = "abrir_hoje"
 		Estilo.botao(corpo, fonte, Vector2(198, 0), Vector2(104, 16), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false).name = "abrir_correio"
 	Estilo.botao(corpo, fonte, Vector2(306, 0), Vector2(108, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
 	y += 18.0
@@ -467,9 +473,9 @@ func _planejar() -> void:
 				cor = Color(1.0, 0.72, 0.55)
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), msg, cor)
 		if livre and plano.estado == "seguro":
-			var p := Manejo.planejar(alvo,id)
+			var p := Manejo.planejar(alvo,id,sim.prog.stats.has(Campo.ROTACAO))
 			var custo := "Repetir" if p.perda == 8 else "Colher"
-			Estilo.rotulo(corpo, fonte, Vector2(246,y), "%s: -%d de solo" % [custo,p.perda])
+			Estilo.rotulo(corpo, fonte, Vector2(246,y), "Rotação preserva o solo" if p.perda == 0 else "%s: -%d de solo" % [custo,p.perda])
 			var grau := "Sem seleção neste ciclo"
 			if p.possivel:
 				grau = "+10%%: %d adubo(s), %d noites" % [p.doses,p.noites]
@@ -493,9 +499,15 @@ func _aves() -> void:
 	var crias: Dictionary = sim.status_crias()
 	var ocupadas: int = sim.galinhas + int(crias.pintos) + int(crias.chocando) + int(sim.entregas.get("galinha", 0))
 	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Aves: %d/%d vagas | Adultas: %d/%d alimentadas" % [ocupadas, sim.vagas_galinheiro, sim.alimentadas, sim.galinhas], Color(1, 0.86, 0.45))
-	var resumo: String = "Cuidado opcional; aproxime-se do galinheiro para interagir."
+	var resumo := "Ninho · vínculo 12, bem-estar 50, carinho e ração reduzem uma noite."
+	if sim.incubacao() < Defs.DIAS_CHOCAR:
+		resumo = "Ninho acolhido · o próximo ovo choca em três noites."
+	if sim.carreira.is_empty():
+		resumo = "Cuidado opcional. Aproxime-se do galinheiro para interagir."
 	if int(crias.pintos) > 0 or int(crias.chocando) > 0:
 		resumo = "Chocando: %d | Pintos: %d" % [crias.chocando, crias.pintos]
+		if int(crias.chocando)>0 and int(crias.pintos)==0:
+			resumo += " · eclosão em %d noite(s)" % sim.chocando.min()
 		if bool(crias.nutricao_ativa) and int(crias.pintos) > 0:
 			resumo += " (%d alimentados), crescem em %d noite(s) com ração" % [crias.alimentados, crias.noites_ate_adulto]
 	Estilo.rotulo(corpo, fonte, Vector2(0, 13), resumo)
@@ -752,6 +764,8 @@ func _amigos() -> void:
 	const Mesa = preload("res://scripts/sim/mesa_praca.gd")
 	var y: float = 0.0
 	for id in Moradores.DADOS.keys():
+		if id == "ria":
+			continue
 		var d: Dictionary = Moradores.DADOS[id]
 		var pts: int = int(sim.vizinhos.amizades[id].pontos)
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s - %s (%d)" % [d.nome, NOMES_TIER[sim.vizinhos.tier(id)], pts])
@@ -776,6 +790,123 @@ func _amigos() -> void:
 
 	if not sim.carreira.is_empty():
 		Estilo.botao(corpo,fonte,Vector2(0,174),Vector2(170,22),"Caderno de família",func() -> void: _ir("familia"),false).name = "ver_caderno"
+
+		var titulo := "2/2   Ria · campo %d/3" % Campo.total(sim)
+		Estilo.botao(corpo,fonte,Vector2(232,174),Vector2(180,22),titulo,func() -> void: _ir("ria"),false).name = "abrir_ria"
+
+const Casa = preload("res://scripts/sim/convivencia.gd")
+const Campo = preload("res://scripts/sim/campo_ria.gd")
+const GuiaCampo = preload("res://scripts/sim/guia_mundo.gd")
+
+func _ria() -> void:
+	var vinculo: Dictionary = sim.vizinhos.amizades.ria
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	var titulo := "Ria · %s (%d) · Aniversário 8 de outono" % [NOMES_TIER[sim.vizinhos.tier("ria")],vinculo.pontos]
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,titulo,ouro)
+	Estilo.botao(corpo,fonte,Vector2(315,-3),Vector2(97,20),"1/2   Vila",func() -> void: _ir("amigos"),false).name = "voltar_vila"
+	Estilo.rotulo(corpo,fonte,Vector2(0,16),"Botânica no acampamento · Escolha uma trilha. Observe de mãos livres.")
+	var y := 25
+	for id in Campo.PONTOS:
+		var situacao := Campo.condicao(sim,id)
+		var feito := Campo.feito(sim,Campo.MARCA+id)
+		var local: String = GuiaCampo.NOMES[id]
+		var p: Array = Campo.PONTOS[id]
+		var ic := Estilo.slot(corpo,fonte,Vector2(0,y),Vector2(34,34),"campo_"+id,func() -> void: pass)
+		ic.mostrar(ItensUi.dados_slot({"clareira":"flor","pomar":"laranja","nascente":"carpa"}[id],0,false,34))
+		ic.disabled = true
+		Estilo.rotulo(corpo,fonte,Vector2(40,y),"%s · %s" % [local,p[0]],verde if feito else ouro)
+		Estilo.rotulo(corpo,fonte,Vector2(40,y+12),p[3] if feito else situacao)
+		var verbo := "Feito" if feito else ("Observar" if situacao=="Observar" else "Ir até lá")
+		var b := Estilo.botao(corpo,fonte,Vector2(320,y+1),Vector2(92,23),verbo,func() -> void: _visitar(id),false)
+		b.name = "observar_"+id
+		b.disabled = feito
+		y += 35
+	var n := Campo.total(sim)
+	var dica := "Registre os três habitats nesta estação para aprender rotação de culturas."
+	if sim.prog.stats.has(Campo.ROTACAO):
+		dica = "Rotação aprendida · Alterne culturas para preservar a saúde do solo."
+	if sim.feira_aberta() and n > 0:
+		dica = "Na praça, apresente suas anotações na banca de Ria."
+	Estilo.rotulo(corpo,fonte,Vector2(0,131),dica,verde)
+	var feira: bool = sim.feira_aberta() and n > 0 and not Campo.feito(sim,Campo.FEIRA)
+	var enviar := Estilo.botao(corpo,fonte,Vector2(0,148),Vector2(122,22),"Expor na feira" if feira else "Enviar %d/3" % n,func() -> void: _relato(feira),false)
+	enviar.name = "enviar_campo"
+	enviar.disabled = not feira and (n < 3 or Campo.feito(sim,Campo.RELATO))
+	Estilo.botao(corpo,fonte,Vector2(128,148),Vector2(124,22),"Visitas e cartas",func() -> void: _ir("visitas"),false).name = "abrir_visitas"
+	Estilo.botao(corpo,fonte,Vector2(258,148),Vector2(154,22),"Enviar 1 flor" if confirmar_flor == false else "Confirmar 1 flor",_flor_ria,false).name = "flor_ria"
+	Estilo.botao(corpo,fonte,Vector2(0,175),Vector2(122,22),"Escrever a Ria",_escrever_ria,false).name = "escrever_ria"
+	var proxima: Dictionary = sim.proxima_feira()
+	Estilo.rotulo(corpo,fonte,Vector2(130,180),"%s · em %d dia(s)" % [proxima.feira.nome,proxima.dias])
+
+var confirmar_flor := false
+
+func _resposta(texto: String, salvar: bool) -> void:
+	confirmar_flor = false
+	_ir("ria")
+	status.text = texto
+	if salvar:
+		salvar_pedido.emit()
+
+func _flor_ria() -> void:
+	if not confirmar_flor:
+		confirmar_flor = true
+		_ir("ria")
+		return
+	var r: Dictionary = sim.presentear("ria","flor")
+	_resposta(r.texto+" +%d" % r.pontos if r.ok else "Verifique flores e limites de presentes.",r.ok)
+
+func _visitas() -> void:
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Uma manhã com Ria",Color(1,0.86,0.45))
+	Estilo.rotulo(corpo,fonte,Vector2(0,22),"A cada sete dias, convide Ria para cuidar de até seis mudas secas.")
+	Estilo.rotulo(corpo,fonte,Vector2(0,36),"Se a chuva ou a irrigação resolverem tudo, combine outra manhã.")
+	var motivo := Casa.motivo(sim)
+	var combinado: bool = sim.prog.stats.has(Casa.CONVITE)
+	Estilo.rotulo(corpo,fonte,Vector2(0,61),motivo if motivo != "" else "Posso passar amanhã cedinho. Deixo o regador na varanda?",Color(0.73,0.94,0.84))
+	var b := Estilo.botao(corpo,fonte,Vector2(0,83),Vector2(155,24),"Cancelar visita" if combinado else "Convidar para amanhã",_combinar,false)
+	b.name = "combinar_visita"
+	b.disabled = not combinado and motivo != ""
+	if sim.prog.stats.has(Casa.PRIMEIRA):
+		Estilo.rotulo(corpo,fonte,Vector2(0,123),"Folha prensada · Primeira visita no dia %d" % sim.prog.stats[Casa.PRIMEIRA])
+	Estilo.botao(corpo,fonte,Vector2(0,174),Vector2(155,22),"Voltar a Ria",func() -> void: _ir("ria"),false)
+	Estilo.botao(corpo,fonte,Vector2(240,174),Vector2(172,22),"Correspondência",_abrir_correio,false)
+
+func _combinar() -> void:
+	if Casa.combinar(sim):
+		_ir("visitas")
+		salvar_pedido.emit()
+
+func _escrever_ria() -> void:
+	var r: Dictionary = sim.conversar_com("ria")
+	confirmar_flor = false
+	_limpa()
+	status.text = ""
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Resposta de Ria · "+NOMES_TIER[r.tier],Color(1,0.86,0.45))
+	var l := Estilo.rotulo(corpo,fonte,Vector2(12,42),"")
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size = Vector2(380,88)
+	l.text = r.texto
+	Estilo.rotulo(corpo,fonte,Vector2(12,134),"Amizade +%d" % r.pontos if r.pontos>0 else "Vocês já se escreveram hoje.")
+	Estilo.botao(corpo,fonte,Vector2(0,171),Vector2(152,23),"Voltar a Ria",func() -> void: _ir("ria"),false).name = "voltar_ria"
+	salvar_pedido.emit()
+
+func _relato(feira: bool) -> void:
+	if feira:
+		if not Campo.perto(sim,"praca"):
+			_guiar("praca")
+			return
+		var ok := Campo.feira(sim)
+		_resposta("Teo trouxe folhas da margem. Ria juntou suas notas. +30" if ok else "Feira indisponível.",ok)
+	else:
+		var texto := Campo.enviar(sim)
+		_resposta(texto,not texto.is_empty())
+
+func _visitar(id: String) -> void:
+	if Campo.condicao(sim,id) == "Observar":
+		if Campo.observar(sim,id):
+			_resposta("Observação anotada. +15 de amizade com Ria.",true)
+	else:
+		_guiar(id)
 
 func _familia() -> void:
 	const C = preload("res://scripts/sim/caderno.gd")
@@ -912,6 +1043,11 @@ func _campo_ria(id: String) -> void:
 					resumo = "%s · mais %d peixes amanhã se descansar hoje" % [p.nome,ganho]
 			if maior <= 0:
 				resumo = "Nenhum aumento previsto nas três margens amanhã."
+		"ria_folha":
+			destino = "planejar"
+			acao = "Alternar culturas"
+			var janela: Dictionary = sim.previsao_plantio("mandioca")
+			resumo = "Mandioca · seis noites com rega diária" if janela.estado == "seguro" else "Aguarde uma janela de seis noites para plantar."
 		"ria_horta":
 			destino = "planejar"
 			acao = "Planejar plantio"
@@ -926,3 +1062,51 @@ func _campo_ria(id: String) -> void:
 			return
 	Estilo.rotulo(corpo,fonte,Vector2(0,139),resumo,Color(0.73,0.94,0.84)).name = "ria_hoje"
 	Estilo.botao(corpo,fonte,Vector2(255,183),Vector2(155,20),acao,func() -> void: _ir(destino),false).name = "ria_abrir"
+
+## As indicações são consultas sobre a partida real. Nada vence ao sair da tela.
+func _hoje() -> void:
+	var ouro := Color(1,0.86,0.45)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Hoje na ilha · "+sim.data_texto(),ouro)
+	Estilo.botao(corpo,fonte,Vector2(312,-3),Vector2(100,19),"Diário",func() -> void: _ir("diario"),false)
+	var r: Dictionary = sim.resumo_lavoura()
+	var horta := "%d para colher · %d para regar" % [r.maduras,r.regar]
+	if r.plantadas==0:
+		var opcoes := PackedStringArray()
+		for id in Defs.CROPS:
+			var prev: Dictionary = sim.previsao_plantio(id)
+			if prev.estado=="seguro" and prev.sementes>0:
+				opcoes.append(Defs.CROPS[id].nome)
+		horta = "Plante com segurança · "+", ".join(opcoes.slice(0,2)) if not opcoes.is_empty() else "Confira as estações antes de comprar sementes."
+	var n: int = sim.racao_pendente_aves()
+	var aves := "Faltam %d rações · %d na mochila" % [n,sim.inv.get("racao",0)] if n>0 else "Bando alimentado · %d ovos para recolher" % sim.ovos_prontos
+	if sim.galinhas==0 and sim.pintos.is_empty():
+		aves = "Lúcia recebe encomendas de galinhas na vila."
+	var pf: Dictionary = sim.proxima_feira()
+	var praca := "%s · faltam %d dias" % [pf.feira.nome,pf.dias]
+	if pf.dias==0:
+		praca = "%s · das %dh às %dh" % [pf.feira.nome,pf.feira.evento.abre/60,pf.feira.evento.fecha/60]
+	var roteiro := "Observações de campo · %d/3" % Campo.total(sim)
+	for id in Campo.PONTOS:
+		if Campo.condicao(sim,id) in ["Observar","Seguir trilha"]:
+			roteiro = "%s agora · %s" % [Campo.PONTOS[id][0],GuiaCampo.NOMES[id]]
+			break
+	var linhas := [
+		["nabo","Horta",horta,"Planejar","planejar"],
+		["ovo","Galinheiro",aves,"Animais","aves"],
+		["flor","Com Ria",roteiro,"Ver trilhas","ria"],
+		["milho","Vila",praca,"Ir à praça","praca"]]
+	for i in linhas.size():
+		var a: Array = linhas[i]
+		var y := 23+i*44
+		var ic := Estilo.slot(corpo,fonte,Vector2(0,y),Vector2(34,34),"hoje_"+a[0],func() -> void: pass)
+		ic.mostrar(ItensUi.dados_slot(a[0],0,false,34))
+		ic.disabled = true
+		Estilo.rotulo(corpo,fonte,Vector2(41,y+1),a[1],ouro)
+		Estilo.rotulo(corpo,fonte,Vector2(41,y+15),a[2])
+		var destino: String = a[4]
+		Estilo.botao(corpo,fonte,Vector2(318,y+4),Vector2(94,25),a[3],func() -> void:
+			if destino=="praca":
+				_guiar(destino)
+			else:
+				_ir(destino)
+		,false).name = "hoje_"+destino

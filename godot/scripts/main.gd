@@ -365,7 +365,7 @@ func _aplicar(ctx: Dictionary) -> void:
 		if String(r.tipo) == "conversar":
 			_abrir_dialogo(String(ctx.morador))
 			return
-		if String(r.tipo) in ["ler","medida","conhecer_vale","recuperar_margem"]:
+		if String(r.tipo) in ["ler","observar_ria","medida","conhecer_vale","recuperar_margem"]:
 			return                       # o texto chega como evento "aviso:" (micro-historia ambiental)
 		if String(r.tipo) == "cozinhar":
 			_abrir_cozinha()

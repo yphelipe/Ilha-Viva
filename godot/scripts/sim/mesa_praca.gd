@@ -49,7 +49,7 @@ static func validar(st: Dictionary, dia: int) -> bool:
 	return true
 
 static func motivo(s: Object, id: String) -> String:
-	if not id in MENU or s.loc != "fazenda" or not s._pe_livre(s.pos) or s.contexto().tipo != "mesa_praca":
+	if not id in MENU or s.loc not in ["fazenda","cozinha_comunitaria"] or not s._pe_livre(s.pos) or s.contexto().tipo != "mesa_praca":
 		return "Vá à barraca"
 	if not s.feira_do_dia().is_empty():
 		return "Hoje tem feira"

@@ -260,6 +260,8 @@ func iniciar(s: Object) -> void:
 	jogador.add_child(sj)
 	mundo.add_child(jogador)
 	for id in Moradores.DADOS.keys():
+		if id == "ria" and not Moradores.RIA_EM_CENA:
+			continue
 		var nm: Node2D = Node2D.new()
 		nm.y_sort_enabled = false
 		nm.visible = false
@@ -425,6 +427,8 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					# Só o miolo simétrico admite espelhamento. Preserve as bordas do dual-grid.
 					if kd == "uuuu" and _hash01(i,j,72) < 0.5:
 						imd.flip_x()
+					if kd == "uuuu" and _hash01(i,j,107) < 0.5:
+						imd.flip_y()
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
