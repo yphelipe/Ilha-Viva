@@ -83,10 +83,4 @@ if __name__ == '__main__':
         'portas_internas':[dict(liga=['loja','estoque'],cells=[[1,7],[1,6]],
                                 acesso='servico',frente=[1,8])],
     }
-    # A pedra da praça segue a circulação da barraca ao poço e aos dois balcões.
-    praca = mapa['superficies']['praca']
-    for y,a,b in [(17,56,57),(18,53,60),(19,52,62),(20,51,63),(21,53,60),(22,56,58)]:
-        for x in range(a,b+1):
-            if mapa['rows'][y][x]=='p' and [x,y] not in praca:
-                praca.append([x,y])
     MAPA.write_text(json.dumps(mapa,separators=(',',':')))

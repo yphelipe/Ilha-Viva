@@ -87,7 +87,7 @@ const SPRITES := {
 	"barco": {"arte": "sprites/barco_f1", "ancora": "canto"},
 	"lenha": {"arte": "sprites/lenha_f1", "ancora": "canto"},
 	"varal": {"arte": "sprites/varal_f1", "ancora": "canto"},
-	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto"},
+	"mesa_feira": {"arte": "sprites/mesa_feira_f1", "ancora": "canto", "ox": 3},
 	"cerca_quebrada": {"arte": "sprites/cerca_quebrada_f1", "ancora": "canto"},
 	"galinheiro": {"arte": "sprites/galinheiro_g8", "ancora": "canto", "ox": 0},   # ox = deslocamento horizontal em px (MM08-B): porta desenhada (px 14..32 da arte) coincide com a celula-gatilho dx=1
 	"caixa": {"arte": "sprites/remessa_f1", "ancora": "canto"},       # MM12-ID: caixa de remessa reconhecivel (bandeira vermelha, hortalicas)
@@ -186,6 +186,18 @@ const SOMBRAS := {
 	"reservatorio": {"rx": 13.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
 }
 
+## A margem transparente e a variação de posição pertencem ao desenho.
+## Só a sombra acompanha o contato visível. A base física e o Y-sort não mudam.
+static func _alinhar_sombra_cenario(sp: Sprite2D, sombra: Node2D = null) -> void:
+	if sombra == null:
+		sombra = sp.get_parent().get_node_or_null("Sombra")
+	if sombra == null or sp.texture == null:
+		return
+	var dy: float = SOMBRAS[sp.get_meta("tipo")].dy
+	var linha := Apoio.linha(sp.texture)
+	sombra.visible = linha > 0
+	sombra.position = sp.position + Vector2(sp.texture.get_width() * 0.5, linha - dy)
+
 func iniciar(s: Object) -> void:
 	sim = s
 	y_sort_enabled = false
@@ -253,7 +265,8 @@ func iniciar(s: Object) -> void:
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
 			var sb: Node2D = Sombra.new(float(som.rx), float(som.ry), float(som.a))
-			sb.position = Vector2(sp.position.x + w * 0.5, -float(som.dy))
+			sb.name = "Sombra"
+			_alinhar_sombra_cenario(sp, sb)
 			no.add_child(sb)
 		no.add_child(sp)
 		mundo.add_child(no)
@@ -794,6 +807,7 @@ func _atualiza_composteira() -> void:
 		return
 	_comp_sp.texture = tx
 	_comp_sp.position = Vector2(_comp_x + float(int((2 * T - tx.get_width()) / 2)), -float(tx.get_height()))
+	_alinhar_sombra_cenario(_comp_sp)
 
 var _res_no: Node2D = null
 var _res_sp: Sprite2D = null
@@ -817,6 +831,7 @@ func _atualiza_reservatorio() -> void:
 		return
 	_res_sp.texture = tx
 	_res_sp.position = Vector2(_res_x + float(int((2 * T - tx.get_width()) / 2)), -float(tx.get_height()))
+	_alinhar_sombra_cenario(_res_sp)
 
 ## Objetos condicionais (obra pronta/em andamento, recurso coletado) seguem o estado da simulacao; so ao ar livre.
 const Encontros = preload("res://scripts/sim/encontros.gd")
@@ -876,6 +891,7 @@ func _atualiza_condicionais() -> void:
 		if al.sp.texture != alvo:
 			al.sp.texture = alvo
 			al.sp.position = al.pe - Vector2(alvo.get_width() * 0.5, alvo.get_height())   # mesma base/centro do pe nos dois estados
+			_alinhar_sombra_cenario(al.sp)
 
 ## Previa da obra: o sprite do projeto, translucido, na posicao do lote/ruina quando o dialogo de obra esta aberto (sim.previa_obra).
 func atualizar_previa() -> void:
@@ -970,6 +986,7 @@ func atualizar(dt: float) -> void:
 			var alvo_tx: Texture2D = pm.f1 if com else (pm.f2 if pm.f2 != null else pm.f1)
 			if pm.sp.texture != alvo_tx:
 				pm.sp.texture = alvo_tx
+				_alinhar_sombra_cenario(pm.sp)
 	# Iluminação por localização, desacoplada de arte e colisão.
 	var c: Color = AmbienteLuz.exterior(_ambiente_luz, sim.minute, sim.clima) if _exterior_visivel() else AmbienteLuz.interior(_ambiente_luz, sim.loc, sim.minute)
 	luz.color = c
@@ -1387,7 +1404,7 @@ func redesenhar() -> void:
 const BORDAS := {
 	"fazenda":[0.26,0.06,"pervinca","samambaia"],
 	"pasto":[0.44,-0.10,"samambaia","pervinca"],
-	"vila":[0.52,0.11,"hibisco","pervinca"],
+	"vila":[0.29,0.11,"pervinca","samambaia"],
 	"nascente":[0.65,-0.08,"samambaia","junco"],
 	"riacho":[0.72,-0.14,"junco","samambaia"],
 	"mata_baobas":[0.67,-0.13,"samambaia","hibisco"],
@@ -1414,7 +1431,30 @@ func _vegetacao_sazonal(exterior: bool) -> void:
 		bordas[c].visible=exterior and _hash01(c.x,c.y,267)<limite and sim.lay.terreno(c)=="g" and not sim.lay.bloqueada(c)
 
 
+## Reservar a projeção das fachadas e objetos de uso, não só a célula do pé.
+## Coordenadas locais de mundo. O teste acontece uma vez, ao montar o mapa.
+func _projecoes_uso(l: Object) -> Array[Rect2]:
+	var zonas: Array[Rect2] = []
+	for o in l.objects:
+		if o.gatilhos.is_empty() and o.tipo not in ["casa","celeiro","cabana","galinheiro","estufa","ruina","oficina","mercearia","casa_teo"]:
+			continue
+		var grupo: Node2D = objetos_nodes.get(String(o.id))
+		if grupo == null:
+			continue
+		var corpo: Sprite2D = grupo.get_child(-1)
+		var area := corpo.get_rect()
+		area.position += grupo.position + corpo.position
+		zonas.append(area.grow(2.0))
+	return zonas
+
+func _invade_zona(area: Rect2, zonas: Array[Rect2]) -> bool:
+	for zona in zonas:
+		if area.intersects(zona):
+			return true
+	return false
+
 func _sub_bosque(l: Object) -> void:
+	var zonas := _projecoes_uso(l)
 	var ocupado := {}
 	for o in l.objects:
 		ocupado[Vector2i(o.x,o.y)] = true
@@ -1442,8 +1482,14 @@ func _sub_bosque(l: Object) -> void:
 			var sp := Sprite2D.new()
 			sp.texture=Art.tex(SPRITES[tipo].arte)
 			sp.centered=false
-			sp.offset=Vector2(-floori(sp.texture.get_width()*0.5),-sp.texture.get_height())
+			sp.offset=Apoio.deslocamento(sp.texture)
 			sp.position=sim._centro(c)+Vector2(-d.x*3,3)
+			var area := sp.get_rect()
+			area.position += sp.position
+			if _invade_zona(area,zonas):
+				sp.free()
+				continue
+			zonas.append(area)
 			sp.material=materiais_regionais[1 if tipo in ["junco","samambaia"] else 2]
 			mundo.add_child(sp)
 			bordas[c]=sp

@@ -27,6 +27,18 @@ static func recortar(im: Image, inferior: Dictionary) -> Image:
 				out.set_pixel(x,y,Color(0,0,0,0))
 	return out
 
+## A terra real aparece nas juntas e entre as pedras do largo. Usar a mesma
+## regra nos 16 recortes evita linhas no encontro dos tiles. Só no preparo
+## do material, antes de assar o mapa, sem filtro na cena ou nos personagens.
+static func _assentar_pedra(tile: Image) -> void:
+	for y in tile.get_height():
+		for x in tile.get_width():
+			var cor := tile.get_pixel(x,y)
+			if cor.a > 0.0:
+				# A junta escura recebe mais terra que a face da pedra.
+				cor.a *= lerpf(0.36, 0.64, smoothstep(0.28, 0.50, cor.v))
+				tile.set_pixel(x,y,cor)
+
 static func carregar() -> Dictionary:
 	var cfg: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/materiais_terreno.json"))
 	if not cfg is Dictionary:
@@ -68,5 +80,7 @@ static func carregar() -> Dictionary:
 		var recortes: Dictionary = {}
 		for k in CHAVES:
 			recortes[k] = recortar(imagens[k],baixo)
+			if id == "praca_f1":
+				_assentar_pedra(recortes[k])
 		saida[classe] = recortes
 	return saida

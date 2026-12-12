@@ -90,6 +90,27 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM34-H | Apoio, composição e comparação na mesma câmera"
+        run: |
+          mkdir -p qa_out/vila qa_out/mm34
+          export VILA_OUT="$GITHUB_WORKSPACE/qa_out/vila" MM34_OUT="$GITHUB_WORKSPACE/qa_out/mm34" MM34_RAIZ="$GITHUB_WORKSPACE"
+          timeout 60 "$GODOT" --headless --path godot -s res://scripts/tests/apoio_cenario_tests.gd 2>&1 | tee apoio_cenario.log
+          grep -qx APOIO_CENARIO_OK apoio_cenario.log
+          for cena in res://scripts/tests/composicao_vila_tests.gd "$GITHUB_WORKSPACE/tools/visitas_mm34.gd"; do
+            timeout 100 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s "$cena" 2>&1 | tee -a vila.log
+          done
+          grep -qx COMPOSICAO_VILA_OK vila.log
+          grep -qx VISITAS_OK vila.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' apoio_cenario.log vila.log; then exit 1; fi
+          for id in vila mercearia oficina; do test -s "$VILA_OUT/$id.png"; done
+          test -s "$MM34_OUT/porte.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harmonia-vila
+          path: |
+            qa_out/vila/*.png
+            qa_out/mm34/porte.png
+            qa_out/mm34/praca.png
       - name: "MM17 - modos e dificuldades integrados, save v11 e criacao"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/carreira_integracao_tests.gd 2>&1 | tee carreira_integracao.log
@@ -516,11 +537,10 @@ jobs:
           export MM34_OUT="$GITHUB_WORKSPACE/qa_out/mm34" MM34_RAIZ="$GITHUB_WORKSPACE"
           python tools/check_apoio_mm34.py > "$MM34_OUT/apoio.json"
           diff -u Obsidian/evidencias/mm34/apoio.json "$MM34_OUT/apoio.json"
-          for cena in res://scripts/tests/mm34_tests.gd "$GITHUB_WORKSPACE/tools/visitas_mm34.gd" "$GITHUB_WORKSPACE/tools/regua_mm34.gd"; do
+          for cena in res://scripts/tests/mm34_tests.gd "$GITHUB_WORKSPACE/tools/regua_mm34.gd"; do
             timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s "$cena" 2>&1 | tee -a mm34.log
           done
           grep -Eq "^MM34 checks=[1-9][0-9]* falhas=0$" mm34.log
-          grep -qx VISITAS_OK mm34.log
           grep -qx REGUA_NATIVA_OK mm34.log
           test -s "$MM34_OUT/regua_nativa.png"
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm34.log; then exit 1; fi
