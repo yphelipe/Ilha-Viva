@@ -142,3 +142,6 @@ Consultar Obsidian/MM32_LAR_E_TRILHAS.md. Testar votos, convite de moradia e ado
 ## Identidade cromática e variedade controlada (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_CROMATICA.md e godot/data/identidade_regioes.json. Diferenciar regiões, edifícios, interiores, objetos, elenco e UI por material, forma, função e cores coerentes, sem saturação excessiva ou filtros que substituam a arte. Paleta base comum com acentos locais contidos. Comparar cenas fixas no zoom real; revisão humana obrigatória. Toda arte de produção PixelLab, com reserva, tetos, procedência e aprovação vigentes. A iluminação regional é candidata, não aprovação de novas famílias. Preservar o trabalho concorrente e executar regioes_visuais_tests.gd.
+
+## MM33 | Circuitos e paisagens
+Consultar Obsidian/MM33_CIRCUITOS.md. Preservar dez perfis de vegetação, soleiras e circulação. Comparar as dez câmeras com a mesma iluminação, checar marcha por distância e contato de ferramentas. Executar mm33_tests.gd, regioes_visuais_tests.gd e a auditoria do elenco. Em Planejar → Rotas → Vola e Tovo, validar alimentação coletiva sem débito parcial, debulha na cozinha e descanso compartilhado entre habitats. Não repetir nem promover pilotos pendentes. A areia, os dois retratos, o pilão e o cípero estão em avaliação externa.

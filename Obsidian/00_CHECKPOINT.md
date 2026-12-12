@@ -1,5 +1,8 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM33 | Circuitos e paisagens
+Base MM32-J4 4f56368, produção 124774e, jogo e41b50e. [Guia e avaliações](MM33_CIRCUITOS.md). Planejar → Rotas → Vola e Tovo. Saldo 844,6 conciliado, reserva 300. Não repetir pedidos. Conferir CI e boot do checkpoint. As aprovações seguem com Yan.
+
 ## MM32 | Lar e trilhas
 Base integrada 82322f6 + identidade fcd01a2, PixelLab 7f4424d e jogo 268b1d3. [Roteiro, comparações e limites](MM32_LAR_E_TRILHAS.md). Saldo 856,6, reserva 300, zero pendências de processamento. Yan avalia Lúcia e Mialy. Ver CI e boot deste checkpoint. As notas MM31 abaixo são históricas.
 

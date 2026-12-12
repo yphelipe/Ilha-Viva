@@ -55,3 +55,6 @@ Ler Obsidian/MM32_RECEITAS_FLEXIVEIS.md. Grupos explícitos e disjuntos, planeja
 ### MM32-J2 | Processamento artesanal
 
 Ler Obsidian/MM32_BENEFICIO_MISTO.md. Separar consulta de reserva; somar débitos de lotes mistos, preservar qualidade e vagas, recolher apenas saídas prontas selecionadas, rejeitar fila obsoleta e salvar após transação. Conferir calendário derivado da fila e executar beneficio_misto_tests.gd e obras_prop_tests.gd. Não aumentar capacidade ou rendimento sem prova de economia e migração.
+
+## MM33 | Circuitos e paisagens
+Consultar Obsidian/MM33_CIRCUITOS.md. Preservar dez perfis de vegetação, soleiras e circulação. Comparar as dez câmeras com a mesma iluminação, checar marcha por distância e contato de ferramentas. Executar mm33_tests.gd, regioes_visuais_tests.gd e a auditoria do elenco. Em Planejar → Rotas → Vola e Tovo, validar alimentação coletiva sem débito parcial, debulha na cozinha e descanso compartilhado entre habitats. Não repetir nem promover pilotos pendentes. A areia, os dois retratos, o pilão e o cípero estão em avaliação externa.
