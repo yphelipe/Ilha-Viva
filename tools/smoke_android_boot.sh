@@ -3,7 +3,7 @@
 set -euo pipefail
 APK="$1"
 OUT="$2"
-PKG=com.ynoviq.fazenda.fatia
+PKG=com.ynoviq.fazenda.vila34h
 mkdir -p "$OUT"
 adb wait-for-device
 adb shell getprop ro.product.cpu.abilist | tee "$OUT/abi.txt"
