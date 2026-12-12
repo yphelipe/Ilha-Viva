@@ -125,35 +125,37 @@ func _init() -> void:
 	check(w.carregar("user://mm11_res.json") == "" and w.estado_reservatorio() == "cheio" and w.bloqueada(Vector2i(rx, ry)), "save/reload: reservatorio ativo e cheio, colisao restaurada")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://mm11_res.json"))
 	# MM11-C lagoa: taboas so na margem (grama tocando a agua), sem colisao, com arte e em quantidade natural (>=4, espacadas)
-	var tabs: Array = []
-	for o in u.lay.objects:
-		if String(o.tipo) in ["taboa", "junco"] and int(o.x) < 40:      # lagoa da fazenda; a lagoa do povoado (MM12-ID) tem a sua contagem no mm12
-			tabs.append(o)
-	check(tabs.size() >= 4 and tabs.size() <= 12, "taboas da lagoa em quantidade natural (%d)" % tabs.size())
-	var margem_ok: bool = true
-	var livre_ok: bool = true
-	var espaco_ok: bool = true
-	for i in range(tabs.size()):
-		var c := Vector2i(int(tabs[i].x), int(tabs[i].y))
-		var toca: bool = false
-		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-			if u.lay.terreno(c + d) == "w":
-				toca = true
-		if u.lay.terreno(c) != "g" or not toca:
-			margem_ok = false
-		if u.bloqueada(c) or not (tabs[i].bloqueia as Array).is_empty():
-			livre_ok = false
-		for j in range(i):
-			if absi(int(tabs[j].x) - c.x) + absi(int(tabs[j].y) - c.y) < 3:
-				espaco_ok = false
-	check(margem_ok, "taboas ficam so em grama encostada na agua")
-	check(livre_ok, "taboas nao bloqueiam passagem (decoracao como a flor)")
-	check(espaco_ok, "taboas espacadas (sem manchas repetidas coladas)")
+	for vale in [false,true]:
+		# Mesma régua de margem e espaçamento na lagoa antiga e no novo rio ao sul.
+		var tabs: Array = []
+		for o in u.lay.objects:
+			if String(o.tipo) in ["taboa", "junco"] and int(o.x) < 40 and (int(o.y) >= 38) == vale:
+				tabs.append(o)
+		check(tabs.size() >= 4 and tabs.size() <= 12, "taboas da lagoa em quantidade natural (%d)" % tabs.size())
+		var margem_ok: bool = true
+		var livre_ok: bool = true
+		var espaco_ok: bool = true
+		for i in range(tabs.size()):
+			var c := Vector2i(int(tabs[i].x), int(tabs[i].y))
+			var toca: bool = false
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				if u.lay.terreno(c + d) == "w":
+					toca = true
+			if u.lay.terreno(c) != "g" or not toca:
+				margem_ok = false
+			if u.bloqueada(c) or not (tabs[i].bloqueia as Array).is_empty():
+				livre_ok = false
+			for j in range(i):
+				if absi(int(tabs[j].x) - c.x) + absi(int(tabs[j].y) - c.y) < 3:
+					espaco_ok = false
+		check(margem_ok, "taboas ficam so em grama encostada na agua")
+		check(livre_ok, "taboas nao bloqueiam passagem (decoracao como a flor)")
+		check(espaco_ok, "taboas espacadas (sem manchas repetidas coladas)")
 	check(load("res://art/sprites/taboa_a.png") != null and load("res://art/sprites/ninfeia_a.png") != null and load("res://art/sprites/junco_b.png") != null and load("res://art/sprites/ninfeia_b.png") != null, "arte PixelLab da taboa e da ninfeia presente")
 	# MM11-6 povoado: mapa continuo a leste, ligado pela estrada, sem portal/teleporte
 	var v = FarmSim.new()
 	var VL = v.lay
-	check(VL.w == 128 and VL.h == 38, "mapa estendido a leste (80x26), ao sul (H1: 80x38) e a mata (MM21: 128x38): fazenda + povoado + patio da oficina + terras do sul + Mata dos Baobas, mundo continuo")
+	check(VL.w == 128 and VL.h == 56, "mapa estendido a leste (80x26), ao sul (H1: 80x38) e a mata (MM21: 128x38) e o vale (MM24: 128x56): fazenda + povoado + patio da oficina + terras do sul + Mata dos Baobas, mundo continuo")
 	var porta_teo := Vector2i(Moradores.DADOS.teo.entrada[0], Moradores.DADOS.teo.entrada[1])
 	var merc: Dictionary = {}
 	var casa_teo: Dictionary = {}

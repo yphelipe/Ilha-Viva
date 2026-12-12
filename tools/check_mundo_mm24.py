@@ -1,6 +1,7 @@
 """Rotas estáticas e planta técnica. O movimento contínuo é testado no Godot."""
 from collections import Counter, deque
 from itertools import product
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -31,21 +32,29 @@ def alcance(d, obras, irrigacao, recursos, interditadas=()):
 
 def conferir(d):
     from check_plantas_funcionais import validar_estrutura
+    # Geometria e IDs do save anterior à expansão (ec56892).
+    legado = json.dumps([d['rows'][:38],d['objects'][:769]],sort_keys=True,separators=(',',':'))
+    assert hashlib.sha256(legado.encode()).hexdigest() == "057fda2ce92680f5c9e6c543898437ce75a1d68164600760f19f112b6d925fcd"
     sala = d['salas']['mercearia']
     assert not validar_estrutura('mercearia',sala,sala['estrutura'])
     m = d['mundo']
     assert json.loads(json.dumps(compilar(d))) == m
-    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=526,R=85,L=43,N=37)
+    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=2159,R=85,L=43,N=37)
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0
     for obras,irrigacao,recursos in product(configuracoes(projetos),[False,True],[False,True]):
         dist = alcance(d,obras,irrigacao,recursos)
         for nome,c in m['destinos'].items():
             assert tuple(c) in dist, (nome,obras,irrigacao,recursos)
+        for o in d['objects'][769:]:
+            if o['tipo'] in ('pomar','galhada') or o['gatilhos']:
+                assert any((o['x']+dx,o['y']+dy) in dist for dx,dy in DIRECOES), o['id']
         for corpo in m['corpos']:
             assert any((x+dx,y+dy) in dist for y,r in enumerate(m['agua']) for x,t in enumerate(r)
                        if t == corpo for dx,dy in DIRECOES), corpo
         n += 1
+    for acesso in [(24,38),(39,38)]:
+        assert (44,45) in alcance(d,{},False,True,[acesso])
     for ponte in [(77,19),(99,11)]:
         assert (116,23) in alcance(d,{},False,True,[ponte])
     print('MUNDO_MM24_OK', n, 'estados', len(m['destinos']), 'destinos', len(m['corpos']), 'corpos')
@@ -54,11 +63,11 @@ def conferir(d):
 def planta(d,arquivo):
     # Diagrama da malha, sem sprites de jogo. Uma unidade corresponde a um tile.
     m = d['mundo']
-    cores = dict(F='#c8d69f',P='#d1bd88',V='#efd8ac',N='#99c1ae',M='#87ae78',R='#649984',A='#c6ad89',C='#f2dfae')
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 534">',
+    cores = dict(F='#c8d69f',P='#d1bd88',V='#efd8ac',N='#99c1ae',M='#87ae78',R='#649984',A='#c6ad89',C='#f2dfae',D='#bad594',B='#dec191')
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 714">',
            '<rect width="100%" height="100%" fill="#192e33"/>',
            '<g fill="#fff6e3" font-family="sans-serif" font-size="15">',
-           '<text x="30" y="32" font-size="20">Ilha Viva   /   Planta de circulação     ·     Norte ↑     ·     128 × 38</text>',
+           '<text x="30" y="32" font-size="20">Ilha Viva   /   Planta de circulação     ·     Norte ↑     ·     128 × 56</text>',
            '<g transform="translate(30 52) scale(10)">']
     for y,r in enumerate(d['rows']):
         for x,t in enumerate(r):
@@ -72,8 +81,8 @@ def planta(d,arquivo):
     for i,(nome,(x,y)) in enumerate(m['destinos'].items(),1):
         cx,cy = 35+10*x,57+10*y
         svg.append(f'<circle cx="{cx}" cy="{cy}" r="10" fill="#9a4631"/><text x="{cx}" y="{cy+5}" text-anchor="middle" font-size="13">{i}</text>')
-        svg.append(f'<text x="{30+183*((i-1)%7)}" y="{463+25*((i-1)//7)}">{i}  {nome.capitalize()}</text>')
-    svg.append('<text x="30" y="518" font-size="13">Traços claros indicam caminhos. Pegadas escuras indicam obstáculos iniciais. A água está em azul.</text></g></svg>')
+        svg.append(f'<text x="{30+183*((i-1)%7)}" y="{640+25*((i-1)//7)}">{i}  {nome.capitalize()}</text>')
+    svg.append('<text x="30" y="705" font-size="13">Traços claros indicam caminhos. Pegadas escuras indicam obstáculos iniciais. A água está em azul.</text></g></svg>')
     Path(arquivo).write_text('\n'.join(svg))
 
 

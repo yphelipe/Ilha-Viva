@@ -81,7 +81,7 @@ func rodar() -> void:
 	var s = FarmSim.new()
 	var L: Object = s.lay
 	# ---- estrutura: mapa estendido, regiao declarada, identidade e densidade
-	check(L.w == 128 and L.h == 38 and L.rows.size() == 38 and String(L.rows[0]).length() == 128, "mapa 128x38 (80 colunas antigas + 48 da Mata dos Baobas)")
+	check(L.w == 128 and L.h == 56 and L.rows.size() == 56 and String(L.rows[0]).length() == 128, "mapa 128x56 (Mata dos Baobás preservada e Vale do Sul)")
 	var novos: Array = []
 	for o in L.objects:
 		if String(o.id).begins_with("mb_"):
@@ -229,9 +229,10 @@ func rodar() -> void:
 		if v == "teo_lago_mata" and dia_lago == 0:
 			dia_lago = d
 	check(dia_enseada > 0 and dia_lago > 0, "agenda do Teo seleciona as visitas a mata (dias %d e %d)" % [dia_enseada, dia_lago])
-	for par in [[dia_enseada, Vector2i(93, 27), 421.0], [dia_lago, Vector2i(108, 10), 451.0]]:
+	for par in [[dia_enseada, Vector2i(93, 27), 421.0], [dia_lago, Vector2i(108, 10), 451.0], [9, Vector2i(45,45),421.0], [23, Vector2i(21,52),841.0]]:
 		var s3 = FarmSim.new()
 		s3.day = int(par[0])
+		s3.clima = "sol"
 		s3.vizinhos.novo_dia(int(par[0]))
 		s3.loc = "fazenda"
 		s3.pos = FarmSim._centro(Vector2i(2, 2))
@@ -249,7 +250,7 @@ func rodar() -> void:
 					salto = maxf(salto, p.distance_to(anterior))
 				anterior = p
 				chegou = s3.vizinhos.celula("teo") == Vector2i(par[1])
-		check(chegou, "Teo caminha ate a mata no dia %d: celula %s em %.0f s (sem teleporte, salto max %.1f px)" % [int(par[0]), str(par[1]), t, salto])
+		check(chegou, "Teo caminha ate o destino no dia %d: celula %s em %.0f s (sem teleporte, salto max %.1f px)" % [int(par[0]), str(par[1]), t, salto])
 		check(salto <= 3.6, "Teo nao teleporta no percurso longo (salto max %.2f px)" % salto)
 	# ---- MM21-F: aloe colhido nao some - mostra sprite f2 (sem espiga) com mesma base; objeto segue condicionado ao recurso
 	var f1: Texture2D = load("res://art/sprites/aloe_f1.png")
@@ -312,7 +313,7 @@ func mundo() -> void:
 			var corpo: Dictionary = s.lay.corpo_agua(c)
 			if not corpo.is_empty():
 				contagem[corpo.id] = contagem.get(corpo.id,0)+1
-	check(contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":526},"máscaras da hidrografia")
+	check(contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":2159},"máscaras da hidrografia")
 	check(s.lay.habitat(Vector2i(56,30)) == "enseada" and s.lay.habitat(Vector2i(68,1)) == "lagoa","costa oeste e nascente")
 	check(s.lay.habitat(s.lay.spawn) == "" and s.lay.regiao(Vector2i(-1,0)).is_empty(),"fora da água e do mundo")
 	for clima in ["chuva","neve"]:
@@ -320,6 +321,12 @@ func mundo() -> void:
 		s.clima = clima
 		s.pos = FarmSim._centro(Vector2i(77,19))
 		for nome in ["clareira","lago","pedral","barril","enseada","estrada"]:
+			var xy: Array = s.lay.mundo.destinos[nome]
+			var fim := Vector2i(xy[0],xy[1])
+			var rota := caminho(s,s.celula(),fim)
+			check(not rota.is_empty() and andar(s,rota) and s.celula() == fim,"percurso "+nome+" em "+clima)
+		s.pos = FarmSim._centro(Vector2i(24,29))
+		for nome in ["pomar","fonte","curva","foz","rancho","pasto"]:
 			var xy: Array = s.lay.mundo.destinos[nome]
 			var fim := Vector2i(xy[0],xy[1])
 			var rota := caminho(s,s.celula(),fim)

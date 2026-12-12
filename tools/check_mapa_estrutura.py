@@ -8,7 +8,7 @@ D = json.loads((Path(__file__).resolve().parents[1] / "godot/data/farm_layout.js
 DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
 O = {o["id"]:o for o in D["objects"]}
 assert len(O) == len(D["objects"])
-assert D["w"] == 128 and D["h"] == 38   # MM21: +48 colunas a leste (Mata dos Baobas)
+assert D["w"] == 128 and D["h"] == len(D["rows"]) == 56   # MM24: +18 linhas ao sul
 assert all(len(r)==D["w"] for r in D["rows"])
 def terreno(c):
     x,y=c

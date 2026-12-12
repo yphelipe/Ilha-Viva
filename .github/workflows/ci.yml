@@ -190,7 +190,7 @@ jobs:
           grep -qx MUTIRAO_OK mutirao.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mutirao.log; then exit 1; fi
           node tools/auditar_mundo_mm24.mjs > qa_out/mundo_mm24.json
-      - name: "MM21 - Mata dos Baobas (regiao leste): mapa 128x38, trilhas, coleta, caminhada de entrada e retorno, save, Teo, sem fileiras"
+      - name: "MM21 - Mata dos Baobas (regiao leste): mapa 128x56, trilhas, coleta, caminhada de entrada e retorno, save, Teo, sem fileiras"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mata_baobas_tests.gd 2>&1 | tee mata.log
           grep -qx MATA_BAOBAS_OK mata.log
@@ -436,7 +436,7 @@ jobs:
           timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_mata.gd -- --saida="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee regioes.log
           grep -qx MATA_CAPTURA_OK regioes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mutirao_ui.log regioes.log; then exit 1; fi
-          for foto in mutirao_quadro mutirao_bento mutirao_lucia mm24_fazenda mm24_pasto mm24_vila mm24_nascente 03_clareira 05_acampamento 06_margem_lago 07_enseada; do
+          for foto in mutirao_quadro mutirao_bento mutirao_lucia mm24_fazenda mm24_pasto mm24_vila mm24_nascente 03_clareira 05_acampamento 06_margem_lago 07_enseada vale_fonte vale_rancho vale_foz vale_pomar vale_curva vale_restaurado; do
             test -s "qa_out/$foto.png"
           done
           test -s qa_out/manejo_mm23.png

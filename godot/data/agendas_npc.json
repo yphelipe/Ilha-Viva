@@ -190,6 +190,49 @@
         0,
         3
       ]
+    },
+    {
+      "id": "teo_rancho",
+      "morador": "teo",
+      "prioridade": 65,
+      "dias_estacao": [
+        9,
+        23
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            45,
+            45
+          ]
+        },
+        {
+          "de": 720,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 840,
+          "cell": [
+            21,
+            52
+          ]
+        },
+        {
+          "de": 1020,
+          "cell": null
+        }
+      ]
     }
   ]
 }

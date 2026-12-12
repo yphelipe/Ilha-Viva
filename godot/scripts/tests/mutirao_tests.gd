@@ -126,6 +126,7 @@ func rodar() -> void:
 		check(s.contexto().tipo != "refeicao_mata" or not s.usar().ok,"sem duplicar após carregar")
 	frente("mercearia",4,8)
 	check(M.disponivel(s,"lucia"),"reabastecimento")
+	vale()
 	print("MUTIRAO checks=",checks," falhas=",falhas)
 	if not falhas:
 		print("MUTIRAO_OK")
@@ -157,3 +158,73 @@ func rotas() -> void:
 		check(s.guia.indicar(s).begins_with("Chegou"),"chegada "+id)
 	s.pos = origem
 	check(s.para_dict() == d and s.de_dict(d) == "" and s.guia.destino == "","orientação é temporária")
+
+func vale() -> void:
+	s = F.new()
+	s.day = 31
+	s.clima = "sol"
+	frente("fazenda",19,41)
+	check(s.contexto().tipo == "colher_fruta" and s.usar().ok and not s.usar().ok,"safra sem duplicar")
+	frente("fazenda",11,43)
+	check(s.contexto().tipo == "ler","orientação antes de plantar")
+	frente("fazenda",44,45)
+	check(s.contexto().tipo == "conhecer_vale" and s.usar().ok,"início no varal")
+	retomar()
+	frente("fazenda",11,43)
+	s.tool_idx = D.TOOLS.find("regador")
+	s.water = 6
+	s.inv.madeira = 1
+	check(not s.usar().ok and s.water == 6,"madeira insuficiente")
+	s.inv.madeira = 6
+	s.day = 85
+	check(not s.usar().ok and s.inv.madeira == 6,"inverno")
+	s.day = 31
+	s.water = 0
+	s.clima = "sol"
+	check(not s.usar().ok and s.inv.madeira == 6,"sem água")
+	s.habitats.enseada = {"carpa":0.0,"bagre":0.0,"truta":0.0}
+	s.habitats.mata = s.habitats.enseada.duplicate()
+	var controle: int = s.previsao_pesca("enseada").amanha
+	for ponto in [[11,43,"nascente"],[13,49,"curva"],[20,52,"foz"]]:
+		frente("fazenda",ponto[0],ponto[1])
+		s.tool_idx = D.TOOLS.find("regador")
+		s.clima = "chuva" if ponto[2] == "nascente" else "sol"
+		check(s.contexto().tipo == "recuperar_margem" and s.usar().ok,"plantio "+ponto[2])
+		check(s.contexto().tipo == "ler" and not s.lay.ativo("vs_"+ponto[2]+"0"),"espera a noite")
+		if ponto[2] == "nascente":
+			check(s.water == 0,"chuva dispensa rega")
+			s.water = 6
+	check(s.inv.madeira == 0 and s.water == 0,"custos exatos")
+	retomar()
+	var base: Dictionary = s.para_dict()
+	for par in [["vale_visita",0],["vale_plantio_foz",32],["vale_plantio_falso",31]]:
+		var ruim := base.duplicate(true)
+		ruim.progresso.stats[par[0]] = par[1]
+		check(s.de_dict(ruim) != "" and s.para_dict() == base,"rejeita "+par[0])
+	var previsao: int = s.previsao_pesca("enseada").amanha
+	s.dormir(false)
+	check(previsao > controle and s.previsao_pesca("enseada").hoje == previsao and s.previsao_pesca("mata").hoje == controle,"recuperação apenas na costa")
+	for id in ["nascente","curva","foz"]:
+		check(s.lay.ativo("vs_"+id+"0"),"margem visível "+id)
+	# Pressão fixa por espécie, sem simular venda ou renda de uma carreira.
+	const Lagoa = preload("res://scripts/sim/lagoa_peixes.gd")
+	const Vale = preload("res://scripts/sim/vale_sul.gd")
+	var normal := Lagoa.novo(0)
+	var protegido := normal.duplicate()
+	var totais := [0,0]
+	var limites := true
+	for noite in range(1,337):
+		for idx in 2:
+			var estoque: Dictionary = [normal,protegido][idx]
+			for especie in Lagoa.ESPECIES:
+				var retirada := mini(2,int(estoque[especie]))
+				totais[idx] += retirada
+				estoque[especie] -= retirada
+			Lagoa.noite(estoque,0)
+			if idx == 1:
+				Vale.recuperar(estoque,s.prog.stats,s.day+noite)
+		for especie in Lagoa.ESPECIES:
+			limites = limites and normal[especie] >= 0 and normal[especie] <= Lagoa.capacidade(especie,0) and protegido[especie] >= 0 and protegido[especie] <= Lagoa.capacidade(especie,0)
+		if noite in [28,112,336]:
+			print("VALE dias=",noite," capturas sem/com recuperação=",totais)
+			check(limites and totais[0] <= totais[1] and totais[1] <= 6*noite,"capacidade e pressão em %d dias" % noite)

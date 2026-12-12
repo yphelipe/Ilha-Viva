@@ -20,6 +20,13 @@ const PONTOS := [
 	["09_pedral", Vector2i(121, 16), "cima"],
 	["10_costa_leste", Vector2i(112, 30), "baixo"],
 ]
+const VALE := [
+	["vale_fonte",Vector2i(11,43),"cima"],
+	["vale_rancho",Vector2i(44,45),"cima"],
+	["vale_foz",Vector2i(20,52),"cima"],
+	["vale_pomar",Vector2i(19,41),"cima"],
+	["vale_curva",Vector2i(13,49),"cima"],
+]
 const PONTOS_BORDA := [   # comparativo antes/depois da quebra de fileiras (cinturoes de borda do mapa original)
 	["b1_borda_oeste", Vector2i(5, 8), "esq"],
 	["b2_borda_norte", Vector2i(16, 4), "cima"],
@@ -79,5 +86,39 @@ func rodar() -> void:
 			s.tick_mundo(0.1)
 			await process_frame
 		await foto(String(p[0]))
+	if lista == PONTOS:
+		s.day = 31
+		s.clima = "sol"
+		s.inv.madeira = 6
+		s.water = 9
+		for p in VALE:
+			s.pos = s._centro(p[1])
+			s.facing = p[2]
+			s.minute = 600.0
+			await foto(p[0])
+		if main.world.objetos_nodes.vs_nascente0.visible:
+			quit(1)
+			return
+		for i in [1,0,4,2]:
+			s.pos = s._centro(VALE[i][1])
+			s.tool_idx = Defs.TOOLS.find("mao" if i == 1 else "regador")
+			if not s.usar().ok:
+				push_error("Ação no vale falhou em " + VALE[i][0])
+				quit(1)
+				return
+		s.dormir(false)
+		s.loc = "fazenda"
+		s.pos = s._centro(VALE[0][1])
+		s.facing = "cima"
+		s.tool_idx = Defs.TOOLS.find("mao")
+		s.minute = 600.0
+		await create_timer(1.7).timeout
+		await foto("vale_restaurado")
+		if not main.world.objetos_nodes.vs_nascente0.visible:
+			quit(1)
+			return
+	main.queue_free()
+	await process_frame
+	await process_frame
 	print("MATA_CAPTURA_OK")
 	quit()

@@ -533,7 +533,7 @@ func _desenha_terreno() -> void:
 			terreno.draw_texture(tmo, Vector2(c.x * T, c.y * T))
 	_sincroniza_cultivos()
 
-## MM11-C | Ninfeias (PixelLab): so sobre agua com 4 vizinhas de agua (nunca na margem), esparsas e por trechos (ruido), com folga entre elas. Decoracao de chao: sem colisao nem efeito na pesca.
+## MM11-C | Ninfeias (PixelLab): só em água doce com 8 vizinhas de água (nunca na margem), esparsas e por trechos (ruido), com folga entre elas. Decoracao de chao: sem colisao nem efeito na pesca.
 func _desenha_ninfeias(L: Object) -> void:
 	var txs: Array = [Art.tex("sprites/ninfeia_a"), Art.tex("sprites/ninfeia_b")]
 	if txs[0] == null or txs[1] == null:
@@ -542,7 +542,7 @@ func _desenha_ninfeias(L: Object) -> void:
 	for y in range(1, L.h - 1):
 		for x in range(1, L.w - 1):
 			var c := Vector2i(x, y)
-			if L.terreno(c) != "w":
+			if L.terreno(c) != "w" or L.habitat(c) == "enseada":
 				continue
 			var interior: bool = true
 			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1)]:

@@ -17,6 +17,9 @@ def ativo(o,obras,irrigacao,recursos):
     c=o.get("cond","")
     if not c: return True
     if c=="irrigacao": return irrigacao
+    if c.startswith("margem:"):
+        assert not o["bloqueia"] and not o["gatilhos"]
+        return False
     if c.startswith("recurso:"): return recursos
     neg=c.startswith("!")
     tipo,_,alvo=c.lstrip("!").partition(":")

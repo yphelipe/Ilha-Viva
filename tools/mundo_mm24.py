@@ -14,6 +14,8 @@ ZONAS = {
     'M': ('mata_baobas','Mata dos Baobás','Trilhas e coleta',[(83,19),(94,9),(99,11),(97,22)],['teo']),
     'R': ('riacho','Alto do riacho','Lago da mata',[(108,10),(123,5)],['teo']),
     'A': ('acampamento','Acampamento','Pedral e repouso',[(116,23),(121,15)],[]),
+    'D': ('vale_sul','Vale do Sul','Pomar e recuperação das margens',[(10,41),(21,44),(24,50),(1,46)],['teo']),
+    'B': ('rancho','Rancho da Foz','Pesca e conservação',[(40,45),(46,45),(37,49)],['teo']),
     'C': ('costa','Costa','Pesca costeira',[(52,30),(70,30),(93,27),(106,30),(123,32),(100,33),(101,32)],['teo']),
 }
 # O corpo inteiro pertence ao mesmo estoque, mesmo se passar de uma região a outra.
@@ -27,6 +29,7 @@ DESTINOS = {
     'casa':[7,8], 'mercearia':[50,18], 'oficina':[69,19], 'teo':[60,12], 'praca':[60,19],
     'nascente':[66,9], 'pasto':[24,29], 'estrada':[77,19], 'clareira':[99,11],
     'lago':[108,10], 'enseada':[93,27], 'acampamento':[116,23], 'pedral':[121,15], 'barril':[118,22], 'banco':[114,26],
+    'rancho':[44,45], 'fonte':[11,43], 'curva':[13,49], 'foz':[20,52], 'pomar':[19,41],
 }
 
 def compilar(d):

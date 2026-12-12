@@ -3,7 +3,8 @@ extends RefCounted
 const NOMES := {"casa":"Casa","mercearia":"Mercearia","oficina":"Oficina","teo":"Casa de Teo",
 	"praca":"Quadro","nascente":"Nascente","pasto":"Terras do sul","estrada":"Estrada",
 	"clareira":"Clareira","lago":"Lago da mata","enseada":"Enseada","acampamento":"Acampamento",
-	"pedral":"Pedral","barril":"Barril","banco":"Banco da mata"}
+	"pedral":"Pedral","barril":"Barril","banco":"Banco da mata",
+	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul"}
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}
 var destino := ""
 var distancias := {}

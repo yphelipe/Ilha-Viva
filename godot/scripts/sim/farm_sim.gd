@@ -1,6 +1,7 @@
 extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
+const Vale = preload("res://scripts/sim/vale_sul.gd")
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Receitas = preload("res://scripts/sim/receitas.gd")
@@ -150,6 +151,8 @@ func aplicar_inicio(id: String) -> bool:
 
 ## Objetos condicionais do layout (MM11): o reservatorio so existe depois de comprar a rede de gotejo.
 func _cond_layout(c: String) -> bool:
+	if c.begins_with("margem:"):
+		return Vale.maduro(prog.stats,day,c.trim_prefix("margem:"))
 	if c == "irrigacao":
 		return prog.nivel_mel("irrigacao") > 0
 	if c.begins_with("recurso:"):
@@ -877,6 +880,9 @@ func contexto() -> Dictionary:
 	if zi >= 0:
 		return _ctx_zebu(zi)
 	var g: Dictionary = lay.gatilho(c)
+	var vale := Vale.contexto(self,g.get("obj",""))
+	if not vale.is_empty():
+		return vale
 	var apoio := Mutirao.contexto(self,g.get("obj",""))
 	if not apoio.is_empty():
 		return apoio
@@ -1264,6 +1270,16 @@ func usar() -> Dictionary:
 			pescas += 1
 			pescas_hoje += 1
 			_pesca_seed = (day * 7919 + int(minute) * 31 + pescas * 104729) & 0x7fffffff
+		"conhecer_vale":
+			prog.stats[Vale.INICIO] = day
+			log.append("aviso:Regador e 2 madeiras por placa. Fonte, curva e foz.")
+		"recuperar_margem":
+			if not _gastar("madeira",2):
+				return {"tipo":tipo,"ok":false,"motivo":"sem_madeira"}
+			water -= int(ctx.agua)
+			prog.stats[Vale.PREFIXO + ctx.trecho] = day
+			ganha_xp("coleta",4)
+			log.append("aviso:Mudas protegidas! Veja a margem amanhã.")
 		"instalar_suporte":
 			prog.stats[Mutirao.INSTALADO] = day
 			log.append("aviso:Barril pronto! Lúcia recebe milho e ovo na mercearia.")
@@ -1530,6 +1546,8 @@ func previsao_pesca(local: String) -> Dictionary:
 	var estoque := _populacao(local).duplicate()
 	var hoje := LagoaPeixes.total_pescavel(estoque)
 	LagoaPeixes.noite(estoque,prog.nivel_mel("lagoa") if local == "lagoa" else 0)
+	if local == "enseada":
+		Vale.recuperar(estoque,prog.stats,day+1)
 	return {"nome":LagoaPeixes.NOMES[local], "hoje":hoje, "amanha":LagoaPeixes.total_pescavel(estoque),
 		"valor":roundi(float(valor)/soma) if soma else 0,
 		"comum":LagoaPeixes.ESPECIES[w.find(w.max())] if soma else ""}
@@ -2013,6 +2031,8 @@ func cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Di
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
 	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima, feira_evento() if feira_aberta() else {})
+	if id == "teo" and loc == "fazenda" and _perto_do_morador(id) and lay.regiao(alvo()).get("id") in ["vale_sul","rancho"]:
+		r.texto = "Olhe a água entre os juncos. Viu os filhotes? A gente fez bem em cuidar daqui." if Vale.total(prog.stats,day) == 3 else "Ali no varal deixei mudas de junco. É onde os peixes pequenos se escondem."
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -2278,6 +2298,7 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 
 func _motivo(tipo: String) -> String:
 	match tipo:
+		"recuperar_margem": return "solo_congelado" if estacao() == 3 else ("sem_madeira" if int(inv.get("madeira",0)) < 2 else "regador_vazio")
 		"regar": return "regador_vazio"
 		"plantar": return "fora_de_epoca" if not planta_em_epoca(cultura_para_plantar()) else "sem_sementes"
 		"colher": return "ainda_crescendo"
@@ -2307,6 +2328,8 @@ func dormir(tarde: bool) -> void:
 	LagoaPeixes.noite(_lagoa(), prog.nivel_mel("lagoa"))
 	for local in habitats:
 		LagoaPeixes.noite(habitats[local],0)
+		if local == "enseada":
+			Vale.recuperar(habitats[local],prog.stats,day+1)
 	var proximo_clima: String = clima_forcado if clima_forcado != "" else clima_do_dia(day + 1)
 	var proxima_estacao: int = estacao(day + 1)
 	for c in soil.keys():
@@ -2672,6 +2695,8 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Vale.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "restauração inválida"
 	if not Mutirao.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "mutirão inválido"
 	if d.has("nabo_selecionado") or int(d.versao) == Defs.SAVE_VERSION_QUALIDADE:

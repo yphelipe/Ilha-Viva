@@ -11,6 +11,7 @@ var spawn: Vector2i = Vector2i.ZERO
 var expansoes: Array = []        # [{id, nivel, rect:[x0,y0,x1,y1]}]: gramado reservado que vira canteiro ('f') com a melhoria 'roca'
 var interior: Dictionary = {}    # sala "casa": {w,h,rows,objetos,cama:[x,y],porta:[x,y]}
 var salas: Dictionary = {}       # MM12-1: salas extras (id -> {nome,w,h,rows,arte,objetos,saida,spawn,fora,balcao,abre,fecha}); "casa" continua em `interior`
+var _gatilhos: Dictionary = {}  # célula -> ações em ordem de layout, com condições avaliadas na consulta
 var _block: Dictionary = {}
 var _block_alt: Dictionary = {}   # MM17-H1: celula -> ids adicionais (objetos condicionais que trocam de lugar: ruina/cabana, canteiro/celeiro compartilham pegada)
 var lotes: Dictionary = {}        # MM17-H1: lotes de obra reservados {id: {nome, rect:[x0,y0,x1,y1]}} (rect inclui pegada + 2 linhas de calcada)
@@ -59,11 +60,21 @@ func habitat(c: Vector2i) -> String:
 
 func _indexar() -> void:
 	_block.clear()
+	_gatilhos.clear()
 	_block_alt.clear()
 	_cond_de.clear()
 	for o in objects:
 		if o.has("cond"):
 			_cond_de[String(o.id)] = String(o.cond)
+		for g in o.get("gatilhos", []):
+			var pos := Vector2i(int(o.x)+int(g.dx),int(o.y)+int(g.dy))
+			if not _gatilhos.has(pos):
+				_gatilhos[pos] = []
+			var acao := {"obj":o.id, "tipo":g.tipo, "texto":String(g.get("texto",""))}
+			for k in ["servico","projeto","lote"]:
+				if g.has(k):
+					acao[k] = String(g[k])
+			_gatilhos[pos].append(acao)
 		for c in o.get("bloqueia", []):
 			var cel: Vector2i = Vector2i(int(o.x) + int(c[0]), int(o.y) + int(c[1]))
 			if _block.has(cel) and String(_block[cel]) != String(o.id):
@@ -135,19 +146,9 @@ func objeto_em(c: Vector2i) -> String:
 	return ""
 
 func gatilho(c: Vector2i) -> Dictionary:
-	for o in objects:
-		if not ativo(String(o.id)):
-			continue
-		for g in o.get("gatilhos", []):
-			if Vector2i(int(o.x) + int(g.dx), int(o.y) + int(g.dy)) == c:
-				var r: Dictionary = {"obj": o.id, "tipo": g.tipo, "texto": String(g.get("texto", ""))}
-				if g.has("servico"):
-					r["servico"] = String(g.servico)
-				if g.has("projeto"):
-					r["projeto"] = String(g.projeto)
-				if g.has("lote"):
-					r["lote"] = String(g.lote)
-				return r
+	for acao in _gatilhos.get(c,[]):
+		if ativo(acao.obj):
+			return acao.duplicate()
 	return {}
 
 ## Dados da sala por id: "casa" = interior original; outros ids vem de `salas` (MM12-1).

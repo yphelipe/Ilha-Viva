@@ -741,7 +741,12 @@ func _pesqueiros() -> void:
 		Estilo.rotulo(corpo,fonte,Vector2(0,y+13),detalhe)
 		Estilo.rotulo(corpo,fonte,Vector2(0,y+26),"População hoje: %d | Amanhã sem pescar: %d" % [p.hoje,p.amanha])
 		y += 47
-	Estilo.rotulo(corpo,fonte,Vector2(0,182),"Estimativa de venda de uma unidade hoje. Cada margem se recupera à noite.")
+	const Vale = preload("res://scripts/sim/vale_sul.gd")
+	var n := Vale.total(sim.prog.stats,sim.day)
+	var dica := "Proteja a enseada. Comece no varal do Rancho da Foz."
+	if sim.prog.stats.has(Vale.INICIO):
+		dica = "Margens firmes: %d/3 · A enseada repõe mais %d%% do déficit por noite." % [n,roundi(100*Vale.RECUPERACAO*n)]
+	Estilo.rotulo(corpo,fonte,Vector2(0,182),dica)
 
 func _rotas() -> void:
 	const Guia = preload("res://scripts/sim/guia_mundo.gd")
@@ -750,8 +755,8 @@ func _rotas() -> void:
 	Estilo.rotulo(corpo,fonte,Vector2(0,14),"Escolha um destino. Siga a direção e a distância em casas abaixo do relógio.")
 	var i := 0
 	for id in Guia.NOMES:
-		var pos := Vector2((i%3)*139,33+(i/3)*27)
-		var b := Estilo.botao(corpo,fonte,pos,Vector2(132,22),Guia.NOMES[id],func() -> void: _guiar(id),false)
+		var pos := Vector2((i%4)*104,33+(i/4)*27)
+		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,22),Guia.NOMES[id],func() -> void: _guiar(id),false)
 		b.name = "rota_" + id
 		b.disabled = not sim.lay.mundo.get("destinos",{}).has(id)
 		i += 1

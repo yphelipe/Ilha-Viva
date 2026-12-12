@@ -104,7 +104,9 @@ func _init() -> void:
 	for o in L.objects:
 		if String(o.tipo) == "pomar":
 			cs.append(o)
-	check(cs.size() == 6, "pomar com 6 laranjeiras")
+	var sul := cs.filter(func(o): return String(o.id).begins_with("vs_pomar"))
+	check(cs.size()-sul.size() == 6, "pomar original com 6 laranjeiras")
+	check(sul.size() == 6, "pomar do vale com 6 laranjeiras")
 	print("MM14_TESTS checks=%d falhas=%d" % [checks, falhas])
 	if falhas == 0:
 		print("MM14_OK")
