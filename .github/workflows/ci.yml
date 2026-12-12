@@ -298,6 +298,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/ui_tests.gd 2>&1 | tee ui.log
           grep -qx UI_TESTES_OK ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ui.log; then exit 1; fi
+      - name: MM22-C estratégias rurais e hipótese de rebrota
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/balanco_rural_tests.gd 2>&1 | tee balanco_rural.log
+          grep -qx BALANCO_RURAL_OK balanco_rural.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' balanco_rural.log; then exit 1; fi
       - name: MM22-C qualidade da colheita e lotes
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/qualidade_tests.gd 2>&1 | tee qualidade.log
@@ -402,6 +407,10 @@ jobs:
           grep -qx QUALIDADE_OK qualidade_ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' qualidade_ui.log; then exit 1; fi
           test -s qa_out/qualidade.png
+          MM22C_OUT="$GITHUB_WORKSPACE/qa_out" xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee bancadas_ui.log
+          grep -qx OBRAS_PROP_OK bancadas_ui.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' bancadas_ui.log; then exit 1; fi
+          test -s qa_out/bancadas.png
           timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
       - name: "MM17 - decoração: máscaras, instalação e circulação"
