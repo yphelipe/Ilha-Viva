@@ -303,6 +303,17 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/balanco_rural_tests.gd 2>&1 | tee balanco_rural.log
           grep -qx BALANCO_RURAL_OK balanco_rural.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' balanco_rural.log; then exit 1; fi
+      - name: MM23 | Comparar oito estratégias em três dificuldades
+        run: |
+          for dificuldade in classico tranquilo desafio; do
+            log="mm23-$dificuldade.log"
+            timeout 240 "$GODOT" --headless --path godot -s res://scripts/tests/economia_mm23_tests.gd -- --dificuldade="$dificuldade" 2>&1 | tee "$log"
+            grep -qx ECONOMIA_MM23_OK "$log"
+            test "$(grep -c '^MM23_DADOS ' "$log")" = 48
+            if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' "$log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: economia-mm23, path: 'mm23-*.log' }
       - name: MM22-C qualidade da colheita e lotes
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/qualidade_tests.gd 2>&1 | tee qualidade.log
@@ -403,6 +414,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
           mkdir -p qa_out
+          MM23_OUT="$GITHUB_WORKSPACE/qa_out" timeout 90 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/abertura_mm23.gd 2>&1 | tee abertura.log
+          grep -qx ABERTURA_MM23_OK abertura.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' abertura.log; then exit 1; fi
+          test -s qa_out/abertura_mm23.png
           MM22C_OUT="$GITHUB_WORKSPACE/qa_out" xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/qualidade_tests.gd 2>&1 | tee qualidade_ui.log
           grep -qx QUALIDADE_OK qualidade_ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' qualidade_ui.log; then exit 1; fi

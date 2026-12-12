@@ -1,0 +1,44 @@
+extends SceneTree
+## Percurso real desde a criação. Não reposiciona o jogador nem injeta recursos.
+const Main = preload("res://scripts/main.gd")
+const QA = preload("res://scripts/tests/qa_play.gd")
+const Farm = preload("res://scripts/sim/farm_sim.gd")
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func rodar() -> void:
+	root.content_scale_size = Vector2i(480,270)
+	var m = Main.new()
+	m.save_path = "user://abertura_mm23_%d.json" % Time.get_ticks_usec()
+	root.add_child(m)
+	var qa = QA.new()
+	root.add_child(qa)
+	qa.main = m
+	qa.saida = OS.get_environment("MM23_OUT")
+	await process_frame
+	var tela: Node
+	for filho in m.get_children():
+		if filho.has_method("selecionar_dificuldade"):
+			tela = filho
+	for botao in ["modo_vida_livre","opcao_intro","avatar_masculino","comecar"]:
+		qa.ok(qa.h1_pressiona(tela,botao),botao)
+	await qa.quadros(3)
+	var s = m.sim
+	qa.ok(not m.pausado and s.gold == 250 and s.galinhas == 0 and s.avatar == "masculino","abertura clássica")
+	var sementes: int = s.inv.semente_nabo
+	var energia: int = s.energy
+	qa.ok(await qa.caminhar(Vector2i(10,11),"fazenda") and qa.distancia_andada > 0,"caminho ao canteiro")
+	await qa.virar("baixo")
+	for ferramenta in [0,2,1]:
+		var r = await qa.usar_ferramenta(ferramenta)
+		qa.ok(r.ok,"uso de ferramenta %d" % ferramenta)
+	var c := Vector2i(10,12)
+	qa.ok(s.soil.has(c) and s.soil[c].cultura == "nabo" and s.soil[c].molhado,"plantio e rega")
+	qa.ok(s.inv.semente_nabo == sementes-1 and s.energy < energia and s.gold == 250,"gastos do plantio")
+	await qa.foto("abertura_mm23")
+	var rec = Farm.new()
+	qa.ok(m._salvar_sessao() and rec.carregar(m.save_path) == "" and rec.soil.has(c) and rec.soil[c].molhado and rec.soil[c].cultura == "nabo" and rec.inv == s.inv,"reabre carreira")
+	if not qa.falhas:
+		print("ABERTURA_MM23_OK")
+	quit(int(qa.falhas > 0))
