@@ -1409,10 +1409,13 @@ func _lar() -> void:
 			Estilo.rotulo(corpo,fonte,Vector2(145,119),["Ela já reconhece sua voz.","“O barco vai até a ilha?”","“Tem uma muda com sede?”"][n])
 		else:
 			Estilo.rotulo(corpo,fonte,Vector2(0,112),"Encontre Mialy à mesa em casa.")
-	elif st.has(Lar.PEDIDO):
+	if Lar.pode_trocar(sim):
+		_botao_lar("trocar","Trocar com Soa",4,140)
+		Estilo.rotulo(corpo,fonte,Vector2(145,147),"1 nabo por 2 sementes · cuidado de hoje")
+	elif n<0 and st.has(Lar.PEDIDO):
 		Estilo.rotulo(corpo,fonte,Vector2(0,95),"Mialy chega em %d dia(s)." % (7+st[Lar.PEDIDO]-sim.day),ouro)
 		_botao_lar("cancelar","Retirar pedido",4,116,true)
-	elif st.has(Lar.MUDANCA):
+	elif n<0 and st.has(Lar.MUDANCA):
 		var dias: int = 7+st[Lar.MUDANCA]-sim.day
 		if dias<=0 and mesa and aqui:
 			_botao_lar("adotar","Falar de adoção",4,112,true)
@@ -1541,15 +1544,20 @@ func _circuito(r: int) -> void:
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,titulo+"   %d/5" % Circuitos.total(sim,r),cor)
 	Estilo.botao(corpo,fonte,Vector2(294,-3),Vector2(116,20),"Ver Tovo" if r==0 else "Ver Vola",_ir.bind("tovo" if r==0 else "vola"),false).name="trocar_circuito"
 	var dica := "Meça comigo. Vamos alimentar aves e zebus de uma vez na varanda." if r==0 else "Pise leve. Procure as aves sem chuva ou neve. Siga a voz da rã ao cair da tarde."
+	if Circuitos.total(sim,r)>0:
+		dica="Cada entrega abre uma horta. Leve adubo e reveze a rega."
+		if r==0 and sim.prog.stats.has("circuito_cozinha"):
+			dica="Terça seca sem feira · caldo na cozinha às 20h20. Leve nabo, milho ou tomate."
 	Estilo.rotulo(corpo,fonte,Vector2(0,19),dica)
 	var y := 35
 	for id in Circuitos.ROTAS[r]:
 		var p: Array = Circuitos.POSTOS[id]
 		var acao := Circuitos.motivo(sim,id)
+		var ficha:=preload("res://scripts/sim/hortas_vila.gd").ficha(sim,id)
 		var hora := "" if p[2]==26 else "  %02d–%02dh" % [p[1],p[2]]
 		Estilo.rotulo(corpo,fonte,Vector2(0,y+4),GuiaCampo.NOMES[id],cor)
-		Estilo.rotulo(corpo,fonte,Vector2(87,y+4),p[0]+hora)
-		var b := Estilo.botao(corpo,fonte,Vector2(305,y),Vector2(105,20),acao,_posto.bind(id),false)
+		Estilo.rotulo(corpo,fonte,Vector2(87,y+4),p[0]+hora if ficha.is_empty() else ficha.parceiro+" · "+ficha.nome+" · "+ficha.etapa)
+		var b := Estilo.botao(corpo,fonte,Vector2(305,y),Vector2(105,20),acao if ficha.is_empty() else "Ver horta",_posto.bind(id),false)
 		b.name="posto_"+id
 		b.disabled=acao not in ["Guiar","Fazer","Observar","Entregar","Feito"]
 		y += 24
@@ -1573,18 +1581,21 @@ func _circuito(r: int) -> void:
 
 func _posto(id: String) -> void:
 	var acao := Circuitos.motivo(sim,id)
-	if acao=="Guiar" or (acao=="Feito" and not Circuitos.perto(sim,id)):
+	if acao=="Feito":
+		sim.guia.definir(sim,id,true)
+		fechar_menu()
+		return
+	if acao=="Guiar":
 		sim.guia.definir(sim,id)
 		sim.guia.caderno=aba
 		fechar_menu()
 		return
-	if acao=="Feito" or Circuitos.executar(sim,id):
+	if Circuitos.executar(sim,id):
 		if sim.guia.destino==id:
 			sim.guia.definir(sim,"")
 		_ir(aba)
 		status.text=Circuitos.POSTOS[id][4]
-		if acao!="Feito":
-			salvar_pedido.emit()
+		salvar_pedido.emit()
 
 func _debulha() -> void:
 	var ok := Circuitos.debulhar(sim)

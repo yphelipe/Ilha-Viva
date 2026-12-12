@@ -11,6 +11,7 @@ const Retratos = preload("res://scripts/ui/retratos.gd")
 const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 signal fechado
 signal familia
+signal partilhou
 signal loja(modo: String)          # MM17: pede a main para abrir o catalogo do morador (Teo: equipamento de pesca)
 var sim: Object
 var fonte: Font
@@ -133,6 +134,29 @@ func _menu_principal() -> void:
 	if Caderno.disponivel(sim,id):
 		_altura(ALT+23, ALT-26)
 		Estilo.botao(opcoes,fonte,Vector2(0,22),Vector2(130,18),"Receita de família",_pagina,false).name = "pagina"
+
+	if sim.Hortas.encontro(sim,id):
+		_altura(ALT+23, ALT-26)
+		Estilo.botao(opcoes,fonte,Vector2(140,22),Vector2(140,18),"Caldo da terça",_caldo,false).name="caldo"
+
+func _caldo() -> void:
+	_limpa()
+	texto.text="Vola deixou o pilão. Que legume vamos levar à panela? Uma unidade da mochila."
+	_digita()
+	for i in 3:
+		var cu: String=["nabo","milho","tomate"][i]
+		var b:=Estilo.botao(opcoes,fonte,Vector2(i*84,0),Vector2(80,20),Defs.CROPS[cu].nome,_servir.bind(cu),false)
+		b.name="caldo_"+cu
+		b.disabled=sim.inv.get(cu,0)<1
+	Estilo.botao(opcoes,fonte,Vector2(255,0),Vector2(80,20),"Voltar",_menu_principal,false)
+
+func _servir(cu: String) -> void:
+	var fala: String=sim.Hortas.servir(sim,id,cu)
+	if fala!="":
+		texto.text=fala
+		_expressao("feliz")
+		partilhou.emit()
+	_menu_principal()
 
 func _familia() -> void:
 	fechar_menu()

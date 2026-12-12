@@ -512,6 +512,19 @@ jobs:
           timeout 100 "$GODOT" --headless --path godot -s res://scripts/tests/percurso_mm33_tests.gd 2>&1 | tee percurso_mm33.log
           grep -qx PERCURSO_MM33_OK percurso_mm33.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' percurso_mm33.log; then exit 1; fi
+          mkdir -p qa_out/mm34
+          export MM34_OUT="$GITHUB_WORKSPACE/qa_out/mm34" MM34_RAIZ="$GITHUB_WORKSPACE"
+          python tools/check_apoio_mm34.py > "$MM34_OUT/apoio.json"
+          diff -u Obsidian/evidencias/mm34/apoio.json "$MM34_OUT/apoio.json"
+          for cena in res://scripts/tests/mm34_tests.gd "$GITHUB_WORKSPACE/tools/visitas_mm34.gd" "$GITHUB_WORKSPACE/tools/regua_mm34.gd"; do
+            timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s "$cena" 2>&1 | tee -a mm34.log
+          done
+          grep -Eq "^MM34 checks=[1-9][0-9]* falhas=0$" mm34.log
+          grep -qx VISITAS_OK mm34.log
+          grep -qx REGUA_NATIVA_OK mm34.log
+          test -s "$MM34_OUT/regua_nativa.png"
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm34.log; then exit 1; fi
+          for id in semente florada frutos rebrota roteiro troca encontro caldo visitas praca porte manejo; do test -s "$MM34_OUT/$id.png"; done
           mkdir -p qa_out/mm33
           export MM33_OUT="$GITHUB_WORKSPACE/qa_out/mm33"
           timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/mm33_tests.gd 2>&1 | tee mm33.log

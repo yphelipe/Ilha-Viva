@@ -297,7 +297,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest"}.get(ctx.tipo,"")
+	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
 		anim = {"machado":"chop","picareta":"mine","foice":"scythe"}.get(sim.tool_name(),"")
 	if anim != "" and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo):
@@ -334,6 +334,8 @@ func _aplicar(ctx: Dictionary) -> void:
 	if ctx.get("tipo","")=="ben_recolher" and ctx.get("ok",false) and sim.beneficio.size()>1:
 		_abrir_beneficio(true)
 		return
+	var adultas: int=sim.alimentadas
+	var crias: int=sim.pintos_alimentados
 	var r: Dictionary = sim.usar()
 	if not r.ok and r.get("tipo","")=="ben_recolher" and r.get("motivo","")=="limite_quantidade":
 		_abrir_beneficio(true)
@@ -391,9 +393,15 @@ func _aplicar(ctx: Dictionary) -> void:
 		if String(r.tipo) == "pescar":
 			_iniciar_pesca()
 			return
-		var msg: String = _texto_ok(String(r.tipo))
+		var msg: String = r.get("msg",_texto_ok(String(r.tipo)))
 		if String(r.tipo) == "carinho_ave":
-			msg = "%s: vínculo fortalecido" % String(ctx.nome_ave)
+			msg = "%s · vínculo fortalecido" % String(ctx.nome_ave)
+		elif r.tipo=="alimentar":
+			msg="Ração · %d galinhas e %d pintinhos" % [sim.alimentadas-adultas,sim.pintos_alimentados-crias]
+		elif r.tipo=="alimentar_zebu":
+			msg=ctx.nome_zebu+" · ração servida"
+		elif r.tipo=="escovar_zebu":
+			msg=ctx.nome_zebu+" · escovação concluída"
 		elif String(r.tipo) == "colher":
 			msg = "+1 " + String(Defs.CROPS[String(ctx.cultura_colhida)].nome).to_lower()
 		hud.aviso(msg, tela + Vector2(-14, -40))
@@ -591,7 +599,7 @@ func _abrir_menu(pagina: String = "") -> void:
 	var m: CanvasLayer = MenuJogo.new()
 	_abrir_tela(m)
 	m.abrir(sim, fonte, cfg)
-	if pagina=="" and sim.guia.caderno!="" and sim.Circuitos.perto(sim,sim.guia.destino):
+	if pagina=="" and sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
 		pagina=sim.guia.caderno
 		sim.guia.caderno=""
 	if pagina!="":
@@ -612,6 +620,10 @@ func _abrir_dialogo(id: String) -> void:
 	var d: CanvasLayer = Dialogo.new()
 	_abrir_tela(d)
 	d.abrir(sim, fonte, id)
+	d.partilhou.connect(func() -> void:
+		audio.tocar("fala",-9.0)
+		if not _salvar_sessao():
+			d.texto.text="Falha ao salvar. Tente salvar pelo menu.")
 	d.familia.connect(func() -> void: call_deferred("_abrir_menu","lar"))
 	d.loja.connect(func(modo: String) -> void: call_deferred("_abrir_catalogo", modo))
 
@@ -712,4 +724,4 @@ func _texto_ok(t: String) -> String:
 	return {"folhas": "+1 resíduo vegetal", "lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "colher_fruta": "+laranjas", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido", "coletar_recurso": "Material recolhido", "silo": "Silo abastecido", "ben_recolher": "Recolhido", "estufa_colher": "Colhido da estufa", "alimentar_zebu": "Zebu alimentada", "escovar_zebu": "Escovada", "ordenhar_zebu": "Leite ordenhado"}.get(t, "ok")
 
 func _texto_erro(m: String) -> String:
-	return {"lago_congelado":"Gelo fino! Use a fonte da vila", "residuos_cheios":"Use a composteira primeiro", "limite_quantidade": "Libere espaço na mochila", "sem_energia": "Sem energia", "sem_madeira": "Faltam madeiras", "regador_vazio": "Água insuficiente", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "sem_leite": "Ainda sem leite", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso", "loja_fechada": "Atendimento fechado", "obra_em_curso": "Obra em andamento", "silo_cheio": "Silo cheio", "longe_do_silo": "Chegue mais perto do silo", "ferramenta_necessaria": "Falta a ferramenta certa"}.get(m, "Nao da")
+	return {"horta_adubo":"Traga 1 adubo na mochila","lago_congelado":"Gelo fino! Use a fonte da vila", "residuos_cheios":"Use a composteira primeiro", "limite_quantidade": "Libere espaço na mochila", "sem_energia": "Sem energia", "sem_madeira": "Faltam madeiras", "regador_vazio": "Água insuficiente", "sem_sementes": "Sem sementes", "ainda_crescendo": "Ainda crescendo", "sem_ovos": "Sem ovos", "nada_para_despachar": "Nada a despachar", "regador_cheio": "Regador cheio", "solo_congelado": "Solo congelado", "fora_de_epoca": "Fora de época", "sem_racao": "Sem ração", "sem_leite": "Ainda sem leite", "ja_cuidada": "Já recebeu carinho hoje", "composteira_ocupada": "Composteira em uso", "loja_fechada": "Atendimento fechado", "obra_em_curso": "Obra em andamento", "silo_cheio": "Silo cheio", "longe_do_silo": "Chegue mais perto do silo", "ferramenta_necessaria": "Falta a ferramenta certa"}.get(m, "Nao da")

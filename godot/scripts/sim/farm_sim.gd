@@ -24,6 +24,7 @@ const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
 const Lar = preload("res://scripts/sim/lar.gd")
+const Hortas = preload("res://scripts/sim/hortas_vila.gd")
 const Circuitos = preload("res://scripts/sim/circuitos.gd")
 const Pastagem = preload("res://scripts/sim/pastagem.gd")
 var _pasto_espera: float = 0.0
@@ -603,6 +604,8 @@ func _ctx_recurso_ferramenta(c: Vector2i) -> Dictionary:
 	return {}
 
 func custo_energia(tipo: String) -> int:
+	if tipo=="horta_regar":
+		tipo="regar"
 	if tipo == "coletar_recurso":
 		var base_t: int = int(Defs.ENERGY_COST.get(tool_name(), 0)) if tool_name() in Defs.FERRAMENTAS_RECURSO else 1
 		return _energia_perfil(maxi(1, base_t - nivel("coleta") / 3 - prog.reducao_ferramenta(tool_name())) if base_t > 1 else 1)
@@ -925,6 +928,10 @@ func contexto() -> Dictionary:
 	var g: Dictionary = lay.gatilho(c)
 	if g.get("obj","") == "vmesa" and tool_name() == "mao" and feira_do_dia().is_empty():
 		return {"tipo":"mesa_praca","rotulo":"Cozinha da praça","ok":true}
+	if g.is_empty() and lay.objeto_em(c)=="":
+		var horta := Hortas.contexto(self,c)
+		if not horta.is_empty():
+			return horta
 	var ponto := Encontros.local(self)
 	if ponto!="":
 		return {"tipo":"encontro","rotulo":"Banco de Teo" if ponto==Encontros.BANCO else "Sementes de Soa","ok":true}
@@ -1263,6 +1270,8 @@ func usar() -> Dictionary:
 		return {"ok": false, "tipo": "nada", "motivo": "nada_aqui"}
 	if not ctx.ok:
 		return {"ok": false, "tipo": tipo, "motivo": _motivo(tipo)}
+	if tipo.begins_with("horta_"):
+		return Hortas.usar(self,ctx)
 	if tipo == "observar_ria":
 		var feito := Campo.observar(self,ctx.habitat)
 		if feito:
@@ -2177,6 +2186,8 @@ func conversar_com(id: String) -> Dictionary:
 	if id=="teo" and loc=="casa" and Lar.juntos(self) and _perto_do_morador(id) and r.texto==texto_base:
 		r.texto = Lar.fala(self)
 		r.expressao = "feliz"
+	if r.texto==texto_base and Hortas.encontro(self,id):
+		r.texto = "Trouxe a colher de pau. Lúcia disse que hoje dá para mais uma tigela." if id=="bento" else "É terça de caldo! Bento já pôs a mesa. Trouxe algo da horta?"
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -2542,6 +2553,7 @@ func dormir(tarde: bool) -> void:
 			ainda.append(int(d) - 1)
 	chocando = ainda
 	var est_antes: int = estacao()
+	Hortas.noite(self)
 	day += 1
 	compras_lojas.clear()
 	minute = float(Defs.DAY_START_MIN)
@@ -2851,6 +2863,8 @@ static func validar(d: Variant) -> String:
 		return pg
 	if not ObrasProp.estaca_valida(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "estaca inválida"
+	if not Hortas.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
+		return "horta comunitária inválida"
 	if not Circuitos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "circuito inválido"
 	if not Pastagem.validar(d.get("progresso",{}).get("stats",{}),d.has("carreira")):

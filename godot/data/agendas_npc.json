@@ -424,6 +424,92 @@
           "cell": null
         }
       ]
+    },
+    {
+      "id": "lucia_caldo",
+      "morador": "lucia",
+      "prioridade": 50,
+      "dias_semana": [
+        1
+      ],
+      "climas": [
+        "sol",
+        "nublado"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 1200,
+          "cell": [
+            51,
+            20
+          ]
+        },
+        {
+          "de": 1220,
+          "cell": [
+            54,
+            19
+          ]
+        },
+        {
+          "de": 1300,
+          "cell": [
+            58,
+            19
+          ]
+        },
+        {
+          "de": 1320,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "id": "bento_caldo",
+      "morador": "bento",
+      "prioridade": 50,
+      "dias_semana": [
+        1
+      ],
+      "climas": [
+        "sol",
+        "nublado"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 1110,
+          "cell": [
+            60,
+            19
+          ]
+        },
+        {
+          "de": 1200,
+          "cell": [
+            55,
+            20
+          ]
+        },
+        {
+          "de": 1300,
+          "cell": [
+            62,
+            19
+          ]
+        },
+        {
+          "de": 1320,
+          "cell": null
+        }
+      ]
     }
   ]
 }

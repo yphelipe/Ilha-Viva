@@ -7,6 +7,7 @@ const PEDIDO := "lar_pedido"
 const FILHA := "lar_filha"
 const TEMPO := "lar_tempo"
 const HORTA := "lar_horta"
+const TROCA := "lar_troca"
 const MESA := "lar_mesa"
 const VOTOS := "laco_teo_casamento"
 const CUIDADOS := ["cantar","brincar","plantar"]
@@ -41,6 +42,13 @@ static func amanhecer(s: Object) -> void:
 	if st.has(FILHA) and s.day-st[FILHA] in [14,28]:
 		s.log.append("aviso:Mialy aprendeu algo novo. Visite a mesa de casa.")
 
+static func pode_trocar(s: Object) -> bool:
+	if fase(s)<2 or not mesa(s):
+		return false
+	var st: Dictionary=s.prog.stats
+	var safra: int=st.get(s.Hortas.chave("casa","colheita"),0)
+	return safra>=st[FILHA]+28 and safra>st.get(TROCA,0) and st.get(TEMPO,0)!=s.day
+
 static func propor(s: Object, acao: String) -> String:
 	var st: Dictionary = s.prog.stats
 	if acao=="morar" and st.has(VOTOS) and not st.has(MUDANCA) and s.prog.nivel_mel("casa")>=1:
@@ -66,6 +74,13 @@ static func propor(s: Object, acao: String) -> String:
 		st[MESA] = s.day
 		s.energy = mini(s.energia_max(),s.energy+20)
 		return "Teo descasca a fruta numa espiral só. Vocês descansam."
+	if acao=="trocar" and pode_trocar(s):
+		if not Tx.lotes(s,["inv"],[{"nabo":1}],[{"semente_nabo":2}]).ok:
+			return ""
+		st[TEMPO]=s.day
+		st[TROCA]=s.day
+		s._ev("troca_mialy")
+		return "Mialy conta as sementes de Soa. Uma para cada um plantar!"
 	var n := fase(s)
 	if n<0 or acao!=CUIDADOS[n] or st.get(TEMPO,0)==s.day:
 		return ""
@@ -96,7 +111,7 @@ static func fala(s: Object) -> String:
 
 static func validar(st: Dictionary, dia: int, carreira: bool) -> bool:
 	for k in st:
-		if k.begins_with("lar_") and (not carreira or k not in [MUDANCA,PEDIDO,FILHA,TEMPO,HORTA,MESA] or not Solo.inteiro(st[k],1,dia)):
+		if k.begins_with("lar_") and (not carreira or k not in [MUDANCA,PEDIDO,FILHA,TEMPO,HORTA,MESA,TROCA] or not Solo.inteiro(st[k],1,dia)):
 			return false
 	if st.has(MUDANCA) and (not st.has(VOTOS) or st[MUDANCA]<st[VOTOS]):
 		return false
@@ -104,4 +119,8 @@ static func validar(st: Dictionary, dia: int, carreira: bool) -> bool:
 		return false
 	if st.has(TEMPO) and (not st.has(FILHA) or st[TEMPO]<st[FILHA]):
 		return false
+	if st.has(TROCA):
+		var safra: int=st.get("horta_vila_colheita_casa",0)
+		if not st.has(TEMPO) or st[TROCA]>st[TEMPO] or st[TROCA]<st[FILHA]+28 or safra<st[FILHA]+28:
+			return false
 	return not st.has(HORTA) or (st.has(TEMPO) and st[HORTA]<=st[TEMPO] and st[HORTA]>=st[FILHA]+28)

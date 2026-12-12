@@ -152,6 +152,20 @@ func aviso(txt: String, p: Vector2) -> void:
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.4)
 	tw.tween_callback(l.queue_free)
 
+## Lê a rotina em curso. Não dirige o animal nem escreve no save.
+func estado_manejo(ctx: Dictionary) -> String:
+	if ctx.has("ave") and sim.bando!=null and ctx.ave>=0 and ctx.ave<sim.bando.birds.size():
+		var a: Dictionary=sim.bando.birds[ctx.ave]
+		return {"descansando":"Dormindo","parada":"Em repouso","andando":"Caminhando"}.get(a.estado,"")
+	if ctx.has("zebu") and sim.rebanho!=null:
+		for z in sim.rebanho.donos:
+			if z.ativo and z.slot==ctx.zebu:
+				var rotina: String=sim.rebanho.estado_rotina(z)
+				if rotina!="Pasto":
+					return rotina
+				return "Caminhando" if sim.rebanho.quadro(z)>=0 else "Em repouso"
+	return ""
+
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	lbl_dia.text = "%s  %s" % [sim.data_texto(), sim.dia_semana()]
 	lbl_hora.text = "%s  %s" % [sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]
@@ -159,13 +173,16 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	var ativas: Array = sim.prog.ativas(sim)
 	lbl_obj.text = ("> %s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)]) if sim.historia_guiada() and not ativas.is_empty() else ""
 	lbl_guia.text = sim.guia.indicar(sim)
-	if sim.guia.caderno!="" and sim.Circuitos.perto(sim,sim.guia.destino):
+	if sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
 		lbl_guia.text="Chegou · Menu para "+sim.guia.caderno.capitalize()
 	lbl_guia.visible = not lbl_guia.text.is_empty()
 	lbl_obj.visible = not lbl_obj.text.is_empty()
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.get("detalhe_hud",ctx.rotulo)) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
+		var estado:=estado_manejo(ctx)
+		if estado!="":
+			rotulo_ctx.text+=" · "+estado
 		var custo: int = sim.custo_pesca() if ctx.tipo == "pescar" else sim.custo_energia(ctx.tipo)
 		if ctx.ok and custo > 0:
 			rotulo_ctx.text += " · %d energia" % custo if sim.energy >= custo else " · descanse"

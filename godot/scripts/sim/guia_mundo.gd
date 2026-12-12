@@ -13,8 +13,8 @@ var distancias := {}
 var dia := 0
 var desvio: Array[Vector2i] = []
 
-func definir(s: Object, id: String) -> void:
-	caderno = ""
+func definir(s: Object, id: String, horta: bool = false) -> void:
+	caderno = "horta" if horta and s.Hortas.LOCAIS.has(id) else ""
 	destino = id
 	dia = s.day
 	distancias.clear()
@@ -24,6 +24,8 @@ func definir(s: Object, id: String) -> void:
 		return
 	var xy: Array = PARADAS[id] if PARADAS.has(id) else s.lay.mundo.destinos[id]
 	var fim := Vector2i(xy[0],xy[1])
+	if caderno=="horta":
+		fim=s.Hortas.LOCAIS[id][0]
 	if s.lay.bloqueada(fim):
 		return
 	var portas := {}
@@ -49,9 +51,16 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 	if destino == "" or s.loc != "fazenda":
 		return ""
 	if dia != s.day:
-		definir(s,destino)
+		definir(s,destino,caderno=="horta")
 	var c: Vector2i = s.celula()
 	var passos := int(distancias.get(c,-1))
+	if caderno=="horta" and passos in [0,1]:
+		if passos==0:
+			return "Horta · dê um passo atrás"
+		var f: Dictionary=s.Hortas.ficha(s,destino)
+		if not f.is_empty():
+			var ferramenta := "regador" if f.etapa=="Regar" else "mão"
+			return "Horta · "+RUMOS[f.c-c]+" · "+ferramenta
 	if passos == 0:
 		return "Chegou · Mão para cima" if PARADAS.has(destino) else "Chegou · " + NOMES[destino]
 	if passos<0:

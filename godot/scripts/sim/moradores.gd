@@ -327,7 +327,8 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 	for id in DADOS.keys():
 		if id == "ria" and not RIA_EM_CENA:
 			continue
-		if DADOS[id].has("fixo") and not bool(DADOS[id].fixo.get("sai_fora_do_horario", false)):
+		var visita := Agenda.selecionar(agendas,String(id),dia,clima) if feira_ev.is_empty() else ""
+		if DADOS[id].has("fixo") and not bool(DADOS[id].fixo.get("sai_fora_do_horario", false)) and visita=="" and not presente(id):
 			continue                    # atendente fixa de uma sala (MM12-1): nao anda pela fazenda (H1: a Lucia sai ao fechar a loja)
 		var e: Dictionary = estado[id]
 		var evitar: Array = _ocupadas_outros(String(id), ocupadas)
@@ -335,7 +336,7 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 		if not feira_ev.is_empty() and not barraca_de(id, feira_ev).is_empty():
 			tipo = "feira"                       # dia de feira: quem tem barraca vai a praca, mesmo com mau tempo (barraca coberta)
 		else:
-			var variante: String = Agenda.selecionar(agendas, String(id), dia, clima)
+			var variante: String = visita if feira_ev.is_empty() else Agenda.selecionar(agendas, String(id), dia, clima)
 			if variante != "":
 				tipo = "especial:" + variante
 		if id == "ria" and not feira_ev.is_empty():

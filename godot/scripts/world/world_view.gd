@@ -579,6 +579,7 @@ func _desenha_terreno() -> void:
 	for c in sim.soil.keys():
 		if mol.call(c) and tmo != null:
 			terreno.draw_texture(tmo, Vector2(c.x * T, c.y * T))
+	_canteiros()
 	_sincroniza_cultivos()
 
 ## MM11-C | Ninfeias (PixelLab): só em água doce com 8 vizinhas de água (nunca na margem), esparsas e por trechos (ruido), com folga entre elas. Decoracao de chao: sem colisao nem efeito na pesca.
@@ -634,6 +635,36 @@ func _desenha_ninfeias(L: Object) -> void:
 			var ox: int = int(h1 * 5.0) - 2
 			var oy: int = int(_hash01(x, y, 6) * 3.0) - 1
 			terreno.draw_texture(tx, Vector2(x * T + (T - tx.get_width()) / 2 + ox, y * T + (T - tx.get_height()) / 2 + oy))
+
+const Hortas = preload("res://scripts/sim/hortas_vila.gd")
+var hortas_nodes := {}
+
+func _canteiros() -> void:
+	for id in Hortas.LOCAIS:
+		var f:=Hortas.ficha(sim,id)
+		var sp: Sprite2D=hortas_nodes.get(id)
+		if f.is_empty():
+			if sp!=null:
+				sp.visible=false
+			continue
+		var p:=Vector2(f.c)*T
+		var molhado: bool=f.inicio>0 and f.agua
+		var solo: String="terrain/solo_molhado/" if molhado else "terrain/solo_seco/"
+		# Quatro cantos da grade dupla, como na roça. Evita recorte quadrado.
+		for i in 4:
+			var tex: Texture2D=Art.tex(solo+["lllu","llul","lull","ulll"][i])
+			terreno.draw_texture(tex,p+Vector2(i%2,i/2)*T-Vector2(8,8))
+		if sp==null:
+			sp=Sprite2D.new()
+			sp.centered=false
+			sp.position=p+Vector2(8,16)
+			mundo.add_child(sp)
+			hortas_nodes[id]=sp
+		sp.visible=f.inicio>0 and _exterior_visivel()
+		if sp.visible:
+			var tx: Texture2D=Art.tex(Defs.arte_estagio(f.cu,Defs.estagio_visual(f.idade,f.dias)))
+			sp.texture=tx
+			sp.offset=Apoio.deslocamento(tx)
 
 var cultivos_nodes: Dictionary = {}
 ## Culturas viram nos ordenados por Y (a copa da planta cobre os pes de quem esta atras e fica sob quem esta na frente).
@@ -1150,8 +1181,9 @@ func mostrar_local(loc: String) -> void:
 	var exterior: bool = not sala or continuo
 	terreno.visible = exterior
 	mundo.visible = true
-	for c in bordas:
-		bordas[c].visible = exterior and sim.lay.terreno(c)=="g" and not sim.lay.bloqueada(c)
+	for id in hortas_nodes:
+		hortas_nodes[id].visible=exterior and sim.prog.stats.has(Hortas.chave(id,"inicio"))
+	_vegetacao_sazonal(exterior)
 	for k in objetos_nodes.keys():
 		objetos_nodes[k].visible = exterior and (not continuo or k != portal.obj)
 	for c in cultivos_nodes.keys():
@@ -1347,6 +1379,7 @@ func definir_luz_regional(valor: float) -> void:
 func redesenhar() -> void:
 	if sim != null and jogador != null:
 		aplicar_aparencia(sim.roupa)
+		_vegetacao_sazonal(_exterior_visivel())
 	terreno.queue_redraw()
 
 ## Paleta vegetal já ativa, agrupada por solo. Não oferecer como coleta.
@@ -1364,11 +1397,29 @@ const BORDAS := {
 	"rancho":[0.44,0.04,"junco","pervinca"]
 }
 var bordas := {}
+# Fração de folhagem visível no sub-bosque decorativo. O mesmo grupo
+# encolhe no frio e volta no mesmo ponto, sem mudar coleta nem colisão.
+const COBERTURA := {
+	"fazenda":[1.0,0.94,0.68,0.21], "pasto":[0.91,1.0,0.62,0.33],
+	"vila":[1.0,0.96,0.78,0.29], "nascente":[0.91,1.0,0.83,0.52],
+	"riacho":[0.87,1.0,0.74,0.4], "mata_baobas":[0.96,1.0,0.81,0.62],
+	"costa":[0.8,1.0,0.85,0.53], "acampamento":[1.0,0.85,0.69,0.39],
+	"vale_sul":[0.98,1.0,0.7,0.23], "rancho":[0.92,1.0,0.72,0.28]
+}
+
+func _vegetacao_sazonal(exterior: bool) -> void:
+	var estacao: int=sim.estacao()
+	for c in bordas:
+		var limite: float=COBERTURA[sim.lay.regiao(c).id][estacao]
+		bordas[c].visible=exterior and _hash01(c.x,c.y,267)<limite and sim.lay.terreno(c)=="g" and not sim.lay.bloqueada(c)
+
 
 func _sub_bosque(l: Object) -> void:
 	var ocupado := {}
 	for o in l.objects:
 		ocupado[Vector2i(o.x,o.y)] = true
+	for sitio in Hortas.LOCAIS.values():
+		ocupado[sitio[0]]=true
 	for lista in sim.Campo.REFUGIOS.values():
 		for c in lista:
 			ocupado[c] = true
