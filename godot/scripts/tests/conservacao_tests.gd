@@ -116,11 +116,51 @@ func rodar() -> void:
 	s.inv.adubo = MAX-1
 	antes = s.para_dict()
 	check(not s.recolher_composto().ok and s.para_dict() == antes, "composto inteiro")
+	s.composto.pronto = 0
+	s.ovos_prontos = 2
+	s.inv.ovo = MAX-1
+	antes = s.para_dict()
+	check(s.contexto().tipo == "ovos" and not s.usar().ok and s.para_dict() == antes, "ninho intacto")
 	s.gado = [G.novo(0,1,false)]
 	s.gado[0].leite = 1
 	s.inv.leite = MAX
 	antes = s.para_dict()
 	check(not s._usar_zebu("ordenhar_zebu", {"zebu":0}).ok and s.para_dict() == antes, "leite não retirado")
+	s = F.new()
+	s.day = 13
+	s.minute = 700
+	s.inv.nabo = 1
+	s.gold = F.MAX_OURO
+	antes = s.para_dict()
+	check(s.concurso_inscrever("nabo").motivo == "limite_quantidade" and s.para_dict() == antes, "concurso sem inscrição nem débito")
+	s = F.new()
+	s.day = 31
+	s.loc = "fazenda"
+	s.tool_idx = D.TOOLS.find("mao")
+	var alvos := {"colher_flor":"flor", "colher_fruta":"laranja"}
+	for y in range(s.lay.h):
+		for x in range(s.lay.w):
+			var c := Vector2i(x,y)
+			if s.lay.flor_em(c) == "" and s.lay.fruta_em(c) == "":
+				continue
+			s.pos = F._centro(c - Vector2i.DOWN)
+			s.facing = "baixo"
+			var tipo: String = s.contexto().tipo
+			if alvos.has(tipo):
+				s.inv[alvos[tipo]] = MAX
+				antes = s.para_dict()
+				check(s.usar().motivo == "limite_quantidade" and s.para_dict() == antes, "coleta preservada " + tipo)
+				alvos.erase(tipo)
+	check(alvos.is_empty(), "flor e laranja exercitadas")
+	for o in s.lay.objects:
+		if String(o.id).begins_with("toco_s") and o.has("recurso"):
+			s.pos = F._centro(Vector2i(int(o.x), int(o.y)+1))
+			s.facing = "cima"
+			s.tool_idx = D.TOOLS.find("machado")
+			s.inv.madeira = MAX-1
+			antes = s.para_dict()
+			check(s.usar().motivo == "limite_quantidade" and s.para_dict() == antes, "toco, energia e XP preservados")
+			break
 	s = F.new()
 	s.remessa.nabo = MAX
 	s.gold = F.MAX_OURO

@@ -84,7 +84,14 @@ func _init() -> void:
 	var fonte = FarmSim.new(_rev1())
 	fonte.loc = "teo"
 	fonte.gold = 311
+	# "peixe" é categoria, nunca ID de produto. Comprove a recusa antes
+	# de testar a mesma migração com uma espécie preservada integralmente.
 	fonte.inv.peixe = 4
+	var recusa = FarmSim.new(_publicado())
+	var snapshot: Dictionary = recusa.para_dict()
+	check(recusa.de_dict(fonte.para_dict()).begins_with("inventario invalido") and recusa.para_dict() == snapshot, "rev1 não descarta ID desconhecido")
+	fonte.inv.erase("peixe")
+	fonte.inv.carpa = 4
 	var m: int = 0
 	for c in _celulas_piso(fonte.lay):
 		fonte.pos = FarmSim._centro(c)
