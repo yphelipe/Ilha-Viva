@@ -144,3 +144,15 @@ Base 4a99741, CI 48751673494 ainda em execução no QA ao fechar; última base v
 ## MM22-C | Estoque, qualidade e bancadas · 12/12/2026
 
 [Decisões técnicas, matriz por chamada, regressões e balanço](MM22C_ESTOQUE_QUALIDADE_PRODUCAO.md). Base 6111d448, branch novo-rpg/mm22c-codex. Prêmios e encomendas persistem quando não cabem. Nabo selecionado por manejo conserva grau na transferência e compartilha demanda. Duas bancadas com reserva e saída persistida. Schemas condicionais v18–20. Simulação de 336 dias mostrou vantagem da pesca e dificuldade de iniciar só com aves sob reserva do bot. Rebrota segue experimental por arte e economia. Conferir CI e artefatos do HEAD. Nenhum gasto PixelLab, mudança de mapa ou aceite S23/visual.
+
+## MM23 · Evidência exigida na candidata
+
+| Frente | Verificação reproduzível | Limite |
+|---|---|---|
+| Entrada | abertura_mm23, criação, marcha, enxada, planejamento, sementes, água, save e retomada | Xvfb não mede conforto de toque |
+| Retorno | economia_mm23_tests, 8 políticas × 3 dificuldades × 2 sementes, dias 28/112/336 | estimativa de percurso |
+| Conservação | qualidade_tests, conservacao_tests e obras_prop_tests, migração, transações e recusa atômica | manter estoque por ID e normal derivado |
+| Pesca | mata_baobas_tests, lagoa_estoque_tests, ui_tests, trilhas reais, origem e previsão | pesos candidatos |
+| Visual | [auditoria de 516 quadros e controles negativos](MM23_ARTE_FILA.md) | inspeção parcial, sem aceite de família |
+
+Comparar as capturas abertura_mm23, manejo_mm23, pesca_mm23, qualidade, oferta_mm23 e bancadas do artefato qa-capturas. A produção de tomateiro adulto colhido continua condicionada ao preflight autenticado e à revisão da amostra em escala e em cena. Preservar as travas de interiores e famílias reprovadas.
