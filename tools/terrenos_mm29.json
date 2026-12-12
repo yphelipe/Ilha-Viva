@@ -28,5 +28,35 @@
     "boundary_amplitude": 0.21,
     "shape_seed": 81,
     "seed": 2903
+  },
+  "areia_mm33": {
+    "lower_description": "dusty muted olive green short meadow grass, quiet natural mottling",
+    "upper_description": "pale warm grey coral sand, sparse ivory shell flecks, dry flat matte sandy soil",
+    "transition_description": "soft uneven tongues of sand between sparse low grass blades",
+    "transition_size": 0.25,
+    "raggedness": 0.81,
+    "boundary_amplitude": 0.16,
+    "shape_seed": 73,
+    "seed": 3301
+  },
+  "ferralita_mm33": {
+    "lower_description": "dusty muted olive green short meadow grass, quiet natural mottling",
+    "upper_description": "weathered Malagasy laterite earth, flat muted red clay and scattered tiny dusty ochre gravel, matte",
+    "transition_description": "irregular fine dark red crumbly edges with creeping grass tips",
+    "transition_size": 0.25,
+    "raggedness": 0.81,
+    "boundary_amplitude": 0.16,
+    "shape_seed": 74,
+    "seed": 3302
+  },
+  "restolho_mm33": {
+    "lower_description": "dusty muted olive green short meadow grass, quiet natural mottling",
+    "upper_description": "desaturated sage dry pasture, sparse short straw stubble and low olive tufts, quiet texture",
+    "transition_description": "patches of small grass stalks mixing naturally",
+    "transition_size": 0.25,
+    "raggedness": 0.81,
+    "boundary_amplitude": 0.16,
+    "shape_seed": 75,
+    "seed": 3303
   }
 }
