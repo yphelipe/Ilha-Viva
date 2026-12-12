@@ -1,6 +1,7 @@
 extends RefCounted
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
+const Mutirao = preload("res://scripts/sim/mutirao.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Receitas = preload("res://scripts/sim/receitas.gd")
 const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
@@ -316,6 +317,9 @@ func _mover_eixo(delta: Vector2) -> bool:
 	if delta == Vector2.ZERO:
 		return false
 	var destino: Vector2 = pos + delta
+	# Bloqueia a entrada do visitante. Saída de um save antigo e rotina de Lúcia continuam livres.
+	if loc != "fazenda" and celula() != cell_of(destino) and lay.entrada_servico(loc,celula(),cell_of(destino)):
+		return false
 	if _pe_livre(destino):
 		pos = destino
 		return true
@@ -834,6 +838,8 @@ func contexto() -> Dictionary:
 		var r: Dictionary = vizinhos.residente(loc)
 		if not r.is_empty() and r.cell == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(r.id)].nome, "ok": true, "morador": String(r.id)}
+		if lay.entrada_servico(loc,celula(),c):
+			return {"tipo":"nada","rotulo":"Acesso de serviço","ok":false}
 		var atend: Dictionary = lay.sala_dados(loc).get("atendente", {})
 		if not atend.is_empty() and lay.sala_conversar(c, loc) and lay.sala_aberta(loc, minute):
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(atend.id)].nome, "ok": true, "morador": String(atend.id)}
@@ -870,6 +876,9 @@ func contexto() -> Dictionary:
 	if zi >= 0:
 		return _ctx_zebu(zi)
 	var g: Dictionary = lay.gatilho(c)
+	var apoio := Mutirao.contexto(self,g.get("obj",""))
+	if not apoio.is_empty():
+		return apoio
 	if g.get("servico", "") == "agenda":
 		return {"tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true}
 	if g.get("servico", "") == "agua" and tool_name() == "regador":
@@ -1254,6 +1263,14 @@ func usar() -> Dictionary:
 			pescas += 1
 			pescas_hoje += 1
 			_pesca_seed = (day * 7919 + int(minute) * 31 + pescas * 104729) & 0x7fffffff
+		"instalar_suporte":
+			prog.stats[Mutirao.INSTALADO] = day
+			log.append("aviso:Barril pronto! Lúcia recebe milho e ovo na mercearia.")
+		"refeicao_mata":
+			prog.stats[Mutirao.PORCOES] -= 1
+			prog.stats[Mutirao.ULTIMA] = day
+			energy = mini(energia_max(),energy+24)
+			log.append("aviso:Refeições restantes: %d" % prog.stats[Mutirao.PORCOES])
 		"colher_flor":
 			var qtd: int = 1 + nivel("coleta") / 4
 			if not _receber("flor", qtd):
@@ -2654,6 +2671,8 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Mutirao.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "mutirão inválido"
 	if d.has("nabo_selecionado") or int(d.versao) == Defs.SAVE_VERSION_QUALIDADE:
 		if d.has("qualidade") or not int(d.versao) in [Defs.SAVE_VERSION_QUALIDADE, Defs.SAVE_VERSION_BANCADAS] or not d.get("nabo_selecionado") is Dictionary or d.nabo_selecionado.is_empty():
 			return "qualidade legada invalida"

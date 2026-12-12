@@ -299,6 +299,15 @@ func exterior_da_soleira(loc: String, c: Vector2i) -> Vector2i:
 	return c + Vector2i(Vector2(p.origem) / float(Defs.TILE))
 
 ## Sala interior: terreno 'f' = piso livre, '#' parede, objetos com bloqueio próprio.
+func entrada_servico(loc: String, de: Vector2i, para: Vector2i) -> bool:
+	var estrutura: Dictionary = sala_dados(loc).get("estrutura",{})
+	for p in estrutura.get("portas_internas",[]):
+		if p.acesso == "servico" and de == Vector2i(p.frente[0],p.frente[1]):
+			for xy in p.cells:
+				if para == Vector2i(xy[0],xy[1]):
+					return true
+	return false
+
 func sala_bloqueada(c: Vector2i, loc: String = "casa") -> bool:
 	var sd: Dictionary = sala_dados(loc)
 	if sd.is_empty():

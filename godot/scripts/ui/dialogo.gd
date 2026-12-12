@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## Dialogo com morador: fala (clima/estacao/amizade), "Presentear" (escolhe item da mochila) e "Despedir". A regra vive na FarmSim/Moradores.
+const Mutirao = preload("res://scripts/sim/mutirao.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
@@ -111,10 +112,36 @@ func _menu_principal() -> void:
 		if not p.is_empty() and sim.dono_pedido(p) == id and int(sim.inv.get(String(p.item), 0)) >= int(p.qtd):
 			rot = "Entregar"
 		Estilo.botao(opcoes, fonte, Vector2(140, 0), Vector2(66, 18), rot, _pedido, false).name = "pedido"
+	if Mutirao.disponivel(sim,id):
+		Estilo.botao(opcoes,fonte,Vector2(210,0),Vector2(66,18),"Mutirão",_mutirao,false).name = "mutirao"
 	if id == "teo" and sim.pesca_liberada():
 		Estilo.botao(opcoes, fonte, Vector2(210, 0), Vector2(66, 18), "Pesca", _abrir_loja_teo, false).name = "pesca"
 	if sim.feira_aberta() and not Moradores.barraca_de(id, sim.feira_evento()).is_empty():
 		Estilo.botao(opcoes, fonte, Vector2(280, 0), Vector2(66, 18), "Concurso", _menu_concurso, false).name = "concurso"
+
+func _mutirao() -> void:
+	_limpa()
+	var insumos: Dictionary = Mutirao.PROJETOS[id].insumos
+	var lista: Array = []
+	var cabe := true
+	for k in insumos:
+		var n := int(sim.inv.get(k,0))
+		cabe = cabe and n >= int(insumos[k])
+		lista.append("%s %d/%d" % [Defs.ITENS[k].nome,n,insumos[k]])
+	var fala := "Faço o suporte para o barril da mata. Você instala?" if id == "bento" else "Preparo três refeições para amanhã. Uma por dia no banco da mata."
+	texto.text = fala + "\n" + " · ".join(lista) + " · Normais primeiro."
+	_digita()
+	var b := Estilo.botao(opcoes,fonte,Vector2.ZERO,Vector2(120,18),"Entregar materiais" if cabe else "Faltam materiais",_contribuir,false)
+	b.name = "contribuir"
+	b.disabled = not cabe
+	Estilo.botao(opcoes,fonte,Vector2(128,0),Vector2(72,18),"Voltar",_menu_principal,false).name = "voltar_mutirao"
+
+func _contribuir() -> void:
+	if Mutirao.contribuir(sim,id):
+		texto.text = Mutirao.objetivo(sim)
+	else:
+		texto.text = "Confira os materiais e o horário de atendimento."
+	_menu_principal()
 
 func _abrir_loja_teo() -> void:
 	loja.emit("teo")

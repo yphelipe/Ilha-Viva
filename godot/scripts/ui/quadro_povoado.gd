@@ -1,10 +1,11 @@
 extends CanvasLayer
 ## Agenda comunitaria, somente consulta. Usa as mesmas fontes da simulacao.
+const Mutirao = preload("res://scripts/sim/mutirao.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 signal fechado
 var painel: NinePatchRect
 const LARG: float = 328.0
-const ALT: float = 186.0
+const ALT: float = 232.0
 
 func _linha(f: Font, y: float, t: String, cor: Color = Color(0.98,0.93,0.78)) -> Label:
 	var l: Label = Estilo.rotulo(painel, f, Vector2(14,y), t, cor)
@@ -38,6 +39,8 @@ func abrir(s: Object, f: Font) -> void:
 		_linha(f,125,"+%d%% em %s" % [int(pf.feira.bonus),pf.feira.premia])
 	_linha(f,141,"Mercearia 8h-20h: " + ("aberta" if a.mercearia_aberta else "fechada"))
 	_linha(f,153,"Oficina 7h-18h: " + ("aberta" if a.oficina_aberta else "fechada"))
+	_linha(f,171,"Mutirão da mata",destaque)
+	_linha(f,184,Mutirao.objetivo(s)).name = "objetivo_mutirao"
 	Estilo.botao(painel,f,Vector2(LARG-60,ALT-22),Vector2(48,16),"Fechar",fechar_menu,false).name = "fechar"
 	Estilo.entrada(painel)
 

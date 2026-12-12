@@ -30,6 +30,9 @@ def alcance(d, obras, irrigacao, recursos, interditadas=()):
 
 
 def conferir(d):
+    from check_plantas_funcionais import validar_estrutura
+    sala = d['salas']['mercearia']
+    assert not validar_estrutura('mercearia',sala,sala['estrutura'])
     m = d['mundo']
     assert json.loads(json.dumps(compilar(d))) == m
     assert Counter(''.join(m['agua']).replace('.','')) == dict(S=526,R=85,L=43,N=37)

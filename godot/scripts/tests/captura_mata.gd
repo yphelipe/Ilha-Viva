@@ -5,6 +5,10 @@ const Defs = preload("res://scripts/sim/defs.gd")
 var saida: String = "/tmp/mata"
 var main: Node
 const PONTOS := [
+	["mm24_fazenda", Vector2i(7,9), "baixo"],
+	["mm24_pasto", Vector2i(24,29), "baixo"],
+	["mm24_vila", Vector2i(60,19), "cima"],
+	["mm24_nascente", Vector2i(66,9), "cima"],
 	["01_borda_leste_antiga", Vector2i(77, 19), "dir"],
 	["02_trilha_entrada", Vector2i(84, 19), "dir"],
 	["03_clareira", Vector2i(99, 13), "cima"],

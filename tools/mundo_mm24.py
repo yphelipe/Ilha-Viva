@@ -26,7 +26,7 @@ AGUAS = {
 DESTINOS = {
     'casa':[7,8], 'mercearia':[50,18], 'oficina':[69,19], 'teo':[60,12], 'praca':[60,19],
     'nascente':[66,9], 'pasto':[24,29], 'estrada':[77,19], 'clareira':[99,11],
-    'lago':[108,10], 'enseada':[93,27], 'acampamento':[116,23], 'pedral':[121,15], 'barril':[118,22],
+    'lago':[108,10], 'enseada':[93,27], 'acampamento':[116,23], 'pedral':[121,15], 'barril':[118,22], 'banco':[114,26],
 }
 
 def compilar(d):
@@ -73,4 +73,11 @@ def compilar(d):
 if __name__ == '__main__':
     mapa = json.loads(MAPA.read_text())
     mapa['mundo'] = compilar(mapa)
+    # A abertura da esquerda já existe na arte e na parede física.
+    mapa['salas']['mercearia']['estrutura'] = {
+        'comodos':[dict(id='loja',uso='venda e entregas',seed=[8,10]),
+                   dict(id='estoque',uso='separação de pedidos',seed=[4,5])],
+        'portas_internas':[dict(liga=['loja','estoque'],cells=[[1,7],[1,6]],
+                                acesso='servico',frente=[1,8])],
+    }
     MAPA.write_text(json.dumps(mapa,separators=(',',':')))
