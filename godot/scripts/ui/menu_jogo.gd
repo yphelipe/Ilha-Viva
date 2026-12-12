@@ -10,6 +10,7 @@ const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
 const Calendario = preload("res://scripts/sim/calendario_vila.gd")
+const Safra = preload("res://scripts/sim/previsao_safra.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 signal fechado
@@ -99,6 +100,7 @@ func _ir(id: String) -> void:
 		"memorias_lugar": _memorias_lugar()
 		"correio": _correio()
 		"planejar": _planejar()
+		"safra": _safra()
 		"pesqueiros": _pesqueiros()
 		"rotas": _rotas()
 		"voltas": _voltas()
@@ -570,7 +572,8 @@ func _planejar() -> void:
 		var cor: Color = Color(0.65, 0.85, 1.0) if d.clima == "chuva" or d.clima == "neve" else Color.WHITE
 		Estilo.rotulo(corpo, fonte, Vector2(x, 27), String(climas.get(d.clima, d.clima)), cor)
 	var r: Dictionary = sim.resumo_lavoura()
-	Estilo.rotulo(corpo, fonte, Vector2(0, 44), "Hoje: %s | %d dia(s) após hoje nesta estação" % [sim.data_texto(), Defs.DIAS_ESTACAO - sim.dia_da_estacao()], destaque)
+	Estilo.rotulo(corpo, fonte, Vector2(0, 44), "Hoje: %s | restam %d dias" % [sim.data_texto(), Defs.DIAS_ESTACAO - sim.dia_da_estacao()], destaque)
+	Estilo.botao(corpo,fonte,Vector2(300,41),Vector2(112,16),"Prever colheitas",_abrir_safra,false).name="abrir_safra"
 	Estilo.rotulo(corpo, fonte, Vector2(0, 57), "Plantadas: %d  |  Maduras: %d  |  Regar: %d  |  Livres: %d" % [r.plantadas, r.maduras, r.regar, r.livres])
 	Estilo.rotulo(corpo, fonte, Vector2(0, 69), "Solo bem cuidado: %d  |  Plantas já úmidas: %d" % [r.solo_bem_cuidado, r.umidas], Color(0.65, 0.95, 0.65))
 	Estilo.rotulo(corpo, fonte, Vector2(0, 83), "Plantio hoje: estimativa com rega diária, sem adubo", destaque)
@@ -620,6 +623,45 @@ func _planejar() -> void:
 
 	Estilo.botao(corpo, fonte, Vector2(213, 181), Vector2(73, 18), "Irrigação", func() -> void: _ir("irrigacao"), false).name = "abrir_irrigacao"
 	Estilo.botao(corpo, fonte, Vector2(290, 181), Vector2(116, 18), "Compostagem", func() -> void: _ir("composto"), false).name = "abrir_composto"
+
+## Agenda de resultados concretos, não apenas simulação de sementes novas.
+var safra_dia: int=0
+func _abrir_safra() -> void:
+	safra_dia=0
+	_ir("safra")
+func _selecionar_safra(i: int) -> void:
+	safra_dia=clampi(i,0,Safra.HORIZONTE)
+	_ir("safra")
+func _safra() -> void:
+	var ouro:=Color(1,0.86,0.45)
+	var verde:=Color(0.73,0.94,0.84)
+	var p: Dictionary=Safra.consultar(sim)
+	Estilo.rotulo(corpo,fonte,Vector2(0,0),"Colheitas e produção · 7 dias",ouro)
+	Estilo.botao(corpo,fonte,Vector2(322,0),Vector2(90,16),"Planejar",_ir.bind("planejar"),false).name="safra_voltar"
+	_cal_linha(15,"Hoje: %d plantadas · %d pedem rega. Sem novos plantios ou adubos." % [p.plantadas,p.regar])
+	var xs: Array=[92,153,218,280,345]
+	var titulos: Array=["C/ rega","S/ rega","Vasos","Eclosão","Produtos"]
+	for j in range(xs.size()):
+		Estilo.rotulo(corpo,fonte,Vector2(xs[j],28),titulos[j],ouro)
+	for i in range(p.dias.size()):
+		var d: Dictionary=p.dias[i]
+		var y: int=40+i*14
+		var data: int=int(d.data)
+		var nome: String="Hoje" if i==0 else "%s %d" % [Defs.ESTACOES[sim.estacao(data)].substr(0,3),sim.dia_da_estacao(data)]
+		var b: Button=Estilo.botao(corpo,fonte,Vector2(0,y),Vector2(76,13),nome,_selecionar_safra.bind(i),false)
+		b.name="safra_dia_"+str(i)
+		b.disabled=i==safra_dia
+		var numeros: Array=[Safra.total(d.manual.prontas),Safra.total(d.auto.prontas),Safra.total(d.vasos),d.nascimentos,Safra.total(d.produtos)]
+		for j in range(xs.size()):
+			Estilo.rotulo(corpo,fonte,Vector2(xs[j]+9,y+1),str(numeros[j]),verde if int(numeros[j])>0 else Color(0.75,0.72,0.62))
+	var detalhe: Dictionary=p.dias[safra_dia]
+	_cal_linha(153,"C/ rega: "+Safra.nomes(detalhe.manual.prontas)+" | S/ rega: "+Safra.nomes(detalhe.auto.prontas),verde)
+	_cal_linha(165,"Perdas por estação (rega / sem rega): %d / %d" % [Safra.total(detalhe.manual.perdidas),Safra.total(detalhe.auto.perdidas)])
+	var l: Label=Estilo.rotulo(corpo,fonte,Vector2(0,177),"Vasos: "+Safra.nomes(detalhe.vasos)+" | Produtos: "+Safra.nomes(detalhe.produtos))
+	l.name="safra_detalhe_vasos"
+	l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size.x=412
+	_cal_linha(190,"Após 7 dias, ainda crescendo: %d / %d. S/ rega inclui chuva e irrigação." % [p.pendentes_manual,p.pendentes_auto])
 
 ## Ficha do bando, sem substituir o manejo coletivo.
 func _aves() -> void:
