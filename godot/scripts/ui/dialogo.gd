@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Dialogo com morador: fala (clima/estacao/amizade), "Presentear" (escolhe item da mochila) e "Despedir". A regra vive na FarmSim/Moradores.
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
@@ -59,6 +60,8 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	Estilo.entrada(caixa)
 	caixa.add_child(opcoes)
 	var r: Dictionary = sim.conversar_com(id)
+	if r.get("mesa",false):
+		_expressao("feliz")
 	nome.text = "%s  (%s)" % [r.nome, _tier_txt(r.tier)]
 	texto.text = String(r.texto) + ("   +%d amizade" % int(r.pontos) if int(r.pontos) > 0 else "")
 	_menu_principal()
@@ -114,10 +117,23 @@ func _menu_principal() -> void:
 		Estilo.botao(opcoes, fonte, Vector2(140, 0), Vector2(66, 18), rot, _pedido, false).name = "pedido"
 	if Mutirao.disponivel(sim,id):
 		Estilo.botao(opcoes,fonte,Vector2(210,0),Vector2(66,18),"Mutirão",_mutirao,false).name = "mutirao"
+	if id == "bento" and Divisoria.disponivel(sim):
+		Estilo.botao(opcoes,fonte,Vector2(280,0),Vector2(66,18),"Cocho",_cocho,false).name = "cocho"
 	if id == "teo" and sim.pesca_liberada():
 		Estilo.botao(opcoes, fonte, Vector2(210, 0), Vector2(66, 18), "Pesca", _abrir_loja_teo, false).name = "pesca"
 	if sim.feira_aberta() and not Moradores.barraca_de(id, sim.feira_evento()).is_empty():
 		Estilo.botao(opcoes, fonte, Vector2(280, 0), Vector2(66, 18), "Concurso", _menu_concurso, false).name = "concurso"
+
+func _cocho() -> void:
+	_limpa()
+	texto.text = "Uma divisória deixa você alimentar os pintos primeiro.\n4 madeiras e 1 pedra. Instale no galinheiro pela aba Animais."
+	_digita()
+	Estilo.botao(opcoes,fonte,Vector2.ZERO,Vector2(116,18),"Entregar materiais",_fabricar_cocho,false).name = "fabricar_cocho"
+	Estilo.botao(opcoes,fonte,Vector2(126,0),Vector2(70,18),"Voltar",_menu_principal,false)
+
+func _fabricar_cocho() -> void:
+	texto.text = "Divisória pronta! Abra Animais diante da porta do galinheiro." if Divisoria.fabricar(sim) else "Confira o horário e traga 4 madeiras e 1 pedra."
+	_menu_principal()
 
 func _mutirao() -> void:
 	_limpa()

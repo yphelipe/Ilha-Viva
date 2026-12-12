@@ -34,6 +34,8 @@ var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lo
 var _frame_t: float = 0.0
 var _andando: bool = false
 var _anim_acao: String = ""
+const Paisagem = preload("res://scripts/world/paisagem.gd")
+var paisagem := Paisagem.new()
 const Estacao = preload("res://scripts/world/estacao.gd")
 const ClimaView = preload("res://scripts/world/clima_view.gd")
 var clima_view: CanvasLayer
@@ -171,7 +173,9 @@ func iniciar(s: Object) -> void:
 	y_sort_enabled = false
 	terreno = Node2D.new()
 	terreno.z_index = -10
-	terreno.material = Estacao.material()
+	terreno.material = Estacao.material().duplicate()
+	terreno.material.set_shader_parameter("luz_local",ImageTexture.create_from_image(Paisagem.luz(sim.lay)))
+	terreno.material.set_shader_parameter("dimensoes",Vector2(sim.lay.w*T,sim.lay.h*T))
 	terreno.draw.connect(_desenha_terreno)
 	add_child(terreno)
 	mundo = Node2D.new()
@@ -204,7 +208,7 @@ func iniciar(s: Object) -> void:
 			sp.flip_h = bool(o.flip)
 		if o.has("tom"):
 			sp.modulate = Color(float(o.tom[0]), float(o.tom[1]), float(o.tom[2]))
-		if String(o.tipo) in ["arvore", "arbusto"]:
+		if String(o.tipo) in Paisagem.SAZONAIS:
 			sp.material = Estacao.material(1)
 		sp.position = sp.position.round()
 		# a ordenação usa a base do sprite: origem de ordenação = (0, altura) relativo ao nó
@@ -213,6 +217,8 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
 		sp.position -= no.position
+		if o.tipo in Paisagem.COPAS:
+			paisagem.registrar(sp,base_y)
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
 			var sb: Node2D = Sombra.new(float(som.rx), float(som.ry), float(som.a))
@@ -771,6 +777,7 @@ func atualizar(dt: float) -> void:
 	if tx != null:
 		jogador.offset = Apoio.deslocamento_acao(tx, _rig_jogador(), String(sim.facing)) if _anim_acao != "" else Apoio.deslocamento(tx)
 	jogador.position = pos_visual(sim.pos).round()
+	paisagem.atualizar(jogador.position,sim.loc == "fazenda",dt)
 	_atualiza_galinhas(dt)
 	_atualiza_rebanho()
 	_atualiza_moradores(dt)
@@ -786,9 +793,11 @@ func atualizar(dt: float) -> void:
 	if sim.estacao() != _est_vista:
 		_est_vista = sim.estacao()
 		Estacao.definir(_est_vista)
+		terreno.material.set_shader_parameter("estacao",_est_vista)
 		terreno.queue_redraw()
 	if sim.clima != _clima_vista or sim.loc != _loc_clima:
 		_clima_vista = sim.clima
+		terreno.material.set_shader_parameter("reflexo",0.095 if sim.clima == "sol" else 0.025)
 		_loc_clima = sim.loc
 		clima_view.definir(sim.clima if _exterior_visivel() else "")   # MM15-A: com interior continuo o exterior segue visivel (chuva fora, teto dentro)
 	# flores: ficam escondidas no inverno e enquanto rebrotam depois de colhidas (so ao ar livre)

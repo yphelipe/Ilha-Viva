@@ -3,6 +3,13 @@ extends RefCounted
 ## (inverno) e da mais vico ao verao. Culturas, animais, construcoes e personagem nao sao tocados. Arte sazonal definitiva (PixelLab) segue pendente.
 const CODIGO := """
 shader_type canvas_item;
+uniform sampler2D luz_local : filter_linear, repeat_disable;
+uniform float reflexo = 0.0;
+uniform vec2 dimensoes = vec2(0.0);
+varying vec2 pos_mundo;
+void vertex() {
+	pos_mundo = (MODEL_MATRIX * vec4(VERTEX,0.0,1.0)).xy;
+}
 uniform int estacao = 0;     // -1 = neutro (identidade, usado no teste)
 uniform int folhagem = 0;    // 0 terreno/grama, 1 copas de arvores e arbustos
 vec3 rgb2hsv(vec3 c) {
@@ -24,11 +31,11 @@ void fragment() {
 	float verde = smoothstep(0.16, 0.22, hsv.x) * (1.0 - smoothstep(0.46, 0.52, hsv.x)) * smoothstep(0.10, 0.22, hsv.y);
 	vec3 o = t.rgb;
 	if (estacao == 0 || estacao == 1) {
-		// correcao de paleta medida contra a referencia: grama H+0.05/S x1.15 ; folhagem H+0.018/S x1.6 (nossa arte e mais clara e dessaturada)
+		// correcao de paleta medida contra a referencia: grama H+0.05/S x1.15 ; folhagem H+0.018/S x1.24 (nossa arte e mais clara e dessaturada)
 		float k = float(estacao);
 		vec3 h2 = (folhagem == 0)
 			? vec3(hsv.x + 0.05, min(hsv.y * 1.15 * (1.0 + 0.05 * k), 1.0), hsv.z * (0.90 + 0.04 * k))
-			: vec3(hsv.x + 0.018, min(hsv.y * 1.6 * (1.0 + 0.03 * k), 1.0), hsv.z * (0.90 + 0.03 * k));
+			: vec3(hsv.x + 0.018, min(hsv.y * 1.24 * (1.0 + 0.03 * k), 1.0), hsv.z * (0.90 + 0.03 * k));
 		o = mix(t.rgb, hsv2rgb(h2), verde);
 	} else if (estacao == 2) {
 		vec3 h2 = (folhagem == 0)
@@ -38,6 +45,21 @@ void fragment() {
 	} else if (estacao == 3) {
 		vec3 neve = vec3(0.60, 0.70, 0.85) + hsv.z * vec3(0.30, 0.24, 0.14);
 		o = mix(t.rgb, neve, verde * 0.92);
+	}
+	if (dimensoes.x > 0.0 && folhagem == 0) {
+		vec3 luz = texture(luz_local, pos_mundo / dimensoes).rgb;
+		// Água rasa turquesa, mar aberto mais escuro. Preserva o desenho das ondas.
+		if (hsv.x > 0.49 && hsv.x < 0.70 && hsv.y > 0.27) {
+			// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
+			float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);
+			o *= 1.0 + reflexo * brilho * sin(pos_mundo.x*0.05+pos_mundo.y*0.08+floor(TIME*6.0)*0.45);
+			o *= mix(vec3(0.68,1.07,0.87),vec3(0.44,0.62,0.81),smoothstep(0.05,1.0,luz.r));
+		} else {
+			o *= mix(vec3(1.0),vec3(0.68,0.78,0.90),luz.g);
+			if (estacao < 2) {
+				o *= mix(vec3(1.0),vec3(0.74,0.94,1.12),verde*luz.b);
+			}
+		}
 	}
 	COLOR = vec4(o, t.a);
 }

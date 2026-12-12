@@ -106,6 +106,17 @@ func _confirmar_frame_boot() -> void:
 		return
 	await RenderingServer.frame_post_draw
 	print("ILHA_VIVA_BOOT_FRAME")
+	if OS.has_feature("android") and OS.is_debug_build():
+		# Intervalo entre quadros entregues pelo motor. Não é tempo isolado da GPU.
+		var tempos: Array[float] = []
+		var anterior := Time.get_ticks_usec()
+		for i in 120:
+			await RenderingServer.frame_post_draw
+			var agora := Time.get_ticks_usec()
+			tempos.append((agora-anterior)/1000.0)
+			anterior = agora
+		tempos.sort()
+		print("ILHA_VIVA_ANDROID_120 p50_ms=%.2f p95_ms=%.2f draws=%d" % [tempos[59],tempos[113],Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
 	if "--boot-smoke" in OS.get_cmdline_user_args() and not OS.has_feature("android"):
 		for arg in OS.get_cmdline_user_args():
 			if arg.begins_with("--boot-smoke-out="):
@@ -294,6 +305,11 @@ func _agir() -> void:
 			return
 		if String(r.tipo) == "oficina":
 			_abrir_catalogo("oficina")
+			return
+		if String(r.tipo) == "mesa_praca":
+			var mesa := preload("res://scripts/ui/mesa_praca_ui.gd").new()
+			_abrir_tela(mesa)
+			mesa.abrir(sim,fonte)
 			return
 		if String(r.tipo) == "quadro":
 			_abrir_quadro()

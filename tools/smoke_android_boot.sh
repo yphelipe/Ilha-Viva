@@ -23,6 +23,19 @@ for i in $(seq 1 45); do
   fi
   sleep 2
 done
+# Amostra de abertura no emulador. Nenhuma entrada ou criação de save.
+if test "$OK" = 1; then
+  for i in $(seq 1 30); do
+    adb logcat -d -v brief > "$OUT/logcat.txt"
+    if grep -F ILHA_VIVA_ANDROID_120 "$OUT/logcat.txt" > "$OUT/quadros.txt"; then
+      cat "$OUT/quadros.txt"
+      break
+    fi
+    sleep 2
+  done
+  adb shell dumpsys meminfo "$PKG" > "$OUT/memoria.txt"
+  adb shell dumpsys gfxinfo "$PKG" framestats > "$OUT/gfxinfo.txt"
+fi
 # Evidencias mesmo em falha.
 adb shell dumpsys activity activities > "$OUT/activities.txt"
 adb exec-out screencap -p > "$OUT/android-boot.png"

@@ -1,13 +1,14 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*']
+    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
   boot:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref_name, 'novo-rpg/mm17-android-boot') || contains(github.event.head_commit.message, '[android-boot]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:

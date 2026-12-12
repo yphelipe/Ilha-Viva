@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Menu do jogo (pausa): Mochila (comer), Pericias, Amigos e Opcoes (volume, salvar). Todas as acoes passam pela FarmSim; esta tela so mostra e despacha.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
@@ -477,6 +478,24 @@ func _aves() -> void:
 		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(140, 176), Vector2(68, 18), "Próxima", func() -> void: _pagina_aves(1), false)
 		proxima.disabled = aves_pagina + 1 >= paginas
 
+	if not sim.carreira.is_empty():
+		var st: Dictionary = sim.prog.stats
+		if not st.has(Divisoria.KIT):
+			_dica(Vector2(218,180),"Cocho: sirva Bento e fale na oficina.")
+		else:
+			var rot := "Instalar divisória"
+			if st.has(Divisoria.INSTALADA):
+				rot = "Prioridade: pintos" if Divisoria.crias_primeiro(sim) else "Prioridade: adultas"
+			var pode := Divisoria.perto(sim)
+			var bt := Estilo.botao(corpo,fonte,Vector2(218,174),Vector2(192,21),rot+(" · Trocar" if pode and st.has(Divisoria.INSTALADA) else ("" if pode else " · Na porta")), _ajustar_cocho,false)
+			bt.disabled = not pode
+			bt.name = "ajustar_cocho"
+
+func _ajustar_cocho() -> void:
+	var ok := Divisoria.ajustar(sim)
+	_ir("aves")
+	status.text = "Vale para as próximas porções da mochila e do silo." if ok else "Fique diante da porta do galinheiro."
+
 ## Manejo leiteiro: consulta e acao fisica explicitamente separadas.
 func _gado() -> void:
 	var r: Dictionary = sim.status_gado()
@@ -685,6 +704,7 @@ func _dica(p: Vector2, t: String) -> void:
 	l.size = Vector2(corpo.size.x, 24)
 
 func _amigos() -> void:
+	const Mesa = preload("res://scripts/sim/mesa_praca.gd")
 	var y: float = 0.0
 	for id in Moradores.DADOS.keys():
 		var d: Dictionary = Moradores.DADOS[id]
@@ -695,7 +715,15 @@ func _amigos() -> void:
 		for g in d.gosta:
 			gosta.append(String(Defs.ITENS[g].nome))
 		_dica(Vector2(0, y + 24), "Aniversário: %s %d. Gosta de: %s" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), ", ".join(gosta)])
-		y += 52.0
+		if Mesa.MENU.has(id):
+			var servido := int(sim.prog.stats.get(Mesa.SERVIDO+id,0))
+			var msg := "Cozinha da praça · "+String(Defs.ITENS[Mesa.MENU[id][sim.estacao()]].nome)
+			if servido > 0 and not sim.prog.stats.has(Mesa.LIDO+id):
+				msg = "Prato entregue · Converse com "+Mesa.NOMES[id]
+			elif servido > 0 and Mesa.temporada(servido) == Mesa.temporada(sim.day):
+				msg = "Refeição partilhada nesta estação"
+			Estilo.rotulo(corpo,fonte,Vector2(0,y+37),msg,Color(1,0.86,0.45))
+		y += 57.0
 
 func _opcoes() -> void:
 	var y: float = 0.0
@@ -755,7 +783,7 @@ func _rotas() -> void:
 	Estilo.rotulo(corpo,fonte,Vector2(0,14),"Escolha um destino. Siga a direção e a distância em casas abaixo do relógio.")
 	var i := 0
 	for id in Guia.NOMES:
-		var pos := Vector2((i%4)*104,33+(i/4)*27)
+		var pos := Vector2((i%4)*104,33+(i/4)*27) if id != "cozinha" else Vector2(155,175)
 		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,22),Guia.NOMES[id],func() -> void: _guiar(id),false)
 		b.name = "rota_" + id
 		b.disabled = not sim.lay.mundo.get("destinos",{}).has(id)

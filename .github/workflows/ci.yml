@@ -422,6 +422,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/receitas_lotes_tests.gd 2>&1 | tee receitas_lotes.log
           grep -qx RECEITAS_LOTES_OK receitas_lotes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' receitas_lotes.log; then exit 1; fi
+      - name: MM25 | Cozinha comunitária, divisória, contabilidade e 336 dias
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/mesa_praca_tests.gd 2>&1 | tee mesa.log
+          grep -qx MESA_PRACA_OK mesa.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mesa.log; then exit 1; fi
       - name: QA em cena real (jogada completa + capturas)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
@@ -433,10 +438,14 @@ jobs:
           test -s qa_out/rotas_mm24.png
           MM24_OUT="$GITHUB_WORKSPACE/qa_out" timeout 90 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/mutirao_tests.gd 2>&1 | tee mutirao_ui.log
           grep -qx MUTIRAO_OK mutirao_ui.log
+          cp -R Obsidian/evidencias/mm25/antes qa_out/antes_mm24
+          MM25_OUT="$GITHUB_WORKSPACE/qa_out" timeout 90 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/mesa_praca_tests.gd 2>&1 | tee mesa_ui.log
+          grep -qx MESA_PRACA_OK mesa_ui.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mesa_ui.log; then exit 1; fi
           timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_mata.gd -- --saida="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee regioes.log
           grep -qx MATA_CAPTURA_OK regioes.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mutirao_ui.log regioes.log; then exit 1; fi
-          for foto in mutirao_quadro mutirao_bento mutirao_lucia mm24_fazenda mm24_pasto mm24_vila mm24_nascente 03_clareira 05_acampamento 06_margem_lago 07_enseada vale_fonte vale_rancho vale_foz vale_pomar vale_curva vale_restaurado; do
+          for foto in mutirao_quadro mutirao_bento mutirao_lucia mm24_fazenda mm24_pasto mm24_vila mm24_nascente 03_clareira 05_acampamento 06_margem_lago 07_enseada vale_fonte vale_rancho vale_foz vale_pomar vale_curva vale_restaurado cozinha_exterior cozinha_cardapio cozinha_servido pomar_outono pomar_inverno oficina_divisoria cocho_pintos; do
             test -s "qa_out/$foto.png"
           done
           test -s qa_out/manejo_mm23.png

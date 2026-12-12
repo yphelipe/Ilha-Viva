@@ -117,6 +117,42 @@ func rodar() -> void:
 		if not main.world.objetos_nodes.vs_nascente0.visible:
 			quit(1)
 			return
+		for par in [[59,"outono","chuva"],[88,"inverno","neve"]]:
+			s.day = par[0]
+			s.clima = par[2]
+			s.pos = s._centro(Vector2i(19,41))
+			s.minute = 645
+			await create_timer(0.5).timeout
+			await foto("pomar_"+par[1])
+		s.day = 113
+		s.clima = "sol"
+		s.pos = s._centro(Vector2i(54,19))
+		s.minute = 615
+		s.inv.ovo = 2
+		await foto("cozinha_exterior")
+		main._agir()
+		await create_timer(0.5).timeout
+		var botao = main.find_child("prato_lucia",true,false)
+		if not botao or botao.disabled:
+			push_error("cozinha da praça não abriu")
+			quit(1)
+			return
+		await foto("cozinha_cardapio")
+		var toque := InputEventScreenTouch.new()
+		toque.pressed = true
+		for i in 2:
+			main.find_child("prato_lucia",true,false).gui_input.emit(toque)
+			await process_frame
+		if s.inv.ovo != 0:
+			push_error("prato não servido")
+			quit(1)
+			return
+		await foto("cozinha_servido")
+	main.set_process(false)
+	for canal in main.audio.get_children():
+		if canal is AudioStreamPlayer:
+			canal.stop()
+	await create_timer(0.35).timeout
 	main.queue_free()
 	await process_frame
 	await process_frame

@@ -1,6 +1,8 @@
 extends RefCounted
+const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
+const Mesa = preload("res://scripts/sim/mesa_praca.gd")
 const Vale = preload("res://scripts/sim/vale_sul.gd")
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
@@ -880,6 +882,8 @@ func contexto() -> Dictionary:
 	if zi >= 0:
 		return _ctx_zebu(zi)
 	var g: Dictionary = lay.gatilho(c)
+	if g.get("obj","") == "vmesa" and tool_name() == "mao" and feira_do_dia().is_empty():
+		return {"tipo":"mesa_praca","rotulo":"Cozinha da praça","ok":true}
 	var vale := Vale.contexto(self,g.get("obj",""))
 	if not vale.is_empty():
 		return vale
@@ -1331,7 +1335,7 @@ func usar() -> Dictionary:
 			if not _receber("adubo", int(composto.pronto)):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			Compostagem.recolher(composto)
-		"despensa", "quadro", "obra", "beneficio", "estufa":
+		"despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -1892,7 +1896,7 @@ func ave_no_alvo() -> int:
 			melhor = int(a.id)
 	return melhor
 
-## Ração por porção: adultos primeiro, depois crias; uma porção por animal.
+## Adultas primeiro por padrão. A divisória permite priorizar pintos.
 func racao_pendente_aves() -> int:
 	var n: int = maxi(0, galinhas - alimentadas)
 	if not carreira.is_empty():
@@ -1903,13 +1907,12 @@ func racao_pendente_aves() -> int:
 func alimentar_bando(disponivel: int) -> int:
 	var por: int = Defs.RACAO_POR_GALINHA
 	var n: int = maxi(0, disponivel) / por
-	var a: int = mini(n, maxi(0, galinhas - alimentadas))
+	var jovens := 0 if carreira.is_empty() else maxi(0,pintos.size()-pintos_alimentados)
+	var reserva := mini(n,jovens) if Divisoria.crias_primeiro(self) else 0
+	var a := mini(n-reserva,maxi(0,galinhas-alimentadas))
+	var p := mini(n-a,jovens)
 	alimentadas += a
-	n -= a
-	var p: int = 0
-	if not carreira.is_empty():
-		p = mini(n, maxi(0, pintos.size() - pintos_alimentados))
-		pintos_alimentados += p
+	pintos_alimentados += p
 	return (a + p) * por
 
 ## Consulta de progresso sem mutação de estado.
@@ -2033,6 +2036,7 @@ func conversar_com(id: String) -> Dictionary:
 	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima, feira_evento() if feira_aberta() else {})
 	if id == "teo" and loc == "fazenda" and _perto_do_morador(id) and lay.regiao(alvo()).get("id") in ["vale_sul","rancho"]:
 		r.texto = "Olhe a água entre os juncos. Viu os filhotes? A gente fez bem em cuidar daqui." if Vale.total(prog.stats,day) == 3 else "Ali no varal deixei mudas de junco. É onde os peixes pequenos se escondem."
+	Mesa.conversar(self,id,r)
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -2695,6 +2699,10 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Mesa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "cozinha da praça inválida"
+	if not Divisoria.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
+		return "divisória inválida"
 	if not Vale.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "restauração inválida"
 	if not Mutirao.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):

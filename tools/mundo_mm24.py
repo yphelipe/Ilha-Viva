@@ -29,7 +29,7 @@ DESTINOS = {
     'casa':[7,8], 'mercearia':[50,18], 'oficina':[69,19], 'teo':[60,12], 'praca':[60,19],
     'nascente':[66,9], 'pasto':[24,29], 'estrada':[77,19], 'clareira':[99,11],
     'lago':[108,10], 'enseada':[93,27], 'acampamento':[116,23], 'pedral':[121,15], 'barril':[118,22], 'banco':[114,26],
-    'rancho':[44,45], 'fonte':[11,43], 'curva':[13,49], 'foz':[20,52], 'pomar':[19,41],
+    'rancho':[44,45], 'fonte':[11,43], 'curva':[13,49], 'foz':[20,52], 'pomar':[19,41], 'cozinha':[54,19],
 }
 
 def compilar(d):
@@ -83,4 +83,10 @@ if __name__ == '__main__':
         'portas_internas':[dict(liga=['loja','estoque'],cells=[[1,7],[1,6]],
                                 acesso='servico',frente=[1,8])],
     }
+    # A pedra da praça segue a circulação da barraca ao poço e aos dois balcões.
+    praca = mapa['superficies']['praca']
+    for y,a,b in [(17,56,57),(18,53,60),(19,52,62),(20,51,63),(21,53,60),(22,56,58)]:
+        for x in range(a,b+1):
+            if mapa['rows'][y][x]=='p' and [x,y] not in praca:
+                praca.append([x,y])
     MAPA.write_text(json.dumps(mapa,separators=(',',':')))

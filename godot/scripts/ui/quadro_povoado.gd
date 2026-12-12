@@ -41,6 +41,7 @@ func abrir(s: Object, f: Font) -> void:
 	_linha(f,153,"Oficina 7h-18h: " + ("aberta" if a.oficina_aberta else "fechada"))
 	_linha(f,171,"Mutirão da mata",destaque)
 	_linha(f,184,Mutirao.objetivo(s)).name = "objetivo_mutirao"
+	_linha(f,210,"Cozinha na barraca a oeste · 8h–18h",destaque)
 	Estilo.botao(painel,f,Vector2(LARG-60,ALT-22),Vector2(48,16),"Fechar",fechar_menu,false).name = "fechar"
 	Estilo.entrada(painel)
 

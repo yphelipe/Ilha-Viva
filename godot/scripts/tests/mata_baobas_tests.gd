@@ -326,7 +326,7 @@ func mundo() -> void:
 			var rota := caminho(s,s.celula(),fim)
 			check(not rota.is_empty() and andar(s,rota) and s.celula() == fim,"percurso "+nome+" em "+clima)
 		s.pos = FarmSim._centro(Vector2i(24,29))
-		for nome in ["pomar","fonte","curva","foz","rancho","pasto"]:
+		for nome in ["pomar","fonte","curva","foz","rancho","pasto","cozinha","praca"]:
 			var xy: Array = s.lay.mundo.destinos[nome]
 			var fim := Vector2i(xy[0],xy[1])
 			var rota := caminho(s,s.celula(),fim)

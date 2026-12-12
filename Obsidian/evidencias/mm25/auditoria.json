@@ -1,0 +1,31 @@
+{
+  "base": "a831033",
+  "geracoes": 0,
+  "gasto": 0,
+  "reserva": 300,
+  "saldo_ledger": 918.6,
+  "saldo_remoto": null,
+  "jobs_remotos": null,
+  "pendencias_locais": 0,
+  "sha256": {
+    "ledger/pixellab_ledger.json": "f65b15fd469ba244b9a35ce61dc1420bb1bede901dab6d28df64b330c775551c",
+    "godot/art/MANIFEST.json": "cdef7d131baa51625305d4ccabbf2a58520586a7523219a5d58dc6c4f2ec5a0c"
+  },
+  "capturas_sha256": {
+    "antes/04_savana_baobas.png": "ce19a04e1f2fc48c84d515e358dfc7ba7f3ad70ee046ac2ad6c084a1ac4a98b0",
+    "antes/mm24_fazenda.png": "e1321568087e4989170e140c5067d055071e3bcd34be7119784a2d8d25901a54",
+    "antes/mm24_vila.png": "7f71df36d0e36c47d18438755e421847110481eb44d74614fc62734f55310e4a",
+    "antes/vale_rancho.png": "f641e6c55dd038204dfbcacbf5b4534dacd919e85c9b34216917a68eaa2782f1",
+    "antes/vale_restaurado.png": "1659dda33b1ef7f8ac9c5a10ee0d3d81d596ca2558c69f40f8064c0383bd39ca",
+    "depois/04_savana_baobas.png": "9cf00765b9d37f63eb7e194bb542531b807991472993ed2d6e50325bc57a778c",
+    "depois/cocho_pintos.png": "a1a8edf30d8de503de48117784047ab9329ecc85ee48a9b30378643c24edc85b",
+    "depois/cozinha_cardapio.png": "4e92e68d4b77a1e0980fd111e3d88c16aa5142b400dd7e0dece6944ae3a664c5",
+    "depois/mm24_fazenda.png": "9d12bdfc86abc5b9055232a5475f5db483ace3f0a64c48fa6bd569d0d5ce802a",
+    "depois/mm24_vila.png": "40fda8892212ed6052ef069faad2b82de98ba66f2fba592ed2999b50fe1f3c07",
+    "depois/oficina_divisoria.png": "c0933e816e4efed648db7c0c6ec839cc6c4623130c10fc3901b9a06ea5dea5a0",
+    "depois/pomar_inverno.png": "fccfb2da6ec1a0eb2d28df872c4f9884cffee3ff6076c8b8fe8b7e4f1645d76b",
+    "depois/pomar_outono.png": "250e2a8138ec8440c06f2d231c2223dc19396d01d2ca3a66baa1b6abad831069",
+    "depois/vale_rancho.png": "5e469138e8f26fc10742a802cc8394d9680da9dd60473a94781e999b0b56590b",
+    "depois/vale_restaurado.png": "e2aad9114e74d8c3b6c8486d89aa0061bf00a0a5c484092f2a5f55a825d396ae"
+  }
+}

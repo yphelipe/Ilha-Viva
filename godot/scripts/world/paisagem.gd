@@ -1,0 +1,73 @@
+extends RefCounted
+## Informação de luz por célula para o shader. Nenhum pixel de sprite é gerado.
+## R = profundidade, G = sombra da copa, B = influência da mata úmida.
+const COPAS := ["arvore","pomar","pinheiro","baoba","mangueira","tamarindo","acacia",
+	"ravenala","coqueiro","jacaranda","palmeira_rafia","bananeira","flamboyant",
+	"bambu","pandano","frangipani"]
+const SAZONAIS := ["arvore","arbusto","jacaranda","acacia","flamboyant","pomar","tamarindo","baoba","mangueira"]
+var setores := {}
+var atenuadas := {}
+
+static func luz(l: Object) -> Image:
+	var dados := Image.create(l.w,l.h,false,Image.FORMAT_RGB8)
+	var fila: Array[Vector2i] = []
+	var dist := {}
+	for y in l.h:
+		for x in l.w:
+			var c := Vector2i(x,y)
+			if l.terreno(c) != "w":
+				fila.append(c)
+				dist[c] = 0
+				var mata := 1.0 if l.regiao(c).get("id") in ["riacho","nascente","vale_sul"] else 0.0
+				dados.set_pixelv(c,Color(0,0,mata))
+	var i := 0
+	while i < fila.size():
+		var c := fila[i]
+		i += 1
+		for d in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+			var v: Vector2i = c+d
+			if not l.dentro(v) or dist.has(v):
+				continue
+			dist[v] = dist[c]+1
+			fila.append(v)
+			dados.set_pixelv(v,Color(minf(1.0,dist[v]/6.0),0,0))
+	for o in l.objects:
+		if not o.tipo in COPAS or o.has("cond"):
+			continue
+		var pe := Vector2i(o.x,o.y)
+		for y in range(-1,2):
+			for x in range(-1,3):
+				var p := pe+Vector2i(x,y)
+				if l.dentro(p):
+					var valor := dados.get_pixelv(p)
+					var peso := maxf(0.0,1.0-Vector2(x-0.45,y+0.15).length()/2.1)
+					valor.g = minf(1,valor.g+peso)
+					dados.set_pixelv(p,valor)
+	return dados
+
+## Só consultar copas no setor dos pés. A sombra de contato fica no chão.
+func registrar(sp: Sprite2D, base: float) -> void:
+	var caixa := Rect2(sp.position+Vector2(0,base),sp.texture.get_size())
+	var inicio := Vector2i(caixa.position/64.0)
+	var fim := Vector2i((caixa.end+Vector2(0,32))/64.0)
+	for y in range(inicio.y,fim.y+1):
+		for x in range(inicio.x-1,fim.x+2):
+			var k := Vector2i(x,y)
+			if not setores.has(k):
+				setores[k] = []
+			setores[k].append([sp,caixa])
+
+func atualizar(pe: Vector2, fora: bool, dt: float) -> void:
+	var atuais := {}
+	if fora:
+		var corpo := Rect2(pe-Vector2(6,26),Vector2(12,17))
+		for par in setores.get(Vector2i(pe/64.0),[]):
+			var caixa: Rect2 = par[1]
+			if pe.y < caixa.end.y and caixa.intersects(corpo):
+				atuais[par[0]] = true
+				atenuadas[par[0]] = true
+	for sp in atenuadas.keys():
+		var alvo := 0.32 if atuais.has(sp) else 1.0
+		sp.self_modulate.a = move_toward(sp.self_modulate.a,alvo,dt*6.0)
+		if sp.self_modulate.a >= 1.0:
+			atenuadas.erase(sp)
