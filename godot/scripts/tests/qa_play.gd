@@ -242,7 +242,12 @@ func usar_ferramenta(i: int, esperar: float = 0.7) -> Dictionary:
 	var ctx: Dictionary = main.sim.contexto()
 	main._agir()
 	await get_tree().create_timer(esperar).timeout
-	return {"ctx": ctx, "ok": main.sim.log.size() > antes}
+	# O temporizador pode terminar um quadro antes do último update do mundo.
+	for i in 60:
+		if main.acao_bloqueio <= 0 and not main.world.acao_ativa():
+			break
+		await get_tree().process_frame
+	return {"ctx": ctx, "ok": main.sim.log.size() > antes and main._pendente.is_empty() and not main.world.acao_ativa()}
 
 func meio_dia() -> void:
 	main.sim.minute = 10.0 * 60.0     # apresentacao: fotos comparaveis (luz do dia), nao afeta a prova de circulacao

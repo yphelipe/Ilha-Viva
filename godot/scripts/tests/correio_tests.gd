@@ -99,6 +99,8 @@ func rodar() -> void:
 		menu._ler_carta(id)
 		await process_frame
 		var bt = menu.find_child("ria_abrir",true,false)
+		var corpo: Label = menu.find_child("carta_texto",true,false)
+		check(corpo != null and corpo.size.x <= 410 and corpo.get_line_count() > 1 and corpo.get_line_count() * corpo.get_line_height() <= 76, "carta dentro do painel "+id)
 		check(bt != null and menu.find_child("ria_hoje",true,false) != null,"nota de campo "+id)
 		if bt != null:
 			bt.emit_signal("pressed")

@@ -254,6 +254,11 @@ func rodar() -> void:
 	m._process(0.8)
 	check(m.sim.energy == energia_contato and m._pendente.is_empty(),"mudança de alvo cancela")
 	face(Vector2.DOWN)
+	m._agir()
+	m.sim.energy = 0
+	m._process(0.8)
+	check(m.sim.energy == 0 and not m.sim.soil.has(Vector2i(8,13)) and m._pendente.is_empty(),"energia revalidada no impacto")
+	m.sim.energy = energia_contato
 	acao("lavrar")
 	energia_contato = m.sim.energy
 	m.world.contato.emit("hoe")

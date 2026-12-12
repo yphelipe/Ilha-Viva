@@ -484,6 +484,16 @@ jobs:
           test -s qa_out/bancadas.png
           timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
+      - name: Diagnóstico das capturas em caso de falha
+        if: failure()
+        run: |
+          for arquivo in abertura mutirao_ui mesa_ui regioes estacoes qualidade_ui bancadas_ui qa; do
+            if [ -f "$arquivo.log" ]; then
+              tail -n 25 "$arquivo.log" | grep -E 'FAIL|FALHA|ERROR:|_OK|QA_FIM' | head -n 4 | while read -r linha; do
+                echo "::notice title=$arquivo::$linha"
+              done || true
+            fi
+          done
       - name: "MM17 - decoração: máscaras, instalação e circulação"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/decoracao_planejador_tests.gd 2>&1 | tee decoracao.log

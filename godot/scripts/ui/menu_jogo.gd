@@ -284,10 +284,11 @@ func _correio() -> void:
 				continue
 			Estilo.rotulo(corpo, fonte, Vector2(0,25), String(carta.titulo), Color(1,0.86,0.45))
 			Estilo.rotulo(corpo, fonte, Vector2(0,39), "%s | Dia %d" % [carta.remetente, int(carta.dia)])
-			var texto: Label = Estilo.rotulo(corpo, fonte, Vector2(0,60), String(carta.texto))
+			var texto: Label = Estilo.rotulo(corpo, fonte, Vector2(0,60), "")
 			texto.name = "carta_texto"
 			texto.size = Vector2(410,100)
 			texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			texto.text = String(carta.texto)
 			if carta.remetente == "Ria":
 				_campo_ria(carta.id)
 			var itens: Array[String] = []
