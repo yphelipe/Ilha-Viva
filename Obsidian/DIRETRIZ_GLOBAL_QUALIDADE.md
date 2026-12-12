@@ -172,3 +172,7 @@ Validar mudança sazonal também pelo solo, som, coleta, disponibilidade de águ
 ## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
 
 Regerar o mapa, validar o hash com reversão do pavimento e testar passagens de equipe e visitantes. Cobrir transição anual e pilha cheia no prêmio.
+
+## MM34-H | Projeção na rua, 12/12/2026
+
+Verificar a peça junto a uma fachada em escala nativa e no enquadramento final. As linhas da frente, os vãos, o contato dos pés e o terreno visível ao redor vêm antes do detalhe de superfície. A escala sozinha deixava passar tablado em diamante e pontos de vista incompatíveis. A direção da fachada não se aplica à marcha dos animais. [Teste, exemplos e uso do gerador](MM34_HARMONIA_VISUAL.md).

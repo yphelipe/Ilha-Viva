@@ -579,3 +579,7 @@ Depois do circuito de Vola, oito touceiras no terreiro e doze na campina. O joga
 Cada um dos dez postos de Vola e Tovo abre um canteiro físico. Plantio com adubo, sementes da parceria, rega em turnos e colheita sazonal ligam os trajetos à alimentação, à troca de Mialy com Soa e ao caldo de terça com Bento e Lúcia. A cobertura vegetal acompanha a estação. O HUD lê a rotina dos animais. [Regras, controles, custos e evidências](MM34_VIDA_E_REGUA.md).
 
 A diversidade de personagens e espécies deve preservar o mesmo traço, resolução visual, volume e acabamento casa_d. A comparação conjunta em escala nativa precede qualquer série. Os 16 pilotos da MM34 estão rejeitados e fora do jogo.
+
+## MM34-H | Praça do poço e rua da feira, 12/12/2026
+
+A feira se reconhece pela lona listrada da mercearia e pelos produtos sobre a bancada. O poço tem cobertura de barro e boca de alvenaria. A trilha permanece em terra nas quatro entradas e ganha pedra junto ao poço. O flamboyant marca o outro lado da trilha. Os pés da mesa, a base do poço, as sombras e as entradas físicas devem coincidir na câmera de jogo. [Composição e evidências](MM34_HARMONIA_VISUAL.md).

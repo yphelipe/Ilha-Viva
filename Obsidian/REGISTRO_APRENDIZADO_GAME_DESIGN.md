@@ -313,3 +313,7 @@ Consulta da lavoura real com funções de manejo e irrigação, testada contra n
 
 ## MM33-J3 | [Animais e abrigos](MM33_PASTAGEM.md)
 Leitura XNB direta de seis catálogos e tabelas de leitores completas, sem deserialização integral dos modelos. A aplicação separa circulação, disponibilidade de alimento e proximidade; usa recurso finito compartilhado com foice. Testes e revisão pendentes.
+
+## 12/12/2026 | A mesma peça na régua e na praça
+
+A [captura de porte](evidencias/mm34/porte.png) separou o problema de escala do problema de perspectiva. A prancha ampliada exagerava a diferença entre os animais, enquanto o enquadramento revelava a diagonal da barraca e do poço ao lado de fachadas frontais. O teste manteve posições, horário e os quatro corpos. A [nova captura](evidencias/mm34h/porte.png) mostra a direção comum dos telhados e mais chão entre a feira e a oficina. A mudança resolve a perspectiva das duas peças e deixa a avaliação de marcha e identidade dos animais em aberto. [Medições e testes](MM34_HARMONIA_VISUAL.md).

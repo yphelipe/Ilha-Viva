@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM34-H | Harmonia visual na vila, 12/12/2026
+
+Base Codex `9c272da`, cenário `ab4553e`, jogo `c7855c8`. [Comparação e procedimento](MM34_HARMONIA_VISUAL.md) · [CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/49039199832). Barraca e poço frontais, circulação e plantas ajustadas visualmente, sombras ancoradas e perfil de câmera para PixelLab. Preservar as dez hortas e as travas do lote de 16 pilotos. O ensaio com cão e gato fica fora da carreira. Gasto adicional zero. Sem aceite visual ou S23.
+
 ## MM34-C | Vida e régua nativa
 Base bbaf704. Triagem dbf3f08, integração 657811a. [Estado, evidências e travas](MM34_VIDA_E_REGUA.md). Saldo 828,6 conciliado. Lote de 16 rejeitado. Não animar, promover nem usar esses arquivos como referência. Próximo passo visual exige piloto corrigido ao lado do elenco e dos animais na mesma escala.
 
