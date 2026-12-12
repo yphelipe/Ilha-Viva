@@ -518,3 +518,7 @@ Aplicar a [diretriz de identidade arquitetônica e ambiental](DIRETRIZ_PERMANENT
 ## MM30-J2 | Memória social e caderno de gostos
 
 Os moradores comentam acontecimentos recentes da fazenda sem repetir o mesmo tópico. O menu Amigos -> Presentes apresenta dicas de gosto separadas das reações observadas, número de entregas, último dia e estoque atual. O histórico inicia com a instalação do recurso, persiste no save e não altera amizade ou limites de presentes. [Estudo e critérios](MM30_CADERNO_GOSTOS.md). Candidata até CI combinada.
+
+## MM31-J | Calendário sazonal
+
+Candidata: Diário → Calendário consulta os 28 dias da estação, feiras, aniversários, prazos de pedidos e serviços, além de plantio seguro segundo a previsão existente. Navegação sem alteração de save. [Estudo e limites](MM31_CALENDARIO_E_ESTUDO.md).

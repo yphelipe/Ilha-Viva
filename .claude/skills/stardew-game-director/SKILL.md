@@ -149,3 +149,7 @@ Conferir tools/familias_mm30.json e rodar python tools/check_identidade_mm30.py.
 ### MM30-J2 · Aprender preferências jogando
 
 Separar dicas de gosto de reações realmente observadas. Consultar Obsidian/MM30_CADERNO_GOSTOS.md, testar memoria_presentes_tests.gd, topicos_vila_tests.gd e UI. Registrar apenas presentes bem-sucedidos e manter compatibilidade de saves. Não inventar histórico ou alterar amizade por mera consulta.
+
+### MM31-J · Calendário como projeção do mundo
+
+Datas, compromissos, horários e plantio seguro devem vir da simulação e dos dados existentes, não de cópias manuais do calendário. Conferir o estudo MM31_CALENDARIO_E_ESTUDO.md e os testes calendario_vila_tests.gd e UI. Não prometer clima, recursos ou conclusão futura de tarefas com base somente em datas.

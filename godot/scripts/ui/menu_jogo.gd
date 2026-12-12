@@ -9,6 +9,7 @@ const Art = preload("res://scripts/art.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
+const Calendario = preload("res://scripts/sim/calendario_vila.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 signal fechado
 signal volume_mudou(bus: String, valor: float)
@@ -86,6 +87,7 @@ func _ir(id: String) -> void:
 	match id:
 		"mochila": _mochila()
 		"diario": _diario()
+		"calendario": _calendario()
 		"hoje": _hoje()
 		"colecoes": _colecoes()
 		"correio": _correio()
@@ -247,9 +249,10 @@ func _diario() -> void:
 	var feitas: int = sim.prog.missoes_ok.size()
 	Estilo.rotulo(corpo, fonte, Vector2(0, y), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
 	if not sim.carreira.is_empty():
-		Estilo.botao(corpo,fonte,Vector2(132,0),Vector2(62,16),"Hoje",func() -> void: _ir("hoje"),false).name = "abrir_hoje"
-		Estilo.botao(corpo, fonte, Vector2(198, 0), Vector2(104, 16), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false).name = "abrir_correio"
-	Estilo.botao(corpo, fonte, Vector2(306, 0), Vector2(108, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
+		Estilo.botao(corpo,fonte,Vector2(132,0),Vector2(48,16),"Hoje",func() -> void: _ir("hoje"),false).name = "abrir_hoje"
+		Estilo.botao(corpo, fonte, Vector2(256, 0), Vector2(70, 16), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false).name = "abrir_correio"
+	Estilo.botao(corpo,fonte,Vector2(184,0),Vector2(68,16),"Calendário",_abrir_calendario,false).name = "abrir_calendario"
+	Estilo.botao(corpo, fonte, Vector2(330, 0), Vector2(84, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
 	y += 18.0
 	if ativas.is_empty():
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "Sem objetivos no momento. Continue cuidando da fazenda.")
@@ -277,6 +280,75 @@ func _diario() -> void:
 	var quando: String = "hoje" if int(pf.dias) == 0 else ("em %d dia%s" % [int(pf.dias), "" if int(pf.dias) == 1 else "s"])
 	Estilo.rotulo(corpo, fonte, Vector2(0, ALT - 56 - 36), "%s %s: +%d%% em %s" % [pf.feira.nome, quando, int(pf.feira.bonus), pf.feira.premia], Color(1, 0.86, 0.45))
 	_dica(Vector2(0, ALT - 56 - 24), "Equipamento: " + ", ".join(mel))
+
+## Consulta do calendário; apenas estado transitório do menu.
+var cal_ano: int = 1
+var cal_est: int = 0
+var cal_dia: int = 1
+
+func _abrir_calendario() -> void:
+	cal_ano = sim.ano()
+	cal_est = sim.estacao()
+	cal_dia = sim.dia_da_estacao()
+	_ir("calendario")
+
+func _cal_mudar(delta: int) -> void:
+	var mes := clampi((cal_ano-1)*4+cal_est+delta,0,sim.ano()*4+3)
+	cal_ano = mes/4+1
+	cal_est = mes%4
+	cal_dia = 1
+	_ir("calendario")
+
+func _cal_selecionar(dia: int) -> void:
+	cal_dia = clampi(dia,1,Defs.DIAS_ESTACAO)
+	_ir("calendario")
+
+func _cal_linha(y: int, texto: String, cor: Color = Color(0.98,0.93,0.78)) -> void:
+	var l: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y),texto,cor)
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size.x = 412
+
+func _calendario() -> void:
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	Estilo.rotulo(corpo,fonte,Vector2(0,3),"%s · Ano %d" % [Defs.ESTACOES[cal_est],cal_ano],ouro)
+	var anterior := Estilo.botao(corpo,fonte,Vector2(174,0),Vector2(33,16),"<",_cal_mudar.bind(-1),false)
+	anterior.name = "cal_anterior"
+	anterior.disabled = cal_ano==1 and cal_est==0
+	var seguinte := Estilo.botao(corpo,fonte,Vector2(211,0),Vector2(33,16),">",_cal_mudar.bind(1),false)
+	seguinte.name = "cal_seguinte"
+	seguinte.disabled = cal_ano==sim.ano()+1 and cal_est==3
+	Estilo.botao(corpo,fonte,Vector2(248,0),Vector2(72,16),"Hoje",_abrir_calendario,false).name = "cal_hoje"
+	Estilo.botao(corpo,fonte,Vector2(324,0),Vector2(88,16),"Diário",func() -> void: _ir("diario"),false).name = "cal_voltar"
+	for col in range(7):
+		Estilo.rotulo(corpo,fonte,Vector2(17+59*col,18),Defs.SEMANA[col])
+	for i in range(Defs.DIAS_ESTACAO):
+		var dia := i+1
+		var info: Dictionary = Calendario.info(sim,Calendario.absoluto(cal_ano,cal_est,dia))
+		var marcas: String = Calendario.marcas(info)
+		var rotulo := str(dia) if marcas.is_empty() else "%d %s" % [dia,marcas]
+		var p := Vector2((i%7)*59,30+(i/7)*25)
+		var b: Button = Estilo.botao(corpo,fonte,p,Vector2(56,22),rotulo,_cal_selecionar.bind(dia),false)
+		b.name = "cal_dia_"+str(dia)
+		b.disabled = dia==cal_dia
+		var cor := verde if info.hoje else (ouro if not marcas.is_empty() else Color(0.98,0.93,0.78))
+		b.add_theme_color_override("font_color",cor)
+		b.add_theme_color_override("font_disabled_color",cor)
+	var d: Dictionary = Calendario.info(sim,Calendario.absoluto(cal_ano,cal_est,cal_dia))
+	_cal_linha(133,"%s %d · %s · F Feira / A Aniversário / P Pedido / O Oficina" % [Defs.ESTACOES[cal_est],cal_dia,d.semana],ouro)
+	if not d.feira.is_empty():
+		var f: Dictionary = d.feira
+		_cal_linha(146,"%s · %s–%s · +%d%% em %s" % [f.nome,Calendario.hora(int(f.evento.abre)),Calendario.hora(int(f.evento.fecha)),f.bonus,f.premia],verde)
+	else:
+		_cal_linha(146,"Sem feira neste dia.")
+	_cal_linha(158,"Aniversários: "+(", ".join(d.aniversarios) if not d.aniversarios.is_empty() else "nenhum"))
+	var prazos := PackedStringArray()
+	if not String(d.prazo).is_empty():
+		prazos.append("Pedido: "+String(d.prazo))
+	if not d.oficina.is_empty():
+		prazos.append("Oficina: "+", ".join(d.oficina))
+	_cal_linha(170," · ".join(prazos) if not prazos.is_empty() else "Sem prazos registrados.")
+	_cal_linha(182,"Plantio seguro com rega diária: "+(", ".join(d.seguras) if not d.seguras.is_empty() else "nenhuma cultura ao ar livre"),verde)
 
 func _abrir_correio() -> void:
 	carta_selecionada = ""

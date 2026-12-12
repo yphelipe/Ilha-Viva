@@ -715,3 +715,7 @@ De 18ee2b3 a 361fd6c e 0f67996 na novo-rpg/mm22c-codex. Última consulta 884,6, 
 ## MM30-J2 | Integração candidata de vida social
 
 Base Codex 68b010c + memória social 85d110d, merge 07cdf04. Branch de integração novo-rpg/mm30-integracao-vida-social. Caderno de gostos em revisão: Obsidian/MM30_CADERNO_GOSTOS.md; preservar a branch ativa do Codex. Exigir CI combinada e boot antes de integração à produção. Sem créditos ou promoção de artes nesta rodada.
+
+## MM31-J | Calendário candidato
+
+Base 07cdf04 (CI 49009978349 aprovada, memória social integrada à arquitetura). Candidata em branch isolada, [calendário e estudo](MM31_CALENDARIO_E_ESTUDO.md). Exigir CI e merge cuidadoso com a correção de gostos e o trabalho do Codex. Zero créditos; sem novo APK validado nesta etapa.

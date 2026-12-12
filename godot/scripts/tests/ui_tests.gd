@@ -218,6 +218,29 @@ func _menu() -> void:
 	await process_frame
 	check(_textos(m).contains("Truta · Adorou") and _textos(m).contains("Entregas: 1"),"caderno mostra reação observada")
 	_layout_ok(m,_painel_de(m),"menu/caderno após presente")
+	_clica(_achar(m,"aba_diario"))
+	await process_frame
+	var antes_cal: Dictionary = s.para_dict().duplicate(true)
+	_clica(_achar(m,"abrir_calendario"))
+	await process_frame
+	check(m.aba=="calendario" and m.cal_ano==1 and m.cal_est==0 and m.cal_dia==1,"abre calendário na data atual")
+	check((_achar(m,"cal_dia_13") as Button).text.contains("F"),"feira marcada")
+	_layout_ok(m,_painel_de(m),"menu/calendario")
+	_clica(_achar(m,"cal_dia_13"))
+	await process_frame
+	check(_textos(m).contains("Feira das Sementes"),"detalhe de feira")
+	_layout_ok(m,_painel_de(m),"menu/calendario/feira")
+	_clica(_achar(m,"cal_seguinte"))
+	await process_frame
+	_clica(_achar(m,"cal_dia_12"))
+	await process_frame
+	check(m.cal_est==1 and _textos(m).contains("Aniversários: Teo"),"aniversário da próxima estação")
+	_clica(_achar(m,"cal_hoje"))
+	await process_frame
+	check(m.cal_est==0 and m.cal_dia==1 and s.para_dict()==antes_cal,"navegação é consulta pura")
+	_clica(_achar(m,"cal_voltar"))
+	await process_frame
+	check(m.aba=="diario","retorno ao diário")
 	_clica(_achar(m, "aba_opcoes"))
 	await process_frame
 	var recebido: Array = []
