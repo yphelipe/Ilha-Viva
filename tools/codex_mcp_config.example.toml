@@ -1,0 +1,24 @@
+# EXEMPLO NÃO ATIVO. Leia Obsidian/MM23_MCP_PRODUCAO_AUTORIZADA.md.
+# Use apenas se o cliente Codex realmente suporta configuração MCP nesse host.
+# A variável precisa vir do mecanismo seguro de credenciais do ambiente.
+# Nunca grave o valor do token neste arquivo ou no Git.
+[mcp_servers.pixellab]
+url = "https://api.pixellab.ai/mcp"
+bearer_token_env_var = "PIXELLAB_API_TOKEN"
+required = false
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+default_tools_approval_mode = "writes"
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp/oauth"
+required = false
+startup_timeout_sec = 30
+
+# Executar a partir da raiz do checkout confiável; revisar .mcp.json e requirements.
+[mcp_servers.ilha_viva]
+command = "python3"
+args = ["tools/mcp_ilha_viva.py"]
+required = false
+startup_timeout_sec = 30
+tool_timeout_sec = 180
