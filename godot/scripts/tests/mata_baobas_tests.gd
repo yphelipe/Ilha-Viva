@@ -260,6 +260,44 @@ func rodar() -> void:
 	# ---- rebanho e pasto da fazenda intactos (regiao nova nao os afeta)
 	var gs = FarmSim.new()
 	check(gs.rebanho.cells.size() > 0 and Vector2i(gs.rebanho.cells.keys()[0]).x < 80, "pasto do rebanho permanece na fazenda (celulas %d)" % gs.rebanho.cells.size())
+	pesqueiros()
 	print("MATA_BAOBAS checks=%d falhas=%d" % [checks, falhas])
 	print("MATA_BAOBAS_OK" if falhas == 0 else "MATA_BAOBAS_FALHA")
 	quit(1 if falhas > 0 else 0)
+
+func pesqueiros() -> void:
+	var s = FarmSim.new()
+	s.tool_idx = 3
+	var estrada := Vector2i(77,19)
+	s.pos = FarmSim._centro(estrada)
+	var antes: Dictionary = s.para_dict()
+	check(s.previsao_pesca("mata").comum == "truta" and s.previsao_pesca("enseada").comum == "bagre" and s.previsao_pesca("lagoa").comum == "carpa","perfis de primavera")
+	check(s.previsao_pesca("mata").valor != s.previsao_pesca("enseada").valor and s.para_dict() == antes,"previsão econômica pura")
+	for par in [["mata",Vector2i(108,10),"dir"],["enseada",Vector2i(93,27),"baixo"]]:
+		var local: String = par[0]
+		var rota := caminho(s,s.celula(),par[1])
+		check(not rota.is_empty() and andar(s,rota),"anda até "+local)
+		s.facing = par[2]
+		check(s.contexto().get("habitat") == local and s.usar().ok,"lança em "+local)
+		var peixe: String = s.peixe_da_linha()
+		var n: int = s.previsao_pesca(local).hoje
+		s.facing = "cima"
+		check(s.pescar_resolver(true).get("peixe") == peixe and s.previsao_pesca(local).hoje == n-1 and s.lagoa_pescavel() == 54,"estoque da origem "+local)
+		check(s.contexto().tipo != "pescar","terra seca "+local)
+	check(s.pescas_hoje == 2 and s.habitats.size() == 2,"mesma cota em dois locais")
+	s._receber("abobora",1,true)
+	var d: Dictionary = s.para_dict()
+	var t = FarmSim.new()
+	check(d.versao == 22 and t.de_dict(JSON.parse_string(JSON.stringify(d))) == "" and t.para_dict() == d,"reabre ecologia e graus")
+	for invalido in [null,{},{"mar":{}},{"mata":{"bagre":0}},{"enseada":{"truta":15,"bagre":0,"carpa":0}}]:
+		var ruim := d.duplicate(true)
+		ruim.habitats = invalido
+		check(t.de_dict(ruim) != "" and t.para_dict() == d,"habitat inválido")
+	s.facing = "baixo"
+	s.habitats.enseada = {"carpa":0.0,"truta":0.0,"bagre":0.0}
+	check(not s.contexto().ok and not s.usar().ok and s.pescas_hoje == 2,"enseada vazia")
+	for i in 3:
+		var prev: int = s.previsao_pesca("enseada").amanha
+		s.dormir(false)
+		check(s.previsao_pesca("enseada").hoje == prev,"recuperação prevista")
+	check(s.previsao_pesca("enseada").hoje > 0 and s.previsao_pesca("mata").hoje >= 53,"recuperação independente")

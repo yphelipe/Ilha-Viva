@@ -61,7 +61,7 @@ static func validar(d: Variant, nivel_manejo_max: int) -> String:
 	if not d is Dictionary:
 		return "estoque da lagoa invalido"
 	for k in d.keys():
-		if not String(k) in ESPECIES:
+		if not k is String or not k in ESPECIES:
 			return "especie desconhecida no estoque: " + String(k)
 		var v: Variant = d[k]
 		if not (v is int or v is float) or is_nan(float(v)) or is_inf(float(v)):
@@ -69,3 +69,23 @@ static func validar(d: Variant, nivel_manejo_max: int) -> String:
 		if float(v) < 0.0 or float(v) > capacidade(String(k), nivel_manejo_max) + 0.0001:
 			return "estoque fora de faixa: " + String(k)
 	return ""
+
+## Os dois corpos d'água da expansão leste estão separados por terra seca.
+## Os pesos são relativos aos da estação. A cota de lançamentos é compartilhada.
+const NOMES := {"lagoa":"Lagoa", "mata":"Lago da mata", "enseada":"Enseada"}
+const PERFIS := {"mata":[1,3,1], "enseada":[1,1,3]}
+
+static func habitat(agua: Vector2i) -> String:
+	if agua.x < 80:
+		return "lagoa"
+	return "mata" if agua.y < 20 else "enseada"
+
+static func validar_habitats(d: Variant) -> bool:
+	if not d is Dictionary or d.is_empty():
+		return false
+	for local in d:
+		if not local in PERFIS or not d[local] is Dictionary or d[local].size() != ESPECIES.size():
+			return false
+		if validar(d[local],0) != "":
+			return false
+	return true

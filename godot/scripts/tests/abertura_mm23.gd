@@ -33,6 +33,15 @@ func rodar() -> void:
 	for ferramenta in [0,2,1]:
 		var r = await qa.usar_ferramenta(ferramenta)
 		qa.ok(r.ok,"uso de ferramenta %d" % ferramenta)
+		if ferramenta == 0:
+			m._abrir_menu()
+			var menu: Node = m.get_child(-1)
+			qa.ok(qa.h1_pressiona(menu,"aba_planejar"),"planejamento do canteiro")
+			await qa.foto("manejo_mm23")
+			qa.ok(qa.h1_pressiona(menu,"abrir_pesca"),"pesqueiros")
+			await qa.foto("pesca_mm23")
+			qa.ok(qa.h1_pressiona(menu,"fechar"),"volta ao canteiro")
+			await qa.quadros(3)
 	var c := Vector2i(10,12)
 	qa.ok(s.soil.has(c) and s.soil[c].cultura == "nabo" and s.soil[c].molhado,"plantio e rega")
 	qa.ok(s.inv.semente_nabo == sementes-1 and s.energy < energia and s.gold == 250,"gastos do plantio")

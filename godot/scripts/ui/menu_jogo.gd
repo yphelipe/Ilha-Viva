@@ -84,6 +84,7 @@ func _ir(id: String) -> void:
 		"colecoes": _colecoes()
 		"correio": _correio()
 		"planejar": _planejar()
+		"pesqueiros": _pesqueiros()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
 		"pericias": _pericias()
@@ -379,6 +380,7 @@ func _pagina_colecao(delta: int) -> void:
 const Manejo = preload("res://scripts/sim/manejo_solo.gd")
 
 func _planejar() -> void:
+	Estilo.botao(corpo,fonte,Vector2(324,-4),Vector2(84,16),"Pesca",func() -> void: _ir("pesqueiros"),false).name = "abrir_pesca"
 	var destaque := Color(1, 0.86, 0.45)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Previsão: próximos 7 dias", destaque)
 	var semana: Array = sim.previsao_semana()
@@ -720,3 +722,21 @@ func _opcoes() -> void:
 func fechar_menu() -> void:
 	fechado.emit()
 	queue_free()
+
+func _pesqueiros() -> void:
+	Estilo.botao(corpo, fonte, Vector2(320,0), Vector2(88,18), "Voltar", func() -> void: _ir("planejar"), false).name = "voltar_pesca"
+	var cota: int = sim.prog.limite_pesca() - sim.pescas_hoje
+	var aviso := "%d lançamentos restantes entre as três margens" % cota if sim.pesca_liberada() else "Fale com Teo para receber a vara."
+	Estilo.rotulo(corpo,fonte,Vector2(0,4),aviso,Color(1,0.86,0.45))
+	var y := 34
+	for local in ["lagoa","mata","enseada"]:
+		var p: Dictionary = sim.previsao_pesca(local)
+		var onde: String = {"lagoa":"Fazenda","mata":"Nordeste da mata","enseada":"Sul da mata"}[local]
+		Estilo.rotulo(corpo,fonte,Vector2(0,y),"%s · %s" % [p.nome,onde],Color(0.65,0.85,1))
+		var detalhe := "Sem capturas previstas"
+		if p.comum != "":
+			detalhe = "%s mais provável · média de %d moedas por captura" % [Defs.ITENS[p.comum].nome,p.valor]
+		Estilo.rotulo(corpo,fonte,Vector2(0,y+13),detalhe)
+		Estilo.rotulo(corpo,fonte,Vector2(0,y+26),"População hoje: %d | Amanhã sem pescar: %d" % [p.hoje,p.amanha])
+		y += 47
+	Estilo.rotulo(corpo,fonte,Vector2(0,182),"Estimativa de venda de uma unidade hoje. Cada margem se recupera à noite.")

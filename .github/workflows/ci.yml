@@ -420,6 +420,8 @@ jobs:
           grep -qx ABERTURA_MM23_OK abertura.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' abertura.log; then exit 1; fi
           test -s qa_out/abertura_mm23.png
+          test -s qa_out/manejo_mm23.png
+          test -s qa_out/pesca_mm23.png
           MM22C_OUT="$GITHUB_WORKSPACE/qa_out" xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/qualidade_tests.gd 2>&1 | tee qualidade_ui.log
           grep -qx QUALIDADE_OK qualidade_ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' qualidade_ui.log; then exit 1; fi

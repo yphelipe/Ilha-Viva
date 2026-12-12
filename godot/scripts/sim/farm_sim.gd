@@ -64,6 +64,8 @@ var chocando: Array = []                   # dias restantes de cada ovo no ninho
 var pintos: Array = []                     # noites de crescimento; vira galinha em DIAS_PINTO
 var pintos_alimentados: int = 0             # porções de ração dadas às crias hoje
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
+var habitats: Dictionary = {}
+var _origem_linha := "lagoa"
 var _pesca_seed: int = 0
 var pescas_hoje: int = 0                   # lancamentos hoje: a lagoa tem peixes limitados (ecologia), repoe ao dormir
 var cenas_vistas: Array = []               # MM17-H1-C5: ids das cutscenes ja exibidas/puladas (uma vez por jogo)
@@ -944,10 +946,11 @@ func contexto() -> Dictionary:
 				if not pesca_liberada():
 					return {"tipo": "pescar", "rotulo": "Sem vara: fale com o Teo", "ok": false}
 				if pescas_hoje >= prog.limite_pesca():
-					return {"tipo": "pescar", "rotulo": "A lagoa está quieta hoje", "ok": false}
-				if lagoa_pescavel() <= 0:
-					return {"tipo": "pescar", "rotulo": "A lagoa está sem peixes: deixe repovoar", "ok": false}
-				return {"tipo": "pescar", "rotulo": "Pescar", "ok": energy >= custo_pesca()}
+					return {"tipo": "pescar", "rotulo": "Cota diária atingida", "ok": false}
+				var local := LagoaPeixes.habitat(c)
+				if _pesos_pesca(local).max() <= 0:
+					return {"tipo": "pescar", "rotulo": "Sem peixes nesta margem", "ok": false}
+				return {"tipo": "pescar", "rotulo": "Pescar · " + LagoaPeixes.NOMES[local], "habitat":local, "ok": energy >= custo_pesca()}
 			var oid: String = lay.objeto_em(c)
 			if oid != "":
 				var rec: Dictionary = lay.recurso_de(oid)
@@ -1245,6 +1248,7 @@ func usar() -> Dictionary:
 		"ler":
 			_ev("aviso:" + String(ctx.texto))
 		"pescar":
+			_origem_linha = ctx.habitat
 			pescas += 1
 			pescas_hoje += 1
 			_pesca_seed = (day * 7919 + int(minute) * 31 + pescas * 104729) & 0x7fffffff
@@ -1469,15 +1473,44 @@ func lagoa_pescavel() -> int:
 func lagoa_peixes(especie: String) -> float:
 	return float(_lagoa().get(especie, 0.0))
 
-func peixe_sorteado(seed: int) -> String:
+func _populacao(local: String) -> Dictionary:
+	if local == "lagoa":
+		return lagoa_estoque if not lagoa_estoque.is_empty() else LagoaPeixes.novo(prog.nivel_mel("lagoa"))
+	return habitats[local] if habitats.has(local) else LagoaPeixes.novo(0)
+
+func _pesos_pesca(local: String) -> Array:
 	var w: Array = Defs.PESCA_PESOS[estacao()].duplicate()
 	if clima == "chuva":
 		w[1] = int(w[1] * 1.5)
 	if int(w[1]) > 0:
 		w[1] = int(w[1]) + 4 * nivel("pesca")
 	# estoque finito: lagoa cheia = sorteio identico ao anterior; abaixo disso pesos ponderados pelo que resta (0 = especie esgotada)
-	if not LagoaPeixes.cheio(_lagoa(), prog.nivel_mel("lagoa")):
-		w = LagoaPeixes.pesos(w, _lagoa(), prog.nivel_mel("lagoa"))
+	var estoque := _populacao(local)
+	var manejo := int(prog.nivel_mel("lagoa")) if local == "lagoa" else 0
+	if local in LagoaPeixes.PERFIS:
+		for i in w.size():
+			w[i] *= LagoaPeixes.PERFIS[local][i]
+	return w if LagoaPeixes.cheio(estoque,manejo) else LagoaPeixes.pesos(w,estoque,manejo)
+
+## Expectativa condicional a acertar o duelo, vendendo uma unidade hoje.
+func previsao_pesca(local: String) -> Dictionary:
+	if not local in LagoaPeixes.NOMES:
+		return {}
+	var w := _pesos_pesca(local)
+	var soma := 0
+	var valor := 0
+	for i in w.size():
+		soma += int(w[i])
+		valor += int(w[i]) * valor_item(LagoaPeixes.ESPECIES[i],1)
+	var estoque := _populacao(local).duplicate()
+	var hoje := LagoaPeixes.total_pescavel(estoque)
+	LagoaPeixes.noite(estoque,prog.nivel_mel("lagoa") if local == "lagoa" else 0)
+	return {"nome":LagoaPeixes.NOMES[local], "hoje":hoje, "amanha":LagoaPeixes.total_pescavel(estoque),
+		"valor":roundi(float(valor)/soma) if soma else 0,
+		"comum":LagoaPeixes.ESPECIES[w.find(w.max())] if soma else ""}
+
+func peixe_sorteado(seed: int) -> String:
+	var w := _pesos_pesca(_origem_linha)
 	var total: int = int(w[0]) + int(w[1]) + int(w[2])
 	if total <= 0:
 		return ""
@@ -1502,7 +1535,12 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 		return {"ok": false, "motivo": "lagoa_vazia"}
 	if not _receber(peixe, 1):
 		return {"ok": false, "motivo": "limite_quantidade"}
-	LagoaPeixes.retira(_lagoa(), peixe)
+	var estoque := _populacao(_origem_linha)
+	LagoaPeixes.retira(estoque, peixe)
+	if _origem_linha == "lagoa":
+		lagoa_estoque = estoque
+	else:
+		habitats[_origem_linha] = estoque
 	ganha_xp("pesca", 4)
 	_ev("pescou_" + peixe)
 	return {"ok": true, "peixe": peixe}
@@ -2242,6 +2280,8 @@ func _motivo(tipo: String) -> String:
 func dormir(tarde: bool) -> void:
 	pescas_hoje = 0
 	LagoaPeixes.noite(_lagoa(), prog.nivel_mel("lagoa"))
+	for local in habitats:
+		LagoaPeixes.noite(habitats[local],0)
 	var proximo_clima: String = clima_forcado if clima_forcado != "" else clima_do_dia(day + 1)
 	var proxima_estacao: int = estacao(day + 1)
 	for c in soil.keys():
@@ -2460,6 +2500,11 @@ func para_dict() -> Dictionary:
 		d.qualidade = selecionados.duplicate(true)
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
+	if not habitats.is_empty():
+		d.versao = Defs.SAVE_VERSION_HABITATS
+		d.habitats = habitats.duplicate(true)
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2469,7 +2514,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS, Defs.SAVE_VERSION_QUALIDADE, Defs.SAVE_VERSION_BANCADAS, Defs.SAVE_VERSION_LOTES]:
+	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS, Defs.SAVE_VERSION_QUALIDADE, Defs.SAVE_VERSION_BANCADAS, Defs.SAVE_VERSION_LOTES, Defs.SAVE_VERSION_HABITATS]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2560,6 +2605,9 @@ static func validar(d: Variant) -> String:
 		for cv in d.cenas_vistas:
 			if not cv is String or String(cv) == "" or String(cv).length() > 40:
 				return "cena vista invalida"
+	if d.has("habitats") or int(d.versao) == Defs.SAVE_VERSION_HABITATS:
+		if int(d.versao) != Defs.SAVE_VERSION_HABITATS or not LagoaPeixes.validar_habitats(d.get("habitats")):
+			return "habitat invalido"
 	if d.has("lagoa_estoque"):
 		var erro_lagoa: String = LagoaPeixes.validar(d.lagoa_estoque, Defs.MELHORIAS.lagoa.niveis.size() - 1)
 		if erro_lagoa != "":
@@ -2605,7 +2653,7 @@ static func validar(d: Variant) -> String:
 		if not EstoqueTx.graus_validos(EstoqueTx.ler_graus(d), d):
 			return "qualidade legada divergente"
 	if d.has("qualidade") or int(d.versao) == Defs.SAVE_VERSION_LOTES:
-		if int(d.versao) != Defs.SAVE_VERSION_LOTES or not EstoqueTx.graus_validos(d.get("qualidade"), d) or d.qualidade.is_empty():
+		if int(d.versao) < Defs.SAVE_VERSION_LOTES or not EstoqueTx.graus_validos(d.get("qualidade"), d) or d.qualidade.is_empty():
 			return "qualidade invalida"
 	if d.has("premios") or int(d.versao) == Defs.SAVE_VERSION_PREMIOS:
 		if int(d.versao) < Defs.SAVE_VERSION_PREMIOS or not Progresso.premios_validos(d.get("premios"), d.get("progresso", {})):
@@ -2769,6 +2817,8 @@ func de_dict(d: Variant) -> String:
 	for cv in d.get("cenas_vistas", []):
 		cenas_vistas.append(String(cv))
 	lagoa_estoque = {}
+	habitats = d.get("habitats",{}).duplicate(true)
+	_origem_linha = "lagoa"
 	if d.has("lagoa_estoque"):
 		for k in d.lagoa_estoque.keys():
 			lagoa_estoque[String(k)] = float(d.lagoa_estoque[k])

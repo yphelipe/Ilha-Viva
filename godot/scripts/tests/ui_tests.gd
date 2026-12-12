@@ -745,5 +745,10 @@ func _planejamento_agricola() -> void:
 		var txt: String = _textos(m)
 		check(txt.contains("próximos 7 dias") and txt.contains("Outono 28") and txt.contains("Risco:"), "planejamento: clima, colheita e aviso visiveis")
 		_layout_ok(m, _painel_de(m), "menu/planejar")
+		_clica(_achar(m,"abrir_pesca"))
+		await process_frame
+		check(_textos(m).contains("Enseada") and _textos(m).contains("Lago da mata"),"pesqueiros no calendário")
+		_layout_ok(m,_painel_de(m),"menu/pesqueiros")
+		_clica(_achar(m,"voltar_pesca"))
 	check(s.para_dict() == antes, "abrir planejamento nao altera estado")
 	m.queue_free()
