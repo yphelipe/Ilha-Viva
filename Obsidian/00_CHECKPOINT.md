@@ -689,3 +689,8 @@ Base 9a68387. [Implementação, evidências e limites](MM24_MUNDO_E_MUTIRAO.md).
 ## MM26 · [Estações e evidências](MM26_ESTACOES.md)
 
 Base 8408bc9, implementação 69e6c1d, branch novo-rpg/mm22c-codex. Sincronizar e conferir CI e boot Android do HEAD. Instância sem vínculo PixelLab, zero gasto. Ledger histórico 918,6, reserva 300. Preservar slots, arte aprovada e travas.
+
+
+## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
+
+Base b76d814, integração f4c34b5, correção do gerador e pilotos no commit desta nota. Conferir os dois fluxos no HEAD. Sem geração. Proxy bloqueado e variável HTTP ausente.

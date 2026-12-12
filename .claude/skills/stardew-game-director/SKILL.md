@@ -123,3 +123,5 @@ Ao ligar um braço de água à costa, conferir a máscara do habitat, o estoque 
 Ao testar um benefício comunitário, contabilizar o destino do prato, o espaço para o prêmio, o retorno presencial e a passagem de estação. Em escolhas de manejo, provar que a ordem da mochila e do silo concorda e que trocar a prioridade preserva o alimento já consumido. Exercitar a ida e volta pelo JSON real.
 
 MM26 · Consultar Obsidian/MM26_ESTACOES.md. Ao alterar água e paleta, comparar campo, lago, lagoa e fonte nas três datas do roteiro captura_estacoes. Testar também pesca, som, regador, folhas, agendas e recompensas após recarregar. A aprovação artística permanece com Yan.
+
+MM27 · Ver Obsidian/MM27_VOLTAS.md. Regerar o mapa com make_layout.py e validar acessos antes da captura nas quatro estações. Exercitar plantas_mm27 e estacoes_mundo. Distinguir a planta física isolada da sala ativa e o contraste do aviso da textura de gelo ainda pendente.

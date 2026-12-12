@@ -494,3 +494,8 @@ A barraca oferece o cardápio sazonal das 8h às 18h em dias sem feira. Partilha
 ## MM26 · [Estações e evidências](MM26_ESTACOES.md)
 
 Uma volta por estação vincula três pontos aos balcões. Outono dá resíduos para a composteira e duas sementes de batata-doce com Lúcia. Inverno mantém três habitats acessíveis e dá quatro madeiras com Bento. Gelo fino impede caminhar, lançar e encher. A fonte da vila, correnteza nordeste e mar ficam livres.
+
+
+## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
+
+Planejar → Voltas mostra tarefas e presentes. Quatro selos entre anos liberam o torno da oficina. A medida aumenta de cinco para sete as rações por trio servido na praça.

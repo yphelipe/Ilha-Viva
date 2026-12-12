@@ -765,3 +765,15 @@ print("layout", W, H, len(objects), "objetos")
 import os, subprocess, sys
 for _t in ("expandir_mundo_mm21.py", "quebrar_fileiras_mm21.py", "vale_mm24.py", "mundo_mm24.py"):
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), _t)], check=True)
+
+# MM27. Curvas desenhadas na grade final, sem alterar o sorteio dos recursos.
+# A faixa de grama em torno do canteiro continua livre.
+from pathlib import Path
+arquivo = Path("godot/data/farm_layout.json")
+mapa = json.loads(arquivo.read_text())
+from vias_mm27 import pavimentar
+mapa["rows"] = pavimentar(mapa["rows"])
+oficina = mapa["salas"]["oficina"]
+torno = next(o for o in oficina["objetos"] if o["id"] == "torno")
+oficina.setdefault("gatilhos", []).append({"tipo":"torno", "cells":torno["bloqueia"]})
+arquivo.write_text(json.dumps(mapa,separators=(",",":")))

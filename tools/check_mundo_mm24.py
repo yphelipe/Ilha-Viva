@@ -33,7 +33,9 @@ def alcance(d, obras, irrigacao, recursos, interditadas=()):
 def conferir(d):
     from check_plantas_funcionais import validar_estrutura
     # Geometria e IDs do save anterior à expansão (ec56892).
-    legado = json.dumps([d['rows'][:38],d['objects'][:769]],sort_keys=True,separators=(',',':'))
+    # Desfazer apenas as trocas g/p declaradas. Preservar o hash original.
+    from vias_mm27 import pavimentar
+    legado = json.dumps([pavimentar(d['rows'], desfazer=True)[:38],d['objects'][:769]],sort_keys=True,separators=(',',':'))
     assert hashlib.sha256(legado.encode()).hexdigest() == "057fda2ce92680f5c9e6c543898437ce75a1d68164600760f19f112b6d925fcd"
     sala = d['salas']['mercearia']
     assert not validar_estrutura('mercearia',sala,sala['estrutura'])

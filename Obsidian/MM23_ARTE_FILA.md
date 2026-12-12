@@ -51,3 +51,8 @@ O ícone de aloé de 15×23 perde contraste no fundo escuro. A roseta `aloe_f2` 
 Manter `lemure_f1` 29×29 e `lemure_f2` 24×27 rejeitados. A tentativa p20 de 13×14 perdeu legibilidade e teve borda preta de 62%. Suspender novas chamadas até demonstrar método com paleta controlada e régua própria. Proposta para lêmure-de-cauda-anelada diurno na savana seca da mata, com apoio das patas em um tile de 16 px, corpo horizontal de 12–16×8–12 e cauda anelada medida à parte. Testar repouso, observação e marcha em quatro direções, distância do jogador, obstáculos e retorno ao habitat. A cauda não deve aumentar a colisão.
 
 O baobá atual de 44×56 supera a acácia de 43×50 por apenas 6 px em altura. Propor uma amostra de marco de 48–56×72–80 dentro da régua de árvore, com tronco volumoso, copa recortada e raízes legíveis na savana. Conferir escopo de vegetação antes de produzir. Testar pegada do tronco, sombra, passagem à frente e atrás, distância mínima de cinco células entre baobás e visibilidade da bifurcação da trilha. Preservar a floresta densa ao norte e a abertura da savana.
+
+
+## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
+
+Nenhum ativo novo. Preservar lote e método do tomate colhido. Gelo precisa de textura PixelLab própria, sem filtros substitutos.

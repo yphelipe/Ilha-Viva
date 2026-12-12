@@ -19023,5 +19023,15 @@
    "status": "candidato",
    "note": "a cut aloe vera plant with only short green stumps left, harvested, small rosette of short broken stubs on dry soil, top"
   }
+ },
+ "verificacao_mm27": {
+  "novos_ativos": 0,
+  "promocoes": 0,
+  "reuso": [
+   "sprites/samambaia_f1",
+   "terrain/grass_dirt/uuuu",
+   "sprites/interior_oficina_f1"
+  ],
+  "registro": "Obsidian/MM27_VOLTAS.md"
  }
 }

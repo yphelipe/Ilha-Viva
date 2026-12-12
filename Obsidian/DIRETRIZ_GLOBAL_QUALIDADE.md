@@ -167,3 +167,8 @@ Conferir o percurso da cozinha entre os 21 destinos, o toque com confirmação, 
 ## MM26 · [Estações e evidências](MM26_ESTACOES.md)
 
 Validar mudança sazonal também pelo solo, som, coleta, disponibilidade de água e acesso à economia. Comparar dia 68, 91 e 113 com céu e hora iguais. A fonte deve permanecer livre.
+
+
+## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
+
+Regerar o mapa, validar o hash com reversão do pavimento e testar passagens de equipe e visitantes. Cobrir transição anual e pilha cheia no prêmio.

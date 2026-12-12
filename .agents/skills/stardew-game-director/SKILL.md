@@ -8,3 +8,5 @@ Leia integralmente a skill canônica na raiz deste repositório: .claude/skills/
 A partir da MM25 consultar também as comparações em Obsidian/MM25_PRACA_E_PAISAGEM.md. As regras de serviços e retomada continuam na skill canônica compartilhada. Verificar separadamente a CI de jogo e o boot Android do mesmo SHA.
 
 MM26 · Consultar Obsidian/MM26_ESTACOES.md. Ao alterar água e paleta, comparar campo, lago, lagoa e fonte nas três datas do roteiro captura_estacoes. Testar também pesca, som, regador, folhas, agendas e recompensas após recarregar. A aprovação artística permanece com Yan.
+
+MM27 · Ver Obsidian/MM27_VOLTAS.md. Regerar o mapa com make_layout.py e validar acessos antes da captura nas quatro estações. Exercitar plantas_mm27 e estacoes_mundo. Distinguir a planta física isolada da sala ativa e o contraste do aviso da textura de gelo ainda pendente.

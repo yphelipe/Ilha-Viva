@@ -108,3 +108,5 @@ Comparar a mesma câmera, estação e hora antes e depois do plantio. Aguardar o
 Examinar a silhueta atrás da árvore no mesmo ponto de câmera da base. Restaurar opacidade ao passar à frente e manter sombra e pegada. Para um conjunto de fichas sem retratos completos, usar as poses originais de repouso em escala nativa e verificar a composição no Godot. Ver Obsidian/MM25_PRACA_E_PAISAGEM.md.
 
 MM26 · Consultar Obsidian/MM26_ESTACOES.md. Ao alterar água e paleta, comparar campo, lago, lagoa e fonte nas três datas do roteiro captura_estacoes. Testar também pesca, som, regador, folhas, agendas e recompensas após recarregar. A aprovação artística permanece com Yan.
+
+MM27 · Ver Obsidian/MM27_VOLTAS.md. Regerar o mapa com make_layout.py e validar acessos antes da captura nas quatro estações. Exercitar plantas_mm27 e estacoes_mundo. Distinguir a planta física isolada da sala ativa e o contraste do aviso da textura de gelo ainda pendente.

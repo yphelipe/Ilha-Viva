@@ -1,0 +1,40 @@
+{
+  "id": "cozinha_comunitaria",
+  "status": "Piloto físico de circulação sem arte e sem portal ativo",
+  "w": 18, "h": 13,
+  "rows": [
+    "##################",
+    "#aXXXaaaaaa#cXXXc#",
+    "#aaaaaaaaaa#ccccc#",
+    "#aaaaaXXXaa+ccccc#",
+    "#aaaaaaaaaa+ccccc#",
+    "#aaaaaaaaaa#ccXXc#",
+    "###++#############",
+    "#bbbbbbbbbbbbbbbb#",
+    "#bbbbXXXXbbbbXXXb#",
+    "#bbbbbbbbbbbbbbbb#",
+    "#bXXXbbbbbbbbXXXb#",
+    "#bbbbbbbbbbbbbbbb#",
+    "########EE########"
+  ],
+  "comodos": [
+    {"id":"preparo","acesso":"equipe"},
+    {"id":"refeitorio","acesso":"livre"},
+    {"id":"despensa","acesso":"equipe"}
+  ],
+  "portas": [
+    {"id":"refeitorio_preparo","cells":[[3,6],[4,6]],"acesso":"equipe"},
+    {"id":"preparo_despensa","cells":[[11,3],[11,4]],"acesso":"equipe"}
+  ],
+  "saida":[[8,12],[9,12]], "spawn":[8,11],
+  "moveis":[
+    {"id":"balcao","rect":[5,8,8,8],"acessos":[[7,9],[7,7]]},
+    {"id":"fogao","rect":[2,1,4,1],"acessos":[[3,2]]},
+    {"id":"preparo","rect":[6,3,8,3],"acessos":[[7,4]]},
+    {"id":"prateleira","rect":[13,1,15,1],"acessos":[[14,2]]},
+    {"id":"caixas","rect":[14,5,15,5],"acessos":[[14,4]]},
+    {"id":"mesa_janela","rect":[13,8,15,8],"acessos":[[14,9]]},
+    {"id":"mesa_sul","rect":[13,10,15,10],"acessos":[[14,11]]},
+    {"id":"mesa_entrada","rect":[2,10,4,10],"acessos":[[3,11]]}
+  ]
+}

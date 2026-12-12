@@ -298,3 +298,8 @@ O mesmo prato pode virar venda, energia ou uma história. No cenário controlado
 ## MM26 · [Estações e evidências](MM26_ESTACOES.md)
 
 Separar habitat e acesso evitou fechar toda a pesca da vila. O primeiro corte vertical deixou uma faixa aberta dentro da bacia. A revisão no zoom real levou o limite ao estreitamento da cabeceira. As proporções do corpus medem camadas, sem impor densidade ao mapa. Manter prova de degelo no segundo ano.
+
+
+## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
+
+A lembrança de uma refeição pode atravessar a estação. O teste integrado confirmou que a segunda conversa entrega o presente uma única vez. A circulação de visitantes nos pilotos exige bloquear as duas metades da porta.

@@ -139,6 +139,9 @@ jobs:
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/layout_tests.gd | tee layout.log
           grep -q LAYOUT_TESTES_OK layout.log
+          "$GODOT" --headless --path godot -s res://scripts/tests/plantas_mm27_tests.gd 2>&1 | tee plantas_mm27.log
+          grep -qx PLANTAS_MM27_OK plantas_mm27.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' plantas_mm27.log; then exit 1; fi
       - name: Arquitetura - porta desenhada, pegada por pixels, sombra, terreiro (MM08-B)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/arquitetura_tests.gd 2>&1 | tee arq.log

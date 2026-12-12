@@ -6405,5 +6405,12 @@
    "actual": 1.0,
    "balance_after": 918.5999999999999
   }
- ]
+ ],
+ "verificacao_mm27": {
+  "data": "2026-12-12",
+  "consulta_remota": false,
+  "bloqueio": "PIXELLAB_HTTP_TOKEN ausente e CONNECT 403 no proxy",
+  "gasto": 0,
+  "novos_jobs": 0
+ }
 }

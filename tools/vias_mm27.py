@@ -1,0 +1,24 @@
+"""Alterações de pavimento reversíveis para validar o legado da MM24."""
+vias = {
+    12:[17], 15:[20,55], 16:[54], 17:[21,53,54],
+    19:[14,15,21,22,23,31,32,39,40,42], 21:[8,9,10,64,65,66,71,72],
+    22:[35,36,44,46,47], 23:[27], 24:[26,27], 25:[27], 26:[27],
+}
+recuos = {
+    9:[11,12], 12:[19], 13:[19], 16:[18], 19:[6,7,8,9],
+    20:[35,36,45,46], 21:[13,14,15,20,21,22,29,30,31,40,41],
+}
+
+
+def pavimentar(rows, desfazer=False):
+    saida = rows.copy()
+    for origem, destino, trechos in (("g","p",vias), ("p","g",recuos)):
+        if desfazer:
+            origem, destino = destino, origem
+        for y, xs in trechos.items():
+            linha = list(saida[y])
+            for x in xs:
+                assert linha[x] == origem, (x,y,origem)
+                linha[x] = destino
+            saida[y] = "".join(linha)
+    return saida
