@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Duelo = preload("res://scripts/sim/pesca_duelo.gd")
 const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Menu do jogo (pausa): Mochila (comer), Pericias, Amigos e Opcoes (volume, salvar). Todas as acoes passam pela FarmSim; esta tela so mostra e despacha.
 const Defs = preload("res://scripts/sim/defs.gd")
@@ -751,6 +752,10 @@ func _amigos() -> void:
 		var d: Dictionary = Moradores.DADOS[id]
 		var pts: int = int(sim.vizinhos.amizades[id].pontos)
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "%s - %s (%d)" % [d.nome, NOMES_TIER[sim.vizinhos.tier(id)], pts])
+		var laco: Dictionary = sim.vizinhos.amizades[id]
+		var presente := "Presente entregue" if laco.presenteou_hoje else ("Limite semanal" if laco.presentes_semana >= 2 else "Pode presentear")
+		var conversa := "Conversaram" if laco.falou_hoje else "Por conversar"
+		Estilo.rotulo(corpo,fonte,Vector2(180,y),conversa+" · "+presente,Color(0.73,0.94,0.84))
 		_dica(Vector2(0, y + 11), String(d.descricao))
 		var gosta: Array = []
 		for g in d.gosta:
@@ -849,12 +854,16 @@ func _pesqueiros() -> void:
 			onde = {"lagoa":"Só na fonte da vila","mata":"Só na correnteza a nordeste","enseada":"Costa sul"}[local]
 			if sim.Voltas.mesma(int(sim.prog.stats.get("frio_"+local,0)),sim.day):
 				onde += " · feito"
-		Estilo.rotulo(corpo,fonte,Vector2(0,y),"%s · %s" % [p.nome,onde],Color(0.65,0.85,1))
+		if p.comum != "":
+			var ic := Estilo.slot(corpo,fonte,Vector2(0,y),Vector2(34,34),"margem_"+local,func() -> void: pass)
+			ic.mostrar(ItensUi.dados_slot(p.comum,0,false,34))
+			ic.disabled = true
+		Estilo.rotulo(corpo,fonte,Vector2(40,y),"%s · %s" % [p.nome,onde],Color(0.65,0.85,1))
 		var detalhe := "Sem capturas previstas"
 		if p.comum != "":
-			detalhe = "%s mais provável · média de %d moedas por captura" % [Defs.ITENS[p.comum].nome,p.valor]
-		Estilo.rotulo(corpo,fonte,Vector2(0,y+13),detalhe)
-		Estilo.rotulo(corpo,fonte,Vector2(0,y+26),"População hoje: %d | Amanhã sem pescar: %d" % [p.hoje,p.amanha])
+			detalhe = "%s mais provável · %s · média de %d moedas" % [Defs.ITENS[p.comum].nome,Duelo.PISTAS.get(p.comum,""),p.valor]
+		Estilo.rotulo(corpo,fonte,Vector2(40,y+13),detalhe)
+		Estilo.rotulo(corpo,fonte,Vector2(40,y+26),"População hoje: %d | Amanhã sem pescar: %d" % [p.hoje,p.amanha])
 		y += 47
 	const Vale = preload("res://scripts/sim/vale_sul.gd")
 	var n := Vale.total(sim.prog.stats,sim.day)

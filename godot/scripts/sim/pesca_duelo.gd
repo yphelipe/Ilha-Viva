@@ -16,6 +16,8 @@ const ESPECIES := {
 	"bagre": {"vel": 20.0, "intervalo": 1.9, "sobe": 0.09, "cai": 0.06, "salto": 55.0},
 	"truta": {"vel": 52.0, "intervalo": 0.95, "sobe": 0.12, "cai": 0.10, "salto": 70.0},
 }
+const PISTAS := {"carpa":"Curvas lentas", "bagre":"Busca o fundo", "truta":"Pausa e dispara"}
+var repouso := 0.0
 var especie: String = "carpa"
 var zona: float = 0.0                   # base da zona (0..ALTURA - zona_tam)
 var zona_tam: float = 22.0
@@ -36,6 +38,7 @@ func iniciar(esp: String, nivel_pesca: int, bonus_vara: int, semente: int) -> vo
 	especie = esp if ESPECIES.has(esp) else "carpa"
 	zona_tam = tamanho_da_zona(nivel_pesca, bonus_vara)
 	_rng.seed = semente
+	repouso = 0.0
 	zona = 0.0
 	zona_vel = 0.0
 	peixe = 30.0 + _rng.randf() * 40.0
@@ -76,8 +79,17 @@ func passo(dt: float, segurando: bool) -> String:
 		elif alvo < PEIXE_MIN:
 			alvo = PEIXE_MIN + (PEIXE_MIN - alvo)
 		alvo = clampf(alvo, PEIXE_MIN, PEIXE_MAX)
+		if especie == "bagre":
+			alvo = lerpf(alvo, 23.0, 0.35)
+		elif especie == "truta":
+			repouso = 0.18
 		t_alvo = float(e.intervalo) * (0.6 + _rng.randf() * 0.8)
-	peixe = move_toward(peixe, alvo, float(e.vel) * dt)
+	var movimento := maxf(0.0, dt - repouso)
+	repouso = maxf(0.0, repouso - dt)
+	var vel := float(e.vel)
+	if especie == "carpa":
+		vel = minf(vel, absf(alvo - peixe) * 3.0)
+	peixe = move_toward(peixe, alvo, vel * movimento)
 	var puxando: bool = tempo - _ultimo_toque <= PUXANDO_JANELA
 	progresso += (float(e.sobe) if (peixe_na_zona() and puxando) else -float(e.cai)) * dt
 	if progresso >= 1.0:

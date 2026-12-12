@@ -132,8 +132,8 @@ func _desenha_duelo(tela: Vector2) -> void:
 	var x: float = clampf(tela.x + 26.0, 20.0, vp.x - 60.0)
 	var y: float = clampf(tela.y - altura * 0.5, 8.0, vp.y - altura - 8.0)
 	var k: float = altura / Duelo.ALTURA
-	if t < 2.5:
-		ctl.draw_string(fonte, Vector2(x - 52, y - 8), "Segure A: sobe a vara", HORIZONTAL_ALIGNMENT_LEFT, 110, 8, Color(0.98, 0.93, 0.78))
+	var pista: String = "Segure A para subir" if duelo.tempo < 2.5 else Duelo.PISTAS[duelo.especie]
+	ctl.draw_string(fonte, Vector2(x - 52, maxf(10,y - 8)), pista, HORIZONTAL_ALIGNMENT_CENTER, 120, 8, Color(0.98, 0.93, 0.78))
 	ctl.draw_rect(Rect2(x - 3, y - 3, 30, altura + 6), Color(0.17, 0.10, 0.06, 0.92))
 	ctl.draw_rect(Rect2(x, y, 14, altura), Color(0.22, 0.42, 0.55))
 	var zt: float = duelo.zona_tam * k

@@ -25,6 +25,7 @@ var fonte: Font
 var pausado: bool = false
 var titulo: CanvasLayer
 var acao_bloqueio: float = 0.0
+var _pendente: Dictionary = {}
 var autosave_t: float = 0.0
 var _loc_vista: String = ""
 var save_path: String = FarmSim.SAVE_PATH
@@ -46,6 +47,7 @@ func _ready() -> void:
 	world = WorldView.new()
 	add_child(world)
 	world.iniciar(sim)
+	world.contato.connect(_contato)
 	audio = AudioManager.new()
 	add_child(audio)
 	audio.iniciar(cfg, sim.lay)
@@ -151,6 +153,7 @@ func _salvar_sessao() -> bool:
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		_cancelar_acao()
 		if is_instance_valid(touch):
 			touch.limpar_entrada()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
@@ -240,8 +243,8 @@ func _process(dt: float) -> void:
 	if pausado:
 		world.atualizar_previa()          # H1: a previa da obra aparece no mundo enquanto a tela de obra pausa o jogo
 		return
-	if acao_bloqueio > 0.0:
-		acao_bloqueio -= dt
+	if acao_bloqueio > 0.0 and not world.acao_ativa():
+		_cancelar_acao()
 	var v: Vector2 = _entrada_dir() if acao_bloqueio <= 0.0 and pesca == null else Vector2.ZERO
 	var dia_antes: int = sim.day
 	var se_moveu: bool = sim.mover(v, dt)
@@ -256,6 +259,8 @@ func _process(dt: float) -> void:
 		_loc_vista = sim.loc
 		world.mostrar_local(sim.loc)
 	world.atualizar(dt)
+	if acao_bloqueio > 0.0:
+		acao_bloqueio = maxf(0.0,acao_bloqueio-dt) if world.acao_ativa() else 0.0
 	_eventos_do_log()
 	_checar_cena_social(dt)
 	var ctx: Dictionary = sim.contexto()
@@ -292,14 +297,42 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
+	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest"}.get(ctx.tipo,"")
+	if ctx.tipo == "coletar_recurso":
+		anim = {"machado":"chop","picareta":"mine","foice":"scythe"}.get(sim.tool_name(),"")
+	if anim != "" and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo):
+		var duracao: float = world.tocar_acao(anim)
+		if world.acao_ativa():
+			_pendente = _alvo_acao(ctx,anim)
+			acao_bloqueio = duracao
+			return
+	_aplicar(ctx)
+
+func _alvo_acao(ctx: Dictionary, anim: String) -> Dictionary:
+	return {"sim":sim.get_instance_id(),"dia":sim.day,"loc":sim.loc,"pos":sim.pos,
+		"alvo":sim.alvo(),"direcao":sim.facing,"ferramenta":sim.tool_idx,
+		"tipo":ctx.tipo,"recurso":ctx.get("recurso",""),"cultura":ctx.get("cultura_colhida",""),"anim":anim}
+
+func _cancelar_acao() -> void:
+	_pendente = {}
+	acao_bloqueio = 0.0
+	if is_instance_valid(world):
+		world.interromper_acao()
+
+func _contato(anim: String) -> void:
+	if _pendente.is_empty():
+		return
+	var pedido := _pendente
+	_pendente = {}
+	var ctx: Dictionary = sim.contexto()
+	if pausado or cena != null or pedido != _alvo_acao(ctx,anim):
+		return
+	_aplicar(ctx)
+
+func _aplicar(ctx: Dictionary) -> void:
 	var r: Dictionary = sim.usar()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	if r.ok:
-		var anim: String = {"lavrar": "hoe", "regar": "water", "colher": "harvest"}.get(r.tipo, "")
-		if String(r.tipo) == "coletar_recurso" and sim.tool_name() in Defs.FERRAMENTAS_RECURSO:
-			anim = {"machado": "chop", "picareta": "mine", "foice": "scythe"}[sim.tool_name()]
-		if anim != "":
-			acao_bloqueio = world.tocar_acao(anim)
 		if String(r.tipo) == "catalogo":
 			_abrir_catalogo("mercearia" if sim.loc == "mercearia" else "geral")
 			return
@@ -623,6 +656,7 @@ func _eventos_do_log() -> void:
 		_log_visto = sim.log.size()
 
 func _novo_dia() -> void:
+	_cancelar_acao()
 	var salvo: bool = _salvar_sessao()
 	world.redesenhar()
 	var texto: String = "%s - %s" % [sim.data_texto(), String(hud.NOMES_CLIMA.get(sim.clima, ""))]

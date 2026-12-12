@@ -49,6 +49,10 @@ var _aloes: Array = []   # MM21-F: {no, sp, id, f1, f2} - aloe colhido mostra sp
 var _pomares: Array = []   # MM13: {sp, id, f1, f2} - troca com/sem fruta conforme a safra
 var _moradores: Dictionary = {}   # id -> {no, sp, t}
 var _anim_t: float = 0.0
+# Índices a partir de zero. Atravessar o limiar basta mesmo que o frame seja pulado.
+const CONTATO := {"hoe":5,"water":5,"harvest":4,"mine":5,"chop":5,"scythe":4}
+signal contato(acao: String)
+var _contato_em := -1.0
 var animais: Array = []
 
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
@@ -704,6 +708,10 @@ func _tex_jogador(estado: String, dir: String, t: float) -> Texture2D:
 var _anim_duracao: float = 0.0
 func tocar_acao(nome: String) -> float:
 	_anim_duracao = Animacoes.duracao(_rig_jogador(), nome, String(sim.facing))
+	var clip: Dictionary = Animacoes.clip(_rig_jogador(),nome,String(sim.facing))
+	_contato_em = -1.0
+	if not clip.is_empty() and CONTATO.has(nome):
+		_contato_em = mini(CONTATO[nome],clip.frames.size()-1) / float(clip.fps)
 	_anim_t = 0.0
 	_anim_acao = nome if _anim_duracao > 0.0 else ""
 	return _anim_duracao if _anim_duracao > 0.0 else 0.57
@@ -792,6 +800,11 @@ func _atualiza_previa() -> void:
 	spr.modulate = Color(0.75, 0.95, 1.0, 0.62)
 	_previa.visible = true
 
+func interromper_acao() -> void:
+	_contato_em = -1.0
+	_anim_acao = ""
+	_anim_t = 0.0
+
 func acao_ativa() -> bool:
 	return _anim_acao != ""
 
@@ -801,6 +814,9 @@ func atualizar(dt: float) -> void:
 	_frame_t += dt
 	if _anim_acao != "":
 		_anim_t += dt
+		if _contato_em >= 0.0 and _anim_t >= _contato_em:
+			_contato_em = -1.0
+			contato.emit(_anim_acao)
 		if _anim_t >= _anim_duracao:
 			_anim_acao = ""
 	var estado: String = _anim_acao if _anim_acao != "" else ("walk" if _andando else "")

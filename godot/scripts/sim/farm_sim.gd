@@ -2077,6 +2077,19 @@ func conversar_com(id: String) -> Dictionary:
 		r.texto = "Nem pise no gelo fino! A fonte da vila ainda corre. Na Mata, siga até a correnteza a nordeste."
 	elif id == "teo" and estacao() == 2 and dia_da_estacao() % 7 == 3 and clima == "sol":
 		r.texto = "Junto folhas perto da cerca do pasto, do tamarindo da vila e do pomar. Com a cama das galinhas, dão um ótimo adubo."
+	# No reencontro, a vila reage ao que está acontecendo na fazenda.
+	# Preservar a fala de abertura e as conversas especiais da feira.
+	if r.pontos == 0 and not feira_aberta():
+		if id == "lucia" and not pintos.is_empty() and not carreira.is_empty():
+			var crias := status_crias()
+			if crias.alimentados < crias.pintos:
+				r.texto = "Ouvi piados lá do portão! Ainda faltam %d porções para os pequenos. Confira o cocho." % (crias.pintos - crias.alimentados)
+			else:
+				r.texto = "De papo cheio, eles dormem tão quietos… Se comerem todo dia, o primeiro cresce em %d noite(s)." % crias.noites_ate_adulto
+		elif id == "bento" and inv.get("bolinho_bagre",0) > 0:
+			r.texto = "Reconheço esse cheiro. Meu pai trazia bolinhos de bagre embrulhados numa folha. A gente dividia ali na soleira."
+		elif id == "teo" and pesca_liberada() and clima == "chuva":
+			r.texto = "Quando a truta para, eu quase prendo a respiração. Deixo a vara no meio, pronta pro arranque."
 	Mesa.conversar(self,id,r)
 	Voltas.conversar(self,id,r)
 	_ev("conversou_" + id)

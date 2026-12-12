@@ -48,7 +48,8 @@ func acao(tipo: String) -> void:
 	var n: int = m.sim.log.size()
 	check(m.sim.contexto().tipo == tipo, "contexto " + tipo)
 	clicar(m.touch.rect_a.get_center())
-	check(m.sim.log.size() > n and tipo in m.sim.log.slice(n), "acao por toque " + tipo)    # o log pode ter eventos derivados depois (plantou_<cultura>, missao:...)
+	if tipo in ["lavrar","regar","colher"]:
+		check(m.sim.log.size() == n and m.acao_bloqueio > 0.0,"sem débito no início "+tipo)
 	# O tempo agora vem do clip real (9/14s para as ferramentas atuais).
 	# Verifica o bloqueio durante a animação e avança em quadros limitados.
 	if m.acao_bloqueio > 0.0:
@@ -62,6 +63,7 @@ func acao(tipo: String) -> void:
 	while (m.acao_bloqueio > 0.0 or m.world.acao_ativa()) and quadros < 120:
 		m._process(1.0 / 60.0)
 		quadros += 1
+	check(m.sim.log.slice(n).count(tipo) == 1,"ação única por toque "+tipo)
 	check(m.acao_bloqueio <= 0.0 and not m.world.acao_ativa(), "ação termina e libera controles: " + tipo)
 	if quadros == 0:
 		m._process(0.0)
@@ -239,7 +241,23 @@ func rodar() -> void:
 	# Ciclo completo: ações através de toque, rotas através da simulação.
 	check(andar_ate(Vector2i(8,12), "fazenda"), "chega ao canteiro")
 	face(Vector2.DOWN)
-	ferramenta(0); acao("lavrar")
+	ferramenta(0)
+	var energia_contato: int = m.sim.energy
+	m._agir()
+	m._process(0.3)
+	check(m.sim.energy == energia_contato and not m._pendente.is_empty(),"antes do contato")
+	m._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	m._process(0.8)
+	check(m.sim.energy == energia_contato and m._pendente.is_empty(),"interrupção sem débito")
+	m._agir()
+	face(Vector2.LEFT)
+	m._process(0.8)
+	check(m.sim.energy == energia_contato and m._pendente.is_empty(),"mudança de alvo cancela")
+	face(Vector2.DOWN)
+	acao("lavrar")
+	energia_contato = m.sim.energy
+	m.world.contato.emit("hoe")
+	check(m.sim.energy == energia_contato,"evento repetido sem débito")
 	ferramenta(2); acao("plantar")
 	ferramenta(1); acao("regar")
 	var plot := Vector2i(8,13)

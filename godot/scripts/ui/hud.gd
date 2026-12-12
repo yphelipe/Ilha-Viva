@@ -164,7 +164,10 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.rotulo) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
-		rotulo_ctx.self_modulate = Color.WHITE if ctx.ok else Color(1,0.87,0.66)
+		var custo: int = sim.custo_energia(ctx.tipo)
+		if ctx.ok and custo > 0:
+			rotulo_ctx.text += " · %d energia" % custo if sim.energy >= custo else " · descanse"
+		rotulo_ctx.self_modulate = Color.WHITE if ctx.ok and sim.energy >= custo else Color(1,0.87,0.66)
 		rotulo_ctx.reset_size()
 		var w := rotulo_ctx.size.x
 		rotulo_ctx.position = Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
