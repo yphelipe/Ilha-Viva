@@ -153,3 +153,8 @@ Separar dicas de gosto de reações realmente observadas. Consultar Obsidian/MM3
 ### MM31-J · Calendário como projeção do mundo
 
 Datas, compromissos, horários e plantio seguro devem vir da simulação e dos dados existentes, não de cópias manuais do calendário. Conferir o estudo MM31_CALENDARIO_E_ESTUDO.md e os testes calendario_vila_tests.gd e UI. Não prometer clima, recursos ou conclusão futura de tarefas com base somente em datas.
+
+
+### MM31-J2 · Narrativa ambiental
+
+Distinguir pista, descoberta e recompensa. Memórias só registradas por ação presencial em gatilho real, persistentes e consultáveis sem alterar a economia. Testar memorias_lugar_tests.gd e layout da UI; documentar os limites de exploração física. Usar textos e mapas autorais, sem importar anotações da referência.

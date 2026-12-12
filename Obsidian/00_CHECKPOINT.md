@@ -719,3 +719,8 @@ Base Codex 68b010c + memória social 85d110d, merge 07cdf04. Branch de integraç
 ## MM31-J | Calendário candidato
 
 Base 07cdf04 (CI 49009978349 aprovada, memória social integrada à arquitetura). Candidata em branch isolada, [calendário e estudo](MM31_CALENDARIO_E_ESTUDO.md). Exigir CI e merge cuidadoso com a correção de gostos e o trabalho do Codex. Zero créditos; sem novo APK validado nesta etapa.
+
+
+## MM31-J2 | Memórias dos lugares
+
+Base decaf67; leitura direta dos catálogos SecretNotes, Bundles, CraftingRecipes, Fish e diálogos. Candidata com oito memórias em gatilhos existentes; [estudo, testes e limites](MM31_MEMORIAS_LUGARES.md). Zero créditos, sem alteração de arte ou mapa. Conferir CI antes de integrar e reconciliar HEAD do Codex.

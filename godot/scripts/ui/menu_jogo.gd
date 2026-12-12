@@ -10,6 +10,7 @@ const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
 const Calendario = preload("res://scripts/sim/calendario_vila.gd")
+const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 signal fechado
 signal volume_mudou(bus: String, valor: float)
@@ -90,6 +91,7 @@ func _ir(id: String) -> void:
 		"calendario": _calendario()
 		"hoje": _hoje()
 		"colecoes": _colecoes()
+		"memorias_lugar": _memorias_lugar()
 		"correio": _correio()
 		"planejar": _planejar()
 		"pesqueiros": _pesqueiros()
@@ -421,6 +423,7 @@ func _colecoes() -> void:
 	var total: Vector2i = Colecoes.progresso(st)
 	var grupo: Vector2i = Colecoes.progresso(st, colecao_grupo)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 2), "Descobertas   %d/%d registradas" % [total.x, total.y], Color(1, 0.86, 0.45))
+	Estilo.botao(corpo,fonte,Vector2(236,0),Vector2(84,16),"Memórias",_abrir_memorias,false).name = "abrir_memorias"
 	Estilo.botao(corpo, fonte, Vector2(326, 0), Vector2(88, 16), "Voltar", func() -> void: _ir("diario"), false).name = "colecoes_voltar"
 	for i in range(Colecoes.GRUPOS.size()):
 		var g: int = i
@@ -454,6 +457,50 @@ func _colecoes() -> void:
 		prox.name = "colecoes_proxima"
 		prox.disabled = colecao_pagina + 1 >= paginas
 		Estilo.rotulo(corpo, fonte, Vector2(175, 196), "%d/%d" % [colecao_pagina + 1, paginas])
+
+## Memórias do mapa: o diário mostra pistas, não entrega descobertas remotamente.
+var memoria_escolhida := ""
+
+func _abrir_memorias() -> void:
+	memoria_escolhida = ""
+	_ir("memorias_lugar")
+
+func _selecionar_memoria(id: String) -> void:
+	if not MemoriasLugar.ler(sim.prog.stats,id).is_empty():
+		memoria_escolhida = id
+		_ir("memorias_lugar")
+
+func _memorias_lugar() -> void:
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	var st: Dictionary = sim.prog.stats
+	var nota: Dictionary = MemoriasLugar.ler(st,memoria_escolhida)
+	if not nota.is_empty():
+		Estilo.rotulo(corpo,fonte,Vector2.ZERO,String(nota.titulo),ouro)
+		Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Memórias",_abrir_memorias,false).name = "memorias_lista"
+		var d: int = int(nota.dia)
+		Estilo.rotulo(corpo,fonte,Vector2(0,27),"Anotada em %s %d · ano %d" % [Defs.ESTACOES[sim.estacao(d)],sim.dia_da_estacao(d),sim.ano(d)],verde)
+		var texto: Label = Estilo.rotulo(corpo,fonte,Vector2(0,51),"")
+		texto.name = "memoria_texto"
+		texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		texto.size = Vector2(410,107)
+		texto.text = String(nota.texto)
+		Estilo.botao(corpo,fonte,Vector2(0,173),Vector2(150,23),"Seguir pista",_guiar.bind(String(nota.destino)),false).name = "memoria_rota"
+		return
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Memórias dos lugares · %d/%d" % [MemoriasLugar.total(st),MemoriasLugar.NOTAS.size()],ouro)
+	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Descobertas",func() -> void: _ir("colecoes"),false).name = "memorias_voltar"
+	var y: int = 24
+	for id in MemoriasLugar.NOTAS:
+		var n: Dictionary = MemoriasLugar.NOTAS[id]
+		var feita: bool = not MemoriasLugar.pendente(st,String(id))
+		var l: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+4),String(n.titulo) if feita else "? · "+String(n.pista),verde if feita else Color(0.8,0.74,0.6))
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.size.x = 310
+		var b: Button = Estilo.botao(corpo,fonte,Vector2(326,y),Vector2(88,18),"Ler" if feita else "Falta",_selecionar_memoria.bind(String(id)),false)
+		b.name = "memoria_"+String(id)
+		b.disabled = not feita
+		y += 20
+	Estilo.rotulo(corpo,fonte,Vector2(0,188),"Explore a ilha e observe os objetos com a mão livre.",ouro)
 
 func _grupo_colecao(id: int) -> void:
 	colecao_grupo = clampi(id, 0, Colecoes.GRUPOS.size() - 1)
