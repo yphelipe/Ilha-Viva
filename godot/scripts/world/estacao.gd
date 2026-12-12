@@ -6,6 +6,10 @@ shader_type canvas_item;
 uniform sampler2D luz_local : filter_linear, repeat_disable;
 uniform float reflexo = 0.0;
 uniform vec2 dimensoes = vec2(0.0);
+// Iluminação ambiental regional, não substitui os materiais PixelLab.
+uniform sampler2D luz_regional : filter_linear, repeat_disable;
+uniform vec2 dimensoes_regionais = vec2(0.0);
+uniform float intensidade_regional = 0.0;
 varying vec2 pos_mundo;
 void vertex() {
 	pos_mundo = (MODEL_MATRIX * vec4(VERTEX,0.0,1.0)).xy;
@@ -98,6 +102,22 @@ void fragment() {
 				o *= mix(vec3(1.0),vec3(0.74,0.94,1.12),verde*luz.b);
 			}
 		}
+	}
+	// Só os verdes do cenário exterior. Água, pedra, telhas, objetos e pele
+	// não recebem esta modulação. No inverno mantém o tratamento original.
+	if (intensidade_regional > 0.0 && dimensoes_regionais.x > 0.0 && estacao >= 0 && estacao < 3 && verde > 0.0) {
+		vec3 campo = texture(luz_regional, pos_mundo / dimensoes_regionais).rgb;
+		vec3 ajuste = mix(vec3(-0.025,0.70,0.84),vec3(0.025,1.0,1.04),campo);
+		float peso = intensidade_regional * verde * (folhagem == 0 ? 1.0 : 0.60);
+		if (estacao == 2) {
+			peso *= 0.30;
+			ajuste.x = 0.0; // preservar leitura ocre/alaranjada do outono.
+		}
+		vec3 ambiente = rgb2hsv(clamp(o,0.0,1.0));
+		ambiente.x = fract(ambiente.x + ajuste.x * peso);
+		ambiente.y = clamp(ambiente.y * mix(1.0,ajuste.y,peso),0.0,1.0);
+		ambiente.z = clamp(ambiente.z * mix(1.0,ajuste.z,peso),0.0,1.0);
+		o = hsv2rgb(ambiente);
 	}
 	COLOR = vec4(o, t.a);
 }

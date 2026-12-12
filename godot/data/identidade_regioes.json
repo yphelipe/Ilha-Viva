@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "nota": "Propostas de direção. Hexes são referências de material, não recoloração ou autorização de arte. h/s/v controlam somente a iluminação de verdes do cenário exterior.",
+  "perfis": {
+    "fazenda": {
+      "h": -0.017,
+      "s": 0.88,
+      "v": 1.01,
+      "base": [
+        "#8BA950",
+        "#A9845A",
+        "#DAC3A0"
+      ],
+      "acento": [
+        "#C69A49",
+        "#4E7891"
+      ],
+      "materiais": "Terra usada, madeira clara, lavoura e cercas",
+      "marcos": "Horta, galinheiro, varanda; vasos e ferramentas do proprietário"
+    },
+    "pasto": {
+      "h": -0.023,
+      "s": 0.77,
+      "v": 0.99,
+      "base": [
+        "#9EA45D",
+        "#B6A47A",
+        "#87735A"
+      ],
+      "acento": [
+        "#C18B48",
+        "#596C58"
+      ],
+      "materiais": "Capim seco, chão ocre, madeira bruta, palha",
+      "marcos": "Cocho, sombra de acácia, cercas e bebedouro"
+    },
+    "vila": {
+      "h": -0.005,
+      "s": 0.8,
+      "v": 1.03,
+      "base": [
+        "#8FA66E",
+        "#A79C8C",
+        "#D4B998"
+      ],
+      "acento": [
+        "#A34F3F",
+        "#466B78"
+      ],
+      "materiais": "Pedra de cantaria, cal, telha, madeira e toldos",
+      "marcos": "Praça, vitrines, floreiras, bancos e sinalização comercial própria"
+    },
+    "nascente": {
+      "h": 0.017,
+      "s": 0.85,
+      "v": 0.96,
+      "base": [
+        "#6D9876",
+        "#7E918A",
+        "#8DADAA"
+      ],
+      "acento": [
+        "#D1C490",
+        "#497D84"
+      ],
+      "materiais": "Rocha úmida, musgo, solo escuro, madeira ribeirinha",
+      "marcos": "Olho d’água, taboas, passarela e sinais de correnteza"
+    },
+    "mata_baobas": {
+      "h": 0.016,
+      "s": 0.81,
+      "v": 0.9,
+      "base": [
+        "#64844F",
+        "#8A8059",
+        "#6D7151"
+      ],
+      "acento": [
+        "#B78A45",
+        "#A76B55"
+      ],
+      "materiais": "Serapilheira, troncos robustos, solo florestal, raízes",
+      "marcos": "Baobá monumental, copa densa, trilhas estreitas, marcos naturais"
+    },
+    "riacho": {
+      "h": 0.023,
+      "s": 0.79,
+      "v": 0.92,
+      "base": [
+        "#5D8D73",
+        "#778983",
+        "#8DA49B"
+      ],
+      "acento": [
+        "#BDBF87",
+        "#447A88"
+      ],
+      "materiais": "Margem úmida, pedras lavadas, juncos e bambu",
+      "marcos": "Cascata/corrente, troncos caídos e vegetação ripária"
+    },
+    "acampamento": {
+      "h": -0.025,
+      "s": 0.74,
+      "v": 0.99,
+      "base": [
+        "#A0A066",
+        "#B8A07E",
+        "#837766"
+      ],
+      "acento": [
+        "#A56D43",
+        "#637C67"
+      ],
+      "materiais": "Terra seca, pedra irregular, tecido cru e madeira",
+      "marcos": "Viveiro de Soa, descanso, barris e ferramentas de campo"
+    },
+    "vale_sul": {
+      "h": -0.011,
+      "s": 0.86,
+      "v": 0.97,
+      "base": [
+        "#82974E",
+        "#987C57",
+        "#B8A477"
+      ],
+      "acento": [
+        "#CB8E35",
+        "#784D64"
+      ],
+      "materiais": "Solo de pomar, pedras de limite, madeira de poda",
+      "marcos": "Fruteiras variadas, cestos, área de recuperação de margens"
+    },
+    "rancho": {
+      "h": 0.009,
+      "s": 0.78,
+      "v": 1,
+      "base": [
+        "#809A7B",
+        "#A2A49A",
+        "#A18A70"
+      ],
+      "acento": [
+        "#426E83",
+        "#B77850"
+      ],
+      "materiais": "Madeira salgada, cordas, redes e pedra costeira",
+      "marcos": "Cais, barcos, estacas, depósito de pesca e muda de junco"
+    },
+    "costa": {
+      "h": 0.006,
+      "s": 0.73,
+      "v": 1.03,
+      "base": [
+        "#9CAC78",
+        "#D2BD94",
+        "#72949A"
+      ],
+      "acento": [
+        "#A25D49",
+        "#3D7788"
+      ],
+      "materiais": "Areia, vegetação resistente, pedra costeira e madeira desbotada",
+      "marcos": "Coqueiros, conchas, dunas, pedras e enseadas"
+    }
+  }
+}

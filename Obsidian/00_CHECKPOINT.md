@@ -743,3 +743,7 @@ Ver [consolidação e estudo](MM31_CONSOLIDACAO.md). Candidata independente sobr
 ## MM32 | Identidade individual do elenco (Yan)
 
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_elenco.json. Unidade artística não significa mesmo corpo, cabelo, roupa, silhueta ou personalidade. Aprovar conceito individual no zoom real antes de animação paga; manter rosto, silhueta e figurino coerentes em sprite, direções, retrato, ações e estações. Testar python tools/check_identidade_elenco.py --prancha qa_out/elenco_mm32.png e revisar todos juntos sem nomes. Métricas não aprovam arte. Preservar escala, PixelLab, ledger, reserva, autorizações e travas específicas; não promover candidatas sem Yan.
+
+## Identidade cromática e variedade controlada (Yan)
+
+Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_CROMATICA.md e godot/data/identidade_regioes.json. Diferenciar regiões, edifícios, interiores, objetos, elenco e UI por material, forma, função e cores coerentes, sem saturação excessiva ou filtros que substituam a arte. Paleta base comum com acentos locais contidos. Comparar cenas fixas no zoom real; revisão humana obrigatória. Toda arte de produção PixelLab, com reserva, tetos, procedência e aprovação vigentes. A iluminação regional é candidata, não aprovação de novas famílias. Preservar o trabalho concorrente e executar regioes_visuais_tests.gd.

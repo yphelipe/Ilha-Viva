@@ -42,3 +42,7 @@ Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_el
 
 ## MM32 | Convivência e continuidade visual
 Consultar Obsidian/MM32_LAR_E_TRILHAS.md. Testar votos, convite de moradia e adoção como escolhas independentes. Conferir um único Teo em cada horário, inclusive após salvar e separar. Preservar a filha após separação. Validar estaca, trilhas e moagem com scripts/tests/mm32_tests.gd no projeto Godot. Rodar tools/check_identidade_elenco.py e o ensaio externo tools/elenco_mm32.gd sem etiquetas em quatro direções, parado e em movimento. Conferir rosto e acessórios antes de animar variantes. Lúcia sorrindo e Mialy continuam candidatas. Manter imagens rejeitadas fora do jogo.
+
+## Identidade cromática e variedade controlada (Yan)
+
+Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_CROMATICA.md e godot/data/identidade_regioes.json. Diferenciar regiões, edifícios, interiores, objetos, elenco e UI por material, forma, função e cores coerentes, sem saturação excessiva ou filtros que substituam a arte. Paleta base comum com acentos locais contidos. Comparar cenas fixas no zoom real; revisão humana obrigatória. Toda arte de produção PixelLab, com reserva, tetos, procedência e aprovação vigentes. A iluminação regional é candidata, não aprovação de novas famílias. Preservar o trabalho concorrente e executar regioes_visuais_tests.gd.

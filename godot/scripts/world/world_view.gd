@@ -37,6 +37,9 @@ var _anim_acao: String = ""
 const Paisagem = preload("res://scripts/world/paisagem.gd")
 var paisagem := Paisagem.new()
 const Estacao = preload("res://scripts/world/estacao.gd")
+const LuzRegional = preload("res://scripts/world/luz_regional.gd")
+var materiais_regionais: Array[ShaderMaterial] = []
+var intensidade_regional: float = 1.0
 const ClimaView = preload("res://scripts/world/clima_view.gd")
 var clima_view: CanvasLayer
 var _dia_folhas := -1
@@ -178,7 +181,18 @@ func iniciar(s: Object) -> void:
 	y_sort_enabled = false
 	terreno = Node2D.new()
 	terreno.z_index = -10
-	terreno.material = Estacao.material().duplicate()
+	# Instâncias por mundo: uma cena de revisão não modifica a iluminação de outra.
+	materiais_regionais.clear()
+	var campo_regional: Texture2D = ImageTexture.create_from_image(LuzRegional.campo(sim.lay))
+	var tamanho_regional := Vector2(sim.lay.w*T,sim.lay.h*T)
+	for tipo in range(3):
+		var mat := Estacao.material(tipo).duplicate() as ShaderMaterial
+		mat.set_shader_parameter("luz_regional",campo_regional)
+		mat.set_shader_parameter("dimensoes_regionais",tamanho_regional)
+		mat.set_shader_parameter("intensidade_regional",intensidade_regional)
+		mat.set_shader_parameter("estacao",sim.estacao())
+		materiais_regionais.append(mat)
+	terreno.material = materiais_regionais[0]
 	terreno.material.set_shader_parameter("luz_local",ImageTexture.create_from_image(Paisagem.luz(sim.lay)))
 	terreno.material.set_shader_parameter("dimensoes",Vector2(sim.lay.w*T,sim.lay.h*T))
 	terreno.draw.connect(_desenha_terreno)
@@ -214,9 +228,9 @@ func iniciar(s: Object) -> void:
 		if o.has("tom"):
 			sp.modulate = Color(float(o.tom[0]), float(o.tom[1]), float(o.tom[2]))
 		if String(o.tipo) in Paisagem.SAZONAIS or o.tipo in ["taboa","junco","capim_alto","samambaia"]:
-			sp.material = Estacao.material(1)
+			sp.material = materiais_regionais[1]
 		elif o.tipo in Paisagem.COPAS or o.tipo in ["hibisco","aloe","cafeeiro","pervinca"]:
-			sp.material = Estacao.material(2)
+			sp.material = materiais_regionais[2]
 		sp.position = sp.position.round()
 		# a ordenação usa a base do sprite: origem de ordenação = (0, altura) relativo ao nó
 		sp.set_meta("tipo", String(o.tipo))
@@ -778,7 +792,7 @@ func _refugios() -> void:
 				var sp := Sprite2D.new()
 				var folha: bool = i==0 or (id=="clareira" and i==2)
 				sp.texture = Art.tex("sprites/samambaia_f1" if folha else "sprites/pervinca_f1")
-				sp.material = Estacao.material(1 if folha else 2)
+				sp.material = materiais_regionais[1 if folha else 2]
 				sp.centered = false
 				sp.offset = Vector2(-sp.texture.get_width()/2,-sp.texture.get_height())
 				sp.position = sim._centro(c)
@@ -894,7 +908,8 @@ func atualizar(dt: float) -> void:
 	if sim.estacao() != _est_vista:
 		_est_vista = sim.estacao()
 		Estacao.definir(_est_vista)
-		terreno.material.set_shader_parameter("estacao",_est_vista)
+		for mat in materiais_regionais:
+			mat.set_shader_parameter("estacao",_est_vista)
 		terreno.queue_redraw()
 	if sim.clima != _clima_vista or sim.loc != _loc_clima:
 		_clima_vista = sim.clima
@@ -1304,6 +1319,12 @@ func marcar_andando(a: bool) -> void:
 	if a and not _andando:
 		_frame_t = 0.0
 	_andando = a
+
+## Controle de comparação para QA. Não grava no save nem modifica os sprites.
+func definir_luz_regional(valor: float) -> void:
+	intensidade_regional = clampf(valor,0.0,1.0)
+	for mat in materiais_regionais:
+		mat.set_shader_parameter("intensidade_regional",intensidade_regional)
 
 func redesenhar() -> void:
 	if sim != null and jogador != null:

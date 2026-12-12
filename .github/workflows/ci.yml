@@ -479,6 +479,14 @@ jobs:
           grep -Eq "^MM31 checks=[1-9][0-9]* falhas=0$" mm31.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm31.log; then exit 1; fi
           test -s qa_out/mm31/votos.png
+          mkdir -p qa_out/regioes_visuais
+          REGIOES_VISUAIS_OUT="$GITHUB_WORKSPACE/qa_out/regioes_visuais" timeout 100 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/regioes_visuais_tests.gd 2>&1 | tee regioes_visuais.log
+          grep -qx REGIOES_VISUAIS_OK regioes_visuais.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' regioes_visuais.log; then exit 1; fi
+          for id in fazenda vila mata vale costa inverno outono; do
+            test -s "qa_out/regioes_visuais/${id}_antes.png"
+            test -s "qa_out/regioes_visuais/${id}_depois.png"
+          done
           mkdir -p qa_out/mm32
           export MM32_OUT="$GITHUB_WORKSPACE/qa_out/mm32" MM32_RAIZ="$GITHUB_WORKSPACE"
           python tools/check_identidade_elenco.py --prancha "$MM32_OUT/auditoria.png"
