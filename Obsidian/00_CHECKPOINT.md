@@ -711,3 +711,7 @@ De 18ee2b3 a 361fd6c e 0f67996 na novo-rpg/mm22c-codex. Última consulta 884,6, 
 ## MM30 · Adendo obrigatório de identidade · 12/12/2026
 
 968dce1 → 7014644 (diretriz e AGENTS de Jarbas) → 5c0ae83 (materiais por zona). [Estudo, inventário, ensaios e pendências](MM30_IDENTIDADE.md). Rever a prancha sem legenda. Aguardar Yan para novas gerações de interiores e promoção. As famílias permanecem fora do APK. Nenhum crédito consumido no adendo.
+
+## MM31-J | Calendário candidato
+
+Base 07cdf04 (CI 49009978349 aprovada, memória social integrada à arquitetura). Candidata em branch isolada, [calendário e estudo](MM31_CALENDARIO_E_ESTUDO.md). Exigir CI e merge cuidadoso com a correção de gostos e o trabalho do Codex. Zero créditos; sem novo APK validado nesta etapa.
