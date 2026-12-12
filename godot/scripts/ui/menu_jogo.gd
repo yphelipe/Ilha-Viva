@@ -376,6 +376,8 @@ func _pagina_colecao(delta: int) -> void:
 	_ir("colecoes")
 
 ## Calendario agricola, previsao de sete dias e risco sazonal de cada cultura.
+const Manejo = preload("res://scripts/sim/manejo_solo.gd")
+
 func _planejar() -> void:
 	var destaque := Color(1, 0.86, 0.45)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Previsão: próximos 7 dias", destaque)
@@ -392,6 +394,12 @@ func _planejar() -> void:
 	Estilo.rotulo(corpo, fonte, Vector2(0, 57), "Plantadas: %d  |  Maduras: %d  |  Regar: %d  |  Livres: %d" % [r.plantadas, r.maduras, r.regar, r.livres])
 	Estilo.rotulo(corpo, fonte, Vector2(0, 69), "Solo bem cuidado: %d  |  Plantas já úmidas: %d" % [r.solo_bem_cuidado, r.umidas], Color(0.65, 0.95, 0.65))
 	Estilo.rotulo(corpo, fonte, Vector2(0, 83), "Plantio hoje: estimativa com rega diária, sem adubo", destaque)
+	var alvo: Dictionary = sim.soil.get(sim.alvo(), {}) if sim.loc == "fazenda" else {}
+	var livre: bool = alvo.get("lavrado",false) and alvo.get("cultura","") == ""
+	var dica := "Mire um canteiro livre para comparar."
+	if livre:
+		dica = "Solo %d | Adubo na mochila: %d" % [Manejo.saude(alvo),sim.inv.get("adubo",0)]
+	Estilo.rotulo(corpo, fonte, Vector2(246,83), dica, destaque)
 	var culturas: Array = Defs.CROPS.keys()
 	var paginas: int = maxi(1, ceili(float(culturas.size()) / PLANEJAMENTO_CAP))
 	planejamento_pagina = clampi(planejamento_pagina, 0, paginas - 1)
@@ -415,6 +423,14 @@ func _planejar() -> void:
 				msg = "Fora de época para plantar."
 				cor = Color(1.0, 0.72, 0.55)
 		Estilo.rotulo(corpo, fonte, Vector2(0, y + 12), msg, cor)
+		if livre and plano.estado == "seguro":
+			var p := Manejo.planejar(alvo,id)
+			var custo := "Repetir" if p.perda == 8 else "Colher"
+			Estilo.rotulo(corpo, fonte, Vector2(246,y), "%s: -%d de solo" % [custo,p.perda])
+			var grau := "Sem seleção neste ciclo"
+			if p.possivel:
+				grau = "+10%%: %d adubo(s), %d noites" % [p.doses,p.noites]
+			Estilo.rotulo(corpo, fonte, Vector2(246,y+12), grau, cor)
 	if paginas > 1:
 		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(0, 181), Vector2(68, 16), "Anterior", func() -> void: _mudar_planejamento(-1), false)
 		anterior.disabled = planejamento_pagina == 0

@@ -48,13 +48,20 @@ func _monta() -> void:
 		lista.remove_child(c)
 		c.queue_free()
 	botoes.clear()
+	var livres: int = ObrasProp.capacidade_beneficio() - sim.beneficio.size()
+	seletor.disabled = livres < 2
+	lotes = clampi(lotes, 1, maxi(1,livres))
+	seletor.text = "%d lote(s) | %d livres" % [lotes,livres] if livres else "Sem vagas"
 	var y: float = 0.0
 	var rec: Dictionary = ObrasProp.receitas()
 	for rid in rec.keys():
 		var r: Dictionary = rec[rid]
 		var ing: Array = []
 		for k in r.ing.keys():
-			ing.append("%d/%d %s" % [int(sim.inv.get(k, 0)), int(r.ing[k]) * lotes, String(Defs.ITENS[k].nome).to_lower()])
+			var precisa := int(r.ing[k]) * lotes
+			var falta := maxi(0, precisa - int(sim.inv.get(k,0)))
+			var texto := "%d %s" % [precisa,String(Defs.ITENS[k].nome).to_lower()]
+			ing.append(texto + (" (faltam %d)" % falta if falta else " disponível"))
 		var ic: Texture2D = ItensUi.icone(String(rid))
 		if ic != null:                                  # icone PixelLab em 1:1, centrado numa celula 32x32 (nunca escalado)
 			var tr: TextureRect = TextureRect.new()
@@ -64,7 +71,7 @@ func _monta() -> void:
 			tr.position = Vector2(12, y)
 			lista.add_child(tr)
 		Estilo.rotulo(lista, fonte, Vector2(50, y + 4), "%s x%d" % [String(r.rotulo), int(r.qtd) * lotes])
-		Estilo.rotulo(lista, fonte, Vector2(50, y + 14), ", ".join(ing) + " | %d dia(s)" % int(r.dias), Color(0.8, 0.74, 0.6))
+		Estilo.rotulo(lista, fonte, Vector2(50, y + 14), ", ".join(ing) + " | Pronto dia %d" % (sim.day + int(r.dias)), Color(0.8, 0.74, 0.6))
 		var b: Button = Estilo.botao(lista, fonte, Vector2(LARG - 78, y + 7), Vector2(66, 18), "Processar", func() -> void: _iniciar(String(rid)), false)
 		b.name = "proc_" + String(rid)
 		b.disabled = ObrasProp.ben_motivo(sim, String(rid), lotes) != ""

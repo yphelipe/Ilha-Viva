@@ -121,9 +121,11 @@ func rodar() -> void:
 	tela.seletor.gui_input.emit(toque)
 	await process_frame
 	check(tela.lotes == 2 and not tela.botoes.farinha.disabled, "duas bancadas por toque")
+	check(tela.seletor.text.contains("2 livres"), "mostra capacidade antes da reserva")
 	tela.botoes.farinha.gui_input.emit(toque)
 	await process_frame
 	check(dupla.beneficio.size() == 2 and dupla.inv.mandioca == 1 and tela.botoes.farinha.disabled, "reserva seis raízes e ocupa duas bancadas")
+	check(tela.seletor.disabled and tela.seletor.text == "Sem vagas", "bloqueia seleção sem vaga")
 	if OS.get_environment("MM22C_OUT") != "" and DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(OS.get_environment("MM22C_OUT") + "/bancadas.png")

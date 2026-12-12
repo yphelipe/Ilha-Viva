@@ -18,8 +18,19 @@ static func regar(s: Dictionary) -> void:
 	s.molhado = true
 	s.reserva_umidade = 1
 
+static func desgaste(s: Dictionary, cultura: String) -> int:
+	return 8 if ultima(s) == cultura else 4
+
+## Projeção de um plantio novo, com rega diária, enquanto a estação permitir.
+static func planejar(s: Dictionary, cultura: String) -> Dictionary:
+	var dias := int(Defs.CROPS[cultura].dias)
+	var doses := maxi(0, ceili(float(LIMIAR_RETENCAO - saude(s)) / ADUBO_GANHO))
+	# Cada aplicação efetiva avança dois estágios, inclusive o último ímpar.
+	return {"solo":saude(s), "perda":desgaste(s,cultura), "doses":doses,
+		"possivel":doses <= (dias + 1) / 2, "noites":maxi(dias - doses, (dias + 1) / 2)}
+
 static func colher(s: Dictionary, cultura: String) -> void:
-	s.saude_solo = maxi(0, saude(s) - (8 if ultima(s) == cultura else 4))
+	s.saude_solo = maxi(0, saude(s) - desgaste(s, cultura))
 	s.ultima_cultura = cultura
 	s.adubado = false
 

@@ -111,6 +111,7 @@ func rodar() -> void:
 				var tx := Tx.lotes(s, ["inv","despensa"], [{"nabo":q},{}], [{},{"nabo":q}], true)
 				check(tx.ok and s.selecionados_em("despensa","nabo") == maxi(0,q-n+especial) and s.selecionados_em("inv","nabo") + s.selecionados_em("despensa","nabo") == especial and Tx.graus_validos(s.selecionados,s), "conservação de graus")
 	seis_culturas()
+	manejo()
 	legados()
 	print("QUALIDADE checks=", checks," falhas=",falhas)
 	if falhas == 0:
@@ -202,3 +203,20 @@ func legados() -> void:
 			check(t.beneficio.size() == 2 and t.prog.premios == ["teo_amigo"],"preserva fila e prêmio")
 		d.qualidade = null
 		check(t.de_dict(d) != "" and t.para_dict() == novo,"recusa esquemas misturados")
+
+func manejo() -> void:
+	const Solo = preload("res://scripts/sim/manejo_solo.gd")
+	for id in Defs.CROPS:
+		for saude in [38,50,56,68,79,80,100]:
+			var lote := {"lavrado":true,"idade":0,"cultura":id,"saude_solo":saude,"ultima_cultura":"milho"}
+			var p := Solo.planejar(lote,id)
+			var noites := 0
+			while lote.idade < Defs.CROPS[id].dias:
+				Solo.regar(lote)
+				lote.adubado = noites < p.doses
+				Solo.noite(lote,0,"sol")
+				noites += 1
+			check(noites == p.noites and (Solo.saude(lote) >= 80) == p.possivel,"previsão "+id)
+			var antes := Solo.saude(lote)
+			Solo.colher(lote,id)
+			check(antes - Solo.saude(lote) == p.perda and p.perda == (8 if id == "milho" else 4),"rotação "+id)

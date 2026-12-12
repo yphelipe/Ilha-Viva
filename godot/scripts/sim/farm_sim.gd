@@ -965,7 +965,7 @@ func contexto() -> Dictionary:
 			if cu != "":
 				var madura: bool = int(s.idade) >= int(Defs.CROPS[cu].dias)
 				if not madura and int(inv.get("adubo", 0)) > 0 and not bool(s.get("adubado", false)):
-					return {"tipo": "adubar", "rotulo": "Adubar (%d)" % int(inv.adubo), "ok": true}
+					return {"tipo": "adubar", "rotulo": "Adubar: solo %d a %d" % [ManejoSolo.saude(s), mini(100,ManejoSolo.saude(s)+ManejoSolo.ADUBO_GANHO)], "ok": true}
 				if not madura and bool(s.get("adubado", false)):
 					return {"tipo": "colher", "rotulo": "Crescendo (adubado)", "ok": false}
 				return {"tipo": "colher", "rotulo": ("Colher %s (+10%%)" % String(Defs.CROPS[cu].nome).to_lower() if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
