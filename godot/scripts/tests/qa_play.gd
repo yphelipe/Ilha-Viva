@@ -243,7 +243,7 @@ func usar_ferramenta(i: int, esperar: float = 0.7) -> Dictionary:
 	main._agir()
 	await get_tree().create_timer(esperar).timeout
 	# O temporizador pode terminar um quadro antes do último update do mundo.
-	for i in 60:
+	for quadro in 60:
 		if main.acao_bloqueio <= 0 and not main.world.acao_ativa():
 			break
 		await get_tree().process_frame

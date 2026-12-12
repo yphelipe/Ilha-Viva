@@ -1,0 +1,11 @@
+AlwaysFront com Paths 89 134 sem Paths 15 125
+Etapas com hora por entrada, incluindo remissões 3.78
+Razão máximo/mediana de segmentos 4.88
+Alternativas acima das vagas 20
+Decoração, quadros e tapetes por registro 0.682
+oficina chão 252 ocupadas 46 livres 206 postos 12
+cozinha_comunitaria chão 167 ocupadas 42 livres 125 postos 13
+Condições por carta {1: 10, 2: 3}
+30 Hz, atraso médio teórico por limiar em ms 11.9
+60 Hz, atraso médio teórico por limiar em ms 11.9
+120 Hz, atraso médio teórico por limiar em ms 3.57

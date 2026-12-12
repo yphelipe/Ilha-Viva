@@ -1,0 +1,27 @@
+gpu:PERF_STEP boot ok
+gpu:PERF_STEP ocioso ok
+gpu:PERF_STEP andando ok
+gpu:PERF boot_ms=3401 ocioso_media_ms=28.22 ocioso_p95_ms=40.77 andando_media_ms=19.21 andando_p95_ms=28.60 mem_estatica_mb=70.1 texturas_mb=19.4 draw_calls=372 nos=2460
+gpu:PERF vazamento nos 2460 -> 2460, objetos 4324 -> 4339
+gpu:PERF_TESTES_OK
+mm29_tests:MM29 erros=0
+ria:RIA util percurso_px=1522.68062531948
+ria:RIA fim percurso_px=1713.50083839893
+ria:RIA abrigo percurso_px=58.6026182174683
+ria:RIA erros=0
+salas:oficina bento paradas=12 percurso_px=2356.35547029972
+salas:cozinha_comunitaria lucia paradas=14 percurso_px=1878.7948359251
+salas:TURNOS erros=0
+flow_touch_tests:FLUXO_CONTROLES checks=122 falhas=0
+flow_touch_tests:FLUXO_CONTROLES_OK
+correio_tests:CORREIO checks=39 falhas=0
+ui_tests:UI_CHECKS=332
+obras_prop_tests:OBRAS_PROP checks=154 falhas=0
+mm04_tests:MM04 checks=2037 falhas=0
+rotina_animais_tests:ROTINA_ANIMAIS checks=22 falhas=0
+animacoes_tests:ANIMACOES checks=498 falhas=0
+mesa_praca_tests:MESA_PRACA checks=674 falhas=0
+receitas_lotes_tests:RECEITAS_LOTES checks=273 falhas=0
+estacoes_mundo_tests:ESTACOES_MUNDO_OK
+reabertura:ABERTURA_MM23_OK
+jogada:QA_FIM falhas=0

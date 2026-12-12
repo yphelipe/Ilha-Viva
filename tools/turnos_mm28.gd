@@ -19,6 +19,8 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 	s.pos = Farm._centro(Vector2i(p.cliente[0],p.cliente[1]))
 	s.facing = "cima"
 	s.minute = 600
+	if p.has("luzes"):
+		sequencia = ["arquivo","estoque","madeira","apoio","ferragens","bancada","torno","prensa","morsa","ferramentas","mesa","balcao"] if id == "bento" else ["farinha","caixas","prateleira","agua","preparo","forno","fogao","louca","servir","balcao","mesa_entrada","mesa_sul","mesa_janela","balcao"]
 	var rotina := []
 	for tarefa in sequencia:
 		rotina.append({"de":420+rotina.size()*60,"cell":pontos[tarefa]})
@@ -39,6 +41,15 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 	mundo.mostrar_local(s.loc)
 	mundo.foco_camera = Vector2(p.w*8,p.h*8)
 
+	for nome in p.get("luzes",[]):
+		var luz := PointLight2D.new()
+		var pos = mundo.LuzesLocais.ancora(s.lay,s.loc,nome,"")
+		verificar(pos != null,"âncora de luz")
+		luz.position = Vector2(pos) + Vector2.UP*12
+		luz.texture = mundo.LuzesLocais.textura()
+		luz.color = Color(1,0.76,0.47)
+		luz.energy = 0.26
+		mundo.add_child(luz)
 	var passos := 0.0
 	for a in rotina:
 		var fim := Vector2i(a.cell[0],a.cell[1])
@@ -60,6 +71,8 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 				break
 		verificar(v.residente(s.loc).pos == Farm._centro(fim),"estação "+str(fim))
 		if a.cell == pontos.balcao or a.cell == pontos.get("torno") or a.cell == pontos.get("fogao"):
+			if p.has("luzes"):
+				s.minute = a.de
 			mundo.atualizar(0.1)
 			if DisplayServer.get_name() != "headless":
 				await create_timer(0.45).timeout

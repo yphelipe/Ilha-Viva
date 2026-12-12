@@ -38,6 +38,19 @@ func rodar() -> void:
 	root.add_child(menu)
 	menu.abrir(s,ThemeDB.fallback_font,{})
 	await foto("mochila")
+	if OS.get_environment("AMOSTRAS") == "mm29" and OS.get_environment("MM28_OUT").ends_with("/base"):
+		for aba in ["amigos","pesqueiros"]:
+			menu._ir(aba)
+			await foto(aba)
+		s.prog.stats.pescou = 2
+		s.prog.stats.colher = 5
+		s.vizinhos.amizades.lucia.pontos = 100
+		s.galinhas = 2
+		s._reconstruir_bando()
+		s.Correio.amanhecer(s)
+		for id in ["ria_margens","ria_horta","ria_ninho"]:
+			menu._ler_carta(id)
+			await foto(id)
 	menu.fechar_menu()
 	await process_frame
 	s.loc = "oficina"

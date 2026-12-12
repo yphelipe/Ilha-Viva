@@ -6,10 +6,15 @@ tmp=$(mktemp -d)
 mkdir -p "$out"/{base,ensaio}
 cp -R godot "$tmp/projeto"
 projeto="$tmp/projeto"
+versao=${AMOSTRAS:-mm28}
 for fase in base ensaio; do
     if [ "$fase" = ensaio ]; then
         cp art_candidatos/mm28/icone_queijo_fresco_mm28.png "$projeto/art/sprites/icone32_queijo_fresco.png"
-        cp art_candidatos/mm28/baoba_marco_mm28.png "$projeto/art/sprites/baoba_f1.png"
+        if [ "$versao" = mm29 ]; then
+            cp art_candidatos/mm29/baoba_barril_mm29.png "$projeto/art/sprites/baoba_f1.png"
+        else
+            cp art_candidatos/mm28/baoba_marco_mm28.png "$projeto/art/sprites/baoba_f1.png"
+        fi
         cp art_candidatos/mm28/retrato_bento_mm28.png "$projeto/art/sprites/retrato_bento_mm28.png"
         python - "$projeto/data/retratos.json" <<'PY'
 import json, pathlib, sys
