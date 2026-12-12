@@ -704,3 +704,6 @@ Branch novo-rpg/mm22c-codex. MM27 3f8affc → d5b033c (produção REST) → 0eb3
 ## MM29 · 12/12/2026 · [Cartas de campo](MM29_CAMPO.md)
 
 Branch novo-rpg/mm22c-codex. Origem 3719cd8, jogo 2699030 e 8a87ac9, produção 9f8cfb8, correções 1a873c7 e a9e7d13. Usar o conjunto a partir de a9e7d13. Conferir CI e Android boot do mesmo SHA na entrega. Saldo histórico 889,6 após 23 créditos, reserva 300. Nenhuma pendência. Antes de retomar, reconciliar por UUID e obter avaliação de Yan para cada família. Não promover plantas, retratos ou o quarto morador automaticamente. Preservar trava de interiores e de rebrota.
+
+## MM30 · 12/12/2026 · [A horta e a margem](MM30_VILA.md)
+De 18ee2b3 a 361fd6c e 0f67996 na novo-rpg/mm22c-codex. Última consulta 884,6, reserva 300. Conferir CI e boot do commit de evidências. Ria em Amigos, com presença em cena bloqueada. Não ativar o ensaio de salas, o cristal, o baobá, as poses ou o ícone sem autorização.

@@ -80,3 +80,7 @@ Consultar Obsidian/MM28_CADERNO.md e o fim de Obsidian/00_CHECKPOINT.md. O jogo 
 ## MM29 · Continuidade
 
 Começar por Obsidian/MM29_CAMPO.md e o fim do checkpoint. Usar a9e7d13 ou posterior. Separar a correspondência ativa de Ria do ensaio de presença física. Reconciliar UUIDs individuais. Manter candidatas externas até aprovação de Yan.
+
+## MM30 · Continuidade da vila
+
+Consultar Obsidian/MM30_VILA.md. Rodar mm30_tests e correio_tests. Cruzar a previsão de rotação com a colheita real e recarregar antes do amanhecer de visita. Verificar o lado público dos balcões e as quatro rotas de Ria em ambiente separado. Comparar o lago na mesma câmera, incluindo a perda de textura. Manter RIA_EM_CENA falso e a trava de interiores até autorização de Yan. Reconciliar o saldo remoto antes de qualquer geração.

@@ -118,3 +118,7 @@ Confirmar visualmente llll e uuuu por conjunto antes de compor. A métrica de ve
 ### MM29 · Contato e revisão
 
 Consultar Obsidian/MM29_CAMPO.md. Testar mm29_tests, flow_touch_tests, correio_tests e abertura_mm23. Conferir o evento no limiar em segundos e a linha dos pés dos dois rigs nas quatro direções. Validar o texto já renderizado dentro da moldura. Repetir os turnos com postos ocupados e verificar as rotas externas com tools/ria_mm29.py. O resultado técnico não libera promoção. Não reutilizar candidatos como referência sem autorização. Consultar apenas UUIDs reais em /background-jobs/{job_id} e manter o saldo conciliado.
+
+## MM30 · Continuidade da vila
+
+Consultar Obsidian/MM30_VILA.md. Rodar mm30_tests e correio_tests. Cruzar a previsão de rotação com a colheita real e recarregar antes do amanhecer de visita. Verificar o lado público dos balcões e as quatro rotas de Ria em ambiente separado. Comparar o lago na mesma câmera, incluindo a perda de textura. Manter RIA_EM_CENA falso e a trava de interiores até autorização de Yan. Reconciliar o saldo remoto antes de qualquer geração.

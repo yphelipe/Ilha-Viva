@@ -507,3 +507,6 @@ A cozinha da praça recebe 3 madeiras na carreira. A capa é feita no torno. Em 
 ## MM29 · A botânica das margens
 
 Ria conversa com a comunidade por cartas opcionais desbloqueadas pela combinação de duas atividades. O rodapé é um conselho vivo e o anexo é único. A pesca ensina por movimento e por pistas no planejamento. A carpa desacelera, o bagre prefere o fundo e a truta pausa antes de disparar. Ferramentas passam a custar energia no contato. Amigos informa o que já aconteceu hoje. Ver [regras, evidências e pendências](MM29_CAMPO.md). Ria em pessoa, novos terrenos, ícone, retratos, árvores e dois interiores continuam em avaliação separada.
+
+## MM30 · Do campo à horta
+[Regras, telas e limites](MM30_VILA.md). Na carreira, Amigos → Ria liga observações, clima e feira à rotação permanente de culturas. Convite revogável de rega aos 300 de amizade. As cartas de Bento e Ria têm anexo único. Diário → Hoje orienta a manhã. O cuidado com as aves pode encurtar a incubação. A presença física de Ria e a troca dos interiores aguardam decisão artística.
