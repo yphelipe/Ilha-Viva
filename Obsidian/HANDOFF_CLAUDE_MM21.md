@@ -25,3 +25,7 @@ Entregue na branch `claude/novo-rpg-base-limpa` (commits `50d737b`, `6a0045a`). 
 - `regua_escala.json`: +3 classes (`aloe_f2`, `icone32_leite`, `icone32_aloe`); check_escala OK.
 - **Creditos MM21-F**: 3,0 (saldo 921,6 -> 918,6; reserva 300 intacta; trava de interiores ativa).
 - **NAO feito (pendente cumulativo)**: refino do personagem masculino e consistencia das ferramentas (exige rig PixelLab ~10 + animacoes; nao cabia no limite semanal); lemures/fauna da mata; baoba monumento; ponte; S23 nao testado; inventario fica com o Codex (catalogo = 36 itens = capacidade da mochila).
+
+## MM26 · [Estações e evidências](MM26_ESTACOES.md)
+
+Retomar a partir de 69e6c1d e documentação posterior. Preservar o congelamento seletivo, coleta por data e balcões. Rever legibilidade em Android físico e obter avaliação artística de Yan.

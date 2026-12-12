@@ -72,3 +72,7 @@ Ler [mundo e mutirão](MM24_MUNDO_E_MUTIRAO.md) e [autenticação](MM24_PIXELLAB
 ## MM25 · Continuidade de 5e32b65 sobre a831033
 
 [Praça, luz, memórias, cocho, evidências e limitações](MM25_PRACA_E_PAISAGEM.md). Branch novo-rpg/mm22c-codex. Conferir os dois fluxos no SHA publicado. Não substituir a CI comum pelo boot Android nem confundir emulador com S23. Dados de produção inalterados. Nenhum crédito consumido. Conferir referência de ambiente, saldo e pendências antes da etapa de arte. Manter restrições dos lotes e dos interiores. Sincronizar antes de editar.
+
+## MM26 · [Estações e evidências](MM26_ESTACOES.md)
+
+Retomar a partir de 69e6c1d e documentação posterior na mesma branch. Validar SHA das duas CIs, ambiente e vínculo antes de geração. Não presumir acesso ao cofre nem saldo remoto.

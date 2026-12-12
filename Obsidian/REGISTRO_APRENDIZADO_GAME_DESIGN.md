@@ -294,3 +294,7 @@ Teste determinístico com estoque cheio, retirada diária de até dois indivídu
 ## MM25 · A mesa como ponte para a oficina
 
 O mesmo prato pode virar venda, energia ou uma história. No cenário controlado o custo de oportunidade das três refeições da primavera foi de 187 moedas. O prêmio de ração tem de caber antes do consumo. O jogador ainda precisa encontrar quem recebeu o prato. Guardar a data original evita que a resposta mude ao atravessar a estação. A primeira captura mostrou um buraco no cardápio de Bento por falta de retrato. A versão integrada usa os três sprites de repouso em escala nativa. Na mata, a opacidade contextual recuperou a silhueta sem alterar a colisão. Falta observar se o jogador descobre o circuito sem instruções.
+
+## MM26 · [Estações e evidências](MM26_ESTACOES.md)
+
+Separar habitat e acesso evitou fechar toda a pesca da vila. O primeiro corte vertical deixou uma faixa aberta dentro da bacia. A revisão no zoom real levou o limite ao estreitamento da cabeceira. As proporções do corpus medem camadas, sem impor densidade ao mapa. Manter prova de degelo no segundo ano.

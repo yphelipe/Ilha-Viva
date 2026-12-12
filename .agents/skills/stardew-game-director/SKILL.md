@@ -6,3 +6,5 @@ description: Direção criativa, game design, engenharia, economia, ecologia, Pi
 Leia integralmente a skill canônica na raiz deste repositório: .claude/skills/stardew-game-director/SKILL.md. Leia seus arquivos de apoio em references/ e siga AGENTS.md. Essa é a mesma skill compartilhada com Claude, não uma versão alternativa. Em qualquer agente com acesso ao GitHub, recuperar o arquivo pelo branch e commit vigentes antes de atuar. Se não for possível lê-lo, declare a limitação. Aplicar os requisitos de Yan, preservar orçamento e separar proposta de resultado verificado.
 
 A partir da MM25 consultar também as comparações em Obsidian/MM25_PRACA_E_PAISAGEM.md. As regras de serviços e retomada continuam na skill canônica compartilhada. Verificar separadamente a CI de jogo e o boot Android do mesmo SHA.
+
+MM26 · Consultar Obsidian/MM26_ESTACOES.md. Ao alterar água e paleta, comparar campo, lago, lagoa e fonte nas três datas do roteiro captura_estacoes. Testar também pesca, som, regador, folhas, agendas e recompensas após recarregar. A aprovação artística permanece com Yan.

@@ -163,3 +163,7 @@ Exigir correspondência entre água e máscara, conectividade dos 20 destinos no
 
 ## MM25 · Testes de integração
 Conferir o percurso da cozinha entre os 21 destinos, o toque com confirmação, o cardápio nas quatro estações, o reencontro após a virada do mês e a prioridade de alimentação após recarregar JSON. Comparar as mesmas cenas [antes e depois](MM25_PRACA_E_PAISAGEM.md). Distinguir renderização por software, tradução de ABI em emulador e aparelho físico.
+
+## MM26 · [Estações e evidências](MM26_ESTACOES.md)
+
+Validar mudança sazonal também pelo solo, som, coleta, disponibilidade de água e acesso à economia. Comparar dia 68, 91 e 113 com céu e hora iguais. A fonte deve permanecer livre.

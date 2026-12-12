@@ -685,3 +685,7 @@ Base 9a68387. [Implementação, evidências e limites](MM24_MUNDO_E_MUTIRAO.md).
 ## MM25 · Continuidade de 5e32b65 sobre a831033
 
 [Praça, luz, memórias, cocho, evidências e limitações](MM25_PRACA_E_PAISAGEM.md). Branch novo-rpg/mm22c-codex. Conferir os dois fluxos no SHA publicado. Não substituir a CI comum pelo boot Android nem confundir emulador com S23. Dados de produção inalterados. Nenhum crédito consumido. Conferir referência de ambiente, saldo e pendências antes da etapa de arte. Manter restrições dos lotes e dos interiores. Sincronizar antes de editar.
+
+## MM26 · [Estações e evidências](MM26_ESTACOES.md)
+
+Base 8408bc9, implementação 69e6c1d, branch novo-rpg/mm22c-codex. Sincronizar e conferir CI e boot Android do HEAD. Instância sem vínculo PixelLab, zero gasto. Ledger histórico 918,6, reserva 300. Preservar slots, arte aprovada e travas.

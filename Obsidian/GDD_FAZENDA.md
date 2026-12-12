@@ -490,3 +490,7 @@ Ao sul dos lotes, duas trilhas levam ao pomar e ao Rancho da Foz. O varal inicia
 ## MM25 · Cozinhar para os vizinhos
 
 A barraca oferece o cardápio sazonal das 8h às 18h em dias sem feira. Partilhar os ingredientes rende XP e uma conversa pessoal. Servir os três na estação dá cinco rações. Após a primeira refeição de Bento, a oficina oferece uma divisória do comedouro nas carreiras com alimentação das crias. O jogador escolhe entre a postura das adultas e o crescimento dos pintos quando falta ração. [Regras, telas e custos](MM25_PRACA_E_PAISAGEM.md).
+
+## MM26 · [Estações e evidências](MM26_ESTACOES.md)
+
+Uma volta por estação vincula três pontos aos balcões. Outono dá resíduos para a composteira e duas sementes de batata-doce com Lúcia. Inverno mantém três habitats acessíveis e dá quatro madeiras com Bento. Gelo fino impede caminhar, lançar e encher. A fonte da vila, correnteza nordeste e mar ficam livres.
