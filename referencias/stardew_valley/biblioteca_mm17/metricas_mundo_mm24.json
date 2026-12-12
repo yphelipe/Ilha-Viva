@@ -1,0 +1,226 @@
+{
+  "commit": "bc9bb6c9e7ee56d078b99120ce978d764024415f",
+  "layout_blob": "df65555ab5b7c1ea080ea592d91ec8c37d53257d",
+  "width": 128,
+  "height": 38,
+  "tiles": {
+    "g": 3436,
+    "w": 691,
+    "p": 677,
+    "f": 60
+  },
+  "objects": 769,
+  "active": 747,
+  "active_east": 311,
+  "walkable": 3347,
+  "reachable": 3334,
+  "isolated": 13,
+  "ratio": 0.9961159247086944,
+  "points": [
+    {
+      "id": "casa",
+      "tile_distance": 1,
+      "ideal_seconds": 0.2
+    },
+    {
+      "id": "galinheiro",
+      "tile_distance": 12,
+      "ideal_seconds": 2.7
+    },
+    {
+      "id": "mercearia",
+      "tile_distance": 53,
+      "ideal_seconds": 12.1
+    },
+    {
+      "id": "casa_teo",
+      "tile_distance": 66,
+      "ideal_seconds": 15.1
+    },
+    {
+      "id": "oficina",
+      "tile_distance": 74,
+      "ideal_seconds": 16.9
+    },
+    {
+      "id": "ruina",
+      "tile_distance": 60,
+      "ideal_seconds": 13.7
+    },
+    {
+      "id": "vmesa",
+      "tile_distance": 59,
+      "ideal_seconds": 13.5
+    },
+    {
+      "id": "vbarco",
+      "tile_distance": 74,
+      "ideal_seconds": 16.9
+    },
+    {
+      "id": "mb_barril_213",
+      "tile_distance": 122,
+      "ideal_seconds": 27.9
+    },
+    {
+      "id": "mb_placa_218",
+      "tile_distance": 84,
+      "ideal_seconds": 19.2
+    },
+    {
+      "id": "mb_placa_220",
+      "tile_distance": 106,
+      "ideal_seconds": 24.2
+    },
+    {
+      "id": "mb_placa_221",
+      "tile_distance": 99,
+      "ideal_seconds": 22.6
+    },
+    {
+      "id": "mb_placa_222",
+      "tile_distance": 131,
+      "ideal_seconds": 29.9
+    }
+  ],
+  "waters": [
+    {
+      "size": 526,
+      "bounds": [
+        44,
+        27,
+        127,
+        37
+      ],
+      "habitats": {
+        "enseada": 299,
+        "lagoa": 227
+      }
+    },
+    {
+      "size": 85,
+      "bounds": [
+        109,
+        3,
+        127,
+        12
+      ],
+      "habitats": {
+        "mata": 85
+      }
+    },
+    {
+      "size": 43,
+      "bounds": [
+        27,
+        11,
+        36,
+        16
+      ],
+      "habitats": {
+        "lagoa": 43
+      }
+    },
+    {
+      "size": 37,
+      "bounds": [
+        65,
+        1,
+        71,
+        8
+      ],
+      "habitats": {
+        "lagoa": 37
+      }
+    }
+  ],
+  "east_interaction_counts": 13,
+  "east_interaction_types": [
+    "ler"
+  ],
+  "east_resource_objects": 27,
+  "east_types": {
+    "palmeira_rafia": 17,
+    "tamarindo": 9,
+    "bananeira": 12,
+    "mangueira": 17,
+    "pandano": 20,
+    "ravenala": 12,
+    "bambu": 9,
+    "arbusto": 34,
+    "jacaranda": 3,
+    "hibisco": 2,
+    "baoba": 4,
+    "acacia": 21,
+    "pedra": 23,
+    "capim_alto": 11,
+    "coqueiro": 9,
+    "pedra_grande": 2,
+    "lenha": 1,
+    "barril": 1,
+    "banco": 2,
+    "varal": 1,
+    "caixote": 1,
+    "toco": 1,
+    "placa": 6,
+    "aloe": 8,
+    "samambaia": 10,
+    "taboa": 16,
+    "junco": 16,
+    "galhada": 8,
+    "flor": 19,
+    "flor2": 11,
+    "girassol": 5
+  },
+  "rooms": [
+    {
+      "id": "casa",
+      "width": 16,
+      "height": 12,
+      "objects": 6,
+      "declared_structure": false,
+      "conditional": false
+    },
+    {
+      "id": "mercearia",
+      "width": 16,
+      "height": 12,
+      "objects": 5,
+      "declared_structure": false,
+      "conditional": false
+    },
+    {
+      "id": "teo",
+      "width": 11,
+      "height": 9,
+      "objects": 4,
+      "declared_structure": false,
+      "conditional": false
+    },
+    {
+      "id": "oficina",
+      "width": 15,
+      "height": 10,
+      "objects": 5,
+      "declared_structure": false,
+      "conditional": false
+    },
+    {
+      "id": "estufa",
+      "width": 14,
+      "height": 10,
+      "objects": 4,
+      "declared_structure": false,
+      "conditional": true
+    },
+    {
+      "id": "celeiro",
+      "width": 15,
+      "height": 10,
+      "objects": 7,
+      "declared_structure": false,
+      "conditional": true
+    }
+  ],
+  "base_model": "sem obras, irrigacao 0, recursos nao coletados; BFS cardinal, sem atores dinamicos; distancias ideais de acesso geometrico, nao prova de interacao ou caminhada Godot"
+}
