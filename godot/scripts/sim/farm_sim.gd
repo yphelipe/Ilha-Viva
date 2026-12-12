@@ -24,6 +24,7 @@ const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
 const Lar = preload("res://scripts/sim/lar.gd")
+const Circuitos = preload("res://scripts/sim/circuitos.gd")
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
@@ -2839,6 +2840,8 @@ static func validar(d: Variant) -> String:
 		return pg
 	if not ObrasProp.estaca_valida(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "estaca inválida"
+	if not Circuitos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
+		return "circuito inválido"
 	if not Lar.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "convivência doméstica inválida"
 	if not Encontros.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):

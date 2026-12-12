@@ -591,11 +591,17 @@ func _abrir_menu(pagina: String = "") -> void:
 	var m: CanvasLayer = MenuJogo.new()
 	_abrir_tela(m)
 	m.abrir(sim, fonte, cfg)
+	if pagina=="" and sim.guia.caderno!="" and sim.Circuitos.perto(sim,sim.guia.destino):
+		pagina=sim.guia.caderno
+		sim.guia.caderno=""
 	if pagina!="":
 		m._ir(pagina)
 	m.volume_mudou.connect(_ao_mudar_volume)
 	m.salvar_pedido.connect(func() -> void:
-		m.status.text = "Jogo salvo." if _salvar_sessao() else "Falha ao salvar. Tente novamente.")
+		if not _salvar_sessao():
+			m.status.text = "Falha ao salvar. Tente novamente."
+		elif m.aba not in ["vola","tovo"]:
+			m.status.text = "Jogo salvo.")
 	m.titulo_pedido.connect(func() -> void:
 		if _salvar_sessao():
 			get_tree().reload_current_scene()

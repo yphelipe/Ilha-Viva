@@ -93,6 +93,8 @@ func _ir(id: String) -> void:
 		"encontros": _encontros()
 		"lar": _lar()
 		"refugios": _refugios()
+		"vola": _circuito(0)
+		"tovo": _circuito(1)
 		"colecoes": _colecoes()
 		"memorias_lugar": _memorias_lugar()
 		"correio": _correio()
@@ -1205,6 +1207,7 @@ func _pesqueiros() -> void:
 	Estilo.rotulo(corpo,fonte,Vector2(0,182),dica)
 
 func _rotas() -> void:
+	_botao_circuitos(Vector2(288,-4))
 	const Guia = preload("res://scripts/sim/guia_mundo.gd")
 	var aqui: String = sim.lay.regiao(sim.celula()).get("nome","") if sim.loc == "fazenda" else sim.loc.capitalize()
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Você está em " + aqui,Color(1,0.86,0.45))
@@ -1345,6 +1348,7 @@ func _lar() -> void:
 	Estilo.botao(corpo,fonte,Vector2(4,168),Vector2(120,22),"Vila",_ir.bind("encontros"),false)
 
 func _refugios() -> void:
+	_botao_circuitos(Vector2(286,169))
 	var ouro := Color(1,0.86,0.45)
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Ria e Tovo   ·   1 adubo e 2 madeiras por área.",ouro)
 	var y := 29
@@ -1448,3 +1452,81 @@ func _hoje() -> void:
 			else:
 				_ir(destino)
 		,false).name = "hoje_"+destino
+
+const Circuitos = preload("res://scripts/sim/circuitos.gd")
+
+func _botao_circuitos(pos: Vector2) -> void:
+	if not sim.carreira.is_empty():
+		Estilo.botao(corpo,fonte,pos,Vector2(122,19),"Vola e Tovo",_ir.bind("vola"),false).name="circuitos"
+
+func _circuito(r: int) -> void:
+	var cor := Color("#ffcf86") if r==0 else Color("#9be2dc")
+	var titulo := "Vola   ·   Ronda dos cochos" if r==0 else "Tovo   ·   Abrigos da ilha"
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,titulo+"   %d/5" % Circuitos.total(sim,r),cor)
+	Estilo.botao(corpo,fonte,Vector2(294,-3),Vector2(116,20),"Ver Tovo" if r==0 else "Ver Vola",_ir.bind("tovo" if r==0 else "vola"),false).name="trocar_circuito"
+	var dica := "Meça comigo. Vamos alimentar aves e zebus de uma vez na varanda." if r==0 else "Pise leve. Procure as aves sem chuva ou neve. Siga a voz da rã ao cair da tarde."
+	Estilo.rotulo(corpo,fonte,Vector2(0,19),dica)
+	var y := 35
+	for id in Circuitos.ROTAS[r]:
+		var p: Array = Circuitos.POSTOS[id]
+		var acao := Circuitos.motivo(sim,id)
+		var hora := "" if p[2]==26 else "  %02d–%02dh" % [p[1],p[2]]
+		Estilo.rotulo(corpo,fonte,Vector2(0,y+4),GuiaCampo.NOMES[id],cor)
+		Estilo.rotulo(corpo,fonte,Vector2(87,y+4),p[0]+hora)
+		var b := Estilo.botao(corpo,fonte,Vector2(305,y),Vector2(105,20),acao,_posto.bind(id),false)
+		b.name="posto_"+id
+		b.disabled=acao not in ["Guiar","Fazer","Observar","Entregar","Feito"]
+		y += 24
+	Estilo.botao(corpo,fonte,Vector2(0,169),Vector2(87,22),"Rotas",_ir.bind("rotas"),false)
+	var ganho := "Ronda na varanda após a entrega" if r==0 else "Descanso diário nos quatro habitats após a entrega"
+	if Circuitos.total(sim,r)<5:
+		Estilo.rotulo(corpo,fonte,Vector2(98,174),ganho,cor)
+	elif r==0:
+		var custo := Circuitos.racoes(sim)
+		var texto := "Ronda · %d rações" % custo if custo else "Cochos servidos"
+		var alimentar := Estilo.botao(corpo,fonte,Vector2(96,169),Vector2(132,22),texto,_ronda.bind(custo),false)
+		alimentar.name="ronda"
+		alimentar.disabled=custo==0
+		var usada: bool = sim.prog.stats.get(Circuitos.DEBULHA,0)==sim.day
+		var debulha := Estilo.botao(corpo,fonte,Vector2(234,169),Vector2(176,22),"Debulha feita hoje" if usada else "1 milho → 3 sementes",_debulha,false)
+		debulha.disabled=usada
+		debulha.name="debulha"
+	else:
+		var feito: bool = sim.prog.stats.get(Circuitos.PAUSA,0)==sim.day
+		Estilo.botao(corpo,fonte,Vector2(96,169),Vector2(313,22),"Já descansou hoje" if feito else "Descansar no habitat · até +15 energia",_pausa,false).disabled=feito
+
+func _posto(id: String) -> void:
+	var acao := Circuitos.motivo(sim,id)
+	if acao=="Guiar" or (acao=="Feito" and not Circuitos.perto(sim,id)):
+		sim.guia.definir(sim,id)
+		sim.guia.caderno=aba
+		fechar_menu()
+		return
+	if acao=="Feito" or Circuitos.executar(sim,id):
+		if sim.guia.destino==id:
+			sim.guia.definir(sim,"")
+		_ir(aba)
+		status.text=Circuitos.POSTOS[id][4]
+		if acao!="Feito":
+			salvar_pedido.emit()
+
+func _debulha() -> void:
+	var ok := Circuitos.debulhar(sim)
+	_ir("vola")
+	status.text="Vola separou três sementes de milho." if ok else "Traga uma espiga à cozinha da praça entre 8h e 18h."
+	if ok:
+		salvar_pedido.emit()
+
+func _ronda(custo: int) -> void:
+	var ok := Circuitos.ronda(sim,custo)
+	_ir("vola")
+	status.text="Os cochos estão servidos." if ok else "Vá até a varanda com ração suficiente para todos."
+	if ok:
+		salvar_pedido.emit()
+
+func _pausa() -> void:
+	var texto := Circuitos.descansar(sim)
+	_ir("tovo")
+	status.text=texto if texto!="" else "Visite um dos quatro habitats com energia abaixo do máximo."
+	if texto!="":
+		salvar_pedido.emit()

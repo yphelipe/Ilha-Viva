@@ -18,6 +18,12 @@ const TOPICOS := {
 	"primeira_estaca":{
 		"lucia":"Eu guardava até as pontas dos ramos. Soa diz que basta uma estaca bem cuidada por semana.",
 		"teo":"Um galhinho vira outro tomateiro? Vou ter de arrumar mais potes para o molho."},
+	"mistura_vola":{
+		"lucia":"O pilão da Vola tem uma rachadura que parece um rio. Desde criança eu sei a hora do almoço pelo som dele.",
+		"bento":"Baixei a travessa do cocho em dois dedos. Repare como as pequenas alcançam a borda agora."},
+	"abrigos_tovo":{
+		"teo":"Uma flecha azul passou rente ao barco. A dona do poleiro pescou antes de mim.",
+		"lucia":"Tovo veio buscar um banquinho. Diz que dá para ouvir as rãs lá da nascente sem molhar os pés."},
 	"colher": {
 		"lucia": "A primeira colheita tem um gosto diferente, não tem? Guarde algumas sementes e faça planos para o próximo canteiro.",
 		"bento": "A terra já começou a devolver seu trabalho. Quando precisar de uma cerca nova, venha conversar comigo."},
@@ -84,7 +90,7 @@ static func aplicar(stats: Dictionary, morador: String, dia: int, fala: Dictiona
 	if assunto.is_empty():
 		return false
 	fala["texto"] = assunto.texto
-	if assunto.id in ["chegada_mialy","votos_praca","corredor_vivo","primeira_estaca"]:
+	if assunto.id in ["chegada_mialy","votos_praca","corredor_vivo","primeira_estaca","mistura_vola","abrigos_tovo"]:
 		fala["expressao"] = "rindo" if assunto.id=="votos_praca" and morador=="lucia" else "feliz"
 	stats[_chave_lida(String(assunto.id),morador)] = dia
 	return true

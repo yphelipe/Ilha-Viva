@@ -495,6 +495,12 @@ jobs:
             test -s "qa_out/regioes_visuais/${id}_antes.png"
             test -s "qa_out/regioes_visuais/${id}_depois.png"
           done
+          mkdir -p qa_out/mm33
+          export MM33_OUT="$GITHUB_WORKSPACE/qa_out/mm33"
+          timeout 110 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/mm33_tests.gd 2>&1 | tee mm33.log
+          grep -Eq "^MM33 checks=[1-9][0-9]* falhas=0$" mm33.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm33.log; then exit 1; fi
+          for id in fazenda pasto vila nascente mata_baobas riacho acampamento vale_sul rancho costa vola tovo debulha; do test -s "$MM33_OUT/$id.png"; done
           mkdir -p qa_out/mm32
           export MM32_OUT="$GITHUB_WORKSPACE/qa_out/mm32" MM32_RAIZ="$GITHUB_WORKSPACE"
           python tools/check_identidade_elenco.py --prancha "$MM32_OUT/auditoria.png"

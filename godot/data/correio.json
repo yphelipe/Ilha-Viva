@@ -310,7 +310,7 @@
       "id": "vola_moinho",
       "remetente": "Vola",
       "titulo": "O som das duas mós",
-      "texto": "Da minha casa na estrada, ouço se uma mó está rodando em falso. Recolha quatro farinhas ou quatro fubás. Vou ajustar as duas bancadas para que dois lotes desse produto usem cinco raízes ou espigas em vez de seis.",
+      "texto": "Lá da estrada, ouço se uma mó gira em falso. Recolha quatro farinhas ou quatro fubás. Vou ajustar as duas bancadas para que dois lotes desse produto usem cinco raízes ou espigas em vez de seis. Veja minha ronda em Planejar → Rotas → Vola e Tovo.",
       "condicoes": [
         {
           "tipo": "estatistica",
@@ -323,7 +323,7 @@
       "id": "tovo_trilhas",
       "remetente": "Tovo",
       "titulo": "Uma moita de cada vez",
-      "texto": "Minha irmã Vola guarda o grão. Eu cuido das margens do pomar. Em Diário → Hoje → Vila, abra Trilhas de Ria. Leve um adubo e duas madeiras a cada local. Deixe o caminho livre para os bichos.",
+      "texto": "Minha irmã Vola guarda o grão. Eu cuido das margens do pomar. Em Diário → Hoje → Vila, abra Trilhas de Ria. Leve um adubo e duas madeiras a cada local. Deixe o caminho livre para os bichos. Abra Vola e Tovo ali para conhecer os abrigos.",
       "condicoes": [
         {
           "tipo": "estatistica",
@@ -373,6 +373,32 @@
         {
           "tipo": "estatistica",
           "id": "chegada_mialy",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "mistura_vola",
+      "remetente": "Vola",
+      "titulo": "Três grãos no bolso",
+      "texto": "Separei uma peneira só para você na cozinha da praça. Das 8h às 18h, troco uma espiga por três sementes por dia. Para servir as aves e os zebus, abra minha ronda na varanda de casa com a ração na mochila.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "mistura_vola",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "abrigos_tovo",
+      "remetente": "Tovo",
+      "titulo": "Onde o rio canta",
+      "texto": "Deixei quatro lugares para você descansar. No lago, na enseada, na clareira ou na nascente, abra meu caderno. Uma pausa por dia recupera até quinze de energia. Escute antes de dar o próximo passo.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "abrigos_tovo",
           "min": 1
         }
       ]

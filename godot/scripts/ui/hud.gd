@@ -159,6 +159,8 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	var ativas: Array = sim.prog.ativas(sim)
 	lbl_obj.text = ("> %s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)]) if sim.historia_guiada() and not ativas.is_empty() else ""
 	lbl_guia.text = sim.guia.indicar(sim)
+	if sim.guia.caderno!="" and sim.Circuitos.perto(sim,sim.guia.destino):
+		lbl_guia.text="Chegou · Menu para "+sim.guia.caderno.capitalize()
 	lbl_guia.visible = not lbl_guia.text.is_empty()
 	lbl_obj.visible = not lbl_obj.text.is_empty()
 	if String(ctx.get("rotulo", "")) != "":

@@ -8,11 +8,13 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul","cozinha":"Cozinha da praça"}
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}
 var destino := ""
+var caderno := ""
 var distancias := {}
 var dia := 0
 var desvio: Array[Vector2i] = []
 
 func definir(s: Object, id: String) -> void:
+	caderno = ""
 	destino = id
 	dia = s.day
 	distancias.clear()

@@ -31,7 +31,17 @@ var _luzes_locais: Dictionary = {}
 var objetos_nodes: Dictionary = {}
 var _cond_nodes: Array = []          # MM17-H1: [id, no] dos objetos condicionais (obras, recursos); visibilidade = lay.ativo(id)
 var _previa: Node2D = null           # MM17-H1: prévia (fantasma) da obra no lote escolhido
-var _frame_t: float = 0.0
+## Distância de um ciclo em pixels lógicos. Velocidade e colisões continuam na simulação.
+const CICLO := {"teo":22.0,"bento":24.0,"lucia":18.0,"fazendeira_b":36.0,"fazendeiro_b":38.0}
+var _passo := 0.0
+var _ultimo_pe := Vector2.INF
+var _local_pe := ""
+
+static func fase_passo(id: String, anterior: float, distancia: float) -> float:
+	if not is_finite(distancia) or distancia>20.0:
+		return 0.0
+	return fposmod(anterior+distancia/float(CICLO.get(id,36.0)),1.0)
+
 var _andando: bool = false
 var _anim_acao: String = ""
 const Paisagem = preload("res://scripts/world/paisagem.gd")
@@ -267,6 +277,7 @@ func iniciar(s: Object) -> void:
 		if String(o.tipo) in ["flor", "flor2", "girassol"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
+	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
 	jogador.y_sort_enabled = false
@@ -376,7 +387,7 @@ var _grama_chave: int = 0
 var _agua_img: Dictionary = {}   # chave de tile -> Image da lagoa ja tingida com COR_AGUA
 const COR_AGUA := Color(0.56, 0.74, 0.88)   # esfria o azul do tileset para a paleta quente da fazenda
 
-## 3 variantes da MESMA familia (referencia de grama) em manchas de ~3 celulas + espelhamento por celula (quebra a repeticao de tufos).
+## 3 variantes de grama em manchas contínuas + espelhamento por celula (quebra a repeticao de tufos).
 func _compoe_grama(L: Object) -> ImageTexture:
 	# O layout muda quando a roca cresce. Nunca reutilizar mascara antiga.
 	_mato_cache.clear()
@@ -392,8 +403,8 @@ func _compoe_grama(L: Object) -> ImageTexture:
 	var base: Image = Image.create(L.w * T, L.h * T, false, Image.FORMAT_RGBA8)
 	for y in range(L.h):
 		for x in range(L.w):
-			var mancha: int = ((x / 3) * 73856093 ^ (y / 3) * 19349663) & 0xffff
-			var pick: int = 0 if mancha % 7 < 4 else (1 + mancha % 2)
+			var mancha := _ruido_mato(x*0.68+14.0,y*0.68+7.0)+0.19*(_hash01(x,y,165)-0.5)
+			var pick := 0 if mancha<0.51 else (1 if mancha<0.63 else 2)
 			var hsh: int = ((x * 83492791) ^ (y * 2654435761)) & 0xffff
 			var im: Image = imgs[mini(pick, imgs.size() - 1)]
 			if (hsh & 1) == 1 or (hsh & 2) == 2:
@@ -427,7 +438,7 @@ func _assa_materiais(L: Object, base: Image) -> void:
 func _assa_terra_agua(L: Object, base: Image) -> void:
 	var dirt: Callable = func(c: Vector2i) -> bool:
 		var t: String = L.terreno(c)
-		return t == "p" or t == "f"      # canteiro = terra nua (le como lavoura antes de lavrar)
+		return t == "p" or t == "f" or (t=="g" and _acostamento(L,c))      # canteiro = terra nua (le como lavoura antes de lavrar)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
@@ -520,6 +531,7 @@ func _mato_celulas(L: Object) -> Dictionary:
 				for dx in range(-3, 4):
 					if L.terreno(c + Vector2i(dx, dy)) == "w":
 						limiar = MATO_LIMIAR_MARGEM      # margem de lagoa: vegetacao mais densa junto da agua (ecotono), nunca encostando nela
+			limiar += float(BORDAS[L.regiao(c).id][1])
 			if _ruido_mato(float(x), float(y)) < limiar:
 				continue
 			var livre: bool = true
@@ -874,7 +886,9 @@ func acao_ativa() -> bool:
 func atualizar(dt: float) -> void:
 	if sim == null:
 		return
-	_frame_t += dt
+	_passo = fase_passo(_rig_jogador(),_passo,_ultimo_pe.distance_to(sim.pos)) if _andando and sim.loc==_local_pe else 0.0
+	_ultimo_pe = sim.pos
+	_local_pe = sim.loc
 	if _anim_acao != "":
 		_anim_t += dt
 		if _contato_em >= 0.0 and _anim_t >= _contato_em:
@@ -883,7 +897,7 @@ func atualizar(dt: float) -> void:
 		if _anim_t >= _anim_duracao:
 			_anim_acao = ""
 	var estado: String = _anim_acao if _anim_acao != "" else ("walk" if _andando else "")
-	var tx: Texture2D = _tex_jogador(estado, sim.facing, _anim_t if _anim_acao != "" else _frame_t)
+	var tx: Texture2D = _tex_jogador(estado, sim.facing, _anim_t if _anim_acao != "" else _passo*Animacoes.duracao(_rig_jogador(),estado,sim.facing))
 	jogador.texture = tx
 	if tx != null:
 		jogador.offset = Apoio.deslocamento_acao(tx, _rig_jogador(), String(sim.facing)) if _anim_acao != "" else Apoio.deslocamento(tx)
@@ -1136,6 +1150,8 @@ func mostrar_local(loc: String) -> void:
 	var exterior: bool = not sala or continuo
 	terreno.visible = exterior
 	mundo.visible = true
+	for c in bordas:
+		bordas[c].visible = exterior and sim.lay.terreno(c)=="g" and not sim.lay.bloqueada(c)
 	for k in objetos_nodes.keys():
 		objetos_nodes[k].visible = exterior and (not continuo or k != portal.obj)
 	for c in cultivos_nodes.keys():
@@ -1257,7 +1273,7 @@ func _atualiza_rebanho() -> void:
 		z.no.position = Vector2(a.pos).round()
 
 ## Moradores: caminham a pe pelo caminho da rotina (a FarmSim e dona da posicao); aqui so ha apresentacao.
-func _atualiza_moradores(dt: float) -> void:
+func _atualiza_moradores(_dt: float) -> void:
 	_atualiza_atendente()
 	var residente: Dictionary = sim.vizinhos.residente(sim.loc)
 	for id in _moradores.keys():
@@ -1273,9 +1289,11 @@ func _atualiza_moradores(dt: float) -> void:
 		var local_ator: String = sim.loc if interno else "fazenda"
 		var caminho_ativo: bool = bool(st.andando) if interno else sim.vizinhos.andando(id)
 		var anda: bool = caminho_ativo and String(m.get("ultimo_local", "")) == local_ator and posicao.distance_to(Vector2(m.get("ultima_pos", posicao))) > 0.001
+		var deslocamento := posicao.distance_to(Vector2(m.get("ultima_pos",posicao)))
 		m.ultima_pos = posicao
 		m.ultimo_local = local_ator
-		m.t = (float(m.t) + dt) if anda else 0.0
+		m.fase = fase_passo(id,m.get("fase",0.0),deslocamento) if anda else 0.0
+		m.t = m.fase*Animacoes.duracao(id,"walk",st.facing) if anda else 0.0
 		var proprio: bool = String(id) in ARTE_PROPRIA
 		var tx: Texture2D = _tex_morador(String(id), "walk" if anda else "", String(st.facing), float(m.t)) if proprio \
 			else Animacoes.por_tempo(Avatares.rig(Avatares.PADRAO), "walk" if anda else "", String(st.facing), float(m.t))
@@ -1317,7 +1335,7 @@ func _atualiza_atendente() -> void:
 
 func marcar_andando(a: bool) -> void:
 	if a and not _andando:
-		_frame_t = 0.0
+		_passo = 0.0
 	_andando = a
 
 ## Controle de comparação para QA. Não grava no save nem modifica os sprites.
@@ -1330,3 +1348,74 @@ func redesenhar() -> void:
 	if sim != null and jogador != null:
 		aplicar_aparencia(sim.roupa)
 	terreno.queue_redraw()
+
+## Paleta vegetal já ativa, agrupada por solo. Não oferecer como coleta.
+# densidade de sub-bosque, variação do limiar de mato, vegetação baixa
+const BORDAS := {
+	"fazenda":[0.26,0.06,"pervinca","samambaia"],
+	"pasto":[0.44,-0.10,"samambaia","pervinca"],
+	"vila":[0.52,0.11,"hibisco","pervinca"],
+	"nascente":[0.65,-0.08,"samambaia","junco"],
+	"riacho":[0.72,-0.14,"junco","samambaia"],
+	"mata_baobas":[0.67,-0.13,"samambaia","hibisco"],
+	"costa":[0.42,0.12,"pervinca","hibisco"],
+	"acampamento":[0.27,0.07,"samambaia","pervinca"],
+	"vale_sul":[0.56,-0.05,"pervinca","hibisco"],
+	"rancho":[0.44,0.04,"junco","pervinca"]
+}
+var bordas := {}
+
+func _sub_bosque(l: Object) -> void:
+	var ocupado := {}
+	for o in l.objects:
+		ocupado[Vector2i(o.x,o.y)] = true
+	for lista in sim.Campo.REFUGIOS.values():
+		for c in lista:
+			ocupado[c] = true
+	for o in l.objects:
+		if o.has("cond") or o.tipo not in Paisagem.COPAS:
+			continue
+		var a := Vector2i(o.x,o.y)
+		var reg: String = l.regiao(a).id
+		var p: Array = BORDAS[reg]
+		if _hash01(a.x,a.y,261)>p[0]:
+			continue
+		var lado := 1 if _hash01(a.x,a.y,264)>0.5 else -1
+		for d in [Vector2i(lado,0),Vector2i(-lado,1),Vector2i(lado,1)]:
+			var c: Vector2i = a+d
+			if l.terreno(c)!="g" or l.bloqueada(c) or ocupado.has(c) or not l.gatilho(c).is_empty() or l.material_terreno(c) in ["praca","servico"]:
+				continue
+			var tipo: String = p[2 if _hash01(a.x,a.y,266)<0.72 else 3]
+			if tipo=="junco" and not _junto_agua(l,c):
+				tipo="samambaia"
+			var sp := Sprite2D.new()
+			sp.texture=Art.tex(SPRITES[tipo].arte)
+			sp.centered=false
+			sp.offset=Vector2(-floori(sp.texture.get_width()*0.5),-sp.texture.get_height())
+			sp.position=sim._centro(c)+Vector2(-d.x*3,3)
+			sp.material=materiais_regionais[1 if tipo in ["junco","samambaia"] else 2]
+			mundo.add_child(sp)
+			bordas[c]=sp
+			ocupado[c]=true
+			break
+
+func _junto_agua(l: Object,c: Vector2i) -> bool:
+	for d in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+		if l.terreno(c+d)=="w" or l.terreno(c+d*2)=="w":
+			return true
+	return false
+
+## Alargar trechos curtos na borda do caminho sem apagar a via, mudar
+## a malha navegável ou invadir soleiras, canteiros e pisos de serviço.
+func _acostamento(l: Object,c: Vector2i) -> bool:
+	if not l.dentro(c) or l.bloqueada(c) or not l.gatilho(c).is_empty() or l.material_terreno(c) in ["praca","servico"]:
+		return false
+	var n := 0
+	for d in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+		var viz: String = l.terreno(c+d)
+		if viz=="w" or viz=="f":
+			return false
+		n += int(viz=="p")
+	if n==0 or l.regiao(c).id in ["vila","fazenda"]:
+		return false
+	return _ruido_mato(c.x+33,c.y-52) > (0.48 if n>1 else 0.70)
