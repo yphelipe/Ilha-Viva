@@ -775,8 +775,12 @@ func _amigos() -> void:
 		var presente := "Presente entregue" if laco.presenteou_hoje else ("Limite semanal" if laco.presentes_semana >= 2 else "Pode presentear")
 		var conversa := "Conversaram" if laco.falou_hoje else "Por conversar"
 		Estilo.rotulo(corpo,fonte,Vector2(180,y),conversa+" · "+presente,Color(0.73,0.94,0.84))
-		_dica(Vector2(0, y + 11), String(d.descricao))
-		_dica(Vector2(0, y + 24), "Aniversário: %s %d · Gostos: %d" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), MemoriaPresentes.conhecidos(sim.prog.stats,id)])
+		var descricao: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+11),String(d.descricao),Color(0.8,0.74,0.6))
+		descricao.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		descricao.size.x = 312
+		var gostos: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+24),"Aniversário: %s %d · Gostos: %d" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), MemoriaPresentes.conhecidos(sim.prog.stats,id)],Color(0.8,0.74,0.6))
+		gostos.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		gostos.size.x = 312
 		Estilo.botao(corpo,fonte,Vector2(322,y+20),Vector2(90,19),"Presentes",_abrir_presentes.bind(String(id)),false).name = "presentes_"+String(id)
 		if Mesa.MENU.has(id):
 			var servido := int(sim.prog.stats.get(Mesa.SERVIDO+id,0))
