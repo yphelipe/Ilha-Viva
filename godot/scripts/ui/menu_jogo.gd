@@ -85,6 +85,7 @@ func _ir(id: String) -> void:
 		"correio": _correio()
 		"planejar": _planejar()
 		"pesqueiros": _pesqueiros()
+		"rotas": _rotas()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
 		"pericias": _pericias()
@@ -380,6 +381,7 @@ func _pagina_colecao(delta: int) -> void:
 const Manejo = preload("res://scripts/sim/manejo_solo.gd")
 
 func _planejar() -> void:
+	Estilo.botao(corpo,fonte,Vector2(230,-4),Vector2(86,16),"Rotas",func() -> void: _ir("rotas"),false).name = "abrir_rotas"
 	Estilo.botao(corpo,fonte,Vector2(324,-4),Vector2(84,16),"Pesca",func() -> void: _ir("pesqueiros"),false).name = "abrir_pesca"
 	var destaque := Color(1, 0.86, 0.45)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 0), "Previsão: próximos 7 dias", destaque)
@@ -740,3 +742,22 @@ func _pesqueiros() -> void:
 		Estilo.rotulo(corpo,fonte,Vector2(0,y+26),"População hoje: %d | Amanhã sem pescar: %d" % [p.hoje,p.amanha])
 		y += 47
 	Estilo.rotulo(corpo,fonte,Vector2(0,182),"Estimativa de venda de uma unidade hoje. Cada margem se recupera à noite.")
+
+func _rotas() -> void:
+	const Guia = preload("res://scripts/sim/guia_mundo.gd")
+	var aqui: String = sim.lay.regiao(sim.celula()).get("nome","") if sim.loc == "fazenda" else sim.loc.capitalize()
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Você está em " + aqui,Color(1,0.86,0.45))
+	Estilo.rotulo(corpo,fonte,Vector2(0,14),"Escolha um destino. Siga a direção e a distância em casas abaixo do relógio.")
+	var i := 0
+	for id in Guia.NOMES:
+		var pos := Vector2((i%3)*139,33+(i/3)*27)
+		var b := Estilo.botao(corpo,fonte,pos,Vector2(132,22),Guia.NOMES[id],func() -> void: _guiar(id),false)
+		b.name = "rota_" + id
+		b.disabled = not sim.lay.mundo.get("destinos",{}).has(id)
+		i += 1
+	Estilo.botao(corpo,fonte,Vector2(0,176),Vector2(132,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
+	Estilo.botao(corpo,fonte,Vector2(278,176),Vector2(132,20),"Voltar",func() -> void: _ir("planejar"),false).name = "voltar_rotas"
+
+func _guiar(id: String) -> void:
+	sim.guia.definir(sim,id)
+	fechar_menu()

@@ -11,6 +11,7 @@ var lbl_dia: Label
 var lbl_hora: Label
 var lbl_ouro: Label
 var lbl_obj: Label
+var lbl_guia: Label
 var barra: Control
 var avisos: Array = []
 var fonte: Font
@@ -33,6 +34,7 @@ func iniciar(s: Object, f: Font) -> void:
 	lbl_hora = _label(painel_relogio, Vector2(6, 14), "")
 	lbl_ouro = _label(painel_relogio, Vector2(6, 25), "")
 	lbl_obj = _label(raiz, Vector2(0, 0), "")
+	lbl_guia = _label(raiz,Vector2.ZERO,"")
 	lbl_obj.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
 	rotulo_ctx = _label(raiz, Vector2(0, 0), "")
 	rotulo_ctx.visible = false
@@ -47,6 +49,7 @@ func iniciar(s: Object, f: Font) -> void:
 func _posiciona_relogio() -> void:
 	painel_relogio.position = Vector2(maxf(4.0, raiz.size.x - painel_relogio.size.x - 34.0), 4.0)
 	lbl_obj.position = painel_relogio.position + Vector2(2, painel_relogio.size.y + 2)
+	lbl_guia.position = lbl_obj.position + Vector2(0,13)
 
 func _label(pai: Control, p: Vector2, t: String) -> Label:
 	var l: Label = Label.new()
@@ -148,6 +151,7 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	lbl_ouro.text = "%d moedas" % sim.gold
 	var ativas: Array = sim.prog.ativas(sim)
 	lbl_obj.text = ("> %s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)]) if sim.historia_guiada() and not ativas.is_empty() else ""
+	lbl_guia.text = sim.guia.indicar(sim)
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.rotulo) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")

@@ -60,6 +60,7 @@ func rodar() -> void:
 	root.content_scale_size = Vector2i(480,270)
 	root.size = Vector2i(960,540)
 	await process_frame
+	rotas()
 	frente("mercearia",1,8)
 	check(s.contexto().rotulo == "Acesso de serviço","informa acesso restrito")
 	s.mover(Vector2.UP,0.25)
@@ -129,3 +130,30 @@ func rodar() -> void:
 	if not falhas:
 		print("MUTIRAO_OK")
 	quit(int(falhas > 0))
+
+func rotas() -> void:
+	const Guia = preload("res://scripts/sim/guia_mundo.gd")
+	var origem: Vector2 = s.pos
+	var d: Dictionary = s.para_dict()
+	for id in Guia.NOMES:
+		s.pos = origem
+		s.guia.definir(s,id)
+		var c: Vector2i = s.celula()
+		var n: int = s.guia.distancias.get(c,-1)
+		check(n > 0,"rota disponível "+id)
+		while n > 0:
+			var rumo: String = s.guia.indicar(s).get_slice(" · ",1)
+			var passo = Guia.RUMOS.find_key(rumo)
+			if passo == null:
+				check(false,"sem passo "+id)
+				break
+			c += passo
+			n -= 1
+			var g: String = s.lay.gatilho(c).get("tipo","")
+			if s.lay.bloqueada(c) or g == "entrar_casa" or g.begins_with("sala:") or s.guia.distancias.get(c,-1) != n:
+				check(false,"passo inválido "+id)
+				break
+			s.pos = F._centro(c)
+		check(s.guia.indicar(s).begins_with("Chegou"),"chegada "+id)
+	s.pos = origem
+	check(s.para_dict() == d and s.de_dict(d) == "" and s.guia.destino == "","orientação é temporária")

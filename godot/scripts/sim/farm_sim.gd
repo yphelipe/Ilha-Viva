@@ -28,6 +28,7 @@ const ObrasProp = preload("res://scripts/sim/obras_prop.gd")
 const LagoaPeixes = preload("res://scripts/sim/lagoa_peixes.gd")
 
 var lay: Object
+var guia = preload("res://scripts/sim/guia_mundo.gd").new()
 var day: int = 1
 var minute: float = float(Defs.DAY_START_MIN)
 var gold: int = 100
@@ -2807,6 +2808,7 @@ func de_dict(d: Variant) -> String:
 	var ajuste: Dictionary = SalaSave.preparar(lay, d)
 	if String(ajuste.erro) != "":
 		return String(ajuste.erro)
+	guia.definir(self,"")
 	inicio = String(d.get("inicio", "classico"))
 	carreira = d.get("carreira", {}).duplicate(true)
 	profissoes = d.get("profissoes", {}).duplicate()
