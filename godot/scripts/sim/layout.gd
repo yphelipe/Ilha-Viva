@@ -13,6 +13,12 @@ var interior: Dictionary = {}    # sala "casa": {w,h,rows,objetos,cama:[x,y],por
 var salas: Dictionary = {}       # MM12-1: salas extras (id -> {nome,w,h,rows,arte,objetos,saida,spawn,fora,balcao,abre,fecha}); "casa" continua em `interior`
 var _gatilhos: Dictionary = {}  # célula -> ações em ordem de layout, com condições avaliadas na consulta
 var _block: Dictionary = {}
+## O jardim ocupa o solo para plantio e construção, mas não é uma parede.
+## Nas árvores estreitas só as bordas laterais ficam livres para a sola.
+const FOLHAGEM_BAIXA := ["arbusto", "pervinca", "samambaia"]
+const TRONCO_ESTREITO := ["tamarindo", "bananeira", "ravenala", "coqueiro", "palmeira_rafia", "acacia", "mangueira"]
+var _folhagem_baixa: Dictionary = {}
+var _troncos: Dictionary = {}
 var _block_alt: Dictionary = {}   # MM17-H1: celula -> ids adicionais (objetos condicionais que trocam de lugar: ruina/cabana, canteiro/celeiro compartilham pegada)
 var lotes: Dictionary = {}        # MM17-H1: lotes de obra reservados {id: {nome, rect:[x0,y0,x1,y1]}} (rect inclui pegada + 2 linhas de calcada)
 var _cond_de: Dictionary = {}     # id de objeto -> condicao (MM11: reservatorio so existe com a rede de gotejo; decidido em tempo de execucao, nada vai ao save)
@@ -68,6 +74,8 @@ func habitat(c: Vector2i) -> String:
 
 func _indexar() -> void:
 	_block.clear()
+	_folhagem_baixa.clear()
+	_troncos.clear()
 	_gatilhos.clear()
 	_block_alt.clear()
 	_cond_de.clear()
@@ -85,6 +93,13 @@ func _indexar() -> void:
 			_gatilhos[pos].append(acao)
 		for c in o.get("bloqueia", []):
 			var cel: Vector2i = Vector2i(int(o.x) + int(c[0]), int(o.y) + int(c[1]))
+			if o.bloqueia.size() == 1 and c[0] == 0 and c[1] == 0 and not o.has("cond") and not o.has("recurso") and o.get("gatilhos", []).is_empty():
+				var tipo := String(o.get("tipo", ""))
+				if tipo in FOLHAGEM_BAIXA:
+					_folhagem_baixa[cel] = true
+				elif tipo in TRONCO_ESTREITO:
+					# 12 px centrais de madeira. Preserva o eixo vertical e o contato frontal.
+					_troncos[cel] = Rect2(Vector2(cel * Defs.TILE) + Vector2(2, 0), Vector2(Defs.TILE - 4, Defs.TILE))
 			if _block.has(cel) and String(_block[cel]) != String(o.id):
 				if not _block_alt.has(cel):
 					_block_alt[cel] = []
@@ -130,13 +145,22 @@ func material_terreno(c: Vector2i) -> String:
 func dentro(c: Vector2i) -> bool:
 	return c.x >= 0 and c.y >= 0 and c.x < w and c.y < h
 
-## Bloqueio da célula na fazenda: água, objeto ou fora do mapa. (Não considera cultivos: plantas não bloqueiam.)
-func bloqueada(c: Vector2i) -> bool:
+## Sem pegada, a busca de rotas trata a célula inteira do tronco como sólida.
+## Com pegada, conferir o contato de fato. Portas e sólidos alternativos são integrais.
+func bloqueada(c: Vector2i, pe: Rect2 = Rect2()) -> bool:
 	if not dentro(c):
 		return true
 	if terreno(c) == "w":
 		return true
-	return objeto_em(c) != ""
+	if objeto_em(c) == "":
+		return false
+	if _block_alt.has(c) or _gatilhos.has(c):
+		return true
+	if _folhagem_baixa.has(c):
+		return false
+	if pe.has_area() and _troncos.has(c):
+		return pe.intersects(_troncos[c])
+	return true
 
 ## Objeto condicional (ex.: reservatorio) so conta quando a condicao vale; sem cond_fn ele esta ausente.
 func ativo(id: String) -> bool:

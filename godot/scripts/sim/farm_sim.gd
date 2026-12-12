@@ -234,9 +234,9 @@ func next_tool() -> void:
 	tool_idx = (tool_idx + 1) % Defs.TOOLS.size()
 
 # ---------------------------------------------------------------- movimento
-func _bloqueada_fixa(c: Vector2i) -> bool:
+func _bloqueada_fixa(c: Vector2i, pe: Rect2 = Rect2()) -> bool:
 	if loc == "fazenda":
-		return lay.bloqueada(c)
+		return lay.bloqueada(c, pe)
 	if not lay.sala_bloqueada(c, loc):
 		return false
 	var fora: Vector2i = lay.exterior_da_soleira(loc, c)
@@ -304,7 +304,7 @@ func _ocupadas_zebus() -> Array:
 				out.append_array(Pegada.celulas(Pegada.zebu(Vector2(a.pos))))
 	return out
 
-## caixa do pé: 10 px de largura x 6 px de altura (centrada em pos); bloqueia se algum canto cair numa célula bloqueada.
+## A sola ocupa 10×5 px acima de pos. O contorno físico do tronco pode ser mais estreito que a célula.
 ## H1: uma obra que termina cria solidos novos; se o jogador estiver dentro da nova pegada (ex.: desmaiou ao ar livre ao lado do canteiro),
 ## ele vai para a celula livre mais proxima (busca em aneis crescentes). Nunca teletransporta quem ja esta em pe livre.
 func _garantir_pe_livre() -> void:
@@ -327,7 +327,7 @@ func _pe_livre(p: Vector2) -> bool:
 		return false
 	var corpo: Rect2 = Pegada.humano(p)
 	for c in Pegada.celulas(corpo):
-		if _bloqueada_fixa(c):
+		if _bloqueada_fixa(c, corpo):
 			return false
 	for r in _corpos_locais():
 		if corpo.intersects(r):

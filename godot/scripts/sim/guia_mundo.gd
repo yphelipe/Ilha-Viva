@@ -7,23 +7,33 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 	"pedral":"Pedral","barril":"Barril","banco":"Banco da mata",
 	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul","cozinha":"Cozinha da praça"}
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}
+const MARCA := "@marcacao"
+var marca := Vector2i(-1,-1)
 var destino := ""
 var caderno := ""
 var distancias := {}
 var dia := 0
 var desvio: Array[Vector2i] = []
 
+func marcar(s: Object, c: Vector2i) -> void:
+	marca = c
+	definir(s, MARCA)
+
 func definir(s: Object, id: String, horta: bool = false) -> void:
+	if id != MARCA:
+		marca = Vector2i(-1,-1)
 	caderno = "horta" if horta and s.Hortas.LOCAIS.has(id) else ""
 	destino = id
 	dia = s.day
 	distancias.clear()
 	desvio.clear()
-	if id == "" or not (PARADAS.has(id) or s.lay.mundo.destinos.has(id)):
+	if id == "" or not (PARADAS.has(id) or s.lay.mundo.destinos.has(id) or (id == MARCA and s.lay.dentro(marca))):
 		destino = ""
 		return
-	var xy: Array = PARADAS[id] if PARADAS.has(id) else s.lay.mundo.destinos[id]
-	var fim := Vector2i(xy[0],xy[1])
+	var fim := marca
+	if id != MARCA:
+		var xy: Array = PARADAS[id] if PARADAS.has(id) else s.lay.mundo.destinos[id]
+		fim = Vector2i(xy[0],xy[1])
 	if caderno=="horta":
 		fim=s.Hortas.LOCAIS[id][0]
 	if s.lay.bloqueada(fim):
@@ -62,7 +72,7 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 			var ferramenta := "regador" if f.etapa=="Regar" else "mão"
 			return "Horta · "+RUMOS[f.c-c]+" · "+ferramenta
 	if passos == 0:
-		return "Chegou · Mão para cima" if PARADAS.has(destino) else "Chegou · " + NOMES[destino]
+		return "Chegou · Mão para cima" if PARADAS.has(destino) else "Chegou · " + String(NOMES.get(destino,"Marcação"))
 	if passos<0:
 		return "Volte à trilha"
 	var corpos: Array = s._corpos_exteriores() if considerar_atores else []
@@ -72,12 +82,12 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 		desvio.clear()
 		for d in RUMOS:
 			if distancias.get(c+d,-1)==passos-1 and _livre(s,c,c+d,corpos):
-				return "%s · %s · %d" % [NOMES[destino],RUMOS[d],passos]
+				return "%s · %s · %d" % [String(NOMES.get(destino,"Marcação")),RUMOS[d],passos]
 		_contornar(s,c,passos,corpos)
 	if desvio.size()<2:
 		return "Espere a passagem liberar"
 	var falta := desvio.size()-1+int(distancias[desvio.back()])
-	return "%s · %s · %d" % [NOMES[destino],RUMOS[desvio[1]-c],falta]
+	return "%s · %s · %d" % [String(NOMES.get(destino,"Marcação")),RUMOS[desvio[1]-c],falta]
 
 const Pegada = preload("res://scripts/sim/pegada.gd")
 

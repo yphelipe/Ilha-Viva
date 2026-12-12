@@ -402,6 +402,72 @@
           "min": 1
         }
       ]
+    },
+    {
+      "id": "origem_lua_pista",
+      "origem": "feminino",
+      "remetente": "Teo",
+      "titulo": "O outro lado do casco",
+      "texto": "Meu pai chamava aquela curva de Volta da Lua. Vê se reconhece a margem na próxima pescaria. Se tirar um peixe da água, me dê notícia. Vou comparar o desenho com o caderno dele.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_vbarco",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "origem_lua_fim",
+      "origem": "feminino",
+      "remetente": "Teo",
+      "titulo": "Uma curva de lápis azul",
+      "texto": "Encontrei o registro da cheia no caderno de bordo. Seu desenho tinha a curva certa. Fiz duas cópias. Uma vai para a escola, com o seu nome. A outra fica no bolso do velho casaco de pesca do meu pai.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_vbarco",
+          "min": 1
+        },
+        {
+          "tipo": "estatistica",
+          "id": "pescou",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "origem_banca_pista",
+      "origem": "masculino",
+      "remetente": "Lúcia",
+      "titulo": "Uma encomenda em aberto",
+      "texto": "Achei a lata de tinta da sua banca. O fundo ainda está vermelho. Mande um produto com bônus pela caixa de remessa em dia de feira. Vou pedir a cada freguês que deixe a marca do dedo na placa.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_vcaixote1",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "origem_banca_fim",
+      "origem": "masculino",
+      "remetente": "Lúcia",
+      "titulo": "Uma placa cheia de dedos",
+      "texto": "A placa voltou da feira com a marca do Teo, do Bento e de uma porção de crianças. No rodapé, apareceu uma digital sua de quando tinha nove anos. Ficou bem do lado da de Almir.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_vcaixote1",
+          "min": 1
+        },
+        {
+          "tipo": "estatistica",
+          "id": "feira_venda",
+          "min": 1
+        }
+      ]
     }
   ]
 }

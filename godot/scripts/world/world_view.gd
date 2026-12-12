@@ -22,6 +22,9 @@ const InteriorContinuo = preload("res://scripts/world/interior_continuo.gd")
 const T: int = 16
 var sim: Object
 var terreno: Node2D
+const SoloCanteiro = preload("res://scripts/world/solo_canteiro.gd")
+var solo_canteiro: SoloCanteiro
+var mira_solo: Node2D
 var mundo: Node2D                 # filhos ordenados por Y (objetos, jogador, animais)
 var jogador: Sprite2D
 var camera: Camera2D
@@ -220,6 +223,12 @@ func iniciar(s: Object) -> void:
 	terreno.material.set_shader_parameter("dimensoes",Vector2(sim.lay.w*T,sim.lay.h*T))
 	terreno.draw.connect(_desenha_terreno)
 	add_child(terreno)
+	solo_canteiro = SoloCanteiro.new()
+	mira_solo = Node2D.new()
+	terreno.add_child(solo_canteiro)
+	mira_solo.z_index = 1
+	mira_solo.draw.connect(_desenha_mira_solo)
+	add_child(mira_solo)
 	mundo = Node2D.new()
 	# Somente o plano mundo ordena por Y. Grupos de corpo+sombra ficam atomicos:
 	# se habilitar Y-sort nos grupos, o Godot ordena o topo dos sprites deslocados
@@ -577,22 +586,6 @@ func _desenha_terreno() -> void:
 	_desenha_ninfeias(L)
 	if sim.estacao() == 2:
 		_desenha_folhas(L)
-	# solo lavrado / molhado (dual-grid, tilesets PixelLab solo_seco / solo_molhado) e cultivos
-	var lav: Callable = func(c: Vector2i) -> bool:
-		return sim.soil.has(c) and bool(sim.soil[c].lavrado)
-	var mol: Callable = func(c: Vector2i) -> bool:
-		return sim.soil.has(c) and bool(sim.soil[c].lavrado) and bool(sim.soil[c].molhado)
-	for j in range(L.h + 1):
-		for i in range(L.w + 1):
-			var ks: String = _chave_tile({}, i, j, lav)
-			if ks != "llll":
-				var ts: Texture2D = Art.tex("terrain/solo_seco/" + ks)
-				if ts != null:
-					terreno.draw_texture(ts, Vector2(i * T - T / 2, j * T - T / 2))
-	var tmo: Texture2D = Art.tex("terrain/solo_molhado/uuuu")
-	for c in sim.soil.keys():
-		if mol.call(c) and tmo != null:
-			terreno.draw_texture(tmo, Vector2(c.x * T, c.y * T))
 	_canteiros()
 	_sincroniza_cultivos()
 
@@ -654,6 +647,10 @@ const Hortas = preload("res://scripts/sim/hortas_vila.gd")
 var hortas_nodes := {}
 
 func _canteiros() -> void:
+	var solo := {}
+	for c in sim.soil:
+		if sim.soil[c].lavrado:
+			solo[c] = sim.soil[c].molhado
 	for id in Hortas.LOCAIS:
 		var f:=Hortas.ficha(sim,id)
 		var sp: Sprite2D=hortas_nodes.get(id)
@@ -662,16 +659,11 @@ func _canteiros() -> void:
 				sp.visible=false
 			continue
 		var p:=Vector2(f.c)*T
-		var molhado: bool=f.inicio>0 and f.agua
-		var solo: String="terrain/solo_molhado/" if molhado else "terrain/solo_seco/"
-		# Quatro cantos da grade dupla, como na roça. Evita recorte quadrado.
-		for i in 4:
-			var tex: Texture2D=Art.tex(solo+["lllu","llul","lull","ulll"][i])
-			terreno.draw_texture(tex,p+Vector2(i%2,i/2)*T-Vector2(8,8))
+		solo[f.c] = f.inicio > 0 and f.agua
 		if sp==null:
 			sp=Sprite2D.new()
 			sp.centered=false
-			sp.position=p+Vector2(8,16)
+			sp.position=p+Vector2(8,12)
 			mundo.add_child(sp)
 			hortas_nodes[id]=sp
 		sp.visible=f.inicio>0 and _exterior_visivel()
@@ -679,6 +671,7 @@ func _canteiros() -> void:
 			var tx: Texture2D=Art.tex(Defs.arte_estagio(f.cu,Defs.estagio_visual(f.idade,f.dias)))
 			sp.texture=tx
 			sp.offset=Apoio.deslocamento(tx)
+	solo_canteiro.sincronizar(solo)
 
 var cultivos_nodes: Dictionary = {}
 ## Culturas viram nos ordenados por Y (a copa da planta cobre os pes de quem esta atras e fica sob quem esta na frente).
@@ -705,8 +698,8 @@ func _sincroniza_cultivos() -> void:
 			cultivos_nodes[c] = no
 		var spr: Sprite2D = no.get_child(0)
 		spr.texture = tx
-		no.position = Vector2(c.x * T, (c.y + 1) * T)
-		spr.position = Vector2(T * 0.5 - tx.get_width() * 0.5, 2 - tx.get_height()).round()
+		no.position = Vector2(c * T) + Vector2(8, 12)
+		spr.position = Apoio.deslocamento(tx)
 	for c in cultivos_nodes.keys():
 		if not vivos.has(c):
 			cultivos_nodes[c].queue_free()
@@ -931,6 +924,28 @@ func interromper_acao() -> void:
 func acao_ativa() -> bool:
 	return _anim_acao != ""
 
+## Quinas do painel PixelLab em tamanho nativo. O centro da célula
+## permanece livre para o golpe, os brotos e a leitura da umidade.
+func _desenha_mira_solo() -> void:
+	var tx := Art.tex("ui/painel")
+	if tx == null:
+		return
+	var canto := Vector2(5, 5)
+	for d in [Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN, Vector2.ONE]:
+		var origem := Rect2(d * (tx.get_size() - canto), canto)
+		var destino := Rect2(d * (Vector2.ONE * T - canto), canto)
+		mira_solo.draw_texture_rect_region(tx, destino, origem)
+
+func _atualizar_mira_solo() -> void:
+	var c: Vector2i = sim.alvo()
+	mira_solo.visible = sim.loc == "fazenda" and foco_camera == null and sim.tool_name() in ["enxada", "regador", "sementes"] and sim.lay.terreno(c) == "f"
+	if not mira_solo.visible:
+		return
+	mira_solo.position = Vector2(c * T)
+	var ctx: Dictionary = sim.contexto()
+	var disponivel: bool = ctx.tipo in ["lavrar", "plantar", "regar"] and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo)
+	mira_solo.modulate = Color(1.35, 1.4, 1.45, 0.95) if disponivel else Color(1, 1, 1, 0.42)
+
 func atualizar(dt: float) -> void:
 	if sim == null:
 		return
@@ -944,6 +959,8 @@ func atualizar(dt: float) -> void:
 			contato.emit(_anim_acao)
 		if _anim_t >= _anim_duracao:
 			_anim_acao = ""
+	solo_canteiro.atualizar(dt)
+	_atualizar_mira_solo()
 	var estado: String = _anim_acao if _anim_acao != "" else ("walk" if _andando else "")
 	var tx: Texture2D = _tex_jogador(estado, sim.facing, _anim_t if _anim_acao != "" else _passo*Animacoes.duracao(_rig_jogador(),estado,sim.facing))
 	jogador.texture = tx

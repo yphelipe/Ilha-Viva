@@ -1,0 +1,265 @@
+extends Control
+## Cartografia da partida. A prévia usa um guia próprio. Só "Guiar" muda o HUD.
+const Estilo = preload("res://scripts/ui/estilo.gd")
+const Art = preload("res://scripts/art.gd")
+const World = preload("res://scripts/world/world_view.gd")
+const Guia = preload("res://scripts/sim/guia_mundo.gd")
+const JANELA := Vector2(384,168)
+const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
+const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento"}
+const OURO := Color("ffce63")
+const AZUL := Color("91f7ff")
+const TINTA := Color("2c2327")
+var s: Object
+var menu: CanvasLayer
+var base: Texture2D
+var grade: Vector2
+var escala := 3.0
+var origem := Vector2.ZERO
+var jogador: Vector2i
+var alvos := {}
+var marcos := []
+var previa := Guia.new()
+var caminho := PackedVector2Array()
+var alvo := Vector2i(-1,-1)
+var selecionar: Button
+var voltar: Button
+var aproximar: Button
+var afastar: Button
+var legenda: Label
+var partida := Vector2.ZERO
+var inicio := Vector2.ZERO
+var dedo := -2
+var arraste := false
+var nomes := true
+
+func montar(m: CanvasLayer, solo: Texture2D) -> void:
+	name="MapaIlha"
+	menu=m
+	s=m.sim
+	size=JANELA
+	clip_contents=true
+	mouse_filter=Control.MOUSE_FILTER_STOP
+	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	grade=Vector2(s.lay.w,s.lay.h)
+	escala=minf(JANELA.x/grade.x,JANELA.y/grade.y)
+	jogador=s.celula() if s.loc=="fazenda" else s.lay.portal_sala(s.loc).get("retorno",s.lay.spawn)
+	base=solo
+	if base==null:
+		var w:=World.new()
+		w.sim=s
+		base=w._compoe_grama(s.lay)
+		w.free()
+		m.mapa_base=base
+	for id in Guia.NOMES:
+		if s.lay.mundo.destinos.has(id):
+			var a: Array=s.lay.mundo.destinos[id]
+			alvos[id]=Vector2i(a[0],a[1])
+	# Amostras do terreno assado, matas e edifícios efetivamente presentes.
+	for o in s.lay.objects:
+		if not s.lay.ativo(o.id) or not World.SPRITES.has(o.tipo):
+			continue
+		var sede: bool=o.tipo in SEDES
+		if not sede and o.tipo not in World.Paisagem.COPAS:
+			continue
+		var spec: Dictionary=World.SPRITES[o.tipo]
+		var tex:=Art.tex(spec.arte)
+		if tex==null:
+			continue
+		var tam:=tex.get_size()/16.0
+		var pos:=Vector2(o.x,o.y+1)-Vector2(0 if sede else (tam.x-1)*0.5,tam.y)
+		marcos.append([tex,pos,tam,sede])
+	marcos.sort_custom(func(a,b):return a[1].y+a[2].y < b[1].y+b[2].y)
+	aproximar=_botao("mais","+",Vector2(388,0),Vector2(28,28),zoom.bind(2.0))
+	afastar=_botao("menos","−",Vector2(388,32),Vector2(28,28),zoom.bind(0.5))
+	_botao("aqui","Eu",Vector2(388,68),Vector2(28,28),centrar)
+	_botao("texto","Aa",Vector2(388,100),Vector2(28,28),alternar_nomes)
+	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),menu._ir.bind("rotas"))
+	legenda=Estilo.rotulo(menu.corpo,menu.fonte,Vector2(0,181),"",OURO)
+	selecionar=_botao("guiar","Guiar",Vector2(272,174),Vector2(68,24),guiar)
+	voltar=_botao("limpar","Parar",Vector2(344,174),Vector2(72,24),parar)
+	_atualizar()
+	if s.guia.destino!="":
+		if s.guia.destino==Guia.MARCA:
+			escolher(s.guia.marca)
+		elif alvos.has(s.guia.destino):
+			escolher(alvos[s.guia.destino],s.guia.destino,s.guia.caderno=="horta")
+	queue_redraw()
+
+func _botao(id:String,t:String,p:Vector2,tam:Vector2,funcao:Callable) -> Button:
+	var b:=Estilo.botao(menu.corpo,menu.fonte,p,tam,t,funcao,false)
+	b.name="mapa_"+id
+	for est in ["normal","hover","pressed","disabled","focus"]:
+		var fundo:=b.get_theme_stylebox(est)
+		fundo.content_margin_right=1
+		fundo.content_margin_left=1
+	return b
+
+func tela(c:Vector2i) -> Vector2:
+	return ((Vector2(c)+Vector2(0.5,0.5))*escala-origem).round()
+
+func _limitar() -> void:
+	origem=origem.clamp(Vector2.ZERO,(grade*escala-size).max(Vector2.ZERO)).round()
+	queue_redraw()
+
+func zoom(fator:float) -> void:
+	var centro:=(origem+size*0.5)/escala
+	if escala<=3.0 and fator>1.0:
+		centro=Vector2(alvo if alvo.x>=0 else jogador)+Vector2(0.5,0.5)
+	escala=clampf(escala*fator,3,12)
+	origem=centro*escala-size*0.5
+	_limitar()
+	_atualizar()
+
+func centrar() -> void:
+	escala=maxf(6,escala)
+	origem=(Vector2(jogador)+Vector2(0.5,0.5))*escala-size*0.5
+	_limitar()
+	_atualizar()
+
+func alternar_nomes() -> void:
+	nomes=not nomes
+	queue_redraw()
+
+func _draw() -> void:
+	if base==null:
+		return
+	draw_texture_rect(base,Rect2(-origem,grade*escala),false,Color(0.90,0.91,0.82))
+	for marco in marcos:
+		var rect:=Rect2((marco[1]*escala-origem).round(),(marco[2]*escala).round())
+		if rect.intersects(Rect2(Vector2.ZERO,size)):
+			draw_texture_rect(marco[0],rect,false,Color.WHITE if marco[3] else Color(0.86,0.93,0.8,0.78))
+	if caminho.size()>1:
+		var rota:=PackedVector2Array()
+		for c in caminho:
+			rota.append(tela(Vector2i(c)))
+		draw_polyline(rota,TINTA,3.0)
+		draw_polyline(rota,OURO,1.2)
+	for id in alvos:
+		var p:=tela(alvos[id])
+		draw_circle(p,2.6,TINTA)
+		draw_circle(p,1.6,OURO)
+	if nomes:
+		var ocupados: Array[Rect2]=[]
+		for id in alvos:
+			if escala<6 and not NOMES.has(id):
+				continue
+			var txt:String=NOMES.get(id,Guia.NOMES[id]) if escala<6 else Guia.NOMES[id]
+			var largura:float=menu.fonte.get_string_size(txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x
+			var p:=tela(alvos[id])
+			if not Rect2(Vector2.ZERO,size).has_point(p):
+				continue
+			for dy in [11.0,-5.0]:
+				var q:=Vector2(clampf(p.x-largura/2,2,size.x-largura-2),p.y+dy).round()
+				var area:=Rect2(q-Vector2(1,9),Vector2(largura+2,12))
+				if not Rect2(Vector2.ZERO,size).encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
+					continue
+				ocupados.append(area)
+				draw_string_outline(menu.fonte,q,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8,3,TINTA)
+				draw_string(menu.fonte,q,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("fff3cc"))
+				break
+	if alvo.x>=0:
+		draw_circle(tela(alvo),5.0,TINTA)
+		draw_circle(tela(alvo),4.0,OURO if not caminho.is_empty() else Color.SALMON)
+		draw_circle(tela(alvo),1.8,TINTA)
+	draw_circle(tela(jogador),4.5,TINTA)
+	draw_circle(tela(jogador),3.2,AZUL)
+	draw_circle(tela(jogador),1.6,Color("134b64"))
+
+func apontar(p:Vector2) -> void:
+	var perto: String=""
+	var dist:=7.0
+	for id in alvos:
+		var d:=p.distance_to(tela(alvos[id]))
+		if d<dist:
+			dist=d
+			perto=id
+	if perto!="":
+		escolher(alvos[perto],perto)
+	else:
+		escolher(Vector2i(((p+origem)/escala).floor()))
+
+func escolher(c:Vector2i,id:String="",horta:bool=false) -> void:
+	alvo=c
+	caminho.clear()
+	if id=="":
+		previa.marcar(s,c)
+	else:
+		previa.definir(s,id,horta)
+		if previa.caderno=="horta":
+			alvo=s.Hortas.LOCAIS[id][0]
+	var a:=jogador
+	if previa.distancias.has(a):
+		caminho.append(a)
+		while a!=alvo:
+			var prox:=a
+			for d in Guia.RUMOS:
+				if previa.distancias.get(a+d,-1)==previa.distancias[a]-1:
+					prox=a+d
+					break
+			if a==prox:
+				caminho.clear()
+				break
+			caminho.append(prox)
+			a=prox
+	_atualizar()
+	queue_redraw()
+
+func _atualizar() -> void:
+	var local:String=s.lay.regiao(jogador).get("nome","Ilha") if s.loc=="fazenda" else s.loc.capitalize()
+	selecionar.disabled=caminho.is_empty()
+	voltar.disabled=s.guia.destino=="" and alvo.x<0
+	afastar.disabled=escala<=3
+	aproximar.disabled=escala>=12
+	legenda.text="Você está em "+local+" · Toque no mapa"
+	menu.status.text="Azul = você   ·   Dourado = destinos   ·   Amplie e arraste para explorar"
+	if alvo.x>=0:
+		var nome:String=Guia.NOMES.get(previa.destino,"Marcação")
+		if caminho.is_empty():
+			legenda.text="Sem passagem até esse ponto"
+			menu.status.text="Escolha um trecho livre ou a entrada do edifício."
+		else:
+			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
+			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
+
+func guiar() -> void:
+	if caminho.is_empty():
+		return
+	if previa.destino==Guia.MARCA:
+		s.guia.marcar(s,alvo)
+	else:
+		s.guia.definir(s,previa.destino,previa.caderno=="horta")
+	menu.fechar_menu()
+
+func parar() -> void:
+	s.guia.definir(s,"")
+	alvo=Vector2i(-1,-1)
+	caminho.clear()
+	_atualizar()
+	queue_redraw()
+
+func _gui_input(event:InputEvent) -> void:
+	var toque:=event is InputEventScreenTouch or event is InputEventScreenDrag
+	var indice:int=event.index if toque else -1
+	if event is InputEventScreenTouch or event is InputEventMouseButton:
+		if event is InputEventMouseButton and event.button_index!=MOUSE_BUTTON_LEFT:
+			if event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+				zoom(2.0 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 0.5)
+				accept_event()
+			return
+		if event.pressed and dedo==-2:
+			dedo=indice
+			partida=event.position
+			inicio=origem
+			arraste=false
+		elif not event.pressed and dedo==indice:
+			if not arraste and not event.canceled and Rect2(Vector2.ZERO,size).has_point(event.position):
+				apontar(event.position)
+			dedo=-2
+		accept_event()
+	elif (event is InputEventScreenDrag or event is InputEventMouseMotion) and dedo==indice:
+		if partida.distance_to(event.position)>3 or arraste:
+			arraste=true
+			origem=inicio+partida-event.position
+			_limitar()
+		accept_event()

@@ -151,10 +151,10 @@ const DADOS := {
 			"abrigo": [{"de": 360, "cell": null}],
 		},
 		"falas": {
-			"desconhecido": ["... Oi.", "Você é a nova da fazenda. Eu pesco ali na lagoa.", "Não repare. Eu falo pouco."],
+			"desconhecido": ["... Oi.", "Você chegou à fazenda. Eu pesco ali na lagoa.", "Não repare. Eu falo pouco."],
 			"conhecido": ["A lagoa está calma hoje.", "Já plantou muita coisa? Eu só sei de peixe.", "Vi suas galinhas. São animadas."],
 			"amigo": ["Sabe, com você eu falo mais. Estranho.", "Quer saber um segredo? A truta gosta da chuva.", "Pesque de manhã. A água acorda cedo."],
-			"proximo": ["Sua fazenda virou meu lugar favorito.", "Obrigado por ser minha amiga. De verdade.", "Se um dia eu sumir, estou na lagoa."],
+			"proximo": ["Sua fazenda virou meu lugar favorito.", "Obrigado pela amizade. De verdade.", "Se um dia eu sumir, estou na lagoa."],
 		},
 		"falas_clima": {"chuva": ["Com chuva a truta aparece. Mas eu fico em casa."], "neve": ["Frio demais. A lagoa quase congela."], "sol": ["Dia bom pra pescar."]},
 		"falas_estacao": {0: ["Na primavera os peixes voltam."], 1: ["No verão o bagre morde qualquer coisa."], 2: ["No outono a carpa engorda."], 3: ["No inverno só a truta aguenta."]},
@@ -184,7 +184,7 @@ const DADOS := {
 			"fim": [{"de": 360, "cell": null}, {"de": 1200, "cell": [54, 19]}, {"de": 1320, "cell": null}],
 			"abrigo": [{"de": 360, "cell": null}]},
 		"falas": {
-			"desconhecido": ["Bem-vinda à mercearia! Olhe o catálogo à vontade.", "Você é a nova da fazenda? Teo comentou. Pouco, mas comentou.", "Aqui o pedido chega na manhã seguinte. Sem pressa, sem sumiço."],
+			"desconhecido": ["Que bom ver você na mercearia! Olhe o catálogo à vontade.", "É você que cuida da fazenda? Teo comentou. Pouco, mas comentou.", "Aqui o pedido chega na manhã seguinte. Sem pressa, sem sumiço."],
 			"conhecido": ["Seus nabos estão chegando bem na feira, hein?", "Anotei suas compras no caderno. Pode confiar.", "A manhã é a melhor hora: o pão ainda está quente."],
 			"amigo": ["Sabe o que mais vende por aqui? Semente na primavera. Todo mundo se anima.", "Guardei o melhor tomate para você. Não conta pra ninguém.", "Você trouxe vida pra esse povoado, sabia?"],
 			"proximo": ["Se um dia quiser trocar de ramo, o balcão tem lugar pra você.", "Minha mercearia é também sua casa. Venha sempre.", "Obrigada por ficar. De verdade."],
@@ -296,8 +296,9 @@ func presente(id: String) -> bool:
 	return bool(estado[id].presente)
 
 func _livre_exterior(p: Vector2, evitar: Array) -> bool:
-	for c in Pegada.celulas(Pegada.humano(p)):
-		if lay.bloqueada(c) or c in evitar:
+	var pe := Pegada.humano(p)
+	for c in Pegada.celulas(pe):
+		if lay.bloqueada(c, pe) or c in evitar:
 			return false
 	return true
 

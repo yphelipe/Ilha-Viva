@@ -47,7 +47,9 @@ const MOCHILA_GRUPOS := [
 var sel_item: String = ""
 var corpo: Control
 var status: Label
-const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["aves", "Animais"], ["opcoes", "Opções"]]
+const MapaIlha = preload("res://scripts/ui/mapa_ilha.gd")
+var mapa_base: Texture2D
+const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["mapa", "Mapa"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["aves", "Animais"], ["opcoes", "Opções"]]
 const LARG: float = 440.0
 const ALT: float = 260.0
 const NOMES_PERICIA := {"agricultura": "Agricultura", "pesca": "Pesca", "coleta": "Coleta", "culinaria": "Culinária"}
@@ -64,9 +66,14 @@ func abrir(s: Object, f: Font, config: Dictionary) -> void:
 	var x: float = 12.0
 	for a in ABAS:
 		var id: String = a[0]
-		var b: Button = Estilo.botao(np, fonte, Vector2(x, 8), Vector2(48, 16), a[1], func() -> void: _ir(id), false)
+		var larg := 36.0 if id=="mapa" else (43.0 if id in ["diario","amigos","opcoes"] else 47.0)
+		var b: Button = Estilo.botao(np, fonte, Vector2(x, 8), Vector2(larg, 17), a[1], func() -> void: _ir(id), false)
+		for estilo in ["normal","hover","pressed","disabled","focus"]:
+			var caixa := b.get_theme_stylebox(estilo)
+			caixa.content_margin_left=2
+			caixa.content_margin_right=2
 		b.name = "aba_" + id
-		x += 52.0
+		x += larg + 2.0
 	Estilo.botao(np, fonte, Vector2(LARG - 52, 8), Vector2(40, 16), "Fechar", fechar_menu, false).name = "fechar"
 	corpo = Control.new()
 	corpo.position = Vector2(12, 30)
@@ -103,6 +110,10 @@ func _ir(id: String) -> void:
 		"planejar": _planejar()
 		"safra": _safra()
 		"pesqueiros": _pesqueiros()
+		"mapa":
+			var mapa := MapaIlha.new()
+			corpo.add_child(mapa)
+			mapa.montar(self,mapa_base)
 		"rotas": _rotas()
 		"voltas": _voltas()
 		"composto": _compostagem()

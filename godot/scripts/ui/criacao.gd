@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Origens = preload("res://scripts/sim/origens.gd")
 ## Criacao de personagem: nome da fazendeira e da fazenda (validados pela FarmSim) e cor da roupa (recolor seletivo PROVISORIO, world/aparencia.gd).
 ## Cabelo/rosto/corpo aguardam arte PixelLab: pendencia registrada (PLANO_LOTE_B_PIXELLAB.md).
 const Estilo = preload("res://scripts/ui/estilo.gd")
@@ -24,6 +25,7 @@ var _dificuldades: Dictionary = {}
 var _descricao_modo: Label
 var _resumo_dificuldade: Label
 var _botao_intro: Button
+var _origem: Label
 
 
 func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null, roupa_ini: int = 0) -> void:
@@ -61,6 +63,8 @@ func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null,
 		var b: Button = Estilo.botao(np, fonte, Vector2(14 + i * 104, 160), Vector2(100, 20), "", func() -> void: escolher_avatar(id), false)
 		b.name = "avatar_" + id
 		_botoes_avatar[id] = b
+	_origem = Estilo.rotulo(np, fonte, Vector2(14,187), "", Color(1,0.86,0.45))
+	_origem.name = "origem"
 	if not Avatares.disponivel("masculino"):
 		Estilo.rotulo(np, fonte, Vector2(14, 183), "Masculino: arte em produção.", Color(0.8, 0.74, 0.6))
 	_atualizar_avatar()
@@ -104,7 +108,13 @@ func alternar_intro() -> void:
 	perfil.pular_intro = not bool(perfil.pular_intro)
 	_atualizar_perfil()
 
+func _mostrar_origem() -> void:
+	if is_instance_valid(_origem):
+		_origem.text = "História · " + Origens.TITULOS[avatar]
+		_origem.visible = Perfis.historia_guiada(perfil) and Avatares.disponivel("masculino")
+
 func _atualizar_perfil() -> void:
+	_mostrar_origem()
 	if not is_instance_valid(_descricao_modo):
 		return
 	for id in _modos:
@@ -127,6 +137,7 @@ func escolher_avatar(id: String) -> void:
 	_atualizar_avatar()
 
 func _atualizar_avatar() -> void:
+	_mostrar_origem()
 	for id in _botoes_avatar:
 		var b: Button = _botoes_avatar[id]
 		b.text = ("* " if avatar == id else "") + ("Feminino" if id == "feminino" else "Masculino")

@@ -1,4 +1,5 @@
 extends RefCounted
+const Origens = preload("res://scripts/sim/origens.gd")
 const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 ## Progresso do jogador: estatisticas de eventos, missoes (historia inicial + metas), melhorias de ferramentas e marcos de historia vistos.
 ## Tudo e dado + regra pura (sem UI): a FarmSim chama `contar`/`avaliar` a cada evento e salva `para_dict`.
@@ -48,6 +49,7 @@ const MISSOES := [
 ]
 ## Cenas de historia (marco -> paginas). O texto usa {nome} (nome da fazendeira) e {fazenda}.
 const HISTORIAS := {
+	"lembranca_origem": [{"quem":"Diário","texto":"Uma lembrança de família ficou guardada aqui."}],
 	"intro": [
 		{"quem": "Carta do tio Almir", "texto": "Para {nome}: a chave da casa vai junto. Esta terra me deu tudo o que tive, e agora ela é sua."},
 		{"quem": "Carta do tio Almir", "texto": "A terra devolve o que se dá a ela, com paciência. Cuide do solo, dos bichos e da água, e a {fazenda} vai se firmar."},
@@ -77,7 +79,7 @@ const HISTORIAS := {
 		{"quem": "Dica", "texto": "Quanto mais você vende de uma mesma coisa no mesmo dia, menos o mercado paga pelas últimas unidades. Variar o que se produz rende mais."},
 	],
 	"hist_vizinho": [
-		{"quem": "Teo", "texto": "Então é você a nova da fazenda. Seu tio falava de você, pouco, mas falava."},
+		{"quem": "Teo", "texto": "Então é você que chegou à fazenda. Seu tio falava de você, pouco, mas falava."},
 		{"quem": "Teo", "texto": "Eu fico por aqui, entre a estrada e a lagoa. Se precisar de peixe, de conversa ou de um favor, é só aparecer."},
 	],
 	"hist_galinheiro": [
@@ -165,6 +167,14 @@ func concluir_historia(id: String) -> bool:
 func chegada_pendente() -> bool:
 	return int(stats.get(CHEGADA_PENDENTE, 0)) == 1
 
+static func paginas_historia(s: Object, chave: String) -> Array:
+	return Origens.paginas(s,chave,HISTORIAS.get(chave,[]))
+
+static func titulo_missao(s: Object, m: Dictionary) -> String:
+	if m.get("id") == "chegada" and Origens.guiada(s):
+		return Origens.ROTAS[s.avatar].objetivo
+	return String(m.get("titulo",""))
+
 static func missao(id: String) -> Dictionary:
 	for m in MISSOES:
 		if String(m.id) == id:
@@ -214,7 +224,10 @@ func ativas(sim: Object) -> Array:
 				texto = "Fale com o Teo a partir do dia 2: ele entrega a vara e ensina a lagoa."
 			if m.id == "galinheiro" and sim.galinhas + int(sim.entregas.get("galinha", 0)) + sim.pintos.size() + sim.chocando.size() == 0:
 				texto = "Galinheiro vazio: encomende uma galinha na mercearia da Lúcia e colha o primeiro ovo."
-			out.append({"id": m.id, "titulo": m.titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
+			var titulo := titulo_missao(sim,m)
+			if m.id == "chegada" and Origens.guiada(sim):
+				texto = Origens.ROTAS[sim.avatar].pista
+			out.append({"id": m.id, "titulo": titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
 			if out.size() >= ATIVAS_MAX:
 				break
 	return out

@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Origens = preload("res://scripts/sim/origens.gd")
 ## MM17-H1-C5 | Exibe uma cena dirigida por dados NO MUNDO: o jogador e os moradores andam de verdade (mesma arte da caminhada), a camera segue o foco da cena,
 ## as falas aparecem numa caixa (toque/A confirma) e o botao Pular leva ao estado final. A regra vive em cena_dirigida.gd; aqui so ha apresentacao.
 ## Nada do estado de jogo e perdido: posicao do jogador, presenca/posicao dos moradores sao restauradas ao terminar (a cena nao e salva pela metade).
@@ -52,7 +53,7 @@ func iniciar(s: Object, w: Node, f: Font, dados: Dictionary) -> String:
 	if erro != "":
 		return erro
 	cena = CenaDirigida.new()
-	cena.iniciar(dados)
+	cena.iniciar(Origens.cena(sim,dados))
 	_bak_jogador = {"pos": sim.pos, "facing": sim.facing}
 	_bak_moradores = {}
 	for k in cena.atores.keys():

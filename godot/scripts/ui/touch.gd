@@ -5,6 +5,10 @@ signal trocar
 signal selecionar(i: int)
 signal menu
 var seletor_slot: Callable
+var toque_solo: Callable
+var _alvo_solo := Callable()
+var _dedo_solo: int = -99
+var _inicio_solo := Vector2.ZERO
 var ativo: bool = true
 var _pressoes: Dictionary = {}
 const MOUSE_ID: int = -2
@@ -59,6 +63,8 @@ func _desenha() -> void:
 ## O mesmo dedo não pode disparar dois comandos, nem botão e joystick.
 func limpar_entrada() -> void:
 	_pressoes.clear()
+	_alvo_solo = Callable()
+	_dedo_solo = -99
 	_idx_a = -99
 	segurando_a = false
 	_dedo = -1
@@ -94,12 +100,20 @@ func _input(e: InputEvent) -> void:
 				_dedo = -1
 				vetor = Vector2.ZERO
 				ctl.queue_redraw()
+			if idx == _dedo_solo:
+				var usar := _alvo_solo
+				_dedo_solo = -99
+				_alvo_solo = Callable()
+				if not e.canceled and usar.is_valid() and p.distance_to(_inicio_solo) <= 4.0:
+					usar.call()
 			if conhecido:
 				get_viewport().set_input_as_handled()
 			return
 		if _pressoes.has(idx):
 			get_viewport().set_input_as_handled()
 			return
+		if _dedo_solo != -99:
+			_alvo_solo = Callable()
 		var slot: int = int(seletor_slot.call(p)) if seletor_slot.is_valid() else -1
 		if slot >= 0:
 			_pressoes[idx] = true
@@ -118,18 +132,29 @@ func _input(e: InputEvent) -> void:
 		elif rect_menu.has_point(p):
 			_pressoes[idx] = true
 			menu.emit()
-		elif p.x < ctl.size.x * 0.42 and _dedo == -1:
-			_pressoes[idx] = true
-			_dedo = idx
-			_origem = p
-			_atual = p
-			vetor = Vector2.ZERO
-			ctl.queue_redraw()
 		else:
-			return
+			# O toque curto só se confirma ao soltar. À esquerda o mesmo
+			# gesto pode virar caminhada desde o primeiro arrasto.
+			var direcional := p.x < ctl.size.x * 0.42 and _dedo == -1
+			if toque_solo.is_valid() and _pressoes.is_empty() and p.distance_to(Vector2(52, ctl.size.y - 56)) > RAIO:
+				_alvo_solo = toque_solo.call(p)
+				if _alvo_solo.is_valid():
+					_dedo_solo = idx
+					_inicio_solo = p
+			if direcional:
+				_dedo = idx
+				_origem = p
+				_atual = p
+				vetor = Vector2.ZERO
+				ctl.queue_redraw()
+			elif idx != _dedo_solo:
+				return
+			_pressoes[idx] = true
 		get_viewport().set_input_as_handled()
-	elif (e is InputEventScreenDrag or e is InputEventMouseMotion) and _dedo != -1:
+	elif e is InputEventScreenDrag or e is InputEventMouseMotion:
 		var idx2: int = e.index if e is InputEventScreenDrag else MOUSE_ID
+		if idx2 == _dedo_solo and e.position.distance_to(_inicio_solo) > 4.0:
+			_alvo_solo = Callable()
 		if idx2 == _dedo:
 			_atual = e.position
 			var d: Vector2 = _atual - _origem

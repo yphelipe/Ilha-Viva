@@ -90,6 +90,26 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM35 | Passagens, mapa tátil, primeiras cartas e solo da fazenda"
+        run: |
+          mkdir -p qa_out/mm35/{mapa,historia,enxada}
+          export MAPA_OUT="$GITHUB_WORKSPACE/qa_out/mm35/mapa" HISTORIA_OUT="$GITHUB_WORKSPACE/qa_out/mm35/historia" ENXADA_OUT="$GITHUB_WORKSPACE/qa_out/mm35/enxada"
+          timeout 90 "$GODOT" --headless --path godot -s res://scripts/tests/circulacao_vila_tests.gd 2>&1 | tee mm35.log
+          for cena in mapa_ilha historia_origens enxada_solo; do
+            timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s "res://scripts/tests/${cena}_tests.gd" 2>&1 | tee -a mm35.log
+          done
+          for fim in CIRCULACAO_VILA_OK MAPA_ILHA_OK HISTORIA_ORIGENS_OK ENXADA_SOLO_OK; do grep -qx "$fim" mm35.log; done
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' mm35.log; then exit 1; fi
+          for id in ilha rota detalhe; do test -s "$MAPA_OUT/$id.png"; done
+          for id in abertura_feminino abertura_masculino chegada_feminino chegada_masculino; do test -s "$HISTORIA_OUT/$id.png"; done
+          for id in antes lavrado plantado regado fileira; do test -s "$ENXADA_OUT/$id.png"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mapa-enxada-historia
+          path: |
+            qa_out/mm35/
+            mm35.log
       - name: "MM34-H | Projeção de fachada e mobília sem chamadas externas"
         run: python tools/test_projecao_vila.py
       - name: "MM34-H | Apoio, composição e comparação na mesma câmera"

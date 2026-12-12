@@ -1,4 +1,5 @@
 extends RefCounted
+const Origens = preload("res://scripts/sim/origens.gd")
 ## Memórias autorais ligadas a objetos reais do mapa; registro opcional e único.
 ## A leitura não concede ouro, XP, amizade, itens ou desbloqueios de economia.
 const PREFIXO := "memoria_lugar_"
@@ -41,6 +42,8 @@ static func registrar(s: Object, c: Vector2i) -> bool:
 	if s.contexto().get("tipo","") != "ler":
 		return false
 	s.prog.stats[PREFIXO+id] = s.day
+	if Origens.guiada(s) and id == Origens.PISTAS[s.avatar]:
+		s.prog.enfileirar_historia("lembranca_origem")
 	return true
 
 static func validar(stats: Dictionary, dia: int) -> bool:

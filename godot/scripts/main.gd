@@ -63,6 +63,7 @@ func _ready() -> void:
 	touch.menu.connect(_abrir_menu)
 	touch.selecionar.connect(_selecionar_ferramenta)
 	touch.seletor_slot = hud.slot_em
+	touch.toque_solo = _mirar_solo
 	if FileAccess.file_exists(save_path) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
 		_mostrar_titulo()
 	elif not _modo_captura() and not ("--novo" in OS.get_cmdline_user_args()):
@@ -270,12 +271,16 @@ func _process(dt: float) -> void:
 		pesca.segurar(touch.segurando_a or Input.is_action_pressed("agir"))
 	if Input.is_action_just_pressed("agir"):
 		_agir()
-	if Input.is_key_pressed(KEY_ESCAPE) and not _esc_antes:
+	if Input.is_key_pressed(KEY_M) and not _mapa_antes:
+		_abrir_menu("mapa")
+	elif Input.is_key_pressed(KEY_ESCAPE) and not _esc_antes:
 		_abrir_menu()
+	_mapa_antes = Input.is_key_pressed(KEY_M)
 	_esc_antes = Input.is_key_pressed(KEY_ESCAPE)
 	if Input.is_action_just_pressed("ferramenta_prox"):
 		_trocar_ferramenta()
 
+var _mapa_antes: bool = false
 var _esc_antes: bool = false
 
 func _trocar_ferramenta() -> void:
@@ -289,6 +294,39 @@ func _selecionar_ferramenta(i: int) -> void:
 			var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 			hud.aviso("Sementes: %s" % String(Defs.CROPS[c].nome), tela + Vector2(-26, -40))
 		sim.tool_idx = i
+
+func _pode_mirar_solo() -> bool:
+	return _sessao_pronta and not pausado and not tela_aberta and cena == null and pesca == null \
+		and acao_bloqueio <= 0.0 and _entrada_dir() == Vector2.ZERO and sim.loc == "fazenda" \
+		and sim.tool_name() in ["enxada", "sementes", "regador"]
+
+func _mirar_solo(p: Vector2) -> Callable:
+	if not _pode_mirar_solo():
+		return Callable()
+	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
+	var local := world.get_global_transform_with_canvas().affine_inverse() * p
+	var c := Vector2i((local / Defs.TILE).floor())
+	if not Defs.DIRS.values().has(c - sim.celula()) or sim.lay.terreno(c) != "f":
+		return Callable()
+	return _usar_solo.bind(c, sim.tool_idx, sim.celula())
+
+func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i) -> void:
+	if not _pode_mirar_solo() or sim.celula() != origem or ferramenta != sim.tool_idx:
+		return
+	sim.facing = Defs.DIRS.find_key(c - origem)
+	var ctx: Dictionary = sim.contexto()
+	if ctx.tipo in ["lavrar", "plantar", "regar"]:
+		_agir()
+		return
+	var estado: Dictionary = sim.soil.get(c, {})
+	var dica := "Use a enxada primeiro"
+	if estado.get("lavrado", false):
+		dica = "Solo já lavrado" if sim.tool_name() == "enxada" else "Já está plantado"
+		if sim.tool_name() == "regador":
+			dica = "Solo já úmido"
+	elif sim.tool_name() == "enxada":
+		dica = "Espaço ocupado"
+	hud.aviso(dica, world.get_global_transform_with_canvas() * sim.pos + Vector2(-26, -40))
 
 func _agir() -> void:
 	if pausado or acao_bloqueio > 0.0:
@@ -471,7 +509,7 @@ func _mostrar_historia(marco: String) -> void:
 		if not _salvar_sessao():
 			hud.aviso("Falha ao salvar. Tente salvar pelo menu.", Vector2(150, 70))
 	var pags: Array = []
-	for p in Progresso.HISTORIAS[chave]:
+	for p in Progresso.paginas_historia(sim, chave):
 		pags.append({"quem": p.quem, "texto": String(p.texto).replace("{nome}", sim.nome).replace("{fazenda}", sim.fazenda)})
 	var h: CanvasLayer = Historia.new()
 	_abrir_tela(h)
@@ -598,6 +636,7 @@ func _abrir_menu(pagina: String = "") -> void:
 		return
 	var m: CanvasLayer = MenuJogo.new()
 	_abrir_tela(m)
+	m.mapa_base = world._grama_tex
 	m.abrir(sim, fonte, cfg)
 	if pagina=="" and sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
 		pagina=sim.guia.caderno
@@ -679,7 +718,7 @@ func _eventos_do_log() -> void:
 			hud.aviso("Perícia subiu: %s" % e.substr(6), tela + Vector2(-30, -52))
 		elif e.begins_with("missao:") and sim.historia_guiada():
 			var m: Dictionary = Progresso.missao(e.substr(7))
-			hud.aviso("Objetivo cumprido: %s" % String(m.titulo), Vector2(150, 70 + 14 * _avisos_missao))
+			hud.aviso("Objetivo cumprido: %s" % Progresso.titulo_missao(sim,m), Vector2(150, 70 + 14 * _avisos_missao))
 			_avisos_missao = (_avisos_missao + 1) % 3
 		elif e.begins_with("aviso:"):
 			hud.aviso(e.substr(6), tela + Vector2(-60, -52))

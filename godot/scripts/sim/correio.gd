@@ -2,6 +2,7 @@ extends RefCounted
 const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 ## Correio autoral: acontecimento -> condições -> registro de chegada -> leitura.
 ## Reusa stats persistidas; nenhum script, eval ou ação arbitrária nos dados.
+const Origens = preload("res://scripts/sim/origens.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Cond = preload("res://scripts/sim/condicoes_mundo.gd")
 const ARQUIVO := "res://data/correio.json"
@@ -25,6 +26,8 @@ static func validar_catalogo(d: Variant) -> String:
 		if not String(c.id).is_valid_identifier() or String(c.id).length() > 40 or ids.has(c.id):
 			return "correio: id inválido/duplicado"
 		ids[c.id] = true
+		if c.has("origem") and (not c.origem is String or not Origens.ROTAS.has(c.origem) or c.has("anexo")):
+			return "correio: origem inválida ou com recompensa"
 		if not c.remetente in ["Lúcia","Teo","Bento","Ria","Soa","Vola","Tovo"] or String(c.titulo).length() > 50 or String(c.texto).length() > 260:
 			return "correio: texto inválido"
 		if not c.get("condicoes") is Array or c.condicoes.is_empty() or c.condicoes.size() > 8:
@@ -64,6 +67,15 @@ static func amanhecer(s: Object) -> int:
 	for id in d:
 		if s.prog.stats.has(CHEGOU + id) or not Cond.atende(s,d[id].condicoes):
 			continue
+		if d[id].has("origem"):
+			if not Origens.guiada(s) or d[id].origem != s.avatar:
+				continue
+			# O desfecho só chega numa manhã posterior à leitura da pista.
+			# Ações feitas antes da descoberta continuam valendo.
+			if id.ends_with("_fim"):
+				var pista: String = id.trim_suffix("_fim") + "_pista"
+				if int(s.prog.stats.get(LIDA+pista,s.day)) >= s.day:
+					continue
 		s.prog.stats[CHEGOU + id] = s.day
 		n += 1
 	return n
@@ -124,6 +136,10 @@ static func validar_estado(stats: Dictionary, dia: int, carreira: bool) -> Strin
 		var id: String = k.substr(LIDA.length() if leitura else CHEGOU.length())
 		if not _dados().has(id) or not Cond.inteiro(stats[k],1,dia):
 			return "correio: data ou id inválido"
+		if _dados()[id].has("origem") and id.ends_with("_fim") and not leitura:
+			var lida := LIDA+id.trim_suffix("_fim")+"_pista"
+			if not Cond.inteiro(stats.get(lida),1,int(stats[k])-1):
+				return "correio: desfecho sem leitura anterior"
 		if leitura and (not stats.has(CHEGOU+id) or not Cond.inteiro(stats[CHEGOU+id],1,int(stats[k]))):
 			return "correio: leitura antes da entrega"
 	return ""
