@@ -574,3 +574,8 @@ Planejar > Prever colheitas: dois cenários, horizonte de sete dias, maturidade 
 
 ## MM33-J3 | Pastagem
 Depois do circuito de Vola, oito touceiras no terreiro e doze na campina. O jogador permite ou suspende pastagem, que consome recursos próximos ao animal durante a rotina de pasto. Sem criação de ração, sem alterar manejo de crias. Rebrota em seis dias. Candidata sujeita a CI e revisão.
+
+## MM34-C | Horta compartilhada e encontro na praça
+Cada um dos dez postos de Vola e Tovo abre um canteiro físico. Plantio com adubo, sementes da parceria, rega em turnos e colheita sazonal ligam os trajetos à alimentação, à troca de Mialy com Soa e ao caldo de terça com Bento e Lúcia. A cobertura vegetal acompanha a estação. O HUD lê a rotina dos animais. [Regras, controles, custos e evidências](MM34_VIDA_E_REGUA.md).
+
+A diversidade de personagens e espécies deve preservar o mesmo traço, resolução visual, volume e acabamento casa_d. A comparação conjunta em escala nativa precede qualquer série. Os 16 pilotos da MM34 estão rejeitados e fora do jogo.

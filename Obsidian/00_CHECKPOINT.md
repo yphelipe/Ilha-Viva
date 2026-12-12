@@ -1,5 +1,8 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM34-C | Vida e régua nativa
+Base bbaf704. Triagem dbf3f08, integração 657811a. [Estado, evidências e travas](MM34_VIDA_E_REGUA.md). Saldo 828,6 conciliado. Lote de 16 rejeitado. Não animar, promover nem usar esses arquivos como referência. Próximo passo visual exige piloto corrigido ao lado do elenco e dos animais na mesma escala.
+
 ## MM33 | Circuitos e paisagens
 Base MM32-J4 4f56368, produção 124774e, jogo e41b50e. [Guia e avaliações](MM33_CIRCUITOS.md). Planejar → Rotas → Vola e Tovo. Saldo 844,6 conciliado, reserva 300. Não repetir pedidos. Conferir CI e boot do checkpoint. As aprovações seguem com Yan.
 

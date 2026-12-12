@@ -58,3 +58,6 @@ Ler Obsidian/MM32_BENEFICIO_MISTO.md. Separar consulta de reserva; somar débito
 
 ## MM33 | Circuitos e paisagens
 Consultar Obsidian/MM33_CIRCUITOS.md. Preservar dez perfis de vegetação, soleiras e circulação. Comparar as dez câmeras com a mesma iluminação, checar marcha por distância e contato de ferramentas. Executar mm33_tests.gd, regioes_visuais_tests.gd e a auditoria do elenco. Em Planejar → Rotas → Vola e Tovo, validar alimentação coletiva sem débito parcial, debulha na cozinha e descanso compartilhado entre habitats. Não repetir nem promover pilotos pendentes. A areia, os dois retratos, o pilão e o cípero estão em avaliação externa.
+
+## MM34-C | Unidade de estilo e vida comunitária
+Ler Obsidian/MM34_VIDA_E_REGUA.md. Identidade individual exige uma linguagem gráfica comum. Antes de séries ou animações, confrontar todos os corpos e animais no mesmo palco 1:1 do Godot com o acabamento casa_d e as proporções do jogo, sem reescala individual. Executar tools/check_apoio_mm34.py e tools/regua_mm34.gd, inspecionar os pés e o movimento, obter aceite de Yan. Lote MM34 encerrado com 16 rejeições, sem uso como referência. Preservar a autonomia animal da base validada. Rodar mm34_tests para canteiros, família, jantar, manejo e saves.
