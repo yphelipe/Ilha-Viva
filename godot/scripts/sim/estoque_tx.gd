@@ -33,7 +33,7 @@ static func planejar(estoques: Array, retiradas: Array, entradas: Array) -> Dict
 			chaves[k] = true
 		var final: Dictionary = {}
 		for k in chaves:
-			if not k is String or not Defs.ITENS.has(k):
+			if not (k is String or k is StringName) or not Defs.ITENS.has(k):
 				return _falha("item_desconhecido")
 			var atual: Variant = origem.get(k, 0)
 			var debito: Variant = sai.get(k, 0)

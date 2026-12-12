@@ -2470,7 +2470,7 @@ static func validar(d: Variant) -> String:
 	if not d.inv is Dictionary or not d.remessa is Dictionary or not d.solo is Array:
 		return "tipos invalidos"
 	for k in d.inv.keys():
-		if not k is String or not Defs.ITENS.has(k) or not EstoqueTx.quantidade_valida(d.inv[k]):
+		if not (k is String or k is StringName) or not Defs.ITENS.has(k) or not EstoqueTx.quantidade_valida(d.inv[k]):
 			return "inventario invalido: " + str(k)
 	if int(d.versao) >= 5 and not d.has("despensa"):
 		return "despensa ausente"
@@ -2579,7 +2579,7 @@ static func validar(d: Variant) -> String:
 	if not ent is Dictionary:
 		return "entregas invalidas"
 	for k in ent:
-		if not k is String or not EstoqueTx.quantidade_valida(ent[k]) or int(ent[k]) == 0:
+		if not (k is String or k is StringName) or not EstoqueTx.quantidade_valida(ent[k]) or int(ent[k]) == 0:
 			return "entrega invalida"
 		if k.begins_with("mel_"):
 			var mid: String = k.substr(4)

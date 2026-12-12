@@ -298,6 +298,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/ui_tests.gd 2>&1 | tee ui.log
           grep -qx UI_TESTES_OK ui.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ui.log; then exit 1; fi
+      - name: MM22-C conservação e retomada de prêmios
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/conservacao_tests.gd 2>&1 | tee conservacao.log
+          grep -qx CONSERVACAO_OK conservacao.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' conservacao.log; then exit 1; fi
       - name: MM04 economia, remessa seletiva e mochila completa
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/economy_tests.gd 2>&1 | tee economia.log
