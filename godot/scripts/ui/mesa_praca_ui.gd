@@ -59,7 +59,7 @@ func desenhar() -> void:
 		botao.disabled = motivo != ""
 		x += 143
 	var n := Mesa.total(sim)
-	E.rotulo(painel,fonte,Vector2(16,198),"Nesta estação   %d/3   ·   Sirva os três vizinhos para ganhar 5 rações." % n,OURO)
+	E.rotulo(painel,fonte,Vector2(16,198),"Nesta estação   %d/3   ·   Sirva os três vizinhos para ganhar %d rações." % [n,Mesa.racoes(sim)],OURO)
 	E.rotulo(painel,fonte,Vector2(16,215),mensagem if mensagem != "" else "A refeição é do vizinho. Converse depois para ganhar até 25 de amizade.")
 
 func preparar(id: String) -> void:
@@ -69,7 +69,7 @@ func preparar(id: String) -> void:
 	else:
 		escolha = ""
 		if Mesa.servir(sim,id):
-			mensagem = "Prato servido! Converse com "+Mesa.NOMES[id]+"." + (" Você ganhou 5 rações." if Mesa.total(sim)==3 else "")
+			mensagem = "Prato servido! Converse com "+Mesa.NOMES[id]+"." + (" Você ganhou %d rações." % Mesa.racoes(sim) if Mesa.total(sim)==3 else "")
 		else:
 			mensagem = "Confira o horário, os ingredientes e o espaço na mochila."
 	desenhar()

@@ -229,7 +229,7 @@ func rodar() -> void:
 		if v == "teo_lago_mata" and dia_lago == 0:
 			dia_lago = d
 	check(dia_enseada > 0 and dia_lago > 0, "agenda do Teo seleciona as visitas a mata (dias %d e %d)" % [dia_enseada, dia_lago])
-	for par in [[dia_enseada, Vector2i(93, 27), 421.0], [dia_lago, Vector2i(108, 10), 451.0], [9, Vector2i(45,45),421.0], [23, Vector2i(21,52),841.0], [59, Vector2i(54,17),421.0], [59, Vector2i(16,21),871.0], [87, Vector2i(65,9),421.0], [87, Vector2i(93,27),871.0]]:
+	for par in [[dia_enseada, Vector2i(93, 27), 421.0], [dia_lago, Vector2i(108, 10), 451.0], [9, Vector2i(45,45),421.0], [23, Vector2i(21,52),841.0], [3, Vector2i(30,17),421.0], [3, Vector2i(50,18),871.0], [31, Vector2i(19,41),421.0], [31, Vector2i(93,27),871.0], [59, Vector2i(54,17),421.0], [59, Vector2i(16,21),871.0], [87, Vector2i(65,9),421.0], [87, Vector2i(93,27),871.0]]:
 		var s3 = FarmSim.new()
 		s3.day = int(par[0])
 		s3.clima = "sol"

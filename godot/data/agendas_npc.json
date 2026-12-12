@@ -329,6 +329,102 @@
           "cell": null
         }
       ]
+    },
+    {
+      "id": "teo_horta",
+      "morador": "teo",
+      "prioridade": 58,
+      "estacoes": [
+        0
+      ],
+      "dias_estacao": [
+        3,
+        10,
+        17,
+        24
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            30,
+            17
+          ]
+        },
+        {
+          "de": 660,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 870,
+          "cell": [
+            50,
+            18
+          ]
+        },
+        {
+          "de": 1140,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "id": "teo_safra",
+      "morador": "teo",
+      "prioridade": 59,
+      "estacoes": [
+        1
+      ],
+      "dias_estacao": [
+        3,
+        10,
+        17,
+        24
+      ],
+      "climas": [
+        "sol"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            19,
+            41
+          ]
+        },
+        {
+          "de": 660,
+          "cell": [
+            58,
+            21
+          ]
+        },
+        {
+          "de": 870,
+          "cell": [
+            93,
+            27
+          ]
+        },
+        {
+          "de": 1140,
+          "cell": null
+        }
+      ]
     }
   ]
 }

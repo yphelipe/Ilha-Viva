@@ -37,6 +37,13 @@ func iniciar(s: Object, f: Font) -> void:
 	lbl_guia = _label(raiz,Vector2.ZERO,"")
 	lbl_obj.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
 	rotulo_ctx = _label(raiz, Vector2(0, 0), "")
+	var fundo := StyleBoxFlat.new()
+	fundo.bg_color = Color(0.11,0.065,0.045,0.90)
+	fundo.set_corner_radius_all(2)
+	fundo.content_margin_left = 3
+	fundo.content_margin_right = 3
+	for aviso_hud in [rotulo_ctx,lbl_guia,lbl_obj]:
+		aviso_hud.add_theme_stylebox_override("normal",fundo)
 	rotulo_ctx.visible = false
 	barra = Control.new()
 	barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -152,11 +159,15 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	var ativas: Array = sim.prog.ativas(sim)
 	lbl_obj.text = ("> %s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)]) if sim.historia_guiada() and not ativas.is_empty() else ""
 	lbl_guia.text = sim.guia.indicar(sim)
+	lbl_guia.visible = not lbl_guia.text.is_empty()
+	lbl_obj.visible = not lbl_obj.text.is_empty()
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.rotulo) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
-		rotulo_ctx.modulate = Color(1, 1, 1) if ctx.ok else Color(1, 1, 1, 0.55)
-		rotulo_ctx.position = (pos_tela + Vector2(-rotulo_ctx.get_minimum_size().x * 0.5, -34)).round()
+		rotulo_ctx.self_modulate = Color.WHITE if ctx.ok else Color(1,0.87,0.66)
+		rotulo_ctx.reset_size()
+		var w := rotulo_ctx.size.x
+		rotulo_ctx.position = Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
 	else:
 		rotulo_ctx.visible = false
 	barra.queue_redraw()

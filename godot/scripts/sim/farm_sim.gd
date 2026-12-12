@@ -861,6 +861,9 @@ func contexto() -> Dictionary:
 			return _ctx_estufa()
 		if gs == "silo":
 			return _ctx_silo()
+		if loc == "oficina" and gs == "torno" and lay.sala_aberta(loc,minute) and _pe_livre(pos):
+			if Voltas.selos(prog.stats) == 4 and not prog.stats.has(Voltas.MEDIDA):
+				return {"tipo":"medida","rotulo":"Tornear medida da praça","ok":true}
 		var leit: String = lay.sala_leitura(c, loc)
 		if leit != "":
 			return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": leit}
@@ -943,7 +946,7 @@ func contexto() -> Dictionary:
 		return {"tipo": "remessa", "rotulo": "Caixa de remessa (%d)" % n, "ok": n > 0}
 	var terr: String = lay.terreno(c)
 	if terr == "w" and estacao() == 3 and lay.congela(c) and tool_name() in ["mao","regador"]:
-		return {"tipo":"gelo","rotulo":"Gelo · vá à fonte da vila","ok":false}
+		return {"tipo":"gelo","rotulo":"Gelo fino · siga a correnteza a nordeste" if lay.habitat(c) == "mata" else "Gelo fino · vá à fonte da vila","ok":false}
 	if tool_name() == "mao" and folhas_em(c):
 		var cabe := int(composto.residuos) < Compostagem.CAP
 		return {"tipo":"folhas","rotulo":"Juntar folhas" if cabe else "Resíduos no limite","ok":cabe}
@@ -1282,6 +1285,9 @@ func usar() -> Dictionary:
 			alimentar_bando(gasto)
 		"catalogo", "oficina", "cozinhar", "conversar":
 			pass
+		"medida":
+			prog.stats[Voltas.MEDIDA] = day
+			log.append("aviso:Medida pronta! A praça agora rende 7 rações.")
 		"ler":
 			_ev("aviso:" + String(ctx.texto))
 		"pescar":
@@ -1361,6 +1367,7 @@ func usar() -> Dictionary:
 		"dormir":
 			dormir(false)
 	energy -= custo
+	Voltas.registrar(self,"fruta" if tipo == "colher_fruta" else tipo)
 	_ev(tipo)
 	if tipo == "colher":
 		_ev("colheu_" + String(ctx.get("cultura_colhida", "")))
@@ -1606,6 +1613,8 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 		lagoa_estoque = estoque
 	else:
 		habitats[_origem_linha] = estoque
+	if _origem_linha == "enseada":
+		Voltas.registrar(self,"mar")
 	if estacao() == 3:
 		prog.stats["frio_"+_origem_linha] = day
 	ganha_xp("pesca", 4)
@@ -2056,6 +2065,8 @@ func conversar_com(id: String) -> Dictionary:
 	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima, feira_evento() if feira_aberta() else {})
 	if id == "teo" and loc == "fazenda" and _perto_do_morador(id) and lay.regiao(alvo()).get("id") in ["vale_sul","rancho"]:
 		r.texto = "Olhe a água entre os juncos. Viu os filhotes? A gente fez bem em cuidar daqui." if Vale.total(prog.stats,day) == 3 else "Ali no varal deixei mudas de junco. É onde os peixes pequenos se escondem."
+	elif id == "teo" and dia_da_estacao() % 7 == 3 and clima == "sol" and estacao() < 2:
+		r.texto = "Lúcia guarda adubo para quem planta, colhe e recolhe ovos. Veja as Voltas em Planejar." if estacao() == 0 else "De manhã vou ao pomar, depois sigo para o mar. Se servir alguém na praça, conte ao Bento."
 	elif id == "teo" and estacao() == 3 and dia_da_estacao() % 7 == 3 and clima == "sol":
 		r.texto = "Nem pise no gelo fino! A fonte da vila ainda corre. Na Mata, siga até a correnteza a nordeste."
 	elif id == "teo" and estacao() == 2 and dia_da_estacao() % 7 == 3 and clima == "sol":

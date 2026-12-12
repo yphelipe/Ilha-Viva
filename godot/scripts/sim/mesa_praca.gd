@@ -1,5 +1,6 @@
 extends RefCounted
 ## A cozinha da barraca serve os vizinhos. O prato não vai para a mochila.
+const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Tx = preload("res://scripts/sim/estoque_tx.gd")
 const D = preload("res://scripts/sim/defs.gd")
 const R = preload("res://scripts/sim/receitas.gd")
@@ -65,14 +66,18 @@ static func motivo(s: Object, id: String) -> String:
 		return "Fale com "+NOMES[id]
 	return ""
 
+static func racoes(s: Object) -> int:
+	return 7 if s.prog.stats.has(Voltas.MEDIDA) else 5
+
 static func servir(s: Object, id: String) -> bool:
 	if motivo(s,id) != "":
 		return false
 	var prato: String = MENU[id][s.estacao()]
 	var ing: Dictionary = R.receita(prato).ing
-	var premio := {"racao":5} if total(s) == 2 else {}
+	var premio := {"racao":racoes(s)} if total(s) == 2 else {}
 	if not Tx.lotes(s,["inv"],[ing],[premio]).ok:
 		return false
+	Voltas.registrar(s,"servico")
 	s.prog.stats[SERVIDO+id] = s.day
 	s.prog.stats.erase(LIDO+id)
 	s.ganha_xp("culinaria",5)

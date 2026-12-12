@@ -418,6 +418,9 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				if td != null:
 					var imd: Image = td.get_image()
 					imd.convert(Image.FORMAT_RGBA8)
+					# Só o miolo simétrico admite espelhamento. Preserve as bordas do dual-grid.
+					if kd == "uuuu" and _hash01(i,j,72) < 0.5:
+						imd.flip_x()
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
@@ -554,12 +557,13 @@ func _desenha_folhas(L: Object) -> void:
 	for o in L.objects:
 		if not o.tipo in Paisagem.SAZONAIS or o.has("cond"):
 			continue
-		for i in 3:
+		# Acúmulo sob a copa, com a mesma região de folha já usada na MM26.
+		for i in (5 if o.tipo == "arbusto" else 9):
 			var dx := _hash01(o.x,o.y,120+i)*64.0-24.0
 			var dy := _hash01(o.x,o.y,130+i)*26.0-8.0
 			var p := (Vector2(o.x+0.5,o.y+1)*T+Vector2(dx,dy)).round()
 			var c := Vector2i(p/T)
-			if L.terreno(c) not in ["g","p"] or sim.FOLHAS.has(c):
+			if L.terreno(c) not in ["g","p"] or sim.FOLHAS.has(c) or not L.gatilho(c).is_empty() or L.material_terreno(c) in ["praca","servico"]:
 				continue
 			terreno.draw_texture_rect_region(tx,Rect2(p-Vector2(5,2),Vector2(10,4)),base,Color(1,0.84,0.68,0.62))
 	for c in sim.FOLHAS:

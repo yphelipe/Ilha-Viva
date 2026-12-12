@@ -87,6 +87,7 @@ func _ir(id: String) -> void:
 		"planejar": _planejar()
 		"pesqueiros": _pesqueiros()
 		"rotas": _rotas()
+		"voltas": _voltas()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
 		"pericias": _pericias()
@@ -381,7 +382,39 @@ func _pagina_colecao(delta: int) -> void:
 ## Calendario agricola, previsao de sete dias e risco sazonal de cada cultura.
 const Manejo = preload("res://scripts/sim/manejo_solo.gd")
 
+func _voltas() -> void:
+	const V = preload("res://scripts/sim/voltas_estacao.gd")
+	var e: int = sim.estacao()
+	var v: Dictionary = V.VOLTAS[e]
+	var st: Dictionary = sim.prog.stats
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Voltas da ilha   ·   "+sim.data_texto(),ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,17),V.progresso(sim)+"   ·   "+V.PREMIOS[e],verde)
+	for i in 3:
+		var feito := V.mesma(int(st.get(v.pontos[i],0)),sim.day)
+		Estilo.rotulo(corpo,fonte,Vector2(0,39+i*17),("Feito    " if feito else "Falta    ")+V.TAREFAS[e][i],verde if feito else Color.WHITE)
+	var dicas := ["Regue o nabo por quatro dias. Alimente as aves antes de dormir.",
+		"A cozinha abre das 8h às 18h, exceto em dias de feira.",
+		"Procure a cerca do pasto, o tamarindo da vila e o pomar do Vale.",
+		"No gelo, procure a fonte da vila e o riacho a nordeste da Mata."]
+	Estilo.rotulo(corpo,fonte,Vector2(0,93),dicas[e])
+	Estilo.rotulo(corpo,fonte,Vector2(0,109),"Converse no balcão antes da próxima estação. Os selos ficam.")
+	Estilo.rotulo(corpo,fonte,Vector2(0,130),"Selos  %d/4    " % V.selos(st)+"    ".join(PackedStringArray(_nomes_selos())),ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,147),"Medida pronta · 7 rações por trio na praça." if st.has(V.MEDIDA) else "Com os quatro selos, use o torno da oficina para ganhar mais ração.")
+	Estilo.botao(corpo,fonte,Vector2(0,174),Vector2(120,22),"Ir à "+v.local,func() -> void: _guiar(v.local),false)
+	Estilo.botao(corpo,fonte,Vector2(150,174),Vector2(110,22),"Rotas",func() -> void: _ir("rotas"),false)
+	Estilo.botao(corpo,fonte,Vector2(300,174),Vector2(110,22),"Voltar",func() -> void: _ir("planejar"),false)
+
+func _nomes_selos() -> Array:
+	var nomes := []
+	for e in sim.Voltas.VOLTAS:
+		if sim.prog.stats.has(sim.Voltas.VOLTAS[e].marca):
+			nomes.append(Defs.ESTACOES[e])
+	return nomes
+
 func _planejar() -> void:
+	Estilo.botao(corpo,fonte,Vector2(155,-4),Vector2(68,16),"Voltas",func() -> void: _ir("voltas"),false).name = "abrir_voltas"
 	Estilo.botao(corpo,fonte,Vector2(230,-4),Vector2(86,16),"Rotas",func() -> void: _ir("rotas"),false).name = "abrir_rotas"
 	Estilo.botao(corpo,fonte,Vector2(324,-4),Vector2(84,16),"Pesca",func() -> void: _ir("pesqueiros"),false).name = "abrir_pesca"
 	var destaque := Color(1, 0.86, 0.45)

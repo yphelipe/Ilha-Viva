@@ -1,5 +1,5 @@
 extends SceneTree
-## MM26: mesma câmera, hora e céu nas três estações. Uso (xvfb):
+## MM27: mesma câmera, hora e céu nas quatro estações. Uso (xvfb):
 ## godot --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/captura_estacoes.gd -- --saida=/tmp/estacoes
 const Defs = preload("res://scripts/sim/defs.gd")
 var saida: String = "/tmp/estacoes"
@@ -51,13 +51,13 @@ func rodar() -> void:
 	]:
 		s.pos = s._centro(Vector2i(ponto[1],ponto[2]))
 		s.facing = "dir" if ponto[0] == "lago" else ("baixo" if ponto[0] == "folhas" else "cima")
-		for data in [[68,"outono"],[91,"inverno"],[113,"degelo"]]:
+		for data in [[36,"verao"],[68,"outono"],[91,"inverno"],[113,"degelo"]]:
 			s.day = data[0]
 			s.minute = 600.0
 			s.clima = "sol"
 			main.world.redesenhar()
 			await foto(ponto[0]+"_"+data[1])
-	for aba in ["composto","pesqueiros"]:
+	for aba in ["composto","pesqueiros","voltas","planejar"]:
 		s.day = 68 if aba=="composto" else 91
 		main.world.redesenhar()
 		for i in 5:

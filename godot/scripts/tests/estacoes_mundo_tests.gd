@@ -38,18 +38,92 @@ func presente(id: String, sala: String, pe: Vector2i, item: String, qtd: int) ->
 	exigir(int(s.inv.get(item,0))==n+qtd,"Sem duplicar "+id)
 	s.loc = "fazenda"
 
+func primavera_verao() -> void:
+	s.clima_forcado = "sol"
+	apontar(Vector2i(8,12),"baixo","enxada")
+	exigir(s.usar().ok,"Lavrar")
+	s.tool_idx = 2
+	exigir(s.usar().ok,"Semear")
+	s.tool_idx = 3
+	exigir(not s.usar().ok and not s.prog.stats.has("horta_colher"),"Colheita precoce")
+	for i in 4:
+		apontar(Vector2i(8,12),"baixo","regador")
+		exigir(s.usar().ok,"Regar")
+		s.dormir(false)
+	apontar(Vector2i(8,12),"baixo","mao")
+	exigir(s.usar().ok,"Colher")
+	apontar(Vector2i(18,8),"cima","mao")
+	s.ovos_prontos = 2
+	exigir(s.usar().ok and s.Voltas.progresso(s).contains("3/3"),"Ovos")
+	recarregar()
+	s.loc = "mercearia"
+	s.pos = Farm._centro(Vector2i(4,8))
+	s.minute = 600
+	s.inv.adubo = 2147483647
+	s.conversar_com("lucia")
+	exigir(not s.prog.stats.has("volta_horta"),"Prêmio pendente")
+	s.inv.adubo = 0
+	s.loc = "fazenda"
+	presente("lucia","mercearia",Vector2i(4,8),"adubo",2)
+	s.day = 31
+	apontar(Vector2i(19,41),"cima","mao")
+	exigir(s.usar().ok,"Pomar")
+	apontar(Vector2i(93,27),"baixo","mao")
+	exigir(s.usar().ok and s.pescar_resolver(true).ok,"Pesca no mar")
+	apontar(Vector2i(54,19),"cima","mao")
+	s.inv.tomate = 2
+	s.inv.nabo = 1
+	exigir(s.Mesa.servir(s,"lucia") and s.Voltas.progresso(s).contains("3/3"),"Sopa da praça")
+	presente("bento","oficina",Vector2i(8,7),"pedra",3)
+	var falso: Dictionary = s.para_dict()
+	falso.progresso.stats.medida_praca = 31
+	exigir(not Farm.new().de_dict(falso).is_empty(),"Sem torno adiantado")
+
+func bancada() -> void:
+	s.loc = "oficina"
+	s.pos = Farm._centro(Vector2i(2,5))
+	s.facing = "cima"
+	s.minute = 1080
+	exigir(s.contexto().tipo == "ler","Torno fechado")
+	s.minute = 600
+	exigir(s.usar().tipo == "medida","Medida no torno")
+	recarregar()
+	exigir(s.contexto().tipo == "ler" and s.Mesa.racoes(s) == 7,"Medida permanente")
+	s.day = 113
+	exigir(s.Voltas.progresso(s).contains("0/3") and s.Voltas.selos(s.prog.stats)==4,"Selos entre anos")
+	s.conversar_com("bento")
+	s.loc = "mercearia"
+	s.pos = Farm._centro(Vector2i(4,8))
+	s.conversar_com("lucia")
+	var antes := int(s.inv.racao)
+	for id in ["lucia","bento","teo"]:
+		apontar(Vector2i(54,19),"cima","mao")
+		for item in s.Mesa.R.receita(s.Mesa.MENU[id][0]).ing:
+			s.inv[item] = 5
+		exigir(s.Mesa.servir(s,id),"Trio "+id)
+		s.day += 1
+	exigir(s.inv.racao == antes+7,"Rendimento real do trio")
+	recarregar()
+
 func _init() -> void:
+	primavera_verao()
 	s.day = 68
 	s.minute = 600
 	s.clima = "sol"
 	recarregar()
+	var residuos := int(s.composto.residuos)
 	for c in Farm.FOLHAS:
 		apontar(c+Vector2i.UP if c.x == 16 else c+Vector2i.DOWN,"baixo" if c.x == 16 else "cima","mao")
 		exigir(s.contexto().tipo == "folhas","Alvo "+str(c)+" "+str(s.contexto()))
 		exigir(s.usar().ok and not s.folhas_em(c),"Coleta única")
 		recarregar()
 		exigir(not s.folhas_em(c),"Persistência do ponto")
-	exigir(s.composto.residuos == 3,"Rendimento da rota")
+	exigir(s.composto.residuos == residuos + 3,"Rendimento da rota")
+	s.loc = "mercearia"
+	s.pos = Farm._centro(Vector2i(4,8))
+	s.facing = "cima"
+	exigir(s.conversar_com("lucia").get("mesa",false) and not s.prog.stats.has("volta_folhas"),"Memória de verão antes do presente")
+	s.loc = "fazenda"
 	presente("lucia","mercearia",Vector2i(4,8),"semente_batata_doce",2)
 	apontar(Vector2i(17,42),"cima","mao")
 	var adulterado: Dictionary = s.para_dict()
@@ -107,7 +181,8 @@ func _init() -> void:
 					break
 	exigir(gelo == 111,"Bacias de 43 e 68 células")
 	presente("bento","oficina",Vector2i(8,7),"madeira",4)
-	s.day += 112
+	bancada()
+	s.day = 203
 	exigir(s.Voltas.progresso(s).contains("0/3"),"Ano seguinte")
 	print("Gelo ",gelo," margens ",margens)
 	exigir(margens.size()==3,"Três habitats no inverno")
