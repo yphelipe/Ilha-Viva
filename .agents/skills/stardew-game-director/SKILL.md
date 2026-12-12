@@ -22,3 +22,9 @@ Consultar Obsidian/MM29_CAMPO.md. Testar mm29_tests, flow_touch_tests, correio_t
 ## MM30 · Continuidade da vila
 
 Consultar Obsidian/MM30_VILA.md. Rodar mm30_tests e correio_tests. Cruzar a previsão de rotação com a colheita real e recarregar antes do amanhecer de visita. Verificar o lado público dos balcões e as quatro rotas de Ria em ambiente separado. Comparar o lago na mesma câmera, incluindo a perda de textura. Manter RIA_EM_CENA falso e a trava de interiores até autorização de Yan. Reconciliar o saldo remoto antes de qualquer geração.
+
+## Identidade por família e por zona · permanente
+
+Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_ARQUITETONICA.md e Obsidian/MM30_IDENTIDADE.md. Definir história, morador, profissão, bioma, implantação, silhueta e reforma. Para cada cômodo documentar uso, materiais, luz, objetos pessoais e equipamento. Preservar a linguagem e a qualidade de casa_d sem impor seus componentes. Aplicar o mesmo critério a fachadas, móveis, decoração, personagens e ambientes naturais. Justificar reuso neutro e separar substitutos em avaliação.
+
+Conferir tools/familias_mm30.json e rodar python tools/check_identidade_mm30.py. Repetir turnos_mm28.gd com visitante e postos ocupados. Comparar fachada e interior sem legenda no mesmo zoom. Recusar homogeneidade disfarçada por recoloração ou adereços. Exigir procedência PixelLab, orçamento e decisão visual expressa de Yan. Preservar a trava específica de interiores.

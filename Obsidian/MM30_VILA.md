@@ -64,3 +64,6 @@ Repetir com tools/ambientes_mm29.py redirecionado para um JSON temporário e too
 ### Regressão de abertura
 
 A CI de 7ee5a41 apontou a troca do rótulo Crescendo. O contexto conserva esse contrato e envia o detalhe de rega e noites ao HUD. sim_tests, mm04_tests e mm30_tests passaram na repetição local. abertura_mm23.gd agora liga criação, caminhada, primeiro plantio, rega e recarga em cena à política mista, na mesma carreira. Quatro gravações e recargas semanais em disco até o verão, dia 29, com 1754 de caixa. A caminhada até o primeiro canteiro é real. A política posiciona a personagem junto às tarefas no restante da estação.
+
+### Adendo obrigatório
+A análise de homogeneidade e a nova prova de identidade estão em [MM30_IDENTIDADE](MM30_IDENTIDADE.md). As capturas anteriores de interiores nesta página são a base histórica rejeitada por Yan.

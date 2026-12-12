@@ -707,3 +707,7 @@ Branch novo-rpg/mm22c-codex. Origem 3719cd8, jogo 2699030 e 8a87ac9, produção 
 
 ## MM30 · 12/12/2026 · [A horta e a margem](MM30_VILA.md)
 De 18ee2b3 a 361fd6c e 0f67996 na novo-rpg/mm22c-codex. Última consulta 884,6, reserva 300. Conferir CI e boot do commit de evidências. Ria em Amigos, com presença em cena bloqueada. Não ativar o ensaio de salas, o cristal, o baobá, as poses ou o ícone sem autorização.
+
+## MM30 · Adendo obrigatório de identidade · 12/12/2026
+
+968dce1 → 7014644 (diretriz e AGENTS de Jarbas) → 5c0ae83 (materiais por zona). [Estudo, inventário, ensaios e pendências](MM30_IDENTIDADE.md). Rever a prancha sem legenda. Aguardar Yan para novas gerações de interiores e promoção. As famílias permanecem fora do APK. Nenhum crédito consumido no adendo.

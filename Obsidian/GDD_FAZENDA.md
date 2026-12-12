@@ -510,3 +510,7 @@ Ria conversa com a comunidade por cartas opcionais desbloqueadas pela combinaç�
 
 ## MM30 · Do campo à horta
 [Regras, telas e limites](MM30_VILA.md). Na carreira, Amigos → Ria liga observações, clima e feira à rotação permanente de culturas. Convite revogável de rega aos 300 de amizade. As cartas de Bento e Ria têm anexo único. Diário → Hoje orienta a manhã. O cuidado com as aves pode encurtar a incubação. A presença física de Ria e a troca dos interiores aguardam decisão artística.
+
+## Identidade permanente de cada lugar e personagem
+
+Aplicar a [diretriz de identidade arquitetônica e ambiental](DIRETRIZ_PERMANENTE_IDENTIDADE_ARQUITETONICA.md) em toda construção, exterior, reforma, móvel, decoração, personagem e bioma. Manter perspectiva, escala, legibilidade, acabamento e coerência dos pixels. Cada lugar traduz ofício, história, recursos locais, clima e vida de quem o ocupa em silhueta, materiais, luz, objetos e circulação. A casa_d é referência de qualidade. Definir separadamente a identidade de cada cômodo. Justificar reuso pela função. Comparar sem legenda no zoom do jogo e exigir aprovação de Yan antes de promover arte PixelLab. [Prova e contratos MM30](MM30_IDENTIDADE.md).
