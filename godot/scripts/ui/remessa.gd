@@ -63,7 +63,7 @@ func _refazer() -> void:
 		var q: int = int(plano.get(id, 0))
 		var nome := "%s: %d / %d" % [Defs.ITENS[id].nome, q, maximo]
 		if sim.selecionados_em("inv", id) + sim.selecionados_em("remessa", id) > 0:
-			nome += " · %d sel. (+10%%)" % sim.selecao_prevista(plano)
+			nome += " · %d sel. (+10%%)" % sim.selecao_prevista(plano, id)
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), nome)
 		var preco: int = sim.preco_venda(id)
 		var feira := "  (feira)" if preco > int(Defs.ITENS[id].venda) else ""

@@ -195,7 +195,7 @@ func _info_item() -> void:
 		linha.append("energia +%d" % e)
 	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 18), "  ·  ".join(linha), Color(0.9, 0.84, 0.7))
 	var d: Label = Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 29), ItensUi.descricao(sel_item), Color(0.8, 0.74, 0.6))
-	if sel_item == "nabo":
+	if Defs.CROPS.has(sel_item):
 		d.text = "Solo 80+ rende +10% na remessa."
 		if sim.selecionados_em("inv", sel_item) > 0:
 			d.text = "%d sel. +10%% · Normal sai antes." % sim.selecionados_em("inv", sel_item)

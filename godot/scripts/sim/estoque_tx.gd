@@ -70,21 +70,54 @@ static func _confirmar(estoques: Array, saldos: Array, remover_zeros: Array) -> 
 			else:
 				estoque[k] = valores[k]
 
-## MM22-C. Só o subconjunto selecionado tem metadado. Normal = total - selecionado.
-## A primeira cultura usa dois graus. O mapa esparso é indexado pelo compartimento.
-const PRODUTO := "nabo"
+## v21: fonte -> produto -> grau -> quantidade. Normal é sempre o restante.
 const FONTES := ["inv", "despensa", "remessa"]
+const GRAU := "selecionado"
+
+static func cultura(id: String) -> bool:
+	return Defs.CROPS.has(id) and Defs.CROPS[id].item == id
+
+static func quantidade(graus: Dictionary, fonte: String, id: String) -> int:
+	return int(graus.get(fonte, {}).get(id, {}).get(GRAU, 0))
+
+static func _somar(graus: Dictionary, fonte: String, id: String, delta: int) -> void:
+	var n := quantidade(graus, fonte, id) + delta
+	if n > 0:
+		if not graus.has(fonte):
+			graus[fonte] = {}
+		graus[fonte][id] = {GRAU: n}
+	else:
+		graus[fonte].erase(id)
+		if graus[fonte].is_empty():
+			graus.erase(fonte)
 
 static func graus_validos(graus: Variant, d: Variant) -> bool:
 	if not graus is Dictionary:
 		return false
 	for fonte in graus:
-		if not fonte in FONTES or not quantidade_valida(graus[fonte]) or int(graus[fonte]) == 0:
+		if not fonte in FONTES or not graus[fonte] is Dictionary or graus[fonte].is_empty():
 			return false
 		var estoque: Variant = d.get(fonte)
-		if not estoque is Dictionary or not quantidade_valida(estoque.get(PRODUTO)) or int(graus[fonte]) > int(estoque[PRODUTO]):
+		if not estoque is Dictionary:
 			return false
+		for id in graus[fonte]:
+			var lote: Variant = graus[fonte][id]
+			if not id is String or not cultura(id) or not quantidade_valida(estoque.get(id)):
+				return false
+			if not lote is Dictionary or lote.size() != 1 or not quantidade_valida(lote.get(GRAU)):
+				return false
+			if int(lote[GRAU]) <= 0 or int(lote[GRAU]) > int(estoque[id]):
+				return false
 	return true
+
+## Converte v19/20 sem coagir os valores antes da validação.
+static func ler_graus(d: Dictionary) -> Dictionary:
+	if d.has("qualidade"):
+		return d.qualidade.duplicate(true)
+	var graus := {}
+	for fonte in d.get("nabo_selecionado", {}):
+		graus[fonte] = {"nabo": {GRAU: d.nabo_selecionado[fonte]}}
+	return graus
 
 ## Retira normais primeiro. Transferência move os mesmos lotes entre duas
 ## fontes, produção consome graus e cria produto normal salvo colheita explícita.
@@ -99,24 +132,22 @@ static func lotes(s: Object, fontes: Array, sai: Array, entra: Array, mover: boo
 	var p := planejar(estoques, sai, entra)
 	if not p.ok:
 		return p
-	var graus: Dictionary = s.selecionados.duplicate()
+	var graus: Dictionary = s.selecionados.duplicate(true)
 	if not graus_validos(graus, s) or (mover and (fontes.size() != 2 or colher or sai[0] != entra[1] or sai[1] != entra[0])):
 		return _falha("qualidade_invalida")
-	if colher and (fontes != ["inv"] or entra[0].get(PRODUTO) != 1):
+	if colher and (fontes != ["inv"] or entra[0].size() != 1 or not cultura(entra[0].keys()[0]) or entra[0].values()[0] != 1):
 		return _falha("colheita_invalida")
 	for i in fontes.size():
 		var fonte: String = fontes[i]
-		var normais := int(estoques[i].get(PRODUTO, 0)) - int(s.selecionados.get(fonte, 0))
-		var especiais := maxi(0, int(sai[i].get(PRODUTO, 0)) - normais)
-		if especiais > 0:
-			graus[fonte] = int(graus[fonte]) - especiais
-			if graus[fonte] == 0:
-				graus.erase(fonte)
-			if mover:
-				var destino: String = fontes[1-i]
-				graus[destino] = int(graus.get(destino, 0)) + especiais
+		for id in sai[i]:
+			var normais := int(estoques[i].get(id, 0)) - quantidade(s.selecionados, fonte, id)
+			var especiais := maxi(0, int(sai[i][id]) - normais)
+			if especiais > 0:
+				_somar(graus, fonte, id, -especiais)
+				if mover:
+					_somar(graus, fontes[1-i], id, especiais)
 	if colher:
-		graus.inv = int(graus.get("inv", 0)) + 1
+		_somar(graus, "inv", entra[0].keys()[0], 1)
 	if confirmar:
 		_confirmar(estoques, p.valores, esparsos)
 		s.selecionados = graus

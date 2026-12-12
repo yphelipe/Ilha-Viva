@@ -33,7 +33,7 @@ var gold: int = 100
 var energy: int = Defs.ENERGY_MAX
 var water: int = Defs.CAN_CAPACITY
 var tool_idx: int = 0
-var selecionados: Dictionary = {}  # nabo selecionado por compartimento
+var selecionados: Dictionary = {}  # compartimento -> cultura -> grau -> quantidade
 var inv: Dictionary = {"semente_nabo": 12, "nabo": 0, "ovo": 0, "racao": 6}
 var soil: Dictionary = {}                 # Vector2i -> {"lavrado":bool,"molhado":bool,"cultura":String,"idade":int}
 var remessa: Dictionary = {}              # item -> quantidade (vendida ao dormir)
@@ -968,7 +968,7 @@ func contexto() -> Dictionary:
 					return {"tipo": "adubar", "rotulo": "Adubar (%d)" % int(inv.adubo), "ok": true}
 				if not madura and bool(s.get("adubado", false)):
 					return {"tipo": "colher", "rotulo": "Crescendo (adubado)", "ok": false}
-				return {"tipo": "colher", "rotulo": ("Colher nabo selecionado" if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
+				return {"tipo": "colher", "rotulo": ("Colher %s (+10%%)" % String(Defs.CROPS[cu].nome).to_lower() if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
 			var ave_id: int = ave_no_alvo()
 			if ave_id >= 0:
 				var perfil: Dictionary = aves[ave_id] if ave_id < aves.size() else Aves.nova(ave_id)
@@ -1154,10 +1154,10 @@ func _cabe_ouro(qtd: int) -> bool:
 	return gold >= 0 and qtd >= 0 and qtd <= MAX_OURO - gold
 
 func _selecao(s: Dictionary) -> bool:
-	return s.cultura == EstoqueTx.PRODUTO and ManejoSolo.saude(s) >= ManejoSolo.LIMIAR_RETENCAO
+	return EstoqueTx.cultura(s.cultura) and ManejoSolo.saude(s) >= ManejoSolo.LIMIAR_RETENCAO
 
 func selecionados_em(fonte: String, item: String) -> int:
-	return int(selecionados.get(fonte, 0)) if item == EstoqueTx.PRODUTO else 0
+	return EstoqueTx.quantidade(selecionados, fonte, item)
 
 ## A pilha deve caber inteira antes de tocar no mundo ou conceder XP.
 func _receber(id: String, n: int, selecionado: bool = false) -> bool:
@@ -1217,7 +1217,7 @@ func usar() -> Dictionary:
 			if not _receber(Defs.CROPS[cu].item, 1, especial):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			if especial:
-				log.append("aviso:Nabo selecionado! +10% na remessa.")
+				log.append("aviso:%s de seleção! +10%% na remessa." % Defs.CROPS[cu].nome)
 			ManejoSolo.colher(s, cu)
 			Compostagem.colher(composto)
 			s.cultura = ""
@@ -1346,19 +1346,19 @@ func _plano_remessa(plano: Dictionary) -> Dictionary:
 	if not tx.ok:
 		return tx
 	for k in plano:
-		total += _valor_lotes(k, int(plano[k]), int(tx.graus.get("remessa", 0)))
+		total += _valor_lotes(k, int(plano[k]), EstoqueTx.quantidade(tx.graus, "remessa", k))
 	return {"ok": true, "valor": total, "retiradas": retiradas, "entradas": entradas, "graus": tx.graus}
 
 ## O trecho selecionado ocupa as últimas posições da mesma curva de demanda.
 func _valor_lotes(id: String, qtd: int, especiais: int) -> int:
 	var total := valor_item(id, qtd)
-	if id != EstoqueTx.PRODUTO or especiais == 0:
+	if not EstoqueTx.cultura(id) or especiais == 0:
 		return total
 	var trecho := total - valor_item(id, qtd - especiais)
 	return total + trecho / 10
 
-func selecao_prevista(plano: Dictionary) -> int:
-	return int(_plano_remessa(plano).get("graus", {}).get("remessa", 0))
+func selecao_prevista(plano: Dictionary, id: String) -> int:
+	return EstoqueTx.quantidade(_plano_remessa(plano).get("graus", {}), "remessa", id)
 
 func cotar_remessa(plano: Dictionary) -> int:
 	var p: Dictionary = _plano_remessa(plano)
@@ -1748,7 +1748,7 @@ func cotacao_receita(id: String, lotes: Variant = 1, usar_despensa: bool = false
 		var unidades: int = int(r.ing[k]) * int(lotes)
 		# Cotação independente de uma remessa hipotética, com saturação e feira.
 		var especiais := 0
-		if k == EstoqueTx.PRODUTO and not selecionados.is_empty():
+		if EstoqueTx.cultura(k) and not selecionados.is_empty():
 			var restante := unidades
 			for fonte in (["inv", "despensa"] if usar_despensa else ["inv"]):
 				var total := int(get(fonte).get(k, 0))
@@ -2449,17 +2449,17 @@ func para_dict() -> Dictionary:
 		d.premios = prog.premios.duplicate()
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
-	if not selecionados.is_empty():
-		d.versao = Defs.SAVE_VERSION_QUALIDADE
-		d.nabo_selecionado = selecionados.duplicate()
-		if not d.has("revisoes_salas"):
-			d.revisoes_salas = {}
 	if not beneficio.is_empty():
 		d.versao = Defs.SAVE_VERSION_BANCADAS
 		if not d.has("revisoes_salas"):
 			d.revisoes_salas = {}
 		for lote in d.beneficio:
 			lote.qtd = ObrasProp.ben_saida(lote)
+	if not selecionados.is_empty():
+		d.versao = Defs.SAVE_VERSION_LOTES
+		d.qualidade = selecionados.duplicate(true)
+		if not d.has("revisoes_salas"):
+			d.revisoes_salas = {}
 	return d
 
 ## Valida um dicionário de save SEM tocar no estado. Devolve "" se válido, senão o motivo.
@@ -2469,7 +2469,7 @@ static func validar(d: Variant) -> String:
 	for k in ["versao", "dia", "minuto", "ouro", "energia", "agua", "ferramenta", "inv", "remessa", "ovos", "galinhas", "loc", "pos", "facing", "solo"]:
 		if not d.has(k):
 			return "campo ausente: " + k
-	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS, Defs.SAVE_VERSION_QUALIDADE, Defs.SAVE_VERSION_BANCADAS]:
+	if not EstoqueTx.quantidade_valida(d.versao) or not int(d.versao) in [1, 2, 3, 4, 5, 6, 7, 8, Defs.SAVE_VERSION, Defs.SAVE_VERSION_PLANTAS, Defs.SAVE_VERSION_CARREIRA, Defs.SAVE_VERSION_OBRAS, Defs.SAVE_VERSION_AVATAR, Defs.SAVE_VERSION_ESTOQUE, Defs.SAVE_VERSION_CRIAS, Defs.SAVE_VERSION_MANEJO, Defs.SAVE_VERSION_PROFISSOES, Defs.SAVE_VERSION_PREMIOS, Defs.SAVE_VERSION_QUALIDADE, Defs.SAVE_VERSION_BANCADAS, Defs.SAVE_VERSION_LOTES]:
 		return "versao desconhecida: %s" % str(d.versao)
 	if d.has("avatar") or int(d.versao) == Defs.SAVE_VERSION_AVATAR:
 		if int(d.versao) < Defs.SAVE_VERSION_AVATAR or not d.get("avatar") is String or not Avatares.disponivel(String(d.avatar)):
@@ -2600,7 +2600,12 @@ static func validar(d: Variant) -> String:
 	if pg != "":
 		return pg
 	if d.has("nabo_selecionado") or int(d.versao) == Defs.SAVE_VERSION_QUALIDADE:
-		if int(d.versao) < Defs.SAVE_VERSION_QUALIDADE or not EstoqueTx.graus_validos(d.get("nabo_selecionado"), d) or d.nabo_selecionado.is_empty():
+		if d.has("qualidade") or not int(d.versao) in [Defs.SAVE_VERSION_QUALIDADE, Defs.SAVE_VERSION_BANCADAS] or not d.get("nabo_selecionado") is Dictionary or d.nabo_selecionado.is_empty():
+			return "qualidade legada invalida"
+		if not EstoqueTx.graus_validos(EstoqueTx.ler_graus(d), d):
+			return "qualidade legada divergente"
+	if d.has("qualidade") or int(d.versao) == Defs.SAVE_VERSION_LOTES:
+		if int(d.versao) != Defs.SAVE_VERSION_LOTES or not EstoqueTx.graus_validos(d.get("qualidade"), d) or d.qualidade.is_empty():
 			return "qualidade invalida"
 	if d.has("premios") or int(d.versao) == Defs.SAVE_VERSION_PREMIOS:
 		if int(d.versao) < Defs.SAVE_VERSION_PREMIOS or not Progresso.premios_validos(d.get("premios"), d.get("progresso", {})):
@@ -2669,7 +2674,7 @@ static func validar(d: Variant) -> String:
 			var vr: Variant = d.recursos_colhidos[k]
 			if not k is String or not (vr is int or vr is float) or int(vr) < 1 or int(vr) > 100000:
 				return "recurso coletado invalido"
-	if int(d.versao) == Defs.SAVE_VERSION_BANCADAS:
+	if int(d.versao) == Defs.SAVE_VERSION_BANCADAS or (int(d.versao) > Defs.SAVE_VERSION_BANCADAS and d.get("beneficio") is Array and not d.beneficio.is_empty()):
 		if not d.get("beneficio") is Array or d.beneficio.is_empty() or not ObrasProp.pronta(d.get("obras", {}), "reforma_cabana"):
 			return "bancadas sem casa de beneficiamento"
 	if d.has("beneficio"):
@@ -2736,9 +2741,11 @@ func de_dict(d: Variant) -> String:
 	for k in d.get("mercado", {}):
 		mercado[String(k)] = int(d.mercado[k])
 	day = int(d.dia); minute = float(d.minuto); gold = int(d.ouro); energy = int(d.energia); water = int(d.agua); tool_idx = int(d.ferramenta)
-	selecionados = {}
-	for fonte in d.get("nabo_selecionado", {}):
-		selecionados[fonte] = int(d.nabo_selecionado[fonte])
+	selecionados = EstoqueTx.ler_graus(d)
+	for fonte in selecionados:
+		for id in selecionados[fonte]:
+			var lote: Dictionary = selecionados[fonte][id]
+			lote[EstoqueTx.GRAU] = int(lote[EstoqueTx.GRAU])
 	inv = {"semente_nabo": 0, "nabo": 0, "ovo": 0, "racao": 0}
 	for k in d.inv.keys():
 		inv[k] = int(d.inv[k])

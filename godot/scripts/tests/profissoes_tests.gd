@@ -155,7 +155,7 @@ func rodar() -> void:
 	combinado._eventos_amizade()
 	var completo: Dictionary = combinado.para_dict()
 	var retomado = F.new()
-	check(completo.versao == 19 and completo.premios.has("teo_amigo") and retomado.de_dict(JSON.parse_string(JSON.stringify(completo))) == "" and retomado.para_dict() == completo, "v19 preserva prêmio, narrativa e subsistemas de v17")
+	check(completo.versao == 21 and completo.premios.has("teo_amigo") and retomado.de_dict(JSON.parse_string(JSON.stringify(completo))) == "" and retomado.para_dict() == completo, "v21 preserva prêmio, narrativa e subsistemas de v17")
 	antes = l.para_dict()
 	for id in ["inexistente", 123, null]:
 		var avatar_ruim: Dictionary = d.duplicate(true)
