@@ -1,0 +1,4058 @@
+{
+ "animals/zebu_f1/Idle_rotations_east": {
+  "w": 27,
+  "h": 26,
+  "area": 456,
+  "base": 44,
+  "apoio_x": [
+   24,
+   26
+  ],
+  "contato": 3,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/Idle_rotations_north": {
+  "w": 18,
+  "h": 28,
+  "area": 332,
+  "base": 44,
+  "apoio_x": [
+   24,
+   24
+  ],
+  "contato": 1,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/Idle_rotations_south": {
+  "w": 27,
+  "h": 26,
+  "area": 438,
+  "base": 44,
+  "apoio_x": [
+   17,
+   25
+  ],
+  "contato": 6,
+  "cores": 38,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/Idle_rotations_west": {
+  "w": 27,
+  "h": 27,
+  "area": 443,
+  "base": 44,
+  "apoio_x": [
+   29,
+   32
+  ],
+  "contato": 4,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_00": {
+  "w": 26,
+  "h": 26,
+  "area": 438,
+  "base": 44,
+  "apoio_x": [
+   15,
+   32
+  ],
+  "contato": 9,
+  "cores": 26,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_01": {
+  "w": 26,
+  "h": 26,
+  "area": 443,
+  "base": 44,
+  "apoio_x": [
+   14,
+   30
+  ],
+  "contato": 7,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_02": {
+  "w": 27,
+  "h": 26,
+  "area": 421,
+  "base": 44,
+  "apoio_x": [
+   13,
+   29
+  ],
+  "contato": 6,
+  "cores": 26,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_03": {
+  "w": 27,
+  "h": 27,
+  "area": 421,
+  "base": 44,
+  "apoio_x": [
+   26,
+   28
+  ],
+  "contato": 3,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_04": {
+  "w": 28,
+  "h": 27,
+  "area": 433,
+  "base": 44,
+  "apoio_x": [
+   26,
+   28
+  ],
+  "contato": 3,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_05": {
+  "w": 28,
+  "h": 27,
+  "area": 443,
+  "base": 44,
+  "apoio_x": [
+   25,
+   27
+  ],
+  "contato": 3,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_06": {
+  "w": 27,
+  "h": 27,
+  "area": 441,
+  "base": 44,
+  "apoio_x": [
+   23,
+   25
+  ],
+  "contato": 3,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/east_07": {
+  "w": 27,
+  "h": 27,
+  "area": 431,
+  "base": 44,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_00": {
+  "w": 20,
+  "h": 28,
+  "area": 324,
+  "base": 44,
+  "apoio_x": [
+   17,
+   19
+  ],
+  "contato": 3,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_01": {
+  "w": 18,
+  "h": 28,
+  "area": 323,
+  "base": 44,
+  "apoio_x": [
+   18,
+   18
+  ],
+  "contato": 1,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_02": {
+  "w": 18,
+  "h": 28,
+  "area": 325,
+  "base": 44,
+  "apoio_x": [
+   18,
+   25
+  ],
+  "contato": 4,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_03": {
+  "w": 18,
+  "h": 29,
+  "area": 322,
+  "base": 44,
+  "apoio_x": [
+   23,
+   25
+  ],
+  "contato": 3,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_04": {
+  "w": 18,
+  "h": 28,
+  "area": 306,
+  "base": 44,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_05": {
+  "w": 18,
+  "h": 26,
+  "area": 291,
+  "base": 44,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_06": {
+  "w": 18,
+  "h": 26,
+  "area": 296,
+  "base": 44,
+  "apoio_x": [
+   23,
+   25
+  ],
+  "contato": 3,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/north_07": {
+  "w": 20,
+  "h": 27,
+  "area": 328,
+  "base": 44,
+  "apoio_x": [
+   18,
+   25
+  ],
+  "contato": 6,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_00": {
+  "w": 27,
+  "h": 25,
+  "area": 432,
+  "base": 44,
+  "apoio_x": [
+   15,
+   17
+  ],
+  "contato": 3,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_01": {
+  "w": 27,
+  "h": 25,
+  "area": 435,
+  "base": 44,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_02": {
+  "w": 27,
+  "h": 26,
+  "area": 448,
+  "base": 44,
+  "apoio_x": [
+   17,
+   19
+  ],
+  "contato": 3,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_03": {
+  "w": 26,
+  "h": 25,
+  "area": 445,
+  "base": 44,
+  "apoio_x": [
+   18,
+   23
+  ],
+  "contato": 6,
+  "cores": 33,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_04": {
+  "w": 26,
+  "h": 26,
+  "area": 447,
+  "base": 44,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 32,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_05": {
+  "w": 26,
+  "h": 26,
+  "area": 455,
+  "base": 44,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_06": {
+  "w": 27,
+  "h": 26,
+  "area": 453,
+  "base": 44,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/south_07": {
+  "w": 27,
+  "h": 26,
+  "area": 448,
+  "base": 44,
+  "apoio_x": [
+   23,
+   25
+  ],
+  "contato": 3,
+  "cores": 34,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_00": {
+  "w": 29,
+  "h": 24,
+  "area": 444,
+  "base": 44,
+  "apoio_x": [
+   21,
+   34
+  ],
+  "contato": 7,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_01": {
+  "w": 29,
+  "h": 24,
+  "area": 450,
+  "base": 44,
+  "apoio_x": [
+   20,
+   34
+  ],
+  "contato": 7,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_02": {
+  "w": 30,
+  "h": 23,
+  "area": 459,
+  "base": 44,
+  "apoio_x": [
+   19,
+   31
+  ],
+  "contato": 6,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_03": {
+  "w": 30,
+  "h": 24,
+  "area": 467,
+  "base": 44,
+  "apoio_x": [
+   18,
+   30
+  ],
+  "contato": 5,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_04": {
+  "w": 29,
+  "h": 24,
+  "area": 454,
+  "base": 44,
+  "apoio_x": [
+   16,
+   28
+  ],
+  "contato": 6,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_05": {
+  "w": 30,
+  "h": 24,
+  "area": 469,
+  "base": 44,
+  "apoio_x": [
+   15,
+   29
+  ],
+  "contato": 8,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_06": {
+  "w": 30,
+  "h": 23,
+  "area": 452,
+  "base": 44,
+  "apoio_x": [
+   17,
+   31
+  ],
+  "contato": 8,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "animals/zebu_f1/anim_walk/west_07": {
+  "w": 29,
+  "h": 24,
+  "area": 444,
+  "base": 44,
+  "apoio_x": [
+   19,
+   33
+  ],
+  "contato": 8,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_east": {
+  "w": 14,
+  "h": 28,
+  "area": 259,
+  "base": 30,
+  "apoio_x": [
+   14,
+   18
+  ],
+  "contato": 5,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_north": {
+  "w": 16,
+  "h": 28,
+  "area": 324,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 9,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_north-east": {
+  "w": 14,
+  "h": 28,
+  "area": 293,
+  "base": 30,
+  "apoio_x": [
+   15,
+   20
+  ],
+  "contato": 6,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_north-west": {
+  "w": 14,
+  "h": 28,
+  "area": 293,
+  "base": 30,
+  "apoio_x": [
+   11,
+   16
+  ],
+  "contato": 6,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_south": {
+  "w": 16,
+  "h": 28,
+  "area": 314,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 7,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_south-east": {
+  "w": 14,
+  "h": 28,
+  "area": 303,
+  "base": 30,
+  "apoio_x": [
+   12,
+   16
+  ],
+  "contato": 5,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_south-west": {
+  "w": 14,
+  "h": 28,
+  "area": 303,
+  "base": 30,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/Idle_rotations_west": {
+  "w": 14,
+  "h": 28,
+  "area": 259,
+  "base": 30,
+  "apoio_x": [
+   13,
+   17
+  ],
+  "contato": 5,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_00": {
+  "w": 15,
+  "h": 27,
+  "area": 286,
+  "base": 34,
+  "apoio_x": [
+   23,
+   24
+  ],
+  "contato": 2,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_01": {
+  "w": 14,
+  "h": 27,
+  "area": 261,
+  "base": 34,
+  "apoio_x": [
+   16,
+   22
+  ],
+  "contato": 7,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_02": {
+  "w": 14,
+  "h": 28,
+  "area": 261,
+  "base": 34,
+  "apoio_x": [
+   17,
+   19
+  ],
+  "contato": 3,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_03": {
+  "w": 15,
+  "h": 27,
+  "area": 299,
+  "base": 33,
+  "apoio_x": [
+   14,
+   23
+  ],
+  "contato": 3,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_04": {
+  "w": 17,
+  "h": 27,
+  "area": 303,
+  "base": 34,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_05": {
+  "w": 15,
+  "h": 27,
+  "area": 282,
+  "base": 34,
+  "apoio_x": [
+   18,
+   22
+  ],
+  "contato": 5,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_06": {
+  "w": 14,
+  "h": 28,
+  "area": 265,
+  "base": 34,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/east_07": {
+  "w": 15,
+  "h": 28,
+  "area": 272,
+  "base": 34,
+  "apoio_x": [
+   15,
+   15
+  ],
+  "contato": 1,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_00": {
+  "w": 16,
+  "h": 29,
+  "area": 323,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_01": {
+  "w": 16,
+  "h": 29,
+  "area": 329,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_02": {
+  "w": 16,
+  "h": 28,
+  "area": 317,
+  "base": 34,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_03": {
+  "w": 16,
+  "h": 29,
+  "area": 337,
+  "base": 34,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_04": {
+  "w": 16,
+  "h": 29,
+  "area": 322,
+  "base": 34,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_05": {
+  "w": 16,
+  "h": 29,
+  "area": 328,
+  "base": 34,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_06": {
+  "w": 16,
+  "h": 28,
+  "area": 323,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/north_07": {
+  "w": 16,
+  "h": 29,
+  "area": 339,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_00": {
+  "w": 18,
+  "h": 28,
+  "area": 318,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 5,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_01": {
+  "w": 16,
+  "h": 28,
+  "area": 307,
+  "base": 34,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_02": {
+  "w": 14,
+  "h": 28,
+  "area": 309,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 5,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_03": {
+  "w": 14,
+  "h": 28,
+  "area": 309,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 5,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_04": {
+  "w": 14,
+  "h": 28,
+  "area": 305,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 5,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_05": {
+  "w": 14,
+  "h": 28,
+  "area": 307,
+  "base": 34,
+  "apoio_x": [
+   16,
+   24
+  ],
+  "contato": 3,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_06": {
+  "w": 14,
+  "h": 27,
+  "area": 300,
+  "base": 34,
+  "apoio_x": [
+   16,
+   25
+  ],
+  "contato": 4,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/south_07": {
+  "w": 16,
+  "h": 27,
+  "area": 308,
+  "base": 34,
+  "apoio_x": [
+   16,
+   24
+  ],
+  "contato": 5,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_00": {
+  "w": 15,
+  "h": 27,
+  "area": 286,
+  "base": 34,
+  "apoio_x": [
+   13,
+   17
+  ],
+  "contato": 5,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_01": {
+  "w": 14,
+  "h": 27,
+  "area": 252,
+  "base": 34,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_02": {
+  "w": 14,
+  "h": 28,
+  "area": 258,
+  "base": 34,
+  "apoio_x": [
+   18,
+   22
+  ],
+  "contato": 5,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_03": {
+  "w": 14,
+  "h": 28,
+  "area": 268,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_04": {
+  "w": 14,
+  "h": 26,
+  "area": 265,
+  "base": 33,
+  "apoio_x": [
+   13,
+   25
+  ],
+  "contato": 7,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_05": {
+  "w": 14,
+  "h": 26,
+  "area": 250,
+  "base": 33,
+  "apoio_x": [
+   15,
+   23
+  ],
+  "contato": 7,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_06": {
+  "w": 14,
+  "h": 28,
+  "area": 244,
+  "base": 34,
+  "apoio_x": [
+   19,
+   20
+  ],
+  "contato": 2,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "candidatos/ria_mm29/anim_walk/west_07": {
+  "w": 14,
+  "h": 28,
+  "area": 277,
+  "base": 34,
+  "apoio_x": [
+   14,
+   17
+  ],
+  "contato": 4,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_east": {
+  "w": 17,
+  "h": 28,
+  "area": 267,
+  "base": 30,
+  "apoio_x": [
+   14,
+   18
+  ],
+  "contato": 5,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_north": {
+  "w": 18,
+  "h": 28,
+  "area": 354,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 9,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_north-east": {
+  "w": 17,
+  "h": 28,
+  "area": 305,
+  "base": 30,
+  "apoio_x": [
+   15,
+   20
+  ],
+  "contato": 6,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_north-west": {
+  "w": 17,
+  "h": 28,
+  "area": 301,
+  "base": 30,
+  "apoio_x": [
+   11,
+   16
+  ],
+  "contato": 6,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_south": {
+  "w": 18,
+  "h": 28,
+  "area": 346,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 7,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_south-east": {
+  "w": 18,
+  "h": 28,
+  "area": 326,
+  "base": 30,
+  "apoio_x": [
+   12,
+   16
+  ],
+  "contato": 5,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_south-west": {
+  "w": 18,
+  "h": 28,
+  "area": 334,
+  "base": 30,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 24,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/Idle_rotations_west": {
+  "w": 17,
+  "h": 28,
+  "area": 266,
+  "base": 30,
+  "apoio_x": [
+   13,
+   17
+  ],
+  "contato": 5,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_00": {
+  "w": 17,
+  "h": 28,
+  "area": 278,
+  "base": 34,
+  "apoio_x": [
+   15,
+   23
+  ],
+  "contato": 9,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_01": {
+  "w": 17,
+  "h": 27,
+  "area": 281,
+  "base": 33,
+  "apoio_x": [
+   15,
+   25
+  ],
+  "contato": 11,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_02": {
+  "w": 18,
+  "h": 27,
+  "area": 296,
+  "base": 34,
+  "apoio_x": [
+   13,
+   14
+  ],
+  "contato": 2,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_03": {
+  "w": 17,
+  "h": 28,
+  "area": 294,
+  "base": 34,
+  "apoio_x": [
+   14,
+   15
+  ],
+  "contato": 2,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_04": {
+  "w": 17,
+  "h": 28,
+  "area": 264,
+  "base": 34,
+  "apoio_x": [
+   16,
+   20
+  ],
+  "contato": 5,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_05": {
+  "w": 17,
+  "h": 28,
+  "area": 281,
+  "base": 34,
+  "apoio_x": [
+   18,
+   22
+  ],
+  "contato": 5,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_06": {
+  "w": 17,
+  "h": 26,
+  "area": 291,
+  "base": 33,
+  "apoio_x": [
+   14,
+   25
+  ],
+  "contato": 5,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/east_07": {
+  "w": 17,
+  "h": 28,
+  "area": 289,
+  "base": 34,
+  "apoio_x": [
+   17,
+   21
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_00": {
+  "w": 18,
+  "h": 27,
+  "area": 312,
+  "base": 33,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_01": {
+  "w": 18,
+  "h": 27,
+  "area": 313,
+  "base": 33,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_02": {
+  "w": 18,
+  "h": 26,
+  "area": 321,
+  "base": 33,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_03": {
+  "w": 18,
+  "h": 27,
+  "area": 318,
+  "base": 33,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_04": {
+  "w": 18,
+  "h": 26,
+  "area": 312,
+  "base": 33,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_05": {
+  "w": 18,
+  "h": 26,
+  "area": 312,
+  "base": 33,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_06": {
+  "w": 18,
+  "h": 27,
+  "area": 323,
+  "base": 33,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/north_07": {
+  "w": 18,
+  "h": 25,
+  "area": 307,
+  "base": 32,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 8,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_00": {
+  "w": 18,
+  "h": 28,
+  "area": 335,
+  "base": 34,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_01": {
+  "w": 18,
+  "h": 28,
+  "area": 339,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 6,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_02": {
+  "w": 18,
+  "h": 27,
+  "area": 324,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_03": {
+  "w": 18,
+  "h": 27,
+  "area": 314,
+  "base": 34,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_04": {
+  "w": 18,
+  "h": 27,
+  "area": 316,
+  "base": 34,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_05": {
+  "w": 18,
+  "h": 27,
+  "area": 313,
+  "base": 34,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_06": {
+  "w": 18,
+  "h": 26,
+  "area": 322,
+  "base": 33,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 6,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/south_07": {
+  "w": 18,
+  "h": 28,
+  "area": 333,
+  "base": 34,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_00": {
+  "w": 17,
+  "h": 27,
+  "area": 280,
+  "base": 34,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_01": {
+  "w": 17,
+  "h": 27,
+  "area": 279,
+  "base": 33,
+  "apoio_x": [
+   17,
+   24
+  ],
+  "contato": 4,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_02": {
+  "w": 17,
+  "h": 27,
+  "area": 276,
+  "base": 33,
+  "apoio_x": [
+   18,
+   23
+  ],
+  "contato": 6,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_03": {
+  "w": 17,
+  "h": 27,
+  "area": 271,
+  "base": 34,
+  "apoio_x": [
+   19,
+   22
+  ],
+  "contato": 4,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_04": {
+  "w": 17,
+  "h": 26,
+  "area": 278,
+  "base": 34,
+  "apoio_x": [
+   18,
+   23
+  ],
+  "contato": 6,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_05": {
+  "w": 17,
+  "h": 27,
+  "area": 278,
+  "base": 34,
+  "apoio_x": [
+   18,
+   22
+  ],
+  "contato": 5,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_06": {
+  "w": 17,
+  "h": 27,
+  "area": 273,
+  "base": 33,
+  "apoio_x": [
+   19,
+   21
+  ],
+  "contato": 3,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "candidatos/soa_mm31/anim_walk/west_07": {
+  "w": 17,
+  "h": 27,
+  "area": 275,
+  "base": 33,
+  "apoio_x": [
+   18,
+   21
+  ],
+  "contato": 4,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "characters/bento/Idle_rotations_north": {
+  "w": 17,
+  "h": 28,
+  "area": 356,
+  "base": 34,
+  "apoio_x": [
+   16,
+   24
+  ],
+  "contato": 8,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/Idle_rotations_south": {
+  "w": 18,
+  "h": 29,
+  "area": 361,
+  "base": 34,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/Idle_rotations_west": {
+  "w": 13,
+  "h": 28,
+  "area": 285,
+  "base": 34,
+  "apoio_x": [
+   17,
+   22
+  ],
+  "contato": 6,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_00": {
+  "w": 17,
+  "h": 29,
+  "area": 352,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 6,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_01": {
+  "w": 17,
+  "h": 30,
+  "area": 347,
+  "base": 35,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 11,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_02": {
+  "w": 18,
+  "h": 29,
+  "area": 343,
+  "base": 35,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 11,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_03": {
+  "w": 19,
+  "h": 29,
+  "area": 358,
+  "base": 35,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 11,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_04": {
+  "w": 18,
+  "h": 29,
+  "area": 353,
+  "base": 35,
+  "apoio_x": [
+   17,
+   24
+  ],
+  "contato": 8,
+  "cores": 11,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_05": {
+  "w": 18,
+  "h": 29,
+  "area": 349,
+  "base": 35,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 10,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_06": {
+  "w": 17,
+  "h": 29,
+  "area": 353,
+  "base": 35,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 11,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/north_07": {
+  "w": 17,
+  "h": 29,
+  "area": 345,
+  "base": 35,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 11,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/south_01": {
+  "w": 22,
+  "h": 29,
+  "area": 376,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/south_02": {
+  "w": 19,
+  "h": 29,
+  "area": 375,
+  "base": 34,
+  "apoio_x": [
+   22,
+   25
+  ],
+  "contato": 4,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/south_03": {
+  "w": 18,
+  "h": 29,
+  "area": 361,
+  "base": 34,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/south_04": {
+  "w": 18,
+  "h": 29,
+  "area": 365,
+  "base": 35,
+  "apoio_x": [
+   22,
+   25
+  ],
+  "contato": 4,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/south_05": {
+  "w": 20,
+  "h": 29,
+  "area": 374,
+  "base": 34,
+  "apoio_x": [
+   22,
+   25
+  ],
+  "contato": 4,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/south_06": {
+  "w": 21,
+  "h": 29,
+  "area": 379,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 12,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_00": {
+  "w": 14,
+  "h": 28,
+  "area": 288,
+  "base": 34,
+  "apoio_x": [
+   19,
+   22
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_01": {
+  "w": 16,
+  "h": 28,
+  "area": 320,
+  "base": 34,
+  "apoio_x": [
+   13,
+   17
+  ],
+  "contato": 5,
+  "cores": 16,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_02": {
+  "w": 15,
+  "h": 28,
+  "area": 300,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_03": {
+  "w": 13,
+  "h": 28,
+  "area": 274,
+  "base": 34,
+  "apoio_x": [
+   19,
+   22
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_04": {
+  "w": 13,
+  "h": 28,
+  "area": 271,
+  "base": 34,
+  "apoio_x": [
+   22,
+   24
+  ],
+  "contato": 3,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_05": {
+  "w": 13,
+  "h": 28,
+  "area": 271,
+  "base": 34,
+  "apoio_x": [
+   20,
+   21
+  ],
+  "contato": 2,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_06": {
+  "w": 15,
+  "h": 28,
+  "area": 303,
+  "base": 34,
+  "apoio_x": [
+   14,
+   17
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/bento/anim_walk/west_07": {
+  "w": 16,
+  "h": 28,
+  "area": 308,
+  "base": 34,
+  "apoio_x": [
+   16,
+   20
+  ],
+  "contato": 5,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_east": {
+  "w": 17,
+  "h": 28,
+  "area": 277,
+  "base": 30,
+  "apoio_x": [
+   14,
+   18
+  ],
+  "contato": 5,
+  "cores": 38,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_north": {
+  "w": 18,
+  "h": 28,
+  "area": 340,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 9,
+  "cores": 24,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_north-east": {
+  "w": 17,
+  "h": 28,
+  "area": 306,
+  "base": 30,
+  "apoio_x": [
+   15,
+   20
+  ],
+  "contato": 6,
+  "cores": 31,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_north-west": {
+  "w": 17,
+  "h": 28,
+  "area": 301,
+  "base": 30,
+  "apoio_x": [
+   11,
+   16
+  ],
+  "contato": 6,
+  "cores": 31,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_south": {
+  "w": 18,
+  "h": 28,
+  "area": 349,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 7,
+  "cores": 37,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_south-east": {
+  "w": 18,
+  "h": 28,
+  "area": 331,
+  "base": 30,
+  "apoio_x": [
+   12,
+   16
+  ],
+  "contato": 5,
+  "cores": 44,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_south-west": {
+  "w": 18,
+  "h": 28,
+  "area": 341,
+  "base": 30,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 43,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/Idle_rotations_west": {
+  "w": 17,
+  "h": 28,
+  "area": 276,
+  "base": 30,
+  "apoio_x": [
+   13,
+   17
+  ],
+  "contato": 5,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_00": {
+  "w": 17,
+  "h": 28,
+  "area": 277,
+  "base": 34,
+  "apoio_x": [
+   18,
+   22
+  ],
+  "contato": 5,
+  "cores": 38,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_01": {
+  "w": 16,
+  "h": 29,
+  "area": 293,
+  "base": 34,
+  "apoio_x": [
+   17,
+   24
+  ],
+  "contato": 6,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_02": {
+  "w": 17,
+  "h": 28,
+  "area": 291,
+  "base": 34,
+  "apoio_x": [
+   15,
+   25
+  ],
+  "contato": 6,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_03": {
+  "w": 18,
+  "h": 27,
+  "area": 289,
+  "base": 34,
+  "apoio_x": [
+   14,
+   26
+  ],
+  "contato": 6,
+  "cores": 41,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_04": {
+  "w": 18,
+  "h": 28,
+  "area": 286,
+  "base": 34,
+  "apoio_x": [
+   16,
+   25
+  ],
+  "contato": 7,
+  "cores": 34,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_05": {
+  "w": 17,
+  "h": 28,
+  "area": 276,
+  "base": 34,
+  "apoio_x": [
+   18,
+   23
+  ],
+  "contato": 6,
+  "cores": 39,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_06": {
+  "w": 16,
+  "h": 29,
+  "area": 289,
+  "base": 34,
+  "apoio_x": [
+   17,
+   21
+  ],
+  "contato": 5,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_07": {
+  "w": 19,
+  "h": 28,
+  "area": 306,
+  "base": 34,
+  "apoio_x": [
+   16,
+   24
+  ],
+  "contato": 6,
+  "cores": 37,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/east_08": {
+  "w": 17,
+  "h": 28,
+  "area": 302,
+  "base": 34,
+  "apoio_x": [
+   16,
+   25
+  ],
+  "contato": 7,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_00": {
+  "w": 18,
+  "h": 28,
+  "area": 340,
+  "base": 34,
+  "apoio_x": [
+   15,
+   24
+  ],
+  "contato": 9,
+  "cores": 24,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_01": {
+  "w": 18,
+  "h": 28,
+  "area": 332,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 7,
+  "cores": 25,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_02": {
+  "w": 18,
+  "h": 28,
+  "area": 324,
+  "base": 33,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_03": {
+  "w": 18,
+  "h": 29,
+  "area": 306,
+  "base": 34,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_04": {
+  "w": 18,
+  "h": 28,
+  "area": 299,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_05": {
+  "w": 18,
+  "h": 28,
+  "area": 320,
+  "base": 34,
+  "apoio_x": [
+   15,
+   23
+  ],
+  "contato": 8,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_06": {
+  "w": 18,
+  "h": 29,
+  "area": 318,
+  "base": 34,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_07": {
+  "w": 18,
+  "h": 28,
+  "area": 304,
+  "base": 33,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 23,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/north_08": {
+  "w": 18,
+  "h": 28,
+  "area": 301,
+  "base": 34,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 24,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_00": {
+  "w": 18,
+  "h": 28,
+  "area": 349,
+  "base": 34,
+  "apoio_x": [
+   15,
+   24
+  ],
+  "contato": 7,
+  "cores": 37,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_01": {
+  "w": 19,
+  "h": 28,
+  "area": 351,
+  "base": 34,
+  "apoio_x": [
+   15,
+   25
+  ],
+  "contato": 8,
+  "cores": 39,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_02": {
+  "w": 18,
+  "h": 28,
+  "area": 322,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 38,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_03": {
+  "w": 19,
+  "h": 28,
+  "area": 302,
+  "base": 34,
+  "apoio_x": [
+   17,
+   20
+  ],
+  "contato": 4,
+  "cores": 34,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_04": {
+  "w": 20,
+  "h": 28,
+  "area": 301,
+  "base": 34,
+  "apoio_x": [
+   18,
+   21
+  ],
+  "contato": 3,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_05": {
+  "w": 19,
+  "h": 28,
+  "area": 295,
+  "base": 34,
+  "apoio_x": [
+   18,
+   20
+  ],
+  "contato": 3,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_06": {
+  "w": 18,
+  "h": 28,
+  "area": 306,
+  "base": 34,
+  "apoio_x": [
+   18,
+   22
+  ],
+  "contato": 5,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_07": {
+  "w": 19,
+  "h": 28,
+  "area": 309,
+  "base": 34,
+  "apoio_x": [
+   20,
+   23
+  ],
+  "contato": 4,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/south_08": {
+  "w": 19,
+  "h": 28,
+  "area": 317,
+  "base": 34,
+  "apoio_x": [
+   14,
+   24
+  ],
+  "contato": 9,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_00": {
+  "w": 17,
+  "h": 28,
+  "area": 276,
+  "base": 34,
+  "apoio_x": [
+   17,
+   21
+  ],
+  "contato": 5,
+  "cores": 36,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_01": {
+  "w": 18,
+  "h": 28,
+  "area": 294,
+  "base": 34,
+  "apoio_x": [
+   12,
+   23
+  ],
+  "contato": 10,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_02": {
+  "w": 19,
+  "h": 27,
+  "area": 292,
+  "base": 34,
+  "apoio_x": [
+   12,
+   25
+  ],
+  "contato": 6,
+  "cores": 34,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_03": {
+  "w": 17,
+  "h": 28,
+  "area": 291,
+  "base": 34,
+  "apoio_x": [
+   13,
+   22
+  ],
+  "contato": 6,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_04": {
+  "w": 17,
+  "h": 28,
+  "area": 289,
+  "base": 34,
+  "apoio_x": [
+   16,
+   20
+  ],
+  "contato": 5,
+  "cores": 38,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_05": {
+  "w": 18,
+  "h": 28,
+  "area": 294,
+  "base": 34,
+  "apoio_x": [
+   14,
+   22
+  ],
+  "contato": 6,
+  "cores": 37,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_06": {
+  "w": 17,
+  "h": 28,
+  "area": 271,
+  "base": 34,
+  "apoio_x": [
+   16,
+   21
+  ],
+  "contato": 6,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_07": {
+  "w": 17,
+  "h": 28,
+  "area": 282,
+  "base": 34,
+  "apoio_x": [
+   19,
+   23
+  ],
+  "contato": 5,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeira_b/anim_walk/west_08": {
+  "w": 20,
+  "h": 27,
+  "area": 295,
+  "base": 34,
+  "apoio_x": [
+   12,
+   25
+  ],
+  "contato": 6,
+  "cores": 35,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_east": {
+  "w": 17,
+  "h": 28,
+  "area": 269,
+  "base": 30,
+  "apoio_x": [
+   13,
+   18
+  ],
+  "contato": 6,
+  "cores": 31,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_north": {
+  "w": 18,
+  "h": 28,
+  "area": 344,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 9,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_north-east": {
+  "w": 17,
+  "h": 28,
+  "area": 303,
+  "base": 30,
+  "apoio_x": [
+   15,
+   20
+  ],
+  "contato": 6,
+  "cores": 24,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_north-west": {
+  "w": 17,
+  "h": 28,
+  "area": 299,
+  "base": 30,
+  "apoio_x": [
+   11,
+   16
+  ],
+  "contato": 6,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_south": {
+  "w": 18,
+  "h": 28,
+  "area": 348,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 8,
+  "cores": 32,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_south-east": {
+  "w": 18,
+  "h": 28,
+  "area": 325,
+  "base": 30,
+  "apoio_x": [
+   12,
+   16
+  ],
+  "contato": 5,
+  "cores": 32,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_south-west": {
+  "w": 18,
+  "h": 28,
+  "area": 332,
+  "base": 30,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 32,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/Idle_rotations_west": {
+  "w": 17,
+  "h": 28,
+  "area": 268,
+  "base": 30,
+  "apoio_x": [
+   13,
+   18
+  ],
+  "contato": 6,
+  "cores": 32,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_00": {
+  "w": 17,
+  "h": 27,
+  "area": 286,
+  "base": 33,
+  "apoio_x": [
+   14,
+   27
+  ],
+  "contato": 8,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_01": {
+  "w": 17,
+  "h": 27,
+  "area": 268,
+  "base": 33,
+  "apoio_x": [
+   16,
+   24
+  ],
+  "contato": 8,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_02": {
+  "w": 17,
+  "h": 27,
+  "area": 273,
+  "base": 33,
+  "apoio_x": [
+   15,
+   22
+  ],
+  "contato": 8,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_03": {
+  "w": 17,
+  "h": 28,
+  "area": 311,
+  "base": 33,
+  "apoio_x": [
+   13,
+   24
+  ],
+  "contato": 10,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_04": {
+  "w": 17,
+  "h": 28,
+  "area": 310,
+  "base": 34,
+  "apoio_x": [
+   21,
+   26
+  ],
+  "contato": 6,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_05": {
+  "w": 17,
+  "h": 28,
+  "area": 294,
+  "base": 34,
+  "apoio_x": [
+   19,
+   24
+  ],
+  "contato": 6,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_06": {
+  "w": 17,
+  "h": 28,
+  "area": 269,
+  "base": 34,
+  "apoio_x": [
+   16,
+   21
+  ],
+  "contato": 6,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/east_07": {
+  "w": 17,
+  "h": 29,
+  "area": 288,
+  "base": 34,
+  "apoio_x": [
+   15,
+   17
+  ],
+  "contato": 3,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_00": {
+  "w": 18,
+  "h": 29,
+  "area": 324,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_01": {
+  "w": 18,
+  "h": 29,
+  "area": 320,
+  "base": 34,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_02": {
+  "w": 18,
+  "h": 27,
+  "area": 298,
+  "base": 33,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_03": {
+  "w": 18,
+  "h": 29,
+  "area": 329,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_04": {
+  "w": 18,
+  "h": 29,
+  "area": 322,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_05": {
+  "w": 18,
+  "h": 29,
+  "area": 322,
+  "base": 34,
+  "apoio_x": [
+   21,
+   23
+  ],
+  "contato": 3,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_06": {
+  "w": 18,
+  "h": 27,
+  "area": 299,
+  "base": 33,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/north_07": {
+  "w": 18,
+  "h": 29,
+  "area": 327,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_00": {
+  "w": 18,
+  "h": 29,
+  "area": 337,
+  "base": 35,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_01": {
+  "w": 18,
+  "h": 30,
+  "area": 349,
+  "base": 35,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_02": {
+  "w": 18,
+  "h": 30,
+  "area": 348,
+  "base": 35,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_03": {
+  "w": 18,
+  "h": 28,
+  "area": 342,
+  "base": 34,
+  "apoio_x": [
+   15,
+   24
+  ],
+  "contato": 9,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_04": {
+  "w": 18,
+  "h": 29,
+  "area": 359,
+  "base": 35,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_05": {
+  "w": 18,
+  "h": 29,
+  "area": 351,
+  "base": 35,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_06": {
+  "w": 18,
+  "h": 30,
+  "area": 346,
+  "base": 35,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/south_07": {
+  "w": 18,
+  "h": 29,
+  "area": 344,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_00": {
+  "w": 17,
+  "h": 28,
+  "area": 268,
+  "base": 34,
+  "apoio_x": [
+   16,
+   21
+  ],
+  "contato": 6,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_01": {
+  "w": 17,
+  "h": 28,
+  "area": 290,
+  "base": 34,
+  "apoio_x": [
+   19,
+   24
+  ],
+  "contato": 6,
+  "cores": 31,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_02": {
+  "w": 17,
+  "h": 27,
+  "area": 289,
+  "base": 34,
+  "apoio_x": [
+   13,
+   26
+  ],
+  "contato": 7,
+  "cores": 29,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_03": {
+  "w": 17,
+  "h": 28,
+  "area": 285,
+  "base": 34,
+  "apoio_x": [
+   13,
+   19
+  ],
+  "contato": 7,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_04": {
+  "w": 17,
+  "h": 28,
+  "area": 258,
+  "base": 34,
+  "apoio_x": [
+   16,
+   21
+  ],
+  "contato": 6,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_05": {
+  "w": 17,
+  "h": 28,
+  "area": 292,
+  "base": 34,
+  "apoio_x": [
+   15,
+   23
+  ],
+  "contato": 9,
+  "cores": 31,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_06": {
+  "w": 17,
+  "h": 27,
+  "area": 319,
+  "base": 34,
+  "apoio_x": [
+   12,
+   25
+  ],
+  "contato": 8,
+  "cores": 30,
+  "borda_preta": 0.0
+ },
+ "characters/fazendeiro_b/anim_walk/west_07": {
+  "w": 17,
+  "h": 28,
+  "area": 307,
+  "base": 34,
+  "apoio_x": [
+   14,
+   19
+  ],
+  "contato": 6,
+  "cores": 31,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_east": {
+  "w": 14,
+  "h": 28,
+  "area": 275,
+  "base": 30,
+  "apoio_x": [
+   14,
+   18
+  ],
+  "contato": 5,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_north": {
+  "w": 16,
+  "h": 28,
+  "area": 312,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 8,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_north-east": {
+  "w": 14,
+  "h": 28,
+  "area": 302,
+  "base": 30,
+  "apoio_x": [
+   15,
+   20
+  ],
+  "contato": 6,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_north-west": {
+  "w": 14,
+  "h": 28,
+  "area": 302,
+  "base": 30,
+  "apoio_x": [
+   11,
+   16
+  ],
+  "contato": 6,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_south": {
+  "w": 16,
+  "h": 28,
+  "area": 332,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 8,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_south-east": {
+  "w": 14,
+  "h": 28,
+  "area": 317,
+  "base": 30,
+  "apoio_x": [
+   12,
+   16
+  ],
+  "contato": 5,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_south-west": {
+  "w": 14,
+  "h": 28,
+  "area": 326,
+  "base": 30,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 22,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/Idle_rotations_west": {
+  "w": 14,
+  "h": 28,
+  "area": 275,
+  "base": 30,
+  "apoio_x": [
+   13,
+   17
+  ],
+  "contato": 5,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_00": {
+  "w": 15,
+  "h": 28,
+  "area": 293,
+  "base": 34,
+  "apoio_x": [
+   15,
+   24
+  ],
+  "contato": 6,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_01": {
+  "w": 15,
+  "h": 28,
+  "area": 279,
+  "base": 34,
+  "apoio_x": [
+   18,
+   22
+  ],
+  "contato": 5,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_02": {
+  "w": 15,
+  "h": 29,
+  "area": 287,
+  "base": 34,
+  "apoio_x": [
+   16,
+   20
+  ],
+  "contato": 5,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_03": {
+  "w": 15,
+  "h": 29,
+  "area": 303,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_04": {
+  "w": 16,
+  "h": 28,
+  "area": 315,
+  "base": 34,
+  "apoio_x": [
+   14,
+   25
+  ],
+  "contato": 8,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_05": {
+  "w": 15,
+  "h": 28,
+  "area": 294,
+  "base": 34,
+  "apoio_x": [
+   19,
+   23
+  ],
+  "contato": 5,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_06": {
+  "w": 15,
+  "h": 29,
+  "area": 284,
+  "base": 34,
+  "apoio_x": [
+   17,
+   21
+  ],
+  "contato": 5,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/east_07": {
+  "w": 15,
+  "h": 29,
+  "area": 296,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_00": {
+  "w": 14,
+  "h": 29,
+  "area": 300,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_01": {
+  "w": 14,
+  "h": 29,
+  "area": 300,
+  "base": 34,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_02": {
+  "w": 15,
+  "h": 29,
+  "area": 310,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_03": {
+  "w": 15,
+  "h": 29,
+  "area": 310,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_04": {
+  "w": 16,
+  "h": 28,
+  "area": 303,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_05": {
+  "w": 16,
+  "h": 29,
+  "area": 317,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 13,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_06": {
+  "w": 16,
+  "h": 28,
+  "area": 307,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/north_07": {
+  "w": 14,
+  "h": 28,
+  "area": 296,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/south_00": {
+  "w": 16,
+  "h": 30,
+  "area": 336,
+  "base": 35,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/south_01": {
+  "w": 14,
+  "h": 29,
+  "area": 326,
+  "base": 34,
+  "apoio_x": [
+   16,
+   24
+  ],
+  "contato": 7,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/south_02": {
+  "w": 14,
+  "h": 29,
+  "area": 318,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/south_03": {
+  "w": 14,
+  "h": 30,
+  "area": 318,
+  "base": 35,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/south_04": {
+  "w": 14,
+  "h": 29,
+  "area": 322,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/south_05": {
+  "w": 14,
+  "h": 29,
+  "area": 327,
+  "base": 34,
+  "apoio_x": [
+   15,
+   24
+  ],
+  "contato": 8,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_00": {
+  "w": 14,
+  "h": 28,
+  "area": 307,
+  "base": 34,
+  "apoio_x": [
+   14,
+   17
+  ],
+  "contato": 4,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_01": {
+  "w": 14,
+  "h": 28,
+  "area": 284,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_02": {
+  "w": 14,
+  "h": 28,
+  "area": 260,
+  "base": 34,
+  "apoio_x": [
+   17,
+   20
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_03": {
+  "w": 14,
+  "h": 28,
+  "area": 269,
+  "base": 34,
+  "apoio_x": [
+   20,
+   22
+  ],
+  "contato": 3,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_04": {
+  "w": 14,
+  "h": 28,
+  "area": 287,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_05": {
+  "w": 14,
+  "h": 28,
+  "area": 279,
+  "base": 34,
+  "apoio_x": [
+   23,
+   24
+  ],
+  "contato": 2,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_06": {
+  "w": 14,
+  "h": 28,
+  "area": 261,
+  "base": 34,
+  "apoio_x": [
+   20,
+   21
+  ],
+  "contato": 2,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/lucia/anim_walk/west_07": {
+  "w": 14,
+  "h": 28,
+  "area": 276,
+  "base": 34,
+  "apoio_x": [
+   17,
+   19
+  ],
+  "contato": 3,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_east": {
+  "w": 13,
+  "h": 28,
+  "area": 247,
+  "base": 30,
+  "apoio_x": [
+   14,
+   18
+  ],
+  "contato": 5,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_north": {
+  "w": 16,
+  "h": 28,
+  "area": 320,
+  "base": 30,
+  "apoio_x": [
+   11,
+   20
+  ],
+  "contato": 9,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_north-east": {
+  "w": 14,
+  "h": 28,
+  "area": 286,
+  "base": 30,
+  "apoio_x": [
+   15,
+   20
+  ],
+  "contato": 6,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_north-west": {
+  "w": 14,
+  "h": 28,
+  "area": 286,
+  "base": 30,
+  "apoio_x": [
+   11,
+   16
+  ],
+  "contato": 6,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_south": {
+  "w": 17,
+  "h": 28,
+  "area": 337,
+  "base": 30,
+  "apoio_x": [
+   11,
+   21
+  ],
+  "contato": 8,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_south-east": {
+  "w": 14,
+  "h": 28,
+  "area": 303,
+  "base": 30,
+  "apoio_x": [
+   12,
+   16
+  ],
+  "contato": 5,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_south-west": {
+  "w": 15,
+  "h": 28,
+  "area": 311,
+  "base": 30,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/Idle_rotations_west": {
+  "w": 13,
+  "h": 28,
+  "area": 246,
+  "base": 30,
+  "apoio_x": [
+   13,
+   17
+  ],
+  "contato": 5,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_00": {
+  "w": 13,
+  "h": 28,
+  "area": 259,
+  "base": 34,
+  "apoio_x": [
+   22,
+   25
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_01": {
+  "w": 13,
+  "h": 28,
+  "area": 250,
+  "base": 34,
+  "apoio_x": [
+   19,
+   22
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_02": {
+  "w": 14,
+  "h": 28,
+  "area": 284,
+  "base": 34,
+  "apoio_x": [
+   16,
+   19
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_03": {
+  "w": 15,
+  "h": 29,
+  "area": 302,
+  "base": 34,
+  "apoio_x": [
+   14,
+   16
+  ],
+  "contato": 3,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_04": {
+  "w": 16,
+  "h": 28,
+  "area": 303,
+  "base": 34,
+  "apoio_x": [
+   14,
+   26
+  ],
+  "contato": 6,
+  "cores": 18,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_05": {
+  "w": 16,
+  "h": 28,
+  "area": 296,
+  "base": 34,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_06": {
+  "w": 15,
+  "h": 28,
+  "area": 272,
+  "base": 34,
+  "apoio_x": [
+   18,
+   21
+  ],
+  "contato": 4,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/east_07": {
+  "w": 13,
+  "h": 28,
+  "area": 269,
+  "base": 34,
+  "apoio_x": [
+   15,
+   18
+  ],
+  "contato": 4,
+  "cores": 17,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_00": {
+  "w": 14,
+  "h": 28,
+  "area": 303,
+  "base": 34,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_01": {
+  "w": 14,
+  "h": 28,
+  "area": 302,
+  "base": 34,
+  "apoio_x": [
+   16,
+   24
+  ],
+  "contato": 8,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_02": {
+  "w": 14,
+  "h": 28,
+  "area": 305,
+  "base": 34,
+  "apoio_x": [
+   15,
+   23
+  ],
+  "contato": 8,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_03": {
+  "w": 15,
+  "h": 28,
+  "area": 303,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_04": {
+  "w": 14,
+  "h": 28,
+  "area": 301,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_05": {
+  "w": 14,
+  "h": 29,
+  "area": 306,
+  "base": 34,
+  "apoio_x": [
+   15,
+   19
+  ],
+  "contato": 5,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_06": {
+  "w": 14,
+  "h": 28,
+  "area": 307,
+  "base": 34,
+  "apoio_x": [
+   16,
+   23
+  ],
+  "contato": 7,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/north_07": {
+  "w": 14,
+  "h": 28,
+  "area": 300,
+  "base": 34,
+  "apoio_x": [
+   20,
+   24
+  ],
+  "contato": 5,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_00": {
+  "w": 17,
+  "h": 28,
+  "area": 330,
+  "base": 34,
+  "apoio_x": [
+   17,
+   18
+  ],
+  "contato": 2,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_01": {
+  "w": 17,
+  "h": 27,
+  "area": 324,
+  "base": 33,
+  "apoio_x": [
+   17,
+   24
+  ],
+  "contato": 6,
+  "cores": 21,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_02": {
+  "w": 18,
+  "h": 27,
+  "area": 327,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_03": {
+  "w": 17,
+  "h": 28,
+  "area": 335,
+  "base": 34,
+  "apoio_x": [
+   21,
+   24
+  ],
+  "contato": 4,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_04": {
+  "w": 17,
+  "h": 28,
+  "area": 328,
+  "base": 34,
+  "apoio_x": [
+   22,
+   23
+  ],
+  "contato": 2,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_05": {
+  "w": 17,
+  "h": 27,
+  "area": 323,
+  "base": 33,
+  "apoio_x": [
+   15,
+   23
+  ],
+  "contato": 7,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_06": {
+  "w": 17,
+  "h": 27,
+  "area": 325,
+  "base": 34,
+  "apoio_x": [
+   16,
+   18
+  ],
+  "contato": 3,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "characters/teo/anim_walk/south_07": {
+  "w": 17,
+  "h": 28,
+  "area": 331,
+  "base": 34,
+  "apoio_x": [
+   17,
+   18
+  ],
+  "contato": 2,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "rejeitados/art_candidatos__mm34__H2_galinha_mm34/galinha_mm34": {
+  "w": 11,
+  "h": 12,
+  "area": 80,
+  "base": 12,
+  "apoio_x": [
+   5,
+   8
+  ],
+  "contato": 3,
+  "cores": 19,
+  "borda_preta": 0.758
+ },
+ "rejeitados/art_candidatos__mm34__H2_zebu_mm34/zebu_mm34": {
+  "w": 32,
+  "h": 30,
+  "area": 669,
+  "base": 30,
+  "apoio_x": [
+   14,
+   17
+  ],
+  "contato": 4,
+  "cores": 60,
+  "borda_preta": 1.0
+ },
+ "rejeitados/art_candidatos__mm34__H3_camaleao_mm34/camaleao_mm34": {
+  "w": 14,
+  "h": 13,
+  "area": 124,
+  "base": 13,
+  "apoio_x": [
+   6,
+   6
+  ],
+  "contato": 1,
+  "cores": 61,
+  "borda_preta": 0.028
+ },
+ "rejeitados/art_candidatos__mm34__H3_fody_mm34/fody_mm34": {
+  "w": 11,
+  "h": 12,
+  "area": 92,
+  "base": 12,
+  "apoio_x": [
+   4,
+   6
+  ],
+  "contato": 3,
+  "cores": 42,
+  "borda_preta": 0.0
+ },
+ "rejeitados/art_candidatos__mm34__H3_maki_mm34/maki_mm34": {
+  "w": 24,
+  "h": 24,
+  "area": 338,
+  "base": 24,
+  "apoio_x": [
+   7,
+   10
+  ],
+  "contato": 4,
+  "cores": 18,
+  "borda_preta": 0.219
+ },
+ "rejeitados/art_candidatos__mm34__H3_vola_mm34/vola_mm34": {
+  "w": 14,
+  "h": 32,
+  "area": 325,
+  "base": 32,
+  "apoio_x": [
+   2,
+   11
+  ],
+  "contato": 10,
+  "cores": 20,
+  "borda_preta": 0.0
+ },
+ "rejeitados/art_candidatos__mm34__H4_cao_mm34/cao_mm34": {
+  "w": 18,
+  "h": 16,
+  "area": 206,
+  "base": 16,
+  "apoio_x": [
+   9,
+   11
+  ],
+  "contato": 3,
+  "cores": 29,
+  "borda_preta": 0.96
+ },
+ "rejeitados/art_candidatos__mm34__H4_gato_mm34/gato_mm34": {
+  "w": 16,
+  "h": 16,
+  "area": 172,
+  "base": 16,
+  "apoio_x": [
+   4,
+   8
+  ],
+  "contato": 5,
+  "cores": 35,
+  "borda_preta": 0.931
+ },
+ "rejeitados/art_candidatos__mm34__H4_mialy_mm34/mialy_mm34": {
+  "w": 12,
+  "h": 18,
+  "area": 152,
+  "base": 18,
+  "apoio_x": [
+   4,
+   7
+  ],
+  "contato": 4,
+  "cores": 52,
+  "borda_preta": 0.478
+ },
+ "rejeitados/mm34/cao_coton_mm34": {
+  "w": 17,
+  "h": 16,
+  "area": 176,
+  "base": 16,
+  "apoio_x": [
+   5,
+   15
+  ],
+  "contato": 6,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "rejeitados/mm34/galinha_poedeira_mm34": {
+  "w": 13,
+  "h": 15,
+  "area": 117,
+  "base": 15,
+  "apoio_x": [
+   4,
+   7
+  ],
+  "contato": 4,
+  "cores": 19,
+  "borda_preta": 0.0
+ },
+ "rejeitados/mm34/gato_malhado_mm34": {
+  "w": 25,
+  "h": 18,
+  "area": 289,
+  "base": 18,
+  "apoio_x": [
+   4,
+   21
+  ],
+  "contato": 11,
+  "cores": 10,
+  "borda_preta": 0.0
+ },
+ "rejeitados/mm34/mialy_horta_mm34": {
+  "w": 13,
+  "h": 18,
+  "area": 152,
+  "base": 18,
+  "apoio_x": [
+   4,
+   8
+  ],
+  "contato": 4,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "rejeitados/mm34/pinto_mm34": {
+  "w": 10,
+  "h": 12,
+  "area": 82,
+  "base": 12,
+  "apoio_x": [
+   3,
+   7
+  ],
+  "contato": 3,
+  "cores": 15,
+  "borda_preta": 0.0
+ },
+ "rejeitados/mm34/tovo_mm34": {
+  "w": 14,
+  "h": 30,
+  "area": 277,
+  "base": 30,
+  "apoio_x": [
+   1,
+   12
+  ],
+  "contato": 8,
+  "cores": 14,
+  "borda_preta": 0.0
+ },
+ "rejeitados/mm34/vola_pilao_mm34": {
+  "w": 12,
+  "h": 26,
+  "area": 238,
+  "base": 26,
+  "apoio_x": [
+   3,
+   10
+  ],
+  "contato": 8,
+  "cores": 24,
+  "borda_preta": 0.0
+ },
+ "sprites/galinha_b": {
+  "w": 11,
+  "h": 12,
+  "area": 74,
+  "base": 12,
+  "apoio_x": [
+   3,
+   8
+  ],
+  "contato": 4,
+  "cores": 29,
+  "borda_preta": 0.0
+ }
+}
