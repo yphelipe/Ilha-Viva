@@ -110,3 +110,7 @@ Examinar a silhueta atrás da árvore no mesmo ponto de câmera da base. Restaur
 MM26 · Consultar Obsidian/MM26_ESTACOES.md. Ao alterar água e paleta, comparar campo, lago, lagoa e fonte nas três datas do roteiro captura_estacoes. Testar também pesca, som, regador, folhas, agendas e recompensas após recarregar. A aprovação artística permanece com Yan.
 
 MM27 · Ver Obsidian/MM27_VOLTAS.md. Regerar o mapa com make_layout.py e validar acessos antes da captura nas quatro estações. Exercitar plantas_mm27 e estacoes_mundo. Distinguir a planta física isolada da sala ativa e o contraste do aviso da textura de gelo ainda pendente.
+
+### MM28 · Inspeção de materiais
+
+Confirmar visualmente llll e uuuu por conjunto antes de compor. A métrica de verde não identifica gelo e água. Preservar a margem, o piso de serviço e a praça nas transições. Comparar também com o jogador atrás da copa e o atendente atrás do móvel. Não aprovar o pós-colheita por silhueta apenas. A amostra de IoU 0,70 trouxe um fruto inteiro. Conferir originais, custos por ID único e ensaios em Obsidian/MM28_CADERNO.md.

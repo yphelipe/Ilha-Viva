@@ -56,3 +56,7 @@ O baobá atual de 44×56 supera a acácia de 43×50 por apenas 6 px em altura. P
 ## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
 
 Nenhum ativo novo. Preservar lote e método do tomate colhido. Gelo precisa de textura PixelLab própria, sem filtros substitutos.
+
+## MM28 · [Produção e galeria](MM28_CADERNO.md)
+
+Seis gerações liquidadas. Revisar gelo, trilha, baobá, queijo e Bento antes de nova despesa nas famílias. Tomate com fruto arquivado. Não usar esse original como referência. H2 personagens dispõe de 7,8. Preservar os limites individuais e a reserva de 300.

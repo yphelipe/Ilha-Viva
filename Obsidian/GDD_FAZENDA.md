@@ -499,3 +499,7 @@ Uma volta por estação vincula três pontos aos balcões. Outono dá resíduos 
 ## MM27 · [Voltas da ilha](MM27_VOLTAS.md)
 
 Planejar → Voltas mostra tarefas e presentes. Quatro selos entre anos liberam o torno da oficina. A medida aumenta de cinco para sete as rações por trio servido na praça.
+
+## MM28 · [Caderno de família](MM28_CADERNO.md)
+
+A cozinha da praça recebe 3 madeiras na carreira. A capa é feita no torno. Em ordem livre, Lúcia pede um nabo, Bento um ovo e Teo um bagre. Cada encontro presencial libera uma técnica permanente no fogão e até 15 de amizade. A praça oferece uma única escolha de 3 adubos ou 12 rações quando o caderno está completo. Amigos mostra os ingredientes, a situação do morador e as rotas para os prédios. Sem prazo ou perda de página ao mudar de estação. Rotinas de equipe das duas plantas e 35 PNGs novos seguem candidatos externos.

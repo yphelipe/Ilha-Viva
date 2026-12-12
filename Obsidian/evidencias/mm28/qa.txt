@@ -1,0 +1,60 @@
+animacoes 0 ANIMACOES_OK
+colisoes_atores 0 COLISOES_ATORES_OK
+sala_save 0 SALA_SAVE_OK
+portal 0 PORTAIS_OK
+plantas_mm27 0 PLANTAS_MM27_OK
+rotina_animais 0 ROTINA_ANIMAIS_OK
+gado 0 GADO_OK
+rebanho 0 REBANHO_OK
+aves 0 AVES_OK
+culinaria_economia 0 CULINARIA_ECONOMIA_OK
+estacoes_mundo 0 ESTACOES_MUNDO_OK
+agenda_povoado 0 AGENDA_POVOADO_OK
+mesa_praca 0 MESA_PRACA_OK
+receitas_lotes 0 RECEITAS_LOTES_OK
+caderno 0 CADERNO checks=55 falhas=0
+layout 0 LAYOUT_TESTES_OK
+longrun 0 LONGRUN_OK
+residencia 0 RESIDENCIA_OK
+lucia_rotina 0 LUCIA_ROTINA_OK
+mata_baobas 0 MATA_BAOBAS_OK
+gado_bem_estar 0 GADO_BEM_ESTAR_OK
+mutirao 0 MUTIRAO_OK
+sim 0 SIM_TESTES_OK
+AGENDA_POVOADO checks=177 falhas=0
+ANIMACOES checks=498 falhas=0
+AVES checks=121 falhas=0
+CADERNO checks=55 falhas=0
+COLISOES_ATORES checks=9 falhas=0
+CULINARIA_ECONOMIA checks=3367 falhas=0
+Gelo 111 margens { "lagoa": (68, 0), "mata": (123, 2), "enseada": (96, 26) }
+GADO_ABRIGO ida=78s corredor=91 celulas
+GADO checks=51 falhas=0
+GADO_BEM_ESTAR checks=203 falhas=0
+LONGRUN ativo: dia 337 ouro=41526 missoes=23 galinhas=8 agri=10 pesca=10 melhorias={ "regador": 3, "enxada": 3, "vara": 3, "casa": 3, "roca": 2, "vigor": 1, "lagoa": 3, "irrigacao": 2, "cozinha": 0, "machado": 0, "picareta": 0, "foice": 0 } min=36 sem_saida=0
+LONGRUN checks=94 falhas=0
+MATA_BAOBAS checks=136 falhas=0
+MESA_PRACA checks=674 falhas=0
+MUTIRAO checks=128 falhas=0
+oficina equipe=183 público=31
+cozinha_comunitaria equipe=137 público=69
+PORTAIS checks=156 falhas=0
+REBANHO_TESTS checks=51 falhas=0
+RECEITAS_LOTES checks=273 falhas=0
+RESIDENCIA checks=166 falhas=0
+ROTINA_ANIMAIS checks=22 falhas=0
+SALA_SAVE checks=211 falhas=0
+CADERNO checks=57 falhas=0
+PERF_STEP boot ok
+PERF_STEP ocioso ok
+PERF_STEP andando ok
+PERF boot_ms=1958 ocioso_media_ms=18.17 ocioso_p95_ms=26.12 andando_media_ms=18.13 andando_p95_ms=23.28 mem_estatica_mb=70.0 texturas_mb=19.3 draw_calls=371 nos=2460
+PERF vazamento nos 2460 -> 2460, objetos 4306 -> 4322
+PERF_TESTES_OK
+oficina bento paradas=6 percurso_px=1499.25767207146
+cozinha_comunitaria lucia paradas=9 percurso_px=1337.70358729362
+TURNOS erros=0
+campo_outono peças usadas { "uuul": 56, "uull": 193, "uulu": 53, "ulll": 57, "lllu": 55, "luuu": 54, "llll": 330, "lluu": 206, "ulul": 63, "lulu": 54, "lull": 55, "llul": 44, "uluu": 42, "ullu": 1 }
+praca_outono peças usadas { "uuul": 56, "uull": 193, "uulu": 53, "ulll": 57, "lllu": 55, "luuu": 54, "llll": 330, "lluu": 206, "ulul": 63, "lulu": 54, "lull": 55, "llul": 44, "uluu": 42, "ullu": 1 }
+lagoa_inverno peças usadas { "uuul": 7, "uull": 10, "uulu": 8, "ulul": 6, "llll": 75, "lull": 6, "ulll": 5, "lulu": 2, "uluu": 4, "llul": 2, "lllu": 5, "luuu": 7, "lluu": 14 }
+lago_inverno peças usadas { "uuul": 7, "uull": 10, "uulu": 8, "ulul": 6, "llll": 75, "lull": 6, "ulll": 5, "lulu": 2, "uluu": 4, "llul": 2, "lllu": 5, "luuu": 7, "lluu": 14 }

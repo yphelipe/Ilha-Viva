@@ -696,3 +696,7 @@ Base 8408bc9, implementação 69e6c1d, branch novo-rpg/mm22c-codex. Sincronizar 
 Base b76d814, integração f4c34b5, correção do gerador e pilotos no commit desta nota. Conferir os dois fluxos no HEAD. Sem geração. Proxy bloqueado e variável HTTP ausente.
 
 MM27 · O boot API 35 de d2ce97d passou e o QA da jogada completa detectou conflito de agenda. Preservado o encontro de Teo na fonte no dia 3. A rota da horta começa no dia 10. Agenda 177 verificações e mata_baobas com as duas manhãs passaram localmente. Conferir CI e boot da correção antes de distribuir. Campina do rebanho protegida no gerador.
+
+## MM28 · 12/12/2026 · [Caderno e comparações](MM28_CADERNO.md)
+
+Branch novo-rpg/mm22c-codex. MM27 3f8affc → d5b033c (produção REST) → 0eb336d (jogo). CI 48994393875 e boot API 35 48994393881 passaram em 0eb336d. APK validado 16625266896. Este registro posterior acrescenta estudos, pilotos externos, capturas e documentação. Saldo verificado 912,6 após 6 créditos, nenhuma pendência local, reserva 300. Não reexecutar os seis IDs MM28. Conferir saldo live e último SHA antes de prosseguir. Arte e salas aguardam revisão, S23 físico pendente.

@@ -1,0 +1,13 @@
+Paths=True • AlwaysFront 89/134 = 66.4%
+Paths=False • AlwaysFront 15/125 = 12.0%
+Entregas 24 / 66 • grupos com escolha parcial 7 / 31
+Pausas por fala (frequências globais) 2.78
+Caminhos com textura de inverno 13 / 13
+Rebrota 16 / 50 • peixes de vara por comportamento {'mixed': 25, 'dart': 15, 'smooth': 10, 'sinker': 9, 'floater': 5}
+Por geração {'H2_tileset_gelo_mm28': 16, 'H2_tomate_rebrota_mm28': 1, 'H2_icone_queijo_fresco_mm28': 1, 'H3_baoba_marco_mm28': 1, 'H2_retrato_bento_mm28': 1, 'H2_tileset_trilha_outono_mm28': 16} • estados {'candidato': 35, 'rejeitado': 1}
+Custo único 6.0
+12 Hz • quadros não amostrados 96 / 432
+15 Hz • quadros não amostrados 0 / 432
+24 Hz • quadros não amostrados 0 / 432
+30 Hz • quadros não amostrados 0 / 432
+60 Hz • quadros não amostrados 0 / 432

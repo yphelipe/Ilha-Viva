@@ -24,3 +24,7 @@ Executar `python tools/test_pixellab_auth.py` para testes simulados. Após aplic
 
 ## Vínculo da tarefa
 Yan confirmou o cadastro pessoal. Na consulta desta instância a rede já permite api.pixellab.ai, sem vínculo de segredo nem configuração de origem publicada identificada. O domínio exclusivo pertence ao destino do segredo de rede. A operação de alteração pede uma referência existente do cofre. O nome da variável não comprova o ID. A sessão não oferece seletor de credenciais pessoais. Não pedir o valor no chat. Revalidar o vínculo antes da consulta. Zero gasto nesta etapa e nenhuma informação nova sobre saldo ou jobs remotos.
+
+## MM28 · 12/12/2026
+
+REST confirmado nesta instância. GET /v2/balance antes e depois, 918,6 → 912,6 com seis cobranças por pl.paid. O OpenAPI consultado expõe GET /v2/background-jobs/{job_id}. O 404 na coleção não indica falha do Bearer ou ausência de jobs. Registrar imediatamente os IDs individuais, verificar o terminal e reconciliar o delta antes de prosseguir. Não repetir requisições pagas para recuperar respostas. A presença do segredo continua dependente do ambiente de cada tarefa.

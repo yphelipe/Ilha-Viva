@@ -73,3 +73,6 @@ Yan autorizou expressamente configurar/utilizar o MCP PixelLab para continuar a 
 
 ## MM24 | Continuidade após MM23 final (12/12/2026)
 CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex reportou HTTP 401 PixelLab, zero créditos. Auditoria e missão de mundo completo incorporadas da branch documental b96b53f por descendência; próxima tarefa MM24_MISSAO_MUNDO_COMPLETO.md. Diagnóstico concreto REST: pl.py/pl_schema_sync.py usavam Bearer proxy do Claude. Candidata lê PIXELLAB_API_TOKEN via ambiente seguro e preserva fallback legado; testes mock offline na CI. Configuração de HTTP secret e publicação do ambiente Codex dependem do usuário, ver MM24_PIXELLAB_AUTH_CLOUD.md. Não alegar conexão live, MCP ou arte gerada. Saldo histórico 918,6, reserva 300; sem alteração ledger ou runtime do jogo, mapa intacto. Sem aprovação S23. Branch compartilhada novo-rpg/mm22c-codex, sem force push.
+
+## MM28 · Continuidade
+Consultar Obsidian/MM28_CADERNO.md e o fim de Obsidian/00_CHECKPOINT.md. O jogo de 0eb336d passou CI e boot em emulador. Os ambientes de tools/turnos_mm28.gd e os ensaios com arte candidata não estão no APK. O saldo registrado é histórico. Consultar o remoto antes de gastar.

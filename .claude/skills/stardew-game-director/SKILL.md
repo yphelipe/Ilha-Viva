@@ -127,3 +127,7 @@ MM26 · Consultar Obsidian/MM26_ESTACOES.md. Ao alterar água e paleta, comparar
 MM27 · Ver Obsidian/MM27_VOLTAS.md. Regerar o mapa com make_layout.py e validar acessos antes da captura nas quatro estações. Exercitar plantas_mm27 e estacoes_mundo. Distinguir a planta física isolada da sala ativa e o contraste do aviso da textura de gelo ainda pendente.
 
 MM27 · A rua ao sul da oficina ocupava cinco células da campina em b5b91c1. A troca de grama por estrada preservou a passagem humana e impediu o zebu de chegar ao abrigo. Restauradas as cinco células, gado_tests passou 51 verificações, com ida de 78 segundos no relógio da simulação. Ao alterar vias, testar também rebanho e abrigo.
+
+### MM28 · Técnicas de família
+
+Ao testar um serviço em várias regiões, verificar cada encontro fora de alcance, com estoque insuficiente e após retomar. Distinguir a rota do edifício da posição do morador. Validar a escolha final com inventário cheio e tentativa de segundo resgate. Nos turnos de salas modulares, recalcular os postos após espessar paredes e simular a espera pelo destino ocupado. Ver Obsidian/MM28_CADERNO.md.
