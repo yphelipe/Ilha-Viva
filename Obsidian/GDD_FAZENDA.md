@@ -551,3 +551,7 @@ Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_el
 ## MM32-J | Produção flexível
 
 Três novas técnicas culinárias/de fabricação aceitam grupos de alternativas e mostram débitos reais antes da confirmação. Preservar desbloqueios, fontes de estoque, qualidade, economia e saves. [Estudo e regras](MM32_RECEITAS_FLEXIVEIS.md). Candidata até CI.
+
+## MM32-J2 | Gestão de beneficiamento
+
+Candidata: lotes mistos, débitos agregados, gerenciamento e coleta por bancada, previsão de saídas no calendário. Preservar receitas, rendimentos, capacidade e coleta conjunta. [Estudo e regras](MM32_BENEFICIO_MISTO.md).

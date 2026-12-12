@@ -744,3 +744,7 @@ Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_el
 ## MM32-J | Receitas flexíveis candidatas
 
 Base fcd01a2, CI da identidade 49017177020 aprovada. [Receitas flexíveis](MM32_RECEITAS_FLEXIVEIS.md) integra estudo de CookingRecipes e CraftingRecipes, três técnicas, confirmação e teste combinatório. Zero créditos. Manter branch do Codex e conciliar antes de promoção.
+
+## MM32-J2 | Beneficiamento candidato
+
+Base 200586b. [Estudo e implementação](MM32_BENEFICIO_MISTO.md). Planejamento misto, coleta seletiva e calendário de saídas. Zero créditos; CI combinada obrigatória antes de integração com Codex.

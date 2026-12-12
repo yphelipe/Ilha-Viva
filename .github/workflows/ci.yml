@@ -133,6 +133,11 @@ jobs:
           timeout 280 "$GODOT" --headless --path godot -s res://scripts/tests/obras_prop_tests.gd 2>&1 | tee obras_prop.log
           grep -qx OBRAS_PROP_OK obras_prop.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' obras_prop.log; then exit 1; fi
+      - name: "MM32-J2 - planejamento e coleta seletiva do beneficiamento"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/beneficio_misto_tests.gd 2>&1 | tee beneficio_misto.log
+          grep -qx BENEFICIO_MISTO_OK beneficio_misto.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' beneficio_misto.log; then exit 1; fi
       - name: Testes da simulacao (positivos e negativos)
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/sim_tests.gd | tee sim.log

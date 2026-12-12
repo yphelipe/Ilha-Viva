@@ -338,7 +338,7 @@ func _calendario() -> void:
 		b.add_theme_color_override("font_color",cor)
 		b.add_theme_color_override("font_disabled_color",cor)
 	var d: Dictionary = Calendario.info(sim,Calendario.absoluto(cal_ano,cal_est,cal_dia))
-	_cal_linha(133,"%s %d · %s · F Feira / A Aniversário / P Pedido / O Oficina" % [Defs.ESTACOES[cal_est],cal_dia,d.semana],ouro)
+	_cal_linha(133,"%s %d · %s · F Feira / A Aniv. / P Pedido / O Oficina / B Bancada" % [Defs.ESTACOES[cal_est],cal_dia,d.semana],ouro)
 	if not d.feira.is_empty():
 		var f: Dictionary = d.feira
 		_cal_linha(146,"%s · %s–%s · +%d%% em %s" % [f.nome,Calendario.hora(int(f.evento.abre)),Calendario.hora(int(f.evento.fecha)),f.bonus,f.premia],verde)
@@ -351,7 +351,12 @@ func _calendario() -> void:
 	if not d.oficina.is_empty():
 		prazos.append("Oficina: "+", ".join(d.oficina))
 	_cal_linha(170," · ".join(prazos) if not prazos.is_empty() else "Sem prazos registrados.")
-	_cal_linha(182,"Plantio seguro com rega diária: "+(", ".join(d.seguras) if not d.seguras.is_empty() else "nenhuma cultura ao ar livre"),verde)
+	var producao: Array=[]
+	for k in d.producao:
+		producao.append("%dx %s" % [int(d.producao[k]),Defs.ITENS[k].nome])
+	if not producao.is_empty():
+		_cal_linha(182,"Bancadas: "+", ".join(producao),verde)
+	_cal_linha(194,"Plantio seguro com rega diária: "+(", ".join(d.seguras) if not d.seguras.is_empty() else "nenhuma cultura ao ar livre"),verde)
 
 func _abrir_correio() -> void:
 	carta_selecionada = ""

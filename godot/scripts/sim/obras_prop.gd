@@ -314,23 +314,88 @@ static func ben_motivo(s: Object, rid: String, lotes: Variant = 1) -> String:
 			return "faltam_ingredientes"
 	return ""
 
+## Plano misto: cada lote ocupa uma bancada; valida o débito agregado
+## antes de reservar qualquer vaga. O catálogo e os rendimentos não mudam.
+static func ben_acesso(s: Object) -> String:
+	if not pronta(s.obras, "reforma_cabana"):
+		return "casa_fechada"
+	if s.loc != "fazenda" or String(s.lay.gatilho(s.alvo()).get("tipo","")) != "beneficio" or not s._pe_livre(s.pos):
+		return "longe_da_maquina"
+	return ""
+
+static func ben_plano_misto(s: Object, pedidos: Variant) -> Dictionary:
+	var falha := {"ok":false,"motivo":"quantidade_invalida"}
+	if not pedidos is Dictionary or pedidos.is_empty() or pedidos.size()>capacidade_beneficio():
+		return falha
+	var acesso := ben_acesso(s)
+	if acesso!="":
+		falha.motivo=acesso
+		return falha
+	var catalogo: Dictionary = receitas()
+	var total := 0
+	var saidas := {}
+	var reserva := {}
+	var fila: Array = []
+	var ultima: int = int(s.day)
+	for rid in pedidos:
+		if not rid is String or not catalogo.has(rid):
+			falha.motivo="receita_desconhecida"
+			return falha
+		if not ben_inteiro(pedidos[rid],1,capacidade_beneficio()):
+			return falha
+		total += int(pedidos[rid])
+		if total+s.beneficio.size()>capacidade_beneficio():
+			falha.motivo="maquina_cheia"
+			return falha
+	# A ordem do catálogo mantém a mesma fila independentemente da ordem dos toques.
+	for rid in catalogo:
+		if not pedidos.has(rid):
+			continue
+		var r: Dictionary = catalogo[rid]
+		var n: int = int(pedidos[rid])
+		for item in r.ing:
+			reserva[item]=int(reserva.get(item,0))+int(r.ing[item])*n
+		saidas[rid]=int(r.qtd)*n
+		var data: int = s.day+int(r.dias)
+		if data>100000:
+			falha.motivo="prazo_invalido"
+			return falha
+		ultima=maxi(ultima,data)
+		for _i in range(n):
+			fila.append({"r":rid,"pronto":data,"qtd":int(r.qtd)})
+	var faltam := {}
+	for item in reserva:
+		var n: int = int(reserva[item])-int(s.inv.get(item,0))
+		if n>0:
+			faltam[item]=n
+	var p := {"ok":faltam.is_empty(),"motivo":"" if faltam.is_empty() else "faltam_ingredientes","reserva":reserva,"saidas":saidas,"fila":fila,"faltam":faltam,"lotes":total,"pronto":ultima}
+	if p.ok:
+		var tx: Dictionary = EstoqueTx.lotes(s,["inv"],[reserva],[{}],false,false,false)
+		if not tx.ok:
+			p.ok=false
+			p.motivo=tx.motivo
+	return p
+
+static func ben_iniciar_misto(s: Object,pedidos: Variant) -> Dictionary:
+	var p := ben_plano_misto(s,pedidos)
+	if not p.ok:
+		return p
+	var tx: Dictionary = EstoqueTx.lotes(s,["inv"],[p.reserva],[{}])
+	if not tx.ok:
+		return tx
+	s.beneficio.append_array(p.fila)
+	for _i in range(int(p.lotes)):
+		s._ev("beneficio_iniciado")
+	return p
+
 static func ben_iniciar(s: Object, rid: String, lotes: Variant = 1) -> Dictionary:
 	var m: String = ben_motivo(s, rid, lotes)
 	if m != "":
 		return {"ok": false, "motivo": m}
-	var r: Dictionary = receitas()[rid]
-	var reserva := {}
-	for item in r.ing:
-		reserva[item] = int(r.ing[item]) * int(lotes)
-	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [reserva], [{}])
-	if not tx.ok:
-		return tx
-	var pronto: int = s.day + int(r.dias)
-	for i in int(lotes):
-		s.beneficio.append({"r": rid, "pronto": pronto, "qtd": int(r.qtd)})
-	for i in int(lotes):
-		s._ev("beneficio_iniciado")
-	return {"ok": true, "motivo": "", "qtd": int(r.qtd) * int(lotes), "pronto": pronto}
+	var p := ben_iniciar_misto(s,{rid:int(lotes)})
+	if not p.ok:
+		return p
+	return {"ok":true,"motivo":"","qtd":int(p.saidas[rid]),"pronto":int(p.pronto)}
 
 static func ben_prontos(s: Object) -> int:
 	var n: int = 0
@@ -339,30 +404,50 @@ static func ben_prontos(s: Object) -> int:
 			n += ben_saida(e)
 	return n
 
-static func ben_recolher(s: Object) -> Dictionary:
-	if not pronta(s.obras, "reforma_cabana"):
-		return {"ok": false, "motivo": "casa_fechada"}
-	var g: Dictionary = s.lay.gatilho(s.alvo())
-	if s.loc != "fazenda" or String(g.get("tipo", "")) != "beneficio":
-		return {"ok": false, "motivo": "longe_da_maquina"}
+## Coleta por seleção de bancadas: todas as selecionadas são uma transação;
+## as outras continuam exatamente como estavam, inclusive quando prontas.
+static func ben_recolher_selecao(s: Object,indices: Variant) -> Dictionary:
+	var acesso := ben_acesso(s)
+	if acesso!="":
+		return {"ok":false,"motivo":acesso}
+	if not indices is Array or indices.is_empty() or indices.size()>s.beneficio.size():
+		return {"ok":false,"motivo":"selecao_invalida"}
+	var escolhidos := {}
+	for v in indices:
+		if not ben_inteiro(v,0,s.beneficio.size()-1) or escolhidos.has(int(v)):
+			return {"ok":false,"motivo":"selecao_invalida"}
+		var i: int = int(v)
+		if int(s.beneficio[i].pronto)>s.day:
+			return {"ok":false,"motivo":"nada_pronto"}
+		escolhidos[i]=true
 	var resto: Array = []
-	var total: Dictionary = {}
-	for e in s.beneficio:
-		if int(e.pronto) <= s.day:
-			total[String(e.r)] = int(total.get(String(e.r), 0)) + ben_saida(e)
+	var total := {}
+	for i in range(s.beneficio.size()):
+		var e: Dictionary = s.beneficio[i]
+		if escolhidos.has(i):
+			total[String(e.r)]=int(total.get(String(e.r),0))+ben_saida(e)
 		else:
 			resto.append(e)
-	if total.is_empty():
-		return {"ok": false, "motivo": "nada_pronto"}
-	# Se uma única saída não couber, todos os lotes continuam prontos na fila.
-	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [{}], [total])
+	var tx: Dictionary = EstoqueTx.lotes(s,["inv"],[{}],[total])
 	if not tx.ok:
 		return tx
-	for k in total.keys():
-		s.prog.somar("beneficiou_" + String(k), int(total[k]))
-	s.beneficio = resto
+	for k in total:
+		s.prog.somar("beneficiou_"+String(k),int(total[k]))
+	s.beneficio=resto
 	s._ev("beneficio_recolhido")
-	return {"ok": true, "motivo": "", "itens": total}
+	return {"ok":true,"motivo":"","itens":total}
+
+static func ben_recolher(s: Object) -> Dictionary:
+	var acesso := ben_acesso(s)
+	if acesso!="":
+		return {"ok":false,"motivo":acesso}
+	var indices: Array = []
+	for i in range(s.beneficio.size()):
+		if int(s.beneficio[i].pronto)<=s.day:
+			indices.append(i)
+	if indices.is_empty():
+		return {"ok":false,"motivo":"nada_pronto"}
+	return ben_recolher_selecao(s,indices)
 
 static func ben_validar(b: Variant) -> String:
 	if not b is Array:

@@ -43,3 +43,7 @@ Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_PERSONAGENS.md e tools/identidade_el
 ### MM32-J | Ingredientes por alternativas
 
 Ler Obsidian/MM32_RECEITAS_FLEXIVEIS.md. Grupos explícitos e disjuntos, planejamento de lotes e débitos reais, cotação da composição e confirmação de mudanças. Não usar remessa ou despensa sem autorização. Não copiar receitas da referência nem prometer economia balanceada sem testes. Executar receitas_lotes_tests.gd e receitas_flexiveis_tests.gd.
+
+### MM32-J2 | Processamento artesanal
+
+Ler Obsidian/MM32_BENEFICIO_MISTO.md. Separar consulta de reserva; somar débitos de lotes mistos, preservar qualidade e vagas, recolher apenas saídas prontas selecionadas, rejeitar fila obsoleta e salvar após transação. Conferir calendário derivado da fila e executar beneficio_misto_tests.gd e obras_prop_tests.gd. Não aumentar capacidade ou rendimento sem prova de economia e migração.
