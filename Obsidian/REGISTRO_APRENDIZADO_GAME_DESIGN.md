@@ -286,3 +286,7 @@ Próximo teste humano no S23, com uma sessão por perfil. Registrar quando o jog
 ## MM24 · Um marco precisa justificar a viagem
 
 A auditoria mostrou 227 células de mar ligadas à lagoa por um corte de coordenadas. Marcar componentes de água eliminou essa divisão sem ampliar a economia com novos estoques. O projeto do acampamento dá um uso ao trajeto de volta à vila. Hipótese a observar em playtest no S23: a recuperação de até 72 de energia em três visitas justifica reservar milho e ovo e fazer o retorno? Medir visitas, desvios do guia, refeições perdidas por esquecimento e escolha de vender. A simulação econômica da MM23 não toma essa decisão.
+
+## MM24 · Pressão de pesca no estuário
+
+Teste determinístico com estoque cheio, retirada diária de até dois indivíduos inteiros por espécie, três trechos ativos e capacidade básica. Com 4% por trecho, 2.016 retiradas em 336 noites sustentavam toda a demanda. Com 1% por trecho, o resultado sem/com projeto foi 149/164 em 28 dias, 426/526 em 112 e 1.168/1.435 em 336. Adotamos 1% para manter o efeito da pressão. Uma captura adicional pode deixar menos peixes naquela noite. Comparar totais acumulados e limites físicos. Este ensaio isola a população e não mede renda, probabilidade da vara ou esforço humano.

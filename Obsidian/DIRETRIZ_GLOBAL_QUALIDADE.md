@@ -159,4 +159,4 @@ Comparar as capturas abertura_mm23, manejo_mm23, pesca_mm23, qualidade, oferta_m
 
 ## MM24 · Circulação e serviços
 
-Exigir correspondência entre água e máscara, conectividade dos 15 destinos nos 444 estados, percurso físico sob chuva e neve, acesso do morador e saída de visitante em save antigo. Conferir transações, atraso, limite diário, reabastecimento, retomada e orientação no HUD. Evidências em [MM24](MM24_MUNDO_E_MUTIRAO.md) e qa-capturas. A planta SVG não substitui capturas no zoom do jogador. Aceite de arte, uso físico no S23 e playtest permanecem independentes.
+Exigir correspondência entre água e máscara, conectividade dos 20 destinos nos 444 estados, percurso físico sob chuva e neve, acesso do morador e saída de visitante em save antigo. Conferir transações, atraso, limite diário, reabastecimento, retomada e orientação no HUD. Evidências em [MM24](MM24_MUNDO_E_MUTIRAO.md) e qa-capturas. A planta SVG não substitui capturas no zoom do jogador. Aceite de arte, uso físico no S23 e playtest permanecem independentes.

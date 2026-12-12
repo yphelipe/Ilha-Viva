@@ -64,3 +64,7 @@ CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex report
 ## MM24 · Continuidade
 
 Ler [mundo e mutirão](MM24_MUNDO_E_MUTIRAO.md) e [autenticação](MM24_PIXELLAB_AUTH_CLOUD.md). A candidata parte de 9a68387. Jarbas deve comparar o HEAD verde da branch compartilhada com o trabalho do Claude antes da integração. A edição da chave exige formulário seguro do ambiente. Revalidar apenas o saldo quando o vínculo existir. Próximos estudos da vila incluem planta compartimentada da oficina e cozinha comunitária com função e responsável próprios. Preservar a fila de arte e a trava de interiores.
+
+## MM24 · Vale do Sul, e963420
+
+[Mapa, roteiro, desempenho e limites](MM24_MUNDO_E_MUTIRAO.md). 128 × 56, 10 regiões, 20 destinos, 444 estados. Regerar com make_layout.py. Conferir CI do HEAD e baixar qa-capturas e APK dessa execução. Retomar [vínculo PixelLab](MM24_PIXELLAB_AUTH_CLOUD.md) antes de arte nova. Nenhum gasto, ledger e manifesto preservados, reserva 300. Pendentes famílias novas, interiores, fauna, rebrota, S23 e revisão de Yan. Manter a mesma branch e sincronizar antes de editar.

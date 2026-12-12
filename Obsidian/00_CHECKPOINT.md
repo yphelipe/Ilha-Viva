@@ -677,3 +677,7 @@ CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex report
 ## MM24 · Candidata do mundo e mutirão
 
 Base 9a68387. [Implementação, evidências e limites](MM24_MUNDO_E_MUTIRAO.md). Cliente 637d9fb e 39fa615, mundo 0e32646, serviços b5ffe51 e rotas e9ead34. Conferir a CI do HEAD compartilhado antes de promover. Sem alterações no saldo, arte, manifesto ou ledger. A chave HTTP nova ainda precisa de vínculo seguro para a consulta de saldo.
+
+## MM24 · Vale do Sul, e963420
+
+[Mapa, roteiro, desempenho e limites](MM24_MUNDO_E_MUTIRAO.md). 128 × 56, 10 regiões, 20 destinos, 444 estados. Regerar com make_layout.py. Conferir CI do HEAD e baixar qa-capturas e APK dessa execução. Retomar [vínculo PixelLab](MM24_PIXELLAB_AUTH_CLOUD.md) antes de arte nova. Nenhum gasto, ledger e manifesto preservados, reserva 300. Pendentes famílias novas, interiores, fauna, rebrota, S23 e revisão de Yan. Manter a mesma branch e sincronizar antes de editar.

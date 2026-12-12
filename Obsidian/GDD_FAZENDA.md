@@ -482,3 +482,7 @@ CI MM23 48917050874 success (testes+APK 16592596418), head bc9bb6c; Codex report
 ## MM24 · Uma viagem preparada na vila
 
 O quadro da praça orienta um mutirão de apoio à coleta. O jogador decide entre vender insumos e financiar refeições para três dias na mata. O barril serve ao regador após instalar o suporte de Bento. A mercearia separa o salão do estoque de Lúcia. Planejar → Rotas oferece orientação opcional a pé. O mar usa um único estoque costeiro. Ver [planta, regras e roteiro](MM24_MUNDO_E_MUTIRAO.md).
+
+## MM24 · A pesca depois das chuvas
+
+Ao sul dos lotes, duas trilhas levam ao pomar e ao Rancho da Foz. O varal inicia a restauração. A chuva economiza água no plantio, o inverno impede o início de novos trechos e o jogador decide quando empregar madeira. A vegetação aparece após dormir e acelera a reposição costeira em até 3% do déficit restante por noite. Teo visita o rancho e a foz nos dias ensolarados 9 e 23, salvo eventos prioritários. A previsão no menu acompanha o projeto. [Roteiro e custos](MM24_MUNDO_E_MUTIRAO.md).
