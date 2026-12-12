@@ -339,6 +339,9 @@ func _aplicar(ctx: Dictionary) -> void:
 		if String(r.tipo) == "oficina":
 			_abrir_catalogo("oficina")
 			return
+		if String(r.tipo) == "lar":
+			_abrir_menu("lar")
+			return
 		if String(r.tipo) == "encontro":
 			var cena := preload("res://scripts/ui/encontro_ui.gd").new()
 			_abrir_tela(cena)
@@ -570,12 +573,14 @@ func _abrir_despensa() -> void:
 	_abrir_tela(arm)
 	arm.abrir(sim, fonte)
 
-func _abrir_menu() -> void:
+func _abrir_menu(pagina: String = "") -> void:
 	if pausado or pesca != null or not _sessao_pronta:
 		return
 	var m: CanvasLayer = MenuJogo.new()
 	_abrir_tela(m)
 	m.abrir(sim, fonte, cfg)
+	if pagina!="":
+		m._ir(pagina)
 	m.volume_mudou.connect(_ao_mudar_volume)
 	m.salvar_pedido.connect(func() -> void:
 		m.status.text = "Jogo salvo." if _salvar_sessao() else "Falha ao salvar. Tente novamente.")
@@ -589,6 +594,7 @@ func _abrir_dialogo(id: String) -> void:
 	var d: CanvasLayer = Dialogo.new()
 	_abrir_tela(d)
 	d.abrir(sim, fonte, id)
+	d.familia.connect(func() -> void: call_deferred("_abrir_menu","lar"))
 	d.loja.connect(func(modo: String) -> void: call_deferred("_abrir_catalogo", modo))
 
 func _abrir_cozinha() -> void:

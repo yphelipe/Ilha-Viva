@@ -91,6 +91,8 @@ func _ir(id: String) -> void:
 		"calendario": _calendario()
 		"hoje": _hoje()
 		"encontros": _encontros()
+		"lar": _lar()
+		"refugios": _refugios()
 		"colecoes": _colecoes()
 		"memorias_lugar": _memorias_lugar()
 		"correio": _correio()
@@ -1257,7 +1259,115 @@ func _campo_ria(id: String) -> void:
 ## As indicações são consultas sobre a partida real. Nada vence ao sair da tela.
 const Lacos = preload("res://scripts/sim/encontros.gd")
 
+const Lar = preload("res://scripts/sim/lar.gd")
+
+func _botao_lar(acao: String, texto: String, x: int, y: int, confirmar := false) -> void:
+	var alvo := _pergunta_lar if confirmar else _acao_lar
+	Estilo.botao(corpo,fonte,Vector2(x,y),Vector2(130,24),texto,alvo.bind(acao),false).name = "lar_"+acao
+
+func _pergunta_lar(acao: String) -> void:
+	_limpa()
+	var texto: String = {
+		"morar":"Teo quer morar com você. Ele continua pescando na vila.\nCompartilhar a casa a partir de amanhã?",
+		"sair":"Teo voltará ao cais. Vocês continuarão casados.\nManter casas separadas?",
+		"adotar":"Teo sorri. “Quero abrir a nossa casa para Mialy. E você?”\nA adoção será definitiva em sete dias, mesmo se depois\nvocês se separarem. Até lá, é possível cancelar o pedido.",
+		"cancelar":"Retirar o pedido de adoção? Vocês podem tentar mais tarde."
+	}[acao]
+	Estilo.rotulo(corpo,fonte,Vector2(4,20),texto)
+	_botao_lar(acao,"Confirmar",4,110)
+	Estilo.botao(corpo,fonte,Vector2(152,110),Vector2(130,24),"Agora não",_ir.bind("lar"),false).name="adiar"
+
+func _acao_lar(acao: String) -> void:
+	var resultado := Lar.propor(sim,acao)
+	_ir("lar")
+	if resultado!="":
+		salvar_pedido.emit()
+		if not status.text.begins_with("Falha"):
+			status.text = resultado
+	else:
+		status.text = "Falta uma muda seca." if acao=="plantar" else "Confira a mesa, a energia e a mochila."
+
+func _lar() -> void:
+	var st: Dictionary = sim.prog.stats
+	var ouro := Color(1,0.86,0.45)
+	var mesa := Lar.mesa(sim)
+	var aqui: bool = not sim.vizinhos.residente("casa").is_empty()
+	var n := Lar.fase(sim)
+	var titulo := "Casa da família"
+	if Lar.juntos(sim):
+		titulo += "   ·   Teo em casa" if aqui else "   ·   Teo na vila"
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,titulo,ouro)
+	var dica := "Use a mão livre na mesa à esquerda, perto da cama."
+	if st.has(Lar.VOTOS):
+		if not st.has(Lar.MUDANCA):
+			dica = "Vocês podem morar juntos ou manter casas separadas."
+			_botao_lar("morar","Convidar Teo",278,4,true)
+		elif not Lar.juntos(sim):
+			dica = "Teo vai se mudar amanhã."
+		elif mesa:
+			dica = Lar.fala(sim) if aqui else "Teo saiu. A mesa fica livre até ele voltar."
+		if st.has(Lar.MUDANCA) and not st.has(Lar.PEDIDO):
+			_botao_lar("sair","Casas separadas",278,4,true)
+		if mesa and aqui and Lar.juntos(sim) and st.get(Lar.MESA,0)!=sim.day:
+			_botao_lar("ceia","Repartir laranja",4,51)
+			Estilo.rotulo(corpo,fonte,Vector2(145,58),"1 laranja · recupera até 20 de energia")
+	Estilo.rotulo(corpo,fonte,Vector2(0,32),dica)
+	if n>=0:
+		var idade: int = sim.day-st[Lar.FILHA]
+		var etapa: String = "Mialy   ·   "+Lar.FASES[n]
+		if n<2:
+			etapa += "   ·   Próxima fase em %d dia(s)" % (14*(n+1)-idade)
+		Estilo.rotulo(corpo,fonte,Vector2(0,88),etapa,ouro)
+		if st.get(Lar.TEMPO,0)==sim.day:
+			Estilo.rotulo(corpo,fonte,Vector2(0,112),"Mialy está descansando. Volte amanhã.")
+		elif mesa:
+			_botao_lar(Lar.CUIDADOS[n],["Cantar","Barco de folhas","Regar a horta"][n],4,112)
+			Estilo.rotulo(corpo,fonte,Vector2(145,119),["Ela já reconhece sua voz.","“O barco vai até a ilha?”","“Tem uma muda com sede?”"][n])
+		else:
+			Estilo.rotulo(corpo,fonte,Vector2(0,112),"Encontre Mialy à mesa em casa.")
+	elif st.has(Lar.PEDIDO):
+		Estilo.rotulo(corpo,fonte,Vector2(0,95),"Mialy chega em %d dia(s)." % (7+st[Lar.PEDIDO]-sim.day),ouro)
+		_botao_lar("cancelar","Retirar pedido",4,116,true)
+	elif st.has(Lar.MUDANCA):
+		var dias: int = 7+st[Lar.MUDANCA]-sim.day
+		if dias<=0 and mesa and aqui:
+			_botao_lar("adotar","Falar de adoção",4,112,true)
+		else:
+			var pista := "Conversem sobre adoção à mesa, com Teo em casa."
+			if dias>0:
+				pista = "Adoção opcional após mais %d dia(s) de convivência." % dias
+			Estilo.rotulo(corpo,fonte,Vector2(0,95),pista,ouro)
+	Estilo.botao(corpo,fonte,Vector2(4,168),Vector2(120,22),"Vila",_ir.bind("encontros"),false)
+
+func _refugios() -> void:
+	var ouro := Color(1,0.86,0.45)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Ria e Tovo   ·   1 adubo e 2 madeiras por área.",ouro)
+	var y := 29
+	for id in Campo.REFUGIOS:
+		var feito: bool = sim.prog.stats.has(Campo.REFUGIO+id)
+		var perto := Campo.perto(sim,id)
+		var titulo: String = GuiaCampo.NOMES[id]+"   ·   "+Campo.PONTOS[id][0]
+		Estilo.rotulo(corpo,fonte,Vector2(0,y),titulo,ouro)
+		Estilo.rotulo(corpo,fonte,Vector2(0,y+16),Campo.pista(sim,id))
+		var acao := _guiar.bind(id) if not perto else _plantar_refugio.bind(id)
+		var btn := Estilo.botao(corpo,fonte,Vector2(294,y),Vector2(116,24),"Seguir trilha" if not perto else ("Restaurado" if feito else "Plantar"),acao,false)
+		btn.name = "trilha_"+id
+		btn.disabled = perto and (feito or not sim.prog.stats.has(Campo.ROTACAO))
+		y += 48
+	Estilo.rotulo(corpo,fonte,Vector2(0,131),"As duas áreas cuidadas reduzem a espera das laranjas de 4 para 3 dias.")
+	Estilo.botao(corpo,fonte,Vector2(0,169),Vector2(120,23),"Relatório de Ria",_ir.bind("ria"),false)
+	Estilo.botao(corpo,fonte,Vector2(145,169),Vector2(120,23),"Vila",_ir.bind("encontros"),false)
+
+func _plantar_refugio(id: String) -> void:
+	var ok := Campo.plantar(sim,id)
+	_ir("refugios")
+	if ok:
+		salvar_pedido.emit()
+	else:
+		status.text = "Confira os materiais e a distância da trilha."
+
 func _encontros() -> void:
+	Estilo.botao(corpo,fonte,Vector2(287,171),Vector2(124,22),"Trilhas de Ria",_ir.bind("refugios"),false).name="refugios"
 	var st: Dictionary = sim.prog.stats
 	var ouro := Color(1,0.86,0.45)
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Vila   ·   Use a mão livre na metade direita de cada ponto.",ouro)
@@ -1273,6 +1383,8 @@ func _encontros() -> void:
 		var pista := Lacos.escuta(sim)
 		Estilo.rotulo(corpo,fonte,Vector2(0,105),pista if pista!="" else "Já dá para ouvir o fody no abrigo.")
 	Estilo.botao(corpo,fonte,Vector2(305,78),Vector2(106,24),"Ao caixote",_guiar.bind("sementes_soa"),false)
+	if Lacos.etapa(st)==4 or st.has(Lar.FILHA):
+		Estilo.botao(corpo,fonte,Vector2(148,171),Vector2(128,22),"Casa e família",_ir.bind("lar"),false).name = "familia"
 	if Lacos.etapa(st)==4:
 		Estilo.rotulo(corpo,fonte,Vector2(0,129),"Teo pode escovar um zebu ao amanhecer, exceto na feira.")
 		Estilo.botao(corpo,fonte,Vector2(305,121),Vector2(106,24),"Dispensar" if st.has(Lacos.AJUDA) else "Combinar",_ajuda_teo,false).name = "ajuda_teo"

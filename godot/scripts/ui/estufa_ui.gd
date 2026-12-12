@@ -10,6 +10,7 @@ var fonte: Font
 var status: Label
 var painel: NinePatchRect
 var lista: Control
+var corte: Button
 const LARG: float = 360.0
 const ALT: float = 230.0
 const PASSO: float = 32.0
@@ -23,6 +24,8 @@ func abrir(s: Object, f: Font) -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	painel = Estilo.painel(self, ((vp - Vector2(LARG, ALT)) * 0.5).round(), Vector2(LARG, ALT))
 	Estilo.rotulo(painel, fonte, Vector2(14, 10), "Estufa de mudas")
+	corte = Estilo.botao(painel,fonte,Vector2(150,5),Vector2(198,20),"Enraizar tomate · 6 dias",_corte,false)
+	corte.name = "enraizar"
 	lista = Control.new()
 	lista.position = Vector2(0, 28)
 	painel.add_child(lista)
@@ -31,7 +34,13 @@ func abrir(s: Object, f: Font) -> void:
 	Estilo.botao(painel, fonte, Vector2(LARG - 62, ALT - 24), Vector2(50, 18), "Fechar", fechar_menu, false).name = "fechar"
 	_monta()
 
+func _corte() -> void:
+	if ObrasProp.enraizar(sim):
+		status.text = "Estaca plantada sem gastar sementes."
+		_monta()
+
 func _monta() -> void:
+	corte.visible = ObrasProp.pode_enraizar(sim)
 	for c in lista.get_children():
 		lista.remove_child(c)
 		c.queue_free()

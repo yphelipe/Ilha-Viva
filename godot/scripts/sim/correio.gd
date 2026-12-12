@@ -25,7 +25,7 @@ static func validar_catalogo(d: Variant) -> String:
 		if not String(c.id).is_valid_identifier() or String(c.id).length() > 40 or ids.has(c.id):
 			return "correio: id inválido/duplicado"
 		ids[c.id] = true
-		if not c.remetente in ["Lúcia","Teo","Bento","Ria","Soa"] or String(c.titulo).length() > 50 or String(c.texto).length() > 260:
+		if not c.remetente in ["Lúcia","Teo","Bento","Ria","Soa","Vola","Tovo"] or String(c.titulo).length() > 50 or String(c.texto).length() > 260:
 			return "correio: texto inválido"
 		if not c.get("condicoes") is Array or c.condicoes.is_empty() or c.condicoes.size() > 8:
 			return "correio: condições inválidas"

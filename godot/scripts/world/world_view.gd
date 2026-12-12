@@ -766,6 +766,28 @@ const Encontros = preload("res://scripts/sim/encontros.gd")
 var mudas_posto: Array[Sprite2D] = []
 var cultivo_posto := ""
 
+var refugios: Dictionary = {}
+
+func _refugios() -> void:
+	for id in sim.Campo.REFUGIOS:
+		var ativo: bool = sim.prog.stats.has(sim.Campo.REFUGIO+id)
+		if ativo and not refugios.has(id):
+			refugios[id] = []
+			var i := 0
+			for c in sim.Campo.REFUGIOS[id]:
+				var sp := Sprite2D.new()
+				var folha: bool = i==0 or (id=="clareira" and i==2)
+				sp.texture = Art.tex("sprites/samambaia_f1" if folha else "sprites/pervinca_f1")
+				sp.material = Estacao.material(1 if folha else 2)
+				sp.centered = false
+				sp.offset = Vector2(-sp.texture.get_width()/2,-sp.texture.get_height())
+				sp.position = sim._centro(c)
+				mundo.add_child(sp)
+				refugios[id].append(sp)
+				i += 1
+		for sp in refugios.get(id,[]):
+			sp.visible = ativo and _exterior_visivel()
+
 func _atualiza_mudas() -> void:
 	var cu := Encontros.semente(sim) if sim.prog.stats.has(Encontros.ABRIGO) else ""
 	if cu==cultivo_posto or not objetos_nodes.has(Encontros.POSTO):
@@ -856,6 +878,7 @@ func atualizar(dt: float) -> void:
 	_atualiza_galinhas(dt)
 	_atualiza_rebanho()
 	_atualiza_moradores(dt)
+	_refugios()
 	_atualiza_composteira()
 	_atualiza_reservatorio()
 	_atualiza_condicionais()

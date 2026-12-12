@@ -11,6 +11,44 @@ const RELATO := "campo_ria_relato"
 const FEIRA := "campo_ria_feira"
 const ROTACAO := "campo_ria_rotacao"
 
+const Tx = preload("res://scripts/sim/estoque_tx.gd")
+const REFUGIO := "refugio_"
+const REFUGIOS := {
+	"clareira":[Vector2i(97,10),Vector2i(96,12),Vector2i(98,10)],
+	"pomar":[Vector2i(17,40),Vector2i(20,42),Vector2i(21,40)]
+}
+
+static func restaurado(s: Object) -> bool:
+	return s.prog.stats.has(REFUGIO+"clareira") and s.prog.stats.has(REFUGIO+"pomar")
+
+static func pista(s: Object, id: String) -> String:
+	if not s.prog.stats.has(ROTACAO):
+		return "Envie primeiro o relatório de Ria."
+	if not perto(s,id):
+		return "Siga a trilha para cuidar da vegetação."
+	if not s.prog.stats.has(REFUGIO+id):
+		return "Plante na margem da trilha, sem tocar nos animais."
+	if s.clima in ["chuva","neve"]:
+		return "A copa protege o grupo." if id=="clareira" else "O camaleão se abriga sob as folhas."
+	if id=="clareira":
+		if s.minute<420 or s.minute>=1020:
+			return "O grupo repousa entre os galhos."
+		return "Caudas erguidas. O grupo busca frutos." if s.minute<660 else "Sementes caídas marcam a passagem do grupo."
+	if s.minute<540 or s.minute>=1020:
+		return "A cauda enrolada prende o corpo ao galho."
+	return "Os olhos seguem uma mosca." if s.minute>=780 else "O camaleão aquece o flanco ao sol."
+
+static func plantar(s: Object, id: String) -> bool:
+	var st: Dictionary = s.prog.stats
+	if not REFUGIOS.has(id) or not perto(s,id) or not st.has(ROTACAO) or st.has(REFUGIO+id):
+		return false
+	if not Tx.lotes(s,["inv"],[{"adubo":1,"madeira":2}],[{}]).ok:
+		return false
+	st[REFUGIO+id] = s.day
+	if restaurado(s):
+		s._ev("corredor_vivo")
+	return true
+
 static func ciclo(dia: int) -> int:
 	return (dia-1)/D.DIAS_ESTACAO
 
@@ -82,6 +120,10 @@ static func validar(st: Dictionary, dia: int) -> bool:
 			return false
 		if not (st[k] is int or st[k] is float) or int(st[k]) != st[k] or st[k] < 1 or st[k] > dia:
 			return false
+	for k in st:
+		if k.begins_with(REFUGIO):
+			if not REFUGIOS.has(k.trim_prefix(REFUGIO)) or not st.has(ROTACAO) or st[k]<st[ROTACAO] or st[k]>dia:
+				return false
 	if st.has(RELATO) != st.has(ROTACAO) or st.get(RELATO,0) < st.get(ROTACAO,0):
 		return false
 	if st.has(RELATO):

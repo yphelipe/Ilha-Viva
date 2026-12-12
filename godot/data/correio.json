@@ -305,6 +305,77 @@
       "anexo": {
         "racao": 2
       }
+    },
+    {
+      "id": "vola_moinho",
+      "remetente": "Vola",
+      "titulo": "O som das duas mós",
+      "texto": "Da minha casa na estrada, ouço se uma mó está rodando em falso. Recolha quatro farinhas ou quatro fubás. Vou ajustar as duas bancadas para que dois lotes desse produto usem cinco raízes ou espigas em vez de seis.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "beneficio_recolhido",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "tovo_trilhas",
+      "remetente": "Tovo",
+      "titulo": "Uma moita de cada vez",
+      "texto": "Minha irmã Vola guarda o grão. Eu cuido das margens do pomar. Em Diário → Hoje → Vila, abra Trilhas de Ria. Leve um adubo e duas madeiras a cada local. Deixe o caminho livre para os bichos.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "campo_ria_rotacao",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "adubo": 1
+      }
+    },
+    {
+      "id": "tovo_pomar",
+      "remetente": "Tovo",
+      "titulo": "Flores no caminho",
+      "texto": "Fui da clareira ao pomar sem sair da sombra. Com as duas áreas cuidadas, as laranjeiras voltam a dar fruta em três dias de safra. Três, contei duas vezes!",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "corredor_vivo",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "soa_estaca",
+      "remetente": "Soa",
+      "titulo": "O galhinho do tomate",
+      "texto": "Na estufa, guardei um canto para propagar tomate. Com o abrigo pronto, colha o fruto e abra os vasos até o dia seguinte. Escolha Enraizar tomate. Uma estaca por semana, seis dias de crescimento.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "viveiro_abrigo",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "semente_tomate": 1
+      }
+    },
+    {
+      "id": "lucia_mialy",
+      "remetente": "Lúcia",
+      "titulo": "Um lugar à mesa",
+      "texto": "Quem diria que até uma colher vira instrumento? Ouvi a cantoria daqui. Use a mão no canto da mesa perto da cama para acompanhar Mialy. Em duas semanas já vão poder brincar de barco.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "chegada_mialy",
+          "min": 1
+        }
+      ]
     }
   ]
 }

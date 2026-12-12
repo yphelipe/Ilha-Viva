@@ -23,6 +23,7 @@ const Aves = preload("res://scripts/sim/aves.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
+const Lar = preload("res://scripts/sim/lar.gd")
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
@@ -884,6 +885,11 @@ func contexto() -> Dictionary:
 			return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": leit}
 		return {"tipo": "nada", "rotulo": "", "ok": false}
 	if loc == "casa":
+		var familiar: Dictionary = vizinhos.residente(loc)
+		if not familiar.is_empty() and familiar.cell==c:
+			return {"tipo":"conversar","rotulo":"Conversar com Teo","ok":true,"morador":"teo"}
+		if Lar.mesa(self) and (Lar.juntos(self) or prog.stats.has(Lar.FILHA)):
+			return {"tipo":"lar","rotulo":"Mesa da família","ok":true}
 		if lay.sala_cama(c):
 			return {"tipo": "dormir", "rotulo": "Dormir", "ok": true}
 		if lay.sala_fogao(c):
@@ -1400,7 +1406,7 @@ func usar() -> Dictionary:
 			if not _receber("adubo", int(composto.pronto)):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			Compostagem.recolher(composto)
-		"encontro", "despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
+		"lar", "encontro", "despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -1520,15 +1526,18 @@ func flor_disponivel(id: String) -> bool:
 	return not flores_colhidas.has(id) or day - int(flores_colhidas[id]) >= Defs.FLOR_REBROTA_DIAS
 
 ## Pomar (MM13): frutifica so no verao/outono e rebrota FRUTA_REBROTA_DIAS dias depois da colheita.
+func prazo_pomar() -> int:
+	return Defs.FRUTA_REBROTA_DIAS-int(Campo.restaurado(self))
+
 func fruta_disponivel(id: String) -> bool:
 	if not (estacao() in Defs.FRUTA_ESTACOES):
 		return false
-	return not flores_colhidas.has(id) or day - int(flores_colhidas[id]) >= Defs.FRUTA_REBROTA_DIAS
+	return not flores_colhidas.has(id) or day - int(flores_colhidas[id]) >= prazo_pomar()
 
 func fruta_motivo(id: String) -> String:
 	if not (estacao() in Defs.FRUTA_ESTACOES):
 		return "Fora de safra: laranjas so no verao e no outono"
-	var faltam: int = Defs.FRUTA_REBROTA_DIAS - (day - int(flores_colhidas.get(id, day - Defs.FRUTA_REBROTA_DIAS)))
+	var faltam: int = prazo_pomar() - (day - int(flores_colhidas.get(id, day - prazo_pomar())))
 	return "A laranjeira ainda descansa (%d dia%s)" % [maxi(faltam, 1), "" if faltam <= 1 else "s"]
 
 # ---------------------------------------------------------------- pesca (sorteio determinista; o minigame de tempo vive na cena)
@@ -2138,6 +2147,9 @@ func conversar_com(id: String) -> Dictionary:
 	# Só substituir a primeira fala normal, presencial, sem encobrir eventos ou serviços.
 	if r.pontos > 0 and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id) and (id != "teo" or pesca_liberada()):
 		Topicos.aplicar(prog.stats,id,day,r)
+	if id=="teo" and loc=="casa" and Lar.juntos(self) and _perto_do_morador(id) and r.texto==texto_base:
+		r.texto = Lar.fala(self)
+		r.expressao = "feliz"
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -2584,6 +2596,10 @@ func dormir(tarde: bool) -> void:
 		loc = "casa"
 		pos = _centro(Vector2i(int(lay.interior.cama_pe[0]), int(lay.interior.cama_pe[1])))
 		facing = "baixo"
+	Lar.amanhecer(self)
+	vizinhos.morar(Lar.juntos(self))
+	if vizinhos.em_casal:
+		vizinhos.preparar_residencia("casa", _celulas_do_pe() if loc=="casa" else [])
 	_ev("dormiu_tarde" if tarde else "dormiu")
 	if Correio.amanhecer(self) > 0:
 		log.append("correio_novo")
@@ -2806,6 +2822,10 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not ObrasProp.estaca_valida(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "estaca inválida"
+	if not Lar.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
+		return "convivência doméstica inválida"
 	if not Encontros.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "encontro inválido"
 	if not MemoriaPresentes.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
@@ -3068,6 +3088,7 @@ func de_dict(d: Variant) -> String:
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
 	_reposicionar_remessa_se_necessario()
+	vizinhos.morar(Lar.juntos(self))
 	vizinhos.preparar_residencia(loc, _celulas_do_pe() if loc != "fazenda" else [])
 	return ""
 

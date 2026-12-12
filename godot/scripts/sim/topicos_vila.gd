@@ -6,6 +6,18 @@ const INICIO := "topico_inicio_"
 const LIDO := "topico_lido_"
 # Empates de data seguem a ordem declarada. O acontecimento mais recente vem primeiro.
 const TOPICOS := {
+	"chegada_mialy":{
+		"lucia":"Mialy dormiu? Baixei o sino da venda um pouquinho. Comigo também era assim, um olho no caixa e outro no berço.",
+		"bento":"Lixei duas vezes as bordas do barquinho. Quero ver a cara da pequena quando ele flutuar."},
+	"votos_praca":{
+		"lucia":"Vendi todas as flores antes do almoço. Fazia tempo que eu não via Teo sorrir daquele jeito.",
+		"bento":"O pai dele me ensinou a entalhar. Reconheci a mão do velho no banco onde vocês trocaram votos."},
+	"corredor_vivo":{
+		"teo":"Do barco dá pra ver um risco de flores no barranco. Até a água ali parece mais fresca.",
+		"bento":"Deixei um intervalo entre as ripas. Os bichinhos precisam passar de uma moita pra outra."},
+	"primeira_estaca":{
+		"lucia":"Eu guardava até as pontas dos ramos. Soa diz que basta uma estaca bem cuidada por semana.",
+		"teo":"Um galhinho vira outro tomateiro? Vou ter de arrumar mais potes para o molho."},
 	"colher": {
 		"lucia": "A primeira colheita tem um gosto diferente, não tem? Guarde algumas sementes e faça planos para o próximo canteiro.",
 		"bento": "A terra já começou a devolver seu trabalho. Quando precisar de uma cerca nova, venha conversar comigo."},
@@ -72,6 +84,8 @@ static func aplicar(stats: Dictionary, morador: String, dia: int, fala: Dictiona
 	if assunto.is_empty():
 		return false
 	fala["texto"] = assunto.texto
+	if assunto.id in ["chegada_mialy","votos_praca","corredor_vivo","primeira_estaca"]:
+		fala["expressao"] = "rindo" if assunto.id=="votos_praca" and morador=="lucia" else "feliz"
 	stats[_chave_lida(String(assunto.id),morador)] = dia
 	return true
 

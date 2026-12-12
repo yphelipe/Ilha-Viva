@@ -348,14 +348,14 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 			var destino: Variant = entrada.cell
 			if destino == null:
 				if bool(e.presente):
-					e.caminho = _caminho_exterior(Vector2(e.pos), Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1]), evitar)
+					e.caminho = _caminho_exterior(Vector2(e.pos), _porta(id), evitar)
 					e.saindo = true
 				else:
 					e.caminho = []
 			else:
 				var alvo: Vector2i = Vector2i(int(destino[0]), int(destino[1]))
 				if not bool(e.presente):
-					var en: Vector2i = Vector2i(DADOS[id].entrada[0], DADOS[id].entrada[1])
+					var en := _porta(id)
 					# Nao materializar o morador na celula ocupada pelos pes do jogador.
 					if not _livre_exterior(_centro(en), evitar):
 						e.wp = -1
@@ -401,7 +401,7 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 			if novo.distance_to(prox) < 0.0001:
 				e.caminho.pop_front()
 		if e.get("saindo", false) and e.caminho.is_empty() and bool(e.presente):
-			var porta := Vector2i(int(DADOS[id].entrada[0]), int(DADOS[id].entrada[1]))
+			var porta := _porta(id)
 			if Vector2(e.pos).distance_to(_centro(porta)) < 0.05:
 				e.presente = false
 				e.saindo = false
@@ -412,10 +412,30 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 
 ## Presenca interior e exterior sao mutuamente exclusivas. A posicao interna
 ## e transitoria (como a externa), e o renderer usa exatamente este estado.
-func residente(loc: String) -> Dictionary:
-	if loc == "fazenda" or loc == "casa":
+const Lar = preload("res://scripts/sim/lar.gd")
+var em_casal := false
+
+func morar(ativo: bool) -> void:
+	if em_casal!=ativo:
+		em_casal = ativo
+		estado.teo.erase("casa")
+		estado.teo.wp = -1
+
+func _porta(id: String) -> Vector2i:
+	var xy: Array = lay.interior.fora if id=="teo" and em_casal else DADOS[id].entrada
+	return Vector2i(xy[0],xy[1])
+
+func _moradia(loc: String) -> Dictionary:
+	if em_casal and loc=="casa":
+		return Lar.ROTINA
+	if loc=="casa" or (em_casal and loc=="teo"):
 		return {}
-	var spec: Dictionary = lay.sala_dados(loc).get("residente", {})
+	return lay.sala_dados(loc).get("residente",{})
+
+func residente(loc: String) -> Dictionary:
+	if loc == "fazenda":
+		return {}
+	var spec := _moradia(loc)
 	if spec.is_empty():
 		return {}
 	var id: String = String(spec.id)
@@ -437,7 +457,7 @@ func preparar_residencia(loc: String, ocupadas: Array = []) -> void:
 	if r.is_empty():
 		return
 	var id: String = String(r.id)
-	var spec: Dictionary = lay.sala_dados(loc).residente
+	var spec := _moradia(loc)
 	var st: Dictionary = estado[id].get("casa", {})
 	if not st.is_empty() and _livre_sala(loc, Vector2(st.pos), ocupadas):
 		return
@@ -476,8 +496,8 @@ func _bfs_sala(loc: String, de: Vector2i, para: Vector2i, evitar: Array) -> Arra
 ## usando os mesmos frames e velocidade da caminhada exterior. Quando a sala
 ## nao esta sendo vista, a simulacao continua a mesma (sem custo de desenho).
 func tick_residencias(dt: float, minuto: float, loc_jogador: String, ocupadas: Array = []) -> void:
-	for loc in lay.salas:
-		var spec: Dictionary = lay.salas[loc].get("residente", {})
+	for loc in lay.salas.keys()+["casa"]:
+		var spec := _moradia(loc)
 		if spec.is_empty():
 			continue
 		var id: String = String(spec.id)

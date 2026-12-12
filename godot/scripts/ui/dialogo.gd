@@ -10,6 +10,7 @@ const Art = preload("res://scripts/art.gd")
 const Retratos = preload("res://scripts/ui/retratos.gd")
 const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 signal fechado
+signal familia
 signal loja(modo: String)          # MM17: pede a main para abrir o catalogo do morador (Teo: equipamento de pesca)
 var sim: Object
 var fonte: Font
@@ -61,7 +62,9 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	Estilo.entrada(caixa)
 	caixa.add_child(opcoes)
 	var r: Dictionary = sim.conversar_com(id)
-	if r.get("mesa",false):
+	if r.has("expressao"):
+		_expressao(r.expressao)
+	elif r.get("mesa",false):
 		_expressao("feliz")
 	nome.text = "%s  (%s)" % [r.nome, _tier_txt(r.tier)]
 	texto.text = String(r.texto) + ("   +%d amizade" % int(r.pontos) if int(r.pontos) > 0 else "")
@@ -125,9 +128,15 @@ func _menu_principal() -> void:
 	if sim.feira_aberta() and not Moradores.barraca_de(id, sim.feira_evento()).is_empty():
 		Estilo.botao(opcoes, fonte, Vector2(280, 0), Vector2(66, 18), "Concurso", _menu_concurso, false).name = "concurso"
 
+	if id=="teo" and sim.prog.stats.has(sim.Lar.VOTOS) and not sim.feira_aberta():
+		Estilo.botao(opcoes,fonte,Vector2(280,0),Vector2(66,18),"Família",_familia,false).name="familia"
 	if Caderno.disponivel(sim,id):
 		_altura(ALT+23, ALT-26)
 		Estilo.botao(opcoes,fonte,Vector2(0,22),Vector2(130,18),"Receita de família",_pagina,false).name = "pagina"
+
+func _familia() -> void:
+	fechar_menu()
+	familia.emit()
 
 func _pagina() -> void:
 	_limpa()

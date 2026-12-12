@@ -296,6 +296,13 @@ static func capacidade_beneficio() -> int:
 static func ben_saida(lote: Dictionary) -> int:
 	return int(lote.get("qtd", receitas()[String(lote.r)].qtd))
 
+## Duas bancadas moem juntas depois de quatro unidades recolhidas do mesmo produto.
+static func insumo(s: Object, rid: String, item: String, lotes: int) -> int:
+	var qtd := int(receitas()[rid].ing[item])*lotes
+	if rid in ["farinha","fuba"] and lotes==2 and s.prog.stats.get("beneficiou_"+rid,0)>=4:
+		return qtd-1
+	return qtd
+
 static func ben_motivo(s: Object, rid: String, lotes: Variant = 1) -> String:
 	if not ben_inteiro(lotes, 1, capacidade_beneficio()):
 		return "quantidade_invalida"
@@ -310,7 +317,7 @@ static func ben_motivo(s: Object, rid: String, lotes: Variant = 1) -> String:
 	if s.beneficio.size() + int(lotes) > capacidade_beneficio():
 		return "maquina_cheia"
 	for k in r.ing.keys():
-		if int(s.inv.get(k, 0)) < int(r.ing[k]) * int(lotes):
+		if int(s.inv.get(k, 0)) < insumo(s,rid,k,lotes):
 			return "faltam_ingredientes"
 	return ""
 
@@ -321,7 +328,7 @@ static func ben_iniciar(s: Object, rid: String, lotes: Variant = 1) -> Dictionar
 	var r: Dictionary = receitas()[rid]
 	var reserva := {}
 	for item in r.ing:
-		reserva[item] = int(r.ing[item]) * int(lotes)
+		reserva[item] = insumo(s,rid,item,lotes)
 	var tx: Dictionary = EstoqueTx.lotes(s, ["inv"], [reserva], [{}])
 	if not tx.ok:
 		return tx
@@ -421,6 +428,30 @@ static func tipo_alvo(s: Object) -> String:
 	return s.lay.sala_gatilho(s.alvo(), s.loc)
 
 # ---------------------------------------------------------------- Estufa de mudas (lote): vasos independentes de estacao, sem regar
+const CORTE := "estaca_corte"
+const ENRAIZOU := "estaca_enraizou"
+
+static func pode_enraizar(s: Object) -> bool:
+	var st: Dictionary = s.prog.stats
+	return st.has(CORTE) and s.day-st[CORTE] in [0,1] and s.day-st.get(ENRAIZOU,-7)>=7 and pronta(s.obras,"estufa") and tipo_alvo(s)=="estufa" and s.estufa.size()<est_cap()
+
+static func enraizar(s: Object) -> bool:
+	if not pode_enraizar(s):
+		return false
+	s.estufa.append({"c":"tomate","pronto":s.day+int(Defs.CROPS.tomate.dias)})
+	s.prog.stats[ENRAIZOU] = s.day
+	s._ev("primeira_estaca")
+	s._ev("estufa_plantada")
+	return true
+
+static func estaca_valida(st: Dictionary, dia: int) -> bool:
+	for k in [CORTE,ENRAIZOU]:
+		if st.has(k) and not ben_inteiro(st[k],1,dia):
+			return false
+	if st.has(CORTE) and (not st.has("viveiro_abrigo") or st[CORTE]<st.viveiro_abrigo):
+		return false
+	return not st.has(ENRAIZOU) or (st.has(CORTE) and st[ENRAIZOU]<=st[CORTE]+1 and st[ENRAIZOU]>=st.viveiro_abrigo)
+
 static func est_cap() -> int:
 	return int(dados().get("estufa", {}).get("capacidade", 0))
 
@@ -475,6 +506,10 @@ static func est_colher(s: Object) -> Dictionary:
 	if not tx.ok:
 		return tx
 	s.estufa = resto
+	if total.has("tomate") and s.prog.stats.has("viveiro_abrigo"):
+		s.prog.stats[CORTE] = s.day
+		if pode_enraizar(s):
+			s.log.append("aviso:Soa guardou uma estaca. Abra os vasos até amanhã para enraizar.")
 	for e in prontos:
 		s.prog.somar("colheu_estufa_" + String(e.c), 1)
 		s.ganha_xp("agricultura", 3)

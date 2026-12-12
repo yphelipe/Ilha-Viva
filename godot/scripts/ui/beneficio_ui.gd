@@ -54,11 +54,13 @@ func _monta() -> void:
 	seletor.text = "%d lote(s) | %d livres" % [lotes,livres] if livres else "Sem vagas"
 	var y: float = 0.0
 	var rec: Dictionary = ObrasProp.receitas()
+	if status.text=="":
+		status.text = "Vola · Após 4 farinhas ou fubás, use 5 insumos por 2 lotes."
 	for rid in rec.keys():
 		var r: Dictionary = rec[rid]
 		var ing: Array = []
 		for k in r.ing.keys():
-			var precisa := int(r.ing[k]) * lotes
+			var precisa := ObrasProp.insumo(sim,rid,k,lotes)
 			var falta := maxi(0, precisa - int(sim.inv.get(k,0)))
 			var texto := "%s ×%d" % [Defs.ITENS[k].nome,precisa]
 			ing.append(texto + (" · faltam %d" % falta if falta > 1 else (" · falta 1" if falta else " disponível")))
@@ -75,7 +77,7 @@ func _monta() -> void:
 		if motivo.is_empty():
 			var saldo: int = sim.valor_item(rid,int(r.qtd)*lotes)
 			for k in r.ing:
-				saldo -= sim.valor_na_mochila(k,int(r.ing[k])*lotes)
+				saldo -= sim.valor_na_mochila(k,ObrasProp.insumo(sim,rid,k,lotes))
 			titulo += " · Dif. hoje: %+d" % saldo
 		Estilo.rotulo(lista, fonte, Vector2(50, y + 4), titulo)
 		Estilo.rotulo(lista, fonte, Vector2(50, y + 14), ", ".join(ing) + (" | Dia %d" % (sim.day + int(r.dias)) if motivo.is_empty() else " | %d dia(s)" % int(r.dias)), Color(0.8, 0.74, 0.6))

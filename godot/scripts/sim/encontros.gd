@@ -82,6 +82,8 @@ static func conversar(s: Object, acao: String) -> String:
 	if acao=="amizade" and n>=2:
 		for i in range(1,PASSOS.size()):
 			st.erase(PASSOS[i])
+		s.Lar.separar(st)
+		s.vizinhos.morar(false)
 		st.erase(AJUDA)
 		st.erase(ULTIMA)
 		st[DIA] = s.day
@@ -99,6 +101,8 @@ static func conversar(s: Object, acao: String) -> String:
 	if n==2 and not Tx.lotes(s,["inv"],[{"flor":1}],[{}]).ok:
 		return ""
 	st[PASSOS[n]] = s.day
+	if n==3:
+		s._ev("votos_praca")
 	st[DIA] = s.day
 	return [
 		"“Meu pai entalhou este banco. Eu passava a tarde contando barcos daqui.” Teo abre espaço ao seu lado.",
