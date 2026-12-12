@@ -196,9 +196,9 @@ func _info_item() -> void:
 	Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 18), "  ·  ".join(linha), Color(0.9, 0.84, 0.7))
 	var d: Label = Estilo.rotulo(corpo, fonte, Vector2(56, y0 + 29), ItensUi.descricao(sel_item), Color(0.8, 0.74, 0.6))
 	if sel_item == "nabo":
-		d.text = "Solo 80+ dá nabo selecionado (+10% na remessa). Normais saem primeiro."
+		d.text = "Solo 80+ rende +10% na remessa."
 		if sim.selecionados_em("inv", sel_item) > 0:
-			d.text = "%d selecionado(s) · +10%% na remessa. Normais saem primeiro." % sim.selecionados_em("inv", sel_item)
+			d.text = "%d sel. +10%% · Normal sai antes." % sim.selecionados_em("inv", sel_item)
 	d.name = "info_descricao"
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var largura: float = corpo.size.x - 56.0 - (80.0 if e > 0 else 10.0)
