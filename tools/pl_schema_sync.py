@@ -1,13 +1,12 @@
 """Baixa o OpenAPI oficial do PixelLab (GET gratuito) e grava so o necessario em tools/pixellab_schema.json: os corpos de requisicao dos endpoints que usamos,
 com todos os $ref resolvidos (enums de contorno/sombreamento/detalhe incluidos). Validar cada corpo ANTES de qualquer chamada paga (pl_metodo.validar).
 python tools/pl_schema_sync.py"""
-import json, sys, urllib.request
+import json, sys, pl
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINTS = ["/create-character-v3", "/create-character-state", "/create-character-pro-flash", "/animate-character", "/create-image-pixen", "/create-image-bitforge",
              "/create-image-pixflux", "/generate-8-rotations-v3", "/animate-with-text-v3", "/create-image-pro-flash", "/edit-image-pro-flash", "/create-character-with-8-directions", "/create-tileset"]
-req = urllib.request.Request("https://api.pixellab.ai/v2/openapi.json", headers={"Authorization": "Bearer proxy"})
-spec = json.loads(urllib.request.urlopen(req, timeout=120).read())
+spec = json.loads(pl.get_bytes("/openapi.json", timeout=120))
 S = spec["components"]["schemas"]
 need = {}
 def collect(o):

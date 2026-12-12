@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python -m pip install pillow numpy jsonschema
+      - name: "MM24 - autenticacao PixelLab (API simulada, zero creditos)"
+        run: python tools/test_pixellab_auth.py
       - name: MM23 | Triagem offline dos rigs e da rebrota
         run: python tools/test_arte_mm23.py
       - name: Paleta de objetos e vegetacao (proveniencia offline)

@@ -1,4 +1,4 @@
-"""Cliente PixelLab do NOVO RPG (base limpa, 08/12/2026). Auth: o proxy da sessao injeta a credencial (nada e lido/guardado aqui).
+"""Cliente PixelLab do NOVO RPG (base limpa, 08/12/2026). Auth: PIXELLAB_API_TOKEN via ambiente seguro; fallback legado proxy da sessao (Claude).
 Toda chamada paga passa por paid(): saldo real -> trava (reserva 300 + teto do lote) -> reserva no ledger -> chamada -> custo REAL = delta de saldo.
 Ledger unico (so este arquivo escreve): ledger/pixellab_ledger.json. Manifesto de procedencia: godot/art/MANIFEST.json (job, fonte, dimensoes, sha256, custo, status).
 Resposta crua e gravada ANTES de decodificar (licao do projeto anterior: a imagem pode vir no topo da resposta, como dict base64)."""
@@ -13,14 +13,34 @@ BASE = "https://api.pixellab.ai/v2"
 RESERVA = 300.0
 
 
+# Codex Cloud: configurar PIXELLAB_API_TOKEN como segredo HTTP para
+# api.pixellab.ai. O proxy da plataforma substitui o marcador no HTTPS.
+# Claude legado: o proxy autenticado aceita Bearer proxy. Nunca ler token do Git.
+def _request(path, data=None, method=None, json_body=False):
+    if not path.startswith("/") or path.startswith("//"):
+        raise ValueError("Endpoint PixelLab deve ser relativo a /v2")
+    token = os.environ.get("PIXELLAB_API_TOKEN")
+    if token is None:
+        token = "proxy"
+    if not token or any(c.isspace() for c in token):
+        raise ValueError("PIXELLAB_API_TOKEN vazio ou invalido; revisar segredo HTTP")
+    headers = {"Content-Type": "application/json"} if json_body else {}
+    req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
+    # Nao encaminhar Authorization a um host de redirect/CDN.
+    req.add_unredirected_header("Authorization", "Bearer " + token)
+    return req
+
+
 def call(method, path, body=None, timeout=180):
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(BASE + path, data=data, method=method, headers={"Authorization": "Bearer proxy", "Content-Type": "application/json"})
+    req = _request(path, data=data, method=method, json_body=True)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read()
             return r.status, (json.loads(raw) if raw else {})
     except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return e.code, {"error": "Autenticacao PixelLab recusada; verificar segredo e conta, sem retry pago"}
         raw = e.read()
         try:
             return e.code, json.loads(raw)
@@ -79,7 +99,7 @@ def png_size(b):
 
 def get_bytes(path, timeout=120):
     """GET autenticado de bytes (ex.: /characters/<id>/zip). Unico ponto de download: os testes o substituem por uma API simulada."""
-    req = urllib.request.Request(BASE + path, headers={"Authorization": "Bearer proxy"})
+    req = _request(path, method="GET")
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
