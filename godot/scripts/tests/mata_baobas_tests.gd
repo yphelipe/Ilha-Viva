@@ -295,7 +295,7 @@ func pesqueiros() -> void:
 		check(t.de_dict(ruim) != "" and t.para_dict() == d,"habitat inválido")
 	s.facing = "baixo"
 	s.habitats.enseada = {"carpa":0.0,"truta":0.0,"bagre":0.0}
-	check(not s.contexto().ok and not s.usar().ok and s.pescas_hoje == 2,"enseada vazia")
+	check(not s.contexto().ok and s.usar().motivo == "lagoa_vazia" and s.pescas_hoje == 2,"enseada vazia")
 	for i in 3:
 		var prev: int = s.previsao_pesca("enseada").amanha
 		s.dormir(false)

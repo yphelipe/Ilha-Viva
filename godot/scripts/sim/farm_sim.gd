@@ -946,7 +946,7 @@ func contexto() -> Dictionary:
 				if not pesca_liberada():
 					return {"tipo": "pescar", "rotulo": "Sem vara: fale com o Teo", "ok": false}
 				if pescas_hoje >= prog.limite_pesca():
-					return {"tipo": "pescar", "rotulo": "Cota diária atingida", "ok": false}
+					return {"tipo": "pescar", "rotulo": "Água quieta · cota diária", "ok": false}
 				var local := LagoaPeixes.habitat(c)
 				if _pesos_pesca(local).max() <= 0:
 					return {"tipo": "pescar", "rotulo": "Sem peixes nesta margem", "ok": false}
@@ -2265,7 +2265,7 @@ func _motivo(tipo: String) -> String:
 		"remessa": return "nada_para_despachar"
 		"encher": return "regador_cheio"
 		"alimentar": return "sem_racao"
-		"pescar": return "sem_vara" if not pesca_liberada() else ("lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else ("lagoa_vazia" if lagoa_pescavel() <= 0 else "sem_energia"))
+		"pescar": return "sem_vara" if not pesca_liberada() else ("lagoa_quieta" if pescas_hoje >= prog.limite_pesca() else ("lagoa_vazia" if _pesos_pesca(LagoaPeixes.habitat(alvo())).max() <= 0 else "sem_energia"))
 		"lavrar": return "solo_congelado"
 		"carinho_ave": return "ja_cuidada"
 		"dica_ferramenta": return "ferramenta_necessaria"
