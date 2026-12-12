@@ -26,6 +26,9 @@ const Gado = preload("res://scripts/sim/gado.gd")
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
+const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
+const Cooperativa = preload("res://scripts/sim/cooperativa_vila.gd")
+const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
@@ -957,7 +960,10 @@ func contexto() -> Dictionary:
 	if g.get("tipo", "") == "catalogo":
 		return {"tipo": "catalogo", "rotulo": "Catálogo", "ok": true}
 	if g.get("tipo", "") == "ler":
-		return {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": String(g.get("texto", ""))}
+		var leitura := {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": String(g.get("texto", ""))}
+		if tool_name() == "mao" and MemoriasLugar.pendente(prog.stats,String(g.get("obj",""))):
+			leitura["detalhe_hud"] = "Anotar memória do lugar"
+		return leitura
 	if g.get("tipo", "") == "remessa":
 		var n: int = 0
 		for q in remessa_disponiveis().values():
@@ -1323,7 +1329,8 @@ func usar() -> Dictionary:
 			prog.stats[Voltas.MEDIDA] = day
 			log.append("aviso:Medida pronta! A praça agora rende 7 rações.")
 		"ler":
-			_ev("aviso:" + String(ctx.texto))
+			var anotou := MemoriasLugar.registrar(self,c)
+			_ev("aviso:" + ("Memória anotada · " if anotou else "") + String(ctx.texto))
 		"pescar":
 			_origem_linha = ctx.habitat
 			pescas += 1
@@ -2149,6 +2156,7 @@ func presentear(id: String, item: String) -> Dictionary:
 	if r.ok:
 		_gastar(item)
 		_ev("presenteou_" + id)
+		MemoriaPresentes.registrar(prog.stats,id,item,String(r.reacao),day)
 		_eventos_amizade()
 	return r
 
@@ -2800,6 +2808,12 @@ static func validar(d: Variant) -> String:
 		return pg
 	if not Encontros.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "encontro inválido"
+	if not MemoriaPresentes.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "memória de presentes inválida"
+	if not Cooperativa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "contribuição comunitária inválida"
+	if not MemoriasLugar.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "memória de lugar inválida"
 	if not Topicos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "memória da vila inválida"
 	if not Campo.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):

@@ -148,3 +148,21 @@ Conferir tools/familias_mm30.json e rodar python tools/check_identidade_mm30.py.
 
 ## MM31 | Encontros e implantação
 Consultar Obsidian/MM31_VILA.md. Preservar Topicos da vila, Guia de campo, o lado de leitura do banco e do caixote e os contratos arquitetônicos MM30. Validar a agenda e a chegada do ator. Repetir saída durante a câmera, interrupção da confirmação e recarga após débito. Provar acesso até a porta com a pegada bloqueada antes de alterar o mapa. Comparar a cena inteira com e sem fachada. A área livre na grade pode esconder copa, trilha, mobília ou personagens. Ria física, Soa física, fachadas, retrato e fauna dependem de Yan. O ensaio externo não libera interiores nem materiais. Usar o ledger vigente e consultar cada UUID antes de qualquer repetição.
+
+### MM30-J2 · Aprender preferências jogando
+
+Separar dicas de gosto de reações realmente observadas. Consultar Obsidian/MM30_CADERNO_GOSTOS.md, testar memoria_presentes_tests.gd, topicos_vila_tests.gd e UI. Registrar apenas presentes bem-sucedidos e manter compatibilidade de saves. Não inventar histórico ou alterar amizade por mera consulta.
+
+### MM31-J · Calendário como projeção do mundo
+
+Datas, compromissos, horários e plantio seguro devem vir da simulação e dos dados existentes, não de cópias manuais do calendário. Conferir o estudo MM31_CALENDARIO_E_ESTUDO.md e os testes calendario_vila_tests.gd e UI. Não prometer clima, recursos ou conclusão futura de tarefas com base somente em datas.
+
+
+### MM31-J2 · Narrativa ambiental
+
+Distinguir pista, descoberta e recompensa. Memórias só registradas por ação presencial em gatilho real, persistentes e consultáveis sem alterar a economia. Testar memorias_lugar_tests.gd e layout da UI; documentar os limites de exploração física. Usar textos e mapas autorais, sem importar anotações da referência.
+
+
+### MM31-J3 · Contribuições e trocas comunitárias
+
+Consultar Obsidian/MM31_COOPERATIVA.md. Separar descoberta, entrega consumida e serviço desbloqueado. Validar a escolha de uma alternativa por espaço, datas, limites e transação atômica com EstoqueTx, confirmação de toque e salvamento. Executar cooperativa_vila_tests.gd; não confundir valores candidatos com economia balanceada.

@@ -536,6 +536,9 @@ func _abrir_quadro() -> void:
 	var q: CanvasLayer = preload("res://scripts/ui/quadro_povoado.gd").new()
 	_abrir_tela(q)
 	q.abrir(sim, fonte)
+	q.salvar_pedido.connect(func() -> void:
+		if not _salvar_sessao():
+			q.falha_save())
 
 func _abrir_catalogo(modo: String = "geral") -> void:
 	var cat: CanvasLayer = preload("res://scripts/ui/catalogo.gd").new()

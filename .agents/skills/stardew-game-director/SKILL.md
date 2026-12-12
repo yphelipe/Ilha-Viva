@@ -31,3 +31,7 @@ Conferir tools/familias_mm30.json e rodar python tools/check_identidade_mm30.py.
 
 ## MM31 | Encontros e implantação
 Consultar Obsidian/MM31_VILA.md. Preservar Topicos da vila, Guia de campo, o lado de leitura do banco e do caixote e os contratos arquitetônicos MM30. Validar a agenda e a chegada do ator. Repetir saída durante a câmera, interrupção da confirmação e recarga após débito. Provar acesso até a porta com a pegada bloqueada antes de alterar o mapa. Comparar a cena inteira com e sem fachada. A área livre na grade pode esconder copa, trilha, mobília ou personagens. Ria física, Soa física, fachadas, retrato e fauna dependem de Yan. O ensaio externo não libera interiores nem materiais. Usar o ledger vigente e consultar cada UUID antes de qualquer repetição.
+
+### MM31-J3 · Contribuições e trocas comunitárias
+
+Consultar Obsidian/MM31_COOPERATIVA.md. Separar descoberta, entrega consumida e serviço desbloqueado. Validar a escolha de uma alternativa por espaço, datas, limites e transação atômica com EstoqueTx, confirmação de toque e salvamento. Executar cooperativa_vila_tests.gd; não confundir valores candidatos com economia balanceada.

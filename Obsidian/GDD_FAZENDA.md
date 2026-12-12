@@ -525,3 +525,21 @@ Em carreira, Diário → Hoje → Vila mostra o serviço e permite seguir a rota
 - Correspondência, criação, escolhas e acordos persistem nas estatísticas opcionais da carreira. A posição da câmera e a confirmação pendente são transitórias. Saves anteriores iniciam sem marcos novos.
 
 [Implementação, limites e comparações no Godot](MM31_VILA.md)
+
+## MM30-J2 | Memória social e caderno de gostos
+
+Os moradores comentam acontecimentos recentes da fazenda sem repetir o mesmo tópico. O menu Amigos -> Presentes apresenta dicas de gosto separadas das reações observadas, número de entregas, último dia e estoque atual. O histórico inicia com a instalação do recurso, persiste no save e não altera amizade ou limites de presentes. [Estudo e critérios](MM30_CADERNO_GOSTOS.md). Candidata até CI combinada.
+
+## MM31-J | Calendário sazonal
+
+Candidata: Diário → Calendário consulta os 28 dias da estação, feiras, aniversários, prazos de pedidos e serviços, além de plantio seguro segundo a previsão existente. Navegação sem alteração de save. [Estudo e limites](MM31_CALENDARIO_E_ESTUDO.md).
+
+
+## MM31-J2 | Memórias dos lugares
+
+Diário → Descobertas → Memórias registra oito observações presenciais em objetos existentes, com histórias e pistas autorais sobre os sistemas da ilha, data de descoberta e rota relacionada. Sem prêmios artificiais ou descoberta remota. [Estudo e limites](MM31_MEMORIAS_LUGARES.md). Candidata até CI.
+
+
+## MM31-J3 | Cooperativa da vila
+
+Candidata: no quadro da praça, três projetos de contribuições alternativas e persistentes desbloqueiam trocas semanais de recursos. Entregas atômicas e confirmadas, sem dinheiro ou amizade artificial. [Regras, estudo e limites](MM31_COOPERATIVA.md). Sem novo edifício; valores sujeitos a balanceamento.

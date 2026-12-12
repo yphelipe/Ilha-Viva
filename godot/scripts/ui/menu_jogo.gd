@@ -9,6 +9,9 @@ const Art = preload("res://scripts/art.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
+const Calendario = preload("res://scripts/sim/calendario_vila.gd")
+const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
+const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 signal fechado
 signal volume_mudou(bus: String, valor: float)
 signal salvar_pedido
@@ -85,9 +88,11 @@ func _ir(id: String) -> void:
 	match id:
 		"mochila": _mochila()
 		"diario": _diario()
+		"calendario": _calendario()
 		"hoje": _hoje()
 		"encontros": _encontros()
 		"colecoes": _colecoes()
+		"memorias_lugar": _memorias_lugar()
 		"correio": _correio()
 		"planejar": _planejar()
 		"pesqueiros": _pesqueiros()
@@ -98,6 +103,7 @@ func _ir(id: String) -> void:
 		"pericias": _pericias()
 		"profissoes": _profissoes()
 		"amigos": _amigos()
+		"presentes_mem": _presentes_mem()
 		"ria": _ria()
 		"visitas": _visitas()
 		"familia": _familia()
@@ -246,9 +252,10 @@ func _diario() -> void:
 	var feitas: int = sim.prog.missoes_ok.size()
 	Estilo.rotulo(corpo, fonte, Vector2(0, y), "Objetivos   %d / %d cumpridos" % [feitas, Progresso.MISSOES.size()], Color(1, 0.86, 0.45))
 	if not sim.carreira.is_empty():
-		Estilo.botao(corpo,fonte,Vector2(132,0),Vector2(62,16),"Hoje",func() -> void: _ir("hoje"),false).name = "abrir_hoje"
-		Estilo.botao(corpo, fonte, Vector2(198, 0), Vector2(104, 16), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false).name = "abrir_correio"
-	Estilo.botao(corpo, fonte, Vector2(306, 0), Vector2(108, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
+		Estilo.botao(corpo,fonte,Vector2(132,0),Vector2(48,16),"Hoje",func() -> void: _ir("hoje"),false).name = "abrir_hoje"
+		Estilo.botao(corpo, fonte, Vector2(256, 0), Vector2(70, 16), "Cartas (%d)" % sim.cartas_novas(), func() -> void: _abrir_correio(), false).name = "abrir_correio"
+	Estilo.botao(corpo,fonte,Vector2(184,0),Vector2(68,16),"Calendário",_abrir_calendario,false).name = "abrir_calendario"
+	Estilo.botao(corpo, fonte, Vector2(330, 0), Vector2(84, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
 	y += 18.0
 	if ativas.is_empty():
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "Sem objetivos no momento. Continue cuidando da fazenda.")
@@ -276,6 +283,75 @@ func _diario() -> void:
 	var quando: String = "hoje" if int(pf.dias) == 0 else ("em %d dia%s" % [int(pf.dias), "" if int(pf.dias) == 1 else "s"])
 	Estilo.rotulo(corpo, fonte, Vector2(0, ALT - 56 - 36), "%s %s: +%d%% em %s" % [pf.feira.nome, quando, int(pf.feira.bonus), pf.feira.premia], Color(1, 0.86, 0.45))
 	_dica(Vector2(0, ALT - 56 - 24), "Equipamento: " + ", ".join(mel))
+
+## Consulta do calendário; apenas estado transitório do menu.
+var cal_ano: int = 1
+var cal_est: int = 0
+var cal_dia: int = 1
+
+func _abrir_calendario() -> void:
+	cal_ano = sim.ano()
+	cal_est = sim.estacao()
+	cal_dia = sim.dia_da_estacao()
+	_ir("calendario")
+
+func _cal_mudar(delta: int) -> void:
+	var mes := clampi((cal_ano-1)*4+cal_est+delta,0,sim.ano()*4+3)
+	cal_ano = mes/4+1
+	cal_est = mes%4
+	cal_dia = 1
+	_ir("calendario")
+
+func _cal_selecionar(dia: int) -> void:
+	cal_dia = clampi(dia,1,Defs.DIAS_ESTACAO)
+	_ir("calendario")
+
+func _cal_linha(y: int, texto: String, cor: Color = Color(0.98,0.93,0.78)) -> void:
+	var l: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y),texto,cor)
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size.x = 412
+
+func _calendario() -> void:
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	Estilo.rotulo(corpo,fonte,Vector2(0,3),"%s · Ano %d" % [Defs.ESTACOES[cal_est],cal_ano],ouro)
+	var anterior := Estilo.botao(corpo,fonte,Vector2(174,0),Vector2(33,16),"<",_cal_mudar.bind(-1),false)
+	anterior.name = "cal_anterior"
+	anterior.disabled = cal_ano==1 and cal_est==0
+	var seguinte := Estilo.botao(corpo,fonte,Vector2(211,0),Vector2(33,16),">",_cal_mudar.bind(1),false)
+	seguinte.name = "cal_seguinte"
+	seguinte.disabled = cal_ano==sim.ano()+1 and cal_est==3
+	Estilo.botao(corpo,fonte,Vector2(248,0),Vector2(72,16),"Hoje",_abrir_calendario,false).name = "cal_hoje"
+	Estilo.botao(corpo,fonte,Vector2(324,0),Vector2(88,16),"Diário",func() -> void: _ir("diario"),false).name = "cal_voltar"
+	for col in range(7):
+		Estilo.rotulo(corpo,fonte,Vector2(17+59*col,18),Defs.SEMANA[col])
+	for i in range(Defs.DIAS_ESTACAO):
+		var dia := i+1
+		var info: Dictionary = Calendario.info(sim,Calendario.absoluto(cal_ano,cal_est,dia))
+		var marcas: String = Calendario.marcas(info)
+		var rotulo := str(dia) if marcas.is_empty() else "%d %s" % [dia,marcas]
+		var p := Vector2((i%7)*59,30+(i/7)*25)
+		var b: Button = Estilo.botao(corpo,fonte,p,Vector2(56,22),rotulo,_cal_selecionar.bind(dia),false)
+		b.name = "cal_dia_"+str(dia)
+		b.disabled = dia==cal_dia
+		var cor := verde if info.hoje else (ouro if not marcas.is_empty() else Color(0.98,0.93,0.78))
+		b.add_theme_color_override("font_color",cor)
+		b.add_theme_color_override("font_disabled_color",cor)
+	var d: Dictionary = Calendario.info(sim,Calendario.absoluto(cal_ano,cal_est,cal_dia))
+	_cal_linha(133,"%s %d · %s · F Feira / A Aniversário / P Pedido / O Oficina" % [Defs.ESTACOES[cal_est],cal_dia,d.semana],ouro)
+	if not d.feira.is_empty():
+		var f: Dictionary = d.feira
+		_cal_linha(146,"%s · %s–%s · +%d%% em %s" % [f.nome,Calendario.hora(int(f.evento.abre)),Calendario.hora(int(f.evento.fecha)),f.bonus,f.premia],verde)
+	else:
+		_cal_linha(146,"Sem feira neste dia.")
+	_cal_linha(158,"Aniversários: "+(", ".join(d.aniversarios) if not d.aniversarios.is_empty() else "nenhum"))
+	var prazos := PackedStringArray()
+	if not String(d.prazo).is_empty():
+		prazos.append("Pedido: "+String(d.prazo))
+	if not d.oficina.is_empty():
+		prazos.append("Oficina: "+", ".join(d.oficina))
+	_cal_linha(170," · ".join(prazos) if not prazos.is_empty() else "Sem prazos registrados.")
+	_cal_linha(182,"Plantio seguro com rega diária: "+(", ".join(d.seguras) if not d.seguras.is_empty() else "nenhuma cultura ao ar livre"),verde)
 
 func _abrir_correio() -> void:
 	carta_selecionada = ""
@@ -348,6 +424,7 @@ func _colecoes() -> void:
 	var total: Vector2i = Colecoes.progresso(st)
 	var grupo: Vector2i = Colecoes.progresso(st, colecao_grupo)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 2), "Descobertas   %d/%d registradas" % [total.x, total.y], Color(1, 0.86, 0.45))
+	Estilo.botao(corpo,fonte,Vector2(236,0),Vector2(84,16),"Memórias",_abrir_memorias,false).name = "abrir_memorias"
 	Estilo.botao(corpo, fonte, Vector2(326, 0), Vector2(88, 16), "Voltar", func() -> void: _ir("diario"), false).name = "colecoes_voltar"
 	for i in range(Colecoes.GRUPOS.size()):
 		var g: int = i
@@ -381,6 +458,50 @@ func _colecoes() -> void:
 		prox.name = "colecoes_proxima"
 		prox.disabled = colecao_pagina + 1 >= paginas
 		Estilo.rotulo(corpo, fonte, Vector2(175, 196), "%d/%d" % [colecao_pagina + 1, paginas])
+
+## Memórias do mapa: o diário mostra pistas, não entrega descobertas remotamente.
+var memoria_escolhida := ""
+
+func _abrir_memorias() -> void:
+	memoria_escolhida = ""
+	_ir("memorias_lugar")
+
+func _selecionar_memoria(id: String) -> void:
+	if not MemoriasLugar.ler(sim.prog.stats,id).is_empty():
+		memoria_escolhida = id
+		_ir("memorias_lugar")
+
+func _memorias_lugar() -> void:
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	var st: Dictionary = sim.prog.stats
+	var nota: Dictionary = MemoriasLugar.ler(st,memoria_escolhida)
+	if not nota.is_empty():
+		Estilo.rotulo(corpo,fonte,Vector2.ZERO,String(nota.titulo),ouro)
+		Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Memórias",_abrir_memorias,false).name = "memorias_lista"
+		var d: int = int(nota.dia)
+		Estilo.rotulo(corpo,fonte,Vector2(0,27),"Anotada em %s %d · ano %d" % [Defs.ESTACOES[sim.estacao(d)],sim.dia_da_estacao(d),sim.ano(d)],verde)
+		var texto: Label = Estilo.rotulo(corpo,fonte,Vector2(0,51),"")
+		texto.name = "memoria_texto"
+		texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		texto.size = Vector2(410,107)
+		texto.text = String(nota.texto)
+		Estilo.botao(corpo,fonte,Vector2(0,173),Vector2(150,23),"Seguir pista",_guiar.bind(String(nota.destino)),false).name = "memoria_rota"
+		return
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Memórias dos lugares · %d/%d" % [MemoriasLugar.total(st),MemoriasLugar.NOTAS.size()],ouro)
+	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Descobertas",func() -> void: _ir("colecoes"),false).name = "memorias_voltar"
+	var y: int = 24
+	for id in MemoriasLugar.NOTAS:
+		var n: Dictionary = MemoriasLugar.NOTAS[id]
+		var feita: bool = not MemoriasLugar.pendente(st,String(id))
+		var l: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+4),String(n.titulo) if feita else "? · "+String(n.pista),verde if feita else Color(0.8,0.74,0.6))
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.size.x = 310
+		var b: Button = Estilo.botao(corpo,fonte,Vector2(326,y),Vector2(88,18),"Ler" if feita else "Falta",_selecionar_memoria.bind(String(id)),false)
+		b.name = "memoria_"+String(id)
+		b.disabled = not feita
+		y += 20
+	Estilo.rotulo(corpo,fonte,Vector2(0,188),"Explore a ilha e observe os objetos com a mão livre.",ouro)
 
 func _grupo_colecao(id: int) -> void:
 	colecao_grupo = clampi(id, 0, Colecoes.GRUPOS.size() - 1)
@@ -785,11 +906,13 @@ func _amigos() -> void:
 		var presente := "Presente entregue" if laco.presenteou_hoje else ("Limite semanal" if laco.presentes_semana >= 2 else "Pode presentear")
 		var conversa := "Conversaram" if laco.falou_hoje else "Por conversar"
 		Estilo.rotulo(corpo,fonte,Vector2(180,y),conversa+" · "+presente,Color(0.73,0.94,0.84))
-		_dica(Vector2(0, y + 11), String(d.descricao))
-		var gosta: Array = []
-		for g in d.gosta:
-			gosta.append(String(Defs.ITENS[g].nome))
-		_dica(Vector2(0, y + 24), "Aniversário: %s %d. Gosta de: %s" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), ", ".join(gosta)])
+		var descricao: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+11),String(d.descricao),Color(0.8,0.74,0.6))
+		descricao.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		descricao.size.x = 312
+		var gostos: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+24),"Aniversário: %s %d · Gostos: %d" % [["Primavera", "Verão", "Outono", "Inverno"][int(d.aniversario[0])], int(d.aniversario[1]), MemoriaPresentes.conhecidos(sim.prog.stats,id)],Color(0.8,0.74,0.6))
+		gostos.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		gostos.size.x = 312
+		Estilo.botao(corpo,fonte,Vector2(322,y+20),Vector2(90,19),"Presentes",_abrir_presentes.bind(String(id)),false).name = "presentes_"+String(id)
 		if Mesa.MENU.has(id):
 			var servido := int(sim.prog.stats.get(Mesa.SERVIDO+id,0))
 			var msg := "Cozinha da praça · "+String(Defs.ITENS[Mesa.MENU[id][sim.estacao()]].nome)
@@ -805,6 +928,61 @@ func _amigos() -> void:
 
 		var titulo := "2/2   Ria · campo %d/3" % Campo.total(sim)
 		Estilo.botao(corpo,fonte,Vector2(232,174),Vector2(180,22),titulo,func() -> void: _ir("ria"),false).name = "abrir_ria"
+
+## Caderno de gostos: consulta pura; nenhum presente é consumido ao navegar.
+var presente_morador := "teo"
+var presente_pagina := 0
+
+func _abrir_presentes(id: String) -> void:
+	if not Moradores.DADOS.has(id):
+		return
+	presente_morador = id
+	presente_pagina = 0
+	_ir("presentes_mem")
+
+func _mudar_presentes(delta: int) -> void:
+	presente_pagina += delta
+	_ir("presentes_mem")
+
+func _presentes_mem() -> void:
+	var id := presente_morador
+	var d: Dictionary = Moradores.DADOS[id]
+	var st: Dictionary = sim.prog.stats
+	var itens: Array = MemoriaPresentes.linhas(st,id)
+	var recorte: Dictionary = ItensUi.recorte_pagina(itens,presente_pagina,4)
+	presente_pagina = int(recorte.pagina)
+	var ouro := Color(1,0.86,0.45)
+	var verde := Color(0.73,0.94,0.84)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Caderno de gostos · "+String(d.nome),ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,15),"%d presentes distintos descobertos · Dicas não são entregas." % MemoriaPresentes.conhecidos(st,id))
+	var y := 34
+	for row in recorte.ids:
+		var item: String = String(row.item)
+		var qtd: int = int(sim.inv.get(item,0))
+		var sl := Estilo.slot(corpo,fonte,Vector2(0,y),Vector2(30,30),"mem_presente_"+item,func() -> void: pass)
+		sl.mostrar(ItensUi.dados_slot(item,qtd,false,30))
+		sl.disabled = true
+		var dado := String(Defs.ITENS[item].nome)
+		if int(row.n)>0:
+			dado += " · "+String(MemoriaPresentes.NOMES[row.reacao])
+		else:
+			dado += " · Dica conhecida"
+		Estilo.rotulo(corpo,fonte,Vector2(36,y+2),dado,verde if int(row.n)>0 else ouro)
+		var linha := "Costuma gostar · Na mochila: %d" % qtd
+		if int(row.n)>0:
+			linha = "Entregas: %d · Último dia: %d · Na mochila: %d" % [row.n,row.dia,qtd]
+		Estilo.rotulo(corpo,fonte,Vector2(36,y+16),linha)
+		y += 34
+	if itens.is_empty():
+		Estilo.rotulo(corpo,fonte,Vector2(0,53),"Ainda não há gostos anotados. Conheça o morador.")
+	Estilo.botao(corpo,fonte,Vector2(0,174),Vector2(116,22),"Voltar",func() -> void: _ir("ria" if id=="ria" else "amigos"),false).name = "voltar_presentes"
+	var anterior := Estilo.botao(corpo,fonte,Vector2(232,174),Vector2(48,22),"<",_mudar_presentes.bind(-1),false)
+	anterior.name = "presentes_anterior"
+	anterior.disabled = presente_pagina==0
+	Estilo.rotulo(corpo,fonte,Vector2(303,180),"%d/%d" % [presente_pagina+1,recorte.total])
+	var proximo := Estilo.botao(corpo,fonte,Vector2(364,174),Vector2(48,22),">",_mudar_presentes.bind(1),false)
+	proximo.name = "presentes_seguinte"
+	proximo.disabled = presente_pagina+1>=int(recorte.total)
 
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
@@ -849,7 +1027,8 @@ func _ria() -> void:
 	Estilo.botao(corpo,fonte,Vector2(258,148),Vector2(154,22),"Enviar 1 flor" if confirmar_flor == false else "Confirmar 1 flor",_flor_ria,false).name = "flor_ria"
 	Estilo.botao(corpo,fonte,Vector2(0,175),Vector2(122,22),"Escrever a Ria",_escrever_ria,false).name = "escrever_ria"
 	var proxima: Dictionary = sim.proxima_feira()
-	Estilo.rotulo(corpo,fonte,Vector2(130,180),"%s · em %d dia(s)" % [proxima.feira.nome,proxima.dias])
+	Estilo.botao(corpo,fonte,Vector2(128,175),Vector2(106,22),"Presentes",_abrir_presentes.bind("ria"),false).name = "presentes_ria"
+	Estilo.rotulo(corpo,fonte,Vector2(242,180),"Feira em %d dia(s)" % proxima.dias)
 
 var confirmar_flor := false
 

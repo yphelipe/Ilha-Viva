@@ -202,6 +202,45 @@ func _menu() -> void:
 	_clica(_achar(m, "aba_amigos"))
 	await process_frame
 	check(_textos(m).contains("Teo - Desconhecido (0)") and _textos(m).contains("Verão 12"), "aba de amigos mostra Teo, amizade e aniversario")
+	var antes_mem: Dictionary = s.para_dict().duplicate(true)
+	_clica(_achar(m,"presentes_teo"))
+	await process_frame
+	check(m.aba=="presentes_mem" and _textos(m).contains("Dica conhecida") and _textos(m).contains("0 presentes distintos"),"caderno de gostos distingue dica inicial")
+	_layout_ok(m,_painel_de(m),"menu/caderno de gostos")
+	check(s.para_dict()==antes_mem,"consultar gostos não muda save")
+	_clica(_achar(m,"voltar_presentes"))
+	await process_frame
+	check(m.aba=="amigos","volta à vila")
+	s.inv.truta=1
+	check(s.presentear("teo","truta").ok,"presente para caderno")
+	m._ir("amigos")
+	_clica(_achar(m,"presentes_teo"))
+	await process_frame
+	check(_textos(m).contains("Truta · Adorou") and _textos(m).contains("Entregas: 1"),"caderno mostra reação observada")
+	_layout_ok(m,_painel_de(m),"menu/caderno após presente")
+	_clica(_achar(m,"aba_diario"))
+	await process_frame
+	var antes_cal: Dictionary = s.para_dict().duplicate(true)
+	_clica(_achar(m,"abrir_calendario"))
+	await process_frame
+	check(m.aba=="calendario" and m.cal_ano==1 and m.cal_est==0 and m.cal_dia==1,"abre calendário na data atual")
+	check((_achar(m,"cal_dia_13") as Button).text.contains("F"),"feira marcada")
+	_layout_ok(m,_painel_de(m),"menu/calendario")
+	_clica(_achar(m,"cal_dia_13"))
+	await process_frame
+	check(_textos(m).contains("Feira das Sementes"),"detalhe de feira")
+	_layout_ok(m,_painel_de(m),"menu/calendario/feira")
+	_clica(_achar(m,"cal_seguinte"))
+	await process_frame
+	_clica(_achar(m,"cal_dia_12"))
+	await process_frame
+	check(m.cal_est==1 and _textos(m).contains("Aniversários: Teo"),"aniversário da próxima estação")
+	_clica(_achar(m,"cal_hoje"))
+	await process_frame
+	check(m.cal_est==0 and m.cal_dia==1 and s.para_dict()==antes_cal,"navegação é consulta pura")
+	_clica(_achar(m,"cal_voltar"))
+	await process_frame
+	check(m.aba=="diario","retorno ao diário")
 	_clica(_achar(m, "aba_opcoes"))
 	await process_frame
 	var recebido: Array = []
@@ -472,9 +511,26 @@ func _caderno_descobertas() -> void:
 		for n in range(mini(Colecoes.entradas(g, loaded.prog.stats).size(), 8)):
 			var e: Dictionary = Colecoes.entradas(g, loaded.prog.stats)[n]
 			check(_achar(m, "descoberta_" + String(e.id)) != null, "entrada visivel: " + String(e.id))
+	_clica(_achar(m,"abrir_memorias"))
+	await process_frame
+	check(m.aba=="memorias_lugar" and _textos(m).contains("0/8"),"memórias no diário")
+	check((_achar(m,"memoria_vbarco") as Button).disabled,"pista não descoberta")
+	_layout_ok(m,_painel_de(m),"memórias/pistas")
+	_clica(_achar(m,"memorias_voltar"))
+	await process_frame
 	_clica(_achar(m, "colecoes_voltar"))
 	await process_frame
 	check(m.aba == "diario" and loaded.para_dict() == antes, "consulta de colecoes nao altera save, itens ou moedas")
+	# Fixture apenas para a interface; a suíte de simulação usa os gatilhos reais.
+	loaded.prog.stats["ler"]=1
+	loaded.prog.stats["memoria_lugar_vbarco"]=1
+	m._ir("colecoes")
+	_clica(_achar(m,"abrir_memorias"))
+	await process_frame
+	_clica(_achar(m,"memoria_vbarco"))
+	await process_frame
+	check(_textos(m).contains("Remendos de maré") and _achar(m,"memoria_rota")!=null,"leitura de memória descoberta")
+	_layout_ok(m,_painel_de(m),"memórias/detalhe")
 	m.queue_free()
 	await process_frame
 
