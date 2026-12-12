@@ -13,6 +13,11 @@ if os.environ.get("LOWER_ID"):   # reaproveita o terreno BASE (grama) de outro t
     body["lower_base_tile_id"] = os.environ["LOWER_ID"]
 LOT, CAT = os.environ.get("LOT", "A"), os.environ.get("CATEGORIA", "terreno")   # MM10: lote/categoria do ledger (lote D = vegetacao)
 candidato = os.getenv("CANDIDATO") == "1"
+if candidato:
+    receitas = json.loads((pl.ROOT / "tools/terrenos_mm29.json").read_text())
+    if rid in receitas:
+        body.update(receitas[rid])
+        low, up = body["lower_description"], body["upper_description"]
 base = "art_candidatos/terrain" if candidato else "godot/art/terrain"
 d = pl.ROOT / base / rid
 if d.exists():

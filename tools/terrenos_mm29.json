@@ -1,0 +1,32 @@
+{
+  "barro_mm29": {
+    "lower_description": "dusty muted olive green short meadow grass, quiet natural mottling",
+    "upper_description": "desaturated reddish brown beaten earth foot trail, compacted warm umber clay, sparse grey small stones, soft soil, irregular tiny specks, not paved",
+    "transition_description": "frayed creeping grass tufts and tiny broken soil crumbs intruding on edges",
+    "transition_size": 0.25,
+    "raggedness": 0.81,
+    "boundary_amplitude": 0.16,
+    "shape_seed": 42,
+    "seed": 2902
+  },
+  "nevoa_mm29": {
+    "lower_description": "deep charcoal slate grey still freshwater, soft low contrast",
+    "upper_description": "opaque winter lake ice, matte milky off-white grey, granular frost dust, tiny uneven pale cloudy patches, quiet flat surface, understated desaturated pixels, no cracks, no lines, no pattern",
+    "transition_description": "broken thin uneven fringe of rime and tiny snow flecks",
+    "transition_size": 0.25,
+    "raggedness": 0.72,
+    "boundary_amplitude": 0.135,
+    "shape_seed": 29,
+    "seed": 2901
+  },
+  "escarcha_mm29": {
+    "lower_description": "matte pale cloudy warm grey frozen pond surface, cloudy opaque snow dust, barely visible highlights",
+    "upper_description": "dense ivory hoarfrost on lake ice, windblown grey snow patches with tiny grey flecks, very low contrast, matte",
+    "transition_description": "soft scattered irregular merging pale grey frost speckles without rim or outlines",
+    "transition_size": 0.4,
+    "raggedness": 0.88,
+    "boundary_amplitude": 0.21,
+    "shape_seed": 81,
+    "seed": 2903
+  }
+}
