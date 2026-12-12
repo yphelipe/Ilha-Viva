@@ -64,3 +64,6 @@ Leia `Obsidian/HANDOFF_CODEX_MM21.md` antes de qualquer continuidade. A nova can
 
 ## MM21-F | Base para a próxima sessão
 A última tarefa Claude foi concluída; consultar a seção final de Obsidian/HANDOFF_CODEX_MM21.md e CI da candidata novo-rpg/mm21f-base-codex. Não usar a branch antiga sem reconciliar a MM21-F. Manter todas as regras permanentes e gates.
+
+## MM22-C | Transferência operacional ao Codex (11/12/2026)
+MM22-B a2b0132 CI 48891412778 success: ECONOMIA_TESTES 221/0, RECEITAS_LOTES 273/0, OBRAS_PROP 129/0, MATA_BAOBAS 61/0, UI_CHECKS 330, QA_FIM 0, PERF_TESTES_OK; APK 16578042729. A nova branch novo-rpg/mm22c-codex preserva o código validado. Missão completa em Obsidian/MM22C_MISSAO_CODEX.md: fechar todos os canais de EstoqueTx, pendências de entregas/recompensas e validação de save; depois qualidade integrada e agricultura/produção somente após gates. Auditoria inicial de mutações em farm_sim, correio e progresso registrada no documento, não exaustiva. Nenhum código de jogo, schema, mapa, arte ou crédito alterado nesta entrega documental. Zero PixelLab, saldo histórico 918,6, reserva 300, S23 e arte pendentes. Não presumir execução de sessão Codex: usuário será orientado a iniciar tarefa sobre esta branch. Não confundir a CI verde do código-base com resultado da próxima implementação.
