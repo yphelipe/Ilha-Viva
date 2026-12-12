@@ -23,6 +23,7 @@ const RotinaAnimais = preload("res://scripts/sim/rotina_animais.gd")
 const Gado = preload("res://scripts/sim/gado.gd")
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
+const Topicos = preload("res://scripts/sim/topicos_vila.gd")
 const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
@@ -195,6 +196,7 @@ func ler_carta(id: String) -> Dictionary:
 func _ev(e: String) -> void:
 	log.append(e)
 	prog.contar(e)
+	Topicos.registrar(prog.stats,e,day)
 	for id in prog.avaliar(self):
 		log.append("missao:" + id)
 		_historia_da_missao(id)
@@ -2097,6 +2099,7 @@ func cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Di
 # ---------------------------------------------------------------- moradores
 func conversar_com(id: String) -> Dictionary:
 	var r: Dictionary = vizinhos.conversar(id, day, estacao(), clima, feira_evento() if feira_aberta() else {})
+	var texto_base: String = String(r.texto)
 	if id == "teo" and loc == "fazenda" and _perto_do_morador(id) and lay.regiao(alvo()).get("id") in ["vale_sul","rancho"]:
 		r.texto = "Olhe a água entre os juncos. Viu os filhotes? A gente fez bem em cuidar daqui." if Vale.total(prog.stats,day) == 3 else "Ali no varal deixei mudas de junco. É onde os peixes pequenos se escondem."
 	elif id == "teo" and dia_da_estacao() % 7 == 3 and clima == "sol" and estacao() < 2:
@@ -2120,6 +2123,9 @@ func conversar_com(id: String) -> Dictionary:
 			r.texto = "Quando a truta para, eu quase prendo a respiração. Deixo a vara no meio, pronta pro arranque."
 	Mesa.conversar(self,id,r)
 	Voltas.conversar(self,id,r)
+	# Só substituir a primeira fala normal, presencial, sem encobrir eventos ou serviços.
+	if r.pontos > 0 and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id) and (id != "teo" or pesca_liberada()):
+		Topicos.aplicar(prog.stats,id,day,r)
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -2785,6 +2791,8 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Topicos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "memória da vila inválida"
 	if not Campo.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "datas de campo inválidas"
 	if not Casa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
