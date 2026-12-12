@@ -460,6 +460,11 @@ jobs:
           grep -qx 'TURNOS erros=0' turnos.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' turnos.log; then exit 1; fi
           test -s qa_out/prancha.png
+          mkdir -p qa_out/mm31
+          MM31_OUT="$GITHUB_WORKSPACE/qa_out/mm31" timeout 90 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/mm31_tests.gd 2>&1 | tee mm31.log
+          grep -Eq "^MM31 checks=[1-9][0-9]* falhas=0$" mm31.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mm31.log; then exit 1; fi
+          test -s qa_out/mm31/votos.png
           MM23_OUT="$GITHUB_WORKSPACE/qa_out" timeout 90 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/abertura_mm23.gd 2>&1 | tee abertura.log
           grep -qx ABERTURA_MM23_OK abertura.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' abertura.log; then exit 1; fi

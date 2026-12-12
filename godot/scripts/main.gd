@@ -339,6 +339,14 @@ func _aplicar(ctx: Dictionary) -> void:
 		if String(r.tipo) == "oficina":
 			_abrir_catalogo("oficina")
 			return
+		if String(r.tipo) == "encontro":
+			var cena := preload("res://scripts/ui/encontro_ui.gd").new()
+			_abrir_tela(cena)
+			cena.mudou.connect(func(som: String) -> void:
+				audio.tocar(som,-9.0)
+				_salvar_sessao())
+			cena.abrir(sim,fonte,world.camera)
+			return
 		if String(r.tipo) == "mesa_praca":
 			var mesa := preload("res://scripts/ui/mesa_praca_ui.gd").new()
 			_abrir_tela(mesa)

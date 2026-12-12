@@ -86,6 +86,7 @@ func _ir(id: String) -> void:
 		"mochila": _mochila()
 		"diario": _diario()
 		"hoje": _hoje()
+		"encontros": _encontros()
 		"colecoes": _colecoes()
 		"correio": _correio()
 		"planejar": _planejar()
@@ -547,6 +548,7 @@ func _ajustar_cocho() -> void:
 	status.text = "Vale para as próximas porções da mochila e do silo." if ok else "Fique diante da porta do galinheiro."
 
 ## Manejo leiteiro: consulta e acao fisica explicitamente separadas.
+const Bercario = preload("res://scripts/sim/bercario.gd")
 func _gado() -> void:
 	var r: Dictionary = sim.status_gado()
 	var ouro := Color(1, 0.86, 0.45)
@@ -583,8 +585,18 @@ func _gado() -> void:
 		var b: Button = Estilo.botao(corpo, fonte, Vector2(310, y + 4), Vector2(104, 20), rot, func() -> void: _manejar_zebu(id), false)
 		b.name = "manejar_zebu_%d" % id
 		b.disabled = not alvo or not bool(ctx.get("ok", false))
+	var cria := Bercario.ficha(sim)
+	if cria.texto!="":
+		Estilo.rotulo(corpo,fonte,Vector2(0,153),cria.texto,ouro)
+		if cria.acao!="":
+			Estilo.botao(corpo,fonte,Vector2(294,147),Vector2(120,24),cria.acao,_criar_zebu.bind(cria.acao),false).name = "bercario"
 	Estilo.rotulo(corpo, fonte, Vector2(0, 172), "Use a mão livre diante do animal para cuidar.")
 	Estilo.rotulo(corpo, fonte, Vector2(0, 186), "2 leites + 1 dia na Casa de Beneficiamento = queijo.")
+
+func _criar_zebu(acao: String) -> void:
+	if Bercario.agir(sim,acao):
+		_ir("gado")
+		salvar_pedido.emit()
 
 func _manejar_zebu(id: int) -> void:
 	var r: Dictionary = sim.manejar_zebu(id)
@@ -1064,7 +1076,37 @@ func _campo_ria(id: String) -> void:
 	Estilo.botao(corpo,fonte,Vector2(255,183),Vector2(155,20),acao,func() -> void: _ir(destino),false).name = "ria_abrir"
 
 ## As indicações são consultas sobre a partida real. Nada vence ao sair da tela.
+const Lacos = preload("res://scripts/sim/encontros.gd")
+
+func _encontros() -> void:
+	var st: Dictionary = sim.prog.stats
+	var ouro := Color(1,0.86,0.45)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Vila   ·   Use a mão livre na metade direita de cada ponto.",ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,24),"Banco na praça   ·   "+Lacos.TITULOS[Lacos.etapa(st)],ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,38),Lacos.horario(sim))
+	Estilo.rotulo(corpo,fonte,Vector2(0,51),Lacos.proximo(sim))
+	Estilo.botao(corpo,fonte,Vector2(305,27),Vector2(106,24),"Ir ao banco",_guiar.bind("banco_teo"),false)
+	Estilo.rotulo(corpo,fonte,Vector2(0,77),"Soa   ·   Caixote a leste do acampamento",ouro)
+	var dias := maxi(0,7+int(st.get(Lacos.TROCA,-7))-int(sim.day))
+	var oferta: String = "Uma flor por sementes de "+Defs.CROPS[Lacos.semente(sim)].nome+"."
+	Estilo.rotulo(corpo,fonte,Vector2(0,91),oferta if dias==0 else "Nova troca em %d dia(s)." % dias)
+	if st.has(Lacos.ABRIGO):
+		var pista := Lacos.escuta(sim)
+		Estilo.rotulo(corpo,fonte,Vector2(0,105),pista if pista!="" else "Já dá para ouvir o fody no abrigo.")
+	Estilo.botao(corpo,fonte,Vector2(305,78),Vector2(106,24),"Ao caixote",_guiar.bind("sementes_soa"),false)
+	if Lacos.etapa(st)==4:
+		Estilo.rotulo(corpo,fonte,Vector2(0,129),"Teo pode escovar um zebu ao amanhecer, exceto na feira.")
+		Estilo.botao(corpo,fonte,Vector2(305,121),Vector2(106,24),"Dispensar" if st.has(Lacos.AJUDA) else "Combinar",_ajuda_teo,false).name = "ajuda_teo"
+	Estilo.botao(corpo,fonte,Vector2(0,171),Vector2(109,22),"Hoje",_ir.bind("hoje"),false)
+
+func _ajuda_teo() -> void:
+	if Lacos.combinar(sim):
+		_ir("encontros")
+		salvar_pedido.emit()
+
 func _hoje() -> void:
+	if not sim.carreira.is_empty():
+		Estilo.botao(corpo,fonte,Vector2(206,-3),Vector2(100,19),"Vila",_ir.bind("encontros"),false).name = "vila_mm31"
 	var ouro := Color(1,0.86,0.45)
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Hoje na ilha · "+sim.data_texto(),ouro)
 	Estilo.botao(corpo,fonte,Vector2(312,-3),Vector2(100,19),"Diário",func() -> void: _ir("diario"),false)

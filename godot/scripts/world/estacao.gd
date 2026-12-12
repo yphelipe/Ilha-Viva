@@ -33,7 +33,7 @@ void fragment() {
 	if (folhagem == 2) {
 		// Perenes conservam sua silhueta verde mesmo com geada.
 		if (estacao == 2) {
-			o = mix(t.rgb, hsv2rgb(vec3(hsv.x*0.82,hsv.y*0.84,hsv.z*0.94)),verde);
+			o = mix(t.rgb, hsv2rgb(vec3(hsv.x*0.88,hsv.y*0.81,hsv.z*0.92)),verde);
 		} else if (estacao == 3) {
 			o = mix(t.rgb,vec3(0.58,0.72,0.80)*hsv.z+0.18,verde*(0.38+0.55*hsv.z));
 		}
@@ -47,11 +47,11 @@ void fragment() {
 	} else if (estacao == 2) {
 		vec3 h2 = (folhagem == 0)
 			? vec3(mix(0.085, 0.127, clamp((hsv.z - 0.4) * 2.0, 0.0, 1.0)), min(hsv.y * 0.94 + 0.09, 1.0), hsv.z * 0.98)
-			: vec3(mix(0.02, 0.09, clamp((hsv.z - 0.25) * 1.8, 0.0, 1.0)), min(hsv.y * 1.8 + 0.1, 1.0), min(hsv.z * 1.05, 1.0));
+			: vec3(mix(0.011, 0.108, clamp((hsv.z - 0.25) * 1.8, 0.0, 1.0)), min(hsv.y * 1.18 + 0.08, 0.90), min(hsv.z * 1.05, 1.0));
 		o = mix(t.rgb, hsv2rgb(h2), verde);
 	} else if (estacao == 3) {
 		vec3 neve = vec3(0.60, 0.70, 0.85) + hsv.z * vec3(0.30, 0.24, 0.14);
-		o = mix(t.rgb, neve, verde * 0.92);
+		o = mix(t.rgb, neve, verde * 0.97);
 	}
 	if (dimensoes.x > 0.0 && folhagem == 0) {
 		vec4 mapa = texture(luz_local, pos_mundo / dimensoes);
@@ -79,7 +79,7 @@ void fragment() {
 				// Cristas da arte original imóveis sob uma camada leitosa.
 				float borda = 1.0-smoothstep(0.05,0.24,luz.r);
 				o = mix(vec3(0.65,0.68,0.76),vec3(0.94,0.95,0.99),
-					clamp(0.18+0.49*borda+0.24*smoothstep(0.52,0.77,t.g)-0.17*luz.g,0.0,1.0));
+					clamp(0.07+0.44*borda+0.40*smoothstep(0.28,0.82,luz.b)+0.19*smoothstep(0.52,0.77,t.g)-0.22*luz.g,0.0,1.0));
 			} else {
 				// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
 				float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);
@@ -87,7 +87,13 @@ void fragment() {
 				o *= mix(vec3(0.68,1.07,0.87),vec3(0.44,0.62,0.81),smoothstep(0.05,1.0,luz.r));
 			}
 		} else {
+			// Na mata o solo é úmido. Nos altos a relva seca primeiro.
+			barro *= mix(vec3(1.05,1.03,1.01),vec3(0.78,0.79,0.80),luz.b);
+			o = mix(o,barro,terra*0.42);
 			o *= mix(vec3(1.0),vec3(0.68,0.78,0.90),luz.g);
+			if (estacao == 3) {
+				o *= mix(vec3(1.04,1.03,1.0),vec3(0.86,0.91,0.97),verde*luz.b);
+			}
 			if (estacao < 2) {
 				o *= mix(vec3(1.0),vec3(0.74,0.94,1.12),verde*luz.b);
 			}

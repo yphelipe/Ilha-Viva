@@ -10,6 +10,12 @@ var atenuadas := {}
 
 static func luz(l: Object) -> Image:
 	var dados := Image.create(l.w,l.h,false,Image.FORMAT_RGBA8)
+	# Campo contínuo de umidade no solo e opacidade de geada sobre a água.
+	# Amostrado só ao montar a paisagem, sem ruído por quadro.
+	var clima := FastNoiseLite.new()
+	clima.seed = 3131
+	clima.frequency = 0.105
+	clima.fractal_octaves = 3
 	var fila: Array[Vector2i] = []
 	var dist := {}
 	for y in l.h:
@@ -49,6 +55,11 @@ static func luz(l: Object) -> Image:
 		for x in l.w:
 			var c := Vector2i(x,y)
 			var valor := dados.get_pixelv(c)
+			var variacao := clampf(0.5+clima.get_noise_2d(x,y),0.0,1.0)
+			if l.terreno(c)=="w":
+				valor.b = variacao
+			else:
+				valor.b = valor.b*0.66 + 0.34*variacao
 			valor.a = 1.0 if l.congela(c) else 0.0
 			if l.terreno(c) != "w":
 				for d in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:

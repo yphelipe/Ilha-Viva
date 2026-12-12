@@ -762,9 +762,32 @@ func _atualiza_reservatorio() -> void:
 	_res_sp.position = Vector2(_res_x + float(int((2 * T - tx.get_width()) / 2)), -float(tx.get_height()))
 
 ## Objetos condicionais (obra pronta/em andamento, recurso coletado) seguem o estado da simulacao; so ao ar livre.
+const Encontros = preload("res://scripts/sim/encontros.gd")
+var mudas_posto: Array[Sprite2D] = []
+var cultivo_posto := ""
+
+func _atualiza_mudas() -> void:
+	var cu := Encontros.semente(sim) if sim.prog.stats.has(Encontros.ABRIGO) else ""
+	if cu==cultivo_posto or not objetos_nodes.has(Encontros.POSTO):
+		return
+	cultivo_posto = cu
+	for muda in mudas_posto:
+		muda.queue_free()
+	mudas_posto.clear()
+	if cu=="":
+		return
+	for i in 2:
+		var sp := Sprite2D.new()
+		sp.texture = Art.tex(Defs.arte_estagio(cu,i))
+		sp.centered = false
+		sp.position = Vector2(8+i*15-sp.texture.get_width()/2,-12-sp.texture.get_height())
+		objetos_nodes[Encontros.POSTO].add_child(sp)
+		mudas_posto.append(sp)
+
 func _atualiza_condicionais() -> void:
 	if not _exterior_visivel():
 		return
+	_atualiza_mudas()
 	for e in _cond_nodes:
 		var v: bool = sim.lay.ativo(String(e[0]))
 		if e[1].visible != v:

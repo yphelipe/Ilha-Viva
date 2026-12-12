@@ -3,6 +3,8 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Caderno = preload("res://scripts/sim/caderno.gd")
+const Encontros = preload("res://scripts/sim/encontros.gd")
+const Bercario = preload("res://scripts/sim/bercario.gd")
 const Mesa = preload("res://scripts/sim/mesa_praca.gd")
 const Vale = preload("res://scripts/sim/vale_sul.gd")
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
@@ -902,6 +904,9 @@ func contexto() -> Dictionary:
 	var g: Dictionary = lay.gatilho(c)
 	if g.get("obj","") == "vmesa" and tool_name() == "mao" and feira_do_dia().is_empty():
 		return {"tipo":"mesa_praca","rotulo":"Cozinha da praça","ok":true}
+	var ponto := Encontros.local(self)
+	if ponto!="":
+		return {"tipo":"encontro","rotulo":"Banco de Teo" if ponto==Encontros.BANCO else "Sementes de Soa","ok":true}
 	var vale := Vale.contexto(self,g.get("obj",""))
 	if not vale.is_empty():
 		return vale
@@ -1388,7 +1393,7 @@ func usar() -> Dictionary:
 			if not _receber("adubo", int(composto.pronto)):
 				return {"ok": false, "tipo": tipo, "motivo": "limite_quantidade"}
 			Compostagem.recolher(composto)
-		"despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
+		"encontro", "despensa", "mesa_praca", "quadro", "obra", "beneficio", "estufa":
 			return {"ok": true, "tipo": tipo, "motivo": ""}
 		"remessa":
 			# Abrir a caixa não vende nada. A confirmação explícita aplica o plano.
@@ -2367,7 +2372,7 @@ func comprar(id: String, no_balcao: bool = false) -> Dictionary:
 	if id == "zebu":
 		if Gado.vagas(obras) <= 0:
 			return {"ok": false, "motivo": "sem_celeiro"}
-		if gado.size() + int(entregas.get("zebu", 0)) >= Gado.vagas(obras):
+		if gado.size() + int(Bercario.reservado(self)) + int(entregas.get("zebu", 0)) >= Gado.vagas(obras):
 			return {"ok": false, "motivo": "baias_cheias"}
 	if id == "ampliacao" and vagas_galinheiro + 2 * (1 + int(entregas.get("ampliacao", 0))) > Defs.VAGAS_GALINHEIRO_MAX:
 		return {"ok": false, "motivo": "ampliacao_maxima"}
@@ -2554,12 +2559,14 @@ func dormir(tarde: bool) -> void:
 		concluiu = true
 	if concluiu:
 		_garantir_pe_livre()
+	Bercario.amanhecer(self)
 	ObrasProp.silo_amanhecer(self)
 	if not gado.is_empty() and silo > 0:
 		silo -= int(Gado.silo_amanhecer(gado, silo, day, not carreira.is_empty()).gasto)
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	Irrigacao.amanhecer(irrigacao, soil, lay, prog.nivel_mel("irrigacao"), estacao(), clima)
 	Casa.amanhecer(self)
+	Encontros.amanhecer(self)
 	if not feira_do_dia().is_empty():
 		_ev("feira")
 	if not ultima_entrega.is_empty():
@@ -2791,6 +2798,8 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Encontros.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
+		return "encontro inválido"
 	if not Topicos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "memória da vila inválida"
 	if not Campo.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
@@ -2875,6 +2884,8 @@ static func validar(d: Variant) -> String:
 		var eo: String = ObrasProp.validar(d.obras)
 		if eo != "":
 			return eo
+	if not Bercario.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),manejo,d.get("gado",[]),Gado.vagas(ObrasProp.normalizar(d.get("obras",{}))),int(ent.get("zebu",0))):
+		return "berçário incompatível"
 	if ent.has("zebu") and int(ent.zebu) + d.get("gado", []).size() > Gado.vagas(ObrasProp.normalizar(d.get("obras", {}))):
 		return "entrega sem baia"
 	if d.has("recursos_colhidos"):

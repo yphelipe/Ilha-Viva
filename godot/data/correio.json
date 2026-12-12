@@ -229,6 +229,82 @@
       "anexo": {
         "madeira": 2
       }
+    },
+    {
+      "id": "soa_trilha",
+      "remetente": "Soa",
+      "titulo": "Um caixote no leste",
+      "texto": "Sou Soa. Guardo sementes no acampamento. Deixe uma flor do lado direito do caixote, perto do varal. Separei sementes para quem conhece o caminho. Diário → Hoje → Vila leva até lá.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "campo_ria_nascente",
+          "min": 1
+        }
+      ],
+      "anexo": {}
+    },
+    {
+      "id": "soa_colmeia",
+      "remetente": "Soa",
+      "titulo": "O caminho das abelhas",
+      "texto": "A flor que você deixou veio cheia de pólen. Quando aprender a rotação com Ria, traga três madeiras e duas pedras para o abrigo. Assim consigo guardar o dobro de sementes.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "viveiro_primeira",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "madeira": 1
+      }
+    },
+    {
+      "id": "soa_fody",
+      "remetente": "Soa",
+      "titulo": "Uma voz no telhado",
+      "texto": "Um fody pousou no abrigo e cantou até a chuva chegar. Separei um pouco de milho para os pássaros e guardei o restante para o plantio. Obrigada pelo telhado.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "viveiro_abrigo",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "semente_milho": 2
+      }
+    },
+    {
+      "id": "teo_laco",
+      "remetente": "Teo",
+      "titulo": "Duas canecas",
+      "texto": "Deixei duas canecas na janela. Uma olha para o campo, a outra para a lagoa. Se quiser, podemos combinar a escovação do rebanho em Diário → Hoje → Vila. Continuo na pesca durante o dia.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "laco_teo_casamento",
+          "min": 1
+        }
+      ],
+      "anexo": {}
+    },
+    {
+      "id": "lucia_cria",
+      "remetente": "Lúcia",
+      "titulo": "A próxima geração",
+      "texto": "Vi a mais nova atravessar o pasto ao lado da mãe. Guardei duas porções no balcão e mandei mais duas para ajudar até a colheita.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "bercario_adulta",
+          "min": 1
+        }
+      ],
+      "anexo": {
+        "racao": 2
+      }
     }
   ]
 }

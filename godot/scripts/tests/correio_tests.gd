@@ -18,7 +18,7 @@ func _init() -> void:
 
 func rodar() -> void:
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(C.ARQUIVO))
-	check(C.validar_catalogo(raw) == "" and raw.cartas.size() == 15,"catálogo de quinze cartas válidas")
+	check(C.validar_catalogo(raw) == "" and raw.cartas.size() == 20,"catálogo de vinte cartas válidas")
 	var ruim: Dictionary = raw.duplicate(true)
 	ruim.cartas[0].anexo = {"item_inexistente":1}
 	check(C.validar_catalogo(ruim) != "","anexo inexistente recusado")
