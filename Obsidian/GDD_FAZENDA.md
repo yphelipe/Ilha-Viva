@@ -514,3 +514,7 @@ Ria conversa com a comunidade por cartas opcionais desbloqueadas pela combinaç�
 ## Identidade permanente de cada lugar e personagem
 
 Aplicar a [diretriz de identidade arquitetônica e ambiental](DIRETRIZ_PERMANENTE_IDENTIDADE_ARQUITETONICA.md) em toda construção, exterior, reforma, móvel, decoração, personagem e bioma. Manter perspectiva, escala, legibilidade, acabamento e coerência dos pixels. Cada lugar traduz ofício, história, recursos locais, clima e vida de quem o ocupa em silhueta, materiais, luz, objetos e circulação. A casa_d é referência de qualidade. Definir separadamente a identidade de cada cômodo. Justificar reuso pela função. Comparar sem legenda no zoom do jogo e exigir aprovação de Yan antes de promover arte PixelLab. [Prova e contratos MM30](MM30_IDENTIDADE.md).
+
+## MM30-J2 | Memória social e caderno de gostos
+
+Os moradores comentam acontecimentos recentes da fazenda sem repetir o mesmo tópico. O menu Amigos -> Presentes apresenta dicas de gosto separadas das reações observadas, número de entregas, último dia e estoque atual. O histórico inicia com a instalação do recurso, persiste no save e não altera amizade ou limites de presentes. [Estudo e critérios](MM30_CADERNO_GOSTOS.md). Candidata até CI combinada.

@@ -711,3 +711,7 @@ De 18ee2b3 a 361fd6c e 0f67996 na novo-rpg/mm22c-codex. Última consulta 884,6, 
 ## MM30 · Adendo obrigatório de identidade · 12/12/2026
 
 968dce1 → 7014644 (diretriz e AGENTS de Jarbas) → 5c0ae83 (materiais por zona). [Estudo, inventário, ensaios e pendências](MM30_IDENTIDADE.md). Rever a prancha sem legenda. Aguardar Yan para novas gerações de interiores e promoção. As famílias permanecem fora do APK. Nenhum crédito consumido no adendo.
+
+## MM30-J2 | Integração candidata de vida social
+
+Base Codex 68b010c + memória social 85d110d, merge 07cdf04. Branch de integração novo-rpg/mm30-integracao-vida-social. Caderno de gostos em revisão: Obsidian/MM30_CADERNO_GOSTOS.md; preservar a branch ativa do Codex. Exigir CI combinada e boot antes de integração à produção. Sem créditos ou promoção de artes nesta rodada.

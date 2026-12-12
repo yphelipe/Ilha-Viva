@@ -24,6 +24,7 @@ const Gado = preload("res://scripts/sim/gado.gd")
 const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
+const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
@@ -2144,6 +2145,7 @@ func presentear(id: String, item: String) -> Dictionary:
 	if r.ok:
 		_gastar(item)
 		_ev("presenteou_" + id)
+		MemoriaPresentes.registrar(prog.stats,id,item,String(r.reacao),day)
 		_eventos_amizade()
 	return r
 
@@ -2791,6 +2793,8 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not MemoriaPresentes.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "memória de presentes inválida"
 	if not Topicos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "memória da vila inválida"
 	if not Campo.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):

@@ -202,6 +202,22 @@ func _menu() -> void:
 	_clica(_achar(m, "aba_amigos"))
 	await process_frame
 	check(_textos(m).contains("Teo - Desconhecido (0)") and _textos(m).contains("Verão 12"), "aba de amigos mostra Teo, amizade e aniversario")
+	var antes_mem: Dictionary = s.para_dict().duplicate(true)
+	_clica(_achar(m,"presentes_teo"))
+	await process_frame
+	check(m.aba=="presentes_mem" and _textos(m).contains("Dica conhecida") and _textos(m).contains("0 presentes distintos"),"caderno de gostos distingue dica inicial")
+	_layout_ok(m,_painel_de(m),"menu/caderno de gostos")
+	check(s.para_dict()==antes_mem,"consultar gostos não muda save")
+	_clica(_achar(m,"voltar_presentes"))
+	await process_frame
+	check(m.aba=="amigos","volta à vila")
+	s.inv.truta=1
+	check(s.presentear("teo","truta").ok,"presente para caderno")
+	m._ir("amigos")
+	_clica(_achar(m,"presentes_teo"))
+	await process_frame
+	check(_textos(m).contains("Truta · Adorou") and _textos(m).contains("Entregas: 1"),"caderno mostra reação observada")
+	_layout_ok(m,_painel_de(m),"menu/caderno após presente")
 	_clica(_achar(m, "aba_opcoes"))
 	await process_frame
 	var recebido: Array = []
