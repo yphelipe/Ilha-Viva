@@ -1,0 +1,94 @@
+{
+  "oficina": {
+    "zona_principal": "a",
+    "soleira": "kit_oficina_soleira",
+    "zonas": {
+      "a": {
+        "uso": "carpintaria",
+        "piso": "kit_oficina_pisoA", "parede": "kit_oficina_rosto", "faixa": [8,21],
+        "lateral": "kit_oficina_rosto", "porta": "kit_oficina_porta",
+        "janela": "mov_oficina_janela",
+        "luz": {"ancora": "prensa", "cor": "ffdaaa", "energia": 0.29}
+      },
+      "b": {
+        "uso": "encomendas",
+        "piso": "kit_oficina_pisoB", "parede": "kit_celeiro_rosto", "faixa": [8,21],
+        "lateral": "kit_oficina_rosto", "porta": "kit_oficina_porta",
+        "luz": {"ancora": "lampiao", "cor": "ffbb79", "energia": 0.19}
+      },
+      "c": {
+        "uso": "depósito de madeira",
+        "piso": "kit_celeiro_pisoB", "parede": "kit_celeiro_rosto", "faixa": [8,21],
+        "lateral": "kit_celeiro_rosto", "porta": "kit_celeiro_porta",
+        "janela": "mov_oficina_janela"
+      },
+      "d": {
+        "uso": "projetos",
+        "piso": "kit_naval_pisoB", "parede": "kit_oficina_rosto", "faixa": [8,21],
+        "lateral": "kit_oficina_rosto", "porta": "kit_oficina_porta",
+        "janela": "mov_oficina_janela"
+      }
+    },
+    "moveis": {
+      "balcao": "mov_oficina_balcao", "bancada": "mov_oficina_mesa_trabalho",
+      "torno": "mov_oficina_bancada", "ferramentas": "mov_oficina_painel_ferramentas",
+      "madeira": "lenha_f1", "mesa": "mov_oficina_escrivaninha",
+      "prensa": "mov_benef_prensa",
+      "apoio": "mov_rural_cavalete",
+      "banco": "mov_benef_banco",
+      "ferragens": "mov_loja_caixas",
+      "morsa": "mov_oficina_bancada",
+      "estoque": "mov_loja_estantes",
+      "resina": "mov_benef_barril",
+      "arquivo": "mov_casa_armario",
+      "espera": "mov_benef_banco",
+      "lampiao": "mov_casad_mesa_lampada"
+    },
+    "pendencias": ["torno", "morsa", "prensa"]
+  },
+  "cozinha_comunitaria": {
+    "zona_principal": "a",
+    "soleira": "kit_benef_soleira",
+    "zonas": {
+      "a": {
+        "uso": "preparo",
+        "piso": "kit_benef_pisoA", "parede": "kit_benef_rosto", "faixa": [9,23],
+        "lateral": "kit_benef_rosto", "porta": "kit_benef_porta",
+        "janela": "mov_benef_janela",
+        "luz": {"ancora": "fogao", "cor": "ffad64", "energia": 0.36}
+      },
+      "b": {
+        "uso": "refeitório",
+        "piso": "kit_loja_pisoA", "parede": "kit_loja_rosto", "faixa": [2,16],
+        "lateral": "kit_oficina_rosto", "porta": "kit_loja_porta",
+        "janela": "mov_casa_janela",
+        "luz": {"ancora": "lamparina", "cor": "ffdfae", "energia": 0.25}
+      },
+      "c": {
+        "uso": "despensa",
+        "piso": "kit_benef_pisoB", "parede": "kit_naval_rosto", "faixa": [2,16],
+        "lateral": "kit_naval_rosto", "porta": "kit_benef_porta"
+      }
+    },
+    "moveis": {
+      "balcao": "mov_benef_bancada_balanca", "erva": "mov_casa_planta", "fogao": "mov_casa_fogao",
+      "preparo": "mov_benef_mesa_preparo", "prateleira": "mov_casad_prateleira_potes",
+      "caixas": "mov_loja_caixas", "mesa_janela": "mov_casa_mesa",
+      "mesa_sul": "mov_casa_mesa", "mesa_entrada": "mov_naval_mesa",
+      "agua": "mov_casad_barril_agua",
+      "farinha": "mov_loja_sacos",
+      "forno": "mov_naval_fogao",
+      "louca": "mov_casa_armario",
+      "servir": "mov_casad_barril_agua",
+      "planta": "mov_casa_planta",
+      "lamparina": "mov_casad_mesa_lampada",
+      "assento0": "mov_casad_banqueta_b",
+      "assento1": "mov_casad_banqueta_a",
+      "assento2": "mov_casad_banqueta_b",
+      "assento3": "mov_casad_banqueta_a",
+      "assento4": "mov_casad_banqueta_b",
+      "assento5": "mov_casad_banqueta_a"
+    },
+    "pendencias": ["balcao", "forno", "servir"]
+  }
+}

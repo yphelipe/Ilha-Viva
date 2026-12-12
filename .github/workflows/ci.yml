@@ -451,6 +451,12 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
           mkdir -p qa_out
+          python tools/check_identidade_mm30.py
+          python tools/ambientes_mm29.py > "$RUNNER_TEMP/salas.json"
+          MM28_OUT="$GITHUB_WORKSPACE/qa_out" timeout 90 xvfb-run -a -s "-screen 0 1170x900x24" "$GODOT" --path godot --rendering-driver opengl3 --audio-driver Dummy -s "$GITHUB_WORKSPACE/tools/turnos_mm28.gd" -- "$RUNNER_TEMP/salas.json" 2>&1 | tee turnos.log
+          grep -qx 'TURNOS erros=0' turnos.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' turnos.log; then exit 1; fi
+          test -s qa_out/prancha.png
           MM23_OUT="$GITHUB_WORKSPACE/qa_out" timeout 90 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s res://scripts/tests/abertura_mm23.gd 2>&1 | tee abertura.log
           grep -qx ABERTURA_MM23_OK abertura.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' abertura.log; then exit 1; fi

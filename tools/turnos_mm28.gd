@@ -3,6 +3,36 @@ extends SceneTree
 const Farm = preload("res://scripts/sim/farm_sim.gd")
 const Moradores = preload("res://scripts/sim/moradores.gd")
 var erros := 0
+var quadros := {}
+const World = preload("res://scripts/world/world_view.gd")
+
+func exterior() -> void:
+	var s := Farm.new()
+	s.minute = 780
+	s.clima = "sol"
+	var mundo := World.new()
+	root.add_child(mundo)
+	mundo.iniciar(s)
+	for local in ["oficina","cozinha_comunitaria"]:
+		s.pos = Farm._centro(Vector2i(66,18) if local=="oficina" else Vector2i(54,19))
+		mundo.foco_camera = s.pos + Vector2.UP*32
+		mundo.atualizar(0.1)
+		await create_timer(0.5).timeout
+		await RenderingServer.frame_post_draw
+		quadros[local+"_rua"] = root.get_texture().get_image()
+	mundo.queue_free()
+	await process_frame
+
+func comparar() -> void:
+	# Mesmo zoom e recorte de jogo nas quatro vistas, sem HUD ou legendas.
+	var prancha := Image.create(1920,1080,false,Image.FORMAT_RGB8)
+	for i in 2:
+		var local := "oficina" if i==0 else "cozinha_comunitaria"
+		for j in 2:
+			var foto: Image = quadros[local+("_rua" if j==0 else "_sala")]
+			foto.convert(Image.FORMAT_RGB8)
+			prancha.blit_rect(foto,Rect2i(0,146,960,540),Vector2i(i*960,j*540))
+	verificar(prancha.save_png(OS.get_environment("MM28_OUT")+"/prancha.png")==OK,"prancha")
 
 func verificar(ok: bool, descricao: String) -> void:
 	if not ok:
@@ -16,7 +46,7 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 	s.loc = p.id
 	var pontos: Dictionary = p.postos
 	var sala := p
-	s.pos = Farm._centro(Vector2i(p.cliente[0],p.cliente[1]))
+	s.pos = Farm._centro(Vector2i(p.spawn[0],p.spawn[1]))
 	s.facing = "cima"
 	s.minute = 600
 	if p.has("luzes"):
@@ -29,7 +59,14 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 	var v = s.vizinhos
 	v.estado[id].presente = false
 	v.preparar_residencia(s.loc)
-	var cliente := s.celula()
+	var cliente := Vector2i(p.cliente[0],p.cliente[1])
+	var trajeto := [Vector2.LEFT,Vector2.UP] if id=="bento" else [Vector2.UP,Vector2.LEFT,Vector2.UP]
+	for direcao in trajeto:
+		verificar(s.mover(direcao,0.25,64),"caminhada no salão")
+	verificar(s.pos == Farm._centro(cliente),"entrada até o balcão")
+	s.mover(Vector2.UP,0.25,64)
+	verificar(s.celula()==cliente,"barreira física do balcão")
+	s.pos = Farm._centro(cliente)
 	verificar(s._pe_livre(s.pos),"cliente")
 	if p.has("migracoes_planta"):
 		var migracao = preload("res://scripts/sim/sala_save.gd")._migrar(s.lay,s.loc,1,Farm._centro(Vector2i(3,4)))
@@ -51,7 +88,12 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 		var de := Vector2i(porta.frente[0],porta.frente[1])
 		var destino := Vector2i(porta.cells[-1][0],porta.cells[-1][1])
 		verificar(s.lay.entrada_servico(s.loc,de,destino),"portão")
-	var mundo := preload("res://scripts/world/world_view.gd").new()
+		s.pos = Farm._centro(de)
+		s.mover(Vector2(destino-de),0.25,64)
+		verificar(s.celula()==de,"visitante na área pública")
+	s.pos = Farm._centro(cliente)
+	s.facing = "cima"
+	var mundo := World.new()
 	root.add_child(mundo)
 	mundo.iniciar(s)
 	mundo.mostrar_local(s.loc)
@@ -63,8 +105,9 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 		verificar(pos != null,"âncora de luz")
 		luz.position = Vector2(pos) + Vector2.UP*12
 		luz.texture = mundo.LuzesLocais.textura()
-		luz.color = Color(1,0.76,0.47)
-		luz.energy = 0.26
+		var fonte: Dictionary = p.luzes[nome] if p.luzes is Dictionary else {}
+		luz.color = Color.from_string(fonte.get("cor","ffbf78"),Color.WHITE)
+		luz.energy = fonte.get("energia",0.26)
 		mundo.add_child(luz)
 	var passos := 0.0
 	for a in rotina:
@@ -94,7 +137,10 @@ func simular(p: Dictionary, id: String, sequencia: Array) -> void:
 				await create_timer(0.45).timeout
 				await RenderingServer.frame_post_draw
 				var nome := "%s/%s_%d.png" % [OS.get_environment("MM28_OUT"),s.loc,a.de]
-				verificar(root.get_texture().get_image().save_png(nome)==OK,"captura")
+				var foto := root.get_texture().get_image()
+				verificar(foto.save_png(nome)==OK,"captura")
+				if a.de == 780:
+					quadros[s.loc+"_sala"] = foto
 	mundo.queue_free()
 	await process_frame
 	print(p.id," ",id," paradas=",rotina.size()," percurso_px=",passos)
@@ -111,5 +157,8 @@ func rodar() -> void:
 	var dados = JSON.parse_string(FileAccess.get_file_as_string(OS.get_cmdline_user_args()[0]))
 	await simular(dados[0],"bento",["mesa","madeira","bancada","torno","ferramentas","balcao"])
 	await simular(dados[1],"lucia",["caixas","prateleira","preparo","fogao","balcao","mesa_entrada","mesa_sul","mesa_janela","balcao"])
+	if quadros.size()==2:
+		await exterior()
+		comparar()
 	print("TURNOS erros=",erros)
 	quit(1 if erros else 0)

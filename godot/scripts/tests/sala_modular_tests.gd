@@ -42,6 +42,11 @@ func _testar_rosto_alto() -> void:
 				iguais = false
 	ok(iguais, "todo pixel da parede de 64px vem do kit original; viga e rodape nao se repetem")
 
+	var faixa := SalaModular._rosto_alto(src,2,16)
+	ok(faixa.get_region(Rect2i(0,48,32,16)).get_data()==src.get_region(Rect2i(0,16,32,16)).get_data(),"rodapé próprio da zona")
+	ok(faixa.get_region(Rect2i(0,16,32,14)).get_data()==src.get_region(Rect2i(0,2,32,14)).get_data(),"miolo sem rodapé")
+	ok(SalaModular._rosto_alto(src,8,8)==null and SalaModular._rosto_alto(src,-1,8)==null and SalaModular._rosto_alto(src,2,33)==null,"faixa inválida")
+
 func _piloto(arq: String, c1: Vector2i, c2: Vector2i) -> int:
 	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/pilotos/%s.json" % arq))
 	ok(String(doc.estado) == "piloto_candidato_nao_aprovado", "piloto precisa continuar marcado como candidato")

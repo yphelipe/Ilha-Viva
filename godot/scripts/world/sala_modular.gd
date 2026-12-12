@@ -50,19 +50,21 @@ static func _img(tex_de: Callable, caminho: String) -> Image:
 	im.convert(Image.FORMAT_RGBA8)
 	return im
 
-## Estende a parede por COPIA de pixels, sem resize: viga original de 8 px, reboco
-## nativo de 13 px repetido somente no miolo, rodape original de 11 px uma unica vez.
-static func _rosto_alto(src: Image) -> Image:
-	if src.get_size() != Vector2i(32, 32):
+## Repete apenas a faixa de material da zona. Preserva viga e rodapé uma vez.
+## O intervalo nativo [8,21) mantém as plantas anteriores pixel a pixel.
+static func _rosto_alto(src: Image, inicio: int = 8, fim: int = 21) -> Image:
+	if src.get_size() != Vector2i(32, 32) or inicio < 0 or inicio >= fim or fim > 32:
 		return null
 	var im: Image = Image.create(32, 64, false, Image.FORMAT_RGBA8)
-	im.blit_rect(src, Rect2i(0, 0, 32, 8), Vector2i.ZERO)
-	var y: int = 8
-	while y < 53:
-		var n: int = mini(13, 53 - y)
-		im.blit_rect(src, Rect2i(0, 8, 32, n), Vector2i(0, y))
+	if inicio > 0:
+		im.blit_rect(src, Rect2i(0, 0, 32, inicio), Vector2i.ZERO)
+	var y := inicio
+	while y < fim + 32:
+		var n := mini(fim - inicio, fim + 32 - y)
+		im.blit_rect(src, Rect2i(0, inicio, 32, n), Vector2i(0, y))
 		y += n
-	im.blit_rect(src, Rect2i(0, 21, 32, 11), Vector2i(0, 53))
+	if fim < 32:
+		im.blit_rect(src, Rect2i(0, fim, 32, 32 - fim), Vector2i(0, fim + 32))
 	return im
 
 ## Distancia ate o piso ao sul, apenas atraves de parede. Zero = nao e rosto.
@@ -114,11 +116,14 @@ static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 				cache[cam] = im
 	var altos: Dictionary = {}
 	if altura == 4:
-		for cam in mod.paredes.values():
-			var face: Image = _rosto_alto(cache[String(cam)])
+		for zona in mod.paredes:
+			var faixa: Array = mod.get("faixas",{}).get(zona,[8,21])
+			if faixa.size() != 2:
+				return null
+			var face := _rosto_alto(cache[mod.paredes[zona]],int(faixa[0]),int(faixa[1]))
 			if face == null:
 				return null
-			altos[String(cam)] = face
+			altos[zona] = face
 	var sol: Image = _img(tex_de, String(mod.get("soleira", ""))) if String(mod.get("soleira", "")) != "" else null
 	# 1) pisos (celulas de chao, inclusive portas e soleira): 32x32 repetido a partir do canto da celula 2x2 (periodo 2 celulas)
 	for y in range(h):
@@ -155,9 +160,8 @@ static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 							break
 				if prof > 0:
 					letra = _letra(g, fx, y + prof)
-					var caminho: String = String(mod.paredes.get(letra, ""))
-					if altos.has(caminho):
-						var src_alto: Image = altos[caminho]
+					if altos.has(letra):
+						var src_alto: Image = altos[letra]
 						var sy_alto: int = (altura - prof) * T
 						out.blit_rect(src_alto, Rect2i((x % 2) * T, sy_alto, T, T), Vector2i(x * T, y * T))
 						if canto != 0 and mod.get("laterais", {}).has(letra):
@@ -195,13 +199,19 @@ static func compor(sd: Dictionary, tex_de: Callable) -> Image:
 				continue
 			var horizontal: bool = _parede(g, x - 1, y) or _parede(g, x + 1, y)
 			if horizontal and String(g[y]).substr(x, 2) == "++" and y + 1 < h and String(g[y + 1]).substr(x, 2) == "++":
-				for dy in range(2):
+				# Nos novos contratos a moldura fica uma vez, no lado público.
+				var profundidade := 2
+				if mod.get("moldura_unica",false):
+					while y + profundidade < h and String(g[y + profundidade]).substr(x,2) == "++":
+						profundidade += 1
+				for dy in range(profundidade):
 					for dx in range(2):
 						vistos[Vector2i(x + dx, y + dy)] = true
-				var letra: String = _letra(g, x, y + 2) if _chao(g, x, y + 2) else _letra(g, x, y)
+				var frente := y + profundidade
+				var letra: String = _letra(g, x, frente) if _chao(g, x, frente) else _letra(g, x, y)
 				var cam: String = String(mod.get("portas", {}).get(letra, ""))
 				if cam != "" and cache.has(cam):
-					_cola_chaveada(out, cache[cam], Vector2i(x * T, y * T))
+					_cola_chaveada(out, cache[cam], Vector2i(x * T, (frente - 2) * T))
 	# 4) soleira exterior: 32x16 sobre as duas celulas 'EE' da linha da porta (celulas isoladas: uma celula = metade)
 	if sol != null:
 		for y in range(h):
