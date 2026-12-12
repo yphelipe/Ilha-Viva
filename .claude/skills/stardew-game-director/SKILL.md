@@ -158,3 +158,8 @@ Datas, compromissos, horários e plantio seguro devem vir da simulação e dos d
 ### MM31-J2 · Narrativa ambiental
 
 Distinguir pista, descoberta e recompensa. Memórias só registradas por ação presencial em gatilho real, persistentes e consultáveis sem alterar a economia. Testar memorias_lugar_tests.gd e layout da UI; documentar os limites de exploração física. Usar textos e mapas autorais, sem importar anotações da referência.
+
+
+### MM31-J3 · Contribuições e trocas comunitárias
+
+Consultar Obsidian/MM31_COOPERATIVA.md. Separar descoberta, entrega consumida e serviço desbloqueado. Validar a escolha de uma alternativa por espaço, datas, limites e transação atômica com EstoqueTx, confirmação de toque e salvamento. Executar cooperativa_vila_tests.gd; não confundir valores candidatos com economia balanceada.

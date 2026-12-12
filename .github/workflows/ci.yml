@@ -454,6 +454,9 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/memorias_lugar_tests.gd 2>&1 | tee memorias_lugar.log
           grep -qx MEMORIAS_LUGAR_OK memorias_lugar.log
           if grep -E "SCRIPT ERROR|Parse Error|ERROR:" memorias_lugar.log; then exit 1; fi
+          "$GODOT" --headless --path godot -s res://scripts/tests/cooperativa_vila_tests.gd 2>&1 | tee cooperativa_vila.log
+          grep -qx COOPERATIVA_VILA_OK cooperativa_vila.log
+          if grep -E "SCRIPT ERROR|Parse Error|ERROR:" cooperativa_vila.log; then exit 1; fi
       - name: Gelo, coleta, agenda e degelo
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/estacoes_mundo_tests.gd 2>&1 | tee ciclo.log

@@ -527,3 +527,8 @@ Candidata: Diário → Calendário consulta os 28 dias da estação, feiras, ani
 ## MM31-J2 | Memórias dos lugares
 
 Diário → Descobertas → Memórias registra oito observações presenciais em objetos existentes, com histórias e pistas autorais sobre os sistemas da ilha, data de descoberta e rota relacionada. Sem prêmios artificiais ou descoberta remota. [Estudo e limites](MM31_MEMORIAS_LUGARES.md). Candidata até CI.
+
+
+## MM31-J3 | Cooperativa da vila
+
+Candidata: no quadro da praça, três projetos de contribuições alternativas e persistentes desbloqueiam trocas semanais de recursos. Entregas atômicas e confirmadas, sem dinheiro ou amizade artificial. [Regras, estudo e limites](MM31_COOPERATIVA.md). Sem novo edifício; valores sujeitos a balanceamento.

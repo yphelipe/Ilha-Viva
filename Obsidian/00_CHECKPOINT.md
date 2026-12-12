@@ -724,3 +724,8 @@ Base 07cdf04 (CI 49009978349 aprovada, memória social integrada à arquitetura)
 ## MM31-J2 | Memórias dos lugares
 
 Base decaf67; leitura direta dos catálogos SecretNotes, Bundles, CraftingRecipes, Fish e diálogos. Candidata com oito memórias em gatilhos existentes; [estudo, testes e limites](MM31_MEMORIAS_LUGARES.md). Zero créditos, sem alteração de arte ou mapa. Conferir CI antes de integrar e reconciliar HEAD do Codex.
+
+
+## MM31-J3 | Cooperativa candidata
+
+Base 30b1ed4. [Cooperativa](MM31_COOPERATIVA.md): nove entregas, três serviços de troca, presença física e confirmação; CI específica incluída. Sem gasto de créditos, arte ou mapa. Preservar branch ativa e integrar só após CI.

@@ -28,3 +28,8 @@ Consultar Obsidian/MM30_VILA.md. Rodar mm30_tests e correio_tests. Cruzar a prev
 Ler Obsidian/DIRETRIZ_PERMANENTE_IDENTIDADE_ARQUITETONICA.md e Obsidian/MM30_IDENTIDADE.md. Definir história, morador, profissão, bioma, implantação, silhueta e reforma. Para cada cômodo documentar uso, materiais, luz, objetos pessoais e equipamento. Preservar a linguagem e a qualidade de casa_d sem impor seus componentes. Aplicar o mesmo critério a fachadas, móveis, decoração, personagens e ambientes naturais. Justificar reuso neutro e separar substitutos em avaliação.
 
 Conferir tools/familias_mm30.json e rodar python tools/check_identidade_mm30.py. Repetir turnos_mm28.gd com visitante e postos ocupados. Comparar fachada e interior sem legenda no mesmo zoom. Recusar homogeneidade disfarçada por recoloração ou adereços. Exigir procedência PixelLab, orçamento e decisão visual expressa de Yan. Preservar a trava específica de interiores.
+
+
+### MM31-J3 · Contribuições e trocas comunitárias
+
+Consultar Obsidian/MM31_COOPERATIVA.md. Separar descoberta, entrega consumida e serviço desbloqueado. Validar a escolha de uma alternativa por espaço, datas, limites e transação atômica com EstoqueTx, confirmação de toque e salvamento. Executar cooperativa_vila_tests.gd; não confundir valores candidatos com economia balanceada.

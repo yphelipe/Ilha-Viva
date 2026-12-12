@@ -25,6 +25,7 @@ const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
+const Cooperativa = preload("res://scripts/sim/cooperativa_vila.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
@@ -2800,6 +2801,8 @@ static func validar(d: Variant) -> String:
 		return pg
 	if not MemoriaPresentes.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "memória de presentes inválida"
+	if not Cooperativa.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "contribuição comunitária inválida"
 	if not MemoriasLugar.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "memória de lugar inválida"
 	if not Topicos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
