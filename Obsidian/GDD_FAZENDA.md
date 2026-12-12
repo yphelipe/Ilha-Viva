@@ -514,3 +514,14 @@ Ria conversa com a comunidade por cartas opcionais desbloqueadas pela combinaç�
 ## Identidade permanente de cada lugar e personagem
 
 Aplicar a [diretriz de identidade arquitetônica e ambiental](DIRETRIZ_PERMANENTE_IDENTIDADE_ARQUITETONICA.md) em toda construção, exterior, reforma, móvel, decoração, personagem e bioma. Manter perspectiva, escala, legibilidade, acabamento e coerência dos pixels. Cada lugar traduz ofício, história, recursos locais, clima e vida de quem o ocupa em silhueta, materiais, luz, objetos e circulação. A casa_d é referência de qualidade. Definir separadamente a identidade de cada cômodo. Justificar reuso pela função. Comparar sem legenda no zoom do jogo e exigir aprovação de Yan antes de promover arte PixelLab. [Prova e contratos MM30](MM30_IDENTIDADE.md).
+
+## MM31 | A praça, a mata e o celeiro
+
+Em carreira, Diário → Hoje → Vila mostra o serviço e permite seguir a rota. A mão livre ativa a metade direita do banco de Teo na praça e do caixote de Soa no acampamento. A metade esquerda preserva a leitura. A câmera abre espaço para as falas sem consumir tempo da partida.
+
+- Banco. Em almoço seco, fora da feira e com Teo presente, a memória do pai abre com 100 de amizade. É possível continuar só na amizade e repartir uma laranja (+25). Namoro aos 350, pedido aos 600 e uma flor, votos aos 850 após sete dias e ampliação da casa. Um avanço por dia. Confirmar cada decisão, inclusive o término. O casal pode combinar a escovação de um zebu ao amanhecer, exceto em dia de feira. O fim do relacionamento preserva amizade e cancela o acordo. Sem mudança física de casa ou filhos nesta versão.
+- Soa guarda sementes por correspondência. Uma flor rende duas sementes a cada sete dias. A oferta muda entre milho, tomate, abóbora e batata-doce para guardar no inverno. Uma primeira troca, o relatório de Ria e três madeiras com duas pedras permitem construir o abrigo. As mudas aparecem, a quantidade dobra e o canto do fody pode ser registrado uma vez por estação, das 7h até antes das 10h sem chuva ou neve (+15 com Ria).
+- Animais → Zebus. Com um animal de afeto 8 alimentado e escovado e uma baia livre sem encomenda, iniciar a criação reserva a vaga. Sete noites com comida e cinco mamadas em dias distintos levam ao segundo adulto na manhã seguinte. Falta de comida pausa o progresso. Não há morte por atraso. A fase de bezerra é acompanhada pelo menu.
+- Correspondência, criação, escolhas e acordos persistem nas estatísticas opcionais da carreira. A posição da câmera e a confirmação pendente são transitórias. Saves anteriores iniciam sem marcos novos.
+
+[Implementação, limites e comparações no Godot](MM31_VILA.md)
