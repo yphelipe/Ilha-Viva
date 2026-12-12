@@ -51,6 +51,23 @@ func rodar() -> void:
 	qa.ok(m.hud.lbl_guia.text.begins_with("Barril"),"orientação no HUD")
 	var rec = Farm.new()
 	qa.ok(m._salvar_sessao() and rec.carregar(m.save_path) == "" and rec.soil.has(c) and rec.soil[c].molhado and rec.soil[c].cultura == "nabo" and rec.inv == s.inv,"reabre carreira")
+	# MM30. A partir do primeiro canteiro salvo, a política simula o restante
+	# da estação. Só a abertura acima usa controles e deslocamento em cena.
+	rec.tool_idx = Farm.Defs.TOOLS.find("mao")
+	qa.ok(rec.contexto().get("detalhe_hud","")=="Nabo · 4 noite(s) · Úmido","indicação do canteiro")
+	var lab = preload("res://scripts/tests/politica_mm23.gd").new("misto","classico",3030)
+	lab.s = rec
+	for dia in 28:
+		lab.dia()
+		qa.ok(lab.erro=="" and lab.s.day==dia+2 and lab.s.gold>=0,"dia %d caixa %d" % [lab.s.day,lab.s.gold])
+		if dia%7==6:
+			var novo = Farm.new()
+			var persistiu: bool = lab.s.salvar(m.save_path) and novo.carregar(m.save_path)==""
+			qa.ok(persistiu and novo.day==lab.s.day and novo.gold==lab.s.gold,"disco")
+			if not persistiu:
+				break
+			lab.s = novo
+	qa.ok(lab.s.estacao()==1 and lab.s.avatar=="masculino","mesma carreira no verão")
 	if not qa.falhas:
 		print("ABERTURA_MM23_OK")
 	quit(int(qa.falhas > 0))

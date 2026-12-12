@@ -1015,7 +1015,8 @@ func contexto() -> Dictionary:
 				if not madura:
 					var noites := maxi(1,int(Defs.CROPS[cu].dias)-int(s.idade)-int(bool(s.get("adubado",false))))
 					var dica := "Regue hoje" if not s.molhado else "Adubado" if s.get("adubado",false) else "Úmido"
-					return {"tipo":"colher","rotulo":"%s · %d noite(s) · %s" % [Defs.CROPS[cu].nome,noites,dica],"ok":false}
+					return {"tipo":"colher","rotulo":"Crescendo (adubado)" if s.get("adubado",false) else "Crescendo",
+						"detalhe_hud":"%s · %d noite(s) · %s" % [Defs.CROPS[cu].nome,noites,dica],"ok":false}
 				return {"tipo": "colher", "rotulo": ("Colher %s (+10%%)" % String(Defs.CROPS[cu].nome).to_lower() if _selecao(s) else "Colher") if madura else "Crescendo", "ok": madura, "cultura_colhida": cu}
 			var ave_id: int = ave_no_alvo()
 			if ave_id >= 0:

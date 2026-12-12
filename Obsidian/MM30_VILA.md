@@ -60,3 +60,7 @@ Ria sai do acampamento. Percursos útil, fim de semana, chuva e feira de 3919, 3
 Bento percorreu 12 postos em 2356 px e Lúcia 14 em 1879 px. Testamos impedir a passagem no destino ocupado, acesso de serviço, venda de madeira, preparo único de omelete, abertura, fechamento e remapeamento de uma posição de revisão 1 para o lado público. A cozinha usa a mesma transação da barraca. Ainda há móveis substitutos. A migração é um ensaio de região funcional. Não existe save de produção nessa cozinha.
 
 Repetir com tools/ambientes_mm29.py redirecionado para um JSON temporário e tools/turnos_mm28.gd recebendo o arquivo depois de -- e a pasta em MM28_OUT. Para arte, AMOSTRAS=mm30 em tools/cena_mm29.gd e tools/amostras_mm28.sh. Para Ria, MM29_OUT em tools/ria_mm29.py. O teste mm30_tests.gd usa MM30_OUT para as fotos. Resultado local de 1102 verificações sem tela e 1109 com imagens, zero falhas.
+
+### Regressão de abertura
+
+A CI de 7ee5a41 apontou a troca do rótulo Crescendo. O contexto conserva esse contrato e envia o detalhe de rega e noites ao HUD. sim_tests, mm04_tests e mm30_tests passaram na repetição local. abertura_mm23.gd agora liga criação, caminhada, primeiro plantio, rega e recarga em cena à política mista, na mesma carreira. Quatro gravações e recargas semanais em disco até o verão, dia 29, com 1754 de caixa. A caminhada até o primeiro canteiro é real. A política posiciona a personagem junto às tarefas no restante da estação.
