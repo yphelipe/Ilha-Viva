@@ -39,6 +39,7 @@ func rodar() -> void:
 		for d in [Vector2i.UP,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.DOWN]:
 			var pe := F._centro(c+d)
 			if not s._pe_livre(pe):
+				assert(o.id=="pomar0" and d==Vector2i.LEFT and s.lay.objeto_em(c+d)=="galinheiro")
 				print(o.id," lado ocupado ",c+d," ",s.lay.objeto_em(c+d))
 				continue
 			s.pos = pe
@@ -53,7 +54,7 @@ func rodar() -> void:
 			if d==Vector2i.DOWN:
 				assert(sp.self_modulate.a==1.0)
 	print("POMAR árvores=",total," lados livres=",livres," atenuadas por trás=",ocultas)
-	assert(total==12)
+	assert(total==12 and livres==47 and ocultas==12)
 	for pm in w._pomares:
 		s.flores_colhidas[pm.id] = s.day
 	w.atualizar(0.0)

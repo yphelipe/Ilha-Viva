@@ -357,8 +357,19 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int) -> void:
 	sim.facing = Defs.DIRS.find_key(alvo - origem)
 	var ctx: Dictionary = sim.contexto()
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
-	# a ação de outro alvo, recolher ovos ou pagar uma segunda vez.
-	if ctx.tipo == "alimentar" and alvo in [Vector2i(19,7), Vector2i(20,7)]:
+	# a ação de outro alvo ou pagar uma segunda vez.
+	if alvo==Vector2i(18,7):
+		if ctx.tipo=="ovos":
+			_agir()
+		else:
+			hud.retorno_campo("Ninho vazio · ração no cocho")
+	elif alvo==Vector2i(21,7):
+		var dentro:=0
+		for ave in sim.bando.birds:
+			if ave.abrigada:
+				dentro+=1
+		hud.retorno_campo("Abrigo · %d de %d galinhas dentro" % [dentro,sim.galinhas])
+	elif ctx.tipo == "alimentar" and alvo in [Vector2i(19,7), Vector2i(20,7)]:
 		_agir()
 	elif ctx.tipo == "colher_fruta" and ctx.fruta == sim.lay.fruta_em(alvo):
 		_agir()

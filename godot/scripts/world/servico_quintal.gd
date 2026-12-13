@@ -2,6 +2,9 @@ extends RefCounted
 ## Peças do celeiro ativo, na escala original, sobre a pegada da fachada.
 const Art = preload("res://scripts/art.gd")
 const Materiais = preload("res://scripts/world/materiais_terreno.gd")
+# Retângulos em pixels do mundo. A borda do cocho cruza a linha do chão.
+var porta_ovos := Rect2(285,102,19,29)
+var rampa := Rect2(333,115,15,23)
 var cocho: Sprite2D
 var racao_servida: Sprite2D
 var fardo: Sprite2D
@@ -112,6 +115,17 @@ func mostrar_exterior(visivel: bool, s: Object) -> void:
 	for no in fixas:
 		no.visible = visivel
 	atualizar(s)
+
+func alvo_manejo(p: Vector2, pe: Vector2i) -> Vector2i:
+	if not exterior or not is_instance_valid(cocho) or not cocho.is_visible_in_tree():
+		return pe
+	if pe==Vector2i(18,8) and porta_ovos.has_point(p):
+		return Vector2i(18,7)
+	if pe==Vector2i(21,8) and rampa.has_point(p):
+		return Vector2i(21,7)
+	if pe in [Vector2i(19,8),Vector2i(20,8)] and cocho.get_rect().has_point(p-cocho.position):
+		return pe+Vector2i.UP
+	return pe
 
 func atualizar(s: Object) -> void:
 	if fardo != null:

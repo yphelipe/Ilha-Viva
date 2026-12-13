@@ -69,6 +69,7 @@ func rodar() -> void:
 	s.pos = F._centro(s.lay.portal_sala("casa").entrada)
 	s.facing = "baixo"
 	s.alimentadas = 0
+	s.ovos_prontos = 1
 	s.water = 2
 	s.avatar = "feminino" if OS.get_environment("ROTA_AVATAR") == "feminino" else "masculino"
 	s.tool_idx = 3
@@ -104,6 +105,14 @@ func rodar() -> void:
 	assert(cocho_servido() and s.inv.racao == estoque - 2 * F.Defs.RACAO_POR_GALINHA)
 	assert(fotos == "" or cocho_gravado)
 	print("COCHO_MM41_OK ",m.hud.confirmacao.text," / ",m.hud.rotulo_ctx.text)
+	await andar(Vector2i(18,8))
+	s.facing = "baixo"
+	var na_mochila: int=s.inv.get("ovo",0)
+	await tocar(Vector2i(18,7),Vector2(0,-10))
+	assert(s.inv.ovo==na_mochila+1 and s.ovos_prontos==0)
+	await tocar(Vector2i(18,7),Vector2(0,-10))
+	assert(s.inv.ovo==na_mochila+1 and s.chocando.is_empty())
+	print("OVOS_MM43_OK ",s.avatar)
 	await andar(Vector2i(27,4))
 	s.facing = "cima"
 	await quadros(10)

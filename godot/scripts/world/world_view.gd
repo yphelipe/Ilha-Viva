@@ -212,7 +212,8 @@ static func _alinhar_sombra_cenario(sp: Sprite2D, sombra: Node2D = null) -> void
 	var dy: float = SOMBRAS[sp.get_meta("tipo")].dy
 	var linha := Apoio.linha(sp.texture)
 	sombra.visible = linha > 0
-	sombra.position = sp.position + Vector2(sp.texture.get_width() * 0.5, linha - dy)
+	var eixo: float=sp.get_meta("eixo_tronco",sp.texture.get_width()*0.5)
+	sombra.position = sp.position + Vector2(eixo, linha - dy)
 
 ## As duas artes PixelLab têm o mesmo tronco e contorno. Alternamos grupos
 ## inteiros de laranjas, sem mover a copa nem inverter o lado iluminado.
@@ -1021,10 +1022,9 @@ func _atualiza_mudas() -> void:
 ## Só no início do toque, nunca a cada quadro. Uma folha transparente
 ## deixa o caminho atrás dela acessível. O retorno vazio é o próprio pé.
 func manejo_sob_toque(ponto: Vector2, pe: Vector2i) -> Vector2i:
-	var caixa := _servico.cocho
-	if pe in [Vector2i(19,8), Vector2i(20,8)] and is_instance_valid(caixa) and caixa.is_visible_in_tree():
-		if caixa.get_rect().has_point(caixa.to_local(to_global(ponto))):
-			return pe + Vector2i.UP
+	var manejo:=_servico.alvo_manejo(ponto,pe)
+	if manejo!=pe:
+		return manejo
 	for direcao: Vector2i in Defs.DIRS.values():
 		var c := pe + direcao
 		var id: String = sim.lay.fruta_em(c)

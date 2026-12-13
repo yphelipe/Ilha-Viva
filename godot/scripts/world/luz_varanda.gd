@@ -29,6 +29,9 @@ void fragment(){
 	}else if(casa==1){
 		janela=dentro(p,vec4(41.,46.,50.,55.)) && base.b>0.55;
 		alto=(55.-p.y)/9.;
+	}else if(casa==4){
+		janela=dentro(p,vec4(41.,50.,52.,59.)) && p.x!=46. && p.y!=54. && base.b>0.55;
+		alto=(59.-p.y)/9.;
 	}else if(casa==2){
 		janela=(dentro(p,vec4(13.,59.,23.,72.))||dentro(p,vec4(48.,59.,59.,72.))) && base.b>0.51 && base.b>base.r;
 		alto=(72.-p.y)/13.;

@@ -100,12 +100,28 @@ jobs:
           done
           for pessoa in feminino masculino; do
             ROTA_AVATAR="$pessoa" timeout 120 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/partida_mm40.gd" 2>&1 | tee -a qa_out/mm42/rotina.log
+            grep -qx "OVOS_MM43_OK $pessoa" qa_out/mm42/rotina.log
             grep -q "^AMANHECER_MM42_OK $pessoa dia=69 ovos=2" qa_out/mm42/rotina.log
           done
           for selo in 'TOQUES_MM42_OK cancelamentos=8 repeticoes=2' 'FALAS_MM42_OK 15' 'RECEITAS_MM42_OK' 'CARTAS_MM42_OK'; do
             grep -Fxq "$selo" qa_out/mm42/rotina.log
           done
           if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" qa_out/mm42/rotina.log; then exit 1; fi
+          grep -qx TOQUES_MM43_OK qa_out/mm42/rotina.log
+      - name: "MM43 | Galinheiro e laranjeira em escala nativa"
+        run: |
+          export MM43_RAIZ="$GITHUB_WORKSPACE" MM43_OUT="$GITHUB_WORKSPACE/qa_out/mm43"
+          mkdir -p "$MM43_OUT"
+          timeout 140 xvfb-run -a "$GODOT" --path godot --resolution 1152x648 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/quintal_mm43.gd" 2>&1 | tee "$MM43_OUT/ensaio.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$MM43_OUT/ensaio.log"; then exit 1; fi
+          grep -qx MM43_VISTA_OK "$MM43_OUT/ensaio.log"
+          grep -qx 'SAFRAS_MM43_OK 6' "$MM43_OUT/ensaio.log"
+          for modo in base piloto; do
+            grep -q "^APOIOS_MM43_OK $modo " "$MM43_OUT/ensaio.log"
+            for cena in patio atras colhido servido ampliado chuva noite; do
+              for escala in 1 2; do test -s "$MM43_OUT/${modo}_${cena}_${escala}x.png"; done
+            done
+          done
       - name: "MM40B | Luzes de entrada, lâmina da água, porteira e manejo"
         run: |
           export AGUA_OUT="$GITHUB_WORKSPACE/qa_out/mm40b"
@@ -849,8 +865,8 @@ jobs:
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
 
   filme40b:
-    name: "MM42 | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42')
+    name: "MM43 | Caminhada filmada"
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

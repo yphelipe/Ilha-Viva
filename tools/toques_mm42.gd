@@ -50,6 +50,39 @@ func rodar() -> void:
 	var antes: Dictionary = s.inv.duplicate(true)
 	var cocho := Vector2(319,122)
 	var fruta := Vector2(440,31)
+	# Uma porta não pode virar cocho ou chocadeira entre dois toques.
+	var porta:=Vector2(294,109)
+	await preparar(Vector2i(18,8))
+	dedo(porta,true)
+	dedo(porta,false,true)
+	assert(s.ovos_prontos==1 and s.inv==antes)
+	dedo(porta,true)
+	s.pos=F._centro(Vector2i(18,9))
+	dedo(porta,false)
+	assert(s.ovos_prontos==1 and s.inv==antes)
+	await preparar(Vector2i(18,8))
+	clique(porta)
+	assert(s.ovos_prontos==0 and s.inv.ovo==antes.ovo+1)
+	clique(porta)
+	assert(s.chocando.is_empty() and s.inv.ovo==antes.ovo+1 and s.inv.racao==antes.racao)
+	await preparar(Vector2i(21,8))
+	clique(Vector2(342,130))
+	assert(s.facing=="cima" and s.inv.racao==antes.racao and s.alimentadas==0)
+	assert(m.hud.confirmacao.text.begins_with("Abrigo"))
+	s.inv.racao=0
+	await preparar(Vector2i(19,8))
+	clique(cocho)
+	assert(s.alimentadas==0 and s.inv.racao==0)
+	s.inv.racao=1
+	clique(cocho)
+	clique(cocho)
+	assert(s.alimentadas==1 and s.inv.racao==0 and not m.world._servico.racao_servida.visible)
+	s.inv.racao=antes.racao
+	s.alimentadas=0
+	s.ovos_prontos=1
+	s.inv.ovo=antes.ovo
+	assert(s.inv==antes)
+	print("TOQUES_MM43_OK")
 	await preparar(Vector2i(19,9))
 	clique(cocho)
 	sem_gasto(antes)
