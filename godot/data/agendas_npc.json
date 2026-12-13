@@ -426,6 +426,55 @@
       ]
     },
     {
+      "id": "teo_ponta",
+      "morador": "teo",
+      "prioridade": 60,
+      "estacoes": [
+        0,
+        1,
+        2
+      ],
+      "dias_estacao": [
+        7,
+        21
+      ],
+      "climas": [
+        "sol",
+        "nublado"
+      ],
+      "rota": [
+        {
+          "de": 360,
+          "cell": null
+        },
+        {
+          "de": 420,
+          "cell": [
+            102,
+            60
+          ]
+        },
+        {
+          "de": 720,
+          "cell": [
+            110,
+            56
+          ]
+        },
+        {
+          "de": 900,
+          "cell": [
+            110,
+            65
+          ]
+        },
+        {
+          "de": 1140,
+          "cell": null
+        }
+      ]
+    },
+    {
       "id": "lucia_caldo",
       "morador": "lucia",
       "prioridade": 50,
