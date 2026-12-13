@@ -5,6 +5,15 @@ const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Agenda = preload("res://scripts/sim/agenda_npc.gd")
 const Colecoes = preload("res://scripts/sim/colecoes.gd")
+## Trechos de agua transformados em terra pela MM56. Declarados por
+## coordenada para confirmar a geometria nova sem afrouxar o baseline MM45-48.
+## [linha, coluna inicial, coluna final inclusiva]
+const PONTA_MM56_FAIXAS := [
+	[52,104,113], [53,102,115], [54,100,117], [55,99,118],
+	[56,98,118], [57,97,119], [58,97,120], [59,95,120],
+	[60,94,121], [61,96,121], [62,98,121], [63,97,120],
+	[64,98,119], [65,100,117], [66,102,115], [67,105,114],
+]
 var checks: int = 0
 var falhas: int = 0
 
@@ -314,6 +323,22 @@ func mundo() -> void:
 	var secos_redes := 0
 	var primeiro_mar_mm47 := [39,77,77,80,82,83,84,83,80,78,78,79,79,71,70,0]
 	var primeiro_mar_mm46 := [39,41,44,49,50,52,53,54,53,51,50,42,44,44,38,0]
+	# As contagens originais continuam sendo verificados sobre a agua anterior
+	# a MM56. A expansao converte 62 celulas acima de y=56 e 260 no mar sul.
+	var retiradas_antigas := 0
+	var retiradas_sul := 0
+	var terra_valida := true
+	for faixa in PONTA_MM56_FAIXAS:
+		var fy: int = int(faixa[0])
+		for fx in range(int(faixa[1]), int(faixa[2]) + 1):
+			var cel := Vector2i(fx,fy)
+			terra_valida = terra_valida and s.lay.terreno(cel) in ["g","p"] and s.lay.corpo_agua(cel).is_empty()
+			if fy < 56:
+				retiradas_antigas += 1
+			else:
+				retiradas_sul += 1
+	check(terra_valida and retiradas_antigas == 62 and retiradas_sul == 260,
+		"MM56: 322 celulas novas fora da mascara de agua (62 norte, 260 sul)")
 	for y in s.lay.h:
 		for x in s.lay.w:
 			var c := Vector2i(x,y)
@@ -333,15 +358,24 @@ func mundo() -> void:
 					anterior[corpo.id] = anterior.get(corpo.id,0)+1
 			if not corpo.is_empty():
 				contagem[corpo.id] = contagem.get(corpo.id,0)+1
-	anterior.mar_sul += pontes
-	check(pontes == 6 and anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":2159},"hidrografia original com as seis águas anteriores às pontes")
+	# Reconstituir os numeros de MM45-48 descontando apenas a conversao
+	# conhecida de agua em terra. Pontes e habitats antigos sao mantidos.
+	anterior.mar_sul += pontes + retiradas_antigas
+	check(pontes == 6 and anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":2159},
+		"hidrografia original com as seis aguas anteriores as pontes")
 	var costa := contagem.duplicate()
-	costa.mar_sul += secos_feira
-	check(costa == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},"máscaras da hidrografia do viveiro")
+	costa.mar_sul += secos_feira + retiradas_antigas
+	check(costa == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},
+		"mascaras da hidrografia do viveiro, descontada a Ponta")
 	var feira := contagem.duplicate()
-	feira.mar_sul += secos_redes
-	check(feira == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},"máscaras da hidrografia da feira")
-	check(secos_redes==117 and contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3495},"ramal da Casa das Redes")
+	feira.mar_sul += secos_redes + retiradas_antigas
+	check(feira == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},
+		"mascaras da hidrografia da feira, descontada a Ponta")
+	var agua_anterior := contagem.duplicate()
+	agua_anterior.mar_sul += retiradas_antigas + retiradas_sul
+	check(secos_redes == 117 + retiradas_sul and secos_feira == 348 + retiradas_sul
+		and agua_anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3495},
+		"ramal da Casa das Redes e mar original preservados; MM56 converte 322 celulas")
 	for trecho in [Rect2i(53,62,4,1),Rect2i(50,66,6,1)]:
 		for x in range(trecho.position.x,trecho.end.x):
 			var apoio := Vector2i(x,trecho.position.y)
