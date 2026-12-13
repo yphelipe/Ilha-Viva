@@ -14,6 +14,8 @@ const Safra = preload("res://scripts/sim/previsao_safra.gd")
 const Pastagem = preload("res://scripts/sim/pastagem.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
+const Cancoes = preload("res://scripts/sim/cancoes_ilha.gd")
+signal ouvir_cancao(id: String)
 signal fechado
 signal volume_mudou(bus: String, valor: float)
 signal salvar_pedido
@@ -91,6 +93,8 @@ func _limpa() -> void:
 		c.queue_free()
 
 func _ir(id: String) -> void:
+	if aba == "cancoes" and id != aba:
+		_parar_cancao()
 	if id != "ria":
 		confirmar_flor = false
 	if id == "rotas":
@@ -110,6 +114,7 @@ func _ir(id: String) -> void:
 		"vola": _circuito(0)
 		"tovo": _circuito(1)
 		"colecoes": _colecoes()
+		"cancoes": _cancoes()
 		"memorias_lugar": _memorias_lugar()
 		"correio": _correio()
 		"planejar": _planejar()
@@ -457,6 +462,8 @@ func _colecoes() -> void:
 	var total: Vector2i = Colecoes.progresso(st)
 	var grupo: Vector2i = Colecoes.progresso(st, colecao_grupo)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 2), "Descobertas   %d/%d registradas" % [total.x, total.y], Color(1, 0.86, 0.45))
+	if not sim.carreira.is_empty():
+		Estilo.botao(corpo,fonte,Vector2(158,0),Vector2(74,16),"Canções",_abrir_cancoes,false).name = "abrir_cancoes"
 	Estilo.botao(corpo,fonte,Vector2(236,0),Vector2(84,16),"Memórias",_abrir_memorias,false).name = "abrir_memorias"
 	Estilo.botao(corpo, fonte, Vector2(326, 0), Vector2(88, 16), "Voltar", func() -> void: _ir("diario"), false).name = "colecoes_voltar"
 	for i in range(Colecoes.GRUPOS.size()):
@@ -1267,6 +1274,7 @@ func _opcoes() -> void:
 		titulo_pedido.emit(), false).name = "titulo"
 
 func fechar_menu() -> void:
+	_parar_cancao()
 	fechado.emit()
 	queue_free()
 
@@ -1638,3 +1646,95 @@ func _pausa() -> void:
 	status.text=texto if texto!="" else "Visite um dos quatro habitats com energia abaixo do máximo."
 	if texto!="":
 		salvar_pedido.emit()
+
+## Diário de viagem. A anotação e a reprodução ocupam botões diferentes.
+var _local_cancao := ""
+var _tocando_cancao := ""
+
+func _abrir_cancoes() -> void:
+	_local_cancao = ""
+	_ir("cancoes")
+
+func _parar_cancao() -> void:
+	if _tocando_cancao != "":
+		_tocando_cancao = ""
+		ouvir_cancao.emit("")
+
+func _escolher_cancao(id: String) -> void:
+	_parar_cancao()
+	_local_cancao = id
+	_ir("cancoes")
+
+func _tocar_cancao(id: String) -> void:
+	var faixa := "canto_"+id
+	if aba != "cancoes" or _local_cancao != id or not Cancoes.liberada(sim,faixa):
+		return
+	if _tocando_cancao == faixa:
+		_parar_cancao()
+	else:
+		_tocando_cancao = faixa
+		ouvir_cancao.emit(faixa)
+	_ir("cancoes")
+
+func _anotar_cancao(id: String) -> void:
+	if aba != "cancoes" or _local_cancao != id or not Cancoes.registrar(sim,id):
+		return
+	if sim.guia.destino==id and sim.guia.caderno in ["","cancoes"]:
+		sim.guia.definir(sim,"")
+	_ir("cancoes")
+	salvar_pedido.emit()
+
+func _guiar_cancao(id: String) -> void:
+	if aba != "cancoes" or _local_cancao != id or Cancoes.estado(sim,id)!="Guiar":
+		return
+	sim.guia.definir(sim,id)
+	sim.guia.caderno = "cancoes"
+	fechar_menu()
+
+func _cancoes() -> void:
+	const Guia = preload("res://scripts/sim/guia_mundo.gd")
+	var ouro := Color("ffdf90")
+	var verde := Color("baf0c5")
+	var n := Cancoes.total(sim)
+	Estilo.rotulo(corpo,fonte,Vector2(0,3),"Canções da ilha · %d/%d" % [n,Cancoes.LOCAIS.size()],ouro)
+	Estilo.botao(corpo,fonte,Vector2(316,0),Vector2(98,20),"Descobertas",_ir.bind("colecoes"),false).name = "cancoes_voltar"
+	if _local_cancao == "":
+		_local_cancao = "pomar"
+		for local in Cancoes.LOCAIS:
+			if Cancoes.perto(sim,local):
+				_local_cancao = local
+				break
+	var i := 0
+	for local in Cancoes.LOCAIS:
+		var feita := Cancoes.dia_registro(sim,local)>0
+		var nome: String = "Praça" if local=="praca" else Guia.NOMES[local]
+		var b := Estilo.botao(corpo,fonte,Vector2(0,25+30*i),Vector2(138,26),("%02d  " % (i+1))+nome+("  *" if feita else ""),_escolher_cancao.bind(local))
+		b.name = "cancao_"+local
+		b.disabled = local==_local_cancao
+		if b.disabled:
+			b.add_theme_color_override("font_disabled_color",ouro)
+		i += 1
+	var id := _local_cancao
+	var f: Dictionary = Cancoes.LOCAIS[id]
+	var dia := Cancoes.dia_registro(sim,id)
+	var acao := Cancoes.estado(sim,id)
+	var destino: String = "Praça · junto ao quadro" if id=="praca" else Guia.NOMES[id]
+	Estilo.rotulo(corpo,fonte,Vector2(152,30),f.titulo if dia else destino,ouro)
+	var detalhe := "Anotada no dia %d · %s" % [dia,destino] if dia else Cancoes.condicoes(id)
+	Estilo.rotulo(corpo,fonte,Vector2(152,51),detalhe,verde)
+	var texto := Estilo.rotulo(corpo,fonte,Vector2(152,75),"")
+	texto.name = "cancao_texto"
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texto.size = Vector2(255,57)
+	texto.text = f.nota if dia else f.pista
+	if dia:
+		var tocando := _tocando_cancao == "canto_"+id
+		Estilo.rotulo(corpo,fonte,Vector2(152,144),"*  Canção anotada" if n<6 else "O caderno está completo!",verde)
+		Estilo.botao(corpo,fonte,Vector2(280,172),Vector2(130,27),"Parar" if tocando else "Ouvir",_tocar_cancao.bind(id),false).name = "cancao_ouvir"
+	else:
+		var dica := "Abra o menu ao chegar." if acao=="Guiar" else ("Anote a canção neste lugar." if acao=="Anotar" else "Volte em outra hora ou outro dia.")
+		Estilo.rotulo(corpo,fonte,Vector2(152,144),dica,verde)
+		var resposta := _guiar_cancao.bind(id) if acao=="Guiar" else _anotar_cancao.bind(id)
+		var botao := Estilo.botao(corpo,fonte,Vector2(152,172),Vector2(122,27),acao,resposta,false)
+		botao.name = "cancao_acao"
+		botao.disabled = acao not in ["Guiar","Anotar"]

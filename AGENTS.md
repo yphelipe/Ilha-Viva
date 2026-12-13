@@ -1,5 +1,11 @@
 # Instruções permanentes do projeto
 
+## Entregas Android e crescimento (Yan, 13/12/2026)
+
+Agrupar novidades em expansões jogáveis grandes. Primeiro marco de 40 MB, meta progressiva de pelo menos 400 MB de conteúdo útil. Preservar a compressão e a fluidez. Correções de segurança da partida, desempenho e regressões podem sair à parte e devem ser identificadas como manutenção. Não inflar o arquivo com duplicatas, dados sem uso ou mídia inacessível.
+
+Em cada entrega comunicar a Yan a versão e o tamanho anterior → atual, a diferença em MB mesmo se cair ou ficar em zero, o que foi acrescentado, os destinos e o resultado dos testes. Medir bytes físicos do APK assinado ARM64 do mesmo perfil (1 MB = 1.000.000 bytes). Usar `python3 tools/auditar_conteudo_mm38.py atual.apk --anterior anterior.apk --codigo HEAD --sem-recibos`. Distinguir uma referência fixa de uma medição consecutiva. Não somar branches paralelas. Se faltar o APK, registrar como pendente. Identificar regressões por conteúdo e comportamento e bloquear a liberação até resolvê-las.
+
 ## Decisão vigente | Interiores separados (Yan, 09/12/2026)
 Interiores de residências, lojas, oficinas e construções fechadas em áreas separadas, com transição breve e suave pela porta, conforme decisão do Yan de 09/12/2026. O exterior permanece contínuo. A engenharia de continuidade fica preservada para estruturas abertas ou exceções futuras explicitamente autorizadas. A nova direção revoga a obrigatoriedade anterior de manter o exterior visível dentro de casas. Priorizar plantas próprias, riqueza visual, circulação, mobiliário em escala nativa, reformas e decoração. Sem reduzir interior para caber no envelope projetado da fachada; manter coerência arquitetônica e de portas. Não apagar a MM15 nem voltar a APK/save antigo. Ver `Obsidian/MM15_DECISAO_INTERIORES_SEPARADOS.md` para a migração v10 e critérios de aceite. Não gerar novos ativos de interiores contínuos nem replicar o piloto 7×7 em outras casas. Esta decisão prevalece sobre notas históricas e prompts anteriores da MM15.
 

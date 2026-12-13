@@ -40,5 +40,47 @@
     "compasso": 4,
     "duracao": 82.286,
     "sha256": "d5bb39bfcff267c401026c700325094a7c0120e6b135b7a9da9d179b187c390b"
+  },
+  "canto_pomar": {
+    "titulo": "Casca de sol",
+    "bpm": 108,
+    "compasso": 4,
+    "duracao": 106.667,
+    "sha256": "db6b7ac6306ddd2db905857d063fb9bb87bb912c21fca47ae65b5ba9c657db06"
+  },
+  "canto_lago": {
+    "titulo": "Círculos na água",
+    "bpm": 79,
+    "compasso": 3,
+    "duracao": 109.367,
+    "sha256": "fe67fb4598fe4fa8d6e81b6bcb6f05d30b56b357b09310c265c92178101ef12e"
+  },
+  "canto_praca": {
+    "titulo": "A volta da feira",
+    "bpm": 115,
+    "compasso": 4,
+    "duracao": 100.174,
+    "sha256": "ef30e6db93a8f3e00a7e294578f4407fe177c69e44791b51509b6cf81491c662"
+  },
+  "canto_nascente": {
+    "titulo": "Entre raízes",
+    "bpm": 81,
+    "compasso": 3,
+    "duracao": 106.667,
+    "sha256": "4acb85033f9206bfc2ef47956406f087399c6503986f113288f4e86353834656"
+  },
+  "canto_enseada": {
+    "titulo": "Sal na canoa",
+    "bpm": 102,
+    "compasso": 4,
+    "duracao": 112.941,
+    "sha256": "1b08a5106d0a95d56330680d95890a5382fde54423f76d053970473acf8fa79b"
+  },
+  "canto_clareira": {
+    "titulo": "Vaga-lumes",
+    "bpm": 77,
+    "compasso": 3,
+    "duracao": 112.208,
+    "sha256": "83409d30e7e8869493aefe0a689475f555d70d1f20d90edaa594988fee3d121e"
   }
 }

@@ -32,6 +32,7 @@ TESTES = {
     "mapa_ilha": "MAPA_ILHA_OK",
     "rotulos_mapa": "ROTULOS_MAPA_OK",
     "trilha_mm38": "TRILHA_MM38_OK",
+    "cancoes_mm46": "CANCOES_MM46_OK",
     "correio": "CORREIO_OK",
     "previsao_safra": "PREVISAO_SAFRA_OK",
     "longrun": "LONGRUN_OK",

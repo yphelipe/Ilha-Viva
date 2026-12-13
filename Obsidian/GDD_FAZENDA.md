@@ -664,3 +664,18 @@ Jarbas responde pela direção e pelo aceite artístico por delegação de Yan. 
 O [circuito da ilha](MM45_VOLTA.md) une a horta, o pomar, a lagoa e a costa. A travessia alta ao sul do Rancho abre o viveiro com a mão. A outra entrada fica ao sul do Pomar. Semeie no canteiro comunitário, espere uma noite e decida entre levar duas unidades para plantar em casa ou entregar à vila em troca de adubo. A entrega transforma a cesta. O estado persiste nas carreiras e não consome a colheita se a recompensa exceder o estoque. O guia indica os três serviços. As placas de serviço no mapa não bloqueiam a caminhada.
 
 A [cozinha](MM45J_VILA_COZINHA.md) mantém o pedido ativo e reconhece os pratos preparados por diferentes técnicas. O contrato de regressão verifica os identificadores de pedidos, preparos, cartas, destinos, interiores, profissões e agendas no APK. A meta progressiva de 400 milhões de bytes deve vir de conteúdo usado no jogo, com abertura offline e sem ampliação artificial do pacote.
+
+## MM46 | Canções da ilha
+
+No Diário, abrir Descobertas e tocar em Canções. Escolher uma pista, usar Guiar e, ao chegar, reabrir o menu. Cada página combina um trecho da ilha com a hora e o tempo do lugar. Anotar grava a data da primeira visita válida. A partir daí a canção e o relato ficam disponíveis para consulta, mesmo à distância. O botão Ouvir alterna a reprodução. Sair da página devolve a trilha da partida. O texto permanece acessível com a música desligada.
+
+| Lugar | Canção | Horário local do jogo | Clima |
+| --- | --- | --- | --- |
+| Pomar | Casca de sol | 6h a 12h | Sol |
+| Praça | A volta da feira | 10h a 17h | Qualquer |
+| Nascente | Entre raízes | 7h a 18h | Nublado ou chuva |
+| Lago | Círculos na água | 12h a 19h | Sol ou nublado |
+| Enseada | Sal na canoa | 16h a 21h | Qualquer |
+| Clareira | Vaga-lumes | 19h a 24h | Sol ou nublado |
+
+Os intervalos terminam antes da hora final. O diário conserva as anotações ao salvar e reabrir. O sistema não consome itens nem altera dinheiro. As composições são originais e geradas por tools/partitura_mm46.py. O primeiro acesso carrega a música escolhida. Ao trocar de faixa, a anterior é liberada ao terminar a transição.

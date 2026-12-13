@@ -13,6 +13,10 @@ const AMBIENTES := ["vento", "chuva", "grilos", "lagoa"]
 const MUSICAS := ["musica_dia", "musica_noite"]
 const ESTACOES := ["primavera", "verao", "outono", "inverno"]
 const TEMAS := {"feminino":"rio", "masculino":"banca"}
+const CANTOS := ["canto_pomar", "canto_lago", "canto_praca", "canto_nascente", "canto_enseada", "canto_clareira"]
+var cancioneiro := ""
+var _retomar := ""
+var _volume_retomar := 0.0
 var cfg: Dictionary = {}
 var tocados: Array = []                 # [{nome, t}] (aparado): serve de prova nos testes e de depuracao
 var faltando: Array = []
@@ -62,7 +66,7 @@ func iniciar(config: Dictionary, layout: Object) -> void:
 func _novo_loop(nome: String, bus: String) -> Dictionary:
 	var p: AudioStreamPlayer = AudioStreamPlayer.new()
 	p.bus = bus
-	if nome in ESTACOES or nome in TEMAS.values():
+	if nome in ESTACOES or nome in TEMAS.values() or nome in CANTOS:
 		var caminho := DIR + "ilha/" + nome + ".ogg"
 		var faixa := load(caminho) as AudioStreamOggVorbis if ResourceLoader.exists(caminho) else null
 		if faixa:
@@ -210,20 +214,60 @@ func atualizar(dt: float, sim: Object, andando: bool) -> void:
 ## Nos diálogos o mundo está pausado. Só avançar a música da carta
 ## ou da lembrança pessoal, sem passos, fauna ou tempo de simulação.
 func atualizar_abertura(dt: float, sim: Object) -> void:
+	if cancioneiro != "":
+		_misturar(cancioneiro, 0.43, dt, 2.5)
+		return
+	if _retomar != "":
+		_misturar(_retomar, _volume_retomar, dt, 2.5)
+		if is_equal_approx(volume_atual(_retomar), _volume_retomar) and not _ha_canto():
+			_retomar = ""
+		return
 	if sim.carreira.is_empty() or not sim.historia_guiada():
 		return
 	var marco: String = sim.prog.proxima_historia()
 	if "intro" not in sim.prog.historia_vista or marco in ["lembranca_origem","epilogo_origem"] or marco.begins_with("lua_") or marco.begins_with("banca_"):
 		_misturar(TEMAS[sim.avatar], 0.36, dt)
 
-func _misturar(faixa: String, base: float, dt: float) -> void:
+## A página pausa a simulação. A seleção nunca muda o relógio nem o volume salvo.
+func selecionar_canto(id: String, sim: Object) -> bool:
+	if id == "":
+		cancioneiro = ""
+		return true
+	if id not in CANTOS or not preload("res://scripts/sim/cancoes_ilha.gd").liberada(sim, id):
+		return false
+	if not _mus.has(id):
+		_mus[id] = _novo_loop(id, BUSES.musica)
+	if _mus[id].player.stream == null:
+		return false
+	if cancioneiro == "" and _retomar == "":
+		_retomar = musica_alvo if musica_alvo != "" else "musica_dia"
+		_volume_retomar = maxf(0.18, volume_atual(_retomar))
+	cancioneiro = id
+	return true
+
+func _ha_canto() -> bool:
+	for id in CANTOS:
+		if _mus.has(id):
+			return true
+	return false
+
+func fechar_cancioneiro() -> void:
+	cancioneiro = ""
+	_retomar = ""
+
+func _misturar(faixa: String, base: float, dt: float, taxa: float = 0.35) -> void:
 	# Carregamento sob demanda. Só as duas faixas da transição decodificam.
 	if not _mus.has(faixa):
 		_mus[faixa] = _novo_loop(faixa, BUSES.musica)
 	musica_alvo = faixa if _mus[faixa].player.stream != null else "musica_dia"
 	for n in _mus:
 		if n == musica_alvo or _mus[n].vol > 0:
-			_fade(_mus[n], base if n == musica_alvo else 0.0, dt, 0.35)
+			_fade(_mus[n], base if n == musica_alvo else 0.0, dt, taxa)
+	# Libera o áudio comprimido das canções anteriores depois do fade no celular.
+	for id in CANTOS:
+		if id != musica_alvo and _mus.has(id) and _mus[id].vol <= 0.0:
+			_mus[id].player.queue_free()
+			_mus.erase(id)
 
 func _fade(l: Dictionary, alvo: float, dt: float, taxa: float) -> void:
 	var v: float = move_toward(float(l.vol), alvo, taxa * dt * maxf(alvo, 0.3))

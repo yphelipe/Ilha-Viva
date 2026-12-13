@@ -42,3 +42,10 @@ for pessoa in feminino masculino; do
     provar costa_mm45 "COSTA_MM45_OK $pessoa " 1170x540
     grep -q '^BARRA_OK ' "$out/costa_mm45-$pessoa.log"
 done
+
+# Uma abertura controlada do Diário, seis registros e retomada das canções.
+export XDG_DATA_HOME="$dados/cancoes"
+mkdir -p "$XDG_DATA_HOME"
+timeout 90 "$GODOT" --headless --path godot -s res://scripts/tests/cancoes_mm46_tests.gd 2>&1 | tee "$out/cancoes.log"
+grep -qx CANCOES_MM46_OK "$out/cancoes.log"
+if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$out/cancoes.log"; then exit 1; fi

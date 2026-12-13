@@ -3,7 +3,7 @@ from io import BytesIO
 import unittest
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
-from auditar_conteudo_mm38 import assinaturas, audio, grupo, tamanho, progresso
+from auditar_conteudo_mm38 import assinaturas, audio, grupo, tamanho, progresso, avancar
 
 
 def pacote(entradas, modo=ZIP_DEFLATED):
@@ -15,6 +15,16 @@ def pacote(entradas, modo=ZIP_DEFLATED):
 
 
 class Auditoria(unittest.TestCase):
+    def test_variacao_em_mb(self):
+        anterior = {"arquivo": "base.apk", "bytes": 40_000_000}
+        for delta, esperado in [(1, "+0,000001 MB"), (-1, "-0,000001 MB"), (0, "0,000000 MB")]:
+            atual = {"arquivo": "atual.apk", "bytes": anterior["bytes"] + delta}
+            linhas = avancar(atual, anterior)
+            self.assertTrue(linhas[0].endswith(f"({esperado})"))
+            self.assertEqual("atingido" in linhas[2], delta >= 0)
+        self.assertIn("referência fixa", avancar(anterior, None)[0])
+        self.assertIn("Restam 0,000000 MB", avancar(dict(anterior, bytes=410_000_000), anterior)[2])
+
     def test_catalogos_de_conteudo(self):
         dados = progresso.fonte()
         progresso.verificar(dados)

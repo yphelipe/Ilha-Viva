@@ -860,3 +860,7 @@ Base do mapa e8ac077. Ampliação 95c6337. De 4.044 a 4.387 células conectadas,
 ## MM45 | Costa e cozinha integradas
 
 Branch `novo-rpg/mm17-android-boot-mm45-lagoa`. Base revisada 5b47f45. Marcos e8ac077, 95c6337 e 7d41f87, merge único 118cc92, provas e correções 8d7d760. [Retomar pela volta completa](MM45_VOLTA.md). A direção e o aceite seguem com Jarbas. Não repetir os dois pedidos encerrados, saldo 822,6.
+
+## MM46 | Canções da ilha
+
+Base 7641f92 com viveiro, 24 destinos, 40 encomendas e 15 técnicas de cozinha. Seis descobertas em destinos existentes ligam clima e horário à exploração. As canções acrescentam 648,024 s de música original. O tamanho das fontes é 6.198.004 bytes. A confirmação do APK exige medir o arquivo assinado e comparar com a MM45 do mesmo perfil. Conferir a atividade no GDD e executar tools/qa_mm45j.py e tools/test_auditar_conteudo_mm38.py. Não declarar aprovação Android apenas com testes locais.

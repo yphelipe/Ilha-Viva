@@ -236,11 +236,27 @@ def pt(n):
     return format(n, ",").replace(",", ".")
 
 
+def mb(n):
+    inteiro, resto = divmod(abs(n), 1_000_000)
+    return f"{'-' if n < 0 else ''}{inteiro},{resto:06d} MB"
+
+
+def avancar(atual, anterior):
+    base = anterior or {"arquivo": "MM45 7d41f87 (referência fixa)", "bytes": 34_557_712}
+    delta = atual["bytes"] - base["bytes"]
+    marco = max(0, 40_000_000 - atual["bytes"])
+    linha = (f"{base['arquivo']} → {atual['arquivo']} · {mb(base['bytes'])} → {mb(atual['bytes'])} "
+             f"({'+' if delta > 0 else ''}{mb(delta)})")
+    etapa = f"Faltam {mb(marco)} para 40 MB." if marco else "Marco de 40 MB atingido."
+    return [linha, "", etapa + f" Restam {mb(max(0, progresso.META - atual['bytes']))} para 400 MB."]
+
+
 def markdown(rel):
     a, b, ref = rel["atual"], rel["anterior"], rel["referencia"]
     inv, src = a["inventario"], a["codigo"]
     linhas = [
         "# Ilha Viva | Conteúdo entregue no Android", "",
+        *avancar(a, b), "",
         f"{a['arquivo']} ocupa **{pt(a['bytes'])} bytes**. SHA-256 `{a['sha256']}`.", "",
         "| Componente | Bytes no APK | Bytes dos arquivos descompactados |" + (" Variação em bytes no APK |" if b else ""),
         "| --- | ---: | ---: |" + (" ---: |" if b else ""),

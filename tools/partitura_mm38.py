@@ -147,7 +147,8 @@ def compor(nome,dados):
 
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True)
-    obras={}
+    catalogo=OUT/'partituras.json'
+    obras=json.loads(catalogo.read_text(encoding='utf-8')) if catalogo.exists() else {}
     for nome,dados in OBRAS.items():
         obras[nome]=compor(nome,dados)
         print(nome,obras[nome],flush=True)

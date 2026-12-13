@@ -2983,6 +2983,8 @@ static func validar(d: Variant) -> String:
 		return "horta comunitária inválida"
 	if not Circuitos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):
 		return "circuito inválido"
+	if not preload("res://scripts/sim/cancoes_ilha.gd").validar(dados, int(d.dia), d.has("carreira")):
+		return "registros musicais inválidos"
 	if not Pastagem.validar(d.get("progresso",{}).get("stats",{}),d.has("carreira")):
 		return "pastagem inválida"
 	if not Lar.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):

@@ -774,9 +774,18 @@ func _abrir_menu(pagina: String = "") -> void:
 	if pagina=="" and sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
 		pagina=sim.guia.caderno
 		sim.guia.caderno=""
+	elif pagina=="" and sim.guia.caderno=="cancoes" and preload("res://scripts/sim/cancoes_ilha.gd").perto(sim,sim.guia.destino):
+		pagina="cancoes"
+		sim.guia.caderno=""
 	if pagina!="":
 		m._ir(pagina)
 	m.volume_mudou.connect(_ao_mudar_volume)
+	m.ouvir_cancao.connect(func(id: String) -> void:
+		if not audio.selecionar_canto(id, sim):
+			m.set_deferred("_tocando_cancao", "")
+			m.call_deferred("_ir", "cancoes")
+			m.status.set_deferred("text", "Não foi possível tocar esta canção."))
+	m.fechado.connect(audio.fechar_cancioneiro)
 	m.salvar_pedido.connect(func() -> void:
 		if not _salvar_sessao():
 			m.status.text = "Falha ao salvar. Tente novamente."
