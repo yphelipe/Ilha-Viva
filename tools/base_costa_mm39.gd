@@ -23,6 +23,35 @@ func _nova() -> RefCounted:
 		assert(cenario!="feira" or s.feira_aberta())
 	return s
 
+## Reconstrucao somente em memoria da MM55: conserva a malha historica
+## para a prova MM49 sem apagar a expansao MM56 do jogo real.
+func _antes_da_ponta() -> RefCounted:
+	var s := _nova()
+	var perfil := [
+		[52,104,113],[53,102,115],[54,100,117],[55,99,118],
+		[56,98,118],[57,97,119],[58,97,120],[59,95,120],
+		[60,94,121],[61,96,121],[62,98,121],[63,97,120],
+		[64,98,119],[65,100,117],[66,102,115],[67,105,114]
+	]
+	var restituidas := 0
+	for faixa in perfil:
+		var y: int = int(faixa[0])
+		var x: int = int(faixa[1])
+		var n: int = int(faixa[2]) - x + 1
+		assert(s.lay.rows[y].substr(x,n).find("w") == -1)
+		var original: String = s.lay.rows[y]
+		s.lay.rows[y] = original.substr(0,x) + "w".repeat(n) + original.substr(x+n)
+		s.lay._rows_base[y] = s.lay.rows[y]
+		restituidas += n
+	var retirados := 0
+	while s.lay.objects.size() > 0 and String(s.lay.objects[-1].id).begins_with("pc_"):
+		s.lay.objects.pop_back()
+		retirados += 1
+	assert(restituidas == 322 and retirados == 18)
+	assert(s.lay.objects.size() == 943 and s.lay.objects[-1].id == "triagem_pomar")
+	s.lay._indexar()
+	return s
+
 func _caminhar(fim: Vector2i) -> int:
 	var s := _nova()
 	var guia := G.new()
@@ -80,7 +109,10 @@ func _init() -> void:
 	if OS.get_environment("COSTA_MM40").is_empty():
 		# Reindexar uma instância independente de 9cc7cee, retirando só
 		# a bancada. Comparar os conjuntos, e não apenas os totais.
-		var mm48 := _nova()
+		var mm55 := _antes_da_ponta()
+		var base := G.new()
+		base.marcar(mm55,inicio)
+		var mm48 := _antes_da_ponta()
 		var ultimo: Dictionary = mm48.lay.objects.pop_back()
 		if ultimo.id != "triagem_pomar" or mm48.lay.objects.size() != 942:
 			falhas += 1
@@ -94,17 +126,28 @@ func _init() -> void:
 			if not g.distancias.has(c+Vector2i.DOWN):
 				falhas += 1
 		var solidos_antes := 0
+		var solidos_mm55 := 0
+		var agua_mm55 := 0
+		var diferencas := 0
 		for y in range(s.lay.h):
 			for x in range(s.lay.w):
 				var cel := Vector2i(x,y)
 				if mm48.lay.terreno(cel)!="w" and mm48.lay.bloqueada(cel):
 					solidos_antes += 1
-				if g.distancias.has(cel) != (anterior.distancias.has(cel) and cel not in bancada):
+				if mm55.lay.terreno(cel)=="w":
+					agua_mm55 += 1
+				elif mm55.lay.bloqueada(cel):
+					solidos_mm55 += 1
+				if s.lay.terreno(cel)!=mm55.lay.terreno(cel):
+					if mm55.lay.terreno(cel)!="w" or s.lay.terreno(cel) not in ["g","p"]:
+						falhas += 1
+					diferencas += 1
+				if base.distancias.has(cel) != (anterior.distancias.has(cel) and cel not in bancada):
 					falhas += 1
-		print("MALHA_MM49 antes=",anterior.distancias.size()," depois=",g.distancias.size()," solidos=",solidos_antes,"->",solidos)
-		if anterior.distancias.size()!=4693 or g.distancias.size()!=4691:
+		print("MALHA_MM49 antes=",anterior.distancias.size()," depois=",base.distancias.size()," solidos=",solidos_antes,"->",solidos_mm55)
+		if anterior.distancias.size()!=4693 or base.distancias.size()!=4691:
 			falhas += 1
-		if agua!=3660 or solidos_antes!=851 or solidos!=853:
+		if agua_mm55!=3660 or solidos_antes!=851 or solidos_mm55!=853:
 			falhas += 1
 		var costa := 0
 		var feira := 0
@@ -132,11 +175,23 @@ func _init() -> void:
 		print("MALHA_MM48 anteriores=", antigas + pontes + costa + feira, " redes=", redes)
 		if antigas + pontes + costa + feira != 4599 or redes != 94:
 			falhas += 1
+		if agua_mm55 + solidos_mm55 + fora + base.distancias.size() != 128*72:
+			falhas += 1
+		# Prova adicional da MM56, sem enfraquecer nenhum numero historico.
+		if diferencas!=322 or s.lay.objects.size()-mm55.lay.objects.size()!=18:
+			falhas += 1
+		for id in ["ponta","mirante","bosque_ponta"]:
+			var xy: Array = s.lay.mundo.destinos[id]
+			if not g.distancias.has(Vector2i(int(xy[0]),int(xy[1]))):
+				falhas += 1
 		if agua + solidos + fora + g.distancias.size() != 128*72:
 			falhas += 1
+		print("MALHA_MM56 celulas=",diferencas," objetos=",s.lay.objects.size()-mm55.lay.objects.size(),
+			" destinos=",s.lay.mundo.destinos.size()," caminho=",g.distancias.size())
+
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
 	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50, "travessia":79, "viveiro":76, "entregas":82, "baixio":105, "banca_mares":115, "mesa_mares":121}
-	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes"]:
+	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta"]:
 		var xy: Array = s.lay.mundo.destinos[id]
 		pontos[id] = Vector2i(xy[0], xy[1])
 	for id in pontos:
