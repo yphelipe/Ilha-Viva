@@ -113,7 +113,7 @@ func _ir(id: String) -> void:
 		_parar_cancao()
 	if id != "ria":
 		confirmar_flor = false
-	if id == "rotas" and aba not in ["mares","redes","secador","queijaria"]:
+	if id == "rotas" and aba not in ["mares","redes","secador","queijaria","rotas"]:
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
 	_limpa()
