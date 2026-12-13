@@ -18,7 +18,7 @@ prova() {
         exit 1
     fi
 }
-for teste in ponta_costa memorias_lugar regioes_visuais sala_save flow_touch estacoes_mundo agenda_povoado; do
+for teste in ponta_costa memorias_lugar regioes_visuais sala_save flow_touch estacoes_mundo agenda_povoado mm12 mm12_id lucia_rotina correio memoria_presentes; do
     marco="${teste^^}_OK"
     if [[ $teste == flow_touch ]]; then marco=FLUXO_CONTROLES_OK; fi
     prova "$teste" "$marco" --headless -s "res://scripts/tests/${teste}_tests.gd"
