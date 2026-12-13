@@ -27,3 +27,19 @@ O lote da primeira linha tem os mesmos 60 espaços disponíveis para cultivo. As
 [Validação de jogo, renderizações e testes](https://github.com/yphelipe/Ilha-Viva/actions/runs/49045953118) · [Percurso no Android e pacote ARM64](https://github.com/yphelipe/Ilha-Viva/actions/runs/49045953162). Usar os logs de cada execução para conferir o resultado. O pacote de teste `com.ynoviq.fazenda.quintal36` tem dados próprios e pode coexistir com a MM35. A execução em emulador não comprova desempenho no S23 físico.
 
 Arte do acervo PixelLab da ilha. Nenhum crédito usado nesta passagem. Referências de composição e critérios de aceite constam na missão. A direção visual segue em avaliação.
+
+## O mesmo lugar visto no emulador
+
+| MM35 às 6h | MM36 às 6h |
+| --- | --- |
+| [![MM35 Android](evidencias/mm36/android/inicio_mm35.png)](evidencias/mm36/android/inicio_mm35.png) | [![MM36 Android](evidencias/mm36/android/fazenda.png)](evidencias/mm36/android/fazenda.png) |
+
+O [APK de teste](https://github.com/yphelipe/Ilha-Viva/actions/runs/49045953162/artifacts/16647371512) de 32.695.349 bytes, ARM64, foi conferido com o hash da execução, CRC e assinatura v2 de depuração. SHA-256 `a49ea6d7268deaae0a21e7be2fcd509be57bfb7ba2a3c585d009555c3534c8c0`. A CI geral assina seu próprio pacote separadamente.
+
+Android API 35, emulador a 1170 × 540. O roteiro escolheu o avatar masculino, Vida livre e dificuldade clássica. Abriu o mapa, marcou a [mercearia](evidencias/mm36/android/destino.png), ativou o guia, andou até o lote, lavrou, semeou e [regou](evidencias/mm36/android/regar.png). Depois de suspender o aplicativo, a leitura do [save](evidencias/mm36/android/percurso.json) confirmou o nabo na célula (7, 12), água 15 e energia 93.
+
+A partida no emulador com tradução ARM64 e renderização por software foi lenta. Na MM36, o lançamento a frio da atividade levou 6,10 s contra 5,04 s na MM35. Nos primeiros 120 quadros, a mediana foi de 342,65 ms contra 249,75 ms. Houve recompilação de shader. É uma amostra por versão em máquinas virtuais diferentes. Repetir medição em condições controladas, separando abertura e caminhada, antes de concluir a causa. O S23 físico segue sem medição.
+
+O trabalho de testes da [CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/49045953118/job/150863308283) terminou com `QA_FIM falhas=0`. A circulação percorreu 46 travessias e 7 portas. Os testes de mapa, origem e HUD passaram em 2.182, 149 e 276 verificações. A revisão inicial havia falhado na comparação sazonal do campo. O ajuste nos tons da trilha e da terra restaurou a diferença sem alterar o teste. A captura final mediu 386.231 pixels quentes no outono e 153.558 na primavera.
+
+A [missão MM37](https://github.com/yphelipe/Ilha-Viva/pull/7#issuecomment-7662927163) foi enviada ao Codex. A [primeira resposta](https://github.com/yphelipe/Ilha-Viva/pull/7#issuecomment-7662929040) solicitou um ambiente vinculado ao repositório. Conferir a existência de uma execução antes de criar outra.
