@@ -10,9 +10,19 @@ func _peca(mundo: Node2D, fonte: Image, r: Rect2i, pe: Vector2) -> Sprite2D:
 	for cor in ["b08458","8a5e3f","66402e","4a434c"]:
 		fundo[Color(cor).to_rgba32()] = true
 	var sp := Sprite2D.new()
-	sp.texture = ImageTexture.create_from_image(Materiais.recortar(fonte.get_region(r), fundo))
+	var recorte := Materiais.recortar(fonte.get_region(r), fundo)
+	if r.size.x == 39:
+		# Uma baia do cocho. Preservar as duas bordas e retirar as
+		# ripas centrais para não cobrir a janela e as duas portas.
+		var baia := Image.create(23,15,false,Image.FORMAT_RGBA8)
+		for x in [0,1]:
+			for y in [0,1]:
+				var parte := Rect2i(x*35,y*22,4 if x else 19,2 if y else 13)
+				baia.blit_rect(recorte,parte,Vector2i(x*19,y*13))
+		recorte = baia
+	sp.texture = ImageTexture.create_from_image(recorte)
 	sp.centered = false
-	sp.offset = Vector2(-int(r.size.x/2),-r.size.y)
+	sp.offset = Vector2(-int(recorte.get_width()/2),-recorte.get_height())
 	sp.position = pe
 	mundo.add_child(sp)
 	return sp
@@ -21,7 +31,7 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	if lay.gatilho(Vector2i(18,7)).get("tipo") != "galinheiro":
 		return
 	var celeiro := Art.tex("sprites/interior_celeiro_f1").get_image()
-	_peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,131)).self_modulate = Color(0.76,0.70,0.66)
+	_peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132)).self_modulate = Color(0.86,0.80,0.74)
 	fardo = _peca(mundo,celeiro,Rect2i(139,59,24,33),Vector2(278,129))
 	# O caminho para a água termina antes da borda. A grama ao redor
 	# dos canteiros permanece livre e o atalho não cria colisões.

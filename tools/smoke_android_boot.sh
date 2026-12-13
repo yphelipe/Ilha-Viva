@@ -66,6 +66,17 @@ echo ANDROID_BOOT_OK
 if test "$CI_QEMU" = 1; then
   estado=0
   python tools/percurso_android_mm35.py "$OUT" "$PKG" 2>&1 | tee "$OUT/percurso.log" || estado=$?
+  # MM37: depois de validar o slot original da MM35, retomar e medir
+  # marcha mais longa na faixa livre ao norte da horta (2x, 1170×540).
+  if test "$estado" = 0; then
+    adb shell am start -W -n "$ACT" > "$OUT/retomada.txt"
+    sleep 4
+    for x in 210 30 210 30; do
+      adb shell input swipe 110 380 "$x" 380 4200
+      sleep 1
+    done
+    adb exec-out screencap -p > "$OUT/retomada.png"
+  fi
   adb logcat -d -v brief > "$OUT/logcat-percurso.txt"
   grep ILHA_VIVA_MARCHA "$OUT/logcat-percurso.txt" | tee "$OUT/marcha.txt" || echo "Sem intervalos consecutivos de marcha"
   if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ShaderGLES3: Program linking failed|shader failed to compile|GL_MAX_FRAGMENT_UNIFORM_VECTORS' "$OUT/logcat-percurso.txt"; then exit 1; fi

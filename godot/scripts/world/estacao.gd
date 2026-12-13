@@ -122,15 +122,19 @@ void fragment() {
 	COLOR = vec4(o, t.a);
 }
 """
+static var _shader: Shader
 static var _mats: Array = [null, null, null]
 
 ## tipo 0 = terreno (grama), 1 = folhagem (arvores/arbustos). 2 = perenes. Compartilham o shader e a estacao.
 static func material(tipo: int = 0) -> ShaderMaterial:
 	if _mats[tipo] == null:
-		var sh: Shader = Shader.new()
-		sh.code = CODIGO
+		# Mesmo programa nos três materiais. Manter os parâmetros por
+		# instância sem pedir três compilações do mesmo fonte GLES.
+		if _shader == null:
+			_shader = Shader.new()
+			_shader.code = CODIGO
 		var m: ShaderMaterial = ShaderMaterial.new()
-		m.shader = sh
+		m.shader = _shader
 		m.set_shader_parameter("folhagem", tipo)
 		_mats[tipo] = m
 	return _mats[tipo]

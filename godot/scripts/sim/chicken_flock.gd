@@ -12,6 +12,7 @@ const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
 var acesso: Vector2i
 var forrageira := -1
 var forragem: Array[Vector2i] = []
+var touceiras := {}
 var lay: Object
 var cells: Array[Vector2i] = []
 var allowed: Dictionary = {}
@@ -55,6 +56,13 @@ func _init(layout: Object) -> void:
 		cells.push_front(acesso)
 	for c in cells:
 		allowed[c] = true
+	# O circuito de Vola pode ser completado depois da construção do
+	# bando. Indexar a localização, nunca a disponibilidade do dia.
+	for o in lay.objects:
+		if String(o.id).begins_with("pastagem_aves_"):
+			var local := Vector2i(o.x,o.y)
+			if allowed.has(local):
+				touceiras[local] = String(o.id)
 
 static func cell(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x / T), floori(p.y / T))
@@ -122,6 +130,16 @@ func _livre_dinamico(p: Vector2, ocupadas: Array, corpos: Array) -> bool:
 			return false
 	return true
 
+## Reservar a próxima célula antes de deixar o centro. Sem isso duas
+## aves podem se prender a meio passo, cada uma esperando a outra ceder.
+func _disponivel(p: Vector2, id: int) -> bool:
+	if not _espaco_externo(p,id):
+		return false
+	for outra in birds:
+		if outra.id != id and not outra.abrigada and not outra.rota.is_empty() and outra.rota[0] == p:
+			return false
+	return true
+
 func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = [], corpos: Array = []) -> Array:
 	if not allowed.has(ini) or not allowed.has(fim):
 		return []
@@ -133,7 +151,7 @@ func _rota(ini: Vector2i, fim: Vector2i, id: int, ocupadas: Array = [], corpos: 
 		cursor += 1
 		for d in DIRS:
 			var n: Vector2i = c + d
-			if not allowed.has(n) or pais.has(n) or not pe_livre(centro(n)) or not separado(centro(n), id) or not _livre_dinamico(centro(n), ocupadas, corpos):
+			if not allowed.has(n) or pais.has(n) or not pe_livre(centro(n)) or not _disponivel(centro(n), id) or not _livre_dinamico(centro(n), ocupadas, corpos):
 				continue
 			pais[n] = c
 			fila.append(n)
@@ -178,9 +196,8 @@ func buscar_pasto(s: Object, habilitada: bool) -> void:
 	if not habilitada or s.alimentadas >= s.galinhas:
 		return
 	forrageira = posmod(s.alimentadas+s.day-1,s.galinhas)
-	for c in cells:
-		var id: String = lay.recurso_ferramenta_em(c)
-		if id.begins_with("pastagem_aves_") and s.recurso_disponivel(id):
+	for c in touceiras:
+		if s.recurso_disponivel(touceiras[c]):
 			forragem.append(c)
 
 func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao: int = -1, corpos: Array = []) -> void:
@@ -199,7 +216,7 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao
 		# O interior não reserva chão exterior. Reentrar pela mesma
 		# portinhola, uma por vez, só depois de liberar a pegada.
 		if b.abrigada:
-			if repouso or not _espaco_externo(b.pos,b.id) or not _livre_dinamico(b.pos,ocupadas,corpos):
+			if repouso or not _disponivel(b.pos,b.id) or not _livre_dinamico(b.pos,ocupadas,corpos):
 				continue
 			b.abrigada = false
 		if repouso and b.pos.distance_to(centro(b.home)) < 0.01:
@@ -218,6 +235,10 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao
 				continue
 		var destino: Vector2 = b.rota[0]
 		var anterior: Vector2 = b.pos
+		if anterior == centro(cell(anterior)) and anterior != destino and not _disponivel(destino,b.id):
+			b.rota.clear()
+			b.espera = 0.15
+			continue
 		var fator: float = 1.10 if Aves.perfil(int(b.id)) == "Curiosa" else (0.85 if Aves.perfil(int(b.id)) == "Tranquila" else 1.0)
 		var proximo: Vector2 = anterior.move_toward(destino, velocidade * fator * dt)
 		# Testa subpassos de até 1 px para não atravessar uma pegada móvel.

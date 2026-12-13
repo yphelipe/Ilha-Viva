@@ -8,6 +8,7 @@ const INTERVALO := 2
 const ATALHO := Vector2(32, 20)
 const COLUNA := MARGEM + ATALHO.x + INTERVALO
 const ALTURA := 2 * ATALHO.y + INTERVALO
+signal entrada_limpa
 signal agir
 signal trocar
 signal selecionar(i: int)
@@ -72,6 +73,7 @@ func _desenha() -> void:
 
 ## O mesmo dedo não pode disparar dois comandos, nem botão e joystick.
 func limpar_entrada() -> void:
+	entrada_limpa.emit()
 	_pressoes.clear()
 	_alvo_solo = Callable()
 	_dedo_solo = -99
