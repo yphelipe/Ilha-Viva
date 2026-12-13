@@ -46,7 +46,7 @@ static func rotulo(pai: Node, fonte: Font, pos: Vector2, t: String, cor: Color =
 	pai.add_child(l)
 	return l
 
-static func botao(pai: Node, fonte: Font, pos: Vector2, tam: Vector2, t: String, ao_pressionar: Callable, esquerda: bool = true) -> Button:
+static func botao(pai: Node, fonte: Font, pos: Vector2, tam: Vector2, t: String, ao_pressionar: Callable, esquerda: bool = true, trocar_pagina: bool = false) -> Button:
 	var b: Button = Button.new()
 	b.position = pos
 	b.size = tam
@@ -77,7 +77,18 @@ static func botao(pai: Node, fonte: Font, pos: Vector2, tam: Vector2, t: String,
 	b.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventScreenTouch and ev.pressed and not ev.canceled and not b.disabled:
 			b.accept_event()
-			acionar.call())
+			# Trocar a página dentro de gui_input retira o próprio botão da
+			# árvore durante o despacho no Godot 4.6. Adiar só a navegação.
+			if trocar_pagina:
+				b.disabled = true
+				var navegar := func() -> void:
+					if is_instance_valid(b) and b.is_inside_tree() and not b.is_queued_for_deletion():
+						b.disabled = false
+						if b.is_visible_in_tree() and ao_pressionar.is_valid():
+							acionar.call()
+				navegar.call_deferred()
+			else:
+				acionar.call())
 	pai.add_child(b)
 	return b
 

@@ -1332,8 +1332,8 @@ func _rotas() -> void:
 	Estilo.botao(corpo,fonte,Vector2(174,-4),Vector2(108,19),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
 	var obra:={"inicio":"Obra do cais","base":"Cobrir secador","livre":"Secador","secando":"Secando","pronto":"Recolher no cais"}
 	var queijo:={"oficina":"Queijaria","livre":"Prensa livre","curando":"Queijo em cura","pronto":"Queijo pronto","cesta":"Entregar queijo"}
-	Estilo.botao(corpo,fonte,Vector2(0,183),Vector2(100,20),obra[sim.Secador.estado(sim)],_ir.bind("secador"),false).name="abrir_secador"
-	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),queijo[sim.Queijaria.estado(sim)],_ir.bind("queijaria"),false).name="abrir_queijaria"
+	Estilo.botao(corpo,fonte,Vector2(0,183),Vector2(100,20),obra[sim.Secador.estado(sim)],_ir.bind("secador"),false,true).name="abrir_secador"
+	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),queijo[sim.Queijaria.estado(sim)],_ir.bind("queijaria"),false,true).name="abrir_queijaria"
 	Estilo.botao(corpo,fonte,Vector2(208,183),Vector2(100,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
 	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
 

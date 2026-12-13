@@ -38,7 +38,19 @@ func botao(id:String):
 	await process_frame
 	var b:Button=m.find_child(id,true,false)
 	assert(is_instance_valid(b) and b.is_visible_in_tree() and not b.disabled,id)
-	tocar(b.get_global_transform_with_canvas()*(b.size*0.5))
+	var p:=b.get_global_transform_with_canvas()*(b.size*0.5)
+	if id in ["mapa_lista","abrir_secador","abrir_queijaria","queijaria_voltar","secador_voltar"]:
+		# Conservar o alvo até o fim do despacho, bloquear toque duplicado e
+		# confirmar a remoção antes de procurar qualquer controle da nova página.
+		var alvo:WeakRef=weakref(b)
+		tocar(p)
+		assert(is_instance_valid(b) and b.is_inside_tree() and b.disabled,id)
+		tocar(p)
+		await process_frame
+		var antigo=alvo.get_ref()
+		assert(antigo==null or not antigo.is_inside_tree(),id)
+	else:
+		tocar(p)
 
 func quadro(dt:=4.0/70.0):
 	m._process(dt)
@@ -87,10 +99,16 @@ func guiar(c:Vector2i):
 		await botao("rota_casa")
 	elif c==S.ESQ+Vector2i.UP:
 		await botao("abrir_secador")
+		if contatos==1:
+			await botao("secador_voltar")
+			await botao("abrir_secador")
 		await botao("guia_secador")
 		assert(s.guia.destino=="secador")
 	else:
 		await botao("abrir_queijaria")
+		if contatos==0:
+			await botao("queijaria_voltar")
+			await botao("abrir_queijaria")
 		await botao("queijaria_"+NOMES[c+Vector2i.UP])
 		assert(s.guia.marca==c)
 	await process_frame

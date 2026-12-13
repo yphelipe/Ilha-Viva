@@ -40,5 +40,5 @@ static func abrir(menu:CanvasLayer) -> void:
 		UI.rotulo(corpo,f,Vector2(x+36,114),"Na mochila   %d"%s.inv.get(id,0))
 	UI.rotulo(corpo,f,Vector2(0,141),"Um lote por noite. Volte à mesma bandeja após dormir.")
 	UI.botao(corpo,f,Vector2(0,166),Vector2(142,26),"Guiar até a obra",menu._guiar.bind("secador"),false).name="guia_secador"
-	UI.botao(corpo,f,Vector2(273,166),Vector2(137,26),"Voltar às rotas",menu._ir.bind("rotas"),false).name="secador_voltar"
+	UI.botao(corpo,f,Vector2(273,166),Vector2(137,26),"Voltar às rotas",menu._ir.bind("rotas"),false,true).name="secador_voltar"
 	menu.status.text="Lotes recolhidos   %d   ·   A rota termina na bandeja esquerda."%S.ciclos(s)

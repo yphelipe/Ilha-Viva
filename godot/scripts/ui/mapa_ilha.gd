@@ -131,7 +131,7 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 	queue_redraw()
 
 func _botao(id:String,t:String,p:Vector2,tam:Vector2,funcao:Callable) -> Button:
-	var b:=Estilo.botao(menu.corpo,menu.fonte,p,tam,t,funcao,false)
+	var b:=Estilo.botao(menu.corpo,menu.fonte,p,tam,t,funcao,false,id=="lista")
 	b.name="mapa_"+id
 	for est in ["normal","hover","pressed","disabled","focus"]:
 		var fundo:=b.get_theme_stylebox(est)

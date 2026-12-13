@@ -52,5 +52,5 @@ static func abrir(menu:CanvasLayer) -> void:
 	var alvo:=proximo(s)
 	var titulo:="Entrega mais perto · " if fase=="cesta" and s.loc=="fazenda" else "Próximo passo · "
 	UI.botao(corpo,f,Vector2(0,168),Vector2(202,26),titulo+POSTOS[alvo],_guiar.bind(menu,alvo),false).name="queijaria_proxima"
-	UI.botao(corpo,f,Vector2(282,168),Vector2(128,26),"Voltar às rotas",menu._ir.bind("rotas"),false).name="queijaria_voltar"
+	UI.botao(corpo,f,Vector2(282,168),Vector2(128,26),"Voltar às rotas",menu._ir.bind("rotas"),false,true).name="queijaria_voltar"
 	menu.status.text="Entregas %d   ·   Use a mão para cima na metade direita de cada posto."%s.prog.stats.get(Q.TOTAL,0)
