@@ -22700,6 +22700,30 @@
     "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 10, 62 e 64, volume de margem, leitura do pé, acesso à água",
     "evidencia": "Obsidian/evidencias/mm48/cais/depois/masculino_bancada_2x.png"
    }
+  },
+  "rejeitados/mm49/dossel_feira_mm49": {
+   "file": "art_rejeitados/mm49/dossel_feira_mm49.png",
+   "w": 48,
+   "h": 27,
+   "sha256": "8e24ec60be010cff5a139c0897d3199f5f3703b53ae140afcd6226af52daf01f",
+   "pixellab_job": "H2_dossel_feira_mm49:sync",
+   "ledger_id": "H2_dossel_feira_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Isolated awning for a Malagasy fruit market stall. Wide horizontal gently sloping roof of heavy woven linen fabric with  | MM49 Vista de canto fechada, sem faixa frontal horizontal. Não aplicar sobre o serviço."
+  },
+  "rejeitados/mm49/mesa_ripas_mm49": {
+   "file": "art_rejeitados/mm49/mesa_ripas_mm49.png",
+   "w": 28,
+   "h": 22,
+   "sha256": "8a59dcb8941e1ce6c92cbc381b09bcbd0dedc4dcdcca17fcc3c54ff7725b01ef",
+   "pixellab_job": "H2_mesa_ripas_mm49:sync",
+   "ledger_id": "H2_mesa_ripas_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Single waist high flat wooden sorting bench, empty. Straight-on south-facing elevation. Wide flat slatted honey wood wor | MM49 Pés e tampo diagonais em vez de ortogonais. Não esticar nem repetir."
   }
  },
  "verificacao_mm27": {
