@@ -62,8 +62,11 @@ def ensaiar():
                 condicao(diferenca(quadros[-1],quadro.crop((20,35,1150,298)))>10,"A chave precisa voltar à fazenda")
         arq = adb("exec-out","run-as",PACOTE,"cat","files/save_slot1.json")
         d=json.loads(arq)
-        condicao(d['avatar']==avatar and d['carreira']['modo']=='historia' and not d['carreira']['pular_intro'],"Perfil de abertura incorreto")
+        # FarmSim omite Avatares.PADRAO no disco e o recompõe ao ler.
+        avatar_gravado=d.get("avatar","feminino")
+        condicao(avatar_gravado==avatar and d['carreira']['modo']=='historia' and not d['carreira']['pular_intro'],"Perfil de abertura incorreto")
         campos={k:d.get(k) for k in ('avatar','carreira','energia','agua','pos','solo','dia')}
+        campos.update(avatar=avatar_gravado,avatar_explicito='avatar' in d)
         (pasta/'save.json').write_text(json.dumps(campos,ensure_ascii=False,indent=2))
         print(avatar,campos,flush=True)
         erros=[l[:190] for l in adb('logcat','-d','-v','brief').decode(errors='replace').splitlines() if 'godot' in l.lower() and ('SCRIPT ERROR:' in l or 'Parse Error:' in l or 'Compile Error:' in l)]
