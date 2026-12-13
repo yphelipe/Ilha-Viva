@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## Agenda, cooperativa e desafios usam as regras da simulação.
+const Retratos = preload("res://scripts/ui/retratos.gd")
 const Semana = preload("res://scripts/sim/semana_vila.gd")
 const Mutirao = preload("res://scripts/sim/mutirao.gd")
 const Cooperativa = preload("res://scripts/sim/cooperativa_vila.gd")
@@ -151,7 +152,40 @@ func fechar_menu() -> void:
 	fechado.emit()
 	queue_free()
 
-func _semana(msg:String="")->void:
+## A rota e o prêmio pertencem à inscrição salva. O último destino comercial
+## pode mudar depois disso e não identifica a entrega do desafio.
+func _bilhete_semana(st:Dictionary,restam:int)->void:
+	var horta:=int(st[Semana.R])==1
+	var adubo:=int(st[Semana.P])==1
+	var autor:="lucia" if horta else "bento"
+	var texto:String
+	if horta:
+		texto="Quatro colheitas! Minha avó dizia que a horta também sente fome. Esse adubo é pra ela." if adubo else "Quatro colheitas! Lá em casa, as galinhas vinham espiar a cesta. Gostei da sua escolha de ração."
+	else:
+		texto="O queijo saiu da prensa e dois lotes do cais. Agora é a vez da terra. Capricha no adubo!" if adubo else "Queijo entregue e dois lotes no cais! Se ouvir um coro no terreiro, é a turma de olho na ração."
+	var imagem:=Retratos.textura(autor,"feliz")
+	var x:=14
+	if imagem!=null:
+		var ret:=TextureRect.new()
+		ret.name="semana_retrato"
+		Retratos.configurar(ret)
+		ret.texture=imagem
+		ret.position=Vector2(14,94)
+		painel.add_child(ret)
+		x+=73
+	Estilo.rotulo(painel,fonte,Vector2(x,93),"Lúcia · Mercearia" if horta else "Bento · Oficina",Color(1,0.86,0.45)).name="semana_autor"
+	var fala:=Estilo.rotulo(painel,fonte,Vector2(x,108),"")
+	fala.name="semana_recado"
+	fala.size=Vector2(LARG-14-x,47)
+	fala.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	fala.text=texto
+	Estilo.rotulo(painel,fonte,Vector2(14,165),"Você recebeu "+Semana.PREMIOS[int(st[Semana.P])][2]+".",Color(0.73,0.94,0.84)).name="semana_recebido"
+	if restam>0:
+		Estilo.rotulo(painel,fonte,Vector2(14,180),"Novo desafio em %d %s."%[restam,"dia" if restam==1 else "dias"])
+	else:
+		Estilo.botao(painel,fonte,Vector2(190,164),Vector2(124,25),"Novo desafio",_semana,false,true).name="semana_nova"
+
+func _semana(msg:String="",reler:bool=false)->void:
 	_limpar()
 	var ouro:=Color(1,0.86,0.45)
 	var verde:=Color(0.73,0.94,0.84)
@@ -159,7 +193,10 @@ func _semana(msg:String="")->void:
 	var acesso:=Cooperativa.acesso(sim)
 	Estilo.rotulo(painel,fonte,Vector2(14,10),"Sete dias na vila",ouro)
 	Estilo.botao(painel,fonte,Vector2(234,7),Vector2(80,20),"Voltar",_voltar_agenda,false,true).name="semana_voltar"
-	if estado in ["livre","expirou"]:
+	var pago:bool=sim.prog.stats.has(Semana.P)
+	if estado in ["livre","expirou"] and not (reler and pago):
+		if pago:
+			Estilo.botao(painel,fonte,Vector2(136,7),Vector2(92,20),"Ler bilhete",_semana.bind("",true),false,true).name="semana_bilhete"
 		_linha(fonte,32,"Escolha um desafio de sete dias. Hoje já conta.")
 		for id in Semana.ROTAS:
 			var r:Dictionary=Semana.ROTAS[id]
@@ -194,13 +231,12 @@ func _semana(msg:String="")->void:
 				b.name="semana_premio_"+str(id)
 				b.disabled=not acesso
 		else:
-			_linha(fonte,104,"Você recebeu "+Semana.PREMIOS[int(st[Semana.P])][2]+".",verde)
-			_linha(fonte,132,"Novo desafio em %d %s."%[restam,"dia" if restam==1 else "dias"])
+			_bilhete_semana(st,restam)
 	feedback=_linha(fonte,197,msg if acesso else "Use a mão no quadro das 8h às 18h, fora da feira.",ouro)
 	feedback.name="semana_aviso"
 
 func _tentar_semana(id:int,premio:bool)->void:
 	var ok:=Semana.retirar(sim,id) if premio else Semana.iniciar(sim,id)
-	_semana("" if ok else "Confira o prazo e o espaço livre na mochila.")
+	_semana("" if ok else "Confira o prazo e o espaço livre na mochila.",ok and premio)
 	if ok:
 		salvar_pedido.emit()

@@ -69,6 +69,33 @@ func tocar(id:String):
 		if ctrl is Button:
 			assert(ctrl.size.x<=300 and ctrl.size.y<=26,ctrl.text)
 
+func bilhete(ator:String,assunto:String,premio:String)->String:
+	var mensagem:Label=q.painel.get_node("semana_recado")
+	var autor:Label=q.painel.get_node("semana_autor")
+	var valor:Label=q.painel.get_node("semana_recebido")
+	assert(autor.text.begins_with("Lúcia" if ator=="lucia" else "Bento"))
+	assert(mensagem.text.contains(assunto) and mensagem.text.contains(premio))
+	assert(valor.text.contains(V.PREMIOS[int(s.prog.stats[V.P])][2]))
+	var textura:=Tela.Retratos.textura(ator,"feliz")
+	var imagem:TextureRect=q.painel.get_node_or_null("semana_retrato")
+	assert(textura!=null and imagem!=null and imagem.texture==textura and imagem.size==Vector2(64,64))
+	assert(mensagem.get_visible_line_count()==mensagem.get_line_count())
+	for item in [mensagem,autor,imagem,valor]:
+		if item==null: continue
+		for outro in q.painel.get_children():
+			if item!=outro:
+				assert(not item.get_rect().intersects(outro.get_rect()),str([item.name,outro.name,item.get_rect(),outro.get_rect()]))
+	return mensagem.text
+
+func foto(nome:String):
+	var dir:=OS.get_environment("VISTA50")
+	if dir=="" or DisplayServer.get_name()=="headless":
+		return
+	await create_timer(0.24).timeout
+	await RenderingServer.frame_post_draw
+	var img:=root.get_texture().get_image()
+	assert(img.save_png(dir.path_join("semana_"+nome+".png"))==OK)
+
 func rodar():
 	root.content_scale_size=Vector2i(480,270)
 	root.size=Vector2i(960,540)
@@ -80,6 +107,7 @@ func rodar():
 	assert(not V.iniciar(s,1))
 	s.minute=600
 	await abrir()
+	await foto("escolhas")
 	await tocar("semana_voltar")
 	await tocar("abrir_semana")
 	await tocar("semana_rota_1")
@@ -105,8 +133,13 @@ func rodar():
 	await abrir()
 	await tocar("semana_premio_1")
 	assert(salvos==2 and s.inv.adubo==3 and not V.retirar(s,2) and not V.iniciar(s,2))
+	var texto1:=bilhete("lucia","colheitas","adubo")
+	await foto("lucia")
 	q.queue_free()
 	reabrir()
+	await abrir()
+	assert(bilhete("lucia","colheitas","adubo")==texto1 and salvos==2)
+	q.queue_free()
 	for i in 3: s.dormir(false)
 	quadro()
 	assert(V.iniciar(s,1) and V.avancos(s.prog.stats)==[0,0])
@@ -153,9 +186,22 @@ func rodar():
 	await abrir()
 	await tocar("semana_premio_2")
 	assert(salvos==4 and s.inv.racao==antes+8 and not V.retirar(s,2))
+	var texto2:=bilhete("bento","Queijo","ração")
+	await foto("bento")
+	await tocar("semana_nova")
+	assert(q.painel.has_node("semana_rota_1"))
 	q.queue_free()
 	reabrir()
+	await abrir()
+	await tocar("semana_bilhete")
+	assert(bilhete("bento","Queijo","ração")==texto2 and salvos==4)
+	await tocar("semana_nova")
+	await tocar("semana_rota_1")
+	assert(not q.painel.has_node("semana_recado") and not s.prog.stats.has(V.P))
+	assert(salvos==5 and s.inv.racao==antes+8)
+	q.queue_free()
 	await process_frame
 	await process_frame
+	print("RECADOS_SEMANA_MM50_OK rotas=2 bilhetes=2 releituras=2")
 	print("SEMANA_VILA_MM50_OK rotas=2 acoes=",acoes," toques=",toques," recargas=",recargas," pedidos_save=",salvos)
 	quit()

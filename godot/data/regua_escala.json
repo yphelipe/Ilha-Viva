@@ -1102,7 +1102,10 @@
   "sprites/estandarte_colheita_mm49": "estandarte",
   "sprites/moirao_amarra_mm48": "moirao_de_amarra",
   "sprites/calibrador_mm49": "ferramenta_de_bancada",
-  "sprites/servico_cafe_mm49": "dois_servicos_de_balcao"
+  "sprites/servico_cafe_mm49": "dois_servicos_de_balcao",
+  "sprites/retrato_bento_mm28": "retrato",
+  "sprites/icone32_queijo_fresco": "icone_item32",
+  "sprites/icone32_semente_nabo": "icone_item32"
  },
  "regras": {
   "crescimento_monotonico": [

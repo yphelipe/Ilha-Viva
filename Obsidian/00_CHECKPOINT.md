@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM50C | Bilhetes da vila
+
+Base 1647272. Duas partidas desde a criação com a mochila inicial, 325 passos e 30 ações em cada uma. Resgate no quinto dia. O teste de produção usa materiais preparados. Conferir a entrega Android e o saldo útil sobre a MM48 separadamente. A expansão continua parcial. [Decisões e testes](MM50C_BILHETES.md).
+
 ## MM50B | Sete dias na vila
 
 Base 17412a4. Entraram o desafio opcional da praça, a localização de insumos e duas peças PixelLab da MM49. Sem débito de créditos. Os percursos locais passaram com os dois avatares. Expansão parcial, medir o APK desta revisão. [Percurso e medições](MM50B_SETE_DIAS.md).

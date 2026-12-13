@@ -19227,18 +19227,6 @@
    "status": "rejeitado",
    "note": "REJEITADO pelo verificador (1 item(ns) com falha): contorno preto fechado: 68% da borda e preto (limite 35%); a familia usa contorno escuro-tingido; 63.3% dos pixels fora da paleta da familia (tolerancia 32, maximo 15%)"
   },
-  "candidatos/mm28/icone_queijo_fresco_mm28": {
-   "file": "art_candidatos/mm28/icone_queijo_fresco_mm28.png",
-   "w": 22,
-   "h": 20,
-   "sha256": "84553ad588ffe129c1d06227a01ac1bcc578ed421bd5d1fb155396879c964336",
-   "pixellab_job": "H2_icone_queijo_fresco_mm28:sync",
-   "ledger_id": "H2_icone_queijo_fresco_mm28",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single round moist fresh white farmer cheese with a wedge cut away, smooth white curds, light cream shadows, no rind, no"
-  },
   "candidatos/mm28/baoba_marco_mm28": {
    "file": "art_candidatos/mm28/baoba_marco_mm28.png",
    "w": 53,
@@ -19250,18 +19238,6 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "Single monumental Madagascar Grandidier baobab, tall massive smooth russet cylindrical trunk flared exposed roots at bot"
-  },
-  "candidatos/mm28/retrato_bento_mm28": {
-   "file": "art_candidatos/mm28/retrato_bento_mm28.png",
-   "w": 52,
-   "h": 61,
-   "sha256": "585fc179b95c15f3b8e20ea2ac2172547a87b87d969cd7acebece950f60a7ff0",
-   "pixellab_job": "H2_retrato_bento_mm28:sync",
-   "ledger_id": "H2_retrato_bento_mm28",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Bento, older village carpenter. Kind lined face, bushy white moustache with short white sideburns, warm peach sunburnt n"
   },
   "candidatos/terrain/trilha_outono_mm28/ulul": {
    "file": "art_candidatos/terrain/trilha_outono_mm28/ulul.png",
@@ -20786,18 +20762,6 @@
    "source": "PixelLab /create-tileset tileset_id=c5df3475-7407-4474-ab3f-6603d2984015",
    "status": "candidato",
    "note": ""
-  },
-  "candidatos/mm30/semente_nabo_mm30": {
-   "file": "art_candidatos/mm30/semente_nabo_mm30.png",
-   "w": 24,
-   "h": 24,
-   "sha256": "e1ec1114e8f89ee269e3a454c7a8444409c7a14182cedaa62dfd919163341346",
-   "pixellab_job": "H2_semente_nabo_mm30:sync",
-   "ledger_id": "H2_semente_nabo_mm30",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One small sealed square brown kraft paper seed packet with folded top, bold simple white round turnip bulb illustration "
   },
   "candidatos/mm30/camaleao_folhagem_mm30": {
    "file": "art_candidatos/mm30/camaleao_folhagem_mm30.png",
@@ -23060,6 +23024,57 @@
     "veredito": "comparavel",
     "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 24, estação de trabalho no pomar e acesso entre frutíferas",
     "evidencia": "Obsidian/evidencias/mm49/pilotos/calibrador_mm49_cheio_1x.png"
+   }
+  },
+  "sprites/retrato_bento_mm28": {
+   "file": "godot/art/sprites/retrato_bento_mm28.png",
+   "w": 52,
+   "h": 61,
+   "sha256": "585fc179b95c15f3b8e20ea2ac2172547a87b87d969cd7acebece950f60a7ff0",
+   "pixellab_job": "H2_retrato_bento_mm28:sync",
+   "ledger_id": "H2_retrato_bento_mm28",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Bento, older village carpenter. Kind lined face, bushy white moustache with short white sideburns, warm peach sunburnt n | MM50C. Aceite de direção para este uso. Mesmo original e cobrança.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 73 e 78, boina, bigode, roupa de trabalho e rosto ao lado do texto",
+    "evidencia": "Obsidian/evidencias/mm28/ensaio/bento.png"
+   }
+  },
+  "sprites/icone32_queijo_fresco": {
+   "file": "godot/art/sprites/icone32_queijo_fresco.png",
+   "w": 22,
+   "h": 20,
+   "sha256": "84553ad588ffe129c1d06227a01ac1bcc578ed421bd5d1fb155396879c964336",
+   "pixellab_job": "H2_icone_queijo_fresco_mm28:sync",
+   "ledger_id": "H2_icone_queijo_fresco_mm28",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single round moist fresh white farmer cheese with a wedge cut away, smooth white curds, light cream shadows, no rind, no | MM50C. Aceite de direção para este uso. Mesmo original e cobrança.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 58, silhueta pequena e contraste do produto com a quantidade",
+    "evidencia": "Obsidian/evidencias/mm30/arvore/ensaio/mochila.png"
+   }
+  },
+  "sprites/icone32_semente_nabo": {
+   "file": "godot/art/sprites/icone32_semente_nabo.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "e1ec1114e8f89ee269e3a454c7a8444409c7a14182cedaa62dfd919163341346",
+   "pixellab_job": "H2_semente_nabo_mm30:sync",
+   "ledger_id": "H2_semente_nabo_mm30",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One small sealed square brown kraft paper seed packet with folded top, bold simple white round turnip bulb illustration  | MM50C. Aceite de direção para este uso. Mesmo original e cobrança.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 58, envelope de semente com leitura distinta da colheita",
+    "evidencia": "Obsidian/evidencias/mm30/arvore/ensaio/mochila.png"
    }
   }
  },
