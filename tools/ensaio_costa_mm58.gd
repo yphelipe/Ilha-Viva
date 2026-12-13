@@ -7,8 +7,8 @@ const CASOS = {
 	"pandano": ["pandano",Vector2i(106,64),1],
 	"banco": ["banco",Vector2i(112,54),2],
 	"rocha": ["pedra_grande",Vector2i(117,55),1],
-	"rede": ["rack_peixe",Vector2i(114,61),2],
-	"taboa": ["taboa",Vector2i(29,17),0]
+	"rede": ["rack_peixe",Vector2i(114,61),3],
+	"taboa": ["taboa",Vector2i(26,15),0]
 }
 
 func rodar():

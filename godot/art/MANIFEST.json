@@ -23141,6 +23141,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Margem (117,55). Bom contorno e passagem atrás. 36 × 28 fica abaixo do mínimo 38 × 30 da pedra grande e acima do limite 28 × 20 da pequena. Valores escuros em relação ao afloramento ativo. Não esticar."
+  },
+  "rejeitados/mm58/rede_boias_ponta_mm58": {
+   "file": "art_rejeitados/mm58/rede_boias_ponta_mm58.png",
+   "w": 48,
+   "h": 32,
+   "sha256": "92bcf8791aa79e83cc975870926f9d07b946b69ea7333934d67f72d0f46beeab",
+   "pixellab_job": "H3_rede_boias_ponta_mm58:sync",
+   "ledger_id": "H3_rede_boias_ponta_mm58",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Suporte em (114,61). 48 × 32, três células, apoios frontais firmes. Pano inteiriço sem malha vazada nem boias legíveis. Parece uma rede de descanso e não comunica reparo de pesca. Uso reprovado."
   }
  },
  "verificacao_mm27": {
