@@ -16,6 +16,8 @@ No verão ou outono, colher duas laranjas. De frente para o norte com a mão liv
 
 [Decisões e procedência](MM49_PILOTOS.md). Três usos aceitos por Jarbas, sem alterar a música ou a costa. A única nova área sólida é a mesa em (25–26,4). Um save com os pés sobre essa mesa reabre no lado de atendimento. Permanecem 28 destinos no mapa.
 
+[Marco parcial de 13/12, APK, medições e revisão visual](MM49_ENTREGA.md). A cesta tem [oito estados fotografados](MM49_FAZENDA_POMAR_VILA.md#um-lote-do-pé-à-última-venda) da laranjeira madura ao fechamento. A [manhã seguinte](evidencias/mm49/cafe/cafe.mp4) nasce da escolha entre entrega e varejo. No APK de teste 6fdec17 entram apenas a respiga, o capim-limão e o estandarte entre as 28 novas artes. Permanecem fora as oito candidatas e as 17 peças recusadas. O arquivo assinado atingiu 40.694.548 bytes, +0,034141 MB sobre a base fixa. A expansão de conteúdo útil continua parcial.
+
 ## MM48 | Margem da Casa das Redes
 
 O acesso oeste é sinalizado pela amarra em (83,65), sobre a água. A vegetação baixa em (92,64) permite atravessar o canteiro ao sul da casa. Quando a folhagem cruza o corpo, ela fica translúcida. O cavalete pronto mantém o cesto pequeno e expõe os peixes. O [ensaio de passagem](evidencias/mm48/cais/README.md) cobre o poste, a bancada e o canteiro com os dois protagonistas.

@@ -32,7 +32,7 @@ Godot 4.7.2 local em modo headless, simulação e 23 arquivos de dados da revis�
 
 Rode na raiz para cada um dos quatro nomes acima, por exemplo `godot --headless --path godot -s "$PWD/tools/cafe_feira_mm49.gd"`. Verifique a marca final e a ausência de erros. O teste de interação foi adicionado a [qa_mm45.sh](../tools/qa_mm45.sh). Os testes anuais e da vitrine ficam independentes para diagnóstico.
 
-## Integração pendente
+## Pendências registradas na origem ec07902
 
 Repetir a [rota com toque](../tools/rota_feira_mm49.gd) em Godot 4.6.3, conferir o texto do HUD e o acesso à ponta direita durante os novos estados de arte, fechar a CI, medir o APK ARM64 contra 40.660.407 bytes e testar a abertura Android. O teste isolado da vitrine não comprova a cena completa. Sem APK próprio desta revisão nem teste físico no S23.
 
@@ -45,3 +45,5 @@ Merge 5ab75c7 sobre a revisão com as três artes aceitas. A vitrine preservou o
 * [Lúcia](evidencias/mm49/cafe/feminino_lucia_02_energia_cheia.png) guarda a porção quando a energia está cheia. Após cinco golpes de enxada, [80 de energia](evidencias/mm49/cafe/feminino_lucia_04_pao_disponivel.png) e [98 após servir](evidencias/mm49/cafe/feminino_lucia_05_geleia.png). Ouro conservado.
 * [Bento](evidencias/mm49/cafe/masculino_bento_03_bilhete.png) pede dois ovos. [Confirmação após recarga](evidencias/mm49/cafe/masculino_bento_04_confirmar_apos_recarga.png), [pagamento de 32](evidencias/mm49/cafe/masculino_bento_05_ovos.png) e [reabertura sem repetir](evidencias/mm49/cafe/masculino_bento_06_servido_apos_recarga.png). Saldo de 692 para 724, dois ovos para zero nessa partida sem compra da obra.
 * [24 capturas e quatro percursos com HUD](evidencias/mm49/cafe), dois destinos por protagonista na chuva. O filme do circuito da obra foi gravado antes de incorporar o café. Testes distintos preservados na CI. Na suíte de dados, 14 rotas, 208 recusas e 35 recargas. Ciclos de 112 dias em história, vida livre e legado, com mais 24 recargas.
+
+[Vídeo de 24,20 s com os dois desfechos](evidencias/mm49/cafe/cafe.mp4) em b9ccc4c. A [ficha da tomada](evidencias/mm49/cafe/LEIA.md) identifica os capítulos e distingue a recarga do teste Android. A folha original de pão e pedido é candidata externa, ausente das duas filmagens e da versão de jogo.

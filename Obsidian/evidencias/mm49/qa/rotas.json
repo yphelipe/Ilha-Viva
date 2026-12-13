@@ -1,0 +1,183 @@
+{
+  "revisao": "6fdec17",
+  "motor": "Godot 4.6.3 Linux OpenGL",
+  "retorno_qa_mm45": 0,
+  "provas": {
+    "base_costa_mm39-ilha.log": [
+      "BASE_COSTA_FIM falhas=0"
+    ],
+    "cafe_ano_mm49-ilha.log": [
+      "SEQUENCIA_OK vida_livre dias=112",
+      "SEQUENCIA_OK historia dias=112",
+      "SEQUENCIA_OK legado dias=112",
+      "PERSISTENCIA_OK 24"
+    ],
+    "cafe_feira_mm49-ilha.log": [
+      "CAFE_FEIRA_MM49_OK rotas=14 consumos=13 recusas=208 recargas=35"
+    ],
+    "cafe_vitrine_mm49-ilha.log": [
+      "CAFE_VITRINE_MM49_OK antes meio_dia consumo recarga varejo"
+    ],
+    "cancoes.log": [
+      "CANCOES_MM46_OK"
+    ],
+    "capim_mm49-feminino.log": [
+      "CAPIM_MM49_OK feminino racao=1 rebrota=6"
+    ],
+    "capim_mm49-masculino.log": [
+      "CAPIM_MM49_OK masculino racao=1 rebrota=6"
+    ],
+    "comparar_costa_mm45-ilha.log": [
+      "MARCO_MM45_OK"
+    ],
+    "costa_mm45-feminino.log": [
+      "BARRA_OK (292.5, 241.0)",
+      "COSTA_MM45_OK feminino semente_nabo toques=4"
+    ],
+    "costa_mm45-masculino.log": [
+      "BARRA_OK (292.5, 241.0)",
+      "COSTA_MM45_OK masculino adubo toques=4"
+    ],
+    "derivar_pomar1_mm45-ilha.log": [
+      "SAFRAS_MM43_OK 6",
+      "DERIVADOS_POMAR1_OK"
+    ],
+    "estado_frutos_mm49-ilha.log": [
+      "ESTADO_FRUTOS_MM49_OK recusas=37 recargas=18 migrados=8"
+    ],
+    "estados_cesta_mm49-ilha.log": [
+      "CICLO_MM49_OK dia=68 minuto=675.0 pago=72"
+    ],
+    "feira_vila_mm49-ilha.log": [
+      "FEIRA_VILA_MM49_OK"
+    ],
+    "fibra_redes_mm48-ilha.log": [
+      "FIBRA_REDES_MM48_OK"
+    ],
+    "guia_mm45-ilha.log": [
+      "GUIA_MM45_OK"
+    ],
+    "guia_mm47-ilha.log": [
+      "PANELA_MM47_OK",
+      "GUIA_MM47_OK"
+    ],
+    "guia_mm48-ilha.log": [
+      "GUIA_MM48_OK"
+    ],
+    "horta_mm45-ilha.log": [
+      "EMENDA_MM45_OK",
+      "HORTA_LOTE_OK 60",
+      "HORTA_LOTE_OK 70",
+      "HORTA_LOTE_OK 80",
+      "HORTA_MM45_OK"
+    ],
+    "ilhas_guia_mm39-ilha.log": [
+      "ILHAS_GUIA total=5",
+      "REGRESSO_APOS_REBROTA ok=true"
+    ],
+    "lagoa_mm45-ilha.log": [
+      "MARGEM_MM45_OK 0",
+      "MARGEM_MM45_OK 1",
+      "MARGEM_MM45_OK 2",
+      "MARGEM_MM45_OK 0",
+      "LAGOA_MM45_OK"
+    ],
+    "legado_mm47-ilha.log": [
+      "LEGADO_MM47_OK"
+    ],
+    "legado_mm48-ilha.log": [
+      "LEGADO_MM48_OK"
+    ],
+    "mares_estado_mm47-ilha.log": [
+      "MARES_ESTADO_MM47_OK"
+    ],
+    "passagem_redes_mm48-ilha.log": [
+      "PASSAGEM_REDES_MM48_OK"
+    ],
+    "patio_mm45-ilha.log": [
+      "PATIO_MM45_OK"
+    ],
+    "redes_estado_mm48-ilha.log": [
+      "REDES_ESTADO_MM48_OK recusas=27"
+    ],
+    "rota_cafe_mm49-feminino.log": [
+      "ROTA_CAFE_MM49_OK feminino lucia saldo=694 energia=98 provas=6"
+    ],
+    "rota_cafe_mm49-masculino.log": [
+      "ROTA_CAFE_MM49_OK masculino bento saldo=724 energia=100 provas=6"
+    ],
+    "rota_feira_mm49-feminino.log": [
+      "ROTA_FEIRA_MM49_OK feminino pedido=true vendas=64 saldo=84 dias=2 vagas=6 quadros=980"
+    ],
+    "rota_feira_mm49-masculino.log": [
+      "ROTA_FEIRA_MM49_OK masculino pedido=false vendas=72 saldo=92 dias=2 vagas=6 quadros=1007"
+    ],
+    "rota_mm45j-ilha.log": [
+      "ROTA_MM45J_OK lotes=3 margens=2 viagens=3 quadros=2460"
+    ],
+    "rota_mm47-feminino.log": [
+      "MARES_PESCA_OK bagre enseada",
+      "ROTA_MM47_OK feminino casa travessias=4"
+    ],
+    "rota_mm47-masculino.log": [
+      "MARES_PESCA_OK bagre enseada",
+      "ROTA_MM47_OK masculino feira travessias=4"
+    ],
+    "rota_mm48-feminino.log": [
+      "ROTA_MM48_OK feminino visitas=5 acoes=8 ouro=102 quadros=510"
+    ],
+    "rota_mm48-masculino.log": [
+      "ROTA_MM48_OK masculino visitas=5 acoes=8 ouro=102 quadros=510"
+    ],
+    "rotina_mares_mm47-ilha.log": [
+      "ROTINA_MARES_MM47_OK"
+    ],
+    "terreiro_mm49-ilha.log": [
+      "RESPIGA_MM49_OK feminino",
+      "BAIAS_MM49_OK feminino",
+      "RESPIGA_MM49_OK masculino",
+      "BAIAS_MM49_OK masculino",
+      "TERREIRO_MM49_OK"
+    ],
+    "vistas_fazenda_mm49-ilha.log": [
+      "VISTAS_FAZENDA_MM49_OK"
+    ],
+    "vistas_mm45-ilha.log": [
+      "VISTAS_MM45_OK"
+    ],
+    "vistas_mm47-ilha.log": [
+      "VISTAS_MM47_OK"
+    ],
+    "vistas_redes_mm48-ilha.log": [
+      "VISTAS_REDES_MM48_OK"
+    ],
+    "viveiro_estado_mm45-ilha.log": [
+      "VIVEIRO_ESTADO_MM45_OK"
+    ],
+    "volta_mm45-feminino.log": [
+      "COCHO_MM41_OK Ração · 2 galinhas e 0 pintinhos / Cocho · bando alimentado",
+      "OVOS_MM43_OK feminino",
+      "PESCA_MM45_OK feminino peixe=truta agua=16 quadro=871",
+      "RETOMADA_MM42_OK feminino dia=68 agua=16",
+      "AMANHECER_MM42_OK feminino dia=69 ovos=2",
+      "FILME_OK quadros=1088"
+    ],
+    "volta_mm45-masculino.log": [
+      "COCHO_MM41_OK Ração · 2 galinhas e 0 pintinhos / Cocho · bando alimentado",
+      "OVOS_MM43_OK masculino",
+      "PESCA_MM45_OK masculino peixe=truta agua=16 quadro=871",
+      "RETOMADA_MM42_OK masculino dia=68 agua=16",
+      "AMANHECER_MM42_OK masculino dia=69 ovos=2",
+      "FILME_OK quadros=1088"
+    ],
+    "apoio.log": [
+      "APOIO_CENARIO casos=3238 falhas=0",
+      "APOIO_CENARIO_OK"
+    ],
+    "composicao_vila_tests.gd.log": [
+      "VILA_PISO celulas=28 miolos=13",
+      "COMPOSICAO_VILA checks=4639 falhas=0",
+      "COMPOSICAO_VILA_OK"
+    ]
+  }
+}

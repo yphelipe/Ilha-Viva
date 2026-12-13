@@ -2,6 +2,10 @@
 
 [Comparação jogável das três áreas na mesma câmera e vídeo](MM49_FAZENDA_POMAR_VILA.md#o-circuito-no-jogo) · [Escala e materiais](MM49_REGUA_E_ANGULOS.md)
 
+[Situação final e custo acumulado](#continuação-após-as-24-avaliações) · [Usos aprovados e retiradas](#marco-de-24-e-revisão-de-jarbas)
+
+As tabelas históricas preservam as decisões da data do ensaio. O estado atual por arquivo está no [registro reconciliado](../ledger/fazenda_mm49_resultados.json).
+
 ## Marco das seis candidatas
 
 Em 13/12, 13h13 de Brasília, 13 de 24 peças novas avaliadas, sete recusadas, seis pendentes de direção, nenhuma nova integrada. Saldo real 811,6 → 798,6. Foram 13 débitos de 1,0 e uma rejeição técnica sem débito, sem pendências financeiras. Rendimento até aqui de 6/13 em avaliação e 0/13 com aceite em cena. A série de cada uma fica bloqueada. A prova de jogabilidade usa apenas o acervo da MM48.

@@ -1,0 +1,45 @@
+{
+  "revisao": "b9ccc4c25acf8d82c419ac7128931e1d37946a88",
+  "job": "https://github.com/yphelipe/Ilha-Viva/actions/runs/49135788947/job/151149111851",
+  "conclusao": "success",
+  "concluido_utc": "2026-12-13T16:52:21Z",
+  "anotacoes": [
+    {
+      "Roça": "ANDROID_PARADA 900 182.821 7 12"
+    },
+    {
+      "Roça": "ANDROID_PARADA 1450 173.488 7 11"
+    },
+    {
+      "Toque": "ANDROID_CONFIRMA CULTIVO regar"
+    },
+    {
+      "Toque": "ANDROID_CONFIRMA SLOT 1"
+    },
+    {
+      "Toque": "ANDROID_CONFIRMA CULTIVO plantar"
+    },
+    {
+      "Toque": "ANDROID_CONFIRMA SLOT 2"
+    },
+    {
+      "Toque": "ANDROID_CONFIRMA CULTIVO lavrar"
+    },
+    {
+      "Toque": "ANDROID_CONFIRMA SLOT 0"
+    },
+    {
+      "MM49 sobre MM48": "40,660407 MB → 40,694548 MB (+0,034141 MB) delta_bytes=+34141 faltam40=0 faltam400=359305452 destinos=28→28 arte=+1228 audio=+0 dados=+127 scripts=+25064 alvo49=60660407 faltam49_fisicos=19965859 uso_em_jogo=não_certificado delta_teto_provisorio=+26419 lacuna_util_minima=19973581"
+    },
+    {
+      "APK MM48": "bytes=40660407 faltam=359339593 destinos=28 guia=None pedidos=40 tecnicas=15 cancoes46=6 faltam40=0 internet=False sha256=331b943f2b63d18c4ca02c8b8eac5d97004d1b417a4db31c1bfa793dd5fe15dc arte=534589 audio=10285193 dados=46011 scripts=848494 arte_sha=bc954d235068f17757858a1377698e66081f0b1b313a49b9a142b51d53408af3 audio_sha=62d7f4779a62175256e8d2eff2817cf906879dfad7b568c4fa72beedc11c55fe"
+    },
+    {
+      "APK atual": "bytes=40694548 faltam=359305452 destinos=28 guia=30 pedidos=40 tecnicas=15 cancoes46=6 faltam40=0 internet=False sha256=e7240cb7b9c33dd8a056d50052ba2b82a2864002cec76519ae52ac394a7b4f5c arte=535817 audio=10285193 dados=46138 scripts=873558 arte_sha=1d4467f3d0d2d4c2998d19678be54c4cd9e594c299f5616adc9a4884fd3d8381 audio_sha=62d7f4779a62175256e8d2eff2817cf906879dfad7b568c4fa72beedc11c55fe"
+    }
+  ],
+  "artefatos": {
+    "android-boot-evidencias": 16686060531,
+    "Fazenda-APK-Android-boot-validado": 16685563487
+  }
+}

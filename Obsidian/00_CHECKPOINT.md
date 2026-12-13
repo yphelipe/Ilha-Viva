@@ -8,7 +8,13 @@ Mesmo abaixo do alvo, entregar o marco parcial com funções acessíveis, CI, AP
 
 ## MM49 | Fazenda, pomar, feira e café
 
-Base 9cc7cee, sem Serões. [13 pilotos iniciais e rota em 7846710](MM49_FAZENDA_POMAR_VILA.md). Integração visual 15521be. O merge 5ab75c7 inclui uma única vez [o café de ec07902](MM49J_CAFE_DA_FEIRA.md). No Godot 4.6.3 passaram estado da cesta, 14 rotas do café, 208 recusas, 35 recargas, 112 dias de cada modo e vitrine em abertura, fechamento e consumo. [24 pilotos e 3 aceites específicos](MM49_PILOTOS.md), 24 créditos gastos, saldo verificado 787,6. APK assinado anterior 40.660.407 bytes, base de 28 destinos preservada. Conferir o resultado da build no marco de entrega.
+[Entrega parcial MM49](MM49_ENTREGA.md) · [APK assinado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49136610825/artifacts/16686405451) · [abertura Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49136610825) · [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49136610813).
+
+Ponta testada 6fdec17f16b7ca656bb1b6a8728165cc33ca90b8. [CI 4/4 e boot 1/1 concluídos com sucesso](evidencias/mm49/qa/ci.json). Base 9cc7cee. Integração única do café de ec07902 em 5ab75c7, com os três usos aceitos em 15521be. O apoio do caixote foi corrigido em b9ccc4c. O código de jogo é idêntico em 6fdec17, que reforça o ensaio de oito estados da cesta e a execução gráfica da CI. [Rota, comparações e vídeos](MM49_FAZENDA_POMAR_VILA.md). A branch de produção MM50 de Jarbas partiu de b9ccc4c. Preservar as duas frentes. Nenhuma fusão de Serões, secador ou queijaria.
+
+Fila MM49 encerrada com [28 originais avaliados](MM49_PILOTOS.md#continuação-após-as-24-avaliações), três usos ativos, oito candidatos externos e 17 rejeições. Trinta pedidos incluíram dois HTTP 422 gratuitos. Gasto real de 28,0 créditos, saldo 811,6 → 783,6. Não redefinir o teto. Reserva de 300 preservada. Nenhuma música nova.
+
+APK de boot 40.660.407 → 40.694.548 bytes (+0,034141 MB), 28 → 28 destinos. Faltam 19.965.859 bytes físicos para 60.660.407 e ao menos 19.973.581 úteis para o ganho obrigatório. O [emulador Android](evidencias/mm49/qa/android-6fdec17.json) passou offline em paisagem. Os testes dos desfechos da manhã, com ambos os protagonistas, e as duas gravações são de desktop. Sem aparelho físico.
 
 ## MM48 | Casa das Redes e cais · bafea32
 
