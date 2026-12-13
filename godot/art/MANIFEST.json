@@ -23105,6 +23105,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Bosque (106,64). 50 × 72 excede 28–48 × 44–56. Tronco largo com chão de areia colado e folhas invadindo a trilha. Oclusão funciona. Sem reescala ou nova tentativa."
+  },
+  "rejeitados/mm58/retrato_lucia_sorriso_mm58": {
+   "file": "art_rejeitados/mm58/retrato_lucia_sorriso_mm58.png",
+   "w": 55,
+   "h": 89,
+   "sha256": "9360003d6a7486f48dd1f0a06ed5fddef2f3ec61c5c869945095e2e27de6ce17",
+   "pixellab_job": "H4_retrato_lucia_sorriso_mm58:sync",
+   "ledger_id": "H4_retrato_lucia_sorriso_mm58",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-bitforge (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Original high-quality expressive portrait of the EXISTING rural merchant Lucia, warm light tan skin, chestnut hair swept | Lúcia no diálogo. 55 × 89 excede o quadro de 64. Corpo inteiro com touca e elemento solto em vez de busto, coque e óculos. Diverge do retrato B e da expressão MM32. Não usar como referência."
   }
  },
  "verificacao_mm27": {
