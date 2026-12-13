@@ -11,7 +11,7 @@ const JANELA := Vector2(384,168)
 const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
-	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa"}
+	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","casa_redes":"Redes"}
 const OURO := Color("ffce63")
 const AZUL := Color("91f7ff")
 const TINTA := Color("2c2327")
@@ -68,6 +68,10 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 		if s.lay.mundo.destinos.has(id) or Guia.PARADAS.has(id):
 			var a: Array=Guia.PARADAS[id] if Guia.PARADAS.has(id) else s.lay.mundo.destinos[id]
 			alvos[id]=Vector2i(a[0],a[1])
+	# Tocar no terreno reservado ou no galpão leva à faixa livre na frente.
+	if alvos.has("casa_redes"):
+		var pe:Vector2i=alvos.casa_redes
+		fachadas.append({"rect":Rect2(Vector2(pe)-Vector2(3,3),Vector2(6,3)),"id":"casa_redes","c":pe,"nome":Guia.NOMES.casa_redes})
 	# Amostras do terreno assado, matas e edifícios efetivamente presentes.
 	var etapa: int = Origens.trilha(s).get("atual", -1)
 	if etapa in [0,4]:
@@ -333,7 +337,9 @@ func _atualizar() -> void:
 		else:
 			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
-			if previa.destino in Guia.MARES:
+			if previa.destino=="casa_redes":
+				menu.status.text=preload("res://scripts/ui/guia_redes.gd").pista(s)
+			elif previa.destino in Guia.MARES:
 				menu.status.text=preload("res://scripts/ui/guia_mares.gd").pista(s,previa.destino)
 			elif previa.destino in Guia.COSTA:
 				menu.status.text="Ao chegar, fique ao sul e use a mão para cima."

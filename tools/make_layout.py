@@ -791,3 +791,8 @@ arquivo.write_text(json.dumps(mapa,separators=(",",":")))
 from costa_mm47 import ampliar as ampliar_mares
 ampliar_mares(mapa)
 arquivo.write_text(json.dumps(mapa,separators=(",",":")))
+
+# MM48. Promontório da Casa das Redes. Não deslocar a feira nem o viveiro.
+from costa_mm48 import ampliar as ampliar_redes
+ampliar_redes(mapa)
+arquivo.write_text(json.dumps(mapa,separators=(",",":")))

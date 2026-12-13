@@ -71,11 +71,23 @@ def conferir(d):
     assert sha(agua46) == '6264011978a9d0cdb1b0e1484f85e4469cc0977e528c156ebd7a10d0f035c3a9'
     assert sha(d['objects'][:901]) == 'be1321ae319f75fe696624277b4f648bb45c4e12bfbaf4a42c0a7d80b8d729e1'
     assert Counter(''.join(agua46).replace('.','')) == dict(S=3843,R=85,L=43,N=37)
-    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3612,R=85,L=43,N=37)
+    # Comparar a Feira das Marés de 573f4c4 sem contar o novo ramal.
+    linhas47, agua47 = d['rows'][:], m['agua'][:]
+    for y,x in enumerate([39,77,77,80,82,83,84,83,80,78,78,79,79,71,70,0],56):
+        linhas47[y] = linhas47[y][:x] + 'w'*(d['w']-x)
+        agua47[y] = agua47[y][:x] + 'S'*(d['w']-x)
+    assert sha(linhas47) == 'ce73fed5696533c0046d5f964fb118be3ed7f815516fe2e243c2c51237e16f56'
+    assert sha(agua47) == '7f8d51d29427520272c02eedb5e5a0b45fa4c63bceb8eee45b514c826d8a1fd4'
+    assert sha(d['objects'][:931]) == '18faffd6b36300377cbd114d1b1d2b5743055e3f71cf67f27ebbcf6c87b16415'
+    assert Counter(''.join(agua47).replace('.','')) == dict(S=3612,R=85,L=43,N=37)
+    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3495,R=85,L=43,N=37)
+    assert len(m['destinos']) == 28 and m['destinos']['casa_redes'] == [88,63]
+    anteriores = {k:v for k,v in m['destinos'].items() if k != 'casa_redes'}
+    assert sha(anteriores) == 'eaec6e914849870388c1ca3b01c9eba6e795eae921358a0befa522dcbd76ba90'
     feira = {'baixio':[59,62], 'banca_mares':[66,65], 'mesa_mares':[74,61]}
-    costa = {k:v for k,v in m['destinos'].items() if k not in feira}
+    costa = {k:v for k,v in anteriores.items() if k not in feira}
     assert sha(costa) == '8c710c3428de59c29e1344dd68434df238df689e8dba1b519e9cc12223018014'
-    assert len(m['destinos']) == 27 and all(m['destinos'][k] == v for k,v in feira.items())
+    assert len(anteriores) == 27 and all(anteriores[k] == v for k,v in feira.items())
     novos = {'travessia':[37,58], 'viveiro':[27,65], 'entregas':[33,65]}
     antigos = {k:v for k,v in costa.items() if k not in novos}
     assert len(antigos) == 21 and sha(antigos) == '8684edc75718c31b11e597f0620b02a823381b825dedb759c5e4f1f166750cdc'
@@ -107,6 +119,9 @@ def conferir(d):
     separada = alcance(d,{},False,True,cortes)
     assert not any(tuple(c) in separada for c in feira.values())
     assert all(tuple(c) in separada for c in costa.values())
+    for corte in [(83,62),(83,63)]:
+        # As duas entradas indicadas pelo mapa devem ser independentes.
+        assert (88,63) in alcance(d,{},False,True,[corte]), ('acesso à casa',corte)
     for ponte in [(77,19),(99,11)]:
         assert (116,23) in alcance(d,{},False,True,[ponte])
     print('MUNDO_MM24_OK', n, 'estados', len(m['destinos']), 'destinos', len(m['corpos']), 'corpos')

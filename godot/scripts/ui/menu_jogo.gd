@@ -97,7 +97,7 @@ func _ir(id: String) -> void:
 		_parar_cancao()
 	if id != "ria":
 		confirmar_flor = false
-	if id == "rotas" and aba!="mares":
+	if id == "rotas" and aba not in ["mares","redes"]:
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
 	_limpa()
@@ -127,6 +127,7 @@ func _ir(id: String) -> void:
 			mapa.montar(self,mapa_base)
 		"rotas": _rotas()
 		"mares": preload("res://scripts/ui/guia_mares.gd").abrir(self)
+		"redes": preload("res://scripts/ui/guia_redes.gd").abrir(self)
 		"voltas": _voltas()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
@@ -1321,11 +1322,12 @@ func _rotas() -> void:
 	var i := 0
 	for id in Guia.NOMES:
 		var pos := Vector2((i%4)*104,29+(i/4)*22)
-		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,21),Guia.NOMES[id],func() -> void: _guiar(id),false)
+		var acao:=_ir.bind("redes") if id=="casa_redes" else _guiar.bind(id)
+		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,21),Guia.NOMES[id],acao,false)
 		b.name = "rota_" + id
 		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
 		i += 1
-	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
+	Estilo.botao(corpo,fonte,Vector2(174,-4),Vector2(108,19),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
 	Estilo.botao(corpo,fonte,Vector2(208,183),Vector2(100,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
 	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
 

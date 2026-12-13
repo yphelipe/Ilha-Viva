@@ -350,6 +350,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 	# A mão alcança a arte do objeto vizinho. A copa pode ficar várias
 	# células acima do tronco. A posição física continua sendo a dos pés.
 	if sim.tool_name() == "mao":
+		if c.x in range(85,91) and c.y in range(60,63) and sim.celula()==Vector2i(c.x,63):
+			return _manejar_perto.bind(Vector2i(c.x,62),sim.celula(),sim.day)
 		if c in [sim.Mares.BAIXIO,sim.Mares.BANCA,sim.Mares.MESA] and Defs.DIRS.values().has(c-sim.celula()):
 			return _manejar_perto.bind(c,sim.celula(),sim.day,int(sim.Mares.alta(sim)))
 		if c in [Vector2i(37,57),Vector2i(27,64),Vector2i(33,64)] and Defs.DIRS.values().has(c-sim.celula()):
@@ -383,7 +385,7 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int, mare: int = -1) 
 		return
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
 	# a ação de outro alvo ou pagar uma segunda vez.
-	if (String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
+	if (String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
 		_agir()
 	elif alvo==Vector2i(18,7):
 		if ctx.tipo=="ovos":
@@ -443,7 +445,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if (ctx.tipo in ["alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
+	if (ctx.tipo in ["alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
@@ -489,7 +491,7 @@ func _aplicar(ctx: Dictionary) -> void:
 	var ovos: int = sim.ovos_prontos
 	var laranjas: int = sim.inv.get("laranja", 0)
 	var r: Dictionary = sim.usar()
-	if r.ok and (r.tipo in ["ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_")):
+	if r.ok and (r.tipo in ["ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_")):
 		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
 	if r.ok and r.tipo in ["lavrar","colher","regar"]:
@@ -567,7 +569,7 @@ func _aplicar(ctx: Dictionary) -> void:
 			msg=ctx.nome_zebu+" · escovação concluída"
 		elif String(r.tipo) == "colher":
 			msg = "+1 " + String(Defs.CROPS[String(ctx.cultura_colhida)].nome).to_lower()
-		if r.tipo in RETORNO_CAMPO or String(r.tipo).begins_with("mares_"):
+		if r.tipo in RETORNO_CAMPO or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_"):
 			hud.retorno_campo(msg)
 		else:
 			hud.aviso(msg, tela + Vector2(-14, -40))
@@ -576,7 +578,7 @@ func _aplicar(ctx: Dictionary) -> void:
 			_novo_dia()
 	elif r.motivo != "nada_aqui":
 		audio.tocar("nao", -6.0, false)
-		var erro := String(ctx.rotulo) if ctx.tipo in ["porteira","viveiro_info","mares_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
+		var erro := String(ctx.rotulo) if ctx.tipo in ["porteira","viveiro_info","mares_info","redes_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
 		if ctx.tipo in RETORNO_CAMPO:
 			hud.retorno_campo(erro)
 		else:

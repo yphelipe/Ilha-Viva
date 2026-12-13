@@ -22568,8 +22568,32 @@
    "status": "rejeitado",
    "note": "Single wooden fish curing rack from the front, straight on. Empty rectangular taut woven sisal net suspended within a lo | MM48 Base e barra inclinadas em diagonal, sem apoio coplanar com a fachada."
   },
-  "candidatos/mm48/cofo_redes_mm48": {
-   "file": "art_candidatos/mm48/cofo_redes_mm48.png",
+  "candidatos/mm48/malha_pendente_mm48": {
+   "file": "art_candidatos/mm48/malha_pendente_mm48.png",
+   "w": 43,
+   "h": 33,
+   "sha256": "c4c619d5a42cf319b1f12657586013ed5bbab82f2e4866146977981b44d20578",
+   "pixellab_job": "H2_malha_pendente_mm48:sync",
+   "ledger_id": "H2_malha_pendente_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One draped fishing net hanging from two tiny attachment knots at equal height on the left and right. A wide crescent swa"
+  },
+  "candidatos/mm48/beiral_fibra_mm48": {
+   "file": "art_candidatos/mm48/beiral_fibra_mm48.png",
+   "w": 92,
+   "h": 27,
+   "sha256": "996e12ac1d20bf666b9c74e93ea5c2804707c562e0cce52c69b303959bd6ce8f",
+   "pixellab_job": "H2_beiral_fibra_mm48:sync",
+   "ledger_id": "H2_beiral_fibra_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Architectural component, only a long straight horizontal strip of the sloping thatch roof of a Malagasy open pavilion. F"
+  },
+  "sprites/cofo_redes_mm48": {
+   "file": "godot/art/sprites/cofo_redes_mm48.png",
    "w": 28,
    "h": 28,
    "sha256": "5dc7a0a5d30cde66e9a830f7d74986c9dc429975d40832303f9395d4496575ae",
@@ -22577,8 +22601,37 @@
    "ledger_id": "H2_cofo_redes_mm48",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One squat open Malagasy fishing creel, a round deep basket handwoven from tan raffia reeds, foreshortened dark oval open"
+   "status": "aprovado_em_cena",
+   "note": "One squat open Malagasy fishing creel, a round deep basket handwoven from tan raffia reeds, foreshortened dark oval open | Aceite Jarbas delegado por Yan, f677f2c. Cesto grande no chão à esquerda. Encaixe nativo x -48..-21 y -28..-1, balcão a partir de -5.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 03 e 52, alcance e separação do serviço na fachada",
+    "evidencia": "Obsidian/evidencias/mm48/encaixe_1x.png"
+   }
+  },
+  "rejeitados/mm48/prensa_marinha_mm48": {
+   "file": "art_rejeitados/mm48/prensa_marinha_mm48.png",
+   "w": 29,
+   "h": 38,
+   "sha256": "37174020e9e9034da530fa04ddeac191d50fae084854c25a8ce8b5771001f1bb",
+   "pixellab_job": "H2_prensa_marinha_mm48:sync",
+   "ledger_id": "H2_prensa_marinha_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A compact square wooden screw press used to make fishmeal cakes, straight front elevation. Short visible steel threaded  | MM48 Base isométrica e manivela ilegível."
+  },
+  "rejeitados/mm48/apoio_canto_mm48": {
+   "file": "art_rejeitados/mm48/apoio_canto_mm48.png",
+   "w": 24,
+   "h": 51,
+   "sha256": "804c75047b65256209b1e62136ac6145cf745bd310109c227927c9d8aedd2d24",
+   "pixellab_job": "H2_apoio_canto_mm48:sync",
+   "ledger_id": "H2_apoio_canto_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Isolated architectural element of a seaside fisher workshop, one tall vertical driftwood timber column on a short slate  | MM48 Haste delgada sem escora nem amarra suficiente para o vão."
   }
  },
  "verificacao_mm27": {

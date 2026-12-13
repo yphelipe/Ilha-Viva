@@ -311,6 +311,8 @@ func mundo() -> void:
 	var anterior := {}
 	var pontes := 0
 	var secos_feira := 0
+	var secos_redes := 0
+	var primeiro_mar_mm47 := [39,77,77,80,82,83,84,83,80,78,78,79,79,71,70,0]
 	var primeiro_mar_mm46 := [39,41,44,49,50,52,53,54,53,51,50,42,44,44,38,0]
 	for y in s.lay.h:
 		for x in s.lay.w:
@@ -318,6 +320,8 @@ func mundo() -> void:
 			var corpo: Dictionary = s.lay.corpo_agua(c)
 			if y >= 56 and x >= primeiro_mar_mm46[y-56] and corpo.is_empty():
 				secos_feira += 1
+			if y >= 56 and x >= primeiro_mar_mm47[y-56] and corpo.is_empty():
+				secos_redes += 1
 			if y < 56:
 				if (x == 37 and y >= 52) or (x == 24 and y >= 54):
 					check(corpo.is_empty() and s.lay.terreno(c) == "p" and not s.lay.bloqueada(c), "passagem a pé em " + str(c))
@@ -334,7 +338,10 @@ func mundo() -> void:
 	var costa := contagem.duplicate()
 	costa.mar_sul += secos_feira
 	check(costa == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},"máscaras da hidrografia do viveiro")
-	check(contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},"máscaras da hidrografia da feira")
+	var feira := contagem.duplicate()
+	feira.mar_sul += secos_redes
+	check(feira == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},"máscaras da hidrografia da feira")
+	check(secos_redes==117 and contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3495},"ramal da Casa das Redes")
 	for trecho in [Rect2i(53,62,4,1),Rect2i(50,66,6,1)]:
 		for x in range(trecho.position.x,trecho.end.x):
 			var apoio := Vector2i(x,trecho.position.y)

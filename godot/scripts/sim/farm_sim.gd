@@ -960,6 +960,9 @@ func contexto() -> Dictionary:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
 	if c.y >= Viveiro.TRAVESSIA.y:
+		var redes:=Redes.contexto(self,c)
+		if not redes.is_empty() and (c==Redes.BANCA or facing=="cima"):
+			return redes
 		var mare:=Mares.contexto(self,c)
 		if not mare.is_empty():
 			return mare
@@ -1335,6 +1338,7 @@ func folhas_em(c: Vector2i) -> bool:
 
 const Viveiro = preload("res://scripts/sim/viveiro_comunitario.gd")
 const Mares = preload("res://scripts/sim/feira_mares.gd")
+const Redes = preload("res://scripts/sim/casa_redes.gd")
 const Passagens = preload("res://scripts/sim/passagens_roca.gd")
 
 func usar() -> Dictionary:
@@ -1349,6 +1353,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo.begins_with("redes_"):
+		return Redes.usar(self,ctx)
 	if tipo.begins_with("mares_"):
 		return Mares.usar(self,ctx)
 	if tipo.begins_with("viveiro_"):
@@ -2320,6 +2326,12 @@ func conversar_com(id: String) -> Dictionary:
 				r.texto=reacao
 				r.expressao="feliz"
 				r.mares=true
+	if loc=="fazenda" and r.texto==texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
+		var resposta_redes:=Redes.reacao(self,id)
+		if resposta_redes!="":
+			r.texto=resposta_redes
+			r.expressao="feliz"
+			r.redes=true
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -3001,6 +3013,8 @@ static func validar(d: Variant) -> String:
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
 	if not Viveiro.validar(dados,int(d.dia)):
 		return "estado do viveiro comunitário inválido"
+	if not Redes.validar(dados,int(d.dia)):
+		return "estado da Casa das Redes inválido"
 	if not Mares.validar(dados,int(d.dia)):
 		return "estado da feira das marés inválido"
 	for chave in ["porteira_aves","nabos_lucia","fala_nabos"]:
