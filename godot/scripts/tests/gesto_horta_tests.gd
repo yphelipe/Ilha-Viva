@@ -140,8 +140,14 @@ func rodar() -> void:
 		verificar(not g.grupo.visible and g.grupo.get_child_count() == 8, "Interior e limite de sprites")
 		s.loc = "fazenda"
 	verificar(Art.faltando.is_empty(), "Acervo completo")
+	# Encerrar os canais do ensaio antes de liberar a cena, como no percurso da queijaria.
+	# Permitir que o servidor de áudio termine o processamento do último contato.
+	for voz in m.find_children("*", "AudioStreamPlayer", true, false):
+		voz.stop()
+		voz.stream = null
 	m.queue_free()
 	await process_frame
+	await create_timer(0.35).timeout
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE))
 	print("GESTO_HORTA falhas=",falhas)
 	quit(1 if falhas else 0)
