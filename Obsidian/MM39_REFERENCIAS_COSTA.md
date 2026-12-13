@@ -1,6 +1,6 @@
 # MM39 | Do Rancho da Foz ao viveiro
 
-Na [prévia de rota da MM38](evidencias/mm38/rota_feminino.png), **Foz do rio** e **Rancho da Foz** são destinos diferentes. O marcador sobre a margem já cobre parte do nome da Foz. A indicação de chegada pede o regador para baixo. Ao ampliar a costa, preservar esse ponto de ação e conferir se os nomes continuam legíveis com a rota ativa, inclusive junto às bordas do mapa.
+Na [prévia de rota da MM38](evidencias/mm38/rota_feminino.png), **Foz do rio** e **Rancho da Foz** são destinos diferentes. O marcador sobre a margem cobria parte do nome da Foz. A [MM39A liberou o nome](evidencias/mm39a/rota_feminino.png). A indicação de chegada pede o regador para baixo. Ao ampliar a costa, preservar esse ponto de ação e conferir se os nomes continuam legíveis com a rota ativa, inclusive junto às bordas do mapa.
 
 As sete capturas da [Ilha Gengibre](https://stardewvalleywiki.com/Ginger_Island) foram abertas e examinadas em 13/12/2026. As propostas complementam a [missão do viveiro](MM39_MISSAO_CODEX.md) e as [referências da MM38](MM38_REFERENCIAS_VISUAIS.md). Os testes abaixo são critérios para o Ilha Viva e ainda precisam de execução. As imagens externas ficam nos sites de origem e servem somente para estudo de composição.
 

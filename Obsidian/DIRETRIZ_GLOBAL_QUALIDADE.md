@@ -191,3 +191,15 @@ Comparar o mesmo terreno antes de lavrar, após plantar e após regar. Conservar
 | Persistência e estabilidade | Cinco arquivos legados e slot real no emulador | Fluidez com GPU móvel, p95 local acima da meta |
 
 [Comparações e protocolo da MM37](MM37_QUINTAL.md). Aceite artístico pendente.
+
+## MM39A | O caminho antes da casa
+
+| Sistema | Prova | Falta verificar |
+|---|---|---|
+| História e recompensa | Duas ações no mundo, páginas de reencontro, leitura repetida sem pagamento adicional, carta e quatro finais | Descoberta das pistas sem abrir o mapa |
+| Interface e navegação | Prévia reversível, 230 passos com atores, página dentro da carta e nome da Foz acima da marca | Percurso integral nas duas origens por toque no aparelho |
+| Persistência | Oito arquivos da MM38, leitura da pista pendente e dois perfis no emulador | As instalações usam diretórios privados separados |
+| Exterior | Seis caminhadas de referência, ilhotas e passagens após coleta, rebrota no dia 8 | Construir travessias da costa e testar chuva e feira |
+| Áudio e desempenho | Mídia inalterada por hash, abertura e plantio em Android 15 | Caminhada lenta no emulador, áudio e desempenho físico pendentes |
+
+[Relatório da MM39A](MM39A_PRIMEIRAS_PISTAS.md). A direção visual continua sujeita a avaliação de Yan.

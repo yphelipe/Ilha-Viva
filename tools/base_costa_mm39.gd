@@ -1,0 +1,96 @@
+extends SceneTree
+## Medição da malha exterior. Executar no projeto Godot, sem gravar partidas.
+const F = preload("res://scripts/sim/farm_sim.gd")
+const P = preload("res://scripts/sim/perfis_carreira.gd")
+const C = preload("res://scripts/sim/capitulos_origem.gd")
+const G = preload("res://scripts/sim/guia_mundo.gd")
+const RANCHO := Vector2i(37, 51)
+const POMAR := Vector2i(24, 53)
+
+func _nova() -> RefCounted:
+	return F.nova_carreira_configurada(P.criar("historia", "classico", true))
+
+func _caminhar(fim: Vector2i) -> int:
+	var s := _nova()
+	var guia := G.new()
+	guia.marcar(s, fim)
+	for n in range(320):
+		var de: Vector2i = s.celula()
+		if de == fim:
+			return n
+		var dica := guia.indicar(s)
+		var dir := Vector2i.ZERO
+		for d in G.RUMOS:
+			if dica.contains(" · " + G.RUMOS[d] + " · "):
+				dir = d
+				break
+		if dir == Vector2i.ZERO:
+			printerr("Sem rumo em ", de, " para ", fim, " (", dica, ")")
+			return -1
+		for i in range(8):
+			s.tick_mundo(1.0 / 32.0)
+			s.mover(Vector2(dir), 1.0 / 32.0, 64.0)
+		if s.loc != "fazenda" or s.celula() != de + dir or not s._pe_livre(s.pos):
+			printerr("Parada em ", de, " para ", fim)
+			return -1
+	return -1
+
+func _init() -> void:
+	var s := _nova()
+	var g := G.new()
+	var inicio: Vector2i = s.celula()
+	g.marcar(s, inicio)
+	var agua := 0
+	var solidos := 0
+	var fora := 0
+	var portas := 0
+	for y in range(s.lay.h):
+		for x in range(s.lay.w):
+			var c := Vector2i(x, y)
+			if s.lay.terreno(c) == "w":
+				agua += 1
+			elif s.lay.bloqueada(c):
+				solidos += 1
+			elif not g.distancias.has(c):
+				fora += 1
+				var acao: String = s.lay.gatilho(c).get("tipo", "")
+				if acao == "entrar_casa" or acao.begins_with("sala:"):
+					portas += 1
+				else:
+					print("livre_fora ", c, " piso=", s.lay.terreno(c), " gatilho=", acao)
+	print("BASE_COSTA ", s.lay.w, "x", s.lay.h, " inicio=", inicio, " dia=", s.day,
+		" clima=", s.clima, " conectadas=", g.distancias.size(), " agua=", agua,
+		" solidos_secos=", solidos, " livres_fora_da_busca=", fora, " portas=", portas)
+	var falhas := 0
+	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
+	for id in ["rancho", "foz", "pomar"]:
+		var xy: Array = s.lay.mundo.destinos[id]
+		pontos[id] = Vector2i(xy[0], xy[1])
+	for id in pontos:
+		var fim: Vector2i = pontos[id]
+		var volta := G.new()
+		volta.marcar(s, fim)
+		var passos := int(g.distancias.get(fim, -1))
+		var marcha := _caminhar(fim)
+		if passos < 0 or passos != int(volta.distancias.get(inicio, -1)) or marcha < passos:
+			falhas += 1
+		print(id, " ", fim, " guia=", passos, " caminhada=", marcha)
+	for par in [["rancho", RANCHO], ["pomar", POMAR], ["foz_diario", POMAR], ["entrada_pomar", RANCHO]]:
+		var guia := G.new()
+		guia.marcar(s, par[1])
+		print(par[0], " ate ", par[1], " guia=", guia.distancias.get(pontos[par[0]], -1))
+	for entrada in [RANCHO, POMAR]:
+		for x in range(entrada.x - 1, entrada.x + 2):
+			var borda := Vector2i(x, entrada.y)
+			print("margem ", borda, " piso=", s.lay.terreno(borda), " objeto=", s.lay.objeto_em(borda),
+				" livre=", g.distancias.has(borda), " agua_ao_sul=", s.lay.terreno(borda + Vector2i.DOWN) == "w")
+		var agua_ate_borda := 0
+		for y in range(entrada.y + 1, s.lay.h):
+			if s.lay.terreno(Vector2i(entrada.x, y)) != "w":
+				break
+			agua_ate_borda += 1
+		print("Sul de ", entrada, " agua_consecutiva=", agua_ate_borda)
+	for c in [Vector2i(20, 51), Vector2i(20, 54), Vector2i(27, 51), Vector2i(33, 51), Vector2i(41, 47)]:
+		print("referencia ", c, " piso=", s.lay.terreno(c), " objeto=", s.lay.objeto_em(c), " bloqueada=", s.lay.bloqueada(c))
+	print("BASE_COSTA_FIM falhas=", falhas)
+	quit(falhas)

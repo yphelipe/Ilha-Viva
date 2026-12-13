@@ -1,10 +1,16 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
-## Retomar pela MM38 | 13/12/2026 no Brasil
+## Retomar pela MM39A | 13/12/2026 no Brasil
+
+Conferir a ponta de `novo-rpg/mm39-primeiras-pistas` e o [jogo em 61431cd](https://github.com/yphelipe/Ilha-Viva/commit/61431cd246b7c738f999c5715cf67fd5dd8627e0). A [entrega atual](MM39A_PRIMEIRAS_PISTAS.md) inclui as duas pistas opcionais antes de casa, as correções do mapa e da carta, os testes de compatibilidade e a versão ARM64 do emulador. O [APK do Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49089281881/artifacts/16665931979) usa pacote próprio. Preservar as instalações anteriores e verificar o [SHA-256 da MM39A](MM39A_PESO.md).
+
+A próxima tarefa é a [expansão da costa](MM39_MISSAO_CODEX.md). Preservar as rotas da casa e dos objetos de origem. As [portas, ilhotas, coletas e rotas da costa](MM39_BASE_COSTA.md) foram medidas no estado existente. O viveiro ainda não foi construído.
+
+## Histórico da MM38 | 13/12/2026 no Brasil
 
 Confirme a ponta de `novo-rpg/mm38-historias` antes de editar. A [integração até 44ad9f8](https://github.com/yphelipe/Ilha-Viva/compare/13227a6...44ad9f8) preserva a pasta `godot/` de `13227a6`, versão que passou na [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519845) e no [Android 15, API 35](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844). Use o [APK do teste Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16649861413) e confira o [SHA-256](MM38_PESO.md). O candidato anterior de `94d9929` tem o mesmo tamanho e outro hash.
 
-Veja os [resultados e limites](MM38_HISTORIAS.md) das duas aberturas, do cultivo e da caminhada. Preserve as instalações anteriores. A [missão MM39](MM39_MISSAO_CODEX.md) propõe a expansão do viveiro a partir da MM38.
+Veja os [resultados e limites](MM38_HISTORIAS.md) das duas aberturas, do cultivo e da caminhada. Preserve as instalações anteriores. O planejamento do viveiro passou a usar a MM39A.
 
 ## MM37 | Quintal, galinheiro e pomar · 13/12/2026 UTC
 

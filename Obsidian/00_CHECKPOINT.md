@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM39A | Primeiras pistas · 13/12/2026
+
+Retomar pela branch `novo-rpg/mm39-primeiras-pistas` com o jogo de `61431cd`. A [MM39A](MM39A_PRIMEIRAS_PISTAS.md) inclui a MM38. No modo História, a primeira pista pode vir do barco de Teo ou do caixote de Lúcia. A porta da casa continua disponível. O contador de páginas e o rótulo da Foz foram reposicionados.
+
+[CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/49089281867) · [Android 15](https://github.com/yphelipe/Ilha-Viva/actions/runs/49089281881) · [APK ARM64 testado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49089281881/artifacts/16665931979) · [SHA-256 e conteúdo](MM39A_PESO.md)
+
+Oito partidas anteriores preservadas em ensaio de leitura. Dados separados no Android. Caminhada lenta no emulador, som e desempenho em aparelho físico pendentes. Sem gasto PixelLab. A [missão do viveiro](MM39_MISSAO_CODEX.md) parte das [medições da costa](MM39_BASE_COSTA.md) e dos estudos de [travessias](MM39_REFERENCIAS_COSTA.md) e [culturas](MM39_CULTURAS_COSTEIRAS.md).
+
 ## MM38 | Teste de 12/12/2026 no Android, revisado em 13/12/2026
 
 A [MM38](MM38_HISTORIAS.md) reúne o jogo da MM37 até `5ad4450`, duas histórias e seis músicas novas. A [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519845) e o [teste Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844) passaram em `13227a6`. O [APK ARM64 testado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16649861413) tem 34.526.765 bytes. Consulte [SHA-256 e comparação com a MM36](MM38_PESO.md) e [capturas, partidas e registros do emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16650030659).

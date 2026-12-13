@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM39A | O que o jogador encontra primeiro
+
+Na primeira manhã do modo História, o jogador pode examinar uma marca no barco ou uma conta na tampa do caixote, conforme a origem que escolheu. Também pode entrar em casa diretamente. O Diário e o mapa mostram os dois destinos disponíveis. O objeto muda a leitura da gaveta quando a pessoa volta à cozinha. A visita paga a mesma recompensa uma única vez. A primeira leitura não antecipa a escolha do capítulo seguinte. Vida livre conserva a exploração sem objetivos de origem.
+
+[As primeiras pistas, cenas e testes](MM39A_PRIMEIRAS_PISTAS.md) · [Medição do exterior antes do viveiro](MM39_BASE_COSTA.md)
+
 ## MM38 | Uma escolha que volta a aparecer na ilha
 
 Na carreira guiada, o desenho da infância e a dívida da feira levam a lugares, tarefas e músicas próprias. Depois do primeiro epílogo, a ordem das medições ou o local de publicação da receita definem qual informação passa a acompanhar o jogador. Consultar qualquer prévia no mapa é reversível. Só a ação no mundo confirma a decisão. Ver [roteiro, efeitos e cenas](MM38_HISTORIAS.md).

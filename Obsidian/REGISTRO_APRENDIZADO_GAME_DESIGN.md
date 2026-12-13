@@ -332,3 +332,11 @@ Na cena de outono enviada por Yan, as cores dos frutos, a altura das culturas e 
 ## 12/12/2026 | MM38 | O lugar antes do diálogo
 
 O casco e o caixote orientam a leitura nas primeiras lembranças. A faixa inferior da tela fica para a carta. Na primeira medição de água, a pessoa deve poder consultar Curva e Foz no mapa antes de escolher. O mesmo princípio vale para o prato da banca. Os testes verificam a persistência, a ausência de decisão ao consultar o mapa e o acesso físico aos pontos. Ainda falta medir com jogadores se as pistas bastam sem abrir o guia. Ver [referências e aplicações](MM38_REFERENCIAS_VISUAIS.md) e [testes](MM38_HISTORIAS.md).
+
+## 13/12/2026 | MM39A | Deixar a pista mudar a chegada
+
+Na [MM38](MM38_HISTORIAS.md), os dois prólogos tinham lugares próprios, mas a primeira instrução apontava para a mesma gaveta. A hipótese era que uma ação antes da cozinha daria significado à volta. Agora a pessoa pode descobrir a marca no casco ou a conta no caixote e reler a carta à luz dessa pista. A automação confirmou a resposta da cena, o retorno e a recompensa única. Descoberta espontânea e identificação com a história ainda dependem de observação humana.
+
+As capturas da Foz e do prólogo mostraram duas sobreposições na MM38. As medidas do texto e a área ocupada pela marcação orientaram os testes. Consultar [Label](https://docs.godotengine.org/en/4.6/classes/class_label.html), [Font](https://docs.godotengine.org/en/4.6/classes/class_font.html) e [comparação das telas](MM39A_PRIMEIRAS_PISTAS.md).
+
+Nas [sete referências de costa](MM39_REFERENCIAS_COSTA.md), observar como se reconhece uma travessia antes de alcançá-la. A [medição da ilha](MM39_BASE_COSTA.md) chegou a duas margens com água até a borda e identificou cinco pontos isolados. A coleta reabre três deles. Medir a circulação em vários dias ajuda a separar isolamento inicial, obstáculos temporários e bloqueios permanentes. A expansão ainda requer prova de jogo.
