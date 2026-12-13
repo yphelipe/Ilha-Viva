@@ -229,7 +229,53 @@ func rotina_feira(id: String, feira_ev: Dictionary) -> Array:
 	return [{"de": 360, "cell": null}, {"de": int(feira_ev.abre) - 30, "cell": [int(pc[0]), int(pc[1])]},
 			{"de": int(feira_ev.fecha), "cell": [int(d.entrada[0]) - (0 if id == "ria" else 1), int(d.entrada[1])]}, {"de": int(feira_ev.fecha) + 60, "cell": null}]
 
+# Visita em dias de retorno da maré. O caminho é o mesmo da caminhada
+# normal, com saídas pela porta e volta física antes do fim da jornada.
+# Lúcia tem 85 células até a banca. Depois de fechar a loja, caminha em
+# passo rápido para ainda conseguir voltar antes das duas da manhã.
+const PASSO_LUCIA_MARES := 56.0
+const VISITA_MARES := {
+	"teo": [{"de":360,"cell":null},{"de":420,"cell":[70,62]},{"de":1020,"cell":null}],
+	"lucia": [{"de":360,"cell":null},{"de":1200,"cell":[64,63]},{"de":1400,"cell":null}]
+}
+const VISITA_CHUVA := {
+	"teo": [{"de":360,"cell":null},{"de":540,"cell":[70,62]},{"de":960,"cell":null}],
+	"lucia": [{"de":360,"cell":null},{"de":1200,"cell":[64,63]},{"de":1370,"cell":null}]
+}
+var visita_mares:=false
+
+func _visita(id:String, minuto:float, clima:String) -> String:
+	if not visita_mares or not VISITA_MARES.has(id) or clima=="neve" or (id=="teo" and em_casal):
+		return ""
+	var tipo:="mares_chuva" if clima=="chuva" else "mares"
+	var roteiro:Array=VISITA_CHUVA[id] if clima=="chuva" else VISITA_MARES[id]
+	if minuto<roteiro[1].de:
+		return ""
+	# Uma decisão tardia não manda o morador atravessar a ilha quando
+	# já está na hora de voltar. Manter a visita iniciada até a porta.
+	if minuto>roteiro[2].de-(145 if id=="lucia" else 270) and estado[id].get("tipo_rotina","")!=tipo:
+		return ""
+	return tipo
+
+func reacao_mares(id:String, escolha:String, fase:String) -> String:
+	if fase not in ["espera","premio","fim"] or escolha not in ["casa","feira"] or not VISITA_MARES.has(id):
+		return ""
+	if not presente(id) or estado[id].get("tipo_rotina","") not in ["mares","mares_chuva"]:
+		return ""
+	var ponto:Array=VISITA_MARES[id][1].cell
+	if celula(id)!=Vector2i(ponto[0],ponto[1]) or not estado[id].caminho.is_empty():
+		return ""
+	if id=="teo":
+		if escolha=="casa":
+			return "Levou as sementes pra casa? Meu primeiro nabo cresceu torto. Eu regava só de um lado."
+		return "Vi gente dividindo uma tigela do seu caldo. Até esqueci de olhar a linha."
+	if escolha=="casa":
+		return "Anotei dois saquinhos pra sua horta. Se faltar espaço, guarde um pra outra semana."
+	return "Sua muda já tem destino! A vizinha que provou o caldo pediu a primeira da fila."
+
 func _entradas(id: String, tipo: String, feira_ev: Dictionary = {}) -> Array:
+	if tipo in ["mares", "mares_chuva"]:
+		return VISITA_CHUVA[id] if tipo=="mares_chuva" else VISITA_MARES[id]
 	if tipo == "feira":
 		return rotina_feira(id, feira_ev)
 	if tipo.begins_with("especial:"):
@@ -246,6 +292,7 @@ func _alvo_wp(id: String, tipo: String, minuto: float, feira_ev: Dictionary = {}
 
 ## Novo dia: cada morador volta ao estado inicial do dia (ausente/fora do mapa) e zera os contadores diarios.
 func novo_dia(dia: int) -> void:
+	visita_mares=false
 	for id in estado.keys():
 		var e: Dictionary = estado[id]
 		e.presente = false
@@ -340,6 +387,10 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 			var variante: String = visita if feira_ev.is_empty() else Agenda.selecionar(agendas, String(id), dia, clima)
 			if variante != "":
 				tipo = "especial:" + variante
+		if feira_ev.is_empty() and visita=="":
+			var turno:=_visita(id,minuto,clima)
+			if turno!="":
+				tipo=turno
 		if id == "ria" and not feira_ev.is_empty():
 			tipo = "feira"
 		var wp: int = _alvo_wp(id, tipo, minuto, feira_ev)
@@ -376,7 +427,8 @@ func tick(dt: float, minuto: float, clima: String, dia_semana_idx: int, ocupadas
 				if float(e.espera) >= 0.6:
 					e.espera = 0.0
 					e.caminho = _caminho_exterior(Vector2(e.pos), dest, evitar)
-		var resto: float = VEL * clampf(dt, 0.0, 0.25)
+		var passo_max:=PASSO_LUCIA_MARES if id=="lucia" and tipo in ["mares","mares_chuva"] else VEL
+		var resto: float = passo_max * clampf(dt, 0.0, 0.25)
 		while resto > 0.0001 and not e.caminho.is_empty():
 			var prox: Vector2 = _centro(e.caminho[0])
 			var d: Vector2 = prox - Vector2(e.pos)

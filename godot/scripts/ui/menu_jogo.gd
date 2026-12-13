@@ -97,7 +97,7 @@ func _ir(id: String) -> void:
 		_parar_cancao()
 	if id != "ria":
 		confirmar_flor = false
-	if id == "rotas":
+	if id == "rotas" and aba!="mares":
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
 	_limpa()
@@ -126,6 +126,7 @@ func _ir(id: String) -> void:
 			corpo.add_child(mapa)
 			mapa.montar(self,mapa_base)
 		"rotas": _rotas()
+		"mares": preload("res://scripts/ui/guia_mares.gd").abrir(self)
 		"voltas": _voltas()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
@@ -1316,16 +1317,17 @@ func _rotas() -> void:
 	const Guia = preload("res://scripts/sim/guia_mundo.gd")
 	var aqui: String = sim.lay.regiao(sim.celula()).get("nome","") if sim.loc == "fazenda" else sim.loc.capitalize()
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Você está em " + aqui,Color(1,0.86,0.45))
-	Estilo.rotulo(corpo,fonte,Vector2(0,14),"Escolha um destino. Siga a direção e a distância em casas abaixo do relógio.")
+	Estilo.rotulo(corpo,fonte,Vector2(0,16),"Escolha um destino. A direção e a distância aparecem sob o relógio.")
 	var i := 0
 	for id in Guia.NOMES:
-		var pos := Vector2((i%4)*104,32+(i/4)*23)
+		var pos := Vector2((i%4)*104,29+(i/4)*22)
 		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,21),Guia.NOMES[id],func() -> void: _guiar(id),false)
 		b.name = "rota_" + id
 		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
 		i += 1
-	Estilo.botao(corpo,fonte,Vector2(208,170),Vector2(100,21),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
-	Estilo.botao(corpo,fonte,Vector2(312,170),Vector2(100,21),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
+	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
+	Estilo.botao(corpo,fonte,Vector2(208,183),Vector2(100,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
+	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
 
 func _guiar(id: String) -> void:
 	sim.guia.definir(sim,id)

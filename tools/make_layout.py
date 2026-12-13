@@ -786,3 +786,8 @@ arquivo.write_text(json.dumps(mapa,separators=(",",":")))
 from costa_mm45 import ampliar
 ampliar(mapa)
 arquivo.write_text(json.dumps(mapa,separators=(",",":")))
+
+# MM47. Novas faixas sobre o mar a leste do viveiro.
+from costa_mm47 import ampliar as ampliar_mares
+ampliar_mares(mapa)
+arquivo.write_text(json.dumps(mapa,separators=(",",":")))

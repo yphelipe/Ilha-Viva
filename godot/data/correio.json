@@ -663,6 +663,32 @@
           "min": 2
         }
       ]
+    },
+    {
+      "id": "teo_baixio",
+      "remetente": "Teo",
+      "titulo": "As pedras que dão as horas",
+      "texto": "Minha avó lia a maré nas pedras a leste do viveiro. Vá de manhã, antes do meio-dia, e examine o baixio. Quando a água cobrir as pedras, lance a linha. Lúcia quer reabrir a feira onde a gente secava o peixe.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "horto_abertura",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "lucia_cais",
+      "remetente": "Lúcia",
+      "titulo": "O primeiro varal",
+      "texto": "Teo achou dois esteios no fundo da canoa. Esticamos o varal atrás da banca! A cada nova feira vou separar uma porção de ração. Pode continuar guardando a colheita ou repartir o caldo com os vizinhos.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "mares_ciclos",
+          "min": 1
+        }
+      ]
     }
   ]
 }

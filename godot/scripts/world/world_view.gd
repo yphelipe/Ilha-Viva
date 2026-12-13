@@ -21,6 +21,7 @@ const AmbienteLuz = preload("res://scripts/world/ambiente_luz.gd")
 const LuzVaranda = preload("res://scripts/world/luz_varanda.gd")
 var varanda := LuzVaranda.new()
 var margem_lagoa := preload("res://scripts/world/margem_lagoa.gd").new()
+var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
@@ -88,6 +89,8 @@ var animais: Array = []
 
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
 const SPRITES := {
+	"banca_mares": {"arte":"sprites/mesa_feira_f1","ancora":"pe","montagem":true},
+	"mesa_mares": {"arte":"sprites/teo_int_mesa","ancora":"pe"},
 	"viveiro_canteiro": {"arte":"sprites/mov_rural_cocho","ancora":"pe"},
 	"viveiro_entregas": {"arte":"sprites/teo_int_cesto","ancora":"pe"},
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
@@ -150,6 +153,8 @@ const SPRITES := {
 
 # sombras suaves sob os objetos (iluminacao): raio x/y, opacidade, deslocamento para cima do pe
 const SOMBRAS := {
+	"banca_mares": {"rx":15.0,"ry":3.0,"a":0.24,"dy":1.0},
+	"mesa_mares": {"rx":14.0,"ry":3.0,"a":0.28,"dy":1.0},
 	"viveiro_canteiro": {"rx":21.0,"ry":3.0,"a":0.28,"dy":1.0},
 	"viveiro_entregas": {"rx":10.0,"ry":3.0,"a":0.30,"dy":1.0},
 	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
@@ -301,7 +306,7 @@ func iniciar(s: Object) -> void:
 		var spec: Dictionary = SPRITES.get(String(o.tipo), {})
 		if spec.is_empty():
 			continue
-		var tx: Texture2D = Mobiliario.textura(o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
+		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
 		if tx == null:
 			continue
 		var sp: Sprite2D = Sprite2D.new()
@@ -384,6 +389,7 @@ func iniciar(s: Object) -> void:
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
 	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
 	viveiro_view.montar(mundo,terreno,objetos_nodes)
+	mares_view.montar(mundo,terreno,objetos_nodes)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -1046,6 +1052,10 @@ func manejo_sob_toque(ponto: Vector2, pe: Vector2i) -> Vector2i:
 	for direcao: Vector2i in Defs.DIRS.values():
 		var c := pe + direcao
 		var id: String = sim.lay.fruta_em(c)
+		if c==sim.Mares.BANCA:
+			id="banca_mares"
+		elif c==sim.Mares.MESA:
+			id="mesa_mares"
 		if id.is_empty() or not objetos_nodes.has(id):
 			continue
 		var sp: Sprite2D = objetos_nodes[id].get_child(-1)
@@ -1235,6 +1245,7 @@ func atualizar(dt: float) -> void:
 	varanda.atualizar(sim,_exterior_visivel())
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
+	mares_view.atualizar(sim,_exterior_visivel())
 
 ## MM15-A: crossfade fachada <-> interior ao cruzar a soleira (as flags de visibilidade ja valem de imediato; o fade e so apresentacao
 ## sobre copias temporarias, entao colisao/estado nao dependem dele). fade_s = 0 desliga (testes de estado).
@@ -1498,6 +1509,7 @@ func mostrar_local(loc: String) -> void:
 	varanda.atualizar(sim,exterior)
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
+	mares_view.atualizar(sim,_exterior_visivel())
 	interior_node = _salas_nodes.get("casa", null)
 	_fade_transicao(lote_antes, _continuo_visivel)
 	var separada: bool = sala and not continuo

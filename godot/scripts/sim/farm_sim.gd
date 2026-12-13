@@ -87,6 +87,8 @@ var pintos_alimentados: int = 0             # porções de ração dadas às cri
 var pescas: int = 0                        # lancamentos de linha (semente do sorteio determinista)
 var habitats: Dictionary = {}
 var _origem_linha := "lagoa"
+# 0 fora do baixio, dia do lançamento pendente, -1 após resolver.
+var _lance_mares:=0
 var _pesca_seed: int = 0
 var pescas_hoje: int = 0                   # lancamentos hoje: a lagoa tem peixes limitados (ecologia), repoe ao dormir
 var cenas_vistas: Array = []               # MM17-H1-C5: ids das cutscenes ja exibidas/puladas (uma vez por jogo)
@@ -550,6 +552,7 @@ func tick_mundo(dt: float) -> void:
 		return
 	dt = minf(dt, 0.25)
 	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
+	vizinhos.visita_mares=Mares.estado(self) in ["espera","premio","fim"]
 	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento(), day)
 	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
 	var humanos: Array = _ocupadas_humanos_exterior()
@@ -957,6 +960,9 @@ func contexto() -> Dictionary:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
 	if c.y >= Viveiro.TRAVESSIA.y:
+		var mare:=Mares.contexto(self,c)
+		if not mare.is_empty():
+			return mare
 		var horto:=Viveiro.contexto(self,c)
 		if not horto.is_empty():
 			return horto
@@ -1328,6 +1334,7 @@ func folhas_em(c: Vector2i) -> bool:
 	return day - int(prog.stats.get("folhas_"+FOLHAS[c],0)) >= REPOSICAO
 
 const Viveiro = preload("res://scripts/sim/viveiro_comunitario.gd")
+const Mares = preload("res://scripts/sim/feira_mares.gd")
 const Passagens = preload("res://scripts/sim/passagens_roca.gd")
 
 func usar() -> Dictionary:
@@ -1342,6 +1349,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo.begins_with("mares_"):
+		return Mares.usar(self,ctx)
 	if tipo.begins_with("viveiro_"):
 		return Viveiro.usar(self,ctx)
 	if tipo.begins_with("horta_"):
@@ -1441,6 +1450,7 @@ func usar() -> Dictionary:
 				_ev("aviso:" + ("Memória anotada · " if anotou else "") + String(ctx.texto))
 		"pescar":
 			_origem_linha = ctx.habitat
+			_lance_mares=day if c==Mares.BAIXIO and Mares.alta(self) else 0
 			pescas += 1
 			pescas_hoje += 1
 			_pesca_seed = (day * 7919 + int(minute) * 31 + pescas * 104729) & 0x7fffffff
@@ -1753,6 +1763,11 @@ func peixe_da_linha() -> String:
 	return peixe_sorteado(_pesca_seed)
 
 func pescar_resolver(acertou: bool) -> Dictionary:
+	var baixio:=_lance_mares==day
+	if _lance_mares!=0:
+		_lance_mares=-1
+		if not baixio:
+			return {"ok":false,"motivo":"linha_recolhida"}
 	if not acertou:
 		ganha_xp("pesca", 1)
 		return {"ok": false, "motivo": "escapou"}
@@ -1771,6 +1786,9 @@ func pescar_resolver(acertou: bool) -> Dictionary:
 		Voltas.registrar(self,"mar")
 	if estacao() == 3:
 		prog.stats["frio_"+_origem_linha] = day
+	if baixio and Mares.estado(self)=="pesca":
+		prog.stats[Mares.PESCA]=day
+		log.append("aviso:Peixe para a feira · confira as mudas do viveiro")
 	ganha_xp("pesca", 4)
 	_ev("pescou_" + peixe)
 	return {"ok": true, "peixe": peixe}
@@ -2291,6 +2309,17 @@ func conversar_com(id: String) -> Dictionary:
 		if fala!="":
 			r.texto = fala
 			prog.stats[Capitulos.COMENTARIO] = day
+	# A conversa é da visita presencial, sem sobrepor marcos da história,
+	# atendimento ou a primeira fala especial do dia.
+	if loc=="fazenda" and vizinhos.visita_mares and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
+		# Só as dicas recorrentes de chuva e pintinhos cedem no reencontro.
+		var dica_recorrente:bool=r.pontos==0 and ((id=="teo" and clima=="chuva" and pesca_liberada()) or (id=="lucia" and not pintos.is_empty() and not carreira.is_empty()))
+		if r.texto==texto_base or dica_recorrente:
+			var reacao:String=vizinhos.reacao_mares(id,Mares.escolha(self),Mares.estado(self))
+			if not reacao.is_empty():
+				r.texto=reacao
+				r.expressao="feliz"
+				r.mares=true
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -2972,6 +3001,8 @@ static func validar(d: Variant) -> String:
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
 	if not Viveiro.validar(dados,int(d.dia)):
 		return "estado do viveiro comunitário inválido"
+	if not Mares.validar(dados,int(d.dia)):
+		return "estado da feira das marés inválido"
 	for chave in ["porteira_aves","nabos_lucia","fala_nabos"]:
 		if not ManejoSolo.inteiro(dados.get(chave,0),0,1):
 			return "estado do quintal inválido"
@@ -3190,6 +3221,7 @@ func de_dict(d: Variant) -> String:
 	lagoa_estoque = {}
 	habitats = d.get("habitats",{}).duplicate(true)
 	_origem_linha = "lagoa"
+	_lance_mares=0
 	if d.has("lagoa_estoque"):
 		for k in d.lagoa_estoque.keys():
 			lagoa_estoque[String(k)] = float(d.lagoa_estoque[k])

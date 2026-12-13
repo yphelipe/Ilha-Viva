@@ -37,6 +37,7 @@ def compilar(d):
     terra = {(x,y) for y,r in enumerate(d['rows']) for x,t in enumerate(r) if t != 'w'}
     agua = {(x,y) for y,r in enumerate(d['rows']) for x,t in enumerate(r) if t == 'w'}
     sul = d['h'] == 72
+    mares = sul and (59,62) in terra
     def preencher(sementes, permitidas):
         fila = deque(sementes)
         vistos = {}
@@ -49,6 +50,10 @@ def compilar(d):
             # piso caminhável, sem pescar nem abastecer no meio da ponte.
             if sul and chave == 'S' and c == (38,54) and d['rows'][54][37] == 'p':
                 fila.append(((36,54),chave))
+            # Escoamento sob a travessia do baixio. Sem criar um estoque
+            # independente para a pequena enseada entre os dois caminhos.
+            if mares and chave == 'S' and c == (55,61) and d['rows'][62][55] == 'p':
+                fila.append(((55,63),chave))
             for dx,dy in DIRECOES:
                 fila.append(((c[0]+dx,c[1]+dy),chave))
         return vistos
@@ -65,6 +70,8 @@ def compilar(d):
     if sul:
         sementes.extend([((24,60),'C'), ((37,60),'C')])
         destinos.update(travessia=[37,58], viveiro=[27,65], entregas=[33,65])
+    if mares:
+        destinos.update(baixio=[59,62], banca_mares=[66,65], mesa_mares=[74,61])
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))
