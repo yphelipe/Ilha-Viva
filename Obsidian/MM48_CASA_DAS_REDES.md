@@ -68,3 +68,23 @@ Em 13c1382 a execução [49124601782](https://github.com/yphelipe/Ilha-Viva/acti
 **Decisão final do cais.** Jarbas aceitou a moita e o moirão para os pontos previstos. O embrulho diagonal foi reprovado por esconder a trama. A prova externa de três peças permanece no histórico de e7f3b65. A ferramenta atual já não carrega essas candidatas. A entrega fica em cinco aplicações aceitas de onze pilotos, seis reprovadas e nenhuma pendente para a cena. O restante da imagem de fibra segue fora do jogo. Zero créditos adicionais.
 
 [Antes e depois, dois protagonistas](evidencias/mm48/cais/README.md). Nenhuma edição do mapa ou das colisões nesta revisão. O teste tools/passagem_redes_mm48.gd usa PASSAGEM_REDES para a pasta de saída. As imagens e o vídeo da seção anterior documentam a entrega anterior ao cais.
+
+## APK com o cais
+
+Versão jogável bafea327186a60e6ebb2628cfbf6554147c2e8cc. [Boot 49125841324](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841324) · [APK ARM64 de teste](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841324/artifacts/16681805484) · [evidências Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841324/artifacts/16681328256) · [regressão da costa](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841257/artifacts/16681022448).
+
+Medidas físicas do arquivo assinado, excluindo o ZIP de transporte. SHA-256 331b943f2b63d18c4ca02c8b8eac5d97004d1b417a4db31c1bfa793dd5fe15dc. O teste no emulador x86_64 API 35 com suporte a ARM64, em paisagem e modo avião, passou pela abertura, cultivo com os três contatos confirmados, save com nabo regado, retomada e dois prólogos. Sem permissão INTERNET. Os percursos até a Casa das Redes e o [vídeo do cais](evidencias/mm48/cais/volta.mp4) foram registrados no Godot de desktop. Não houve teste físico.
+
+| Grupo | MM47 | MM48 antes do cais | MM48 com cais | Variação desde MM47 |
+|---|---:|---:|---:|---:|
+| Arte | 531.741 | 533.501 | 534.589 | +2.848 |
+| Áudio | 10.285.193 | 10.285.193 | 10.285.193 | +0 |
+| Dados | 45.509 | 45.928 | 46.011 | +502 |
+| Scripts | 830.417 | 847.729 | 848.494 | +18.077 |
+| APK completo | 40.626.033 | 40.655.867 | 40.660.407 | +34.374 |
+
+Saldo da revisão sobre 13c1382 de +0,004540 MB. Sobre a MM47, +0,034374 MB (+0,0846%). Os demais grupos e a estrutura do pacote respondem por +12.947 bytes da variação. Não atribuir essa diferença a conteúdo jogável. O hash do áudio permaneceu idêntico. Mapa 27 → 28 destinos, guia 29 → 30. Faltam 1.996.928 bytes para o ganho de 5%, 4.965.626 para o de 5 MB e 359.339.593 para 400 MB. Não houve enchimento, mudança de compressão ou compra.
+
+Os nomes dos cinco sprites aceitos foram conferidos no APK pelo teste tools/auditar_redes_mm48.py. A faixa cortada é a única parte embarcada do piloto de cobertura. As imagens integrais externas, os rejeitos, os recibos e os vídeos de QA permanecem fora da exportação.
+
+[CI 49125841257](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841257) concluída com sucesso nos quatro trabalhos de bafea32, incluindo abertura isolada e primeiro quadro. No reteste local, 49/49 suítes, oito testes de auditoria, sete de sincronização e o conjunto completo da costa passaram. O checkpoint seguinte contém apenas documentação e vídeo externo à exportação.

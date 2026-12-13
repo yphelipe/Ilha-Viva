@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM48 | Casa das Redes e cais · bafea32
+
+[Prova Android 49125841324](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841324) · [APK de teste assinado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841324/artifacts/16681805484) · [CI 49125841257](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841257) · [comparação e filme](evidencias/mm48/cais/README.md).
+
+MM47 → MM48, **40.626.033 → 40.660.407 bytes (+0,034374 MB)**, 27 → 28 destinos. O teste de abertura usa um emulador API 35 em modo avião com suporte a ARM64. Aparelho físico pendente. A área da Casa das Redes permanece independente dos Serões. Cinco aplicações aceitas no jogo. Seis pilotos recusados para a cena. A moita substitui uma folhagem baixa e a amarra está na água. Saldo 811,6. A passagem não gerou despesa adicional. Ver [medição e limites](MM48_CASA_DAS_REDES.md#apk-com-o-cais).
+
 ## MM48 | Cais após a validação de 13c1382
 
 [Prova com os dois protagonistas](evidencias/mm48/cais/README.md). Antes da revisão, Android 49124601782 concluiu a abertura, o cultivo, a retomada e os prólogos. 40.626.033 → 40.655.867 bytes (+0,029834 MB), 27 → 28 destinos. Na sequência Jarbas liberou a moita e o poste e recusou o embrulho. Cinco aplicações ativas, seis recusadas, nenhuma pendente para esta função. Nenhum novo pedido. Saldo 811,6.
