@@ -19,6 +19,28 @@ func botao(menu:CanvasLayer,id:String) -> Button:
 	assert(b!=null and not b.disabled and b.is_visible_in_tree(),id)
 	return b
 
+func rota(menu:CanvasLayer,id:String) -> Button:
+	# Os destinos agora sao paginados. Sempre procurar a rota pelo ID, sem
+	# presumir a pagina inicial ou aceitar um botao ausente como sucesso.
+	assert(menu.aba=="rotas")
+	for i in range(20):
+		var anterior:Button=menu.corpo.find_child("rotas_anterior",true,false)
+		if anterior==null or anterior.disabled:
+			break
+		anterior.pressed.emit()
+	for i in range(20):
+		var b:Button=menu.corpo.find_child("rota_"+id,true,false)
+		if b!=null:
+			assert(not b.disabled and b.is_visible_in_tree(),"rota_"+id)
+			return b
+		var proxima:Button=menu.corpo.find_child("rotas_proxima",true,false)
+		assert(proxima!=null and not proxima.disabled,"rota_"+id)
+		if proxima==null or proxima.disabled:
+			return null
+		proxima.pressed.emit()
+	assert(false,"Rota fora das paginas: "+id)
+	return null
+
 func painel(menu:CanvasLayer,nome:String):
 	await process_frame
 	await process_frame
@@ -57,7 +79,7 @@ func guia(largura:int,via_ficha:bool):
 	botao(menu,"mapa_lista").pressed.emit()
 	await painel(menu,"rotas_%d"%largura)
 	var antes:=sim.para_dict().duplicate(true)
-	botao(menu,"rota_casa_redes").pressed.emit()
+	rota(menu,"casa_redes").pressed.emit()
 	assert(menu.aba=="redes" and sim.guia.destino=="")
 	botao(menu,"redes_voltar").pressed.emit()
 	assert(menu.aba=="rotas" and menu._origem_rotas=="mapa")
@@ -69,12 +91,12 @@ func guia(largura:int,via_ficha:bool):
 	botao(menu,"secador_voltar").pressed.emit()
 	assert(menu.aba=="rotas" and menu._origem_rotas=="mapa")
 	assert(sim.para_dict()==antes)
-	botao(menu,"rota_secador")
+	rota(menu,"secador")
 	if via_ficha:
 		botao(menu,"abrir_secador").pressed.emit()
 		botao(menu,"guia_secador").pressed.emit()
 	else:
-		botao(menu,"rota_secador").pressed.emit()
+		rota(menu,"secador").pressed.emit()
 	assert(sim.guia.destino=="secador" and sim.guia.distancias.has(sim.celula()))
 	assert(sim.guia.distancias.has(pe) and sim.guia.distancias[pe]==0)
 	sim.pos=F._centro(pe)
