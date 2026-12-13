@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM57 | Ponta Viva, encontro de Teo (candidata)
+
+A Ponta da Costa (MM56) ganha um encontro recorrente real: Teo atravessa a ilha até o litoral nos dias 7 e 21 da primavera, verão e outono, em sol ou céu nublado, respeitando colisões, feira e chuva. Uma conversa presencial orienta a buscar as três placas; após registrar as três notas no Diário, Teo compartilha o caderno de seu pai e a amizade aumenta 15 pontos, apenas uma vez por partida. O evento usa o save atual, valida o histórico das notas e não cria um personagem/arte provisório. Testar agenda, locomocão, save e Android antes de integrar. Novos interiores e personagens continuam pendentes. [Ficha completa](MM57_PONTA_VIVA.md).
+
 ## MM55-A | Caderno de exploração (candidata)
 
 Observe a placa da enseada, a placa do pedral, o barril e o caixote de mudas do Rancho da Foz com a mão livre. São quatro novas lembranças opcionais, sem recompensa artificial, somadas às oito existentes. O Diário mantém oito entradas por página, preserva a página ao sair de uma leitura e não registra descobertas remotamente. Nenhum destino físico novo nesta fatia. Aceite de Godot e Android pendente.
