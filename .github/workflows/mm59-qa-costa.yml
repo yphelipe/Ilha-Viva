@@ -1,0 +1,58 @@
+name: MM59 | Regressao hidro e rotas da costa
+on:
+  push:
+    branches: [novo-rpg/mm59-qa-costa-integracao]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  costa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.6.3-stable
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Godot e tela de testes
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          echo "GODOT=$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          chmod +x "$RUNNER_TEMP/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
+          mkdir -p qa_out/mm59
+      - name: Importar Godot sem falha de script
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path godot --import 2>&1 | tee qa_out/mm59/import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' qa_out/mm59/import.log; then exit 1; fi
+      - name: Conservacao integral das mascaras de agua e rotas da Mata
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 110 "$GODOT" --headless --path godot -s res://scripts/tests/mata_baobas_tests.gd 2>&1 | tee qa_out/mm59/mata.log
+          grep -qx MATA_BAOBAS_OK qa_out/mm59/mata.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' qa_out/mm59/mata.log; then exit 1; fi
+      - name: Navegar na pagina 2 do mapa sem botao nulo
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GUIA_MM47_OUT="$GITHUB_WORKSPACE/qa_out/mm59"
+          timeout 120 xvfb-run -a "$GODOT" --path godot --resolution 960x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/guia_mm47.gd" 2>&1 | tee qa_out/mm59/guia.log
+          grep -qx GUIA_SECADOR_OK qa_out/mm59/guia.log
+          grep -qx GUIA_MM47_OK qa_out/mm59/guia.log
+          grep -qx PANELA_MM47_OK qa_out/mm59/guia.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' qa_out/mm59/guia.log; then exit 1; fi
+          for png in mapa_baixio.png mapa_banca_mares.png mapa_mesa_mares.png rotas.png guia_secador.png; do
+            test -s "$GUIA_MM47_OUT/$png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mm59-hidrografia-e-rotas
+          path: qa_out/mm59
