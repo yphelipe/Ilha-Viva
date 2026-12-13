@@ -88,7 +88,7 @@ if test "$CI_QEMU" = 1; then
   ler_logcat "$OUT/logcat-percurso.txt"
   grep ILHA_VIVA_MARCHA "$OUT/logcat-percurso.txt" | tee "$OUT/marcha.txt" || echo "Sem intervalos consecutivos de marcha"
   if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ShaderGLES3: Program linking failed|shader failed to compile|GL_MAX_FRAGMENT_UNIFORM_VECTORS' "$OUT/logcat-percurso.txt"; then exit 1; fi
-  if test "$estado" = 0 && test "$PKG" = "com.ynoviq.fazenda.origens38"; then
+  if test "$estado" = 0 && [[ "$PKG" = "com.ynoviq.fazenda.origens38" || "$PKG" = "com.ynoviq.fazenda.pistas39a" ]]; then
     python tools/aberturas_android_mm38.py "$OUT" "$PKG" 2>&1 | tee "$OUT/aberturas.log" || estado=$?
   fi
   exit "$estado"

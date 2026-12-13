@@ -51,7 +51,8 @@ func abrir(f: Font, pags: Array, pode_pular: bool = false, mundo: Node2D = null)
 	texto = Estilo.rotulo(caixa, fonte, Vector2(14, 24), "")
 	texto.size = Vector2(larg - 28, 46)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	contador = Estilo.rotulo(caixa, fonte, Vector2(14, ALT - 14), "", Color(0.8, 0.74, 0.6))
+	# O contador ocupa a faixa dos botões, acima das 11 linhas da borda inferior.
+	contador = Estilo.rotulo(caixa, fonte, Vector2(14, ALT - 26), "", Color(0.8, 0.74, 0.6))
 	botao = Estilo.botao(caixa, fonte, Vector2(larg - 88, ALT - 28), Vector2(76, 18), "Continuar", avancar, false)
 	botao.name = "continuar"
 	if pode_pular:
@@ -77,6 +78,7 @@ func _mostra() -> void:
 	quem.position.x = 14.0 + dx
 	texto.position.x = 14.0 + dx
 	texto.size.x = larg - 28.0 - dx
+	contador.position.x = texto.position.x
 	contador.text = "%d / %d" % [idx + 1, paginas.size()]
 	botao.text = "Continuar" if idx + 1 < paginas.size() else "Começar"
 

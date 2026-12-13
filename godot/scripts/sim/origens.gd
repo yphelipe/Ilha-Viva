@@ -26,6 +26,11 @@ const ROTAS := {
 		"hist_colheita": "Uma gota do regador cai no desenho. A tinta corre e enche o leito seco. Você anota a data da colheita na margem.",
 		"hist_vizinho": "Seu tio insistia que eu guardasse todo pedaço do barco antigo. Agora sei por quê.",
 		"lembranca_origem": "No remendo do barco há uma lua deitada. O entalhe se encaixa no seu desenho. A curva era um braço do rio que só aparecia na cheia.",
+		"saida": "Vá ao barco de Teo ou comece em casa, na gaveta da cozinha.",
+		"acao": "Examinar o remendo",
+		"rastro_origem": "Na madeira há uma lua deitada. Você passa o dedo no entalhe e lembra do seu tio dizendo “aqui o barco virava”. Mas aqui só tem terra.",
+		"regresso": "Compare a lua do casco com o desenho na gaveta da cozinha.",
+		"reencontro": "Você gira o desenho até a lua ficar deitada, como no casco. O risco azul chega à dobra e continua do outro lado.",
 		"objetivo": "A curva no mapa",
 		"pista": "Entre em casa para procurar o mapa na gaveta da cozinha."
 	},
@@ -49,6 +54,11 @@ const ROTAS := {
 		"hist_colheita": "Você pesa a colheita e abre o livro da banca. Um torrão de terra cai bem em cima da palavra “sócio”.",
 		"hist_vizinho": "Eu era o freguês que pagava em bolinho. A Lúcia guardou os caixotes da banca. Ainda ficam perto da vitrine.",
 		"lembranca_origem": "A tampa do caixote virou placa. Sob a tinta descascada, você reconhece suas letras tortas. Almir completou a frase com “Guardei seu lugar”.",
+		"saida": "Vá ao caixote da mercearia ou comece em casa, na gaveta da cozinha.",
+		"acao": "Virar a tabuleta",
+		"rastro_origem": "Debaixo da tampa, uma conta em giz. Dois bolinhos, uma placa. No lugar da assinatura, a marca de um polegar pequeno, azul de tinta.",
+		"regresso": "Procure a conta dos bolinhos no livro da gaveta da cozinha.",
+		"reencontro": "A última página tem a mesma conta em giz. Agora dá para ler quem fez o pedido. Foi o tio Almir. E quem pintou a placa foi você.",
 		"objetivo": "Um pedido antigo",
 		"pista": "Entre em casa e abra o livro de pedidos na gaveta da cozinha."
 	}
@@ -59,6 +69,42 @@ static func guiada(s: Object) -> bool:
 
 static func descobriu(s: Object) -> bool:
 	return guiada(s) and s.prog.stats.has(s.MemoriasLugar.PREFIXO + PISTAS[s.avatar])
+
+## Antes da visita à casa, o roteiro pessoal e a porta ficam disponíveis juntos.
+## A consulta não emite eventos. Saves antigos que já viram o objeto só recebem a volta.
+static func antes_da_casa(s: Object) -> bool:
+	return guiada(s) and not s.prog.cumprida("chegada")
+
+static func primeiro_passo(s: Object) -> String:
+	var arco: Dictionary = ROTAS[s.avatar]
+	return arco.regresso if descobriu(s) else arco.saida
+
+static func ponto_de_leitura(s: Object) -> Dictionary:
+	var id: String = PISTAS[s.avatar]
+	for o in s.lay.objects:
+		if o.id != id or not s.lay.ativo(id):
+			continue
+		for g in o.get("gatilhos", []):
+			if g.tipo != "ler":
+				continue
+			var pe := Vector2i(o.x+g.dx, o.y+g.dy+1)
+			if not s.lay.bloqueada(pe) and s.lay.gatilho(pe).is_empty():
+				var nome := "Barco de Teo" if s.avatar=="feminino" else "Caixote de Lúcia"
+				return {"nome":nome, "celula":pe, "chegada":"Chegou · Mão para cima"}
+		break
+	return {}
+
+static func pontos_iniciais(s: Object) -> Array:
+	if not antes_da_casa(s):
+		return []
+	var pontos := []
+	if not descobriu(s):
+		var ponto := ponto_de_leitura(s)
+		if not ponto.is_empty():
+			pontos.append(ponto)
+	var porta: Array = s.lay.mundo.destinos.casa
+	pontos.append({"nome":"Casa", "celula":Vector2i(porta[0],porta[1]), "chegada":"Entre pela porta ao norte"})
+	return pontos
 
 ## Trilha pessoal opcional. A leitura do Diário só consulta os marcos da
 ## partida. Não cria missões, recompensas ou um segundo progresso no save.
@@ -100,12 +146,16 @@ static func paginas(s: Object, chave: String, base: Array) -> Array:
 			carta.append({"quem":"Tio Almir · " + voz, "texto":texto})
 		if chave == "intro_recuperacao":
 			carta.append({"quem":"Tio Almir","texto":"Deixei sementes de nabo. O galinheiro está vazio. Lúcia vende galinhas e ração na mercearia."})
-		carta.append({"quem":"Diário","texto":arco.pista + " O menu mostra os próximos objetivos."})
+		carta.append({"quem":"Diário","texto":arco.saida + " Escolha o caminho no Diário, em Minha história."})
 		return carta
 	if not arco.has(chave):
 		return base
 	var pags: Array = [{"quem":"Teo" if chave == "hist_vizinho" else voz, "texto":arco[chave]}]
-	if chave == "hist_chegada" and not descobriu(s):
+	if chave == "rastro_origem":
+		pags.append({"quem":"Diário","texto":arco.regresso})
+	elif chave == "hist_chegada" and "rastro_origem" in s.prog.historia_vista:
+		pags[0].texto = arco.reencontro
+	elif chave == "hist_chegada" and not descobriu(s):
 		pags.append({"quem":"Diário", "texto":arco.local})
 	elif chave == "hist_colheita":
 		pags.append({"quem":"Diário","texto":"Para vender, leve a colheita à caixa de remessa perto da casa."})

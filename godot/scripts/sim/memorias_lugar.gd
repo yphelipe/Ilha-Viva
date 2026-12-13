@@ -44,8 +44,11 @@ static func registrar(s: Object, c: Vector2i) -> bool:
 	var nova := pendente(s.prog.stats,id)
 	if nova:
 		s.prog.stats[PREFIXO+id] = s.day
-	if Origens.guiada(s) and id == Origens.PISTAS[s.avatar] and s.prog.cumprida("chegada"):
-		if s.prog.stats.has(s.Correio.LIDA + Origens.CARTAS[s.avatar] + "fim"):
+	if Origens.guiada(s) and id == Origens.PISTAS[s.avatar]:
+		if not s.prog.cumprida("chegada"):
+			if nova:
+				s.prog.enfileirar_historia("rastro_origem")
+		elif s.prog.stats.has(s.Correio.LIDA + Origens.CARTAS[s.avatar] + "fim"):
 			s.prog.enfileirar_historia("epilogo_origem")
 		elif nova:
 			s.prog.enfileirar_historia("lembranca_origem")

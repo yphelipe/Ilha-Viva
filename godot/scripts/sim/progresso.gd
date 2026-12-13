@@ -80,6 +80,7 @@ const HISTORIAS := {
 		{"quem":"Livro de Almir","texto":"O livro mal fecha. A cada receita nova, alguém anotou o que vai levar à feira. A última página diz “Guardamos duas cadeiras. Uma é do Almir”.","alternativa":"No banco, uma marmita vazia segura o livro aberto na receita de {prato}. Cada barco deixou sua versão. Tem até uma desenhada a carvão."},
 		{"quem":"Diário","texto":"A banca agora publica o calendário de vendas. Consulte o banco ou seu Diário.","alternativa":"A turma do cais anota o peixe em alta e o preço de hoje. Consulte o banco ou seu Diário."}
 	],
+	"rastro_origem": [{"quem":"Diário","texto":"Há uma pista na gaveta da cozinha."}],
 	"lembranca_origem": [{"quem":"Diário","texto":"Uma lembrança de família ficou guardada aqui."}],
 	"epilogo_origem": [{"quem":"Diário","texto":"Hoje você voltou ao lugar da sua infância."}],
 	"intro": [
@@ -258,7 +259,7 @@ func ativas(sim: Object) -> Array:
 				texto = "Galinheiro vazio: encomende uma galinha na mercearia da Lúcia e colha o primeiro ovo."
 			var titulo := titulo_missao(sim,m)
 			if m.id == "chegada" and Origens.guiada(sim):
-				texto = Origens.ROTAS[sim.avatar].pista
+				texto = Origens.primeiro_passo(sim)
 			out.append({"id": m.id, "titulo": titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
 			if out.size() >= ATIVAS_MAX:
 				break

@@ -99,6 +99,8 @@ func explorar_antes(avatar: String) -> void:
 	s.avatar = avatar
 	var pista: String = O.CARTAS[avatar]+"pista"
 	teste(ler_local(s,O.PISTAS[avatar]) and not s.prog.historia_pendente("lembranca_origem"), "Explorar primeiro registra sem antecipar a gaveta")
+	teste(s.prog.proxima_historia()=="rastro_origem","Descoberta inicial independente da gaveta")
+	s.prog.concluir_historia("rastro_origem")
 	s.dormir(false)
 	teste(not s.ler_carta(pista).ok and O.trilha(s).is_empty(), "Sem carta nem instrução fora de ordem")
 	var t = F.new()

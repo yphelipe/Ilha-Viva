@@ -131,7 +131,7 @@ static func validar_estado(progresso: Dictionary, dia: int, carreira: Dictionary
 	var historia: Array = progresso.get("historia", [])
 	var guiada := Perfis.historia_guiada(carreira) and Origens.PISTAS.has(avatar)
 	var memoria := int(stats.get(Memorias.PREFIXO + Origens.PISTAS[avatar], 0)) if guiada else 0
-	if ("lembranca_origem" in historia or "epilogo_origem" in historia) and memoria < 1:
+	if ("rastro_origem" in historia or "lembranca_origem" in historia or "epilogo_origem" in historia) and memoria < 1:
 		return "origem: lembrança sem a memória da personagem"
 	if "epilogo_origem" in historia and not stats.has(LIDA + Origens.CARTAS[avatar] + "fim"):
 		return "origem: retorno antes da resposta"

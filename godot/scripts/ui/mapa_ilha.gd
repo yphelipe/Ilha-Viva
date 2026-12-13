@@ -65,17 +65,14 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 			alvos[id]=Vector2i(a[0],a[1])
 	# Amostras do terreno assado, matas e edifícios efetivamente presentes.
 	var etapa: int = Origens.trilha(s).get("atual", -1)
-	var id_pista: String = Origens.PISTAS[s.avatar] if etapa in [0,4] else ""
+	if etapa in [0,4]:
+		var leitura:=Origens.ponto_de_leitura(s)
+		if not leitura.is_empty():
+			pista=leitura.celula
+			nome_pista=leitura.nome
 	for o in s.lay.objects:
 		if not s.lay.ativo(o.id) or not World.SPRITES.has(o.tipo):
 			continue
-		if o.id == id_pista:
-			for g in o.get("gatilhos",[]):
-				if g.tipo == "ler":
-					var lado := Vector2i(o.x+g.dx,o.y+g.dy+1)
-					if not s.lay.bloqueada(lado) and s.lay.gatilho(lado).is_empty():
-						pista = lado
-						nome_pista = "Barco de Teo" if o.tipo == "barco" else "Caixote de Lúcia"
 		var sede: bool=o.tipo in SEDES
 		if not sede and o.tipo not in World.Paisagem.COPAS:
 			continue
@@ -100,14 +97,17 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 	_botao("aqui","Eu",Vector2(388,68),Vector2(28,28),centrar)
 	_botao("texto","Aa",Vector2(388,100),Vector2(28,28),alternar_nomes)
 	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),menu._ir.bind("rotas"))
-	pistas_capitulo = Origens.continuacao(s).get("alvos",[])
+	pistas_capitulo = Origens.pontos_iniciais(s) if Origens.antes_da_casa(s) else Origens.continuacao(s).get("alvos",[])
 	if not pistas_capitulo.is_empty():
 		pista=pistas_capitulo[0].celula
 		nome_pista=pistas_capitulo[0].nome
 		for i in pistas_capitulo.size():
 			var duplo:=pistas_capitulo.size()>1
 			var inicio:=162 if duplo else 212
-			_botao("pista" if i==0 else "pista2","Pista "+str(i+1) if duplo else "Pista",Vector2(inicio+55*i,174),Vector2(51,24),ver_pista.bind(i))
+			var texto:="Pista "+str(i+1) if duplo else "Pista"
+			if Origens.antes_da_casa(s):
+				texto=String(pistas_capitulo[i].nome).get_slice(" ",0)
+			_botao("pista" if i==0 else "pista2",texto,Vector2(inicio+55*i,174),Vector2(51,24),ver_pista.bind(i))
 	elif pista.x >= 0:
 		_botao("pista","Pista",Vector2(212,174),Vector2(54,24),ver_pista)
 	legenda=Estilo.rotulo(menu.corpo,menu.fonte,Vector2(0,181),"",OURO)
@@ -176,22 +176,41 @@ func _draw() -> void:
 		draw_circle(p,1.6,OURO)
 	etiquetas.clear()
 	if nomes:
+		var janela := Rect2(Vector2.ZERO,size)
 		var ocupados: Array[Rect2]=[]
-		for id in alvos:
+		# A pista pode ficar ao lado do destino, como na medição da Foz.
+		# Reservar os símbolos antes de posicionar qualquer nome.
+		for c in alvos.values():
+			ocupados.append(Rect2(tela(c)-Vector2(3,3),Vector2(6,6)))
+		ocupados.append(Rect2(tela(jogador)-Vector2(5,5),Vector2(10,10)))
+		var ordem := alvos.keys()
+		if alvo.x>=0:
+			ocupados.append(Rect2(tela(alvo)-Vector2(6,6),Vector2(12,12)))
+			var foco: Variant = alvos.find_key(alvo)
+			if foco != null:
+				ordem.erase(foco)
+				ordem.push_front(foco)
+		for id in ordem:
 			if escala<6 and not NOMES.has(id):
+				continue
+			var p:=tela(alvos[id])
+			if not janela.has_point(p):
 				continue
 			var txt:String=NOMES.get(id,Guia.NOMES[id]) if escala<6 else Guia.NOMES[id]
 			var largura:float=menu.fonte.get_string_size(txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x
-			var p:=tela(alvos[id])
-			if not Rect2(Vector2.ZERO,size).has_point(p):
-				continue
-			for dy in [11.0,-5.0]:
-				var q:=Vector2(clampf(p.x-largura/2,2,size.x-largura-2),p.y+dy).round()
-				var area:=Rect2(q-Vector2(1,9),Vector2(largura+2,12))
-				if not Rect2(Vector2.ZERO,size).encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
+			var tam:=Vector2(ceilf(largura)+4,13)
+			var x:=clampf(p.x-tam.x/2,0,size.x-tam.x)
+			var y:=clampf(p.y-tam.y/2,0,size.y-tam.y)
+			# Um segundo afastamento curto preserva nomes em grupos densos.
+			for pos:Vector2 in [Vector2(x,p.y+4), Vector2(x,p.y+8),
+					Vector2(x,p.y-4-tam.y), Vector2(x,p.y-8-tam.y),
+					Vector2(p.x+6,y), Vector2(p.x-6-tam.x,y)]:
+				var area:=Rect2(pos.round(),tam)
+				if not janela.encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
 					continue
 				ocupados.append(area)
 				etiquetas[id]=area
+				var q:=area.position+Vector2(2,9)
 				draw_string_outline(menu.fonte,q,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8,3,TINTA)
 				draw_string(menu.fonte,q,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("fff3cc"))
 				break

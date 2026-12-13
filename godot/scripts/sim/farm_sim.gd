@@ -1021,6 +1021,9 @@ func contexto() -> Dictionary:
 		var leitura := {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": String(g.get("texto", ""))}
 		if tool_name() == "mao" and MemoriasLugar.pendente(prog.stats,String(g.get("obj",""))):
 			leitura["detalhe_hud"] = "Anotar memória do lugar"
+			if Progresso.Origens.antes_da_casa(self) and g.obj == Progresso.Origens.PISTAS[avatar]:
+				leitura.rotulo = Progresso.Origens.ROTAS[avatar].acao
+				leitura.detalhe_hud = Progresso.Origens.TITULOS[avatar]
 		Capitulos.leitura(self,String(g.get("obj","")),leitura)
 		return leitura
 	if g.get("tipo", "") == "remessa":

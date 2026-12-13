@@ -43,7 +43,7 @@ static func abrir(m:CanvasLayer) -> void:
 	_texto(m,Vector2(62,22),Vector2(246,26),arco.resumo if not segunda else "Depois de “"+Origens.TITULOS[s.avatar]+"”")
 	Estilo.botao(m.corpo,m.fonte,Vector2(323,0),Vector2(91,22),"Diário",m._ir.bind("diario"),false).name="voltar_diario"
 	var cabecalho:="Próximo passo"
-	var texto:String=arco.pista
+	var texto:String=Origens.primeiro_passo(s) if Origens.antes_da_casa(s) else arco.pista
 	if not legado.is_empty():
 		cabecalho=legado.titulo
 		texto=legado.texto
@@ -70,7 +70,7 @@ static func abrir(m:CanvasLayer) -> void:
 	for i in itens.size():
 		_texto(m,Vector2(4+(i%2)*207,120+(i/2)*17),Vector2(203,16),itens[i])
 	Estilo.botao(m.corpo,m.fonte,Vector2(0,170),Vector2(80,24),"Cartas",m._abrir_correio,false).name="origem_cartas"
-	var pontos:Array=cap.get("alvos",[])
+	var pontos:Array=Origens.pontos_iniciais(s) if Origens.antes_da_casa(s) else cap.get("alvos",[])
 	if not pontos.is_empty():
 		for i in pontos.size():
 			Estilo.botao(m.corpo,m.fonte,Vector2(86+166*i,170),Vector2(162,24),"Ver "+pontos[i].nome,_prever.bind(m,i),false).name="origem_alvo_"+str(i)
