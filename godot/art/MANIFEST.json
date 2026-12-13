@@ -22442,6 +22442,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "One mature Madagascar citrus orange tree without fruit, broad irregular asymmetric crown, lower branch on the left and a"
+  },
+  "candidatos/mm44/citros_jovem_mm44": {
+   "file": "art_candidatos/mm44/citros_jovem_mm44.png",
+   "w": 26,
+   "h": 44,
+   "sha256": "9e535791674ac04de47222c566f2699436d3e00cfa68f2de7c634744885fab3d",
+   "pixellab_job": "H2_citros_jovem_mm44:sync",
+   "ledger_id": "H2_citros_jovem_mm44",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "A single young Madagascar sweet orange sapling, slim upright cinnamon trunk with a fork and very short compact root at b"
   }
  },
  "verificacao_mm27": {
