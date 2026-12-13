@@ -1,0 +1,6 @@
+# MM43 | Galinheiro e pomar
+Base exata da57fb8736f697b8db16e895c699c74dfc53981f. [Vista nativa](evidencias/mm43/base_patio_1x.png) e [zoom 2×](evidencias/mm43/base_patio_2x.png) antes de qualquer pedido. Godot 4.6.3, dia 68 às 11h15, sol, câmera (288,162), área lógica 576×324. Dois animais em circulação.
+
+Régua executável conferida. Grade 16, protagonista 26–30 px de altura, casa 106×87, G8 90×69. Fachada de 72–100 × 64–100 px apoiada em y=128 na faixa x=272..367. Manter ovo em (18,7), ração em (19,7) e (20,7), aves em (21,7), saída (21,8). A porta humana fica livre. A árvore adulta mede hoje 42×54 e a faixa é 36–56 × 52–80. O pé de pomar1 é (440,64), colisão na célula (27,3). Toque só na parte opaca ao alcance.
+
+H2 antes da rodada, arquitetura 6/45 e vegetação 7/30. Saldo autenticado 828,6 e reserva 300. Sem entrada reservada ou submetida entre os 471 registros. Três IDs históricos de terreno da MM33 já liquidados retornaram 404 na consulta individual. Não há listagem global de jobs no contrato usado. Dois ensaios sem gasto validados para Pixflux a um crédito por chamada. Gabarito estrutural v2 de 96 px e paletas autorais autorizadas por família, sem envio da casa ou das recusadas.
