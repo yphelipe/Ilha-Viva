@@ -41,6 +41,9 @@ func rodar():
 	await create_timer(0.25).timeout
 	var anteriores: Dictionary=m.alvos.duplicate()
 	var costa: Dictionary=s.lay.mundo.destinos.duplicate()
+	for id in ["ponta","mirante","bosque_ponta"]:
+		var c: Vector2i = Vector2i(s.lay.mundo.destinos[id][0],s.lay.mundo.destinos[id][1])
+		conferir(m.alvos.get(id)==c and anteriores.erase(id) and costa.erase(id),"MM56 destino "+id)
 	conferir(m.alvos.get("secador")==Vector2i(70,64) and anteriores.erase("secador") and costa.erase("secador"),"posição do secador")
 	conferir(m.alvos.get("casa_redes")==Vector2i(88,63) and anteriores.erase("casa_redes") and costa.erase("casa_redes"),"posição da Casa das Redes")
 	conferir(costa.size()==27 and anteriores.size()==29 and anteriores.has_all(costa.keys()),"27 destinos e as duas paradas de leitura")
@@ -50,7 +53,7 @@ func rodar():
 	for novo in ["travessia","viveiro","entregas"]:
 		conferir(anteriores.erase(novo), "destino da costa "+novo)
 	conferir(anteriores.size()==23 and anteriores.has_all(G.PARADAS.keys()),"21 destinos e as duas paradas de leitura")
-	conferir(s.lay.mundo.destinos.size()==29 and m.alvos.size()==31 and m.alvos.size()==G.NOMES.size(),"29 destinos e as duas paradas de leitura")
+	conferir(s.lay.mundo.destinos.size()==32 and m.alvos.size()==34 and m.alvos.size()==G.NOMES.size(),"29 destinos e as duas paradas de leitura")
 	conferir(m.jogador==s.celula() and m.base!=null,"posição real")
 	var espacos: Array[Rect2]=[]
 	for aba in UI.ABAS:
@@ -123,6 +126,17 @@ func rodar():
 	var botoes: Array[Rect2] = []
 	for id in G.NOMES:
 		var b: Button = menu.find_child("rota_"+id,true,false)
+		if b == null:
+			var proximo: Button = menu.find_child("rotas_proxima",true,false)
+			conferir(proximo != null and not proximo.disabled, "paginação acessível "+id)
+			if proximo == null or proximo.disabled:
+				continue
+			proximo.pressed.emit()
+			botoes.clear()
+			b = menu.find_child("rota_"+id,true,false)
+		conferir(b != null, "botão presente "+id)
+		if b == null:
+			continue
 		var r := b.get_rect()
 		conferir(not b.disabled and Rect2(Vector2.ZERO,menu.corpo.size).encloses(r),"Botão de destino "+id)
 		for outro in botoes:
