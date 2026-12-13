@@ -43,6 +43,8 @@ func rodar() -> void:
 	check(A.crescer_pintos([0],0,1,false).jovens == [1], "regra de carreira legada preservada")
 
 	var s = nova()
+	coop(s)
+	check(s.contexto().rotulo == "Galinheiro vazio", "galinheiro inicial não informa galinhas inexistentes")
 	s.pintos = [D.DIAS_PINTO - 1]
 	coop(s)
 	s.inv.racao = 0
@@ -56,6 +58,10 @@ func rodar() -> void:
 	check(s.contexto().tipo == "alimentar" and s.contexto().ok, "cocho permite alimentar cria mesmo sem adultas")
 	check(s.usar().ok and s.pintos_alimentados == 1 and int(s.inv.racao) == 1, "consome exatamente uma porção")
 	check(s.racao_pendente_aves() == 0 and not s.usar().ok and int(s.inv.racao) == 1, "não cobra duas vezes")
+	check(s.contexto().rotulo.begins_with("Pintinho"), "porta reconhece crias sem adultas")
+	s.pos = F._centro(Vector2i(19,8))
+	check(s.contexto().rotulo == "Cocho · bando alimentado", "ração das crias não aparece como cocho vazio")
+	coop(s)
 	var ficha: Dictionary = s.status_crias()
 	check(ficha.pintos == 1 and ficha.alimentados == 1 and ficha.noites_ate_adulto == 1, "ficha mostra crescimento e alimentação")
 	# Coexistência com v14 (estoque) e roundtrip do JSON.

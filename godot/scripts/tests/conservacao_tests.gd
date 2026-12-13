@@ -22,7 +22,48 @@ func reabrir(s):
 	check(s.salvar(SLOT) and t.carregar(SLOT) == "", "reabrir " + F.validar(s.para_dict()))
 	return t
 
+func _pomar_e_ninho() -> void:
+	var s = F.new()
+	s.day = 68
+	s.loc = "fazenda"
+	s.pos = F._centro(Vector2i(27,4))
+	s.tool_idx = D.TOOLS.find("mao")
+	s.facing = "cima"
+	check(s.contexto().tipo == "colher_fruta" and s.nivel("coleta") == 0, "pomar no alcance")
+	s.inv.laranja = MAX - 1
+	var antes: Dictionary = s.para_dict()
+	check(s.usar().motivo == "limite_quantidade" and s.para_dict() == antes, "duas laranjas exigem espaço para todo o lote")
+	s = reabrir(s)
+	check(s.fruta_disponivel("pomar1") and s.inv.laranja == MAX - 1, "a recarga preserva a safra recusada")
+	s.inv.laranja -= 1
+	check(s.usar().ok and s.inv.laranja == MAX and s.xp.coleta == 3, "colhe exatamente uma vez no limite")
+	s = reabrir(s)
+	check(not s.fruta_disponivel("pomar1") and not s.usar().ok and s.xp.coleta == 3, "reabertura sem fruta ou XP em dobro")
+	# Uma data impossível não deve impedir a próxima safra nem alterar a partida aberta.
+	var salvo: Dictionary = s.para_dict()
+	for errado in [69, -1, 0, 1.5, true, "68", INF]:
+		var d := salvo.duplicate(true)
+		d.flores.pomar1 = errado
+		check(s.de_dict(d) != "" and s.para_dict() == salvo, "dia de coleta inválido recusado antes da carga " + str(errado))
+	var antigo := salvo.duplicate(true)
+	antigo.erase("flores")
+	check(F.validar(antigo) == "", "partida sem histórico de coleta continua compatível")
+	var fracao := salvo.duplicate(true)
+	fracao.alimentadas = 1.5
+	check(s.de_dict(fracao) != "" and s.para_dict() == salvo, "fração de ave alimentada recusada sem mutação")
+	s.pos = F._centro(Vector2i(18,8))
+	s.ovos_prontos = 2
+	s.inv.ovo = MAX - 1
+	check(not s.usar().ok, "coleta parcial de ovos recusada")
+	s = reabrir(s)
+	check(s.ovos_prontos == 2 and s.inv.ovo == MAX - 1, "ovos guardados no ninho na reabertura")
+	s.inv.ovo -= 1
+	check(s.usar().ok and s.ovos_prontos == 0 and s.inv.ovo == MAX, "ovos cabem após liberar espaço")
+	s = reabrir(s)
+	check(s.ovos_prontos == 0 and s.inv.ovo == MAX, "ninho não duplica a coleta ao reabrir")
+
 func rodar() -> void:
+	_pomar_e_ninho()
 	var s = F.new()
 	var inicial: Dictionary = s.para_dict()
 	for ruim in [true, "1", -1, 1.5, NAN, INF, MAX + 1, null]:

@@ -476,7 +476,7 @@ func _save_v3() -> void:
 	var s = _novo()
 	s.xp.pesca = 40; s.xp.culinaria = 15; s.felicidade = 9
 	s.chocando = [2]; s.pintos = [1]; s.pescas = 7
-	s.flores_colhidas = {"f1": 3}
+	s.flores_colhidas = {"f1": s.day}
 	s.inv.truta = 2
 	s.conversar_com("teo"); s.inv.nabo = 1
 	var d: Dictionary = s.para_dict()
