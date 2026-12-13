@@ -53,7 +53,11 @@ def conferir(d):
     assert len(d['objects']) == 943
     assert d['objects'][-1] == dict(id='triagem_pomar', tipo='triagem_pomar',
                                     x=25, y=4, bloqueia=[[0,0],[1,0]], gatilhos=[])
-    mm48 = dict(d, objects=d['objects'][:-1])
+    mm48 = dict(d, objects=d['objects'][:-1], mundo=json.loads(json.dumps(m)))
+    assert mm48['mundo']['destinos'].pop('secador') == [70,64]
+    for regiao in mm48['mundo']['regioes'].values():
+        if 'secador' in regiao['destinos']:
+            regiao['destinos'].remove('secador')
     assert sha(mm48) == 'aa122583e8040c9891bbf3277ca881b019f9d080058781aafc6a847ac12350a3'
     linhas = d['rows'][:56]
     agua = m['agua'][:56]
@@ -88,8 +92,8 @@ def conferir(d):
     assert sha(d['objects'][:931]) == '18faffd6b36300377cbd114d1b1d2b5743055e3f71cf67f27ebbcf6c87b16415'
     assert Counter(''.join(agua47).replace('.','')) == dict(S=3612,R=85,L=43,N=37)
     assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3495,R=85,L=43,N=37)
-    assert len(m['destinos']) == 28 and m['destinos']['casa_redes'] == [88,63]
-    anteriores = {k:v for k,v in m['destinos'].items() if k != 'casa_redes'}
+    assert len(m['destinos']) == 29 and m['destinos']['casa_redes'] == [88,63]
+    anteriores = {k:v for k,v in m['destinos'].items() if k not in ('casa_redes','secador')}
     assert sha(anteriores) == 'eaec6e914849870388c1ca3b01c9eba6e795eae921358a0befa522dcbd76ba90'
     feira = {'baixio':[59,62], 'banca_mares':[66,65], 'mesa_mares':[74,61]}
     costa = {k:v for k,v in anteriores.items() if k not in feira}
@@ -103,7 +107,7 @@ def conferir(d):
     n = 0
     for obras,irrigacao,recursos in product(configuracoes(projetos),[False,True],[False,True]):
         dist = alcance(d,obras,irrigacao,recursos)
-        assert {(25,5), (26,5)} <= dist.keys()
+        assert {(25,5), (26,5), (74,17), (45,18), (43,45), (70,64), (71,64)} <= dist.keys()
         assert not {(25,4), (26,4)} & dist.keys()
         for nome,c in m['destinos'].items():
             assert tuple(c) in dist, (nome,obras,irrigacao,recursos)

@@ -360,6 +360,13 @@ func _mirar_solo(p: Vector2) -> Callable:
 		# em frente. A cozinha conserva o centro e o pomar conserva as copas.
 		var pe:Vector2i=sim.celula()
 		var frente:=pe+Vector2i.UP
+		if c in [sim.Secador.ESQ,sim.Secador.DIR] and pe==c+Vector2i.UP:
+			return _tocar_secador.bind(c,sim.day,sim.get_instance_id(),sim.Secador.estado(sim),sim.Secador.ciclos(sim))
+		# O corpo pode cobrir a base. A parte alta aceita o mesmo gesto,
+		# sem ampliar o alcance físico nem tomar a leitura da esquerda.
+		if frente in sim.Queijaria.POSTOS and c in [frente,frente+Vector2i.UP]:
+			if sim.lay.objeto_em(frente)==sim.Queijaria.POSTOS[frente] and sim.lay.gatilho(frente).is_empty():
+				return _tocar_queijaria.bind(frente,sim.day,sim.get_instance_id(),sim.Queijaria.estado(sim),int(sim.prog.stats.get(sim.Queijaria.TOTAL,0)))
 		if frente in [sim.Frutos.TRIAGEM,sim.Frutos.CESTA,sim.Frutos.BANCA,sim.Frutos.PEDIDO]:
 			if c.x==frente.x and c.y in [frente.y-1,frente.y]:
 				return _manejar_perto.bind(frente,pe,sim.day)
@@ -384,6 +391,17 @@ func _manejo_protegido(alvo: Vector2i) -> bool:
 			and _manejo_recente.sim == sim.get_instance_id() and _manejo_recente.dia == sim.day \
 			and _manejo_recente.local == sim.loc and _manejo_recente.alvo == alvo
 
+func _tocar_secador(alvo:Vector2i, dia:int, origem:int, fase:String, lotes:int) -> void:
+	# Uma coleta seguida de outro toque pendente não pode gastar mais insumos.
+	if sim.get_instance_id()!=origem or sim.Secador.estado(sim)!=fase or sim.Secador.ciclos(sim)!=lotes:
+		return
+	_manejar_perto(alvo,alvo+Vector2i.UP,dia)
+
+func _tocar_queijaria(alvo:Vector2i, dia:int, origem:int, fase:String, lotes:int) -> void:
+	if sim.get_instance_id()!=origem or sim.Queijaria.estado(sim)!=fase or int(sim.prog.stats.get(sim.Queijaria.TOTAL,0))!=lotes:
+		return
+	_manejar_perto(alvo,alvo+Vector2i.DOWN,dia)
+
 func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int, mare: int = -1) -> void:
 	if mare >= 0 and mare != int(sim.Mares.alta(sim)):
 		return
@@ -398,7 +416,7 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int, mare: int = -1) 
 		return
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
 	# a ação de outro alvo ou pagar uma segunda vez.
-	if (String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
+	if (String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
 		_agir()
 	elif alvo==Vector2i(18,7):
 		if ctx.tipo=="ovos":
@@ -458,7 +476,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if (ctx.tipo in ["alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
+	if (ctx.tipo in ["alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
@@ -506,7 +524,7 @@ func _aplicar(ctx: Dictionary) -> void:
 	var r: Dictionary = sim.usar()
 	if OS.has_feature("android") and OS.is_debug_build() and r.ok and r.tipo in ["lavrar","plantar","regar"]:
 		_ultimo_cultivo_android=r.tipo
-	if r.ok and (r.tipo in ["ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("frutos_")):
+	if r.ok and (r.tipo in ["ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_")):
 		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
 	if r.ok and r.tipo in ["lavrar","colher","regar"]:
@@ -584,7 +602,7 @@ func _aplicar(ctx: Dictionary) -> void:
 			msg=ctx.nome_zebu+" · escovação concluída"
 		elif String(r.tipo) == "colher":
 			msg = "+1 " + String(Defs.CROPS[String(ctx.cultura_colhida)].nome).to_lower()
-		if r.tipo in RETORNO_CAMPO or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("frutos_"):
+		if r.tipo in RETORNO_CAMPO or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_"):
 			hud.retorno_campo(msg)
 		else:
 			hud.aviso(msg, tela + Vector2(-14, -40))
@@ -593,8 +611,8 @@ func _aplicar(ctx: Dictionary) -> void:
 			_novo_dia()
 	elif r.motivo != "nada_aqui":
 		audio.tocar("nao", -6.0, false)
-		var erro := String(ctx.rotulo) if ctx.tipo in ["porteira","viveiro_info","mares_info","redes_info","frutos_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
-		if ctx.tipo in RETORNO_CAMPO:
+		var erro := String(ctx.rotulo) if ctx.tipo in ["porteira","viveiro_info","mares_info","redes_info","frutos_info","secador_info","queijaria_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
+		if ctx.tipo in RETORNO_CAMPO or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_"):
 			hud.retorno_campo(erro)
 		else:
 			hud.aviso(erro, tela + Vector2(-24, -40))
@@ -918,6 +936,15 @@ func _novo_dia() -> void:
 	if not _modo_captura():
 		texto += " - salvo" if salvo else " - falha ao salvar"
 	hud.aviso(texto, Vector2(190, 100))
+	# Avisos de conclusão coexistem no mesmo amanhecer. A consulta
+	# permanente fica nas rotas, inclusive depois de carregar a partida.
+	var prontos:=PackedStringArray()
+	if sim.Queijaria.estado(sim)=="pronto" and sim.day==sim.prog.stats[sim.Queijaria.INICIO]+sim.Queijaria.NOITES:
+		prontos.append("Queijo pronto na prensa")
+	if sim.Secador.estado(sim)=="pronto" and sim.day==sim.prog.stats[sim.Secador.DATA]+1:
+		prontos.append("Secador · "+sim.Secador.RECEITAS[sim.Secador.receita(sim)].produto)
+	if not prontos.is_empty():
+		hud.aviso("   /   ".join(prontos),Vector2(123,82))
 	if not sim.ultima_entrega.is_empty():
 		hud.aviso("Suas compras chegaram", Vector2(190, 118))
 	if sim.perdas_estacao > 0:

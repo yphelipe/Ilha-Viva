@@ -1,5 +1,9 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## MM50 | Produção na vila e no cais
+
+Um comando de prensar podia voltar a ser válido após a venda. A reprodução consumia outra unidade. Vincular a ação ao dia e ao número de entregas impediu o débito. O teste negativo preserva o estado inteiro e o toque superior mantém o pé na posição de serviço. [Regras e provas](MM50_PRODUCAO.md).
+
 Cada registro deve conter data, fonte, fato observado, inferência, decisão/teste e veredito. Regras de Yan são superiores às propostas técnicas; não se confundir aprendizado documental com treino do modelo.
 
 ## 08/12/2026 | MM09 | v1.0

@@ -959,11 +959,18 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c==Queijaria.PRENSA or c==Queijaria.LOJA or c==Queijaria.RANCHO:
+		var queijaria:=Queijaria.contexto(self,c)
+		if not queijaria.is_empty():
+			return queijaria
 	if c.y==Frutos.TRIAGEM.y or c.y==Frutos.BANCA.y:
 		var frutos:=Frutos.contexto(self,c)
 		if not frutos.is_empty():
 			return frutos
 	if c.y >= Viveiro.TRAVESSIA.y:
+		var secador:=Secador.contexto(self,c)
+		if not secador.is_empty():
+			return secador
 		var redes:=Redes.contexto(self,c)
 		if not redes.is_empty() and (c==Redes.BANCA or facing=="cima"):
 			return redes
@@ -1341,8 +1348,10 @@ func folhas_em(c: Vector2i) -> bool:
 	return day - int(prog.stats.get("folhas_"+FOLHAS[c],0)) >= REPOSICAO
 
 const Viveiro = preload("res://scripts/sim/viveiro_comunitario.gd")
+const Secador = preload("res://scripts/sim/secador.gd")
 const Mares = preload("res://scripts/sim/feira_mares.gd")
 const Redes = preload("res://scripts/sim/casa_redes.gd")
+const Queijaria = preload("res://scripts/sim/queijaria.gd")
 const Frutos = preload("res://scripts/sim/frutos_vila.gd")
 const Passagens = preload("res://scripts/sim/passagens_roca.gd")
 
@@ -1358,10 +1367,14 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo.begins_with("queijaria_"):
+		return Queijaria.usar(self,ctx)
 	if tipo.begins_with("frutos_"):
 		return Frutos.usar(self,ctx)
 	if tipo.begins_with("redes_"):
 		return Redes.usar(self,ctx)
+	if tipo.begins_with("secador_"):
+		return Secador.usar(self,ctx)
 	if tipo.begins_with("mares_"):
 		return Mares.usar(self,ctx)
 	if tipo.begins_with("viveiro_"):
@@ -3026,10 +3039,14 @@ static func validar(d: Variant) -> String:
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
 	if not Viveiro.validar(dados,int(d.dia)):
 		return "estado do viveiro comunitário inválido"
+	if not Queijaria.validar(dados,int(d.dia)):
+		return "estado da queijaria inválido"
 	if not Frutos.validar(dados,int(d.dia)):
 		return "estado da banca de laranjas inválido"
 	if not Redes.validar(dados,int(d.dia)):
 		return "estado da Casa das Redes inválido"
+	if not Secador.validar(dados,int(d.dia)):
+		return "estado do secador inválido"
 	if not Mares.validar(dados,int(d.dia)):
 		return "estado da feira das marés inválido"
 	for chave in ["porteira_aves","nabos_lucia","fala_nabos"]:

@@ -46,3 +46,25 @@ done
 if [[ -n "${2:-}" && -n "$base" ]]; then
     mv "$base" "$2"
 fi
+
+# O código 1 representa meta pendente, o 2 representa falha na medição.
+# O APK parcial ainda precisa passar pela validação normal do Android.
+if [[ -f dist/Fazenda.apk ]]; then
+    if [[ -n "${2:-}" && -f "$2" && -n "$base" ]]; then
+        resultado=0
+        env -u GH_TOKEN python3 -B tools/meta_expansao_mm50.py dist/Fazenda.apk --base "$2" > "$destino/expansao.json" || resultado=$?
+        if (( resultado > 1 )); then exit "$resultado"; fi
+        env -u GH_TOKEN python3 -B - "$destino/expansao.json" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as arquivo:
+    r = json.load(arquivo)
+estado = "candidata, validar uso em jogo" if r["meta_atingida"] else "parcial"
+print(f"::notice title=Expansão {estado}::APK {r['candidato']['bytes']} bytes, "
+      f"diferença física {r['delta_apk']:+d}, estimativa de conteúdo {r['delta_util']:+d}, "
+      f"faltam pelo menos {max(r['faltam_apk'], r['faltam_util'])} bytes. "
+      "O tamanho não comprova a jogabilidade.")
+PY
+    else
+        echo "::warning::Expansão parcial. Falta a referência MM48 verificável."
+    fi
+fi

@@ -59,6 +59,9 @@ func rodar() -> void:
 	for voz in m.find_children("*","AudioStreamPlayer",true,false):
 		voz.stop()
 		voz.stream=null
+	await create_timer(0.35).timeout
 	m.queue_free()
 	await process_frame
+	await process_frame
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(arquivo))
 	quit()

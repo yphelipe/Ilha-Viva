@@ -41,6 +41,7 @@ func rodar():
 	await create_timer(0.25).timeout
 	var anteriores: Dictionary=m.alvos.duplicate()
 	var costa: Dictionary=s.lay.mundo.destinos.duplicate()
+	conferir(m.alvos.get("secador")==Vector2i(70,64) and anteriores.erase("secador") and costa.erase("secador"),"posição do secador")
 	conferir(m.alvos.get("casa_redes")==Vector2i(88,63) and anteriores.erase("casa_redes") and costa.erase("casa_redes"),"posição da Casa das Redes")
 	conferir(costa.size()==27 and anteriores.size()==29 and anteriores.has_all(costa.keys()),"27 destinos e as duas paradas de leitura")
 	for nome in ["baixio","banca_mares","mesa_mares"]:
@@ -49,7 +50,7 @@ func rodar():
 	for novo in ["travessia","viveiro","entregas"]:
 		conferir(anteriores.erase(novo), "destino da costa "+novo)
 	conferir(anteriores.size()==23 and anteriores.has_all(G.PARADAS.keys()),"21 destinos e as duas paradas de leitura")
-	conferir(s.lay.mundo.destinos.size()==28 and m.alvos.size()==30 and m.alvos.size()==G.NOMES.size(),"28 destinos e as duas paradas de leitura")
+	conferir(s.lay.mundo.destinos.size()==29 and m.alvos.size()==31 and m.alvos.size()==G.NOMES.size(),"29 destinos e as duas paradas de leitura")
 	conferir(m.jogador==s.celula() and m.base!=null,"posição real")
 	var espacos: Array[Rect2]=[]
 	for aba in UI.ABAS:

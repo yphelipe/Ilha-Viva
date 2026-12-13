@@ -18,6 +18,24 @@ provar() {
     grep -q "^$marca" "$log"
 }
 
+python3 -B tools/test_meta_expansao_mm50.py
+export VISTA50="$out/secador"
+mkdir -p "$VISTA50"
+provar vistas_secador_mm50 VISTAS_SECADOR_MM50_OK
+provar queijaria_mm50 QUEIJARIA_MM50_OK
+provar guia_queijaria_mm50 GUIA_QUEIJARIA_MM50_OK
+for pessoa in feminino masculino; do
+    for oficina in queijaria secador; do
+        caso="percurso_${oficina}_mm50"
+        log="$out/$caso-$pessoa.log"
+        tela=16x9
+        if [ "$pessoa" = masculino ]; then tela=alongada; fi
+        ROTA_AVATAR="$pessoa" TELA_MM50="$tela" XDG_DATA_HOME="$dados/$caso-$pessoa" timeout 110 "$GODOT" --headless --path godot -s "$PWD/tools/$caso.gd" 2>&1 | tee "$log"
+        grep -q "^PERCURSO_${oficina^^}_MM50_OK .*avatar=$pessoa " "$log"
+        if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
+    done
+done
+
 provar derivar_pomar1_mm45 DERIVADOS_POMAR1_OK
 provar patio_mm45 PATIO_MM45_OK
 provar viveiro_estado_mm45 VIVEIRO_ESTADO_MM45_OK

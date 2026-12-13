@@ -8,7 +8,7 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul","cozinha":"Cozinha da praça",
 	"travessia":"Travessia alta","viveiro":"Viveiro da Foz","entregas":"Entregas da Foz",
 	"baixio":"Baixio","banca_mares":"Banca da feira","mesa_mares":"Mesa da maré",
-	"casa_redes":"Casa das Redes"}
+	"casa_redes":"Casa das Redes","secador":"Secador do cais"}
 const MARES := ["baixio","banca_mares","mesa_mares"]
 const COSTA := ["travessia","viveiro","entregas"]
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}
@@ -86,6 +86,8 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 			var ferramenta := "regador" if f.etapa=="Regar" else "mão"
 			return "Horta · "+RUMOS[f.c-c]+" · "+ferramenta
 	if passos == 0:
+		if destino == "secador":
+			return "Chegou · Mão para baixo"
 		if destino == MARCA and ao_chegar != "":
 			return ao_chegar
 		return "Chegou · Mão para cima" if PARADAS.has(destino) or destino in COSTA or destino in MARES or destino=="casa_redes" else "Chegou · " + nome()

@@ -1,5 +1,9 @@
 # Diretriz global de qualidade | Stardew Valley melhorado
 
+## MM50 | Produção na vila e no cais
+
+Conferir os dois percursos com toque na cena principal e os dois avatares. Medir o conteúdo contra a MM48, verificar a abertura Android e separar teste técnico de aceite visual. [Regras e provas](MM50_PRODUCAO.md).
+
 ## Decisão obrigatória de Yan, 08/12/2026 (horário de Brasília)
 
 O nível de qualidade de Stardew Valley, melhorado, é requisito do **jogo completo**: jogabilidade, direção artística, conteúdo, sistemas, narrativa, áudio, controles, estabilidade, profundidade, progressão e experiência a longo prazo. Não é apenas uma meta gráfica e não é opcional. Vale para Claude, Jarbas, Codex e qualquer agente, em toda retomada.

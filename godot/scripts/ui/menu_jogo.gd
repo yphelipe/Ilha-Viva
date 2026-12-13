@@ -97,7 +97,7 @@ func _ir(id: String) -> void:
 		_parar_cancao()
 	if id != "ria":
 		confirmar_flor = false
-	if id == "rotas" and aba not in ["mares","redes"]:
+	if id == "rotas" and aba not in ["mares","redes","secador","queijaria"]:
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
 	_limpa()
@@ -127,6 +127,8 @@ func _ir(id: String) -> void:
 			mapa.montar(self,mapa_base)
 		"rotas": _rotas()
 		"mares": preload("res://scripts/ui/guia_mares.gd").abrir(self)
+		"secador": preload("res://scripts/ui/guia_secador.gd").abrir(self)
+		"queijaria": preload("res://scripts/ui/guia_queijaria.gd").abrir(self)
 		"redes": preload("res://scripts/ui/guia_redes.gd").abrir(self)
 		"voltas": _voltas()
 		"composto": _compostagem()
@@ -1321,13 +1323,17 @@ func _rotas() -> void:
 	Estilo.rotulo(corpo,fonte,Vector2(0,16),"Escolha um destino. A direção e a distância aparecem sob o relógio.")
 	var i := 0
 	for id in Guia.NOMES:
-		var pos := Vector2((i%4)*104,29+(i/4)*22)
+		var pos := Vector2((i%4)*104,29+(i/4)*19)
 		var acao:=_ir.bind("redes") if id=="casa_redes" else _guiar.bind(id)
-		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,21),Guia.NOMES[id],acao,false)
+		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,18),Guia.NOMES[id],acao,false)
 		b.name = "rota_" + id
 		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
 		i += 1
 	Estilo.botao(corpo,fonte,Vector2(174,-4),Vector2(108,19),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
+	var obra:={"inicio":"Obra do cais","base":"Cobrir secador","livre":"Secador","secando":"Secando","pronto":"Recolher no cais"}
+	var queijo:={"oficina":"Queijaria","livre":"Prensa livre","curando":"Queijo em cura","pronto":"Queijo pronto","cesta":"Entregar queijo"}
+	Estilo.botao(corpo,fonte,Vector2(0,183),Vector2(100,20),obra[sim.Secador.estado(sim)],_ir.bind("secador"),false).name="abrir_secador"
+	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),queijo[sim.Queijaria.estado(sim)],_ir.bind("queijaria"),false).name="abrir_queijaria"
 	Estilo.botao(corpo,fonte,Vector2(208,183),Vector2(100,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
 	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
 

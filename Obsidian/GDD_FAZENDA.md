@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM50 | Produção na vila e no cais
+
+A prensa usa duas noites e um queijo fresco. A mercearia remunera melhor, o rancho também entrega ração. O secador processa milho ou laranja durante a noite. Uma bandeja por vez. A rota informa o estágio. [Regras e provas](MM50_PRODUCAO.md).
+
 ## Direção de Yan em 13/12/2026 | Expansão jogável
 
 A base fixa é o APK assinado ARM64 offline em paisagem da MM48, bafea32, **40.660.407 bytes**. Uma expansão completa exige pelo menos **+20.000.000 bytes líquidos de conteúdo jogável** no mesmo perfil e **60.660.407 bytes** físicos no primeiro alvo. Manter a compressão. A base não muda entre testes. Excluir áudio, código nativo da engine, metadados, duplicatas, mídia de teste, material sem uso e conteúdo inacessível. Não inflar arquivos. Medir a diferença física e demonstrar separadamente o conteúdo elegível, seu uso e a lacuna. Em dúvida, registrar o limite da medição e classificar como parcial.

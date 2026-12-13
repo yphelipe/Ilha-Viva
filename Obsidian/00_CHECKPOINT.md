@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM50 | Produção na vila e no cais
+
+Base b9ccc4c. Dois ciclos de produção com percursos locais, toque, save e avisos. A expansão continua parcial até cumprir 20 MB líquidos, tamanho físico e provas de jogo. A referência permanece a MM48. [Regras e provas](MM50_PRODUCAO.md).
+
 ## Direção de Yan em 13/12/2026 | Expansão jogável
 
 A base fixa é o APK assinado ARM64 offline em paisagem da MM48, bafea32, **40.660.407 bytes**. Uma expansão completa exige pelo menos **+20.000.000 bytes líquidos de conteúdo jogável** no mesmo perfil e **60.660.407 bytes** físicos no primeiro alvo. Manter a compressão. A base não muda entre testes. Excluir áudio, código nativo da engine, metadados, duplicatas, mídia de teste, material sem uso e conteúdo inacessível. Não inflar arquivos. Medir a diferença física e demonstrar separadamente o conteúdo elegível, seu uso e a lacuna. Em dúvida, registrar o limite da medição e classificar como parcial.

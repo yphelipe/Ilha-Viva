@@ -12,6 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTES = {
+    "secador": r"SECADOR_MM48 testes=[1-9]\d* falhas=0",
     "pedidos_dados": "PEDIDOS_DADOS_OK",
     "feira_evento": "FEIRA_EVENTO_TESTES_OK",
     "feira": "FEIRA_TESTES_OK",
