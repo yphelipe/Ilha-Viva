@@ -1,5 +1,5 @@
 extends SceneTree
-## Duas técnicas de carreira, seis combinações. Usa o fogão real e a UI de toque.
+## Cinco técnicas de carreira, quinze combinações. Usa o fogão real e a UI de toque.
 const F = preload("res://scripts/sim/farm_sim.gd")
 const D = preload("res://scripts/sim/defs.gd")
 const R = preload("res://scripts/sim/receitas.gd")
@@ -8,7 +8,10 @@ const C = preload("res://scripts/ui/cozinha.gd")
 const Prog = preload("res://scripts/sim/progresso.gd")
 const CASOS := {
 	"truta_pomar": ["molho_peixe","pesca",2,["truta","laranja"],["milho","mandioca","abobora"]],
-	"sopa_cremosa": ["sopa_tomate","culinaria",3,["tomate","leite"],["milho","mandioca","batata_doce"]]
+	"sopa_cremosa": ["sopa_tomate","culinaria",3,["tomate","leite"],["milho","mandioca","batata_doce"]],
+	"omelete_roca": ["omelete","agricultura",1,["ovo"],["nabo","tomate","milho"]],
+	"caldo_canoa": ["caldo_peixe","pesca",3,["carpa"],["milho","mandioca","batata_doce"]],
+	"bolinho_raiz": ["bolinho_bagre","culinaria",2,["bagre"],["mandioca","batata_doce","milho"]]
 }
 var checks := 0
 var falhas := 0
@@ -87,7 +90,15 @@ func interface(id: String, caso: Array) -> void:
 	tela.find_child("cat_variantes",true,false).pressed.emit()
 	tela.seguinte.pressed.emit()
 	await process_frame
-	verificar(tela.pagina==1 and tela.botoes.has(id) and tela.seguinte.disabled,"última página de Técnicas")
+	var pagina := 1 if id in ["truta_pomar","sopa_cremosa"] else 2
+	verificar(tela.pagina==1 and not tela.seguinte.disabled,"acesso às novas técnicas")
+	if pagina==2:
+		tela.seguinte.pressed.emit()
+		await process_frame
+	verificar(tela.pagina==pagina and tela.botoes.has(id) and tela.seguinte.disabled==(pagina==2),"paginação de Técnicas")
+	if not tela.botoes.has(id):
+		tela.queue_free()
+		return
 	tela.botoes[id].pressed.emit()
 	await process_frame
 	verificar(tela.find_child("flex_confirmar",true,false).disabled,"consulta bloqueada")
@@ -112,14 +123,14 @@ func interface(id: String, caso: Array) -> void:
 	verificar(s.inv.get(caso[0],0)==0 and s.inv[caso[4][1]]==1,"mudança de ingrediente exige novo aceite")
 	tela.find_child("flex_confirmar",true,false).pressed.emit()
 	await process_frame
-	verificar(s.inv.get(caso[0],0)==1 and s.inv[caso[4][1]]==0 and tela.pagina==1,"receita pronta, página preservada")
+	verificar(s.inv.get(caso[0],0)==1 and s.inv[caso[4][1]]==0 and tela.pagina==pagina,"receita pronta, página preservada")
 	tela.queue_free()
 	await process_frame
 
 func rodar() -> void:
 	root.content_scale_size = Vector2i(480,270)
 	root.size = Vector2i(480,270)
-	verificar(R.variantes().size()==12,"catálogo carregado")
+	verificar(R.variantes().size()==15,"catálogo carregado")
 	for id in CASOS:
 		var caso: Array = CASOS[id]
 		calendario(id,caso)

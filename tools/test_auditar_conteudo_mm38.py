@@ -3,7 +3,7 @@ from io import BytesIO
 import unittest
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
-from auditar_conteudo_mm38 import assinaturas, audio, grupo, tamanho
+from auditar_conteudo_mm38 import assinaturas, audio, grupo, tamanho, progresso
 
 
 def pacote(entradas, modo=ZIP_DEFLATED):
@@ -15,6 +15,18 @@ def pacote(entradas, modo=ZIP_DEFLATED):
 
 
 class Auditoria(unittest.TestCase):
+    def test_catalogos_de_conteudo(self):
+        dados = progresso.fonte()
+        progresso.verificar(dados)
+        for nome, itens in dados.items():
+            self.assertTrue(itens)
+            trocado = {**dados, nome: ["outro_id"] + itens[1:]}
+            self.assertTrue(progresso.perdas(dados, trocado), nome)
+            duplicado = {**dados, nome: itens + [itens[0]]}
+            with self.assertRaisesRegex(ValueError, "repetidos"):
+                progresso.verificar(duplicado)
+            progresso.verificar({**dados, nome: list(reversed(itens)) + ["novo_id"]})
+
     def test_reconciliacao_exata(self):
         dados = [("lib/arm64-v8a/test.so", b"a" * 500), ("classes.dex", b"b" * 200),
                  ("assets/.godot/imported/tema.sample", b"c" * 800),

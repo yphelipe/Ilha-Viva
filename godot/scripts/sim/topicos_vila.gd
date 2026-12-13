@@ -46,7 +46,19 @@ const TOPICOS := {
 		"lucia": "Uma mudança na fazenda também muda os planos da vila. Quero saber como você vai aproveitar o espaço."},
 	"cozinhou": {
 		"lucia": "Seu primeiro prato está pronto. Uma boa refeição vale também pelo descanso que proporciona.",
-		"teo": "Aprender a cozinhar muda o jeito de pescar. Às vezes o peixe rende mais numa panela do que na caixa."}
+		"teo": "Aprender a cozinhar muda o jeito de pescar. Às vezes o peixe rende mais numa panela do que na caixa."},
+	"colher_fruta": {
+		"lucia": "Chegou a primeira laranja do pomar! Minha vó guardava a casca no pote de açúcar.",
+		"teo": "Laranja no barco é uma beleza. O difícil é descascar com uma mão na vara."},
+	"iniciou_composto": {
+		"bento": "Meu primeiro caixote de composto ficou tão pesado que virou parte da horta.",
+		"lucia": "Meu pai varria as folhas pra longe. Eu juntava tudo de volta pro adubo."},
+	"pinto_cresceu": {
+		"bento": "Já cresceu? Fiz a rampa pensando nos pezinhos. Daqui a pouco nem precisa dela.",
+		"teo": "Mudou o som do galinheiro. Lá na margem já dá pra ouvir uma voz nova."},
+	"feira_podio": {
+		"teo": "Eu ia assobiar na hora do prêmio. Aí ouvi seu nome e bati palma com o chapéu.",
+		"lucia": "A banca ficou vazia na hora do seu prêmio. Até o Bento largou o troco e foi ver!"}
 }
 
 static func _evento(e: String) -> String:

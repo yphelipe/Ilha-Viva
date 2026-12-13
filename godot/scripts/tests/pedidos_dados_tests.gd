@@ -24,13 +24,63 @@ func tem(ofertas: Array, item: String) -> bool:
 func _init() -> void:
 	call_deferred("rodar")
 
+# O jogador aprende uma técnica, prepara o prato e pode receber uma encomenda na estação.
+func testar_estacao(est: int, dono: String, tecnica: String, prato: String, ingredientes: Array) -> void:
+	var s = F.nova_carreira_configurada(Perfis.criar("vida_livre","classico"))
+	s.day = est * D.DIAS_ESTACAO + 8
+	s.minute = 600
+	s.loc = "casa"
+	s.facing = "cima"
+	s.pos = F._centro(Vector2i(12,6))
+	s.tool_idx = D.TOOLS.find("mao")
+	for pericia in D.PERICIAS:
+		s.xp[pericia] = D.XP_NIVEL[4]
+	for id in ingredientes:
+		s.inv[id] = 1
+	s.inv[prato] = 1
+	check(not tem(P.ofertas(s,dono),prato),"ter produto não ensina a técnica "+tecnica)
+	s.inv.erase(prato)
+	check(s.cozinhar(tecnica).ok and s.inv.get(prato,0)==1,"preparo "+tecnica)
+	for i in 4:
+		s.day = i * D.DIAS_ESTACAO + 8
+		check(tem(P.ofertas(s,dono),prato)==(i==est),"oferta sazonal "+tecnica)
+	s.day = est * D.DIAS_ESTACAO + 8
+	s.vizinhos._ganha(dono,100)
+	# A ordem dos pedidos varia por dia. Testar uma seleção do catálogo real.
+	for dia in range(est * D.DIAS_ESTACAO+8,(est+1)*D.DIAS_ESTACAO+1):
+		s.day = dia
+		s.pedido = {}
+		s._atualiza_pedido()
+		if s.pedido.get("item","")==prato:
+			break
+	check(s.pedido.get("item","")==prato and s.dono_pedido(s.pedido)==dono,"contrato sorteado "+tecnica)
+	if s.pedido.get("item","")!=prato:
+		return
+	var outro = F.new()
+	check(outro.de_dict(JSON.parse_string(JSON.stringify(s.para_dict())))=="" and outro.pedido==s.pedido,"retoma pedido "+tecnica)
+	var antes: int = outro.gold
+	var premio: int = F.recompensa_pedido(outro.pedido)
+	check(not outro.entregar_pedido(dono).ok and outro.gold==antes,"sem entrega remota")
+	outro.loc="mercearia" if dono=="lucia" else "oficina"
+	outro.pos=F._centro(Vector2i(4,8) if dono=="lucia" else Vector2i(8,7))
+	outro.facing="cima"
+	check(outro.entregar_pedido(dono).ok and outro.inv.get(prato,0)==0 and outro.gold==antes+premio,"entrega exata "+tecnica)
+	var fim = F.new()
+	check(fim.de_dict(JSON.parse_string(JSON.stringify(outro.para_dict())))=="" and fim.pedido.get("feito",false),"entrega persistente "+tecnica)
+	fim.inv[prato]=1
+	check(not fim.entregar_pedido(dono).ok and fim.gold==antes+premio and fim.inv[prato]==1,"sem prêmio duplo "+tecnica)
+
 func rodar() -> void:
+	testar_estacao(0,"lucia","omelete_roca","omelete",["ovo","nabo"])
+	testar_estacao(1,"bento","bolinho_raiz","bolinho_bagre",["bagre","milho"])
+	testar_estacao(2,"bento","truta_pomar","molho_peixe",["truta","laranja","abobora"])
+	testar_estacao(3,"lucia","caldo_canoa","caldo_peixe",["carpa","mandioca"])
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(P.CAMINHO))
 	check(P.validar(d) == "", "catálogo válido")
 	var qtd: int = 0
 	for id in P.MORADORES:
 		qtd += d.moradores[id].size()
-	check(qtd == 36, "26 ofertas anteriores e 10 novas")
+	check(qtd == 40, "36 ofertas anteriores e quatro sazonais")
 	var ruim: Dictionary = d.duplicate(true)
 	ruim.moradores.teo[0].condicoes = [{"tipo":"executar_codigo"}]
 	check(P.validar(ruim) != "", "regra desconhecida recusada")
