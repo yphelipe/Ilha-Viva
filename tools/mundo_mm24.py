@@ -36,6 +36,7 @@ def compilar(d):
     zonas, aguas = {}, {}
     terra = {(x,y) for y,r in enumerate(d['rows']) for x,t in enumerate(r) if t != 'w'}
     agua = {(x,y) for y,r in enumerate(d['rows']) for x,t in enumerate(r) if t == 'w'}
+    sul = d['h'] == 72
     def preencher(sementes, permitidas):
         fila = deque(sementes)
         vistos = {}
@@ -44,6 +45,10 @@ def compilar(d):
             if c not in permitidas or c in vistos:
                 continue
             vistos[c] = chave
+            # A maré cruza por baixo da passagem alta. O topo permanece
+            # piso caminhável, sem pescar nem abastecer no meio da ponte.
+            if sul and chave == 'S' and c == (38,54) and d['rows'][54][37] == 'p':
+                fila.append(((36,54),chave))
             for dx,dy in DIRECOES:
                 fila.append(((c[0]+dx,c[1]+dy),chave))
         return vistos
@@ -56,6 +61,10 @@ def compilar(d):
     if aguas.keys() != agua:
         raise ValueError('Água sem corpo cadastrado')
     sementes = [(c,k) for k,z in ZONAS.items() for c in z[3]]
+    destinos = dict(DESTINOS)
+    if sul:
+        sementes.extend([((24,60),'C'), ((37,60),'C')])
+        destinos.update(travessia=[37,58], viveiro=[27,65], entregas=[33,65])
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))
@@ -69,8 +78,8 @@ def compilar(d):
                     for dx,dy in DIRECOES if (x+dx,y+dy) in terra}
         regioes[k] = dict(id=id_,nome=nome,uso=uso,moradores=pessoas,
                           conexoes=sorted(ZONAS[v][0] for v in vizinhas-{k}),
-                          destinos=[n for n,c in DESTINOS.items() if zonas[tuple(c)]==k])
-    return dict(regioes=regioes,zonas=linhas(zonas),agua=linhas(aguas),destinos=DESTINOS,
+                          destinos=[n for n,c in destinos.items() if zonas[tuple(c)]==k])
+    return dict(regioes=regioes,zonas=linhas(zonas),agua=linhas(aguas),destinos=destinos,
                 corpos={k:dict(id=i,habitat=h,origem=c,fluxo=f) for k,(i,h,c,_,f) in AGUAS.items()})
 
 if __name__ == '__main__':

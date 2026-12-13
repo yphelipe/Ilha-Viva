@@ -5,7 +5,9 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 	"praca":"Quadro","nascente":"Nascente","pasto":"Terras do sul","estrada":"Estrada",
 	"clareira":"Clareira","lago":"Lago da mata","enseada":"Enseada","acampamento":"Acampamento",
 	"pedral":"Pedral","barril":"Barril","banco":"Banco da mata",
-	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul","cozinha":"Cozinha da praça"}
+	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul","cozinha":"Cozinha da praça",
+	"travessia":"Travessia alta","viveiro":"Viveiro da Foz","entregas":"Entregas da Foz"}
+const COSTA := ["travessia","viveiro","entregas"]
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}
 const MARCA := "@marcacao"
 var marca := Vector2i(-1,-1)
@@ -83,7 +85,7 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 	if passos == 0:
 		if destino == MARCA and ao_chegar != "":
 			return ao_chegar
-		return "Chegou · Mão para cima" if PARADAS.has(destino) else "Chegou · " + nome()
+		return "Chegou · Mão para cima" if PARADAS.has(destino) or destino in COSTA else "Chegou · " + nome()
 	if passos<0:
 		return "Volte à trilha"
 	var corpos: Array = s._corpos_exteriores() if considerar_atores else []

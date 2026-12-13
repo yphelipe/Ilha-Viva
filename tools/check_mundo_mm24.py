@@ -44,7 +44,26 @@ def conferir(d):
     assert not validar_estrutura('mercearia',sala,sala['estrutura'])
     m = d['mundo']
     assert json.loads(json.dumps(compilar(d))) == m
-    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=2159,R=85,L=43,N=37)
+    # A MM45 abre apenas dois acessos no mar da MM44. Conferir primeiro
+    # os dados de 5b47f45 repondo a água em memória, depois a área nova.
+    def sha(dados):
+        return hashlib.sha256(json.dumps(dados,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    linhas = d['rows'][:56]
+    agua = m['agua'][:56]
+    for x,y0 in [(24,54),(37,52)]:
+        for y in range(y0,56):
+            assert linhas[y][x] == 'p' and agua[y][x] == '.'
+            linhas[y] = linhas[y][:x] + 'w' + linhas[y][x+1:]
+            agua[y] = agua[y][:x] + 'S' + agua[y][x+1:]
+    assert sha(linhas) == '3388d475c7127d730c1aa4e38b630405e3fab3762220e0ea83aa6ebe2df89881'
+    assert sha(d['objects'][:868]) == 'b9151687ec1897fade2e188e9cb8570a5dd897cfe52367a29afad1d099f4afdf'
+    assert sha(agua) == '50d1d7756bebe57bcdfa9ffab96f30b3ff5af75c7ee58069e9b66b75a7bfd3bd'
+    assert Counter(''.join(agua).replace('.','')) == dict(S=2159,R=85,L=43,N=37)
+    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3843,R=85,L=43,N=37)
+    novos = {'travessia':[37,58], 'viveiro':[27,65], 'entregas':[33,65]}
+    antigos = {k:v for k,v in m['destinos'].items() if k not in novos}
+    assert len(antigos) == 21 and sha(antigos) == '8684edc75718c31b11e597f0620b02a823381b825dedb759c5e4f1f166750cdc'
+    assert len(m['destinos']) == 24 and all(m['destinos'][k] == v for k,v in novos.items())
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0
     for obras,irrigacao,recursos in product(configuracoes(projetos),[False,True],[False,True]):
@@ -60,6 +79,9 @@ def conferir(d):
         n += 1
     for acesso in [(24,38),(39,38)]:
         assert (44,45) in alcance(d,{},False,True,[acesso])
+    for ponte in [(24,54),(37,52)]:
+        rota = alcance(d,{},False,True,[ponte])
+        assert all(tuple(c) in rota for c in novos.values()), ('travessia alternativa', ponte)
     for ponte in [(77,19),(99,11)]:
         assert (116,23) in alcance(d,{},False,True,[ponte])
     print('MUNDO_MM24_OK', n, 'estados', len(m['destinos']), 'destinos', len(m['corpos']), 'corpos')
@@ -69,10 +91,10 @@ def planta(d,arquivo):
     # Diagrama da malha, sem sprites de jogo. Uma unidade corresponde a um tile.
     m = d['mundo']
     cores = dict(F='#c8d69f',P='#d1bd88',V='#efd8ac',N='#99c1ae',M='#87ae78',R='#649984',A='#c6ad89',C='#f2dfae',D='#bad594',B='#dec191')
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 714">',
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 906">',
            '<rect width="100%" height="100%" fill="#192e33"/>',
            '<g fill="#fff6e3" font-family="sans-serif" font-size="15">',
-           '<text x="30" y="32" font-size="20">Ilha Viva   /   Planta de circulação     ·     Norte ↑     ·     128 × 56</text>',
+           '<text x="30" y="32" font-size="20">Ilha Viva   /   Planta de circulação     ·     Norte ↑     ·     128 × 72</text>',
            '<g transform="translate(30 52) scale(10)">']
     for y,r in enumerate(d['rows']):
         for x,t in enumerate(r):
@@ -86,8 +108,8 @@ def planta(d,arquivo):
     for i,(nome,(x,y)) in enumerate(m['destinos'].items(),1):
         cx,cy = 35+10*x,57+10*y
         svg.append(f'<circle cx="{cx}" cy="{cy}" r="10" fill="#9a4631"/><text x="{cx}" y="{cy+5}" text-anchor="middle" font-size="13">{i}</text>')
-        svg.append(f'<text x="{30+183*((i-1)%7)}" y="{640+25*((i-1)//7)}">{i}  {nome.capitalize()}</text>')
-    svg.append('<text x="30" y="705" font-size="13">Traços claros indicam caminhos. Pegadas escuras indicam obstáculos iniciais. A água está em azul.</text></g></svg>')
+        svg.append(f'<text x="{30+183*((i-1)%7)}" y="{800+25*((i-1)//7)}">{i}  {nome.capitalize()}</text>')
+    svg.append('<text x="30" y="895" font-size="13">Traços claros indicam caminhos. Pegadas escuras indicam obstáculos iniciais. A água está em azul.</text></g></svg>')
     Path(arquivo).write_text('\n'.join(svg))
 
 

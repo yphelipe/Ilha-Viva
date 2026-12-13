@@ -781,3 +781,8 @@ for _grupo, _coords in _pastagem_mm33.items():
         mapa["objects"].append({"id":_id,"tipo":"capim_alto","x":_x,"y":_y,"bloqueia":[],"gatilhos":[],
                                 "recurso":{"item":"racao","qtd":1,"rebrota":6,"ferramenta":"foice"},"cond":"recurso:"+_id})
 arquivo.write_text(json.dumps(mapa,separators=(",",":")))
+
+# MM45. Compilar as máscaras sobre o exterior definitivo.
+from costa_mm45 import ampliar
+ampliar(mapa)
+arquivo.write_text(json.dumps(mapa,separators=(",",":")))

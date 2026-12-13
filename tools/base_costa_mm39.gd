@@ -75,8 +75,25 @@ func _init() -> void:
 		" clima=", s.clima, " conectadas=", g.distancias.size(), " agua=", agua,
 		" solidos_secos=", solidos, " livres_fora_da_busca=", fora, " portas=", portas)
 	var falhas := 0
+	# Em 5b47f45 eram 4.044 células. As seis brechas sobre a água
+	# antiga contam à parte das 16 linhas acrescentadas ao sul.
+	if OS.get_environment("COSTA_MM40").is_empty():
+		var costa := 0
+		var pontes := 0
+		for c in g.distancias:
+			if c.y >= 56:
+				costa += 1
+			elif (c.x == 37 and c.y >= 52) or (c.x == 24 and c.y >= 54):
+				pontes += 1
+		var antigas := g.distancias.size() - costa - pontes
+		print("MALHA_MM45 antigas=", antigas, " pontes=", pontes, " costa=", costa)
+		if antigas != 4044 or pontes != 6 or costa != 337 or fora != 12 or portas != 7:
+			falhas += 1
+		if agua + solidos + fora + g.distancias.size() != 128*72:
+			falhas += 1
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
-	for id in ["rancho", "foz", "pomar"]:
+	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50}
+	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas"]:
 		var xy: Array = s.lay.mundo.destinos[id]
 		pontos[id] = Vector2i(xy[0], xy[1])
 	for id in pontos:
@@ -85,6 +102,8 @@ func _init() -> void:
 		volta.marcar(s, fim)
 		var passos := int(g.distancias.get(fim, -1))
 		var marcha := _caminhar(fim)
+		if OS.get_environment("COSTA_MM40").is_empty() and referencia.has(id) and referencia[id] != passos:
+			falhas += 1
 		if passos < 0 or passos != int(volta.distancias.get(inicio, -1)) or marcha < passos:
 			falhas += 1
 		print(id, " ", fim, " guia=", passos, " caminhada=", marcha)

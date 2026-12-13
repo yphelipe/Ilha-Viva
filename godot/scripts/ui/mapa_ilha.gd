@@ -9,7 +9,8 @@ const FACHADAS := {"casa":"casa","mercearia":"mercearia","oficina":"oficina","ca
 const ANEXOS := {"galinheiro":"Galinheiro","celeiro":"Celeiro","estufa":"Estufa","cabana":"Beneficiamento","ruina":"Ruína"}
 const JANELA := Vector2(384,168)
 const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
-const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento"}
+const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
+	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas"}
 const OURO := Color("ffce63")
 const AZUL := Color("91f7ff")
 const TINTA := Color("2c2327")
@@ -17,6 +18,7 @@ var s: Object
 var menu: CanvasLayer
 var base: Texture2D
 var grade: Vector2
+var geral := 3.0
 var escala := 3.0
 var origem := Vector2.ZERO
 var jogador: Vector2i
@@ -50,7 +52,9 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	grade=Vector2(s.lay.w,s.lay.h)
-	escala=minf(JANELA.x/grade.x,JANELA.y/grade.y)
+	geral=minf(JANELA.x/grade.x,JANELA.y/grade.y)
+	escala=geral
+	_limitar()
 	jogador=s.celula() if s.loc=="fazenda" else s.lay.portal_sala(s.loc).get("retorno",s.lay.spawn)
 	base=solo
 	if base==null:
@@ -134,14 +138,28 @@ func tela(c:Vector2i) -> Vector2:
 	return ((Vector2(c)+Vector2(0.5,0.5))*escala-origem).round()
 
 func _limitar() -> void:
-	origem=origem.clamp(Vector2.ZERO,(grade*escala-size).max(Vector2.ZERO)).round()
+	# A ilha inteira mantém as proporções mesmo com mais linhas na costa.
+	var sobra:=grade*escala-size
+	origem=origem.clamp(Vector2.ZERO,sobra.max(Vector2.ZERO))
+	if sobra.x<0:
+		origem.x=sobra.x*0.5
+	if sobra.y<0:
+		origem.y=sobra.y*0.5
+	origem=origem.round()
 	queue_redraw()
 
 func zoom(fator:float) -> void:
 	var centro:=(origem+size*0.5)/escala
-	if escala<=3.0 and fator>1.0:
-		centro=Vector2(alvo if alvo.x>=0 else jogador)+Vector2(0.5,0.5)
-	escala=clampf(escala*fator,3,12)
+	var foco:=alvo if alvo.x>=0 else jogador
+	# Conservar o destino visível mesmo quando a primeira ampliação
+	# encostou na borda sul. Se houve arraste para longe, honrar a vista.
+	if fator>1.0 and (escala==geral or Rect2(Vector2.ZERO,size).has_point(tela(foco))):
+		centro=Vector2(foco)+Vector2(0.5,0.5)
+	# Três níveis de toque previsíveis na ida e na volta.
+	if fator>1:
+		escala=6.0 if escala==geral else 12.0
+	elif fator<1:
+		escala=6.0 if escala>6.0 else geral
 	origem=centro*escala-size*0.5
 	_limitar()
 	_atualizar()
@@ -204,7 +222,10 @@ func _draw() -> void:
 			# Um segundo afastamento curto preserva nomes em grupos densos.
 			for pos:Vector2 in [Vector2(x,p.y+4), Vector2(x,p.y+8),
 					Vector2(x,p.y-4-tam.y), Vector2(x,p.y-8-tam.y),
-					Vector2(p.x+6,y), Vector2(p.x-6-tam.x,y)]:
+					Vector2(p.x+6,y), Vector2(p.x-6-tam.x,y),
+					Vector2(p.x+5,p.y+4), Vector2(p.x-5-tam.x,p.y+4),
+					Vector2(p.x+5,p.y-4-tam.y), Vector2(p.x-5-tam.x,p.y-4-tam.y),
+					Vector2(x,p.y+13), Vector2(x,p.y-13-tam.y)]:
 				var area:=Rect2(pos.round(),tam)
 				if not janela.encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
 					continue
@@ -264,7 +285,7 @@ func apontar(p:Vector2) -> void:
 				return
 	if perto!="":
 		escolher(alvos[perto],perto)
-	else:
+	elif Rect2(Vector2.ZERO,grade).has_point(mundo):
 		escolher(Vector2i(mundo.floor()))
 
 func escolher(c:Vector2i,id:String="",horta:bool=false,titulo:String="Marcação",chegada:String="") -> void:
@@ -297,7 +318,7 @@ func _atualizar() -> void:
 	var local:String=s.lay.regiao(jogador).get("nome","Ilha") if s.loc=="fazenda" else s.loc.capitalize()
 	selecionar.disabled=caminho.is_empty()
 	voltar.disabled=s.guia.destino=="" and alvo.x<0
-	afastar.disabled=escala<=3
+	afastar.disabled=escala==geral
 	aproximar.disabled=escala>=12
 	legenda.text="Você está em "+local+" · Toque no mapa"
 	menu.status.text="Azul = você   ·   Dourado = destinos   ·   Amplie e arraste para explorar"
@@ -309,7 +330,9 @@ func _atualizar() -> void:
 		else:
 			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
-			if previa.ao_chegar != "":
+			if previa.destino in Guia.COSTA:
+				menu.status.text="Ao chegar, fique ao sul e use a mão para cima."
+			elif previa.ao_chegar != "":
 				menu.status.text="Ao chegar, vire para cima e examine com a mão livre." if previa.ao_chegar=="Chegou · Mão para cima" else "Ao chegar   ·   "+previa.ao_chegar
 	if pistas_capitulo.size()>1:
 		if alvo.x<0:

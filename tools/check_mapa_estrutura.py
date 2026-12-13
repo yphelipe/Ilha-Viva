@@ -8,7 +8,8 @@ D = json.loads((Path(__file__).resolve().parents[1] / "godot/data/farm_layout.js
 DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
 O = {o["id"]:o for o in D["objects"]}
 assert len(O) == len(D["objects"])
-assert D["w"] == 128 and D["h"] == len(D["rows"]) == 56   # MM24: +18 linhas ao sul
+assert D["w"] == 128 and len(D["rows"][:56]) == 56   # MM24, inclusive Vale do Sul
+assert D["h"] == len(D["rows"]) == 72 and len(D["rows"][56:]) == 16
 assert all(len(r)==D["w"] for r in D["rows"])
 def terreno(c):
     x,y=c
@@ -39,6 +40,7 @@ for ativo in (False,True):
     praca=alcanca((57,21),True,ativo)
     assert {(49,17),(69,18),(75,16),(56,17)}<=praca, "via publica/patio desconectado"
     geral=alcanca(tuple(D["spawn"]),False,ativo)
+    assert {(24,53),(37,51),(27,65),(33,65),(37,58)} <= geral, "acessos ao viveiro"
     assert {(49,17),(60,11),(69,18),(57,21),(58,21),(65,9),(75,16),(75,20)}<=geral
 # Uma nova zona nao pode reduzir os 60 canteiros originais.
 assert {(x,y) for y,r in enumerate(D["rows"]) for x,t in enumerate(r) if t=="f"} == {(x,y) for y in range(12,18) for x in range(6,16)}

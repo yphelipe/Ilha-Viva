@@ -39,7 +39,11 @@ func rodar():
 	menu.find_child("aba_mapa",true,false).pressed.emit()
 	var m:=menu.corpo.get_node("MapaIlha")
 	await create_timer(0.25).timeout
-	conferir(m.alvos.size()==23 and m.alvos.size()==G.NOMES.size(),"21 destinos e as duas paradas de leitura")
+	var anteriores: Dictionary=m.alvos.duplicate()
+	for novo in ["travessia","viveiro","entregas"]:
+		conferir(anteriores.erase(novo), "destino da costa "+novo)
+	conferir(anteriores.size()==23 and anteriores.has_all(G.PARADAS.keys()),"21 destinos e as duas paradas de leitura")
+	conferir(s.lay.mundo.destinos.size()==24 and m.alvos.size()==26 and m.alvos.size()==G.NOMES.size(),"24 destinos e as duas paradas de leitura")
 	conferir(m.jogador==s.celula() and m.base!=null,"posição real")
 	var espacos: Array[Rect2]=[]
 	for aba in UI.ABAS:

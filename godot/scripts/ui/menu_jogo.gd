@@ -1316,8 +1316,8 @@ func _rotas() -> void:
 		b.name = "rota_" + id
 		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
 		i += 1
-	Estilo.botao(corpo,fonte,Vector2(0,176),Vector2(132,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
-	Estilo.botao(corpo,fonte,Vector2(278,176),Vector2(132,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
+	Estilo.botao(corpo,fonte,Vector2(208,170),Vector2(100,21),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
+	Estilo.botao(corpo,fonte,Vector2(312,170),Vector2(100,21),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
 
 func _guiar(id: String) -> void:
 	sim.guia.definir(sim,id)
