@@ -650,3 +650,7 @@ Seis laranjeiras no quintal e seis ao sul mantêm a colheita e a rebrota. Um sav
 
 ## MM43 | Porta dos ovos e rampa
 Na frente do galinheiro, use a mão diretamente na porta para pegar ovos. Repetir na porta vazia preserva a ração e a chocadeira. O cocho recebe porções e a rampa exibe a ocupação real. Controles anteriores mantidos. A [avaliação de fachada e laranjeira](MM43_GALINHEIRO_E_POMAR.md) continua fora do jogo distribuído.
+
+## MM44 | Ler o resultado do manejo
+
+Coletar ovos e laranjas informa a quantidade que entrou. O duplo toque no mesmo alvo preserva a confirmação por 300 ms. Depois, toque de mão na árvore já colhida consulta a próxima safra. Para incubar, termine a alimentação, confira a vaga e use A na porta quando aparecer a ação. A porta tocada diretamente continua dedicada à coleta. O cocho tem uma faixa de palha de 16×3 e só acende por completo com as porções das adultas e dos pintinhos atendidas. A [progressão visual](MM44_POMAR.md) continua em avaliação externa. Nenhuma mudança de idade no save.

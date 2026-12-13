@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM44 | Terreiro e idade da laranjeira
+
+Branch `novo-rpg/mm17-android-boot-mm44-pomar` a partir de 16f897c. Jarbas incorporado em 0d940f2. Produção 9b7d3ad e 3e6cdd5, implementação 715f158. [Testes, comparação e pendências](MM44_POMAR.md). Saldo 824,6. Manter as quatro amostras MM43–44 fora do jogo até decisão visual de Yan.
+
 ## MM43 | Galinheiro e pomar
 Base da57fb8. [Rota, pilotos e evidências](MM43_GALINHEIRO_E_POMAR.md). Vista prévia e78646f, originais 3960284 e c1b0391. Saldo 826,6, dois créditos gastos. Não gerar novamente nem promover sem avaliação.
 

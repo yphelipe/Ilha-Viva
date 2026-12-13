@@ -367,3 +367,7 @@ Na [partida com Lúcia](MM40C_PASSAGEM.md), a posição dos pés era válida e u
 
 ## MM43 | Seleção e colheita
 A faixa visível da porta fica acima da célula de uso. Confirmar o pé antes de executar o toque evita que um segundo gesto alimente o bando. O piloto de copa revelou que pixels de RGB diferente sob alfa zero apagam folhas na transferência de frutos. Conferir alfa e todos os pixels na colheita em tools/quintal_mm43.gd. O eixo do tronco e o centro da caixa diferem em três pixels.
+
+## MM44 | Confirmar antes de oferecer outra ação
+
+A disponibilidade da ação seguinte muda no mesmo quadro da coleta. Proteger o resultado por alvo, dia, local e instância evita que um segundo toque esconda a quantidade ou gaste o ovo. Em tools/toques_mm42.gd o teste aguarda a janela e pede outra informação na mesma copa, além de confirmar a incubação intencional. No [ensaio](MM44_POMAR.md), o corpo da personagem escondia parte do cocho servido. Uma segunda tomada depois de recuar deixa o grão visível com a mesma câmera.
