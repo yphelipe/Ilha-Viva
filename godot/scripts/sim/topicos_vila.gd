@@ -33,6 +33,9 @@ const TOPICOS := {
 	"correio_lida_convite_teo_racao":{
 		"teo":"Pra mim, café é coisa de manhã. No cais, a gente chama de manhã até a hora que o último barco chega.",
 		"bento":"O cabo da lata tinha folga. Agora o único barulho que se ouve é o dos grãos batendo no fundo."},
+	"correio_lida_convite_teo_enseada":{"teo":"O almoço de hoje começa pelo que deixamos de tirar da água. Vou mudar de margem por uns dias.","lucia":"Teo veio perguntar se eu tinha uma panela para três carpas. Dei a maior, para sobrar caldo."},
+	"correio_lida_convite_bento_pedral":{"bento":"O fundo da cesta ficou mais firme. Agora quero ver se ela aguenta a volta do pedral sem perder nada.","teo":"Bento passou pelo cais com a cesta no braço. Prometeu que vai me ensinar a consertar a minha."},
+	"correio_lida_convite_lucia_rancho_mudas":{"lucia":"Vou separar uma fruta para cada margem. Quem volta do rio cansado merece sentar um pouco.","bento":"Já deixei o banco do rancho firme. Agora só falta o pessoal voltar do trabalho para o lanche."},
 	"chegada_mialy":{
 		"lucia":"Mialy dormiu? Baixei o sino da venda um pouquinho. Comigo também era assim, um olho no caixa e outro no berço.",
 		"bento":"Lixei duas vezes as bordas do barquinho. Quero ver a cara da pequena quando ele flutuar."},

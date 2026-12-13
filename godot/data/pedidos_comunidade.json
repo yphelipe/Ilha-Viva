@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "nota": "26 pedidos originais, 10 condicionais, 4 sazonais de cozinha e 9 convites desbloqueados por carta.",
+  "nota": "26 pedidos originais, 10 condicionais, 4 sazonais de cozinha e 12 convites desbloqueados por carta.",
   "moradores": {
     "teo": [
       {
@@ -272,6 +272,19 @@
             "min": 1
           }
         ]
+      },
+      {
+        "id": "convite_teo_enseada",
+        "item": "carpa",
+        "qtd": 3,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_teo_enseada",
+            "min": 1
+          }
+        ]
       }
     ],
     "lucia": [
@@ -511,6 +524,19 @@
             "min": 1
           }
         ]
+      },
+      {
+        "id": "convite_lucia_rancho_mudas",
+        "item": "laranja",
+        "qtd": 2,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_lucia_rancho_mudas",
+            "min": 1
+          }
+        ]
       }
     ],
     "bento": [
@@ -694,6 +720,19 @@
           {
             "tipo": "estatistica",
             "id": "correio_lida_convite_bento_pintos",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_bento_pedral",
+        "item": "batata_doce",
+        "qtd": 2,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_bento_pedral",
             "min": 1
           }
         ]

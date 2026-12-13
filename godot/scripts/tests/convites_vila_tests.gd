@@ -1,5 +1,5 @@
 extends SceneTree
-## MM51. Os marcos e estoques são dirigidos. Abertura de cartas, encontro,
+## MM51 e MM55-B. Os marcos e estoques são dirigidos. Abertura de cartas, encontro,
 ## seleção semanal, pagamento e serialização usam os métodos do jogo.
 const F = preload("res://scripts/sim/farm_sim.gd")
 const C = preload("res://scripts/sim/correio.gd")
@@ -16,6 +16,9 @@ const MARCOS := {
 	"bento_pintos":{"pinto_nasceu":1},
 	"teo_adubo":{"semv_dia":3,"semv_rota":1,"semv_a":0,"semv_b":0,"semv_conclusao":8,"semv_premio":1,"plantar":4,"colher":4},
 	"teo_racao":{"semv_dia":3,"semv_rota":1,"semv_a":0,"semv_b":0,"semv_conclusao":8,"semv_premio":2,"plantar":4,"colher":4},
+	"teo_enseada":{"ler":1,"memoria_lugar_mb_placa_221":8},
+	"bento_pedral":{"ler":1,"memoria_lugar_mb_placa_222":8},
+	"lucia_rancho_mudas":{"ler":2,"memoria_lugar_vs_cais":8,"memoria_lugar_vs_rede":8},
 }
 var checks := 0
 var erros := 0
@@ -154,7 +157,7 @@ func testar_rotacao() -> void:
 				s.prog.stats[C.CHEGOU+e.id] = 8
 				s.prog.stats[C.LIDA+e.id] = 9
 	var postados := {}
-	for semana in 9:
+	for semana in MARCOS.size():
 		s.day = 15 + 7*semana
 		s._atualiza_pedido()
 		var dono: String = s.dono_pedido(s.pedido)

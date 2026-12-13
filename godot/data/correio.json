@@ -830,6 +830,50 @@
         "id": "semv_premio",
         "valor": 2
       }
+    },
+    {
+      "id": "convite_teo_enseada",
+      "remetente": "Teo",
+      "titulo": "Almoço de outras águas",
+      "texto": "Vi seu registro da enseada. Quero deixar aquela margem descansar e pescar em outro trecho. Quando meu pedido aparecer no quadro, traga três carpas. A gente divide o almoço no rancho.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_mb_placa_221",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "convite_bento_pedral",
+      "remetente": "Bento",
+      "titulo": "A cesta da trilha",
+      "texto": "Soube que você chegou ao pedral. Levei uma cesta nova ao acampamento para carregar o que encontramos pelo caminho. Se meu pedido sair no quadro, procure duas batatas-doces para o lanche.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_mb_placa_222",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "convite_lucia_rancho_mudas",
+      "remetente": "Lúcia",
+      "titulo": "Frutas para quem cuida do rio",
+      "texto": "As anotações do barril e do caixote chegaram à praça. Quero preparar um lanche para o pessoal das margens. Quando meu pedido sair no quadro, separe duas laranjas para levar à mercearia.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_vs_cais",
+          "min": 1
+        },
+        {
+          "tipo": "estatistica",
+          "id": "memoria_lugar_vs_rede",
+          "min": 1
+        }
+      ]
     }
   ]
 }

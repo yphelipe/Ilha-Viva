@@ -21,7 +21,7 @@ func rodar() -> void:
 	var antigas: Array=raw.cartas.filter(func(c): return c.id not in ["teo_baixio","lucia_cais"] and not c.id.begins_with("convite_"))
 	check(C.validar_catalogo(raw) == "" and antigas.filter(func(c): return not c.has("origem")).size() == 35,"trinta e cinco cartas comuns válidas")
 	check(antigas.size() == 39,"mais duas cartas pessoais para cada origem")
-	check(raw.cartas.size()==50 and raw.cartas.filter(func(c): return c.id.begins_with("convite_")).size()==9,"39 cartas originais, duas da costa e nove convites")
+	check(raw.cartas.size()==53 and raw.cartas.filter(func(c): return c.id.begins_with("convite_")).size()==12,"39 cartas originais, duas da costa e doze convites")
 	for id in ["teo_baixio","lucia_cais"]:
 		var carta:Array=raw.cartas.filter(func(c): return c.id==id)
 		check(carta.size()==1 and not carta[0].has("origem") and not carta[0].has("anexo"),"bilhete universal sem prêmio extra "+id)

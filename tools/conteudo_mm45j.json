@@ -88,7 +88,10 @@
     "convite_lucia_varal",
     "convite_teo_adubo",
     "convite_teo_racao",
-    "convite_teo_tabuas"
+    "convite_teo_tabuas",
+    "convite_teo_enseada",
+    "convite_bento_pedral",
+    "convite_lucia_rancho_mudas"
   ],
   "pedidos": [
     "bento/bento_bolinho_raiz",
@@ -139,7 +142,10 @@
     "lucia/convite_lucia_varal",
     "teo/convite_teo_adubo",
     "teo/convite_teo_racao",
-    "teo/convite_teo_tabuas"
+    "teo/convite_teo_tabuas",
+    "teo/convite_teo_enseada",
+    "bento/convite_bento_pedral",
+    "lucia/convite_lucia_rancho_mudas"
   ],
   "tecnicas": [
     "adubo_da_mata",
