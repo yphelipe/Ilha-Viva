@@ -6,6 +6,7 @@ chama a infraestrutura PixelLab existente. Somente UM item por invocacao.
 Nao altera diretivas artisticas nem promove automaticamente o ativo.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -33,7 +34,22 @@ def gasto(ledger, lote, categoria=None):
                (categoria is None or e.get("category") == categoria))
 
 
-def validar(fila, ledger):
+PILOTOS = ("placa_ponta_mm58", "pandano_ponta_mm58", "retrato_lucia_sorriso_mm58")
+
+
+def piloto_aprovado(item, ledger, assets):
+    rid = item["id"]
+    registro = assets.get("sprites/" + rid, {})
+    arquivo = "godot/art/sprites/" + rid + ".png"
+    caminho = ROOT / arquivo
+    lid = item["lot"] + "_" + rid
+    return (registro.get("status") == "aprovado_em_cena"
+            and registro.get("file") == arquivo and registro.get("ledger_id") == lid
+            and any(e["id"] == lid and e["status"] == "settled" for e in ledger["entries"])
+            and caminho.is_file() and registro.get("sha256") == hashlib.sha256(caminho.read_bytes()).hexdigest())
+
+
+def validar(fila, ledger, alvo_pago=None):
     erros = []
     if fila.get("schema") != 1 or fila.get("minimum_reserve") != 300:
         erros.append("schema ou reserva incorretos")
@@ -47,6 +63,10 @@ def validar(fila, ledger):
     if not isinstance(fila.get("items"), list) or len(fila["items"]) < 3:
         erros.append("fila incompleta")
         return erros
+    if tuple(i.get("id") for i in fila["items"] if i.get("status") == "piloto") != PILOTOS:
+        erros.append("ordem ou identidade dos pilotos alterada")
+    assets = json.loads((ROOT / "godot/art/MANIFEST.json").read_text(encoding="utf-8"))["assets"]
+    aprovados = set()
     vistos = set()
     compromissos = defaultdict(float)
     historicos = {e.get("id") for e in ledger.get("entries", [])}
@@ -72,6 +92,9 @@ def validar(fila, ledger):
             erros.append(rid + ": objeto frontal exige vista side")
         if len(str(item.get("description", ""))) < 150 or len(str(item.get("usage", ""))) < 50:
             erros.append(rid + ": descricao/uso insuficiente")
+        if rid in PILOTOS and piloto_aprovado(item, ledger, assets):
+            aprovados.add(rid)
+            continue  # custo liquidado ja entra em gasto()
         if (ROOT / "godot/art/sprites" / (rid + ".png")).exists():
             erros.append(rid + ": PNG ja existe; nao sobrescrever")
         if (str(lot) + "_" + rid) in historicos:
@@ -84,10 +107,18 @@ def validar(fila, ledger):
             erros.append(rid + ": categoria sem teto no lote")
             continue
         compromissos[(lot, categoria)] += CUSTO_ESTIMADO[modelo]
-        ref = item.get("style_ref")
+        if item.get("style_ref") or (rid == PILOTOS[2] and not item.get("palette_ref")):
+            erros.append(rid + ": usar somente a paleta autorizada de Lucia no retrato")
+        ref = item.get("palette_ref")
         if ref is not None and not (rid.startswith("retrato_lucia_") and familia == "retrato" and
                                     modelo == "bitforge" and ref == "godot/art/characters/lucia/Idle_rotations_south.png"):
             erros.append(rid + ": referencia nao liberada para este uso")
+    if alvo_pago in PILOTOS:
+        if alvo_pago in aprovados:
+            erros.append("Piloto ja aprovado: " + alvo_pago)
+        for anterior in PILOTOS[:PILOTOS.index(alvo_pago)]:
+            if anterior not in aprovados:
+                erros.append("Piloto anterior sem aprovacao em cena: " + anterior)
     for (lot, categoria), custo in compromissos.items():
         regras = ledger["lots"][lot]
         if gasto(ledger, lot, categoria) + custo > float(regras["categories"][categoria]) + 1.0e-6:
@@ -124,9 +155,9 @@ def executar(item, pagar):
     env.pop("STYLE_REF", None)
     env.pop("INIT_REF", None)
     env.pop("PL_CUSTO_NAO_VERIFICADO", None)
-    if item.get("style_ref"):
-        env["STYLE_REF"] = item["style_ref"]
-        env["STYLE_STRENGTH"] = "40"
+    env.pop("PALETA", None)
+    if item.get("palette_ref"):
+        env["PALETA"] = item["palette_ref"]
     if item["family"] == "retrato":
         env["SHADING"] = "detailed shading"
         env["DETAIL"] = "highly detailed"
@@ -150,7 +181,7 @@ def main():
     parser.add_argument("--executar", action="store_true", help="Consulta saldo real e permite UMA chamada paga no ambiente conectado")
     args = parser.parse_args()
     fila, ledger = dados()
-    erros = validar(fila, ledger)
+    erros = validar(fila, ledger, args.id if args.executar else None)
     if erros:
         for e in erros:
             print("BLOQUEADO: " + e)

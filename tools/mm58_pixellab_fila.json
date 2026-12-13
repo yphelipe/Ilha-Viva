@@ -22,7 +22,7 @@
       "front": true,
       "style_ref": null,
       "usage": "Substituir exclusivamente a placa de leitura pc_placa_ponta depois de validar escala, contato, sentido da trilha, oclusao e legibilidade em cena.",
-      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, no isometric diamond tiles, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. A single weathered wooden seaside trail sign, south-facing frontal wooden board with carved simple directional arrow only, small vertical timber post, modest chiseled wood grain and sea salt wear, dark warm wood, mild moss at bottom, intact readable silhouette, no words, no surrounding ground."
+      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, orthogonal rectangular grid alignment, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. A single weathered wooden seaside trail sign, south-facing frontal wooden board with carved simple right-pointing arrow only, small vertical timber post, modest chiseled wood grain and sea salt wear, dark warm wood, mild moss at bottom, intact readable silhouette, no words, no surrounding ground."
     },
     {
       "id": "pandano_ponta_mm58",
@@ -39,7 +39,7 @@
       "front": false,
       "style_ref": null,
       "usage": "Variacao vegetal propria do Bosque da Ponta, avaliar pegada e dispersao antes de acrescentar ao mapa. Nao substituir vegetacao aprovada.",
-      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, no isometric diamond tiles, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One coastal pandanus shrub with distinct broad pointed dark green strap leaves in clustered whorls and short warm brown exposed roots, compact uneven silhouette and strongly grounded base, natural muted greens with shadow depth, no additional plants, no scene background."
+      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, orthogonal rectangular grid alignment, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One coastal pandanus shrub with distinct broad pointed dark green strap leaves in clustered whorls and short warm brown exposed roots, compact uneven silhouette and strongly grounded base, natural muted greens with shadow depth, no additional plants, no scene background."
     },
     {
       "id": "retrato_lucia_sorriso_mm58",
@@ -54,9 +54,9 @@
       ],
       "view": "side",
       "front": false,
-      "style_ref": "godot/art/characters/lucia/Idle_rotations_south.png",
+      "palette_ref": "godot/art/characters/lucia/Idle_rotations_south.png",
       "usage": "Retrato de dialogo da propria Lucia, mantendo identidade de rosto, pele, cabelo, roupa e expressao. Integrar somente depois de comparacao com sprite e retratos aprovados.",
-      "description": "Original high-quality expressive portrait of the EXISTING rural merchant Lucia, matching her exact existing sprite identity and outfit, relaxed welcoming small smile, shoulders and chest visible, front-facing portrait, cozy rural pixel art, cohesive with established house interior finish, muted palette, clear eye placement, selective tinted outline, detailed hand-placed pixel clusters, no background, no text, no unrelated people."
+      "description": "Original high-quality expressive portrait of the EXISTING rural merchant Lucia, warm light tan skin, chestnut hair swept into a bun, loose side fringe, round dark glasses, cream collared blouse under a brown shop apron with muted green trim, relaxed welcoming small smile, shoulders and chest visible, front-facing portrait, cozy rural pixel art, cohesive with established house interior finish, muted palette, clear eye placement, selective tinted outline, detailed hand-placed pixel clusters, no background, no text, no unrelated people."
     },
     {
       "id": "banco_mirante_mm58",
@@ -73,7 +73,7 @@
       "front": true,
       "style_ref": null,
       "usage": "Banco de encontro opcional de Teo no Mirante, acrescentar apenas com caminho livre e evento apropriado.",
-      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, no isometric diamond tiles, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One weathered teak seaside lookout bench, symmetrical horizontal seat on two sturdy vertical legs with modest crossbar, frontal south-facing orthographic elevation, aged wood grain, readable front edge and sturdy contact feet, no skewed seat, no floating platform, no ground."
+      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, orthogonal rectangular grid alignment, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One weathered teak seaside lookout bench, symmetrical horizontal seat on two sturdy vertical legs with modest crossbar, frontal south-facing orthographic elevation, aged wood grain, readable front edge and sturdy contact feet, no skewed seat, no floating platform, no ground."
     },
     {
       "id": "rocha_mare_mm58",
@@ -90,7 +90,7 @@
       "front": false,
       "style_ref": null,
       "usage": "Pequeno marco rochoso na costa sem bloquear passagem nem pesca; exige teste de oclusao.",
-      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, no isometric diamond tiles, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. A grounded cluster of three salt-weathered shoreline rocks with irregular rounded edges, cool gray-brown stone, tiny darker crevices, subtle damp bottom edge, orthographic front three-quarter silhouette, no water tiles, no foam ring, no ground patch."
+      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, orthogonal rectangular grid alignment, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. A grounded cluster of three salt-weathered shoreline rocks with irregular rounded edges, cool gray-brown stone, tiny darker crevices, subtle damp bottom edge, orthographic front three-quarter silhouette, no water tiles, no foam ring, no ground patch."
     },
     {
       "id": "rede_boias_ponta_mm58",
@@ -107,7 +107,7 @@
       "front": true,
       "style_ref": null,
       "usage": "Peça funcional do futuro circuito de pesca e reparo de redes; nao integrar sem interacao e colisao.",
-      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, no isometric diamond tiles, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One compact traditional fishing-net rack with two vertical straight timber supports and horizontally stretched dark twine, three small hand-carved wooden floats, hanging net has natural visible sag but supports stay vertical, frontal south-facing orthographic elevation, no broad horizontal boat, no ground."
+      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, orthogonal rectangular grid alignment, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One compact traditional fishing-net rack with two vertical straight timber supports and horizontally stretched dark twine, three small hand-carved wooden floats, hanging net has natural visible sag but supports stay vertical, frontal south-facing orthographic elevation, no broad horizontal boat, no ground."
     },
     {
       "id": "taboa_ponta_mm58",
@@ -124,7 +124,7 @@
       "front": false,
       "style_ref": null,
       "usage": "Tufo novo so em margem apropriada. Testar floracao, distribuicao natural e contato com o solo.",
-      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, no isometric diamond tiles, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One tuft of upright coastal cattails and thin wetland reeds rooted in short dark grass base, four narrow vertical leaf blades and two understated brown cylindrical seedheads, subdued natural greens, strong silhouette and no surrounding ground."
+      "description": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted natural coastal palette, crisp native pixel edges, detailed textured surfaces, directional light from upper left, readable contact base, alpha transparency, orthogonal rectangular grid alignment, no thick black contour, no photograph, no text, no gradient gloss, no objects from commercial games. One tuft of upright coastal cattails and thin wetland reeds rooted in short dark grass base, four narrow vertical leaf blades and two understated brown cylindrical seedheads, subdued natural greens, strong silhouette and no surrounding ground."
     }
   ]
 }

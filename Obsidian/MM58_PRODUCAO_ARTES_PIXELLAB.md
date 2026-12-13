@@ -1,6 +1,6 @@
 # MM58 | Produção de arte original PixelLab
 
-**Situação:** fila e executor publicados. Não é geração concluída. Nenhum PNG novo ou crédito consumido nesta rodada. A conta PixelLab não está conectada a este ambiente de ChatGPT. Executar apenas em sessão autorizada do Codex/Claude com `PIXELLAB_HTTP_TOKEN` seguro, nunca no GitHub ou na conversa.
+**Situação:** fila e executor publicados. Não é geração concluída. Nenhum PNG novo ou crédito consumido nesta rodada. No Codex, o proxy bloqueou a conexão antes da autenticação. Executar apenas em sessão autorizada do Codex/Claude com `PIXELLAB_HTTP_TOKEN` seguro, nunca no GitHub ou na conversa.
 
 **Base:** `novo-rpg/mm57-ponta-viva`. **Candidata:** `novo-rpg/mm58-pixellab-arte-costa`. Não misturar a ramificação antiga de Serões ou substituir `main`, que tem histórico Git diferente.
 
@@ -20,7 +20,7 @@ O último **saldo registrado** no ledger foi **783,6 créditos**, verificado em 
 
 Três candidatos dependentes das amostras anteriores: banco de Teo no mirante, rochas da maré e suporte com redes e boias, além de uma taboa costeira. IDs, prompts, gastos, ângulos, usos e bloqueios estão em `tools/mm58_pixellab_fila.json`.
 
-O retrato de Lúcia pode utilizar a imagem exata de seu sprite como **style_image** no Bitforge, dentro da exceção de procedência já autorizada no `tools/ativos_referencia.json`. É proibido usar ativos, capturas ou pixels de Stardew como entrada no serviço. O padrão global de acabamento é a linguagem gráfica de `interior_casa_d.png`, avaliada comparativamente, não usada indiscriminadamente como imagem de entrada.
+O Bitforge usa a paleta autorizada de Lúcia via **color_image**. O sprite 32×32 não serve como **style_image** para 96×96. Não redimensionar. É proibido usar ativos, capturas ou pixels de Stardew como entrada no serviço. O padrão global de acabamento é a linguagem gráfica de `interior_casa_d.png`, avaliada comparativamente, não usada indiscriminadamente como imagem de entrada.
 
 ## Executar no ambiente PixelLab autenticado
 
@@ -46,3 +46,13 @@ Apenas a arte criada pelo PixelLab pode ser definitiva. Não usar `image_gen` ou
 - Revisão visual de Yan para aprovação final das famílias.
 
 Referências técnicas consultadas 13/12/2026: [PixelLab MCP](https://www.pixellab.ai/mcp) e [PixelLab API](https://www.pixellab.ai/pixellab-api). O pipeline usa ferramentas do próprio repositório e conserva a regra de geração original com reserva.
+
+## Checkpoint técnico de 13/12/2026 sobre 340fef8
+
+O proxy recusou CONNECT para api.pixellab.ai com HTTP 403 antes da autenticação. Falta liberar o domínio e verificar o saldo da mesma conta. A variável disponível tem nome PIXELLAB_API_TOKEN, enquanto o cliente espera PIXELLAB_HTTP_TOKEN. Usar o vínculo seguro do ambiente sem imprimir o valor. Nenhum POST, custo ou novo PNG. Saldo atual desconhecido. Manifesto e ledger intactos. Próximo piloto ainda é placa_ponta_mm58.
+
+A validação estrutural passou mesmo quando o método recusava os prompts. O teste `python tools/test_mm58_pixellab.py` agora executa as três prévias sem gasto. Removida a menção negativa à isometria. A seta aponta a leste para a bifurcação da trilha na linha 60. O texto de Lúcia especifica coque, óculos e avental. Comparar o eventual resultado com retrato_lucia_b e o candidato rindo da MM32 antes de decidir.
+
+O executor só desconta da fila futura um piloto com lançamento settled, manifesto aprovado_em_cena e PNG correspondente ao SHA-256. O custo anterior continua no lote. Não aprovar automaticamente. Os quatro testes da MM58 passaram, assim como test_pixellab_auth, test_metodo, check_escala e check_personagens.
+
+Godot 4.7.2, perfil temporário, importação e testes headless da base passaram em ponta_costa, memorias_lugar, regioes_visuais, sala_save, flow_touch e estacoes_mundo. Sem arte nova para comparar em cena. Versão inalterada. APK ARM64, diferença física e Android pendentes.
