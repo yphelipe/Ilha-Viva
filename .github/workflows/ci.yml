@@ -890,7 +890,7 @@ jobs:
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
 
   costa45:
-    name: "MM47 | Fazenda, viveiro, feira e canções"
+    name: "MM48 | Secador, Serões e rotas da ilha"
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -931,7 +931,7 @@ jobs:
 
   filme40b:
     name: "MM43 | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44') || contains(github.ref_name, 'mm45') || contains(github.ref_name, 'mm46') || contains(github.ref_name, 'mm47')
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44') || contains(github.ref_name, 'mm45') || contains(github.ref_name, 'mm46') || contains(github.ref_name, 'mm47') || contains(github.ref_name, 'mm48')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

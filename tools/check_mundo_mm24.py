@@ -72,10 +72,10 @@ def conferir(d):
     assert sha(d['objects'][:901]) == 'be1321ae319f75fe696624277b4f648bb45c4e12bfbaf4a42c0a7d80b8d729e1'
     assert Counter(''.join(agua46).replace('.','')) == dict(S=3843,R=85,L=43,N=37)
     assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3612,R=85,L=43,N=37)
-    feira = {'baixio':[59,62], 'banca_mares':[66,65], 'mesa_mares':[74,61]}
+    feira = {'baixio':[59,62], 'banca_mares':[66,65], 'mesa_mares':[74,61], 'secador':[70,64]}
     costa = {k:v for k,v in m['destinos'].items() if k not in feira}
     assert sha(costa) == '8c710c3428de59c29e1344dd68434df238df689e8dba1b519e9cc12223018014'
-    assert len(m['destinos']) == 27 and all(m['destinos'][k] == v for k,v in feira.items())
+    assert len(m['destinos']) == 28 and all(m['destinos'][k] == v for k,v in feira.items())
     novos = {'travessia':[37,58], 'viveiro':[27,65], 'entregas':[33,65]}
     antigos = {k:v for k,v in costa.items() if k not in novos}
     assert len(antigos) == 21 and sha(antigos) == '8684edc75718c31b11e597f0620b02a823381b825dedb759c5e4f1f166750cdc'

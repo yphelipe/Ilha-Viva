@@ -82,5 +82,61 @@
     "compasso": 3,
     "duracao": 112.208,
     "sha256": "83409d30e7e8869493aefe0a689475f555d70d1f20d90edaa594988fee3d121e"
+  },
+  "serao_roca": {
+    "titulo": "Terra molhada",
+    "bpm": 94,
+    "compasso": 4,
+    "duracao": 122.553,
+    "sha256": "b3304cf2fa996763ec9ea4e154c4f2e95ee5cec381d971f41b4a4739efedf021"
+  },
+  "serao_aves": {
+    "titulo": "O último poleiro",
+    "bpm": 95,
+    "compasso": 3,
+    "duracao": 121.263,
+    "sha256": "03c8b6b2e3a95aca2a82f2c12597b0c0cd45f53972230d892da7b1b37e449582"
+  },
+  "serao_pesca": {
+    "titulo": "Linha de prata",
+    "bpm": 92,
+    "compasso": 4,
+    "duracao": 125.217,
+    "sha256": "a376dd7e75428e116e53adbd258563eec37fb4c826f210871b8176d2846fb8eb"
+  },
+  "serao_cozinha": {
+    "titulo": "Fogo baixo",
+    "bpm": 82,
+    "compasso": 3,
+    "duracao": 122.927,
+    "sha256": "2dc1df239d6c63624826b0d962c868da7e03832b1139e9cc1e348c4d034b1a76"
+  },
+  "serao_pomar": {
+    "titulo": "Doce de sol",
+    "bpm": 110,
+    "compasso": 4,
+    "duracao": 122.182,
+    "sha256": "a7cd260967e20b86ec9db41cd828afbee0558e168e2b43e1d8b39d8945b8f1f2"
+  },
+  "serao_vila": {
+    "titulo": "Varanda acesa",
+    "bpm": 106,
+    "compasso": 4,
+    "duracao": 126.792,
+    "sha256": "2a7b9d102aa0475e488a9e37a819c4081923c9491cf2c006e0dbfac9f4e313ea"
+  },
+  "serao_viveiro": {
+    "titulo": "Folha nova",
+    "bpm": 72,
+    "compasso": 3,
+    "duracao": 120.0,
+    "sha256": "ce3992597ad28c0cd1e6eb5241cb754118ea0f029d84b16155c004c15b8cd9a8"
+  },
+  "serao_mares": {
+    "titulo": "Lanternas no cais",
+    "bpm": 123,
+    "compasso": 4,
+    "duracao": 124.878,
+    "sha256": "f9671c763e9d8f403a1681cba43afa58fcaa30024c704c58ed7b8e8838a9ba4c"
   }
 }

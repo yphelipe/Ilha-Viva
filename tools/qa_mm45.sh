@@ -43,6 +43,20 @@ provar mares_estado_mm47 MARES_ESTADO_MM47_OK
 provar guia_mm47 GUIA_MM47_OK
 grep -qx PANELA_MM47_OK "$out/guia_mm47-ilha.log"
 provar vistas_mm47 VISTAS_MM47_OK
+grep -qx GUIA_SECADOR_OK "$out/guia_mm47-ilha.log"
+export VISTA48="$out/secador"
+mkdir -p "$VISTA48"
+provar vistas_mm48 VISTAS_MM48_OK
+for cena in inicio base livre milho noite racao laranja adubo depois; do
+    for zoom in 1 2; do test -s "$VISTA48/${cena}_${zoom}x.png"; done
+done
+for caso in secador seroes; do
+    export XDG_DATA_HOME="$dados/$caso"
+    mkdir -p "$XDG_DATA_HOME"
+    timeout 100 "$GODOT" --headless --path godot -s "res://scripts/tests/${caso}_tests.gd" 2>&1 | tee "$out/$caso.log"
+    grep -Eq "^${caso^^}_MM48 .+ falhas=0$" "$out/$caso.log"
+    if grep -E 'SCRIPT ERROR|ERROR:' "$out/$caso.log"; then exit 1; fi
+done
 for pessoa in feminino masculino; do
     export ROTA_AVATAR="$pessoa"
     provar rota_mm47 "ROTA_MM47_OK $pessoa " 1170x540

@@ -12,6 +12,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTES = {
+    "secador": r"SECADOR_MM48 testes=[1-9]\d* falhas=0",
+    "seroes": r"SEROES_MM48 verificacoes=[1-9]\d* falhas=0",
     "pedidos_dados": "PEDIDOS_DADOS_OK",
     "feira_evento": "FEIRA_EVENTO_TESTES_OK",
     "feira": "FEIRA_TESTES_OK",
@@ -50,6 +52,8 @@ TESTES = {
     "ferramentas_recurso": "FERRAMENTAS_RECURSO_OK",
 }
 FERRAMENTAS = {
+    "toque_canteiro_mm46": "TOQUE_CANTEIRO_MM46_OK",
+    "gesto_canteiro_mm46": "GESTO_MM46_OK",
     "rota_mm45j": r"ROTA_MM45J_OK lotes=3 margens=2 viagens=3 quadros=[1-9]\d*",
     "cartas_mm42": "CARTAS_MM42_OK",
     "falas_mm42": "FALAS_MM42_OK 15",

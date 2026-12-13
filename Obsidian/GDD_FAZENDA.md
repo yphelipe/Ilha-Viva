@@ -683,3 +683,11 @@ Os intervalos terminam antes da hora final. O diário conserva as anotações ao
 ## MM47 | Feira das Marés
 
 A leste da Foz, duas passarelas dão acesso permanente ao baixio, à banca e à mesa. A maré alterna leitura das pedras e pesca sem bloquear a circulação. A encomenda une muda do viveiro, peixe e ovo. A família pode guardar sementes ou servir a vila. Teo e Lúcia visitam o cais e reagem à escolha. O pagamento no dia seguinte instala um varal e uma canoa. A primeira feira rende três rações, as seguintes rendem uma. [Regras, mapa, horários e percursos](MM47_FEIRA_DAS_MARES.md).
+
+## MM48 | Secador do cais e Serões da ilha
+
+O milho e a laranja agora têm um destino de uso no cais. Da margem norte, a mão voltada para baixo assenta a base à esquerda e cobre a estrutura à direita. Cada etapa custa duas madeiras e uma pedra. O jogador pode erguer ambas no mesmo dia. Um único lote compartilha as duas bandejas. Depositar um milho à esquerda prepara 18 rações. Uma laranja à direita rende dois adubos. O resultado fica disponível após dormir e espera na bandeja original até a retirada integral. O mapa oferece a rota pelo cais. Em Rotas, Obra do cais mostra a próxima ação, os recursos disponíveis e os lotes retirados.
+
+Diário, Descobertas, Serões abre oito bilhetes dos moradores. Cada um acompanha uma composição original e uma pista. O histórico de rega, ovos, pesca, cozinha, pomar, conversas com Teo e Lúcia, entregas do viveiro e conclusão da feira vale para partidas anteriores. O álbum consulta os contadores da carreira. Ouvir e parar não consome itens ou tempo de jogo.
+
+A Casa das Redes é uma frente separada para a pesca. Só contabilizar obras e imagens presentes na compilação analisada. Ver [[MM48_SECAGEM]].

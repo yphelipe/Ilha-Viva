@@ -15,6 +15,8 @@ const Pastagem = preload("res://scripts/sim/pastagem.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 const Cancoes = preload("res://scripts/sim/cancoes_ilha.gd")
+const Seroes = preload("res://scripts/sim/seroes.gd")
+var _serao := ""
 signal ouvir_cancao(id: String)
 signal fechado
 signal volume_mudou(bus: String, valor: float)
@@ -93,11 +95,11 @@ func _limpa() -> void:
 		c.queue_free()
 
 func _ir(id: String) -> void:
-	if aba == "cancoes" and id != aba:
+	if aba in ["cancoes","seroes"] and id != aba:
 		_parar_cancao()
 	if id != "ria":
 		confirmar_flor = false
-	if id == "rotas" and aba!="mares":
+	if id == "rotas" and aba not in ["mares","secador"]:
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
 	_limpa()
@@ -115,6 +117,7 @@ func _ir(id: String) -> void:
 		"tovo": _circuito(1)
 		"colecoes": _colecoes()
 		"cancoes": _cancoes()
+		"seroes": preload("res://scripts/ui/seroes_ui.gd").abrir(self)
 		"memorias_lugar": _memorias_lugar()
 		"correio": _correio()
 		"planejar": _planejar()
@@ -127,6 +130,7 @@ func _ir(id: String) -> void:
 			mapa.montar(self,mapa_base)
 		"rotas": _rotas()
 		"mares": preload("res://scripts/ui/guia_mares.gd").abrir(self)
+		"secador": preload("res://scripts/ui/guia_secador.gd").abrir(self)
 		"voltas": _voltas()
 		"composto": _compostagem()
 		"irrigacao": _irrigacao()
@@ -464,9 +468,10 @@ func _colecoes() -> void:
 	var grupo: Vector2i = Colecoes.progresso(st, colecao_grupo)
 	Estilo.rotulo(corpo, fonte, Vector2(0, 2), "Descobertas   %d/%d registradas" % [total.x, total.y], Color(1, 0.86, 0.45))
 	if not sim.carreira.is_empty():
-		Estilo.botao(corpo,fonte,Vector2(158,0),Vector2(74,16),"Canções",_abrir_cancoes,false).name = "abrir_cancoes"
-	Estilo.botao(corpo,fonte,Vector2(236,0),Vector2(84,16),"Memórias",_abrir_memorias,false).name = "abrir_memorias"
-	Estilo.botao(corpo, fonte, Vector2(326, 0), Vector2(88, 16), "Voltar", func() -> void: _ir("diario"), false).name = "colecoes_voltar"
+		Estilo.botao(corpo,fonte,Vector2(158,0),Vector2(62,17),"Canções",_abrir_cancoes,false).name = "abrir_cancoes"
+		Estilo.botao(corpo,fonte,Vector2(223,0),Vector2(57,17),"Serões",_ir.bind("seroes"),false).name = "abrir_seroes"
+	Estilo.botao(corpo,fonte,Vector2(283,0),Vector2(72,17),"Memórias",_abrir_memorias,false).name = "abrir_memorias"
+	Estilo.botao(corpo,fonte,Vector2(358,0),Vector2(56,17),"Voltar",_ir.bind("diario"),false).name = "colecoes_voltar"
 	for i in range(Colecoes.GRUPOS.size()):
 		var g: int = i
 		var b: Button = Estilo.botao(corpo, fonte, Vector2(i * 83, 22), Vector2(79, 18), String(Colecoes.GRUPOS[i]), func() -> void: _grupo_colecao(g), false)
@@ -1320,11 +1325,12 @@ func _rotas() -> void:
 	Estilo.rotulo(corpo,fonte,Vector2(0,16),"Escolha um destino. A direção e a distância aparecem sob o relógio.")
 	var i := 0
 	for id in Guia.NOMES:
-		var pos := Vector2((i%4)*104,29+(i/4)*22)
-		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,21),Guia.NOMES[id],func() -> void: _guiar(id),false)
+		var pos := Vector2((i%4)*104,29+(i/4)*19)
+		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,18),Guia.NOMES[id],func() -> void: _guiar(id),false)
 		b.name = "rota_" + id
 		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
 		i += 1
+	Estilo.botao(corpo,fonte,Vector2(0,183),Vector2(100,20),"Obra do cais",_ir.bind("secador"),false).name="abrir_secador"
 	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
 	Estilo.botao(corpo,fonte,Vector2(208,183),Vector2(100,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
 	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
@@ -1677,6 +1683,24 @@ func _tocar_cancao(id: String) -> void:
 		_tocando_cancao = faixa
 		ouvir_cancao.emit(faixa)
 	_ir("cancoes")
+
+func _escolher_serao(id: String) -> void:
+	if aba != "seroes" or id == _serao or not Seroes.CAPITULOS.has(id):
+		return
+	_parar_cancao()
+	_serao = id
+	_ir("seroes")
+
+func _tocar_serao(id: String) -> void:
+	if aba != "seroes" or id != _serao or not Seroes.liberado(sim,id):
+		return
+	var faixa := "serao_"+id
+	if _tocando_cancao == faixa:
+		_parar_cancao()
+	else:
+		_tocando_cancao = faixa
+		ouvir_cancao.emit(faixa)
+	_ir("seroes")
 
 func _anotar_cancao(id: String) -> void:
 	if aba != "cancoes" or _local_cancao != id or not Cancoes.registrar(sim,id):

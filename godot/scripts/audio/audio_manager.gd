@@ -14,6 +14,9 @@ const MUSICAS := ["musica_dia", "musica_noite"]
 const ESTACOES := ["primavera", "verao", "outono", "inverno"]
 const TEMAS := {"feminino":"rio", "masculino":"banca"}
 const CANTOS := ["canto_pomar", "canto_lago", "canto_praca", "canto_nascente", "canto_enseada", "canto_clareira"]
+const Seroes = preload("res://scripts/sim/seroes.gd")
+const SEROES := ["serao_roca", "serao_aves", "serao_pesca", "serao_cozinha", "serao_pomar", "serao_vila", "serao_viveiro", "serao_mares"]
+const ALBUM := CANTOS + SEROES
 var cancioneiro := ""
 var _retomar := ""
 var _volume_retomar := 0.0
@@ -66,7 +69,7 @@ func iniciar(config: Dictionary, layout: Object) -> void:
 func _novo_loop(nome: String, bus: String) -> Dictionary:
 	var p: AudioStreamPlayer = AudioStreamPlayer.new()
 	p.bus = bus
-	if nome in ESTACOES or nome in TEMAS.values() or nome in CANTOS:
+	if nome in ESTACOES or nome in TEMAS.values() or nome in ALBUM:
 		var caminho := DIR + "ilha/" + nome + ".ogg"
 		var faixa := load(caminho) as AudioStreamOggVorbis if ResourceLoader.exists(caminho) else null
 		if faixa:
@@ -233,11 +236,16 @@ func selecionar_canto(id: String, sim: Object) -> bool:
 	if id == "":
 		cancioneiro = ""
 		return true
-	if id not in CANTOS or not preload("res://scripts/sim/cancoes_ilha.gd").liberada(sim, id):
+	if id in SEROES:
+		if not Seroes.liberado(sim, id.trim_prefix("serao_")):
+			return false
+	elif id not in CANTOS or not preload("res://scripts/sim/cancoes_ilha.gd").liberada(sim, id):
 		return false
 	if not _mus.has(id):
 		_mus[id] = _novo_loop(id, BUSES.musica)
 	if _mus[id].player.stream == null:
+		_mus[id].player.queue_free()
+		_mus.erase(id)
 		return false
 	if cancioneiro == "" and _retomar == "":
 		_retomar = musica_alvo if musica_alvo != "" else "musica_dia"
@@ -246,7 +254,7 @@ func selecionar_canto(id: String, sim: Object) -> bool:
 	return true
 
 func _ha_canto() -> bool:
-	for id in CANTOS:
+	for id in ALBUM:
 		if _mus.has(id):
 			return true
 	return false
@@ -264,7 +272,7 @@ func _misturar(faixa: String, base: float, dt: float, taxa: float = 0.35) -> voi
 		if n == musica_alvo or _mus[n].vol > 0:
 			_fade(_mus[n], base if n == musica_alvo else 0.0, dt, taxa)
 	# Libera o áudio comprimido das canções anteriores depois do fade no celular.
-	for id in CANTOS:
+	for id in ALBUM:
 		if id != musica_alvo and _mus.has(id) and _mus[id].vol <= 0.0:
 			_mus[id].player.queue_free()
 			_mus.erase(id)

@@ -11,7 +11,7 @@ const JANELA := Vector2(384,168)
 const SEDES := ["casa","mercearia","oficina","casa_teo","galinheiro","estufa","cabana","celeiro","ruina"]
 const NOMES := {"casa":"Casa","mercearia":"Loja","oficina":"Oficina","rancho":"Rancho","lago":"Lago","enseada":"Enseada","clareira":"Mata","pasto":"Sul","fonte":"Fonte","acampamento":"Acampamento",
 	"travessia":"Travessia","viveiro":"Viveiro","entregas":"Entregas",
-	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa"}
+	"baixio":"Baixio","banca_mares":"Banca","mesa_mares":"Mesa","secador":"Secador"}
 const OURO := Color("ffce63")
 const AZUL := Color("91f7ff")
 const TINTA := Color("2c2327")
@@ -228,7 +228,9 @@ func _draw() -> void:
 					Vector2(p.x+5,p.y-4-tam.y), Vector2(p.x-5-tam.x,p.y-4-tam.y),
 					Vector2(x,p.y+13), Vector2(x,p.y-13-tam.y),
 					Vector2(p.x-8-tam.x,p.y-9-tam.y),Vector2(p.x+8,p.y-9-tam.y),
-					Vector2(x,p.y-20-tam.y)]:
+					Vector2(x,p.y-20-tam.y),
+					Vector2(p.x-4-tam.x,p.y-2),Vector2(p.x+4,p.y-2),
+					Vector2(x,p.y-28-tam.y)]:
 				var area:=Rect2(pos.round(),tam)
 				if not janela.encloses(area) or ocupados.any(func(a:Rect2):return a.intersects(area)):
 					continue
@@ -333,7 +335,9 @@ func _atualizar() -> void:
 		else:
 			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
-			if previa.destino in Guia.MARES:
+			if previa.destino=="secador":
+				menu.status.text=preload("res://scripts/ui/guia_secador.gd").pista(s)
+			elif previa.destino in Guia.MARES:
 				menu.status.text=preload("res://scripts/ui/guia_mares.gd").pista(s,previa.destino)
 			elif previa.destino in Guia.COSTA:
 				menu.status.text="Ao chegar, fique ao sul e use a mão para cima."

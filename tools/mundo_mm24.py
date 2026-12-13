@@ -71,7 +71,7 @@ def compilar(d):
         sementes.extend([((24,60),'C'), ((37,60),'C')])
         destinos.update(travessia=[37,58], viveiro=[27,65], entregas=[33,65])
     if mares:
-        destinos.update(baixio=[59,62], banca_mares=[66,65], mesa_mares=[74,61])
+        destinos.update(baixio=[59,62], banca_mares=[66,65], mesa_mares=[74,61], secador=[70,64])
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))

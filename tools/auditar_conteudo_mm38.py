@@ -90,13 +90,17 @@ def assinaturas(z):
 CANCOES_MM46 = frozenset(f"ilha/canto_{lugar}.ogg" for lugar in
                         ("clareira", "enseada", "lago", "nascente", "pomar", "praca"))
 
+SEROES_MM48 = frozenset(f"ilha/serao_{marco}.ogg" for marco in
+                        ("roca", "aves", "pesca", "cozinha", "pomar", "vila", "viveiro", "mares"))
+
 
 def audio(z):
     """Conta cada faixa declarada uma vez e verifica seu recurso físico no APK."""
     arquivos = set(z.namelist())
     sons = json.loads(z.read("assets/audio/MANIFEST.json"))["arquivos"]
     partitura = "assets/audio/ilha/partituras.json"
-    cantos = {}
+    cantos, seroes, outras = {}, {}, {}
+    bytes_seroes = 0
     if partitura in arquivos:
         for id_, ficha in json.loads(z.read(partitura)).items():
             nome = f"ilha/{id_}.ogg"
@@ -105,6 +109,8 @@ def audio(z):
             sons[nome] = {"categoria": "musica", "duracao_s": ficha["duracao"]}
             if nome in CANCOES_MM46:
                 cantos[nome] = None
+            elif nome in SEROES_MM48:
+                seroes[nome] = None
     elif any(p.startswith("assets/audio/ilha/") and p.endswith((".ogg.import", ".ogg"))
              for p in arquivos):
         raise ValueError("Há músicas da ilha sem partituras.json")
@@ -125,11 +131,20 @@ def audio(z):
                 raise ValueError(f"Música duplicada ou duração inválida: {nome}")
             recursos.add(caminho)
             temas[nome] = duracao
+            digest = hashlib.sha256(z.read(caminho)).hexdigest()
             if nome in cantos:
-                cantos[nome] = hashlib.sha256(z.read(caminho)).hexdigest()
+                cantos[nome] = digest
+            elif nome in seroes:
+                seroes[nome] = digest
+                bytes_seroes += z.getinfo(caminho).compress_size
+            else:
+                outras[nome] = digest
     return {
         "manifesto_audio": dict(Counter(s["categoria"] for s in sons.values())),
         "cancoes_mm46_sha256": cantos,
+        "seroes_mm48_sha256": seroes, "outras_musicas_sha256": outras,
+        "seroes_mm48_bytes": bytes_seroes,
+        "seroes_mm48_s": round(sum(temas[nome] for nome in seroes), 3),
         "temas_segundos": temas, "duracao_musica_s": round(sum(temas.values()), 3),
         "musica_bytes": sum(z.getinfo(p).compress_size for p in recursos),
         "musica_ogg_importada": sum(p.endswith(".oggvorbisstr") for p in recursos),
@@ -304,6 +319,10 @@ def markdown(rel):
                f"As {len(inv['temas_segundos'])} faixas de música ocupam {pt(inv['musica_bytes'])} bytes no APK e somam "
                f"{str(inv['duracao_musica_s']).replace('.', ',')} segundos pela duração declarada, antes das repetições.",
                "", "As contagens descrevem os catálogos do jogo. O acesso a cada atividade depende da carreira e do progresso."]
+    if inv.get("seroes_mm48_sha256"):
+        linhas += ["", f"Serões da ilha reúne {len(inv['seroes_mm48_sha256'])} faixas. "
+                   f"Elas ocupam {pt(inv['seroes_mm48_bytes'])} bytes no APK e têm "
+                   f"{str(inv['seroes_mm48_s']).replace('.', ',')} segundos de música declarada."]
     if "catalogos" in inv:
         linhas += ["", "## Progresso do pacote Android", "",
                    f"Variação desde a MM44 de {pt(a['bytes'] - progresso.BYTES_MM44)} bytes. "
@@ -340,6 +359,14 @@ def verificar_entrega(atual, anterior=None):
         raise ValueError("Canções MM46 ausentes " + ", ".join(faltas))
     if None in cantos.values() or len(set(cantos.values())) != len(CANCOES_MM46):
         raise ValueError("Canções MM46 sem seis recursos de áudio distintos")
+    seroes = inv.get("seroes_mm48_sha256", {})
+    faltas = sorted(SEROES_MM48 - seroes.keys())
+    if faltas:
+        raise ValueError("Serões MM48 ausentes " + ", ".join(faltas))
+    hashes = set(seroes.values())
+    anteriores = set(cantos.values()) | set(inv["outras_musicas_sha256"].values())
+    if None in hashes or len(hashes) != len(SEROES_MM48) or hashes & anteriores:
+        raise ValueError("Serões MM48 sem oito recursos de áudio distintos e inéditos")
     if anterior:
         base = anterior["inventario"]
         erros = progresso.perdas(base.get("catalogos", {}), dados)

@@ -960,6 +960,9 @@ func contexto() -> Dictionary:
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
 	if c.y >= Viveiro.TRAVESSIA.y:
+		var secador:=Secador.contexto(self,c)
+		if not secador.is_empty():
+			return secador
 		var mare:=Mares.contexto(self,c)
 		if not mare.is_empty():
 			return mare
@@ -1335,6 +1338,7 @@ func folhas_em(c: Vector2i) -> bool:
 
 const Viveiro = preload("res://scripts/sim/viveiro_comunitario.gd")
 const Mares = preload("res://scripts/sim/feira_mares.gd")
+const Secador = preload("res://scripts/sim/secador.gd")
 const Passagens = preload("res://scripts/sim/passagens_roca.gd")
 
 func usar() -> Dictionary:
@@ -1349,6 +1353,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo.begins_with("secador_"):
+		return Secador.usar(self,ctx)
 	if tipo.begins_with("mares_"):
 		return Mares.usar(self,ctx)
 	if tipo.begins_with("viveiro_"):
@@ -3001,6 +3007,8 @@ static func validar(d: Variant) -> String:
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
 	if not Viveiro.validar(dados,int(d.dia)):
 		return "estado do viveiro comunitário inválido"
+	if not Secador.validar(dados,int(d.dia)):
+		return "estado do secador inválido"
 	if not Mares.validar(dados,int(d.dia)):
 		return "estado da feira das marés inválido"
 	for chave in ["porteira_aves","nabos_lucia","fala_nabos"]:

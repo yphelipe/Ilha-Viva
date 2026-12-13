@@ -870,3 +870,7 @@ Base 7641f92 com viveiro, 24 destinos, 40 encomendas e 15 técnicas de cozinha. 
 Branch novo-rpg/mm17-android-boot-mm47-feira-das-mares. Base 655a92b, merge 2603953 de 3aeb960, jogo 435b02d, provas 2b3c5e7 e bfd3b7c. [Guia e evidências](MM47_FEIRA_DAS_MARES.md). [Medição e diagnóstico Android](MM47_APK.md). A versão 47 mantém com.ynoviq.fazenda.rotina42. Conferir anotações de APK e resultados da execução consolidada antes de distribuir. Sem aceite artístico automático.
 
 MM47, candidato 8ba331e. APK assinado 40.604.885 → 40.626.033 bytes (+0,021148 MB), 24 → 27 destinos. Nabo regado e caminhos confirmados. Correção posterior do parâmetro de pacote do ensaio de prólogos, sem mudança de conteúdo. A confirmação da entrega depende da execução Android correspondente.
+
+## 13/12/2026 | MM48, Secador do cais e Serões
+
+Base consolidada 573f4c4 da MM47. Em `novo-rpg/mm17-android-boot-mm48-seroes`, 28 destinos do terreno, mais duas paradas de leitura. Obra em duas etapas, duas receitas, oito bilhetes e respectivas músicas. Ver [[MM48_SECAGEM]] para provas e limitações. Medir a variação frente ao APK anterior de 40.626.033 bytes. A outra branch, Casa das Redes, concentra a geração original no PixelLab. Preservar o ledger e não somar os tamanhos das duas candidatas.

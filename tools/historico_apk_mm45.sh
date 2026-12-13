@@ -30,10 +30,24 @@ for par in MM42:49110131859 MM43:49113516472 MM44:49114464725 MM44R:49115014878 
         echo "::warning::APK $rotulo indisponível no run $run. Medida histórica ausente."
     fi
 done
-# A CI de 655a92b publicou o APK debug assinado. Conferir o tamanho
-# antes de usá-lo como base binária. O emulador usa outro certificado.
-if [[ -n "${2:-}" ]] && timeout 65 gh run download 49117796175 -n Fazenda-APK-debug \
-    -D "$temporario/CI46" 2>"$temporario/CI46.log" &&
-    [[ "$(stat -c %s "$temporario/CI46/Fazenda.apk")" == 40604885 ]]; then
-    mv "$temporario/CI46/Fazenda.apk" "$2"
+# MM47, revisão 8ba331e, artefato 16679405795 da CI. O valor de referência
+# é o tamanho do APK assinado, não o ZIP que o contém. Mesmo se o artefato
+# expirar, manter a referência identificada sem simular um APK anterior.
+run47=49119811798
+bytes47=40626033
+sha47=bef3d28a040e9b500ab0f1bf6919f4a7f1a7b350da8e880d4ebbce23224b03a7
+apk47="$temporario/CI47/Fazenda.apk"
+if timeout 65 gh run download "$run47" -n Fazenda-APK-debug \
+    -D "$temporario/CI47" 2>"$temporario/CI47.log"; then
+    printf '%s  %s\n' "$sha47" "$apk47" | sha256sum -c -
+    test "$(stat -c %s "$apk47")" = "$bytes47"
+    env -u GH_TOKEN python -B tools/medir_apk_mm45.py "$apk47" > "$destino/MM47.json"
+    echo "::notice title=APK MM47::bytes=$bytes47 sha256=$sha47 run=$run47"
+    if [[ -n "${2:-}" ]]; then
+        mv "$apk47" "$2"
+    fi
+else
+    echo "::warning::APK da MM47 indisponível. Apenas a medição histórica do run $run47 será comparada."
+    printf '{"bytes":%s,"sha256":"%s","run":%s,"somente_referencia":true}\n' \
+        "$bytes47" "$sha47" "$run47" > "$destino/MM47.json"
 fi

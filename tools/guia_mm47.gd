@@ -75,6 +75,15 @@ func rodar():
 		print("ROTA_MARES ",id," ",mapa.caminho.size()-1)
 	menu.find_child("mapa_lista",true,false).pressed.emit()
 	await conferir("rotas")
+	var pre_secador:Dictionary=s.para_dict().duplicate(true)
+	menu.find_child("abrir_secador",true,false).pressed.emit()
+	await conferir("guia_secador")
+	assert(menu.find_child("pista_secador",true,false).text.contains("esquerda"))
+	assert(s.para_dict()==pre_secador and s.guia.destino=="")
+	menu.find_child("secador_voltar",true,false).pressed.emit()
+	assert(menu.aba=="rotas" and menu._origem_rotas=="mapa")
+	assert(not menu.find_child("rota_secador",true,false).disabled)
+	print("GUIA_SECADOR_OK")
 	for minuto in [360,719,720,1079,1080,1439,1440]:
 		s.minute=minuto
 		assert(Roteiro.mare(s).contains("alta")==M.alta(s))

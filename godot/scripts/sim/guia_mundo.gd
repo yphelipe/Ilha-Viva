@@ -7,7 +7,7 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 	"pedral":"Pedral","barril":"Barril","banco":"Banco da mata",
 	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul","cozinha":"Cozinha da praça",
 	"travessia":"Travessia alta","viveiro":"Viveiro da Foz","entregas":"Entregas da Foz",
-	"baixio":"Baixio","banca_mares":"Banca da feira","mesa_mares":"Mesa da maré"}
+	"baixio":"Baixio","banca_mares":"Banca da feira","mesa_mares":"Mesa da maré","secador":"Secador do cais"}
 const MARES := ["baixio","banca_mares","mesa_mares"]
 const COSTA := ["travessia","viveiro","entregas"]
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}
@@ -20,6 +20,7 @@ var caderno := ""
 var distancias := {}
 var dia := 0
 var desvio: Array[Vector2i] = []
+var _alvo_grade := Vector2i(-1,-1)
 
 func nome() -> String:
 	return String(NOMES.get(destino, nome_marca))
@@ -37,6 +38,7 @@ func definir(s: Object, id: String, horta: bool = false) -> void:
 		ao_chegar = ""
 	caderno = "horta" if horta and s.Hortas.LOCAIS.has(id) else ""
 	destino = id
+	_alvo_grade = Vector2i(-1,-1)
 	dia = s.day
 	distancias.clear()
 	desvio.clear()
@@ -51,6 +53,7 @@ func definir(s: Object, id: String, horta: bool = false) -> void:
 		fim=s.Hortas.LOCAIS[id][0]
 	if s.lay.bloqueada(fim):
 		return
+	_alvo_grade = fim
 	var portas := {}
 	for o in s.lay.objects:
 		if not s.lay.ativo(o.id):
@@ -85,6 +88,8 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 			var ferramenta := "regador" if f.etapa=="Regar" else "mão"
 			return "Horta · "+RUMOS[f.c-c]+" · "+ferramenta
 	if passos == 0:
+		if destino == "secador":
+			return "Chegou · Mão para baixo"
 		if destino == MARCA and ao_chegar != "":
 			return ao_chegar
 		return "Chegou · Mão para cima" if PARADAS.has(destino) or destino in COSTA or destino in MARES else "Chegou · " + nome()
@@ -120,10 +125,12 @@ func _contornar(s: Object, inicio: Vector2i, passos: int, corpos: Array) -> void
 	var pais := {inicio:inicio}
 	var fila: Array[Vector2i] = [inicio]
 	var i := 0
-	# O corredor da nascente fica ocupado por Teo. A volta pela vila
-	# exige examinar 345 células no mapa atual. Perto do alvo bloqueado
-	# é preferível esperar a procurar uma volta que termina no mesmo lugar.
-	var limite := 480 if passos>8 else 96
+	# Teo pode ocupar a passagem a duas casas da nascente. Se o ponto
+	# final está livre, a volta pela vila continua válida mesmo de perto.
+	# Não fazer a busca longa a cada quadro quando o próprio alvo tem dono.
+	var limite := 480
+	if passos<=8:
+		limite = 1024 if _livre(s,_alvo_grade,_alvo_grade,corpos) else 96
 	while i<fila.size() and i<limite:
 		var c := fila[i]
 		i += 1

@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from auditar_conteudo_mm38 import (
     assinaturas, audio, grupo, tamanho, progresso, avancar,
-    CANCOES_MM46, variacao, verificar_entrega,
+    CANCOES_MM46, SEROES_MM48, variacao, verificar_entrega,
 )
 
 
@@ -38,15 +38,16 @@ class Auditoria(unittest.TestCase):
 
     def test_identidades_e_cancoes_da_entrega(self):
         # Cada caminho de áudio precisa apontar para um recurso físico distinto.
-        ids = sorted(CANCOES_MM46)
-        self.assertEqual(len(ids), 6)
+        self.assertEqual(len(CANCOES_MM46), 6)
+        self.assertEqual(len(SEROES_MM48), 8)
+        ids = sorted(CANCOES_MM46) + sorted(SEROES_MM48)
         partituras = {nome[5:-4]: {"duracao": 10} for nome in ids}
         itens = [("assets/audio/MANIFEST.json", b'{"arquivos":{}}'),
                  ("assets/audio/ilha/partituras.json", json.dumps(partituras).encode())]
         midias = [("assets/audio/" + nome, nome.encode()) for nome in ids]
         dados = json.loads(progresso.BASE.read_text(encoding="utf-8"))
-        self.assertEqual([len(dados[k]) for k in ("destinos", "pedidos", "tecnicas")], [27, 40, 15])
-        self.assertEqual(len(set(dados["destinos"]) - {"baixio", "mesa_mares", "banca_mares"}), 24)
+        self.assertEqual([len(dados[k]) for k in ("destinos", "pedidos", "tecnicas")], [28, 40, 15])
+        self.assertEqual(len(set(dados["destinos"]) - {"baixio", "mesa_mares", "banca_mares", "secador"}), 24)
 
         def relatorio(arquivos):
             with ZipFile(pacote(itens + arquivos)) as z:
@@ -63,10 +64,44 @@ class Auditoria(unittest.TestCase):
         del sem_canto["inventario"]["cancoes_mm46_sha256"][ids[0]]
         with self.assertRaisesRegex(ValueError, "ausentes"):
             verificar_entrega(sem_canto)
+        sem_serao = relatorio(midias)
+        del sem_serao["inventario"]["seroes_mm48_sha256"][ids[-1]]
+        with self.assertRaisesRegex(ValueError, "Serões MM48 ausentes"):
+            verificar_entrega(sem_serao)
+        for i, j, erro in [(0, 1, "Canções MM46"), (-1, -2, "Serões MM48"), (-1, 0, "Serões MM48")]:
+            copia = midias.copy()
+            copia[i] = (midias[i][0], midias[j][1])
+            with self.assertRaisesRegex(ValueError, erro):
+                verificar_entrega(relatorio(copia))
+        # MM47 não tinha serões. A comparação histórica aceita essa diferença.
         anterior = relatorio(midias)
+        anterior["inventario"]["seroes_mm48_sha256"] = {}
+        for nome in SEROES_MM48:
+            del anterior["inventario"]["temas_segundos"][nome]
+        anterior["inventario"]["catalogos"] = {**dados, "destinos": [d for d in dados["destinos"] if d != "secador"]}
+        verificar_entrega(atual, anterior)
         anterior["inventario"]["catalogos"] = {**dados, "destinos": dados["destinos"] + ["acesso_extra"]}
         with self.assertRaisesRegex(ValueError, "acesso_extra"):
             verificar_entrega(atual, anterior)
+
+    def test_seroes_importados(self):
+        ids = sorted(CANCOES_MM46 | SEROES_MM48) + ["ilha/rio.ogg"]
+        fichas = {nome[5:-4]: {"duracao": 124.125} for nome in ids}
+        entradas = [("assets/audio/MANIFEST.json", b'{"arquivos":{}}'),
+                    ("assets/audio/ilha/partituras.json", json.dumps(fichas).encode())]
+        for nome in ids:
+            dest = ".godot/imported/" + nome[5:] + ".oggvorbisstr"
+            entradas += [("assets/audio/" + nome + ".import", f'[remap]\npath="res://{dest}"\n'.encode()),
+                         ("assets/" + dest, nome.encode())]
+        with ZipFile(pacote(entradas, ZIP_STORED)) as z:
+            inv = audio(z)
+            self.assertEqual(set(inv["seroes_mm48_sha256"]), SEROES_MM48)
+            self.assertEqual(inv["seroes_mm48_bytes"], sum(len(n.encode()) for n in SEROES_MM48))
+            self.assertEqual(inv["seroes_mm48_s"], 993.0)
+        entradas[-1] = (entradas[-1][0], entradas[-3][1])
+        with ZipFile(pacote(entradas)) as z:
+            with self.assertRaisesRegex(ValueError, "Serões MM48"):
+                verificar_entrega({"inventario": {"catalogos": progresso.fonte(), **audio(z)}})
 
     def test_catalogos_de_conteudo(self):
         dados = progresso.fonte()
