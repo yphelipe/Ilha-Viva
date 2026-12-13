@@ -1,0 +1,110 @@
+[
+  {
+    "id": "H2_casa_redes_mm48:sync",
+    "custo": 1.0,
+    "saldo": 821.6,
+    "original": "e4228fa2724254f9497b586539973f125e3295d8335d84f69b89b98caa9e502e",
+    "arquivo": "art_rejeitados/mm48/casa_redes_mm48.png",
+    "sha256": "3d0a13265600b3f3c2e32ba8edcee37a49b04be53f7fee644cbfb84b93488e13",
+    "estado": "rejeitado"
+  },
+  {
+    "id": "H2_portico_redes_mm48:sync",
+    "custo": 1.0,
+    "saldo": 820.6,
+    "original": "69dc2b495874ae7ffca6ca1266bb6412dad08a0b98b9f32927c83b6329cf055c",
+    "arquivo": "art_rejeitados/mm48/portico_redes_mm48.png",
+    "sha256": "869fb6bd3996056e79d9eaceca7b7070abc113e8fe66a38b6b0a0cd6c4cbe2b0",
+    "estado": "rejeitado"
+  },
+  {
+    "id": "H3_cavalete_redes_mm48:sync",
+    "custo": 1.0,
+    "saldo": 819.6,
+    "original": "b692979ca77aef12533c37bb35c43ca29f2c388f73e59407d82d0f169968c533",
+    "arquivo": "art_rejeitados/mm48/cavalete_redes_mm48.png",
+    "sha256": "55bfe8d9b7a88a2ef006d8858fa8b4017849c97e7c102e4bd907dacc3a2ec539",
+    "estado": "rejeitado"
+  },
+  {
+    "id": "H2_cofo_redes_mm48:sync",
+    "custo": 1.0,
+    "saldo": 818.6,
+    "original": "3e9df225296c9d2965514adcd8a1e74da72fa61d41c1408ad441a40daec3c854",
+    "arquivo": "godot/art/sprites/cofo_redes_mm48.png",
+    "sha256": "5dc7a0a5d30cde66e9a830f7d74986c9dc429975d40832303f9395d4496575ae",
+    "estado": "aprovado_em_cena"
+  },
+  {
+    "id": "H3_moita_salina_mm48:sync",
+    "custo": 1.0,
+    "saldo": 813.6,
+    "original": "086446d0fe5698c9c83614a83767ac6cfc17a78545f9a0f34c55d0c2c1789a1b",
+    "arquivo": "art_candidatos/mm48/moita_salina_mm48.png",
+    "sha256": "8e93fb7e3742d0eb21aac081a6b17562e1d8113169f69f45b40ac0d6f538cbcb",
+    "estado": "candidato"
+  },
+  {
+    "id": "H3_moirao_amarra_mm48:sync",
+    "custo": 1.0,
+    "saldo": 812.6,
+    "original": "8bb5b6acacc0e7e138817429089293ac89a01638a8d51e9d8510971e8d4e6e70",
+    "arquivo": "art_candidatos/mm48/moirao_amarra_mm48.png",
+    "sha256": "3bfb73a01b996ef9194419316b96f5a33b7139a264339a379ad8d4d4ac1b1c1b",
+    "estado": "candidato"
+  },
+  {
+    "id": "H2_malha_pendente_mm48:sync",
+    "custo": 1.0,
+    "saldo": 817.6,
+    "original": "c8e1c6967182600c44e74f48243c041d5a9ee1e48de2d7f6020434d282aaf07e",
+    "arquivo": "godot/art/sprites/malha_pendente_mm48.png",
+    "sha256": "c4c619d5a42cf319b1f12657586013ed5bbab82f2e4866146977981b44d20578",
+    "estado": "aprovado_em_cena"
+  },
+  {
+    "id": "H2_apoio_canto_mm48:sync",
+    "custo": 1.0,
+    "saldo": 816.6,
+    "original": "f625f9fe26b35b9a4733fed72dcb9a93a30a8e340ce6b8b5f7620c9f159a69c1",
+    "arquivo": "art_rejeitados/mm48/apoio_canto_mm48.png",
+    "sha256": "804c75047b65256209b1e62136ac6145cf745bd310109c227927c9d8aedd2d24",
+    "estado": "rejeitado"
+  },
+  {
+    "id": "H2_beiral_fibra_mm48:sync",
+    "custo": 1.0,
+    "saldo": 815.6,
+    "original": "549529947d54b81842bcc0808352bd194c9b823c38185b07a9fa53cd390d0578",
+    "arquivo": "art_candidatos/mm48/beiral_fibra_mm48.png",
+    "sha256": "996e12ac1d20bf666b9c74e93ea5c2804707c562e0cce52c69b303959bd6ce8f",
+    "estado": "candidato"
+  },
+  {
+    "id": "H2_beiral_fibra_mm48:sync",
+    "custo": 0.0,
+    "saldo": 815.6,
+    "original": "549529947d54b81842bcc0808352bd194c9b823c38185b07a9fa53cd390d0578",
+    "arquivo": "godot/art/sprites/fibra_redes_mm48.png",
+    "sha256": "f5bec7adacb6c6f30b9b6a10f19e4262388a19b0ea5b0ac0d8c98b514cba8d9f",
+    "estado": "aprovado_em_cena"
+  },
+  {
+    "id": "H2_prensa_marinha_mm48:sync",
+    "custo": 1.0,
+    "saldo": 814.6,
+    "original": "e5b83e87d92ee05383ba34180de124f658a01b75be35547e8c0bb6e52ce284d5",
+    "arquivo": "art_rejeitados/mm48/prensa_marinha_mm48.png",
+    "sha256": "37174020e9e9034da530fa04ddeac191d50fae084854c25a8ce8b5771001f1bb",
+    "estado": "rejeitado"
+  },
+  {
+    "id": "H3_embrulho_feira_mm48:sync",
+    "custo": 1.0,
+    "saldo": 811.6,
+    "original": "475635219f09bf508ea6a81973064bdb71a5bd292c9ae71afb500b1f2fa231d2",
+    "arquivo": "art_candidatos/mm48/embrulho_feira_mm48.png",
+    "sha256": "1dfa3cacd5f69c8d6fb2ae2cada02515e9f173c3c3ec225ac3ff66888cd427a3",
+    "estado": "candidato"
+  }
+]

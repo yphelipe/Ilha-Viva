@@ -61,7 +61,7 @@ func _montar(fase:String,lote:String,racao:bool):
 		_por("banco_f1",0,-29)
 		_por("lenha_f1",9,-39)
 		return
-	_por("oficina_f1",-50,-82,Rect2(0,0,100,43))
+	_por("malha_pendente_mm48",1,-43)
 	# O cavalete vazio conserva apenas os pés e o travessão.
 	if lote=="vazio":
 		for x in [0,42]:
@@ -83,6 +83,8 @@ func _montar(fase:String,lote:String,racao:bool):
 		if racao:
 			_por("icone32_racao",28,-26)
 
+	_por("fibra_redes_mm48",-46,-56)
+
 func atualizar(s:Object,exterior:bool):
 	if base==null:
 		return
@@ -100,4 +102,4 @@ func atualizar(s:Object,exterior:bool):
 		_montar(fase,lote,racao)
 	luz.energy=intensidade*(0.34 if fase=="terreno" else 0.64)
 	var atras:Vector2=s.pos-base.position
-	base.modulate.a=0.42 if absf(atras.x)<56 and atras.y< -45 and atras.y> -84 else 1.0
+	base.modulate.a=0.42 if absf(atras.x)<56 and atras.y< -45 and atras.y> -57 else 1.0

@@ -28,3 +28,19 @@ Jarbas aceitou o cofo como cesto grande de chão. [Encaixe a 1×](evidencias/mm4
 - [Prensa](evidencias/mm48/prensa_marinha_mm48_2x.png). Perspectiva diagonal, manivela pouco legível. Reprovada. H2, 815,6 → 814,6.
 
 Ferramenta exclusiva desta frente, `tools/vistas_redes_mm48.gd`. A variável MONTAGEM48 aponta para art_candidatos/mm48 apenas no ensaio externo. VISTA48 recebe a pasta de saída.
+
+## Decisão delegada e prova em jogo
+
+Após 4e0a30a Jarbas confirmou o cofo, aceitou a malha e a faixa superior de fibra na composição modular e recusou a prensa e o apoio. Na versão integrada, [1×](evidencias/mm48/pronta_1x.png) e [2×](evidencias/mm48/pronta_2x.png), a área da fachada (240,124,96,56 no quadro a 1×) coincide pixel a pixel em RGB com a aprovação nos dois tamanhos. A prova tools/fibra_redes_mm48.gd exige correspondência exata dos 92 × 14 pixels superiores. O arquivo de 92 × 27 fica no acervo externo. A melhoria funciona com o tabuleiro e cesto do acervo. A forma definitiva da prensa segue pendente.
+
+[Terreno](evidencias/mm48/terreno_1x.png) · [obra](evidencias/mm48/obra_1x.png) · [aberta](evidencias/mm48/aberta_1x.png) · [secagem](evidencias/mm48/secando_1x.png) · [ampliação à noite](evidencias/mm48/ampliada_1x.png) · [passagem atrás](evidencias/mm48/atras_1x.png) · [mapa](evidencias/mm48/mapa.png) · [guia](evidencias/mm48/pronto.png)
+
+### Lote externo de cais e feira
+
+[Comparar 1×](evidencias/mm48/cais_1x.png) · [2×](evidencias/mm48/cais_2x.png). Em tools/vistas_redes_mm48.gd, VISTA48 indica a pasta de saída. PILOTOS_CAIS48 com o caminho absoluto para art_candidatos/mm48 ativa apenas a comparação externa. A montagem aprovada de 4e0a30a agora é a fachada do jogo, dispensando a antiga variável MONTAGEM48.
+
+- [Moita](evidencias/mm48/moita_salina_mm48_2x.png) H3 814,6 → 813,6. Folhas legíveis no acesso sudeste, sem as flores conspícuas pretendidas. Não classificar a espécie pela imagem.
+- [Moirão](evidencias/mm48/moirao_amarra_mm48_2x.png) H3 813,6 → 812,6. Amarra visível na enseada. Verificar a altura em relação ao jogador.
+- [Embrulho](evidencias/mm48/embrulho_feira_mm48_2x.png) H3 812,6 → 811,6. Folhas atadas para o lote pronto. A diagonal concorre com o cavalete na vista frontal.
+
+Os três estão em avaliação, sem promoção. Foram 11 chamadas PixFlux a 1 crédito, 822,6 → 811,6. H2 arquitetura 4 e objetos 3. H3 objetos 3 e vegetação 1. Sem séries ou compras, reserva 300. Cinco reprovados, três em avaliação, três com uso aceito incluindo o recorte. [Parâmetros](../ledger/redes_mm48.json) · [IDs síncronos locais, custos e hashes de originais e arquivos](../ledger/redes_mm48_resultados.json). Sem tarefa local pendente. A API síncrona não forneceu uma fila global consultável. O teste de procedência confere as respostas reais e a presença das três peças no arquivo Android.

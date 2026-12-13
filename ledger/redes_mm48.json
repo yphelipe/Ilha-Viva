@@ -1,0 +1,158 @@
+{
+ "casa_redes": [
+  "H2",
+  "arquitetura",
+  100,
+  80,
+  "construcao",
+  "Malagasy fishing net workshop, long open-sided timber pavilion facing directly south. Straight horizontal roof ridge, broad sloping roof of overlapping weathered raffia thatch shingles, warm honey highlights, deep thick shaded eave. Two full height salt-washed hardwood posts with diagonal knee braces. Wide open dark interior. A woven knotted fishing net draped high in the left bay, tiny muted teal floats, low plank work counter in front. Rich wood joints. Straight horizontal foundation. Isolated single structure.",
+  {
+   "init_ref": "tools/guias/redes_mm48.png",
+   "init_strength": 90,
+   "outline": "single color black outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric, corner view, gable end, closed wall, people, text, scenery, grass, ground"
+  }
+ ],
+ "portico_redes": [
+  "H2",
+  "arquitetura",
+  96,
+  60,
+  "construcao",
+  "An unfinished beachfront carpentry pavilion frame. Front elevation looking straight south at a wide rectangular frame. Four tall upright weathered honey timber posts firmly resting on squat gray foundation stones, horizontal top crossbeam, triangular diagonal bracing at both corners, lashed with sisal rope joints, two rafters still exposed on top. Entirely open and roofless. Clear empty air between the posts. No walls, no roof, no floor, no background. Subtle upper left sunlight.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "cavalete_redes": [
+  "H3",
+  "objetos_ui",
+  48,
+  36,
+  "objeto",
+  "Single wooden fish curing rack from the front, straight on. Empty rectangular taut woven sisal net suspended within a low weathered hardwood trestle. Two forked upright posts at both ends braced by feet, dark outline, small cream rope lashings, neutral chestnut wood. No fish, no food, only one empty drying frame.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "cofo_redes": [
+  "H2",
+  "objetos_ui",
+  32,
+  32,
+  "objeto",
+  "One squat open Malagasy fishing creel, a round deep basket handwoven from tan raffia reeds, foreshortened dark oval opening at top, thick light lip, one faded teal binding stripe around the body, tapering down to a short flat foot, viewed from slightly above, warm highlights, dark brown outline.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "moita_salina": [
+  "H3",
+  "vegetacao_terreno",
+  40,
+  36,
+  "objeto",
+  "One salt tolerant Madagascar beach morning glory plant, a low sprawling asymmetric clump of leathery rounded green leaves, two small lavender funnel blooms on the left. Dense center, a trailing strand on the right, seen slightly from above. Crisp dark green leaf edges and dappled sun from top left. Plant only without soil or pot.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "moirao_amarra": [
+  "H3",
+  "objetos_ui",
+  32,
+  40,
+  "objeto",
+  "Single short mooring bollard made of driftwood on the Malagasy coast. Upright weathered timber post with a thick ivory three-strand sisal rope hitched twice around the cap. One loose rope loop reaches the foot. Aged honey wood, dark umber outline and pale sunlit top. Only the isolated post.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "malha_pendente": [
+  "H2",
+  "objetos_ui",
+  48,
+  40,
+  "objeto",
+  "One draped fishing net hanging from two tiny attachment knots at equal height on the left and right. A wide crescent swag of open diamond mesh made of teal-grey rope with ivory cork floats spaced across its upper cord. Dark desaturated blue edge, individual strands of knotted twine with transparent holes. Front view flat against an invisible wall. No poles, no fish, no sea.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "apoio_canto": [
+  "H2",
+  "arquitetura",
+  32,
+  56,
+  "construcao",
+  "Isolated architectural element of a seaside fisher workshop, one tall vertical driftwood timber column on a short slate stone footing. One diagonal knee brace projecting toward the right at the very top under a short horizontal cap. Light tan coiled sisal lashings near the top. Bold dark outlines, wood grain, front facing, daylight from upper left. No scenery, no roof.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "beiral_fibra": [
+  "H2",
+  "arquitetura",
+  96,
+  36,
+  "construcao",
+  "Architectural component, only a long straight horizontal strip of the sloping thatch roof of a Malagasy open pavilion. Full width wide and low. Four tight overlapping rows of textured golden brown dried palm leaf shingles with shaggy fringe, dark brown underside at eave. Straight horizontal ridge parallel to front eave, square ends, viewed head-on from the south slightly above. No walls, no posts, no ground, no building beneath, no gables.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "prensa_marinha": [
+  "H2",
+  "objetos_ui",
+  32,
+  40,
+  "objeto",
+  "A compact square wooden screw press used to make fishmeal cakes, straight front elevation. Short visible steel threaded screw and horizontal T handle on top. Two stout upright oak side posts, shallow wooden tray on a short flat base, iron bands. Slate iron, faded honey wood. No food or people.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ],
+ "embrulho_feira": [
+  "H3",
+  "objetos_ui",
+  32,
+  32,
+  "objeto",
+  "Single parcel of dried fish for a Malagasy seaside market wrapped in folded broad green banana leaves. Flat squat rectangular bundle bound crosswise with two pale ivory sisal strands in a tiny knot on top. One small silvery fish tail protrudes from the right seam. Warm green and muted teal shadows. No other items.",
+  {
+   "outline": "selective outline",
+   "shading": "detailed shading",
+   "detail": "highly detailed",
+   "negativo": "isometric angle, floating items, ground plane, scenery, people, lettering, multiple objects, background, border"
+  }
+ ]
+}

@@ -22568,18 +22568,6 @@
    "status": "rejeitado",
    "note": "Single wooden fish curing rack from the front, straight on. Empty rectangular taut woven sisal net suspended within a lo | MM48 Base e barra inclinadas em diagonal, sem apoio coplanar com a fachada."
   },
-  "candidatos/mm48/malha_pendente_mm48": {
-   "file": "art_candidatos/mm48/malha_pendente_mm48.png",
-   "w": 43,
-   "h": 33,
-   "sha256": "c4c619d5a42cf319b1f12657586013ed5bbab82f2e4866146977981b44d20578",
-   "pixellab_job": "H2_malha_pendente_mm48:sync",
-   "ledger_id": "H2_malha_pendente_mm48",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One draped fishing net hanging from two tiny attachment knots at equal height on the left and right. A wide crescent swa"
-  },
   "candidatos/mm48/beiral_fibra_mm48": {
    "file": "art_candidatos/mm48/beiral_fibra_mm48.png",
    "w": 92,
@@ -22590,7 +22578,7 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "Architectural component, only a long straight horizontal strip of the sloping thatch roof of a Malagasy open pavilion. F"
+   "note": "Architectural component, only a long straight horizontal strip of the sloping thatch roof of a Malagasy open pavilion. F | Somente o segmento 0,0,92,14 autorizado por Jarbas. Preservar original externo."
   },
   "sprites/cofo_redes_mm48": {
    "file": "godot/art/sprites/cofo_redes_mm48.png",
@@ -22632,6 +22620,76 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "Isolated architectural element of a seaside fisher workshop, one tall vertical driftwood timber column on a short slate  | MM48 Haste delgada sem escora nem amarra suficiente para o vão."
+  },
+  "candidatos/mm48/moita_salina_mm48": {
+   "file": "art_candidatos/mm48/moita_salina_mm48.png",
+   "w": 32,
+   "h": 28,
+   "sha256": "8e93fb7e3742d0eb21aac081a6b17562e1d8113169f69f45b40ac0d6f538cbcb",
+   "pixellab_job": "H3_moita_salina_mm48:sync",
+   "ledger_id": "H3_moita_salina_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One salt tolerant Madagascar beach morning glory plant, a low sprawling asymmetric clump of leathery rounded green leave"
+  },
+  "candidatos/mm48/moirao_amarra_mm48": {
+   "file": "art_candidatos/mm48/moirao_amarra_mm48.png",
+   "w": 21,
+   "h": 34,
+   "sha256": "3bfb73a01b996ef9194419316b96f5a33b7139a264339a379ad8d4d4ac1b1c1b",
+   "pixellab_job": "H3_moirao_amarra_mm48:sync",
+   "ledger_id": "H3_moirao_amarra_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Single short mooring bollard made of driftwood on the Malagasy coast. Upright weathered timber post with a thick ivory t"
+  },
+  "candidatos/mm48/embrulho_feira_mm48": {
+   "file": "art_candidatos/mm48/embrulho_feira_mm48.png",
+   "w": 28,
+   "h": 20,
+   "sha256": "1dfa3cacd5f69c8d6fb2ae2cada02515e9f173c3c3ec225ac3ff66888cd427a3",
+   "pixellab_job": "H3_embrulho_feira_mm48:sync",
+   "ledger_id": "H3_embrulho_feira_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Single parcel of dried fish for a Malagasy seaside market wrapped in folded broad green banana leaves. Flat squat rectan"
+  },
+  "sprites/malha_pendente_mm48": {
+   "file": "godot/art/sprites/malha_pendente_mm48.png",
+   "w": 43,
+   "h": 33,
+   "sha256": "c4c619d5a42cf319b1f12657586013ed5bbab82f2e4866146977981b44d20578",
+   "pixellab_job": "H2_malha_pendente_mm48:sync",
+   "ledger_id": "H2_malha_pendente_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One draped fishing net hanging from two tiny attachment knots at equal height on the left and right. A wide crescent swa | Aceite delegado de Jarbas para a baia direita em 4e0a30a.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 07, 52 e 83, escala, textura e leitura do serviço sob o beiral",
+    "evidencia": "Obsidian/evidencias/mm48/modulos_2x.png"
+   }
+  },
+  "sprites/fibra_redes_mm48": {
+   "file": "godot/art/sprites/fibra_redes_mm48.png",
+   "w": 92,
+   "h": 14,
+   "sha256": "f5bec7adacb6c6f30b9b6a10f19e4262388a19b0ea5b0ac0d8c98b514cba8d9f",
+   "pixellab_job": "H2_beiral_fibra_mm48:sync",
+   "ledger_id": "H2_beiral_fibra_mm48",
+   "cost": 0.0,
+   "source": "tools/fibra_redes_mm48.gd, Rect2i(0,0,92,14) de 996e12ac1d20bf666b9c74e93ea5c2804707c562e0cce52c69b303959bd6ce8f",
+   "status": "aprovado_em_cena",
+   "note": "Jarbas aprovou a faixa da composição 4e0a30a. Custo registrado no original.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 07, 52 e 83, escala, textura e leitura do serviço sob o beiral",
+    "evidencia": "Obsidian/evidencias/mm48/modulos_2x.png"
+   }
   }
  },
  "verificacao_mm27": {
