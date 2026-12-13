@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM58 | Placas da Ponta e direção de arte costeira
+
+Com a mão equipada, A em uma placa apresenta o texto em uma faixa que preserva o relógio e a posição do jogador. Cada releitura substitui a anterior. A faixa pausa o boletim da manhã e fecha ao abrir uma conversa. As pistas de orientação, coleta e alternância de pesqueiros cabem em 64 caracteres. A Ponta continua com as três notas e o bônus único da MM57, sem alterar coordenadas, saves, destinos, agenda ou economia.
+
+O banco claro do mirante e a taboa da margem norte da lagoa aguardam decisão visual externa. Não há banco instalado, serviço de redes, troca de retrato ou vegetação nova na partida. As cinco reprovações e os ensaios a 1× e 2× estão na [revisão da costa](MM58_REVISAO_COSTA.md).
+
 ## MM57 | Ponta Viva, encontro de Teo (candidata)
 
 A Ponta da Costa (MM56) ganha um encontro recorrente real: Teo atravessa a ilha até o litoral nos dias 7 e 21 da primavera, verão e outono, em sol ou céu nublado, respeitando colisões, feira e chuva. Uma conversa presencial orienta a buscar as três placas; após registrar as três notas no Diário, Teo compartilha o caderno de seu pai e a amizade aumenta 15 pontos, apenas uma vez por partida. O evento usa o save atual, valida o histórico das notas e não cria um personagem/arte provisório. Testar agenda, locomocão, save e Android antes de integrar. Novos interiores e personagens continuam pendentes. [Ficha completa](MM57_PONTA_VIVA.md).

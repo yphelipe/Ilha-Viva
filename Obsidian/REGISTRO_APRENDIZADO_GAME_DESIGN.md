@@ -1,5 +1,11 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## MM58 | Um objeto legível também precisa de uma resposta legível
+
+No dia 7, o roteiro precisou esperar Teo caminhar até o mirante. Uma foto estática na hora de saída não teria provado o encontro. O percurso usa a agenda real, testa o retorno pelo bosque e lê cada nota duas vezes. Isso revelou texto cortado e avisos sobrepostos. Reduzimos as duas placas longas no gerador e no mapa. A faixa de leitura ganhou testes contra o relógio, o corpo do jogador, o boletim e o diálogo.
+
+A taboa em (26,16) passou em tamanho e passagem, mas desapareceu visualmente atrás do bambu. A segunda vista da mesma arte em (30,10) permitiu avaliar a espiga sem nova cobrança. Conferir o entorno e a leitura em tamanho nativo antes de sugerir novas variações. [Câmeras e provas](MM58_REVISAO_COSTA.md).
+
 ## MM54 | Da praça ao canteiro
 
 13/12/2026. Um teste conferia a espécie e a umidade do canteiro sem comparar a posição. Reproduzido com um nabo fora da roça. A automação agora deriva o alvo do registro de parada e compara a célula antes da pausa, durante a pausa e na volta. A orientação de horta foi exercitada em 56 ações com deslocamento real da simulação. [Regras e provas](MM54_SETE_DIAS.md).

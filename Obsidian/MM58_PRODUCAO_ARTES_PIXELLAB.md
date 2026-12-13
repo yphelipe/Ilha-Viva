@@ -1,8 +1,12 @@
 # MM58 | Produção de arte original PixelLab
 
-**Situação atual (13/12/2026)** — Fila validada offline. O domínio api.pixellab.ai está autorizado. A instância consultada não possui o vínculo de rede PIXELLAB_HTTP_TOKEN1. Sem consulta com esse nome, saldo atual desconhecido e nenhum gasto nesta etapa. Próximo piloto pendente: placa_ponta_mm58.
+**Situação em 13/12/2026 • fila encerrada.** Sete PNGs PixelLab pagos e conciliados. Saldo confirmado de 783,6 para 776,6. Dois pilotos seguem candidatos e cinco foram reprovados. Nenhuma promoção automática. [Painel comparativo, custos e percurso](MM58_REVISAO_COSTA.md). Não reenviar pedidos. As instruções de produção e os diagnósticos anteriores abaixo são históricos.
 
-No Codex Cloud, vincular o segredo de rede à variável `PIXELLAB_HTTP_TOKEN1` exclusivamente para `api.pixellab.ai`. Guardar somente a chave. O cliente adiciona o prefixo `Bearer ` ao marcador e o proxy faz a substituição em HTTPS. O cliente não usa credenciais anteriores. Nunca registrar a chave no Git, em logs ou no chat.
+O cliente mantém o vínculo HTTP exclusivo do domínio api.pixellab.ai. A sessão autenticada preexistente foi vinculada ao nome esperado pelo cliente apenas para cada processo autorizado. Não há segredo gravado, nova configuração ou fallback no cliente.
+
+Após o ensaio da placa, o usuário autorizou ensaios independentes para as seis subfamílias seguintes, mantendo a reprovação da placa e a exigência de aceite antes de integrar. A opção `--ensaio-independente` preserva a sequência de recibos íntegros sem atribuir aceite artístico. O modo normal continua exigindo aprovação do anterior. O [auditor](../tools/auditar_mm58.py) bloqueia reexecução dos sete IDs nos dois modos e compara cada recorte ao PNG original. Para consultar a fila sem despesa, usar `python3 -B tools/mm58_pixellab_produzir.py --validar`.
+
+## Planejamento inicial preservado para auditoria
 
 **Base:** `novo-rpg/mm57-ponta-viva`. **Candidata:** `novo-rpg/mm58-pixellab-arte-costa`. Não misturar a ramificação antiga de Serões ou substituir `main`, que tem histórico Git diferente.
 
