@@ -23038,7 +23038,12 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "aprovado_em_cena",
-   "note": "Two separate tiny artisan counter props, evenly spaced on a horizontal strip. Left half: ONE bread slice spread with ora"
+   "note": "Two separate tiny artisan counter props, evenly spaced on a horizontal strip. Left half: ONE bread slice spread with ora",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 26 e 59, leitura do que está sobre o balcão e área de passagem",
+    "evidencia": "Obsidian/evidencias/mm49/pilotos/servico_cafe_mm49_1x.png"
+   }
   },
   "sprites/calibrador_mm49": {
    "file": "godot/art/sprites/calibrador_mm49.png",
@@ -23050,7 +23055,12 @@
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "aprovado_em_cena",
-   "note": "One upright slim rectangular fruit sizing panel. Straight broad horizontal orchard wood plank, showing exactly three dar"
+   "note": "One upright slim rectangular fruit sizing panel. Straight broad horizontal orchard wood plank, showing exactly three dar",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 24, estação de trabalho no pomar e acesso entre frutíferas",
+    "evidencia": "Obsidian/evidencias/mm49/pilotos/calibrador_mm49_cheio_1x.png"
+   }
   }
  },
  "verificacao_mm27": {

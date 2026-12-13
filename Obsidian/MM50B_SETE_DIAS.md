@@ -21,6 +21,8 @@ Revisão de direção de duas peças do [lote MM49](MM49_PILOTOS.md), sem geraç
 
 [Calibrador](evidencias/mm49/pilotos/calibrador_mm49_cheio_1x.png) · [Pão](evidencias/mm49/pilotos/servico_cafe_mm49_1x.png) · [Bilhete](evidencias/mm49/pilotos/servico_cafe_mm49_bilhete_1x.png). As imagens são dos ensaios anteriores. Os arquivos originais passaram para a pasta de jogo. O registro atual fica em ledger/fazenda_mm49_resultados.json. Das 28 peças originais, cinco ficam em uso, seis continuam candidatas e 17 seguem reprovadas. A placa de incubação ainda compete com o telhado. Aprovação do jogador pendente.
 
+Na [prancha de referências](MM40B_83_REFERENCIAS.md), comparei a distribuição das estações entre as frutíferas (24) e a leitura de alimentos sobre balcões com espaço para circular (26 e 59). Na câmera de jogo, a fileira de aberturas do calibrador permanece acima dos cestos. Na banca, o prato e o bilhete ocupam o mesmo lado do tampo, com silhuetas distintas. O veredito de comparável vale para esses usos específicos.
+
 ## Testes e limites
 
 Godot local 4.7.2, com entradas de toque simuladas. Semana com 38 ações, dez sequências de toque e cinco recargas. Testes em posições dirigidas, com insumos na rota de produção. Insumos com 48 verificações de tela e 22 rotas em duas proporções. Os dois percursos completos da MM50 repetem o toque ao trocar de página e voltam à lista. Com cada protagonista, 574 passos na queijaria e 643 no secador. O teste da banca confere as duas opções, horários, venda e recarga. O teste do pomar confere o apoio da peça. Os testes de Android e a auditoria de conteúdo são separados. A aprovação no Galaxy S23 continua pendente.
