@@ -219,3 +219,7 @@ Comparar o mesmo terreno antes de lavrar, após plantar e após regar. Conservar
 ## MM40 · 13/12/2026
 
 [Quintal](MM40_QUINTAL.md) · Circulação, recarga, reação de Lúcia, apoio e alvo foram exercitados no Godot. A cena e o filme orientam a revisão. Arte inédita, leitura espontânea, áudio e desempenho em aparelho físico continuam abertos.
+
+## MM40B · 13/12/2026
+
+Ao estudar uma captura, indicar o número da fonte, a observação e o que será verificado em jogo. Conservar câmera, hora e progresso na comparação entre versões. Separar controles de iluminação de comparações entre APKs. Julgar cor sazonal no cenário e medir a interface em testes próprios. Conferir o toque e a partida recarregada além da imagem. [Exemplos e limites](MM40B_VARANDAS.md).

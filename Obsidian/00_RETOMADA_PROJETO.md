@@ -1,5 +1,13 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
+## MM40B | Luz, água, solo e acesso ao quintal · 13/12/2026
+
+Retomar pela ponta de `novo-rpg/mm40b-referencias`. A base é a MM40 de `70d875b`. O código do APK ARM64 está em `bf0f2bc`. As revisões `d0c1ebb` e `7328a57` mexem só nos ensaios e no fluxo de verificação. A pasta godot manteve a árvore `c4165c4619e71332c553168c49fcc28f843cd038`. Usar o [APK testado no Android 15](https://github.com/yphelipe/Ilha-Viva/actions/runs/49099907487/artifacts/16670054614). O identificador de teste é `com.ynoviq.fazenda.varanda40b`. A MM40 fica instalada separadamente, sem migração automática.
+
+[Relatório com capturas](MM40B_VARANDAS.md) · [As 83 referências de Yan](MM40B_83_REFERENCIAS.md) · [Composição do APK](MM40B_PESO.md) · [Missão MM41 para o Codex](MM41_MISSAO_CODEX.md) · [Verificação da base de testes](https://github.com/yphelipe/Ilha-Viva/actions/runs/49100919424).
+
+A MM40B mantém a semana de Lúcia, os dois prólogos, a economia, o mapa e as colisões. Diferencia a terra livre do sulco, orienta a cerca, libera a fachada durante o manejo, ilumina portas e distingue três profundidades na lagoa. Verificar a escala conjunta da casa e do abrigo e a repetição das laranjeiras antes de produzir em lote. Nenhum gasto ou PNG novo nesta rodada. A reserva de 300 continua vigente. Fachadas, copas e avaliação em S23 permanecem pendentes. A missão seguinte está documentada para execução separada.
+
 ## MM40 | Quintal e primeira semana · 13/12/2026
 
 Retomar em `novo-rpg/mm40-quintal`. Base confirmada `a5d6347`, jogo `b1e44d6`, testes `bc07766` e `b32553d`. [Relatório, vídeo e capturas](MM40_QUINTAL.md) · [Missão](MM40_MISSAO_CODEX.md). Manter o pacote isolado `com.ynoviq.fazenda.quintal40`. O estado da porteira e as memórias de Lúcia usam estatísticas opcionais. Os arquivos anteriores continuam compatíveis. A posição exata de cada ave continua transitória.

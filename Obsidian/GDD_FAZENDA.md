@@ -1,5 +1,15 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM40B | A primeira enxadada e a volta à noite
+
+O jogador sai da casa e encontra um lote com trechos de relva. A cor de fundo sozinha não define se um ponto aceita cultivo. A mira e a informação de custo vêm da célula indicada. A enxada remove a pedra naquela posição e desenha o sulco. Plantar mantém o sulco e regar escurece a terra. O piso editável continua limitado às 60 células iniciais. As ampliações acrescentam duas faixas de dez a leste. Quando a faixa ocupa a antiga trilha, permanece o acesso à água por (26,15).
+
+A cerca distingue os trechos de frente e de lado. A porteira aberta recolhe a folha ao norte, libera (19,10) e mantém o desvio em (19,11). A indicação da ação e a confirmação ficam em linhas diferentes perto das ferramentas. A faixa sobe quando o personagem se aproxima da borda inferior da câmera.
+
+Na lagoa, a distância à borda separa água rasa, faixa intermediária e fundo. O gelo conserva a regra original de abastecimento. A animação de reflexos acompanha as cristas. A luz quente se concentra nas entradas da casa, galinheiro, casa de Teo e mercearia. O vidro responde ao desenho da janela. A luz cresce de 17h a 21h e diminui de 5h30 a 8h. A mercearia apaga às 20h. O exterior apaga ao entrar em uma sala e volta de acordo com o horário ao sair.
+
+[Relatório e ensaios](MM40B_VARANDAS.md) · [Referências comentadas](MM40B_83_REFERENCIAS.md) · [Produção seguinte](MM41_MISSAO_CODEX.md).
+
 ## MM40 | O trabalho entre a casa e o pomar
 
 A trilha de pedra encontra a entrada de manejo na fachada esquerda. Com a mão voltada para (18,7), os ovos têm prioridade. As duas casas do cocho em (19,7) e (20,7) permitem alimentar sem recolher ovos. A abertura baixa da direita sinaliza que há aves fora. O último retorno fecha a abertura. A compra da ampliação acrescenta duas vagas por nível e, na primeira entrega, estende o beiral da baia. O manejo permanece externo.
