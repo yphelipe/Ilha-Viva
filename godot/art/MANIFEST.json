@@ -22531,6 +22531,18 @@
     "sprites/arvore_fruta_f1": "2d468f1eb8187a52c84f059a51ec86087b2f11d9ff4789a7be8fb4d1cdce009c",
     "sprites/arvore_fruta_f2": "93398d84ce7ecf50f98260003a9fb63497a1c8661ea5a0801275344fe66ec5da"
    }
+  },
+  "rejeitados/mm48/casa_redes_mm48": {
+   "file": "art_rejeitados/mm48/casa_redes_mm48.png",
+   "w": 98,
+   "h": 74,
+   "sha256": "3d0a13265600b3f3c2e32ba8edcee37a49b04be53f7fee644cbfb84b93488e13",
+   "pixellab_job": "H2_casa_redes_mm48:sync",
+   "ledger_id": "H2_casa_redes_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Malagasy fishing net workshop, long open-sided timber pavilion facing directly south. Straight horizontal roof ridge, br | MM48 triagem a 1x. Telhado chapado, textura de fibra ausente, bancada sem função legível. Não gerar variantes."
   }
  },
  "verificacao_mm27": {

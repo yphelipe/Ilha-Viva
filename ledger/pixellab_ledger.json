@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 822.5999999999999,
- "balance_verified_at": "2026-12-13T13:28:22.502976+00:00",
+ "balance_verified": 821.5999999999999,
+ "balance_verified_at": "2026-12-13T14:28:00.509221+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -7670,6 +7670,22 @@
    "job_id": "H2_lamparina_mm45:sync",
    "actual": 1.0,
    "balance_after": 822.5999999999999
+  },
+  {
+   "id": "H2_casa_redes_mm48",
+   "lot": "H2",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "Malagasy fishing net workshop, long open-sided timber pavilion facing directly south. Straight horizontal roof ridge, br",
+   "balance_before": 822.5999999999999,
+   "created": "2026-12-13T14:27:34.561679+00:00",
+   "job_id": "H2_casa_redes_mm48:sync",
+   "actual": 1.0,
+   "balance_after": 821.5999999999999
   }
  ],
  "verificacao_mm27": {
