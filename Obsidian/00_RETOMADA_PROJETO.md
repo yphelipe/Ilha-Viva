@@ -1,8 +1,12 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
+## MM54 | Versão interna unificada
+
+13/12/2026. Retomar na ponta de `novo-rpg/mm17-android-boot-oficios-na-roca`. O código do jogo validado em Android é 0a4dfe1. A revisão c36481b conserva a mesma árvore `godot/` e atualiza a verificação das oficinas. Aplicativo único. Manter os testes internos. [Evidências, alcance e pendências](MM54_VALIDACAO.md).
+
 ## MM54 | Retomada em outro processo
 
-Retomar na ponta de `novo-rpg/mm17-android-boot-oficios-na-roca`, conferindo o último commit antes de qualquer mudança. A MM54 f60781d já inclui a MM52 e a MM53. Preservar o aplicativo único. Não retornar à MM40C registrada abaixo, não distribuir versões internas e não exigir testes no telefone de Yan. [Método e casos](MM54_RETOMADA_ENTRE_PROCESSOS.md).
+Retomar na ponta de `novo-rpg/mm17-android-boot-oficios-na-roca`, conferindo o último commit antes de qualquer mudança. A MM54 0a4dfe1 já inclui a MM52 e a MM53. A prova das oficinas está na revisão c36481b. Preservar o aplicativo único. Não retornar à MM40C registrada abaixo, não distribuir versões internas e não exigir testes no telefone de Yan. [Método e casos](MM54_RETOMADA_ENTRE_PROCESSOS.md).
 
 ## MM40C | Saída lateral diante de uma ave · 13/12/2026
 

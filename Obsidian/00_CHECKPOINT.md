@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM54 | Versão interna unificada
+
+13/12/2026. Retomar na ponta de `novo-rpg/mm17-android-boot-oficios-na-roca`. O código do jogo validado em Android é 0a4dfe1. A revisão c36481b conserva a mesma árvore `godot/` e atualiza a verificação das oficinas. Aplicativo único. Manter os testes internos. [Evidências, alcance e pendências](MM54_VALIDACAO.md).
+
 ## MM54 | Da praça ao canteiro
 
 13/12/2026. Continuar na mesma linha de desenvolvimento. MM52 e MM53 reunidas com guia de plantio, acompanhamento das oficinas, quatro reações e conferência da posição do nabo nas três leituras Android. Verificar o último commit remoto antes de avançar. Não distribuir versões internas. [Regras e provas](MM54_SETE_DIAS.md).

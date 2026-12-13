@@ -26,7 +26,7 @@ Godot 4.7.2 sem janela. Dados de teste isolados. Sem geração paga, sem mudanç
 
 A validação Android cruza o canteiro registrado na parada pelo jogo com as três leituras do nabo regado e das seis fileiras. Um nabo em outra posição agora falha mesmo que o resto do desenho esteja correto. Retomar após pausa não equivale a abrir o jogo após encerramento forçado.
 
-Critérios em aberto incluem capturas renderizadas, experiência humana, fluidez no Galaxy S23 e crescimento útil sobre os 40.660.407 bytes da MM48. O catálogo local indica 29 destinos e 6 interiores. O novo guia não cria localidades. A expansão de 20 MB úteis ainda não foi atingida nesta etapa.
+A [validação da MM54](MM54_VALIDACAO.md) reúne a prova gráfica e a medição do APK. Continuam em aberto a experiência humana, a fluidez no Galaxy S23 e a expansão de conteúdo sobre os 40.660.407 bytes da MM48. O catálogo local indica 29 destinos e 6 interiores. O novo guia não cria localidades. A expansão de 20 MB úteis ainda não foi atingida nesta etapa.
 
 ## Revisão da manhã
 
