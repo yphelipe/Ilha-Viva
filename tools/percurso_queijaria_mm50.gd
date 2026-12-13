@@ -142,7 +142,6 @@ func dormir_em_casa(noites:int):
 		andar(Vector2i.UP,1)
 		assert(s.contexto().tipo=="dormir")
 		var dia:int=s.day
-		var anteriores:Array=m.hud.raiz.get_children()
 		tocar(m.touch.rect_a.get_center())
 		quadro()
 		assert(s.day==dia+1 and s.loc=="casa")
@@ -150,12 +149,21 @@ func dormir_em_casa(noites:int):
 			assert(Q.estado(s)==("curando" if i==0 else "pronto"))
 		else:
 			assert(S.estado(s)=="pronto")
-		var aviso:=false
+		# Uma única etiqueta serve a manhã inteira. Conferir as linhas da
+		# página que o jogador vê, inclusive a ausência de avisos prematuros.
+		var aviso:Label=m.hud.boletim
+		assert(aviso.is_visible_in_tree() and s.data_texto() in aviso.text,aviso.text)
+		var prefixo:String="Queijo pronto na prensa" if noites==2 else "Secador · "
+		var ocorrencias:=0
+		for linha in aviso.text.split("\n"):
+			if linha.begins_with(prefixo):
+				ocorrencias+=1
+		assert(ocorrencias==(1 if noites==1 or i==1 else 0),aviso.text)
+		assert(Rect2(Vector2.ZERO,m.hud.raiz.size).encloses(aviso.get_rect()))
+		assert(not aviso.get_rect().intersects(m.hud._topo))
 		for filho in m.hud.raiz.get_children():
-			if filho not in anteriores and filho is Label and filho.visible and filho.text.begins_with("Queijo pronto" if noites==2 else "Secador ·"):
-				aviso=true
-				assert(filho.position.x+filho.size.x<=m.hud.raiz.size.x)
-		assert(aviso==(noites==1 or i==1))
+			if filho!=aviso and filho is Label and filho.visible:
+				assert(not prefixo in filho.text,filho.text)
 		var manha:=F.new()
 		assert(manha.carregar(m.save_path)=="" and manha.day==s.day)
 		assert(manha.prog.stats==s.prog.stats and manha.inv==s.inv)
