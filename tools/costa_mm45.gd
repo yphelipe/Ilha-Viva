@@ -65,6 +65,28 @@ func trecho(fim:Vector2i,travessia:="") -> void:
 		if travessia!="":
 			m.world.camera.force_update_scroll()
 			var p:Vector2=m.world.get_global_transform_with_canvas()*(Vector2(alvo*16)+Vector2(8,8))
+			if int(m.touch.seletor_slot.call(p))>=0:
+				# Na tela alongada a barra cobre a outra margem. O
+				# toque seleciona ferramenta sem dar um passo na ponte.
+				var pe:Vector2=s.pos
+				var ferramenta:int=s.tool_idx
+				for apertado in [true,false]:
+					var evento:=InputEventScreenTouch.new()
+					evento.position=p
+					evento.pressed=apertado
+					m.touch._input(evento)
+				passo()
+				assert(s.pos==pe and m.trajeto.pontos.is_empty())
+				m._selecionar_ferramenta(ferramenta)
+				print("BARRA_OK ",p)
+				m.touch.vetor=Vector2.DOWN
+				for i in 8:
+					passo()
+				m.touch.vetor=Vector2.ZERO
+				passo()
+				m.world.camera.force_update_scroll()
+				p=m.world.get_global_transform_with_canvas()*(Vector2(alvo*16)+Vector2(8,8))
+			assert(root.get_visible_rect().has_point(p) and int(m.touch.seletor_slot.call(p))<0)
 			for pressionado in [true,false]:
 				var e:=InputEventScreenTouch.new()
 				e.position=p
@@ -185,8 +207,13 @@ func rodar() -> void:
 	await dormir()
 	assert(s.clima=="chuva")
 	await sair()
+	# O percurso acelera o deslocamento sem desenhar todos os passos.
+	# Deixe o HUD concluir os avisos de amanhecer antes da foto na costa.
+	if saida!="":
+		await create_timer(1.5).timeout
 	await trecho(POMAR)
 	await trecho(ATALHO,"pomar")
+	await foto("pronto")
 	var levar:bool=s.avatar=="feminino"
 	var inv:Dictionary=s.inv.duplicate()
 	var item:="semente_nabo" if levar else "adubo"

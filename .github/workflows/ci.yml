@@ -173,6 +173,7 @@ jobs:
           grep -qx TRILHAS_MM41_OK mm40b.log
           grep -q '^COCHO_MM41_OK ' mm40b.log
           grep -qx 'POMAR árvores=12 lados livres=47 atenuadas por trás=12' mm40b.log
+          grep -qx POMAR1_MM45_OK mm40b.log
           grep -qx AGUA_MM40B_OK mm40b.log
           grep -q '^VARANDA_MM40B .*falhas=0$' mm40b.log
           grep -q '^ROTULO_MM40B .*falhas=0$' mm40b.log
@@ -430,7 +431,7 @@ jobs:
           grep -qx MUTIRAO_OK mutirao.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' mutirao.log; then exit 1; fi
           node tools/auditar_mundo_mm24.mjs > qa_out/mundo_mm24.json
-      - name: "MM21 - Mata dos Baobas (regiao leste): mapa 128x56, trilhas, coleta, caminhada de entrada e retorno, save, Teo, sem fileiras"
+      - name: "MM21 - Mata dos Baobas (regiao leste): mapa 128x72, trilhas, coleta, caminhada de entrada e retorno, save, Teo, sem fileiras"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/mata_baobas_tests.gd 2>&1 | tee mata.log
           grep -qx MATA_BAOBAS_OK mata.log
@@ -886,9 +887,35 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
 
+  costa45:
+    name: "MM45 | Duas travessias, cozinha e safra"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Godot e verificar contratos de conteúdo
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/test_auditar_conteudo_mm38.py
+          python3 -B tools/progressao_mm45j.py
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          gd="$RUNNER_TEMP/godot-bin/Godot_v4.6.3-stable_linux.x86_64"
+          chmod +x "$gd"
+          echo "GODOT=$gd" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
+          "$gd" --headless --path godot --import
+      - name: Caminhar, plantar, dormir, voltar e escolher com ambos
+        run: xvfb-run -a bash tools/qa_mm45.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: viver-na-costa-mm45, path: qa_out/mm45/ }
+
   filme40b:
     name: "MM43 | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44')
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44') || contains(github.ref_name, 'mm45')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -908,7 +935,8 @@ jobs:
           "$gd" --headless --path godot --import > "$RUNNER_TEMP/import.log" 2>&1
           export FILME="$RUNNER_TEMP/filme40b"
           mkdir -p "$FILME" filme
-          timeout 360 xvfb-run -a "$gd" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/partida_mm40.gd" 2>&1 | tee filme/partida.log
+          timeout 360 xvfb-run -a "$gd" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/volta_mm45.gd" 2>&1 | tee filme/partida.log
+          grep -q "^PESCA_MM45_OK " filme/partida.log
           grep -q '^FILME_OK quadros=' filme/partida.log
           if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" filme/partida.log; then exit 1; fi
           ffmpeg -loglevel error -framerate 20 -i "$FILME/%04d.png" -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags faststart filme/quintal.mp4

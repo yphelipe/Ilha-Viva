@@ -2970,6 +2970,8 @@ static func validar(d: Variant) -> String:
 	if pg != "":
 		return pg
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
+	if not Viveiro.validar(dados,int(d.dia)):
+		return "estado do viveiro comunitário inválido"
 	for chave in ["porteira_aves","nabos_lucia","fala_nabos"]:
 		if not ManejoSolo.inteiro(dados.get(chave,0),0,1):
 			return "estado do quintal inválido"

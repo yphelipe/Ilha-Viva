@@ -13,34 +13,45 @@ var anterior:=""
 func montar(mundo:Node2D, piso:Node2D, objetos:Dictionary):
 	if not objetos.has("viveiro_canteiro") or not objetos.has("viveiro_entregas"):
 		return
-	var madeira:=Art.tex("sprites/interior_celeiro_f1")
+	var madeira:=Art.tex("sprites/interior_casa_d")
+	var mourao:=Art.tex("sprites/cerca_h")
 	for xy in [Vector3i(37,52,6),Vector3i(24,54,3)]:
 		var faixa:=Node2D.new()
 		faixa.position=Vector2(xy.x,xy.y)*16
 		piso.add_child(faixa)
 		for i in range(xy.z*2):
 			var tabua:=Sprite2D.new()
-			tabua.centered=false
+			tabua.centered=true
 			tabua.texture=madeira
 			tabua.region_enabled=true
-			tabua.region_rect=Rect2(80+((i*13)%62),112,16,8)
-			tabua.position.y=i*8
+			# Desenho das tábuas atravessado, alternando a emenda.
+			tabua.region_rect=Rect2(105+((i*9)%65),104+((i*17)%42),8,16)
+			tabua.rotation=PI/2.0
+			tabua.position=Vector2(8,i*8+4)
 			tabua.self_modulate=Color(0.85,0.79,0.72) if xy.x==37 else Color(0.74,0.72,0.68)
 			faixa.add_child(tabua)
 		for x in [0,14]:
 			for i in xy.z:
 				var bordo:=Sprite2D.new()
 				bordo.centered=false
-				bordo.texture=madeira
+				bordo.texture=mourao
 				bordo.region_enabled=true
-				bordo.region_rect=Rect2(58,17,2,16)
+				bordo.region_rect=Rect2(1,0,2,16)
 				bordo.position=Vector2(x,i*16)
-				bordo.self_modulate=Color(0.58,0.54,0.50)
+				bordo.self_modulate=Color(0.9,0.88,0.82)
 				faixa.add_child(bordo)
+		for y in [0,xy.z*8,xy.z*16]:
+			for x in [-2,14]:
+				var apoio:=Sprite2D.new()
+				apoio.texture=mourao
+				apoio.region_enabled=true
+				apoio.region_rect=Rect2(0,0,4,9)
+				apoio.position=Vector2(x+2,y-4)
+				faixa.add_child(apoio)
 		if xy.x==37:
 			lacre=Sprite2D.new()
 			lacre.texture=Art.tex("sprites/cultura_nabo_1")
-			lacre.position=Vector2(3,xy.z*16-8)
+			lacre.position=Vector2(1,xy.z*16-9)
 			faixa.add_child(lacre)
 	# Berço de madeira com solo do mesmo atlas da horta.
 	var berco:Sprite2D=objetos.viveiro_canteiro.get_child(-1)

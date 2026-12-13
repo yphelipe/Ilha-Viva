@@ -8,6 +8,7 @@
     "cozinha",
     "curva",
     "enseada",
+    "entregas",
     "estrada",
     "fonte",
     "foz",
@@ -20,7 +21,9 @@
     "pomar",
     "praca",
     "rancho",
-    "teo"
+    "teo",
+    "travessia",
+    "viveiro"
   ],
   "interiores": [
     "casa",

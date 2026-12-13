@@ -9,7 +9,7 @@ const PLANTIO := "horto_plantio"
 const PRIMEIRA := "horto_primeira"
 const TOTAL := "horto_entregas"
 const ULTIMA := "horto_ultima"
-const Tx = preload("res://scripts/sim/estoque_tx.gd")
+const Solo = preload("res://scripts/sim/manejo_solo.gd")
 
 static func estado(s:Object) -> String:
 	var st:Dictionary=s.prog.stats
@@ -48,6 +48,9 @@ static func contexto(s:Object,c:Vector2i) -> Dictionary:
 
 static func usar(s:Object,ctx:Dictionary) -> Dictionary:
 	var st:Dictionary=s.prog.stats
+	# Um toque antigo não pode reaplicar o mesmo pedido depois da retirada.
+	if not ctx.get("ok",false) or contexto(s,s.alvo())!=ctx:
+		return {"ok":false,"tipo":ctx.get("tipo","viveiro_info"),"motivo":"nada_aqui"}
 	var resposta:={"ok":true,"tipo":ctx.tipo}
 	match ctx.tipo:
 		"viveiro_abrir":
@@ -70,3 +73,29 @@ static func usar(s:Object,ctx:Dictionary) -> Dictionary:
 		_:
 			return {"ok":false,"tipo":ctx.tipo,"motivo":"nada_aqui"}
 	return resposta
+
+## Saves anteriores não têm as chaves do horto. O pedido em aberto é
+## permanente desde a primeira visita. Só um lote pode amadurecer por noite.
+static func validar(st:Dictionary,dia:int) -> bool:
+	for k in st:
+		if k.begins_with("horto_") and k not in [ABERTURA,PLANTIO,PRIMEIRA,ULTIMA,TOTAL]:
+			return false
+	if not st.has(ABERTURA):
+		return not (st.has(PLANTIO) or st.has(PRIMEIRA) or st.has(ULTIMA) or st.has(TOTAL))
+	if not Solo.inteiro(st[ABERTURA],1,dia):
+		return false
+	var inicio:=int(st[ABERTURA])
+	if st.has(TOTAL):
+		if not Solo.inteiro(st.get(PRIMEIRA),inicio+1,dia):
+			return false
+		var primeira:=int(st[PRIMEIRA])
+		if not Solo.inteiro(st.get(ULTIMA),primeira,dia):
+			return false
+		inicio=int(st[ULTIMA])
+		if not Solo.inteiro(st[TOTAL],1,inicio-primeira+1):
+			return false
+		if (st[TOTAL]==1)!=(primeira==inicio):
+			return false
+	elif st.has(PRIMEIRA) or st.has(ULTIMA):
+		return false
+	return not st.has(PLANTIO) or Solo.inteiro(st[PLANTIO],inicio,dia)
