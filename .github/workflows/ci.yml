@@ -95,9 +95,15 @@ jobs:
         run: |
           export AGUA_OUT="$GITHUB_WORKSPACE/qa_out/mm40b"
           mkdir -p "$AGUA_OUT"
-          for caso in cerca_mm40b rotulo_mm40b lote_mm40b desvio_mm40c; do
+          for caso in cerca_mm40b rotulo_mm40b lote_mm40b desvio_mm40c toque_mm40c rota_mm41 toque_mm41 solo_mm41 trilhas_mm41 pomar_mm40; do
             timeout 90 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/$caso.gd" 2>&1 | tee -a mm40b.log
           done
+          export FOTO="$AGUA_OUT/marcha.png"
+          for caso in marcha_mm40 custo_mm40; do
+            timeout 150 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/$caso.gd" 2>&1 | tee -a mm40b.log
+          done
+          grep -q '^MARCHA n=240 ' mm40b.log
+          grep -q '^MEDIANAS_US ' mm40b.log
           for caso in varanda_mm40b agua_mm40b patio_mm40 partida_mm40; do
             tam=1152x648
             if [ "$caso" = partida_mm40 ]; then tam=1170x540; fi
@@ -106,6 +112,13 @@ jobs:
           grep -qx CERCA_MM40B_OK mm40b.log
           grep -qx "LOTE_MM40B_OK 270" mm40b.log
           grep -qx DESVIO_MM40C_OK mm40b.log
+          grep -qx 'TOQUE_SIMULADO 8/8' mm40b.log
+          grep -qx ROTA_MM41_OK mm40b.log
+          grep -qx 'TOQUE_MM41_SIMULADO 4/4' mm40b.log
+          grep -qx SOLO_MM41_OK mm40b.log
+          grep -qx TRILHAS_MM41_OK mm40b.log
+          grep -q '^COCHO_MM41_OK ' mm40b.log
+          grep -qx 'POMAR árvores=12 lados livres=47 atenuadas por trás=12' mm40b.log
           grep -qx AGUA_MM40B_OK mm40b.log
           grep -q '^VARANDA_MM40B .*falhas=0$' mm40b.log
           grep -q '^ROTULO_MM40B .*falhas=0$' mm40b.log
@@ -819,8 +832,8 @@ jobs:
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
 
   filme40b:
-    name: "MM40B | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b')
+    name: "MM41 | Caminhada filmada"
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
