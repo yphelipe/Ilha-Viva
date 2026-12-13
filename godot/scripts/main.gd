@@ -17,6 +17,7 @@ const Historia = preload("res://scripts/ui/historia.gd")
 const CenaView = preload("res://scripts/ui/cena_view.gd")
 const Progresso = preload("res://scripts/sim/progresso.gd")
 const CFG_PATH: String = "user://config.json"
+var trajeto := preload("res://scripts/sim/trajeto_toque.gd").new()
 var sim: RefCounted
 var world: Node2D
 var hud: CanvasLayer
@@ -65,6 +66,7 @@ func _ready() -> void:
 	touch.selecionar.connect(_selecionar_ferramenta)
 	touch.seletor_slot = hud.slot_em
 	touch.toque_solo = _mirar_solo
+	touch.entrada_limpa.connect(func() -> void: trajeto.pontos.clear())
 	if FileAccess.file_exists(save_path) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
 		_mostrar_titulo()
 	elif not _modo_captura() and not ("--novo" in OS.get_cmdline_user_args()):
@@ -237,7 +239,26 @@ func _entrada_dir() -> Vector2:
 		v = Input.get_vector("mover_esq", "mover_dir", "mover_cima", "mover_baixo")
 	return v
 
+var _marcha_ms: Array[float] = []
+var _ultimo_passo_us := 0
+
+func _medir_marcha(movendo: bool) -> void:
+	var agora := Time.get_ticks_usec()
+	if movendo:
+		if _ultimo_passo_us > 0:
+			_marcha_ms.append((agora - _ultimo_passo_us)/1000.0)
+		_ultimo_passo_us = agora
+	else:
+		_ultimo_passo_us = 0
+	if not _marcha_ms.is_empty() and (not movendo or _marcha_ms.size() >= 120):
+		_marcha_ms.sort()
+		var n := _marcha_ms.size()
+		print("ILHA_VIVA_MARCHA n=%d p50_ms=%.2f p95_ms=%.2f draws=%d" % [n,_marcha_ms[ceili(n*0.5)-1],_marcha_ms[ceili(n*0.95)-1],Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
+		_marcha_ms.clear()
+
 func _process(dt: float) -> void:
+	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or sim.loc != "fazenda" or sim.tool_name() != "mao":
+		trajeto.pontos.clear()
 	if cena != null and is_instance_valid(cena):
 		cena.atualizar(dt)
 		world.atualizar(dt)
@@ -248,14 +269,23 @@ func _process(dt: float) -> void:
 	if acao_bloqueio > 0.0 and not world.acao_ativa():
 		_cancelar_acao()
 	var v: Vector2 = _entrada_dir() if acao_bloqueio <= 0.0 and pesca == null else Vector2.ZERO
+	if v != Vector2.ZERO:
+		trajeto.pontos.clear()
+	elif not trajeto.pontos.is_empty():
+		v = trajeto.direcao(sim.pos,dt)
 	var dia_antes: int = sim.day
 	var se_moveu: bool = sim.mover(v, dt)
+	if not se_moveu:
+		trajeto.pontos.clear()
 	_se_moveu = se_moveu
+	if OS.has_feature("android") and OS.is_debug_build():
+		_medir_marcha(se_moveu)
 	world.marcar_andando(se_moveu)
 	sim.avancar_minutos(dt * sim.minutos_por_segundo())
 	sim.tick_mundo(dt)
 	audio.atualizar(dt, sim, se_moveu)
 	if sim.day != dia_antes:
+		trajeto.pontos.clear()
 		_novo_dia()
 	if sim.loc != _loc_vista:
 		_loc_vista = sim.loc
@@ -307,8 +337,14 @@ func _mirar_solo(p: Vector2) -> Callable:
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
 	if not sim.alvo_agricola(c):
+		if sim.tool_name() == "mao" and sim.lay.terreno(c) in ["g","p"] and not sim.lay.bloqueada(c):
+			return _ir_ate.bind(c,sim.day)
 		return Callable()
 	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day)
+
+func _ir_ate(c: Vector2i, dia: int) -> void:
+	if _pode_mirar_solo() and sim.day == dia:
+		trajeto.planejar(sim,c)
 
 func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int) -> void:
 	if not _pode_mirar_solo() or sim.celula() != origem or ferramenta != sim.tool_idx or dia != sim.day or not sim.alvo_agricola(c):
@@ -334,6 +370,7 @@ func _usar_solo(c: Vector2i, ferramenta: int, origem: Vector2i, dia: int) -> voi
 	hud.retorno_campo(dica)
 
 func _agir() -> void:
+	trajeto.pontos.clear()
 	if pausado or acao_bloqueio > 0.0:
 		return
 	if pesca != null:
@@ -380,6 +417,8 @@ func _aplicar(ctx: Dictionary) -> void:
 	var adultas: int=sim.alimentadas
 	var crias: int=sim.pintos_alimentados
 	var r: Dictionary = sim.usar()
+	if r.ok and r.tipo in ["lavrar","colher","regar"]:
+		world.confirmar_golpe(sim.alvo())
 	if not r.ok and r.get("tipo","")=="ben_recolher" and r.get("motivo","")=="limite_quantidade":
 		_abrir_beneficio(true)
 		return

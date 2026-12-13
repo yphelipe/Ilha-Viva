@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Somente emulador CI descartavel: nao opera no telefone de Yan.
 set -euo pipefail
+source tools/logcat_mm37.sh
 APK="$1"
 OUT="$2"
 PKG="$(sed -n 's/^package\/unique_name="\(.*\)"/\1/p' godot/export_presets.cfg)"
@@ -27,7 +28,7 @@ case "$ACT" in "$PKG/"*) ;; *) echo "Activity invalida: $ACT"; exit 1;; esac
 adb shell am start -W -n "$ACT" | tee "$OUT/start.txt"
 OK=0
 for i in $(seq 1 45); do
-  adb logcat -d -v brief > "$OUT/logcat.txt"
+  ler_logcat "$OUT/logcat.txt"
   if grep -F 'ILHA_VIVA_BOOT_FRAME' "$OUT/logcat.txt" && grep -F 'ILHA_VIVA_BOOT_READY|criacao' "$OUT/logcat.txt"; then
     OK=1
     break
@@ -37,7 +38,7 @@ done
 # Amostra de abertura no emulador. Nenhuma entrada ou criação de save.
 if test "$OK" = 1; then
   for i in $(seq 1 30); do
-    adb logcat -d -v brief > "$OUT/logcat.txt"
+    ler_logcat "$OUT/logcat.txt"
     if grep -F ILHA_VIVA_ANDROID_120 "$OUT/logcat.txt" > "$OUT/quadros.txt"; then
       cat "$OUT/quadros.txt"
       break
@@ -54,7 +55,7 @@ fi
 # Evidencias mesmo em falha.
 adb shell dumpsys activity activities > "$OUT/activities.txt"
 adb exec-out screencap -p > "$OUT/android-boot.png"
-adb logcat -d -v brief > "$OUT/logcat.txt"
+ler_logcat "$OUT/logcat.txt"
 test "$OK" = 1
 adb shell pidof "$PKG" | tee "$OUT/pid.txt" | grep -E '[0-9]+'
 grep -E "(mResumedActivity|topResumedActivity).*$PKG" "$OUT/activities.txt"
@@ -66,7 +67,19 @@ echo ANDROID_BOOT_OK
 if test "$CI_QEMU" = 1; then
   estado=0
   python tools/percurso_android_mm35.py "$OUT" "$PKG" 2>&1 | tee "$OUT/percurso.log" || estado=$?
-  adb logcat -d -v brief > "$OUT/logcat-percurso.txt"
+  # MM37: depois de validar o slot original da MM35, retomar e medir
+  # marcha mais longa na faixa livre ao norte da horta (2x, 1170×540).
+  if test "$estado" = 0; then
+    adb shell am start -W -n "$ACT" > "$OUT/retomada.txt"
+    sleep 4
+    for x in 210 30 210 30; do
+      adb shell input swipe 110 380 "$x" 380 4200
+      sleep 1
+    done
+    adb exec-out screencap -p > "$OUT/retomada.png"
+  fi
+  ler_logcat "$OUT/logcat-percurso.txt"
+  grep ILHA_VIVA_MARCHA "$OUT/logcat-percurso.txt" | tee "$OUT/marcha.txt" || echo "Sem intervalos consecutivos de marcha"
   if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ShaderGLES3: Program linking failed|shader failed to compile|GL_MAX_FRAGMENT_UNIFORM_VECTORS' "$OUT/logcat-percurso.txt"; then exit 1; fi
   exit "$estado"
 fi

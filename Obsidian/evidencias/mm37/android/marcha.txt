@@ -1,0 +1,5 @@
+I/godot   ( 3250): ILHA_VIVA_MARCHA n=4 p50_ms=186.31 p95_ms=194.08 draws=278
+I/godot   ( 3250): ILHA_VIVA_MARCHA n=20 p50_ms=164.16 p95_ms=218.19 draws=285
+I/godot   ( 3250): ILHA_VIVA_MARCHA n=22 p50_ms=154.82 p95_ms=163.13 draws=286
+I/godot   ( 3250): ILHA_VIVA_MARCHA n=22 p50_ms=153.89 p95_ms=194.98 draws=286
+I/godot   ( 3250): ILHA_VIVA_MARCHA n=22 p50_ms=150.06 p95_ms=179.00 draws=286

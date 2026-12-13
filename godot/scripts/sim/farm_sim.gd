@@ -253,6 +253,8 @@ func _corpos_exteriores() -> Array:
 			corpos.append(Pegada.humano(Vector2(vizinhos.estado[id].pos)))
 	if bando != null:
 		for a in bando.birds:
+			if a.abrigada:
+				continue
 			corpos.append(Pegada.ave(Vector2(a.pos)))
 	if rebanho != null:
 		for a in rebanho.animais + rebanho.donos:
@@ -297,6 +299,8 @@ func _ocupadas_aves() -> Array:
 	var out: Array = []
 	if bando != null:
 		for a in bando.birds:
+			if a.abrigada:
+				continue
 			out.append_array(Pegada.celulas(Pegada.ave(Vector2(a.pos))))
 	return out
 
@@ -326,14 +330,14 @@ func _garantir_pe_livre() -> void:
 					log.append("pe_realocado")
 					return
 
-func _pe_livre(p: Vector2) -> bool:
+func _pe_livre(p: Vector2, corpos: Variant = null) -> bool:
 	if not p.is_finite():
 		return false
 	var corpo: Rect2 = Pegada.humano(p)
 	for c in Pegada.celulas(corpo):
 		if _bloqueada_fixa(c, corpo):
 			return false
-	for r in _corpos_locais():
+	for r in (_corpos_locais() if corpos == null else corpos):
 		if corpo.intersects(r):
 			return false
 	return true
@@ -341,21 +345,21 @@ func _pe_livre(p: Vector2) -> bool:
 ## Passos de no máximo 1 px por eixo impedem saltar uma célula bloqueada.
 ## Aproximação do contato evita sobras dependentes do FPS; eixo sem deslocamento
 ## não conta como caminhada. Joystick parcial preserva sua intensidade.
-func _mover_eixo(delta: Vector2) -> bool:
+func _mover_eixo(delta: Vector2, corpos: Variant = null) -> bool:
 	if delta == Vector2.ZERO:
 		return false
 	var destino: Vector2 = pos + delta
 	# Bloqueia a entrada do visitante. Saída de um save antigo e rotina de Lúcia continuam livres.
 	if loc != "fazenda" and celula() != cell_of(destino) and lay.entrada_servico(loc,celula(),cell_of(destino)):
 		return false
-	if _pe_livre(destino):
+	if _pe_livre(destino, corpos):
 		pos = destino
 		return true
 	var lo: float = 0.0
 	var hi: float = 1.0
 	for i in range(12):
 		var meio: float = (lo + hi) * 0.5
-		if _pe_livre(pos + delta * meio):
+		if _pe_livre(pos + delta * meio, corpos):
 			lo = meio
 		else:
 			hi = meio
@@ -377,10 +381,13 @@ func mover(dir: Vector2, dt: float, vel: float = 70.0) -> bool:
 	var delta: Vector2 = passo / float(n)
 	var movido: bool = false
 	var local_inicial: String = loc
+	# Os atores só avançam em tick_mundo. Reusar a fotografia durante
+	# os subpassos deste comando, inclusive na busca binária de contato.
+	var corpos := _corpos_locais()
 	for i in range(n):
 		var antes: Vector2 = pos
-		var mx: bool = _mover_eixo(Vector2(delta.x, 0.0))
-		var my: bool = _mover_eixo(Vector2(0.0, delta.y))
+		var mx: bool = _mover_eixo(Vector2(delta.x, 0.0), corpos)
+		var my: bool = _mover_eixo(Vector2(0.0, delta.y), corpos)
 		if not mx and not my:
 			break
 		_gatilhos_de_passo(antes)
@@ -557,11 +564,13 @@ func tick_mundo(dt: float) -> void:
 		for animal in rebanho.animais + rebanho.donos:
 			if bool(animal.get("ativo", true)):
 				corpos_aves.append(Pegada.zebu(Vector2(animal.pos)))
+	var pasto_ativo := Pastagem.ativa(self)
+	bando.buscar_pasto(self,pasto_ativo)
 	bando.tick(dt, minute, clima, [], estacao(), corpos_aves)
 	if rebanho != null:
 		_sincroniza_gado()
 		rebanho.tick(dt, minute, pos if loc == "fazenda" else Vector2(-9999.0, -9999.0), humanos + _ocupadas_aves(), clima, estacao())
-	if Pastagem.ativa(self):
+	if pasto_ativo:
 		_pasto_espera+=dt
 		if _pasto_espera>=0.5:
 			_pasto_espera=0.0
@@ -975,14 +984,19 @@ func contexto() -> Dictionary:
 		if int(composto.noites) > 0:
 			return {"tipo": "composteira_info", "rotulo": "Decompondo: faltam %d noites" % int(composto.noites), "ok": false}
 		return {"tipo": "composteira_info", "rotulo": "Faltam cama %d/%d e resíduos %d/%d" % [int(composto.cama), Compostagem.CUSTO, int(composto.residuos), Compostagem.CUSTO], "ok": false}
-	if g.get("tipo", "") == "galinheiro":
-		if ovos_prontos > 0:
+	# O cocho fica na parede entre as duas portas, sem abrir a
+	# portinhola a pessoas ou mudar a prioridade dos ovos na porta.
+	var cocho: bool = c in [Vector2i(19,7),Vector2i(20,7)] and lay.objeto_em(c) == "galinheiro"
+	if cocho or g.get("tipo", "") == "galinheiro":
+		if not cocho and ovos_prontos > 0:
 			return {"tipo": "ovos", "rotulo": "Pegar ovos (%d)" % ovos_prontos, "ok": true}
 		if racao_pendente_aves() > 0:
 			var rotulo_racao: String = "Dar ração (%d)" % int(inv.get("racao", 0))
 			if not carreira.is_empty() and not pintos.is_empty():
 				rotulo_racao = "Ração: %d aves, %d crias" % [galinhas - alimentadas, pintos.size() - pintos_alimentados]
 			return {"tipo": "alimentar", "rotulo": rotulo_racao, "ok": int(inv.get("racao", 0)) >= Defs.RACAO_POR_GALINHA}
+		if cocho:
+			return {"tipo":"nada", "rotulo":"Cocho · bando alimentado" if galinhas > 0 else "Cocho vazio", "ok":false}
 		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and galinhas + pintos.size() + int(entregas.get("galinha", 0)) < vagas_galinheiro:
 			return {"tipo": "chocar", "rotulo": "Chocar ovo · %d noites" % incubacao(), "ok": true}
 		var extra: String = ""
@@ -2021,7 +2035,7 @@ func ave_no_alvo() -> int:
 	var melhor: int = -1
 	var distancia: float = 28.0
 	for a in bando.birds:
-		if int(a.id) >= galinhas or Bando.cell(a.pos) != alvo_c:
+		if a.abrigada or int(a.id) >= galinhas or Bando.cell(a.pos) != alvo_c:
 			continue
 		var d: float = pos.distance_to(a.pos)
 		if d < distancia:
@@ -3151,11 +3165,11 @@ func de_dict(d: Variant) -> String:
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
 	_reposicionar_remessa_se_necessario()
-	# MM35: a ponta do rancho recebeu o pandano que antes fechava o acesso.
+	# Pandano da MM35 e quatro laranjeiras realocadas na MM37.
 	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
 	if loc == "fazenda":
 		for c in _celulas_do_pe():
-			if lay.objeto_em(c) == "vs_copa_52_43":
+			if lay.objeto_em(c) in ["vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
 	vizinhos.morar(Lar.juntos(self))

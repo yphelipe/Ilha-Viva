@@ -317,3 +317,14 @@ Leitura XNB direta de seis catálogos e tabelas de leitores completas, sem deser
 ## 12/12/2026 | A mesma peça na régua e na praça
 
 A [captura de porte](evidencias/mm34/porte.png) separou o problema de escala do problema de perspectiva. A prancha ampliada exagerava a diferença entre os animais, enquanto o enquadramento revelava a diagonal da barraca e do poço ao lado de fachadas frontais. O teste manteve posições, horário e os quatro corpos. A [nova captura](evidencias/mm34h/porte.png) mostra a direção comum dos telhados e mais chão entre a feira e a oficina. A mudança resolve a perspectiva das duas peças e deixa a avaliação de marcha e identidade dos animais em aberto. [Medições e testes](MM34_HARMONIA_VISUAL.md).
+
+## 12/12/2026 | MM36 | O que se lê sem a interface
+
+Na cena de outono enviada por Yan, as cores dos frutos, a altura das culturas e a continuidade das passagens permitem identificar cada setor. Na MM35 a leitura se perdia mesmo sem a interface. O teste com o lote vazio isolou o problema do piso. Repetir a câmera com 40 plantas revelou dois problemas adicionais, a linha sob as raízes de mandioca e a cor de folhas aquáticas. A segunda foi corrigida. Ver [comparação](MM36_QUINTAL.md) e [próximos testes em movimento](MM37_MISSAO_CODEX.md).
+
+## MM37 | 13/12/2026 UTC
+
+- Uma base clara embutida em uma espécie vira uma faixa quando o jogador planta em bloco. Na mandioca, as sete últimas linhas do sprite repetiam argila. A [comparação de outono](MM37_QUINTAL.md) mostra o resultado de terminar o recorte no caule e apoiar na terra do save.
+- Verificar só a posição atual das aves deixava duas em impasse entre células. Reservar o próximo centro antes do passo permitiu dois ciclos de saída e retorno com oito aves. Testar também a porta ocupada pelo jogador.
+- Trocar árvores de lugar exige reproduzir o save de quem estava ali. Quatro das cinco posições de controle ficaram inválidas antes da correção. [Migração após o ajuste](evidencias/mm37/migracao.txt).
+- A hipótese de que o caminho conduz o olhar até a água precisa de observação de jogadores. O ensaio automático demonstra acesso, sem medir descoberta espontânea. Ver [estudos e ressalvas](MM37_QUINTAL.md).

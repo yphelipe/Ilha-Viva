@@ -8,6 +8,10 @@ const Mobiliario = preload("res://scripts/world/mobiliario_vila.gd")
 const Apoio = preload("res://scripts/world/apoio_solo.gd")
 const Avatares = preload("res://scripts/sim/avatares.gd")
 const SalaModular = preload("res://scripts/world/sala_modular.gd")
+const PisoRural = preload("res://scripts/world/piso_rural.gd")
+const Servico = preload("res://scripts/world/servico_quintal.gd")
+var _servico: Servico
+const Quintal = preload("res://scripts/world/quintal_mm36.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
 const Bando = preload("res://scripts/sim/chicken_flock.gd")
@@ -25,8 +29,11 @@ var terreno: Node2D
 const SoloCanteiro = preload("res://scripts/world/solo_canteiro.gd")
 var solo_canteiro: SoloCanteiro
 var mira_solo: Node2D
+var _golpe := Vector2i(-1,-1)
+var _pulso := 0.0
 var mundo: Node2D                 # filhos ordenados por Y (objetos, jogador, animais)
 var jogador: Sprite2D
+var ninfeias: Node2D
 var camera: Camera2D
 var foco_camera: Variant = null     # H1-C5: cena dirigida assume a camera (Vector2 em pixels do mapa) ou null = segue o jogador
 var luz: CanvasModulate
@@ -223,6 +230,13 @@ func iniciar(s: Object) -> void:
 	terreno.material.set_shader_parameter("dimensoes",Vector2(sim.lay.w*T,sim.lay.h*T))
 	terreno.draw.connect(_desenha_terreno)
 	add_child(terreno)
+	Quintal.montar(terreno, sim.lay, _acabamentos())
+	# As folhas da lagoa flutuam sobre a água. A tinta do capim seco e da
+	# estrada não deve atingir a flor nem transformar as folhas em barro.
+	ninfeias = Node2D.new()
+	ninfeias.name = "Ninfeias"
+	ninfeias.draw.connect(_desenha_ninfeias)
+	terreno.add_child(ninfeias)
 	solo_canteiro = SoloCanteiro.new()
 	mira_solo = Node2D.new()
 	terreno.add_child(solo_canteiro)
@@ -259,7 +273,10 @@ func iniciar(s: Object) -> void:
 			sp.flip_h = bool(o.flip)
 		if o.has("tom"):
 			sp.modulate = Color(float(o.tom[0]), float(o.tom[1]), float(o.tom[2]))
-		if String(o.tipo) in Paisagem.SAZONAIS or o.tipo in ["taboa","junco","capim_alto","samambaia"]:
+		if o.tipo == "pomar":
+			# Folha perene. Os frutos ficam visíveis contra a copa no outono.
+			sp.material = materiais_regionais[2]
+		elif String(o.tipo) in Paisagem.SAZONAIS or o.tipo in ["taboa","junco","capim_alto","samambaia"]:
 			sp.material = materiais_regionais[1]
 		elif o.tipo in Paisagem.COPAS or o.tipo in ["hibisco","aloe","cafeeiro","pervinca"]:
 			sp.material = materiais_regionais[2]
@@ -300,6 +317,8 @@ func iniciar(s: Object) -> void:
 		if String(o.tipo) in ["flor", "flor2", "girassol"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
+	_servico = Servico.new()
+	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -388,7 +407,7 @@ func _tile_lagoa(chave: String) -> Texture2D:
 		for y in range(bi.get_height()):
 			for x in range(bi.get_width()):
 				_paleta_grama[bi.get_pixel(x, y).to_rgba32()] = true
-	var img: Image = tx.get_image()
+	var img: Image = tx.get_image().duplicate()
 	img.convert(Image.FORMAT_RGBA8)
 	for y in range(img.get_height()):
 		for x in range(img.get_width()):
@@ -444,8 +463,15 @@ func _compoe_grama(L: Object) -> ImageTexture:
 
 ## Acabamentos distintos da terra comum. A base inferior transparente preserva
 ## o PixelLab original entre as regioes. Com familia pendente, nada e desenhado.
+var _materiais_piso := {}
+
+func _acabamentos() -> Dictionary:
+	if _materiais_piso.is_empty():
+		_materiais_piso = MateriaisTerreno.carregar()
+	return _materiais_piso
+
 func _assa_materiais(L: Object, base: Image) -> void:
-	var familias: Dictionary = MateriaisTerreno.carregar()
+	var familias: Dictionary = _acabamentos()
 	for classe in familias:
 		var mats: Dictionary = familias[classe]
 		var upper: Callable = func(c: Vector2i) -> bool: return L.material_terreno(c) == classe
@@ -459,24 +485,32 @@ func _assa_materiais(L: Object, base: Image) -> void:
 
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:
-	var dirt: Callable = func(c: Vector2i) -> bool:
-		var t: String = L.terreno(c)
-		return t == "p" or t == "f" or (t=="g" and _acostamento(L,c))      # canteiro = terra nua (le como lavoura antes de lavrar)
+	var pisos := PisoRural.new()
+	# Cada célula participa de quatro vértices. Avaliar vizinhança só uma vez.
+	var terra := {}
+	for y in L.h:
+		for x in L.w:
+			var c := Vector2i(x,y)
+			var t: String = L.terreno(c)
+			if t in ["p","f"] or (t == "g" and _acostamento(L,c)):
+				terra[c] = true
+	var dirt: Callable = func(c: Vector2i) -> bool: return terra.has(c)      # canteiro = terra nua (le como lavoura antes de lavrar)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
 			var pos := Vector2i(i * T - T / 2, j * T - T / 2)
 			var kd: String = _chave_tile({}, i, j, dirt)
 			if kd != "llll":
-				var td: Texture2D = Art.tex("terrain/grass_dirt/" + kd)
-				if td != null:
-					var imd: Image = td.get_image()
-					imd.convert(Image.FORMAT_RGBA8)
-					# Só o miolo simétrico admite espelhamento. Preserve as bordas do dual-grid.
-					if kd == "uuuu" and _hash01(i,j,72) < 0.5:
-						imd.flip_x()
-					if kd == "uuuu" and _hash01(i,j,107) < 0.5:
-						imd.flip_y()
+				var giro := 0
+				if kd == "uuuu":
+					giro = int(_hash01(i,j,72) < 0.5) + 2 * int(_hash01(i,j,107) < 0.5)
+				var roca := false
+				for c in [Vector2i(i-1,j-1), Vector2i(i,j-1), Vector2i(i-1,j), Vector2i(i,j)]:
+					if L.terreno(c) == "f":
+						roca = true
+						break
+				var imd: Image = pisos.tile(kd,roca,giro)
+				if imd != null:
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
@@ -485,7 +519,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					if tw == null:
 						_agua_img[kw] = null
 					else:
-						var iw: Image = tw.get_image()
+						var iw: Image = tw.get_image().duplicate()
 						iw.convert(Image.FORMAT_RGBA8)
 						for y in range(iw.get_height()):
 							for x in range(iw.get_width()):
@@ -583,7 +617,7 @@ func _desenha_terreno() -> void:
 		_grama_chave = chave_terreno
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
-	_desenha_ninfeias(L)
+	ninfeias.queue_redraw()
 	if sim.estacao() == 2:
 		_desenha_folhas(L)
 	_canteiros()
@@ -614,7 +648,8 @@ func _desenha_folhas(L: Object) -> void:
 			terreno.draw_texture_rect_region(tx,Rect2(p+Vector2(-2,1),Vector2(18,8)),base)
 			terreno.draw_texture_rect_region(tx,Rect2(p+Vector2(1,5),Vector2(18,8)),base,Color(1,0.81,0.62))
 
-func _desenha_ninfeias(L: Object) -> void:
+func _desenha_ninfeias() -> void:
+	var L: Object = sim.lay
 	var txs: Array = [Art.tex("sprites/ninfeia_a"), Art.tex("sprites/ninfeia_b")]
 	if txs[0] == null or txs[1] == null:
 		return
@@ -641,7 +676,7 @@ func _desenha_ninfeias(L: Object) -> void:
 			var h1: float = _hash01(x, y, 5)
 			var ox: int = int(h1 * 5.0) - 2
 			var oy: int = int(_hash01(x, y, 6) * 3.0) - 1
-			terreno.draw_texture(tx, Vector2(x * T + (T - tx.get_width()) / 2 + ox, y * T + (T - tx.get_height()) / 2 + oy))
+			ninfeias.draw_texture(tx, Vector2(x * T + (T - tx.get_width()) / 2 + ox, y * T + (T - tx.get_height()) / 2 + oy))
 
 const Hortas = preload("res://scripts/sim/hortas_vila.gd")
 var hortas_nodes := {}
@@ -674,7 +709,40 @@ func _canteiros() -> void:
 	solo_canteiro.sincronizar(solo)
 
 var cultivos_nodes: Dictionary = {}
-## Culturas viram nos ordenados por Y (a copa da planta cobre os pes de quem esta atras e fica sob quem esta na frente).
+
+## A variação pertence à célula. Regar, crescer e recarregar não trocam o lado
+## das folhas nem consomem a sequência aleatória da simulação.
+func _muda_canteiro(c: Vector2i) -> Node2D:
+	var no := Node2D.new()
+	no.y_sort_enabled = false
+	no.position = Vector2(c * T) + Vector2(8, 12)
+	var sp := Sprite2D.new()
+	sp.centered = false
+	sp.flip_h = _hash01(c.x, c.y, 303) < 0.5
+	var tom := _hash01(c.x, c.y, 304) - 0.5
+	sp.self_modulate = Color(1.0 + tom * 0.12, 1.0 + tom * 0.08, 1.0 + tom * 0.06)
+	no.add_child(sp)
+	# Sombra já desenha atrás do pai. Corpo e contato são um único item no Y-sort.
+	var sombra := Sombra.new()
+	sombra.name = "Sombra"
+	sp.add_child(sombra)
+	mundo.add_child(no)
+	return no
+
+## As copas podem se encontrar, mas a sombra de cada raiz cabe no seu quadrado.
+func _fase_canteiro(sp: Sprite2D, tx: Texture2D) -> void:
+	if sp.texture == tx:
+		return
+	sp.texture = tx
+	sp.position = Apoio.deslocamento(tx)
+	var sombra: Sombra = sp.get_node("Sombra")
+	sombra.position = -sp.position + Vector2.UP
+	sombra.rx = clampf(roundf(tx.get_width() * 0.44), 4.0, T * 0.5)
+	sombra.ry = 2.5
+	sombra.alfa = 0.12 if sombra.rx < 6.0 else 0.19
+	sombra.queue_redraw()
+
+## A copa cobre os pés de quem está atrás e fica sob quem está na frente.
 func _sincroniza_cultivos() -> void:
 	var vivos: Dictionary = {}
 	for c in sim.soil.keys():
@@ -689,17 +757,16 @@ func _sincroniza_cultivos() -> void:
 		vivos[c] = true
 		var no: Node2D = cultivos_nodes.get(c)
 		if no == null:
-			no = Node2D.new()
-			no.y_sort_enabled = false
-			var sp: Sprite2D = Sprite2D.new()
-			sp.centered = false
-			no.add_child(sp)
-			mundo.add_child(no)
+			no = _muda_canteiro(c)
 			cultivos_nodes[c] = no
-		var spr: Sprite2D = no.get_child(0)
-		spr.texture = tx
-		no.position = Vector2(c * T) + Vector2(8, 12)
-		spr.position = Apoio.deslocamento(tx)
+		var sp: Sprite2D = no.get_child(0)
+		_fase_canteiro(sp, tx)
+		# A peça adulta de 26×28 inclui um monte de argila nas linhas
+		# 21..27. Assentar só o caule sobre a terra real, sem alterar o PNG.
+		sp.region_enabled = cu == "mandioca" and int(st.idade) >= dias
+		if sp.region_enabled:
+			sp.region_rect = Rect2(0,0,tx.get_width(),21)
+		sp.offset.y = 7 if sp.region_enabled else 0
 	for c in cultivos_nodes.keys():
 		if not vivos.has(c):
 			cultivos_nodes[c].queue_free()
@@ -936,8 +1003,17 @@ func _desenha_mira_solo() -> void:
 		var destino := Rect2(d * (Vector2.ONE * T - canto), canto)
 		mira_solo.draw_texture_rect_region(tx, destino, origem)
 
+func confirmar_golpe(c: Vector2i) -> void:
+	_golpe = c
+	_pulso = 0.16
+
 func _atualizar_mira_solo() -> void:
 	var c: Vector2i = sim.alvo()
+	if _pulso > 0 and _golpe == c and foco_camera == null and sim.loc == "fazenda":
+		mira_solo.visible = true
+		mira_solo.position = Vector2(c*T)
+		mira_solo.modulate = Color(1.7,1.55,1.12,1.0)
+		return
 	mira_solo.visible = foco_camera == null and sim.alvo_agricola(c)
 	if not mira_solo.visible:
 		return
@@ -952,6 +1028,7 @@ func atualizar(dt: float) -> void:
 	_passo = fase_passo(_rig_jogador(),_passo,_ultimo_pe.distance_to(sim.pos)) if _andando and sim.loc==_local_pe else 0.0
 	_ultimo_pe = sim.pos
 	_local_pe = sim.loc
+	_pulso = maxf(0.0,_pulso-dt)
 	if _anim_acao != "":
 		_anim_t += dt
 		if _contato_em >= 0.0 and _anim_t >= _contato_em:
@@ -967,7 +1044,13 @@ func atualizar(dt: float) -> void:
 	if tx != null:
 		jogador.offset = Apoio.deslocamento_acao(tx, _rig_jogador(), String(sim.facing)) if _anim_acao != "" else Apoio.deslocamento(tx)
 	jogador.position = pos_visual(sim.pos).round()
+	for planta in cultivos_nodes.values():
+		var d: Vector2 = planta.position - jogador.position
+		var corpo: Sprite2D = planta.get_child(0)
+		var cobre: bool = sim.loc == "fazenda" and d.y > 0 and d.y < -corpo.position.y - corpo.offset.y and absf(d.x) < 13
+		planta.modulate.a = move_toward(planta.modulate.a, 0.44 if cobre else 1.0, dt * 6.0)
 	paisagem.atualizar(jogador.position,sim.loc == "fazenda",dt)
+	_servico.atualizar(sim)
 	_atualiza_galinhas(dt)
 	_atualiza_rebanho()
 	_atualiza_moradores(dt)
@@ -1329,7 +1412,7 @@ func _atualiza_galinhas(dt: float) -> void:
 	# O relogio e a circulacao avancam uma unica vez, na FarmSim.
 	for i in range(_galinhas.size()):
 		var g: Dictionary = _galinhas[i]
-		g.no.visible = _exterior_visivel() and i < _bando.birds.size()
+		g.no.visible = _exterior_visivel() and i < _bando.birds.size() and not _bando.birds[i].abrigada
 		if i >= _bando.birds.size():
 			continue
 		var ave: Dictionary = _bando.birds[i]

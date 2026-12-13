@@ -2,6 +2,13 @@
 
 # id: x, y, espécie original e espécie de exposição. Os IDs persistem.
 JARDINS = {
+    # MM36. Volumes baixos diante das aves e na margem, com o mesmo
+    # apoio e a mesma pegada física. O pomar volta a aparecer por inteiro.
+    "jacaranda_q0": (20, 9, "jacaranda", "pervinca"),
+    "coco_a0": (27, 11, "coqueiro", "pervinca"),
+    "bambu_a0": (26, 12, "bambu", "samambaia"),
+    "pandano_a0": (29, 9, "pandano", "samambaia"),
+    "arv47": (13, 4, "bananeira", "arbusto"),
     # Liberar a leitura do varal e da caixa da mercearia. O flamboyant fica
     # ao sul do caminho, fora da área que define os descansos dos zebus.
     "tamarindo_v1": (53, 15, "tamarindo", "arbusto"),
@@ -40,7 +47,7 @@ def jardins(objetos, desfazer=False):
     saida = objetos.copy()
     for i, destino in indices.values():
         saida[i] = dict(objetos[i], tipo=destino)
-    return _passagens(saida, desfazer)
+    return quintal(_passagens(saida, desfazer), desfazer)
 
 
 def _passagens(objetos, desfazer):
@@ -75,3 +82,32 @@ def _passagens(objetos, desfazer):
             objetos[i] = dict(planta, x=destino)
     assert not pendentes, ("Objetos ausentes", pendentes)
     return objetos
+
+# A chave da coleta e a ordem do save continuam as mesmas. As seis árvores
+# têm uma rua de colheita ao centro e um recuo maior na divisa norte.
+QUINTAL = {
+    "pomar1": ((26,3),(27,3)), "pomar2": ((29,4),(30,4)),
+    "pomar3": ((32,3),(34,4)), "pomar5": ((31,9),(32,9)),
+    "girassol_q2": ((13,5),(14,2)), "girassol_q3": ((12,7),(35,7)),
+    "capim_q2": ((9,11),(2,16)), "capim_p1": ((24,7),(23,6)),
+    "flor101_0": ((7,11),(13,2)), "flor101_3": ((8,11),(34,7)),
+    "flor103_2": ((9,8),(14,3)), "flor201_1": ((24,17),(36,7)),
+    "flor201_3": ((25,17),(36,8)), "flor201_4": ((23,17),(12,5)),
+}
+
+
+def quintal(objetos, desfazer):
+    saida = []
+    vistos = set()
+    for o in objetos:
+        chave = o["id"]
+        if chave in QUINTAL:
+            a, b = QUINTAL[chave]
+            origem, destino = (b,a) if desfazer else (a,b)
+            assert (o["x"],o["y"]) == origem and not o["gatilhos"], chave
+            assert chave not in vistos
+            vistos.add(chave)
+            o = dict(o, x=destino[0], y=destino[1])
+        saida.append(o)
+    assert vistos == QUINTAL.keys()
+    return saida

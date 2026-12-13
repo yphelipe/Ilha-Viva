@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.ynoviq.fazenda.quintal37/com.godot.game.GodotAppLauncher }
+Status: ok
+LaunchState: COLD
+Activity: com.ynoviq.fazenda.quintal37/com.godot.game.GodotApp
+TotalTime: 4120
+WaitTime: 4137
+Complete

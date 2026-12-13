@@ -88,7 +88,7 @@ void fragment() {
 				// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
 				float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);
 				o *= 1.0 + reflexo * brilho * sin(pos_mundo.x*0.05+pos_mundo.y*0.08+floor(TIME*6.0)*0.45);
-				o *= mix(vec3(0.68,1.07,0.87),vec3(0.44,0.62,0.81),smoothstep(0.05,1.0,luz.r));
+				o *= mix(vec3(1.20,0.94,0.92),vec3(0.72,0.61,0.80),smoothstep(0.05,1.0,luz.r));
 			}
 		} else {
 			// Na mata o solo é úmido. Nos altos a relva seca primeiro.
@@ -122,15 +122,19 @@ void fragment() {
 	COLOR = vec4(o, t.a);
 }
 """
+static var _shader: Shader
 static var _mats: Array = [null, null, null]
 
 ## tipo 0 = terreno (grama), 1 = folhagem (arvores/arbustos). 2 = perenes. Compartilham o shader e a estacao.
 static func material(tipo: int = 0) -> ShaderMaterial:
 	if _mats[tipo] == null:
-		var sh: Shader = Shader.new()
-		sh.code = CODIGO
+		# Mesmo programa nos três materiais. Manter os parâmetros por
+		# instância sem pedir três compilações do mesmo fonte GLES.
+		if _shader == null:
+			_shader = Shader.new()
+			_shader.code = CODIGO
 		var m: ShaderMaterial = ShaderMaterial.new()
-		m.shader = sh
+		m.shader = _shader
 		m.set_shader_parameter("folhagem", tipo)
 		_mats[tipo] = m
 	return _mats[tipo]

@@ -1,5 +1,14 @@
 extends CanvasLayer
 ## Controles táteis: direcional flutuante à esquerda, botão de ação (A) e trocar ferramenta (B) à direita. Também aceita mouse (touch emulado) para testes.
+const Estilo = preload("res://scripts/ui/estilo.gd")
+## O relógio reserva a mesma coluna que recebe os toques. Nunca separar o
+## tamanho desenhado do alvo tátil, inclusive na tela expandida do Android.
+const MARGEM := 4
+const INTERVALO := 2
+const ATALHO := Vector2(32, 20)
+const COLUNA := MARGEM + ATALHO.x + INTERVALO
+const ALTURA := 2 * ATALHO.y + INTERVALO
+signal entrada_limpa
 signal agir
 signal trocar
 signal selecionar(i: int)
@@ -32,6 +41,7 @@ func iniciar(f: Font) -> void:
 	_fonte = f
 	ctl = Control.new()
 	ctl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ctl.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ctl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(ctl)
 	ctl.draw.connect(_desenha)
@@ -41,8 +51,8 @@ func _layout() -> void:
 	var vp: Vector2 = ctl.size
 	rect_a = Rect2(vp.x - 62, vp.y - 62, 44, 44)
 	rect_b = Rect2(vp.x - 100, vp.y - 36, 30, 30)
-	rect_menu = Rect2(vp.x - 28, 6, 22, 18)
-	rect_mapa = Rect2(vp.x - 30, 27, 26, 19)
+	rect_menu = Rect2(Vector2(vp.x - MARGEM - ATALHO.x, MARGEM), ATALHO)
+	rect_mapa = Rect2(Vector2(rect_menu.position.x, rect_menu.end.y + INTERVALO), ATALHO)
 
 func _desenha() -> void:
 	_layout()
@@ -52,13 +62,8 @@ func _desenha() -> void:
 	ctl.draw_circle(c, RAIO, base)
 	ctl.draw_arc(c, RAIO, 0, TAU, 32, aro, 1.0)
 	ctl.draw_circle(c + vetor * (RAIO * 0.6), 8.0, Color(0.98, 0.93, 0.78, 0.7))
-	ctl.draw_rect(rect_mapa, Color(0.16, 0.09, 0.05, 0.88))
-	ctl.draw_rect(rect_mapa, aro, false, 1.0)
-	ctl.draw_string(_fonte, rect_mapa.position + Vector2(0, 12), "Mapa", HORIZONTAL_ALIGNMENT_CENTER, rect_mapa.size.x, 8, aro)
-	ctl.draw_rect(rect_menu, base)
-	ctl.draw_rect(rect_menu, aro, false, 1.0)
-	for i in range(3):                                      # icone de menu: tres barras
-		ctl.draw_rect(Rect2(rect_menu.position + Vector2(5, 4 + i * 4), Vector2(12, 2)), aro)
+	Estilo.desenha_slot(ctl, _fonte, rect_menu, {"sigla":"Menu"})
+	Estilo.desenha_slot(ctl, _fonte, rect_mapa, {"sigla":"Mapa"})
 	for pr in [[rect_a, "A"], [rect_b, "B"]]:
 		var r: Rect2 = pr[0]
 		var cc: Vector2 = r.get_center()
@@ -68,6 +73,7 @@ func _desenha() -> void:
 
 ## O mesmo dedo não pode disparar dois comandos, nem botão e joystick.
 func limpar_entrada() -> void:
+	entrada_limpa.emit()
 	_pressoes.clear()
 	_alvo_solo = Callable()
 	_dedo_solo = -99

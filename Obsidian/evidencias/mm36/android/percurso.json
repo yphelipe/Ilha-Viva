@@ -1,0 +1,25 @@
+{
+  "avatar": "masculino",
+  "carreira": {
+    "dificuldade": "classico",
+    "modo": "vida_livre",
+    "pular_intro": true
+  },
+  "pos": [
+    120.0,
+    192.912582397461
+  ],
+  "energia": 93,
+  "agua": 15,
+  "solo": [
+    [
+      7,
+      12,
+      1,
+      1,
+      "nabo",
+      0,
+      0
+    ]
+  ]
+}
