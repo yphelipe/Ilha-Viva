@@ -1,5 +1,15 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM40 | O trabalho entre a casa e o pomar
+
+A trilha de pedra encontra a entrada de manejo na fachada esquerda. Com a mão voltada para (18,7), os ovos têm prioridade. As duas casas do cocho em (19,7) e (20,7) permitem alimentar sem recolher ovos. A abertura baixa da direita sinaliza que há aves fora. O último retorno fecha a abertura. A compra da ampliação acrescenta duas vagas por nível e, na primeira entrega, estende o beiral da baia. O manejo permanece externo.
+
+Da trilha, vire para (19,10) e use a mão ou toque a porteira adjacente. Quem não quiser abrir pode contornar por (19,11). A porteira grava seu estado e o guia recalcula a rota. Os pés de pessoas e animais impedem o fechamento. As aves ficam no terreiro mesmo quando a passagem de serviço está aberta.
+
+Na roça, segurar o toque marca a célula ao alcance. Soltar confirma o golpe, arrastar cancela. Uma ferramenta nova invalida a intenção anterior. Planejar → Caminhos indica coluna e linha na grade inicial. Permanecem os três desenhos, a edição por casa e as áreas de 60 + 10 + 10 espaços.
+
+Em carreira nova, durante a primeira semana, amanhecer com quatro nabos na mochila e sem outro pedido abre a oferta de Lúcia. O prazo vem do calendário de pedidos. Conversar, escolher Entregar e confirmar dá ouro e amizade. Guardar preserva os nabos e o pedido. O caixote junto à mercearia passa a mostrar a colheita. Na próxima conversa comum presencial, Lúcia conta como aproveitou as folhas. A história e os dois prólogos continuam opcionais. [Provas e limites](MM40_QUINTAL.md).
+
 ## MM39B | Caminhos entre os canteiros
 
 Em Menu → Planejar → Caminhos, o jogador dispõe pedras soltas na roça inicial de 10 × 6. O cruzamento inicial usa 13 pedras. Dois corredores usa 12 e Só terra limpa o desenho. Um toque alterna o piso de um ponto livre. A enxada tira a pedra apenas do ponto lavrado e cobra o custo habitual. A troca de desenho respeita plantas e terra preparada. As pedras não mudam a colisão, o inventário ou as moedas. A posição da casa orienta a grade. O jogo grava as seis linhas com a partida e admite a ausência das seis em partidas antigas.

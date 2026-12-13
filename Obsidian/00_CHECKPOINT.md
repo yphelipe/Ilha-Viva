@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM40 | Quintal e primeira semana · 13/12/2026
+
+Retomar em `novo-rpg/mm40-quintal`. Base confirmada `a5d6347`, jogo `b1e44d6`, testes `bc07766` e `b32553d`. [Relatório, vídeo e capturas](MM40_QUINTAL.md) · [Missão](MM40_MISSAO_CODEX.md). Manter o pacote isolado `com.ynoviq.fazenda.quintal40`. O estado da porteira e as memórias de Lúcia usam estatísticas opcionais. Os arquivos anteriores continuam compatíveis. A posição exata de cada ave continua transitória.
+
+[APK ARM64 validado em Android 15 emulado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49095722885/artifacts/16668547267) · [CI do jogo aprovada](https://github.com/yphelipe/Ilha-Viva/actions/runs/49095722904) · [Vídeo](evidencias/mm40/partida.mp4). O emulador registrou 233,40–243,66 ms de mediana na retomada. Investigar em hardware fixo.
+
+Retomar a arte pelo acesso de leitura ao saldo, conferir o ledger e a reserva de 300. Examinar a composição G8, a cobertura da ampliação e o apoio do pomar com Yan antes de multiplicar. Faltam fachada inédita, silhuetas e fase jovem, além de avaliação no S23. Preservar a costa na fila da [MM39](MM39_MISSAO_CODEX.md).
+
 ## MM39B | Caminhos da roça · 13/12/2026
 
 Retomar em `novo-rpg/mm39b-caminhos`. O jogo de `c063e19` inclui o editor em Menu → Planejar → Caminhos, a trilha da lagoa, a reorganização das flores e os ajustes de outono e interface. 60 pontos de plantio iniciais, 29 flores colhíveis, 4.050 células ligadas pelo guia e 16 partidas de versões anteriores preservadas em ensaio. Sem gasto de créditos. O APK tem dados próprios. O desempenho no Galaxy S23 e a avaliação artística seguem pendentes.

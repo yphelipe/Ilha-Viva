@@ -1,6 +1,14 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
-## MM39B | Retomar aqui · 13/12/2026 no Brasil
+## MM40 | Quintal e primeira semana · 13/12/2026
+
+Retomar em `novo-rpg/mm40-quintal`. Base confirmada `a5d6347`, jogo `b1e44d6`, testes `bc07766` e `b32553d`. [Relatório, vídeo e capturas](MM40_QUINTAL.md) · [Missão](MM40_MISSAO_CODEX.md). Manter o pacote isolado `com.ynoviq.fazenda.quintal40`. O estado da porteira e as memórias de Lúcia usam estatísticas opcionais. Os arquivos anteriores continuam compatíveis. A posição exata de cada ave continua transitória.
+
+[APK ARM64 validado em Android 15 emulado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49095722885/artifacts/16668547267) · [CI do jogo aprovada](https://github.com/yphelipe/Ilha-Viva/actions/runs/49095722904) · [Vídeo](evidencias/mm40/partida.mp4). O emulador registrou 233,40–243,66 ms de mediana na retomada. Investigar em hardware fixo.
+
+Retomar a arte pelo acesso de leitura ao saldo, conferir o ledger e a reserva de 300. Examinar a composição G8, a cobertura da ampliação e o apoio do pomar com Yan antes de multiplicar. Faltam fachada inédita, silhuetas e fase jovem, além de avaliação no S23. Preservar a costa na fila da [MM39](MM39_MISSAO_CODEX.md).
+
+## MM39B | Histórico · 13/12/2026 no Brasil
 
 Use `novo-rpg/mm39b-caminhos` como base. O [código c063e19](https://github.com/yphelipe/Ilha-Viva/commit/c063e1902f8f814617cf5960b1b396210ea651a5) passou na CI do jogo e na partida Android. A [MM39B](MM39B_CAMINHOS.md) inclui a MM39A, o desenho de passagens nos 60 pontos da roça e a trilha até a água. Abra as fotos do dia 1 e do outono, confira as [medidas das frutíferas](MM39B_POMAR.md) e trabalhe na [MM40](MM40_MISSAO_CODEX.md) em uma branch nova. Primeiro o galinheiro, o pomar, a circulação e a primeira semana. A [costa](MM39_MISSAO_CODEX.md) segue prevista. O guia agora liga 4.050 células iniciais. Manter as duas histórias, Vida livre, as partidas e o orçamento.
 

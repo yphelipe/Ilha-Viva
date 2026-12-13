@@ -1,0 +1,294 @@
+Ilha Viva | MM40 · trechos dos ensaios locais em Godot 4.6.3
+Base a5d6347, jogo b1e44d6. Para Android, ver android.txt.
+Os nomes rodada_ORDEM_VERSAO indicam a primeira versão da rodada e a versão medida.
+
+[semana]
+PORTEIRA_OK
+DIA 6 pedido={ "item": "nabo", "qtd": 4, "dia": 6, "prazo": 12, "feito": false, "morador": "lucia" } ouro=290
+SEMANA_OK
+BANDO andando ovos=2
+MM40_OK
+
+[balcao]
+pedido Faço sopa hoje. Posso levar 4 nabos por 224 de ouro?
+reencontro Viu a caixa na entrada? Os seus nabos vão na sopa de hoje. Guardei as folhas para o caldo.
+BALCAO_OK
+
+[retorno]
+CHEGADA (56, 21) passos=49
+CHEGADA (18, 10) passos=49
+CHEGADA (20, 10) passos=4
+CHEGADA (18, 10) passos=4
+RETORNO_MM40_OK
+
+[pomar]
+pomar0 lado ocupado (22, 4) galinheiro
+POMAR árvores=12 lados livres=47 atenuadas por trás=12
+
+[oclusao]
+OK: volume em frente oculta o objeto atras, pela BASE
+OK: regressao reproduzida: Y-sort interno ordena pelo topo
+OK: restaurar agrupamento corrige o pixel
+OK: mundo ordena por Y
+OK: grupos reais da cena verificados: 995
+OCLUSAO_OK
+
+[interior_renderer]
+INTERIOR_RENDER_SEPARADA checks=63 falhas=0
+INTERIOR_RENDER_OK
+
+[legados]
+LEGADO_MM39A modo=ler casos=8 falhas=0
+LEGADO_MM39B modo=ler casos=8 falhas=0
+LEGADO_MM39B modo=ler casos=8 falhas=0
+
+[pack]
+{"apk": "IlhaViva-MM40.apk", "assets": 2446, "arm64": true, "x86_64": false, "faltam": [], "scripts_teste": [], "preloads_testes_no_codigo_atual": []}
+
+[packboot]
+ILHA_VIVA_BOOT_READY|criacao
+ILHA_VIVA_BOOT_FRAME
+
+[fazenda_mm36]
+QUINTAL inicio plantas=0 pos=(168.0, 254.0)
+QUINTAL primavera plantas=40 pos=(168.0, 254.0)
+QUINTAL outono plantas=40 pos=(168.0, 254.0)
+QUINTAL_MM36_OK
+
+[patio_mm40]
+PATIO_OK
+
+[validado]
+109 (18, 10) rumo (18, 10)
+149 (19, 8) rumo (19, 8)
+238 (27, 4) rumo (27, 4)
+378 (15, 13) rumo (15, 13)
+476 (26, 15) rumo (26, 15)
+FILME_OK quadros=518
+
+[mm37]
+MM37_LEGADO 60 12
+MM37_AVE distância=80.0 água=24
+MM37_PERCURSO sol (50, 18)
+MM37_PERCURSO chuva (50, 18)
+MM37_PERCURSO tarde (50, 18)
+MM37_PERCURSO inverno (50, 18)
+MM37_TESTES falhas=0
+
+[aves_mm37]
+MM37_PASTO 110 (312.0, 184.0) { "pastagem_aves_0": 2 }
+MM37_ABRIGO 262 (344.0, 136.0) falhas=0
+
+[caminhada_mm38]
+Passos 157 em ["vs_barco", 0, 1, "vs_descanso"]
+Passos 159 em ["vs_barco", 1, 0, "vs_descanso"]
+Passos 247 em ["vlenha1", "casa", "vvaral", "vbanco2"]
+Passos 243 em ["vlenha1", "casa", "vrack", "vbanco2"]
+Passos totais 806, falhas 0
+
+[prologo_mm38]
+PROLOGO feminino foco=(1048.0, 198.0) cor=(0.763, 0.7926, 0.9259, 1.0) pista=(324.5, 113.0)
+PROLOGO masculino foco=(802.0, 310.0) cor=(0.9649, 0.8032, 0.7188, 1.0) pista=(210.5, 113.0)
+PROLOGO_MM38 checks=67 falhas=0
+PROLOGO_MM38_OK
+
+[diario_origem]
+DIARIO_ORIGEM checks=154 falhas=0
+DIARIO_ORIGEM_OK
+
+[capitulos_origem]
+CAPITULOS_ORIGEM checks=460 falhas=0
+CAPITULOS_ORIGEM_OK
+
+[primeira_pista]
+TRAJETO feminino Barco de Teo passos=68 destino=(67, 11)
+TRAJETO feminino Casa passos=69 destino=(7, 8)
+TRAJETO masculino Caixote de Lúcia passos=48 destino=(44, 18)
+TRAJETO masculino Casa passos=49 destino=(7, 8)
+PRIMEIRA_PISTA checks=541 falhas=0
+PRIMEIRA_PISTA_OK
+
+[rotulos_mapa]
+ROTULOS_MAPA checks=5564 falhas=0
+ROTULOS_MAPA_OK
+
+[rodape_historia]
+RODAPE_HISTORIA_TESTES 286 falhas=0
+
+[trilha_mm38]
+TRILHA_MM38_OK
+
+[enxada_solo]
+ENXADA_SOLO_OK
+
+[piso_lago]
+PISO_LAGO falhas=0
+
+[passagens_roca]
+PASSAGENS_ROCA checks=2314 falhas=0
+
+[hud_leitura]
+HUD_LEITURA checks=348 falhas=0
+
+[flores_mm39b]
+QUINTAL_MM39B flores=29 ids salvos=29 falhas=0
+
+[animacoes]
+ANIMACOES checks=498 falhas=0
+ANIMACOES_OK
+
+[apoio_cenario]
+APOIO_CENARIO casos=2944 falhas=0
+APOIO_CENARIO_OK
+
+[aves]
+AVES checks=150 falhas=0
+AVES_OK
+
+[pastagem]
+PASTAGEM checks=50 falhas=0
+PASTAGEM_OK
+
+[rotina_animais]
+ROTINA_ANIMAIS checks=22 falhas=0
+ROTINA_ANIMAIS_OK
+
+[colisoes_atores]
+COLISOES_ATORES checks=9 falhas=0
+COLISOES_ATORES_OK
+
+[pedidos_dados]
+PEDIDOS_DADOS checks=29 falhas=0
+PEDIDOS_DADOS_OK
+
+[plantas_mm27]
+oficina equipe=183 público=31
+cozinha_comunitaria equipe=137 público=69
+PLANTAS_MM27_OK
+
+[check_escala]
+OK   ui/icone_picareta             26x 28 classe icone_item32 h[14, 32] w[14, 32]
+OK   ui/icone_foice                16x 28 classe icone_item32 h[14, 32] w[14, 32]
+estagios (areas): [64, 100, 168, 380]
+quadros characters/bento          classe morador_adulto   25 PNGs, altura util parado/caminhada 28-30
+quadros characters/fazendeira_b   classe protagonista     260 PNGs, altura util parado/caminhada 27-29
+quadros characters/fazendeiro_b   classe protagonista     256 PNGs, altura util parado/caminhada 27-30
+quadros characters/lucia          classe morador_adulto   38 PNGs, altura util parado/caminhada 28-30
+quadros characters/teo            classe morador_adulto   32 PNGs, altura util parado/caminhada 27-29
+quadros animals/zebu_f1        classe bovino_zebu      36 PNGs, altura util parado/caminhada 23-29
+ESCALA_OK
+
+[check_plantas_funcionais]
+casa: 65/101 piso livre, 65 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+mercearia: 65/75 piso livre, 65 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+teo: 26/47 piso livre, 26 alcançáveis | LEGADO PENDENTE | sem erro estático; revisão espacial necessária
+oficina: 45/67 piso livre, 45 alcançáveis | LEGADO PENDENTE | sem erro estático; revisão espacial necessária
+estufa: 30/62 piso livre, 30 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+celeiro: 44/67 piso livre, 44 alcançáveis | CONTRATO TÉCNICO, sem aceite artístico
+GABARITOS_COMPARTIMENTADOS_OK: 9 plantas, 1274 células alcançáveis
+PLANTAS_FUNCIONAIS_MUTACOES_OK
+PLANTAS_FUNCIONAIS_OK (legado explicitamente pendente; sem aceite visual)
+
+[check_art]
+MANIFESTO 1841 ativos, 1041 png, ledger 471 entradas, saldo 828.5999999999999
+DIRETRIZ_STARDEW pendentes: eliminatorios=0 inferiores=4 nao_verificados=1
+ARTE_PROCEDENCIA_OK
+
+[check_implantacao]
+IMPLANTACAO_OK: 868 objetos, rede ativa/inativa, 3 mutacoes detectadas
+
+[check_composicao]
+COMPOSICAO_OK
+
+[check_identidade_elenco]
+PAR fazendeiro_b/fazendeira_b/east IoU=0.902 deltaRGB=0.043
+LACUNA teo: caminhada nativa west ausente
+LACUNA teo: retratos ainda não cadastrados no runtime: feliz, preocupado, rindo, timido, triste
+LACUNA bento: pose nativa east ausente
+LACUNA bento: retratos ainda não cadastrados no runtime: feliz, irritado, neutro, preocupado, rindo, surpreso
+LACUNA lucia: retratos ainda não cadastrados no runtime: feliz, preocupado, rindo, surpreso, triste
+LACUNA ria: retratos ainda não cadastrados no runtime: feliz, neutro, preocupado, rindo, surpreso, triste
+LACUNA soa: retratos ainda não cadastrados no runtime: feliz, neutro, preocupado, rindo, surpreso, triste
+IDENTIDADE_ELENCO OK fichas=7 pares=88 lacunas=7
+Métrica de triagem; aprovação humana de silhueta, rosto, proporção, animação e expressão continua obrigatória.
+
+[check_identidade_mm30]
+Peças por família [26, 28] compartilhadas ['sprites/kit_oficina_rosto', 'sprites/mov_casa_armario', 'sprites/mov_casad_mesa_lampada', 'sprites/mov_loja_caixas']
+IDENTIDADE_MM30_OK
+
+[check_mapa_estrutura]
+MAPA_ESTRUTURA_OK
+
+[check_acessos_edificios]
+ACESSOS_EDIFICIOS_OK: 444 cenários, 6132 verificações de acesso; mutações rejeitadas
+
+[check_materiais_terreno]
+MATERIAIS_TERRENO_OK {'servico': 22, 'praca': 28} ativos: ['praca', 'servico'] 3 mutacoes detectadas
+
+[costa_aberta]
+BASE_COSTA 128x56 inicio=(7, 9) dia=1 clima=sol conectadas=4045 agua=2324 solidos_secos=787 livres_fora_da_busca=12 portas=7
+foz_diario (20, 53) guia=63 caminhada=63
+entrada_rancho (37, 51) guia=72 caminhada=72
+entrada_pomar (24, 53) guia=61 caminhada=61
+rancho (44, 45) guia=73 caminhada=73
+foz (20, 52) guia=62 caminhada=62
+pomar (19, 41) guia=50 caminhada=50
+BASE_COSTA_FIM falhas=0
+
+[costa_aves]
+BASE_COSTA 128x56 inicio=(7, 9) dia=1 clima=sol conectadas=4044 agua=2324 solidos_secos=788 livres_fora_da_busca=12 portas=7
+foz_diario (20, 53) guia=63 caminhada=63
+entrada_rancho (37, 51) guia=72 caminhada=72
+entrada_pomar (24, 53) guia=61 caminhada=61
+rancho (44, 45) guia=73 caminhada=73
+foz (20, 52) guia=62 caminhada=62
+pomar (19, 41) guia=50 caminhada=50
+BASE_COSTA_FIM falhas=0
+
+[costa_chuva]
+BASE_COSTA 128x56 inicio=(7, 9) dia=1 clima=chuva conectadas=4044 agua=2324 solidos_secos=788 livres_fora_da_busca=12 portas=7
+foz_diario (20, 53) guia=63 caminhada=63
+entrada_rancho (37, 51) guia=72 caminhada=72
+entrada_pomar (24, 53) guia=61 caminhada=61
+rancho (44, 45) guia=73 caminhada=73
+foz (20, 52) guia=62 caminhada=62
+pomar (19, 41) guia=50 caminhada=50
+BASE_COSTA_FIM falhas=0
+
+[costa_feira]
+BASE_COSTA 128x56 inicio=(7, 9) dia=13 clima=sol conectadas=4044 agua=2324 solidos_secos=788 livres_fora_da_busca=12 portas=7
+foz_diario (20, 53) guia=63 caminhada=63
+entrada_rancho (37, 51) guia=72 caminhada=72
+entrada_pomar (24, 53) guia=61 caminhada=61
+rancho (44, 45) guia=73 caminhada=73
+foz (20, 52) guia=62 caminhada=62
+pomar (19, 41) guia=50 caminhada=50
+BASE_COSTA_FIM falhas=0
+
+[rodada_antes_antes]
+PROCESSO mediana_ms=3.842 p95_ms=11.397 texturas_chao=1 nos=2714
+MARCHA n=240 mediana_ms=83.564 p95_ms=179.081 tela=(1170, 540) pos=(172.5, 254.0)
+
+[rodada_antes_depois]
+PROCESSO mediana_ms=3.448 p95_ms=10.43 texturas_chao=1 nos=2746
+MARCHA n=240 mediana_ms=67.868 p95_ms=156.769 tela=(1170, 540) pos=(172.5, 254.0)
+
+[rodada_depois_depois]
+PROCESSO mediana_ms=3.606 p95_ms=10.356 texturas_chao=1 nos=2746
+MARCHA n=240 mediana_ms=67.759 p95_ms=183.105 tela=(1170, 540) pos=(172.5, 254.0)
+
+[rodada_depois_antes]
+PROCESSO mediana_ms=3.391 p95_ms=11.344 texturas_chao=1 nos=2714
+MARCHA n=240 mediana_ms=64.16 p95_ms=173.641 tela=(1170, 540) pos=(172.5, 254.0)
+
+[custo_antes_antes]
+MEDIANAS_US chao=860110 recorte_cocho=145 atualizar=682
+
+[custo_antes_depois]
+MEDIANAS_US chao=954964 recorte_cocho=292 atualizar=1711
+
+[custo_depois_depois]
+MEDIANAS_US chao=866153 recorte_cocho=234 atualizar=1176
+
+[custo_depois_antes]
+MEDIANAS_US chao=1079812 recorte_cocho=178 atualizar=918

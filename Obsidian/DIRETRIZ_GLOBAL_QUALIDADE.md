@@ -214,3 +214,8 @@ Comparar o mesmo terreno antes de lavrar, após plantar e após regar. Conservar
 | Compatibilidade | Oito casos de cada uma das versões MM38 e MM39A | A instalação separada não transfere a partida automaticamente |
 
 [MM39B](MM39B_CAMINHOS.md) · [MM40](MM40_MISSAO_CODEX.md). Revisão artística pendente.
+
+
+## MM40 · 13/12/2026
+
+[Quintal](MM40_QUINTAL.md) · Circulação, recarga, reação de Lúcia, apoio e alvo foram exercitados no Godot. A cena e o filme orientam a revisão. Arte inédita, leitura espontânea, áudio e desempenho em aparelho físico continuam abertos.
