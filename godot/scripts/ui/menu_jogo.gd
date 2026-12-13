@@ -523,9 +523,19 @@ func _colecoes() -> void:
 
 ## Memórias do mapa: o diário mostra pistas, não entrega descobertas remotamente.
 var memoria_escolhida := ""
+var memoria_pagina := 0
+const MEMORIAS_CAP := 8
 
 func _abrir_memorias() -> void:
+	memoria_pagina = 0
+	_voltar_memorias()
+
+func _voltar_memorias() -> void:
 	memoria_escolhida = ""
+	_ir("memorias_lugar")
+
+func _pagina_memoria(delta: int) -> void:
+	memoria_pagina += delta
 	_ir("memorias_lugar")
 
 func _selecionar_memoria(id: String) -> void:
@@ -540,7 +550,7 @@ func _memorias_lugar() -> void:
 	var nota: Dictionary = MemoriasLugar.ler(st,memoria_escolhida)
 	if not nota.is_empty():
 		Estilo.rotulo(corpo,fonte,Vector2.ZERO,String(nota.titulo),ouro)
-		Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Memórias",_abrir_memorias,false).name = "memorias_lista"
+		Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Memórias",_voltar_memorias,false).name = "memorias_lista"
 		var d: int = int(nota.dia)
 		Estilo.rotulo(corpo,fonte,Vector2(0,27),"Anotada em %s %d · ano %d" % [Defs.ESTACOES[sim.estacao(d)],sim.dia_da_estacao(d),sim.ano(d)],verde)
 		var texto: Label = Estilo.rotulo(corpo,fonte,Vector2(0,51),"")
@@ -552,8 +562,10 @@ func _memorias_lugar() -> void:
 		return
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Memórias dos lugares · %d/%d" % [MemoriasLugar.total(st),MemoriasLugar.NOTAS.size()],ouro)
 	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Descobertas",func() -> void: _ir("colecoes"),false).name = "memorias_voltar"
+	var recorte: Dictionary = ItensUi.recorte_pagina(MemoriasLugar.NOTAS.keys(),memoria_pagina,MEMORIAS_CAP)
+	memoria_pagina = int(recorte.pagina)
 	var y: int = 24
-	for id in MemoriasLugar.NOTAS:
+	for id in recorte.ids:
 		var n: Dictionary = MemoriasLugar.NOTAS[id]
 		var feita: bool = not MemoriasLugar.pendente(st,String(id))
 		var l: Label = Estilo.rotulo(corpo,fonte,Vector2(0,y+4),String(n.titulo) if feita else "? · "+String(n.pista),verde if feita else Color(0.8,0.74,0.6))
@@ -563,7 +575,13 @@ func _memorias_lugar() -> void:
 		b.name = "memoria_"+String(id)
 		b.disabled = not feita
 		y += 20
-	Estilo.rotulo(corpo,fonte,Vector2(0,188),"Explore a ilha e observe os objetos com a mão livre.",ouro)
+	Estilo.rotulo(corpo,fonte,Vector2(0,188),"Pág. %d/%d · Observe com a mão livre." % [memoria_pagina+1,int(recorte.total)],ouro)
+	var anterior: Button = Estilo.botao(corpo,fonte,Vector2(236,186),Vector2(84,18),"Anterior",_pagina_memoria.bind(-1),false)
+	anterior.name = "memorias_anterior"
+	anterior.disabled = memoria_pagina == 0
+	var proxima: Button = Estilo.botao(corpo,fonte,Vector2(326,186),Vector2(88,18),"Próxima",_pagina_memoria.bind(1),false)
+	proxima.name = "memorias_proxima"
+	proxima.disabled = memoria_pagina+1 >= int(recorte.total)
 
 func _grupo_colecao(id: int) -> void:
 	colecao_grupo = clampi(id, 0, Colecoes.GRUPOS.size() - 1)

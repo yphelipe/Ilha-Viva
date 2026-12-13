@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM55-A | Caderno de exploração (candidata)
+
+Observe a placa da enseada, a placa do pedral, o barril e o caixote de mudas do Rancho da Foz com a mão livre. São quatro novas lembranças opcionais, sem recompensa artificial, somadas às oito existentes. O Diário mantém oito entradas por página, preserva a página ao sair de uma leitura e não registra descobertas remotamente. Nenhum destino físico novo nesta fatia. Aceite de Godot e Android pendente.
+
 ## MM54 | Da praça ao canteiro
 
 13/12/2026. No Diário, Sete dias na vila acompanha metas e oferece orientação opcional entre canteiros. A pessoa escolhe suas ações. O quadro continua presencial. Lúcia ou Bento comentam o prêmio uma vez, sem mudar o valor da recompensa. [Regras e provas](MM54_SETE_DIAS.md).

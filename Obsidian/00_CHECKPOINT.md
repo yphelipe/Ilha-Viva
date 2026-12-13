@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM55-A | Caderno de exploração (candidata)
+
+13/12/2026. Sobre MM54 `2e27d78`, quatro memórias autorais adicionais em gatilhos existentes da enseada, pedral e Rancho da Foz. Diário com oito entradas por página, retorno à página do detalhe e sem mudança do formato do save. Teste estático de conexões do mapa: os quatro alvos têm vizinhos livres ligados à origem; movimento, Godot, UI e Android ainda dependem da CI. Nenhuma geração paga, área nova, alteração musical ou distribuição. A expansão grande da issue #8 continua aberta. Não declarar a meta de bytes atingida.
+
 ## MM54 | Versão interna unificada
 
 13/12/2026. Retomar na ponta de `novo-rpg/mm17-android-boot-oficios-na-roca`. O código do jogo validado em Android é 0a4dfe1. A revisão c36481b conserva a mesma árvore `godot/` e atualiza a verificação das oficinas. Aplicativo único. Manter os testes internos. [Evidências, alcance e pendências](MM54_VALIDACAO.md).
