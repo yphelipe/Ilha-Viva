@@ -1,6 +1,10 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
-## Retomada vigente em 12/12/2026 | MM35
+## Retomada vigente em 12/12/2026 | MM36
+
+Conferir a ponta de `novo-rpg/mm36-fazenda` e as alterações do PR antes de editar. Partir da [MM36](MM36_QUINTAL.md), que incorpora MM35. A próxima entrega é a [missão MM37 do Codex](MM37_MISSAO_CODEX.md). Manter testes, cenas de origem, geradores e reserva de arte.
+
+## Histórico de 12/12/2026 | MM35
 
 Retomar em `novo-rpg/mm35-mapa-e-plantio`, com a MM34-H e o trabalho de Codex `9c272da` incorporados. Conferir a ponta remota antes de editar. Ler [MM35](MM35_MAPA_E_CULTIVO.md), [checkpoint](00_CHECKPOINT.md), [GDD](GDD_FAZENDA.md), regras do projeto e ledger. Preservar o trabalho das demais branches. Nenhum crédito gasto nesta rodada.
 

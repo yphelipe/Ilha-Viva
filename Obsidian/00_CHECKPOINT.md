@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM36 | Quintal e pomar, 12/12/2026
+
+Branch `novo-rpg/mm36-fazenda`, jogo `57d4dce`. [Seis capturas, validações e limites](MM36_QUINTAL.md) e [missão MM37](MM37_MISSAO_CODEX.md). Preservar a instalação da MM35. O pacote MM36 tem dados separados. Sem gasto de créditos ou arte externa.
+
 ## MM35 | Mapa, circulação, cultivo e duas origens, 12/12/2026
 
 `novo-rpg/mm35-mapa-e-plantio` · base MM34-H `98cc6a9` · primeira versão `be9ee22` · jogabilidade `fe03d1d`. [Partida, capturas, pacote Android e resultados](MM35_MAPA_E_CULTIVO.md). 23 destinos com prévia, 46 travessias, 7 passagens por portas, alvo agrícola por toque e duas trilhas em História. Preservar os ajustes dos geradores e a migração do pandano. Sem gasto ou promoção de arte. Validação física do S23 pendente.

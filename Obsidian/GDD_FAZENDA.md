@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM36 | O quintal precisa orientar quem acaba de sair de casa
+
+Diferenciar pedra de serviço, trilha de areia, terra cultivável, solo lavrado e solo molhado. A pedra leva a um uso real. Manter a vista da porta do galinheiro e das frutas, os 60 espaços de plantio e a passagem pelos canteiros. Comparar [o primeiro dia e duas safras](MM36_QUINTAL.md) na mesma câmera e depois andando com a interface ligada.
+
 ## MM35 | Andar, plantar e investigar a própria história
 
 O jogador pode caminhar entre plantas baixas, acompanhar um trajeto a pé e escolher destinos diretamente na ilha. A área sólida corresponde aos pés de cada objeto. Manter as aberturas das cercas livres, as obras identificáveis e as portas alcançáveis. Testar o volume real do personagem junto aos limites.
