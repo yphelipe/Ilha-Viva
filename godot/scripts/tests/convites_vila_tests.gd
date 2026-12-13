@@ -138,8 +138,10 @@ func ensaiar(chave: String) -> void:
 	s.loc = "casa"
 	teste(not s.entregar_pedido(dono).ok and s.gold==ouro,id+" recusa remota")
 	encontrar(s,dono)
+	var estoque_antes: int = int(s.inv.get(String(pedido.item),0))
 	var r: Dictionary = s.entregar_pedido(dono)
-	teste(r.ok and s.gold==ouro+premio and s.inv.get(pedido.item,0)==0,id+" entrega "+str(r))
+	# Valida débito exato sem supor inventário inicialmente zerado (ex.: carpa do Teo).
+	teste(r.ok and s.gold==ouro+premio and estoque_antes>=int(pedido.qtd) and int(s.inv.get(String(pedido.item),0))==estoque_antes-int(pedido.qtd),id+" entrega "+str(r))
 	if r.ok:
 		entregas += 1
 	s = recarga(s,id)
