@@ -959,6 +959,10 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c.y==Frutos.TRIAGEM.y or c.y==Frutos.BANCA.y:
+		var frutos:=Frutos.contexto(self,c)
+		if not frutos.is_empty():
+			return frutos
 	if c.y >= Viveiro.TRAVESSIA.y:
 		var redes:=Redes.contexto(self,c)
 		if not redes.is_empty() and (c==Redes.BANCA or facing=="cima"):
@@ -1339,6 +1343,7 @@ func folhas_em(c: Vector2i) -> bool:
 const Viveiro = preload("res://scripts/sim/viveiro_comunitario.gd")
 const Mares = preload("res://scripts/sim/feira_mares.gd")
 const Redes = preload("res://scripts/sim/casa_redes.gd")
+const Frutos = preload("res://scripts/sim/frutos_vila.gd")
 const Passagens = preload("res://scripts/sim/passagens_roca.gd")
 
 func usar() -> Dictionary:
@@ -1353,6 +1358,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo.begins_with("frutos_"):
+		return Frutos.usar(self,ctx)
 	if tipo.begins_with("redes_"):
 		return Redes.usar(self,ctx)
 	if tipo.begins_with("mares_"):
@@ -2332,6 +2339,12 @@ func conversar_com(id: String) -> Dictionary:
 			r.texto=resposta_redes
 			r.expressao="feliz"
 			r.redes=true
+	if r.texto==texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
+		var resposta_frutos:=Frutos.reacao(self,id)
+		if resposta_frutos!="":
+			r.texto=resposta_frutos
+			r.expressao="feliz"
+			r.frutos=true
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -3013,6 +3026,8 @@ static func validar(d: Variant) -> String:
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
 	if not Viveiro.validar(dados,int(d.dia)):
 		return "estado do viveiro comunitário inválido"
+	if not Frutos.validar(dados,int(d.dia)):
+		return "estado da banca de laranjas inválido"
 	if not Redes.validar(dados,int(d.dia)):
 		return "estado da Casa das Redes inválido"
 	if not Mares.validar(dados,int(d.dia)):
@@ -3298,6 +3313,18 @@ func de_dict(d: Variant) -> String:
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
 	_reposicionar_remessa_se_necessario()
+	# Pés sob a nova bancada vão para o lado de atendimento da mesma
+	# metade. Somente se o acesso estiver ocupado, buscar em anéis.
+	if loc=="fazenda" and not _pe_livre(pos):
+		for c in _celulas_do_pe():
+			if lay.objeto_em(c)=="triagem_pomar":
+				var livre:=_centro(c+Vector2i.DOWN)
+				if _pe_livre(livre):
+					pos=livre
+					log.append("pe_realocado")
+				else:
+					_garantir_pe_livre()
+				break
 	# Pandano da MM35 e quatro laranjeiras realocadas na MM37.
 	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
 	if loc == "fazenda":

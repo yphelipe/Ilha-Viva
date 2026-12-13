@@ -48,6 +48,13 @@ def conferir(d):
     # os dados de 5b47f45 repondo a água em memória, depois a área nova.
     def sha(dados):
         return hashlib.sha256(json.dumps(dados,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    # Em 9cc7cee o pomar ainda não tinha a bancada. Exigir o layout
+    # completo daquela entrega, exceto o único objeto final, sem deslocamentos.
+    assert len(d['objects']) == 943
+    assert d['objects'][-1] == dict(id='triagem_pomar', tipo='triagem_pomar',
+                                    x=25, y=4, bloqueia=[[0,0],[1,0]], gatilhos=[])
+    mm48 = dict(d, objects=d['objects'][:-1])
+    assert sha(mm48) == 'aa122583e8040c9891bbf3277ca881b019f9d080058781aafc6a847ac12350a3'
     linhas = d['rows'][:56]
     agua = m['agua'][:56]
     for x,y0 in [(24,54),(37,52)]:
@@ -96,6 +103,8 @@ def conferir(d):
     n = 0
     for obras,irrigacao,recursos in product(configuracoes(projetos),[False,True],[False,True]):
         dist = alcance(d,obras,irrigacao,recursos)
+        assert {(25,5), (26,5)} <= dist.keys()
+        assert not {(25,4), (26,4)} & dist.keys()
         for nome,c in m['destinos'].items():
             assert tuple(c) in dist, (nome,obras,irrigacao,recursos)
         for o in d['objects'][769:]:

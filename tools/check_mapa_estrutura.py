@@ -34,6 +34,10 @@ for i in ("vlenha1","vcaixote2","vbarril3","vlenha2"):
     assert O[i]["x"]>=72
 assert O["vcaixote2"]["tipo"]=="lenha"
 assert "placa_mercearia" not in O
+bancada = pegada(O["triagem_pomar"])
+assert bancada == {(25,4),(26,4)} and all(terreno(c) == "g" for c in bancada)
+assert not O["triagem_pomar"]["gatilhos"]
+assert not any(bancada & pegada(o) for k,o in O.items() if k != "triagem_pomar")
 casa_redes = O["casa_redes"]
 assert (casa_redes["x"],casa_redes["y"]) == (88,62)
 assert pegada(casa_redes) == {(x,y) for x in range(85,91) for y in range(60,63)}
@@ -44,6 +48,8 @@ for ativo in (False,True):
     praca=alcanca((57,21),True,ativo)
     assert {(49,17),(69,18),(75,16),(56,17)}<=praca, "via publica/patio desconectado"
     geral=alcanca(tuple(D["spawn"]),False,ativo)
+    assert not bancada & geral
+    assert {(24,4),(25,5),(26,5),(27,4),(25,3),(26,3)} <= geral
     assert contorno | {(82,63),(83,63),(83,62)} <= geral, "contorno da Casa das Redes"
     assert {(59,62),(66,65),(74,61)} <= geral, "feira das marés"
     assert {(24,53),(37,51),(27,65),(33,65),(37,58)} <= geral, "acessos ao viveiro"

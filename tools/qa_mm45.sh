@@ -56,8 +56,15 @@ provar passagem_redes_mm48 PASSAGEM_REDES_MM48_OK
 for avatar in feminino masculino; do
     grep -qx "PASSAGEM_REDES $avatar passos=28 amostras=224" "$out/passagem_redes_mm48-ilha.log"
 done
+export VISTA49="$out/vista49" FEIRA49_OUT="$out/feira49"
+mkdir -p "$VISTA49" "$FEIRA49_OUT"
+provar estado_frutos_mm49 ESTADO_FRUTOS_MM49_OK
+provar terreiro_mm49 TERREIRO_MM49_OK
+provar feira_vila_mm49 FEIRA_VILA_MM49_OK
+provar vistas_fazenda_mm49 VISTAS_FAZENDA_MM49_OK
 for pessoa in feminino masculino; do
     export ROTA_AVATAR="$pessoa"
+    provar rota_feira_mm49 "ROTA_FEIRA_MM49_OK $pessoa " 1170x540
     provar rota_mm48 "ROTA_MM48_OK $pessoa " 1170x540
     provar rota_mm47 "ROTA_MM47_OK $pessoa " 1170x540
     grep -q '^MARES_PESCA_OK ' "$out/rota_mm47-$pessoa.log"

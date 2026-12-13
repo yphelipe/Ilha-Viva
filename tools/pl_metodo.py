@@ -46,9 +46,12 @@ PRETO_PURO = 24              # canal max < 24 = "preto" (protagonista: borda min
 APROVADOS_PALETA = ["godot/art/characters/fazendeira_b/Idle_rotations_south.png"]   # fonte da paleta compartilhada da familia de personagens
 PASTAS_PROIBIDAS = ("referencias", "qa_local_stardew", "stardew")                    # nunca enviar pixels de Stardew ao gerador (sem copia)
 
-# Identificar pelo tipo do sprite, nunca por palavras soltas no prompt (ex.: "gato no banco").
+# A função é declarada por mobiliario_vila. Manter também os IDs legados,
+# sem inferir por palavras soltas no prompt (ex.: "gato no banco").
 MOBILIARIO_VILA = ("poco", "mesa_feira", "barraca", "banco", "placa", "caixote",
-                   "barril", "varal", "rack_peixe", "cerca_quebrada")
+                   "barril", "varal", "rack_peixe", "cerca_quebrada",
+                   "bancada", "mesa_ripas", "banca", "balanca_praca", "bebedouro", "cocho",
+                   "cavalete", "prensa", "ninho_parede", "dossel_feira", "lanternim_aves")
 FRENTE_VILA = ("Straight-on south-facing orthogonal elevation, no horizontal rotation, "
                "horizontal front edges, vertical supports, shallow visible top above the front face, "
                "isolated silhouette ending at the contact points, transparent surroundings, ")
@@ -56,11 +59,35 @@ NEGATIVO_VILA = ("corner view, diagonal projection, diamond tile, ground patch, 
                  "grass, attached platform, plinth, tray, cast shadow, drop shadow")
 
 
-def frente_vila(familia, rid):
+def frente_vila(familia, rid, mobiliario_vila=False):
     if familia == "construcao":
         return True
     nome = rid.lower().replace("-", "_").removeprefix("vila_")
-    return familia == "objeto" and any(nome == tipo or nome.startswith(tipo + "_") for tipo in MOBILIARIO_VILA)
+    return familia == "objeto" and (mobiliario_vila or any(
+        nome == tipo or nome.startswith(tipo + "_") for tipo in MOBILIARIO_VILA))
+
+
+def validar_frente_vila(endpoint, corpo):
+    """Também usada antes de montar a paleta. Nunca depender dos defaults do PixFlux."""
+    erros = []
+    pixflux = endpoint == "/create-image-pixflux"
+    regras = {"view": "side", "direction": "south", "no_background": True}
+    if pixflux:
+        regras["isometric"] = False
+        if "oblique_projection" in corpo:
+            erros.append("oblique_projection so vale para Bitforge")
+        tam = corpo.get("image_size")
+        # Limites por lado do schema e área mínima do 422 observado na MM08.
+        if (not isinstance(tam, dict) or
+                any(type(tam.get(k)) is not int or not 16 <= tam[k] <= 400 for k in ("width", "height")) or
+                tam["width"] * tam["height"] < 32 * 32):
+            erros.append("projecao da vila exige image_size PixFlux inteiro de 16 a 400 por lado e area >= 1024")
+    else:
+        regras["oblique_projection"] = True
+    for campo, valor in regras.items():
+        if (pixflux or campo in corpo) and (type(corpo.get(campo)) is not type(valor) or corpo[campo] != valor):
+            erros.append(f"projecao da vila exige {campo}={valor}")
+    return erros
 
 
 # ---------------------------------------------------------------- ativos de referencia (aprovados x reprovados)
@@ -264,11 +291,11 @@ def validar(endpoint, corpo, familia="personagem", origens=None, contexto=None):
     if "isometric" in desc.lower() or "isometrico" in desc.lower():
         erros.append("descricao cita 'isometric' (negar no texto induz o modelo): use 'orthogonal front 3/4 view' e isometric=false")
     rid = contexto.get("id", "").removeprefix(str(contexto.get("lote", "")) + "_")
-    if endpoint.startswith("/create-image-") and frente_vila(familia, rid):
-        # Rejeitar opções contraditórias inclusive quando a chamada não passa pelo CLI.
-        for campo, valor in (("view", "side"), ("direction", "south"), ("oblique_projection", True), ("no_background", True)):
-            if campo in corpo and corpo[campo] != valor:
-                erros.append(f"projecao da vila exige {campo}={valor}")
+    # pl.paid reconstrói o contexto a partir do ledger. A assinatura exata do
+    # fluxo mantém a verificação também ali, sem enviar flags privadas à API.
+    frontal = contexto.get("mobiliario_vila", False) or FRENTE_VILA in desc
+    if endpoint.startswith("/create-image-") and frente_vila(familia, rid, frontal):
+        erros += validar_frente_vila(endpoint, corpo)
     # 3) escala de personagem
     if familia == "personagem":
         if endpoint == "/create-character-v3":
@@ -352,9 +379,12 @@ def validar(endpoint, corpo, familia="personagem", origens=None, contexto=None):
     return erros
 
 
-def contexto_geracao(entry_id, lote, categoria, endpoint, familia):
+def contexto_geracao(entry_id, lote, categoria, endpoint, familia, *, mobiliario_vila=False):
     """Contexto derivado da chamada real (pl.paid), nunca amplia o orçamento."""
-    return {"id": entry_id, "lote": lote, "categoria": categoria, "endpoint": endpoint, "familia": familia}
+    contexto = {"id": entry_id, "lote": lote, "categoria": categoria, "endpoint": endpoint, "familia": familia}
+    if mobiliario_vila:
+        contexto["mobiliario_vila"] = True
+    return contexto
 
 
 def origem_status(ptr, arq, contexto=None):

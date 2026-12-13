@@ -5,6 +5,7 @@ const Estilo = preload("res://scripts/ui/estilo.gd")
 const ItensUi = preload("res://scripts/ui/itens_ui.gd")
 const Art = preload("res://scripts/art.gd")
 signal fechado
+signal comprado
 var sim: Object
 var fonte: Font
 var status: Label
@@ -101,6 +102,7 @@ func _dados_tile(e: Dictionary) -> Dictionary:
 func _comprar(id: String) -> void:
 	var r: Dictionary = sim.comprar(id) if modo == "geral" else sim.comprar_servico(id, modo)
 	if r.ok:
+		comprado.emit()
 		var no_balcao: bool = modo == "mercearia" and id in sim.INSUMOS_MERCEARIA
 		if modo == "oficina" and id.begins_with("retirar_"):
 			_monta("Retirada! Já está nas suas mãos.")

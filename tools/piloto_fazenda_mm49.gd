@@ -25,6 +25,11 @@ func rodar():
 	sp.centered=false
 	sp.position=Vector2(alvo)
 	sp.offset=Vector2(-floori(im.get_width()*0.5),-im.get_height())
+	# Uma peça presa a um imóvel herda o plano do pé, mesmo no telhado.
+	var plano:=OS.get_environment("PLANO49")
+	if plano.is_valid_int():
+		sp.offset.y+=sp.position.y-int(plano)
+		sp.position.y=int(plano)
 	w.mundo.add_child(sp)
 	var retirar:=OS.get_environment("RETIRAR49")
 	if w.objetos_nodes.has(retirar):

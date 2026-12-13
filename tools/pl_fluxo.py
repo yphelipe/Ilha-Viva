@@ -250,9 +250,9 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
     if motor == "pixen" and (negativo or shading):
         print("BLOQUEADO (nada foi pago): pixen nao aceita NEGATIVO nem SHADING; use pixflux ou bitforge para controlar estes parametros.")
         return {"ok": False, "bloqueado": "pixen_controle_nao_suportado"}
-    frontal = M.frente_vila(fam, rid) or (fam == "objeto" and mobiliario_vila)
+    frontal = M.frente_vila(fam, rid, mobiliario_vila)
     if frontal:
-        if view not in (None, "side") or not obliquo or os.environ.get("MANTER_FUNDO") == "1":
+        if view not in (None, "side") or obliquo is not True or os.environ.get("MANTER_FUNDO") == "1":
             print("BLOQUEADO (nada foi pago): fachada ou mobiliario da vila exige VIEW=side, OBLIQUE=1 e fundo transparente.")
             return {"ok": False, "bloqueado": "projecao_vila"}
         view = "side"
@@ -260,7 +260,7 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
         if not negativo and motor != "pixen":
             negativo = M.NEGATIVO_VILA
     ep = "/create-image-" + motor
-    contexto = M.contexto_geracao(f"{lot}_{rid}", lot, cat, ep, fam)
+    contexto = M.contexto_geracao(f"{lot}_{rid}", lot, cat, ep, fam, mobiliario_vila=mobiliario_vila)
     fontes = paleta if paleta else M.paleta_fontes(fam)
     if not fontes:
         print(f"BLOQUEADO (nada foi pago): a familia '{fam}' nao tem ativo/paleta APROVADO em tools/ativos_referencia.json (ver nota_paletas); decisao do Yan necessaria")
@@ -300,6 +300,11 @@ def sprite(rid, w, h, fam, cat, desc, seed=None, lot="B", style_ref=None, init_r
         body["oblique_projection"] = bool(obliquo)
     if seed is not None:
         body["seed"] = seed
+    if frontal:
+        erros = M.validar_frente_vila(ep, body)
+        if erros:
+            print("BLOQUEADO (nada foi pago): " + " | ".join(erros))
+            return {"ok": False, "bloqueado": "projecao_vila", "erros": erros}
     if motor == "pixen":
         # MM17: pixen aceita quadrados de 16 a 28 px (multiplos de 4): unico caminho para fauna/vegetacao pequena (pixflux tem minimo 32x32 e o sujeito ocupa o canvas todo).
         # Sem color_image/init_image/shading/isometric (schema CreateImagePixenRequest); a paleta so entra na verificacao pos-geracao.

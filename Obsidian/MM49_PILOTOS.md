@@ -1,0 +1,39 @@
+# MM49 | Ensaio dos originais
+
+[Comparação jogável das três áreas na mesma câmera e vídeo](MM49_FAZENDA_POMAR_VILA.md#o-circuito-no-jogo) · [Escala e materiais](MM49_REGUA_E_ANGULOS.md)
+
+## Marco das seis candidatas
+
+Em 13/12, 13h13 de Brasília, 13 de 24 peças novas avaliadas, sete recusadas, seis pendentes de direção, nenhuma nova integrada. Saldo real 811,6 → 798,6. Foram 13 débitos de 1,0 e uma rejeição técnica sem débito, sem pendências financeiras. Rendimento até aqui de 6/13 em avaliação e 0/13 com aceite em cena. A série de cada uma fica bloqueada. A prova de jogabilidade usa apenas o acervo da MM48.
+
+| Área | Novas avaliadas | Recusadas | Em avaliação | Novas no jogo | Fontes ativas reutilizadas |
+|---|---:|---:|---:|---:|---:|
+| [Terreiro](evidencias/mm49/jogo/terreiro_1x.png) | 4 | 2 | 2 | 0 | 6 |
+| [Pomar](evidencias/mm49/jogo/pomar_1x.png) | 4 | 2 | 2 | 0 | 4 |
+| [Praça](evidencias/mm49/jogo/feira_1x.png) | 5 | 3 | 2 | 0 | 9 |
+
+Acervo em uso, 15 fontes únicas nestas montagens, sem contar o piso e as estruturas de fundo. Nenhuma das 15 foi descartada ou promovida nesta rodada. Terreiro usa G8, celeiro, cesto, ovo, cerca e banco. Pomar usa oficina, banco, cesto e laranjeira. Praça usa cesto, laranjeira, fibra MM48, frente e interior da mercearia, mesa de Teo e três safras. A bancada de 36 × 28 com HTTP 422 não produziu imagem e não conta para o pomar.
+
+As duas rotas passaram no Godot desktop. Ambas fazem trato, coleta, passagem pela portinhola, colheita, triagem, retirada, caminhada, exposição, compra com Bento, obra, sono, recarga na chuva, nova coleta e volta à praça. A personagem entrega as duas unidades a Lúcia. O personagem vende uma por vez. Os testes econômicos verificam os dois destinos em separado. [Cenas](evidencias/mm49/rota) e [filme](evidencias/mm49/rota/feira.mp4).
+
+### Diagnóstico de orientação
+
+Reconstituímos os corpos com as funções do commit 77cf3b4, a receita de cada pedido e a chamada de envio substituída por uma captura em memória. A prévia original é truncada, portanto a reconstrução não é um log de rede. A mesa de ripas e a bancada tinham **mobiliario_vila=True**. Ambas, o dossel e o ninho produzem view side, direction south, isometric false e no_background true. Não havia init_image. O nome sozinho era um risco no validador, mas o sinalizador estava presente. Os campos não impediram o giro dos pixels. A requisição de 1.008 px falhou antes da geração. A régua nova exige lados de 16 a 400 e área mínima 1.024. Para rígidos novos há controle por função, corpo final e gabarito autoral, sem reabrir as reprovações.
+
+As vistas 03, 51 e 52 orientam saída e alimentação, 24 e 65 orientam intervalo entre copas e fruta legível com HUD, 26 dá a relação entre corpo, tampo e plano de atendimento. A câmera, os pés, o beiral e a largura são do jogo. Nenhuma referência comercial foi enviada.
+
+| Piloto a 1× | Zoom | Situação | Leitura na cena |
+|---|---|---|---|
+| [dossel_feira](evidencias/mm49/pilotos/dossel_feira_mm49_1x.png) | [2×](evidencias/mm49/pilotos/dossel_feira_mm49_2x.png) | rejeitado | A face curta lateral e o telhado em diagonal conflitam com o eixo da banca. |
+| [mesa_ripas](evidencias/mm49/pilotos/mesa_ripas_mm49_1x.png) | [2×](evidencias/mm49/pilotos/mesa_ripas_mm49_2x.png) | rejeitado | Pernas desalinhadas e tampo girado em relação ao jogador. |
+| [ninho_parede](evidencias/mm49/pilotos/ninho_parede_mm49_1x.png) | [2×](evidencias/mm49/pilotos/ninho_parede_mm49_2x.png) | rejeitado | Caixa de esquina tapa a abertura da coleta. |
+| [bebedouro_barro](evidencias/mm49/pilotos/bebedouro_barro_mm49_1x.png) | [2×](evidencias/mm49/pilotos/bebedouro_barro_mm49_2x.png) | candidato | Base redonda apoiada na cerca a leste, fora da faixa livre da composteira. |
+| [jasmim_feira](evidencias/mm49/pilotos/jasmim_feira_mm49_1x.png) | [2×](evidencias/mm49/pilotos/jasmim_feira_mm49_2x.png) | rejeitado | Copa de palmeira esguia, sem a leitura de jasmim. |
+| [respiga_seca](evidencias/mm49/pilotos/respiga_seca_mm49_1x.png) | [2×](evidencias/mm49/pilotos/respiga_seca_mm49_2x.png) | candidato | Material seco junto à composteira, sem ocupar o eixo da porta. |
+| [balanca_praca](evidencias/mm49/pilotos/balanca_praca_mm49_1x.png) | [2×](evidencias/mm49/pilotos/balanca_praca_mm49_2x.png) | rejeitado | Mostrador claro mas tampa o vidro e conflita com o poço. |
+| [lanternim_aves](evidencias/mm49/pilotos/lanternim_aves_mm49_1x.png) | [2×](evidencias/mm49/pilotos/lanternim_aves_mm49_2x.png) | rejeitado | Outra casa em miniatura com duas fachadas em vez de um respiro elevado. |
+| [ramo_laranjas](evidencias/mm49/pilotos/ramo_laranjas_mm49_1x.png) | [2×](evidencias/mm49/pilotos/ramo_laranjas_mm49_2x.png) | rejeitado | Dois frutos próximos de 12 px contra 5 px na copa. Não cabem na cesta. |
+| [capim_limao](evidencias/mm49/pilotos/capim_limao_mm49_1x.png) | [2×](evidencias/mm49/pilotos/capim_limao_mm49_2x.png) | candidato | Folhas largas na primeira touceira de foice, ao lado da mesa. |
+| [milho_seco](evidencias/mm49/pilotos/milho_seco_mm49_1x.png) | [2×](evidencias/mm49/pilotos/milho_seco_mm49_2x.png) | candidato | Espigas suspensas para indicar a safra da mercearia, conferir o destaque sobre o caixote. |
+| [estandarte_colheita](evidencias/mm49/pilotos/estandarte_colheita_mm49_1x.png) | [2×](evidencias/mm49/pilotos/estandarte_colheita_mm49_2x.png) | candidato | Símbolo de laranjas na placa a oeste da praça. Poste fino fora da banca. |
+| [borda_beldroega](evidencias/mm49/pilotos/borda_beldroega_mm49_1x.png) | [2×](evidencias/mm49/pilotos/borda_beldroega_mm49_2x.png) | candidato | Borda baixa sob a copa lateral. A primeira posição cobria a triagem, deslocada sem reescala. |

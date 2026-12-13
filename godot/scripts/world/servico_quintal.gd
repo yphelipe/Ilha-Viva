@@ -9,6 +9,7 @@ var racao_servida: Sprite2D
 var fardo: Sprite2D
 var apoio: Sprite2D
 var exterior := true
+var terreiro := preload("res://scripts/world/terreiro_view.gd").new()
 var fixas: Array[Node2D] = []
 var _aberta := false
 var _batente: Sprite2D
@@ -47,8 +48,16 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	racao_servida.self_modulate=Color(1.26,1.07,0.62)
 	# Feixe sob a cobertura, entre o poste e o batente. A ombreira
 	# continua visível e a palha não avança sobre a trilha da esquerda.
-	fardo = _parte(abrigo,tx,Rect2i(142,60,10,19),Vector2(4,-21))
+	fardo = _parte(abrigo,tx,Rect2i(142,60,10,19),Vector2(4,-29))
 	fardo.self_modulate = Color(0.82,0.72,0.56)
+	terreiro.montar(self,mundo)
+	# Terra batida entre a pedra da coleta e a saída das aves. Passar
+	# apenas pelo chão existente e deixar livres pastagem e canteiros.
+	var piso := preload("res://scripts/world/piso_rural.gd").new()
+	var barro := {}
+	for chave in mats.praca:
+		barro[chave] = piso.leito(chave)
+	_piso(terreno,barro,[Vector2i(19,9),Vector2i(19,8),Vector2i(20,8),Vector2i(21,8),Vector2i(21,9),Vector2i(22,9)],lay).self_modulate.a = 0.58
 	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(42,20),Vector2i(43,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
 	_piso(terreno,mats.praca,vila,lay)
 	apoio = _piso(terreno,mats.praca,[Vector2i(16,14),Vector2i(17,14),Vector2i(18,14),Vector2i(18,13)],lay)
@@ -113,7 +122,7 @@ func mostrar_exterior(visivel: bool, s: Object) -> void:
 func alvo_manejo(p: Vector2, pe: Vector2i) -> Vector2i:
 	if not exterior or not is_instance_valid(cocho) or not cocho.is_visible_in_tree():
 		return pe
-	if pe==Vector2i(18,8) and porta_ovos.has_point(p):
+	if pe==Vector2i(18,8) and (porta_ovos.has_point(p) or terreiro.tocou_cesto(p)):
 		return Vector2i(18,7)
 	if pe==Vector2i(21,8) and rampa.has_point(p):
 		return Vector2i(21,7)
@@ -123,6 +132,7 @@ func alvo_manejo(p: Vector2, pe: Vector2i) -> Vector2i:
 
 func atualizar(s: Object) -> void:
 	if fardo != null:
+		terreiro.atualizar(s,exterior)
 		fardo.visible = exterior and s.vagas_galinheiro > s.Defs.VAGAS_GALINHEIRO_BASE
 		abrigo.visible = fardo.visible
 		racao_servida.visible = exterior and s.galinhas + s.pintos.size() > 0 and s.racao_pendente_aves() == 0

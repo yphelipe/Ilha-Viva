@@ -796,3 +796,15 @@ arquivo.write_text(json.dumps(mapa,separators=(",",":")))
 from costa_mm48 import ampliar as ampliar_redes
 ampliar_redes(mapa)
 arquivo.write_text(json.dumps(mapa,separators=(",",":")))
+
+# MM49. A triagem só ocupa duas células de grama junto às laranjeiras.
+# Não consumir o sorteio da vegetação ou alterar terreno, serviços e destinos.
+triagem = {"id":"triagem_pomar", "tipo":"triagem_pomar", "x":25, "y":4,
+           "bloqueia":[[0,0],[1,0]], "gatilhos":[]}
+for x in (25,26):
+    assert mapa["rows"][4][x] == "g"
+    assert not any([x-o["x"], 4-o["y"]] in o["bloqueia"]
+                   or any((o["x"]+g["dx"],o["y"]+g["dy"]) == (x,4) for g in o["gatilhos"])
+                   for o in mapa["objects"])
+mapa["objects"].append(triagem)
+arquivo.write_text(json.dumps(mapa,separators=(",",":")))

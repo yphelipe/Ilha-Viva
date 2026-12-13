@@ -78,13 +78,41 @@ func _init() -> void:
 	# Em 5b47f45 eram 4.044 células. As seis brechas sobre a água
 	# antiga contam à parte das 16 linhas acrescentadas ao sul.
 	if OS.get_environment("COSTA_MM40").is_empty():
+		# Reindexar uma instância independente de 9cc7cee, retirando só
+		# a bancada. Comparar os conjuntos, e não apenas os totais.
+		var mm48 := _nova()
+		var ultimo: Dictionary = mm48.lay.objects.pop_back()
+		if ultimo.id != "triagem_pomar" or mm48.lay.objects.size() != 942:
+			falhas += 1
+		mm48.lay._indexar()
+		var anterior := G.new()
+		anterior.marcar(mm48,inicio)
+		var bancada := [Vector2i(25,4),Vector2i(26,4)]
+		for c in bancada:
+			if s.lay.objeto_em(c)!="triagem_pomar" or not s.lay.bloqueada(c) or not anterior.distancias.has(c):
+				falhas += 1
+			if not g.distancias.has(c+Vector2i.DOWN):
+				falhas += 1
+		var solidos_antes := 0
+		for y in range(s.lay.h):
+			for x in range(s.lay.w):
+				var cel := Vector2i(x,y)
+				if mm48.lay.terreno(cel)!="w" and mm48.lay.bloqueada(cel):
+					solidos_antes += 1
+				if g.distancias.has(cel) != (anterior.distancias.has(cel) and cel not in bancada):
+					falhas += 1
+		print("MALHA_MM49 antes=",anterior.distancias.size()," depois=",g.distancias.size()," solidos=",solidos_antes,"->",solidos)
+		if anterior.distancias.size()!=4693 or g.distancias.size()!=4691:
+			falhas += 1
+		if agua!=3660 or solidos_antes!=851 or solidos!=853:
+			falhas += 1
 		var costa := 0
 		var feira := 0
 		var redes := 0
 		var primeiro_mar_mm47 := [39,77,77,80,82,83,84,83,80,78,78,79,79,71,70,0]
 		var primeiro_mar_mm46 := [39,41,44,49,50,52,53,54,53,51,50,42,44,44,38,0]
 		var pontes := 0
-		for c in g.distancias:
+		for c in anterior.distancias:
 			if c.y >= 56:
 				if c.x >= primeiro_mar_mm47[c.y-56]:
 					redes += 1
@@ -94,7 +122,7 @@ func _init() -> void:
 					costa += 1
 			elif (c.x == 37 and c.y >= 52) or (c.x == 24 and c.y >= 54):
 				pontes += 1
-		var antigas := g.distancias.size() - costa - pontes - feira - redes
+		var antigas := anterior.distancias.size() - costa - pontes - feira - redes
 		print("MALHA_MM45 antigas=", antigas, " pontes=", pontes, " costa=", costa)
 		if antigas != 4044 or pontes != 6 or costa != 337 or fora != 12 or portas != 7:
 			falhas += 1
