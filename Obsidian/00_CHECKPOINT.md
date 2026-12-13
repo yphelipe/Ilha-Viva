@@ -864,3 +864,7 @@ Branch `novo-rpg/mm17-android-boot-mm45-lagoa`. Base revisada 5b47f45. Marcos e8
 ## MM46 | Canções da ilha
 
 Base 7641f92 com viveiro, 24 destinos, 40 encomendas e 15 técnicas de cozinha. Seis descobertas em destinos existentes ligam clima e horário à exploração. As canções acrescentam 648,024 s de música original. O tamanho das fontes é 6.198.004 bytes. A confirmação do APK exige medir o arquivo assinado e comparar com a MM45 do mesmo perfil. Conferir a atividade no GDD e executar tools/qa_mm45j.py e tools/test_auditar_conteudo_mm38.py. Não declarar aprovação Android apenas com testes locais.
+
+## MM47 | Feira das Marés
+
+Branch novo-rpg/mm17-android-boot-mm47-feira-das-mares. Base 655a92b, merge 2603953 de 3aeb960, jogo 435b02d, provas 2b3c5e7 e bfd3b7c. [Guia e evidências](MM47_FEIRA_DAS_MARES.md). [Medição e diagnóstico Android](MM47_APK.md). A versão 47 mantém com.ynoviq.fazenda.rotina42. Conferir anotações de APK e resultados da execução consolidada antes de distribuir. Sem aceite artístico automático.

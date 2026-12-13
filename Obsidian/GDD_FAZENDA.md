@@ -679,3 +679,7 @@ No Diário, abrir Descobertas e tocar em Canções. Escolher uma pista, usar Gui
 | Clareira | Vaga-lumes | 19h a 24h | Sol ou nublado |
 
 Os intervalos terminam antes da hora final. O diário conserva as anotações ao salvar e reabrir. O sistema não consome itens nem altera dinheiro. As composições são originais e geradas por tools/partitura_mm46.py. O primeiro acesso carrega a música escolhida. Ao trocar de faixa, a anterior é liberada ao terminar a transição.
+
+## MM47 | Feira das Marés
+
+A leste da Foz, duas passarelas dão acesso permanente ao baixio, à banca e à mesa. A maré alterna leitura das pedras e pesca sem bloquear a circulação. A encomenda une muda do viveiro, peixe e ovo. A família pode guardar sementes ou servir a vila. Teo e Lúcia visitam o cais e reagem à escolha. O pagamento no dia seguinte instala um varal e uma canoa. A primeira feira rende três rações, as seguintes rendem uma. [Regras, mapa, horários e percursos](MM47_FEIRA_DAS_MARES.md).

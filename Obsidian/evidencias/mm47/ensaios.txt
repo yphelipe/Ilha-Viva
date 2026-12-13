@@ -1,0 +1,35 @@
+BASE_COSTA 128x72 inicio=(7, 9) dia=1 clima=sol conectadas=4599 agua=3777 solidos_secos=828 livres_fora_da_busca=12 portas=7
+MALHA_MM47 anteriores=4387 feira=212
+LEGADO 7641f92_feminino versão=11.0 músicas=0 entregas=1
+LEGADO 7641f92_masculino versão=13.0 músicas=0 entregas=0
+LEGADO 655a92b_feminino versão=11.0 músicas=6 entregas=1
+LEGADO 655a92b_masculino versão=13.0 músicas=6 entregas=0
+MARES_VISITA espera feira sol chegada={ "teo": 671.25, "lucia": 1321.25 } volta={ "teo": true, "lucia": true }
+MARES_VISITA espera casa chuva chegada={ "teo": 791.25, "lucia": 1321.25 } volta={ "teo": true, "lucia": true }
+MARES_VISITA premio feira sol chegada={ "teo": 671.25, "lucia": 1321.25 } volta={ "teo": true, "lucia": true }
+MARES_VISITA premio casa chuva chegada={ "teo": 791.25, "lucia": 1321.25 } volta={ "teo": true, "lucia": true }
+MARES_VISITA fim feira sol chegada={ "teo": 671.25, "lucia": 1321.25 } volta={ "teo": true, "lucia": true }
+MARES_VISITA fim casa chuva chegada={ "teo": 791.25, "lucia": 1321.25 } volta={ "teo": true, "lucia": true }
+MARES_ESTADO_MM47_OK
+PANELA_MM47_OK
+GUIA_MM47_OK
+VISTAS_MM47_OK
+MARES_PESCA_OK bagre enseada
+ROTA_MM47_OK feminino casa travessias=4
+MARES_PESCA_OK bagre enseada
+ROTA_MM47_OK masculino feira travessias=4
+CANCOES_MM46 checks=1312 falhas=0
+LEGADO_MM45_OK
+MIGRADO canteiro45_feminino dia=29 entregas=1
+MIGRADO entrega45_feminino dia=29 entregas=1
+MIGRADO canteiro45_masculino dia=29 entregas=1
+MIGRADO entrega45_masculino dia=29 entregas=1
+MIGRACAO_MM46_OK
+CADERNO_COMPLETO feminino 6
+CADERNO_COMPLETO masculino 6
+VIAGEM_OK quadros=2578
+GESTO 1.05 s 58/60 y=175.307586669922 até 221.384643554688
+GESTO 1.45 s 60/60 y=197.900955200195 até 248.300964355469
+PARADAS_MM47_OK 36
+GESTO_MM46_OK
+49/49 em 60.93 s
