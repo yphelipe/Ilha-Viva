@@ -176,3 +176,7 @@ Regerar o mapa, validar o hash com reversão do pavimento e testar passagens de 
 ## MM34-H | Projeção na rua, 12/12/2026
 
 Verificar a peça junto a uma fachada em escala nativa e no enquadramento final. As linhas da frente, os vãos, o contato dos pés e o terreno visível ao redor vêm antes do detalhe de superfície. A escala sozinha deixava passar tablado em diamante e pontos de vista incompatíveis. A direção da fachada não se aplica à marcha dos animais. [Teste, exemplos e uso do gerador](MM34_HARMONIA_VISUAL.md).
+
+## MM35 | Leitura do solo e do caminho
+
+Comparar o mesmo terreno antes de lavrar, após plantar e após regar. Conservar a textura fora do alvo e a leitura dos pés. Na cerca e nas portas, testar movimento real pelos dois lados. Na tela do Android, conferir que os comandos mudam o estado do jogo e que o save corresponde à partida. Um aviso do sistema pode produzir uma imagem colorida mesmo quando a fazenda está inacessível. [Exemplos e limites](MM35_MAPA_E_CULTIVO.md).

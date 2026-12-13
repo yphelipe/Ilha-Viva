@@ -1,0 +1,181 @@
+Godot 4.7.2, simulação local. As frequências se referem ao movimento, sem medição de desempenho.
+
+· 960 × 540, 6 Hz simulados
+medidas [P: (0.0, 0.0), S: (480.0, 270.0)] (480.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 220.8208) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (960, 540) fps=6 pos=(120.0, 220.8208) true
+
+· 960 × 540, 10 Hz simulados
+medidas [P: (0.0, 0.0), S: (480.0, 270.0)] (480.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 224.5734) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (960, 540) fps=10 pos=(120.0, 224.5734) true
+
+· 960 × 540, 20 Hz simulados
+medidas [P: (0.0, 0.0), S: (480.0, 270.0)] (480.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 219.4615) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (960, 540) fps=20 pos=(120.0, 219.4615) true
+
+· 960 × 540, 30 Hz simulados
+medidas [P: (0.0, 0.0), S: (480.0, 270.0)] (480.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 220.1246) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (960, 540) fps=30 pos=(120.0, 220.1246) true
+
+· 960 × 540, 60 Hz simulados
+medidas [P: (0.0, 0.0), S: (480.0, 270.0)] (480.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 218.4996) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (960, 540) fps=60 pos=(120.0, 218.4996) true
+
+· 1080 × 540, 6 Hz simulados
+medidas [P: (0.0, 0.0), S: (540.0, 270.0)] (540.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 220.8208) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1080, 540) fps=6 pos=(120.0, 220.8208) true
+
+· 1080 × 540, 10 Hz simulados
+medidas [P: (0.0, 0.0), S: (540.0, 270.0)] (540.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 224.5734) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1080, 540) fps=10 pos=(120.0, 224.5734) true
+
+· 1080 × 540, 20 Hz simulados
+medidas [P: (0.0, 0.0), S: (540.0, 270.0)] (540.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 219.4615) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1080, 540) fps=20 pos=(120.0, 219.4615) true
+
+· 1080 × 540, 30 Hz simulados
+medidas [P: (0.0, 0.0), S: (540.0, 270.0)] (540.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 220.1246) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1080, 540) fps=30 pos=(120.0, 220.1246) true
+
+· 1080 × 540, 60 Hz simulados
+medidas [P: (0.0, 0.0), S: (540.0, 270.0)] (540.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 218.4996) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1080, 540) fps=60 pos=(120.0, 218.4996) true
+
+· 1170 × 540, 6 Hz simulados
+medidas [P: (0.0, 0.0), S: (585.0, 270.0)] (585.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 220.8208) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1170, 540) fps=6 pos=(120.0, 220.8208) true
+
+· 1170 × 540, 10 Hz simulados
+medidas [P: (0.0, 0.0), S: (585.0, 270.0)] (585.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 224.5734) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1170, 540) fps=10 pos=(120.0, 224.5734) true
+
+· 1170 × 540, 20 Hz simulados
+medidas [P: (0.0, 0.0), S: (585.0, 270.0)] (585.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 219.4615) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1170, 540) fps=20 pos=(120.0, 219.4615) true
+
+· 1170 × 540, 30 Hz simulados
+medidas [P: (0.0, 0.0), S: (585.0, 270.0)] (585.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 220.1246) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1170, 540) fps=30 pos=(120.0, 220.1246) true
+
+· 1170 × 540, 60 Hz simulados
+medidas [P: (0.0, 0.0), S: (585.0, 270.0)] (585.0, 270.0)
+perfil { "modo": "vida_livre", "dificuldade": "classico", "pular_intro": true } masculino false (120.0, 158.0)
+alvo (50, 18) mercearia
+guia mercearia false
+roca (120.0, 218.4996) (7, 14) { "tipo": "lavrar", "rotulo": "Lavrar", "ok": true }
+enxada [[7, 14, 1, 0, "", 0, 0]]
+sementes [[7, 14, 1, 0, "nabo", 0, 0]]
+regador [[7, 14, 1, 1, "nabo", 0, 0]]
+save true
+PARTIDA (1170, 540) fps=60 pos=(120.0, 218.4996) true

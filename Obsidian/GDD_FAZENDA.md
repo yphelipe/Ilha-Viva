@@ -1,5 +1,15 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM35 | Andar, plantar e investigar a própria história
+
+O jogador pode caminhar entre plantas baixas, acompanhar um trajeto a pé e escolher destinos diretamente na ilha. A área sólida corresponde aos pés de cada objeto. Manter as aberturas das cercas livres, as obras identificáveis e as portas alcançáveis. Testar o volume real do personagem junto aos limites.
+
+No campo, o alvo aparece no chão e a instrução acima da barra. Um toque curto em uma das quatro casas adjacentes vira o personagem e executa a ferramenta quando possível. Arrastar move. O solo base permanece no lugar, as bordas unem canteiros contíguos e o relevo escurece ao receber água. Colher preserva a umidade. O adubo exige ação explícita.
+
+Em História, A Volta da Lua liga a protagonista ao rio e ao barco de Teo. A tabuleta da feira liga o protagonista à banca de Almir e à mercearia. Há objetivos, cenas, cartas e epílogos próprios. O mapa apresenta Pista quando há um lugar para investigar. As atividades da fazenda continuam disponíveis para ambos em Vida livre.
+
+[Uso, capturas, testes e limitações da MM35](MM35_MAPA_E_CULTIVO.md)
+
 ## Decisão vigente | Interiores separados (Yan, 09/12/2026)
 Interiores de residências, lojas, oficinas e construções fechadas em áreas separadas, com transição breve e suave pela porta, conforme decisão do Yan de 09/12/2026. O exterior permanece contínuo. A engenharia de continuidade fica preservada para estruturas abertas ou exceções futuras explicitamente autorizadas. A nova direção revoga a obrigatoriedade anterior de manter o exterior visível dentro de casas. Priorizar plantas próprias, riqueza visual, circulação, mobiliário em escala nativa, reformas e decoração. Sem reduzir interior para caber no envelope projetado da fachada; manter coerência arquitetônica e de portas. Não apagar a MM15 nem voltar a APK/save antigo. Ver `Obsidian/MM15_DECISAO_INTERIORES_SEPARADOS.md` para a migração v10 e critérios de aceite. Não gerar novos ativos de interiores contínuos nem replicar o piloto 7×7 em outras casas. Esta decisão prevalece sobre notas históricas e prompts anteriores da MM15.
 

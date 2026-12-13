@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM35 | Mapa, circulação, cultivo e duas origens, 12/12/2026
+
+`novo-rpg/mm35-mapa-e-plantio` · base MM34-H `98cc6a9` · primeira versão `be9ee22` · jogabilidade `fe03d1d`. [Partida, capturas, pacote Android e resultados](MM35_MAPA_E_CULTIVO.md). 23 destinos com prévia, 46 travessias, 7 passagens por portas, alvo agrícola por toque e duas trilhas em História. Preservar os ajustes dos geradores e a migração do pandano. Sem gasto ou promoção de arte. Validação física do S23 pendente.
+
+Emulador API 35 aprovado no percurso de cultivo em `6f64531`, pacote isolado `com.ynoviq.fazenda.mapa35`. [APK ARM64 testado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49043675089/artifacts/16645794868). Ver o ensaio e as ressalvas de desempenho na MM35.
+
 ## MM34-H | Harmonia visual na vila, 12/12/2026
 
 Base Codex `9c272da`, cenário `ab4553e`, jogo `c7855c8`. [Comparação e procedimento](MM34_HARMONIA_VISUAL.md) · [CI do jogo](https://github.com/yphelipe/Ilha-Viva/actions/runs/49039199832). Barraca e poço frontais, circulação e plantas ajustadas visualmente, sombras ancoradas e perfil de câmera para PixelLab. Preservar as dez hortas e as travas do lote de 16 pilotos. O ensaio com cão e gato fica fora da carreira. Gasto adicional zero. Sem aceite visual ou S23.

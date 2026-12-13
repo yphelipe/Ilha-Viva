@@ -1,5 +1,15 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
+## Retomada vigente em 12/12/2026 | MM35
+
+Retomar em `novo-rpg/mm35-mapa-e-plantio`, com a MM34-H e o trabalho de Codex `9c272da` incorporados. Conferir a ponta remota antes de editar. Ler [MM35](MM35_MAPA_E_CULTIVO.md), [checkpoint](00_CHECKPOINT.md), [GDD](GDD_FAZENDA.md), regras do projeto e ledger. Preservar o trabalho das demais branches. Nenhum crédito gasto nesta rodada.
+
+Conferir mapa na tela de jogo, travessias do sul, barco, mercearia e plantio com um toque. Validar também uma abertura de História por personagem e a continuação de um save. As decisões de arte e o teste no aparelho físico continuam pendentes.
+
+Emulador API 35 aprovado no percurso de cultivo em `6f64531`, pacote isolado `com.ynoviq.fazenda.mapa35`. [APK ARM64 testado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49043675089/artifacts/16645794868). Ver o ensaio e as ressalvas de desempenho na MM35.
+
+## Histórico H1-B
+
 **Atualizado:** 09/12/2026, após entrega H1-B. Yan pediu que o diagnóstico, decisões e próximas tarefas permaneçam salvos para abrir novos chats sem reiniciar o projeto.
 
 ## 1. Como retomar
