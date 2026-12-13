@@ -213,6 +213,17 @@ def executar(item, pagar, independente=False):
             raise ValueError("Guia ou geometria da placa inesperados")
         env["INIT_REF"] = guia
         env["INIT_STRENGTH"] = "85"
+    elif rid in ENSAIOS[2:]:
+        from guias_costa_mm58 import guia as volume
+        from PIL import Image
+        guia = f"tools/guias/{rid}.png"
+        esperado = volume(rid)
+        with Image.open(ROOT / guia) as img:
+            if (list(img.size) != item["size"] or img.size != esperado.size or
+                    img.mode != "RGBA" or img.tobytes() != esperado.tobytes()):
+                raise ValueError("Volume de entrada inválido")
+        env["INIT_REF"] = guia
+        env["INIT_STRENGTH"] = "95"
     env.pop("PL_CUSTO_NAO_VERIFICADO", None)
     env.pop("PALETA", None)
     if item.get("palette_ref"):
@@ -252,7 +263,7 @@ def main():
     if args.listar or args.validar or not args.id:
         for item in fila["items"]:
             print("%s | %s | %s/%s | %s" % (item["status"], item["id"], item["lot"], item["category"], item["motor"]))
-        print("MM58_FILA_OK itens=%d pilotos=%d saldo_registrado=%s reserva=300" %
+        print("MM58_FILA_OK itens=%d pilotos=%d saldo_registrado=%.1f reserva=300" %
               (len(fila["items"]), sum(i["status"] == "piloto" for i in fila["items"]), ledger["balance_verified"]))
         if not args.id:
             return 0

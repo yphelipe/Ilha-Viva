@@ -23117,6 +23117,18 @@
    "source": "PixelLab /create-image-bitforge (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "Original high-quality expressive portrait of the EXISTING rural merchant Lucia, warm light tan skin, chestnut hair swept | Lúcia no diálogo. 55 × 89 excede o quadro de 64. Corpo inteiro com touca e elemento solto em vez de busto, coque e óculos. Diverge do retrato B e da expressão MM32. Não usar como referência."
+  },
+  "candidatos/mm58/banco_mirante_mm58": {
+   "file": "art_candidatos/mm58/banco_mirante_mm58.png",
+   "w": 36,
+   "h": 23,
+   "sha256": "0c33f7eac90c5a3a81f90856091a6cac43cb3b46d073e257b36e3412f6253bd1",
+   "pixellab_job": "H3_banco_mirante_mm58:sync",
+   "ledger_id": "H3_banco_mirante_mm58",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Mirante (112,54). 36 × 23 dentro da régua do banco. Dois apoios alinhados, tábuas horizontais e assento legível, sombra e passagem frontal e traseira na área de teste. Madeira mais clara que a da vila. Pendente de aceite visual."
   }
  },
  "verificacao_mm27": {
