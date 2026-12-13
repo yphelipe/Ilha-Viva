@@ -770,6 +770,28 @@
     32
    ],
    "exemplo": "viga-padieira de porta interna (32x11); CANDIDATA"
+  },
+  "cofo_de_chao": {
+   "h": [
+    24,
+    28
+   ],
+   "w": [
+    24,
+    32
+   ],
+   "exemplo": "MM48: cesto grande de venda, ate a altura do protagonista, dentro das duas celulas do canto"
+  },
+  "faixa_beiral_redes": {
+   "h": [
+    14,
+    14
+   ],
+   "w": [
+    86,
+    86
+   ],
+   "exemplo": "MM48: area alfa da faixa de fibra aprovada de 92 x 14 px sobre os apoios do galpao"
   }
  },
  "ativos": {
@@ -1026,7 +1048,10 @@
   "sprites/kit_casad_soleira": "kit_soleira",
   "ui/icone_machado": "icone_item32",
   "ui/icone_picareta": "icone_item32",
-  "ui/icone_foice": "icone_item32"
+  "ui/icone_foice": "icone_item32",
+  "sprites/cofo_redes_mm48": "cofo_de_chao",
+  "sprites/malha_pendente_mm48": "varal",
+  "sprites/fibra_redes_mm48": "faixa_beiral_redes"
  },
  "regras": {
   "crescimento_monotonico": [

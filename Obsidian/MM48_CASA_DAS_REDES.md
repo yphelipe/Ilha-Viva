@@ -52,3 +52,7 @@ Os três estão em avaliação, sem promoção. Foram 11 chamadas PixFlux a 1 cr
 - Cenário preparado no dia 12 com três bagres e material para as duas obras. Cinco idas pela passagem norte, retorno pelo sul, quatro noites, oito operações. Toque direto e botão A, gesto cancelado e repetição imediata. Contorno à noite com chuva. Uma venda a 18, duas entregas a 42, dois adubos, uma ração. A rota da MM47 também pesca de fato.
 - Guia de 135 passos, corredor livre ao redor das 18 células da casa. Dois saves reais da MM47, quatro da MM45. Acesso à feira, viveiro e canções preservado. Testes de estoque, mês, maré e reabertura com 27 recusas seguras. 49/49 suítes, oito testes de auditoria de conteúdo, gesto 60/60 e 36 paradas. Regressão de costa e fazenda concluída para ambos os avatares. Após o aceite, os dois percursos da Casa das Redes foram repetidos com as três peças ativas.
 - Sem novas músicas. Permanecem 40 pedidos, 15 técnicas e seis canções. A entrega de peixe usa a banca existente. Nenhum processamento de milho ou laranja foi adicionado.
+
+### Régua executável
+
+A primeira CI de 0fd3ca9 acusou três classes ausentes. Integração corrigida medindo a área alfa de cada peça. O cofo de chão de 28 × 28 ocupa até duas células, separado do pequeno cesto de isca de interior. A malha de 43 × 33 cabe na classe varal. A fibra tem 86 × 14 visíveis no corte de 92 × 14. Mantidas as margens transparentes do original e as faixas anteriores. ESCALA_OK, PERSONAGENS_ESCALA_OK, FLUXO_API_OK e REDES_ARTE_OK no reteste local.
