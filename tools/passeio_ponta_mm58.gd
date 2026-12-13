@@ -17,6 +17,13 @@ func gravar(nome:String):
 		assert(im.get_size()==Vector2i(1170,540))
 		assert(im.save_png(saida.path_join(s.avatar+"_"+nome+".png"))==OK)
 
+func conferir_placa(txt:String):
+	var l:Label=m.hud.leitura
+	assert(l.visible and l.text==txt,l.text)
+	assert(m.hud.raiz.get_rect().encloses(l.get_rect()),str(l.get_rect()))
+	assert(not m.hud._topo.intersects(l.get_rect()) and not m.hud.boletim.visible)
+	assert(l.get_visible_line_count()==l.get_line_count() and l.mouse_filter==Control.MOUSE_FILTER_IGNORE)
+
 func placa(c:Vector2i, i:int):
 	var sentido:=Vector2i.RIGHT if i==1 else Vector2i.UP
 	await trecho(c-sentido)
@@ -28,10 +35,12 @@ func placa(c:Vector2i, i:int):
 	acao()
 	await quadros(14)
 	assert(Ponta.lidas(s.prog.stats)==i+1,str(s.contexto()))
+	conferir_placa("Memória anotada · "+s.contexto().texto)
 	await gravar("nota_"+str(i+1))
 	acao()
 	await quadros(8)
 	assert(Ponta.lidas(s.prog.stats)==i+1)
+	conferir_placa(s.contexto().texto)
 	conferir_save()
 
 func teo(fase:String, frase:String):
@@ -47,6 +56,7 @@ func teo(fase:String, frase:String):
 	acao()
 	await quadros(4)
 	var tela=m.get_child(-1)
+	assert(not m.hud.leitura.visible)
 	assert(tela is Conversa and tela.id=="teo")
 	assert(frase in tela.texto.text,tela.texto.text)
 	tela.texto.visible_ratio=1

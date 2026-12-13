@@ -24,6 +24,9 @@ var lbl_ferramenta: Label
 var barra: Control
 var confirmacao: Label
 var boletim: Label
+var leitura: Label
+var _placas := {}
+var _tempo_placa := 0.0
 var _recados := PackedStringArray()
 var _pagina := 0
 var _tempo_leitura := 0.0
@@ -63,10 +66,19 @@ func iniciar(s: Object, f: Font) -> void:
 	confirmacao = _label(raiz, Vector2.ZERO, "")
 	confirmacao.visible = false
 	confirmacao.add_theme_color_override("font_color", Color("fff1ae"))
+	leitura = _label(raiz, Vector2.ZERO, "")
+	leitura.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	leitura.size.x = 300
+	leitura.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	leitura.hide()
+	for objeto in sim.lay.objects:
+		for g in objeto.get("gatilhos", []):
+			if g.get("tipo") == "ler" and not String(g.get("texto","")).is_empty():
+				_placas[g.texto] = true
 	boletim = _label(raiz, Vector2.ZERO, "")
 	boletim.visible = false
 	boletim.add_theme_color_override("font_color", Color("fff1ae"))
-	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao, lbl_ferramenta, boletim]:
+	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao, lbl_ferramenta, boletim, leitura]:
 		aviso_hud.add_theme_stylebox_override("normal",fundo)
 	lbl_obj.visible = false
 	lbl_guia.visible = false
@@ -260,6 +272,7 @@ func retorno_campo(txt: String) -> void:
 ## Cada manhã substitui a anterior. O relógio de leitura avança apenas
 ## com a partida ativa e as linhas ficam fora da área de interação.
 func limpar_manha() -> void:
+	fechar_leitura()
 	_recados.clear()
 	_pagina = 0
 	_tempo_leitura = 0.0
@@ -278,7 +291,25 @@ func _mostrar_pagina() -> void:
 	_tempo_leitura = SEGUNDOS_MANHA
 	boletim.modulate.a = 1.0
 
+func fechar_leitura() -> void:
+	_tempo_placa = 0.0
+	leitura.hide()
+
 func ler_manha(dt: float, pe: Vector2) -> void:
+	if _tempo_placa > 0:
+		# Reservar o lado livre do relógio. O boletim retoma o tempo restante.
+		boletim.hide()
+		var inicio := _topo.end.x + 6 if _esquerda else 6.0
+		var fim := raiz.size.x - Toque.COLUNA - 6 if _esquerda else _topo.position.x - 6
+		var largura := minf(300, fim - inicio)
+		leitura.size = Vector2(largura, leitura.get_minimum_size().y)
+		leitura.position = Vector2((inicio + fim - largura)*0.5, 6).round()
+		if leitura.get_rect().intersects(Rect2(pe - Vector2(18, 36), Vector2(36, 48))):
+			leitura.position.y = ceilf(pe.y + 14)
+		leitura.show()
+		_tempo_placa = maxf(0, _tempo_placa - dt)
+		return
+	leitura.hide()
 	if _recados.is_empty():
 		return
 	var corpo := Rect2(pe - Vector2(22, 46), Vector2(44, 70))
@@ -307,6 +338,11 @@ func ler_manha(dt: float, pe: Vector2) -> void:
 			ler_manha(0.0, pe)
 
 func aviso(txt: String, p: Vector2) -> void:
+	# A releitura não traz o prefixo. Reutilizar a faixa, sem empilhar tweens.
+	if _placas.has(txt.trim_prefix("Memória anotada · ")):
+		leitura.text = txt
+		_tempo_placa = maxf(4.0, txt.length()/18.0)
+		return
 	var l: Label = _label(raiz, p, txt)
 	var tw: Tween = create_tween()
 	tw.tween_property(l, "position:y", p.y - 14.0, 0.9)

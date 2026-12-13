@@ -681,6 +681,7 @@ func _abrir_criacao() -> void:
 		_contar_historia("intro"))
 
 func _abrir_tela(tela: CanvasLayer) -> void:
+	hud.fechar_leitura()
 	hud.rotulo_ctx.visible = false              # o rotulo de contexto nao fica flutuando sobre a tela aberta
 	pausado = true
 	tela_aberta = true
