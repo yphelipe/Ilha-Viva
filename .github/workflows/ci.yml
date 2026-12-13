@@ -626,6 +626,11 @@ jobs:
           "$GODOT" --headless --path godot -s res://scripts/tests/agenda_povoado_tests.gd 2>&1 | tee agenda.log
           grep -qx AGENDA_POVOADO_OK agenda.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' agenda.log; then exit 1; fi
+      - name: "MM57 | Teo na Ponta: movimento, encontro e salvamento"
+        run: |
+          "$GODOT" --headless --path godot -s res://scripts/tests/ponta_costa_tests.gd 2>&1 | tee ponta_costa.log
+          grep -qx PONTA_COSTA_OK ponta_costa.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' ponta_costa.log; then exit 1; fi
       - name: "MM17 - condições de mundo e pedidos por dados"
         run: |
           "$GODOT" --headless --path godot -s res://scripts/tests/pedidos_dados_tests.gd 2>&1 | tee pedidos_dados.log
