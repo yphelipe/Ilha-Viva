@@ -33,6 +33,7 @@ const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
+const PontaCosta = preload("res://scripts/sim/ponta_costa.gd")
 const Cooperativa = preload("res://scripts/sim/cooperativa_vila.gd")
 const Janela = preload("res://scripts/sim/janela.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
@@ -2333,6 +2334,14 @@ func conversar_com(id: String) -> Dictionary:
 			r.texto = "Quando a truta para, eu quase prendo a respiração. Deixo a vara no meio, pronta pro arranque."
 	Mesa.conversar(self,id,r)
 	Voltas.conversar(self,id,r)
+	# Encontro presencial e opcional, depois de conhecer as placas da MM56.
+	# Nao interceptar eventos de feira, historias ou falas de abertura.
+	if id == "teo" and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta():
+		var fala_ponta: String = PontaCosta.conversar(self)
+		if fala_ponta != "":
+			r.texto = fala_ponta
+			r.expressao = "feliz"
+			r.ponta = true
 	if id == "lucia" and _perto_do_morador(id) and not feira_aberta() and r.texto == texto_base and not r.get("mesa",false):
 		if prog.stats.has("nabos_lucia") and not prog.stats.has("fala_nabos"):
 			r.texto = "Viu a caixa na entrada? Os seus nabos vão na sopa de hoje. Guardei as folhas para o caldo."
@@ -3098,6 +3107,8 @@ static func validar(d: Variant) -> String:
 		return "contribuição comunitária inválida"
 	if not MemoriasLugar.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "memória de lugar inválida"
+	if not PontaCosta.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
+		return "encontro da Ponta inválido"
 	if not Topicos.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "memória da vila inválida"
 	if not Campo.validar(d.get("progresso",{}).get("stats",{}),int(d.dia)):
