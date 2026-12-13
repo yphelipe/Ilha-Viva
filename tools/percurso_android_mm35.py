@@ -12,12 +12,12 @@ from PIL import Image
 
 PACOTE = sys.argv[2] if __name__ == "__main__" else ""
 
-# A edição paralela usa o mesmo roteiro de cultivo e gravação do quintal.
+# Produtos anteriores são apenas referências de regressão. O pacote ativo é ilha51.
 PACOTES_CAMINHOS = frozenset({
     "com.ynoviq.fazenda.quintal39b", "com.ynoviq.fazenda.quintal40",
     "com.ynoviq.fazenda.varanda40b", "com.ynoviq.fazenda.passagem40c",
     "com.ynoviq.fazenda.quintal41", "com.ynoviq.fazenda.rotina42",
-    "com.ynoviq.fazenda.ilha51", "com.ynoviq.fazenda.ilha51b",
+    "com.ynoviq.fazenda.ilha51",
 })
 PACOTES_PROLOGOS = PACOTES_CAMINHOS | {
     "com.ynoviq.fazenda.origens38", "com.ynoviq.fazenda.pistas39a",

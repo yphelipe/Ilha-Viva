@@ -1,5 +1,9 @@
 # Instruções permanentes do projeto
 
+## 13/12/2026 | Linha única do Ilha Viva
+
+A partida pessoal ainda não começou. Yan quer iniciar quando o jogo estiver pronto. Consolidar conteúdo no aplicativo Ilha Viva. O identificador fixo é `com.ynoviq.fazenda.ilha51`. Evoluir a versão no preset sem gerar uma instalação por marco. Manter os testes de desenvolvimento internos e não exigir testes no telefone de Yan. Não apagar partidas existentes. Preservar os testes de persistência, compatibilidade, recarga e progressão. Antes de retomar, conferir o último commit de `novo-rpg/mm17-android-boot-oficios-na-roca` e [[Obsidian/MM52_INTEGRACAO]]. A main histórica tem outra raiz Git. Não substituir seu conteúdo.
+
 ## Direção de Yan em 13/12/2026 | Expansão jogável
 
 A base fixa é o APK assinado ARM64 offline em paisagem da MM48, bafea32, **40.660.407 bytes**. Uma expansão completa exige pelo menos **+20.000.000 bytes líquidos de conteúdo jogável** no mesmo perfil e **60.660.407 bytes** físicos no primeiro alvo. Manter a compressão. A base não muda entre testes. Excluir áudio, código nativo da engine, metadados, duplicatas, mídia de teste, material sem uso e conteúdo inacessível. Não inflar arquivos. Medir a diferença física e demonstrar separadamente o conteúdo elegível, seu uso e a lacuna. Em dúvida, registrar o limite da medição e classificar como parcial.

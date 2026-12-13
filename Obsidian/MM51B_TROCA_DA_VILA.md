@@ -1,6 +1,6 @@
 # MM51B | Troca da vila
 
-13/12/2026. Candidata em `novo-rpg/mm17-android-boot-oficios-na-roca`, sobre bdd1e30. O pacote de teste `com.ynoviq.fazenda.ilha51b` usa outra instalação para preservar a anterior e não importa seus dados automaticamente. Mesma exportação ARM64, compressão e áudio.
+13/12/2026. Implementação 4d7236b sobre a0cf7bf. A configuração de instalação separada foi substituída na [[MM52_INTEGRACAO]]. Mesma exportação ARM64, compressão e áudio.
 
 ## O que muda na primeira semana
 

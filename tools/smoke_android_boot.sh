@@ -5,8 +5,15 @@ source tools/logcat_mm37.sh
 APK="$1"
 OUT="$2"
 PKG="$(sed -n 's/^package\/unique_name="\(.*\)"/\1/p' godot/export_presets.cfg)"
-[[ "$PKG" =~ ^com\.ynoviq\.fazenda\.[a-z0-9]+$ ]]
+[[ "$PKG" = "com.ynoviq.fazenda.ilha51" ]]
 mkdir -p "$OUT"
+# Validar o binário que vai ao emulador, além do preset e do nome de arquivo.
+VERSAO="$(sed -n 's/^version\/code=\([0-9]*\)$/\1/p' godot/export_presets.cfg)"
+[[ "$VERSAO" =~ ^[1-9][0-9]*$ ]] && (( VERSAO >= 52 )) || exit 1
+"${ANDROID_HOME}/build-tools/35.0.0/aapt2" dump badging "$APK" > "$OUT/badging.txt"
+grep -F "package: name='$PKG' versionCode='$VERSAO' versionName='0.1.$VERSAO-debug'" "$OUT/badging.txt"
+grep -Fx "application-label:'Ilha Viva'" "$OUT/badging.txt"
+"${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --print-certs "$APK" > "$OUT/certificado.txt"
 adb wait-for-device
 adb shell getprop ro.product.cpu.abilist | tee "$OUT/abi.txt"
 adb shell getprop ro.build.version.release | tee "$OUT/android.txt"
@@ -88,7 +95,7 @@ if test "$CI_QEMU" = 1; then
   ler_logcat "$OUT/logcat-percurso.txt"
   grep ILHA_VIVA_MARCHA "$OUT/logcat-percurso.txt" | tee "$OUT/marcha.txt" || echo "Sem intervalos consecutivos de marcha"
   if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ShaderGLES3: Program linking failed|shader failed to compile|GL_MAX_FRAGMENT_UNIFORM_VECTORS' "$OUT/logcat-percurso.txt"; then exit 1; fi
-  if test "$estado" = 0 && [[ "$PKG" = "com.ynoviq.fazenda.origens38" || "$PKG" = "com.ynoviq.fazenda.pistas39a" || "$PKG" = "com.ynoviq.fazenda.quintal39b" || "$PKG" = "com.ynoviq.fazenda.quintal40" || "$PKG" = "com.ynoviq.fazenda.varanda40b" || "$PKG" = "com.ynoviq.fazenda.passagem40c" || "$PKG" = "com.ynoviq.fazenda.quintal41" || "$PKG" = "com.ynoviq.fazenda.rotina42" || "$PKG" = "com.ynoviq.fazenda.ilha51" || "$PKG" = "com.ynoviq.fazenda.ilha51b" ]]; then
+  if test "$estado" = 0 && [[ "$PKG" = "com.ynoviq.fazenda.origens38" || "$PKG" = "com.ynoviq.fazenda.pistas39a" || "$PKG" = "com.ynoviq.fazenda.quintal39b" || "$PKG" = "com.ynoviq.fazenda.quintal40" || "$PKG" = "com.ynoviq.fazenda.varanda40b" || "$PKG" = "com.ynoviq.fazenda.passagem40c" || "$PKG" = "com.ynoviq.fazenda.quintal41" || "$PKG" = "com.ynoviq.fazenda.rotina42" || "$PKG" = "com.ynoviq.fazenda.ilha51" ]]; then
     python tools/aberturas_android_mm38.py "$OUT" "$PKG" 2>&1 | tee "$OUT/aberturas.log" || estado=$?
   fi
   exit "$estado"

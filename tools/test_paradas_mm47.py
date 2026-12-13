@@ -33,7 +33,7 @@ class Parada(TestCase):
             for nome, motivo in [
                 ("com.ynoviq.fazenda.rotina42", "salvo o nabo"),
                 ("com.ynoviq.fazenda.ilha51", "salvo o nabo"),
-                ("com.ynoviq.fazenda.ilha51b", "salvo o nabo"),
+                ("com.ynoviq.fazenda.ilha51b", "Apenas as edições"),
                 ("com.ynoviq.fazenda.ilha51bx", "Apenas as edições"),
                 ("com.ynoviq.fazenda.ilha51x", "Apenas as edições"),
                 ("outra.app", "Apenas as edições"),
@@ -43,16 +43,16 @@ class Parada(TestCase):
             self.assertEqual(adb.call_count, 6)
             adb.assert_called_with("shell", "getprop", "ro.kernel.qemu")
 
-    def test_instalacao_paralela_e_percurso_completo(self):
+    def test_aplicativo_unico_e_percurso_completo(self):
         raiz = Path(__file__).resolve().parents[1]
         presets = ConfigParser(interpolation=None)
         presets.read(raiz / "godot/export_presets.cfg", encoding="utf-8")
         opcoes = presets["preset.0.options"]
         pacote = opcoes["package/unique_name"].strip('"')
-        self.assertEqual(pacote, "com.ynoviq.fazenda.ilha51b")
-        self.assertEqual(opcoes["package/name"], '"Ilha Viva MM51B"')
-        self.assertEqual(opcoes["version/code"], "51")
-        self.assertEqual(opcoes["version/name"], '"0.1.51b-debug"')
+        self.assertEqual(pacote, "com.ynoviq.fazenda.ilha51")
+        self.assertEqual(opcoes["package/name"], '"Ilha Viva"')
+        self.assertGreaterEqual(int(opcoes["version/code"]), 52)
+        self.assertEqual(opcoes["version/name"], f'"0.1.{opcoes["version/code"]}-debug"')
         self.assertTrue(opcoes.getboolean("package/signed"))
         self.assertEqual([k for k in opcoes if k.startswith("architectures/") and opcoes.getboolean(k)],
                          ["architectures/arm64-v8a"])
@@ -60,6 +60,7 @@ class Parada(TestCase):
             self.assertIn(nome, rota.PACOTES_CAMINHOS)
             self.assertIn(nome, rota.PACOTES_PROLOGOS)
         self.assertNotIn(pacote + "x", rota.PACOTES_CAMINHOS)
+        self.assertNotIn(pacote + "b", rota.PACOTES_CAMINHOS)
 
     def test_contato_depois_de_quadro_lento(self):
         velho = b"ILHA_VIVA_CULTIVO t=415 valor=lavrar"

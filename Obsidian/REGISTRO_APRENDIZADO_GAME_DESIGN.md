@@ -1,5 +1,9 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## MM52 | Um único Ilha Viva
+
+13/12/2026. A partir desta integração, manter uma linha cumulativa em `novo-rpg/mm17-android-boot-oficios-na-roca`. A MM51 continua com a troca da vila, as duas rotas da primeira semana, o ajuste de toque da prensa e os guias da MM51B. As provas da vila também entram no mesmo fluxo. [Decisão e testes](MM52_INTEGRACAO.md).
+
 ## MM51B | Troca da vila e dois percursos iniciais
 
 [Regras, experiência, fontes e provas](MM51B_TROCA_DA_VILA.md). A partir da MM51 bdd1e30, a primeira semana tem dois caminhos verificados para a prensa e o cais. Separar o teste das máquinas com ingredientes preparados do teste de uma partida nova que precisa obter tudo. Os dois entram no teste automático. Medição do APK e avaliação humana seguem independentes.

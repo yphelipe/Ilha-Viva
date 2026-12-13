@@ -66,6 +66,7 @@ func rodar():
 	assert(s.contexto().tipo=="reservatorio_info" and "24/24" in s.contexto().rotulo)
 	situar(Q.PRENSA)
 	assert(v.lenha.visible and not v.bancada.visible)
+	await estabilizar()
 	await foto("04_lenha")
 	acionar(Q.PRENSA,"livre")
 	assert(not v.lenha.visible and v.bancada.is_visible_in_tree() and not v.queijo.visible)
@@ -82,6 +83,8 @@ func rodar():
 		posicao=v.fuso.position.y
 	assert(Q.estado(s)=="pronto")
 	situar(Q.PRENSA+Vector2i(2,0))
+	await estabilizar()
+	assert(not m.hud.confirmacao.visible)
 	await foto("07_retirada")
 	situar(Q.PRENSA)
 	# A extremidade do eixo pronto ultrapassa o retângulo antigo por 7 px.
@@ -100,6 +103,67 @@ func rodar():
 	situar(Q.LOJA)
 	acionar(Q.LOJA,"livre")
 	assert(s.prog.stats[Q.TOTAL]==1)
+	await vila()
 	await encerrar()
 	print("OFICIOS_MM51_OK")
 	quit()
+
+func estabilizar():
+	# A simulação avança duas noites em alguns quadros. Deixar passar o tempo
+	# real do aviso da ação anterior sem esconder o HUD nem alterar a captura.
+	await create_timer(1.6).timeout
+
+func vila():
+	s.dormir(false)
+	s.minute=600
+	s.loc="oficina"
+	s.pos=F._centro(Vector2i(8,7))
+	s.facing="cima"
+	m.world.mostrar_local(s.loc)
+	for i in 4: quadro()
+	m.world.camera.force_update_scroll()
+	var menu=preload("res://scripts/ui/menu_jogo.gd").new()
+	root.add_child(menu)
+	menu.abrir(s,ThemeDB.fallback_font,{})
+	menu._ler_carta("convite_lucia_rodela")
+	assert(menu.carta_selecionada=="convite_lucia_rodela")
+	await estabilizar()
+	await foto("08_carta")
+	menu.fechar_menu()
+	await process_frame
+	var dlg=preload("res://scripts/ui/dialogo.gd").new()
+	root.add_child(dlg)
+	dlg.abrir(s,ThemeDB.fallback_font,"bento")
+	await estabilizar()
+	print("BENTO_MM51 ",dlg.texto.text)
+	assert(dlg.retrato.texture!=null and "chapéu" in dlg.texto.text and dlg.texto.visible_ratio>=1.0)
+	await foto("09_bento")
+	dlg.fechar_menu()
+	await process_frame
+	# Fornecer os ingredientes da técnica já liberada pela mesma entrega.
+	s.loc="casa"
+	s.pos=F._centro(Vector2i(12,6))
+	m.world.mostrar_local(s.loc)
+	for i in 4: quadro()
+	s.inv.merge({"queijo_fresco":1,"ovo":4,"tomate":1},true)
+	menu=preload("res://scripts/ui/menu_jogo.gd").new()
+	root.add_child(menu)
+	menu.abrir(s,ThemeDB.fallback_font,{})
+	await estabilizar()
+	await foto("10_mochila")
+	menu.fechar_menu()
+	await process_frame
+	var fogao=preload("res://scripts/ui/cozinha.gd").new()
+	root.add_child(fogao)
+	fogao.abrir(s,ThemeDB.fallback_font)
+	fogao.find_child("cat_variantes",true,false).pressed.emit()
+	for i in 4: fogao.seguinte.pressed.emit()
+	fogao.botoes.omelete_rancho.pressed.emit()
+	await estabilizar()
+	await foto("11_omelete")
+	var bt:Button=fogao.find_child("flex_confirmar",true,false)
+	assert(not bt.disabled)
+	bt.pressed.emit()
+	assert(s.inv.omelete==8)
+	fogao.fechar_menu()
+	await process_frame
