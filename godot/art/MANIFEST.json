@@ -23129,6 +23129,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Mirante (112,54). 36 × 23 dentro da régua do banco. Dois apoios alinhados, tábuas horizontais e assento legível, sombra e passagem frontal e traseira na área de teste. Madeira mais clara que a da vila. Pendente de aceite visual."
+  },
+  "rejeitados/mm58/rocha_mare_mm58": {
+   "file": "art_rejeitados/mm58/rocha_mare_mm58.png",
+   "w": 36,
+   "h": 28,
+   "sha256": "fff926f51a16704f170dba448f726d016ebd4d601eb7a270f5d0250099096726",
+   "pixellab_job": "H3_rocha_mare_mm58:sync",
+   "ledger_id": "H3_rocha_mare_mm58",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Margem (117,55). Bom contorno e passagem atrás. 36 × 28 fica abaixo do mínimo 38 × 30 da pedra grande e acima do limite 28 × 20 da pequena. Valores escuros em relação ao afloramento ativo. Não esticar."
   }
  },
  "verificacao_mm27": {
