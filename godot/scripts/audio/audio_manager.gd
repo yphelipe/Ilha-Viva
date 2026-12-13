@@ -1,6 +1,6 @@
 extends Node
 ## Audio do jogo: SFX por evento, passos por superficie, ambiencias em camadas (vento/chuva/grilos/lagoa), passaros e galinhas esporadicos e musica diurna/noturna com crossfade.
-## Barramentos Musica/Ambiente/Efeitos com volume persistido. Tudo vem de audio/*.wav (sintetico provisorio, ver audio/MANIFEST.json).
+## Barramentos Musica/Ambiente/Efeitos com volume persistido. Acervo WAV em audio/MANIFEST.json e trilha original em audio/ilha/.
 const Defs = preload("res://scripts/sim/defs.gd")
 const DIR: String = "res://audio/"
 const BUSES := {"musica": "Musica", "ambiente": "Ambiente", "efeitos": "Efeitos"}
@@ -11,6 +11,8 @@ const LOG_SOM := {"lavrar": "enxada", "regar": "regador", "encher": "encher", "p
 const LOG_PREFIXO := {"comprou_": "moeda", "comeu_": "comer", "cozinhou_": "cozinhar", "pescou_": "pesca_pegou", "nivel_": "nivel", "presenteou_": "flor", "missao:": "nivel"}
 const AMBIENTES := ["vento", "chuva", "grilos", "lagoa"]
 const MUSICAS := ["musica_dia", "musica_noite"]
+const ESTACOES := ["primavera", "verao", "outono", "inverno"]
+const TEMAS := {"feminino":"rio", "masculino":"banca"}
 var cfg: Dictionary = {}
 var tocados: Array = []                 # [{nome, t}] (aparado): serve de prova nos testes e de depuracao
 var faltando: Array = []
@@ -60,7 +62,16 @@ func iniciar(config: Dictionary, layout: Object) -> void:
 func _novo_loop(nome: String, bus: String) -> Dictionary:
 	var p: AudioStreamPlayer = AudioStreamPlayer.new()
 	p.bus = bus
-	p.stream = _som(nome, true)
+	if nome in ESTACOES or nome in TEMAS.values():
+		var caminho := DIR + "ilha/" + nome + ".ogg"
+		var faixa := load(caminho) as AudioStreamOggVorbis if ResourceLoader.exists(caminho) else null
+		if faixa:
+			faixa.loop = true
+			p.stream = faixa
+		else:
+			faltando.append(nome)
+	else:
+		p.stream = _som(nome, true)
 	p.volume_db = -80.0
 	add_child(p)
 	return {"player": p, "vol": 0.0}
@@ -171,10 +182,17 @@ func atualizar(dt: float, sim: Object, andando: bool) -> void:
 	for n in AMBIENTES:
 		_fade(_amb[n], float(ambiente_alvo[n]), dt, 1.2)
 	# musica: dia/noite com crossfade; mais baixa dentro de casa e na chuva
-	musica_alvo = "musica_noite" if noite else "musica_dia"
 	var base: float = 0.5 * (0.7 if not fora else 1.0) * (0.7 if chuva else 1.0)
-	for n in MUSICAS:
-		_fade(_mus[n], base if n == musica_alvo else 0.0, dt, 0.35)
+	var faixa := "musica_noite" if noite else "musica_dia"
+	if not noite and not sim.carreira.is_empty():
+		faixa = ESTACOES[sim.estacao()]
+		# A primeira manhã continua o tema da carta. Pular a apresentação
+		# leva diretamente à faixa da estação. A chuva deixa ouvir o telhado.
+		if sim.historia_guiada() and not sim.carreira.pular_intro and sim.day == 1 and h < 9.0:
+			faixa = TEMAS[sim.avatar]
+		elif chuva:
+			faixa = "musica_dia"
+	_misturar(faixa,base,dt)
 	# eventos esporadicos
 	if fora and not noite and not chuva and sim.clima != "neve":
 		_ave_t -= dt
@@ -188,6 +206,24 @@ func atualizar(dt: float, sim: Object, andando: bool) -> void:
 			var d: float = sim.pos.distance_to(_coop)
 			if d < 190.0:
 				tocar("pinto_%d" % (rng.randi() % 2) if (sim.pintos.size() > 0 and rng.randf() < 0.5) else "galinha_%d" % (rng.randi() % 3), lerpf(-6.0, -20.0, clampf(d / 190.0, 0.0, 1.0)))
+
+## Nos diálogos o mundo está pausado. Só avançar a música da carta
+## ou da lembrança pessoal, sem passos, fauna ou tempo de simulação.
+func atualizar_abertura(dt: float, sim: Object) -> void:
+	if sim.carreira.is_empty() or not sim.historia_guiada():
+		return
+	var marco: String = sim.prog.proxima_historia()
+	if "intro" not in sim.prog.historia_vista or marco in ["lembranca_origem","epilogo_origem"] or marco.begins_with("lua_") or marco.begins_with("banca_"):
+		_misturar(TEMAS[sim.avatar], 0.36, dt)
+
+func _misturar(faixa: String, base: float, dt: float) -> void:
+	# Carregamento sob demanda. Só as duas faixas da transição decodificam.
+	if not _mus.has(faixa):
+		_mus[faixa] = _novo_loop(faixa, BUSES.musica)
+	musica_alvo = faixa if _mus[faixa].player.stream != null else "musica_dia"
+	for n in _mus:
+		if n == musica_alvo or _mus[n].vol > 0:
+			_fade(_mus[n], base if n == musica_alvo else 0.0, dt, 0.35)
 
 func _fade(l: Dictionary, alvo: float, dt: float, taxa: float) -> void:
 	var v: float = move_toward(float(l.vol), alvo, taxa * dt * maxf(alvo, 0.3))

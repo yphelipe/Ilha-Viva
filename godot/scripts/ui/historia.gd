@@ -3,7 +3,9 @@ extends CanvasLayer
 ## O texto vem da FarmSim/Progresso (dados); esta tela so mostra. Marcos ja vistos nao reaparecem (progresso.historia_vista).
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Art = preload("res://scripts/art.gd")
+const Prologo = preload("res://scripts/ui/prologo.gd")
 signal fechado
+var prologo: Prologo
 var fonte: Font
 var paginas: Array = []
 var idx: int = 0
@@ -20,11 +22,16 @@ const LARG: float = 380.0
 const ALT: float = 100.0
 
 ## paginas: [{quem, texto}]
-func abrir(f: Font, pags: Array, pode_pular: bool = false) -> void:
+func abrir(f: Font, pags: Array, pode_pular: bool = false, mundo: Node2D = null) -> void:
 	fonte = f
 	paginas = pags
 	layer = 30
-	Estilo.fundo(self, 0.55)
+	var fundo := Estilo.fundo(self, 0.55)
+	if pode_pular and mundo != null:
+		var plano := Prologo.new()
+		if plano.iniciar(self, mundo, fundo):
+			prologo = plano
+	set_process(prologo != null)
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	for p in paginas:
 		if _arq_retrato(String(p.quem)) != "":
@@ -51,8 +58,15 @@ func abrir(f: Font, pags: Array, pode_pular: bool = false) -> void:
 		Estilo.botao(caixa, fonte, Vector2(larg - 158, ALT - 28), Vector2(64, 18), "Pular", encerrar, false).name = "pular_intro"
 	_mostra()
 
+func _process(dt: float) -> void:
+	if prologo != null:
+		prologo.atualizar(dt)
+
 func _mostra() -> void:
 	var p: Dictionary = paginas[idx]
+	if prologo != null and idx == 2:
+		prologo.receber_chave()
+		set_process(false)
 	quem.text = String(p.quem)
 	texto.text = String(p.texto)
 	var arq: String = _arq_retrato(String(p.quem))
@@ -77,6 +91,10 @@ func encerrar() -> void:
 	if _encerrada:
 		return
 	_encerrada = true
+	if prologo != null:
+		prologo.concluir()
+		prologo = null
+		set_process(false)
 	fechado.emit()
 	queue_free()
 

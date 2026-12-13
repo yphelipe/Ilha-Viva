@@ -166,7 +166,7 @@ const DADOS := {
 		"gosta": ["ensopado", "caldo_peixe", "batata_doce"], "adora": ["bolinho_bagre"], "nao_gosta": ["tomate"],
 		"rotina": {"util": [{"de": 360, "cell": null}], "fim": [{"de": 360, "cell": null}], "abrigo": [{"de": 360, "cell": null}]},
 		"falas": {
-			"desconhecido": ["Cuidado com a serragem. Gruda em tudo.", "Você é a da fazenda? O galinheiro é obra minha, sabia?", "Preciso de madeira boa e de silêncio. O resto eu resolvo."],
+			"desconhecido": ["Cuidado com a serragem. Gruda em tudo.", "Você que toca a fazenda? O galinheiro é obra minha, sabia?", "Preciso de madeira boa e de silêncio. O resto eu resolvo."],
 			"conhecido": ["O telhado da cabana velha cedeu no inverno. Tenho as tábuas, falta o ânimo.", "Teo me paga em peixe. Eu aceito, ele pesca melhor do que paga.", "Madeira boa não se apressa. Ela avisa quando está pronta."],
 			"amigo": ["Se quiser, um dia eu ensino a medir sem régua.", "A cabana abandonada tem boa estrutura. Só precisa de braços e de tempo.", "Lúcia vende o prego, eu faço o resto. Funciona há anos."],
 			"proximo": ["Pode contar com uma viga minha onde precisar.", "Você me lembrou por que comecei a trabalhar com madeira.", "Quando a cabana for reformada, a primeira cadeira é sua."],

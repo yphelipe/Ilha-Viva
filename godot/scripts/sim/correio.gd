@@ -135,6 +135,9 @@ static func validar_estado(progresso: Dictionary, dia: int, carreira: Dictionary
 		return "origem: lembrança sem a memória da personagem"
 	if "epilogo_origem" in historia and not stats.has(LIDA + Origens.CARTAS[avatar] + "fim"):
 		return "origem: retorno antes da resposta"
+	var inicio := int(stats.get(LIDA+Origens.CARTAS[avatar]+"fim",0)) if guiada else 0
+	if not Origens.Capitulos.valido(progresso,dia,avatar,inicio):
+		return "origem: capítulo fora da sequência"
 	for k in stats:
 		if not k is String:
 			continue

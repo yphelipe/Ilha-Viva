@@ -91,6 +91,33 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM38 | Dois prólogos, escolhas, diário e seis músicas"
+        run: |
+          set -eo pipefail
+          mkdir -p qa_out/mm38
+          python -B tools/test_auditar_conteudo_mm38.py
+          export PROLOGO_OUT="$GITHUB_WORKSPACE/qa_out/mm38"
+          export DIARIO_OUT="$PROLOGO_OUT"
+          if [[ "$GITHUB_REF_NAME" == *"mm38"* ]]; then export PROLOGO_FILME=1; fi
+          timeout 120 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s "$GITHUB_WORKSPACE/tools/prologo_mm38.gd" 2>&1 | tee mm38.log
+          for script in diario_origem capitulos_origem trilha_mm38; do
+            timeout 90 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s "res://scripts/tests/${script}_tests.gd" 2>&1 | tee -a mm38.log
+          done
+          for fim in PROLOGO_MM38_OK DIARIO_ORIGEM_OK CAPITULOS_ORIGEM_OK TRILHA_MM38_OK; do grep -qx "$fim" mm38.log; done
+          if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" mm38.log; then exit 1; fi
+          for avatar in feminino masculino; do
+            for foto in criacao prologo lembranca retorno escolha rota; do test -s "$PROLOGO_OUT/${foto}_${avatar}.png"; done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: origens-mm38
+          path: |
+            qa_out/mm38
+            mm38.log
+      - name: Transferir evidências já publicadas
+        run: |
+          if [ -d qa_out/mm38/filme ]; then mv qa_out/mm38/filme "$RUNNER_TEMP/filme_mm38"; fi
       - name: "MM36 | Fachada, plantio e controles Android"
         run: |
           mkdir -p qa_out/mm36/{atual,lotes}

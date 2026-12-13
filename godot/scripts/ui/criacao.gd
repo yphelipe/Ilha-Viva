@@ -1,5 +1,11 @@
 extends CanvasLayer
 const Origens = preload("res://scripts/sim/origens.gd")
+const Art = preload("res://scripts/art.gd")
+const Mobiliario = preload("res://scripts/world/mobiliario_vila.gd")
+const PRIMEIRO_PASSO := {
+	"feminino":"Procure o desenho na cozinha.\nConfira as marcas no barco de Teo.",
+	"masculino":"Abra o livro de pedidos na cozinha.\nProcure a placa na mercearia."
+}
 ## Criacao de personagem: nome da fazendeira e da fazenda (validados pela FarmSim) e cor da roupa (recolor seletivo PROVISORIO, world/aparencia.gd).
 ## Cabelo/rosto/corpo aguardam arte PixelLab: pendencia registrada (PLANO_LOTE_B_PIXELLAB.md).
 const Estilo = preload("res://scripts/ui/estilo.gd")
@@ -26,6 +32,7 @@ var _descricao_modo: Label
 var _resumo_dificuldade: Label
 var _botao_intro: Button
 var _origem: Label
+var _objeto_origem: TextureRect
 
 
 func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null, roupa_ini: int = 0) -> void:
@@ -40,7 +47,7 @@ func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null,
 	campo_nome = _campo(np, Vector2(100, 24), nome)
 	Estilo.rotulo(np, fonte, Vector2(14, 60), "Nome da fazenda")
 	campo_fazenda = _campo(np, Vector2(100, 56), fazenda)
-	aviso = Estilo.rotulo(np, fonte, Vector2(14, 88), "Até %d letras, números, espaço, ' ou -." % FarmSim.NOME_MAX, Color(0.8, 0.74, 0.6))
+	aviso = Estilo.rotulo(np, fonte, Vector2(14, 86), "Até %d letras, números, espaço, ' ou -." % FarmSim.NOME_MAX, Color(0.8, 0.74, 0.6))
 	Estilo.rotulo(np, fonte, Vector2(14, 104), "Cor da roupa")
 	for i in range(Aparencia.total()):
 		var b: Button = Estilo.botao(np, fonte, Vector2(14 + i * 22, 117), Vector2(18, 18), "", func() -> void: escolher_roupa(i), false)
@@ -50,9 +57,17 @@ func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null,
 			sb.bg_color = Aparencia.PALETAS[i].cor
 			b.add_theme_stylebox_override(estado, sb)
 		_amostras.append(b)
+	# O mesmo barco ou banca reaparece na carta. Sem redimensionar os sprites
+	# e sem aplicar a cor da roupa ao objeto da lembrança.
+	_objeto_origem = TextureRect.new()
+	_objeto_origem.name = "objeto_origem"
+	_objeto_origem.stretch_mode = TextureRect.STRETCH_KEEP
+	_objeto_origem.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_objeto_origem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	np.add_child(_objeto_origem)
 	previa = TextureRect.new()
 	previa.texture = tex_previa
-	previa.position = Vector2(188, 96)
+	previa.position = Vector2(196, 110)
 	previa.stretch_mode = TextureRect.STRETCH_KEEP
 	previa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	previa.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -63,7 +78,7 @@ func abrir(f: Font, nome: String, fazenda: String, tex_previa: Texture2D = null,
 		var b: Button = Estilo.botao(np, fonte, Vector2(14 + i * 104, 160), Vector2(100, 20), "", func() -> void: escolher_avatar(id), false)
 		b.name = "avatar_" + id
 		_botoes_avatar[id] = b
-	_origem = Estilo.rotulo(np, fonte, Vector2(14,187), "", Color(1,0.86,0.45))
+	_origem = Estilo.rotulo(np, fonte, Vector2(14,182), "", Color(1,0.86,0.45))
 	_origem.name = "origem"
 	if not Avatares.disponivel("masculino"):
 		Estilo.rotulo(np, fonte, Vector2(14, 183), "Masculino: arte em produção.", Color(0.8, 0.74, 0.6))
@@ -110,8 +125,18 @@ func alternar_intro() -> void:
 
 func _mostrar_origem() -> void:
 	if is_instance_valid(_origem):
-		_origem.text = "História · " + Origens.TITULOS[avatar] + "\n" + Origens.ROTAS[avatar].resumo
-		_origem.visible = Perfis.historia_guiada(perfil) and Avatares.disponivel("masculino")
+		var guiada := Perfis.historia_guiada(perfil)
+		_origem.text = Origens.TITULOS[avatar] + "\n" + Origens.ROTAS[avatar].resumo
+		_origem.visible = guiada and Avatares.disponivel("masculino")
+		_objeto_origem.visible = guiada
+		_objeto_origem.texture = null
+		if guiada:
+			_objeto_origem.texture = Art.tex("sprites/barco_f1") if avatar == "feminino" else Mobiliario.textura("mesa_feira")
+		if _objeto_origem.texture != null:
+			_objeto_origem.size = _objeto_origem.texture.get_size()
+			_objeto_origem.position = Vector2(149, 142 - _objeto_origem.texture.get_height())
+		if is_instance_valid(_descricao_modo):
+			_descricao_modo.text = PRIMEIRO_PASSO[avatar] if guiada else "Explore no seu ritmo. Objetivos no diário."
 
 func _atualizar_perfil() -> void:
 	_mostrar_origem()
@@ -121,7 +146,6 @@ func _atualizar_perfil() -> void:
 		_modos[id].text = ("* " if perfil.modo == id else "") + String(Perfis.MODOS[id].nome)
 	for id in _dificuldades:
 		_dificuldades[id].text = ("* " if perfil.dificuldade == id else "") + String(Perfis.DIFICULDADES[id].nome)
-	_descricao_modo.text = "Objetivos no HUD e diário de progresso." if Perfis.historia_guiada(perfil) else "Explore no seu ritmo. Objetivos no diário."
 	var d: Dictionary = Perfis.DIFICULDADES[perfil.dificuldade]
 	var r: Dictionary = Perfis.inicio(perfil)
 	_resumo_dificuldade.text = "%d moedas | %d sementes\nEnergia ferramentas/pesca: %d%%\nVendas: %d%% | Dia: %d s" % [int(r.ouro),int(r.inv.semente_nabo),int(d.energia_pct),int(d.venda_pct),int(1200.0/float(d.min_por_segundo))]

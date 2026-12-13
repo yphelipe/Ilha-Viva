@@ -47,6 +47,7 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' boot_out/import.log; then exit 1; fi
           "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify dist/Fazenda.apk
+          python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk --sem-recibos --codigo HEAD > boot_out/conteudo.md
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
       # KVM indisponivel nao deve abortar antes do teste Android.
       # O emulator-runner detecta acesso a KVM e usa -accel off quando necessario.
