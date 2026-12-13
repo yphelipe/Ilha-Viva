@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM53 | A janela de Almir e a vida da vila
+
+13/12/2026. A MM53 reúne os vasos da casa, os gestos na horta, a prosa de Teo, Lúcia e Bento, a prensa, o vento nas redes e a bandeira da feira sobre a integração 317f72c. O percurso por toque passou com ambos os protagonistas. A versão de desenvolvimento 0.1.53 mantém a identidade do aplicativo. Testes com partidas separadas. A revisão visual e a validação Android são independentes desta etapa. Ver [[MM53_JANELA]].
+
 ## MM52 | Um único Ilha Viva
 
 13/12/2026. A partir desta integração, manter uma linha cumulativa em `novo-rpg/mm17-android-boot-oficios-na-roca`. A MM51 continua com a troca da vila, as duas rotas da primeira semana, o ajuste de toque da prensa e os guias da MM51B. As provas da vila também entram no mesmo fluxo. [Decisão e testes](MM52_INTEGRACAO.md).

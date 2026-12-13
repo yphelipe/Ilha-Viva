@@ -105,7 +105,7 @@ const HISTORIAS := {
 		{"quem": "Almir", "texto": "Primeira semente na terra. Meu pai dizia que a gente planta três coisas: o grão, a paciência e a vontade de voltar amanhã."},
 	],
 	"hist_colheita": [
-		{"quem": "Almir", "texto": "Quando colher o primeiro nabo, segure um instante. É pouco, mas é seu. A caixa de remessa, perto da casa, transforma o que sobra em moedas."},
+		{"quem": "Almir", "texto": "Eu sempre guardava o primeiro nabo. Com a mão livre, leve um aos vasos da janela de casa. O resto pode ir para a caixa de remessa."},
 	],
 	"hist_vender": [
 		{"quem": "Almir", "texto": "Dinheiro de lavoura chega devagar e sai depressa. Guarde para as sementes antes de pensar em reformas."},

@@ -18,6 +18,32 @@ provar() {
     grep -q "^$marca" "$log"
 }
 
+# MM53. A visita inclui a casa em dois formatos de tela, dois dias de
+# rega, cancelamento do toque, independência dos vasos e gravações.
+for avatar53 in masculino feminino; do
+    export JANELA53="$out/janela/$avatar53"
+    mkdir -p "$JANELA53"
+    if [[ "$avatar53" = feminino ]]; then
+        TELA_MM50=16x9 ROTA_AVATAR="$avatar53" provar janela_mm53 "JANELA_MM53_OK $avatar53" 960x540
+    else
+        ROTA_AVATAR="$avatar53" provar janela_mm53 "JANELA_MM53_OK $avatar53" 1170x540
+    fi
+    for quadro53 in 01_chegada 02_escolha 03_plantio 04_dois_ritmos 05_colher; do
+        test -s "$JANELA53/$quadro53.png"
+    done
+done
+export GERAR_HORTA="$out/gestos"
+mkdir -p "$GERAR_HORTA"
+for caso in janela_visual gesto_horta; do
+    log="$out/$caso.log"
+    XDG_DATA_HOME="$dados/$caso" timeout 120 "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 \
+        --audio-driver Dummy --disable-vsync -s "res://scripts/tests/${caso}_tests.gd" 2>&1 | tee "$log"
+    if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
+done
+grep -q '^JANELA_VISUAL_OK pares=625' "$out/janela_visual.log"
+grep -qx 'GESTO_HORTA falhas=0' "$out/gesto_horta.log"
+unset GERAR_HORTA JANELA53
+
 # Primeira semana sem fornecer insumos ou deslocar o avatar no teste.
 export TROCA_VILA="$out/troca"
 mkdir -p "$TROCA_VILA"
@@ -32,7 +58,7 @@ export OFICIOS51="$out/oficios51"
 mkdir -p "$OFICIOS51"
 provar oficios_mm51 OFICIOS_MM51_OK 1170x540
 provar circuito_receitas_mm51 COZINHA_CIRCUITOS
-for caso in convites_vila receitas_mm51; do
+for caso in convites_vila receitas_mm51 prosa_vila janela brisa prensa_movimento; do
     log="$out/$caso.log"
     XDG_DATA_HOME="$dados/$caso" timeout 120 "$GODOT" --headless --path godot -s "res://scripts/tests/${caso}_tests.gd" 2>&1 | tee "$log"
     grep -qx "${caso^^}_OK" "$log"

@@ -345,7 +345,19 @@ func _pode_mirar_solo() -> bool:
 		and acao_bloqueio <= 0.0 and _entrada_dir() == Vector2.ZERO and sim.loc == "fazenda" \
 		and sim.tool_name() in ["enxada", "sementes", "regador", "mao"]
 
+func _alcanca_janela() -> bool:
+	return _sessao_pronta and not pausado and not tela_aberta and cena==null and pesca==null and acao_bloqueio<=0.0 and _entrada_dir()==Vector2.ZERO and FarmSim.Janela.ao_alcance(sim)
+
+func _tocar_janela(pe:Vector2i,dia:int) -> void:
+	if _alcanca_janela() and sim.day==dia and sim.celula()==pe:
+		sim.facing="cima"
+		_agir()
+
 func _mirar_solo(p: Vector2) -> Callable:
+	if _sessao_pronta and sim.loc=="casa" and _alcanca_janela():
+		var ponto := world.get_global_transform_with_canvas().affine_inverse()*p
+		if Rect2(106,10,44,40).has_point(ponto):
+			return _tocar_janela.bind(sim.celula(),sim.day)
 	if not _pode_mirar_solo():
 		return Callable()
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
@@ -536,6 +548,8 @@ func _aplicar(ctx: Dictionary) -> void:
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
 	if r.ok and r.tipo=="bombear":
 		world.oficios.jato()
+	if r.ok and r.tipo in ["lavrar","plantar","regar","colher"]:
+		world.gesto_horta.confirmar(world.mundo,sim,ctx)
 	if r.ok and r.tipo in ["lavrar","colher","regar"]:
 		world.confirmar_golpe(sim.alvo())
 	if not r.ok and r.get("tipo","")=="ben_recolher" and r.get("motivo","")=="limite_quantidade":
@@ -543,6 +557,16 @@ func _aplicar(ctx: Dictionary) -> void:
 		return
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	if r.ok:
+		if r.tipo=="janela":
+			var painel := preload("res://scripts/ui/janela_ui.gd").new()
+			_abrir_tela(painel)
+			painel.abrir(sim,fonte)
+			painel.mudou.connect(func(som:String) -> void:
+				world.janela.atualizar(sim,0.0)
+				audio.tocar(som,-9.0)
+				if not _salvar_sessao():
+					painel.aviso_save())
+			return
 		if String(r.tipo) == "catalogo":
 			_abrir_catalogo("mercearia" if sim.loc == "mercearia" else "geral")
 			return
@@ -955,6 +979,16 @@ func _novo_dia() -> void:
 		prontos.append("Secador · "+sim.Secador.RECEITAS[sim.Secador.receita(sim)].produto)
 	if not prontos.is_empty():
 		hud.aviso("   /   ".join(prontos),Vector2(123,82))
+	var secos:=false
+	var prontos_janela:=false
+	for i in 2:
+		var k:=FarmSim.Janela.chave(i)
+		secos=secos or (FarmSim.Janela.estado(sim,i)=="seco" and sim.prog.stats.get(k+"inicio",-1)==sim.day-1)
+		prontos_janela=prontos_janela or sim.prog.stats.get(k+"rega",-1)==sim.day-1
+	if prontos_janela:
+		hud.aviso("Há sementes na janela de casa.",Vector2(142,64))
+	elif secos:
+		hud.aviso("Hora de regar na janela de casa.",Vector2(142,64))
 	if not sim.ultima_entrega.is_empty():
 		hud.aviso("Suas compras chegaram", Vector2(190, 118))
 	if sim.perdas_estacao > 0:

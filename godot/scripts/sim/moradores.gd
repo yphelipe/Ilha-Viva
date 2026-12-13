@@ -1,9 +1,10 @@
 extends RefCounted
 const EstoqueTx = preload("res://scripts/sim/estoque_tx.gd")
 ## Moradores: rotina por horario (anda de verdade pela grade, sem teleporte), dialogos por amizade/estacao/clima, presentes e amizade.
-## Dados puros + simulacao; a cena so desenha. Um morador implementado (Teo, vizinho pescador); o sistema e orientado a dados para mais.
+## Teo, Lúcia e Bento têm presença física. Ria continua por correspondência.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Pegada = preload("res://scripts/sim/pegada.gd")
+const Prosa = preload("res://scripts/sim/prosa_vila.gd")
 const Agenda = preload("res://scripts/sim/agenda_npc.gd")
 const T: int = Defs.TILE
 const VEL: float = 34.0                      # px/s (o jogador anda a 70)
@@ -152,11 +153,11 @@ const DADOS := {
 		},
 		"falas": {
 			"desconhecido": ["... Oi.", "Você chegou à fazenda. Eu pesco ali na lagoa.", "Não repare. Eu falo pouco."],
-			"conhecido": ["A lagoa está calma hoje.", "Já plantou muita coisa? Eu só sei de peixe.", "Vi suas galinhas. São animadas."],
+			"conhecido": ["A lagoa está calma hoje.", "Já plantou muita coisa? Eu só sei de peixe.", "Nunca entendi como uma galinha consegue correr tão depressa."],
 			"amigo": ["Sabe, com você eu falo mais. Estranho.", "Quer saber um segredo? A truta gosta da chuva.", "Pesque de manhã. A água acorda cedo."],
 			"proximo": ["Sua fazenda virou meu lugar favorito.", "Obrigado pela amizade. De verdade.", "Se um dia eu sumir, estou na lagoa."],
 		},
-		"falas_clima": {"chuva": ["Com chuva a truta aparece. Mas eu fico em casa."], "neve": ["Frio demais. A lagoa quase congela."], "sol": ["Dia bom pra pescar."]},
+		"falas_clima": {"chuva": ["Com chuva o som das gotas encobre até o meu assobio."], "neve": ["Frio demais. A lagoa quase congela."], "sol": ["Dia bom pra pescar."]},
 		"falas_estacao": {0: ["Na primavera os peixes voltam."], 1: ["No verão o bagre morde qualquer coisa."], 2: ["No outono a carpa engorda."], 3: ["No inverno só a truta aguenta."]},
 		"reacao_presente": {"adora": "Isso... é perfeito. Obrigado!", "gosta": "Que gentileza. Gostei.", "neutro": "Ah. Obrigado.", "nao_gosta": "Hm. Não é bem pra mim."},
 	},
@@ -184,14 +185,14 @@ const DADOS := {
 			"fim": [{"de": 360, "cell": null}, {"de": 1200, "cell": [54, 19]}, {"de": 1320, "cell": null}],
 			"abrigo": [{"de": 360, "cell": null}]},
 		"falas": {
-			"desconhecido": ["Que bom ver você na mercearia! Olhe o catálogo à vontade.", "É você que cuida da fazenda? Teo comentou. Pouco, mas comentou.", "Aqui o pedido chega na manhã seguinte. Sem pressa, sem sumiço."],
-			"conhecido": ["Seus nabos estão chegando bem na feira, hein?", "Anotei suas compras no caderno. Pode confiar.", "A manhã é a melhor hora: o pão ainda está quente."],
+			"desconhecido": ["Se quiser ver os preços, tenho o catálogo na mercearia.", "É você que cuida da fazenda? Teo comentou. Pouco, mas comentou.", "Aqui o pedido chega na manhã seguinte. Sem pressa, sem sumiço."],
+			"conhecido": ["Já viu o tamanho dos nabos que o pessoal traz à feira?", "Anoto cada compra no meu caderno. Até as minhas.", "A manhã é a melhor hora: o pão ainda está quente."],
 			"amigo": ["Sabe o que mais vende por aqui? Semente na primavera. Todo mundo se anima.", "Guardei o melhor tomate para você. Não conta pra ninguém.", "Você trouxe vida pra esse povoado, sabia?"],
 			"proximo": ["Se um dia quiser trocar de ramo, o balcão tem lugar pra você.", "Minha mercearia é também sua casa. Venha sempre.", "Obrigada por ficar. De verdade."],
 		},
 		"falas_clima": {"chuva": ["Dia de chuva vende prosa. Hoje, só prosa."], "neve": ["Com neve ninguém sai. Mas o catálogo continua aberto."], "sol": ["Dia de sol pede janela aberta e cliente."]},
 		"falas_estacao": {0: ["Primavera: semente, semente, semente."], 1: ["No verão, tudo que é fresco vai embora cedo."], 2: ["Outono é tempo de conservar. Pergunte-me como."], 3: ["No inverno, o fogão é o ponto de encontro."]},
-		"reacao_presente": {"adora": "Que coisa mais linda! Vou guardar com carinho.", "gosta": "Ah, que cuidado. Obrigada!", "neutro": "Obrigada, querida.", "nao_gosta": "Hum... vou guardar para alguém que goste."},
+		"reacao_presente": {"adora": "Que coisa mais linda! Vou guardar com carinho.", "gosta": "Ah, que cuidado. Obrigada!", "neutro": "Obrigada pela lembrança.", "nao_gosta": "Hum... vou guardar para alguém que goste."},
 	},
 }
 
@@ -683,20 +684,28 @@ func conversar(id: String, dia: int, estacao_idx: int, clima: String, feira_ev: 
 	var d: Dictionary = DADOS[id]
 	var rodada: int = int(a.get("conversas", 0))
 	var bar: Dictionary = barraca_de(id, feira_ev) if not feira_ev.is_empty() else {}
-	# 3 de cada 5 falas vem do nivel de amizade; as outras comentam o clima e a estacao (determinista por dia/rodada)
-	var roll: int = (dia * 7 + rodada * 3) % 5
-	var linhas: Array = d.falas[tier(id)]
-	var texto: String = ""
-	if not bar.is_empty() and bool(estado[id].presente) and rodada % 2 == 0:
-		texto = String(bar.fala)                 # na barraca, a primeira fala e a da feira
-	elif roll <= 2:
-		texto = linhas[(dia + rodada + roll) % linhas.size()]
-	elif roll == 3 and d.falas_clima.has(clima):
-		texto = d.falas_clima[clima][0]
+	var texto: String
+	if not bar.is_empty() and presente(id) and rodada % 2 == 0:
+		texto = bar.fala
+	elif Prosa.HISTORIAS.has(id):
+		var dia_local := (dia - 1) % Defs.DIAS_ESTACAO + 1
+		if feira_ev.is_empty() and not a.falou_hoje and d.aniversario == [estacao_idx, dia_local]:
+			texto = Prosa.ANIVERSARIO[id]
+		else:
+			var parada := celula(id) if presente(id) and not andando(id) else Vector2i(-1,-1)
+			texto = Prosa.cotidiana(id, d, tier(id), rodada, estacao_idx, clima, presente(id), parada)
+			if feira_ev.is_empty():
+				texto = _prosa_quintal(id, rodada, texto)
 	else:
-		texto = d.falas_estacao[estacao_idx][0]
-	if feira_ev.is_empty():
-		texto = _prosa_quintal(id, rodada, texto)
+		# Moradores de correspondência mantêm a seleção original.
+		var roll: int = (dia * 7 + rodada * 3) % 5
+		var linhas: Array = d.falas[tier(id)]
+		if roll <= 2:
+			texto = linhas[(dia + rodada + roll) % linhas.size()]
+		elif roll == 3 and d.falas_clima.has(clima):
+			texto = d.falas_clima[clima][0]
+		else:
+			texto = d.falas_estacao[estacao_idx][0]
 	var ganhou: int = 0
 	if not bool(a.falou_hoje):
 		a.falou_hoje = true
@@ -732,7 +741,9 @@ func presentear(id: String, item: String, dia: int, estacao_idx: int, dia_da_est
 	a.presenteou_hoje = true
 	a.presentes_semana = int(a.presentes_semana) + 1
 	_ganha(id, base)
-	return {"ok": true, "motivo": "", "reacao": r, "texto": DADOS[id].reacao_presente[r], "pontos": base, "aniversario": niver}
+	var pares: Dictionary = Prosa.PRESENTES.get(id, {})
+	var resposta: String = pares[item][0] if pares.has(item) else DADOS[id].reacao_presente[r]
+	return {"ok": true, "motivo": "", "reacao": r, "texto": resposta, "pontos": base, "aniversario": niver}
 
 func para_dict() -> Dictionary:
 	var o: Dictionary = {}

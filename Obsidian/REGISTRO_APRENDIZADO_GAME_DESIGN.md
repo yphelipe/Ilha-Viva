@@ -1,5 +1,9 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## MM53 | A janela de Almir e a vida da vila
+
+13/12/2026. Uma rotina determinística pode repetir o mesmo tipo de fala diariamente quando os incrementos de dia e visita somam um múltiplo do tamanho do ciclo. Agora a prova compara doze visitas por pessoa sob condições estáveis e mede as falas no diálogo real. O reencontro com Lúcia usa o histórico que a partida já guardava. Ver [[MM53_JANELA]].
+
 ## MM52 | Um único Ilha Viva
 
 13/12/2026. A partir desta integração, manter uma linha cumulativa em `novo-rpg/mm17-android-boot-oficios-na-roca`. A MM51 continua com a troca da vila, as duas rotas da primeira semana, o ajuste de toque da prensa e os guias da MM51B. As provas da vila também entram no mesmo fluxo. [Decisão e testes](MM52_INTEGRACAO.md).

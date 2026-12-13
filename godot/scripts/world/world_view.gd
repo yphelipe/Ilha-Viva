@@ -1174,12 +1174,18 @@ func _atualizar_mira_solo() -> void:
 	var disponivel: bool = ctx.tipo in ["lavrar", "plantar", "regar", "colher", "encher"] and ctx.ok and sim.energy >= sim.custo_energia(ctx.tipo)
 	mira_solo.modulate = Color(1.35, 1.4, 1.45, 0.95) if disponivel else Color(1, 1, 1, 0.42)
 
+var gesto_horta := preload("res://scripts/world/gesto_horta.gd").new()
+var janela := preload("res://scripts/world/janela_view.gd").new()
+
 func atualizar(dt: float) -> void:
 	if sim == null:
 		return
 	_passo = fase_passo(_rig_jogador(),_passo,_ultimo_pe.distance_to(sim.pos)) if _andando and sim.loc==_local_pe else 0.0
 	_ultimo_pe = sim.pos
 	_local_pe = sim.loc
+	gesto_horta.atualizar(sim,dt)
+	if sim.loc=="casa":
+		janela.atualizar(sim,dt)
 	_pulso = maxf(0.0,_pulso-dt)
 	if _anim_acao != "":
 		_anim_t += dt
@@ -1261,8 +1267,8 @@ func atualizar(dt: float) -> void:
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
-	redes_view.atualizar(sim,_exterior_visivel())
-	feira_vila.atualizar(sim,_exterior_visivel())
+	redes_view.atualizar(sim,_exterior_visivel(),dt)
+	feira_vila.atualizar(sim,_exterior_visivel(),dt)
 	triagem.atualizar(sim,_exterior_visivel(),acao_ativa())
 	oficios.atualizar(sim,_exterior_visivel())
 
@@ -1457,6 +1463,8 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
+		if loc=="casa" and not sdm.has("modular"):
+			janela.montar(no,sim)
 	no.visible = false
 	_salas_nodes[loc] = no
 	return no

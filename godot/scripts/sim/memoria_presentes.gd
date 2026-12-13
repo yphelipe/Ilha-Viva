@@ -83,3 +83,15 @@ static func validar(stats: Dictionary, dia: int) -> bool:
 		if String(k).begins_with(PREFIXO) and not permitidas.has(k):
 			return false
 	return true
+
+## Chamado apenas na primeira conversa presencial do dia, depois dos eventos.
+## O próprio falou_hoje impede repetir a lembrança, inclusive após recarga.
+static func reencontro(stats: Dictionary, id: String, dia: int, normal: String) -> String:
+	if dia < 2 or Moradores.Prosa.ANIVERSARIO.get(id) == normal:
+		return normal
+	var pares: Dictionary = Moradores.Prosa.PRESENTES.get(id, {})
+	for item in pares:
+		var recebido := registro(stats, id, item)
+		if not recebido.is_empty() and recebido.dia == dia - 1:
+			return pares[item][1]
+	return normal

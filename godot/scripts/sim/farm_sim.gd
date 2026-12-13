@@ -34,6 +34,7 @@ const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
 const Cooperativa = preload("res://scripts/sim/cooperativa_vila.gd")
+const Janela = preload("res://scripts/sim/janela.gd")
 const MemoriaPresentes = preload("res://scripts/sim/memoria_presentes.gd")
 const Voltas = preload("res://scripts/sim/voltas_estacao.gd")
 const Compostagem = preload("res://scripts/sim/compostagem.gd")
@@ -953,6 +954,8 @@ func contexto() -> Dictionary:
 			return {"tipo": "dormir", "rotulo": "Dormir", "ok": true}
 		if lay.sala_fogao(c):
 			return {"tipo": "cozinhar", "rotulo": "Cozinhar", "ok": true}
+		if Janela.perto(self):
+			return {"tipo":"janela","rotulo":"Janela de Almir","ok":true}
 		if lay.sala_despensa(c):
 			return {"tipo": "despensa", "rotulo": "Abrir despensa", "ok": true}
 		return {"tipo": "nada", "rotulo": "", "ok": false}
@@ -1367,6 +1370,8 @@ func usar() -> Dictionary:
 		return {"ok": false, "tipo": "nada", "motivo": "nada_aqui"}
 	if not ctx.ok:
 		return {"ok": false, "tipo": tipo, "motivo": _motivo(tipo)}
+	if tipo == "janela":
+		return ctx
 	if tipo == "porteira":
 		lay.porteira_aberta = not lay.porteira_aberta
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
@@ -2366,6 +2371,8 @@ func conversar_com(id: String) -> Dictionary:
 			r.texto=resposta_frutos
 			r.expressao="feliz"
 			r.frutos=true
+	if r.pontos > 0 and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
+		r.texto = MemoriaPresentes.reencontro(prog.stats, id, day, texto_base)
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -3047,6 +3054,8 @@ static func validar(d: Variant) -> String:
 	if pg != "":
 		return pg
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
+	if not Janela.validar(dados,int(d.dia)):
+		return "estado dos vasos da janela inválido"
 	if not Viveiro.validar(dados,int(d.dia)):
 		return "estado do viveiro comunitário inválido"
 	if not SemanaVila.validar(dados,int(d.dia)):

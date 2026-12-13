@@ -1,6 +1,8 @@
 extends RefCounted
 ## A feira ocupa a mesa e o caixote da praça. Os três lugares da mesa
 ## conservam a linha dos pés, os sólidos e o atendimento pelo sul.
+const Brisa=preload("res://scripts/world/brisa.gd")
+var brisa:=Brisa.new()
 const Art=preload("res://scripts/art.gd")
 const Luzes=preload("res://scripts/world/luzes_locais.gd")
 const Pecas=preload("res://scripts/world/mobiliario_vila.gd")
@@ -110,6 +112,7 @@ func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 		var tecido:=Art.tex("sprites/estandarte_colheita_mm49")
 		# O pé opaco mede três pixels nas colunas 18 a 20 do original.
 		estandarte=_por(marco,tecido,eixo-19,-tecido.get_height())
+		brisa.montar(estandarte,false)
 		marco.move_child(estandarte,placa_oeste.get_index())
 		estandarte.hide()
 	luz=PointLight2D.new()
@@ -121,7 +124,7 @@ func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 	mundo.add_child(luz)
 	atualizar(s,true)
 
-func atualizar(s:Object,exterior:bool):
+func atualizar(s:Object,exterior:bool,dt:=0.0):
 	if banca==null:
 		return
 	var perto:bool=exterior and absf(s.pos.x-50*16)<30*16 and s.pos.y<35*16
@@ -135,6 +138,7 @@ func atualizar(s:Object,exterior:bool):
 		estandarte.visible=n>0
 		placa_oeste.visible=n==0
 		if n>0:
+			brisa.avancar(dt,s.clima)
 			_ceder(estandarte,s.pos,estandarte.texture.get_width(),estandarte.texture.get_height())
 	for i in laranjas.size():
 		laranjas[i].visible=i<n

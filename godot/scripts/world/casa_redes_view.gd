@@ -1,5 +1,7 @@
 extends RefCounted
 ## Acervo já em cena. O nó usa a linha dos pés, inclusive ao trocar de etapa.
+const Brisa=preload("res://scripts/world/brisa.gd")
+var brisa:=Brisa.new()
 const Art=preload("res://scripts/art.gd")
 const Luzes=preload("res://scripts/world/luzes_locais.gd")
 const Sombra=preload("res://scripts/world/sombra.gd")
@@ -53,6 +55,7 @@ func _por(arte:String,x:int,y:int,parte:=Rect2())->Sprite2D:
 	return p
 
 func _montar(fase:String,lote:String,racao:bool):
+	brisa.partes.clear()
 	for filho in base.get_children():
 		base.remove_child(filho)
 		filho.queue_free()
@@ -79,7 +82,7 @@ func _montar(fase:String,lote:String,racao:bool):
 		_por("banco_f1",0,-29)
 		_por("lenha_f1",9,-39)
 		return
-	_por("malha_pendente_mm48",1,-43)
+	brisa.montar(_por("malha_pendente_mm48",1,-43),true)
 	# O cavalete vazio conserva apenas os pés e o travessão.
 	if lote=="vazio":
 		for x in [0,42]:
@@ -103,7 +106,7 @@ func _montar(fase:String,lote:String,racao:bool):
 
 	_por("fibra_redes_mm48",-46,-56)
 
-func atualizar(s:Object,exterior:bool):
+func atualizar(s:Object,exterior:bool,dt:=0.0):
 	if base==null:
 		return
 	var perto:bool=exterior and s.pos.x>54*16 and s.pos.y>38*16
@@ -121,6 +124,7 @@ func atualizar(s:Object,exterior:bool):
 	if chave!=anterior:
 		anterior=chave
 		_montar(fase,lote,racao)
+	brisa.avancar(dt,s.clima)
 	luz.energy=intensidade*(0.34 if fase=="terreno" else 0.64)
 	var atras:Vector2=s.pos-base.position
 	base.modulate.a=0.42 if absf(atras.x)<56 and atras.y< -45 and atras.y> -57 else 1.0

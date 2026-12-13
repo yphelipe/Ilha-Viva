@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM53 | A janela de Almir e a vida da vila
+
+13/12/2026. A colheita agora pode voltar à horta. Há dois vasos acessíveis pela mão na janela da casa. Uma unidade da mochila e duas regas em dias diferentes rendem três sementes após a segunda noite de cuidado. A janela registra seis variedades, respeita ausências e mostra o clima do lado de fora. Na vila, os moradores comentam o que fizeram com 25 combinações de presentes. Ver [[MM53_JANELA]].
+
 ## MM52 | Um único Ilha Viva
 
 13/12/2026. A partir desta integração, manter uma linha cumulativa em `novo-rpg/mm17-android-boot-oficios-na-roca`. A MM51 continua com a troca da vila, as duas rotas da primeira semana, o ajuste de toque da prensa e os guias da MM51B. As provas da vila também entram no mesmo fluxo. [Decisão e testes](MM52_INTEGRACAO.md).

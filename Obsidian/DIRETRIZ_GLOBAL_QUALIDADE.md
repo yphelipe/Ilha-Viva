@@ -1,5 +1,9 @@
 # Diretriz global de qualidade | Stardew Valley melhorado
 
+## MM53 | A janela de Almir e a vida da vila
+
+13/12/2026. Conferir o encaixe dos dois vasos no peitoril em todos os estágios e o alcance a partir do piso. A ação agrícola deve preceder o efeito, sem duplicar o gasto. O movimento da prensa, do tecido e das franjas conserva a geometria de toque e o apoio. Os recortes da prova local precisam ser confrontados com a captura da câmera. Sem novos créditos nesta etapa. Ver [[MM53_JANELA]].
+
 ## MM52 | Um único Ilha Viva
 
 13/12/2026. A partir desta integração, manter uma linha cumulativa em `novo-rpg/mm17-android-boot-oficios-na-roca`. A MM51 continua com a troca da vila, as duas rotas da primeira semana, o ajuste de toque da prensa e os guias da MM51B. As provas da vila também entram no mesmo fluxo. [Decisão e testes](MM52_INTEGRACAO.md).
