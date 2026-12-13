@@ -59,6 +59,7 @@ done
 export VISTA49="$out/vista49" FEIRA49_OUT="$out/feira49"
 mkdir -p "$VISTA49" "$FEIRA49_OUT"
 provar estado_frutos_mm49 ESTADO_FRUTOS_MM49_OK
+provar cafe_feira_mm49 CAFE_FEIRA_MM49_OK
 provar terreiro_mm49 TERREIRO_MM49_OK
 provar feira_vila_mm49 FEIRA_VILA_MM49_OK
 provar vistas_fazenda_mm49 VISTAS_FAZENDA_MM49_OK

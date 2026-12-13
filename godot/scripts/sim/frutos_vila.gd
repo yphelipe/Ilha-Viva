@@ -15,6 +15,13 @@ const INICIO:="frutos_inicio"
 const FASE:="frutos_fase"
 const FIM:="frutos_fim"
 const MODO:="frutos_modo"
+# Datas opcionais na tabela de estatísticas, legíveis por saves da MM49.
+const CAFE:="cafe_banca_servido"
+const BILHETE:="cafe_banca_bilhete"
+const MEIO_DIA:=720
+const ENERGIA:=18
+const OVOS:=2
+const EXTRA_OVOS:=8
 enum Etapa { LIVRE, MESA, CESTO, DUAS, UMA }
 enum Destino { VAREJO=1, LUCIA }
 
@@ -37,6 +44,33 @@ static func encomenda(s:Object) -> bool:
 static func _acao(tipo:String,rotulo:String,dica:String) -> Dictionary:
 	return {"tipo":"frutos_"+tipo,"ok":tipo!="info","rotulo":rotulo,"detalhe_hud":dica}
 
+## A ponta direita atende a visita até o meio-dia ou até expor outro lote.
+## Separar ou transportar o lote seguinte ainda permite aproveitar a visita.
+static func cafe_aberto(s:Object) -> bool:
+	return s.prog.stats.get(FIM,-1)==s.day-1 and s.minute<MEIO_DIA \
+		and not s.prog.stats.has(CAFE) and estoque(s)==0
+
+static func _cafe(s:Object) -> Dictionary:
+	var ctx:Dictionary
+	if encomenda(s):
+		var ganho:=mini(ENERGIA,s.energia_max()-s.energy)
+		if ganho<=0:
+			return _acao("info","Energia cheia","Guarde a geleia até antes das 12h")
+		ctx=_acao("geleia","Provar geleia · +%d energia"%ganho,"Pão da Lúcia até as 12h")
+		ctx.ganho=ganho
+		ctx.energia_antes=s.energy
+	else:
+		var valor:int=s.valor_item("ovo",OVOS)+EXTRA_OVOS
+		if not s.prog.stats.has(BILHETE):
+			ctx=_acao("bilhete","Ler pedido de Bento","2 ovos por %d ouro até as 12h"%valor)
+		elif s.inv.get("ovo",0)<OVOS:
+			return _acao("info","Bento pediu 2 ovos","Busque no ninho antes das 12h")
+		else:
+			ctx=_acao("ovos","Vender 2 ovos · +%d ouro"%valor,"Confirme aqui antes das 12h")
+		ctx.ouro=valor
+	ctx.dia=s.day
+	return ctx
+
 static func contexto(s:Object,c:Vector2i) -> Dictionary:
 	if s.loc!="fazenda" or s.facing!="cima" or s.tool_name()!="mao":
 		return {}
@@ -46,8 +80,13 @@ static func contexto(s:Object,c:Vector2i) -> Dictionary:
 	if s.lay.objeto_em(c)!=("triagem_pomar" if pomar else "vmesa"):
 		return {}
 	var lote:=estado(s)
+	if not pomar and cafe_aberto(s):
+		if c==PEDIDO:
+			return _cafe(s)
+		if lote=="vazio":
+			return _acao("info","Café à direita até 12h","Geleia da Lúcia" if encomenda(s) else "Bento quer 2 ovos")
 	if lote=="vendido":
-		return _acao("info","Banca esgotada","Amanhã cabe outra cesta")
+		return _acao("info","Banca esgotada","Amanhã cedo tem geleia à direita" if encomenda(s) else "Amanhã cedo traga 2 ovos à direita")
 	if lote=="vazio":
 		if not pomar:
 			return _acao("info","Lúcia pediu 2 laranjas","Separe a cesta ao lado do galinheiro")
@@ -62,7 +101,7 @@ static func contexto(s:Object,c:Vector2i) -> Dictionary:
 		return _acao("info","Cesta pronta","Retire à direita da mesa do pomar")
 	if lote=="cesta":
 		if c==BANCA:
-			return _acao("expor","Expor 2 laranjas","Venda aqui ou atenda Lúcia à direita")
+			return _acao("expor","Expor 2 laranjas","Expor encerra o café à direita" if cafe_aberto(s) else "Venda aqui ou atenda Lúcia à direita")
 		return _acao("info","A cesta está com você","Exponha à esquerda da cozinha da praça")
 	if pomar:
 		return _acao("info","Laranjas na praça","Passe na banca para vender")
@@ -85,6 +124,32 @@ static func usar(s:Object,ctx:Dictionary) -> Dictionary:
 	var falha:={"ok":false,"tipo":ctx.tipo,"motivo":"limite_quantidade"}
 	var r:={"ok":true,"tipo":ctx.tipo}
 	match ctx.tipo:
+		"frutos_geleia":
+			s.energy+=ctx.ganho
+			st[CAFE]=s.day
+			r.ganho=ctx.ganho
+			r.msg="Pão com geleia · +%d energia"%ctx.ganho
+		"frutos_bilhete":
+			st[BILHETE]=s.day
+			r.msg="Bento quer 2 ovos · %d ouro até 12h"%ctx.ouro
+		"frutos_ovos":
+			var preco:int=ctx.ouro
+			if not s._cabe_ouro(preco):
+				return falha
+			for chave in ["ouro_vendido","receita_animal"]:
+				if int(st.get(chave,0))>s.MAX_OURO-preco:
+					return falha
+			if not s._gastar("ovo",OVOS):
+				return falha
+			if not s.carreira.is_empty():
+				s.mercado.ovo=mini(Tx.MAX_PILHA,int(s.mercado.get("ovo",0))+OVOS)
+			s.gold+=preco
+			s.prog.somar("ouro_vendido",preco)
+			s.prog.somar("receita_animal",preco)
+			st.erase(BILHETE)
+			st[CAFE]=s.day
+			r.ouro=preco
+			r.msg="Ovos para Bento · +%d ouro"%preco
 		"frutos_triar":
 			if not s._gastar("laranja",LOTE):
 				return falha
@@ -115,18 +180,27 @@ static func usar(s:Object,ctx:Dictionary) -> Dictionary:
 			if estoque(s)==ctx.qtd:
 				st.erase(INICIO)
 				st.erase(FASE)
+				st.erase(CAFE)
+				st.erase(BILHETE)
 				st[FIM]=s.day
 				st[MODO]=Destino.LUCIA if pedido else Destino.VAREJO
 			else:
 				st[FASE]=Etapa.UMA
 			r.ouro=valor
 			r.msg="Lúcia · +%d ouro e %d rações"%[valor,RACAO] if pedido else "+%d ouro · %s"%[valor,"resta 1 laranja" if estoque(s)>0 else "banca esgotada"]
+			if estoque(s)==0:
+				r.msg="+%d e 2 rações · geleia amanhã"%valor if pedido else "+%d ouro · amanhã traga 2 ovos"%valor
 		_:
 			return {"ok":false,"tipo":ctx.tipo,"motivo":"nada_aqui"}
 	return r
 
 static func reacao(s:Object,id:String) -> String:
 	var lote:=estado(s)
+	if id=="bento" and not encomenda(s):
+		if s.prog.stats.get(CAFE,0)==s.day:
+			return "A primeira omelete grudou na frigideira. A segunda saiu inteira. Ainda bem que você trouxe dois ovos!"
+		if cafe_aberto(s):
+			return "O pessoal que comprou suas laranjas voltou para o café. Deixei um pedido de dois ovos à direita da banca. Passa lá antes do meio-dia?"
 	if id=="lucia":
 		if lote=="cesta":
 			return "Essa cesta cheira a verão! Ponha as laranjas à esquerda da cozinha. Quero as duas para a geleia."
@@ -135,7 +209,13 @@ static func reacao(s:Object,id:String) -> String:
 		if lote=="vendido":
 			return "Hoje vou tirar a casca fininha, sem a parte branca. A geleia fica mais doce assim." if encomenda(s) else "Vi a última laranja sair da sua banca. Amanhã eu chego mais cedo!"
 		if s.prog.stats.get(FIM,-1)==s.day-1:
-			return "A geleia de ontem deu dois potes. Deixei um aberto na cozinha para o pão da manhã." if encomenda(s) else "Já vieram perguntar pelas laranjas de ontem. Se tiver mais, a mesa está livre."
+			if encomenda(s):
+				if s.prog.stats.get(CAFE,0)==s.day:
+					return "O segredo da geleia de ontem? Uma tirinha de casca no fim. Vi que não sobrou nem uma migalha de pão."
+				if cafe_aberto(s):
+					return "A geleia de ontem deu dois potes. Deixei pão para você à direita da banca. Passe antes do meio-dia, antes de expor outra cesta."
+				return "Passei a manhã etiquetando a geleia de ontem. Guardei o segundo pote para o inverno."
+			return "Já vieram perguntar pelas laranjas de ontem. Se tiver mais, a mesa está livre."
 	if id=="bento" and lote=="mesa":
 		return "Deixei a alça virada para o caminho. É só pegar a cesta no canto direito da mesa do pomar."
 	if id=="teo" and estoque(s)==1:
@@ -152,6 +232,15 @@ static func validar(st:Dictionary,dia:int) -> bool:
 		return false
 	if st.has(FIM) and (not Solo.inteiro(st[FIM],1,dia) or not Solo.inteiro(st[MODO],Destino.VAREJO,Destino.LUCIA)):
 		return false
+	if st.has(BILHETE) and (st.has(CAFE) or st.get(MODO,0)!=Destino.VAREJO):
+		return false
+	for marca in [CAFE,BILHETE]:
+		if st.has(marca):
+			if not st.has(FIM) or int(st[FIM])>=dia:
+				return false
+			var manha:=int(st[FIM])+1
+			if not Solo.inteiro(st[marca],manha,manha):
+				return false
 	if not st.has(FASE):
 		return true
 	return Solo.inteiro(st[INICIO],int(st.get(FIM,0))+1,dia) and Solo.inteiro(st[FASE],Etapa.MESA,Etapa.UMA)

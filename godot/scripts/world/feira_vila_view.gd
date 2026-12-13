@@ -109,7 +109,7 @@ func atualizar(s:Object,exterior:bool):
 	cesta.visible=Frutos.estado(s)!="vendido"
 	pote.visible=n==Frutos.LOTE
 	placa.visible=not s.MemoriasLugar.pendente(s.prog.stats,"vcaixote1")
-	geleia.visible=Frutos.encomenda(s) and s.prog.stats.get(Frutos.FIM,-1)==s.day-1
+	geleia.visible=Frutos.encomenda(s) and Frutos.cafe_aberto(s)
 	var em_alta:String=SAFRAS[s.estacao()]
 	var quantidade:=0
 	for nome in PRODUTOS:
