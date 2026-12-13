@@ -54,6 +54,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/historico_apk_mm45.sh boot_out "$RUNNER_TEMP/MM47-573f4c4.apk"
+      - name: Verificar o último cultivo interrompido da MM48
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if timeout 60 gh run download 49123612422 -n android-boot-evidencias -D "$RUNNER_TEMP/cultivo48"; then
+            python3 - "$RUNNER_TEMP/cultivo48/android/percurso.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          dados = json.loads(Path(sys.argv[1]).read_text())
+          print("::notice title=Cultivo anterior::", dados["avatar"], dados["carreira"]["modo"], dados["agua"], dados["solo"])
+          PY
+          fi
       - name: Conferir conteúdo e variação consecutiva dos APKs MM47 → MM48
         run: |
           # Atualizar a base e o rótulo juntos na próxima entrega.
@@ -113,6 +125,7 @@ jobs:
         if: always()
         run: |
           if test -f boot_out/android/percurso.log; then
+            awk '/^ANDROID_CONFIRMA (SLOT|CULTIVO) [a-z0-9]+$/ {print "::notice title=Toque::" $0}' boot_out/android/percurso.log
             awk '/^ANDROID_PARADA [0-9]+ [0-9.]+ [0-9]+ [0-9]+$/ {print "::notice title=Roça::" $0}' boot_out/android/percurso.log
           fi
       - name: Localizar a última prova Android concluída

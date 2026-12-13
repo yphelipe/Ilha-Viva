@@ -68,6 +68,24 @@ def caminhar_ate_roca(k):
     raise AssertionError("O analógico não alcançou a roça")
 
 
+def toque_confirmado(tocar, evento, valor):
+    """Uma única entrada, aguardando o próprio Godot liberar a próxima."""
+    def ultima():
+        log = adb("logcat", "-d", "-v", "brief").decode(errors="replace")
+        return re.findall(r"ILHA_VIVA_" + evento + r" t=(\d+) valor=(\w+)", log)[-1:]
+
+    antes = ultima()
+    tocar()
+    for _ in range(24):
+        fim = ultima()
+        if fim and fim != antes:
+            assert fim[0][1] == str(valor), (evento, valor, fim)
+            print("ANDROID_CONFIRMA", evento, valor, flush=True)
+            return
+        time.sleep(0.5)
+    raise AssertionError(f"Sem confirmação de {evento} {valor} após toque único")
+
+
 def ensaiar(pasta):
     if os.environ.get("GITHUB_ACTIONS") != "true" or adb("shell", "getprop", "ro.kernel.qemu").strip() != b"1":
         raise RuntimeError("Percurso reservado ao emulador de CI")
@@ -112,8 +130,8 @@ def ensaiar(pasta):
     caminhar_ate_roca(k)
     tela("roca")
     for i, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
-        toque(centro - 102 + i*34, 248)
-        toque(2*centro - 40, 230)
+        toque_confirmado(lambda: toque(centro - 102 + i*34, 248), "SLOT", i)
+        toque_confirmado(lambda: toque(2*centro - 40, 230), "CULTIVO", nome)
         tela(nome, 1.8)
     if PACOTE in ("com.ynoviq.fazenda.quintal39b","com.ynoviq.fazenda.quintal40","com.ynoviq.fazenda.varanda40b","com.ynoviq.fazenda.passagem40c","com.ynoviq.fazenda.quintal41","com.ynoviq.fazenda.rotina42"):
         # No mesmo slot do nabo, testar modelo e toque individual antes da gravação.

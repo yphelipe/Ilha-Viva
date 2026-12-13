@@ -56,3 +56,7 @@ Os três estão em avaliação, sem promoção. Foram 11 chamadas PixFlux a 1 cr
 ### Régua executável
 
 A primeira CI de 0fd3ca9 acusou três classes ausentes. Integração corrigida medindo a área alfa de cada peça. O cofo de chão de 28 × 28 ocupa até duas células, separado do pequeno cesto de isca de interior. A malha de 43 × 33 cabe na classe varal. A fibra tem 86 × 14 visíveis no corte de 92 × 14. Mantidas as margens transparentes do original e as faixas anteriores. ESCALA_OK, PERSONAGENS_ESCALA_OK, FLUXO_API_OK e REDES_ARTE_OK no reteste local.
+
+### Medição de 0e5b2e3 antes do cais
+
+Execução 49123612422, 40.626.033 → 40.655.867 bytes (+0,029834 MB). Arte 531.741 → 533.501, áudio 10.285.193 → 10.285.193, dados 45.509 → 45.928 e scripts 830.417 → 847.309. 27 → 28 destinos. Faltam 359.344.133 para 400 MB. O jogo abriu no emulador. Depois de parar em y=173,630 o gesto corretivo atingiu y=177,498, alvo (7,12). Houve save e edição dos caminhos, mas faltou ANDROID_CULTIVO_OK. APK retido. A revisão passa a aguardar confirmação do slot e o término da ação efetivamente aplicada antes do próximo toque no emulador de depuração. Sem repetir A ou alterar os critérios do nabo, do save ou da retomada.

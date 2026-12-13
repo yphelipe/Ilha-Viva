@@ -244,6 +244,7 @@ func _entrada_dir() -> Vector2:
 		v = Input.get_vector("mover_esq", "mover_dir", "mover_cima", "mover_baixo")
 	return v
 
+var _ultimo_cultivo_android:=""
 var _marcha_ms: Array[float] = []
 var _ultimo_passo_us := 0
 
@@ -302,6 +303,9 @@ func _process(dt: float) -> void:
 	world.atualizar(dt)
 	if acao_bloqueio > 0.0:
 		acao_bloqueio = maxf(0.0,acao_bloqueio-dt) if world.acao_ativa() else 0.0
+	if not _ultimo_cultivo_android.is_empty() and acao_bloqueio<=0.0 and not world.acao_ativa():
+		print("ILHA_VIVA_CULTIVO t=%d valor=%s" % [Time.get_ticks_usec(),_ultimo_cultivo_android])
+		_ultimo_cultivo_android=""
 	_eventos_do_log()
 	_checar_cena_social(dt)
 	var ctx: Dictionary = sim.contexto()
@@ -333,6 +337,8 @@ func _selecionar_ferramenta(i: int) -> void:
 			var c: String = sim.proxima_semente()            # tocar de novo no slot de sementes alterna a cultura
 			hud.retorno_campo("Sementes de %s" % String(Defs.CROPS[c].nome).to_lower())
 		sim.tool_idx = i
+		if OS.has_feature("android") and OS.is_debug_build():
+			print("ILHA_VIVA_SLOT t=%d valor=%d" % [Time.get_ticks_usec(),i])
 
 func _pode_mirar_solo() -> bool:
 	return _sessao_pronta and not pausado and not tela_aberta and cena == null and pesca == null \
@@ -491,6 +497,8 @@ func _aplicar(ctx: Dictionary) -> void:
 	var ovos: int = sim.ovos_prontos
 	var laranjas: int = sim.inv.get("laranja", 0)
 	var r: Dictionary = sim.usar()
+	if OS.has_feature("android") and OS.is_debug_build() and r.ok and r.tipo in ["lavrar","plantar","regar"]:
+		_ultimo_cultivo_android=r.tipo
 	if r.ok and (r.tipo in ["ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_")):
 		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}

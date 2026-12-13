@@ -34,6 +34,21 @@ class Parada(TestCase):
             self.assertEqual(adb.call_count, 2)
             adb.assert_called_with("shell", "getprop", "ro.kernel.qemu")
 
+    def test_contato_depois_de_quadro_lento(self):
+        velho = b"ILHA_VIVA_CULTIVO t=415 valor=lavrar"
+        novo = b"ILHA_VIVA_CULTIVO t=820 valor=plantar"
+        toques = []
+        with patch.object(rota, "adb", side_effect=[velho]*6+[novo]), patch.object(rota.time, "sleep"):
+            rota.toque_confirmado(lambda: toques.append("A"), "CULTIVO", "plantar")
+        self.assertEqual(toques, ["A"])
+
+    def test_acao_antiga_nao_libera_outro_toque(self):
+        toques = []
+        with patch.object(rota, "adb", return_value=b"ILHA_VIVA_SLOT t=151 valor=2"), patch.object(rota.time, "sleep"):
+            with self.assertRaisesRegex(AssertionError, "Sem confirmação"):
+                rota.toque_confirmado(lambda: toques.append("sementes"), "SLOT", 2)
+        self.assertEqual(toques, ["sementes"])
+
     def test_chegou(self):
         self.assertEqual(self.simular([(215, 14)]), [1450])
 
