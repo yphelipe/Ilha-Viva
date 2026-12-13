@@ -43,7 +43,15 @@ func rodar() -> void:
 	print("PROCESSO mediana_ms=",atualizacoes[120]," p95_ms=",atualizacoes[227]," texturas_chao=",texturas.size()," nos=",get_node_count())
 	tempos.sort()
 	print("MARCHA n=",tempos.size()," mediana_ms=",tempos[120]," p95_ms=",tempos[227]," tela=",root.size," pos=",m.sim.pos)
+	for voz in m.find_children("*", "AudioStreamPlayer", true, false):
+		voz.stop()
+		voz.stream = null
+	await create_timer(0.35).timeout
 	m.queue_free()
+	m = null
+	s = null
 	await process_frame
+	await process_frame
+	await create_timer(0.20).timeout
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SLOT))
 	quit()

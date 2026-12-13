@@ -13,6 +13,19 @@ func rodar() -> void:
 	s.day = 68
 	s.minute = 675
 	w.iniciar(s)
+	var variantes := {}
+	var sem := World.Art.tex("sprites/arvore_fruta_f2").get_image()
+	for pm in w._pomares:
+		var imagem: Image = pm.f1.get_image()
+		assert(pm.sp.texture == pm.f1 and imagem.get_size() == sem.get_size())
+		assert(pm.f2 == World.Art.tex("sprites/arvore_fruta_f2"))
+		for y in imagem.get_height():
+			for x in imagem.get_width():
+				var pixel := imagem.get_pixel(x,y)
+				var base := sem.get_pixel(x,y)
+				assert(pixel.a == base.a and (y < 34 or pixel.a == 0.0 or pixel == base))
+		variantes[imagem.get_data().hex_encode()] = true
+	assert(variantes.size() == 6)
 	var total := 0
 	var livres := 0
 	var ocultas := 0
@@ -41,6 +54,16 @@ func rodar() -> void:
 				assert(sp.self_modulate.a==1.0)
 	print("POMAR árvores=",total," lados livres=",livres," atenuadas por trás=",ocultas)
 	assert(total==12)
+	for pm in w._pomares:
+		s.flores_colhidas[pm.id] = s.day
+	w.atualizar(0.0)
+	for pm in w._pomares:
+		assert(pm.sp.texture == pm.f2)
+	s.day += s.prazo_pomar()
+	w.atualizar(0.0)
+	for pm in w._pomares:
+		assert(pm.sp.texture == pm.f1)
+	print("POMAR_SAFRA_OK ",variantes.size())
 	w.queue_free()
 	await process_frame
 	quit()

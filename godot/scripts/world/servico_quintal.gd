@@ -57,20 +57,29 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	apoio = _piso(terreno,mats.praca,[Vector2i(16,14),Vector2i(17,14),Vector2i(18,14),Vector2i(18,13)],lay)
 
 ## Todas as casas recebem terra batida. As marcadas com true recebem pedra.
-## Ao ampliar a roça, a lavoura ocupa o lugar dessa trilha.
+## Antes de ampliar a roça, o acesso fica entre a porteira e a cerca sul.
 const LAGOA := {
 	Vector2i(23,14):true, Vector2i(24,14):true, Vector2i(25,14):false,
 	Vector2i(20,15):false, Vector2i(21,15):true, Vector2i(22,15):false,
 	Vector2i(23,15):true, Vector2i(24,15):false, Vector2i(25,15):true, Vector2i(26,15):true,
 }
 
+## Na ampliação o caminho acompanha a cerca sul. O último passo ao norte
+## cai num canteiro transitável ao lado da água, livre de pedras e taboas.
+const CONTORNO_SUL := {
+	Vector2i(20,15):false, Vector2i(21,15):true, Vector2i(21,16):false,
+	Vector2i(21,17):true, Vector2i(22,17):true, Vector2i(23,17):false,
+	Vector2i(24,17):true, Vector2i(25,17):false, Vector2i(26,17):true,
+}
+
 static func trilha_lago(lay: Object) -> Dictionary:
 	if lay.gatilho(Vector2i(18,7)).get("tipo") != "galinheiro" or lay.terreno(Vector2i(27,15)) != "w":
 		return {}
-	for c in LAGOA:
+	var trilha := CONTORNO_SUL if lay.terreno(Vector2i(26,16)) == "f" else LAGOA
+	for c in trilha:
 		if lay.terreno(c) not in ["p","g"] or lay.bloqueada(c) or lay.objeto_em(c) != "":
 			return {}
-	return LAGOA
+	return trilha
 
 func _piso(terreno: Node2D, tiles: Dictionary, caminho: Array, lay: Object) -> Sprite2D:
 	var vertices := {}

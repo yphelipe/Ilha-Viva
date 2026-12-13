@@ -30,6 +30,33 @@ func testar_celula(c:Vector2i) -> void:
 		return
 	assert(false,"Célula sem acesso "+str(c))
 
+func ir_a_margem(nivel:int, trilha:Dictionary) -> void:
+	mundo._atualiza_condicionais()
+	assert(mundo.objetos_nodes["taboa3"].visible == (nivel == 0))
+	for c in trilha:
+		assert(s.lay.terreno(c) in ["p","g"] and not s.lay.bloqueada(c))
+	var inicio := Vector2i(20,15)
+	s.pos = Farm._centro(inicio)
+	var passos := [Vector2i.RIGHT]
+	if nivel > 0:
+		passos.append_array([Vector2i.DOWN, Vector2i.DOWN])
+	for i in 5:
+		passos.append(Vector2i.RIGHT)
+	if nivel > 0:
+		passos.append(Vector2i.UP)
+	for d: Vector2i in passos:
+		var destino: Vector2i = s.celula() + d
+		assert(trilha.has(destino) or (nivel > 0 and destino == Vector2i(26,16)))
+		for frame in 8:
+			assert(s.mover(Vector2(d),1.0/35.0) and s._pe_livre(s.pos))
+		assert(s.pos.distance_to(Farm._centro(destino)) < 0.01)
+	s.facing = "dir"
+	s.tool_idx = Farm.Defs.TOOLS.find("regador")
+	s.water = 1
+	assert(s.lay.terreno(s.alvo()) == "w" and s.alvo_agricola(s.alvo()))
+	assert(s.usar().ok and s.water == s.capacidade_agua())
+	print("MARGEM_OK nivel=",nivel," passos=",passos.size()," agua=",s.water)
+
 func testar_lote(nivel:int) -> void:
 	var area := 0
 	var livres := 0
@@ -45,7 +72,8 @@ func testar_lote(nivel:int) -> void:
 	assert(area == 60+10*nivel and livres==60)
 	assert(Passos.ler(s)==[73,72,72,72,72,72])
 	var trilha: Dictionary=Servico.trilha_lago(s.lay)
-	assert(trilha.size()==(10 if nivel==0 else 0))
+	assert(trilha.size()==(10 if nivel==0 else 9))
+	ir_a_margem(nivel,trilha)
 	var antes: Dictionary = s.para_dict().duplicate(true)
 	var tex := mundo._compoe_grama(s.lay).get_image().get_data()
 	assert(s.para_dict()==antes)

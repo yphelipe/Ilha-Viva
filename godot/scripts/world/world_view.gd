@@ -214,6 +214,37 @@ static func _alinhar_sombra_cenario(sp: Sprite2D, sombra: Node2D = null) -> void
 	sombra.visible = linha > 0
 	sombra.position = sp.position + Vector2(sp.texture.get_width() * 0.5, linha - dy)
 
+## As duas artes PixelLab têm o mesmo tronco e contorno. Alternamos grupos
+## inteiros de laranjas, sem mover a copa nem inverter o lado iluminado.
+## A ordem dos grupos vai do topo à base do sprite original de 42 x 54.
+const FRUTOS_COPA := [
+	Rect2i(17,0,5,5), Rect2i(27,2,5,5), Rect2i(4,8,5,4), Rect2i(29,9,5,5),
+	Rect2i(18,13,5,5), Rect2i(5,14,5,5), Rect2i(37,18,5,5), Rect2i(30,19,6,5),
+	Rect2i(0,23,3,4), Rect2i(8,23,6,5), Rect2i(21,23,5,5), Rect2i(28,30,5,4)
+]
+const GRUPOS_SAFRA := [
+	[1,2,3,5,6,10,11], [0,2,4,7,8,9,11], [1,3,5,7,8,9,10],
+	[0,2,3,5,6,9,11], [1,2,4,6,8,9,10]
+]
+
+static func _safras_pomar(cheia: Texture2D, vazia: Texture2D) -> Array[Texture2D]:
+	var safras: Array[Texture2D] = [cheia]
+	if vazia == null or cheia.get_size() != Vector2(42,54) or vazia.get_size() != cheia.get_size():
+		return safras
+	var com := cheia.get_image()
+	var sem := vazia.get_image()
+	for im: Image in [com,sem]:
+		if im == null or im.is_empty() or (im.is_compressed() and im.decompress() != OK):
+			return safras
+		im.convert(Image.FORMAT_RGBA8)
+	for grupo in GRUPOS_SAFRA:
+		var copa := sem.duplicate() as Image
+		for indice in grupo:
+			var area: Rect2i = FRUTOS_COPA[indice]
+			copa.blit_rect(com,area,area.position)
+		safras.append(ImageTexture.create_from_image(copa))
+	return safras
+
 func iniciar(s: Object) -> void:
 	sim = s
 	y_sort_enabled = false
@@ -258,6 +289,7 @@ func iniciar(s: Object) -> void:
 	mundo.y_sort_enabled = true
 	add_child(mundo)
 	_cercas()
+	var safras: Array[Texture2D] = []
 	for o in sim.lay.objects:
 		var spec: Dictionary = SPRITES.get(String(o.tipo), {})
 		if spec.is_empty():
@@ -322,7 +354,12 @@ func iniciar(s: Object) -> void:
 			_res_x = float(int(o.x) * T)
 			_res_estado = ""
 		if String(o.tipo) == "pomar":
-			_pomares.append({"sp": sp, "id": String(o.id), "f1": tx, "f2": Art.tex("sprites/arvore_fruta_f2")})
+			var sem_fruta := Art.tex("sprites/arvore_fruta_f2")
+			if safras.is_empty():
+				safras = _safras_pomar(tx, sem_fruta)
+			# pomar0..5 e vs_pomar0..5 mantêm a mesma aparência após recarga.
+			var variante := String(o.id).get_slice("pomar",1).to_int() % safras.size()
+			_pomares.append({"sp": sp, "id": String(o.id), "f1": safras[variante], "f2": sem_fruta})
 		if String(o.tipo) in ["flor", "flor2", "girassol"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
@@ -975,10 +1012,35 @@ func _atualiza_mudas() -> void:
 		objetos_nodes[Encontros.POSTO].add_child(sp)
 		mudas_posto.append(sp)
 
+## Só no início do toque, nunca a cada quadro. Uma folha transparente
+## deixa o caminho atrás dela acessível. O retorno vazio é o próprio pé.
+func manejo_sob_toque(ponto: Vector2, pe: Vector2i) -> Vector2i:
+	var caixa := _servico.cocho
+	if pe in [Vector2i(19,8), Vector2i(20,8)] and is_instance_valid(caixa) and caixa.is_visible_in_tree():
+		if caixa.get_rect().has_point(caixa.to_local(to_global(ponto))):
+			return pe + Vector2i.UP
+	for direcao: Vector2i in Defs.DIRS.values():
+		var c := pe + direcao
+		var id: String = sim.lay.fruta_em(c)
+		if id.is_empty() or not objetos_nodes.has(id):
+			continue
+		var sp: Sprite2D = objetos_nodes[id].get_child(-1)
+		if not sp.is_visible_in_tree() or sp.self_modulate.a < 0.5:
+			continue
+		var cursor := sp.to_local(to_global(ponto))
+		if sp.get_rect().has_point(cursor) and sp.is_pixel_opaque(cursor):
+			return c
+	return pe
+
 func _atualiza_condicionais() -> void:
 	if not _exterior_visivel():
 		return
 	_atualiza_mudas()
+	# O último canteiro da primeira ampliação ocupa o lugar desta taboa.
+	# O nó inclui a sombra. Restaurá-lo ao abrir uma fazenda sem expansão.
+	var taboa: Node2D = objetos_nodes.get("taboa3")
+	if taboa != null:
+		taboa.visible = sim.lay.terreno(Vector2i(26,16)) != "f"
 	for e in _cond_nodes:
 		var v: bool = sim.lay.ativo(String(e[0]))
 		if e[1].visible != v:

@@ -335,12 +335,33 @@ func _mirar_solo(p: Vector2) -> Callable:
 	var c := Vector2i((local / Defs.TILE).floor())
 	if sim.tool_name() == "mao" and c == sim.lay.PORTEIRA and Defs.DIRS.values().has(c-sim.celula()):
 		return _abrir_porteira.bind(sim.celula(),sim.day)
+	# A mão alcança a arte do objeto vizinho. A copa pode ficar várias
+	# células acima do tronco. A posição física continua sendo a dos pés.
+	if sim.tool_name() == "mao":
+		var alvo: Vector2i = world.manejo_sob_toque(local, sim.celula())
+		if alvo != sim.celula():
+			return _manejar_perto.bind(alvo, sim.celula(), sim.day)
 	if not sim.alvo_agricola(c):
 		if sim.tool_name() == "mao" and sim.lay.terreno(c) in ["g","p"] and not sim.lay.bloqueada(c):
 			return _ir_ate.bind(c,sim.day)
 		return Callable()
 	world.previa = c
 	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day)
+
+func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int) -> void:
+	if not _pode_mirar_solo() or sim.tool_name() != "mao" or sim.celula() != origem or sim.day != dia:
+		return
+	if not Defs.DIRS.values().has(alvo - origem):
+		return
+	trajeto.pontos.clear()
+	sim.facing = Defs.DIRS.find_key(alvo - origem)
+	var ctx: Dictionary = sim.contexto()
+	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
+	# a ação de outro alvo, recolher ovos ou pagar uma segunda vez.
+	if ctx.tipo == "alimentar" and alvo in [Vector2i(19,7), Vector2i(20,7)]:
+		_agir()
+	elif ctx.tipo == "colher_fruta" and ctx.fruta == sim.lay.fruta_em(alvo):
+		_agir()
 
 func _abrir_porteira(origem: Vector2i, dia: int) -> void:
 	if _pode_mirar_solo() and sim.tool_name()=="mao" and sim.celula()==origem and sim.day==dia:
