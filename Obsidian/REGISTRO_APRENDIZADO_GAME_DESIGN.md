@@ -364,3 +364,6 @@ O ensaio [da MM40B](MM40B_VARANDAS.md) observou a soleira no mesmo minuto, confe
 ## MM40C · 13/12/2026
 
 Na [partida com Lúcia](MM40C_PASSAGEM.md), a posição dos pés era válida e uma ave ocupava o centro de referência do caminho. Reproduzir a posição exata revelou um desvio lateral possível. Verificar os dois trechos pelo corpo inteiro antes de orientar o próximo passo. A confirmação exige saída livre, bloqueio das alternativas proibidas e chegada sem teletransporte. O teste com o analógico e o toque ao solo exercitam canais diferentes.
+
+## MM43 | Seleção e colheita
+A faixa visível da porta fica acima da célula de uso. Confirmar o pé antes de executar o toque evita que um segundo gesto alimente o bando. O piloto de copa revelou que pixels de RGB diferente sob alfa zero apagam folhas na transferência de frutos. Conferir alfa e todos os pixels na colheita em tools/quintal_mm43.gd. O eixo do tronco e o centro da caixa diferem em três pixels.

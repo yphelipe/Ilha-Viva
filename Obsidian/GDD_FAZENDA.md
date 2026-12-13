@@ -647,3 +647,6 @@ A carreira começa com os 60 espaços vazios. Da cozinha, a remessa fica à esqu
 O cocho ao lado da entrada usa o estoque normal de ração e deixa os ovos no galinheiro. A ampliação acrescenta um fardo. A primeira instalação de irrigação revela o piso de serviço ao lado da roça e o reservatório reflete a carga salva. A saída das aves compartilha a célula (21,8). Cada ave espera vaga. Há pasto das 6h às 19h, das 7h às 18h no inverno, com recolhimento na chuva ou neve. Com a opção de Vola ativa, a adulta da vez busca uma touceira disponível. Vale o consumo real da planta. O bando se recompõe no carregamento. Não há nova moeda nem produção inicial grátis.
 
 Seis laranjeiras no quintal e seis ao sul mantêm a colheita e a rebrota. Um save sobre um novo tronco procura chão livre próximo. Ver [partida, comparação e testes](MM37_QUINTAL.md).
+
+## MM43 | Porta dos ovos e rampa
+Na frente do galinheiro, use a mão diretamente na porta para pegar ovos. Repetir na porta vazia preserva a ração e a chocadeira. O cocho recebe porções e a rampa exibe a ocupação real. Controles anteriores mantidos. A [avaliação de fachada e laranjeira](MM43_GALINHEIRO_E_POMAR.md) continua fora do jogo distribuído.
