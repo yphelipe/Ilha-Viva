@@ -658,3 +658,9 @@ Coletar ovos e laranjas informa a quantidade que entrou. O duplo toque no mesmo 
 ## MM44 | Direção delegada
 
 Jarbas responde pela direção e pelo aceite artístico por delegação de Yan. [Decisões da revisão](MM44_REVISAO.md). Os quatro originais permanecem fora do jogo.
+
+## MM45 | Viveiro da Foz
+
+O [circuito da ilha](MM45_VOLTA.md) une a horta, o pomar, a lagoa e a costa. A travessia alta ao sul do Rancho abre o viveiro com a mão. A outra entrada fica ao sul do Pomar. Semeie no canteiro comunitário, espere uma noite e decida entre levar duas unidades para plantar em casa ou entregar à vila em troca de adubo. A entrega transforma a cesta. O estado persiste nas carreiras e não consome a colheita se a recompensa exceder o estoque. O guia indica os três serviços. As placas de serviço no mapa não bloqueiam a caminhada.
+
+A [cozinha](MM45J_VILA_COZINHA.md) mantém o pedido ativo e reconhece os pratos preparados por diferentes técnicas. O contrato de regressão verifica os identificadores de pedidos, preparos, cartas, destinos, interiores, profissões e agendas no APK. A meta progressiva de 400 milhões de bytes deve vir de conteúdo usado no jogo, com abertura offline e sem ampliação artificial do pacote.

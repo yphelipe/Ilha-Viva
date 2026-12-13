@@ -26,3 +26,17 @@ A meta de tamanho é um limite inferior de produto. Atingir um peso por si só n
 O workflow android-boot.yml mede o mesmo APK assinado usado no boot. A permissão de leitura de Actions atende ao passo histórico. O processo de auditoria dos arquivos antigos não recebe GH_TOKEN. URLs temporárias não entram nas evidências. O roteiro liga o modo avião no emulador descartável e exige a confirmação em `modo-aviao.txt` antes do teste de abertura. A instalação continua via ADB local.
 
 Validação prévia em 13/12/2026. Quatro testes do auditor MM38 passaram. A leitura dos JSON e das constantes do guia nas quatro revisões confirmou as dimensões de 128×56 e as contagens da tabela. A sintaxe do workflow e dos scripts passou. O teste com os quatro downloads bloqueados produziu avisos e retornou zero. O tamanho de cada arquivo na execução da CI consta no aviso `APK` e no relatório da respectiva revisão.
+
+## Valores medidos pelo SDK na execução 49116308116
+
+[Medidas, hashes dos pacotes e grupos de mídia](evidencias/mm45/apks_checkpoint.txt). Arquivos internos assinados dos quatro artefatos anteriores e do checkpoint da costa antes da cozinha. Todos arm64-v8a, sem permissão INTERNET.
+
+| Boot | Bytes | Até 400.000.000 | Destinos |
+|---|---:|---:|---:|
+| MM42 | 34.536.279 | 365.463.721 | 21 |
+| MM43 | 34.536.279 | 365.463.721 | 21 |
+| MM44 | 34.536.279 | 365.463.721 | 21 |
+| MM44 revisão | 34.540.375 | 365.459.625 | 21 |
+| MM45 7d41f87 | 34.557.712 | 365.442.288 | 24 |
+
+O checkpoint ganhou 21.433 bytes sobre MM42 e 17.337 sobre a revisão MM44, incluindo variações de compressão e estrutura. A única mídia nova dentro do jogo são as duas texturas de pomar1, derivadas de PixelLab para a comparação aprovada em teste, requisitadas via Art.tex ao montar a árvore. O vídeo, as capturas e os pilotos externos não entram no APK. Para o pacote com a cozinha integrada, consultar a anotação APK atual da execução Android do commit publicado. O valor diz respeito ao arquivo assinado inteiro.

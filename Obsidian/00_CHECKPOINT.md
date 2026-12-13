@@ -856,3 +856,7 @@ CI 49029782194: pastagem 51/51; UI geral falhou por sobreposição. Corrigido po
 ## MM45 | Costa antes da cozinha
 
 Base do mapa e8ac077. Ampliação 95c6337. De 4.044 a 4.387 células conectadas, 24 destinos na planta. [Percurso e custos](MM45_VOLTA.md). Dois créditos, saldo 822,6. Jarbas autorizou integrar em teste apenas a composição do cocho e a copa revista nos dois estados de pomar1. Fachada, cobertura, jovem e copa originais bloqueadas. Meta progressiva de 400.000.000 bytes úteis, sem preenchimento.
+
+## MM45 | Costa e cozinha integradas
+
+Branch `novo-rpg/mm17-android-boot-mm45-lagoa`. Base revisada 5b47f45. Marcos e8ac077, 95c6337 e 7d41f87, merge único 118cc92, provas e correções 8d7d760. [Retomar pela volta completa](MM45_VOLTA.md). A direção e o aceite seguem com Jarbas. Não repetir os dois pedidos encerrados, saldo 822,6.

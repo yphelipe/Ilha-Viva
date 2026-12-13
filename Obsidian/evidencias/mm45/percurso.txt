@@ -1,0 +1,78 @@
+SAFRAS_MM43_OK 6
+DERIVADOS_POMAR1_OK
+PATIO_MM45_OK
+VIVEIRO_ESTADO_MM45_OK
+ROTA_MM45J nivel=0 volta=(7, 9) pescas=2 agua=16
+ROTA_MM45J nivel=1 volta=(7, 9) pescas=2 agua=16
+ROTA_MM45J nivel=2 volta=(7, 9) pescas=2 agua=16
+ROTA_MM45J_OK lotes=3 margens=2 viagens=3 quadros=2460
+EMENDA_MM45_OK
+HORTA_LOTE_OK 60
+HORTA_LOTE_OK 70
+HORTA_LOTE_OK 80
+HORTA_MM45_OK
+MARGEM_MM45_OK 0
+MARGEM_MM45_OK 1
+MARGEM_MM45_OK 2
+MARGEM_MM45_OK 0
+LAGOA_MM45_OK
+GUIA_POSTO travessia 79 passos (37, 58)
+GUIA_POSTO viveiro 76 passos (27, 65)
+GUIA_POSTO entregas 82 passos (33, 65)
+GUIA_MM45_OK
+VISTA entrada
+VISTA horta
+VISTA lagoa
+VISTA chuva
+VISTA noite
+VISTA gelo
+VISTA volta
+VISTAS_MM45_OK
+MARCO_MM45_OK
+COCHO_MM41_OK Ração · 2 galinhas e 0 pintinhos / Cocho · bando alimentado
+OVOS_MM43_OK feminino
+PESCA_MM45_OK feminino peixe=truta agua=16 quadro=871
+RETOMADA_MM42_OK feminino dia=68 agua=16
+AMANHECER_MM42_OK feminino dia=69 ovos=2
+FILME_OK quadros=1088
+COSTA_TRECHO (37, 51) alvo=(37, 51) sol
+BARRA_OK (292.5, 241.0)
+COSTA_TRECHO (37, 58) alvo=(37, 58) sol
+COSTA_TRECHO (27, 65) alvo=(27, 65) sol
+COSTA_TRECHO (24, 58) alvo=(24, 58) sol
+COSTA_TRECHO (24, 53) alvo=(24, 53) sol
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO feminino dia=14
+COSTA_TRECHO (24, 53) alvo=(24, 53) chuva
+COSTA_TRECHO (24, 58) alvo=(24, 58) chuva
+COSTA_TRECHO (27, 65) alvo=(27, 65) chuva
+COSTA_TRECHO (37, 58) alvo=(37, 58) chuva
+COSTA_TRECHO (37, 51) alvo=(37, 51) chuva
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO feminino dia=15
+COSTA_MM45_OK feminino semente_nabo toques=4
+COCHO_MM41_OK Ração · 2 galinhas e 0 pintinhos / Cocho · bando alimentado
+OVOS_MM43_OK masculino
+PESCA_MM45_OK masculino peixe=truta agua=16 quadro=871
+RETOMADA_MM42_OK masculino dia=68 agua=16
+AMANHECER_MM42_OK masculino dia=69 ovos=2
+FILME_OK quadros=1088
+COSTA_TRECHO (37, 51) alvo=(37, 51) sol
+BARRA_OK (292.5, 241.0)
+COSTA_TRECHO (37, 58) alvo=(37, 58) sol
+COSTA_MAO viveiro_abrir alvo=(37, 57) tela=(292.5, 113.0)
+COSTA_TRECHO (27, 65) alvo=(27, 65) sol
+COSTA_MAO viveiro_plantar alvo=(27, 64) tela=(292.5, 150.0)
+COSTA_TRECHO (24, 58) alvo=(24, 58) sol
+COSTA_TRECHO (24, 53) alvo=(24, 53) sol
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO masculino dia=14
+COSTA_TRECHO (24, 53) alvo=(24, 53) chuva
+COSTA_TRECHO (24, 58) alvo=(24, 58) chuva
+COSTA_TRECHO (33, 65) alvo=(33, 65) chuva
+COSTA_MAO viveiro_entregar alvo=(33, 64) tela=(292.5, 150.0)
+COSTA_TRECHO (37, 58) alvo=(37, 58) chuva
+COSTA_TRECHO (37, 51) alvo=(37, 51) chuva
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+COSTA_SONO masculino dia=15
+COSTA_MM45_OK masculino adubo toques=4

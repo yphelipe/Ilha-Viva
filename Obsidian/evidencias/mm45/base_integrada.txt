@@ -1,0 +1,39 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+livre_fora (125, 15) piso=g gatilho=
+livre_fora (28, 17) piso=g gatilho=
+livre_fora (103, 29) piso=g gatilho=
+livre_fora (101, 32) piso=g gatilho=
+livre_fora (100, 33) piso=g gatilho=
+BASE_COSTA 128x72 inicio=(7, 9) dia=1 clima=sol conectadas=4387 agua=4008 solidos_secos=809 livres_fora_da_busca=12 portas=7
+MALHA_MM45 antigas=4044 pontes=6 costa=337
+foz_diario (20, 53) guia=63 caminhada=63
+entrada_rancho (37, 51) guia=72 caminhada=72
+entrada_pomar (24, 53) guia=61 caminhada=61
+rancho (44, 45) guia=73 caminhada=73
+foz (20, 52) guia=62 caminhada=62
+pomar (19, 41) guia=50 caminhada=50
+travessia (37, 58) guia=79 caminhada=79
+viveiro (27, 65) guia=76 caminhada=76
+entregas (33, 65) guia=82 caminhada=82
+rancho ate (37, 51) guia=13
+pomar ate (24, 53) guia=17
+foz_diario ate (24, 53) guia=4
+entrada_pomar ate (37, 51) guia=17
+margem (36, 51) piso=g objeto= livre=true agua_ao_sul=true
+margem (37, 51) piso=g objeto= livre=true agua_ao_sul=false
+margem (38, 51) piso=g objeto= livre=true agua_ao_sul=true
+Sul de (37, 51) agua_consecutiva=0
+margem (23, 53) piso=g objeto= livre=true agua_ao_sul=true
+margem (24, 53) piso=g objeto= livre=true agua_ao_sul=false
+margem (25, 53) piso=g objeto=vs_baixo_25_53 livre=true agua_ao_sul=true
+Sul de (24, 53) agua_consecutiva=0
+referencia (20, 51) piso=g objeto=vs_foz bloqueada=true
+referencia (20, 54) piso=w objeto= bloqueada=true
+referencia (27, 51) piso=g objeto=vs_copa_27_51 bloqueada=true
+referencia (33, 51) piso=g objeto=vs_copa_33_51 bloqueada=true
+referencia (41, 47) piso=g objeto=vs_descanso bloqueada=true
+BASE_COSTA_FIM falhas=0
