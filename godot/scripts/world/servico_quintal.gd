@@ -30,6 +30,7 @@ func _peca(mundo: Node2D, fonte: Image, r: Rect2i, pe: Vector2) -> Sprite2D:
 func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> void:
 	if lay.gatilho(Vector2i(18,7)).get("tipo") != "galinheiro":
 		return
+	_terreiro(mundo,lay)
 	var celeiro := Art.tex("sprites/interior_celeiro_f1").get_image()
 	_peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132)).self_modulate = Color(0.86,0.80,0.74)
 	fardo = _peca(mundo,celeiro,Rect2i(139,59,24,33),Vector2(278,129))
@@ -81,4 +82,58 @@ func _piso(terreno: Node2D, tiles: Dictionary, caminho: Array, lay: Object) -> S
 func atualizar(s: Object) -> void:
 	if fardo != null:
 		fardo.visible = s.vagas_galinheiro > s.Defs.VAGAS_GALINHEIRO_BASE
+		abrigo.visible = fardo.visible
+		nabos.visible = s.prog.stats.has("nabos_lucia")
+		folha.region_rect.size.x = 4 if s.lay.porteira_aberta else 13
+		abertura.visible = s.bando.portinhola_aberta()
 		apoio.visible = s.prog.nivel_mel("irrigacao") > 0
+
+var folha: Sprite2D
+var abertura: Sprite2D
+var abrigo: Node2D
+var nabos: Sprite2D
+
+# Regiões das texturas ativas. Montagem única, ordenada pelo pé de cada grupo.
+func _parte(pai: Node2D, tx: Texture2D, regiao: Rect2i, canto: Vector2) -> Sprite2D:
+	var sp := Sprite2D.new()
+	sp.centered = false
+	sp.texture = tx
+	sp.region_enabled = true
+	sp.region_rect = regiao
+	sp.position = canto
+	pai.add_child(sp)
+	return sp
+
+func _grupo(mundo: Node2D, pe: Vector2) -> Node2D:
+	var no := Node2D.new()
+	no.position = pe
+	mundo.add_child(no)
+	return no
+
+func _terreiro(mundo: Node2D, lay: Object) -> void:
+	var cerca := Art.tex("sprites/cerca_h")
+	for c in lay.CERCAS + [lay.PORTEIRA]:
+		var grupo := _grupo(mundo,Vector2(c*16)+Vector2(0,16))
+		var peca := _parte(grupo,cerca,Rect2i(0,0,13,16),Vector2(0,-16))
+		_parte(grupo,cerca,Rect2i(27,0,3,16),Vector2(13,-16))
+		if c == lay.PORTEIRA:
+			folha = peca
+			folha.self_modulate = Color(1.5,1.25,0.82)
+	var g := Art.tex("sprites/galinheiro_g8")
+	var tabuas := Art.tex("sprites/interior_celeiro_f1")
+	var frente := _grupo(mundo,Vector2(272,128))
+	# Sombra de beiral e travessa de madeira sobre a abertura baixa.
+	_parte(frente,g,Rect2i(7,38,76,4),Vector2(7,-31)).self_modulate = Color(0.59,0.54,0.53)
+	_parte(frente,g,Rect2i(12,36,21,8),Vector2(57,-25))
+	_parte(frente,g,Rect2i(12,36,21,4),Vector2(57,-17))
+	_parte(frente,g,Rect2i(36,29,21,4),Vector2(57,-16))
+	abertura = _parte(frente,g,Rect2i(61,56,13,12),Vector2(61,-12))
+	abertura.self_modulate = Color(0.24,0.22,0.28)
+	_parte(frente,tabuas,Rect2i(81,120,20,6),Vector2(14,0))
+	_parte(frente,tabuas,Rect2i(86,115,14,10),Vector2(61,0)).self_modulate = Color(0.82,0.77,0.70)
+	# A ampliação cobre a baia da esquerda, dentro da pegada já reservada.
+	abrigo = _grupo(mundo,Vector2(272,129))
+	_parte(abrigo,g,Rect2i(0,17,30,18),Vector2(-2,-49))
+	_parte(abrigo,g,Rect2i(66,17,24,18),Vector2(28,-49))
+	_parte(abrigo,g,Rect2i(6,36,5,32),Vector2(0,-32))
+	nabos = _parte(_grupo(mundo,Vector2(712,289)),Art.tex("sprites/cultura_nabo_3"),Rect2i(0,0,16,16),Vector2(-8,-27))

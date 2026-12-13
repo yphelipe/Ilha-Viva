@@ -30,7 +30,7 @@ func _init(layout: Object) -> void:
 		for y in range(int(o.y) + 1, int(o.y) + 6):
 			for x in range(int(o.x) + 1, int(o.x) + 9):
 				var c := Vector2i(x, y)
-				if lay.terreno(c) == "g" and not lay.bloqueada(c):
+				if c != lay.PORTEIRA and lay.terreno(c) == "g" and not lay.bloqueada(c):
 					candidatos[c] = true
 		break
 	# Maior componente conexa, com ordem estável da planta.
@@ -262,3 +262,9 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao
 			b.rota.pop_front()
 			if b.rota.is_empty():
 				b.espera = (0.7 + float(posmod(int(b.id) + int(b.ciclo), 5)) * 0.28) / fator
+
+func portinhola_aberta() -> bool:
+	for b in birds:
+		if not b.abrigada:
+			return true
+	return false

@@ -66,6 +66,7 @@ func _ready() -> void:
 	touch.selecionar.connect(_selecionar_ferramenta)
 	touch.seletor_slot = hud.slot_em
 	touch.toque_solo = _mirar_solo
+	touch.fim_mira.connect(func(): world.previa = Vector2i(-1,-1))
 	touch.entrada_limpa.connect(func() -> void: trajeto.pontos.clear())
 	if FileAccess.file_exists(save_path) and not ("--novo" in OS.get_cmdline_user_args()) and not _modo_captura():
 		_mostrar_titulo()
@@ -338,11 +339,19 @@ func _mirar_solo(p: Vector2) -> Callable:
 	# Coordenada visual exata da grade. O deslocamento dos pés só vale para o jogador.
 	var local := world.get_global_transform_with_canvas().affine_inverse() * p
 	var c := Vector2i((local / Defs.TILE).floor())
+	if sim.tool_name() == "mao" and c == sim.lay.PORTEIRA and Defs.DIRS.values().has(c-sim.celula()):
+		return _abrir_porteira.bind(sim.celula(),sim.day)
 	if not sim.alvo_agricola(c):
 		if sim.tool_name() == "mao" and sim.lay.terreno(c) in ["g","p"] and not sim.lay.bloqueada(c):
 			return _ir_ate.bind(c,sim.day)
 		return Callable()
+	world.previa = c
 	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day)
+
+func _abrir_porteira(origem: Vector2i, dia: int) -> void:
+	if _pode_mirar_solo() and sim.tool_name()=="mao" and sim.celula()==origem and sim.day==dia:
+		sim.facing = Defs.DIRS.find_key(sim.lay.PORTEIRA-origem)
+		_agir()
 
 func _ir_ate(c: Vector2i, dia: int) -> void:
 	if _pode_mirar_solo() and sim.day == dia:

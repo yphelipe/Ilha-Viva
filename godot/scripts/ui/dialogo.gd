@@ -257,6 +257,17 @@ func _inscrever(item: String) -> void:
 ## Pedido semanal do Teo: mostra o que ele precisa e, com os itens na mochila, entrega pela recompensa.
 func _pedido() -> void:
 	var p: Dictionary = sim.pedido_ativo()
+	if id == "lucia" and p.get("morador") == id and p.item == "nabo" and int(sim.inv.get("nabo",0)) >= p.qtd:
+		_limpa()
+		texto.text = "Faço sopa hoje. Posso levar %d nabos por %d de ouro?" % [p.qtd,sim.recompensa_pedido(p)]
+		_digita()
+		Estilo.botao(opcoes,fonte,Vector2.ZERO,Vector2(90,18),"Entregar",_resolver_pedido,false)
+		Estilo.botao(opcoes,fonte,Vector2(96,0),Vector2(90,18),"Guardar",fechar_menu,false)
+		return
+	_resolver_pedido()
+
+func _resolver_pedido() -> void:
+	var p: Dictionary = sim.pedido_ativo()
 	var n: String = String(Moradores.DADOS[id].nome)
 	if p.is_empty() or sim.dono_pedido(p) != id:
 		texto.text = n + ": Não tenho pedido para você nesta semana."

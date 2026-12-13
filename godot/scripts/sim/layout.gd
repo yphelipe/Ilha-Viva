@@ -147,10 +147,17 @@ func dentro(c: Vector2i) -> bool:
 
 ## Sem pegada, a busca de rotas trata a célula inteira do tronco como sólida.
 ## Com pegada, conferir o contato de fato. Portas e sólidos alternativos são integrais.
+# A abertura lateral em (19,11) dá acesso mesmo com a porteira fechada.
+const PORTEIRA := Vector2i(19,10)
+const CERCAS := [Vector2i(19,9), Vector2i(19,12), Vector2i(20,12), Vector2i(25,10), Vector2i(25,11)]
+var porteira_aberta := false
+
 func bloqueada(c: Vector2i, pe: Rect2 = Rect2()) -> bool:
 	if not dentro(c):
 		return true
 	if terreno(c) == "w":
+		return true
+	if c in CERCAS or (c == PORTEIRA and not porteira_aberta):
 		return true
 	if objeto_em(c) == "":
 		return false

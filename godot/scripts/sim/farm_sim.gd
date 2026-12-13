@@ -893,8 +893,21 @@ func planta_em_epoca(cultura: String) -> bool:
 
 # ---------------------------------------------------------------- contexto e ferramentas
 ## O que acontece se o jogador usar a ferramenta atual / interagir na célula alvo. {tipo, rotulo, ok}
+func vao_ocupado() -> bool:
+	if Pegada.toca_celula(Pegada.humano(pos),lay.PORTEIRA):
+		return true
+	for corpo in _corpos_exteriores():
+		if Pegada.toca_celula(corpo,lay.PORTEIRA):
+			return true
+	return false
+
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
+	if loc == "fazenda" and c == lay.PORTEIRA and tool_name() == "mao":
+		var livre: bool = not lay.porteira_aberta or not vao_ocupado()
+		return {"tipo":"porteira","ok":livre,"rotulo":("Fechar porteira" if livre else "Passagem ocupada") if lay.porteira_aberta else "Abrir porteira"}
+	if loc == "fazenda" and c == Vector2i(21,7):
+		return {"tipo":"nada","ok":false,"rotulo":"Portinhola · cocho à esquerda"}
 	if loc != "fazenda" and loc != "casa":
 		var r: Dictionary = vizinhos.residente(loc)
 		if not r.is_empty() and r.cell == c:
@@ -1312,6 +1325,11 @@ func usar() -> Dictionary:
 		return {"ok": false, "tipo": "nada", "motivo": "nada_aqui"}
 	if not ctx.ok:
 		return {"ok": false, "tipo": tipo, "motivo": _motivo(tipo)}
+	if tipo == "porteira":
+		lay.porteira_aberta = not lay.porteira_aberta
+		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
+		guia.definir(self,guia.destino,guia.caderno=="horta")
+		return {"tipo":tipo,"ok":true}
 	if tipo.begins_with("horta_"):
 		return Hortas.usar(self,ctx)
 	if tipo == "observar_ria":
@@ -1866,6 +1884,14 @@ func _gera_pedido(morador: String = "teo") -> Dictionary:
 ## Uma oportunidade semanal, rotacionada entre moradores conhecidos.
 ## Nao substitui um contrato ativo por visitar outro estabelecimento.
 func _atualiza_pedido() -> void:
+	# Uma oferta de balcão no primeiro giro. Não tomar a vaga de um pedido existente.
+	if day <= 7 and not carreira.is_empty() and pedido.is_empty() and int(inv.get("nabo",0)) >= 4:
+		for oferta in PedidosCatalogo.ofertas(self,"lucia"):
+			if oferta.id == "lucia_legado_01":
+				pedido = {"item":oferta.item,"qtd":int(oferta.qtd),"dia":day,"prazo":day+Defs.PEDIDO_PRAZO_DIAS,"feito":false,"morador":"lucia"}
+				log.append("pedido_novo")
+				log.append("aviso:Lúcia quer quatro nabos na mercearia")
+				return
 	var conhecidos: Array = []
 	for id in MORADORES_PEDIDOS:
 		if vizinhos.amizades.has(id) and int(vizinhos.amizades[id].pontos) >= 100:
@@ -1917,6 +1943,8 @@ func entregar_pedido(morador: String = "") -> Dictionary:
 	gold += ouro
 	vizinhos._ganha(id, Defs.PEDIDO_AMIZADE)
 	pedido.feito = true
+	if id == "lucia" and p.item == "nabo":
+		prog.stats["nabos_lucia"] = 1
 	_ev("pedido_entregue")
 	_eventos_amizade()
 	return {"ok": true, "ouro": ouro, "pontos": Defs.PEDIDO_AMIZADE}
@@ -2232,6 +2260,10 @@ func conversar_com(id: String) -> Dictionary:
 			r.texto = "Quando a truta para, eu quase prendo a respiração. Deixo a vara no meio, pronta pro arranque."
 	Mesa.conversar(self,id,r)
 	Voltas.conversar(self,id,r)
+	if id == "lucia" and _perto_do_morador(id) and not feira_aberta() and r.texto == texto_base and not r.get("mesa",false):
+		if prog.stats.has("nabos_lucia") and not prog.stats.has("fala_nabos"):
+			r.texto = "Viu a caixa na entrada? Os seus nabos vão na sopa de hoje. Guardei as folhas para o caldo."
+			prog.stats["fala_nabos"] = 1
 	# Só substituir a primeira fala normal, presencial, sem encobrir eventos ou serviços.
 	if r.pontos > 0 and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id) and (id != "teo" or pesca_liberada()):
 		Topicos.aplicar(prog.stats,id,day,r)
@@ -2918,6 +2950,10 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
+	for chave in ["porteira_aves","nabos_lucia","fala_nabos"]:
+		if not ManejoSolo.inteiro(dados.get(chave,0),0,1):
+			return "estado do quintal inválido"
 	if not Passagens.validar(d.get("progresso",{}).get("stats",{})):
 		return "caminhos da roça inválidos"
 	if not ObrasProp.estaca_valida(d.get("progresso",{}).get("stats",{}),int(d.dia)):
@@ -3158,6 +3194,7 @@ func de_dict(d: Variant) -> String:
 	elif int(d.dia) > 1:
 		prog.missoes_ok = Progresso.TUTORIAL.duplicate()
 		prog.historia_vista = ["intro"]
+	lay.porteira_aberta = bool(prog.stats.get("porteira_aves",0))
 	lay.aplicar_expansoes(prog.nivel_mel("roca"))
 	vizinhos = Moradores.new(lay)
 	if d.has("amizades"):
@@ -3196,7 +3233,7 @@ func de_dict(d: Variant) -> String:
 	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
 	if loc == "fazenda":
 		for c in _celulas_do_pe():
-			if lay.objeto_em(c) in ["vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
+			if c in lay.CERCAS or (c == lay.PORTEIRA and not lay.porteira_aberta) or lay.objeto_em(c) in ["vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
 	vizinhos.morar(Lar.juntos(self))

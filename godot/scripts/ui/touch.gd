@@ -15,6 +15,7 @@ signal selecionar(i: int)
 signal menu
 signal mapa
 var seletor_slot: Callable
+signal fim_mira
 var toque_solo: Callable
 var _alvo_solo := Callable()
 var _dedo_solo: int = -99
@@ -76,6 +77,7 @@ func limpar_entrada() -> void:
 	entrada_limpa.emit()
 	_pressoes.clear()
 	_alvo_solo = Callable()
+	fim_mira.emit()
 	_dedo_solo = -99
 	_idx_a = -99
 	segurando_a = false
@@ -116,6 +118,7 @@ func _input(e: InputEvent) -> void:
 				var usar := _alvo_solo
 				_dedo_solo = -99
 				_alvo_solo = Callable()
+				fim_mira.emit()
 				if not e.canceled and usar.is_valid() and p.distance_to(_inicio_solo) <= 4.0:
 					usar.call()
 			if conhecido:
@@ -126,6 +129,7 @@ func _input(e: InputEvent) -> void:
 			return
 		if _dedo_solo != -99:
 			_alvo_solo = Callable()
+			fim_mira.emit()
 		var slot: int = int(seletor_slot.call(p)) if seletor_slot.is_valid() else -1
 		if slot >= 0:
 			_pressoes[idx] = true
@@ -170,6 +174,7 @@ func _input(e: InputEvent) -> void:
 		var idx2: int = e.index if e is InputEventScreenDrag else MOUSE_ID
 		if idx2 == _dedo_solo and e.position.distance_to(_inicio_solo) > 4.0:
 			_alvo_solo = Callable()
+			fim_mira.emit()
 		if idx2 == _dedo:
 			_atual = e.position
 			var d: Vector2 = _atual - _origem

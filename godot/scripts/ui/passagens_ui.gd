@@ -73,4 +73,9 @@ static func _atualizar(m: Object) -> void:
 				total += 1
 			b.tooltip_text = "%s · %d, %d" % [texto, x+1, y+1]
 			icone.texture = Art.tex(tex)
-	m.status.text = "%d pedras   ·   60 espaços de plantio   ·   Sem custo" % total
+	var pos: Vector2i = m.sim.celula() - Piso.AREA.position
+	var onde := "Fora da roça"
+	if m.sim.loc == "fazenda" and Piso.AREA.has_point(m.sim.celula()):
+		onde = "Você · coluna %d, linha %d" % [pos.x+1,pos.y+1]
+		m.corpo.get_node(_nome(m.sim.celula())).self_modulate = OURO
+	m.status.text = "%d pedras  ·  60 espaços  ·  %s" % [total,onde]

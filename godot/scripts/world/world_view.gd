@@ -31,6 +31,7 @@ const PassagemView = preload("res://scripts/world/passagem_view.gd")
 var passagens: PassagemView
 var solo_canteiro: SoloCanteiro
 var mira_solo: Node2D
+var previa := Vector2i(-1,-1)
 var _golpe := Vector2i(-1,-1)
 var _pulso := 0.0
 var mundo: Node2D                 # filhos ordenados por Y (objetos, jogador, animais)
@@ -164,7 +165,7 @@ const SOMBRAS := {
 	"tamarindo": {"rx": 14.0, "ry": 5.0, "a": 0.30, "dy": 1.0},
 	"jacaranda": {"rx": 14.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"palmeira_rafia": {"rx": 12.0, "ry": 4.0, "a": 0.26, "dy": 1.0},
-	"pomar": {"rx": 14.0, "ry": 4.5, "a": 0.2, "dy": 1.0},
+	"pomar": {"rx": 10.0, "ry": 3.0, "a": 0.42, "dy": 0.0},
 	"girassol": {"rx": 6.0, "ry": 2.0, "a": 0.16, "dy": 1.0},
 	"capim_alto": {"rx": 10.0, "ry": 3.0, "a": 0.12, "dy": 1.0},
 	"toco": {"rx": 12.0, "ry": 3.5, "a": 0.18, "dy": 1.0},
@@ -378,7 +379,8 @@ func _variar(sp: Sprite2D, o: Dictionary, w: int) -> void:
 		sp.modulate = Color(0.93 + 0.10 * h1, 0.95 + 0.08 * h2, 0.93 + 0.10 * h3)
 		sp.position.x += float(int(h2 * 5.0) - 2)
 	elif tipo == "pomar":
-		sp.position.x += float(int(h2 * 3.0) - 1)
+		sp.flip_h = false
+		sp.self_modulate = [Color.WHITE, Color(0.94,1,0.91), Color(1,0.96,0.90)][String(o.id).hash()%3]
 	elif tipo == "arvore":
 		sp.modulate = Color(0.90 + 0.14 * h1, 0.93 + 0.10 * h2, 0.88 + 0.14 * h3)
 		sp.position.x += float(int(h2 * 7.0) - 3)
@@ -1017,7 +1019,7 @@ func _desenha_mira_solo() -> void:
 	var tx := Art.tex("ui/painel")
 	if tx == null:
 		return
-	var canto := Vector2(5, 5)
+	var canto := Vector2(4, 4)
 	for d in [Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN, Vector2.ONE]:
 		var origem := Rect2(d * (tx.get_size() - canto), canto)
 		var destino := Rect2(d * (Vector2.ONE * T - canto), canto)
@@ -1025,10 +1027,15 @@ func _desenha_mira_solo() -> void:
 
 func confirmar_golpe(c: Vector2i) -> void:
 	_golpe = c
-	_pulso = 0.16
+	_pulso = 0.11
 
 func _atualizar_mira_solo() -> void:
 	var c: Vector2i = sim.alvo()
+	if previa.x>=0 and sim.alvo_agricola(previa) and foco_camera == null:
+		mira_solo.visible = true
+		mira_solo.position = Vector2(previa*T)
+		mira_solo.modulate = Color(1.85,1.68,1.18)
+		return
 	if _pulso > 0 and _golpe == c and foco_camera == null and sim.loc == "fazenda":
 		mira_solo.visible = true
 		mira_solo.position = Vector2(c*T)
