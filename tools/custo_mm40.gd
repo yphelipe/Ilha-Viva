@@ -3,7 +3,6 @@ extends SceneTree
 const Farm = preload("res://scripts/sim/farm_sim.gd")
 const World = preload("res://scripts/world/world_view.gd")
 const Servico = preload("res://scripts/world/servico_quintal.gd")
-const Art = preload("res://scripts/art.gd")
 
 func _init() -> void:
 	call_deferred("medir")
@@ -19,7 +18,7 @@ func medir() -> void:
 	var pecas := []
 	var atualizacao := []
 	var chao := []
-	var fonte := Art.tex("sprites/interior_celeiro_f1").get_image()
+	var amostra:=w._servico.cocho.texture.get_image().get_data()
 	for i in 3:
 		var antes := Time.get_ticks_usec()
 		var t := w._compoe_grama(s.lay)
@@ -27,9 +26,10 @@ func medir() -> void:
 		chao.append(Time.get_ticks_usec()-antes)
 	for i in 101:
 		var inicio := Time.get_ticks_usec()
-		var sp := Servico.new()._peca(w.mundo,fonte,Rect2i(18,94,39,24),Vector2(318,132))
+		var madeira:=Servico._madeira_cocho()
 		pecas.append(Time.get_ticks_usec()-inicio)
-		sp.free()
+		assert(madeira.get_size()==Vector2(32,11))
+		assert(madeira.get_image().get_data()==amostra)
 		inicio = Time.get_ticks_usec()
 		w.atualizar(0.025)
 		atualizacao.append(Time.get_ticks_usec()-inicio)
