@@ -22428,7 +22428,8 @@
    "ledger_id": "H2_abrigo_aves_mm43",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
+   "status": "reprovado",
+   "decisao_mm44": "Jarbas por delegação de Yan. Fora do APK e de referências. Telha grande, repetição, vermelho claro e cocho ilegível.",
    "note": "Chicken coop of warm weathered hardwood, long wall facing the viewer straight on in orthographic front elevation. Broad "
   },
   "candidatos/mm43/copa_citrus_mm43": {
@@ -22440,7 +22441,8 @@
    "ledger_id": "H2_copa_citrus_mm43",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
+   "status": "reprovado",
+   "decisao_mm44": "Jarbas por delegação de Yan. Fora do APK e de referências. Luzes confundidas com frutos após a colheita.",
    "note": "One mature Madagascar citrus orange tree without fruit, broad irregular asymmetric crown, lower branch on the left and a"
   },
   "candidatos/mm44/citros_jovem_mm44": {
@@ -22452,7 +22454,8 @@
    "ledger_id": "H2_citros_jovem_mm44",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
+   "status": "reprovado",
+   "decisao_mm44": "Jarbas por delegação de Yan. Fora do APK e de referências. Largura de 26 px abaixo do mínimo de 28. Não esticar.",
    "note": "A single young Madagascar sweet orange sapling, slim upright cinnamon trunk with a fork and very short compact root at b"
   },
   "candidatos/mm44/cobertura_baia_mm44": {
@@ -22464,7 +22467,8 @@
    "ledger_id": "H2_cobertura_baia_mm44",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
+   "status": "reprovado",
+   "decisao_mm44": "Jarbas. Retalho alaranjado sem junção com a água superior. Fora do APK e de referências.",
    "note": "One open-sided small lean-to shelter for hens. A shallow single slope roof of muted terracotta tiles with a thick shaded"
   }
  },

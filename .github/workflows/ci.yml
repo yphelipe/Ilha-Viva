@@ -139,6 +139,11 @@ jobs:
           for idade in jovem adulta; do
             for escala in 1 2; do test -s "$MM44_OUT/mm44_${idade}_${escala}x.png"; done
           done
+          export MM44_OUT="$MM44_OUT/revisao"
+          mkdir -p "$MM44_OUT"
+          timeout 140 xvfb-run -a "$GODOT" --path godot --resolution 1152x648 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/revisao_mm44.gd" 2>&1 | tee "$MM44_OUT/ensaio.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$MM44_OUT/ensaio.log"; then exit 1; fi
+          grep -qx REVISAO_MM44_OK "$MM44_OUT/ensaio.log"
       - name: "MM40B | Luzes de entrada, lâmina da água, porteira e manejo"
         run: |
           export AGUA_OUT="$GITHUB_WORKSPACE/qa_out/mm40b"

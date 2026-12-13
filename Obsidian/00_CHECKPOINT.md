@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM44 | Revisão após dc4c588
+
+Yan delegou a direção e a decisão artística a Jarbas. Não esperar triagem de Yan. Executar diretamente frentes maiores, com identidade própria e qualidade técnica e visual no mínimo equivalente às referências. [Quatro reprovações e provas para Jarbas](MM44_REVISAO.md). Esta decisão prevalece sobre os checkpoints históricos.
+
 ## MM44 | Terreiro e idade da laranjeira
 
 Branch `novo-rpg/mm17-android-boot-mm44-pomar` a partir de 16f897c. Jarbas incorporado em 0d940f2. Produção 9b7d3ad e 3e6cdd5, implementação 715f158. [Testes, comparação e pendências](MM44_POMAR.md). Saldo 824,6. Manter as quatro amostras MM43–44 fora do jogo até decisão visual de Yan.

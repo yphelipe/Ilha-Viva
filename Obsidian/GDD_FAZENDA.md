@@ -654,3 +654,7 @@ Na frente do galinheiro, use a mão diretamente na porta para pegar ovos. Repeti
 ## MM44 | Ler o resultado do manejo
 
 Coletar ovos e laranjas informa a quantidade que entrou. O duplo toque no mesmo alvo preserva a confirmação por 300 ms. Depois, toque de mão na árvore já colhida consulta a próxima safra. Para incubar, termine a alimentação, confira a vaga e use A na porta quando aparecer a ação. A porta tocada diretamente continua dedicada à coleta. O cocho tem uma faixa de palha de 16×3 e só acende por completo com as porções das adultas e dos pintinhos atendidas. A [progressão visual](MM44_POMAR.md) continua em avaliação externa. Nenhuma mudança de idade no save.
+
+## MM44 | Direção delegada
+
+Jarbas responde pela direção e pelo aceite artístico por delegação de Yan. [Decisões da revisão](MM44_REVISAO.md). Os quatro originais permanecem fora do jogo.

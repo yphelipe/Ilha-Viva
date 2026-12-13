@@ -13,7 +13,7 @@ func original44(id:String) -> Texture2D:
 	var man: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://art/MANIFEST.json")).assets
 	var a: Dictionary=man["candidatos/mm44/"+id+"_mm44"]
 	var caminho:=OS.get_environment("MM43_RAIZ").path_join(a.file)
-	assert(a.status=="candidato" and FileAccess.get_sha256(caminho)==a.sha256)
+	assert(a.status=="reprovado" and FileAccess.get_sha256(caminho)==a.sha256)
 	return ImageTexture.create_from_image(Image.load_from_file(caminho))
 
 func preparar():

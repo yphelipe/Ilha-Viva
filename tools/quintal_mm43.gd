@@ -58,10 +58,14 @@ const POSICOES := [
 	Vector2i(4,24),Vector2i(11,25),Vector2i(21,24),Vector2i(28,27)
 ]
 
+func suporte_safra(original:Image) -> Image:
+	return original
+
 func laranjeira():
 	var tx:=textura("copa_citrus")
 	assert(tx.get_size()==Vector2(46,55))
 	var original:=tx.get_image()
+	var suporte:=suporte_safra(original)
 	var cheia:=W.Art.tex("sprites/arvore_fruta_f1").get_image()
 	var vazia:=W.Art.tex("sprites/arvore_fruta_f2").get_image()
 	var arvore: Dictionary
@@ -86,6 +90,8 @@ func laranjeira():
 						continue
 					var alvo: Vector2i=POSICOES[i]+Vector2i(x,y)
 					assert(original.get_pixelv(alvo).a>0.9,"fruta fora da copa "+str(i))
+					if suporte.get_pixelv(alvo)==cheia.get_pixelv(p):
+						continue
 					copa.set_pixelv(alvo,cheia.get_pixelv(p))
 					total+=1
 			assert(total>0)
@@ -182,7 +188,8 @@ func textura(nome:String) -> Texture2D:
 	var man: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://art/MANIFEST.json")).assets
 	var a: Dictionary=man["candidatos/mm43/"+nome+"_mm43"]
 	var caminho:=OS.get_environment("MM43_RAIZ").path_join(a.file)
-	assert(a.status=="candidato" and FileAccess.get_sha256(caminho)==a.sha256)
+	# Arquivo histórico da comparação, nunca carregado no jogo.
+	assert(a.status=="reprovado" and FileAccess.get_sha256(caminho)==a.sha256)
 	var original:=Image.load_from_file(caminho)
 	var regua: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/regua_escala.json"))
 	var faixa: Dictionary=regua.classes["galinheiro" if nome=="abrigo_aves" else "arvore"]
