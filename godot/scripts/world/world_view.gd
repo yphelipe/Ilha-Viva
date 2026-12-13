@@ -324,7 +324,11 @@ func iniciar(s: Object) -> void:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
-	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
+	var terreiro := Node2D.new()
+	terreiro.y_sort_enabled = true
+	mundo.add_child(terreiro)
+	objetos_nodes["servico_quintal"] = terreiro
+	_servico.montar(terreiro, terreno, _acabamentos(), sim.lay)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
