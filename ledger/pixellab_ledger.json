@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 821.5999999999999,
- "balance_verified_at": "2026-12-13T14:28:00.509221+00:00",
+ "balance_verified": 818.5999999999999,
+ "balance_verified_at": "2026-12-13T14:34:34.999348+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -7686,6 +7686,54 @@
    "job_id": "H2_casa_redes_mm48:sync",
    "actual": 1.0,
    "balance_after": 821.5999999999999
+  },
+  {
+   "id": "H2_portico_redes_mm48",
+   "lot": "H2",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "An unfinished beachfront carpentry pavilion frame. Front elevation looking straight south at a wide rectangular frame. F",
+   "balance_before": 821.5999999999999,
+   "created": "2026-12-13T14:30:07.197647+00:00",
+   "job_id": "H2_portico_redes_mm48:sync",
+   "actual": 1.0,
+   "balance_after": 820.5999999999999
+  },
+  {
+   "id": "H3_cavalete_redes_mm48",
+   "lot": "H3",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "Single wooden fish curing rack from the front, straight on. Empty rectangular taut woven sisal net suspended within a lo",
+   "balance_before": 820.5999999999999,
+   "created": "2026-12-13T14:33:30.164579+00:00",
+   "job_id": "H3_cavalete_redes_mm48:sync",
+   "actual": 1.0,
+   "balance_after": 819.5999999999999
+  },
+  {
+   "id": "H2_cofo_redes_mm48",
+   "lot": "H2",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "One squat open Malagasy fishing creel, a round deep basket handwoven from tan raffia reeds, foreshortened dark oval open",
+   "balance_before": 819.5999999999999,
+   "created": "2026-12-13T14:34:19.176412+00:00",
+   "job_id": "H2_cofo_redes_mm48:sync",
+   "actual": 1.0,
+   "balance_after": 818.5999999999999
   }
  ],
  "verificacao_mm27": {

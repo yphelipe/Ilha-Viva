@@ -22543,6 +22543,42 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "Malagasy fishing net workshop, long open-sided timber pavilion facing directly south. Straight horizontal roof ridge, br | MM48 triagem a 1x. Telhado chapado, textura de fibra ausente, bancada sem função legível. Não gerar variantes."
+  },
+  "rejeitados/mm48/portico_redes_mm48": {
+   "file": "art_rejeitados/mm48/portico_redes_mm48.png",
+   "w": 48,
+   "h": 47,
+   "sha256": "869fb6bd3996056e79d9eaceca7b7070abc113e8fe66a38b6b0a0cd6c4cbe2b0",
+   "pixellab_job": "H2_portico_redes_mm48:sync",
+   "ledger_id": "H2_portico_redes_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "An unfinished beachfront carpentry pavilion frame. Front elevation looking straight south at a wide rectangular frame. F | MM48 Largura de 48 para vão de 96 e baixo contraste frontal."
+  },
+  "rejeitados/mm48/cavalete_redes_mm48": {
+   "file": "art_rejeitados/mm48/cavalete_redes_mm48.png",
+   "w": 44,
+   "h": 33,
+   "sha256": "55bfe8d9b7a88a2ef006d8858fa8b4017849c97e7c102e4bd907dacc3a2ec539",
+   "pixellab_job": "H3_cavalete_redes_mm48:sync",
+   "ledger_id": "H3_cavalete_redes_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Single wooden fish curing rack from the front, straight on. Empty rectangular taut woven sisal net suspended within a lo | MM48 Base e barra inclinadas em diagonal, sem apoio coplanar com a fachada."
+  },
+  "candidatos/mm48/cofo_redes_mm48": {
+   "file": "art_candidatos/mm48/cofo_redes_mm48.png",
+   "w": 28,
+   "h": 28,
+   "sha256": "5dc7a0a5d30cde66e9a830f7d74986c9dc429975d40832303f9395d4496575ae",
+   "pixellab_job": "H2_cofo_redes_mm48:sync",
+   "ledger_id": "H2_cofo_redes_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One squat open Malagasy fishing creel, a round deep basket handwoven from tan raffia reeds, foreshortened dark oval open"
   }
  },
  "verificacao_mm27": {

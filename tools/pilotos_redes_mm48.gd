@@ -19,6 +19,8 @@ func rodar():
 	s.minute=640
 	s.clima="sol"
 	s.pos=F._centro(Vector2i(88,63))
+	if im.get_width()<48:
+		s.pos=F._centro(Vector2i(90,63))
 	s.facing="cima"
 	root.add_child(w)
 	w.iniciar(s)
@@ -43,6 +45,8 @@ func rodar():
 		root.size=Vector2i(576,324)*zoom
 		await process_frame
 		w.atualizar(0.15)
+		if w.objetos_nodes.has("casa_redes"):
+			w.objetos_nodes.casa_redes.hide()
 		w.camera.force_update_scroll()
 		await process_frame
 		await RenderingServer.frame_post_draw
