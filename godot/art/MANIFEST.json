@@ -22418,6 +22418,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "one small tortoiseshell village cat on all fours, ginger eyebrow, charcoal and cream coat with white socks, green eyes,  | Triagem conjunta nativa MM34-C. porte excessivo para o conjunto e recorte fragmentado. Sem derivação ou animação."
+  },
+  "candidatos/mm43/abrigo_aves_mm43": {
+   "file": "art_candidatos/mm43/abrigo_aves_mm43.png",
+   "w": 94,
+   "h": 75,
+   "sha256": "25308ff48276f0fa275bb107ccbdc052e223baaaec0074334422789864e6c014",
+   "pixellab_job": "H2_abrigo_aves_mm43:sync",
+   "ledger_id": "H2_abrigo_aves_mm43",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Chicken coop of warm weathered hardwood, long wall facing the viewer straight on in orthographic front elevation. Broad "
   }
  },
  "verificacao_mm27": {
