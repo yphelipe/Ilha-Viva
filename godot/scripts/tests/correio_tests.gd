@@ -18,8 +18,8 @@ func _init() -> void:
 
 func rodar() -> void:
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(C.ARQUIVO))
-	check(C.validar_catalogo(raw) == "" and raw.cartas.filter(func(c): return not c.has("origem")).size() == 27,"vinte e sete cartas comuns válidas")
-	check(raw.cartas.size() == 31,"mais duas cartas pessoais para cada origem")
+	check(C.validar_catalogo(raw) == "" and raw.cartas.filter(func(c): return not c.has("origem")).size() == 35,"trinta e cinco cartas comuns válidas")
+	check(raw.cartas.size() == 39,"mais duas cartas pessoais para cada origem")
 	var ruim: Dictionary = raw.duplicate(true)
 	ruim.cartas[0].anexo = {"item_inexistente":1}
 	check(C.validar_catalogo(ruim) != "","anexo inexistente recusado")
@@ -115,3 +115,4 @@ func rodar() -> void:
 	if falhas == 0:
 		print("CORREIO_OK")
 	quit(0 if falhas == 0 else 1)
+

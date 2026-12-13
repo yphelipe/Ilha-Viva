@@ -91,6 +91,21 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM42 | Do terreiro à vila, receitas e retomada no dia seguinte"
+        run: |
+          mkdir -p qa_out/mm42
+          export PISO_LAGO_OUT="$GITHUB_WORKSPACE/qa_out/mm42"
+          for caso in toques_mm42 cartas_mm42 falas_mm42 receitas_mm42; do
+            timeout 100 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/$caso.gd" 2>&1 | tee -a qa_out/mm42/rotina.log
+          done
+          for pessoa in feminino masculino; do
+            ROTA_AVATAR="$pessoa" timeout 120 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/partida_mm40.gd" 2>&1 | tee -a qa_out/mm42/rotina.log
+            grep -q "^AMANHECER_MM42_OK $pessoa dia=69 ovos=2" qa_out/mm42/rotina.log
+          done
+          for selo in 'TOQUES_MM42_OK cancelamentos=8 repeticoes=2' 'FALAS_MM42_OK 15' 'RECEITAS_MM42_OK' 'CARTAS_MM42_OK'; do
+            grep -Fxq "$selo" qa_out/mm42/rotina.log
+          done
+          if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" qa_out/mm42/rotina.log; then exit 1; fi
       - name: "MM40B | Luzes de entrada, lâmina da água, porteira e manejo"
         run: |
           export AGUA_OUT="$GITHUB_WORKSPACE/qa_out/mm40b"
@@ -109,6 +124,7 @@ jobs:
             if [ "$caso" = partida_mm40 ]; then tam=1170x540; fi
             QUINTAL_OUT="$AGUA_OUT" timeout 150 xvfb-run -a "$GODOT" --path godot --resolution "$tam" --rendering-driver opengl3 --audio-driver Dummy -s "$GITHUB_WORKSPACE/tools/$caso.gd" 2>&1 | tee -a mm40b.log
           done
+          grep -qx 'POMAR_SAFRA_OK 6' mm40b.log
           grep -qx CERCA_MM40B_OK mm40b.log
           grep -qx "LOTE_MM40B_OK 270" mm40b.log
           grep -qx DESVIO_MM40C_OK mm40b.log
@@ -135,6 +151,7 @@ jobs:
       - name: "MM39B | Caminhos, canteiros, leitura do HUD e margem da lagoa"
         run: |
           mkdir -p qa_out/mm39b
+          export PISO_LAGO_OUT="$GITHUB_WORKSPACE/qa_out/mm42"
           export CAMINHOS_OUT="$GITHUB_WORKSPACE/qa_out/mm39b"
           for caso in hud_leitura piso_lago passagens_roca; do
             timeout 120 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s "res://scripts/tests/${caso}_tests.gd" 2>&1 | tee -a mm39b.log

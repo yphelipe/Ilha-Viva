@@ -583,7 +583,13 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
 				if vertices.has(Vector2i(i,j)) and not pedras.is_empty():
 					var kp := _chave_tile({},i,j,pedra)
-					base.blend_rect(pedras[kp],Rect2i(0,0,T,T),pos)
+					# Uma junta pode tocar quatro células. Mesmo a borda da
+					# pedra deve ficar fora do terreno que virou plantio.
+					for canto in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
+						if L.terreno(Vector2i(i,j) - Vector2i.ONE + canto) == "f":
+							continue
+						var recorte := Rect2i(Vector2i(canto) * (T/2),Vector2i(T/2,T/2))
+						base.blend_rect(pedras[kp],recorte,pos + recorte.position)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
 				if not _agua_img.has(kw):

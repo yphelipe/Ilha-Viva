@@ -1,5 +1,5 @@
 extends SceneTree
-## A trilha até a água e a ampliação da roça compartilham o mesmo espaço.
+## A trilha contorna o plantio assim que a ampliação ocupa o antigo acesso.
 const F = preload("res://scripts/sim/farm_sim.gd")
 const World = preload("res://scripts/world/world_view.gd")
 const T := 16
@@ -53,7 +53,19 @@ func rodar() -> void:
 			exigir(antes.is_empty() or antes==recorte.get_data(),"A trilha reaparece ao voltar à roça inicial")
 			antes = recorte.get_data()
 		else:
-			exigir(World.Servico.trilha_lago(s.lay).is_empty(), "Roça ampliada sem piso de pedra")
+			var desvio := World.Servico.trilha_lago(s.lay)
+			exigir(desvio.size()==9, "Acesso pelo sul com a roça ampliada")
+			for c: Vector2i in desvio:
+				var centro := c*T + Vector2i(8,8)
+				var cor := base.get_pixelv(centro)
+				exigir(not area.has_point(centro) and s.lay.terreno(c) in ["g","p"], "Trilha fora do cultivo "+str(c))
+				exigir(cor.r > cor.g and not s.lay.bloqueada(c), "Passagem livre e visível "+str(c))
+			for x in range(21*T+8,26*T+9):
+				var cor := base.get_pixel(x,17*T+8)
+				exigir(cor.r > cor.g, "Corte na passagem sul, x="+str(x))
+			for y in range(15*T+8,17*T+9):
+				var cor := base.get_pixel(21*T+8,y)
+				exigir(cor.r > cor.g, "Corte na curva sul, y="+str(y))
 			exigir(base.get_region(area).get_data()==w._compoe_grama(s.lay).get_image().get_region(area).get_data(), "Mesma roça ao atualizar em jogo e ao reconstruir")
 		var pasta := OS.get_environment("PISO_LAGO_OUT")
 		if pasta!="":

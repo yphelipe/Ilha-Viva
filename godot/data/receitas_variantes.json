@@ -218,6 +218,66 @@
         }
       ],
       "dica": "Coleta nível 3"
+    },
+    {
+      "id": "truta_pomar",
+      "saida": "molho_peixe",
+      "rotulo": "Truta ao molho de laranja",
+      "cat": "cozinhar",
+      "ing": {
+        "truta": 1,
+        "laranja": 1
+      },
+      "grupos": [
+        {
+          "nome": "Guarnição",
+          "qtd": 1,
+          "opcoes": [
+            "milho",
+            "mandioca",
+            "abobora"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "pesca",
+          "min": 2
+        }
+      ],
+      "dica": "Pesca nível 2"
+    },
+    {
+      "id": "sopa_cremosa",
+      "saida": "sopa_tomate",
+      "rotulo": "Sopa cremosa de tomate",
+      "cat": "cozinhar",
+      "ing": {
+        "tomate": 1,
+        "leite": 1
+      },
+      "grupos": [
+        {
+          "nome": "Base do creme",
+          "qtd": 1,
+          "opcoes": [
+            "milho",
+            "mandioca",
+            "batata_doce"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "culinaria",
+          "min": 3
+        }
+      ],
+      "dica": "Culinária nível 3"
     }
   ]
 }

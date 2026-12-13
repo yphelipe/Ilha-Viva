@@ -468,6 +468,201 @@
           "min": 1
         }
       ]
+    },
+    {
+      "id": "lucia_toalha",
+      "remetente": "Lúcia",
+      "titulo": "A toalha azul",
+      "texto": "Minha mãe bordava uma flor na toalha azul a cada primavera. Eu mal sei pregar botão. Minhas flores vão pra salada. Lá em casa são três flores e um nabo. Se sobrar um da colheita, experimente.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            0
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 7
+        },
+        {
+          "tipo": "estatistica",
+          "id": "colher",
+          "min": 3
+        }
+      ]
+    },
+    {
+      "id": "bento_goteira",
+      "remetente": "Bento",
+      "titulo": "Um furo no telhado",
+      "texto": "Contei cinco goteiras na oficina. Fechei quatro. A quinta cai bem no meu balde. Já que a chuva molha até o canteiro que você acabou de abrir, deixe o regador de lado e poupe o braço.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            0
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 15
+        },
+        {
+          "tipo": "estatistica",
+          "id": "regar",
+          "min": 3
+        },
+        {
+          "tipo": "climas",
+          "valores": [
+            "chuva"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teo_fita",
+      "remetente": "Teo",
+      "titulo": "A fita de medir",
+      "texto": "Na Festa da Pescaria, a história do meu primeiro peixe cresce um palmo por ano. Lúcia agora leva uma fita de medir. Dia 14 do verão, os peixes na caixa de remessa ganham um bônus de 25%.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            1
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 29
+        },
+        {
+          "tipo": "estatistica",
+          "id": "pescou",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "id": "bento_bolso",
+      "remetente": "Bento",
+      "titulo": "Serragem e laranja",
+      "texto": "Fui buscar um prego no bolso e tirei uma laranja. A oficina inteira ficou cheirando a pomar. Leve uma na caminhada se quiser recuperar energia. No inverno, as laranjeiras descansam.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            1
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 39
+        },
+        {
+          "tipo": "estatistica",
+          "id": "colher_fruta",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "ria_tamarindo",
+      "remetente": "Ria",
+      "titulo": "A folha da página oito",
+      "texto": "Uma folha de tamarindo passou o verão marcando a página oito do meu caderno. As de outono têm outro destino. Perto da cerca do pasto, junte folhas à mão. Elas viram resíduos para a composteira.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            2
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 57
+        },
+        {
+          "tipo": "estatistica",
+          "id": "colher",
+          "min": 6
+        },
+        {
+          "tipo": "estatistica",
+          "id": "pescou",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "id": "lucia_mancha",
+      "remetente": "Lúcia",
+      "titulo": "Uma flor vermelha",
+      "texto": "Pinguei sopa na toalha azul. Agora tem uma flor vermelha entre as bordadas. Se quiser fazer a sopa, use dois tomates e um nabo. A parte de derrubar na toalha pode pular.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            2
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 66
+        },
+        {
+          "tipo": "estatistica",
+          "id": "cozinhou",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "teo_correnteza",
+      "remetente": "Teo",
+      "titulo": "O barulho da água",
+      "texto": "No inverno, pesco de ouvido. Quando a lagoa congela, sigo o som da água na Mata. A correnteza a nordeste continua aberta. Leve a vara pra lá e deixe a lagoa descansar.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            3
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 87
+        },
+        {
+          "tipo": "estatistica",
+          "id": "pescou",
+          "min": 3
+        }
+      ]
+    },
+    {
+      "id": "bento_cadeira",
+      "remetente": "Bento",
+      "titulo": "Mais uma cadeira",
+      "texto": "Lúcia pediu uma cadeira a mais pra mesa da toalha azul. Perguntei pra quem. Ela falou seu nome. Se o frio apertar, dois nabos e um ovo dão um ensopado daqueles que esquentam até os pés.",
+      "condicoes": [
+        {
+          "tipo": "estacoes",
+          "valores": [
+            3
+          ]
+        },
+        {
+          "tipo": "dia",
+          "min": 100
+        },
+        {
+          "tipo": "estatistica",
+          "id": "ovos",
+          "min": 2
+        }
+      ]
     }
   ]
 }

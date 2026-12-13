@@ -569,6 +569,62 @@ func tier(id: String) -> String:
 func _ganha(id: String, n: int) -> void:
 	amizades[id].pontos = clampi(int(amizades[id].pontos) + n, 0, PONTOS_MAX)
 
+## O morador comenta sinais visíveis no mapa, sem criar flags no save.
+## Cada mudança rende um comentário próprio de cada morador.
+const QUINTAL := {
+	"porteira": {
+		"teo": "Abriu a porteira? Bom. Minha vara sempre enroscava ali.",
+		"bento": "Abriu a porteira com uma mão só? Acertei a dobradiça!",
+		"lucia": "Com a porteira aberta, aposto que uma galinha chega à loja antes de mim."
+	},
+	"pedra": {
+		"teo": "Tirou a pedra da margem? Era meu banco. Tudo bem... cabem dois agora.",
+		"bento": "Aquela pedra da lagoa que você tirou dava um bom peso de bancada.",
+		"lucia": "Você tirou a pedra da lagoa! Já perdi dois ovos tropeçando nela."
+	},
+	"roca": {
+		"teo": "A roça chegou à lagoa. Se ouvir um assobio por ali, sou eu.",
+		"bento": "Medi sua roça nova em passos. Meu pai media tudo assim.",
+		"lucia": "Vi os canteiros novos. Vou ter que escrever menor no caderno!"
+	},
+	"irrigacao": {
+		"teo": "O barulho do gotejo parece peixe beliscando a isca. Fico de olho.",
+		"bento": "O apoio do seu reservatório deu trabalho. Água pesa mais do que parece.",
+		"lucia": "Agora que tem gotejo, sobra um tempinho pro café depois que eu fechar?"
+	},
+	"cabana": {
+		"teo": "A cabana ganhou telhado. Agora dá pra esperar a chuva passar por lá.",
+		"bento": "Na reforma da cabana, salvei a viga onde meu pai gravou as iniciais.",
+		"lucia": "Voltei a passar pela cabana reformada. Tinha saudade do cheiro de lenha."
+	}
+}
+
+func _prosa_quintal(id: String, rodada: int, normal: String) -> String:
+	if id not in ["teo","lucia","bento"] or lay == null:
+		return normal
+	var reformada: bool = lay.cond_fn.is_valid() and lay.ativo("cabana") and not lay.ativo("ruina")
+	# Bento não pede para reformar uma cabana já entregue.
+	if reformada and id == "bento" and "cabana" in normal:
+		return QUINTAL.cabana.bento
+	# Uma lembrança a cada três conversas, começando no reencontro.
+	if rodada % 3 != 1:
+		return normal
+	var assuntos: Array[String] = []
+	if lay.porteira_aberta:
+		assuntos.append("porteira")
+	if lay.cond_fn.is_valid() and not lay.ativo("pedra2"):
+		assuntos.append("pedra")
+	if lay.terreno(Vector2i(22,15)) == "f":
+		assuntos.append("roca")
+	if lay.gatilho(Vector2i(16,14)).get("tipo","") == "reservatorio":
+		assuntos.append("irrigacao")
+	if reformada:
+		assuntos.append("cabana")
+	if assuntos.is_empty():
+		return normal
+	var tema: String = assuntos[floori(rodada / 3.0) % assuntos.size()]
+	return QUINTAL[tema][id]
+
 ## Conversa: 1a do dia rende +20. A fala depende de amizade, clima e estacao (determinista por dia, sem repetir a anterior de forma obvia).
 func conversar(id: String, dia: int, estacao_idx: int, clima: String, feira_ev: Dictionary = {}) -> Dictionary:
 	var a: Dictionary = amizades[id]
@@ -587,6 +643,8 @@ func conversar(id: String, dia: int, estacao_idx: int, clima: String, feira_ev: 
 		texto = d.falas_clima[clima][0]
 	else:
 		texto = d.falas_estacao[estacao_idx][0]
+	if feira_ev.is_empty():
+		texto = _prosa_quintal(id, rodada, texto)
 	var ganhou: int = 0
 	if not bool(a.falou_hoje):
 		a.falou_hoje = true

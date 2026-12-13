@@ -114,7 +114,7 @@ func _ir(cat: String) -> void:
 			ing.append("%dx %s" % [int(r.ing[k]) * lotes, String(Defs.ITENS[k].nome)])
 		var flex: bool = not r.get("grupos",[]).is_empty()
 		for grupo in r.get("grupos",[]):
-			ing.append("%dx %s (alternativas)" % [int(grupo.qtd)*lotes,grupo.nome])
+			ing.append("%dx %s" % [int(grupo.qtd)*lotes,grupo.nome])
 		var plano: Dictionary = sim.plano_receita(id,lotes,usar_despensa)
 		var quantidade: int = int(plano.get("qtd",1))
 		var qtd: String = " (x%d)" % quantidade if quantidade > 1 else ""
@@ -160,7 +160,14 @@ func _mostrar_flex(id: String) -> void:
 	var ouro := Color(1,0.86,0.45)
 	var verde := Color(0.73,0.94,0.84)
 	Estilo.rotulo(lista,fonte,Vector2(14,0),String(r.rotulo)+" · "+str(lotes)+" lote(s)",ouro)
-	Estilo.rotulo(lista,fonte,Vector2(14,12),"Prioridade: mochila, depois despensa. Confira os débitos:")
+	var origem := "Mochila e depois despensa" if usar_despensa else "Só mochila"
+	Estilo.rotulo(lista,fonte,Vector2(14,12),origem+" · Uso automático na ordem abaixo")
+	var papeis: Dictionary = {}
+	for item in r.ing:
+		papeis[item] = "Fixo ×%d" % (int(r.ing[item])*lotes)
+	for grupo in r.grupos:
+		for item in grupo.opcoes:
+			papeis[item] = "%s · %d no total" % [grupo.nome,int(grupo.qtd)*lotes]
 	var ids: Array = r.ing.keys()
 	for g in r.grupos:
 		ids.append_array(g.opcoes)
@@ -168,21 +175,24 @@ func _mostrar_flex(id: String) -> void:
 	for item in ids:
 		var m: int = int(flex_plano.get("mochila",{}).get(item,0))
 		var d: int = int(flex_plano.get("despensa",{}).get(item,0))
-		var t: String = "%s: %d mochila + %d despensa" % [Defs.ITENS[item].nome,m,d]
-		if m+d==0:
-			t += " · não utilizado"
-		Estilo.rotulo(lista,fonte,Vector2(14,y),t,verde if m+d>0 else Color(0.8,0.74,0.6))
+		var cor := verde if m+d>0 else Color(0.8,0.74,0.6)
+		Estilo.rotulo(lista,fonte,Vector2(14,y),papeis[item],cor)
+		Estilo.rotulo(lista,fonte,Vector2(146,y),Defs.ITENS[item].nome,cor)
+		var uso := "%d da mochila" % m
+		if usar_despensa:
+			uso += " + %d da despensa" % d
+		Estilo.rotulo(lista,fonte,Vector2(246,y),uso if m+d>0 else "Sem consumo",cor)
 		y+=12
-	var msg: String = "Saída: %d × %s" % [int(flex_plano.get("qtd",0)),Defs.ITENS[r.saida].nome]
+	var msg: String = "Rende %d × %s" % [int(flex_plano.get("qtd",0)),Defs.ITENS[r.saida].nome]
 	if not flex_plano.ok:
 		match String(flex_plano.motivo):
-			"receita_bloqueada": msg = "Aprenda: "+String(r.dica)
+			"receita_bloqueada": msg = "Requer "+String(r.dica)
 			"faltam_ingredientes": 
 				var faltas := PackedStringArray()
 				for k in flex_plano.faltam:
 					var nome_falta: String = String(Defs.ITENS[k].nome) if Defs.ITENS.has(k) else String(r.grupos[int(String(k).trim_prefix("grupo_"))].nome)
 					faltas.append("%d %s" % [int(flex_plano.faltam[k]),nome_falta])
-				msg = "Faltam: "+", ".join(faltas)
+				msg = "Faltam "+", ".join(faltas)
 			"limite_quantidade": msg = "Libere espaço na mochila."
 			_: msg = "Aproxime-se do fogão."
 	var l: Label = Estilo.rotulo(lista,fonte,Vector2(14,88),msg,verde if flex_plano.ok else Color(1,0.65,0.55))
