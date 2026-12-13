@@ -1,13 +1,16 @@
 extends Sprite2D
 ## Uma textura pequena sob o solo. Não repinta o atlas da ilha a cada toque.
 const Piso = preload("res://scripts/sim/passagens_roca.gd")
-const Art = preload("res://scripts/art.gd")
+const PisoRural = preload("res://scripts/world/piso_rural.gd")
 const T := 16
 const RECORTE := Rect2i(3, 10, 16, 8)
 const VIZINHOS := [Vector2i.ONE, Vector2i.DOWN, Vector2i.RIGHT, Vector2i.ZERO]
 var _anterior := []
 var _tiles := {}
-var _terra: Image
+var _terra := PisoRural.new()
+var _assentadas := {}
+var _imagem: Image
+var _transicao := {}
 var _textura: ImageTexture
 
 func montar(materiais: Dictionary) -> void:
@@ -17,8 +20,7 @@ func montar(materiais: Dictionary) -> void:
 	use_parent_material = true
 	centered = false
 	_tiles = materiais.get("praca", {})
-	_terra = Art.tex("terrain/grass_dirt/uuuu").get_image()
-	_terra.convert(Image.FORMAT_RGBA8)
+	_imagem = Image.create(RECORTE.size.x * T, RECORTE.size.y * T, false, Image.FORMAT_RGBA8)
 
 static func pontos(linhas: Array, lay: Object) -> Dictionary:
 	var pontos_ativos := {}
@@ -30,8 +32,9 @@ static func pontos(linhas: Array, lay: Object) -> Dictionary:
 	# remessa e à lagoa. O extremo sul permanece livre em frente à cerca.
 	for x in Piso.COLUNAS:
 		var topo := Piso.AREA.position + Vector2i(x, 0)
-		if pontos_ativos.has(topo) and lay.terreno(topo + Vector2i(0,-2)) == "p":
-			_ligar(lay, pontos_ativos, topo, Vector2i.UP, 1)
+		if pontos_ativos.has(topo):
+			# A rua recua uma casa junto do segundo corredor (x=12).
+			_ligar(lay, pontos_ativos, topo, Vector2i.UP, 2)
 	for y in Piso.LINHAS:
 		var inicio := Piso.AREA.position + Vector2i(0, y)
 		for lado in [Vector2i.LEFT, Vector2i.RIGHT]:
@@ -47,10 +50,55 @@ static func _ligar(lay: Object, atuais: Dictionary, origem: Vector2i, direcao: V
 		if not RECORTE.has_point(c) or lay.bloqueada(c) or lay.terreno(c) not in ["p","g"] or not lay.gatilho(c).is_empty():
 			return
 		trecho.append(c)
-		if lay.terreno(c) == "p" or lay.terreno(c + direcao) == "p":
+		var alvo := c if lay.terreno(c) == "p" else c + direcao
+		if lay.terreno(alvo) == "p" and not lay.bloqueada(alvo) and lay.gatilho(alvo).is_empty():
 			for v in trecho:
 				atuais[v] = true
 			return
+
+# Nas ligações externas, o primeiro trecho ainda tem algumas pedras.
+# No segundo aparece apenas terra batida. Nunca adicionar laje onde o
+# jogador escolheu plantar, inclusive na diagonal da passagem.
+static func _com_pedra(c: Vector2i) -> bool:
+	return Piso.AREA.grow(1).has_point(c)
+
+func _pedra_gasta(id: String) -> Image:
+	if not _transicao.has(id):
+		var im: Image = _tiles[id].duplicate()
+		for y in T:
+			for x in T:
+				var cor := im.get_pixel(x, y)
+				cor.a *= 0.58
+				im.set_pixel(x, y, cor)
+		_transicao[id] = im
+	return _transicao[id]
+
+func _vertice(v: Vector2i, ativas: Dictionary, lay: Object) -> void:
+	var pedra := ""
+	var terra := ""
+	var ligacao := false
+	for d in VIZINHOS:
+		var c: Vector2i = v - d
+		var ativa := ativas.has(c)
+		ligacao = ligacao or (ativa and not Piso.AREA.has_point(c))
+		pedra += "u" if ativa and _com_pedra(c) else "l"
+		terra += "u" if ativa or lay.terreno(c) == "p" else "l"
+	var canto := (v - RECORTE.position) * T - Vector2i(8, 8)
+	var r := Rect2i(canto, Vector2i(T, T)).intersection(Rect2i(Vector2i.ZERO, _imagem.get_size()))
+	if r.has_area():
+		_imagem.fill_rect(r, Color(0,0,0,0))
+	var leito: Image = _terra.leito(terra) if ligacao else null
+	for d in VIZINHOS:
+		var c: Vector2i = v - d
+		if not ativas.has(c):
+			continue
+		var q: Vector2i = (Vector2i.ONE - d) * 8
+		var fonte := Rect2i(q, Vector2i(8, 8))
+		var externa := not Piso.AREA.has_point(c)
+		if externa and leito != null:
+			_imagem.blend_rect(leito, fonte, canto + q)
+		if _com_pedra(c):
+			_imagem.blend_rect(_pedra_gasta(pedra) if externa else _tiles[pedra], fonte, canto + q)
 
 func sincronizar(s: Object) -> void:
 	var linhas := Piso.ler(s)
@@ -60,29 +108,21 @@ func sincronizar(s: Object) -> void:
 	_anterior = chave
 	var ativas := pontos(linhas, s.lay)
 	visible = not ativas.is_empty()
-	if not visible:
-		return
-	var im := Image.create(RECORTE.size.x * T, RECORTE.size.y * T, false, Image.FORMAT_RGBA8)
+	# A grade dupla não se sobrepõe. Refazer só os quatro vértices de
+	# cada alteração, inclusive as ligações perdidas e a última pedra.
 	var vertices := {}
-	for c: Vector2i in ativas:
-		if s.lay.terreno(c) == "g":
-			im.blit_rect(_terra, Rect2i(0, 0, T, T), (c - RECORTE.position) * T)
-		for d in VIZINHOS:
-			vertices[c + d] = true
-	# Recortar por quadrante garante que nenhum pixel de pedra invade
-	# a célula vizinha ao lavrar, mesmo nas diagonais.
+	for grupo in [_assentadas, ativas]:
+		for c: Vector2i in grupo:
+			if ativas.has(c) != _assentadas.has(c):
+				for d in VIZINHOS:
+					vertices[c + d] = true
+	_assentadas = ativas
+	if vertices.is_empty():
+		return
 	for v: Vector2i in vertices:
-		var id := ""
-		for d in VIZINHOS:
-			id += "u" if ativas.has(v - d) else "l"
-		var canto := (v - RECORTE.position) * T - Vector2i(8, 8)
-		for d in VIZINHOS:
-			if not ativas.has(v - d):
-				continue
-			var q: Vector2i = (Vector2i.ONE - d) * 8
-			im.blend_rect(_tiles[id], Rect2i(q, Vector2i(8, 8)), canto + q)
+		_vertice(v, ativas, s.lay)
 	if _textura == null:
-		_textura = ImageTexture.create_from_image(im)
+		_textura = ImageTexture.create_from_image(_imagem)
 		texture = _textura
 	else:
-		_textura.update(im)
+		_textura.update(_imagem)

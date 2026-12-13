@@ -1085,11 +1085,23 @@ func atualizar(dt: float) -> void:
 	if tx != null:
 		jogador.offset = Apoio.deslocamento_acao(tx, _rig_jogador(), String(sim.facing)) if _anim_acao != "" else Apoio.deslocamento(tx)
 	jogador.position = pos_visual(sim.pos).round()
+	# A quina da mira marca o chão, não o alto das folhas. Apenas as copas
+	# entre a câmera e a raiz indicada cedem, sem mudar o pé nem a textura.
+	var foco := mira_solo.position + Vector2(8, 12)
 	for planta in cultivos_nodes.values():
 		var d: Vector2 = planta.position - jogador.position
 		var corpo: Sprite2D = planta.get_child(0)
 		var cobre: bool = sim.loc == "fazenda" and d.y > 0 and d.y < -corpo.position.y - corpo.offset.y and absf(d.x) < 13
-		planta.modulate.a = move_toward(planta.modulate.a, 0.44 if cobre else 1.0, dt * 6.0)
+		var opacidade := 0.44 if cobre else 1.0
+		var brilho := 1.0
+		if mira_solo.visible:
+			var delta: Vector2 = planta.position - foco
+			if delta == Vector2.ZERO:
+				brilho = 1.12
+			elif delta.y >= 0 and absf(delta.x) < corpo.texture.get_width() * 0.5 + 6.0 and delta.y < -corpo.position.y - corpo.offset.y + 3.0:
+				opacidade = minf(opacidade, 0.54)
+		var destino := Color(brilho, brilho, brilho, opacidade)
+		planta.modulate = planta.modulate.lerp(destino, clampf(dt * 12.0, 0.0, 1.0))
 	paisagem.atualizar(jogador.position,sim.loc == "fazenda",dt)
 	_servico.atualizar(sim)
 	_atualiza_galinhas(dt)

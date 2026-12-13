@@ -11,9 +11,10 @@ var vertices: Dictionary = {}
 var _anterior: Dictionary = {}
 # O sulco original permanece visível quando a água escurece a terra.
 # O atlas úmido contribui com detalhe, sem substituir a textura por faixas.
-const TERRA_UMIDA := Color(0.68, 0.69, 0.68)
+const TERRA_UMIDA := Color(0.58, 0.63, 0.71)
 const DETALHE_UMIDO := Color(1.0, 1.0, 1.0, 0.22)
 var _partida := {}
+var _juntas := {}
 var _fase := 1.0
 var _iniciado := false
 
@@ -56,63 +57,88 @@ static func chave_canto(mascara: int, i: int) -> int:
 func sincronizar(celulas: Dictionary) -> void:
 	if _iniciado and celulas == _anterior:
 		return
-	_partida = vertices
-	_fase = 0.0 if _iniciado else 1.0
+	# A malha guarda os comandos de desenho de cada junta. Na rega de
+	# uma célula só suas quatro junções precisam de transição.
+	for v: Vector2i in _partida:
+		_juntas[v].queue_redraw()
+	_partida.clear()
+	var proximos := mascaras(celulas)
+	for v: Vector2i in vertices:
+		if not proximos.has(v):
+			var antiga: Node2D = _juntas[v]
+			antiga.hide()
+			antiga.queue_free()
+			_juntas.erase(v)
+	for v: Vector2i in proximos:
+		var anterior: Vector2i = vertices.get(v, Vector2i.ZERO)
+		if anterior == proximos[v]:
+			continue
+		var junta: Node2D = _juntas.get(v)
+		if junta == null:
+			junta = Node2D.new()
+			junta.position = Vector2(v * T) - Vector2.ONE * (T / 2.0)
+			junta.use_parent_material = true
+			junta.draw.connect(_desenhar_junta.bind(v))
+			add_child(junta)
+		_juntas[v] = junta
+		if _iniciado:
+			_partida[v] = anterior
+		junta.queue_redraw()
+	_fase = 1.0 if _partida.is_empty() else 0.0
 	_iniciado = true
 	_anterior = celulas.duplicate()
-	vertices = mascaras(celulas)
-	queue_redraw()
+	vertices = proximos
 
 func atualizar(dt: float) -> void:
 	if _fase >= 1.0:
 		return
 	_fase = minf(1.0, _fase + dt / TRANSICAO)
+	for v: Vector2i in _partida:
+		_juntas[v].queue_redraw()
 	if _fase >= 1.0:
-		_partida = {}
-	queue_redraw()
+		_partida.clear()
 
-func _quadrante(camada: int, chave: int, p: Vector2, recorte: Rect2, cor: Color) -> void:
+func _quadrante(camada: int, chave: int, junta: Node2D, recorte: Rect2, cor: Color) -> void:
 	if chave == 0 or cor.a <= 0.0:
 		return
 	var tx := Art.tex(ATLAS[camada] + Materiais.CHAVES[chave])
 	if tx != null:
-		draw_texture_rect_region(tx, Rect2(p + recorte.position, recorte.size), recorte, cor)
+		junta.draw_texture_rect_region(tx, recorte, recorte, cor)
 
-func _draw() -> void:
+func _desenhar_junta(v: Vector2i) -> void:
+	var junta: Node2D = _juntas[v]
 	var t := smoothstep(0.0, 1.0, _fase)
 	var tamanho := Vector2.ONE * (T / 2.0)
 	for camada in 2:
-		for v: Vector2i in vertices:
-			var bits: Vector2i = vertices[v]
-			var chave := bits[camada]
-			if chave == 0:
+		var bits: Vector2i = vertices[v]
+		var chave := bits[camada]
+		if chave == 0:
+			continue
+		var antes: Vector2i = _partida.get(v, Vector2i.ZERO) if _fase < 1.0 else bits
+		if antes == bits and chave == 15 and bits.y in [0, 15]:
+			var tx := Art.tex(ATLAS[camada] + Materiais.CHAVES[chave])
+			if tx != null:
+				var cor := TERRA_UMIDA if bits.y == 15 else Color.WHITE
+				junta.draw_texture(tx, Vector2.ZERO, DETALHE_UMIDO if camada == 1 else cor)
+			continue
+		# Recorte nativo de 8 px, limitado à célula que recebeu a ação.
+		for i in 4:
+			var atual := chave_canto(chave, i)
+			if atual == 0:
 				continue
-			var p := Vector2(v * T) - tamanho
-			var antes: Vector2i = _partida.get(v, Vector2i.ZERO) if _fase < 1.0 else bits
-			if antes == bits and chave == 15 and bits.y in [0, 15]:
-				var tx := Art.tex(ATLAS[camada] + Materiais.CHAVES[chave])
-				if tx != null:
-					var cor := TERRA_UMIDA if bits.y == 15 else Color.WHITE
-					draw_texture(tx, p, DETALHE_UMIDO if camada == 1 else cor)
-				continue
-			# Recorte nativo de 8 px, limitado à célula que recebeu a ação.
-			for i in 4:
-				var atual := chave_canto(chave, i)
-				if atual == 0:
-					continue
-				var anterior := chave_canto(antes[camada], i)
-				var recorte := Rect2(Vector2(CANTOS[3 - i]) * tamanho, tamanho)
-				var cor := DETALHE_UMIDO
-				if camada == 0:
-					var inicio := TERRA_UMIDA if antes.y & (1 << i) else Color.WHITE
-					var fim := TERRA_UMIDA if bits.y & (1 << i) else Color.WHITE
-					cor = inicio.lerp(fim, t)
-				# Ao estender a fileira, a junta muda junto com a enxadada.
-				# O quadrante vizinho não troca de textura antes do contato.
-				if atual != anterior:
-					var velha := cor
-					if camada == 1:
-						velha.a *= 1.0 - t
-					_quadrante(camada, anterior, p, recorte, velha)
-					cor.a *= t
-				_quadrante(camada, atual, p, recorte, cor)
+			var anterior := chave_canto(antes[camada], i)
+			var recorte := Rect2(Vector2(CANTOS[3 - i]) * tamanho, tamanho)
+			var cor := DETALHE_UMIDO
+			if camada == 0:
+				var inicio := TERRA_UMIDA if antes.y & (1 << i) else Color.WHITE
+				var fim := TERRA_UMIDA if bits.y & (1 << i) else Color.WHITE
+				cor = inicio.lerp(fim, t)
+			# Ao estender a fileira, a junta muda junto com a enxadada.
+			# O quadrante vizinho não troca de textura antes do contato.
+			if atual != anterior:
+				var velha := cor
+				if camada == 1:
+					velha.a *= 1.0 - t
+				_quadrante(camada, anterior, junta, recorte, velha)
+				cor.a *= t
+			_quadrante(camada, atual, junta, recorte, cor)

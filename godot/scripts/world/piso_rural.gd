@@ -31,3 +31,20 @@ func tile(chave: String, roca: bool, inversao: int) -> Image:
 		im.flip_y()
 	atlas[id] = im
 	return im
+
+## Aproveitar o contorno irregular da trilha rural sem pintar quadrados de
+## grama sobre a vegetação sazonal. Não alterar o atlas compartilhado.
+func leito(chave: String) -> Image:
+	var id := "leito/" + chave
+	if not atlas.has(id):
+		var origem := tile(chave, false, 0)
+		if origem == null:
+			return null
+		var recorte: Image = origem.duplicate()
+		for y in recorte.get_height():
+			for x in recorte.get_width():
+				var c := recorte.get_pixel(x, y)
+				if c.g >= c.r:
+					recorte.set_pixel(x, y, Color.TRANSPARENT)
+		atlas[id] = recorte
+	return atlas[id]
