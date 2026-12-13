@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM40C | Saída lateral diante de uma ave · 13/12/2026
+
+Retomar em `novo-rpg/mm40c-passagem`, com a revisão de jogo `7a0697f` e o pacote `com.ynoviq.fazenda.passagem40c`. Esta é a candidata posterior à MM40B. O toque no chão passa a considerar a posição real dos pés na saída. Se uma ave ocupa o centro da célula, o personagem pode usar uma faixa lateral livre antes de se alinhar ao destino. Portas, cercas e animais conservam as respectivas colisões. Um bloqueio novo durante a marcha ainda pode exigir outro toque.
+
+[Provas e APK da MM40C](MM40C_PASSAGEM.md) · [Mudanças visuais da MM40B](MM40B_VARANDAS.md) · [83 referências](MM40B_83_REFERENCIAS.md) · [Missão MM41](MM41_MISSAO_CODEX.md). A missão está registrada, sem execução automática.
+
 ## MM40B | Luz, água, solo e acesso ao quintal · 13/12/2026
 
 Retomar pela ponta de `novo-rpg/mm40b-referencias`. A base é a MM40 de `70d875b`. O código do APK ARM64 está em `bf0f2bc`. As revisões `d0c1ebb` e `7328a57` mexem só nos ensaios e no fluxo de verificação. A pasta godot manteve a árvore `c4165c4619e71332c553168c49fcc28f843cd038`. Usar o [APK testado no Android 15](https://github.com/yphelipe/Ilha-Viva/actions/runs/49099907487/artifacts/16670054614). O identificador de teste é `com.ynoviq.fazenda.varanda40b`. A MM40 fica instalada separadamente, sem migração automática.

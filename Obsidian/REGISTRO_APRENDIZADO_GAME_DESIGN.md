@@ -360,3 +360,7 @@ A [análise de memória da MM30](MM30_MEMORIA_E_ENGENHARIA_REVERSA.md) sugeriu p
 Fonte de 13/12/2026, [catálogo das 83 imagens fornecidas por Yan](MM40B_83_REFERENCIAS.md). A 74 usa contraste local na entrada, 62 e 64 diferenciam profundidade e acesso, 03 e 52 distinguem manejo e circulação, 16 e 76 mostram que a área vazia também precisa ser legível. Inferência de projeto para o Ilha Viva, o jogador deve enxergar o destino antes do toque e uma mudança localizada depois.
 
 O ensaio [da MM40B](MM40B_VARANDAS.md) observou a soleira no mesmo minuto, conferiu o cocho durante a confirmação, testou a roça em quatro estados e leu um nabo regado do slot Android. A primeira iluminação dinâmica coincidiu com lentidão severa no emulador. O perfil local compartilhado passou no percurso seguinte. O intervalo de marcha ainda é alto sob renderização por software. O teste de cores passou a separar o cenário da madeira da interface e a medir a conversão das mesmas posições de verde para quente. Resultado técnico reproduzível nas capturas, com revisão artística e aparelho físico pendentes.
+
+## MM40C · 13/12/2026
+
+Na [partida com Lúcia](MM40C_PASSAGEM.md), a posição dos pés era válida e uma ave ocupava o centro de referência do caminho. Reproduzir a posição exata revelou um desvio lateral possível. Verificar os dois trechos pelo corpo inteiro antes de orientar o próximo passo. A confirmação exige saída livre, bloqueio das alternativas proibidas e chegada sem teletransporte. O teste com o analógico e o toque ao solo exercitam canais diferentes.

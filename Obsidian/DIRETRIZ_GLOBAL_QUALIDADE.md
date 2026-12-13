@@ -223,3 +223,7 @@ Comparar o mesmo terreno antes de lavrar, após plantar e após regar. Conservar
 ## MM40B · 13/12/2026
 
 Ao estudar uma captura, indicar o número da fonte, a observação e o que será verificado em jogo. Conservar câmera, hora e progresso na comparação entre versões. Separar controles de iluminação de comparações entre APKs. Julgar cor sazonal no cenário e medir a interface em testes próprios. Conferir o toque e a partida recarregada além da imagem. [Exemplos e limites](MM40B_VARANDAS.md).
+
+## MM40C · 13/12/2026
+
+Na [partida com Lúcia](MM40C_PASSAGEM.md), a posição dos pés era válida e uma ave ocupava o centro de referência do caminho. Reproduzir a posição exata revelou um desvio lateral possível. Verificar os dois trechos pelo corpo inteiro antes de orientar o próximo passo. A confirmação exige saída livre, bloqueio das alternativas proibidas e chegada sem teletransporte. O teste com o analógico e o toque ao solo exercitam canais diferentes.

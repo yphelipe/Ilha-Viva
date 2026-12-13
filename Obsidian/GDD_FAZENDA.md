@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM40C | Saída lateral diante de uma ave · 13/12/2026
+
+Retomar em `novo-rpg/mm40c-passagem`, com a revisão de jogo `7a0697f` e o pacote `com.ynoviq.fazenda.passagem40c`. Esta é a candidata posterior à MM40B. O toque no chão passa a considerar a posição real dos pés na saída. Se uma ave ocupa o centro da célula, o personagem pode usar uma faixa lateral livre antes de se alinhar ao destino. Portas, cercas e animais conservam as respectivas colisões. Um bloqueio novo durante a marcha ainda pode exigir outro toque.
+
+[Provas e APK da MM40C](MM40C_PASSAGEM.md) · [Mudanças visuais da MM40B](MM40B_VARANDAS.md) · [83 referências](MM40B_83_REFERENCIAS.md) · [Missão MM41](MM41_MISSAO_CODEX.md). A missão está registrada, sem execução automática.
+
 ## MM40B | A primeira enxadada e a volta à noite
 
 O jogador sai da casa e encontra um lote com trechos de relva. A cor de fundo sozinha não define se um ponto aceita cultivo. A mira e a informação de custo vêm da célula indicada. A enxada remove a pedra naquela posição e desenha o sulco. Plantar mantém o sulco e regar escurece a terra. O piso editável continua limitado às 60 células iniciais. As ampliações acrescentam duas faixas de dez a leste. Quando a faixa ocupa a antiga trilha, permanece o acesso à água por (26,15).

@@ -4,7 +4,11 @@
 
 Ao sair de casa, o jogador deve reconhecer onde dar ração, por onde passam as aves, onde começar a cavar e como chegar à água. Depois de uma semana, deve conseguir apontar no próprio lote o que mudou por causa das suas decisões. Entregue essa sequência jogável em Godot 4.6.3, offline, em Android ARM64 paisagem, com a identidade de Madagascar e sem combate.
 
-Em `yphelipe/Ilha-Viva`, abra uma branch de trabalho a partir da ponta de `novo-rpg/mm40b-referencias`. Registre a revisão inicial, confira a CI e preserve os trabalhos concorrentes. Mantenha a base e a principal intactas. Leia [AGENTS.md](../AGENTS.md), as duas skills de direção e arte ali indicadas, o [GDD](GDD_FAZENDA.md), a [retomada](00_RETOMADA_PROJETO.md), a [MM40](MM40_QUINTAL.md), o [estudo dos mapas](MM30_MEMORIA_E_ENGENHARIA_REVERSA.md) e o [catálogo das 83 imagens](MM40B_83_REFERENCIAS.md). Preencha a ficha de experiência da skill antes de alterar a cena.
+Em `yphelipe/Ilha-Viva`, abra uma branch de trabalho a partir da ponta de `novo-rpg/mm40c-passagem`. Registre a revisão inicial, confira a CI e preserve os trabalhos concorrentes. Mantenha a base e a principal intactas. Leia [AGENTS.md](../AGENTS.md), as duas skills de direção e arte ali indicadas, o [GDD](GDD_FAZENDA.md), a [retomada](00_RETOMADA_PROJETO.md), a [MM40](MM40_QUINTAL.md), o [estudo dos mapas](MM30_MEMORIA_E_ENGENHARIA_REVERSA.md) e o [catálogo das 83 imagens](MM40B_83_REFERENCIAS.md). Preencha a ficha de experiência da skill antes de alterar a cena.
+
+## Antes de alterar a circulação
+
+Confira a [correção de passagem](MM40C_PASSAGEM.md). Rode `tools/desvio_mm40c.gd` e `tools/toque_mm40c.gd` com a versão de Godot do projeto. Mantenha a saída entre aves quando uma delas ocupa parte da célula do jogador. Teste a situação inversa, com a ave entrando no caminho depois do toque. Se a trilha for interrompida, recalcule pelo pé atual, respeite o cancelamento pelo analógico e pare quando não houver saída segura. Confirme em uma cena com o bando em movimento. Não permita atalhos pela porteira fechada nem passagem automática por portas de interiores.
 
 ## Abra primeiro a mesma fazenda em dois estados
 
@@ -28,7 +32,7 @@ Para cada mudança, anote na ficha os números consultados, a pista visual obser
 | Onde virar para encher o regador? | 10, 18, 64, 70, 77 | Travessia nas duas direções com o lote original e ampliado |
 | Como encontrar a porta com pouca luz? | 12, 15, 27, 74 | Comparação com horário, personagem e câmera idênticos, com e sem luz local |
 
-A prova Android da MM40B segue a mesma célula em [mira](evidencias/mm40b/android/roca.png), [sulco](evidencias/mm40b/android/lavrar.png), [semente](evidencias/mm40b/android/plantar.png) e [rega](evidencias/mm40b/android/regar.png). Repita a sequência na primavera e no outono. Observe o contraste da semente sobre a terra úmida e verifique se a mira ainda indica o alvo numa fileira alta. As duas capturas técnicas mais importantes são [a cena ao sair de casa](evidencias/mm40b/android/fazenda.png) e [a edição das passagens depois de plantar](evidencias/mm40b/android/quintal_editado.png).
+A prova Android da MM40C segue a mesma célula em [mira](evidencias/mm40c/roca.png), [sulco](evidencias/mm40c/lavrar.png), [semente](evidencias/mm40c/plantar.png) e [rega](evidencias/mm40c/regar.png). Repita a sequência na primavera e no outono. Observe o contraste da semente sobre a terra úmida e verifique se a mira ainda indica o alvo numa fileira alta. Para conferir o estado anterior, use também as imagens da MM40B com [a cena ao sair de casa](evidencias/mm40b/android/fazenda.png) e [a edição das passagens depois de plantar](evidencias/mm40b/android/quintal_editado.png).
 
 ## 1. Galinheiro e casa na escala de jogo
 
