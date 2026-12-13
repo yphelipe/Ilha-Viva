@@ -639,10 +639,17 @@ func _itens_e_slots() -> void:
 	check(d.icone != null and d.sigla == "", "carpa PixelLab cabe no slot 32 em escala 1:1")
 	# MM10-4: icones PixelLab 32 por item - os aprovados cabem no slot em 1:1; os reprovados continuam com sigla (nunca arte ruim integrada)
 	var com_icone: Array = ["milho", "abobora", "laranja", "semente_milho", "semente_abobora", "nabo", "tomate", "ovo", "racao", "flor", "carpa", "bagre", "semente_tomate", "omelete", "ensopado", "salada", "truta_ervas", "bolinho_bagre", "sopa_tomate", "adubo", "truta", "caldo_peixe", "molho_peixe", "mandioca", "semente_mandioca", "madeira", "pedra", "farinha", "fuba", "achard", "batata_doce", "semente_batata_doce", "leite", "aloe", "semente_nabo", "queijo_fresco"]
-	for iid in Defs.ITENS:
+	for iid in ["semente_nabo","queijo_fresco"]:
+		var pilha:Dictionary=ItensUi.dados_slot(iid,12,true)
+		check(pilha.qtd==12 and pilha.icone!=null and pilha.icone.get_size()==(Vector2(24,24) if iid=="semente_nabo" else Vector2(22,20)), "ícone e quantidade de "+iid)
+		var curto:Dictionary=ItensUi.dados_slot(iid,12,false,Estilo.SLOT_COMPACTO)
+		check(curto.icone==null and curto.sigla==ItensUi.sigla(iid),"grade compacta sem recorte de "+iid)
+	for iid in com_icone:
 		var di: Dictionary = ItensUi.dados_slot(iid, 1)
-		check(iid in com_icone and di.icone != null and di.sigla == "", "icone PixelLab de %s cabe no slot (1:1)" % iid)
-	check(com_icone.size() == Defs.ITENS.size(), "todo item do jogo tem ícone na mochila")
+		check(di.icone != null and di.sigla == "", "icone PixelLab de %s cabe no slot (1:1)" % iid)
+	for iid in Defs.ITENS:
+		check(com_icone.count(iid)==1,"exatamente um ícone de inventário para "+iid)
+	check(com_icone.size()==Defs.ITENS.size(),"catálogo completo com %d ícones"%com_icone.size())
 	var compacto: Dictionary = ItensUi.dados_slot("carpa", 3, false, Estilo.SLOT_COMPACTO)
 	check(compacto.icone == null and compacto.sigla == "Crp", "catalogo compacto conserva fallback sem reamostrar")
 	var r: Rect2 = Rect2(10, 12, Estilo.SLOT_ITEM, Estilo.SLOT_ITEM)

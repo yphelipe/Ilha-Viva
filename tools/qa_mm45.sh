@@ -46,7 +46,9 @@ export VISTA50="$out/secador"
 mkdir -p "$VISTA50"
 provar vistas_secador_mm50 VISTAS_SECADOR_MM50_OK
 provar queijaria_mm50 QUEIJARIA_MM50_OK
-for caso in semana_vila_mm50 insumos_mm50; do
+provar semana_vila_mm50 SEMANA_VILA_MM50_OK
+for nome in escolhas lucia bento; do test -s "$VISTA50/semana_$nome.png"; done
+for caso in insumos_mm50; do
     log="$out/$caso.log"
     XDG_DATA_HOME="$dados/$caso" timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/$caso.gd" 2>&1 | tee "$log"
     grep -q "^${caso^^}_OK" "$log"
@@ -54,6 +56,12 @@ for caso in semana_vila_mm50 insumos_mm50; do
 done
 provar guia_queijaria_mm50 GUIA_QUEIJARIA_MM50_OK
 for pessoa in feminino masculino; do
+    tela=16x9
+    if [ "$pessoa" = masculino ]; then tela=alongada; fi
+    log="$out/partida_sete_dias-$pessoa.log"
+    ROTA_AVATAR="$pessoa" TELA_MM50="$tela" XDG_DATA_HOME="$dados/semana-$pessoa" timeout 110 "$GODOT" --headless --path godot -s "$PWD/tools/partida_sete_dias.gd" 2>&1 | tee "$log"
+    grep -q "^PARTIDA_SETE_DIAS_OK avatar=$pessoa dia=5 " "$log"
+    if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
     for oficina in queijaria secador; do
         caso="percurso_${oficina}_mm50"
         log="$out/$caso-$pessoa.log"

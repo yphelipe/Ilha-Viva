@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 import time
 from PIL import Image, ImageChops, ImageStat
-from percurso_android_mm35 import PACOTES_PROLOGOS, adb, preparar
+from percurso_android_mm35 import PACOTE_ATIVO, PACOTES_PROLOGOS, adb, conferir_caminhos, preparar
 
 def condicao(verdade, msg):
     if not verdade:
@@ -29,6 +29,10 @@ def ensaiar():
     # Teste já suspenso no passo de cultivo. Guardar o próprio slot
     # dessa máquina efêmera para que as aberturas sejam independentes.
     condicao((raiz/'percurso.json').is_file(),"O percurso anterior deve ter salvo o nabo")
+    if pacote == PACOTE_ATIVO:
+        # O emulador já voltou ao quintal. Verificar o slot novamente antes dos prólogos.
+        reaberto=json.loads(adb("exec-out","run-as",pacote,"cat","files/save_slot1.json"))
+        print("ANDROID_CAMINHOS_RETOMADA",conferir_caminhos(reaberto),flush=True)
     adb("shell","am","force-stop",pacote)
     adb("shell","run-as",pacote,"mv","files/save_slot1.json","files/qa_vida_livre.json")
     act=adb("shell","cmd","package","resolve-activity","--brief","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER",pacote).decode().strip().splitlines()[-1]

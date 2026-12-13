@@ -8,6 +8,7 @@ const Mats = preload("res://scripts/world/materiais_terreno.gd")
 const SLOT := "user://ensaio_canteiros_mm39b.json"
 var n := 0
 var erros := 0
+var gravacoes := 0
 var pasta := OS.get_environment("CAMINHOS_OUT")
 
 func _init() -> void:
@@ -44,7 +45,12 @@ func rodar() -> void:
 	m._ir("planejar")
 	await foto("planejar")
 	var original: Dictionary = s.para_dict()
-	toque(m.corpo.get_node("abrir_caminhos"))
+	var abrir:Button=m.corpo.get_node("abrir_caminhos")
+	toque(abrir)
+	toque(abrir)
+	checar(abrir.is_inside_tree() and abrir.disabled, "O botão dura até o fim do toque")
+	await process_frame
+	await process_frame
 	checar(m.aba == "caminhos" and s.para_dict() == original, "Abrir não altera a partida")
 	await foto("editor")
 	var botoes: Array = []
@@ -112,9 +118,41 @@ func rodar() -> void:
 	var parcial: Dictionary = s.para_dict().duplicate(true)
 	parcial.progresso.stats.erase("piso_roca_5")
 	checar(F.validar(parcial)!="", "Plano truncado")
+	m.gravar_caminhos = func(): return false
 	toque(m.corpo.get_node("voltar_caminhos"))
+	await process_frame
+	await process_frame
+	checar(m.aba=="caminhos" and m.caminhos_alterados and m.status.text.contains("Falha"),"Edição preservada se a gravação falhar")
+	m.gravar_caminhos = func():
+		gravacoes+=1
+		return s.salvar(SLOT)
+	toque(m.corpo.get_node("voltar_caminhos"))
+	await process_frame
+	await process_frame
 	checar(m.aba=="planejar","Voltar")
-	m.free()
+	checar(gravacoes==1 and not m.caminhos_alterados and copia.carregar(SLOT)=="" and Piso.ler(copia)==final,"Retorno salva uma vez antes da pausa")
+	m._ir("caminhos")
+	m._ir("diario")
+	checar(gravacoes==1,"Sem gravação para uma visita sem alterações")
+	m._ir("caminhos")
+	toque(m.corpo.get_node("padrao_1"))
+	toque(m.corpo.get_node("piso_6_12"))
+	m._ir("diario")
+	checar(m.aba=="diario" and gravacoes==2 and copia.carregar(SLOT)=="" and Piso.ler(copia)==[73,72,72,72,72,72],"Trocar de aba guarda o desenho alterado")
+	m._ir("caminhos")
+	toque(m.corpo.get_node("piso_6_12"))
+	m.gravar_caminhos = func(): return false
+	m.fechar_menu()
+	checar(not m.is_queued_for_deletion() and m.caminhos_alterados and m.aba=="caminhos", "Falha ao fechar mantém o desenho editável")
+	m.gravar_caminhos = func():
+		gravacoes+=1
+		return s.salvar(SLOT)
+	toque(m.corpo.get_node("piso_6_12"))
+	m.fechar_menu()
+	checar(m.is_queued_for_deletion() and gravacoes==3 and copia.carregar(SLOT)=="" and Piso.ler(copia)==[73,72,72,72,72,72] and copia.soil[alvo].molhado,"Fechar preserva o nabo e treze pedras antes de suspender")
+	for sufixo in ["",".bak",".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SLOT+sufixo))
+	await process_frame
 	v.free()
 	print("PASSAGENS_ROCA checks=",n," falhas=",erros)
 	quit(1 if erros else 0)

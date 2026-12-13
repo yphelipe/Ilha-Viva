@@ -76,6 +76,9 @@ func rodar() -> void:
 	var rb: Texture2D = Retratos.textura("bento")
 	check(rb != null and rb != rt and rb != rl and rb == load("res://art/sprites/retrato_bento_mm28.png"), "Bento tem retrato exclusivo")
 	check(Retratos.textura("bento","triste") == rb and Retratos.textura("jogador") == null, "nenhum substituto ou retrato de outro ator")
+	check(rb != null and rb != rt and rb != rl and rb.get_size() == Vector2(52,61), "Bento tem retrato próprio em escala nativa")
+	check(Retratos.textura("bento","feliz")==rb and Retratos.textura("bento","preocupado")==rb, "Bento usa o próprio neutro quando faltam expressões")
+	check(Retratos.textura("jogador")==null and Retratos.textura("desconhecido")==null, "nenhum retrato inventado ou de outro ator")
 	# ---------- regras de disparo
 	s = FarmSim.new()
 	_cenario(s, 3)

@@ -13,11 +13,12 @@ from PIL import Image
 PACOTE = sys.argv[2] if __name__ == "__main__" else ""
 
 # Produtos anteriores são apenas referências de regressão. O pacote ativo é ilha51.
+PACOTE_ATIVO = "com.ynoviq.fazenda.ilha51"
 PACOTES_CAMINHOS = frozenset({
     "com.ynoviq.fazenda.quintal39b", "com.ynoviq.fazenda.quintal40",
     "com.ynoviq.fazenda.varanda40b", "com.ynoviq.fazenda.passagem40c",
     "com.ynoviq.fazenda.quintal41", "com.ynoviq.fazenda.rotina42",
-    "com.ynoviq.fazenda.ilha51",
+    PACOTE_ATIVO,
 })
 PACOTES_PROLOGOS = PACOTES_CAMINHOS | {
     "com.ynoviq.fazenda.origens38", "com.ynoviq.fazenda.pistas39a",
@@ -97,6 +98,30 @@ def toque_confirmado(tocar, evento, valor):
     raise AssertionError(f"Sem confirmação de {evento} {valor} após toque único")
 
 
+def conferir_caminhos(dados):
+    """Comprovar o modelo de dois corredores, a pedra extra e o cultivo preservado."""
+    stats = dados["progresso"]["stats"]
+    linhas = [stats.get(f"piso_roca_{i}") for i in range(6)]
+    if linhas != [73, 72, 72, 72, 72, 72]:
+        raise AssertionError(f"Caminhos da roça incorretos: {linhas}")
+    if len(dados["solo"]) != 1 or dados["solo"][0][2:5] != [1, 1, "nabo"]:
+        raise AssertionError("O nabo regado não foi preservado")
+    return linhas
+
+
+def conferir_antes_da_pausa():
+    # Atrasos do emulador não autorizam novos toques, nova gravação ou a pausa.
+    # Aguardar somente a escrita do próprio jogo após fechar o painel.
+    for tentativa in range(12):
+        try:
+            dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", "files/save_slot1.json"))
+            return conferir_caminhos(dados)
+        except (AssertionError, KeyError, json.JSONDecodeError, subprocess.CalledProcessError):
+            if tentativa == 11:
+                raise
+            time.sleep(0.5)
+
+
 def ensaiar(pasta):
     if os.environ.get("GITHUB_ACTIONS") != "true" or adb("shell", "getprop", "ro.kernel.qemu").strip() != b"1":
         raise RuntimeError("Percurso reservado ao emulador de CI")
@@ -158,7 +183,10 @@ def ensaiar(pasta):
         tela("personalizado")
         toque(centro + 188, 21)
         tela("quintal_editado", 2)
-    # O jogo grava ao perder a tela. Ler somente o slot de teste gerado nesse emulador.
+    if PACOTE == PACOTE_ATIVO:
+        antes = conferir_antes_da_pausa()
+        print("ANDROID_CAMINHOS_ANTES_DA_PAUSA", antes, flush=True)
+    # O jogo também grava ao perder a tela. Ler somente o slot de teste gerado nesse emulador.
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(2)
     arquivos = adb("exec-out", "run-as", PACOTE, "find", "files", "-name", "save_slot1.json").decode().splitlines()
@@ -167,10 +195,10 @@ def ensaiar(pasta):
     dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", arquivos[0]))
     registro = {c: dados.get(c) for c in ["avatar", "carreira", "pos", "energia", "agua", "solo"]}
     if PACOTE in PACOTES_CAMINHOS:
-        stats = dados["progresso"]["stats"]
-        linhas = [stats.get(f"piso_roca_{i}") for i in range(6)]
+        linhas = conferir_caminhos(dados)
         print("ANDROID_CAMINHOS", linhas, flush=True)
-        assert linhas == [73, 72, 72, 72, 72, 72], linhas
+        if PACOTE == PACOTE_ATIVO:
+            registro["caminhos_antes_da_pausa"] = antes
         registro["caminhos"] = linhas
     (pasta / "percurso.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2))
     print("ANDROID_PERCURSO", registro, flush=True)

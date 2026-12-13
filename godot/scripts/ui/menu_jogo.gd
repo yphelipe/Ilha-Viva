@@ -53,6 +53,8 @@ const DiarioOrigem = preload("res://scripts/ui/diario_origem.gd")
 const MapaIlha = preload("res://scripts/ui/mapa_ilha.gd")
 var mapa_base: Texture2D
 var _origem_rotas := "planejar"
+var caminhos_alterados := false
+var gravar_caminhos: Callable
 const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["mapa", "Mapa"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["aves", "Animais"], ["opcoes", "Opções"]]
 const LARG: float = 440.0
 const ALT: float = 260.0
@@ -92,7 +94,20 @@ func _limpa() -> void:
 		corpo.remove_child(c)          # sai da arvore na hora: nomes dos novos botoes nao colidem com os antigos
 		c.queue_free()
 
+## Uma gravação ao sair do editor preserva o conjunto de toques mesmo se o
+## Android suspender a atividade antes da próxima notificação do jogo.
+func _guardar_caminhos() -> bool:
+	if not caminhos_alterados or not gravar_caminhos.is_valid():
+		return true
+	if not gravar_caminhos.call():
+		status.text = "Falha ao salvar os caminhos. Tente sair de novo."
+		return false
+	caminhos_alterados = false
+	return true
+
 func _ir(id: String) -> void:
+	if aba=="caminhos" and id!=aba and not _guardar_caminhos():
+		return
 	if aba == "cancoes" and id != aba:
 		_parar_cancao()
 	if id != "ria":
@@ -606,7 +621,7 @@ func _planejar() -> void:
 		Estilo.rotulo(corpo, fonte, Vector2(x, 27), String(climas.get(d.clima, d.clima)), cor)
 	var r: Dictionary = sim.resumo_lavoura()
 	Estilo.rotulo(corpo, fonte, Vector2(0, 44), "Hoje: %s | restam %d dias" % [sim.data_texto(), Defs.DIAS_ESTACAO - sim.dia_da_estacao()], destaque)
-	Estilo.botao(corpo,fonte,Vector2(218,41),Vector2(76,16),"Caminhos",func() -> void: _ir("caminhos"),false).name="abrir_caminhos"
+	Estilo.botao(corpo,fonte,Vector2(218,41),Vector2(76,16),"Caminhos",func() -> void: _ir("caminhos"),false,true).name="abrir_caminhos"
 	Estilo.botao(corpo,fonte,Vector2(300,41),Vector2(112,16),"Prever colheitas",_abrir_safra,false).name="abrir_safra"
 	Estilo.rotulo(corpo, fonte, Vector2(0, 57), "Plantadas: %d  |  Maduras: %d  |  Regar: %d  |  Livres: %d" % [r.plantadas, r.maduras, r.regar, r.livres])
 	Estilo.rotulo(corpo, fonte, Vector2(0, 69), "Solo bem cuidado: %d  |  Plantas já úmidas: %d" % [r.solo_bem_cuidado, r.umidas], Color(0.65, 0.95, 0.65))
@@ -1278,6 +1293,8 @@ func _opcoes() -> void:
 		titulo_pedido.emit(), false).name = "titulo"
 
 func fechar_menu() -> void:
+	if not _guardar_caminhos():
+		return
 	_parar_cancao()
 	fechado.emit()
 	queue_free()

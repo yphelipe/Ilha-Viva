@@ -2,6 +2,7 @@
 from unittest import TestCase, main
 from unittest.mock import patch
 from configparser import ConfigParser
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -50,6 +51,7 @@ class Parada(TestCase):
         opcoes = presets["preset.0.options"]
         pacote = opcoes["package/unique_name"].strip('"')
         self.assertEqual(pacote, "com.ynoviq.fazenda.ilha51")
+        self.assertEqual(pacote, rota.PACOTE_ATIVO)
         self.assertEqual(opcoes["package/name"], '"Ilha Viva"')
         self.assertGreaterEqual(int(opcoes["version/code"]), 52)
         self.assertEqual(opcoes["version/name"], f'"0.1.{opcoes["version/code"]}-debug"')
@@ -61,6 +63,36 @@ class Parada(TestCase):
             self.assertIn(nome, rota.PACOTES_PROLOGOS)
         self.assertNotIn(pacote + "x", rota.PACOTES_CAMINHOS)
         self.assertNotIn(pacote + "b", rota.PACOTES_CAMINHOS)
+
+    def desenho(self):
+        linhas = [73, 72, 72, 72, 72, 72]
+        stats = {f"piso_roca_{i}": valor for i, valor in enumerate(linhas)}
+        return {"progresso": {"stats": stats}, "solo": [[7, 13, 1, 1, "nabo"]]}
+
+    def test_caminhos_no_slot(self):
+        dados = self.desenho()
+        self.assertEqual(rota.conferir_caminhos(dados), [73, 72, 72, 72, 72, 72])
+        dados["solo"][0][3] = 0
+        with self.assertRaisesRegex(AssertionError, "nabo"):
+            rota.conferir_caminhos(dados)
+        dados = self.desenho()
+        del dados["progresso"]["stats"]["piso_roca_5"]
+        with self.assertRaisesRegex(AssertionError, "Caminhos"):
+            rota.conferir_caminhos(dados)
+
+    def test_editor_aguarda_somente_leitura(self):
+        novo = self.desenho()
+        velho = self.desenho()
+        velho["progresso"]["stats"]["piso_roca_0"] = 72
+        respostas = [json.dumps(d).encode() for d in (velho, novo)]
+        with patch.object(rota, "PACOTE", rota.PACOTE_ATIVO), patch.object(rota, "adb", side_effect=respostas) as adb, patch.object(rota.time, "sleep"):
+            self.assertEqual(rota.conferir_antes_da_pausa(), [73, 72, 72, 72, 72, 72])
+            self.assertEqual(adb.call_count, 2)
+            for chamada in adb.call_args_list:
+                self.assertEqual(chamada.args, ("exec-out", "run-as", rota.PACOTE_ATIVO, "cat", "files/save_slot1.json"))
+        with patch.object(rota, "adb", return_value=json.dumps(velho).encode()), patch.object(rota.time, "sleep"):
+            with self.assertRaisesRegex(AssertionError, "Caminhos"):
+                rota.conferir_antes_da_pausa()
 
     def test_contato_depois_de_quadro_lento(self):
         velho = b"ILHA_VIVA_CULTIVO t=415 valor=lavrar"

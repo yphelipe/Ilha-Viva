@@ -98,5 +98,10 @@ if test "$CI_QEMU" = 1; then
   if test "$estado" = 0 && [[ "$PKG" = "com.ynoviq.fazenda.origens38" || "$PKG" = "com.ynoviq.fazenda.pistas39a" || "$PKG" = "com.ynoviq.fazenda.quintal39b" || "$PKG" = "com.ynoviq.fazenda.quintal40" || "$PKG" = "com.ynoviq.fazenda.varanda40b" || "$PKG" = "com.ynoviq.fazenda.passagem40c" || "$PKG" = "com.ynoviq.fazenda.quintal41" || "$PKG" = "com.ynoviq.fazenda.rotina42" || "$PKG" = "com.ynoviq.fazenda.ilha51" ]]; then
     python tools/aberturas_android_mm38.py "$OUT" "$PKG" 2>&1 | tee "$OUT/aberturas.log" || estado=$?
   fi
+  if test "$estado" = 0; then
+    grep -q '^ANDROID_CAMINHOS_ANTES_DA_PAUSA ' "$OUT/percurso.log"
+    grep -q '^ANDROID_CAMINHOS ' "$OUT/percurso.log"
+    grep -q '^ANDROID_CAMINHOS_RETOMADA ' "$OUT/aberturas.log"
+  fi
   exit "$estado"
 fi

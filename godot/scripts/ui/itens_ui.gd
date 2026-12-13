@@ -1,5 +1,5 @@
 extends RefCounted
-## MM11: 18 icones PixelLab candidatos integrados; semente de nabo segue com sigla.
+## MM50C. O catálogo tem arte própria em 32 px e mantém as siglas para a grade compacta.
 ## A grade preserva pixels originais e usa sigla quando nao existe icone valido.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
