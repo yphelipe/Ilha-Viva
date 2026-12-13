@@ -1,0 +1,33 @@
+name: MM47 - Leitura da prova de Android da MM46
+on:
+  push:
+    branches: ['qa/mm47-prova-roca']
+permissions:
+  actions: read
+jobs:
+  leitura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-boot-evidencias
+          path: prova
+          run-id: 49118588191
+          github-token: ${{ github.token }}
+      - name: Identificar etapa, posição e cultivo no slot do emulador
+        run: |
+          python3 - <<'PY'
+          import json,re,pathlib
+          p=pathlib.Path("prova/android")
+          for f in ("android-boot.png","perfil.png","guia.png","roca.png","regar.png","quintal_editado.png","percurso.json","retomada.png","aberturas.log"):
+              if (p/f).exists(): print("::notice title=Evidência::"+f)
+          if (p/"percurso.json").exists():
+              d=json.loads((p/"percurso.json").read_text())
+              print("::notice title=Roça::"+json.dumps({k:d.get(k) for k in ["pos","solo","agua","energia","caminhos"]})[:320])
+          for name in ("percurso.log","aberturas.log"):
+              if not (p/name).exists(): continue
+              for l in (p/name).read_text(errors="replace").splitlines()[-12:]:
+                  if l.startswith(("ANDROID_CULTIVO_OK","ANDROID_CAMINHOS","AssertionError","File ","RuntimeError","ANDROID_CENA","Traceback","    assert ","    File ")) or re.fullmatch("[A-Z_]+_OK",l):
+                      print("::notice title="+name+"::"+re.sub(r"[^A-Za-z0-9 .,/:_+=<>()-]"," ",l[:170]))
+          PY
