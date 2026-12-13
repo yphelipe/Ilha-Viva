@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 825.5999999999999,
- "balance_verified_at": "2026-12-13T13:10:41.863581+00:00",
+ "balance_verified": 824.5999999999999,
+ "balance_verified_at": "2026-12-13T13:12:08.954487+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -7622,6 +7622,22 @@
    "job_id": "H2_citros_jovem_mm44:sync",
    "actual": 1.0,
    "balance_after": 825.5999999999999
+  },
+  {
+   "id": "H2_cobertura_baia_mm44",
+   "lot": "H2",
+   "category": "arquitetura",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "One open-sided small lean-to shelter for hens. A shallow single slope roof of muted terracotta tiles with a thick shaded",
+   "balance_before": 825.5999999999999,
+   "created": "2026-12-13T13:11:44.884379+00:00",
+   "job_id": "H2_cobertura_baia_mm44:sync",
+   "actual": 1.0,
+   "balance_after": 824.5999999999999
   }
  ],
  "verificacao_mm27": {

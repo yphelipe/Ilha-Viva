@@ -22454,6 +22454,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "A single young Madagascar sweet orange sapling, slim upright cinnamon trunk with a fork and very short compact root at b"
+  },
+  "candidatos/mm44/cobertura_baia_mm44": {
+   "file": "art_candidatos/mm44/cobertura_baia_mm44.png",
+   "w": 38,
+   "h": 28,
+   "sha256": "2b8cc85d99d8667c738fe70939e78c3c6848b795a0bb2bc121d38e92f8dc2120",
+   "pixellab_job": "H2_cobertura_baia_mm44:sync",
+   "ledger_id": "H2_cobertura_baia_mm44",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One open-sided small lean-to shelter for hens. A shallow single slope roof of muted terracotta tiles with a thick shaded"
   }
  },
  "verificacao_mm27": {
