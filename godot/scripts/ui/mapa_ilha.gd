@@ -26,6 +26,7 @@ var fachadas := []
 var etiquetas := {}
 var pista := Vector2i(-1,-1)
 var nome_pista := ""
+var pistas_capitulo:Array = []
 var previa := Guia.new()
 var caminho := PackedVector2Array()
 var alvo := Vector2i(-1,-1)
@@ -99,7 +100,15 @@ func montar(m: CanvasLayer, solo: Texture2D) -> void:
 	_botao("aqui","Eu",Vector2(388,68),Vector2(28,28),centrar)
 	_botao("texto","Aa",Vector2(388,100),Vector2(28,28),alternar_nomes)
 	_botao("lista","Lista",Vector2(388,140),Vector2(28,28),menu._ir.bind("rotas"))
-	if pista.x >= 0:
+	pistas_capitulo = Origens.continuacao(s).get("alvos",[])
+	if not pistas_capitulo.is_empty():
+		pista=pistas_capitulo[0].celula
+		nome_pista=pistas_capitulo[0].nome
+		for i in pistas_capitulo.size():
+			var duplo:=pistas_capitulo.size()>1
+			var inicio:=162 if duplo else 212
+			_botao("pista" if i==0 else "pista2","Pista "+str(i+1) if duplo else "Pista",Vector2(inicio+55*i,174),Vector2(51,24),ver_pista.bind(i))
+	elif pista.x >= 0:
 		_botao("pista","Pista",Vector2(212,174),Vector2(54,24),ver_pista)
 	legenda=Estilo.rotulo(menu.corpo,menu.fonte,Vector2(0,181),"",OURO)
 	selecionar=_botao("guiar","Guiar",Vector2(272,174),Vector2(68,24),guiar)
@@ -194,10 +203,18 @@ func _draw() -> void:
 	draw_circle(tela(jogador),3.2,AZUL)
 	draw_circle(tela(jogador),1.6,Color("134b64"))
 
-func ver_pista() -> void:
+func ver_pista(indice:int=0) -> void:
+	var chegada:="Chegou · Mão para cima"
+	if not pistas_capitulo.is_empty():
+		if indice<0 or indice>=pistas_capitulo.size():
+			return
+		var opcao:Dictionary=pistas_capitulo[indice]
+		pista=opcao.celula
+		nome_pista=opcao.nome
+		chegada=opcao.chegada
 	if pista.x < 0:
 		return
-	escolher(pista,"",false,nome_pista,"Chegou · Mão para cima")
+	escolher(pista,"",false,nome_pista,chegada)
 	escala = maxf(6,escala)
 	origem = (Vector2(pista)+Vector2(0.5,0.5))*escala-size*0.5
 	_limitar()
@@ -274,7 +291,12 @@ func _atualizar() -> void:
 			legenda.text="%s · %d casas" % [nome,caminho.size()-1]
 			menu.status.text="A rota começa na saída." if s.loc!="fazenda" else "Toque em Guiar para seguir as indicações durante o jogo."
 			if previa.ao_chegar != "":
-				menu.status.text="Ao chegar, vire para cima e examine com a mão livre."
+				menu.status.text="Ao chegar, vire para cima e examine com a mão livre." if previa.ao_chegar=="Chegou · Mão para cima" else "Ao chegar   ·   "+previa.ao_chegar
+	if pistas_capitulo.size()>1:
+		if alvo.x<0:
+			legenda.text="Escolha uma pista"
+		legenda.clip_text=true
+		legenda.size=Vector2(159,15)
 
 func guiar() -> void:
 	if caminho.is_empty():

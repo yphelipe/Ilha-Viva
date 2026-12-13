@@ -2,6 +2,7 @@ extends RefCounted
 const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Simulação pura da fazenda (sem cena): estado, movimento por colisão em grade, ferramentas, cultivo, tempo, sono, galinheiro, remessa, salvamento.
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
+const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Encontros = preload("res://scripts/sim/encontros.gd")
 const Bercario = preload("res://scripts/sim/bercario.gd")
@@ -1020,6 +1021,7 @@ func contexto() -> Dictionary:
 		var leitura := {"tipo": "ler", "rotulo": "Observar", "ok": true, "texto": String(g.get("texto", ""))}
 		if tool_name() == "mao" and MemoriasLugar.pendente(prog.stats,String(g.get("obj",""))):
 			leitura["detalhe_hud"] = "Anotar memória do lugar"
+		Capitulos.leitura(self,String(g.get("obj","")),leitura)
 		return leitura
 	if g.get("tipo", "") == "remessa":
 		var n: int = 0
@@ -1041,6 +1043,9 @@ func contexto() -> Dictionary:
 				return {"tipo": "lavrar", "rotulo": "Lavrar", "ok": true}
 		"regador":
 			if terr == "w":
+				if Capitulos.margem(self,c)>0:
+					return {"tipo":"encher","rotulo":"Medir a corrente","ok":true,"medicao":true,
+						"detalhe_hud":"Comparar a outra margem" if prog.stats.has(Capitulos.ESCOLHA) else "Esta margem dá nome ao mapa"}
 				return {"tipo": "encher", "rotulo": "Encher regador", "ok": water < capacidade_agua()}
 			if s.get("lavrado", false) and not s.get("molhado", false):
 				return {"tipo": "regar", "rotulo": "Regar", "ok": water > 0}
@@ -1334,6 +1339,8 @@ func usar() -> Dictionary:
 			soil[c] = s
 		"encher":
 			water = capacidade_agua()
+			if ctx.get("medicao",false):
+				Capitulos.medir(self,c)
 		"regar":
 			ManejoSolo.regar(s)
 			soil[c] = s
@@ -1389,7 +1396,11 @@ func usar() -> Dictionary:
 			log.append("aviso:Medida pronta! A praça agora rende 7 rações.")
 		"ler":
 			var anotou := MemoriasLugar.registrar(self,c)
-			_ev("aviso:" + ("Memória anotada · " if anotou else "") + String(ctx.texto))
+			Capitulos.observar(self,c)
+			if ctx.get("boletim",false):
+				log.append("aviso:"+String(ctx.texto))
+			else:
+				_ev("aviso:" + ("Memória anotada · " if anotou else "") + String(ctx.texto))
 		"pescar":
 			_origem_linha = ctx.habitat
 			pescas += 1
@@ -1473,6 +1484,8 @@ func usar() -> Dictionary:
 		_ev("colheu_" + String(ctx.get("cultura_colhida", "")))
 	if tipo == "plantar":
 		_ev("plantou_" + String(ctx.cultura))
+	if ctx.get("medicao",false):
+		return {"ok":true,"tipo":tipo,"motivo":"","msg":"Margem medida"}
 	return {"ok": true, "tipo": tipo, "motivo": ""}
 
 ## Produtos disponíveis para remessa incluem os já guardados na caixa.
@@ -2181,6 +2194,7 @@ func cozinhar(id: String, lotes: Variant = 1, usar_despensa: bool = false) -> Di
 		else:
 			ganha_xp("culinaria",5)
 			_ev("cozinhou_" + saida)
+	Capitulos.receita(self,saida)
 	if bool(plano.variante):
 		prog.somar("variacao_" + id,int(plano.lotes))
 	return {"ok":true,"qtd":int(plano.qtd),"lotes":int(plano.lotes),"despensa":plano.despensa,"saida":saida}
@@ -2220,6 +2234,11 @@ func conversar_com(id: String) -> Dictionary:
 		r.expressao = "feliz"
 	if r.texto==texto_base and Hortas.encontro(self,id):
 		r.texto = "Trouxe a colher de pau. Lúcia disse que hoje dá para mais uma tigela." if id=="bento" else "É terça de caldo! Bento já pôs a mesa. Trouxe algo da horta?"
+	if r.texto==texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
+		var fala := Capitulos.reacao(self,id)
+		if fala!="":
+			r.texto = fala
+			prog.stats[Capitulos.COMENTARIO] = day
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:

@@ -49,6 +49,37 @@ const MISSOES := [
 ]
 ## Cenas de historia (marco -> paginas). O texto usa {nome} (nome da fazendeira) e {fazenda}.
 const HISTORIAS := {
+	"lua_casco":[
+		{"quem":"As duas margens","texto":"Uma tira de papel presa no casco. “Se o rio anda, como a gente sabe que ele vai estar no mesmo lugar amanhã?” A pergunta vem assinada pela turma da escola."},
+		{"quem":"Diário","texto":"Leve o regador até a curva e a foz do Vale do Sul. O primeiro lugar que medir dá nome ao mapa. A curva acompanha as chuvas. A foz acompanha os peixes."}
+	],
+	"lua_medida":[
+		{"quem":"Mapa da Curva","texto":"A água deixa um fio de barro no bico do regador. Você copia o contorno no papel e anota a data. Falta medir a foz.","alternativa":"O primeiro risco no mapa é a foz. Dois peixes somem debaixo de uma raiz quando você encosta o regador na água. Falta medir a curva."}
+	],
+	"lua_corrente":[
+		{"quem":"As duas margens","texto":"Na foz a água cobre a marca do regador. Entre os dois riscos cabe o desenho de um braço inteiro do rio.","alternativa":"Perto da curva, a água bate mais baixo no regador. Você traça a margem que faltava e liga as duas marcas."},
+		{"quem":"Diário","texto":"Procure o banco com vista para a água perto do rancho. Ali o papel cabe inteiro, sem dobrar."}
+	],
+	"lua_caderno":[
+		{"quem":"As duas margens","texto":"Você prende o mapa no banco. Na primeira linha do caderno, escreve “Depois da chuva, voltem com uma cor diferente”. Há lápis de sete cores na caixa.","alternativa":"Você prende o mapa no banco. A menina que fez a pergunta desenha um peixe. A irmã já aponta outro. Faltou espaço no papel antes de acabar a tarde."},
+		{"quem":"Diário","texto":"Consulte o banco ou seu Diário para acompanhar o tempo da curva.","alternativa":"Consulte o banco ou seu Diário para acompanhar a população de peixes na foz."}
+	],
+	"banca_molde":[
+		{"quem":"Bento","texto":"Achei o molde da sua placa debaixo da lenha. Tem uma pergunta tão funda que marcou a tábua de baixo. “O que a gente come quando a feira fecha?”"},
+		{"quem":"Diário","texto":"Cozinhe um prato no fogão de casa. Copie a receita no livro de Almir. O prato fica com você."}
+	],
+	"banca_receita":[
+		{"quem":"Livro de Almir","texto":"Você anota a receita de {prato}. Na margem do livro, Almir já tinha deixado a primeira medida. “Uma cadeira a mais do que o número de convidados.”"},
+		{"quem":"Diário","texto":"Escolha onde publicar a receita. No varal de Lúcia ela chega aos fregueses. No secador de Teo, aos pescadores. Examine um dos dois com a mão livre."}
+	],
+	"banca_convite":[
+		{"quem":"Livro de Almir","texto":"Você prende a folha entre dois aventais. Lúcia deixa lápis no balcão para cada família anotar uma receita no verso.","alternativa":"Você amarra a folha no secador. Teo guarda uma cópia na marmita do primeiro barco. A outra segue com o último."},
+		{"quem":"Diário","texto":"Procure o livro no banco à direita da porta da mercearia."}
+	],
+	"banca_mesa":[
+		{"quem":"Livro de Almir","texto":"O livro mal fecha. A cada receita nova, alguém anotou o que vai levar à feira. A última página diz “Guardamos duas cadeiras. Uma é do Almir”.","alternativa":"No banco, uma marmita vazia segura o livro aberto na receita de {prato}. Cada barco deixou sua versão. Tem até uma desenhada a carvão."},
+		{"quem":"Diário","texto":"A banca agora publica o calendário de vendas. Consulte o banco ou seu Diário.","alternativa":"A turma do cais anota o peixe em alta e o preço de hoje. Consulte o banco ou seu Diário."}
+	],
 	"lembranca_origem": [{"quem":"Diário","texto":"Uma lembrança de família ficou guardada aqui."}],
 	"epilogo_origem": [{"quem":"Diário","texto":"Hoje você voltou ao lugar da sua infância."}],
 	"intro": [
@@ -232,6 +263,8 @@ func ativas(sim: Object) -> Array:
 			if out.size() >= ATIVAS_MAX:
 				break
 	var trilha := Origens.trilha(sim)
+	if trilha.is_empty():
+		trilha = Origens.continuacao(sim)
 	if not trilha.is_empty():
 		# O tutorial segue em primeiro lugar no HUD. O Diário reserva uma
 		# linha à história para a pista não desaparecer entre metas rurais.

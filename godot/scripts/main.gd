@@ -259,6 +259,8 @@ func _medir_marcha(movendo: bool) -> void:
 func _process(dt: float) -> void:
 	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or sim.loc != "fazenda" or sim.tool_name() != "mao":
 		trajeto.pontos.clear()
+	if (pausado or (cena != null and is_instance_valid(cena))) and is_instance_valid(audio):
+		audio.atualizar_abertura(dt, sim)
 	if cena != null and is_instance_valid(cena):
 		cena.atualizar(dt)
 		world.atualizar(dt)
@@ -564,7 +566,16 @@ func _mostrar_historia(marco: String) -> void:
 		pags.append({"quem": p.quem, "texto": String(p.texto).replace("{nome}", sim.nome).replace("{fazenda}", sim.fazenda)})
 	var h: CanvasLayer = Historia.new()
 	_abrir_tela(h)
-	h.abrir(fonte, pags, marco == "intro")
+	var prologo: bool = marco == "intro" and Progresso.Origens.guiada(sim)
+	if prologo:
+		var hud_antes: bool = hud.visible
+		var toque_antes: bool = touch.visible
+		hud.hide()
+		touch.hide()
+		h.fechado.connect(func() -> void:
+			hud.visible = hud_antes
+			touch.visible = toque_antes)
+	h.abrir(fonte, pags, marco == "intro", world if prologo else null)
 	# A carta nao tem recompensa; concluir ou pular marca uma unica vez.
 	# Se o app fechar antes disso, o save configurado reabre a carta.
 	if marco == "intro":

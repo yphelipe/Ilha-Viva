@@ -1,0 +1,44 @@
+{
+  "rio": {
+    "titulo": "A curva de lápis",
+    "bpm": 76,
+    "compasso": 3,
+    "duracao": 56.842,
+    "sha256": "40d0d80eaccf7b9d9d37427ff2077492b676dac6df3cf5900cb0f03f9789a4de"
+  },
+  "banca": {
+    "titulo": "Tinta na manga",
+    "bpm": 106,
+    "compasso": 4,
+    "duracao": 54.34,
+    "sha256": "584b315c29bcbe124738d45e30e78b11e125ff3b33333231113350e05930b6c6"
+  },
+  "primavera": {
+    "titulo": "Varal de manhã",
+    "bpm": 92,
+    "compasso": 4,
+    "duracao": 62.609,
+    "sha256": "b2c2028739930726556c34a61dc79750af05a2f5866cb641c2bd6ebcb5d05e2d"
+  },
+  "verao": {
+    "titulo": "A roda do cais",
+    "bpm": 112,
+    "compasso": 4,
+    "duracao": 51.429,
+    "sha256": "a7f73d6f65d9b2e7bbf71f370a0c3646a7e6a8bd913a0d4bc50766212b07bd04"
+  },
+  "outono": {
+    "titulo": "Cesto na varanda",
+    "bpm": 82,
+    "compasso": 3,
+    "duracao": 52.683,
+    "sha256": "211cf3e2d2ba3e4f4c388f2628f917977bd3b4d0b8120eb38d5669279cbc1ba3"
+  },
+  "inverno": {
+    "titulo": "A janela acesa",
+    "bpm": 70,
+    "compasso": 4,
+    "duracao": 82.286,
+    "sha256": "d5bb39bfcff267c401026c700325094a7c0120e6b135b7a9da9d179b187c390b"
+  }
+}

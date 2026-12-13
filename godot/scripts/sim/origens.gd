@@ -1,4 +1,5 @@
 extends RefCounted
+const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 ## O avatar já faz parte do save. As duas histórias consultam o mesmo progresso,
 ## sem guardar outra cópia da personagem ou alterar inventário, XP ou calendário.
 const TITULOS := {"feminino":"A Volta da Lua", "masculino":"A tabuleta da feira"}
@@ -89,6 +90,8 @@ static func trilha(s: Object) -> Dictionary:
 static func paginas(s: Object, chave: String, base: Array) -> Array:
 	if not guiada(s):
 		return base
+	if chave in Capitulos.ORDEM[s.avatar]:
+		return Capitulos.paginas(s,chave,base)
 	var arco: Dictionary = ROTAS[s.avatar]
 	var voz: String = TITULOS[s.avatar]
 	if chave in ["intro","intro_recuperacao"]:
@@ -108,6 +111,9 @@ static func paginas(s: Object, chave: String, base: Array) -> Array:
 		pags.append({"quem":"Diário","texto":"Para vender, leve a colheita à caixa de remessa perto da casa."})
 	elif chave == "lembranca_origem":
 		pags.append({"quem":"Diário","texto":"Amanhã, confira suas cartas no Diário."})
+	elif chave == "epilogo_origem":
+		var proxima := "No Rancho da Foz, alguém amarrou um bilhete ao casco do barco. Procure a pista no mapa." if s.avatar=="feminino" else "Bento encontrou uma pista na pilha de lenha ao lado da oficina. Veja onde fica no mapa."
+		pags.append({"quem":Capitulos.TITULOS[s.avatar],"texto":proxima})
 	return pags
 
 ## A câmera, a movimentação e a saída são comuns. As falas e a reação de
@@ -125,3 +131,9 @@ static func cena(s: Object, dados: Dictionary) -> Dictionary:
 			passo.expressao = ("surpreso" if s.avatar == "feminino" else "rindo") if idx == 0 else "feliz"
 		idx += 1
 	return copia
+
+static func continuacao(s: Object) -> Dictionary:
+	return Capitulos.continuacao(s)
+
+static func legado(s: Object) -> Dictionary:
+	return Capitulos.legado(s)

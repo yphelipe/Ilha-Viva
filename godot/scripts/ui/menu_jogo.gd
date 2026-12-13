@@ -47,6 +47,7 @@ const MOCHILA_GRUPOS := [
 var sel_item: String = ""
 var corpo: Control
 var status: Label
+const DiarioOrigem = preload("res://scripts/ui/diario_origem.gd")
 const MapaIlha = preload("res://scripts/ui/mapa_ilha.gd")
 var mapa_base: Texture2D
 var _origem_rotas := "planejar"
@@ -100,6 +101,7 @@ func _ir(id: String) -> void:
 	match id:
 		"mochila": _mochila()
 		"diario": _diario()
+		"origem": DiarioOrigem.abrir(self)
 		"calendario": _calendario()
 		"hoje": _hoje()
 		"encontros": _encontros()
@@ -298,6 +300,9 @@ func _diario() -> void:
 		y += 6.0
 		_dica(Vector2(0, y), String(a.texto))
 		y += 24.0
+	if Progresso.Origens.guiada(sim):
+		Estilo.botao(corpo,fonte,Vector2(0,143),Vector2(100,22),"Minha história",_ir.bind("origem"),false).name="abrir_origem"
+		Estilo.rotulo(corpo,fonte,Vector2(109,149),Progresso.Origens.TITULOS[sim.avatar],Color("ffdf90"))
 	var mel: Array = []
 	for id in Defs.MELHORIAS.keys():
 		mel.append(String(Defs.MELHORIAS[id].niveis[sim.prog.nivel_mel(id)].nome))
