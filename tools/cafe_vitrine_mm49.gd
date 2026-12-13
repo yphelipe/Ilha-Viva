@@ -20,6 +20,12 @@ func rodar():
 	var v:=V.new()
 	v.montar(cena,objetos,s)
 	assert(v.geleia.is_visible_in_tree() and V.Art.faltando.is_empty())
+	s.minute=359
+	v.atualizar(s,true)
+	assert(not v.geleia.is_visible_in_tree())
+	s.minute=360
+	v.atualizar(s,true)
+	assert(v.geleia.is_visible_in_tree())
 	s.minute=720
 	v.atualizar(s,true)
 	assert(not v.geleia.is_visible_in_tree())

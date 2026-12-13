@@ -23,6 +23,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: android-actions/setup-android@v3
         with: { packages: 'platform-tools platforms;android-35 build-tools;35.0.0' }
+      - name: Testar medição de APK e comparação com a MM48
+        run: python -B tools/test_apk_mm49.py
       - name: Godot e templates
         run: |
           curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
@@ -49,41 +51,30 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify dist/Fazenda.apk
           python -B tools/medir_apk_mm45.py dist/Fazenda.apk --codigo HEAD --aviso > boot_out/medidas.json
           python -B tools/auditar_redes_mm48.py --apk dist/Fazenda.apk
+          python -B tools/auditar_fazenda_mm49.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
       - name: Medir APKs anteriores disponíveis sem repetir exportações
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/historico_apk_mm45.sh boot_out "$RUNNER_TEMP/MM47-573f4c4.apk"
-      - name: Verificar o último cultivo interrompido da MM48
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if timeout 60 gh run download 49123612422 -n android-boot-evidencias -D "$RUNNER_TEMP/cultivo48"; then
-            python3 - "$RUNNER_TEMP/cultivo48/android/percurso.json" <<'PY'
-          import json, sys
-          from pathlib import Path
-          dados = json.loads(Path(sys.argv[1]).read_text())
-          print("::notice title=Cultivo anterior::", dados["avatar"], dados["carreira"]["modo"], dados["agua"], dados["solo"])
-          PY
-          fi
-      - name: Conferir conteúdo e variação consecutiva dos APKs MM47 → MM48
+        run: bash tools/historico_apk_mm45.sh boot_out "$RUNNER_TEMP/MM48-bafea32.apk"
+      - name: Conferir conteúdo e variação consecutiva dos APKs MM48 → MM49
         run: |
           # Atualizar a base e o rótulo juntos na próxima entrega.
           anterior=()
-          base="$RUNNER_TEMP/MM47-573f4c4.apk"
+          base="$RUNNER_TEMP/MM48-bafea32.apk"
           if test -f "$base"; then
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base"
             anterior=(--anterior "$base")
-          elif test -s boot_out/MM47.json; then
-            PYTHONPATH=tools python -B - <<'PY'
-          import json
-          from pathlib import Path
-          from auditar_conteudo_mm38 import variacao
-          atual = json.loads(Path("boot_out/medidas.json").read_text())
-          ref = json.loads(Path("boot_out/MM47.json").read_text())
-          print("::notice title=Referência MM47 pelo relatório::" + variacao(atual, ref))
-          PY
           fi
+          PYTHONPATH=tools python -B - "$base" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from medir_apk_mm45 import comparar_mm48
+          atual = json.loads(Path("boot_out/medidas.json").read_text())
+          ref = Path("boot_out/MM48.json")
+          resumo = comparar_mm48(atual, json.loads(ref.read_text()) if Path(sys.argv[1]).is_file() else None)
+          print("::notice title=MM49 sobre MM48::" + resumo)
+          PY
           python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk "${anterior[@]}" --sem-recibos --codigo HEAD --aviso > boot_out/conteudo.md
       # KVM indisponivel nao deve abortar antes do teste Android.
       # O emulator-runner detecta acesso a KVM e usa -accel off quando necessario.

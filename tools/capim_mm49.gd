@@ -56,6 +56,9 @@ func rodar() -> void:
 		m.world.atualizar(0.1)
 		assert(s.recurso_disponivel("capim_p1")==(i==6) and folha.visible==(i==6))
 	print("CAPIM_MM49_OK ",s.avatar," racao=1 rebrota=6")
+	for voz in m.find_children("*","AudioStreamPlayer",true,false):
+		voz.stop()
+		voz.stream=null
 	m.queue_free()
 	await process_frame
 	quit()

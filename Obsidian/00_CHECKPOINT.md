@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Direção de Yan em 13/12/2026 | Expansão jogável
+
+A base fixa é o APK assinado ARM64 offline em paisagem da MM48, bafea32, **40.660.407 bytes**. Uma expansão completa exige pelo menos **+20.000.000 bytes líquidos de conteúdo jogável** no mesmo perfil e **60.660.407 bytes** físicos no primeiro alvo. Manter a compressão. A base não muda entre testes. Excluir áudio, código nativo da engine, metadados, duplicatas, mídia de teste, material sem uso e conteúdo inacessível. Não inflar arquivos. Medir a diferença física e demonstrar separadamente o conteúdo elegível, seu uso e a lacuna. Em dúvida, registrar o limite da medição e classificar como parcial.
+
+Mesmo abaixo do alvo, entregar o marco parcial com funções acessíveis, CI, APK de teste validado e prova de abertura. Na MM49 preservar as músicas e a trilha existentes. Comparar cada área ao catálogo de 83 referências, testar escala, ângulo, oclusão e ação na câmera do jogo. Somente arte própria PixelLab, com autorização por uso. Manter o teto acumulado de 30 da MM49, os limites de categoria e 300 de reserva. Secador do cais, queijaria e Serões ficam nas frentes separadas.
+
 ## MM49 | Fazenda, pomar, feira e café
 
 Base 9cc7cee, sem Serões. [13 pilotos iniciais e rota em 7846710](MM49_FAZENDA_POMAR_VILA.md). Integração visual 15521be. O merge 5ab75c7 inclui uma única vez [o café de ec07902](MM49J_CAFE_DA_FEIRA.md). No Godot 4.6.3 passaram estado da cesta, 14 rotas do café, 208 recusas, 35 recargas, 112 dias de cada modo e vitrine em abertura, fechamento e consumo. [24 pilotos e 3 aceites específicos](MM49_PILOTOS.md), 24 créditos gastos, saldo verificado 787,6. APK assinado anterior 40.660.407 bytes, base de 28 destinos preservada. Conferir o resultado da build no marco de entrega.

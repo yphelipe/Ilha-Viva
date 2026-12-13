@@ -47,7 +47,7 @@ static func _acao(tipo:String,rotulo:String,dica:String) -> Dictionary:
 ## A ponta direita atende a visita até o meio-dia ou até expor outro lote.
 ## Separar ou transportar o lote seguinte ainda permite aproveitar a visita.
 static func cafe_aberto(s:Object) -> bool:
-	return s.prog.stats.get(FIM,-1)==s.day-1 and s.minute<MEIO_DIA \
+	return s.prog.stats.get(FIM,-1)==s.day-1 and s.minute>=360 and s.minute<MEIO_DIA \
 		and not s.prog.stats.has(CAFE) and estoque(s)==0
 
 static func _cafe(s:Object) -> Dictionary:
@@ -56,17 +56,17 @@ static func _cafe(s:Object) -> Dictionary:
 		var ganho:=mini(ENERGIA,s.energia_max()-s.energy)
 		if ganho<=0:
 			return _acao("info","Energia cheia","Guarde a geleia até antes das 12h")
-		ctx=_acao("geleia","Provar geleia · +%d energia"%ganho,"Pão da Lúcia até as 12h")
+		ctx=_acao("geleia","Provar geleia · +%d energia"%ganho,"Pão da Lúcia · +%d energia até 12h"%ganho)
 		ctx.ganho=ganho
 		ctx.energia_antes=s.energy
 	else:
 		var valor:int=s.valor_item("ovo",OVOS)+EXTRA_OVOS
 		if not s.prog.stats.has(BILHETE):
-			ctx=_acao("bilhete","Ler pedido de Bento","2 ovos por %d ouro até as 12h"%valor)
+			ctx=_acao("bilhete","Ler pedido de Bento","Ler bilhete · 2 ovos por %d ouro"%valor)
 		elif s.inv.get("ovo",0)<OVOS:
 			return _acao("info","Bento pediu 2 ovos","Busque no ninho antes das 12h")
 		else:
-			ctx=_acao("ovos","Vender 2 ovos · +%d ouro"%valor,"Confirme aqui antes das 12h")
+			ctx=_acao("ovos","Vender 2 ovos · +%d ouro"%valor,"Confirmar 2 ovos · +%d ouro até 12h"%valor)
 		ctx.ouro=valor
 	ctx.dia=s.day
 	return ctx
@@ -84,7 +84,7 @@ static func contexto(s:Object,c:Vector2i) -> Dictionary:
 		if c==PEDIDO:
 			return _cafe(s)
 		if lote=="vazio":
-			return _acao("info","Café à direita até 12h","Geleia da Lúcia" if encomenda(s) else "Bento quer 2 ovos")
+			return _acao("info","Café à direita até 12h","Geleia à direita até 12h" if encomenda(s) else "Bento à direita · 2 ovos até 12h")
 	if lote=="vendido":
 		return _acao("info","Banca esgotada","Amanhã cedo tem geleia à direita" if encomenda(s) else "Amanhã cedo traga 2 ovos à direita")
 	if lote=="vazio":
@@ -94,7 +94,7 @@ static func contexto(s:Object,c:Vector2i) -> Dictionary:
 			return _acao("info","Cesta vazia","Separe 2 laranjas à esquerda")
 		if s.inv.get("laranja",0)<LOTE:
 			return _acao("info","Traga 2 laranjas","Colha no verão e no outono")
-		return _acao("triar","Separar 2 laranjas","Uma cesta por dia para a vila")
+		return _acao("triar","Separar 2 laranjas","Separar 2 laranjas · 1 cesta por dia")
 	if lote=="mesa":
 		if c==CESTA:
 			return _acao("levar","Levar a cesta","Exponha à esquerda da cozinha da praça")
@@ -110,7 +110,7 @@ static func contexto(s:Object,c:Vector2i) -> Dictionary:
 	var pedido:=c==PEDIDO
 	var qtd:=LOTE if pedido else 1
 	var valor:int=s.valor_item("laranja",qtd)+(ADICIONAL_PEDIDO if pedido else ADICIONAL_VAREJO)
-	var acao:=_acao("entregar","Pedido de Lúcia · 2 laranjas","+%d ouro e %d rações"%[valor,RACAO]) if pedido else _acao("vender","Vender 1 laranja · +%d ouro"%valor,"Lúcia pede as duas à direita" if estoque(s)==LOTE else "Última fruta da banca")
+	var acao:=_acao("entregar","Pedido de Lúcia · 2 laranjas","Lúcia · 2 por %d ouro e %d rações"%[valor,RACAO]) if pedido else _acao("vender","Vender 1 laranja · +%d ouro"%valor,"1 por %d ouro · Lúcia pede as 2 à direita"%valor if estoque(s)==LOTE else "Última laranja · +%d ouro"%valor)
 	acao.ouro=valor
 	acao.qtd=qtd
 	acao.expostas=estoque(s)

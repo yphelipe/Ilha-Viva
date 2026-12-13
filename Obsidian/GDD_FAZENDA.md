@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Direção de Yan em 13/12/2026 | Expansão jogável
+
+A base fixa é o APK assinado ARM64 offline em paisagem da MM48, bafea32, **40.660.407 bytes**. Uma expansão completa exige pelo menos **+20.000.000 bytes líquidos de conteúdo jogável** no mesmo perfil e **60.660.407 bytes** físicos no primeiro alvo. Manter a compressão. A base não muda entre testes. Excluir áudio, código nativo da engine, metadados, duplicatas, mídia de teste, material sem uso e conteúdo inacessível. Não inflar arquivos. Medir a diferença física e demonstrar separadamente o conteúdo elegível, seu uso e a lacuna. Em dúvida, registrar o limite da medição e classificar como parcial.
+
+Mesmo abaixo do alvo, entregar o marco parcial com funções acessíveis, CI, APK de teste validado e prova de abertura. Na MM49 preservar as músicas e a trilha existentes. Comparar cada área ao catálogo de 83 referências, testar escala, ângulo, oclusão e ação na câmera do jogo. Somente arte própria PixelLab, com autorização por uso. Manter o teto acumulado de 30 da MM49, os limites de categoria e 300 de reserva. Secador do cais, queijaria e Serões ficam nas frentes separadas.
+
 ## MM49 | Da coleta ao café da feira
 
 Na [rota de dois dias](MM49_FAZENDA_POMAR_VILA.md) a encomenda de Bento já existente na oficina mostra um andaime no terreiro e se torna abrigo após a noite. O ninho indica ovos e o cocho distingue porção parcial. O feixe acompanha o ciclo da composteira em (14–15,7). A touceira de capim-limão em (23,6) dá ração ao corte de foice e volta depois de seis dias. Animais e pessoas continuam a atravessar a portinhola.

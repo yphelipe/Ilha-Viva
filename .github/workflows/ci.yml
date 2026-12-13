@@ -47,6 +47,11 @@ jobs:
         run: python tools/check_art.py
       - name: MM48 | Recibos e peças aceitas da Casa das Redes
         run: python -B tools/auditar_redes_mm48.py
+      - name: MM49 | Procedência e separação das candidatas
+        run: |
+          python -B tools/auditar_fazenda_mm49.py
+          python -B tools/test_apk_mm49.py
+          python -B tools/test_frente_mm49.py
       - name: "MM17 - catálogo de retratos por ator e expressão"
         run: python tools/check_retratos.py
       - name: "MM32 - identidade individual do elenco (triagem offline)"
@@ -892,7 +897,7 @@ jobs:
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
 
   costa45:
-    name: "MM48 | Fazenda, canções, feira e Casa das Redes"
+    name: "MM49 | Fazenda, costa e feira da vila"
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -933,7 +938,7 @@ jobs:
 
   filme40b:
     name: "MM43 | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44') || contains(github.ref_name, 'mm45') || contains(github.ref_name, 'mm46') || contains(github.ref_name, 'mm47') || contains(github.ref_name, 'mm48')
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44') || contains(github.ref_name, 'mm45') || contains(github.ref_name, 'mm46') || contains(github.ref_name, 'mm47') || contains(github.ref_name, 'mm48') || contains(github.ref_name, 'mm49')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

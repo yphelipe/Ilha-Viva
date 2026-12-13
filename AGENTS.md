@@ -1,5 +1,11 @@
 # Instruções permanentes do projeto
 
+## Direção de Yan em 13/12/2026 | Expansão jogável
+
+A base fixa é o APK assinado ARM64 offline em paisagem da MM48, bafea32, **40.660.407 bytes**. Uma expansão completa exige pelo menos **+20.000.000 bytes líquidos de conteúdo jogável** no mesmo perfil e **60.660.407 bytes** físicos no primeiro alvo. Manter a compressão. A base não muda entre testes. Excluir áudio, código nativo da engine, metadados, duplicatas, mídia de teste, material sem uso e conteúdo inacessível. Não inflar arquivos. Medir a diferença física e demonstrar separadamente o conteúdo elegível, seu uso e a lacuna. Em dúvida, registrar o limite da medição e classificar como parcial.
+
+Mesmo abaixo do alvo, entregar o marco parcial com funções acessíveis, CI, APK de teste validado e prova de abertura. Na MM49 preservar as músicas e a trilha existentes. Comparar cada área ao catálogo de 83 referências, testar escala, ângulo, oclusão e ação na câmera do jogo. Somente arte própria PixelLab, com autorização por uso. Manter o teto acumulado de 30 da MM49, os limites de categoria e 300 de reserva. Secador do cais, queijaria e Serões ficam nas frentes separadas.
+
 ## Entregas Android e crescimento (Yan, 13/12/2026)
 
 Agrupar novidades em expansões jogáveis grandes. Primeiro marco de 40 MB, meta progressiva de pelo menos 400 MB de conteúdo útil. Preservar a compressão e a fluidez. Correções de segurança da partida, desempenho e regressões podem sair à parte e devem ser identificadas como manutenção. Não inflar o arquivo com duplicatas, dados sem uso ou mídia inacessível.

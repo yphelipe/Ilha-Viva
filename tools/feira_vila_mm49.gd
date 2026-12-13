@@ -82,7 +82,10 @@ func rodar():
 			assert(not s.lay.bloqueada(poste+direcao))
 		assert(feira.cesta.visible==(cena!="esgotada"))
 		assert(feira.pote.visible==(n==2))
-		assert(feira.geleia.visible==(s.day==69))
+		# Com o café de Lúcia, a vitrine recolhe o pote ao meio-dia.
+		assert(feira.geleia.visible==(s.day==69 and s.minute>=360 and s.minute<720))
+		if cena=="noite":
+			assert(not feira.geleia.is_visible_in_tree())
 		assert(feira.luz.enabled==(cena=="noite"))
 		assert(feira.produtos.milho.visible==(cena in ["chuva","noite"]))
 		assert((feira.banca.modulate.a<0.5)==(cena=="costas"))

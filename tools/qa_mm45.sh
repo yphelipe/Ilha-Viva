@@ -60,12 +60,20 @@ export VISTA49="$out/vista49" FEIRA49_OUT="$out/feira49"
 mkdir -p "$VISTA49" "$FEIRA49_OUT"
 provar estado_frutos_mm49 ESTADO_FRUTOS_MM49_OK
 provar cafe_feira_mm49 CAFE_FEIRA_MM49_OK
+provar cafe_vitrine_mm49 CAFE_VITRINE_MM49_OK
+provar cafe_ano_mm49 "PERSISTENCIA_OK 24"
+for modo in vida_livre historia legado; do
+    grep -qx "SEQUENCIA_OK $modo dias=112" "$out/cafe_ano_mm49-ilha.log"
+done
 provar terreiro_mm49 TERREIRO_MM49_OK
 for personagem in feminino masculino; do grep -qx "RESPIGA_MM49_OK $personagem" "$out/terreiro_mm49-ilha.log"; done
 provar feira_vila_mm49 FEIRA_VILA_MM49_OK
 provar vistas_fazenda_mm49 VISTAS_FAZENDA_MM49_OK
 for pessoa in feminino masculino; do
     export ROTA_AVATAR="$pessoa"
+    export CAFE49_OUT="$out/cafe"
+    mkdir -p "$CAFE49_OUT"
+    provar rota_cafe_mm49 "ROTA_CAFE_MM49_OK $pessoa " 1170x540
     provar capim_mm49 "CAPIM_MM49_OK $pessoa " 1170x540
     provar rota_feira_mm49 "ROTA_FEIRA_MM49_OK $pessoa " 1170x540
     provar rota_mm48 "ROTA_MM48_OK $pessoa " 1170x540

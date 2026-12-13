@@ -1,0 +1,28 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+67 (18, 10) rumo (18, 10)
+107 (19, 8) rumo (19, 8)
+133 (18, 8) rumo (18, 8)
+169 (21, 8) rumo (21, 8)
+244 (27, 4) rumo (27, 4)
+286 (25, 5) rumo (25, 5)
+320 (26, 5) rumo (26, 5)
+364 (28, 6) rumo (28, 6)
+COSTA_TRECHO (48, 20) alvo=(48, 20) sol
+31 (53, 19) rumo (53, 19)
+140 (55, 20) rumo (55, 20)
+COSTA_TRECHO (7, 9) alvo=(7, 9) sol
+COSTA_SONO feminino dia=32
+COSTA_TRECHO (53, 19) alvo=(53, 19) chuva
+CAFE49 pista 07:40 (53, 19) 692 moedas 100 energia 2 ovos Bento à direita · 2 ovos até 12h
+COSTA_TRECHO (55, 19) alvo=(55, 19) chuva
+CAFE49 pedido 07:50 (55, 19) 692 moedas 100 energia 2 ovos Ler bilhete · 2 ovos por 32 ouro
+CAFE49 bilhete 07:50 (55, 19) 692 moedas 100 energia 2 ovos Confirmar 2 ovos · +32 ouro até 12h
+CAFE49 confirmar_apos_recarga 07:50 (55, 19) 692 moedas 100 energia 2 ovos Confirmar 2 ovos · +32 ouro até 12h
+CAFE49 ovos 08:00 (55, 19) 724 moedas 100 energia 0 ovos Separe a cesta ao lado do galinheiro
+CAFE49 servido_apos_recarga 08:00 (55, 19) 724 moedas 100 energia 0 ovos Separe a cesta ao lado do galinheiro
+COSTA_TRECHO (7, 9) alvo=(7, 9) chuva
+ROTA_CAFE_MM49_OK feminino bento saldo=724 energia=100 provas=6
