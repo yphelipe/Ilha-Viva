@@ -88,7 +88,7 @@ void fragment() {
 				// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
 				float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);
 				o *= 1.0 + reflexo * brilho * sin(pos_mundo.x*0.05+pos_mundo.y*0.08+floor(TIME*6.0)*0.45);
-				o *= mix(vec3(0.68,1.07,0.87),vec3(0.44,0.62,0.81),smoothstep(0.05,1.0,luz.r));
+				o *= mix(vec3(1.20,0.94,0.92),vec3(0.72,0.61,0.80),smoothstep(0.05,1.0,luz.r));
 			}
 		} else {
 			// Na mata o solo é úmido. Nos altos a relva seca primeiro.

@@ -1,8 +1,14 @@
 extends CanvasLayer
-## HUD mínimo com acabamento: relógio/ouro (topo esquerdo), barra de ferramentas (embaixo), energia, rótulo de contexto e avisos flutuantes.
+## Relógio, objetivos e guia junto dos atalhos. A coluna de informações
+## muda de lado quando encobriria o jogador. Os botões permanecem fixos.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
+const Toque = preload("res://scripts/ui/touch.gd")
+const LARGURA_RELOGIO := 86.0
+var _esquerda := false
+var _topo := Rect2()
+var _alcance_direito := 0.0
 var sim: Object
 var raiz: Control
 var rotulo_ctx: Label
@@ -28,15 +34,15 @@ func iniciar(s: Object, f: Font) -> void:
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(raiz)
-	painel_relogio = _painel(Vector2(4, 4), Vector2(118, 40))
-	raiz.resized.connect(_posiciona_relogio)
-	_posiciona_relogio.call_deferred()
-	lbl_dia = _label(painel_relogio, Vector2(6, 3), "")
-	lbl_hora = _label(painel_relogio, Vector2(6, 14), "")
-	lbl_ouro = _label(painel_relogio, Vector2(6, 25), "")
+	painel_relogio = _painel(Vector2(4, 4), Vector2(LARGURA_RELOGIO, Toque.ALTURA))
+	lbl_dia = _label(painel_relogio, Vector2.ZERO, "")
+	lbl_hora = _label(painel_relogio, Vector2.ZERO, "")
+	lbl_ouro = _label(painel_relogio, Vector2.ZERO, "")
+	lbl_ouro.add_theme_color_override("font_color", Color("ffdf7a"))
 	lbl_obj = _label(raiz, Vector2(0, 0), "")
 	lbl_guia = _label(raiz,Vector2.ZERO,"")
 	lbl_obj.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
+	lbl_guia.add_theme_color_override("font_color", Color("b9f1d5"))
 	rotulo_ctx = _label(raiz, Vector2(0, 0), "")
 	var fundo := StyleBoxFlat.new()
 	fundo.bg_color = Color(0.11,0.065,0.045,0.90)
@@ -48,6 +54,10 @@ func iniciar(s: Object, f: Font) -> void:
 	confirmacao.add_theme_color_override("font_color", Color("fff1ae"))
 	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao]:
 		aviso_hud.add_theme_stylebox_override("normal",fundo)
+	lbl_obj.visible = false
+	lbl_guia.visible = false
+	raiz.resized.connect(_posiciona_relogio)
+	_posiciona_relogio()
 	rotulo_ctx.visible = false
 	barra = Control.new()
 	barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -56,11 +66,60 @@ func iniciar(s: Object, f: Font) -> void:
 	barra.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.resized.connect(barra.queue_redraw)
 
-## Relogio no canto superior DIREITO (ao lado do botao de menu): no esquerdo ele cobria a casa, que e o primeiro marco da fazenda.
+## Medir só quando o texto muda. Números grandes não podem invadir a
+## moldura nem as áreas de toque. A altura das dicas inclui o fundo.
+func _texto(l: Label, t: String) -> bool:
+	if l.text == t:
+		return false
+	l.text = t
+	l.reset_size()
+	l.visible = not t.is_empty()
+	return true
+
 func _posiciona_relogio() -> void:
-	painel_relogio.position = Vector2(maxf(4.0, raiz.size.x - painel_relogio.size.x - 34.0), 4.0)
-	lbl_obj.position = painel_relogio.position + Vector2(2, painel_relogio.size.y + 2)
-	lbl_guia.position = lbl_obj.position + Vector2(0,13)
+	var largura := LARGURA_RELOGIO
+	var altura := 0.0
+	for l: Label in [lbl_dia, lbl_hora, lbl_ouro]:
+		largura = maxf(largura, l.size.x + 14)
+		altura += l.size.y
+	var tam := Vector2(ceilf(largura), maxf(Toque.ALTURA, altura + 6))
+	painel_relogio.size = tam
+	painel_relogio.position = Vector2(Toque.MARGEM if _esquerda else raiz.size.x - Toque.COLUNA - tam.x, Toque.MARGEM).round()
+	var y := floorf((tam.y - altura) / 2.0)
+	for l: Label in [lbl_dia, lbl_hora, lbl_ouro]:
+		l.position = Vector2(floorf((tam.x - l.size.x) / 2.0), y)
+		y += l.size.y
+	_topo = painel_relogio.get_rect()
+	_alcance_direito = tam.x + Toque.COLUNA
+	y = _topo.end.y + Toque.INTERVALO
+	for l: Label in [lbl_guia, lbl_obj]:
+		if not l.visible:
+			continue
+		l.position = Vector2(Toque.MARGEM if _esquerda else raiz.size.x - Toque.MARGEM - l.size.x, y).round()
+		_topo = _topo.merge(l.get_rect())
+		_alcance_direito = maxf(_alcance_direito, l.size.x + Toque.MARGEM)
+		y += l.size.y + Toque.INTERVALO
+
+func _atualiza_topo(pos_tela: Vector2) -> void:
+	var mudou := _texto(lbl_dia, "%s  %s" % [sim.data_texto(), sim.dia_semana()])
+	mudou = _texto(lbl_hora, "%s  %s" % [sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]) or mudou
+	mudou = _texto(lbl_ouro, "%d moedas" % sim.gold) or mudou
+	var ativas: Array = sim.prog.ativas(sim)
+	var objetivo := "%s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)] if sim.historia_guiada() and not ativas.is_empty() else ""
+	mudou = _texto(lbl_obj, objetivo) or mudou
+	var guia: String = sim.guia.indicar(sim)
+	if sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
+		guia = "Chegou · Menu para " + sim.guia.caderno.capitalize()
+	mudou = _texto(lbl_guia, guia) or mudou
+	if mudou:
+		_posiciona_relogio()
+	# Reservar corpo, mira e 1 tile adicional na volta para não oscilar
+	# quando o jogador anda junto ao limite da câmera.
+	var folga := 16.0 if _esquerda else 0.0
+	var esquerda := pos_tela.x > raiz.size.x - _alcance_direito - 24.0 - folga and pos_tela.y < _topo.end.y + 32.0 + folga
+	if esquerda != _esquerda:
+		_esquerda = esquerda
+		_posiciona_relogio()
 
 func _label(pai: Control, p: Vector2, t: String) -> Label:
 	var l: Label = Label.new()
@@ -185,16 +244,7 @@ func estado_manejo(ctx: Dictionary) -> String:
 	return ""
 
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
-	lbl_dia.text = "%s  %s" % [sim.data_texto(), sim.dia_semana()]
-	lbl_hora.text = "%s  %s" % [sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]
-	lbl_ouro.text = "%d moedas" % sim.gold
-	var ativas: Array = sim.prog.ativas(sim)
-	lbl_obj.text = ("> %s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)]) if sim.historia_guiada() and not ativas.is_empty() else ""
-	lbl_guia.text = sim.guia.indicar(sim)
-	if sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
-		lbl_guia.text="Chegou · Menu para "+sim.guia.caderno.capitalize()
-	lbl_guia.visible = not lbl_guia.text.is_empty()
-	lbl_obj.visible = not lbl_obj.text.is_empty()
+	_atualiza_topo(pos_tela)
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.get("detalhe_hud",ctx.rotulo)) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
@@ -209,10 +259,14 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		var w := rotulo_ctx.size.x
 		# Ancorar a instrução à barra, não à câmera que pode se deslocar
 		# entre o processamento e o desenho. A mira e os pés ficam livres.
-		if sim.loc == "fazenda" and (ctx.tipo in ["lavrar","plantar","regar","colher","encher"] or sim.lay.terreno(sim.alvo()) == "f"):
+		var perto := Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
+		var aviso := Rect2(perto, rotulo_ctx.size)
+		var atalhos := Rect2(raiz.size.x - Toque.COLUNA, Toque.MARGEM, Toque.COLUNA, Toque.ALTURA)
+		var cultivo: bool = sim.loc == "fazenda" and (ctx.tipo in ["lavrar","plantar","regar","colher","encher"] or sim.lay.terreno(sim.alvo()) == "f")
+		if cultivo or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
 			rotulo_ctx.position = Vector2((raiz.size.x - w) * 0.5, raiz.size.y - 72).round()
 		else:
-			rotulo_ctx.position = Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
+			rotulo_ctx.position = perto
 	else:
 		rotulo_ctx.visible = false
 	barra.queue_redraw()

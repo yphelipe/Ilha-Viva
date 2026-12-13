@@ -2,6 +2,13 @@
 
 # id: x, y, espécie original e espécie de exposição. Os IDs persistem.
 JARDINS = {
+    # MM36. Volumes baixos diante das aves e na margem, com o mesmo
+    # apoio e a mesma pegada física. O pomar volta a aparecer por inteiro.
+    "jacaranda_q0": (20, 9, "jacaranda", "hibisco"),
+    "coco_a0": (27, 11, "coqueiro", "pervinca"),
+    "bambu_a0": (26, 12, "bambu", "samambaia"),
+    "pandano_a0": (29, 9, "pandano", "hibisco"),
+    "arv47": (13, 4, "bananeira", "arbusto"),
     # Liberar a leitura do varal e da caixa da mercearia. O flamboyant fica
     # ao sul do caminho, fora da área que define os descansos dos zebus.
     "tamarindo_v1": (53, 15, "tamarindo", "arbusto"),
