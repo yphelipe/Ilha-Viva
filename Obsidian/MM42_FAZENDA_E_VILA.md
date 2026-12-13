@@ -28,3 +28,9 @@ A truta ao molho de laranja exige pesca de nível 2. Leva truta e laranja, com m
 ## Antes de considerar uma versão comercial
 
 A partida filmada usa um cenário preparado. O percurso automatizado não mede se uma pessoa nova entende o jogo sozinha. Acompanhar a criação, a primeira colheita, o primeiro pedido e os motivos para retornar na semana seguinte. Revisar arte ainda candidata, sons provisórios, procedência, custo de execução em celular, assinatura e atualização da versão de distribuição. Nenhuma projeção de vendas foi feita.
+
+## Android e controle de qualidade
+
+A MM42 usa o pacote de teste independente `com.ynoviq.fazenda.rotina42`. Não importa automaticamente partidas de pacotes anteriores. A exportação exclui 16 arquivos de arte que o manifesto marcava como rejeitados na MM40C. Os originais permanecem no repositório. A revisão de cinco imagens em avaliação e de 44 sons provisórios continua aberta.
+
+Na integração `81779e4`, 37 suítes locais passaram no Godot 4.7.2, entre elas o teste de 336 dias de simulação. O percurso de cada personagem foi encerrado e aberto em outro processo do Godot. Ambos retomaram em casa no dia 69, com dois ovos, quatro porções de ração, duas laranjas e um nabo com uma noite de crescimento. Para validar o pacote Android, conferir a execução específica da versão exportada.

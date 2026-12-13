@@ -849,8 +849,8 @@ jobs:
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
 
   filme40b:
-    name: "MM41 | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41')
+    name: "MM42 | Caminhada filmada"
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
