@@ -43,6 +43,7 @@ void fragment(){
 var pontos := {}
 var _shader: Shader
 var _perfil: GradientTexture2D
+var _brilho: CanvasItemMaterial
 var _tempo := -1
 var _fora := false
 var _ligada := true
@@ -57,6 +58,11 @@ func incluir(id: String, base: Sprite2D) -> void:
 		_shader = Shader.new()
 		_shader.code = VIDRO
 		_perfil = Luzes.textura()
+		# Perfil radial partilhado, combinado só no retângulo de cada porta.
+		# O fundo não precisa receber luzes dinâmicas em todos os materiais.
+		_brilho = CanvasItemMaterial.new()
+		_brilho.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		_brilho.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	var janela := Sprite2D.new()
 	janela.centered = false
 	janela.name = "Vidro"
@@ -67,15 +73,14 @@ func incluir(id: String, base: Sprite2D) -> void:
 	vidro.set_shader_parameter("casa",dados[4])
 	janela.material = vidro
 	base.add_child(janela)
-	var luz := PointLight2D.new()
+	var luz := Sprite2D.new()
 	luz.name = "LuzDaEntrada"
-	luz.enabled = false
+	luz.visible = false
 	luz.position = dados[1]
 	luz.texture = _perfil
-	luz.texture_scale = float(dados[2])/64.0
-	luz.color = Color(1.0,0.68,0.28)
-	luz.energy = 0.0
-	luz.shadow_enabled = false
+	luz.scale = Vector2.ONE * (float(dados[2])/64.0)
+	luz.material = _brilho
+	luz.self_modulate = Color(0.51,0.238,0.063,0.0)
 	base.add_child(luz)
 	pontos[id] = {"luz":luz,"janela":janela,"energia":dados[3],"material":vidro}
 
@@ -90,13 +95,13 @@ func atualizar(s: Object, exterior: bool, ligada: bool = true) -> void:
 	var f := Luzes.intensidade(t) if exterior and ligada else 0.0
 	for id in pontos:
 		var p: Dictionary = pontos[id]
-		var lampada: PointLight2D = p.luz
+		var lampada: Sprite2D = p.luz
 		var luz := f
 		if id == "mercearia" and not s.lay.sala_aberta("mercearia",s.minute):
 			luz = 0.0
-		if luz < 0.002 and not lampada.enabled:
+		if luz < 0.002 and not lampada.visible:
 			continue
-		lampada.enabled = luz >= 0.002
-		lampada.energy = p.energia*luz if lampada.enabled else 0.0
-		p.janela.visible = lampada.enabled
+		lampada.visible = luz >= 0.002
+		lampada.self_modulate.a = p.energia*luz if lampada.visible else 0.0
+		p.janela.visible = lampada.visible
 		p.material.set_shader_parameter("forca",luz*0.94)

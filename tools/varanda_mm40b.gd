@@ -43,22 +43,23 @@ func rodar() -> void:
 	w.foco_camera=Vector2(288,162)
 	var luzes: Dictionary = w.varanda.pontos
 	testar(luzes.size()==4,"Quatro fachadas registradas")
+	testar(luzes.casa.luz.texture == luzes.galinheiro.luz.texture and luzes.casa.luz.material == luzes.mercearia.luz.material,"Perfil e material compartilhados")
 	var original: Dictionary = s.para_dict()
 	await foto("dia")
 	for id in luzes:
-		testar(not luzes[id].luz.enabled and not luzes[id].janela.visible,"Sem luz ao meio dia "+id)
+		testar(not luzes[id].luz.visible and not luzes[id].janela.visible,"Sem luz ao meio dia "+id)
 	testar(original==s.para_dict(),"A luz não altera a partida")
 	s.minute=1170
 	await foto("entardecer")
-	testar(luzes.mercearia.luz.enabled and luzes.casa.luz.enabled,"Comércio e casa no fim da tarde")
-	var tarde: float = luzes.casa.luz.energy
+	testar(luzes.mercearia.luz.visible and luzes.casa.luz.visible,"Comércio e casa no fim da tarde")
+	var tarde: float = luzes.casa.luz.self_modulate.a
 	s.minute=1200
 	w.atualizar(0.0)
-	testar(not luzes.mercearia.luz.enabled and not luzes.mercearia.janela.visible,"Fechamento da loja")
+	testar(not luzes.mercearia.luz.visible and not luzes.mercearia.janela.visible,"Fechamento da loja")
 	s.minute=1350
 	var antes := await foto("noite_sem_luz",false)
 	var depois := await foto("noite")
-	testar(luzes.casa.luz.energy > tarde and luzes.galinheiro.luz.enabled and luzes.casa_teo.luz.enabled,"Volta da noite")
+	testar(luzes.casa.luz.self_modulate.a > tarde and luzes.galinheiro.luz.visible and luzes.casa_teo.luz.visible,"Volta da noite")
 	if antes != null:
 		var p := Vector2i(82,302)
 		var q := Vector2i(250,268)
@@ -69,15 +70,15 @@ func rodar() -> void:
 	await foto("chuva_noite")
 	s.minute=1500
 	w.atualizar(0.0)
-	testar(luzes.casa.luz.enabled and not luzes.mercearia.luz.enabled,"Depois da meia-noite")
+	testar(luzes.casa.luz.visible and not luzes.mercearia.luz.visible,"Depois da meia-noite")
 	w.mostrar_local("casa")
 	for id in luzes:
-		testar(not luzes[id].luz.enabled and not luzes[id].janela.visible,"Sem luz externa dentro da casa "+id)
+		testar(not luzes[id].luz.visible and not luzes[id].janela.visible,"Sem luz externa dentro da casa "+id)
 	w.mostrar_local("fazenda")
-	testar(luzes.casa.luz.enabled,"Recupera na saída")
+	testar(luzes.casa.luz.visible,"Recupera na saída")
 	s.minute=480
 	w.atualizar(0.0)
-	testar(not luzes.casa.luz.enabled,"Apaga pela manhã")
+	testar(not luzes.casa.luz.visible,"Apaga pela manhã")
 	w.queue_free()
 	await process_frame
 	print("VARANDA_MM40B checks=",n," falhas=",falhas)

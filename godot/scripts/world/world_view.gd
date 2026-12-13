@@ -502,7 +502,18 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 		for x in L.w:
 			var c := Vector2i(x,y)
 			var t: String = L.terreno(c)
-			if t in ["p","f"] or (t == "g" and _acostamento(L,c)):
+			if t == "f":
+				# A área disponível permanece no layout. Antes da enxada há
+				# terra clara com recortes de relva, sem sulco nas bordas.
+				var limite := false
+				for d in [Vector2i.UP,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.DOWN]:
+					if L.terreno(c+d) == "g":
+						limite = true
+						break
+				var pousio := _ruido_mato(x+6.7,y-2.4)
+				if pousio < (0.53 if limite else 0.68):
+					terra[c] = true
+			elif t == "p" or (t == "g" and _acostamento(L,c)):
 				terra[c] = true
 	# A terra e as juntas da trilha usam a mesma base do caminho rural.
 	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
@@ -515,7 +526,7 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				vertices[c+d] = true
 	var pedras: Dictionary = _acabamentos().get("praca",{})
 	var pedra := func(c: Vector2i) -> bool: return trilha.get(c,false)
-	var dirt: Callable = func(c: Vector2i) -> bool: return terra.has(c)      # canteiro = terra nua (le como lavoura antes de lavrar)
+	var dirt: Callable = func(c: Vector2i) -> bool: return terra.has(c)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):

@@ -12,16 +12,22 @@ var fotos := OS.get_environment("AGUA_OUT")
 func _init() -> void:
 	call_deferred("rodar")
 
+func no_cocho() -> bool:
+	return fotos!="" and s.alimentadas==2 and s.celula()==Vector2i(19,8) and m.hud.confirmacao.visible \
+		and m.hud.confirmacao.text.begins_with("Ração") and m.hud.confirmacao.modulate.a>0.5 \
+		and m.hud.rotulo_ctx.visible and m.hud.rotulo_ctx.text.contains("Cocho") \
+		and not FileAccess.file_exists(fotos.path_join("cocho.png"))
+
 func quadros(q:int) -> void:
 	for i in q:
 		m._process(0.05)
-		if pasta!="" or (fotos!="" and m.hud.confirmacao.visible and s.celula()==Vector2i(19,8) and not FileAccess.file_exists(fotos.path_join("cocho.png"))):
+		if pasta!="" or (no_cocho()):
 			await process_frame
 			await RenderingServer.frame_post_draw
 			var im := root.get_texture().get_image()
 			if pasta!="":
 				assert(im.save_png(pasta.path_join("%04d.png"%n))==OK)
-			if fotos!="" and m.hud.confirmacao.visible and s.celula()==Vector2i(19,8) and not FileAccess.file_exists(fotos.path_join("cocho.png")):
+			if no_cocho():
 				assert(im.save_png(fotos.path_join("cocho.png"))==OK)
 		n += 1
 

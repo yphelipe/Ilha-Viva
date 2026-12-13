@@ -14,16 +14,16 @@ func tile(chave: String, roca: bool, inversao: int) -> Image:
 	var im: Image = tex.get_image().duplicate()
 	im.convert(Image.FORMAT_RGBA8)
 	# Preserva pixel a pixel a grama, as transições de silhueta e o relevo
-	# desenhado. O caminho seco tem mais luz. O canteiro fica mais quente.
+	# desenhado. O pousio é ocre. O barro escuro indica que a enxada já passou.
 	for y in im.get_height():
 		for x in im.get_width():
 			var c := im.get_pixel(x,y)
 			if c.r <= c.g:
 				continue
 			var peso := smoothstep(0.0, 0.09, c.r - c.g)
-			var terra := Color(c.r + 0.069, c.g + 0.039, c.b + 0.003, c.a)
+			var terra := Color(c.r + 0.113, c.g + 0.148, c.b + 0.027, c.a)
 			if not roca:
-				terra = Color(c.r + 0.156, c.g + 0.129, c.b + 0.068, c.a)
+				terra = Color(c.r + 0.205, c.g + 0.159, c.b + 0.083, c.a)
 			im.set_pixel(x,y,c.lerp(terra,peso).clamp())
 	if inversao & 1:
 		im.flip_x()
