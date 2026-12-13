@@ -49,6 +49,30 @@ def piloto_aprovado(item, ledger, assets):
             and caminho.is_file() and registro.get("sha256") == hashlib.sha256(caminho.read_bytes()).hexdigest())
 
 
+def amostra_externa(item, ledger, assets):
+    """Um recibo íntegro encerra o pedido. Não dá aceite à arte."""
+    rid = item["id"]
+    lid = item["lot"] + "_" + rid
+    registros = [e for e in ledger["entries"] if e["id"] == lid]
+    if len(registros) != 1:
+        return False
+    e = registros[0]
+    if (e["status"] != "settled" or e.get("category") != item["category"]
+            or e.get("lot") != item["lot"] or not e.get("job_id")
+            or e.get("actual") != CUSTO_ESTIMADO[item["motor"]]):
+        return False
+    for pasta, estado in [("candidatos", "candidato"), ("rejeitados", "rejeitado")]:
+        chave = f"{pasta}/mm58/{rid}"
+        a = assets.get(chave, {})
+        arquivo = f"art_{chave}.png"
+        path = ROOT / arquivo
+        if (a.get("file") == arquivo and a.get("ledger_id") == lid and
+                a.get("pixellab_job") == e["job_id"] and a.get("status") == estado and
+                path.is_file() and a.get("sha256") == hashlib.sha256(path.read_bytes()).hexdigest()):
+            return True
+    return False
+
+
 def validar(fila, ledger, alvo_pago=None):
     erros = []
     if fila.get("schema") != 1 or fila.get("minimum_reserve") != 300:
@@ -97,6 +121,12 @@ def validar(fila, ledger, alvo_pago=None):
             continue  # custo liquidado ja entra em gasto()
         if (ROOT / "godot/art/sprites" / (rid + ".png")).exists():
             erros.append(rid + ": PNG ja existe; nao sobrescrever")
+        if amostra_externa(item, ledger, assets):
+            if alvo_pago == rid:
+                erros.append(rid + ": amostra ja cobrada, nao repetir")
+            continue
+        if any((ROOT / f"art_{pasta}/mm58/{rid}.png").exists() for pasta in ("candidatos", "rejeitados")):
+            erros.append(rid + ": amostra sem conciliacao")
         if (str(lot) + "_" + rid) in historicos:
             erros.append(rid + ": ID ja existe no ledger; nao repetir cobranca")
         regras = ledger["lots"].get(lot)
@@ -113,6 +143,8 @@ def validar(fila, ledger, alvo_pago=None):
         if ref is not None and not (rid.startswith("retrato_lucia_") and familia == "retrato" and
                                     modelo == "bitforge" and ref == "godot/art/characters/lucia/Idle_rotations_south.png"):
             erros.append(rid + ": referencia nao liberada para este uso")
+    if alvo_pago and alvo_pago not in PILOTOS:
+        erros.append("Aguardando revisao de amostra: " + alvo_pago)
     if alvo_pago in PILOTOS:
         if alvo_pago in aprovados:
             erros.append("Piloto ja aprovado: " + alvo_pago)
@@ -133,7 +165,7 @@ def validar(fila, ledger, alvo_pago=None):
 
 def executar(item, pagar):
     rid = item["id"]
-    if item["status"] != "piloto":
+    if pagar and item["status"] != "piloto":
         raise RuntimeError("Bloqueado ate revisao de amostra em cena: " + rid)
     if pagar:
         sys.path.insert(0, str(ROOT / "tools"))
@@ -149,9 +181,20 @@ def executar(item, pagar):
     env["VIEW"] = item["view"]
     env["OBLIQUE"] = "1"
     env["MOBILIARIO_VILA"] = "1" if item["front"] else "0"
-    env["DESTINO"] = "godot/art/sprites"
+    env["DESTINO"] = "art_candidatos/mm58"
     env.pop("STYLE_REF", None)
     env.pop("INIT_REF", None)
+    for var in ("NEGATIVO", "MANTER_FUNDO", "INIT_STRENGTH"):
+        env.pop(var, None)
+    if rid == PILOTOS[0]:
+        # Faixa útil 22 × 27 no canvas pedido. Apenas volumes, sem arte de origem.
+        guia = "tools/guias/placa_ponta_mm58.png"
+        if (item["size"] != [48, 64] or not item["front"] or
+                hashlib.sha256((ROOT / guia).read_bytes()).hexdigest() !=
+                "6d589f845458ffbf76b40f58bdd8d059e1d0c13a07650ebf962095ac0b4b96a6"):
+            raise ValueError("Guia ou geometria da placa inesperados")
+        env["INIT_REF"] = guia
+        env["INIT_STRENGTH"] = "85"
     env.pop("PL_CUSTO_NAO_VERIFICADO", None)
     env.pop("PALETA", None)
     if item.get("palette_ref"):

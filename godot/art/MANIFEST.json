@@ -23081,6 +23081,18 @@
     "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 24, estação de trabalho no pomar e acesso entre frutíferas",
     "evidencia": "Obsidian/evidencias/mm49/pilotos/calibrador_mm49_cheio_1x.png"
    }
+  },
+  "rejeitados/mm58/placa_ponta_mm58": {
+   "file": "art_rejeitados/mm58/placa_ponta_mm58.png",
+   "w": 18,
+   "h": 30,
+   "sha256": "794355737dd20fff90b10cc387fa767c0040bbf18c0d7f2d96a58cc7c9f5bcc8",
+   "pixellab_job": "H3_placa_ponta_mm58:sync",
+   "ledger_id": "H3_placa_ponta_mm58",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | MM58 ensaio técnico. Tábua diagonal, sem seta leste legível. Régua e quatro acessos preservados. Não reutilizar."
   }
  },
  "verificacao_mm27": {
