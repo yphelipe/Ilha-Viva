@@ -21,7 +21,7 @@ def check(cond, msg):
     checks += 1
 
 # Todos os casos usam valores sinteticos; nunca examinar/imprimir segredo real.
-with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN": "fixture-codex-only", "PIXELLAB_API_TOKEN": "fixture-obsoleta"}, clear=True):
+with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN1": "fixture-codex-only", "PIXELLAB_API_TOKEN": "fixture-obsoleta", "PIXELLAB_HTTP_TOKEN": "fixture-anterior"}, clear=True):
     req = pl._request("/balance", method="GET", json_body=True)
     check(req.get_header("Authorization") == "Bearer fixture-codex-only", "segredo Codex")
     check(req.full_url == "https://api.pixellab.ai/v2/balance", "host fixo")
@@ -50,7 +50,7 @@ with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN": "fixture-codex-only", "PIXEL
                 check(True, "saldo inesperado rejeitado")
             else:
                 raise AssertionError("saldo invalido aceito")
-for env in ({}, {"PIXELLAB_API_TOKEN": "fixture-obsoleta"}):
+for env in ({}, {"PIXELLAB_API_TOKEN": "fixture-obsoleta", "PIXELLAB_HTTP_TOKEN": "fixture-anterior"}):
     with patch.dict(os.environ, env, clear=True), patch.object(pl.urllib.request, "urlopen") as mock:
         try:
             pl.balance()
@@ -59,7 +59,7 @@ for env in ({}, {"PIXELLAB_API_TOKEN": "fixture-obsoleta"}):
         else:
             raise AssertionError("ausencia da chave aceita")
 for bad in ("", "invalid token", "x\ny"):
-    with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN": bad}, clear=True):
+    with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN1": bad}, clear=True):
         with patch.object(pl.urllib.request, "urlopen") as mock:
             try:
                 pl.call("GET", "/balance")
@@ -74,9 +74,9 @@ for bad in ("https://example.invalid", "//example.invalid"):
         check(True, "endpoint invalido recusado")
     else:
         raise AssertionError("endpoint invalido aceito")
-with patch.dict(os.environ, {"PIXELLAB_API_TOKEN":"obsoleto"}, clear=True), patch.object(pl, "balance") as get:
+with patch.dict(os.environ, {"PIXELLAB_API_TOKEN":"obsoleto", "PIXELLAB_HTTP_TOKEN":"anterior"}, clear=True), patch.object(pl, "balance") as get:
     check(pixellab_saldo.consultar()[0] == 2 and not get.called, "sem a nova chave não conecta")
-with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN":"fixture"}, clear=True):
+with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN1":"fixture"}, clear=True):
     ledger = {"balance_verified":918.6,"reserve":300,"entries":[]}
     for valor, esperado in [(918.6,0),(800,6),(299,6)]:
         with patch.object(pl, "balance", return_value=valor) as get, patch.object(pl, "load_ledger", return_value=ledger):

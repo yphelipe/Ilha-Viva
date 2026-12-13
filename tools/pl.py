@@ -1,4 +1,4 @@
-"""Cliente PixelLab do NOVO RPG (base limpa, 08/12/2026). Auth: PIXELLAB_HTTP_TOKEN via ambiente seguro.
+"""Cliente PixelLab do NOVO RPG (base limpa, 08/12/2026). Auth: PIXELLAB_HTTP_TOKEN1 via ambiente seguro.
 Toda chamada paga passa por paid(): saldo real -> trava (reserva 300 + teto do lote) -> reserva no ledger -> chamada -> custo REAL = delta de saldo.
 Ledger unico (so este arquivo escreve): ledger/pixellab_ledger.json. Manifesto de procedencia: godot/art/MANIFEST.json (job, fonte, dimensoes, sha256, custo, status).
 Resposta crua e gravada ANTES de decodificar (licao do projeto anterior: a imagem pode vir no topo da resposta, como dict base64)."""
@@ -11,16 +11,17 @@ LEDGER = ROOT / "ledger/pixellab_ledger.json"
 MANIFEST = ROOT / "godot/art/MANIFEST.json"
 BASE = "https://api.pixellab.ai/v2"
 RESERVA = 300.0
+TOKEN_ENV = "PIXELLAB_HTTP_TOKEN1"
 
 
-# Codex Cloud: configurar PIXELLAB_HTTP_TOKEN como segredo HTTP para
+# Codex Cloud: configurar PIXELLAB_HTTP_TOKEN1 como segredo HTTP para
 # api.pixellab.ai. O proxy da plataforma substitui o marcador no HTTPS.
 def _request(path, data=None, method=None, json_body=False):
     if not path.startswith("/") or path.startswith("//"):
         raise ValueError("Endpoint PixelLab deve ser relativo a /v2")
-    token = os.environ.get("PIXELLAB_HTTP_TOKEN")
+    token = os.environ.get(TOKEN_ENV)
     if not token or not token.isascii() or not token.isprintable() or " " in token:
-        raise ValueError("PIXELLAB_HTTP_TOKEN vazio ou invalido; revisar segredo HTTP")
+        raise ValueError(f"{TOKEN_ENV} vazio ou invalido; revisar segredo HTTP")
     headers = {"Content-Type": "application/json"} if json_body else {}
     req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
     # Nao encaminhar Authorization a um host de redirect/CDN.

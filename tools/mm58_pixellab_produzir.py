@@ -135,8 +135,6 @@ def executar(item, pagar):
     rid = item["id"]
     if item["status"] != "piloto":
         raise RuntimeError("Bloqueado ate revisao de amostra em cena: " + rid)
-    if pagar and not os.environ.get("PIXELLAB_HTTP_TOKEN"):
-        raise RuntimeError("PixelLab nao conectado: configurar segredo seguro no ambiente; nunca enviar token no chat")
     if pagar:
         sys.path.insert(0, str(ROOT / "tools"))
         from pixellab_saldo import consultar

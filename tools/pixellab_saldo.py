@@ -7,8 +7,8 @@ import pl
 
 
 def consultar():
-    if not os.environ.get("PIXELLAB_HTTP_TOKEN"):
-        return 2, "PIXELLAB_HTTP_TOKEN ausente. Nenhuma conexão iniciada."
+    if not os.environ.get(pl.TOKEN_ENV):
+        return 2, f"{pl.TOKEN_ENV} ausente. Nenhuma conexão iniciada."
     try:
         saldo = pl.balance()
     except urllib.error.URLError:

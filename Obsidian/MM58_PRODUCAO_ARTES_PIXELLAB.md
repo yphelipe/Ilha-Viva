@@ -1,6 +1,8 @@
 # MM58 | Produção de arte original PixelLab
 
-**Situação:** fila e executor publicados. Não é geração concluída. Nenhum PNG novo ou crédito consumido nesta rodada. No Codex, o proxy bloqueou a conexão antes da autenticação. Executar apenas em sessão autorizada do Codex/Claude com `PIXELLAB_HTTP_TOKEN` seguro, nunca no GitHub ou na conversa.
+**Situação atual (13/12/2026)** — Fila validada offline. O domínio api.pixellab.ai está autorizado. A instância consultada não possui o vínculo de rede PIXELLAB_HTTP_TOKEN1. Sem consulta com esse nome, saldo atual desconhecido e nenhum gasto nesta etapa. Próximo piloto pendente: placa_ponta_mm58.
+
+No Codex Cloud, vincular o segredo de rede à variável `PIXELLAB_HTTP_TOKEN1` exclusivamente para `api.pixellab.ai`. Guardar somente a chave. O cliente adiciona o prefixo `Bearer ` ao marcador e o proxy faz a substituição em HTTPS. O cliente não usa credenciais anteriores. Nunca registrar a chave no Git, em logs ou no chat.
 
 **Base:** `novo-rpg/mm57-ponta-viva`. **Candidata:** `novo-rpg/mm58-pixellab-arte-costa`. Não misturar a ramificação antiga de Serões ou substituir `main`, que tem histórico Git diferente.
 
