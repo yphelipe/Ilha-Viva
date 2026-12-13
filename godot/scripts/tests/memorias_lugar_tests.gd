@@ -52,13 +52,18 @@ func _init() -> void:
 		s.day = 6
 		check(s.usar().ok and M.ler(s.prog.stats,String(id)).get("dia",0)==5,"reler mantém a primeira data")
 		s.day = 5
-	check(M.NOTAS.size()==12 and M.total(s.prog.stats)==12,"doze memórias únicas")
+	check(M.NOTAS.size()==15 and M.total(s.prog.stats)==15,"doze memórias únicas")
 	s.day=6
 	var save: Dictionary = JSON.parse_string(JSON.stringify(s.para_dict()))
 	var novo = F.new()
 	check(novo.de_dict(save).is_empty() and M.total(novo.prog.stats)==M.NOTAS.size(),"recarga real")
+	var mm55: Dictionary = save.duplicate(true)
+	for id in ["pc_placa_ponta","pc_placa_mirante","pc_placa_bosque"]:
+		mm55.progresso.stats.erase(M.PREFIXO+id)
+	var legado55 = F.new()
+	check(legado55.de_dict(mm55).is_empty() and M.total(legado55.prog.stats)==12,"save MM55 conserva doze memórias")
 	var antigo: Dictionary = save.duplicate(true)
-	for id in ["mb_placa_221","mb_placa_222","vs_cais","vs_rede"]:
+	for id in ["mb_placa_221","mb_placa_222","vs_cais","vs_rede","pc_placa_ponta","pc_placa_mirante","pc_placa_bosque"]:
 		antigo.progresso.stats.erase(M.PREFIXO+id)
 	var legado = F.new()
 	check(legado.de_dict(antigo).is_empty() and M.total(legado.prog.stats)==8,"save MM54 preserva oito descobertas sem inventar as novas")
