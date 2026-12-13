@@ -227,7 +227,7 @@ static func _alinhar_sombra_cenario(sp: Sprite2D, sombra: Node2D = null) -> void
 	var linha := Apoio.linha(sp.texture)
 	sombra.visible = linha > 0
 	var eixo: float=sp.get_meta("eixo_tronco",sp.texture.get_width()*0.5)
-	sombra.position = sp.position + Vector2(eixo, linha - dy)
+	sombra.position = sp.position + sp.get_rect().position + Vector2(eixo, linha - dy)
 
 ## As duas artes PixelLab têm o mesmo tronco e contorno. Alternamos grupos
 ## inteiros de laranjas, sem mover a copa nem inverter o lado iluminado.
@@ -400,6 +400,8 @@ func iniciar(s: Object) -> void:
 	mares_view.montar(mundo,terreno,objetos_nodes)
 	redes_view.montar(mundo,objetos_nodes,sim)
 	feira_vila.montar(mundo,objetos_nodes,sim)
+	if feira_vila.caixa!=null:
+		_alinhar_sombra_cenario(feira_vila.caixa)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false

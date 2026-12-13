@@ -75,6 +75,11 @@ func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 	# Na porta da mercearia, o caixote da história de Almir continua
 	# reconhecível. A safra e o que foi vendido aparecem só na vitrine.
 	caixa.offset=Vector2(1,-8)
+	# A caixa fica sobre as ripas. A sombra do móvel permanece no chão.
+	var apoio:=preload("res://scripts/world/sombra.gd").new(15.0,3.0,0.18)
+	apoio.name="PeDaBanca"
+	apoio.position=Vector2(16,22)
+	caixa.add_child(apoio)
 	var mesa:=Art.tex("sprites/teo_int_mesa")
 	var tampo:=_por(caixa,mesa,-1,9,Rect2i(0,0,33,8))
 	tampo.show_behind_parent=true

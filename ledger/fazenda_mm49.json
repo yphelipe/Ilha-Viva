@@ -392,5 +392,73 @@
       "detail": "highly detailed",
       "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
     }
+  ],
+  "cavalete_obra": [
+    "H2",
+    "objetos_ui",
+    38,
+    28,
+    "objeto",
+    "Bundle of construction materials resting on two low horizontal timber spacers. A stack of five wide sunlit reddish wooden boards with straight horizontal edges, tied together with a dark green strap on the left. One hammer lying flat across the top, iron head on the right. Both ends of each board on the same horizontal level. Dark contact between boards. No legs, no table, no roof, no ground.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/cavalete_obra_mm49.png",
+      "init_strength": 25,
+      "mobiliario_vila": true
+    }
+  ],
+  "servico_cafe": [
+    "H3",
+    "objetos_ui",
+    56,
+    24,
+    "objeto",
+    "Two separate tiny artisan counter props, evenly spaced on a horizontal strip. Left half: ONE bread slice spread with orange marmalade on a small pale blue saucer at left center. Right half: ONE folded cream paper note with a red wax seal at right center. Generous empty gap between them. Both items isolated, matching apparent height, warm umber outline, no added props, no shadow plane, no furniture.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/servico_cafe_mm49.png",
+      "init_strength": 46,
+      "mobiliario_vila": true
+    }
+  ],
+  "calibrador": [
+    "H2",
+    "objetos_ui",
+    38,
+    28,
+    "objeto",
+    "One upright slim rectangular fruit sizing panel. Straight broad horizontal orchard wood plank, showing exactly three dark circular cutouts on its front in one horizontal row, small medium and large. Narrow timber feet left and right on one baseline. Gently worn edges catching top left light and simple wood grain. No produce, no worktop, no text, no tools.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/calibrador_mm49.png",
+      "init_strength": 77,
+      "mobiliario_vila": true
+    }
+  ],
+  "incubacao": [
+    "H3",
+    "objetos_ui",
+    32,
+    32,
+    "objeto",
+    "Small round handmade brooding signal plaque. Single cream egg motif on a dark teal flat center, a honey brown rim of woven raffia. Short V shaped cord to hang it from a peg. Clearly readable ivory egg as the central symbol. Vertical flat wall plaque facing south, no lettering, no bird, no scenery.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/incubacao_mm49.png",
+      "init_strength": 62,
+      "mobiliario_vila": true
+    }
   ]
 }

@@ -23003,6 +23003,54 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "Compact springtime citrus tree in flower. Lopsided rounded crown of rich olive green small oval leaf clusters. Sparse gr"
+  },
+  "rejeitados/mm49/cavalete_obra_mm49": {
+   "file": "art_rejeitados/mm49/cavalete_obra_mm49.png",
+   "w": 34,
+   "h": 23,
+   "sha256": "402256beaadc5ac336fc7687e8162676a3e8f9c237e73bc479045f7652a13e3f",
+   "pixellab_job": "H2_cavalete_obra_mm49:sync",
+   "ledger_id": "H2_cavalete_obra_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Bundle of construction materials resting on two low horizontal timber spacers. A stack of five wide sunlit reddish woode | MM49 Entrega medida na obra por 600. Desenhou tábuas em diagonal sobre a água do telhado, sem apoio horizontal. Preservar o andaime ativo."
+  },
+  "candidatos/mm49/servico_cafe_mm49": {
+   "file": "art_candidatos/mm49/servico_cafe_mm49.png",
+   "w": 46,
+   "h": 15,
+   "sha256": "46e6262d49c7eaf961ed4546408f86d1cd204b8888f7abafb874a59999afb5ac",
+   "pixellab_job": "H3_servico_cafe_mm49:sync",
+   "ledger_id": "H3_servico_cafe_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Two separate tiny artisan counter props, evenly spaced on a horizontal strip. Left half: ONE bread slice spread with ora"
+  },
+  "candidatos/mm49/calibrador_mm49": {
+   "file": "art_candidatos/mm49/calibrador_mm49.png",
+   "w": 33,
+   "h": 19,
+   "sha256": "a8d877b380a79d27dcb4f55031435bf394008f303a8e85634c0a33fe3180168c",
+   "pixellab_job": "H2_calibrador_mm49:sync",
+   "ledger_id": "H2_calibrador_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One upright slim rectangular fruit sizing panel. Straight broad horizontal orchard wood plank, showing exactly three dar"
+  },
+  "candidatos/mm49/incubacao_mm49": {
+   "file": "art_candidatos/mm49/incubacao_mm49.png",
+   "w": 22,
+   "h": 28,
+   "sha256": "4693387d6d6ba35f6bba2d589924a693749a4fbfedefa63c3d31a7c0e2f9524b",
+   "pixellab_job": "H3_incubacao_mm49:sync",
+   "ledger_id": "H3_incubacao_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Small round handmade brooding signal plaque. Single cream egg motif on a dark teal flat center, a honey brown rim of wov"
   }
  },
  "verificacao_mm27": {

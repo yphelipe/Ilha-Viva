@@ -37,7 +37,61 @@ func rodar():
 	var retirar:=OS.get_environment("RETIRAR49")
 	if w.objetos_nodes.has(retirar):
 		w.objetos_nodes[retirar].hide()
-	await foto(arq.get_file().get_basename(),foco)
+	var nome:=arq.get_file().get_basename()
+	if nome=="cavalete_obra_mm49":
+		s.gold=600
+		sp.hide()
+		await foto(nome+"_antes",foco)
+		assert(s.comprar("ampliacao").ok and s.gold==0)
+		w.atualizar(0.1)
+		assert(w._servico.terreiro.obra_ninho.visible)
+		sp.show()
+		await foto(nome,foco)
+		s.dormir(false)
+		s.loc="fazenda"
+		s.pos=F._centro(pe)
+		s.minute=675
+		s.facing="cima"
+		s.clima="sol"
+		w.atualizar(0.1)
+		assert(s.vagas_galinheiro==6 and not w._servico.terreiro.obra_ninho.visible)
+		sp.visible=w._servico.terreiro.obra_ninho.visible
+		assert(not s.lay.bloqueada(Vector2i(21,8)))
+		await foto(nome+"_depois",foco)
+	elif nome=="calibrador_mm49":
+		s.inv.laranja=2
+		s.tool_idx=F.Defs.TOOLS.find("mao")
+		await foto(nome,foco)
+		s.pos=F._centro(F.Frutos.TRIAGEM+Vector2i.DOWN)
+		assert(s.contexto().tipo=="frutos_triar" and s.usar().ok)
+		assert(s.inv.laranja==0 and F.Frutos.estado(s)=="mesa")
+		await foto(nome+"_cheio",foco)
+		s.pos=F._centro(F.Frutos.CESTA+Vector2i.DOWN)
+		assert(s.contexto().tipo=="frutos_levar" and s.usar().ok)
+		await foto(nome+"_retirado",foco)
+	elif nome=="incubacao_mm49":
+		s.ovos_prontos=0
+		s.inv.ovo=1
+		s.tool_idx=F.Defs.TOOLS.find("mao")
+		s.pos=F._centro(Vector2i(18,8))
+		sp.visible=not s.chocando.is_empty()
+		await foto(nome+"_antes",foco)
+		assert(s.contexto().tipo=="chocar" and s.usar().ok)
+		sp.visible=not s.chocando.is_empty()
+		assert(s.inv.ovo==0 and sp.visible and not s.usar().ok)
+		await foto(nome,foco)
+		for i in s.incubacao():
+			s.dormir(false)
+			s.loc="fazenda"
+		assert(s.chocando.is_empty() and s.pintos.size()==1)
+		s.pos=F._centro(Vector2i(18,8))
+		s.facing="cima"
+		s.minute=675
+		s.clima="sol"
+		sp.visible=not s.chocando.is_empty()
+		await foto(nome+"_nascimento",foco)
+	else:
+		await foto(nome,foco)
 	print("PILOTO_MM49_OK ",arq.get_file()," ",im.get_size()," ",alvo)
 	w.queue_free()
 	await process_frame

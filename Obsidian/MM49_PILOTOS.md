@@ -38,7 +38,7 @@ As vistas 03, 51 e 52 orientam saída e alimentação, 24 e 65 orientam interval
 | [estandarte_colheita](evidencias/mm49/pilotos/estandarte_colheita_mm49_1x.png) | [2×](evidencias/mm49/pilotos/estandarte_colheita_mm49_2x.png) | candidato | Símbolo de laranjas na placa a oeste da praça. Poste fino fora da banca. |
 | [borda_beldroega](evidencias/mm49/pilotos/borda_beldroega_mm49_1x.png) | [2×](evidencias/mm49/pilotos/borda_beldroega_mm49_2x.png) | candidato | Borda baixa sob a copa lateral. A primeira posição cobria a triagem, deslocada sem reescala. |
 
-## Resultado da rodada e revisão de Jarbas
+## Marco de 24 e revisão de Jarbas
 
 | Frente | Avaliadas | Reprovadas para o uso | Aguardam direção | Ativas | Fontes de acervo usadas |
 |---|---:|---:|---:|---:|---:|
@@ -71,9 +71,9 @@ As vistas 03, 51 e 52 orientam saída e alimentação, 24 e 65 orientam interval
 | [nabos_atado](evidencias/mm49/pilotos/nabos_atado_mm49_1x.png) | [2×](evidencias/mm49/pilotos/nabos_atado_mm49_2x.png) | rejeitado | A raiz e as folhas ocultam parte da vitrine. Manter o nabo atual. |
 | [citrus_florada](evidencias/mm49/pilotos/citrus_florada_mm49_1x.png) | [2×](evidencias/mm49/pilotos/citrus_florada_mm49_2x.png) | candidato | Possível leitura de primavera, sem frutos. Silhueta e altura menores que a árvore atual, avaliar a continuidade entre estações. |
 
-### Custos medidos
+### Custos medidos no marco de 24
 
-[Receitas dos 26 pedidos](../ledger/fazenda_mm49.json) · [ID, original, SHA-256, custo, saldo e estado individual](../ledger/fazenda_mm49_resultados.json). Fotos de ensaio fora de res://. Uma geração PixFlux por vez. A validação autenticada final marcou **787,6**, sem pendências, após 24 créditos partindo de 811,6. Duas respostas 422 a zero, por área insuficiente e por lado ímpar (34 × 31 do expositor). O validador agora barra ambas. Não repetimos o expositor. A tentativa da árvore permaneceu local enquanto se conferia a branch paralela. Só houve envio depois da verificação do delta sem gastos ec07902.
+[Receitas da fila cumulativa](../ledger/fazenda_mm49.json) · [ID, original, SHA-256, custo, saldo e estado individual](../ledger/fazenda_mm49_resultados.json). Fotos de ensaio fora de res://. Uma geração PixFlux por vez. A validação autenticada neste marco marcou **787,6**, sem pendências, após 24 créditos partindo de 811,6. Duas respostas 422 a zero, por área insuficiente e por lado ímpar (34 × 31 do expositor). O validador agora barra ambas. Não repetimos o expositor. A tentativa da árvore permaneceu local enquanto se conferia a branch paralela. Só houve envio depois da verificação do delta sem gastos ec07902.
 
 | Categoria | H2 gasto MM49 | H2 restante da onda | H3 gasto MM49 | H3 restante da onda |
 |---|---:|---:|---:|---:|
@@ -83,3 +83,30 @@ As vistas 03, 51 e 52 orientam saída e alimentação, 24 e 65 orientam interval
 | Vegetação e terreno | 4 | 17 | 1 | 17 |
 
 Rendimento de **0,125 aceita por crédito**, três usos em 24. As margens de onda não ampliam o teto da missão. Restam seis créditos financeiros do teto de 30, ou quatro posições se cada 422 for contado como tentativa. A reserva de 300 está intacta. Não há licença para uma série pelos números. Nenhuma família rígida nova reuniu aceite e separação garantida no tamanho observado para justificar folha de múltiplas peças. As máscaras em tools/guias são guias de geometria para entrada, jamais sprites. Sem referência comercial, compra, série automática ou mudança de áudio.
+
+## Continuação após as 24 avaliações
+
+A bancada, o ninho, a obra e o serviço da manhã receberam uma prova cada. São ensaios externos, em câmera de jogo, sem promoção automática. A folha do café conta como um único original mesmo com duas indicações independentes.
+
+| Amostra 1× | Jogo | Triagem | Observação |
+|---|---|---|---|
+| [cavalete_obra](evidencias/mm49/pilotos/cavalete_obra_mm49_1x.png) | [2×](evidencias/mm49/pilotos/cavalete_obra_mm49_2x.png) | rejeitado | O [início](evidencias/mm49/pilotos/cavalete_obra_mm49_antes_1x.png) e a [conclusão](evidencias/mm49/pilotos/cavalete_obra_mm49_depois_1x.png) preservam a passagem. As travessas em diagonal tiram a madeira de obra do eixo do cercado. |
+| [servico_cafe](evidencias/mm49/pilotos/servico_cafe_mm49_1x.png) | [2×](evidencias/mm49/pilotos/servico_cafe_mm49_2x.png) | candidato | Dois recortes da mesma folha, com intervalo transparente. [Bilhete](evidencias/mm49/pilotos/servico_cafe_mm49_bilhete_2x.png) e pão somem ao [entregar ovos](evidencias/mm49/pilotos/servico_cafe_mm49_bilhete_servido_2x.png) ou [comer](evidencias/mm49/pilotos/servico_cafe_mm49_servido_2x.png). Aguardam direção. |
+| [calibrador](evidencias/mm49/pilotos/calibrador_mm49_1x.png) | [2×](evidencias/mm49/pilotos/calibrador_mm49_2x.png) | candidato | Três furos distinguíveis acima do [cesto cheio](evidencias/mm49/pilotos/calibrador_mm49_cheio_1x.png) e [após a retirada](evidencias/mm49/pilotos/calibrador_mm49_retirado_2x.png). Conferir o apoio direito junto ao cesto. |
+| [incubacao](evidencias/mm49/pilotos/incubacao_mm49_1x.png) | [2×](evidencias/mm49/pilotos/incubacao_mm49_2x.png) | candidato | [Antes](evidencias/mm49/pilotos/incubacao_mm49_antes_1x.png) e [após nascer](evidencias/mm49/pilotos/incubacao_mm49_nascimento_1x.png) o sinal fica oculto. Um ovo real aciona a placa. O aro luminoso compete com o telhado e a escala precisa de revisão. |
+
+| Área | Novas ensaiadas | Reprovadas | Pendentes | Novas ativas | Fontes de acervo |
+|---|---:|---:|---:|---:|---:|
+| Galinheiro e terreiro | 9 | 6 | 2 | 1 | 6 |
+| Pomar e triagem | 9 | 4 | 4 | 1 | 4 |
+| Feira da vila | 10 | 7 | 2 | 1 | 9 |
+| Total distinto | 28 | 17 | 8 | 3 | 15 |
+
+**Saldo reconciliado de 811,6 → 783,6.** São 30 solicitações, 28 débitos de 1 e duas respostas 422 sem débito, zero pendências locais. Para o limite cumulativo com tentativas, a fila está encerrada. O custo dos originais foi de 28 créditos e o rendimento de 3/28 ≈ 0,107 uso aprovado por crédito. Sem débito da reserva. [Registro por pedido com hashes](../ledger/fazenda_mm49_resultados.json).
+
+| Categoria | H2 gasto MM49 | H2 restante da onda | H3 gasto MM49 | H3 restante da onda |
+|---|---:|---:|---:|---:|
+| Arquitetura | 4 | 29 | 0 | 40 |
+| Objetos e interface | 9 | 0 | 6 | 6 |
+| Colheitas | 4 | 14 | 0 | 20 |
+| Vegetação e terreno | 4 | 17 | 1 | 17 |

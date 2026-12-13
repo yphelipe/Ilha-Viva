@@ -34,6 +34,8 @@ func rodar():
 	assert(feira.cobertura.texture.get_size()==Vector2(46,14))
 	assert(feira.cobertura.global_position==Vector2(53*16+3,19*16-46))
 	assert(feira.caixa.global_position==Vector2(44*16,18*16-23))
+	assert(w.objetos_nodes.vcaixote1.get_node("Sombra").global_position==Vector2(718,279))
+	assert(feira.caixa.get_node("PeDaBanca").global_position==Vector2(720,287))
 	assert(feira.placa_oeste==w.objetos_nodes.placa_povoado.get_child(-1))
 	assert(feira.estandarte.texture.get_size()==Vector2(21,34))
 	assert(feira.estandarte.global_position+Vector2(19,34)==Vector2(664,320))
