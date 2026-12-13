@@ -1,5 +1,13 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM48 | Casa das Redes
+
+No espigão leste, seguir o mapa até o novo destino. O guia detalha os pontos de atendimento. O corredor frontal e a volta por trás ficam livres em qualquer maré. No centro, duas madeiras e uma pedra iniciam a obra. Ao dormir, o terreno cercado dá lugar ao galpão de fibra. O serviço não exige entrar em uma sala.
+
+Com a mão voltada para cima, vender no cofo da esquerda ou deixar um bagre, carpa ou truta no cavalete por uma noite. A venda usa a cotação corrente. O lote seco vale o preço base mais 24 moedas e um adubo. A chuva não interrompe a secagem. Entregar na banca ou no próprio cavalete quando a feira estiver ocupada. Estoque cheio conserva o lote. A primeira entrega libera uma melhoria de mesmo custo e prazo. Após ampliar, cada nova entrega deixa uma porção de ração no lado direito. A coleta das aparas acumuladas é integral. Bento, Teo e Lúcia reagem à etapa ou à entrega.
+
+Ver [provas, procedência e decisões](MM48_CASA_DAS_REDES.md). A área reservada aos Serões permanece independente.
+
 ## MM40C | Saída lateral diante de uma ave · 13/12/2026
 
 Retomar em `novo-rpg/mm40c-passagem`, com a revisão de jogo `7a0697f` e o pacote `com.ynoviq.fazenda.passagem40c`. Esta é a candidata posterior à MM40B. O toque no chão passa a considerar a posição real dos pés na saída. Se uma ave ocupa o centro da célula, o personagem pode usar uma faixa lateral livre antes de se alinhar ao destino. Portas, cercas e animais conservam as respectivas colisões. Um bloqueio novo durante a marcha ainda pode exigir outro toque.

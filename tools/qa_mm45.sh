@@ -43,8 +43,16 @@ provar mares_estado_mm47 MARES_ESTADO_MM47_OK
 provar guia_mm47 GUIA_MM47_OK
 grep -qx PANELA_MM47_OK "$out/guia_mm47-ilha.log"
 provar vistas_mm47 VISTAS_MM47_OK
+export REDES_OUT="$out/redes" VISTA48="$out/vista48" GUIA_MM48_OUT="$out/guia48"
+mkdir -p "$REDES_OUT" "$VISTA48" "$GUIA_MM48_OUT"
+provar legado_mm48 LEGADO_MM48_OK
+provar redes_estado_mm48 REDES_ESTADO_MM48_OK
+provar guia_mm48 GUIA_MM48_OK
+provar fibra_redes_mm48 FIBRA_REDES_MM48_OK
+provar vistas_redes_mm48 VISTAS_REDES_MM48_OK
 for pessoa in feminino masculino; do
     export ROTA_AVATAR="$pessoa"
+    provar rota_mm48 "ROTA_MM48_OK $pessoa " 1170x540
     provar rota_mm47 "ROTA_MM47_OK $pessoa " 1170x540
     grep -q '^MARES_PESCA_OK ' "$out/rota_mm47-$pessoa.log"
     provar volta_mm45 "PESCA_MM45_OK $pessoa " 1170x540

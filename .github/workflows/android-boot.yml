@@ -48,27 +48,28 @@ jobs:
           "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify dist/Fazenda.apk
           python -B tools/medir_apk_mm45.py dist/Fazenda.apk --codigo HEAD --aviso > boot_out/medidas.json
+          python -B tools/auditar_redes_mm48.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
       - name: Medir APKs anteriores disponíveis sem repetir exportações
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/historico_apk_mm45.sh boot_out "$RUNNER_TEMP/MM46-655a92b.apk"
-      - name: Conferir conteúdo e variação consecutiva dos APKs MM46 → MM47
+        run: bash tools/historico_apk_mm45.sh boot_out "$RUNNER_TEMP/MM47-573f4c4.apk"
+      - name: Conferir conteúdo e variação consecutiva dos APKs MM47 → MM48
         run: |
           # Atualizar a base e o rótulo juntos na próxima entrega.
           anterior=()
-          base="$RUNNER_TEMP/MM46-655a92b.apk"
+          base="$RUNNER_TEMP/MM47-573f4c4.apk"
           if test -f "$base"; then
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base"
             anterior=(--anterior "$base")
-          elif test -s boot_out/MM46.json; then
+          elif test -s boot_out/MM47.json; then
             PYTHONPATH=tools python -B - <<'PY'
           import json
           from pathlib import Path
           from auditar_conteudo_mm38 import variacao
           atual = json.loads(Path("boot_out/medidas.json").read_text())
-          ref = json.loads(Path("boot_out/MM46.json").read_text())
-          print("::notice title=Referência MM46 sem boot validado::" + variacao(atual, ref))
+          ref = json.loads(Path("boot_out/MM47.json").read_text())
+          print("::notice title=Referência MM47 pelo relatório::" + variacao(atual, ref))
           PY
           fi
           python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk "${anterior[@]}" --sem-recibos --codigo HEAD --aviso > boot_out/conteudo.md

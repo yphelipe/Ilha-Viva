@@ -4,7 +4,7 @@ set -euo pipefail
 destino="${1:?diretório dos relatórios}"
 mkdir -p "$destino"
 temporario="$(mktemp -d)"
-for par in MM42:49110131859 MM43:49113516472 MM44:49114464725 MM44R:49115014878 MM45:49117574436 MM46:49117796171 MM46-ROCA:49118588191; do
+for par in MM42:49110131859 MM43:49113516472 MM44:49114464725 MM44R:49115014878 MM45:49117574436 MM46:49117796171 MM46-ROCA:49118588191 MM47:49120687640; do
     rotulo="${par%:*}"
     run="${par#*:}"
     # As duas execuções originais chegaram ao emulador e falharam no ensaio.
@@ -30,10 +30,10 @@ for par in MM42:49110131859 MM43:49113516472 MM44:49114464725 MM44R:49115014878 
         echo "::warning::APK $rotulo indisponível no run $run. Medida histórica ausente."
     fi
 done
-# A CI de 655a92b publicou o APK debug assinado. Conferir o tamanho
-# antes de usá-lo como base binária. O emulador usa outro certificado.
-if [[ -n "${2:-}" ]] && timeout 65 gh run download 49117796175 -n Fazenda-APK-debug \
-    -D "$temporario/CI46" 2>"$temporario/CI46.log" &&
-    [[ "$(stat -c %s "$temporario/CI46/Fazenda.apk")" == 40604885 ]]; then
-    mv "$temporario/CI46/Fazenda.apk" "$2"
+# Mesmo APK assinado que concluiu os dois prólogos da MM47.
+if [[ -n "${2:-}" && -f "$temporario/MM47/Fazenda.apk" ]]; then
+    base="$temporario/MM47/Fazenda.apk"
+    test "$(stat -c %s "$base")" = 40626033
+    echo "671d59e0be1dfdd91670929d61eb5c765054fa1ef816669c112551a03557e202  $base" | sha256sum -c -
+    mv "$base" "$2"
 fi

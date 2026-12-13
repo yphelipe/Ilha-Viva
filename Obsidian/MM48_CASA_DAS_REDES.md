@@ -44,3 +44,11 @@ Após 4e0a30a Jarbas confirmou o cofo, aceitou a malha e a faixa superior de fib
 - [Embrulho](evidencias/mm48/embrulho_feira_mm48_2x.png) H3 812,6 → 811,6. Folhas atadas para o lote pronto. A diagonal concorre com o cavalete na vista frontal.
 
 Os três estão em avaliação, sem promoção. Foram 11 chamadas PixFlux a 1 crédito, 822,6 → 811,6. H2 arquitetura 4 e objetos 3. H3 objetos 3 e vegetação 1. Sem séries ou compras, reserva 300. Cinco reprovados, três em avaliação, três com uso aceito incluindo o recorte. [Parâmetros](../ledger/redes_mm48.json) · [IDs síncronos locais, custos e hashes de originais e arquivos](../ledger/redes_mm48_resultados.json). Sem tarefa local pendente. A API síncrona não forneceu uma fila global consultável. O teste de procedência confere as respostas reais e a presença das três peças no arquivo Android.
+
+## Percurso e regressão
+
+[Vídeo com HUD](evidencias/mm48/percurso.mp4) · [protagonista feminina](evidencias/mm48/percurso/feminino.md) · [protagonista masculino](evidencias/mm48/percurso/masculino.md). Godot 4.6.3 com OpenGL em desktop, 1170 × 540. O vídeo reúne 510 quadros dos trechos de atendimento a 20 fps. Para reproduzir, usar tools/rota_mm48.gd com ROTA_AVATAR, REDES_OUT e opcionalmente REDES_FILME em pasta vazia.
+
+- Cenário preparado no dia 12 com três bagres e material para as duas obras. Cinco idas pela passagem norte, retorno pelo sul, quatro noites, oito operações. Toque direto e botão A, gesto cancelado e repetição imediata. Contorno à noite com chuva. Uma venda a 18, duas entregas a 42, dois adubos, uma ração. A rota da MM47 também pesca de fato.
+- Guia de 135 passos, corredor livre ao redor das 18 células da casa. Dois saves reais da MM47, quatro da MM45. Acesso à feira, viveiro e canções preservado. Testes de estoque, mês, maré e reabertura com 27 recusas seguras. 49/49 suítes, oito testes de auditoria de conteúdo, gesto 60/60 e 36 paradas. Regressão de costa e fazenda concluída para ambos os avatares. Após o aceite, os dois percursos da Casa das Redes foram repetidos com as três peças ativas.
+- Sem novas músicas. Permanecem 40 pedidos, 15 técnicas e seis canções. A entrega de peixe usa a banca existente. Nenhum processamento de milho ou laranja foi adicionado.

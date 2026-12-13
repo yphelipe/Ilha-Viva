@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM48 | Casa das Redes · 13/12/2026
+
+Base 573f4c4. CI 49120687638 e boot 49120687640 verdes. A MM47 avançou de 40.604.885 para 40.626.033 bytes assinados (+0,021148 MB), 24 → 27 destinos. Emulador API 35 em modo avião, dois prólogos e nabo regado. Medir a MM48 contra esse APK, SHA-256 671d59e0be1dfdd91670929d61eb5c765054fa1ef816669c112551a03557e202.
+
+Na branch novo-rpg/mm17-android-boot-mm48-casa-das-redes, e7f3b65 registra o aceite delegado e o lote fechado em 811,6 créditos. [Casa das Redes](MM48_CASA_DAS_REDES.md) · [vídeo](evidencias/mm48/percurso.mp4). 27 → 28 destinos, 4.599 → 4.693 células conectadas. Não mesclar os Serões nem ocupar x70–71 de y64 a 67. Não repetir os 11 pedidos. Arte integrada restrita ao cofo, malha e corte superior da fibra. A auditoria separa os recibos do material exportado.
+
 ## MM44 | Revisão após dc4c588
 
 Yan delegou a direção e a decisão artística a Jarbas. Não esperar triagem de Yan. Executar diretamente frentes maiores, com identidade própria e qualidade técnica e visual no mínimo equivalente às referências. [Quatro reprovações e provas para Jarbas](MM44_REVISAO.md). Esta decisão prevalece sobre os checkpoints históricos.

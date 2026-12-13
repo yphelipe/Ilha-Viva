@@ -76,7 +76,7 @@ def main():
     p.add_argument("apk", type=Path)
     p.add_argument("--codigo", help="Conferir os dados do APK com essa revisão local")
     p.add_argument("--aviso", action="store_true", help="Publicar medida no resumo do job")
-    p.add_argument("--rotulo", default="atual", choices=["atual", "MM42", "MM43", "MM44", "MM44R", "MM45", "MM46", "MM46-ROCA"])
+    p.add_argument("--rotulo", default="atual", choices=["atual", "MM42", "MM43", "MM44", "MM44R", "MM45", "MM46", "MM46-ROCA", "MM47"])
     p.add_argument("--evidencia", action="store_true", help="Ler medidas.json dos boots interrompidos MM45/46")
     args = p.parse_args()
     if args.evidencia:
