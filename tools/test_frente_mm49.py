@@ -71,13 +71,17 @@ class FrenteMM49(unittest.TestCase):
                 self.pedido.assert_not_called()
 
     def test_limites_antes_de_pagar(self):
-        for w, h in ((16, 63), (15, 100), (32, 401), (None, 40), (32.0, 32), (True, 40)):
+        for w, h in ((34, 31), (33, 40), (16, 63), (15, 100), (32, 401), (None, 40), (32.0, 32), (True, 40)):
             with self.subTest(tamanho=(w, h)):
                 self.assertFalse(self.gerar(w=w, h=h, mobiliario_vila=True)["ok"])
                 self.pedido.assert_not_called()
                 self.paleta.assert_not_called()
         for w, h in ((16, 64), (32, 32), (64, 16)):
             self.assertEqual(self.validar(self.corpo(w=w, h=h, mobiliario_vila=True)), [])
+
+    def test_tela_impar_livre(self):
+        self.assertTrue(M.validar_tela_pixflux(dict(width=34, height=31)))
+        self.assertEqual([], M.validar_tela_pixflux(dict(width=34, height=32)))
 
     def test_itens_e_vegetacao_livres(self):
         for rid in ("jasmim_feira_mm49", "ramo_laranjas_mm49", "milho_seco_mm49", "bancolongo", "icone_poco"):

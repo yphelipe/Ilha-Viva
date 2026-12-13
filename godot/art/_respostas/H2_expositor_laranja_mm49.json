@@ -1,0 +1,1 @@
+{"detail": "Canvas width and height must both be divisible by 2 for a 34x31 canvas (got 34x31). Use 34x30 instead."}

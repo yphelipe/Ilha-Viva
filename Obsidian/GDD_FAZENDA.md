@@ -1,5 +1,15 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM49 | Da coleta ao café da feira
+
+Na [rota de dois dias](MM49_FAZENDA_POMAR_VILA.md) a encomenda de Bento já existente na oficina mostra um andaime no terreiro e se torna abrigo após a noite. O ninho indica ovos e o cocho distingue porção parcial. O feixe acompanha o ciclo da composteira em (14–15,7). A touceira de capim-limão em (23,6) dá ração ao corte de foice e volta depois de seis dias. Animais e pessoas continuam a atravessar a portinhola.
+
+No verão ou outono, colher duas laranjas. De frente para o norte com a mão livre em (25,5), separar o lote. Em (26,5), levar. A cesta acompanha a pessoa ao caminhar. Na praça em (53,19), expor e vender por unidade ou levar o lote de duas à ponta direita (55,19) para Lúcia. O centro conserva a cozinha. A bandeira no suporte oeste indica estoque e a mesa da mercearia acompanha as safras. As duas laranjas saem da mochila apenas na triagem. Mercadoria restante não se perde ao dormir. Cotação corrente mais seis por unidade no varejo ou cotação do par mais quatro e duas rações na entrega. O próximo lote exige uma noite após fechar a venda.
+
+[Café da feira](MM49J_CAFE_DA_FEIRA.md), das 6h às 11h59 da manhã seguinte, antes de expor a próxima cesta. Olhar para cima da posição (55,19) com a mão livre. Após a entrega, gastar energia e provar o pão com geleia de Lúcia, até 18 de energia. Após o varejo, ler o bilhete e confirmar dois ovos pelo preço dos dois mais oito. Recarga preserva leitura e consumo. Não é uma segunda venda de laranja.
+
+[Decisões e procedência](MM49_PILOTOS.md). Três usos aceitos por Jarbas, sem alterar a música ou a costa. A única nova área sólida é a mesa em (25–26,4). Um save com os pés sobre essa mesa reabre no lado de atendimento. Permanecem 28 destinos no mapa.
+
 ## MM48 | Margem da Casa das Redes
 
 O acesso oeste é sinalizado pela amarra em (83,65), sobre a água. A vegetação baixa em (92,64) permite atravessar o canteiro ao sul da casa. Quando a folhagem cruza o corpo, ela fica translúcida. O cavalete pronto mantém o cesto pequeno e expõe os peixes. O [ensaio de passagem](evidencias/mm48/cais/README.md) cobre o poste, a bancada e o canteiro com os dois protagonistas.

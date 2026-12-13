@@ -1,0 +1,396 @@
+{
+  "dossel_feira": [
+    "H2",
+    "arquitetura",
+    56,
+    32,
+    "construcao",
+    "Isolated awning for a Malagasy fruit market stall. Wide horizontal gently sloping roof of heavy woven linen fabric with broad faded brick orange and warm ivory vertical stripes. Straight dark wooden ridge, dark shaded rolled scalloped hem across the bottom. Sunlit top left, tiny ochre highlights along the weave. Roof only, fills canvas side to side, no legs, walls, posts or merchandise. Long straight horizontal edge parallel to screen.",
+    {
+      "outline": "single color black outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "bancada_triagem": [
+    "H2",
+    "objetos_ui",
+    36,
+    28,
+    "objeto",
+    "Single waist high flat wooden sorting bench, empty. Straight-on south-facing elevation. Wide flat slatted honey wood worktop with raised short lips on sides, straight horizontal front apron, two sturdy square wooden legs slightly inset and dark lower crossbrace. Worn sunlit upper edge. No tool, no produce, no floor.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border",
+      "mobiliario_vila": true
+    }
+  ],
+  "mesa_ripas": [
+    "H2",
+    "objetos_ui",
+    36,
+    32,
+    "objeto",
+    "Single waist high flat wooden sorting bench, empty. Straight-on south-facing elevation. Wide flat slatted honey wood worktop with raised short lips on sides, straight horizontal front apron, two sturdy square wooden legs slightly inset and dark lower crossbrace. Worn sunlit upper edge. No tool, no produce, no floor.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border",
+      "mobiliario_vila": true
+    }
+  ],
+  "ninho_parede": [
+    "H2",
+    "arquitetura",
+    32,
+    32,
+    "construcao",
+    "Single external nesting bay of a chicken house viewed straight-on, a short rectangular dark wooden wall cabinet with two open cubbies lined in straw. Thick deep brown frame and one central partition. Shallow golden hay bedding, strong dark recesses, weathered sill. No roof, no legs, no eggs, no hens.",
+    {
+      "outline": "single color black outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "bebedouro_barro": [
+    "H2",
+    "objetos_ui",
+    32,
+    32,
+    "objeto",
+    "Single inverted terracotta bell poultry waterer, ribbed earthenware water dome with a small round handle rising on top and a low shallow dark blue water moat in a clay saucer. Horizontal base, black plum shadows, warm natural clay. No birds.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border",
+      "mobiliario_vila": true
+    }
+  ],
+  "jasmim_feira": [
+    "H3",
+    "vegetacao_terreno",
+    32,
+    36,
+    "objeto",
+    "One small Madagascar jasmine vine flowering over a short forked wooden stake, shiny oval dark green leaves, just a few tiny white star blooms, asymmetric low volume, angular dense foliage with distinct highlights, no pot, no background.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "respiga_seca": [
+    "H2",
+    "culturas",
+    32,
+    32,
+    "objeto",
+    "A small tied standing sheaf of ripe golden rice panicles from the highlands of Madagascar, bundled closely with a double cord of tawny fiber. Honey colored grain tips droop asymmetrically left. Warm brown shadow between cut stalks. Single harvested bundle, no backdrop.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "balanca_praca": [
+    "H2",
+    "objetos_ui",
+    32,
+    32,
+    "objeto",
+    "A small vintage balance scale, viewed straight on. Single brass shallow weighing pan on top of one squat dark petrol blue cast iron body, round ivory dial on front, one central hand pointing up, broad flat foot, warm brass highlights. No writing, no weights, no numbers.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border",
+      "mobiliario_vila": true
+    }
+  ],
+  "lanternim_aves": [
+    "H2",
+    "arquitetura",
+    32,
+    32,
+    "construcao",
+    "One small centered round poultry barn roof vent, tiny squat timber cupola. Frontal elevation. Low wide conical roof made of dull terracotta shingles, small wooden finial, dark open slit windows with wooden louvers, copper flashing at the flat base. No building underneath. Soft sepia shadows. Compact symmetric silhouette.",
+    {
+      "outline": "single color black outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "ramo_laranjas": [
+    "H2",
+    "culturas",
+    32,
+    32,
+    "objeto",
+    "Exactly two freshly picked mandarin oranges, one slightly behind, connected by one short vivid green twig with two dark curved glossy leaves. Small compact citrus bunch. Peel colored warm tangerine and muted dimpled ochre shadow. Single side-on bunch of fruits. No pot, no basket, no cut fruit.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "capim_limao": [
+    "H2",
+    "vegetacao_terreno",
+    36,
+    32,
+    "objeto",
+    "A small tuft of Malagasy lemongrass with long arched leaves and pale edible stems. Bright yellow-green ribs, irregular green tapered blades gently falling left, rich olive at base with brown dry tips. Dense compact tuft. One plant, no ground or pot.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "milho_seco": [
+    "H2",
+    "culturas",
+    32,
+    36,
+    "objeto",
+    "A tight bunch of three dangling maize cobs with plump rows of yellow kernels. Pale parchment husks peeled back, tied in a knot at the top for hanging to dry at harvest. Compact silhouette, a few warm brown shadows on the sides, no tools, no basket, no tray.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "estandarte_colheita": [
+    "H3",
+    "objetos_ui",
+    28,
+    38,
+    "objeto",
+    "One rustic cream cotton harvest pennant attached to a short straight vertical stake, front view. Two vivid small tangerines with leaves embroidered in the center of warm ivory cloth. Dark green bottom fringe, simple orange thread accent. Breezy fabric extending to the right, upright pole foot. No text or people.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "borda_beldroega": [
+    "H2",
+    "vegetacao_terreno",
+    44,
+    24,
+    "objeto",
+    "A dense low sprawling patch of Madagascar coastal purslane spreading horizontally in a fruit orchard, clustered succulent blue-green oval leaves, crimson stems, a few small yellow blooms, soft forest green undergrowth, asymmetric silhouette flat along the bottom. No pot, no earth.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "mural_pedidos": [
+    "H2",
+    "arquitetura",
+    32,
+    32,
+    "construcao",
+    "Vertical civic bulletin board in straight elevation, two straight wooden posts, narrow flat overhanging weathered red cap. Wide cork surface with three unlettered mismatched cream and muted ochre paper notes held by metal pins. Level crossbars, both feet on one baseline.",
+    {
+      "outline": "single color black outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/mural_pedidos_mm49.png",
+      "init_strength": 167
+    }
+  ],
+  "varal_lucia": [
+    "H3",
+    "objetos_ui",
+    40,
+    28,
+    "objeto",
+    "Short clothesline on two even vertical wooden posts, tied with a single horizontal rope, denim indigo work apron hanging from two wooden pegs at center, small white towel blowing gently to right, warm highlights from top left. Both posts have a level baseline.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/varal_lucia_mm49.png",
+      "init_strength": 48,
+      "mobiliario_vila": true
+    }
+  ],
+  "bomba_gotejo": [
+    "H2",
+    "objetos_ui",
+    28,
+    40,
+    "objeto",
+    "One vintage deep green iron hand pump, cast barrel with curved lever on right, short downturned spout left, straight slender upright pedestal with a round brass foot. Opposite lever and spout, thin gold trims, subtle weathering, no water. Side elevation with centered vertical axis. No basin.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/bomba_gotejo_mm49.png",
+      "init_strength": 38,
+      "mobiliario_vila": true
+    }
+  ],
+  "expositor_laranja": [
+    "H2",
+    "objetos_ui",
+    34,
+    31,
+    "objeto",
+    "Single front-facing fruit display crate. Long level wooden front slat, two upright corner posts, a shallow strip of small ripe tangerines visible from above, darker lower rail, both lower corners level, no floor.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/expositor_laranja_mm49.png",
+      "init_strength": 67,
+      "mobiliario_vila": true
+    }
+  ],
+  "garfo_cama": [
+    "H2",
+    "objetos_ui",
+    24,
+    44,
+    "objeto",
+    "A single long upright rustic pitchfork for turning straw, three bronze prongs pointing up, straight wooden shaft with simple wooden grip. A small tangle of pale hay caught at the base of tines, straight elevation, grounded vertical shaft.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/garfo_cama_mm49.png",
+      "init_strength": 28,
+      "mobiliario_vila": true
+    }
+  ],
+  "cesto_alcas": [
+    "H3",
+    "objetos_ui",
+    36,
+    30,
+    "objeto",
+    "A shallow oval handwoven harvest pannier with broad horizontal braided rim. Two short side handles at equal height, rounded Malagasy raffia weave in deep brown visible on the front. Three small oranges in the top with a few leaves. Centered flat base.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/cesto_alcas_mm49.png",
+      "init_strength": 24,
+      "mobiliario_vila": true
+    }
+  ],
+  "escada_poda": [
+    "H2",
+    "objetos_ui",
+    28,
+    44,
+    "objeto",
+    "One straight upright orchard pruning ladder, two tall sturdy weathered timber rails connected by five perfectly horizontal rungs. Rungs evenly spaced, lashings of pale straw at the top joint. Lighter sunlit faces, dark brown edge. Two level feet at the bottom, front elevation.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/escada_poda_mm49.png",
+      "init_strength": 32,
+      "mobiliario_vila": true
+    }
+  ],
+  "peneira_frutos": [
+    "H2",
+    "objetos_ui",
+    36,
+    30,
+    "objeto",
+    "One shallow oval raffia fruit sorting sieve. Broad horizontal wicker rim and fine light brown crosswoven mesh. Tiny grip on either side. Centered oval shadow in the weave. Equal sides and flat base.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/peneira_frutos_mm49.png",
+      "init_strength": 38,
+      "mobiliario_vila": true
+    }
+  ],
+  "sino_venda": [
+    "H3",
+    "objetos_ui",
+    32,
+    32,
+    "objeto",
+    "One small hanging bronze market bell viewed directly from front, simple flared copper rim, clapper just visible against dark inner lip, knotted raffia suspension loop above the body, worn amber gold, one stripe in green patina. No support, no rope trailing downward.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "corner view, diagonal edges, diamond base, floating feet, attached ground, text, writing, tilt, rotation, perspective vanishing point, background, additional items",
+      "init_ref": "tools/guias/sino_venda_mm49.png",
+      "init_strength": 34,
+      "mobiliario_vila": true
+    }
+  ],
+  "pasto_amendoim": [
+    "H2",
+    "vegetacao_terreno",
+    44,
+    24,
+    "objeto",
+    "One compact horizontal mat of low forage peanut groundcover for poultry to graze. Small round olive and bottle green leaflets in groups of four on trailing stems. Three tiny butter yellow pea flowers. Irregular ends. Green mass resting low, exposed soil between clusters, no tall grass or sky.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "nabos_atado": [
+    "H2",
+    "culturas",
+    32,
+    32,
+    "objeto",
+    "Single tight bouquet of three freshly dug small white turnips with a purple blush around the shoulder, tiny thin dangling roots, short dark leafy green tops bound tightly with raffia. Two white bulbs prominent in front. Produce for a farmers market, isolated, no basket, no soil.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ],
+  "citrus_florada": [
+    "H2",
+    "vegetacao_terreno",
+    46,
+    56,
+    "objeto",
+    "Compact springtime citrus tree in flower. Lopsided rounded crown of rich olive green small oval leaf clusters. Sparse groupings of tiny ivory blossoms among leaves only. One bifurcated dark cinnamon trunk over a short grounded exposed root. Native small orchard tree. No fruits, no yellow highlights. No flower pot, no scenery.",
+    {
+      "outline": "selective outline",
+      "shading": "detailed shading",
+      "detail": "highly detailed",
+      "negativo": "isometric, perspective vanishing point, diagonal bottom, skewed base, landscape, scenery, people, characters, text, letters, ground plane, cast shadow, extra items, border"
+    }
+  ]
+}

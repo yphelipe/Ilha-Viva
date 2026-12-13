@@ -22737,18 +22737,6 @@
    "status": "rejeitado",
    "note": "Single external nesting bay of a chicken house viewed straight-on, a short rectangular dark wooden wall cabinet with two | MM49 Abertura lateral encobre a porta dos ovos. Suspender vistas de canto."
   },
-  "candidatos/mm49/bebedouro_barro_mm49": {
-   "file": "art_candidatos/mm49/bebedouro_barro_mm49.png",
-   "w": 24,
-   "h": 27,
-   "sha256": "111327084e961bd3a3001f233165a5498dedbbf888150d81d003ea8d9341256f",
-   "pixellab_job": "H2_bebedouro_barro_mm49:sync",
-   "ledger_id": "H2_bebedouro_barro_mm49",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single inverted terracotta bell poultry waterer, ribbed earthenware water dome with a small round handle rising on top a"
-  },
   "rejeitados/mm49/jasmim_feira_mm49": {
    "file": "art_rejeitados/mm49/jasmim_feira_mm49.png",
    "w": 20,
@@ -22760,18 +22748,6 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "One small Madagascar jasmine vine flowering over a short forked wooden stake, shiny oval dark green leaves, just a few t | MM49 O resultado lembra uma palmeira esguia sem flores em estrela. Não lê como jasmim na praça."
-  },
-  "candidatos/mm49/respiga_seca_mm49": {
-   "file": "art_candidatos/mm49/respiga_seca_mm49.png",
-   "w": 24,
-   "h": 29,
-   "sha256": "4a3f1c8cc36d7178dd8e260b4d0e8ae86a7c1b1d1c563bd3fdf69b4592d3e958",
-   "pixellab_job": "H2_respiga_seca_mm49:sync",
-   "ledger_id": "H2_respiga_seca_mm49",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A small tied standing sheaf of ripe golden rice panicles from the highlands of Madagascar, bundled closely with a double"
   },
   "rejeitados/mm49/balanca_praca_mm49": {
    "file": "art_rejeitados/mm49/balanca_praca_mm49.png",
@@ -22809,20 +22785,56 @@
    "status": "rejeitado",
    "note": "Exactly two freshly picked mandarin oranges, one slightly behind, connected by one short vivid green twig with two dark  | MM49 Frutos com 12 px em vez dos 5 px da copa. Ultrapassam o cesto e o chapéu. Não encolher artificialmente."
   },
-  "candidatos/mm49/capim_limao_mm49": {
-   "file": "art_candidatos/mm49/capim_limao_mm49.png",
-   "w": 28,
-   "h": 28,
-   "sha256": "433e66fd831489f2783777609ba25a9beb714d9e049710dd847e253b793d0755",
-   "pixellab_job": "H2_capim_limao_mm49:sync",
-   "ledger_id": "H2_capim_limao_mm49",
+  "rejeitados/mm49/mural_pedidos_mm49": {
+   "file": "art_rejeitados/mm49/mural_pedidos_mm49.png",
+   "w": 24,
+   "h": 30,
+   "sha256": "3a8c48d37936071540b8e9298fef2341855eb01a75ad30c119fe782df6ca0003",
+   "pixellab_job": "H2_mural_pedidos_mm49:sync",
+   "ledger_id": "H2_mural_pedidos_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Vertical civic bulletin board in straight elevation, two straight wooden posts, narrow flat overhanging weathered red ca | MM49 Guia 167 mantém os dois pés em linha mas deixa postes sem contorno e fundo chapado. Sem acabamento de madeira."
+  },
+  "rejeitados/mm49/varal_lucia_mm49": {
+   "file": "art_rejeitados/mm49/varal_lucia_mm49.png",
+   "w": 38,
+   "h": 24,
+   "sha256": "a0d42522d17d6451b23d087ca23d0ebf3d7266c07ace0b572672b951e37cdd41",
+   "pixellab_job": "H3_varal_lucia_mm49:sync",
+   "ledger_id": "H3_varal_lucia_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Short clothesline on two even vertical wooden posts, tied with a single horizontal rope, denim indigo work apron hanging | MM49 Guia 48 conserva postes e fio, mas resulta só pano branco, sem avental índigo ou identificação de Lúcia. Não melhora o varal ativo."
+  },
+  "candidatos/mm49/bomba_gotejo_mm49": {
+   "file": "art_candidatos/mm49/bomba_gotejo_mm49.png",
+   "w": 17,
+   "h": 38,
+   "sha256": "c49e7d1755dde05a60f6357af40c21c0195bc25e83e49320608d923a71424e8c",
+   "pixellab_job": "H2_bomba_gotejo_mm49:sync",
+   "ledger_id": "H2_bomba_gotejo_mm49",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A small tuft of Malagasy lemongrass with long arched leaves and pale edible stems. Bright yellow-green ribs, irregular g"
+   "note": "One vintage deep green iron hand pump, cast barrel with curved lever on right, short downturned spout left, straight sle"
   },
-  "candidatos/mm49/milho_seco_mm49": {
-   "file": "art_candidatos/mm49/milho_seco_mm49.png",
+  "rejeitados/mm49/bebedouro_barro_mm49": {
+   "file": "art_rejeitados/mm49/bebedouro_barro_mm49.png",
+   "w": 24,
+   "h": 27,
+   "sha256": "111327084e961bd3a3001f233165a5498dedbbf888150d81d003ea8d9341256f",
+   "pixellab_job": "H2_bebedouro_barro_mm49:sync",
+   "ledger_id": "H2_bebedouro_barro_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Single inverted terracotta bell poultry waterer, ribbed earthenware water dome with a small round handle rising on top a | Jarbas recusou o uso em 7846710. Talha fechada espremida entre pedra e margem."
+  },
+  "rejeitados/mm49/milho_seco_mm49": {
+   "file": "art_rejeitados/mm49/milho_seco_mm49.png",
    "w": 25,
    "h": 31,
    "sha256": "dbb3e0a0829eadc680f4c831272b29c91a4ed960347e8a7a193fa70ac5056ae2",
@@ -22830,23 +22842,11 @@
    "ledger_id": "H2_milho_seco_mm49",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "A tight bunch of three dangling maize cobs with plump rows of yellow kernels. Pale parchment husks peeled back, tied in "
+   "status": "rejeitado",
+   "note": "A tight bunch of three dangling maize cobs with plump rows of yellow kernels. Pale parchment husks peeled back, tied in  | Jarbas recusou o uso em 7846710. Espigas enormes ocultam a vitrine da loja."
   },
-  "candidatos/mm49/estandarte_colheita_mm49": {
-   "file": "art_candidatos/mm49/estandarte_colheita_mm49.png",
-   "w": 21,
-   "h": 34,
-   "sha256": "61e584685ae1a3574010138d0cdf32d5ea5d3863b5da512bf542bfab28dfd1da",
-   "pixellab_job": "H3_estandarte_colheita_mm49:sync",
-   "ledger_id": "H3_estandarte_colheita_mm49",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One rustic cream cotton harvest pennant attached to a short straight vertical stake, front view. Two vivid small tangeri"
-  },
-  "candidatos/mm49/borda_beldroega_mm49": {
-   "file": "art_candidatos/mm49/borda_beldroega_mm49.png",
+  "rejeitados/mm49/borda_beldroega_mm49": {
+   "file": "art_rejeitados/mm49/borda_beldroega_mm49.png",
    "w": 44,
    "h": 21,
    "sha256": "35c3bc625a508c7a290c44bcfb7c2a991635ad5c37c33c8f2f967d288730d872",
@@ -22854,8 +22854,155 @@
    "ledger_id": "H2_borda_beldroega_mm49",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A dense low sprawling patch of Madagascar coastal purslane spreading horizontally in a fruit orchard, clustered succulen | Jarbas recusou o uso em 7846710. Mancha azul compete com a copa sem indicar ação."
+  },
+  "sprites/capim_limao_mm49": {
+   "file": "godot/art/sprites/capim_limao_mm49.png",
+   "w": 28,
+   "h": 28,
+   "sha256": "433e66fd831489f2783777609ba25a9beb714d9e049710dd847e253b793d0755",
+   "pixellab_job": "H2_capim_limao_mm49:sync",
+   "ledger_id": "H2_capim_limao_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A small tuft of Malagasy lemongrass with long arched leaves and pale edible stems. Bright yellow-green ribs, irregular g | Jarbas aprovou este uso em 7846710. Recurso de foice capim_p1 ao lado do pomar.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 24, 65, acesso a colheita e silhueta do recurso",
+    "evidencia": "Obsidian/evidencias/mm49/pilotos/capim_limao_mm49_2x.png"
+   }
+  },
+  "sprites/respiga_seca_mm49": {
+   "file": "godot/art/sprites/respiga_seca_mm49.png",
+   "w": 24,
+   "h": 29,
+   "sha256": "4a3f1c8cc36d7178dd8e260b4d0e8ae86a7c1b1d1c563bd3fdf69b4592d3e958",
+   "pixellab_job": "H2_respiga_seca_mm49:sync",
+   "ledger_id": "H2_respiga_seca_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A small tied standing sheaf of ripe golden rice panicles from the highlands of Madagascar, bundled closely with a double | Jarbas aprovou este uso em 7846710. Composteira processando ou pronta, retirar ao esvaziar.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 03, 51, 52, manejo e área livre",
+    "evidencia": "Obsidian/evidencias/mm49/pilotos/respiga_seca_mm49_2x.png"
+   }
+  },
+  "sprites/estandarte_colheita_mm49": {
+   "file": "godot/art/sprites/estandarte_colheita_mm49.png",
+   "w": 21,
+   "h": 34,
+   "sha256": "61e584685ae1a3574010138d0cdf32d5ea5d3863b5da512bf542bfab28dfd1da",
+   "pixellab_job": "H3_estandarte_colheita_mm49:sync",
+   "ledger_id": "H3_estandarte_colheita_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One rustic cream cotton harvest pennant attached to a short straight vertical stake, front view. Two vivid small tangeri | Jarbas aprovou este uso em 7846710. Suporte oeste da vila, apenas enquanto há laranja exposta.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 26, 77, profundidade da bancada e sinalização do caminho",
+    "evidencia": "Obsidian/evidencias/mm49/pilotos/estandarte_colheita_mm49_2x.png"
+   }
+  },
+  "rejeitados/mm49/garfo_cama_mm49": {
+   "file": "art_rejeitados/mm49/garfo_cama_mm49.png",
+   "w": 8,
+   "h": 41,
+   "sha256": "0a8e62888c71e427eff7346b48e3f474c7c376fd31517bbf88422084a4925dbd",
+   "pixellab_job": "H2_garfo_cama_mm49:sync",
+   "ledger_id": "H2_garfo_cama_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "A single long upright rustic pitchfork for turning straw, three bronze prongs pointing up, straight wooden shaft with si | MM49 Reduzido a poste fino de oito pixels sem dentes legíveis junto à composteira. Não deve competir com a respiga aceita."
+  },
+  "candidatos/mm49/cesto_alcas_mm49": {
+   "file": "art_candidatos/mm49/cesto_alcas_mm49.png",
+   "w": 34,
+   "h": 26,
+   "sha256": "4ad3e7c0468614f0503123ac151e2bca1e317ff5c0a27d630f9e79bb40fb9a43",
+   "pixellab_job": "H3_cesto_alcas_mm49:sync",
+   "ledger_id": "H3_cesto_alcas_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
-   "note": "A dense low sprawling patch of Madagascar coastal purslane spreading horizontally in a fruit orchard, clustered succulen"
+   "note": "A shallow oval handwoven harvest pannier with broad horizontal braided rim. Two short side handles at equal height, roun"
+  },
+  "candidatos/mm49/escada_poda_mm49": {
+   "file": "art_candidatos/mm49/escada_poda_mm49.png",
+   "w": 22,
+   "h": 40,
+   "sha256": "d6b812b3c0a6886e54d3c0f2b5ba432e8eb302376104c660f70ce7de435473c9",
+   "pixellab_job": "H2_escada_poda_mm49:sync",
+   "ledger_id": "H2_escada_poda_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One straight upright orchard pruning ladder, two tall sturdy weathered timber rails connected by five perfectly horizont"
+  },
+  "rejeitados/mm49/peneira_frutos_mm49": {
+   "file": "art_rejeitados/mm49/peneira_frutos_mm49.png",
+   "w": 30,
+   "h": 18,
+   "sha256": "dab295966385649a4cb62520649a71e9236983e8c623ffffddaf7b143d3498ab",
+   "pixellab_job": "H2_peneira_frutos_mm49:sync",
+   "ledger_id": "H2_peneira_frutos_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "One shallow oval raffia fruit sorting sieve. Broad horizontal wicker rim and fine light brown crosswoven mesh. Tiny grip | MM49 A peneira avançou sobre o cesto e a trama parece grão ou comida. Largura 30 contra o nicho de 17. Preservar o tampo em uso."
+  },
+  "candidatos/mm49/sino_venda_mm49": {
+   "file": "art_candidatos/mm49/sino_venda_mm49.png",
+   "w": 16,
+   "h": 23,
+   "sha256": "6a122d3de281d77d31aa6bc772eb35e466ded693389a43210b6fb439a4a47607",
+   "pixellab_job": "H3_sino_venda_mm49:sync",
+   "ledger_id": "H3_sino_venda_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One small hanging bronze market bell viewed directly from front, simple flared copper rim, clapper just visible against "
+  },
+  "rejeitados/mm49/pasto_amendoim_mm49": {
+   "file": "art_rejeitados/mm49/pasto_amendoim_mm49.png",
+   "w": 30,
+   "h": 20,
+   "sha256": "3cea0c5e9b498dd6ab5b10cf09812f80ba79d6164b2de2803e19dc602c68dae6",
+   "pixellab_job": "H2_pasto_amendoim_mm49:sync",
+   "ledger_id": "H2_pasto_amendoim_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "One compact horizontal mat of low forage peanut groundcover for poultry to graze. Small round olive and bottle green lea | MM49 Trouxe um bloco isométrico elevado de terra. A mancha de pasto tem de compartilhar o plano pisável das aves."
+  },
+  "rejeitados/mm49/nabos_atado_mm49": {
+   "file": "art_rejeitados/mm49/nabos_atado_mm49.png",
+   "w": 24,
+   "h": 31,
+   "sha256": "23e3e3a2fdb0fb5f476830a7fa769ddba54c0e04db8be8ad3e1518216cd4db97",
+   "pixellab_job": "H2_nabos_atado_mm49:sync",
+   "ledger_id": "H2_nabos_atado_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Single tight bouquet of three freshly dug small white turnips with a purple blush around the shoulder, tiny thin danglin | MM49 Raízes e folhas ultrapassam o nicho da safra. Cobrem a vitrine e competem com a entrada da mercearia."
+  },
+  "candidatos/mm49/citrus_florada_mm49": {
+   "file": "art_candidatos/mm49/citrus_florada_mm49.png",
+   "w": 36,
+   "h": 44,
+   "sha256": "60712e777a4f23a1d57cddb0a46f2a38c8d844c41780d7e52dd7266f4af405ff",
+   "pixellab_job": "H2_citrus_florada_mm49:sync",
+   "ledger_id": "H2_citrus_florada_mm49",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Compact springtime citrus tree in flower. Lopsided rounded crown of rich olive green small oval leaf clusters. Sparse gr"
   }
  },
  "verificacao_mm27": {

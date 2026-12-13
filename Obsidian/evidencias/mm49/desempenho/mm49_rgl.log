@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PERF {"antes":{"memoria_estatica":65684000,"nos":3213,"recursos":293},"aquecimento":10,"depois":{"memoria_estatica":65691140,"nos":3213,"recursos":296},"draw":[328,328,328,328,328,328,328,328,328,328,328,328],"passos":0,"us":[1937,1260,1357,1315,1235,1758,1203,1121,1457,1227,1466,2229],"zona":"terreiro"}
+PERF {"antes":{"memoria_estatica":65697688,"nos":3213,"recursos":298},"aquecimento":10,"depois":{"memoria_estatica":65700684,"nos":3213,"recursos":299},"draw":[348,348,348,348,348,348,348,348,348,348,348,348],"passos":0,"us":[2379,1858,2709,1520,1750,1367,1384,1301,1199,1326,1956,1835],"zona":"pomar"}
+PERF {"antes":{"memoria_estatica":65700536,"nos":3213,"recursos":299},"aquecimento":10,"depois":{"memoria_estatica":65706668,"nos":3213,"recursos":302},"draw":[342,342,342,342,342,342,342,342,342,342,342,342],"passos":0,"us":[1182,1367,1902,1456,1475,2020,1769,1287,1593,1490,1602,1986],"zona":"feira"}
+MEDICAO_OK

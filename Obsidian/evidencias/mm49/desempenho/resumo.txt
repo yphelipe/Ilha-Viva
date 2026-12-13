@@ -1,0 +1,11 @@
+Perfis medidos em Godot 4.6.3 desktop, 1170 × 540, dia 31 ensolarado às 10 h no início, obra pedida e dois ovos no ninho.
+4 processos por revisão em ordem ABBA ABBA. 180 atualizações de aquecimento e 720 medidas em movimento por área em cada processo, passo de 1/60 s.
+Tempo de relógio de Main._process, com simulação, HUD, áudio Dummy e atualização da vista em modo headless. Sem rasterização. Contadores em execução separada OpenGL Mesa llvmpipe, câmera parada após 10 quadros, mediana de 12 quadros por área.
+Comparação MM48→MM49. Tempos em ms. Cada célula usa 2.880 atualizações. Centros (18,10), (25,5), (53,19).
+terreiro median 1.127→1.179 (+4.7%) p95 1.965→1.946 (-1.0%) desenhos 313→328 nós 3138→3213 recursos 288→296 memória estática em bytes 65133433→65691140
+  Medianas de cada execução em µs [1094.0, 1117.0, 1135.5, 1159.0] [1179.0, 1172.0, 1217.5, 1146.0]
+pomar median 1.079→1.181 (+9.4%) p95 1.862→2.103 (+12.9%) desenhos 333→348 nós 3138→3213 recursos 291→299 memória estática em bytes 65142889→65700684
+  Medianas de cada execução em µs [1065.5, 1101.0, 1088.5, 1061.5] [1158.5, 1195.5, 1162.5, 1198.0]
+feira median 1.062→1.211 (+14.1%) p95 2.109→2.757 (+30.7%) desenhos 337→342 nós 3138→3213 recursos 294→302 memória estática em bytes 65153265→65706668
+  Medianas de cada execução em µs [1043.5, 1111.0, 1053.5, 1050.0] [1176.5, 1163.5, 1335.5, 1167.0]
+Máquina compartilhada e cache influenciam a cauda da distribuição. Não mede FPS, GPU de aparelho ou desempenho Android.

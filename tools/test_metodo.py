@@ -18,6 +18,8 @@ check("plano Teo via estado: dry-run validado", "DRY-RUN" in o and "validado" in
 rc, o = dry(["tools/gen_char.py", "scratch", "teo_d", "shy slim young man fisherman"])
 check("plano Teo do zero 32x32 com contorno seletivo", "DRY-RUN" in o and "selective outline" in o, o)
 rc, o = dry(["tools/gen_sprite.py", "galinheiro_e", "96", "109", "construcao", "galinheiro", "small chicken coop"])
+check("PixFlux recusa o lado 109 ímpar sem débito", rc != 0 and "lados pares" in o, o)
+rc, o = dry(["tools/gen_sprite.py", "galinheiro_e", "96", "110", "construcao", "galinheiro", "small chicken coop"])
 check("galinheiro: com a paleta autoral EXPERIMENTAL o dry-run valida (pixflux, color_image forcado, nada e pago); sem lote autorizado nao ha pagamento",
       "DRY-RUN" in o and "/create-image-pixflux" in o and rc == 0, o)
 # MM17: nenhuma restricao explicita pode desaparecer antes da geracao.

@@ -1,0 +1,98 @@
+{
+  "mm48_terreiro": {
+    "median": 1126.5,
+    "p95": 1965,
+    "count": 2880,
+    "mad": 170.5,
+    "medianas_por_execucao": [
+      1094.0,
+      1117.0,
+      1135.5,
+      1159.0
+    ],
+    "nos": 3138,
+    "recursos": 288,
+    "memoria_estatica": 65133433,
+    "chamadas": 313
+  },
+  "mm48_pomar": {
+    "median": 1079.0,
+    "p95": 1862,
+    "count": 2880,
+    "mad": 161.0,
+    "medianas_por_execucao": [
+      1065.5,
+      1101.0,
+      1088.5,
+      1061.5
+    ],
+    "nos": 3138,
+    "recursos": 291,
+    "memoria_estatica": 65142889,
+    "chamadas": 333
+  },
+  "mm48_feira": {
+    "median": 1061.5,
+    "p95": 2109,
+    "count": 2880,
+    "mad": 168.5,
+    "medianas_por_execucao": [
+      1043.5,
+      1111.0,
+      1053.5,
+      1050.0
+    ],
+    "nos": 3138,
+    "recursos": 294,
+    "memoria_estatica": 65153265,
+    "chamadas": 337
+  },
+  "mm49_terreiro": {
+    "median": 1179.0,
+    "p95": 1946,
+    "count": 2880,
+    "mad": 182.0,
+    "medianas_por_execucao": [
+      1179.0,
+      1172.0,
+      1217.5,
+      1146.0
+    ],
+    "nos": 3213,
+    "recursos": 296,
+    "memoria_estatica": 65691140,
+    "chamadas": 328
+  },
+  "mm49_pomar": {
+    "median": 1180.5,
+    "p95": 2103,
+    "count": 2880,
+    "mad": 176.5,
+    "medianas_por_execucao": [
+      1158.5,
+      1195.5,
+      1162.5,
+      1198.0
+    ],
+    "nos": 3213,
+    "recursos": 299,
+    "memoria_estatica": 65700684,
+    "chamadas": 348
+  },
+  "mm49_feira": {
+    "median": 1211.0,
+    "p95": 2757,
+    "count": 2880,
+    "mad": 216.0,
+    "medianas_por_execucao": [
+      1176.5,
+      1163.5,
+      1335.5,
+      1167.0
+    ],
+    "nos": 3213,
+    "recursos": 302,
+    "memoria_estatica": 65706668,
+    "chamadas": 342
+  }
+}

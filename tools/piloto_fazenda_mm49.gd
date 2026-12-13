@@ -16,6 +16,9 @@ func rodar():
 	s.facing="cima"
 	s.ovos_prontos=2
 	s.alimentadas=s.galinhas
+	if arq.ends_with("bomba_gotejo_mm49.png"):
+		s.prog.melhorias.irrigacao=1
+		s.irrigacao.agua=2
 	root.add_child(w)
 	w.iniciar(s)
 	w.clima_view.set_process(false)

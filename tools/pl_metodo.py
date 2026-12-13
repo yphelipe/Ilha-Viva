@@ -67,6 +67,17 @@ def frente_vila(familia, rid, mobiliario_vila=False):
         nome == tipo or nome.startswith(tipo + "_") for tipo in MOBILIARIO_VILA))
 
 
+def validar_tela_pixflux(tam):
+    # O schema limita os lados. O servidor também exige área (MM08)
+    # e dimensões pares (422 de H2_expositor_laranja_mm49, sem débito).
+    if (not isinstance(tam, dict)
+            or any(type(tam.get(k)) is not int or not 16 <= tam[k] <= 400
+                   or tam[k] % 2 for k in ("width", "height"))
+            or tam["width"] * tam["height"] < 1024):
+        return ["image_size PixFlux exige lados pares de 16 a 400 e área de pelo menos 1024 px"]
+    return []
+
+
 def validar_frente_vila(endpoint, corpo):
     """Também usada antes de montar a paleta. Nunca depender dos defaults do PixFlux."""
     erros = []
@@ -76,12 +87,7 @@ def validar_frente_vila(endpoint, corpo):
         regras["isometric"] = False
         if "oblique_projection" in corpo:
             erros.append("oblique_projection so vale para Bitforge")
-        tam = corpo.get("image_size")
-        # Limites por lado do schema e área mínima do 422 observado na MM08.
-        if (not isinstance(tam, dict) or
-                any(type(tam.get(k)) is not int or not 16 <= tam[k] <= 400 for k in ("width", "height")) or
-                tam["width"] * tam["height"] < 32 * 32):
-            erros.append("projecao da vila exige image_size PixFlux inteiro de 16 a 400 por lado e area >= 1024")
+        erros += validar_tela_pixflux(corpo.get("image_size"))
     else:
         regras["oblique_projection"] = True
     for campo, valor in regras.items():
@@ -296,6 +302,8 @@ def validar(endpoint, corpo, familia="personagem", origens=None, contexto=None):
     frontal = contexto.get("mobiliario_vila", False) or FRENTE_VILA in desc
     if endpoint.startswith("/create-image-") and frente_vila(familia, rid, frontal):
         erros += validar_frente_vila(endpoint, corpo)
+    elif endpoint == "/create-image-pixflux":
+        erros += validar_tela_pixflux(corpo.get("image_size"))
     # 3) escala de personagem
     if familia == "personagem":
         if endpoint == "/create-character-v3":

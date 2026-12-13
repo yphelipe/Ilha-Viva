@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM49 | Fazenda, pomar, feira e café
+
+Base 9cc7cee, sem Serões. [13 pilotos iniciais e rota em 7846710](MM49_FAZENDA_POMAR_VILA.md). Integração visual 15521be. O merge 5ab75c7 inclui uma única vez [o café de ec07902](MM49J_CAFE_DA_FEIRA.md). No Godot 4.6.3 passaram estado da cesta, 14 rotas do café, 208 recusas, 35 recargas, 112 dias de cada modo e vitrine em abertura, fechamento e consumo. [24 pilotos e 3 aceites específicos](MM49_PILOTOS.md), 24 créditos gastos, saldo verificado 787,6. APK assinado anterior 40.660.407 bytes, base de 28 destinos preservada. Conferir o resultado da build no marco de entrega.
+
 ## MM48 | Casa das Redes e cais · bafea32
 
 [Prova Android 49125841324](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841324) · [APK de teste assinado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841324/artifacts/16681805484) · [CI 49125841257](https://github.com/yphelipe/Ilha-Viva/actions/runs/49125841257) · [comparação e filme](evidencias/mm48/cais/README.md).
