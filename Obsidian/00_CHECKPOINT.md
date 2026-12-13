@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM39B | Caminhos da roça · 13/12/2026
+
+Retomar em `novo-rpg/mm39b-caminhos`. O jogo de `c063e19` inclui o editor em Menu → Planejar → Caminhos, a trilha da lagoa, a reorganização das flores e os ajustes de outono e interface. 60 pontos de plantio iniciais, 29 flores colhíveis, 4.050 células ligadas pelo guia e 16 partidas de versões anteriores preservadas em ensaio. Sem gasto de créditos. O APK tem dados próprios. O desempenho no Galaxy S23 e a avaliação artística seguem pendentes.
+
+[Entrega e fotos](MM39B_CAMINHOS.md) · [CI aprovada](https://github.com/yphelipe/Ilha-Viva/actions/runs/49091852285) · [Android 15 aprovado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49091852202) · [APK ARM64 validado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49091852202/artifacts/16667391470) · [Auditoria](MM39B_PESO.md) · [MM40 para o Codex](MM40_MISSAO_CODEX.md)
+
 ## MM39A | Primeiras pistas · 13/12/2026
 
 Retomar pela branch `novo-rpg/mm39-primeiras-pistas` com o jogo de `61431cd`. A [MM39A](MM39A_PRIMEIRAS_PISTAS.md) inclui a MM38. No modo História, a primeira pista pode vir do barco de Teo ou do caixote de Lúcia. A porta da casa continua disponível. O contador de páginas e o rótulo da Foz foram reposicionados.

@@ -1,5 +1,11 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM39B | Caminhos entre os canteiros
+
+Em Menu → Planejar → Caminhos, o jogador dispõe pedras soltas na roça inicial de 10 × 6. O cruzamento inicial usa 13 pedras. Dois corredores usa 12 e Só terra limpa o desenho. Um toque alterna o piso de um ponto livre. A enxada tira a pedra apenas do ponto lavrado e cobra o custo habitual. A troca de desenho respeita plantas e terra preparada. As pedras não mudam a colisão, o inventário ou as moedas. A posição da casa orienta a grade. O jogo grava as seis linhas com a partida e admite a ausência das seis em partidas antigas.
+
+Uma faixa de terra e pedra acompanha a passagem até a água, onde o regador pode ser cheio na margem. O trecho sobre a ampliação sai quando a roça cresce. O quintal conserva 29 flores colhíveis. [Cenas e resultados](MM39B_CAMINHOS.md) · [Próximos ajustes de volume e uso](MM40_MISSAO_CODEX.md)
+
 ## MM39A | O que o jogador encontra primeiro
 
 Na primeira manhã do modo História, o jogador pode examinar uma marca no barco ou uma conta na tampa do caixote, conforme a origem que escolheu. Também pode entrar em casa diretamente. O Diário e o mapa mostram os dois destinos disponíveis. O objeto muda a leitura da gaveta quando a pessoa volta à cozinha. A visita paga a mesma recompensa uma única vez. A primeira leitura não antecipa a escolha do capítulo seguinte. Vida livre conserva a exploração sem objetivos de origem.

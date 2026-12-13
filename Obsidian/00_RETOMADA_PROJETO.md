@@ -1,10 +1,14 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
-## Retomar pela MM39A | 13/12/2026 no Brasil
+## MM39B | Retomar aqui · 13/12/2026 no Brasil
+
+Use `novo-rpg/mm39b-caminhos` como base. O [código c063e19](https://github.com/yphelipe/Ilha-Viva/commit/c063e1902f8f814617cf5960b1b396210ea651a5) passou na CI do jogo e na partida Android. A [MM39B](MM39B_CAMINHOS.md) inclui a MM39A, o desenho de passagens nos 60 pontos da roça e a trilha até a água. Abra as fotos do dia 1 e do outono, confira as [medidas das frutíferas](MM39B_POMAR.md) e trabalhe na [MM40](MM40_MISSAO_CODEX.md) em uma branch nova. Primeiro o galinheiro, o pomar, a circulação e a primeira semana. A [costa](MM39_MISSAO_CODEX.md) segue prevista. O guia agora liga 4.050 células iniciais. Manter as duas histórias, Vida livre, as partidas e o orçamento.
+
+## Histórico da MM39A | 13/12/2026 no Brasil
 
 Conferir a ponta de `novo-rpg/mm39-primeiras-pistas` e o [jogo em 61431cd](https://github.com/yphelipe/Ilha-Viva/commit/61431cd246b7c738f999c5715cf67fd5dd8627e0). A [entrega atual](MM39A_PRIMEIRAS_PISTAS.md) inclui as duas pistas opcionais antes de casa, as correções do mapa e da carta, os testes de compatibilidade e a versão ARM64 do emulador. O [APK do Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49089281881/artifacts/16665931979) usa pacote próprio. Preservar as instalações anteriores e verificar o [SHA-256 da MM39A](MM39A_PESO.md).
 
-A próxima tarefa é a [expansão da costa](MM39_MISSAO_CODEX.md). Preservar as rotas da casa e dos objetos de origem. As [portas, ilhotas, coletas e rotas da costa](MM39_BASE_COSTA.md) foram medidas no estado existente. O viveiro ainda não foi construído.
+O plano da MM39A previa a [expansão da costa](MM39_MISSAO_CODEX.md). Preservar as rotas da casa e dos objetos de origem. As [portas, ilhotas, coletas e rotas da costa](MM39_BASE_COSTA.md) foram medidas no estado existente. O viveiro ainda não foi construído.
 
 ## Histórico da MM38 | 13/12/2026 no Brasil
 

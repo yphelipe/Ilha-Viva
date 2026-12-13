@@ -340,3 +340,10 @@ Na [MM38](MM38_HISTORIAS.md), os dois prólogos tinham lugares próprios, mas a 
 As capturas da Foz e do prólogo mostraram duas sobreposições na MM38. As medidas do texto e a área ocupada pela marcação orientaram os testes. Consultar [Label](https://docs.godotengine.org/en/4.6/classes/class_label.html), [Font](https://docs.godotengine.org/en/4.6/classes/class_font.html) e [comparação das telas](MM39A_PRIMEIRAS_PISTAS.md).
 
 Nas [sete referências de costa](MM39_REFERENCIAS_COSTA.md), observar como se reconhece uma travessia antes de alcançá-la. A [medição da ilha](MM39_BASE_COSTA.md) chegou a duas margens com água até a borda e identificou cinco pontos isolados. A coleta reabre três deles. Medir a circulação em vários dias ajuda a separar isolamento inicial, obstáculos temporários e bloqueios permanentes. A expansão ainda requer prova de jogo.
+
+## 13/12/2026 | MM39B | O acesso entre os canteiros
+
+- Fontes usadas na revisão privada de Yan incluem a foto de outono, o pacote Android 1.6.15.3 fornecido, a [galeria oficial](https://www.stardewvalley.net/media/), o [estudo dos mapas](MM30_MEMORIA_E_ENGENHARIA_REVERSA.md) e as [cenas de controle](MM39B_CAMINHOS.md).
+- Na foto, há piso contínuo entre fileiras e portas. No quintal anterior, duas flores coincidiam e a trilha perdia continuidade antes da água. A amostra das frutíferas sugere uma base visualmente pesada na nossa árvore. O [método e as ressalvas](MM39B_POMAR.md) separam o desenho do bloqueio físico.
+- Hipótese testada. A roça permite orientar a caminhada se cada ponto puder receber uma pedra removível que respeite o estado do solo. No Android, trocar o desenho conservou a muda regada. A simulação verificou os 60 pontos e a recarga. O ensaio confirmou a função. O efeito sobre a orientação de uma pessoa sem instruções ainda precisa ser observado.
+- Próxima hipótese. Dar alturas e usos distintos às duas portas do galinheiro e redesenhar o pé da árvore deve facilitar a leitura antes de uma tentativa de interação. Validar em vídeo e em partida com os controles ativos.

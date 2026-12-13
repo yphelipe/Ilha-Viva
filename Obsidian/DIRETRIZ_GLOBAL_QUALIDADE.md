@@ -203,3 +203,14 @@ Comparar o mesmo terreno antes de lavrar, após plantar e após regar. Conservar
 | Áudio e desempenho | Mídia inalterada por hash, abertura e plantio em Android 15 | Caminhada lenta no emulador, áudio e desempenho físico pendentes |
 
 [Relatório da MM39A](MM39A_PRIMEIRAS_PISTAS.md). A direção visual continua sujeita a avaliação de Yan.
+
+## MM39B | Caminhos da roça
+
+| Sistema | Prova | Ainda aberto |
+|---|---|---|
+| Cultivo e desenho | 60 alvos, três modelos, toque livre, enxada, nabo regado e desenho salvo | Orientação do editor no contexto da fazenda |
+| Ambiente | 29 flores colhíveis, seis caminhos da costa, margem e duas expansões | Flor sob a copa em (31,4), variação do pomar e portas do galinheiro |
+| Leitura e movimento | Comparações no Godot a 1152 × 648 e percurso no Android a 1170 × 540 | Contraste de cada ação e fluidez no telefone |
+| Compatibilidade | Oito casos de cada uma das versões MM38 e MM39A | A instalação separada não transfere a partida automaticamente |
+
+[MM39B](MM39B_CAMINHOS.md) · [MM40](MM40_MISSAO_CODEX.md). Revisão artística pendente.
