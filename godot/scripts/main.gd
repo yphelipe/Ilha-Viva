@@ -420,6 +420,8 @@ func _contato(anim: String) -> void:
 		return
 	_aplicar(ctx)
 
+const RETORNO_CAMPO := ["lavrar", "plantar", "regar", "colher", "encher", "gelo", "porteira", "alimentar", "ovos", "chocar", "colher_fruta", "carinho_ave"]
+
 func _aplicar(ctx: Dictionary) -> void:
 	# Múltiplas bancadas prontas podem ser gerenciadas; um lote mantém coleta rápida.
 	if ctx.get("tipo","")=="ben_recolher" and ctx.get("ok",false) and sim.beneficio.size()>1:
@@ -487,7 +489,9 @@ func _aplicar(ctx: Dictionary) -> void:
 			_iniciar_pesca()
 			return
 		var msg: String = r.get("msg",_texto_ok(String(r.tipo)))
-		if String(r.tipo) == "carinho_ave":
+		if r.tipo=="porteira":
+			msg = "Porteira aberta" if sim.lay.porteira_aberta else "Porteira fechada"
+		elif String(r.tipo) == "carinho_ave":
 			msg = "%s · vínculo fortalecido" % String(ctx.nome_ave)
 		elif r.tipo=="alimentar":
 			msg="Ração · %d galinhas e %d pintinhos" % [sim.alimentadas-adultas,sim.pintos_alimentados-crias]
@@ -497,7 +501,7 @@ func _aplicar(ctx: Dictionary) -> void:
 			msg=ctx.nome_zebu+" · escovação concluída"
 		elif String(r.tipo) == "colher":
 			msg = "+1 " + String(Defs.CROPS[String(ctx.cultura_colhida)].nome).to_lower()
-		if r.tipo in ["lavrar", "plantar", "regar", "colher", "encher"]:
+		if r.tipo in RETORNO_CAMPO:
 			hud.retorno_campo(msg)
 		else:
 			hud.aviso(msg, tela + Vector2(-14, -40))
@@ -506,8 +510,8 @@ func _aplicar(ctx: Dictionary) -> void:
 			_novo_dia()
 	elif r.motivo != "nada_aqui":
 		audio.tocar("nao", -6.0, false)
-		var erro := String(ctx.rotulo) if String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
-		if ctx.tipo in ["lavrar", "plantar", "regar", "colher", "encher", "gelo"]:
+		var erro := String(ctx.rotulo) if ctx.tipo == "porteira" or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
+		if ctx.tipo in RETORNO_CAMPO:
 			hud.retorno_campo(erro)
 		else:
 			hud.aviso(erro, tela + Vector2(-24, -40))
