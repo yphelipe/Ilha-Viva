@@ -27,6 +27,10 @@ var pausado: bool = false
 var titulo: CanvasLayer
 var acao_bloqueio: float = 0.0
 var _pendente: Dictionary = {}
+# A porta muda de função logo após a coleta. Um toque repetido não
+# deve iniciar a função seguinte, mas o jogador continua livre para andar.
+const INTERVALO_MANEJO := 0.30
+var _manejo_recente: Dictionary = {}
 var autosave_t: float = 0.0
 var _loc_vista: String = ""
 var save_path: String = FarmSim.SAVE_PATH
@@ -258,6 +262,10 @@ func _medir_marcha(movendo: bool) -> void:
 		_marcha_ms.clear()
 
 func _process(dt: float) -> void:
+	if not _manejo_recente.is_empty():
+		_manejo_recente.tempo -= dt
+		if _manejo_recente.tempo <= 0.0:
+			_manejo_recente.clear()
 	if pausado or cena != null or pesca != null or acao_bloqueio > 0 or sim.loc != "fazenda" or sim.tool_name() != "mao":
 		trajeto.pontos.clear()
 	if (pausado or (cena != null and is_instance_valid(cena))) and is_instance_valid(audio):
@@ -403,6 +411,10 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
+	if not _manejo_recente.is_empty() and ctx.tipo in ["alimentar", "chocar", "ovos"] \
+			and _manejo_recente.sim == sim.get_instance_id() and _manejo_recente.dia == sim.day \
+			and _manejo_recente.local == sim.loc and _manejo_recente.alvo == sim.alvo():
+		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
 		anim = {"machado":"chop","picareta":"mine","foice":"scythe"}.get(sim.tool_name(),"")
@@ -444,7 +456,12 @@ func _aplicar(ctx: Dictionary) -> void:
 		return
 	var adultas: int=sim.alimentadas
 	var crias: int=sim.pintos_alimentados
+	var ovos: int = sim.ovos_prontos
+	var laranjas: int = sim.inv.get("laranja", 0)
 	var r: Dictionary = sim.usar()
+	if r.ok and r.tipo in ["ovos", "alimentar", "chocar"]:
+		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
+			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
 	if r.ok and r.tipo in ["lavrar","colher","regar"]:
 		world.confirmar_golpe(sim.alvo())
 	if not r.ok and r.get("tipo","")=="ben_recolher" and r.get("motivo","")=="limite_quantidade":
@@ -508,6 +525,10 @@ func _aplicar(ctx: Dictionary) -> void:
 			msg = "Porteira aberta" if sim.lay.porteira_aberta else "Porteira fechada"
 		elif String(r.tipo) == "carinho_ave":
 			msg = "%s · vínculo fortalecido" % String(ctx.nome_ave)
+		elif r.tipo == "ovos":
+			msg = "+1 ovo" if ovos == 1 else "+%d ovos" % ovos
+		elif r.tipo == "colher_fruta":
+			msg = "+%d laranjas" % (int(sim.inv.laranja) - laranjas)
 		elif r.tipo=="alimentar":
 			msg="Ração · %d galinhas e %d pintinhos" % [sim.alimentadas-adultas,sim.pintos_alimentados-crias]
 		elif r.tipo=="alimentar_zebu":

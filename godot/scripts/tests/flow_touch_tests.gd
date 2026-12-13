@@ -301,6 +301,22 @@ func rodar() -> void:
 	face(Vector2.UP)
 	acao("ovos")
 	check(m.sim.inv.ovo == 2, "dois ovos no inventario")
+	# No dia 5, a mesma porta passa de coleta a ração e depois a incubação.
+	var estoque: int = m.sim.inv.racao
+	check(m.sim.contexto().tipo == "alimentar" and estoque >= 2, "há comida disponível depois da coleta")
+	m._process(0.10)
+	clicar(m.touch.rect_a.get_center())
+	check(m.sim.inv.racao == estoque and m.sim.alimentadas == 0, "dois toques na coleta não gastam ração")
+	check(m.hud.confirmacao.text == "+2 ovos", "a confirmação preserva o total de ovos")
+	m._process(0.25)
+	acao("alimentar")
+	check(m.sim.alimentadas == 2 and m.sim.inv.racao == estoque - 2 * Defs.RACAO_POR_GALINHA, "novo gesto alimenta uma única vez")
+	check(m.sim.contexto().tipo == "chocar", "incubação disponível após a refeição")
+	clicar(m.touch.rect_a.get_center())
+	check(m.sim.chocando.is_empty() and m.sim.inv.ovo == 2, "toque repetido depois de alimentar não incuba ovo")
+	if not m.sim.chocando.is_empty():
+		quit(1)
+		return
 	check(andar_ate(Vector2i(4,11), "fazenda"), "chega a remessa fora da trilha")
 	face(Vector2.UP)
 	m.touch._layout()

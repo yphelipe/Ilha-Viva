@@ -1010,9 +1010,16 @@ func contexto() -> Dictionary:
 				rotulo_racao = "Ração: %d aves, %d crias" % [galinhas - alimentadas, pintos.size() - pintos_alimentados]
 			return {"tipo": "alimentar", "rotulo": rotulo_racao, "ok": int(inv.get("racao", 0)) >= Defs.RACAO_POR_GALINHA}
 		if cocho:
-			return {"tipo":"nada", "rotulo":"Cocho · bando alimentado" if galinhas > 0 else "Cocho vazio", "ok":false}
+			return {"tipo":"nada", "rotulo":"Cocho · bando alimentado" if galinhas + pintos.size() > 0 else "Cocho vazio", "ok":false}
 		if int(inv.get("ovo", 0)) > 0 and chocando.is_empty() and galinhas + pintos.size() + int(entregas.get("galinha", 0)) < vagas_galinheiro:
 			return {"tipo": "chocar", "rotulo": "Chocar ovo · %d noites" % incubacao(), "ok": true}
+		if galinhas == 0:
+			var estado := "Galinheiro vazio"
+			if not pintos.is_empty():
+				estado = "Pintinho alimentado" if pintos.size() == 1 else "Pintinhos alimentados"
+			if not chocando.is_empty():
+				estado = "Ovo no ninho" if pintos.is_empty() else estado + " · ovo no ninho"
+			return {"tipo":"ovos", "rotulo":estado, "ok":false}
 		var extra: String = ""
 		if not chocando.is_empty() or not pintos.is_empty():
 			extra = " - %d chocando, %d pintinhos" % [chocando.size(), pintos.size()]
@@ -2892,7 +2899,7 @@ static func validar(d: Variant) -> String:
 	var vg: int = int(d.get("vagas", Defs.VAGAS_GALINHEIRO_BASE))
 	if vg < Defs.VAGAS_GALINHEIRO_BASE or vg > Defs.VAGAS_GALINHEIRO_MAX or int(d.galinhas) > vg:
 		return "vagas do galinheiro invalidas"
-	if int(d.get("alimentadas", 0)) < 0 or int(d.get("alimentadas", 0)) > int(d.galinhas):
+	if not ManejoSolo.inteiro(d.get("alimentadas", 0), 0, int(d.galinhas)):
 		return "galinhas alimentadas invalidas"
 	var xpd: Variant = d.get("xp", {})
 	if not xpd is Dictionary:
@@ -2931,6 +2938,11 @@ static func validar(d: Variant) -> String:
 		return "bando acima das vagas"
 	if not d.get("flores", {}) is Dictionary:
 		return "flores invalidas"
+	# Flores e laranjeiras compartilham as datas de coleta desde o save v9.
+	# Preservar IDs de mapas antigos, mas não aceitar datas futuras ou fracionárias.
+	for id in d.get("flores", {}):
+		if not (id is String or id is StringName) or not ManejoSolo.inteiro(d.flores[id], 1, int(d.dia)):
+			return "dia de colheita invalido"
 	if d.has("roupa") and not Aparencia.valida(d.roupa):
 		return "roupa invalida"
 	if d.has("feira_feitas"):
