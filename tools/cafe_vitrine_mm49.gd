@@ -23,6 +23,11 @@ func rodar():
 	assert(v.pao.is_visible_in_tree() and not v.bilhete.visible)
 	assert(v.pao.texture==v.bilhete.texture and v.pao.texture.get_size()==Vector2(46,15))
 	assert(not v.pao.region_rect.intersects(v.bilhete.region_rect))
+	for item in [v.pao,v.bilhete]:
+		var regiao:=Rect2i(item.region_rect)
+		var opaco:Rect2i=item.texture.get_image().get_region(regiao).get_used_rect()
+		assert(opaco.size.x>=16 and opaco.size.x<=24 and opaco.size.y>=10 and opaco.size.y<=16)
+	assert(v.pao.texture.get_image().get_region(Rect2i(20,0,3,15)).get_used_rect().size==Vector2i.ZERO)
 	s.minute=359
 	v.atualizar(s,true)
 	assert(not v.geleia.is_visible_in_tree())

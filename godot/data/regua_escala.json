@@ -794,8 +794,14 @@
    "exemplo": "MM48: area alfa da faixa de fibra aprovada de 92 x 14 px sobre os apoios do galpao"
   },
   "estandarte": {
-   "h": [28, 36],
-   "w": [16, 24],
+   "h": [
+    28,
+    36
+   ],
+   "w": [
+    16,
+    24
+   ],
    "exemplo": "Mastro de feira com pano lateral, mesmo porte do poste de amarração. Centro no mastro, não no pano."
   },
   "moirao_de_amarra": {
@@ -808,6 +814,28 @@
     24
    ],
    "exemplo": "MM48: madeira com amarra na água, entre uma altura do protagonista e duas células mais o topo"
+  },
+  "ferramenta_de_bancada": {
+   "h": [
+    14,
+    21
+   ],
+   "w": [
+    24,
+    36
+   ],
+   "exemplo": "Calibrador apoiado no fundo da mesa de 36 px. Até 3/4 da altura do protagonista acima do tampo."
+  },
+  "dois_servicos_de_balcao": {
+   "h": [
+    10,
+    16
+   ],
+   "w": [
+    35,
+    51
+   ],
+   "exemplo": "Dois estados exclusivos na mesma folha. Cada um ocupa de 16 a 24 px de largura e até uma célula de altura. Três colunas de separação."
   }
  },
  "ativos": {
@@ -1072,7 +1100,9 @@
   "sprites/capim_limao_mm49": "capim_alto",
   "sprites/respiga_seca_mm49": "capim_alto",
   "sprites/estandarte_colheita_mm49": "estandarte",
-  "sprites/moirao_amarra_mm48": "moirao_de_amarra"
+  "sprites/moirao_amarra_mm48": "moirao_de_amarra",
+  "sprites/calibrador_mm49": "ferramenta_de_bancada",
+  "sprites/servico_cafe_mm49": "dois_servicos_de_balcao"
  },
  "regras": {
   "crescimento_monotonico": [
