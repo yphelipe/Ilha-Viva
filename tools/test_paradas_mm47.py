@@ -28,10 +28,10 @@ class Parada(TestCase):
     def test_pacote_dos_prologos(self):
         # Exercitar a validação real de argv, sem chegar a operar um dispositivo.
         with TemporaryDirectory() as pasta, patch.dict(os.environ, GITHUB_ACTIONS="true"), patch.object(aberturas, "adb", return_value=b"1") as adb:
-            for nome, motivo in [("com.ynoviq.fazenda.rotina42", "salvo o nabo"), ("outra.app", "Apenas as edições")]:
+            for nome, motivo in [("com.ynoviq.fazenda.rotina42", "salvo o nabo"), ("com.ynoviq.fazenda.semana50c", "salvo o nabo"), ("outra.app", "Apenas as edições")]:
                 with patch("sys.argv", ["aberturas_android_mm38.py", pasta, nome]), self.assertRaisesRegex(RuntimeError, motivo):
                     aberturas.ensaiar()
-            self.assertEqual(adb.call_count, 2)
+            self.assertEqual(adb.call_count, 3)
             adb.assert_called_with("shell", "getprop", "ro.kernel.qemu")
 
     def test_contato_depois_de_quadro_lento(self):
