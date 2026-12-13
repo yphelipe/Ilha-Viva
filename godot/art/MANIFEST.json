@@ -23093,6 +23093,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | MM58 ensaio técnico. Tábua diagonal, sem seta leste legível. Régua e quatro acessos preservados. Não reutilizar."
+  },
+  "rejeitados/mm58/pandano_ponta_mm58": {
+   "file": "art_rejeitados/mm58/pandano_ponta_mm58.png",
+   "w": 50,
+   "h": 72,
+   "sha256": "0390710a16a3679f2ada7489545b03115134c31747b3c6b4612978c54fd0468e",
+   "pixellab_job": "H3_pandano_ponta_mm58:sync",
+   "ledger_id": "H3_pandano_ponta_mm58",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Bosque (106,64). 50 × 72 excede 28–48 × 44–56. Tronco largo com chão de areia colado e folhas invadindo a trilha. Oclusão funciona. Sem reescala ou nova tentativa."
   }
  },
  "verificacao_mm27": {

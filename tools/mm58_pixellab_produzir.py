@@ -73,7 +73,12 @@ def amostra_externa(item, ledger, assets):
     return False
 
 
-def validar(fila, ledger, alvo_pago=None):
+# Autorização específica de 13/12. Um único teste externo por subfamília.
+ENSAIOS = PILOTOS[1:] + ("banco_mirante_mm58", "rocha_mare_mm58",
+                         "rede_boias_ponta_mm58", "taboa_ponta_mm58")
+
+
+def validar(fila, ledger, alvo_pago=None, independente=False):
     erros = []
     if fila.get("schema") != 1 or fila.get("minimum_reserve") != 300:
         erros.append("schema ou reserva incorretos")
@@ -91,6 +96,7 @@ def validar(fila, ledger, alvo_pago=None):
         erros.append("ordem ou identidade dos pilotos alterada")
     assets = json.loads((ROOT / "godot/art/MANIFEST.json").read_text(encoding="utf-8"))["assets"]
     aprovados = set()
+    conciliados = set()
     vistos = set()
     compromissos = defaultdict(float)
     historicos = {e.get("id") for e in ledger.get("entries", [])}
@@ -122,6 +128,7 @@ def validar(fila, ledger, alvo_pago=None):
         if (ROOT / "godot/art/sprites" / (rid + ".png")).exists():
             erros.append(rid + ": PNG ja existe; nao sobrescrever")
         if amostra_externa(item, ledger, assets):
+            conciliados.add(rid)
             if alvo_pago == rid:
                 erros.append(rid + ": amostra ja cobrada, nao repetir")
             continue
@@ -143,9 +150,17 @@ def validar(fila, ledger, alvo_pago=None):
         if ref is not None and not (rid.startswith("retrato_lucia_") and familia == "retrato" and
                                     modelo == "bitforge" and ref == "godot/art/characters/lucia/Idle_rotations_south.png"):
             erros.append(rid + ": referencia nao liberada para este uso")
-    if alvo_pago and alvo_pago not in PILOTOS:
+    if independente:
+        ordem = PILOTOS[:1] + ENSAIOS
+        if alvo_pago not in ENSAIOS or tuple(i["id"] for i in fila["items"]) != ordem:
+            erros.append("Ensaio fora da lista autorizada")
+        elif any(r not in conciliados | aprovados for r in ordem[:ordem.index(alvo_pago)]):
+            erros.append("Ensaio anterior sem recibo conciliado")
+        if alvo_pago in aprovados or alvo_pago in conciliados:
+            erros.append("Amostra ja produzida")
+    elif alvo_pago and alvo_pago not in PILOTOS:
         erros.append("Aguardando revisao de amostra: " + alvo_pago)
-    if alvo_pago in PILOTOS:
+    elif alvo_pago in PILOTOS:
         if alvo_pago in aprovados:
             erros.append("Piloto ja aprovado: " + alvo_pago)
         for anterior in PILOTOS[:PILOTOS.index(alvo_pago)]:
@@ -163,10 +178,13 @@ def validar(fila, ledger, alvo_pago=None):
     return erros
 
 
-def executar(item, pagar):
+def executar(item, pagar, independente=False):
     rid = item["id"]
-    if pagar and item["status"] != "piloto":
-        raise RuntimeError("Bloqueado ate revisao de amostra em cena: " + rid)
+    if pagar:
+        fila, ledger = dados()
+        erros = validar(fila, ledger, rid, independente)
+        if erros or item not in fila["items"]:
+            raise RuntimeError("Pedido fora da fila liberada: " + str(erros))
     if pagar:
         sys.path.insert(0, str(ROOT / "tools"))
         from pixellab_saldo import consultar
@@ -220,9 +238,13 @@ def main():
     parser.add_argument("--listar", action="store_true")
     parser.add_argument("--id", help="ID exato do piloto liberado")
     parser.add_argument("--executar", action="store_true", help="Consulta saldo real e permite UMA chamada paga no ambiente conectado")
+    parser.add_argument("--ensaio-independente", action="store_true",
+                        help="Somente MM58, uma peça externa após conciliar a anterior. Não dá aceite.")
     args = parser.parse_args()
+    if args.executar and (args.validar or args.listar or not args.id):
+        parser.error("--executar exige --id e não pode ser combinado com listar/validar")
     fila, ledger = dados()
-    erros = validar(fila, ledger, args.id if args.executar else None)
+    erros = validar(fila, ledger, args.id if args.executar else None, args.ensaio_independente and args.executar)
     if erros:
         for e in erros:
             print("BLOQUEADO: " + e)
@@ -235,7 +257,7 @@ def main():
         if not args.id:
             return 0
     try:
-        return executar(next(i for i in fila["items"] if i["id"] == args.id), args.executar)
+        return executar(next(i for i in fila["items"] if i["id"] == args.id), args.executar, args.ensaio_independente)
     except StopIteration:
         print("ID nao registrado na fila")
         return 2
