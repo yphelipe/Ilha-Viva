@@ -21,9 +21,9 @@ func tile(chave: String, roca: bool, inversao: int) -> Image:
 			if c.r <= c.g:
 				continue
 			var peso := smoothstep(0.0, 0.09, c.r - c.g)
-			var terra := Color(c.r + 0.082, c.g + 0.035, c.b - 0.015, c.a)
+			var terra := Color(c.r + 0.069, c.g + 0.039, c.b + 0.003, c.a)
 			if not roca:
-				terra = Color(c.r + 0.20, c.g + 0.153, c.b + 0.064, c.a)
+				terra = Color(c.r + 0.156, c.g + 0.129, c.b + 0.068, c.a)
 			im.set_pixel(x,y,c.lerp(terra,peso).clamp())
 	if inversao & 1:
 		im.flip_x()

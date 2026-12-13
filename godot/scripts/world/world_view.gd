@@ -29,6 +29,7 @@ var solo_canteiro: SoloCanteiro
 var mira_solo: Node2D
 var mundo: Node2D                 # filhos ordenados por Y (objetos, jogador, animais)
 var jogador: Sprite2D
+var ninfeias: Node2D
 var camera: Camera2D
 var foco_camera: Variant = null     # H1-C5: cena dirigida assume a camera (Vector2 em pixels do mapa) ou null = segue o jogador
 var luz: CanvasModulate
@@ -226,6 +227,12 @@ func iniciar(s: Object) -> void:
 	terreno.draw.connect(_desenha_terreno)
 	add_child(terreno)
 	Quintal.montar(terreno, sim.lay)
+	# As folhas da lagoa flutuam sobre a água. A tinta do capim seco e da
+	# estrada não deve atingir a flor nem transformar as folhas em barro.
+	ninfeias = Node2D.new()
+	ninfeias.name = "Ninfeias"
+	ninfeias.draw.connect(_desenha_ninfeias)
+	terreno.add_child(ninfeias)
 	solo_canteiro = SoloCanteiro.new()
 	mira_solo = Node2D.new()
 	terreno.add_child(solo_canteiro)
@@ -394,7 +401,7 @@ func _tile_lagoa(chave: String) -> Texture2D:
 		for y in range(bi.get_height()):
 			for x in range(bi.get_width()):
 				_paleta_grama[bi.get_pixel(x, y).to_rgba32()] = true
-	var img: Image = tx.get_image()
+	var img: Image = tx.get_image().duplicate()
 	img.convert(Image.FORMAT_RGBA8)
 	for y in range(img.get_height()):
 		for x in range(img.get_width()):
@@ -591,7 +598,7 @@ func _desenha_terreno() -> void:
 		_grama_chave = chave_terreno
 	if _grama_tex != null:
 		terreno.draw_texture(_grama_tex, Vector2.ZERO)
-	_desenha_ninfeias(L)
+	ninfeias.queue_redraw()
 	if sim.estacao() == 2:
 		_desenha_folhas(L)
 	_canteiros()
@@ -622,7 +629,8 @@ func _desenha_folhas(L: Object) -> void:
 			terreno.draw_texture_rect_region(tx,Rect2(p+Vector2(-2,1),Vector2(18,8)),base)
 			terreno.draw_texture_rect_region(tx,Rect2(p+Vector2(1,5),Vector2(18,8)),base,Color(1,0.81,0.62))
 
-func _desenha_ninfeias(L: Object) -> void:
+func _desenha_ninfeias() -> void:
+	var L: Object = sim.lay
 	var txs: Array = [Art.tex("sprites/ninfeia_a"), Art.tex("sprites/ninfeia_b")]
 	if txs[0] == null or txs[1] == null:
 		return
@@ -649,7 +657,7 @@ func _desenha_ninfeias(L: Object) -> void:
 			var h1: float = _hash01(x, y, 5)
 			var ox: int = int(h1 * 5.0) - 2
 			var oy: int = int(_hash01(x, y, 6) * 3.0) - 1
-			terreno.draw_texture(tx, Vector2(x * T + (T - tx.get_width()) / 2 + ox, y * T + (T - tx.get_height()) / 2 + oy))
+			ninfeias.draw_texture(tx, Vector2(x * T + (T - tx.get_width()) / 2 + ox, y * T + (T - tx.get_height()) / 2 + oy))
 
 const Hortas = preload("res://scripts/sim/hortas_vila.gd")
 var hortas_nodes := {}

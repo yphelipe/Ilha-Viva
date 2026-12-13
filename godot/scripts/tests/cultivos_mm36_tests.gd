@@ -63,8 +63,19 @@ func pisos() -> void:
 			if c.g>c.r:
 				exigir(c==nova.get_pixel(x,y),"relva intacta")
 
+func fontes() -> Dictionary:
+	var dados := {}
+	for familia in ["grass_dirt","lagoa","grama_b","grama_c"]:
+		for quad in World.MateriaisTerreno.CHAVES:
+			var chave: String = "terrain/"+familia+"/"+quad
+			var tx := World.Art.tex(chave)
+			if tx != null:
+				dados[chave]=tx.get_image().get_data()
+	return dados
+
 func rodar() -> void:
 	pisos()
+	var originais := fontes()
 	if not pasta.is_empty():
 		exigir(DirAccess.make_dir_recursive_absolute(pasta) == OK, "diretório de capturas")
 	root.add_child(w)
@@ -74,6 +85,10 @@ func rodar() -> void:
 	s.clima = "sol"
 	w.iniciar(s)
 	exigir(w.terreno.has_node("Quintal"), "a soleira e a entrada estão presentes")
+	var primeira := w._compoe_grama(s.lay).get_image().get_data()
+	var segunda := w._compoe_grama(s.lay).get_image().get_data()
+	exigir(primeira == segunda, "recompor a mesma fazenda reproduz a textura")
+	exigir(originais.size()==64 and fontes()==originais, "as 64 imagens de base continuam intactas")
 	var aparencia := {}
 	var raios := {}
 	for fase in 4:
