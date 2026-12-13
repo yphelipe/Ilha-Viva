@@ -13,6 +13,7 @@ var carga:Node2D
 var lote:Array[Sprite2D]=[]
 var lamparina:PointLight2D
 var base:Sprite2D
+var calibrador:Sprite2D
 
 var capim:Node2D
 var touceira:Node2D
@@ -60,6 +61,9 @@ func montar(w:Object,s:Object):
 	w.mundo.add_child(mesa)
 	w.objetos_nodes.triagem_pomar=mesa
 	mesa.add_child(Sombra.new(19.0,4.0,0.25))
+	# O calibre fica preso atrás do tampo. Os dois pés acabam no tampo,
+	# sem ocupar as casas de passagem ou encobrir as frutas.
+	calibrador=_regiao(mesa,Art.tex("sprites/calibrador_mm49"),-16,-37)
 	base=_regiao(mesa,_bancada(),-18,-18)
 	# Peneira sobre a esquerda. O cesto de saída está à direita.
 	var fibra:=Art.tex("sprites/teo_int_cesto")

@@ -22,6 +22,8 @@ var laranjas:Array[Sprite2D]=[]
 var produtos:Dictionary={}
 var pote:Sprite2D
 var geleia:Sprite2D
+var pao:Sprite2D
+var bilhete:Sprite2D
 var cesta:Node2D
 var placa:Sprite2D
 var placa_oeste:Sprite2D
@@ -92,6 +94,13 @@ func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 		p.hide()
 		produtos[nome]=p
 	geleia=_por(caixa,vidro,15,-7)
+	# Duas regiões da mesma folha PixelLab, separadas por 3 colunas vazias.
+	# O balcão e a sombra acompanham a banca. A placa de preço fica livre.
+	var cafe:=Art.tex("sprites/servico_cafe_mm49")
+	pao=_por(banca,cafe,25,10,Rect2i(0,0,20,15))
+	bilhete=_por(banca,cafe,24,10,Rect2i(23,0,23,15))
+	pao.hide()
+	bilhete.hide()
 	# A haste ocupa exatamente o suporte da placa. O pano se projeta para
 	# oeste sobre o caminho, sem acrescentar um obstáculo nem um serviço.
 	if objetos.has("placa_povoado"):
@@ -132,7 +141,10 @@ func atualizar(s:Object,exterior:bool):
 	cesta.visible=Frutos.estado(s)!="vendido"
 	pote.visible=n==Frutos.LOTE
 	placa.visible=not s.MemoriasLugar.pendente(s.prog.stats,"vcaixote1")
-	geleia.visible=Frutos.encomenda(s) and Frutos.cafe_aberto(s)
+	var cafe_aberto:=Frutos.cafe_aberto(s)
+	geleia.visible=Frutos.encomenda(s) and cafe_aberto
+	pao.visible=geleia.visible
+	bilhete.visible=cafe_aberto and not Frutos.encomenda(s)
 	var em_alta:String=SAFRAS[s.estacao()]
 	var quantidade:=0
 	for nome in PRODUTOS:

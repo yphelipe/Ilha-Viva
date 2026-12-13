@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM50B | Sete dias na vila
+
+Base 17412a4. Entraram o desafio opcional da praça, a localização de insumos e duas peças PixelLab da MM49. Sem débito de créditos. Os percursos locais passaram com os dois avatares. Expansão parcial, medir o APK desta revisão. [Percurso e medições](MM50B_SETE_DIAS.md).
+
 ## MM50 | Produção na vila e no cais
 
 Base b9ccc4c. Dois ciclos de produção com percursos locais, toque, save e avisos. A expansão continua parcial até cumprir 20 MB líquidos, tamanho físico e provas de jogo. A referência permanece a MM48. [Regras e provas](MM50_PRODUCAO.md).

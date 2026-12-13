@@ -20,15 +20,20 @@ func rodar():
 	var v:=V.new()
 	v.montar(cena,objetos,s)
 	assert(v.geleia.is_visible_in_tree() and V.Art.faltando.is_empty())
+	assert(v.pao.is_visible_in_tree() and not v.bilhete.visible)
+	assert(v.pao.texture==v.bilhete.texture and v.pao.texture.get_size()==Vector2(46,15))
+	assert(not v.pao.region_rect.intersects(v.bilhete.region_rect))
 	s.minute=359
 	v.atualizar(s,true)
 	assert(not v.geleia.is_visible_in_tree())
+	assert(not v.pao.visible and not v.bilhete.visible)
 	s.minute=360
 	v.atualizar(s,true)
 	assert(v.geleia.is_visible_in_tree())
 	s.minute=720
 	v.atualizar(s,true)
 	assert(not v.geleia.is_visible_in_tree())
+	assert(not v.pao.visible and not v.bilhete.visible)
 	s.minute=719
 	s.energy-=19
 	v.atualizar(s,true)
@@ -42,6 +47,18 @@ func rodar():
 	iniciar("masculino","desafio",false)
 	v.atualizar(s,true)
 	assert(not v.geleia.is_visible_in_tree())
+	assert(v.bilhete.is_visible_in_tree() and not v.pao.visible)
+	agir(R.PEDIDO,"frutos_bilhete")
+	reabrir()
+	v.atualizar(s,true)
+	assert(v.bilhete.is_visible_in_tree() and not v.pao.visible)
+	s.inv.ovo=2
+	agir(R.PEDIDO,"frutos_ovos")
+	v.atualizar(s,true)
+	assert(not v.bilhete.visible and not v.pao.visible)
+	reabrir()
+	v.atualizar(s,true)
+	assert(not v.bilhete.visible and not v.pao.visible)
 	cena.free()
 	print("CAFE_VITRINE_MM49_OK antes meio_dia consumo recarga varejo")
 	quit()

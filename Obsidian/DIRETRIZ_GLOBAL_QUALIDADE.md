@@ -1,5 +1,9 @@
 # Diretriz global de qualidade | Stardew Valley melhorado
 
+## MM50B | Sete dias na vila
+
+Validar os dois caminhos, expiração, estoque cheio, reabertura, duplo toque e alvos de coleta. O APK deve conter os dois originais PixelLab com uso demonstrado na banca e no pomar. [Percurso e medições](MM50B_SETE_DIAS.md).
+
 ## MM50 | Produção na vila e no cais
 
 Conferir os dois percursos com toque na cena principal e os dois avatares. Medir o conteúdo contra a MM48, verificar a abertura Android e separar teste técnico de aceite visual. [Regras e provas](MM50_PRODUCAO.md).

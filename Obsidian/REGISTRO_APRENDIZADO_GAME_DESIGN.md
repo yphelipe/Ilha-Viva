@@ -1,5 +1,9 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## MM50B | Sete dias na vila
+
+Em 13/12/2026, o percurso da queijaria passou no Godot local 4.7.2 mas houve erros em can_process no motor 4.6.3 do CI 49136731433. A troca de página retirava o botão durante o evento. A correção adia a navegação até o fim do despacho e bloqueia o toque repetido. O teste confirma as duas condições e a volta à lista. Referência técnica em [Object.call_deferred](https://docs.godotengine.org/en/4.6/classes/class_object.html#class-object-method-call-deferred). [Percurso e medições](MM50B_SETE_DIAS.md).
+
 ## MM50 | Produção na vila e no cais
 
 Um comando de prensar podia voltar a ser válido após a venda. A reprodução consumia outra unidade. Vincular a ação ao dia e ao número de entregas impediu o débito. O teste negativo preserva o estado inteiro e o toque superior mantém o pé na posição de serviço. [Regras e provas](MM50_PRODUCAO.md).

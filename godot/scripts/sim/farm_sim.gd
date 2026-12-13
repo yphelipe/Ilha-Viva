@@ -1351,6 +1351,7 @@ const Viveiro = preload("res://scripts/sim/viveiro_comunitario.gd")
 const Secador = preload("res://scripts/sim/secador.gd")
 const Mares = preload("res://scripts/sim/feira_mares.gd")
 const Redes = preload("res://scripts/sim/casa_redes.gd")
+const SemanaVila = preload("res://scripts/sim/semana_vila.gd")
 const Queijaria = preload("res://scripts/sim/queijaria.gd")
 const Frutos = preload("res://scripts/sim/frutos_vila.gd")
 const Passagens = preload("res://scripts/sim/passagens_roca.gd")
@@ -2652,6 +2653,7 @@ func _motivo(tipo: String) -> String:
 # ---------------------------------------------------------------- fim do dia
 ## Dormir: cultivos regados crescem 1 dia, solo seca, ovos novos, remessa é vendida, energia volta. `tarde` = desmaiou às 02:00.
 func dormir(tarde: bool) -> void:
+	SemanaVila.ao_dormir(self)
 	pescas_hoje = 0
 	LagoaPeixes.noite(_lagoa(), prog.nivel_mel("lagoa"))
 	for local in habitats:
@@ -3039,6 +3041,8 @@ static func validar(d: Variant) -> String:
 	var dados: Dictionary = d.get("progresso",{}).get("stats",{})
 	if not Viveiro.validar(dados,int(d.dia)):
 		return "estado do viveiro comunitário inválido"
+	if not SemanaVila.validar(dados,int(d.dia)):
+		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
 	if not Frutos.validar(dados,int(d.dia)):

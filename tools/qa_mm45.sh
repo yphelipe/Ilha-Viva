@@ -23,6 +23,12 @@ export VISTA50="$out/secador"
 mkdir -p "$VISTA50"
 provar vistas_secador_mm50 VISTAS_SECADOR_MM50_OK
 provar queijaria_mm50 QUEIJARIA_MM50_OK
+for caso in semana_vila_mm50 insumos_mm50; do
+    log="$out/$caso.log"
+    XDG_DATA_HOME="$dados/$caso" timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/$caso.gd" 2>&1 | tee "$log"
+    grep -q "^${caso^^}_OK" "$log"
+    if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
+done
 provar guia_queijaria_mm50 GUIA_QUEIJARIA_MM50_OK
 for pessoa in feminino masculino; do
     for oficina in queijaria secador; do

@@ -394,9 +394,9 @@
     "saldo": 785.6,
     "guia_sha256": "e1dbe212b4d30b7a20169dcbd57879290e8a4f732d272bb8c80198b0f9be4fb7",
     "original": "1b5544b4361ca63337eecbaac94086469c8215c38ebfcd2144ce1e37360f41bc",
-    "arquivo": "art_candidatos/mm49/servico_cafe_mm49.png",
+    "arquivo": "godot/art/sprites/servico_cafe_mm49.png",
     "sha256": "46e6262d49c7eaf961ed4546408f86d1cd204b8888f7abafb874a59999afb5ac",
-    "estado": "candidato",
+    "estado": "aprovado_em_cena",
     "piloto_1x": "2376c1ab162fc019b06f715f62ee405d3ad22b48f530804e01dc1c4464e5f339",
     "piloto_2x": "1ff8dcf7660d8cffa7fb2592bbbe4ef779489c2926ea36d27cc52b405bbe71a0"
   },
@@ -409,9 +409,9 @@
     "saldo": 784.6,
     "guia_sha256": "fb31c9e555f191cd6fbdcab348ff7845b080e3bed1b48c2e981a3c5e59138ee8",
     "original": "b8d4dedb71f547f781afc6fa78eb5affcff00e716fdf98eb58a55a40168d9373",
-    "arquivo": "art_candidatos/mm49/calibrador_mm49.png",
+    "arquivo": "godot/art/sprites/calibrador_mm49.png",
     "sha256": "a8d877b380a79d27dcb4f55031435bf394008f303a8e85634c0a33fe3180168c",
-    "estado": "candidato",
+    "estado": "aprovado_em_cena",
     "piloto_1x": "0361dc1945fe5835ae9760cd10fdc8aff617d9b119449b22fc68d3e46ade985e",
     "piloto_2x": "0b9d805f6672d6362aced08f989f7c5adbe16c64b890fdcad32d5b0cd1c4353d"
   },

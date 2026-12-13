@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM50B | Sete dias na vila
+
+O quadro permite escolher entre cultivo e produção durante sete dias. O jogador recebe três adubos ou oito rações após concluir o desafio. O guia de insumos reage à disponibilidade no mundo. A banca mostra a escolha da véspera. [Percurso e medições](MM50B_SETE_DIAS.md).
+
 ## MM50 | Produção na vila e no cais
 
 A prensa usa duas noites e um queijo fresco. A mercearia remunera melhor, o rancho também entrega ração. O secador processa milho ou laranja durante a noite. Uma bandeja por vez. A rota informa o estágio. [Regras e provas](MM50_PRODUCAO.md).

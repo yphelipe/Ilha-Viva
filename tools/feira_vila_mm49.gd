@@ -28,6 +28,10 @@ func rodar():
 	root.add_child(w)
 	w.iniciar(s)
 	w.clima_view.set_process(false)
+	var calibre:Sprite2D=w.triagem.calibrador
+	assert(calibre.texture.get_size()==Vector2(33,19))
+	assert(calibre.global_position+Vector2(0,19)==w.triagem.base.global_position+Vector2(2,0))
+	assert(calibre.get_index()<w.triagem.base.get_index())
 	var feira=w.feira_vila
 	assert(feira!=null)
 	assert(feira.banca.texture.get_size()==Vector2(42,40))
