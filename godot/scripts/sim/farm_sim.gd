@@ -3165,11 +3165,11 @@ func de_dict(d: Variant) -> String:
 	aves = Aves.carregar(d.aves) if int(d.versao) >= 9 else Aves.ajustar([], galinhas)
 	_reconstruir_bando()
 	_reposicionar_remessa_se_necessario()
-	# MM35: a ponta do rancho recebeu o pandano que antes fechava o acesso.
+	# Pandano da MM35 e quatro laranjeiras realocadas na MM37.
 	# Só migrar pés que realmente tocam a nova base, sem alterar os demais saves.
 	if loc == "fazenda":
 		for c in _celulas_do_pe():
-			if lay.objeto_em(c) == "vs_copa_52_43":
+			if lay.objeto_em(c) in ["vs_copa_52_43","pomar1","pomar2","pomar3","pomar5"]:
 				_garantir_pe_livre()
 				break
 	vizinhos.morar(Lar.juntos(self))

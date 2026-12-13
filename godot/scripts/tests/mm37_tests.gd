@@ -19,6 +19,41 @@ func testar(ok: bool, caso: String) -> void:
 		falhas += 1
 		push_error(caso)
 
+func legado() -> void:
+	var antigo := F.new()
+	antigo.pos = F._centro(Vector2i(7,11))
+	antigo.facing = "baixo"
+	for slot in [0,2,1]:
+		antigo.tool_idx = slot
+		testar(antigo.usar().ok,"preparo para migração")
+	for c in [Vector2i(27,3),Vector2i(30,4),Vector2i(34,4),Vector2i(32,9),Vector2i(7,11)]:
+		antigo.pos = F._centro(c)
+		var dados: Dictionary = antigo.para_dict()
+		var novo := F.new()
+		testar(novo.de_dict(JSON.parse_string(JSON.stringify(dados)))=="" and novo._pe_livre(novo.pos),"posição da MM36 "+str(c))
+		testar(novo.pos.distance_to(antigo.pos)<=23 and (c.x!=7 or antigo.pos==novo.pos),"só mover quando necessário")
+		testar(novo.para_dict().solo==dados.solo and novo.energy==antigo.energy and novo.inv==antigo.inv,"solo e inventário")
+	var n := 0
+	var frutos := 0
+	antigo.day = 68
+	antigo.tool_idx = 3
+	var quintal := 0
+	for linha in antigo.lay.rows:
+		n += linha.count("f")
+	for o in antigo.lay.objects:
+		if o.tipo == "pomar" and antigo.fruta_disponivel(o.id):
+			var c := Vector2i(o.x,o.y)
+			for dir in F.Defs.DIRS:
+				antigo.pos = F._centro(c-F.Defs.DIRS[dir])
+				antigo.facing = dir
+				if antigo._pe_livre(antigo.pos) and antigo.contexto().tipo=="colher_fruta" and antigo.usar().ok:
+					frutos += 1
+					quintal += int(o.id.begins_with("pomar"))
+					testar(not antigo.fruta_disponivel(o.id),"aguardar rebrota")
+					break
+	testar(n==60 and frutos==12 and quintal==6,"60 canteiros e seis laranjeiras em cada pomar")
+	print("MM37_LEGADO ",n," ",frutos)
+
 func lotacao() -> void:
 	var b := B.new(s.lay)
 	testar(b.sync(8),"lotação máxima")
@@ -171,6 +206,7 @@ func rodar() -> void:
 	await process_frame
 	testar(m._escolher_titulo(true),"continuar")
 	s = m.sim
+	legado()
 	lotacao()
 	await aves()
 	await percurso("sol",1,360,"sol")
