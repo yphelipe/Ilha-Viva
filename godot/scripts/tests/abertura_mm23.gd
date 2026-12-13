@@ -68,6 +68,18 @@ func rodar() -> void:
 				break
 			lab.s = novo
 	qa.ok(lab.s.estacao()==1 and lab.s.avatar=="masculino","mesma carreira no verão")
-	if not qa.falhas:
+	# O teste avança 28 dias de uma vez, com a música do primeiro dia
+	# ainda em execução. Deixar a mistura terminar antes de liberar a cena.
+	m.set_process(false)
+	for canal in m.audio.get_children():
+		if canal is AudioStreamPlayer:
+			canal.stop()
+	await create_timer(0.35).timeout
+	var resultado:=int(qa.falhas > 0)
+	qa.queue_free()
+	m.queue_free()
+	await process_frame
+	await process_frame
+	if not resultado:
 		print("ABERTURA_MM23_OK")
-	quit(int(qa.falhas > 0))
+	quit(resultado)
