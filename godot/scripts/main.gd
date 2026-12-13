@@ -272,14 +272,8 @@ func _process(dt: float) -> void:
 	if acao_bloqueio > 0.0 and not world.acao_ativa():
 		_cancelar_acao()
 	var v: Vector2 = _entrada_dir() if acao_bloqueio <= 0.0 and pesca == null else Vector2.ZERO
-	if v != Vector2.ZERO:
-		trajeto.pontos.clear()
-	elif not trajeto.pontos.is_empty():
-		v = trajeto.direcao(sim.pos,dt)
 	var dia_antes: int = sim.day
-	var se_moveu: bool = sim.mover(v, dt)
-	if not se_moveu:
-		trajeto.pontos.clear()
+	var se_moveu: bool = trajeto.avancar(sim, v, dt)
 	_se_moveu = se_moveu
 	if OS.has_feature("android") and OS.is_debug_build():
 		_medir_marcha(se_moveu)

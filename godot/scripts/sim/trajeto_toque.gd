@@ -2,7 +2,9 @@ extends RefCounted
 ## Toque curto no chão com a mão livre. Apenas deslocamento local:
 ## nunca atravessar automaticamente um portal, colher ou acionar um serviço.
 const Passos = preload("res://scripts/sim/guia_mundo.gd")
+const MAX_DESVIOS := 3
 var pontos: Array[Vector2] = []
+var desvios := 0
 
 ## Quando um corpo ocupa o centro da célula, ainda pode haver uma saída
 ## pela faixa livre sob os pés. Verifica os dois trechos, sem mover o jogador.
@@ -17,12 +19,15 @@ static func trecho(s: Object, a: Vector2, b: Vector2, corpos: Array) -> bool:
 		anterior = p
 	return true
 
+static func _porta(s: Object, c: Vector2i) -> bool:
+	var tipo := String(s.lay.gatilho(c).get("tipo",""))
+	return tipo == "entrar_casa" or tipo.begins_with("sala:")
+
 static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 	var c: Vector2i = s.celula()
 	if s.loc!="fazenda" or not (v-c) in Passos.RUMOS or s.lay.bloqueada(v):
 		return null
-	var tipo := String(s.lay.gatilho(v).get("tipo",""))
-	if tipo=="entrar_casa" or tipo.begins_with("sala:"):
+	if _porta(s, v):
 		return null
 	var fim: Vector2 = s._centro(v)
 	var curva := Vector2(fim.x,s.pos.y) if c.y==v.y else Vector2(s.pos.x,fim.y)
@@ -31,13 +36,42 @@ static func lateral(s: Object, v: Vector2i, corpos: Array) -> Variant:
 	return null
 
 func planejar(s: Object, destino: Vector2i) -> void:
+	desvios = 0
+	_tracar(s, destino)
+
+## Um só movimento físico por quadro. Quando uma ave corta a trilha,
+## recalcula do pé atual para o mesmo alvo, sem executar a ação desse alvo.
+## A fila é a única intenção pendente. Cancelá-la impede toda retomada.
+func avancar(s: Object, manual: Vector2, dt: float) -> bool:
+	if manual != Vector2.ZERO or s.loc != "fazenda" or s.tool_name() != "mao":
+		pontos.clear()
+		return s.mover(manual, dt)
+	if pontos.is_empty() or dt <= 0.0 or not is_finite(dt):
+		return false
+	var v := direcao(s.pos, dt)
+	if v == Vector2.ZERO:
+		return false
+	if s.mover(v, dt):
+		return true
+	if desvios >= MAX_DESVIOS:
+		pontos.clear()
+		return false
+	desvios += 1
+	_tracar(s, s.cell_of(pontos.back()))
+	return false
+
+func _tracar(s: Object, destino: Vector2i) -> void:
 	pontos.clear()
 	var inicio: Vector2i = s.celula()
-	if inicio == destino or s.loc != "fazenda" or s.tool_name() != "mao":
+	if inicio == destino or s.loc != "fazenda" or s.tool_name() != "mao" or s.lay.bloqueada(destino):
+		return
+	if _porta(s, inicio) or _porta(s, destino):
 		return
 	var fila: Array[Vector2i] = [inicio]
 	var pais := {inicio:inicio}
 	var corpos: Array = s._corpos_exteriores()
+	if not s._pe_livre(s._centro(destino), corpos):
+		return
 	var guia := Passos.new()
 	var saidas := {}
 	if not trecho(s,s.pos,s._centro(inicio),corpos):
@@ -59,8 +93,7 @@ func planejar(s: Object, destino: Vector2i) -> void:
 			var v := c+d
 			if pais.has(v) or s.lay.bloqueada(v) or not guia._livre(s,c,v,corpos):
 				continue
-			var tipo: String = s.lay.gatilho(v).get("tipo","")
-			if tipo == "entrar_casa" or tipo.begins_with("sala:"):
+			if _porta(s, v):
 				continue
 			pais[v] = c
 			fila.append(v)
