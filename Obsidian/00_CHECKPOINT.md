@@ -852,3 +852,7 @@ Candidata de capim finito, 20 touceiras em áreas físicas, opção após Vola, 
 
 ## MM33-J3a | Correção de interface
 CI 49029782194: pastagem 51/51; UI geral falhou por sobreposição. Corrigido posicionamento do botão de pastagem na ficha das aves. Revalidar suíte completa.
+
+## MM45 | Costa antes da cozinha
+
+Base do mapa e8ac077. Ampliação 95c6337. De 4.044 a 4.387 células conectadas, 24 destinos na planta. [Percurso e custos](MM45_VOLTA.md). Dois créditos, saldo 822,6. Jarbas autorizou integrar em teste apenas a composição do cocho e a copa revista nos dois estados de pomar1. Fachada, cobertura, jovem e copa originais bloqueadas. Meta progressiva de 400.000.000 bytes úteis, sem preenchimento.

@@ -47,8 +47,13 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' boot_out/import.log; then exit 1; fi
           "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify dist/Fazenda.apk
+          python -B tools/medir_apk_mm45.py dist/Fazenda.apk --codigo HEAD --aviso > boot_out/medidas.json
           python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk --sem-recibos --codigo HEAD > boot_out/conteudo.md
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
+      - name: Medir APKs anteriores disponíveis sem repetir exportações
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/historico_apk_mm45.sh boot_out
       # KVM indisponivel nao deve abortar antes do teste Android.
       # O emulator-runner detecta acesso a KVM e usa -accel off quando necessario.
       - name: Detectar aceleracao e registrar hash do APK exato
@@ -81,6 +86,9 @@ jobs:
           script: |
             adb shell getprop ro.product.cpu.abilist | tee boot_out/emulator-abis.txt
             grep -q arm64-v8a boot_out/emulator-abis.txt
+            adb shell cmd connectivity airplane-mode enable
+            adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
+            grep -q '^1' boot_out/modo-aviao.txt
             bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
       - uses: actions/upload-artifact@v4
         if: always()

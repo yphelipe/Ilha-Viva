@@ -22495,6 +22495,42 @@
    "source": "PixelLab /create-image-pixen (metodo MM06/MM08) [REJEITADO]",
    "status": "rejeitado",
    "note": "REJEITADO pelo verificador (1 item(ns) com falha): 24.4% dos pixels fora da paleta da familia (tolerancia 32, maximo 15%)"
+  },
+  "sprites/pomar1_mm45_f1": {
+   "file": "godot/art/sprites/pomar1_mm45_f1.png",
+   "w": 46,
+   "h": 55,
+   "sha256": "60b6eb519d8687f8780a10224701db34c46b4ef9581900ec597cd84b9eb88f0b",
+   "pixellab_job": "H2_copa_citrus_mm43:sync",
+   "ledger_id": "H2_copa_citrus_mm43",
+   "cost": 0.0,
+   "source": "Derivação em Godot da revisão MM44 5b47f45, exclusiva de pomar1. Fontes PixelLab, custo registrado nas origens.",
+   "status": "autorizado_teste",
+   "note": "Somente teste da revisão de Jarbas, sem promoção do original reprovado. Com 120 pixels de fruto.",
+   "gerador": "tools/derivar_pomar1_mm45.gd",
+   "origens_sha256": {
+    "candidatos/mm43/copa_citrus_mm43": "7cd542dd15ab4a3b8633fdb9e0b03b841e15ef07f3e8e20c6b2aab137232a6e5",
+    "sprites/arvore_fruta_f1": "2d468f1eb8187a52c84f059a51ec86087b2f11d9ff4789a7be8fb4d1cdce009c",
+    "sprites/arvore_fruta_f2": "93398d84ce7ecf50f98260003a9fb63497a1c8661ea5a0801275344fe66ec5da"
+   }
+  },
+  "sprites/pomar1_mm45_f2": {
+   "file": "godot/art/sprites/pomar1_mm45_f2.png",
+   "w": 46,
+   "h": 55,
+   "sha256": "1792206b61ae2486304e8a2eeedfa26f75ecba0f428efcd76ccf435975330202",
+   "pixellab_job": "H2_copa_citrus_mm43:sync",
+   "ledger_id": "H2_copa_citrus_mm43",
+   "cost": 0.0,
+   "source": "Derivação em Godot da revisão MM44 5b47f45, exclusiva de pomar1. Fontes PixelLab, custo registrado nas origens.",
+   "status": "autorizado_teste",
+   "note": "Somente teste da revisão de Jarbas, sem promoção do original reprovado. Após colheita, luzes de folha.",
+   "gerador": "tools/derivar_pomar1_mm45.gd",
+   "origens_sha256": {
+    "candidatos/mm43/copa_citrus_mm43": "7cd542dd15ab4a3b8633fdb9e0b03b841e15ef07f3e8e20c6b2aab137232a6e5",
+    "sprites/arvore_fruta_f1": "2d468f1eb8187a52c84f059a51ec86087b2f11d9ff4789a7be8fb4d1cdce009c",
+    "sprites/arvore_fruta_f2": "93398d84ce7ecf50f98260003a9fb63497a1c8661ea5a0801275344fe66ec5da"
+   }
   }
  },
  "verificacao_mm27": {

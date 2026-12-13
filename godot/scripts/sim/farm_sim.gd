@@ -956,6 +956,10 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c.y >= Viveiro.TRAVESSIA.y:
+		var horto:=Viveiro.contexto(self,c)
+		if not horto.is_empty():
+			return horto
 	if tool_name() == "mao" and guia.destino != "":
 		var observacao := Campo.contexto(self)
 		if not observacao.is_empty():
@@ -1323,6 +1327,7 @@ func folhas_em(c: Vector2i) -> bool:
 		return false
 	return day - int(prog.stats.get("folhas_"+FOLHAS[c],0)) >= REPOSICAO
 
+const Viveiro = preload("res://scripts/sim/viveiro_comunitario.gd")
 const Passagens = preload("res://scripts/sim/passagens_roca.gd")
 
 func usar() -> Dictionary:
@@ -1337,6 +1342,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo.begins_with("viveiro_"):
+		return Viveiro.usar(self,ctx)
 	if tipo.begins_with("horta_"):
 		return Hortas.usar(self,ctx)
 	if tipo == "observar_ria":

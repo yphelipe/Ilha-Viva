@@ -87,11 +87,16 @@ func atualizar(pe: Vector2, fora: bool, dt: float) -> void:
 		var corpo := Rect2(pe-Vector2(6,26),Vector2(12,17))
 		for par in setores.get(Vector2i(pe/64.0),[]):
 			var caixa: Rect2 = par[1]
+			var sp:Sprite2D=par[0]
+			var citrica:bool=sp.get_meta("tipo","")=="pomar"
+			if citrica:
+				# O apoio continua no mesmo setor. Consultar o enquadramento
+				# real da textura atual, inclusive após uma troca de copa.
+				caixa=Rect2(sp.global_position,sp.texture.get_size())
 			if pe.y < caixa.end.y and caixa.intersects(corpo):
-				var sp:Sprite2D=par[0]
 				# Entre duas cítricas, o chapéu pode tocar só a margem
 				# transparente. Usar a folha projetada, com o pé de referência.
-				if sp.get_meta("tipo","")=="pomar" and not _cobre(sp,corpo):
+				if citrica and not _cobre(sp,corpo):
 					continue
 				atuais[par[0]] = true
 				atenuadas[par[0]] = true

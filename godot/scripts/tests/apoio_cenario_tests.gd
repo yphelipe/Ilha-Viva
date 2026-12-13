@@ -36,7 +36,14 @@ func conferir(id: String, tipo: String, arte: String = "") -> void:
 		exigir(tx == World.Art.tex("sprites/" + arte), "Variante esperada de " + id + ": " + arte)
 	if not linhas.has(tx):
 		linhas[tx] = tx.get_image().get_used_rect().end.y
-	var base := sp.position + sp.get_rect().position + Vector2(tx.get_width() * 0.5, linhas[tx])
+	var eixo := tx.get_width()*0.5
+	if id=="pomar1":
+		# Medido nos dois derivados da inspeção de Jarbas. Verificar a
+		# raiz e a posição de mundo independentemente do metadado do nó.
+		exigir(tx.get_size()==Vector2(46,55) and sp.global_position==Vector2(420,9), "Copa assimétrica em escala nativa")
+		exigir(sombra.global_position==Vector2(440,64), "Raiz de pomar1 na sombra")
+		eixo=20.0
+	var base := sp.position + sp.get_rect().position + Vector2(eixo, linhas[tx])
 	var alvo := base - Vector2(0, World.SOMBRAS[tipo].dy)
 	exigir(sombra.visible and absf(sombra.position.x - alvo.x) <= 0.5 and is_equal_approx(sombra.position.y, alvo.y),
 		"%s: sombra %s, contato esperado %s" % [id, sombra.position, alvo])

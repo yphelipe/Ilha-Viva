@@ -21,6 +21,7 @@ const AmbienteLuz = preload("res://scripts/world/ambiente_luz.gd")
 const LuzVaranda = preload("res://scripts/world/luz_varanda.gd")
 var varanda := LuzVaranda.new()
 var margem_lagoa := preload("res://scripts/world/margem_lagoa.gd").new()
+var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
@@ -87,6 +88,8 @@ var animais: Array = []
 
 # tipo de objeto -> {arte, ancora: "pe" (centro-base da célula) | "canto" (canto inferior esquerdo da célula base)}
 const SPRITES := {
+	"viveiro_canteiro": {"arte":"sprites/mov_rural_cocho","ancora":"pe"},
+	"viveiro_entregas": {"arte":"sprites/teo_int_cesto","ancora":"pe"},
 	"casa": {"arte": "sprites/casa_d", "ancora": "canto"},
 	"caixote": {"arte": "sprites/caixa_a", "ancora": "canto"},   # MM11-6: mobiliario da praca com arte original ja existente
 	"barril": {"arte": "sprites/reservatorio_cheio", "ancora": "canto"},
@@ -147,6 +150,8 @@ const SPRITES := {
 
 # sombras suaves sob os objetos (iluminacao): raio x/y, opacidade, deslocamento para cima do pe
 const SOMBRAS := {
+	"viveiro_canteiro": {"rx":21.0,"ry":3.0,"a":0.28,"dy":1.0},
+	"viveiro_entregas": {"rx":10.0,"ry":3.0,"a":0.30,"dy":1.0},
 	"arvore": {"rx": 15.0, "ry": 5.0, "a": 0.2, "dy": 1.0},
 	"pinheiro": {"rx": 12.0, "ry": 4.0, "a": 0.2, "dy": 1.0},
 	"ravenala": {"rx": 13.0, "ry": 4.0, "a": 0.28, "dy": 1.0},
@@ -361,13 +366,24 @@ func iniciar(s: Object) -> void:
 				safras = _safras_pomar(tx, sem_fruta)
 			# pomar0..5 e vs_pomar0..5 mantêm a mesma aparência após recarga.
 			var variante := String(o.id).get_slice("pomar",1).to_int() % safras.size()
-			_pomares.append({"sp": sp, "id": String(o.id), "f1": safras[variante], "f2": sem_fruta})
+			var com_fruta:Texture2D=safras[variante]
+			if o.id=="pomar1":
+				# Revisão MM44 autorizada para teste somente nesta árvore.
+				# A raiz está a 20 pixels da esquerda, fora do centro da copa.
+				com_fruta=Art.tex("sprites/pomar1_mm45_f1")
+				sem_fruta=Art.tex("sprites/pomar1_mm45_f2")
+				sp.texture=com_fruta if sim.fruta_disponivel(o.id) else sem_fruta
+				sp.position=Vector2(int(o.x)*T+T*0.5-20,-sp.texture.get_height())
+				sp.set_meta("eixo_tronco",20.0)
+				_alinhar_sombra_cenario(sp)
+			_pomares.append({"sp": sp, "id": String(o.id), "f1": com_fruta, "f2": sem_fruta})
 		if String(o.tipo) in ["flor", "flor2", "girassol"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
 	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
+	viveiro_view.montar(mundo,terreno,objetos_nodes)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -1218,6 +1234,7 @@ func atualizar(dt: float) -> void:
 	LuzesLocais.atualizar(_luzes_locais, sim.loc, _exterior_visivel(), sim.minute)
 	varanda.atualizar(sim,_exterior_visivel())
 	margem_lagoa.atualizar(sim,_exterior_visivel())
+	viveiro_view.atualizar(sim,_exterior_visivel())
 
 ## MM15-A: crossfade fachada <-> interior ao cruzar a soleira (as flags de visibilidade ja valem de imediato; o fade e so apresentacao
 ## sobre copias temporarias, entao colisao/estado nao dependem dele). fade_s = 0 desliga (testes de estado).
@@ -1480,6 +1497,7 @@ func mostrar_local(loc: String) -> void:
 	LuzesLocais.atualizar(_luzes_locais, loc, exterior, sim.minute)
 	varanda.atualizar(sim,exterior)
 	margem_lagoa.atualizar(sim,_exterior_visivel())
+	viveiro_view.atualizar(sim,_exterior_visivel())
 	interior_node = _salas_nodes.get("casa", null)
 	_fade_transicao(lote_antes, _continuo_visivel)
 	var separada: bool = sala and not continuo

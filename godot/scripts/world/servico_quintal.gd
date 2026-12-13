@@ -1,7 +1,6 @@
 extends RefCounted
 ## Peças do celeiro ativo, na escala original, sobre a pegada da fachada.
 const Art = preload("res://scripts/art.gd")
-const Materiais = preload("res://scripts/world/materiais_terreno.gd")
 # Retângulos em pixels do mundo. A borda do cocho cruza a linha do chão.
 var porta_ovos := Rect2(285,102,19,29)
 var rampa := Rect2(333,115,15,23)
@@ -14,43 +13,38 @@ var fixas: Array[Node2D] = []
 var _aberta := false
 var _batente: Sprite2D
 
-func _peca(mundo: Node2D, fonte: Image, r: Rect2i, pe: Vector2) -> Sprite2D:
-	var fundo := {}
-	for cor in ["b08458","8a5e3f","66402e","4a434c"]:
-		fundo[Color(cor).to_rgba32()] = true
-	var sp := Sprite2D.new()
-	var recorte := Materiais.recortar(fonte.get_region(r), fundo)
-	if r.size.x == 39:
-		# Uma baia do cocho. Preservar as duas bordas e retirar as
-		# ripas centrais para não cobrir a janela e as duas portas.
-		var baia := Image.create(23,15,false,Image.FORMAT_RGBA8)
-		for x in [0,1]:
-			for y in [0,1]:
-				var parte := Rect2i(x*35,y*22,4 if x else 19,2 if y else 13)
-				baia.blit_rect(recorte,parte,Vector2i(x*19,y*13))
-		recorte = baia
-	sp.texture = ImageTexture.create_from_image(recorte)
-	sp.centered = false
-	sp.offset = Vector2(-int(recorte.get_width()/2),-recorte.get_height())
-	sp.position = pe
-	mundo.add_child(sp)
-	return sp
+# Composição aprovada para teste na revisão 5b47f45. Só madeira e
+# palha do acervo ativo. Nenhum pixel da fachada rejeitada.
+static func _madeira_cocho() -> Texture2D:
+	var madeira:=Art.tex("sprites/mov_rural_cocho").get_image()
+	var corpo:=Image.create(32,11,false,Image.FORMAT_RGBA8)
+	for x in [0,1]:
+		corpo.blit_rect(madeira,Rect2i(29*x,0,16,7),Vector2i(16*x,0))
+		corpo.blit_rect(madeira,Rect2i(29*x,16,16,4),Vector2i(16*x,7))
+	var borda:={"ffcd77":"8a5e3f","f0da95":"b08458","d6b46b":"66402e","b08458":"452821"}
+	for y in range(7,11):
+		for x in 32:
+			var cor:=corpo.get_pixel(x,y)
+			if cor.a>0 and borda.has(cor.to_html(false)):
+				corpo.set_pixel(x,y,Color(borda[cor.to_html(false)]))
+	return ImageTexture.create_from_image(corpo)
 
 func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> void:
 	if lay.gatilho(Vector2i(18,7)).get("tipo") != "galinheiro":
 		return
 	_terreiro(mundo,lay)
-	var celeiro := Art.tex("sprites/interior_celeiro_f1").get_image()
-	cocho = _peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132))
+	cocho=Sprite2D.new()
+	cocho.texture=_madeira_cocho()
+	cocho.centered=false
+	cocho.position=Vector2(319,129)
+	cocho.offset=Vector2(-16,-14)
+	mundo.add_child(cocho)
 	fixas.append(cocho)
-	cocho.self_modulate = Color(0.91,0.81,0.69)
-	# A superfície rebaixada fica escura até o bando terminar de comer.
-	# Mesmo recorte de palha do celeiro, por dentro da borda de madeira.
-	var miolo := Rect2i(145,65,16,3)
-	var tx := Art.tex("sprites/interior_celeiro_f1")
-	_parte(cocho,tx,miolo,Vector2(-8,-12)).self_modulate = Color(0.28,0.24,0.22)
-	racao_servida = _parte(cocho,tx,miolo,Vector2(-8,-12))
-	racao_servida.self_modulate = Color(1.17,1.07,0.78)
+	var miolo:=Rect2i(142,65,28,4)
+	var tx:=Art.tex("sprites/interior_celeiro_f1")
+	_parte(cocho,tx,miolo,Vector2(-14,-12)).self_modulate=Color(0.19,0.15,0.14)
+	racao_servida=_parte(cocho,tx,miolo,Vector2(-14,-12))
+	racao_servida.self_modulate=Color(1.26,1.07,0.62)
 	# Feixe sob a cobertura, entre o poste e o batente. A ombreira
 	# continua visível e a palha não avança sobre a trilha da esquerda.
 	fardo = _parte(abrigo,tx,Rect2i(142,60,10,19),Vector2(4,-21))

@@ -14,10 +14,31 @@ func rodar() -> void:
 	s.minute = 675
 	w.iniciar(s)
 	var variantes := {}
+	var revisadas := 0
 	var sem := World.Art.tex("sprites/arvore_fruta_f2").get_image()
 	for pm in w._pomares:
 		var imagem: Image = pm.f1.get_image()
-		assert(pm.sp.texture == pm.f1 and imagem.get_size() == sem.get_size())
+		assert(pm.sp.texture == pm.f1)
+		if pm.id=="pomar1":
+			revisadas+=1
+			assert(pm.f1==World.Art.tex("sprites/pomar1_mm45_f1"))
+			assert(pm.f2==World.Art.tex("sprites/pomar1_mm45_f2"))
+			var colhida:Image=pm.f2.get_image()
+			assert(imagem.get_size()==Vector2i(46,55) and colhida.get_size()==imagem.get_size())
+			var frutos:=0
+			for y in imagem.get_height():
+				for x in imagem.get_width():
+					var a:=imagem.get_pixel(x,y)
+					var b:=colhida.get_pixel(x,y)
+					assert(a.a==b.a)
+					if a.a>0.0 and a!=b:
+						assert(y<34)
+						frutos+=1
+			assert(frutos==120)
+			assert(pm.sp.global_position==Vector2(420,9) and pm.sp.scale==Vector2.ONE)
+			assert(w.objetos_nodes.pomar1.get_node("Sombra").global_position==Vector2(440,64))
+			continue
+		assert(imagem.get_size() == sem.get_size())
 		assert(pm.f2 == World.Art.tex("sprites/arvore_fruta_f2"))
 		for y in imagem.get_height():
 			for x in imagem.get_width():
@@ -26,6 +47,7 @@ func rodar() -> void:
 				assert(pixel.a == base.a and (y < 34 or pixel.a == 0.0 or pixel == base))
 		variantes[imagem.get_data().hex_encode()] = true
 	assert(variantes.size() == 6)
+	assert(revisadas==1 and w._pomares.size()==12)
 	var total := 0
 	var livres := 0
 	var ocultas := 0
@@ -60,10 +82,14 @@ func rodar() -> void:
 	w.atualizar(0.0)
 	for pm in w._pomares:
 		assert(pm.sp.texture == pm.f2)
+		if pm.id=="pomar1":
+			assert(pm.sp.global_position==Vector2(420,9))
+			assert(w.objetos_nodes.pomar1.get_node("Sombra").global_position==Vector2(440,64))
 	s.day += s.prazo_pomar()
 	w.atualizar(0.0)
 	for pm in w._pomares:
 		assert(pm.sp.texture == pm.f1)
+	print("POMAR1_MM45_OK")
 	print("POMAR_SAFRA_OK ",variantes.size())
 	w.queue_free()
 	await process_frame
