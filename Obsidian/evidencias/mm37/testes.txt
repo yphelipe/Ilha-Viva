@@ -1,0 +1,19 @@
+MM37_LEGADO 60 12
+MM37_AVE distância=80.0 água=24
+MM37_PERCURSO sol (50, 18)
+MM37_PERCURSO chuva (50, 18)
+MM37_PERCURSO tarde (50, 18)
+MM37_PERCURSO inverno (50, 18)
+MM37_TESTES falhas=0
+MM37_PARTIDA dia=5 nabos=4 quadros=267 falhas=0
+MM37_PASTO 110 (312.0, 184.0) { "pastagem_aves_0": 2 }
+MM37_ABRIGO 262 (344.0, 136.0) falhas=0
+CIRCULACAO_VILA checks=203 travessias=46 portas=7 falhas=0
+HUD_MM36 checks=276 falhas=0
+SALA_SAVE checks=211 falhas=0
+PORTAIS checks=156 falhas=0
+COLISOES_ATORES checks=9 falhas=0
+PASTAGEM checks=50 falhas=0
+IRRIGACAO checks=34 falhas=0
+ROTINA_ANIMAIS checks=22 falhas=0
+FLUXO_CONTROLES checks=128 falhas=0

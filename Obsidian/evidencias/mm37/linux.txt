@@ -1,0 +1,16 @@
+bench36
+PERF boot_ms=10052 ocioso_media_ms=90.15 ocioso_p95_ms=150.93 andando_media_ms=158.35 andando_p95_ms=367.50 mem_estatica_mb=74.1 texturas_mb=20.3 draw_calls=383 nos=2707
+PERF vazamento nos 2707 -> 2707, objetos 4623 -> 4645
+PERF_FALHAS=1
+bench37
+PERF boot_ms=10476 ocioso_media_ms=191.06 ocioso_p95_ms=475.33 andando_media_ms=185.75 andando_p95_ms=379.66 mem_estatica_mb=74.4 texturas_mb=20.6 draw_calls=380 nos=2712
+PERF vazamento nos 2712 -> 2712, objetos 4669 -> 4690
+PERF_FALHAS=1
+reverse37
+PERF boot_ms=11138 ocioso_media_ms=84.55 ocioso_p95_ms=177.01 andando_media_ms=142.99 andando_p95_ms=394.43 mem_estatica_mb=74.4 texturas_mb=20.5 draw_calls=380 nos=2712
+PERF vazamento nos 2712 -> 2712, objetos 4663 -> 4689
+PERF_FALHAS=1
+reverse36
+PERF boot_ms=5284 ocioso_media_ms=100.31 ocioso_p95_ms=187.21 andando_media_ms=102.71 andando_p95_ms=195.45 mem_estatica_mb=74.1 texturas_mb=20.2 draw_calls=383 nos=2707
+PERF vazamento nos 2707 -> 2707, objetos 4617 -> 4644
+PERF_FALHAS=1
