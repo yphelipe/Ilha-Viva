@@ -1,12 +1,13 @@
 extends SceneTree
 ## godot --headless --path godot -s "$PWD/tools/inicio_oficios.gd"
-## Teste de integração na simulação, sem cena ou controle de toque. Partida
-## configurada, relógio, colisão, rotas do mapa, cama, inventário e recarga.
+## Partida configurada, relógio, colisão, rotas do mapa, cama e recarga.
+## O quadro usa os sinais dos botões. O toque é testado em semana_vila_mm50.
 const F=preload("res://scripts/sim/farm_sim.gd")
 const V=F.SemanaVila
 const Q=F.Queijaria
 const S=F.Secador
 const I=preload("res://scripts/ui/guia_insumos.gd")
+const Quadro=preload("res://scripts/ui/quadro_povoado.gd")
 const C=Vector2i(60,18)
 const DT:=16.0/70.0
 var s:Object
@@ -118,6 +119,47 @@ func quadro():
 		tempo((481.0-s.minute)/s.minutos_por_segundo())
 	assert(V.Coop.acesso(s),str([s.day,s.minute,s.contexto()]))
 
+## Tanto a cesta de nabos quanto a de peixes financiam Do vale ao cais.
+## O autor depende do desafio inscrito, e não do caminho até a prensa.
+func bilhete(premio:int)->String:
+	var antes:Dictionary=s.para_dict().duplicate(true)
+	var tela:=Quadro.new()
+	root.add_child(tela)
+	tela.abrir(s,ThemeDB.fallback_font)
+	var painel:=tela.painel
+	painel.get_node("abrir_semana").pressed.emit()
+	if V.estado(s)=="livre":
+		var ler:Button=painel.get_node("semana_bilhete")
+		var cesta:Button=painel.get_node("semana_troca")
+		assert(not ler.disabled and not ler.get_rect().intersects(cesta.get_rect()))
+		ler.pressed.emit()
+	assert(painel.get_node("semana_autor").text.begins_with("Bento"))
+	var texto:String=painel.get_node("semana_recado").text
+	assert("queijo" in texto.to_lower() and ("adubo" if premio==1 else "ração") in texto)
+	assert(V.PREMIOS[premio][2] in painel.get_node("semana_recebido").text)
+	assert(not painel.has_node("semana_premio_1") and not painel.has_node("semana_premio_2"))
+	tela.free()
+	assert(not V.retirar(s,1) and not V.retirar(s,2) and s.para_dict()==antes)
+	return texto
+
+func proxima_semana(via:int,premio:int,texto:String)->bool:
+	assert(not texto.is_empty() and bilhete(premio)==texto)
+	var dia_troca:int=s.prog.stats[V.TROCA]
+	for noite in range(s.day,8):
+		dormir()
+	quadro()
+	assert(s.day==8 and V.estado(s)=="livre" and bilhete(premio)==texto)
+	assert(V.iniciar(s,1) and V.avancos(s.prog.stats)==[0,0])
+	reabrir()
+	assert(V.estado(s)=="ativo" and not s.prog.stats.has(V.P))
+	assert(s.prog.stats[V.TROCA]==dia_troca and s.prog.stats[V.VIA]==via)
+	var antes:Dictionary=s.para_dict().duplicate(true)
+	for id in [1,2]:
+		assert("já recebeu" in V.oferta(s,id).motivo and not V.trocar(s,id))
+	assert(s.para_dict()==antes)
+	print("BILHETE_REABERTO via=",via," premio=",premio," dia=",s.day," cesta_unica=1")
+	return true
+
 func materiais(id:String,qtd:int):
 	for i in qtd:
 		if s.inv.get(id,0)>=qtd:
@@ -188,11 +230,13 @@ func carreira(perfil:String,avatar:String):
 	var premio:=1 if rancho else 2
 	assert(V.retirar(s,premio))
 	assert(s.inv.racao==44 and s.inv.get("adubo",0)==(3 if rancho else 0))
+	var texto:=bilhete(premio)
 	reabrir()
 	assert(V.estado(s)=="recebido" and not V.retirar(s,premio))
 	assert(s.day==7 and passos>inicio_passos and acoes-inicio_acoes>=32 and recargas-inicio_recargas==8)
 	print("INICIO_OFICIOS ",perfil," ",avatar," dia=",s.day," minuto=",int(s.minute),
 		" passos=",passos-inicio_passos," acoes=",acoes-inicio_acoes," recargas=",recargas-inicio_recargas)
+	assert(proxima_semana(1,premio,texto))
 	concluidas+=1
 
 func rodar():

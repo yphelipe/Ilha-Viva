@@ -1566,6 +1566,8 @@ func usar() -> Dictionary:
 	energy -= custo
 	Voltas.registrar(self,"fruta" if tipo == "colher_fruta" else tipo)
 	_ev(tipo)
+	if guia.caderno=="semana" and tipo in ["lavrar","plantar","regar","colher","encher"]:
+		preload("res://scripts/sim/roteiro_semana.gd").avancar(self)
 	if tipo == "colher":
 		_ev("colheu_" + String(ctx.get("cultura_colhida", "")))
 	if tipo == "plantar":
@@ -2373,6 +2375,7 @@ func conversar_com(id: String) -> Dictionary:
 			r.frutos=true
 	if r.pontos > 0 and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
 		r.texto = MemoriaPresentes.reencontro(prog.stats, id, day, texto_base)
+	SemanaVila.comentar(self,id,r,texto_base)
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:

@@ -157,7 +157,7 @@ func fechar_menu() -> void:
 func _bilhete_semana(st:Dictionary,restam:int)->void:
 	var horta:=int(st[Semana.R])==1
 	var adubo:=int(st[Semana.P])==1
-	var autor:="lucia" if horta else "bento"
+	var autor:String=Semana.AUTORES[int(st[Semana.R])]
 	var texto:String
 	if horta:
 		texto="Quatro colheitas! Minha avó dizia que a horta também sente fome. Esse adubo é pra ela." if adubo else "Quatro colheitas! Lá em casa, as galinhas vinham espiar a cesta. Gostei da sua escolha de ração."

@@ -25,7 +25,8 @@ class Parada(TestCase):
                 logs.append(f"godot: ILHA_VIVA_PARADA t={len(movimentos)} y={y} alvo=7,{linha}")
 
         with patch.object(rota, "adb", comando), patch.object(rota.time, "sleep"):
-            rota.caminhar_ate_roca(2)
+            alvo = rota.caminhar_ate_roca(2)
+            self.assertEqual(alvo, [7, posicoes[len(movimentos)-1][1]])
         return movimentos
 
     def test_pacote_dos_prologos(self):
@@ -71,14 +72,46 @@ class Parada(TestCase):
 
     def test_caminhos_no_slot(self):
         dados = self.desenho()
-        self.assertEqual(rota.conferir_caminhos(dados), [73, 72, 72, 72, 72, 72])
+        self.assertEqual(rota.conferir_caminhos(dados, [7, 13]), [73, 72, 72, 72, 72, 72])
         dados["solo"][0][3] = 0
         with self.assertRaisesRegex(AssertionError, "nabo"):
-            rota.conferir_caminhos(dados)
+            rota.conferir_caminhos(dados, [7, 13])
         dados = self.desenho()
         del dados["progresso"]["stats"]["piso_roca_5"]
         with self.assertRaisesRegex(AssertionError, "Caminhos"):
-            rota.conferir_caminhos(dados)
+            rota.conferir_caminhos(dados, [7, 13])
+
+    def test_nabo_precisa_estar_no_alvo_da_parada(self):
+        for linha in range(12, 18):
+            dados = self.desenho()
+            dados["solo"][0][1] = linha
+            self.assertEqual(rota.conferir_caminhos(dados, [7, linha]), [73, 72, 72, 72, 72, 72])
+            with self.assertRaisesRegex(AssertionError, "canteiro"):
+                rota.conferir_caminhos(dados, [7, 13 if linha == 12 else 12])
+        for alvo in ([7, 11], [7, 18], [7, 99], [8, 12], [7, 12.5]):
+            dados = self.desenho()
+            dados["solo"][0][:2] = alvo
+            with self.subTest(alvo=alvo), self.assertRaisesRegex(AssertionError, "canteiro"):
+                rota.conferir_caminhos(dados, alvo)
+
+    def test_nabo_deslocado_antes_da_pausa(self):
+        with patch.object(rota, "adb", return_value=json.dumps(self.desenho()).encode()), patch.object(rota.time, "sleep"):
+            with self.assertRaisesRegex(AssertionError, "canteiro"):
+                rota.conferir_antes_da_pausa([7, 12])
+
+    def test_retomada_rejeita_nabo_movido_ou_seco_antes_de_trocar_o_slot(self):
+        pacote = rota.PACOTE_ATIVO
+        for indice, valor, erro in [(1, 12, "canteiro"), (3, 0, "nabo")]:
+            alterado = self.desenho()
+            alterado["solo"][0][indice] = valor
+            with TemporaryDirectory() as pasta, patch.dict(os.environ, GITHUB_ACTIONS="true"), \
+                    patch("sys.argv", ["aberturas_android_mm38.py", pasta, pacote]), \
+                    patch.object(aberturas, "adb", side_effect=[b"1", json.dumps(alterado).encode()]) as adb:
+                (Path(pasta) / "percurso.json").write_text(json.dumps({"solo": self.desenho()["solo"]}))
+                with self.assertRaisesRegex(AssertionError, erro):
+                    aberturas.ensaiar()
+                self.assertEqual(adb.call_count, 2)
+                adb.assert_called_with("exec-out", "run-as", pacote, "cat", "files/save_slot1.json")
 
     def test_editor_aguarda_somente_leitura(self):
         novo = self.desenho()
@@ -86,13 +119,13 @@ class Parada(TestCase):
         velho["progresso"]["stats"]["piso_roca_0"] = 72
         respostas = [json.dumps(d).encode() for d in (velho, novo)]
         with patch.object(rota, "PACOTE", rota.PACOTE_ATIVO), patch.object(rota, "adb", side_effect=respostas) as adb, patch.object(rota.time, "sleep"):
-            self.assertEqual(rota.conferir_antes_da_pausa(), [73, 72, 72, 72, 72, 72])
+            self.assertEqual(rota.conferir_antes_da_pausa([7, 13]), [73, 72, 72, 72, 72, 72])
             self.assertEqual(adb.call_count, 2)
             for chamada in adb.call_args_list:
                 self.assertEqual(chamada.args, ("exec-out", "run-as", rota.PACOTE_ATIVO, "cat", "files/save_slot1.json"))
         with patch.object(rota, "adb", return_value=json.dumps(velho).encode()), patch.object(rota.time, "sleep"):
             with self.assertRaisesRegex(AssertionError, "Caminhos"):
-                rota.conferir_antes_da_pausa()
+                rota.conferir_antes_da_pausa([7, 13])
 
     def test_contato_depois_de_quadro_lento(self):
         velho = b"ILHA_VIVA_CULTIVO t=415 valor=lavrar"

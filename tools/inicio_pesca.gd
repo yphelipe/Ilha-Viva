@@ -110,10 +110,12 @@ func carreira(perfil:String,avatar:String):
 	acao(Q.LOJA,"queijaria_vender")
 	quadro()
 	assert(V.avancos(s.prog.stats)==[1,2] and V.retirar(s,1))
+	var texto:=bilhete(1)
 	reabrir()
 	assert(s.day==5 and s.inv.adubo==3 and V.estado(s)=="recebido" and recargas-salvos==6)
 	print("INICIO_PESCA ",perfil," ",avatar," dia=",s.day," minuto=",int(s.minute),
 		" passos=",passos-inicio," troca=",oferta.sai)
+	assert(proxima_semana(2,1,texto))
 	concluidas+=1
 
 func rodar():

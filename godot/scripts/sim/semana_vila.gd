@@ -17,7 +17,19 @@ const A:="semv_a"
 const B:="semv_b"
 const FIM:="semv_conclusao"
 const P:="semv_premio"
+const COMENTARIO:="semv_comentario"
 const BASES:=[A,B]
+const AUTORES:={1:"lucia",2:"bento"}
+const REACOES:={
+	1:{
+		1:"Quatro colheitas e mais adubo! Vou reservar uma página só pra você no meu caderno.",
+		2:"Quatro colheitas e ração! Quando a vó sacudia a lata, eu corria junto com as galinhas."
+	},
+	2:{
+		1:"Depois da prensa e do cais, adubo? Meu pai também trocava o formão pela enxada.",
+		2:"A prensa range, o cais estala. Mas é a lata de ração que põe o terreiro inteiro de pé!"
+	}
+}
 
 static func avancos(st:Dictionary)->Array:
 	var rota:Dictionary=ROTAS[int(st[R])]
@@ -55,6 +67,7 @@ static func iniciar(s:Object,id:int)->bool:
 		st[BASES[i]]=int(st.get(ROTAS[id].metas[i][0],0))
 	st.erase(FIM)
 	st.erase(P)
+	st.erase(COMENTARIO)
 	return true
 
 ## Preserva o direito ao prêmio mesmo que o quadro esteja fechado no último dia.
@@ -87,6 +100,27 @@ static func retirar(s:Object,id:int)->bool:
 		st[FIM]=s.day
 	st[P]=id
 	return true
+
+## O bilhete pode ser relido. A conversa vem uma vez por prêmio, mesmo
+## com resgate tardio, se ainda não houve outra inscrição.
+static func comentar(s:Object,id:String,fala:Dictionary,texto_base:String)->void:
+	var st:Dictionary=s.prog.stats
+	if not st.has(P) or st.has(COMENTARIO) or AUTORES[int(st[R])]!=id:
+		return
+	# Só há espaço no diálogo cotidiano. Não consumir a reação ao adiá-la.
+	if fala.texto!=texto_base or fala.get("mesa",false) or s.feira_aberta() or not s._perto_do_morador(id):
+		return
+	if s.vizinhos.amizades[id].conversas<=1 or s.prog.proxima_historia()!="":
+		return
+	if fala.pontos>0 and s.vizinhos.DADOS[id].aniversario==[s.estacao(),s.dia_da_estacao()]:
+		return
+	var pedido:Dictionary=s.pedido_ativo()
+	if not pedido.is_empty() and s.dono_pedido(pedido)==id and pedido.prazo==s.day:
+		return
+	fala.texto=REACOES[int(st[R])][int(st[P])]
+	fala.expressao="feliz"
+	fala.semana=true
+	st[COMENTARIO]=s.day
 
 
 ## Uma única permuta em toda a partida, independente da semana escolhida.
@@ -147,8 +181,10 @@ static func validar(st:Dictionary,dia:int)->bool:
 	if st.has(TROCA) and (not Solo.inteiro(st[TROCA],1,dia) or not Solo.inteiro(st[VIA],1,2)):
 		return false
 	for k in st:
-		if String(k).begins_with("semv_") and k not in [R,DIA,A,B,FIM,P,TROCA,VIA]:
+		if String(k).begins_with("semv_") and k not in [R,DIA,A,B,FIM,P,COMENTARIO,TROCA,VIA]:
 			return false
+	if st.has(COMENTARIO) and (not st.has(P) or not Solo.inteiro(st.get(FIM),1,dia) or not Solo.inteiro(st[COMENTARIO],int(st[FIM]),dia)):
+		return false
 	if not st.has(R):
 		return not (st.has(DIA) or st.has(A) or st.has(B) or st.has(FIM) or st.has(P))
 	if not Solo.inteiro(st[R],1,2) or not Solo.inteiro(st.get(DIA),1,mini(dia,100000-DIAS+1)):

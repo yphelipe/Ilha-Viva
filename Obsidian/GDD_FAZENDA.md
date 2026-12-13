@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM54 | Da praça ao canteiro
+
+13/12/2026. No Diário, Sete dias na vila acompanha metas e oferece orientação opcional entre canteiros. A pessoa escolhe suas ações. O quadro continua presencial. Lúcia ou Bento comentam o prêmio uma vez, sem mudar o valor da recompensa. [Regras e provas](MM54_SETE_DIAS.md).
+
 ## MM53 | A janela de Almir e a vida da vila
 
 13/12/2026. A colheita agora pode voltar à horta. Há dois vasos acessíveis pela mão na janela da casa. Uma unidade da mochila e duas regas em dias diferentes rendem três sementes após a segunda noite de cuidado. A janela registra seis variedades, respeita ausências e mostra o clima do lado de fora. Na vila, os moradores comentam o que fizeram com 25 combinações de presentes. Ver [[MM53_JANELA]].

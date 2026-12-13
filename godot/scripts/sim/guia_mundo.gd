@@ -75,7 +75,12 @@ func indicar(s: Object, considerar_atores: bool = true) -> String:
 	if destino == "" or s.loc != "fazenda":
 		return ""
 	if dia != s.day:
-		definir(s,destino,caderno=="horta")
+		if caderno=="semana":
+			preload("res://scripts/sim/roteiro_semana.gd").avancar(s)
+			if destino=="":
+				return ""
+		else:
+			definir(s,destino,caderno=="horta")
 	var c: Vector2i = s.celula()
 	var passos := int(distancias.get(c,-1))
 	if caderno=="horta" and passos in [0,1]:

@@ -23,6 +23,9 @@ PACOTES_CAMINHOS = frozenset({
 PACOTES_PROLOGOS = PACOTES_CAMINHOS | {
     "com.ynoviq.fazenda.origens38", "com.ynoviq.fazenda.pistas39a",
 }
+# Este percurso desce em linha reta. A fileira alcançada varia com a marcha.
+COLUNA_PERCURSO = 7
+FILEIRAS_ROCA = range(12, 18)
 
 
 def adb(*args):
@@ -73,10 +76,10 @@ def caminhar_ate_roca(k):
             raise AssertionError("Sem confirmação de parada pelo Godot")
         _, y, col, linha = fim[0]
         print("ANDROID_PARADA", duracao, y, col, linha, flush=True)
-        assert int(col) == 7
-        if 12 <= int(linha) <= 17:
-            return
-        assert int(linha) < 12, "Ultrapassou a roça"
+        assert int(col) == COLUNA_PERCURSO
+        if int(linha) in FILEIRAS_ROCA:
+            return [int(col), int(linha)]
+        assert int(linha) < FILEIRAS_ROCA.start, "Ultrapassou a roça"
     raise AssertionError("O analógico não alcançou a roça")
 
 
@@ -98,24 +101,29 @@ def toque_confirmado(tocar, evento, valor):
     raise AssertionError(f"Sem confirmação de {evento} {valor} após toque único")
 
 
-def conferir_caminhos(dados):
+def conferir_caminhos(dados, alvo):
     """Comprovar o modelo de dois corredores, a pedra extra e o cultivo preservado."""
     stats = dados["progresso"]["stats"]
     linhas = [stats.get(f"piso_roca_{i}") for i in range(6)]
     if linhas != [73, 72, 72, 72, 72, 72]:
         raise AssertionError(f"Caminhos da roça incorretos: {linhas}")
-    if len(dados["solo"]) != 1 or dados["solo"][0][2:5] != [1, 1, "nabo"]:
+    solo = dados["solo"]
+    if len(solo) != 1 or not isinstance(solo[0], list) or solo[0][2:5] != [1, 1, "nabo"]:
         raise AssertionError("O nabo regado não foi preservado")
+    x, y = solo[0][:2]
+    if (type(x) is not int or type(y) is not int or x != COLUNA_PERCURSO
+            or y not in FILEIRAS_ROCA or [x, y] != alvo):
+        raise AssertionError(f"Nabo fora do canteiro esperado {alvo}: {[x, y]}")
     return linhas
 
 
-def conferir_antes_da_pausa():
+def conferir_antes_da_pausa(alvo):
     # Atrasos do emulador não autorizam novos toques, nova gravação ou a pausa.
     # Aguardar somente a escrita do próprio jogo após fechar o painel.
     for tentativa in range(12):
         try:
             dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", "files/save_slot1.json"))
-            return conferir_caminhos(dados)
+            return conferir_caminhos(dados, alvo)
         except (AssertionError, KeyError, json.JSONDecodeError, subprocess.CalledProcessError):
             if tentativa == 11:
                 raise
@@ -163,7 +171,7 @@ def ensaiar(pasta):
     # A 1,05 s o emulador chegou a parar em y=174,58, uma casa antes da roça.
     # A 1,45 s a amostra com perda de quadros atingiu as linhas 12 a 17.
     # Conferir o nabo regado e os caminhos no save continua obrigatório.
-    caminhar_ate_roca(k)
+    alvo = caminhar_ate_roca(k)
     tela("roca")
     for i, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
         toque_confirmado(lambda: toque(centro - 102 + i*34, 248), "SLOT", i)
@@ -184,7 +192,7 @@ def ensaiar(pasta):
         toque(centro + 188, 21)
         tela("quintal_editado", 2)
     if PACOTE == PACOTE_ATIVO:
-        antes = conferir_antes_da_pausa()
+        antes = conferir_antes_da_pausa(alvo)
         print("ANDROID_CAMINHOS_ANTES_DA_PAUSA", antes, flush=True)
     # O jogo também grava ao perder a tela. Ler somente o slot de teste gerado nesse emulador.
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
@@ -195,7 +203,7 @@ def ensaiar(pasta):
     dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", arquivos[0]))
     registro = {c: dados.get(c) for c in ["avatar", "carreira", "pos", "energia", "agua", "solo"]}
     if PACOTE in PACOTES_CAMINHOS:
-        linhas = conferir_caminhos(dados)
+        linhas = conferir_caminhos(dados, alvo)
         print("ANDROID_CAMINHOS", linhas, flush=True)
         if PACOTE == PACOTE_ATIVO:
             registro["caminhos_antes_da_pausa"] = antes

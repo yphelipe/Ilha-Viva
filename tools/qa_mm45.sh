@@ -44,6 +44,16 @@ grep -q '^JANELA_VISUAL_OK pares=625' "$out/janela_visual.log"
 grep -qx 'GESTO_HORTA falhas=0' "$out/gesto_horta.log"
 unset GERAR_HORTA JANELA53
 
+export DIARIO_ILHA="$out/diario"
+mkdir -p "$DIARIO_ILHA"
+provar diario_semana DIARIO_SEMANA_OK 1170x540
+for largura in 960 1170; do
+    for ficha in 01_vila 02_horta_0 02_horta_4 03_premio 04_lucia 05_oficios 06_prazo 07_prazo_passou; do
+        test -s "$DIARIO_ILHA/${ficha}_$largura.png"
+    done
+done
+unset DIARIO_ILHA
+
 # Primeira semana sem fornecer insumos ou deslocar o avatar no teste.
 export TROCA_VILA="$out/troca"
 mkdir -p "$TROCA_VILA"
@@ -58,7 +68,7 @@ export OFICIOS51="$out/oficios51"
 mkdir -p "$OFICIOS51"
 provar oficios_mm51 OFICIOS_MM51_OK 1170x540
 provar circuito_receitas_mm51 COZINHA_CIRCUITOS
-for caso in convites_vila receitas_mm51 prosa_vila janela brisa prensa_movimento; do
+for caso in convites_vila receitas_mm51 prosa_vila janela brisa prensa_movimento semana_prosa; do
     log="$out/$caso.log"
     XDG_DATA_HOME="$dados/$caso" timeout 120 "$GODOT" --headless --path godot -s "res://scripts/tests/${caso}_tests.gd" 2>&1 | tee "$log"
     grep -qx "${caso^^}_OK" "$log"

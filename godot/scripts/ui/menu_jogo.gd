@@ -120,6 +120,7 @@ func _ir(id: String) -> void:
 	match id:
 		"mochila": _mochila()
 		"diario": _diario()
+		"semana": preload("res://scripts/ui/diario_semana.gd").abrir(self)
 		"origem": DiarioOrigem.abrir(self)
 		"calendario": _calendario()
 		"hoje": _hoje()
@@ -328,6 +329,8 @@ func _diario() -> void:
 	if Progresso.Origens.guiada(sim):
 		Estilo.botao(corpo,fonte,Vector2(0,143),Vector2(100,22),"Minha história",_ir.bind("origem"),false).name="abrir_origem"
 		Estilo.rotulo(corpo,fonte,Vector2(109,149),Progresso.Origens.TITULOS[sim.avatar],Color("ffdf90"))
+	var chamada: String = preload("res://scripts/ui/diario_semana.gd").chamada(sim)
+	Estilo.botao(corpo,fonte,Vector2(266,143),Vector2(148,22),chamada,_ir.bind("semana"),false,true).name="abrir_semana_diario"
 	var mel: Array = []
 	for id in Defs.MELHORIAS.keys():
 		mel.append(String(Defs.MELHORIAS[id].niveis[sim.prog.nivel_mel(id)].nome))

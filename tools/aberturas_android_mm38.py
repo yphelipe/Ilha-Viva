@@ -30,9 +30,10 @@ def ensaiar():
     # dessa máquina efêmera para que as aberturas sejam independentes.
     condicao((raiz/'percurso.json').is_file(),"O percurso anterior deve ter salvo o nabo")
     if pacote == PACOTE_ATIVO:
-        # O emulador já voltou ao quintal. Verificar o slot novamente antes dos prólogos.
+        # A posição do avatar muda na retomada. O canteiro salvo deve ser o mesmo.
+        alvo=json.loads((raiz/'percurso.json').read_text())["solo"][0][:2]
         reaberto=json.loads(adb("exec-out","run-as",pacote,"cat","files/save_slot1.json"))
-        print("ANDROID_CAMINHOS_RETOMADA",conferir_caminhos(reaberto),flush=True)
+        print("ANDROID_CAMINHOS_RETOMADA",conferir_caminhos(reaberto,alvo),flush=True)
     adb("shell","am","force-stop",pacote)
     adb("shell","run-as",pacote,"mv","files/save_slot1.json","files/qa_vida_livre.json")
     act=adb("shell","cmd","package","resolve-activity","--brief","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER",pacote).decode().strip().splitlines()[-1]
