@@ -1,5 +1,30 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM58 | Produção da costa • 13/12/2026
+
+Branch `novo-rpg/mm58-pixellab-arte-costa` desde `38cfe7e`. [Código testado](https://github.com/yphelipe/Ilha-Viva/commit/138e20150f8347e178e4877b7909cfc1a384b804) e [painel de arte e jogabilidade](MM58_REVISAO_COSTA.md). Os commits posteriores ao código testado são documentais.
+
+- **Fila encerrada.** Sete pedidos únicos de 1 crédito, 783,6 → 776,6, sem débito pendente. Reserva de 300 intacta. [Recibos, hashes e imagens](evidencias/mm58/recibos.json). [Ledger](../ledger/pixellab_ledger.json) com 525 entradas e [manifesto](../godot/art/MANIFEST.json) com 1.896 registros. Não reenviar os IDs.
+- **Em avaliação externa.** Banco do mirante e taboa na margem norte da lagoa. Placa, pandano, Lúcia, rocha e rede reprovados para os usos propostos. Nenhum desses sete desenhos entrou no pacote.
+- **Na partida.** Leituras sucessivas usam uma faixa única, sem cortar a frase e sem encobrir a conversa. Duas pistas encurtadas, mesmos caminhos, posições, horários e recompensa da Ponta. Nenhum novo destino ou alteração de save.
+- **Prova MM58.** [CI dedicada](https://github.com/yphelipe/Ilha-Viva/actions/runs/49178187325) aprovada. [Artefato](https://github.com/yphelipe/Ilha-Viva/actions/runs/49178187325/artifacts/16702878137). Godot 4.6.3, 15 suítes, 94 vistas, dois percursos da fazenda à Ponta e volta, 12 capturas do jogo em desktop. Quatro lados da placa, três notas, repetição, resgate único e recarga. Testes offline de autenticação e fluxo, método, procedência, personagens, escala e 444 configurações de mapa passaram.
+- **CI geral.** [Execução da entrega](https://github.com/yphelipe/Ilha-Viva/actions/runs/49178187241) e [base](https://github.com/yphelipe/Ilha-Viva/actions/runs/49173915325). A regressão MM21 falha na hidrografia anterior, nas máscaras do viveiro e da feira e no ramal da Casa das Redes. A caminhada da MM49 também falhou na etapa de caminhar, plantar, dormir e voltar. As duas etapas já falhavam em 38cfe7e. A integração geral continua bloqueada. MM59 e PR #9 permaneceram separadas.
+
+### Android • teste interno parcial
+
+[Boot aprovado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49178187203) no código 138e201. [APK de teste](https://github.com/yphelipe/Ilha-Viva/actions/runs/49178187203/artifacts/16703641331) e [evidências do emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49178187203/artifacts/16703695683). Mantido o perfil 0.1.54-debug, código 54, com.ynoviq.fazenda.ilha51, ARM64 assinado, paisagem, sem permissão de internet. Emulador API 35 x86_64 com suporte a arm64-v8a, em modo avião. O primeiro deslocamento parou em y=173,591. O ajuste automático atingiu y=183,216 e a célula (7,12). Houve confirmação de lavrar, plantar e regar. O passeio da costa foi testado no desktop. Sem teste em aparelho físico.
+
+| Revisão comparável | Bytes físicos do APK assinado | Mudança consecutiva |
+|---|---:|---:|
+| [MM56 c649564](https://github.com/yphelipe/Ilha-Viva/actions/runs/49162167976) | 40.833.517 | Referência anterior disponível |
+| [MM58 3a0861a, antes do HUD](https://github.com/yphelipe/Ilha-Viva/actions/runs/49176584732) | 40.837.778 | +0,004261 MB desde MM56 |
+| [MM58 b754417, HUD](https://github.com/yphelipe/Ilha-Viva/actions/runs/49177984671) | 40.837.778 | +0,000000 MB |
+| MM58 138e201, textos finais | 40.837.778 | +0,000000 MB |
+
+SHA-256 do APK final `ca04a11b09eb5b2534aadb71169b288a8ccf6079b105b2ea2c8d390950f2bec1`. Entre o primeiro e o último pacote MM58, os scripts passaram de 990.452 para 991.936 bytes e os dados de 49.009 para 48.981. Os hashes de arte e áudio permaneceram iguais. Mesmos 32 destinos, 34 itens no guia, 49 pedidos, 30 técnicas e 6 descobertas musicais.
+
+Em relação à base fixa MM48 de 40.660.407 bytes, +0,177371 MB físicos. Faltam 19.822.629 bytes físicos para 60.660.407 e 359.162.222 para 400.000.000. A estimativa de conteúdo do auditor é de +150.418 bytes desde MM48, com lacuna útil mínima de 19.849.582. O tamanho do arquivo não atesta jogabilidade. Saldo PixelLab reconfirmado por consulta gratuita às 23h30 UTC, 776,6 e zero pendências locais.
+
 ## MM55-A | Caderno de exploração (candidata)
 
 13/12/2026. Sobre MM54 `2e27d78`, quatro memórias autorais adicionais em gatilhos existentes da enseada, pedral e Rancho da Foz. Diário com oito entradas por página, retorno à página do detalhe e sem mudança do formato do save. Teste estático de conexões do mapa: os quatro alvos têm vizinhos livres ligados à origem; movimento, Godot, UI e Android ainda dependem da CI. Nenhuma geração paga, área nova, alteração musical ou distribuição. A expansão grande da issue #8 continua aberta. Não declarar a meta de bytes atingida.
