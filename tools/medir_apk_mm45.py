@@ -41,6 +41,9 @@ def medir(apk, codigo=None):
         raise ValueError("A soma das categorias diverge do tamanho do APK")
     inv = rel["inventario"]
     return {
+        "faltam_40_bytes": max(0, 40_000_000 - total),
+        "catalogos": {k: len(v) for k, v in inv.get("catalogos", {}).items()},
+        "cancoes_mm46_sha256": inv["cancoes_mm46_sha256"],
         "bytes": total, "meta_bytes": META, "faltam_bytes": max(0, META - total),
         "sha256": rel["sha256"], "abis": sorted(abis), "permissao_internet": internet(apk),
         "indevidos": indevidos, "grupos": rel["grupos"], "midia_sha256": rel["midia_sha256"],
@@ -50,18 +53,46 @@ def medir(apk, codigo=None):
     }
 
 
+# Valores do aviso APK atual nos check-runs 151091276897 e 151091964765.
+EXPORTACOES = {
+    "MM46-ROCA": (40_604_885, "ef0ff7cb4dd0c26437d566c199e52abf4cc47c5ced01610e1f7c21e20ed65820"),
+    "MM45": (34_561_808, "02204d864fdc4344e4222d1b3f7438686be11041a76ec9e4c90995648b951344"),
+    "MM46": (40_604_885, "fc13abf6be6687bbac976632b8558e40df7a2b227e702db53ca65086aff4aebd"),
+}
+
+
+def evidencia(caminho, rotulo):
+    dados = json.loads(caminho.read_text(encoding="utf-8"))
+    if rotulo not in EXPORTACOES or (dados["bytes"], dados["sha256"]) != EXPORTACOES[rotulo]:
+        raise ValueError("Relatório histórico diverge da exportação identificada no GitHub")
+    if sum(g["bytes"] for g in dados["grupos"].values()) != dados["bytes"]:
+        raise ValueError("Categorias da exportação histórica não reconciliam")
+    dados["boot_validado"] = False
+    return dados
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("apk", type=Path)
     p.add_argument("--codigo", help="Conferir os dados do APK com essa revisão local")
     p.add_argument("--aviso", action="store_true", help="Publicar medida no resumo do job")
-    p.add_argument("--rotulo", default="atual", choices=["atual", "MM42", "MM43", "MM44", "MM44R"])
+    p.add_argument("--rotulo", default="atual", choices=["atual", "MM42", "MM43", "MM44", "MM44R", "MM45", "MM46", "MM46-ROCA"])
+    p.add_argument("--evidencia", action="store_true", help="Ler medidas.json dos boots interrompidos MM45/46")
     args = p.parse_args()
+    if args.evidencia:
+        d = evidencia(args.apk, args.rotulo)
+        print(json.dumps(d, ensure_ascii=False, indent=2))
+        if args.aviso:
+            print(f"::notice title=Exportação {args.rotulo}::bytes={d['bytes']} "
+                  f"sha256={d['sha256']} boot_validado=False", file=sys.stderr)
+        return
     d = medir(args.apk, args.codigo)
     print(json.dumps(d, ensure_ascii=False, indent=2))
     if args.aviso:
         print(f"::notice title=APK {args.rotulo}::bytes={d['bytes']} faltam={d['faltam_bytes']} "
               f"destinos={d['destinos_layout']} guia={d['destinos_guia']} "
+              f"pedidos={d['catalogos'].get('pedidos')} tecnicas={d['catalogos'].get('tecnicas')} "
+              f"cancoes46={len(d['cancoes_mm46_sha256'])} faltam40={d['faltam_40_bytes']} "
               f"internet={d['permissao_internet']} sha256={d['sha256']} "
               f"arte={d['grupos']['arte']['bytes']} audio={d['grupos']['audio']['bytes']} "
               f"dados={d['grupos']['dados']['bytes']} scripts={d['grupos']['scripts']['bytes']} "

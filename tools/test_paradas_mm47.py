@@ -1,0 +1,42 @@
+"""Movimentação no emulador. Jamais repetir as ações de cultivo."""
+from unittest import TestCase, main
+from unittest.mock import patch
+import percurso_android_mm35 as rota
+
+
+class Parada(TestCase):
+    def testar(self, posicoes):
+        movimentos = []
+        logs = []
+
+        def comando(*args):
+            if args[0] == "logcat":
+                return "\n".join(logs).encode()
+            self.assertEqual(args[:7], ("shell", "input", "swipe", 104, 360, 104, 504))
+            movimentos.append(args[-1])
+            y, linha = posicoes[len(movimentos)-1]
+            if linha:
+                logs.append(f"godot: ILHA_VIVA_PARADA t={len(movimentos)} y={y} alvo=7,{linha}")
+
+        with patch.object(rota, "adb", comando), patch.object(rota.time, "sleep"):
+            rota.caminhar_ate_roca(2)
+        return movimentos
+
+    def test_chegou(self):
+        self.assertEqual(self.testar([(215, 14)]), [1450])
+
+    def test_paradas_reais(self):
+        for y in (174.58, 168.18, 175.123):
+            self.assertEqual(self.testar([(y, 11), (215, 14)]), [1450, 900])
+
+    def test_amostra_antiga_nao_autoriza_cultivo(self):
+        with self.assertRaisesRegex(AssertionError, "confirmação"):
+            self.testar([(175, 11), (175, None)])
+
+    def test_ultrapassou(self):
+        with self.assertRaisesRegex(AssertionError, "Ultrapassou"):
+            self.testar([(276, 18)])
+
+
+if __name__ == "__main__":
+    main()

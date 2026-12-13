@@ -79,21 +79,29 @@ func _init() -> void:
 	# antiga contam à parte das 16 linhas acrescentadas ao sul.
 	if OS.get_environment("COSTA_MM40").is_empty():
 		var costa := 0
+		var feira := 0
+		var primeiro_mar_mm46 := [39,41,44,49,50,52,53,54,53,51,50,42,44,44,38,0]
 		var pontes := 0
 		for c in g.distancias:
 			if c.y >= 56:
-				costa += 1
+				if c.x >= primeiro_mar_mm46[c.y-56]:
+					feira += 1
+				else:
+					costa += 1
 			elif (c.x == 37 and c.y >= 52) or (c.x == 24 and c.y >= 54):
 				pontes += 1
-		var antigas := g.distancias.size() - costa - pontes
+		var antigas := g.distancias.size() - costa - pontes - feira
 		print("MALHA_MM45 antigas=", antigas, " pontes=", pontes, " costa=", costa)
 		if antigas != 4044 or pontes != 6 or costa != 337 or fora != 12 or portas != 7:
+			falhas += 1
+		print("MALHA_MM47 anteriores=", antigas + pontes + costa, " feira=", feira)
+		if antigas + pontes + costa != 4387 or feira != 212:
 			falhas += 1
 		if agua + solidos + fora + g.distancias.size() != 128*72:
 			falhas += 1
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
-	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50}
-	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas"]:
+	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50, "travessia":79, "viveiro":76, "entregas":82}
+	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares"]:
 		var xy: Array = s.lay.mundo.destinos[id]
 		pontos[id] = Vector2i(xy[0], xy[1])
 	for id in pontos:

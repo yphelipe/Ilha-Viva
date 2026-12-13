@@ -310,10 +310,14 @@ func mundo() -> void:
 	var contagem := {}
 	var anterior := {}
 	var pontes := 0
+	var secos_feira := 0
+	var primeiro_mar_mm46 := [39,41,44,49,50,52,53,54,53,51,50,42,44,44,38,0]
 	for y in s.lay.h:
 		for x in s.lay.w:
 			var c := Vector2i(x,y)
 			var corpo: Dictionary = s.lay.corpo_agua(c)
+			if y >= 56 and x >= primeiro_mar_mm46[y-56] and corpo.is_empty():
+				secos_feira += 1
 			if y < 56:
 				if (x == 37 and y >= 52) or (x == 24 and y >= 54):
 					check(corpo.is_empty() and s.lay.terreno(c) == "p" and not s.lay.bloqueada(c), "passagem a pé em " + str(c))
@@ -327,7 +331,17 @@ func mundo() -> void:
 				contagem[corpo.id] = contagem.get(corpo.id,0)+1
 	anterior.mar_sul += pontes
 	check(pontes == 6 and anterior == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":2159},"hidrografia original com as seis águas anteriores às pontes")
-	check(contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},"máscaras da hidrografia após a ampliação")
+	var costa := contagem.duplicate()
+	costa.mar_sul += secos_feira
+	check(costa == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3843},"máscaras da hidrografia do viveiro")
+	check(contagem == {"lagoa_fazenda":43,"olho_agua":37,"riacho_mata":85,"mar_sul":3612},"máscaras da hidrografia da feira")
+	for trecho in [Rect2i(53,62,4,1),Rect2i(50,66,6,1)]:
+		for x in range(trecho.position.x,trecho.end.x):
+			var apoio := Vector2i(x,trecho.position.y)
+			check(s.lay.terreno(apoio)=="p" and not s.lay.bloqueada(apoio) and s._pe_livre(FarmSim._centro(apoio)), "passagem da feira em "+str(apoio))
+	for x in range(58,61):
+		var agua := Vector2i(x,61)
+		check(s.lay.habitat(agua)=="enseada" and s.lay.bloqueada(agua), "margem do baixio em "+str(agua))
 	check(s.lay.habitat(Vector2i(56,30)) == "enseada" and s.lay.habitat(Vector2i(68,1)) == "lagoa","costa oeste e nascente")
 	check(s.lay.habitat(s.lay.spawn) == "" and s.lay.regiao(Vector2i(-1,0)).is_empty(),"fora da água e do mundo")
 	for clima in ["chuva","neve"]:
@@ -340,7 +354,7 @@ func mundo() -> void:
 			var rota := caminho(s,s.celula(),fim)
 			check(not rota.is_empty() and andar(s,rota) and s.celula() == fim,"percurso "+nome+" em "+clima)
 		s.pos = FarmSim._centro(Vector2i(24,29))
-		for nome in ["pomar","fonte","curva","foz","rancho","travessia","viveiro","entregas","pasto","cozinha","praca"]:
+		for nome in ["pomar","fonte","curva","foz","rancho","travessia","viveiro","entregas","baixio","mesa_mares","banca_mares","pasto","cozinha","praca"]:
 			var xy: Array = s.lay.mundo.destinos[nome]
 			var fim := Vector2i(xy[0],xy[1])
 			var rota := caminho(s,s.celula(),fim)

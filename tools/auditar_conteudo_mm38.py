@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 import re
 import subprocess
+import sys
 from zipfile import BadZipFile, ZipFile
 
 if __package__:
@@ -86,17 +87,24 @@ def assinaturas(z):
     return {g: h.hexdigest() for g, h in resumos.items()}
 
 
+CANCOES_MM46 = frozenset(f"ilha/canto_{lugar}.ogg" for lugar in
+                        ("clareira", "enseada", "lago", "nascente", "pomar", "praca"))
+
+
 def audio(z):
     """Conta cada faixa declarada uma vez e verifica seu recurso físico no APK."""
     arquivos = set(z.namelist())
     sons = json.loads(z.read("assets/audio/MANIFEST.json"))["arquivos"]
     partitura = "assets/audio/ilha/partituras.json"
+    cantos = {}
     if partitura in arquivos:
         for id_, ficha in json.loads(z.read(partitura)).items():
             nome = f"ilha/{id_}.ogg"
             if nome in sons:
                 raise ValueError(f"Faixa repetida no catálogo de áudio: {nome}")
             sons[nome] = {"categoria": "musica", "duracao_s": ficha["duracao"]}
+            if nome in CANCOES_MM46:
+                cantos[nome] = None
     elif any(p.startswith("assets/audio/ilha/") and p.endswith((".ogg.import", ".ogg"))
              for p in arquivos):
         raise ValueError("Há músicas da ilha sem partituras.json")
@@ -117,8 +125,11 @@ def audio(z):
                 raise ValueError(f"Música duplicada ou duração inválida: {nome}")
             recursos.add(caminho)
             temas[nome] = duracao
+            if nome in cantos:
+                cantos[nome] = hashlib.sha256(z.read(caminho)).hexdigest()
     return {
         "manifesto_audio": dict(Counter(s["categoria"] for s in sons.values())),
+        "cancoes_mm46_sha256": cantos,
         "temas_segundos": temas, "duracao_musica_s": round(sum(temas.values()), 3),
         "musica_bytes": sum(z.getinfo(p).compress_size for p in recursos),
         "musica_ogg_importada": sum(p.endswith(".oggvorbisstr") for p in recursos),
@@ -318,6 +329,37 @@ def markdown(rel):
     return "\n".join(linhas)
 
 
+def verificar_entrega(atual, anterior=None):
+    """A linha de base protege identidades mesmo se o histórico expirar."""
+    inv = atual["inventario"]
+    dados = inv.get("catalogos", {})
+    progresso.verificar(dados)
+    cantos = inv["cancoes_mm46_sha256"]
+    faltas = sorted(CANCOES_MM46 - cantos.keys())
+    if faltas:
+        raise ValueError("Canções MM46 ausentes " + ", ".join(faltas))
+    if None in cantos.values() or len(set(cantos.values())) != len(CANCOES_MM46):
+        raise ValueError("Canções MM46 sem seis recursos de áudio distintos")
+    if anterior:
+        base = anterior["inventario"]
+        erros = progresso.perdas(base.get("catalogos", {}), dados)
+        faltas = sorted(set(base["temas_segundos"]) - set(inv["temas_segundos"]))
+        if faltas:
+            erros.append("Músicas ausentes " + ", ".join(faltas))
+        if erros:
+            raise ValueError("Regressão entre entregas. " + ". ".join(erros))
+
+
+def variacao(atual, anterior):
+    """Valor assinado, inclusive em caso de zero, sem arredondar para MiB."""
+    total = atual["bytes"]
+    delta = total - anterior["bytes"]
+    sinal = "+" if delta >= 0 else ""
+    return (f"{mb(anterior['bytes'])} → {mb(total)} ({sinal}{mb(delta)}) "
+            f"delta_bytes={delta:+d} faltam40={max(0, 40_000_000 - total)} "
+            f"faltam400={max(0, progresso.META - total)}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("apk", type=Path)
@@ -325,6 +367,7 @@ def main():
     p.add_argument("--codigo", help="Commit Git correspondente ao APK atual, se disponível")
     p.add_argument("--sem-recibos", action="store_true", help="Exigir APK atual sem respostas da produção de arte")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--aviso", action="store_true", help="Publicar comparação consecutiva no job Android")
     args = p.parse_args()
     try:
         rel = {"atual": auditar(args.apk, args.codigo),
@@ -333,11 +376,17 @@ def main():
         # A exportação Android do HEAD precisa conter os marcos já integrados.
         # Manter a leitura histórica de versões antigas disponível para comparação.
         if args.sem_recibos and args.codigo == "HEAD":
-            progresso.verificar(rel["atual"]["inventario"].get("catalogos", {}))
+            verificar_entrega(rel["atual"], rel["anterior"])
         if args.sem_recibos and rel["atual"]["grupos"]["recibos"]["entradas"]:
             raise ValueError("O APK contém respostas da produção de arte")
     except (BadZipFile, OSError, ValueError, KeyError, subprocess.CalledProcessError) as erro:
         p.error(str(erro))
+    if args.aviso:
+        if rel["anterior"]:
+            print("::notice title=APK consecutivo::" + variacao(rel["atual"], rel["anterior"]),
+                  file=sys.stderr)
+        else:
+            print("::warning::Comparação consecutiva pendente. APK anterior indisponível.", file=sys.stderr)
     print(json.dumps(rel, ensure_ascii=False, indent=2) if args.json else markdown(rel))
 
 

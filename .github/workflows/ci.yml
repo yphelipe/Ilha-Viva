@@ -23,6 +23,8 @@ jobs:
       - run: python -m pip install pillow numpy jsonschema
       - name: "MM24 - autenticacao PixelLab (API simulada, zero creditos)"
         run: python tools/test_pixellab_auth.py
+      - name: MM47 | Parada do analógico no canteiro
+        run: python -B tools/test_paradas_mm47.py
       - name: MM23 | Triagem offline dos rigs e da rebrota
         run: python tools/test_arte_mm23.py
       - name: Paleta de objetos e vegetacao (proveniencia offline)
@@ -888,7 +890,7 @@ jobs:
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
 
   costa45:
-    name: "MM45 | Duas travessias, cozinha e safra"
+    name: "MM47 | Fazenda, viveiro, feira e canções"
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -907,6 +909,20 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
           "$gd" --headless --path godot --import
+      - name: Migrar quatro partidas da MM45, percorrer as canções e testar o gesto da roça
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=7641f9230b746165305c48408cf37fc20859b3b5
+          git fetch --no-tags --depth=1 origin "$base"
+          mkdir -p "$RUNNER_TEMP/legado"
+          git archive "$base" godot | tar -x -C "$RUNNER_TEMP/legado"
+          "$GODOT" --headless --path "$RUNNER_TEMP/legado/godot" --import
+          bash tools/qa_compatibilidade_mm46.sh "$RUNNER_TEMP/legado/godot"
+          XDG_DATA_HOME="$(mktemp -d)" timeout 100 "$GODOT" --headless --path godot -s "$PWD/tools/gesto_canteiro_mm46.gd" 2>&1 | tee gesto.log
+          grep -qx GESTO_MM46_OK gesto.log
+          grep -qx "PARADAS_MM47_OK 36" gesto.log
+          if grep -E 'ERROR:|SCRIPT ERROR' gesto.log; then exit 1; fi
       - name: Caminhar, plantar, dormir, voltar e escolher com ambos
         run: xvfb-run -a bash tools/qa_mm45.sh
       - uses: actions/upload-artifact@v4
@@ -915,7 +931,7 @@ jobs:
 
   filme40b:
     name: "MM43 | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44') || contains(github.ref_name, 'mm45')
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44') || contains(github.ref_name, 'mm45') || contains(github.ref_name, 'mm46') || contains(github.ref_name, 'mm47')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

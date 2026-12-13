@@ -35,8 +35,18 @@ provar comparar_costa_mm45 MARCO_MM45_OK
 for cena in entrada horta lagoa chuva noite gelo volta; do
     for zoom in 1 2; do test -s "$VISTA45/${cena}_${zoom}x.png"; done
 done
+export MARES_OUT="$out/mares" VISTA47="$out/vista47" GUIA_MM47_OUT="$out/guia47"
+mkdir -p "$MARES_OUT" "$VISTA47" "$GUIA_MM47_OUT"
+provar legado_mm47 LEGADO_MM47_OK
+provar rotina_mares_mm47 ROTINA_MARES_MM47_OK
+provar mares_estado_mm47 MARES_ESTADO_MM47_OK
+provar guia_mm47 GUIA_MM47_OK
+grep -qx PANELA_MM47_OK "$out/guia_mm47-ilha.log"
+provar vistas_mm47 VISTAS_MM47_OK
 for pessoa in feminino masculino; do
     export ROTA_AVATAR="$pessoa"
+    provar rota_mm47 "ROTA_MM47_OK $pessoa " 1170x540
+    grep -q '^MARES_PESCA_OK ' "$out/rota_mm47-$pessoa.log"
     provar volta_mm45 "PESCA_MM45_OK $pessoa " 1170x540
     grep -qx "AMANHECER_MM42_OK $pessoa dia=69 ovos=2" "$out/volta_mm45-$pessoa.log"
     provar costa_mm45 "COSTA_MM45_OK $pessoa " 1170x540

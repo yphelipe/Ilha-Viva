@@ -40,6 +40,7 @@ for ativo in (False,True):
     praca=alcanca((57,21),True,ativo)
     assert {(49,17),(69,18),(75,16),(56,17)}<=praca, "via publica/patio desconectado"
     geral=alcanca(tuple(D["spawn"]),False,ativo)
+    assert {(59,62),(66,65),(74,61)} <= geral, "feira das marés"
     assert {(24,53),(37,51),(27,65),(33,65),(37,58)} <= geral, "acessos ao viveiro"
     assert {(49,17),(60,11),(69,18),(57,21),(58,21),(65,9),(75,16),(75,20)}<=geral
 # Uma nova zona nao pode reduzir os 60 canteiros originais.

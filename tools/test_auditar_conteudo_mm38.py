@@ -1,9 +1,13 @@
 """Testes offline com contêineres sintéticos em memória."""
 from io import BytesIO
+import json
 import unittest
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
-from auditar_conteudo_mm38 import assinaturas, audio, grupo, tamanho, progresso, avancar
+from auditar_conteudo_mm38 import (
+    assinaturas, audio, grupo, tamanho, progresso, avancar,
+    CANCOES_MM46, variacao, verificar_entrega,
+)
 
 
 def pacote(entradas, modo=ZIP_DEFLATED):
@@ -24,6 +28,45 @@ class Auditoria(unittest.TestCase):
             self.assertEqual("atingido" in linhas[2], delta >= 0)
         self.assertIn("referência fixa", avancar(anterior, None)[0])
         self.assertIn("Restam 0,000000 MB", avancar(dict(anterior, bytes=410_000_000), anterior)[2])
+
+    def test_comparacao_assinada_entre_entregas(self):
+        anterior = {"bytes": 40_000_000}
+        for n, sinal in [(0, "+0,000000"), (-1, "-0,000001"), (1, "+0,000001")]:
+            aviso = variacao({"bytes": 40_000_000 + n}, anterior)
+            self.assertIn(f"({sinal} MB)", aviso)
+            self.assertIn(f"delta_bytes={n:+d} faltam40={max(0, -n)} faltam400={360_000_000-n}", aviso)
+
+    def test_identidades_e_cancoes_da_entrega(self):
+        # Cada caminho de áudio precisa apontar para um recurso físico distinto.
+        ids = sorted(CANCOES_MM46)
+        self.assertEqual(len(ids), 6)
+        partituras = {nome[5:-4]: {"duracao": 10} for nome in ids}
+        itens = [("assets/audio/MANIFEST.json", b'{"arquivos":{}}'),
+                 ("assets/audio/ilha/partituras.json", json.dumps(partituras).encode())]
+        midias = [("assets/audio/" + nome, nome.encode()) for nome in ids]
+        dados = json.loads(progresso.BASE.read_text(encoding="utf-8"))
+        self.assertEqual([len(dados[k]) for k in ("destinos", "pedidos", "tecnicas")], [27, 40, 15])
+        self.assertEqual(len(set(dados["destinos"]) - {"baixio", "mesa_mares", "banca_mares"}), 24)
+
+        def relatorio(arquivos):
+            with ZipFile(pacote(itens + arquivos)) as z:
+                return {"inventario": {"catalogos": dados, **audio(z)}}
+
+        atual = relatorio(midias)
+        verificar_entrega(atual, atual)
+        with self.assertRaisesRegex(ValueError, "Áudio ausente"):
+            relatorio(midias[:-1])
+        duplo = relatorio(midias[:-1] + [(midias[-1][0], midias[0][1])])
+        with self.assertRaisesRegex(ValueError, "distintos"):
+            verificar_entrega(duplo)
+        sem_canto = relatorio(midias)
+        del sem_canto["inventario"]["cancoes_mm46_sha256"][ids[0]]
+        with self.assertRaisesRegex(ValueError, "ausentes"):
+            verificar_entrega(sem_canto)
+        anterior = relatorio(midias)
+        anterior["inventario"]["catalogos"] = {**dados, "destinos": dados["destinos"] + ["acesso_extra"]}
+        with self.assertRaisesRegex(ValueError, "acesso_extra"):
+            verificar_entrega(atual, anterior)
 
     def test_catalogos_de_conteudo(self):
         dados = progresso.fonte()

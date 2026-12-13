@@ -48,12 +48,30 @@ jobs:
           "$GODOT" --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Fazenda.apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify dist/Fazenda.apk
           python -B tools/medir_apk_mm45.py dist/Fazenda.apk --codigo HEAD --aviso > boot_out/medidas.json
-          python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk --sem-recibos --codigo HEAD > boot_out/conteudo.md
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
       - name: Medir APKs anteriores disponíveis sem repetir exportações
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/historico_apk_mm45.sh boot_out
+        run: bash tools/historico_apk_mm45.sh boot_out "$RUNNER_TEMP/MM46-655a92b.apk"
+      - name: Conferir conteúdo e variação consecutiva dos APKs MM46 → MM47
+        run: |
+          # Atualizar a base e o rótulo juntos na próxima entrega.
+          anterior=()
+          base="$RUNNER_TEMP/MM46-655a92b.apk"
+          if test -f "$base"; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$base"
+            anterior=(--anterior "$base")
+          elif test -s boot_out/MM46.json; then
+            PYTHONPATH=tools python -B - <<'PY'
+          import json
+          from pathlib import Path
+          from auditar_conteudo_mm38 import variacao
+          atual = json.loads(Path("boot_out/medidas.json").read_text())
+          ref = json.loads(Path("boot_out/MM46.json").read_text())
+          print("::notice title=Referência MM46 sem boot validado::" + variacao(atual, ref))
+          PY
+          fi
+          python -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk "${anterior[@]}" --sem-recibos --codigo HEAD --aviso > boot_out/conteudo.md
       # KVM indisponivel nao deve abortar antes do teste Android.
       # O emulator-runner detecta acesso a KVM e usa -accel off quando necessario.
       - name: Detectar aceleracao e registrar hash do APK exato
@@ -90,6 +108,21 @@ jobs:
             adb shell settings get global airplane_mode_on | tee boot_out/modo-aviao.txt
             grep -q '^1' boot_out/modo-aviao.txt
             bash tools/smoke_android_boot.sh dist/Fazenda.apk boot_out/android
+      - name: Registrar deslocamento efetivo no emulador
+        if: always()
+        run: |
+          if test -f boot_out/android/percurso.log; then
+            awk '/^ANDROID_PARADA [0-9]+ [0-9.]+ [0-9]+ [0-9]+$/ {print "::notice title=Roça::" $0}' boot_out/android/percurso.log
+          fi
+      - name: Localizar a última prova Android concluída
+        if: failure()
+        run: |
+          for arquivo in android-boot.png percurso.log percurso.json retomada.png aberturas.log; do
+            if test -s "boot_out/android/$arquivo"; then echo "::notice title=Emulador::Registrou $arquivo"; fi
+          done
+          if test -f boot_out/android/percurso.log; then
+            awk '/^ANDROID_(CENA [a-z_]+ [0-9]+ [0-9]+|CULTIVO_OK)$/ {etapa=$0} END {if (etapa) print "::notice title=Última etapa::" etapa}' boot_out/android/percurso.log
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android-boot-evidencias, path: boot_out/ }

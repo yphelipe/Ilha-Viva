@@ -8,8 +8,8 @@ const T=preload("res://scripts/ui/touch.gd")
 func _init():
 	call_deferred("rodar")
 
-func deslizar(painel, avatar, duracao, dt, atraso):
-	var s=F.nova_carreira_configurada(P.criar("vida_livre","classico",true))
+func deslizar(painel, avatar, duracao, dt, atraso, partida=null):
+	var s=partida if partida!=null else F.nova_carreira_configurada(P.criar("vida_livre","classico",true))
 	s.avatar=avatar
 	var inicio=InputEventScreenTouch.new()
 	inicio.index=0
@@ -63,6 +63,20 @@ func rodar():
 			push_error("O gesto da CI não chegou ao canteiro")
 			quit(1)
 			return
+	# Reproduzir as três paradas reais e completar só pelo analógico.
+	var corrigidos:=0
+	for avatar in ["feminino","masculino"]:
+		for y in [174.58,168.18,175.122772216797]:
+			for dt in [.016,.05,.0833,.125,.20,.24]:
+				var sim=F.nova_carreira_configurada(P.criar("vida_livre","classico",true))
+				sim.pos.y=y
+				sim.facing="baixo"
+				assert(sim.alvo().y<12 and sim.alvo().x==7)
+				var resultado=deslizar(p,avatar,.9,dt,.22,sim)
+				assert(resultado[1] and sim.alvo().x==7)
+				corrigidos+=1
+	assert(corrigidos==36)
+	print("PARADAS_MM47_OK ",corrigidos)
 	print("GESTO_MM46_OK")
 	p.queue_free()
 	await process_frame

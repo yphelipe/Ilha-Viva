@@ -59,11 +59,27 @@ def conferir(d):
     assert sha(d['objects'][:868]) == 'b9151687ec1897fade2e188e9cb8570a5dd897cfe52367a29afad1d099f4afdf'
     assert sha(agua) == '50d1d7756bebe57bcdfa9ffab96f30b3ff5af75c7ee58069e9b66b75a7bfd3bd'
     assert Counter(''.join(agua).replace('.','')) == dict(S=2159,R=85,L=43,N=37)
-    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3843,R=85,L=43,N=37)
+    # Primeira coluna de mar a leste do viveiro em cada linha de 655a92b.
+    # Repor essa água só na cópia de teste. Qualquer invasão do terreno,
+    # mudança de objeto ou deslocamento de destino anterior falha no hash.
+    leste = [39,41,44,49,50,52,53,54,53,51,50,42,44,44,38,0]
+    linhas46, agua46 = d['rows'][:], m['agua'][:]
+    for y,x in enumerate(leste,56):
+        linhas46[y] = linhas46[y][:x] + 'w'*(d['w']-x)
+        agua46[y] = agua46[y][:x] + 'S'*(d['w']-x)
+    assert sha(linhas46) == '4e2883b1b38b40628224077faff416f299403125dd64cbd20c7f2c15e8776c56'
+    assert sha(agua46) == '6264011978a9d0cdb1b0e1484f85e4469cc0977e528c156ebd7a10d0f035c3a9'
+    assert sha(d['objects'][:901]) == 'be1321ae319f75fe696624277b4f648bb45c4e12bfbaf4a42c0a7d80b8d729e1'
+    assert Counter(''.join(agua46).replace('.','')) == dict(S=3843,R=85,L=43,N=37)
+    assert Counter(''.join(m['agua']).replace('.','')) == dict(S=3612,R=85,L=43,N=37)
+    feira = {'baixio':[59,62], 'banca_mares':[66,65], 'mesa_mares':[74,61]}
+    costa = {k:v for k,v in m['destinos'].items() if k not in feira}
+    assert sha(costa) == '8c710c3428de59c29e1344dd68434df238df689e8dba1b519e9cc12223018014'
+    assert len(m['destinos']) == 27 and all(m['destinos'][k] == v for k,v in feira.items())
     novos = {'travessia':[37,58], 'viveiro':[27,65], 'entregas':[33,65]}
-    antigos = {k:v for k,v in m['destinos'].items() if k not in novos}
+    antigos = {k:v for k,v in costa.items() if k not in novos}
     assert len(antigos) == 21 and sha(antigos) == '8684edc75718c31b11e597f0620b02a823381b825dedb759c5e4f1f166750cdc'
-    assert len(m['destinos']) == 24 and all(m['destinos'][k] == v for k,v in novos.items())
+    assert len(costa) == 24 and all(costa[k] == v for k,v in novos.items())
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0
     for obras,irrigacao,recursos in product(configuracoes(projetos),[False,True],[False,True]):
@@ -82,6 +98,15 @@ def conferir(d):
     for ponte in [(24,54),(37,52)]:
         rota = alcance(d,{},False,True,[ponte])
         assert all(tuple(c) in rota for c in novos.values()), ('travessia alternativa', ponte)
+    # Chegar por uma passagem com a outra interditada. A interdição
+    # dupla deve isolar só a feira, comprovando que a prova usa os acessos.
+    cortes = [(55,62),(54,66)]
+    for corte in cortes:
+        rota = alcance(d,{},False,True,[corte])
+        assert all(tuple(c) in rota for c in feira.values()), ('acesso à feira', corte)
+    separada = alcance(d,{},False,True,cortes)
+    assert not any(tuple(c) in separada for c in feira.values())
+    assert all(tuple(c) in separada for c in costa.values())
     for ponte in [(77,19),(99,11)]:
         assert (116,23) in alcance(d,{},False,True,[ponte])
     print('MUNDO_MM24_OK', n, 'estados', len(m['destinos']), 'destinos', len(m['corpos']), 'corpos')

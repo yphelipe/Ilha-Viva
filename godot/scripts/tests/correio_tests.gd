@@ -18,8 +18,13 @@ func _init() -> void:
 
 func rodar() -> void:
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(C.ARQUIVO))
-	check(C.validar_catalogo(raw) == "" and raw.cartas.filter(func(c): return not c.has("origem")).size() == 35,"trinta e cinco cartas comuns válidas")
-	check(raw.cartas.size() == 39,"mais duas cartas pessoais para cada origem")
+	var antigas: Array=raw.cartas.filter(func(c): return c.id not in ["teo_baixio","lucia_cais"])
+	check(C.validar_catalogo(raw) == "" and antigas.filter(func(c): return not c.has("origem")).size() == 35,"trinta e cinco cartas comuns válidas")
+	check(antigas.size() == 39,"mais duas cartas pessoais para cada origem")
+	check(raw.cartas.size()==41,"duas cartas novas da costa sem perder as 39 originais")
+	for id in ["teo_baixio","lucia_cais"]:
+		var carta:Array=raw.cartas.filter(func(c): return c.id==id)
+		check(carta.size()==1 and not carta[0].has("origem") and not carta[0].has("anexo"),"bilhete universal sem prêmio extra "+id)
 	var ruim: Dictionary = raw.duplicate(true)
 	ruim.cartas[0].anexo = {"item_inexistente":1}
 	check(C.validar_catalogo(ruim) != "","anexo inexistente recusado")

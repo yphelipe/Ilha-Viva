@@ -1,6 +1,8 @@
 {
   "destinos": [
     "acampamento",
+    "baixio",
+    "banca_mares",
     "banco",
     "barril",
     "casa",
@@ -14,6 +16,7 @@
     "foz",
     "lago",
     "mercearia",
+    "mesa_mares",
     "nascente",
     "oficina",
     "pasto",
@@ -34,6 +37,8 @@
     "teo"
   ],
   "cartas": [
+    "lucia_cais",
+    "teo_baixio",
     "abrigos_tovo",
     "bento_ano",
     "bento_bolso",

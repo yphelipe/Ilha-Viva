@@ -10,7 +10,7 @@ import time
 
 from PIL import Image
 
-PACOTE = sys.argv[2]
+PACOTE = sys.argv[2] if __name__ == "__main__" else ""
 
 
 def adb(*args):
@@ -39,6 +39,33 @@ def preparar(pasta):
         print("AVISO_DO_EMULADOR", aviso.get("text"), flush=True)
         adb("shell", "input", "tap", (x+r)//2, (y+b)//2)
         time.sleep(2)
+
+
+def caminhar_ate_roca(k):
+    # Os quadros lentos do emulador podem omitir o fim de um arrasto.
+    # Usar só uma parada posterior à leitura anterior. Nunca aplicar
+    # uma segunda ação de cultivo nem escrever no slot para corrigir.
+    def paradas():
+        log = adb("logcat", "-d", "-v", "brief").decode(errors="replace")
+        return re.findall(r"ILHA_VIVA_PARADA t=(\d+) y=([0-9.]+) alvo=(\d+),(\d+)", log)
+
+    for duracao in (1450, 900, 900):
+        antes = paradas()[-1:]
+        adb("shell", "input", "swipe", round(52*k), round(180*k), round(52*k), round(252*k), duracao)
+        for _ in range(12):
+            time.sleep(0.5)
+            fim = paradas()[-1:]
+            if fim and fim != antes:
+                break
+        else:
+            raise AssertionError("Sem confirmação de parada pelo Godot")
+        _, y, col, linha = fim[0]
+        print("ANDROID_PARADA", duracao, y, col, linha, flush=True)
+        assert int(col) == 7
+        if 12 <= int(linha) <= 17:
+            return
+        assert int(linha) < 12, "Ultrapassou a roça"
+    raise AssertionError("O analógico não alcançou a roça")
 
 
 def ensaiar(pasta):
@@ -82,7 +109,7 @@ def ensaiar(pasta):
     # A 1,05 s o emulador chegou a parar em y=174,58, uma casa antes da roça.
     # A 1,45 s a amostra com perda de quadros atingiu as linhas 12 a 17.
     # Conferir o nabo regado e os caminhos no save continua obrigatório.
-    adb("shell", "input", "swipe", round(52*k), round(180*k), round(52*k), round(252*k), 1450)
+    caminhar_ate_roca(k)
     tela("roca")
     for i, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
         toque(centro - 102 + i*34, 248)
