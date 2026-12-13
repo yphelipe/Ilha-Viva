@@ -12,11 +12,13 @@ var fotos := OS.get_environment("AGUA_OUT")
 func _init() -> void:
 	call_deferred("rodar")
 
+func manejo_confirmado() -> bool:
+	return s.alimentadas==2 and s.celula()==Vector2i(19,8) and m.hud.confirmacao.visible \
+		and m.hud.confirmacao.text=="Ração · 2 galinhas e 0 pintinhos" and m.hud.confirmacao.modulate.a>0.5 \
+		and m.hud.rotulo_ctx.visible and m.hud.rotulo_ctx.text.begins_with("Cocho · bando alimentado") and m.world._servico.racao_servida.is_visible_in_tree()
+
 func no_cocho() -> bool:
-	return fotos!="" and s.alimentadas==2 and s.celula()==Vector2i(19,8) and m.hud.confirmacao.visible \
-		and m.hud.confirmacao.text.begins_with("Ração") and m.hud.confirmacao.modulate.a>0.5 \
-		and m.hud.rotulo_ctx.visible and m.hud.rotulo_ctx.text.contains("Cocho") \
-		and not FileAccess.file_exists(fotos.path_join("cocho.png"))
+	return fotos!="" and manejo_confirmado() and not FileAccess.file_exists(fotos.path_join("cocho.png"))
 
 func quadros(q:int) -> void:
 	for i in q:
@@ -93,7 +95,8 @@ func rodar() -> void:
 	m._agir()
 	assert(m.hud.confirmacao.visible)
 	await quadros(20)
-	assert(s.alimentadas==2)
+	assert(s.alimentadas==2 and manejo_confirmado())
+	print("COCHO_MM41_OK ",m.hud.confirmacao.text," / ",m.hud.rotulo_ctx.text)
 	await andar(Vector2i(27,4))
 	s.facing = "cima"
 	await quadros(10)

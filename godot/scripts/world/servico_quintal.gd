@@ -3,6 +3,7 @@ extends RefCounted
 const Art = preload("res://scripts/art.gd")
 const Materiais = preload("res://scripts/world/materiais_terreno.gd")
 var cocho: Sprite2D
+var racao_servida: Sprite2D
 var fardo: Sprite2D
 var apoio: Sprite2D
 var exterior := true
@@ -39,8 +40,18 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	var celeiro := Art.tex("sprites/interior_celeiro_f1").get_image()
 	cocho = _peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132))
 	fixas.append(cocho)
-	cocho.self_modulate = Color(0.86,0.80,0.74)
-	fardo = _peca(mundo,celeiro,Rect2i(139,59,24,33),Vector2(278,129))
+	cocho.self_modulate = Color(0.77,0.68,0.63)
+	# A superfície rebaixada fica escura até o bando terminar de comer.
+	# Mesmo recorte de palha do celeiro, por dentro da borda de madeira.
+	var miolo := Rect2i(147,65,12,3)
+	var tx := Art.tex("sprites/interior_celeiro_f1")
+	_parte(cocho,tx,miolo,Vector2(-6,-12)).self_modulate = Color(0.28,0.24,0.22)
+	racao_servida = _parte(cocho,tx,miolo,Vector2(-6,-12))
+	racao_servida.self_modulate = Color(1.0,0.94,0.73)
+	# Feixe sob a cobertura, entre o poste e o batente. A ombreira
+	# continua visível e a palha não avança sobre a trilha da esquerda.
+	fardo = _parte(abrigo,tx,Rect2i(142,60,10,19),Vector2(4,-21))
+	fardo.self_modulate = Color(0.82,0.72,0.56)
 	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(42,20),Vector2i(43,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
 	_piso(terreno,mats.praca,vila,lay)
 	apoio = _piso(terreno,mats.praca,[Vector2i(16,14),Vector2i(17,14),Vector2i(18,14),Vector2i(18,13)],lay)
@@ -97,6 +108,7 @@ func atualizar(s: Object) -> void:
 	if fardo != null:
 		fardo.visible = exterior and s.vagas_galinheiro > s.Defs.VAGAS_GALINHEIRO_BASE
 		abrigo.visible = fardo.visible
+		racao_servida.visible = exterior and s.galinhas + s.pintos.size() > 0 and s.racao_pendente_aves() == 0
 		nabos.visible = exterior and s.prog.stats.has("nabos_lucia")
 		if _aberta != s.lay.porteira_aberta:
 			_aberta = s.lay.porteira_aberta
@@ -174,6 +186,18 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var tabuas := Art.tex("sprites/interior_celeiro_f1")
 	var frente := _grupo(mundo,Vector2(272,128))
 	fixas.append(frente)
+	# A própria telha do G8 recebe luz no plano superior. Sem mudar
+	# o tamanho, a janela ou a área de circulação. Cumeeira com veneziana.
+	_parte(frente,g,Rect2i(5,8,79,22),Vector2(5,-61)).self_modulate = Color(1.54,1.40,1.26)
+	_parte(frente,g,Rect2i(5,30,79,2),Vector2(5,-39)).self_modulate = Color(1.22,1.11,1.03)
+	_parte(frente,g,Rect2i(6,38,78,2),Vector2(6,-37)).self_modulate = Color(0.89,0.81,0.70)
+	# Respiro com moldura de madeira, ripas e pingadeira em tamanho nativo.
+	_parte(frente,g,Rect2i(36,41,18,17),Vector2(36,-74))
+	_parte(frente,g,Rect2i(16,46,12,11),Vector2(39,-71)).self_modulate = Color(0.47,0.42,0.44)
+	for y in [-70,-67,-64]:
+		_parte(frente,g,Rect2i(14,38,10,2),Vector2(40,y)).self_modulate = Color(0.85,0.75,0.62)
+	_parte(frente,g,Rect2i(0,0,12,5),Vector2(33,-77))
+	_parte(frente,g,Rect2i(78,0,12,5),Vector2(45,-77))
 	# Sombra de beiral e travessa de madeira sobre a abertura baixa.
 	_parte(frente,g,Rect2i(7,38,76,4),Vector2(7,-31)).self_modulate = Color(0.59,0.54,0.53)
 	_parte(frente,g,Rect2i(12,36,21,8),Vector2(57,-25))
@@ -185,7 +209,11 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	_parte(frente,tabuas,Rect2i(86,115,14,10),Vector2(61,0)).self_modulate = Color(0.82,0.77,0.70)
 	# A ampliação cobre a baia da esquerda, dentro da pegada já reservada.
 	abrigo = _grupo(mundo,Vector2(272,129))
-	_parte(abrigo,g,Rect2i(0,17,30,18),Vector2(-2,-49))
-	_parte(abrigo,g,Rect2i(66,17,24,18),Vector2(28,-49))
-	_parte(abrigo,g,Rect2i(6,36,5,32),Vector2(0,-32))
+	# Dois pilares nos lados do vão. A frente acima da porta é uma
+	# água mais baixa, com beiral contínuo e sombra sobre as tábuas.
+	for x in [0,33]:
+		_parte(abrigo,g,Rect2i(6,36,5,32),Vector2(x,-32))
+	_parte(abrigo,g,Rect2i(0,17,21,18),Vector2(-2,-49)).self_modulate = Color(1.33,1.21,1.07)
+	_parte(abrigo,g,Rect2i(69,17,21,18),Vector2(19,-49)).self_modulate = Color(1.33,1.21,1.07)
+	_parte(abrigo,g,Rect2i(7,38,38,3),Vector2(0,-32)).self_modulate = Color(0.73,0.61,0.48)
 	nabos = _parte(_grupo(mundo,Vector2(712,289)),Art.tex("sprites/cultura_nabo_3"),Rect2i(0,0,16,16),Vector2(-8,-27))
