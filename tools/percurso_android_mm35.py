@@ -79,7 +79,10 @@ def ensaiar(pasta):
     toque(centro + 98, 221)    # guiar
     tela("guia")
     # Descer da casa para a roça pelo analógico e usar o botão A.
-    adb("shell", "input", "swipe", round(52*k), round(180*k), round(52*k), round(252*k), 1050)
+    # A 1,05 s o emulador chegou a parar em y=174,58, uma casa antes da roça.
+    # A 1,45 s a amostra com perda de quadros atingiu as linhas 12 a 17.
+    # Conferir o nabo regado e os caminhos no save continua obrigatório.
+    adb("shell", "input", "swipe", round(52*k), round(180*k), round(52*k), round(252*k), 1450)
     tela("roca")
     for i, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
         toque(centro - 102 + i*34, 248)
