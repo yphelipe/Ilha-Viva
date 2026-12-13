@@ -107,11 +107,14 @@ func _porta_intermediaria(s: Object, c: Vector2i, alvo: Vector2i) -> bool:
 	var tipo: String = String(s.lay.gatilho(c).get("tipo",""))
 	return tipo == "entrar_casa" or tipo.begins_with("sala:")
 
+const SaidaFisica = preload("res://scripts/sim/trajeto_toque.gd")
 func rota_recuperacao(alvo: Vector2i, evitadas: Dictionary) -> Array:
 	var s: Object = main.sim
 	var ini: Vector2i = s.celula()
 	var fila: Array[Vector2i] = []
 	var pais: Dictionary = {}
+	var saidas := {}
+	var corpos: Array = s._corpos_locais()
 	for d in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
 		var v: Vector2i = ini + d
 		if _porta_intermediaria(s,v,alvo) or evitadas.has(Vector4i(ini.x,ini.y,v.x,v.y)):
@@ -119,6 +122,12 @@ func rota_recuperacao(alvo: Vector2i, evitadas: Dictionary) -> Array:
 		if _segmento_livre(s,s.pos,FarmSim._centro(v)):
 			fila.append(v)
 			pais[v] = v
+		elif d!=Vector2i.ZERO:
+			var curva: Variant = SaidaFisica.lateral(s,v,corpos)
+			if curva != null:
+				fila.append(v)
+				pais[v] = v
+				saidas[v] = curva
 	var cursor: int = 0
 	while cursor < fila.size() and not pais.has(alvo):
 		var c: Vector2i = fila[cursor]
@@ -140,6 +149,8 @@ func rota_recuperacao(alvo: Vector2i, evitadas: Dictionary) -> Array:
 	while q != pais[q]:
 		q = pais[q]
 		cam.push_front(q)
+	if saidas.has(q):
+		cam.push_front(saidas[q])
 	return cam
 
 ## Caminha de verdade pelo MESMO canal do joystick (touch.vetor): o jogo (main._process) move, anima e atualiza camera. Devolve true se chegou.
@@ -177,8 +188,9 @@ func caminhar(c: Vector2i, local_final: String = "") -> bool:
 		if tentativa == 0 and (s.celula() == c or (not trajeto.is_empty() and s.pos.distance_to(FarmSim._centro(s.celula())) >= 0.8 and s._pe_livre(FarmSim._centro(s.celula())))):
 			trajeto.push_front(s.celula())
 		var replanejar: bool = trajeto.is_empty()
-		for etapa in trajeto:
-			var fim: Vector2 = FarmSim._centro(etapa)
+		for ponto in trajeto:
+			var fim: Vector2 = ponto if ponto is Vector2 else FarmSim._centro(ponto)
+			var etapa: Vector2i = FarmSim.cell_of(fim)
 			var parado: int = 0
 			for i in range(240):
 				if s.loc != origem:
