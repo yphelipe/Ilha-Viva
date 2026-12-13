@@ -96,6 +96,15 @@ void fragment() {
 				vec3 tom = mix(vec3(1.03,1.055,0.895),vec3(0.91,0.929,0.895),canal);
 				tom = mix(tom,vec3(0.79,0.768,0.746),poco);
 				tom = mix(tom,vec3(0.70,0.674,0.727),mar);
+				// Na lagoa da fazenda, o banco de areia perde luz conforme a
+				// distância real da margem. Deixar os brilhos do tile intactos.
+				if (pos_mundo.x>=416.0 && pos_mundo.x<608.0 && pos_mundo.y>=160.0 && pos_mundo.y<288.0) {
+					float fundo = smoothstep(0.12,0.52,nivel);
+					float leito = 1.0 - smoothstep(0.62,0.74,t.g);
+					vec3 areia = vec3(1.31,1.055,0.92);
+					vec3 sombra = vec3(0.77,0.83,0.96);
+					tom *= mix(vec3(1.0),mix(areia,sombra,fundo),leito);
+				}
 				// O traço escuro da barranca e as cristas vêm do tile original.
 				// A copa próxima escurece a margem. O fundo não pulsa.
 				float barranca = 1.0 - smoothstep(0.48,0.56,t.g);

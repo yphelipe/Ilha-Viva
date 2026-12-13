@@ -88,6 +88,11 @@ func atualizar(pe: Vector2, fora: bool, dt: float) -> void:
 		for par in setores.get(Vector2i(pe/64.0),[]):
 			var caixa: Rect2 = par[1]
 			if pe.y < caixa.end.y and caixa.intersects(corpo):
+				var sp:Sprite2D=par[0]
+				# Entre duas cítricas, o chapéu pode tocar só a margem
+				# transparente. Usar a folha projetada, com o pé de referência.
+				if sp.get_meta("tipo","")=="pomar" and not _cobre(sp,corpo):
+					continue
 				atuais[par[0]] = true
 				atenuadas[par[0]] = true
 	for sp in atenuadas.keys():
@@ -95,3 +100,12 @@ func atualizar(pe: Vector2, fora: bool, dt: float) -> void:
 		sp.self_modulate.a = move_toward(sp.self_modulate.a,alvo,dt*6.0)
 		if sp.self_modulate.a >= 1.0:
 			atenuadas.erase(sp)
+
+func _cobre(sp:Sprite2D,corpo:Rect2) -> bool:
+	var origem:=corpo.position-sp.global_position
+	for y in [0,5,10,16]:
+		for x in [0,4,8,11]:
+			var p:=origem+Vector2(x,y)
+			if sp.get_rect().has_point(p) and sp.is_pixel_opaque(p):
+				return true
+	return false

@@ -20,6 +20,7 @@ const Gradacao = preload("res://scripts/world/gradacao.gd")
 const AmbienteLuz = preload("res://scripts/world/ambiente_luz.gd")
 const LuzVaranda = preload("res://scripts/world/luz_varanda.gd")
 var varanda := LuzVaranda.new()
+var margem_lagoa := preload("res://scripts/world/margem_lagoa.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
@@ -366,6 +367,7 @@ func iniciar(s: Object) -> void:
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
+	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -1215,6 +1217,7 @@ func atualizar(dt: float) -> void:
 	_luz_interior_continua(c)
 	LuzesLocais.atualizar(_luzes_locais, sim.loc, _exterior_visivel(), sim.minute)
 	varanda.atualizar(sim,_exterior_visivel())
+	margem_lagoa.atualizar(sim,_exterior_visivel())
 
 ## MM15-A: crossfade fachada <-> interior ao cruzar a soleira (as flags de visibilidade ja valem de imediato; o fade e so apresentacao
 ## sobre copias temporarias, entao colisao/estado nao dependem dele). fade_s = 0 desliga (testes de estado).
@@ -1476,6 +1479,7 @@ func mostrar_local(loc: String) -> void:
 		_no_sala(loc).visible = true
 	LuzesLocais.atualizar(_luzes_locais, loc, exterior, sim.minute)
 	varanda.atualizar(sim,exterior)
+	margem_lagoa.atualizar(sim,_exterior_visivel())
 	interior_node = _salas_nodes.get("casa", null)
 	_fade_transicao(lote_antes, _continuo_visivel)
 	var separada: bool = sala and not continuo

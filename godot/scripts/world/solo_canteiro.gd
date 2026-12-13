@@ -11,8 +11,8 @@ var vertices: Dictionary = {}
 var _anterior: Dictionary = {}
 # O sulco original permanece visível quando a água escurece a terra.
 # O atlas úmido contribui com detalhe, sem substituir a textura por faixas.
-const TERRA_UMIDA := Color(0.58, 0.63, 0.71)
-const DETALHE_UMIDO := Color(1.0, 1.0, 1.0, 0.22)
+const TERRA_UMIDA := Color(0.50, 0.58, 0.70)
+const DETALHE_UMIDO := Color(0.88, 0.94, 1.0, 0.14)
 var _partida := {}
 var _juntas := {}
 var _fase := 1.0
@@ -27,6 +27,12 @@ shader_type canvas_item;
 void fragment() {
 	vec3 fonte = texture(TEXTURE, UV).rgb;
 	if (fonte.g >= fonte.r) { discard; }
+	// O próprio relevo da terra seca forma a crista e a sombra do sulco.
+	// Não escurecer as linhas verticais do atlas úmido sobre ele.
+	if (fonte.r > 0.45) {
+		float relevo = smoothstep(0.45, 0.68, fonte.r);
+		COLOR.rgb *= mix(0.77, 1.14, relevo);
+	}
 }
 """
 	var mat := ShaderMaterial.new()
@@ -123,10 +129,17 @@ func _desenhar_junta(v: Vector2i) -> void:
 			continue
 		# Recorte nativo de 8 px, limitado à célula que recebeu a ação.
 		for i in 4:
+			# A umidade decide se o detalhe existe neste quadrante. O
+			# formato vem da terra, para que regar ao lado não redesenhe
+			# a faixa já molhada nem a faça pulsar durante a transição.
 			var atual := chave_canto(chave, i)
 			if atual == 0:
 				continue
 			var anterior := chave_canto(antes[camada], i)
+			if camada == 1:
+				atual = chave_canto(bits.x, i)
+				if anterior != 0:
+					anterior = chave_canto(antes.x, i)
 			var recorte := Rect2(Vector2(CANTOS[3 - i]) * tamanho, tamanho)
 			var cor := DETALHE_UMIDO
 			if camada == 0:

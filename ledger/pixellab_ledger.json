@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 823.5999999999999,
- "balance_verified_at": "2026-12-13T13:27:22.998318+00:00",
+ "balance_verified": 822.5999999999999,
+ "balance_verified_at": "2026-12-13T13:28:22.502976+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -7654,6 +7654,22 @@
    "job_id": "H2_boia_mm45:sync",
    "actual": 1.0,
    "balance_after": 823.5999999999999
+  },
+  {
+   "id": "H2_lamparina_mm45",
+   "lot": "H2",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixen",
+   "status": "settled",
+   "endpoint": "/create-image-pixen",
+   "note": "A single compact handmade outdoor hurricane lantern for a Malagasy farm gate. Thin copper loop on top, oxidized dark tea",
+   "balance_before": 823.5999999999999,
+   "created": "2026-12-13T13:27:59.145485+00:00",
+   "job_id": "H2_lamparina_mm45:sync",
+   "actual": 1.0,
+   "balance_after": 822.5999999999999
   }
  ],
  "verificacao_mm27": {

@@ -8,6 +8,8 @@ const Art = preload("res://scripts/art.gd")
 signal terminou(resultado: Dictionary)
 signal mordeu
 enum Fase { ESPERA, MORDIDA, DUELO, FIM }
+# A soltura repetida do lançamento não deve antecipar a fisgada.
+const PROTECAO_LANCAMENTO := 0.16
 var duelo: RefCounted = null
 var _segura: bool = false
 var sim: Object
@@ -66,7 +68,9 @@ func _process(dt: float) -> void:
 ## A (botao de acao / espaco) fisga. Cedo demais = o peixe desconfia.
 func apertar() -> void:
 	match fase:
-		Fase.ESPERA: _resolver(false, "Cedo demais...")
+		Fase.ESPERA:
+			if t>=PROTECAO_LANCAMENTO:
+				_resolver(false, "Cedo demais...")
 		Fase.MORDIDA: _comeca_duelo()
 
 ## Estado do botao A (mantido): alimenta o duelo; nas outras fases nao faz nada.
@@ -94,6 +98,10 @@ func _resolver(acertou: bool, txt: String) -> void:
 	fase = Fase.FIM
 	_fim_t = 1.1
 
+func _texto_legivel(pos: Vector2, texto: String, largura: int, tamanho: int, cor: Color) -> void:
+	ctl.draw_string_outline(fonte,pos,texto,HORIZONTAL_ALIGNMENT_CENTER,largura,tamanho,2,Color(0.12,0.08,0.07,0.94))
+	ctl.draw_string(fonte,pos,texto,HORIZONTAL_ALIGNMENT_CENTER,largura,tamanho,cor)
+
 func _desenha() -> void:
 	var tela: Vector2 = ctl.get_viewport().get_canvas_transform() * boia_mundo
 	var tt: float = Time.get_ticks_msec() / 1000.0
@@ -109,14 +117,14 @@ func _desenha() -> void:
 	ctl.draw_rect(Rect2(b + Vector2(-2, 0), Vector2(4, 2)), Color(0.96, 0.95, 0.9))
 	if mord:
 		var l: float = clampf(1.0 - t / janela, 0.0, 1.0)
-		ctl.draw_string(fonte, b + Vector2(-2, -12), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.9, 0.3))
+		_texto_legivel(b + Vector2(-6,-12), "!", 12, 14, Color(1,0.9,0.3))
 		ctl.draw_rect(Rect2(b + Vector2(-14, 8), Vector2(28, 3)), Color(0.17, 0.10, 0.06))
 		ctl.draw_rect(Rect2(b + Vector2(-13, 9), Vector2(26.0 * l, 1)), Color(1, 0.9, 0.3))
 	var vp: Vector2 = ctl.size
 	if fase == Fase.DUELO:
 		_desenha_duelo(tela)
 	else:
-		ctl.draw_string(fonte, Vector2(vp.x * 0.5 - 40, 56), msg, HORIZONTAL_ALIGNMENT_CENTER, 80, 8, Color(0.98, 0.93, 0.78))
+		_texto_legivel(Vector2(0,56), msg, int(vp.x), 9, Color(0.98,0.93,0.78))
 		if fase == Fase.FIM and bool(resultado.get("ok", false)):
 			var arq: String = "sprites/icone32_" + String(resultado.get("peixe", ""))
 			if ResourceLoader.exists("res://art/%s.png" % arq):     # so ha icone PixelLab da carpa (amostra); sem ele, apenas o texto
@@ -133,7 +141,7 @@ func _desenha_duelo(tela: Vector2) -> void:
 	var y: float = clampf(tela.y - altura * 0.5, 8.0, vp.y - altura - 8.0)
 	var k: float = altura / Duelo.ALTURA
 	var pista: String = "Segure A para subir" if duelo.tempo < 2.5 else Duelo.PISTAS[duelo.especie]
-	ctl.draw_string(fonte, Vector2(x - 52, maxf(10,y - 8)), pista, HORIZONTAL_ALIGNMENT_CENTER, 120, 8, Color(0.98, 0.93, 0.78))
+	_texto_legivel(Vector2(clampf(x-68,0,vp.x-160),maxf(10,y-8)), pista, 160, 8, Color(0.98,0.93,0.78))
 	ctl.draw_rect(Rect2(x - 3, y - 3, 30, altura + 6), Color(0.17, 0.10, 0.06, 0.92))
 	ctl.draw_rect(Rect2(x, y, 14, altura), Color(0.22, 0.42, 0.55))
 	var zt: float = duelo.zona_tam * k

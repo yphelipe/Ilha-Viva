@@ -1,0 +1,66 @@
+extends RefCounted
+## Acessos à lagoa da fazenda. Nenhuma alteração de colisões, solo ou save.
+const Art = preload("res://scripts/art.gd")
+const Luzes = preload("res://scripts/world/luzes_locais.gd")
+const Sombra = preload("res://scripts/world/sombra.gd")
+const SUL := Vector2i(26,16)
+const AGUA := Vector2i(27,15)
+var claros: Array[PointLight2D] = []
+var tufos: Array[Node2D] = []
+var taboa: Node2D
+var _ultimo: Array = []
+
+func montar(mundo: Node2D, lay: Object, objetos: Dictionary, folhas: Material) -> void:
+	if lay.terreno(AGUA)!="w" or not objetos.has("taboa3"):
+		return
+	taboa=objetos.taboa3
+	# Na grama, junto da raiz de uma taboa existente. Manter a entrada
+	# oeste livre, os dois acessos pelo sul e as pedras recolhíveis.
+	for dado in [[Vector2i(27,12),6,1],[Vector2i(32,17),-6,-3]]:
+		var c: Vector2i=dado[0]
+		if lay.terreno(c)!="g" or lay.bloqueada(c):
+			continue
+		var tufo:=Node2D.new()
+		tufo.position=Vector2((c.x*16)+8+dado[1],(c.y+1)*16+dado[2])
+		var sp:=Sprite2D.new()
+		sp.texture=Art.tex("sprites/junco_b")
+		sp.centered=false
+		sp.position=Vector2(-floorf(sp.texture.get_width()*0.5),-sp.texture.get_height())
+		sp.flip_h=dado[1]<0
+		sp.material=folhas
+		tufo.add_child(Sombra.new(7,2,0.11))
+		tufo.add_child(sp)
+		mundo.add_child(tufo)
+		tufos.append(tufo)
+	# Aberturas da copa na curva e na chegada. A luz fria atinge as
+	# texturas do chão, a água e o corpo sem tingir a tela inteira.
+	var perfil:=Luzes.textura()
+	for raio in [54,40]:
+		var luz:=PointLight2D.new()
+		luz.texture=perfil
+		luz.texture_scale=raio/64.0
+		luz.color=Color(0.78,0.89,1.0)
+		luz.enabled=false
+		luz.shadow_enabled=false
+		mundo.add_child(luz)
+		claros.append(luz)
+
+func atualizar(s: Object, exterior: bool) -> void:
+	if claros.is_empty():
+		return
+	var sul: bool=s.lay.terreno(SUL)=="f"
+	# A taboa da ponta do caminho fica em primeiro plano. Atenuar o
+	# corpo e a sombra juntos quando os pés passam pelo acesso inicial.
+	var perto: bool=exterior and not sul and s.pos.distance_to(Vector2(424,260))<24.0
+	taboa.modulate.a=0.23 if perto else 1.0
+	var minuto:=int(s.minute)
+	if _ultimo==[minuto,s.clima,sul,exterior]:
+		return
+	_ultimo=[minuto,s.clima,sul,exterior]
+	var noite:=Luzes.intensidade(minuto)
+	var energia:=0.29*noite+(0.11 if s.clima=="chuva" else 0.0)
+	claros[0].position=s._centro(SUL if sul else Vector2i(26,15))
+	claros[1].position=s._centro(Vector2i(21,17 if sul else 15))
+	for luz in claros:
+		luz.enabled=exterior and energia>0.001
+		luz.energy=energia

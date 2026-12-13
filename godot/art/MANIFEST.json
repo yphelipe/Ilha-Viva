@@ -22483,6 +22483,18 @@
    "status": "reprovado",
    "falha_tecnica": "Fundo opaco com cenário embutido.",
    "note": "One tiny upright cork fishing float used on a Madagascar farm pond. A slim bright vermilion tip on top, a single short i"
+  },
+  "rejeitados/art_candidatos__mm45__H2_lamparina_mm45/lamparina_mm45": {
+   "file": "art_rejeitados/art_candidatos__mm45__H2_lamparina_mm45/lamparina_mm45.png",
+   "w": 8,
+   "h": 14,
+   "sha256": "378b9cc3bf89dbf601f21b2a79141377d24cb66f915d1d631c1a356c67d83d14",
+   "pixellab_job": "H2_lamparina_mm45:sync",
+   "ledger_id": "H2_lamparina_mm45",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen (metodo MM06/MM08) [REJEITADO]",
+   "status": "rejeitado",
+   "note": "REJEITADO pelo verificador (1 item(ns) com falha): 24.4% dos pixels fora da paleta da familia (tolerancia 32, maximo 15%)"
   }
  },
  "verificacao_mm27": {
