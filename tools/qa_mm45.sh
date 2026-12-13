@@ -22,6 +22,15 @@ export OFICIOS51="$out/oficios51"
 mkdir -p "$OFICIOS51"
 provar oficios_mm51 OFICIOS_MM51_OK 1170x540
 provar circuito_receitas_mm51 COZINHA_CIRCUITOS
+for caso in convites_vila receitas_mm51; do
+    log="$out/$caso.log"
+    XDG_DATA_HOME="$dados/$caso" timeout 120 "$GODOT" --headless --path godot -s "res://scripts/tests/${caso}_tests.gd" 2>&1 | tee "$log"
+    grep -qx "${caso^^}_OK" "$log"
+    if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
+done
+for foto in 01_sem_rede 02_vazio 03_abastecido 04_lenha 05_montada 06_em_cura 07_retirada; do
+    test -s "$OFICIOS51/$foto.png"
+done
 python3 -B tools/test_meta_expansao_mm50.py
 export VISTA50="$out/secador"
 mkdir -p "$VISTA50"

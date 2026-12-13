@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM51 | Ofícios da ilha
+
+A bomba à direita do reservatório abastece até seis unidades por dois de energia com a mão livre. A prensa construída mostra o lote e a retirada. Quinze técnicas e nove convites ligam a rotina da fazenda ao comércio e às pessoas da vila. Veja [[MM51_OFICIOS]].
+
 ## MM50B | Sete dias na vila
 
 O quadro permite escolher entre cultivo e produção durante sete dias. O jogador recebe três adubos ou oito rações após concluir o desafio. O guia de insumos reage à disponibilidade no mundo. A banca mostra a escolha da véspera. [Percurso e medições](MM50B_SETE_DIAS.md).

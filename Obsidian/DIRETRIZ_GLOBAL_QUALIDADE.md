@@ -1,5 +1,9 @@
 # Diretriz global de qualidade | Stardew Valley melhorado
 
+## MM51 | Ofícios da ilha
+
+Conferir a leitura da prensa vazia, em cura e pronta na mesma escala. Conferir também o tanque antes e depois de bombear. Os quatro PNGs PixelLab estreiam em jogo e vieram do acervo. A bancada é uma composição de peças existentes. Veja [[MM51_OFICIOS]].
+
 ## MM50B | Sete dias na vila
 
 Validar os dois caminhos, expiração, estoque cheio, reabertura, duplo toque e alvos de coleta. O APK deve conter os dois originais PixelLab com uso demonstrado na banca e no pomar. [Percurso e medições](MM50B_SETE_DIAS.md).

@@ -1,5 +1,9 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## MM51 | Ofícios da ilha
+
+Se o cenário continua idêntico depois que o jogador investe, o avanço fica escondido no texto. Ao montar a prensa, a bancada substitui a pilha de lenha e o queijo passa a indicar a ocupação. Na vila, ler o convite e levar o item muda a conversa e pode antecipar o pedido da semana. Veja [[MM51_OFICIOS]].
+
 ## MM50B | Sete dias na vila
 
 Em 13/12/2026, o percurso da queijaria passou no Godot local 4.7.2 mas houve erros em can_process no motor 4.6.3 do CI 49136731433. A troca de página retirava o botão durante o evento. A correção adia a navegação até o fim do despacho e bloqueia o toque repetido. O teste confirma as duas condições e a volta à lista. Referência técnica em [Object.call_deferred](https://docs.godotengine.org/en/4.6/classes/class_object.html#class-object-method-call-deferred). [Percurso e medições](MM50B_SETE_DIAS.md).

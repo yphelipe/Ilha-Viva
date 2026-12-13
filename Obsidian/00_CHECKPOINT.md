@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM51 | Ofícios da ilha
+
+Código bdd1e30 sobre 1647272. A MM51 abre separada da instalação anterior para preservar a partida. Acompanhar exportação, abertura e peso real no Android antes de declarar a meta. Veja [[MM51_OFICIOS]].
+
 ## MM50B | Sete dias na vila
 
 Base 17412a4. Entraram o desafio opcional da praça, a localização de insumos e duas peças PixelLab da MM49. Sem débito de créditos. Os percursos locais passaram com os dois avatares. Expansão parcial, medir o APK desta revisão. [Percurso e medições](MM50B_SETE_DIAS.md).
