@@ -30,6 +30,25 @@ func conferir(nome:String):
 		await RenderingServer.frame_post_draw
 		assert(root.get_texture().get_image().save_png(pasta.path_join(nome+".png"))==OK)
 
+## A lista passou a ser paginada na MM56. Percorrer os botoes reais
+## garante que o destino ainda existe e pode ser escolhido pelo jogador.
+func rota_visivel(id: String) -> Button:
+	assert(menu.aba == "rotas")
+	for i in range(20):
+		var anterior: Button = menu.find_child("rotas_anterior",true,false) as Button
+		if anterior == null or anterior.disabled:
+			break
+		anterior.pressed.emit()
+	for i in range(20):
+		var rota: Button = menu.find_child("rota_" + id,true,false) as Button
+		if rota != null:
+			return rota
+		var proxima: Button = menu.find_child("rotas_proxima",true,false) as Button
+		if proxima == null or proxima.disabled:
+			break
+		proxima.pressed.emit()
+	return null
+
 func cozinha():
 	for id in ["truta","carpa","bagre"]:
 		var j:=F.new()
@@ -82,7 +101,8 @@ func rodar():
 	assert(s.para_dict()==pre_secador and s.guia.destino=="")
 	menu.find_child("secador_voltar",true,false).pressed.emit()
 	assert(menu.aba=="rotas" and menu._origem_rotas=="mapa")
-	assert(not menu.find_child("rota_secador",true,false).disabled)
+	var secador: Button = rota_visivel("secador")
+	assert(secador != null and not secador.disabled, "Rota do secador ausente ou desabilitada")
 	print("GUIA_SECADOR_OK")
 	for minuto in [360,719,720,1079,1080,1439,1440]:
 		s.minute=minuto
