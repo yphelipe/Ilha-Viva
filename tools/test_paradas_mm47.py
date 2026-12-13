@@ -5,7 +5,7 @@ import percurso_android_mm35 as rota
 
 
 class Parada(TestCase):
-    def testar(self, posicoes):
+    def simular(self, posicoes):
         movimentos = []
         logs = []
 
@@ -23,19 +23,19 @@ class Parada(TestCase):
         return movimentos
 
     def test_chegou(self):
-        self.assertEqual(self.testar([(215, 14)]), [1450])
+        self.assertEqual(self.simular([(215, 14)]), [1450])
 
     def test_paradas_reais(self):
         for y in (174.58, 168.18, 175.123):
-            self.assertEqual(self.testar([(y, 11), (215, 14)]), [1450, 900])
+            self.assertEqual(self.simular([(y, 11), (215, 14)]), [1450, 900])
 
     def test_amostra_antiga_nao_autoriza_cultivo(self):
         with self.assertRaisesRegex(AssertionError, "confirmação"):
-            self.testar([(175, 11), (175, None)])
+            self.simular([(175, 11), (175, None)])
 
     def test_ultrapassou(self):
         with self.assertRaisesRegex(AssertionError, "Ultrapassou"):
-            self.testar([(276, 18)])
+            self.simular([(276, 18)])
 
 
 if __name__ == "__main__":
