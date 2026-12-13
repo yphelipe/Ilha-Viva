@@ -22430,6 +22430,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "candidato",
    "note": "Chicken coop of warm weathered hardwood, long wall facing the viewer straight on in orthographic front elevation. Broad "
+  },
+  "candidatos/mm43/copa_citrus_mm43": {
+   "file": "art_candidatos/mm43/copa_citrus_mm43.png",
+   "w": 46,
+   "h": 55,
+   "sha256": "7cd542dd15ab4a3b8633fdb9e0b03b841e15ef07f3e8e20c6b2aab137232a6e5",
+   "pixellab_job": "H2_copa_citrus_mm43:sync",
+   "ledger_id": "H2_copa_citrus_mm43",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One mature Madagascar citrus orange tree without fruit, broad irregular asymmetric crown, lower branch on the left and a"
   }
  },
  "verificacao_mm27": {
