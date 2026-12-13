@@ -28,7 +28,7 @@ for caso in convites_vila receitas_mm51; do
     grep -qx "${caso^^}_OK" "$log"
     if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
 done
-for foto in 01_sem_rede 02_vazio 03_abastecido 04_lenha 05_montada 06_em_cura 07_retirada; do
+for foto in 01_sem_rede 02_vazio 03_abastecido 04_lenha 05_montada 06_em_cura 07_retirada 08_carta 09_bento 10_mochila 11_omelete; do
     test -s "$OFICIOS51/$foto.png"
 done
 python3 -B tools/test_meta_expansao_mm50.py
