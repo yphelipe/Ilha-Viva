@@ -6,6 +6,10 @@
 
 Ao acordar, leia até três recados por vez. O tempo de leitura pausa no menu. As mensagens de ontem saem quando começa o dia. Para dois vasos em estados diferentes, a instrução indica o número de cada vaso e a ação correspondente.
 
+### MM54 | Retomada em outro processo
+
+A janela fica vazia ao carregar uma carreira anterior à MM53. Na carreira nova, as sementes dos vasos não alteram o progresso de entrega. A consulta no Diário preserva a troca, o estado da prensa e o inventário. [Método e casos](MM54_RETOMADA_ENTRE_PROCESSOS.md).
+
 ## MM53 | A janela de Almir e a vida da vila
 
 13/12/2026. A colheita agora pode voltar à horta. Há dois vasos acessíveis pela mão na janela da casa. Uma unidade da mochila e duas regas em dias diferentes rendem três sementes após a segunda noite de cuidado. A janela registra seis variedades, respeita ausências e mostra o clima do lado de fora. Na vila, os moradores comentam o que fizeram com 25 combinações de presentes. Ver [[MM53_JANELA]].

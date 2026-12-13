@@ -4,6 +4,10 @@
 
 13/12/2026. Comparar meta cumprida e previsão de colheita sem contar o mesmo canteiro duas vezes. A orientação precisa levar a uma posição de trabalho. Repetir com prazo vencido, chuva, regador vazio, planta madura e outra rota manual. Não confundir os testes de geometria com aprovação artística. [Regras e provas](MM54_SETE_DIAS.md).
 
+### MM54 | Retomada em outro processo
+
+Testar o salvamento do editor com máquinas ocupadas e vasos plantados. Reabrir por outro processo e testar a transação seguinte, além de testar a pausa no Android. Registrar separadamente a validação de atualização e de fluidez no aparelho. [Método e casos](MM54_RETOMADA_ENTRE_PROCESSOS.md).
+
 ## MM53 | A janela de Almir e a vida da vila
 
 13/12/2026. Conferir o encaixe dos dois vasos no peitoril em todos os estágios e o alcance a partir do piso. A ação agrícola deve preceder o efeito, sem duplicar o gasto. O movimento da prensa, do tecido e das franjas conserva a geometria de toque e o apoio. Os recortes da prova local precisam ser confrontados com a captura da câmera. Sem novos créditos nesta etapa. Ver [[MM53_JANELA]].

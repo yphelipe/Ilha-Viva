@@ -6,6 +6,10 @@
 
 Os avisos de dois dias consecutivos se sobrepunham na captura da janela. A revisão da manhã reúne os recados em páginas de três linhas e limpa a data antiga. Testes de interface nas larguras 480, 540 e 585, com retorno à janela usando ambos os protagonistas.
 
+### MM54 | Retomada em outro processo
+
+A MM54 leu quatro gravações de teste em processos novos. Duas vieram da MM52 e duas já tinham vasos plantados. Passaram as duas rotas, o editor, o Diário e a proteção contra segunda recompensa. Ver também [resultado Android da MM52](MM52_ENTREGA.md). [Método e casos](MM54_RETOMADA_ENTRE_PROCESSOS.md).
+
 ## MM53 | A janela de Almir e a vida da vila
 
 13/12/2026. A MM53 reúne os vasos da casa, os gestos na horta, a prosa de Teo, Lúcia e Bento, a prensa, o vento nas redes e a bandeira da feira sobre a integração 317f72c. O percurso por toque passou com ambos os protagonistas. A versão de desenvolvimento 0.1.53 mantém a identidade do aplicativo. Testes com partidas separadas. A revisão visual e a validação Android são independentes desta etapa. Ver [[MM53_JANELA]].

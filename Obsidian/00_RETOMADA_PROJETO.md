@@ -1,5 +1,9 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
+## MM54 | Retomada em outro processo
+
+Retomar na ponta de `novo-rpg/mm17-android-boot-oficios-na-roca`, conferindo o último commit antes de qualquer mudança. A MM54 f60781d já inclui a MM52 e a MM53. Preservar o aplicativo único. Não retornar à MM40C registrada abaixo, não distribuir versões internas e não exigir testes no telefone de Yan. [Método e casos](MM54_RETOMADA_ENTRE_PROCESSOS.md).
+
 ## MM40C | Saída lateral diante de uma ave · 13/12/2026
 
 Retomar em `novo-rpg/mm40c-passagem`, com a revisão de jogo `7a0697f` e o pacote `com.ynoviq.fazenda.passagem40c`. Esta é a candidata posterior à MM40B. O toque no chão passa a considerar a posição real dos pés na saída. Se uma ave ocupa o centro da célula, o personagem pode usar uma faixa lateral livre antes de se alinhar ao destino. Portas, cercas e animais conservam as respectivas colisões. Um bloqueio novo durante a marcha ainda pode exigir outro toque.

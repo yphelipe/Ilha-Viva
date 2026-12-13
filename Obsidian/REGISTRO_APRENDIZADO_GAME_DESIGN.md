@@ -4,6 +4,10 @@
 
 13/12/2026. Um teste conferia a espécie e a umidade do canteiro sem comparar a posição. Reproduzido com um nabo fora da roça. A automação agora deriva o alvo do registro de parada e compara a célula antes da pausa, durante a pausa e na volta. A orientação de horta foi exercitada em 56 ações com deslocamento real da simulação. [Regras e provas](MM54_SETE_DIAS.md).
 
+### MM54 | Retomada em outro processo
+
+A pausa isolada não demonstra a leitura após encerramento. Nos quatro casos testados entre processos, a produção foi concluída sem duplicação e a janela distinguiu carreiras antigas de vasos já ocupados. Repetir o teste quando houver alteração de inventário, editor, janela, Diário ou quadro. [Método e casos](MM54_RETOMADA_ENTRE_PROCESSOS.md).
+
 ## MM53 | A janela de Almir e a vida da vila
 
 13/12/2026. Uma rotina determinística pode repetir o mesmo tipo de fala diariamente quando os incrementos de dia e visita somam um múltiplo do tamanho do ciclo. Agora a prova compara doze visitas por pessoa sob condições estáveis e mede as falas no diálogo real. O reencontro com Lúcia usa o histórico que a partida já guardava. Ver [[MM53_JANELA]].
