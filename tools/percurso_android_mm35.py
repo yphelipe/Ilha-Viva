@@ -1,4 +1,5 @@
 """Percurso por toques no emulador descartável da CI, com o próprio APK de debug."""
+from io import BytesIO
 import json
 import os
 import re
@@ -68,6 +69,64 @@ def caminhar_ate_roca(k):
     raise AssertionError("O analógico não alcançou a roça")
 
 
+def ferramenta_visivel(foto):
+    """Confere o alto e as duas laterais da seleção dourada em HUD._rect_slot."""
+    w, h = foto.size
+    k = h / 270
+    pixels = foto.convert("RGB").load()
+
+    def ouro(x, y):
+        r, g, b = pixels[round(x), round(y)]
+        return r >= 243 and abs(g - 209) <= 12 and abs(b - 64) <= 12
+
+    ativos = []
+    for i in range(7):
+        x = w / 2 + (i - 3) * 34 * k
+        # Slot de 32 px a 4 px da borda inferior, elevado 3 px se ativo.
+        topo = sum(ouro(x + dx*k, 232*k) for dx in range(-10, 11))
+        lados = [sum(ouro(x + dx*k, y*k) for y in range(238, 256)) for dx in (-15, 15)]
+        if topo >= 18 and min(lados) >= 15:
+            ativos.append(i)
+    return ativos[0] if len(ativos) == 1 else None
+
+
+def confirmar_ferramenta(pasta, tamanho, toque, indice, etapa):
+    w, h = tamanho
+    centro = w / (2 * (h / 270))
+    enviados = 0
+    anterior = None
+    for leitura in range(12):
+        imagem = adb("exec-out", "screencap", "-p")
+        with Image.open(BytesIO(imagem)) as foto:
+            assert foto.size == tamanho, foto.size
+            ativo = ferramenta_visivel(foto)
+        if ativo == indice:
+            (pasta / f"barra_{etapa}.png").write_bytes(imagem)
+            print("ANDROID_BARRA", etapa, indice, leitura, enviados, flush=True)
+            return
+        # Repetir apenas a seleção neutra da mão enquanto a animação bloqueia
+        # a troca. Tocar duas vezes nas sementes mudaria a cultura escolhida.
+        if ativo is not None and (enviados == 0 or (indice == 3 and anterior == ativo)):
+            toque(centro + (indice - 3)*34, 248)
+            enviados += 1
+        anterior = ativo
+        time.sleep(0.5)
+    (pasta / f"falha_barra_{etapa}.png").write_bytes(imagem)
+    raise AssertionError(f"Barra em {etapa}: esperava {indice}, recebeu {ativo}")
+
+
+def cultivar(pasta, tamanho, toque, tela):
+    w, h = tamanho
+    for indice, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
+        confirmar_ferramenta(pasta, tamanho, toque, indice, nome)
+        toque(w / (h / 270) - 40, 230)  # Um único A por ação.
+        tela(nome, 1.8)
+        if nome in ("lavrar", "regar"):
+            # O jogo só aceita a mão quando a animação termina. Isso impede
+            # tanto plantar durante o golpe quanto abrir o menu durante a rega.
+            confirmar_ferramenta(pasta, tamanho, toque, 3, "fim_" + nome)
+
+
 def ensaiar(pasta):
     if os.environ.get("GITHUB_ACTIONS") != "true" or adb("shell", "getprop", "ro.kernel.qemu").strip() != b"1":
         raise RuntimeError("Percurso reservado ao emulador de CI")
@@ -111,10 +170,7 @@ def ensaiar(pasta):
     # Conferir o nabo regado e os caminhos no save continua obrigatório.
     caminhar_ate_roca(k)
     tela("roca")
-    for i, nome in [(0, "lavrar"), (2, "plantar"), (1, "regar")]:
-        toque(centro - 102 + i*34, 248)
-        toque(2*centro - 40, 230)
-        tela(nome, 1.8)
+    cultivar(pasta, (w, h), toque, tela)
     if PACOTE in ("com.ynoviq.fazenda.quintal39b","com.ynoviq.fazenda.quintal40","com.ynoviq.fazenda.varanda40b","com.ynoviq.fazenda.passagem40c","com.ynoviq.fazenda.quintal41","com.ynoviq.fazenda.rotina42"):
         # No mesmo slot do nabo, testar modelo e toque individual antes da gravação.
         toque(2*centro - 20, 14)
