@@ -53,6 +53,7 @@ const DiarioOrigem = preload("res://scripts/ui/diario_origem.gd")
 const MapaIlha = preload("res://scripts/ui/mapa_ilha.gd")
 var mapa_base: Texture2D
 var _origem_rotas := "planejar"
+var rotas_pagina: int = 0
 var caminhos_alterados := false
 var gravar_caminhos: Callable
 const ABAS := [["mochila", "Mochila"], ["diario", "Diário"], ["mapa", "Mapa"], ["planejar", "Planejar"], ["pericias", "Perícias"], ["amigos", "Amigos"], ["aves", "Animais"], ["opcoes", "Opções"]]
@@ -1359,14 +1360,27 @@ func _rotas() -> void:
 	var aqui: String = sim.lay.regiao(sim.celula()).get("nome","") if sim.loc == "fazenda" else sim.loc.capitalize()
 	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Você está em " + aqui,Color(1,0.86,0.45))
 	Estilo.rotulo(corpo,fonte,Vector2(0,16),"Escolha um destino. A direção e a distância aparecem sob o relógio.")
-	var i := 0
-	for id in Guia.NOMES:
-		var pos := Vector2((i%4)*104,29+(i/4)*19)
-		var acao:=_ir.bind("redes") if id=="casa_redes" else _guiar.bind(id)
-		var b := Estilo.botao(corpo,fonte,pos,Vector2(100,18),Guia.NOMES[id],acao,false)
+	var ids: Array = Guia.NOMES.keys()
+	const CAP: int = 28
+	var paginas: int = maxi(1, ceili(float(ids.size()) / float(CAP)))
+	rotas_pagina = clampi(rotas_pagina, 0, paginas - 1)
+	var inicio: int = rotas_pagina * CAP
+	for i in range(inicio, mini(inicio + CAP, ids.size())):
+		var id: String = String(ids[i])
+		var local: int = i - inicio
+		var pos := Vector2((local % 4) * 104, 29 + int(local / 4) * 19)
+		var acao := _ir.bind("redes") if id=="casa_redes" else _guiar.bind(id)
+		var b := Estilo.botao(corpo, fonte, pos, Vector2(100,18), String(Guia.NOMES[id]), acao, false)
 		b.name = "rota_" + id
 		b.disabled = not (Guia.PARADAS.has(id) or sim.lay.mundo.get("destinos",{}).has(id))
-		i += 1
+	if paginas > 1:
+		var anterior: Button = Estilo.botao(corpo, fonte, Vector2(118,163), Vector2(80,18), "Anterior", _mudar_pagina_rotas.bind(-1), false)
+		anterior.name = "rotas_anterior"
+		anterior.disabled = rotas_pagina == 0
+		Estilo.rotulo(corpo, fonte, Vector2(207,167), "%d/%d" % [rotas_pagina + 1, paginas])
+		var proxima: Button = Estilo.botao(corpo, fonte, Vector2(255,163), Vector2(80,18), "Próxima", _mudar_pagina_rotas.bind(1), false)
+		proxima.name = "rotas_proxima"
+		proxima.disabled = rotas_pagina + 1 >= paginas
 	Estilo.botao(corpo,fonte,Vector2(174,-4),Vector2(108,19),"Feira das Marés",_ir.bind("mares"),false).name="abrir_mares"
 	var obra:={"inicio":"Obra do cais","base":"Cobrir secador","livre":"Secador","secando":"Secando","pronto":"Recolher no cais"}
 	var queijo:={"oficina":"Queijaria","livre":"Prensa livre","curando":"Queijo em cura","pronto":"Queijo pronto","cesta":"Entregar queijo"}
@@ -1374,6 +1388,10 @@ func _rotas() -> void:
 	Estilo.botao(corpo,fonte,Vector2(104,183),Vector2(100,20),queijo[sim.Queijaria.estado(sim)],_ir.bind("queijaria"),false,true).name="abrir_queijaria"
 	Estilo.botao(corpo,fonte,Vector2(208,183),Vector2(100,20),"Parar orientação",func() -> void: _guiar(""),false).name = "parar_rota"
 	Estilo.botao(corpo,fonte,Vector2(312,183),Vector2(100,20),"Voltar",func() -> void: _ir(_origem_rotas),false).name = "voltar_rotas"
+
+func _mudar_pagina_rotas(delta: int) -> void:
+	rotas_pagina = maxi(0, rotas_pagina + delta)
+	_ir("rotas")
 
 func _guiar(id: String) -> void:
 	sim.guia.definir(sim,id)
