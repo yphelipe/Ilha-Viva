@@ -22470,6 +22470,19 @@
    "status": "reprovado",
    "decisao_mm44": "Jarbas. Retalho alaranjado sem junção com a água superior. Fora do APK e de referências.",
    "note": "One open-sided small lean-to shelter for hens. A shallow single slope roof of muted terracotta tiles with a thick shaded"
+  },
+  "candidatos/mm45/boia_mm45": {
+   "file": "art_candidatos/mm45/boia_mm45.png",
+   "w": 14,
+   "h": 14,
+   "sha256": "257a5cf398ec7ee94309396657ac10b0389d607d6a404c8773b74908a923acc7",
+   "pixellab_job": "H2_boia_mm45:sync",
+   "ledger_id": "H2_boia_mm45",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixen (metodo MM06/MM08)",
+   "status": "reprovado",
+   "falha_tecnica": "Fundo opaco com cenário embutido.",
+   "note": "One tiny upright cork fishing float used on a Madagascar farm pond. A slim bright vermilion tip on top, a single short i"
   }
  },
  "verificacao_mm27": {
