@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM43J | Manejo sem ações acidentais · 13/12/2026
+
+Após recolher ovos, alimentar ou iniciar uma incubação, o botão A ignora um toque repetido no mesmo alvo por 0,30 segundo. O jogador continua livre para andar. A coleta informa quantos ovos ou laranjas entraram na mochila. O cocho reconhece até um único pintinho alimentado. [Decisão, ensaios e limite da avaliação](MM43J_MANEJO.md).
+
 ## MM40C | Saída lateral diante de uma ave · 13/12/2026
 
 Retomar em `novo-rpg/mm40c-passagem`, com a revisão de jogo `7a0697f` e o pacote `com.ynoviq.fazenda.passagem40c`. Esta é a candidata posterior à MM40B. O toque no chão passa a considerar a posição real dos pés na saída. Se uma ave ocupa o centro da célula, o personagem pode usar uma faixa lateral livre antes de se alinhar ao destino. Portas, cercas e animais conservam as respectivas colisões. Um bloqueio novo durante a marcha ainda pode exigir outro toque.

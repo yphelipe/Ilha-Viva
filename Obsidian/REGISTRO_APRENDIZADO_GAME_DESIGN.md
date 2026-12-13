@@ -2,6 +2,10 @@
 
 Cada registro deve conter data, fonte, fato observado, inferência, decisão/teste e veredito. Regras de Yan são superiores às propostas técnicas; não se confundir aprendizado documental com treino do modelo.
 
+## 13/12/2026 | MM43J | Segundo toque na mesma porta
+
+Os testes detectaram duas ações sucessivas a partir de dois toques completos em A, embora o controle já impedisse dois dedos simultâneos. O segundo gesto pegava a função que acabara de surgir. A proteção local de 0,30 segundo preservou o estoque no toque de 100 ms e permitiu a alimentação aos 350 ms. Repetir o cenário em um Android físico antes de fixar a sensibilidade. [Evidência e condições](MM43J_MANEJO.md).
+
 ## 08/12/2026 | MM09 | v1.0
 - Pesquisa: entrevistas PC Gamer 2016, Apple, Game Developer 2017 e NPR 2024; descrição e changelog oficiais Stardew; MDA; FAO; Godot; acessibilidade. Ver corpus da skill.
 - Princípios aprendidos: iterar com prova, pensar em sensação de pertencimento, repetir com progresso, evitar incentivos que tornam atividades obrigatórias, não confundir volume com profundidade. Aplicação: loops, decisões, modelo de economia, ciência e arte/engenharia juntos.
