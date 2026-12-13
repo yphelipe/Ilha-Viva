@@ -1,0 +1,30 @@
+name: MM58 PixelLab fila segura sem rede
+on:
+  push:
+    branches:
+      - novo-rpg/mm58-pixellab-arte-costa
+    paths:
+      - tools/mm58_pixellab_fila.json
+      - tools/mm58_pixellab_produzir.py
+      - ledger/pixellab_ledger.json
+      - .github/workflows/mm58-pixellab-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conferir-fila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar categorias e gasto previsto sem acessar PixelLab
+        run: |
+          python -m py_compile tools/mm58_pixellab_produzir.py
+          python tools/mm58_pixellab_produzir.py --validar
+          test -f tools/gen_sprite.py
+          test -f tools/pl_fluxo.py
+          test -f tools/ativos_referencia.json
+          test -f tools/bloqueio_interiores.json
