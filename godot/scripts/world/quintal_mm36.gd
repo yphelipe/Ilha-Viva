@@ -10,12 +10,12 @@ const PORTA := Vector2i(7, 7)
 const ORIGEM := AREA.position * T - Vector2i(8, 8)
 const CAPACHO := Rect2i(108, 176, 41, 16)
 
-static func montar(terreno: Node2D, lay: Object) -> void:
+static func montar(terreno: Node2D, lay: Object, materiais: Dictionary = {}) -> void:
 	if terreno.has_node("Quintal") or lay.gatilho(PORTA).get("tipo") != "entrar_casa":
 		return
 	var tamanho := (AREA.size + Vector2i.ONE) * T
 	var piso := Image.create(tamanho.x, tamanho.y, false, Image.FORMAT_RGBA8)
-	_assentar(piso, lay, Materiais.carregar().get("praca", {}))
+	_assentar(piso, lay, (materiais if not materiais.is_empty() else Materiais.carregar()).get("praca", {}))
 	_soleira(piso)
 	var quintal := Sprite2D.new()
 	quintal.name = "Quintal"
@@ -49,6 +49,9 @@ static func _assentar(piso: Image, lay: Object, pedras: Dictionary) -> void:
 	var composteira := Vector2i(14, 8)
 	if lay.gatilho(composteira).get("tipo") == "composteira" and lay.gatilho(Vector2i(18, 7)).get("tipo") == "galinheiro":
 		_faixa(lay, piso_de_pedra, Rect2i(composteira, Vector2i(5, 1)))
+	# Uma pedra de transição em cada curva, sem tapar a bifurcação.
+	for c in [Vector2i(6,10),Vector2i(9,9),Vector2i(10,9),Vector2i(13,8),Vector2i(17,9),Vector2i(18,9),Vector2i(18,10)]:
+		_faixa(lay, piso_de_pedra, Rect2i(c, Vector2i.ONE))
 	# Mesma ordem dos quatro cantos do terreno em grade dupla.
 	for y in range(AREA.position.y, AREA.end.y + 1):
 		for x in range(AREA.position.x, AREA.end.x + 1):
@@ -57,7 +60,7 @@ static func _assentar(piso: Image, lay: Object, pedras: Dictionary) -> void:
 			for c in [v - Vector2i.ONE, v + Vector2i.UP, v + Vector2i.LEFT, v]:
 				chave += "u" if piso_de_pedra.has(c) else "l"
 			if chave != "llll":
-				piso.blit_rect(pedras[chave], Rect2i(0, 0, T, T), (v - AREA.position) * T)
+				piso.blend_rect(pedras[chave], Rect2i(0, 0, T, T), (v - AREA.position) * T)
 
 static func _soleira(piso: Image) -> void:
 	# A trama é a mesma vista ao entrar na casa. O fundo plano entre as

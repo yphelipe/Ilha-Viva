@@ -769,7 +769,7 @@ oficina = mapa["salas"]["oficina"]
 torno = next(o for o in oficina["objetos"] if o["id"] == "torno")
 oficina.setdefault("gatilhos", []).append({"tipo":"torno", "cells":torno["bloqueia"]})
 # MM33-J3: capim de manejo em áreas de circulação já existentes.
-_pastagem_mm33 = {"aves": [[19,11],[25,8],[23,12],[21,8],[23,9],[19,8],[21,10],[21,12]], "zebu": [[63,22],[77,23],[70,21],[67,23],[74,21],[72,23],[65,21],[61,22],[67,21],[72,21],[76,21],[75,23]]}
+_pastagem_mm33 = {"aves": [[19,11],[25,8],[23,12],[24,10],[23,9],[19,8],[21,10],[21,12]], "zebu": [[63,22],[77,23],[70,21],[67,23],[74,21],[72,23],[65,21],[61,22],[67,21],[72,21],[76,21],[75,23]]}
 for _grupo, _coords in _pastagem_mm33.items():
     for _i, (_x, _y) in enumerate(_coords):
         _id = f"pastagem_{_grupo}_{_i}"

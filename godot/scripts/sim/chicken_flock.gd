@@ -9,6 +9,9 @@ const Rotina = preload("res://scripts/sim/rotina_animais.gd")
 const T: int = Defs.TILE
 const SEP: float = 10.0
 const DIRS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
+var acesso: Vector2i
+var forrageira := -1
+var forragem: Array[Vector2i] = []
 var lay: Object
 var cells: Array[Vector2i] = []
 var allowed: Dictionary = {}
@@ -20,6 +23,7 @@ func _init(layout: Object) -> void:
 	for o in lay.objects:
 		if String(o.tipo) != "galinheiro":
 			continue
+		acesso = Vector2i(int(o.x)+4,int(o.y)+1)
 		# Terreiro relativo ao galinheiro: não atravessar caminhos, água,
 		# construções ou objetos sólidos, mesmo quando o herói está na casa.
 		for y in range(int(o.y) + 1, int(o.y) + 6):
@@ -46,6 +50,9 @@ func _init(layout: Object) -> void:
 					fila.append(n)
 		if fila.size() > cells.size():
 			cells = fila
+	if acesso in cells:
+		cells.erase(acesso)
+		cells.push_front(acesso)
 	for c in cells:
 		allowed[c] = true
 
@@ -64,8 +71,13 @@ func pe_livre(p: Vector2) -> bool:
 	return true
 
 func separado(p: Vector2, id: int) -> bool:
+	# Uma ave recolhida já não ocupa o terreiro. A saída, ao contrário,
+	# exige testar de novo o espaço compartilhado na portinhola.
+	return (id < birds.size() and id >= 0 and birds[id].abrigada) or _espaco_externo(p,id)
+
+func _espaco_externo(p: Vector2, id: int) -> bool:
 	for b in birds:
-		if int(b.id) != id and p.distance_to(b.pos) < SEP:
+		if not b.abrigada and int(b.id) != id and p.distance_to(b.pos) < SEP:
 			return false
 	return true
 
@@ -79,15 +91,10 @@ func sync(n: int, ocupadas: Array = []) -> bool:
 		var id: int = birds.size()
 		var achou: bool = false
 		for c in cells:
-			var reservada: bool = false
-			for b in birds:
-				if b.home == c:
-					reservada = true
-					break
 			var p: Vector2 = centro(c)
-			if reservada or not pe_livre(p) or not separado(p, id) or Pegada.conflita(Pegada.ave(p), ocupadas):
+			if not pe_livre(p) or not separado(p, id) or Pegada.conflita(Pegada.ave(p), ocupadas):
 				continue
-			birds.append({"id": id, "home": c, "pos": p, "rota": [], "espera": 0.3 + float(id) * 0.22,
+			birds.append({"id": id, "home": acesso, "abrigada": false, "pos": p, "rota": [], "espera": 0.3 + float(id) * 0.22,
 				"ciclo": 0, "flip": false, "repouso": false, "estado": "parada", "fase": "pasto"})
 			achou = true
 			break
@@ -145,16 +152,36 @@ func _planejar(b: Dictionary, repouso: bool, ocupadas: Array, corpos: Array) -> 
 	if repouso:
 		b.rota = _rota(cell(b.pos), b.home, int(b.id), ocupadas, corpos)
 		return
+	if b.id == forrageira:
+		for alvo in forragem:
+			if cell(b.pos) == alvo:
+				return
+			b.rota = _rota(cell(b.pos), alvo, b.id, ocupadas, corpos)
+			if not b.rota.is_empty():
+				return
 	for i in range(cells.size()):
 		b.ciclo += 1
 		var k: int = posmod(int(b.id) * 11 + int(b.ciclo) * 7 + i, cells.size())
 		var c: Vector2i = cells[k]
-		if c == cell(b.pos):
+		if c == cell(b.pos) or c == acesso:
 			continue
 		var caminho: Array = _rota(cell(b.pos), c, int(b.id), ocupadas, corpos)
 		if not caminho.is_empty():
 			b.rota = caminho
 			return
+
+## Só a adulta da vez recebe uma rota de alimentação. O débito
+## pertence a Pastagem.tick, inclusive se a foice chegar antes.
+func buscar_pasto(s: Object, habilitada: bool) -> void:
+	forrageira = -1
+	forragem.clear()
+	if not habilitada or s.alimentadas >= s.galinhas:
+		return
+	forrageira = posmod(s.alimentadas+s.day-1,s.galinhas)
+	for c in cells:
+		var id: String = lay.recurso_ferramenta_em(c)
+		if id.begins_with("pastagem_aves_") and s.recurso_disponivel(id):
+			forragem.append(c)
 
 func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao: int = -1, corpos: Array = []) -> void:
 	if not is_finite(dt) or dt <= 0.0 or cells.is_empty():
@@ -169,7 +196,14 @@ func tick(dt: float, minuto: float, clima: String, ocupadas: Array = [], estacao
 			b.repouso = repouso
 			b.rota.clear()
 			b.espera = 0.0
+		# O interior não reserva chão exterior. Reentrar pela mesma
+		# portinhola, uma por vez, só depois de liberar a pegada.
+		if b.abrigada:
+			if repouso or not _espaco_externo(b.pos,b.id) or not _livre_dinamico(b.pos,ocupadas,corpos):
+				continue
+			b.abrigada = false
 		if repouso and b.pos.distance_to(centro(b.home)) < 0.01:
+			b.abrigada = true
 			b.estado = "descansando"
 			continue
 		if float(b.espera) > 0.0:

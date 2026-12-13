@@ -9,6 +9,8 @@ const Apoio = preload("res://scripts/world/apoio_solo.gd")
 const Avatares = preload("res://scripts/sim/avatares.gd")
 const SalaModular = preload("res://scripts/world/sala_modular.gd")
 const PisoRural = preload("res://scripts/world/piso_rural.gd")
+const Servico = preload("res://scripts/world/servico_quintal.gd")
+var _servico: Servico
 const Quintal = preload("res://scripts/world/quintal_mm36.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
@@ -27,6 +29,8 @@ var terreno: Node2D
 const SoloCanteiro = preload("res://scripts/world/solo_canteiro.gd")
 var solo_canteiro: SoloCanteiro
 var mira_solo: Node2D
+var _golpe := Vector2i(-1,-1)
+var _pulso := 0.0
 var mundo: Node2D                 # filhos ordenados por Y (objetos, jogador, animais)
 var jogador: Sprite2D
 var ninfeias: Node2D
@@ -226,7 +230,7 @@ func iniciar(s: Object) -> void:
 	terreno.material.set_shader_parameter("dimensoes",Vector2(sim.lay.w*T,sim.lay.h*T))
 	terreno.draw.connect(_desenha_terreno)
 	add_child(terreno)
-	Quintal.montar(terreno, sim.lay)
+	Quintal.montar(terreno, sim.lay, _acabamentos())
 	# As folhas da lagoa flutuam sobre a água. A tinta do capim seco e da
 	# estrada não deve atingir a flor nem transformar as folhas em barro.
 	ninfeias = Node2D.new()
@@ -313,6 +317,8 @@ func iniciar(s: Object) -> void:
 		if String(o.tipo) in ["flor", "flor2", "girassol"]:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
+	_servico = Servico.new()
+	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -457,8 +463,15 @@ func _compoe_grama(L: Object) -> ImageTexture:
 
 ## Acabamentos distintos da terra comum. A base inferior transparente preserva
 ## o PixelLab original entre as regioes. Com familia pendente, nada e desenhado.
+var _materiais_piso := {}
+
+func _acabamentos() -> Dictionary:
+	if _materiais_piso.is_empty():
+		_materiais_piso = MateriaisTerreno.carregar()
+	return _materiais_piso
+
 func _assa_materiais(L: Object, base: Image) -> void:
-	var familias: Dictionary = MateriaisTerreno.carregar()
+	var familias: Dictionary = _acabamentos()
 	for classe in familias:
 		var mats: Dictionary = familias[classe]
 		var upper: Callable = func(c: Vector2i) -> bool: return L.material_terreno(c) == classe
@@ -473,9 +486,15 @@ func _assa_materiais(L: Object, base: Image) -> void:
 ## Terra (caminho e canteiro) e agua da lagoa assadas na textura estatica, na MESMA ordem em que eram desenhadas (por tile: terra e depois agua).
 func _assa_terra_agua(L: Object, base: Image) -> void:
 	var pisos := PisoRural.new()
-	var dirt: Callable = func(c: Vector2i) -> bool:
-		var t: String = L.terreno(c)
-		return t == "p" or t == "f" or (t=="g" and _acostamento(L,c))      # canteiro = terra nua (le como lavoura antes de lavrar)
+	# Cada célula participa de quatro vértices. Avaliar vizinhança só uma vez.
+	var terra := {}
+	for y in L.h:
+		for x in L.w:
+			var c := Vector2i(x,y)
+			var t: String = L.terreno(c)
+			if t in ["p","f"] or (t == "g" and _acostamento(L,c)):
+				terra[c] = true
+	var dirt: Callable = func(c: Vector2i) -> bool: return terra.has(c)      # canteiro = terra nua (le como lavoura antes de lavrar)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
 	for j in range(L.h + 1):
 		for i in range(L.w + 1):
@@ -740,7 +759,14 @@ func _sincroniza_cultivos() -> void:
 		if no == null:
 			no = _muda_canteiro(c)
 			cultivos_nodes[c] = no
-		_fase_canteiro(no.get_child(0), tx)
+		var sp: Sprite2D = no.get_child(0)
+		_fase_canteiro(sp, tx)
+		# A peça adulta de 26×28 inclui um monte de argila nas linhas
+		# 21..27. Assentar só o caule sobre a terra real, sem alterar o PNG.
+		sp.region_enabled = cu == "mandioca" and int(st.idade) >= dias
+		if sp.region_enabled:
+			sp.region_rect = Rect2(0,0,tx.get_width(),21)
+		sp.offset.y = 7 if sp.region_enabled else 0
 	for c in cultivos_nodes.keys():
 		if not vivos.has(c):
 			cultivos_nodes[c].queue_free()
@@ -977,8 +1003,17 @@ func _desenha_mira_solo() -> void:
 		var destino := Rect2(d * (Vector2.ONE * T - canto), canto)
 		mira_solo.draw_texture_rect_region(tx, destino, origem)
 
+func confirmar_golpe(c: Vector2i) -> void:
+	_golpe = c
+	_pulso = 0.16
+
 func _atualizar_mira_solo() -> void:
 	var c: Vector2i = sim.alvo()
+	if _pulso > 0 and _golpe == c and foco_camera == null and sim.loc == "fazenda":
+		mira_solo.visible = true
+		mira_solo.position = Vector2(c*T)
+		mira_solo.modulate = Color(1.7,1.55,1.12,1.0)
+		return
 	mira_solo.visible = foco_camera == null and sim.alvo_agricola(c)
 	if not mira_solo.visible:
 		return
@@ -993,6 +1028,7 @@ func atualizar(dt: float) -> void:
 	_passo = fase_passo(_rig_jogador(),_passo,_ultimo_pe.distance_to(sim.pos)) if _andando and sim.loc==_local_pe else 0.0
 	_ultimo_pe = sim.pos
 	_local_pe = sim.loc
+	_pulso = maxf(0.0,_pulso-dt)
 	if _anim_acao != "":
 		_anim_t += dt
 		if _contato_em >= 0.0 and _anim_t >= _contato_em:
@@ -1008,7 +1044,13 @@ func atualizar(dt: float) -> void:
 	if tx != null:
 		jogador.offset = Apoio.deslocamento_acao(tx, _rig_jogador(), String(sim.facing)) if _anim_acao != "" else Apoio.deslocamento(tx)
 	jogador.position = pos_visual(sim.pos).round()
+	for planta in cultivos_nodes.values():
+		var d: Vector2 = planta.position - jogador.position
+		var corpo: Sprite2D = planta.get_child(0)
+		var cobre: bool = sim.loc == "fazenda" and d.y > 0 and d.y < -corpo.position.y - corpo.offset.y and absf(d.x) < 13
+		planta.modulate.a = move_toward(planta.modulate.a, 0.44 if cobre else 1.0, dt * 6.0)
 	paisagem.atualizar(jogador.position,sim.loc == "fazenda",dt)
+	_servico.atualizar(sim)
 	_atualiza_galinhas(dt)
 	_atualiza_rebanho()
 	_atualiza_moradores(dt)
@@ -1370,7 +1412,7 @@ func _atualiza_galinhas(dt: float) -> void:
 	# O relogio e a circulacao avancam uma unica vez, na FarmSim.
 	for i in range(_galinhas.size()):
 		var g: Dictionary = _galinhas[i]
-		g.no.visible = _exterior_visivel() and i < _bando.birds.size()
+		g.no.visible = _exterior_visivel() and i < _bando.birds.size() and not _bando.birds[i].abrigada
 		if i >= _bando.birds.size():
 			continue
 		var ave: Dictionary = _bando.birds[i]
