@@ -15,6 +15,7 @@ var lamparina:PointLight2D
 var base:Sprite2D
 
 var capim:Node2D
+var touceira:Node2D
 
 static func _regiao(pai:Node2D,tx:Texture2D,x:int,y:int,r:=Rect2i())->Sprite2D:
 	var p:=Sprite2D.new()
@@ -64,6 +65,7 @@ func montar(w:Object,s:Object):
 	var fibra:=Art.tex("sprites/teo_int_cesto")
 	_regiao(mesa,fibra,-17,-21,Rect2i(1,9,16,9))
 	capim=w.objetos_nodes.get("capim_p3")
+	touceira=w.objetos_nodes.get("capim_p1")
 	cesto=cesta_em(mesa,lote)
 	cesto.position=Vector2(0,-26)
 	carga=cesta_em(w.jogador,[])
@@ -90,6 +92,9 @@ func atualizar(s:Object,exterior:bool,acao:bool):
 	if capim!=null:
 		var distancia:Vector2=s.pos-Vector2(408,88)
 		capim.modulate.a=0.26 if absf(distancia.x)<21 and absf(distancia.y)<20 else 1.0
+	if touceira!=null and touceira.visible:
+		var frente:Vector2=Vector2(376,112)-s.pos
+		touceira.modulate.a=0.30 if frente.y>0 and frente.y<31 and absf(frente.x)<20 else 1.0
 	var estado:=Frutos.estado(s)
 	for p in lote:
 		p.visible=estado=="mesa"

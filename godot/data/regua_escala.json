@@ -793,6 +793,11 @@
    ],
    "exemplo": "MM48: area alfa da faixa de fibra aprovada de 92 x 14 px sobre os apoios do galpao"
   },
+  "estandarte": {
+   "h": [28, 36],
+   "w": [16, 24],
+   "exemplo": "Mastro de feira com pano lateral, mesmo porte do poste de amarração. Centro no mastro, não no pano."
+  },
   "moirao_de_amarra": {
    "h": [
     28,
@@ -1064,6 +1069,9 @@
   "sprites/malha_pendente_mm48": "varal",
   "sprites/fibra_redes_mm48": "faixa_beiral_redes",
   "sprites/moita_salina_mm48": "arbusto_florido",
+  "sprites/capim_limao_mm49": "capim_alto",
+  "sprites/respiga_seca_mm49": "capim_alto",
+  "sprites/estandarte_colheita_mm49": "estandarte",
   "sprites/moirao_amarra_mm48": "moirao_de_amarra"
  },
  "regras": {

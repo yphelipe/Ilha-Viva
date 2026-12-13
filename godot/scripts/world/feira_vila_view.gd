@@ -24,6 +24,8 @@ var pote:Sprite2D
 var geleia:Sprite2D
 var cesta:Node2D
 var placa:Sprite2D
+var placa_oeste:Sprite2D
+var estandarte:Sprite2D
 var produto_exposto:=""
 
 func _por(pai:Node2D,tx:Texture2D,x:int,y:int,r:=Rect2i())->Sprite2D:
@@ -85,6 +87,17 @@ func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 		p.hide()
 		produtos[nome]=p
 	geleia=_por(caixa,vidro,15,-7)
+	# A haste ocupa exatamente o suporte da placa. O pano se projeta para
+	# oeste sobre o caminho, sem acrescentar um obstáculo nem um serviço.
+	if objetos.has("placa_povoado"):
+		var marco:Node2D=objetos.placa_povoado
+		placa_oeste=marco.get_child(-1)
+		var eixo:=roundi(placa_oeste.position.x+placa_oeste.texture.get_width()*0.5)
+		var tecido:=Art.tex("sprites/estandarte_colheita_mm49")
+		# O pé opaco mede três pixels nas colunas 18 a 20 do original.
+		estandarte=_por(marco,tecido,eixo-19,-tecido.get_height())
+		marco.move_child(estandarte,placa_oeste.get_index())
+		estandarte.hide()
 	luz=PointLight2D.new()
 	luz.texture=Luzes.textura()
 	luz.texture_scale=0.9
@@ -104,6 +117,11 @@ func atualizar(s:Object,exterior:bool):
 		return
 	luz.energy=0.48*forca
 	var n:=Frutos.estoque(s)
+	if estandarte!=null:
+		estandarte.visible=n>0
+		placa_oeste.visible=n==0
+		if n>0:
+			_ceder(estandarte,s.pos,estandarte.texture.get_width(),estandarte.texture.get_height())
 	for i in laranjas.size():
 		laranjas[i].visible=i<n
 	cesta.visible=Frutos.estado(s)!="vendido"

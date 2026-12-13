@@ -310,6 +310,10 @@ func iniciar(s: Object) -> void:
 		if spec.is_empty():
 			continue
 		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
+		# Um único recurso da foice. O ciclo do layout controla também a sombra.
+		var capim_pomar:bool = o.id == "capim_p1"
+		if capim_pomar:
+			tx = Art.tex("sprites/capim_limao_mm49")
 		if tx == null:
 			continue
 		var sp: Sprite2D = Sprite2D.new()
@@ -323,12 +327,13 @@ func iniciar(s: Object) -> void:
 		else:
 			sp.position = Vector2(float(int(o.x) * T) + float(spec.get("ox", 0)), base_y - h)
 		sp.y_sort_enabled = false
-		_variar(sp, o, w)
+		if not capim_pomar:
+			_variar(sp, o, w)
 		if o.has("flip"):
 			sp.flip_h = bool(o.flip)
 		if o.has("tom"):
 			sp.modulate = Color(float(o.tom[0]), float(o.tom[1]), float(o.tom[2]))
-		if o.tipo == "pomar":
+		if o.tipo == "pomar" or capim_pomar:
 			# Folha perene. Os frutos ficam visíveis contra a copa no outono.
 			sp.material = materiais_regionais[2]
 		elif String(o.tipo) in Paisagem.SAZONAIS or o.tipo in ["taboa","junco","capim_alto","samambaia"]:

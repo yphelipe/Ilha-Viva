@@ -34,6 +34,9 @@ func rodar():
 	assert(feira.cobertura.texture.get_size()==Vector2(46,14))
 	assert(feira.cobertura.global_position==Vector2(53*16+3,19*16-46))
 	assert(feira.caixa.global_position==Vector2(44*16,18*16-23))
+	assert(feira.placa_oeste==w.objetos_nodes.placa_povoado.get_child(-1))
+	assert(feira.estandarte.texture.get_size()==Vector2(21,34))
+	assert(feira.estandarte.global_position+Vector2(19,34)==Vector2(664,320))
 	for id in ["vbanco2","vpoco"]:
 		sem_sobreposicao(feira.banca,w.objetos_nodes[id].get_child(-1))
 	for x in range(53,56):
@@ -70,6 +73,13 @@ func rodar():
 		w.atualizar(0.25)
 		var n:=2 if cena=="cheia" else 1 if cena=="ultima" else 0
 		assert(feira.laranjas[0].visible==(n>0) and feira.laranjas[1].visible==(n==2))
+		assert(feira.estandarte.is_visible_in_tree()==(n>0))
+		assert(feira.placa_oeste.is_visible_in_tree()==(n==0))
+		var poste:=Vector2i(41,19)
+		assert(s.lay.objeto_em(poste)=="placa_povoado" and s.lay.bloqueada(poste))
+		assert(s.lay.gatilho(poste).is_empty())
+		for direcao in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+			assert(not s.lay.bloqueada(poste+direcao))
 		assert(feira.cesta.visible==(cena!="esgotada"))
 		assert(feira.pote.visible==(n==2))
 		assert(feira.geleia.visible==(s.day==69))
@@ -78,6 +88,19 @@ func rodar():
 		assert((feira.banca.modulate.a<0.5)==(cena=="costas"))
 		if not pasta.is_empty():
 			await foto("vila_"+cena,CAM)
+	# A passagem sob o pano a oeste é livre e o corpo reaparece diante
+	# da placa. O estoque continua intacto ao passar pelo marco.
+	s.pos=F._centro(Vector2i(40,19))
+	st[FV.INICIO]=s.day
+	st[FV.FASE]=FV.Etapa.UMA
+	w.atualizar(0.25)
+	assert(s._pe_livre(s.pos) and feira.estandarte.modulate.a<0.5)
+	s.pos=F._centro(Vector2i(41,20))
+	w.atualizar(0.25)
+	assert(s._pe_livre(s.pos) and feira.estandarte.modulate.a==1.0)
+	assert(FV.estoque(s)==1)
+	st.erase(FV.INICIO)
+	st.erase(FV.FASE)
 	# As frutas e o pedido ficam inteiros sobre as duas faixas de toque ao
 	# sul. A edificação não muda com o estado da venda.
 	for p in feira.laranjas:

@@ -116,6 +116,50 @@ func ampliar() -> void:
 	conferir(8,0)
 	assert(m.world.varanda.pontos.galinheiro.janela.visible and not m.world._servico.abertura.visible)
 
+func compostagem() -> void:
+	var srv = m.world._servico
+	var respiga: Sprite2D = srv.terreiro.respiga
+	assert(respiga.global_position == Vector2(237,112) and respiga.scale == Vector2.ONE)
+	for x in [14,15]:
+		assert(s._pe_livre(F._centro(Vector2i(x,9)),[]))
+		assert(s.lay.gatilho(Vector2i(x,8)).tipo == "composteira")
+	s.composto.cama = F.Compostagem.CUSTO
+	s.composto.residuos = F.Compostagem.CUSTO
+	await preparar(Vector2i(14,9))
+	s.facing = "cima"
+	assert(not respiga.visible and s.contexto().tipo == "iniciar_composto")
+	assert(s.usar().ok and s.composto.cama == 0 and s.composto.residuos == 0)
+	for noite in F.Compostagem.NOITES:
+		reabrir(8,0)
+		assert(s.estado_composteira() == "ativa" and respiga.is_visible_in_tree())
+		assert(s.composto.noites == F.Compostagem.NOITES - noite)
+		s.dormir(false)
+		s.loc = "fazenda"
+		s.pos = F._centro(Vector2i(15,9))
+		s.facing = "cima"
+	reabrir(8,0)
+	assert(s.estado_composteira() == "pronta" and respiga.is_visible_in_tree())
+	srv.mostrar_exterior(false,s)
+	assert(not respiga.visible)
+	srv.mostrar_exterior(true,s)
+	await preparar(Vector2i(15,10))
+	s.facing = "cima"
+	assert(s.recolher_composto().motivo == "longe")
+	clique(Vector2(237,96))
+	assert(s.composto.pronto == F.Compostagem.RENDIMENTO and respiga.visible)
+	await preparar(Vector2i(15,9))
+	s.facing = "cima"
+	assert(s.contexto().tipo == "recolher_adubo")
+	s.inv.adubo = MAX_PILHA
+	assert(s.usar().motivo == "limite_quantidade")
+	reabrir(8,0)
+	assert(respiga.visible and s.inv.adubo == MAX_PILHA)
+	s.inv.adubo = 0
+	assert(s.usar().ok and not s.usar().ok)
+	reabrir(8,0)
+	assert(not respiga.visible and s.inv.adubo == F.Compostagem.RENDIMENTO)
+	print("RESPIGA_MM49_OK ",s.avatar)
+
 func rodar() -> void:
 	for pessoa in ["feminino","masculino"]:
 		arquivo = "user://mm49_terreiro_" + pessoa + ".json"
@@ -146,6 +190,7 @@ func rodar() -> void:
 		s.loc = "fazenda"
 		s.pos = F._centro(Vector2i(18,10))
 		reabrir(8,0)
+		await compostagem()
 		m.queue_free()
 		await process_frame
 		if pessoa == "feminino":

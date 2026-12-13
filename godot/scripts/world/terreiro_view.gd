@@ -11,9 +11,19 @@ var obra_ninho: Node2D
 var obra_saida: Node2D
 var alpendre: Node2D
 var porcao: Sprite2D
+var respiga: Sprite2D
 var _frente: Node2D
 
 func montar(servico: Object, mundo: Node2D) -> void:
+	# O feixe acompanha o lote, atrás da caixa da composteira. Apoio
+	# dentro da pegada sólida, longe da faixa de atendimento ao sul.
+	respiga = Sprite2D.new()
+	respiga.texture = Art.tex("sprites/respiga_seca_mm49")
+	respiga.centered = false
+	respiga.position = Vector2(237,112)
+	respiga.offset = Vector2(-12,-29)
+	respiga.visible = false
+	mundo.add_child(respiga)
 	# Mesmo plano do cocho. Tudo que projeta acima da passagem pertence
 	# a este pé, nunca ao chão em que o bando e a pessoa andam.
 	_frente = servico._grupo(mundo, Vector2(272,129))
@@ -73,6 +83,7 @@ func _andaime(servico: Object, inicio: int) -> Node2D:
 	return vao
 
 func atualizar(s: Object, exterior: bool) -> void:
+	respiga.visible = exterior and s.estado_composteira() != "vazia"
 	var base: int = s.Defs.VAGAS_GALINHEIRO_BASE
 	var vagas: int = s.vagas_galinheiro
 	var entrega := vagas + 2 * int(s.entregas.get("ampliacao",0))
