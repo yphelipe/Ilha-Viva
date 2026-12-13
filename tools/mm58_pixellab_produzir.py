@@ -1,0 +1,176 @@
+"""MM58 | Executor seguro da fila PixelLab.
+
+Modo normal: validacao e dry-run por item, sem cobranca.
+--executar: exige token no ambiente autenticado, consulta saldo remoto e
+chama a infraestrutura PixelLab existente. Somente UM item por invocacao.
+Nao altera diretivas artisticas nem promove automaticamente o ativo.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FILA = ROOT / "tools/mm58_pixellab_fila.json"
+LEDGER = ROOT / "ledger/pixellab_ledger.json"
+STATUS = {"piloto", "apos_piloto"}
+FAMILIAS = {"objeto", "retrato"}
+MODELOS = {"pixflux", "bitforge"}
+CUSTO_ESTIMADO = {"pixflux": 1.0, "bitforge": 1.0}
+
+
+def dados():
+    return json.loads(FILA.read_text(encoding="utf-8")), json.loads(LEDGER.read_text(encoding="utf-8"))
+
+
+def gasto(ledger, lote, categoria=None):
+    return sum(float(e.get("actual") if e.get("actual") is not None else e.get("estimate", 0))
+               for e in ledger["entries"] if e.get("lot") == lote and
+               (categoria is None or e.get("category") == categoria))
+
+
+def validar(fila, ledger):
+    erros = []
+    if fila.get("schema") != 1 or fila.get("minimum_reserve") != 300:
+        erros.append("schema ou reserva incorretos")
+    if ledger.get("reserve", 0) < 300:
+        erros.append("reserva remota do ledger menor que 300")
+    if ledger.get("bloqueio_financeiro"):
+        erros.append("incidente financeiro no ledger")
+    pendentes = [e.get("id") for e in ledger.get("entries", []) if e.get("status") in ("reserved", "submitted")]
+    if pendentes:
+        erros.append("jobs ou lancamentos pendentes; reconciliar antes de gerar")
+    if not isinstance(fila.get("items"), list) or len(fila["items"]) < 3:
+        erros.append("fila incompleta")
+        return erros
+    vistos = set()
+    compromissos = defaultdict(float)
+    historicos = {e.get("id") for e in ledger.get("entries", [])}
+    for item in fila["items"]:
+        rid = item.get("id", "")
+        modelo = item.get("motor")
+        familia = item.get("family")
+        lot = item.get("lot")
+        categoria = item.get("category")
+        if not isinstance(rid, str) or not re.fullmatch(r"[a-z][a-z0-9_]{7,79}_mm58", rid) or rid in vistos:
+            erros.append("id invalido ou duplicado: " + str(rid))
+            continue
+        vistos.add(rid)
+        if item.get("status") not in STATUS or modelo not in MODELOS or familia not in FAMILIAS:
+            erros.append(rid + ": metodo/status/familia invalido")
+            continue
+        tamanho = item.get("size", [])
+        if not isinstance(tamanho, list) or len(tamanho) != 2 or any(type(n) is not int or n < 16 or n > 200 or n % 2 for n in tamanho) or tamanho[0] * tamanho[1] < 1024:
+            erros.append(rid + ": tamanho nao suportado")
+        if not isinstance(item.get("front"), bool) or item.get("view") not in ["side", "low top-down", "high top-down"]:
+            erros.append(rid + ": geometria/visao invalida")
+        if item.get("front") and item["view"] != "side":
+            erros.append(rid + ": objeto frontal exige vista side")
+        if len(str(item.get("description", ""))) < 150 or len(str(item.get("usage", ""))) < 50:
+            erros.append(rid + ": descricao/uso insuficiente")
+        if (ROOT / "godot/art/sprites" / (rid + ".png")).exists():
+            erros.append(rid + ": PNG ja existe; nao sobrescrever")
+        if (str(lot) + "_" + rid) in historicos:
+            erros.append(rid + ": ID ja existe no ledger; nao repetir cobranca")
+        regras = ledger["lots"].get(lot)
+        if not regras or not regras.get("authorized") or not regras.get("aceite_yan") or regras.get("encerrado"):
+            erros.append(rid + ": lote sem autorizacao vigente")
+            continue
+        if categoria not in regras["categories"]:
+            erros.append(rid + ": categoria sem teto no lote")
+            continue
+        compromissos[(lot, categoria)] += CUSTO_ESTIMADO[modelo]
+        ref = item.get("style_ref")
+        if ref is not None and not (rid.startswith("retrato_lucia_") and familia == "retrato" and
+                                    modelo == "bitforge" and ref == "godot/art/characters/lucia/Idle_rotations_south.png"):
+            erros.append(rid + ": referencia nao liberada para este uso")
+    for (lot, categoria), custo in compromissos.items():
+        regras = ledger["lots"][lot]
+        if gasto(ledger, lot, categoria) + custo > float(regras["categories"][categoria]) + 1.0e-6:
+            erros.append(lot + "/" + categoria + ": fila excede categoria")
+    for lot in {k[0] for k in compromissos}:
+        if gasto(ledger, lot) + sum(c for (l, _), c in compromissos.items() if l == lot) > float(ledger["lots"][lot]["cap"]) + 1.0e-6:
+            erros.append(lot + ": fila excede teto global")
+    if ledger.get("balance_verified", 0) - sum(compromissos.values()) < 300:
+        erros.append("a fila excede a ultima estimativa disponivel de saldo (nao e consulta live)")
+    return erros
+
+
+def executar(item, pagar):
+    rid = item["id"]
+    if item["status"] != "piloto":
+        raise RuntimeError("Bloqueado ate revisao de amostra em cena: " + rid)
+    if pagar and not os.environ.get("PIXELLAB_HTTP_TOKEN"):
+        raise RuntimeError("PixelLab nao conectado: configurar segredo seguro no ambiente; nunca enviar token no chat")
+    if pagar:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from pixellab_saldo import consultar
+        status, mensagem = consultar()  # somente GET, sem consumo de creditos
+        print(mensagem)
+        if status != 0:
+            raise RuntimeError("Preflight PixelLab falhou. Nao gerar.")
+    env = os.environ.copy()
+    env["PL_GO"] = "1" if pagar else "0"
+    env["LOT"] = item["lot"]
+    env["MOTOR"] = item["motor"]
+    env["VIEW"] = item["view"]
+    env["OBLIQUE"] = "1"
+    env["MOBILIARIO_VILA"] = "1" if item["front"] else "0"
+    env["DESTINO"] = "godot/art/sprites"
+    env.pop("STYLE_REF", None)
+    env.pop("INIT_REF", None)
+    env.pop("PL_CUSTO_NAO_VERIFICADO", None)
+    if item.get("style_ref"):
+        env["STYLE_REF"] = item["style_ref"]
+        env["STYLE_STRENGTH"] = "40"
+    if item["family"] == "retrato":
+        env["SHADING"] = "detailed shading"
+        env["DETAIL"] = "highly detailed"
+    else:
+        env["OUTLINE"] = "selective outline"
+        env["SHADING"] = "detailed shading"
+        env["DETAIL"] = "highly detailed"
+    width, height = item["size"]
+    cmd = [sys.executable, "tools/gen_sprite.py", rid, str(width), str(height),
+           item["family"], item["category"], item["description"]]
+    print(("EXECUCAO AUTENTICADA" if pagar else "DRY-RUN") +
+          " | um unico item: " + rid + " | " + item["lot"] + "/" + item["category"])
+    return subprocess.run(cmd, cwd=str(ROOT), env=env, check=False).returncode
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--validar", action="store_true")
+    parser.add_argument("--listar", action="store_true")
+    parser.add_argument("--id", help="ID exato do piloto liberado")
+    parser.add_argument("--executar", action="store_true", help="Consulta saldo real e permite UMA chamada paga no ambiente conectado")
+    args = parser.parse_args()
+    fila, ledger = dados()
+    erros = validar(fila, ledger)
+    if erros:
+        for e in erros:
+            print("BLOQUEADO: " + e)
+        return 2
+    if args.listar or args.validar or not args.id:
+        for item in fila["items"]:
+            print("%s | %s | %s/%s | %s" % (item["status"], item["id"], item["lot"], item["category"], item["motor"]))
+        print("MM58_FILA_OK itens=%d pilotos=%d saldo_registrado=%s reserva=300" %
+              (len(fila["items"]), sum(i["status"] == "piloto" for i in fila["items"]), ledger["balance_verified"]))
+        if not args.id:
+            return 0
+    try:
+        return executar(next(i for i in fila["items"] if i["id"] == args.id), args.executar)
+    except StopIteration:
+        print("ID nao registrado na fila")
+        return 2
+    except (RuntimeError, OSError, ValueError) as e:
+        print("BLOQUEADO:", e)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
