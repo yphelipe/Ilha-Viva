@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 776.5999999999999,
- "balance_verified_at": "2026-12-13T23:13:21.494263+00:00",
+ "balance_verified": 775.5999999999999,
+ "balance_verified_at": "2026-12-13T23:47:21.460827+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -8440,6 +8440,22 @@
    "job_id": "H3_taboa_ponta_mm58:sync",
    "actual": 1.0,
    "balance_after": 776.5999999999999
+  },
+  {
+   "id": "H3_tileset_coral_mm60",
+   "lot": "H3",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": null,
+   "status": "settled",
+   "endpoint": "/create-tileset",
+   "note": "tileset natural leafy green short grass, tiny muted olive blades, flat matte ground, sparse texture / pale warm beige coral sand, fine sparse peach and ivory shell grains, flat packed dry sand, low contrast, no grass, no water 16px",
+   "balance_before": 776.5999999999999,
+   "created": "2026-12-13T23:46:53.874372+00:00",
+   "job_id": "1bd99243-8891-4a52-bbec-05cfbdd12281",
+   "actual": 1.0,
+   "balance_after": 775.5999999999999
   }
  ],
  "verificacao_mm27": {

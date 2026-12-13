@@ -58,5 +58,15 @@
     "boundary_amplitude": 0.16,
     "shape_seed": 75,
     "seed": 3303
+  },
+  "coral_mm60": {
+    "lower_description": "natural leafy green short grass, tiny muted olive blades, flat matte ground, sparse texture",
+    "upper_description": "pale warm beige coral sand, fine sparse peach and ivory shell grains, flat packed dry sand, low contrast, no grass, no water",
+    "transition_description": "thin irregular patches of creeping beach grass breaking up the pale sand edge, granular organic shore",
+    "transition_size": 0.25,
+    "raggedness": 0.79,
+    "boundary_amplitude": 0.15,
+    "shape_seed": 61,
+    "seed": 6013
   }
 }
