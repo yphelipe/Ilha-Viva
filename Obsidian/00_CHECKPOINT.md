@@ -1,8 +1,10 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
-## MM38 | 12/12/2026 no Brasil
+## MM38 | Teste de 12/12/2026 no Android, revisado em 13/12/2026
 
-O código de jogo incorpora a MM37 até `5ad4450`, mais a [MM38](MM38_HISTORIAS.md). Pacote do CI em `94d9929`, validação no emulador em andamento. [Tamanho e conteúdo](MM38_PESO.md), [referências](MM38_REFERENCIAS_VISUAIS.md) e [missão MM39](MM39_MISSAO_CODEX.md). Os arquivos finais de prova e coleta de logs da MM37, em `df1f83b`, chegaram em seguida, sem mudança no jogo.
+A [MM38](MM38_HISTORIAS.md) reúne o jogo da MM37 até `5ad4450`, duas histórias e seis músicas novas. A [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519845) e o [teste Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844) passaram em `13227a6`. O [APK ARM64 testado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16649861413) tem 34.526.765 bytes. Consulte [SHA-256 e comparação com a MM36](MM38_PESO.md) e [capturas, partidas e registros do emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16650030659).
+
+O emulador abriu os dois prólogos e gravou um nabo plantado e regado em Vida livre. A caminhada ficou lenta. Fluidez e áudio no Galaxy S23 continuam pendentes. Nenhum crédito de arte usado. A integração `44ad9f8` preserva o jogo e inclui as provas da MM37 de `df1f83b`. A [missão MM39](MM39_MISSAO_CODEX.md) reúne os estudos do litoral e das culturas.
 
 ## MM37 | Quintal, galinheiro e pomar · 13/12/2026 UTC
 

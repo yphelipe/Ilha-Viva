@@ -2,6 +2,8 @@
 
 **Missão de produção para o Codex.** Partir da ponta publicada de `novo-rpg/mm38-historias` em `yphelipe/Ilha-Viva`. Conferir a versão remota e preservar trabalho concorrente. Trabalhar em uma branch nova, sem sobrescrever os PRs atuais. Não fazer merge em main. Entregar uma expansão jogável em Godot para Android, com arte própria PixelLab, identidade de Madagascar, sem combate e disponível offline. Ler AGENTS.md, GDD, [MM37](MM37_QUINTAL.md), [MM38](MM38_HISTORIAS.md) e as [12 referências visuais](MM38_REFERENCIAS_VISUAIS.md). Os nomes e números abaixo são objetivos desta etapa, ainda sem implementação.
 
+Antes de desenhar as rotas, consultar as [sete cenas de costa e os testes de travessia](MM39_REFERENCIAS_COSTA.md). O [estudo de arroz e amendoim](MM39_CULTURAS_COSTEIRAS.md) documenta o manejo em Menabe e propõe preços e ciclos para ensaio. Essas propostas dependem de validação no jogo.
+
 ## Por que voltar à costa
 
 Na primeira visita, abra uma passagem até o viveiro comunitário. Na segunda, colha o que foi plantado e escolha entre levar mudas para a própria fazenda ou cumprir o pedido da vila. Dias depois, o destino da primeira entrega deve ficar visível no mundo. Se chover, a lama ou a água represada mudam o caminho de ida, com uma opção de volta sempre aberta e sinalizada. O calendário continua avançando mesmo longe dali.

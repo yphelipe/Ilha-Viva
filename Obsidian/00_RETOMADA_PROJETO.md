@@ -1,8 +1,10 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
-## Retomar pela MM38 | 12/12/2026 no Brasil
+## Retomar pela MM38 | 13/12/2026 no Brasil
 
-Verifique a ponta remota de `novo-rpg/mm38-historias`. A [MM38](MM38_HISTORIAS.md) une o jogo da MM37 e as duas histórias novas com o respectivo áudio. O registro final da [MM37](MM37_QUINTAL.md) foi preservado. A próxima entrega está na [missão MM39](MM39_MISSAO_CODEX.md). Confira a lista de arquivos alterados antes de partir de um PR mais antigo.
+Confirme a ponta de `novo-rpg/mm38-historias` antes de editar. A [integração até 44ad9f8](https://github.com/yphelipe/Ilha-Viva/compare/13227a6...44ad9f8) preserva a pasta `godot/` de `13227a6`, versão que passou na [CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519845) e no [Android 15, API 35](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844). Use o [APK do teste Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16649861413) e confira o [SHA-256](MM38_PESO.md). O candidato anterior de `94d9929` tem o mesmo tamanho e outro hash.
+
+Veja os [resultados e limites](MM38_HISTORIAS.md) das duas aberturas, do cultivo e da caminhada. Preserve as instalações anteriores. A [missão MM39](MM39_MISSAO_CODEX.md) propõe a expansão do viveiro a partir da MM38.
 
 ## MM37 | Quintal, galinheiro e pomar · 13/12/2026 UTC
 

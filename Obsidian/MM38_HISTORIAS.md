@@ -1,6 +1,8 @@
 # Ilha Viva | A curva do rio e a tabuleta da feira
 
-**12/12/2026 · MM38 · Android em paisagem · YNOVIQ Studios**
+**MM38 · 12/12/2026 · Android em paisagem · YNOVIQ Studios**
+
+[Baixar o APK ARM64 de teste](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16649861413) · [Conferir conteúdo e SHA-256](MM38_PESO.md) · [Abrir as evidências do emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16650030659)
 
 A MM38 incorpora a MM37 até `5ad4450`, inclusive a caminhada por toque e o ajuste para partidas salvas perto dos troncos. A mudança de história e áudio está em `5a2c36d`. As revisões `94d9929` e `bd61006` corrigem o encerramento do teste de áudio e a leitura do perfil padrão no emulador. Branch de integração `novo-rpg/mm38-historias`. A instalação de teste tem identificador próprio `com.ynoviq.fazenda.origens38` e mantém os arquivos da MM36 separados. Não há transferência automática de partidas entre aplicativos.
 
@@ -49,6 +51,14 @@ Compare a [medição da MM36](MM38_PESO_MM36.md) com a [medição do pacote Andr
 - [Caminhada](../tools/caminhada_mm38.gd) usa movimento e colisões reais entre as células exteriores. As quatro rotas somam 806 passos. O percurso até a casa termina na entrada, com o fogão verificado na simulação de capítulos.
 - [Validação da trilha](../godot/scripts/tests/trilha_mm38_tests.gd) cobre seleção e troca. [Vídeo](../tools/video_mm38.py) monta a demonstração a partir de capturas do Godot e das faixas originais. O som do vídeo foi montado separadamente. O emulador usa áudio desligado.
 
-[O CI de 94d9929](https://github.com/yphelipe/Ilha-Viva/actions/runs/49050424610) concluiu os testes, a exportação ARM64 e a abertura isolada dos recursos do APK. No Godot 4.6.3, as aberturas passaram 211 verificações, o diário 154 e os capítulos 460. O percurso de toque está em teste separado no Android.
+[O CI de 94d9929](https://github.com/yphelipe/Ilha-Viva/actions/runs/49050424610) concluiu os testes, a exportação ARM64 e a abertura isolada dos recursos do APK. No Godot 4.6.3, as aberturas passaram 211 verificações, o diário 154 e os capítulos 460. O ensaio de toque foi concluído depois dos ajustes na instalação e na leitura do perfil padrão.
 
-A documentação, dois vídeos de [colheita e galinhas](MM37_QUINTAL.md), ensaios do Codex e coleta de logs da MM37 foram incorporados de `df1f83b`. O código jogável permaneceu idêntico. A [próxima missão](MM39_MISSAO_CODEX.md) propõe ampliar o território e a variedade de trabalho na costa.
+## Resultado do teste de 12/12/2026 no emulador
+
+O [commit 13227a6](https://github.com/yphelipe/Ilha-Viva/commit/13227a62c73c6917a6b1ed05f866c1e2b0afefc0) passou na [CI geral](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519845) e no [teste Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844). A rotina de teste termina a instalação antes de abrir o jogo. O emulador Android 15, API 35, executou o APK ARM64 em paisagem, a 1170 × 540.
+
+- **História.** O teste abriu os dois prólogos por toque, comparou os cenários, voltou à cena da chave e conferiu o perfil de cada partida salva. Ambos começaram no dia 1 com 100 de energia e 16 de água. As quatro decisões posteriores foram exercitadas no Godot.
+- **Vida livre.** Com o perfil masculino, o teste abriu o mapa e o guia, caminhou até a roça, lavrou, plantou e regou. Ao suspender o aplicativo, a partida registrou um único nabo na célula (7, 14), com solo úmido, 93 de energia e 15 de água. A retomada trouxe a mesma sessão ao primeiro plano.
+- **Fluidez.** A caminhada ficou lenta. Em cinco trechos, os tempos medianos por quadro variaram de 137,68 a 146,36 ms e o percentil 95 variou de 146,21 a 179,11 ms. Os [registros](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16650030659) vêm de um emulador x86_64 com suporte a ARM64 e renderização por software. A fluidez, o som e a resposta ao toque no Galaxy S23 ainda precisam de avaliação.
+
+A documentação, dois vídeos de [colheita e galinhas](MM37_QUINTAL.md), ensaios do Codex e coleta de logs da MM37 foram incorporados de `df1f83b`. A [comparação de 13227a6 com 44ad9f8](https://github.com/yphelipe/Ilha-Viva/compare/13227a6...44ad9f8) confirma que a pasta `godot/` permaneceu idêntica. A [próxima missão](MM39_MISSAO_CODEX.md) propõe ampliar o território e a variedade de trabalho na costa.

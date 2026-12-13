@@ -1,8 +1,12 @@
-# Ilha Viva | Candidato do CI do Godot, aguardando teste no Android
+# MM38 | Conteúdo do APK testado no Android
 
-Fazenda.apk ocupa **34.526.765 bytes**. SHA-256 `64f73d105bd869313d789a3c91088dd7230302eb9be76977e3b2085f38abc005`.
+[Ilha_Viva_MM38.apk](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16649861413) ocupa **34.526.765 bytes**. O arquivo aparece como `Fazenda.apk` dentro do ZIP. A assinatura de depuração foi verificada nos esquemas v2 e v3.
 
-| Componente | Bytes no APK | Bytes dos arquivos descompactados | Variação em bytes no APK |
+**SHA-256** `117d9091264d2562102bdc794509a0fdec480faffc5ee839a1eb5d0108efbc11`
+
+O valor coincide com `apk-sha256.txt` nas [evidências da execução Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844/artifacts/16650030659). O [candidato de 94d9929](https://github.com/yphelipe/Ilha-Viva/actions/runs/49050424610) tinha o mesmo tamanho e SHA-256 `64f73d105bd869313d789a3c91088dd7230302eb9be76977e3b2085f38abc005`. A tabela usa o arquivo da execução Android.
+
+| Componente | Bytes no APK | Bytes dos arquivos descompactados | Diferença em bytes frente à MM36 |
 | --- | ---: | ---: | ---: |
 | Bibliotecas nativas, incluindo Godot | 25.192.038 | 76.720.264 | 0 |
 | Código Android (DEX) | 2.207.734 | 6.277.060 | 0 |
@@ -12,10 +16,10 @@ Fazenda.apk ocupa **34.526.765 bytes**. SHA-256 `64f73d105bd869313d789a3c91088dd
 | Dados e roteiros em assets/data | 42.652 | 295.729 | 10 |
 | Respostas da produção de arte | 0 | 0 | -1.588.177 |
 | Manifestos de mídia e metadados de importação | 381.482 | 1.443.387 | 1.621 |
-| Demais entradas, incluindo recursos Android | 633.554 | 1.171.887 | -70.030 |
-| Cabeçalhos, diretório ZIP, assinatura em bloco e preenchimento | 515.834 | n/a | -77.289 |
+| Demais entradas, incluindo recursos Android | 633.559 | 1.171.889 | -70.025 |
+| Cabeçalhos, diretório ZIP, assinatura em bloco e preenchimento | 515.829 | n/a | -77.294 |
 
-Comparação com Ilha_Viva_MM36.apk (32.695.349 bytes). Variação total de 1.831.416 bytes. SHA-256 anterior `a49ea6d7268deaae0a21e7be2fcd509be57bfb7ba2a3c585d009555c3534c8c0`.
+Comparação com [Ilha_Viva_MM36.apk](MM38_PESO_MM36.md) (32.695.349 bytes). Variação total de 1.831.416 bytes. SHA-256 anterior `a49ea6d7268deaae0a21e7be2fcd509be57bfb7ba2a3c585d009555c3534c8c0`.
 
 Os arquivos de imagens mantiveram nomes e conteúdo idênticos por SHA-256. Alterações na montagem, na iluminação e nas regras podem vir dos scripts e dos dados.
 
@@ -35,9 +39,9 @@ As contagens descrevem os catálogos do jogo. O acesso a cada atividade depende 
 
 ## Dados complementares da revisão indicada
 
-O código de `94d9929f1361e4412f235b9e79886911bf74e40b` define 2 avatares, 23 destinos no guia e 4 feiras. São 6 culturas (Abóbora, Batata-doce, Mandioca, Milho, Nabo, Tomate).
+O código de [`13227a62c73c6917a6b1ed05f866c1e2b0afefc0`](https://github.com/yphelipe/Ilha-Viva/commit/13227a62c73c6917a6b1ed05f866c1e2b0afefc0) define 2 avatares, 23 destinos no guia e 4 feiras. São 6 culturas (Abóbora, Batata-doce, Mandioca, Milho, Nabo, Tomate).
 
-Os arquivos de terreno, animações, correio e agendas coincidem com a revisão indicada. O vínculo do código compilado com o commit depende do registro de geração do APK.
+Os arquivos de terreno, animações, correio e agendas coincidem com a revisão indicada. A [execução Android](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519844) gerou, instalou e publicou o pacote deste relatório. A [CI geral](https://github.com/yphelipe/Ilha-Viva/actions/runs/49051519845) passou no mesmo commit e gerou um APK separado.
 
 ## Por que o tamanho sozinho não mede a variedade
 
