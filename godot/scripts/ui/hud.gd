@@ -6,6 +6,8 @@ const Art = preload("res://scripts/art.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Toque = preload("res://scripts/ui/touch.gd")
 const LARGURA_RELOGIO := 74.0
+const RECUO_CONTEXTO := 72.0
+const PASSO_AVISO := 16.0
 var _esquerda := false
 var _topo := Rect2()
 var _alcance_direito := 0.0
@@ -22,6 +24,7 @@ var lbl_ferramenta: Label
 var barra: Control
 var confirmacao: Label
 var _fade_campo: Tween
+var _faixa_superior := false
 var fonte: Font
 const NOMES_CLIMA := {"sol": "Sol", "nublado": "Nublado", "chuva": "Chuva", "neve": "Neve"}
 signal ferramenta_escolhida(i: int)
@@ -219,6 +222,18 @@ func slot_em(p: Vector2) -> int:
 			return i
 	return -1
 
+## A ação e a confirmação ocupam duas linhas estáveis. No limite sul
+## da câmera, ambas sobem para liberar o corpo e a célula de interação.
+func _posicao_faixa(l: Label) -> Vector2:
+	var y := raiz.size.y - RECUO_CONTEXTO
+	if _faixa_superior:
+		y = _topo.end.y + Toque.INTERVALO
+		if l == rotulo_ctx:
+			y += l.size.y + Toque.INTERVALO
+	elif l == confirmacao:
+		y -= PASSO_AVISO
+	return Vector2((raiz.size.x - l.size.x) * 0.5, y).round()
+
 ## Um único retorno das ferramentas. Em sequência, o último toque substitui
 ## o anterior, sem empilhar texto sobre a muda nem ocultar avisos de missão.
 func retorno_campo(txt: String) -> void:
@@ -226,7 +241,7 @@ func retorno_campo(txt: String) -> void:
 		_fade_campo.kill()
 	confirmacao.text = txt
 	confirmacao.reset_size()
-	confirmacao.position = Vector2((raiz.size.x - confirmacao.size.x) * 0.5, raiz.size.y - 88).round()
+	confirmacao.position = _posicao_faixa(confirmacao)
 	confirmacao.modulate.a = 1.0
 	confirmacao.visible = true
 	_fade_campo = create_tween()
@@ -257,6 +272,10 @@ func estado_manejo(ctx: Dictionary) -> String:
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	_atualiza_topo(pos_tela)
 	_atualiza_ferramenta()
+	var inicio_avisos := raiz.size.y - RECUO_CONTEXTO - PASSO_AVISO
+	_faixa_superior = sim.loc == "fazenda" and pos_tela.y + 2 * Defs.TILE > inicio_avisos
+	if confirmacao.visible:
+		confirmacao.position = _posicao_faixa(confirmacao)
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.get("detalhe_hud",ctx.rotulo)) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
@@ -269,14 +288,13 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		rotulo_ctx.self_modulate = Color.WHITE if ctx.ok and sim.energy >= custo else Color(1,0.87,0.66)
 		rotulo_ctx.reset_size()
 		var w := rotulo_ctx.size.x
-		# Ancorar a instrução à barra, não à câmera que pode se deslocar
-		# entre o processamento e o desenho. A mira e os pés ficam livres.
+		# O terreiro usa a mesma faixa do cultivo, inclusive quando o
+		# cocho cheio ou a portinhola só oferecem uma indicação.
 		var perto := Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
 		var aviso := Rect2(perto, rotulo_ctx.size)
 		var atalhos := Rect2(raiz.size.x - Toque.COLUNA, Toque.MARGEM, Toque.COLUNA, Toque.ALTURA)
-		var cultivo: bool = sim.loc == "fazenda" and (ctx.tipo in ["lavrar","plantar","regar","colher","encher"] or sim.lay.terreno(sim.alvo()) == "f")
-		if cultivo or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
-			rotulo_ctx.position = Vector2((raiz.size.x - w) * 0.5, raiz.size.y - 72).round()
+		if sim.loc == "fazenda" or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
+			rotulo_ctx.position = _posicao_faixa(rotulo_ctx)
 		else:
 			rotulo_ctx.position = perto
 	else:

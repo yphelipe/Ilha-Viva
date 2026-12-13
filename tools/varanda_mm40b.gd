@@ -1,0 +1,84 @@
+extends SceneTree
+## Capturas A/B no mesmo minuto, pé e câmera. Não toca nas partidas do jogador.
+const Farm = preload("res://scripts/sim/farm_sim.gd")
+const World = preload("res://scripts/world/world_view.gd")
+var s := Farm.new()
+var w := World.new()
+var pasta := OS.get_environment("AGUA_OUT")
+var falhas := 0
+var n := 0
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func testar(ok: bool, caso: String) -> void:
+	n += 1
+	if not ok:
+		falhas += 1
+		push_error(caso)
+
+func foto(nome: String, ativa: bool = true) -> Image:
+	w.atualizar(0.0)
+	w.redesenhar()
+	w.varanda.atualizar(s,true,ativa)
+	await process_frame
+	await process_frame
+	w.camera.force_update_scroll()
+	if pasta.is_empty() or DisplayServer.get_name()=="headless":
+		return null
+	await RenderingServer.frame_post_draw
+	var im := root.get_texture().get_image()
+	testar(im.get_size()==Vector2i(1152,648) and im.save_png(pasta.path_join(nome+".png"))==OK, nome)
+	return im
+
+func rodar() -> void:
+	root.content_scale_size = Vector2i(576,324)
+	root.size = Vector2i(1152,648)
+	s.day=68
+	s.minute=675
+	s.clima="sol"
+	s.pos=Farm._centro(Vector2i(10,15))
+	root.add_child(w)
+	w.iniciar(s)
+	w.foco_camera=Vector2(288,162)
+	var luzes: Dictionary = w.varanda.pontos
+	testar(luzes.size()==4,"Quatro fachadas registradas")
+	var original: Dictionary = s.para_dict()
+	await foto("dia")
+	for id in luzes:
+		testar(not luzes[id].luz.enabled and not luzes[id].janela.visible,"Sem luz ao meio dia "+id)
+	testar(original==s.para_dict(),"A luz não altera a partida")
+	s.minute=1170
+	await foto("entardecer")
+	testar(luzes.mercearia.luz.enabled and luzes.casa.luz.enabled,"Comércio e casa no fim da tarde")
+	var tarde: float = luzes.casa.luz.energy
+	s.minute=1200
+	w.atualizar(0.0)
+	testar(not luzes.mercearia.luz.enabled and not luzes.mercearia.janela.visible,"Fechamento da loja")
+	s.minute=1350
+	var antes := await foto("noite_sem_luz",false)
+	var depois := await foto("noite")
+	testar(luzes.casa.luz.energy > tarde and luzes.galinheiro.luz.enabled and luzes.casa_teo.luz.enabled,"Volta da noite")
+	if antes != null:
+		var p := Vector2i(82,302)
+		var q := Vector2i(250,268)
+		testar(depois.get_pixelv(p).is_equal_approx(antes.get_pixelv(p)),"Mata distante sem clarão")
+		testar(depois.get_pixelv(q).r>antes.get_pixelv(q).r,"Soleira iluminada")
+		testar(depois.get_pixel(190,177).r>antes.get_pixel(190,177).r+0.25,"Vidro aceso")
+	s.clima="chuva"
+	await foto("chuva_noite")
+	s.minute=1500
+	w.atualizar(0.0)
+	testar(luzes.casa.luz.enabled and not luzes.mercearia.luz.enabled,"Depois da meia-noite")
+	w.mostrar_local("casa")
+	for id in luzes:
+		testar(not luzes[id].luz.enabled and not luzes[id].janela.visible,"Sem luz externa dentro da casa "+id)
+	w.mostrar_local("fazenda")
+	testar(luzes.casa.luz.enabled,"Recupera na saída")
+	s.minute=480
+	w.atualizar(0.0)
+	testar(not luzes.casa.luz.enabled,"Apaga pela manhã")
+	w.queue_free()
+	await process_frame
+	print("VARANDA_MM40B checks=",n," falhas=",falhas)
+	quit(1 if falhas else 0)

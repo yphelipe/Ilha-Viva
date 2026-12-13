@@ -8,6 +8,7 @@ var apoio: Sprite2D
 var exterior := true
 var fixas: Array[Node2D] = []
 var _aberta := false
+var _batente: Sprite2D
 
 func _peca(mundo: Node2D, fonte: Image, r: Rect2i, pe: Vector2) -> Sprite2D:
 	var fundo := {}
@@ -99,11 +100,14 @@ func atualizar(s: Object) -> void:
 		nabos.visible = exterior and s.prog.stats.has("nabos_lucia")
 		if _aberta != s.lay.porteira_aberta:
 			_aberta = s.lay.porteira_aberta
-			folha.region_rect.size.x = 4 if _aberta else 13
+			_batente.visible = not _aberta
+			folha.visible = not _aberta
+			recolhida.visible = _aberta
 		abertura.visible = s.bando.portinhola_aberta()
 		apoio.visible = s.prog.nivel_mel("irrigacao") > 0
 
 var folha: Sprite2D
+var recolhida: Sprite2D
 var abertura: Sprite2D
 var abrigo: Node2D
 var nabos: Sprite2D
@@ -125,16 +129,47 @@ func _grupo(mundo: Node2D, pe: Vector2) -> Node2D:
 	mundo.add_child(no)
 	return no
 
-func _terreiro(mundo: Node2D, lay: Object) -> void:
+# Os postes permanecem em pé. Só as travessas entre os postes giram
+# um quarto de volta. Usar os pixels nativos do mesmo cercado da roça.
+func _lateral(fonte: Image) -> Texture2D:
+	var trecho := Image.create(16,32,false,fonte.get_format())
+	var t := fonte.get_region(Rect2i(4,4,22,3))
+	t.rotate_90(CLOCKWISE)
+	trecho.blit_rect(fonte,Rect2i(0,0,4,16),Vector2i(7,0))
+	trecho.blit_rect(t,Rect2i(0,0,3,16),Vector2i(6,10))
+	trecho.blit_rect(t,Rect2i(0,0,3,16),Vector2i(4,4))
+	trecho.blend_rect(fonte,Rect2i(26,0,4,16),Vector2i(7,16))
+	return ImageTexture.create_from_image(trecho)
+
+func _cercar(mundo: Node2D, lay: Object) -> void:
 	var cerca := Art.tex("sprites/cerca_h")
-	for c in lay.CERCAS + [lay.PORTEIRA]:
+	var lateral := _lateral(cerca.get_image())
+	var portao: Vector2i = lay.PORTEIRA
+	for c: Vector2i in lay.CERCAS + [portao]:
 		var grupo := _grupo(mundo,Vector2(c*16)+Vector2(0,16))
 		fixas.append(grupo)
-		var peca := _parte(grupo,cerca,Rect2i(0,0,13,16),Vector2(0,-16))
-		_parte(grupo,cerca,Rect2i(27,0,3,16),Vector2(13,-16))
-		if c == lay.PORTEIRA:
-			folha = peca
-			folha.self_modulate = Color(1.5,1.25,0.82)
+		var base := Vector2(0,-16)
+		var superior: bool = c + Vector2i.DOWN in lay.CERCAS or c + Vector2i.DOWN == portao
+		if superior or c + Vector2i.UP in lay.CERCAS:
+			var peca := _parte(grupo,lateral,Rect2i(0,0 if superior else 16,16,16),base)
+			if c == portao:
+				folha = peca
+				folha.self_modulate = Color(1.35,1.13,0.87)
+			elif c + Vector2i.DOWN == portao:
+				_batente = peca
+				# Aberta, a folha fica encostada na cerca fixa ao norte.
+				# Nenhum poste no vão de passagem nem no desvio ao sul.
+				recolhida = _parte(grupo,cerca,Rect2i(0,0,12,16),base)
+				_parte(recolhida,cerca,Rect2i(26,0,4,16),Vector2(12,0))
+				recolhida.modulate = Color(1.35,1.13,0.87)
+				recolhida.visible = false
+		elif c + Vector2i.RIGHT in lay.CERCAS:
+			_parte(grupo,cerca,Rect2i(0,0,16,16),base)
+		else:
+			_parte(grupo,cerca,Rect2i(14,0,16,16),base)
+
+func _terreiro(mundo: Node2D, lay: Object) -> void:
+	_cercar(mundo,lay)
 	var g := Art.tex("sprites/galinheiro_g8")
 	var tabuas := Art.tex("sprites/interior_celeiro_f1")
 	var frente := _grupo(mundo,Vector2(272,128))

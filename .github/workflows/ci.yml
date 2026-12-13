@@ -91,6 +91,32 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM40B | Luzes de entrada, lâmina da água, porteira e manejo"
+        run: |
+          export AGUA_OUT="$GITHUB_WORKSPACE/qa_out/mm40b"
+          mkdir -p "$AGUA_OUT"
+          for caso in cerca_mm40b rotulo_mm40b; do
+            timeout 90 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/$caso.gd" 2>&1 | tee -a mm40b.log
+          done
+          for caso in varanda_mm40b agua_mm40b patio_mm40 partida_mm40; do
+            tam=1152x648
+            if [ "$caso" = partida_mm40 ]; then tam=1170x540; fi
+            QUINTAL_OUT="$AGUA_OUT" timeout 150 xvfb-run -a "$GODOT" --path godot --resolution "$tam" --rendering-driver opengl3 --audio-driver Dummy -s "$GITHUB_WORKSPACE/tools/$caso.gd" 2>&1 | tee -a mm40b.log
+          done
+          grep -qx CERCA_MM40B_OK mm40b.log
+          grep -qx AGUA_MM40B_OK mm40b.log
+          grep -q '^VARANDA_MM40B .*falhas=0$' mm40b.log
+          grep -q '^ROTULO_MM40B .*falhas=0$' mm40b.log
+          grep -q '^FILME_OK quadros=' mm40b.log
+          for tela in dia entardecer noite_sem_luz noite chuva_noite agua_lagoa_68 agua_lagoa_91 agua_lagoa_113 cocho base ampliado; do test -s "$AGUA_OUT/$tela.png"; done
+          if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" mm40b.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: luzes-mm40b
+          path: |
+            qa_out/mm40b
+            mm40b.log
       - name: "MM39B | Caminhos, canteiros, leitura do HUD e margem da lagoa"
         run: |
           mkdir -p qa_out/mm39b
@@ -789,3 +815,33 @@ jobs:
         with: { name: apk-boot-evidencias, path: boot_out/ }
       - uses: actions/upload-artifact@v4
         with: { name: Fazenda-APK-debug, path: dist/Fazenda.apk }
+
+  filme40b:
+    name: "MM40B | Caminhada filmada"
+    if: contains(github.ref_name, 'mm40b')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capturar partida e conferir percurso
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          gd="$RUNNER_TEMP/godot-bin/Godot_v4.6.3-stable_linux.x86_64"
+          chmod +x "$gd"
+          if ! command -v ffmpeg || ! command -v xvfb-run; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg xvfb xauth libgl1-mesa-dri
+          fi
+          "$gd" --headless --path godot --import > "$RUNNER_TEMP/import.log" 2>&1
+          export FILME="$RUNNER_TEMP/filme40b"
+          mkdir -p "$FILME" filme
+          timeout 360 xvfb-run -a "$gd" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/partida_mm40.gd" 2>&1 | tee filme/partida.log
+          grep -q '^FILME_OK quadros=' filme/partida.log
+          if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" filme/partida.log; then exit 1; fi
+          ffmpeg -loglevel error -framerate 20 -i "$FILME/%04d.png" -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags faststart filme/quintal.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: partida-mm40b, path: filme/ }

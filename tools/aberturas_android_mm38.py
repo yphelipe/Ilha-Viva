@@ -23,7 +23,7 @@ def diferenca(a,b):
 
 def ensaiar():
     condicao(os.environ.get('GITHUB_ACTIONS')=='true' and adb("shell","getprop","ro.kernel.qemu").strip()==b'1',"Só emulador de CI")
-    condicao(PACOTE in ('com.ynoviq.fazenda.origens38','com.ynoviq.fazenda.pistas39a','com.ynoviq.fazenda.quintal39b','com.ynoviq.fazenda.quintal40'),"Apenas as edições de teste MM38, MM39A e MM39B, MM40")
+    condicao(PACOTE in ('com.ynoviq.fazenda.origens38','com.ynoviq.fazenda.pistas39a','com.ynoviq.fazenda.quintal39b','com.ynoviq.fazenda.quintal40','com.ynoviq.fazenda.varanda40b'),"Apenas as edições de teste MM38, MM39A a MM40B")
     raiz=Path(sys.argv[1])
     # Teste já suspenso no passo de cultivo. Guardar o próprio slot
     # dessa máquina efêmera para que as aberturas sejam independentes.

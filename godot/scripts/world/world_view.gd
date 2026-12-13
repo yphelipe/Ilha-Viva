@@ -18,6 +18,8 @@ const Bando = preload("res://scripts/sim/chicken_flock.gd")
 const Sombra = preload("res://scripts/world/sombra.gd")
 const Gradacao = preload("res://scripts/world/gradacao.gd")
 const AmbienteLuz = preload("res://scripts/world/ambiente_luz.gd")
+const LuzVaranda = preload("res://scripts/world/luz_varanda.gd")
+var varanda := LuzVaranda.new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
 const Aparencia = preload("res://scripts/world/aparencia.gd")
@@ -304,6 +306,7 @@ func iniciar(s: Object) -> void:
 		no.add_child(sp)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
+		varanda.incluir(String(o.id),sp)
 		var f2_aloe: Texture2D = Art.tex("sprites/aloe_f2") if String(o.tipo) == "aloe" and o.has("cond") else null
 		if f2_aloe != null:
 			_aloes.append({"no": no, "sp": sp, "id": String(o.id), "f1": tx, "f2": f2_aloe, "pe": sp.position + Vector2(w * 0.5, h)})
@@ -1120,6 +1123,7 @@ func atualizar(dt: float) -> void:
 	luz.color = c
 	_luz_interior_continua(c)
 	LuzesLocais.atualizar(_luzes_locais, sim.loc, _exterior_visivel(), sim.minute)
+	varanda.atualizar(sim,_exterior_visivel())
 
 ## MM15-A: crossfade fachada <-> interior ao cruzar a soleira (as flags de visibilidade ja valem de imediato; o fade e so apresentacao
 ## sobre copias temporarias, entao colisao/estado nao dependem dele). fade_s = 0 desliga (testes de estado).
@@ -1380,6 +1384,7 @@ func mostrar_local(loc: String) -> void:
 	elif sala:
 		_no_sala(loc).visible = true
 	LuzesLocais.atualizar(_luzes_locais, loc, exterior, sim.minute)
+	varanda.atualizar(sim,exterior)
 	interior_node = _salas_nodes.get("casa", null)
 	_fade_transicao(lote_antes, _continuo_visivel)
 	var separada: bool = sala and not continuo

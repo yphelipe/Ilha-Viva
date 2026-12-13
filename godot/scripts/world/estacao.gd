@@ -85,10 +85,24 @@ void fragment() {
 				o = mix(vec3(0.65,0.68,0.76),vec3(0.94,0.95,0.99),
 					clamp(0.07+0.44*borda+0.40*smoothstep(0.28,0.82,luz.b)+0.19*smoothstep(0.52,0.77,t.g)-0.22*luz.g,0.0,1.0));
 			} else {
-				// Modula a luz apenas nas cristas desenhadas no tile, sem deslocar a margem.
-				float brilho = smoothstep(0.56,0.73,t.g) * smoothstep(0.02,0.16,luz.r);
-				o *= 1.0 + reflexo * brilho * sin(pos_mundo.x*0.05+pos_mundo.y*0.08+floor(TIME*6.0)*0.45);
-				o *= mix(vec3(1.20,0.94,0.92),vec3(0.72,0.61,0.80),smoothstep(0.05,1.0,luz.r));
+				// A lagoa tem apenas três células até o centro. A cor anterior
+				// usava a profundidade de mar aberto para todos os corpos.
+				// R mede a distância da margem em sextos de célula do campo.
+				// B varia com o relevo local e quebra as faixas concêntricas.
+				float nivel = luz.r + (luz.b - 0.5) * 0.14;
+				float canal = smoothstep(0.16,0.28,nivel);
+				float poco = smoothstep(0.345,0.395,nivel);
+				float mar = smoothstep(0.52,0.98,nivel);
+				vec3 tom = mix(vec3(1.03,1.055,0.895),vec3(0.91,0.929,0.895),canal);
+				tom = mix(tom,vec3(0.79,0.768,0.746),poco);
+				tom = mix(tom,vec3(0.70,0.674,0.727),mar);
+				// O traço escuro da barranca e as cristas vêm do tile original.
+				// A copa próxima escurece a margem. O fundo não pulsa.
+				float barranca = 1.0 - smoothstep(0.48,0.56,t.g);
+				float crista = smoothstep(0.59,0.65,t.g) * smoothstep(0.035,0.17,luz.r);
+				vec2 pixel = floor(pos_mundo);
+				float fase = dot(pixel,vec2(0.09,0.19)) + 3.0*luz.b + floor(TIME*6.0)*0.43;
+				o *= tom * (1.0 - 0.11*barranca - 0.16*luz.g + reflexo*crista*sin(fase));
 			}
 		} else {
 			// Na mata o solo é úmido. Nos altos a relva seca primeiro.

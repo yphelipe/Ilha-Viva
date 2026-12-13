@@ -7,6 +7,7 @@ var m := Main.new()
 var s = F.new()
 var pasta := OS.get_environment("FILME")
 var n := 0
+var fotos := OS.get_environment("AGUA_OUT")
 
 func _init() -> void:
 	call_deferred("rodar")
@@ -14,10 +15,14 @@ func _init() -> void:
 func quadros(q:int) -> void:
 	for i in q:
 		m._process(0.05)
-		if pasta!="":
+		if pasta!="" or (fotos!="" and m.hud.confirmacao.visible and s.celula()==Vector2i(19,8) and not FileAccess.file_exists(fotos.path_join("cocho.png"))):
 			await process_frame
 			await RenderingServer.frame_post_draw
-			assert(root.get_texture().get_image().save_png(pasta.path_join("%04d.png"%n))==OK)
+			var im := root.get_texture().get_image()
+			if pasta!="":
+				assert(im.save_png(pasta.path_join("%04d.png"%n))==OK)
+			if fotos!="" and m.hud.confirmacao.visible and s.celula()==Vector2i(19,8) and not FileAccess.file_exists(fotos.path_join("cocho.png")):
+				assert(im.save_png(fotos.path_join("cocho.png"))==OK)
 		n += 1
 
 func andar(c:Vector2i) -> void:
