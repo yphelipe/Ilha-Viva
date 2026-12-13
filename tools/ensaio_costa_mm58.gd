@@ -8,7 +8,7 @@ const CASOS = {
 	"banco": ["banco",Vector2i(112,54),2],
 	"rocha": ["pedra_grande",Vector2i(117,55),1],
 	"rede": ["rack_peixe",Vector2i(114,61),3],
-	"taboa": ["taboa",Vector2i(26,15),0]
+	"taboa": ["taboa",Vector2i(26,16),0]
 }
 
 func rodar():
@@ -59,12 +59,17 @@ func comparar(caso:String,img:Image) -> bool:
 	for i in n:
 		assert(not s.lay.bloqueada(c+Vector2i(i,0)))
 		blocos.append([i,0])
-	s.lay.objects.append({"id":"ensaio","tipo":dados[0],"x":c.x,"y":c.y,"bloqueia":blocos,"gatilhos":[]})
-	s.lay._indexar()
+	if caso!="taboa":
+		s.lay.objects.append({"id":"ensaio","tipo":dados[0],"x":c.x,"y":c.y,"bloqueia":blocos,"gatilhos":[]})
+		s.lay._indexar()
+	else:
+		assert(not s.lay.bloqueada(c) and s.lay.terreno(c+Vector2i.RIGHT)=="w")
+		assert(s.lay.terreno(Vector2i(30,11))=="w" and not s.lay.bloqueada(Vector2i(30,10)))
+		s.lay.objects.append({"id":"norte","tipo":"taboa","x":30,"y":10,"bloqueia":[],"gatilhos":[]})
 	s.pos=F._centro(c+Vector2i.DOWN)
 	w.iniciar(s)
 	w.clima_view.set_process(false)
-	var grupo:Node2D=w.objetos_nodes.ensaio
+	var grupo:Node2D=w.objetos_nodes["taboa3" if caso=="taboa" else "ensaio"]
 	var sp:Sprite2D=grupo.get_child(-1)
 	var original:=sp.texture
 	var pe:=Vector2(c.x*16+maxi(1,n)*8,(c.y+1)*16)
@@ -78,6 +83,20 @@ func comparar(caso:String,img:Image) -> bool:
 		W._alinhar_sombra_cenario(sp)
 		assert(sp.scale==Vector2.ONE and sp.global_position.y+sp.get_rect().end.y==pe.y)
 		print(caso," ",par[0]," ",sp.texture.get_size()," pe=",pe," faixas=",n)
+		if caso=="taboa":
+			var norte:Sprite2D=w.objetos_nodes.norte.get_child(-1)
+			norte.texture=sp.texture
+			norte.position=Vector2(488-floori(sp.texture.get_width()/2.0),-sp.texture.get_height())
+			norte.flip_h=false
+			norte.modulate=Color.WHITE
+			norte.material=null
+			W._alinhar_sombra_cenario(norte)
+			s.pos=F._centro(Vector2i(28,10))
+			assert(s._pe_livre(s.pos))
+			await foto(caso+"_"+par[0]+"_norte",Vector2(488,176))
+			s.pos=F._centro(c+Vector2i.LEFT*2)
+			assert(s._pe_livre(s.pos))
+			await foto(caso+"_"+par[0]+"_margem",pe)
 		for lado in [Vector2i.DOWN,Vector2i.UP]:
 			var inicio:Vector2i=c+lado+Vector2i.LEFT
 			s.pos=F._centro(inicio)

@@ -23153,6 +23153,18 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "rejeitado",
    "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Suporte em (114,61). 48 × 32, três células, apoios frontais firmes. Pano inteiriço sem malha vazada nem boias legíveis. Parece uma rede de descanso e não comunica reparo de pesca. Uso reprovado."
+  },
+  "candidatos/mm58/taboa_ponta_mm58": {
+   "file": "art_candidatos/mm58/taboa_ponta_mm58.png",
+   "w": 25,
+   "h": 27,
+   "sha256": "6fac1d770b4c96768e9db6bab0ff2dc6e9bcb44a2fc6d4ccd298d32f4ca220b9",
+   "pixellab_job": "H3_taboa_ponta_mm58:sync",
+   "ledger_id": "H3_taboa_ponta_mm58",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted  | Lagoa de água doce. 25 × 27. Em (26,16) os caules somem atrás do bambu. Candidata só ao norte (30,10) onde a espiga escura se distingue da relva. Passagem livre sem bloqueio. Rever contraste a 1×."
   }
  },
  "verificacao_mm27": {

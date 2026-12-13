@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 777.5999999999999,
- "balance_verified_at": "2026-12-13T23:12:16.003804+00:00",
+ "balance_verified": 776.5999999999999,
+ "balance_verified_at": "2026-12-13T23:13:21.494263+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -8424,6 +8424,22 @@
    "job_id": "H3_rede_boias_ponta_mm58:sync",
    "actual": 1.0,
    "balance_after": 777.5999999999999
+  },
+  {
+   "id": "H3_taboa_ponta_mm58",
+   "lot": "H3",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "Original high-quality cozy rural RPG pixel art, orthographic front three-quarter projection, 16 pixel tile scale, muted ",
+   "balance_before": 777.5999999999999,
+   "created": "2026-12-13T23:12:48.987635+00:00",
+   "job_id": "H3_taboa_ponta_mm58:sync",
+   "actual": 1.0,
+   "balance_after": 776.5999999999999
   }
  ],
  "verificacao_mm27": {
