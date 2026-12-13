@@ -14,6 +14,9 @@ if test "${GITHUB_ACTIONS:-}" = true && test "$(adb shell getprop ro.kernel.qemu
   CI_QEMU=1
   # O tutorial do SO cobre o jogo na primeira abertura de um emulador limpo.
   adb shell settings put secure immersive_mode_confirmations confirmed
+  # Mesmo formato do Pixel 5, renderização por software em escala inteira 2x.
+  adb shell wm size 540x1170
+  adb shell wm density 220
   sleep 8
 fi
 adb install -r "$APK" | tee "$OUT/install.txt"
@@ -55,7 +58,7 @@ adb logcat -d -v brief > "$OUT/logcat.txt"
 test "$OK" = 1
 adb shell pidof "$PKG" | tee "$OUT/pid.txt" | grep -E '[0-9]+'
 grep -E "(mResumedActivity|topResumedActivity).*$PKG" "$OUT/activities.txt"
-if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat.txt"; then exit 1; fi
+if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ShaderGLES3: Program linking failed|shader failed to compile|GL_MAX_FRAGMENT_UNIFORM_VECTORS' "$OUT/logcat.txt"; then exit 1; fi
 python tools/check_boot_imagem.py "$OUT/android-boot.png"
 echo ANDROID_BOOT_OK
 
@@ -64,6 +67,6 @@ if test "$CI_QEMU" = 1; then
   estado=0
   python tools/percurso_android_mm35.py "$OUT" "$PKG" 2>&1 | tee "$OUT/percurso.log" || estado=$?
   adb logcat -d -v brief > "$OUT/logcat-percurso.txt"
-  if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$OUT/logcat-percurso.txt"; then exit 1; fi
+  if grep -E 'SCRIPT ERROR:|Parse Error:|Compile Error:|ShaderGLES3: Program linking failed|shader failed to compile|GL_MAX_FRAGMENT_UNIFORM_VECTORS' "$OUT/logcat-percurso.txt"; then exit 1; fi
   exit "$estado"
 fi
