@@ -1,4 +1,4 @@
-name: MM47 - Leitura da prova de Android da MM46
+name: MM47 - Leitura da prova de Android da MM47
 on:
   push:
     branches: ['qa/mm47-prova-roca']
@@ -13,7 +13,7 @@ jobs:
         with:
           name: android-boot-evidencias
           path: prova
-          run-id: 49118588191
+          run-id: 49119811793
           github-token: ${{ github.token }}
       - name: Identificar etapa, posição e cultivo no slot do emulador
         run: |
@@ -27,7 +27,7 @@ jobs:
               print("::notice title=Roça::"+json.dumps({k:d.get(k) for k in ["pos","solo","agua","energia","caminhos"]})[:320])
           for name in ("percurso.log","aberturas.log"):
               if not (p/name).exists(): continue
-              for l in (p/name).read_text(errors="replace").splitlines()[-12:]:
-                  if l.startswith(("ANDROID_CULTIVO_OK","ANDROID_CAMINHOS","AssertionError","File ","RuntimeError","ANDROID_CENA","Traceback","    assert ","    File ")) or re.fullmatch("[A-Z_]+_OK",l):
+              for l in (p/name).read_text(errors="replace").splitlines()[-25:]:
+                  if name=="aberturas.log" or l.startswith(("ANDROID_CULTIVO_OK","ANDROID_CAMINHOS","AssertionError","File ","RuntimeError","ANDROID_CENA","Traceback","    assert ","    File ")) or re.fullmatch("[A-Z_]+_OK",l):
                       print("::notice title="+name+"::"+re.sub(r"[^A-Za-z0-9 .,/:_+=<>()-]"," ",l[:170]))
           PY
