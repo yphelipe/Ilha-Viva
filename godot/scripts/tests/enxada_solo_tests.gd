@@ -149,10 +149,13 @@ func rodar() -> void:
 	var p := ponto(C)
 	var energia: int = s.energy
 	dedo(p, true)
+	m.world.atualizar(0.01)
+	checar(m.world.previa == C and m.world.mira_solo.position == Vector2(C*16), "alvo antes de soltar")
 	var arrasto := InputEventScreenDrag.new()
 	arrasto.index = 2
 	arrasto.position = p + Vector2(13, 0)
 	m.touch._input(arrasto)
+	checar(m.world.previa.x<0,"arrasto remove a prévia")
 	checar(m.touch.vetor.x > 0.0, "arrastar sobre a roça continua movendo")
 	dedo(p, false)
 	dedo(p, true)
@@ -169,12 +172,19 @@ func rodar() -> void:
 	checar(s.soil.is_empty() and not m.world.acao_ativa() and s.energy == 0, "enxada sem energia não altera o chão")
 	s.energy = energia
 	s.facing = "esq"
+	dedo(p,true)
+	m._selecionar_ferramenta(1)
+	dedo(p,false)
+	checar(s.soil.is_empty() and not m.world.acao_ativa(), "troca antes de soltar")
+	m._selecionar_ferramenta(0)
+	var pe: Vector2 = s.pos
 	tocar(p)
 	checar(s.alvo() == C and m.world.acao_ativa() and s.energy == energia and not s.soil.has(C), "virar sem cobrar antes do contato")
 	tocar(p)
 	passar()
 	await foto("lavrado")
 	checar(s.soil.size() == 1 and s.log.count("lavrar") == 1 and s.energy == energia - s.custo_energia("lavrar"), "uma única enxadada")
+	checar(s.pos == pe, "pés fixos durante o contato")
 	var seco := {C: false}
 	checar(m.world.solo_canteiro.vertices == Solo.mascaras(seco), "quatro cantos na terra seca")
 	s.tool_idx = 2

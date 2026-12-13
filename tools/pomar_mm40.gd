@@ -1,0 +1,46 @@
+extends SceneTree
+## Verifica o caminho do corpo e a transparência das copas com a câmera livre.
+const F = preload("res://scripts/sim/farm_sim.gd")
+const World = preload("res://scripts/world/world_view.gd")
+var s := F.new()
+var w := World.new()
+
+func _init() -> void:
+	call_deferred("rodar")
+
+func rodar() -> void:
+	root.add_child(w)
+	s.day = 68
+	s.minute = 675
+	w.iniciar(s)
+	var total := 0
+	var livres := 0
+	var ocultas := 0
+	for o in s.lay.objects:
+		if o.tipo!="pomar":
+			continue
+		var c := Vector2i(o.x,o.y)
+		var sp: Sprite2D = w.objetos_nodes[o.id].get_child(-1)
+		assert(not sp.flip_h)
+		total += 1
+		for d in [Vector2i.UP,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.DOWN]:
+			var pe := F._centro(c+d)
+			if not s._pe_livre(pe):
+				print(o.id," lado ocupado ",c+d," ",s.lay.objeto_em(c+d))
+				continue
+			s.pos = pe
+			for i in 4:
+				s.mover(Vector2(-d),1.0/64,64.0)
+				w.atualizar(0.05)
+				assert(s._pe_livre(s.pos) and s.celula()!=c and w.jogador.visible)
+			livres += 1
+			if d==Vector2i.UP:
+				assert(sp.self_modulate.a<0.5)
+				ocultas += 1
+			if d==Vector2i.DOWN:
+				assert(sp.self_modulate.a==1.0)
+	print("POMAR árvores=",total," lados livres=",livres," atenuadas por trás=",ocultas)
+	assert(total==12)
+	w.queue_free()
+	await process_frame
+	quit()

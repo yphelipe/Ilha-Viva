@@ -34,6 +34,9 @@ func _gerar(s: Object, arquivo: String, avatar: String, etapa: String) -> bool:
 	if FileAccess.file_exists(arquivo):
 		return false
 	s.avatar = avatar
+	if OS.get_environment("PISO_MM40")=="1":
+		assert(s.Passagens.aplicar(s,1))
+		assert(s.Passagens.alternar(s,Vector2i(6,12)))
 	if etapa in ["antes", "livre"]:
 		s.pos = Farm._centro(Vector2i(67, 11) if avatar == "feminino" else Vector2i(44, 18))
 		s.tool_idx = s.Defs.TOOLS.find("mao")

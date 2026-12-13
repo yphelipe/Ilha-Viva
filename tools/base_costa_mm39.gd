@@ -8,7 +8,20 @@ const RANCHO := Vector2i(37, 51)
 const POMAR := Vector2i(24, 53)
 
 func _nova() -> RefCounted:
-	return F.nova_carreira_configurada(P.criar("historia", "classico", true))
+	var s := F.nova_carreira_configurada(P.criar("historia", "classico", true))
+	var cenario := OS.get_environment("COSTA_MM40")
+	if cenario in ["feira","chuva","aves","aberta"]:
+		s.day = 13 if cenario=="feira" else 1
+		s.minute = 675
+		s.clima = "chuva" if cenario=="chuva" else "sol"
+		s.clima_forcado = s.clima
+		s.galinhas = 2
+		s._reconstruir_bando()
+		s.lay.porteira_aberta = cenario=="aberta"
+		for i in 20:
+			s.tick_mundo(0.05)
+		assert(cenario!="feira" or s.feira_aberta())
+	return s
 
 func _caminhar(fim: Vector2i) -> int:
 	var s := _nova()
