@@ -146,7 +146,17 @@ func rodar():
 	menu.find_child("voltar_rotas",true,false).pressed.emit()
 	conferir(menu.aba=="mapa","Lista volta ao mapa")
 	menu._ir("rotas")
-	menu.find_child("rota_oficina",true,false).pressed.emit()
+	# A pagina da lista e preservada ao sair. A oficina esta na primeira.
+	# Voltar por botoes reais antes de testar a selecao antiga.
+	for i in range(20):
+		var anterior_pagina: Button = menu.find_child("rotas_anterior",true,false)
+		if anterior_pagina==null or anterior_pagina.disabled:
+			break
+		anterior_pagina.pressed.emit()
+	var oficina: Button = menu.find_child("rota_oficina",true,false)
+	conferir(oficina!=null and not oficina.disabled,"rota da oficina na pagina inicial")
+	if oficina!=null:
+		oficina.pressed.emit()
 	conferir(s.guia.destino=="oficina","lista de rotas preservada")
 	await process_frame
 	const O=preload("res://scripts/sim/origens.gd")
