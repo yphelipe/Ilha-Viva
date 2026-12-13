@@ -122,6 +122,23 @@ jobs:
               for escala in 1 2; do test -s "$MM43_OUT/${modo}_${cena}_${escala}x.png"; done
             done
           done
+      - name: "MM44 | Ampliação, idade e contraste no terreiro"
+        run: |
+          grep -qx MANEJO_MM44_OK qa_out/mm42/rotina.log
+          export MM43_RAIZ="$GITHUB_WORKSPACE" MM44_OUT="$GITHUB_WORKSPACE/qa_out/mm44"
+          mkdir -p "$MM44_OUT"
+          timeout 140 xvfb-run -a "$GODOT" --path godot --resolution 1152x648 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$PWD/tools/quintal_mm44.gd" 2>&1 | tee "$MM44_OUT/ensaio.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$MM44_OUT/ensaio.log"; then exit 1; fi
+          for marca in IDADE_MM44_OK MM44_VISTA_OK; do grep -qx "$marca" "$MM44_OUT/ensaio.log"; done
+          for modo in mm43 mm44; do
+            grep -q "^APOIOS_MM43_OK $modo " "$MM44_OUT/ensaio.log"
+            for cena in sol atras colhido servido cheio ampliado chuva noite; do
+              for escala in 1 2; do test -s "$MM44_OUT/${modo}_${cena}_${escala}x.png"; done
+            done
+          done
+          for idade in jovem adulta; do
+            for escala in 1 2; do test -s "$MM44_OUT/mm44_${idade}_${escala}x.png"; done
+          done
       - name: "MM40B | Luzes de entrada, lâmina da água, porteira e manejo"
         run: |
           export AGUA_OUT="$GITHUB_WORKSPACE/qa_out/mm40b"
@@ -866,7 +883,7 @@ jobs:
 
   filme40b:
     name: "MM43 | Caminhada filmada"
-    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43')
+    if: contains(github.ref_name, 'mm40b') || contains(github.ref_name, 'mm41') || contains(github.ref_name, 'mm42') || contains(github.ref_name, 'mm43') || contains(github.ref_name, 'mm44')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

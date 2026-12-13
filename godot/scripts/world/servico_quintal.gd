@@ -43,14 +43,14 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	var celeiro := Art.tex("sprites/interior_celeiro_f1").get_image()
 	cocho = _peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132))
 	fixas.append(cocho)
-	cocho.self_modulate = Color(0.77,0.68,0.63)
+	cocho.self_modulate = Color(0.91,0.81,0.69)
 	# A superfície rebaixada fica escura até o bando terminar de comer.
 	# Mesmo recorte de palha do celeiro, por dentro da borda de madeira.
-	var miolo := Rect2i(147,65,12,3)
+	var miolo := Rect2i(145,65,16,3)
 	var tx := Art.tex("sprites/interior_celeiro_f1")
-	_parte(cocho,tx,miolo,Vector2(-6,-12)).self_modulate = Color(0.28,0.24,0.22)
-	racao_servida = _parte(cocho,tx,miolo,Vector2(-6,-12))
-	racao_servida.self_modulate = Color(1.0,0.94,0.73)
+	_parte(cocho,tx,miolo,Vector2(-8,-12)).self_modulate = Color(0.28,0.24,0.22)
+	racao_servida = _parte(cocho,tx,miolo,Vector2(-8,-12))
+	racao_servida.self_modulate = Color(1.17,1.07,0.78)
 	# Feixe sob a cobertura, entre o poste e o batente. A ombreira
 	# continua visível e a palha não avança sobre a trilha da esquerda.
 	fardo = _parte(abrigo,tx,Rect2i(142,60,10,19),Vector2(4,-21))

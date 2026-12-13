@@ -356,6 +356,11 @@ func _mirar_solo(p: Vector2) -> Callable:
 	world.previa = c
 	return _usar_solo.bind(c, sim.tool_idx, sim.celula(), sim.day)
 
+func _manejo_protegido(alvo: Vector2i) -> bool:
+	return not _manejo_recente.is_empty() \
+			and _manejo_recente.sim == sim.get_instance_id() and _manejo_recente.dia == sim.day \
+			and _manejo_recente.local == sim.loc and _manejo_recente.alvo == alvo
+
 func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int) -> void:
 	if not _pode_mirar_solo() or sim.tool_name() != "mao" or sim.celula() != origem or sim.day != dia:
 		return
@@ -364,6 +369,8 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int) -> void:
 	trajeto.pontos.clear()
 	sim.facing = Defs.DIRS.find_key(alvo - origem)
 	var ctx: Dictionary = sim.contexto()
+	if _manejo_protegido(alvo):
+		return
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
 	# a ação de outro alvo ou pagar uma segunda vez.
 	if alvo==Vector2i(18,7):
@@ -381,6 +388,8 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int) -> void:
 		_agir()
 	elif ctx.tipo == "colher_fruta" and ctx.fruta == sim.lay.fruta_em(alvo):
 		_agir()
+	elif ctx.tipo == "fruta_info" and sim.alvo() == alvo:
+		hud.retorno_campo(ctx.rotulo)
 
 func _abrir_porteira(origem: Vector2i, dia: int) -> void:
 	if _pode_mirar_solo() and sim.tool_name()=="mao" and sim.celula()==origem and sim.day==dia:
@@ -422,9 +431,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if not _manejo_recente.is_empty() and ctx.tipo in ["alimentar", "chocar", "ovos"] \
-			and _manejo_recente.sim == sim.get_instance_id() and _manejo_recente.dia == sim.day \
-			and _manejo_recente.local == sim.loc and _manejo_recente.alvo == sim.alvo():
+	if ctx.tipo in ["alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
@@ -470,7 +477,7 @@ func _aplicar(ctx: Dictionary) -> void:
 	var ovos: int = sim.ovos_prontos
 	var laranjas: int = sim.inv.get("laranja", 0)
 	var r: Dictionary = sim.usar()
-	if r.ok and r.tipo in ["ovos", "alimentar", "chocar"]:
+	if r.ok and r.tipo in ["ovos", "alimentar", "chocar", "colher_fruta"]:
 		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
 	if r.ok and r.tipo in ["lavrar","colher","regar"]:

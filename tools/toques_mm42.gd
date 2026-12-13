@@ -64,6 +64,7 @@ func rodar() -> void:
 	clique(porta)
 	assert(s.ovos_prontos==0 and s.inv.ovo==antes.ovo+1)
 	clique(porta)
+	assert(m.hud.confirmacao.text=="+1 ovo")
 	assert(s.chocando.is_empty() and s.inv.ovo==antes.ovo+1 and s.inv.racao==antes.racao)
 	await preparar(Vector2i(21,8))
 	clique(Vector2(342,130))
@@ -129,6 +130,26 @@ func rodar() -> void:
 	clique(fruta)
 	assert(s.inv.laranja == total)
 	assert(m.trajeto.pontos.is_empty())
+	assert(m.hud.confirmacao.text=="+%d laranjas" % (total-antes.get("laranja",0)))
+	m._process(Main.INTERVALO_MANEJO+0.01)
+	clique(fruta)
+	assert(s.inv.laranja==total and m.hud.confirmacao.text==s.fruta_motivo("pomar1"))
+	s.vagas_galinheiro+=2
+	s.ovos_prontos=0
+	s.inv.ovo=1
+	await preparar(Vector2i(18,8))
+	clique(porta)
+	assert(s.contexto().tipo=="chocar" and s.chocando.is_empty())
+	m.touch._layout()
+	var a: Vector2=m.touch.rect_a.get_center()
+	for i in 2:
+		for pressionado in [true,false]:
+			var evento:=InputEventScreenTouch.new()
+			evento.position=a
+			evento.pressed=pressionado
+			m.touch._input(evento)
+	assert(s.inv.ovo==0 and not s.chocando.is_empty())
+	print("MANEJO_MM44_OK")
 	for voz in m.find_children("*","AudioStreamPlayer",true,false):
 		voz.stop()
 		voz.stream = null
