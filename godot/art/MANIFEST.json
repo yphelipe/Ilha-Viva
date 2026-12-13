@@ -22621,42 +22621,6 @@
    "status": "rejeitado",
    "note": "Isolated architectural element of a seaside fisher workshop, one tall vertical driftwood timber column on a short slate  | MM48 Haste delgada sem escora nem amarra suficiente para o vão."
   },
-  "candidatos/mm48/moita_salina_mm48": {
-   "file": "art_candidatos/mm48/moita_salina_mm48.png",
-   "w": 32,
-   "h": 28,
-   "sha256": "8e93fb7e3742d0eb21aac081a6b17562e1d8113169f69f45b40ac0d6f538cbcb",
-   "pixellab_job": "H3_moita_salina_mm48:sync",
-   "ledger_id": "H3_moita_salina_mm48",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One salt tolerant Madagascar beach morning glory plant, a low sprawling asymmetric clump of leathery rounded green leave"
-  },
-  "candidatos/mm48/moirao_amarra_mm48": {
-   "file": "art_candidatos/mm48/moirao_amarra_mm48.png",
-   "w": 21,
-   "h": 34,
-   "sha256": "3bfb73a01b996ef9194419316b96f5a33b7139a264339a379ad8d4d4ac1b1c1b",
-   "pixellab_job": "H3_moirao_amarra_mm48:sync",
-   "ledger_id": "H3_moirao_amarra_mm48",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single short mooring bollard made of driftwood on the Malagasy coast. Upright weathered timber post with a thick ivory t"
-  },
-  "candidatos/mm48/embrulho_feira_mm48": {
-   "file": "art_candidatos/mm48/embrulho_feira_mm48.png",
-   "w": 28,
-   "h": 20,
-   "sha256": "1dfa3cacd5f69c8d6fb2ae2cada02515e9f173c3c3ec225ac3ff66888cd427a3",
-   "pixellab_job": "H3_embrulho_feira_mm48:sync",
-   "ledger_id": "H3_embrulho_feira_mm48",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single parcel of dried fish for a Malagasy seaside market wrapped in folded broad green banana leaves. Flat squat rectan"
-  },
   "sprites/malha_pendente_mm48": {
    "file": "godot/art/sprites/malha_pendente_mm48.png",
    "w": 43,
@@ -22689,6 +22653,52 @@
     "veredito": "comparavel",
     "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 07, 52 e 83, escala, textura e leitura do serviço sob o beiral",
     "evidencia": "Obsidian/evidencias/mm48/modulos_2x.png"
+   }
+  },
+  "rejeitados/mm48/embrulho_feira_mm48": {
+   "file": "art_rejeitados/mm48/embrulho_feira_mm48.png",
+   "w": 28,
+   "h": 20,
+   "sha256": "1dfa3cacd5f69c8d6fb2ae2cada02515e9f173c3c3ec225ac3ff66888cd427a3",
+   "pixellab_job": "H3_embrulho_feira_mm48:sync",
+   "ledger_id": "H3_embrulho_feira_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Single parcel of dried fish for a Malagasy seaside market wrapped in folded broad green banana leaves. Flat squat rectan | MM48 Jarbas recusou a aplicação sobre o cavalete em e7f3b65. Diagonal cobre a trama. Fora da cena."
+  },
+  "sprites/moita_salina_mm48": {
+   "file": "godot/art/sprites/moita_salina_mm48.png",
+   "w": 32,
+   "h": 28,
+   "sha256": "8e93fb7e3742d0eb21aac081a6b17562e1d8113169f69f45b40ac0d6f538cbcb",
+   "pixellab_job": "H3_moita_salina_mm48:sync",
+   "ledger_id": "H3_moita_salina_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One salt tolerant Madagascar beach morning glory plant, a low sprawling asymmetric clump of leathery rounded green leave | Jarbas aprovou em e7f3b65 para vegetação rasteira no sudeste da Casa.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 10, 62 e 64, volume de margem, leitura do pé, acesso à água",
+    "evidencia": "Obsidian/evidencias/mm48/cais/depois/masculino_bancada_2x.png"
+   }
+  },
+  "sprites/moirao_amarra_mm48": {
+   "file": "godot/art/sprites/moirao_amarra_mm48.png",
+   "w": 21,
+   "h": 34,
+   "sha256": "3bfb73a01b996ef9194419316b96f5a33b7139a264339a379ad8d4d4ac1b1c1b",
+   "pixellab_job": "H3_moirao_amarra_mm48:sync",
+   "ledger_id": "H3_moirao_amarra_mm48",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single short mooring bollard made of driftwood on the Malagasy coast. Upright weathered timber post with a thick ivory t | Jarbas aprovou em e7f3b65 para amarração na beira da água fora da faixa de atendimento.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 10, 62 e 64, volume de margem, leitura do pé, acesso à água",
+    "evidencia": "Obsidian/evidencias/mm48/cais/depois/masculino_bancada_2x.png"
    }
   }
  },

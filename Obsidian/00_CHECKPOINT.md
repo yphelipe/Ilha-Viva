@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM48 | Cais após a validação de 13c1382
+
+[Prova com os dois protagonistas](evidencias/mm48/cais/README.md). Antes da revisão, Android 49124601782 concluiu a abertura, o cultivo, a retomada e os prólogos. 40.626.033 → 40.655.867 bytes (+0,029834 MB), 27 → 28 destinos. Na sequência Jarbas liberou a moita e o poste e recusou o embrulho. Cinco aplicações ativas, seis recusadas, nenhuma pendente para esta função. Nenhum novo pedido. Saldo 811,6.
+
 ## MM48 | Casa das Redes · 13/12/2026
 
 Base 573f4c4. CI 49120687638 e boot 49120687640 verdes. A MM47 avançou de 40.604.885 para 40.626.033 bytes assinados (+0,021148 MB), 24 → 27 destinos. Emulador API 35 em modo avião, dois prólogos e nabo regado. Medir a MM48 contra esse APK, SHA-256 671d59e0be1dfdd91670929d61eb5c765054fa1ef816669c112551a03557e202.

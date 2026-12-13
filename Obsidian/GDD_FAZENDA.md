@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM48 | Margem da Casa das Redes
+
+O acesso oeste é sinalizado pela amarra em (83,65), sobre a água. A vegetação baixa em (92,64) permite atravessar o canteiro ao sul da casa. Quando a folhagem cruza o corpo, ela fica translúcida. O cavalete pronto mantém o cesto pequeno e expõe os peixes. O [ensaio de passagem](evidencias/mm48/cais/README.md) cobre o poste, a bancada e o canteiro com os dois protagonistas.
+
 ## MM48 | Casa das Redes
 
 No espigão leste, seguir o mapa até o novo destino. O guia detalha os pontos de atendimento. O corredor frontal e a volta por trás ficam livres em qualquer maré. No centro, duas madeiras e uma pedra iniciam a obra. Ao dormir, o terreno cercado dá lugar ao galpão de fibra. O serviço não exige entrar em uma sala.

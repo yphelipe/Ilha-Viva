@@ -60,3 +60,11 @@ A primeira CI de 0fd3ca9 acusou três classes ausentes. Integração corrigida m
 ### Medição de 0e5b2e3 antes do cais
 
 Execução 49123612422, 40.626.033 → 40.655.867 bytes (+0,029834 MB). Arte 531.741 → 533.501, áudio 10.285.193 → 10.285.193, dados 45.509 → 45.928 e scripts 830.417 → 847.309. 27 → 28 destinos. Faltam 359.344.133 para 400 MB. O jogo abriu no emulador. Depois de parar em y=173,630 o gesto corretivo atingiu y=177,498, alvo (7,12). Houve save e edição dos caminhos, mas faltou ANDROID_CULTIVO_OK. APK retido. A revisão passa a aguardar confirmação do slot e o término da ação efetivamente aplicada antes do próximo toque no emulador de depuração. Sem repetir A ou alterar os critérios do nabo, do save ou da retomada.
+
+### Encerramento da primeira entrega e revisão de Jarbas no cais
+
+Em 13c1382 a execução [49124601782](https://github.com/yphelipe/Ilha-Viva/actions/runs/49124601782) recuperou o registro da falha anterior. O solo em (7,12) estava lavrado e molhado, mas sem cultura. O teste corrigido registrou as seis confirmações de ferramenta e ação e validou o nabo regado, a reabertura e ambos os prólogos no emulador em modo avião. APK assinado ARM64 de 40.655.867 bytes (+0,029834 MB sobre a MM47), SHA-256 af9761da332f05ecf11024f69a7bd3a0f364da7ebd53ab71180be5e4f1762b40. Arte 533.501, áudio 10.285.193, dados 45.928 e scripts 847.729. 27 → 28 destinos. Esse APK precede a integração da moita e da amarra.
+
+**Decisão final do cais.** Jarbas aceitou a moita e o moirão para os pontos previstos. O embrulho diagonal foi reprovado por esconder a trama. A prova externa de três peças permanece no histórico de e7f3b65. A ferramenta atual já não carrega essas candidatas. A entrega fica em cinco aplicações aceitas de onze pilotos, seis reprovadas e nenhuma pendente para a cena. O restante da imagem de fibra segue fora do jogo. Zero créditos adicionais.
+
+[Antes e depois, dois protagonistas](evidencias/mm48/cais/README.md). Nenhuma edição do mapa ou das colisões nesta revisão. O teste tools/passagem_redes_mm48.gd usa PASSAGEM_REDES para a pasta de saída. As imagens e o vídeo da seção anterior documentam a entrega anterior ao cais.

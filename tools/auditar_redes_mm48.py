@@ -7,7 +7,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 RAIZ = Path(__file__).resolve().parents[1]
-ATIVOS = {"cofo_redes_mm48", "malha_pendente_mm48", "fibra_redes_mm48"}
+ATIVOS = {"cofo_redes_mm48", "malha_pendente_mm48", "fibra_redes_mm48",
+          "moita_salina_mm48", "moirao_amarra_mm48"}
 
 
 def sha(dados):

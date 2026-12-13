@@ -19,9 +19,6 @@ func rodar():
 	w.clima_view.set_process(false)
 	w.foco_camera=Vector2(88*16,990)
 	var cenas:=["terreno","obra","aberta","secando","pronta","ampliada","atras"]
-	var externo:=OS.get_environment("PILOTOS_CAIS48")
-	if externo!="":
-		cenas=["cais"]
 	for cena in cenas:
 		s.minute=1290 if cena=="ampliada" else 640
 		s.clima="chuva" if cena=="secando" else "sol"
@@ -33,7 +30,7 @@ func rodar():
 		if cena in ["ampliada","atras"]:
 			st.redes_melhoria=14
 			st.redes_sobras=1
-		if cena in ["secando","pronta","cais"]:
+		if cena in ["secando","pronta"]:
 			st.redes_inicio=15 if cena=="secando" else 14
 			st.redes_peixe=1
 		else:
@@ -44,11 +41,6 @@ func rodar():
 		var b:Node2D=w.objetos_nodes.casa_redes
 		assert(b.visible and b.position==Vector2(1408,1008))
 		assert((b.modulate.a<0.5)==(cena=="atras"))
-		if cena=="cais":
-			w.objetos_nodes.redes_samambaia_92_64.hide()
-			piloto(w.mundo,externo,"moita_salina",Vector2(92.5,65)*16)
-			piloto(w.mundo,externo,"moirao_amarra",Vector2(87.5,65.9)*16)
-			piloto(b,externo,"embrulho_feira",Vector2(-16,-13))
 		for zoom in [1,2]:
 			root.size=Vector2i(576,324)*zoom
 			await process_frame
@@ -63,13 +55,3 @@ func rodar():
 	await process_frame
 	print("VISTAS_REDES_MM48_OK")
 	quit()
-
-func piloto(pai:Node2D,origem:String,id:String,pe:Vector2):
-	var t:=Image.load_from_file(origem.path_join(id+"_mm48.png"))
-	assert(not t.is_empty())
-	var sp:=Sprite2D.new()
-	sp.texture=ImageTexture.create_from_image(t)
-	sp.position=pe.round()
-	sp.centered=false
-	sp.offset=Vector2(-floori(t.get_width()/2.0),-t.get_height())
-	pai.add_child(sp)

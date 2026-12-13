@@ -792,6 +792,17 @@
     86
    ],
    "exemplo": "MM48: area alfa da faixa de fibra aprovada de 92 x 14 px sobre os apoios do galpao"
+  },
+  "moirao_de_amarra": {
+   "h": [
+    28,
+    36
+   ],
+   "w": [
+    16,
+    24
+   ],
+   "exemplo": "MM48: madeira com amarra na água, entre uma altura do protagonista e duas células mais o topo"
   }
  },
  "ativos": {
@@ -1051,7 +1062,9 @@
   "ui/icone_foice": "icone_item32",
   "sprites/cofo_redes_mm48": "cofo_de_chao",
   "sprites/malha_pendente_mm48": "varal",
-  "sprites/fibra_redes_mm48": "faixa_beiral_redes"
+  "sprites/fibra_redes_mm48": "faixa_beiral_redes",
+  "sprites/moita_salina_mm48": "arbusto_florido",
+  "sprites/moirao_amarra_mm48": "moirao_de_amarra"
  },
  "regras": {
   "crescimento_monotonico": [

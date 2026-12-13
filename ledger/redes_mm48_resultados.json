@@ -40,18 +40,18 @@
     "custo": 1.0,
     "saldo": 813.6,
     "original": "086446d0fe5698c9c83614a83767ac6cfc17a78545f9a0f34c55d0c2c1789a1b",
-    "arquivo": "art_candidatos/mm48/moita_salina_mm48.png",
+    "arquivo": "godot/art/sprites/moita_salina_mm48.png",
     "sha256": "8e93fb7e3742d0eb21aac081a6b17562e1d8113169f69f45b40ac0d6f538cbcb",
-    "estado": "candidato"
+    "estado": "aprovado_em_cena"
   },
   {
     "id": "H3_moirao_amarra_mm48:sync",
     "custo": 1.0,
     "saldo": 812.6,
     "original": "8bb5b6acacc0e7e138817429089293ac89a01638a8d51e9d8510971e8d4e6e70",
-    "arquivo": "art_candidatos/mm48/moirao_amarra_mm48.png",
+    "arquivo": "godot/art/sprites/moirao_amarra_mm48.png",
     "sha256": "3bfb73a01b996ef9194419316b96f5a33b7139a264339a379ad8d4d4ac1b1c1b",
-    "estado": "candidato"
+    "estado": "aprovado_em_cena"
   },
   {
     "id": "H2_malha_pendente_mm48:sync",
@@ -103,8 +103,8 @@
     "custo": 1.0,
     "saldo": 811.6,
     "original": "475635219f09bf508ea6a81973064bdb71a5bd292c9ae71afb500b1f2fa231d2",
-    "arquivo": "art_candidatos/mm48/embrulho_feira_mm48.png",
+    "arquivo": "art_rejeitados/mm48/embrulho_feira_mm48.png",
     "sha256": "1dfa3cacd5f69c8d6fb2ae2cada02515e9f173c3c3ec225ac3ff66888cd427a3",
-    "estado": "candidato"
+    "estado": "rejeitado"
   }
 ]

@@ -50,6 +50,12 @@ provar redes_estado_mm48 REDES_ESTADO_MM48_OK
 provar guia_mm48 GUIA_MM48_OK
 provar fibra_redes_mm48 FIBRA_REDES_MM48_OK
 provar vistas_redes_mm48 VISTAS_REDES_MM48_OK
+export PASSAGEM_REDES="$out/cais"
+mkdir -p "$PASSAGEM_REDES"
+provar passagem_redes_mm48 PASSAGEM_REDES_MM48_OK
+for avatar in feminino masculino; do
+    grep -qx "PASSAGEM_REDES $avatar passos=28 amostras=224" "$out/passagem_redes_mm48-ilha.log"
+done
 for pessoa in feminino masculino; do
     export ROTA_AVATAR="$pessoa"
     provar rota_mm48 "ROTA_MM48_OK $pessoa " 1170x540

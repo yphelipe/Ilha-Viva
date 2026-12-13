@@ -7,10 +7,28 @@ const Redes=preload("res://scripts/sim/casa_redes.gd")
 var base:Node2D
 var luz:PointLight2D
 var anterior:=""
+var moita:Sprite2D
+var amarra:Sprite2D
 
 func montar(mundo:Node2D,objetos:Dictionary,s:Object):
 	if s.lay.terreno(Redes.ALVO)=="w":
 		return
+	# A samambaia já é transitável. Manter a identidade do objeto de
+	# terreno e sua sombra, substituindo só o sprite dessa ocorrência.
+	moita=objetos.redes_samambaia_92_64.get_child(-1)
+	moita.texture=Art.tex("sprites/moita_salina_mm48")
+	moita.material=null
+	moita.modulate=Color.WHITE
+	moita.flip_h=false
+	moita.position=Vector2(92*16-8,-28)
+	# Pé na água a oeste da venda, sem criar célula sólida em terra.
+	amarra=Sprite2D.new()
+	amarra.texture=Art.tex("sprites/moirao_amarra_mm48")
+	amarra.centered=false
+	amarra.offset=Vector2(-10,-34)
+	amarra.position=Vector2(83*16+8,66*16-2)
+	mundo.add_child(amarra)
+	objetos["moirao_redes"]=amarra
 	base=Node2D.new()
 	base.position=Vector2(Redes.ALVO+Vector2i.DOWN)*16
 	mundo.add_child(base)
@@ -93,6 +111,9 @@ func atualizar(s:Object,exterior:bool):
 	luz.enabled=intensidade>0
 	if not perto:
 		return
+	# O poste e a vegetação cedem somente se cobrirem o protagonista.
+	_ceder(amarra,amarra.position-s.pos,14)
+	_ceder(moita,Vector2(92*16+8,65*16)-s.pos,18)
 	var fase:=Redes.estado(s)
 	var lote:=Redes.lote(s)
 	var racao:=Redes.sobras(s)>0
@@ -103,3 +124,7 @@ func atualizar(s:Object,exterior:bool):
 	luz.energy=intensidade*(0.34 if fase=="terreno" else 0.64)
 	var atras:Vector2=s.pos-base.position
 	base.modulate.a=0.42 if absf(atras.x)<56 and atras.y< -45 and atras.y> -57 else 1.0
+
+func _ceder(detalhe:Sprite2D,delta:Vector2,largura:int):
+	var cobre:=absf(delta.x)<largura and delta.y>=0 and delta.y<detalhe.texture.get_height()+2
+	detalhe.modulate.a=0.36 if cobre else 1.0
