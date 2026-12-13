@@ -23,6 +23,12 @@ var lbl_guia: Label
 var lbl_ferramenta: Label
 var barra: Control
 var confirmacao: Label
+var boletim: Label
+var _recados := PackedStringArray()
+var _pagina := 0
+var _tempo_leitura := 0.0
+const LINHAS_MANHA := 3
+const SEGUNDOS_MANHA := 3.8
 var _fade_campo: Tween
 var _faixa_superior := false
 var fonte: Font
@@ -57,7 +63,10 @@ func iniciar(s: Object, f: Font) -> void:
 	confirmacao = _label(raiz, Vector2.ZERO, "")
 	confirmacao.visible = false
 	confirmacao.add_theme_color_override("font_color", Color("fff1ae"))
-	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao, lbl_ferramenta]:
+	boletim = _label(raiz, Vector2.ZERO, "")
+	boletim.visible = false
+	boletim.add_theme_color_override("font_color", Color("fff1ae"))
+	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao, lbl_ferramenta, boletim]:
 		aviso_hud.add_theme_stylebox_override("normal",fundo)
 	lbl_obj.visible = false
 	lbl_guia.visible = false
@@ -247,6 +256,55 @@ func retorno_campo(txt: String) -> void:
 	_fade_campo = create_tween()
 	_fade_campo.tween_property(confirmacao, "modulate:a", 0.0, 0.3).set_delay(0.7)
 	_fade_campo.tween_callback(confirmacao.hide)
+
+## Cada manhã substitui a anterior. O relógio de leitura avança apenas
+## com a partida ativa e as linhas ficam fora da área de interação.
+func limpar_manha() -> void:
+	_recados.clear()
+	_pagina = 0
+	_tempo_leitura = 0.0
+	_texto(boletim, "")
+	boletim.hide()
+
+func recado(txt: String) -> void:
+	if txt.is_empty() or txt in _recados:
+		return
+	_recados.append(txt)
+	if _recados.size() <= _pagina + LINHAS_MANHA:
+		_mostrar_pagina()
+
+func _mostrar_pagina() -> void:
+	_texto(boletim, "\n".join(_recados.slice(_pagina, _pagina + LINHAS_MANHA)))
+	_tempo_leitura = SEGUNDOS_MANHA
+	boletim.modulate.a = 1.0
+
+func ler_manha(dt: float, pe: Vector2) -> void:
+	if _recados.is_empty():
+		return
+	var corpo := Rect2(pe - Vector2(22, 46), Vector2(44, 70))
+	var zona := Rect2(raiz.size.x-Toque.COLUNA, 0, Toque.COLUNA, Toque.ALTURA+Toque.MARGEM)
+	var tam := boletim.size
+	boletim.visible = false
+	for x: float in [4.0, (raiz.size.x-tam.x)/2.0, raiz.size.x-tam.x-Toque.COLUNA-2.0]:
+		var caixa := Rect2(Vector2(x, 4).round(), tam)
+		if caixa.intersects(_topo.grow(2)) or caixa.intersects(zona) or caixa.intersects(corpo):
+			continue
+		if rotulo_ctx.visible and caixa.intersects(rotulo_ctx.get_rect().grow(2)):
+			continue
+		boletim.position = caixa.position
+		boletim.visible = true
+		break
+	if not boletim.visible:
+		return
+	_tempo_leitura -= dt
+	boletim.modulate.a = clampf(_tempo_leitura / 0.28, 0.0, 1.0)
+	if _tempo_leitura <= 0.0:
+		_pagina += LINHAS_MANHA
+		if _pagina >= _recados.size():
+			limpar_manha()
+		else:
+			_mostrar_pagina()
+			ler_manha(0.0, pe)
 
 func aviso(txt: String, p: Vector2) -> void:
 	var l: Label = _label(raiz, p, txt)

@@ -20,7 +20,7 @@ func conferir_caixas(h: CanvasLayer, t: CanvasLayer) -> void:
 	var tela := Rect2(Vector2.ZERO, h.raiz.size)
 	var painel: Rect2 = h.painel_relogio.get_rect()
 	var caixas := [painel, t.rect_mapa, t.rect_menu]
-	for l in [h.lbl_obj, h.lbl_guia, h.rotulo_ctx]:
+	for l in [h.lbl_obj, h.lbl_guia, h.rotulo_ctx, h.boletim]:
 		if l.visible:
 			caixas.append(l.get_rect())
 	for i in caixas.size():
@@ -77,6 +77,25 @@ func medir(tam: Vector2i) -> void:
 	conferir(h.painel_relogio.position.x > centro.x and not h.lbl_obj.visible and h.lbl_guia.visible, "só o guia, à direita")
 	conferir(h.lbl_guia.position.y == h.painel_relogio.get_rect().end.y + Toque.INTERVALO, "sem linha vazia")
 	conferir_caixas(h,t)
+	var recados := ["Primavera 3 · Sol", "Janela · colha no vaso 1 e regue o vaso 2.", "Queijo pronto na prensa", "Nova correspondência no Diário"]
+	for texto in recados:
+		h.recado(texto)
+		h.recado(texto)
+	for pe in [centro, Vector2(10,36), alto]:
+		h.atualizar(ctx,pe)
+		h.ler_manha(0.05,pe)
+		conferir(h.boletim.visible and h.boletim.text.split("\n").size()==3, "três avisos únicos")
+		conferir(not h.boletim.get_rect().intersects(Rect2(pe-Vector2(16,34),Vector2(32,40))), "avisos fora do corpo")
+		conferir_caixas(h,t)
+	h.ler_manha(HUD.SEGUNDOS_MANHA,alto)
+	conferir(h.boletim.visible and h.boletim.text==recados[3], "correio na segunda página")
+	h.ler_manha(HUD.SEGUNDOS_MANHA,alto)
+	conferir(not h.boletim.visible and h._recados.is_empty(), "fim da leitura libera o canto")
+	h.recado("Ontem")
+	h.limpar_manha()
+	h.recado("Hoje")
+	h.ler_manha(0.1,alto)
+	conferir(h.boletim.text=="Hoje" and h.boletim.visible, "sem misturar as datas")
 	tela.free()
 
 func rodar() -> void:

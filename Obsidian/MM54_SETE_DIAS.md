@@ -28,6 +28,12 @@ A validação Android cruza o canteiro registrado na parada pelo jogo com as tr�
 
 Critérios em aberto incluem capturas renderizadas, experiência humana, fluidez no Galaxy S23 e crescimento útil sobre os 40.660.407 bytes da MM48. O catálogo local indica 29 destinos e 6 interiores. O novo guia não cria localidades. A expansão de 20 MB úteis ainda não foi atingida nesta etapa.
 
+## Revisão da manhã
+
+A captura 04_dois_ritmos da execução 49143892760 expôs mensagens de dois dias e duas notificações de correio na mesma posição depois de dormir em sequência no teste acelerado. O jogo agora usa uma única área de leitura, sem capturar o toque. Os recados da manhã são agrupados em páginas de até três linhas por 3,8 segundos de jogo ativo. A nova data substitui a antiga. A mesma frase só aparece uma vez por lote. As mensagens saem de perto do corpo, do relógio e das instruções. O teste da janela exige a identificação dos dois vasos quando uma planta já pode fornecer sementes e a outra pede água.
+
+Em Godot 4.7.2 sem janela, hud_mm36_tests passou nas 546 verificações com três larguras. Os percursos de 42 passos até o terceiro dia passaram de novo com seis recargas para cada protagonista. A prova com imagens segue em qa_mm45.sh. O ajuste f60781d no teste dos gestos interrompe os canais antes de liberar a cena. A checagem de erros do motor permanece ativa.
+
 ## Referências de projeto
 
 Consulta em 13/12/2026. [Notas oficiais de Stardew Valley 1.6](https://www.stardewvalley.net/stardew-valley-1-6-update-full-changelog/) motivaram o estudo de diálogos que reagem a acontecimentos. As situações, os textos e as regras são de Ilha Viva. [Gravação no Godot 4.6](https://docs.godotengine.org/en/4.6/tutorials/io/saving_games.html) e [suspensão em dispositivos móveis](https://docs.godotengine.org/en/4.6/tutorials/inputs/handling_quit_requests.html) orientam a distinção entre verificar o arquivo persistido e testar o ciclo do aplicativo. Ver [[MM52_INTEGRACAO]], [[MM51B_TROCA_DA_VILA]] e [[MM50C_BILHETES]].

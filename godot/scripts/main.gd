@@ -209,6 +209,7 @@ func _comecar_carreira() -> void:
 	sim = FarmSim.nova_carreira(Defs.INICIO_NOVA_CARREIRA)
 	world.sim = sim
 	hud.sim = sim
+	hud.limpar_manha()
 	_log_visto = 0
 
 func _escolher_titulo(continuar: bool) -> bool:
@@ -311,6 +312,7 @@ func _process(dt: float) -> void:
 	var ctx: Dictionary = sim.contexto()
 	var tela: Vector2 = get_viewport().get_canvas_transform() * world.pos_visual(sim.pos)
 	hud.atualizar(ctx, tela)
+	hud.ler_manha(dt, tela)
 	if pesca != null:
 		pesca.segurar(touch.segurando_a or Input.is_action_pressed("agir"))
 	if Input.is_action_just_pressed("agir"):
@@ -637,7 +639,7 @@ func _aplicar(ctx: Dictionary) -> void:
 			msg = "+1 " + String(Defs.CROPS[String(ctx.cultura_colhida)].nome).to_lower()
 		if r.tipo in RETORNO_CAMPO or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_"):
 			hud.retorno_campo(msg)
-		else:
+		elif r.tipo != "dormir":
 			hud.aviso(msg, tela + Vector2(-14, -40))
 		world.redesenhar()
 		if String(r.tipo) == "dormir":
@@ -944,15 +946,15 @@ func _eventos_do_log() -> void:
 		elif e.begins_with("aviso:"):
 			hud.aviso(e.substr(6), tela + Vector2(-60, -52))
 		elif e == "pinto_nasceu":
-			hud.aviso("Um pintinho nasceu!", Vector2(190, 154))
+			hud.recado("Um pintinho nasceu!")
 		elif e == "pinto_cresceu":
-			hud.aviso("Um pintinho cresceu", Vector2(190, 154))
+			hud.recado("Um pintinho cresceu")
 		elif e == "crias_sem_racao":
-			hud.aviso("Crias sem ração: crescimento pausado", Vector2(150, 168))
+			hud.recado("Crias sem ração: crescimento pausado")
 		elif e == "gado_sem_racao":
-			hud.aviso("Zebus sem ração: bem-estar diminuiu", Vector2(150, 180))
+			hud.recado("Zebus sem ração: bem-estar diminuiu")
 		elif e == "correio_novo":
-			hud.aviso("Nova correspondência no Diário", Vector2(150, 196))
+			hud.recado("Nova correspondência no Diário")
 	if not _modo_captura() and not pausado and not tela_aberta and pesca == null and cena == null and acao_bloqueio <= 0.0:
 		if not _tentar_chegada_pendente():
 			var pendente: String = sim.prog.proxima_historia()
@@ -969,7 +971,8 @@ func _novo_dia() -> void:
 	var texto: String = "%s - %s" % [sim.data_texto(), String(hud.NOMES_CLIMA.get(sim.clima, ""))]
 	if not _modo_captura():
 		texto += " - salvo" if salvo else " - falha ao salvar"
-	hud.aviso(texto, Vector2(190, 100))
+	hud.limpar_manha()
+	hud.recado(texto)
 	# Avisos de conclusão coexistem no mesmo amanhecer. A consulta
 	# permanente fica nas rotas, inclusive depois de carregar a partida.
 	var prontos:=PackedStringArray()
@@ -977,27 +980,29 @@ func _novo_dia() -> void:
 		prontos.append("Queijo pronto na prensa")
 	if sim.Secador.estado(sim)=="pronto" and sim.day==sim.prog.stats[sim.Secador.DATA]+1:
 		prontos.append("Secador · "+sim.Secador.RECEITAS[sim.Secador.receita(sim)].produto)
-	if not prontos.is_empty():
-		hud.aviso("   /   ".join(prontos),Vector2(123,82))
-	var secos:=false
-	var prontos_janela:=false
+	for noticia in prontos:
+		hud.recado(noticia)
+	var seco := 0
+	var pronto := 0
 	for i in 2:
-		var k:=FarmSim.Janela.chave(i)
-		secos=secos or (FarmSim.Janela.estado(sim,i)=="seco" and sim.prog.stats.get(k+"inicio",-1)==sim.day-1)
-		prontos_janela=prontos_janela or sim.prog.stats.get(k+"rega",-1)==sim.day-1
-	if prontos_janela:
-		hud.aviso("Há sementes na janela de casa.",Vector2(142,64))
-	elif secos:
-		hud.aviso("Hora de regar na janela de casa.",Vector2(142,64))
+		match FarmSim.Janela.estado(sim,i):
+			"seco": seco = i + 1
+			"pronto": pronto = i + 1
+	if pronto > 0 and seco > 0:
+		hud.recado("Janela · colha no vaso %d e regue o vaso %d." % [pronto, seco])
+	elif pronto > 0:
+		hud.recado("Há sementes na janela de casa.")
+	elif seco > 0:
+		hud.recado("Hora de regar na janela de casa.")
 	if not sim.ultima_entrega.is_empty():
-		hud.aviso("Suas compras chegaram", Vector2(190, 118))
+		hud.recado("Suas compras chegaram")
 	if sim.perdas_estacao > 0:
-		hud.aviso("Nova estação: %d cultura(s) perdida(s)" % sim.perdas_estacao, Vector2(160, 136))
+		hud.recado("Nova estação: %d cultura(s) perdida(s)" % sim.perdas_estacao)
 	elif sim.dia_da_estacao() == Defs.DIAS_ESTACAO:
-		hud.aviso("Último dia da estação", Vector2(190, 136))
+		hud.recado("Último dia da estação")
 	var feira: Dictionary = sim.feira_do_dia()
 	if not feira.is_empty():
-		hud.aviso("%s: +%d%% em %s" % [feira.nome, int(feira.bonus), feira.premia], Vector2(120, 154))
+		hud.recado("%s: +%d%% em %s" % [feira.nome, int(feira.bonus), feira.premia])
 
 func _texto_ok(t: String) -> String:
 	return {"folhas": "+1 resíduo vegetal", "lavrar": "Lavrado", "regar": "Regado", "plantar": "Plantado", "colher": "+1 nabo", "encher": "Regador cheio", "ovos": "Ovos coletados", "remessa": "Despachado", "dormir": "Bom descanso", "alimentar": "Galinhas alimentadas", "colher_flor": "+flor", "colher_fruta": "+laranjas", "chocar": "Ovo no ninho", "iniciar_composto": "Compostagem iniciada", "recolher_adubo": "Adubo recolhido", "coletar_recurso": "Material recolhido", "silo": "Silo abastecido", "ben_recolher": "Recolhido", "estufa_colher": "Colhido da estufa", "alimentar_zebu": "Zebu alimentada", "escovar_zebu": "Escovada", "ordenhar_zebu": "Leite ordenhado"}.get(t, "ok")

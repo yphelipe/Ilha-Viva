@@ -4,6 +4,8 @@
 
 13/12/2026. Continuar na mesma linha de desenvolvimento. MM52 e MM53 reunidas com guia de plantio, acompanhamento das oficinas, quatro reações e conferência da posição do nabo nas três leituras Android. Verificar o último commit remoto antes de avançar. Não distribuir versões internas. [Regras e provas](MM54_SETE_DIAS.md).
 
+Os avisos de dois dias consecutivos se sobrepunham na captura da janela. A revisão da manhã reúne os recados em páginas de três linhas e limpa a data antiga. Testes de interface nas larguras 480, 540 e 585, com retorno à janela usando ambos os protagonistas.
+
 ## MM53 | A janela de Almir e a vida da vila
 
 13/12/2026. A MM53 reúne os vasos da casa, os gestos na horta, a prosa de Teo, Lúcia e Bento, a prensa, o vento nas redes e a bandeira da feira sobre a integração 317f72c. O percurso por toque passou com ambos os protagonistas. A versão de desenvolvimento 0.1.53 mantém a identidade do aplicativo. Testes com partidas separadas. A revisão visual e a validação Android são independentes desta etapa. Ver [[MM53_JANELA]].
