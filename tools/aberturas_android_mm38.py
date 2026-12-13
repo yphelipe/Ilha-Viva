@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 import time
 from PIL import Image, ImageChops, ImageStat
-from percurso_android_mm35 import adb, preparar
+from percurso_android_mm35 import PACOTES_PROLOGOS, adb, preparar
 
 def condicao(verdade, msg):
     if not verdade:
@@ -24,7 +24,7 @@ def diferenca(a,b):
 def ensaiar():
     pacote = sys.argv[2]
     condicao(os.environ.get('GITHUB_ACTIONS')=='true' and adb("shell","getprop","ro.kernel.qemu").strip()==b'1',"Só emulador de CI")
-    condicao(pacote in ('com.ynoviq.fazenda.origens38','com.ynoviq.fazenda.pistas39a','com.ynoviq.fazenda.quintal39b','com.ynoviq.fazenda.quintal40','com.ynoviq.fazenda.varanda40b','com.ynoviq.fazenda.passagem40c','com.ynoviq.fazenda.quintal41','com.ynoviq.fazenda.rotina42'),"Apenas as edições de teste MM38, MM39A a MM42")
+    condicao(pacote in PACOTES_PROLOGOS, "Apenas as edições de teste com prólogos registrados")
     raiz=Path(sys.argv[1])
     # Teste já suspenso no passo de cultivo. Guardar o próprio slot
     # dessa máquina efêmera para que as aberturas sejam independentes.

@@ -19227,8 +19227,8 @@
    "status": "rejeitado",
    "note": "REJEITADO pelo verificador (1 item(ns) com falha): contorno preto fechado: 68% da borda e preto (limite 35%); a familia usa contorno escuro-tingido; 63.3% dos pixels fora da paleta da familia (tolerancia 32, maximo 15%)"
   },
-  "candidatos/mm28/icone_queijo_fresco_mm28": {
-   "file": "art_candidatos/mm28/icone_queijo_fresco_mm28.png",
+  "sprites/icone32_queijo_fresco": {
+   "file": "godot/art/sprites/icone32_queijo_fresco.png",
    "w": 22,
    "h": 20,
    "sha256": "84553ad588ffe129c1d06227a01ac1bcc578ed421bd5d1fb155396879c964336",
@@ -19236,8 +19236,13 @@
    "ledger_id": "H2_icone_queijo_fresco_mm28",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Single round moist fresh white farmer cheese with a wedge cut away, smooth white curds, light cream shadows, no rind, no"
+   "status": "aprovado_em_cena",
+   "note": "Single round moist fresh white farmer cheese with a wedge cut away, smooth white curds, light cream shadows, no rind, no | MM51. Uso definido pela direção em Obsidian/MM51_OFICIOS.md.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 29, roda cortada distinta do pacote de sementes na mochila",
+    "evidencia": "Obsidian/evidencias/mm30/arvore/ensaio/mochila.png"
+   }
   },
   "candidatos/mm28/baoba_marco_mm28": {
    "file": "art_candidatos/mm28/baoba_marco_mm28.png",
@@ -19251,8 +19256,8 @@
    "status": "candidato",
    "note": "Single monumental Madagascar Grandidier baobab, tall massive smooth russet cylindrical trunk flared exposed roots at bot"
   },
-  "candidatos/mm28/retrato_bento_mm28": {
-   "file": "art_candidatos/mm28/retrato_bento_mm28.png",
+  "sprites/retrato_bento_mm28": {
+   "file": "godot/art/sprites/retrato_bento_mm28.png",
    "w": 52,
    "h": 61,
    "sha256": "585fc179b95c15f3b8e20ea2ac2172547a87b87d969cd7acebece950f60a7ff0",
@@ -19260,8 +19265,13 @@
    "ledger_id": "H2_retrato_bento_mm28",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "Bento, older village carpenter. Kind lined face, bushy white moustache with short white sideburns, warm peach sunburnt n"
+   "status": "aprovado_em_cena",
+   "note": "Bento, older village carpenter. Kind lined face, bushy white moustache with short white sideburns, warm peach sunburnt n | MM51. Uso definido pela direção em Obsidian/MM51_OFICIOS.md.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 73, 78 e 79, boina e bigode distintos no balcão",
+    "evidencia": "Obsidian/evidencias/mm28/ensaio/bento.png"
+   }
   },
   "candidatos/terrain/trilha_outono_mm28/ulul": {
    "file": "art_candidatos/terrain/trilha_outono_mm28/ulul.png",
@@ -20787,8 +20797,8 @@
    "status": "candidato",
    "note": ""
   },
-  "candidatos/mm30/semente_nabo_mm30": {
-   "file": "art_candidatos/mm30/semente_nabo_mm30.png",
+  "sprites/icone32_semente_nabo": {
+   "file": "godot/art/sprites/icone32_semente_nabo.png",
    "w": 24,
    "h": 24,
    "sha256": "e1ec1114e8f89ee269e3a454c7a8444409c7a14182cedaa62dfd919163341346",
@@ -20796,8 +20806,13 @@
    "ledger_id": "H2_semente_nabo_mm30",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One small sealed square brown kraft paper seed packet with folded top, bold simple white round turnip bulb illustration "
+   "status": "aprovado_em_cena",
+   "note": "One small sealed square brown kraft paper seed packet with folded top, bold simple white round turnip bulb illustration  | MM51. Uso definido pela direção em Obsidian/MM51_OFICIOS.md.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 29, raiz branca no pacote de plantio e contagem legível",
+    "evidencia": "Obsidian/evidencias/mm30/arvore/ensaio/mochila.png"
+   }
   },
   "candidatos/mm30/camaleao_folhagem_mm30": {
    "file": "art_candidatos/mm30/camaleao_folhagem_mm30.png",
@@ -22809,8 +22824,8 @@
    "status": "rejeitado",
    "note": "Short clothesline on two even vertical wooden posts, tied with a single horizontal rope, denim indigo work apron hanging | MM49 Guia 48 conserva postes e fio, mas resulta só pano branco, sem avental índigo ou identificação de Lúcia. Não melhora o varal ativo."
   },
-  "candidatos/mm49/bomba_gotejo_mm49": {
-   "file": "art_candidatos/mm49/bomba_gotejo_mm49.png",
+  "sprites/bomba_gotejo_mm49": {
+   "file": "godot/art/sprites/bomba_gotejo_mm49.png",
    "w": 17,
    "h": 38,
    "sha256": "c49e7d1755dde05a60f6357af40c21c0195bc25e83e49320608d923a71424e8c",
@@ -22818,8 +22833,13 @@
    "ledger_id": "H2_bomba_gotejo_mm49",
    "cost": 1.0,
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "candidato",
-   "note": "One vintage deep green iron hand pump, cast barrel with curved lever on right, short downturned spout left, straight sle"
+   "status": "aprovado_em_cena",
+   "note": "One vintage deep green iron hand pump, cast barrel with curved lever on right, short downturned spout left, straight sle | MM51. Uso definido pela direção em Obsidian/MM51_OFICIOS.md.",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "Obsidian/MM40B_83_REFERENCIAS.md, 24 e 52, bica sobre o tanque com entrada sul livre",
+    "evidencia": "Obsidian/evidencias/mm49/pilotos/bomba_gotejo_mm49_1x.png"
+   }
   },
   "rejeitados/mm49/bebedouro_barro_mm49": {
    "file": "art_rejeitados/mm49/bebedouro_barro_mm49.png",

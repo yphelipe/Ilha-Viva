@@ -871,7 +871,7 @@ func _irrigacao() -> void:
 		var abastecer: Button = Estilo.botao(corpo, fonte, Vector2(126, 126), Vector2(162, 20), "Abastecer (-%d energia)" % int(r.custo_energia), func() -> void: _acao_irrigacao(true), false)
 		abastecer.name = "abastecer_irrigacao"
 		abastecer.disabled = not bool(r.pode_abastecer)
-		Estilo.rotulo(corpo, fonte, Vector2(0, 151), "Para abastecer, fique diante da água da lagoa.")
+		Estilo.rotulo(corpo, fonte, Vector2(0, 151), "Encha na lagoa ou use a mão à direita do tanque.")
 	Estilo.botao(corpo, fonte, Vector2(0, 175), Vector2(70, 20), "Voltar", func() -> void: _ir("planejar"), false).name = "voltar_planejar"
 
 func _acao_irrigacao(abastecer: bool) -> void:

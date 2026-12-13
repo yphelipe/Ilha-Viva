@@ -365,6 +365,464 @@
         }
       ],
       "dica": "Culinária nível 2"
+    },
+    {
+      "id": "ensopado_safra",
+      "saida": "ensopado",
+      "rotulo": "Ensopado da primeira safra",
+      "cat": "cozinhar",
+      "ing": {
+        "nabo": 1
+      },
+      "grupos": [
+        {
+          "nome": "Da roça",
+          "qtd": 1,
+          "opcoes": [
+            "milho",
+            "tomate",
+            "mandioca"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "colheu_nabo",
+          "min": 1
+        }
+      ],
+      "dica": "Colha o primeiro nabo"
+    },
+    {
+      "id": "milho_palha",
+      "saida": "racao",
+      "rotulo": "Ração do milharal",
+      "cat": "fabricar",
+      "ing": {
+        "milho": 1
+      },
+      "grupos": [
+        {
+          "nome": "Mistura",
+          "qtd": 1,
+          "opcoes": [
+            "flor",
+            "batata_doce"
+          ]
+        }
+      ],
+      "qtd": 19,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "colheu_milho",
+          "min": 1
+        }
+      ],
+      "dica": "Colha milho"
+    },
+    {
+      "id": "sopa_outono",
+      "saida": "sopa_tomate",
+      "rotulo": "Sopa de tomate e abóbora",
+      "cat": "cozinhar",
+      "ing": {
+        "tomate": 1,
+        "abobora": 1
+      },
+      "grupos": [
+        {
+          "nome": "Creme",
+          "qtd": 1,
+          "opcoes": [
+            "ovo",
+            "leite"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "colheu_abobora",
+          "min": 1
+        }
+      ],
+      "dica": "Colha uma abóbora"
+    },
+    {
+      "id": "adubo_viveiro",
+      "saida": "adubo",
+      "rotulo": "Adubo do viveiro",
+      "cat": "fabricar",
+      "ing": {
+        "nabo": 1
+      },
+      "grupos": [
+        {
+          "nome": "Folhas",
+          "qtd": 1,
+          "opcoes": [
+            "flor",
+            "aloe"
+          ]
+        },
+        {
+          "nome": "Cascas",
+          "qtd": 1,
+          "opcoes": [
+            "ovo",
+            "laranja"
+          ]
+        }
+      ],
+      "qtd": 3,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "horto_entregas",
+          "min": 1
+        }
+      ],
+      "dica": "Entregue mudas à vila na Foz"
+    },
+    {
+      "id": "salada_foz",
+      "saida": "salada",
+      "rotulo": "Salada do canteiro",
+      "cat": "cozinhar",
+      "ing": {
+        "flor": 2
+      },
+      "grupos": [
+        {
+          "nome": "Cobertura",
+          "qtd": 1,
+          "opcoes": [
+            "nabo",
+            "tomate"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "horto_entregas",
+          "min": 1
+        }
+      ],
+      "dica": "Entregue mudas à vila na Foz"
+    },
+    {
+      "id": "caldo_baixio",
+      "saida": "caldo_peixe",
+      "rotulo": "Caldo do baixio",
+      "cat": "cozinhar",
+      "ing": {
+        "ovo": 1
+      },
+      "grupos": [
+        {
+          "nome": "Peixe",
+          "qtd": 1,
+          "opcoes": [
+            "bagre",
+            "carpa"
+          ]
+        },
+        {
+          "nome": "Horta",
+          "qtd": 1,
+          "opcoes": [
+            "nabo",
+            "milho"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "mares_ciclos",
+          "min": 1
+        }
+      ],
+      "dica": "Receba o prêmio da Feira das Marés"
+    },
+    {
+      "id": "truta_cais",
+      "saida": "truta_ervas",
+      "rotulo": "Truta em folha de bananeira",
+      "cat": "cozinhar",
+      "ing": {
+        "truta": 1,
+        "flor": 1
+      },
+      "grupos": [
+        {
+          "nome": "Recheio",
+          "qtd": 1,
+          "opcoes": [
+            "laranja",
+            "nabo"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "mares_ciclos",
+          "min": 1
+        }
+      ],
+      "dica": "Receba o prêmio da Feira das Marés"
+    },
+    {
+      "id": "bagre_fuba",
+      "saida": "bolinho_bagre",
+      "rotulo": "Bolinhos da Casa das Redes",
+      "cat": "cozinhar",
+      "ing": {
+        "bagre": 2
+      },
+      "grupos": [
+        {
+          "nome": "Massa",
+          "qtd": 1,
+          "opcoes": [
+            "fuba",
+            "farinha"
+          ]
+        }
+      ],
+      "qtd": 5,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "redes_total",
+          "min": 1
+        }
+      ],
+      "dica": "Entregue peixe seco na feira"
+    },
+    {
+      "id": "sopa_conserva",
+      "saida": "sopa_tomate",
+      "rotulo": "Sopa de achard",
+      "cat": "cozinhar",
+      "ing": {
+        "achard": 1
+      },
+      "grupos": [
+        {
+          "nome": "Raiz",
+          "qtd": 1,
+          "opcoes": [
+            "nabo",
+            "mandioca",
+            "batata_doce"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "redes_total",
+          "min": 1
+        }
+      ],
+      "dica": "Entregue peixe seco na feira"
+    },
+    {
+      "id": "truta_citrica",
+      "saida": "molho_peixe",
+      "rotulo": "Truta cítrica do pomar",
+      "cat": "cozinhar",
+      "ing": {
+        "laranja": 1,
+        "truta": 1
+      },
+      "grupos": [
+        {
+          "nome": "Molho",
+          "qtd": 1,
+          "opcoes": [
+            "leite",
+            "tomate"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "frutos_fim",
+          "min": 1
+        }
+      ],
+      "dica": "Esgote uma cesta de laranjas na praça"
+    },
+    {
+      "id": "adubo_casca",
+      "saida": "adubo",
+      "rotulo": "Adubo de cascas e folhas",
+      "cat": "fabricar",
+      "ing": {
+        "laranja": 1
+      },
+      "grupos": [
+        {
+          "nome": "Folha",
+          "qtd": 1,
+          "opcoes": [
+            "flor",
+            "aloe"
+          ]
+        },
+        {
+          "nome": "Raiz",
+          "qtd": 1,
+          "opcoes": [
+            "nabo",
+            "batata_doce"
+          ]
+        }
+      ],
+      "qtd": 3,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "frutos_fim",
+          "min": 1
+        }
+      ],
+      "dica": "Esgote uma cesta de laranjas na praça"
+    },
+    {
+      "id": "racao_cais",
+      "saida": "racao",
+      "rotulo": "Ração do cais",
+      "cat": "fabricar",
+      "ing": {
+        "fuba": 1
+      },
+      "grupos": [
+        {
+          "nome": "Mistura",
+          "qtd": 1,
+          "opcoes": [
+            "nabo",
+            "milho"
+          ]
+        }
+      ],
+      "qtd": 36,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "secador_ciclos",
+          "min": 1
+        }
+      ],
+      "dica": "Recolha um lote no secador do cais"
+    },
+    {
+      "id": "ensopado_secador",
+      "saida": "ensopado",
+      "rotulo": "Ensopado do secador",
+      "cat": "cozinhar",
+      "ing": {
+        "nabo": 1,
+        "milho": 1
+      },
+      "grupos": [
+        {
+          "nome": "Creme",
+          "qtd": 1,
+          "opcoes": [
+            "leite",
+            "fuba"
+          ]
+        }
+      ],
+      "qtd": 2,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "secador_ciclos",
+          "min": 1
+        }
+      ],
+      "dica": "Recolha um lote no secador do cais"
+    },
+    {
+      "id": "omelete_rancho",
+      "saida": "omelete",
+      "rotulo": "Omeletes do rancho",
+      "cat": "cozinhar",
+      "ing": {
+        "ovo": 4,
+        "queijo_fresco": 1
+      },
+      "grupos": [
+        {
+          "nome": "Recheio",
+          "qtd": 1,
+          "opcoes": [
+            "tomate",
+            "milho",
+            "nabo"
+          ]
+        }
+      ],
+      "qtd": 8,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "queijaria_total",
+          "min": 1
+        }
+      ],
+      "dica": "Entregue uma peça da queijaria"
+    },
+    {
+      "id": "molho_duas_margens",
+      "saida": "molho_peixe",
+      "rotulo": "Trutas das duas margens",
+      "cat": "cozinhar",
+      "ing": {
+        "truta": 2,
+        "queijo_fresco": 1
+      },
+      "grupos": [
+        {
+          "nome": "Molho",
+          "qtd": 1,
+          "opcoes": [
+            "laranja",
+            "tomate"
+          ]
+        }
+      ],
+      "qtd": 2,
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "queijaria_total",
+          "min": 1
+        },
+        {
+          "tipo": "estatistica",
+          "id": "mares_ciclos",
+          "min": 1
+        }
+      ],
+      "dica": "Entregue queijo e conclua a Feira das Marés"
     }
   ]
 }

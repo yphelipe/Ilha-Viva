@@ -8,8 +8,11 @@ const Memorias = preload("res://scripts/sim/memorias_lugar.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const Cond = preload("res://scripts/sim/condicoes_mundo.gd")
 const ARQUIVO := "res://data/correio.json"
+# São escolhas do último lote ou prêmio, e não contadores cumulativos.
+const ESCOLHAS := ["queijaria_destino", "frutos_modo", "semv_premio"]
 const CHEGOU := "correio_chegou_"
 const LIDA := "correio_lida_"
+const QUADRO := "correio_quadro_"
 static var _catalogo: Dictionary = {}
 static var _lido: bool = false
 
@@ -40,6 +43,10 @@ static func validar_catalogo(d: Variant) -> String:
 			# Nenhuma carta depende de outra carta emitida no mesmo lote.
 			if regra.tipo == "estatistica" and String(regra.id).begins_with("correio_"):
 				return "correio: dependência circular"
+		if c.has("escolha"):
+			var e: Variant = c.escolha
+			if not e is Dictionary or e.size()!=2 or not e.get("id") in ESCOLHAS or not Cond.inteiro(e.get("valor"),1,2):
+				return "correio: escolha inválida"
 		var anexo: Variant = c.get("anexo", {})
 		if not anexo is Dictionary or anexo.size() > 4:
 			return "correio: anexo inválido"
@@ -69,6 +76,12 @@ static func amanhecer(s: Object) -> int:
 	for id in d:
 		if s.prog.stats.has(CHEGOU + id) or not Cond.atende(s,d[id].condicoes):
 			continue
+		# Verificar a escolha apenas no envio. Uma entrega futura para
+		# outro destino não revoga o convite anterior.
+		if d[id].has("escolha"):
+			var e: Dictionary = d[id].escolha
+			if int(s.prog.stats.get(e.id,0)) != int(e.valor):
+				continue
 		if d[id].has("origem"):
 			if not Origens.guiada(s) or d[id].origem != s.avatar or not s.prog.cumprida("chegada"):
 				continue
@@ -90,6 +103,7 @@ static func listar(stats: Dictionary) -> Array:
 			continue
 		var c: Dictionary = d[id].duplicate(true)
 		c.erase("condicoes")
+		c.erase("escolha")
 		c.dia = int(stats[CHEGOU + id])
 		c.lida = int(stats.get(LIDA + id,0)) > 0
 		out.append(c)
@@ -140,6 +154,11 @@ static func validar_estado(progresso: Dictionary, dia: int, carreira: Dictionary
 		return "origem: capítulo fora da sequência"
 	for k in stats:
 		if not k is String:
+			continue
+		if k.begins_with(QUADRO):
+			var convite: String = k.trim_prefix(QUADRO)
+			if not convite.begins_with("convite_") or not _dados().has(convite) or not Cond.inteiro(stats[k],1,dia) or not Cond.inteiro(stats.get(LIDA+convite),1,int(stats[k])):
+				return "correio: convite no quadro sem leitura anterior"
 			continue
 		if not k.begins_with(CHEGOU) and not k.begins_with(LIDA):
 			continue

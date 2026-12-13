@@ -23,6 +23,7 @@ var varanda := LuzVaranda.new()
 var margem_lagoa := preload("res://scripts/world/margem_lagoa.gd").new()
 var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 var redes_view:=preload("res://scripts/world/casa_redes_view.gd").new()
+var oficios:=preload("res://scripts/world/oficios_view.gd").new()
 var feira_vila:=preload("res://scripts/world/feira_vila_view.gd").new()
 var triagem:=preload("res://scripts/world/triagem_pomar_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
@@ -410,6 +411,7 @@ func iniciar(s: Object) -> void:
 	jogador.add_child(sj)
 	mundo.add_child(jogador)
 	triagem.montar(self,sim)
+	oficios.montar(self,sim)
 	for id in Moradores.DADOS.keys():
 		if id == "ria" and not Moradores.RIA_EM_CENA:
 			continue
@@ -1262,6 +1264,7 @@ func atualizar(dt: float) -> void:
 	redes_view.atualizar(sim,_exterior_visivel())
 	feira_vila.atualizar(sim,_exterior_visivel())
 	triagem.atualizar(sim,_exterior_visivel(),acao_ativa())
+	oficios.atualizar(sim,_exterior_visivel())
 
 ## MM15-A: crossfade fachada <-> interior ao cruzar a soleira (as flags de visibilidade ja valem de imediato; o fade e so apresentacao
 ## sobre copias temporarias, entao colisao/estado nao dependem dele). fade_s = 0 desliga (testes de estado).
@@ -1529,6 +1532,7 @@ func mostrar_local(loc: String) -> void:
 	redes_view.atualizar(sim,_exterior_visivel())
 	feira_vila.atualizar(sim,_exterior_visivel())
 	triagem.atualizar(sim,_exterior_visivel(),acao_ativa())
+	oficios.atualizar(sim,_exterior_visivel())
 	interior_node = _salas_nodes.get("casa", null)
 	_fade_transicao(lote_antes, _continuo_visivel)
 	var separada: bool = sala and not continuo

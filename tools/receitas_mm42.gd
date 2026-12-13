@@ -95,7 +95,7 @@ func interface(id: String, caso: Array) -> void:
 	if pagina==2:
 		tela.seguinte.pressed.emit()
 		await process_frame
-	verificar(tela.pagina==pagina and tela.botoes.has(id) and tela.seguinte.disabled==(pagina==2),"paginação de Técnicas")
+	verificar(tela.pagina==pagina and tela.botoes.has(id) and not tela.seguinte.disabled,"paginação de Técnicas")
 	if not tela.botoes.has(id):
 		tela.queue_free()
 		return
@@ -130,7 +130,7 @@ func interface(id: String, caso: Array) -> void:
 func rodar() -> void:
 	root.content_scale_size = Vector2i(480,270)
 	root.size = Vector2i(480,270)
-	verificar(R.variantes().size()==15,"catálogo carregado")
+	verificar(R.variantes().size()==30,"catálogo carregado")
 	for id in CASOS:
 		var caso: Array = CASOS[id]
 		calendario(id,caso)

@@ -79,7 +79,16 @@
     "teo_vara",
     "tovo_pomar",
     "tovo_trilhas",
-    "vola_moinho"
+    "vola_moinho",
+    "convite_bento_gomos",
+    "convite_bento_pintos",
+    "convite_bento_rancho",
+    "convite_lucia_casca",
+    "convite_lucia_rodela",
+    "convite_lucia_varal",
+    "convite_teo_adubo",
+    "convite_teo_racao",
+    "convite_teo_tabuas"
   ],
   "pedidos": [
     "bento/bento_bolinho_raiz",
@@ -121,7 +130,16 @@
     "teo/teo_legado_13",
     "teo/teo_legado_14",
     "teo/teo_legado_15",
-    "teo/teo_legado_16"
+    "teo/teo_legado_16",
+    "bento/convite_bento_gomos",
+    "bento/convite_bento_pintos",
+    "bento/convite_bento_rancho",
+    "lucia/convite_lucia_casca",
+    "lucia/convite_lucia_rodela",
+    "lucia/convite_lucia_varal",
+    "teo/convite_teo_adubo",
+    "teo/convite_teo_racao",
+    "teo/convite_teo_tabuas"
   ],
   "tecnicas": [
     "adubo_da_mata",
@@ -138,7 +156,22 @@
     "racao_milho",
     "salada_pomar",
     "sopa_cremosa",
-    "truta_pomar"
+    "truta_pomar",
+    "adubo_casca",
+    "adubo_viveiro",
+    "bagre_fuba",
+    "caldo_baixio",
+    "ensopado_safra",
+    "ensopado_secador",
+    "milho_palha",
+    "molho_duas_margens",
+    "omelete_rancho",
+    "racao_cais",
+    "salada_foz",
+    "sopa_conserva",
+    "sopa_outono",
+    "truta_cais",
+    "truta_citrica"
   ],
   "profissoes": [
     "agricultura/criador",

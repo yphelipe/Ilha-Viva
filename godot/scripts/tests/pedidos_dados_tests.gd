@@ -80,7 +80,10 @@ func rodar() -> void:
 	var qtd: int = 0
 	for id in P.MORADORES:
 		qtd += d.moradores[id].size()
-	check(qtd == 40, "36 ofertas anteriores e quatro sazonais")
+	var convites := 0
+	for id in P.MORADORES:
+		convites += d.moradores[id].filter(func(p): return p.id.begins_with("convite_")).size()
+	check(qtd == 49 and convites == 9, "36 ofertas anteriores, quatro sazonais e nove convites")
 	var ruim: Dictionary = d.duplicate(true)
 	ruim.moradores.teo[0].condicoes = [{"tipo":"executar_codigo"}]
 	check(P.validar(ruim) != "", "regra desconhecida recusada")

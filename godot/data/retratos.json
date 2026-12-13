@@ -8,6 +8,9 @@
     },
     "lucia": {
       "neutro": "sprites/retrato_lucia_b"
+    },
+    "bento": {
+      "neutro": "sprites/retrato_bento_mm28"
     }
   }
 }

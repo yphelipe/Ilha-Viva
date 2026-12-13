@@ -48,11 +48,11 @@
     {
       "id": "bento",
       "nome": "Bento",
-      "situacao": "morador em uso; retrato candidato",
+      "situacao": "morador em uso com retrato neutro",
       "prefixo": "characters/bento",
-      "retrato": "candidatos/mm28/retrato_bento_mm28",
+      "retrato": "sprites/retrato_bento_mm28",
       "papel": "Marceneiro",
-      "silhueta": "Adulto mais velho; ombros mais largos, rosto e bigode próprios; alinhar sprite com retrato candidato antes de promover.",
+      "silhueta": "Adulto mais velho; ombros mais largos, rosto e bigode próprios; boina marrom e avental de marceneiro.",
       "roupa": "Avental ou colete de trabalho, materiais terrosos e utensílios coerentes.",
       "personalidade": "Metódico, fala prática, orgulho do ofício, gestos de trabalho.",
       "expressoes": [

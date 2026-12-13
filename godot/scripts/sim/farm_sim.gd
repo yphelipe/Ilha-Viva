@@ -959,6 +959,10 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c==Irrigacao.BICA:
+		var bomba:=Irrigacao.contexto_bomba(self,c)
+		if not bomba.is_empty():
+			return bomba
 	if c==Queijaria.PRENSA or c==Queijaria.LOJA or c==Queijaria.RANCHO:
 		var queijaria:=Queijaria.contexto(self,c)
 		if not queijaria.is_empty():
@@ -1010,7 +1014,7 @@ func contexto() -> Dictionary:
 		return {"tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true}
 	if g.get("servico", "") == "agua" and tool_name() == "regador":
 		return {"tipo": "encher", "rotulo": "Encher no poço", "ok": water < capacidade_agua()}
-	if g.get("tipo", "") == "reservatorio":
+	if g.get("tipo", "") == "reservatorio" or (c==Irrigacao.BICA+Vector2i.LEFT and tool_name()=="mao" and lay.objeto_em(c)=="reservatorio"):
 		var di: Dictionary = Irrigacao.degrau(prog.nivel_mel("irrigacao"))
 		var ac: int = Irrigacao.cobertura(lay, Irrigacao.centro(irrigacao), prog.nivel_mel("irrigacao")).size()
 		return {"tipo": "reservatorio_info", "rotulo": "Reservatório %d/%d regas - %d canteiros" % [int(irrigacao.agua), int(di.cap), ac], "ok": false}
@@ -1368,6 +1372,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo=="bombear":
+		return Irrigacao.bombear(self,ctx)
 	if tipo.begins_with("queijaria_"):
 		return Queijaria.usar(self,ctx)
 	if tipo.begins_with("frutos_"):
@@ -1934,7 +1940,7 @@ func _gera_pedido(morador: String = "teo") -> Dictionary:
 	var el: Array = PedidosCatalogo.ofertas(self, morador)
 	if el.is_empty():
 		return {}
-	var e: Dictionary = el[(day * 7919 + 13) % el.size()]
+	var e: Dictionary = PedidosCatalogo.escolher(self,el)
 	var p: Dictionary = {"item": String(e.item), "qtd": int(e.qtd), "dia": day, "prazo": day + Defs.PEDIDO_PRAZO_DIAS, "feito": false}
 	if morador != "teo":
 		p["morador"] = morador
@@ -1966,6 +1972,7 @@ func _atualiza_pedido() -> void:
 			var candidato: Dictionary = _gera_pedido(String(conhecidos[(indice + i) % conhecidos.size()]))
 			if not candidato.is_empty():
 				pedido = candidato
+				PedidosCatalogo.publicado(self,pedido)
 				log.append("pedido_novo")
 				break
 
@@ -2640,6 +2647,7 @@ func _motivo(tipo: String) -> String:
 		"carinho_ave": return "ja_cuidada"
 		"dica_ferramenta": return "ferramenta_necessaria"
 		"composteira_info": return "composteira_ocupada"
+		"bombear": return "sem_energia" if energy<Irrigacao.ESFORCO else "limite_quantidade"
 		"reservatorio_info": return "composteira_ocupada"
 		"oficina", "catalogo": return "loja_fechada"
 		"obra_info": return "obra_em_curso"

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "nota": "26 pedidos originais, 10 condicionais e 4 sazonais desbloqueados pelo preparo de pratos na carreira.",
+  "nota": "26 pedidos originais, 10 condicionais, 4 sazonais de cozinha e 9 convites desbloqueados por carta.",
   "moradores": {
     "teo": [
       {
@@ -233,6 +233,45 @@
           }
         ],
         "producao": true
+      },
+      {
+        "id": "convite_teo_tabuas",
+        "item": "fuba",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_teo_tabuas",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_teo_adubo",
+        "item": "salada",
+        "qtd": 2,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_teo_adubo",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_teo_racao",
+        "item": "leite",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_teo_racao",
+            "min": 1
+          }
+        ]
       }
     ],
     "lucia": [
@@ -433,6 +472,45 @@
             "min": 1
           }
         ]
+      },
+      {
+        "id": "convite_lucia_rodela",
+        "item": "queijo_fresco",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_lucia_rodela",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_lucia_casca",
+        "item": "salada",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_lucia_casca",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_lucia_varal",
+        "item": "bolinho_bagre",
+        "qtd": 2,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_lucia_varal",
+            "min": 1
+          }
+        ]
       }
     ],
     "bento": [
@@ -577,6 +655,45 @@
           {
             "tipo": "estatistica",
             "id": "variacao_truta_pomar",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_bento_rancho",
+        "item": "fuba",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_bento_rancho",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_bento_gomos",
+        "item": "flor",
+        "qtd": 2,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_bento_gomos",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "convite_bento_pintos",
+        "item": "mandioca",
+        "qtd": 2,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estatistica",
+            "id": "correio_lida_convite_bento_pintos",
             "min": 1
           }
         ]

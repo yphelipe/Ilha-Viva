@@ -360,6 +360,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 		# em frente. A cozinha conserva o centro e o pomar conserva as copas.
 		var pe:Vector2i=sim.celula()
 		var frente:=pe+Vector2i.UP
+		if frente==sim.Irrigacao.BICA and sim.prog.nivel_mel("irrigacao")>0 and c in [frente,frente+Vector2i.UP]:
+			return _tocar_bomba.bind(pe,sim.day,sim.get_instance_id(),int(sim.irrigacao.agua))
 		if c in [sim.Secador.ESQ,sim.Secador.DIR] and pe==c+Vector2i.UP:
 			return _tocar_secador.bind(c,sim.day,sim.get_instance_id(),sim.Secador.estado(sim),sim.Secador.ciclos(sim))
 		# O corpo pode cobrir a base. A parte alta aceita o mesmo gesto,
@@ -391,6 +393,11 @@ func _manejo_protegido(alvo: Vector2i) -> bool:
 			and _manejo_recente.sim == sim.get_instance_id() and _manejo_recente.dia == sim.day \
 			and _manejo_recente.local == sim.loc and _manejo_recente.alvo == alvo
 
+func _tocar_bomba(pe:Vector2i,dia:int,origem:int,agua:int)->void:
+	if sim.get_instance_id()!=origem or sim.irrigacao.agua!=agua:
+		return
+	_manejar_perto(sim.Irrigacao.BICA,pe,dia)
+
 func _tocar_secador(alvo:Vector2i, dia:int, origem:int, fase:String, lotes:int) -> void:
 	# Uma coleta seguida de outro toque pendente não pode gastar mais insumos.
 	if sim.get_instance_id()!=origem or sim.Secador.estado(sim)!=fase or sim.Secador.ciclos(sim)!=lotes:
@@ -416,7 +423,7 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int, mare: int = -1) 
 		return
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
 	# a ação de outro alvo ou pagar uma segunda vez.
-	if (String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
+	if (ctx.tipo=="bombear" or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
 		_agir()
 	elif alvo==Vector2i(18,7):
 		if ctx.tipo=="ovos":
@@ -476,7 +483,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if (ctx.tipo in ["alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
+	if (ctx.tipo in ["bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
@@ -510,7 +517,7 @@ func _contato(anim: String) -> void:
 		return
 	_aplicar(ctx)
 
-const RETORNO_CAMPO := ["viveiro_abrir", "viveiro_plantar", "viveiro_levar", "viveiro_entregar", "viveiro_info", "lavrar", "plantar", "regar", "colher", "encher", "gelo", "porteira", "alimentar", "ovos", "chocar", "colher_fruta", "carinho_ave"]
+const RETORNO_CAMPO := ["bombear", "viveiro_abrir", "viveiro_plantar", "viveiro_levar", "viveiro_entregar", "viveiro_info", "lavrar", "plantar", "regar", "colher", "encher", "gelo", "porteira", "alimentar", "ovos", "chocar", "colher_fruta", "carinho_ave"]
 
 func _aplicar(ctx: Dictionary) -> void:
 	# Múltiplas bancadas prontas podem ser gerenciadas; um lote mantém coleta rápida.
@@ -524,9 +531,11 @@ func _aplicar(ctx: Dictionary) -> void:
 	var r: Dictionary = sim.usar()
 	if OS.has_feature("android") and OS.is_debug_build() and r.ok and r.tipo in ["lavrar","plantar","regar"]:
 		_ultimo_cultivo_android=r.tipo
-	if r.ok and (r.tipo in ["ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_")):
+	if r.ok and (r.tipo in ["bombear", "ovos", "alimentar", "chocar", "colher_fruta"] or String(r.tipo).begins_with("viveiro_") or String(r.tipo).begins_with("mares_") or String(r.tipo).begins_with("redes_") or String(r.tipo).begins_with("frutos_") or String(r.tipo).begins_with("secador_") or String(r.tipo).begins_with("queijaria_")):
 		_manejo_recente = {"sim":sim.get_instance_id(), "dia":sim.day, "local":sim.loc,
 			"alvo":sim.alvo(), "tempo":INTERVALO_MANEJO}
+	if r.ok and r.tipo=="bombear":
+		world.oficios.jato()
 	if r.ok and r.tipo in ["lavrar","colher","regar"]:
 		world.confirmar_golpe(sim.alvo())
 	if not r.ok and r.get("tipo","")=="ben_recolher" and r.get("motivo","")=="limite_quantidade":
@@ -611,7 +620,7 @@ func _aplicar(ctx: Dictionary) -> void:
 			_novo_dia()
 	elif r.motivo != "nada_aqui":
 		audio.tocar("nao", -6.0, false)
-		var erro := String(ctx.rotulo) if ctx.tipo in ["porteira","viveiro_info","mares_info","redes_info","frutos_info","secador_info","queijaria_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
+		var erro := String(ctx.rotulo) if ctx.tipo in ["bombear","porteira","viveiro_info","mares_info","redes_info","frutos_info","secador_info","queijaria_info"] or String(r.motivo) == "composteira_ocupada" else _texto_erro(String(r.motivo))
 		if ctx.tipo in RETORNO_CAMPO or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_"):
 			hud.retorno_campo(erro)
 		else:

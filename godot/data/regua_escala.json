@@ -836,6 +836,17 @@
     51
    ],
    "exemplo": "Dois estados exclusivos na mesma folha. Cada um ocupa de 16 a 24 px de largura e até uma célula de altura. Três colunas de separação."
+  },
+  "bomba_manual": {
+   "w": [
+    12,
+    20
+   ],
+   "h": [
+    30,
+    40
+   ],
+   "exemplo": "Bica e cilindro vertical atrás do tanque de dois pisos."
   }
  },
  "ativos": {
@@ -1102,7 +1113,11 @@
   "sprites/estandarte_colheita_mm49": "estandarte",
   "sprites/moirao_amarra_mm48": "moirao_de_amarra",
   "sprites/calibrador_mm49": "ferramenta_de_bancada",
-  "sprites/servico_cafe_mm49": "dois_servicos_de_balcao"
+  "sprites/servico_cafe_mm49": "dois_servicos_de_balcao",
+  "sprites/retrato_bento_mm28": "retrato",
+  "sprites/icone32_queijo_fresco": "icone_item32",
+  "sprites/icone32_semente_nabo": "icone_item32",
+  "sprites/bomba_gotejo_mm49": "bomba_manual"
  },
  "regras": {
   "crescimento_monotonico": [

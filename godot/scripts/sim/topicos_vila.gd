@@ -6,6 +6,33 @@ const INICIO := "topico_inicio_"
 const LIDO := "topico_lido_"
 # Empates de data seguem a ordem declarada. O acontecimento mais recente vem primeiro.
 const TOPICOS := {
+	"correio_lida_convite_lucia_rodela":{
+		"lucia":"A primeira lasca foi pro Bento. Ele comeu de olhos fechados e perguntou se o queijo tinha buracos. Eu disse que o buraco estava no prato.",
+		"bento":"A Lúcia me fez provar o queijo sem olhar. Tirei meu chapéu pra agradecer e ela pôs mais um pedaço dentro."},
+	"correio_lida_convite_bento_rancho":{
+		"bento":"A tampa da panela virou prato. A gente nem tinha banco pra sentar no rancho e ninguém quis ir embora.",
+		"teo":"Vi Bento passar com a panela na cabeça pra atravessar o riacho. Daqui parecia um sino andando."},
+	"correio_lida_convite_lucia_casca":{
+		"lucia":"Se deixar uma casca no pote de açúcar, a cozinha inteira fica com cheiro de festa.",
+		"teo":"Cada vez que o vento batia na espiral, uma criança entrava na venda pra ver de onde vinha o cheiro."},
+	"correio_lida_convite_bento_gomos":{
+		"bento":"O vaso era pra ter duas alças. A segunda virou um passarinho. O formão escorregou e eu gostei.",
+		"lucia":"Bento fez o vaso de uma perna de cadeira. Eu me lembro da cadeira. Era aquela que sempre balançava."},
+	"correio_lida_convite_teo_tabuas":{
+		"teo":"O som muda com as bandejas cheias. Quando assobiam fino, sei que já posso esticar a rede sem o pano sair voando.",
+		"bento":"O assobio do secador vinha de uma frestinha. Teo me fez prometer que eu nunca ia fechar aquele vão."},
+	"correio_lida_convite_lucia_varal":{
+		"lucia":"Meu pai dobrava as folhas do embrulho com um nó que eu nunca soube fazer. Agora uso um fio de palha.",
+		"teo":"Aquele nó do pai da Lúcia é o mesmo da rede. Levei anos pra aprender. Era só virar a folha do outro lado."},
+	"correio_lida_convite_bento_pintos":{
+		"bento":"A rampa de brinquedo ficou com duas pegadas gravadas. Tive de usar a ponta do menor prego que encontrei.",
+		"lucia":"Quando eu era pequena, queria segurar todo pintinho que via. Minha avó punha um banquinho pra eu ver de longe."},
+	"correio_lida_convite_teo_adubo":{
+		"teo":"Minha avó dizia que, se a gente sentar pra olhar o canteiro, o nabo não cresce. O banco ficou virado pra lagoa.",
+		"lucia":"Teo achou um banco com um lado no sol e outro na sombra. Ele sabe que eu sinto frio até no verão."},
+	"correio_lida_convite_teo_racao":{
+		"teo":"Pra mim, café é coisa de manhã. No cais, a gente chama de manhã até a hora que o último barco chega.",
+		"bento":"O cabo da lata tinha folga. Agora o único barulho que se ouve é o dos grãos batendo no fundo."},
 	"chegada_mialy":{
 		"lucia":"Mialy dormiu? Baixei o sino da venda um pouquinho. Comigo também era assim, um olho no caixa e outro no berço.",
 		"bento":"Lixei duas vezes as bordas do barquinho. Quero ver a cara da pequena quando ele flutuar."},
@@ -61,6 +88,10 @@ const TOPICOS := {
 		"lucia": "A banca ficou vazia na hora do seu prêmio. Até o Bento largou o troco e foi ver!"}
 }
 
+## A data de leitura já é persistida pelo Correio. Reler não move a janela.
+static func _chave_inicio(e: String) -> String:
+	return e if e.begins_with("correio_lida_convite_") else INICIO + e
+
 static func _evento(e: String) -> String:
 	if e.begins_with("pescou_"):
 		return "pescou"
@@ -71,7 +102,7 @@ static func _evento(e: String) -> String:
 ## Chamado APÓS o contador real do acontecimento. Não inventar datas para saves antigos.
 static func registrar(stats: Dictionary, e: String, dia: int) -> void:
 	var evento := _evento(e)
-	if dia < 1 or not TOPICOS.has(evento):
+	if dia < 1 or not TOPICOS.has(evento) or evento.begins_with("correio_lida_convite_"):
 		return
 	var chave := INICIO + evento
 	if int(stats.get(evento,0)) == 1 and not stats.has(chave):
@@ -87,7 +118,7 @@ static func disponivel(stats: Dictionary, morador: String, dia: int) -> Dictiona
 	for evento in TOPICOS:
 		if not TOPICOS[evento].has(morador):
 			continue
-		var inicio := int(stats.get(INICIO + evento,0))
+		var inicio := int(stats.get(_chave_inicio(evento),0))
 		if inicio < 1 or dia < inicio or dia - inicio >= JANELA:
 			continue
 		if stats.has(_chave_lida(evento,morador)) or inicio <= data:
@@ -111,7 +142,7 @@ static func aplicar(stats: Dictionary, morador: String, dia: int, fala: Dictiona
 static func validar(stats: Dictionary, dia: int) -> bool:
 	var chaves := {}
 	for evento in TOPICOS:
-		var inicio_key: String = INICIO + String(evento)
+		var inicio_key: String = _chave_inicio(evento)
 		chaves[inicio_key] = true
 		var inicio := int(stats.get(inicio_key,0))
 		if stats.has(inicio_key) and (inicio < 1 or inicio > dia or int(stats.get(evento,0)) < 1):

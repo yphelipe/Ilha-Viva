@@ -66,14 +66,16 @@ func rodar() -> void:
 	check(c.fim and falas == 4, "a cena termina com 4 falas (%d)" % falas)
 	check(c.atores.jogador == Vector2(58, 22), "a jogadora fica onde estava (nao andou nem teleportou)")
 	check(vistos.has("jogador") and vistos.has("lucia"), "as duas falam")
-	# ---------- retrato: so quem tem arte PixelLab (Teo sim; Lucia/jogadora nao => nada de placeholder)
+	# Cada morador usa o próprio retrato. O avatar continua sem substituto.
 	check(ResourceLoader.exists("res://art/sprites/retrato_teo_b.png"), "Teo tem retrato PixelLab")
 	check(ResourceLoader.exists("res://art/sprites/retrato_lucia_b.png"), "Lucia tem retrato PixelLab (H1_retrato_lucia_b, candidato nao aprovado)")
 	var rt: Texture2D = Retratos.textura("teo")
 	var rl: Texture2D = Retratos.textura("lucia")
 	check(rt != null and rl != null and rt != rl, "catalogo de retratos distingue os moradores")
 	check(Retratos.textura("lucia", "feliz") == rl, "expressao ainda sem arte usa o neutro da propria Lucia")
-	check(Retratos.textura("bento") == null and Retratos.textura("jogador") == null, "nenhum placeholder ou retrato de outro ator")
+	var rb: Texture2D = Retratos.textura("bento")
+	check(rb != null and rb != rt and rb != rl and rb == load("res://art/sprites/retrato_bento_mm28.png"), "Bento tem retrato exclusivo")
+	check(Retratos.textura("bento","triste") == rb and Retratos.textura("jogador") == null, "nenhum substituto ou retrato de outro ator")
 	# ---------- regras de disparo
 	s = FarmSim.new()
 	_cenario(s, 3)

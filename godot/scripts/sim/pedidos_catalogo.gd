@@ -1,5 +1,6 @@
 extends RefCounted
 ## Catálogo autoral de pedidos. Mantém o mesmo contrato persistido: item, qtd, dia, prazo, feito, morador.
+const Correio = preload("res://scripts/sim/correio.gd")
 const Defs = preload("res://scripts/sim/defs.gd")
 const C = preload("res://scripts/sim/condicoes_mundo.gd")
 const CAMINHO := "res://data/pedidos_comunidade.json"
@@ -55,3 +56,26 @@ static func ofertas(s: Object, morador: String) -> Array:
 			continue
 		out.append(e.duplicate(true))
 	return out
+
+## Seleção pura dentro da vez do morador. Um convite lido com produto
+## em mãos ganha uma vez a preferência, do mais antigo para o mais novo.
+static func escolher(s: Object, opcoes: Array) -> Dictionary:
+	var escolhido: Dictionary = opcoes[(s.day * 7919 + 13) % opcoes.size()]
+	var primeiro := 100001
+	for e in opcoes:
+		if not e.id.begins_with("convite_") or s.prog.stats.has(Correio.QUADRO+e.id):
+			continue
+		var leitura := int(s.prog.stats.get(Correio.LIDA+e.id,0))
+		if leitura > 0 and leitura < primeiro and int(s.inv.get(e.item,0)) >= int(e.qtd):
+			escolhido = e
+			primeiro = leitura
+	return escolhido
+
+## Contrato criado, sem mudar o formato persistido de pedido. A combinação
+## morador, item e quantidade é exclusiva de cada convite e testada no catálogo.
+static func publicado(s: Object, p: Dictionary) -> void:
+	for e in dados()[s.dono_pedido(p)]:
+		if e.id.begins_with("convite_") and e.item==p.item and int(e.qtd)==int(p.qtd):
+			if s.prog.stats.has(Correio.LIDA+e.id) and not s.prog.stats.has(Correio.QUADRO+e.id):
+				s.prog.stats[Correio.QUADRO+e.id] = s.day
+			return

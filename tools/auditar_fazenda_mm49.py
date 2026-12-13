@@ -13,7 +13,7 @@ RESULTADOS = "ledger/fazenda_mm49_resultados.json"
 PILOTOS = Path("Obsidian/evidencias/mm49/pilotos")
 # Registrar aqui somente os nomes de peças com aceite expresso para o jogo.
 ATIVOS = {"capim_limao_mm49", "estandarte_colheita_mm49", "respiga_seca_mm49",
-          "calibrador_mm49", "servico_cafe_mm49"}
+          "calibrador_mm49", "servico_cafe_mm49", "bomba_gotejo_mm49"}
 SALDO_INICIAL = 811.6
 TETO = 30
 

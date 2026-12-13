@@ -689,6 +689,147 @@
           "min": 1
         }
       ]
+    },
+    {
+      "id": "convite_lucia_rodela",
+      "remetente": "Lúcia",
+      "titulo": "O prato de lascas",
+      "texto": "Fatiei seu queijo curado tão fino que dava pra ver a estampa do prato. Quero comparar com o fresco. Se sair meu pedido no quadro, guarde um queijo fresco antes de usar a prensa.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "queijaria_total",
+          "min": 1
+        }
+      ],
+      "escolha": {
+        "id": "queijaria_destino",
+        "valor": 1
+      }
+    },
+    {
+      "id": "convite_bento_rancho",
+      "remetente": "Bento",
+      "titulo": "A conta do rancho",
+      "texto": "Oito porções de ração e troco pelo seu queijo. Levamos tudo ao rancho, menos a fome. Se aparecer meu pedido de um fubá no quadro, leve à oficina. Vou fazer o angu na panela de ferro.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "queijaria_total",
+          "min": 1
+        }
+      ],
+      "escolha": {
+        "id": "queijaria_destino",
+        "valor": 2
+      }
+    },
+    {
+      "id": "convite_lucia_casca",
+      "remetente": "Lúcia",
+      "titulo": "A casca mais comprida",
+      "texto": "Descasquei uma das suas laranjas sem quebrar a tira. Teo pendurou a espiral na janela. Agora quero flores na mesa também. Se eu pedir uma salada de flores no quadro, traga à mercearia.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "frutos_fim",
+          "min": 1
+        }
+      ],
+      "escolha": {
+        "id": "frutos_modo",
+        "valor": 2
+      }
+    },
+    {
+      "id": "convite_bento_gomos",
+      "remetente": "Bento",
+      "titulo": "Duas vendas e um vaso",
+      "texto": "Vi suas duas laranjas saírem da banca, uma de cada vez. Sobrou um canto pra um vaso que talhei. Olhe o quadro de vez em quando. Posso pedir duas flores pra estrear a peça na oficina.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "frutos_fim",
+          "min": 1
+        }
+      ],
+      "escolha": {
+        "id": "frutos_modo",
+        "valor": 1
+      }
+    },
+    {
+      "id": "convite_teo_tabuas",
+      "remetente": "Teo",
+      "titulo": "O vento da esquerda",
+      "texto": "O vento assobia nas bandejas que você esvaziou no cais. Quando usar milho, separe um pouco pra moer. Se meu pedido sair no quadro, procuro um fubá pra empanar o peixe na volta da lagoa.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "secador_ciclos",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "convite_lucia_varal",
+      "remetente": "Lúcia",
+      "titulo": "Uma folha por freguês",
+      "texto": "Embrulhei o peixe seco que você entregou na Casa das Redes. Ficaram duas folhas de bananeira limpinhas. Vou guardar pra dois bolinhos de bagre. Confira no quadro quando for minha vez de pedir.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "redes_total",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "convite_bento_pintos",
+      "remetente": "Bento",
+      "titulo": "Pegadas na serragem",
+      "texto": "Soube do nascimento no galinheiro. Fiz uma rampa de brinquedo pra mostrar como aqueles pés miúdos se equilibram. Se eu pedir duas mandiocas no quadro, são pro meu almoço. Os pintinhos ficam com a ração.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "pinto_nasceu",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "convite_teo_adubo",
+      "remetente": "Teo",
+      "titulo": "Um banco ao sol",
+      "texto": "Você escolheu adubo no desafio de sete dias. Já pensei no almoço depois da colheita. Se o quadro pedir duas saladas de flores pra mim, é porque vou dividir o banco da lagoa com a Lúcia.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "semv_premio",
+          "min": 1
+        }
+      ],
+      "escolha": {
+        "id": "semv_premio",
+        "valor": 1
+      }
+    },
+    {
+      "id": "convite_teo_racao",
+      "remetente": "Teo",
+      "titulo": "O barulho da lata",
+      "texto": "Ouvi a ração do desafio bater na lata lá do outro lado da praça. Que tal um café com leite no cais? Posso pedir um leite de zebu no quadro quando houver leite pra entregar.",
+      "condicoes": [
+        {
+          "tipo": "estatistica",
+          "id": "semv_premio",
+          "min": 1
+        }
+      ],
+      "escolha": {
+        "id": "semv_premio",
+        "valor": 2
+      }
     }
   ]
 }

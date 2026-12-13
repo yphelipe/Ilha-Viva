@@ -18,6 +18,10 @@ provar() {
     grep -q "^$marca" "$log"
 }
 
+export OFICIOS51="$out/oficios51"
+mkdir -p "$OFICIOS51"
+provar oficios_mm51 OFICIOS_MM51_OK 1170x540
+provar circuito_receitas_mm51 COZINHA_CIRCUITOS
 python3 -B tools/test_meta_expansao_mm50.py
 export VISTA50="$out/secador"
 mkdir -p "$VISTA50"

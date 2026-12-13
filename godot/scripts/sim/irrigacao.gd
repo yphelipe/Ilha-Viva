@@ -1,9 +1,38 @@
 extends RefCounted
-## Rede localizada conceitual, com agua finita e selecao de area. Arte/encanamento fisico pendentes.
+## Rede localizada com água finita. A bomba manual e a lagoa abastecem o mesmo tanque.
 const Defs = preload("res://scripts/sim/defs.gd")
 const Manejo = preload("res://scripts/sim/manejo_solo.gd")
 const Layout = preload("res://scripts/sim/layout.gd")
 const CUSTO_ENERGIA: int = 4
+
+# A bomba poupa o trajeto até a lagoa, mas o enchimento total exige
+# mais esforço. A frente esquerda conserva a consulta do reservatório.
+const BICA:=Vector2i(17,13)
+const POR_GOLPE:=6
+const ESFORCO:=2
+
+static func contexto_bomba(s:Object,c:Vector2i)->Dictionary:
+	if s.loc!="fazenda" or s.tool_name()!="mao" or s.facing!="cima" or s.celula()!=c+Vector2i.DOWN:
+		return {}
+	if c!=BICA or s.prog.nivel_mel("irrigacao")<1 or s.lay.objeto_em(c)!="reservatorio":
+		return {}
+	var cap:int=degrau(s.prog.nivel_mel("irrigacao")).cap
+	var qtd:=mini(POR_GOLPE,cap-int(s.irrigacao.agua))
+	var msg:="Bombear +%d · −%d energia"%[qtd,ESFORCO]
+	if qtd<=0:
+		msg="Tanque cheio · %d/%d"%[cap,cap]
+	elif s.energy<ESFORCO:
+		msg="Faltam forças · custa %d"%ESFORCO
+	return {"tipo":"bombear","ok":qtd>0 and s.energy>=ESFORCO,"rotulo":msg,
+		"dia":s.day,"antes":s.irrigacao.agua,"qtd":qtd,"cap":cap}
+
+static func bombear(s:Object,ctx:Dictionary)->Dictionary:
+	if not ctx.get("ok",false) or contexto_bomba(s,s.alvo())!=ctx or not s._pe_livre(s.pos):
+		return {"tipo":"bombear","ok":false,"motivo":"nada_aqui"}
+	s.irrigacao.agua+=ctx.qtd
+	s.energy-=ESFORCO
+	return {"tipo":"bombear","ok":true,"qtd":ctx.qtd,
+		"msg":"Tanque %d/%d · −%d energia"%[s.irrigacao.agua,ctx.cap,ESFORCO]}
 
 static func novo() -> Dictionary:
 	return {"centro": [-1, -1], "agua": 0, "regadas": 0}

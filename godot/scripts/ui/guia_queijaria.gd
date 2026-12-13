@@ -40,7 +40,7 @@ static func abrir(menu:CanvasLayer) -> void:
 	UI.rotulo(corpo,f,Vector2.ZERO,"Queijaria do vale   ·   "+FASES[fase],OURO).name="queijaria_fase"
 	UI.rotulo(corpo,f,Vector2(0,17),pista,VERDE).name="queijaria_pista"
 	UI.rotulo(corpo,f,Vector2(0,33),"Na mochila    ·    Queijo fresco %d    ·    Madeira %d    ·    Pedra %d"%[s.inv.get(Q.QUEIJO,0),s.inv.get("madeira",0),s.inv.get("pedra",0)])
-	var nomes:=["Lenha à direita da oficina","Caixote da mercearia de Lúcia","Caixa de mudas do Rancho da Foz"]
+	var nomes:=["Lenha à direita da oficina" if fase=="oficina" else "Prensa ao lado da oficina","Caixote da mercearia de Lúcia","Caixa de mudas do Rancho da Foz"]
 	var dados:=["Montagem com 2 madeiras e 1 pedra" if fase=="oficina" else "Um queijo por vez na prensa","Hoje, %d de ouro"%(valor+44),"Hoje, %d de ouro e %d rações"%[valor+12,Q.RACAO]]
 	var i:=0
 	for c in POSTOS:

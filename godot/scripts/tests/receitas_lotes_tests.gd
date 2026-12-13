@@ -82,7 +82,7 @@ func rodar() -> void:
 	check(e.para_dict() == antes and e.cotacao_receita("omelete",21).is_empty(),"cotação pura e limitada")
 	# Aprendizado via carta ou perícia, sem bloquear nenhuma receita antiga.
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(R.ARQUIVO))
-	check(R.validar_variantes(raw) == "" and R.variantes().size() == 15,"quinze técnicas autorais válidas, incluindo oito flexíveis")
+	check(R.validar_variantes(raw) == "" and R.variantes().size() == 30,"trinta técnicas autorais válidas, incluindo 23 flexíveis")
 	var bad: Dictionary = raw.duplicate(true)
 	bad.receitas[0].saida = "item_inexistente"
 	check(R.validar_variantes(bad) != "","saída desconhecida recusada")

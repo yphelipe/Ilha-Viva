@@ -6,6 +6,7 @@ const Condicoes = preload("res://scripts/sim/condicoes_mundo.gd")
 const ARQUIVO := "res://data/receitas_variantes.json"
 static var _variantes: Dictionary = {}
 static var _lido: bool = false
+const MAX_VARIANTES := 30
 const MAX_LOTES: int = 20
 const MAX_PILHA: int = 2147483647
 
@@ -20,7 +21,7 @@ static func receita(id: String) -> Dictionary:
 	return _variantes.get(id,{}).duplicate(true)
 
 static func validar_variantes(d: Variant) -> String:
-	if not d is Dictionary or d.get("schema",0) != 1 or not d.get("receitas") is Array or d.receitas.is_empty() or d.receitas.size() > 15:
+	if not d is Dictionary or d.get("schema",0) != 1 or not d.get("receitas") is Array or d.receitas.is_empty() or d.receitas.size() > MAX_VARIANTES:
 		return "variantes: catálogo inválido"
 	var todos: Array = Defs.RECEITAS.duplicate(true)
 	todos.append_array(d.receitas)

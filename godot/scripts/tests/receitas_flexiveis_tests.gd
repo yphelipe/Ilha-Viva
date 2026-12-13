@@ -51,7 +51,7 @@ func rodar() -> void:
 							for k in plano.despensa:
 								check(plano.despensa[k]<=desp[k],"débito despensa limitado")
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(R.ARQUIVO))
-	check(R.validar_variantes(raw)=="" and R.variantes().filter(func(r): return not r.get("grupos",[]).is_empty()).size()==8,"catálogo com oito técnicas flexíveis")
+	check(R.validar_variantes(raw)=="" and R.variantes().filter(func(r): return not r.get("grupos",[]).is_empty()).size()==23,"catálogo com 23 técnicas flexíveis")
 	for mut in ["sobrepoe","duplicado","saida","quantidade"]:
 		var ruim: Dictionary = raw.duplicate(true)
 		var grupo: Dictionary = ruim.receitas[7].grupos[0]

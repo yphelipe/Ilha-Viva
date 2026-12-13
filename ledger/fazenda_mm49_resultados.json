@@ -233,9 +233,9 @@
     "saldo": 795.6,
     "guia_sha256": "1d41d175fbf637b3e41163abe2a7f3d73ac4e7f1ead37b9beb5a0aadd2412043",
     "original": "aa70fe8e8c8a0985bb5b31fb62eea416230cd30f0b0344404c08069ff909cdb4",
-    "arquivo": "art_candidatos/mm49/bomba_gotejo_mm49.png",
+    "arquivo": "godot/art/sprites/bomba_gotejo_mm49.png",
     "sha256": "c49e7d1755dde05a60f6357af40c21c0195bc25e83e49320608d923a71424e8c",
-    "estado": "candidato",
+    "estado": "aprovado_em_cena",
     "piloto_1x": "837b7d62ff2f6254b6210752393c9e36e28d5dac066eb30cd107755fc10b1f07",
     "piloto_2x": "077a779979d2b26259980ca3ef45181b89df856d1245c3c5a079053d3003920b"
   },

@@ -1,7 +1,9 @@
 """Movimentação no emulador. Jamais repetir as ações de cultivo."""
 from unittest import TestCase, main
 from unittest.mock import patch
+from configparser import ConfigParser
 import os
+from pathlib import Path
 from tempfile import TemporaryDirectory
 import aberturas_android_mm38 as aberturas
 import percurso_android_mm35 as rota
@@ -28,11 +30,34 @@ class Parada(TestCase):
     def test_pacote_dos_prologos(self):
         # Exercitar a validação real de argv, sem chegar a operar um dispositivo.
         with TemporaryDirectory() as pasta, patch.dict(os.environ, GITHUB_ACTIONS="true"), patch.object(aberturas, "adb", return_value=b"1") as adb:
-            for nome, motivo in [("com.ynoviq.fazenda.rotina42", "salvo o nabo"), ("outra.app", "Apenas as edições")]:
+            for nome, motivo in [
+                ("com.ynoviq.fazenda.rotina42", "salvo o nabo"),
+                ("com.ynoviq.fazenda.ilha51", "salvo o nabo"),
+                ("com.ynoviq.fazenda.ilha51x", "Apenas as edições"),
+                ("outra.app", "Apenas as edições"),
+            ]:
                 with patch("sys.argv", ["aberturas_android_mm38.py", pasta, nome]), self.assertRaisesRegex(RuntimeError, motivo):
                     aberturas.ensaiar()
-            self.assertEqual(adb.call_count, 2)
+            self.assertEqual(adb.call_count, 4)
             adb.assert_called_with("shell", "getprop", "ro.kernel.qemu")
+
+    def test_instalacao_paralela_e_percurso_completo(self):
+        raiz = Path(__file__).resolve().parents[1]
+        presets = ConfigParser(interpolation=None)
+        presets.read(raiz / "godot/export_presets.cfg", encoding="utf-8")
+        opcoes = presets["preset.0.options"]
+        pacote = opcoes["package/unique_name"].strip('"')
+        self.assertEqual(pacote, "com.ynoviq.fazenda.ilha51")
+        self.assertEqual(opcoes["package/name"], '"Ilha Viva MM51"')
+        self.assertEqual(opcoes["version/code"], "51")
+        self.assertEqual(opcoes["version/name"], '"0.1.51-debug"')
+        self.assertTrue(opcoes.getboolean("package/signed"))
+        self.assertEqual([k for k in opcoes if k.startswith("architectures/") and opcoes.getboolean(k)],
+                         ["architectures/arm64-v8a"])
+        for nome in ("com.ynoviq.fazenda.rotina42", pacote):
+            self.assertIn(nome, rota.PACOTES_CAMINHOS)
+            self.assertIn(nome, rota.PACOTES_PROLOGOS)
+        self.assertNotIn(pacote + "x", rota.PACOTES_CAMINHOS)
 
     def test_contato_depois_de_quadro_lento(self):
         velho = b"ILHA_VIVA_CULTIVO t=415 valor=lavrar"

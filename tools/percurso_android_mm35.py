@@ -12,6 +12,17 @@ from PIL import Image
 
 PACOTE = sys.argv[2] if __name__ == "__main__" else ""
 
+# A edição paralela usa o mesmo roteiro de cultivo e gravação do quintal.
+PACOTES_CAMINHOS = frozenset({
+    "com.ynoviq.fazenda.quintal39b", "com.ynoviq.fazenda.quintal40",
+    "com.ynoviq.fazenda.varanda40b", "com.ynoviq.fazenda.passagem40c",
+    "com.ynoviq.fazenda.quintal41", "com.ynoviq.fazenda.rotina42",
+    "com.ynoviq.fazenda.ilha51",
+})
+PACOTES_PROLOGOS = PACOTES_CAMINHOS | {
+    "com.ynoviq.fazenda.origens38", "com.ynoviq.fazenda.pistas39a",
+}
+
 
 def adb(*args):
     return subprocess.check_output(["adb", *map(str, args)], timeout=30)
@@ -133,7 +144,7 @@ def ensaiar(pasta):
         toque_confirmado(lambda: toque(centro - 102 + i*34, 248), "SLOT", i)
         toque_confirmado(lambda: toque(2*centro - 40, 230), "CULTIVO", nome)
         tela(nome, 1.8)
-    if PACOTE in ("com.ynoviq.fazenda.quintal39b","com.ynoviq.fazenda.quintal40","com.ynoviq.fazenda.varanda40b","com.ynoviq.fazenda.passagem40c","com.ynoviq.fazenda.quintal41","com.ynoviq.fazenda.rotina42"):
+    if PACOTE in PACOTES_CAMINHOS:
         # No mesmo slot do nabo, testar modelo e toque individual antes da gravação.
         toque(2*centro - 20, 14)
         time.sleep(1.4)
@@ -155,7 +166,7 @@ def ensaiar(pasta):
     assert len(arquivos) == 1 and arquivos[0].startswith("files/") and arquivos[0].endswith("/save_slot1.json")
     dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", arquivos[0]))
     registro = {c: dados.get(c) for c in ["avatar", "carreira", "pos", "energia", "agua", "solo"]}
-    if PACOTE in ("com.ynoviq.fazenda.quintal39b","com.ynoviq.fazenda.quintal40","com.ynoviq.fazenda.varanda40b","com.ynoviq.fazenda.passagem40c","com.ynoviq.fazenda.quintal41","com.ynoviq.fazenda.rotina42"):
+    if PACOTE in PACOTES_CAMINHOS:
         stats = dados["progresso"]["stats"]
         linhas = [stats.get(f"piso_roca_{i}") for i in range(6)]
         print("ANDROID_CAMINHOS", linhas, flush=True)

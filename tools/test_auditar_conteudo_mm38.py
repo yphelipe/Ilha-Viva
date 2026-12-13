@@ -45,7 +45,7 @@ class Auditoria(unittest.TestCase):
                  ("assets/audio/ilha/partituras.json", json.dumps(partituras).encode())]
         midias = [("assets/audio/" + nome, nome.encode()) for nome in ids]
         dados = json.loads(progresso.BASE.read_text(encoding="utf-8"))
-        self.assertEqual([len(dados[k]) for k in ("destinos", "pedidos", "tecnicas")], [29, 40, 15])
+        self.assertEqual([len(dados[k]) for k in ("destinos", "pedidos", "tecnicas")], [29, 49, 30])
         self.assertIn("casa_redes", dados["destinos"])
         self.assertIn("secador", dados["destinos"])
         mm48 = set(dados["destinos"]) - {"secador"}
