@@ -23357,6 +23357,30 @@
    "source": "PixelLab /create-tileset tileset_id=b330d793-9c18-4c7e-b850-eb36634500e3",
    "status": "integrado",
    "note": " | MM60 • teste técnico da praia na Ponta, l=areia u=grama. Avaliação visual independente pendente."
+  },
+  "rejeitados/mm60/veludo_praia_mm60": {
+   "file": "art_rejeitados/mm60/veludo_praia_mm60.png",
+   "w": 26,
+   "h": 28,
+   "sha256": "01c62066843ce6383bc8de18b7f6da89164166dd142a2a4797c909206b495e64",
+   "pixellab_job": "H3_veludo_praia_mm60:sync",
+   "ledger_id": "H3_veludo_praia_mm60",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "One compact windswept Madagascar beach naupaka shrub, asymmetrical mound with rounded thick broad leaves in distinct clu | MM60 forma de esfera e solo marrom na areia a 1×"
+  },
+  "sprites/vigia_mare_mm60": {
+   "file": "godot/art/sprites/vigia_mare_mm60.png",
+   "w": 40,
+   "h": 34,
+   "sha256": "635a569691288cc07914cc982a8a3a818359eab157adc3a53110138aad37b7bc",
+   "pixellab_job": "H3_vigia_mare_mm60:sync",
+   "ledger_id": "H3_vigia_mare_mm60",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "integrado",
+   "note": "Single small fishing lookout workbench at eye level from a slightly elevated front view. Two thick vertical timber bolla | MM60 bancada do mirante, ensaio de jogo com livro frontal, aceite artístico pendente"
   }
  },
  "verificacao_mm27": {

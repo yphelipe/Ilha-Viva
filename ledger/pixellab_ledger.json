@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 775.5999999999999,
- "balance_verified_at": "2026-12-13T23:47:21.460827+00:00",
+ "balance_verified": 773.5999999999999,
+ "balance_verified_at": "2026-12-13T23:55:58.137142+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -8456,6 +8456,38 @@
    "job_id": "1bd99243-8891-4a52-bbec-05cfbdd12281",
    "actual": 1.0,
    "balance_after": 775.5999999999999
+  },
+  {
+   "id": "H3_veludo_praia_mm60",
+   "lot": "H3",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "One compact windswept Madagascar beach naupaka shrub, asymmetrical mound with rounded thick broad leaves in distinct clu",
+   "balance_before": 775.5999999999999,
+   "created": "2026-12-13T23:51:57.921753+00:00",
+   "job_id": "H3_veludo_praia_mm60:sync",
+   "actual": 1.0,
+   "balance_after": 774.5999999999999
+  },
+  {
+   "id": "H3_vigia_mare_mm60",
+   "lot": "H3",
+   "category": "objetos_ui",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "Single small fishing lookout workbench at eye level from a slightly elevated front view. Two thick vertical timber bolla",
+   "balance_before": 774.5999999999999,
+   "created": "2026-12-13T23:55:37.115663+00:00",
+   "job_id": "H3_vigia_mare_mm60:sync",
+   "actual": 1.0,
+   "balance_after": 773.5999999999999
   }
  ],
  "verificacao_mm27": {
