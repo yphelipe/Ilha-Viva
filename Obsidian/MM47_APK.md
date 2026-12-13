@@ -38,3 +38,9 @@ Para reproduzir com os arquivos assinados das duas entregas, na revisão MM47 co
 ```bash
 python3 -B tools/auditar_conteudo_mm38.py MM47.apk --anterior MM46-655a92b.apk --codigo HEAD --sem-recibos
 ```
+
+## Primeira prova da MM47
+
+[Exportação de 8ba331e](https://github.com/yphelipe/Ilha-Viva/actions/runs/49119811793). MM46 → MM47 assinadas, **40.604.885 → 40.626.033 bytes (+0,021148 MB)**. São 21.148 bytes adicionais. Primeiro marco de 40 MB atingido, faltam **359.373.967 bytes** até 400 MB. Mapa 24 → 27, guia 26 → 29, 40 pedidos, 15 técnicas e seis canções. As mídias mantiveram os hashes. Dados 44.760 → 45.509 bytes, scripts 811.340 → 830.417. A diferença física inclui também a estrutura do APK.
+
+O [slot emulado](https://github.com/yphelipe/Ilha-Viva/actions/runs/49120577770) contém um nabo regado em (7,12), água 15, energia 93 e caminhos intactos. O analógico atingiu y=181,020 em 1.450 ms. A etapa dos prólogos falhou. Ao importar o módulo de percurso, a variável de pacote ficava vazia. Reproduzido localmente. O ensaio de prólogos agora lê o argumento próprio, preservando a restrição ao emulador e a lista de pacotes de teste. Cinco testes locais protegem o deslocamento, o pacote correto e a rejeição de pacote alheio. Retestar a entrega completa sem mudar o jogo.

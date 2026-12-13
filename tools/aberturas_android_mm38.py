@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 import time
 from PIL import Image, ImageChops, ImageStat
-from percurso_android_mm35 import PACOTE, adb, preparar
+from percurso_android_mm35 import adb, preparar
 
 def condicao(verdade, msg):
     if not verdade:
@@ -22,16 +22,17 @@ def diferenca(a,b):
     return sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3
 
 def ensaiar():
+    pacote = sys.argv[2]
     condicao(os.environ.get('GITHUB_ACTIONS')=='true' and adb("shell","getprop","ro.kernel.qemu").strip()==b'1',"Só emulador de CI")
-    condicao(PACOTE in ('com.ynoviq.fazenda.origens38','com.ynoviq.fazenda.pistas39a','com.ynoviq.fazenda.quintal39b','com.ynoviq.fazenda.quintal40','com.ynoviq.fazenda.varanda40b','com.ynoviq.fazenda.passagem40c','com.ynoviq.fazenda.quintal41','com.ynoviq.fazenda.rotina42'),"Apenas as edições de teste MM38, MM39A a MM42")
+    condicao(pacote in ('com.ynoviq.fazenda.origens38','com.ynoviq.fazenda.pistas39a','com.ynoviq.fazenda.quintal39b','com.ynoviq.fazenda.quintal40','com.ynoviq.fazenda.varanda40b','com.ynoviq.fazenda.passagem40c','com.ynoviq.fazenda.quintal41','com.ynoviq.fazenda.rotina42'),"Apenas as edições de teste MM38, MM39A a MM42")
     raiz=Path(sys.argv[1])
     # Teste já suspenso no passo de cultivo. Guardar o próprio slot
     # dessa máquina efêmera para que as aberturas sejam independentes.
     condicao((raiz/'percurso.json').is_file(),"O percurso anterior deve ter salvo o nabo")
-    adb("shell","am","force-stop",PACOTE)
-    adb("shell","run-as",PACOTE,"mv","files/save_slot1.json","files/qa_vida_livre.json")
-    act=adb("shell","cmd","package","resolve-activity","--brief","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER",PACOTE).decode().strip().splitlines()[-1]
-    condicao(act.startswith(PACOTE+'/'),act)
+    adb("shell","am","force-stop",pacote)
+    adb("shell","run-as",pacote,"mv","files/save_slot1.json","files/qa_vida_livre.json")
+    act=adb("shell","cmd","package","resolve-activity","--brief","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER",pacote).decode().strip().splitlines()[-1]
+    condicao(act.startswith(pacote+'/'),act)
     quadros=[]
     for avatar,x in [('feminino',277),('masculino',481)]:
         pasta=raiz/avatar
@@ -60,7 +61,7 @@ def ensaiar():
             quadro=foto(pasta,nome)
             if nome=="retorno":
                 condicao(diferenca(quadros[-1],quadro.crop((20,35,1150,298)))>10,"A chave precisa voltar à fazenda")
-        arq = adb("exec-out","run-as",PACOTE,"cat","files/save_slot1.json")
+        arq = adb("exec-out","run-as",pacote,"cat","files/save_slot1.json")
         d=json.loads(arq)
         # FarmSim omite Avatares.PADRAO no disco e o recompõe ao ler.
         avatar_gravado=d.get("avatar","feminino")
@@ -73,8 +74,8 @@ def ensaiar():
         condicao(not erros,erros)
         if avatar=='feminino':
             # Preserva o primeiro slot do ensaio antes de criar o segundo.
-            adb('shell','am','force-stop',PACOTE)
-            adb('shell','run-as',PACOTE,'mv','files/save_slot1.json','files/qa_feminino.json')
+            adb('shell','am','force-stop',pacote)
+            adb('shell','run-as',pacote,'mv','files/save_slot1.json','files/qa_feminino.json')
     condicao(diferenca(*quadros)>14,"A câmera repetiu o mesmo cenário")
     print("ANDROID_ABERTURAS_OK")
 

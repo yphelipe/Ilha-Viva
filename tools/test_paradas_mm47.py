@@ -1,6 +1,9 @@
 """Movimentação no emulador. Jamais repetir as ações de cultivo."""
 from unittest import TestCase, main
 from unittest.mock import patch
+import os
+from tempfile import TemporaryDirectory
+import aberturas_android_mm38 as aberturas
 import percurso_android_mm35 as rota
 
 
@@ -21,6 +24,15 @@ class Parada(TestCase):
         with patch.object(rota, "adb", comando), patch.object(rota.time, "sleep"):
             rota.caminhar_ate_roca(2)
         return movimentos
+
+    def test_pacote_dos_prologos(self):
+        # Exercitar a validação real de argv, sem chegar a operar um dispositivo.
+        with TemporaryDirectory() as pasta, patch.dict(os.environ, GITHUB_ACTIONS="true"), patch.object(aberturas, "adb", return_value=b"1") as adb:
+            for nome, motivo in [("com.ynoviq.fazenda.rotina42", "salvo o nabo"), ("outra.app", "Apenas as edições")]:
+                with patch("sys.argv", ["aberturas_android_mm38.py", pasta, nome]), self.assertRaisesRegex(RuntimeError, motivo):
+                    aberturas.ensaiar()
+            self.assertEqual(adb.call_count, 2)
+            adb.assert_called_with("shell", "getprop", "ro.kernel.qemu")
 
     def test_chegou(self):
         self.assertEqual(self.simular([(215, 14)]), [1450])
