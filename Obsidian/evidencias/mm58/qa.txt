@@ -1,0 +1,20 @@
+PONTA_COSTA_OK
+MEMORIAS_LUGAR_OK
+REGIOES_VISUAIS_OK
+SALA_SAVE_OK
+FLUXO_CONTROLES_OK
+ESTACOES_MUNDO_OK
+AGENDA_POVOADO_OK
+PASSEIO_MM58_OK masculino passos=1449 notas=3 bonus=15 casa=(7, 9)
+PONTA58_OK masculino_base_
+PONTA58_OK masculino_piloto_
+PASSEIO_MM58_OK feminino passos=1449 notas=3 bonus=15 casa=(7, 9)
+PONTA58_OK feminino_base_
+PONTA58_OK feminino_piloto_
+ENSAIO58_OK banco feminino
+ENSAIO58_OK taboa feminino
+ENSAIO58_OK pandano feminino
+ENSAIO58_OK rede feminino
+ENSAIO58_OK retrato feminino
+ENSAIO58_OK rocha feminino
+MM58_CENAS_OK

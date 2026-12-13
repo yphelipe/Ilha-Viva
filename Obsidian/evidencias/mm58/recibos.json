@@ -1,0 +1,142 @@
+[
+  {
+    "id": "placa_ponta_mm58",
+    "job": "H3_placa_ponta_mm58:sync",
+    "custo": 1.0,
+    "saldo": 782.6,
+    "resposta": "godot/art/_respostas/H3_placa_ponta_mm58.json",
+    "hash_original": "b4a9095e31ad0dd7bcef3ec79b2e29d7e6f8a6e31b3eceb972607a7a2acf49ee",
+    "arquivo": "art_rejeitados/mm58/placa_ponta_mm58.png",
+    "hash_recorte": "794355737dd20fff90b10cc387fa767c0040bbf18c0d7f2d96a58cc7c9f5bcc8",
+    "opacos": 256,
+    "transparentes": 284,
+    "parciais": 0,
+    "classe": "placa",
+    "medida": [
+      18,
+      30
+    ],
+    "escala": true,
+    "estado": "rejeitado"
+  },
+  {
+    "id": "pandano_ponta_mm58",
+    "job": "H3_pandano_ponta_mm58:sync",
+    "custo": 1.0,
+    "saldo": 781.6,
+    "resposta": "godot/art/_respostas/H3_pandano_ponta_mm58.json",
+    "hash_original": "e3ac380a8fb3af9a0f8d20902846701ad01892475aa858d6fe6c29ece73b6253",
+    "arquivo": "art_rejeitados/mm58/pandano_ponta_mm58.png",
+    "hash_recorte": "0390710a16a3679f2ada7489545b03115134c31747b3c6b4612978c54fd0468e",
+    "opacos": 2100,
+    "transparentes": 1500,
+    "parciais": 0,
+    "classe": "arvore_pequena",
+    "medida": [
+      50,
+      72
+    ],
+    "escala": false,
+    "estado": "rejeitado"
+  },
+  {
+    "id": "retrato_lucia_sorriso_mm58",
+    "job": "H4_retrato_lucia_sorriso_mm58:sync",
+    "custo": 1.0,
+    "saldo": 780.6,
+    "resposta": "godot/art/_respostas/H4_retrato_lucia_sorriso_mm58.json",
+    "hash_original": "239456e54087140e4256d80415c55ea21450a4c231ebbd0a0a4a9e36916ee28d",
+    "arquivo": "art_rejeitados/mm58/retrato_lucia_sorriso_mm58.png",
+    "hash_recorte": "9360003d6a7486f48dd1f0a06ed5fddef2f3ec61c5c869945095e2e27de6ce17",
+    "opacos": 2832,
+    "transparentes": 2063,
+    "parciais": 0,
+    "classe": "quadro_64",
+    "medida": [
+      55,
+      89
+    ],
+    "escala": false,
+    "estado": "rejeitado"
+  },
+  {
+    "id": "banco_mirante_mm58",
+    "job": "H3_banco_mirante_mm58:sync",
+    "custo": 1.0,
+    "saldo": 779.6,
+    "resposta": "godot/art/_respostas/H3_banco_mirante_mm58.json",
+    "hash_original": "f810e9014d366b542a9d7f879e63a10b2267848e7eb47a191a7e1c00857a1e7d",
+    "arquivo": "art_candidatos/mm58/banco_mirante_mm58.png",
+    "hash_recorte": "0c33f7eac90c5a3a81f90856091a6cac43cb3b46d073e257b36e3412f6253bd1",
+    "opacos": 590,
+    "transparentes": 238,
+    "parciais": 0,
+    "classe": "banco",
+    "medida": [
+      36,
+      23
+    ],
+    "escala": true,
+    "estado": "candidato"
+  },
+  {
+    "id": "rocha_mare_mm58",
+    "job": "H3_rocha_mare_mm58:sync",
+    "custo": 1.0,
+    "saldo": 778.6,
+    "resposta": "godot/art/_respostas/H3_rocha_mare_mm58.json",
+    "hash_original": "8ede1bea6c3a95fd68aa0b0c03df4fb06600ba4878aa0848422f8aab6ded8566",
+    "arquivo": "art_rejeitados/mm58/rocha_mare_mm58.png",
+    "hash_recorte": "fff926f51a16704f170dba448f726d016ebd4d601eb7a270f5d0250099096726",
+    "opacos": 679,
+    "transparentes": 329,
+    "parciais": 0,
+    "classe": "pedra_grande",
+    "medida": [
+      36,
+      28
+    ],
+    "escala": false,
+    "estado": "rejeitado"
+  },
+  {
+    "id": "rede_boias_ponta_mm58",
+    "job": "H3_rede_boias_ponta_mm58:sync",
+    "custo": 1.0,
+    "saldo": 777.6,
+    "resposta": "godot/art/_respostas/H3_rede_boias_ponta_mm58.json",
+    "hash_original": "008017bda86ee0fd36c8f235051d4a57e4174c822e57bd91437f80e685baabb8",
+    "arquivo": "art_rejeitados/mm58/rede_boias_ponta_mm58.png",
+    "hash_recorte": "92bcf8791aa79e83cc975870926f9d07b946b69ea7333934d67f72d0f46beeab",
+    "opacos": 879,
+    "transparentes": 657,
+    "parciais": 0,
+    "classe": "rack_peixe",
+    "medida": [
+      48,
+      32
+    ],
+    "escala": true,
+    "estado": "rejeitado"
+  },
+  {
+    "id": "taboa_ponta_mm58",
+    "job": "H3_taboa_ponta_mm58:sync",
+    "custo": 1.0,
+    "saldo": 776.6,
+    "resposta": "godot/art/_respostas/H3_taboa_ponta_mm58.json",
+    "hash_original": "0b3eb916b90ec678400f780622865679d6c3886fa0f56e153a7c04dbf4419702",
+    "arquivo": "art_candidatos/mm58/taboa_ponta_mm58.png",
+    "hash_recorte": "6fac1d770b4c96768e9db6bab0ff2dc6e9bcb44a2fc6d4ccd298d32f4ca220b9",
+    "opacos": 192,
+    "transparentes": 483,
+    "parciais": 0,
+    "classe": "junco",
+    "medida": [
+      25,
+      27
+    ],
+    "escala": true,
+    "estado": "candidato"
+  }
+]

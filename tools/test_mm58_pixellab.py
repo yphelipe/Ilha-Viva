@@ -13,9 +13,8 @@ class PreviaTest(unittest.TestCase):
     def test_contratos_reais_sem_cobranca(self):
         fila, _ = mm.dados()
         for item in fila["items"]:
-            if item["status"] == "piloto":
-                with self.subTest(id=item["id"]):
-                    self.assertEqual(mm.executar(item, pagar=False), 0)
+            with self.subTest(id=item["id"]):
+                self.assertEqual(mm.executar(item, pagar=False), 0)
 
 
 class FilaTest(unittest.TestCase):
@@ -46,6 +45,34 @@ class FilaTest(unittest.TestCase):
     def test_reserva(self):
         self.ledger["balance_verified"] = 306
         self.assertTrue(self.erros(self.placa))
+
+    def test_ensaio_sem_promocao(self):
+        def ensaio(alvo):
+            return mm.validar(self.fila, self.ledger, alvo, independente=True)
+        self.assertTrue(ensaio(self.pandano))
+        self.assertTrue(ensaio(self.placa))
+        lid = "H3_" + self.placa
+        e = dict(id=lid, lot="H3", category="objetos_ui", job_id=lid+":sync",
+                 status="settled", actual=1)
+        self.ledger["entries"].append(e)
+        chave = "rejeitados/mm58/" + self.placa
+        arquivo = "art_" + chave + ".png"
+        png = mm.ROOT / arquivo
+        png.parent.mkdir(parents=True)
+        png.write_bytes(b"amostra")
+        asset = dict(status="rejeitado", file=arquivo, ledger_id=lid,
+                     pixellab_job=e["job_id"], sha256=hashlib.sha256(png.read_bytes()).hexdigest())
+        self.manifest.write_text(json.dumps({"assets": {chave: asset}}))
+        self.assertFalse(ensaio(self.pandano))
+        self.assertTrue(self.erros(self.pandano))
+        self.assertTrue(self.erros(self.placa))
+        self.assertTrue(ensaio(self.lucia))
+        self.assertTrue(ensaio(mm.ENSAIOS[-1]))
+        for campo, valor in (("status","submitted"), ("actual",2), ("job_id","outro")):
+            with patch.dict(e, {campo:valor}):
+                self.assertTrue(ensaio(self.pandano))
+        png.write_bytes(b"alterado")
+        self.assertTrue(ensaio(self.pandano))
 
     def test_continuidade(self):
         lid = "H3_" + self.placa

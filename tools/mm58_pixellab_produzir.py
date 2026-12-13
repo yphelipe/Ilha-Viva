@@ -185,7 +185,6 @@ def executar(item, pagar, independente=False):
         erros = validar(fila, ledger, rid, independente)
         if erros or item not in fila["items"]:
             raise RuntimeError("Pedido fora da fila liberada: " + str(erros))
-    if pagar:
         sys.path.insert(0, str(ROOT / "tools"))
         from pixellab_saldo import consultar
         status, mensagem = consultar()  # somente GET, sem consumo de creditos

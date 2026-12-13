@@ -6,6 +6,12 @@ on:
     paths:
       - tools/mm58_pixellab_fila.json
       - tools/mm58_pixellab_produzir.py
+      - tools/*mm58*.py
+      - tools/*mm58*.gd
+      - tools/qa_ponta_mm58.sh
+      - tools/guias/*mm58.png
+      - art_*/mm58/*.png
+      - godot/art/_respostas/*_mm58.json
       - ledger/pixellab_ledger.json
       - .github/workflows/mm58-pixellab-preflight.yml
   workflow_dispatch:
@@ -14,7 +20,7 @@ permissions:
 jobs:
   conferir-fila:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,3 +34,28 @@ jobs:
           test -f tools/pl_fluxo.py
           test -f tools/ativos_referencia.json
           test -f tools/bloqueio_interiores.json
+      - name: Conferir os sete originais e barrar novas cobranças
+        run: |
+          python -m pip install pillow numpy jsonschema
+          python -B tools/test_pixellab_auth.py
+          python -B tools/test_mm58_pixellab.py
+          python -B tools/check_art.py
+          python -B tools/auditar_mm58.py > recibos.json
+      - name: Godot 4.6.3, percurso da Ponta e comparações externas
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          export GODOT="$RUNNER_TEMP/godot-bin/Godot_v4.6.3-stable_linux.x86_64"
+          chmod +x "$GODOT"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
+          "$GODOT" --headless --path godot --import
+          xvfb-run -a -s "-screen 0 1280x1024x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_ponta_mm58.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: costa-mm58
+          path: |
+            recibos.json
+            qa_out/mm58/
