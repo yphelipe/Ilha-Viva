@@ -27,6 +27,8 @@ const T: int = 16
 var sim: Object
 var terreno: Node2D
 const SoloCanteiro = preload("res://scripts/world/solo_canteiro.gd")
+const PassagemView = preload("res://scripts/world/passagem_view.gd")
+var passagens: PassagemView
 var solo_canteiro: SoloCanteiro
 var mira_solo: Node2D
 var _golpe := Vector2i(-1,-1)
@@ -237,6 +239,9 @@ func iniciar(s: Object) -> void:
 	ninfeias.name = "Ninfeias"
 	ninfeias.draw.connect(_desenha_ninfeias)
 	terreno.add_child(ninfeias)
+	passagens = PassagemView.new()
+	passagens.montar(_acabamentos())
+	terreno.add_child(passagens)
 	solo_canteiro = SoloCanteiro.new()
 	mira_solo = Node2D.new()
 	terreno.add_child(solo_canteiro)
@@ -494,6 +499,17 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 			var t: String = L.terreno(c)
 			if t in ["p","f"] or (t == "g" and _acostamento(L,c)):
 				terra[c] = true
+	# A terra e as juntas da trilha usam a mesma base do caminho rural.
+	# A textura acompanha a expansão do lote, inclusive sem reabrir o jogo.
+	var trilha := Servico.trilha_lago(L)
+	var vertices := {}
+	for c in trilha:
+		terra[c] = true
+		if trilha[c]:
+			for d in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
+				vertices[c+d] = true
+	var pedras: Dictionary = _acabamentos().get("praca",{})
+	var pedra := func(c: Vector2i) -> bool: return trilha.get(c,false)
 	var dirt: Callable = func(c: Vector2i) -> bool: return terra.has(c)      # canteiro = terra nua (le como lavoura antes de lavrar)
 	var agua: Callable = func(c: Vector2i) -> bool: return L.terreno(c) == "w"
 	for j in range(L.h + 1):
@@ -512,6 +528,9 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 				var imd: Image = pisos.tile(kd,roca,giro)
 				if imd != null:
 					base.blend_rect(imd, Rect2i(Vector2i.ZERO, imd.get_size()), pos)
+				if vertices.has(Vector2i(i,j)) and not pedras.is_empty():
+					var kp := _chave_tile({},i,j,pedra)
+					base.blend_rect(pedras[kp],Rect2i(0,0,T,T),pos)
 			var kw: String = _chave_tile({}, i, j, agua)
 			if kw != "llll":
 				if not _agua_img.has(kw):
@@ -706,6 +725,7 @@ func _canteiros() -> void:
 			var tx: Texture2D=Art.tex(Defs.arte_estagio(f.cu,Defs.estagio_visual(f.idade,f.dias)))
 			sp.texture=tx
 			sp.offset=Apoio.deslocamento(tx)
+	passagens.sincronizar(sim)
 	solo_canteiro.sincronizar(solo)
 
 var cultivos_nodes: Dictionary = {}

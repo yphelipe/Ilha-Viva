@@ -91,6 +91,25 @@ jobs:
         run: |
           "$GODOT" --headless --path godot --import 2>&1 | tee import.log
           if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' import.log; then exit 1; fi
+      - name: "MM39B | Caminhos, canteiros, leitura do HUD e margem da lagoa"
+        run: |
+          mkdir -p qa_out/mm39b
+          export CAMINHOS_OUT="$GITHUB_WORKSPACE/qa_out/mm39b"
+          for caso in hud_leitura piso_lago passagens_roca; do
+            timeout 120 xvfb-run -a "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -s "res://scripts/tests/${caso}_tests.gd" 2>&1 | tee -a mm39b.log
+          done
+          timeout 60 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/flores_mm39b.gd" 2>&1 | tee -a mm39b.log
+          QUINTAL_OUT="$CAMINHOS_OUT" timeout 90 xvfb-run -a "$GODOT" --path godot --resolution 1152x648 --rendering-driver opengl3 --audio-driver Dummy -s "$GITHUB_WORKSPACE/tools/fazenda_mm36.gd" 2>&1 | tee -a mm39b.log
+          for teste in HUD_LEITURA PISO_LAGO PASSAGENS_ROCA QUINTAL_MM39B; do grep -Eq "^${teste} .*falhas=0$" mm39b.log; done
+          for tela in planejar editor cultivo inicio primavera outono; do test -s "qa_out/mm39b/$tela.png"; done
+          if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" mm39b.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quintal-mm39b
+          path: |
+            qa_out/mm39b
+            mm39b.log
       - name: "MM38 | Dois prólogos, escolhas, diário e seis músicas"
         run: |
           set -eo pipefail

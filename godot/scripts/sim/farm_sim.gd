@@ -1303,6 +1303,8 @@ func folhas_em(c: Vector2i) -> bool:
 		return false
 	return day - int(prog.stats.get("folhas_"+FOLHAS[c],0)) >= REPOSICAO
 
+const Passagens = preload("res://scripts/sim/passagens_roca.gd")
+
 func usar() -> Dictionary:
 	var ctx: Dictionary = contexto()
 	var tipo: String = String(ctx.tipo)
@@ -1334,6 +1336,7 @@ func usar() -> Dictionary:
 	var s: Dictionary = soil.get(c, {"lavrado": false, "molhado": false, "cultura": "", "idade": 0})
 	match tipo:
 		"lavrar":
+			Passagens.recolher(self, c)
 			s.lavrado = true
 			# A chuva continua caindo durante o dia: solo recém-lavrado também fica úmido.
 			s.molhado = false
@@ -2915,6 +2918,8 @@ static func validar(d: Variant) -> String:
 	var pg: String = Progresso.validar(d.get("progresso", {}))
 	if pg != "":
 		return pg
+	if not Passagens.validar(d.get("progresso",{}).get("stats",{})):
+		return "caminhos da roça inválidos"
 	if not ObrasProp.estaca_valida(d.get("progresso",{}).get("stats",{}),int(d.dia)):
 		return "estaca inválida"
 	if not Hortas.validar(d.get("progresso",{}).get("stats",{}),int(d.dia),d.has("carreira")):

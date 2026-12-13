@@ -50,7 +50,7 @@ void fragment() {
 		o = mix(t.rgb, hsv2rgb(h2), verde);
 	} else if (estacao == 2) {
 		vec3 h2 = (folhagem == 0)
-			? vec3(mix(0.085, 0.127, clamp((hsv.z - 0.4) * 2.0, 0.0, 1.0)), min(hsv.y * 0.94 + 0.09, 1.0), hsv.z * 0.98)
+			? vec3(mix(0.052, 0.099, clamp((hsv.z - 0.4) * 2.0, 0.0, 1.0)), min(hsv.y * 0.91 + 0.08, 1.0), hsv.z * 0.96)
 			: vec3(mix(0.011, 0.108, clamp((hsv.z - 0.25) * 1.8, 0.0, 1.0)), min(hsv.y * 1.18 + 0.08, 0.90), min(hsv.z * 1.05, 1.0));
 		o = mix(t.rgb, hsv2rgb(h2), verde);
 	} else if (estacao == 3) {

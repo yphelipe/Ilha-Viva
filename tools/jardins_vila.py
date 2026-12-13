@@ -4,11 +4,19 @@
 JARDINS = {
     # MM36. Volumes baixos diante das aves e na margem, com o mesmo
     # apoio e a mesma pegada física. O pomar volta a aparecer por inteiro.
-    "jacaranda_q0": (20, 9, "jacaranda", "pervinca"),
+    "jacaranda_q0": (20, 9, "jacaranda", "samambaia"),
     "coco_a0": (27, 11, "coqueiro", "pervinca"),
     "bambu_a0": (26, 12, "bambu", "samambaia"),
     "pandano_a0": (29, 9, "pandano", "samambaia"),
     "arv47": (13, 4, "bananeira", "arbusto"),
+    # MM39B. Só um hibisco na fachada. Manter as bases sólidas para que
+    # a troca de porte não mude uma passagem, uma ave ou um pé salvo.
+    "hibisco_q1": (12, 8, "hibisco", "pervinca"),
+    "hibisco_q2": (2, 8, "hibisco", "samambaia"),
+    "hibisco_q3": (16, 10, "hibisco", "arbusto"),
+    "cafe_q0": (1, 9, "cafeeiro", "arbusto"),
+    "ravenala_f0": (35, 10, "ravenala", "samambaia"),
+    "ravenala_f2": (24, 12, "ravenala", "arbusto"),
     # Liberar a leitura do varal e da caixa da mercearia. O flamboyant fica
     # ao sul do caminho, fora da área que define os descansos dos zebus.
     "tamarindo_v1": (53, 15, "tamarindo", "arbusto"),
@@ -88,11 +96,25 @@ def _passagens(objetos, desfazer):
 QUINTAL = {
     "pomar1": ((26,3),(27,3)), "pomar2": ((29,4),(30,4)),
     "pomar3": ((32,3),(34,4)), "pomar5": ((31,9),(32,9)),
-    "girassol_q2": ((13,5),(14,2)), "girassol_q3": ((12,7),(35,7)),
     "capim_q2": ((9,11),(2,16)), "capim_p1": ((24,7),(23,6)),
-    "flor101_0": ((7,11),(13,2)), "flor101_3": ((8,11),(34,7)),
-    "flor103_2": ((9,8),(14,3)), "flor201_1": ((24,17),(36,7)),
-    "flor201_3": ((25,17),(36,8)), "flor201_4": ((23,17),(12,5)),
+    # MM39B. A soleira e a faixa entre a estrada e a roça ficam abertas.
+    # Nas duas pontas da fachada, flores baixas acompanham as janelas.
+    "flor101_2": ((6,11),(2,11)), "flor103_5": ((9,11),(6,8)),
+    "flor100_1": ((16,7),(9,8)),
+    # Canteiro do oitão. A flor201_4 dividia (12,5) com a flor104_0.
+    "girassol_q1": ((12,3),(12,4)), "flor104_2": ((12,6),(13,5)),
+    "flor201_4": ((23,17),(12,6)),
+    # Recuo atrás do galinheiro e borda norte do pomar.
+    "flor100_0": ((14,5),(18,2)), "flor100_2": ((13,7),(19,2)),
+    "flor101_0": ((7,11),(19,1)), "flor103_2": ((9,8),(20,2)),
+    "girassol_q2": ((13,5),(30,1)), "girassol_q3": ((12,7),(32,2)),
+    "flor102_1": ((17,11),(32,3)), "flor102_2": ((16,11),(32,4)),
+    "flor101_1": ((5,12),(31,4)),
+    # Duas margens baixas sob o pomar, sem esconder o toco e a pedra.
+    "flor101_3": ((8,11),(34,7)), "flor201_1": ((24,17),(36,7)),
+    "flor201_3": ((25,17),(36,8)), "flor5_2": ((28,11),(35,7)),
+    "flor5_1": ((25,11),(31,10)), "flor2_1": ((21,16),(32,10)),
+    "flor201_5": ((22,17),(33,10)),
 }
 
 
@@ -110,4 +132,13 @@ def quintal(objetos, desfazer):
             o = dict(o, x=destino[0], y=destino[1])
         saida.append(o)
     assert vistos == QUINTAL.keys()
+    if not desfazer:
+        # layout.gd indexa uma única flor por célula. Não permitir perda
+        # silenciosa por sobreposição numa redistribuição posterior.
+        ocupadas = {(o["x"] + dx, o["y"] + dy) for o in saida for dx, dy in o["bloqueia"]}
+        for o in saida:
+            if o["x"] < 38 and o["y"] < 18 and o["tipo"] in ("flor", "flor2", "girassol"):
+                pos = (o["x"], o["y"])
+                assert pos not in ocupadas, ("Flor encoberta no quintal", o["id"], pos)
+                ocupadas.add(pos)
     return saida

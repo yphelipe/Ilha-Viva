@@ -33,13 +33,25 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 	var celeiro := Art.tex("sprites/interior_celeiro_f1").get_image()
 	_peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132)).self_modulate = Color(0.86,0.80,0.74)
 	fardo = _peca(mundo,celeiro,Rect2i(139,59,24,33),Vector2(278,129))
-	# O caminho para a água termina antes da borda. A grama ao redor
-	# dos canteiros permanece livre e o atalho não cria colisões.
-	var trilha := [Vector2i(20,15),Vector2i(21,15),Vector2i(22,15),Vector2i(23,15),Vector2i(23,14),Vector2i(24,14),Vector2i(25,14)]
 	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(42,20),Vector2i(43,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
-	_piso(terreno,mats.praca,trilha,lay)
 	_piso(terreno,mats.praca,vila,lay)
 	apoio = _piso(terreno,mats.praca,[Vector2i(16,14),Vector2i(17,14),Vector2i(18,14),Vector2i(18,13)],lay)
+
+## Todas as casas recebem terra batida. As marcadas com true recebem pedra.
+## Ao ampliar a roça, a lavoura ocupa o lugar dessa trilha.
+const LAGOA := {
+	Vector2i(23,14):true, Vector2i(24,14):true, Vector2i(25,14):false,
+	Vector2i(20,15):false, Vector2i(21,15):true, Vector2i(22,15):false,
+	Vector2i(23,15):true, Vector2i(24,15):false, Vector2i(25,15):true, Vector2i(26,15):true,
+}
+
+static func trilha_lago(lay: Object) -> Dictionary:
+	if lay.gatilho(Vector2i(18,7)).get("tipo") != "galinheiro" or lay.terreno(Vector2i(27,15)) != "w":
+		return {}
+	for c in LAGOA:
+		if lay.terreno(c) not in ["p","g"] or lay.bloqueada(c) or lay.objeto_em(c) != "":
+			return {}
+	return LAGOA
 
 func _piso(terreno: Node2D, tiles: Dictionary, caminho: Array, lay: Object) -> Sprite2D:
 	var vertices := {}

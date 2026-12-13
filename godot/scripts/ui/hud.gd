@@ -5,7 +5,7 @@ const Defs = preload("res://scripts/sim/defs.gd")
 const Art = preload("res://scripts/art.gd")
 const Estilo = preload("res://scripts/ui/estilo.gd")
 const Toque = preload("res://scripts/ui/touch.gd")
-const LARGURA_RELOGIO := 86.0
+const LARGURA_RELOGIO := 74.0
 var _esquerda := false
 var _topo := Rect2()
 var _alcance_direito := 0.0
@@ -18,6 +18,7 @@ var lbl_hora: Label
 var lbl_ouro: Label
 var lbl_obj: Label
 var lbl_guia: Label
+var lbl_ferramenta: Label
 var barra: Control
 var confirmacao: Label
 var _fade_campo: Tween
@@ -44,6 +45,7 @@ func iniciar(s: Object, f: Font) -> void:
 	lbl_obj.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
 	lbl_guia.add_theme_color_override("font_color", Color("b9f1d5"))
 	rotulo_ctx = _label(raiz, Vector2(0, 0), "")
+	lbl_ferramenta = _label(raiz, Vector2.ZERO, "")
 	var fundo := StyleBoxFlat.new()
 	fundo.bg_color = Color(0.11,0.065,0.045,0.90)
 	fundo.set_corner_radius_all(2)
@@ -52,7 +54,7 @@ func iniciar(s: Object, f: Font) -> void:
 	confirmacao = _label(raiz, Vector2.ZERO, "")
 	confirmacao.visible = false
 	confirmacao.add_theme_color_override("font_color", Color("fff1ae"))
-	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao]:
+	for aviso_hud in [rotulo_ctx, lbl_guia, lbl_obj, confirmacao, lbl_ferramenta]:
 		aviso_hud.add_theme_stylebox_override("normal",fundo)
 	lbl_obj.visible = false
 	lbl_guia.visible = false
@@ -65,6 +67,8 @@ func iniciar(s: Object, f: Font) -> void:
 	barra.draw.connect(_desenha_barra)
 	barra.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.resized.connect(barra.queue_redraw)
+	raiz.resized.connect(_posiciona_ferramenta)
+	_atualiza_ferramenta()
 
 ## Medir só quando o texto muda. Números grandes não podem invadir a
 ## moldura nem as áreas de toque. A altura das dicas inclui o fundo.
@@ -77,12 +81,15 @@ func _texto(l: Label, t: String) -> bool:
 	return true
 
 func _posiciona_relogio() -> void:
-	var largura := LARGURA_RELOGIO
+	var painel := painel_relogio as NinePatchRect
+	var largura := 0.0
 	var altura := 0.0
 	for l: Label in [lbl_dia, lbl_hora, lbl_ouro]:
-		largura = maxf(largura, l.size.x + 14)
+		largura = maxf(largura, l.size.x)
 		altura += l.size.y
-	var tam := Vector2(ceilf(largura), maxf(Toque.ALTURA, altura + 6))
+	# Deixar o contorno lateral do texto no miolo liso da arte de nove fatias.
+	largura += painel.patch_margin_left + painel.patch_margin_right + 2
+	var tam := Vector2(maxf(LARGURA_RELOGIO, ceilf(largura)), altura + painel.patch_margin_top + painel.patch_margin_bottom)
 	painel_relogio.size = tam
 	painel_relogio.position = Vector2(Toque.MARGEM if _esquerda else raiz.size.x - Toque.COLUNA - tam.x, Toque.MARGEM).round()
 	var y := floorf((tam.y - altura) / 2.0)
@@ -101,8 +108,8 @@ func _posiciona_relogio() -> void:
 		y += l.size.y + Toque.INTERVALO
 
 func _atualiza_topo(pos_tela: Vector2) -> void:
-	var mudou := _texto(lbl_dia, "%s  %s" % [sim.data_texto(), sim.dia_semana()])
-	mudou = _texto(lbl_hora, "%s  %s" % [sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]) or mudou
+	var mudou := _texto(lbl_dia, sim.data_texto())
+	mudou = _texto(lbl_hora, "%s %s %s" % [sim.dia_semana(), sim.hora_texto(), NOMES_CLIMA.get(sim.clima, "")]) or mudou
 	mudou = _texto(lbl_ouro, "%d moedas" % sim.gold) or mudou
 	var ativas: Array = sim.prog.ativas(sim)
 	var objetivo := "%s %d/%d" % [ativas[0].titulo, int(ativas[0].atual), int(ativas[0].meta)] if sim.historia_guiada() and not ativas.is_empty() else ""
@@ -182,21 +189,25 @@ func _desenha_barra() -> void:
 		if Defs.TOOLS[i] == "sementes":
 			d["qtd"] = int(sim.inv.get("semente_" + sim.semente_sel, 0))
 		Estilo.desenha_slot(barra, fonte, r, d)
-	var nome: String = String(NOMES_TOOL.get(Defs.TOOLS[sim.tool_idx], ""))
-	if Defs.TOOLS[sim.tool_idx] == "sementes" and Defs.CROPS.has(sim.semente_sel):
-		nome = "Sementes: " + String(Defs.CROPS[sim.semente_sel].nome)
-	var rs: Rect2 = _rect_slot(sim.tool_idx, vp)
-	var centro: float = rs.position.x + SLOT * 0.5
-	var largura: float = fonte.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-	var pos: Vector2 = Vector2(clampf(centro - largura * 0.5, 4.0, vp.x - largura - 4.0), rs.position.y - 9.0)
-	barra.draw_string_outline(fonte, pos, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0.18, 0.1, 0.06))
-	barra.draw_string(fonte, pos, nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.99, 0.93, 0.75))
 	# energia: calha vertical (painel 9 fatias) + preenchimento
 	var rb: Rect2 = Rect2(vp.x - 18, vp.y - 66, 14, 58)
 	_caixa(rb, Color(0.8, 0.72, 0.62))
 	var f: float = float(sim.energy) / float(sim.energia_max())
 	var altura: int = int(round((rb.size.y - 12) * f))
 	barra.draw_rect(Rect2(rb.position.x + 4, rb.position.y + rb.size.y - 6 - altura, rb.size.x - 8, altura), Color(0.45, 0.78, 0.3) if f > 0.35 else Color(0.85, 0.35, 0.2))
+
+func _atualiza_ferramenta() -> void:
+	var id := Defs.TOOLS[sim.tool_idx]
+	var nome: String = NOMES_TOOL.get(id, "")
+	if id == "sementes" and Defs.CROPS.has(sim.semente_sel):
+		nome = "Sementes: " + String(Defs.CROPS[sim.semente_sel].nome)
+	if _texto(lbl_ferramenta, nome):
+		_posiciona_ferramenta()
+
+func _posiciona_ferramenta() -> void:
+	var slot := _rect_slot(sim.tool_idx, raiz.size)
+	var p := Vector2(slot.get_center().x - lbl_ferramenta.size.x * 0.5, slot.position.y - 8 - lbl_ferramenta.size.y)
+	lbl_ferramenta.position = p.round()
 
 func slot_em(p: Vector2) -> int:
 	var vp: Vector2 = raiz.size
@@ -245,6 +256,7 @@ func estado_manejo(ctx: Dictionary) -> String:
 
 func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 	_atualiza_topo(pos_tela)
+	_atualiza_ferramenta()
 	if String(ctx.get("rotulo", "")) != "":
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.get("detalhe_hud",ctx.rotulo)) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")

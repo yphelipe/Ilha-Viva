@@ -85,6 +85,20 @@ def ensaiar(pasta):
         toque(centro - 102 + i*34, 248)
         toque(2*centro - 40, 230)
         tela(nome, 1.8)
+    if PACOTE == "com.ynoviq.fazenda.quintal39b":
+        # No mesmo slot do nabo, testar modelo e toque individual antes da gravação.
+        toque(2*centro - 20, 14)
+        time.sleep(1.4)
+        toque(centro - 52, 21)
+        tela("planejar")
+        toque(centro + 48, 84)
+        tela("caminhos")
+        toque(centro + 134, 118)
+        time.sleep(1.0)
+        toque(centro - 195, 72)
+        tela("personalizado")
+        toque(centro + 188, 21)
+        tela("quintal_editado", 2)
     # O jogo grava ao perder a tela. Ler somente o slot de teste gerado nesse emulador.
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(2)
@@ -93,6 +107,12 @@ def ensaiar(pasta):
     assert len(arquivos) == 1 and arquivos[0].startswith("files/") and arquivos[0].endswith("/save_slot1.json")
     dados = json.loads(adb("exec-out", "run-as", PACOTE, "cat", arquivos[0]))
     registro = {c: dados.get(c) for c in ["avatar", "carreira", "pos", "energia", "agua", "solo"]}
+    if PACOTE == "com.ynoviq.fazenda.quintal39b":
+        stats = dados["progresso"]["stats"]
+        linhas = [stats.get(f"piso_roca_{i}") for i in range(6)]
+        print("ANDROID_CAMINHOS", linhas, flush=True)
+        assert linhas == [73, 72, 72, 72, 72, 72], linhas
+        registro["caminhos"] = linhas
     (pasta / "percurso.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2))
     print("ANDROID_PERCURSO", registro, flush=True)
     assert dados["avatar"] == "masculino" and dados["carreira"]["modo"] == "vida_livre"
