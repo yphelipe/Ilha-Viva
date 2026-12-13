@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "nota": "Pedidos autorais do Ilha Viva; 26 originais migrados sem trocar seus IDs de item ou quantidades, 10 ofertas novas condicionais. Não contém dados comerciais importados.",
+  "nota": "26 pedidos originais, 10 condicionais e 4 sazonais desbloqueados pelo preparo de pratos na carreira.",
   "moradores": {
     "teo": [
       {
@@ -395,6 +395,44 @@
           }
         ],
         "producao": true
+      },
+      {
+        "id": "lucia_omelete_roca",
+        "item": "omelete",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              0
+            ]
+          },
+          {
+            "tipo": "estatistica",
+            "id": "variacao_omelete_roca",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "lucia_caldo_canoa",
+        "item": "caldo_peixe",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              3
+            ]
+          },
+          {
+            "tipo": "estatistica",
+            "id": "variacao_caldo_canoa",
+            "min": 1
+          }
+        ]
       }
     ],
     "bento": [
@@ -504,6 +542,44 @@
           }
         ],
         "producao": true
+      },
+      {
+        "id": "bento_bolinho_raiz",
+        "item": "bolinho_bagre",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              1
+            ]
+          },
+          {
+            "tipo": "estatistica",
+            "id": "variacao_bolinho_raiz",
+            "min": 1
+          }
+        ]
+      },
+      {
+        "id": "bento_truta_pomar",
+        "item": "molho_peixe",
+        "qtd": 1,
+        "producao": true,
+        "condicoes": [
+          {
+            "tipo": "estacoes",
+            "valores": [
+              2
+            ]
+          },
+          {
+            "tipo": "estatistica",
+            "id": "variacao_truta_pomar",
+            "min": 1
+          }
+        ]
       }
     ]
   }

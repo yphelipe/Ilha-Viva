@@ -74,6 +74,23 @@ func _init() -> void:
 	var r: Dictionary = novo.conversar_com("lucia")
 	check(r.texto.contains("primeira colheita") and r.pontos==20,"fala no diálogo real")
 	check(T.disponivel(novo.prog.stats,"lucia",6).is_empty(),"fala consumida")
+	for evento in ["colher_fruta","iniciou_composto","pinto_cresceu","feira_podio"]:
+		var s = F.new()
+		s.day=68
+		s._ev(evento)
+		var copia_sim = F.new()
+		check(copia_sim.de_dict(JSON.parse_string(JSON.stringify(s.para_dict())))=="","salva evento "+evento)
+		var mem: Dictionary = copia_sim.prog.stats
+		for id in ["lucia","bento","teo"]:
+			var interessado: bool = T.TOPICOS[evento].has(id)
+			var resp := {"texto":"base","pontos":20}
+			check(T.disponivel(mem,id,67).is_empty() and T.disponivel(mem,id,72).is_empty(),"janela "+evento)
+			check(T.aplicar(mem,id,69,resp)==interessado and resp.pontos==20,"morador "+id+" "+evento)
+			check((resp.texto!="base")==interessado and not T.aplicar(mem,id,70,resp),"reação única "+id)
+		check(T.validar(mem,70),"memórias válidas "+evento)
+		var passado := {evento:2}
+		T.registrar(passado,evento,70)
+		check(not passado.has(T.INICIO+evento),"nenhuma fala retroativa")
 	print("TOPICOS_VILA checks=",checks," falhas=",falhas)
 	if falhas==0:
 		print("TOPICOS_VILA_OK")

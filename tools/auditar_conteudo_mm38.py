@@ -16,6 +16,11 @@ import re
 import subprocess
 from zipfile import BadZipFile, ZipFile
 
+if __package__:
+    from . import progressao_mm45j as progresso
+else:
+    import progressao_mm45j as progresso
+
 RAIZ = Path(__file__).resolve().parents[1]
 REF = RAIZ / "referencias/stardew_valley/biblioteca_mm17/metricas_apks_completo.json"
 ROTULOS = {
@@ -208,7 +213,10 @@ def auditar(apk, revisao=None):
             if corrompida is not None:
                 raise BadZipFile("CRC inválido em " + corrompida)
             inv = inventario(z)
+            if "assets/data/receitas_variantes.json" in z.namelist():
+                inv["catalogos"] = progresso.catalogos(lambda k: json.loads(z.read("assets/data/" + k + ".json")))
             return {"arquivo": apk.name, "bytes": total, "sha256": digest.hexdigest(),
+                    "meta_bytes": progresso.META, "faltam_bytes": max(0, progresso.META - total),
                     "grupos": tamanho(z, total), "inventario": inv, "midia_sha256": assinaturas(z),
                     "codigo": codigo(z, revisao, inv) if revisao else None}
 
@@ -269,6 +277,14 @@ def markdown(rel):
                f"As {len(inv['temas_segundos'])} faixas de música ocupam {pt(inv['musica_bytes'])} bytes no APK e somam "
                f"{str(inv['duracao_musica_s']).replace('.', ',')} segundos pela duração declarada, antes das repetições.",
                "", "As contagens descrevem os catálogos do jogo. O acesso a cada atividade depende da carreira e do progresso."]
+    if "catalogos" in inv:
+        linhas += ["", "## Progresso do pacote Android", "",
+                   f"Variação desde a MM44 de {pt(a['bytes'] - progresso.BYTES_MM44)} bytes. "
+                   f"Meta de {pt(progresso.META)} bytes. Restam {pt(max(0, progresso.META - a['bytes']))} bytes.",
+                   f"Técnicas alternativas no pacote atual {len(inv['catalogos']['tecnicas'])}."]
+        if b and "catalogos" in b["inventario"]:
+            erros = progresso.perdas(b["inventario"]["catalogos"], inv["catalogos"])
+            linhas += erros or ["O pacote preserva os identificadores do catálogo anterior."]
     if src:
         linhas += ["", "## Dados complementares da revisão indicada", "",
                    f"O código de `{src['commit']}` define {len(src['avatares'])} avatares, "
@@ -298,6 +314,10 @@ def main():
         rel = {"atual": auditar(args.apk, args.codigo),
                "anterior": auditar(args.anterior) if args.anterior else None,
                "referencia": referencia()}
+        # A exportação Android do HEAD precisa conter os marcos já integrados.
+        # Manter a leitura histórica de versões antigas disponível para comparação.
+        if args.sem_recibos and args.codigo == "HEAD":
+            progresso.verificar(rel["atual"]["inventario"].get("catalogos", {}))
         if args.sem_recibos and rel["atual"]["grupos"]["recibos"]["entradas"]:
             raise ValueError("O APK contém respostas da produção de arte")
     except (BadZipFile, OSError, ValueError, KeyError, subprocess.CalledProcessError) as erro:

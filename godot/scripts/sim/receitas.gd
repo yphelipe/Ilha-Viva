@@ -20,7 +20,7 @@ static func receita(id: String) -> Dictionary:
 	return _variantes.get(id,{}).duplicate(true)
 
 static func validar_variantes(d: Variant) -> String:
-	if not d is Dictionary or d.get("schema",0) != 1 or not d.get("receitas") is Array or d.receitas.is_empty() or d.receitas.size() > 12:
+	if not d is Dictionary or d.get("schema",0) != 1 or not d.get("receitas") is Array or d.receitas.is_empty() or d.receitas.size() > 15:
 		return "variantes: catálogo inválido"
 	var todos: Array = Defs.RECEITAS.duplicate(true)
 	todos.append_array(d.receitas)

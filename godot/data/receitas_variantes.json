@@ -278,6 +278,93 @@
         }
       ],
       "dica": "Culinária nível 3"
+    },
+    {
+      "id": "omelete_roca",
+      "saida": "omelete",
+      "rotulo": "Omelete da roça",
+      "cat": "cozinhar",
+      "ing": {
+        "ovo": 1
+      },
+      "grupos": [
+        {
+          "nome": "Da horta",
+          "qtd": 1,
+          "opcoes": [
+            "nabo",
+            "tomate",
+            "milho"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "agricultura",
+          "min": 1
+        }
+      ],
+      "dica": "Agricultura nível 1"
+    },
+    {
+      "id": "caldo_canoa",
+      "saida": "caldo_peixe",
+      "rotulo": "Caldo da canoa",
+      "cat": "cozinhar",
+      "ing": {
+        "carpa": 1
+      },
+      "grupos": [
+        {
+          "nome": "Sustança",
+          "qtd": 1,
+          "opcoes": [
+            "milho",
+            "mandioca",
+            "batata_doce"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "pesca",
+          "min": 3
+        }
+      ],
+      "dica": "Pesca nível 3"
+    },
+    {
+      "id": "bolinho_raiz",
+      "saida": "bolinho_bagre",
+      "rotulo": "Bolinho de bagre da feira",
+      "cat": "cozinhar",
+      "ing": {
+        "bagre": 1
+      },
+      "grupos": [
+        {
+          "nome": "Massa",
+          "qtd": 1,
+          "opcoes": [
+            "mandioca",
+            "batata_doce",
+            "milho"
+          ]
+        }
+      ],
+      "qtd": 1,
+      "condicoes": [
+        {
+          "tipo": "pericia",
+          "id": "culinaria",
+          "min": 2
+        }
+      ],
+      "dica": "Culinária nível 2"
     }
   ]
 }
