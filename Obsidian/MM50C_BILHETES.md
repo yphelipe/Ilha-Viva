@@ -16,6 +16,10 @@ No Godot local 4.7.2, cada protagonista começou em Vida livre e Clássico com 1
 
 O APK, a prova no emulador e o cálculo de bytes elegíveis são verificações próprias. O Galaxy S23 ainda precisa de validação. A expansão de 20 MB continua em aberto. As próximas lacunas são expressões, animações de trabalho, fases visuais da prensa, culturas por estação e novos moradores com rotina.
 
+## Persistência dos caminhos
+
+No [primeiro teste da edição separada](https://github.com/yphelipe/Ilha-Viva/actions/runs/49139768967), a tela mostrava 13 pedras. A leitura após a suspensão ainda não encontrou as seis linhas. O instante exato da falha não ficou demonstrado. A versão corrigida grava ao sair do editor com alterações, inclusive pela troca de aba. Se a gravação falhar, o painel permanece aberto para tentar novamente. O botão de transição só é removido depois do toque. A prova de Android exige agora as seis linhas e o nabo regado tanto antes de suspender quanto depois.
+
 ## Instalação de teste separada
 
 As edições da MM43 à MM50 que conferi (MM43, MM48, MM49 e MM50) declaravam o mesmo pacote rotina42, com certificados de teste diferentes. A exportação ainda indicava MM49. A MM50C agora aparece como Ilha Viva MM50C e usa com.ynoviq.fazenda.semana50c. Continua sendo um APK de teste ARM64 em paisagem. Permite manter a instalação antiga e o respectivo progresso no aplicativo de origem. A nova edição começa com armazenamento próprio, sem importar a partida anterior. Para futuras atualizações diretas será preciso manter a identidade e o certificado de assinatura. A checagem de abertura e dos dois prólogos continua restrita ao emulador descartável.

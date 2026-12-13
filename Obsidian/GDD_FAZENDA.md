@@ -2,6 +2,8 @@
 
 ## MM50C | Bilhetes da vila
 
+A edição de teste separada preserva o aplicativo antigo. A saída do editor de caminhos salva o desenho se houve alterações. Em caso de falha, o editor conserva o desenho e permite nova tentativa.
+
 O bilhete do quadro muda com a rota e o prêmio. Lúcia trata da horta e Bento da produção. A escolha anterior fica disponível para leitura até a próxima inscrição. Os três moradores com rotina passam a ter retrato neutro. A mochila mostra um ícone próprio de cada item na grade normal. [Decisões e testes](MM50C_BILHETES.md).
 
 ## MM50B | Sete dias na vila

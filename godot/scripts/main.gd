@@ -815,6 +815,7 @@ func _abrir_menu(pagina: String = "") -> void:
 	var m: CanvasLayer = MenuJogo.new()
 	_abrir_tela(m)
 	m.mapa_base = world._grama_tex
+	m.gravar_caminhos = _salvar_sessao
 	m.abrir(sim, fonte, cfg)
 	if pagina=="" and sim.guia.caderno in ["vola","tovo"] and sim.Circuitos.perto(sim,sim.guia.destino):
 		pagina=sim.guia.caderno

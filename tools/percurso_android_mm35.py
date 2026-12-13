@@ -147,7 +147,14 @@ def ensaiar(pasta):
         tela("personalizado")
         toque(centro + 188, 21)
         tela("quintal_editado", 2)
-    # O jogo grava ao perder a tela. Ler somente o slot de teste gerado nesse emulador.
+    if PACOTE == "com.ynoviq.fazenda.semana50c":
+        # Conferir o slot antes de suspender, sem repetir a ação ou escrever no save.
+        antes = json.loads(adb("exec-out", "run-as", PACOTE, "cat", "files/save_slot1.json"))
+        linhas_antes = [antes["progresso"]["stats"].get(f"piso_roca_{i}") for i in range(6)]
+        assert linhas_antes == [73, 72, 72, 72, 72, 72], linhas_antes
+        assert len(antes["solo"]) == 1 and antes["solo"][0][2:5] == [1, 1, "nabo"]
+        print("ANDROID_CAMINHOS_ANTES_DA_PAUSA", linhas_antes, flush=True)
+    # O jogo também grava ao perder a tela. Ler somente o slot de teste gerado nesse emulador.
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(2)
     arquivos = adb("exec-out", "run-as", PACOTE, "find", "files", "-name", "save_slot1.json").decode().splitlines()

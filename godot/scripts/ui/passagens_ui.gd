@@ -12,7 +12,7 @@ static func abrir(m: Object) -> void:
 	var f: Font = m.fonte
 	Estilo.rotulo(p, f, Vector2(0, 2), "Caminhos da roça", OURO)
 	Estilo.rotulo(p, f, Vector2(174, 2), "Casa ao norte")
-	Estilo.botao(p, f, Vector2(272, 0), Vector2(140, 19), "Voltar a Planejar", func(): m._ir("planejar"), false).name = "voltar_caminhos"
+	Estilo.botao(p, f, Vector2(272, 0), Vector2(140, 19), "Voltar a Planejar", func(): m._ir("planejar"), false, true).name = "voltar_caminhos"
 	for y in Piso.LINHAS:
 		for x in Piso.COLUNAS:
 			var c := Piso.AREA.position + Vector2i(x, y)
@@ -42,10 +42,12 @@ static func _nome(c: Vector2i) -> String:
 
 static func _modelo(m: Object, i: int) -> void:
 	if Piso.aplicar(m.sim, i):
+		m.caminhos_alterados = true
 		_atualizar(m)
 
 static func _tocar(m: Object, c: Vector2i) -> void:
 	if Piso.alternar(m.sim, c):
+		m.caminhos_alterados = true
 		_atualizar(m)
 
 static func _atualizar(m: Object) -> void:

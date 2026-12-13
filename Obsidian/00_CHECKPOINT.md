@@ -2,6 +2,8 @@
 
 ## MM50C | Bilhetes da vila
 
+A edição de teste separada preserva o aplicativo antigo. A saída do editor de caminhos salva o desenho se houve alterações. Em caso de falha, o editor conserva o desenho e permite nova tentativa.
+
 Base 1647272. Duas partidas desde a criação com a mochila inicial, 325 passos e 30 ações em cada uma. Resgate no quinto dia. O teste de produção usa materiais preparados. Conferir a entrega Android e o saldo útil sobre a MM48 separadamente. A expansão continua parcial. [Decisões e testes](MM50C_BILHETES.md).
 
 ## MM50B | Sete dias na vila
