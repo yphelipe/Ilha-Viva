@@ -17,7 +17,7 @@ PACOTES_CAMINHOS = frozenset({
     "com.ynoviq.fazenda.quintal39b", "com.ynoviq.fazenda.quintal40",
     "com.ynoviq.fazenda.varanda40b", "com.ynoviq.fazenda.passagem40c",
     "com.ynoviq.fazenda.quintal41", "com.ynoviq.fazenda.rotina42",
-    "com.ynoviq.fazenda.ilha51",
+    "com.ynoviq.fazenda.ilha51", "com.ynoviq.fazenda.ilha51b",
 })
 PACOTES_PROLOGOS = PACOTES_CAMINHOS | {
     "com.ynoviq.fazenda.origens38", "com.ynoviq.fazenda.pistas39a",

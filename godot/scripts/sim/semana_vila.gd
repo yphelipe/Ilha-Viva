@@ -88,9 +88,66 @@ static func retirar(s:Object,id:int)->bool:
 	st[P]=id
 	return true
 
+
+## Uma única permuta em toda a partida, independente da semana escolhida.
+## A prévia mostra exatamente quais peixes e quantos nabos selecionados saem.
+const TROCA:="semv_troca_dia"
+const VIA:="semv_troca_via"
+const PEIXES:=["bagre","carpa","truta"]
+const CESTO:={"queijo_fresco":1,"milho":2}
+const NABOS:=8
+const PESCA:=8
+const FLORES:=4
+
+static func oferta(s:Object,id:int)->Dictionary:
+	var sai:={}
+	var falta:=0
+	var especiais:=0
+	if id==1:
+		sai={"nabo":NABOS}
+		var estoque:=int(s.inv.get("nabo",0))
+		falta=maxi(0,NABOS-estoque)
+		especiais=maxi(0,mini(estoque,NABOS)-(estoque-Coop.Tx.quantidade(s.selecionados,"inv","nabo")))
+	elif id==2:
+		sai={"flor":FLORES}
+		falta=PESCA
+		for peixe in PEIXES:
+			var quantidade:=mini(falta,int(s.inv.get(peixe,0)))
+			if quantidade>0:
+				sai[peixe]=quantidade
+				falta-=quantidade
+	else:
+		return {}
+	var motivo:=""
+	if s.prog.stats.has(TROCA):
+		motivo="Você já recebeu a cesta da vila."
+	elif not Coop.acesso(s):
+		motivo="Use o quadro das 8h às 18h, fora da feira."
+	elif id==1 and falta>0:
+		motivo="Nabos na mochila   %d de %d"%[NABOS-falta,NABOS]
+	elif id==2 and (falta>0 or s.inv.get("flor",0)<FLORES):
+		motivo="Peixes   %d de %d     Flores   %d de %d"%[PESCA-falta,PESCA,mini(FLORES,int(s.inv.get("flor",0))),FLORES]
+	elif not Coop.Tx.lotes(s,["inv"],[sai],[CESTO],false,false,false).ok:
+		motivo="Confira o espaço na mochila."
+	return {"sai":sai,"especiais":especiais,"motivo":motivo,"dia":s.day}
+
+static func trocar(s:Object,id:int,previa:Dictionary={})->bool:
+	var atual:=oferta(s,id)
+	if atual.is_empty() or atual.motivo!="" or (not previa.is_empty() and previa!=atual):
+		return false
+	if not Coop.Tx.lotes(s,["inv"],[atual.sai],[CESTO]).ok:
+		return false
+	s.prog.stats[TROCA]=s.day
+	s.prog.stats[VIA]=id
+	return true
+
 static func validar(st:Dictionary,dia:int)->bool:
+	if st.has(TROCA)!=st.has(VIA):
+		return false
+	if st.has(TROCA) and (not Solo.inteiro(st[TROCA],1,dia) or not Solo.inteiro(st[VIA],1,2)):
+		return false
 	for k in st:
-		if String(k).begins_with("semv_") and k not in [R,DIA,A,B,FIM,P]:
+		if String(k).begins_with("semv_") and k not in [R,DIA,A,B,FIM,P,TROCA,VIA]:
 			return false
 	if not st.has(R):
 		return not (st.has(DIA) or st.has(A) or st.has(B) or st.has(FIM) or st.has(P))
@@ -103,3 +160,51 @@ static func validar(st:Dictionary,dia:int)->bool:
 	if st.has(P) and (not st.has(FIM) or not Solo.inteiro(st[P],1,2)):
 		return false
 	return not st.has(FIM) or (Solo.inteiro(st[FIM],int(st[DIA]),mini(dia,int(st[DIA])+DIAS-1)) and cumpriu(st))
+
+## O quadro acompanha a produção, inclusive quando uma máquina já estava
+## trabalhando antes da inscrição. Só a entrega e as retiradas dão pontos.
+static func andamento(s:Object)->Array[String]:
+	var st:Dictionary=s.prog.stats
+	if estado(s)!="ativo" or st[R]!=2:
+		return []
+	var v:=avancos(st)
+	var cura:=Q.estado(s)
+	var secagem:=S.estado(s)
+	var queijo:="Queijo entregue."
+	var noites_q:=0
+	if v[0]<1:
+		noites_q=Q.NOITES
+		match cura:
+			"cesta":
+				noites_q=0
+				queijo="Leve o queijo à mercearia ou ao rancho."
+			"pronto":
+				noites_q=0
+				queijo="Retire o queijo na prensa ao lado da oficina."
+			"curando":
+				noites_q=int(st[Q.INICIO])+Q.NOITES-s.day
+				queijo="Queijo em cura. Volte amanhã." if noites_q==1 else "Queijo em cura. Faltam duas noites."
+			_:
+				queijo="Leve o queijo à prensa junto à oficina." if s.inv.get(Q.QUEIJO,0)>0 else "Falta queijo fresco. Veja a cabana ou a Troca da vila."
+				if st.has(TROCA) and s.inv.get(Q.QUEIJO,0)==0:
+					queijo="Processe dois leites na cabana para fazer o queijo."
+	var cais:="Dois lotes já recolhidos."
+	var noites_s:=maxi(0,2-int(v[1]))
+	if noites_s>0:
+		var lado:="à direita" if S.receita(s)=="laranja" else "à esquerda"
+		match secagem:
+			"pronto":
+				noites_s-=1
+				cais="No cais, retire o lote "+lado+"."
+			"secando": cais="Amanhã, retire o lote "+lado+" no cais."
+			"inicio": cais="Monte o secador no cais com 4 madeiras e 2 pedras."
+			"base": cais="Cubra o lado direito com 2 madeiras e 1 pedra."
+			_: cais="Seque um milho à esquerda ou uma laranja à direita."
+	var disponiveis:=int(st[DIA])+DIAS-1-int(s.day)
+	var minimo:=maxi(noites_q,noites_s)
+	var prazo:="Volte ao quadro quando concluir as duas metas."
+	if minimo>disponiveis:
+		prazo="O tempo de preparo excede o prazo. Tente na próxima semana."
+	elif minimo==disponiveis and minimo>0:
+		prazo="Prazo justo. Mantenha as máquinas em uso nesta noite."
+	return [queijo,cais,prazo]

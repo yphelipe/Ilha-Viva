@@ -1,5 +1,9 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## MM51B | Troca da vila e dois percursos iniciais
+
+[Regras, experiência, fontes e provas](MM51B_TROCA_DA_VILA.md). A partir da MM51 bdd1e30, a primeira semana tem dois caminhos verificados para a prensa e o cais. Separar o teste das máquinas com ingredientes preparados do teste de uma partida nova que precisa obter tudo. Os dois entram no teste automático. Medição do APK e avaliação humana seguem independentes.
+
 ## MM51 | Ofícios da ilha
 
 Se o cenário continua idêntico depois que o jogador investe, o avanço fica escondido no texto. Ao montar a prensa, a bancada substitui a pilha de lenha e o queijo passa a indicar a ocupação. Na vila, ler o convite e levar o item muda a conversa e pode antecipar o pedido da semana. Veja [[MM51_OFICIOS]].

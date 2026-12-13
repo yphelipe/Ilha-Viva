@@ -5,6 +5,7 @@ const O=preload("res://scripts/sim/obras_prop.gd")
 const D=preload("res://scripts/sim/defs.gd")
 const Q=preload("res://scripts/sim/queijaria.gd")
 const S=preload("res://scripts/sim/secador.gd")
+const Tx=preload("res://scripts/sim/estoque_tx.gd")
 const OURO:=Color("ffdf90")
 const VERDE:=Color("baf0c5")
 
@@ -96,7 +97,7 @@ static func _leite(menu:CanvasLayer) -> void:
 			acao=Callable()
 	elif not s.obras.has("celeiro"):
 		fonte="Lote livre"
-		texto="Na placa do lote, escolha o celeiro."
+		texto="Celeiro na placa · "+O.custo_texto("celeiro")
 		acao=_obra(menu,"obra_lote",fonte)
 	elif O.em_andamento(s.obras,"celeiro"):
 		fonte="Aguardar"
@@ -114,7 +115,7 @@ static func _leite(menu:CanvasLayer) -> void:
 	var pronta:=O.pronta(s.obras,"reforma_cabana")
 	var min_dia:int=O.projeto("reforma_cabana").pre.dia_min
 	var receita:Dictionary=O.receitas()[Q.QUEIJO]
-	var pista:="Reforme a cabana a partir do dia %d."%min_dia
+	var pista:="Reforma desde o dia %d · "%min_dia+O.custo_texto("reforma_cabana")
 	if pronta:
 		pista="Processe %d leites. Retire após %d noite."%[receita.ing.leite,receita.dias]
 		var prazo:=2147483647
@@ -152,6 +153,82 @@ static func _safra(menu:CanvasLayer) -> void:
 		acao=Callable()
 	_linha(menu,1,"laranja","Laranjeira","Laranja na mochila   %d"%s.inv.get("laranja",0),pista,acao)
 
+## As rotas são opcionais. A marca fica na posição dos pés, inclusive
+## na margem, onde a bandeja em si fica sobre a água.
+static func guiar_bandeja(menu:CanvasLayer,lado:Vector2i) -> void:
+	if lado==S.ESQ:
+		menu._guiar("secador")
+		return
+	menu.sim.guia.marcar(menu.sim,lado+Vector2i.UP,"Cais direito","Chegou · Mão para baixo")
+	menu.fechar_menu()
+
+static func _atalho(menu:CanvasLayer,id:String,texto:String,acao:Callable,segunda:=false) -> void:
+	var x:=134 if segunda else 0
+	var b:=UI.botao(menu.corpo,menu.fonte,Vector2(x,169),Vector2(128,26),texto,acao,false,true)
+	b.name="insumos_"+id
+
+static func _aviso(menu:CanvasLayer,texto:String) -> void:
+	UI.rotulo(menu.corpo,menu.fonte,Vector2(0,177),texto,OURO).name="insumos_aviso"
+
+static func _troca_ou_aviso(menu:CanvasLayer,aviso:String) -> void:
+	var s:Object=menu.sim
+	if s.prog.stats.has(s.SemanaVila.TROCA):
+		_aviso(menu,aviso)
+		return
+	_atalho(menu,"troca","Quadro · Troca da vila",_marcar.bind(menu,Vector2i(60,19),"Quadro"))
+	UI.rotulo(menu.corpo,menu.fonte,Vector2(135,169),"%d nabos ou"%s.SemanaVila.NABOS,OURO)
+	UI.rotulo(menu.corpo,menu.fonte,Vector2(135,183),"%d peixes + %d flores"%[s.SemanaVila.PESCA,s.SemanaVila.FLORES],OURO)
+	menu.status.text="Sete dias > Troca da vila · 1 queijo e 2 milhos · 8h às 18h, fora da feira."
+
+static func _cais(menu:CanvasLayer) -> void:
+	var s:Object=menu.sim
+	var fase:=S.estado(s)
+	if fase in ["inicio","base"]:
+		if not Tx.planejar([s.inv],[S.CUSTO],[{}]).ok:
+			_aviso(menu,"Cada etapa pede 2 madeiras e 1 pedra.")
+		elif fase=="inicio":
+			_atalho(menu,"base","Guiar até a base",guiar_bandeja.bind(menu,S.ESQ))
+		else:
+			_atalho(menu,"cobertura","Guiar até a cobertura",guiar_bandeja.bind(menu,S.DIR))
+	elif fase=="secando":
+		_aviso(menu,"Amanhã, recolha "+String(S.RECEITAS[S.receita(s)].produto)+".")
+	elif fase=="pronto":
+		var receita:Dictionary=S.RECEITAS[S.receita(s)]
+		if not Tx.planejar([s.inv],[{}],[receita.entra]).ok:
+			_aviso(menu,"Abra espaço para "+String(receita.produto)+" antes de retirar.")
+		else:
+			_atalho(menu,"retirar","Guiar · "+String(receita.produto),guiar_bandeja.bind(menu,receita.lado))
+	else:
+		var opcao:=false
+		for id in S.RECEITAS:
+			var receita:Dictionary=S.RECEITAS[id]
+			if Tx.planejar([s.inv],[receita.sai],[{}]).ok:
+				_atalho(menu,id,"Guiar · Secar "+id,guiar_bandeja.bind(menu,receita.lado),opcao)
+				opcao=true
+		if not opcao:
+			_troca_ou_aviso(menu,"Separe 1 milho ou 1 laranja para secar.")
+
+static func _prensa(menu:CanvasLayer) -> void:
+	var s:Object=menu.sim
+	var fase:=Q.estado(s)
+	var prensa:=_marcar.bind(menu,Q.PRENSA+Vector2i.DOWN,"Prensa")
+	match fase:
+		"cesta":
+			_atalho(menu,"loja","Guiar · Lúcia",_marcar.bind(menu,Q.LOJA+Vector2i.DOWN,"Mercearia"))
+			_atalho(menu,"rancho","Guiar · Rancho",_marcar.bind(menu,Q.RANCHO+Vector2i.DOWN,"Rancho"),true)
+		"pronto":
+			_atalho(menu,"retirar","Guiar · Retirar queijo",prensa)
+		"curando":
+			var noites:int=s.prog.stats[Q.INICIO]+Q.NOITES-s.day
+			_aviso(menu,"Volte amanhã à prensa." if noites==1 else "A cura termina em %d noites."%noites)
+		_:
+			if s.inv.get(Q.QUEIJO,0)<1:
+				_troca_ou_aviso(menu,"Leve 1 queijo fresco à prensa.")
+			elif fase=="oficina" and not Tx.planejar([s.inv],[Q.CUSTO],[{}]).ok:
+				_aviso(menu,"Separe os materiais da prensa.")
+			else:
+				_atalho(menu,"prensa","Guiar · Montar prensa" if fase=="oficina" else "Guiar · Prensar queijo",prensa)
+
 static func abrir(menu:CanvasLayer) -> void:
 	menu._limpa()
 	var queijo:bool=menu.aba=="queijaria"
@@ -163,5 +240,9 @@ static func abrir(menu:CanvasLayer) -> void:
 	_materiais(menu,queijo)
 	var nome:="Voltar à queijaria" if queijo else "Voltar ao secador"
 	UI.botao(menu.corpo,menu.fonte,Vector2(272,169),Vector2(138,26),nome,menu._ir.bind(menu.aba),false,true).name="insumos_voltar"
-	UI.rotulo(menu.corpo,menu.fonte,Vector2(0,177),"A conta inclui só a montagem da prensa." if queijo else "A conta inclui as etapas restantes do secador.")
-	menu.status.text="Toque à esquerda para consultar ou traçar a rota. Siga as direções lá fora."
+	if queijo:
+		menu.status.text="Materiais da prensa. Siga a rota e use a mão para cima ao chegar."
+		_prensa(menu)
+	else:
+		menu.status.text="Materiais das etapas restantes. Nas bandejas, use a mão para baixo."
+		_cais(menu)

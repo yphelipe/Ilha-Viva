@@ -159,6 +159,8 @@ func _semana(msg:String="")->void:
 	var acesso:=Cooperativa.acesso(sim)
 	Estilo.rotulo(painel,fonte,Vector2(14,10),"Sete dias na vila",ouro)
 	Estilo.botao(painel,fonte,Vector2(234,7),Vector2(80,20),"Voltar",_voltar_agenda,false,true).name="semana_voltar"
+	var troca_feita:bool=sim.prog.stats.has(Semana.TROCA)
+	Estilo.botao(painel,fonte,Vector2(120,7),Vector2(106,20),"Cesta recebida" if troca_feita else "Troca da vila",_troca,false,true).name="semana_troca"
 	if estado in ["livre","expirou"]:
 		_linha(fonte,32,"Escolha um desafio de sete dias. Hoje já conta.")
 		for id in Semana.ROTAS:
@@ -167,7 +169,10 @@ func _semana(msg:String="")->void:
 			var b:=Estilo.botao(painel,fonte,Vector2(14,y),Vector2(300,23),r.nome+"   ·   "+("Plante 4 e colha 4" if id==1 else "Entregue 1 queijo e recolha 2 lotes"),_tentar_semana.bind(id,false),false,true)
 			b.name="semana_rota_"+str(id)
 			b.disabled=not acesso or sim.day>100000-Semana.DIAS+1
-			_linha(fonte,y+25,r.dica)
+			var dica:String=r.dica
+			if id==2 and not troca_feita:
+				dica="Sem queijo ou milho? Veja a Troca da vila antes de começar."
+			_linha(fonte,y+25,dica)
 		_linha(fonte,152,"Prêmio à escolha   ·   3 adubos ou 8 rações",verde)
 		_linha(fonte,169,"Só contam ações novas. Você mantém a produção.")
 		if estado=="expirou":
@@ -185,8 +190,14 @@ func _semana(msg:String="")->void:
 		var restam:int=st[Semana.DIA]+Semana.DIAS-sim.day
 		if estado=="ativo":
 			_linha(fonte,95,"Último dia!" if restam==1 else "Dia %d de 7 · faltam %d noites"%( [8-restam,restam-1] ),ouro)
-			_linha(fonte,119,rota.dica)
-			_linha(fonte,150,"Volte ao quadro após cumprir as duas metas.")
+			if st[Semana.R]==2:
+				var dicas:=Semana.andamento(sim)
+				_linha(fonte,117,dicas[0],verde)
+				_linha(fonte,140,dicas[1],verde)
+				_linha(fonte,163,dicas[2])
+			else:
+				_linha(fonte,119,rota.dica)
+				_linha(fonte,150,"Volte ao quadro após cumprir as duas metas.")
 		elif estado=="premio":
 			_linha(fonte,99,"Conseguiu! Escolha um prêmio. Ele não vence.",verde)
 			for id in Semana.PREMIOS:
@@ -204,3 +215,76 @@ func _tentar_semana(id:int,premio:bool)->void:
 	_semana("" if ok else "Confira o prazo e o espaço livre na mochila.")
 	if ok:
 		salvar_pedido.emit()
+
+## A inscrição e a troca são independentes. O jogador pode juntar tudo
+## antes de começar a contar os sete dias, sem consumir a tentativa.
+func _troca(msg:String="",via:int=0)->void:
+	_limpar()
+	var ouro:=Color("ffdf90")
+	var verde:=Color("baf0c5")
+	var st:Dictionary=sim.prog.stats
+	var usada:=st.has(Semana.TROCA)
+	Estilo.rotulo(painel,fonte,Vector2(14,10),"Troca da vila",ouro)
+	Estilo.botao(painel,fonte,Vector2(224,7),Vector2(90,20),"Voltar",_semana,false,true).name="troca_voltar"
+	_linha(fonte,34,"Lúcia guardou uma cesta para o seu primeiro serviço.")
+	_icone_troca("queijo_fresco",15,53)
+	_icone_troca("milho",159,53)
+	Estilo.rotulo(painel,fonte,Vector2(47,54),"1 queijo fresco",ouro)
+	Estilo.rotulo(painel,fonte,Vector2(47,68),"Prensa · 2 noites")
+	Estilo.rotulo(painel,fonte,Vector2(191,54),"2 milhos",ouro)
+	Estilo.rotulo(painel,fonte,Vector2(191,68),"Cais · 1 por noite")
+	if usada:
+		_linha(fonte,93,"Cesta recebida no dia %d. A troca vale uma vez por partida."%st[Semana.TROCA],verde)
+		_linha(fonte,119,"Na oficina de Bento, monte a prensa e coloque o queijo.")
+		_linha(fonte,139,"No cais, seque um milho de cada vez à esquerda.")
+		_linha(fonte,161,"Use Mapa e Lista para encontrar os dois lugares.",ouro)
+	elif via==0:
+		_linha(fonte,88,"Escolha o que vai entregar. Uma única troca por partida.",verde)
+		for id in [1,2]:
+			var plano:=Semana.oferta(sim,id)
+			var y:int=111+43*(id-1)
+			_icone_troca("nabo" if id==1 else "carpa",14,y)
+			var nome:="8 nabos" if id==1 else "8 peixes e 4 flores"
+			var b:=Estilo.botao(painel,fonte,Vector2(47,y),Vector2(109,26),nome,_troca.bind("",id),false,true)
+			b.name="troca_opcao_"+str(id)
+			b.disabled=plano.motivo!=""
+			var dica:=Estilo.rotulo(painel,fonte,Vector2(163,y),plano.motivo if b.disabled else "Disponível · conferir",ouro if b.disabled else verde)
+			dica.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			dica.size=Vector2(151,33)
+		if msg=="": msg="A troca não inicia o prazo de sete dias."
+	else:
+		var plano:=Semana.oferta(sim,via)
+		var lista:=PackedStringArray()
+		for item in plano.sai:
+			lista.append("%d × %s"%[plano.sai[item],Cooperativa.D.ITENS[item].nome])
+		_linha(fonte,92,"Você entrega",ouro)
+		_linha(fonte,113,"   ·   ".join(lista))
+		var aviso:="A troca vale uma vez por partida."
+		if plano.especiais>0:
+			aviso="Nabos selecionados que entram na troca   %d"%plano.especiais
+		_linha(fonte,138,aviso,ouro)
+		Estilo.botao(painel,fonte,Vector2(14,165),Vector2(124,25),"Cancelar",_troca,false,true).name="troca_cancelar"
+		var confirmar:=Estilo.botao(painel,fonte,Vector2(154,165),Vector2(160,25),"Confirmar troca",_confirmar_troca.bind(via,plano),false,true)
+		confirmar.name="troca_confirmar"
+		confirmar.disabled=plano.motivo!=""
+		msg=plano.motivo
+	feedback=_linha(fonte,201,msg,verde)
+	feedback.name="troca_feedback"
+
+func _icone_troca(id:String,x:int,y:int)->void:
+	var tex:Texture2D=preload("res://scripts/ui/itens_ui.gd").icone(id)
+	if tex==null:
+		return
+	var ic:=TextureRect.new()
+	ic.texture=tex
+	ic.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	ic.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	ic.position=Vector2(x,y)+((Vector2(28,26)-tex.get_size())/2.0).floor()
+	painel.add_child(ic)
+
+func _confirmar_troca(via:int,plano:Dictionary)->void:
+	if not Semana.trocar(sim,via,plano):
+		_troca("Confira os itens e o horário do quadro.")
+		return
+	_troca("Na mochila   +1 queijo fresco   ·   +2 milhos")
+	salvar_pedido.emit()

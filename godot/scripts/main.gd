@@ -366,7 +366,7 @@ func _mirar_solo(p: Vector2) -> Callable:
 			return _tocar_secador.bind(c,sim.day,sim.get_instance_id(),sim.Secador.estado(sim),sim.Secador.ciclos(sim))
 		# O corpo pode cobrir a base. A parte alta aceita o mesmo gesto,
 		# sem ampliar o alcance físico nem tomar a leitura da esquerda.
-		if frente in sim.Queijaria.POSTOS and c in [frente,frente+Vector2i.UP]:
+		if frente in sim.Queijaria.POSTOS and (c in [frente,frente+Vector2i.UP] or (frente==sim.Queijaria.PRENSA and world.oficios.toque_fuso(p))):
 			if sim.lay.objeto_em(frente)==sim.Queijaria.POSTOS[frente] and sim.lay.gatilho(frente).is_empty():
 				return _tocar_queijaria.bind(frente,sim.day,sim.get_instance_id(),sim.Queijaria.estado(sim),int(sim.prog.stats.get(sim.Queijaria.TOTAL,0)))
 		if frente in [sim.Frutos.TRIAGEM,sim.Frutos.CESTA,sim.Frutos.BANCA,sim.Frutos.PEDIDO]:

@@ -33,12 +33,14 @@ class Parada(TestCase):
             for nome, motivo in [
                 ("com.ynoviq.fazenda.rotina42", "salvo o nabo"),
                 ("com.ynoviq.fazenda.ilha51", "salvo o nabo"),
+                ("com.ynoviq.fazenda.ilha51b", "salvo o nabo"),
+                ("com.ynoviq.fazenda.ilha51bx", "Apenas as edições"),
                 ("com.ynoviq.fazenda.ilha51x", "Apenas as edições"),
                 ("outra.app", "Apenas as edições"),
             ]:
                 with patch("sys.argv", ["aberturas_android_mm38.py", pasta, nome]), self.assertRaisesRegex(RuntimeError, motivo):
                     aberturas.ensaiar()
-            self.assertEqual(adb.call_count, 4)
+            self.assertEqual(adb.call_count, 6)
             adb.assert_called_with("shell", "getprop", "ro.kernel.qemu")
 
     def test_instalacao_paralela_e_percurso_completo(self):
@@ -47,10 +49,10 @@ class Parada(TestCase):
         presets.read(raiz / "godot/export_presets.cfg", encoding="utf-8")
         opcoes = presets["preset.0.options"]
         pacote = opcoes["package/unique_name"].strip('"')
-        self.assertEqual(pacote, "com.ynoviq.fazenda.ilha51")
-        self.assertEqual(opcoes["package/name"], '"Ilha Viva MM51"')
+        self.assertEqual(pacote, "com.ynoviq.fazenda.ilha51b")
+        self.assertEqual(opcoes["package/name"], '"Ilha Viva MM51B"')
         self.assertEqual(opcoes["version/code"], "51")
-        self.assertEqual(opcoes["version/name"], '"0.1.51-debug"')
+        self.assertEqual(opcoes["version/name"], '"0.1.51b-debug"')
         self.assertTrue(opcoes.getboolean("package/signed"))
         self.assertEqual([k for k in opcoes if k.startswith("architectures/") and opcoes.getboolean(k)],
                          ["architectures/arm64-v8a"])

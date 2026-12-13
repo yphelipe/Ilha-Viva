@@ -41,13 +41,13 @@ func montar(w:Object,s:Object):
 	apoio.move_child(bancada,lenha.get_index())
 	# Madeira seca encostada na perna da mesa, junto à leitura antiga.
 	_recorte(bancada,"lenha_f1",-22,-14,Rect2i(0,9,12,14))
+	# Uma roda, a mesma silhueta usada no inventário. Ela só surge com o lote.
+	queijo=_recorte(bancada,"icone32_queijo_fresco",-11,-26)
 	for x in [-12,9]:
 		_recorte(bancada,"cerca_h",x,-28,Rect2i(0,0,4,16))
 		_recorte(bancada,"cerca_h",x,-15,Rect2i(0,0,4,15))
 	_recorte(bancada,"banco_f1",-13,-9,Rect2i(5,14,26,6))
 	_recorte(bancada,"banco_f1",-13,-31,Rect2i(6,3,26,5))
-	# Uma roda, a mesma silhueta usada no inventário. Ela só surge com o lote.
-	queijo=_recorte(bancada,"icone32_queijo_fresco",-11,-26)
 	fuso=Node2D.new()
 	bancada.add_child(fuso)
 	_recorte(fuso,"cerca_h",-2,-15,Rect2i(0,0,4,16))
@@ -85,10 +85,21 @@ func atualizar(s:Object,exterior:bool):
 		fuso.position.y=-24 if queijo.visible else -16
 		var sombra:Node2D=lenha.get_parent().get_node("Sombra")
 		sombra.rx=11.0 if lenha.visible else 17.0
+		sombra.queue_redraw()
 		sombra.position.x=lenha.position.x+(14 if lenha.visible else 17)
 	if bancada.visible:
 		var distancia:Vector2=bancada.global_position-s.pos
 		bancada.modulate.a=0.35 if distancia.y>0 and distancia.y<42 and absf(distancia.x)<20 else 1.0
 		if fase=="curando":
 			# O prato de compressão desce para prensar e sobe ao concluir.
-			fuso.position.y=-19 if s.day==s.prog.stats[Q.INICIO] else -21
+			fuso.position.y=-17 if s.day==s.prog.stats[Q.INICIO] else -19
+
+## O cabo sobe acima das duas células de toque. Só a geometria real do
+## fuso é elegível ali. A distância e a posição dos pés são validadas em main.
+func toque_fuso(p:Vector2)->bool:
+	if fuso==null or not fuso.is_visible_in_tree():
+		return false
+	for parte:Sprite2D in fuso.get_children():
+		if parte.get_rect().has_point(parte.get_global_transform_with_canvas().affine_inverse()*p):
+			return true
+	return false

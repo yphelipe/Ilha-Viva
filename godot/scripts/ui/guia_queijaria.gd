@@ -37,6 +37,10 @@ static func abrir(menu:CanvasLayer) -> void:
 		"curando": pista="Volte amanhã para retirar o queijo." if s.day>s.prog.stats[Q.INICIO] else "Volte à prensa depois de duas noites."
 		"pronto": pista="Retire o queijo na prensa e escolha onde fazer a entrega."
 		"cesta": pista="Escolha um dos dois destinos. O valor pode mudar até a entrega."
+	if fase in ["oficina","livre"] and not s.prog.stats.has(s.SemanaVila.TROCA) and s.inv.get(Q.QUEIJO,0)==0:
+		pista="Sem queijo? Em Insumos, guie até a Troca da vila ou produza na cabana."
+	elif fase=="oficina" and s.inv.get(Q.QUEIJO,0)>0:
+		pista="Você já tem o queijo. Monte a prensa e use a mão outra vez para iniciar."
 	UI.rotulo(corpo,f,Vector2.ZERO,"Queijaria do vale   ·   "+FASES[fase],OURO).name="queijaria_fase"
 	UI.rotulo(corpo,f,Vector2(0,17),pista,VERDE).name="queijaria_pista"
 	UI.rotulo(corpo,f,Vector2(0,33),"Na mochila    ·    Queijo fresco %d    ·    Madeira %d    ·    Pedra %d"%[s.inv.get(Q.QUEIJO,0),s.inv.get("madeira",0),s.inv.get("pedra",0)])

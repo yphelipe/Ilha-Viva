@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## MM51B | Troca da vila e dois percursos iniciais
+
+[Regras, experiência, fontes e provas](MM51B_TROCA_DA_VILA.md). A partir da MM51 bdd1e30, a primeira semana tem dois caminhos verificados para a prensa e o cais. Separar o teste das máquinas com ingredientes preparados do teste de uma partida nova que precisa obter tudo. Os dois entram no teste automático. Medição do APK e avaliação humana seguem independentes.
+
 ## MM51 | Ofícios da ilha
 
 A bomba à direita do reservatório abastece até seis unidades por dois de energia com a mão livre. A prensa construída mostra o lote e a retirada. Quinze técnicas e nove convites ligam a rotina da fazenda ao comércio e às pessoas da vila. Veja [[MM51_OFICIOS]].

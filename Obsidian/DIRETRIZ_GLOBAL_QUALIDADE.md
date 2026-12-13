@@ -1,5 +1,9 @@
 # Diretriz global de qualidade | Stardew Valley melhorado
 
+## MM51B | Troca da vila e dois percursos iniciais
+
+[Regras, experiência, fontes e provas](MM51B_TROCA_DA_VILA.md). A partir da MM51 bdd1e30, a primeira semana tem dois caminhos verificados para a prensa e o cais. Separar o teste das máquinas com ingredientes preparados do teste de uma partida nova que precisa obter tudo. Os dois entram no teste automático. Medição do APK e avaliação humana seguem independentes.
+
 ## MM51 | Ofícios da ilha
 
 Conferir a leitura da prensa vazia, em cura e pronta na mesma escala. Conferir também o tanque antes e depois de bombear. Os quatro PNGs PixelLab estreiam em jogo e vieram do acervo. A bancada é uma composição de peças existentes. Veja [[MM51_OFICIOS]].

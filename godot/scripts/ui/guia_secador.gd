@@ -1,6 +1,7 @@
 extends RefCounted
 
 const S=preload("res://scripts/sim/secador.gd")
+const Insumos=preload("res://scripts/ui/guia_insumos.gd")
 const UI=preload("res://scripts/ui/estilo.gd")
 const Itens=preload("res://scripts/ui/itens_ui.gd")
 const OURO:=Color("ffdf90")
@@ -10,9 +11,13 @@ static func pista(s:Object) -> String:
 	var lado:="esquerda" if S.receita(s)=="milho" else "direita"
 	match S.estado(s):
 		"inicio": return "Comece à esquerda. Use a mão para baixo com 2 madeiras e 1 pedra."
-		"base": return "Dê um passo à direita. Use a mão para baixo para erguer a cobertura."
+		"base": return "Siga pela rota da direita. Use a mão para baixo para erguer a cobertura."
 		"secando": return "O lote de "+S.receita(s)+" fica pronto amanhã, à "+lado+"."
 		"pronto": return "Recolha "+S.RECEITAS[S.receita(s)].produto+" à "+lado+". Use a mão para baixo."
+	if s.inv.get("laranja",0)>0 and s.inv.get("milho",0)==0:
+		return "Leve sua laranja à direita e use a mão para baixo."
+	if s.inv.get("milho",0)>0 and s.inv.get("laranja",0)==0:
+		return "Leve seu milho à esquerda e use a mão para baixo."
 	return "Use a mão para baixo. Milho à esquerda, laranja à direita."
 
 static func abrir(menu:CanvasLayer) -> void:
@@ -39,7 +44,8 @@ static func abrir(menu:CanvasLayer) -> void:
 		UI.rotulo(corpo,f,Vector2(x+36,99),"1 "+id+" para "+S.RECEITAS[id].produto)
 		UI.rotulo(corpo,f,Vector2(x+36,114),"Na mochila   %d"%s.inv.get(id,0))
 	UI.rotulo(corpo,f,Vector2(0,141),"Um lote por noite. Volte à mesma bandeja após dormir.")
-	UI.botao(corpo,f,Vector2(0,166),Vector2(142,26),"Guiar até a obra",menu._guiar.bind("secador"),false).name="guia_secador"
-	UI.botao(corpo,f,Vector2(273,166),Vector2(137,26),"Voltar às rotas",menu._ir.bind("rotas"),false,true).name="secador_voltar"
-	UI.botao(corpo,f,Vector2(150,166),Vector2(115,26),"Insumos",preload("res://scripts/ui/guia_insumos.gd").abrir.bind(menu),false,true).name="secador_insumos"
-	menu.status.text="Lotes recolhidos   %d   ·   A rota termina na bandeja esquerda."%S.ciclos(s)
+	UI.botao(corpo,f,Vector2(0,166),Vector2(99,26),"Guiar à esquerda",Insumos.guiar_bandeja.bind(menu,S.ESQ),false).name="guia_secador"
+	UI.botao(corpo,f,Vector2(105,166),Vector2(99,26),"Guiar à direita",Insumos.guiar_bandeja.bind(menu,S.DIR),false).name="guia_secador_direita"
+	UI.botao(corpo,f,Vector2(210,166),Vector2(80,26),"Insumos",Insumos.abrir.bind(menu),false,true).name="secador_insumos"
+	UI.botao(corpo,f,Vector2(296,166),Vector2(114,26),"Voltar às rotas",menu._ir.bind("rotas"),false,true).name="secador_voltar"
+	menu.status.text="Lotes recolhidos   %d   ·   Escolha a rota da bandeja que deseja usar."%S.ciclos(s)

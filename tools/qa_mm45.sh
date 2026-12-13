@@ -18,6 +18,16 @@ provar() {
     grep -q "^$marca" "$log"
 }
 
+# Primeira semana sem fornecer insumos ou deslocar o avatar no teste.
+export TROCA_VILA="$out/troca"
+mkdir -p "$TROCA_VILA"
+provar troca_vila TROCA_VILA_OK 1170x540
+for caso in inicio_oficios inicio_pesca; do
+    log="$out/$caso.log"
+    XDG_DATA_HOME="$dados/$caso" timeout 120 "$GODOT" --headless --path godot -s "$PWD/tools/$caso.gd" 2>&1 | tee "$log"
+    grep -q "^${caso^^}_OK partidas=6 " "$log"
+    if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
+done
 export OFICIOS51="$out/oficios51"
 mkdir -p "$OFICIOS51"
 provar oficios_mm51 OFICIOS_MM51_OK 1170x540
