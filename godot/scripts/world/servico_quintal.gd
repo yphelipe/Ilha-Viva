@@ -2,8 +2,12 @@ extends RefCounted
 ## Peças do celeiro ativo, na escala original, sobre a pegada da fachada.
 const Art = preload("res://scripts/art.gd")
 const Materiais = preload("res://scripts/world/materiais_terreno.gd")
+var cocho: Sprite2D
 var fardo: Sprite2D
 var apoio: Sprite2D
+var exterior := true
+var fixas: Array[Node2D] = []
+var _aberta := false
 
 func _peca(mundo: Node2D, fonte: Image, r: Rect2i, pe: Vector2) -> Sprite2D:
 	var fundo := {}
@@ -32,7 +36,9 @@ func montar(mundo: Node2D, terreno: Node2D, mats: Dictionary, lay: Object) -> vo
 		return
 	_terreiro(mundo,lay)
 	var celeiro := Art.tex("sprites/interior_celeiro_f1").get_image()
-	_peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132)).self_modulate = Color(0.86,0.80,0.74)
+	cocho = _peca(mundo,celeiro,Rect2i(18,94,39,24),Vector2(318,132))
+	fixas.append(cocho)
+	cocho.self_modulate = Color(0.86,0.80,0.74)
 	fardo = _peca(mundo,celeiro,Rect2i(139,59,24,33),Vector2(278,129))
 	var vila := [Vector2i(39,20),Vector2i(40,20),Vector2i(41,20),Vector2i(42,20),Vector2i(43,20),Vector2i(44,20),Vector2i(45,20),Vector2i(48,20),Vector2i(49,20),Vector2i(49,19),Vector2i(49,18)]
 	_piso(terreno,mats.praca,vila,lay)
@@ -79,12 +85,21 @@ func _piso(terreno: Node2D, tiles: Dictionary, caminho: Array, lay: Object) -> S
 	terreno.add_child(sp)
 	return sp
 
+# A troca de área não deve criar um segundo plano de ordenação Y.
+func mostrar_exterior(visivel: bool, s: Object) -> void:
+	exterior = visivel
+	for no in fixas:
+		no.visible = visivel
+	atualizar(s)
+
 func atualizar(s: Object) -> void:
 	if fardo != null:
-		fardo.visible = s.vagas_galinheiro > s.Defs.VAGAS_GALINHEIRO_BASE
+		fardo.visible = exterior and s.vagas_galinheiro > s.Defs.VAGAS_GALINHEIRO_BASE
 		abrigo.visible = fardo.visible
-		nabos.visible = s.prog.stats.has("nabos_lucia")
-		folha.region_rect.size.x = 4 if s.lay.porteira_aberta else 13
+		nabos.visible = exterior and s.prog.stats.has("nabos_lucia")
+		if _aberta != s.lay.porteira_aberta:
+			_aberta = s.lay.porteira_aberta
+			folha.region_rect.size.x = 4 if _aberta else 13
 		abertura.visible = s.bando.portinhola_aberta()
 		apoio.visible = s.prog.nivel_mel("irrigacao") > 0
 
@@ -114,6 +129,7 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var cerca := Art.tex("sprites/cerca_h")
 	for c in lay.CERCAS + [lay.PORTEIRA]:
 		var grupo := _grupo(mundo,Vector2(c*16)+Vector2(0,16))
+		fixas.append(grupo)
 		var peca := _parte(grupo,cerca,Rect2i(0,0,13,16),Vector2(0,-16))
 		_parte(grupo,cerca,Rect2i(27,0,3,16),Vector2(13,-16))
 		if c == lay.PORTEIRA:
@@ -122,6 +138,7 @@ func _terreiro(mundo: Node2D, lay: Object) -> void:
 	var g := Art.tex("sprites/galinheiro_g8")
 	var tabuas := Art.tex("sprites/interior_celeiro_f1")
 	var frente := _grupo(mundo,Vector2(272,128))
+	fixas.append(frente)
 	# Sombra de beiral e travessa de madeira sobre a abertura baixa.
 	_parte(frente,g,Rect2i(7,38,76,4),Vector2(7,-31)).self_modulate = Color(0.59,0.54,0.53)
 	_parte(frente,g,Rect2i(12,36,21,8),Vector2(57,-25))

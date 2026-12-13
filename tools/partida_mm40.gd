@@ -64,13 +64,15 @@ func rodar() -> void:
 	s.clima_forcado = "sol"
 	s.clima = "sol"
 	await quadros(18)
-	assert(not m.world.objetos_nodes["servico_quintal"].is_visible_in_tree())
+	for no in m.world._servico.fixas:
+		assert(not no.is_visible_in_tree())
 	m.touch.vetor = Vector2.DOWN
 	await quadros(15)
 	m.touch.vetor = Vector2.ZERO
 	await quadros(14)
 	assert(s.loc=="fazenda")
-	assert(m.world.objetos_nodes["servico_quintal"].is_visible_in_tree())
+	for no in m.world._servico.fixas:
+		assert(no.is_visible_in_tree())
 	await andar(Vector2i(18,10))
 	await tocar(s.lay.PORTEIRA)
 	assert(s.lay.porteira_aberta)

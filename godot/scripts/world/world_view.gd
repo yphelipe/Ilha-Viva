@@ -324,11 +324,7 @@ func iniciar(s: Object) -> void:
 			_flores.append(no)
 			_flores_ids.append(String(o.id))
 	_servico = Servico.new()
-	var terreiro := Node2D.new()
-	terreiro.y_sort_enabled = true
-	mundo.add_child(terreiro)
-	objetos_nodes["servico_quintal"] = terreiro
-	_servico.montar(terreiro, terreno, _acabamentos(), sim.lay)
+	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
 	_sub_bosque(sim.lay)
 	jogador = Sprite2D.new()
 	jogador.centered = false
@@ -1363,6 +1359,7 @@ func mostrar_local(loc: String) -> void:
 	var continuo: bool = not _continuo_visivel.is_empty()
 	var exterior: bool = not sala or continuo
 	terreno.visible = exterior
+	_servico.mostrar_exterior(exterior,sim)
 	mundo.visible = true
 	for id in hortas_nodes:
 		hortas_nodes[id].visible=exterior and sim.prog.stats.has(Hortas.chave(id,"inicio"))
