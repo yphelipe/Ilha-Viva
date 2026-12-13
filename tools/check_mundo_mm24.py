@@ -50,6 +50,27 @@ def conferir(d):
         return hashlib.sha256(json.dumps(dados,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     # Em 9cc7cee o pomar ainda não tinha a bancada. Exigir o layout
     # completo daquela entrega, exceto o único objeto final, sem deslocamentos.
+    # MM56: validar o formato novo e reconstituir uma cópia fiel da MM54
+    # exclusivamente para as verificações históricas por hash.
+    atual = d
+    perfil = [(52,104,113),(53,102,115),(54,100,117),(55,99,118),
+              (56,98,118),(57,97,119),(58,97,120),(59,95,120),
+              (60,94,121),(61,96,121),(62,98,121),(63,97,120),
+              (64,98,119),(65,100,117),(66,102,115),(67,105,114)]
+    historico = json.loads(json.dumps(d))
+    assert len(historico['objects']) == 961
+    assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
+    historico['objects'] = historico['objects'][:943]
+    for y,x0,x1 in perfil:
+        for x in range(x0,x1+1):
+            assert historico['rows'][y][x] != 'w' and historico['mundo']['agua'][y][x] == '.'
+        historico['rows'][y] = historico['rows'][y][:x0] + 'w'*(x1-x0+1) + historico['rows'][y][x1+1:]
+        historico['mundo']['agua'][y] = historico['mundo']['agua'][y][:x0] + 'S'*(x1-x0+1) + historico['mundo']['agua'][y][x1+1:]
+    for id in ('ponta','mirante','bosque_ponta'):
+        historico['mundo']['destinos'].pop(id)
+        historico['mundo']['regioes']['C']['destinos'].remove(id)
+    d = historico
+    m = d['mundo']
     assert len(d['objects']) == 943
     assert d['objects'][-1] == dict(id='triagem_pomar', tipo='triagem_pomar',
                                     x=25, y=4, bloqueia=[[0,0],[1,0]], gatilhos=[])
@@ -103,6 +124,11 @@ def conferir(d):
     antigos = {k:v for k,v in costa.items() if k not in novos}
     assert len(antigos) == 21 and sha(antigos) == '8684edc75718c31b11e597f0620b02a823381b825dedb759c5e4f1f166750cdc'
     assert len(costa) == 24 and all(costa[k] == v for k,v in novos.items())
+    # Reusar o mundo novo para conferir colisão, rotas e alcance da MM56.
+    d = atual
+    m = d['mundo']
+    assert len(m['destinos']) == 32
+    assert all(nome in m['destinos'] for nome in ('ponta','mirante','bosque_ponta'))
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0
     for obras,irrigacao,recursos in product(configuracoes(projetos),[False,True],[False,True]):
