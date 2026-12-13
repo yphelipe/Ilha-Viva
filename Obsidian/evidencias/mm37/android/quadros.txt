@@ -1,0 +1,1 @@
+I/godot   ( 3250): ILHA_VIVA_ANDROID_120 p50_ms=211.07 p95_ms=313.98 draws=343

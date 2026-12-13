@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## MM37 | Quintal, galinheiro e pomar · 13/12/2026 UTC
+
+Retomar em `novo-rpg/mm36-fazenda`, [PR 7](https://github.com/yphelipe/Ilha-Viva/pull/7). Conferir a ponta remota. Base `26b0294` com `57d4dce` no histórico. Jogo `5ad4450` após `946f481` e `7b8f99c`. [Entrega, imagens, vídeos, CI e APK ARM64](MM37_QUINTAL.md). Manter as instalações anteriores. O pacote quintal37 tem dados próprios. Testar fluidez em aparelho físico e submeter a leitura do quintal a Yan. Nenhum crédito consumido.
+
 ## MM36 | Quintal e pomar, 12/12/2026
 
 Branch `novo-rpg/mm36-fazenda`, jogo `57d4dce`. [Seis capturas, validações e limites](MM36_QUINTAL.md) e [missão MM37](MM37_MISSAO_CODEX.md). Preservar a instalação da MM35. O pacote MM36 tem dados separados. Sem gasto de créditos ou arte externa.

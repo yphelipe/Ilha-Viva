@@ -597,3 +597,11 @@ A diversidade de personagens e espécies deve preservar o mesmo traço, resoluç
 ## MM34-H | Praça do poço e rua da feira, 12/12/2026
 
 A feira se reconhece pela lona listrada da mercearia e pelos produtos sobre a bancada. O poço tem cobertura de barro e boca de alvenaria. A trilha permanece em terra nas quatro entradas e ganha pedra junto ao poço. O flamboyant marca o outro lado da trilha. Os pés da mesa, a base do poço, as sombras e as entradas físicas devem coincidir na câmera de jogo. [Composição e evidências](MM34_HARMONIA_VISUAL.md).
+
+## MM37 | Do primeiro canteiro ao pomar
+
+A carreira começa com os 60 espaços vazios. Da cozinha, a remessa fica à esquerda, o canteiro ao sul e a água a leste. Com Mão selecionada, tocar grama ou caminho solicita uma caminhada curta. O analógico assume imediatamente. A travessia da porta é manual. No cultivo, o toque adjacente mantém a função agrícola. O contato bem-sucedido da enxada, rega ou colheita destaca a célula por 160 ms. Só as plantas em frente aos pés que encobrem o personagem perdem opacidade.
+
+O cocho ao lado da entrada usa o estoque normal de ração e deixa os ovos no galinheiro. A ampliação acrescenta um fardo. A primeira instalação de irrigação revela o piso de serviço ao lado da roça e o reservatório reflete a carga salva. A saída das aves compartilha a célula (21,8). Cada ave espera vaga. Há pasto das 6h às 19h, das 7h às 18h no inverno, com recolhimento na chuva ou neve. Com a opção de Vola ativa, a adulta da vez busca uma touceira disponível. Vale o consumo real da planta. O bando se recompõe no carregamento. Não há nova moeda nem produção inicial grátis.
+
+Seis laranjeiras no quintal e seis ao sul mantêm a colheita e a rebrota. Um save sobre um novo tronco procura chão livre próximo. Ver [partida, comparação e testes](MM37_QUINTAL.md).

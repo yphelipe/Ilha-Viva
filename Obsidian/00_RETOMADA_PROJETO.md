@@ -1,6 +1,10 @@
 # Ilha Viva | Checkpoint mestre de retomada
 
-## Retomada vigente em 12/12/2026 | MM36
+## MM37 | Quintal, galinheiro e pomar · 13/12/2026 UTC
+
+Retomar em `novo-rpg/mm36-fazenda`, [PR 7](https://github.com/yphelipe/Ilha-Viva/pull/7). Conferir a ponta remota. Base `26b0294` com `57d4dce` no histórico. Jogo `5ad4450` após `946f481` e `7b8f99c`. [Entrega, imagens, vídeos, CI e APK ARM64](MM37_QUINTAL.md). Manter as instalações anteriores. O pacote quintal37 tem dados próprios. Testar fluidez em aparelho físico e submeter a leitura do quintal a Yan. Nenhum crédito consumido.
+
+## Histórico de 12/12/2026 | MM36
 
 Conferir a ponta de `novo-rpg/mm36-fazenda` e as alterações do PR antes de editar. Partir da [MM36](MM36_QUINTAL.md), que incorpora MM35. A próxima entrega é a [missão MM37 do Codex](MM37_MISSAO_CODEX.md). Manter testes, cenas de origem, geradores e reserva de arte.
 

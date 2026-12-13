@@ -180,3 +180,14 @@ Verificar a peça junto a uma fachada em escala nativa e no enquadramento final.
 ## MM35 | Leitura do solo e do caminho
 
 Comparar o mesmo terreno antes de lavrar, após plantar e após regar. Conservar a textura fora do alvo e a leitura dos pés. Na cerca e nas portas, testar movimento real pelos dois lados. Na tela do Android, conferir que os comandos mudam o estado do jogo e que o save corresponde à partida. Um aviso do sistema pode produzir uma imagem colorida mesmo quando a fazenda está inacessível. [Exemplos e limites](MM35_MAPA_E_CULTIVO.md).
+
+## MM37 | Evidências da rodada
+
+| Sistema | Prova | Ponto em aberto |
+|---|---|---|
+| Leitura do espaço | Mesmo enquadramento em três estados e saída com HUD nos dois Android | Avaliação de Yan sobre a identidade da fachada e das massas de folhagem |
+| Controle e resposta | Caminhada por toque interrompida pelo analógico, quatro colheitas, toque repetido sem cobrança extra | Conforto no telefone físico |
+| Rotina e recompensa | Acesso compartilhado, pasto finito, cocho, fardo e carga após recarregar | Leitura da portinhola à distância |
+| Persistência e estabilidade | Cinco arquivos legados e slot real no emulador | Fluidez com GPU móvel, p95 local acima da meta |
+
+[Comparações e protocolo da MM37](MM37_QUINTAL.md). Aceite artístico pendente.
