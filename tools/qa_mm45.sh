@@ -12,10 +12,14 @@ provar() {
     local log="$out/$caso-${ROTA_AVATAR:-ilha}.log"
     export XDG_DATA_HOME="$dados/$caso-${ROTA_AVATAR:-ilha}"
     mkdir -p "$XDG_DATA_HOME"
+    local estado=0 erro
     timeout 190 "$GODOT" --path godot --resolution "$tamanho" --rendering-driver opengl3 \
-        --audio-driver Dummy --disable-vsync -s "$PWD/tools/$caso.gd" 2>&1 | tee "$log"
-    if grep -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log"; then exit 1; fi
-    grep -q "^$marca" "$log"
+        --audio-driver Dummy --disable-vsync -s "$PWD/tools/$caso.gd" 2>&1 | tee "$log" || estado=$?
+    erro="$(grep -m1 -E 'SCRIPT ERROR|Parse Error|Compile Error|ERROR:' "$log" || true)"
+    if (( estado != 0 )) || [[ -n "$erro" ]] || ! grep -q "^$marca" "$log"; then
+        echo "::error title=$caso / ${ROTA_AVATAR:-ilha}::status=$estado, esperado=$marca, ${erro:-sem confirmação da cena}"
+        return 1
+    fi
 }
 
 provar derivar_pomar1_mm45 DERIVADOS_POMAR1_OK
@@ -69,6 +73,10 @@ provar terreiro_mm49 TERREIRO_MM49_OK
 for personagem in feminino masculino; do grep -qx "RESPIGA_MM49_OK $personagem" "$out/terreiro_mm49-ilha.log"; done
 provar feira_vila_mm49 FEIRA_VILA_MM49_OK
 provar vistas_fazenda_mm49 VISTAS_FAZENDA_MM49_OK
+provar estados_cesta_mm49 CICLO_MM49_OK
+for cena in 01_madura 02_colhida 03_separada 04_retirada 05_chegada 06_estoque_{2,1,0}; do
+    for zoom in 1 2; do test -s "$VISTA49/${cena}_${zoom}x.png"; done
+done
 for pessoa in feminino masculino; do
     export ROTA_AVATAR="$pessoa"
     export CAFE49_OUT="$out/cafe"

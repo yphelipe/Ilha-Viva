@@ -3,7 +3,7 @@ WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by 
      at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
 OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
 
-PERF {"antes":{"memoria_estatica":65684000,"nos":3213,"recursos":293},"aquecimento":10,"depois":{"memoria_estatica":65691140,"nos":3213,"recursos":296},"draw":[328,328,328,328,328,328,328,328,328,328,328,328],"passos":0,"us":[1937,1260,1357,1315,1235,1758,1203,1121,1457,1227,1466,2229],"zona":"terreiro"}
-PERF {"antes":{"memoria_estatica":65697688,"nos":3213,"recursos":298},"aquecimento":10,"depois":{"memoria_estatica":65700684,"nos":3213,"recursos":299},"draw":[348,348,348,348,348,348,348,348,348,348,348,348],"passos":0,"us":[2379,1858,2709,1520,1750,1367,1384,1301,1199,1326,1956,1835],"zona":"pomar"}
-PERF {"antes":{"memoria_estatica":65700536,"nos":3213,"recursos":299},"aquecimento":10,"depois":{"memoria_estatica":65706668,"nos":3213,"recursos":302},"draw":[342,342,342,342,342,342,342,342,342,342,342,342],"passos":0,"us":[1182,1367,1902,1456,1475,2020,1769,1287,1593,1490,1602,1986],"zona":"feira"}
+PERF {"antes":{"memoria_estatica":65762201,"nos":3216,"recursos":296},"aquecimento":10,"depois":{"memoria_estatica":65769341,"nos":3216,"recursos":299},"draw":[328,328,328,328,328,328,328,328,328,328,328,328],"passos":0,"us":[1751,1167,1770,1303,1841,2032,1591,1741,1345,2524,2841,2252],"zona":"terreiro"}
+PERF {"antes":{"memoria_estatica":65775889,"nos":3216,"recursos":301},"aquecimento":10,"depois":{"memoria_estatica":65778885,"nos":3216,"recursos":302},"draw":[348,348,348,348,348,348,348,348,348,348,348,348],"passos":0,"us":[1523,1329,1566,1135,1160,1139,1242,1178,1406,1305,1195,1152],"zona":"pomar"}
+PERF {"antes":{"memoria_estatica":65778737,"nos":3216,"recursos":302},"aquecimento":10,"depois":{"memoria_estatica":65784869,"nos":3216,"recursos":305},"draw":[344,344,344,344,344,344,344,344,344,344,344,344],"passos":0,"us":[1189,1141,1559,1205,1207,1764,1108,1142,1179,1114,2448,1430],"zona":"feira"}
 MEDICAO_OK

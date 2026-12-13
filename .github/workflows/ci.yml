@@ -931,7 +931,9 @@ jobs:
           grep -qx "PARADAS_MM47_OK 36" gesto.log
           if grep -E 'ERROR:|SCRIPT ERROR' gesto.log; then exit 1; fi
       - name: Caminhar, plantar, dormir, voltar e escolher com ambos
-        run: xvfb-run -a bash tools/qa_mm45.sh
+        # O uso concorrente de MIT-SHM sob X11 produziu BadAccess e BadShmSeg
+        # mesmo após as verificações de cena. Manter OpenGL e o erro fatal.
+        run: xvfb-run -a -s "-screen 0 1280x1024x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_mm45.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: viver-na-costa-mm45, path: qa_out/mm45/ }

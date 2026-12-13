@@ -59,6 +59,11 @@ func rodar() -> void:
 	for voz in m.find_children("*","AudioStreamPlayer",true,false):
 		voz.stop()
 		voz.stream=null
+	# O driver Dummy ainda pode manter uma voz até o próximo ciclo.
+	# Mesmo encerramento das rotas de feira e da costa.
+	await create_timer(0.35).timeout
 	m.queue_free()
 	await process_frame
+	await process_frame
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(arquivo))
 	quit()

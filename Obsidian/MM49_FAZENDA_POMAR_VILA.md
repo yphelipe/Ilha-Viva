@@ -33,3 +33,22 @@ O roteiro com Lúcia rende 64 e duas rações, o varejo 72 na cotação inicial 
 ## Produção PixelLab separada
 
 [Avaliações com originais, fotos e custos](MM49_PILOTOS.md). Medidas comparadas no jogo, incluindo o protagonista. O catálogo MM40B está disponível, o ZIP comercial não está neste ambiente. Não foi usado como entrada. As telas de pilotos são ensaios externos em que apenas a peça em teste muda. O aceite pertence à direção de arte.
+
+## Um lote, do pé à última venda
+
+A sequência usa as artes efetivas de b9ccc4c, sem as peças que ainda aguardam direção. [Prova de estados](../tools/estados_cesta_mm49.gd) com a mão, posições controladas, dia 68 às 11h15 e as mesmas câmeras da comparação MM48. A simulação remove as duas laranjas da mochila uma única vez. A venda das duas rendeu 72 na cotação desta partida. O teste exige o estoque, o que aparece na mesa, a troca de placa por estandarte e a recusa de mais uma venda. O filme do percurso mostra a caminhada separadamente.
+
+| Antes | Depois |
+|---|---|
+| [![](evidencias/mm49/ciclo/01_madura_1x.png)](evidencias/mm49/ciclo/01_madura_2x.png) | [![](evidencias/mm49/ciclo/02_colhida_1x.png)](evidencias/mm49/ciclo/02_colhida_2x.png) |
+| Laranjeira disponível | Copa após colher |
+| [![](evidencias/mm49/ciclo/03_separada_1x.png)](evidencias/mm49/ciclo/03_separada_2x.png) | [![](evidencias/mm49/ciclo/04_retirada_1x.png)](evidencias/mm49/ciclo/04_retirada_2x.png) |
+| Duas na mesa | Cesta em trânsito |
+| [![](evidencias/mm49/ciclo/05_chegada_1x.png)](evidencias/mm49/ciclo/05_chegada_2x.png) | [![](evidencias/mm49/ciclo/06_estoque_2_1x.png)](evidencias/mm49/ciclo/06_estoque_2_2x.png) |
+| Chegada à praça | Duas na banca e estandarte à esquerda |
+| [![](evidencias/mm49/ciclo/06_estoque_1_1x.png)](evidencias/mm49/ciclo/06_estoque_1_2x.png) | [![](evidencias/mm49/ciclo/06_estoque_0_1x.png)](evidencias/mm49/ciclo/06_estoque_0_2x.png) |
+| Ainda há uma | Sem estoque, placa visível |
+
+O outro balcão, em frente à mercearia, responde à safra e às vendas. [Nabo](evidencias/mm49/jogo/vila_caixote_0_2x.png) · [milho](evidencias/mm49/jogo/vila_caixote_1_2x.png) · [abóbora](evidencias/mm49/jogo/vila_caixote_2_2x.png) · [inverno](evidencias/mm49/jogo/vila_caixote_3_2x.png) · [passagem por trás](evidencias/mm49/jogo/vila_costas_2x.png). A sombra acompanha o deslocamento do caixote sobre o balcão e o móvel mantém seu próprio apoio no piso.
+
+[Filme da manhã seguinte](evidencias/mm49/cafe/cafe.mp4) · [condições da captura e hash](evidencias/mm49/cafe/LEIA.md) · [ambos os finais com os dois protagonistas](MM49J_CAFE_DA_FEIRA.md). As gravações são de desktop, sem sobreposições ou áudio adicional.

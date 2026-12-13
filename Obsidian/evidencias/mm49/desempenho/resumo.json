@@ -1,98 +1,98 @@
 {
   "mm48_terreiro": {
-    "median": 1126.5,
-    "p95": 1965,
+    "median": 1004.5,
+    "p95": 1684,
     "count": 2880,
-    "mad": 170.5,
+    "mad": 131.5,
     "medianas_por_execucao": [
-      1094.0,
-      1117.0,
-      1135.5,
-      1159.0
+      1180.0,
+      908.0,
+      931.0,
+      1076.5
     ],
     "nos": 3138,
     "recursos": 288,
-    "memoria_estatica": 65133433,
+    "memoria_estatica": 65133601,
     "chamadas": 313
   },
   "mm48_pomar": {
-    "median": 1079.0,
-    "p95": 1862,
+    "median": 1052.0,
+    "p95": 2187,
     "count": 2880,
-    "mad": 161.0,
+    "mad": 204.0,
     "medianas_por_execucao": [
-      1065.5,
-      1101.0,
-      1088.5,
-      1061.5
+      1233.5,
+      882.5,
+      903.5,
+      1598.0
     ],
     "nos": 3138,
     "recursos": 291,
-    "memoria_estatica": 65142889,
+    "memoria_estatica": 65143057,
     "chamadas": 333
   },
   "mm48_feira": {
-    "median": 1061.5,
-    "p95": 2109,
+    "median": 1098.0,
+    "p95": 2965,
     "count": 2880,
-    "mad": 168.5,
+    "mad": 254.5,
     "medianas_por_execucao": [
-      1043.5,
-      1111.0,
-      1053.5,
-      1050.0
+      1094.5,
+      1013.0,
+      908.5,
+      1721.0
     ],
     "nos": 3138,
     "recursos": 294,
-    "memoria_estatica": 65153265,
+    "memoria_estatica": 65153433,
     "chamadas": 337
   },
   "mm49_terreiro": {
-    "median": 1179.0,
-    "p95": 1946,
+    "median": 1008.0,
+    "p95": 1618,
     "count": 2880,
-    "mad": 182.0,
+    "mad": 111.0,
     "medianas_por_execucao": [
-      1179.0,
-      1172.0,
-      1217.5,
-      1146.0
+      977.0,
+      950.0,
+      1194.0,
+      993.5
     ],
-    "nos": 3213,
-    "recursos": 296,
-    "memoria_estatica": 65691140,
+    "nos": 3216,
+    "recursos": 299,
+    "memoria_estatica": 65769341,
     "chamadas": 328
   },
   "mm49_pomar": {
-    "median": 1180.5,
-    "p95": 2103,
+    "median": 1002.0,
+    "p95": 1724,
     "count": 2880,
-    "mad": 176.5,
+    "mad": 122.0,
     "medianas_por_execucao": [
-      1158.5,
-      1195.5,
-      1162.5,
-      1198.0
+      952.0,
+      1412.0,
+      1090.5,
+      941.0
     ],
-    "nos": 3213,
-    "recursos": 299,
-    "memoria_estatica": 65700684,
+    "nos": 3216,
+    "recursos": 302,
+    "memoria_estatica": 65778885,
     "chamadas": 348
   },
   "mm49_feira": {
-    "median": 1211.0,
-    "p95": 2757,
+    "median": 975.0,
+    "p95": 1634,
     "count": 2880,
-    "mad": 216.0,
+    "mad": 107.0,
     "medianas_por_execucao": [
-      1176.5,
-      1163.5,
-      1335.5,
-      1167.0
+      943.5,
+      1008.5,
+      1072.0,
+      926.5
     ],
-    "nos": 3213,
-    "recursos": 302,
-    "memoria_estatica": 65706668,
-    "chamadas": 342
+    "nos": 3216,
+    "recursos": 305,
+    "memoria_estatica": 65784869,
+    "chamadas": 344
   }
 }

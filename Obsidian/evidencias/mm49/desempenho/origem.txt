@@ -1,4 +1,9 @@
 48 9cc7cee36431351e9db40e2327379dab7b10af87
-1360 verificados 0 divergentes []
-49 784671096b0b6c7659fd1ab9934c135908dab18f
-1364 verificados 0 divergentes []
+1360 arquivos conferidos, 0 modificados sobre a revisão de partida
+SHA256 dos caminhos e objetos em ordem lexicográfica 36444a67eb3a26b7addfdfa0dd844ff424570b3fda3d63090f3d98ee4d43df82
+49 b9ccc4c25acf8d82c419ac7128931e1d37946a88
+1367 arquivos conferidos, 0 modificados sobre a revisão de partida
+Objetos dos dois scripts corrigidos
+  scripts/world/feira_vila_view.gd 0fea8f8248b192f1b28c154ceb34084744667ce0
+  scripts/world/world_view.gd a3ed70b1f53a04f4cf7ddfd48ea3570f7a47b8c8
+SHA256 dos caminhos e objetos em ordem lexicográfica 3484faf3d7a15e29babbd9508a2f15d7134eeebd23f35ac0b96b141556e2ce07
