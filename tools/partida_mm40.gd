@@ -114,7 +114,17 @@ func rodar() -> void:
 	assert(s.water==s.capacidade_agua())
 	await quadros(12)
 	print("FILME_OK quadros=",n)
+	# Nada daqui em diante entra na filmagem. A simulação já parou.
+	# Sem os intervalos entre capturas, o último som ainda está em fila.
+	for voz in m.find_children("*","AudioStreamPlayer",true,false):
+		voz.stop()
+		voz.stream = null
+	await create_timer(0.35).timeout
 	m.queue_free()
+	m = null
+	s = null
 	await process_frame
+	await process_frame
+	await create_timer(0.20).timeout
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SLOT))
 	quit()
