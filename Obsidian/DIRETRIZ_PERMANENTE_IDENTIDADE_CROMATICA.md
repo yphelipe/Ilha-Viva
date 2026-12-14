@@ -1,5 +1,7 @@
 # Diretriz permanente | Identidade cromática e variedade visual sem excesso
 
+**Cor em todo o Ilha Viva, por decisão de Yan.** Antes de criar ou revisar, escolher exemplos da categoria no ZIP de 83 referências e comparar com a cena jogável. Seguir a matriz em `Obsidian/GDD_FAZENDA.md` e a diretriz cromática. Usar a paleta comum da ilha em combinações próprias de ambiente, estação e horário. Variar valores e tons de pisos, paredes, fachadas, móveis, solo, trilhas, água, vegetação por habitat, cultivos, animais, personagens, roupas, retratos, objetos, efeitos, menus e HUD. Equilibrar luz quente e sombras frias. Reservar acentos para interações, garantir a leitura de corpo e texto no celular e evitar saturação global. Registrar comparações 1× e 2× na mesma câmera, hora e clima, e lacunas de arte. Vale para áreas atuais e futuras, exclusivamente PixelLab rastreável.
+
 12/12/2026. Pedido de Yan: mais cores e coisas únicas, sem ficar parecido demais e sem virar carnaval. Complementa as diretrizes de arquitetura e elenco. A cor é ferramenta de identidade, não substituto de desenho. Não aplicar percentuais de cor como quota rígida; legibilidade, material, escala e intenção da cena são os critérios.
 
 ## Auditoria real do SHA 9c242cb

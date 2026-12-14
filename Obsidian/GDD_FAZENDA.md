@@ -4,6 +4,32 @@
 
 Toda arte visível do Ilha Viva deve ser **100% PixelLab**, inclusive cenários, interiores, personagens, animações, efeitos e interface. Antes de integrar, comprovar a origem no manifesto e no ledger, inclusive a cadeia dos recortes, e verificar a compatibilidade com as [83 referências](MM40B_83_REFERENCIAS.md) na câmera do jogo. Aplicar a [régua visual do projeto](REGUA_VISUAL_83.md) em todas as áreas. Usar o ZIP somente para comparação. Proibido copiar, extrair ou importar suas artes, misturar geradores ou preencher lacunas com gráficos provisórios. Se faltar peça aprovada, registrar a pendência e prosseguir nas partes independentes. Origem comprovada e testes técnicos não concedem aceite visual. Respeitar o orçamento de cada tarefa. A rodada Padaria e Moinho tem teto de zero débito.
 
+## Régua cromática permanente de Yan · toda a ilha
+
+Antes de criar ou revisar qualquer categoria, selecionar os exemplos no [catálogo do ZIP](MM40B_83_REFERENCIAS.md), registrar os números e comparar com o jogo aberto. Observar a distribuição das cores, leitura do corpo, contato e hierarquia da ação em duas escalas. Nunca extrair arte ou usar os arquivos comerciais como entrada de geração. Conservar o pixel nativo e a origem PixelLab. A direção vale para todas as áreas atuais e futuras.
+
+A paleta comum parte dos escuros de madeira da casa, ocres e terracota ao sol, pedras e sombras frias, folhagem em vários valores, luz de janela e água azuladas. Escolher combinações próprias por ambiente, estação e hora. Reservar o maior contraste para silhueta, rosto, porta, ferramenta, ação e texto. Evitar saturação global e muitos acentos de intensidade semelhante. Diferenciar chão, parede e equipamento mesmo quando são de madeira. Validar com HUD no celular, sem depender somente de cor. Não recolorir referências nem tingir toda a cena para obter diversidade.
+
+Os números seguem a ordem dos 83 arquivos do ZIP e indicam **onde olhar**, inclusive montagens e visões gerais. Os pares 14/20 e 10/36 repetem o conteúdo. Há 81 hashes distintos. Uma referência pode servir a mais de uma leitura.
+
+| Categoria | Exemplos conferidos | Comparação obrigatória |
+|---|---|---|
+| Plantas e alas | 02, 05, 08, 14, 20, 23, 35 | Continuidade da borda, soleira, mudança de profundidade e vão livre |
+| Interiores e mobiliário | 11, 26, 29, 32, 33, 41, 44, 51, 59, 68 | Luz da janela, cozinha e estoque, máquina grande junto ao corpo, separação de recantos |
+| Exteriores | 01, 07, 21, 81, 83 | Volume e telha, porta acessível, varanda, janela, contraste entre fachada e cobertura |
+| Vegetação por habitat | 09, 10, 30, 36, 46, 50, 77 | Variação entre bosque, margem, relva, copa e vazio transitável |
+| Terreno e trilhas | 18, 31, 45, 53, 77 | Desgaste da curva, encosta, degraus e continuidade do caminho |
+| Pátios, cultivo e animais | 03, 06, 16, 17, 24, 47, 52, 65, 67, 76 | Separar solo, planta e fruto em cada fase. Conferir cercas e escala junto às aves |
+| Organização do mapa | 13, 19, 34, 39, 40, 42, 55, 57, 72, 82 | Acesso e distribuição de massas. As vistas gerais não fixam tamanho de sprite |
+| Estações, horário, efeitos e clima | 12, 15, 22, 25, 27, 38, 43, 56, 74 | Ilhas de luz, chuva, neve e penumbra. Conservar a leitura dos pés, saídas e texto |
+| Pessoas, roupa, gestos e retratos | 04, 28, 37, 78, 79 | Distinguir silhuetas e expressões mesmo sem legenda. Conferir movimento no jogo |
+| Fauna | 48, 03, 52 | Volume e diversidade em grupo, espaço de manejo e contato dos pés |
+| Água e estruturas de margem | 49, 62, 63, 64, 70, 71 | Cor por profundidade, continuidade de beira, píer, travessia e acesso |
+| Convivência e eventos | 54, 60, 66, 69, 75 | Conservar a leitura do elenco em grupos e a passagem até a saída |
+| Interface, menus e HUD | 58, 61, 73, 80 | Progresso, prévia, conversa, informações sobre a cena. Prioridade de leitura e contraste |
+
+As imagens estáticas não demonstram tempos de animação, dimensões de toque, oclusão em movimento, desempenho ou contraste em tela física. A ficha de cada revisão deve trazer antes e depois no mesmo zoom, hora e clima, uso das duas personagens, lacunas por família e lista de peças novas necessárias. [Revisão dos seis interiores e trajeto externo](REVISAO_SEIS_INTERIORES.md).
+
 ## Caminho dos Pescadores · a rede do pai de Teo
 
 **Encontro.** Em uma manhã de tempo bom, fale com Teo junto ao barco, a leste da casa. Escolher **Rede do barco** inicia uma única encomenda. O pescador paga 45 moedas para recuperar uma lembrança de família. O botão de Pedido comum e as trocas da Enseada continuam disponíveis.

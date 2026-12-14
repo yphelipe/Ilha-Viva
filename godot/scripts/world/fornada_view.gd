@@ -32,6 +32,9 @@ func fachada(id:String)->Texture2D:
 		colar(a,"casa_d",12,17,8,34,1,14)
 		colar(a,"casa_d",108,17,8,34,113,14)
 		colar(a,"casa_d",25,5,14,21,30,1)
+		# A saia de lambris retoma o azul da cobertura da vitrine.
+		for x in [16,39]:
+			colar(a,REDES,64,35,23,6,x,95)
 		colar(a,PAO,11,0,16,11,83,56)
 		return ImageTexture.create_from_image(a)
 	var b:=Image.create(96,84,false,Image.FORMAT_RGBA8)
@@ -39,11 +42,12 @@ func fachada(id:String)->Texture2D:
 	for x in [1,31,61,65]:
 		colar(b,"interior_casa_d",206,129,30,21,x,63)
 	for x in [1,31,61,65]:
-		colar(b,"celeiro_f3",21,54,30,24,x,39)
+		colar(b,REDES,68,24,30,24,x,39)
 	colar(b,"celeiro_f3",73,46,40,35,36,48)
 	colar(b,"oficina_f1",26,0,96,42,0,0)
 	colar(b,REDES,181,21,30,22,5,42)
-	colar(b,"mov_loja_sacos",0,0,19,29,77,55)
+	colar(b,REDES,181,21,9,22,76,42)
+	colar(b,REDES,202,21,9,22,85,42)
 	return ImageTexture.create_from_image(b)
 
 # Fragmentos de piso livre e rostos de parede dos próprios ambientes.
@@ -60,6 +64,46 @@ func painel(a:Image,fonte:String,p:Rect2i,parede:=false):
 		for x in range(0,p.size.x,m[k+2]):
 			colar(a,fonte,m[k],m[k+1],mini(m[k+2],p.size.x-x),mini(m[k+3],p.size.y-y),p.position.x+x,p.position.y+y)
 
+# Travessas e encaixes cortados de vigas prontas. Nas junções de alas
+# os dois montantes ocupam só a faixa sólida de 16 px entre os pisos.
+func faixa(a:Image,fonte:String,r:Rect2i,x:int,y:int,largura:int):
+	for dx in range(0,largura,r.size.x):
+		colar(a,fonte,r.position.x,r.position.y,mini(r.size.x,largura-dx),r.size.y,x+dx,y)
+
+func pilar(a:Image,x:int,y:int,altura:int):
+	for dy in range(0,altura,42):
+		colar(a,GRAO,7,8,8,mini(42,altura-dy),x,y+dy)
+
+func moldura(a:Image,area:Rect2i,alt:int):
+	var x:=area.position.x
+	var y:=area.position.y-alt
+	var fim:=area.end.y
+	var w:=area.size.x
+	for pos in [x-8,area.end.x]:
+		pilar(a,pos,y,fim-y)
+	# Viga de topo, rodapé e face do corte inferior em planos diferentes.
+	faixa(a,REDES,Rect2i(12,6,68,8),x-8,y,w+16)
+	faixa(a,BAKO,Rect2i(45,57,44,6),x,area.position.y-6,w)
+	faixa(a,REDES,Rect2i(12,6,68,8),x-8,fim,w+16)
+	for pos in [x-8,area.end.x]:
+		for py in [y,fim]:
+			colar(a,GRAO,7,7,8,8,pos,py)
+
+func passagem(a:Image,u:int,v:int,vertical:bool,saida:=false):
+	# A soleira atravessa as duas guarnições. Os batentes não avançam no piso.
+	if vertical:
+		for x in [u-7,u+16]:
+			if not saida: pilar(a,x,v,16)
+		for dy in [0,8]: colar(a,GRAO,100,152,16,8,u,v+dy)
+	else:
+		for y in [v-5,v+16]: colar(a,REDES,12,6,16,5,u,y)
+		colar(a,GRAO,100,144,16,16,u,v)
+		for x in [u,u+13]: colar(a,LOJA,123,24,3,16,x,v)
+
+func contato(a:Image,x:int,y:int,w:int):
+	# Sombra curta já pintada sob o balcão da venda.
+	faixa(a,LOJA,Rect2i(45,119,32,2),x,y,w)
+
 func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 	var a:=Image.create(int(sd.w)*16,int(sd.h)*16,false,Image.FORMAT_RGBA8)
 	var material:String=sd.arte.trim_prefix("sprites/")
@@ -67,80 +111,107 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 		var z:Array=sd.alas[setor]
 		var area:=Rect2i(z[0]*16,z[1]*16,(z[2]-z[0]+1)*16,(z[3]-z[1]+1)*16)
 		var topo:=area.position.y
-		var alt:=mini(48,topo)
-		if setor in ["salao","vento"]: alt=16
+		var alt:=16 if setor in ["salao","vento"] else mini(48,topo)
 		var fonte:String={"cozinha":OFICINA,"despensa":GRAO,"roda":SECA,"nicho":BAKO}.get(setor,material)
+		var x:=area.position.x
+		var w:=area.size.x
+		# Carvalho na carga e no ensaque. A faixa cinza segue o eixo de circulação.
 		painel(a,fonte,area)
+		if setor=="salao":
+			painel(a,BAKO,area)
+		if setor=="alcova":
+			for dx in [0,40]: colar(a,"interior_casa_d",106,88,40,64,x+dx,topo)
+		if loc=="moinho" and setor!="roda":
+			var y:=112 if setor=="carga" else 96
+			var inicio:=x+32 if setor=="carga" else x
+			painel(a,SECA,Rect2i(inicio,y,w-32,16))
 		if alt==16:
-			for x in range(area.position.x,area.end.x,16):
-				colar(a,LOJA,39,93,16,16,x,topo-alt)
+			faixa(a,REDES,Rect2i(16,48,64,16),x,topo-alt,w)
 		elif fonte==SECA:
-			# Centralizar o conjunto inteiro de janelas. Não cortar o caixilho no recuo.
-			var largura:=72 if area.size.x<144 else 144
-			var sobra:=(area.size.x-largura)/2
-			for borda in [area.position.x,area.end.x-sobra]:
-				for i in range(0,sobra,8):
-					colar(a,SECA,16,12,mini(8,sobra-i),alt,borda+i,topo-alt)
-			colar(a,SECA,18,12,largura,alt,area.position.x+sobra,topo-alt)
+			var largura:=72 if w<144 else 144
+			var sobra:=(w-largura)/2
+			for borda in [x,area.end.x-sobra]:
+				faixa(a,SECA,Rect2i(16,12,8,alt),borda,topo-alt,sobra)
+			colar(a,SECA,18,12,largura,alt,x+sobra,topo-alt)
+		elif setor=="cozinha":
+			# Janela inteira à direita, em vez de duas cortadas pela chaminé.
+			painel(a,TEO,Rect2i(x,topo-alt,w,alt),true)
+			colar(a,OFICINA,119,7,48,48,x+75,topo-alt)
+		elif setor=="baia":
+			colar(a,REDES,135,13,96,46,x,topo-alt)
+		elif setor=="nicho":
+			colar(a,BAKO,21,9,64,48,x,topo-alt)
+		elif setor=="alcova":
+			painel(a,TEO,Rect2i(x,topo-alt,w,alt),true)
+			colar(a,TEO,44,6,12,23,190,27)
 		else:
-			painel(a,fonte,Rect2i(area.position.x,topo-alt,area.size.x,alt),true)
-		for x in [area.position.x-6,area.end.x]:
-			for j in range(topo-alt,area.end.y,48):
-				colar(a,LOJA,123,6,6,mini(48,area.end.y-j),x,j)
-		for x in range(area.position.x,area.end.x,16):
-			colar(a,REDES,20,6,16,7,x,topo-alt)
-			colar(a,"interior_casa_d",32,168,16,8,x,area.end.y)
+			painel(a,fonte,Rect2i(x,topo-alt,w,alt),true)
+		moldura(a,area,alt)
+		if setor=="cartas" and not sem_moveis:
+			colar(a,TEO,4,9,134,58,16,8)
 	for porta in sd.estrutura.portas_internas:
 		for xy in porta.cells:
-			var u:=int(xy[0])*16
-			var v:=int(xy[1])*16
-			# Soleira de madeira em toda a largura livre. Guarnição do lado sólido.
-			colar(a,GRAO,100,144,16,16,u,v)
-			var vertical:bool="vento" in porta.liga or "salao" in porta.liga
-			if vertical:
-				for borda in [u-4,u+16]: colar(a,LOJA,123,6,4,16,borda,v)
-			else:
-				for borda in [v-4,v+16]: colar(a,REDES,20,6,16,4,u,borda)
-	for xy in sd.saida:
-		colar(a,GRAO,100,144,16,16,xy[0]*16,xy[1]*16)
+			passagem(a,xy[0]*16,xy[1]*16,"vento" in porta.liga or "salao" in porta.liga)
+	for xy in sd.saida: passagem(a,xy[0]*16,xy[1]*16,true,true)
 	if sem_moveis: return a
 	match loc:
 		"teo":
-			colar(a,TEO,4,4,134,63,4,0)
+			contato(a,46,105,53)
 			colar(a,TEO,46,70,53,35,46,70)
 			colar(a,TEO,140,34,33,70,223,42)
-			colar(a,TEO,117,4,22,35,185,24)
+			contato(a,223,112,33)
 		"remendos":
 			colar(a,"malha_pendente_mm48",0,0,60,48,201,60)
 			colar(a,"cofo_redes_mm48",0,0,28,30,250,81)
+			contato(a,251,110,26)
+			contato(a,72,110,80)
 		"trancado":
 			colar(a,"bancada_enseada_fibras",0,0,47,35,256,29)
+			contato(a,257,63,46)
+			contato(a,20,106,61)
 		"secagem":
 			colar(a,"tendal_enseada_fibras",0,0,68,42,24,28)
+			for pos in [24,85]: contato(a,pos,70,7)
+			for pos in [134,195]: contato(a,pos,112,7)
 		"padaria": padaria(a)
 		"moinho":
-			colar(a,LOJA,206,132,42,44,14,69)
-			colar(a,GRAO,175,12,47,56,149,54)
-			colar(a,GRAO,18,32,32,49,17,58)
-			colar(a,"mov_benef_prensa",0,11,39,31,217,31)
-			for x in [286,308]: colar(a,LOJA,9,148,26,30,x,65)
+			colar(a,LOJA,9,148,26,30,19,82)
+			contato(a,20,111,24)
+			contato(a,147,110,51)
+			# Cabeça do eixo da roda em madeira no pano junto ao rio.
+			for pos in [225,243]: pilar(a,pos,19,45)
+			for pos in [26,52]: colar(a,REDES,20,6,32,8,222,pos)
+			colar(a,LOJA,129,92,13,11,232,35)
+			contato(a,224,64,28)
+			for pos in [289,310]:
+				colar(a,LOJA,9,148,26,30,pos,66)
+				contato(a,pos+1,95,24)
 	return a
 
 func padaria(a:Image):
-	colar(a,LOJA,206,132,42,44,15,36)
-	colar(a,"mov_benef_mesa_preparo",0,0,49,46,175,34)
-	colar(a,"icone32_fuba",0,0,18,23,184,26)
-	for y in [140,155]: colar(a,LOJA,37,93,31,28,144,y)
-	colar(a,LOJA,37,82,81,39,143,153)
-	colar(a,PAO,10,0,17,12,162,151)
-	colar(a,LOJA,102,82,24,17,199,153)
-	colar(a,"mercearia_f1",36,1,56,31,116,49)
-	colar(a,"mercearia_f1",18,12,56,10,116,69)
-	colar(a,"mercearia_f1",28,0,37,17,126,32)
-	colar(a,"casa_d",25,5,14,21,137,13)
-	colar(a,"interior_oficina_f1",79,89,65,6,112,47)
-	for i in range(3):
-		colar(a,"interior_casa_d",206,129,30,21,112+17*i,74)
+	# Um barril baixo no nicho. A mesa conserva os dois pés e a espessura.
+	colar(a,TEO,93,41,26,25,18,55)
+	contato(a,19,80,25)
+	for parte in [0,1]:
+		colar(a,OFICINA,79+58*parte,77,24,33,176+24*parte,47)
+	colar(a,"icone32_fuba",0,0,18,23,187,36)
+	contato(a,179,79,40)
+	# Retorno junto à parede e tampo abaixo dos ombros. A boca do vão fica livre.
+	colar(a,LOJA,37,93,31,26,144,152)
+	colar(a,LOJA,37,93,64,27,144,165)
+	colar(a,LOJA,82,93,17,27,208,165)
+	colar(a,PAO,10,0,17,12,162,159)
+	contato(a,145,191,79)
+	# Alvenaria do fogão da casa, coifa e chaminé até o teto.
+	for h in [24,40]: colar(a,"interior_casa_d",192,31,24,23,132,h)
+	for x in [112,146]:
+		colar(a,"interior_casa_d",206,129,30,21,x,54)
+		colar(a,"interior_casa_d",206,129,30,21,x,74)
+	contato(a,113,95,62)
+	# O fogo fica acima da aba do chapéu nas quatro posições de uso.
+	faixa(a,OFICINA,Rect2i(79,89,65,6),112,42,64)
+	colar(a,"interior_casa_d",187,54,40,35,124,46)
+	faixa(a,REDES,Rect2i(20,6,64,7),112,88,64)
 	for i in range(3):
 		var b:=Image.create(30,16,false,Image.FORMAT_RGBA8)
 		colar(b,"mov_casad_lareira",0,0,30,16,0,0)
@@ -149,20 +220,31 @@ func padaria(a:Image):
 		if i==2: colar(b,PAO,11,0,16,11,7,3)
 		fases.append(ImageTexture.create_from_image(b))
 
-func montar(no:Node2D,loc:String):
+func montar(no:Node2D,loc:String,mundo:Node2D)->Array:
+	var ordenados:=[]
 	if loc=="padaria":
 		boca=Sprite2D.new()
-		boca.position=Vector2(133,80)
+		boca.position=Vector2(144,68)
 		no.add_child(boca)
 	if loc=="moinho":
 		saco=Sprite2D.new()
-		saco.position=Vector2(326,74)
+		saco.position=Vector2(326,69)
 		saco.texture=Art.tex("sprites/icone32_fuba")
 		no.add_child(saco)
+		# O topo da máquina deve encobrir os pés ao passar atrás dela.
+		var maquina:=Sprite2D.new()
+		maquina.name="Moega"
+		maquina.texture=recorte(GRAO,Rect2i(175,12,47,56))
+		maquina.centered=false
+		maquina.offset=Vector2(0,-56)
+		maquina.position=Vector2(149,110)
+		mundo.add_child(maquina)
+		ordenados.append(maquina)
 		grao=Sprite2D.new()
-		grao.position=Vector2(173,68)
+		grao.position=Vector2(24,-42)
 		grao.texture=Art.tex("sprites/icone32_milho")
-		no.add_child(grao)
+		maquina.add_child(grao)
+	return ordenados
 
 func atualizar(s:Object,dt:float):
 	if is_instance_valid(boca) and s.loc=="padaria":

@@ -386,6 +386,11 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		if ctx.ok and custo > 0:
 			rotulo_ctx.text += " · %d energia" % custo if sim.energy >= custo else " · descanse"
 		rotulo_ctx.self_modulate = Color.WHITE if ctx.ok and sim.energy >= custo else Color(1,0.87,0.66)
+		# Verde do guia para operações disponíveis, dourado para a
+		# confirmação. O verbo e o tempo continuam legíveis sem cor.
+		var tinta:=Color("b9f1d5") if ctx.tipo=="broa" and ctx.ok else Color(0.98, 0.93, 0.78)
+		if rotulo_ctx.get_theme_color("font_color")!=tinta:
+			rotulo_ctx.add_theme_color_override("font_color",tinta)
 		rotulo_ctx.reset_size()
 		var w := rotulo_ctx.size.x
 		# O terreiro usa a mesma faixa do cultivo, inclusive quando o
