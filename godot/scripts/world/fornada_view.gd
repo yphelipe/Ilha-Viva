@@ -14,6 +14,7 @@ var moega:Sprite2D
 var ocultacao:ShaderMaterial
 const LUZ=preload("res://scripts/world/luz_oficios.gdshader")
 var materiais:Dictionary={}
+var candeia:Sprite2D
 
 func iluminar(loc:String,fundo:Sprite2D):
 	var pontos:Array=Oficios.ABERTURAS.get(loc,[])
@@ -30,6 +31,13 @@ func iluminar(loc:String,fundo:Sprite2D):
 		if loc=="padaria" and i==1: vao=Vector4(198,40,14,74)
 		material.set_shader_parameter(["abertura_a","abertura_b","abertura_c"][i],vao)
 	material.set_shader_parameter("posto",posto)
+	if loc=="teo":
+		candeia=Sprite2D.new()
+		candeia.texture=Art.tex("sprites/oficio_rua_luzeiro")
+		candeia.centered=false
+		candeia.position=Vector2(210,47)
+		candeia.visible=false
+		fundo.add_child(candeia)
 	fundo.material=material
 	materiais[loc]=material
 
@@ -109,6 +117,12 @@ func atualizar(s:Object,dt:float):
 	if materiais.has(s.loc):
 		var hora:=float(s.minute)
 		var sol:=smoothstep(330.0,480.0,hora)*(1.0-smoothstep(1020.0,1240.0,hora))
+		if s.loc=="teo":
+			# A passagem acompanha o relógio e também vale após recarregar.
+			var acesa:=1.0-smoothstep(340.0,415.0,hora)*(1.0-smoothstep(1070.0,1150.0,hora))
+			materiais[s.loc].set_shader_parameter("candeia",acesa)
+			candeia.visible=acesa>0
+			candeia.modulate=Color(1.35,1.21,1.0,acesa)
 		if s.clima!="sol": sol*=0.64
 		var chama:bool=s.loc=="padaria" and Broa.estado(s,Broa.FORNO)==1
 		materiais[s.loc].set_shader_parameter("sol",sol)

@@ -9,6 +9,7 @@ uniform vec4 abertura_c;
 uniform vec2 posto;
 uniform float sol;
 uniform float calor;
+uniform float candeia = 0.0;
 
 float abertura(vec2 p, vec4 janela) {
 	vec2 d = p - janela.xy;
@@ -39,6 +40,11 @@ void fragment() {
 		vec3 sombra = mix(vec3(0.59,0.65,0.83), vec3(0.90,0.91,0.99), sol);
 		vec3 ambiente = sombra + vec3(0.23,0.20,0.11)*luz*sol;
 		ambiente += vec3(0.53,0.36,0.13)*perto*(calor + (1.0-sol)*0.82);
+		if (candeia > 0.0) {
+			float d = length((p - vec2(216.0,60.0))*vec2(1.0,1.14));
+			float luz_local = 1.0 - smoothstep(3.0,49.0,d);
+			ambiente += vec3(0.83,0.37,0.052)*luz_local*luz_local*candeia;
+		}
 		COLOR.rgb *= ambiente;
 	}
 }

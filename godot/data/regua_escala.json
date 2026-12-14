@@ -2035,6 +2035,28 @@
     24
    ],
    "exemplo": "mercearia · feirinha no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_safra": {
+   "h": [
+    25,
+    25
+   ],
+   "w": [
+    28,
+    28
+   ],
+   "exemplo": "rua · safra no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_rua_luzeiro": {
+   "h": [
+    25,
+    25
+   ],
+   "w": [
+    12,
+    12
+   ],
+   "exemplo": "rua · luzeiro no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -2449,7 +2471,9 @@
   "sprites/oficio_mercearia_pratos": "oficio_mercearia_pratos",
   "sprites/oficio_mercearia_portinhola": "oficio_mercearia_portinhola",
   "sprites/oficio_mercearia_catalogo": "oficio_mercearia_catalogo",
-  "sprites/oficio_mercearia_feirinha": "oficio_mercearia_feirinha"
+  "sprites/oficio_mercearia_feirinha": "oficio_mercearia_feirinha",
+  "sprites/oficio_rua_safra": "oficio_rua_safra",
+  "sprites/oficio_rua_luzeiro": "oficio_rua_luzeiro"
  },
  "regras": {
   "crescimento_monotonico": [

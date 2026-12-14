@@ -26415,6 +26415,135 @@
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
    },
    "selecao_oficios": "Jogo"
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_fornaria": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_fornaria.png",
+   "w": 122,
+   "h": 100,
+   "sha256": "62f6c2306408453213e039627deb78bf93779c3bd0bbb3c23c095f4d76f71ba0",
+   "pixellab_job": "H2_oficio_rua_fornaria:sync",
+   "ledger_id": "H2_oficio_rua_fornaria",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Full cozy village bakery building, broad street elevation. Distinctive projecting terracotta tiled gable above right han",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_azenha": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_azenha.png",
+   "w": 94,
+   "h": 88,
+   "sha256": "99368566d6d1fa1190f4f337620a559bbca87962e4c1e66693f3dcaac903e6f9",
+   "pixellab_job": "H2_oficio_rua_azenha:sync",
+   "ledger_id": "H2_oficio_rua_azenha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Rustic tall riverside water mill building alone, without wheel. Asymmetric steep peak over right loading door, lower lea",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_padeiras": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_padeiras.png",
+   "w": 47,
+   "h": 44,
+   "sha256": "c2e344fb3ad65af034ae7a40ee4bef9cde3e3907ea20002be864ea4ef61e6476",
+   "pixellab_job": "H2_oficio_rua_padeiras:sync",
+   "ledger_id": "H2_oficio_rua_padeiras",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One round wooden waterwheel in exact flat front view. Centered circular oak rim with eight equal radial spokes and disti",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_pao_quente": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_pao_quente.png",
+   "w": 118,
+   "h": 98,
+   "sha256": "0107c36bfa6d7040f266bb6cc6ad21477fda5ad12d86a27aeb503d3223fdbd24",
+   "pixellab_job": "H2_oficio_rua_pao_quente:sync",
+   "ledger_id": "H2_oficio_rua_pao_quente",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Detailed ornate rural bakery shop building. Weathered overlapping terracotta shingle courses, prominent masonry chimney ",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_marcenaria": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_marcenaria.png",
+   "w": 125,
+   "h": 87,
+   "sha256": "28301488b9b86f66c312a333c2fc760b2653b89fa446bc49d90763cf180b9794",
+   "pixellab_job": "H2_oficio_rua_marcenaria:sync",
+   "ledger_id": "H2_oficio_rua_marcenaria",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Highly detailed Malagasy carpenter workshop building. Asymmetric tall right timber loft raised over wide closed double b",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_varanda": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_varanda.png",
+   "w": 103,
+   "h": 98,
+   "sha256": "b357174c9da02b2095c3b62c7fe4f0352565b99bc42f44e13fd3a0a18dbcb8ec",
+   "pixellab_job": "H2_oficio_rua_varanda:sync",
+   "ledger_id": "H2_oficio_rua_varanda",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Intricate fisherman cottage elevation. Tall steep gable on LEFT, layered ocean blue slate fish scale shingles, little ro",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "candidatos/oficios_exclusivos/oficio_rua_ribeirao": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_rua_ribeirao.png",
+   "w": 98,
+   "h": 91,
+   "sha256": "e27791b7132662925d6daf0ca173ed5edd535102e12a0159a42a3dd5ba921b30",
+   "pixellab_job": "H2_oficio_rua_ribeirao:sync",
+   "ledger_id": "H2_oficio_rua_ribeirao",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Detailed traditional Malagasy watermill building, highly textured layered irregular grey slate roof with steep tall dorm",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/FACHADAS_OFICIOS.md."
+  },
+  "sprites/oficio_rua_safra": {
+   "file": "godot/art/sprites/oficio_rua_safra.png",
+   "w": 28,
+   "h": 25,
+   "sha256": "9de285c64628a27e04c0f6167f0d1357b5842eb974f424577e06bd8e94371931",
+   "pixellab_job": "H2_oficio_rua_safra:sync",
+   "ledger_id": "H2_oficio_rua_safra",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Paired jute coffee sacks, one tall tied with red band behind a half open shorter one showing dark roast beans. Rich toas",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_rua_luzeiro": {
+   "file": "godot/art/sprites/oficio_rua_luzeiro.png",
+   "w": 12,
+   "h": 25,
+   "sha256": "518b807d0e95303bb9ac4b87ffef7aa825bf34bbc5de7979831bdcfae93851b5",
+   "pixellab_job": "H2_oficio_rua_luzeiro:sync",
+   "ledger_id": "H2_oficio_rua_luzeiro",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single tiny antique kerosene hurricane lamp, burning golden flame in a bright yellow glass chimney, dark little brass ca",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 03/07/51/52/83 e 02/08/11/26/29/33. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/FACHADAS_OFICIOS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
+   },
+   "selecao_oficios": "Jogo"
   }
  },
  "verificacao_mm27": {

@@ -75,7 +75,7 @@ func montar(w:Object):
 	anexar(loja,"mov_loja_caixas",65,-31,Rect2(0,16,14,31))
 	meada=anexar(loja,"malha_pendente_mm48",16,-35)
 	meada.self_modulate=Color(1.5,0.65,0.8)
-	sacaria=anexar(loja,"mov_loja_sacos",55,-28)
+	sacaria=anexar(loja,"oficio_rua_safra",53,-27)
 	veneziana=anexar(loja,"kit_oficina_rosto",17,-35,Rect2(0,0,32,24))
 	anexar(veneziana,"kit_oficina_rosto",31,-32,Rect2(0,0,8,24))
 	anexar(corpo(w,"vvaral"),"mov_rural_balde",4,-28)
