@@ -74,8 +74,8 @@ func estado_interior(no:Node2D,id:String,centro:int,alto:int)->Sprite2D:
 
 func montar(no:Node2D,mundo:Node2D,loc:String):
 	if loc=="secagem":
-		seco=estado_interior(no,"secagem_seca",168,72)
-		umido=estado_interior(no,"secagem_umida",168,72)
+		seco=estado_interior(no,"secagem_seca",168,63)
+		umido=estado_interior(no,"secagem_umida",168,63)
 	else:
 		faixa=estado_interior(no,"trancado_faixa",56,77)
 		artesao=Node2D.new()

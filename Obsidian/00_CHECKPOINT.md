@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 14/12 · Estoque, fibra e luz nas janelas
+
+[Revisão de 1b41ae87](ESTOQUE_E_FIBRAS.md). Seis pedidos liquidados, cinco usos, 604,6 créditos. Manter a passagem pelas oito soleiras. A oficina do ensaio MM28 é larga, mas não possui o anexo residencial.
+
 ## 14/12 · Continuidade visual dos oito ambientes
 
 [Revisão dos encaixes e soleiras](ACABAMENTO_OFICIOS.md). A partir de 3a600b04, manter a transmissão no plano posterior, cesto assentado no aparador, linho fosco, piso de baixa repetição, plaina e os perfis das portas na escala nativa. Preservar a largura física em todas as transições e nunca usar o móvel como novo obstáculo sem revisar a circulação. Quatro débitos adicionais, saldo de 610,6. A seleção no jogo passa de 72 a 75 originais dos ofícios.

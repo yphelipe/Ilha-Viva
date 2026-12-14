@@ -2497,6 +2497,30 @@
     "travessa de arremate e montante contínuo da ala",
     "Single slender straight upright square timber structural post. Interior room edge, honey wood with carved emerald green lacquer trim and a small gold button. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831410
+   ],
+   [
+    "caixote",
+    36,
+    30,
+    "tabuleiro baixo de tomates ao lado interno da balança, vidro livre",
+    "One low shallow wooden tomato flat with a single row of three red heirloom tomatoes. Horizontal ochre slat front with two dark nails, level parallel rim. Tiny green leaf caps above the lip. Extra wide short silhouette. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831411
+   ],
+   [
+    "feijao",
+    32,
+    40,
+    "recipiente de cerâmica com feijão no canto sudoeste",
+    "One upright rounded deep teal glazed storage crock, belly wider than neck, wide open oval mouth heaped with tiny burgundy and cream colored beans. A short wooden scoop. Pale ivory band below rim, strong level foot. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831412
+   ],
+   [
+    "tabua",
+    42,
+    32,
+    "caixa de cítricos da ilha no estoque, abaixo e à esquerda do vidro",
+    "One short produce box full of small round oranges with green leaves. Exactly straight-on front view. Broad rectangular turquoise front board and two small brass nails. Long flat uninterrupted base, side edges hidden. Orange mounds just peeking over a horizontal dark rim. Clear outline. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831413
    ]
   ],
   "guias": {
@@ -3016,6 +3040,165 @@
       60
      ]
     ]
+   ],
+   "caixote": [
+    [
+     "#743c24",
+     [
+      5,
+      16,
+      30,
+      23
+     ]
+    ],
+    [
+     "#bc7f47",
+     [
+      5,
+      17,
+      30,
+      21
+     ]
+    ],
+    [
+     "#aa3724",
+     [
+      7,
+      11,
+      13,
+      16
+     ]
+    ],
+    [
+     "#d55528",
+     [
+      15,
+      9,
+      21,
+      16
+     ]
+    ],
+    [
+     "#a72e22",
+     [
+      22,
+      11,
+      28,
+      16
+     ]
+    ]
+   ],
+   "feijao": [
+    [
+     "#225959",
+     [
+      6,
+      13,
+      25,
+      31
+     ]
+    ],
+    [
+     "#376866",
+     [
+      9,
+      30,
+      22,
+      35
+     ]
+    ],
+    [
+     "#8c4728",
+     [
+      7,
+      9,
+      24,
+      15
+     ]
+    ],
+    [
+     "#dad09d",
+     [
+      5,
+      15,
+      26,
+      17
+     ]
+    ],
+    [
+     "#8b5b32",
+     [
+      20,
+      4,
+      22,
+      10
+     ]
+    ]
+   ],
+   "tabua": [
+    [
+     "#47372b",
+     [
+      4,
+      14,
+      37,
+      24
+     ]
+    ],
+    [
+     "#316662",
+     [
+      5,
+      16,
+      36,
+      22
+     ]
+    ],
+    [
+     "#965022",
+     [
+      6,
+      10,
+      35,
+      14
+     ]
+    ],
+    [
+     "#e39c33",
+     [
+      7,
+      9,
+      14,
+      13
+     ]
+    ],
+    [
+     "#e28f2d",
+     [
+      16,
+      7,
+      24,
+      13
+     ]
+    ],
+    [
+     "#f0a63e",
+     [
+      26,
+      9,
+      33,
+      13
+     ]
+    ],
+    [
+     "#302921",
+     [
+      4,
+      23,
+      37,
+      24
+     ]
+    ]
    ]
   },
   "forca": {
@@ -3029,7 +3212,10 @@
    "cafe": 43,
    "caixa": 48,
    "piso_ceramico": 99,
-   "esteio": 68
+   "esteio": 68,
+   "caixote": 66,
+   "feijao": 58,
+   "tabua": 90
   },
   "lotes": {
    "colcha": "H1",
@@ -3109,6 +3295,14 @@
     "travessa de arremate e montante contínuo da ala",
     "Single slender straight upright square timber structural post. Interior room edge, weathered pale driftwood with teal paint and a navy rope binding. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831507
+   ],
+   [
+    "bandeira",
+    52,
+    24,
+    "janela basculante curta acima da rede, independente da armação",
+    "A narrow wide horizontal transom window cut into an interior wall. Three short pale sky blue panes between sun bleached wooden mullions, a level slender walnut sill, single pixel daylight reflections on glass. Wide rectangular shape. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831508
    ]
   ],
   "guias": {
@@ -3419,6 +3613,53 @@
       60
      ]
     ]
+   ],
+   "bandeira": [
+    [
+     "#5c3c2e",
+     [
+      3,
+      4,
+      48,
+      18
+     ]
+    ],
+    [
+     "#96c7d1",
+     [
+      6,
+      6,
+      45,
+      16
+     ]
+    ],
+    [
+     "#704b35",
+     [
+      18,
+      5,
+      20,
+      17
+     ]
+    ],
+    [
+     "#704b35",
+     [
+      32,
+      5,
+      34,
+      17
+     ]
+    ],
+    [
+     "#965531",
+     [
+      2,
+      18,
+      49,
+      20
+     ]
+    ]
    ]
   },
   "forca": {
@@ -3429,7 +3670,8 @@
    "cortica": 45,
    "malha": 45,
    "conves": 93,
-   "esteio": 68
+   "esteio": 68,
+   "bandeira": 79
   }
  },
  {
@@ -3545,6 +3787,14 @@
     "travessa de arremate e montante contínuo da ala",
     "Single slender straight upright square timber structural post. Interior room edge, dark waxed oak with warm copper bands and tiny brass rivets. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831612
+   ],
+   [
+    "nassa",
+    46,
+    26,
+    "cesto baixo com corda de cânhamo junto à janela da sala de cartas",
+    "Shallow oval fishing basket. Straight horizontal thick woven rim and flat wide level base. Neatly coiled indigo fishing line with a single red cork float peeking at the top. Pale honey palm raffia weave, shallow symmetric front face, small dark contact shadow, both side handles at same height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831613
    ]
   ],
   "guias": {
@@ -4032,6 +4282,53 @@
       60
      ]
     ]
+   ],
+   "nassa": [
+    [
+     "#643623",
+     [
+      4,
+      10,
+      41,
+      19
+     ]
+    ],
+    [
+     "#93613c",
+     [
+      7,
+      17,
+      38,
+      21
+     ]
+    ],
+    [
+     "#d4a968",
+     [
+      3,
+      9,
+      42,
+      12
+     ]
+    ],
+    [
+     "#344c63",
+     [
+      10,
+      6,
+      35,
+      9
+     ]
+    ],
+    [
+     "#b94b32",
+     [
+      28,
+      5,
+      32,
+      8
+     ]
+    ]
    ]
   },
   "forca": {
@@ -4047,7 +4344,8 @@
    "cabide": 59,
    "lampiao": 54,
    "agua": 45,
-   "esteio": 68
+   "esteio": 68,
+   "nassa": 74
   },
   "lotes": {
    "fogo": "H1",
@@ -5675,6 +5973,14 @@
     "travessa de arremate e montante contínuo da ala",
     "Single slender straight upright square timber structural post. Interior room edge, whitewashed timber with cobalt metal bands and a single brass bolt. Clear continuous vertical grain on its unbroken face, shallow carved capital and thicker square plinth, fills entire height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831907
+   ],
+   [
+    "portico",
+    84,
+    60,
+    "cavalete livre para varal no corredor com barra clara sobre parede escura",
+    "Tall freestanding fiber drying frame empty. A straight sunlit honey bamboo top rail with three dark iron hooks equally spaced underneath. Two long narrow upright timber supports, small rope lashings, short triangular braces and two heavy level wide wooden feet. Clear transparent gap in center. Pure frontal silhouette, left and right equal height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831908
    ]
   ],
   "guias": {
@@ -5959,6 +6265,80 @@
       60
      ]
     ]
+   ],
+   "portico": [
+    [
+     "#73492d",
+     [
+      7,
+      7,
+      13,
+      54
+     ]
+    ],
+    [
+     "#73492d",
+     [
+      70,
+      7,
+      76,
+      54
+     ]
+    ],
+    [
+     "#c38642",
+     [
+      2,
+      4,
+      81,
+      10
+     ]
+    ],
+    [
+     "#4e3129",
+     [
+      3,
+      52,
+      18,
+      57
+     ]
+    ],
+    [
+     "#4e3129",
+     [
+      65,
+      52,
+      80,
+      57
+     ]
+    ],
+    [
+     "#372636",
+     [
+      21,
+      10,
+      23,
+      14
+     ]
+    ],
+    [
+     "#372636",
+     [
+      41,
+      10,
+      43,
+      14
+     ]
+    ],
+    [
+     "#372636",
+     [
+      61,
+      10,
+      63,
+      14
+     ]
+    ]
    ]
   },
   "forca": {
@@ -5969,7 +6349,8 @@
    "umida": 45,
    "seca": 45,
    "travessa": 95,
-   "esteio": 68
+   "esteio": 68,
+   "portico": 83
   }
  }
 ]

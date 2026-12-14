@@ -1420,17 +1420,6 @@
    ],
    "exemplo": "teo · chapa no recorte alfa nativo. Protagonista de 28 px."
   },
-  "oficio_teo_cofo": {
-   "h": [
-    26,
-    26
-   ],
-   "w": [
-    26,
-    26
-   ],
-   "exemplo": "teo · cofo no recorte alfa nativo. Protagonista de 28 px."
-  },
   "oficio_teo_cartas": {
    "h": [
     29,
@@ -1573,17 +1562,6 @@
     43
    ],
    "exemplo": "secagem · reserva no recorte alfa nativo. Protagonista de 28 px."
-  },
-  "oficio_secagem_travessa": {
-   "h": [
-    40,
-    40
-   ],
-   "w": [
-    80,
-    80
-   ],
-   "exemplo": "secagem · travessa no recorte alfa nativo. Protagonista de 28 px."
   },
   "oficio_secagem_umida": {
    "h": [
@@ -1925,6 +1903,61 @@
     35
    ],
    "exemplo": "oficina · plaina no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_nassa": {
+   "h": [
+    21,
+    21
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "teo · nassa no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_remendos_bandeira": {
+   "h": [
+    19,
+    19
+   ],
+   "w": [
+    48,
+    48
+   ],
+   "exemplo": "remendos · bandeira no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_secagem_portico": {
+   "h": [
+    55,
+    55
+   ],
+   "w": [
+    80,
+    80
+   ],
+   "exemplo": "secagem · portico no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_feijao": {
+   "h": [
+    36,
+    36
+   ],
+   "w": [
+    22,
+    22
+   ],
+   "exemplo": "mercearia · feijao no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_tabua": {
+   "h": [
+    21,
+    21
+   ],
+   "w": [
+    36,
+    36
+   ],
+   "exemplo": "mercearia · tabua no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -2284,7 +2317,6 @@
   "sprites/oficio_teo_esteio": "oficio_teo_esteio",
   "sprites/oficio_teo_janela": "oficio_teo_janela",
   "sprites/oficio_teo_chapa": "oficio_teo_chapa",
-  "sprites/oficio_teo_cofo": "oficio_teo_cofo",
   "sprites/oficio_teo_cartas": "oficio_teo_cartas",
   "sprites/oficio_teo_leito": "oficio_teo_leito",
   "sprites/oficio_remendos_conves": "oficio_remendos_conves",
@@ -2298,7 +2330,6 @@
   "sprites/oficio_secagem_parede": "oficio_secagem_parede",
   "sprites/oficio_secagem_esteio": "oficio_secagem_esteio",
   "sprites/oficio_secagem_reserva": "oficio_secagem_reserva",
-  "sprites/oficio_secagem_travessa": "oficio_secagem_travessa",
   "sprites/oficio_secagem_umida": "oficio_secagem_umida",
   "sprites/oficio_secagem_seca": "oficio_secagem_seca",
   "sprites/oficio_trancado_piso": "oficio_trancado_piso",
@@ -2329,7 +2360,12 @@
   "sprites/oficio_padaria_aparador": "oficio_padaria_aparador",
   "sprites/oficio_moinho_arvore": "oficio_moinho_arvore",
   "sprites/oficio_oficina_ardosia": "oficio_oficina_ardosia",
-  "sprites/oficio_oficina_plaina": "oficio_oficina_plaina"
+  "sprites/oficio_oficina_plaina": "oficio_oficina_plaina",
+  "sprites/oficio_teo_nassa": "oficio_teo_nassa",
+  "sprites/oficio_remendos_bandeira": "oficio_remendos_bandeira",
+  "sprites/oficio_secagem_portico": "oficio_secagem_portico",
+  "sprites/oficio_mercearia_feijao": "oficio_mercearia_feijao",
+  "sprites/oficio_mercearia_tabua": "oficio_mercearia_tabua"
  },
  "regras": {
   "crescimento_monotonico": [

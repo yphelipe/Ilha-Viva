@@ -25261,25 +25261,6 @@
    },
    "selecao_oficios": "Jogo"
   },
-  "sprites/oficio_teo_cofo": {
-   "file": "godot/art/sprites/oficio_teo_cofo.png",
-   "w": 26,
-   "h": 26,
-   "sha256": "9c7f5b0acda1bcbfc27c5f2c4598e5baaa4ff24d7ba328b04aee1676903e1287",
-   "pixellab_job": "H1_oficio_teo_cofo:sync",
-   "ledger_id": "H1_oficio_teo_cofo",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "aprovado_em_cena",
-   "note": "A short woven reed creel with a blue fishing net spilling out, two small coral floats and a loop of rope, oval rim. Orth",
-   "comparacao_stardew": {
-    "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
-    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
-   },
-   "selecao_oficios": "Jogo"
-  },
   "sprites/oficio_teo_cartas": {
    "file": "godot/art/sprites/oficio_teo_cartas.png",
    "w": 58,
@@ -25519,25 +25500,6 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "aprovado_em_cena",
    "note": "Shallow slatted wooden bin filled with rolled broad green pandanus leaves neatly tied with ochre rope. Two upright corne",
-   "comparacao_stardew": {
-    "veredito": "comparavel",
-    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
-    "evidencia": "Obsidian/ACABAMENTO_OFICIOS.md",
-    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
-   },
-   "selecao_oficios": "Jogo"
-  },
-  "sprites/oficio_secagem_travessa": {
-   "file": "godot/art/sprites/oficio_secagem_travessa.png",
-   "w": 80,
-   "h": 40,
-   "sha256": "212a4579de3b5972a75ab0b788ababdef53d0677ed29fc261d3db3a48625c0f3",
-   "pixellab_job": "H4_oficio_secagem_travessa:sync",
-   "ledger_id": "H4_oficio_secagem_travessa",
-   "cost": 1.0,
-   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
-   "status": "aprovado_em_cena",
-   "note": "Empty hanging rail for drying plant fibers. One long weathered wood beam bridges two straight vertical supports, two equ",
    "comparacao_stardew": {
     "veredito": "comparavel",
     "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
@@ -26173,6 +26135,140 @@
    "status": "candidato",
    "note": "Straight narrow packing cabinet of dark blue lacquered wood. A tall row of ochre paper bags folded on its top shelf, hor",
    "selecao_oficios": "Substituído pelo aparador"
+  },
+  "candidatos/oficios_exclusivos/oficio_mercearia_caixote": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_caixote.png",
+   "w": 32,
+   "h": 23,
+   "sha256": "76df60e55d9cf0c649db37d858f529a7098b5073dc9a2b9738800679dc343555",
+   "pixellab_job": "H2_oficio_mercearia_caixote:sync",
+   "ledger_id": "H2_oficio_mercearia_caixote",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One low shallow wooden tomato flat with a single row of three red heirloom tomatoes. Horizontal ochre slat front with tw",
+   "selecao_oficios": "Fora do jogo. Frente diagonal e pés em alturas diferentes."
+  },
+  "sprites/oficio_teo_nassa": {
+   "file": "godot/art/sprites/oficio_teo_nassa.png",
+   "w": 42,
+   "h": 21,
+   "sha256": "54642aab8c03005de36ad6841f1dabf66473101f4387f1735d2c5eb465cd4156",
+   "pixellab_job": "H4_oficio_teo_nassa:sync",
+   "ledger_id": "H4_oficio_teo_nassa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Shallow oval fishing basket. Straight horizontal thick woven rim and flat wide level base. Neatly coiled indigo fishing ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ESTOQUE_E_FIBRAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_remendos_bandeira": {
+   "file": "godot/art/sprites/oficio_remendos_bandeira.png",
+   "w": 48,
+   "h": 19,
+   "sha256": "dae9cbae4620e670da4dc01653ff557f219e2a8cba7d90a9e12a268f424338c6",
+   "pixellab_job": "H3_oficio_remendos_bandeira:sync",
+   "ledger_id": "H3_oficio_remendos_bandeira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A narrow wide horizontal transom window cut into an interior wall. Three short pale sky blue panes between sun bleached ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ESTOQUE_E_FIBRAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a remendos"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_secagem_portico": {
+   "file": "godot/art/sprites/oficio_secagem_portico.png",
+   "w": 80,
+   "h": 55,
+   "sha256": "3c55b6f52f6feaa76ce3a1659d913dccb490e78396a21cf9bec6ef3e4f1d847f",
+   "pixellab_job": "H4_oficio_secagem_portico:sync",
+   "ledger_id": "H4_oficio_secagem_portico",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Tall freestanding fiber drying frame empty. A straight sunlit honey bamboo top rail with three dark iron hooks equally s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ESTOQUE_E_FIBRAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a secagem"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_feijao": {
+   "file": "godot/art/sprites/oficio_mercearia_feijao.png",
+   "w": 22,
+   "h": 36,
+   "sha256": "90e443e6b008b79c293ad069088aa24049db6f1c643c05abe54ff3be0b7ce592",
+   "pixellab_job": "H2_oficio_mercearia_feijao:sync",
+   "ledger_id": "H2_oficio_mercearia_feijao",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One upright rounded deep teal glazed storage crock, belly wider than neck, wide open oval mouth heaped with tiny burgund",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ESTOQUE_E_FIBRAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_tabua": {
+   "file": "godot/art/sprites/oficio_mercearia_tabua.png",
+   "w": 36,
+   "h": 21,
+   "sha256": "8f194f3b22fadea4b96a1e9c1034167632d7bcd157b24ca0eecc35fbea625cad",
+   "pixellab_job": "H2_oficio_mercearia_tabua:sync",
+   "ledger_id": "H2_oficio_mercearia_tabua",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One short produce box full of small round oranges with green leaves. Exactly straight-on front view. Broad rectangular t",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/ESTOQUE_E_FIBRAS.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "candidatos/oficios_exclusivos/oficio_teo_cofo": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_teo_cofo.png",
+   "w": 26,
+   "h": 26,
+   "sha256": "9c7f5b0acda1bcbfc27c5f2c4598e5baaa4ff24d7ba328b04aee1676903e1287",
+   "pixellab_job": "H1_oficio_teo_cofo:sync",
+   "ledger_id": "H1_oficio_teo_cofo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "A short woven reed creel with a blue fishing net spilling out, two small coral floats and a loop of rope, oval rim. Orth",
+   "selecao_oficios": "Substituído após revisão de 1b41ae87"
+  },
+  "candidatos/oficios_exclusivos/oficio_secagem_travessa": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_secagem_travessa.png",
+   "w": 80,
+   "h": 40,
+   "sha256": "212a4579de3b5972a75ab0b788ababdef53d0677ed29fc261d3db3a48625c0f3",
+   "pixellab_job": "H4_oficio_secagem_travessa:sync",
+   "ledger_id": "H4_oficio_secagem_travessa",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Empty hanging rail for drying plant fibers. One long weathered wood beam bridges two straight vertical supports, two equ",
+   "selecao_oficios": "Substituído após revisão de 1b41ae87"
   }
  },
  "verificacao_mm27": {
