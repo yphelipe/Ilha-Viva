@@ -1,7 +1,7 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 ## Alas da vila · revisão isolada #33
 
-Base 912aa6d8 de padaria-moinho, jogo 01493cb5, QA 1d3b99e8 e 3abb0406. Casa de Teo, oficina de Bento e mercearia de Lúcia remontadas. Porta de serviço para o galpão, juncos ocultos em interiores, toque local e revisão de saves. [Evidências, limites e comparação 01–10](evidencias/arquitetura_vila/README.md).
+Base e72ecb19 de padaria-moinho, jogo 83962e88, QA 0cc9bb2e e 7995d65d. Casa de Teo, oficina de Bento e mercearia de Lúcia remontadas. Porta de serviço para o galpão, juncos ocultos em interiores, toque local e revisão de saves. [Evidências, limites e comparação 01–10](evidencias/arquitetura_vila/README.md).
 
 Regra permanente de Yan para o jogo inteiro, inclusive HUD e efeitos. Somente peças PixelLab comprovadas, sem veto e coerentes no jogo. Sem desenho procedural, substitutos, extração de referência ou outro gerador. QA em tools/check_origem_vila.py. Procedência global e aprovação estética pendentes. Zero geração ou gasto nesta revisão. Sem merge ou promoção.
 

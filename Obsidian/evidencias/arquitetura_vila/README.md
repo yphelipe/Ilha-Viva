@@ -1,10 +1,10 @@
 # Vila · arquitetura no jogo
 
-[PR experimental #33](https://github.com/yphelipe/Ilha-Viva/pull/33) sobre 912aa6d8. As imagens desta página são saídas do Godot fora do pacote. As dez referências foram consultadas separadamente e ficaram fora do repositório.
+[PR experimental #33](https://github.com/yphelipe/Ilha-Viva/pull/33) sobre e72ecb19. As imagens desta página são saídas do Godot fora do pacote. As dez referências foram consultadas separadamente e ficaram fora do repositório.
 
 ## Vistas comparáveis
 
-Mesma entrada, personagem e escala nas três primeiras linhas. Antes em 58afd5a3, depois em 3abb0406. Os horários de chegada a Teo e Bento mudaram com o desvio para a galeria e o galpão. O enquadramento novo desloca a sala para manter distância da barra. As plantas são as camadas de arquitetura do próprio compositor, sem atores e mobiliário. Clique para abrir no tamanho nativo.
+Mesma entrada, personagem e escala nas três primeiras linhas. Antes em 58afd5a3, depois em 77be52c6. Os horários de chegada a Teo e Bento mudaram com o desvio para a galeria e o galpão. O enquadramento novo desloca a sala para manter distância da barra. As plantas são as camadas de arquitetura do próprio compositor, sem atores e mobiliário. Clique para abrir no tamanho nativo.
 
 Imóvel | Antes com HUD | Planta atual | Depois com HUD | 2×
 ---|---|---|---|---
@@ -64,7 +64,13 @@ Separadamente, a fornada feminina usou três pés de milho preparados na lavoura
 
 ### Regressões
 
-- MM12 33, MM12-ID 250, sala_save 211, carreira_integracao 164 e renderização 67 verificações sem falhas. Dois juncos ficavam visíveis em interiores ou ocultos no retorno. A transição usa o destino visual e a margem acompanha o estado do exterior.
+- MM12 33, MM12-ID 250, sala_save 211, carreira_integracao 164 e renderização 69 verificações sem falhas. Dois juncos ficavam visíveis em interiores ou ocultos no retorno. A transição usa o destino visual e a margem acompanha o estado do exterior.
 - 1.696 passos controlados e 172 posições migradas pela prova histórica das alas da fornada. Inspeção estática das 12 plantas, 1.274 células. As 115 livres de Lúcia incluem o lado do serviço. A contagem técnica não representa permissão do jogador.
 - Seis saves MM47 e MM48 com hash de origem mantido. A divergência no campo revisoes_salas foi reproduzida, e os testes exigem os cinco valores exatos de destino, além da igualdade de todo o resto. Nos três slots diurnos anteriores da vila, as posições de Teo (72, 126), Bento (184, 128) e Lúcia (136, 142.5) e o progresso foram preservados após migrar, gravar e reabrir. Uma posição antiga ocupada pode retornar à entrada da sala.
 - [Pendências por caminho e linhas para revisão](legado.txt). QA estrito global continua aberto.
+
+## Catálogo geral e integração
+
+A numeração 01–10 acima é a dos anexos da missão. Em separado, usei as descrições do [catálogo de 83](../../MM40B_83_REFERENCIAS.md) e a [régua da ilha](../../REGUA_VISUAL_83.md). Não houve nova leitura do ZIP. Comparei a articulação da cozinha de Bento (02 e 35), a galeria e o agrupamento de mercadorias (08, 29 e 33), o canto da janela e a mesa de Teo (11 e 41), a altura da bancada diante do corpo (26) e a leitura das passagens à noite (12, 15 e 74). Ainda falta reforçar a incidência de luz junto aos caixilhos e a distinção entre usos na galeria.
+
+O avanço paralelo 912aa6d8 foi mantido nas soleiras e nos testes de migração. O avanço e72ecb19 entra com a auditoria de pedidos liquidados, a prova de pixels e os contratos de câmera, atualizados para alcova na revisão 4. Os arquivos exportáveis são idênticos aos da [execução e8745c70](https://github.com/yphelipe/Ilha-Viva/actions/runs/49374002565). A única alteração posterior dentro de godot está em scripts/tests, excluído pelo preset ARM64.
