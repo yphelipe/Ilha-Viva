@@ -15,7 +15,7 @@ const MISSOES := [
 	{"id": "lavrar", "titulo": "Preparar a terra", "texto": "Com a enxada, lavre 3 canteiros de terra no campo.", "chave": "s:lavrar", "min": 3, "rec": {"ouro": 10}, "requer": ["chegada"]},
 	{"id": "plantar", "titulo": "Semear", "texto": "Escolha as sementes e plante 3 canteiros lavrados.", "chave": "s:plantar", "min": 3, "rec": {"ouro": 10}, "requer": ["lavrar"]},
 	{"id": "regar", "titulo": "Regar", "texto": "Encha o regador na lagoa e regue 3 canteiros. Planta seca não cresce.", "chave": "s:regar", "min": 3, "rec": {"ouro": 10}, "requer": ["plantar"]},
-	{"id": "galinheiro", "titulo": "Bom dia, galinhas", "texto": "Pela manhã, pegue os ovos do galinheiro. Elas só botam se forem alimentadas.", "chave": "s:ovos", "min": 1, "rec": {"itens": {"racao": 4}}, "requer": ["regar"]},
+	{"id": "galinheiro", "titulo": "Primeiro ovo", "texto": "Pela manhã, pegue os ovos do galinheiro. Elas só botam se forem alimentadas.", "chave": "s:ovos", "min": 1, "rec": {"itens": {"racao": 4}}, "requer": ["regar"]},
 	{"id": "colheita", "titulo": "Primeira colheita", "texto": "Regue todos os dias; o nabo leva 4 dias. Colha 3 nabos.", "chave": "s:colher", "min": 3, "rec": {"ouro": 30}, "requer": ["regar"]},
 	{"id": "vender", "titulo": "Vender na caixa", "texto": "Abra a caixa de remessa, escolha o que vender e vá dormir: o pagamento chega de manhã.", "chave": "ouro_vendido", "min": 1, "rec": {"ouro": 40}, "requer": ["colheita"]},
 	{"id": "vizinho", "titulo": "Conhecer o vizinho", "texto": "Teo mora na estrada. Procure por ele durante o dia e converse.", "chave": "s:conversou", "min": 1, "rec": {"itens": {"flor": 2}}, "requer": ["vender"]},
@@ -256,8 +256,9 @@ func ativas(sim: Object) -> Array:
 			if m.id == "pescar" and not sim.pesca_liberada():
 				texto = "Fale com o Teo a partir do dia 2: ele entrega a vara e ensina a lagoa."
 			var titulo := titulo_missao(sim,m)
-			if m.id == "galinheiro" and sim.galinhas == 0 and sim.pintos.is_empty() and sim.chocando.is_empty():
-				titulo = "Primeiro ovo"
+			if m.id == "galinheiro" and sim.ovos_prontos > 0:
+				texto = "Já tem ovo no ninho! Use a mão na porta do galinheiro para pegar."
+			elif m.id == "galinheiro" and sim.galinhas == 0 and sim.pintos.is_empty() and sim.chocando.is_empty():
 				var tem_racao: bool = int(sim.inv.get("racao",0)) + int(sim.entregas.get("racao",0)) > 0
 				if int(sim.entregas.get("galinha",0)) > 0:
 					texto = "Galinha a caminho. Quando chegar, alimente-a e procure o primeiro ovo pela manhã." if tem_racao else "Galinha a caminho. Prepare ração com nabo e flor ou compre na mercearia da Lúcia."
@@ -267,7 +268,7 @@ func ativas(sim: Object) -> Array:
 					texto = "Galinheiro vazio: reserve moedas para ração antes de encomendar a galinha na mercearia da Lúcia."
 			if m.id == "galinheiro" and sim.galinhas > 0 and sim.ovos_prontos == 0:
 				if sim.alimentadas >= sim.galinhas:
-					texto = "Galinhas alimentadas. Amanhã, procure o primeiro ovo na porta do galinheiro."
+					texto = "Tudo certo no cocho. Amanhã, procure o primeiro ovo na porta do galinheiro."
 				elif int(sim.inv.get("racao",0)) >= Defs.RACAO_POR_GALINHA:
 					texto = "Use a mão no cocho entre as portas do galinheiro para dar ração. Volte pela manhã."
 				elif int(sim.entregas.get("racao",0)) > 0:
