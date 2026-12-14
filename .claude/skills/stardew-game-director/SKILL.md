@@ -3,6 +3,10 @@ name: stardew-game-director
 description: Direção criativa, game design sistêmico, produção e engenharia do RPG rural YNOVIQ. Obrigatória em toda tarefa de jogo, inclusive continuar, Seg, programação, arte PixelLab, economia, mundo, NPCs, ecologia, animação, Android, auditoria e planejamento. Alcançar Stardew Valley melhorado como jogo completo com identidade autoral, evidência e aprendizado cumulativo.
 ---
 
+## Regra permanente de Yan · arte e referências
+
+Toda arte visível do Ilha Viva deve ser **100% PixelLab**, inclusive cenários, interiores, personagens, animações, efeitos e interface. Antes de integrar, comprovar a origem no manifesto e no ledger, inclusive a cadeia dos recortes, e verificar a compatibilidade com as [83 referências](../../../Obsidian/MM40B_83_REFERENCIAS.md) na câmera do jogo. Aplicar a [régua visual do projeto](../../../Obsidian/REGUA_VISUAL_83.md) em todas as áreas. Usar o ZIP somente para comparação. Proibido copiar, extrair ou importar suas artes, misturar geradores ou preencher lacunas com gráficos provisórios. Se faltar peça aprovada, registrar a pendência e prosseguir nas partes independentes. Origem comprovada e testes técnicos não concedem aceite visual. Respeitar o orçamento de cada tarefa. A rodada Padaria e Moinho tem teto de zero débito.
+
 # Stardew Game Director | YNOVIQ | v1.0
 
 ## 0. Mandato e identidade

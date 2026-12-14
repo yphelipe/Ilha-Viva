@@ -3,9 +3,13 @@ name: stardew-visual
 description: Direção artística obrigatória de Fazenda YNOVIQ. Aplicar antes de gerar, revisar ou integrar arte PixelLab, personagens, cenários, construções, interfaces, animações ou mudanças de câmera.
 ---
 
+## Regra permanente de Yan · arte e referências
+
+Toda arte visível do Ilha Viva deve ser **100% PixelLab**, inclusive cenários, interiores, personagens, animações, efeitos e interface. Antes de integrar, comprovar a origem no manifesto e no ledger, inclusive a cadeia dos recortes, e verificar a compatibilidade com as [83 referências](../../../Obsidian/MM40B_83_REFERENCIAS.md) na câmera do jogo. Aplicar a [régua visual do projeto](../../../Obsidian/REGUA_VISUAL_83.md) em todas as áreas. Usar o ZIP somente para comparação. Proibido copiar, extrair ou importar suas artes, misturar geradores ou preencher lacunas com gráficos provisórios. Se faltar peça aprovada, registrar a pendência e prosseguir nas partes independentes. Origem comprovada e testes técnicos não concedem aceite visual. Respeitar o orçamento de cada tarefa. A rodada Padaria e Moinho tem teto de zero débito.
+
 # Contrato artístico permanente de Yan
 
-O objetivo é Stardew Valley melhorado: a mesma linguagem visual de RPG rural pixel art, reconhecível na cena inteira, com qualidade e acabamento superiores. Esta decisão não está aberta a pivôs. Referência de estilo não autoriza copiar sprites, personagens, mapas, retratos, textos, música, interface literal, marcas ou outros ativos do jogo comercial. Todos os ativos definitivos são originais e produzidos pelo PixelLab. Sem combate. Efeitos do motor são permitidos para iluminação, água, clima e movimento, não para mascarar arte ruim.
+O objetivo é Stardew Valley melhorado: a mesma linguagem visual de RPG rural pixel art, reconhecível na cena inteira, com qualidade e acabamento superiores. Esta decisão não está aberta a pivôs. Referência de estilo não autoriza copiar sprites, personagens, mapas, retratos, textos, música, interface literal, marcas ou outros ativos do jogo comercial. Todos os ativos definitivos são originais e produzidos pelo PixelLab. Sem combate. O motor pode controlar a iluminação e a apresentação de arte PixelLab comprovada, sem desenhar peças ou efeitos substitutos.
 
 ## Antes de começar qualquer tarefa de arte
 1. Leia este arquivo, a régua e o checklist do Obsidian; consulte o GDD e os últimos screenshots.

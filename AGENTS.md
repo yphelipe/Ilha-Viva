@@ -1,5 +1,9 @@
 # Instruções permanentes do projeto
 
+## Regra permanente de Yan · arte e referências
+
+Toda arte visível do Ilha Viva deve ser **100% PixelLab**, inclusive cenários, interiores, personagens, animações, efeitos e interface. Antes de integrar, comprovar a origem no manifesto e no ledger, inclusive a cadeia dos recortes, e verificar a compatibilidade com as [83 referências](Obsidian/MM40B_83_REFERENCIAS.md) na câmera do jogo. Aplicar a [régua visual do projeto](Obsidian/REGUA_VISUAL_83.md) em todas as áreas. Usar o ZIP somente para comparação. Proibido copiar, extrair ou importar suas artes, misturar geradores ou preencher lacunas com gráficos provisórios. Se faltar peça aprovada, registrar a pendência e prosseguir nas partes independentes. Origem comprovada e testes técnicos não concedem aceite visual. Respeitar o orçamento de cada tarefa. A rodada Padaria e Moinho tem teto de zero débito.
+
 ## 13/12/2026 | Linha única do Ilha Viva
 
 A partida pessoal ainda não começou. Yan quer iniciar quando o jogo estiver pronto. Consolidar conteúdo no aplicativo Ilha Viva. O identificador fixo é `com.ynoviq.fazenda.ilha51`. Evoluir a versão no preset sem gerar uma instalação por marco. Manter os testes de desenvolvimento internos e não exigir testes no telefone de Yan. Não apagar partidas existentes. Preservar os testes de persistência, compatibilidade, recarga e progressão. Antes de retomar, conferir o último commit de `novo-rpg/mm17-android-boot-oficios-na-roca` e [[Obsidian/MM52_INTEGRACAO]]. A main histórica tem outra raiz Git. Não substituir seu conteúdo.

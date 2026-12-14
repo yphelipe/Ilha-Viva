@@ -210,6 +210,7 @@ func comparar(nome:String):
 			var tela:Rect2=node.get_global_transform_with_canvas()*local
 			if root.get_visible_rect().intersects(tela) and caminho not in presentes:
 				presentes.append(caminho)
+	preload("prova_piso_pixel.gd").registrar(m,s,root.get_visible_rect(),presentes,"_enseada_fibras.png")
 	print("FIBRAS_VISTA ",nome," ",JSON.stringify(presentes))
 
 # Bako faz a ida e a volta sem intervenção do teste. A posição do pé

@@ -1,5 +1,9 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Regra permanente de Yan · arte e referências
+
+Toda arte visível do Ilha Viva deve ser **100% PixelLab**, inclusive cenários, interiores, personagens, animações, efeitos e interface. Antes de integrar, comprovar a origem no manifesto e no ledger, inclusive a cadeia dos recortes, e verificar a compatibilidade com as [83 referências](MM40B_83_REFERENCIAS.md) na câmera do jogo. Aplicar a [régua visual do projeto](REGUA_VISUAL_83.md) em todas as áreas. Usar o ZIP somente para comparação. Proibido copiar, extrair ou importar suas artes, misturar geradores ou preencher lacunas com gráficos provisórios. Se faltar peça aprovada, registrar a pendência e prosseguir nas partes independentes. Origem comprovada e testes técnicos não concedem aceite visual. Respeitar o orçamento de cada tarefa. A rodada Padaria e Moinho tem teto de zero débito.
+
 ## Caminho dos Pescadores · a rede do pai de Teo
 
 **Encontro.** Em uma manhã de tempo bom, fale com Teo junto ao barco, a leste da casa. Escolher **Rede do barco** inicia uma única encomenda. O pescador paga 45 moedas para recuperar uma lembrança de família. O botão de Pedido comum e as trocas da Enseada continuam disponíveis.

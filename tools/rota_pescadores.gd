@@ -146,4 +146,5 @@ func comparar(nome:String):
 			var tela:Rect2=node.get_global_transform_with_canvas()*local
 			if root.get_visible_rect().intersects(tela) and caminho not in presentes:
 				presentes.append(caminho)
+	preload("prova_piso_pixel.gd").registrar(m,s,root.get_visible_rect(),presentes,"_pescadores.png")
 	print("PESCADORES_VISTA ",nome," ",JSON.stringify(presentes))

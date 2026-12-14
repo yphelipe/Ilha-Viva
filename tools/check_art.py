@@ -7,7 +7,26 @@ man = json.loads((ROOT / "godot/art/MANIFEST.json").read_text())["assets"]
 led = json.loads((ROOT / "ledger/pixellab_ledger.json").read_text())
 erros = []
 ids = {e["id"] for e in led["entries"]}
+liquidados = {}
+for e in led["entries"]:
+    if e["status"] == "settled":
+        liquidados.setdefault((e["id"], e["job_id"]), []).append(e)
+metodos = {"/create-image-pixflux", "/create-image-pixen", "/create-image-bitforge",
+           "/create-tileset", "/create-character-v3", "/create-character-state",
+           "/characters/animations"}
+
 arquivos = {str(p.relative_to(ROOT)) for p in (ROOT / "godot/art").rglob("*.png")}
+# O ícone legado fica inventariado até existir um substituto aceito.
+# O APK de teste não dá aprovação retroativa a essa pendência.
+formatos = {".png", ".webp", ".jpg", ".jpeg", ".svg", ".tga", ".gif", ".bmp", ".avif", ".ico", ".dds"}
+for p in (ROOT / "godot").rglob("*"):
+    if p.suffix.lower() not in formatos or ".godot" in p.parts or not p.is_file():
+        continue
+    rel = p.relative_to(ROOT).as_posix()
+    if rel == "godot/icon.svg" and hashlib.sha256(p.read_bytes()).hexdigest() == "0f2b43c9a6919f303ab0815b3dd98310dbf0c00fdae2470d54976570243bcc2f":
+        print("PENDENCIA_VISUAL: icone SVG legado, substituir por PixelLab aprovado")
+    elif rel not in arquivos:
+        erros.append(f"{rel}: mídia visual fora do acervo PixelLab")
 for k, a in man.items():
     p = ROOT / a["file"]
     if not p.exists():
@@ -19,6 +38,13 @@ for k, a in man.items():
         erros.append(f"{k}: sem job/ledger")
     elif a["ledger_id"] not in ids:
         erros.append(f"{k}: ledger_id inexistente {a['ledger_id']}")
+    elif a["file"].startswith("godot/art/"):
+        # Inclui os recortes de uma mesma folha. O custo é da folha original.
+        pedidos = liquidados.get((a["ledger_id"], a["pixellab_job"]), [])
+        if len(pedidos) != 1 or pedidos[0].get("endpoint") not in metodos:
+            erros.append(f"{k}: sem pedido PixelLab liquidado correspondente")
+        if a["file"] != f"godot/art/{k}.png":
+            erros.append(f"{k}: caminho diverge da chave de runtime")
     if a.get("status") == "placeholder":
         erros.append(f"{k}: placeholder em producao")
 # ---- DIRETRIZ CENTRAL (Stardew melhorado): toda arte aprovada exige comparacao registrada; pendencias aparecem em todo relatorio

@@ -3,6 +3,10 @@ name: stardew-game-director
 description: Direção criativa, game design, engenharia, economia, ecologia, PixelLab e QA do RPG rural YNOVIQ; usar em toda retomada, implementação e auditoria.
 ---
 
+## Regra permanente de Yan · arte e referências
+
+Toda arte visível do Ilha Viva deve ser **100% PixelLab**, inclusive cenários, interiores, personagens, animações, efeitos e interface. Antes de integrar, comprovar a origem no manifesto e no ledger, inclusive a cadeia dos recortes, e verificar a compatibilidade com as [83 referências](../../../Obsidian/MM40B_83_REFERENCIAS.md) na câmera do jogo. Aplicar a [régua visual do projeto](../../../Obsidian/REGUA_VISUAL_83.md) em todas as áreas. Usar o ZIP somente para comparação. Proibido copiar, extrair ou importar suas artes, misturar geradores ou preencher lacunas com gráficos provisórios. Se faltar peça aprovada, registrar a pendência e prosseguir nas partes independentes. Origem comprovada e testes técnicos não concedem aceite visual. Respeitar o orçamento de cada tarefa. A rodada Padaria e Moinho tem teto de zero débito.
+
 Leia integralmente a skill canônica na raiz deste repositório: .claude/skills/stardew-game-director/SKILL.md. Leia seus arquivos de apoio em references/ e siga AGENTS.md. Essa é a mesma skill compartilhada com Claude, não uma versão alternativa. Em qualquer agente com acesso ao GitHub, recuperar o arquivo pelo branch e commit vigentes antes de atuar. Se não for possível lê-lo, declare a limitação. Aplicar os requisitos de Yan, preservar orçamento e separar proposta de resultado verificado.
 
 A partir da MM25 consultar também as comparações em Obsidian/MM25_PRACA_E_PAISAGEM.md. As regras de serviços e retomada continuam na skill canônica compartilhada. Verificar separadamente a CI de jogo e o boot Android do mesmo SHA.
