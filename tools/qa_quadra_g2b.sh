@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Godot importado. Um perfil por processo e um marcador por ensaio.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export GODOT_SILENCE_ROOT_WARNING=1
+gd="${GODOT:-godot}"
+out="${OUT_G2B:-$PWD/qa_out/g2b}"
+perfis=$(mktemp -d)
+mkdir -p "$out"
+prova() {
+    local nome=$1 marco=$2
+    shift 2
+    local log="$out/$nome.log"
+    if ! XDG_DATA_HOME="$perfis/$nome" timeout 180 "$gd" --path godot "$@" >"$log" 2>&1 ||
+        grep -E 'SCRIPT ERROR|ERROR:' "$log" || ! grep -E "^$marco( |$)" "$log"; then
+        tail -45 "$log"
+        exit 1
+    fi
+}
+args=(--resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync)
+rota() {
+    export ROTA_AVATAR=$1 COSTA_OUT="$out/$1"
+    mkdir -p "$COSTA_OUT"
+    prova "rota_$1" "QUADRA_G2B_OK $1" "${args[@]}" -s "$PWD/tools/rota_quadra_g2b.gd"
+}
+if [[ -n "${G2B_SLOT:-}" ]]; then
+    # A prova Android recebe a própria partida de desktop, sem editar o JSON.
+    rota feminino
+    test -s "$G2B_SLOT"
+    exit 0
+fi
+for teste in circulacao_vila vigia; do
+    prova "$teste" "${teste^^}_OK" --headless -s "res://scripts/tests/${teste}_tests.gd"
+done
+rota feminino
+rota masculino
+export VISTA49="$out/vistas"
+mkdir -p "$VISTA49"
+prova vistas VISTAS_G2B_OK "${args[@]}" -s "$PWD/tools/vistas_quadra_g2b.gd"
+echo QUADRA_COMPLETA_OK

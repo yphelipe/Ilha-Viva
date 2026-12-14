@@ -18,6 +18,9 @@ const PLANTIO={
 	"arv15":"mangueira","hibisco_q3":"pervinca","jacaranda_q0":"pervinca",
 	"hibisco_q0":"buganvilia",
 	# Lotes. Cerca viva de café e flores conduzidas do lado da praça.
+	# A palmeira do eixo do portão ocultava as folhas da varanda.
+	# O maciço alto fica na lateral. As plantas baixas preservam o vão.
+	"banana_v1":"cafeeiro","hibisco_v5":"samambaia","varb2":"pervinca",
 	"hibisco_v4":"buganvilia","hibisco_v3":"pervinca",
 	"frangi_v0":"jacaranda","banana_v2":"pervinca",
 	"jacaranda_v2":"cafeeiro","cafe_v0":"hibisco","cafe_v2":"samambaia"

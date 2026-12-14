@@ -337,11 +337,14 @@ func ler_manha(dt: float, pe: Vector2) -> void:
 			_mostrar_pagina()
 			ler_manha(0.0, pe)
 
+func ler_placa(txt: String) -> void:
+	leitura.text = txt
+	_tempo_placa = maxf(4.0, txt.length()/18.0)
+
 func aviso(txt: String, p: Vector2) -> void:
 	# A releitura não traz o prefixo. Reutilizar a faixa, sem empilhar tweens.
 	if _placas.has(txt.trim_prefix("Memória anotada · ")):
-		leitura.text = txt
-		_tempo_placa = maxf(4.0, txt.length()/18.0)
+		ler_placa(txt)
 		return
 	var l: Label = _label(raiz, p, txt)
 	var tw: Tween = create_tween()
