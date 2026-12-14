@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 14/12 · Adendo de Lúcia e Teo
+
+[Faixa do HUD, cesto e caminho](SOLEIRA_LUCIA_E_TEO.md). Preservar o teste da chegada em cena e as medições independentes a 10, 20, 30 e 60 Hz. Sem alteração de saldo ou de save.
+
 ## 14/12 · Estoque, fibra e luz nas janelas
 
 [Revisão de 1b41ae87](ESTOQUE_E_FIBRAS.md). Seis pedidos liquidados, cinco usos, 604,6 créditos. Manter a passagem pelas oito soleiras. A oficina do ensaio MM28 é larga, mas não possui o anexo residencial.

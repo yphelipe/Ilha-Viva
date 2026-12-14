@@ -897,3 +897,7 @@ A forma da sala deve explicar a atividade mesmo com o mobiliário oculto. Um cor
 Na loja de Lúcia, o balcão de pesagem concentra o atendimento. Pote, caixa de cítricos e especiarias distinguem volumes do estoque, sem criar pontos de coleta. O vidro livre orienta a luz. A casa de Teo usa um cesto de base horizontal. No galpão, uma bandeira alta separa a luz do recorte da malha e mantém a baia livre.
 
 Na secagem, o pórtico permanece sobre a mesma base. Antes de pendurar, ganchos vazios. Ao pendurar, três feixes úmidos. No dia seguinte, três feixes dourados. Retirar devolve o cavalete vazio. Somente a fase persistida da encomenda determina a exibição. [Prancha e recibos](ESTOQUE_E_FIBRAS.md).
+
+### Faixa de avisos de Lúcia e área de movimento de Teo
+
+Preservar o vão da mercearia inteiro, com o rótulo da ferramenta no alto dentro da sala. Manter o cesto junto à parede sem tangência com o cabelo de Teo durante a troca de posição. A janela e sua luz acompanham a mudança. Nenhuma alteração na velocidade, nos destinos, nas leituras ou nos sólidos. [Provas dos dois formatos e diagnóstico da chegada](SOLEIRA_LUCIA_E_TEO.md).

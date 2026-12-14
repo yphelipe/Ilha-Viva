@@ -4,7 +4,7 @@ const Art=preload("res://scripts/art.gd")
 const ABERTURAS={
 	"moinho":[[44,92],[151,43],[296,68]],
 	"remendos":[[120,57],[240,61]],
-	"teo":[[125,39],[206,45]],
+	"teo":[[78,35],[206,45]],
 	"trancado":[[48,60],[165,60],[288,43]],
 	"secagem":[],
 	"mercearia":[],
@@ -13,7 +13,7 @@ const PECAS={
 	"moinho":[["sacos",42,112],["bica",311,96],["engrenagem",236,56]],
 	"remendos":[["remendo",112,112],["cortica",40,80],["malha",239,112]],
 	"mercearia":[["cafe",271,206],["peso",128,128],["colcha",383,79],["feijao",25,175],["tabua",120,79],["especiarias",230,80],["conservas",352,206],["caixa",291,157]],
-	"teo":[["chapa",72,80],["lampiao",192,64],["agua",261,207],["nassa",119,65],["cartas",80,111],["leito",240,111],["cabide",201,176],["nassa",128,204]],
+	"teo":[["chapa",72,80],["lampiao",192,64],["agua",261,207],["nassa",119,52],["cartas",80,111],["leito",240,111],["cabide",201,176],["nassa",128,204]],
 	"oficina":[["encaixes",128,112],["torno",40,80],["cama",364,206],["copa",300,79],["orcamentos",216,80],["oleo",223,126],["painel",165,53],["aparas",25,142],["mesa_casa",360,96],["botija",312,206],["samambaia",383,126]],
 	"secagem":[["reserva",39,80]],
 	"trancado":[["tear",56,112],["cestos",184,80],["acabamento",280,66]]}

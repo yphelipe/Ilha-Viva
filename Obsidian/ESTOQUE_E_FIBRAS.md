@@ -78,3 +78,7 @@ A prova de composição posiciona o avatar no posto. A prova do varal acompanha 
 - Enseada — travessia, coleta, secagem, retirada, aula e troca até o dia 4, três adubos. A auditoria encontrou 35 texturas do percurso, incluindo as duas fases de fibras.
 - Broa — 679 passos por percurso, vida livre no feminino e história no masculino. Moagem, forno e venda terminaram com 610 moedas. O HUD passou nas 1.294 verificações.
 - A base passou no [Android emulado de 1b41ae87](https://github.com/yphelipe/Ilha-Viva/actions/runs/49397233975) com APK de 41.249.026 bytes. A CI separada dessa base falhou no teste histórico da oficina, reproduzido e corrigido em b0497613.
+
+## Android da revisão b0497613
+
+[Boot no emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49399843713) aprovado. ARM64, API 35, 41.253.821 bytes físicos, +4.795 bytes sobre 1b41ae87. Sobre a base fixa MM48 de 40.660.407 bytes, +0,593414 MB físicos. O ganho elegível estimado é de 361.282 bytes e faltam pelo menos 19.638.718 para o marco líquido. A auditoria encontrou 78 texturas, 39.120 bytes comprimidos. SHA-256 `1f9dc822be049bfc62289433c2b6d00b97067595dced973825edd922f631395c`. [Adendo posterior do HUD e do cesto](SOLEIRA_LUCIA_E_TEO.md).

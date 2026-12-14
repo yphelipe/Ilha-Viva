@@ -233,6 +233,19 @@ jobs:
           timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/hud_oficios.gd" 2>&1 | tee hud-oficios.log
           grep -q '^HUD_OFICIOS [0-9]* historico=false$' hud-oficios.log
           if grep -E 'INTERSECAO|SCRIPT ERROR|ERROR:' hud-oficios.log; then exit 1; fi
+      - name: "Lúcia e Teo | Soleira, cesto e continuidade em quatro frequências"
+        run: |
+          set -eo pipefail
+          timeout 90 "$GODOT" --headless --path godot -s "$GITHUB_WORKSPACE/tools/continuidade_teo_oficios.gd" 2>&1 | tee chegada.log
+          grep -qx CONTINUIDADE_TEO_OK chegada.log
+          if grep -E 'SCRIPT ERROR|ERROR:' chegada.log; then exit 1; fi
+          for ROTA_AVATAR in feminino masculino; do
+            export ROTA_AVATAR COSTA_OUT="$RUNNER_TEMP/soleira-$ROTA_AVATAR"
+            mkdir -p "$COSTA_OUT"
+            timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/soleira_lucia.gd" 2>&1 | tee soleira.log
+            grep -q "^SOLEIRA_OK $ROTA_AVATAR contato=0 amostras=98 " soleira.log
+            if grep -E 'SCRIPT ERROR|ERROR:' soleira.log; then exit 1; fi
+          done
       - name: "MM38 | Dois prólogos, escolhas, diário e seis músicas"
         run: |
           set -eo pipefail
@@ -823,6 +836,13 @@ jobs:
           test -s qa_out/bancadas.png
           timeout 420 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy -- --qa --qa-out="$GITHUB_WORKSPACE/qa_out" 2>&1 | tee qa.log
           grep -q "QA_FIM falhas=0" qa.log
+      - name: Medição da chegada de Teo na jogada renderizada
+        if: always()
+        run: |
+          if test -f qa.log; then
+            awk '/^(PASS|FAIL) chegada continua/ {print "::notice title=Chegada renderizada::" $0}' qa.log
+            awk '/^(FAIL |QA_FIM )/ {print "::notice title=Jogada completa::" substr($0,1,200)}' qa.log
+          fi
       - name: Diagnóstico das capturas em caso de falha
         if: failure()
         run: |

@@ -1,0 +1,13 @@
+VISTA 960_entrada.png mercearia (136.0, 174.0) 723.5 (128.0, 96.0) rotulo=[P: (229.0, 214.0), S: (23.0, 12.0)]
+VISTA 960_saida.png mercearia (136.0, 167.0) 729.5 (128.0, 96.0) rotulo=[P: (229.0, 214.0), S: (23.0, 12.0)]
+VISTA 960_rua.png fazenda (808.0, 302.0) 732.25 (808.0, 302.0) rotulo=[P: (229.0, 214.0), S: (23.0, 12.0)]
+VISTA 960_cesto.png teo (72.0, 126.0) 542.5 (136.0, 72.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+VISTA 960_passo.png teo (72.0, 126.0) 602.25 (136.0, 72.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+ALVO teo(4, 7){ "tipo": "ler", "ok": true, "rotulo": "Carta náutica", "texto": "Fale com Teo junto ao barco de manhã. Galpão pela porta à esquerda.", "faixa": true } 10:10
+VISTA 1170_entrada.png mercearia (136.0, 174.0) 723.5 (128.0, 96.0) rotulo=[P: (281.0, 214.0), S: (23.0, 12.0)]
+VISTA 1170_saida.png mercearia (136.0, 167.0) 729.5 (128.0, 96.0) rotulo=[P: (281.0, 214.0), S: (23.0, 12.0)]
+VISTA 1170_rua.png fazenda (808.0, 302.0) 732.25 (808.0, 302.0) rotulo=[P: (281.0, 214.0), S: (23.0, 12.0)]
+VISTA 1170_cesto.png teo (72.0, 126.0) 542.5 (136.0, 72.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+VISTA 1170_passo.png teo (72.0, 126.0) 602.25 (136.0, 72.0) rotulo=[P: (6.0, 5.0), S: (23.0, 12.0)]
+ALVO teo(4, 7){ "tipo": "ler", "ok": true, "rotulo": "Carta náutica", "texto": "Fale com Teo junto ao barco de manhã. Galpão pela porta à esquerda.", "faixa": true } 10:10
+SOLEIRA_OK masculino contato=8 amostras=98 folga=-7.0

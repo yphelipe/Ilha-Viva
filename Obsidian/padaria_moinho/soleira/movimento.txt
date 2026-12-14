@@ -1,0 +1,19 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+INTEGRAL feminino 10 Hz segundos=3.3 px=112.0 px_s=33.9393939393939
+CHEGADA feminino 10 Hz 31 quadros passo_max=3.4000244140625 segundos=3.2 px=107.608280420303 px_s=33.6275876313448
+INTEGRAL feminino 20 Hz segundos=3.3 px=112.0 px_s=33.939393939394
+CHEGADA feminino 20 Hz 64 quadros passo_max=1.70001220703125 segundos=3.2 px=108.702393174171 px_s=33.9694978669286
+INTEGRAL feminino 30 Hz segundos=3.3 px=112.0 px_s=33.939393939394
+CHEGADA feminino 30 Hz 96 quadros passo_max=1.13336181640625 segundos=3.2 px=108.480845987797 px_s=33.9002643711865
+INTEGRAL feminino 60 Hz segundos=3.29999999999999 px=112.0 px_s=33.939393939394
+CHEGADA feminino 60 Hz 192 quadros passo_max=0.56666564941406 segundos=3.19999999999999 px=108.706507205963 px_s=33.9707835018636
+INTEGRAL masculino 10 Hz segundos=3.3 px=112.0 px_s=33.9393939393939
+CHEGADA masculino 10 Hz 31 quadros passo_max=3.4000244140625 segundos=3.2 px=107.608280420303 px_s=33.6275876313448
+INTEGRAL masculino 20 Hz segundos=3.3 px=112.0 px_s=33.939393939394
+CHEGADA masculino 20 Hz 64 quadros passo_max=1.70001220703125 segundos=3.2 px=108.702393174171 px_s=33.9694978669286
+INTEGRAL masculino 30 Hz segundos=3.3 px=112.0 px_s=33.939393939394
+CHEGADA masculino 30 Hz 96 quadros passo_max=1.13336181640625 segundos=3.2 px=108.480845987797 px_s=33.9002643711865
+INTEGRAL masculino 60 Hz segundos=3.29999999999999 px=112.0 px_s=33.939393939394
+CHEGADA masculino 60 Hz 192 quadros passo_max=0.56666564941406 segundos=3.19999999999999 px=108.706507205963 px_s=33.9707835018636
+CONTINUIDADE_TEO_OK
