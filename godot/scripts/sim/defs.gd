@@ -156,6 +156,7 @@ const ITENS := {
 	"madeira": {"nome": "Madeira", "tipo": "material"},      # MM17-H1: galhadas da propriedade (rebrotam) ou serrada no Bento; sem venda
 	"pedra": {"nome": "Pedra", "tipo": "material"},          # MM17-H1: pedras soltas do terreno (removidas para sempre) ou cantaria do Bento; sem venda
 	"farinha": {"nome": "Farinha de mandioca", "tipo": "processado", "venda": 190},   # MM17-H1: Casa de Beneficiamento (ver data/projetos_propriedade.json)
+	"salicornia": {"nome":"Salicórnia","tipo":"coleta","venda":26},
 	"broa": {"nome": "Broa de milho", "tipo": "prato", "venda": 360, "comer": 48},
 	"fuba": {"nome": "Fubá de milho", "tipo": "processado", "venda": 150},
 	"achard": {"nome": "Achard de tomate", "tipo": "processado", "venda": 170},

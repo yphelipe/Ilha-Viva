@@ -41,6 +41,7 @@ var redes_view:=preload("res://scripts/world/casa_redes_view.gd").new()
 var oficios:=preload("res://scripts/world/oficios_view.gd").new()
 var feira_vila:=preload("res://scripts/world/feira_vila_view.gd").new()
 var triagem:=preload("res://scripts/world/triagem_pomar_view.gd").new()
+var mangue_view:=preload("res://scripts/world/mangue_view.gd").new()
 var viveiro_view:=preload("res://scripts/world/viveiro_view.gd").new()
 const LuzesLocais = preload("res://scripts/world/luzes_locais.gd")
 const NpcTint = preload("res://scripts/world/npc_tint.gd")
@@ -342,6 +343,9 @@ func iniciar(s: Object) -> void:
 		if spec.is_empty():
 			continue
 		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
+		if o.id=="bambu_v2":
+			# Mesmo pé de colisão. A touceira baixa abre a vista das pás.
+			tx=Art.tex("sprites/oficio_mangue_bambuzal")
 		if o.id=="mercearia":
 			tx=preload("res://scripts/world/oficios_art.gd").new().venda(tx)
 		elif o.id=="placa":
@@ -369,6 +373,9 @@ func iniciar(s: Object) -> void:
 		sp.y_sort_enabled = false
 		if not capim_pomar:
 			_variar(sp, o, w)
+		if o.id=="vtaboa4":
+			# Junco sem bloqueio, no remanso ao sul do eixo.
+			sp.position+=Vector2(-17,14)
 		if o.has("flip"):
 			sp.flip_h = bool(o.flip)
 		if o.has("tom"):
@@ -450,6 +457,7 @@ func iniciar(s: Object) -> void:
 	_servico.montar(mundo, terreno, _acabamentos(), sim.lay)
 	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
 	viveiro_view.montar(mundo,terreno,objetos_nodes)
+	if sim.lay.mundo.destinos.has("mangue"): mangue_view.montar(self)
 	mares_view.montar(mundo,terreno,objetos_nodes)
 	if objetos_nodes.has("casa_teo") and objetos_nodes.has("oficina"):
 		quintais.montar(self)
@@ -1363,6 +1371,7 @@ func atualizar(dt: float) -> void:
 	varanda.atualizar(sim,_exterior_visivel())
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
+	if _exterior_visivel(): mangue_view.atualizar(sim,dt)
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)
@@ -1650,6 +1659,7 @@ func mostrar_local(loc: String) -> void:
 	varanda.atualizar(sim,exterior)
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
+	if _exterior_visivel(): mangue_view.atualizar(sim,0.0)
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)

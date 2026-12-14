@@ -27,7 +27,7 @@ def verificar():
             lote = sala.get("lotes", {}).get(nome, sala["lote"])
             chave = f"{lote}_oficio_{sala['id']}_{nome}"
             assert chave not in pedidos
-            pedidos[chave] = (w, h)
+            pedidos[chave] = ((w, h), sala.get("categorias", {}).get(nome, "arquitetura"))
     entradas = [e for e in ledger["entries"] if "_oficio_" in e["id"]]
     assert len(entradas) == len(pedidos)
     por_sala = Counter()
@@ -36,7 +36,7 @@ def verificar():
     anterior = 720.6
     for e in entradas:
         chave = e["id"]
-        dimensoes = pedidos.pop(chave)
+        dimensoes, categoria = pedidos.pop(chave)
         resposta = ler(RECIBOS / (chave + ".json"))
         assert math.isclose(anterior, e["balance_before"])
         anterior = e["balance_after"]
@@ -46,7 +46,7 @@ def verificar():
             assert chave == "H3_oficio_remendos_piso" and not associados
             assert e["actual"] == 0 and resposta == {"raw": "Internal Server Error"}
             continue
-        assert e["status"] == "settled" and e["category"] == "arquitetura"
+        assert e["status"] == "settled" and e["category"] == categoria
         assert resposta["usage"]["generations"] == e["actual"] == 1
         [ativo] = associados
         assert e["job_id"] == ativo["pixellab_job"] == chave + ":sync"
@@ -94,7 +94,7 @@ def pacote(arquivo):
     m = ler(ROOT / "godot/art/MANIFEST.json")["assets"]
     fontes = {"res://art/"+k+".png" for k, a in m.items()
               if k.startswith("sprites/oficio_") and "_oficio_" in a["ledger_id"]}
-    assert len(fontes) == 106
+    assert len(fontes) == 115
     resumo = {}
     with ZipFile(arquivo) as z:
         imports = {"res://" + k[7:-7] for k in z.namelist()

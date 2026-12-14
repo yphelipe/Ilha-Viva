@@ -26918,6 +26918,190 @@
     "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a rua"
    },
    "selecao_oficios": "Jogo"
+  },
+  "candidatos/oficios_exclusivos/oficio_mangue_salicornia": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_mangue_salicornia.png",
+   "w": 22,
+   "h": 28,
+   "sha256": "5a4c27945129d260c8a8503d7cf3f74f6e3035884a8834ae39f16c3b890db4fd",
+   "pixellab_job": "H3_oficio_mangue_salicornia:sync",
+   "ledger_id": "H3_oficio_mangue_salicornia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "Small tuft of succulent glasswort with segmented finger like bright green stems tipped ruby red, in a low cluster. Salic",
+   "selecao_oficios": "Fora do jogo. Ver revisão por peça em Obsidian/RAIZES_E_MEL.md."
+  },
+  "sprites/oficio_mangue_bambuzal": {
+   "file": "godot/art/sprites/oficio_mangue_bambuzal.png",
+   "w": 15,
+   "h": 21,
+   "sha256": "7ab6a10b76739c16931aa7232f22db22095c09986518132f683dde47bff61430",
+   "pixellab_job": "H3_oficio_mangue_bambuzal:sync",
+   "ledger_id": "H3_oficio_mangue_bambuzal",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One small low clump of recently cut river bamboo. Several short green jointed shoots of different heights, fan of lanceo",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_chama": {
+   "file": "godot/art/sprites/oficio_mangue_chama.png",
+   "w": 18,
+   "h": 14,
+   "sha256": "ec5f8b2b026a3fa7e1ab807a893d1ebfb2848d86916220bf884ef66fc8ed7a61",
+   "pixellab_job": "H3_oficio_mangue_chama:sync",
+   "ledger_id": "H3_oficio_mangue_chama",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single tiny male fiddler crab of Madagascar, coral orange and auburn shell with one oversized raised ivory white and r",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_lodo": {
+   "file": "godot/art/sprites/oficio_mangue_lodo.png",
+   "w": 42,
+   "h": 24,
+   "sha256": "9c62d71e5b2696a1b30c65100a4f9ba1f1ae8c38f913ce072adb75d8863c6445",
+   "pixellab_job": "H3_oficio_mangue_lodo:sync",
+   "ledger_id": "H3_oficio_mangue_lodo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One broad irregular flat patch of intertidal olive brown silty mudflat with three small purple oyster shells and subtle ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_passarela": {
+   "file": "godot/art/sprites/oficio_mangue_passarela.png",
+   "w": 52,
+   "h": 23,
+   "sha256": "2039b1287901294758f47bb8acf64c19065154eb62db94c8cc0f942f1e334320",
+   "pixellab_job": "H3_oficio_mangue_passarela:sync",
+   "ledger_id": "H3_oficio_mangue_passarela",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Straight narrow horizontal footbridge section seen from slightly above. Worn honey tropical wooden planks laid side by s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_pontal": {
+   "file": "godot/art/sprites/oficio_mangue_pontal.png",
+   "w": 16,
+   "h": 27,
+   "sha256": "26b84a9b4e75a3e9cb24056b09e5934891007f70e5d91e119b1542dcc0d46f20",
+   "pixellab_job": "H3_oficio_mangue_pontal:sync",
+   "ledger_id": "H3_oficio_mangue_pontal",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single short mangrove boardwalk marker post. Rough weathered dark wood with two horizontal bands of turquoise blue and",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_ramo": {
+   "file": "godot/art/sprites/oficio_mangue_ramo.png",
+   "w": 20,
+   "h": 20,
+   "sha256": "777b499d52b782876aa7ba4e5e66743b1c084a2b9cd0c1c36a9f2056e62e9f5a",
+   "pixellab_job": "H3_oficio_mangue_ramo:sync",
+   "ledger_id": "H3_oficio_mangue_ramo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One small bundle of fresh glasswort herbs tied with thin yellow raffia. Short juicy green stems with red tips. Clear dia",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_rizofora": {
+   "file": "godot/art/sprites/oficio_mangue_rizofora.png",
+   "w": 50,
+   "h": 59,
+   "sha256": "a92d5f6ecfbd1d5fbd7e0c935ff6966b268aa2850846a69d69ebfb73a6b8a383",
+   "pixellab_job": "H3_oficio_mangue_rizofora:sync",
+   "ledger_id": "H3_oficio_mangue_rizofora",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Madagascar red mangrove tree with many distinct arching stilt roots like long fingers branching from two reddish twisted",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_suculenta": {
+   "file": "godot/art/sprites/oficio_mangue_suculenta.png",
+   "w": 18,
+   "h": 23,
+   "sha256": "c8c51d6d2e7db5b7035b676c7e0ccd0c54e536a389473aa826d83a1d6a3174a6",
+   "pixellab_job": "H3_oficio_mangue_suculenta:sync",
+   "ledger_id": "H3_oficio_mangue_suculenta",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One tiny thick green branching saltwort succulent, a dozen short forked finger tips outlined against transparency. Ruby ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mangue_toiceira": {
+   "file": "godot/art/sprites/oficio_mangue_toiceira.png",
+   "w": 35,
+   "h": 44,
+   "sha256": "fbeba668a7f228f60af0ff1bd7be2b68d72bc3aae05e61add94025921d6016c3",
+   "pixellab_job": "H3_oficio_mangue_toiceira:sync",
+   "ledger_id": "H3_oficio_mangue_toiceira",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Young black mangrove clump, two crooked pale trunks, three uneven sprays of small dark green leaves with pale yellow tip",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · 10/18/30/46/50/62/64/70/77/83. Escala do avatar e leitura na rua. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/RAIZES_E_MEL.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mangue"
+   },
+   "selecao_oficios": "Jogo"
   }
  },
  "verificacao_mm27": {

@@ -36,12 +36,14 @@ def preparar(sala, item):
         for x in range(0,w,16):
             for y in range(0,h,16):
                 formas.append(("#cb8662" if (x+y)%32 else "#c88160",[x+1,y+1,x+15,y+15]))
-    return dict(rid=rid, w=w, h=h, fam="objeto", cat="arquitetura", lot=lot,
-                desc=descricao, seed=seed, superficie=plano, mobiliario_vila=not plano,
+    categoria=sala.get("categorias",{}).get(nome,"arquitetura")
+    frontal=categoria=="arquitetura" and not plano
+    return dict(rid=rid, w=w, h=h, fam="objeto", cat=categoria, lot=lot,
+                desc=descricao, seed=seed, superficie=plano, mobiliario_vila=frontal,
                 init_ref=guia(rid,(w,h),formas) if formas else None, init_strength={"lajota":134,"abobada":39,"expositor":41,"terracota":68}.get(nome,sala.get("forca",{}).get(nome,105)),
                 view="low top-down" if nome in ("ardosia","gres","arenito","piso_ceramico","conves","piso","ladrilho","terracota","lajota") else "side",
-                paleta=PALETA, destino=DESTINO,
-                negativo="characters, furniture, sky, frame, border, cast shadows, horizon, text, perspective lines" if plano else pl_metodo.NEGATIVO_VILA+", letters, floating feet",
+                paleta=PALETA if categoria=="arquitetura" else None, destino=DESTINO,
+                negativo="characters, furniture, sky, frame, border, cast shadows, horizon, text, perspective lines" if plano else (pl_metodo.NEGATIVO_VILA+", letters, floating feet" if frontal else "labels, text, frames, lettering, solid background, clouds, sky"),
                 shading="detailed shading",detail="highly detailed")
 
 

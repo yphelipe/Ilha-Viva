@@ -5,7 +5,7 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 	"praca":"Quadro","nascente":"Nascente","pasto":"Terras do sul","estrada":"Estrada",
 	"clareira":"Clareira","lago":"Lago da mata","enseada":"Enseada","acampamento":"Acampamento",
 	"pedral":"Pedral","barril":"Barril","banco":"Banco da mata",
-	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","pomar":"Pomar do sul","cozinha":"Cozinha da praça",
+	"rancho":"Rancho da Foz","fonte":"Fonte do vale","curva":"Curva do rio","foz":"Foz","mangue":"Raízes da Foz","salina":"Banco da salicórnia","pomar":"Pomar do sul","cozinha":"Cozinha da praça",
 	"travessia":"Travessia alta","viveiro":"Viveiro da Foz","entregas":"Entregas da Foz",
 	"baixio":"Baixio","banca_mares":"Banca da feira","mesa_mares":"Mesa da maré",
 	"casa_redes":"Casa das Redes","secador":"Secador do cais",

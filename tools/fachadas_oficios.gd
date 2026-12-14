@@ -33,7 +33,7 @@ func rodar():
 	await continuar_slot()
 	await create_timer(0.55).timeout
 	for o in [["venda",50,18],["padaria",58,27],["moinho",75,7],["oficina",69,18],["casa",60,11],["quarto",4,7]]:
-		if OS.get_environment("PORTAS_CURTO")=="1" and o[0]!="quarto": continue
+		if OS.get_environment("PORTAS_CURTO")=="1" and o[0] not in ["quarto","moinho","padaria"]: continue
 		for turno in ["sol","chuva","noite"]:
 			await vista(o[0]+"_"+turno,"teo" if o[0]=="quarto" else "fazenda",F._centro(Vector2i(o[1],o[2])),1260 if turno=="noite" else 720,"chuva" if turno=="chuva" else "sol")
 	var q=m.world.quintais.quadra

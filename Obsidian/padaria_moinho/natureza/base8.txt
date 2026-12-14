@@ -1,0 +1,58 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+livre_fora (125, 15) piso=g gatilho=
+livre_fora (28, 17) piso=g gatilho=
+livre_fora (103, 29) piso=g gatilho=
+livre_fora (101, 32) piso=g gatilho=
+livre_fora (100, 33) piso=g gatilho=
+BASE_PESCADORES 128x72 inicio=(7, 9) dia=1 clima=sol conectadas=5466 agua=2727 solidos_secos=1008 livres_fora_da_busca=15 portas=10
+MALHA_MM49 antes=4693 depois=4691 solidos=851->853
+MALHA_MM45 antigas=4044 pontes=6 costa=337
+MALHA_MM47 anteriores=4387 feira=212
+MALHA_MM48 anteriores=4599 redes=94
+MALHA_PONTA_E_CABO elos=31 celulas=933 objetos=85 destinos=38 caminho=5466
+MALHA_BROA antes=5466 menos=49 mais=5 agora=5422
+MALHA_MANGUE antes=5422 atual=5475
+foz_diario (20, 53) guia=63 caminhada=63
+entrada_rancho (37, 51) guia=72 caminhada=72
+entrada_pomar (24, 53) guia=61 caminhada=61
+rancho (44, 45) guia=73 caminhada=73
+foz (20, 52) guia=62 caminhada=62
+pomar (19, 41) guia=50 caminhada=50
+travessia (37, 58) guia=79 caminhada=79
+viveiro (27, 65) guia=76 caminhada=76
+entregas (33, 65) guia=82 caminhada=82
+baixio (59, 62) guia=105 caminhada=105
+banca_mares (66, 65) guia=115 caminhada=115
+mesa_mares (74, 61) guia=121 caminhada=121
+casa_redes (88, 63) guia=135 caminhada=135
+ponta (102, 60) guia=152 caminhada=152
+mirante (110, 56) guia=164 caminhada=164
+bosque_ponta (110, 65) guia=159 caminhada=159
+tinturaria (101, 42) guia=209 caminhada=209
+ponte_fibras (95, 42) guia=215 caminhada=215
+secagem (85, 42) guia=225 caminhada=225
+trancado (73, 48) guia=243 caminhada=243
+juncal (80, 50) guia=238 caminhada=238
+moinho (75, 8) guia=79 caminhada=79
+padaria (58, 28) guia=70 caminhada=70
+mangue (14, 57) guia=67 caminhada=67
+salina (6, 61) guia=79 caminhada=79
+rancho ate (37, 51) guia=13
+pomar ate (24, 53) guia=17
+foz_diario ate (24, 53) guia=4
+entrada_pomar ate (37, 51) guia=17
+margem (36, 51) piso=g objeto= livre=true agua_ao_sul=true
+margem (37, 51) piso=g objeto= livre=true agua_ao_sul=false
+margem (38, 51) piso=g objeto= livre=true agua_ao_sul=true
+Sul de (37, 51) agua_consecutiva=0
+margem (23, 53) piso=g objeto= livre=true agua_ao_sul=true
+margem (24, 53) piso=p objeto= livre=true agua_ao_sul=false
+margem (25, 53) piso=g objeto=vs_baixo_25_53 livre=true agua_ao_sul=true
+Sul de (24, 53) agua_consecutiva=0
+referencia (20, 51) piso=g objeto=vs_foz bloqueada=true
+referencia (20, 54) piso=w objeto= bloqueada=true
+referencia (27, 51) piso=g objeto=vs_copa_27_51 bloqueada=true
+referencia (33, 51) piso=g objeto=vs_copa_33_51 bloqueada=true
+referencia (41, 47) piso=g objeto=vs_descanso bloqueada=true
+BASE_COSTA_FIM falhas=0

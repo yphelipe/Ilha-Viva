@@ -2266,6 +2266,105 @@
     44
    ],
    "exemplo": "rua · veio no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_bambuzal": {
+   "h": [
+    21,
+    21
+   ],
+   "w": [
+    15,
+    15
+   ],
+   "exemplo": "mangue · bambuzal no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_chama": {
+   "h": [
+    14,
+    14
+   ],
+   "w": [
+    18,
+    18
+   ],
+   "exemplo": "mangue · chama no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_lodo": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    42,
+    42
+   ],
+   "exemplo": "mangue · lodo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_passarela": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    52,
+    52
+   ],
+   "exemplo": "mangue · passarela no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_pontal": {
+   "h": [
+    27,
+    27
+   ],
+   "w": [
+    16,
+    16
+   ],
+   "exemplo": "mangue · pontal no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_ramo": {
+   "h": [
+    20,
+    20
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "mangue · ramo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_rizofora": {
+   "h": [
+    59,
+    59
+   ],
+   "w": [
+    50,
+    50
+   ],
+   "exemplo": "mangue · rizofora no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_suculenta": {
+   "h": [
+    23,
+    23
+   ],
+   "w": [
+    18,
+    18
+   ],
+   "exemplo": "mangue · suculenta no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mangue_toiceira": {
+   "h": [
+    44,
+    44
+   ],
+   "w": [
+    35,
+    35
+   ],
+   "exemplo": "mangue · toiceira no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -2701,7 +2800,16 @@
   "sprites/oficio_rua_tina": "oficio_rua_tina",
   "sprites/oficio_rua_tornos": "oficio_rua_tornos",
   "sprites/oficio_rua_varanda": "oficio_rua_varanda",
-  "sprites/oficio_rua_veio": "oficio_rua_veio"
+  "sprites/oficio_rua_veio": "oficio_rua_veio",
+  "sprites/oficio_mangue_bambuzal": "oficio_mangue_bambuzal",
+  "sprites/oficio_mangue_chama": "oficio_mangue_chama",
+  "sprites/oficio_mangue_lodo": "oficio_mangue_lodo",
+  "sprites/oficio_mangue_passarela": "oficio_mangue_passarela",
+  "sprites/oficio_mangue_pontal": "oficio_mangue_pontal",
+  "sprites/oficio_mangue_ramo": "oficio_mangue_ramo",
+  "sprites/oficio_mangue_rizofora": "oficio_mangue_rizofora",
+  "sprites/oficio_mangue_suculenta": "oficio_mangue_suculenta",
+  "sprites/oficio_mangue_toiceira": "oficio_mangue_toiceira"
  },
  "regras": {
   "crescimento_monotonico": [

@@ -5,6 +5,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
+const Natureza=preload("res://scripts/sim/rotas_natureza.gd")
 const Broa=preload("res://scripts/sim/broa.gd")
 const RedesTeo=preload("res://scripts/sim/pescadores.gd")
 const Fibras=preload("res://scripts/sim/fibras.gd")
@@ -940,6 +941,9 @@ func vao_ocupado() -> bool:
 
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
+	if loc=="fazenda" and (c==Natureza.LOJA or c in Natureza.RAMOS):
+		var regional:=Natureza.contexto(self,c)
+		if not regional.is_empty(): return regional
 	if loc in ["padaria","moinho"] or (loc=="fazenda" and c==Broa.FEIRA):
 		var forno:=Broa.contexto(self,c)
 		if not forno.is_empty(): return forno
@@ -1451,6 +1455,7 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo=="natureza": return Natureza.usar(self,ctx)
 	if tipo=="broa": return Broa.usar(self,ctx)
 	if tipo=="reparo": return RedesTeo.usar(self,ctx)
 	if tipo=="fibras": return Fibras.usar(self,ctx)
@@ -3164,6 +3169,7 @@ static func validar(d: Variant) -> String:
 		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
+	if not Natureza.validar(dados,int(d.dia)): return "estado do mangue inválido"
 	if not Broa.validar(dados): return "fornada inválida"
 	if not RedesTeo.validar(dados): return "estado da rede inválido"
 	if not Fibras.validar(dados,int(d.dia)): return "encomenda de fibras inválida"

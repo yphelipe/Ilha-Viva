@@ -114,7 +114,12 @@ func montar(w:Object):
 	bancadas=[teo,oficina,corpo(w,"moinho"),corpo(w,"padaria")]
 	var padaria:=corpo(w,"padaria")
 	postigo=anexar(padaria,"oficio_rua_postigo",12,-31)
-	fornada=anexar(padaria,"oficio_rua_fornada",37,-20)
+	# O balcão da fornada avança cinco pixels a partir do rodapé.
+	# A sombra cai sobre a pedra, separada das fatias na vitrine.
+	fornada=anexar(padaria,"oficio_rua_fornada",50,-15)
+	var sombra:=preload("res://scripts/world/sombra.gd").new(14,4,0.49)
+	sombra.position=Vector2(11,18)
+	fornada.add_child(sombra)
 	anexar(padaria,"oficio_rua_manjerona",0,-24)
 	anexar(teo,"oficio_rua_cordame",1,-28)
 	var moinho:=corpo(w,"moinho")

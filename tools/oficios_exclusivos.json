@@ -15058,5 +15058,413 @@
     ]
    ]
   }
+ },
+ {
+  "id": "mangue",
+  "lote": "H3",
+  "pecas": [
+   [
+    "rizofora",
+    62,
+    70,
+    "árvore de mangue vermelho e raízes sobre o canal",
+    "Madagascar red mangrove tree with many distinct arching stilt roots like long fingers branching from two reddish twisted trunks. Air gaps between roots. Low asymmetric umbrella of glossy green oval foliage, light mint and deep petrol shade. Tiny hanging long propagules. Whole tree, no ground, no water. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832100
+   ],
+   [
+    "passarela",
+    56,
+    36,
+    "trecho de passarela nativa de 3 células, sobre canal",
+    "Straight narrow horizontal footbridge section seen from slightly above. Worn honey tropical wooden planks laid side by side, visible dark gaps, sturdy side beam underneath, few nailheads. Horizontal rectangular shape, no railing or background. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832101
+   ],
+   [
+    "lodo",
+    46,
+    32,
+    "bancos entre canais à vazante",
+    "One broad irregular flat patch of intertidal olive brown silty mudflat with three small purple oyster shells and subtle scattered blue glints in wet mud, viewed from above. Thin ragged dark edge. No square tile, no grass or background. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832102
+   ],
+   [
+    "chama",
+    32,
+    32,
+    "chama-maré, pinça assimétrica, borda do lodo",
+    "A single tiny male fiddler crab of Madagascar, coral orange and auburn shell with one oversized raised ivory white and red claw and one tiny claw. Two dark eyes on stalks, sideways jointed legs. Small compact 16 pixel creature centered, no sand or background. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832103
+   ],
+   [
+    "salicornia",
+    32,
+    32,
+    "brotos comestíveis de salicórnia",
+    "Small tuft of succulent glasswort with segmented finger like bright green stems tipped ruby red, in a low cluster. Salicornia salt marsh plant. No pot, no soil or background. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832104
+   ],
+   [
+    "ramo",
+    32,
+    32,
+    "molho salgado para levar à feira",
+    "One small bundle of fresh glasswort herbs tied with thin yellow raffia. Short juicy green stems with red tips. Clear diagonal silhouette. No background, no ground. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832105
+   ],
+   [
+    "toiceira",
+    42,
+    50,
+    "rebentos baixos para a orla de mangue",
+    "Young black mangrove clump, two crooked pale trunks, three uneven sprays of small dark green leaves with pale yellow tips, pointed breathing roots clustered underneath. No background. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832106
+   ],
+   [
+    "pontal",
+    34,
+    36,
+    "moirão das curvas e leitor de maré",
+    "A single short mangrove boardwalk marker post. Rough weathered dark wood with two horizontal bands of turquoise blue and ochre, loop of beige rope and small brass cleat. No text or ground. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    832107
+   ],
+   [
+    "bambuzal",
+    42,
+    26,
+    "perfil de bambu baixo ao sul do eixo do moinho",
+    "One small low clump of recently cut river bamboo. Several short green jointed shoots of different heights, fan of lanceolate leaves extending on the right. Shaded emerald with bright lime leaf edges. No dirt or pot. Very squat silhouette. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832108
+   ],
+   [
+    "suculenta",
+    32,
+    32,
+    "salicórnia ramificada, duas moitas emersas",
+    "One tiny thick green branching saltwort succulent, a dozen short forked finger tips outlined against transparency. Ruby accents on fork tips. Rounded jade green tufts. No wheat, no flowers or spikes. Wide squat silhouette. Crisp single pixel edges, golden daylight upper left, cool occlusion shadow. Transparent surroundings.",
+    832109
+   ]
+  ],
+  "categorias": {
+   "rizofora": "vegetacao_terreno",
+   "passarela": "arquitetura",
+   "lodo": "vegetacao_terreno",
+   "chama": "fauna",
+   "salicornia": "vegetacao_terreno",
+   "ramo": "objetos_ui",
+   "toiceira": "vegetacao_terreno",
+   "pontal": "arquitetura",
+   "bambuzal": "vegetacao_terreno",
+   "suculenta": "vegetacao_terreno"
+  },
+  "forca": {
+   "rizofora": 30,
+   "passarela": 48,
+   "lodo": 30,
+   "chama": 55,
+   "salicornia": 43,
+   "ramo": 52,
+   "toiceira": 30,
+   "pontal": 48,
+   "bambuzal": 43,
+   "suculenta": 29
+  },
+  "guias": {
+   "rizofora": [],
+   "passarela": [
+    [
+     "#613723",
+     [
+      2,
+      7,
+      53,
+      30
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      3,
+      6,
+      8,
+      24
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      9,
+      6,
+      14,
+      24
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      15,
+      6,
+      20,
+      24
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      21,
+      6,
+      26,
+      24
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      27,
+      6,
+      32,
+      24
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      33,
+      6,
+      38,
+      24
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      39,
+      6,
+      44,
+      24
+     ]
+    ],
+    [
+     "#b57540",
+     [
+      45,
+      6,
+      50,
+      24
+     ]
+    ]
+   ],
+   "lodo": [],
+   "chama": [
+    [
+     "#ab442b",
+     [
+      10,
+      14,
+      21,
+      19
+     ]
+    ],
+    [
+     "#d04423",
+     [
+      7,
+      11,
+      11,
+      15
+     ]
+    ],
+    [
+     "#dfa252",
+     [
+      6,
+      9,
+      12,
+      12
+     ]
+    ],
+    [
+     "#643329",
+     [
+      8,
+      19,
+      22,
+      21
+     ]
+    ]
+   ],
+   "salicornia": [
+    [
+     "#3e6934",
+     [
+      9,
+      18,
+      22,
+      25
+     ]
+    ],
+    [
+     "#578b35",
+     [
+      11,
+      11,
+      14,
+      22
+     ]
+    ],
+    [
+     "#a83821",
+     [
+      11,
+      9,
+      14,
+      11
+     ]
+    ],
+    [
+     "#51822d",
+     [
+      19,
+      15,
+      23,
+      24
+     ]
+    ]
+   ],
+   "ramo": [
+    [
+     "#367540",
+     [
+      10,
+      11,
+      21,
+      25
+     ]
+    ],
+    [
+     "#dbb05c",
+     [
+      10,
+      19,
+      21,
+      21
+     ]
+    ],
+    [
+     "#a7462b",
+     [
+      13,
+      7,
+      16,
+      11
+     ]
+    ]
+   ],
+   "toiceira": [],
+   "pontal": [
+    [
+     "#794926",
+     [
+      11,
+      5,
+      22,
+      31
+     ]
+    ],
+    [
+     "#3a6f69",
+     [
+      10,
+      10,
+      23,
+      14
+     ]
+    ],
+    [
+     "#de9b4d",
+     [
+      10,
+      16,
+      23,
+      19
+     ]
+    ]
+   ],
+   "bambuzal": [
+    [
+     "#315533",
+     [
+      11,
+      15,
+      33,
+      22
+     ]
+    ],
+    [
+     "#638638",
+     [
+      15,
+      9,
+      17,
+      21
+     ]
+    ],
+    [
+     "#648846",
+     [
+      22,
+      13,
+      25,
+      22
+     ]
+    ],
+    [
+     "#526d3a",
+     [
+      25,
+      8,
+      36,
+      14
+     ]
+    ]
+   ],
+   "suculenta": [
+    [
+     "#366042",
+     [
+      6,
+      16,
+      24,
+      25
+     ]
+    ],
+    [
+     "#508933",
+     [
+      9,
+      12,
+      13,
+      21
+     ]
+    ],
+    [
+     "#4b9836",
+     [
+      16,
+      9,
+      18,
+      16
+     ]
+    ],
+    [
+     "#59923d",
+     [
+      22,
+      13,
+      26,
+      19
+     ]
+    ]
+   ]
+  }
  }
 ]

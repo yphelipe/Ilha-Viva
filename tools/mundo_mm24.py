@@ -46,6 +46,9 @@ def compilar(d):
             if c not in permitidas or c in vistos:
                 continue
             vistos[c] = chave
+            # Canal do mangue. As estacas deixam a água do estuário circular.
+            if sul and chave=="S" and c==(16,55) and d["rows"][55][17:19]=="pp":
+                fila.append(((19,55),chave))
             # A maré cruza por baixo da passagem alta. O topo permanece
             # piso caminhável, sem pescar nem abastecer no meio da ponte.
             if sul and chave == 'S' and c == (38,54) and d['rows'][54][37] == 'p':
@@ -86,6 +89,9 @@ def compilar(d):
     for sede in ("padaria","moinho"):
         if sede in d.get("salas",{}):
             destinos[sede]=d["salas"][sede]["fora"]
+    if sul and d["rows"][57][11]=="p":
+        from rotas_natureza import MANGUE
+        destinos.update(MANGUE)
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))

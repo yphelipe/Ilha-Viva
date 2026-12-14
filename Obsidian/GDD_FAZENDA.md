@@ -909,3 +909,7 @@ O toldo terracota, a porta escura e a balança identificam Lúcia na chuva. O li
 ## Rua dos ofícios • 14/12/2026
 
 [Plantas, vistas e extrato](FACHADAS_OFICIOS.md). Às 22h a padaria baixa a veneziana. Uma broa na janela e o saco de fubá sob a calha indicam lotes prontos. A corrente ainda gira a roda vazia, que acelera ao moer. O painel de Bento acompanha o turno das 7h às 18h. Na casa de Teo o varal acompanha a chuva, a retirada e a entrega da rede. Na alcova a candeia ilumina apenas a cabeceira ao anoitecer. São sinais dos estados salvos de produção, tempo e encomenda. Não criam estoque ou interação duplicada.
+
+## Raízes da Foz
+
+A oeste da Foz há 53 novas células de ilhotas de maré e tabuado. Duas passarelas chegam às raízes e ao banco de salicórnia em ambas as marés. Com a mão, colher um ramo por banco entre 6h e 12h ou a partir das 18h. Entregar dois na sacaria à esquerda da porta de Lúcia, das 8h às 20h, por 96 moedas uma vez por dia. O chama-maré aparece na vazante e se recolhe com a aproximação. [Capturas e testes das rotas](RAIZES_E_MEL.md).
