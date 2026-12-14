@@ -265,6 +265,17 @@ func ativas(sim: Object) -> Array:
 					texto = "Galinheiro vazio: encomende uma galinha na mercearia da Lúcia e colha o primeiro ovo."
 				else:
 					texto = "Galinheiro vazio: reserve moedas para ração antes de encomendar a galinha na mercearia da Lúcia."
+			if m.id == "galinheiro" and sim.galinhas > 0 and sim.ovos_prontos == 0:
+				if sim.alimentadas >= sim.galinhas:
+					texto = "Galinhas alimentadas. Amanhã, procure o primeiro ovo na porta do galinheiro."
+				elif int(sim.inv.get("racao",0)) >= Defs.RACAO_POR_GALINHA:
+					texto = "Use a mão no cocho entre as portas do galinheiro para dar ração. Volte pela manhã."
+				elif int(sim.entregas.get("racao",0)) > 0:
+					texto = "Ração a caminho. Amanhã, use a mão no cocho entre as portas do galinheiro."
+				elif not cumprida("colheita"):
+					texto = "Sem ração? Colha 3 nabos e use a recompensa na mercearia da Lúcia. Ou faça ração com nabo e flor."
+				else:
+					texto = "Compre ração na mercearia da Lúcia ou prepare a sua com um nabo e uma flor."
 			if m.id == "chegada" and Origens.guiada(sim):
 				texto = Origens.primeiro_passo(sim)
 			out.append({"id": m.id, "titulo": titulo, "texto": texto, "atual": mini(valor(sim, String(m.chave)), int(m.min)), "meta": int(m.min)})
