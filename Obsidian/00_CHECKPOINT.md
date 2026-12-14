@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## G2-B | Quadra em rascunho · 14/12/2026
+
+[Issue #23](https://github.com/yphelipe/Ilha-Viva/issues/23) · [Comparações, filme, testes e pendências](G2B_QUADRA_VILA.md). Branch `novo-rpg/g2b-quadra-vila` sobre `c020823`, jogo `a12aabe`, ensaios `3d58400`. Loja, pesca, oficina e praça conectadas pelo guia em quatro pontos físicos. Duas rotas com compra, encomenda, conversa e reabertura no Godot 4.6.3. Zero crédito gasto. Versão de teste 0.1.62-debug. Conferir as execuções do SHA publicado e o APK na PR em rascunho. Não integrar antes do aceite de G1, análise de #22 e revisão visual do conjunto.
+
 ## G1 direção | Polimento candidato da restinga · 14/12/2026 BRT
 
 **Retomada prioritária:** [revisão visual de direção](G1_REVISAO_DIRECAO_2026-12-14.md) e [issue #18](https://github.com/yphelipe/Ilha-Viva/issues/18). Branch `novo-rpg/g1-polimento-direcao`, derivada do G1 `a7a0950`. Foram ajustadas sinalização, densidade local e escolha de plantas costeiras; teste Godot e workflow configurados. **CI e inspeção Android deste polimento ainda não atestadas neste registro.** Não integrar sem prova e não liberar vila/interiores. A MM60 `c6c5d92` segue como base histórica de comparação; a MM62 de interiores está na PR #19 separada. Nenhuma arte nova ou crédito PixelLab.
