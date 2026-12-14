@@ -27,7 +27,9 @@ func visitar(pontos:Array):
 func rodar():
 	arquivo="user://arquitetura.json"
 	s=F.nova_carreira_configurada(F.Perfis.criar("vida_livre","classico",true))
-	s.avatar="feminino"
+	s.avatar=OS.get_environment("ROTA_AVATAR")
+	if s.avatar.is_empty(): s.avatar="feminino"
+	assert(s.avatar in ["feminino","masculino"])
 	assert(s.gold==250 and s.salvar(arquivo))
 	await continuar_slot()
 	if s.loc=="casa": await sair()
@@ -51,6 +53,9 @@ func rodar():
 	await registrar()
 	await mirar()
 	assert(s.contexto().tipo=="ler")
+	acao()
+	await quadros(6)
+	await gravar("carta_teo")
 	await eixo(Vector2.LEFT,1)
 	m.trajeto.planejar(s,Vector2i(1,3))
 	assert(m.trajeto.pontos.is_empty())
@@ -75,6 +80,32 @@ func rodar():
 	await visitar([[15,5],[20,6],[20,11],[20,6],[15,5],[11,7]])
 	await rua()
 	assert(s.gold==160 and s.inv.semente_nabo==17)
+	if OS.has_environment("VILA_NOITE"):
+		# A oficina fecha às 18h. Aguardar na próxima visita já no interior.
+		await trecho(Vector2i(69,19))
+		await entrar("oficina",7)
+		esperar(1130)
+		assert(s.vizinhos.residente("oficina").cell==Vector2i(20,5))
+		conferir_save()
+		await comparar("bento_noite")
+		await rua()
+		await trecho(Vector2i(60,12))
+		esperar(1280)
+		await entrar("teo",7)
+		assert(s.vizinhos.residente("teo").cell==Vector2i(12,6))
+		await comparar("teo_noite")
+		await eixo(Vector2.LEFT,1)
+		await entrar("remendos",8)
+		await comparar("galpao_noite")
+		analogico(Vector2.DOWN)
+		for i in 44:
+			await quadros(1)
+			if s.loc=="teo": break
+		soltar()
+		assert(s.loc=="teo")
+		await eixo(Vector2.DOWN,7)
+		await visitar([[4,7]])
+		await rua()
 	print("ARQUITETURA_OK")
 	await encerrar()
 	quit()
