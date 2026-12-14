@@ -18,9 +18,33 @@ func abrir(aba:String):
 	menu.abrir(s,ThemeDB.fallback_font,{})
 	menu._ir(aba)
 
+## O menu passa a paginar as rotas quando o mundo cresce.
+## Nunca assumir que um botao fora da pagina esta desabilitado ou ausente.
+func localizar_rota(id: String) -> Button:
+	assert(menu.aba == "rotas", "Rota consultada fora da lista")
+	# Voltar para a primeira pagina sem alterar o guia nem a simulacao.
+	for i in range(20):
+		var anterior: Button = menu.find_child("rotas_anterior",true,false) as Button
+		if anterior == null or anterior.disabled:
+			break
+		anterior.pressed.emit()
+	# Avancar usando os botoes reais do menu (inclusive na largura 585).
+	for i in range(20):
+		var alvo: Button = menu.find_child(id,true,false) as Button
+		if alvo != null:
+			return alvo
+		var proxima: Button = menu.find_child("rotas_proxima",true,false) as Button
+		if proxima == null or proxima.disabled:
+			break
+		proxima.pressed.emit()
+	return null
+
 func tocar(id:String,cancelar:=false):
-	var b:Button=menu.corpo.find_child(id,true,false)
-	assert(b!=null and not b.disabled,id)
+	var b:Button=localizar_rota(id) if id.begins_with("rota_") else menu.corpo.find_child(id,true,false) as Button
+	if b == null or b.disabled:
+		push_error("Botao nao acessivel na UI real: " + id)
+		quit(1)
+		return
 	var e:=InputEventScreenTouch.new()
 	e.position=b.size/2
 	e.pressed=true
