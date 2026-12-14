@@ -93,7 +93,17 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False):
         adb("shell", "input", "tap", 585, 232)
         time.sleep(9)
         if tinta:
-            foto(pasta, "faixa")
+            quadro = foto(pasta, "faixa")
+            # Mesmo centro no aparelho e na captura 2× do percurso. O HUD
+            # e os atores em movimento ficam fora da comparação de cenário.
+            from PIL import Image
+            ref = Image.open("Obsidian/tinturaria_cabo/fase5_2x.png").convert("RGB")
+            recorte = (308, 134, 650, 326)
+            valor = min(diferenca(ref.crop(recorte), quadro.crop((308+dx,134+dy,650+dx,326+dy)))
+                        for dx in range(6,13) for dy in range(-2,3))
+            condicao(valor < 22, f"Sala Android divergente, erro médio {valor:.2f}")
+            print(f"::notice title=Interior Android::Erro médio RGB {valor:.2f} da janela ao tear")
+            esperar("ILHA_VIVA_KANTO_VISIVEL")
             adb("shell", "input", "tap", 1090, 460)
             esperar("ILHA_VIVA_TINTURA +2 sementes")
             foto(pasta, "sementes")

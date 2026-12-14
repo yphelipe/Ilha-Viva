@@ -8,6 +8,7 @@ on:
       - novo-rpg/experimento-cabo-das-flores
       - novo-rpg/experimento-oficio-das-flores
       - novo-rpg/experimento-tinturaria
+      - novo-rpg/tinturaria-pixellab-cabo
   workflow_dispatch:
 permissions:
   contents: read

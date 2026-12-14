@@ -27,12 +27,17 @@ func _nova() -> RefCounted:
 ## para a prova MM49 sem apagar a expansao MM56 do jogo real.
 func _antes_da_ponta() -> RefCounted:
 	var s := _nova()
+	for id in ["panos_102","panos_104","panos_106","panos_105","panos_107","tinturaria"]:
+		var item:Dictionary=s.lay.objects.pop_back()
+		assert(item.id==id)
 	var cabo:=0
 	while String(s.lay.objects[-1].id).begins_with("cabo_"):
 		s.lay.objects.pop_back()
 		cabo+=1
 	assert(cabo==34)
 	var perfil := [
+		[35,99,106],[36,99,106],[37,99,106],[38,98,106],[39,98,107],
+		[40,98,108],[41,98,107],[42,99,107],[43,100,106],[44,102,104],
 		[38,113,117],[39,111,118],[40,109,121],[41,108,123],
 		[42,108,124],[43,109,125],[44,110,126],[45,111,126],
 		[46,113,125],[47,114,125],[48,114,124],[49,116,123],
@@ -57,7 +62,7 @@ func _antes_da_ponta() -> RefCounted:
 	while s.lay.objects.size() > 0 and String(s.lay.objects[-1].id).begins_with("pc_"):
 		s.lay.objects.pop_back()
 		retirados += 1
-	assert(restituidas == 322+189 and retirados == 18)
+	assert(restituidas == 322+189+83 and retirados == 18)
 	assert(s.lay.objects.size() == 943 and s.lay.objects[-1].id == "triagem_pomar")
 	s.lay._indexar()
 	return s
@@ -138,6 +143,8 @@ func _init() -> void:
 		var solidos_antes := 0
 		var solidos_mm55 := 0
 		var agua_mm55 := 0
+		var fora55:=0
+		var portas55:=0
 		var diferencas := 0
 		for y in range(s.lay.h):
 			for x in range(s.lay.w):
@@ -148,6 +155,10 @@ func _init() -> void:
 					agua_mm55 += 1
 				elif mm55.lay.bloqueada(cel):
 					solidos_mm55 += 1
+				elif not base.distancias.has(cel):
+					fora55+=1
+					var t:String=mm55.lay.gatilho(cel).get("tipo","")
+					if t=="entrar_casa" or t.begins_with("sala:"): portas55+=1
 				if s.lay.terreno(cel)!=mm55.lay.terreno(cel):
 					if mm55.lay.terreno(cel)!="w" or s.lay.terreno(cel) not in ["g","p"]:
 						falhas += 1
@@ -177,7 +188,7 @@ func _init() -> void:
 				pontes += 1
 		var antigas := anterior.distancias.size() - costa - pontes - feira - redes
 		print("MALHA_MM45 antigas=", antigas, " pontes=", pontes, " costa=", costa)
-		if antigas != 4044 or pontes != 6 or costa != 337 or fora != 12 or portas != 7:
+		if antigas != 4044 or pontes != 6 or costa != 337 or fora55 != 12 or portas55 != 7:
 			falhas += 1
 		print("MALHA_MM47 anteriores=", antigas + pontes + costa, " feira=", feira)
 		if antigas + pontes + costa != 4387 or feira != 212:
@@ -185,12 +196,16 @@ func _init() -> void:
 		print("MALHA_MM48 anteriores=", antigas + pontes + costa + feira, " redes=", redes)
 		if antigas + pontes + costa + feira != 4599 or redes != 94:
 			falhas += 1
-		if agua_mm55 + solidos_mm55 + fora + base.distancias.size() != 128*72:
+		if agua_mm55 + solidos_mm55 + fora55 + base.distancias.size() != 128*72:
 			falhas += 1
 		# Prova adicional da MM56, sem enfraquecer nenhum numero historico.
-		if diferencas!=322+189 or s.lay.objects.size()-mm55.lay.objects.size()!=18+34:
+		if diferencas!=322+189+83 or s.lay.objects.size()-mm55.lay.objects.size()!=18+34+6:
 			falhas += 1
-		for id in ["ponta","mirante","bosque_ponta","cabo"]:
+		if fora!=fora55+1 or portas!=portas55+1 or g.distancias.size()!=5208:
+			falhas += 1
+		if s.lay.gatilho(Vector2i(101,41)).get("tipo")!="sala:tinturaria":
+			falhas += 1
+		for id in ["ponta","mirante","bosque_ponta","cabo","tinturaria"]:
 			var xy: Array = s.lay.mundo.destinos[id]
 			if not g.distancias.has(Vector2i(int(xy[0]),int(xy[1]))):
 				falhas += 1
@@ -201,7 +216,7 @@ func _init() -> void:
 
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
 	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50, "travessia":79, "viveiro":76, "entregas":82, "baixio":105, "banca_mares":115, "mesa_mares":121}
-	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta"]:
+	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta", "tinturaria"]:
 		var xy: Array = s.lay.mundo.destinos[id]
 		pontos[id] = Vector2i(xy[0], xy[1])
 	for id in pontos:

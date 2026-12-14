@@ -18,7 +18,7 @@ class Parada(TestCase):
         def comando(*args):
             if args[0] == "logcat":
                 return "\n".join(logs).encode()
-            self.assertEqual(args[:7], ("shell", "input", "swipe", 104, 360, 104, 504))
+            self.assertEqual(args[:7], ("shell", "input", "swipe", 104, 384, 104, 504))
             movimentos.append(args[-1])
             y, linha = posicoes[len(movimentos)-1]
             if linha:
@@ -148,6 +148,9 @@ class Parada(TestCase):
     def test_paradas_reais(self):
         for y in (174.58, 168.18, 175.123):
             self.assertEqual(self.simular([(y, 11), (215, 14)]), [1450, 900])
+
+    def test_paradas_tinturaria(self):
+        self.assertEqual(self.simular([(171.718, 11), (174.075, 11), (233, 15)]), [1450, 900, 1250])
 
     def test_amostra_antiga_nao_autoriza_cultivo(self):
         with self.assertRaisesRegex(AssertionError, "confirmação"):

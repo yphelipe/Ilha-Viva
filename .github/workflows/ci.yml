@@ -68,6 +68,8 @@ jobs:
         run: python tools/check_composicao.py
       - name: Regua de escala (faixas por classe, crescimento das culturas)
         run: python tools/check_escala.py
+      - name: Tinturaria | Dimensões alfa, apoios e recibos
+        run: python -B tools/check_tinturaria.py
       - name: Barreira de escala dos personagens (idle e caminhada; envelopes de acao)
         run: python tools/check_personagens.py
       - name: Metodo de geracao PixelLab (validacao pre-pagamento, dry-run, verificador; sem rede nem creditos)
@@ -934,6 +936,7 @@ jobs:
           XDG_DATA_HOME="$(mktemp -d)" timeout 100 "$GODOT" --headless --path godot -s "$PWD/tools/gesto_canteiro_mm46.gd" 2>&1 | tee gesto.log
           grep -qx GESTO_MM46_OK gesto.log
           grep -qx "PARADAS_MM47_OK 36" gesto.log
+          grep -qx "TINTURA_PARADAS_OK 180" gesto.log
           if grep -E 'ERROR:|SCRIPT ERROR' gesto.log; then exit 1; fi
       - name: Caminhar, plantar, dormir, voltar e escolher com ambos
         run: xvfb-run -a bash tools/qa_mm45.sh

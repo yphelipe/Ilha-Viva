@@ -450,7 +450,7 @@ func _manejar_perto(alvo: Vector2i, origem: Vector2i, dia: int, mare: int = -1) 
 		return
 	# O contexto pode mudar enquanto o dedo estiver na tela. Não disparar
 	# a ação de outro alvo ou pagar uma segunda vez.
-	if (ctx.tipo in ["placa_istmo","bilhete_kanto","tinturaria","oficio_flores","florada", "restinga", "trama","bombear"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
+	if (ctx.tipo in ["placa_istmo","bilhete_kanto","falar_kanto","tinturaria","oficio_flores","florada", "restinga", "trama","bombear"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or (ctx.tipo=="pescar" and alvo==sim.Mares.BAIXIO)) and sim.alvo()==alvo:
 		_agir()
 	elif alvo==Vector2i(18,7):
 		if ctx.tipo=="ovos":
@@ -510,7 +510,7 @@ func _agir() -> void:
 		pesca.apertar()
 		return
 	var ctx: Dictionary = sim.contexto()
-	if (ctx.tipo in ["bilhete_kanto","tinturaria","oficio_flores","florada", "restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
+	if (ctx.tipo in ["bilhete_kanto","falar_kanto","tinturaria","oficio_flores","florada", "restinga", "trama", "bombear", "alimentar", "chocar", "ovos", "colher_fruta", "fruta_info"] or String(ctx.tipo).begins_with("viveiro_") or String(ctx.tipo).begins_with("mares_") or String(ctx.tipo).begins_with("redes_") or String(ctx.tipo).begins_with("vigia_") or String(ctx.tipo).begins_with("frutos_") or String(ctx.tipo).begins_with("secador_") or String(ctx.tipo).begins_with("queijaria_") or ctx.tipo=="pescar") and _manejo_protegido(sim.alvo()):
 		return
 	var anim: String = {"lavrar":"hoe","regar":"water","colher":"harvest","horta_regar":"water","horta_colher":"harvest"}.get(ctx.tipo,"")
 	if ctx.tipo == "coletar_recurso":
@@ -627,6 +627,9 @@ func _aplicar(ctx: Dictionary) -> void:
 			return
 		if String(r.tipo) == "conversar":
 			_abrir_dialogo(String(ctx.morador))
+			return
+		if r.tipo=="falar_kanto":
+			_abrir_dialogo("kanto")
 			return
 		if r.tipo in ["placa_istmo","bilhete_kanto"]:
 			hud.ler_placa(r.texto)

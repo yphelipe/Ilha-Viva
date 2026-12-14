@@ -116,6 +116,8 @@ func _ir(id: String) -> void:
 	if id == "rotas" and aba not in ["mares","redes","secador","queijaria","rotas"]:
 		_origem_rotas = "mapa" if aba == "mapa" else "planejar"
 	aba = id
+	if OS.has_feature("android") and OS.is_debug_build() and id in ["mochila","diario","colecoes","memorias_lugar"]:
+		print("ILHA_VIVA_CADERNO t=%d valor=%s"%[Time.get_ticks_usec(),id])
 	_limpa()
 	status.text = ""
 	match id:

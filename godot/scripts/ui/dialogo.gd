@@ -62,6 +62,12 @@ func abrir(s: Object, f: Font, morador: String) -> void:
 	opcoes.position = Vector2(12 + dx, ALT - 26)
 	Estilo.entrada(caixa)
 	caixa.add_child(opcoes)
+	if id=="kanto":
+		nome.text="Kanto · Tinturaria"
+		texto.text=sim.Tinturaria.fala(sim)
+		_digita()
+		Estilo.botao(opcoes,fonte,Vector2.ZERO,Vector2(86,18),"Despedir",fechar_menu,false).name="despedir"
+		return
 	var r: Dictionary = sim.conversar_com(id)
 	if r.has("expressao"):
 		_expressao(r.expressao)
