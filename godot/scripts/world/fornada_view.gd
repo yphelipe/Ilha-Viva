@@ -15,6 +15,31 @@ var boca:Sprite2D
 var fases:Array[Texture2D]=[]
 var saco:Sprite2D
 var grao:Sprite2D
+var moega:Sprite2D
+var ocultacao:ShaderMaterial
+const LUZ=preload("res://scripts/world/luz_oficios.gdshader")
+const JANELAS={
+	# Centro do vão, meia largura e alcance no piso. O último par é o posto de trabalho.
+	"teo":[Vector4(109,28,18,88),Vector4(207,37,12,65),Vector2(72,67)],
+	"remendos":[Vector4(43,38,15,74),Vector4(259,69,16,78),Vector2(98,82)],
+	"trancado":[Vector4(58,39,20,90),Vector4(174,39,19,68),Vector4(285,20,17,60),Vector2(61,88)],
+	"secagem":[Vector4(51,22,19,58),Vector4(175,22,20,60),Vector2(165,94)],
+	"padaria":[Vector4(43,34,17,70),Vector4(193,32,12,85),Vector2(144,68)],
+	"moinho":[Vector4(44,67,16,73),Vector4(151,20,20,84),Vector4(299,50,18,76),Vector2(173,80)]}
+var materiais:Dictionary={}
+
+func iluminar(loc:String,fundo:Sprite2D):
+	if not JANELAS.has(loc): return
+	var pontos:Array=JANELAS[loc]
+	var material:=ShaderMaterial.new()
+	material.shader=LUZ
+	for i in 3:
+		var vao:Vector4=pontos[i] if i<pontos.size()-1 else Vector4(-500,-500,1,50)
+		material.set_shader_parameter(["abertura_a","abertura_b","abertura_c"][i],vao)
+	material.set_shader_parameter("posto",pontos.back())
+	fundo.material=material
+	materiais[loc]=material
+
 
 func colar(dst:Image,nome:String,x:int,y:int,w:int,h:int,u:int,v:int):
 	if not fontes.has(nome):
@@ -143,7 +168,7 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 			colar(a,BAKO,21,9,64,48,x,topo-alt)
 		elif setor=="alcova":
 			painel(a,TEO,Rect2i(x,topo-alt,w,alt),true)
-			colar(a,TEO,44,6,12,23,190,27)
+			colar(a,"interior_casa_d",105,10,47,39,177,24)
 		else:
 			painel(a,fonte,Rect2i(x,topo-alt,w,alt),true)
 		moldura(a,area,alt)
@@ -156,6 +181,8 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 	if sem_moveis: return a
 	match loc:
 		"teo":
+			# Prateleira de frascos na alcova e capa azul junto à cama.
+			colar(a,LOJA,74,20,27,15,229,26)
 			contato(a,46,105,53)
 			colar(a,TEO,46,70,53,35,46,70)
 			colar(a,TEO,140,34,33,70,223,42)
@@ -165,17 +192,30 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 			colar(a,"cofo_redes_mm48",0,0,28,30,250,81)
 			contato(a,251,110,26)
 			contato(a,72,110,80)
+			# Ferramental da bancada, no pano de parede atrás da rede.
+			colar(a,OFICINA,69,13,30,17,137,40)
+			colar(a,OFICINA,163,10,26,30,196,57)
 		"trancado":
 			colar(a,"bancada_enseada_fibras",0,0,47,35,256,29)
+			# Faixa de ráfia do próprio tear no frontal da área de aula.
+			colar(a,"bancada_enseada_fibras",16,24,48,13,94,48)
 			contato(a,257,63,46)
 			contato(a,20,106,61)
 		"secagem":
 			colar(a,"tendal_enseada_fibras",0,0,68,42,24,28)
+			# Venezianas abertas no corredor e suportes vazios no segundo setor.
+			for x in [22,230]: colar(a,REDES,180,27,33,13,x,82)
+			colar(a,"tendal_enseada_fibras",0,0,68,4,137,47)
+			for x in [137,198]:
+				colar(a,"tendal_enseada_fibras",0 if x==137 else 61,4,7,23,x,51)
 			for pos in [24,85]: contato(a,pos,70,7)
 			for pos in [134,195]: contato(a,pos,112,7)
 		"padaria": padaria(a)
 		"moinho":
+			# Medidas de grão e sacaria ficam afastadas do eixo de passagem.
+			colar(a,GRAO,162,59,24,31,50,68)
 			colar(a,LOJA,9,148,26,30,19,82)
+			colar(a,LOJA,82,20,30,15,167,28)
 			contato(a,20,111,24)
 			contato(a,147,110,51)
 			# Cabeça do eixo da roda em madeira no pano junto ao rio.
@@ -190,7 +230,10 @@ func sala(loc:String,sd:Dictionary,sem_moveis:=false)->Image:
 
 func padaria(a:Image):
 	# Um barril baixo no nicho. A mesa conserva os dois pés e a espessura.
+	colar(a,LOJA,34,37,58,18,18,38)
 	colar(a,TEO,93,41,26,25,18,55)
+	colar(a,TEO,42,6,12,25,104,25)
+	colar(a,LOJA,135,35,21,20,149,24)
 	contato(a,19,80,25)
 	for parte in [0,1]:
 		colar(a,OFICINA,79+58*parte,77,24,33,176+24*parte,47)
@@ -201,6 +244,7 @@ func padaria(a:Image):
 	colar(a,LOJA,37,93,64,27,144,165)
 	colar(a,LOJA,82,93,17,27,208,165)
 	colar(a,PAO,10,0,17,12,162,159)
+	faixa(a,REDES,Rect2i(68,22,60,10),146,179,78)
 	contato(a,145,191,79)
 	# Alvenaria do fogão da casa, coifa e chaminé até o teto.
 	for h in [24,40]: colar(a,"interior_casa_d",192,31,24,23,132,h)
@@ -232,24 +276,44 @@ func montar(no:Node2D,loc:String,mundo:Node2D)->Array:
 		saco.texture=Art.tex("sprites/icone32_fuba")
 		no.add_child(saco)
 		# O topo da máquina deve encobrir os pés ao passar atrás dela.
-		var maquina:=Sprite2D.new()
-		maquina.name="Moega"
-		maquina.texture=recorte(GRAO,Rect2i(175,12,47,56))
-		maquina.centered=false
-		maquina.offset=Vector2(0,-56)
-		maquina.position=Vector2(149,110)
-		mundo.add_child(maquina)
-		ordenados.append(maquina)
+		moega=Sprite2D.new()
+		moega.name="Moega"
+		ocultacao=ShaderMaterial.new()
+		ocultacao.shader=LUZ
+		ocultacao.set_shader_parameter("maquina",true)
+		moega.material=ocultacao
+		moega.texture=recorte(GRAO,Rect2i(175,12,47,56))
+		moega.centered=false
+		moega.offset=Vector2(0,-56)
+		moega.position=Vector2(149,110)
+		mundo.add_child(moega)
+		ordenados.append(moega)
 		grao=Sprite2D.new()
 		grao.position=Vector2(24,-42)
 		grao.texture=Art.tex("sprites/icone32_milho")
-		maquina.add_child(grao)
+		moega.add_child(grao)
 	return ordenados
 
 func atualizar(s:Object,dt:float):
+	if materiais.has(s.loc):
+		var hora:=float(s.minute)
+		var sol:=smoothstep(330.0,480.0,hora)*(1.0-smoothstep(1020.0,1240.0,hora))
+		if s.clima!="sol": sol*=0.64
+		var chama:bool=s.loc=="padaria" and Broa.estado(s,Broa.FORNO)==1
+		materiais[s.loc].set_shader_parameter("sol",sol)
+		if s.loc=="moinho": ocultacao.set_shader_parameter("sol",sol)
+		materiais[s.loc].set_shader_parameter("calor",0.65 if chama else 0.0)
 	if is_instance_valid(boca) and s.loc=="padaria":
 		boca.texture=fases[Broa.estado(s,Broa.FORNO)]
 	if is_instance_valid(saco) and s.loc=="moinho":
+		# Atrás da máquina, deixar ver a pessoa sem perder o volume dela.
+		# Restaurar a opacidade já na lateral, inclusive após uma recarga.
+		var d:Vector2=s.pos-moega.position
+		var faixa_x:=smoothstep(-9.0,3.0,d.x)*(1.0-smoothstep(44.0,56.0,d.x))
+		var oculto:=faixa_x*smoothstep(-61.0,-52.0,d.y) if d.y<0 else 0.0
+		var centro:=d+Vector2(0,42) if d.y<0 else Vector2(-100,-100)
+		ocultacao.set_shader_parameter("corpo",centro)
+		grao.modulate.a=1.0-0.85*oculto
 		var lote:=Broa.estado(s,Broa.MOAGEM)
 		saco.visible=lote==2
 		grao.visible=lote==1

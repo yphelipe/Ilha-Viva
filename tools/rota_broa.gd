@@ -48,6 +48,17 @@ func aguardar(chave:String):
 	await quadros(4)
 	reabrir()
 
+func conferir_oclusao(maquina:Sprite2D,atras:bool):
+	var mat:ShaderMaterial=maquina.material
+	var centro:Vector2=mat.get_shader_parameter("corpo")
+	if atras:
+		assert(s.pos.y<maquina.position.y and s._pe_livre(s.pos))
+		assert(centro.distance_to(s.pos-maquina.position+Vector2(0,42))<0.01)
+		assert(centro.x>0 and centro.x<47 and centro.y>=0 and centro.y<56)
+	else:
+		assert(centro==Vector2(-100,-100))
+	print("OCLUSAO ",s.avatar," ",s.pos," ",centro)
+
 func rodar():
 	var modo:="historia" if OS.get_environment("ROTA_AVATAR")=="masculino" else "vida_livre"
 	s=F.nova_carreira_configurada(F.Perfis.criar(modo,"classico",true))
@@ -78,6 +89,7 @@ func rodar():
 	await eixo(Vector2.UP,7)
 	await eixo(Vector2.RIGHT,10)
 	await limite()
+	conferir_oclusao(m.world.mundo.get_node("Moega"),false)
 	await usar_broa("moer")
 	assert(B.estado(s,B.MOAGEM)==1 and not s.inv.get("milho",0))
 	await comparar("moendo")
@@ -97,9 +109,28 @@ func rodar():
 	assert(m.world.jogador.get_parent()==maquina.get_parent() and maquina.z_index==m.world.jogador.z_index)
 	await eixo(Vector2.LEFT,10)
 	assert(s.pos.y<maquina.position.y and maquina.get_rect().has_point(maquina.to_local(m.world.jogador.global_position)))
+	conferir_oclusao(maquina,true)
 	if OS.has_environment("PROVAR_OCLUSAO"): await comparar("atras_moega")
 	await eixo(Vector2.LEFT,8)
+	assert(s.celula()==Vector2i(8,4))
+	if OS.has_environment("PROVAR_OCLUSAO"):
+		# Travessia completa nos dois sentidos, por entrada contínua.
+		# Travar a máquina em primeiro plano não pode esconder o jogador.
+		for lado in [Vector2.RIGHT,Vector2.LEFT]:
+			var colunas:=[]
+			analogico(lado)
+			for i in 40:
+				await quadros(1)
+				assert(s.celula().y==4 and s._pe_livre(s.pos))
+				if s.celula().x in [9,10,11] and not s.celula().x in colunas:
+					colunas.append(s.celula().x)
+				if (lado.x>0 and s.pos.x>=213) or (lado.x<0 and s.pos.x<=138): break
+			soltar()
+			assert(colunas==([9,10,11] if lado.x>0 else [11,10,9]))
+			assert(s.celula().x==(13 if lado.x>0 else 8))
+			print("TRAVESSIA_MOEGA ",s.avatar," ",colunas)
 	await eixo(Vector2.DOWN,7)
+	conferir_oclusao(maquina,false)
 	await eixo(Vector2.LEFT,3)
 	await rua()
 	assert(not maquina.is_visible_in_tree())

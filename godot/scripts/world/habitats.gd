@@ -2,6 +2,15 @@ extends RefCounted
 ## Composição visual sobre as âncoras do mapa. Preserva os identificadores
 ## de coleta, a altura de ordenação e a categoria física de cada apoio.
 const PLANTIO={
+	# Ribeirão. Quebra da cortina de copas entre a água e a mata.
+	# Só âncoras sem ação. Cada pé continua na mesma célula sólida.
+	"vleste1":"ravenala","coco_v0":"cafeeiro","vleste4":"acacia",
+	"rafia_v1":"cafeeiro","bugan_v1":"samambaia",
+	"mb_mangueira_051":"tamarindo","mb_mangueira_065":"cafeeiro",
+	"mb_mangueira_025":"ravenala","mb_mangueira_037":"acacia",
+	"mb_bananeira_050":"cafeeiro","mb_bananeira_024":"samambaia",
+	"mb_ravenala_031":"cafeeiro","mb_arbusto_083":"samambaia",
+	"mb_arbusto_095":"hibisco","mb_arbusto_108":"samambaia",
 	# Restinga. Copa na faixa abrigada, moita e espigas junto ao sal.
 	"pc_frangipani_1":"pandano","pc_coqueiro_1":"tamarindo", "pc_pervinca_2":"salina", "pc_capim_alto_2":"duna",
 	# Mata. Flores silvestres baixas e colhíveis no corredor sombreado.

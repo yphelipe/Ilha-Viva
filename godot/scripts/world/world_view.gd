@@ -1558,6 +1558,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
+		if sdm.has("alas"): fornada.iluminar(loc,sp)
 		if loc in ["padaria","moinho"]: _moveis_nodes[loc]=fornada.montar(no,loc,mundo)
 		if loc=="tinturaria": tintura.montar(no,mundo)
 		if loc in ["teo","remendos"]: Caminho.montar(no,loc)
