@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## G1 direção | Polimento candidato da restinga · 14/12/2026 BRT
+
+**Retomada prioritária:** [revisão visual de direção](G1_REVISAO_DIRECAO_2026-12-14.md) e [issue #18](https://github.com/yphelipe/Ilha-Viva/issues/18). Branch `novo-rpg/g1-polimento-direcao`, derivada do G1 `a7a0950`. Foram ajustadas sinalização, densidade local e escolha de plantas costeiras; teste Godot e workflow configurados. **CI e inspeção Android deste polimento ainda não atestadas neste registro.** Não integrar sem prova e não liberar vila/interiores. A MM60 `c6c5d92` segue como base histórica de comparação; a MM62 de interiores está na PR #19 separada. Nenhuma arte nova ou crédito PixelLab.
+
 ## G1 | Piloto A em revisão · 14/12/2026 UTC
 
 Retomar por [G1, comparações e provas](G1_PILOTO_A_COSTA.md), [issue #18](https://github.com/yphelipe/Ilha-Viva/issues/18) e [briefing](https://github.com/yphelipe/Ilha-Viva/blob/40c3a38/Obsidian/G1_REFERENCIAS_E_MISSAO_VISUAL_CODEX.md). Conferir a ponta remota de `novo-rpg/g1-piloto-a-costa`. A base é a MM60 c6c5d92, com encerramento técnico e aceite humano ainda aberto. A composição 15b86b1 e a revisão de teste 30559ba preservam o mapa, o save e o acervo. Zero créditos PixelLab, sem nova arte ou promoção de rejeitos. PRs #16 e #17 mantidas separadas.
