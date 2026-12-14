@@ -11,6 +11,25 @@
 ## Objetivo real da MM60
 Transformar a Ponta da Costa de uma área plana com grama, cruzamento rígido e objetos repetidos em **um trecho costeiro com identidade original** e um **ciclo jogável que motiva voltar à região**. A referência é a qualidade de leitura, organização, escala e coerência visual de Stardew Valley, mas todo conteúdo, arte, mapa, texto, arquitetura e código devem ser autorais e compatíveis com Ilha Viva/Madagascar.
 
+## Requisito obrigatório de Yan | Vegetação e organização por ambiente
+
+A diversidade ecológica deve ser percebida na câmera de gameplay, sem nomes nem legendas. **Não usar a mesma família de vegetação indiscriminadamente na costa, na mata, no quintal, na vila e na margem de água doce.** Reutilização pontual só quando espécie, solo e função justificarem.
+
+**Matriz de composição ambiental:**
+- Costa/praia e restinga: vegetação adaptada ao ambiente costeiro, mais baixa e espaçada perto do mar, areia, rochas e transição progressiva da mata para a orla; não apresentar gramado uniforme de fazenda até a linha d'água. Taboas de água doce não devem ser espalhadas pela costa salgada.
+- Mata/bosque: grupos de vegetação em diferentes alturas e densidades, copa e sombra sobrepostas, sub-bosque, clareiras e trilhas com acesso legível; não plantar árvores em grade ou fechar entradas.
+- Margem de lago/riacho: taboas, juncos e gramíneas úmidas em locais de água doce com solo molhado e bordas próprias; garantir pontos de pesca, circulação e leitura de profundidade.
+- Fazenda e quintais: gramados mantidos e vegetação espontânea controlada; horta, árvores frutíferas, plantas ornamentais e árvores de sombra organizadas conforme quem mora e trabalha no lote.
+- Vila e lotes residenciais: separar áreas públicas e particulares por cercas, jardins, muretas, diferenças discretas de piso e portões funcionais. Cada casa deve ter **quintal reconhecível**, com entrada, recuo, passagem lateral, serviço e vizinhança coerentes, sem bloquear as rotas dos NPCs.
+
+**Hierarquia espacial:** ruas e trilhas principais devem ligar destinos úteis; caminhos menores chegam a portas, hortas, galinheiros, oficinas e locais de descanso. Divisórias entre casas e quintais precisam fazer sentido arquitetônico, com acessos reais, escala de personagem, ponto de apoio, colisão e oclusão corretos. Não repetir o mesmo quintal com apenas outra cor.
+
+**Ordem obrigatória de produção:** (1) definir habitat e uso do terreno, (2) mapear lotes, entradas, divisórias, caminhos e transições de solo, (3) definir famílias botânicas dominantes e secundárias por habitat, (4) criar amostras PixelLab na escala nativa, (5) montar no Godot e testar gameplay, (6) só então multiplicar variantes aprovadas.
+
+**Referências de Yan:** catálogo `Obsidian/MM40B_83_REFERENCIAS.md`, em especial paisagens #09/#30/#46/#49/#50/#77, organização de fazenda #03/#06/#24/#52/#65, e mapas #13/#19/#55/#72/#82. Aplicar linguagem visual e raciocínio de organização, sem copiar mapas, pixels ou plantas do Stardew.
+
+**Gate de aceite:** entregar uma prancha lado a lado, com mesma iluminação e zoom, das cinco classes de ambiente e de dois lotes residenciais contíguos, incluindo diferença clara de terreno, vegetação e divisas; apresentar também percurso contínuo jogador/NPC atravessando a transição entre áreas e usando os portões. Reprovar cena com vegetação genérica repetida, plantas incompatíveis com o habitat, praia como gramado, quintal sem limite inteligível, caminhos sem função, colisões obstruindo passagens ou divergência de perspectiva/escala. Manter saves e saldo protegidos. O gate visual exige inspeção humana, além da CI.
+
 ## P0 | Planejar como jogador antes de gastar
 1. Abrir `AGENTS.md`, `Obsidian/GDD_FAZENDA.md`, diretrizes de perspectiva/identidade cromática e `Obsidian/MM40B_83_REFERENCIAS.md`.
 2. Comparar a **mesma câmera Godot**, em pixels nativos, com o catálogo: #49 (floresta/praia), #46/#50/#77 (bifurcação e trilhas), #30/#53 (profundidade), #28/#37/#78 (personagens/retratos), #62/#64/#70 (margem/água).
