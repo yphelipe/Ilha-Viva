@@ -13,6 +13,7 @@ const Servico = preload("res://scripts/world/servico_quintal.gd")
 var _servico: Servico
 const Quintal = preload("res://scripts/world/quintal_mm36.gd")
 const Restinga=preload("res://scripts/world/restinga.gd")
+const VilaAcostamento=preload("res://scripts/world/vila_acostamento.gd")
 const CostaVivaView=preload("res://scripts/world/costa_viva_view.gd")
 const MateriaisTerreno = preload("res://scripts/world/materiais_terreno.gd")
 const FarmSim = preload("res://scripts/sim/farm_sim.gd")
@@ -565,6 +566,8 @@ func _compoe_grama(L: Object) -> ImageTexture:
 	_assa_mato(L, base)
 	_assa_terra_agua(L, base)
 	_assa_materiais(L, base)
+	# Piloto B: suaviza apenas as bordas de rua ja transitaveis.
+	VilaAcostamento.compor(L,base)
 	return ImageTexture.create_from_image(base)
 
 ## Acabamentos distintos da terra comum. A base inferior transparente preserva
