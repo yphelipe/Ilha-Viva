@@ -425,3 +425,7 @@ No caminho à banca, três pontos reduziram a caminhada sem ação próxima. A p
 ## 14/12/2026 · Cabo das Flores
 
 Dois sentidos de polinização mudaram o ponto de retorno. As rotas de volta pelo mapa mediram distâncias diferentes. O lado norte prolongou a viagem da segunda manhã. Testar a hipótese de que escolher o lado justifica o deslocamento com jogadores, pois a automação só confirmou viabilidade. A prova de retomada revelou uma incompatibilidade entre números do JSON e a busca tipada em lista. [Registro](CABO_DAS_FLORES.md).
+
+## 14/12/2026 · Ofício das Flores
+
+Na borda leste o texto preso ao avatar ultrapassou o relógio. A faixa de placa manteve a frase inteira nas duas escalas. O ciclo de nove dias confirmou uma segunda produção mesmo com o cruzamento inverso dos hibiscos. A hipótese de que a escolha permanente incentiva especializações ainda precisa de jogadores. [Prova e limites](OFICIO_DAS_FLORES.md).

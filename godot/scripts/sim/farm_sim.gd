@@ -4,6 +4,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
+const Oficio = preload("res://scripts/sim/oficio_flores.gd")
 const Florada = preload("res://scripts/sim/florada.gd")
 const Restinga = preload("res://scripts/sim/restinga.gd")
 const Tramas = preload("res://scripts/sim/tramas.gd")
@@ -559,6 +560,7 @@ func tick_mundo(dt: float) -> void:
 		return
 	dt = minf(dt, 0.25)
 	var ocupado: Array = _celulas_do_pe() if loc == "fazenda" else []
+	vizinhos.visita_oficio=prog.stats.has(Oficio.BANHO) and not prog.stats.has(Oficio.TELA)
 	vizinhos.visita_mares=Mares.estado(self) in ["espera","premio","fim"]
 	vizinhos.tick(dt, minute, clima, (day - 1) % 7, ocupado + _ocupadas_aves() + _ocupadas_zebus(), feira_evento(), day)
 	vizinhos.tick_residencias(dt, minute, loc, _celulas_do_pe() if loc != "fazenda" else [])
@@ -930,6 +932,9 @@ func contexto() -> Dictionary:
 		if loc == "oficina" and lay.sala_encomendas(c, loc):
 			var aberta: bool = lay.sala_aberta(loc, minute)
 			return {"tipo": "oficina", "rotulo": "Encomendas de Bento" if aberta else "Oficina fechada", "ok": aberta}
+		if loc=="mercearia" and c==Oficio.BALCAO:
+			var servico:=Oficio.contexto(self,c)
+			if not servico.is_empty(): return servico
 		if lay.sala_balcao(c, loc):
 			var aberta: bool = lay.sala_aberta(loc, minute)
 			return {"tipo": "catalogo", "rotulo": "Catálogo" if aberta else "Mercearia fechada", "ok": aberta}
@@ -968,6 +973,11 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c in Oficio.CANTEIROS or c==Tramas.COSTA:
+		var oficio:=Oficio.contexto(self,c)
+		if not oficio.is_empty(): return oficio
+	if c==Florada.PLACA and tool_name()=="mao":
+		return {"tipo":"placa_istmo","ok":true,"rotulo":"Placa do istmo","texto":Florada.pista(self)}
 	if c in Florada.PES:
 		var florada:=Florada.contexto(self,c)
 		if not florada.is_empty(): return florada
@@ -1403,6 +1413,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo=="placa_istmo": return ctx
+	if tipo=="oficio_flores": return Oficio.usar(self,ctx)
 	if tipo=="florada":
 		return Florada.usar(self,ctx)
 	if tipo=="restinga":
@@ -2418,6 +2430,9 @@ func conversar_com(id: String) -> Dictionary:
 	if r.pontos > 0 and r.texto == texto_base and not r.get("mesa",false) and not feira_aberta() and _perto_do_morador(id):
 		r.texto = MemoriaPresentes.reencontro(prog.stats, id, day, texto_base)
 	SemanaVila.comentar(self,id,r,texto_base)
+	if id=="lucia" and (loc=="mercearia" or vizinhos.estado[id].get("tipo_rotina")=="oficio") and _perto_do_morador(id) and not feira_aberta() and not r.get("mesa",false) and r.texto==texto_base:
+		var encomenda:=Oficio.fala(self)
+		if encomenda!="": r.texto=encomenda
 	_ev("conversou_" + id)
 	# MM17: carreiras novas aprendem a pescar com o Teo (dia 2 em diante): cena unica, vara simples, pesca liberada; nunca refeita nem recompensada duas vezes.
 	if id == "teo" and not carreira.is_empty() and day >= 2 and not "teo_pesca" in prog.historia_vista:
@@ -3107,6 +3122,7 @@ static func validar(d: Variant) -> String:
 		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
+	if not Oficio.validar(dados,int(d.dia)): return "sequência da peneira inválida"
 	if not Florada.validar(dados,int(d.dia)):
 		return "sequência da florada inválida"
 	if not Restinga.validar(dados,int(d.dia)):

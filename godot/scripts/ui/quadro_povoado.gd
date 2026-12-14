@@ -77,6 +77,8 @@ func _tramas():
 	_linha(fonte,130,"Pomar · 1 adubo     Costa · 1 semente de mandioca")
 	_linha(fonte,151,"Mão + A   ·   "+Tramas.pista(sim),ouro).size.y=32
 	var fase:=Tramas.fase(sim)
+	if fase=="fim":
+		Estilo.botao(painel,fonte,Vector2(14,183),Vector2(200,20),"Ofício das Flores",_oficio,false).name="oficio"
 	if fase not in ["fim","espera"]:
 		var alvos:=[Tramas.POMAR,Tramas.COSTA] if fase=="entrega" else [Tramas.proximo(sim)]
 		for i in alvos.size():
@@ -84,6 +86,28 @@ func _tramas():
 			Estilo.botao(painel,fonte,Vector2(14+152*i,183),Vector2(146,20),"Guiar · "+Tramas.NOMES[c],_guiar_trama.bind(c),false).name="guia_"+str(i)
 	Estilo.botao(painel,fonte,Vector2(14,207),Vector2(200,18),"Outro caminho · guiar à restinga",_restinga,false).name="restinga"
 	Estilo.botao(painel,fonte,Vector2(245,207),Vector2(70,18),"Voltar",_voltar_agenda,false)
+
+func _oficio():
+	_limpar()
+	var ouro:=Color(1,0.86,0.45)
+	_linha(fonte,10,"Ofício das Flores · Lúcia",ouro)
+	_linha(fonte,31,"1 · Vitrine de hibisco",ouro)
+	_linha(fonte,46,"No cabo, passe pólen entre os dois hibiscos.").size.y=28
+	_linha(fonte,61,"Colha no dia seguinte. Leve 1 flor ao centro")
+	_linha(fonte,75,"do balcão da mercearia, das 8 às 20h.")
+	_linha(fonte,94,"2 · Uma peneira para casa",ouro)
+	_linha(fonte,109,"No outro dia, tire fio do pandano da costa e")
+	_linha(fonte,123,"teça no balcão. Fixe de vez ao lado de casa.")
+	_linha(fonte,137,"Esquerda · 1 adubo     Direita · 2 rações")
+	_linha(fonte,151,"Retire amanhã. Reponha 1 flor após 3 dias.")
+	var dica:String=sim.Oficio.fala(sim)
+	_linha(fonte,168,sim.Florada.pista(sim) if dica=="" else dica,ouro).size.y=38
+	Estilo.botao(painel,fonte,Vector2(14,207),Vector2(135,18),"Guiar ao cabo",_cabo,false).name="guia_cabo"
+	Estilo.botao(painel,fonte,Vector2(245,207),Vector2(70,18),"Voltar",_tramas,false)
+
+func _cabo():
+	sim.guia.definir(sim,"cabo")
+	fechar_menu()
 
 func _restinga():
 	sim.Restinga.guiar(sim)

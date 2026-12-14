@@ -1,6 +1,7 @@
 extends RefCounted
 ## Uma florada por vez. Dá para começar de qualquer lado e
 ## voltar em qualquer data após a abertura, sem perder o trabalho.
+const PLACA:=Vector2i(123,53)
 const SUL:=Vector2i(120,47)
 const NORTE:=Vector2i(112,41)
 const PES:={SUL:"cabo_hibisco_120_47",NORTE:"cabo_hibisco_112_41"}
@@ -15,6 +16,15 @@ static func receptor(st:Dictionary)->Vector2i:
 static func espera(s:Object)->int:
 	var st:Dictionary=s.prog.stats
 	return maxi(0,int(st.get(COLHEITA,-3))+3-s.day)
+
+static func pista(s:Object)->String:
+	var st:Dictionary=s.prog.stats
+	if espera(s)>0: return "Nova florada em %d dia(s) · Tramas no quadro da vila"%espera(s)
+	if not st.has(POLEN): return "Siga ao norte pelo istmo. Leve pólen entre os hibiscos."
+	var lado:="norte" if receptor(st)==NORTE else "sul"
+	if not st.has(CRUZA): return "Polinize o hibisco "+lado+" com a mão."
+	if st[CRUZA]==s.day: return "O botão do "+lado+" abre amanhã."
+	return "Colha a flor do hibisco "+lado+"."
 
 static func contexto(s:Object,c:Vector2i)->Dictionary:
 	if s.loc!="fazenda" or s.tool_name()!="mao" or s.lay.objeto_em(c)!=PES.get(c): return {}

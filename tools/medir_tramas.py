@@ -6,7 +6,7 @@ from zipfile import ZipFile
 from auditar_conteudo_mm38 import grupo
 from meta_expansao_mm50 import medir
 
-MODULOS = ("sim/florada", "world/florada_view")
+MODULOS = ("sim/oficio_flores", "world/oficio_view")
 
 
 def relatorio(atual, base):
@@ -43,9 +43,9 @@ if __name__ == "__main__":
         from meta_expansao_mm50 import comparar
         import json
         a, b = medir(Path(sys.argv[3])), medir(Path(sys.argv[1]))
-        if a["sha256"] != "de9b8c31b2eab8b94780b6ef13b4507bd38a46d60a8d00e3a3d8c5d460cbf1ac":
-            raise ValueError("Hash inesperado da referência #26")
+        if a["sha256"] != "e88ad8bbd4653af7dcbd998a310c8f6c345f4a750698efd142afdcf747e7beb0":
+            raise ValueError("Hash inesperado da referência #27")
         delta = comparar(a,b)
         # comparar usa a meta da MM48, aqui só interessa a variação.
         recorte = {k: delta[k] for k in ("delta_apk", "delta_util", "por_tipo")}
-        print("::notice title=Variação sobre 26::" + json.dumps(recorte))
+        print("::notice title=Variação sobre 27::" + json.dumps(recorte))

@@ -803,3 +803,7 @@ Os portões da casa de Teo e da oficina correm com a aproximação do jogador ou
 A restinga junta a praia ao piso batido com uma franja de areia sobre terra. Os pés da Vigia persistem da marcação à abertura do livro. A placa, a resposta da ação e a pista seguinte alternam a leitura. A captura de peixe usa a faixa de confirmação.
 
 Teo guarda a rede no alpendre e usa a lateral para o barco. Bento recebe materiais pelo lado da bancada e atende pela porta de frente para a praça. Cada vão tem folha móvel comandada pela distância dos pés, inclusive para moradores. O jardim de café mantém a samambaia atravessável em 61,15. As âncoras existentes continuam válidas nos arquivos antigos.
+
+## Ofício das Flores · experimento isolado
+
+[Percurso, custos, horários e exceções](OFICIO_DAS_FLORES.md). A vitrine da mercearia recebe a primeira encomenda. Na segunda, o jogador combina fio de pandano e meada de hibisco. A peneira transforma uma escolha territorial permanente em uma fonte limitada de insumos para a horta ou para as aves. Uma noite por carga e três dias de descanso após a retirada. Não há prazo nem recompensa em moedas. Não altera a etapa vigente.
