@@ -119,16 +119,16 @@ const COSTOES := [
 const COPAS := [[99,54,"ravenala"],[103,61,"coqueiro"],[112,66,"ravenala"]]
 const FOLHAS := [
 	[98,55,"salina",5,-3], [99,54,"arbusto",3,-5],
-	[100,56,"arbusto",4,0], [100,56,"samambaia",9,7],
+	[100,56,"arbusto",4,0],
 	[102,55,"arbusto",5,4], [103,56,"samambaia",11,-5],
 	[104,57,"flor2",4,-3], [103,58,"flor",-2,-7],
 	[106,53,"arbusto",-7,-3], [107,53,"flor2",9,3],
-	[105,56,"flor2",4,-5], [105,56,"flor",-5,-1],
-	[109,55,"samambaia",-7,1],
-	[118,59,"salina",-7,6], [120,61,"flor2",-3,-3],
+	[105,56,"flor2",4,-5],
+	[109,55,"salina",-7,1],
+	[120,61,"flor2",-3,-3],
 	[101,66,"salina",-2,-6], [101,65,"arbusto",7,2],
-	[102,64,"flor",-3,-1], [103,63,"flor2",-5,2], [102,63,"samambaia",-10,-4],
-	[109,67,"samambaia",8,0], [111,66,"arbusto",-1,1],
+	[102,64,"flor",-3,-1], [103,63,"flor2",-5,2],
+	[109,67,"salina",8,0], [111,66,"arbusto",-1,1],
 	[114,66,"flor2",-8,2]
 ]
 
@@ -169,8 +169,18 @@ static func montar(w:Object):
 		_apoio(w,Vector2i(folha[0],folha[1]),folha[2],folha[3],folha[4])
 	# A placa da entrada mantém o acabamento da vila. A do mirante
 	# recebe os dois mourões do cais. A do bosque fica sob a ravenala.
+	# Reduzir a sinalização rosa que compete com o cenário. Usar a mesma
+	# arte PixelLab em tons de madeira costeira, sem mudar ID ou colisão.
+	var sinais:Dictionary={
+		"pc_placa_ponta":Color(0.68,0.76,0.55),
+		"pc_placa_mirante":Color(0.64,0.73,0.52),
+		"pc_placa_bosque":Color(0.67,0.75,0.54)
+	}
+	for id in sinais:
+		if w.objetos_nodes.has(id):
+			var sinal:Sprite2D=w.objetos_nodes[id].get_child(-1)
+			sinal.self_modulate=sinais[id]
 	var placa:Sprite2D=w.objetos_nodes.pc_placa_mirante.get_child(-1)
-	placa.self_modulate=Color(0.86,0.94,0.71)
 	for x in [0,15]:
 		var apoio:=Sprite2D.new()
 		apoio.texture=Art.tex("sprites/moirao_amarra_mm48")
@@ -180,4 +190,4 @@ static func montar(w:Object):
 		apoio.position=Vector2(x,9)
 		apoio.show_behind_parent=true
 		placa.add_child(apoio)
-	w.objetos_nodes.pc_placa_bosque.get_child(-1).self_modulate=Color(0.79,0.91,0.8)
+
