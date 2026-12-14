@@ -4,6 +4,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
+const Quadra = preload("res://scripts/sim/quadra.gd")
 const Encontros = preload("res://scripts/sim/encontros.gd")
 const Bercario = preload("res://scripts/sim/bercario.gd")
 const Mesa = preload("res://scripts/sim/mesa_praca.gd")
@@ -1013,6 +1014,10 @@ func contexto() -> Dictionary:
 	var ponto := Encontros.local(self)
 	if ponto!="":
 		return {"tipo":"encontro","rotulo":"Banco de Teo" if ponto==Encontros.BANCO else "Sementes de Soa","ok":true}
+	if g.is_empty() and tool_name()=="mao" and loc=="fazenda":
+		var indicacao:=Quadra.consultar(self,c)
+		if not indicacao.is_empty():
+			return indicacao
 	var vale := Vale.contexto(self,g.get("obj",""))
 	if not vale.is_empty():
 		return vale
@@ -1376,6 +1381,9 @@ func usar() -> Dictionary:
 		return {"ok": false, "tipo": "nada", "motivo": "nada_aqui"}
 	if not ctx.ok:
 		return {"ok": false, "tipo": tipo, "motivo": _motivo(tipo)}
+	if ctx.has("rota_quadra"):
+		guia.definir(self,ctx.rota_quadra)
+		return ctx
 	if tipo == "janela":
 		return ctx
 	if tipo == "porteira":

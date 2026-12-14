@@ -598,6 +598,9 @@ func _aplicar(ctx: Dictionary) -> void:
 			_abrir_tela(mesa)
 			mesa.abrir(sim,fonte)
 			return
+		if r.has("rota_quadra"):
+			hud.ler_placa(r.texto)
+			return
 		if String(r.tipo) == "quadro":
 			_abrir_quadro()
 			return
@@ -811,6 +814,8 @@ func _abrir_quadro() -> void:
 	var q: CanvasLayer = preload("res://scripts/ui/quadro_povoado.gd").new()
 	_abrir_tela(q)
 	q.abrir(sim, fonte)
+	if OS.has_feature("android") and OS.is_debug_build():
+		print("ILHA_VIVA_QUADRO ",sim.celula()," ",sim.avatar)
 	q.salvar_pedido.connect(func() -> void:
 		if not _salvar_sessao():
 			q.falha_save())
