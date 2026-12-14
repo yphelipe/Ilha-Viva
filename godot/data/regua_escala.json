@@ -847,6 +847,61 @@
     40
    ],
    "exemplo": "Bica e cilindro vertical atrás do tanque de dois pisos."
+  },
+  "cabo_interior": {
+   "h": [
+    160,
+    160
+   ],
+   "w": [
+    304,
+    304
+   ],
+   "exemplo": "Sala de 19 × 10 células em tinturaria_view.gd"
+  },
+  "cabo_bancadas": {
+   "h": [
+    51,
+    51
+   ],
+   "w": [
+    229,
+    229
+   ],
+   "exemplo": "Três recortes de mobiliário em tinturaria_view.gd"
+  },
+  "cabo_beiral": {
+   "h": [
+    44,
+    44
+   ],
+   "w": [
+    117,
+    117
+   ],
+   "exemplo": "Faixas de 11 e 30 px em tinturaria_view.gd"
+  },
+  "cabo_assoalho": {
+   "h": [
+    80,
+    80
+   ],
+   "w": [
+    96,
+    96
+   ],
+   "exemplo": "Módulo de 6 × 5 células em tinturaria_view.gd"
+  },
+  "cabo_portico": {
+   "h": [
+    38,
+    38
+   ],
+   "w": [
+    30,
+    30
+   ],
+   "exemplo": "Moldura da entrada em tinturaria_view.gd"
   }
  },
  "ativos": {
@@ -1119,7 +1174,30 @@
   "sprites/retrato_bento_mm28": "retrato",
   "sprites/icone32_queijo_fresco": "icone_item32",
   "sprites/icone32_semente_nabo": "icone_item32",
-  "sprites/bomba_gotejo_mm49": "bomba_manual"
+  "sprites/bomba_gotejo_mm49": "bomba_manual",
+  "sprites/assoalho_tinturaria_cabo": "cabo_assoalho",
+  "sprites/bancadas_tinturaria_cabo": "cabo_bancadas",
+  "sprites/beiral_tinturaria_cabo": "cabo_beiral",
+  "sprites/cuba_tinturaria_cabo": "interior_movel",
+  "sprites/fachada_casad_tinturaria_cabo_empena": "oficina",
+  "sprites/hibisco_tinturaria_cabo": "interior_movel",
+  "sprites/interior_tinturaria_cabo": "cabo_interior",
+  "sprites/kanto_east_00_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_01_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_02_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_03_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_04_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_05_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_06_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_07_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_east_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_north_tinturaria_cabo": "morador_adulto",
+  "sprites/kanto_west_tinturaria_cabo": "morador_adulto",
+  "sprites/lenco_kanto_tinturaria_cabo": "morador_adulto",
+  "sprites/portico_tinturaria_cabo": "cabo_portico",
+  "sprites/retrato_kanto_tinturaria_cabo": "retrato",
+  "sprites/tecido_tinturaria_cabo": "interior_movel",
+  "sprites/urdidura_tinturaria_cabo": "interior_movel"
  },
  "regras": {
   "crescimento_monotonico": [

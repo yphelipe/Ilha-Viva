@@ -82,6 +82,7 @@ jobs:
           git fetch --no-tags --depth=1 origin "$arte" a13931d1286d6f4127c70c7d6cf4c760561ab53d a30563ec4a542fcf0620cb01ff7e9fc4cdc21ee3
           gh run download 49322173613 -n Fazenda-APK-Android-boot-validado -D "$RUNNER_TEMP/pr30"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/pr30/Fazenda.apk"
+          python3 -B tools/auditar_conteudo_mm38.py dist/Fazenda.apk --anterior "$RUNNER_TEMP/pr30/Fazenda.apk" --codigo HEAD --sem-recibos > boot_out/delta-pr30.json
           cp -r "$RUNNER_TEMP/tinturaria" boot_out/carreira
           python3 -B tools/apk_tinturaria.py dist/Fazenda.apk boot_out/texturas.json
           python3 -B tools/auditar_tinturaria_apk.py --arte "$arte" --cena boot_out/carreira --anterior "$RUNNER_TEMP/pr30/Fazenda.apk" --apk dist/Fazenda.apk --saida boot_out/integracao.json

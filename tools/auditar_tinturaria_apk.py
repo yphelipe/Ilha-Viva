@@ -122,6 +122,14 @@ def main():
     exigir(any("retrato_kanto" in r for r in quadros["kanto5"]["texturas"]), "Retrato")
     exigir(any("fachada_casad_tinturaria_cabo_empena" in r for r in quadros["fachada"]["texturas"]), "Fachada")
     exigir(any("interior_tinturaria_cabo" in r for r in quadros["fase5"]["texturas"]), "Interior")
+    visiveis = {dest for r in set(todos) & set(ativos) for dest in novo["texturas"][r]}
+    with ZipFile(a.apk) as z:
+        existentes = set(antes.values())
+        novos_em_cena = {n for n in visiveis if depois[n] not in existentes}
+        bytes_cena = sum(z.getinfo(n).compress_size for n in novos_em_cena)
+        novo["fora_das_capturas"] = sorted(set(todos) - set(ativos))
+        novo["bytes_ctex_em_cena"] = bytes_cena
+        print(f"::notice title=Texturas observadas::{len(novos_em_cena)}/23 CTEX novos em cena, {bytes_cena} bytes ZIP. Fora das capturas: {novo['fora_das_capturas']}")
     delta = novo["bytes"]-anterior["bytes"]
     a.saida.write_text(json.dumps(dict(fontes=origem, quadros=quadros, anterior=anterior, atual=novo,
                                       delta_bytes=delta, caminhos_alterados=mudancas), indent=2, ensure_ascii=False))
