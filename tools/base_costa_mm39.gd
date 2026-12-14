@@ -23,6 +23,14 @@ func _nova() -> RefCounted:
 		assert(cenario!="feira" or s.feira_aberta())
 	return s
 
+func _antes_da_fornada()->RefCounted:
+	var caminho:=OS.get_environment("PLANTA_88")
+	assert(not caminho.is_empty(),"Executar via qa_mm45.sh para reconstruir a matriz 88f246aa")
+	var lay:=preload("res://scripts/sim/layout.gd").carregar(caminho)
+	var s:=F.nova_carreira_configurada(P.criar("historia","classico",true),lay)
+	assert(s.lay.objects.size()==1028 and not s.lay.salas.has("padaria"))
+	return s
+
 func _retirar_fibras(s:RefCounted):
 	for id in ["junco_fibras","secagem","trancado"]:
 		var obj:Dictionary=s.lay.objects.pop_back()
@@ -58,7 +66,7 @@ func _retirar_fibras(s:RefCounted):
 ## Reconstrucao somente em memoria da MM55: conserva a malha historica
 ## para a prova MM49 sem apagar a expansao MM56 do jogo real.
 func _antes_da_ponta() -> RefCounted:
-	var s := _nova()
+	var s := _antes_da_fornada()
 	_retirar_fibras(s)
 	# Remover só o lote conhecido. Uma divergência encerra a medição na origem.
 	for id in ["panos_102","panos_104","panos_106","panos_105","panos_107","tinturaria"]:
@@ -177,6 +185,28 @@ func _init() -> void:
 	# Em 5b47f45 eram 4.044 células. As seis brechas sobre a água
 	# antiga contam à parte das 16 linhas acrescentadas ao sul.
 	if OS.get_environment("COSTA_MM40").is_empty():
+		# Provar a planta atual e manter intactas as contagens anteriores à padaria.
+		if g.distancias.size()!=5422 or agua!=2727 or solidos!=1050 or fora!=17 or portas!=9 or soleira_tinta!=1 or soleiras_fibras!=2:
+			falhas+=1
+		var atual:=s
+		var guia_atual:=g
+		s=_antes_da_fornada()
+		g=G.new()
+		g.marcar(s,inicio)
+		fora=0
+		portas=0
+		solidos=0
+		agua=0
+		for y in s.lay.h:
+			for x in s.lay.w:
+				var c:=Vector2i(x,y)
+				if s.lay.terreno(c)=="w": agua+=1
+				elif s.lay.bloqueada(c): solidos+=1
+				elif not g.distancias.has(c):
+					fora+=1
+					var tipo:String=s.lay.gatilho(c).get("tipo","")
+					if tipo=="entrar_casa" or tipo.begins_with("sala:"): portas+=1
+		portas-=soleira_tinta+soleiras_fibras
 		# Reindexar uma instância independente de 9cc7cee, retirando só
 		# a bancada. Comparar os conjuntos, e não apenas os totais.
 		var mm55 := _antes_da_ponta()
@@ -261,7 +291,7 @@ func _init() -> void:
 		# Dos 46 elos, 15 já entram na conta de mar convertido da Ponta e do Cabo.
 		if diferencas!=322+189+83+339 or elos_antigos!=31 or s.lay.objects.size()-mm55.lay.objects.size()!=18+34+6+27:
 			falhas += 1
-		var cabo:=_nova()
+		var cabo:=_antes_da_fornada()
 		_retirar_fibras(cabo)
 		var rede:=G.new()
 		rede.marcar(cabo,inicio)
@@ -278,6 +308,8 @@ func _init() -> void:
 		print("MALHA_PONTA_E_CABO elos=",elos_antigos," celulas=",diferencas," objetos=",s.lay.objects.size()-mm55.lay.objects.size(),
 			" destinos=",s.lay.mundo.destinos.size()," caminho=",g.distancias.size())
 
+		s=atual
+		g=guia_atual
 	var pontos := {"foz_diario": C.PONTOS[1].celula, "entrada_rancho": RANCHO, "entrada_pomar": POMAR}
 	var referencia := {"foz_diario":63, "entrada_rancho":72, "entrada_pomar":61, "rancho":73, "foz":62, "pomar":50, "travessia":79, "viveiro":76, "entregas":82, "baixio":105, "banca_mares":115, "mesa_mares":121}
 	for id in ["rancho", "foz", "pomar", "travessia", "viveiro", "entregas", "baixio", "banca_mares", "mesa_mares", "casa_redes", "ponta", "mirante", "bosque_ponta", "tinturaria","ponte_fibras","secagem","trancado","juncal"]:
