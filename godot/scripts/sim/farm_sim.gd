@@ -33,6 +33,7 @@ const Casa = preload("res://scripts/sim/convivencia.gd")
 const Campo = preload("res://scripts/sim/campo_ria.gd")
 const Topicos = preload("res://scripts/sim/topicos_vila.gd")
 const MemoriasLugar = preload("res://scripts/sim/memorias_lugar.gd")
+const Vigia=preload("res://scripts/sim/costa_viva.gd")
 const PontaCosta = preload("res://scripts/sim/ponta_costa.gd")
 const Cooperativa = preload("res://scripts/sim/cooperativa_vila.gd")
 const Janela = preload("res://scripts/sim/janela.gd")
@@ -967,6 +968,10 @@ func contexto() -> Dictionary:
 		var bomba:=Irrigacao.contexto_bomba(self,c)
 		if not bomba.is_empty():
 			return bomba
+	if c==Vigia.POSTO:
+		var vigia:=Vigia.contexto(self)
+		if not vigia.is_empty():
+			return vigia
 	if c==Queijaria.PRENSA or c==Queijaria.LOJA or c==Queijaria.RANCHO:
 		var queijaria:=Queijaria.contexto(self,c)
 		if not queijaria.is_empty():
@@ -1384,6 +1389,8 @@ func usar() -> Dictionary:
 		return Queijaria.usar(self,ctx)
 	if tipo.begins_with("frutos_"):
 		return Frutos.usar(self,ctx)
+	if tipo.begins_with("vigia_"):
+		return Vigia.usar(self,ctx)
 	if tipo.begins_with("redes_"):
 		return Redes.usar(self,ctx)
 	if tipo.begins_with("secador_"):
@@ -3076,6 +3083,8 @@ static func validar(d: Variant) -> String:
 		return "estado da queijaria inválido"
 	if not Frutos.validar(dados,int(d.dia)):
 		return "estado da banca de laranjas inválido"
+	if not Vigia.validar(dados,int(d.dia)):
+		return "ordem dos registros da Vigia inválida"
 	if not Redes.validar(dados,int(d.dia)):
 		return "estado da Casa das Redes inválido"
 	if not Secador.validar(dados,int(d.dia)):

@@ -139,6 +139,31 @@ func _menu_principal() -> void:
 		_altura(ALT+23, ALT-26)
 		Estilo.botao(opcoes,fonte,Vector2(140,22),Vector2(140,18),"Caldo da terça",_caldo,false).name="caldo"
 
+	if sim.Vigia.presente(sim,id):
+		_altura(ALT+23, ALT-26)
+		Estilo.botao(opcoes,fonte,Vector2(284,22),Vector2(62,18),"Vigia",_vigia,false).name="vigia"
+
+func _vigia() -> void:
+	_limpa()
+	_altura(ALT+22, ALT-4)
+	texto.size.y=58
+	texto.text=sim.Vigia.fala(sim,id)
+	_digita()
+	if sim.Vigia.pode(sim,id):
+		var acao:="Entregar materiais" if id=="bento" else "Abrir o livro"
+		Estilo.botao(opcoes,fonte,Vector2.ZERO,Vector2(142,21),acao,_confirmar_vigia,false).name="vigia_sim"
+	Estilo.botao(opcoes,fonte,Vector2(152,0),Vector2(106,21),"Despedir",fechar_menu,false).name="despedir"
+
+func _confirmar_vigia() -> void:
+	var resposta:String=sim.Vigia.confirmar(sim,id)
+	if resposta.is_empty():
+		_vigia()
+		return
+	_limpa()
+	texto.text=resposta
+	_digita()
+	Estilo.botao(opcoes,fonte,Vector2(152,0),Vector2(106,21),"Despedir",fechar_menu,false).name="despedir"
+
 func _caldo() -> void:
 	_limpa()
 	texto.text="Vola deixou o pilão. Que legume vamos levar à panela? Uma unidade da mochila."

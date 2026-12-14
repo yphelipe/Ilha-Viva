@@ -133,6 +133,7 @@ func _ir(id: String) -> void:
 		"colecoes": _colecoes()
 		"cancoes": _cancoes()
 		"memorias_lugar": _memorias_lugar()
+		"vigia": _vigia()
 		"correio": _correio()
 		"planejar": _planejar()
 		"caminhos": preload("res://scripts/ui/passagens_ui.gd").abrir(self)
@@ -544,6 +545,37 @@ func _selecionar_memoria(id: String) -> void:
 		memoria_escolhida = id
 		_ir("memorias_lugar")
 
+func _ir_vigia() -> void:
+	sim.guia.marcar(sim,sim.Vigia.POSTO+Vector2i.DOWN,"Vigia","Mão para cima")
+	fechar_menu()
+
+func _vigia() -> void:
+	var st:Dictionary=sim.prog.stats
+	var v=sim.Vigia
+	var cor:=Color(1,0.86,0.45)
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Vigia das correntes · "+("alta" if sim.Mares.alta(sim) else "baixa"),cor)
+	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Memórias",_voltar_memorias,false).name="vigia_voltar"
+	var dica:=Estilo.rotulo(corpo,fonte,Vector2(0,23),v.pista(sim),Color(0.73,0.94,0.84))
+	dica.size=Vector2(410,32)
+	dica.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var passos:=[
+		[st.has(v.INICIO),"Três placas · Mão para cima na baixa (6–12h ou após 18h)"],
+		[st.has(v.OBRA),"Outro dia · Bento precisa de 2 madeiras e 1 aloe"],
+		[st.has(v.ALTA),"Após a obra · anote a alta na mesa (12–18h)"],
+		[v.entrega(st),"Mesa pronta · entregue peixe seco na Casa das Redes"],
+		[st.has(v.FIM),"Teo · abra o livro para todos os barcos"]]
+	for i in passos.size():
+		Estilo.rotulo(corpo,fonte,Vector2(0,54+16*i),("Feito   " if passos[i][0] else "  %d     "%(i+1))+passos[i][1],cor if passos[i][0] else Color.WHITE)
+	var ajuda:="Casa das Redes · 2 madeiras, 1 pedra e uma noite."
+	if sim.Redes.estado(sim)!="terreno":
+		ajuda="Mão no secador à esquerda · deixe um peixe por uma noite."
+	if not sim.pesca_liberada():
+		ajuda="Fale com Teo a partir do dia 2 para receber a vara."
+	Estilo.rotulo(corpo,fonte,Vector2(0,141),ajuda)
+	Estilo.botao(corpo,fonte,Vector2(0,170),Vector2(112,23),"Ir à Vigia",_ir_vigia,false).name="vigia_rota"
+	Estilo.botao(corpo,fonte,Vector2(118,170),Vector2(148,23),"Casa das Redes",_guiar.bind("casa_redes"),false)
+	Estilo.botao(corpo,fonte,Vector2(272,170),Vector2(122,23),"Baixio",_guiar.bind("baixio"),false)
+
 func _memorias_lugar() -> void:
 	var ouro := Color(1,0.86,0.45)
 	var verde := Color(0.73,0.94,0.84)
@@ -561,7 +593,11 @@ func _memorias_lugar() -> void:
 		texto.text = String(nota.texto)
 		Estilo.botao(corpo,fonte,Vector2(0,173),Vector2(150,23),"Seguir pista",_guiar.bind(String(nota.destino)),false).name = "memoria_rota"
 		return
-	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Memórias dos lugares · %d/%d" % [MemoriasLugar.total(st),MemoriasLugar.NOTAS.size()],ouro)
+	var ponta:int=sim.PontaCosta.lidas(st)
+	var lidas:int=MemoriasLugar.total(st)
+	var total:int=MemoriasLugar.NOTAS.size()
+	Estilo.rotulo(corpo,fonte,Vector2.ZERO,"Memórias %d/%d · Ilha %d/%d · Ponta %d/3"%[lidas,total,lidas-ponta,total-3,ponta],ouro)
+	Estilo.botao(corpo,fonte,Vector2(252,0),Vector2(67,18),"Vigia",_ir.bind("vigia"),false).name="vigia_abrir"
 	Estilo.botao(corpo,fonte,Vector2(326,0),Vector2(88,18),"Descobertas",func() -> void: _ir("colecoes"),false).name = "memorias_voltar"
 	var recorte: Dictionary = ItensUi.recorte_pagina(MemoriasLugar.NOTAS.keys(),memoria_pagina,MEMORIAS_CAP)
 	memoria_pagina = int(recorte.pagina)

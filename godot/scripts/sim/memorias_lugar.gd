@@ -17,7 +17,7 @@ const NOTAS := {
 	"vs_cais": {"titulo":"Água para a viagem","pista":"Barril ao lado do Rancho da Foz","texto":"Antes de sair, os pescadores dividem a água e decidem quem fica no rancho. A foz é um bom ponto para planejar o próximo trecho da caminhada. A fonte e a curva do rio ficam a oeste do posto.","destino":"rancho"},
 	"vs_rede": {"titulo":"As mudas da associação","pista":"Caixote de mudas no rancho","texto":"Teo escreveu no caixote as etapas do projeto das margens. O primeiro passo é conhecer a proposta no varal de peixes do rancho. Depois, visite as placas do rio com madeira e regador para ajudar a recuperar os trechos.","destino":"rancho"},
 	"pc_placa_ponta": {"titulo":"Redes e caminhos","pista":"Placa no início da Ponta da Costa","texto":"A Ponta da Costa liga os moradores ao mirante e ao bosque. Uma visita à coleta no dia certo evita voltar sempre ao mesmo lugar, antes que os recursos se recuperem.","destino":"ponta"},
-	"pc_placa_mirante": {"titulo":"O ritmo da maré","pista":"Placa no mirante da ponta","texto":"Teo sabe que cada pesqueiro precisa descansar quando os peixes rareiam. Antes de lançar a vara, consulte o estoque dos pesqueiros no planejamento.","destino":"mirante"},
+	"pc_placa_mirante": {"titulo":"O ritmo da maré","pista":"Placa no mirante da ponta","texto":"Três placas levam à Vigia. Volte na baixa ao norte do mirante. Teo alterna pesqueiros para dar descanso aos cardumes. Consulte o estoque antes de pescar.","destino":"mirante"},
 	"pc_placa_bosque": {"titulo":"O bosque que retorna","pista":"Placa ao sul da trilha","texto":"Entre os coqueiros, o bosque oferece aloé e galhos caídos. Voltar depois de alguns dias permite que parte da coleta renasça, sem apressar o ritmo da natureza.","destino":"bosque_ponta"},
 }
 
