@@ -245,6 +245,9 @@ jobs:
             timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/soleira_lucia.gd" 2>&1 | tee soleira.log
             grep -q "^SOLEIRA_OK $ROTA_AVATAR contato=0 amostras=98 " soleira.log
             if grep -E 'SCRIPT ERROR|ERROR:' soleira.log; then exit 1; fi
+            timeout 120 xvfb-run -a -s "-screen 0 1170x540x24" "$GODOT" --path godot --resolution 1170x540 --rendering-driver opengl3 --audio-driver Dummy --disable-vsync -s "$GITHUB_WORKSPACE/tools/rua_lucia.gd" 2>&1 | tee vitrine.log
+            grep -qx "RUA_OK $ROTA_AVATAR" vitrine.log
+            if grep -E 'SCRIPT ERROR|ERROR:' vitrine.log; then exit 1; fi
           done
       - name: "MM38 | Dois prólogos, escolhas, diário e seis músicas"
         run: |

@@ -44,8 +44,8 @@ def conferir(pasta, avatar):
     assert len({f["sha256"] for f in fontes.values()}) == 6
     if atuais:
         from auditar_oficios import em_cena
-        fontes = em_cena(man, vistas, {"teo":8, "remendos":8})
-        assert len({f["sha256"] for f in fontes.values()}) == 16
+        fontes = em_cena(man, vistas, {"teo":10, "remendos":8})
+        assert len({f["sha256"] for f in fontes.values()}) == 18
         assert all(res in vistas["sala" if "/oficio_teo_" in res else "galpao"] for res in fontes)
     return dict(avatar=avatar, saldo=saldo, debito=6, fontes=fontes)
 

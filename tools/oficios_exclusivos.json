@@ -2521,6 +2521,54 @@
     "caixa de cítricos da ilha no estoque, abaixo e à esquerda do vidro",
     "One short produce box full of small round oranges with green leaves. Exactly straight-on front view. Broad rectangular turquoise front board and two small brass nails. Long flat uninterrupted base, side edges hidden. Orange mounds just peeking over a horizontal dark rim. Clear outline. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831413
+   ],
+   [
+    "toldo",
+    56,
+    26,
+    "beiral da vitrine a 52 × 16",
+    "Wide low market shop window awning only, warm deep madder terracotta red canvas with fine straw yellow piping. Three shallow folds in sunlit top flap, scalloped crimson valance with cream stitched edge, thin shadow below. Completely horizontal eave, no poles, no wall, no stripes. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831414
+   ],
+   [
+    "insignia",
+    44,
+    28,
+    "brasão da balança na empena verde",
+    "One wide oval painted dark peacock green wooden shop sign, single centered iconic golden balance scale, two bright suspended brass weighing pans. Bold legible pale ivory embossed silhouette, honey gold framed rim. No chains, no post. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831415
+   ],
+   [
+    "portinhola",
+    28,
+    44,
+    "porta de madeira entalhada a 20 × 36 sem reflexo diagonal",
+    "A single closed rectangular grocery shop door. Muted deep peacock teal painted wood with raised narrow paneling below, small twin amber glass panes at eye level divided by a vertical muntin, bright brass knob at right and dark walnut jambs. Straight horizontal lintel. No steps, no wall, no door canopy. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831416
+   ],
+   [
+    "catalogo",
+    30,
+    36,
+    "posto de consulta do catálogo de sementes",
+    "Single open cream paper seed catalog book resting on a small oak signpost, frontal symmetrical open two-page silhouette with green leaf symbol. Brown leather edges. One central vertical dark timber stake below, no legs, no floor, no flowers. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831417
+   ],
+   [
+    "feirinha",
+    32,
+    32,
+    "poste oeste que alterna com o estandarte da feira",
+    "Wooden waymarker free-standing, honey ochre right pointing arrow board on one upright short dark timber post with a single ripe tangerine pictogram and small leaf on its left. Clear pointed tip faces directly right. Isolated cutout, no lettering. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831418
+   ],
+   [
+    "pratos",
+    36,
+    32,
+    "símbolo suspenso de pesagem sobre a placa de madeira do telhado",
+    "A single bright antique brass weighing balance on a deep indigo backing. Two equally large wide bright yellow hanging pans, each pan suspended by two visible gold wires, bright yellow horizontal crossbeam, bold golden central fulcrum. Two symmetrical bowls with dark space between them. Graphic pictogram. Absolutely no typography. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831419
    ]
   ],
   "guias": {
@@ -3199,6 +3247,405 @@
       24
      ]
     ]
+   ],
+   "toldo": [
+    [
+     "#6a312a",
+     [
+      2,
+      5,
+      53,
+      17
+     ]
+    ],
+    [
+     "#c36237",
+     [
+      3,
+      6,
+      52,
+      12
+     ]
+    ],
+    [
+     "#e7b763",
+     [
+      2,
+      12,
+      53,
+      13
+     ]
+    ],
+    [
+     "#9f3924",
+     [
+      3,
+      14,
+      13,
+      19
+     ]
+    ],
+    [
+     "#9f3924",
+     [
+      16,
+      14,
+      26,
+      19
+     ]
+    ],
+    [
+     "#9f3924",
+     [
+      29,
+      14,
+      39,
+      19
+     ]
+    ],
+    [
+     "#9f3924",
+     [
+      42,
+      14,
+      52,
+      19
+     ]
+    ]
+   ],
+   "insignia": [
+    [
+     "#582e27",
+     [
+      3,
+      4,
+      40,
+      23
+     ]
+    ],
+    [
+     "#d09248",
+     [
+      4,
+      5,
+      39,
+      22
+     ]
+    ],
+    [
+     "#21483e",
+     [
+      6,
+      6,
+      37,
+      21
+     ]
+    ],
+    [
+     "#ffda72",
+     [
+      21,
+      7,
+      22,
+      19
+     ]
+    ],
+    [
+     "#e8ad4d",
+     [
+      11,
+      9,
+      32,
+      10
+     ]
+    ],
+    [
+     "#ffe094",
+     [
+      9,
+      14,
+      16,
+      16
+     ]
+    ],
+    [
+     "#ffe094",
+     [
+      27,
+      14,
+      34,
+      16
+     ]
+    ]
+   ],
+   "portinhola": [
+    [
+     "#47312c",
+     [
+      4,
+      4,
+      23,
+      39
+     ]
+    ],
+    [
+     "#295657",
+     [
+      6,
+      6,
+      21,
+      37
+     ]
+    ],
+    [
+     "#deb96d",
+     [
+      8,
+      9,
+      12,
+      19
+     ]
+    ],
+    [
+     "#deb96d",
+     [
+      15,
+      9,
+      19,
+      19
+     ]
+    ],
+    [
+     "#254240",
+     [
+      8,
+      27,
+      19,
+      35
+     ]
+    ],
+    [
+     "#fac54e",
+     [
+      18,
+      22,
+      19,
+      23
+     ]
+    ]
+   ],
+   "catalogo": [
+    [
+     "#664231",
+     [
+      13,
+      14,
+      16,
+      31
+     ]
+    ],
+    [
+     "#58392b",
+     [
+      3,
+      6,
+      26,
+      20
+     ]
+    ],
+    [
+     "#f5dd9f",
+     [
+      4,
+      7,
+      13,
+      18
+     ]
+    ],
+    [
+     "#e0c382",
+     [
+      15,
+      7,
+      25,
+      18
+     ]
+    ],
+    [
+     "#537735",
+     [
+      7,
+      10,
+      11,
+      13
+     ]
+    ]
+   ],
+   "feirinha": [
+    [
+     "#5b3d2c",
+     [
+      14,
+      13,
+      17,
+      28
+     ]
+    ],
+    [
+     "#874333",
+     [
+      3,
+      7,
+      24,
+      17
+     ]
+    ],
+    [
+     "#db9c4d",
+     [
+      4,
+      8,
+      25,
+      16
+     ]
+    ],
+    [
+     "#bd763d",
+     [
+      23,
+      5,
+      25,
+      19
+     ]
+    ],
+    [
+     "#b86b36",
+     [
+      26,
+      9,
+      28,
+      15
+     ]
+    ],
+    [
+     "#d45924",
+     [
+      7,
+      10,
+      12,
+      15
+     ]
+    ],
+    [
+     "#415e34",
+     [
+      9,
+      8,
+      12,
+      9
+     ]
+    ]
+   ],
+   "pratos": [
+    [
+     "#492e26",
+     [
+      2,
+      4,
+      33,
+      26
+     ]
+    ],
+    [
+     "#26334e",
+     [
+      4,
+      6,
+      31,
+      24
+     ]
+    ],
+    [
+     "#fccc62",
+     [
+      16,
+      6,
+      19,
+      22
+     ]
+    ],
+    [
+     "#fed674",
+     [
+      6,
+      9,
+      29,
+      10
+     ]
+    ],
+    [
+     "#f6c662",
+     [
+      8,
+      10,
+      9,
+      16
+     ]
+    ],
+    [
+     "#f6c662",
+     [
+      26,
+      10,
+      27,
+      16
+     ]
+    ],
+    [
+     "#ffea97",
+     [
+      4,
+      16,
+      13,
+      17
+     ]
+    ],
+    [
+     "#ffea97",
+     [
+      22,
+      16,
+      31,
+      17
+     ]
+    ],
+    [
+     "#dc8e34",
+     [
+      6,
+      18,
+      11,
+      20
+     ]
+    ],
+    [
+     "#dc8e34",
+     [
+      24,
+      18,
+      29,
+      20
+     ]
+    ],
+    [
+     "#f0a647",
+     [
+      12,
+      21,
+      23,
+      22
+     ]
+    ]
    ]
   },
   "forca": {
@@ -3215,7 +3662,13 @@
    "esteio": 68,
    "caixote": 66,
    "feijao": 58,
-   "tabua": 90
+   "tabua": 90,
+   "toldo": 86,
+   "insignia": 70,
+   "portinhola": 90,
+   "catalogo": 76,
+   "feirinha": 65,
+   "pratos": 97
   },
   "lotes": {
    "colcha": "H1",
@@ -3795,6 +4248,22 @@
     "cesto baixo com corda de cânhamo junto à janela da sala de cartas",
     "Shallow oval fishing basket. Straight horizontal thick woven rim and flat wide level base. Neatly coiled indigo fishing line with a single red cork float peeking at the top. Pale honey palm raffia weave, shallow symmetric front face, small dark contact shadow, both side handles at same height. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
     831613
+   ],
+   [
+    "leme",
+    32,
+    32,
+    "lembrança de madeira na parede da alcova",
+    "One small antique ship steering wheel mounted perfectly flat seen straight on. Circular warm mahogany wood rim with eight carved protruding grips, central round polished golden brass hub, pale rope inlay. Transparent gaps between spokes. No background plaque. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831614
+   ],
+   [
+    "candeia",
+    32,
+    32,
+    "lamparina naval de cabeceira suspensa junto ao leito",
+    "Small vintage maritime ship oil lantern, verdigris bronze protective cage framing pale warm amber glass, one dark hooked handle on top, single thick brass foot, tiny honey highlights. Straight upright tall silhouette, no light halo, no surface. Orthographic front elevation. Long horizontal baseline, both ends at equal height, vertical sides, controlled single-pixel chocolate edge, warm left light and cool deep shadows. Isolated.",
+    831615
    ]
   ],
   "guias": {
@@ -4329,6 +4798,109 @@
       8
      ]
     ]
+   ],
+   "leme": [
+    [
+     "#885137",
+     [
+      14,
+      2,
+      17,
+      29
+     ]
+    ],
+    [
+     "#965634",
+     [
+      2,
+      14,
+      29,
+      17
+     ]
+    ],
+    [
+     "#dea75f",
+     [
+      6,
+      5,
+      25,
+      8
+     ]
+    ],
+    [
+     "#bc7344",
+     [
+      6,
+      23,
+      25,
+      26
+     ]
+    ],
+    [
+     "#d19850",
+     [
+      5,
+      6,
+      8,
+      25
+     ]
+    ],
+    [
+     "#a15936",
+     [
+      23,
+      6,
+      26,
+      25
+     ]
+    ],
+    [
+     "#f1bf72",
+     [
+      13,
+      13,
+      18,
+      18
+     ]
+    ]
+   ],
+   "candeia": [
+    [
+     "#5d4230",
+     [
+      13,
+      3,
+      18,
+      6
+     ]
+    ],
+    [
+     "#306060",
+     [
+      10,
+      8,
+      21,
+      26
+     ]
+    ],
+    [
+     "#ffce74",
+     [
+      12,
+      12,
+      19,
+      21
+     ]
+    ],
+    [
+     "#825232",
+     [
+      9,
+      23,
+      22,
+      26
+     ]
+    ]
    ]
   },
   "forca": {
@@ -4345,7 +4917,9 @@
    "lampiao": 54,
    "agua": 45,
    "esteio": 68,
-   "nassa": 74
+   "nassa": 74,
+   "leme": 46,
+   "candeia": 60
   },
   "lotes": {
    "fogo": "H1",

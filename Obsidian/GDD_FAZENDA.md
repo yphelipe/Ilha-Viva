@@ -901,3 +901,7 @@ Na secagem, o pórtico permanece sobre a mesma base. Antes de pendurar, ganchos 
 ### Faixa de avisos de Lúcia e área de movimento de Teo
 
 Preservar o vão da mercearia inteiro, com o rótulo da ferramenta no alto dentro da sala. Manter o cesto junto à parede sem tangência com o cabelo de Teo durante a troca de posição. A janela e sua luz acompanham a mudança. Nenhuma alteração na velocidade, nos destinos, nas leituras ou nos sólidos. [Provas dos dois formatos e diagnóstico da chegada](SOLEIRA_LUCIA_E_TEO.md).
+
+### Rua da feira e alcova do pescador
+
+O toldo terracota, a porta escura e a balança identificam Lúcia na chuva. O livro do catálogo e a seta da feira têm funções distintas. O segundo suporte pertence ao estandarte quando há oferta de laranjas. A veneziana responde ao expediente. Dentro da casa de Teo, o leme e a lamparina são detalhes pessoais de parede. Nenhuma alteração de rota, interação ou save. [Vitrine e alcova](VITRINE_E_ALCOVA.md).

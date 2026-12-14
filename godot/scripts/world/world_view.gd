@@ -342,6 +342,12 @@ func iniciar(s: Object) -> void:
 		if spec.is_empty():
 			continue
 		var tx: Texture2D = Mobiliario.textura("mesa_feira" if o.tipo=="banca_mares" else o.tipo) if spec.get("montagem",false) else Art.tex(String(spec.arte))
+		if o.id=="mercearia":
+			tx=preload("res://scripts/world/oficios_art.gd").new().venda(tx)
+		elif o.id=="placa":
+			tx=Art.tex("sprites/oficio_mercearia_catalogo")
+		elif o.id=="placa_povoado":
+			tx=Art.tex("sprites/oficio_mercearia_feirinha")
 		# Um único recurso da foice. O ciclo do layout controla também a sombra.
 		var capim_pomar:bool = o.id == "capim_p1"
 		if o.tipo in ["padaria","moinho"]: tx=fornada.fachada(o.tipo)
@@ -398,6 +404,9 @@ func iniciar(s: Object) -> void:
 		no.add_child(sp)
 		if o.id in ["padaria","moinho","mercearia","casa_teo","oficina","trancado","secagem"]:
 			preload("res://scripts/world/oficios_art.gd").new().entrada_externa(no,o)
+		# A janela de despacho e a projeção do toque procuram a fachada
+		# no último filho. A soleira não deve virar suporte das mercadorias.
+		if o.id=="mercearia": no.move_child(sp,-1)
 		Habitats.sub_bosque(self,original,no)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no

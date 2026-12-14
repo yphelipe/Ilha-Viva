@@ -1958,6 +1958,83 @@
     36
    ],
    "exemplo": "mercearia · tabua no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_leme": {
+   "h": [
+    32,
+    32
+   ],
+   "w": [
+    31,
+    31
+   ],
+   "exemplo": "teo · leme no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_teo_candeia": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    14,
+    14
+   ],
+   "exemplo": "teo · candeia no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_toldo": {
+   "h": [
+    15,
+    15
+   ],
+   "w": [
+    50,
+    50
+   ],
+   "exemplo": "mercearia · toldo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_pratos": {
+   "h": [
+    19,
+    19
+   ],
+   "w": [
+    32,
+    32
+   ],
+   "exemplo": "mercearia · pratos no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_portinhola": {
+   "h": [
+    36,
+    36
+   ],
+   "w": [
+    20,
+    20
+   ],
+   "exemplo": "mercearia · portinhola no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_catalogo": {
+   "h": [
+    27,
+    27
+   ],
+   "w": [
+    26,
+    26
+   ],
+   "exemplo": "mercearia · catalogo no recorte alfa nativo. Protagonista de 28 px."
+  },
+  "oficio_mercearia_feirinha": {
+   "h": [
+    24,
+    24
+   ],
+   "w": [
+    24,
+    24
+   ],
+   "exemplo": "mercearia · feirinha no recorte alfa nativo. Protagonista de 28 px."
   }
  },
  "ativos": {
@@ -2365,7 +2442,14 @@
   "sprites/oficio_remendos_bandeira": "oficio_remendos_bandeira",
   "sprites/oficio_secagem_portico": "oficio_secagem_portico",
   "sprites/oficio_mercearia_feijao": "oficio_mercearia_feijao",
-  "sprites/oficio_mercearia_tabua": "oficio_mercearia_tabua"
+  "sprites/oficio_mercearia_tabua": "oficio_mercearia_tabua",
+  "sprites/oficio_teo_leme": "oficio_teo_leme",
+  "sprites/oficio_teo_candeia": "oficio_teo_candeia",
+  "sprites/oficio_mercearia_toldo": "oficio_mercearia_toldo",
+  "sprites/oficio_mercearia_pratos": "oficio_mercearia_pratos",
+  "sprites/oficio_mercearia_portinhola": "oficio_mercearia_portinhola",
+  "sprites/oficio_mercearia_catalogo": "oficio_mercearia_catalogo",
+  "sprites/oficio_mercearia_feirinha": "oficio_mercearia_feirinha"
  },
  "regras": {
   "crescimento_monotonico": [

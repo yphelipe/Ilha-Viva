@@ -26269,6 +26269,152 @@
    "status": "candidato",
    "note": "Empty hanging rail for drying plant fibers. One long weathered wood beam bridges two straight vertical supports, two equ",
    "selecao_oficios": "Substituído após revisão de 1b41ae87"
+  },
+  "candidatos/oficios_exclusivos/oficio_mercearia_insignia": {
+   "file": "art_candidatos/oficios_exclusivos/oficio_mercearia_insignia.png",
+   "w": 32,
+   "h": 22,
+   "sha256": "63ecb5db60784f0e303fe5f4950825da14cdfc7f6f71a6f02498b1aec44d6cf3",
+   "pixellab_job": "H2_oficio_mercearia_insignia:sync",
+   "ledger_id": "H2_oficio_mercearia_insignia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "candidato",
+   "note": "One wide oval painted dark peacock green wooden shop sign, single centered iconic golden balance scale, two bright suspe",
+   "selecao_oficios": "Fora do jogo. Texto SHOP em lugar do símbolo."
+  },
+  "sprites/oficio_teo_leme": {
+   "file": "godot/art/sprites/oficio_teo_leme.png",
+   "w": 31,
+   "h": 32,
+   "sha256": "36622556b1b9f432c45489d0924832f548eaaffb3130185d32aea806e8d1bdf7",
+   "pixellab_job": "H4_oficio_teo_leme:sync",
+   "ledger_id": "H4_oficio_teo_leme",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "One small antique ship steering wheel mounted perfectly flat seen straight on. Circular warm mahogany wood rim with eigh",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/VITRINE_E_ALCOVA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_teo_candeia": {
+   "file": "godot/art/sprites/oficio_teo_candeia.png",
+   "w": 14,
+   "h": 24,
+   "sha256": "b823666f9ce610e117890e496f2fc6ab2652792bce398cb4050b4057f3f6d91f",
+   "pixellab_job": "H4_oficio_teo_candeia:sync",
+   "ledger_id": "H4_oficio_teo_candeia",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Small vintage maritime ship oil lantern, verdigris bronze protective cage framing pale warm amber glass, one dark hooked",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/VITRINE_E_ALCOVA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a teo"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_toldo": {
+   "file": "godot/art/sprites/oficio_mercearia_toldo.png",
+   "w": 50,
+   "h": 15,
+   "sha256": "1122bdee1efbf14daf91a9ed2d13e2a43fd7734f06516ccd9bb6e858f98bc389",
+   "pixellab_job": "H2_oficio_mercearia_toldo:sync",
+   "ledger_id": "H2_oficio_mercearia_toldo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wide low market shop window awning only, warm deep madder terracotta red canvas with fine straw yellow piping. Three sha",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/VITRINE_E_ALCOVA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_pratos": {
+   "file": "godot/art/sprites/oficio_mercearia_pratos.png",
+   "w": 32,
+   "h": 19,
+   "sha256": "1bcd13c80038802a50cb9579e1cfc883b214e19ee6e4e332346e6ded7e0b6340",
+   "pixellab_job": "H2_oficio_mercearia_pratos:sync",
+   "ledger_id": "H2_oficio_mercearia_pratos",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single bright antique brass weighing balance on a deep indigo backing. Two equally large wide bright yellow hanging pa",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/VITRINE_E_ALCOVA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_portinhola": {
+   "file": "godot/art/sprites/oficio_mercearia_portinhola.png",
+   "w": 20,
+   "h": 36,
+   "sha256": "ff40cbe0c4fa6595101033a0f7344f50b258729e20abb9e85edbdfd09633314c",
+   "pixellab_job": "H2_oficio_mercearia_portinhola:sync",
+   "ledger_id": "H2_oficio_mercearia_portinhola",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "A single closed rectangular grocery shop door. Muted deep peacock teal painted wood with raised narrow paneling below, s",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/VITRINE_E_ALCOVA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_catalogo": {
+   "file": "godot/art/sprites/oficio_mercearia_catalogo.png",
+   "w": 26,
+   "h": 27,
+   "sha256": "25c9105b4af6219b6f4fd665ee8504549ca67790c9e95a608a5aa1369fff5226",
+   "pixellab_job": "H2_oficio_mercearia_catalogo:sync",
+   "ledger_id": "H2_oficio_mercearia_catalogo",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Single open cream paper seed catalog book resting on a small oak signpost, frontal symmetrical open two-page silhouette ",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/VITRINE_E_ALCOVA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
+  },
+  "sprites/oficio_mercearia_feirinha": {
+   "file": "godot/art/sprites/oficio_mercearia_feirinha.png",
+   "w": 24,
+   "h": 24,
+   "sha256": "3474c3c5672a01998275db301c774cb32e0868521aadc08db137e48c3ce6827e",
+   "pixellab_job": "H2_oficio_mercearia_feirinha:sync",
+   "ledger_id": "H2_oficio_mercearia_feirinha",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "aprovado_em_cena",
+   "note": "Wooden waymarker free-standing, honey ochre right pointing arrow board on one upright short dark timber post with a sing",
+   "comparacao_stardew": {
+    "veredito": "comparavel",
+    "referencia": "ZIP 17h12 · interiores, balcões e escala do avatar. REGUA_VISUAL_83.md",
+    "evidencia": "Obsidian/VITRINE_E_ALCOVA.md",
+    "uso": "Validação técnica e visual em cena por Codex sob autonomia de Yan. Uso restrito a mercearia"
+   },
+   "selecao_oficios": "Jogo"
   }
  },
  "verificacao_mm27": {

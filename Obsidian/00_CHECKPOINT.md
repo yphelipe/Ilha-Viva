@@ -1,5 +1,9 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## 14/12 · Rua da feira e alcova
+
+[Revisão da fachada e do quarto](VITRINE_E_ALCOVA.md). Sete integrações e um descarte sobre f10ec2ed. Saldo 596,6. Manter a soleira, as duas funções dos postes e o acesso à alcova.
+
 ## 14/12 · Adendo de Lúcia e Teo
 
 [Faixa do HUD, cesto e caminho](SOLEIRA_LUCIA_E_TEO.md). Preservar o teste da chegada em cena e as medições independentes a 10, 20, 30 e 60 Hz. Sem alteração de saldo ou de save.

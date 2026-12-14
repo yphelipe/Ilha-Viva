@@ -56,3 +56,9 @@ Arte PixelLab já em uso. Nenhum pedido adicional. As imagens abaixo são captur
 | 19,5∶9 · rua | [![masculino · rua · 1170](padaria_moinho/soleira/s3_masculino_1170_rua.png)](padaria_moinho/soleira/s3_masculino_1170_rua.png) | [![masculino · rua · 1170](padaria_moinho/soleira/s4_masculino_1170_rua.png)](padaria_moinho/soleira/s4_masculino_1170_rua.png) |
 | 19,5∶9 · cesto | [![masculino · cesto · 1170](padaria_moinho/soleira/s3_masculino_1170_cesto.png)](padaria_moinho/soleira/s3_masculino_1170_cesto.png) | [![masculino · cesto · 1170](padaria_moinho/soleira/s4_masculino_1170_cesto.png)](padaria_moinho/soleira/s4_masculino_1170_cesto.png) |
 | 19,5∶9 · passo | [![masculino · passo · 1170](padaria_moinho/soleira/s3_masculino_1170_passo.png)](padaria_moinho/soleira/s3_masculino_1170_passo.png) | [![masculino · passo · 1170](padaria_moinho/soleira/s4_masculino_1170_passo.png)](padaria_moinho/soleira/s4_masculino_1170_passo.png) |
+
+## Resultado da revisão f10ec2ed
+
+A execução local de Godot 4.6.3 a 30 Hz simulados completou a jogada com 96 quadros andando, passo máximo 1,13 px e zero falhas. Na [jogada da CI](https://github.com/yphelipe/Ilha-Viva/actions/runs/49402554356), 86 quadros, máximo 1,69 px, zero falhas. Em ambos os avatares, compra, conversa e retorno em 1.008 passos e 13 toques. 1.696 movimentos e 172 migrações sem erro.
+
+O [emulador Android API 35](https://github.com/yphelipe/Ilha-Viva/actions/runs/49402554236) passou com APK ARM64 de 41.253.821 bytes, +0,000000 MB sobre b0497613. SHA-256 `1315bb2ebefe11e2386ff9c3f4bd1866c8dffd781a5880d122559d89e78e16cd`. Auditoria de 78 texturas, 39.120 bytes compactados. Frente à MM48, +593.414 bytes físicos, estimativa de +361.311 elegíveis, faltam pelo menos 19.638.689. Essa versão antecede as artes da vitrine e alcova.

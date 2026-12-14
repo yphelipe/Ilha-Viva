@@ -13,7 +13,7 @@ const PECAS={
 	"moinho":[["sacos",42,112],["bica",311,96],["engrenagem",236,56]],
 	"remendos":[["remendo",112,112],["cortica",40,80],["malha",239,112]],
 	"mercearia":[["cafe",271,206],["peso",128,128],["colcha",383,79],["feijao",25,175],["tabua",120,79],["especiarias",230,80],["conservas",352,206],["caixa",291,157]],
-	"teo":[["chapa",72,80],["lampiao",192,64],["agua",261,207],["nassa",119,52],["cartas",80,111],["leito",240,111],["cabide",201,176],["nassa",128,204]],
+	"teo":[["chapa",72,80],["lampiao",192,64],["agua",261,207],["nassa",119,52],["cartas",80,111],["leito",240,111],["leme",239,57],["candeia",216,72],["cabide",201,176],["nassa",128,204]],
 	"oficina":[["encaixes",128,112],["torno",40,80],["cama",364,206],["copa",300,79],["orcamentos",216,80],["oleo",223,126],["painel",165,53],["aparas",25,142],["mesa_casa",360,96],["botija",312,206],["samambaia",383,126]],
 	"secagem":[["reserva",39,80]],
 	"trancado":[["tear",56,112],["cestos",184,80],["acabamento",280,66]]}
@@ -47,7 +47,7 @@ func por(a:Image,peca:String,x:int,y:int):
 	var p:=Vector2i(x-im.get_width()/2,y-im.get_height())
 	assert(Rect2i(Vector2i.ZERO,a.get_size()).encloses(Rect2i(p,im.get_size())))
 	# A sombra só atenua a luz nos texels do piso sob a base opaca da peça.
-	if peca not in ["janela","bandeira","bascula","caixilho","brasa","broa","farinha","pas","linho"]:
+	if peca not in ["janela","bandeira","leme","candeia","bascula","caixilho","brasa","broa","farinha","pas","linho"]:
 		for u in im.get_width():
 			var ponto:=im.get_height()-1
 			while ponto>=0 and im.get_pixel(u,ponto).a==0: ponto-=1
@@ -184,6 +184,22 @@ func fases()->Array[Texture2D]:
 		if nome!="": por(fogo,nome,18,23)
 		imagens.append(ImageTexture.create_from_image(fogo))
 	return imagens
+
+# A área opaca da loja continua com 126 × 113. O beiral anterior é
+# substituído sobre a própria moldura. Nada aqui muda a projeção da porta.
+func venda(base:Texture2D)->Texture2D:
+	ambiente="mercearia"
+	var a:=base.get_image()
+	if a.is_compressed(): a.decompress()
+	a.convert(Image.FORMAT_RGBA8)
+	assert(a.get_size()==Vector2i(126,113))
+	# Continuar o vão por trás do recorte festonado, sem faixas azuis.
+	var vao:=a.get_region(Rect2i(11,79,49,2))
+	pavimentar(a,vao,Rect2i(11,69,49,10))
+	for lugar in [["toldo",10,64],["portinhola",83,77],["pratos",47,17]]:
+		var parte:=carregar(lugar[0])
+		a.blend_rect(parte,Rect2i(Vector2i.ZERO,parte.get_size()),Vector2i(lugar[1],lugar[2]))
+	return ImageTexture.create_from_image(a)
 
 func secador(a:Image):
 	por(a,"portico",168,112)
