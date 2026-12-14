@@ -375,7 +375,7 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		confirmacao.position = _posicao_faixa(confirmacao)
 	# Na Vigia, a resposta entra sozinha e depois dá lugar à próxima
 	# ação. A faixa de leitura da placa tem prioridade sobre ambas.
-	var vigia:=String(ctx.get("tipo","")).begins_with("vigia_") or String(ctx.get("tipo","")) in ["trama","restinga","florada","oficio_flores"]
+	var vigia:=String(ctx.get("tipo","")).begins_with("vigia_") or String(ctx.get("tipo","")) in ["trama","restinga","florada","bilhete_kanto","tinturaria","oficio_flores"]
 	if String(ctx.get("rotulo", "")) != "" and not (vigia and (confirmacao.visible or leitura.visible)):
 		rotulo_ctx.visible = true
 		rotulo_ctx.text = String(ctx.get("detalhe_hud",ctx.rotulo)) + (" (amanhã: %s)" % NOMES_CLIMA.get(sim.previsao(), "").to_lower() if String(ctx.get("tipo", "")) == "dormir" else "")
@@ -393,7 +393,7 @@ func atualizar(ctx: Dictionary, pos_tela: Vector2) -> void:
 		var perto := Vector2(clampf(pos_tela.x-w*0.5,2,maxf(2,raiz.size.x-w-2)),maxf(2,pos_tela.y-42)).round()
 		var aviso := Rect2(perto, rotulo_ctx.size)
 		var atalhos := Rect2(raiz.size.x - Toque.COLUNA, Toque.MARGEM, Toque.COLUNA, Toque.ALTURA)
-		if ctx.tipo=="oficio_flores" or sim.loc == "fazenda" or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
+		if ctx.tipo in ["bilhete_kanto","tinturaria","oficio_flores"] or sim.loc == "fazenda" or aviso.intersects(_topo.grow(2.0)) or aviso.intersects(atalhos):
 			rotulo_ctx.position = _posicao_faixa(rotulo_ctx)
 		else:
 			rotulo_ctx.position = perto

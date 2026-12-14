@@ -43,6 +43,16 @@ if [[ -n "${OFICIO_SLOT:-}" ]]; then
     test -s "$OFICIO_SLOT"
     exit 0
 fi
+tinturaria() {
+    export ROTA_AVATAR=$1 COSTA_OUT="$out/tinturaria_$1"
+    mkdir -p "$COSTA_OUT"
+    prova "tinturaria_$1" "TINTURA_OK $1" "${args[@]}" -s "$PWD/tools/rota_tinturaria.gd"
+}
+if [[ -n "${TINTURA_SLOT:-}" ]]; then
+    tinturaria feminino
+    test -s "$TINTURA_SLOT"
+    exit 0
+fi
 if [[ -n "${G2B_SLOT:-}" ]]; then
     # A prova Android recebe a própria partida de desktop, sem editar o JSON.
     rota feminino
@@ -58,6 +68,8 @@ cabo feminino
 cabo masculino
 oficio feminino
 oficio masculino
+tinturaria feminino
+tinturaria masculino
 for avatar in feminino masculino; do
     ROTA_AVATAR="$avatar" COSTA_OUT="$out/$avatar" prova "tramas_$avatar" "TRAMAS_OK $avatar" "${args[@]}" -s "$PWD/tools/rota_tramas.gd"
 done

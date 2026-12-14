@@ -28,6 +28,7 @@ var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 const Habitats=preload("res://scripts/world/habitats.gd")
 const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
+var tintura:=preload("res://scripts/world/tinturaria_view.gd").new()
 var oficio_view:=preload("res://scripts/world/oficio_view.gd").new()
 var florada_view:=preload("res://scripts/world/florada_view.gd").new()
 var tramas_view:=preload("res://scripts/world/tramas_view.gd").new()
@@ -113,6 +114,7 @@ const SPRITES := {
 	"mercearia": {"arte": "sprites/mercearia_f5", "ancora": "canto"},   # MM12-ID: telhado verde-musgo (f1 marrom era igual as demais casas); toldo, vitrine, letreiro, porta com vidro
 	"casa_teo": {"arte": "sprites/casa_teo_v2", "ancora": "canto"},     # MM12-ID: empena de ardosia + galpao de redes (substitui o chale f1, parecido demais com as outras casas)
 	"oficina": {"arte": "sprites/oficina_f1", "ancora": "canto"},       # MM12-ID: Bento, telhado de uma agua em telha vermelha, vao aberto da bancada
+	"tinturaria": {"arte":"sprites/casa_vila_b_f4","ancora":"canto","ox":5},
 	"cabana": {"arte": "sprites/casa_vila_b_f4", "ancora": "canto", "ox": 5},   # MM17-H1: a ruina reformada (118x89 na caixa 8x6): Casa de Beneficiamento
 	"celeiro": {"arte": "sprites/celeiro_f3", "ancora": "canto"},               # MM17-H1: celeiro 142x86 na caixa 9x6; silo na porta grande
 	"estufa": {"arte": "sprites/estufa_f3", "ancora": "canto", "ox": 11},         # MM17-H1: estufa de mudas 90x68 na caixa 6x4 (elevacao frontal)
@@ -212,6 +214,7 @@ const SOMBRAS := {
 	"casa_teo": {"rx": 44.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"oficina": {"rx": 56.0, "ry": 3.0, "a": 0.14, "dy": 0.0},
 	"ruina": {"rx": 38.0, "ry": 3.0, "a": 0.12, "dy": 0.0},
+	"tinturaria": {"rx":52.0,"ry":3.5,"a":0.14,"dy":0.0},
 	"cabana": {"rx": 52.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
 	"celeiro": {"rx": 62.0, "ry": 4.0, "a": 0.14, "dy": 0.0},
 	"estufa": {"rx": 40.0, "ry": 3.5, "a": 0.14, "dy": 0.0},
@@ -378,6 +381,7 @@ func iniciar(s: Object) -> void:
 		Habitats.sub_bosque(self,original,no)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
+		if o.id=="tinturaria": tintura.fachada(sp)
 		varanda.incluir(String(o.id),sp)
 		var f2_aloe: Texture2D = Art.tex("sprites/aloe_f2") if String(o.tipo) == "aloe" and o.has("cond") else null
 		if f2_aloe != null:
@@ -1325,6 +1329,7 @@ func atualizar(dt: float) -> void:
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)
+	tintura.atualizar(sim)
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)
@@ -1525,6 +1530,7 @@ func _no_sala(loc: String) -> Node2D:
 		sp.centered = false
 		sp.position = Vector2.ZERO
 		no.add_child(sp)
+		if loc=="tinturaria": tintura.montar(no)
 		if loc=="mercearia": oficio_view.balcao(no)
 		if loc=="casa" and not sdm.has("modular"):
 			janela.montar(no,sim)
@@ -1602,6 +1608,7 @@ func mostrar_local(loc: String) -> void:
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)
+	tintura.atualizar(sim)
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)

@@ -20,6 +20,9 @@ def check(cond, msg):
     assert cond, msg
     checks += 1
 
+exemplo = (pl.ROOT / "tools/codex_mcp_config.example.toml").read_text()
+check(f'bearer_token_env_var = "{pl.TOKEN_ENV}"' in exemplo.split("[mcp_servers.context7]")[0], "MCP e cliente usam a mesma variável")
+
 # Todos os casos usam valores sinteticos; nunca examinar/imprimir segredo real.
 with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN1": "fixture-codex-only", "PIXELLAB_API_TOKEN": "fixture-obsoleta", "PIXELLAB_HTTP_TOKEN": "fixture-anterior"}, clear=True):
     req = pl._request("/balance", method="GET", json_body=True)
@@ -58,7 +61,7 @@ for env in ({}, {"PIXELLAB_API_TOKEN": "fixture-obsoleta", "PIXELLAB_HTTP_TOKEN"
             check(not mock.called, "sem fallback ou credencial antiga")
         else:
             raise AssertionError("ausencia da chave aceita")
-for bad in ("", "invalid token", "x\ny"):
+for bad in ("", "invalid token", "x\ny", "Bearer fixture", " fixture", "fixture "):
     with patch.dict(os.environ, {"PIXELLAB_HTTP_TOKEN1": bad}, clear=True):
         with patch.object(pl.urllib.request, "urlopen") as mock:
             try:

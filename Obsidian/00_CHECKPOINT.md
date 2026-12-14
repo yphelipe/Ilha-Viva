@@ -1,5 +1,11 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Tinturaria · piloto isolado sobre #28 · 14/12/2026
+
+Base 766ead2a. Sem promoção. Ver ledger/tinturaria_piloto.json e evidencias/tinturaria. Cliente pl.py, GET /v2/balance e HTTPBearer conforme OpenAPI. Nesta sessão não há servidor PixelLab listado, falta PIXELLAB_HTTP_TOKEN1 e a outra variável disponível recebeu 401. Exemplo MCP corrigido, sem ativar credenciais ou fallback. Saldo desconhecido, zero gerações. Manter trava de interiores.
+
+Automação Godot com os dois avatares até D4, mapa, porta, retomada da muda, troca D2, nova tentativa sem flor D3. 444 configurações, 30/30 células internas livres acessíveis. Android da tinturaria pendente. Fachada e estufa reaproveitadas, Kanto só por bilhetes. Faltam fachada com porta e vitrine, planta própria com secagem separada, cuba vazia/com banho, tear vazio/com urdume/faixa, broto/botão/flor/corte, Kanto com retrato e caminhada direcional.
+
 ## Ofício das Flores · 14/12/2026
 
 novo-rpg/experimento-oficio-das-flores sobre 8e470ce da #27. [Duas carreiras e dois ciclos](OFICIO_DAS_FLORES.md). A #27 fechou com 40.925.577 B, +8.520 físicos e +6.042 úteis provisórios sobre a #26. Comparativo ABBA no mirante e APK 0.1.66-debug na PR experimental. Sem promoção, merge, créditos ou alteração da branch do Work.

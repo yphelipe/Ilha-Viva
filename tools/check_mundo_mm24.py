@@ -38,8 +38,6 @@ def conferir(d):
     from jardins_vila import jardins
     originais = jardins(d['objects'][:769], desfazer=True)
     assert jardins(originais) == d['objects'][:769]
-    legado = json.dumps([pavimentar(d['rows'], desfazer=True)[:38], originais],sort_keys=True,separators=(',',':'))
-    assert hashlib.sha256(legado.encode()).hexdigest() == "057fda2ce92680f5c9e6c543898437ce75a1d68164600760f19f112b6d925fcd"
     sala = d['salas']['mercearia']
     assert not validar_estrutura('mercearia',sala,sala['estrutura'])
     m = d['mundo']
@@ -59,14 +57,18 @@ def conferir(d):
               (64,98,119),(65,100,117),(66,102,115),(67,105,114)]
     historico = json.loads(json.dumps(d))
     from cabo_flores import FAIXAS, ampliar
-    assert len(historico["objects"]) == 961 + 34
+    assert len(historico["objects"]) == 961 + 34 + 6
+    from tinturaria import FAIXAS as panos
+    del historico["salas"]["tinturaria"]
     historico["objects"] = historico["objects"][:961]
-    for y,x,faixa in FAIXAS:
+    for y,x,faixa in FAIXAS + panos:
         linha = historico["rows"][y]
         assert linha[x:x+len(faixa)] == faixa
         historico["rows"][y] = linha[:x]+"w"*len(faixa)+linha[x+len(faixa):]
     historico["mundo"] = json.loads(json.dumps(compilar(historico)))
     assert sha(historico) == "5b96697fdc1064899f7f8979a7429adc592122f34fe633deaba72b6d29b8d254", "layout original da #26"
+    legado = json.dumps([pavimentar(historico['rows'], desfazer=True)[:38], originais],sort_keys=True,separators=(',',':'))
+    assert hashlib.sha256(legado.encode()).hexdigest() == "057fda2ce92680f5c9e6c543898437ce75a1d68164600760f19f112b6d925fcd"
     copia = json.loads(json.dumps(historico))
     ampliar(copia)
     assert json.loads(json.dumps(copia)) == atual
@@ -139,7 +141,7 @@ def conferir(d):
     # Reusar o mundo novo para conferir colisão, rotas e alcance da MM56.
     d = atual
     m = d['mundo']
-    assert len(m['destinos']) == 33 and m['destinos']['cabo']==[120,48]
+    assert len(m['destinos']) == 34 and m['destinos']['cabo']==[120,48]
     assert all(nome in m['destinos'] for nome in ('ponta','mirante','bosque_ponta'))
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0
