@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - novo-rpg/mm60-missao-costa-viva
+      - novo-rpg/g1-piloto-a-costa
   workflow_dispatch:
 permissions:
   contents: read
