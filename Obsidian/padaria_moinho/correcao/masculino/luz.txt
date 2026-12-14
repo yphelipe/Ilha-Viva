@@ -1,0 +1,20 @@
+FONTE lajota (112, 64) 7b6d6e8aa32d19965e068ccaefb51dc98bd22c4802bc9bb1473d7f5f3de92d36
+FONTE parede (96, 48) 2d3f055d71510c8aeecdd616ce36aa2ca7395b6f8796a3ef5ed4d82642aa909a
+FONTE batente (16, 61) 743a654f9c88258165afa4c651ce9d175db0963042c7eecb6f8692f59c60c9a2
+FONTE janela (40, 38) ed74bad11af63fd2a6d51fe32f6afdd999ba2bb6eb8688195c2a1e15e6d14692
+FONTE reserva (34, 35) c201cdb5acf8b1e29136dbec684db122ad058bb3e20b4c39015cd9ce560a2c20
+FONTE abobada (59, 68) 436ebc226b26353ddf469291aafe5bc0a601ac394418b8de49a10f2f75084dcd
+FONTE preparo (46, 37) 3bd5e50707c23d3b9c7360b7f4aa6e507f2f6a86531bf44fed3670a231e322cd
+FONTE papeleira (30, 39) 4770c432e28bd93a70a940c5a355d5b902e28d07b533b24f262808a29dfcfea8
+FONTE expositor (76, 26) b49d490bc45adc61004c58fb6fd145dd0450b3e5896b553c31af9ad8a7d190de
+FONTE brasa (25, 19) d279540a674a28c633db562e45689506699db74626935e41810f1ed33d8f922d
+FONTE broa (29, 14) fe40aa59c05cff8ce74d40524ae2ea51a4d9c5f914da5739bc9f7de3c6a7c092
+SALA masculino dia (152.0, 110.0) 720.0 1 Forno frio
+SALA masculino dia (152.0, 110.0) 720.0 2 Forno frio
+SALA masculino noite (152.0, 110.0) 1260.0 1 Forno frio
+SALA masculino noite (152.0, 110.0) 1260.0 2 Forno frio
+SALA masculino entrada (264.0, 222.0) 720.0 1
+SALA masculino entrada (264.0, 222.0) 720.0 2
+SALA masculino balcao (184.0, 206.0) 720.0 1 Receita de broa
+SALA masculino balcao (184.0, 206.0) 720.0 2 Receita de broa
+SALA_EXCLUSIVA_OK padaria masculino

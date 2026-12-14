@@ -1,5 +1,6 @@
 """Um único pedido explícito. Prévia local por padrão. Nunca publica no jogo."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -20,11 +21,16 @@ def preparar(sala, item):
     lot = sala["lote"]
     nome, w, h, uso, descricao, seed = item
     rid = f"oficio_{sala['id']}_{nome}"
-    plano = nome in ("ladrilho", "parede", "piso")
+    plano = nome in ("lajota", "terracota", "ladrilho", "parede", "piso")
     if sala["id"]=="padaria" and nome=="piso":
         raise SystemExit("Diorama recusado, configuração bloqueada")
     formas = sala.get("guias", {}).get(nome)
     os.environ.pop("MANTER_FUNDO", None)
+    if nome=="lajota":
+        formas=[("#a36049",[0,0,w-1,h-1])]
+        for j in range(4):
+            for x in range(-14 if j%2 else 0,w,28):
+                formas.append(("#c08357" if (x+j)%3 else "#bd8059",[x+1,j*16+1,x+27,j*16+15]))
     if nome=="ladrilho":
         formas=[("#995544",[0,0,w-1,h-1])]
         for x in range(0,w,16):
@@ -32,8 +38,8 @@ def preparar(sala, item):
                 formas.append(("#cb8662" if (x+y)%32 else "#c88160",[x+1,y+1,x+15,y+15]))
     return dict(rid=rid, w=w, h=h, fam="objeto", cat="arquitetura", lot=lot,
                 desc=descricao, seed=seed, superficie=plano, mobiliario_vila=not plano,
-                init_ref=guia(rid,(w,h),formas) if formas else None, init_strength=105,
-                view="low top-down" if nome in ("piso","ladrilho") else "side",
+                init_ref=guia(rid,(w,h),formas) if formas else None, init_strength={"lajota":134,"abobada":39,"expositor":41,"terracota":68}.get(nome,sala.get("forca",{}).get(nome,105)),
+                view="low top-down" if nome in ("piso","ladrilho","terracota","lajota") else "side",
                 paleta=PALETA, destino=DESTINO,
                 negativo="characters, furniture, sky, frame, border, cast shadows, horizon, text, perspective lines" if plano else pl_metodo.NEGATIVO_VILA+", letters, floating feet",
                 shading="detailed shading",detail="highly detailed")
@@ -55,7 +61,10 @@ def main():
     if not args.executar:
         return
     if sala["id"]!="padaria":
-        raise SystemExit("Aguardar revisão da padaria em cena")
+        for avatar in ("feminino","masculino"):
+            teste=pl.ROOT / "Obsidian/padaria_moinho/correcao" / avatar / "rota.txt"
+            if not teste.exists() or f"BROA_OK {avatar}" not in teste.read_text():
+                raise SystemExit("Falta a rota da padaria com os dois protagonistas")
     if not os.getenv(pl.TOKEN_ENV):
         pl.TOKEN_ENV="PIXELLAB_HTTP_TOKEN"
     ledger=pl.load_ledger()
@@ -64,7 +73,7 @@ def main():
         raise SystemExit("Pedido existente")
     if any(e['status']!='settled' or e.get("actual")!=1 for e in entradas):
         raise SystemExit("Conciliar rodada")
-    if len(entradas)>=len(sala["pecas"]) or pl_metodo.custo("pixflux")!=1 or not pl_metodo.custo_verificado("pixflux"):
+    if sum(e["id"].startswith(opts["lot"]+"_oficio_"+args.sala+"_") for e in entradas)>=len(sala["pecas"]) or pl_metodo.custo("pixflux")!=1 or not pl_metodo.custo_verificado("pixflux"):
         raise SystemExit("Limite conservador do piloto ou custo")
     codigo, texto = consultar()
     print(texto)
@@ -77,7 +86,12 @@ def main():
     if (e["id"]!=opts["lot"]+"_"+opts["rid"] or e["status"]!="settled"
             or e.get("actual")!=1 or not math.isclose(e["balance_before"],ledger["balance_verified"],abs_tol=0.001)):
         raise SystemExit("Parar e reconciliar")
-    print(e["job_id"],e["actual"],e["balance_after"],resultado.get("ids"))
+    ativos=json.loads(pl.MANIFEST.read_text())["assets"]
+    [original]=[v for v in ativos.values() if v.get("ledger_id")==e["id"]]
+    digest=hashlib.sha256((pl.ROOT/original["file"]).read_bytes()).hexdigest()
+    if digest!=original["sha256"] or original["pixellab_job"]!=e["job_id"]:
+        raise SystemExit("Divergência de procedência")
+    print(e["job_id"], e["actual"], e["balance_after"], original["w"], original["h"], digest)
     if not resultado["ok"]:
         raise SystemExit("Inspecionar resposta")
 

@@ -1,0 +1,11 @@
+LOTE moinho (10, 7) { "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 }
+LOTE moinho (19, 6) { "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 }
+MOINHO_OK masculino
+PADARIA_NOVA masculino sala 0 (264.0, 222.0)
+LOTE padaria (9, 6) { "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+PADARIA_NOVA masculino aceso 1 (152.0, 101.0001)
+PADARIA_NOVA masculino pronto 2 (152.0, 101.0001)
+LOTE padaria (9, 6) { "tipo": "broa", "op": "tirar", "rotulo": "Retirar broa", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 }
+PADARIA_OK masculino
+LOTE fazenda (52, 18) { "tipo": "broa", "op": "vender", "rotulo": "Vender broa · 360", "ok": true, "alvo": (53, 18), "preco": 360, "qtd": 1 }
+BROA_OK masculino historia ouro=610 passos=679
