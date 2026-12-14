@@ -36,6 +36,11 @@ def conferir(d):
     # Desfazer apenas os trechos de via e espécies declarados, sem alterar o mapa.
     from vias_mm27 import pavimentar
     from jardins_vila import jardins
+    from padaria_moinho import montar as montar_broa, desfazer as desfazer_broa, SEDES
+    novo = d
+    d = json.loads(json.dumps(novo))
+    desfazer_broa(d)
+    d = json.loads(json.dumps(d))
     originais = jardins(d['objects'][:769], desfazer=True)
     assert jardins(originais) == d['objects'][:769]
     sala = d['salas']['mercearia']
@@ -96,6 +101,8 @@ def conferir(d):
     montar(copia)
     montar_pescadores(copia)
     assert json.loads(json.dumps(copia)) == atual
+    montar_broa(copia)
+    assert json.loads(json.dumps(copia)) == novo
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
     historico['objects'] = historico['objects'][:943]
@@ -163,9 +170,10 @@ def conferir(d):
     assert len(antigos) == 21 and sha(antigos) == '8684edc75718c31b11e597f0620b02a823381b825dedb759c5e4f1f166750cdc'
     assert len(costa) == 24 and all(costa[k] == v for k,v in novos.items())
     # Reusar o mundo novo para conferir colisão, rotas e alcance da MM56.
-    d = atual
+    assert len(atual['mundo']['destinos']) == 34+len(fibras)
+    d = novo
     m = d['mundo']
-    assert len(m['destinos']) == 34+len(fibras) and m['destinos']['cabo']==[120,48]
+    assert len(m['destinos']) == 34+len(fibras)+len(SEDES) and m['destinos']['cabo']==[120,48]
     assert all(nome in m['destinos'] for nome in ('ponta','mirante','bosque_ponta'))
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0

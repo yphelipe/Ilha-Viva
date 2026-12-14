@@ -1832,6 +1832,49 @@
      ]
     }
    ]
+  },
+  "padaria": {
+   "funcao": "Assar a broa",
+   "implantacao": "Ao sul da praça",
+   "relacao_fachada": "Vão de entrada em [58, 28]",
+   "expansao": "Manter livre o trajeto à soleira.",
+   "evidencia_projeto": "tools/rota_broa.gd",
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "padaria",
+      "uso": "Massa e fornadas",
+      "seed": [
+       7,
+       8
+      ]
+     }
+    ],
+    "portas_internas": [],
+    "justificativa_integrada": "O balcão em L separa o preparo da fila e deixa o forno acessível pela direita."
+   },
+   "zonas": [
+    {
+     "id": "forno",
+     "uso": "Assar a broa",
+     "acessos": [
+      [
+       10,
+       6
+      ]
+     ]
+    },
+    {
+     "id": "balcao",
+     "uso": "Consultar a receita",
+     "acessos": [
+      [
+       5,
+       7
+      ]
+     ]
+    }
+   ]
   }
  },
  "contratos_retidos": {

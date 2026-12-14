@@ -818,6 +818,8 @@ from enseada_fibras import montar as montar_fibras
 montar_fibras(mapa)
 from caminho_pescadores import montar as montar_pescadores
 montar_pescadores(mapa)
+from padaria_moinho import montar as montar_broa
+montar_broa(mapa)
 # Igualdade byte a byte com o layout versionado: manter os acentos em UTF-8.
 arquivo.write_text(json.dumps(mapa,ensure_ascii=False,separators=(",",":")))
 
