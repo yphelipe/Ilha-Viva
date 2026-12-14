@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Restinga · experimento de 14/12/2026
+
+Após o checkpoint 1a5dd08, [sondagem e percurso de cinco dias](RESTINGA.md) na mesma candidata. Um canteiro de retorno na costa, nenhum destino ou território novo. Ver na PR a medição do APK assinado 0.1.64-debug contra a #25 e a referência MM48. Sem promoção.
+
+## Tramas da maré · experimento de 14/12/2026
+
+Sobre e9e4680 da #25 em rascunho. [Percurso e provas](TRAMAS.md) em novo-rpg/experimento-cestos-da-mare. Duas encomendas locais, duas saídas excludentes. Sem promoção, expansão territorial ou crédito. O APK e a comparação acumulada pertencem ao fechamento da branch.
+
 ## Integração da vila · rascunho de 14/12/2026
 
 [Revisão com HUD e carreira](VILA_INTEGRACAO.md) em novo-rpg/g2-integracao-vila, sobre #21. Preservados os dois registros abaixo. Conferir a PR para CI, boot e tamanho do APK 0.1.63-debug. G1 continua em avaliação. Sem merge ou avanço de etapa.

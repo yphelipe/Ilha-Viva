@@ -28,6 +28,7 @@ var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
 const Habitats=preload("res://scripts/world/habitats.gd")
 const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
+var tramas_view:=preload("res://scripts/world/tramas_view.gd").new()
 var vigia_view:=CostaVivaView.new()
 var redes_view:=preload("res://scripts/world/casa_redes_view.gd").new()
 var oficios:=preload("res://scripts/world/oficios_view.gd").new()
@@ -416,6 +417,7 @@ func iniciar(s: Object) -> void:
 	mares_view.montar(mundo,terreno,objetos_nodes)
 	if objetos_nodes.has("casa_teo") and objetos_nodes.has("oficina"):
 		quintais.montar(self)
+		tramas_view.montar(self)
 	if objetos_nodes.has("pc_placa_mirante"):
 		Restinga.montar(self)
 	vigia_view.montar(mundo,objetos_nodes,sim)
@@ -1308,12 +1310,16 @@ func atualizar(dt: float) -> void:
 	var c: Color = AmbienteLuz.exterior(_ambiente_luz, sim.minute, sim.clima) if _exterior_visivel() else AmbienteLuz.interior(_ambiente_luz, sim.loc, sim.minute)
 	luz.color = c
 	_luz_interior_continua(c)
+	# Preservar a silhueta sob a luz fria, sem clarear o cenário ou a sombra.
+	var leitura:=1.0+0.60*(1.0-smoothstep(0.38,0.78,c.g)) if sim.loc=="fazenda" else 1.0
+	jogador.self_modulate=Color(leitura,leitura,leitura)
 	LuzesLocais.atualizar(_luzes_locais, sim.loc, _exterior_visivel(), sim.minute)
 	varanda.atualizar(sim,_exterior_visivel())
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
+	if _exterior_visivel(): tramas_view.atualizar(sim)
 	vigia_view.atualizar(sim,_exterior_visivel())
 	redes_view.atualizar(sim,_exterior_visivel(),dt)
 	feira_vila.atualizar(sim,_exterior_visivel(),dt)
@@ -1586,6 +1592,7 @@ func mostrar_local(loc: String) -> void:
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())
+	if _exterior_visivel(): tramas_view.atualizar(sim)
 	vigia_view.atualizar(sim,_exterior_visivel())
 	redes_view.atualizar(sim,_exterior_visivel())
 	feira_vila.atualizar(sim,_exterior_visivel())
@@ -1829,6 +1836,11 @@ func _invade_zona(area: Rect2, zonas: Array[Rect2]) -> bool:
 
 func _sub_bosque(l: Object) -> void:
 	var zonas := _projecoes_uso(l)
+	# Reservar o corpo na parada do guia. A moita salina da margem
+	# projetava as folhas sobre os pés de quem plantava junto à ráfia.
+	for c in sim.Restinga.PLANTAS:
+		var lado:=Vector2i.UP if c==sim.Restinga.CASCA else Vector2i.DOWN
+		zonas.append(Rect2(sim._centro(c+lado)-Vector2(7,27),Vector2(14,28)))
 	var ocupado := {}
 	for o in l.objects:
 		ocupado[Vector2i(o.x,o.y)] = true

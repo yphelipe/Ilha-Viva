@@ -4,6 +4,8 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
+const Restinga = preload("res://scripts/sim/restinga.gd")
+const Tramas = preload("res://scripts/sim/tramas.gd")
 const Quadra = preload("res://scripts/sim/quadra.gd")
 const Encontros = preload("res://scripts/sim/encontros.gd")
 const Bercario = preload("res://scripts/sim/bercario.gd")
@@ -965,6 +967,12 @@ func contexto() -> Dictionary:
 	for id in vizinhos.estado.keys():
 		if vizinhos.presente(id) and vizinhos.celula(id) == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[id].nome, "ok": true, "morador": id}
+	if c in Restinga.PLANTAS:
+		var restinga:=Restinga.contexto(self,c)
+		if not restinga.is_empty(): return restinga
+	if c in Tramas.PLANTAS:
+		var trama:=Tramas.contexto(self,c)
+		if not trama.is_empty(): return trama
 	if c==Irrigacao.BICA:
 		var bomba:=Irrigacao.contexto_bomba(self,c)
 		if not bomba.is_empty():
@@ -1391,6 +1399,10 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo=="restinga":
+		return Restinga.usar(self,ctx)
+	if tipo=="trama":
+		return Tramas.usar(self,ctx)
 	if tipo=="bombear":
 		return Irrigacao.bombear(self,ctx)
 	if tipo.begins_with("queijaria_"):
@@ -3089,6 +3101,10 @@ static func validar(d: Variant) -> String:
 		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
+	if not Restinga.validar(dados,int(d.dia)):
+		return "sequência da restinga inválida"
+	if not Tramas.validar(dados,int(d.dia)):
+		return "sequência de Tramas inválida"
 	if not Frutos.validar(dados,int(d.dia)):
 		return "estado da banca de laranjas inválido"
 	if not Redes.validar(dados,int(d.dia)):
