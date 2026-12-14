@@ -1,0 +1,101 @@
+Godot 4.6.3, desktop, revisão 8de43ab4. Recorte de eventos, sem caminhos de perfil.
+=== feminino ===
+COSTA_TRECHO (60, 12) alvo=(60, 12) sol
+PESCADORES_VISTA fachada []
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 08:00
+PESCADORES_VISTA fala_0 []
+ALVO teo(4, 7){ "tipo": "reparo", "ok": true, "rotulo": "Seguir a carta", "etapa": 1, "alvo": (4, 6), "local": "teo" } 08:20
+PESCADORES_VISTA sala ["res://art/sprites/vigia_pescadores.png","res://art/sprites/carta_pescadores.png","res://art/sprites/banco_pescadores.png"]
+COSTA_TRECHO (65, 11) alvo=(65, 11) sol
+PESCADORES_VISTA via_65 []
+COSTA_TRECHO (68, 11) alvo=(68, 11) sol
+PESCADORES_VISTA via_68 []
+COSTA_TRECHO (73, 10) alvo=(73, 10) sol
+PESCADORES_VISTA via_73 []
+COSTA_TRECHO (75, 14) alvo=(75, 14) sol
+PESCADORES_VISTA via_75 []
+COSTA_TRECHO (82, 19) alvo=(82, 19) sol
+PESCADORES_VISTA via_82 []
+COSTA_TRECHO (90, 23) alvo=(90, 23) sol
+PESCADORES_VISTA via_90 []
+COSTA_TRECHO (93, 27) alvo=(93, 27) sol
+PESCADORES_VISTA via_93 []
+COSTA_TRECHO (60, 12) alvo=(60, 12) sol
+EIXO teo(1, 7)(23.0, 126.0){  }
+EIXO remendos(2, 8)(39.5, 142.0){  }
+EIXO remendos(2, 5)(39.5, 86.0){  }
+ALVO remendos(2, 5){ "tipo": "reparo", "ok": true, "rotulo": "Separar corda", "etapa": 3, "alvo": (2, 4), "local": "remendos" } 12:50
+EIXO remendos(2, 7)(39.5, 121.0){  }
+EIXO remendos(7, 7)(120.0, 121.0){  }
+ALVO remendos(7, 7){ "tipo": "reparo", "ok": true, "rotulo": "Remendar a rede", "etapa": 4, "alvo": (7, 6), "local": "remendos" } 13:10
+PESCADORES_VISTA galpao ["res://art/sprites/abrigo_pescadores.png","res://art/sprites/remendo_pescadores.png","res://art/sprites/boias_pescadores.png"]
+EIXO teo(1, 7)(24.0, 120.0){  }
+EIXO teo(4, 7)(73.0, 120.0){  }
+TEO_VOLTA (61, 12)13:30
+COSTA_TRECHO (61, 13) alvo=(61, 13) sol
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:40
+PESCADORES_VISTA fala_5 []
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:50
+PESCADORES_OK feminino 45
+=== masculino ===
+COSTA_TRECHO (60, 12) alvo=(60, 12) sol
+PESCADORES_VISTA fachada []
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 08:00
+PESCADORES_VISTA fala_0 []
+ALVO teo(4, 7){ "tipo": "reparo", "ok": true, "rotulo": "Seguir a carta", "etapa": 1, "alvo": (4, 6), "local": "teo" } 08:20
+PESCADORES_VISTA sala ["res://art/sprites/vigia_pescadores.png","res://art/sprites/carta_pescadores.png","res://art/sprites/banco_pescadores.png"]
+COSTA_TRECHO (65, 11) alvo=(65, 11) sol
+PESCADORES_VISTA via_65 []
+COSTA_TRECHO (68, 11) alvo=(68, 11) sol
+PESCADORES_VISTA via_68 []
+COSTA_TRECHO (73, 10) alvo=(73, 10) sol
+PESCADORES_VISTA via_73 []
+COSTA_TRECHO (75, 14) alvo=(75, 14) sol
+PESCADORES_VISTA via_75 []
+COSTA_TRECHO (82, 19) alvo=(82, 19) sol
+PESCADORES_VISTA via_82 []
+COSTA_TRECHO (90, 23) alvo=(90, 23) sol
+PESCADORES_VISTA via_90 []
+COSTA_TRECHO (93, 27) alvo=(93, 27) sol
+PESCADORES_VISTA via_93 []
+COSTA_TRECHO (60, 12) alvo=(60, 12) sol
+EIXO teo(1, 7)(23.0, 126.0){  }
+EIXO remendos(2, 8)(39.5, 142.0){  }
+EIXO remendos(2, 5)(39.5, 86.0){  }
+ALVO remendos(2, 5){ "tipo": "reparo", "ok": true, "rotulo": "Separar corda", "etapa": 3, "alvo": (2, 4), "local": "remendos" } 12:50
+EIXO remendos(2, 7)(39.5, 121.0){  }
+EIXO remendos(7, 7)(120.0, 121.0){  }
+ALVO remendos(7, 7){ "tipo": "reparo", "ok": true, "rotulo": "Remendar a rede", "etapa": 4, "alvo": (7, 6), "local": "remendos" } 13:10
+PESCADORES_VISTA galpao ["res://art/sprites/abrigo_pescadores.png","res://art/sprites/remendo_pescadores.png","res://art/sprites/boias_pescadores.png"]
+EIXO teo(1, 7)(24.0, 120.0){  }
+EIXO teo(4, 7)(73.0, 120.0){  }
+TEO_VOLTA (61, 12)13:30
+COSTA_TRECHO (61, 13) alvo=(61, 13) sol
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:40
+PESCADORES_VISTA fala_5 []
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:50
+PESCADORES_OK masculino 45
+FIBRAS_LIMITES_OK validos=14 invalidos=114 retomadas=8 passos=1200
+BAKO_OK feminino poses=9 lados=2
+PONTE_OK feminino
+FIBRAS_LIMITE_OK feminino
+FIBRAS_OK feminino 4 3
+BAKO_OK masculino poses=9 lados=2
+PONTE_OK masculino
+FIBRAS_LIMITE_OK masculino
+FIBRAS_OK masculino 4 3
+LEGADO_MM45_OK
+MIGRADO canteiro45_feminino dia=29 entregas=1
+MIGRADO entrega45_feminino dia=29 entregas=1
+MIGRADO canteiro45_masculino dia=29 entregas=1
+MIGRADO entrega45_masculino dia=29 entregas=1
+MIGRACAO_MM46_OK
+CADERNO_COMPLETO feminino 6
+CADERNO_COMPLETO masculino 6
+VIAGEM_OK quadros=2578
+GESTO 1.05 s 58/60 y=175.307586669922 até 221.384643554688
+GESTO 1.45 s 60/60 y=197.900955200195 até 248.300964355469
+PARADAS_MM47_OK 36
+TINTURA_PARADAS_OK 180
+GESTO_MM46_OK
+PESCADORES_LIMITES_OK portas=180 recusas=14

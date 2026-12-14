@@ -1,5 +1,13 @@
 # Checkpoint — Fazenda YNOVIQ (base limpa)
 
+## Caminho dos Pescadores · integração experimental
+
+Base da Enseada 20dc0db. Rota e dois ambientes em 6d58796c. Reparo, Diário, retorno, pagamento e provas automatizadas em 8de43ab4, branch novo-rpg/caminho-dos-pescadores, sem merge. De manhã fale com Teo perto do barco e escolha **Rede do barco**. Consulte a mesa de casa, recupere a rede na enseada a leste, separe a corda e trabalhe na bancada atrás da porta ao lado do fogão. O pescador paga 45 moedas uma vez.
+
+[Capturas, vídeo e resultados](CAMINHO_PESCADORES.md). Seis PNGs PixelLab inéditos em uso experimental, 6 créditos de H3, saldo conciliado de 720,6. A revisão visual continua aberta.
+
+[APK Android validado em emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49346663902/artifacts/16787644929) · 41.065.769 → 41.087.909 bytes (+0,022140 MB), seis texturas novas em cena e no pacote. A validação do reparo por A foi em modo avião. Marco parcial, faltam 358.912.091 bytes físicos para 400 MB.
+
 ## Enseada das Fibras · bairro experimental além do Cabo
 
 Na Tinturaria, entre 6 e 22 horas, procure Kanto à direita e escolha **Aceitar pedido de faixa**. O Diário registra a próxima tarefa no rodapé. Pelo mapa, marque a Ponte das Fibras a oeste. A passagem tem dois tiles livres com água dos lados. A trilha reta leva ao galpão de venezianas e o desvio ao sul chega à varanda dos cestos e ao Juncal.

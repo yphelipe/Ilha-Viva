@@ -1,5 +1,15 @@
 # GDD vivo — Fazenda YNOVIQ
 
+## Caminho dos Pescadores · a rede do pai de Teo
+
+**Encontro.** Em uma manhã de tempo bom, fale com Teo junto ao barco, a leste da casa. Escolher **Rede do barco** inicia uma única encomenda. O pescador paga 45 moedas para recuperar uma lembrança de família. O botão de Pedido comum e as trocas da Enseada continuam disponíveis.
+
+**Geografia.** A carta está na mesa da residência, na casa de telhado azul em (60,11). Da soleira, siga o rastro de areia para leste, por trás da oficina e ao lado da pilha de lenha. A trilha encontra a estrada e vira para o sul entre a mata e a margem de juncos. Em (93,27), olhe para a água ao sul e use a mão. A rede aparece na água depois da leitura e some ao ser puxada.
+
+**Trabalho.** Volte à casa e atravesse a porta à esquerda do fogão. No galpão, use a mão no cesto e depois na bancada central. Volte a Teo e escolha **Entregar rede**. O Diário mostra o próximo passo e preserva em paralelo a faixa de Kanto. A malha e a corda pertencem ao barco. A progressão fica no save, sem criar itens revendíveis ou cobrar espaço na mochila. Com a carteira no limite, Teo guarda o pagamento.
+
+A construção reaproveita a fachada e o interior doméstico aprovado. O galpão é um anexo separado de 15 por 10 células, com o vão livre ao sul. A parada de Teo em dias úteis entre 12h30 e 14h fica um passo a leste da saída. [Percurso, arte e provas](CAMINHO_PESCADORES.md).
+
 ## Enseada das Fibras · bairro experimental além do Cabo
 
 Na Tinturaria, entre 6 e 22 horas, procure Kanto à direita e escolha **Aceitar pedido de faixa**. O Diário registra a próxima tarefa no rodapé. Pelo mapa, marque a Ponte das Fibras a oeste. A passagem tem dois tiles livres com água dos lados. A trilha reta leva ao galpão de venezianas e o desvio ao sul chega à varanda dos cestos e ao Juncal.

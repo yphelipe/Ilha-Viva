@@ -1,0 +1,37 @@
+{
+  "avatar": "masculino",
+  "saldo": 720.6,
+  "debito": 6,
+  "fontes": {
+    "res://art/sprites/carta_pescadores.png": {
+      "job": "H3_carta_pescadores:sync",
+      "sha256": "0b99dafaccbd464a67a842514c695f88438832e98b7859d17045427561faef93",
+      "cena": "sala"
+    },
+    "res://art/sprites/vigia_pescadores.png": {
+      "job": "H3_vigia_pescadores:sync",
+      "sha256": "61734f41083b840713ee003be9a4e80c6480d9c0786b82aa3f194ba75fa932ad",
+      "cena": "sala"
+    },
+    "res://art/sprites/banco_pescadores.png": {
+      "job": "H3_banco_pescadores:sync",
+      "sha256": "d5b2abe0592006e229870690b5899a19d22cf5433aea5e5b3de9467859e1fafc",
+      "cena": "sala"
+    },
+    "res://art/sprites/abrigo_pescadores.png": {
+      "job": "H3_abrigo_pescadores:sync",
+      "sha256": "dd2fd842aa7a262859ed570cd9b0e15b7a822e1cdabfe648a0cddc1416510d74",
+      "cena": "galpao"
+    },
+    "res://art/sprites/remendo_pescadores.png": {
+      "job": "H3_remendo_pescadores:sync",
+      "sha256": "70bd9ac4a953e1b074b8bd92a377bb855d73dc5588cb5815ad66e444d0032c47",
+      "cena": "galpao"
+    },
+    "res://art/sprites/boias_pescadores.png": {
+      "job": "H3_boias_pescadores:sync",
+      "sha256": "dbb973b6717b6dd3fae4b83ffb63efb98c4c76b1d80e8bca897f089d5ba1bb38",
+      "cena": "galpao"
+    }
+  }
+}

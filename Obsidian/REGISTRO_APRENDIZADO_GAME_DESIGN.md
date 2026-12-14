@@ -1,5 +1,11 @@
 # Registro cumulativo de aprendizado | Game Design
 
+## Caminho dos Pescadores · teste a soleira na hora da volta
+
+O teste de ida pela manhã e o teste estático de acessibilidade passavam. A personagem voltava do conserto por volta das 13h30 e ficava presa em casa. A parada de Teo das 12h30 às 14h coincidia com a célula de retorno da porta. O percurso completo revelou a ocupação. A nova parada em (61,12) deixa a saída em (60,12) livre e permite abordar Teo de frente. A regressão confere ambas as células e repete a conversa depois do pagamento e da recarga.
+
+Na primeira câmera, o rótulo da interação cobria a carta na mesa. A faixa inferior de contexto liberou a superfície para leitura. [Cenas e procedimentos](CAMINHO_PESCADORES.md).
+
 ## MM58 | Um objeto legível também precisa de uma resposta legível
 
 No dia 7, o roteiro precisou esperar Teo caminhar até o mirante. Uma foto estática na hora de saída não teria provado o encontro. O percurso usa a agenda real, testa o retorno pelo bosque e lê cada nota duas vezes. Isso revelou texto cortado e avisos sobrepostos. Reduzimos as duas placas longas no gerador e no mapa. A faixa de leitura ganhou testes contra o relógio, o corpo do jogador, o boletim e o diálogo.
