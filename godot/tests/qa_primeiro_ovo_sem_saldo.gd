@@ -103,6 +103,7 @@ func jogar() -> String:
 	if s.loc!="casa": return "dormir"
 	s.dormir(false)
 	if not andar(Vector2i(8,11)): return "saída 2"
+	if not dica("porta do galinheiro"): return "pista de coleta"
 	var coleta = acao(18,8,3,Vector2.UP)
 	print(coleta,s.inv,s.prog.missoes_ok)
 	return "OK" if s.inv.ovo == 1 and s.gold == 6 and coleta=="ovos" and s.prog.cumprida("galinheiro") else "ovo"
@@ -110,5 +111,5 @@ func jogar() -> String:
 func dica(trecho: String) -> bool:
 	for m in s.prog.ativas(s):
 		if m.id == "galinheiro":
-			return m.texto.contains(trecho)
+			return m.titulo == "Primeiro ovo" and m.texto.contains(trecho)
 	return false
