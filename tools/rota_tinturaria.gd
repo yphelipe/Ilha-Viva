@@ -11,7 +11,9 @@ func comparar(nome:String):
 	var caminhos:Array[String]=[]
 	for sp in grupo.find_children("*","Sprite2D",true,false):
 		if sp.is_visible_in_tree() and sp.texture!=null:
-			var recurso:String=sp.texture.resource_path
+			var textura:Texture2D=sp.texture
+			if textura is AtlasTexture: textura=textura.atlas
+			var recurso:String=textura.resource_path
 			if recurso.begins_with("res://art/") and recurso not in caminhos:
 				caminhos.append(recurso)
 	if s.loc=="tinturaria":

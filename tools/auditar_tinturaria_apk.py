@@ -32,7 +32,7 @@ def fontes(arte):
         return git("diff", "--name-only", a, b, "--", "godot/").splitlines()
     novos = delta(BASE, arte)
     diferentes = set(novos) & set(delta(arte,"HEAD"))
-    conciliados = {"godot/scripts/main.gd","godot/scripts/ui/menu_jogo.gd","godot/art/MANIFEST.json"}
+    conciliados = {"godot/scripts/world/world_view.gd","godot/scripts/world/tinturaria_view.gd","godot/scripts/main.gd","godot/scripts/ui/menu_jogo.gd","godot/art/MANIFEST.json"}
     return dict(conciliados=sorted(diferentes & conciliados), arte=git("rev-parse", arte), arvore_arte=git("rev-parse", arte+":godot"),
                 arvore_atual=git("rev-parse","HEAD:godot"), desde_base=novos,
                 sobreposicao=sorted(set(novos) & set(delta(BASE,QA))),

@@ -368,6 +368,7 @@ func iniciar(s: Object) -> void:
 		no.position = Vector2(0, base_y - (T * 0.3 if o.tipo in ["flor", "flor2"] else 0.0))
 		no.y_sort_enabled = false
 		sp.position -= no.position
+		if o.id=="tinturaria": tintura.fachada(sp)
 		if o.tipo in Paisagem.COPAS:
 			paisagem.registrar(sp,base_y)
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
@@ -381,7 +382,6 @@ func iniciar(s: Object) -> void:
 		Habitats.sub_bosque(self,original,no)
 		mundo.add_child(no)
 		objetos_nodes[String(o.id)] = no
-		if o.id=="tinturaria": tintura.fachada(sp)
 		varanda.incluir(String(o.id),sp)
 		var f2_aloe: Texture2D = Art.tex("sprites/aloe_f2") if String(o.tipo) == "aloe" and o.has("cond") else null
 		if f2_aloe != null:

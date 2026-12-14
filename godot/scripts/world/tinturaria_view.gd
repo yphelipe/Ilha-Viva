@@ -27,9 +27,12 @@ func detalhe(pai:Node2D,id:String,x:int,y:int,fases:Array=[],area:=Rect2()) -> S
 func fachada(sp:Sprite2D):
 	estados.clear()
 	# Só o reboco e a base da empena. Recorte nativo, sem sobrepor os dois telhados.
-	sp.region_enabled=true
-	sp.region_rect=Rect2(0,47,122,40)
-	sp.position.y=-40
+	# A sombra e a arte devem ler a mesma textura de 40 px de altura.
+	var base:=AtlasTexture.new()
+	base.atlas=sp.texture
+	base.region=Rect2(0,47,122,40)
+	sp.texture=base
+	sp.position.y=-base.get_height()
 	detalhe(sp,"beiral_tinturaria_cabo",1,-39,[],Rect2(0,0,117,11))
 	detalhe(sp,"beiral_tinturaria_cabo",1,-29,[],Rect2(0,14,117,30))
 	detalhe(sp,"portico_tinturaria_cabo",22,2)
