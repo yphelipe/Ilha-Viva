@@ -1640,7 +1640,7 @@ func mostrar_local(loc: String) -> void:
 		_no_sala(loc).visible = true
 	LuzesLocais.atualizar(_luzes_locais, loc, exterior, sim.minute)
 	varanda.atualizar(sim,exterior)
-	margem_lagoa.atualizar(sim,_exterior_visivel())
+	margem_lagoa.atualizar(sim,exterior)
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
 	quintais.atualizar(sim,_exterior_visivel())

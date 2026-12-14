@@ -48,7 +48,7 @@ def montar(salas):
     peca(fonte,5,5,6,2,recorte=[79,79,82,32])
     peca(fonte,1,6,1,3,recorte=[8,103,22,40])
     peca(fonte,13,6,2,2,recorte=[202,96,29,28])
-    peca("teo_int_fogao",17,3,2,2,"Bento aproveita o calor das brasas para fazer café.")
+    peca("interior_casa_d",17,3,2,2,"Bento aproveita o calor das brasas para fazer café.",[187,32,39,58])
     peca("mov_casad_mesa_lampada",21,4,3,2,"Uma miniatura do moinho prende o desenho à mesa.")
     peca("mov_casad_cama",21,10,4,3,"As botas de obra ficam do outro lado dos degraus.")
     peca("mov_casad_barril_agua",19,12,1,1,"Bento traz água do ribeirão antes de abrir a oficina.")

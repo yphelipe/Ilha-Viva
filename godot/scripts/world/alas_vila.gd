@@ -8,7 +8,7 @@ const COPA="saleta_enseada_fibras"
 const PISO={
 	"cartas":[MAR,16,87,135,50],"redes":[MAR,16,87,135,50],
 	"alcova":["kit_casad_pisoB",0,0,32,32],
-	"vao":["mov_casad_bancada_pedra",2,3,28,26],
+	"vao":["mov_casad_bancada_pedra",2,3,28,20],
 	"casa":["kit_casad_pisoA",0,0,32,32],"quarto":["kit_casad_pisoB",0,0,32,32],
 	"loja":[LOJA,44,129,144,40],"galeria":[COPA,16,68,160,59],
 	"estoque":[LOJA,44,129,144,40],"familia":["kit_casad_pisoA",0,0,32,32]}
