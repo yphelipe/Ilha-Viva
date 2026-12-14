@@ -34,16 +34,12 @@ if(process.argv.includes('--test')){
   s.spawn=[1,0]
   assert(analisar(s).falhas.includes('entrada bloqueada'))
   for(const id of ['teo','oficina','mercearia']) assert.deepEqual(analisar(salas[id]).falhas,[],id)
-  // Simulação isolada da bancada. A leitura em (10,6) precisa acompanhar o móvel.
-  const piloto=structuredClone(salas.oficina)
-  const bancada=piloto.objetos.find(o=>o.id==='bancada')
-  bancada.bloqueia=bancada.bloqueia.filter(([x])=>x!==10)
-  const leitura=piloto.leituras.find(l=>l.cells.some(([x,y])=>x===10 && y===6))
-  leitura.cells=leitura.cells.filter(([x,y])=>x!==10 || y!==6)
-  const depois=analisar(piloto)
-  assert.deepEqual(depois.falhas,[])
-  assert.equal(depois.fila.length,analisar(salas.oficina).fila.length+2)
-  for(const y of [5,6]) assert(depois.fila.some(p=>String(p)==='10,'+y))
+  const depois=analisar(salas.oficina)
+  assert(!salas.oficina.leituras.some(l=>l.cells.some(([x,y])=>x===10 && y===6)))
+  for(const y of [5,6]) {
+    assert(depois.fila.some(p=>String(p)==='10,'+y))
+    assert(depois.bloqueio.has('9,'+y))
+  }
   console.error('Testes de rotas OK')
   process.exit(0)
 }
