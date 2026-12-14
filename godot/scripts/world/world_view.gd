@@ -29,6 +29,7 @@ const Habitats=preload("res://scripts/world/habitats.gd")
 const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
 var tintura:=preload("res://scripts/world/tinturaria_view.gd").new()
+var fibras:=preload("res://scripts/world/fibras_view.gd").new()
 var oficio_view:=preload("res://scripts/world/oficio_view.gd").new()
 var florada_view:=preload("res://scripts/world/florada_view.gd").new()
 var tramas_view:=preload("res://scripts/world/tramas_view.gd").new()
@@ -427,6 +428,7 @@ func iniciar(s: Object) -> void:
 		tramas_view.montar(self)
 	if objetos_nodes.has("pc_placa_mirante"):
 		Restinga.montar(self)
+	fibras.ponte(mundo)
 	vigia_view.montar(mundo,objetos_nodes,sim)
 	redes_view.montar(mundo,objetos_nodes,sim)
 	feira_vila.montar(mundo,objetos_nodes,sim)
@@ -1330,6 +1332,7 @@ func atualizar(dt: float) -> void:
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)
 	tintura.atualizar(sim)
+	fibras.atualizar(sim,_exterior_visivel())
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)
@@ -1609,6 +1612,7 @@ func mostrar_local(loc: String) -> void:
 	quintais.atualizar(sim,_exterior_visivel())
 	oficio_view.atualizar(sim)
 	tintura.atualizar(sim)
+	fibras.atualizar(sim,_exterior_visivel())
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)

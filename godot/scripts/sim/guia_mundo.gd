@@ -9,7 +9,7 @@ const NOMES := {"banco_teo":"Banco de Teo","sementes_soa":"Caixote de Soa","casa
 	"travessia":"Travessia alta","viveiro":"Viveiro da Foz","entregas":"Entregas da Foz",
 	"baixio":"Baixio","banca_mares":"Banca da feira","mesa_mares":"Mesa da maré",
 	"casa_redes":"Casa das Redes","secador":"Secador do cais",
-	"ponta":"Ponta da Costa","mirante":"Mirante","bosque_ponta":"Bosque da Ponta","tinturaria":"Tinturaria","cabo":"Cabo das Flores"}
+	"ponta":"Ponta da Costa","mirante":"Mirante","bosque_ponta":"Bosque da Ponta","ponte_fibras":"Ponte das Fibras","secagem":"Galpão de secagem","trancado":"Casa de trançado","juncal":"Juncal","tinturaria":"Tinturaria","cabo":"Cabo das Flores"}
 const MARES := ["baixio","banca_mares","mesa_mares"]
 const COSTA := ["travessia","viveiro","entregas"]
 const RUMOS := {Vector2i.UP:"Norte",Vector2i.DOWN:"Sul",Vector2i.LEFT:"Oeste",Vector2i.RIGHT:"Leste"}

@@ -80,6 +80,9 @@ def compilar(d):
         destinos["cabo"] = [120,48]
     if "tinturaria" in d.get("salas", {}):
         destinos["tinturaria"] = [101,42]
+    if d["rows"][42][95]=="p":
+        from enseada_fibras import DESTINOS as fibras
+        destinos.update(fibras)
     if any(c not in terra for c,k in sementes):
         raise ValueError('Marco em água')
     zonas.update(preencher(sementes,terra))

@@ -56,6 +56,12 @@ def conferir(d):
               (60,94,121),(61,96,121),(62,98,121),(63,97,120),
               (64,98,119),(65,100,117),(66,102,115),(67,105,114)]
     historico = json.loads(json.dumps(d))
+    from enseada_fibras import montar, desfazer, DESTINOS as fibras
+    desfazer(historico)
+    base = json.loads(json.dumps(historico))
+    assert len(base["mundo"]["destinos"])==34
+    assert all(tuple(c) in alcance(atual,{},False,True) for c in fibras.values())
+    assert (85,42) not in alcance(atual,{},False,True,[(95,41),(95,42)])
     from cabo_flores import FAIXAS, ampliar
     assert len(historico["objects"]) == 961 + 34 + 6
     from tinturaria import FAIXAS as panos, ligar
@@ -79,6 +85,8 @@ def conferir(d):
     assert hashlib.sha256(legado.encode()).hexdigest() == "057fda2ce92680f5c9e6c543898437ce75a1d68164600760f19f112b6d925fcd"
     copia = json.loads(json.dumps(historico))
     ampliar(copia)
+    assert json.loads(json.dumps(copia))==base
+    montar(copia)
     assert json.loads(json.dumps(copia)) == atual
     assert len(historico['objects']) == 961
     assert all(o['id'].startswith('pc_') for o in historico['objects'][943:])
@@ -149,7 +157,7 @@ def conferir(d):
     # Reusar o mundo novo para conferir colisão, rotas e alcance da MM56.
     d = atual
     m = d['mundo']
-    assert len(m['destinos']) == 34 and m['destinos']['cabo']==[120,48]
+    assert len(m['destinos']) == 34+len(fibras) and m['destinos']['cabo']==[120,48]
     assert all(nome in m['destinos'] for nome in ('ponta','mirante','bosque_ponta'))
     projetos = json.loads((MAPA.parent/'projetos_propriedade.json').read_text())['projetos']
     n = 0

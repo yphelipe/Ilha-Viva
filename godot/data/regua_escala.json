@@ -913,6 +913,17 @@
     38
    ],
    "exemplo": "Porta e moldura na escala de um adulto com um degrau"
+  },
+  "passagem_fibras": {
+   "w": [
+    126,
+    126
+   ],
+   "h": [
+    56,
+    56
+   ],
+   "nota": "Fibras, escala nativa da peça."
   }
  },
  "ativos": {
@@ -1210,7 +1221,8 @@
   "sprites/tecido_tinturaria_cabo": "varal",
   "sprites/urdidura_tinturaria_cabo": "interior_movel",
   "sprites/mostruario_tinturaria_cabo": "varal",
-  "sprites/sementeira_tinturaria_cabo": "interior_movel"
+  "sprites/sementeira_tinturaria_cabo": "interior_movel",
+  "sprites/ponte_enseada_fibras": "passagem_fibras"
  },
  "regras": {
   "crescimento_monotonico": [
