@@ -23,6 +23,9 @@ func rodar():
 			s.clima="sol"
 			s.clima_forcado="sol"
 			m._process(0.0)
+			# A troca do exterior para a primeira sala inicia o véu, depois do título.
+			while is_instance_valid(m.world._veu) and m.world._veu.modulate.a>0.0:
+				await RenderingServer.frame_post_draw
 			for k in [1,2]:
 				root.size=Vector2i(576,270)*k
 				await process_frame

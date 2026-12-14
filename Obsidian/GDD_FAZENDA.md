@@ -30,6 +30,10 @@ Os números seguem a ordem dos 83 arquivos do ZIP e indicam **onde olhar**, incl
 
 As imagens estáticas não demonstram tempos de animação, dimensões de toque, oclusão em movimento, desempenho ou contraste em tela física. A ficha de cada revisão deve trazer antes e depois no mesmo zoom, hora e clima, uso das duas personagens, lacunas por família e lista de peças novas necessárias. [Revisão dos seis interiores e trajeto externo](REVISAO_SEIS_INTERIORES.md).
 
+### Revisão global de luz e materiais
+
+Usar as referências por categoria também em toda revisão futura. Primeiro escolher o vão e sua orientação. Conferir luz incidente ao meio-dia, contraste ao anoitecer, sombras de contato, detalhe específico da atividade e separação de materiais. Testar com os dois protagonistas atrás e à frente do equipamento. Ao ajustar uma copa, respeitar o habitat, a célula do tronco, a colisão, a interação e a visibilidade da trilha. Comprovar o mesmo enquadramento e clima em cada par. Uma ampliação de nitidez, iluminação ou contraste jamais autoriza inventar ativos de outra origem. [Primeira aplicação](REVISAO_SEIS_INTERIORES.md).
+
 ## Caminho dos Pescadores · a rede do pai de Teo
 
 **Encontro.** Em uma manhã de tempo bom, fale com Teo junto ao barco, a leste da casa. Escolher **Rede do barco** inicia uma única encomenda. O pescador paga 45 moedas para recuperar uma lembrança de família. O botão de Pedido comum e as trocas da Enseada continuam disponíveis.

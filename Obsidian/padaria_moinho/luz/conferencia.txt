@@ -1,0 +1,79 @@
+A = 359874cd · B = 893a40c2 · Mesma posição, zoom, dia e clima
+feminino
+LUZ padaria_dia_1x (152.0, 110.0) 12:00 (160.0, 120.0)
+LUZ padaria_dia_2x (152.0, 110.0) 12:00 (160.0, 120.0)
+LUZ padaria_noite_1x (152.0, 110.0) 21:00 (160.0, 120.0)
+LUZ padaria_noite_2x (152.0, 110.0) 21:00 (160.0, 120.0)
+LUZ moinho_dia_1x (168.0, 78.0) 12:00 (184.0, 88.0)
+LUZ moinho_dia_2x (168.0, 78.0) 12:00 (184.0, 88.0)
+LUZ moinho_noite_1x (168.0, 78.0) 21:00 (184.0, 88.0)
+LUZ moinho_noite_2x (168.0, 78.0) 21:00 (184.0, 88.0)
+LUZ teo_dia_1x (72.0, 126.0) 12:00 (136.0, 72.0)
+LUZ teo_dia_2x (72.0, 126.0) 12:00 (136.0, 72.0)
+LUZ teo_noite_1x (72.0, 126.0) 21:00 (136.0, 72.0)
+LUZ teo_noite_2x (72.0, 126.0) 21:00 (136.0, 72.0)
+LUZ remendos_dia_1x (120.0, 126.0) 12:00 (152.0, 96.0)
+LUZ remendos_dia_2x (120.0, 126.0) 12:00 (152.0, 96.0)
+LUZ remendos_noite_1x (120.0, 126.0) 21:00 (152.0, 96.0)
+LUZ remendos_noite_2x (120.0, 126.0) 21:00 (152.0, 96.0)
+LUZ trancado_dia_1x (120.0, 142.0) 12:00 (168.0, 80.0)
+LUZ trancado_dia_2x (120.0, 142.0) 12:00 (168.0, 80.0)
+LUZ trancado_noite_1x (120.0, 142.0) 21:00 (168.0, 80.0)
+LUZ trancado_noite_2x (120.0, 142.0) 21:00 (168.0, 80.0)
+LUZ secagem_dia_1x (168.0, 126.0) 12:00 (144.0, 80.0)
+LUZ secagem_dia_2x (168.0, 126.0) 12:00 (144.0, 80.0)
+LUZ secagem_noite_1x (168.0, 126.0) 21:00 (144.0, 80.0)
+LUZ secagem_noite_2x (168.0, 126.0) 21:00 (144.0, 80.0)
+OCLUSAO feminino (168.0, 117.0002) (-100.0, -100.0)
+OCLUSAO feminino (168.0, 69.50003) (19.0, 1.500031)
+TRAVESSIA_MOEGA feminino [9, 10, 11]
+TRAVESSIA_MOEGA feminino [11, 10, 9]
+OCLUSAO feminino (136.5, 122.0) (-100.0, -100.0)
+MOINHO_OK feminino
+BROA_OK feminino vida_livre ouro=610 passos=679
+masculino
+LUZ padaria_dia_1x (152.0, 110.0) 12:00 (160.0, 120.0)
+LUZ padaria_dia_2x (152.0, 110.0) 12:00 (160.0, 120.0)
+LUZ padaria_noite_1x (152.0, 110.0) 21:00 (160.0, 120.0)
+LUZ padaria_noite_2x (152.0, 110.0) 21:00 (160.0, 120.0)
+LUZ moinho_dia_1x (168.0, 78.0) 12:00 (184.0, 88.0)
+LUZ moinho_dia_2x (168.0, 78.0) 12:00 (184.0, 88.0)
+LUZ moinho_noite_1x (168.0, 78.0) 21:00 (184.0, 88.0)
+LUZ moinho_noite_2x (168.0, 78.0) 21:00 (184.0, 88.0)
+LUZ teo_dia_1x (72.0, 126.0) 12:00 (136.0, 72.0)
+LUZ teo_dia_2x (72.0, 126.0) 12:00 (136.0, 72.0)
+LUZ teo_noite_1x (72.0, 126.0) 21:00 (136.0, 72.0)
+LUZ teo_noite_2x (72.0, 126.0) 21:00 (136.0, 72.0)
+LUZ remendos_dia_1x (120.0, 126.0) 12:00 (152.0, 96.0)
+LUZ remendos_dia_2x (120.0, 126.0) 12:00 (152.0, 96.0)
+LUZ remendos_noite_1x (120.0, 126.0) 21:00 (152.0, 96.0)
+LUZ remendos_noite_2x (120.0, 126.0) 21:00 (152.0, 96.0)
+LUZ trancado_dia_1x (120.0, 142.0) 12:00 (168.0, 80.0)
+LUZ trancado_dia_2x (120.0, 142.0) 12:00 (168.0, 80.0)
+LUZ trancado_noite_1x (120.0, 142.0) 21:00 (168.0, 80.0)
+LUZ trancado_noite_2x (120.0, 142.0) 21:00 (168.0, 80.0)
+LUZ secagem_dia_1x (168.0, 126.0) 12:00 (144.0, 80.0)
+LUZ secagem_dia_2x (168.0, 126.0) 12:00 (144.0, 80.0)
+LUZ secagem_noite_1x (168.0, 126.0) 21:00 (144.0, 80.0)
+LUZ secagem_noite_2x (168.0, 126.0) 21:00 (144.0, 80.0)
+OCLUSAO masculino (168.0, 117.0002) (-100.0, -100.0)
+OCLUSAO masculino (168.0, 69.50003) (19.0, 1.500031)
+TRAVESSIA_MOEGA masculino [9, 10, 11]
+TRAVESSIA_MOEGA masculino [11, 10, 9]
+OCLUSAO masculino (136.5, 122.0) (-100.0, -100.0)
+MOINHO_OK masculino
+BROA_OK masculino historia ouro=610 passos=679
+PARES_LUZ_OK 48 + 6
+PESCADORES_OK feminino 45
+PESCADORES_TEXTURAS_OK feminino 6 720.6
+PESCADORES_OK masculino 45
+PESCADORES_TEXTURAS_OK masculino 6 720.6
+FIBRAS_LIMITES_OK validos=14 invalidos=114 retomadas=8 passos=1200
+BAKO_OK feminino poses=9 lados=2
+PONTE_OK feminino
+FIBRAS_LIMITE_OK feminino
+FIBRAS_OK feminino 4 3
+BAKO_OK masculino poses=9 lados=2
+PONTE_OK masculino
+FIBRAS_LIMITE_OK masculino
+FIBRAS_OK masculino 4 3
