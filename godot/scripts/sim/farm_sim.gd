@@ -5,6 +5,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
 const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
+const RedesTeo=preload("res://scripts/sim/pescadores.gd")
 const Fibras=preload("res://scripts/sim/fibras.gd")
 var bako:=preload("res://scripts/sim/kanto.gd").new(152.0,200.0)
 var kanto:=preload("res://scripts/sim/kanto.gd").new()
@@ -938,6 +939,9 @@ func vao_ocupado() -> bool:
 
 func contexto() -> Dictionary:
 	var c: Vector2i = alvo()
+	if loc=="fazenda" and c==RedesTeo.MARGEM and tool_name()=="mao":
+		var margem:=RedesTeo.contexto(self,c)
+		if not margem.is_empty(): return margem
 	if loc in ["trancado","secagem"] or (loc=="fazenda" and c==Fibras.JUNCO):
 		var fibra:=Fibras.contexto(self,c)
 		if not fibra.is_empty(): return fibra
@@ -950,8 +954,9 @@ func contexto() -> Dictionary:
 		var r: Dictionary = vizinhos.residente(loc)
 		if not r.is_empty() and r.cell == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(r.id)].nome, "ok": true, "morador": String(r.id)}
-		if loc=="teo" and c.y==6 and c.x in range(3,7):
-			return {"tipo":"ler","ok":true,"rotulo":"Carta náutica","texto":"Siga a areia até a margem a leste. Galpão pela porta à esquerda."}
+		if loc in ["teo","remendos"]:
+			var rede:=RedesTeo.contexto(self,c)
+			if not rede.is_empty(): return rede
 		if loc=="tinturaria": return Tinturaria.contexto(self,c)
 		if lay.entrada_servico(loc,celula(),c):
 			return {"tipo":"nada","rotulo":"Acesso de serviço","ok":false}
@@ -1442,6 +1447,7 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
+	if tipo=="reparo": return RedesTeo.usar(self,ctx)
 	if tipo=="fibras": return Fibras.usar(self,ctx)
 	if tipo in ["placa_istmo","bilhete_kanto","falar_kanto","falar_bako"]: return ctx
 	if tipo=="tinturaria": return Tinturaria.usar(self,ctx)
@@ -3153,6 +3159,7 @@ static func validar(d: Variant) -> String:
 		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
+	if not RedesTeo.validar(dados): return "estado da rede inválido"
 	if not Fibras.validar(dados,int(d.dia)): return "encomenda de fibras inválida"
 	if not Tinturaria.validar(dados,int(d.dia)): return "lote da tinturaria inválido"
 	if not Oficio.validar(dados,int(d.dia)): return "sequência da peneira inválida"

@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29', 'novo-rpg/tmp-integracao-cabo-30', 'novo-rpg/enseada-das-fibras']
+    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva', 'novo-rpg/g1-piloto-a-costa', 'novo-rpg/g2b-quadra-vila', 'novo-rpg/g2-integracao-vila', 'novo-rpg/experimento-cestos-da-mare', 'novo-rpg/experimento-cabo-das-flores', 'novo-rpg/experimento-oficio-das-flores', 'novo-rpg/experimento-tinturaria', 'novo-rpg/qa-tinturaria-29', 'novo-rpg/tmp-integracao-cabo-30', 'novo-rpg/enseada-das-fibras', 'novo-rpg/caminho-dos-pescadores']
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,6 +53,16 @@ jobs:
           python -B tools/auditar_redes_mm48.py --apk dist/Fazenda.apk
           python -B tools/auditar_fazenda_mm49.py --apk dist/Fazenda.apk
           bash tools/smoke_apk_pack.sh dist/Fazenda.apk "$GITHUB_WORKSPACE/boot_out/pack"
+      - name: Auditar a rede de Teo contra o pacote assinado da Enseada
+        if: github.ref_name == 'novo-rpg/caminho-dos-pescadores'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49338593572 -n Fazenda-APK-Android-boot-validado -D "$RUNNER_TEMP/enseada"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$RUNNER_TEMP/enseada/Fazenda.apk"
+          export PESCADORES_OUT="$PWD/boot_out/pescadores"
+          xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_pescadores.sh feminino
+          python3 -B tools/auditar_pescadores.py "$PESCADORES_OUT" feminino dist/Fazenda.apk "$RUNNER_TEMP/enseada/Fazenda.apk"
       - name: Verificar a Enseada contra o APK da integração f3e5b7b
         if: github.ref_name == 'novo-rpg/enseada-das-fibras'
         env:
@@ -172,6 +182,7 @@ jobs:
             if [ "$GITHUB_REF_NAME" = "novo-rpg/tmp-integracao-cabo-30" ]; then TINTURA_REFERENCIA=boot_out/carreira/tinturaria_feminino/fase5_2x.png python3 -B tools/quadra_android_g2b.py "$RUNNER_TEMP/tinturaria.json" boot_out/android --tinturaria; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json boot_out/android --fibras; fi
             if [ "$GITHUB_REF_NAME" = "novo-rpg/enseada-das-fibras" ]; then python3 -B tools/quadra_android_g2b.py boot_out/fibras/feminino.json.bako.json boot_out/android --bako; fi
+            if [ "$GITHUB_REF_NAME" = "novo-rpg/caminho-dos-pescadores" ]; then python3 -B tools/quadra_android_g2b.py boot_out/pescadores/feminino.json boot_out/android --rede; fi
       - name: Registrar deslocamento efetivo no emulador
         if: always()
         run: |

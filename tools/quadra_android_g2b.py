@@ -45,13 +45,16 @@ def atravessar(pasta):
         print(f"::notice title=Cabo {nome}::y={y} n={n} p50_ms={p50} p95_ms={p95} draws={draws} PSS_KiB={pss[1] if pss else 'indisponível'}")
 
 
-def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, bako=False):
+def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, bako=False, rede=False):
     condicao(os.getenv("GITHUB_ACTIONS") == "true" and
              adb("shell", "getprop", "ro.kernel.qemu").strip() == b"1", "Somente emulador descartável")
     condicao(adb("shell", "settings", "get", "global", "airplane_mode_on").strip() == b"1", "Sem modo avião")
     condicao("ANDROID_ABERTURAS_OK" in (pasta / "aberturas.log").read_text(), "Prólogos incompletos")
     dados = json.loads(slot)
-    if bako:
+    if rede:
+        condicao(dados["loc"]=="remendos" and dados["facing"]=="cima"
+                 and dados["progresso"]["stats"]["rede_do_teo"]==4, "Bancada sem corda")
+    elif bako:
         st = dados["progresso"]["stats"]
         condicao(dados["loc"]=="trancado" and dados["dia"]==2 and st["fibra_seca"]==2
                  and "fibra_aula" not in st, "Visita a Bako fora da etapa de ensino")
@@ -100,6 +103,19 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
         titulo = foto(pasta, "cabo_titulo" if cabo else "g2b_titulo")
         adb("shell", "input", "tap", 585, 232)
         time.sleep(9)
+        if rede:
+            from PIL import Image
+            antes = foto(pasta,"rede_teo")
+            ref = Image.open("boot_out/pescadores/feminino/galpao_2x.png").convert("RGB")
+            regiao = (374,136,776,330)
+            erro = min(diferenca(ref.crop(regiao), antes.crop((374+x,136+y,776+x,330+y)))
+                       for x in range(6,13) for y in range(-2,3))
+            condicao(erro < 22, f"Galpão do Teo divergente no emulador, {erro:.2f}")
+            adb("shell", "input", "tap", 1090, 460)
+            esperar("ILHA_VIVA_PESCADORES rede remendada")
+            foto(pasta,"rede_consertada")
+            print(f"::notice title=Pescadores Android::Modo avião, galpão RGB {erro:.2f}, rede remendada por A")
+            return
         if bako:
             from PIL import Image
             sala = foto(pasta,"trancado")
@@ -184,4 +200,4 @@ def ensaiar(slot, pasta, cabo=False, oficio=False, tinta=False, fibras=False, ba
 
 
 if __name__ == "__main__":
-    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv, "--bako" in sys.argv)
+    ensaiar(Path(sys.argv[1]).read_bytes(), Path(sys.argv[2]), "--cabo" in sys.argv, "--oficio" in sys.argv, "--tinturaria" in sys.argv, "--fibras" in sys.argv, "--bako" in sys.argv, "--rede" in sys.argv)

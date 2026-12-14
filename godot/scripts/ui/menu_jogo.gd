@@ -321,7 +321,11 @@ func _diario() -> void:
 	Estilo.botao(corpo,fonte,Vector2(184,0),Vector2(68,16),"Calendário",_abrir_calendario,false).name = "abrir_calendario"
 	Estilo.botao(corpo, fonte, Vector2(330, 0), Vector2(84, 16), "Descobertas", func() -> void: _ir("colecoes"), false).name = "abrir_colecoes"
 	y += 18.0
-	if ativas.is_empty():
+	var rede:int=sim.RedesTeo.fase(sim)
+	if rede>0 and rede<sim.RedesTeo.FEITO:
+		Estilo.rotulo(corpo,fonte,Vector2(0,y),"Rede do Teo · "+sim.RedesTeo.PASSOS[rede],Color(1,0.86,0.45))
+		y+=16
+	if ativas.is_empty() and y<=18:
 		Estilo.rotulo(corpo, fonte, Vector2(0, y), "Sem objetivos no momento. Continue cuidando da fazenda.")
 		y += 14.0
 	for a in ativas:

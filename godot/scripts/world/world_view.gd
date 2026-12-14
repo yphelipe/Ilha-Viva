@@ -29,6 +29,7 @@ const Habitats=preload("res://scripts/world/habitats.gd")
 const Quintais=preload("res://scripts/world/quintais.gd")
 var quintais:=Quintais.new()
 var tintura:=preload("res://scripts/world/tinturaria_view.gd").new()
+var rede_teo:Sprite2D
 var fibras:=preload("res://scripts/world/fibras_view.gd").new()
 const Caminho=preload("res://scripts/world/pescadores_view.gd")
 var oficio_view:=preload("res://scripts/world/oficio_view.gd").new()
@@ -437,6 +438,11 @@ func iniciar(s: Object) -> void:
 	if objetos_nodes.has("pc_placa_mirante"):
 		Restinga.montar(self)
 	fibras.ponte(mundo)
+	rede_teo=Sprite2D.new()
+	rede_teo.texture=Art.tex("sprites/malha_pendente_mm48")
+	rede_teo.position=Vector2(sim.RedesTeo.MARGEM*16)+Vector2(8,17)
+	rede_teo.visible=false
+	mundo.add_child(rede_teo)
 	vigia_view.montar(mundo,objetos_nodes,sim)
 	redes_view.montar(mundo,objetos_nodes,sim)
 	feira_vila.montar(mundo,objetos_nodes,sim)
@@ -1342,6 +1348,7 @@ func atualizar(dt: float) -> void:
 	oficio_view.atualizar(sim)
 	tintura.atualizar(sim)
 	fibras.atualizar(sim,_exterior_visivel())
+	rede_teo.visible=_exterior_visivel() and sim.RedesTeo.fase(sim)==sim.RedesTeo.RECOLHER
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)
@@ -1624,6 +1631,7 @@ func mostrar_local(loc: String) -> void:
 	oficio_view.atualizar(sim)
 	tintura.atualizar(sim)
 	fibras.atualizar(sim,_exterior_visivel())
+	rede_teo.visible=_exterior_visivel() and sim.RedesTeo.fase(sim)==sim.RedesTeo.RECOLHER
 	if _exterior_visivel():
 		tramas_view.atualizar(sim)
 		florada_view.atualizar(sim)

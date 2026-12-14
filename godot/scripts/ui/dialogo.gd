@@ -155,6 +155,14 @@ func _menu_principal() -> void:
 		_altura(ALT+23, ALT-26)
 		Estilo.botao(opcoes,fonte,Vector2(0,22),Vector2(130,18),"Receita de família",_pagina,false).name = "pagina"
 
+	if id=="teo" and sim._perto_do_morador(id):
+		var etapa:int=sim.RedesTeo.fase(sim)
+		var pedido_rede:="Rede do barco"
+		if etapa==sim.RedesTeo.ENTREGA: pedido_rede="Entregar rede · 45"
+		if etapa<sim.RedesTeo.FEITO:
+			_altura(ALT+23, ALT-26)
+			Estilo.botao(opcoes,fonte,Vector2(140,22),Vector2(140,18),pedido_rede,_rede.bind(etapa),false).name="rede_teo"
+
 	if sim.Hortas.encontro(sim,id):
 		_altura(ALT+23, ALT-26)
 		Estilo.botao(opcoes,fonte,Vector2(140,22),Vector2(140,18),"Caldo da terça",_caldo,false).name="caldo"
@@ -162,6 +170,14 @@ func _menu_principal() -> void:
 	if sim.Vigia.presente(sim,id):
 		_altura(ALT+23, ALT-26)
 		Estilo.botao(opcoes,fonte,Vector2(284,22),Vector2(62,18),"Vigia",_vigia,false).name="vigia"
+
+func _rede(etapa:int):
+	var botao:=opcoes.get_node("rede_teo") as Button
+	if botao.disabled: return
+	botao.disabled=true
+	texto.text=sim.RedesTeo.falar(sim,etapa)
+	_digita()
+	partilhou.emit()
 
 func _vigia() -> void:
 	_limpa()

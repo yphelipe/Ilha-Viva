@@ -147,7 +147,7 @@ const DADOS := {
 		"entrada": [60, 11], "aniversario": [1, 12],
 		"gosta": ["truta", "carpa", "ensopado"], "adora": ["truta"], "nao_gosta": ["nabo"],
 		"rotina": {
-			"util": [{"de": 360, "cell": null}, {"de": 420, "cell": [65, 9]}, {"de": 660, "cell": [58, 21]}, {"de": 750, "cell": [60, 12]}, {"de": 840, "cell": [30, 17]}, {"de": 1080, "cell": null}],
+			"util": [{"de": 360, "cell": null}, {"de": 420, "cell": [65, 9]}, {"de": 660, "cell": [58, 21]}, {"de": 750, "cell": [61, 12]}, {"de": 840, "cell": [30, 17]}, {"de": 1080, "cell": null}],
 			"fim": [{"de": 360, "cell": null}, {"de": 480, "cell": [65, 9]}, {"de": 720, "cell": [58, 21]}, {"de": 960, "cell": [20, 19]}, {"de": 1140, "cell": null}],
 			"abrigo": [{"de": 360, "cell": null}],
 		},
