@@ -22,7 +22,8 @@ time.sleep(10)
 adb("push",slot,"/data/local/tmp/mirante.json")
 adb("shell","chmod","644","/data/local/tmp/mirante.json")
 registros = []
-for rodada,pr in enumerate([26,27,27,26]):
+dupla = (27,28) if Path("pr28/Fazenda.apk").is_file() else (26,27)
+for rodada,pr in enumerate(dupla + dupla[::-1]):
     if rodada:
         adb("uninstall",PKG)
     adb("install","--no-incremental",f"pr{pr}/Fazenda.apk")
@@ -58,7 +59,7 @@ for rodada,pr in enumerate([26,27,27,26]):
     (out/f"memoria{rodada}.txt").write_text(mem)
     print("::notice title=Memória rodada %s::PR %s PSS KiB %s"%(rodada,pr,re.findall(r"TOTAL PSS:\s+(\d+)",mem)))
     (out/"amostras.json").write_text(json.dumps(registros))
-for pr in (26,27):
+for pr in dupla:
     linhas=[r for r in registros if r[0]==pr]
     med=[statistics.median(r[i] for r in linhas) for i in (4,5,6)]
     print(f"::notice title=Marcha {pr}::{len(linhas)} trechos n={sum(r[3] for r in linhas)} medianas p50/p95/draws={med}")

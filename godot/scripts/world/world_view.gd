@@ -370,6 +370,7 @@ func iniciar(s: Object) -> void:
 		var som: Dictionary = SOMBRAS.get(String(o.tipo), {})
 		if not som.is_empty():
 			var sb: Node2D = Sombra.new(float(som.rx), float(som.ry), float(som.a))
+			sb.unida = String(o.id).begins_with("cabo_")
 			sb.name = "Sombra"
 			_alinhar_sombra_cenario(sp, sb)
 			no.add_child(sb)

@@ -160,3 +160,9 @@ jobs:
         with: { name: android-boot-evidencias, path: boot_out/ }
       - uses: actions/upload-artifact@v4
         with: { name: Fazenda-APK-Android-boot-validado, path: dist/Fazenda.apk }
+  comparar:
+    if: github.ref_name == 'novo-rpg/experimento-oficio-das-flores'
+    needs: boot
+    uses: ./.github/workflows/marcha-mirante.yml
+    with:
+      candidata: true

@@ -63,6 +63,7 @@ for avatar in feminino masculino; do
 done
 mkdir -p "$out/restinga"
 COSTA_OUT="$out/restinga" prova restinga RESTINGA_OK "${args[@]}" -s "$PWD/tools/rota_restinga.gd"
+prova sombras SOMBRAS_CABO_OK "${args[@]}" -s "$PWD/tools/sombras_cabo.gd"
 prova limites LIMITES_TRAMAS_OK --headless -s "$PWD/tools/limites_tramas.gd"
 G2B_ENCOMENDA=1 ROTA_AVATAR=feminino COSTA_OUT="" prova encomenda "QUADRA_G2B_OK feminino" "${args[@]}" -s "$PWD/tools/rota_quadra_g2b.gd"
 export VISTA49="$out/vistas"

@@ -32,3 +32,7 @@ Inspeção visual de capturas automatizadas, sem sessão manual livre. Na primei
 [Placa 1×](evidencias/oficio/istmo_1x.png) · [2×](evidencias/oficio/istmo_2x.png) · [Botão](evidencias/oficio/fechado_1x.png) · [Colheita](evidencias/oficio/colher_1x.png) · [Balcão](evidencias/oficio/banho_oficio_1x.png) · [Visita](evidencias/oficio/visita.png) · [Vitrine](evidencias/oficio/vitrine_1x.png) · [Escolha](evidencias/oficio/instalar_oficio_1x.png) · [Adubo](evidencias/oficio/primeira_1x.png) · [Reposição](evidencias/oficio/repor_oficio_1x.png) · [Ração](evidencias/oficio/retirar_oficio_1x.png)
 
 O ensaio Android usa a partida feminina de desktop no dia 5, modo avião e A no emulador. Consultar na PR o resultado da execução e os bytes físicos e úteis da 0.1.66-debug. Referência consecutiva 0.1.65-debug de 40.925.577 B. Referência fixa MM48 de 40.660.407 B.
+
+## Diagnóstico de marcha
+
+No [ABBA com o mesmo emulador](https://github.com/yphelipe/Ilha-Viva/actions/runs/49311436708) foram 20 trechos úteis por versão, 301 intervalos cada. Mediana dos p50 de 193,38 ms (#26) e 198,095 ms (#27). Chamadas de desenho de 218,5 para 244. A lentidão antecede a extensão e o trabalho de desenho cresceu. Ocultar os 34 objetos do cabo na sonda desktop da candidata reduziu 245 chamadas a 217. A solução mantém as plantas e une apenas os dois contornos de cada sombra local, chegando a 236 chamadas com todos os objetos visíveis. A prova tools/sombras_cabo.gd mostrou 20 → 10 chamadas em dez espécies, sem diferença RGB em llvmpipe. Resultados do novo par Android e limites na PR.
