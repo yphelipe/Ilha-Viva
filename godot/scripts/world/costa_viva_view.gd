@@ -16,7 +16,7 @@ const ORLA=[109,110,113,114,114,115,114,112,113,113,115,114,113,111,110,110]
 static func areia(c:Vector2i)->bool:
 	if c.x<99 or c.y<51 or c.y>68:
 		return false
-	if c.x>=ORLA[clampi(c.y-52,0,15)]:
+	if (c.y<=53 and c.x>=108) or (c.y>=66 and c.x>=108) or c.x>=ORLA[clampi(c.y-52,0,15)]:
 		return true
 	return (c.y>=65 and c.x<=104) or (c.y==64 and c.x in [101,102,103]) or (c.x<=102 and c.y<=54)
 
@@ -65,3 +65,74 @@ static func margem(im:Image,kw:String,cache:Dictionary)->Image:
 					limpa.set_pixel(x,y,Color.TRANSPARENT)
 		cache[kw]=limpa
 	return cache[kw]
+
+const Vigia=preload("res://scripts/sim/costa_viva.gd")
+const Luzes=preload("res://scripts/world/luzes_locais.gd")
+const Sombra=preload("res://scripts/world/sombra.gd")
+var base:Node2D
+var luz:PointLight2D
+var anterior:=""
+
+func montar(mundo:Node2D,objetos:Dictionary,s:Object):
+	if not objetos.has("pc_placa_mirante"):
+		return
+	base=Node2D.new()
+	base.position=Vector2(Vigia.POSTO+Vector2i.DOWN)*16+Vector2(8,0)
+	mundo.add_child(base)
+	objetos["vigia"]=base
+	luz=PointLight2D.new()
+	luz.texture=Luzes.textura()
+	luz.position=base.position+Vector2(-12,-21)
+	luz.color=Color(1,0.82,0.61)
+	luz.texture_scale=0.85
+	mundo.add_child(luz)
+	# Pequenos grupos rasteiros, sem colher, sempre fora da faixa de passagem.
+	for p in [Vector2i(100,58),Vector2i(102,56),Vector2i(106,53)]:
+		for d in [Vector2i(0,2),Vector2i(11,p.x%7),Vector2i(-8,-7)]:
+			var flor:=Sprite2D.new()
+			flor.texture=Art.tex("sprites/flor_c" if (p.x+d.y)%3==0 else "sprites/flor_b")
+			flor.position=Vector2(p*16+d)+Vector2(8,8)
+			mundo.add_child(flor)
+			objetos["flor_vigia_"+str(flor.position)]=flor
+	atualizar(s,true)
+
+func _por(arte:String,x:int,y:int,recorte:=Rect2()):
+	var sp:=Sprite2D.new()
+	sp.texture=Art.tex("sprites/"+arte)
+	sp.centered=false
+	sp.position=Vector2(x,y)
+	if recorte.has_area():
+		sp.region_enabled=true
+		sp.region_rect=recorte
+	base.add_child(sp)
+
+func atualizar(s:Object,exterior:bool):
+	if base==null:
+		return
+	var perto:bool=exterior and s.pos.x>85*16 and s.pos.y>32*16
+	var intensidade:=Luzes.intensidade(int(s.minute)) if perto else 0.0
+	luz.enabled=intensidade>0
+	luz.energy=intensidade*0.65
+	var fase:=Vigia.fase(s)
+	if fase==anterior:
+		return
+	anterior=fase
+	for filho in base.get_children():
+		base.remove_child(filho)
+		filho.queue_free()
+	var sombra:=Sombra.new(24,5,0.29)
+	sombra.position.y=-3
+	base.add_child(sombra)
+	for y in [-16,-8]:
+		for i in 3:
+			_por("interior_casa_d",-24+i*16,y,Rect2(105+i*13,104+((i+y)*7+300)%42,16,8))
+	if fase in ["inicio","marca","obra"]:
+		_por("moirao_amarra_mm48",-22,-36)
+		if fase=="marca":
+			_por("teo_int_cesto",2,-23)
+		if fase=="obra":
+			_por("lenha_f1",-4,-25)
+	else:
+		_por("vigia_mare_mm60",-20,-38)
+		if fase=="aberta":
+			_por("teo_int_cesto",4,-19)

@@ -1,7 +1,7 @@
 name: Ilha Viva - Android boot
 on:
   push:
-    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa']
+    branches: ['novo-rpg/mm17-android-boot*', 'novo-rpg/mm22c-codex', 'novo-rpg/mm56-ponta-da-costa', 'novo-rpg/mm58-pixellab-arte-costa', 'novo-rpg/mm60-missao-costa-viva']
   workflow_dispatch:
 permissions:
   contents: read

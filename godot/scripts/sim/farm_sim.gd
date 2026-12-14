@@ -3083,10 +3083,10 @@ static func validar(d: Variant) -> String:
 		return "estado da queijaria inválido"
 	if not Frutos.validar(dados,int(d.dia)):
 		return "estado da banca de laranjas inválido"
-	if not Vigia.validar(dados,int(d.dia)):
-		return "ordem dos registros da Vigia inválida"
 	if not Redes.validar(dados,int(d.dia)):
 		return "estado da Casa das Redes inválido"
+	if not Vigia.validar(dados,int(d.dia)):
+		return "ordem dos registros da Vigia inválida"
 	if not Secador.validar(dados,int(d.dia)):
 		return "estado do secador inválido"
 	if not Mares.validar(dados,int(d.dia)):

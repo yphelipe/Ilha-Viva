@@ -2,8 +2,8 @@
  "schema": 1,
  "project": "novo-rpg-rural (nome aberto)",
  "reserve": 300,
- "balance_verified": 773.5999999999999,
- "balance_verified_at": "2026-12-13T23:55:58.137142+00:00",
+ "balance_verified": 771.5999999999999,
+ "balance_verified_at": "2026-12-14T00:08:39.263149+00:00",
  "nota": "Ledger unico do novo projeto. Autorizacoes antigas NAO foram transferidas: cada lote e autorizado aqui. Reserva de 300 intocavel. Teto do lote A definido por Claude (150) e comunicado ao Yan; o aceite do teto e dele. | 08/12/2026 conciliacao: 2 entradas duplicadas (A_pedra_a, A_arbusto_a; mesmo job_id e saldos) removidas; causa: laco de liquidacao substituia todas as entradas de mesmo id (corrigido em pl.py). Soma real 89.6 = 1357 - 1267.4; saldo confirmado pela API.",
  "lots": {
   "A": {
@@ -8488,6 +8488,38 @@
    "job_id": "H3_vigia_mare_mm60:sync",
    "actual": 1.0,
    "balance_after": 773.5999999999999
+  },
+  {
+   "id": "H3_graminea_duna_mm60",
+   "lot": "H3",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "One loose tuft of coastal Indian Ocean dune grass, slender swept olive and cool green blades in a fan bending left, thre",
+   "balance_before": 773.5999999999999,
+   "created": "2026-12-14T00:06:03.193760+00:00",
+   "job_id": "H3_graminea_duna_mm60:sync",
+   "actual": 1.0,
+   "balance_after": 772.5999999999999
+  },
+  {
+   "id": "H3_tamanu_mm60",
+   "lot": "H3",
+   "category": "vegetacao_terreno",
+   "estimate": 1.0,
+   "estimate_nominal": 1.0,
+   "custo_chave": "pixflux",
+   "status": "settled",
+   "endpoint": "/create-image-pixflux",
+   "note": "Single mature evergreen tamanu tree of Madagascar's coastal forest. Broad dome of glossy rounded deep jade leaves on lay",
+   "balance_before": 772.5999999999999,
+   "created": "2026-12-14T00:08:13.221569+00:00",
+   "job_id": "H3_tamanu_mm60:sync",
+   "actual": 1.0,
+   "balance_after": 771.5999999999999
   }
  ],
  "verificacao_mm27": {

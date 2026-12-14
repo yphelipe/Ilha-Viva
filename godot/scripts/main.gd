@@ -374,6 +374,8 @@ func _mirar_solo(p: Vector2) -> Callable:
 		# em frente. A cozinha conserva o centro e o pomar conserva as copas.
 		var pe:Vector2i=sim.celula()
 		var frente:=pe+Vector2i.UP
+		if frente==sim.Vigia.POSTO and abs(c.x-frente.x)<=1 and c.y in [frente.y,frente.y-1]:
+			return _tocar_vigia.bind(pe,sim.day,sim.get_instance_id(),sim.Vigia.fase(sim),sim.Mares.alta(sim))
 		if frente==sim.Irrigacao.BICA and sim.prog.nivel_mel("irrigacao")>0 and c in [frente,frente+Vector2i.UP]:
 			return _tocar_bomba.bind(pe,sim.day,sim.get_instance_id(),int(sim.irrigacao.agua))
 		if c in [sim.Secador.ESQ,sim.Secador.DIR] and pe==c+Vector2i.UP:
@@ -406,6 +408,11 @@ func _manejo_protegido(alvo: Vector2i) -> bool:
 	return not _manejo_recente.is_empty() \
 			and _manejo_recente.sim == sim.get_instance_id() and _manejo_recente.dia == sim.day \
 			and _manejo_recente.local == sim.loc and _manejo_recente.alvo == alvo
+
+func _tocar_vigia(pe:Vector2i,dia:int,origem:int,fase:String,alta:bool)->void:
+	if sim.get_instance_id()!=origem or sim.Vigia.fase(sim)!=fase or sim.Mares.alta(sim)!=alta:
+		return
+	_manejar_perto(sim.Vigia.POSTO,pe,dia)
 
 func _tocar_bomba(pe:Vector2i,dia:int,origem:int,agua:int)->void:
 	if sim.get_instance_id()!=origem or sim.irrigacao.agua!=agua:

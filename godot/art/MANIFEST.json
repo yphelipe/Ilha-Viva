@@ -23381,6 +23381,30 @@
    "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
    "status": "integrado",
    "note": "Single small fishing lookout workbench at eye level from a slightly elevated front view. Two thick vertical timber bolla | MM60 bancada do mirante, ensaio de jogo com livro frontal, aceite artístico pendente"
+  },
+  "sprites/graminea_duna_mm60": {
+   "file": "godot/art/sprites/graminea_duna_mm60.png",
+   "w": 30,
+   "h": 28,
+   "sha256": "52b9b0d5b52105d93a0ca98715ba962c9a1b713e5368c13ee4b0667655c414f0",
+   "pixellab_job": "H3_graminea_duna_mm60:sync",
+   "ledger_id": "H3_graminea_duna_mm60",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "integrado",
+   "note": "One loose tuft of coastal Indian Ocean dune grass, slender swept olive and cool green blades in a fan bending left, thre | MM60 duna 114,57. Piloto de ceifa e rebrota após comparação em cena. Aceite visual pendente."
+  },
+  "rejeitados/mm60/tamanu_mm60": {
+   "file": "art_rejeitados/mm60/tamanu_mm60.png",
+   "w": 50,
+   "h": 65,
+   "sha256": "cee4fa15ee9f579bc25e713362495086278ab9f56eb5f318f1371dd421ecd98e",
+   "pixellab_job": "H3_tamanu_mm60:sync",
+   "ledger_id": "H3_tamanu_mm60",
+   "cost": 1.0,
+   "source": "PixelLab /create-image-pixflux (metodo MM06/MM08)",
+   "status": "rejeitado",
+   "note": "Single mature evergreen tamanu tree of Madagascar's coastal forest. Broad dome of glossy rounded deep jade leaves on lay | MM60 copa esférica em escamas grandes, plana frente à vegetação ativa. Não multiplicar."
   }
  },
  "verificacao_mm27": {

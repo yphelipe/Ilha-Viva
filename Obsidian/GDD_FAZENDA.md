@@ -763,3 +763,11 @@ Os intervalos terminam antes da hora final. O diário conserva as anotações ao
 ## MM47 | Feira das Marés
 
 A leste da Foz, duas passarelas dão acesso permanente ao baixio, à banca e à mesa. A maré alterna leitura das pedras e pesca sem bloquear a circulação. A encomenda une muda do viveiro, peixe e ovo. A família pode guardar sementes ou servir a vila. Teo e Lúcia visitam o cais e reagem à escolha. O pagamento no dia seguinte instala um varal e uma canoa. A primeira feira rende três rações, as seguintes rendem uma. [Regras, mapa, horários e percursos](MM47_FEIRA_DAS_MARES.md).
+
+## MM60 • Vigia das correntes
+
+No Diário, abrir Descobertas, Memórias e Vigia. O contador distingue as 12 lembranças anteriores das três placas da Ponta. O guia opcional leva à plataforma ao norte do mirante, sem mover a personagem. Mão para cima em 112,52. Na baixa, das 6h ao meio-dia ou depois das 18h, registrar a primeira marca após ler as três placas. Não expira. Coletar as galhadas, o aloé e uma pedra permite tocar a Casa das Redes e a obra da Vigia em paralelo.
+
+A partir do dia seguinte, falar com Bento na oficina e confirmar duas madeiras e uma folha de aloé. Na manhã posterior a bancada substitui as tábuas. Anotar a alta das 12h às 18h. Uma entrega do secador da Casa das Redes a partir dessa manhã conta mesmo que anteceda a leitura. Teo fornece a vara em carreiras novas desde o dia 2. Há peixe no baixio durante a alta. O secador aceita a pesca e, após uma noite, a entrega rende a cotação e os benefícios habituais. Conversar com Teo e autorizar a consulta pública do livro concede uma vez 10 de amizade. A Vigia então recupera até 12 de energia por dia se houver cansaço. Lúcia comenta o uso da previsão na cozinha.
+
+Os portões da casa de Teo e da oficina correm com a aproximação do jogador ou dos moradores. Os pisos levam à rede de pesca e à área de estoque, sem transformar o jardim em parede. Consulte [Costa Viva](MM60_COSTA_VIVA.md) para os habitats e a inspeção visual. As datas opcionais vigia_* ficam nas estatísticas da carreira e são validadas antes da carga. Nenhuma mudança de versão do save.

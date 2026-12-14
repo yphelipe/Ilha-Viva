@@ -23,6 +23,10 @@ const LuzVaranda = preload("res://scripts/world/luz_varanda.gd")
 var varanda := LuzVaranda.new()
 var margem_lagoa := preload("res://scripts/world/margem_lagoa.gd").new()
 var mares_view:=preload("res://scripts/world/feira_mares_view.gd").new()
+const Habitats=preload("res://scripts/world/habitats.gd")
+const Quintais=preload("res://scripts/world/quintais.gd")
+var quintais:=Quintais.new()
+var vigia_view:=CostaVivaView.new()
 var redes_view:=preload("res://scripts/world/casa_redes_view.gd").new()
 var oficios:=preload("res://scripts/world/oficios_view.gd").new()
 var feira_vila:=preload("res://scripts/world/feira_vila_view.gd").new()
@@ -139,6 +143,8 @@ const SPRITES := {
 	"pandano": {"arte": "sprites/pandano_f1", "ancora": "pe"},
 	"buganvilia": {"arte": "sprites/buganvilia_f1", "ancora": "pe"},
 	"aloe": {"arte": "sprites/aloe_f1", "ancora": "pe"},
+	"duna": {"arte": "sprites/graminea_duna_mm60", "ancora":"pe"},
+	"salina": {"arte":"sprites/moita_salina_mm48","ancora":"pe"},
 	"pervinca": {"arte": "sprites/pervinca_f1", "ancora": "pe"},
 	"samambaia": {"arte": "sprites/samambaia_f1", "ancora": "pe"},
 	"cafeeiro": {"arte": "sprites/cafeeiro_f2", "ancora": "pe"},          # MM17: arbusto de cafe de quintal (PixelLab H1)
@@ -177,6 +183,8 @@ const SOMBRAS := {
 	"pandano": {"rx": 9.0, "ry": 3, "a": 0.26, "dy": 1.0},
 	"buganvilia": {"rx": 8.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
 	"aloe": {"rx": 6.0, "ry": 2, "a": 0.22, "dy": 1.0},
+	"duna": {"rx":8.0,"ry":2.0,"a":0.17,"dy":1.0},
+	"salina": {"rx":10.0,"ry":3.0,"a":0.15,"dy":1.0},
 	"pervinca": {"rx": 7.0, "ry": 2.5, "a": 0.16, "dy": 1.0},
 	"samambaia": {"rx": 9.0, "ry": 2.5, "a": 0.14, "dy": 1.0},
 	"cafeeiro": {"rx": 8.0, "ry": 3.0, "a": 0.18, "dy": 1.0},
@@ -307,7 +315,8 @@ func iniciar(s: Object) -> void:
 	add_child(mundo)
 	_cercas()
 	var safras: Array[Texture2D] = []
-	for o in sim.lay.objects:
+	for original in sim.lay.objects:
+		var o:=Habitats.visual(original)
 		var spec: Dictionary = SPRITES.get(String(o.tipo), {})
 		if spec.is_empty():
 			continue
@@ -338,9 +347,9 @@ func iniciar(s: Object) -> void:
 		if o.tipo == "pomar" or capim_pomar:
 			# Folha perene. Os frutos ficam visíveis contra a copa no outono.
 			sp.material = materiais_regionais[2]
-		elif String(o.tipo) in Paisagem.SAZONAIS or o.tipo in ["taboa","junco","capim_alto","samambaia"]:
+		elif String(o.tipo) in Paisagem.SAZONAIS or o.tipo in ["taboa","junco","capim_alto","samambaia","duna"]:
 			sp.material = materiais_regionais[1]
-		elif o.tipo in Paisagem.COPAS or o.tipo in ["hibisco","aloe","cafeeiro","pervinca"]:
+		elif o.tipo in Paisagem.COPAS or o.tipo in ["hibisco","aloe","cafeeiro","pervinca","salina"]:
 			sp.material = materiais_regionais[2]
 		sp.position = sp.position.round()
 		# a ordenação usa a base do sprite: origem de ordenação = (0, altura) relativo ao nó
@@ -400,6 +409,9 @@ func iniciar(s: Object) -> void:
 	margem_lagoa.montar(mundo, sim.lay, objetos_nodes, materiais_regionais[1])
 	viveiro_view.montar(mundo,terreno,objetos_nodes)
 	mares_view.montar(mundo,terreno,objetos_nodes)
+	if objetos_nodes.has("casa_teo") and objetos_nodes.has("oficina"):
+		quintais.montar(self)
+	vigia_view.montar(mundo,objetos_nodes,sim)
 	redes_view.montar(mundo,objetos_nodes,sim)
 	feira_vila.montar(mundo,objetos_nodes,sim)
 	if feira_vila.caixa!=null:
@@ -562,7 +574,12 @@ func _assa_materiais(L: Object, base: Image) -> void:
 	var familias: Dictionary = _acabamentos()
 	for classe in familias:
 		var mats: Dictionary = familias[classe]
-		var upper: Callable = func(c: Vector2i) -> bool: return L.material_terreno(c) == classe
+		var upper: Callable = func(c: Vector2i) -> bool:
+			if c.y>=11 and c.y<=19 and c.x>=59 and c.x<=72:
+				var piso:=Quintais.piso(c)
+				if not piso.is_empty():
+					return piso==classe
+			return L.material_terreno(c) == classe
 		for j in range(L.h + 1):
 			for i in range(L.w + 1):
 				var k: String = _chave_tile({},i,j,upper)
@@ -583,6 +600,9 @@ func _assa_terra_agua(L: Object, base: Image) -> void:
 		for x in L.w:
 			var c := Vector2i(x,y)
 			var t: String = L.terreno(c)
+			if x>=59 and x<=72 and y>=11 and y<=19 and not Quintais.piso(c).is_empty():
+				terra[c]=true
+				continue
 			if ponta and x>=98 and y>=52 and y<=67:
 				if x in CostaVivaView.TRILHA.get(y,[]):
 					terra[c]=true
@@ -1279,6 +1299,8 @@ func atualizar(dt: float) -> void:
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
+	quintais.atualizar(sim,_exterior_visivel())
+	vigia_view.atualizar(sim,_exterior_visivel())
 	redes_view.atualizar(sim,_exterior_visivel(),dt)
 	feira_vila.atualizar(sim,_exterior_visivel(),dt)
 	triagem.atualizar(sim,_exterior_visivel(),acao_ativa())
@@ -1549,6 +1571,8 @@ func mostrar_local(loc: String) -> void:
 	margem_lagoa.atualizar(sim,_exterior_visivel())
 	viveiro_view.atualizar(sim,_exterior_visivel())
 	mares_view.atualizar(sim,_exterior_visivel())
+	quintais.atualizar(sim,_exterior_visivel())
+	vigia_view.atualizar(sim,_exterior_visivel())
 	redes_view.atualizar(sim,_exterior_visivel())
 	feira_vila.atualizar(sim,_exterior_visivel())
 	triagem.atualizar(sim,_exterior_visivel(),acao_ativa())
@@ -1738,13 +1762,13 @@ func redesenhar() -> void:
 ## Paleta vegetal já ativa, agrupada por solo. Não oferecer como coleta.
 # densidade de sub-bosque, variação do limiar de mato, vegetação baixa
 const BORDAS := {
-	"fazenda":[0.26,0.06,"pervinca","samambaia"],
+	"fazenda":[0.22,0.06,"pervinca","flor2"],
 	"pasto":[0.44,-0.10,"samambaia","pervinca"],
-	"vila":[0.29,0.11,"pervinca","samambaia"],
+	"vila":[0.20,0.11,"flor","flor2"],
 	"nascente":[0.65,-0.08,"samambaia","junco"],
 	"riacho":[0.72,-0.14,"junco","samambaia"],
-	"mata_baobas":[0.67,-0.13,"samambaia","hibisco"],
-	"costa":[0.42,0.12,"pervinca","hibisco"],
+	"mata_baobas":[0.79,-0.13,"samambaia","arbusto"],
+	"costa":[0.27,0.12,"salina","aloe"],
 	"acampamento":[0.27,0.07,"samambaia","pervinca"],
 	"vale_sul":[0.56,-0.05,"pervinca","hibisco"],
 	"rancho":[0.44,0.04,"junco","pervinca"]
@@ -1813,6 +1837,10 @@ func _sub_bosque(l: Object) -> void:
 			if l.terreno(c)!="g" or l.bloqueada(c) or ocupado.has(c) or not l.gatilho(c).is_empty() or l.material_terreno(c) in ["praca","servico"]:
 				continue
 			var tipo: String = p[2 if _hash01(a.x,a.y,266)<0.72 else 3]
+			if not Quintais.piso(c).is_empty():
+				continue
+			if reg=="mata_baobas" and _junto_agua(l,c):
+				tipo="junco"
 			if tipo=="junco" and not _junto_agua(l,c):
 				tipo="samambaia"
 			var sp := Sprite2D.new()

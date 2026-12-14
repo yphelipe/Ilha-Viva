@@ -29,11 +29,27 @@ def preparar(rid):
         d.rectangle((28,17,42,22),fill=CORES["palha_luz"][2])
         d.rectangle((13,9,22,14),fill=CORES["acentos"][4])
         return im,"objetos_ui",True,("Single small fishing lookout workbench at eye level from a slightly elevated front view. Two thick vertical timber bollards, a narrow red wind pennant tied to the left post, a level weathered teak worktop with a small open logbook resting on it. Broad visible front fascia, short feet on same baseline. Washed wood, muted cream paper, dark braided bindings. No ground, no words, no backdrop.")
+    if rid=="graminea_duna_mm60":
+        im=Image.new("RGBA",(36,36))
+        d=ImageDraw.Draw(im)
+        for i,(x,y) in enumerate([(4,20),(6,13),(12,7),(15,14),(21,6),(28,10),(30,17),(31,21)]):
+            d.polygon([(x,y),(21+i-4,28),(13+i,28),(x+1,y+5)],fill=CORES["vegetacao"][2+i%4])
+        for x,y in [(11,6),(20,4),(27,9)]:
+            d.line((17,27,x,y),fill=CORES["palha_luz"][2])
+            d.line((x+1,y+4,x-1,y),width=2,fill=CORES["palha_luz"][4])
+        return im,"vegetacao_terreno",False,("One loose tuft of coastal Indian Ocean dune grass, slender swept olive and cool green blades in a fan bending left, three small oat straw seed heads blown by salt wind, dark short stem bases meeting flat baseline, open gaps between clusters. Transparent to roots, no patch of soil, no shadow, no flowers, no rock. Slightly elevated frontal view.")
+    if rid=="tamanu_mm60":
+        im=Image.new("RGBA",(64,76))
+        d=ImageDraw.Draw(im)
+        d.polygon([(26,67),(31,59),(28,30),(39,26),(35,54),(39,67)],fill=CORES["madeira"][3])
+        for x,y,r,k in [(34,33,17,1),(20,31,12,2),(46,29,10,2),(41,22,13,4),(22,22,12,4),(30,17,12,5)]:
+            d.ellipse((x-r,y-r,x+r,y+r),fill=CORES["vegetacao"][k])
+        return im,"vegetacao_terreno",False,("Single mature evergreen tamanu tree of Madagascar's coastal forest. Broad dome of glossy rounded deep jade leaves on layered irregular branches. Compact golden olive highlights at upper left, shadowed blue green lower boughs. A single short exposed sturdy warm brown trunk ending exactly at bottom center, narrow root flare, tree standing upright. No visible soil or ground, no grass, no shadow, no fruit. Full silhouette, cozy life sim town scale, viewed slightly from above.")
     raise ValueError(rid)
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
-    ap.add_argument("id",choices=["veludo_praia_mm60","vigia_mare_mm60"])
+    ap.add_argument("id",choices=["tamanu_mm60","graminea_duna_mm60","veludo_praia_mm60","vigia_mare_mm60"])
     ap.add_argument("--executar",action="store_true")
     args=ap.parse_args()
     rid=args.id

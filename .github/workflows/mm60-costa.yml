@@ -1,0 +1,31 @@
+name: MM60 Costa Viva
+on:
+  push:
+    branches:
+      - novo-rpg/mm60-missao-costa-viva
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  costa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot 4.6.3, percurso da Ponta e habitats e Vigia
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
+          export GODOT="$RUNNER_TEMP/godot-bin/Godot_v4.6.3-stable_linux.x86_64"
+          chmod +x "$GODOT"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri
+          "$GODOT" --headless --path godot --import
+          xvfb-run -a -s "-screen 0 1280x1024x24 -nolisten tcp -extension MIT-SHM" bash tools/qa_costa_mm60.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: costa-mm60
+          path: |
+            qa_out/mm60/
