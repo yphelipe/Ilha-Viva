@@ -1,0 +1,36 @@
+{
+  "lote": "Tinturaria · piloto",
+  "autorizacao": "Yan autorizou créditos existentes para construções, interiores e personagens originais. Sem compras ou recargas. Sem aumentar tetos H1–H4. Validar piloto antes da série.",
+  "reserva": 300,
+  "estado": "Bloqueado por HTTP 401. Trava de interiores mantida. Nenhum pedido enviado.",
+  "saldo_inicial": null,
+  "saldo_final": null,
+  "debito": 0,
+  "jobs_novos": [],
+  "historico_utc": "2026-12-14T00:08:39Z",
+  "saldo_historico": 771.6,
+  "pendentes": 0,
+  "referencia": "pixellab_ledger.json",
+  "estimativas_unitarias": {
+    "pixflux": 1,
+    "personagem_v3": 2,
+    "caminhada_por_direcao_sem_enhance": 1
+  },
+  "reuso": {
+    "casa_vila_b_f4": "H1_casa_vila_b_f4",
+    "varal_f1": "F_varal_f1",
+    "estandarte_colheita_mm49": "H3_estandarte_colheita_mm49",
+    "malha_pendente_mm48": "H2_malha_pendente_mm48",
+    "interior_estufa_f1": "H1_interior_estufa_f1",
+    "flor_b": "A_flor_b",
+    "hibisco_f1": "F_hibisco_f1",
+    "cofo_redes_mm48": "H2_cofo_redes_mm48",
+    "flor_c": "A_flor_c",
+    "banco_f1": "F_banco_f1",
+    "moirao_amarra_mm48": "H3_moirao_amarra_mm48",
+    "pervinca_f1": "H1_pervinca_f1",
+    "samambaia_f1": "H1_samambaia_f1",
+    "moita_salina_mm48": "H3_moita_salina_mm48",
+    "graminea_duna_mm60": "H3_graminea_duna_mm60"
+  }
+}

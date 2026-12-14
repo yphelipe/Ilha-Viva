@@ -6,6 +6,7 @@ const T=F.Tramas
 
 func _init():
 	limites_oficio()
+	limites_tinta()
 	var s=F.nova_carreira_configurada(F.Perfis.criar("vida_livre","classico",true))
 	var d:Dictionary=s.para_dict()
 	assert(F.validar(d)=="")
@@ -66,3 +67,20 @@ func limites_oficio():
 	assert(s.contexto().acao=="repor" and s.usar().motivo=="sem_flor")
 	assert(not s.prog.stats.has(O.LOTE))
 	print("LIMITES_OFICIO_OK")
+
+func limites_tinta():
+	const D=F.Tinturaria
+	var s=F.nova_carreira_configurada(F.Perfis.criar("vida_livre","classico",true))
+	s.loc="tinturaria"
+	s.pos=F._centro(Vector2i(12,8))
+	s.facing="cima"
+	s.tool_idx=F.Defs.TOOLS.find("mao")
+	s.prog.stats.merge({D.INICIO:1,D.PASSO:5})
+	assert(not D.validar(s.prog.stats,1))
+	s.day=2
+	s.minute=720
+	s.inv.semente_nabo=s.EstoqueTx.MAX_PILHA-1
+	assert(not s.usar().ok and D.fase(s)==5 and s.inv.semente_nabo==s.EstoqueTx.MAX_PILHA-1)
+	s.minute=1320
+	assert(not s.usar().ok and D.fase(s)==5)
+	assert(not D.validar({D.INICIO:2,D.PASSO:1,D.ENTREGA:2},2))

@@ -7,6 +7,7 @@ on:
       - novo-rpg/experimento-cestos-da-mare
       - novo-rpg/experimento-cabo-das-flores
       - novo-rpg/experimento-oficio-das-flores
+      - novo-rpg/experimento-tinturaria
   workflow_dispatch:
 permissions:
   contents: read

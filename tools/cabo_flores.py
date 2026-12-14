@@ -47,5 +47,7 @@ def ampliar(d):
             assert d["rows"][y][x] == 'g', (x,y)
             d["objects"].append(dict(id=f"cabo_{tipo}_{x}_{y}", tipo=tipo, x=x, y=y,
                                      bloqueia=[] if tipo in ("salina","duna") else [[0,0]], gatilhos=[]))
+    from tinturaria import montar
+    montar(d)
     from mundo_mm24 import compilar
     d["mundo"] = compilar(d)

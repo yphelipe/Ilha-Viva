@@ -4,6 +4,7 @@ const Divisoria = preload("res://scripts/sim/divisoria.gd")
 ## Tudo que o jogador faz passa por aqui, então é testável em headless (positivo e negativo).
 const Capitulos = preload("res://scripts/sim/capitulos_origem.gd")
 const Caderno = preload("res://scripts/sim/caderno.gd")
+const Tinturaria = preload("res://scripts/sim/tinturaria.gd")
 const Oficio = preload("res://scripts/sim/oficio_flores.gd")
 const Florada = preload("res://scripts/sim/florada.gd")
 const Restinga = preload("res://scripts/sim/restinga.gd")
@@ -924,6 +925,7 @@ func contexto() -> Dictionary:
 		var r: Dictionary = vizinhos.residente(loc)
 		if not r.is_empty() and r.cell == c:
 			return {"tipo": "conversar", "rotulo": "Conversar com %s" % Moradores.DADOS[String(r.id)].nome, "ok": true, "morador": String(r.id)}
+		if loc=="tinturaria": return Tinturaria.contexto(self,c)
 		if lay.entrada_servico(loc,celula(),c):
 			return {"tipo":"nada","rotulo":"Acesso de serviço","ok":false}
 		var atend: Dictionary = lay.sala_dados(loc).get("atendente", {})
@@ -1413,7 +1415,8 @@ func usar() -> Dictionary:
 		prog.stats["porteira_aves"] = int(lay.porteira_aberta)
 		guia.definir(self,guia.destino,guia.caderno=="horta")
 		return {"tipo":tipo,"ok":true}
-	if tipo=="placa_istmo": return ctx
+	if tipo in ["placa_istmo","bilhete_kanto"]: return ctx
+	if tipo=="tinturaria": return Tinturaria.usar(self,ctx)
 	if tipo=="oficio_flores": return Oficio.usar(self,ctx)
 	if tipo=="florada":
 		return Florada.usar(self,ctx)
@@ -3122,6 +3125,7 @@ static func validar(d: Variant) -> String:
 		return "desafio da semana inválido"
 	if not Queijaria.validar(dados,int(d.dia)):
 		return "estado da queijaria inválido"
+	if not Tinturaria.validar(dados,int(d.dia)): return "lote da tinturaria inválido"
 	if not Oficio.validar(dados,int(d.dia)): return "sequência da peneira inválida"
 	if not Florada.validar(dados,int(d.dia)):
 		return "sequência da florada inválida"

@@ -1596,6 +1596,72 @@
     "portas_internas": [],
     "justificativa_integrada": "Instalacao aberta de uso unico (manejo do bando, cocho e silo): planta integrada por funcao; versao compartimentada (plantas autorais MM17) depende de arte modular aprovada."
    }
+  },
+  "tinturaria": {
+   "funcao": "Tingir e tecer faixas de amarra na estufa de Kanto.",
+   "implantacao": "Enseada a oeste do Cabo das Flores. Trilha sul com retorno pela mesma porta.",
+   "relacao_fachada": "Vitrine de panos à direita da porta, sobre a bancada de retirada. O envidraçado dá para os fundos.",
+   "expansao": "Protótipo. Rever antecâmara e secagem com a fachada e o interior próprios.",
+   "evidencia_projeto": "tools/rota_tinturaria.gd",
+   "zonas": [
+    {
+     "id": "canteiro",
+     "uso": "flores",
+     "acessos": [
+      [
+       2,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "cuba",
+     "uso": "banho",
+     "acessos": [
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    {
+     "id": "tear",
+     "uso": "faixa",
+     "acessos": [
+      [
+       10,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "vitrine",
+     "uso": "troca",
+     "acessos": [
+      [
+       12,
+       8
+      ]
+     ]
+    }
+   ],
+   "decoracao_sem_acesso": {
+    "bancada_vasos": "estante de vasos encostada na parede de vidro, atras do canteiro esquerdo; sem funcao"
+   },
+   "estrutura": {
+    "comodos": [
+     {
+      "id": "atelier",
+      "uso": "cultivo e tingimento",
+      "seed": [
+       6,
+       8
+      ]
+     }
+    ],
+    "justificativa_integrada": "A luz e a água da estufa servem tanto ao cultivo como ao banho. O corredor liga as duas bancadas sem degraus.",
+    "portas_internas": []
+   }
   }
  },
  "contratos_retidos": {
