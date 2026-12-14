@@ -1,0 +1,289 @@
+limiarC masculino
+LIMIAR padaria_posto_dia_1x.png padaria (152.0, 110.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_posto_dia_2x.png padaria (152.0, 110.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_posto_noite_1x.png padaria (152.0, 110.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_posto_noite_2x.png padaria (152.0, 110.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_entrada_dia_1x.png padaria (264.0, 222.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_entrada_dia_2x.png padaria (264.0, 222.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_entrada_noite_1x.png padaria (264.0, 222.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_entrada_noite_2x.png padaria (264.0, 222.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_fora_dia_1x.png fazenda (936.0, 462.0) 720.0 (936.0, 462.0)
+LIMIAR padaria_fora_dia_2x.png fazenda (936.0, 462.0) 720.0 (936.0, 462.0)
+LIMIAR padaria_fora_noite_1x.png fazenda (936.0, 462.0) 1260.0 (936.0, 462.0)
+LIMIAR padaria_fora_noite_2x.png fazenda (936.0, 462.0) 1260.0 (936.0, 462.0)
+LIMIAR moinho_posto_dia_1x.png moinho (168.0, 78.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_posto_dia_2x.png moinho (168.0, 78.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_posto_noite_1x.png moinho (168.0, 78.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_posto_noite_2x.png moinho (168.0, 78.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_entrada_dia_1x.png moinho (56.0, 158.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_entrada_dia_2x.png moinho (56.0, 158.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_entrada_noite_1x.png moinho (56.0, 158.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_entrada_noite_2x.png moinho (56.0, 158.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_fora_dia_1x.png fazenda (1208.0, 142.0) 720.0 (1208.0, 142.0)
+LIMIAR moinho_fora_dia_2x.png fazenda (1208.0, 142.0) 720.0 (1208.0, 142.0)
+LIMIAR moinho_fora_noite_1x.png fazenda (1208.0, 142.0) 1260.0 (1208.0, 142.0)
+LIMIAR moinho_fora_noite_2x.png fazenda (1208.0, 142.0) 1260.0 (1208.0, 142.0)
+LIMIAR oficina_posto_dia_1x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_posto_dia_2x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_posto_noite_1x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_posto_noite_2x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_entrada_dia_1x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_entrada_dia_2x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_entrada_noite_1x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_entrada_noite_2x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_fora_dia_1x.png fazenda (1112.0, 318.0) 720.0 (1112.0, 318.0)
+LIMIAR oficina_fora_dia_2x.png fazenda (1112.0, 318.0) 720.0 (1112.0, 318.0)
+LIMIAR oficina_fora_noite_1x.png fazenda (1112.0, 318.0) 1260.0 (1112.0, 318.0)
+LIMIAR oficina_fora_noite_2x.png fazenda (1112.0, 318.0) 1260.0 (1112.0, 318.0)
+LIMIAR teo_posto_dia_1x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_posto_dia_2x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_posto_noite_1x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_posto_noite_2x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_entrada_dia_1x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_entrada_dia_2x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_entrada_noite_1x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_entrada_noite_2x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_fora_dia_1x.png fazenda (968.0, 206.0) 720.0 (968.0, 206.0)
+LIMIAR teo_fora_dia_2x.png fazenda (968.0, 206.0) 720.0 (968.0, 206.0)
+LIMIAR teo_fora_noite_1x.png fazenda (968.0, 206.0) 1260.0 (968.0, 206.0)
+LIMIAR teo_fora_noite_2x.png fazenda (968.0, 206.0) 1260.0 (968.0, 206.0)
+LIMIAR remendos_posto_dia_1x.png remendos (120.0, 126.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_posto_dia_2x.png remendos (120.0, 126.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_posto_noite_1x.png remendos (120.0, 126.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_posto_noite_2x.png remendos (120.0, 126.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_entrada_dia_1x.png remendos (120.0, 142.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_entrada_dia_2x.png remendos (120.0, 142.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_entrada_noite_1x.png remendos (120.0, 142.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_entrada_noite_2x.png remendos (120.0, 142.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_fora_dia_1x.png teo (24.0, 78.0) 720.0 (136.0, 72.0)
+LIMIAR remendos_fora_dia_2x.png teo (24.0, 78.0) 720.0 (136.0, 72.0)
+LIMIAR remendos_fora_noite_1x.png teo (24.0, 78.0) 1260.0 (136.0, 72.0)
+LIMIAR remendos_fora_noite_2x.png teo (24.0, 78.0) 1260.0 (136.0, 72.0)
+LIMIAR mercearia_posto_dia_1x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_posto_dia_2x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_posto_noite_1x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_posto_noite_2x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_dia_1x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_dia_2x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_noite_1x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_noite_2x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_fora_dia_1x.png fazenda (808.0, 302.0) 720.0 (808.0, 302.0)
+LIMIAR mercearia_fora_dia_2x.png fazenda (808.0, 302.0) 720.0 (808.0, 302.0)
+LIMIAR mercearia_fora_noite_1x.png fazenda (808.0, 302.0) 1260.0 (808.0, 302.0)
+LIMIAR mercearia_fora_noite_2x.png fazenda (808.0, 302.0) 1260.0 (808.0, 302.0)
+LIMIAR secagem_posto_dia_1x.png secagem (168.0, 126.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_posto_dia_2x.png secagem (168.0, 126.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_posto_noite_1x.png secagem (168.0, 126.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_posto_noite_2x.png secagem (168.0, 126.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_entrada_dia_1x.png secagem (120.0, 142.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_entrada_dia_2x.png secagem (120.0, 142.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_entrada_noite_1x.png secagem (120.0, 142.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_entrada_noite_2x.png secagem (120.0, 142.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_fora_dia_1x.png fazenda (1368.0, 686.0) 720.0 (1368.0, 686.0)
+LIMIAR secagem_fora_dia_2x.png fazenda (1368.0, 686.0) 720.0 (1368.0, 686.0)
+LIMIAR secagem_fora_noite_1x.png fazenda (1368.0, 686.0) 1260.0 (1368.0, 686.0)
+LIMIAR secagem_fora_noite_2x.png fazenda (1368.0, 686.0) 1260.0 (1368.0, 686.0)
+LIMIAR trancado_posto_dia_1x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_posto_dia_2x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_posto_noite_1x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_posto_noite_2x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_entrada_dia_1x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_entrada_dia_2x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_entrada_noite_1x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_entrada_noite_2x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_fora_dia_1x.png fazenda (1176.0, 782.0) 720.0 (1176.0, 782.0)
+LIMIAR trancado_fora_dia_2x.png fazenda (1176.0, 782.0) 720.0 (1176.0, 782.0)
+LIMIAR trancado_fora_noite_1x.png fazenda (1176.0, 782.0) 1260.0 (1176.0, 782.0)
+LIMIAR trancado_fora_noite_2x.png fazenda (1176.0, 782.0) 1260.0 (1176.0, 782.0)
+PORTAS_OK masculino
+limiarD masculino
+LIMIAR padaria_posto_dia_1x.png padaria (152.0, 110.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_posto_dia_2x.png padaria (152.0, 110.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_posto_noite_1x.png padaria (152.0, 110.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_posto_noite_2x.png padaria (152.0, 110.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_entrada_dia_1x.png padaria (264.0, 222.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_entrada_dia_2x.png padaria (264.0, 222.0) 720.0 (160.0, 147.0)
+LIMIAR padaria_entrada_noite_1x.png padaria (264.0, 222.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_entrada_noite_2x.png padaria (264.0, 222.0) 1260.0 (160.0, 147.0)
+LIMIAR padaria_fora_dia_1x.png fazenda (936.0, 462.0) 720.0 (936.0, 462.0)
+LIMIAR padaria_fora_dia_2x.png fazenda (936.0, 462.0) 720.0 (936.0, 462.0)
+LIMIAR padaria_fora_noite_1x.png fazenda (936.0, 462.0) 1260.0 (936.0, 462.0)
+LIMIAR padaria_fora_noite_2x.png fazenda (936.0, 462.0) 1260.0 (936.0, 462.0)
+LIMIAR moinho_posto_dia_1x.png moinho (168.0, 78.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_posto_dia_2x.png moinho (168.0, 78.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_posto_noite_1x.png moinho (168.0, 78.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_posto_noite_2x.png moinho (168.0, 78.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_entrada_dia_1x.png moinho (56.0, 158.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_entrada_dia_2x.png moinho (56.0, 158.0) 720.0 (184.0, 88.0)
+LIMIAR moinho_entrada_noite_1x.png moinho (56.0, 158.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_entrada_noite_2x.png moinho (56.0, 158.0) 1260.0 (184.0, 88.0)
+LIMIAR moinho_fora_dia_1x.png fazenda (1208.0, 142.0) 720.0 (1208.0, 142.0)
+LIMIAR moinho_fora_dia_2x.png fazenda (1208.0, 142.0) 720.0 (1208.0, 142.0)
+LIMIAR moinho_fora_noite_1x.png fazenda (1208.0, 142.0) 1260.0 (1208.0, 142.0)
+LIMIAR moinho_fora_noite_2x.png fazenda (1208.0, 142.0) 1260.0 (1208.0, 142.0)
+LIMIAR oficina_posto_dia_1x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_posto_dia_2x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_posto_noite_1x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_posto_noite_2x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_entrada_dia_1x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_entrada_dia_2x.png oficina (184.0, 142.0) 720.0 (120.0, 80.0)
+LIMIAR oficina_entrada_noite_1x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_entrada_noite_2x.png oficina (184.0, 142.0) 1260.0 (120.0, 80.0)
+LIMIAR oficina_fora_dia_1x.png fazenda (1112.0, 318.0) 720.0 (1112.0, 318.0)
+LIMIAR oficina_fora_dia_2x.png fazenda (1112.0, 318.0) 720.0 (1112.0, 318.0)
+LIMIAR oficina_fora_noite_1x.png fazenda (1112.0, 318.0) 1260.0 (1112.0, 318.0)
+LIMIAR oficina_fora_noite_2x.png fazenda (1112.0, 318.0) 1260.0 (1112.0, 318.0)
+LIMIAR teo_posto_dia_1x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_posto_dia_2x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_posto_noite_1x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_posto_noite_2x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_entrada_dia_1x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_entrada_dia_2x.png teo (72.0, 126.0) 720.0 (136.0, 72.0)
+LIMIAR teo_entrada_noite_1x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_entrada_noite_2x.png teo (72.0, 126.0) 1260.0 (136.0, 72.0)
+LIMIAR teo_fora_dia_1x.png fazenda (968.0, 206.0) 720.0 (968.0, 206.0)
+LIMIAR teo_fora_dia_2x.png fazenda (968.0, 206.0) 720.0 (968.0, 206.0)
+LIMIAR teo_fora_noite_1x.png fazenda (968.0, 206.0) 1260.0 (968.0, 206.0)
+LIMIAR teo_fora_noite_2x.png fazenda (968.0, 206.0) 1260.0 (968.0, 206.0)
+LIMIAR remendos_posto_dia_1x.png remendos (120.0, 126.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_posto_dia_2x.png remendos (120.0, 126.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_posto_noite_1x.png remendos (120.0, 126.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_posto_noite_2x.png remendos (120.0, 126.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_entrada_dia_1x.png remendos (120.0, 142.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_entrada_dia_2x.png remendos (120.0, 142.0) 720.0 (152.0, 96.0)
+LIMIAR remendos_entrada_noite_1x.png remendos (120.0, 142.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_entrada_noite_2x.png remendos (120.0, 142.0) 1260.0 (152.0, 96.0)
+LIMIAR remendos_fora_dia_1x.png teo (24.0, 78.0) 720.0 (136.0, 72.0)
+LIMIAR remendos_fora_dia_2x.png teo (24.0, 78.0) 720.0 (136.0, 72.0)
+LIMIAR remendos_fora_noite_1x.png teo (24.0, 78.0) 1260.0 (136.0, 72.0)
+LIMIAR remendos_fora_noite_2x.png teo (24.0, 78.0) 1260.0 (136.0, 72.0)
+LIMIAR mercearia_posto_dia_1x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_posto_dia_2x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_posto_noite_1x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_posto_noite_2x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_dia_1x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_dia_2x.png mercearia (136.0, 174.0) 720.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_noite_1x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_entrada_noite_2x.png mercearia (136.0, 174.0) 1260.0 (128.0, 96.0)
+LIMIAR mercearia_fora_dia_1x.png fazenda (808.0, 302.0) 720.0 (808.0, 302.0)
+LIMIAR mercearia_fora_dia_2x.png fazenda (808.0, 302.0) 720.0 (808.0, 302.0)
+LIMIAR mercearia_fora_noite_1x.png fazenda (808.0, 302.0) 1260.0 (808.0, 302.0)
+LIMIAR mercearia_fora_noite_2x.png fazenda (808.0, 302.0) 1260.0 (808.0, 302.0)
+LIMIAR secagem_posto_dia_1x.png secagem (168.0, 126.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_posto_dia_2x.png secagem (168.0, 126.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_posto_noite_1x.png secagem (168.0, 126.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_posto_noite_2x.png secagem (168.0, 126.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_entrada_dia_1x.png secagem (120.0, 142.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_entrada_dia_2x.png secagem (120.0, 142.0) 720.0 (144.0, 80.0)
+LIMIAR secagem_entrada_noite_1x.png secagem (120.0, 142.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_entrada_noite_2x.png secagem (120.0, 142.0) 1260.0 (144.0, 80.0)
+LIMIAR secagem_fora_dia_1x.png fazenda (1368.0, 686.0) 720.0 (1368.0, 686.0)
+LIMIAR secagem_fora_dia_2x.png fazenda (1368.0, 686.0) 720.0 (1368.0, 686.0)
+LIMIAR secagem_fora_noite_1x.png fazenda (1368.0, 686.0) 1260.0 (1368.0, 686.0)
+LIMIAR secagem_fora_noite_2x.png fazenda (1368.0, 686.0) 1260.0 (1368.0, 686.0)
+LIMIAR trancado_posto_dia_1x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_posto_dia_2x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_posto_noite_1x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_posto_noite_2x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_entrada_dia_1x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_entrada_dia_2x.png trancado (120.0, 142.0) 720.0 (168.0, 80.0)
+LIMIAR trancado_entrada_noite_1x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_entrada_noite_2x.png trancado (120.0, 142.0) 1260.0 (168.0, 80.0)
+LIMIAR trancado_fora_dia_1x.png fazenda (1176.0, 782.0) 720.0 (1176.0, 782.0)
+LIMIAR trancado_fora_dia_2x.png fazenda (1176.0, 782.0) 720.0 (1176.0, 782.0)
+LIMIAR trancado_fora_noite_1x.png fazenda (1176.0, 782.0) 1260.0 (1176.0, 782.0)
+LIMIAR trancado_fora_noite_2x.png fazenda (1176.0, 782.0) 1260.0 (1176.0, 782.0)
+PORTAS_OK masculino
+varalA masculino
+ALVO tinturaria(15, 7){ "tipo": "nada", "ok": false, "rotulo": "" } 12:40
+ALVO fazenda(80, 50){ "tipo": "fibras", "ok": true, "rotulo": "Colher junco maduro", "dia": 1, "etapa": 1, "alvo": (80, 49), "local": "fazenda" } 14:10
+FIBRAS_ETAPA 1 1 -> 2
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Pendurar hastes úmidas", "dia": 1, "etapa": 2, "alvo": (10, 6), "local": "secagem" } 14:50
+PISO_EM_CENA secagem piso (288, 160)
+VARAL varal_vazio_dia.png 1 720.0 (169.0, 121.0) (144.0, 80.0)
+VARAL varal_vazio_noite.png 1 1260.0 (169.0, 121.0) (144.0, 80.0)
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Pendurar hastes úmidas", "dia": 1, "etapa": 2, "alvo": (10, 6), "local": "secagem" } 15:00
+FIBRAS_ETAPA 1 2 -> 3
+PISO_EM_CENA secagem piso (288, 160)
+VARAL varal_umido_dia.png 1 720.0 (169.0, 121.0) (144.0, 80.0)
+VARAL varal_umido_noite.png 1 1260.0 (169.0, 121.0) (144.0, 80.0)
+COSTA_SONO masculino dia=2
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Retirar fibra seca", "dia": 2, "etapa": 4, "alvo": (10, 6), "local": "secagem" } 12:20
+PISO_EM_CENA secagem piso (288, 160)
+VARAL varal_pronto_dia.png 2 720.0 (169.0, 121.0) (144.0, 80.0)
+VARAL varal_pronto_noite.png 2 1260.0 (169.0, 121.0) (144.0, 80.0)
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Retirar fibra seca", "dia": 2, "etapa": 4, "alvo": (10, 6), "local": "secagem" } 12:20
+FIBRAS_ETAPA 2 4 -> 5
+PISO_EM_CENA trancado piso (336, 160)
+ALVO trancado(10, 7){ "tipo": "nada", "rotulo": "", "ok": false } 15:30
+PISO_EM_CENA trancado piso (336, 160)
+COSTA_SONO masculino dia=3
+ALVO trancado(3, 7){ "tipo": "fibras", "ok": true, "rotulo": "Terminar a faixa", "dia": 3, "etapa": 7, "alvo": (3, 6), "local": "trancado" } 12:40
+FIBRAS_ETAPA 3 7 -> 8
+PISO_EM_CENA trancado piso (336, 160)
+ALVO tinturaria(15, 7){ "tipo": "nada", "ok": false, "rotulo": "" } 14:10
+COSTA_SONO masculino dia=4
+FIBRAS_OK masculino 4 3
+varalB masculino
+ALVO tinturaria(15, 7){ "tipo": "nada", "ok": false, "rotulo": "" } 12:40
+ALVO fazenda(80, 50){ "tipo": "fibras", "ok": true, "rotulo": "Colher junco maduro", "dia": 1, "etapa": 1, "alvo": (80, 49), "local": "fazenda" } 14:10
+FIBRAS_ETAPA 1 1 -> 2
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Pendurar hastes úmidas", "dia": 1, "etapa": 2, "alvo": (10, 6), "local": "secagem" } 14:50
+PISO_EM_CENA secagem piso (288, 160)
+VARAL varal_vazio_dia.png 1 720.0 (169.0, 121.0) (144.0, 80.0)
+VARAL varal_vazio_noite.png 1 1260.0 (169.0, 121.0) (144.0, 80.0)
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Pendurar hastes úmidas", "dia": 1, "etapa": 2, "alvo": (10, 6), "local": "secagem" } 15:00
+FIBRAS_ETAPA 1 2 -> 3
+PISO_EM_CENA secagem piso (288, 160)
+VARAL varal_umido_dia.png 1 720.0 (169.0, 121.0) (144.0, 80.0)
+VARAL varal_umido_noite.png 1 1260.0 (169.0, 121.0) (144.0, 80.0)
+COSTA_SONO masculino dia=2
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Retirar fibra seca", "dia": 2, "etapa": 4, "alvo": (10, 6), "local": "secagem" } 12:20
+PISO_EM_CENA secagem piso (288, 160)
+VARAL varal_pronto_dia.png 2 720.0 (169.0, 121.0) (144.0, 80.0)
+VARAL varal_pronto_noite.png 2 1260.0 (169.0, 121.0) (144.0, 80.0)
+ALVO secagem(10, 7){ "tipo": "fibras", "ok": true, "rotulo": "Retirar fibra seca", "dia": 2, "etapa": 4, "alvo": (10, 6), "local": "secagem" } 12:20
+FIBRAS_ETAPA 2 4 -> 5
+PISO_EM_CENA trancado piso (336, 160)
+ALVO trancado(10, 7){ "tipo": "nada", "rotulo": "", "ok": false } 15:30
+PISO_EM_CENA trancado piso (336, 160)
+COSTA_SONO masculino dia=3
+ALVO trancado(3, 7){ "tipo": "fibras", "ok": true, "rotulo": "Terminar a faixa", "dia": 3, "etapa": 7, "alvo": (3, 6), "local": "trancado" } 12:40
+FIBRAS_ETAPA 3 7 -> 8
+PISO_EM_CENA trancado piso (336, 160)
+ALVO tinturaria(15, 7){ "tipo": "nada", "ok": false, "rotulo": "" } 14:10
+COSTA_SONO masculino dia=4
+FIBRAS_OK masculino 4 3
+fimtec masculino
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 08:00
+ALVO teo(4, 7){ "tipo": "reparo", "ok": true, "rotulo": "Seguir a carta", "etapa": 1, "alvo": (4, 6), "local": "teo" } 08:20
+PISO_EM_CENA teo piso (272, 144)
+ALVO remendos(2, 5){ "tipo": "reparo", "ok": true, "rotulo": "Separar corda", "etapa": 3, "alvo": (2, 4), "local": "remendos" } 12:50
+ALVO remendos(7, 7){ "tipo": "reparo", "ok": true, "rotulo": "Remendar a rede", "etapa": 4, "alvo": (7, 6), "local": "remendos" } 13:10
+PISO_EM_CENA remendos conves (304, 192)
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:40
+ALVO fazenda(61, 13){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 13:40
+PESCADORES_OK masculino 45
+fimloja masculino
+ALVO fazenda(52, 14){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Lúcia", "rota_quadra": "mercearia", "texto": "Balcão ao sul do varal · Aberto · 08h–20h" } 08:10
+ALVO mercearia(4, 8){ "tipo": "conversar", "rotulo": "Conversar com Lúcia", "ok": true, "morador": "lucia" } 09:00
+ALVO mercearia(7, 8){ "tipo": "catalogo", "rotulo": "Catálogo", "ok": true } 09:00
+ALVO fazenda(56, 9){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Teo", "rota_quadra": "teo", "texto": "Casa no caminho do lago · Teo pesca junto ao barco" } 09:50
+ALVO fazenda(65, 10){ "tipo": "conversar", "rotulo": "Conversar com Teo", "ok": true, "morador": "teo" } 10:10
+ALVO teo(4, 7){ "tipo": "ler", "ok": true, "rotulo": "Carta náutica", "texto": "Fale com Teo junto ao barco de manhã. Galpão pela porta à esquerda.", "faixa": true } 10:30
+ALVO fazenda(74, 13){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Bento", "rota_quadra": "oficina", "texto": "Encomendas na porta ao sul · Aberto · 07h–18h" } 11:50
+ALVO oficina(8, 7){ "tipo": "conversar", "rotulo": "Conversar com Bento", "ok": true, "morador": "bento" } 12:20
+ALVO oficina(12, 5){ "tipo": "oficina", "rotulo": "Encomendas de Bento", "ok": true } 12:40
+ALVO fazenda(54, 23){ "tipo": "encontro", "rotulo": "Banco de Teo", "ok": true } 13:20
+ALVO fazenda(52, 18){ "tipo": "ler", "ok": true, "rotulo": "Guiar · Praça", "rota_quadra": "praca", "texto": "Quadro a leste do poço · Consulte a agenda" } 13:30
+ALVO fazenda(60, 19){ "tipo": "quadro", "rotulo": "Quadro de avisos", "ok": true } 13:50
+SALDO_PRACA 160 sementes 17 encomenda false
+QUADRA_G2B_OK masculino passos 1008 toques 13 filme 0
+broa4 masculino
+ALVO fazenda(9, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:10
+ALVO fazenda(10, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:20
+ALVO fazenda(11, 14){ "tipo": "colher", "rotulo": "Colher", "ok": true, "cultura_colhida": "milho" } 06:30
+ALVO moinho(10, 7){ "tipo": "broa", "op": "moer", "rotulo": "Moer 3 milhos", "ok": true, "alvo": (10, 6), "preco": 0, "qtd": 0 } 09:30
+ALVO moinho(19, 6){ "tipo": "broa", "op": "levar", "rotulo": "Levar 2 fubás", "ok": true, "alvo": (19, 5), "preco": 0, "qtd": 0 } 10:10
+ALVO padaria(9, 6){ "tipo": "broa", "op": "assar", "rotulo": "Assar broa · 2 fubás", "ok": true, "alvo": (9, 5), "preco": 0, "qtd": 0 } 12:40
+BROA_OK masculino historia ouro=610 passos=679
