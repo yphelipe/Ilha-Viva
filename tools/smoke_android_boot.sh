@@ -81,6 +81,10 @@ echo ANDROID_BOOT_OK
 if test "$CI_QEMU" = 1; then
   estado=0
   python tools/percurso_android_mm35.py "$OUT" "$PKG" 2>&1 | tee "$OUT/percurso.log" || estado=$?
+  if test "$estado" != 0; then
+    # Registrar o último quadro sem reenviar a ação que falhou.
+    adb exec-out screencap -p > "$OUT/falha-percurso.png" || echo "Sem quadro após falha"
+  fi
   # MM37: depois de validar o slot original da MM35, retomar e medir
   # marcha mais longa na faixa livre ao norte da horta (2x, 1170×540).
   if test "$estado" = 0; then

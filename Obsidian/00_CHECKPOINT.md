@@ -2,6 +2,8 @@
 
 ## Integração experimental do Cabo · 14/12/2026
 
+A execução 49328099029 conferiu as 25 texturas mas falhou antes da roça, sem confirmar a abertura da fazenda. Agora a prova exige um quadro novo do avatar, do modo e da introdução antes de começar. São 19 testes do roteiro. A prova local por eventos de tela a 6 FPS chegou à rota do Vigia.
+
 A #32 corrigiu o apoio da fachada antes da ordenação. O sprite expõe a base de 122 × 40 via AtlasTexture em vez da folha de 122 × 87. O teste original passou de 1 para 0 falhas em 3.470 casos. Três verificações adicionais fixam recorte, linha e âncora. Régua local com as 23 classes atribuídas sem ampliar as faixas existentes.
 
 Atualização ea306a4d da #31. Integradas a régua da produção e as duas peças novas (mostruário e sementeira), total de 25 no jogo. Os 14 descartes e 5 arquivos externos são verificados na origem. O arrasto começa dentro do analógico. A ausência da terceira parada após as duas leituras da #31 continua sendo falha. Foram aprovados 17 testes de roteiro, 36 casos de parada e 180 ensaios de gesto no Godot.

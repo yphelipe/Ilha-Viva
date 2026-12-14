@@ -103,6 +103,13 @@ def toque_confirmado(tocar, evento, valor):
     raise AssertionError(f"Sem confirmação de {evento} {valor} após toque único")
 
 
+def escolher_perfil(centro, toque):
+    # Provar cada escolha renderizada antes de tocar no botão seguinte.
+    toque_confirmado(lambda: toque(centro - 52, 195), "PERFIL", "masculino_historia_assistir")
+    toque_confirmado(lambda: toque(centro + 160, 62), "PERFIL", "masculino_vida_livre_assistir")
+    toque_confirmado(lambda: toque(centro + 118, 199), "PERFIL", "masculino_vida_livre_pular")
+
+
 def abrir_vigia(centro, toque, tela):
     # Uma confirmação nova por painel. Captura isolada não prova a aba ativa.
     for x, y, painel in [(2*centro-20, 14, "mochila"), (centro-138, 21, "diario"),
@@ -169,11 +176,14 @@ def ensaiar(pasta):
         time.sleep(0.65)
 
     # Painéis centralizados, área útil expandida horizontalmente.
-    toque(centro - 52, 195)    # avatar masculino
-    toque(centro + 160, 62)    # vida livre
-    toque(centro + 118, 199)   # pular introdução
-    tela("perfil")
     vigia = os.getenv("MM60_VIGIA") == "1"
+    if vigia:
+        escolher_perfil(centro, toque)
+    else:
+        toque(centro - 52, 195)
+        toque(centro + 160, 62)
+        toque(centro + 118, 199)
+    tela("perfil")
     if vigia:
         toque_confirmado(lambda: toque(centro + 157, 224), "PAINEL", "fazenda")
     else:

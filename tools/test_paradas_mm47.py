@@ -127,6 +127,22 @@ class Parada(TestCase):
             with self.assertRaisesRegex(AssertionError, "Caminhos"):
                 rota.conferir_antes_da_pausa([7, 13])
 
+    def test_perfil_tres_quadros_distintos(self):
+        toques, respostas = [], []
+        for i, estado in enumerate(["historia_assistir", "vida_livre_assistir", "vida_livre_pular"]):
+            anterior = respostas[-1] if respostas else b""
+            respostas.extend([anterior]*4 + [f"ILHA_VIVA_PERFIL t={i} valor=masculino_{estado}".encode()])
+        with patch.object(rota, "adb", side_effect=respostas), patch.object(rota.time, "sleep"):
+            rota.escolher_perfil(292.5, lambda x,y: toques.append((x,y)))
+        self.assertEqual(toques, [(240.5,195),(452.5,62),(410.5,199)])
+
+    def test_perfil_nao_repete_toque_sem_quadro_novo(self):
+        toques = []
+        with patch.object(rota, "adb", return_value=b"ILHA_VIVA_PERFIL t=1 valor=masculino_historia_assistir"), patch.object(rota.time, "sleep"):
+            with self.assertRaisesRegex(AssertionError, "PERFIL"):
+                rota.escolher_perfil(292.5, lambda x,y: toques.append((x,y)))
+        self.assertEqual(toques, [(240.5,195)])
+
     def test_vigia_quadros_atrasados(self):
         toques, fotos, respostas = [], [], []
         for i, valor in enumerate(["mochila","diario","colecoes","memorias_lugar","diario","rota"]):
